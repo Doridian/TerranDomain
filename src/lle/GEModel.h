@@ -31,6 +31,7 @@ enum {                                          // our names
 
 class LLE_API GEModel : public UReferenceCounter {
     friend class GEModelManager;                // makes them
+    friend class GEPhysicalModel;               // reads the triangles of const ones
 
 public:
     // A frame that has another one's vertices, and how many frames on that is
