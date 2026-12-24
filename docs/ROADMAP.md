@@ -58,15 +58,27 @@ original; then the same C++ built 64-bit on a platform layer.
 `lle` first: its exports give its classes' interfaces. Then the plug-ins,
 the RTS engine, the game.
 
+When it's complete, that state gets a tag: the original's code, as it was,
+bugs included. Everything after it may change the game.
+
 ## Phase 4 and 5: the platform layer and the native port
 
 SDL3, one modern renderer in place of the two DirectDraw ones, sound, and
-video, then the 64-bit build. Fixes for the original's bugs and limits.
+video, then the 64-bit build. Fixes for the original's bugs and limits
+(docs/BUGS.md).
 
 ## Phase 6: modern multiplayer
 
 WON's lobby is cut at an interface of ours, and the lockstep runs over a
-modern transport.
+modern transport. A master server of our own takes the place of WON's, for
+finding and joining games. Before that goes online, everything the original
+trusts from the network without a check is checked.
+
+## A better computer player
+
+One that plays by the player's rules (no resources, sight or speed that a
+player wouldn't have) and is smarter instead. First comes what the original
+does and where it cheats.
 
 ## Phase 7: The Art of Conquest
 
