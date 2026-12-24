@@ -270,3 +270,159 @@ A fifteenth epoch, and more rows in 21 of the tables. Four records grew:
 `dbcivpowers`, those 23 powers, is new (aoc:683124). The other rows kept
 their layout. The shifts were found by comparing the columns of the rows
 that both games have.
+## Textures: `.sst`
+
+2095 in Empire Earth, 22 in The Art of Conquest. `GETexture::Load`
+(lle:100449b3) reads them, `GETexture::Save` (lle:10045190) writes them.
+`tools/sst.py` describes them and exports PNG. `make sst-check` parses every
+one to the last byte and writes it back byte for byte.
+
+| field | type | |
+| --- | --- | --- |
+| compressed | u8 | what `GetIsCompressed` returns; 0 in every file, and `Load` ignores it |
+| levels | u8 | sizes of each image: 1 in most, else 3 (22 files) or all down to 1x1 (21 files) |
+| images | u32 | 1 in most, up to 16 |
+| width, height | u32 each | of every image's first level |
+| the levels | | image by image, the largest first, each half the size of the one before |
+
+Each level is a u8 and a whole picture file. The u8 is the kind, as
+`GESurface::Load` (lle:10038694) takes it: 0 TGA, 1 BMP (its loader only
+returns an error), 2 JPEG, 3 two JPEGs behind their two offsets, colour and
+alpha. Every level in the game is a TGA of 24 or 32 bits, uncompressed,
+bottom row first. `LoadTGA` (lle:10037f54) also takes the descriptor's other
+three orientations; it never looks at the image type, so a compressed TGA
+would come out as noise.
+
+- **Only an image's first level is used.** `Load` makes the smaller ones
+  itself by scaling. In a file with more levels and more images it would take
+  the first image's second level for the second image, but no file has both.
+  Its other mode, one large surface for all images (asked for in
+  `GETextureDescription`), does step over every level.
+- **Several images** are the frames of an effect (`GETexture::SetFrame`),
+  or the different textures of one model: a material says which it takes
+  (`image`, below).
+- Images of one file may differ in depth (3 files). `iwo_jimat.sst`'s second
+  image is 64x64 where the header says 256x256: a mistake in the data.
+
+`GETextureManager::LoadTexture` (lle:1004571b) adds the `.sst` to the name.
+
+## Models: `.cem`
+
+730 in Empire Earth, 136 in The Art of Conquest. `GEModel::Load`
+(lle:1002e39e) reads them, a function per part, and `GEModel::Save`
+(lle:10030321) writes them. `tools/cem.py` describes them, exports OBJ and
+binary glTF (with the animation) and draws pictures. `make cem-check` parses
+every one, checks what follows from the vertices against them, and writes
+it back byte for byte.
+
+A model is a mesh with its materials, tag points and frames, then its
+sub-models, each a whole model again with its own magic. Integers are
+little-endian and strings are the archives' (a u32 length that counts the
+terminating zero). A point is three floats. The space is right-handed with z
+up, and triangles are counter-clockwise from outside.
+
+The file starts with `SSMF`, a u16 major and a u16 minor version. 855 files
+are 2.0, 11 are 1.3.
+
+### Version 2.0
+
+| part | what | read by |
+| --- | --- | --- |
+| counts | seven u32: triangles (of the finest level), vertices, tag points, materials, frames, sub-models, levels of detail | `LoadCountsChunk`, lle:1002e573 |
+| name | string: `Scene Root` for the outermost, as a rule | `LoadMiscellaneousChunk`, lle:1002e94c |
+| centre | point: the middle of the boxes of all frames (`ComputeBoundingVolumes`, lle:1003136e) | |
+| levels of detail | each a u32 count, then three u32 vertex indices per triangle | `LoadPolygonsChunk`, lle:1002e975 |
+| materials | below | `LoadMaterialsChunk`, lle:1002e7c7 |
+| tag points | a string each: their names | `LoadTagPointsChunk`, lle:1002ea85 |
+| frames | below | `LoadFrameChunk`, lle:1002e67b |
+| sub-models | each from its own `SSMF` on | `LoadCurrentVersion`, lle:1002e496 |
+
+A material:
+
+| field | type | |
+| --- | --- | --- |
+| name | string | empty, `player color` or the artists' |
+| image | u32 | which image of the texture it takes; the first if there is no such image (ee:50b4ac) |
+| triangles | two u32 for each level of detail | its first triangle in the level, and how many |
+| vertices | two u32 | its first vertex, and how many. **The triangles' indices count from its first vertex** (`Verify`, lle:10032169) |
+| texture | string | without the `.sst`. Not used, see below |
+
+The materials share out each level's triangles completely. In most files
+they also share out the vertices; in some, mostly the expansion's, every
+material has the range of all of them.
+
+A frame:
+
+| field | type | |
+| --- | --- | --- |
+| radius | float | from the centre to the farthest vertex. 37 frames hold a slightly different one |
+| vertices | 8 floats each | position, normal, texture coordinates (v = 0 is the picture's top row) |
+| tag points | point each | their places |
+| transform | 16 floats | to the parent's space: a 4x4 matrix row by row, the translation in the fourth column. Only turns and moves: `Save` puts scale into the vertices (`RemoveModelScale`, lle:100318d4) |
+| box | two points | the vertices' least and greatest x, y and z |
+
+Every sub-model has as many frames as its parent. The expansion's normals
+are often all scaled by one factor, so they need normalising.
+
+Three files go on after the model: `bld_tankfactory_10` and
+`nav_bismarck_10` with 12 bytes, `bld_temple_02` with 24. They look like the
+end of an earlier, longer version that the file was written over: they are
+floats as at the end of a box, and in the two buildings they repeat the
+last box's.
+
+### How the game uses them
+
+- **Level of detail**: the finest first, usually ten that go down in tenths
+  of the triangles; 159 models have one. `DrawModelHierarchy` (dx7:100042d3)
+  picks by the size on the screen, for each sub-model by itself.
+- **Animation**: whole frames of vertices. The renderer blends positions and
+  normals linearly between the current frame and the next
+  (`CopyAndSmoothStdVertices`, dx7:10003c99) but takes the transform of the
+  current one (`PrepareTransforms`, lle:100317f1). The file has no times and
+  doesn't say which frames are which action.
+- **Texture**: the game sets it for the whole model (`GEModel::SetTexture`,
+  from ee:50b4ac), and it comes with the model's name from the tables
+  (`dbgraphics.dat`). It never calls `LoadTexturesForScreen` (lle:1002eabf),
+  which would use the materials' own names, and many of those name no file.
+- **Player colour**: the materials named `player color` (ee:4d2f81). Their
+  colour multiplies the texture.
+- **Sub-models** by name (ee:4d1ad4), each turned within its own space
+  (ee:50b4ac): `turret_...` about z; `orbital_cw_N` and `orbital_ccw_N` about
+  z too, by a speed of N degrees (ee:5f8e8a; per which time isn't read yet),
+  such as the B-17's four propellers; `wheel...` about y, with half its
+  box's height kept as the radius (ee:6288a2). ee:4d1ad4 tells no others
+  apart.
+- **Tag points** by the start of their name (ee:4d2f81). `weapon_mount`,
+  `attack` and `status bar` are looked for directly, the rest in a table of
+  effects by number (ee:829924): `damage_trail`, `2ddebris`, `3ddebris`,
+  `exhaust_trail`, `2dexplosion`, `3dexplosion`, `2dfire`, `3dfire`,
+  `impact`, `water_splash`, `water_ripple`, `light`, `blast_wave`,
+  `winter_breath`, `terrain_deformation`. What follows the name, `_01`, only
+  tells them apart, except for a light: `light_R_G_B_ON_PERIOD_START`
+  (ee:4db2df), the colour from 0 to 255 and three times that make it blink
+  (ee:4db8e7): lit for ON of every PERIOD, from START on. Without them they
+  are 500, ON and 0.
+
+### Version 1.3
+
+11 files, 14 models with their sub-models. The loader turns it into the
+above (`ConvertLegacyModel`, lle:1002a974), and so does
+`cem.py`. Versions 1.0 to 1.2 lack some of the parts and have normals as
+points; no file is one of them.
+
+| part | what | read by |
+| --- | --- | --- |
+| counts | eight u32: frames, materials, points, triangles, groups, vertices, tag points, sub-models | `LoadLegacyCountsChunk`, lle:1002c365 |
+| name, centre | as above, then `field_after_centre`, a u8 that is 0, and a u32 for each point; both dropped | lle:1002c88c |
+| triangles | three corners each: u32 vertex, texture coordinates, a colour that is white, four floats; the last seven dropped | lle:1002ca42 |
+| groups | a name, a u32 count and u32 triangles. Only `player color` counts | lle:1002c904 |
+| materials | a u32 count and u32 triangles, then a u8: if it's 1, the texture's name and a u32 that is 2, dropped | lle:1002c770 |
+| vertices | a u32, its point, and a float, dropped | lle:1002cc2f |
+| tag points | names | lle:1002ea85 |
+| frames | radius, the points, a u16 normal for each vertex, tag points, transform, box | lle:1002c634 |
+
+A normal's u16 is an index into 10086 directions, a 41x41 grid on each face
+of a cube (`GetQuantizedVersion`, lle:10047b6c): column * 246 + face * 41 +
+row, the faces in the order -x, -y, -z, x, y, z. Larger numbers mean none.
+Each material becomes two, without and with the triangles of `player color`,
+and a vertex used with different texture coordinates becomes several.

@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check
 
 all: check
 
@@ -93,6 +93,14 @@ libs-check:
 # every table of the game's database taken apart field by field and written back by tools/dat.py, byte for byte
 dat-check:
 	$(PY) tools/dat.py check
+
+# every texture (.sst) and model (.cem) in orig/'s archives parsed to the last byte and written back
+# byte for byte; the models' levels, ranges and boxes agree with their vertices (docs/FORMATS.md)
+sst-check:
+	$(PY) tools/sst.py check
+
+cem-check:
+	$(PY) tools/cem.py check
 
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
