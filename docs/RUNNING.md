@@ -23,7 +23,7 @@ system can), and the game writes only there. The prefix is
 and the prefix's path with `-NAME` after it. Instances run side by side;
 within one prefix the game refuses a second copy of itself (a named mutex,
 ee:0053883f).
-Each has a private network with only a loopback device (`unshare`, `ip`), as two
+Each has a private network with only a loopback device (`unshare`, `nsenter`, `ip`), as two
 games would want the same port and the second crash ([BUGS.md](BUGS.md)).
 
 ## A skirmish, scripted
