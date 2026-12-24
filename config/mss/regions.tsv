@@ -1,3 +1,5 @@
 # Miles Sound System Mixer.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	10002526	game	not cut yet: all of .text until the libraries in it are found
+10001000	10002321	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/mss/)
+10002321	10002500	crt	MSVCRT.LIB's objects (atonexit.obj, crtdll.obj with the entry point) and its import thunks
+10002500	10002526	miles	MSS32.LIB's: the call that has AIL_shutdown run at the program's end, a jump, and the import thunk

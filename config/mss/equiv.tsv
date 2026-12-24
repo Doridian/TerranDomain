@@ -1,0 +1,4 @@
+# Functions of src/mss/ that are equivalent to the original but not byte for byte.
+# Columns: address	name	sure	reason
+# sure: read, tested or differs, as in config/lle/equiv.tsv
+100015e5	SPIMLoadWaveData	read	the original cleans up the stack after the path's second +, ours together with sprintf's: one add esp, 0xc; the same instructions otherwise

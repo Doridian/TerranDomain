@@ -2,3 +2,22 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+100011c8	func	DllMain	the entry point calls it; it only returns TRUE
+100017e0	func	??_ESampleData@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10002500	func	RegisterAILShutdown	our name: SPIMActivateMixer calls it before AIL_startup; it gives AIL_shutdown to atexit
+1000314c	data	kMilesMaximum	our name: 127, what volumes and pans are multiplied by
+10005040	data	sVolume	our name: SPIMSetVolume keeps the volume in it, 1 at first
+10005044	data	sType	our name: what PIMGetType returns: ' snd'
+100052a8	data	sChannels	our name: the vector the channels are in
+100052b8	data	sLoadingSample	our name: the handle SPIMLoadWaveData asks about a file with
+100052bc	data	sLoadingLock	our name: SPIMLoadWaveData holds it
+100052d0	data	sName	our name: what PIMGetName returns
+10005304	data	sFragmentSize	our name: preference 34 at the start
+10005308	data	sMixFragmentCount	our name: preference 42 at the start: SPIMSetLatency goes back to it
+1000530c	data	sFragmentCount	our name: preference 35 at the start: the most SPIMSetLatency sets
+10005310	data	sWindow	our name: what SPIMInitializeMixer gets
+10005314	data	sDirectSound	our name: what SPIMGetDirectSoundInterface returns
+10005318	data	sDriver	our name: what AIL_open_digital_driver returned
+1000531c	data	sWindowHandle	our name: sWindow's
+10005320	data	sMaximumChannelCount	our name: what SPIMGetMaximumChannelCount returns
+10005324	data	sIsActive	our name: set by SPIMActivateMixer; nothing reads it

@@ -1,0 +1,40 @@
+# The functions the hook DLL replaces with ours (docs/HOOK.md), sorted by address.
+# make hook writes this file from what src/mss/ defines and make match finds. By hand:
+# only the status fix, and its note.
+# Columns: address	name	status	note
+# status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
+# not the original: a bug in it, which the port fixes too; the note says which).
+100011c8	DllMain	match	
+100011ce	PIMGetName	match	
+100011d4	PIMGetType	match	
+100011da	PIMIsValid	match	
+100011f3	SPIMActivateMixer	match	
+1000135e	SPIMCreateChannels	match	
+100013d5	SPIMDeactivateMixer	match	
+1000143f	SPIMDeleteWaveData	match	
+10001466	SPIMDestroyChannels	match	
+100014a9	SPIMDuplicateSample	match	
+100014dc	SPIMGetChannelCount	match	
+100014f4	SPIMGetCPUUsage	match	
+10001512	SPIMGetDirectSoundInterface	match	
+10001518	SPIMGetHighestTimerDelay	match	
+1000151e	SPIMGetMaximumChannelCount	match	
+10001524	SPIMGetSampleOffset	match	
+10001544	SPIMGetSamplePlayBackTime	match	
+10001588	SPIMGetVolume	match	
+1000158f	SPIMInitializeMixer	match	
+100015a0	SPIMIsChannelBusyPlaying	match	
+100015e5	SPIMLoadWaveData	equiv	
+10001812	SPIMMixAhead	match	
+1000181b	SPIMPlayChannel	match	
+10001871	SPIMProcessMessage	match	
+10001874	SPIMSetChannelSample	match	
+10001944	SPIMSetLatency	match	
+1000197b	SPIMSetSampleLooping	match	
+100019a8	SPIMSetSampleOffset	match	
+100019ca	SPIMSetSamplePan	match	
+10001a2e	SPIMSetSamplePitch	match	
+10001a74	SPIMSetSampleVolume	match	
+10001ab1	SPIMSetVolume	match	
+10001b04	SPIMStopAllChannels	match	
+10001b3e	SPIMStopChannel	match	
