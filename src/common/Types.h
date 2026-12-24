@@ -11,5 +11,6 @@ typedef int S32;
 typedef unsigned long U32;
 typedef long S32;
 #endif
+typedef unsigned short U16;
 
 #endif

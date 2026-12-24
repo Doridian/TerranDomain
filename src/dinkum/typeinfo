@@ -1,0 +1,18 @@
+// What typeid gives, for VC6: its own <typeinfo> wants headers whose names the
+// disc has cut to eight letters.
+#ifndef DINKUM_TYPEINFO
+#define DINKUM_TYPEINFO
+
+// The compiler makes these itself for classes with virtual functions, and
+// breaks down when the class hasn't their layout.
+class type_info {
+public:
+    __declspec(dllimport) virtual ~type_info();
+    __declspec(dllimport) const char *name() const;
+
+private:
+    void *mName;
+    char mDecoratedName[1];
+};
+
+#endif

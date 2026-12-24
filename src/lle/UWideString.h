@@ -3,6 +3,7 @@
 #ifndef LLE_UWIDESTRING_H
 #define LLE_UWIDESTRING_H
 
+#include "../common/StaticAssert.h"
 #include "LLEApi.h"
 
 #include <tchar.h>
@@ -119,5 +120,13 @@ LLE_API bool operator>(const UWideString &left, const UWideString &right);
 LLE_API bool operator>(const UWideString &left, const char *right);
 LLE_API bool operator>=(const UWideString &left, const UWideString &right);
 LLE_API bool operator>=(const UWideString &left, const char *right);
+
+class LLE_API UWSNoCaseAlphaSort {
+public:
+    UWSNoCaseAlphaSort() {}
+    bool operator()(const UWideString &left, const UWideString &right) const { return _tcsicmp(left, right) < 0; }
+};
+
+ASSERT_SIZE(UWideString, 0x14);
 
 #endif

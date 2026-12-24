@@ -219,6 +219,7 @@ def same(ours: str, names: set[str], addr: int) -> bool:
 class Exe:
     def __init__(self) -> None:
         import pefile
+        setattr(pefile, "MAX_SYMBOL_NAME_LENGTH", 4096)     # 512 cuts the names of maps of maps
         self.pe = pefile.PE(str(EXE), fast_load=True)
         self.sizes: dict[int, int] = {}
         self.names: dict[int, str] = {}

@@ -14,7 +14,16 @@ public:
 
     explicit map(const Compare &compare = Compare(), const Allocator &from = Allocator())
         : tree<K, value_type, Compare, Allocator>(compare, from) {}
+
+    T &operator[](const K &key);
 };
+
+template <class K, class T, class Compare, class Allocator>
+T &map<K, T, Compare, Allocator>::operator[](const K &key)
+{
+    iterator at = insert(value_type(key, T())).first;
+    return at->second;
+}
 
 }
 

@@ -2,6 +2,7 @@
 #ifndef LLE_USTRING_H
 #define LLE_USTRING_H
 
+#include "../common/StaticAssert.h"
 #include "LLEApi.h"
 
 #include <ctype.h>
@@ -115,5 +116,7 @@ LLE_API bool operator>(const UString &left, const UString &right);
 LLE_API bool operator>(const UString &left, const char *right);
 LLE_API bool operator>=(const UString &left, const UString &right);
 LLE_API bool operator>=(const UString &left, const char *right);
+
+ASSERT_SIZE(UString, 0x10);
 
 #endif
