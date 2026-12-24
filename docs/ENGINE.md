@@ -609,6 +609,87 @@ conductor can be off (`SetConductorState`), which is a setting of the game's.
 `SECD` plays audio tracks by MCI. `ee` starts the engine without it
 (`SEInitialize`'s last argument is false), so a port can leave it out.
 
+## The user interface
+
+Decompiled (`src/lle/UI*`): events, hot keys, `UIForm`, `UIManager`, the
+backgrounds, `UIControl`, buttons (check boxes, radio, dual and blinking ones),
+labels, sliders, scroll bars, pictures, movies, and the tables of fonts and
+backgrounds. Not yet: the table of controls, lists, combo boxes, the edit box,
+the status bar, graphs, the input method's window and scrolling labels.
+
+### Where forms come from, and their layout
+
+`UIManager::LoadDatabase` reads seven tables of the game's database: fonts,
+forms, backgrounds, controls, control events, form events, hot keys
+(`UserInterface.cpp` has the names). Controls are made when their form opens and
+deleted when it closes, except in forms that code makes. `ee` adds kinds of
+forms, controls, backgrounds and events by overriding `Create...` and with two
+callbacks. `UIManager` keeps a stack of open forms. Only the top one gets input;
+those below stay visible unless one above covers them.
+
+`UILayoutUtility` places each edge of a form, control or background by an offset
+and a kind: from the left or top, from the middle (either way), from the right or
+bottom, in proportion (0 to 1), or from its own left or top. A form lies in the
+window, the rest in the form. `RelayoutAllForms` does it again for another size.
+
+What ties the menus to one size:
+
+- Offsets are pixels, and nothing scales them. `mDesignedWidth` and `Height` of
+  a form serve only for the size of its fonts.
+- The controls' pictures are 20x20 in one texture (`textures\UIControls`), and
+  that's the size of check boxes, scroll bars and their buttons.
+- Tiled backgrounds use the texture's pixels, and so does the part of a texture
+  that a background shows. `UIBFull` and `UIFullBackground` stretch a grid of
+  textures over the form or window, so wide screens distort them.
+- Constants: margins of 1 and 6 pixels, a tool tip 32 below the pointer with a
+  shadow of 3, half a pixel off everywhere for Direct3D 7.
+
+So the simplest for a port is one factor for all of the UI: lay out in a virtual
+window as high as the design (and as wide as the screen's shape gives), draw with
+the factor, divide the mouse by it. Proportional and right or middle edges then
+make use of a wide screen by themselves. Fonts have to be made at the drawn size
+but measured in virtual pixels, or lines break elsewhere.
+
+### Drawing
+
+Two threads. The logic thread changes the controls. `CopyData`, under
+`mCriticalSection`, copies what's needed to fields named `mCopied...`, and the
+graphics thread draws from those: all visible forms' `DrawPolygons` within the
+scene, then `DrawText`. A control that's `SetDirty` is drawn as often as there
+are back buffers, and a form keeps a list of dirty rectangles with such a count.
+A port that draws everything in each frame needs neither the counts nor the lists.
+
+### Text
+
+`GEText` is a text with a `GEFont`, whose size is in points at the screen's
+`LOGPIXELSY`. It's drawn in one of two ways, by the form's `mUseGDIForText`: GDI on
+the back buffer (what the database's forms use), or polygons from a
+`GEFontBitmap`. GDI's text goes over everything, so `UIForm::DrawClippedText` cuts
+its rectangle around the forms, open lists and the input method's window above it. With
+polygons that isn't needed.
+
+It's measured by GDI (`GetTextExtentPoint32`) in both cases. Labels break lines by
+adding up words, each measured alone, and `UIGetStringCutOffIndex` single
+characters. Another font renderer gives other widths, so texts may need a line more.
+
+Texts are multibyte in the system's code page, walked with the `_mbs` functions.
+`UWideString` has separate lengths in characters and bytes. A port wants UTF-8 and
+needs to convert the game's texts.
+
+### Focus and keys
+
+- The mouse goes to the control that captured it, otherwise the one under it. The
+  keyboard goes to the control that captured it, otherwise to the tab stop.
+- Tab goes by the controls' index in the form. Neighbouring radio buttons are a
+  group, of which it stops at the checked one.
+- Hot keys are tried those with the most keys first. A form's groups of them can
+  be switched off.
+- Typed characters come from the window procedure (`UpdateTranslatedKey`), all
+  other keys from `ISKeyboard`'s state. The number pad counts as the arrows with
+  NumLock off, and a repeat count of 16 or more is ignored.
+- The input method's texts go to the control with the keyboard; its window of
+  candidates is drawn by the game, 0.2 by 0.35 of the window.
+
 ## An order for decompiling
 
 Leaves first, by the calls between classes' exported functions. Except where

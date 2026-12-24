@@ -110,6 +110,16 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:10041048 (`U2DPolygon::Contains`) | Compares each corner with the one before as seen from the point, not with the point. Convex hulls have their own | code |
 | lle:10041642 (`U2DConvexHull`'s scan) | Rounds 0 and whole negative numbers down to the tile below, so a view that ends exactly there has one more row | code |
 | lle:100429de (`U2DGrahamsAlgorithm`'s scan) | With the same point twice in a list said to be valid, reads and writes before its stack. The game's only caller says it isn't valid | seen (`make difftest`) |
+| lle:1007f894 (`UIGetStringCutOffIndex`) | A tab counts as five characters in what it returns, not as one, so a line cut after a tab goes on in the wrong place | seen (`make difftest`) |
+| lle:10076281 (`UILayoutUtility::OffsetRight`) | Looks at the left edge's type, not at the right one's | code |
+| lle:10077cd6 (`UIManager::CreateBackgrounds`) | A tiled background gets its number in the table for an ID, the other kinds their background's | code |
+| lle:100718cf (`UIForm::RemoveHotKey`) | Counts an unsigned index down to 0 and on, so it reads before the array | code |
+| lle:10071113 (`UIForm::GetControlById`), 100781ed (`UIManager::GetFormByID`) | Read one before the array, or one after it, when there is none with that ID | code |
+| lle:1007109f (`UIForm::GetAvailableIndex`) | Gives the index above the free one, which a control has, and says no if the last is free | code |
+| lle:1007246c (`UIForm::Tab`) | If radio buttons are the last controls, it can look at one past the end | code |
+| `UIButton::ButtonUp` | Plays the sound for pressing the button; the one for letting go only decides whether | code |
+| lle:1007a04e (`UIScrollBar`'s constructor) | `x + (style == vertical) ? a : b` in place of `x + (style == vertical ? a : b)`, so a horizontal one gets a wrong rectangle | code |
+| lle:1006f1ec (`UIFontTable::DeleteAll`) | Lets go of the fonts but keeps the pointers. No effect at the program's end | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
