@@ -18,7 +18,21 @@
 100034e8	FUN_100034e8	equiv	
 10003aad	FUN_10003aad	match	
 10003ae0	FUN_10003ae0	equiv	
+10006f97	PIMGetName	match	
+10006f9d	PIMGetType	match	
+10006fa3	PIMIsValid	match	
+10006fa6	EERMPIMCreateFlatMap	match	
+10006fb1	EERMPIMCreateHeightMap	match	
+10006fbc	EERMPIMCreateNeutralLandWaterMap	match	
+10006fbf	EERMPIMCreatePlayerLandWaterMap	match	
 10006fd5	FUN_10006fd5	match	
+10007091	EERMPIMCreateTrees	match	
+1000709c	EERMPIMFilterHeightMap	match	
+100070a7	EERMPIMGenerateNeutralPositions	match	
+100070cd	EERMPIMGeneratePlayerPositions	match	
+100070d8	EERMPIMGenerateResources	match	
+100070e3	EERMPIMGenerateShallows	match	
+100070ee	EERMPIMSetRandomMapValues	match	
 10007272	EEClumps::EEClumps	match	
 10007356	EEClumps::`scalar deleting dtor'	match	
 10007372	EEClumps::~EEClumps	match	

@@ -208,6 +208,8 @@ def cmd_place(args: argparse.Namespace) -> None:
     exe = fcompare.Exe()
     if not exe.sizes:
         raise HookError(f"no build/map/{args.module}/functions.tsv: make map MOD={args.module}")
+    import pefile
+    exe.pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     functions: list[Placed] = []
     learned: dict[str, int] = {}
     conflicts: list[str] = []
@@ -216,7 +218,7 @@ def cmd_place(args: argparse.Namespace) -> None:
         obj = fcompare.Coff(path)
         for fn in obj.functions():
             plain = fcompare.plain(fn.name)
-            addr = exe.exported.get(fn.name) or by_name.get(fn.name) or by_name.get(plain) \
+            addr = exe.exported.get(fn.name) or exe.exported.get(plain) or by_name.get(fn.name) or by_name.get(plain) \
                 or by_name.get(exe.folded.get(plain, ""))
             m = re.fullmatch(r"(?:\w+::)?FUN_([0-9a-f]{8})", plain)
             if addr is None and m:
@@ -339,7 +341,7 @@ class Module:
         """The module's import slot for __imp_X, or for the C function _x."""
         imports = self.facts["imports"]
         n = symbol.removeprefix("__imp_")
-        if n.startswith("?"):
+        if n.startswith("?") or n in imports:      # Miles exports its names as they are in C
             return imports.get(n)
         n = re.sub(r"@\d+$", "", n)
         return imports.get(n[1:] if n.startswith("_") else n)
