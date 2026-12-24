@@ -1,5 +1,3 @@
-# Calls in ee the hook DLL can point at a function of its own (docs/HOOK.md), sorted by address.
-# Columns: address of the call	what it calls	the probe, a function in hook/ee/	what for
 # Places in ee the hook DLL can point at a function of its own (docs/HOOK.md), sorted by address.
 # Columns: address of a call, or of a vtable's slot	what it calls	the probe, a function in hook/ee/	what for
 0042f3cd	FUN_0043f91a	EEComputerPlayer::probe_update	the update of one computer player, in the round 0042f395 goes
