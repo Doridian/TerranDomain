@@ -28,7 +28,8 @@ original; then the same C++ built 64-bit on a platform layer.
 - [ ] **Names across modules**: `lle`'s exports, what `ee` imports of them.
 - [x] **Source files** (docs/OBJECTS.md): 106 of the game's `.cpp` and 21 of
       the engine's placed in `.text`, 59 of them with both ends known.
-- [ ] **The original, running** under Wine, headless, driven by a script.
+- [x] **The original, running** under Wine on a hidden display, driven by a
+      script (`tools/run.py`, docs/RUNNING.md): menus, a skirmish, saves.
 
 ## Phase 2: the engine's spine
 
