@@ -151,7 +151,7 @@ section below have been read from the code.
 | `.cem` | `models\` | 730 | 136 | 102,954,611 | 59,292,654 | models: `SSMF`, then a version; see "Models" below |
 | `.dat` | `db\` | 39 | 39 | 15,344,965 | 837,143 | the database's tables: a u32 count, then rows |
 | `.civ` | `civilizations\` | 21 | 23 | 3,338 | 3,207 | ready-made civilizations: see "Scenarios" below |
-| `.tai` | `unit ai scripts\` | 58 | 72 | 135,366 | 59,146 | text with `//` comments |
+| `.tai` | `unit ai scripts\` | 58 | 72 | 135,366 | 59,146 | unit AI scripts, text: see [UNITAI.md](UNITAI.md) |
 | `.scn` | `scenarios\` | 37 | 26 | 14,245,072 | 12,790,141 | scenarios: the map, its objects and triggers; see "Scenarios" below |
 | `.txt` | `campaigns\` | 5 | 4 | 1,740 | 1,438 | the campaign's scenarios in order; see "Scenarios" below |
 | `.mp3` | `sounds\` | 1120 | 606 | 224,960,439 | 221,772,925 | MP3, some with an ID3 tag |
@@ -168,7 +168,7 @@ There is no separate terrain format in the archives: terrain textures are
 1. **`.dat`.** Done: see "The `.dat` tables" below.
 2. **`.sst` and `.cem`.** Done: see "Textures" and "Models" below.
 3. **`.civ`, `.txt` and `.scn`.** Done: see "Scenarios" below.
-4. **`.tai`.** Text; the work is the parser's grammar.
+4. **`.tai`.** Done: see [UNITAI.md](UNITAI.md).
 
 ## The `.dat` tables
 

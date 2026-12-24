@@ -617,7 +617,7 @@ dbobjects	0xe0	0xe0	i32	ammo_type		"Ammo Type", ee:5eb579; the column of the dam
 dbobjects	0xe4	0xe4	bool	in_game		the converter's log prints it as InGame; ee:62188d skips the row when it's 0
 dbobjects	0xe5	0xe5	pad[3]	pad_e5		
 dbobjects	0xe8	0xe8	f32	field_e8		
-dbobjects	0xec	0xec	char[52]	field_ec		copied by ee:61c35b
+dbobjects	0xec	0xec	char[52]	script		its unit AI script: ee:61c35b gives it to the reader of .tai, ee:619ac0
 dbobjects	0x120	0x120	i32	class_type		which EEUnitClass is made for it: the switch in ee:62188d
 dbobjects	0x124	0x124	i32	field_124		
 dbobjects	0x128	0x128	i32	button	dbbuttons.index	ee:5bb037 looks it up

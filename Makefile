@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check scn-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check scn-check tai-check
 
 all: check
 
@@ -109,6 +109,11 @@ cem-check:
 scn-check:
 	$(PY) tools/scn.py check
 
+# every unit AI script (.tai) in orig/'s archives parsed, its words known, read as the original's reader
+# would, and written back byte for byte (docs/UNITAI.md)
+tai-check:
+	$(PY) tools/tai.py check
+
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
 	.env/bin/ty check
@@ -122,4 +127,5 @@ selftest: guard symbols-check objects-check
 	for f in tools/*.sh; do sh -n $$f; done
 	python3 -I -m py_compile tools/*.py
 	python3 -I tools/dat.py schema
+	python3 -I tools/tai.py selftest
 	python3 -I tools/test_names.py

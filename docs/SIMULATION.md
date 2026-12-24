@@ -81,7 +81,8 @@ Thread messages: 0x401 quit, 0x402 stop, 0x403 stop and reset, 0x404 start;
 8. 00547742: area effects (00663dbd), every 2000 ms of game time.
 9. 00547a03: shift-key orders, every 4000 ms.
 10. 00547aad: **every player** (virtual +0x94), then **every unit**, last to first
-    (00547e0e: 005f0f7e, then the unit class's virtual +0xb4).
+    (00547e0e: 005f0f7e, its AI script ([UNITAI.md](UNITAI.md)), then the unit
+    class's virtual +0xb4).
 11. 004fc94e: `EEEffectManager` (00918e1c): projectiles and effects; one that
     returns 7 is finished.
 12. 004a920d: `EECalamityManager`, given the ms.

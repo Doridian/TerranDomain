@@ -46,7 +46,7 @@ original; then the same C++ built 64-bit on a platform layer.
             and the campaigns' lists: `tools/scn.py`. Many fields are unnamed;
       - [ ] saves: by the code the same format as scenarios, not yet tried on
             one; some of what only they hold is refused so far;
-      - [ ] the unit AI scripts (`.tai`).
+      - [x] the unit AI scripts (`.tai`): `tools/tai.py`, docs/UNITAI.md.
 - [ ] The hook DLL, for the executable and for the DLLs (by export too).
 - [ ] The replay harness: the simulation hashed each tick, with our
       functions and without. The game's lockstep and its own checksums

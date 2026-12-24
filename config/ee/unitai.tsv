@@ -1,0 +1,429 @@
+# The words of the unit AI scripts (docs/UNITAI.md, tools/tai.py): one line per state and per trigger, sorted.
+# Columns: kind	id	name	games	by	each-tick
+# id, name: as the original registers them (triggers ee:617cfc and aoc:62a8e5, states ee:619030 and aoc:62bd05).
+#   Names are case-sensitive. games: whose table has it.
+# by: who knows it, class@function. A trigger: whose test treats it as more than an unknown id (EEUnitClass
+#   +0x9c, aoc +0xa0; EEUnitGoal +0x64). A state: whose action does so when a unit enters it (EEUnitClass +0x74;
+#   EEUnitGoal +0x40). A class that isn't listed has its base's function.
+# each-tick: states only, the same for the class's update of every tick (EEUnitClass +0xb4, aoc +0xb8).
+# Addresses are ee's; for words that only aoc has, aoc's, marked so. Empty: nobody. Such a trigger is never
+#   true, and such a state only waits for its triggers.
+# by and each-tick were found by interpreting each function's code for every id, not all read by hand.
+state	0	Invalid	ee,aoc		
+state	1000	Takeoff	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1002	Taxi	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1003	ContinueToTaxi	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1004	Climb	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1005	ContinueToClimb	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1006	Fly	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1007	ContinueToFly	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1008	Circle	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	EEUCAirAnimal@5fb0fd EEUCAirplane@5fe6aa
+state	1009	WaitForLandingClearance	ee,aoc	EEUCAirplane@5fbba0	EEUCAirAnimal@5fb0fd EEUCAirplane@5fe6aa
+state	1010	HoldingPattern	ee,aoc	EEUCAirplane@5fbba0	
+state	1011	Land	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1012	Descend	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1013	ContinueToDescend	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1014	Brake	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1015	ContinueToBrake	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1016	EmergencyTakeoff	ee,aoc	EEUCAirplane@5fbba0	
+state	1017	SearchForSecondaryTarget	ee,aoc	EEUCAirplane@5fbba0 EEUCBuilding@601204	
+state	1018	BoardTransport	ee,aoc	EEUCAirplane@5fbba0	
+state	1019	RecalculateLanding	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1020	ContinueToWaitForLandingClearance	ee,aoc	EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0	
+state	1021	RequestLanding	ee,aoc	EEUCAirplane@5fbba0	
+state	1022	CircleAirtrafficController	ee,aoc	EEUCAirplane@5fbba0	EEUCAirAnimal@5fb0fd EEUCAirplane@5fe6aa
+state	1023	SendParatrooperPlaneOffMap	aoc	aoc:EEUCAirplane@60b192	
+state	2000	AttackEnemyBuilding	ee,aoc		
+state	2001	AttackEnemyUnit	ee,aoc	EEUnitClass@61ad41 EEUCAirplane@5fbba0 EEUGAttackGround@60ab08 EEUGAttackUnit@60b26f	EEUCAirplane@5fe6aa EEUCBasicPriest@600664 EEUCHelicopter@6048ae EEUCLand@605347 EEUCLandCitizen@6054d6 EEUCNaval@60686f EEUCSubmergedNaval@608b3c
+state	2002	AttackLocation	ee,aoc	EEUnitClass@61ad41 EEUGAttackGround@60ab08	EEUCAirplane@5fe6aa EEUCBasicPriest@600664 EEUCHelicopter@6048ae EEUCLand@605347 EEUCLandCitizen@6054d6 EEUCNaval@60686f EEUCSubmergedNaval@608b3c
+state	2003	ConvertEnemyBuilding	ee,aoc		
+state	2004	ConvertEnemyUnit	ee,aoc	EEUCBasicPriest@600267	EEUCBasicPriest@600664
+state	2005	DefendBuilding	ee,aoc		
+state	2006	DefendLocation	ee,aoc		
+state	2007	DefendUnit	ee,aoc		
+state	2008	GuardBuilding	ee,aoc		
+state	2009	GuardUnit	ee,aoc		
+state	2010	GarrisonAtBuilding	ee,aoc		
+state	2011	TrackEnemyUnit	ee,aoc	EEUCBuilding@601204	
+state	2012	FaceEnemyUnit	ee,aoc	EEUnitClass@61ad41 EEUCAirplane@5fbba0 EEUGAttackUnit@60b26f EEUGCastCalamity@60e837	
+state	2013	CheckRange	ee,aoc	EEUnitClass@61ad41 EEUCAirplane@5fbba0	
+state	2014	MoveToConversionRange	ee,aoc		
+state	2015	LookForEnemies	ee,aoc		
+state	2016	InitialAttackState	ee,aoc	EEUCAirplane@5fbba0	
+state	2017	CastCalamity	ee,aoc	EEUnitClass@61ad41 EEUGCastCalamity@60e837	
+state	2018	UnderAttack	ee,aoc		
+state	2019	RunFromAttacker	ee,aoc	EEUnitClass@61ad41 EEUCAirplane@5fbba0	
+state	2020	RetaliateAgainstAttacker	ee,aoc	EEUnitClass@61ad41	
+state	2021	WaitForReload	ee,aoc	EEUnitClass@61ad41 EEUCBasicPriest@600267	EEUCAirplane@5fe6aa EEUCBasicPriest@600664 EEUCHelicopter@6048ae EEUCLand@605347 EEUCLandCitizen@6054d6 EEUCNaval@60686f EEUCSubmergedNaval@608b3c
+state	2022	AnimalRetaliation	ee,aoc	EEUnitClass@61ad41	
+state	2023	AnimalParentalVengance	ee,aoc	EEUnitClass@61ad41	
+state	2024	ShouldIFollowEnemyUnit	ee,aoc	EEUnitClass@61ad41 EEUCAirplane@5fbba0	
+state	2025	ShouldIReturnToInitialContactLocation	ee,aoc		
+state	2026	ReturnToInitialContactLocation	ee,aoc	EEUnitClass@61ad41	
+state	2027	FaceLocation	ee,aoc	EEUnitClass@61ad41 EEUGAttackGround@60ab08	EEUCLand@605347
+state	2028	PrepareToCastCalamity	ee,aoc	EEUnitClass@61ad41	
+state	2029	PostCalamityFlee	ee,aoc	EEUnitClass@61ad41	
+state	2030	CalamityPreCast	ee,aoc	EEUnitClass@61ad41 EEUGCastCalamity@60e837	
+state	2031	ChangeTargetForSpecialEnemy	ee,aoc	EEUnitClass@61ad41 EEUGAttackUnit@60b26f	
+state	2032	SpecialLocation	aoc	aoc:EEUnitClass@62db0f aoc:EEUCLand@6138c0	
+state	2033	SwitchToAttackGround	aoc	aoc:EEUCMissile@61765d	
+state	4000	BuildBuilding	ee,aoc		
+state	4001	BuildListOfBuildings	ee,aoc		
+state	4002	RepairBuilding	ee,aoc	EEUCBasicCitizen@5fec13 EEUGBuildRepair@60c987	EEUCBasicCitizen@5ffd95
+state	4003	RepairUnit	ee,aoc		
+state	4004	GatherResource	ee,aoc	EEUCBasicCitizen@5fec13 EEUCMiningBuilding@605afb EEUGGather@6105ab	EEUCBasicCitizen@5ffd95 EEUCMiningBuilding@605b6f
+state	4005	AddResourceToStorage	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4006	FindNewResource	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4007	FindNewStorage	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4008	BuildWall	ee,aoc		
+state	4009	CheckForMoreWallSections	ee,aoc		
+state	4010	CheckResourceCapacity	ee,aoc		
+state	4011	DropoffResource	ee,aoc		
+state	4012	WaitForBuildSiteToClear	ee,aoc	EEUCBasicCitizen@5fec13 EEUGBuildRepair@60c987	
+state	4013	CheckBuildSiteVisibility	ee,aoc		
+state	4014	CheckBuildSiteValidity	ee,aoc		
+state	4015	QueueNewBuilding	ee,aoc		
+state	4016	CheckPreviousResource	ee,aoc		
+state	4017	CheckRepairSiteAccessibility	ee,aoc		
+state	4018	CheckSafety	ee,aoc		
+state	4019	ConvertToLocationGoal	ee,aoc	EEUCBasicCitizen@5fec13 EEUGBuildRepair@60c987	
+state	4020	CheckStorageAccessibility	ee,aoc		
+state	4021	FindStorage	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4022	CheckResourceAccessibility	ee,aoc		
+state	4023	MoveToWaitingArea	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4024	NotifyWaitingCitizen	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4025	CheckForOpenPosition	ee,aoc	EEUCBasicCitizen@5fec13	
+state	4026	WaitForOpenPosition	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4027	HasResourceGoal	ee,aoc		
+state	4028	TaskSmartCitizen	ee,aoc	EEUCBasicCitizen@5fec13 EEUGBuildRepair@60c987	
+state	4029	FindFarm	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	4030	InsufficientResources	ee,aoc	EEUnitClass@61ad41 EEUGBuildRepair@60c987	
+state	4031	ChangeTargetForSpecialRepair	ee,aoc	EEUnitClass@61ad41 EEUGBuildRepair@60c987	
+state	5000	Idle	ee,aoc	EEUnitClass@61ad41 EEUCBasicCitizen@5fec13 EEUCHelicopter@60462a EEUCHelicopterPriest@604bbe EEUCHelicopterTransport@60510f	EEUCAirAnimal@5fb0fd EEUCAirplane@5fe6aa
+state	5001	ReacquireGoal	ee,aoc	EEUnitClass@61ad41 EEUGLoadContainer@6136fc	
+state	5002	ReacquireEnemyUnit	ee,aoc	EEUnitClass@61ad41	
+state	5003	CheckOwner	ee,aoc		
+state	6000	Dying	ee,aoc	EEUnitClass@61ad41 EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0 EEUCBasicCitizen@5fec13 EEUCBuilding@601204 EEUCHelicopter@60462a EEUCHelicopterPriest@604bbe EEUCHelicopterTransport@60510f EEUCMissile@605e9b EEUCNaval@6063de EEUCProjectile@607b11 EEUCSubmergedNaval@6088a7	
+state	6001	ResourcesRotting	ee,aoc	EEUnitClass@61ad41 EEUCBasicCitizen@5fec13 EEUCBuilding@601204	EEUCAirAnimal@5fb0fd EEUCBasicPriest@600664
+state	6002	UnitRotting	ee,aoc	EEUnitClass@61ad41 EEUCProjectile@607b11	EEUCAirAnimal@5fb0fd EEUCAirplane@5fe6aa EEUCAmbient@5febaa EEUCBasicPriest@600664 EEUCHelicopter@6048ae EEUCLand@605347 EEUCLandCitizen@6054d6 EEUCMissile@606302 EEUCNaval@60686f EEUCNavalCitizen@606ff3 EEUCProjectile@60811b EEUCSubmergedNaval@608b3c EEUCTransport@60a322
+state	6003	Dead	ee,aoc	EEUnitClass@61ad41	
+state	6004	ResourcesDepleting	ee,aoc	EEUnitClass@61ad41	
+state	6005	Kill	ee,aoc	EEUnitClass@61ad41	
+state	6007	HitTarget	aoc	aoc:EEUCMissile@61765d aoc:EEUCProjectile@619388	
+state	6008	KillSilently	aoc	aoc:EEUnitClass@62db0f	
+state	6009	FadingOutInSpace	aoc	aoc:EEUnitClass@62db0f	aoc:EEUCLandable@616a11 aoc:EEUCProjectile@619b4a
+state	7000	Engage	ee,aoc		
+state	7001	Disband	ee,aoc		
+state	8000	PrepareToMove	ee,aoc	EEUnitClass@61ad41 EEUCAirAnimal@5fa9f2 EEUCAirplane@5fbba0 EEUCBuilding@601204 EEUCHelicopter@60462a EEUCHelicopterPriest@604bbe EEUCHelicopterTransport@60510f	
+state	8001	MoveToLocation	ee,aoc		
+state	8002	MoveToBuilding	ee,aoc		
+state	8003	MoveToBuildSite	ee,aoc		
+state	8004	MoveToNextBuildSite	ee,aoc		
+state	8005	MoveToGuardedBuilding	ee,aoc		
+state	8006	MoveToDefendedBuilding	ee,aoc		
+state	8007	MoveToDefendedLocation	ee,aoc		
+state	8008	MoveToResource	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	8009	MoveToStorage	ee,aoc	EEUCBasicCitizen@5fec13 EEUGGather@6105ab	
+state	8010	MoveToSafeLocation	ee,aoc		
+state	8011	MoveToTownCenter	ee,aoc		
+state	8012	MoveToUnexploredArea	ee,aoc		
+state	8013	MoveToNextPatrolPoint	ee,aoc		
+state	8014	MoveToGuardedUnit	ee,aoc		
+state	8015	MoveToDefendedUnit	ee,aoc		
+state	8016	MoveToUnit	ee,aoc		
+state	8017	MoveToRepairSite	ee,aoc	EEUCBasicCitizen@5fec13 EEUGBuildRepair@60c987	
+state	8018	MoveToWallSection	ee,aoc		
+state	8019	FleeDanger	ee,aoc	EEUnitClass@61ad41	
+state	8020	GetNextPatrolPoint	ee,aoc	EEUnitClass@61ad41 EEUGPatrol@61573b	
+state	8021	GetNextAutoWaypoint	ee,aoc	EEUnitClass@61ad41	
+state	8022	MoveToValidMapLocation	ee,aoc	EEUnitClass@61ad41	
+state	9000	GetNextMoveWaypoint	ee,aoc	EEUnitClass@61ad41	
+state	9001	WaitForObstacleToClear	ee,aoc		
+state	9002	RepathAroundObstacle	ee,aoc	EEUnitClass@61ad41	
+state	9003	InitialCollision	ee,aoc		
+state	9004	InitialCollisionResolution	ee,aoc		
+state	9005	PostCollisionNextWaypoint	ee,aoc		
+state	9006	TurnToUnitFacing	ee,aoc	EEUnitClass@61ad41	
+state	10000	PrepareToTurn	ee,aoc		
+state	10001	PrepareToStop	ee,aoc		
+state	10002	Accelerate	ee,aoc		
+state	10003	Advance	ee,aoc	EEUnitClass@61ad41	
+state	10004	Turn	ee,aoc		
+state	10005	Decelerate	ee,aoc		
+state	10006	Stop	ee	EEUnitClass@61ad41 EEUCHelicopter@60462a EEUCHelicopterPriest@604bbe EEUCHelicopterTransport@60510f	
+state	11001	FindSafeLocation	ee,aoc	EEUnitClass@61ad41	
+state	11002	FindUnexploredArea	ee,aoc	EEUnitClass@61ad41 EEUGExplore@60f34e	
+state	12000	LoadIntoContainer	ee,aoc	EEUnitClass@61ad41 EEUGLoadContainer@6136fc	
+state	12001	UnloadTransport	ee,aoc	EEUnitClass@61ad41 EEUGUnloadTransport@615d56	
+state	12002	MoveToRendezvous	ee,aoc	EEUnitClass@61ad41	
+state	12003	PickedUpLoadableUnits	ee,aoc	EEUnitClass@61ad41	
+state	12004	GetContainerProgress	ee,aoc	EEUnitClass@61ad41	
+state	12005	GetNextTransportWaypoint	ee,aoc	EEUnitClass@61ad41	
+state	12006	BumpExtraLoadableUnits	ee,aoc	EEUnitClass@61ad41 EEUGLoadContainer@6136fc	
+state	12007	GarrisonUpgrade	ee,aoc	EEUnitClass@61ad41 EEUGLoadGarrison@614408	
+state	12008	WaitForGarrisonCost	ee,aoc	EEUnitClass@61ad41 EEUGLoadGarrison@614408	
+state	12009	ReacquireLoadContainer	ee,aoc		
+state	12010	WaitForPassengers	ee,aoc	EEUnitClass@61ad41 EEUGLoadContainer@6136fc	
+state	12011	WaitForTransport	ee,aoc	EEUnitClass@61ad41 EEUGLoadContainer@6136fc	
+state	12012	CannotReachContainer	ee,aoc	EEUnitClass@61ad41 EEUGLoadContainer@6136fc	
+state	13000	AirportOpen	ee,aoc	EEUCBuilding@601204	
+state	13001	WaitForTakeoffClearance	ee,aoc	EEUCBuilding@601204	
+state	13002	LaunchNextAirplane	ee,aoc	EEUCBuilding@601204	
+state	14000	SelectNewTarget	ee,aoc	EEUCMissile@605e9b EEUCProjectile@607b11	
+state	15000	Open	ee,aoc	EEUCGate@6031b9	
+state	15001	Closed	ee,aoc	EEUCGate@6031b9	
+state	15002	Opening	ee,aoc	EEUCGate@6031b9	EEUCGate@603790
+state	15003	Closing	ee,aoc	EEUCGate@6031b9	EEUCGate@603790
+state	16000	LookForHealee	ee,aoc	EEUnitClass@61ad41	
+state	16001	HealUnit	ee,aoc	EEUnitClass@61ad41	
+state	16002	TurnToFaceHealee	ee,aoc	EEUnitClass@61ad41 EEUGHealUnit@612ca3	
+trigger	0	Invalid	ee,aoc		
+trigger	1000	FlightTimeAlarm	ee,aoc	EEUCAirplane@5fe2d8	
+trigger	1001	LandingClearanceGranted	ee,aoc	EEUCAirplane@5fe2d8	
+trigger	1002	HoldingPatternComputed	ee,aoc	EEUCAirplane@5fe2d8	
+trigger	1003	AirportDestroyed	ee,aoc	EEUCAirplane@5fe2d8	
+trigger	1004	SecondaryTargetFound	ee,aoc	EEUCAirplane@5fe2d8 EEUCBuilding@601a4b	
+trigger	1005	SecondaryTargetNotFound	ee,aoc		
+trigger	1006	BoardedTransport	ee,aoc		
+trigger	1007	AirtrafficControllerMoved	ee,aoc	EEUCAirplane@5fe2d8	
+trigger	1008	RequestStillValid	ee,aoc	EEUCAirplane@5fe2d8	
+trigger	1009	FlyOffMapAfterAttack	aoc	aoc:EEUGAttackGround@61d222	
+trigger	2000	BuildingInWeaponRange	ee,aoc		
+trigger	2001	BuildingDestroyed	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGBuildRepair@60d4fd	
+trigger	2002	GarrisonedAtBuilding	ee,aoc		
+trigger	2003	EnemyUnitDestroyed	ee,aoc	EEUGAttackUnit@60b5cb EEUGCastCalamity@60ea58	
+trigger	2004	EnemyBuildingDestroyed	ee,aoc		
+trigger	2005	DefendedBuildingTakingLightDamage	ee,aoc		
+trigger	2006	DefendedBuildingTakingHeavyDamage	ee,aoc		
+trigger	2007	DefendedBuildingDestroyed	ee,aoc		
+trigger	2008	GuardedBuildingTakingLightDamage	ee,aoc		
+trigger	2009	GuardedBuildingTakingHeavyDamage	ee,aoc		
+trigger	2010	GuardedBuildingDestroyed	ee,aoc		
+trigger	2011	LocationUnderAttack	ee,aoc		
+trigger	2012	BuildingNotInWeaponRange	ee,aoc		
+trigger	2013	UnitInWeaponRange	ee,aoc	EEUCAirplane@5fe2d8 EEUGAttackUnit@60b5cb EEUGCastCalamity@60ea58	
+trigger	2014	UnitDestroyed	ee,aoc		
+trigger	2015	DefendedUnitTakingLightDamage	ee,aoc		
+trigger	2016	DefendedUnitTakingHeavyDamage	ee,aoc		
+trigger	2017	DefendedUnitDestroyed	ee,aoc		
+trigger	2018	GuardedUnitTakingLightDamage	ee,aoc		
+trigger	2019	GuardedUnitTakingHeavyDamage	ee,aoc		
+trigger	2020	GuardedUnitDestroyed	ee,aoc		
+trigger	2021	UnitNotInWeaponRange	ee,aoc		
+trigger	2022	UnitNotOnMap	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2023	EnemyUnitLeftLOS	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2024	NoTargetUnit	ee,aoc		
+trigger	2025	EnemyUnitMoving	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2026	EnemyUnitNoLongerVisible	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2027	FacingEnemyUnit	ee,aoc	EEUGAttackUnit@60b5cb EEUGCastCalamity@60ea58	
+trigger	2028	EnemyUnitInsideFiringArch	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2029	AttackMoveEnabled	ee,aoc	EEUnitClass@61b677	
+trigger	2030	ChooseRandomVolcanoTarget	ee,aoc	EEUCBuilding@601a4b	
+trigger	2031	ReadyToFireAgain	ee,aoc	EEUGAttackGround@60ac49 EEUGAttackUnit@60b5cb	
+trigger	2032	UnitOnTileBorderingTarget	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2033	AttackerIsRangedUnit	ee,aoc	EEUGAttackGround@60ac49 EEUGAttackUnit@60b5cb	
+trigger	2034	EnemyUnitMoved	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2035	EnemyWithinMinimumRange	ee,aoc	EEUnitClass@61b677	
+trigger	2036	CeaseFire	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2037	AmIUnderAttack	ee,aoc	EEUnitClass@61b677	
+trigger	2038	EnemyIsBuilding	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2039	IsAttackerInRetaliationRange	ee,aoc	EEUnitClass@61b677	
+trigger	2040	AttackerIsReachable	ee,aoc	EEUnitClass@61b677	
+trigger	2041	CanDamageAttacker	ee,aoc	EEUnitClass@61b677	
+trigger	2042	BlockedByWall	ee,aoc	EEUGAttackUnit@60b5cb EEUGGather@611420	
+trigger	2043	AttackerIsNotBuilding	ee,aoc	EEUnitClass@61b677	
+trigger	2044	Reloaded	ee,aoc	EEUnitClass@61b677	
+trigger	2045	CanFlee	ee,aoc	EEUnitClass@61b677	
+trigger	2046	TargetIsNotDefensiveBuilding	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2047	CanITargetEnemies	ee,aoc	EEUnitClass@61b677	
+trigger	2048	EnemyInsideInitialContactLOS	ee,aoc	EEUnitClass@61b677	
+trigger	2049	ReturnsToInitialContactLocation	ee,aoc	EEUnitClass@61b677	
+trigger	2050	CanIMoveFreely	ee,aoc	EEUnitClass@61b677	
+trigger	2051	CanIPursuePastInitialContactLOS	ee,aoc	EEUnitClass@61b677	
+trigger	2052	HasValidInitialContactLocation	ee,aoc	EEUnitClass@61b677	
+trigger	2053	LocationInsideFiringArch	ee,aoc	EEUGAttackGround@60ac49	
+trigger	2054	LocationInWeaponRange	ee,aoc	EEUGAttackGround@60ac49	
+trigger	2055	TargetIsSpecialEnemy	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2056	EnemyUnitHasNotMovedOneTile	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	2057	UnitIdleOrAttackingDefenselessBuilding	ee,aoc	EEUnitClass@61b677	
+trigger	2058	AmmoExhausted	aoc	aoc:EEUnitClass@62e47a	
+trigger	2059	EnemyUnitUndetectable	aoc	aoc:EEUGAttackUnit@61dc35 aoc:EEUGCastCalamity@621133	
+trigger	2060	AttackerInWeaponRange	aoc	aoc:EEUnitClass@62e47a	
+trigger	4000	BuildingBuilt	ee,aoc		
+trigger	4001	BuildingRepaired	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGBuildRepair@60d4fd	
+trigger	4002	ArrivedAtResource	ee,aoc		
+trigger	4003	ResourceCapacityFilled	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4004	ArrivedAtStorage	ee,aoc		
+trigger	4005	ResourceCapacityEmpty	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4006	NewResourceFound	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4007	UnitRepaired	ee,aoc		
+trigger	4008	ResourceDepleted	ee,aoc	EEUnitClass@61b677 EEUCBasicCitizen@5ffb75 EEUCMiningBuilding@605b37 EEUGGather@611420	
+trigger	4009	ResourceInRange	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4010	StorageInRange	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4011	StorageFound	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4012	BuildSiteInRange	ee,aoc		
+trigger	4013	BuildSiteNotInRange	ee,aoc		
+trigger	4014	RepairSiteInRange	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGBuildRepair@60d4fd	
+trigger	4015	WallSectionBuilt	ee,aoc		
+trigger	4016	MoreWallSectionsToBuild	ee,aoc		
+trigger	4017	NoMoreWallSectionsToBuild	ee,aoc		
+trigger	4018	WallSectionInRange	ee,aoc		
+trigger	4019	WallSectionNotInRange	ee,aoc		
+trigger	4020	StorageDestroyed	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4021	BuildSiteClear	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGBuildRepair@60d4fd	
+trigger	4022	BuildSiteVisible	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGBuildRepair@60d4fd	
+trigger	4023	BuildSiteValid	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGBuildRepair@60d4fd	
+trigger	4024	BuildingInBuildQueue	ee,aoc	EEUCBasicCitizen@5ffb75	
+trigger	4025	DamagedBuildingSpotted	ee,aoc		
+trigger	4026	ResourceAccessible	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4027	WaitingAreaInRange	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4028	ResourceTargetIsTree	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4029	OpenPositionAvailable	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	4030	BuildingNotPaidFor	ee,aoc	EEUGBuildRepair@60d4fd	
+trigger	4031	GoalIsBuild	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGBuildRepair@60d4fd	
+trigger	4032	BuildQueueEmpty	ee,aoc	EEUCBasicCitizen@5ffb75	
+trigger	4033	SmartTaskNotAssigned	ee,aoc	EEUCBasicCitizen@5ffb75	
+trigger	4034	ImAFarmer	ee,aoc	EEUGGather@611420	
+trigger	4035	FarmNotFound	ee,aoc	EEUGGather@611420	
+trigger	4036	CannotAffordRepair	ee,aoc	EEUGBuildRepair@60d4fd	
+trigger	4037	RepairIsSpecialUnit	ee,aoc	EEUGBuildRepair@60d4fd	
+trigger	4038	CanUseThisTileAsWaitingArea	ee,aoc	EEUGGather@611420	
+trigger	5000	TakingLightDamage	ee,aoc	EEUnitClass@61b677	
+trigger	5001	TakingHeavyDamage	ee,aoc		
+trigger	5002	NoLongerUnderAttack	ee,aoc		
+trigger	5003	EnemyBuildingSpotted	ee,aoc		
+trigger	5004	EnemyUnitSpotted	ee,aoc	EEUnitClass@61b677 EEUCBuilding@601a4b	
+trigger	5005	EnemyUnitReachable	ee,aoc	EEUGAttackUnit@60b5cb	
+trigger	5006	GoalIsBuildSite	ee,aoc		
+trigger	5007	GoalIsResource	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	5008	GoalIsStorage	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	5009	GoalIsLocation	ee,aoc	EEUnitClass@61b677	
+trigger	5010	GoalIsUnit	ee,aoc	EEUnitClass@61b677	
+trigger	5011	GoalIsRepairSite	ee,aoc	EEUCBasicCitizen@5ffb75	
+trigger	5012	GoalIsWall	ee,aoc		
+trigger	5013	OwnerIsHuman	ee,aoc	EEUnitClass@61b677	
+trigger	5014	OwnerIsComputer	ee,aoc	EEUnitClass@61b677	
+trigger	5015	EnemyUnitInLOS	ee,aoc	EEUnitClass@61b677 EEUGAttackUnit@60b5cb	
+trigger	5016	GoalIsPlayerInitiated	ee,aoc	EEUnitClass@61b677	
+trigger	5017	GoalIsExplore	ee,aoc	EEUnitClass@61b677	
+trigger	5018	AlwaysTrue	ee,aoc	EEUnitClass@61b677	
+trigger	5019	GoalIsWaitingArea	ee,aoc	EEUCBasicCitizen@5ffb75 EEUGGather@611420	
+trigger	5020	GoalIsCalamity	ee,aoc	EEUnitClass@61b677	
+trigger	5021	GoalIsNotPlayerInitiated	ee,aoc	EEUnitClass@61b677	
+trigger	5022	UnitHasGoal	ee,aoc	EEUnitClass@61b677	
+trigger	5023	GoalIsAttackLocation	ee,aoc	EEUnitClass@61b677	
+trigger	5024	OneSecondElapsed	ee,aoc	EEUnitClass@61b677	
+trigger	5025	TwoSecondsElapsed	ee,aoc	EEUnitClass@61b677	
+trigger	5026	ThreeSecondsElapsed	ee,aoc	EEUnitClass@61b677	
+trigger	5027	LocationOffMap	ee,aoc	EEUnitClass@61b677	
+trigger	5028	LocationWayOffMap	ee,aoc	EEUnitClass@61b677	
+trigger	5029	OneAndAHalfSecondsElapsed	ee,aoc	EEUnitClass@61b677	
+trigger	5030	GoalIsNotCalamity	aoc	aoc:EEUnitClass@62e47a	
+trigger	5031	LocationInSpace	aoc	aoc:EEUnitClass@62e47a	
+trigger	5032	CargoIsEmpty	aoc	aoc:EEUnitClass@62e47a	
+trigger	5033	UnitHitSpace	aoc	aoc:EEUnitClass@62e47a aoc:EEUCMissile@617a37	
+trigger	5034	ReachedBottomOfSpace	aoc	aoc:EEUnitClass@62e47a	
+trigger	6000	DyingAnimationFinished	ee,aoc	EEUnitClass@61b677 EEUCAirAnimal@5faefd EEUCAirplane@5fe2d8 EEUCBuilding@601a4b EEUCFortress@601f1f EEUCHelicopter@604852 EEUCHelicopterPriest@604e10 EEUCMissile@60619b EEUCNaval@6066a1 EEUCNavalBuilding@606cc0 EEUCNavalCitizen@606ef0 EEUCNavalPriest@6071af EEUCProjectile@607f80 EEUCSubmergedNaval@608ac7	
+trigger	6001	ResourcesRottedAway	ee,aoc	EEUnitClass@61b677 EEUCMissile@60619b EEUCProjectile@607f80	
+trigger	6002	UnitRottedAway	ee,aoc	EEUnitClass@61b677 EEUCMissile@60619b EEUCProjectile@607f80	
+trigger	8000	MovePreparationComplete	ee,aoc	EEUnitClass@61b677 EEUCAirAnimal@5faefd EEUCAirplane@5fe2d8 EEUCHelicopter@604852 EEUCHelicopterPriest@604e10	
+trigger	8001	ArrivedAtLocation	ee,aoc		
+trigger	8002	ArrivedAtBuilding	ee,aoc		
+trigger	8003	ArrivedAtSafeLocation	ee,aoc		
+trigger	8004	ArrivedAtTownCenter	ee,aoc		
+trigger	8005	ArrivedAtUnexploredArea	ee,aoc		
+trigger	8006	ArrivedAtPatrolPoint	ee,aoc		
+trigger	8007	ArrivedAtUnit	ee,aoc		
+trigger	8008	MovedTooFarFromCharge	ee,aoc		
+trigger	8009	NoUnexploredAreasLeft	ee,aoc	EEUGExplore@60f568	
+trigger	8010	NextPatrolPointRetrieved	ee,aoc	EEUnitClass@61b677	
+trigger	8011	CannotPathToTarget	ee,aoc	EEUGGather@611420	
+trigger	8012	CanIMove	ee,aoc	EEUnitClass@61b677	
+trigger	9000	ObstacleDetected	ee,aoc	EEUnitClass@61b677	
+trigger	9001	ObstacleClearedPath	ee,aoc		
+trigger	9002	InitalObstacleDetected	ee,aoc		
+trigger	9003	RepathCompleted	ee,aoc		
+trigger	9004	ArrivedAtMoveWaypoint	ee,aoc	EEUnitClass@61b677	
+trigger	9005	NextWaypointRetrieved	ee,aoc	EEUnitClass@61b677	
+trigger	9006	NoMoreWaypoints	ee,aoc	EEUnitClass@61b677 EEUGLoadGarrison@614615	
+trigger	9007	MoveWaypointCollisionDetected	ee,aoc		
+trigger	9008	WaypointOnGround	ee,aoc	EEUCAirAnimal@5faefd EEUCAirplane@5fe2d8	
+trigger	9009	WaypointInAir	ee,aoc	EEUCAirAnimal@5faefd EEUCAirplane@5fe2d8	
+trigger	9010	WaypointIsHigherElevation	ee,aoc	EEUCAirAnimal@5faefd EEUCAirplane@5fe2d8	
+trigger	9011	WaypointIsSameElevation	ee,aoc	EEUCAirAnimal@5faefd EEUCAirplane@5fe2d8	
+trigger	9012	WaypointIsLowerElevation	ee,aoc	EEUCAirAnimal@5faefd EEUCAirplane@5fe2d8	
+trigger	9013	GoalIsPatrol	ee,aoc	EEUnitClass@61b677	
+trigger	9014	UnitFacingNotRequired	ee,aoc	EEUnitGoal@62871e EEUGCastCalamity@60ea58 EEUGLoadGarrison@614615 EEUGLocation@6153a3	
+trigger	9015	CompletedUnitFacing	ee,aoc	EEUGLoadGarrison@614615 EEUGLocation@6153a3	
+trigger	9016	ShouldMoveToNextAutoWaypoint	ee,aoc	EEUnitClass@61b677	
+trigger	9017	OneWaypointRemaining	ee,aoc	EEUnitClass@61b677	
+trigger	10000	AtMaximumVelocity	ee,aoc		
+trigger	10001	TurnParametersCalculated	ee,aoc		
+trigger	10002	TurnComplete	ee,aoc		
+trigger	10003	AtZeroVelocity	ee,aoc		
+trigger	11001	SafeLocationFound	ee,aoc	EEUnitClass@61b677	
+trigger	11002	UnexploredAreaFound	ee,aoc		
+trigger	11003	SearchingForAreaToExplore	ee,aoc	EEUGExplore@60f568	
+trigger	12000	GoalIsLoadContainer	ee,aoc	EEUGLoadGarrison@614615 EEUGLoadTransport@614b6c	
+trigger	12001	GoalIsUnloadTransport	ee,aoc	EEUGUnloadTransport@615fc4	
+trigger	12002	ContainerInRange	ee,aoc	EEUGLoadGarrison@614615 EEUGLoadTransport@614b6c EEUGUnloadTransport@615fc4	
+trigger	12003	ContainerIsFull	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12004	ContainerIsDead	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12005	ContainerIsIdle	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12006	NoMoreLoadableUnitsToPickUp	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12007	GarrisonUpgrade	ee,aoc	EEUGLoadGarrison@614615 EEUGLoadTransport@614b6c	
+trigger	12007	LoadableUnitLoaded	ee,aoc	EEUGLoadGarrison@614615 EEUGLoadTransport@614b6c	
+trigger	12008	ExtraLoadableUnitsBumped	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12009	GarrisonCostMet	ee,aoc	EEUGLoadGarrison@614615	
+trigger	12010	GoalIsLoadGarrison	ee,aoc	EEUGLoadGarrison@614615	
+trigger	12011	HaveReachedRendezvousPoint	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12012	HaveNotReachedRendezvousPoint	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12013	MoreLoadableUnitsToPickUp	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12014	GoalIsNotAttack	ee,aoc	EEUnitClass@61b677	
+trigger	12015	ContainerHasLostGoal	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	12016	ContainerHasNoMoreWaypoints	ee,aoc	EEUGLoadContainer@613b1a	
+trigger	13000	AirplaneAvailableToLaunch	ee,aoc	EEUCBuilding@601a4b EEUCNavalBuilding@606cc0	
+trigger	13001	TakeoffClearanceGranted	ee,aoc	EEUCBuilding@601a4b	
+trigger	13002	LaunchedAirplane	ee,aoc	EEUCBuilding@601a4b	
+trigger	13003	NoLaunchRequests	ee,aoc	EEUCBuilding@601a4b	
+trigger	14000	ProjectileHitUnit	ee,aoc	EEUCMissile@60619b EEUCProjectile@607f80	
+trigger	14001	ProjectileHitGround	ee,aoc	EEUCMissile@60619b EEUCProjectile@607f80 EEUCTorpedo@608cae	
+trigger	14002	ProjectileHitWater	ee,aoc	EEUCMissile@60619b EEUCProjectile@607f80 EEUCTorpedo@608cae	
+trigger	14003	UnitTargetNoLongerValid	ee,aoc	EEUCMissile@60619b EEUCProjectile@607f80	
+trigger	14004	NewTargetSelected	ee,aoc	EEUCMissile@60619b EEUCProjectile@607f80	
+trigger	15000	EnemyBuildingConverted	ee,aoc		
+trigger	15001	EnemyUnitConverted	ee,aoc	EEUCBasicPriest@6004f4	
+trigger	15004	GoalIsConversion	ee,aoc	EEUCBasicPriest@6004f4	
+trigger	15005	GoalIsNotConversion	ee,aoc		
+trigger	15006	ConvertGoalStillValid	ee,aoc	EEUCBasicPriest@6004f4	
+trigger	15007	CalamityTargetStillValid	ee,aoc	EEUGCastCalamity@60ea58	
+trigger	15008	HasEnoughManaForConversion	ee,aoc	EEUCBasicPriest@6004f4	
+trigger	15009	AttackerIsLegalConversionTarget	ee,aoc	EEUCBasicPriest@6004f4	
+trigger	16000	FighterHasGoal	ee,aoc	EEUCNavalBuilding@606cc0	
+trigger	17000	IsOpen	ee,aoc	EEUCGate@6035fc	
+trigger	17001	IsClosed	ee,aoc	EEUCGate@6035fc	
+trigger	17002	UnitInOpeningRange	ee,aoc	EEUCGate@6035fc	
+trigger	17003	UnitNotInOpeningRange	ee,aoc	EEUCGate@6035fc	
+trigger	17004	Locked	ee,aoc	EEUCGate@6035fc	
+trigger	17005	NotLocked	ee,aoc	EEUCGate@6035fc	
+trigger	17006	SpecialUnitInOpeningRange	ee,aoc	EEUCGate@6035fc	
+trigger	17007	SpecialUnitNotInOpeningRange	ee,aoc	EEUCGate@6035fc	
+trigger	18000	HealSearchTimeElapsed	ee,aoc	EEUnitClass@61b677	
+trigger	18001	TargetNeedsHealing	ee,aoc	EEUGHealUnit@612e0e	
+trigger	18002	HealeeInHealingRange	ee,aoc	EEUGHealUnit@612e0e	
+trigger	18003	GoalIsHeal	ee,aoc	EEUGHealUnit@612e0e	
+trigger	18004	FacingHealee	ee,aoc	EEUGHealUnit@612e0e	
+trigger	18005	HealeeDestroyed	ee,aoc	EEUGHealUnit@612e0e	
+trigger	18006	HealeeNoLongerVisible	ee,aoc	EEUGHealUnit@612e0e	
+trigger	19000	IsAnimal	ee,aoc		
+trigger	19001	IsNotAnimal	ee,aoc		
+trigger	19002	IsPartOfHerd	ee,aoc		
+trigger	19003	IsAnimalLeader	ee,aoc		
+trigger	19004	IsBaby	ee,aoc	EEUnitClass@61b677	
+trigger	19005	IsAdult	ee,aoc	EEUnitClass@61b677	
+trigger	19006	HasGroupAttack	ee,aoc	EEUnitClass@61b677	
+trigger	19007	HasGroupFlee	ee,aoc	EEUnitClass@61b677	
+trigger	19008	HasParentalVengance	ee,aoc	EEUnitClass@61b677	
+trigger	20000	ShouldIRun	ee,aoc	EEUnitClass@61b677	
+trigger	20001	ShouldIRetaliate	ee,aoc	EEUnitClass@61b677	
+trigger	20002	CanISeeEnemy	ee,aoc	EEUnitClass@61b677	

@@ -19,6 +19,13 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:1001c2a6 (reads `Filter.txt`) | Lines that start with `;` aren't skipped: the character is taken for a length | code |
 | lle:1007e5ac (`UReferenceCounter::GetBucketMap`) | Always returns 0 | code |
 | `UList::SetPoolSize`, `DumpPoolStats` | Work on a pool that nothing else uses | code |
+| ee:005f0fe9 (in 005f0f7e), aoc:005ff2e8 | The check that should have idle units look around only every 350 ms is the wrong way round: `Idle` is evaluated while the 350 ms *haven't* passed. So it's evaluated every tick, and a unit whose evaluation pauses for longer than that stays blind in `Idle` until something else changes its state ([UNITAI.md](UNITAI.md)) | code |
+| ee:004ac207 (`EECCTeleport`) | A way into the bug above: the calamity suspends the unit's script and resumes it without entering `Idle` again (ee:005ef8a8 does that only for a unit with a goal). An idle unit that was teleported should then ignore enemies until it's ordered or hit. How long the suspension lasts wasn't measured | code, the effect not seen |
+| `stationary target tracking.tai`, which `defending building.tai` includes | `UnitNotInWeaponRange` is a trigger that no code tests, so it's never true: a tower whose target is out of range doesn't turn to who attacks it. The Art of Conquest too | code |
+| the same | In `UnderAttack` the range that's tested is the present target's, not the attacker's (`UnitInWeaponRange`). The Art of Conquest added `AttackerInWeaponRange` | code |
+| `generic air movement.tai`, `eagle.tai` | `BoardedTransport` is never true either: only code can end `BoardTransport`. No effect known | code |
+| `citizen.tai`, `land garrison.tai`, `land priest.tai`, `priest prophet.tai`, `military prophet.tai`, `military healer prophet.tai` | Triggers after one that always decides never run, 1 to 3 in each; `tools/tai.py lint` lists them. No effect known | code |
+| ee:00619b9d | The reader of `.tai` reports nothing: a missing file or a word it doesn't know is skipped. `priest prophet.tai` includes a file that doesn't exist | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
