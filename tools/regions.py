@@ -33,6 +33,9 @@ ALLOWED: dict[str, set[int]] = {
     "rmap": {
         0x10006F91,     # DllMain, a `return 1`: the entry point calls it
     },
+    "tcp": {
+        0x10001231,     # DllMain, likewise
+    },
     "mss": {
         0x100011C8,     # DllMain
     },

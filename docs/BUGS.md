@@ -87,6 +87,15 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:1002a974 (`GEModel::ConvertLegacyModel`) | Leaks: an array of pointers and each material's list of triangles, for each file of version 1.3 | seen (`make difftest`) |
 | lle:1002ece3 (`GEModel::ComputeLODReduction`) | Triangles in the player's colour should cost twice as much to take away, but the least cost so far is kept without the factor, so a dearer edge can win over a cheaper one. Leaks three lists too. The game never calls it | code |
 | lle:1003200c (`GEModel::SortTagPoints`) | Frames that share their tag points get them swapped once per frame. Only `Save` calls it, and the game never does | code |
+| tcp:100024ba (`Crypt`) | Keeps the cipher's lock when the key's number is 0, as in a datagram whose first byte is 0, or when there is no table. The lock counts, so its own thread goes on; any other thread that sends or receives then waits for ever. A single datagram from anyone does it. For the port: no such scrambling | code |
+| tcp:1000264c (`NPIMReceiveFrom`), 10002ec6 (`FindGames`) | The service and the name in a search or an answer are taken as strings without looking for their ends. When a datagram of a joining player comes and no new connections are allowed, the result is success with the size and the slot never set | code |
+| tcp:10002ec6 (`FindGames`), 1000264c | Copy the game's service and name into 65 and 69 bytes without a check: a long name writes past the datagram on the stack | code |
+| tcp:10001bee (`FindAddressIndex`), `NPIMEnumerateNetworkAdapters` | Delete the pointer they went through the adapters' list with, not the list: leaks 6400 bytes when it reached the end, else frees an address inside the block | code |
+| tcp:`NPIMCloseConnection` | Also closes the server's socket for files, and fails when there is none, as on every client | code |
+| tcp:10001f9a (`NPIMPublish`) | Asks for events of the files' socket twice; the second call replaces the first, so one of the two events never comes | code |
+| tcp:10002269 (`MakeServerSocket`) | Shuts the plug-in down and starts it again, with the locks a searching thread may be using | code |
+| tcp:10002ec6 (`FindGames`) | Doesn't close its second socket when it fails, for one because port 33334 is taken: the searcher leaks one each second | code |
+| tcp:`NPIMAcceptForXfer` | Finds a file connection's player by address only: of two behind the same one, the first gets both | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,

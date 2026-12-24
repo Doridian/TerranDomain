@@ -1,3 +1,4 @@
 # TCP Protocol.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	10004878	game	not cut yet: all of .text until the libraries in it are found
+10001000	100045ff	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/tcp/)
+100045ff	10004878	crt	MSVCRT.LIB's objects (the conversion of a float to an integer, onexit, atexit, crtdll.obj with the entry point, new[] and delete[]) and the import thunks, IPHLPAPI.LIB's one last

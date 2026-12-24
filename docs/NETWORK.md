@@ -367,6 +367,46 @@ message. `NETimestampedMessage`'s constructor doesn't read back what its
 export writes ([BUGS.md](BUGS.md)), but the player does it itself. It goes by
 the wall clock, 45 times slower in its slow mode, and takes 30 ms off each wait.
 
+## On the wire
+
+What `tcp` puts below the messages (`src/tcp/TCPProtocol.cpp`), so what another
+transport has to give, or can leave out:
+
+- **Ports**: 33334 (0x8236) for the game, UDP and TCP, and 33335 (0x8237), TCP,
+  for files. Both are fixed; a server listens on all interfaces. The game only
+  asks for datagrams, and files go over a stream.
+- **A message is one datagram.** There's no sequence, acknowledgement, checksum or
+  length: whatever is lost, comes twice or in another order is left to the messages above
+  (the ticks' resending, "Sent to all, and waited for").
+- **Each datagram is scrambled, not protected.** Byte 0, the message's
+  reserved one, is replaced by a random number 1 to 254. The rest is RC4 with the 7 bytes at
+  that number less one in a table of 261, made anew for each datagram. The
+  table comes from `URandom` with the seed 0xffffffff, so it's the same in every copy of
+  the game. A port that talks to the original needs `URandom` exactly; our own transport
+  needs none of it.
+- **Streams are bare**: the pieces of a file follow each other, not scrambled.
+- **A client is its address and port**, as the server sees them. A datagram
+  from an unknown one is only taken if it's of 4 bytes or more and of type 0x22 or 0x37 (joining and
+  rejoining), and while the server allows new connections; it then gets the next slot. The slot of a
+  client that left stays, with port 0. A client takes nothing that isn't from its server.
+- **Files**: the client connects to 33335, and the server takes it for the slot with the same
+  address, without the port. So two players behind one address get mixed up.
+
+Finding games on the local network:
+
+| datagram | bytes | after the key's byte |
+| --- | --- | --- |
+| search | 67 | 0x15, char[65] service |
+| found | 136 | 0x16, char[65] service, char[69] name |
+
+A search goes to 255.255.255.255:33334 (when connecting to an address, to that host only) from
+any port, and the answer to port 33334 of whoever asked, whatever port that was
+from. So a computer that looks for games can't run one, and only one game per
+address is found. A server answers for its own service while it allows new connections, unless
+it's hidden or told not to answer. The searcher collects answers for 1 s, and its thread starts again
+50 ms later until it's stopped. Publishing a game searches first, and fails if there is one
+of the same name.
+
 ## The plug-in
 
 `tcp` (modules of type `'ntwk'`, [ENGINE.md](ENGINE.md)) gives `lle` 30 functions by name,

@@ -2,3 +2,43 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+10001231	func	DllMain	the entry point calls it; it only returns TRUE
+10001621	func	??1Server@@QAE@XZ	our name: what NPIMCloseServer deletes a server's data with
+10001872	func	FindGame	our name: NPIMConnect gets a socket and the game's address from it
+10001bee	func	FindAddressIndex	our name: which of the host's addresses is an adapter's
+1000222d	func	??0Server@@QAE@XZ	our name: the constructor NPIMPublish calls on the 0x58 bytes it allocates
+10002269	func	MakeServerSocket	our name: NPIMPublish gets its sockets from it
+100024ba	func	Crypt	our name: RC4 over a datagram, both ways
+100025bb	func	SetKey	our name: RC4's key schedule, over sKey
+10002ec6	func	FindGames	our name: sends the search and collects the answers
+10003262	func	??0DetectedGame@@QAE@XZ	our name: the vectors of 0x54-byte elements construct theirs with it
+100032a4	func	??1DetectedGame@@QAE@XZ	our name: the vectors destroy their elements with it
+100032c4	func	Searcher	the original's: the check in NPIMSearchForGame names the thread's function
+100033a8	func	Swap	our name: exchanges two bytes, for RC4
+10003842	func	?insert@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@QAEXV?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@2@IABQAUConnection@@@Z	the library's: what NPIMReceiveFrom's push_back comes to, 4 bytes an element
+10003ab9	func	?insert@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAEXV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@2@IABUDetectedGame@@@Z	the library's: copies a DetectedGame; what FindGames's push_back and resize come to
+100045ff	func	__ftol	the conversion of a float to an integer that MSVCRT.LIB came to have: from st(0) to edx:eax, called for casts
+10004840	func	??_V@YAXPAX@Z	operator delete[]: calls operator delete
+10004860	func	??_U@YAPAXI@Z	operator new[]: calls operator new
+10007040	data	sProtocolType	our name: what NPIMGetProtocolType returns: 1
+10007044	data	sType	our name: what PIMGetType returns: 'ntwk'
+10007368	data	gSearcherThreadExitEvent	the original's: the check after its creation names it
+1000736c	data	sDetectedGamesLock	our name: held around sDetectedGames
+10007370	data	sGamesBeingFound	our name: the vector FindGames collects the answers in
+10007380	data	sXferListenSocket	our name: the listening socket on port 0x8237
+100073b8	data	sDetectedGames	our name: the vector NPIMGetDetectedGame reads
+100073c8	data	sCipherLock	our name: Crypt holds it
+100073cc	data	sSocketLock	our name: held by FindGames, and by NPIMConnect around bind
+100073d0	data	sRandom	our name: draws each datagram's key
+100073e8	data	gSearcherThread	the original's: the check after its creation names it
+10007400	data	sName	our name: what PIMGetName returns
+10007450	data	sXferLock	our name: held around the connections for files
+10007454	data	sXferSocket	our name: what NPIMConnectForXfer opened and NPIMXferReceive reads
+10007458	data	sConfiguration	our name: what NPIMGetConfiguration copies
+10007464	data	gSearcherThreadFinishedEvent	the original's: the check after its creation names it
+1000746c	data	sCipher	our name: RC4's state
+10007470	data	sKey	our name: the 261 bytes the keys are taken from
+10007474	data	sAdapter	our name: the adapter asked for
+10007478	data	sAddressIndex	our name: FindAddressIndex's of it
+1000747c	data	sIsActive	our name: what PIMIsValid returns
+1000747d	data	sIsSearching	our name: while the search's thread runs

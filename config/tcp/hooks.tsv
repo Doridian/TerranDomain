@@ -1,0 +1,52 @@
+# The functions the hook DLL replaces with ours (docs/HOOK.md), sorted by address.
+# make hook writes this file from what src/tcp/ defines and make match finds. By hand:
+# only the status fix, and its note.
+# Columns: address	name	status	note
+# status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
+# not the original: a bug in it, which the port fixes too; the note says which).
+10001231	DllMain	match	
+10001237	NPIMAllowNewConnections	match	
+10001245	NPIMAccept	match	
+100012ac	NPIMAcceptForXfer	match	
+10001396	NPIMActivate	match	
+10001504	NPIMCloseConnection	match	
+1000156c	NPIMCloseServer	match	
+10001621	Server::~Server	match	
+1000169a	NPIMConnect	match	
+100017ab	NPIMConnectForXfer	match	
+10001872	FindGame	equiv	
+10001a41	NPIMDeactivate	match	
+10001ac1	NPIMGetClientAddress	match	
+10001b09	NPIMGetConfiguration	match	
+10001b37	NPIMGetDetectedGame	match	
+10001bb4	NPIMGetDetectedGameCount	match	
+10001bee	FindAddressIndex	equiv	
+10001ce0	NPIMEnumerateNetworkAdapters	match	
+10001d52	NPIMGetLocalAddress	match	
+10001e6d	NPIMGetProtocolType	match	
+10001e73	NPIMGetStatus	equiv	
+10001f5b	NPIMIsAlive	match	
+10001f9a	NPIMPublish	match	
+1000222d	Server::Server	match	
+10002269	MakeServerSocket	match	
+10002372	NPIMReceive	equiv	
+100024ba	Crypt	match	
+100025bb	SetKey	equiv	
+1000264c	NPIMReceiveFrom	equiv	
+1000292b	NPIMResetClientConnection	match	
+10002954	NPIMResetXfer	match	
+1000298f	NPIMSearchForGame	match	
+10002ae5	NPIMSend	match	
+10002bbe	NPIMSendSingle	equiv	
+10002cd1	NPIMSendTo	match	
+10002d96	NPIMSetConfiguration	match	
+10002dba	NPIMXferReceive	match	
+10002e0a	NPIMXferSendTo	match	
+10002eb4	PIMGetName	match	
+10002eba	PIMGetType	match	
+10002ec0	PIMIsValid	match	
+10002ec6	FindGames	equiv	
+10003262	DetectedGame::DetectedGame	match	
+100032a4	DetectedGame::~DetectedGame	match	
+100032c4	Searcher	match	
+100033a8	Swap	match	
