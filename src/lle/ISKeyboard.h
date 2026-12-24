@@ -51,7 +51,7 @@ public:
     }
     U32 GetModifierState() { return mModifierState; }
     S32 GetNumberOfKeysDown() { return mKeysDown; }
-    bool GetShouldUpdate() { return mShouldUpdate || mKeysDown > 0 || mLastKeysDown > 0; }
+    bool GetShouldUpdate() { return mShouldUpdate || GetNumberOfKeysDown() > 0 || mLastKeysDown > 0; }
 
 private:
     friend class ISKey;

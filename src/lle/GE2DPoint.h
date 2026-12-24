@@ -16,7 +16,7 @@ public:
     GE2DPoint() { mX = 0.0f; mY = 0.0f; }
     GE2DPoint(float x, float y) { mX = x; mY = y; }
     GE2DPoint(S32 x, S32 y) { mX = (float)x; mY = (float)y; }
-    GE2DPoint(const GE2DPoint &other) { mX = other.mX; mY = other.mY; }
+    GE2DPoint(const GE2DPoint &other) { *this = other; }
     ~GE2DPoint() {}
 
     GE2DPoint &operator=(const GE2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }

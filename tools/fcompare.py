@@ -234,6 +234,17 @@ def same(ours: str, names: set[str], addr: int) -> bool:
 
 # --- the original ---------------------------------------------------------------
 
+def names_in(text: str) -> list[str]:
+    """Names with commas between them, which a template's arguments have too."""
+    out: list[str] = []
+    for part in text.split(", "):
+        if out and out[-1].count("<") > out[-1].count(">"):
+            out[-1] += ", " + part
+        else:
+            out.append(part)
+    return out
+
+
 class Exe:
     def __init__(self) -> None:
         import pefile
@@ -259,7 +270,7 @@ class Exe:
         for s in symbols.load():
             self.names[s.address] = self.given[s.address] = s.name
             if m := re.search(r"the same code as (.+), which the linker folds", s.evidence):
-                self.folded.update((n, s.name) for n in m.group(1).split(", "))
+                self.folded.update((n, s.name) for n in names_in(m.group(1)))
         img = exports.Image(modules.current())
         # the exports by their full (mangled) names, overloads apart. Folding
         # gives one address many: each names it as well as the others
