@@ -65,8 +65,15 @@ public:
     size_type max_size() const { size_type count = (size_type)(-1) / sizeof(T); return 0 < count ? count : 1; }
     bool empty() const { return size() == 0; }
 
+#ifdef DINKUM_INLINE_DEEPER
+    // the same for a plug-in's compiler, 8799, which inlines a call more here
+    // than ours (docs/DECOMPILING.md): one call less in the source
+    T &operator[](size_type index) { return *(iterator(mFirst) + index); }
+    const T &operator[](size_type index) const { return mFirst[index]; }
+#else
     T &operator[](size_type index) { return *(begin() + index); }
     const T &operator[](size_type index) const { return *(begin() + index); }
+#endif
     T &front() { return *begin(); }
     const T &front() const { return *begin(); }
     T &back() { return *(end() - 1); }

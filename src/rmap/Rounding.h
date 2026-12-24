@@ -8,6 +8,8 @@
 
 inline U32 RoundUnsigned(float value) { return (U32)URound(value); }
 
+inline float Abs(float value) { return value < 0.0f ? -value : value; }
+
 inline S32 Floor(float value)
 {
     S32 result;

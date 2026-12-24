@@ -1,0 +1,15 @@
+# Functions of src/rmap/ that are equivalent to the original but not byte for byte.
+# Columns: address	name	reason
+100073a5	EEClumps::FUN_100073a5	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers
+10007643	EEClumps::ClearBorder	the same two instructions; Ghidra's size counts the target of the tail jump, vector::clear, too
+10007b74	EEClumps::FindNextCenter	one lea is scheduled two instructions earlier
+10007e4a	EEClumps::FUN_10007e4a	the factors of one product and the terms of one sum are loaded in the other order
+10008104	EEClumps::FUN_10008104	x - 1 is computed for each use, the original keeps it in x's register
+1000881c	EEFlatClumps::StartClump	the start rectangle's sides are added from memory, the original loads them first
+1000894b	EEFlatClumps::IsAvailable	the arguments' loads and pushes are scheduled in another order
+10008bb2	EEIslandClumps::FUN_10008bb2	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers
+10009019	EELandClumps::StartClump	as in EEFlatClumps::StartClump
+10009187	EELandClumps::IsAvailable	the grid's address is pushed from memory, the original loads it first
+10009b41	EETreeClumps::IsAvailable	as in EELandClumps::IsAvailable, twice
+100136a3	FUN_100136a3	y is loaded into its register at another place
+100137d2	FUN_100137d2	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers

@@ -28,7 +28,7 @@ import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD", "/GR", "/D_MBCS", r"/I..\dinkum"]     # docs/DECOMPILING.md
-DEFINES = {"lle": ["/DLLE_BUILD"]}
+DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"]}
 
 
 # how sure an equivalent is: only by reading the two; or both were run with the

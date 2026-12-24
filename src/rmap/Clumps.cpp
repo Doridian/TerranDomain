@@ -282,7 +282,7 @@ bool EEClumps::FindNextCenter()
         step.SetZ(step.GetZ() * 1.99999f);
         S32 stepX = URound(step.GetX());
         S32 stepY = URound(step.GetY());
-        if (UMAbs(step.GetX()) > UMAbs(step.GetY()))
+        if (Abs(step.GetX()) > Abs(step.GetY()))
             stepY = 0;
         else
             stepX = 0;
