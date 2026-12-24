@@ -19,7 +19,7 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genv  # noqa: E402
@@ -40,7 +40,8 @@ def import_file() -> Path:
     analysis takes code for data there."""
     import pefile
     pe = pefile.PE(str(genv.ORIG_EXE), fast_load=True)
-    named = [(s, s.Name.rstrip(b"\0").decode("latin-1")) for s in pe.sections]
+    sections: list[Any] = pe.sections   # pefile sets the fields at run time
+    named = [(s, s.Name.rstrip(b"\0").decode("latin-1")) for s in sections]
     if any(n == ".text" and s.Characteristics & 0x20000000 for s, n in named):
         return genv.ORIG_EXE
     for s, n in named:
