@@ -6,8 +6,8 @@
 10002dc2	FSPersistentList::FSPersistentList	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
 100232ec	FSMemoryFile::Decompress	base and index swapped in one lea, the end of the new data
 10023fba	FSPath::ListFiles	the iterator's operator+ of mDirectories[i] is inline in other places: called for GetVolume and not for GetNextFile, ours the reverse
-1005e7fa	TMInitialize	patched by GOG: the counter's flag is always cleared, the code behind it is still there
-1005e868	TMPoll::TMPoll	patched by GOG: a jump past the performance counter's branch, and nops
+1005e7fa	TMInitialize	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): the counter's flag is always cleared, the code behind it is still there
+1005e868	TMPoll::TMPoll	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): a jump past the performance counter's branch, and nops
 1005eaec	TMTimer::TMTimer	mIsRepeating is stored between the division and mInterval
 1005efe1	TSScheduler::CreateThread	the branch for no memory comes after the return in the original
 1005f6da	U2DFractal::ComputeFractal	the registers and how the loops' products are kept; the same sums in the same order

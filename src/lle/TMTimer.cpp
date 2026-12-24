@@ -6,7 +6,7 @@
 
 #include <mmsystem.h>
 
-// GOG's build is patched to use timeGetTime always: a jump and a cleared
+// The binary was patched to use timeGetTime always: a jump and a cleared
 // register, in the constructor of TMPoll and in TMInitialize. (There the
 // interval isn't converted from microseconds.)
 static const bool kUsesCounter = false;

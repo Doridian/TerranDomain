@@ -192,10 +192,11 @@ What has made VC6's output match:
 - **A function that ends with a call** of one that doesn't return ends there
   in the module's map, too. The comparer goes on when the bytes do.
 
-GOG's build of `lle` isn't as compiled: `TMInitialize` (`lle:1005e7fa`) and
-`TMPoll`'s constructor (`lle:1005e868`) are patched to always use
-`timeGetTime`, never the performance counter. Ours have the original's
-code, and `equiv.tsv` says so.
+Our `lle` was patched after it was compiled (by whom isn't known; GOG is the
+likely one): `TMInitialize` (`lle:1005e7fa`) and `TMPoll`'s constructor
+(`lle:1005e868`) always use `timeGetTime`, never the performance counter,
+whose code is still there behind a forced jump. Ours has both, with a
+constant that chooses as the patch does, and `equiv.tsv` says so.
 
 Open: `sqrt` of a sum of squares (`lle:10001a24`, `10001bd4`, `10001d73`).
 The original drops the terms from the FPU's stack before it stores the sum

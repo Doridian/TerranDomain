@@ -16,6 +16,9 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:10023edb (`FSPath::GetFileArchiveStatus`) | Always returns false, found or not | code |
 | lle:1002152b (`FSDebugFile::ReadText(unsigned char &)`) | Reads with `%u`, an `int`'s format, into a byte on the stack | code |
 | lle:100218b8 (`FSDebugFile::WriteText`) | Never sets how much it wrote | code |
+| lle:1001c2a6 (reads `Filter.txt`) | Lines that start with `;` aren't skipped: the character is taken for a length | code |
+| lle:1007e5ac (`UReferenceCounter::GetBucketMap`) | Always returns 0 | code |
+| `UList::SetPoolSize`, `DumpPoolStats` | Work on a pool that nothing else uses | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
