@@ -335,6 +335,9 @@ def disasm(code: bytes, base: int, addr_name: Callable[[int, int, bool], str | N
             elif op.type == x86.X86_OP_REG:
                 ops.append(ins.reg_name(op.reg))
         text = f"{' '.join(ins.prefix_names) if hasattr(ins, 'prefix_names') else ''}{ins.mnemonic} {', '.join(ops)}".strip()
+        # where a branch inside the function goes is part of what's compared
+        if is_branch and ops and ops[0].startswith("+"):
+            b += ops[0].encode()
         out.append((bytes(b), text))
     return out
 
