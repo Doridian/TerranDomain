@@ -2,8 +2,34 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+0046c966	func	EECPCivilizationManager::AttemptEpochAdvance	its own message 008a1f68 begins with the name
+0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name
+0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name
+00486924	func	EECPResearchManager::SetNextRandomResearchTime	its own message 008a2584 begins with the name
+00486a74	func	EECPResearchManager::Update	its own message 008a25dc begins with the name
+004c5c38	func	EEWonNet::ListGamesCallback	its own message 008a5f04 begins with the name
+004c5d56	func	EEWonNet::ListRoomCallback	its own message 008a5f20 begins with the name
+004c607e	func	EEWonNet::TempCallback	its own message 008a5f3c begins with the name
+004c65bb	func	EEWonNet::ChatRoomListCallback	its own message 008a604c begins with the name
+004c8a90	func	EEWonNet::JoinRoomCompletion	its own message 008a615c begins with the name
+004c9414	func	EEWonNet::LoginCallback	its own message 008a617c begins with the name
+004c9ad9	func	EEWonNet::GetTitanServerListCompletion	its own message 008a6228 begins with the name
+004ce947	func	EEDataPreLoading::Main	passed to TSScheduler::CreateThread in 004ce7c5, whose check at 004ce88c names it
+0050fe16	func	RTSGraphics::Main	passed to TSScheduler::CreateThread in 0050fc0d, whose check at 0050fd46 names it
+005110fe	func	RTSMousePointer::Main	passed to TSScheduler::CreateThread in 00510fdf, whose check at 00511073 names it
+005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
+00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
+005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
+00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+0060af9a	func	EEUGAttackUnit::DumpOOSInformation	its own message 008b27cc begins with the name
+0061c35b	func	EEUnitClass::EEUnitClass	its own message 008b5f9c begins with the name
+0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
+0066c48f	func	EERandomMap::CreateRandomMap	its own message 008b9420 begins with the name
+0066c836	func	EERandomMap::CreateValidMap	its own message 008b9460 begins with the name
+0066d6ac	func	EERandomMap::Initialize	its own message 008b95bc begins with the name
+0066eb76	func	EERandomMap::PaintTiles	its own message 008b9604 begins with the name
 006836b2	func	_onexit	VC6's MSVCRT.LIB, atonexit.obj: the same bytes
 006836de	func	atexit	VC6's MSVCRT.LIB, atonexit.obj: the same bytes
 006836f6	func	??_Gtype_info@@UAEPAXI@Z	VC6's MSVCRT.LIB, ti_inst.obj: the same bytes; calls the import ~type_info
@@ -386,3 +412,52 @@
 008ce158	data	fixed_tl	zlib 1.1.3, inftrees.c: what inflate_trees_fixed refers to
 008cf158	data	fixed_td	zlib 1.1.3, inftrees.c: what inflate_trees_fixed refers to
 008cf348	data	inflate_mask	zlib 1.1.3, infblock.c: what inflate_blocks refers to
+00912d58	data	sFGBar	checked by name at 0050c2c0 (EEROUnits.cpp:1783), next to 0050c2a8 which compares it
+00912d5c	data	sBGBar	checked by name at 0050c2a3 (EEROUnits.cpp:1782), next to 0050c285 which compares it
+00919770	data	gResource	checked by name at 00535e73 (Empire Earth.cpp:3652), next to 00535e5b which compares it
+00919774	data	gPhysicsThread	checked by name at 00538817 (Empire Earth.cpp:2098), next to 00538805 which sets it
+00919778	data	gGraphicsThread	checked by name at 005387a6 (Empire Earth.cpp:2090), next to 00538794 which sets it
+0091977c	data	gUserInterfaceThread	checked by name at 005362f5 (Empire Earth.cpp:929), next to 005362df which sets it
+00919780	data	gMousePointerThread	checked by name at 005358b0 (Empire Earth.cpp:3118), next to 0053589a which sets it
+00919784	data	gDataPreLoadingThread	checked by name at 005387d8 (Empire Earth.cpp:2094), next to 005387c6 which sets it
+00919788	data	gMusicManager	checked by name at 0053871d (Empire Earth.cpp:2078), next to 00538706 which sets it
+00919798	data	gModelManager	checked by name at 00537513 (Empire Earth.cpp:1425), next to 005374fd which sets it
+0091979c	data	gTextureManager	checked by name at 005374d8 (Empire Earth.cpp:1421), next to 005374c2 which sets it
+009197a0	data	gUIManager	checked by name at 00537385 (Empire Earth.cpp:1379), next to 00537371 which compares it
+009197a8	data	gMouse	checked by name at 00537244 (Empire Earth.cpp:1351), next to 0053722d which sets it
+009197ac	data	gFontArial8	checked by name at 00537899 (Empire Earth.cpp:1488), next to 00537883 which sets it
+009197b0	data	gFontArial9	checked by name at 005378c4 (Empire Earth.cpp:1491), next to 005378ae which sets it
+009197b4	data	gFontArial10	checked by name at 005378ef (Empire Earth.cpp:1494), next to 005378d9 which sets it
+009197b8	data	gFontArial12	checked by name at 0053791a (Empire Earth.cpp:1497), next to 00537904 which sets it
+009197bc	data	gFontArial14	checked by name at 00537945 (Empire Earth.cpp:1500), next to 0053792f which sets it
+009197c0	data	gFontArial16	checked by name at 00537970 (Empire Earth.cpp:1503), next to 0053795a which sets it
+009197c4	data	gFontArial18	checked by name at 0053799b (Empire Earth.cpp:1506), next to 00537985 which sets it
+009197c8	data	gFontArial20	checked by name at 005379c6 (Empire Earth.cpp:1509), next to 005379b0 which sets it
+009197cc	data	gFontArial24	checked by name at 005379f1 (Empire Earth.cpp:1512), next to 005379db which sets it
+009197d0	data	gFontArial36	checked by name at 00537a1c (Empire Earth.cpp:1515), next to 00537a06 which sets it
+009197d4	data	gFontArial48	checked by name at 00537a47 (Empire Earth.cpp:1518), next to 00537a31 which sets it
+009197d8	data	gFontArial72	checked by name at 00537a72 (Empire Earth.cpp:1521), next to 00537a5c which sets it
+009197f4	data	gFontTimesNewRoman9	checked by name at 00537bdd (Empire Earth.cpp:1546), next to 00537bc7 which sets it
+009197f8	data	gFontTimesNewRoman10	checked by name at 00537c08 (Empire Earth.cpp:1549), next to 00537bf2 which sets it
+009197fc	data	gFontTimesNewRoman12	checked by name at 00537c33 (Empire Earth.cpp:1552), next to 00537c1d which sets it
+00919800	data	gFontTimesNewRoman14	checked by name at 00537c5e (Empire Earth.cpp:1555), next to 00537c48 which sets it
+00919804	data	gFontCourier8	checked by name at 00537caa (Empire Earth.cpp:1562), next to 00537c94 which sets it
+00919808	data	gFontCourier10	checked by name at 00537cd5 (Empire Earth.cpp:1565), next to 00537cbf which sets it
+0091980c	data	gFontCourier12	checked by name at 00537d00 (Empire Earth.cpp:1568), next to 00537cea which sets it
+00919810	data	gFontCourier14	checked by name at 00537d2b (Empire Earth.cpp:1571), next to 00537d15 which sets it
+00919814	data	gFontTahoma8	checked by name at 00537d77 (Empire Earth.cpp:1578), next to 00537d61 which sets it
+00919818	data	gFontTahoma9	checked by name at 00537da2 (Empire Earth.cpp:1581), next to 00537d8c which sets it
+0091981c	data	gFontTahoma10	checked by name at 00537dcd (Empire Earth.cpp:1584), next to 00537db7 which sets it
+00919820	data	gFontTahoma12	checked by name at 00537df8 (Empire Earth.cpp:1587), next to 00537de2 which sets it
+00919824	data	gFontTahoma14	checked by name at 00537e23 (Empire Earth.cpp:1590), next to 00537e0d which sets it
+00919828	data	gFontTahoma16	checked by name at 00537e4e (Empire Earth.cpp:1593), next to 00537e38 which sets it
+0091982c	data	gFontTahoma18	checked by name at 00537e79 (Empire Earth.cpp:1596), next to 00537e63 which sets it
+00919830	data	gFontTahoma20	checked by name at 00537ea4 (Empire Earth.cpp:1599), next to 00537e8e which sets it
+00919834	data	gFontTahoma24	checked by name at 00537ecf (Empire Earth.cpp:1602), next to 00537eb9 which sets it
+00919838	data	gFontTahoma36	checked by name at 00537efa (Empire Earth.cpp:1605), next to 00537ee4 which sets it
+0091983c	data	gFontTahoma48	checked by name at 00537f25 (Empire Earth.cpp:1608), next to 00537f0f which sets it
+00919840	data	gFontTahoma72	checked by name at 00537f50 (Empire Earth.cpp:1611), next to 00537f3a which sets it
+00919848	data	gSoundManager	checked by name at 005385ee (Empire Earth.cpp:2032), next to 005385dc which sets it
+00919854	data	gArtificialIntelligence	checked by name at 00537400 (Empire Earth.cpp:1389), next to 005373ee which sets it
+00919858	data	gCheatCodes	checked by name at 00537430 (Empire Earth.cpp:1393), next to 0053741e which sets it
+00919870	data	sTimer	checked by name at 00534d5d (Empire Earth.cpp:1960), next to 00534d47 which sets it

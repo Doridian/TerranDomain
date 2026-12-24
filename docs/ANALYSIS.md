@@ -24,6 +24,7 @@ which takes seconds to a minute.
 | `regions.tsv` | `.text` cut by what made it, each range with its evidence |
 | `symbols.tsv` | our names: address, kind (`func`, `data`, `vtable`), name, evidence |
 | `classes.tsv`, `virtuals.tsv` | generated: the classes, and the virtual functions' names that follow from exports ([CLASSES.md](CLASSES.md)) |
+| `objects.tsv` | which source file each range of `.text` is from (docs/OBJECTS.md) |
 
 ## Naming things
 

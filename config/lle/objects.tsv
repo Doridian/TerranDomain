@@ -1,0 +1,40 @@
+# Low-Level Engine.dll's .text by source file (docs/OBJECTS.md): one line per range, [start, end).
+# Columns: start	end	kind	name	evidence
+# kind: file (both ends have evidence), part (belongs to the file, which may be larger),
+# dir (its files' paths start so), group (belongs together, no path known).
+# file and part rows are tools/objects.py --propose's; dir and group rows are read from its order.
+10001000	1001b899	group	inline members of every header, exported	classes of all prefixes mixed; no static initialisers inside
+1001be6a	1001ddee	dir	C:\sssi development\Low-Level Engine\Error System\	Error System.cpp first; ESChecksum; ends at static initialisers before FSArchive
+1001be6a	1001c4e9	part	C:\sssi development\Low-Level Engine\Error System\Error System.cpp	its path (lines 56-661); start: no class has its name, so classes next to it may be its own; static initialisers from 1001be6a; end: next is 1001c4e9 (export:ESCallerLog), and it uses 1001c4b5 just before
+1001ddee	10025262	dir	C:\sssi development\Low-Level Engine\File System\	FSArchive.cpp inside; exported classes FS*
+1001e027	10020c3f	part	C:\sssi development\Low-Level Engine\File System\FSArchive.cpp	its path (lines 143-1478); start: static initialisers from 1001ddee, then 2 functions (2 of unknown file); end: next is 10020c3f (export:FSBasicFile), and it uses 10020c29 just before
+10025262	1004a60f	dir	C:\sssi development\Low-Level Engine\Graphics Engine\	its files' paths, in link order; exported classes GE*; the end by class only
+10027249	10028557	file	C:\sssi development\Low-Level Engine\Graphics Engine\GEFontBitmap.cpp	its path (lines 223-230); start: 10027249 follows 1002721b (export:GEFont); end: next is 10028557 (export:GELine), and it uses 10028541 just before
+10032359	1003285c	file	C:\sssi development\Low-Level Engine\Graphics Engine\GEModelManager.cpp	its path (line 42); start: 10032359 follows 10032169 (export:GEModel) and 1 functions it doesn't use; end: next is 1003285c (export:GEOrientation), and it uses 10032831 just before
+10035034	10035ee4	part	C:\sssi development\Low-Level Engine\Graphics Engine\GERasterizer.cpp	its path (line 46); start: static initialisers from 10035034; end: next is 10035ef0 (static initialisers) after 1 functions of unknown file
+10045636	10046068	part	C:\sssi development\Low-Level Engine\Graphics Engine\GETextureManager.cpp	its path (line 44); start: 10045636 follows 100455ce (export:GETextureCoordinate); end: next is 10046087 (export:GETextureSet) after 1 functions of unknown file
+10047b6c	100483cd	part	C:\sssi development\Low-Level Engine\Graphics Engine\GEVector.cpp	its path (line 384); start: static initialisers from 1004759f, then 1 functions (1 of unknown file); end: next is 100483cd (export:GE3DPoint)
+1004a87d	1004c9bc	group	input (IS*)	exported classes IS*, from static initialisers to static initialisers; no path
+1004ca0e	1005756d	dir	C:\sssi development\Low-Level Engine\Network Engine\	its files' paths, in link order; from static initialisers before NELagLossSimulator.cpp
+1004ca60	1004cfee	part	C:\sssi development\Low-Level Engine\Network Engine\NELagLossSimulator.cpp	its path (lines 41-176); start: static initialisers from 1004ca0e, then 1 functions (1 of unknown file); end: next is 1004cfee (NEMessage.cpp)
+1004cfee	1004f0b5	file	C:\sssi development\Low-Level Engine\Network Engine\NEMessage.cpp	its path (lines 33-2233); start: 1004cfee follows 1004cf9b (export:NELagLossSimulator); end: next is 1004f0b5 (NEMessageManager.cpp), and it uses 1004f089 just before
+1004f0b5	1004f1a5	part	C:\sssi development\Low-Level Engine\Network Engine\NEMessageManager.cpp	its path (lines 62-66); start: no class has its name, so classes next to it may be its own; 1004f0b5 follows 1004f084 (export:NEMAddPlayer) and 1 functions it doesn't use; end: next is 10050966 (static initialisers) after 45 functions of unknown file
+10051a3a	100520dd	file	C:\sssi development\Low-Level Engine\Network Engine\NERecordPlayback.cpp	its path (lines 35-459); start: 10051a3a follows 100519df (export:NEProtocolConfiguration) and 1 functions it doesn't use; end: next is 100520dd (NESynchronousClient.cpp)
+100520dd	10053361	file	C:\sssi development\Low-Level Engine\Network Engine\NESynchronousClient.cpp	its path (lines 37-1238); start: 100520dd follows 10052044 (export:NERecordPlayback); end: next is 10053361 (NESynchronousCommunications.cpp)
+10053361	10053460	file	C:\sssi development\Low-Level Engine\Network Engine\NESynchronousCommunications.cpp	its path (line 41); start: 10053361 follows 1005332f (export:NESynchronousClient); end: next is 10053460 (NESynchronousServer.cpp)
+10053460	10057347	file	C:\sssi development\Low-Level Engine\Network Engine\NESynchronousServer.cpp	its path (lines 133-2819); start: 10053460 follows 1005341c (export:NESynchronousCommunications); end: next is 10057347 (NETimestampedMessage.cpp), and it uses 10057335 just before
+10057347	10057488	part	C:\sssi development\Low-Level Engine\Network Engine\NETimestampedMessage.cpp	its path (lines 23-70); start: 10057347 follows 10055f09 (NESynchronousServer.cpp) and 53 functions it doesn't use; end: next is 1005756d (static initialisers) after 2 functions of unknown file
+1005756d	100577af	group	PIMModule	its exported class between static initialisers; no path
+100577af	1005e6c4	dir	C:\sssi development\Low-Level Engine\Sound Engine\	its files' paths, in link order; exported classes SE*; the end by class only
+10057e33	10059737	file	C:\sssi development\Low-Level Engine\Sound Engine\SEConductor.cpp	its path (lines 48-488); start: 10057e33 follows 10057d69 (export:SECD) and 2 functions it doesn't use; end: next is 10059737 (static initialisers), and it uses 10059725 just before
+10059f88	1005d059	file	C:\sssi development\Low-Level Engine\Sound Engine\SESoundManager.cpp	its path (lines 198-2930); start: 10059f88 follows 10059f7b (export:SESMInstanceNode); end: next is 1005d059 (static initialisers)
+1005e868	1005eca6	group	timers (TMPoll, TMTimer)	exported classes TM*; no path
+1005eca6	1005f607	dir	C:\sssi development\Low-Level Engine\Thread System\	exported classes TS*; TSThread.cpp last
+1005f20b	1005f607	file	C:\sssi development\Low-Level Engine\Thread System\TSThread.cpp	its path (lines 46-381); start: 1005f20b follows 1005f17f (export:TSScheduler) and 2 functions it doesn't use; end: next is 1005f607 (export:U2DFractal)
+1005f607	10063987	dir	C:\sssi development\Low-Level Engine\Utilities\	UDataCompression.cpp inside; exported classes U2D* to UUGraph*
+100611cd	10061493	part	C:\sssi development\Low-Level Engine\Utilities\UDataCompression.cpp	its path (line 143); start: static initialisers from 10061175, then 4 functions (4 of unknown file); end: next is 100620cf (export:UGraphSeries) after 11 functions of unknown file
+10063987	1007dcc4	dir	C:\sssi development\Low-Level Engine\User Interface\	its files' paths, in link order; exported classes UI*
+1006f349	10073839	file	C:\sssi development\Low-Level Engine\User Interface\UIForm.cpp	its path (line 1749); start: static initialisers from 1006f349; end: next is 10073839 (export:UIFullBackground), and it uses 100737fb just before
+100769a4	100793c4	part	C:\sssi development\Low-Level Engine\User Interface\UIManager.cpp	its path (lines 68-1115); start: 100769a4 follows 100768e1 (export:UILRTiledBackground); UILRTiledBackground is used by it alone and may be its own; end: next is 100793c4 (export:UIMovie), and it uses 100793ab just before
+1007e158	10081630	group	more utilities (UReferenceCounter to UWideString)	exported classes; no path
+100816de	1009361f	group	the C runtime and libraries	from the operator new thunk; what is where is for config/lle/regions.tsv
