@@ -1,20 +1,367 @@
-// EEUnitClass: a kind of unit, made from a row of dbobjects. It isn't
-// decompiled yet: this is only what the tables need of it.
+// EEUnitClass: a kind of unit, made from a row of dbobjects. What its units do
+// in each state of their unit AI is here and in its subclasses, one for each
+// kind of movement or purpose (EEUC*.h); mClassType says which.
+//
+// A field from the row has the row's name (config/dat/fields.tsv), any other
+// is mUnknown<offset>. The numbers at the right are the offsets.
 #ifndef EE_EEUNITCLASS_H
 #define EE_EEUNITCLASS_H
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/U2DPoint.h"
+#include "../lle/UReferenceCounter.h"
+#include "../lle/UString.h"
+#include "EEUnitAction.h"
+
+#include <vector>
 
 class EEButtonObject;
+class EEComplexUnit;
+class EEGraphicEffect;
+class EEGraphicObject;
+class EEPhysicsModel;
+class EEPlayer;
+class EESoundObject;
+class EEUCUpgradeTable;
+class EEUnit;
+class EEUnitBehavior;
+class GE3DPoint;
+class GETransformation;
+struct DbObjectRow;
+struct Passable_0061e60c;
 
-class EEUnitClass {
+const S32 kUnitClassCount = 768;
+
+// dbobjects.class_type: which subclass is made
+enum {
+    kClassAmbient,
+    kClassResource,
+    kClassBuilding,
+    kClassAirplane,
+    kClassNaval,
+    kClassLand,
+    kClassLandCitizen,
+    kClassHelicopter,
+    kClassLand8,                       // an EEUCLand, too
+    kClassProjectile,
+    kClassSubmergedNaval,
+    kClassBomb,
+    kClassMissile,
+    kClassLandPriest,
+    kClassNavalPriest,
+    kClassLand15,                       // an EEUCLand, too
+    kClassLandTransport,
+    kClassHelicopterTransport,
+    kClassNavalTransport,
+    kClassBuilding19,                  // an EEUCBuilding, too
+    kClassTorpedo,
+    kClassNavalBuilding,
+    kClassNavalCitizen,
+    kClassLandMilitaryHero,
+    kClassMiningBuilding,
+    kClassGate,
+    kClassHelicopterPriest,
+    kClassSeaAnimal,
+    kClassAirAnimal,
+    kClassFortress,
+    kClassTypeCount
+};
+
+// EEUnitClass::mTerrain
+enum {
+    kUnitInAir = 1,
+    kUnitOnLand = 2,
+    kUnitOnWater = 4
+};
+
+class EEUnitClass : public UReferenceCounter {
 public:
-    static EEUnitClass *DAT_009418a0[768];      // by dbobjects.index; NULL for a deleted row
+    EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physicsModel);
+    virtual ~EEUnitClass();
+    virtual void FUN_00608392(GE3DPoint &point);
+    virtual void FUN_0060839e(GE3DPoint &point, U32 *x, U32 *y);    // the tile below a point, seen from the camera
+    virtual void FUN_006070b8(EEUnit *unit, std::vector<GE3DPoint> *path, bool); // smooths a path
+    virtual bool Slot10();
+    virtual void Slot14(EEUnit *container, EEUnit *unit);
+    virtual void FUN_00601e22(EEUnit *container, EEUnit *unit);
+    virtual void Slot1c(EEUnit *container, EEUnit *unit);
+    virtual void FUN_00601fc5(EEUnit *gate, EEUnit *unit);
+    virtual float FUN_00605655(EEComplexUnit *unit, GE3DPoint &point); // the height it should have there
+    virtual void FUN_0061e60c(EEUnit *unit, Passable_0061e60c &passable); // what kinds of tiles it can be on
+    virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
+    virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool, bool); // makes a unit
+    virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool, bool); // makes a unit
+    virtual EEUnit *FUN_0061e7ba(EEPlayer *player, U32 x, U32 y, GETransformation *transformation, bool); // makes a unit
+    virtual EEUnit *FUN_0061e99b(EEPlayer *player, float x, float y, GETransformation *transformation, bool); // makes a unit
+    virtual void FUN_00620687(EEComplexUnit *unit);
+    virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add); // the tiles around it
+    virtual bool Slot48();
+    virtual bool Slot4c(EEUnit *unit);
+    virtual void Slot50(EEUnit *unit);
+    virtual bool Slot54();
+    virtual bool FUN_00602d37(EEUnit *unit);
+    virtual bool FUN_006264ed();
+    virtual bool FUN_0062646d();
+    virtual bool FUN_00626487(EEUnit *unit);
+    virtual bool FUN_00605664();
+    virtual S32 FUN_00605692();
+    virtual S32 FUN_006264c1();
+    virtual void FUN_0061ad41(EEComplexUnit *unit);                 // enters its state
+    virtual void FUN_0062113b(EEComplexUnit *unit);                 // starts a unit
+    virtual void FUN_006211d7(EEUnit *unit);                        // starts a simple unit
+    virtual void FUN_006211ec(EEUnit *unit);                        // into the map's region
+    virtual void FUN_00621259(EEUnit *unit);                        // into its tile's list
+    virtual void FUN_006213d8(EEComplexUnit *unit, float distance);
+    virtual void FUN_006058a0(EEUnit *unit);
+    virtual void FUN_00622544(EEUnit *unit);                        // out of the map's region
+    virtual void FUN_006225d3(EEUnit *unit);                        // out of its tile's list
+    virtual void FUN_0062371e(EEComplexUnit *unit);
+    virtual bool FUN_0061b677(EEComplexUnit *unit, S32 trigger);    // whether a trigger of its state is true
+    virtual void FUN_00621544(EEPlayer *player);
+    virtual void FUN_00621605(EEPlayer *player);                    // loads its media
+    virtual bool FUN_00606109(EEComplexUnit *unit, float);
+    virtual void FUN_00623d3e(EEPlayer *player);
+    virtual void FUN_00623dff(EEPlayer *player);                    // lets go of its media
+    virtual void FUN_00604e69(EEComplexUnit *unit);                 // each tick
+    virtual void FUN_00606844(EEComplexUnit *unit);
+    virtual void FUN_0062462b(EEComplexUnit *unit);
+    virtual void FUN_00620122(EEUnit *unit);                        // it dies
+    virtual void FUN_00620207(EEComplexUnit *unit);
+    virtual void FUN_00620c31(EEComplexUnit *unit);                 // state GetNextMoveWaypoint
+    virtual void FUN_00621019(EEComplexUnit *unit);
+    virtual void FUN_006222a8(EEComplexUnit *unit);                 // state FindPath
+    virtual void FUN_006225e7(EEComplexUnit *unit);                 // state RepathAroundObstacle
+    virtual void FUN_00623450(EEComplexUnit *unit);
 
-    unsigned char mUnknown[0x3e0];
-    EEButtonObject *mButton;
-    unsigned char mUnknown3e4[0x244];
+    static void FUN_0062188d();                                     // makes them all
+    static void FUN_0062251a(EEUnitClass *unitClass);
+    EEUnitAction *FUN_00622017(S32 state);                          // NULL without
+    void FUN_00622501();                                            // one of its units is gone
+
+    static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
+    static std::vector<U32> DAT_00941890;                           // their indices, sorted by name
+
+    UString mScript;                            // 8  its .tai
+    UString mName;                              // 18  the row's
+    S32 mField_344;                             // 28
+    S32 mBuildTechs[200];                       // 2c  dbtechtree.id: mBuildTechCount of them
+    S32 mField_16c[9];                          // 34c  field_16c to field_18c
+    EEUnitActionMap *mActions;                  // 370  its script's states, by their numbers
+    EEGraphicEffect *mField_274;                // 374
+    EEGraphicEffect *mField_24c;                // 378
+    EEGraphicEffect *mField_250;                // 37c
+    EEGraphicEffect *mField_264;                // 380
+    EEGraphicEffect *mField_268;                // 384
+    EEGraphicEffect *mField_258;                // 388
+    EEGraphicEffect *mField_254;                // 38c
+    EEGraphicEffect *mField_25c;                // 390
+    EEGraphicEffect *mField_260;                // 394
+    EEGraphicEffect *mField_26c;                // 398
+    EEGraphicEffect *mField_270;                // 39c
+    EEGraphicEffect *mField_278;                // 3a0
+    EEGraphicEffect *mField_27c;                // 3a4
+    EEGraphicEffect *mField_280;                // 3a8
+    EEGraphicEffect *mField_284;                // 3ac
+    EEGraphicEffect *mField_288;                // 3b0
+    EEGraphicEffect *mField_28c;                // 3b4
+    EEGraphicEffect *mField_290;                // 3b8
+    EEGraphicEffect *mField_294;                // 3bc
+    EEGraphicEffect *mField_298;                // 3c0
+    EEGraphicEffect *mField_29c;                // 3c4
+    EEGraphicEffect *mField_2a0;                // 3c8
+    EEGraphicEffect *mField_2a4;                // 3cc
+    EEGraphicEffect *mField_2ac;                // 3d0
+    EEGraphicEffect *mField_2a8;                // 3d4
+    EEGraphicEffect *mField_2b0;                // 3d8
+    EEGraphicObject *mGraphic;                  // 3dc
+    EEButtonObject *mButton;                    // 3e0
+    EESoundObject *mField_150;                  // 3e4
+    EESoundObject *mField_154;                  // 3e8
+    EESoundObject *mField_158;                  // 3ec
+    EESoundObject *mField_15c;                  // 3f0
+    EESoundObject *mField_160;                  // 3f4
+    EESoundObject *mField_164;                  // 3f8
+    EEUnitClass *mField_dc;                     // 3fc
+    EEUnitClass *mField_324;                    // 400
+    EEUnitClass *mField_328;                    // 404
+    EEUnitClass *mField_384;                    // 408
+    EEPhysicsModel *mPhysicsModel;              // 40c  how it moves; NULL for a simple unit
+    EEUCUpgradeTable *mUpgrade;                 // 410
+    EEUnitBehavior *mBehavior;                  // 414
+    float mField_1d4;                           // 418
+    float mMinRange;                            // 41c
+    float mRange;                               // 420
+    float mAreaEffect;                          // 424
+    float mUnknown428;                          // 428  1
+    float mField_e8;                            // 42c  0 if it is tiny
+    float mSpeed;                               // 430
+    float mUnknown434;                          // 434  0
+    float mAcceleration;                        // 438
+    float mAngularAcceleration;                 // 43c
+    float mMaxAngularVelocity;                  // 440
+    float mUnknown444;                          // 444  1
+    float mTurretMaxAngularVelocity;            // 448
+    float mUnknown44c;                          // 44c  1
+    float mField_360;                           // 450
+    float mField_1cc;                           // 454
+    float mField_b0;                            // 458
+    float mField_b4;                            // 45c
+    float mLineOfSight;                         // 460  32 at most
+    float mField_1f4;                           // 464
+    float mField_1f8;                           // 468
+    S32 mField_1fc;                             // 46c
+    float mOuterCollisionSphere;                // 470
+    float mInnerCollisionSphere;                // 474
+    float mField_210;                           // 478  radians
+    S32 mField_220;                             // 47c
+    float mField_240;                           // 480
+    float mConversionPercent;                   // 484  1 for 100
+    float mField_354;                           // 488
+    float mField_358;                           // 48c
+    float mField_2c8;                           // 490  radians
+    float mField_35c;                           // 494
+    float mField_368;                           // 498  -20 for 0
+    float mField_3a0;                           // 49c
+    float mField_39c;                           // 4a0
+    float mField_398;                           // 4a4
+    float mField_3a4;                           // 4a8
+    float mField_3a8;                           // 4ac
+    S32 mIsComplex;                             // 4b0  its units are EEComplexUnit
+    S32 mClassType;                             // 4b4
+    U32 mIndex;                                 // 4b8
+    S32 mCombatReaction;                        // 4bc  always 0
+    S32 mField_bc;                              // 4c0
+    S32 mFamily;                                // 4c4
+    S32 mAmmoType;                              // 4c8
+    S32 mField_224;                             // 4cc
+    S32 mField_228;                             // 4d0
+    S32 mField_22c;                             // 4d4
+    S32 mField_230;                             // 4d8
+    U32 mUnknown4dc;                            // 4dc  flags, by the class type
+    S32 mTech;                                  // 4e0
+    S32 mField_340;                             // 4e4
+    S32 mField_7c;                              // 4e8
+    S32 mArmorShock;                            // 4ec
+    S32 mArmorArrow;                            // 4f0
+    S32 mArmorPierce;                           // 4f4
+    S32 mArmorGun;                              // 4f8
+    S32 mArmorLaser;                            // 4fc
+    S32 mArmorMissile;                          // 500
+    S32 mField_6c;                              // 504
+    S32 mEpoch;                                 // 508  its technology's
+    S32 mReloadTime;                            // 50c  ms
+    S32 mAttack;                                // 510
+    S32 mField_130;                             // 514  ms
+    S32 mTimes[7];                              // 518  ms: field_144, 140, 13c, 134, 148, 14c, 138
+    S32 mFlightTime;                            // 534  ms
+    S32 mLeadership;                            // 538
+    S32 mMaxObjectsCarried;                     // 53c
+    S32 mField_370;                             // 540  1 if it is 0 and it can attack
+    U32 mBuildTechCount;                        // 544
+    S32 mField_1a8;                             // 548  ms
+    S32 mField_1b0;                             // 54c
+    S32 mField_338;                             // 550
+    S32 mRepairRate;                            // 554
+    S32 mField_1ac;                             // 558
+    S32 mHitPoints;                             // 55c
+    S32 mNameString;                            // 560
+    S32 mField_1dc;                             // 564
+    S32 mField_198;                             // 568
+    S32 mField_19c;                             // 56c
+    S32 mCarryAmount;                           // 570
+    S32 mHealingPoints;                         // 574
+    S32 mField_1e4;                             // 578
+    S32 mField_38c;                             // 57c
+    S32 mPower;                                 // 580
+    S32 mField_21c;                             // 584
+    S32 mMissileDelayTime;                      // 588  ms
+    S32 mField_194;                             // 58c
+    S32 mField_330;                             // 590
+    S32 mField_320;                             // 594
+    S32 mField_32c;                             // 598
+    S32 mField_348;                             // 59c
+    S32 mAmmunition;                            // 5a0
+    S32 mUnitCount;                             // 5a4  those of it there are
+    U32 mUnknown5a8;                            // 5a8  when the last one was deleted
+    S32 mField_334;                             // 5ac
+    S32 mField_33c;                             // 5b0
+    S32 mField_34c;                             // 5b4
+    S32 mField_350;                             // 5b8
+    S32 mField_394;                             // 5bc
+    S32 mField_2f0;                             // 5c0
+    S32 mField_2f4;                             // 5c4
+    S32 mField_2f8;                             // 5c8
+    S32 mField_2fc;                             // 5cc
+    S32 mAnimal;                                // 5d0  dbanimals.index; 1000 for none
+    unsigned char mTerrain;                     // 5d4  kUnitInAir and so on
+    bool mUnknown5d5;                           // 5d5  true
+    bool mCanEnter[17];                         // 5d6  tiles of each terrain type: field_2dc on, 2dc again for 5
+    bool mAffectedByGravity;                    // 5e7
+    bool mField_218;                            // 5e8
+    bool mShootsHigh;                           // 5e9
+    bool mField_1b4;                            // 5ea
+    bool mField_1b5;                            // 5eb
+    bool mField_1b6;                            // 5ec
+    bool mField_1b7;                            // 5ed
+    bool mField_1b8;                            // 5ee
+    bool mField_1b9;                            // 5ef
+    bool mField_1ba;                            // 5f0
+    bool mField_1bb;                            // 5f1
+    bool mField_1bc;                            // 5f2
+    bool mField_1c8;                            // 5f3
+    bool mField_1c9;                            // 5f4
+    bool mField_b8;                             // 5f5
+    bool mField_3af;                            // 5f6
+    bool mField_219;                            // 5f7
+    bool mField_318;                            // 5f8
+    bool mInGame;                               // 5f9
+    bool mField_1a0;                            // 5fa
+    bool mField_249;                            // 5fb
+    bool mFireWhileMoving;                      // 5fc
+    bool mField_a8;                             // 5fd
+    bool mField_319;                            // 5fe
+    bool mBuildOnElevation;                     // 5ff
+    bool mField_37c;                            // 600
+    bool mField_1e9;                            // 601
+    bool mField_1e8;                            // 602
+    bool mField_1ea;                            // 603
+    bool mField_2e3;                            // 604
+    bool mField_381;                            // 605
+    bool mField_208;                            // 606
+    bool mField_234;                            // 607
+    bool mField_209;                            // 608
+    bool mField_245;                            // 609
+    bool mUnknown60a;                           // 60a  "Convert" in the dump of 005eb579
+    bool mUnknown60b;                           // 60b  the same
+    bool mField_244;                            // 60c
+    bool mField_246;                            // 60d
+    bool mField_37d;                            // 60e
+    bool mField_37e;                            // 60f
+    bool mField_37f;                            // 610
+    bool mField_380;                            // 611
+    bool mIsInSet9;                             // 612  EEUnitSetManager's
+    bool mField_248;                            // 613
+    bool mField_36c;                            // 614
+    bool mField_2eb;                            // 615
+    bool mField_2ec;                            // 616
+    bool mField_3ac;                            // 617
+    bool mField_3ae;                            // 618
+    bool mUnknown619;                           // 619  mField_198 is 3
+    bool mField_3b0;                            // 61a
+    bool mField_3ad;                            // 61b
+    bool mIsInSet71;                            // 61c  EEUnitSetManager's
+    bool mIsInSet6e;                            // 61d  EEUnitSetManager's
+    bool mUnknown61e;                           // 61e  a building that ships are made at?
+    bool mUnknown61f;                           // 61f  one of its technologies has the event 5
+    bool mIsProjectile;                         // 620  or a bomb, a missile, a torpedo
+    bool mUnknown621;                           // 621  one of mField_16c is 0x1d
+    bool mIsInSet38;                            // 622  EEUnitSetManager's
+    bool mUnknown623;                           // 623  one of mField_16c is 0x12, and its script has a state 8020
+    bool mIsInSet81;                            // 624  EEUnitSetManager's
+    bool mIsInSet86;                            // 625  EEUnitSetManager's
+    bool mIsInSet8a;                            // 626  EEUnitSetManager's
+    volatile bool mUnknown627;                  // 627  set while something's loaded
 };
 
 ASSERT_SIZE(EEUnitClass, 0x628);

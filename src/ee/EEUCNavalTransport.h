@@ -1,0 +1,32 @@
+// EEUCNavalTransport: a transport at sea (class type 18).
+#ifndef EE_EEUCNAVALTRANSPORT_H
+#define EE_EEUCNAVALTRANSPORT_H
+
+#include "EEUCTransport.h"
+#include "EEPhysicsModel.h"
+
+class EEUCNavalTransport : public EEUCTransport {
+public:
+    EEUCNavalTransport(DbObjectRow &row) : EEUCTransport(row, kPhysicsModelNaval) {}
+    virtual void FUN_00608392(GE3DPoint &point);
+    virtual void FUN_0060839e(GE3DPoint &point, U32 *x, U32 *y);
+    virtual void FUN_006070b8(EEUnit *unit, std::vector<GE3DPoint> *path, bool);
+    virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool, bool);
+    virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool, bool);
+    virtual void FUN_00621259(EEUnit *unit);
+    virtual void FUN_006213d8(EEComplexUnit *unit, float distance);
+    virtual void FUN_006225d3(EEUnit *unit);
+    virtual bool FUN_0061b677(EEComplexUnit *unit, S32 trigger);
+    virtual void FUN_00604e69(EEComplexUnit *unit);
+    virtual void FUN_00608e30(std::vector<EEUnit *> *units, EEUnit *container, U2DPoint<S32> *containerAt, U2DPoint<S32> *unitsAt);
+    virtual void FUN_00608e52(std::vector<EEUnit *> *units, const U2DPoint<S32> *near, U2DPoint<S32> *, U2DPoint<S32> *, U2DPoint<S32> *);
+    virtual bool FUN_00601e40(EEUnit *container, EEUnit *unit);
+    virtual bool FUN_00609095(EEUnit *container, EEUnit *unit);
+    virtual bool FUN_0060a15b(EEUnit *container, U32 x, U32 y);
+    virtual void FUN_0060a00f(U32, U32, U32, U32);
+    virtual void FUN_0060a2ed(EEComplexUnit *container, U32, U32);
+};
+
+ASSERT_SIZE(EEUCNavalTransport, 0x628);
+
+#endif

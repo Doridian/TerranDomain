@@ -8,3 +8,4 @@
 004d67ce	EEUCUpgradeTable::Create	tested	the original stores kUpgradeRepair's mStep twice, the compiler drops ours that is overwritten
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
+0062188d	EEUnitClass::FUN_0062188d	read	inlining: from the 17th class on the original calls the constructor of the base (EEUCTransport, EEUCLand, EEUCBuilding, EEUCBasicPriest ...) that ours has inline, and with it other registers and no ebp frame; same calls, constants and stores in the same order

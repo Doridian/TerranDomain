@@ -17,7 +17,6 @@ public:
     static S32 Create(FSFileSpec &file);
     static void DeleteAll();
 
-private:
     bool mField_6c;
     bool mField_71;
     bool mField_72;

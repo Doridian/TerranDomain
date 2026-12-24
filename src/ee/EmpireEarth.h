@@ -5,12 +5,15 @@
 
 #include "../common/Types.h"
 
+class EEDatabase;
+class EETechTree;
+class EEUIManager;
 class EEUserInterface;
+class FSPath;
 class NESynchronousCommunications;
 class RTSPhysics;
 class SEConductor;
 class SESoundManager;
-class EEUIManager;
 class UResourceFile;
 class UWideString;
 
@@ -18,7 +21,10 @@ extern RTSPhysics *gPhysicsThread;     // an EEPhysics
 extern SEConductor *DAT_00919844;
 extern SESoundManager *gSoundManager;
 extern S32 DAT_008abc80;                // 2000 as a game starts
-extern UResourceFile *gResource;               // the game's strings
+extern UResourceFile *gResource;               // the game's strings, Language.dll
+extern FSPath *DAT_0091978c;           // where the game's files are
+extern EETechTree DAT_00917de8;        // nobody's: for looking technologies up
+extern EEDatabase DAT_009182e8;        // dbobjects, while the unit classes are made
 extern EEUIManager *gUIManager;
 extern UWideString DAT_00919ae8;               // what went wrong while loading or saving
 extern U32 DAT_009193f0;                // the difficulty chosen for a campaign or scenario

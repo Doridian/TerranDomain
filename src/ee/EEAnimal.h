@@ -23,7 +23,6 @@ public:
     void FUN_004cf1f3();                            // unloads the graphics it lists
     EEUnitClass *FUN_004cfac7();
 
-private:
     std::vector<S32> mField_88;                     // those of field_88 to field_94 above 0
     std::vector<EEGraphicObject *> mGraphics;       // the other three
     // times are in milliseconds, in the table in seconds
