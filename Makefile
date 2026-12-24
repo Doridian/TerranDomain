@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check
 
 all: check
 
@@ -66,6 +66,11 @@ objects:
 objects-check:
 	python3 -I tools/objects.py --check
 
+# a module's exports and imports with the types their names carry, and a declaration
+# listing per exported class, into build/map/<module>/
+exports:
+	$(PY) tools/exports.py
+
 # our compiled functions against the original's: make compare OBJ=build/obj/foo.obj
 compare:
 	$(PY) tools/fcompare.py $(OBJ) $(if $(V),-v)
@@ -112,3 +117,4 @@ selftest: guard symbols-check objects-check
 	for f in tools/*.sh; do sh -n $$f; done
 	python3 -I -m py_compile tools/*.py
 	python3 -I tools/dat.py schema
+	python3 -I tools/test_names.py

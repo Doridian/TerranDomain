@@ -30,12 +30,507 @@
 0066c836	func	EERandomMap::CreateValidMap	its own message 008b9460 begins with the name
 0066d6ac	func	EERandomMap::Initialize	its own message 008b95bc begins with the name
 0066eb76	func	EERandomMap::PaintTiles	its own message 008b9604 begins with the name
+006836a0	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z	the linker's thunk: jmp [00824a08], the import of sxlrt233.dll
+006836a6	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z	the linker's thunk: jmp [00824a04], the import of sxlrt233.dll
+006836ac	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	the linker's thunk: jmp [008249f8], the import of sxlrt233.dll
 006836b2	func	_onexit	VC6's MSVCRT.LIB, atonexit.obj: the same bytes
 006836de	func	atexit	VC6's MSVCRT.LIB, atonexit.obj: the same bytes
+006836f0	func	??3@YAXPAX@Z	the linker's thunk: jmp [008246f4], the import of msvcrt.dll
 006836f6	func	??_Gtype_info@@UAEPAXI@Z	VC6's MSVCRT.LIB, ti_inst.obj: the same bytes; calls the import ~type_info
+00683712	func	_purecall	the linker's thunk: jmp [008246f0], the import of msvcrt.dll
+00683718	func	??2@YAPAXI@Z	the linker's thunk: jmp [008246ec], the import of msvcrt.dll
+00683720	func	__RTDynamicCast	the linker's thunk: jmp [008246e8], the import of msvcrt.dll
+00683726	func	strlen	the linker's thunk: jmp [008246e4], the import of msvcrt.dll
+0068372c	func	memcpy	the linker's thunk: jmp [008246dc], the import of msvcrt.dll
+00683732	func	memset	the linker's thunk: jmp [008246d8], the import of msvcrt.dll
+00683738	func	sqrt	the linker's thunk: jmp [008246d0], the import of msvcrt.dll
+0068373e	func	strcpy	the linker's thunk: jmp [008246ac], the import of msvcrt.dll
+00683744	func	fabs	the linker's thunk: jmp [00824684], the import of msvcrt.dll
 00683750	func	_chkstk	VC6's MSVCRT.LIB, chkstk.obj: the same bytes
+00683780	func	pow	the linker's thunk: jmp [00824680], the import of msvcrt.dll
+00683786	func	strcmp	the linker's thunk: jmp [00824660], the import of msvcrt.dll
+0068378c	func	memcmp	the linker's thunk: jmp [00824630], the import of msvcrt.dll
+00683792	func	abs	the linker's thunk: jmp [00824624], the import of msvcrt.dll
 00683798	func	WinMainCRTStartup	VC6's MSVCRT.LIB, crtexew.obj: the same bytes, and the entry point
+006838f6	func	_callnewh	the linker's thunk: jmp [00824618], the import of msvcrt.dll
+006838fc	func	__dllonexit	the linker's thunk: jmp [00824610], the import of msvcrt.dll
+00683902	func	??1type_info@@UAE@XZ	the linker's thunk: jmp [00824608], the import of msvcrt.dll
+00683908	func	_XcptFilter	the linker's thunk: jmp [00824600], the import of msvcrt.dll
+0068390e	func	_initterm	the linker's thunk: jmp [008245f0], the import of msvcrt.dll
 00683914	func	_setdefaultprecision	VC6's MSVCRT.LIB, fp8.obj: the same bytes
+0068392c	func	_controlfp	the linker's thunk: jmp [008245d4], the import of msvcrt.dll
+00683940	func	?SetSendToAllAndWaitMessageID@NEMessage@@UAEXK@Z	the linker's thunk: jmp [008231b0], the import of low-level engine.dll
+00683946	func	?GetSendToAllAndWaitMessageID@NEMessage@@UBE_NAAK@Z	the linker's thunk: jmp [008231b4], the import of low-level engine.dll
+0068394c	func	?GetCountsTowardsPlayerInputThrottle@NEMessage@@UBE_NXZ	the linker's thunk: jmp [008231b8], the import of low-level engine.dll
+00683952	func	?GetCanSendWhilePaused@NEMessage@@UBE_NXZ	the linker's thunk: jmp [008231bc], the import of low-level engine.dll
+00683958	func	?GetMessageLabel@NEMClientConnectionRequest@@UBEPADXZ	the linker's thunk: jmp [008231ec], the import of low-level engine.dll
+0068395e	func	?Execute@NEMClientConnectionRequest@@UAEXXZ	the linker's thunk: jmp [008231f0], the import of low-level engine.dll
+00683964	func	?IsResponse@NEMClientConnectionRequest@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [008231f4], the import of low-level engine.dll
+0068396a	func	?ImportMessage@NEMClientConnectionRequest@@UAEXPAE@Z	the linker's thunk: jmp [008231f8], the import of low-level engine.dll
+00683970	func	?ExportSize@NEMClientConnectionRequest@@UAEKXZ	the linker's thunk: jmp [008231fc], the import of low-level engine.dll
+00683976	func	?ExportMessage@NEMClientConnectionRequest@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [00823200], the import of low-level engine.dll
+0068397c	func	?GetIsAvailableToSend@NEMessage@@UBE_NXZ	the linker's thunk: jmp [00823204], the import of low-level engine.dll
+00683982	func	?UninitializeEvent@UIEvent@@MAEJXZ	the linker's thunk: jmp [00823208], the import of low-level engine.dll
+00683988	func	?InitializeEvent@UIEvent@@MAEJXZ	the linker's thunk: jmp [0082320c], the import of low-level engine.dll
+0068398e	func	?GetMessageLabel@NEMClientReconnectionRequest@@UBEPADXZ	the linker's thunk: jmp [008232a0], the import of low-level engine.dll
+00683994	func	?Execute@NEMClientReconnectionRequest@@UAEXXZ	the linker's thunk: jmp [008232a4], the import of low-level engine.dll
+0068399a	func	?IsResponse@NEMClientReconnectionRequest@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [008232a8], the import of low-level engine.dll
+006839a0	func	?ImportMessage@NEMClientReconnectionRequest@@UAEXPAE@Z	the linker's thunk: jmp [008232ac], the import of low-level engine.dll
+006839a6	func	?ExportSize@NEMClientReconnectionRequest@@UAEKXZ	the linker's thunk: jmp [008232b0], the import of low-level engine.dll
+006839ac	func	?ExportMessage@NEMClientReconnectionRequest@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [008232b4], the import of low-level engine.dll
+006839b2	func	?GetCountsTowardsPlayerInputThrottle@NEMClientReconnectionRequest@@UBE_NXZ	the linker's thunk: jmp [008232b8], the import of low-level engine.dll
+006839b8	func	?GetChecksum@FSRestorable@@UBEXAAVESChecksum@@@Z	the linker's thunk: jmp [008232ec], the import of low-level engine.dll
+006839be	func	?ProcessEvent@UIEPolledEvent@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the linker's thunk: jmp [00823340], the import of low-level engine.dll
+006839c4	func	?RepairPointers@FSRestorable@@UAEJKK@Z	the linker's thunk: jmp [008233c8], the import of low-level engine.dll
+006839ca	func	?StopThreads@NESynchronousClient@@UAEXXZ	the linker's thunk: jmp [00823424], the import of low-level engine.dll
+006839d0	func	?StartThreads@NESynchronousClient@@UAEXXZ	the linker's thunk: jmp [00823428], the import of low-level engine.dll
+006839d6	func	?SetCurrentCommunicationsTick@NESynchronousClient@@UAEXK@Z	the linker's thunk: jmp [0082342c], the import of low-level engine.dll
+006839dc	func	?SearchForGame@NESynchronousClient@@UAEJ_N@Z	the linker's thunk: jmp [00823430], the import of low-level engine.dll
+006839e2	func	?ProcessLocalUserInput@NESynchronousClient@@UAEJPAVNEMessage@@E@Z	the linker's thunk: jmp [00823434], the import of low-level engine.dll
+006839e8	func	?ProcessGuaranteedLocalUserInput@NESynchronousClient@@UAEJPAVNEMessage@@E@Z	the linker's thunk: jmp [00823438], the import of low-level engine.dll
+006839ee	func	?GetCurrentCommunicationsTick@NESynchronousClient@@UBEKXZ	the linker's thunk: jmp [0082343c], the import of low-level engine.dll
+006839f4	func	?Unlock@FSFileSpec@@UAEJXZ	the linker's thunk: jmp [00823454], the import of low-level engine.dll
+006839fa	func	?SetPosition@FSFileSpec@@UAEJJK_N@Z	the linker's thunk: jmp [00823458], the import of low-level engine.dll
+00683a00	func	?SetLength@FSFileSpec@@UAEJAAK_N@Z	the linker's thunk: jmp [0082345c], the import of low-level engine.dll
+00683a06	func	?Lock@FSFileSpec@@UAEJXZ	the linker's thunk: jmp [00823460], the import of low-level engine.dll
+00683a0c	func	?IsDirectory@FSFileSpec@@UBE_NXZ	the linker's thunk: jmp [00823464], the import of low-level engine.dll
+00683a12	func	?GetPosition@FSFileSpec@@UBEJAAJ@Z	the linker's thunk: jmp [00823468], the import of low-level engine.dll
+00683a18	func	?GetParentDirectory@FSFileSpec@@UBEXAAV1@@Z	the linker's thunk: jmp [0082346c], the import of low-level engine.dll
+00683a1e	func	?GetNextFile@FSFileSpec@@UAEJAAV1@@Z	the linker's thunk: jmp [00823470], the import of low-level engine.dll
+00683a24	func	?GetLength@FSFileSpec@@UBEJAAK@Z	the linker's thunk: jmp [00823474], the import of low-level engine.dll
+00683a2a	func	?GetFirstFile@FSFileSpec@@UAEJAAV1@@Z	the linker's thunk: jmp [00823478], the import of low-level engine.dll
+00683a30	func	?GetFirstFile@FSFileSpec@@UAEJABVUString@@AAV1@@Z	the linker's thunk: jmp [0082347c], the import of low-level engine.dll
+00683a36	func	?FOpen@FSFileSpec@@UAEJPAD@Z	the linker's thunk: jmp [00823480], the import of low-level engine.dll
+00683a3c	func	?DeleteDirectory@FSFileSpec@@UAEJXZ	the linker's thunk: jmp [00823484], the import of low-level engine.dll
+00683a42	func	?CreateDirectoryA@FSFileSpec@@UAEJXZ	the linker's thunk: jmp [00823488], the import of low-level engine.dll
+00683a48	func	?Write@FSFileSpec@@UAEJPBEKAAK@Z	the linker's thunk: jmp [0082348c], the import of low-level engine.dll
+00683a4e	func	?Write@FSFileSpec@@UAEJPBDKAAK@Z	the linker's thunk: jmp [00823490], the import of low-level engine.dll
+00683a54	func	?Write@FSFileSpec@@UAEJABK@Z	the linker's thunk: jmp [00823494], the import of low-level engine.dll
+00683a5a	func	?Write@FSFileSpec@@UAEJABJ@Z	the linker's thunk: jmp [00823498], the import of low-level engine.dll
+00683a60	func	?Write@FSFileSpec@@UAEJABG@Z	the linker's thunk: jmp [0082349c], the import of low-level engine.dll
+00683a66	func	?Write@FSFileSpec@@UAEJABF@Z	the linker's thunk: jmp [008234a0], the import of low-level engine.dll
+00683a6c	func	?Write@FSFileSpec@@UAEJABE@Z	the linker's thunk: jmp [008234a4], the import of low-level engine.dll
+00683a72	func	?Write@FSFileSpec@@UAEJABC@Z	the linker's thunk: jmp [008234a8], the import of low-level engine.dll
+00683a78	func	?Write@FSFileSpec@@UAEJABM@Z	the linker's thunk: jmp [008234ac], the import of low-level engine.dll
+00683a7e	func	?Write@FSFileSpec@@UAEJABN@Z	the linker's thunk: jmp [008234b0], the import of low-level engine.dll
+00683a84	func	?Write@FSFileSpec@@UAEJAB_N@Z	the linker's thunk: jmp [008234b4], the import of low-level engine.dll
+00683a8a	func	?SetVolume@FSBasicFile@@UAEXABVUString@@@Z	the linker's thunk: jmp [008234b8], the import of low-level engine.dll
+00683a90	func	?SetFile@FSBasicFile@@UAEXABVUString@@@Z	the linker's thunk: jmp [008234bc], the import of low-level engine.dll
+00683a96	func	?SetDirectory@FSBasicFile@@UAEXABVUString@@@Z	the linker's thunk: jmp [008234c0], the import of low-level engine.dll
+00683a9c	func	?Read@FSFileSpec@@UAEJPAEKAAK@Z	the linker's thunk: jmp [008234c4], the import of low-level engine.dll
+00683aa2	func	?Read@FSFileSpec@@UAEJPADKAAK@Z	the linker's thunk: jmp [008234c8], the import of low-level engine.dll
+00683aa8	func	?Read@FSFileSpec@@UAEJAAK@Z	the linker's thunk: jmp [008234cc], the import of low-level engine.dll
+00683aae	func	?Read@FSFileSpec@@UAEJAAJ@Z	the linker's thunk: jmp [008234d0], the import of low-level engine.dll
+00683ab4	func	?Read@FSFileSpec@@UAEJAAG@Z	the linker's thunk: jmp [008234d4], the import of low-level engine.dll
+00683aba	func	?Read@FSFileSpec@@UAEJAAF@Z	the linker's thunk: jmp [008234d8], the import of low-level engine.dll
+00683ac0	func	?Read@FSFileSpec@@UAEJAAE@Z	the linker's thunk: jmp [008234dc], the import of low-level engine.dll
+00683ac6	func	?Read@FSFileSpec@@UAEJAAC@Z	the linker's thunk: jmp [008234e0], the import of low-level engine.dll
+00683acc	func	?Read@FSFileSpec@@UAEJAAM@Z	the linker's thunk: jmp [008234e4], the import of low-level engine.dll
+00683ad2	func	?Read@FSFileSpec@@UAEJAAN@Z	the linker's thunk: jmp [008234e8], the import of low-level engine.dll
+00683ad8	func	?Read@FSFileSpec@@UAEJAA_N@Z	the linker's thunk: jmp [008234ec], the import of low-level engine.dll
+00683ade	func	?PushIndentHint@FSFile@@UAEXXZ	the linker's thunk: jmp [008234f0], the import of low-level engine.dll
+00683ae4	func	?PopIndentHint@FSFile@@UAEXXZ	the linker's thunk: jmp [008234f4], the import of low-level engine.dll
+00683aea	func	?Open@FSFileSpec@@UAEJK@Z	the linker's thunk: jmp [008234f8], the import of low-level engine.dll
+00683af0	func	?GetVolume@FSBasicFile@@UBEXAAVUString@@@Z	the linker's thunk: jmp [008234fc], the import of low-level engine.dll
+00683af6	func	?GetVolume@FSBasicFile@@UBEABVUString@@XZ	the linker's thunk: jmp [00823500], the import of low-level engine.dll
+00683afc	func	?GetIsOpen@FSFileSpec@@UBE_NXZ	the linker's thunk: jmp [00823504], the import of low-level engine.dll
+00683b02	func	?GetFile@FSBasicFile@@UBEXAAVUString@@@Z	the linker's thunk: jmp [00823508], the import of low-level engine.dll
+00683b08	func	?GetFile@FSBasicFile@@UBEABVUString@@XZ	the linker's thunk: jmp [0082350c], the import of low-level engine.dll
+00683b0e	func	?GetDirectory@FSBasicFile@@UBEXAAVUString@@@Z	the linker's thunk: jmp [00823510], the import of low-level engine.dll
+00683b14	func	?GetDirectory@FSBasicFile@@UBEABVUString@@XZ	the linker's thunk: jmp [00823514], the import of low-level engine.dll
+00683b1a	func	?Delete@FSBasicFile@@UAEJXZ	the linker's thunk: jmp [00823518], the import of low-level engine.dll
+00683b20	func	?Copy@FSFileSpec@@UAEJABVUString@@_N1@Z	the linker's thunk: jmp [0082351c], the import of low-level engine.dll
+00683b26	func	?Close@FSFileSpec@@UAEJXZ	the linker's thunk: jmp [00823520], the import of low-level engine.dll
+00683b2c	func	?Create@FSFileSpec@@UAEJXZ	the linker's thunk: jmp [00823524], the import of low-level engine.dll
+00683b32	func	?GetMessageLabel@NEMPhysicsTick@@UBEPADXZ	the linker's thunk: jmp [00823534], the import of low-level engine.dll
+00683b38	func	?Execute@NEMPhysicsTick@@UAEXXZ	the linker's thunk: jmp [00823538], the import of low-level engine.dll
+00683b3e	func	?IsResponse@NEMPhysicsTick@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [0082353c], the import of low-level engine.dll
+00683b44	func	?ImportMessage@NEMPhysicsTick@@UAEXPAE@Z	the linker's thunk: jmp [00823540], the import of low-level engine.dll
+00683b4a	func	?ExportSize@NEMPhysicsTick@@UAEKXZ	the linker's thunk: jmp [00823544], the import of low-level engine.dll
+00683b50	func	?ExportMessage@NEMPhysicsTick@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [00823548], the import of low-level engine.dll
+00683b56	func	?GetCountsTowardsPlayerInputThrottle@NEMPhysicsTick@@UBE_NXZ	the linker's thunk: jmp [0082354c], the import of low-level engine.dll
+00683b5c	func	?GetMessageLabel@NEMPlayerConnectionCheckResponse@@UBEPADXZ	the linker's thunk: jmp [00823558], the import of low-level engine.dll
+00683b62	func	?Execute@NEMPlayerConnectionCheckResponse@@UAEXXZ	the linker's thunk: jmp [0082355c], the import of low-level engine.dll
+00683b68	func	?IsResponse@NEMPlayerConnectionCheckResponse@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [00823560], the import of low-level engine.dll
+00683b6e	func	?ImportMessage@NEMPlayerConnectionCheckResponse@@UAEXPAE@Z	the linker's thunk: jmp [00823564], the import of low-level engine.dll
+00683b74	func	?ExportSize@NEMPlayerConnectionCheckResponse@@UAEKXZ	the linker's thunk: jmp [00823568], the import of low-level engine.dll
+00683b7a	func	?ExportMessage@NEMPlayerConnectionCheckResponse@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [0082356c], the import of low-level engine.dll
+00683b80	func	?GetCountsTowardsPlayerInputThrottle@NEMPlayerConnectionCheckResponse@@UBE_NXZ	the linker's thunk: jmp [00823570], the import of low-level engine.dll
+00683b86	func	?GetMessageLabel@NEMStartGame@@UBEPADXZ	the linker's thunk: jmp [0082359c], the import of low-level engine.dll
+00683b8c	func	?Execute@NEMStartGame@@UAEXXZ	the linker's thunk: jmp [008235a0], the import of low-level engine.dll
+00683b92	func	?IsResponse@NEMStartGame@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [008235a4], the import of low-level engine.dll
+00683b98	func	?ImportMessage@NEMStartGame@@UAEXPAE@Z	the linker's thunk: jmp [008235a8], the import of low-level engine.dll
+00683b9e	func	?ExportSize@NEMStartGame@@UAEKXZ	the linker's thunk: jmp [008235ac], the import of low-level engine.dll
+00683ba4	func	?ExportMessage@NEMStartGame@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [008235b0], the import of low-level engine.dll
+00683baa	func	?GetCountsTowardsPlayerInputThrottle@NEMStartGame@@UBE_NXZ	the linker's thunk: jmp [008235b4], the import of low-level engine.dll
+00683bb0	func	?StopThreads@NESynchronousServer@@UAEXXZ	the linker's thunk: jmp [008235dc], the import of low-level engine.dll
+00683bb6	func	?StartThreads@NESynchronousServer@@UAEXXZ	the linker's thunk: jmp [008235e0], the import of low-level engine.dll
+00683bbc	func	?SetCurrentCommunicationsTick@NESynchronousServer@@UAEXK@Z	the linker's thunk: jmp [008235e4], the import of low-level engine.dll
+00683bc2	func	?SearchForGame@NESynchronousServer@@UAEJ_N@Z	the linker's thunk: jmp [008235e8], the import of low-level engine.dll
+00683bc8	func	?ProcessLocalUserInput@NESynchronousServer@@UAEJPAVNEMessage@@E@Z	the linker's thunk: jmp [008235ec], the import of low-level engine.dll
+00683bce	func	?ProcessGuaranteedLocalUserInput@NESynchronousServer@@UAEJPAVNEMessage@@E@Z	the linker's thunk: jmp [008235f0], the import of low-level engine.dll
+00683bd4	func	?GetCurrentCommunicationsTick@NESynchronousServer@@UBEKXZ	the linker's thunk: jmp [008235f4], the import of low-level engine.dll
+00683bda	func	?GetMessageLabel@NEMClientConnectionRequestResponse@@UBEPADXZ	the linker's thunk: jmp [00823600], the import of low-level engine.dll
+00683be0	func	?Execute@NEMClientConnectionRequestResponse@@UAEXXZ	the linker's thunk: jmp [00823604], the import of low-level engine.dll
+00683be6	func	?IsResponse@NEMClientConnectionRequestResponse@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [00823608], the import of low-level engine.dll
+00683bec	func	?ImportMessage@NEMClientConnectionRequestResponse@@UAEXPAE@Z	the linker's thunk: jmp [0082360c], the import of low-level engine.dll
+00683bf2	func	?ExportSize@NEMClientConnectionRequestResponse@@UAEKXZ	the linker's thunk: jmp [00823610], the import of low-level engine.dll
+00683bf8	func	?ExportMessage@NEMClientConnectionRequestResponse@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [00823614], the import of low-level engine.dll
+00683bfe	func	?GetCountsTowardsPlayerInputThrottle@NEMClientConnectionRequestResponse@@UBE_NXZ	the linker's thunk: jmp [00823618], the import of low-level engine.dll
+00683c04	func	?GetMessageLabel@NEMXferStatus@@UBEPADXZ	the linker's thunk: jmp [0082364c], the import of low-level engine.dll
+00683c0a	func	?Execute@NEMXferStatus@@UAEXXZ	the linker's thunk: jmp [00823650], the import of low-level engine.dll
+00683c10	func	?IsResponse@NEMXferStatus@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [00823654], the import of low-level engine.dll
+00683c16	func	?ImportMessage@NEMXferStatus@@UAEXPAE@Z	the linker's thunk: jmp [00823658], the import of low-level engine.dll
+00683c1c	func	?ExportSize@NEMXferStatus@@UAEKXZ	the linker's thunk: jmp [0082365c], the import of low-level engine.dll
+00683c22	func	?ExportMessage@NEMXferStatus@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [00823660], the import of low-level engine.dll
+00683c28	func	?GetCountsTowardsPlayerInputThrottle@NEMXferStatus@@UBE_NXZ	the linker's thunk: jmp [00823664], the import of low-level engine.dll
+00683c2e	func	?GetTagID@FSPersistent@@UBEJXZ	the linker's thunk: jmp [008238f4], the import of low-level engine.dll
+00683c34	func	?SetPosition@FSMemoryFile@@UAEJJK_N@Z	the linker's thunk: jmp [00823a1c], the import of low-level engine.dll
+00683c3a	func	?Close@FSMemoryFile@@UAEJXZ	the linker's thunk: jmp [00823b68], the import of low-level engine.dll
+00683c40	func	?GetMessageLabel@NEMWorldDatabaseChecksumResponse@@UBEPADXZ	the linker's thunk: jmp [00823bbc], the import of low-level engine.dll
+00683c46	func	?Execute@NEMWorldDatabaseChecksumResponse@@UAEXXZ	the linker's thunk: jmp [00823bc0], the import of low-level engine.dll
+00683c4c	func	?IsResponse@NEMWorldDatabaseChecksumResponse@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [00823bc4], the import of low-level engine.dll
+00683c52	func	?ImportMessage@NEMWorldDatabaseChecksumResponse@@UAEXPAE@Z	the linker's thunk: jmp [00823bc8], the import of low-level engine.dll
+00683c58	func	?ExportSize@NEMWorldDatabaseChecksumResponse@@UAEKXZ	the linker's thunk: jmp [00823bcc], the import of low-level engine.dll
+00683c5e	func	?ExportMessage@NEMWorldDatabaseChecksumResponse@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [00823bd0], the import of low-level engine.dll
+00683c64	func	?MouseOver@UIButton@@MAEXXZ	the linker's thunk: jmp [00823c04], the import of low-level engine.dll
+00683c6a	func	?ButtonUp@UIButton@@MAEXXZ	the linker's thunk: jmp [00823c08], the import of low-level engine.dll
+00683c70	func	?ButtonDown@UIButton@@MAEXXZ	the linker's thunk: jmp [00823c0c], the import of low-level engine.dll
+00683c76	func	?UpdateKeyboard@UIButton@@UAEJXZ	the linker's thunk: jmp [00823c10], the import of low-level engine.dll
+00683c7c	func	?TabbedFrom@UIButton@@MAEXXZ	the linker's thunk: jmp [00823c14], the import of low-level engine.dll
+00683c82	func	?TabbedTo@UIButton@@MAEXXZ	the linker's thunk: jmp [00823c18], the import of low-level engine.dll
+00683c88	func	?SetLocation@UIButton@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823c1c], the import of low-level engine.dll
+00683c8e	func	?MouseRButtonUp@UIButton@@MAEJXZ	the linker's thunk: jmp [00823c20], the import of low-level engine.dll
+00683c94	func	?MouseRButtonDown@UIButton@@MAEJXZ	the linker's thunk: jmp [00823c24], the import of low-level engine.dll
+00683c9a	func	?MouseMove@UIButton@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00823c28], the import of low-level engine.dll
+00683ca0	func	?MouseLButtonUp@UIButton@@MAEJXZ	the linker's thunk: jmp [00823c2c], the import of low-level engine.dll
+00683ca6	func	?MouseLButtonDown@UIButton@@MAEJXZ	the linker's thunk: jmp [00823c30], the import of low-level engine.dll
+00683cac	func	?DrawTextA@UIButton@@UAEJXZ	the linker's thunk: jmp [00823c34], the import of low-level engine.dll
+00683cb2	func	?DrawPolygons@UIButton@@UAEJXZ	the linker's thunk: jmp [00823c38], the import of low-level engine.dll
+00683cb8	func	?CopyData@UIButton@@UAEJXZ	the linker's thunk: jmp [00823c3c], the import of low-level engine.dll
+00683cbe	func	?ChangeFont@UIButton@@UAEXPAVGEFont@@@Z	the linker's thunk: jmp [00823c40], the import of low-level engine.dll
+00683cc4	func	?ProcessEnterKey@UIEditBox@@MAEXXZ	the linker's thunk: jmp [00823c44], the import of low-level engine.dll
+00683cca	func	?ButtonDown@UIEditBox@@MAEXXZ	the linker's thunk: jmp [00823c48], the import of low-level engine.dll
+00683cd0	func	?UpdateTranslatedKey@UIEditBox@@UAEJPBDF@Z	the linker's thunk: jmp [00823c4c], the import of low-level engine.dll
+00683cd6	func	?UpdateKeyboard@UIEditBox@@UAEJXZ	the linker's thunk: jmp [00823c50], the import of low-level engine.dll
+00683cdc	func	?TabbedFrom@UIEditBox@@MAEXXZ	the linker's thunk: jmp [00823c54], the import of low-level engine.dll
+00683ce2	func	?TabbedTo@UIEditBox@@MAEXXZ	the linker's thunk: jmp [00823c58], the import of low-level engine.dll
+00683ce8	func	?SetRectangle@UIControl@@UAEXABVGERectangle@@@Z	the linker's thunk: jmp [00823c5c], the import of low-level engine.dll
+00683cee	func	?SetLocation@UIEditBox@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823c60], the import of low-level engine.dll
+00683cf4	func	?ReleaseCapturedKeyboard@UIEditBox@@UAEXXZ	the linker's thunk: jmp [00823c64], the import of low-level engine.dll
+00683cfa	func	?OpenIMECompositionString@UIEditBox@@UAEJXZ	the linker's thunk: jmp [00823c68], the import of low-level engine.dll
+00683d00	func	?MouseWheelTurned@UIControl@@UAEJJ@Z	the linker's thunk: jmp [00823c6c], the import of low-level engine.dll
+00683d06	func	?MouseRButtonUp@UIEditBox@@MAEJXZ	the linker's thunk: jmp [00823c70], the import of low-level engine.dll
+00683d0c	func	?MouseRButtonDown@UIEditBox@@MAEJXZ	the linker's thunk: jmp [00823c74], the import of low-level engine.dll
+00683d12	func	?MouseMove@UIEditBox@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00823c78], the import of low-level engine.dll
+00683d18	func	?MouseLButtonDoublePressed@UIEditBox@@MAEJXZ	the linker's thunk: jmp [00823c7c], the import of low-level engine.dll
+00683d1e	func	?MouseLButtonUp@UIEditBox@@MAEJXZ	the linker's thunk: jmp [00823c80], the import of low-level engine.dll
+00683d24	func	?MouseLButtonDown@UIEditBox@@MAEJXZ	the linker's thunk: jmp [00823c84], the import of low-level engine.dll
+00683d2a	func	?GetTabable@UIControl@@UBE_NXZ	the linker's thunk: jmp [00823c88], the import of low-level engine.dll
+00683d30	func	?GetIMEEnabled@UIEditBox@@UBE_NXZ	the linker's thunk: jmp [00823c8c], the import of low-level engine.dll
+00683d36	func	?DrawTextA@UIEditBox@@UAEJXZ	the linker's thunk: jmp [00823c90], the import of low-level engine.dll
+00683d3c	func	?DrawPolygons@UIEditBox@@UAEJXZ	the linker's thunk: jmp [00823c94], the import of low-level engine.dll
+00683d42	func	?CopyData@UIEditBox@@UAEJXZ	the linker's thunk: jmp [00823c98], the import of low-level engine.dll
+00683d48	func	?CloseIMECompositionString@UIEditBox@@UAEJXZ	the linker's thunk: jmp [00823c9c], the import of low-level engine.dll
+00683d4e	func	?ChangeFont@UIEditBox@@UAEXPAVGEFont@@@Z	the linker's thunk: jmp [00823ca0], the import of low-level engine.dll
+00683d54	func	?ChangeIMECompositionString@UIEditBox@@UAEJABVUWideString@@ABVUString@@K@Z	the linker's thunk: jmp [00823ca4], the import of low-level engine.dll
+00683d5a	func	?AddIMEResultString@UIEditBox@@UAEXABVUWideString@@@Z	the linker's thunk: jmp [00823ca8], the import of low-level engine.dll
+00683d60	func	?CheckScrollBar@UITextLabel@@MAEXXZ	the linker's thunk: jmp [00823cac], the import of low-level engine.dll
+00683d66	func	?RecomputeDisplayRange@UITextLabel@@UAEXXZ	the linker's thunk: jmp [00823cb0], the import of low-level engine.dll
+00683d6c	func	?AppendText@UITextLabel@@UAEXABVUWideString@@@Z	the linker's thunk: jmp [00823cb4], the import of low-level engine.dll
+00683d72	func	?DrawBorder@UIControl@@MAEJABVGERectangle@@K@Z	the linker's thunk: jmp [00823cb8], the import of low-level engine.dll
+00683d78	func	?UpdateTranslatedKey@UIControl@@UAEJPBDF@Z	the linker's thunk: jmp [00823cbc], the import of low-level engine.dll
+00683d7e	func	?UpdateKeyboard@UITextLabel@@UAEJXZ	the linker's thunk: jmp [00823cc0], the import of low-level engine.dll
+00683d84	func	?TabbedFrom@UITextLabel@@MAEXXZ	the linker's thunk: jmp [00823cc4], the import of low-level engine.dll
+00683d8a	func	?TabbedTo@UITextLabel@@MAEXXZ	the linker's thunk: jmp [00823cc8], the import of low-level engine.dll
+00683d90	func	?SetRectangle@UITextLabel@@UAEXABVGERectangle@@@Z	the linker's thunk: jmp [00823ccc], the import of low-level engine.dll
+00683d96	func	?SetLocation@UITextLabel@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823cd0], the import of low-level engine.dll
+00683d9c	func	?SetDisplayMode@UIControl@@UAEXK@Z	the linker's thunk: jmp [00823cd4], the import of low-level engine.dll
+00683da2	func	?SetDirty@UIControl@@UAEX_N@Z	the linker's thunk: jmp [00823cd8], the import of low-level engine.dll
+00683da8	func	?SetBgOpacity@UIControl@@UAEXM@Z	the linker's thunk: jmp [00823cdc], the import of low-level engine.dll
+00683dae	func	?SetBgColor@UIControl@@UAEXABVGEColor@@@Z	the linker's thunk: jmp [00823ce0], the import of low-level engine.dll
+00683db4	func	?ReleaseCapturedMouse@UIControl@@UAEXXZ	the linker's thunk: jmp [00823ce4], the import of low-level engine.dll
+00683dba	func	?ReleaseCapturedKeyboard@UIControl@@UAEXXZ	the linker's thunk: jmp [00823ce8], the import of low-level engine.dll
+00683dc0	func	?OpenIMECompositionString@UIControl@@UAEJXZ	the linker's thunk: jmp [00823cec], the import of low-level engine.dll
+00683dc6	func	?MouseWheelTurned@UITextLabel@@UAEJJ@Z	the linker's thunk: jmp [00823cf0], the import of low-level engine.dll
+00683dcc	func	?MouseRButtonUp@UITextLabel@@MAEJXZ	the linker's thunk: jmp [00823cf4], the import of low-level engine.dll
+00683dd2	func	?MouseRButtonDown@UITextLabel@@MAEJXZ	the linker's thunk: jmp [00823cf8], the import of low-level engine.dll
+00683dd8	func	?MouseMove@UITextLabel@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00823cfc], the import of low-level engine.dll
+00683dde	func	?MouseLButtonDoublePressed@UIControl@@UAEJXZ	the linker's thunk: jmp [00823d00], the import of low-level engine.dll
+00683de4	func	?MouseLButtonUp@UITextLabel@@MAEJXZ	the linker's thunk: jmp [00823d04], the import of low-level engine.dll
+00683dea	func	?MouseLButtonDown@UITextLabel@@MAEJXZ	the linker's thunk: jmp [00823d08], the import of low-level engine.dll
+00683df0	func	?HideControl@UIControl@@UAEXXZ	the linker's thunk: jmp [00823d0c], the import of low-level engine.dll
+00683df6	func	?GetType@UIControl@@UBEKXZ	the linker's thunk: jmp [00823d10], the import of low-level engine.dll
+00683dfc	func	?GetTabable@UITextLabel@@UBE_NXZ	the linker's thunk: jmp [00823d14], the import of low-level engine.dll
+00683e02	func	?GetIMEEnabled@UIControl@@UBE_NXZ	the linker's thunk: jmp [00823d18], the import of low-level engine.dll
+00683e08	func	?GetHelpString@UIControl@@UBE_NAAVUWideString@@@Z	the linker's thunk: jmp [00823d1c], the import of low-level engine.dll
+00683e0e	func	?DrawTextA@UITextLabel@@UAEJXZ	the linker's thunk: jmp [00823d20], the import of low-level engine.dll
+00683e14	func	?DrawPolygons@UITextLabel@@UAEJXZ	the linker's thunk: jmp [00823d24], the import of low-level engine.dll
+00683e1a	func	?CopyData@UITextLabel@@UAEJXZ	the linker's thunk: jmp [00823d28], the import of low-level engine.dll
+00683e20	func	?CloseIMECompositionString@UIControl@@UAEJXZ	the linker's thunk: jmp [00823d2c], the import of low-level engine.dll
+00683e26	func	?ChangeFont@UITextLabel@@UAEXPAVGEFont@@@Z	the linker's thunk: jmp [00823d30], the import of low-level engine.dll
+00683e2c	func	?ChangeIMECompositionString@UIControl@@UAEJABVUWideString@@ABVUString@@K@Z	the linker's thunk: jmp [00823d34], the import of low-level engine.dll
+00683e32	func	?AddIMEResultString@UIControl@@UAEXABVUWideString@@@Z	the linker's thunk: jmp [00823d38], the import of low-level engine.dll
+00683e38	func	?UnCheck@UIRadioButton@@MAEXXZ	the linker's thunk: jmp [00823d68], the import of low-level engine.dll
+00683e3e	func	?ButtonUp@UIRadioButton@@MAEXXZ	the linker's thunk: jmp [00823d6c], the import of low-level engine.dll
+00683e44	func	?TabbedFrom@UIRadioButton@@MAEXXZ	the linker's thunk: jmp [00823d70], the import of low-level engine.dll
+00683e4a	func	?TabbedTo@UIRadioButton@@MAEXXZ	the linker's thunk: jmp [00823d74], the import of low-level engine.dll
+00683e50	func	?SetLocation@UIRadioButton@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823d78], the import of low-level engine.dll
+00683e56	func	?MouseLButtonUp@UIRadioButton@@MAEJXZ	the linker's thunk: jmp [00823d7c], the import of low-level engine.dll
+00683e5c	func	?MouseLButtonDown@UIRadioButton@@MAEJXZ	the linker's thunk: jmp [00823d80], the import of low-level engine.dll
+00683e62	func	?GetType@UIRadioButton@@UBEKXZ	the linker's thunk: jmp [00823d84], the import of low-level engine.dll
+00683e68	func	?GetTabable@UIRadioButton@@UBE_NXZ	the linker's thunk: jmp [00823d88], the import of low-level engine.dll
+00683e6e	func	?DrawTextA@UIRadioButton@@UAEJXZ	the linker's thunk: jmp [00823d8c], the import of low-level engine.dll
+00683e74	func	?DrawPolygons@UIRadioButton@@UAEJXZ	the linker's thunk: jmp [00823d90], the import of low-level engine.dll
+00683e7a	func	?CopyData@UIRadioButton@@UAEJXZ	the linker's thunk: jmp [00823d94], the import of low-level engine.dll
+00683e80	func	?Check@UIRadioButton@@UAEXXZ	the linker's thunk: jmp [00823db0], the import of low-level engine.dll
+00683e86	func	?ChangeSelection@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823db4], the import of low-level engine.dll
+00683e8c	func	?ProcessUp@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823db8], the import of low-level engine.dll
+00683e92	func	?ProcessDown@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823dbc], the import of low-level engine.dll
+00683e98	func	?OpenListBox@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823dc0], the import of low-level engine.dll
+00683e9e	func	?CloseListBox@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823dc4], the import of low-level engine.dll
+00683ea4	func	?AddString@UIComboBox@@MAEJXZ	the linker's thunk: jmp [00823dc8], the import of low-level engine.dll
+00683eaa	func	?UpdateTranslatedKey@UIComboBox@@UAEJPBDF@Z	the linker's thunk: jmp [00823dcc], the import of low-level engine.dll
+00683eb0	func	?UpdateKeyboard@UIComboBox@@UAEJXZ	the linker's thunk: jmp [00823dd0], the import of low-level engine.dll
+00683eb6	func	?TabbedFrom@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823dd4], the import of low-level engine.dll
+00683ebc	func	?TabbedTo@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823dd8], the import of low-level engine.dll
+00683ec2	func	?SetLocation@UIComboBox@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823ddc], the import of low-level engine.dll
+00683ec8	func	?SetBgOpacity@UIComboBox@@UAEXM@Z	the linker's thunk: jmp [00823de0], the import of low-level engine.dll
+00683ece	func	?SetBgColor@UIComboBox@@UAEXABVGEColor@@@Z	the linker's thunk: jmp [00823de4], the import of low-level engine.dll
+00683ed4	func	?MouseWheelTurned@UIComboBox@@UAEJJ@Z	the linker's thunk: jmp [00823de8], the import of low-level engine.dll
+00683eda	func	?MouseRButtonUp@UIComboBox@@MAEJXZ	the linker's thunk: jmp [00823dec], the import of low-level engine.dll
+00683ee0	func	?MouseRButtonDown@UIComboBox@@MAEJXZ	the linker's thunk: jmp [00823df0], the import of low-level engine.dll
+00683ee6	func	?MouseMove@UIComboBox@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00823df4], the import of low-level engine.dll
+00683eec	func	?MouseLButtonUp@UIComboBox@@MAEJXZ	the linker's thunk: jmp [00823df8], the import of low-level engine.dll
+00683ef2	func	?MouseLButtonDown@UIComboBox@@MAEJXZ	the linker's thunk: jmp [00823dfc], the import of low-level engine.dll
+00683ef8	func	?HideControl@UIComboBox@@MAEXXZ	the linker's thunk: jmp [00823e00], the import of low-level engine.dll
+00683efe	func	?DrawTextA@UIComboBox@@UAEJXZ	the linker's thunk: jmp [00823e04], the import of low-level engine.dll
+00683f04	func	?DrawPolygons@UIComboBox@@UAEJXZ	the linker's thunk: jmp [00823e08], the import of low-level engine.dll
+00683f0a	func	?CopyData@UIComboBox@@UAEJXZ	the linker's thunk: jmp [00823e0c], the import of low-level engine.dll
+00683f10	func	?ChangeFont@UIControl@@UAEXPAVGEFont@@@Z	the linker's thunk: jmp [00823e10], the import of low-level engine.dll
+00683f16	func	?MouseOver@UICheckBox@@MAEXXZ	the linker's thunk: jmp [00823e1c], the import of low-level engine.dll
+00683f1c	func	?ButtonUp@UICheckBox@@MAEXXZ	the linker's thunk: jmp [00823e20], the import of low-level engine.dll
+00683f22	func	?ButtonDown@UICheckBox@@MAEXXZ	the linker's thunk: jmp [00823e24], the import of low-level engine.dll
+00683f28	func	?TabbedFrom@UICheckBox@@MAEXXZ	the linker's thunk: jmp [00823e28], the import of low-level engine.dll
+00683f2e	func	?TabbedTo@UICheckBox@@MAEXXZ	the linker's thunk: jmp [00823e2c], the import of low-level engine.dll
+00683f34	func	?SetLocation@UICheckBox@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823e30], the import of low-level engine.dll
+00683f3a	func	?MouseRButtonUp@UICheckBox@@MAEJXZ	the linker's thunk: jmp [00823e34], the import of low-level engine.dll
+00683f40	func	?MouseRButtonDown@UICheckBox@@MAEJXZ	the linker's thunk: jmp [00823e38], the import of low-level engine.dll
+00683f46	func	?MouseMove@UICheckBox@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00823e3c], the import of low-level engine.dll
+00683f4c	func	?MouseLButtonUp@UICheckBox@@MAEJXZ	the linker's thunk: jmp [00823e40], the import of low-level engine.dll
+00683f52	func	?MouseLButtonDown@UICheckBox@@MAEJXZ	the linker's thunk: jmp [00823e44], the import of low-level engine.dll
+00683f58	func	?GetType@UICheckBox@@UBEKXZ	the linker's thunk: jmp [00823e48], the import of low-level engine.dll
+00683f5e	func	?DrawTextA@UICheckBox@@UAEJXZ	the linker's thunk: jmp [00823e4c], the import of low-level engine.dll
+00683f64	func	?DrawPolygons@UICheckBox@@UAEJXZ	the linker's thunk: jmp [00823e50], the import of low-level engine.dll
+00683f6a	func	?CopyData@UICheckBox@@UAEJXZ	the linker's thunk: jmp [00823e54], the import of low-level engine.dll
+00683f70	func	?ChangeRange@UISlider@@MAEXK@Z	the linker's thunk: jmp [00823e70], the import of low-level engine.dll
+00683f76	func	?ButtonUp@UISlider@@MAEXXZ	the linker's thunk: jmp [00823e74], the import of low-level engine.dll
+00683f7c	func	?ButtonDown@UISlider@@MAEXXZ	the linker's thunk: jmp [00823e78], the import of low-level engine.dll
+00683f82	func	?UpdateKeyboard@UISlider@@UAEJXZ	the linker's thunk: jmp [00823e7c], the import of low-level engine.dll
+00683f88	func	?TabbedFrom@UISlider@@MAEXXZ	the linker's thunk: jmp [00823e80], the import of low-level engine.dll
+00683f8e	func	?TabbedTo@UISlider@@MAEXXZ	the linker's thunk: jmp [00823e84], the import of low-level engine.dll
+00683f94	func	?SetLocation@UISlider@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823e88], the import of low-level engine.dll
+00683f9a	func	?MouseRButtonUp@UISlider@@MAEJXZ	the linker's thunk: jmp [00823e8c], the import of low-level engine.dll
+00683fa0	func	?MouseRButtonDown@UISlider@@MAEJXZ	the linker's thunk: jmp [00823e90], the import of low-level engine.dll
+00683fa6	func	?MouseMove@UISlider@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00823e94], the import of low-level engine.dll
+00683fac	func	?MouseLButtonUp@UISlider@@MAEJXZ	the linker's thunk: jmp [00823e98], the import of low-level engine.dll
+00683fb2	func	?MouseLButtonDown@UISlider@@MAEJXZ	the linker's thunk: jmp [00823e9c], the import of low-level engine.dll
+00683fb8	func	?GetTabable@UISlider@@UBE_NXZ	the linker's thunk: jmp [00823ea0], the import of low-level engine.dll
+00683fbe	func	?DrawTextA@UIControl@@UAEJXZ	the linker's thunk: jmp [00823ea4], the import of low-level engine.dll
+00683fc4	func	?DrawPolygons@UISlider@@UAEJXZ	the linker's thunk: jmp [00823ea8], the import of low-level engine.dll
+00683fca	func	?CopyData@UISlider@@UAEJXZ	the linker's thunk: jmp [00823eac], the import of low-level engine.dll
+00683fd0	func	?ProcessEvent@UIESliderChange@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the linker's thunk: jmp [00823eb0], the import of low-level engine.dll
+00683fd6	func	?ProcessUp@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823ee4], the import of low-level engine.dll
+00683fdc	func	?ProcessHome@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823ee8], the import of low-level engine.dll
+00683fe2	func	?ProcessEnd@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823eec], the import of low-level engine.dll
+00683fe8	func	?ProcessDown@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823ef0], the import of low-level engine.dll
+00683fee	func	?GetNumLines@?$UIListBox@VUWideString@@@@MBEKXZ	the linker's thunk: jmp [00823ef4], the import of low-level engine.dll
+00683ff4	func	?ButtonUp@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823ef8], the import of low-level engine.dll
+00683ffa	func	?ButtonDown@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823efc], the import of low-level engine.dll
+00684000	func	?DeleteLine@?$UIListBox@VUWideString@@@@UAEXK@Z	the linker's thunk: jmp [00823f00], the import of low-level engine.dll
+00684006	func	?DeleteAllEntries@?$UIListBox@VUWideString@@@@UAEXXZ	the linker's thunk: jmp [00823f04], the import of low-level engine.dll
+0068400c	func	?ClearSelection@?$UIListBox@VUWideString@@@@UAEXXZ	the linker's thunk: jmp [00823f08], the import of low-level engine.dll
+00684012	func	?ChangeSelectionIndex@?$UIListBox@VUWideString@@@@UAEXK_N0@Z	the linker's thunk: jmp [00823f0c], the import of low-level engine.dll
+00684018	func	?AppendStringArray@?$UIListBox@VUWideString@@@@UAEXAAV?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@@Z	the linker's thunk: jmp [00823f10], the import of low-level engine.dll
+0068401e	func	?AppendLine@?$UIListBox@VUWideString@@@@UAEXABVUWideString@@@Z	the linker's thunk: jmp [00823f14], the import of low-level engine.dll
+00684024	func	?UpdateTranslatedKey@UILBString@@UAEJPBDF@Z	the linker's thunk: jmp [00823f18], the import of low-level engine.dll
+0068402a	func	?UpdateKeyboard@?$UIListBox@VUWideString@@@@UAEJXZ	the linker's thunk: jmp [00823f1c], the import of low-level engine.dll
+00684030	func	?TabbedFrom@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823f20], the import of low-level engine.dll
+00684036	func	?TabbedTo@?$UIListBox@VUWideString@@@@MAEXXZ	the linker's thunk: jmp [00823f24], the import of low-level engine.dll
+0068403c	func	?SetLocation@?$UIListBox@VUWideString@@@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823f28], the import of low-level engine.dll
+00684042	func	?MouseWheelTurned@?$UIListBox@VUWideString@@@@UAEJJ@Z	the linker's thunk: jmp [00823f2c], the import of low-level engine.dll
+00684048	func	?MouseRButtonUp@?$UIListBox@VUWideString@@@@MAEJXZ	the linker's thunk: jmp [00823f30], the import of low-level engine.dll
+0068404e	func	?MouseRButtonDown@?$UIListBox@VUWideString@@@@MAEJXZ	the linker's thunk: jmp [00823f34], the import of low-level engine.dll
+00684054	func	?MouseMove@?$UIListBox@VUWideString@@@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00823f38], the import of low-level engine.dll
+0068405a	func	?MouseLButtonDoublePressed@?$UIListBox@VUWideString@@@@MAEJXZ	the linker's thunk: jmp [00823f3c], the import of low-level engine.dll
+00684060	func	?MouseLButtonUp@?$UIListBox@VUWideString@@@@MAEJXZ	the linker's thunk: jmp [00823f40], the import of low-level engine.dll
+00684066	func	?MouseLButtonDown@?$UIListBox@VUWideString@@@@MAEJXZ	the linker's thunk: jmp [00823f44], the import of low-level engine.dll
+0068406c	func	?DrawTextA@UILBString@@UAEJXZ	the linker's thunk: jmp [00823f48], the import of low-level engine.dll
+00684072	func	?DrawPolygons@?$UIListBox@VUWideString@@@@UAEJXZ	the linker's thunk: jmp [00823f4c], the import of low-level engine.dll
+00684078	func	?CopyData@UILBString@@UAEJXZ	the linker's thunk: jmp [00823f50], the import of low-level engine.dll
+0068407e	func	?ButtonUp@UITriStateCheckBox@@MAEXXZ	the linker's thunk: jmp [00823fa0], the import of low-level engine.dll
+00684084	func	?TabbedFrom@UITriStateCheckBox@@MAEXXZ	the linker's thunk: jmp [00823fa4], the import of low-level engine.dll
+0068408a	func	?TabbedTo@UITriStateCheckBox@@MAEXXZ	the linker's thunk: jmp [00823fa8], the import of low-level engine.dll
+00684090	func	?SetLocation@UITriStateCheckBox@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823fac], the import of low-level engine.dll
+00684096	func	?GetType@UITriStateCheckBox@@UBEKXZ	the linker's thunk: jmp [00823fb0], the import of low-level engine.dll
+0068409c	func	?DrawTextA@UITriStateCheckBox@@UAEJXZ	the linker's thunk: jmp [00823fb4], the import of low-level engine.dll
+006840a2	func	?DrawPolygons@UITriStateCheckBox@@UAEJXZ	the linker's thunk: jmp [00823fb8], the import of low-level engine.dll
+006840a8	func	?CopyData@UITriStateCheckBox@@UAEJXZ	the linker's thunk: jmp [00823fbc], the import of low-level engine.dll
+006840ae	func	?SetLocation@UIControl@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [00823fec], the import of low-level engine.dll
+006840b4	func	?SetRectangle@UIForm@@MAEXABVGERectangle@@@Z	the linker's thunk: jmp [0082400c], the import of low-level engine.dll
+006840ba	func	?DrawTextA@UIForm@@MAEJXZ	the linker's thunk: jmp [00824010], the import of low-level engine.dll
+006840c0	func	?UpdateTranslatedKey@UIForm@@UAEJPBDF@Z	the linker's thunk: jmp [00824014], the import of low-level engine.dll
+006840c6	func	?UpdateInformation@UIForm@@UAEXXZ	the linker's thunk: jmp [00824018], the import of low-level engine.dll
+006840cc	func	?SetHelpTextPopupLocation@UIForm@@UAEXXZ	the linker's thunk: jmp [0082401c], the import of low-level engine.dll
+006840d2	func	?RelayoutForm@UIForm@@UAEXABVGERectangle@@@Z	the linker's thunk: jmp [00824020], the import of low-level engine.dll
+006840d8	func	?OpenIMECompositionString@UIForm@@UAEJXZ	the linker's thunk: jmp [00824024], the import of low-level engine.dll
+006840de	func	?Deactivate@UIForm@@UAEXXZ	the linker's thunk: jmp [00824028], the import of low-level engine.dll
+006840e4	func	?CloseIMECompositionString@UIForm@@UAEJXZ	the linker's thunk: jmp [0082402c], the import of low-level engine.dll
+006840ea	func	?ChangeIMECompositionString@UIForm@@UAEJABVUWideString@@ABVUString@@K@Z	the linker's thunk: jmp [00824030], the import of low-level engine.dll
+006840f0	func	?AddIMEResultString@UIForm@@UAEXABVUWideString@@@Z	the linker's thunk: jmp [00824034], the import of low-level engine.dll
+006840f6	func	?Activate@UIForm@@UAEXXZ	the linker's thunk: jmp [00824038], the import of low-level engine.dll
+006840fc	func	?CopyData@UIForm@@MAEJXZ	the linker's thunk: jmp [0082407c], the import of low-level engine.dll
+00684102	func	?UnloadBackground@UIFullBackground@@UAEJXZ	the linker's thunk: jmp [00824080], the import of low-level engine.dll
+00684108	func	?DrawBackground@UIFullBackground@@UAEJABVGERectangle@@@Z	the linker's thunk: jmp [00824084], the import of low-level engine.dll
+0068410e	func	?LoadBackground@UIFullBackground@@UAEJABUGETextureDescription@@@Z	the linker's thunk: jmp [00824088], the import of low-level engine.dll
+00684114	func	?DrawPolygons@UIForm@@MAEJXZ	the linker's thunk: jmp [0082409c], the import of low-level engine.dll
+0068411a	func	?UpdateKeyboard@UIForm@@UAEJXZ	the linker's thunk: jmp [008240a4], the import of low-level engine.dll
+00684120	func	?UpdateMouse@UIForm@@UAEJXZ	the linker's thunk: jmp [008240a8], the import of low-level engine.dll
+00684126	func	?DrawPolygons@UIControl@@UAEJXZ	the linker's thunk: jmp [008240ac], the import of low-level engine.dll
+0068412c	func	?CopyData@UIControl@@UAEJXZ	the linker's thunk: jmp [008240b0], the import of low-level engine.dll
+00684132	func	?CloseSearchHandle@FSMemoryFile@@UAEXXZ	the linker's thunk: jmp [008240dc], the import of low-level engine.dll
+00684138	func	?Unlock@FSMemoryFile@@UAEJXZ	the linker's thunk: jmp [008240e0], the import of low-level engine.dll
+0068413e	func	?SetLength@FSMemoryFile@@UAEJAAK_N@Z	the linker's thunk: jmp [008240e4], the import of low-level engine.dll
+00684144	func	?Lock@FSMemoryFile@@UAEJXZ	the linker's thunk: jmp [008240e8], the import of low-level engine.dll
+0068414a	func	?IsDirectory@FSMemoryFile@@UBE_NXZ	the linker's thunk: jmp [008240ec], the import of low-level engine.dll
+00684150	func	?GetPosition@FSMemoryFile@@UBEJAAJ@Z	the linker's thunk: jmp [008240f0], the import of low-level engine.dll
+00684156	func	?GetParentDirectory@FSMemoryFile@@UBEXAAVFSFileSpec@@@Z	the linker's thunk: jmp [008240f4], the import of low-level engine.dll
+0068415c	func	?GetNextFile@FSMemoryFile@@UAEJAAVFSFileSpec@@@Z	the linker's thunk: jmp [008240f8], the import of low-level engine.dll
+00684162	func	?GetLength@FSMemoryFile@@UBEJAAK@Z	the linker's thunk: jmp [008240fc], the import of low-level engine.dll
+00684168	func	?GetFirstFile@FSMemoryFile@@UAEJAAVFSFileSpec@@@Z	the linker's thunk: jmp [00824100], the import of low-level engine.dll
+0068416e	func	?GetFirstFile@FSMemoryFile@@UAEJABVUString@@AAVFSFileSpec@@@Z	the linker's thunk: jmp [00824104], the import of low-level engine.dll
+00684174	func	?FOpen@FSMemoryFile@@UAEJPAD@Z	the linker's thunk: jmp [00824108], the import of low-level engine.dll
+0068417a	func	?DeleteDirectory@FSMemoryFile@@UAEJXZ	the linker's thunk: jmp [0082410c], the import of low-level engine.dll
+00684180	func	?Write@FSMemoryFile@@UAEJPBEKAAK@Z	the linker's thunk: jmp [00824110], the import of low-level engine.dll
+00684186	func	?Write@FSMemoryFile@@UAEJPBDKAAK@Z	the linker's thunk: jmp [00824114], the import of low-level engine.dll
+0068418c	func	?Write@FSMemoryFile@@UAEJABK@Z	the linker's thunk: jmp [00824118], the import of low-level engine.dll
+00684192	func	?Write@FSMemoryFile@@UAEJABJ@Z	the linker's thunk: jmp [0082411c], the import of low-level engine.dll
+00684198	func	?Write@FSMemoryFile@@UAEJABG@Z	the linker's thunk: jmp [00824120], the import of low-level engine.dll
+0068419e	func	?Write@FSMemoryFile@@UAEJABF@Z	the linker's thunk: jmp [00824124], the import of low-level engine.dll
+006841a4	func	?Write@FSMemoryFile@@UAEJABE@Z	the linker's thunk: jmp [00824128], the import of low-level engine.dll
+006841aa	func	?Write@FSMemoryFile@@UAEJABC@Z	the linker's thunk: jmp [0082412c], the import of low-level engine.dll
+006841b0	func	?Write@FSMemoryFile@@UAEJABM@Z	the linker's thunk: jmp [00824130], the import of low-level engine.dll
+006841b6	func	?Write@FSMemoryFile@@UAEJABN@Z	the linker's thunk: jmp [00824134], the import of low-level engine.dll
+006841bc	func	?Write@FSMemoryFile@@UAEJAB_N@Z	the linker's thunk: jmp [00824138], the import of low-level engine.dll
+006841c2	func	?Read@FSMemoryFile@@UAEJPAEKAAK@Z	the linker's thunk: jmp [0082413c], the import of low-level engine.dll
+006841c8	func	?Read@FSMemoryFile@@UAEJPADKAAK@Z	the linker's thunk: jmp [00824140], the import of low-level engine.dll
+006841ce	func	?Read@FSMemoryFile@@UAEJAAK@Z	the linker's thunk: jmp [00824144], the import of low-level engine.dll
+006841d4	func	?Read@FSMemoryFile@@UAEJAAJ@Z	the linker's thunk: jmp [00824148], the import of low-level engine.dll
+006841da	func	?Read@FSMemoryFile@@UAEJAAG@Z	the linker's thunk: jmp [0082414c], the import of low-level engine.dll
+006841e0	func	?Read@FSMemoryFile@@UAEJAAF@Z	the linker's thunk: jmp [00824150], the import of low-level engine.dll
+006841e6	func	?Read@FSMemoryFile@@UAEJAAE@Z	the linker's thunk: jmp [00824154], the import of low-level engine.dll
+006841ec	func	?Read@FSMemoryFile@@UAEJAAC@Z	the linker's thunk: jmp [00824158], the import of low-level engine.dll
+006841f2	func	?Read@FSMemoryFile@@UAEJAAM@Z	the linker's thunk: jmp [0082415c], the import of low-level engine.dll
+006841f8	func	?Read@FSMemoryFile@@UAEJAAN@Z	the linker's thunk: jmp [00824160], the import of low-level engine.dll
+006841fe	func	?Read@FSMemoryFile@@UAEJAA_N@Z	the linker's thunk: jmp [00824164], the import of low-level engine.dll
+00684204	func	?Open@FSMemoryFile@@UAEJK@Z	the linker's thunk: jmp [00824168], the import of low-level engine.dll
+0068420a	func	?GetIsOpen@FSMemoryFile@@UBE_NXZ	the linker's thunk: jmp [0082416c], the import of low-level engine.dll
+00684210	func	?Delete@FSMemoryFile@@UAEJXZ	the linker's thunk: jmp [00824170], the import of low-level engine.dll
+00684216	func	?Copy@FSMemoryFile@@UAEJABVUString@@_N1@Z	the linker's thunk: jmp [00824174], the import of low-level engine.dll
+0068421c	func	?Create@FSMemoryFile@@UAEJXZ	the linker's thunk: jmp [00824178], the import of low-level engine.dll
+00684222	func	?UpdateKeyboard@UIBitmap@@UAEJXZ	the linker's thunk: jmp [0082418c], the import of low-level engine.dll
+00684228	func	?TabbedFrom@UIBitmap@@MAEXXZ	the linker's thunk: jmp [00824190], the import of low-level engine.dll
+0068422e	func	?TabbedTo@UIBitmap@@MAEXXZ	the linker's thunk: jmp [00824194], the import of low-level engine.dll
+00684234	func	?MouseRButtonUp@UIBitmap@@MAEJXZ	the linker's thunk: jmp [00824198], the import of low-level engine.dll
+0068423a	func	?MouseRButtonDown@UIBitmap@@MAEJXZ	the linker's thunk: jmp [0082419c], the import of low-level engine.dll
+00684240	func	?MouseMove@UIBitmap@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [008241a0], the import of low-level engine.dll
+00684246	func	?MouseLButtonUp@UIBitmap@@MAEJXZ	the linker's thunk: jmp [008241a4], the import of low-level engine.dll
+0068424c	func	?MouseLButtonDown@UIBitmap@@MAEJXZ	the linker's thunk: jmp [008241a8], the import of low-level engine.dll
+00684252	func	?DrawTextA@UIBitmap@@UAEJXZ	the linker's thunk: jmp [008241ac], the import of low-level engine.dll
+00684258	func	?DrawPolygons@UIBitmap@@UAEJXZ	the linker's thunk: jmp [008241b0], the import of low-level engine.dll
+0068425e	func	?CopyData@UIBitmap@@UAEJXZ	the linker's thunk: jmp [008241b4], the import of low-level engine.dll
+00684264	func	?UpdateKeyboard@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [008241e0], the import of low-level engine.dll
+0068426a	func	?TabbedFrom@UIScrollBar@@UAEXXZ	the linker's thunk: jmp [008241e4], the import of low-level engine.dll
+00684270	func	?TabbedTo@UIScrollBar@@UAEXXZ	the linker's thunk: jmp [008241e8], the import of low-level engine.dll
+00684276	func	?SetLocation@UIScrollBar@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [008241ec], the import of low-level engine.dll
+0068427c	func	?SetBgOpacity@UIScrollBar@@UAEXM@Z	the linker's thunk: jmp [008241f0], the import of low-level engine.dll
+00684282	func	?SetBgColor@UIScrollBar@@UAEXABVGEColor@@@Z	the linker's thunk: jmp [008241f4], the import of low-level engine.dll
+00684288	func	?MouseRButtonUp@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [008241f8], the import of low-level engine.dll
+0068428e	func	?MouseRButtonDown@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [008241fc], the import of low-level engine.dll
+00684294	func	?MouseMove@UIScrollBar@@UAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00824200], the import of low-level engine.dll
+0068429a	func	?MouseLButtonUp@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [00824204], the import of low-level engine.dll
+006842a0	func	?MouseLButtonDown@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [00824208], the import of low-level engine.dll
+006842a6	func	?GetTabable@UIScrollBar@@UBE_NXZ	the linker's thunk: jmp [0082420c], the import of low-level engine.dll
+006842ac	func	?DrawTextA@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [00824210], the import of low-level engine.dll
+006842b2	func	?DrawPolygons@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [00824214], the import of low-level engine.dll
+006842b8	func	?CopyData@UIScrollBar@@UAEJXZ	the linker's thunk: jmp [00824218], the import of low-level engine.dll
+006842be	func	?SetBitmapTexture@UIBFull@@UAEXPAVGETexture@@KK@Z	the linker's thunk: jmp [0082423c], the import of low-level engine.dll
+006842c4	func	?UnloadBackground@UIBFull@@UAEJXZ	the linker's thunk: jmp [00824240], the import of low-level engine.dll
+006842ca	func	?RelayoutBackground@UIBackground@@UAEXXZ	the linker's thunk: jmp [00824244], the import of low-level engine.dll
+006842d0	func	?Open@UIBackground@@UAEXXZ	the linker's thunk: jmp [00824248], the import of low-level engine.dll
+006842d6	func	?Close@UIBackground@@UAEXXZ	the linker's thunk: jmp [0082424c], the import of low-level engine.dll
+006842dc	func	?GetMessageLabel@NEMClientDisconnectionNotification@@UBEPADXZ	the linker's thunk: jmp [00824298], the import of low-level engine.dll
+006842e2	func	?Execute@NEMClientDisconnectionNotification@@UAEXXZ	the linker's thunk: jmp [0082429c], the import of low-level engine.dll
+006842e8	func	?IsResponse@NEMClientDisconnectionNotification@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [008242a0], the import of low-level engine.dll
+006842ee	func	?ImportMessage@NEMClientDisconnectionNotification@@UAEXPAE@Z	the linker's thunk: jmp [008242a4], the import of low-level engine.dll
+006842f4	func	?ExportSize@NEMClientDisconnectionNotification@@UAEKXZ	the linker's thunk: jmp [008242a8], the import of low-level engine.dll
+006842fa	func	?ExportMessage@NEMClientDisconnectionNotification@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [008242ac], the import of low-level engine.dll
+00684300	func	?GetMessageLabel@NEMClientRequestPause@@UBEPADXZ	the linker's thunk: jmp [008242c0], the import of low-level engine.dll
+00684306	func	?Execute@NEMClientRequestPause@@UAEXXZ	the linker's thunk: jmp [008242c4], the import of low-level engine.dll
+0068430c	func	?IsResponse@NEMClientRequestPause@@UAE_NPAVNEMessage@@@Z	the linker's thunk: jmp [008242c8], the import of low-level engine.dll
+00684312	func	?ImportMessage@NEMClientRequestPause@@UAEXPAE@Z	the linker's thunk: jmp [008242cc], the import of low-level engine.dll
+00684318	func	?ExportSize@NEMClientRequestPause@@UAEKXZ	the linker's thunk: jmp [008242d0], the import of low-level engine.dll
+0068431e	func	?ExportMessage@NEMClientRequestPause@@UAEXPAPAEAAK@Z	the linker's thunk: jmp [008242d4], the import of low-level engine.dll
+00684324	func	?UpdateKeyboard@UIStatusBar@@UAEJXZ	the linker's thunk: jmp [008242f0], the import of low-level engine.dll
+0068432a	func	?TabbedFrom@UIStatusBar@@MAEXXZ	the linker's thunk: jmp [008242f4], the import of low-level engine.dll
+00684330	func	?TabbedTo@UIStatusBar@@MAEXXZ	the linker's thunk: jmp [008242f8], the import of low-level engine.dll
+00684336	func	?SetLocation@UIStatusBar@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [008242fc], the import of low-level engine.dll
+0068433c	func	?MouseRButtonUp@UIStatusBar@@MAEJXZ	the linker's thunk: jmp [00824300], the import of low-level engine.dll
+00684342	func	?MouseRButtonDown@UIStatusBar@@MAEJXZ	the linker's thunk: jmp [00824304], the import of low-level engine.dll
+00684348	func	?MouseMove@UIStatusBar@@MAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00824308], the import of low-level engine.dll
+0068434e	func	?MouseLButtonUp@UIStatusBar@@MAEJXZ	the linker's thunk: jmp [0082430c], the import of low-level engine.dll
+00684354	func	?MouseLButtonDown@UIStatusBar@@MAEJXZ	the linker's thunk: jmp [00824310], the import of low-level engine.dll
+0068435a	func	?GetTabable@UIStatusBar@@UBE_NXZ	the linker's thunk: jmp [00824314], the import of low-level engine.dll
+00684360	func	?DrawTextA@UIStatusBar@@UAEJXZ	the linker's thunk: jmp [00824318], the import of low-level engine.dll
+00684366	func	?DrawPolygons@UIStatusBar@@UAEJXZ	the linker's thunk: jmp [0082431c], the import of low-level engine.dll
+0068436c	func	?CopyData@UIStatusBar@@UAEJXZ	the linker's thunk: jmp [00824320], the import of low-level engine.dll
+00684372	func	?ChangeFont@UIStatusBar@@UAEXPAVGEFont@@@Z	the linker's thunk: jmp [00824324], the import of low-level engine.dll
+00684378	func	?DrawStrectchedBackground@UIBitmapBackground@@UAEJABVGERectangle@@0@Z	the linker's thunk: jmp [00824408], the import of low-level engine.dll
+0068437e	func	?UnloadBackground@UIBitmapBackground@@UAEJXZ	the linker's thunk: jmp [0082440c], the import of low-level engine.dll
+00684384	func	?LoadBackground@UIBitmapBackground@@UAEJXZ	the linker's thunk: jmp [00824410], the import of low-level engine.dll
+0068438a	func	?DrawBackground@UIForm@@MAEJABVGERectangle@@@Z	the linker's thunk: jmp [0082445c], the import of low-level engine.dll
+00684390	func	?UpdateUI@UIManager@@UAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [008244ac], the import of low-level engine.dll
+00684396	func	?OpenIMECompositionString@UIManager@@UAEJXZ	the linker's thunk: jmp [008244b0], the import of low-level engine.dll
+0068439c	func	?OpenIMECandidateWindow@UIManager@@UAEJXZ	the linker's thunk: jmp [008244b4], the import of low-level engine.dll
+006843a2	func	?CloseIMECompositionString@UIManager@@UAEJXZ	the linker's thunk: jmp [008244b8], the import of low-level engine.dll
+006843a8	func	?CloseIMECandidateWindow@UIManager@@UAEJXZ	the linker's thunk: jmp [008244bc], the import of low-level engine.dll
+006843ae	func	?ChangeIMECompositionString@UIManager@@UAEJABVUWideString@@ABVUString@@K@Z	the linker's thunk: jmp [008244c0], the import of low-level engine.dll
+006843b4	func	?ChangeIMECandidateWindow@UIManager@@UAEJABUUIIMECandidateList@@@Z	the linker's thunk: jmp [008244c4], the import of low-level engine.dll
+006843ba	func	?ZoomOut@UIGraph@@UAEXXZ	the linker's thunk: jmp [008244ec], the import of low-level engine.dll
+006843c0	func	?ZoomIn@UIGraph@@UAEXABVGE2DPoint@@@Z	the linker's thunk: jmp [008244f0], the import of low-level engine.dll
+006843c6	func	?UpdateMouse@UIGraph@@UAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [008244f4], the import of low-level engine.dll
+006843cc	func	?SetGraph@UIGraph@@UAEXABVUGraph@@@Z	the linker's thunk: jmp [008244f8], the import of low-level engine.dll
+006843d2	func	?SetFont@UIGraph@@UAEXPAVGEFont@@@Z	the linker's thunk: jmp [008244fc], the import of low-level engine.dll
+006843d8	func	?GetGraph@UIGraph@@UBEABVUGraph@@XZ	the linker's thunk: jmp [00824500], the import of low-level engine.dll
+006843de	func	?DrawTitleText@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824504], the import of low-level engine.dll
+006843e4	func	?DrawGridText@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824508], the import of low-level engine.dll
+006843ea	func	?DrawYAxisText@UIGraph@@UAEJXZ	the linker's thunk: jmp [0082450c], the import of low-level engine.dll
+006843f0	func	?DrawXAxisText@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824510], the import of low-level engine.dll
+006843f6	func	?UpdateKeyboard@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824514], the import of low-level engine.dll
+006843fc	func	?TabbedFrom@UIGraph@@UAEXXZ	the linker's thunk: jmp [00824518], the import of low-level engine.dll
+00684402	func	?TabbedTo@UIGraph@@UAEXXZ	the linker's thunk: jmp [0082451c], the import of low-level engine.dll
+00684408	func	?MouseRButtonUp@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824520], the import of low-level engine.dll
+0068440e	func	?MouseRButtonDown@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824524], the import of low-level engine.dll
+00684414	func	?MouseMove@UIGraph@@UAEJABVGE2DPoint@@@Z	the linker's thunk: jmp [00824528], the import of low-level engine.dll
+0068441a	func	?MouseLButtonUp@UIGraph@@UAEJXZ	the linker's thunk: jmp [0082452c], the import of low-level engine.dll
+00684420	func	?MouseLButtonDown@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824530], the import of low-level engine.dll
+00684426	func	?DrawTextA@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824534], the import of low-level engine.dll
+0068442c	func	?CopyData@UIGraph@@UAEJXZ	the linker's thunk: jmp [00824538], the import of low-level engine.dll
+00684432	func	ImmReleaseContext	the linker's thunk: jmp [008230a4], the import of imm32.dll
+00684438	func	ImmGetCandidateListA	the linker's thunk: jmp [008230a8], the import of imm32.dll
+0068443e	func	ImmGetContext	the linker's thunk: jmp [008230ac], the import of imm32.dll
+00684444	func	ImmGetCompositionStringA	the linker's thunk: jmp [008230b0], the import of imm32.dll
+0068444a	func	ImmSetOpenStatus	the linker's thunk: jmp [008230b4], the import of imm32.dll
 007e9370	func	png_get_valid	libpng 1.0.12, pngget.c: matches byte for byte (make libs-check)
 007e9390	func	png_get_rowbytes	libpng 1.0.12, pngget.c: matches byte for byte (make libs-check)
 007e93b0	func	png_get_IHDR	libpng 1.0.12, pngget.c: matches byte for byte (make libs-check)
@@ -356,12 +851,21 @@
 00801770	func	jpeg_idct_2x2	libjpeg 6b, jidctred.c: matches byte for byte (make libs-check)
 008019a0	func	jpeg_idct_1x1	libjpeg 6b, jidctred.c: matches byte for byte (make libs-check)
 008019e0	func	inflate_fast	zlib 1.1.3, inffast.c: matches byte for byte (make libs-check)
+00801d70	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z	the linker's thunk: jmp [008249c4], the import of sxlrt233.dll
+00801d76	func	??Hstd@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z	the linker's thunk: jmp [008249c8], the import of sxlrt233.dll
+00801d7c	func	??Hstd@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z	the linker's thunk: jmp [008249cc], the import of sxlrt233.dll
+00801d82	func	??Hstd@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z	the linker's thunk: jmp [008249d8], the import of sxlrt233.dll
+00801d8e	func	_CxxThrowException	the linker's thunk: jmp [00824784], the import of msvcrt.dll
 00801d94	func	??_M@YGXPAXIHP6EX0@Z@Z	VC6's MSVCRT.LIB, ehvecdtr.obj: the same bytes (the EH vector destructor iterator)
 00801e14	func	?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z	VC6's MSVCRT.LIB, ehvecdtr.obj: the same bytes
 00801e72	func	?ArrayUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z	VC6's MSVCRT.LIB, ehvecdtr.obj: the same bytes
 00801e88	func	??_L@YGXPAXIHP6EX0@Z1@Z	VC6's MSVCRT.LIB, ehvecctr.obj: the same bytes (the EH vector constructor iterator)
+00801f0a	func	_setjmp3	the linker's thunk: jmp [00824724], the import of msvcrt.dll
 00801f20	func	_allmul	VC6's MSVCRT.LIB, llmul.obj: the same bytes
 00801f60	func	_allshr	VC6's MSVCRT.LIB, llshr.obj: the same bytes
+00801f82	func	_CIpow	the linker's thunk: jmp [00824718], the import of msvcrt.dll
+00801f90	func	__WSAFDIsSet	the linker's thunk: jmp [0082491c], the import of wsock32.dll
+00801f96	func	ImmGetCompositionStringW	the linker's thunk: jmp [008230b8], the import of imm32.dll
 00840b8c	data	png_libpng_ver	libpng 1.0.12, pngread.c: what png_create_read_struct refers to
 00840ba8	data	png_IHDR	libpng 1.0.12, pngread.c: what png_read_info refers to
 00840bb0	data	png_IDAT	libpng 1.0.12, pngread.c: what png_read_info refers to

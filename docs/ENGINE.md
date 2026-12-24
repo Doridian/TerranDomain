@@ -1,0 +1,188 @@
+# The low-level engine's interface
+
+`Low-Level Engine.dll` (`lle`) exports 4432 names, all but a few with MSVC's
+mangling, which holds a member's class, access, constness, calling
+convention, return and parameter types. With the RTTI that's most of its
+headers. This is what the names show, and an order to decompile it in.
+
+    make exports MOD=lle      # build/map/lle/: exports, imports, slots, sizes, classes/*.h
+    tools/demangle.py NAME    # one name's declaration
+
+| file in `build/map/x/` | what |
+| --- | --- |
+| `exports.tsv`, `imports.tsv` | address or slot, mangled name, declaration; for imports how often `.text` names the slot |
+| `classes/X.h` | a class's bases, size, virtual functions in slot order (pure ones as a derived class declares them), other members, statics |
+| `slots.tsv` | every slot of an exported vtable, with its function's name |
+| `sizes.tsv` | sizes of 124 classes |
+
+`make analyze` puts the types into Ghidra (`tools/signatures.py`): signatures,
+a structure of the right size per class, typed vtables, and in `ee` the
+imports and the 1500 or so virtual functions that override one of `lle`'s.
+
+## How it's found and checked
+
+- **The demangler** agrees with `llvm-undname` on 4756 names, every C++ name
+  the modules export or import. The one other the linker cut at 512
+  characters (`UReferenceCounter::sReferenceDebugInfo`).
+- **The signatures**: what each function pops (`ret N`) is what its name says,
+  for all 4133 in `lle` where that can be read, and all of `dx7`'s and `dx7tnl`'s.
+- **Folding.** The linker folded equal functions (`/OPT:ICF`): the 4432 names
+  are at 3585 addresses, and 45 names share one empty `ret`. Such a function
+  is `shared_<address>` in Ghidra, with only what all its names agree on.
+- **Slots.** An override has its base's slot, name and parameters, so the
+  classes of a family together name a slot even where folding made it
+  ambiguous. 1910 of 1985 slots have one name. Of the slots that classes of
+  other modules inherit, 3799 import the function that the slot's name says;
+  the 3 others are overrides that only call another function.
+- **Sizes** are from the vector deleting destructors (`??_E`), which VC6 makes
+  for an exported class: they step through an array. All 80 that
+  `classes.tsv` has too, from `operator new`, are the same.
+- **What isn't known**: names of parameters and fields; 44 slots, all pure, that no
+  class exports a function for (nearly all of `NESynchronousClient` and
+  `NESynchronousServer`, whose implementations are `ee`'s); and which slot is
+  which for a few pairs, 31 slots (`slots.tsv` lists both names).
+
+## Subsystems
+
+Bytes are those of the functions next to a class's exports in `.text`, so
+they're approximate. "ee" is how many of the names `ee` imports, and how
+often its code names them.
+
+| prefix | classes | exported names | bytes | ee: names, uses | what |
+| --- | --- | --- | --- | --- | --- |
+| `U`, `U2D` | 15 | 330 | 29k | 112, 7062 | utilities |
+| `UM`, `UE` | 1 | 21 | 4k | 13, 224 | math; encryption of strings and codes |
+| `ES` | 5 | 55 | 9k | 14, 411 | errors, assertions, checksums, profiling |
+| `TS`, `TM` | 8 | 98 | 4k | 42, 898 | threads and locks; time and timers |
+| `FS` | 11 | 321 | 31k | 148, 833 | files, archives, persistence |
+| `PIM` | 1 | 14 | 1k | 5, 9 | plug-ins |
+| `IS` | 8 | 137 | 11k | 2, 3 | keyboard and mouse (DirectInput) |
+| `GE` | 44 | 1161 | 171k | 265, 3195 | geometry, models, terrain, textures, the renderer's interface |
+| `SE` | 7 | 245 | 31k | 45, 253 | sound, music, CD audio |
+| `NE` | 41 | 739 | 54k | 130, 455 | lockstep client and server, messages |
+| `UI` | 47 | 1295 | 134k | 511, 3858 | forms, controls, events |
+
+The rest of the 595k: about 73k is libraries and the runtime, from
+`lle:10081662` on (`config/lle/regions.tsv`), and the others aren't next to one
+class's exports. What follows is from names and signatures, so a role may be
+off where no code was read.
+
+**U.** `UString` (16 bytes) and `UWideString` (20; multibyte text, despite its
+name: it's made from a `char *` and calls `_mbslen`), the two most used
+classes of all. `UReferenceCounter` (8 bytes, a vtable and a count) is the
+base of 12 classes here and 217 of `ee`'s directly. `UResourceFile` reads
+`Language.dll`'s strings, `URegistry` the settings. `URandom`,
+`U2DFractal`, `UDataCompression` (over PKWARE's DCL), `UGraph` (the
+statistics' series), `U2DSparseArray...`, and the templates `UList`,
+`UMemoryPool` and `U2DPoint`.
+
+**ES.** `ESVerify` is the assertion, with the source file and line: 357 places in
+`ee`. `ESChecksum` with its entries compares the state of the machines in a
+game. `ESProfile` times code, `ESCallerLog` and `ESDumpStack` log who called.
+
+**TS, TM.** `TSScheduler` with `TSThread`, `TSEvent`, `TSCriticalSection`,
+`TSReadWriteLock` and `TSLockable`; `TMTimer`, `TMPoll`, `TMGetTime`.
+
+**FS.** `FSFile` is the abstract file of 40 slots: a `Read` and a `Write` per
+type. `FSBasicFile`, `FSFileSpec` (a file by its path) and `FSMemoryFile` go
+from it. `FSArchive` is the `.ssa` archive ([FORMATS.md](FORMATS.md)),
+`FSPath` the search path over directories and archives. `FSRestorable`,
+`FSPersistent`, `FSPersistentList` and `FSChunk` are the saved game's.
+
+**IS.** `ISDevice` (keyboard, mouse) has `ISEntity`s: keys, buttons, axes. The
+UI is their only user but for its set-up.
+
+**GE.** The math (`GEVector`, `GE3DPoint`, `GETransformation`, the most used,
+`GEBoundingBox`, `GEQuaternion`, `GERectangle`, `GERhombus`);
+`GEModel`, `GEModelManager` and `GEPhysicalModel` with the `GELOD` classes
+for its levels of detail; `GETerrainMesh`, 51k of code and an object of 1.5 MB;
+textures, bitmaps, fonts and text. `GERasterizer` (78 slots), `GEScreen`,
+`GESurface`, `GEMovie`, `GEVertexArray` and `GEPolygonArray` are the
+interface that a renderer implements.
+
+**SE.** `SESoundManager` (samples, a pool of `SESMInstanceNode`), `SEMixer` (the
+plug-in), `SEConductor` and `SEScore` (music, through COM: `CoCreateInstance`), `SECD`
+(MCI).
+
+**NE.** `NESynchronousCommunications` is the base of the lockstep client and
+server, which `EEClient` and `EEServer` derive from. A command is an
+`NEMessage` (12 slots; `NEM` here, `EEM` in `ee`). `NEProtocol` is the
+plug-in, `NERecordPlayback` records messages, timestamped, and plays them back,
+`NELagLossSimulator` is for testing with a bad connection.
+
+**UI.** `UIManager` has `UIForm`s, a form `UIControl`s, a control's trigger a
+`UIEvent`, of which `ee` derives 369. Buttons, lists, combo and edit boxes,
+sliders, labels, graphs and movies derive from `UIControl`, the backgrounds from
+`UIBackground`. `UIControlsTable`, `UIFontTable` and `UIBackgroundTable` read
+the definitions from files.
+
+Most used by `ee`, by uses: `UWideString` 2806, `UString` 1624,
+`UReferenceCounter` 1188, `GETransformation` 971, `UResourceFile` 563,
+`UIEvent` 527, `UIControl` 484, `UIComboBox` 428, `UIManager` 407,
+`UIForm` 366, `UITextLabel` 329, `FSFileSpec` 308.
+
+## How ee uses it
+
+`ee` calls all of it through the import table (`call [slot]`), so its headers
+said `__declspec(dllimport)`. Its 477 `jmp [slot]` thunks for `lle` are only
+for vtables: a derived class's inherited slots. They're in
+`config/ee/symbols.tsv`, with the 27 of other DLLs.
+
+It also uses 19 private members of `lle`'s classes, which only code in the
+headers can: inline functions, such as `PIMModule::GetFirstModule`
+(it uses `sType`, `sDirectory` and `GetModule`) and `UIManager`'s that read
+`sLMouseButton`. 127 protected ones are from derived classes.
+
+**`ee` has no copies of `lle`'s inline functions.** VC6 expands an inline member
+of a `dllimport` class or calls the export, and never compiles one of its
+own (tried at `/O1`, `/O2` and `/Ob0`). `ee` does have functions with the same
+bytes as an exported one, such as `ee:00453baf` and
+`GERectangle::Extend`; they're another class's of the same shape, so
+they get no name from this. The template `UIListBox` is the clear case: four
+more instances of it, over other types, are `ee`'s own.
+
+## The plug-ins
+
+A plug-in is a DLL that exports three C functions, `PIMGetName` (a
+`UString`), `PIMGetType` and `PIMIsValid`, and then those of its type.
+`PIMModule::GetModule` (`lle:100575d2`) loads every `*.dll` of a directory in
+turn, and keeps one whose `PIMGetType` is the type looked for.
+`PIMModule::GetEntry` is `GetProcAddress`.
+
+| type | who looks for it | exports | in ours | becomes |
+| --- | --- | --- | --- | --- |
+| `'rast'` | `GEInitialize` | `RPIMGetRasterizer` | `dx7`, `dx7tnl` | a `GERasterizer`: C++ from there on |
+| `'ntwk'` | `NEInitialize` | 30 `NPIM*` | `tcp` | an `NEProtocol`, which calls them |
+| `' snd'` | `SEInitialize` | 30 `SPIM*` | `mss` | an `SEMixer`, which calls them |
+| `'rmap'` | `ee:0066d4bc`, `0066d771` | 11 `EERMPIM*` | `rmap` | `ee`'s own |
+
+An export without mangling says nothing of its parameters: they're to be read
+from the code on both sides. For the port, these four interfaces are where
+SDL3 and a modern renderer go in. The renderers derive from `lle`'s abstract
+classes, and `dx7` exports those (`DX7Rasterizer`, `DX7Screen`, `DX7Surface`,
+`DX7Movie`, the vertex and polygon arrays), so the pure slots have names.
+
+## An order for decompiling
+
+Leaves first, by the calls between classes' exported functions. Except where
+noted, each step only calls earlier ones.
+
+| step | what | bytes |
+| --- | --- | --- |
+| 1 | `UString`; `UM` functions, `TSCriticalSection`, `URandom`, `UReferenceCounter` | 7k |
+| 2 | `UWideString`, the `U` functions, `ESChecksum` (they call each other) | 7k |
+| 3 | `TM`, `TS`, the `ES` functions, `FSBasicFile`, `FSFileSpec` (one cycle: assertions log to a file, files lock) | 11k |
+| 4 | the rest of `U`, `UE` and `ES`: registry, resources, compression, sparse arrays, graph, profile, caller log | 26k |
+| 5 | `FSMemoryFile`, `FSArchive`, `FSPath`, then `FSDebugFile`, `FSPersistentList`, `FSChunk`; `PIMModule` | 26k |
+| 6 | `GE` math: vector, line, transformation, points, plane, box, quaternion, rectangle, rhombus, viewport | 30k |
+| 7 | `IS` | 11k |
+| 8 | `GESurface`, `GETexture` and its manager, `GEMaterial`, font, text; `GERasterizer`, `GEBitmap`, `GEFontBitmap` (one cycle); the small ones left | 37k |
+| 9 | `GELOD...`, `GEModel`, `GEPhysicalModel` | 52k |
+| 10 | `GETerrainMesh` | 51k |
+| 11 | `SE` | 31k |
+| 12 | `NE`: messages (20k, much alike), protocol, record and playback, client, server | 54k |
+| 13 | `UI`: tables and backgrounds first; the other controls, `UIForm` and `UIManager` call each other (127k) | 134k |
+
+Steps 7, 11 and 12 only need 1 to 5, and 9 and 10 don't need each other, so
+several can go in parallel. The renderers can follow step 8, `tcp` and `mss`
+step 5. Steps 1 to 3 are the base of everything, and small.

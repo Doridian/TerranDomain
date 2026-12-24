@@ -2,7 +2,9 @@
 """The executable's map from the Ghidra project, as text in build/map/.
 
   functions.tsv  address, size, region, name, source (default, fid: Function
-                 ID's library names, export: the module's export table, ours:
+                 ID's library names, export: the module's export table,
+                 import: a jump to an imported function, slot: a virtual
+                 function named by its base's slot, ours:
                  config/<module>/symbols.tsv), class,
                  callers, callees
   vtables.tsv    candidate vtables: address, slots, the functions that store
@@ -52,6 +54,10 @@ def export(prog: Program, out: Path) -> None:
             how = "ours"
         elif st.isExternalEntryPoint(f.getEntryPoint()):
             how = "export"
+        elif f.isThunk() and f.getThunkedFunction(True).isExternal():
+            how = "import"
+        elif src == SourceType.IMPORTED:
+            how = "slot"
         elif src == SourceType.DEFAULT or f.getName().startswith(("caseD_", "Catch@")):
             how = "default"
         else:

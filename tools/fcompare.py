@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compare our compiled functions with the original's (make compare).
 
-  tools/fcompare.py OBJ                       every function in OBJ whose name is
-                                              in config/symbols.tsv, or a FUN_ name,
-                                              or that the module exports
+  tools/fcompare.py OBJ                       every function in OBJ that the module
+                                              exports or config/symbols.tsv names,
+                                              or with a FUN_ name
   tools/fcompare.py OBJ SYMBOL ADDRESS        one function, by its symbol in OBJ
                                               and the original's address
   -v                                          the instructions side by side
@@ -12,7 +12,12 @@ OBJ is an i386 COFF object (what VC6's cl /c writes). Each function is
 disassembled from the object and from the original module ($TD_MODULE) (its size from
 build/map/<module>/functions.tsv), and every operand that is an address is replaced
 by what it points at: in ours the relocation's symbol, in the original the
-name config/symbols.tsv or the map gives the target. Then:
+name the export and import tables, config/symbols.tsv or the map give the
+target. A C++ name is compared as the compiler mangles it, so overloads are
+told apart, wherever the original's mangled name is known: an export, an import
+(`__imp_?f@C@@...`, what __declspec(dllimport) compiles to), or one written so in
+config/symbols.tsv. A function the linker folded has several, all of them right.
+Then:
 
   match      same bytes, and every address names the same thing, or something
              the original hasn't named yet (-v lists those: names to add to
@@ -32,12 +37,16 @@ import os
 import re
 import struct
 import sys
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import demangle  # noqa: E402
+import exports  # noqa: E402
 import modules  # noqa: E402
 import symbols  # noqa: E402
 
@@ -104,6 +113,18 @@ class Coff:
             self.symbols[i] = Symbol(name=name, value=value, sec=secno, func=(typ >> 4) == 2, cls=cls)
             i += 1 + aux
 
+    @cached_property
+    def overloaded(self) -> set[str]:
+        """The plain names that several functions here have."""
+        n = Counter(plain(f.name) for f in self.functions())
+        return {k for k, v in n.items() if v > 1}
+
+    def title(self, name: str) -> str:
+        """The name to print: with the parameters where there are overloads."""
+        t = plain(name)
+        s = exports.parse(name) if t in self.overloaded else None
+        return t + demangle.params(s.func, tags=False) if s is not None and s.kind == "function" else t
+
     @staticmethod
     def _str(d: bytes, o: int) -> str:
         return d[o:d.index(b"\0", o)].decode("latin-1")
@@ -134,18 +155,63 @@ class Coff:
 
 
 def plain(name: str) -> str:
-    """A COFF symbol as the name config/symbols.tsv uses: _f -> f, @f@8 -> f,
-    _f@8 -> f, ?f@Class@@... -> Class::f, ??0Class@@... -> Class::Class."""
-    if name.startswith("??0") or name.startswith("??1"):
-        cls = name[3:].split("@", 1)[0]
-        return f"{cls}::{'~' if name[2] == '1' else ''}{cls}"
+    """A COFF symbol as config/symbols.tsv may name it: _f -> f, @f@8 -> f,
+    _f@8 -> f, ?f@Class@@... -> Class::f, ??0Class@@... -> Class::Class,
+    ??_7Class@@6B@ -> Class::vftable."""
     if name.startswith("?"):
-        parts = name[1:].split("@@", 1)[0].split("@")
-        return "::".join(reversed(parts[1:])) + "::" + parts[0] if len(parts) > 1 else parts[0]
-    if name.startswith("__imp_?"):      # an import of a C++ name
-        return name[1:]
+        try:
+            return demangle.demangle(name).name.spell(tags=False).replace("`vftable'", "vftable")
+        except demangle.Error:
+            parts = name[1:].split("@@", 1)[0].split("@")
+            return "::".join(reversed(parts))
     n = name[1:] if name[:1] in "_@" else name
     return re.sub(r"@\d+$", "", n)
+
+
+def key(name: str) -> str:
+    """A COFF symbol as this comparer names it: a C++ name stays mangled, for
+    only that tells overloads apart; so does an import's (__imp_?f@@... is
+    _imp_?f@@...); others are plain()."""
+    if name.startswith("__imp_?"):
+        return name[1:]
+    if name.startswith(("?", "__real@", "$")):
+        return name
+    return plain(name)
+
+
+def imported(name: str) -> str:
+    """The key() of the import table's slot for the DLL's export `name`. An
+    export that kept its decoration (Miles's and Bink's _F@8) is the symbol."""
+    if name.startswith("?"):
+        return key("__imp_" + name)
+    if re.match(r"^_.*@\d+$", name):
+        return key("__imp_" + name)
+    return "_imp__" + name
+
+
+def cpp(name: str) -> bool:
+    return name.startswith(("?", "_imp_?"))
+
+
+def same(ours: str, names: set[str], addr: int) -> bool:
+    """Whether our symbol (its key()) names what the original has at addr,
+    whose names are given. Mangled names must be equal; a name that isn't
+    mangled (the map's, or config/symbols.tsv's Class::f) says less."""
+    if ours in names:
+        return True
+    if re.fullmatch(rf"(?:FUN|DAT)_{addr:08x}", plain(ours).rsplit("::", 1)[-1]):
+        return True         # our own address name for it
+    if cpp(ours) and any(cpp(y) for y in names):
+        return False
+    for y in names:
+        # the map keeps library names as the linker spells them (_malloc),
+        # a method by its last name alone, and a static function that several
+        # files have by name@file
+        x = plain(ours) if cpp(ours) else ours
+        if (x == y or x == plain(y) or x == y.split("@")[0] or x.endswith("::" + y)
+                or x.lstrip("_") == y.lstrip("_")):
+            return True
+    return False
 
 
 # --- the original ---------------------------------------------------------------
@@ -156,6 +222,7 @@ class Exe:
         self.pe = pefile.PE(str(EXE), fast_load=True)
         self.sizes: dict[int, int] = {}
         self.names: dict[int, str] = {}
+        self.exact: dict[int, set[str]] = {}    # names as key() has them, from the tables
         if MAP.exists():
             for line in MAP.read_text().splitlines()[1:]:
                 c = line.split("\t")
@@ -164,26 +231,29 @@ class Exe:
                 self.names[a] = c[3]
         # identical functions the linker folded into one, by the evidence's words
         self.folded: dict[str, str] = {}
+        self.given: dict[int, str] = {}         # config/symbols.tsv's
+        classes = modules.current().config / "classes.tsv"
+        for line in classes.read_text().splitlines() if classes.exists() else []:
+            c = line.split("\t")
+            if re.fullmatch(r"[0-9a-f]{8}", c[0]):
+                self.names[int(c[0], 16)] = f"{c[1]}::vftable"
         for s in symbols.load():
-            self.names[s.address] = s.name
+            self.names[s.address] = self.given[s.address] = s.name
             if m := re.search(r"the same code as (.+), which the linker folds", s.evidence):
                 self.folded.update((n, s.name) for n in m.group(1).split(", "))
-        self.addresses = {n: a for a, n in self.names.items()}
-        # the import table's slots, by the name VC6 gives them (__imp__F@N,
-        # which plain() makes _imp__F; __imp_?F@C@@... for C++)
-        self.pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"],
-                                                    pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
-        for dll in getattr(self.pe, "DIRECTORY_ENTRY_IMPORT", []):
-            for imp in dll.imports:
-                if imp.name:
-                    n = imp.name.decode()
-                    self.names[imp.address] = ("_imp_" if n.startswith("?") else "_imp__") + n
+        img = exports.Image(modules.current())
         # the exports by their full (mangled) names, overloads apart. Folding
         # gives one address many: each names it as well as the others
-        self.exports: dict[str, int] = {}
-        for e in getattr(getattr(self.pe, "DIRECTORY_ENTRY_EXPORT", None), "symbols", []):
-            if e.name:
-                self.exports[e.name.decode()] = self.pe.OPTIONAL_HEADER.ImageBase + e.address
+        self.exported: dict[str, int] = {}
+        for a, n in img.exports:
+            self.exact.setdefault(a, set()).add(n)
+            self.exported[n] = a
+        slot = {i.slot: i.name for i in img.imports}
+        for a, n in slot.items():
+            self.exact[a] = {imported(n)}
+        for a, t in exports.import_thunks(img).items():
+            self.exact[a] = {imported(slot[t]).removeprefix("_imp_").removeprefix("" if cpp(slot[t]) else "_")}
+        self.addresses = {n: a for a, n in self.names.items()} | self.exported
 
     def read(self, addr: int, size: int) -> bytes:
         # zeros past the section's bytes in the file (.data's uninitialised end)
@@ -192,7 +262,15 @@ class Exe:
     def name(self, addr: int) -> str:
         # Ghidra's default names for what nobody has named yet, so our C can
         # declare `extern int DAT_00767b28;` and still compare equal
+        if addr in self.exact:
+            return min(self.exact[addr])
         return self.names.get(addr, f"DAT_{addr:08x}")
+
+    def all_names(self, addr: int) -> set[str]:
+        """Every name the address has. A name in config/symbols.tsv stands
+        beside the tables', for C code folded with an export."""
+        named = self.given if addr in self.exact else self.names
+        return self.exact.get(addr, set()) | ({named[addr]} if addr in named else set())
 
 
 # --- comparing --------------------------------------------------------------------
@@ -228,13 +306,13 @@ def disasm(code: bytes, base: int, addr_name: Callable[[int, int, bool], str | N
                         ops.append(f"+{t - base:x}")
                     else:
                         nm = addr_name(off + fo, t, True)
-                        ops.append(nm if nm and nm.startswith("+") else f"<{nm}>")
+                        ops.append(nm if nm and nm.startswith("+") else f"‹{nm}›")
                     continue
                 v = op.imm & 0xFFFFFFFF
                 nm = addr_name(off + ins.imm_offset, v, False) if ins.imm_size == 4 else None
                 if nm is not None:
                     b[ins.imm_offset:ins.imm_offset + 4] = b"\0\0\0\0"
-                    ops.append(f"<{nm}>")
+                    ops.append(f"‹{nm}›")
                 else:
                     ops.append(f"{op.imm:#x}")
             elif op.type == x86.X86_OP_MEM:
@@ -248,7 +326,7 @@ def disasm(code: bytes, base: int, addr_name: Callable[[int, int, bool], str | N
                 nm = addr_name(off + ins.disp_offset, disp, False) if ins.disp_size == 4 else None
                 if nm is not None:
                     b[ins.disp_offset:ins.disp_offset + 4] = b"\0\0\0\0"
-                    parts.append(f"<{nm}>")
+                    parts.append(f"‹{nm}›")
                 elif m.disp or not parts:
                     parts.append(f"{m.disp:#x}")
                 seg = f"{ins.reg_name(m.segment)}:" if m.segment else ""
@@ -267,7 +345,7 @@ PADDING = {"90", "cc", "8bff", "8bc0", "8bc9", "8bd2", "8bdb", "8bf6", "8d4900",
 def anonymous(n: str) -> bool:
     """The compiler's own symbols: jump tables and labels ($L), string literals
     (??_C@), floating-point constants (__real@), static data ($S, $SG)."""
-    return bool(re.match(r"^(\$L|\$S|\$SG|::.*\?_C|\?\?_C@|__real@|[0-9a-f]{8}$)", n))
+    return bool(re.match(r"^(\$L|\$S|\$SG|\?\?_C@|__real@|[0-9a-f]{8}$)", n))
 
 
 def unnamed(n: str) -> bool:
@@ -283,9 +361,9 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
 
     def named(symbol: str) -> str:
         # an exported name is its address, whichever of the address's names it is
-        if symbol in exe.exports:
-            return exe.name(exe.exports[symbol])
-        return exe.folded.get(plain(symbol), plain(symbol))
+        if symbol in exe.exported:
+            return exe.name(exe.exported[symbol])
+        return exe.folded.get(plain(symbol), key(symbol))
 
     def ours_name(off: int, val: int, branch: bool) -> str | None:
         r = sec.relocs.get(start + off)
@@ -320,11 +398,15 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         note = ""
     orig_code = exe.read(addr, size)
 
+    where: dict[str, int] = {}      # a name in the original's text: its address
+
     def orig_name(off: int, val: int, branch: bool) -> str | None:
         if not branch and start + off not in sec.relocs and ours_code[off:off + 4] == orig_code[off:off + 4]:
             return None         # a number that only looks like an address
         if branch or IMAGE[0] <= val < IMAGE[1]:
-            return exe.name(val)
+            n = exe.name(val)
+            where[n] = val
+            return n
         return None
 
     def constant(off: int) -> bytes | None:
@@ -352,13 +434,9 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
     conflicts: set[tuple[str, str]] = set()
     if same_bytes:
         for (_, ta), (_, tb) in zip(a, b):
-            na, nb = re.findall(r"<([^>]*)>", ta), re.findall(r"<([^>]*)>", tb)
+            na, nb = re.findall(r"‹([^›]*)›", ta), re.findall(r"‹([^›]*)›", tb)
             for x, y in zip(na, nb):
-                # the map keeps library names as the linker spells them (_malloc),
-                # and a method by its address name alone (FUN_x for Class::FUN_x)
-                # and a static function several files have by name@file
-                if (x == y or x == plain(y) or x == y.split("@")[0] or x.endswith("::" + y)
-                        or x.lstrip("_") == y.lstrip("_") or (anonymous(x) and unnamed(y))
+                if (x == y or same(x, exe.all_names(where[y]), where[y]) or (anonymous(x) and unnamed(y))
                         # past the start of something nobody has placed yet
                         or re.search(r"\+[0-9a-f]+$", x)):
                     continue
@@ -374,7 +452,7 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
                 conflicts.add((f"constant at {at:08x} ({exe.read(at, len(want)).hex()})", want.hex()))
     ratio = difflib.SequenceMatcher(None, [x for x, _ in a], [x for x, _ in b], autojunk=False).ratio()
     status = ("match" if not conflicts else "reloc") if same_bytes else f"{ratio * 100:.0f}%"
-    lines = [f"{status:>6}  {addr:08x}  {plain(name)}{note}"]
+    lines = [f"{status:>6}  {addr:08x}  {obj.title(name)}{note}"]
     if verbose and proposals:
         for y, x in sorted(proposals.items()):
             lines.append(f"        name: {y} is {x}")
@@ -408,19 +486,22 @@ def main() -> int:
     fns = obj.functions()
     results: list[str] = []
     if args.symbol:
-        fn = [f for f in fns if f[0] == args.symbol or plain(f[0]) == args.symbol]
+        fn = [f for f in fns if f[0] == args.symbol] or [f for f in fns if plain(f[0]) == args.symbol]
         if not fn:
             raise SystemExit(f"fcompare: no function {args.symbol} in {args.obj}: {[f[0] for f in fns]}")
-        results.append(report(compare(obj, fn[0], exe, int(args.address, 16), args.verbose)))
+        addr = int(args.address, 16)
+        if len(fn) > 1:     # overloads: the one the address exports, else all
+            fn = [f for f in fn if f.name in exe.exact.get(addr, set())] or fn
+        results += [report(compare(obj, f, exe, addr, args.verbose)) for f in fn]
     else:
         by_name = {s.name: s.address for s in symbols.load() if s.kind == "func"}
         for fn in fns:
-            a = exe.exports.get(fn[0]) or by_name.get(plain(fn[0]))
+            a = exe.exported.get(key(fn[0]), by_name.get(fn[0], by_name.get(plain(fn[0]))))
             m = re.fullmatch(r"(?:\w+::)?FUN_([0-9a-f]{8})", plain(fn[0]))
             if a is None and m:
                 a = int(m.group(1), 16)   # an address name: the address is in it
             if a is None:
-                print(f"     -            {plain(fn[0])} (not in config/symbols.tsv)")
+                print(f"     -            {plain(fn[0])} (not exported, not in config/symbols.tsv)")
                 continue
             results.append(report(compare(obj, fn, exe, a, args.verbose)))
     return 0 if results and all(r == "match" for r in results) else 1

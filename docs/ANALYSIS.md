@@ -31,7 +31,8 @@ which takes seconds to a minute.
 A name goes in only with its evidence, in its line's last column: an export
 or RTTI name, a string that names it, a source path, the API or library it
 belongs to, or the call graph. Ghidra's default names (`FUN_`, `DAT_`) and
-exported names aren't listed. Members are `Class::member`.
+exported names aren't listed. Members are `Class::member`; a name that comes
+from an export or import is written as mangled, which also gives its type.
 
 `make export-names MOD=x` brings names given in the Ghidra GUI into
 `symbols.tsv` with the evidence `TODO`, which `make symbols-check` refuses
@@ -43,3 +44,9 @@ until it's written.
 COFF object's functions with the original's: both disassembled, every
 address replaced by what it names. `match` is the same bytes and names;
 `reloc` the same bytes with a different name; otherwise the similarity.
+
+C++ names are compared as mangled where the original's is known (exports,
+imports, and a mangled name in `symbols.tsv`), so a call to the wrong overload
+is a `reloc`. Without a symbol and an address, every function of the object that
+the module exports is found by its mangled name. `tools/test_names.py` (in
+`make selftest`) checks the naming without the game.

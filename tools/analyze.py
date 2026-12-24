@@ -6,6 +6,7 @@
 2. Functions at every pointer into .text that has none: the hand-written
    asm's table and the game's callbacks (--no-pointers skips it).
 3. Function ID's names inside the game region dropped (false positives),
+   the types of the exported and imported C++ names (tools/signatures.py),
    then config/<module>/symbols.tsv applied: functions created, our names set.
 4. Each vtable in config/<module>/classes.tsv labelled `<class>::vftable`, and
    the functions that are one class's put in its namespace.
@@ -23,7 +24,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import demangle  # noqa: E402
 import genv  # noqa: E402
+import signatures  # noqa: E402
 import symbols  # noqa: E402
 
 if TYPE_CHECKING:
@@ -134,7 +137,9 @@ def drop_fid_in_game(prog: Program) -> int:
     return n
 
 
-def apply_symbols(prog: Program) -> int:
+def apply_symbols(prog: Program, types: signatures.Applier) -> int:
+    """config/<module>/symbols.tsv. A function's mangled name also gives its
+    type; the linker's thunk for an import has the import's name already."""
     from ghidra.app.cmd.function import CreateFunctionCmd
     from ghidra.program.model.symbol import SourceType
     from ghidra.util.task import TaskMonitor
@@ -151,6 +156,14 @@ def apply_symbols(prog: Program) -> int:
                 f = fm.getFunctionAt(a)
             if f is None:
                 print(f"analyze: no function can start at {s.address:08x} ({s.name})", file=sys.stderr)
+                continue
+            if f.isThunk() and f.getThunkedFunction(True).isExternal():
+                n += 1
+                continue
+            if demangle.is_mangled(s.name):
+                types.named(f, s.name)
+                f.getSymbol().setSource(SourceType.USER_DEFINED)
+                n += 1
                 continue
             f.setParentNamespace(prog.getGlobalNamespace())  # the name has its class; apply_classes may have set one
             f.setName(s.name, SourceType.USER_DEFINED)
@@ -236,7 +249,9 @@ def main() -> None:
         if not args.no_pointers:
             print(f"analyze: {pointer_functions(prog)} functions made at pointers into .text")
         print(f"analyze: {drop_fid_in_game(prog)} Function ID names dropped from the game's code")
-        print(f"analyze: {apply_symbols(prog)} names from config/symbols.tsv")
+        types = signatures.applier(prog)
+        print(f"analyze: {types.run()}")
+        print(f"analyze: {apply_symbols(prog, types)} names from config/symbols.tsv")
         labels, moved = apply_classes(prog)
         print(f"analyze: {labels} vtables labelled and {moved} functions put in their class from config/classes.tsv")
         from ghidra.app.script import GhidraScriptUtil  # noqa: F401  (keeps the classpath warm)

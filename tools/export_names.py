@@ -17,6 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import demangle  # noqa: E402
 import genv  # noqa: E402
 import symbols  # noqa: E402
 
@@ -56,7 +57,7 @@ def main() -> None:
         if old is None:
             body[a] = f"{a:08x}\t{kind}\t{name}\tTODO"
             added += 1
-        elif (old.kind, old.name) != (kind, name):
+        elif (old.kind, old.name) != (kind, name) and not demangle.is_mangled(old.name):
             body[a] = f"{a:08x}\t{kind}\t{name}\t{old.evidence}"
             renamed += 1
     symbols.SYMBOLS.write_text("\n".join(head + [body[k] for k in sorted(body)]) + "\n")

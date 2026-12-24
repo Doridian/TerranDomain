@@ -57,6 +57,7 @@ Only our own work goes in the repository.
 make setup          # once: the pre-commit hook, the venv (.env/), finds Ghidra and its JDK
 make import         # orig/ from the GOG installer, sha1-checked; make check: still matches
 make analyze MOD=x  # module x in ghidra/ee from orig/ + config/x/, then build/map/x/ (analyze-all: every one)
+make exports MOD=x  # its exports and imports as declarations, a header per class (docs/ENGINE.md)
 make compare OBJ=x.obj MOD=x V=1   # our compiled functions against the original's
 make selftest typecheck            # the checks CI runs
 tools/get_vc6.sh DISC.iso          # once: VC6 from your Visual C++ 6 disc into $VC6_DIR
