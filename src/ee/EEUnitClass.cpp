@@ -98,10 +98,10 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mButton = EEButtonObject::FUN_005bb037(row.button);
     mGraphic = EEGraphicObject::FUN_00406a4f(row.graphic);
     mField_150 = EESoundObject::FUN_00405a58(row.field_150);
-    mField_154 = EESoundObject::FUN_00405a58(row.field_154);
-    mField_158 = EESoundObject::FUN_00405a58(row.field_158);
-    mField_15c = EESoundObject::FUN_00405a58(row.field_15c);
-    mField_160 = EESoundObject::FUN_00405a58(row.field_160);
+    mField_154[0] = EESoundObject::FUN_00405a58(row.field_154);
+    mField_154[1] = EESoundObject::FUN_00405a58(row.field_158);
+    mField_15c[0] = EESoundObject::FUN_00405a58(row.field_15c);
+    mField_15c[1] = EESoundObject::FUN_00405a58(row.field_160);
     mField_164 = EESoundObject::FUN_00405a58(row.field_164);
     mMinRange = row.minRange;
     mRange = row.range;
@@ -135,12 +135,12 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
         mField_b4 = 0.34906587f;      // 20 degrees
     mField_bc = row.field_bc;
     mAttack = row.attack;
-    mArmorShock = row.armorShock;
-    mArmorArrow = row.armorArrow;
-    mArmorPierce = row.armorPierce;
-    mArmorGun = row.armorGun;
-    mArmorLaser = row.armorLaser;
-    mArmorMissile = row.armorMissile;
+    mArmor[kArmorShock] = row.armorShock;
+    mArmor[kArmorArrow] = row.armorArrow;
+    mArmor[kArmorPierce] = row.armorPierce;
+    mArmor[kArmorGun] = row.armorGun;
+    mArmor[kArmorLaser] = row.armorLaser;
+    mArmor[kArmorMissile] = row.armorMissile;
     mFlightTime = row.flightTime * 1000;
     mLeadership = row.leadership;
     mMaxObjectsCarried = row.maxObjectsCarried;
@@ -314,10 +314,10 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     }
     mIsProjectile = mClassType == kClassProjectile || mClassType == kClassBomb || mClassType == kClassMissile
         || mClassType == kClassTorpedo;
-    mField_2f0 = row.field_2f0;
-    mField_2f4 = row.field_2f4;
-    mField_2f8 = row.field_2f8;
-    mField_2fc = row.field_2fc;
+    mField_2f0[0] = row.field_2f0;
+    mField_2f0[1] = row.field_2f4;
+    mField_2f0[2] = row.field_2f8;
+    mField_2f0[3] = row.field_2fc;
     EEUCUpgradeTable *upgrade = EEUCUpgradeTable::DAT_008d2028[row.upgrade];
     if (upgrade != NULL)
         mUpgrade = upgrade;

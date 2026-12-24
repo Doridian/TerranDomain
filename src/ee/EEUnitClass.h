@@ -75,6 +75,17 @@ enum {
     kUnitOnWater = 4
 };
 
+// What armour is against: mArmor's.
+enum {
+    kArmorShock,
+    kArmorArrow,
+    kArmorPierce,
+    kArmorGun,
+    kArmorLaser,
+    kArmorMissile,
+    kArmorCount
+};
+
 class EEUnitClass : public UReferenceCounter {
 public:
     EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physicsModel);
@@ -139,6 +150,22 @@ public:
     EEUnitAction *FUN_00622017(S32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
 
+    float GetField_e8() const { return mField_e8; }
+    float GetRange() const { return mRange; }
+    float GetAreaEffect() const { return mAreaEffect; }
+    float GetLineOfSight() const { return mLineOfSight; }
+    float GetAcceleration() const { return mAcceleration; }
+    float GetSpeed() const { return mSpeed; }
+    float GetAngularAcceleration() const { return mAngularAcceleration; }
+    float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
+    float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
+    float GetField_240() const { return mField_240; }
+    float GetConversionPercent() const { return mConversionPercent; }
+    float GetUnknown444() const { return mUnknown444; }
+    float GetUnknown44c() const { return mUnknown44c; }
+    float GetUnknown428() const { return mUnknown428; }
+    S32 GetField_2f0(S32 index) const { return index < 4 ? mField_2f0[index] : 0; }
+
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
     static std::vector<U32> DAT_00941890;                           // their indices, sorted by name
 
@@ -177,10 +204,8 @@ public:
     EEGraphicObject *mGraphic;                  // 3dc
     EEButtonObject *mButton;                    // 3e0
     EESoundObject *mField_150;                  // 3e4
-    EESoundObject *mField_154;                  // 3e8
-    EESoundObject *mField_158;                  // 3ec
-    EESoundObject *mField_15c;                  // 3f0
-    EESoundObject *mField_160;                  // 3f4
+    EESoundObject *mField_154[2];               // 3e8  field_154, field_158
+    EESoundObject *mField_15c[2];               // 3f0  field_15c, field_160
     EESoundObject *mField_164;                  // 3f8
     EEUnitClass *mField_dc;                     // 3fc
     EEUnitClass *mField_324;                    // 400
@@ -242,12 +267,7 @@ public:
     S32 mTech;                                  // 4e0
     S32 mField_340;                             // 4e4
     S32 mField_7c;                              // 4e8
-    S32 mArmorShock;                            // 4ec
-    S32 mArmorArrow;                            // 4f0
-    S32 mArmorPierce;                           // 4f4
-    S32 mArmorGun;                              // 4f8
-    S32 mArmorLaser;                            // 4fc
-    S32 mArmorMissile;                          // 500
+    S32 mArmor[kArmorCount];                    // 4ec
     S32 mField_6c;                              // 504
     S32 mEpoch;                                 // 508  its technology's
     S32 mReloadTime;                            // 50c  ms
@@ -289,10 +309,7 @@ public:
     S32 mField_34c;                             // 5b4
     S32 mField_350;                             // 5b8
     S32 mField_394;                             // 5bc
-    S32 mField_2f0;                             // 5c0
-    S32 mField_2f4;                             // 5c4
-    S32 mField_2f8;                             // 5c8
-    S32 mField_2fc;                             // 5cc
+    S32 mField_2f0[4];                          // 5c0  field_2f0, 2f4, 2f8, 2fc: dbareaeffect's
     S32 mAnimal;                                // 5d0  dbanimals.index; 1000 for none
     unsigned char mTerrain;                     // 5d4  kUnitInAir and so on
     bool mUnknown5d5;                           // 5d5  true
