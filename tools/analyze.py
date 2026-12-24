@@ -7,7 +7,8 @@
    asm's table and the game's callbacks (--no-pointers skips it).
 3. Function ID's names inside the game region dropped (false positives),
    then config/<module>/symbols.tsv applied: functions created, our names set.
-4. Each vtable in config/<module>/classes.tsv labelled `<class>::vftable`.
+4. Each vtable in config/<module>/classes.tsv labelled `<class>::vftable`, and
+   the functions that are one class's put in its namespace.
 5. The map written to build/map/ (tools/map.py).
 
 ghidra/ and build/ are ignored by git: anyone with the game rebuilds them,
@@ -151,6 +152,7 @@ def apply_symbols(prog: Program) -> int:
             if f is None:
                 print(f"analyze: no function can start at {s.address:08x} ({s.name})", file=sys.stderr)
                 continue
+            f.setParentNamespace(prog.getGlobalNamespace())  # the name has its class; apply_classes may have set one
             f.setName(s.name, SourceType.USER_DEFINED)
         else:
             st.createLabel(a, s.name, SourceType.USER_DEFINED).setPrimary()
@@ -158,27 +160,66 @@ def apply_symbols(prog: Program) -> int:
     return n
 
 
-def apply_classes(prog: Program) -> int:
-    """Each vtable in config/<module>/classes.tsv labelled `<name>::vftable`. These are
-    analysis labels, not ours: export-names leaves them alone, and the
-    classes' names travel in config/classes.tsv."""
+def expand(ranges: str) -> list[int]:
+    """The slots of a column like "0,3-5"; none for an uncertain "16?-20"."""
+    out: list[int] = []
+    for part in ranges.split(","):
+        lo, _, hi = part.partition("-")
+        if lo.isdigit():
+            out += range(int(lo), int(hi or lo) + 1)
+    return out
+
+
+def apply_classes(prog: Program) -> tuple[int, int]:
+    """config/<module>/classes.tsv: each vtable labelled `vftable` in its class's
+    namespace, and the class's functions put there: its constructors and
+    destructors, and the virtual functions no other class defines (the linker
+    folds equal ones). Functions keep their address names, and one that has a
+    name is left alone. These are analysis labels: export-names skips them."""
     path = genv.CONFIG / "classes.tsv"
     if not path.exists():
-        return 0
+        return 0, 0
+    from ghidra.app.util import NamespaceUtils
+    from ghidra.program.model.listing import GhidraClass
     from ghidra.program.model.symbol import SourceType
     sp = prog.getAddressFactory().getDefaultAddressSpace()
     st = prog.getSymbolTable()
-    n = 0
+    fm = prog.getFunctionManager()
+    mem = prog.getMemory()
+    owners: dict[int, set[str]] = {}
+    labels = 0
+    space: dict[str, Any] = {}
+
+    def namespace(cls: str) -> Any:
+        if cls not in space:
+            ns = NamespaceUtils.createNamespaceHierarchy(cls.replace(" ", "_"), None, prog, SourceType.ANALYSIS)
+            space[cls] = ns if isinstance(ns, GhidraClass) else NamespaceUtils.convertNamespaceToClass(ns)
+        return space[cls]
+
     for line in path.read_text().splitlines():
-        if not line or line.startswith("#") or line.startswith("vtable\t"):
+        if not line or line.startswith(("#", "vtable\t")):
             continue
-        c = line.split("\t")
-        a = sp.getAddress(int(c[0], 16))
-        if st.getPrimarySymbol(a) is not None and st.getPrimarySymbol(a).getSource() == SourceType.USER_DEFINED:
+        vtable, cls, offset, _, new, overrides, _, _, ctors, dtors, *_ = line.split("\t")
+        vt = int(vtable, 16)
+        for i in expand(new) + expand(overrides):
+            owners.setdefault(mem.getInt(sp.getAddress(vt + 4 * i)) & 0xFFFFFFFF, set()).add(cls)
+        for f in (ctors + "," + dtors).split(","):
+            if f != "-":
+                owners.setdefault(int(f, 16), set()).add(cls)
+        a = sp.getAddress(vt)
+        sym = st.getPrimarySymbol(a)
+        if sym is not None and sym.getSource() == SourceType.USER_DEFINED:
             continue  # named in config/symbols.tsv: that wins
-        st.createLabel(a, f"{c[1]}::vftable", SourceType.ANALYSIS).setPrimary()
-        n += 1
-    return n
+        name = "vftable" if offset == "0" else f"vftable_{offset}"
+        st.createLabel(a, name, namespace(cls), SourceType.ANALYSIS).setPrimary()
+        labels += 1
+    moved = 0
+    for entry, classes in sorted(owners.items()):
+        f = fm.getFunctionAt(sp.getAddress(entry))
+        if len(classes) == 1 and f is not None and not f.isThunk() and f.getSymbol().getSource() == SourceType.DEFAULT:
+            f.setParentNamespace(namespace(next(iter(classes))))
+            moved += 1
+    return labels, moved
 
 
 def main() -> None:
@@ -196,7 +237,8 @@ def main() -> None:
             print(f"analyze: {pointer_functions(prog)} functions made at pointers into .text")
         print(f"analyze: {drop_fid_in_game(prog)} Function ID names dropped from the game's code")
         print(f"analyze: {apply_symbols(prog)} names from config/symbols.tsv")
-        print(f"analyze: {apply_classes(prog)} vtables labelled from config/classes.tsv")
+        labels, moved = apply_classes(prog)
+        print(f"analyze: {labels} vtables labelled and {moved} functions put in their class from config/classes.tsv")
         from ghidra.app.script import GhidraScriptUtil  # noqa: F401  (keeps the classpath warm)
         from ghidra.program.flatapi import FlatProgramAPI
         FlatProgramAPI(prog).analyzeChanges(prog)

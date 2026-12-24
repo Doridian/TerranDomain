@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare ssa-check ssa-extract typecheck
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract typecheck
 
 all: check
 
@@ -49,6 +49,14 @@ symbols-check:
 # names given in the Ghidra GUI, into config/<module>/symbols.tsv (evidence TODO until written)
 export-names:
 	$(PY) tools/export_names.py
+
+# config/<module>/classes.tsv and virtuals.tsv from the module's RTTI and code (docs/CLASSES.md),
+# and build/classes/<module>/ (the hierarchy as a tree, every slot of every vtable)
+classes:
+	$(PY) tools/classes.py
+
+classes-check:
+	$(PY) tools/classes.py --check
 
 # our compiled functions against the original's: make compare OBJ=build/obj/foo.obj
 compare:
