@@ -55,3 +55,4 @@
 10005868	GEModelManager::GEModelManager(const GEModelManager &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
 10032169	GEModel::Verify	read	the store of the loop's counter comes two instructions earlier: nothing else differs
 10030d54	GEModel::AllocateInternalData	read	the blocks for the failures are laid out in another order, and so which register holds zero: read block by block, the same calls, tests and stores
+1002e39e	GEModel::Load	read	a register of its own holds zero, ours takes the result's while that is zero
