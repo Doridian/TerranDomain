@@ -80,6 +80,18 @@ One that plays by the player's rules (no resources, sight or speed that a
 player wouldn't have) and is smarter instead. First comes what the original
 does and where it cheats.
 
+## Polish: pathfinding and how it plays
+
+Better pathfinding, and the comforts of a modern strategy game. As with
+every change to the simulation, all players of a game need the same.
+
+## A remaster
+
+Better graphics: first what the renderer can do with the original's models
+and textures (resolution, wide screens, lighting, shadows, water, view
+distance), then new ones that replace them, as a pack that loads beside the
+player's own files. The original's look stays available.
+
 ## Phase 7: The Art of Conquest
 
 The expansion is a later version of the same source: `#if`s where it
