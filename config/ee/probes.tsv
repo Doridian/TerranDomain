@@ -9,6 +9,7 @@
 00546c6d	FUN_00547365	EEPhysics::replay_statistics	in the tick: a message sent by the clock
 00546c7e	FUN_005470b0	EEPhysics::replay_take	in the tick: takes the next communications tick and its orders
 00546e12	FUN_00545c8f	EEPhysics::probe_tick	the last call of the simulation tick 00546c63, made only when it simulated
+00660461	FUN_0065ff57	MainLoop::replay_locale	in the main loop, after its setlocale
 008285d8	FUN_004bee57	EEMStartLoading::replay_execute	Execute: the message that brings the seed
 0082c274	FUN_0051015d	EEGraphics::replay_frame	slot 4: a frame
 0082cb7c	FUN_00546c63	EEPhysics::replay_tick	slot 8: the tick

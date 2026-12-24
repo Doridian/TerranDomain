@@ -775,3 +775,24 @@ unsigned char replay_start(const char *command)
     gUIManager->Push(gUIManager->GetFormByID(0xc));
     return 1;
 }
+
+// --- the user's number format ---
+
+extern "C" __declspec(dllimport) char *__cdecl setlocale(int, const char *);
+
+class MainLoop {
+public:
+    int FUN_0065ff57();
+    int replay_locale();
+};
+
+// In the main loop, after its setlocale(LC_NUMERIC, "English") (00660456). With
+// Microsoft's C library that takes the user's own separators if English is the
+// user's locale; Wine's doesn't. TD_REPLAY_COMMA=1 makes it so here.
+int MainLoop::replay_locale()
+{
+    char value[8];
+    if (GetEnvironmentVariableA("TD_REPLAY_COMMA", value, sizeof value) && value[0] == '1')
+        trace_write(setlocale(4, "German"));
+    return FUN_0065ff57();
+}

@@ -11,8 +11,10 @@ without, compared tick for tick.
   replay.py bisect REC [--jobs N] [--ticks N] [--off NAMES]
                     the same search by itself; --off: known to be broken, off throughout
   replay.py play REC [--ticks N] [--hooks-off NAMES] [--hash FILE] [--calls FILE]
-                     [--dump FIRST-LAST:FILE] [--draw]
-                    once. --dump: every field hashed, and the raw objects, of these ticks
+                     [--dump FIRST-LAST:FILE] [--draw] [--comma]
+                    once. --dump: every field hashed, and the raw objects, of these ticks;
+                    --comma: numbers in text read with a decimal comma, as the original does on
+                    Windows with such a number format (docs/BUGS.md)
   replay.py record REC OUT [--ticks N] [--fast]
                     plays REC live, drawn and in real time, with the interface's
                     orders taken too (tools/run.py click, with TD_RUN=replay-1), until
@@ -174,12 +176,12 @@ def last_line(path: Path) -> str:
 
 
 def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off: str = "", calls: Path | None = None,
-         dump: str = "", draw: bool = False, live: bool = False, orders: Path | None = None) -> Run:
+         dump: str = "", draw: bool = False, live: bool = False, comma: bool = False, orders: Path | None = None) -> Run:
     hashes.parent.mkdir(parents=True, exist_ok=True)
     hashes.unlink(missing_ok=True)
     env = {"TD_REPLAY": winpath(rec.path), "TD_REPLAY_HASH": winpath(hashes),
            "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(int(live)),
-           "TD_REPLAY_DRAW": str(int(draw or live))}
+           "TD_REPLAY_DRAW": str(int(draw or live)), "TD_REPLAY_COMMA": str(int(comma))}
     if orders:
         env["TD_REPLAY_OUT"] = winpath(orders)
     if dump:
@@ -396,7 +398,7 @@ def cmd_play(args: argparse.Namespace) -> None:
     need_hook()
     rec = load(args.recording)
     r = play(rec, "replay-1", args.hash or OUT / f"{rec.path.stem}.hash", args.ticks, args.hooks_off, args.calls,
-             args.dump, args.draw)
+             args.dump, args.draw, comma=args.comma)
     print(f"{rec.path.stem}: {r.end} at tick {r.ticks}, {r.seconds:.1f} s; {r.hashes}")
 
 
@@ -470,6 +472,7 @@ def main() -> None:
     s.add_argument("--calls", type=Path)
     s.add_argument("--dump", default="", metavar="FIRST-LAST:FILE")
     s.add_argument("--draw", action="store_true")
+    s.add_argument("--comma", action="store_true")
     s.set_defaults(run=cmd_play)
     s = sub.add_parser("record")
     s.add_argument("recording", type=Path)
