@@ -262,8 +262,8 @@ isn't in it yet.
    that of the last selection executed for the player; otherwise it's dropped.
    So an order can't hit a selection the player didn't see. +0xd set, and
    a few types, skip this.
-3. The server puts it in its queue (+0x84), clients send it to the server. A
-   client's 11th and later in a second are **dropped**
+3. The server puts it in its queue (+0x84), clients send it to the server. Of a
+   client's in a second, the first and ten more pass, the rest are **dropped**
    (`ProcessUserInputMessage`, lle:10052903).
 4. The next CT takes what fits (0x240 bytes; the rest waits for the one after).
 5. Each machine turns the CT into a `NEMPhysicsTick` (type 0x28) and the messages
@@ -279,17 +279,20 @@ isn't in it yet.
 `NESynchronousServer` and `NESynchronousClient` (lle), with `EEServer` (00829718)
 and `EEClient` (008283c4) on top; the host is a server and plays through it.
 It's lockstep with a server that orders the inputs. No machine simulates ahead.
+[NETWORK.md](NETWORK.md) has the messages' layouts, the threads, resending, waiting and
+the transfer of files.
 
 - **CT** (type 0x26, `NEMCommunicationsTick`): number +0x1c, PTs per second +0x20,
-  PTs +0x21, "send a checksum" +0x22, "out of sync" +0x23, and the inputs.
+  PTs +0x21, "send a checksum" +0x22, "out of sync, write a dump" +0x23, and the
+  inputs. (On the wire the PTs come before the PTs per second.)
   `Send` makes one every interval, 350 ms to begin with: PTs = PTs per second *
   interval / 1000, 254 at most.
 - **Response** (0x27): each client's, with its average times and its guaranteed
   inputs.
 - **Latency.** `TuneForSlowNetwork` (lle:100551b1) raises the interval to the
   slowest response + 125 ms, up to 2250, and lowers it in steps of 10 to 100
-  while it stays above 350. A CT that isn't answered is sent again; who keeps
-  failing is thrown out. An order waits for the next CT, half an interval on
+  while it stays above 350. A CT that isn't answered is sent again, and none
+  goes out until all have answered; who keeps failing is thrown out. An order waits for the next CT, half an interval on
   average, then for the ticks before it.
 - **Settings**, `HKCU\Software\SSSI\Empire Earth`, read in 00527b5a: `Max PTs per
   Second` (125), `Min PTs per Second` (15), `Max CT Send Interval` (2250), `CT Send

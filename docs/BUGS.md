@@ -17,6 +17,21 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:1002152b (`FSDebugFile::ReadText(unsigned char &)`) | Reads with `%u`, an `int`'s format, into a byte on the stack | code |
 | lle:100218b8 (`FSDebugFile::WriteText`) | Never sets how much it wrote | code |
 | lle:1001c2a6 (reads `Filter.txt`) | Lines that start with `;` aren't skipped: the character is taken for a length | code |
+| lle:100544f9 (`ProcessCommunicationsTickResponse`) | Takes the inputs of an answer without looking whether the slot has answered that tick already. When the tick was sent again and both answers arrive, the inputs are queued twice ([NETWORK.md](NETWORK.md)) | code |
+| lle:10053196 (`NESynchronousClient::RecordPlaybackCallback`) | A pause or unpause that comes again isn't answered. If the first answer was lost, the player is thrown out after 40 repetitions, two minutes | code |
+| lle:10052903 (`ProcessUserInputMessage`) | Within the second of the throttle, a message that does *not* count towards it is dropped: the condition is the wrong way round | seen (`make difftest`) |
+| lle:1004cfee (`ConvertMemoryToMessage`) and all of `NEMessage`'s imports | Never get the packet's length, so a short or wrong packet is read past its end, through counts and text lengths that aren't checked either (lle:1004e01c, 10081146). For the port to check | code |
+| lle:1004e01c (`NEMPlayerInput::ImportMessage`) | An input of an unknown type is skipped without moving on, so the rest is read from the wrong place. Inputs may be of any type, also ones with inputs, to any depth. For the port to check | code |
+| lle:100544f9, 10054652 | The slot that a message comes from is overwritten with the connection's only on the outside: inputs in an answer keep what the client wrote. For the port to check | code |
+| lle:1004eef5 (`NEMXferMessage::ImportMessage`), 10052d3f (the client's `Receive`) | The size of a piece of a file isn't checked against the 1024 bytes there are, nor does the file's name have to end in them. For the port to check, and what a name may contain | code |
+| lle:10009b6a (`NEMXferMessage`'s constructor), 1004f7e2 (`ProcessXfers`) | Copy as many bytes as they're told into 1024, the host's file name among them | code |
+| lle:1004f7e2 (`ProcessXfers`) | Loses 1 KB for each piece of a file: `ExportMessage` replaces the buffer that was made for it. A file that can't be opened is dropped without a status. A failed one ends like a whole one for the client | code |
+| lle:10052d3f (the client's `Receive`) | A connection for files that fails in the middle of a piece leaves the next file's pieces out of step | code |
+| lle:100540ee (`GetSlowestClientCPU`) | Returns the last player who has measured anything, not the slowest: the sum isn't compared. That one's reported as the lagger | code |
+| lle:1004e4df (`NEMPhysicsTick::ExportSize`) | 12 for 11 bytes, and the ticks per second aren't exported. It's never sent | code |
+| lle:10057347 (`NETimestampedMessage`'s constructor from bytes) | Skips the size that its export writes, and takes an unknown type for a message. Playing a recording doesn't use it | code |
+| lle:10052b68 (`NESynchronousClient::ProcessMessage`), 100546ab | Pause, unpause and stop messages are never freed, nor a request to connect when the game isn't waiting for players | code |
+| lle:100525a0 (`ConnectForXfer`) | Returns an error whatever happened; nobody looks | code |
 | lle:1007e5ac (`UReferenceCounter::GetBucketMap`) | Always returns 0 | code |
 | lle:100602a8 (`U2DSparseArrayPointContainer::Insert`) | A point to the left of the first one is dropped without a word if its x is 0 or less; to the right of it any x goes | seen (`make difftest`) |
 | `UList::SetPoolSize`, `DumpPoolStats` | Work on a pool that nothing else uses | code |
