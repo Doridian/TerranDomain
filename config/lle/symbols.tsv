@@ -25,6 +25,33 @@
 1002ffc0	func	?InsertFirst@?$UList@PAVGELODMetaVertex@@@@QAEXABQAVGELODMetaVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
+1004f0b5	func	??0NEMessageManager@@QAE@PAVNESynchronousServer@@@Z	NESynchronousServer's constructor makes one; the class's name is its source file's (the path that ESVerify gets)
+1004f1a5	func	??1NEMessageManager@@QAE@XZ	NESynchronousServer's destructor deletes it
+1004f277	func	?AbortXfer@NEMessageManager@@QAEXK@Z	our name: marks the file of a transfer's ID; NESynchronousServer::AbortXfer's work
+1004f30b	func	?QueueXfer@NEMessageManager@@QAEJABVFSFileSpec@@KEAAK_N@Z	our name: queues a file for a player; NESynchronousServer::XferFileToClient's work
+1004f3a9	func	?GetSlowestPhysicsTickTime@NEMessageManager@@QAEGXZ	our name: the highest of the players' average times of a physics tick, for TuneForSlowCPU
+1004f3ec	func	?GetSlowestResponseTime@NEMessageManager@@QAEKXZ	our name: the highest of the players' average response times, for TuneForSlowNetwork
+1004f42a	func	?GetLowestCTProcessed@NEMessageManager@@QAEKXZ	our name: the lowest of the players' last communications ticks processed
+1004f46a	func	?FindMessage@NEMessageManager@@AAEPAUNESentMessage@@K@Z	our name: the kept message of a number
+1004f4b1	func	?GetSlowestResponder@NEMessageManager@@QAEEXZ	our name: the slot whose average response time is the highest, for BootTheSlowestResponder
+1004f4f4	func	?ProcessLocally@NEMessageManager@@AAEXPAVNEMessage@@@Z	our name: hands a message to the host's own player and logs its answer
+1004f609	func	?LogResponse@NEMessageManager@@QAEJPAVNEMessage@@@Z	NESynchronousServer::LogResponse only calls it
+1004f6a9	func	?LogTimes@NEMessageManager@@QAEXEKG@Z	our name: keeps a player's response time and time of a physics tick
+1004f786	func	?CountUnanswered@NEMessageManager@@QAEEK@Z	our name: counts who hasn't answered a message
+1004f7e2	func	?ProcessXfers@NEMessageManager@@QAE_NXZ	our name: a step of each player's first file, for NESynchronousServer::Xfer
+1004fd49	func	?RegisterSlot@NEMessageManager@@QAEJE@Z	NESynchronousServer::RegisterSlot only calls it
+1004fe4d	func	?Resend@NEMessageManager@@QAEJK@Z	our name: sends a kept message again to those who haven't answered
+1004feae	func	?SendToAll@NEMessageManager@@QAEKPAVNEMessage@@_N@Z	our name: NESynchronousServer::SendMessageToAll only calls it
+1004ff6b	func	?SendTo@NEMessageManager@@QAEKPAVNEMessage@@E_N@Z	our name: NESynchronousServer::SendMessageTo only calls it
+10050013	func	?SendToAllAndWait@NEMessageManager@@QAEKPAVNEMessage@@KK@Z	our name: sends what NESynchronousServer::SendToAllAndWait queued
+10050086	func	?SetLowestCTs@NEMessageManager@@QAEXK@Z	our name: NESynchronousServer::SetMessageManagerLowestCTs only calls it
+100500be	func	?Store@NEMessageManager@@AAEKPAVNEMessage@@E_N@Z	our name: keeps a message in the ring of the last fifty
+100501dd	func	?UnregisterSlot@NEMessageManager@@QAEXE@Z	NESynchronousServer::UnregisterSlot only calls it
+1005029e	func	?GetFirstUnanswered@NEMessageManager@@QAEEK@Z	our name: the first slot that hasn't answered a message
+100502e9	func	?GetNextUnanswered@NEMessageManager@@QAEEEK@Z	our name: the slot after one that hasn't answered a message
+10050924	func	??0NEXferFile@@QAE@ABVFSFileSpec@@E_N@Z	our name: a file on its way to a player, FSFileSpec and what NEMessageManager keeps with it
+10056f43	func	??0NECDIServer@@QAE@XZ	code: the class is our name; what the constructor of NESynchronousServer calls for the member at +0x30
+1005752d	func	?NEShutdown@@YAX_N@Z	code: NEInitialize registers it with URegisterShutdown; our name
 1005e73f	func	ShutdownThreads	our name: what TSInitialize registers with URegisterShutdown
 1006140c	func	ReadSource	our name: the callback that Compress and Decompress give to implode and explode to read with
 10061461	func	WriteDestination	our name: the callback that Compress and Decompress give to implode and explode to write with

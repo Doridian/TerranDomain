@@ -27,8 +27,8 @@ S32 NEInitialize(FSFileSpec &directory)
 
 void NEShutdown(bool)
 {
+    NEProtocol *protocol = NULL;
     while (NEProtocol::GetCount() > 0) {
-        NEProtocol *protocol = NULL;
         NEProtocol::GetProtocol(0, protocol);
         delete protocol;
     }

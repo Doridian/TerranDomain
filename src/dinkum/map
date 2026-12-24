@@ -25,6 +25,19 @@ T &map<K, T, Compare, Allocator>::operator[](const K &key)
     return at->second;
 }
 
+// insert returns the element alone: there's always a new one
+template <class K, class T, class Compare = less<K>, class Allocator = allocator<pair<const K, T> > >
+class multimap : public tree<K, pair<const K, T>, Compare, Allocator> {
+public:
+    typedef tree<K, pair<const K, T>, Compare, Allocator> Base;
+    typedef pair<const K, T> value_type;
+
+    explicit multimap(const Compare &compare = Compare(), const Allocator &from = Allocator())
+        : tree<K, value_type, Compare, Allocator>(compare, from) {}
+
+    iterator insert(const value_type &value) { return Base::insert(value).first; }
+};
+
 }
 
 #endif

@@ -16,6 +16,10 @@ inline In find(In first, In last, const T &value)
     return first;
 }
 
+// only declared: a call
+template <class Random, class Less>
+void sort(Random first, Random last, Less isLess);
+
 }
 
 #endif

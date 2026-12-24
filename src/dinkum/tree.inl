@@ -23,6 +23,12 @@ struct pair {
     B second;
 };
 
+template <class A, class B>
+inline pair<A, B> make_pair(const A &a, const B &b)
+{
+    return pair<A, B>(a, b);
+}
+
 template <class K, class V, class Compare, class Allocator>
 class tree {
     struct Node {
@@ -73,6 +79,7 @@ public:
     iterator find(const K &key) const;
     pair<iterator, bool> insert(const V &value);
     iterator erase(iterator where);
+    iterator erase(iterator first, iterator last);
     void clear();
 
 private:

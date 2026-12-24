@@ -7,6 +7,7 @@
 10001a24	GEVector::GetMagnitude	tested	the push that makes room for sqrt's double is two instructions later in the original; the same sum in the same order
 10002a72	FSArchive::FSArchive	tested	the compiler's copy constructor: the two empty objects (allocator, compare) in front of each map are read together, ours one by one; what the library's map does there is inline
 10002dc2	FSPersistentList::FSPersistentList	tested	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
+1000a881	NESynchronousServer::NESynchronousServer	read	the compiler's copy constructor: the maps' two empty objects are read together, ours one by one, as in FSArchive's
 1001c11a	IsShown	tested	one more unused stack slot in the original: every offset of the line is 4 off
 1001c5c1	ESCallerLog::Report	tested	the first map's constructor is a call in the original, inlined in ours
 100232ec	FSMemoryFile::Decompress	tested	base and index swapped in one lea, the end of the new data
@@ -18,7 +19,12 @@
 100468a9	GETransformation::Apply(const GETransformation &, GETransformation &)	tested	the order of a few loads and integer instructions; the same sums in the same order
 100470ec	GETransformation::SetOrientationRPY	tested	the two products of one sum are computed in the other order
 100471de	GETransformation::SetOrientationRYP	tested	the two products of one sum are computed in the other order
+1004fd49	NEMessageManager::RegisterSlot	read	the registers: a zero is kept in ebx from the first loop on, and with it the counter on the stack; the original keeps one only after the loops
 10052903	NESynchronousClient::ProcessUserInputMessage	read	the same instructions; the test of the throttle and the guaranteed branch come after the rest in the original
+10053460	NESynchronousServer::NESynchronousServer	read	the place of two stores of constants among their neighbours, nothing else
+10054154	NESynchronousServer::LogChecksumResponse	read	the registers: the original keeps the server's checksum in edi and spills it around the loop that counts, which turns that loop around
+10054ab8	NESynchronousServer::SendCommunicationsTick	read	inlining: the original has the constructors of NEMPlayerConnectionCheck and NEMPlayerInput in place, ours calls them
+10055d2e	NESynchronousServer::Send	read	the registers of the server and of the time left are swapped, and of two equal ends the other one is kept
 1005779c	PIMInitialize	read	the same code: the empty function it registers is folded by the linker with libjpeg's null_method
 1005e7fa	TMInitialize	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): the counter's flag is always cleared, the code behind it is still there
 1005e868	TMPoll::TMPoll	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): a jump past the performance counter's branch, and nops
