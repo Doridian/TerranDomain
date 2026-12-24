@@ -3,7 +3,8 @@
 #include "FSMemoryFile.h"
 #include "GERasterizer.h"
 #include "GETextureManager.h"
-#include "UFloat.h"
+
+#include <math.h>
 
 #pragma pack(push, 1)
 // docs/FORMATS.md, "Textures"
@@ -124,6 +125,222 @@ S32 GETexture::Lock(unsigned char *&memory, U32 &bytesPerRow)
         memory = mSurface->GetMemoryAddress();
         bytesPerRow = mSurface->GetBytesPerRow();
     }
+    return result;
+}
+
+// Reads every image from the file. The description is the game's wish, and is
+// left with what the surfaces are.
+S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScreen *screen, bool createMIPMaps,
+                    S32 mipLevelsToDrop, U32 frameFormat)
+{
+    S32 result;
+    FSMemoryFile memory(1000, true, true);
+    FSFileSpec *source;
+    GERectangle from;
+    GERectangle to;
+    GESurfaceDescription full;
+    GESurfaceDescription reduced;
+    GESurface *surface;
+    GESurface *sheet;
+    GESurface *smaller;
+    SSTHeader header;
+    U32 length;
+    S32 level;
+    U32 i;
+    unsigned char kind;
+    S32 levelCount = 0;
+    bool haveFrames = true;
+
+    if (dynamic_cast<FSMemoryFile *>(&file) == 0 && file.GetLength(length) == keseOK) {
+        memory.Load(file, length);
+        source = &memory;
+    } else
+        source = &file;
+    if (mSurface != 0) {
+        mSurface->Dereference();
+        mSurface = 0;
+    }
+    if (mFrameFormat == kFramesAsTextures) {
+        for (i = 1; i < mFrameCount; i++)
+            mFrames[i]->Dereference();
+        if (mFrames != 0) {
+            delete[] mFrames;
+            mFrames = 0;
+        }
+    }
+    mNumMipLevelsToDrop = mipLevelsToDrop;
+    mCreateMIPMaps = createMIPMaps;
+    result = source->Read((unsigned char *)&header, sizeof(header), length);
+    if (result != keseOK || length != sizeof(header))
+        return result;
+    if (frameFormat == kFramesAsTextures) {
+        mFrameFormat = kFramesAsTextures;
+        mFrames = new GETexture *[header.mFrameCount];
+        if (mFrames != 0) {
+            mFrames[0] = this;
+            mFrameTexture = this;
+            for (i = 1; i < header.mFrameCount; i++) {
+                mFrames[i] = new GETexture(mManager);
+                if (mFrames[i] == 0)
+                    haveFrames = false;
+            }
+            if (haveFrames) {
+                full = description;
+                full.mBackBufferCount = 0;
+                full.mWidth = header.mWidth;
+                full.mHeight = header.mHeight;
+                S32 size = header.mWidth;
+                do {
+                    size >>= 1;
+                    levelCount++;
+                } while (size > 0);
+                if (levelCount - 1 < mipLevelsToDrop)
+                    mipLevelsToDrop = levelCount - 1;
+                if (createMIPMaps) {
+                    full.mType = kSurfaceMipMappedTexture;
+                    full.mMipLevelCount = levelCount;
+                } else if (mipLevelsToDrop > 0) {
+                    full.mType = kSurfaceMipMappedTexture;
+                    full.mMipLevelCount = mipLevelsToDrop + 1;
+                } else {
+                    full.mType = kSurfaceTexture;
+                    full.mMipLevelCount = 1;
+                }
+                if (mipLevelsToDrop > 0) {
+                    if (mipLevelsToDrop == levelCount - 1) {
+                        reduced = full;
+                        reduced.mWidth = 1;
+                        reduced.mHeight = 1;
+                        reduced.mType = kSurfaceTexture;
+                        reduced.mMipLevelCount = 1;
+                    } else {
+                        if (createMIPMaps) {
+                            reduced = full;
+                            reduced.mWidth = header.mWidth >> mipLevelsToDrop;
+                            reduced.mHeight = header.mHeight >> mipLevelsToDrop;
+                            reduced.mType = kSurfaceMipMappedTexture;
+                            reduced.mMipLevelCount = levelCount - mipLevelsToDrop;
+                        } else {
+                            reduced = full;
+                            reduced.mWidth = header.mWidth >> mipLevelsToDrop;
+                            reduced.mHeight = header.mHeight >> mipLevelsToDrop;
+                            reduced.mType = kSurfaceTexture;
+                            reduced.mMipLevelCount = 1;
+                        }
+                    }
+                    description = reduced;
+                    mMipLevelCount = reduced.mMipLevelCount;
+                }
+                mFrameCount = header.mFrameCount;
+                for (i = 0; i < header.mFrameCount; i++) {
+                    if (screen->CreateSurface(full, &surface) == keseOK && source->Read(kind) == keseOK
+                        && surface->Load(*source, kind) == keseOK) {
+                        GESurface *current = surface;
+                        for (level = 1; level < (S32)full.mMipLevelCount; level++) {
+                            GESurface *next = current->GetAttachedSurface(0);
+                            from.SetRight((float)current->GetWidth());
+                            from.SetBottom((float)current->GetHeight());
+                            to.SetRight((float)next->GetWidth());
+                            to.SetBottom((float)next->GetHeight());
+                            current->CopyWithFilter(next, from, to);
+                            current = next;
+                        }
+                    }
+                    if (mipLevelsToDrop > 0) {
+                        if (screen->CreateSurface(reduced, &smaller) == keseOK) {
+                            GESurface *current = surface;
+                            GESurface *target = smaller;
+                            S32 j;
+                            for (j = 0; j < mipLevelsToDrop; j++)
+                                current = current->GetAttachedSurface(0);
+                            for (j = 0; j < (S32)mMipLevelCount;) {
+                                from.SetRight((float)current->GetWidth());
+                                from.SetBottom((float)current->GetHeight());
+                                current->CopyTo(target, from, from, false);
+                                j++;
+                                if (j < (S32)mMipLevelCount) {
+                                    current = current->GetAttachedSurface(0);
+                                    target = target->GetAttachedSurface(0);
+                                }
+                            }
+                        }
+                        surface->Dereference();
+                        surface = smaller;
+                    }
+                    result = mFrames[i]->SetSurface(surface);
+                    if (result == keseOK)
+                        surface->Dereference();
+                }
+            } else
+                result = kErrorNoMemory;
+        } else
+            result = kErrorNoMemory;
+    } else if (frameFormat == kFramesOnOneSurface) {
+        U32 places;
+
+        for (places = 1;; places <<= 2) {
+            if (header.mFrameCount <= places)
+                break;
+        }
+        mFramesPerRow = (U32)sqrt((double)places);
+        mFrameTexture = this;
+        mFrameFormat = kFramesOnOneSurface;
+        mFrameCount = header.mFrameCount;
+        mFrameUVSize = 1.0f / (float)mFramesPerRow;
+        mFrameTopLeftCorner.SetU(0.0f);
+        mFrameTopLeftCorner.SetV(0.0f);
+        description.mWidth = header.mWidth;
+        description.mHeight = header.mHeight;
+        description.mBackBufferCount = 0;
+        if (header.mMipLevelCount > 1) {
+            description.mType = kSurfaceMipMappedTexture;
+            description.mMipLevelCount = header.mMipLevelCount;
+        } else {
+            description.mType = kSurfaceTexture;
+            description.mMipLevelCount = 1;
+        }
+        result = screen->CreateSurface(description, &surface);
+        if (result != keseOK)
+            goto done;
+        description.mWidth = mFramesPerRow * header.mWidth;
+        description.mHeight = mFramesPerRow * header.mHeight;
+        result = screen->CreateSurface(description, &sheet);
+        if (result != keseOK)
+            goto done;
+        for (i = 0; i < header.mFrameCount; i++) {
+            GESurface *current = surface;
+            GESurface *target = sheet;
+            for (level = 0; level < header.mMipLevelCount; level++) {
+                result = source->Read(kind);
+                if (result != keseOK)
+                    goto done;
+                result = current->Load(*source, kind);
+                if (result != keseOK)
+                    goto done;
+                from.SetLeft(0.0f);
+                from.SetTop(0.0f);
+                from.SetRight((float)current->GetWidth());
+                from.SetBottom((float)current->GetHeight());
+                float position = (float)i / (float)mFramesPerRow;
+                U32 row = (U32)position;
+                to.SetLeft((float)current->GetWidth() * (position - (float)row) * (float)mFramesPerRow);
+                to.SetTop((float)(current->GetHeight() * row));
+                to.SetRight(to.GetLeft() + (float)current->GetWidth());
+                to.SetBottom((float)current->GetHeight() + to.GetTop());
+                result = current->CopyTo(target, from, to, false);
+                if (result != keseOK)
+                    goto done;
+                if (current->GetAttachedSurfaceCount() > 0)
+                    current = current->GetAttachedSurface(0);
+                if (target->GetAttachedSurfaceCount() > 0)
+                    target = target->GetAttachedSurface(0);
+            }
+        }
+        result = SetSurface(sheet);
+        if (result == keseOK)
+            sheet->Dereference();
+    }
+done:
     return result;
 }
 

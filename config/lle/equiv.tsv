@@ -51,3 +51,4 @@
 10002f14	GETextureManager::GETextureManager(const GETextureManager &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
 10036844	GERhombus::ComputeRotation	read	GE2DPoint's constructor is a call in the original's four inlined corners, inline in ours: the same points in the same order
 10045ad5	GETextureManager::RefreshAllTextures	read	the vector's last operator[]s are calls in the original, inline in ours, and a loop's first test isn't joined with the if before it: the same calls in the same order
+100449b3	GETexture::Load	read	one fstp and the load of a vtable come before five pushes instead of after them: nothing else differs
