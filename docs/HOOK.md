@@ -163,6 +163,12 @@ not in it), or `*`; `!` before one keeps it ours whatever the others say.
 `'* !ee'` is only `ee`'s functions. Overloads share a name, so use the address
 for one of them, and for a template's, whose name has commas.
 
+## Faults
+
+`hook.log` gets the first eight bad memory accesses: where, as module:address, and
+what look like return addresses on the stack, the same way. The game may handle one
+itself; the last before the end is the crash.
+
 ## Counting calls
 
 `--calls FILE` sends each jump through a stub that counts it, and writes the
@@ -171,8 +177,9 @@ been tested by the run.
 
 ## The probe
 
-`config/<module>/probes.tsv` lists calls in the original that go to a function
-of ours in `hook/<module>/` instead, only when `--trace FILE` is given. Such a
+`config/<module>/probes.tsv` lists calls in the original, or slots of its
+vtables, that go to a function of ours in `hook/<module>/` instead, only when
+`--trace FILE` is given or a recording is played (docs/REPLAY.md). Such a
 function is bound to its module like `src/`'s, calls what the original
 called, and writes with `trace_write` (`hook/hook.h`).
 

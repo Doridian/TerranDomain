@@ -84,3 +84,57 @@ TD_RUN=replay-1 tools/run.py click 390 490; ...; tools/replay.py stop
 `orders.tsv` was made the second way. The game played live, drawn and in real time,
 and its replay had the same hash after every one of its 4,736 ticks.
 
+## What differed between two runs
+
+What the port has to get right, too. Seen in the game, each now pinned or left out:
+
+- **The ticks' length and the CTs' size**, which the server sets from the CPU's speed.
+  Ours are always 40 ms.
+- **The seed**, from the clock.
+- **`EEMReportStatistics`**, sent by the wall clock (00547365).
+- **Which CT an order falls in.**
+- **Memory that's never set**: a player's two dwords at +0xaf0 and +0xaf4, a computer
+  player's word at +0xc8c and the first bytes of its lists at +0xb6c and +0xb7c. No
+  effect on the game was seen, but whoever hashes or saves them gets rubbish.
+- **Addresses** in the players, which count as "something is there".
+
+With these pinned, the original does the same as itself: 40,000 ticks of `skirmish`.
+Drawing and real time make no difference either, in the 4,736 ticks of `orders` that
+were played live. (`--draw` shows little: at full speed only a few frames are drawn.)
+
+## The state of it
+
+December 2026, Wine Staging 11.23: all ten recordings, 285,000 ticks or over three hours of
+play, are the same with our 2,067 functions and without. 721 of them were called
+by at least one; the rest aren't tested by this.
+
+`GEVector::Normalize` made wrong on purpose by one part in a million: caught after tick 1,
+as the map itself comes out differently, and named out of 349 suspects in five rounds,
+4 minutes. A function broken for such a test needs the status `fix` in
+`hooks.tsv`: one that no longer matches is otherwise left the original's.
+
+The search tries functions with everything else the original's. If a difference takes
+two of ours together, it says so and lists what was left.
+
+## Speed
+
+| | |
+| --- | --- |
+| the real game | 25 ticks a second at these settings, 43 at the default ones |
+| a replay | 1,400 (`germans`) to 6,800 (`learning`) a second, on one core |
+| starting | 25 to 50 s, most of it Wine's session and the game's loading |
+| `make replay` with `JOBS=4` | 3 min 16 s for all ten, both ways |
+
+Waiting is what limits the original: the server grants a CT's ticks only as they fall due.
+Without that, it's the simulation itself. So starts cost more than ticks, and long
+recordings are cheap.
+
+## Numbers with a comma
+
+`replay.py play --comma` has the game read decimals in text with a comma, as Microsoft's
+C library does when English is the user's locale and its decimal symbol was changed
+(seen with VC6's `msvcrtd.dll` under Wine; Wine's own library always takes the point, so
+the original can't show it there). All of a random map's units are missing then, and the
+game is over at its first tick. Four of the campaigns' scenarios are unchanged over 6,000
+ticks (`british` wasn't finished): the simulation reads no such numbers. So this doesn't explain
+units that fire without a pause, which is still open (docs/BUGS.md).

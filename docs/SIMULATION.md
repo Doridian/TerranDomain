@@ -172,7 +172,8 @@ checked. The same goes for an effect that the UI starts on one machine only.
 
 The rest isn't a proof either: virtual calls weren't followed, and the camera
 (00918cd0) is updated both by the tick and by the drawing code (0051ee75). The
-harness settles it: the same replay with and without drawing.
+harness saw no difference: three minutes played live and drawn, and replayed
+undrawn, were the same after every tick ([REPLAY.md](REPLAY.md)).
 
 UI code reaches the physics generator in one place that matters: a player's
 set-up (0065f4c6 → 005560c3 → 00554bfd), after loading and before the thread is
@@ -386,31 +387,24 @@ civilization (00524ebb) and the end of a tick, and what it was for isn't clear.
   give the order. Whether any container in the simulation is ordered by address
   wasn't checked.
 
-## The harness: a proposal
+## The harness
 
-For the hook DLL, with the original driven by `tools/run.py`
-(docs/RUNNING.md). Moon2510's `docs/HOOK.md` is the model.
+It's built: [REPLAY.md](REPLAY.md) has how it works and what it found. What follows
+is the state it hashes, as read from the code.
 
-**1. Hash after each tick.** Replace slot +0x20 of the vtable 0082cb5c (the only
-way the tick is called: twice in `RTSPhysics::Main`). The wrapper calls 00546c63 and,
-if +0xb4 of `gPhysicsThread` has gone up, hashes and writes a line: tick number,
-game time, seed, hash per group. Physics holds the write lock there, so nobody
-changes the world. A tick that returns early (no grant, paused, game over) leaves
-+0xb4 alone.
-
-**2. What to hash**, each group by itself, so that a difference says where:
+**What to hash**, each group by itself, so that a difference says where:
 
 | group | from |
 | --- | --- |
 | clock | `gPhysicsThread` +0x18 (seed), +0x80, +0xb4, +0xd0, the bits of +0x94 and +0x98 |
 | orders | 00919b68, messages processed |
-| units | the list from 00918318, next +8: the fields below, with the id |
-| players | 00918374[i], i < 009183cc: +0x45c number, +0xaf0 seven resources, +0xb10 population, +0xb14 |
+| units | the list from 00918318, the next one through a node, `*(*(unit+8))`: the fields below, with the id |
+| players | 00918374[i], i < 009183cc: +0x45c number, +0xaf8 the resources from food on (+0xaf0 and +0xaf4 are never set), +0xb10 population, +0xb14 |
 | selections | player +0x9bc: count (virtual +0x18), each unit's +0x24 (virtual +0x14) |
 | the game's own | 00545ebf(0, 0x35f) for map, area effects, calamities, continents |
 
-Hash the units in list order and also as a sum of per-unit hashes: if only the
-first differs, the order did. 00545ebf with dump 0 has no effect but storing its
+The tick goes through the units by the deque at 00918ddc (first 00918de8, count
+00918dec), from the last to the first. 00545ebf with dump 0 has no effect but storing its
 result in 00919b6c; calling it with all flags every tick may be slow, so perhaps
 every 32nd.
 
@@ -420,7 +414,7 @@ it's complex, and is 0 otherwise. The labels are the dump's:
 | offset | label | | offset | label |
 | --- | --- | --- | --- | --- |
 | +0x18 | owner (player) | | +0x1c8 | active group |
-| +0x1c, +0x20 | tile x, y | | +0x1e8 | target unit (from its use) |
+| +0x1c, +0x20 | tile x, y | | +0x1e8 | the script's present state (docs/UNITAI.md) |
 | +0x24 | id | | +0x1f0 | current goal |
 | +0x28 | queued for deletion | | +0x210 | cruise altitude |
 | +0x2c | `EEUnitClass`; +0x4b8 its type | | +0x238 | velocity |
@@ -437,39 +431,6 @@ they point to. The animation may be the drawing's: if a run with drawing
 off differs only there, leave it out. When two runs differ, dump the units of the
 first differing tick with the game's own dump, 00545ebf(1, ...).
 
-**3. Record.** Wrap 005470b0. It takes one CT and its messages from the queue: write
-down the CT's number, PTs (+0x10), PTs per second (+0x11) and each message's
-`ExportMessage` bytes, with +0xd, which isn't serialised. Orders belong to a CT, so
-"tick N" for an injected order means the first CT that starts at or after N.
-
-**4. Replay.** Keep the real server running, for its threads and its time-outs, but
-let slot +0x04 (00546b16, queueing) drop every `NEMPhysicsTick` and game message once
-the game runs, and queue the recorded ones instead: the CT, then its messages,
-built by the factory 004b1b31 and `ImportMessage`. Without a real CT of its own
-the backlog test in the loop never fires, so for speed call the tick in a loop in
-the wrapper rather than wait for the timer. For hand-written tests, the same
-with one order in a CT and a fixed 40 ms tick.
-
-Mind: the originating slot (+0xa) and the serial must fit the player's state (or set
-+0xd), and the UI must not send orders of its own. Dropping them in the
-connection's virtual +0x18 for types over 0x40 does it.
-
-**5. The seed.** Hook `EEMStartLoading::Execute` (004bee57) and write the wanted seed
-to the message's +0x14 before it runs. That covers every way to start a game, the
-random map as well. Or start from a saved game (`loadgame`, docs/RUNNING.md), which
-brings its own; this skips the menus and the map's generation, and is the easiest
-first test.
-
-**6. The rest of the wall clock.** Set `Max PTs per Second` and `Min PTs per Second` to
-the same number, 25 or 50, even for recording: the tick is then exactly 40 or 20 ms, and
-no hook is needed. Skip 00547365 on replay (the recorded `EEMReportStatistics`
-takes its place). Set `AutoSave In Milliseconds` to 0, which turns it off.
-
-**The order to build it in**: (a) load a save, no input, both PTs settings at 25, two
-runs: hashes equal per tick number? This tests the claims above before any replay
-exists. The CTs' boundaries don't matter without orders. (b) The same with
-drawing off. (c) Record and replay orders. (d) Our functions hooked in.
-
 ## For modern multiplayer
 
 - The interface to keep is small: a queue of CTs (number, PTs, PTs per second,
@@ -483,11 +444,9 @@ drawing off. (c) Record and replay orders. (d) Our functions hooked in.
 
 ## Open
 
-- Nothing has been run: the first things to confirm are single player's CTs, the
-  44 ticks a second and step (a) above.
 - What the random draws and orders on the UI and network threads before the first
   tick do relative to each other: they're in sequence by the protocol, but
-  no lock was found that guarantees it.
+  no lock was found that guarantees it. In the replays they always came out the same.
 - What the fields of the messages mean, and the names of the functions here.
 - Whether an effect class without a texture is ever drawn as an icon (Threads).
 - The player's state beyond the fields above (technologies, diplomacy, the AI's).
