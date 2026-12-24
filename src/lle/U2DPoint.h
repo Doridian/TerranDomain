@@ -21,6 +21,7 @@ public:
     T GetX() const { return mX; }
     T GetY() const { return mY; }
     void SetXY(T x, T y) { mX = x; mY = y; }
+    void SetY(T y) { mY = y; }
     T DistanceToSquared(const U2DPoint &other) const;
 
 private:

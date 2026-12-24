@@ -68,6 +68,9 @@
 10061493	func	Encrypt	our name: rotates and XORs a value and writes it as hexadecimal digits
 100614d0	func	Decrypt	our name: the reverse of the function before it
 1006207c	func	_ftol	what libjpeg's conversions of floats call, __ftol in our build of it: lle's own, in place of the CRT's import
+1006218c	func	??_GUUGraphSeriesDataPointSorter@@UAEPAXI@Z	slot 0 of its vtable (RTTI): the deleting destructor VC6 makes
+100625e6	func	?GetValueAt@@YA_NABVUGraphSeries@@JAAJ@Z	our name: what CombineGraph asks for a series' value at an x
+100632b7	func	??0UUGraphSeriesDataPointSorter@@QAE@ABV0@@Z	writes its vtable (RTTI): the copies std::sort is given
 1007bc59	func	??_EUWideString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1007f49c	func	GetFirstLanguage	our name: the callback of EnumResourceLanguages; it keeps the language and stops
 1007f4ab	func	GetFirstTable	our name: the callback of EnumResourceNames; it asks for the languages of each

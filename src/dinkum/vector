@@ -32,11 +32,19 @@ public:
     bool operator==(const vector_iterator &other) const { return current == other.current; }
     bool operator!=(const vector_iterator &other) const { return !(*this == other); }
     bool operator<(const vector_iterator &other) const { return current < other.current; }
+    bool operator<=(const vector_iterator &other) const { return !(other < *this); }
     ptrdiff_t operator-(const vector_iterator &other) const { return current - other.current; }
 
 protected:
     Pointer current;
 };
+
+// for its type (our name)
+template <class T, class Pointer, class Reference>
+inline T *ValueType(const vector_iterator<T, Pointer, Reference> &)
+{
+    return 0;
+}
 
 template <class T, class Allocator = allocator<T> >
 class vector {

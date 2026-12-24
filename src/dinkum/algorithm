@@ -16,9 +16,190 @@ inline In find(In first, In last, const T &value)
     return first;
 }
 
-// only declared: a call
-template <class Random, class Less>
-void sort(Random first, Random last, Less isLess);
+// sort: halves the range around a median of three while it has more than
+// sortedAtOnce, as deep as its size allows, then a heap; what's left is in
+// short runs, for an insertion sort. The last parameter of some is only there
+// for its type. The names other than the library's own are ours.
+enum { sortedAtOnce = 16 };
+
+template <class It>
+inline void iter_swap(It left, It right)
+{
+    IterSwap(left, right, ValueType(left));
+}
+
+template <class It, class T>
+inline void IterSwap(It left, It right, T *)
+{
+    T value = *left;
+    *left = *right;
+    *right = value;
+}
+
+template <class In, class Out>
+inline Out copy_backward(In first, In last, Out to)
+{
+    while (first != last)
+        *--to = *--last;
+    return to;
+}
+
+template <class It, class Size, class T, class Less>
+inline void PushHeap(It first, Size hole, Size top, T value, Less less)
+{
+    for (Size parent = (hole - 1) / 2; top < hole && less(*(first + parent), value); parent = (hole - 1) / 2) {
+        *(first + hole) = *(first + parent);
+        hole = parent;
+    }
+    *(first + hole) = value;
+}
+
+template <class It, class Size, class T, class Less>
+inline void AdjustHeap(It first, Size hole, Size count, T value, Less less)
+{
+    Size top = hole;
+    Size child = 2 * hole + 2;
+    for (; child < count; child = 2 * child + 2) {
+        if (less(*(first + child), *(first + (child - 1))))
+            --child;
+        *(first + hole) = *(first + child);
+        hole = child;
+    }
+    if (child == count) {
+        *(first + hole) = *(first + (child - 1));
+        hole = child - 1;
+    }
+    PushHeap(first, hole, top, value, less);
+}
+
+template <class It, class Less, class Size, class T>
+inline void MakeHeap(It first, It last, Less less, Size *, T *)
+{
+    Size count = last - first;
+    for (Size hole = count / 2; 0 < hole;) {
+        --hole;
+        AdjustHeap(first, hole, count, *(first + hole), less);
+    }
+}
+
+template <class It, class Less>
+inline void make_heap(It first, It last, Less less)
+{
+    if (2 <= last - first)
+        MakeHeap(first, last, less, (ptrdiff_t *)0, ValueType(first));
+}
+
+template <class It, class T, class Less, class Size>
+inline void PopHeap(It first, It last, It to, T value, Less less, Size *)
+{
+    *to = *first;
+    AdjustHeap(first, Size(0), Size(last - first), value, less);
+}
+
+template <class It, class Less, class T>
+inline void PopHeap(It first, It last, Less less, T *)
+{
+    PopHeap(first, last - 1, last - 1, *(last - 1), less, (ptrdiff_t *)0);
+}
+
+template <class It, class Less>
+inline void pop_heap(It first, It last, Less less)
+{
+    PopHeap(first, last, less, ValueType(first));
+}
+
+template <class It, class Less>
+inline void sort_heap(It first, It last, Less less)
+{
+    for (; 1 < last - first; --last)
+        pop_heap(first, last, less);
+}
+
+template <class It, class T, class Less>
+inline void InsertUnguarded(It last, T value, Less less)
+{
+    for (It next = last; less(value, *--next); last = next)
+        *last = *next;
+    *last = value;
+}
+
+template <class It, class Less, class T>
+inline void InsertAllUnguarded(It first, It last, Less less, T *)
+{
+    for (; first != last; ++first)
+        InsertUnguarded(first, *first, less);
+}
+
+template <class It, class Less, class T>
+inline void InsertionSort(It first, It last, Less less, T *)
+{
+    if (first != last)
+        for (It next = first; ++next != last;) {
+            T value = *next;
+            if (!less(value, *first))
+                InsertUnguarded(next, value, less);
+            else {
+                It after = next;
+                copy_backward(first, next, ++after);
+                *first = value;
+            }
+        }
+}
+
+template <class It, class Less>
+inline void InsertionSort(It first, It last, Less less)
+{
+    InsertionSort(first, last, less, ValueType(first));
+}
+
+template <class It, class Less, class T>
+inline It Partition(It first, It last, Less less, T *)
+{
+    It middle = first + (last - first) / 2;
+    if (less(*middle, *first))
+        iter_swap(first, middle);
+    if (less(*(last - 1), *middle))
+        iter_swap(middle, last - 1);
+    if (less(*middle, *first))
+        iter_swap(first, middle);
+    T value = *middle;
+    for (;; ++first) {
+        for (; less(*first, value); ++first)
+            ;
+        for (; less(value, *--last);)
+            ;
+        if (last <= first)
+            return first;
+        iter_swap(first, last);
+    }
+}
+
+template <class It, class Size, class Less>
+inline void Sort(It first, It last, Size depth, Less less)
+{
+    while (sortedAtOnce < last - first) {
+        if (depth == 0) {
+            make_heap(first, last, less);
+            sort_heap(first, last, less);
+            break;
+        }
+        It middle = Partition(first, last, less, ValueType(first));
+        Sort(first, middle, depth /= 2, less);
+        first = middle;
+    }
+}
+
+template <class It, class Less>
+inline void sort(It first, It last, Less less)
+{
+    if (last - first <= sortedAtOnce)
+        InsertionSort(first, last, less);
+    else {
+        Sort(first, last, last - first, less);
+        InsertionSort(first, first + sortedAtOnce, less);
+        InsertAllUnguarded(first + sortedAtOnce, last, less, ValueType(first));
+    }
+}
 
 }
 
