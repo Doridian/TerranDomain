@@ -1,0 +1,15 @@
+// The integers of the original's signatures. In VC6 they are long, which the
+// exported names record (K is unsigned long, J is long); the port's compilers
+// have a 64-bit long, so there they are int. 32 bits everywhere.
+#ifndef COMMON_TYPES_H
+#define COMMON_TYPES_H
+
+#ifdef PORT
+typedef unsigned int U32;
+typedef int S32;
+#else
+typedef unsigned long U32;
+typedef long S32;
+#endif
+
+#endif

@@ -1,0 +1,142 @@
+# Decompiling
+
+How our C++ is compiled and checked against the original.
+
+## The compiler
+
+Visual C++ 6. `tools/get_vc6.sh DISC.iso` copies it from a disc into
+`$VC6_DIR`, outside the repository; `tools/vc6.sh` runs it under Wine. We
+use **12.00.8168**, the release build.
+
+The Rich headers count the objects each compiler build made:
+
+| module | C++ | C | the CRT's |
+| --- | --- | --- | --- |
+| `lle` | 8168 (153 objects) | 8799 (44: libjpeg's files, exactly) | 8168 |
+| `dx7`, `dx7tnl`, `rmap`, `tcp`, `mss` | 8799 (3 to 16 objects each) | | 8797 |
+| the expansion's executable | 8168 (684) | 8168 (57) | 8168 |
+| `ee` | no Rich header | | |
+
+So `lle` was linked on a machine with the release build, and libjpeg came
+to it as a library built with a later one. The plug-ins' own code is 8799's;
+8797 is only their C runtime's.
+
+`ee` is **8168**, as far as code can show it: all 320 functions of its zlib,
+libpng and libjpeg match byte for byte with it. In Moon2510 a later build
+(8447) laid out 14 of zlib's 39 functions differently at `/O2`. The
+expansion's executable, a later version of the same program, says 8168 too.
+This isn't proof on its own: `lle`'s libjpeg is 8799's work by the Rich
+header, and 8168 reproduces that exactly as well, at `/O1`. For the same
+reason 8168 should do for the plug-ins, which hasn't been tried.
+
+### The flags
+
+| code | flags |
+| --- | --- |
+| the game's own, `ee` and `lle` | `/O1 /G6 /MD /GR`, no `/GX` |
+| zlib 1.1.3, libpng 1.0.12, libjpeg 6b in `ee` | `/O2 /MD` |
+| libjpeg 6b in `lle` | `/O1 /G6 /MD` |
+| WON's API and lobby in `ee` | `/O2 /GX /MD`, by its look: not tried |
+
+- **`/O1`**: optimised for size. `push 1; pop eax`, `and [x], 0`, functions
+  not aligned. A function gets an `ebp` frame where that makes it smaller,
+  so frames come and go; `/Oy-` is wrong.
+- **`/G6`**: scheduled for the Pentium Pro. It decides the order of nearly
+  everything: without it 8 of 61 functions of a libjpeg sample match, with
+  it 56, and the other 5 aren't in the module. It shows in float compares:
+  `fnstsw ax; sahf`, where the default has `test ah, N`. The plug-ins have
+  `sahf` too, so they're `/G6` as well.
+- **`/MD`**: imports are called through the import table. `strcmp`,
+  `strlen`, `memcpy`, `sqrt` aren't declared `dllimport` in VC6's headers,
+  so they go through a jump in the module, with `/MD` as well.
+- **No `/GX`**: no function of the game's has an exception frame, in any
+  module, though they use the STL and have destructors to run. In `ee` all
+  2,397 frames are WON's.
+- **`/GR`**: the classes have RTTI. It changes no function's code but
+  `dynamic_cast`.
+- The default calling convention (`/Gd`), no `/Op`.
+- **`/O1` implies `/Ob1`**: only `inline` functions and those defined in the
+  class are inlined, and then not always (`GEVector::Normalize` calls
+  `GetMagnitude`).
+- The linker folds identical functions (`/OPT:ICF`): one address can be many
+  functions. `lle:1000215e` is `GE2DPoint::SetX`, `URandom::SetSeed` and
+  more, by its export table.
+
+The proof is in `src/`: `make match MOD=lle` compiles 52 functions of
+`UString`, `GEVector`, `GE2DPoint` and `URandom` that match byte for byte,
+`make match MOD=ee` six of the game's. Changing the flags for `lle`'s: `/O1
+/G5` matches 42 of the 54, `/O2 /G6` 32, `/O1 /Oy- /G6` 17.
+
+### The STL
+
+Dinkumware's library for VC++ 2.33 (`sxlrt233.dll`), not VC6's own: its
+headers aren't VC6's, and code of its templates (`vector`, `map`, `deque`,
+in every module) isn't expected to match with VC6's headers. We don't
+decompile it. It reports errors with `std::_Throw`, its way without `/GX`.
+
+## The libraries
+
+`make libs-check MOD=ee` (and `MOD=lle`) fetches the three libraries' sources
+(pinned by sha256) into `build/libs/`, compiles them with the flags above and
+compares every function `config/<module>/symbols.tsv` names in their regions.
+All 320 in `ee` and 296 in `lle` match. `tools/libs_check.py --find` is how
+they were found: it looks for each function's bytes with the addresses
+masked, then checks that what a function calls is what was found there.
+
+- libjpeg's `jconfig.h` is its own `jconfig.vc`. `ee` has the `jmemansi.c`
+  memory manager, `lle` has `jmemnobs.c`.
+- `ee` only reads PNG and JPEG and only inflates; `lle` writes JPEG as well.
+- A static function that several files have by one name is `name@file`.
+- libjpeg and libpng call back through pointers: error handlers
+  (`jpeg_error_mgr`, `png_set_error_fn`), a data source (`png_set_read_fn`,
+  `jpeg_source_mgr`), and `setjmp` for errors.
+
+PKWARE's Data Compression Library in `lle` is binary only. `implode` and
+`explode` are named by `UDataCompression`, their only caller; the 13
+functions under them keep their address names. The Rich header has two
+objects without a compiler's record, perhaps those two. Three of its four
+MASM objects are the CRT's (`chkstk`, `lldiv`, `llmul`).
+
+`ee` and `lle` have their own `_ftol` (`ee:0053ba92`, `lle:1006207c`) in place
+of the CRT's, and the libraries' conversions use it too.
+
+WON's library and the game's lobby code include the same headers. Of an
+inline function both have, the linker kept the game's copy, so WON's code
+calls 3,500 times into the `game` region: helpers such as its reference
+counting (`ee:0041078b`, `ee:0067a8d1`) look like WON's, not the game's.
+
+## The comparer
+
+`tools/fcompare.py` (docs/ANALYSIS.md) reads VC6's COFF objects as they are.
+Exported functions are found by their full names, so overloads are told
+apart. Strings and floats have no names to compare, so their values are
+compared: a wrong constant is `reloc`, not `match`.
+
+## Writing a function
+
+1. A class goes in a header under `src/<module>/`, once, with its fields.
+   `lle`'s are `LLE_API` (`src/lle/LLEApi.h`): exported when we build `lle`,
+   imported in `ee`. Members at the start of `lle`'s `.text`, together with
+   those of other classes, were inline in the headers.
+2. `U32` and `S32` (`src/common/Types.h`) for the originals' `unsigned long`
+   and `long`.
+3. `make match MOD=x V=1`, until it matches or shows why it can't.
+
+What has made VC6's output match:
+
+- **Inline functions leave traces.** Their arguments are evaluated last to
+  first, and their result is a value of its own.
+- **`if` and `?:` differ in how they store.** `x = x > 0 ? x : 0` always
+  stores; `if (x < 0) x = 0` stores only then.
+- **The order of a comparison's sides matters**, `other.y > y` or `y <
+  other.y`, and the order in which locals are declared (`ee:00409914` takes
+  `dy` first).
+- **`(float)a / (float)b`** of integers divides with `fidiv`; in `double`,
+  `fild` and `fdivp` (`lle:10002117`).
+- **A user-written copy constructor or `operator=`** copies by field; the
+  compiler's own uses `movsd` from three fields up.
+
+Open: `sqrt` of a sum of squares (`lle:10001a24`, `10001bd4`, `10001d73`).
+The original drops the terms from the FPU's stack before it stores the sum
+for the call, ours after. A dozen ways to write it all gave ours.
+`GetMagnitude` and `DistanceTo` are marked as equivalents.

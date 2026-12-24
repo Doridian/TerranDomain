@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract typecheck
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract match libs-check typecheck
 
 all: check
 
@@ -69,6 +69,18 @@ ssa-check:
 # every .ssa archive's members into dump/ssa/ (ignored), with a manifest each for tools/ssa.py build
 ssa-extract:
 	$(PY) tools/ssa.py extract
+
+# src/<module>/ compiled with the game's flags (docs/DECOMPILING.md), every function compared
+CFLAGS := /nologo /c /W3 /O1 /G6 /MD /GR $(if $(filter lle,$(MOD)),/DLLE_BUILD)
+match:
+	@mkdir -p build/obj/$(MOD)
+	@for f in $(notdir $(basename $(wildcard src/$(MOD)/*.cpp))); do \
+		(cd src/$(MOD) && nice -n 10 ../../tools/vc6.sh $(CFLAGS) /Fo../../build/obj/$(MOD)/$$f.obj $$f.cpp) || exit 1; \
+		$(PY) tools/fcompare.py build/obj/$(MOD)/$$f.obj $(if $(V),-v) || true; done
+
+# the open-source libraries in ee and lle built with VC6, against the module's copies
+libs-check:
+	$(PY) tools/libs_check.py $(if $(V),-v)
 
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
