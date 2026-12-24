@@ -139,10 +139,14 @@ def winpath(p: Path) -> str:
 
 
 def run_py(instance: str, *args: str, env: dict[str, str] | None = None, check: bool = True) -> None:
-    r = subprocess.run([sys.executable, "-I", str(RUN_PY), *args], capture_output=True, text=True,
-                       env={**os.environ, "TD_RUN": instance, **(env or {})})
+    # to a file: what start leaves running would keep a pipe open
+    log = OUT / f"{instance}.run.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "w") as f:
+        r = subprocess.run([sys.executable, "-I", str(RUN_PY), *args], stdin=subprocess.DEVNULL, stdout=f, stderr=f,
+                           env={**os.environ, "TD_RUN": instance, **(env or {})})
     if check and r.returncode:
-        raise ReplayError((r.stderr or r.stdout).strip())
+        raise ReplayError(log.read_text().strip())
 
 
 def game_pid(instance: str) -> int:

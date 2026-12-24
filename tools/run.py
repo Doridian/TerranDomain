@@ -4,7 +4,8 @@
   run.py setup                  the Wine prefix, build/run/ and the registry
   run.py start [--visible] [--movies] [--sound] [--tnl] [--gog-ddraw]
                [--debug CHANNELS] [--timeout S]
-               [--hook [--hooks-off NAMES] [--calls FILE] [--trace FILE]] [SWITCH...]
+               [--hook [--hooks-off NAMES] [--calls FILE] [--trace FILE]]
+               [--option NAME=VALUE]... [--no-wait] [SWITCH...]
                                 setup, then the game in a Wine desktop on a fresh
                                 Xvfb display (--visible: on $DISPLAY instead);
                                 returns once its main menu, or a loaded game, is
@@ -19,6 +20,9 @@
                                 e.g. 'GEVector::Normalize lle:10001000-10002000',
                                 or '* !ee'; --calls: counts of the calls to each
                                 of ours; --trace: the probes' output
+                                --option: a value of the registry's Game Options, a
+                                number or a text ('Map Size=2'), for the next random
+                                map; --no-wait: return once it's launched
   run.py shot [FILE]            a screenshot (default build/run/shot.png, or the
                                 instance's run directory)
   run.py key KEY...             keys, by X keysym names (Return, Escape, s, ...)
@@ -79,6 +83,7 @@ class State(TypedDict, total=False):
     display: str
     xvfb: int | None
     network: int        # the process that holds the private network
+    game: int           # the game's Wine process
 
 
 # an ALSA with one device, which swallows everything
@@ -137,7 +142,7 @@ def need(*tools: str) -> None:
         raise SystemExit(f"run: missing {', '.join(missing)} (docs/RUNNING.md)")
 
 
-def registry(sound: bool = False, rasterizer: str = "Direct3D") -> str:
+def registry(sound: bool = False, rasterizer: str = "Direct3D", options: dict[str, str] | None = None) -> str:
     """REGEDIT4 text for the values we set. The game creates every value it
     misses with its default (ee:00527b5a), so these are only ours."""
     def esc(s: str) -> str:
@@ -158,6 +163,8 @@ def registry(sound: bool = False, rasterizer: str = "Direct3D") -> str:
         (r"HKEY_CURRENT_USER\Software\Wine\Drivers", {"Audio": "-" if sound else '"alsa"'}),
         # a crash's report goes to wine.log, not to a dialog
         (r"HKEY_CURRENT_USER\Software\Wine\WineDbg", {"ShowCrashDialog": dword(0)}),
+        (f"HKEY_CURRENT_USER\\{KEY}\\Game Options",
+         {k: dword(int(v)) if v.isdigit() else f'"{esc(v)}"' for k, v in (options or {}).items()}),
     ]
     lines = ["REGEDIT4", ""]
     for key, values in keys:
@@ -194,7 +201,8 @@ def cmd_setup(args: argparse.Namespace, display: str | None = None, network: lis
         subprocess.run([*(network or []), "wineboot", "-i"], env=e, check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     reg = RUN / "td.reg"
-    reg.write_text(registry(args.sound, "Direct3D Hardware TnL" if args.tnl else "Direct3D"), newline="")
+    reg.write_text(registry(args.sound, "Direct3D Hardware TnL" if args.tnl else "Direct3D",
+                            dict(o.split("=", 1) for o in args.option)), newline="")
     regedit = "C:\\windows\\syswow64\\regedit.exe"
     if not (PREFIX / "drive_c" / "windows" / "syswow64").exists():
         regedit = "regedit"   # a 32-bit prefix
@@ -304,6 +312,9 @@ def cmd_start(args: argparse.Namespace) -> None:
     game = subprocess.Popen([*network, "wine", "explorer", f"/desktop=TD,{WIDTH}x{HEIGHT}", *program],
                      cwd=RUN, env=e,
                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    STATE.write_text(json.dumps({**load_state(), "game": game.pid}))
+    if args.no_wait:
+        return
     deadline = time.time() + args.timeout
     while time.time() < deadline:
         if in_menu():
@@ -384,7 +395,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("setup")
-    s.set_defaults(movies=False, sound=False, tnl=False)
+    s.set_defaults(movies=False, sound=False, tnl=False, option=[])
     s = sub.add_parser("start")
     s.add_argument("--visible", action="store_true")
     s.add_argument("--movies", action="store_true")
@@ -397,6 +408,8 @@ def main() -> None:
     s.add_argument("--hooks-off", metavar="NAMES", default="")
     s.add_argument("--calls", metavar="FILE")
     s.add_argument("--trace", metavar="FILE")
+    s.add_argument("--option", metavar="NAME=VALUE", action="append", default=[])
+    s.add_argument("--no-wait", action="store_true")
     s.add_argument("switches", nargs="*")
     s = sub.add_parser("shot")
     s.add_argument("file", nargs="?")
