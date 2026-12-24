@@ -115,6 +115,8 @@ struct System {
     __int64 mFrequency;         // 0: there is no counter
     U32 mVersion;               // GetVersion's
     U32 mPeriods;               // the sum of timeBeginPeriod's less timeEndPeriod's
+    // instead of WaitForMultipleObjects, when it's set
+    DWORD (*mWait)(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds);
     U32 mFailingNew;            // which of the next calls of new gets nothing; 0: none
 };
 extern System gSystem;

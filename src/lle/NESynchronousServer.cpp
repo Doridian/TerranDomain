@@ -294,14 +294,6 @@ unsigned char NESynchronousServer::GetSlowestClientCPU()
     return slot;
 }
 
-// (our name) one slot before all others, which stay equal
-struct NESlotComesFirst {
-    NESlotComesFirst(unsigned char slot) : mSlot(slot) {}
-    bool operator()(unsigned char a, unsigned char b) const { return a == mSlot && b != mSlot; }
-
-    unsigned char mSlot;
-};
-
 // When all have told a tick's checksum they're compared. Of two players the
 // client is out of sync, of more those that aren't with the majority.
 void NESynchronousServer::LogChecksumResponse(NEMWorldDatabaseChecksumResponse *response)

@@ -25,7 +25,11 @@ class NEMWorldDatabaseChecksumResponse;
 class NERecordPlayback;
 class TSThread;
 
-// The names of the fields are ours: nothing in lle uses them.
+// The names of the fields are ours: nothing in lle uses them, and nothing in ee.
+struct NECDIPlayer {
+    U32 mUnused[7];             // a node of the map has room for these
+};
+
 struct LLE_API NECDIServer {
     NECDIServer()
         : mUnused0(0), mUnused1(0), mUnused2(0), mUnused3(0), mUnused4(0), mUnused5(0), mUnused6(0), mUnused7(0),
@@ -33,7 +37,7 @@ struct LLE_API NECDIServer {
     {
     }
 
-    std::map<unsigned char, unsigned char> mPlayers;
+    std::map<unsigned char, NECDIPlayer> mPlayers;      // the key's type is a guess
     U32 mUnused0;
     U32 mUnused1;
     U32 mUnused2;
@@ -72,6 +76,14 @@ struct NEPendingMessage {
     U32 mWaitTime;              // milliseconds, until it's sent again
     U32 mRetries;
     U32 mUnused;                // our name: never set
+};
+
+// (our name) one slot before all others, which stay equal
+struct NESlotComesFirst {
+    NESlotComesFirst(unsigned char slot) : mSlot(slot) {}
+    bool operator()(unsigned char a, unsigned char b) const { return a == mSlot && b != mSlot; }
+
+    unsigned char mSlot;
 };
 
 // The names of the pure functions are ours.
@@ -339,6 +351,7 @@ private:
     bool mLaggingIsSerious;
 };
 
+ASSERT_SIZE(NECDIPlayer, 0x1c);
 ASSERT_SIZE(NECDIServer, 0x40);
 ASSERT_SIZE(NESynchronousServer, 0x208);
 

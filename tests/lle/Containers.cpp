@@ -14,9 +14,18 @@
 #include "../../src/lle/FSArchive.h"
 #include "../../src/lle/GEPolygonGroup.h"
 #undef private
+#include "../../src/lle/NELagLossSimulator.h"
+#include "../../src/lle/NEMessageManager.h"
+#include "../../src/lle/NEMessages.h"
+#include "../../src/lle/NEProtocol.h"
+#include "../../src/lle/NESynchronousClient.h"
+#include "../../src/lle/NESynchronousServer.h"
+#include "../../src/lle/NETimestampedMessage.h"
 
 typedef UReferenceCounter Counter;
 
+template class std::deque<NEMessage *>;
+template class std::deque<NEXferFile *>;
 template class std::deque<U32>;
 
 template class std::vector<ESChecksumEntry>;
@@ -27,12 +36,17 @@ template class std::vector<GE3DPlane>;
 template class std::vector<GE3DPoint>;
 template class std::vector<GEPolygon *>;
 template class std::vector<GERectangle>;
+template class std::vector<NEMessage *>;
+template class std::vector<NEPendingMessage>;
+template class std::vector<NEProtocol *>;
+template class std::vector<NETimestampedMessage *>;
 template class std::vector<TSThread *>;
 template class std::vector<U2DPoint<S32> >;
 template class std::vector<U2DSparseArrayPointContainerListHeader *>;
 template class std::vector<UString *>;
 template class std::vector<UString>;
 template class std::vector<UWideString>;
+template class std::vector<unsigned char>;
 template class std::vector<void (*)(bool)>;
 
 // VC6 doesn't instantiate a nested class's member that's defined outside
@@ -54,6 +68,35 @@ typedef PAIR(Text, U32) ReferencePair;
 typedef PAIR(S32, PersistentPointer) PersistentPair;
 typedef PAIR(U32, UString) LinePair;
 typedef PAIR(U32, ObjectMapPointer) BucketPair;
+typedef unsigned char Slot;
+typedef NEPlayerTiming *TimingPointer;
+typedef std::deque<NEXferFile *> *XfersPointer;
+typedef std::multimap<U32, Slot> SlotsByChecksum;
+typedef PAIR(Slot, bool) AnsweredPair;
+typedef PAIR(Slot, NECDIPlayer) DebugPair;
+typedef PAIR(Slot, Slot) SendToSlotPair;
+typedef PAIR(Slot, TimingPointer) TimingPair;
+typedef PAIR(Slot, XfersPointer) XfersPair;
+typedef PAIR(U32, SlotsByChecksum) ChecksumsPair;
+typedef PAIR(U32, Slot) ChecksumPair;
+typedef PAIR(U32, U32) CountPair;
+
+// the only multimap: one more of the same key comes after the others
+typedef std::tree<U32, ChecksumPair, std::less<U32>, std::allocator<ChecksumPair> > ChecksumTree;
+std::pair<ChecksumTree::iterator, bool> ChecksumTree::insert(const ChecksumPair &value)
+{
+    Node *parent = mHead;
+    Node *node = mHead->mParent;
+    bool isLeft = true;
+    while (!node->mIsNil) {
+        parent = node;
+        isLeft = value.first < node->mValue.first;
+        node = isLeft ? node->mLeft : node->mRight;
+    }
+    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
+    ++mSize;
+    return std::pair<iterator, bool>(iterator(added), true);
+}
 
 TREE(CounterPointer, ObjectPair)
 TREE(UString, UString)
@@ -65,3 +108,14 @@ TREE(Text, ReferencePair)
 TREE(S32, PersistentPair)
 TREE(U32, LinePair)
 TREE(U32, BucketPair)
+TREE(Slot, AnsweredPair)
+TREE(Slot, DebugPair)
+TREE(Slot, SendToSlotPair)
+TREE(Slot, TimingPair)
+TREE(Slot, XfersPair)
+TREE(U32, ChecksumsPair)
+TREE(U32, ChecksumPair)
+TREE(U32, CountPair)
+
+typedef std::vector<Slot>::iterator SlotIterator;
+template void std::sort(SlotIterator, SlotIterator, NESlotComesFirst);

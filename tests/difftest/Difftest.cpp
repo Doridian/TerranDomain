@@ -138,6 +138,13 @@ static BOOL __stdcall GetFrequency(LARGE_INTEGER *frequency)
     return TRUE;
 }
 
+static DWORD __stdcall Wait(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds)
+{
+    if (gSystem.mWait != 0)
+        return gSystem.mWait(count, handles, all, milliseconds);
+    return WaitForMultipleObjectsEx(count, handles, all, milliseconds, FALSE);
+}
+
 static struct Hook {
     const char *mName;
     void *mFunction;
@@ -147,6 +154,7 @@ static struct Hook {
     { "timeGetTime", (void *)GetTime },
     { "timeBeginPeriod", (void *)BeginPeriod },
     { "timeEndPeriod", (void *)EndPeriod },
+    { "WaitForMultipleObjects", (void *)Wait },
     { "GetVersion", (void *)GetSystemVersion },
     { "QueryPerformanceCounter", (void *)GetCounter },
     { "QueryPerformanceFrequency", (void *)GetFrequency },

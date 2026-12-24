@@ -8,6 +8,7 @@
 // the class is instantiated already, where it's a member of an exported one
 #pragma warning(disable: 4660)
 
+#include <algorithm>
 #include <deque>
 #include <map>
 #include <set>
@@ -295,6 +296,62 @@ inline void TreeTurnRight(Node *head, Node *node)
     node->mParent = left;
 }
 
+// a new node below parent, and the tree balanced again
+template <class Node, class V>
+inline Node *TreeAdd(Node *head, Node *parent, bool isLeft, const V &value)
+{
+    Node *added = (Node *)operator new(sizeof(Node));
+    new ((void *)&added->mValue) V(value);
+    added->mLeft = head;
+    added->mRight = head;
+    added->mParent = parent;
+    added->mIsBlack = false;
+    added->mIsNil = false;
+    if (parent == head) {
+        head->mParent = added;
+        head->mLeft = added;
+        head->mRight = added;
+    } else if (isLeft) {
+        parent->mLeft = added;
+        if (parent == head->mLeft)
+            head->mLeft = added;
+    } else {
+        parent->mRight = added;
+        if (parent == head->mRight)
+            head->mRight = added;
+    }
+    Node *node = added;
+    while (!node->mParent->mIsBlack) {
+        Node *grandparent = node->mParent->mParent;
+        bool isParentLeft = node->mParent == grandparent->mLeft;
+        Node *uncle = isParentLeft ? grandparent->mRight : grandparent->mLeft;
+        if (!uncle->mIsBlack) {
+            node->mParent->mIsBlack = true;
+            uncle->mIsBlack = true;
+            grandparent->mIsBlack = false;
+            node = grandparent;
+        } else if (isParentLeft) {
+            if (node == node->mParent->mRight) {
+                node = node->mParent;
+                TreeTurnLeft(head, node);
+            }
+            node->mParent->mIsBlack = true;
+            grandparent->mIsBlack = false;
+            TreeTurnRight(head, grandparent);
+        } else {
+            if (node == node->mParent->mLeft) {
+                node = node->mParent;
+                TreeTurnRight(head, node);
+            }
+            node->mParent->mIsBlack = true;
+            grandparent->mIsBlack = false;
+            TreeTurnLeft(head, grandparent);
+        }
+    }
+    head->mParent->mIsBlack = true;
+    return added;
+}
+
 template <class K, class V, class Compare, class Allocator>
 pair<tree<K, V, Compare, Allocator>::iterator, bool> tree<K, V, Compare, Allocator>::insert(const V &value)
 {
@@ -313,56 +370,8 @@ pair<tree<K, V, Compare, Allocator>::iterator, bool> tree<K, V, Compare, Allocat
     if (notLess != mHead && !mCompare(key, KEY(notLess)))
         return pair<iterator, bool>(iterator(notLess), false);
 
-    Node *added = (Node *)operator new(sizeof(Node));
-    new ((void *)&added->mValue) V(value);
-    added->mLeft = mHead;
-    added->mRight = mHead;
-    added->mParent = parent;
-    added->mIsBlack = false;
-    added->mIsNil = false;
+    Node *added = TreeAdd(mHead, parent, isLeft, value);
     ++mSize;
-    if (parent == mHead) {
-        mHead->mParent = added;
-        mHead->mLeft = added;
-        mHead->mRight = added;
-    } else if (isLeft) {
-        parent->mLeft = added;
-        if (parent == mHead->mLeft)
-            mHead->mLeft = added;
-    } else {
-        parent->mRight = added;
-        if (parent == mHead->mRight)
-            mHead->mRight = added;
-    }
-    node = added;
-    while (!node->mParent->mIsBlack) {
-        Node *grandparent = node->mParent->mParent;
-        bool isParentLeft = node->mParent == grandparent->mLeft;
-        Node *uncle = isParentLeft ? grandparent->mRight : grandparent->mLeft;
-        if (!uncle->mIsBlack) {
-            node->mParent->mIsBlack = true;
-            uncle->mIsBlack = true;
-            grandparent->mIsBlack = false;
-            node = grandparent;
-        } else if (isParentLeft) {
-            if (node == node->mParent->mRight) {
-                node = node->mParent;
-                TreeTurnLeft(mHead, node);
-            }
-            node->mParent->mIsBlack = true;
-            grandparent->mIsBlack = false;
-            TreeTurnRight(mHead, grandparent);
-        } else {
-            if (node == node->mParent->mLeft) {
-                node = node->mParent;
-                TreeTurnRight(mHead, node);
-            }
-            node->mParent->mIsBlack = true;
-            grandparent->mIsBlack = false;
-            TreeTurnLeft(mHead, grandparent);
-        }
-    }
-    mHead->mParent->mIsBlack = true;
     return pair<iterator, bool>(iterator(added), true);
 }
 
@@ -471,6 +480,17 @@ tree<K, V, Compare, Allocator>::iterator tree<K, V, Compare, Allocator>::erase(i
     return iterator(next);
 }
 
+template <class K, class V, class Compare, class Allocator>
+tree<K, V, Compare, Allocator>::iterator tree<K, V, Compare, Allocator>::erase(iterator first, iterator last)
+{
+    if (first == begin() && last == end())
+        clear();
+    else
+        while (first != last)
+            first = erase(first);
+    return first == last ? last : begin();
+}
+
 // --- deque
 
 template <class T, class Allocator>
@@ -523,6 +543,21 @@ void deque<T, Allocator>::GrowMap(size_type blocks)
     operator delete(mMap);
     mMap = map;
     mMapSize += blocks;
+}
+
+// --- algorithm: as few items as the library sorts by insertion, where equal ones
+// stay in their order
+
+template <class Random, class Less>
+void sort(Random first, Random last, Less isLess)
+{
+    for (Random at = first; at != last; ++at) {
+        for (Random to = at; to != first && isLess(*to, *(to - 1)); --to) {
+            unsigned char moved = *to;      // the only type that's sorted
+            *to = *(to - 1);
+            *(to - 1) = moved;
+        }
+    }
 }
 
 #undef KEY
