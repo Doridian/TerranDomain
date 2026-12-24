@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +27,28 @@ import symbols  # noqa: E402
 
 if TYPE_CHECKING:
     from ghidra.program.model.listing import Program
+
+
+# what a linker gives these sections; anything else is writable data
+SECTION_FLAGS = {".text": 0x60000020, ".rdata": 0x40000040, ".idata": 0x40000040, ".rsrc": 0x40000040}
+
+
+def import_file() -> Path:
+    """The file Ghidra imports: the module, or, where its .text isn't marked
+    executable, a copy in build/import/ whose section flags are. GOG's Empire
+    Earth.exe was rewritten with every section plain data, and Ghidra's
+    analysis takes code for data there."""
+    import pefile
+    pe = pefile.PE(str(genv.ORIG_EXE), fast_load=True)
+    named = [(s, s.Name.rstrip(b"\0").decode("latin-1")) for s in pe.sections]
+    if any(n == ".text" and s.Characteristics & 0x20000000 for s, n in named):
+        return genv.ORIG_EXE
+    for s, n in named:
+        s.Characteristics = SECTION_FLAGS.get(n, 0xC0000040)
+    out = genv.ROOT / "build" / "import" / genv.ORIG_EXE.name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pe.write(str(out))
+    return out
 
 
 def import_and_analyze() -> None:
@@ -37,7 +60,7 @@ def import_and_analyze() -> None:
     cpus = os.environ.get("TD_CPUS") or str(max(1, (os.cpu_count() or 2) // 2))
     with open(log, "w") as f:
         genv.run(["nice", "-n", "10", genv.headless(), str(genv.PROJECT_DIR), genv.PROJECT_NAME,
-                  "-import", str(genv.ORIG_EXE), "-overwrite", "-max-cpu", cpus],
+                  "-import", str(import_file()), "-overwrite", "-max-cpu", cpus],
                  stdout=f, stderr=f)
     # analyzeHeadless exits 0 even when an import fails
     if "REPORT: Import succeeded" not in log.read_text(errors="replace"):
