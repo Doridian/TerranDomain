@@ -1,0 +1,38 @@
+# The player's own game (tools/import.sh) and anything derived from it.
+# tools/guard.py checks commits as well; this is the first line, not the only one.
+/empire_earth_gold_edition/
+/build-import.*/
+/orig/
+/orig
+/dump/
+/ghidra/
+/ghidra
+/build/
+/build
+/scratch/
+
+# The game's kinds of file, wherever they turn up
+*.[eE][xX][eE]
+*.[dD][lL][lL]
+*.ssa
+*.sst
+*.cem
+*.bik
+*.rmv
+# Toolchain and analysis output
+*.obj
+*.lib
+*.pdb
+*.ilk
+*.map
+*.gzf
+*.gpr
+*.rep/
+*.idb
+*.i64
+
+__pycache__/
+.env/
+/.env
+.vscode/
+.claude/worktrees/

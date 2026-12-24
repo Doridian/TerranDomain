@@ -1,0 +1,4 @@
+# Our names for DX7HRDisplay.dll's functions and data: one line per address, sorted.
+# Columns: address	kind	name	evidence
+# kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
+# guess names"). Exported names aren't listed: the module's export table has them.

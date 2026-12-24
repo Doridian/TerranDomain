@@ -1,0 +1,3 @@
+# TCP Protocol.dll's .text, cut by what made it: one line per range, [start, end).
+# Columns: start	end	region	evidence
+10001000	10004878	game	not cut yet: all of .text until the libraries in it are found

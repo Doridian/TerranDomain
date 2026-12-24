@@ -1,0 +1,588 @@
+# Empire Earth Gold Edition, GOG installer 2.0.0.3466 (ddraw fix, build 75874): ee/ is Empire Earth, aoc/ The Art of Conquest.
+# GOG's ddraw.dll wrapper isn't listed (it is GOG's, and differs between installers). tools/import.sh checks these.
+cda686cb00f68776f97e6f4cf382df74fa566ccf  aoc/DX7HRDisplay.dll
+06e488d7b0a55e703b47f4d1c4f504b7303b0e50  aoc/DX7HRTnLDisplay.dll
+f8d4b49cffc16f4c1f8d9f9e3685aa12285f664a  aoc/Data/Campaigns/AOCAsian.ssa
+0b7873ca94c848b2a43ebb28c69174b8719d07b6  aoc/Data/Campaigns/AOCPacific.ssa
+8189e9e75ae68f23cea8abf6e89b111cfbd73c77  aoc/Data/Campaigns/AOCRoman.ssa
+274ac7c29e93fbdc2d1bb03976f812f27a8b0d61  aoc/Data/Campaigns/EELearningCampaign.ssa
+90b08ac3354e0e2ad5d42722178d80863a3c005c  aoc/Data/Models/amb_rock.cem
+20690285ddbd53d53765340798d2523da0523138  aoc/Data/Movies/MadDocSoftware.bik
+a01890e15dd1ec0e17a196a77bdfd52a0ad6b872  aoc/Data/Movies/Sierra.bik
+f202e613a01f63a922c7e70f1c6fec7b74d1fde1  aoc/Data/Random Map Scripts/Common/Common Conditions.rmv
+cd6184096b8ffd4162ea3bb18a158e68e15cb904  aoc/Data/Random Map Scripts/Common/Common Forests.rmv
+68b3ccf71ec9b322ed2e3c61cf8b09a8e9d946c8  aoc/Data/Random Map Scripts/Common/Common Initial Units.rmv
+4bc5ca3dcb0d9897fffb79d6b20b08c671c7bffc  aoc/Data/Random Map Scripts/Common/Common Terrain Painting.rmv
+ae336a7b572e51f457ab386fe321caca854402ad  aoc/Data/Random Map Scripts/Common/Map Climate.rmv
+381af748fc384e6e2cedb4940d6638e5cb9c8f76  aoc/Data/Random Map Scripts/Common/Mars Terrain Painting.rmv
+4028ffb7d7882ba721803aa30c2f4d54bc15b551  aoc/Data/Random Map Scripts/Common/Planet Forests.rmv
+3535cb56f7e672aaa03c1dcd67e800d5322c9b93  aoc/Data/Random Map Scripts/Common/Planet Initial Units.rmv
+0be7a184da869e947b3b683121b3e75b913b2601  aoc/Data/Random Map Scripts/Common/Planet Terrain Painting.rmv
+0341183c84fc7bd4fd068aae202bc1a0fcdd80ec  aoc/Data/Random Map Scripts/Common/Tourney Common Initial Units.rmv
+e163b7beadbd9479d2cacec6d9c6f10aab85e28c  aoc/Data/Random Map Scripts/Continental.rmv
+badebd4aa5eddbee19ad2459926fddbf5f74754b  aoc/Data/Random Map Scripts/Continental/Continental Gigantic.rmv
+b5d5d15697ca614d9dee6e487f16d28cafee69d8  aoc/Data/Random Map Scripts/Continental/Continental Huge.rmv
+2589f09758c525d0732a3eab7f9d07e910faf718  aoc/Data/Random Map Scripts/Continental/Continental Large.rmv
+80ad80aa873d8035f5016da3a01e25c5e9c0cf0b  aoc/Data/Random Map Scripts/Continental/Continental Medium.rmv
+578443c78e3514918d9f7d2d6dcbdaa86701177c  aoc/Data/Random Map Scripts/Continental/Continental Small.rmv
+b59dec740b464d39d252d47671ce5971fb58a3de  aoc/Data/Random Map Scripts/Continental/Continental Tiny.rmv
+5ff04fdee1e627a789e10ddc7a33f314d72f4945  aoc/Data/Random Map Scripts/Earth.rmv
+f2b19d07772e85b55db4345e3d90a060eaf0d217  aoc/Data/Random Map Scripts/Earth/Earth Gigantic.rmv
+e8ca6a322fc616bdd1581ad9d54020178b595f42  aoc/Data/Random Map Scripts/Earth/Earth Huge.rmv
+5233141a109f374bc6b6378f708b12f77b95ddfa  aoc/Data/Random Map Scripts/Earth/Earth Large.rmv
+b2f6a7041c21a6d1fc4fdda706aed67061a7fc21  aoc/Data/Random Map Scripts/Earth/Earth Medium.rmv
+d220657643232f67c6f67cb6c63ce9d2e34ce2f3  aoc/Data/Random Map Scripts/Earth/Earth Small.rmv
+026ac985a34ffcf1631657ff48779e60fc51b59b  aoc/Data/Random Map Scripts/Earth/Earth Tiny.rmv
+b5d1084c61d7998bf65e563281d846140a6ba2e4  aoc/Data/Random Map Scripts/Highlands.rmv
+4728637b0cbc0c948bbf1038d32b5bae43702894  aoc/Data/Random Map Scripts/Highlands/Highlands Gigantic.rmv
+05cefb5e96e9e68bdfd7614c0142d9450062671a  aoc/Data/Random Map Scripts/Highlands/Highlands Huge.rmv
+fa0c171c2a1a242f23562927aa3a1dc419f34692  aoc/Data/Random Map Scripts/Highlands/Highlands Large.rmv
+de89966be5f3e0860b842a09c8b83ef5328f381c  aoc/Data/Random Map Scripts/Highlands/Highlands Medium.rmv
+38ce26f643cdbe884ea1f3ce11c167101c1f854e  aoc/Data/Random Map Scripts/Highlands/Highlands Small.rmv
+3d7fd1fc9d5b987e42aada747a4b2bf106c6d5f2  aoc/Data/Random Map Scripts/Highlands/Highlands Tiny.rmv
+5651f10ef7e8b1c7902d8e3814a02a0db17f3c33  aoc/Data/Random Map Scripts/Large Islands.rmv
+921eac1576f5b4fd7a2f8851036bd26b248b464c  aoc/Data/Random Map Scripts/Large Islands/Large Islands Gigantic.rmv
+1433d3152aa44306859e2723ffb020c0efd5916e  aoc/Data/Random Map Scripts/Large Islands/Large Islands Huge.rmv
+4f3348b34d55746347ca73401e2a6769aff5f8a8  aoc/Data/Random Map Scripts/Large Islands/Large Islands Large.rmv
+234116e87a444d9817c057411c3d4a381ed9afa1  aoc/Data/Random Map Scripts/Large Islands/Large Islands Medium.rmv
+ea7921d3edf88be21937d3d721d1e60a8291772b  aoc/Data/Random Map Scripts/Large Islands/Large Islands Small.rmv
+978e16dfae3b2ec916eedf9dfa06413ec6af66d1  aoc/Data/Random Map Scripts/Large Islands/Large Islands Tiny.rmv
+957ef63fa909d8953fe3cccfc007652b71327a06  aoc/Data/Random Map Scripts/Large Planets.rmv
+877d0849b5db189ac65272f8975b88e2d7840e33  aoc/Data/Random Map Scripts/Large Planets/Large Planets Gigantic.rmv
+3611a64a6c59b11533ffa65ff9c805938a9618a0  aoc/Data/Random Map Scripts/Large Planets/Large Planets Huge.rmv
+ea27c5f5578bf61f867e35342500edabdf5592c1  aoc/Data/Random Map Scripts/Large Planets/Large Planets Large.rmv
+a96a31ca68078833a18e9fba5b3765a8ee592bd8  aoc/Data/Random Map Scripts/Large Planets/Large Planets Medium.rmv
+be713b05f3656c8743962ea3d36e6c0876c80b6c  aoc/Data/Random Map Scripts/Large Planets/Large Planets Small.rmv
+d3fbf1f4df84ddae8b0b293b9739428c39aacfff  aoc/Data/Random Map Scripts/Large Planets/Large Planets Tiny.rmv
+4527cccc20798bc9fecb20d06b1b776ba9e964fd  aoc/Data/Random Map Scripts/Mars.rmv
+5a829e28d060c58b7f59719cb4d1c14793b1492f  aoc/Data/Random Map Scripts/Mars/Mars Gigantic.rmv
+f28112ba9bda67fc2806b908cc95fa5a5198facb  aoc/Data/Random Map Scripts/Mars/Mars Huge.rmv
+db45367a84bad5d469defdd1660405ec0b4f683b  aoc/Data/Random Map Scripts/Mars/Mars Large.rmv
+f6052c817d87dbc4216f0ab8e017bb1def6abdc3  aoc/Data/Random Map Scripts/Mars/Mars Medium.rmv
+68fe0ed13b46f75e38c54335367819b5e4c677df  aoc/Data/Random Map Scripts/Mars/Mars Small.rmv
+c99c7c5701445cab0a60eb787abcc1bce9c30918  aoc/Data/Random Map Scripts/Mars/Mars Tiny.rmv
+921aee103ae9dc85a5079b6c92eba304d4e95fa0  aoc/Data/Random Map Scripts/Mediterranean.rmv
+3ec2edcf30c8b670bc3a6a3d16672252f6248024  aoc/Data/Random Map Scripts/Mediterranean/Mediterranean Gigantic.rmv
+afa53f7aa72a5c7a32c8c0204ac37f26fd1a9cdc  aoc/Data/Random Map Scripts/Mediterranean/Mediterranean Huge.rmv
+a40cba83e8ec4ed520d2186270a36cd70c4921a8  aoc/Data/Random Map Scripts/Mediterranean/Mediterranean Large.rmv
+d9204c0815763c324b92f544da5dea4f8a210199  aoc/Data/Random Map Scripts/Mediterranean/Mediterranean Medium.rmv
+099716204c74ce8959fef9dc892244b3c84ff383  aoc/Data/Random Map Scripts/Mediterranean/Mediterranean Small.rmv
+30714c321b3d899b308da7bf1def10955d9e62a3  aoc/Data/Random Map Scripts/Mediterranean/Mediterranean Tiny.rmv
+40d93c766ff1670b9b31baf1de96f938ce54ebc2  aoc/Data/Random Map Scripts/Plains.rmv
+d74950b34198e7ae36638b188e3e7450d422ebc5  aoc/Data/Random Map Scripts/Plains/Plains Gigantic.rmv
+338ec95ee14484fa2cac93be9c5d907d97d4086d  aoc/Data/Random Map Scripts/Plains/Plains Huge.rmv
+2737bc87afdc9d2e97fcb08dd356a4dd1466cba6  aoc/Data/Random Map Scripts/Plains/Plains Large.rmv
+4eefb4bb27f74ee653a6e7fff6e94a93eb93b6f9  aoc/Data/Random Map Scripts/Plains/Plains Medium.rmv
+0fc3b1c833428fda039b61b3aad468e06f8665d1  aoc/Data/Random Map Scripts/Plains/Plains Small.rmv
+82e942383dcc80d470e7eaedee5a64c7923e1350  aoc/Data/Random Map Scripts/Plains/Plains Tiny.rmv
+9d8be179464e958d658c16236d5d8982b9c84b07  aoc/Data/Random Map Scripts/Small Islands.rmv
+a11cb22b47c4ecab15676bc632ec76737e66b57c  aoc/Data/Random Map Scripts/Small Islands/Small Islands Gigantic.rmv
+2177fddd257bfeea0840e86ec68df3110bbd05c2  aoc/Data/Random Map Scripts/Small Islands/Small Islands Huge.rmv
+1bd64af6192084100621d0ec61a9da925469d767  aoc/Data/Random Map Scripts/Small Islands/Small Islands Large.rmv
+85804f7191beb99736705315f6cf9bc6348189f2  aoc/Data/Random Map Scripts/Small Islands/Small Islands Medium.rmv
+08346a4a6369c9e75dcd3a6c6b4c3bc0f13eee0e  aoc/Data/Random Map Scripts/Small Islands/Small Islands Small.rmv
+15bbcbbadb76b6e6601280a9d6508eac2ccaf90d  aoc/Data/Random Map Scripts/Small Islands/Small Islands Tiny.rmv
+44e25c858490fb59cd511eab5287e47f400c0859  aoc/Data/Random Map Scripts/Small Planets.rmv
+5db4c821ea9b65c8c9799991208ccc286982f432  aoc/Data/Random Map Scripts/Small Planets/Small Planets Gigantic.rmv
+2cdfc6e959877a9964b87759d3171aef8a59c140  aoc/Data/Random Map Scripts/Small Planets/Small Planets Huge.rmv
+ece723e051d90a4c15808b6d002fd8c87656b96a  aoc/Data/Random Map Scripts/Small Planets/Small Planets Large.rmv
+24adac00e52c65ec3739850c937094610ffc0279  aoc/Data/Random Map Scripts/Small Planets/Small Planets Medium.rmv
+cee74a144758082b59c93dceadb617755dc63ed8  aoc/Data/Random Map Scripts/Small Planets/Small Planets Small.rmv
+4ba9b3cea79de93e44fe4f3eccc1c723be931739  aoc/Data/Random Map Scripts/Small Planets/Small Planets Tiny.rmv
+ef4fec5ebbcaeb33ce6072fe32144e12b6d6ba11  aoc/Data/Random Map Scripts/Tournament Islands.rmv
+0178faa6e0286dcd5f541dd3b00510a37d4dd5cc  aoc/Data/Random Map Scripts/Tournament Islands/Tournament Islands Gigantic.rmv
+d8ae8de560e444c96a0cb4966c15726c35d2a146  aoc/Data/Random Map Scripts/Tournament Islands/Tournament Islands Huge.rmv
+e22c9f96c56cb69f731b46517b930f9ae8b59028  aoc/Data/Random Map Scripts/Tournament Islands/Tournament Islands Large.rmv
+16a4cab110a269087f9a25b884a017490c8f0728  aoc/Data/Random Map Scripts/Tournament Islands/Tournament Islands Medium.rmv
+d9319abd8c9fb73f08e7317c597a3c6bfa3d0149  aoc/Data/Random Map Scripts/Tournament Islands/Tournament Islands Small.rmv
+ffc5a34651506212068b602f7f3578b43e32fde4  aoc/Data/Random Map Scripts/Tournament Islands/Tournament Islands Tiny.rmv
+8e2ba13eb60345567862459d2203a03a38cecad4  aoc/Data/Random Map Scripts/Tournament Planets.rmv
+1407f6091d638134ffc77175da8c206054179745  aoc/Data/Random Map Scripts/Tournament Planets/Tournament Planets Gigantic.rmv
+cf8c609262d1c861813233936c7fc742760f331e  aoc/Data/Random Map Scripts/Tournament Planets/Tournament Planets Huge.rmv
+bfb42330c5c6cd5dcfeed8062f974f6693908b98  aoc/Data/Random Map Scripts/Tournament Planets/Tournament Planets Large.rmv
+e55f5e393449585b4b7e16a0fa604ad632c8e2ab  aoc/Data/Random Map Scripts/Tournament Planets/Tournament Planets Medium.rmv
+694cac35cb0563703da14ca4db5a60d9f931271a  aoc/Data/Random Map Scripts/Tournament Planets/Tournament Planets Small.rmv
+6c2b7f26c530dc16c57e3ec2d314cd57c3a9f859  aoc/Data/Random Map Scripts/Tournament Planets/Tournament Planets Tiny.rmv
+44fa45d5290e1de1b8fb92314b0457ff085a99cf  aoc/Data/WONLobby Resources/AddFriendDialog.cfg
+db0f3f48efb68dc9ed1ba410eabbed363e978245  aoc/Data/WONLobby Resources/AdminActionDialog.cfg
+4dc0f11109194f017b5bae737f14235cb147580d  aoc/Data/WONLobby Resources/BadUserDialog.cfg
+903d765b91c7f29985f24df7efd3228879ff4333  aoc/Data/WONLobby Resources/ChatCtrl.cfg
+70107e6faf68a1457526b87b24fb94c4376389c4  aoc/Data/WONLobby Resources/ChooseNetworkAdapterDialog.cfg
+03f8fde22c725e58fdb7b09da7942181b1868f63  aoc/Data/WONLobby Resources/ColorScheme.cfg
+0b67628c40a8c3b83594ff75a4b0db9972721d75  aoc/Data/WONLobby Resources/CommonOptions.cfg
+694f4b5f43a1765d86072232e162b0e24f4adcee  aoc/Data/WONLobby Resources/CreateAccountCtrl.cfg
+09c0a026fde886ad433ff8e777da254a4ae3705c  aoc/Data/WONLobby Resources/CreateGameDialog.cfg
+d97a39c465c275879106648d150bc60360921f7c  aoc/Data/WONLobby Resources/CreateRoomDialog.cfg
+f113b97561875c8d8fbd63d19cdc94ade0d96615  aoc/Data/WONLobby Resources/CreditsDialog.cfg
+f7c45415b943422a05f88e5178fc07f609ff86ab  aoc/Data/WONLobby Resources/DirectConnectCtrl.cfg
+2a32f5dbe3773e072bc2dd46982ca068e9d61adb  aoc/Data/WONLobby Resources/DirectConnectDialog.cfg
+96666c0f76cf976ecd1e42d3ad473b70590cf416  aoc/Data/WONLobby Resources/EELobbyConnectDialog.cfg
+851b9fc973cca60e273c3e3766426ce030b25947  aoc/Data/WONLobby Resources/EELobbyFileDialog.cfg
+aab61af819024ee7a0c81d4cc46b06cb31199fa0  aoc/Data/WONLobby Resources/FriendsListCtrl.cfg
+09d9015a9458292e0997f0cbde4f931211dc20f2  aoc/Data/WONLobby Resources/GameBrowserCtrl.cfg
+5545d67a62dd170bcc8888af511e47c2abfe5df0  aoc/Data/WONLobby Resources/GameOptionsCtrl.cfg
+52103c3b479993133e6e6f832c0226fa92255fb0  aoc/Data/WONLobby Resources/GameStagingCtrl.cfg
+4acb6f0651e919ac4712a34ff3aa6dfaaa4ae91a  aoc/Data/WONLobby Resources/GameStagingTabs.cfg
+86fe5d43f6e0b149a451afc06e81510fb231b248  aoc/Data/WONLobby Resources/GameUserListCtrl.cfg
+1a279a30e6e444ae8f976fbdc7ba5e3bee992af2  aoc/Data/WONLobby Resources/GenericDialog.cfg
+9b3dc6e61ac77997063e4450b4b9f775d481ea3a  aoc/Data/WONLobby Resources/GettingStartedCtrl.cfg
+5b073718db6a75179d34b8bc20c0ebf1a414e325  aoc/Data/WONLobby Resources/Help/Chat.html
+0d0a40ba0bde38b7b1a76582230bd4131c032451  aoc/Data/WONLobby Resources/Help/CommunityTab.html
+08da9820ec4da8e294912f557e40231f8bc61f8e  aoc/Data/WONLobby Resources/Help/DirectTab.html
+b45d548849de2101621622e4aec1ad937ec387a5  aoc/Data/WONLobby Resources/Help/EntryRestrictions.html
+f4502af5fe3a4d2b9568a226ae2eee789aa57081  aoc/Data/WONLobby Resources/Help/Friends.html
+5a899fcd375220101488309fb09795f3cc0b2d5c  aoc/Data/WONLobby Resources/Help/GameBrowser.html
+1f3b5ecbe5c3407e4d4360e554935d3e73013d99  aoc/Data/WONLobby Resources/Help/GamePlayHelp.html
+d64280802b5ddf2aa460054f8dbd17015055c16b  aoc/Data/WONLobby Resources/Help/GamePorts.html
+dc2fc09b3b05482f0ce36f3ced4303cf953fa4fd  aoc/Data/WONLobby Resources/Help/GameTab.html
+895ff4139a3e086f257d78d056c969eeea1096ab  aoc/Data/WONLobby Resources/Help/HelpRoot.html
+ff54acadb24195fa3841f619edde57a5d6863acb  aoc/Data/WONLobby Resources/Help/HelpTab.html
+87a45941f9963a75f9f0feec3d0497494b691f96  aoc/Data/WONLobby Resources/Help/HostGame.html
+c38926426e98e9f02a1d3145b25571d0c0d98c62  aoc/Data/WONLobby Resources/Help/Icons.html
+89b6f8ceaf5a7570029c7296c0339b3198e83591  aoc/Data/WONLobby Resources/Help/Ignore.html
+86ff968d8407490a68cb40c8bce7c79630cb8b5a  aoc/Data/WONLobby Resources/Help/LanTab.html
+d15f6bcd93d9a4b4990132619260929cbd73e585  aoc/Data/WONLobby Resources/Help/LobbyTab.html
+a3173d997798750bc9a9726e8a83d116cd5be37b  aoc/Data/WONLobby Resources/Help/OptionsTab.html
+131a45c578b230a182ca7bc4b504bd9c10c7c6fd  aoc/Data/WONLobby Resources/Help/Overview.html
+85f60ac3311fde0fb80a328529bcaa82fe6912e4  aoc/Data/WONLobby Resources/Help/QuickPlayTab.html
+56afe5ca33aa1b8087f1caf4b7e0122eee1c7eae  aoc/Data/WONLobby Resources/Help/Security.html
+a1322f1b39950b2cea7a17b64eca7d1a4031289b  aoc/Data/WONLobby Resources/Help/Troubleshooting.html
+9c75a010966ec436f566530b42ed450e78eb50b4  aoc/Data/WONLobby Resources/Help/loginhelp.html
+619d9f297c8ae721ad2e7ea16167d3ce559ad4d1  aoc/Data/WONLobby Resources/Icons/AFK.png
+0474d613f919d02d10543b496ba000eb9233c5cb  aoc/Data/WONLobby Resources/Icons/Admin.png
+4dc1f29906b96f7f59ac419caf155bc266913b39  aoc/Data/WONLobby Resources/Icons/Ask2Join.png
+d766d02365e04f8dddd8e6c518e03348cc18b979  aoc/Data/WONLobby Resources/Icons/Blocked.png
+2af66cd21c4204be71c0c38519a3bfdf4b21545e  aoc/Data/WONLobby Resources/Icons/BlueCheck.png
+84f4c1876e36b29cd6bf1cf121306f8e066fda5f  aoc/Data/WONLobby Resources/Icons/Captain.png
+ede50e9bc06d4ce12bb68c6a8ccbff9443137ed9  aoc/Data/WONLobby Resources/Icons/Firewall.png
+6063ad7fed285cdbdde23802fca889f66682c640  aoc/Data/WONLobby Resources/Icons/Flashlight.png
+d1802abb6abe496478a064cc5c9059883506e3cc  aoc/Data/WONLobby Resources/Icons/GameClosed.png
+fb091956a2df40255507eebe14b4470cf495999a  aoc/Data/WONLobby Resources/Icons/GameOpen.png
+28c0e3da4b336b7b3deb3a8c42a1d41e1ccd838c  aoc/Data/WONLobby Resources/Icons/Ignored.png
+7040d8639e16dee5195ace4a0b8cc6bd1bd174e3  aoc/Data/WONLobby Resources/Icons/InviteNot.png
+14af7b01a37a42c1eb0c41d873e6e1930adad3c8  aoc/Data/WONLobby Resources/Icons/Invited.png
+fb7f6d6c6d477c6737366baf212fdc6fd446538d  aoc/Data/WONLobby Resources/Icons/Joystick.png
+db49c97c0676ed79d7c73ab12ac2756b9f559965  aoc/Data/WONLobby Resources/Icons/Moderator.png
+2f920a959aed27331ec7edbe1b64d7f368a2de99  aoc/Data/WONLobby Resources/Icons/Muted.png
+d2fa07797d566e156f02d4fe7434215b13133223  aoc/Data/WONLobby Resources/Icons/Password.png
+8c9643dbf2ecbc990273c498f2142aa858a2d840  aoc/Data/WONLobby Resources/Icons/SkillAdvanced.png
+fc534fdc8b1ef9108cd8d25037d482d0baeb01d6  aoc/Data/WONLobby Resources/Icons/SkillExpert.png
+2ed93e1ff33655c9761b2754ad674d5f5101c434  aoc/Data/WONLobby Resources/Icons/SkillIntermediate.png
+f88f827c28a2c2904ffd8839c7d1c01a77bb4255  aoc/Data/WONLobby Resources/Icons/SkillNovice.png
+feb38eb3e5ee9f6cd32f31c88b3d1806d09b670d  aoc/Data/WONLobby Resources/Icons/Tombstone.png
+e963926cc685292a8fd4cfb5a94e7ba0f1f28e08  aoc/Data/WONLobby Resources/Icons/blank.png
+af49ad83497d28f1b1b1e1111d807911e9e3a41f  aoc/Data/WONLobby Resources/Images/DefaultBanner.jpg
+0ef728718abb09cd23a96b7158783db1c2a7bf77  aoc/Data/WONLobby Resources/Images/Logo.jpg
+4139ce3527d4f772b380c4348f7341ac9f5c0221  aoc/Data/WONLobby Resources/Images/MainBackgroundTile.jpg
+62c9fcf17161c6b9bc87377924bee61d1c04b2ea  aoc/Data/WONLobby Resources/Images/QuickPlayBottom.jpg
+f13970b62766539683a3d485480ce3bc633d5f94  aoc/Data/WONLobby Resources/Images/SierraLogo.png
+2aae19d70140cbb639f119a58ec19733415da081  aoc/Data/WONLobby Resources/Images/bkg_fleet.jpg
+0df4e17e1adafbffaf185d44f8f28c36c523715d  aoc/Data/WONLobby Resources/Images/logo.png
+f783b13717f51d59b89ad322379ae5726a5d77dc  aoc/Data/WONLobby Resources/Images/main_menu_compilation.jpg
+399ec81adb19f05e707f4b221e7ff6ce4461e66c  aoc/Data/WONLobby Resources/InitFailedCtrl.cfg
+fa3ce85b9ebf55924f1f122ff76b469df3df2449  aoc/Data/WONLobby Resources/InternetGameStagingCtrl.cfg
+474d1959365d401f789e2d65146382ebaf1ec6f4  aoc/Data/WONLobby Resources/InternetOptions.cfg
+8d9270173ce290615233af3dcd8805cc5d7b3242  aoc/Data/WONLobby Resources/InternetQuickPlay.cfg
+1882868a424c118bd00e9d0e222184182ae9afd9  aoc/Data/WONLobby Resources/InternetScreen.cfg
+cfd2a9b9fb591c4b15ea8a2ca16a93d13cf16fbe  aoc/Data/WONLobby Resources/LANNameDialog.cfg
+19528c0788c1b09983d32e59f4a8f3efb1439fda  aoc/Data/WONLobby Resources/LANPortDialog.cfg
+40c14f4e37e59ff1694bcfc38c6dd9ed0c0d8493  aoc/Data/WONLobby Resources/LanOptions.cfg
+95a79d86a3b9e3007181776906b1c4106466685e  aoc/Data/WONLobby Resources/LanScreen.cfg
+b34fb405c3b4f59ea95b232f623d20b7f485d717  aoc/Data/WONLobby Resources/LoginCtrl.cfg
+e9289b22373badce6cec036d02983531cd7e682d  aoc/Data/WONLobby Resources/LoginHelpCtrl.cfg
+caa138b1419f2d5ce3254bfae797da22ed74f2bd  aoc/Data/WONLobby Resources/LoginScreen.cfg
+22753446eaefa778e7e8fa7e910687c59bc6f9ee  aoc/Data/WONLobby Resources/LoginStatusCtrl.cfg
+94eb5b07b49df0ee005e6d6af6dece4c9683ad1a  aoc/Data/WONLobby Resources/LostPasswordCtrl.cfg
+98ec1c76e921a375482dec78ae3a277aa8da1267  aoc/Data/WONLobby Resources/LostUserNameCtrl.cfg
+07345eb070f37cb3f491373da7868fd75a167c66  aoc/Data/WONLobby Resources/MOTDCtrl.cfg
+15a954cf841acab0235ad4bcd8ad6a9e6c4e81d9  aoc/Data/WONLobby Resources/MainInternetTab.cfg
+0e2dc39f030e6a858e058b153135ffd977b703b3  aoc/Data/WONLobby Resources/MainLanTab.cfg
+0069960042818eba1af3bb7e228d1f9c7346b6b1  aoc/Data/WONLobby Resources/OkCancelDialog.cfg
+c4a98d5b685023cc736b0599409ca18aa0382f17  aoc/Data/WONLobby Resources/PasswordDialog.cfg
+8853efa6dbb9ed1a4bd1d29ccdb2ae06014311e6  aoc/Data/WONLobby Resources/PlayerOptionsCtrl.cfg
+744516885e81d16283da70dfe6153587ed16b43d  aoc/Data/WONLobby Resources/RoomCtrl.cfg
+7653058bce1b660224e55dbafeab752a44448d59  aoc/Data/WONLobby Resources/RoomDialog.cfg
+4da85e99d84736f345c71e3211d3b9897874fe82  aoc/Data/WONLobby Resources/RoomLabelCtrl.cfg
+f7fbf37b6adb5cdfbeb8dbb8019c9b47b4f18a61  aoc/Data/WONLobby Resources/RootScreen.cfg
+aa14ee67313ac4b7580323a628131413f9057f3e  aoc/Data/WONLobby Resources/ServerListCtrl.cfg
+f0524ed805882986466650d076d85c04984bec05  aoc/Data/WONLobby Resources/ServerListCustomHeader.cfg
+973de83a155eb791f5b1e0826bffd2b17f9bc020  aoc/Data/WONLobby Resources/Skin/ArrowCursor.png
+33acfe5cae86a11f38b7521d2d6574d644c70b58  aoc/Data/WONLobby Resources/Skin/Buttons.png
+6b53d6b8e5c292f6e5e8bf6e3c898fd18d8f1d49  aoc/Data/WONLobby Resources/Skin/Checkbox.png
+aee38bae04d80c0719be73b213829c31eb446835  aoc/Data/WONLobby Resources/Skin/CloseButton.png
+a208c0549bb83deab2f087946f13db1fc443ac06  aoc/Data/WONLobby Resources/Skin/ComboButton.png
+ff902f1779e7696840649df64b1fda69b47e1c2e  aoc/Data/WONLobby Resources/Skin/Dialog2.png
+9cb1b1faf51db47e796ea242a0ab0c4de844c7a0  aoc/Data/WONLobby Resources/Skin/GoldDialog.png
+76018b638cf92ba7333ef21007f963d550f3cafd  aoc/Data/WONLobby Resources/Skin/Header.png
+33acfe5cae86a11f38b7521d2d6574d644c70b58  aoc/Data/WONLobby Resources/Skin/MenuButtons.png
+0ce045152f9990ef048f94230c909f10d3e988e9  aoc/Data/WONLobby Resources/Skin/OptionButtons.png
+013be0cb9c95190e03983492e0d61664e6ab4b85  aoc/Data/WONLobby Resources/Skin/Radio.png
+72092c76cbd6900901f263f193f6a8e805498568  aoc/Data/WONLobby Resources/Skin/Scrollbar.png
+e743484b4ba3f5dbcbd4f23ff16deaad0c8f1bc6  aoc/Data/WONLobby Resources/Skin/SilverDialog.png
+e8a940761e219e7e154185de66cd95790f845467  aoc/Data/WONLobby Resources/Skin/TabBorder.png
+9c07a9bb0945aaca636672ac6c412ebbfeb82530  aoc/Data/WONLobby Resources/Skin/Tabs.png
+22c1c0a23a0ae7638c1191b5253105518aad12c3  aoc/Data/WONLobby Resources/Sounds/AllNotReady.wav
+986368d752ff6ac77893e54b2508e77fe275139e  aoc/Data/WONLobby Resources/Sounds/AllReady.wav
+600a8b94da709df5ecf75d1ed627950378cb4602  aoc/Data/WONLobby Resources/Sounds/AskToJoinRecv.wav
+06a82047de7dbdb782cd2d0dff27ccada35f4e46  aoc/Data/WONLobby Resources/Sounds/ButtonClick.wav
+e51283310e492f9ed06808d947b90ae4c211eb0e  aoc/Data/WONLobby Resources/Sounds/Error.wav
+32872995dc31f5fbceb4006f48584368322380d0  aoc/Data/WONLobby Resources/Sounds/FriendJoined.wav
+7ed7a8abdbba0cd879056039e158066a6d5b624e  aoc/Data/WONLobby Resources/Sounds/FriendLeft.wav
+33e4024752b535729d4b65deacab947e03c0695b  aoc/Data/WONLobby Resources/Sounds/InviteRecv.wav
+9e08b21f1b474a2f00c1a0108cf1a3cd4ecfc684  aoc/Data/WONLobby Resources/Sounds/LobbyMusic.wav
+687f338bc590c1c4ee1ef9016f66c32b1b82fd92  aoc/Data/WONLobby Resources/Sounds/PlayerJoined.wav
+126b10ef27c468d824a7a6baaa0093d1f7b8c3e8  aoc/Data/WONLobby Resources/Sounds/SierraLogon.wav
+34fd7864cce7ee4af4a3e517bb4de9150866808a  aoc/Data/WONLobby Resources/Sounds/WhisperRecv.wav
+8c653e83cefe51897cbbf81c8ca988839d8e65dc  aoc/Data/WONLobby Resources/StatusDialog.cfg
+f47b80fd1675d8d4fa732028a6afde31b841ec74  aoc/Data/WONLobby Resources/TOUDialog.cfg
+65a742c9c5d2c994d9f8041de59faca56313fc95  aoc/Data/WONLobby Resources/UpdateAccountCtrl.cfg
+9c5bcf76408c6a44e33b73d03a962cf5da1cadf9  aoc/Data/WONLobby Resources/UserListCtrl.cfg
+df7448a39d820c4a020243c62700bf0217f84f8a  aoc/Data/WONLobby Resources/UserListTabCtrl.cfg
+e2f40f3242bbc85668fcddc220f5efcf452a8752  aoc/Data/WONLobby Resources/_GameMaster.cfg
+4a56bc20c7ffd88cad8d3ad5b0e28b9b99e6f23e  aoc/Data/WONLobby Resources/_GameResource.cfg
+b99fb923d4322b09de5313efeaea68f571daa137  aoc/Data/WONLobby Resources/_LobbyMaster.cfg
+dd64e5303d1353729b4976e20d2aae0c242c7c81  aoc/Data/WONLobby Resources/_LobbyResource.cfg
+9381b0af3546bebec22bd27f28cee123ab3a818c  aoc/Data/WONLobby Resources/_LobbyResourceOrig.cfg
+5b9f76af186b7e46f8c5669c6774c0b200d12c41  aoc/Data/WONLobby Resources/_LobbySkin.cfg
+d5218d32faf6c210d9c845fd4a2685bbf940ea37  aoc/Data/WONLobby Resources/_WONStatus.cfg
+4e1320852c3429e8a88fc4f8639f65761b951758  aoc/Data/data.ssa
+8327a282b43c48883d1889c084af4541d7f6880a  aoc/Default.dll
+a54f38a54b101a820b5d45174e106b33292ead95  aoc/EE-AOC.exe
+a164a19d68325a01613306e81bd77b5595642f41  aoc/EULA.txt
+62810769e99c32a6e2b919ba9ebde389d9d53830  aoc/Language.dll
+26c0f75a35a12ad42f058becb99a3ec3baa4fe32  aoc/Low-Level Engine.dll
+76b2263577db1ef8aaee9909ff19dd8964b10017  aoc/Miles Sound System Mixer.dll
+ceaab7f1e0fc1cf2a8257caa7036dca2ee79da92  aoc/Mss32.dll
+30297ee68ecad1c82cde067998f0c0af95ad50f1  aoc/TCP Protocol.dll
+b899cdbd08b4eac110ed300987dcc0a920261efc  aoc/WONLobby.cfg
+6678ba5dd284ac40f93bd0be5fcecc2b1f8b5389  aoc/binkw32.dll
+d29eb64af23e07e05c2585d117191746e984ac36  aoc/gfw_high.ico
+933b33768705221ae32e2afc31316c06fd0f8d2c  aoc/redist/win32/Autopan.flt
+5a0ab7bebff6f482225db984e14bd69024c3fc91  aoc/redist/win32/Bandpass.flt
+ac41ce68ab0fdc8bc136b8bb57d0709fe53cd6d1  aoc/redist/win32/Capture.flt
+c92e0af374dc5d214f3496da4aa4e9e5e1108bb5  aoc/redist/win32/Chorus.flt
+d1ef5e461827513a6642611911b4a20519bb4c6a  aoc/redist/win32/Compress.flt
+2d01ad547c84db2d92e0f47917ec280823251be4  aoc/redist/win32/Flange.flt
+4419da25d1b042c6551ded484e83757f87e42d87  aoc/redist/win32/Highpass.flt
+fdca61d35f98e48f18f6ee5ecb9e9cd9512cc711  aoc/redist/win32/Laginter.flt
+f809b0600c0f284f945f0ee43a966cfde32794e5  aoc/redist/win32/Lowpass.flt
+4a488dc181b5d0b121ad02b25dabf1c54561ea35  aoc/redist/win32/Mdelay.flt
+a317357e6c3869d838aaf4bfa7d4b59e22f0adfb  aoc/redist/win32/Mp3dec.asi
+14df1df14049ac98ec63265f2102cee11875c60e  aoc/redist/win32/Mssa3d.m3d
+284e572b3be8b27b0e3edc06e951ad3511171e52  aoc/redist/win32/Mssa3d2.m3d
+d29d8d565c283afe9d5f27750603ed7bb3c01809  aoc/redist/win32/Mssdolby.m3d
+fdb9fa5fea17d6b30d17db3cefbcaf1e9c476a9f  aoc/redist/win32/Mssds3dh.m3d
+a1c91223950674786454d155140f9e85e28c6474  aoc/redist/win32/Mssds3ds.m3d
+55315dbe7ed28ef54c6f7dcfc3facc92a9236f7a  aoc/redist/win32/Mssdx7sh.m3d
+b3673f47d07a61c9c603fb4dd2fa11687d1195d1  aoc/redist/win32/Mssdx7sl.m3d
+d27bb511c28e31a16bcbd1affeba66b833a827d7  aoc/redist/win32/Mssdx7sn.m3d
+eb6ac63422b7759798403c87b70c35f0dabd4f06  aoc/redist/win32/Msseax.m3d
+096aa8f62126f60394b758c98a65b659c4649a9d  aoc/redist/win32/Msseax2.m3d
+afa9b94f30e82e37e490888335b18ac2fda3a9de  aoc/redist/win32/Mssfast.m3d
+060a1f50708361684465a63e1bafd689e4f4208c  aoc/redist/win32/Mssrsx.m3d
+7cdb81a67b80e870e6728b1e72cb29c932f0970d  aoc/redist/win32/Mssv12.asi
+294ede6600b1933373b59280f36c5e5de995b646  aoc/redist/win32/Mssv24.asi
+6b85a0846549a4d91c92dc983b6b3562b90d1e66  aoc/redist/win32/Mssv29.asi
+bc5529daa32f79df42e3c279b85ec20b998fdace  aoc/redist/win32/Parmeq.flt
+7a4bb372461cbd5520cab7bf3dc5cb44636d0d10  aoc/redist/win32/Phaser.flt
+a52c71d31747a4047d57e328103bcea87b7d2c97  aoc/redist/win32/Reson.flt
+547a69a685600b9e2b0769cdc8844794e60b452e  aoc/redist/win32/Reverb1.flt
+baf6f019d27d7d05f399bd5b733d62b9db694ada  aoc/redist/win32/Reverb2.flt
+bf3783c38861264277ac36fc8af2c01a9cc3c5ee  aoc/redist/win32/Reverb3.flt
+f12ca8f08b5c3e403a3ea278863623a6e547fabe  aoc/redist/win32/Ringmod.flt
+7712b4c08c3fc82a8742b385ad3c0d591b365f78  aoc/redist/win32/Sdelay.flt
+da0430ec1e078ec898e7a623a0a2ab5b613cab5c  aoc/redist/win32/Shelfeq.flt
+47775d2321aeb442caaf47ce0a7fc833cab8c147  aoc/redist/win32/vssver.scc
+b35769b355979b7d33d1957517eaa19c5b6c9d1d  aoc/sxlrt233.dll
+f8a2093993b012c978539a31fd6de7afd48a3eef  aoc/zzWONVersion.cfg
+0c43286005bf678c2e89b832878fe6f22aa599c9  ee/DX7HRDisplay.dll
+f4461373052b5ee71c52019987c8e95c4a882728  ee/DX7HRTnLDisplay.dll
+2bd3328b6a21782053b59e0b5ca8cc963b487546  ee/Data/Campaigns/EELearningCampaign.ssa
+90226f1ab8e9511b8c80ca15e1727406434bd6ce  ee/Data/Campaigns/EETheBritish.ssa
+6f3b233eec9bdbffd68649551c6f7b5d01fd3dcc  ee/Data/Campaigns/EETheFuture.ssa
+f461c37bc2d4cbdef32378b82451c13a6708e86c  ee/Data/Campaigns/EETheGermans.ssa
+ea943e44ce4486c10339319157f6ef5fe237d28d  ee/Data/Campaigns/EETheGreeks.ssa
+90b08ac3354e0e2ad5d42722178d80863a3c005c  ee/Data/Models/amb_rock.cem
+c005c5eb9505e24f64895f1cf981b7749cf1a406  ee/Data/Movies/Empire Earth.bik
+d0bbef1b4855f4351b4bdac15831f90c78d178c6  ee/Data/Movies/SSSI.bik
+185949a06b4b1843714b963c9576aac9ae35f02e  ee/Data/Movies/Sierra.bik
+236f2cd5a8d6af0293be5fa44cb7b8a28d7803c7  ee/Data/Music/Balance.dls
+d4f589d6d56534e23e034a5dbf3de0f61780d79e  ee/Data/Music/Balance.sgt
+d1e9c65928db7a333df2055fa62a65ed1481523e  ee/Data/Music/Balance.sty
+b6845018156f04d46a61fdeebee24512c1dbd35b  ee/Data/Music/Enmity.dls
+3713935f785dd13f28ec9c28f1ec63861e5e6e9f  ee/Data/Music/Enmity.sgt
+413ad207ff25c25608be0f37cd5175a090c9fdcd  ee/Data/Music/Enmity.sty
+08a410cd3d082f52e7e15b8a26dce8ffa1f6c1c3  ee/Data/Music/Fallen.dls
+cf9d46635a2a350d470cacf1c86c715e52d45d80  ee/Data/Music/Fallen.sgt
+bc12a1cb996fe853fb0ac7c0cd950bf9cb2b33c2  ee/Data/Music/Fallen.sty
+e9139661875dcf1e2dbac2e46746267ea4e9661d  ee/Data/Music/Honor.dls
+85ae3159e0af94570d6a339f3bfdb14ec81b2ff6  ee/Data/Music/Honor.sgt
+8d3a0329f53e61d63b38fda3f6dbdd82cae1f83d  ee/Data/Music/Honor.sty
+ef21fd250ec31690041a4274fe8cd850b72fd984  ee/Data/Music/Pawn-Style.sty
+5267daebd6706af81691a228d304d16db8bb8ef7  ee/Data/Music/Pawns.sgt
+e037c92266a1435ce5f0f866e4bbe71943bfeaf5  ee/Data/Music/Pawns1.dls
+cb693809b62c1e218ae93ad9841c183ebd0f3bfb  ee/Data/Music/Rivers DLS.dls
+939800b8b36f26bf10c642514aa175744d6dfdb3  ee/Data/Music/Rivers.sgt
+263bd3de7169038a982bc340931443333ac7fc81  ee/Data/Music/Rivers.sty
+c7aa66617d7acf8345fd9ad218ca786f92e1810b  ee/Data/Music/Shadow2.sgt
+cb52a406c14ff70aaf8c70eca09f2e977a63fca3  ee/Data/Music/Shadows.dls
+d2509c5d13072085379496522f0da414cf41077a  ee/Data/Music/Shadows.sty
+39340b854f499a60a386d5afff9bc8859468b743  ee/Data/Music/Time DLS.dls
+f7cd8c7507c73bc34482e053732bb9ac708e8d81  ee/Data/Music/Time.sgt
+460376adfd49ea53d531e87f7611536dff0a0ba9  ee/Data/Music/Time.sty
+f202e613a01f63a922c7e70f1c6fec7b74d1fde1  ee/Data/Random Map Scripts/Common/Common Conditions.rmv
+cd6184096b8ffd4162ea3bb18a158e68e15cb904  ee/Data/Random Map Scripts/Common/Common Forests.rmv
+68b3ccf71ec9b322ed2e3c61cf8b09a8e9d946c8  ee/Data/Random Map Scripts/Common/Common Initial Units.rmv
+4bc5ca3dcb0d9897fffb79d6b20b08c671c7bffc  ee/Data/Random Map Scripts/Common/Common Terrain Painting.rmv
+ae336a7b572e51f457ab386fe321caca854402ad  ee/Data/Random Map Scripts/Common/Map Climate.rmv
+0341183c84fc7bd4fd068aae202bc1a0fcdd80ec  ee/Data/Random Map Scripts/Common/Tourney Common Initial Units.rmv
+e163b7beadbd9479d2cacec6d9c6f10aab85e28c  ee/Data/Random Map Scripts/Continental.rmv
+badebd4aa5eddbee19ad2459926fddbf5f74754b  ee/Data/Random Map Scripts/Continental/Continental Gigantic.rmv
+b5d5d15697ca614d9dee6e487f16d28cafee69d8  ee/Data/Random Map Scripts/Continental/Continental Huge.rmv
+2589f09758c525d0732a3eab7f9d07e910faf718  ee/Data/Random Map Scripts/Continental/Continental Large.rmv
+80ad80aa873d8035f5016da3a01e25c5e9c0cf0b  ee/Data/Random Map Scripts/Continental/Continental Medium.rmv
+578443c78e3514918d9f7d2d6dcbdaa86701177c  ee/Data/Random Map Scripts/Continental/Continental Small.rmv
+b59dec740b464d39d252d47671ce5971fb58a3de  ee/Data/Random Map Scripts/Continental/Continental Tiny.rmv
+b5d1084c61d7998bf65e563281d846140a6ba2e4  ee/Data/Random Map Scripts/Highlands.rmv
+4728637b0cbc0c948bbf1038d32b5bae43702894  ee/Data/Random Map Scripts/Highlands/Highlands Gigantic.rmv
+05cefb5e96e9e68bdfd7614c0142d9450062671a  ee/Data/Random Map Scripts/Highlands/Highlands Huge.rmv
+fa0c171c2a1a242f23562927aa3a1dc419f34692  ee/Data/Random Map Scripts/Highlands/Highlands Large.rmv
+de89966be5f3e0860b842a09c8b83ef5328f381c  ee/Data/Random Map Scripts/Highlands/Highlands Medium.rmv
+38ce26f643cdbe884ea1f3ce11c167101c1f854e  ee/Data/Random Map Scripts/Highlands/Highlands Small.rmv
+3d7fd1fc9d5b987e42aada747a4b2bf106c6d5f2  ee/Data/Random Map Scripts/Highlands/Highlands Tiny.rmv
+5651f10ef7e8b1c7902d8e3814a02a0db17f3c33  ee/Data/Random Map Scripts/Large Islands.rmv
+921eac1576f5b4fd7a2f8851036bd26b248b464c  ee/Data/Random Map Scripts/Large Islands/Large Islands Gigantic.rmv
+1433d3152aa44306859e2723ffb020c0efd5916e  ee/Data/Random Map Scripts/Large Islands/Large Islands Huge.rmv
+4f3348b34d55746347ca73401e2a6769aff5f8a8  ee/Data/Random Map Scripts/Large Islands/Large Islands Large.rmv
+234116e87a444d9817c057411c3d4a381ed9afa1  ee/Data/Random Map Scripts/Large Islands/Large Islands Medium.rmv
+ea7921d3edf88be21937d3d721d1e60a8291772b  ee/Data/Random Map Scripts/Large Islands/Large Islands Small.rmv
+978e16dfae3b2ec916eedf9dfa06413ec6af66d1  ee/Data/Random Map Scripts/Large Islands/Large Islands Tiny.rmv
+921aee103ae9dc85a5079b6c92eba304d4e95fa0  ee/Data/Random Map Scripts/Mediterranean.rmv
+3ec2edcf30c8b670bc3a6a3d16672252f6248024  ee/Data/Random Map Scripts/Mediterranean/Mediterranean Gigantic.rmv
+afa53f7aa72a5c7a32c8c0204ac37f26fd1a9cdc  ee/Data/Random Map Scripts/Mediterranean/Mediterranean Huge.rmv
+a40cba83e8ec4ed520d2186270a36cd70c4921a8  ee/Data/Random Map Scripts/Mediterranean/Mediterranean Large.rmv
+d9204c0815763c324b92f544da5dea4f8a210199  ee/Data/Random Map Scripts/Mediterranean/Mediterranean Medium.rmv
+099716204c74ce8959fef9dc892244b3c84ff383  ee/Data/Random Map Scripts/Mediterranean/Mediterranean Small.rmv
+30714c321b3d899b308da7bf1def10955d9e62a3  ee/Data/Random Map Scripts/Mediterranean/Mediterranean Tiny.rmv
+40d93c766ff1670b9b31baf1de96f938ce54ebc2  ee/Data/Random Map Scripts/Plains.rmv
+d74950b34198e7ae36638b188e3e7450d422ebc5  ee/Data/Random Map Scripts/Plains/Plains Gigantic.rmv
+338ec95ee14484fa2cac93be9c5d907d97d4086d  ee/Data/Random Map Scripts/Plains/Plains Huge.rmv
+2737bc87afdc9d2e97fcb08dd356a4dd1466cba6  ee/Data/Random Map Scripts/Plains/Plains Large.rmv
+4eefb4bb27f74ee653a6e7fff6e94a93eb93b6f9  ee/Data/Random Map Scripts/Plains/Plains Medium.rmv
+0fc3b1c833428fda039b61b3aad468e06f8665d1  ee/Data/Random Map Scripts/Plains/Plains Small.rmv
+82e942383dcc80d470e7eaedee5a64c7923e1350  ee/Data/Random Map Scripts/Plains/Plains Tiny.rmv
+9d8be179464e958d658c16236d5d8982b9c84b07  ee/Data/Random Map Scripts/Small Islands.rmv
+a11cb22b47c4ecab15676bc632ec76737e66b57c  ee/Data/Random Map Scripts/Small Islands/Small Islands Gigantic.rmv
+2177fddd257bfeea0840e86ec68df3110bbd05c2  ee/Data/Random Map Scripts/Small Islands/Small Islands Huge.rmv
+1bd64af6192084100621d0ec61a9da925469d767  ee/Data/Random Map Scripts/Small Islands/Small Islands Large.rmv
+85804f7191beb99736705315f6cf9bc6348189f2  ee/Data/Random Map Scripts/Small Islands/Small Islands Medium.rmv
+08346a4a6369c9e75dcd3a6c6b4c3bc0f13eee0e  ee/Data/Random Map Scripts/Small Islands/Small Islands Small.rmv
+15bbcbbadb76b6e6601280a9d6508eac2ccaf90d  ee/Data/Random Map Scripts/Small Islands/Small Islands Tiny.rmv
+ef4fec5ebbcaeb33ce6072fe32144e12b6d6ba11  ee/Data/Random Map Scripts/Tournament Islands.rmv
+0178faa6e0286dcd5f541dd3b00510a37d4dd5cc  ee/Data/Random Map Scripts/Tournament Islands/Tournament Islands Gigantic.rmv
+d8ae8de560e444c96a0cb4966c15726c35d2a146  ee/Data/Random Map Scripts/Tournament Islands/Tournament Islands Huge.rmv
+e22c9f96c56cb69f731b46517b930f9ae8b59028  ee/Data/Random Map Scripts/Tournament Islands/Tournament Islands Large.rmv
+5cd310ca7f9be7abc8ec40708c1cafd90b0bcb3e  ee/Data/Random Map Scripts/Tournament Islands/Tournament Islands Medium.rmv
+d9319abd8c9fb73f08e7317c597a3c6bfa3d0149  ee/Data/Random Map Scripts/Tournament Islands/Tournament Islands Small.rmv
+ffc5a34651506212068b602f7f3578b43e32fde4  ee/Data/Random Map Scripts/Tournament Islands/Tournament Islands Tiny.rmv
+44fa45d5290e1de1b8fb92314b0457ff085a99cf  ee/Data/WONLobby Resources/AddFriendDialog.cfg
+db0f3f48efb68dc9ed1ba410eabbed363e978245  ee/Data/WONLobby Resources/AdminActionDialog.cfg
+4dc0f11109194f017b5bae737f14235cb147580d  ee/Data/WONLobby Resources/BadUserDialog.cfg
+903d765b91c7f29985f24df7efd3228879ff4333  ee/Data/WONLobby Resources/ChatCtrl.cfg
+70107e6faf68a1457526b87b24fb94c4376389c4  ee/Data/WONLobby Resources/ChooseNetworkAdapterDialog.cfg
+03f8fde22c725e58fdb7b09da7942181b1868f63  ee/Data/WONLobby Resources/ColorScheme.cfg
+0b67628c40a8c3b83594ff75a4b0db9972721d75  ee/Data/WONLobby Resources/CommonOptions.cfg
+694f4b5f43a1765d86072232e162b0e24f4adcee  ee/Data/WONLobby Resources/CreateAccountCtrl.cfg
+09c0a026fde886ad433ff8e777da254a4ae3705c  ee/Data/WONLobby Resources/CreateGameDialog.cfg
+d97a39c465c275879106648d150bc60360921f7c  ee/Data/WONLobby Resources/CreateRoomDialog.cfg
+f113b97561875c8d8fbd63d19cdc94ade0d96615  ee/Data/WONLobby Resources/CreditsDialog.cfg
+f7c45415b943422a05f88e5178fc07f609ff86ab  ee/Data/WONLobby Resources/DirectConnectCtrl.cfg
+2a32f5dbe3773e072bc2dd46982ca068e9d61adb  ee/Data/WONLobby Resources/DirectConnectDialog.cfg
+96666c0f76cf976ecd1e42d3ad473b70590cf416  ee/Data/WONLobby Resources/EELobbyConnectDialog.cfg
+851b9fc973cca60e273c3e3766426ce030b25947  ee/Data/WONLobby Resources/EELobbyFileDialog.cfg
+aab61af819024ee7a0c81d4cc46b06cb31199fa0  ee/Data/WONLobby Resources/FriendsListCtrl.cfg
+09d9015a9458292e0997f0cbde4f931211dc20f2  ee/Data/WONLobby Resources/GameBrowserCtrl.cfg
+5545d67a62dd170bcc8888af511e47c2abfe5df0  ee/Data/WONLobby Resources/GameOptionsCtrl.cfg
+52103c3b479993133e6e6f832c0226fa92255fb0  ee/Data/WONLobby Resources/GameStagingCtrl.cfg
+4acb6f0651e919ac4712a34ff3aa6dfaaa4ae91a  ee/Data/WONLobby Resources/GameStagingTabs.cfg
+86fe5d43f6e0b149a451afc06e81510fb231b248  ee/Data/WONLobby Resources/GameUserListCtrl.cfg
+1a279a30e6e444ae8f976fbdc7ba5e3bee992af2  ee/Data/WONLobby Resources/GenericDialog.cfg
+9b3dc6e61ac77997063e4450b4b9f775d481ea3a  ee/Data/WONLobby Resources/GettingStartedCtrl.cfg
+5b073718db6a75179d34b8bc20c0ebf1a414e325  ee/Data/WONLobby Resources/Help/Chat.html
+0d0a40ba0bde38b7b1a76582230bd4131c032451  ee/Data/WONLobby Resources/Help/CommunityTab.html
+08da9820ec4da8e294912f557e40231f8bc61f8e  ee/Data/WONLobby Resources/Help/DirectTab.html
+b45d548849de2101621622e4aec1ad937ec387a5  ee/Data/WONLobby Resources/Help/EntryRestrictions.html
+f4502af5fe3a4d2b9568a226ae2eee789aa57081  ee/Data/WONLobby Resources/Help/Friends.html
+5a899fcd375220101488309fb09795f3cc0b2d5c  ee/Data/WONLobby Resources/Help/GameBrowser.html
+1f3b5ecbe5c3407e4d4360e554935d3e73013d99  ee/Data/WONLobby Resources/Help/GamePlayHelp.html
+d64280802b5ddf2aa460054f8dbd17015055c16b  ee/Data/WONLobby Resources/Help/GamePorts.html
+dc2fc09b3b05482f0ce36f3ced4303cf953fa4fd  ee/Data/WONLobby Resources/Help/GameTab.html
+895ff4139a3e086f257d78d056c969eeea1096ab  ee/Data/WONLobby Resources/Help/HelpRoot.html
+ff54acadb24195fa3841f619edde57a5d6863acb  ee/Data/WONLobby Resources/Help/HelpTab.html
+87a45941f9963a75f9f0feec3d0497494b691f96  ee/Data/WONLobby Resources/Help/HostGame.html
+c38926426e98e9f02a1d3145b25571d0c0d98c62  ee/Data/WONLobby Resources/Help/Icons.html
+89b6f8ceaf5a7570029c7296c0339b3198e83591  ee/Data/WONLobby Resources/Help/Ignore.html
+86ff968d8407490a68cb40c8bce7c79630cb8b5a  ee/Data/WONLobby Resources/Help/LanTab.html
+d15f6bcd93d9a4b4990132619260929cbd73e585  ee/Data/WONLobby Resources/Help/LobbyTab.html
+a3173d997798750bc9a9726e8a83d116cd5be37b  ee/Data/WONLobby Resources/Help/OptionsTab.html
+131a45c578b230a182ca7bc4b504bd9c10c7c6fd  ee/Data/WONLobby Resources/Help/Overview.html
+85f60ac3311fde0fb80a328529bcaa82fe6912e4  ee/Data/WONLobby Resources/Help/QuickPlayTab.html
+56afe5ca33aa1b8087f1caf4b7e0122eee1c7eae  ee/Data/WONLobby Resources/Help/Security.html
+a1322f1b39950b2cea7a17b64eca7d1a4031289b  ee/Data/WONLobby Resources/Help/Troubleshooting.html
+9c75a010966ec436f566530b42ed450e78eb50b4  ee/Data/WONLobby Resources/Help/loginhelp.html
+a8310fe21a83e16305940f78c605e5e55a0f3cdc  ee/Data/WONLobby Resources/Help/vssver.scc
+619d9f297c8ae721ad2e7ea16167d3ce559ad4d1  ee/Data/WONLobby Resources/Icons/AFK.png
+0474d613f919d02d10543b496ba000eb9233c5cb  ee/Data/WONLobby Resources/Icons/Admin.png
+4dc1f29906b96f7f59ac419caf155bc266913b39  ee/Data/WONLobby Resources/Icons/Ask2Join.png
+d766d02365e04f8dddd8e6c518e03348cc18b979  ee/Data/WONLobby Resources/Icons/Blocked.png
+2af66cd21c4204be71c0c38519a3bfdf4b21545e  ee/Data/WONLobby Resources/Icons/BlueCheck.png
+84f4c1876e36b29cd6bf1cf121306f8e066fda5f  ee/Data/WONLobby Resources/Icons/Captain.png
+ede50e9bc06d4ce12bb68c6a8ccbff9443137ed9  ee/Data/WONLobby Resources/Icons/Firewall.png
+6063ad7fed285cdbdde23802fca889f66682c640  ee/Data/WONLobby Resources/Icons/Flashlight.png
+d1802abb6abe496478a064cc5c9059883506e3cc  ee/Data/WONLobby Resources/Icons/GameClosed.png
+fb091956a2df40255507eebe14b4470cf495999a  ee/Data/WONLobby Resources/Icons/GameOpen.png
+28c0e3da4b336b7b3deb3a8c42a1d41e1ccd838c  ee/Data/WONLobby Resources/Icons/Ignored.png
+7040d8639e16dee5195ace4a0b8cc6bd1bd174e3  ee/Data/WONLobby Resources/Icons/InviteNot.png
+14af7b01a37a42c1eb0c41d873e6e1930adad3c8  ee/Data/WONLobby Resources/Icons/Invited.png
+fb7f6d6c6d477c6737366baf212fdc6fd446538d  ee/Data/WONLobby Resources/Icons/Joystick.png
+db49c97c0676ed79d7c73ab12ac2756b9f559965  ee/Data/WONLobby Resources/Icons/Moderator.png
+2f920a959aed27331ec7edbe1b64d7f368a2de99  ee/Data/WONLobby Resources/Icons/Muted.png
+d2fa07797d566e156f02d4fe7434215b13133223  ee/Data/WONLobby Resources/Icons/Password.png
+8c9643dbf2ecbc990273c498f2142aa858a2d840  ee/Data/WONLobby Resources/Icons/SkillAdvanced.png
+fc534fdc8b1ef9108cd8d25037d482d0baeb01d6  ee/Data/WONLobby Resources/Icons/SkillExpert.png
+2ed93e1ff33655c9761b2754ad674d5f5101c434  ee/Data/WONLobby Resources/Icons/SkillIntermediate.png
+f88f827c28a2c2904ffd8839c7d1c01a77bb4255  ee/Data/WONLobby Resources/Icons/SkillNovice.png
+feb38eb3e5ee9f6cd32f31c88b3d1806d09b670d  ee/Data/WONLobby Resources/Icons/Tombstone.png
+e963926cc685292a8fd4cfb5a94e7ba0f1f28e08  ee/Data/WONLobby Resources/Icons/blank.png
+3ff5a3f4d5a25ac40f2486aca52c82f07e96597f  ee/Data/WONLobby Resources/Icons/vssver.scc
+af49ad83497d28f1b1b1e1111d807911e9e3a41f  ee/Data/WONLobby Resources/Images/DefaultBanner.jpg
+8297752a1aad3f728fa6491f3ea5536676db2570  ee/Data/WONLobby Resources/Images/Logo.jpg
+4139ce3527d4f772b380c4348f7341ac9f5c0221  ee/Data/WONLobby Resources/Images/MainBackgroundTile.jpg
+62c9fcf17161c6b9bc87377924bee61d1c04b2ea  ee/Data/WONLobby Resources/Images/QuickPlayBottom.jpg
+f13970b62766539683a3d485480ce3bc633d5f94  ee/Data/WONLobby Resources/Images/SierraLogo.png
+4b1fdba38c8292469efafabba5455f40863d3de9  ee/Data/WONLobby Resources/Images/bkg_german.jpg
+4dc09adeae89791b6ab45ef8c7dd3312fd761e31  ee/Data/WONLobby Resources/Images/main_menu_compilation.jpg
+58848ba658e96e20f9fcc115b1f880d22fee68f5  ee/Data/WONLobby Resources/Images/vssver.scc
+399ec81adb19f05e707f4b221e7ff6ce4461e66c  ee/Data/WONLobby Resources/InitFailedCtrl.cfg
+fa3ce85b9ebf55924f1f122ff76b469df3df2449  ee/Data/WONLobby Resources/InternetGameStagingCtrl.cfg
+474d1959365d401f789e2d65146382ebaf1ec6f4  ee/Data/WONLobby Resources/InternetOptions.cfg
+8d9270173ce290615233af3dcd8805cc5d7b3242  ee/Data/WONLobby Resources/InternetQuickPlay.cfg
+1882868a424c118bd00e9d0e222184182ae9afd9  ee/Data/WONLobby Resources/InternetScreen.cfg
+cfd2a9b9fb591c4b15ea8a2ca16a93d13cf16fbe  ee/Data/WONLobby Resources/LANNameDialog.cfg
+19528c0788c1b09983d32e59f4a8f3efb1439fda  ee/Data/WONLobby Resources/LANPortDialog.cfg
+40c14f4e37e59ff1694bcfc38c6dd9ed0c0d8493  ee/Data/WONLobby Resources/LanOptions.cfg
+95a79d86a3b9e3007181776906b1c4106466685e  ee/Data/WONLobby Resources/LanScreen.cfg
+b34fb405c3b4f59ea95b232f623d20b7f485d717  ee/Data/WONLobby Resources/LoginCtrl.cfg
+e9289b22373badce6cec036d02983531cd7e682d  ee/Data/WONLobby Resources/LoginHelpCtrl.cfg
+caa138b1419f2d5ce3254bfae797da22ed74f2bd  ee/Data/WONLobby Resources/LoginScreen.cfg
+22753446eaefa778e7e8fa7e910687c59bc6f9ee  ee/Data/WONLobby Resources/LoginStatusCtrl.cfg
+94eb5b07b49df0ee005e6d6af6dece4c9683ad1a  ee/Data/WONLobby Resources/LostPasswordCtrl.cfg
+98ec1c76e921a375482dec78ae3a277aa8da1267  ee/Data/WONLobby Resources/LostUserNameCtrl.cfg
+07345eb070f37cb3f491373da7868fd75a167c66  ee/Data/WONLobby Resources/MOTDCtrl.cfg
+15a954cf841acab0235ad4bcd8ad6a9e6c4e81d9  ee/Data/WONLobby Resources/MainInternetTab.cfg
+0e2dc39f030e6a858e058b153135ffd977b703b3  ee/Data/WONLobby Resources/MainLanTab.cfg
+0069960042818eba1af3bb7e228d1f9c7346b6b1  ee/Data/WONLobby Resources/OkCancelDialog.cfg
+c4a98d5b685023cc736b0599409ca18aa0382f17  ee/Data/WONLobby Resources/PasswordDialog.cfg
+8853efa6dbb9ed1a4bd1d29ccdb2ae06014311e6  ee/Data/WONLobby Resources/PlayerOptionsCtrl.cfg
+744516885e81d16283da70dfe6153587ed16b43d  ee/Data/WONLobby Resources/RoomCtrl.cfg
+7653058bce1b660224e55dbafeab752a44448d59  ee/Data/WONLobby Resources/RoomDialog.cfg
+4da85e99d84736f345c71e3211d3b9897874fe82  ee/Data/WONLobby Resources/RoomLabelCtrl.cfg
+f7fbf37b6adb5cdfbeb8dbb8019c9b47b4f18a61  ee/Data/WONLobby Resources/RootScreen.cfg
+aa14ee67313ac4b7580323a628131413f9057f3e  ee/Data/WONLobby Resources/ServerListCtrl.cfg
+f0524ed805882986466650d076d85c04984bec05  ee/Data/WONLobby Resources/ServerListCustomHeader.cfg
+973de83a155eb791f5b1e0826bffd2b17f9bc020  ee/Data/WONLobby Resources/Skin/ArrowCursor.png
+33acfe5cae86a11f38b7521d2d6574d644c70b58  ee/Data/WONLobby Resources/Skin/Buttons.png
+6b53d6b8e5c292f6e5e8bf6e3c898fd18d8f1d49  ee/Data/WONLobby Resources/Skin/Checkbox.png
+aee38bae04d80c0719be73b213829c31eb446835  ee/Data/WONLobby Resources/Skin/CloseButton.png
+a208c0549bb83deab2f087946f13db1fc443ac06  ee/Data/WONLobby Resources/Skin/ComboButton.png
+ff902f1779e7696840649df64b1fda69b47e1c2e  ee/Data/WONLobby Resources/Skin/Dialog2.png
+9cb1b1faf51db47e796ea242a0ab0c4de844c7a0  ee/Data/WONLobby Resources/Skin/GoldDialog.png
+76018b638cf92ba7333ef21007f963d550f3cafd  ee/Data/WONLobby Resources/Skin/Header.png
+33acfe5cae86a11f38b7521d2d6574d644c70b58  ee/Data/WONLobby Resources/Skin/MenuButtons.png
+0ce045152f9990ef048f94230c909f10d3e988e9  ee/Data/WONLobby Resources/Skin/OptionButtons.png
+013be0cb9c95190e03983492e0d61664e6ab4b85  ee/Data/WONLobby Resources/Skin/Radio.png
+72092c76cbd6900901f263f193f6a8e805498568  ee/Data/WONLobby Resources/Skin/Scrollbar.png
+e743484b4ba3f5dbcbd4f23ff16deaad0c8f1bc6  ee/Data/WONLobby Resources/Skin/SilverDialog.png
+e8a940761e219e7e154185de66cd95790f845467  ee/Data/WONLobby Resources/Skin/TabBorder.png
+9c07a9bb0945aaca636672ac6c412ebbfeb82530  ee/Data/WONLobby Resources/Skin/Tabs.png
+b126aa42c9f746fb1a1d37db97dba619f60ab305  ee/Data/WONLobby Resources/Skin/vssver.scc
+22c1c0a23a0ae7638c1191b5253105518aad12c3  ee/Data/WONLobby Resources/Sounds/AllNotReady.wav
+986368d752ff6ac77893e54b2508e77fe275139e  ee/Data/WONLobby Resources/Sounds/AllReady.wav
+600a8b94da709df5ecf75d1ed627950378cb4602  ee/Data/WONLobby Resources/Sounds/AskToJoinRecv.wav
+06a82047de7dbdb782cd2d0dff27ccada35f4e46  ee/Data/WONLobby Resources/Sounds/ButtonClick.wav
+e51283310e492f9ed06808d947b90ae4c211eb0e  ee/Data/WONLobby Resources/Sounds/Error.wav
+32872995dc31f5fbceb4006f48584368322380d0  ee/Data/WONLobby Resources/Sounds/FriendJoined.wav
+7ed7a8abdbba0cd879056039e158066a6d5b624e  ee/Data/WONLobby Resources/Sounds/FriendLeft.wav
+33e4024752b535729d4b65deacab947e03c0695b  ee/Data/WONLobby Resources/Sounds/InviteRecv.wav
+9e08b21f1b474a2f00c1a0108cf1a3cd4ecfc684  ee/Data/WONLobby Resources/Sounds/LobbyMusic.wav
+687f338bc590c1c4ee1ef9016f66c32b1b82fd92  ee/Data/WONLobby Resources/Sounds/PlayerJoined.wav
+126b10ef27c468d824a7a6baaa0093d1f7b8c3e8  ee/Data/WONLobby Resources/Sounds/SierraLogon.wav
+34fd7864cce7ee4af4a3e517bb4de9150866808a  ee/Data/WONLobby Resources/Sounds/WhisperRecv.wav
+4db7a50cf216c2c6a13ca5b6e4a4dfccfcdd4aa7  ee/Data/WONLobby Resources/Sounds/vssver.scc
+8c653e83cefe51897cbbf81c8ca988839d8e65dc  ee/Data/WONLobby Resources/StatusDialog.cfg
+f47b80fd1675d8d4fa732028a6afde31b841ec74  ee/Data/WONLobby Resources/TOUDialog.cfg
+65a742c9c5d2c994d9f8041de59faca56313fc95  ee/Data/WONLobby Resources/UpdateAccountCtrl.cfg
+9c5bcf76408c6a44e33b73d03a962cf5da1cadf9  ee/Data/WONLobby Resources/UserListCtrl.cfg
+df7448a39d820c4a020243c62700bf0217f84f8a  ee/Data/WONLobby Resources/UserListTabCtrl.cfg
+e2f40f3242bbc85668fcddc220f5efcf452a8752  ee/Data/WONLobby Resources/_GameMaster.cfg
+4e33b84d5246b0201c0e9821b9c34281f0585814  ee/Data/WONLobby Resources/_GameResource.cfg
+b99fb923d4322b09de5313efeaea68f571daa137  ee/Data/WONLobby Resources/_LobbyMaster.cfg
+dd64e5303d1353729b4976e20d2aae0c242c7c81  ee/Data/WONLobby Resources/_LobbyResource.cfg
+9381b0af3546bebec22bd27f28cee123ab3a818c  ee/Data/WONLobby Resources/_LobbyResourceOrig.cfg
+5b9f76af186b7e46f8c5669c6774c0b200d12c41  ee/Data/WONLobby Resources/_LobbySkin.cfg
+d5218d32faf6c210d9c845fd4a2685bbf940ea37  ee/Data/WONLobby Resources/_WONStatus.cfg
+b0f49c42a7545a98939a85a18f6547ee1f6de509  ee/Data/WONLobby Resources/vssver.scc
+2f529a17b6254ffc3dba071d97713cf964cea92b  ee/Data/data.ssa
+cf840e148d6b57cc00eaa930eb88e88d8df134ff  ee/Default.dll
+4d95560fdfa4eafc754181b3604ee2b641e4529d  ee/EULA.txt
+93a1e8e7976eef93e035b586ab4d16ab0cbeee10  ee/EULA_DSML.txt
+e7c26328528a5ec7bdad3666fcd45d5416c8f12f  ee/Empire Earth.exe
+868da6756dc089aff50e48f564b927c0472b104a  ee/Language.dll
+2384f09999c53343f48c0912f12ed6135a9c052c  ee/Low-Level Engine.dll
+a0b11f0e4f631b31de362aa7f77c48578fded056  ee/Miles Sound System Mixer.dll
+ceaab7f1e0fc1cf2a8257caa7036dca2ee79da92  ee/Mss32.dll
+78da0ee4605005e8357dafe07304a6fb9498a179  ee/SierraCom.cfg
+98fcd5d46f717c5a15e38944af20982704af5e77  ee/TCP Protocol.dll
+802b223af623ab0cdb93c176bde63ef60cad805d  ee/WONLobby.cfg
+6678ba5dd284ac40f93bd0be5fcecc2b1f8b5389  ee/binkw32.dll
+661422213a2e0c982ba5936f74e0942aeef9cd11  ee/readme.1.0.4.0.txt
+0b6583fea82ad13ae86e0307bc030b8b66a79a09  ee/readme_DSML_AddOn.txt
+933b33768705221ae32e2afc31316c06fd0f8d2c  ee/redist/win32/Autopan.flt
+5a0ab7bebff6f482225db984e14bd69024c3fc91  ee/redist/win32/Bandpass.flt
+ac41ce68ab0fdc8bc136b8bb57d0709fe53cd6d1  ee/redist/win32/Capture.flt
+c92e0af374dc5d214f3496da4aa4e9e5e1108bb5  ee/redist/win32/Chorus.flt
+d1ef5e461827513a6642611911b4a20519bb4c6a  ee/redist/win32/Compress.flt
+2d01ad547c84db2d92e0f47917ec280823251be4  ee/redist/win32/Flange.flt
+4419da25d1b042c6551ded484e83757f87e42d87  ee/redist/win32/Highpass.flt
+fdca61d35f98e48f18f6ee5ecb9e9cd9512cc711  ee/redist/win32/Laginter.flt
+f809b0600c0f284f945f0ee43a966cfde32794e5  ee/redist/win32/Lowpass.flt
+4a488dc181b5d0b121ad02b25dabf1c54561ea35  ee/redist/win32/Mdelay.flt
+a317357e6c3869d838aaf4bfa7d4b59e22f0adfb  ee/redist/win32/Mp3dec.asi
+14df1df14049ac98ec63265f2102cee11875c60e  ee/redist/win32/Mssa3d.m3d
+284e572b3be8b27b0e3edc06e951ad3511171e52  ee/redist/win32/Mssa3d2.m3d
+d29d8d565c283afe9d5f27750603ed7bb3c01809  ee/redist/win32/Mssdolby.m3d
+fdb9fa5fea17d6b30d17db3cefbcaf1e9c476a9f  ee/redist/win32/Mssds3dh.m3d
+a1c91223950674786454d155140f9e85e28c6474  ee/redist/win32/Mssds3ds.m3d
+55315dbe7ed28ef54c6f7dcfc3facc92a9236f7a  ee/redist/win32/Mssdx7sh.m3d
+b3673f47d07a61c9c603fb4dd2fa11687d1195d1  ee/redist/win32/Mssdx7sl.m3d
+d27bb511c28e31a16bcbd1affeba66b833a827d7  ee/redist/win32/Mssdx7sn.m3d
+eb6ac63422b7759798403c87b70c35f0dabd4f06  ee/redist/win32/Msseax.m3d
+096aa8f62126f60394b758c98a65b659c4649a9d  ee/redist/win32/Msseax2.m3d
+afa9b94f30e82e37e490888335b18ac2fda3a9de  ee/redist/win32/Mssfast.m3d
+060a1f50708361684465a63e1bafd689e4f4208c  ee/redist/win32/Mssrsx.m3d
+7cdb81a67b80e870e6728b1e72cb29c932f0970d  ee/redist/win32/Mssv12.asi
+294ede6600b1933373b59280f36c5e5de995b646  ee/redist/win32/Mssv24.asi
+6b85a0846549a4d91c92dc983b6b3562b90d1e66  ee/redist/win32/Mssv29.asi
+bc5529daa32f79df42e3c279b85ec20b998fdace  ee/redist/win32/Parmeq.flt
+7a4bb372461cbd5520cab7bf3dc5cb44636d0d10  ee/redist/win32/Phaser.flt
+a52c71d31747a4047d57e328103bcea87b7d2c97  ee/redist/win32/Reson.flt
+547a69a685600b9e2b0769cdc8844794e60b452e  ee/redist/win32/Reverb1.flt
+baf6f019d27d7d05f399bd5b733d62b9db694ada  ee/redist/win32/Reverb2.flt
+bf3783c38861264277ac36fc8af2c01a9cc3c5ee  ee/redist/win32/Reverb3.flt
+f12ca8f08b5c3e403a3ea278863623a6e547fabe  ee/redist/win32/Ringmod.flt
+7712b4c08c3fc82a8742b385ad3c0d591b365f78  ee/redist/win32/Sdelay.flt
+da0430ec1e078ec898e7a623a0a2ab5b613cab5c  ee/redist/win32/Shelfeq.flt
+ba16e66d3e49dbbf85a3c0781c7fb6cf43dba525  ee/rmvparse.exe
+5f1a1c35aea64f55558eaaeeff120dc5252c6a0b  ee/sierra.inf
+b35769b355979b7d33d1957517eaa19c5b6c9d1d  ee/sxlrt233.dll
+d82ca1840d79aa28b8a122d593a2198b907601fa  ee/zzWONVersion.cfg

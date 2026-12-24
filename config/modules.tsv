@@ -1,0 +1,11 @@
+# The game's modules: every binary that has code of the developers'. One line each.
+# Columns: module	file (under orig/)	image base	.text start	.text end	image end	what
+# The tools work on one module at a time: $TD_MODULE, or make ... MOD=lle (default ee).
+# Each has its own config/<module>/ (symbols.tsv, regions.tsv, ...) and build/map/<module>/.
+ee	ee/Empire Earth.exe	00400000	00401000	00823000	00a82000	the game: Empire Earth on the RTS engine, and the WON lobby
+lle	ee/Low-Level Engine.dll	10000000	10001000	1009361f	10130000	the low-level engine: graphics, UI, files, network, sound, utilities; exports its C++ classes
+dx7	ee/DX7HRDisplay.dll	10000000	10001000	1000f13c	10018000	the renderer on DirectDraw and Direct3D 7
+dx7tnl	ee/DX7HRTnLDisplay.dll	10000000	10001000	1000f84c	1001a000	the same renderer with hardware transform and lighting
+rmap	ee/Default.dll	10000000	10001000	10016118	1001d000	the random map generator (a plug-in, exports EERMPIM*)
+tcp	ee/TCP Protocol.dll	10000000	10001000	10004878	10009000	the TCP/IP network plug-in (exports NPIM*)
+mss	ee/Miles Sound System Mixer.dll	10000000	10001000	10002526	10007000	the Miles Sound System plug-in (exports SPIM*)

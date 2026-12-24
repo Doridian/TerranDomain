@@ -1,0 +1,68 @@
+# TerranDomain: a port of Empire Earth built from its decompilation.
+
+PY := .env/bin/python -I
+# the module a target works on (config/modules.tsv): make analyze MOD=lle
+MOD ?= ee
+export TD_MODULE := $(MOD)
+MODULES := ee lle dx7 dx7tnl rmap tcp mss
+
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare typecheck
+
+all: check
+
+# once: the commit hook that keeps the game out of the repo, and the tools' venv
+# (pyproject.toml, uv.lock; uv lock after changing a dependency)
+setup:
+	git config core.hooksPath tools/hooks
+	chmod +x tools/hooks/pre-commit tools/*.sh tools/*.py
+	@if command -v uv >/dev/null; then UV_PROJECT_ENVIRONMENT=.env uv sync -q --locked; \
+	else python3 -m venv .env && .env/bin/pip install -q 'pip>=25.1' && .env/bin/pip install -q --group tools --group dev; fi
+	@$(PY) -c 'import sys; sys.path.insert(0, "tools"); import genv; g = genv.ghidra_dir(); print("setup: Ghidra", g); print("setup: JDK", genv.java_home(g))'
+
+# the GOG installer (or GAME=/path/to/installer-or-install) into orig/, checked
+import:
+	tools/import.sh $(if $(GAME),"$(GAME)")
+
+# orig/ is there and matches game.sha1
+check:
+	@test -f orig/.ok || { echo "no orig/: run make import" >&2; exit 1; }
+	@cd orig && grep -v '^#' ../game.sha1 | sha1sum -c --quiet && echo "orig/: every file matches game.sha1"
+
+# a module in the Ghidra project from orig/ and config/, and its map in build/map/ (FRESH=1 re-imports)
+analyze:
+	$(PY) tools/analyze.py $(if $(FRESH),--fresh)
+
+analyze-all:
+	for m in $(MODULES); do $(MAKE) --no-print-directory analyze MOD=$$m || exit 1; done
+
+map:
+	$(PY) tools/map.py
+
+# config/<module>/regions.tsv holds up against the call graph
+regions-check:
+	$(PY) tools/regions.py
+
+# every module's config/ is well-formed
+symbols-check:
+	@for m in $(MODULES); do printf "%s: " $$m; TD_MODULE=$$m python3 -I tools/symbols.py || exit 1; done
+
+# names given in the Ghidra GUI, into config/<module>/symbols.tsv (evidence TODO until written)
+export-names:
+	$(PY) tools/export_names.py
+
+# our compiled functions against the original's: make compare OBJ=build/obj/foo.obj
+compare:
+	$(PY) tools/fcompare.py $(OBJ) $(if $(V),-v)
+
+# the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
+typecheck:
+	.env/bin/ty check
+
+# every tracked file passes tools/guard.py
+guard:
+	python3 -I tools/guard.py --tracked
+
+# the checks CI runs (no game files needed)
+selftest: guard symbols-check
+	for f in tools/*.sh; do sh -n $$f; done
+	python3 -I -m py_compile tools/*.py

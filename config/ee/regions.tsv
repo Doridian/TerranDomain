@@ -1,0 +1,3 @@
+# Empire Earth.exe's .text, cut by what made it: one line per range, [start, end).
+# Columns: start	end	region	evidence
+00401000	00823000	game	not cut yet: all of .text until the libraries in it are found
