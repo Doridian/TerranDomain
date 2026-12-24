@@ -4,9 +4,167 @@
 # Columns: address	name	status	note
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
+004019a1	EETechTree::FUN_004019a1	match	
+00405a58	EESoundObject::FUN_00405a58	match	
+00406a4f	EEGraphicObject::FUN_00406a4f	match	
 00409914	Class_00409914::FUN_00409914	match	
 00409931	Class_00409914::FUN_00409931	match	
 0040ddc6	Class_0040ddc6::FUN_0040ddc6	match	
+0040f5d0	EEGameVariant::EEGameVariant	match	
+0040f5d9	EEGameVariant::`scalar deleting dtor'	match	
+0040f5f5	EEGameVariant::~EEGameVariant	match	
+0040f5fc	EEGameVariant::Create	match	
+0040f7f4	EEGameVariant::DeleteAll	match	
 0041210d	Class_00409914::FUN_0041210d	match	
 00417aa4	Class_00409914::FUN_00417aa4	match	
 0041da0d	Class_0040ddc6::FUN_0041da0d	match	
+004cef72	FUN_004cef72	match	
+004cf0a9	FUN_004cf0a9	match	
+004cf129	EEAnimal::EEAnimal	match	
+004cf1ab	EEAnimal::`scalar deleting dtor'	match	
+004cf1c7	EEAnimal::~EEAnimal	match	
+004cf1f3	EEAnimal::FUN_004cf1f3	match	
+004cf22e	EEAnimal::Create	equiv	
+004cfa85	EEAnimal::DeleteAll	match	
+004cfac7	EEAnimal::FUN_004cfac7	match	
+004cfad2	EEAnimal::FUN_004cfad2	match	
+004cfbd5	EEButtonObject::EEButtonObject	match	
+004cfc00	EEButtonObject::`scalar deleting dtor'	match	
+004cfc1c	EEButtonObject::~EEButtonObject	match	
+004cfc3d	EEButtonObject::Create	match	
+004cfd2e	EEButtonObject::DeleteAll	match	
+004cfd6e	EEButtonObject::FUN_004cfd6e	match	
+004cfdcd	EEButtonObject::FUN_004cfdcd	match	
+004d031c	EEButtonObject::FUN_004d031c	match	
+004d0508	EEColorTable::Create	match	
+004d05ff	EEColorTable::DeleteAll	match	
+004d063f	EEColorTable::FUN_004d063f	match	
+004d0693	EEColorTable::EEColorTable	match	
+004d06d8	EEColorTable::`scalar deleting dtor'	match	
+004d070e	FUN_004d070e	equiv	
+004d07ac	EEDatabase::EEDatabase	match	
+004d07b9	EEDatabase::`scalar deleting dtor'	match	
+004d07d5	EEDatabase::~EEDatabase	match	
+004d07e0	EEDatabase::FUN_004d07e0	match	
+004d080b	EEDatabase::FUN_004d080b	match	
+004d0825	EEDatabase::FUN_004d0825	match	
+004d08f0	EEDatabase::FUN_004d08f0	match	
+004d09f0	EEDbObject::`scalar deleting dtor'	match	
+004d108b	EEDbObject::FUN_004d108b	match	
+004d11b5	EEGraphicEffect::EEGraphicEffect	match	
+004d1316	EEGraphicEffect::`scalar deleting dtor'	match	
+004d1332	EEGraphicEffect::~EEGraphicEffect	match	
+004d1340	EEGraphicEffect::Create	match	
+004d1488	EEGraphicEffect::FUN_004d1488	match	
+004d14ea	EEGraphicEffect::DeleteAll	match	
+004d1516	EEGraphicEffect::FUN_004d1516	match	
+004d1559	EEGraphicEffect::FUN_004d1559	match	
+004d15a2	EEGraphicEffect::FUN_004d15a2	match	
+004d164b	EEGraphicEffect::FUN_004d164b	match	
+004d16d8	EEGraphicEffect::FUN_004d16d8	match	
+004d1708	EEGraphicObject::FUN_004d1708	match	
+004d17b3	EEGraphicObject::EEGraphicObject	match	
+004d1990	EEGraphicObject::`scalar deleting dtor'	match	
+004d19ac	EEGraphicObject::~EEGraphicObject	match	
+004d1c66	EEGraphicObject::Create	match	
+004d1ec2	EEGraphicObject::DeleteAll	match	
+004d1f02	EEGraphicObject::FUN_004d1f02	match	
+004d1f6a	EEGraphicObject::FUN_004d1f6a	match	
+004d291f	EEGraphicObject::FUN_004d291f	match	
+004d2979	EEGraphicObject::FUN_004d2979	match	
+004d343b	EEGraphicObject::FUN_004d343b	match	
+004d3e81	EEMusicObject::FUN_004d3e81	match	
+004d4022	EEMusicObject::EEMusicObject	match	
+004d4119	EEMusicObject::`scalar deleting dtor'	match	
+004d4135	EEMusicObject::~EEMusicObject	match	
+004d4150	EEMusicObject::Create	match	
+004d429d	EEMusicObject::DeleteAll	match	
+004d42fa	EEMusicObject::FUN_004d42fa	match	
+004d4435	EEMusicObject::FUN_004d4435	match	
+004d44f9	EEMusicObject::FUN_004d44f9	match	
+004d45d3	EERandomMapTable::EERandomMapTable	match	
+004d4647	EERandomMapTable::Create	match	
+004d46dc	EERandomMapTable::DeleteAll	match	
+004d471c	EERandomMapTable::`scalar deleting dtor'	match	
+004d47cc	EESoundObject::EESoundObject	match	
+004d47fe	EESoundObject::`scalar deleting dtor'	match	
+004d481a	EESoundObject::~EESoundObject	match	
+004d4840	EESoundObject::Create	match	
+004d4907	EESoundObject::DeleteAll	match	
+004d4947	EESoundObject::FUN_004d4947	match	
+004d49a6	EESoundObject::FUN_004d49a6	match	
+004d4a69	EESoundObject::FUN_004d4a69	match	
+004d4aee	EESoundObject::FUN_004d4aee	match	
+004d4b8b	EEStartingResources::EEStartingResources	match	
+004d4ba0	EEStartingResources::`scalar deleting dtor'	match	
+004d4bbc	EEStartingResources::~EEStartingResources	match	
+004d4bc3	EEStartingResources::Create	match	
+004d4ca4	EEStartingResources::DeleteAll	match	
+004d4d49	ModelPoints_00570597::FUN_004d4d49	match	
+004d52de	EETerrainColorTable::DeleteAll	match	
+004d5417	EETerrainTable::EETerrainTable	match	
+004d54a0	EETerrainTable::Create	match	
+004d5696	EETerrainTable::DeleteAll	match	
+004d5723	EETerrainTable::FUN_004d5723	match	
+004d5934	EETerrainTable::FUN_004d5934	match	
+004d59af	EETerrainTable::FUN_004d59af	match	
+004d5b81	EETerrainTable::FUN_004d5b81	match	
+004d5be6	EECliffTerrainTable::EECliffTerrainTable	match	
+004d5c0a	EECliffTerrainTable::Create	match	
+004d5ce3	EECliffTerrainTable::DeleteAll	match	
+004d5d21	EETerrainTable::FUN_004d5d21	match	
+004d5d49	EETerrainTable::`scalar deleting dtor'	match	
+004d5d65	EETerrainTable::~EETerrainTable	match	
+004d5d8a	EECliffTerrainTable::`scalar deleting dtor'	match	
+004d5df9	EETerrainTypeTable::EETerrainTypeTable	match	
+004d5e16	EETerrainTypeTable::Create	match	
+004d5ecf	EETerrainTypeTable::DeleteAll	match	
+004d5f0f	EETerrainTypeTable::`scalar deleting dtor'	match	
+004d5ff9	FUN_004d5ff9	match	
+004d6699	FUN_004d6699	match	
+004d67a9	EEUCUpgradeTable::EEUCUpgradeTable	match	
+004d67ce	EEUCUpgradeTable::Create	equiv	
+004d6968	EEUCUpgradeTable::DeleteAll	match	
+004d69a8	EEUCUpgradeTable::`scalar deleting dtor'	match	
+004d6a0e	EEUnitBehavior::EEUnitBehavior	match	
+004d6a2e	EEUnitBehavior::`scalar deleting dtor'	match	
+004d6a4a	EEUnitBehavior::~EEUnitBehavior	match	
+004d6a51	EEUnitBehavior::Create	match	
+004d6b1b	EEUnitBehavior::DeleteAll	match	
+004d6b8b	FUN_004d6b8b	match	
+004d6c31	EEWorldTable::EEWorldTable	match	
+004d6c57	EEWorldTable::FUN_004d6c57	match	
+004d6d09	EEWorldTable::FUN_004d6d09	match	
+004d711a	EEWorldTable::`scalar deleting dtor'	match	
+005b9e53	EEEvent::EEEvent	match	
+005b9e67	EEEvent::`scalar deleting dtor'	match	
+005b9e83	EEEvent::~EEEvent	match	
+005b9e98	FUN_005b9e98	match	
+005b9ee6	FUN_005b9ee6	match	
+005b9f42	EEEvent::Create	equiv	
+005bb037	EEButtonObject::FUN_005bb037	match	
+005bb2b2	EETechTree::GetTechIDState	match	
+005bb2ed	EETechTree::EETechTree	match	
+005bb3a8	EETechTree::`scalar deleting dtor'	match	
+005bb3c4	EETechTree::~EETechTree	match	
+005bb41b	EETechTree::Create	match	
+005bb8ad	EETechTree::FUN_005bb8ad	match	
+005bbad8	EETechTree::FUN_005bbad8	match	
+005bbaf5	EETechTree::FUN_005bbaf5	match	
+005bbb15	EETechTree::FUN_005bbb15	equiv	
+005bc148	EETechTree::FUN_005bc148	match	
+005bd54e	EETechTreeEpoch::EETechTreeEpoch	match	
+005bd594	EETechTreeEpoch::`scalar deleting dtor'	match	
+005bd5b0	EETechTreeEpoch::~EETechTreeEpoch	match	
+005bd6a8	EETechTreeEpoch::Load	match	
+005bd8fa	EETechTreeEpoch::FUN_005bd8fa	match	
+005bd94c	EETechTreeEpoch::FUN_005bd94c	match	
+005bdfc1	EETechTreeEpoch::FUN_005bdfc1	match	
+005be640	EETechTreeNode::`scalar deleting dtor'	match	
+005be746	RTSTechTreeNode::FUN_005be746	match	
+005be74a	RTSTechTreeNode::FUN_005be74a	match	
+005be76b	EETechTreeNode::FUN_005be76b	match	
+005be7b3	EETechTreeNode::~EETechTreeNode	match	
+005be841	EETechTreeNode::FUN_005be841	match	
+005be88a	EETechTreeNode::FUN_005be88a	match	
+005bec77	EETechTreeNode::Load	match	

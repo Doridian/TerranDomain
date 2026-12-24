@@ -2,6 +2,11 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+0040f5d0	func	EEGameVariant::EEGameVariant	stores the class's vtable 00825ac0 in a new object (classes.tsv)
+0040f5d9	func	??_GEEGameVariant@@UAEPAXI@Z	slot 0 of its vtable 00825ac0: the deleting destructor VC6 makes
+0040f5f5	func	EEGameVariant::~EEGameVariant	stores the class's vtable 00825ac0, called by its deleting destructor 0040f5d9
+0040f5fc	func	EEGameVariant::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+0040f7f4	func	EEGameVariant::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 0046c966	func	EECPCivilizationManager::AttemptEpochAdvance	its own message 008a1f68 begins with the name
 0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name
 0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name
@@ -15,6 +20,80 @@
 004c9414	func	EEWonNet::LoginCallback	its own message 008a617c begins with the name
 004c9ad9	func	EEWonNet::GetTitanServerListCompletion	its own message 008a6228 begins with the name
 004ce947	func	EEDataPreLoading::Main	passed to TSScheduler::CreateThread in 004ce7c5, whose check at 004ce88c names it
+004cf129	func	EEAnimal::EEAnimal	stores the class's vtable 008298bc in a new object (classes.tsv)
+004cf1ab	func	??_GEEAnimal@@UAEPAXI@Z	slot 0 of its vtable 008298bc: the deleting destructor VC6 makes
+004cf1c7	func	EEAnimal::~EEAnimal	stores the class's vtable 008298bc, called by its deleting destructor 004cf1ab
+004cf22e	func	EEAnimal::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004cfa85	func	EEAnimal::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004cfbd5	func	EEButtonObject::EEButtonObject	stores the class's vtable 008298c4 in a new object (classes.tsv)
+004cfc00	func	??_GEEButtonObject@@UAEPAXI@Z	slot 0 of its vtable 008298c4: the deleting destructor VC6 makes
+004cfc1c	func	EEButtonObject::~EEButtonObject	stores the class's vtable 008298c4, called by its deleting destructor 004cfc00
+004cfc3d	func	EEButtonObject::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004cfd2e	func	EEButtonObject::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d0508	func	EEColorTable::Create	the code of lle's exported UIFontTable::Create (lle:1006f039) for this table: open, count, resize, a row and an object each, close
+004d05ff	func	EEColorTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d0693	func	EEColorTable::EEColorTable	stores the class's vtable; called on what operator new returned
+004d06d8	func	??_GEEColorTable@@UAEPAXI@Z	slot 0 of its vtable 008298cc: the deleting destructor VC6 makes
+004d07ac	func	EEDatabase::EEDatabase	stores the class's vtable 008298d4 in a new object (classes.tsv)
+004d07b9	func	??_GEEDatabase@@UAEPAXI@Z	slot 0 of its vtable 008298d4: the deleting destructor VC6 makes
+004d07d5	func	EEDatabase::~EEDatabase	stores the class's vtable 008298d4, called by its deleting destructor 004d07b9
+004d09f0	func	??_GEEDbObject@@UAEPAXI@Z	slot 0 of its vtable 008298dc: the deleting destructor VC6 makes
+004d11b5	func	EEGraphicEffect::EEGraphicEffect	stores the class's vtable 008298e4 in a new object (classes.tsv)
+004d1316	func	??_GEEGraphicEffect@@UAEPAXI@Z	slot 0 of its vtable 008298e4: the deleting destructor VC6 makes
+004d1332	func	EEGraphicEffect::~EEGraphicEffect	stores the class's vtable 008298e4, called by its deleting destructor 004d1316
+004d1340	func	EEGraphicEffect::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d14ea	func	EEGraphicEffect::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d17b3	func	EEGraphicObject::EEGraphicObject	stores the class's vtable 0082aaa8 in a new object (classes.tsv)
+004d1990	func	??_GEEGraphicObject@@UAEPAXI@Z	slot 0 of its vtable 0082aaa8: the deleting destructor VC6 makes
+004d19ac	func	EEGraphicObject::~EEGraphicObject	stores the class's vtable 0082aaa8, called by its deleting destructor 004d1990
+004d1c66	func	EEGraphicObject::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d1ec2	func	EEGraphicObject::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d4022	func	EEMusicObject::EEMusicObject	stores the class's vtable 0082aab8 in a new object (classes.tsv)
+004d4119	func	??_GEEMusicObject@@UAEPAXI@Z	slot 0 of its vtable 0082aab8: the deleting destructor VC6 makes
+004d4135	func	EEMusicObject::~EEMusicObject	stores the class's vtable 0082aab8, called by its deleting destructor 004d4119
+004d4150	func	EEMusicObject::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d429d	func	EEMusicObject::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d45d3	func	EERandomMapTable::EERandomMapTable	stores the class's vtable 0082aac0 in a new object (classes.tsv)
+004d4647	func	EERandomMapTable::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d46dc	func	EERandomMapTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d471c	func	??_GEERandomMapTable@@UAEPAXI@Z	slot 0 of its vtable 0082aac0: the deleting destructor VC6 makes
+004d47cc	func	EESoundObject::EESoundObject	stores the class's vtable 0082aac8 in a new object (classes.tsv)
+004d47fe	func	??_GEESoundObject@@UAEPAXI@Z	slot 0 of its vtable 0082aac8: the deleting destructor VC6 makes
+004d481a	func	EESoundObject::~EESoundObject	stores the class's vtable 0082aac8, called by its deleting destructor 004d47fe
+004d4840	func	EESoundObject::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d4907	func	EESoundObject::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d4b8b	func	EEStartingResources::EEStartingResources	stores the class's vtable 0082aad0 in a new object (classes.tsv)
+004d4ba0	func	??_GEEStartingResources@@UAEPAXI@Z	slot 0 of its vtable 0082aad0: the deleting destructor VC6 makes
+004d4bbc	func	EEStartingResources::~EEStartingResources	stores the class's vtable 0082aad0, called by its deleting destructor 004d4ba0
+004d4bc3	func	EEStartingResources::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d4ca4	func	EEStartingResources::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d50a3	func	EETerrainColorTable::EETerrainColorTable	stores the class's vtable 0082aad8 in a new object (classes.tsv)
+004d52de	func	EETerrainColorTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d531e	func	??_GEETerrainColorTable@@UAEPAXI@Z	slot 0 of its vtable 0082aad8: the deleting destructor VC6 makes
+004d5417	func	EETerrainTable::EETerrainTable	stores the class's vtable 0082aae4 in a new object (classes.tsv)
+004d54a0	func	EETerrainTable::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d5696	func	EETerrainTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d5be6	func	EECliffTerrainTable::EECliffTerrainTable	stores the class's vtable 0082aaf0 in a new object (classes.tsv)
+004d5c0a	func	EECliffTerrainTable::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d5ce3	func	EECliffTerrainTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d5d49	func	??_GEETerrainTable@@UAEPAXI@Z	slot 0 of its vtable 0082aae4: the deleting destructor VC6 makes
+004d5d65	func	EETerrainTable::~EETerrainTable	stores the class's vtable 0082aae4, called by its deleting destructor 004d5d49
+004d5d8a	func	??_GEECliffTerrainTable@@UAEPAXI@Z	slot 0 of its vtable 0082aaf0: the deleting destructor VC6 makes
+004d5df9	func	EETerrainTypeTable::EETerrainTypeTable	stores the class's vtable 0082aaf8 in a new object (classes.tsv)
+004d5e16	func	EETerrainTypeTable::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d5ecf	func	EETerrainTypeTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d5f0f	func	??_GEETerrainTypeTable@@UAEPAXI@Z	slot 0 of its vtable 0082aaf8: the deleting destructor VC6 makes
+004d67a9	func	EEUCUpgradeTable::EEUCUpgradeTable	stores the class's vtable 0082ab04 in a new object (classes.tsv)
+004d67ce	func	EEUCUpgradeTable::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d6968	func	EEUCUpgradeTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d69a8	func	??_GEEUCUpgradeTable@@UAEPAXI@Z	slot 0 of its vtable 0082ab04: the deleting destructor VC6 makes
+004d6a0e	func	EEUnitBehavior::EEUnitBehavior	stores the class's vtable 0082ab0c in a new object (classes.tsv)
+004d6a2e	func	??_GEEUnitBehavior@@UAEPAXI@Z	slot 0 of its vtable 0082ab0c: the deleting destructor VC6 makes
+004d6a4a	func	EEUnitBehavior::~EEUnitBehavior	stores the class's vtable 0082ab0c, called by its deleting destructor 004d6a2e
+004d6a51	func	EEUnitBehavior::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+004d6b1b	func	EEUnitBehavior::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d6c31	func	EEWorldTable::EEWorldTable	stores the class's vtable 0082ab14 in a new object (classes.tsv)
+004d711a	func	??_GEEWorldTable@@UAEPAXI@Z	slot 0 of its vtable 0082ab14: the deleting destructor VC6 makes
 0050fe16	func	RTSGraphics::Main	passed to TSScheduler::CreateThread in 0050fc0d, whose check at 0050fd46 names it
 005110fe	func	RTSMousePointer::Main	passed to TSScheduler::CreateThread in 00510fdf, whose check at 00511073 names it
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
@@ -23,6 +102,22 @@
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+005b9e53	func	EEEvent::EEEvent	stores the class's vtable 00830800 in a new object (classes.tsv)
+005b9e67	func	??_GEEEvent@@UAEPAXI@Z	slot 0 of its vtable 00830800: the deleting destructor VC6 makes
+005b9e83	func	EEEvent::~EEEvent	stores the class's vtable 00830800, called by its deleting destructor 005b9e67
+005b9f42	func	EEEvent::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
+005bb2b2	func	EETechTree::GetTechIDState	the condition 008af500 that EETechTree.cpp:509 checks at 005bbbad calls it
+005bb2ed	func	EETechTree::EETechTree	stores the class's vtable 00830808 in a new object (classes.tsv)
+005bb3a8	func	??_GEETechTree@@UAEPAXI@Z	slot 0 of its vtable 00830808: the deleting destructor VC6 makes
+005bb3c4	func	EETechTree::~EETechTree	stores the class's vtable 00830808, called by its deleting destructor 005bb3a8
+005bb41b	func	EETechTree::Create	reads dbtechtree.dat (00536364); named as the same loader of lle, UIBackgroundTable::Create
+005bd54e	func	EETechTreeEpoch::EETechTreeEpoch	stores the class's vtable 00830838 in a new object (classes.tsv)
+005bd594	func	??_GEETechTreeEpoch@@UAEPAXI@Z	slot 0 of its vtable 00830838: the deleting destructor VC6 makes
+005bd5b0	func	EETechTreeEpoch::~EETechTreeEpoch	stores the class's vtable 00830838, called by its deleting destructor 005bd594
+005bd6a8	func	EETechTreeEpoch::Load	reads an epoch of dbtechtree.dat; named as the FSFile readers of lle
+005be640	func	??_GEETechTreeNode@@UAEPAXI@Z	slot 0 of its vtable 0083085c: the deleting destructor VC6 makes
+005be7b3	func	EETechTreeNode::~EETechTreeNode	stores the class's vtable 0083085c, called by its deleting destructor 005be640
+005bec77	func	EETechTreeNode::Load	reads a technology of dbtechtree.dat; named as the FSFile readers of lle
 0060a9fd	func	EEUGAttackGround::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060af9a	func	EEUGAttackUnit::DumpOOSInformation	its own message 008b27cc begins with the name
 0060c25b	func	EEUGBuildRepair::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
@@ -42,6 +137,8 @@
 0066c836	func	EERandomMap::CreateValidMap	its own message 008b9460 begins with the name
 0066d6ac	func	EERandomMap::Initialize	its own message 008b95bc begins with the name
 0066eb76	func	EERandomMap::PaintTiles	its own message 008b9604 begins with the name
+00683620	func	??_V@YAXPAX@Z	its body calls operator delete; our delete[] is a call of it
+00683640	func	??_U@YAPAXI@Z	its body calls operator new; our new[] is a call of it
 006836a0	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z	the linker's thunk: jmp [00824a08], the import of sxlrt233.dll
 006836a6	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z	the linker's thunk: jmp [00824a04], the import of sxlrt233.dll
 006836ac	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	the linker's thunk: jmp [008249f8], the import of sxlrt233.dll

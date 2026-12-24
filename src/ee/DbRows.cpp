@@ -1,0 +1,1111 @@
+// The rows of the game's tables, db\*.dat (docs/FORMATS.md). Written by
+// tools/dat.py rows from config/dat/, which has the evidence for each name:
+// change them there.
+//
+// How the port reads them: field by field, whatever its compiler does with a struct.
+#ifdef PORT
+#include "DbRows.h"
+#include "DbRowReader.h"
+
+void DbAIUnitTargetingRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(field_7c);
+    from.Get(field_80);
+    from.Get(field_84);
+    from.Get(field_88);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(field_98);
+    from.Get(field_9c);
+}
+
+void DbAmbientSoundRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(sound);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(field_7c);
+    from.Get(field_80);
+    from.Get(field_84);
+    from.Get(field_88);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+}
+
+void DbAnimalRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(object);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(pad_79);
+    from.Get(field_7c);
+    from.Get(field_80);
+    from.Get(field_84);
+    from.Get(field_85);
+    from.Get(pad_86);
+    from.Get(field_88);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(field_98);
+    from.Get(pad_99);
+    from.Get(field_9c);
+    from.Get(field_a0);
+    from.Get(field_a4);
+    from.Get(field_a8);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(field_b8);
+    from.Get(field_b9);
+    from.Get(field_ba);
+    from.Get(field_bb);
+    from.Get(field_bc);
+    from.Get(field_bd);
+    from.Get(pad_be);
+    from.Get(field_c0);
+    from.Get(field_c4);
+    from.Get(field_c8);
+    from.Get(field_cc);
+    from.Get(field_d0);
+    from.Get(field_d4);
+    from.Get(field_d8);
+    from.Get(field_dc);
+    from.Get(field_e0);
+    from.Get(field_e4);
+    from.Get(field_e8);
+    from.Get(field_ec);
+    from.Get(field_f0);
+    from.Get(field_f4);
+    from.Get(field_f8);
+    from.Get(field_fc);
+    from.Get(field_100);
+    from.Get(field_104);
+    from.Get(field_108);
+    from.Get(field_10c);
+}
+
+void DbAreaEffectRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(field_7c);
+    from.Get(field_80);
+    from.Get(graphic);
+    from.Get(field_88);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(field_98);
+    from.Get(field_9c);
+    from.Get(field_a0);
+    from.Get(field_a4);
+    from.Get(field_a8);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(field_b5);
+    from.Get(field_b6);
+    from.Get(field_b7);
+    from.Get(field_b8);
+    from.Get(pad_b9);
+}
+
+void DbButtonRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(file);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_d0);
+    from.Get(field_d4);
+    from.Get(field_d8);
+    from.Get(uiLocation);
+}
+
+void DbCalamityRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(field_64);
+    from.Get(field_68);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(value);
+    from.Get(index);
+    from.Get(classType);
+    from.Get(field_88);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(field_98);
+    from.Get(field_9c);
+    from.Get(field_a0);
+    from.Get(field_a4);
+    from.Get(field_a8);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(field_b8);
+    from.Get(field_bc);
+    from.Get(field_c0);
+    from.Get(field_c4);
+    from.Get(field_c8);
+    from.Get(field_cc);
+    from.Get(field_cd);
+    from.Get(pad_ce);
+    from.Get(field_d0);
+    from.Get(field_d1);
+    from.Get(pad_d2);
+    from.Get(field_d4);
+    from.Get(field_d8);
+    from.Get(field_dc);
+    from.Get(field_e0);
+    from.Get(nameString);
+    from.Get(field_e8);
+}
+
+void DbCivilizationRow::Read(DbRowReader &from)
+{
+    from.Get(value);
+    from.Get(index);
+    from.Get(name);
+    from.Get(nameString);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(bonuses);
+}
+
+void DbCliffTerrainRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(pad_79);
+}
+
+void DbColorTableRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_78);
+    from.Get(field_84);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(field_98);
+    from.Get(field_9c);
+    from.Get(field_a0);
+    from.Get(field_a4);
+}
+
+void DbCPBehaviorRow::Read(DbRowReader &from)
+{
+    from.Get(value);
+    from.Get(index);
+    from.Get(aMin);
+    from.Get(aMax);
+    from.Get(a);
+    from.Get(bMin);
+    from.Get(bMax);
+    from.Get(b);
+    from.Get(field_20);
+    from.Get(cMin);
+    from.Get(cMax);
+    from.Get(cDivisor);
+    from.Get(c);
+    from.Get(inEditor);
+    from.Get(pad_35);
+}
+
+void DbEffectRow::Read(DbRowReader &from)
+{
+    from.Get(value);
+    from.Get(index);
+    from.Get(set);
+    from.Get(add);
+    from.Get(multiply);
+    from.Get(object);
+    from.Get(newObject);
+    from.Get(unitSet);
+    from.Get(type);
+    from.Get(graphic);
+    from.Get(tech);
+    from.Get(attribute);
+    from.Get(sound);
+    from.Get(button);
+    from.Get(behavior);
+    from.Get(field_3c);
+    from.Get(field_40);
+}
+
+void DbEventRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+}
+
+void DbFamilyRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(damagePercent);
+}
+
+void DbGameVariantRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(field_7c);
+    from.Get(field_80);
+    from.Get(field_84);
+    from.Get(field_88);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(field_98);
+    from.Get(field_9c);
+    from.Get(field_a0);
+    from.Get(field_a4);
+    from.Get(field_a8);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(field_b8);
+    from.Get(field_bc);
+    from.Get(field_c0);
+    from.Get(field_c4);
+    from.Get(field_c8);
+    from.Get(field_cc);
+    from.Get(field_d0);
+    from.Get(field_d4);
+    from.Get(field_d8);
+    from.Get(field_dc);
+    from.Get(field_e0);
+    from.Get(field_e4);
+    from.Get(field_e8);
+    from.Get(field_ec);
+    from.Get(field_f0);
+    from.Get(field_f4);
+    from.Get(field_f8);
+    from.Get(field_fc);
+    from.Get(field_100);
+    from.Get(field_104);
+    from.Get(field_108);
+    from.Get(field_10c);
+    from.Get(pad_10d);
+    from.Get(field_110);
+}
+
+void DbGfxEffectRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(graphic);
+    from.Get(field_78);
+    from.Get(field_7c);
+    from.Get(field_80);
+    from.Get(field_84);
+    from.Get(field_88);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(field_98);
+    from.Get(field_9c);
+    from.Get(field_a0);
+    from.Get(field_a4);
+    from.Get(nameString);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(field_b8);
+    from.Get(field_bc);
+    from.Get(field_c0);
+    from.Get(field_c4);
+    from.Get(field_c8);
+    from.Get(field_cc);
+    from.Get(field_d0);
+    from.Get(field_d4);
+    from.Get(field_d8);
+    from.Get(field_dc);
+    from.Get(field_dd);
+    from.Get(field_de);
+    from.Get(field_df);
+    from.Get(field_e0);
+    from.Get(pad_e1);
+    from.Get(field_e4);
+}
+
+void DbGraphicRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(pad_6d);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(pad_79);
+    from.Get(firstFrame0);
+    from.Get(lastFrame0);
+    from.Get(field_84);
+    from.Get(field_88);
+    from.Get(pad_89);
+    from.Get(field_8c);
+    from.Get(field_90);
+    from.Get(field_94);
+    from.Get(sound0);
+    from.Get(otherSound0);
+    from.Get(field_a0);
+    from.Get(field_a1);
+    from.Get(pad_a2);
+    from.Get(firstFrame13);
+    from.Get(lastFrame13);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(pad_b1);
+    from.Get(field_b4);
+    from.Get(field_b8);
+    from.Get(field_bc);
+    from.Get(sound13);
+    from.Get(otherSound13);
+    from.Get(field_c8);
+    from.Get(field_c9);
+    from.Get(pad_ca);
+    from.Get(firstFrame7);
+    from.Get(lastFrame7);
+    from.Get(field_d4);
+    from.Get(field_d8);
+    from.Get(pad_d9);
+    from.Get(field_dc);
+    from.Get(field_e0);
+    from.Get(field_e4);
+    from.Get(sound7);
+    from.Get(otherSound7);
+    from.Get(field_f0);
+    from.Get(field_f1);
+    from.Get(pad_f2);
+    from.Get(firstFrame8);
+    from.Get(lastFrame8);
+    from.Get(field_fc);
+    from.Get(field_100);
+    from.Get(pad_101);
+    from.Get(field_104);
+    from.Get(field_108);
+    from.Get(field_10c);
+    from.Get(sound8);
+    from.Get(otherSound8);
+    from.Get(field_118);
+    from.Get(field_119);
+    from.Get(pad_11a);
+    from.Get(firstFrame4);
+    from.Get(lastFrame4);
+    from.Get(field_124);
+    from.Get(field_128);
+    from.Get(pad_129);
+    from.Get(field_12c);
+    from.Get(field_130);
+    from.Get(field_131);
+    from.Get(pad_132);
+    from.Get(firstFrame5);
+    from.Get(lastFrame5);
+    from.Get(field_13c);
+    from.Get(field_140);
+    from.Get(pad_141);
+    from.Get(field_144);
+    from.Get(field_148);
+    from.Get(field_149);
+    from.Get(pad_14a);
+    from.Get(firstFrame12);
+    from.Get(lastFrame12);
+    from.Get(field_154);
+    from.Get(field_158);
+    from.Get(pad_159);
+    from.Get(field_15c);
+    from.Get(field_160);
+    from.Get(field_164);
+    from.Get(sound12);
+    from.Get(otherSound12);
+    from.Get(field_170);
+    from.Get(field_171);
+    from.Get(pad_172);
+    from.Get(firstFrame11);
+    from.Get(lastFrame11);
+    from.Get(field_17c);
+    from.Get(field_180);
+    from.Get(pad_181);
+    from.Get(field_184);
+    from.Get(field_188);
+    from.Get(field_18c);
+    from.Get(sound11);
+    from.Get(otherSound11);
+    from.Get(field_198);
+    from.Get(field_199);
+    from.Get(pad_19a);
+    from.Get(firstFrame9);
+    from.Get(lastFrame9);
+    from.Get(field_1a4);
+    from.Get(field_1a8);
+    from.Get(pad_1a9);
+    from.Get(field_1ac);
+    from.Get(field_1b0);
+    from.Get(field_1b4);
+    from.Get(sound9);
+    from.Get(otherSound9);
+    from.Get(field_1c0);
+    from.Get(field_1c1);
+    from.Get(pad_1c2);
+    from.Get(firstFrame10);
+    from.Get(lastFrame10);
+    from.Get(field_1cc);
+    from.Get(field_1d0);
+    from.Get(pad_1d1);
+    from.Get(field_1d4);
+    from.Get(field_1d8);
+    from.Get(field_1dc);
+    from.Get(sound10);
+    from.Get(otherSound10);
+    from.Get(field_1e8);
+    from.Get(field_1e9);
+    from.Get(pad_1ea);
+    from.Get(firstFrame6);
+    from.Get(lastFrame6);
+    from.Get(field_1f4);
+    from.Get(field_1f8);
+    from.Get(pad_1f9);
+    from.Get(field_1fc);
+    from.Get(field_200);
+    from.Get(field_204);
+    from.Get(sound6);
+    from.Get(otherSound6);
+    from.Get(field_210);
+    from.Get(field_211);
+    from.Get(pad_212);
+    from.Get(firstFrame3);
+    from.Get(lastFrame3);
+    from.Get(field_21c);
+    from.Get(field_220);
+    from.Get(pad_221);
+    from.Get(field_224);
+    from.Get(field_228);
+    from.Get(field_22c);
+    from.Get(sound3);
+    from.Get(otherSound3);
+    from.Get(field_238);
+    from.Get(field_239);
+    from.Get(pad_23a);
+    from.Get(firstFrame1);
+    from.Get(lastFrame1);
+    from.Get(field_244);
+    from.Get(field_248);
+    from.Get(pad_249);
+    from.Get(field_24c);
+    from.Get(field_250);
+    from.Get(field_254);
+    from.Get(sound1);
+    from.Get(otherSound1);
+    from.Get(field_260);
+    from.Get(field_261);
+    from.Get(pad_262);
+    from.Get(firstFrame2);
+    from.Get(lastFrame2);
+    from.Get(field_26c);
+    from.Get(field_270);
+    from.Get(pad_271);
+    from.Get(field_274);
+    from.Get(field_278);
+    from.Get(field_27c);
+    from.Get(sound2);
+    from.Get(otherSound2);
+    from.Get(field_288);
+    from.Get(pad_289);
+    from.Get(field_28c);
+    from.Get(field_290);
+    from.Get(pad_291);
+    from.Get(field_294);
+    from.Get(field_298);
+    from.Get(field_29c);
+    from.Get(field_2a0);
+    from.Get(field_2a4);
+    from.Get(field_2a8);
+    from.Get(field_2ac);
+    from.Get(field_2b0);
+    from.Get(pad_2b1);
+    from.Get(field_2b4);
+    from.Get(field_2b8);
+    from.Get(field_2bc);
+    from.Get(field_2c0);
+    from.Get(field_2c4);
+    from.Get(field_2c8);
+    from.Get(pad_2c9);
+}
+
+void DbMusicRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(field_64);
+    from.Get(field_68);
+    from.Get(file);
+    from.Get(field_a0);
+    from.Get(field_a4);
+    from.Get(field_a8);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(field_b5);
+    from.Get(field_b6);
+    from.Get(field_b7);
+    from.Get(field_b8);
+    from.Get(field_b9);
+    from.Get(field_ba);
+    from.Get(field_bb);
+    from.Get(field_bc);
+    from.Get(field_bd);
+    from.Get(field_be);
+    from.Get(field_bf);
+    from.Get(field_c0);
+    from.Get(field_c1);
+    from.Get(field_c2);
+    from.Get(pad_c3);
+}
+
+void DbObjectRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(family);
+    from.Get(field_6c);
+    from.Get(epoch);
+    from.Get(index);
+    from.Get(hitPoints);
+    from.Get(field_7c);
+    from.Get(minRange);
+    from.Get(range);
+    from.Get(lineOfSight);
+    from.Get(reloadTime);
+    from.Get(areaEffect);
+    from.Get(speed);
+    from.Get(acceleration);
+    from.Get(angularAcceleration);
+    from.Get(maxAngularVelocity);
+    from.Get(turretMaxAngularVelocity);
+    from.Get(field_a8);
+    from.Get(pad_a9);
+    from.Get(flightTime);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(field_b8);
+    from.Get(pad_b9);
+    from.Get(field_bc);
+    from.Get(attack);
+    from.Get(armorShock);
+    from.Get(armorArrow);
+    from.Get(armorPierce);
+    from.Get(armorGun);
+    from.Get(armorLaser);
+    from.Get(armorMissile);
+    from.Get(field_dc);
+    from.Get(ammoType);
+    from.Get(inGame);
+    from.Get(pad_e5);
+    from.Get(field_e8);
+    from.Get(script);
+    from.Get(classType);
+    from.Get(field_124);
+    from.Get(button);
+    from.Get(graphic);
+    from.Get(field_130);
+    from.Get(field_134);
+    from.Get(field_138);
+    from.Get(field_13c);
+    from.Get(field_140);
+    from.Get(field_144);
+    from.Get(field_148);
+    from.Get(field_14c);
+    from.Get(field_150);
+    from.Get(field_154);
+    from.Get(field_158);
+    from.Get(field_15c);
+    from.Get(field_160);
+    from.Get(field_164);
+    from.Get(repairRate);
+    from.Get(field_16c);
+    from.Get(field_170);
+    from.Get(field_174);
+    from.Get(field_178);
+    from.Get(field_17c);
+    from.Get(field_180);
+    from.Get(field_184);
+    from.Get(field_188);
+    from.Get(field_18c);
+    from.Get(field_190);
+    from.Get(field_194);
+    from.Get(field_198);
+    from.Get(field_19c);
+    from.Get(field_1a0);
+    from.Get(pad_1a1);
+    from.Get(field_1a4);
+    from.Get(field_1a8);
+    from.Get(field_1ac);
+    from.Get(field_1b0);
+    from.Get(field_1b4);
+    from.Get(field_1b5);
+    from.Get(field_1b6);
+    from.Get(field_1b7);
+    from.Get(field_1b8);
+    from.Get(field_1b9);
+    from.Get(field_1ba);
+    from.Get(field_1bb);
+    from.Get(field_1bc);
+    from.Get(pad_1bd);
+    from.Get(leadership);
+    from.Get(field_1c4);
+    from.Get(field_1c8);
+    from.Get(field_1c9);
+    from.Get(pad_1ca);
+    from.Get(field_1cc);
+    from.Get(field_1d0);
+    from.Get(field_1d4);
+    from.Get(nameString);
+    from.Get(field_1dc);
+    from.Get(healingPoints);
+    from.Get(field_1e4);
+    from.Get(field_1e8);
+    from.Get(field_1e9);
+    from.Get(field_1ea);
+    from.Get(pad_1eb);
+    from.Get(field_1ec);
+    from.Get(fireWhileMoving);
+    from.Get(pad_1f1);
+    from.Get(field_1f4);
+    from.Get(field_1f8);
+    from.Get(field_1fc);
+    from.Get(outerCollisionSphere);
+    from.Get(innerCollisionSphere);
+    from.Get(field_208);
+    from.Get(field_209);
+    from.Get(pad_20a);
+    from.Get(missileDelayTime);
+    from.Get(field_210);
+    from.Get(ammunition);
+    from.Get(field_218);
+    from.Get(field_219);
+    from.Get(affectedByGravity);
+    from.Get(shootsHigh);
+    from.Get(field_21c);
+    from.Get(field_220);
+    from.Get(field_224);
+    from.Get(field_228);
+    from.Get(field_22c);
+    from.Get(field_230);
+    from.Get(field_234);
+    from.Get(pad_235);
+    from.Get(upgrade);
+    from.Get(conversionPercent);
+    from.Get(field_240);
+    from.Get(field_244);
+    from.Get(field_245);
+    from.Get(field_246);
+    from.Get(field_247);
+    from.Get(field_248);
+    from.Get(field_249);
+    from.Get(pad_24a);
+    from.Get(field_24c);
+    from.Get(field_250);
+    from.Get(field_254);
+    from.Get(field_258);
+    from.Get(field_25c);
+    from.Get(field_260);
+    from.Get(field_264);
+    from.Get(field_268);
+    from.Get(field_26c);
+    from.Get(field_270);
+    from.Get(field_274);
+    from.Get(field_278);
+    from.Get(field_27c);
+    from.Get(field_280);
+    from.Get(field_284);
+    from.Get(field_288);
+    from.Get(field_28c);
+    from.Get(field_290);
+    from.Get(field_294);
+    from.Get(field_298);
+    from.Get(field_29c);
+    from.Get(field_2a0);
+    from.Get(field_2a4);
+    from.Get(field_2a8);
+    from.Get(field_2ac);
+    from.Get(field_2b0);
+    from.Get(field_2b4);
+    from.Get(field_2b8);
+    from.Get(field_2bc);
+    from.Get(field_2c0);
+    from.Get(field_2c4);
+    from.Get(field_2c8);
+    from.Get(field_2cc);
+    from.Get(field_2d0);
+    from.Get(field_2d4);
+    from.Get(field_2d8);
+    from.Get(field_2dc);
+    from.Get(field_2dd);
+    from.Get(field_2de);
+    from.Get(field_2df);
+    from.Get(field_2e0);
+    from.Get(field_2e1);
+    from.Get(field_2e2);
+    from.Get(field_2e3);
+    from.Get(field_2e4);
+    from.Get(field_2e5);
+    from.Get(field_2e6);
+    from.Get(field_2e7);
+    from.Get(field_2e8);
+    from.Get(field_2e9);
+    from.Get(field_2ea);
+    from.Get(field_2eb);
+    from.Get(field_2ec);
+    from.Get(pad_2ed);
+    from.Get(field_2f0);
+    from.Get(field_2f4);
+    from.Get(field_2f8);
+    from.Get(field_2fc);
+    from.Get(field_300);
+    from.Get(field_304);
+    from.Get(field_308);
+    from.Get(carryAmount);
+    from.Get(field_310);
+    from.Get(maxObjectsCarried);
+    from.Get(field_318);
+    from.Get(field_319);
+    from.Get(buildOnElevation);
+    from.Get(pad_31b);
+    from.Get(field_31c);
+    from.Get(field_320);
+    from.Get(field_324);
+    from.Get(field_328);
+    from.Get(field_32c);
+    from.Get(field_330);
+    from.Get(field_334);
+    from.Get(field_338);
+    from.Get(field_33c);
+    from.Get(field_340);
+    from.Get(field_344);
+    from.Get(field_348);
+    from.Get(field_34c);
+    from.Get(field_350);
+    from.Get(field_354);
+    from.Get(field_358);
+    from.Get(field_35c);
+    from.Get(field_360);
+    from.Get(field_364);
+    from.Get(field_368);
+    from.Get(field_36c);
+    from.Get(pad_36d);
+    from.Get(field_370);
+    from.Get(buildTechCount);
+    from.Get(tech);
+    from.Get(field_37c);
+    from.Get(field_37d);
+    from.Get(field_37e);
+    from.Get(field_37f);
+    from.Get(field_380);
+    from.Get(field_381);
+    from.Get(pad_382);
+    from.Get(field_384);
+    from.Get(power);
+    from.Get(field_38c);
+    from.Get(behavior);
+    from.Get(field_394);
+    from.Get(field_398);
+    from.Get(field_39c);
+    from.Get(field_3a0);
+    from.Get(field_3a4);
+    from.Get(field_3a8);
+    from.Get(field_3ac);
+    from.Get(field_3ad);
+    from.Get(field_3ae);
+    from.Get(field_3af);
+    from.Get(field_3b0);
+    from.Get(field_3b1);
+    from.Get(field_415);
+    from.Get(pad_479);
+    from.Get(buildTechs);
+}
+
+void DbPremadeCivRow::Read(DbRowReader &from)
+{
+    from.Get(value);
+    from.Get(index);
+    from.Get(name);
+    from.Get(checksum);
+    from.Get(nameString);
+    from.Get(epochsString);
+}
+
+void DbRandomMapRow::Read(DbRowReader &from)
+{
+    from.Get(value);
+    from.Get(field_4);
+    from.Get(name);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(field_7c);
+    from.Get(field_80);
+}
+
+void DbSoundRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(pad_79);
+    from.Get(field_7c);
+    from.Get(field_80);
+}
+
+void DbStartingResourcesRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(nameString);
+    from.Get(food);
+    from.Get(wood);
+    from.Get(stone);
+    from.Get(gold);
+    from.Get(iron);
+}
+
+void DbTechTreeRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(id);
+    from.Get(fromEpoch);
+    from.Get(toEpoch);
+    from.Get(event);
+    from.Get(field_78);
+    from.Get(costWood);
+    from.Get(costStone);
+    from.Get(field_84);
+    from.Get(costGold);
+    from.Get(field_8c);
+    from.Get(costIron);
+    from.Get(costFood);
+    from.Get(timeMs);
+    from.Get(field_9c);
+    from.Get(field_a0);
+    from.Get(field_a4);
+    from.Get(field_a8);
+    from.Get(object);
+    from.Get(button);
+    from.Get(makesObject);
+    from.Get(field_b5);
+    from.Get(pad_b6);
+    from.Get(nameString);
+    from.Get(kind);
+    from.Get(field_c0);
+    from.Get(field_c4);
+    from.Get(field_c8);
+    from.Get(field_cc);
+    from.Get(field_d0);
+    from.Get(field_d4);
+    from.Get(field_d8);
+    from.Get(field_dc);
+    from.Get(field_e0);
+    from.Get(field_e4);
+    from.Get(field_e8);
+    from.Get(field_ec);
+    from.Get(field_f0);
+    from.Get(field_f4);
+    from.Get(field_f5);
+    from.Get(pad_f6);
+    from.Get(field_f8);
+    from.Get(field_fc);
+    from.Get(field_100);
+    from.Get(field_104);
+}
+
+void DbTerrainRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(nameString);
+    from.Get(field_74);
+    from.Get(field_78);
+    from.Get(texturesWide);
+    from.Get(texturesHigh);
+    from.Get(field_84);
+    from.Get(field_85);
+    from.Get(field_86);
+    from.Get(pad_87);
+    from.Get(field_88);
+    from.Get(rangeFirst);
+    from.Get(rangeLast);
+    from.Get(field_a4);
+    from.Get(field_a8);
+    from.Get(field_ac);
+    from.Get(color);
+    from.Get(field_bc);
+    from.Get(field_c0);
+    from.Get(field_c4);
+    from.Get(field_c8);
+    from.Get(field_c9);
+    from.Get(field_ca);
+    from.Get(field_cb);
+}
+
+void DbTerrainTypeRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_70);
+    from.Get(nameString);
+    from.Get(field_78);
+    from.Get(field_7c);
+    from.Get(pad_7d);
+}
+
+void DbUnitBehaviorRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_6c);
+    from.Get(field_6d);
+    from.Get(field_6e);
+    from.Get(field_6f);
+    from.Get(field_70);
+    from.Get(field_71);
+    from.Get(field_72);
+    from.Get(pad_73);
+    from.Get(field_74);
+    from.Get(field_78);
+}
+
+void DbUnitSetRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(families);
+    from.Get(objects);
+    from.Get(field_ac);
+    from.Get(field_b0);
+    from.Get(field_b4);
+    from.Get(pad_b5);
+}
+
+void DbUpgradeRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(stepAttack);
+    from.Get(stepHitPoints);
+    from.Get(stepSpeed);
+    from.Get(stepRange);
+    from.Get(stepShock);
+    from.Get(stepArrow);
+    from.Get(stepPierce);
+    from.Get(stepGun);
+    from.Get(stepLaser);
+    from.Get(stepMissile);
+    from.Get(stepFlightTime);
+    from.Get(stepLeadership);
+    from.Get(stepAreaEffect);
+    from.Get(stepTransport);
+    from.Get(costAttack);
+    from.Get(costHitPoints);
+    from.Get(costSpeed);
+    from.Get(costRange);
+    from.Get(costShock);
+    from.Get(costArrow);
+    from.Get(costPierce);
+    from.Get(costGun);
+    from.Get(costLaser);
+    from.Get(costMissile);
+    from.Get(costFlightTime);
+    from.Get(costLeadership);
+    from.Get(costRepair);
+    from.Get(costAreaEffect);
+    from.Get(costTransport);
+    from.Get(field_d8);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_e4);
+    from.Get(field_e8);
+    from.Get(field_ec);
+    from.Get(pad_ed);
+}
+
+void DbWeaponToHitRow::Read(DbRowReader &from)
+{
+    from.Get(name);
+    from.Get(value);
+    from.Get(index);
+    from.Get(percentShock);
+    from.Get(percentArrow);
+    from.Get(percentPierce);
+    from.Get(percentGun);
+    from.Get(percentLaser);
+    from.Get(percentMissile);
+}
+
+void DbWorldRow::Read(DbRowReader &from)
+{
+    from.Get(field_0);
+    from.Get(field_4);
+    from.Get(value);
+    from.Get(index);
+    from.Get(field_10);
+    from.Get(field_14);
+    from.Get(field_18);
+}
+
+#endif

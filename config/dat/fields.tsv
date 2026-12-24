@@ -60,7 +60,7 @@ dbambientsounds	0x94	0x94	i32	field_94
 dbanimals	0x0	0x0	char[100]	name		the converter's log prints it
 dbanimals	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
 dbanimals	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
-dbanimals	0x6c	0x6c	i32	field_6c		
+dbanimals	0x6c	0x6c	i32	object	dbobjects.index	the unit class it is found by: ee:4cfac7, 4cfad2
 dbanimals	0x70	0x70	i32	field_70		
 dbanimals	0x74	0x74	i32	field_74		
 dbanimals	0x78	0x78	bool	field_78		
@@ -239,10 +239,11 @@ dbcpbehavior	0x24	0x24	i32	c_min		as a_min
 dbcpbehavior	0x28	0x28	i32	c_max		as a_min
 dbcpbehavior	0x2c	0x2c	i32	c_divisor		ee:0057d409: the slider's position divided by it is the value
 dbcpbehavior	0x30	0x30	f32	c		as a
-dbcpbehavior	0x34	0x34	i32	in_editor		ee:0057cd55 lists only the rows that have it
+dbcpbehavior	0x34	0x34	bool	in_editor		a row's constructor clears the byte alone (ee:4d06fa, 4d070e); ee:0057cd55 lists only the rows that have it
+dbcpbehavior	0x35	0x35	pad[3]	pad_35		
 dbeffects	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
 dbeffects	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
-dbeffects	0x8	0x8	i32	set		ee:5ba67e: the attribute becomes this
+dbeffects	0x8	0x8	f32	set		ee:5ba67e: the attribute becomes this; a float: ee:5b9e98
 dbeffects	0xc	0xc	f32	add		ee:5ba67e: added to the attribute
 dbeffects	0x10	0x10	f32	multiply		ee:5ba67e: the part of the attribute added
 dbeffects	0x14	0x14	i32	object	dbobjects.index	ee:5ba67e, ee:9418a0
@@ -278,19 +279,19 @@ dbgamevariant	0x74	0x74	f32	field_74
 dbgamevariant	0x78	0x78	i32	field_78		
 dbgamevariant	0x7c	0x7c	f32	field_7c		
 dbgamevariant	0x80	0x80	i32	field_80		
-dbgamevariant	0x84	0x84	i32	field_84		
+dbgamevariant	0x84	0x84	f32	field_84		
 dbgamevariant	0x88	0x88	i32	field_88		
-dbgamevariant	0x8c	0x8c	i32	field_8c		
+dbgamevariant	0x8c	0x8c	f32	field_8c		
 dbgamevariant	0x90	0x90	i32	field_90		
-dbgamevariant	0x94	0x94	i32	field_94		
+dbgamevariant	0x94	0x94	f32	field_94		
 dbgamevariant	0x98	0x98	i32	field_98		
-dbgamevariant	0x9c	0x9c	i32	field_9c		
+dbgamevariant	0x9c	0x9c	f32	field_9c		
 dbgamevariant	0xa0	0xa0	i32	field_a0		
-dbgamevariant	0xa4	0xa4	i32	field_a4		
+dbgamevariant	0xa4	0xa4	f32	field_a4		
 dbgamevariant	0xa8	0xa8	i32	field_a8		
-dbgamevariant	0xac	0xac	i32	field_ac		
+dbgamevariant	0xac	0xac	f32	field_ac		
 dbgamevariant	0xb0	0xb0	i32	field_b0		
-dbgamevariant	0xb4	0xb4	i32	field_b4		
+dbgamevariant	0xb4	0xb4	f32	field_b4		
 dbgamevariant	0xb8	0xb8	i32	field_b8		
 dbgamevariant	0xbc	0xbc	f32	field_bc		
 dbgamevariant	0xc0	0xc0	f32	field_c0		
@@ -362,60 +363,60 @@ dbgraphics	0x70	0x70	i32	field_70
 dbgraphics	0x74	0x74	i32	field_74		
 dbgraphics	0x78	0x78	bool	field_78		
 dbgraphics	0x79	0x79	pad[3]	pad_79		
-dbgraphics	0x7c	0x7c	i32	field_7c		
-dbgraphics	0x80	0x80	i32	field_80		
+dbgraphics	0x7c	0x7c	i32	first_frame_0		animation 0's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x80	0x80	i32	last_frame_0		as first_frame_0
 dbgraphics	0x84	0x84	i32	field_84		
 dbgraphics	0x88	0x88	bool	field_88		
 dbgraphics	0x89	0x89	pad[3]	pad_89		
 dbgraphics	0x8c	0x8c	i32	field_8c		
 dbgraphics	0x90	0x90	i32	field_90		
 dbgraphics	0x94	0x94	i32	field_94		
-dbgraphics	0x98	0x98	i32	field_98		
-dbgraphics	0x9c	0x9c	i32	field_9c		
+dbgraphics	0x98	0x98	i32	sound_0	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 0
+dbgraphics	0x9c	0x9c	i32	other_sound_0	dbsounds.index	as sound_0
 dbgraphics	0xa0	0xa0	bool	field_a0		
 dbgraphics	0xa1	0xa1	bool	field_a1		
 dbgraphics	0xa2	0xa2	pad[2]	pad_a2		
-dbgraphics	0xa4	0xa4	i32	field_a4		
-dbgraphics	0xa8	0xa8	i32	field_a8		
+dbgraphics	0xa4	0xa4	i32	first_frame_13		animation 13's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0xa8	0xa8	i32	last_frame_13		as first_frame_13
 dbgraphics	0xac	0xac	i32	field_ac		
 dbgraphics	0xb0	0xb0	bool	field_b0		
 dbgraphics	0xb1	0xb1	pad[3]	pad_b1		
 dbgraphics	0xb4	0xb4	i32	field_b4		
 dbgraphics	0xb8	0xb8	i32	field_b8		
 dbgraphics	0xbc	0xbc	i32	field_bc		
-dbgraphics	0xc0	0xc0	i32	field_c0		
-dbgraphics	0xc4	0xc4	i32	field_c4		
+dbgraphics	0xc0	0xc0	i32	sound_13	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 13
+dbgraphics	0xc4	0xc4	i32	other_sound_13	dbsounds.index	as sound_13
 dbgraphics	0xc8	0xc8	bool	field_c8		
 dbgraphics	0xc9	0xc9	bool	field_c9		
 dbgraphics	0xca	0xca	pad[2]	pad_ca		
-dbgraphics	0xcc	0xcc	i32	field_cc		
-dbgraphics	0xd0	0xd0	i32	field_d0		
+dbgraphics	0xcc	0xcc	i32	first_frame_7		animation 7's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0xd0	0xd0	i32	last_frame_7		as first_frame_7
 dbgraphics	0xd4	0xd4	i32	field_d4		
 dbgraphics	0xd8	0xd8	bool	field_d8		
 dbgraphics	0xd9	0xd9	pad[3]	pad_d9		
 dbgraphics	0xdc	0xdc	i32	field_dc		
 dbgraphics	0xe0	0xe0	i32	field_e0		
 dbgraphics	0xe4	0xe4	i32	field_e4		
-dbgraphics	0xe8	0xe8	i32	field_e8		
-dbgraphics	0xec	0xec	i32	field_ec		
+dbgraphics	0xe8	0xe8	i32	sound_7	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 7
+dbgraphics	0xec	0xec	i32	other_sound_7	dbsounds.index	as sound_7
 dbgraphics	0xf0	0xf0	bool	field_f0		
 dbgraphics	0xf1	0xf1	bool	field_f1		
 dbgraphics	0xf2	0xf2	pad[2]	pad_f2		
-dbgraphics	0xf4	0xf4	i32	field_f4		
-dbgraphics	0xf8	0xf8	i32	field_f8		
+dbgraphics	0xf4	0xf4	i32	first_frame_8		animation 8's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0xf8	0xf8	i32	last_frame_8		as first_frame_8
 dbgraphics	0xfc	0xfc	i32	field_fc		
 dbgraphics	0x100	0x100	bool	field_100		
 dbgraphics	0x101	0x101	pad[3]	pad_101		
 dbgraphics	0x104	0x104	i32	field_104		
 dbgraphics	0x108	0x108	i32	field_108		
 dbgraphics	0x10c	0x10c	i32	field_10c		
-dbgraphics	0x110	0x110	i32	field_110		
-dbgraphics	0x114	0x114	i32	field_114		
+dbgraphics	0x110	0x110	i32	sound_8	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 8
+dbgraphics	0x114	0x114	i32	other_sound_8	dbsounds.index	as sound_8
 dbgraphics	0x118	0x118	bool	field_118		
 dbgraphics	0x119	0x119	bool	field_119		
 dbgraphics	0x11a	0x11a	pad[2]	pad_11a		
-dbgraphics	0x11c	0x11c	i32	field_11c		
-dbgraphics	0x120	0x120	i32	field_120		
+dbgraphics	0x11c	0x11c	i32	first_frame_4		animation 4's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x120	0x120	i32	last_frame_4		as first_frame_4
 dbgraphics	0x124	0x124	i32	field_124		
 dbgraphics	0x128	0x128	bool	field_128		
 dbgraphics	0x129	0x129	pad[3]	pad_129		
@@ -423,8 +424,8 @@ dbgraphics	0x12c	0x12c	i32	field_12c
 dbgraphics	0x130	0x130	bool	field_130		
 dbgraphics	0x131	0x131	bool	field_131		
 dbgraphics	0x132	0x132	pad[2]	pad_132		
-dbgraphics	0x134	0x134	i32	field_134		
-dbgraphics	0x138	0x138	i32	field_138		
+dbgraphics	0x134	0x134	i32	first_frame_5		animation 5's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x138	0x138	i32	last_frame_5		as first_frame_5
 dbgraphics	0x13c	0x13c	i32	field_13c		
 dbgraphics	0x140	0x140	bool	field_140		
 dbgraphics	0x141	0x141	pad[3]	pad_141		
@@ -432,107 +433,107 @@ dbgraphics	0x144	0x144	i32	field_144
 dbgraphics	0x148	0x148	bool	field_148		
 dbgraphics	0x149	0x149	bool	field_149		
 dbgraphics	0x14a	0x14a	pad[2]	pad_14a		
-dbgraphics	0x14c	0x14c	i32	field_14c		
-dbgraphics	0x150	0x150	i32	field_150		
+dbgraphics	0x14c	0x14c	i32	first_frame_12		animation 12's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x150	0x150	i32	last_frame_12		as first_frame_12
 dbgraphics	0x154	0x154	i32	field_154		
 dbgraphics	0x158	0x158	bool	field_158		
 dbgraphics	0x159	0x159	pad[3]	pad_159		
 dbgraphics	0x15c	0x15c	i32	field_15c		
 dbgraphics	0x160	0x160	i32	field_160		
 dbgraphics	0x164	0x164	i32	field_164		
-dbgraphics	0x168	0x168	i32	field_168		
-dbgraphics	0x16c	0x16c	i32	field_16c		
+dbgraphics	0x168	0x168	i32	sound_12	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 12
+dbgraphics	0x16c	0x16c	i32	other_sound_12	dbsounds.index	as sound_12
 dbgraphics	0x170	0x170	bool	field_170		
 dbgraphics	0x171	0x171	bool	field_171		
 dbgraphics	0x172	0x172	pad[2]	pad_172		
-dbgraphics	0x174	0x174	i32	field_174		
-dbgraphics	0x178	0x178	i32	field_178		
+dbgraphics	0x174	0x174	i32	first_frame_11		animation 11's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x178	0x178	i32	last_frame_11		as first_frame_11
 dbgraphics	0x17c	0x17c	i32	field_17c		
 dbgraphics	0x180	0x180	bool	field_180		
 dbgraphics	0x181	0x181	pad[3]	pad_181		
 dbgraphics	0x184	0x184	i32	field_184		
 dbgraphics	0x188	0x188	i32	field_188		
 dbgraphics	0x18c	0x18c	i32	field_18c		
-dbgraphics	0x190	0x190	i32	field_190		
-dbgraphics	0x194	0x194	i32	field_194		
+dbgraphics	0x190	0x190	i32	sound_11	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 11
+dbgraphics	0x194	0x194	i32	other_sound_11	dbsounds.index	as sound_11
 dbgraphics	0x198	0x198	bool	field_198		
 dbgraphics	0x199	0x199	bool	field_199		
 dbgraphics	0x19a	0x19a	pad[2]	pad_19a		
-dbgraphics	0x19c	0x19c	i32	field_19c		
-dbgraphics	0x1a0	0x1a0	i32	field_1a0		
+dbgraphics	0x19c	0x19c	i32	first_frame_9		animation 9's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x1a0	0x1a0	i32	last_frame_9		as first_frame_9
 dbgraphics	0x1a4	0x1a4	i32	field_1a4		
 dbgraphics	0x1a8	0x1a8	bool	field_1a8		
 dbgraphics	0x1a9	0x1a9	pad[3]	pad_1a9		
 dbgraphics	0x1ac	0x1ac	i32	field_1ac		
 dbgraphics	0x1b0	0x1b0	i32	field_1b0		
 dbgraphics	0x1b4	0x1b4	i32	field_1b4		
-dbgraphics	0x1b8	0x1b8	i32	field_1b8		
-dbgraphics	0x1bc	0x1bc	i32	field_1bc		
+dbgraphics	0x1b8	0x1b8	i32	sound_9	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 9
+dbgraphics	0x1bc	0x1bc	i32	other_sound_9	dbsounds.index	as sound_9
 dbgraphics	0x1c0	0x1c0	bool	field_1c0		
 dbgraphics	0x1c1	0x1c1	bool	field_1c1		
 dbgraphics	0x1c2	0x1c2	pad[2]	pad_1c2		
-dbgraphics	0x1c4	0x1c4	i32	field_1c4		
-dbgraphics	0x1c8	0x1c8	i32	field_1c8		
+dbgraphics	0x1c4	0x1c4	i32	first_frame_10		animation 10's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x1c8	0x1c8	i32	last_frame_10		as first_frame_10
 dbgraphics	0x1cc	0x1cc	i32	field_1cc		
 dbgraphics	0x1d0	0x1d0	bool	field_1d0		
 dbgraphics	0x1d1	0x1d1	pad[3]	pad_1d1		
 dbgraphics	0x1d4	0x1d4	i32	field_1d4		
 dbgraphics	0x1d8	0x1d8	i32	field_1d8		
 dbgraphics	0x1dc	0x1dc	i32	field_1dc		
-dbgraphics	0x1e0	0x1e0	i32	field_1e0		
-dbgraphics	0x1e4	0x1e4	i32	field_1e4		
+dbgraphics	0x1e0	0x1e0	i32	sound_10	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 10
+dbgraphics	0x1e4	0x1e4	i32	other_sound_10	dbsounds.index	as sound_10
 dbgraphics	0x1e8	0x1e8	bool	field_1e8		
 dbgraphics	0x1e9	0x1e9	bool	field_1e9		
 dbgraphics	0x1ea	0x1ea	pad[2]	pad_1ea		
-dbgraphics	0x1ec	0x1ec	i32	field_1ec		
-dbgraphics	0x1f0	0x1f0	i32	field_1f0		
+dbgraphics	0x1ec	0x1ec	i32	first_frame_6		animation 6's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x1f0	0x1f0	i32	last_frame_6		as first_frame_6
 dbgraphics	0x1f4	0x1f4	i32	field_1f4		
 dbgraphics	0x1f8	0x1f8	bool	field_1f8		
 dbgraphics	0x1f9	0x1f9	pad[3]	pad_1f9		
 dbgraphics	0x1fc	0x1fc	i32	field_1fc		
 dbgraphics	0x200	0x200	i32	field_200		
 dbgraphics	0x204	0x204	i32	field_204		
-dbgraphics	0x208	0x208	i32	field_208		
-dbgraphics	0x20c	0x20c	i32	field_20c		
+dbgraphics	0x208	0x208	i32	sound_6	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 6
+dbgraphics	0x20c	0x20c	i32	other_sound_6	dbsounds.index	as sound_6
 dbgraphics	0x210	0x210	bool	field_210		
 dbgraphics	0x211	0x211	bool	field_211		
 dbgraphics	0x212	0x212	pad[2]	pad_212		
-dbgraphics	0x214	0x214	i32	field_214		
-dbgraphics	0x218	0x218	i32	field_218		
+dbgraphics	0x214	0x214	i32	first_frame_3		animation 3's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x218	0x218	i32	last_frame_3		as first_frame_3
 dbgraphics	0x21c	0x21c	i32	field_21c		
 dbgraphics	0x220	0x220	bool	field_220		
 dbgraphics	0x221	0x221	pad[3]	pad_221		
 dbgraphics	0x224	0x224	i32	field_224		
 dbgraphics	0x228	0x228	i32	field_228		
 dbgraphics	0x22c	0x22c	i32	field_22c		
-dbgraphics	0x230	0x230	i32	field_230		
-dbgraphics	0x234	0x234	i32	field_234		
+dbgraphics	0x230	0x230	i32	sound_3	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 3
+dbgraphics	0x234	0x234	i32	other_sound_3	dbsounds.index	as sound_3
 dbgraphics	0x238	0x238	bool	field_238		
 dbgraphics	0x239	0x239	bool	field_239		
 dbgraphics	0x23a	0x23a	pad[2]	pad_23a		
-dbgraphics	0x23c	0x23c	i32	field_23c		
-dbgraphics	0x240	0x240	i32	field_240		
+dbgraphics	0x23c	0x23c	i32	first_frame_1		animation 1's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x240	0x240	i32	last_frame_1		as first_frame_1
 dbgraphics	0x244	0x244	i32	field_244		
 dbgraphics	0x248	0x248	bool	field_248		
 dbgraphics	0x249	0x249	pad[3]	pad_249		
 dbgraphics	0x24c	0x24c	i32	field_24c		
 dbgraphics	0x250	0x250	i32	field_250		
 dbgraphics	0x254	0x254	i32	field_254		
-dbgraphics	0x258	0x258	i32	field_258		
-dbgraphics	0x25c	0x25c	i32	field_25c		
+dbgraphics	0x258	0x258	i32	sound_1	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 1
+dbgraphics	0x25c	0x25c	i32	other_sound_1	dbsounds.index	as sound_1
 dbgraphics	0x260	0x260	bool	field_260		
 dbgraphics	0x261	0x261	bool	field_261		
 dbgraphics	0x262	0x262	pad[2]	pad_262		
-dbgraphics	0x264	0x264	i32	field_264		
-dbgraphics	0x268	0x268	i32	field_268		
+dbgraphics	0x264	0x264	i32	first_frame_2		animation 2's frames, first to last: ee:4d1f6a counts them, 4d29bc walks them
+dbgraphics	0x268	0x268	i32	last_frame_2		as first_frame_2
 dbgraphics	0x26c	0x26c	i32	field_26c		
 dbgraphics	0x270	0x270	bool	field_270		
 dbgraphics	0x271	0x271	pad[3]	pad_271		
 dbgraphics	0x274	0x274	i32	field_274		
 dbgraphics	0x278	0x278	i32	field_278		
 dbgraphics	0x27c	0x27c	i32	field_27c		
-dbgraphics	0x280	0x280	i32	field_280		
-dbgraphics	0x284	0x284	i32	field_284		
+dbgraphics	0x280	0x280	i32	sound_2	dbsounds.index	found by ee:405a58, in ee:4d1f6a; with animation 2
+dbgraphics	0x284	0x284	i32	other_sound_2	dbsounds.index	as sound_2
 dbgraphics	0x288	0x288	bool	field_288		
 dbgraphics	0x289	0x289	pad[3]	pad_289		
 dbgraphics	0x28c	0x28c	i32	field_28c		
@@ -558,7 +559,7 @@ dbmusic	0x0	0x0	char[100]	name		the converter's log prints it
 dbmusic	0x64	0x64	f32	field_64		
 dbmusic	0x68	0x68	f32	field_68		
 dbmusic	0x6c	0x6c	char[52]	file		the name ee:4d4022 opens
-dbmusic	0xa0	0xa0	i32	field_a0		
+dbmusic	0xa0	0xa0	f32	field_a0		a float: ee:4d3e81 reads it with %f
 dbmusic	0xa4	0xa4	f32	field_a4		
 dbmusic	0xa8	0xa8	f32	field_a8		
 dbmusic	0xac	0xac	f32	field_ac		
@@ -938,8 +939,8 @@ dbterrain	0x6c	0x6c	i32	field_6c
 dbterrain	0x70	0x70	i32	name_string	language	by its values, all strings of Language.dll
 dbterrain	0x74	0x74	i32	field_74		
 dbterrain	0x78	0x78	i32	field_78		
-dbterrain	0x7c	0x7c	i32	field_7c		
-dbterrain	0x80	0x80	i32	field_80		
+dbterrain	0x7c	0x7c	i32	textures_wide		the terrain's textures, one for each of its tiles: ee:4d5934 loads as many as wide times high, 4d579a sets them by both
+dbterrain	0x80	0x80	i32	textures_high		as textures_wide
 dbterrain	0x84	0x84	bool	field_84		
 dbterrain	0x85	0x85	bool	field_85		
 dbterrain	0x86	0x86	bool	field_86		
@@ -1153,9 +1154,9 @@ dbupgrade	0x80	0x80	f32	step_gun		ee:4d67ce to the improvement's slot, named in 
 dbupgrade	0x84	0x84	f32	step_laser		ee:4d67ce to the improvement's slot, named in ee:626e74
 dbupgrade	0x88	0x88	f32	step_missile		ee:4d67ce to the improvement's slot, named in ee:626e74
 dbupgrade	0x8c	0x8c	f32	step_flight_time		ee:4d67ce to the improvement's slot, named in ee:626e74; for power too
-dbupgrade	0x90	0x90	i32	step_leadership		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x90	0x90	f32	step_leadership		ee:4d67ce to the improvement's slot, named in ee:626e74
 dbupgrade	0x94	0x94	f32	step_area_effect		ee:4d67ce to the improvement's slot, named in ee:626e74
-dbupgrade	0x98	0x98	i32	step_transport		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x98	0x98	f32	step_transport		ee:4d67ce to the improvement's slot, named in ee:626e74
 dbupgrade	0x9c	0x9c	f32	cost_attack		ee:4d67ce, times the tech's cost: ee:6405bd
 dbupgrade	0xa0	0xa0	f32	cost_hit_points		ee:4d67ce, times the tech's cost: ee:6405bd
 dbupgrade	0xa4	0xa4	f32	cost_speed		ee:4d67ce, times the tech's cost: ee:6405bd
@@ -1167,10 +1168,10 @@ dbupgrade	0xb8	0xb8	f32	cost_gun		ee:4d67ce, times the tech's cost: ee:6405bd
 dbupgrade	0xbc	0xbc	f32	cost_laser		ee:4d67ce, times the tech's cost: ee:6405bd
 dbupgrade	0xc0	0xc0	f32	cost_missile		ee:4d67ce, times the tech's cost: ee:6405bd
 dbupgrade	0xc4	0xc4	f32	cost_flight_time		ee:4d67ce, times the tech's cost: ee:6405bd; for power too
-dbupgrade	0xc8	0xc8	i32	cost_leadership		ee:4d67ce, times the tech's cost: ee:6405bd
-dbupgrade	0xcc	0xcc	i32	cost_repair		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xc8	0xc8	f32	cost_leadership		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xcc	0xcc	f32	cost_repair		ee:4d67ce, times the tech's cost: ee:6405bd
 dbupgrade	0xd0	0xd0	f32	cost_area_effect		ee:4d67ce, times the tech's cost: ee:6405bd
-dbupgrade	0xd4	0xd4	i32	cost_transport		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xd4	0xd4	f32	cost_transport		ee:4d67ce, times the tech's cost: ee:6405bd
 dbupgrade	0xd8	0xd8	i32	field_d8		
 dbupgrade	0xdc	0xdc	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
 dbupgrade	0xe0	0xe0	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row

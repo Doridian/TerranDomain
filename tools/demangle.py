@@ -157,7 +157,7 @@ OPS = {"2": "new", "3": "delete", "4": "=", "5": ">>", "6": "<<", "7": "!", "8":
 COMPILER = {"_7": "vftable", "_8": "vbtable", "_9": "vcall", "_B": "local static guard",
             "_D": "vbase dtor", "_E": "vector deleting dtor", "_F": "default ctor closure",
             "_G": "scalar deleting dtor", "_H": "vector ctor iterator", "_I": "vector dtor iterator",
-            "_L": "eh vector ctor iterator", "_M": "eh vector dtor iterator"}
+            "_L": "eh vector ctor iterator", "_M": "eh vector dtor iterator", "_S": "local vftable"}
 
 
 def named(op: str) -> str:

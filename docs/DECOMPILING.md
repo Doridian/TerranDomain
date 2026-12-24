@@ -1,6 +1,7 @@
 # Decompiling
 
-How our C++ is compiled and checked against the original.
+How our C++ is compiled and checked against the original. The game's own
+code (`src/ee`) has its conventions in [GAMECODE.md](GAMECODE.md).
 
 ## The compiler
 

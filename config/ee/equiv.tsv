@@ -1,0 +1,9 @@
+# Functions of src/ee/ that are equivalent to the original but not byte for byte.
+# Columns: address	name	sure	reason
+# sure: read, tested or differs, as in config/lle/equiv.tsv. make difftest can't load an
+# executable yet, so none is tested
+004cf22e	EEAnimal::Create	read	inlining: the last push_backs call the vector's operator[] in the original, ours has one of them inline, and with it another frame size
+004d070e	FUN_004d070e	read	the square of row 48's c is read from memory twice in the original, once in ours
+004d67ce	EEUCUpgradeTable::Create	read	the original stores kUpgradeRepair's mStep twice, the compiler drops ours that is overwritten
+005b9f42	EEEvent::Create	read	the number of rows goes through ecx in the original, eax in ours
+005bbb15	EETechTree::FUN_005bbb15	read	two stores of the constant 14, to the loop's counter and to the weight, in the other order

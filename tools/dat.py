@@ -10,6 +10,8 @@
   dat.py refs [-v] [ARCHIVE...]    follow every reference between the tables: how many rows
                                    hold one, and those that lead nowhere
   dat.py schema [RECORD]           the schema is well-formed; print a record's fields
+  dat.py rows [--check]            write the rows as C++ to src/ee/DbRows.{h,cpp}; --check:
+                                   they are what the schema says
 
 The schema is config/dat/tables.tsv (which file holds which record, and how)
 and config/dat/fields.tsv (each record's fields, in both games). Their
@@ -529,6 +531,74 @@ def cmd_schema(args: argparse.Namespace) -> None:
           f"{len(fields) - unknown - pad} named, {unknown} not, {pad} padding")
 
 
+# --- the rows as C++ -------------------------------------------------------------------
+
+# the records that ee reads, and what src/ee calls them: the table's name (lle has its own, the dbui*)
+ROWS = {
+    "dbaiunittargeting": "DbAIUnitTargetingRow", "dbambientsounds": "DbAmbientSoundRow", "dbanimals": "DbAnimalRow",
+    "dbareaeffect": "DbAreaEffectRow", "dbbuttons": "DbButtonRow", "dbcalamity": "DbCalamityRow",
+    "dbcivilization": "DbCivilizationRow", "dbcliffterrain": "DbCliffTerrainRow", "dbcolortable": "DbColorTableRow",
+    "dbcpbehavior": "DbCPBehaviorRow", "dbeffects": "DbEffectRow", "dbevents": "DbEventRow",
+    "dbfamily": "DbFamilyRow", "dbgamevariant": "DbGameVariantRow", "dbgfxeffects": "DbGfxEffectRow",
+    "dbgraphics": "DbGraphicRow", "dbmusic": "DbMusicRow", "dbobjects": "DbObjectRow",
+    "dbpremadecivs": "DbPremadeCivRow", "dbrandommap": "DbRandomMapRow", "dbsounds": "DbSoundRow",
+    "dbstartingresources": "DbStartingResourcesRow", "dbtechtree": "DbTechTreeRow", "dbterrain": "DbTerrainRow",
+    "dbterraintype": "DbTerrainTypeRow", "dbunitbehavior": "DbUnitBehaviorRow", "dbunitset": "DbUnitSetRow",
+    "dbupgrade": "DbUpgradeRow", "dbweapontohit": "DbWeaponToHitRow", "dbworld": "DbWorldRow",
+}
+# the rows with a constructor, which the original's code runs: record -> the field it clears
+CPP_CLEARS = {"dbcpbehavior": "in_editor"}
+CPP_TYPES = {"i32": "S32", "u32": "U32", "f32": "float", "u8": "unsigned char", "bool": "bool", "char": "char",
+             "pad": "unsigned char"}
+CPP_HEADER = """\
+// The rows of the game's tables, db\\*.dat (docs/FORMATS.md). Written by
+// tools/dat.py rows from config/dat/, which has the evidence for each name:
+// change them there.
+"""
+
+
+def cpp_name(f: Field) -> str:
+    """name_string as nameString; what has no name keeps its offset."""
+    if re.match(r"(field|pad)_", f.name):
+        return f.name
+    first, *others = f.name.split("_")
+    return first + "".join(w.capitalize() for w in others)
+
+
+def cpp_rows(schema: Schema) -> dict[str, str]:
+    """The header with a struct for each record, and for the port what reads them."""
+    header = [CPP_HEADER + "#ifndef EE_DBROWS_H", "#define EE_DBROWS_H", "", '#include "../common/StaticAssert.h"',
+              '#include "../common/Types.h"', "", "#ifdef PORT", "class DbRowReader;", "#endif", ""]
+    source = [CPP_HEADER + "//", "// How the port reads them: field by field, whatever its compiler does with a struct.",
+              "#ifdef PORT", '#include "DbRows.h"', '#include "DbRowReader.h"', ""]
+    for record, name in ROWS.items():
+        fields = schema.row(record, "ee")
+        header += [f"struct {name} {{"]
+        for f in fields:
+            line = f"    {CPP_TYPES[f.type]} {cpp_name(f)}{f'[{f.count}]' if f.count is not None else ''};"
+            note = "a string of Language.dll" if f.ref == "language" else f.ref
+            header.append(f"{line:<40}// {note}" if note else line)
+        cleared = [cpp_name(f) for f in fields if f.name == CPP_CLEARS.get(record)]
+        if cleared:
+            header += ["", f"    {name}() {{ {cleared[0]} = false; }}"]
+        header += ["", "#ifdef PORT", "    void Read(DbRowReader &from);", "#endif", "};", "",
+                   f"ASSERT_SIZE({name}, 0x{sum(f.size for f in fields):x});", ""]
+        source += [f"void {name}::Read(DbRowReader &from)", "{"]
+        source += [f"    from.Get({cpp_name(f)});" for f in fields]
+        source += ["}", ""]
+    return {"DbRows.h": "\n".join([*header, "#endif", ""]), "DbRows.cpp": "\n".join([*source, "#endif", ""])}
+
+
+def cmd_rows(args: argparse.Namespace) -> None:
+    for name, text_ in cpp_rows(load_schema()).items():
+        path = ROOT / "src" / "ee" / name
+        if not args.check:
+            path.write_text(text_)
+        elif not path.exists() or path.read_text() != text_:
+            raise SystemExit(f"dat: src/ee/{name} isn't what config/dat says: tools/dat.py rows writes it")
+    print(f"dat: {len(ROWS)} rows in src/ee/DbRows.h")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -546,10 +616,12 @@ def main() -> None:
     p.add_argument("-o", "--output", required=True)
     p = sub.add_parser("schema")
     p.add_argument("record", nargs="?")
+    p = sub.add_parser("rows")
+    p.add_argument("--check", action="store_true")
     args = ap.parse_args()
     try:
         {"check": cmd_check, "dump": cmd_dump, "refs": cmd_refs, "build": cmd_build,
-         "schema": cmd_schema}[args.cmd](args)
+         "schema": cmd_schema, "rows": cmd_rows}[args.cmd](args)
     except (SchemaError, FormatError, ssa.FormatError) as e:
         raise SystemExit(f"dat: {e}")
 

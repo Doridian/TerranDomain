@@ -158,10 +158,11 @@ class Coff:
 def plain(name: str) -> str:
     """A COFF symbol as config/symbols.tsv may name it: _f -> f, @f@8 -> f,
     _f@8 -> f, ?f@Class@@... -> Class::f, ??0Class@@... -> Class::Class,
-    ??_7Class@@6B@ -> Class::vftable."""
+    ??_7Class@@6B@ -> Class::vftable, and ??_S, the copy of a dllimport class's
+    that the compiler makes, as well."""
     if name.startswith("?"):
         try:
-            return demangle.demangle(name).name.spell(tags=False).replace("`vftable'", "vftable")
+            return demangle.demangle(name).name.spell(tags=False).replace("`vftable'", "vftable").replace("`local vftable'", "vftable")
         except demangle.Error:
             parts = name[1:].split("@@", 1)[0].split("@")
             return "::".join(reversed(parts))

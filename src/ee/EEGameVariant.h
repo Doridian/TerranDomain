@@ -1,0 +1,59 @@
+// EEGameVariant: a kind of game to choose for one's own, db\dbgamevariant.dat.
+#ifndef EE_EEGAMEVARIANT_H
+#define EE_EEGAMEVARIANT_H
+
+#include "../common/StaticAssert.h"
+#include "../common/Types.h"
+
+#include <vector>
+
+class FSFileSpec;
+
+class EEGameVariant {
+public:
+    EEGameVariant();
+    virtual ~EEGameVariant();
+
+    static S32 Create(FSFileSpec &file);
+    static void DeleteAll();
+
+private:
+    float mField_6c;
+    float mField_74;
+    float mField_7c;
+    float mField_84;
+    float mField_8c;
+    float mField_94;
+    float mField_9c;
+    float mField_a4;
+    float mField_ac;
+    float mField_b4;
+    float mField_bc;
+    float mField_c0;
+    float mField_c4;
+    float mField_d0;
+    float mField_d4;
+    float mField_d8;
+    float mField_e0;
+    S32 mField_70;
+    S32 mField_78;
+    S32 mField_80;
+    S32 mField_88;
+    S32 mField_90;
+    S32 mField_98;
+    S32 mField_a0;
+    S32 mField_a8;
+    S32 mField_b0;
+    S32 mField_b8;
+    S32 mIndex;
+    S32 mField_c8;
+    S32 mField_cc;
+    S32 mField_dc;
+    bool mField_10c;
+
+    static std::vector<EEGameVariant *> DAT_008cf528;
+};
+
+ASSERT_SIZE(EEGameVariant, 0x84);
+
+#endif

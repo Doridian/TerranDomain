@@ -142,5 +142,6 @@ selftest: guard symbols-check objects-check hooks-check
 	for f in tools/*.sh; do sh -n $$f; done
 	python3 -I -m py_compile tools/*.py
 	python3 -I tools/dat.py schema
+	python3 -I tools/dat.py rows --check
 	python3 -I tools/tai.py selftest
 	python3 -I tools/test_names.py

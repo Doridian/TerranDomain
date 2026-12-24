@@ -1,0 +1,91 @@
+// EEGraphicEffect: something to see and hear for a while, an explosion say,
+// db\dbgfxeffects.dat. It has a graphic of its own or one at random of a set,
+// and up to three other effects with it.
+#ifndef EE_EEGRAPHICEFFECT_H
+#define EE_EEGRAPHICEFFECT_H
+
+#include "../common/StaticAssert.h"
+#include "../lle/UReferenceCounter.h"
+
+#include <set>
+#include <vector>
+
+class EEGraphicObject;
+class FSFileSpec;
+struct DbGfxEffectRow;
+
+const U32 kGraphicSetCount = 70;
+
+class EEGraphicEffect : public UReferenceCounter {
+public:
+    EEGraphicEffect(DbGfxEffectRow &row);
+    virtual ~EEGraphicEffect();
+
+    static S32 Create(FSFileSpec &file);
+    static void DeleteAll();
+    static void FUN_004d1488(FSFileSpec &file);     // writes which were used without their graphic
+    static void FUN_004d1559();                     // sorts the graphics into their sets
+    static EEGraphicEffect *FUN_00404c83(U32 index)
+    {
+        return index < DAT_008d1d40.size() ? DAT_008d1d40[index] : NULL;
+    }
+    static U32 FUN_00575d89() { return DAT_008d1d40.size(); }
+
+    EEGraphicObject *FUN_004d1516();                // its graphic, or one of its set
+    void FUN_004d15a2(bool used);                   // references its graphics, and the other effects'
+    void FUN_004d164b();                            // and lets go of them
+
+private:
+    // the table's index until all of it is there
+    union Other {
+        U32 mIndex;
+        EEGraphicEffect *mEffect;
+    };
+
+    void FUN_004d16d8();                            // notes it if its graphic isn't there
+
+    EEGraphicObject *mGraphic;                      // NULL for one of the set
+    Other mField_9c;
+    Other mField_a0;
+    Other mField_a4;
+    float mField_7c;
+    float mField_78;
+    float mField_80;
+    float mField_ac;
+    float mField_b0;
+    float mField_b4;
+    float mField_b8;
+    S32 mField_bc;
+    float mField_c0;
+    float mField_c4;
+    float mField_c8;
+    float mField_cc;
+    float mField_d0;
+    float mField_d4;
+    float mField_d8;
+    S32 mField_6c;                                  // which set of graphics
+    S32 mField_70;
+    S32 mIndex;
+    S32 mField_90;
+    S32 mField_94;
+    S32 mField_98;
+    S32 mField_84;
+    S32 mField_88;
+    S32 mField_8c;
+    S32 mNameString;                                // a string of Language.dll
+    U32 mUseCount;
+    S32 mField_e4;
+    bool mField_dc;
+    bool mField_dd;
+    bool mField_e0;
+    bool mField_de;
+    bool mField_df;
+
+    static std::vector<EEGraphicEffect *> DAT_008d1d40;     // NULL for a deleted row
+    static std::vector<EEGraphicObject *> DAT_008d18d8[kGraphicSetCount];      // by EEGraphicObject's mField_2ac
+    static std::set<U32> DAT_008d18c8;                      // the indices of those noted
+};
+
+ASSERT_SIZE(EEGraphicEffect, 0x8c);
+
+#endif
