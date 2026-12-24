@@ -1,0 +1,21 @@
+// A stand-in for the <set> of Dinkumware's library for VC++ (2.33): ours, see
+// vector and map.
+#ifndef DINKUM_SET
+#define DINKUM_SET
+
+#include "tree.inl"
+
+namespace std {
+
+template <class K, class Compare = less<K>, class Allocator = allocator<K> >
+class set : public tree<K, K, Compare, Allocator> {
+public:
+    typedef K value_type;
+
+    explicit set(const Compare &compare = Compare(), const Allocator &from = Allocator())
+        : tree<K, K, Compare, Allocator>(compare, from) {}
+};
+
+}
+
+#endif

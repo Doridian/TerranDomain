@@ -1,0 +1,21 @@
+// A stand-in for the <map> of Dinkumware's library for VC++ (2.33): ours, see
+// vector. Red-black trees; the head is also the end, its left node the first.
+#ifndef DINKUM_MAP
+#define DINKUM_MAP
+
+#include "tree.inl"
+
+namespace std {
+
+template <class K, class T, class Compare = less<K>, class Allocator = allocator<pair<const K, T> > >
+class map : public tree<K, pair<const K, T>, Compare, Allocator> {
+public:
+    typedef pair<const K, T> value_type;
+
+    explicit map(const Compare &compare = Compare(), const Allocator &from = Allocator())
+        : tree<K, value_type, Compare, Allocator>(compare, from) {}
+};
+
+}
+
+#endif

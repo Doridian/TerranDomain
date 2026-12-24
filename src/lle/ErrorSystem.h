@@ -15,11 +15,26 @@ enum {
     keseOK = 0,
     kErrorNative = 1,           // the system's, see ESGetNativeError
     kErrorNotRunning = 2,       // resuming what wasn't suspended, closing what wasn't open
+    kErrorAlreadyDone = 2,      // it exists, is locked, was opened already
     kErrorNotFound = 3,
+    kErrorNotOpen = 4,
     kErrorRunning = 5,          // a timer can't be changed while it runs
+    kErrorIsOpen = 5,
+    kErrorNoMoreFiles = 7,
     kErrorNoMemory = 8,
     kErrorIncomplete = 9,       // fewer bytes than asked for
-    kErrorTimeout = 17
+    kErrorFailed = 9,
+    kErrorOutOfRange = 10,
+    kErrorNotSupported = 13,
+    kErrorPathTooLong = 14,     // and FSDebugFile's for a short read or write
+    kErrorNotWritable = 15,
+    kErrorNotReadable = 16,
+    kErrorTimeout = 17,
+    kErrorEndOfFile = 18,
+    kErrorNotCompressed = 19,
+    kErrorAlreadyCompressed = 20,
+    kErrorCompression = 21,     // PKWARE's says no
+    kErrorDoesNotFit = 22       // the compressed data into its buffer
 };
 
 LLE_API void ESDebugOut(const char *format, ...);

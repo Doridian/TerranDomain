@@ -74,6 +74,9 @@ headers aren't VC6's, and code of its templates (`vector`, `map`, `deque`,
 in every module) isn't expected to match with VC6's headers. We don't
 decompile it. It reports errors with `std::_Throw`, its way without `/GX`.
 
+`src/dinkum/` has stand-ins of our own for the headers, close enough that
+code which uses them inline matches. The port uses its compiler's.
+
 ## The libraries
 
 `make libs-check MOD=ee` (and `MOD=lle`) fetches the three libraries' sources
@@ -135,6 +138,13 @@ What has made VC6's output match:
   `fild` and `fdivp` (`lle:10002117`).
 - **A user-written copy constructor or `operator=`** copies by field; the
   compiler's own uses `movsd` from three fields up.
+
+- **A local or a temporary.** `lea` of an object again after its constructor
+  is a named local; the constructor's `eax` used at once is a temporary.
+- **`if (failed) error; else ...`** puts the error first; the compiler joins
+  equal ends of blocks, so the source may repeat them.
+- **A result set in each branch**, not up front, where there's no register
+  zeroed for it at the start.
 
 Open: `sqrt` of a sum of squares (`lle:10001a24`, `10001bd4`, `10001d73`).
 The original drops the terms from the FPU's stack before it stores the sum

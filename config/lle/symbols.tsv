@@ -2,10 +2,18 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+1006140c	func	ReadSource	our name: the callback that Compress and Decompress give to implode and explode to read with
+10061461	func	WriteDestination	our name: the callback that Compress and Decompress give to implode and explode to write with
 1006207c	func	_ftol	what libjpeg's conversions of floats call, __ftol in our build of it: lle's own, in place of the CRT's import
+1007f49c	func	GetFirstLanguage	our name: the callback of EnumResourceLanguages; it keeps the language and stops
+1007f4ab	func	GetFirstTable	our name: the callback of EnumResourceNames; it asks for the languages of each
+10081630	func	??_V@YAXPAX@Z	operator delete[]: only calls operator delete; what delete[] of UString compiles to calls it
+10081650	func	??_U@YAPAXI@Z	operator new[]: only calls operator new; what new char[] in UString compiles to calls it
 1008166e	func	??_Gtype_info@@UAEPAXI@Z	VC6's MSVCRT.LIB, ti_inst.obj: the same bytes; calls the import ~type_info
+1008168a	func	??3@YAXPAX@Z	operator delete: a jump to the import; what delete compiles to calls it
 100816a0	func	_onexit	VC6's MSVCRT.LIB, atonexit.obj: the same bytes
 100816cc	func	atexit	VC6's MSVCRT.LIB, atonexit.obj: the same bytes
+100816de	func	??2@YAPAXI@Z	operator new: what new compiles to calls it
 10081700	func	_alldiv	VC6's MSVCRT.LIB, lldiv.obj: the same bytes
 100817b0	func	_allmul	VC6's MSVCRT.LIB, llmul.obj: the same bytes
 100817f0	func	_chkstk	VC6's MSVCRT.LIB, chkstk.obj: the same bytes

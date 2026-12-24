@@ -12,6 +12,10 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:004d4647 | `dbrandommap` is loaded wrongly: the header's value 10 is taken for the number of rows. The table seems unused ([FORMATS.md](FORMATS.md)) | code |
 | start-up | The game quits when there is no sound device ([RUNNING.md](RUNNING.md)) | seen |
 | ee:0052823c | Full screen only: the flag is set to 1 in the code, and no setting changes it | code |
+| lle:1001ed7f (`FSArchive::ListFiles`) | Never goes on to the next file: an endless loop, also for `FSPath::ListFiles`, if an archive has a file in it | code |
+| lle:10023edb (`FSPath::GetFileArchiveStatus`) | Always returns false, found or not | code |
+| lle:1002152b (`FSDebugFile::ReadText(unsigned char &)`) | Reads with `%u`, an `int`'s format, into a byte on the stack | code |
+| lle:100218b8 (`FSDebugFile::WriteText`) | Never sets how much it wrote | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,

@@ -2,3 +2,7 @@
 # Columns: address	name	reason
 10001a24	GEVector::GetMagnitude	the FPU stack is cleaned up in a different order around sqrt
 10001bd4	GE2DPoint::DistanceTo	the FPU stack is cleaned up in a different order around sqrt
+10002a72	FSArchive::FSArchive	the compiler's copy constructor: the two empty objects (allocator, compare) in front of each map are read together, ours one by one; what the library's map does there is inline
+10002dc2	FSPersistentList::FSPersistentList	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
+100232ec	FSMemoryFile::Decompress	base and index swapped in one lea, the end of the new data
+10023fba	FSPath::ListFiles	the iterator's operator+ of mDirectories[i] is inline in other places: called for GetVolume and not for GetNextFile, ours the reverse
