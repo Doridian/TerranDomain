@@ -29,8 +29,19 @@ inline pair<A, B> make_pair(const A &a, const B &b)
     return pair<A, B>(a, b);
 }
 
+// A tree's allocator and its order: a class of its own, as its constructor is a
+// function of its own where it isn't inline
+template <class Compare, class Allocator>
+class treebase {
+protected:
+    treebase(const Allocator &from, Compare compare);
+
+    Allocator mAllocator;
+    Compare mCompare;
+};
+
 template <class K, class V, class Compare, class Allocator>
-class tree {
+class tree : public treebase<Compare, Allocator> {
     struct Node {
         Node *mLeft;
         Node *mParent;
@@ -63,8 +74,9 @@ public:
         Node *mNode;
     };
 
-    tree(const Compare &compare, const Allocator &from) : mAllocator(from), mCompare(compare) { Init(); }
-    tree(const tree &other) : mAllocator(other.get_allocator()), mCompare(other.key_comp()) { Init(); Copy(other); }
+    tree(const Compare &compare, const Allocator &from) : treebase<Compare, Allocator>(from, compare) { Init(); }
+    tree(const tree &other) 
+        : treebase<Compare, Allocator>(other.get_allocator(), other.key_comp()) { Init(); Copy(other); }
     ~tree() { Tidy(); }
     tree &operator=(const tree &other);
 
@@ -88,8 +100,6 @@ private:
     void Copy(const tree &other);
     void Tidy();
 
-    Allocator mAllocator;
-    Compare mCompare;
     Node *mHead;
     size_type mSize;
 };

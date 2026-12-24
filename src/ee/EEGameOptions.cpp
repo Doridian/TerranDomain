@@ -165,7 +165,8 @@ EEGameOptions &EEGameOptions::operator=(const EEGameOptions &other)
         mStartingEpoch = other.mStartingEpoch;
     else
         mStartingEpoch = 0;
-    if (other.mEndingEpoch < kEpochCount && (other.mStartingEpoch == kEpochCount || other.mEndingEpoch >= other.mStartingEpoch))
+    if (other.mEndingEpoch < kEpochCount
+        && (other.mStartingEpoch == kEpochCount || other.mEndingEpoch >= other.mStartingEpoch))
         mEndingEpoch = other.mEndingEpoch;
     else
         mEndingEpoch = mStartingEpoch;

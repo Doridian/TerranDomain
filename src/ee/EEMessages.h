@@ -402,8 +402,8 @@ public:
 // To the server.
 class EEMCivUpgradesRequested : public EEMCivUpgrades {
 public:
-    EEMCivUpgradesRequested(const unsigned char &player, const std::vector<unsigned short> &upgrades, const UWideString &name,
-                            S32 nameStringID)
+    EEMCivUpgradesRequested(const unsigned char &player, const std::vector<unsigned short> &upgrades,
+                            const UWideString &name, S32 nameStringID)
         : EEMCivUpgrades(kEEMCivUpgradesRequested, player, upgrades, name, nameStringID) {}
     EEMCivUpgradesRequested(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMCivUpgradesRequested() {}
@@ -415,8 +415,8 @@ public:
 // The server's: checked and paid for.
 class EEMCivUpgradesPurchased : public EEMCivUpgrades {
 public:
-    EEMCivUpgradesPurchased(const unsigned char &player, const std::vector<unsigned short> &upgrades, const UWideString &name,
-                            S32 nameStringID)
+    EEMCivUpgradesPurchased(const unsigned char &player, const std::vector<unsigned short> &upgrades,
+                            const UWideString &name, S32 nameStringID)
         : EEMCivUpgrades(kEEMCivUpgradesPurchased, player, upgrades, name, nameStringID) {}
     EEMCivUpgradesPurchased(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMCivUpgradesPurchased() {}
@@ -958,13 +958,13 @@ ASSERT_SIZE(EEMLoadMainScreenResponse, 0x14);
 // The server's: everyone saves the game, or loads one.
 class EEMLoadOrSaveGame : public EEMessage {
 public:
-    EEMLoadOrSaveGame(const UWideString &fileName, S32 unknown18, bool isSaving, bool unknown1d, U32 unknown14,
-                      bool unknown1e)
-        : EEMessage(kEEMLoadOrSaveGame, true), mIsSaving(isSaving), mField_1d(unknown1d)
+    EEMLoadOrSaveGame(const UWideString &fileName, S32 unknown18, bool isLoading, bool unknown1d, U32 unknown14,
+                      bool isAutoSave)
+        : EEMessage(kEEMLoadOrSaveGame, true), mIsLoading(isLoading), mField_1d(unknown1d)
     {
         mFileName = fileName;
         mField_18 = unknown18;
-        mField_1e = unknown1e;
+        mIsAutoSave = isAutoSave;
         mField_14 = unknown14;
     }
     EEMLoadOrSaveGame(unsigned char *payload) { ImportMessage(payload); }
@@ -982,9 +982,9 @@ public:
     U32 mSendToAllAndWaitMessageID;
     U32 mField_14;
     S32 mField_18;
-    bool mIsSaving;
+    bool mIsLoading;
     bool mField_1d;
-    bool mField_1e;
+    bool mIsAutoSave;               // the oldest ones are deleted then
     UWideString mFileName;
 };
 
@@ -1148,7 +1148,8 @@ ASSERT_SIZE(EEMMigrationSlotInfo, 0x14);
 
 class EEMNewEdictEnacted : public EEMessage {
 public:
-    EEMNewEdictEnacted(const unsigned short &edict, const unsigned short &unknown12, const unsigned short &unknown14, bool unknown16)
+    EEMNewEdictEnacted(const unsigned short &edict, const unsigned short &unknown12, const unsigned short &unknown14,
+                       bool unknown16)
         : EEMessage(kEEMNewEdictEnacted), mEdict(edict), mField_12(unknown12), mField_14(unknown14),
           mField_16(unknown16) {}
     EEMNewEdictEnacted(unsigned char *payload) { ImportMessage(payload); }
@@ -1313,7 +1314,8 @@ ASSERT_SIZE(EEMFullPlayerInformation, 0x44);
 
 class EEMPlayerSlotInfo : public EEMessage {
 public:
-    EEMPlayerSlotInfo(unsigned char unknown25, unsigned char unknown24, const UWideString &name, unsigned char unknown26)
+    EEMPlayerSlotInfo(unsigned char unknown25, unsigned char unknown24, const UWideString &name,
+                      unsigned char unknown26)
         : EEMessage(kEEMPlayerSlotInfo, true), mField_25(unknown25), mField_24(unknown24), mName(name),
           mField_26(unknown26) {}
     EEMPlayerSlotInfo(unsigned char *payload) { ImportMessage(payload); }
@@ -1744,11 +1746,13 @@ public:
 
 ASSERT_SIZE(EEMSelectUnit, 0x14);
 
-// Selects the units in a rectangle of the view, or in a list. It goes over the network as a
-// list, packed.
+const U32 kMaxPackedUnits = 63;     // of one selection
+
+// Selects the units in a rectangle of the view, or in a list. It goes over the
+// network as a list, packed.
 class EEMSelectUnits : public EEMessage {
 public:
-    EEMSelectUnits(const GERectangle &rectangle, S32 unknown30, unsigned char type);
+    EEMSelectUnits(const GERectangle &rectangle, U32 kinds, unsigned char type);
     EEMSelectUnits(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMSelectUnits() {}
 
@@ -1760,12 +1764,12 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const;
 
-    static unsigned char FUN_004bd15a(const std::vector<U32> &unitIDs, unsigned char player, unsigned char *packed);
+    static unsigned char FUN_004bd15a(const std::vector<U32> &unitIDs, U32 player, unsigned char *packed);
     static void FUN_004bd2c4(const unsigned char *packed, unsigned char size, std::vector<U32> &unitIDs);
 
     std::vector<U32> mUnitIDs;
     GERectangle mRectangle;         // of the view
-    S32 mField_30;
+    U32 mKinds;                     // which units the picker takes
     unsigned char mPacked[256];
     unsigned char mPackedSize;
 };

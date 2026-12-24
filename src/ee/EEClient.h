@@ -13,6 +13,9 @@ public:
     EEClient();
     virtual ~EEClient();
 
+    unsigned char GetSelectionSerial(unsigned char player) const { return mSelectionSerials[player]; }
+    void SetSelectionSerial(unsigned char player, unsigned char serial) { mSelectionSerials[player] = serial; }
+
     TSCriticalSection *mFastSelectionLock;  // the original's name, in a condition that ESVerify gets
     unsigned char mUnknowne0[2];
     unsigned char mSelectionSerials[kNumSelectionSerials];  // of each player's last selection that was executed

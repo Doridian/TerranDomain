@@ -11,6 +11,9 @@ class EEServer : public NESynchronousServer {
 public:
     virtual ~EEServer();
 
+    unsigned char GetSelectionSerial(unsigned char player) const { return mSelectionSerials[player]; }
+    void SetSelectionSerial(unsigned char player, unsigned char serial) { mSelectionSerials[player] = serial; }
+
     unsigned char FUN_004c37c4(unsigned char slot);     // the player that plays from there
     void FUN_004c483a();                                // tells all who has which slot
 

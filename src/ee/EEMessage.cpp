@@ -3,19 +3,28 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/TSLocks.h"
+#include "../lle/NEMessages.h"
+#include "../lle/TMTimer.h"
 #include "../lle/TSThread.h"
+#include "../lle/UResourceFile.h"
 #include "EEAction.h"
+#include "EEActiveGroup.h"
 #include "EEClient.h"
 #include "EEGameOptions.h"
 #include "EEPlayer.h"
 #include "EEPlayerOrders.h"
 #include "EEServer.h"
+#include "EEUIManager.h"
+#include "EEUnitPicker.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "Points.h"
 #include "RTSPhysics.h"
+#include "SavedGames.h"
 
+#include <algorithm>
+#include <map>
 #include <string.h>
 
 #define VERIFY(line, condition) \
@@ -30,10 +39,81 @@
     memcpy(&field, inPayloadPointer + theLocation, sizeof(field)); \
     theLocation += sizeof(field)
 
+// the players that have loaded, of those EEMLoadMainScreenResponse waits for
+static unsigned char DAT_008cfa05;
+
 void EEMessage::FUN_004b18a8()
 {
     for (S32 i = kEEMEdictProposal; i < 0xfe; i++)
         sConstructors[i] = FUN_004b1b31;
+}
+
+void EEMessage::FUN_004b18c5()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    if (player) {
+        if (DAT_0091984c->IsServer()) {
+            static_cast<EEServer *>(DAT_0091984c)->mFastSelectionLock->Enter();
+            if (player->mPlayerNumber
+                == EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mPlayerNumber) {
+                Execute();
+                if (mSelectionSerial == static_cast<EEServer *>(DAT_0091984c)->mOwnSelectionSerial) {
+                    player->mPredictedSelection->FUN_005f92ff(player->mSelection);
+                    player->FUN_0055bb7c(player->mField_9d8);
+                }
+            } else {
+                Execute();
+            }
+            static_cast<EEServer *>(DAT_0091984c)->SetSelectionSerial(player->mPlayerNumber, mSelectionSerial);
+            static_cast<EEServer *>(DAT_0091984c)->mFastSelectionLock->Leave();
+        } else {
+            static_cast<EEClient *>(DAT_0091984c)->mFastSelectionLock->Enter();
+            if (player->mPlayerNumber
+                == EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mPlayerNumber) {
+                EEWorld::DAT_00918300.mField_b9e = true;
+                Execute();
+                EEWorld::DAT_00918300.mField_b9e = false;
+                if (mSelectionSerial == static_cast<EEClient *>(DAT_0091984c)->mOwnSelectionSerial) {
+                    player->mPredictedSelection->FUN_005f92ff(player->mSelection);
+                    player->FUN_0055bb7c(player->mField_9d8);
+                }
+            } else {
+                Execute();
+            }
+            static_cast<EEClient *>(DAT_0091984c)->SetSelectionSerial(player->mPlayerNumber, mSelectionSerial);
+            static_cast<EEClient *>(DAT_0091984c)->mFastSelectionLock->Leave();
+        }
+    }
+}
+
+void EEMessage::FUN_004b1a29()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    if (player) {
+        if (DAT_0091984c->IsServer()) {
+            static_cast<EEServer *>(DAT_0091984c)->mFastSelectionLock->Enter();
+            unsigned char serial = static_cast<EEServer *>(DAT_0091984c)->GetSelectionSerial(player->mPlayerNumber);
+            GetMessageLabel();
+            if (mSelectionSerial != serial && GetType() != kEEMGameRestarting) {
+                player->FUN_0055c618();
+                player->mPredictedSelection->FUN_005f92ff(player->mSelection);
+            } else {
+                Execute();
+            }
+            static_cast<EEServer *>(DAT_0091984c)->mFastSelectionLock->Leave();
+        } else {
+            static_cast<EEClient *>(DAT_0091984c)->mFastSelectionLock->Enter();
+            unsigned char serial = static_cast<EEClient *>(DAT_0091984c)->GetSelectionSerial(player->mPlayerNumber);
+            GetMessageLabel();
+            if (mSelectionSerial != serial && GetType() != kEEMGameRestarting && GetType() != kEEMMigrationSlotInfo) {
+                player->FUN_0055c618();
+                player->mPredictedSelection->FUN_005f92ff(player->mSelection);
+            } else {
+                Execute();
+            }
+            static_cast<EEClient *>(DAT_0091984c)->mFastSelectionLock->Leave();
+        }
+    }
 }
 
 NEMessage *EEMessage::FUN_004b1b31(unsigned char *inMemory)
@@ -1432,6 +1512,29 @@ bool EEMExplore::IsResponse(NEMessage *message)
     return false;
 }
 
+EEMFullGameOptions::EEMFullGameOptions(const EEGameOptions &options) : EEMessage(kEEMFullGameOptions)
+{
+    mMapType = options.mMapType;
+    mGameSpeed = options.mGameSpeed;
+    mGameType = options.mGameType;
+    mMapSize = options.mMapSize;
+    mStartingEpoch = options.mStartingEpoch;
+    mEndingEpoch = options.mEndingEpoch;
+    mGameVariant = options.mGameVariant;
+    mStartingResources = options.mStartingResources;
+    mGameUnitLimit = options.mGameUnitLimit;
+    mWondersForVictory = options.mWondersForVictory;
+    mDifficultyLevel = options.mDifficultyLevel;
+    mVictoryAllowed = options.mVictoryAllowed;
+    mLockTeams = options.mLockTeams;
+    mLockSpeed = options.mLockSpeed;
+    mRevealMap = options.mRevealMap;
+    mCheatCodes = options.mCheatCodes;
+    mRecordGame = options.mRecordGame;
+    mAllowCustomCivs = options.mAllowCustomCivs;
+    mField_53 = options.mField_407;
+}
+
 void EEMFullGameOptions::Execute()
 {
     EEGameOptions::DAT_0091881c.mLock->WriteLock();
@@ -2107,6 +2210,32 @@ bool EEMLoadMainScreen::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMLoadMainScreenResponse::Execute()
+{
+    static std::vector<unsigned char> sSlots;
+    U32 time;
+    if (DAT_0091984c->IsServer()) {
+        if (DAT_008cfa05 == 0)
+            sSlots.clear();
+        if (std::find(sSlots.begin(), sSlots.end(), mSlot) == sSlots.end()) {
+            sSlots.push_back(mSlot);
+            if (mPlayer != kNESlotAll)
+                DAT_008cfa05++;
+            if (DAT_008cfa05 == DAT_0091984c->GetNumHumanPlayers()
+                                - static_cast<EEServer *>(DAT_0091984c)->mNumPlayersGone) {
+                time = TMGetTime();
+                NEMStartGame *message = new NEMStartGame(time);
+                if (message) {
+                    static_cast<EEServer *>(DAT_0091984c)->mLoadingState = 0;
+                    DAT_0091984c->ProcessLocalUserInput(message, kNESlotAll);
+                    static_cast<EEServer *>(DAT_0091984c)->SetGameState(kGameStarting);
+                    DAT_008cfa05 = 0;
+                }
+            }
+        }
+    }
+}
+
 void EEMLoadMainScreenResponse::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2140,6 +2269,33 @@ bool EEMLoadMainScreenResponse::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMLoadOrSaveGame::Execute()
+{
+    S32 result;
+    UWideString text;
+    UWideString format;
+    UString directory;
+    if (mIsLoading && DAT_0091984c->IsServer() && !DAT_0091984c->GetIsMultiplayerSession()) {
+        gResource->GetString(0x77c7, format);
+        sprintf(text, format, (const char *)mFileName);
+        gUserInterfaceThread->FUN_00661f79(text, 0);
+        directory = "data\\";
+        directory += "Saved Games\\";
+        result = FUN_00540a15(UString((const char *)mFileName), 1, mField_1d, directory, true);
+        EEMLoadOrSaveGameResponse *response = new EEMLoadOrSaveGameResponse(mField_14);
+        response->SetOriginatingSlot(EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mUnknown464);
+        static_cast<EEServer *>(DAT_0091984c)->LogResponse(response);
+    } else {
+        gPhysicsThread->FUN_00546f57(this);
+        gResource->GetString(0x77c5, format);
+        sprintf(text, format, (const char *)mFileName);
+        gUserInterfaceThread->FUN_00661f79(text, 0);
+        result = keseOK;
+    }
+    if (result != keseOK)
+        gUIManager->FUN_0065c6a9(DAT_00919ae8, true, 0, 0, true);
+}
+
 void EEMLoadOrSaveGame::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2147,11 +2303,11 @@ void EEMLoadOrSaveGame::ExportMessage(unsigned char **payload, U32 &size)
     if (*payload != NULL) {
         U32 theLocation = ExportHeader(*payload);
         EXPORT(mSelectionSerial);
-        EXPORT(mIsSaving);
+        EXPORT(mIsLoading);
         EXPORT(mField_1d);
         EXPORT(mField_14);
         EXPORT(mField_18);
-        EXPORT(mField_1e);
+        EXPORT(mIsAutoSave);
         EXPORT(mSendToAllAndWaitMessageID);
         mFileName.Export(*payload + theLocation);
         theLocation += mFileName.GetExportSize();
@@ -2162,8 +2318,8 @@ void EEMLoadOrSaveGame::ExportMessage(unsigned char **payload, U32 &size)
 
 U32 EEMLoadOrSaveGame::ExportSize()
 {
-    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsSaving) + sizeof(mField_1d)
-          + sizeof(mField_14) + sizeof(mField_18) + sizeof(mField_1e)
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsLoading) + sizeof(mField_1d)
+          + sizeof(mField_14) + sizeof(mField_18) + sizeof(mIsAutoSave)
           + sizeof(mSendToAllAndWaitMessageID) + mFileName.GetExportSize();
 }
 
@@ -2172,11 +2328,11 @@ void EEMLoadOrSaveGame::ImportMessage(unsigned char *inPayloadPointer)
     VERIFY(8060, inPayloadPointer != NULL);
     U32 theLocation = ImportHeader(inPayloadPointer);
     IMPORT(mSelectionSerial);
-    IMPORT(mIsSaving);
+    IMPORT(mIsLoading);
     IMPORT(mField_1d);
     IMPORT(mField_14);
     IMPORT(mField_18);
-    IMPORT(mField_1e);
+    IMPORT(mIsAutoSave);
     IMPORT(mSendToAllAndWaitMessageID);
     mFileName.Import(inPayloadPointer + theLocation);
 }
@@ -2184,7 +2340,8 @@ void EEMLoadOrSaveGame::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMLoadOrSaveGame::IsResponse(NEMessage *message)
 {
     bool isResponse = false;
-    if (message->GetType() == kEEMLoadOrSaveGameResponse && mField_14 == ((EEMLoadOrSaveGameResponse *)message)->mMessageID)
+    if (message->GetType() == kEEMLoadOrSaveGameResponse
+        && mField_14 == ((EEMLoadOrSaveGameResponse *)message)->mMessageID)
         isResponse = true;
     return isResponse;
 }
@@ -3551,6 +3708,110 @@ bool EEMSelectUnit::IsResponse(NEMessage *message)
     return false;
 }
 
+EEMSelectUnits::EEMSelectUnits(const GERectangle &rectangle, U32 kinds, unsigned char type) : EEMessage(type, true)
+{
+    std::vector<U32> unitIDs;
+    mRectangle = rectangle;
+    mKinds = kinds;
+    EEUnitPicker::DAT_009125d8.FUN_0050f589(
+        mRectangle, EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer], kinds, unitIDs);
+    mPackedSize = FUN_004bd15a(unitIDs, EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mPlayerNumber,
+                               mPacked);
+    FUN_004bd2c4(mPacked, mPackedSize, mUnitIDs);
+}
+
+unsigned char EEMSelectUnits::FUN_004bd15a(const std::vector<U32> &unitIDs, U32 player, unsigned char *packed)
+{
+    typedef std::map<U32, std::vector<U32> > Groups;
+    Groups groups;
+    Groups::iterator group;
+    U32 remaining = kMaxPackedUnits;
+    packed[0] = (unsigned char)player;
+    unsigned char *start = packed + 1;
+    unsigned char *to = start;
+    U32 size = 1;
+    U32 middle;
+    U32 low;
+    for (U32 i = 0; i < unitIDs.size(); i++) {
+        middle = (unitIDs[i] >> 8) & 0xffff;
+        low = unitIDs[i] & 0xff;
+        groups[middle].push_back(low);
+    }
+    group = groups.begin();
+    while (group != groups.end()) {
+        if (remaining == 0)
+            break;
+        U32 count = group->second.size();
+        if (count > 0) {
+            if (count > remaining)
+                count = remaining;
+            middle = group->first;
+            if (middle == 0) {
+                *to++ = (unsigned char)count;
+                size++;
+            } else if (middle <= 0xff) {
+                *to++ = (unsigned char)count + 0x40;
+                *to++ = (unsigned char)middle;
+                size += 2;
+            } else {
+                *to++ = (unsigned char)count + 0x80;
+                *to++ = (unsigned char)(middle >> 8);
+                *to++ = (unsigned char)middle;
+                size += 3;
+            }
+            for (U32 j = 0; j < count; j++) {
+                *to++ = (unsigned char)group->second[j];
+                size++;
+                remaining--;
+            }
+        }
+        ++group;
+    }
+    if (to == start) {
+        *to = 0xff;
+        size++;
+    }
+    return (unsigned char)size;
+}
+
+void EEMSelectUnits::FUN_004bd2c4(const unsigned char *packed, unsigned char size, std::vector<U32> &unitIDs)
+{
+    U32 high = 0;
+    U32 position = 1;
+    unitIDs.clear();
+    U32 player = packed[0] << 24;
+    do {
+        U32 kind = packed[position] >> 6;
+        U32 count = packed[position] & 0x3f;
+        switch (kind) {
+        case 0:
+            high = player;
+            break;
+        case 1:
+            position++;
+            high = (packed[position] << 8) | player;
+            break;
+        case 2: {
+            position++;
+            U32 middle = packed[position] << 8;
+            position++;
+            middle += packed[position];
+            middle <<= 8;
+            high = (middle & 0xffff00) | player;
+            break;
+        }
+        case 3:
+            count = 0;
+            break;
+        }
+        position++;
+        for (U32 i = 0; i < count; i++) {
+            unitIDs.push_back(packed[position] | high);
+            position++;
+        }
+    } while (position != size);
+}
+
 void EEMSelectUnits::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3887,6 +4148,31 @@ void EEMStartLoading::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMStartLoading::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMStartLoadingResponse::Execute()
+{
+    static std::vector<unsigned char> sSlots;
+    if (DAT_0091984c->IsServer()) {
+        NESynchronousServer *base = static_cast<NESynchronousServer *>(DAT_0091984c);
+        EEServer *server = static_cast<EEServer *>(DAT_0091984c);
+        unsigned char responses = server->mNumStartLoadingResponses;
+        if (responses == 0) {
+            sSlots.clear();
+            base->ClearSendToSlotArray();
+        }
+        if (std::find(sSlots.begin(), sSlots.end(), mSlot) == sSlots.end()) {
+            sSlots.push_back(mSlot);
+            server->mNumStartLoadingResponses = responses + 1;
+            if (mPlayer != kNESlotAll)
+                base->SetSendToSlotForPlayer(mPlayer, server->FUN_004c37c4(mField_12));
+            if (responses + 1 == base->GetNumHumanPlayers()) {
+                server->FUN_004c483a();
+                server->mLoadingState = 2;
+                DAT_0091984c->ProcessLocalUserInput(new EEMLoadMainScreen(false), kNESlotAll);
+            }
+        }
+    }
 }
 
 void EEMStartLoadingResponse::ExportMessage(unsigned char **payload, U32 &size)

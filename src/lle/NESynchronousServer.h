@@ -57,6 +57,7 @@ struct LLE_API NECDIServer {
 enum {
     kGameWaiting = 0,           // for players
     kGameClosed = 1,            // to new ones
+    kGameStarting = 2,          // NEMStartGame is on its way (ee:004b844a)
     kGameRunning = 3,
     kGamePaused = 4
 };

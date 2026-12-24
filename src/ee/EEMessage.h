@@ -125,6 +125,9 @@ public:
 
     static bool DAT_008cfa04;
 
+    void FUN_004b18c5();        // executes one that has to do with a selection: it's the player's from now on
+    void FUN_004b1a29();        // executes an order, if it was given for the selection that the player has here
+
     static void FUN_004b18a8();                                 // registers all types, unused ones too
     static NEMessage *FUN_004b1b31(unsigned char *inMemory);    // makes one out of its bytes
 
