@@ -1372,7 +1372,7 @@ void GETerrainMesh::UpdateWaterAnimation()
 void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &viewport, U32, U32, U32, bool orthographic)
 {
     std::vector<GE3DPoint> worldPoints;
-    GE3DPoint unused;
+    GE3DPoint unused;                               // it has two that nothing uses
     GE3DPoint alsoUnused;
     GETMMaterial newMaterial;
     GETextureCoordinate bottomLeft;
@@ -1436,303 +1436,352 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
     GETMPolygon *polygon = mTerrainPolygons;
     GETMPolygon *waterPolygon = mWaterPolygons;
     if (rowCount > 0) {
-    for (U32 row = 0; row < rowCount; row++) {
-        mVisibleTileCount += mVisibleTileRows[row].second.second - mVisibleTileRows[row].second.first + 1;
-        S32 y = mVisibleTileRows[row].first;
-        for (S32 x = mVisibleTileRows[row].second.first; x <= mVisibleTileRows[row].second.second; x++) {
-            U32 column = x - mVisibleLeft;
-            U32 line = y - mVisibleBottom;
-            GETMRenderVertex *bottomLeftVertex = &mTerrainVertices[column][line];
-            GETMRenderVertex *topLeftVertex = &mTerrainVertices[column][line + 1];
-            GETMRenderVertex *topRightVertex = &mTerrainVertices[column + 1][line + 1];
-            GETMRenderVertex *bottomRightVertex = &mTerrainVertices[column + 1][line];
-            mTerrainPointVisibility[column][line] = true;
-            mTerrainPointVisibility[column + 1][line] = true;
-            mTerrainPointVisibility[column][line + 1] = true;
-            mTerrainPointVisibility[column + 1][line + 1] = true;
+        for (U32 row = 0; row < rowCount; row++) {
+            mVisibleTileCount += mVisibleTileRows[row].second.second - mVisibleTileRows[row].second.first + 1;
+            S32 y = mVisibleTileRows[row].first;
+            for (S32 x = mVisibleTileRows[row].second.first; x <= mVisibleTileRows[row].second.second; x++) {
+                U32 column = x - mVisibleLeft;
+                U32 line = y - mVisibleBottom;
+                GETMRenderVertex *bottomLeftVertex = &mTerrainVertices[column][line];
+                GETMRenderVertex *topLeftVertex = &mTerrainVertices[column][line + 1];
+                GETMRenderVertex *topRightVertex = &mTerrainVertices[column + 1][line + 1];
+                GETMRenderVertex *bottomRightVertex = &mTerrainVertices[column + 1][line];
+                mTerrainPointVisibility[column][line] = true;
+                mTerrainPointVisibility[column + 1][line] = true;
+                mTerrainPointVisibility[column][line + 1] = true;
+                mTerrainPointVisibility[column + 1][line + 1] = true;
 
-            U32 textureSetID = GetTextureSetID(x, y);
-            GETextureSet *textures = mTextureSets[textureSetID];
-            GETexture *texture = textures->GetTexture(x, y);
-            GETextureSet *baseTextures = textures;
-            GETexture *baseTexture = texture;
-            GETexture *leftTexture;
-            GETexture *belowLeftTexture;
-            GETexture *belowTexture;
-            bool isLeftDone;
-            bool isBelowLeftDone;
-            bool isBelowDone;
-            if (GetIsValidTile(x - 1, y) && mTileRows[y].mTiles[x - 1 - mTileRows[y].mStart].mTextureSetID != textureSetID) {
-                leftTextures = mTextureSets[mTileRows[y].mTiles[x - 1 - mTileRows[y].mStart].mTextureSetID];
-                leftTexture = leftTextures->GetTexture(x, y);
-                if (leftTexture < baseTexture) {
-                    baseTexture = leftTexture;
-                    baseTextures = leftTextures;
+                U32 textureSetID = GetTextureSetID(x, y);
+                GETextureSet *textures = mTextureSets[textureSetID];
+                GETexture *texture = textures->GetTexture(x, y);
+                GETextureSet *baseTextures = textures;
+                GETexture *baseTexture = texture;
+                GETexture *leftTexture;
+                GETexture *belowLeftTexture;
+                GETexture *belowTexture;
+                bool isLeftDone;
+                bool isBelowLeftDone;
+                bool isBelowDone;
+                if (GetIsValidTile(x - 1, y) && mTileRows[y].mTiles[x - 1 - mTileRows[y].mStart].mTextureSetID != textureSetID) {
+                    leftTextures = mTextureSets[mTileRows[y].mTiles[x - 1 - mTileRows[y].mStart].mTextureSetID];
+                    leftTexture = leftTextures->GetTexture(x, y);
+                    if (leftTexture < baseTexture) {
+                        baseTexture = leftTexture;
+                        baseTextures = leftTextures;
+                    }
+                    isLeftDone = false;
+                } else {
+                    isLeftDone = true;
+                    leftTexture = texture;
                 }
-                isLeftDone = false;
-            } else {
-                isLeftDone = true;
-                leftTexture = texture;
-            }
-            if (GetIsValidTile(x - 1, y - 1) && mTileRows[y - 1].mTiles[x - 1 - mTileRows[y - 1].mStart].mTextureSetID != textureSetID) {
-                belowLeftTextures = mTextureSets[mTileRows[y - 1].mTiles[x - 1 - mTileRows[y - 1].mStart].mTextureSetID];
-                belowLeftTexture = belowLeftTextures->GetTexture(x, y);
-                if (belowLeftTexture < baseTexture) {
-                    baseTexture = belowLeftTexture;
-                    baseTextures = belowLeftTextures;
+                if (GetIsValidTile(x - 1, y - 1) && mTileRows[y - 1].mTiles[x - 1 - mTileRows[y - 1].mStart].mTextureSetID != textureSetID) {
+                    belowLeftTextures = mTextureSets[mTileRows[y - 1].mTiles[x - 1 - mTileRows[y - 1].mStart].mTextureSetID];
+                    belowLeftTexture = belowLeftTextures->GetTexture(x, y);
+                    if (belowLeftTexture < baseTexture) {
+                        baseTexture = belowLeftTexture;
+                        baseTextures = belowLeftTextures;
+                    }
+                    isBelowLeftDone = false;
+                } else {
+                    isBelowLeftDone = true;
+                    belowLeftTexture = texture;
                 }
-                isBelowLeftDone = false;
-            } else {
-                isBelowLeftDone = true;
-                belowLeftTexture = texture;
-            }
-            if (GetIsValidTile(x, y - 1) && mTileRows[y - 1].mTiles[x - mTileRows[y - 1].mStart].mTextureSetID != textureSetID) {
-                belowTextures = mTextureSets[mTileRows[y - 1].mTiles[x - mTileRows[y - 1].mStart].mTextureSetID];
-                belowTexture = belowTextures->GetTexture(x, y);
-                if (belowTexture < baseTexture) {
-                    baseTexture = belowTexture;
-                    baseTextures = belowTextures;
+                if (GetIsValidTile(x, y - 1) && mTileRows[y - 1].mTiles[x - mTileRows[y - 1].mStart].mTextureSetID != textureSetID) {
+                    belowTextures = mTextureSets[mTileRows[y - 1].mTiles[x - mTileRows[y - 1].mStart].mTextureSetID];
+                    belowTexture = belowTextures->GetTexture(x, y);
+                    if (belowTexture < baseTexture) {
+                        baseTexture = belowTexture;
+                        baseTextures = belowTextures;
+                    }
+                    isBelowDone = false;
+                } else {
+                    isBelowDone = true;
+                    belowTexture = texture;
                 }
-                isBelowDone = false;
-            } else {
-                isBelowDone = true;
-                belowTexture = texture;
-            }
 
-            U32 material;
-            found = mTerrainMaterialMap.find(baseTexture);
-            if (found != mTerrainMaterialMap.end())
-                material = (*found).second;
-            else {
-                mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(baseTexture, materialCount));
-                newMaterial.mTexture = baseTexture;
-                mTerrainMaterials.push_back(newMaterial);
-                baseTexture->Reference();
-                material = materialCount++;
-            }
-            baseTextures->GetTextureCoordinate(x, y, bottomLeft);
-            baseTextures->GetTextureCoordinate(x, y + 1, topLeft);
-            baseTextures->GetTextureCoordinate(x + 1, y, bottomRight);
-            baseTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
-            if (topLeft.GetV() == 0.0f) {
-                topLeft.SetV(1.0f);
-                topRight.SetV(1.0f);
-            }
-            if (bottomRight.GetU() == 0.0f) {
-                bottomRight.SetU(1.0f);
-                topRight.SetU(1.0f);
-            }
-            if (GetIsRightEdgeTile(x, y)) {
-                polygon->mVertices[0] = bottomLeftVertex;
-                polygon->mVertices[1] = topLeftVertex;
-                polygon->mVertices[2] = bottomRightVertex;
-                polygon->mCoordinates[0] = bottomLeft;
-                polygon->mCoordinates[1] = topLeft;
-                polygon->mCoordinates[2] = bottomRight;
-                polygon->mOpacity[0] = 1.0f;
-                polygon->mOpacity[1] = 1.0f;
-                polygon->mOpacity[2] = 1.0f;
-                mTerrainMaterials[material].mPolygons.push_back(polygon);
-                polygon++;
-                mVisiblePolyCount++;
-                if (isRightVisible) {
-                    if (x < right[0].GetX()) {
+                U32 material;
+                found = mTerrainMaterialMap.find(baseTexture);
+                if (found != mTerrainMaterialMap.end())
+                    material = (*found).second;
+                else {
+                    mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(baseTexture, materialCount));
+                    newMaterial.mTexture = baseTexture;
+                    mTerrainMaterials.push_back(newMaterial);
+                    baseTexture->Reference();
+                    material = materialCount++;
+                }
+                baseTextures->GetTextureCoordinate(x, y, bottomLeft);
+                baseTextures->GetTextureCoordinate(x, y + 1, topLeft);
+                baseTextures->GetTextureCoordinate(x + 1, y, bottomRight);
+                baseTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
+                if (topLeft.GetV() == 0.0f) {
+                    topLeft.SetV(1.0f);
+                    topRight.SetV(1.0f);
+                }
+                if (bottomRight.GetU() == 0.0f) {
+                    bottomRight.SetU(1.0f);
+                    topRight.SetU(1.0f);
+                }
+                if (GetIsRightEdgeTile(x, y)) {
+                    polygon->mVertices[0] = bottomLeftVertex;
+                    polygon->mVertices[1] = topLeftVertex;
+                    polygon->mVertices[2] = bottomRightVertex;
+                    polygon->mCoordinates[0] = bottomLeft;
+                    polygon->mCoordinates[1] = topLeft;
+                    polygon->mCoordinates[2] = bottomRight;
+                    polygon->mOpacity[0] = 1.0f;
+                    polygon->mOpacity[1] = 1.0f;
+                    polygon->mOpacity[2] = 1.0f;
+                    mTerrainMaterials[material].mPolygons.push_back(polygon);
+                    polygon++;
+                    mVisiblePolyCount++;
+                    if (isRightVisible) {
+                        if (x < right[0].GetX()) {
+                            right[0].SetX(x);
+                            right[0].SetY(y + 1);
+                        }
+                        if (x + 1 > right[1].GetX()) {
+                            right[1].SetX(x + 1);
+                            right[1].SetY(y);
+                        }
+                    } else {
                         right[0].SetX(x);
                         right[0].SetY(y + 1);
-                    }
-                    if (x + 1 > right[1].GetX()) {
                         right[1].SetX(x + 1);
                         right[1].SetY(y);
+                        isRightVisible = true;
                     }
-                } else {
-                    right[0].SetX(x);
-                    right[0].SetY(y + 1);
-                    right[1].SetX(x + 1);
-                    right[1].SetY(y);
-                    isRightVisible = true;
-                }
-            } else if (GetIsLeftEdgeTile(x, y)) {
-                polygon->mVertices[0] = topLeftVertex;
-                polygon->mVertices[1] = topRightVertex;
-                polygon->mVertices[2] = bottomRightVertex;
-                polygon->mCoordinates[0] = topLeft;
-                polygon->mCoordinates[1] = topRight;
-                polygon->mCoordinates[2] = bottomRight;
-                polygon->mOpacity[0] = 1.0f;
-                polygon->mOpacity[1] = 1.0f;
-                polygon->mOpacity[2] = 1.0f;
-                mTerrainMaterials[material].mPolygons.push_back(polygon);
-                polygon++;
-                mVisiblePolyCount++;
-                if (isLeftVisible) {
-                    if (x < left[0].GetX()) {
+                } else if (GetIsLeftEdgeTile(x, y)) {
+                    polygon->mVertices[0] = topLeftVertex;
+                    polygon->mVertices[1] = topRightVertex;
+                    polygon->mVertices[2] = bottomRightVertex;
+                    polygon->mCoordinates[0] = topLeft;
+                    polygon->mCoordinates[1] = topRight;
+                    polygon->mCoordinates[2] = bottomRight;
+                    polygon->mOpacity[0] = 1.0f;
+                    polygon->mOpacity[1] = 1.0f;
+                    polygon->mOpacity[2] = 1.0f;
+                    mTerrainMaterials[material].mPolygons.push_back(polygon);
+                    polygon++;
+                    mVisiblePolyCount++;
+                    if (isLeftVisible) {
+                        if (x < left[0].GetX()) {
+                            left[0].SetX(x);
+                            left[0].SetY(y + 1);
+                        }
+                        if (x + 1 > left[1].GetX()) {
+                            left[1].SetX(x + 1);
+                            left[1].SetY(y);
+                        }
+                    } else {
                         left[0].SetX(x);
                         left[0].SetY(y + 1);
-                    }
-                    if (x + 1 > left[1].GetX()) {
                         left[1].SetX(x + 1);
                         left[1].SetY(y);
+                        isLeftVisible = true;
                     }
                 } else {
-                    left[0].SetX(x);
-                    left[0].SetY(y + 1);
-                    left[1].SetX(x + 1);
-                    left[1].SetY(y);
-                    isLeftVisible = true;
-                }
-            } else {
-                if (!GetIsTopEdgeTile(x, y)) {
-                    polygon->mVertices[0] = bottomLeftVertex;
-                    polygon->mVertices[1] = topLeftVertex;
-                    polygon->mVertices[2] = topRightVertex;
-                    polygon->mCoordinates[0] = bottomLeft;
-                    polygon->mCoordinates[1] = topLeft;
-                    polygon->mCoordinates[2] = topRight;
-                    polygon->mOpacity[0] = 1.0f;
-                    polygon->mOpacity[1] = 1.0f;
-                    polygon->mOpacity[2] = 1.0f;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else {
-                    if (isFrontVisible) {
-                        if (x < front[0].GetX()) {
+                    if (!GetIsTopEdgeTile(x, y)) {
+                        polygon->mVertices[0] = bottomLeftVertex;
+                        polygon->mVertices[1] = topLeftVertex;
+                        polygon->mVertices[2] = topRightVertex;
+                        polygon->mCoordinates[0] = bottomLeft;
+                        polygon->mCoordinates[1] = topLeft;
+                        polygon->mCoordinates[2] = topRight;
+                        polygon->mOpacity[0] = 1.0f;
+                        polygon->mOpacity[1] = 1.0f;
+                        polygon->mOpacity[2] = 1.0f;
+                        mTerrainMaterials[material].mPolygons.push_back(polygon);
+                        polygon++;
+                        mVisiblePolyCount++;
+                    } else {
+                        if (isFrontVisible) {
+                            if (x < front[0].GetX()) {
+                                front[0].SetX(x);
+                                front[0].SetY(y);
+                            }
+                            if (x + 1 > front[1].GetX()) {
+                                front[1].SetX(x + 1);
+                                front[1].SetY(y + 1);
+                            }
+                        } else {
                             front[0].SetX(x);
                             front[0].SetY(y);
-                        }
-                        if (x + 1 > front[1].GetX()) {
                             front[1].SetX(x + 1);
                             front[1].SetY(y + 1);
+                            isFrontVisible = true;
                         }
-                    } else {
-                        front[0].SetX(x);
-                        front[0].SetY(y);
-                        front[1].SetX(x + 1);
-                        front[1].SetY(y + 1);
-                        isFrontVisible = true;
                     }
-                }
-                if (!GetIsBottomEdgeTile(x, y)) {
-                    polygon->mVertices[0] = bottomLeftVertex;
-                    polygon->mVertices[1] = topRightVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = bottomLeft;
-                    polygon->mCoordinates[1] = topRight;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = 1.0f;
-                    polygon->mOpacity[1] = 1.0f;
-                    polygon->mOpacity[2] = 1.0f;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else {
-                    if (isBackVisible) {
-                        if (x < back[0].GetX()) {
+                    if (!GetIsBottomEdgeTile(x, y)) {
+                        polygon->mVertices[0] = bottomLeftVertex;
+                        polygon->mVertices[1] = topRightVertex;
+                        polygon->mVertices[2] = bottomRightVertex;
+                        polygon->mCoordinates[0] = bottomLeft;
+                        polygon->mCoordinates[1] = topRight;
+                        polygon->mCoordinates[2] = bottomRight;
+                        polygon->mOpacity[0] = 1.0f;
+                        polygon->mOpacity[1] = 1.0f;
+                        polygon->mOpacity[2] = 1.0f;
+                        mTerrainMaterials[material].mPolygons.push_back(polygon);
+                        polygon++;
+                        mVisiblePolyCount++;
+                    } else {
+                        if (isBackVisible) {
+                            if (x < back[0].GetX()) {
+                                back[0].SetX(x);
+                                back[0].SetY(y);
+                            }
+                            if (x + 1 > back[1].GetX()) {
+                                back[1].SetX(x + 1);
+                                back[1].SetY(y + 1);
+                            }
+                        } else {
                             back[0].SetX(x);
                             back[0].SetY(y);
-                        }
-                        if (x + 1 > back[1].GetX()) {
                             back[1].SetX(x + 1);
                             back[1].SetY(y + 1);
+                            isBackVisible = true;
                         }
-                    } else {
-                        back[0].SetX(x);
-                        back[0].SetY(y);
-                        back[1].SetX(x + 1);
-                        back[1].SetY(y + 1);
-                        isBackVisible = true;
                     }
                 }
-            }
 
-            float leftOpacity;
-            float belowLeftOpacity;
-            float belowOpacity;
-            if (texture != baseTexture) {
-                found = mTerrainMaterialMap.find(texture);
-                if (found != mTerrainMaterialMap.end())
-                    material = (*found).second;
-                else {
-                    mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(texture, materialCount));
-                    newMaterial.mTexture = texture;
-                    mTerrainMaterials.push_back(newMaterial);
-                    texture->Reference();
-                    material = materialCount++;
-                }
-                textures->GetTextureCoordinate(x, y, bottomLeft);
-                textures->GetTextureCoordinate(x, y + 1, topLeft);
-                textures->GetTextureCoordinate(x + 1, y, bottomRight);
-                textures->GetTextureCoordinate(x + 1, y + 1, topRight);
-                if (topLeft.GetV() == 0.0f) {
-                    topLeft.SetV(1.0f);
-                    topRight.SetV(1.0f);
-                }
-                if (bottomRight.GetU() == 0.0f) {
-                    bottomRight.SetU(1.0f);
-                    topRight.SetU(1.0f);
-                }
-                if (leftTexture == texture) {
-                    leftOpacity = 1.0f;
-                    isLeftDone = true;
-                } else
-                    leftOpacity = 0.0f;
-                if (belowLeftTexture == texture) {
-                    belowLeftOpacity = 1.0f;
-                    isBelowLeftDone = true;
-                } else
-                    belowLeftOpacity = 0.0f;
-                if (belowTexture == texture) {
-                    belowOpacity = 1.0f;
-                    isBelowDone = true;
-                } else
-                    belowOpacity = 0.0f;
-                if (GetIsRightEdgeTile(x, y)) {
-                    polygon->mVertices[0] = bottomLeftVertex;
-                    polygon->mVertices[1] = topLeftVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = bottomLeft;
-                    polygon->mCoordinates[1] = topLeft;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = belowLeftOpacity;
-                    polygon->mOpacity[1] = leftOpacity;
-                    polygon->mOpacity[2] = belowOpacity;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else if (GetIsLeftEdgeTile(x, y)) {
-                    polygon->mVertices[0] = topLeftVertex;
-                    polygon->mVertices[1] = topRightVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = topLeft;
-                    polygon->mCoordinates[1] = topRight;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = leftOpacity;
-                    polygon->mOpacity[1] = 1.0f;
-                    polygon->mOpacity[2] = belowOpacity;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else {
-                    if (!GetIsTopEdgeTile(x, y)) {
+                float leftOpacity;
+                float belowLeftOpacity;
+                float belowOpacity;
+                if (texture != baseTexture) {
+                    found = mTerrainMaterialMap.find(texture);
+                    if (found != mTerrainMaterialMap.end())
+                        material = (*found).second;
+                    else {
+                        mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(texture, materialCount));
+                        newMaterial.mTexture = texture;
+                        mTerrainMaterials.push_back(newMaterial);
+                        texture->Reference();
+                        material = materialCount++;
+                    }
+                    textures->GetTextureCoordinate(x, y, bottomLeft);
+                    textures->GetTextureCoordinate(x, y + 1, topLeft);
+                    textures->GetTextureCoordinate(x + 1, y, bottomRight);
+                    textures->GetTextureCoordinate(x + 1, y + 1, topRight);
+                    if (topLeft.GetV() == 0.0f) {
+                        topLeft.SetV(1.0f);
+                        topRight.SetV(1.0f);
+                    }
+                    if (bottomRight.GetU() == 0.0f) {
+                        bottomRight.SetU(1.0f);
+                        topRight.SetU(1.0f);
+                    }
+                    if (leftTexture == texture) {
+                        leftOpacity = 1.0f;
+                        isLeftDone = true;
+                    } else
+                        leftOpacity = 0.0f;
+                    if (belowLeftTexture == texture) {
+                        belowLeftOpacity = 1.0f;
+                        isBelowLeftDone = true;
+                    } else
+                        belowLeftOpacity = 0.0f;
+                    if (belowTexture == texture) {
+                        belowOpacity = 1.0f;
+                        isBelowDone = true;
+                    } else
+                        belowOpacity = 0.0f;
+                    if (GetIsRightEdgeTile(x, y)) {
                         polygon->mVertices[0] = bottomLeftVertex;
                         polygon->mVertices[1] = topLeftVertex;
-                        polygon->mVertices[2] = topRightVertex;
+                        polygon->mVertices[2] = bottomRightVertex;
                         polygon->mCoordinates[0] = bottomLeft;
                         polygon->mCoordinates[1] = topLeft;
-                        polygon->mCoordinates[2] = topRight;
+                        polygon->mCoordinates[2] = bottomRight;
                         polygon->mOpacity[0] = belowLeftOpacity;
                         polygon->mOpacity[1] = leftOpacity;
-                        polygon->mOpacity[2] = 1.0f;
+                        polygon->mOpacity[2] = belowOpacity;
                         mTerrainMaterials[material].mPolygons.push_back(polygon);
                         polygon++;
                         mVisiblePolyCount++;
-                    }
-                    if (!GetIsBottomEdgeTile(x, y)) {
-                        polygon->mVertices[0] = bottomLeftVertex;
+                    } else if (GetIsLeftEdgeTile(x, y)) {
+                        polygon->mVertices[0] = topLeftVertex;
                         polygon->mVertices[1] = topRightVertex;
                         polygon->mVertices[2] = bottomRightVertex;
-                        polygon->mCoordinates[0] = bottomLeft;
+                        polygon->mCoordinates[0] = topLeft;
                         polygon->mCoordinates[1] = topRight;
+                        polygon->mCoordinates[2] = bottomRight;
+                        polygon->mOpacity[0] = leftOpacity;
+                        polygon->mOpacity[1] = 1.0f;
+                        polygon->mOpacity[2] = belowOpacity;
+                        mTerrainMaterials[material].mPolygons.push_back(polygon);
+                        polygon++;
+                        mVisiblePolyCount++;
+                    } else {
+                        if (!GetIsTopEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topLeftVertex;
+                            polygon->mVertices[2] = topRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topLeft;
+                            polygon->mCoordinates[2] = topRight;
+                            polygon->mOpacity[0] = belowLeftOpacity;
+                            polygon->mOpacity[1] = leftOpacity;
+                            polygon->mOpacity[2] = 1.0f;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
+                        if (!GetIsBottomEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topRightVertex;
+                            polygon->mVertices[2] = bottomRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topRight;
+                            polygon->mCoordinates[2] = bottomRight;
+                            polygon->mOpacity[0] = belowLeftOpacity;
+                            polygon->mOpacity[1] = 1.0f;
+                            polygon->mOpacity[2] = belowOpacity;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
+                    }
+                }
+                if (leftTexture != baseTexture && !isLeftDone) {
+                    found = mTerrainMaterialMap.find(leftTexture);
+                    if (found != mTerrainMaterialMap.end())
+                        material = (*found).second;
+                    else {
+                        mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(leftTexture, materialCount));
+                        newMaterial.mTexture = leftTexture;
+                        mTerrainMaterials.push_back(newMaterial);
+                        leftTexture->Reference();
+                        material = materialCount++;
+                    }
+                    leftTextures->GetTextureCoordinate(x, y, bottomLeft);
+                    leftTextures->GetTextureCoordinate(x, y + 1, topLeft);
+                    leftTextures->GetTextureCoordinate(x + 1, y, bottomRight);
+                    leftTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
+                    if (topLeft.GetV() == 0.0f) {
+                        topLeft.SetV(1.0f);
+                        topRight.SetV(1.0f);
+                    }
+                    if (bottomRight.GetU() == 0.0f) {
+                        bottomRight.SetU(1.0f);
+                        topRight.SetU(1.0f);
+                    }
+                    if (belowLeftTexture == leftTexture) {
+                        belowLeftOpacity = 1.0f;
+                        isBelowLeftDone = true;
+                    } else
+                        belowLeftOpacity = 0.0f;
+                    if (belowTexture == leftTexture) {
+                        belowOpacity = 1.0f;
+                        isBelowDone = true;
+                    } else
+                        belowOpacity = 0.0f;
+                    if (GetIsRightEdgeTile(x, y)) {
+                        polygon->mVertices[0] = bottomLeftVertex;
+                        polygon->mVertices[1] = topLeftVertex;
+                        polygon->mVertices[2] = bottomRightVertex;
+                        polygon->mCoordinates[0] = bottomLeft;
+                        polygon->mCoordinates[1] = topLeft;
                         polygon->mCoordinates[2] = bottomRight;
                         polygon->mOpacity[0] = belowLeftOpacity;
                         polygon->mOpacity[1] = 1.0f;
@@ -1740,173 +1789,11 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                         mTerrainMaterials[material].mPolygons.push_back(polygon);
                         polygon++;
                         mVisiblePolyCount++;
-                    }
-                }
-            }
-            if (leftTexture != baseTexture && !isLeftDone) {
-                found = mTerrainMaterialMap.find(leftTexture);
-                if (found != mTerrainMaterialMap.end())
-                    material = (*found).second;
-                else {
-                    mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(leftTexture, materialCount));
-                    newMaterial.mTexture = leftTexture;
-                    mTerrainMaterials.push_back(newMaterial);
-                    leftTexture->Reference();
-                    material = materialCount++;
-                }
-                leftTextures->GetTextureCoordinate(x, y, bottomLeft);
-                leftTextures->GetTextureCoordinate(x, y + 1, topLeft);
-                leftTextures->GetTextureCoordinate(x + 1, y, bottomRight);
-                leftTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
-                if (topLeft.GetV() == 0.0f) {
-                    topLeft.SetV(1.0f);
-                    topRight.SetV(1.0f);
-                }
-                if (bottomRight.GetU() == 0.0f) {
-                    bottomRight.SetU(1.0f);
-                    topRight.SetU(1.0f);
-                }
-                if (belowLeftTexture == leftTexture) {
-                    belowLeftOpacity = 1.0f;
-                    isBelowLeftDone = true;
-                } else
-                    belowLeftOpacity = 0.0f;
-                if (belowTexture == leftTexture) {
-                    belowOpacity = 1.0f;
-                    isBelowDone = true;
-                } else
-                    belowOpacity = 0.0f;
-                if (GetIsRightEdgeTile(x, y)) {
-                    polygon->mVertices[0] = bottomLeftVertex;
-                    polygon->mVertices[1] = topLeftVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = bottomLeft;
-                    polygon->mCoordinates[1] = topLeft;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = belowLeftOpacity;
-                    polygon->mOpacity[1] = 1.0f;
-                    polygon->mOpacity[2] = belowOpacity;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else if (GetIsLeftEdgeTile(x, y)) {
-                    polygon->mVertices[0] = topLeftVertex;
-                    polygon->mVertices[1] = topRightVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = topLeft;
-                    polygon->mCoordinates[1] = topRight;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = 1.0f;
-                    polygon->mOpacity[1] = 0.0f;
-                    polygon->mOpacity[2] = belowOpacity;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else {
-                    if (!GetIsTopEdgeTile(x, y)) {
-                        polygon->mVertices[0] = bottomLeftVertex;
-                        polygon->mVertices[1] = topLeftVertex;
-                        polygon->mVertices[2] = topRightVertex;
-                        polygon->mCoordinates[0] = bottomLeft;
-                        polygon->mCoordinates[1] = topLeft;
-                        polygon->mCoordinates[2] = topRight;
-                        polygon->mOpacity[0] = belowLeftOpacity;
-                        polygon->mOpacity[1] = 1.0f;
-                        polygon->mOpacity[2] = 0.0f;
-                        mTerrainMaterials[material].mPolygons.push_back(polygon);
-                        polygon++;
-                        mVisiblePolyCount++;
-                    }
-                    if (!GetIsBottomEdgeTile(x, y)) {
-                        polygon->mVertices[0] = bottomLeftVertex;
+                    } else if (GetIsLeftEdgeTile(x, y)) {
+                        polygon->mVertices[0] = topLeftVertex;
                         polygon->mVertices[1] = topRightVertex;
                         polygon->mVertices[2] = bottomRightVertex;
-                        polygon->mCoordinates[0] = bottomLeft;
-                        polygon->mCoordinates[1] = topRight;
-                        polygon->mCoordinates[2] = bottomRight;
-                        polygon->mOpacity[0] = belowLeftOpacity;
-                        polygon->mOpacity[1] = 0.0f;
-                        polygon->mOpacity[2] = belowOpacity;
-                        mTerrainMaterials[material].mPolygons.push_back(polygon);
-                        polygon++;
-                        mVisiblePolyCount++;
-                    }
-                }
-            }
-            if (belowLeftTexture != baseTexture && !isBelowLeftDone) {
-                found = mTerrainMaterialMap.find(belowLeftTexture);
-                if (found != mTerrainMaterialMap.end())
-                    material = (*found).second;
-                else {
-                    mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(belowLeftTexture, materialCount));
-                    newMaterial.mTexture = belowLeftTexture;
-                    mTerrainMaterials.push_back(newMaterial);
-                    belowLeftTexture->Reference();
-                    material = materialCount++;
-                }
-                belowLeftTextures->GetTextureCoordinate(x, y, bottomLeft);
-                belowLeftTextures->GetTextureCoordinate(x, y + 1, topLeft);
-                belowLeftTextures->GetTextureCoordinate(x + 1, y, bottomRight);
-                belowLeftTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
-                if (topLeft.GetV() == 0.0f) {
-                    topLeft.SetV(1.0f);
-                    topRight.SetV(1.0f);
-                }
-                if (bottomRight.GetU() == 0.0f) {
-                    bottomRight.SetU(1.0f);
-                    topRight.SetU(1.0f);
-                }
-                if (belowTexture == belowLeftTexture) {
-                    belowOpacity = 1.0f;
-                    isBelowDone = true;
-                } else
-                    belowOpacity = 0.0f;
-                if (GetIsRightEdgeTile(x, y)) {
-                    polygon->mVertices[0] = bottomLeftVertex;
-                    polygon->mVertices[1] = topLeftVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = bottomLeft;
-                    polygon->mCoordinates[1] = topLeft;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = 1.0f;
-                    polygon->mOpacity[1] = 0.0f;
-                    polygon->mOpacity[2] = belowOpacity;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else if (GetIsLeftEdgeTile(x, y)) {
-                    polygon->mVertices[0] = topLeftVertex;
-                    polygon->mVertices[1] = topRightVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = topLeft;
-                    polygon->mCoordinates[1] = topRight;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = 0.0f;
-                    polygon->mOpacity[1] = 0.0f;
-                    polygon->mOpacity[2] = belowOpacity;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else {
-                    if (!GetIsTopEdgeTile(x, y)) {
-                        polygon->mVertices[0] = bottomLeftVertex;
-                        polygon->mVertices[1] = topLeftVertex;
-                        polygon->mVertices[2] = topRightVertex;
-                        polygon->mCoordinates[0] = bottomLeft;
-                        polygon->mCoordinates[1] = topLeft;
-                        polygon->mCoordinates[2] = topRight;
-                        polygon->mOpacity[0] = 1.0f;
-                        polygon->mOpacity[1] = 0.0f;
-                        polygon->mOpacity[2] = 0.0f;
-                        mTerrainMaterials[material].mPolygons.push_back(polygon);
-                        polygon++;
-                        mVisiblePolyCount++;
-                    }
-                    if (!GetIsBottomEdgeTile(x, y)) {
-                        polygon->mVertices[0] = bottomLeftVertex;
-                        polygon->mVertices[1] = topRightVertex;
-                        polygon->mVertices[2] = bottomRightVertex;
-                        polygon->mCoordinates[0] = bottomLeft;
+                        polygon->mCoordinates[0] = topLeft;
                         polygon->mCoordinates[1] = topRight;
                         polygon->mCoordinates[2] = bottomRight;
                         polygon->mOpacity[0] = 1.0f;
@@ -1915,78 +1802,163 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                         mTerrainMaterials[material].mPolygons.push_back(polygon);
                         polygon++;
                         mVisiblePolyCount++;
+                    } else {
+                        if (!GetIsTopEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topLeftVertex;
+                            polygon->mVertices[2] = topRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topLeft;
+                            polygon->mCoordinates[2] = topRight;
+                            polygon->mOpacity[0] = belowLeftOpacity;
+                            polygon->mOpacity[1] = 1.0f;
+                            polygon->mOpacity[2] = 0.0f;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
+                        if (!GetIsBottomEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topRightVertex;
+                            polygon->mVertices[2] = bottomRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topRight;
+                            polygon->mCoordinates[2] = bottomRight;
+                            polygon->mOpacity[0] = belowLeftOpacity;
+                            polygon->mOpacity[1] = 0.0f;
+                            polygon->mOpacity[2] = belowOpacity;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
                     }
                 }
-            }
-            if (belowTexture != baseTexture && !isBelowDone) {
-                found = mTerrainMaterialMap.find(belowTexture);
-                if (found != mTerrainMaterialMap.end())
-                    material = (*found).second;
-                else {
-                    mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(belowTexture, materialCount));
-                    newMaterial.mTexture = belowTexture;
-                    mTerrainMaterials.push_back(newMaterial);
-                    belowTexture->Reference();
-                    material = materialCount++;
-                }
-                belowTextures->GetTextureCoordinate(x, y, bottomLeft);
-                belowTextures->GetTextureCoordinate(x, y + 1, topLeft);
-                belowTextures->GetTextureCoordinate(x + 1, y, bottomRight);
-                belowTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
-                if (topLeft.GetV() == 0.0f) {
-                    topLeft.SetV(1.0f);
-                    topRight.SetV(1.0f);
-                }
-                if (bottomRight.GetU() == 0.0f) {
-                    bottomRight.SetU(1.0f);
-                    topRight.SetU(1.0f);
-                }
-                if (GetIsRightEdgeTile(x, y)) {
-                    polygon->mVertices[0] = bottomLeftVertex;
-                    polygon->mVertices[1] = topLeftVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = bottomLeft;
-                    polygon->mCoordinates[1] = topLeft;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = 0.0f;
-                    polygon->mOpacity[1] = 0.0f;
-                    polygon->mOpacity[2] = 1.0f;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else if (GetIsLeftEdgeTile(x, y)) {
-                    polygon->mVertices[0] = topLeftVertex;
-                    polygon->mVertices[1] = topRightVertex;
-                    polygon->mVertices[2] = bottomRightVertex;
-                    polygon->mCoordinates[0] = topLeft;
-                    polygon->mCoordinates[1] = topRight;
-                    polygon->mCoordinates[2] = bottomRight;
-                    polygon->mOpacity[0] = 0.0f;
-                    polygon->mOpacity[1] = 0.0f;
-                    polygon->mOpacity[2] = 1.0f;
-                    mTerrainMaterials[material].mPolygons.push_back(polygon);
-                    polygon++;
-                    mVisiblePolyCount++;
-                } else {
-                    if (!GetIsTopEdgeTile(x, y)) {
+                if (belowLeftTexture != baseTexture && !isBelowLeftDone) {
+                    found = mTerrainMaterialMap.find(belowLeftTexture);
+                    if (found != mTerrainMaterialMap.end())
+                        material = (*found).second;
+                    else {
+                        mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(belowLeftTexture, materialCount));
+                        newMaterial.mTexture = belowLeftTexture;
+                        mTerrainMaterials.push_back(newMaterial);
+                        belowLeftTexture->Reference();
+                        material = materialCount++;
+                    }
+                    belowLeftTextures->GetTextureCoordinate(x, y, bottomLeft);
+                    belowLeftTextures->GetTextureCoordinate(x, y + 1, topLeft);
+                    belowLeftTextures->GetTextureCoordinate(x + 1, y, bottomRight);
+                    belowLeftTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
+                    if (topLeft.GetV() == 0.0f) {
+                        topLeft.SetV(1.0f);
+                        topRight.SetV(1.0f);
+                    }
+                    if (bottomRight.GetU() == 0.0f) {
+                        bottomRight.SetU(1.0f);
+                        topRight.SetU(1.0f);
+                    }
+                    if (belowTexture == belowLeftTexture) {
+                        belowOpacity = 1.0f;
+                        isBelowDone = true;
+                    } else
+                        belowOpacity = 0.0f;
+                    if (GetIsRightEdgeTile(x, y)) {
                         polygon->mVertices[0] = bottomLeftVertex;
                         polygon->mVertices[1] = topLeftVertex;
-                        polygon->mVertices[2] = topRightVertex;
+                        polygon->mVertices[2] = bottomRightVertex;
                         polygon->mCoordinates[0] = bottomLeft;
                         polygon->mCoordinates[1] = topLeft;
-                        polygon->mCoordinates[2] = topRight;
-                        polygon->mOpacity[0] = 0.0f;
+                        polygon->mCoordinates[2] = bottomRight;
+                        polygon->mOpacity[0] = 1.0f;
                         polygon->mOpacity[1] = 0.0f;
-                        polygon->mOpacity[2] = 0.0f;
+                        polygon->mOpacity[2] = belowOpacity;
                         mTerrainMaterials[material].mPolygons.push_back(polygon);
                         polygon++;
                         mVisiblePolyCount++;
-                    }
-                    if (!GetIsBottomEdgeTile(x, y)) {
-                        polygon->mVertices[0] = bottomLeftVertex;
+                    } else if (GetIsLeftEdgeTile(x, y)) {
+                        polygon->mVertices[0] = topLeftVertex;
                         polygon->mVertices[1] = topRightVertex;
                         polygon->mVertices[2] = bottomRightVertex;
+                        polygon->mCoordinates[0] = topLeft;
+                        polygon->mCoordinates[1] = topRight;
+                        polygon->mCoordinates[2] = bottomRight;
+                        polygon->mOpacity[0] = 0.0f;
+                        polygon->mOpacity[1] = 0.0f;
+                        polygon->mOpacity[2] = belowOpacity;
+                        mTerrainMaterials[material].mPolygons.push_back(polygon);
+                        polygon++;
+                        mVisiblePolyCount++;
+                    } else {
+                        if (!GetIsTopEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topLeftVertex;
+                            polygon->mVertices[2] = topRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topLeft;
+                            polygon->mCoordinates[2] = topRight;
+                            polygon->mOpacity[0] = 1.0f;
+                            polygon->mOpacity[1] = 0.0f;
+                            polygon->mOpacity[2] = 0.0f;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
+                        if (!GetIsBottomEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topRightVertex;
+                            polygon->mVertices[2] = bottomRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topRight;
+                            polygon->mCoordinates[2] = bottomRight;
+                            polygon->mOpacity[0] = 1.0f;
+                            polygon->mOpacity[1] = 0.0f;
+                            polygon->mOpacity[2] = belowOpacity;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
+                    }
+                }
+                if (belowTexture != baseTexture && !isBelowDone) {
+                    found = mTerrainMaterialMap.find(belowTexture);
+                    if (found != mTerrainMaterialMap.end())
+                        material = (*found).second;
+                    else {
+                        mTerrainMaterialMap.insert(std::pair<GETexture *const, U32>(belowTexture, materialCount));
+                        newMaterial.mTexture = belowTexture;
+                        mTerrainMaterials.push_back(newMaterial);
+                        belowTexture->Reference();
+                        material = materialCount++;
+                    }
+                    belowTextures->GetTextureCoordinate(x, y, bottomLeft);
+                    belowTextures->GetTextureCoordinate(x, y + 1, topLeft);
+                    belowTextures->GetTextureCoordinate(x + 1, y, bottomRight);
+                    belowTextures->GetTextureCoordinate(x + 1, y + 1, topRight);
+                    if (topLeft.GetV() == 0.0f) {
+                        topLeft.SetV(1.0f);
+                        topRight.SetV(1.0f);
+                    }
+                    if (bottomRight.GetU() == 0.0f) {
+                        bottomRight.SetU(1.0f);
+                        topRight.SetU(1.0f);
+                    }
+                    if (GetIsRightEdgeTile(x, y)) {
+                        polygon->mVertices[0] = bottomLeftVertex;
+                        polygon->mVertices[1] = topLeftVertex;
+                        polygon->mVertices[2] = bottomRightVertex;
                         polygon->mCoordinates[0] = bottomLeft;
+                        polygon->mCoordinates[1] = topLeft;
+                        polygon->mCoordinates[2] = bottomRight;
+                        polygon->mOpacity[0] = 0.0f;
+                        polygon->mOpacity[1] = 0.0f;
+                        polygon->mOpacity[2] = 1.0f;
+                        mTerrainMaterials[material].mPolygons.push_back(polygon);
+                        polygon++;
+                        mVisiblePolyCount++;
+                    } else if (GetIsLeftEdgeTile(x, y)) {
+                        polygon->mVertices[0] = topLeftVertex;
+                        polygon->mVertices[1] = topRightVertex;
+                        polygon->mVertices[2] = bottomRightVertex;
+                        polygon->mCoordinates[0] = topLeft;
                         polygon->mCoordinates[1] = topRight;
                         polygon->mCoordinates[2] = bottomRight;
                         polygon->mOpacity[0] = 0.0f;
@@ -1995,84 +1967,112 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                         mTerrainMaterials[material].mPolygons.push_back(polygon);
                         polygon++;
                         mVisiblePolyCount++;
+                    } else {
+                        if (!GetIsTopEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topLeftVertex;
+                            polygon->mVertices[2] = topRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topLeft;
+                            polygon->mCoordinates[2] = topRight;
+                            polygon->mOpacity[0] = 0.0f;
+                            polygon->mOpacity[1] = 0.0f;
+                            polygon->mOpacity[2] = 0.0f;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
+                        if (!GetIsBottomEdgeTile(x, y)) {
+                            polygon->mVertices[0] = bottomLeftVertex;
+                            polygon->mVertices[1] = topRightVertex;
+                            polygon->mVertices[2] = bottomRightVertex;
+                            polygon->mCoordinates[0] = bottomLeft;
+                            polygon->mCoordinates[1] = topRight;
+                            polygon->mCoordinates[2] = bottomRight;
+                            polygon->mOpacity[0] = 0.0f;
+                            polygon->mOpacity[1] = 0.0f;
+                            polygon->mOpacity[2] = 1.0f;
+                            mTerrainMaterials[material].mPolygons.push_back(polygon);
+                            polygon++;
+                            mVisiblePolyCount++;
+                        }
                     }
                 }
-            }
 
-            if (GetIsWaterTile(x, y)) {
-                GETMRenderVertex *bottomLeftWater = &mWaterVertices[column][line];
-                GETMRenderVertex *topLeftWater = &mWaterVertices[column][line + 1];
-                GETMRenderVertex *topRightWater = &mWaterVertices[column + 1][line + 1];
-                GETMRenderVertex *bottomRightWater = &mWaterVertices[column + 1][line];
-                mWaterPointVisibility[column][line] = true;
-                mWaterPointVisibility[column + 1][line] = true;
-                mWaterPointVisibility[column][line + 1] = true;
-                mWaterPointVisibility[column + 1][line + 1] = true;
-                unsigned char waterInfo = GetWaterInfo(x, y);
-                float bottomLeftOpacity = waterInfo & kShoreBottomLeft ? 0.0f : 0.5f;
-                float topLeftOpacity = waterInfo & kShoreTopLeft ? 0.0f : 0.5f;
-                float topRightOpacity = waterInfo & kShoreTopRight ? 0.0f : 0.5f;
-                float bottomRightOpacity = waterInfo & kShoreBottomRight ? 0.0f : 0.5f;
-                U32 image = mWaterPattern[x % kWaterPatternSize][y % kWaterPatternSize];
-                if (GetIsRightEdgeTile(x, y)) {
-                    waterPolygon->mVertices[0] = bottomLeftWater;
-                    waterPolygon->mVertices[1] = topLeftWater;
-                    waterPolygon->mVertices[2] = bottomRightWater;
-                    waterPolygon->mCoordinates[0] = waterBottomLeft;
-                    waterPolygon->mCoordinates[1] = waterTopLeft;
-                    waterPolygon->mCoordinates[2] = waterBottomRight;
-                    waterPolygon->mOpacity[0] = bottomLeftOpacity;
-                    waterPolygon->mOpacity[1] = topLeftOpacity;
-                    waterPolygon->mOpacity[2] = bottomRightOpacity;
-                    mWaterMaterials[image].mPolygons.push_back(waterPolygon);
-                    waterPolygon++;
-                    mVisiblePolyCount++;
-                } else if (GetIsLeftEdgeTile(x, y)) {
-                    waterPolygon->mVertices[0] = topLeftWater;
-                    waterPolygon->mVertices[1] = topRightWater;
-                    waterPolygon->mVertices[2] = bottomRightWater;
-                    waterPolygon->mCoordinates[0] = waterTopLeft;
-                    waterPolygon->mCoordinates[1] = waterTopRight;
-                    waterPolygon->mCoordinates[2] = waterBottomRight;
-                    waterPolygon->mOpacity[0] = topLeftOpacity;
-                    waterPolygon->mOpacity[1] = topRightOpacity;
-                    waterPolygon->mOpacity[2] = bottomRightOpacity;
-                    mWaterMaterials[image].mPolygons.push_back(waterPolygon);
-                    waterPolygon++;
-                    mVisiblePolyCount++;
-                } else {
-                    if (!GetIsTopEdgeTile(x, y)) {
+                if (GetIsWaterTile(x, y)) {
+                    GETMRenderVertex *bottomLeftWater = &mWaterVertices[column][line];
+                    GETMRenderVertex *topLeftWater = &mWaterVertices[column][line + 1];
+                    GETMRenderVertex *topRightWater = &mWaterVertices[column + 1][line + 1];
+                    GETMRenderVertex *bottomRightWater = &mWaterVertices[column + 1][line];
+                    mWaterPointVisibility[column][line] = true;
+                    mWaterPointVisibility[column + 1][line] = true;
+                    mWaterPointVisibility[column][line + 1] = true;
+                    mWaterPointVisibility[column + 1][line + 1] = true;
+                    unsigned char waterInfo = GetWaterInfo(x, y);
+                    float bottomLeftOpacity = waterInfo & kShoreBottomLeft ? 0.0f : 0.5f;
+                    float topLeftOpacity = waterInfo & kShoreTopLeft ? 0.0f : 0.5f;
+                    float topRightOpacity = waterInfo & kShoreTopRight ? 0.0f : 0.5f;
+                    float bottomRightOpacity = waterInfo & kShoreBottomRight ? 0.0f : 0.5f;
+                    U32 image = mWaterPattern[x % kWaterPatternSize][y % kWaterPatternSize];
+                    if (GetIsRightEdgeTile(x, y)) {
                         waterPolygon->mVertices[0] = bottomLeftWater;
                         waterPolygon->mVertices[1] = topLeftWater;
-                        waterPolygon->mVertices[2] = topRightWater;
+                        waterPolygon->mVertices[2] = bottomRightWater;
                         waterPolygon->mCoordinates[0] = waterBottomLeft;
                         waterPolygon->mCoordinates[1] = waterTopLeft;
-                        waterPolygon->mCoordinates[2] = waterTopRight;
+                        waterPolygon->mCoordinates[2] = waterBottomRight;
                         waterPolygon->mOpacity[0] = bottomLeftOpacity;
                         waterPolygon->mOpacity[1] = topLeftOpacity;
-                        waterPolygon->mOpacity[2] = topRightOpacity;
+                        waterPolygon->mOpacity[2] = bottomRightOpacity;
                         mWaterMaterials[image].mPolygons.push_back(waterPolygon);
                         waterPolygon++;
                         mVisiblePolyCount++;
-                    }
-                    if (!GetIsBottomEdgeTile(x, y)) {
-                        waterPolygon->mVertices[0] = bottomLeftWater;
+                    } else if (GetIsLeftEdgeTile(x, y)) {
+                        waterPolygon->mVertices[0] = topLeftWater;
                         waterPolygon->mVertices[1] = topRightWater;
                         waterPolygon->mVertices[2] = bottomRightWater;
-                        waterPolygon->mCoordinates[0] = waterBottomLeft;
+                        waterPolygon->mCoordinates[0] = waterTopLeft;
                         waterPolygon->mCoordinates[1] = waterTopRight;
                         waterPolygon->mCoordinates[2] = waterBottomRight;
-                        waterPolygon->mOpacity[0] = bottomLeftOpacity;
+                        waterPolygon->mOpacity[0] = topLeftOpacity;
                         waterPolygon->mOpacity[1] = topRightOpacity;
                         waterPolygon->mOpacity[2] = bottomRightOpacity;
                         mWaterMaterials[image].mPolygons.push_back(waterPolygon);
                         waterPolygon++;
                         mVisiblePolyCount++;
+                    } else {
+                        if (!GetIsTopEdgeTile(x, y)) {
+                            waterPolygon->mVertices[0] = bottomLeftWater;
+                            waterPolygon->mVertices[1] = topLeftWater;
+                            waterPolygon->mVertices[2] = topRightWater;
+                            waterPolygon->mCoordinates[0] = waterBottomLeft;
+                            waterPolygon->mCoordinates[1] = waterTopLeft;
+                            waterPolygon->mCoordinates[2] = waterTopRight;
+                            waterPolygon->mOpacity[0] = bottomLeftOpacity;
+                            waterPolygon->mOpacity[1] = topLeftOpacity;
+                            waterPolygon->mOpacity[2] = topRightOpacity;
+                            mWaterMaterials[image].mPolygons.push_back(waterPolygon);
+                            waterPolygon++;
+                            mVisiblePolyCount++;
+                        }
+                        if (!GetIsBottomEdgeTile(x, y)) {
+                            waterPolygon->mVertices[0] = bottomLeftWater;
+                            waterPolygon->mVertices[1] = topRightWater;
+                            waterPolygon->mVertices[2] = bottomRightWater;
+                            waterPolygon->mCoordinates[0] = waterBottomLeft;
+                            waterPolygon->mCoordinates[1] = waterTopRight;
+                            waterPolygon->mCoordinates[2] = waterBottomRight;
+                            waterPolygon->mOpacity[0] = bottomLeftOpacity;
+                            waterPolygon->mOpacity[1] = topRightOpacity;
+                            waterPolygon->mOpacity[2] = bottomRightOpacity;
+                            mWaterMaterials[image].mPolygons.push_back(waterPolygon);
+                            waterPolygon++;
+                            mVisiblePolyCount++;
+                        }
                     }
                 }
             }
         }
-    }
 
         if (isFrontVisible)
             GenerateFrontEdgePolygons(viewport, front, polygon, firstEdgeVertex);
@@ -2102,16 +2102,15 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
 S32 GETerrainMesh::Load(U32, U32, FSFile &file)
 {
     S32 result = file.Read(mPlayableWidth);
-    if (result != 0)
-        return result;
-    result = file.Read(mPlayableHeight);
+    if (result == 0)
+        result = file.Read(mPlayableHeight);
     if (result != 0)
         return result;
     CreateFlatMesh(mPlayableWidth, mPlayableHeight);
     U32 i;
+    unsigned char textureSet;
     for (i = 0; i < mTileRowCount; i++) {
         for (U32 j = 0; j < mTileRows[i].mLength; j++) {
-            unsigned char textureSet;
             result = file.Read(textureSet);
             if (result == 0) {
                 if (textureSet < mTextureSets.size() && mTextureSets[textureSet] != 0)
