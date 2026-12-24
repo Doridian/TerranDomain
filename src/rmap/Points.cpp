@@ -48,12 +48,13 @@ float FUN_1000adea(PointList &points, const GE2DPoint &point, GE2DPoint *&neares
     return least;
 }
 
-void FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, float samples, float threshold,
-                  U32 maxLoops)
+float FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, float samples, float threshold,
+                   U32 maxLoops)
 {
-    float last = 0.0f;
+    float mean = 0.0f;
 
     for (U32 i = 0; i < maxLoops; i++) {
+        float last = mean;
         float sum = 0.0f;
         for (U32 j = 0; (float)j < samples; j++) {
             GE2DPoint *first;
@@ -61,19 +62,20 @@ void FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, floa
             FUN_1000b1f0(points, ring, step);
             sum += FUN_1000af40(points, first, second);
         }
-        float mean = sum / samples;
+        mean = sum / samples;
         if (Abs(mean - last) < threshold)
             break;
-        last = mean;
     }
+    return mean;
 }
 
-void FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float samples,
-                  float threshold, U32 maxLoops)
+float FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float samples,
+                   float threshold, U32 maxLoops)
 {
-    float last = 0.0f;
+    float mean = 0.0f;
 
     for (U32 i = 0; i < maxLoops; i++) {
+        float last = mean;
         float sum = 0.0f;
         for (U32 j = 0; (float)j < samples; j++) {
             GE2DPoint *first;
@@ -81,11 +83,11 @@ void FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &ring
             FUN_1000b419(points, fixed, ring, step);
             sum += FUN_1000afa8(points, fixed, first, second);
         }
-        float mean = sum / samples;
+        mean = sum / samples;
         if (Abs(mean - last) < threshold)
             break;
-        last = mean;
     }
+    return mean;
 }
 
 float FUN_1000af40(PointList &points, GE2DPoint *&first, GE2DPoint *&second)
@@ -161,7 +163,7 @@ void FUN_1000b0fc(URandom &random, const RandomMapRing &ring, PointList &points)
     turn.SetElement(3, 3, 1.0f);
     for (PointList::iterator i = points.begin(); i != points.end(); ++i) {
         // the distance is drawn first, then the angle
-        offset.SetY(random.Generate() * (ring.outer - ring.inner) + ring.inner);
+        offset.SetY((float)(GenerateUnrounded(random) * (ring.outer - ring.inner) + ring.inner));
         turn.SetOrientationYPR(random.Generate() * 6.2831855f, 0.0f, 0.0f);
         turn.Apply(offset, turned);
         i->SetX(ring.center.GetX() + turned.GetX());

@@ -27,13 +27,17 @@ libpng and libjpeg match byte for byte with it. In Moon2510 a later build
 expansion's executable, a later version of the same program, says 8168 too.
 This isn't proof on its own: `lle`'s libjpeg is 8799's work by the Rich
 header, and 8168 reproduces that exactly as well, at `/O1`. For the same
-reason 8168 should do for the plug-ins, which hasn't been tried.
+reason 8168 should do for the plug-ins. For `rmap` it does: small functions
+match with `ee`'s flags. In bigger ones 8799 inlines the library's templates
+by other limits, so which calls are inline differs. `tools/match.py` defines
+`DINKUM_INLINE_DEEPER` for `rmap`: with one call less in our `vector`'s
+`operator[]` 8168 comes closest. `lle` is 8168's and matches without.
 
 ### The flags
 
 | code | flags |
 | --- | --- |
-| the game's own, `ee` and `lle` | `/O1 /G6 /MD /GR`, no `/GX` |
+| the game's own, `ee`, `lle` and `rmap` | `/O1 /G6 /MD /GR`, no `/GX` |
 | zlib 1.1.3, libpng 1.0.12, libjpeg 6b in `ee` | `/O2 /MD` |
 | libjpeg 6b in `lle` | `/O1 /G6 /MD` |
 | WON's API and lobby in `ee` | `/O2 /GX /MD`, by its look: not tried |

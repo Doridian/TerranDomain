@@ -45,15 +45,15 @@ enum ResourceType {
 };
 
 struct RandomMapDistances {     // squared, in tiles
-    float minimum;
-    float maximum;
+    U32 minimum;
+    U32 maximum;
 };
 
 struct RandomMapLandArea {      // a player's or a neutral's
     std::vector<GE2DPoint> tiles;
     std::vector<GE2DPoint> clumps;      // where each clump of it started
     GE2DPoint position;
-    S32 radius;
+    float radius;               // to its farthest tile, players only
     S32 number;                 // a player's from 1 on, a neutral's from 0
     S32 team;
     U32 tileCount;
@@ -74,7 +74,9 @@ struct RandomMapName {
 };
 
 struct RandomMapTeam {
-    std::vector<S32> players;
+    U32 GetSize() const { return players.size(); }
+
+    std::vector<S32> players;           // from 1 on
     std::vector<GE2DPoint> positions;
 };
 
@@ -181,7 +183,7 @@ struct RandomMap {
     std::vector<RandomMapForest> forests;               // 1c0
     std::vector<S32> availableForests;                  // 1d0 indices of forests
     std::vector<RandomMapHerd> herds;                   // 1e0
-    std::vector<S32> randomHerdSet;                     // 1f0 indices of herds
+    std::vector<S32> randomHerdSet;                     // 1f0 ids of herds
     std::vector<RandomMapHerdPlacement> herdPlacements; // 200
     std::vector<RandomMapRingResource> ringResources;   // 210
     float startMinY;                                    // 220 of the start units and walls
@@ -265,8 +267,8 @@ struct RandomMap {
     U32 seed;                                           // 3b0
     S32 riverWidth;
     U32 validTiles;
-    S32 resourceToEdgeDistance;
-    S32 resourceToWaterDistance;                        // 3c0
+    U32 resourceToEdgeDistance;
+    U32 resourceToWaterDistance;                        // 3c0
     U32 mapCharacteristics;
     S32 cliffTexture;
     bool teamGrowth;

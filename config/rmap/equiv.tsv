@@ -16,10 +16,34 @@
 1000a301	FUN_1000a301	the vtable's address is stored as a constant, the original keeps it in a register for both stores
 1000a367	??_GHMUFractal@@UAEPAXI@Z	the inline destructor stores the vtable from a constant without the original's extra instruction
 1000a38a	FUN_1000a38a	the original has the tile's filter written out four times, ours is one function called four times
-1000ae2c	FUN_1000ae2c	the mean is stored at the loop's end, in the original at its start
-1000aeb3	FUN_1000aeb3	as in 1000ae2c
 1000afa8	FUN_1000afa8	the least distance and the next point have each other's place on the stack
 1000b045	FUN_1000b045	the FPU stack is cleaned up in a different order after the product
-1000b0fc	FUN_1000b0fc	the first of the two draws is a call of URandom::Generate, the original has it inline
+1000b0fc	FUN_1000b0fc	the first draw keeps the unrounded quotient, as the original's inline URandom::Generate does, but gets it from a call and the seed
 1000b1f0	FUN_1000b1f0	the terms of two sums are loaded in the other order
 1000b419	FUN_1000b419	the terms of sums are loaded in the other order, and the search through the fixed points ends with other jumps
+1000115e	FUN_1000115e	which of the vector's functions are calls and which inline differs (8799's inliner); compared by tools/rmap_test.py
+1000149a	FUN_1000149a	as in 1000115e
+10001b86	FUN_10001b86	as in 1000115e
+10002139	FUN_10002139	valid.size() and valid[x] load the vector's start twice, the original once
+10013fbd	FUN_10013fbd	the heights are addressed anew for each comparison, the original keeps the columns' addresses
+10014307	FUN_10014307	the bounds are in other registers
+100140e6	FUN_100140e6	as in 1000115e
+10002173	FUN_10002173	as in 1000115e
+10002438	FUN_10002438	as in 1000115e
+1000263c	FUN_1000263c	as in 1000115e
+100034e8	FUN_100034e8	as in 1000115e
+10003ae0	FUN_10003ae0	as in 1000115e
+10013c13	FUN_10013c13	as in 1000115e
+10013db2	FUN_10013db2	as in 1000115e
+100143ad	FUN_100143ad	as in 1000115e
+10014634	FUN_10014634	as in 1000115e
+10014934	FUN_10014934	as in 1000115e
+10014b19	FUN_10014b19	as in 1000115e
+10014e36	FUN_10014e36	as in 1000115e
+1001506d	FUN_1001506d	as in 1000115e
+1001533d	FUN_1001533d	as in 1000115e
+1001568e	FUN_1001568e	as in 1000115e
+10015a2c	FUN_10015a2c	as in 1000115e
+10002c87	FUN_10002c87	as in 1000115e
+10002eca	FUN_10002eca	as in 1000115e
+10003130	FUN_10003130	as in 1000115e

@@ -17,11 +17,11 @@ float FUN_1000ad9b(PointList &points, PointList &fixed, const RandomMapRing &rin
 // the one nearest to a point
 float FUN_1000adea(PointList &points, const GE2DPoint &point, GE2DPoint *&nearest);
 // Pushes them apart until it helps no more: the mean of the last samples has
-// changed by less than the threshold.
-void FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, float samples, float threshold,
-                  U32 maxLoops);
-void FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float samples,
-                  float threshold, U32 maxLoops);
+// changed by less than the threshold. Returns that mean.
+float FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, float samples, float threshold,
+                   U32 maxLoops);
+float FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float samples,
+                   float threshold, U32 maxLoops);
 // the nearest two
 float FUN_1000af40(PointList &points, GE2DPoint *&first, GE2DPoint *&second);
 float FUN_1000afa8(PointList &points, PointList &fixed, GE2DPoint *&first, GE2DPoint *&second);

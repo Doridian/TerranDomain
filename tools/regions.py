@@ -30,6 +30,9 @@ ALLOWED: dict[str, set[int]] = {
         0x10046B2C,     # jpeg_mem_init, a `return 0`: folded with the game's
         0x1006207C,     # _ftol, lle's own likewise
     },
+    "rmap": {
+        0x10006F91,     # DllMain, a `return 1`: the entry point calls it
+    },
 }
 SHARED = {"won"}
 

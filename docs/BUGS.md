@@ -46,6 +46,8 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | `GELight::operator=` | Copies the intensity twice and leaves out the computed fields | code |
 | `GETransformation::MakeLookAtTransform` | Fills only two rows of the matrix | code |
 | ee:0066044d, 00660456 | With some of Windows' format settings the game plays wrongly (units fire without a pause, for one). The code sets the C library's locale to `English`, which should still take the user's own separators if English is the user's locale; numbers read from text (ee:005f8e8a, 004db2df, `sscanf` in `lle` and `rmap`) would then lose their decimals. What reaches the firing rate isn't found. The port must never read or write data by the user's locale | remembered by a player; the cause a guess |
+| rmap:10014c21 (`EERMPIMGenerateResources`) | When a script wants fish for the players and the map has no deep water, it takes tile -1 of an empty list and crashes. For the neutrals the same code checks (rmap:100154cf) | seen, in `tools/rmap_test.py` |
+| rmap:1001568e (ring resources) | When no tile has the right distances, it takes the one that came nearest, but compares a squared distance with limits that aren't squared, so it goes for a distance near the square root of the greatest one | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,

@@ -37,6 +37,11 @@ public:
     bool FUN_1000788f();                            // one step of that; false: all done
     U32 FUN_10007783();                             // the tiles added
 
+    U32 GetCount() { return mCount; }
+    U32 GetAdded(U32 clump) { return mAdded[clump]; }
+    const GE2DPoint &GetCenter(U32 clump) { return mCenters[clump]; }
+    const std::vector<GE2DPoint> &GetTiles() { return mTiles; }
+
 protected:
     bool FUN_10007a8d(U32 x, U32 y);
     bool FUN_10007b0d(U32 x, U32 y);                // on the map
