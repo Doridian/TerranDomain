@@ -58,6 +58,10 @@ original; then the same C++ built 64-bit on a platform layer.
 `lle` first: its exports give its classes' interfaces. Then the plug-ins,
 the RTS engine, the game.
 
+- [x] The random map generator, `Default.dll` (docs/RANDOMMAP.md): makes the
+      original's maps, tile by tile.
+- [ ] `lle`: utilities, files, threads, geometry and the network are done.
+
 When it's complete, that state gets a tag: the original's code, as it was,
 bugs included. Everything after it may change the game.
 
@@ -77,8 +81,8 @@ trusts from the network without a check is checked.
 ## A better computer player
 
 One that plays by the player's rules (no resources, sight or speed that a
-player wouldn't have) and is smarter instead. First comes what the original
-does and where it cheats.
+player wouldn't have) and is smarter instead. What the original
+does, where it cheats and what ours needs is in docs/COMPUTERPLAYER.md.
 
 ## Polish: pathfinding and how it plays
 
