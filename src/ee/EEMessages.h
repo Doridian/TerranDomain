@@ -63,7 +63,10 @@ ASSERT_SIZE(EEMAddRemoveResources, 0x20);
 // Into the selection, or out of it if the unit is in it.
 class EEMAddUnitToSelectedGroup : public EEMessage {
 public:
-    EEMAddUnitToSelectedGroup(U32 unitID) : EEMessage(kEEMAddUnitToSelectedGroup, true), mUnitID(unitID) {}
+    EEMAddUnitToSelectedGroup(U32 unitID) : EEMessage(kEEMAddUnitToSelectedGroup, true)
+    {
+        mUnitID = unitID;
+    }
     EEMAddUnitToSelectedGroup(unsigned char *payload) { ImportMessage(payload); }
 
     virtual bool GetCanSendWhilePaused() const { return true; }
@@ -150,9 +153,13 @@ ASSERT_SIZE(EEMAttackUnit, 0x18);
 // A wall's five parts around a point become a gate.
 class EEMBuildGate : public EEMessage {
 public:
-    EEMBuildGate(const GE2DPoint &point, S32 technology, float unknown1c, S32 player)
-        : EEMessage(kEEMBuildGate), mPoint(point), mTechnology(technology), mField_1c(unknown1c),
-          mPlayer(player) {}
+    EEMBuildGate(const GE2DPoint &point, S32 technology, float unknown1c, S32 player) : EEMessage(kEEMBuildGate)
+    {
+        mPoint = point;
+        mTechnology = technology;
+        mField_1c = unknown1c;
+        mPlayer = player;
+    }
     EEMBuildGate(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -173,8 +180,12 @@ ASSERT_SIZE(EEMBuildGate, 0x24);
 // The selected citizens build something.
 class EEMBuildUnit : public EEMessage {
 public:
-    EEMBuildUnit(const GE2DPoint &point, S32 technology, bool isQueued)
-        : EEMessage(kEEMBuildUnit), mPoint(point), mTechnology(technology), mIsQueued(isQueued) {}
+    EEMBuildUnit(const GE2DPoint &point, S32 technology, bool isQueued) : EEMessage(kEEMBuildUnit)
+    {
+        mPoint = point;
+        mTechnology = technology;
+        mIsQueued = isQueued;
+    }
     EEMBuildUnit(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -194,8 +205,13 @@ ASSERT_SIZE(EEMBuildUnit, 0x20);
 // The selected citizens of a player build a wall.
 class EEMBuildWall : public EEMessage {
 public:
-    EEMBuildWall(const GE2DPoint &start, const GE2DPoint &end, S32 technology, S32 player)
-        : EEMessage(kEEMBuildWall), mStart(start), mEnd(end), mTechnology(technology), mPlayer(player) {}
+    EEMBuildWall(const GE2DPoint &start, const GE2DPoint &end, S32 technology, S32 player) : EEMessage(kEEMBuildWall)
+    {
+        mStart = start;
+        mEnd = end;
+        mTechnology = technology;
+        mPlayer = player;
+    }
     EEMBuildWall(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -235,9 +251,14 @@ ASSERT_SIZE(EEMCameraLocationInfo, 0x1c);
 // A priest or prophet does something.
 class EEMCastCalamity : public EEMessage {
 public:
-    EEMCastCalamity(U32 unitID, U32 targetID, S32 x, S32 y, S32 technology)
-        : EEMessage(kEEMCastCalamity), mUnitID(unitID), mTargetID(targetID), mX(x), mY(y),
-          mTechnology(technology) {}
+    EEMCastCalamity(U32 unitID, U32 targetID, S32 x, S32 y, S32 technology) : EEMessage(kEEMCastCalamity)
+    {
+        mUnitID = unitID;
+        mTargetID = targetID;
+        mX = x;
+        mY = y;
+        mTechnology = technology;
+    }
     EEMCastCalamity(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -297,8 +318,10 @@ ASSERT_SIZE(EEMChangeSelectedUnitCollisionSphere, 0x14);
 // In the lobby.
 class EEMChat : public EEMessage {
 public:
-    EEMChat(const unsigned char &unknown24, const UWideString &text)
-        : EEMessage(kEEMChat), mField_24(unknown24), mText(text) {}
+    EEMChat(const unsigned char &unknown24, const UWideString &text) : EEMessage(kEEMChat), mField_24(unknown24)
+    {
+        mText = text;
+    }
     EEMChat(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMChat() {}
 
@@ -336,7 +359,10 @@ ASSERT_SIZE(EEMCheatCode, 0x18);
 // The time to choose a civilization.
 class EEMCivTimerExpired : public EEMessage {
 public:
-    EEMCivTimerExpired(bool isWarning) : EEMessage(kEEMCivTimerExpired), mIsWarning(isWarning) {}
+    EEMCivTimerExpired(bool isWarning) : EEMessage(kEEMCivTimerExpired)
+    {
+        mIsWarning = isWarning;
+    }
     EEMCivTimerExpired(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -354,7 +380,7 @@ ASSERT_SIZE(EEMCivTimerExpired, 0x14);
 // What a player buys for his civilization: the part the two have in common.
 class EEMCivUpgrades : public EEMessage {
 public:
-    EEMCivUpgrades() : mNameStringID(0), mPlayer(0) {}
+    EEMCivUpgrades() : mPlayer(0) {}
     EEMCivUpgrades(unsigned char type, const unsigned char &player, const std::vector<unsigned short> &upgrades,
                    const UWideString &name, S32 nameStringID)
         : EEMessage(type, type == kEEMCivUpgradesPurchased), mName(name), mUpgrades(upgrades),
@@ -376,6 +402,9 @@ public:
 // To the server.
 class EEMCivUpgradesRequested : public EEMCivUpgrades {
 public:
+    EEMCivUpgradesRequested(const unsigned char &player, const std::vector<unsigned short> &upgrades, const UWideString &name,
+                            S32 nameStringID)
+        : EEMCivUpgrades(kEEMCivUpgradesRequested, player, upgrades, name, nameStringID) {}
     EEMCivUpgradesRequested(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMCivUpgradesRequested() {}
 
@@ -386,6 +415,9 @@ public:
 // The server's: checked and paid for.
 class EEMCivUpgradesPurchased : public EEMCivUpgrades {
 public:
+    EEMCivUpgradesPurchased(const unsigned char &player, const std::vector<unsigned short> &upgrades, const UWideString &name,
+                            S32 nameStringID)
+        : EEMCivUpgrades(kEEMCivUpgradesPurchased, player, upgrades, name, nameStringID) {}
     EEMCivUpgradesPurchased(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMCivUpgradesPurchased() {}
 
@@ -428,7 +460,10 @@ ASSERT_SIZE(EEMDisband, 0x10);
 // The selected citizens bring what they have to a building.
 class EEMDropoffResource : public EEMessage {
 public:
-    EEMDropoffResource(U32 unitID) : EEMessage(kEEMDropoffResource), mUnitID(unitID) {}
+    EEMDropoffResource(U32 unitID) : EEMessage(kEEMDropoffResource)
+    {
+        mUnitID = unitID;
+    }
     EEMDropoffResource(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -538,7 +573,10 @@ ASSERT_SIZE(EEMEndCinematic, 0x14);
 // The player holds the key that queues orders.
 class EEMEnterShiftMode : public EEMessage {
 public:
-    EEMEnterShiftMode(S32 unknown10) : EEMessage(kEEMEnterShiftMode), mField_10(unknown10) {}
+    EEMEnterShiftMode(S32 unknown10) : EEMessage(kEEMEnterShiftMode)
+    {
+        mField_10 = unknown10;
+    }
     EEMEnterShiftMode(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -555,7 +593,10 @@ ASSERT_SIZE(EEMEnterShiftMode, 0x14);
 
 class EEMExitShiftMode : public EEMessage {
 public:
-    EEMExitShiftMode(S32 unknown10) : EEMessage(kEEMExitShiftMode), mField_10(unknown10) {}
+    EEMExitShiftMode(S32 unknown10) : EEMessage(kEEMExitShiftMode)
+    {
+        mField_10 = unknown10;
+    }
     EEMExitShiftMode(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -625,8 +666,12 @@ ASSERT_SIZE(EEMFullGameOptions, 0x54);
 // One of the lobby's settings.
 class EEMGameOptions : public EEMessage {
 public:
-    EEMGameOptions(S32 option, const UWideString &text, S32 value)
-        : EEMessage(kEEMGameOptions), mOption(option), mText(text), mValue(value) {}
+    EEMGameOptions(S32 option, S32 value, const UWideString &text) : EEMessage(kEEMGameOptions)
+    {
+        mOption = option;
+        mValue = value;
+        mText = text;
+    }
     EEMGameOptions(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -734,7 +779,10 @@ ASSERT_SIZE(EEMHaltSelectedGroup, 0x10);
 
 class EEMHealUnit : public EEMessage {
 public:
-    EEMHealUnit(U32 unitID) : EEMessage(kEEMHealUnit), mUnitID(unitID) {}
+    EEMHealUnit(U32 unitID) : EEMessage(kEEMHealUnit)
+    {
+        mUnitID = unitID;
+    }
     EEMHealUnit(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -773,7 +821,10 @@ ASSERT_SIZE(EEMImmediateCargoUnload, 0x1c);
 // To whom is the player's setting: EEMSelectPlayerChatType.
 class EEMInGameChat : public EEMessage {
 public:
-    EEMInGameChat(const UWideString &text) : EEMessage(kEEMInGameChat, true), mText(text) {}
+    EEMInGameChat(const UWideString &text) : EEMessage(kEEMInGameChat, true)
+    {
+        mText = text;
+    }
     EEMInGameChat(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMInGameChat() {}
 
@@ -845,8 +896,11 @@ ASSERT_SIZE(EEMKillUnit, 0x14);
 // The server's: players who are waited for.
 class EEMLagStatus : public EEMessage {
 public:
-    EEMLagStatus(unsigned short unknown10, bool unknown12)
-        : EEMessage(kEEMLagStatus, true), mField_10(unknown10), mField_12(unknown12) {}
+    EEMLagStatus(unsigned short unknown10, bool unknown12) : EEMessage(kEEMLagStatus, true)
+    {
+        mField_10 = unknown10;
+        mField_12 = unknown12;
+    }
     EEMLagStatus(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1143,7 +1197,10 @@ ASSERT_SIZE(EEMPathTo, 0x20);
 // The selected units patrol along a flag's route.
 class EEMPatrol : public EEMessage {
 public:
-    EEMPatrol(U32 unitID) : EEMessage(kEEMPatrol), mUnitID(unitID) {}
+    EEMPatrol(U32 unitID) : EEMessage(kEEMPatrol)
+    {
+        mUnitID = unitID;
+    }
     EEMPatrol(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1187,9 +1244,13 @@ ASSERT_SIZE(EEMPayTribute, 0x28);
 // A player's setting in the lobby.
 class EEMPlayerInformation : public EEMessage {
 public:
-    EEMPlayerInformation(S32 option, S32 player, S32 value, float citizenBonus)
-        : EEMessage(kEEMPlayerInformation), mOption(option), mPlayer(player), mValue(value),
-          mCitizenBonus(citizenBonus) {}
+    EEMPlayerInformation(S32 option, S32 player, S32 value, float citizenBonus) : EEMessage(kEEMPlayerInformation)
+    {
+        mCitizenBonus = citizenBonus;
+        mValue = value;
+        mOption = option;
+        mPlayer = player;
+    }
     EEMPlayerInformation(unsigned char *payload) { ImportMessage(payload); }
 
     virtual bool GetCanSendWhilePaused() const { return true; }
@@ -1292,8 +1353,10 @@ ASSERT_SIZE(EEMRecordFrames, 0x14);
 
 class EEMRemoveUnitFromSelectedGroup : public EEMessage {
 public:
-    EEMRemoveUnitFromSelectedGroup(U32 unitID)
-        : EEMessage(kEEMRemoveUnitFromSelectedGroup, true), mUnitID(unitID) {}
+    EEMRemoveUnitFromSelectedGroup(U32 unitID) : EEMessage(kEEMRemoveUnitFromSelectedGroup, true)
+    {
+        mUnitID = unitID;
+    }
     EEMRemoveUnitFromSelectedGroup(unsigned char *payload) { ImportMessage(payload); }
 
     virtual bool GetCanSendWhilePaused() const { return true; }
@@ -1348,8 +1411,11 @@ ASSERT_SIZE(EEMReplantFarms, 0x14);
 // Two of the numbers for the screen after the game that only the player's own machine knows.
 class EEMReportStatistics : public EEMessage {
 public:
-    EEMReportStatistics(S32 unknown10, S32 unknown14)
-        : EEMessage(kEEMReportStatistics), mField_10(unknown10), mField_14(unknown14) {}
+    EEMReportStatistics(S32 unknown10, S32 unknown14) : EEMessage(kEEMReportStatistics)
+    {
+        mField_10 = unknown10;
+        mField_14 = unknown14;
+    }
     EEMReportStatistics(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1404,9 +1470,13 @@ ASSERT_SIZE(EEMRemoveImprovement, 0x18);
 // Takes something off the queue of the selected buildings.
 class EEMRemoveTechnology : public EEMessage {
 public:
-    EEMRemoveTechnology(U32 unitID, S32 technology, bool unknown18, bool isFive)
-        : EEMessage(kEEMRemoveTechnology), mUnitID(unitID), mTechnology(technology), mField_18(unknown18),
-          mIsFive(isFive) {}
+    EEMRemoveTechnology(U32 unitID, S32 technology, bool unknown18, bool isFive) : EEMessage(kEEMRemoveTechnology)
+    {
+        mUnitID = unitID;
+        mTechnology = technology;
+        mField_18 = unknown18;
+        mIsFive = isFive;
+    }
     EEMRemoveTechnology(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1542,8 +1612,12 @@ ASSERT_SIZE(EEMSavedGroupSelect, 0x14);
 // An aircraft flies to a place at once.
 class EEMScrambleAircraft : public EEMessage {
 public:
-    EEMScrambleAircraft(U32 unitID, S32 x, S32 y)
-        : EEMessage(kEEMScrambleAircraft), mUnitID(unitID), mX(x), mY(y) {}
+    EEMScrambleAircraft(U32 unitID, S32 x, S32 y) : EEMessage(kEEMScrambleAircraft)
+    {
+        mUnitID = unitID;
+        mX = x;
+        mY = y;
+    }
     EEMScrambleAircraft(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1562,8 +1636,11 @@ ASSERT_SIZE(EEMScrambleAircraft, 0x1c);
 
 class EEMSelectCustomPlayerForChat : public EEMessage {
 public:
-    EEMSelectCustomPlayerForChat(S32 player, bool isSelected)
-        : EEMessage(kEEMSelectCustomPlayerForChat), mPlayer(player), mIsSelected(isSelected) {}
+    EEMSelectCustomPlayerForChat(S32 player, bool isSelected) : EEMessage(kEEMSelectCustomPlayerForChat)
+    {
+        mPlayer = player;
+        mIsSelected = isSelected;
+    }
     EEMSelectCustomPlayerForChat(unsigned char *payload) { ImportMessage(payload); }
 
     virtual bool GetCanSendWhilePaused() const { return true; }
@@ -1582,7 +1659,10 @@ ASSERT_SIZE(EEMSelectCustomPlayerForChat, 0x18);
 
 class EEMSelectPatrolGroup : public EEMessage {
 public:
-    EEMSelectPatrolGroup(U32 unitID) : EEMessage(kEEMSelectPatrolGroup), mUnitID(unitID) {}
+    EEMSelectPatrolGroup(U32 unitID) : EEMessage(kEEMSelectPatrolGroup)
+    {
+        mUnitID = unitID;
+    }
     EEMSelectPatrolGroup(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1599,7 +1679,10 @@ ASSERT_SIZE(EEMSelectPatrolGroup, 0x14);
 
 class EEMSelectPlayerChatType : public EEMessage {
 public:
-    EEMSelectPlayerChatType(S32 chatType) : EEMessage(kEEMSelectPlayerChatType), mChatType(chatType) {}
+    EEMSelectPlayerChatType(S32 chatType) : EEMessage(kEEMSelectPlayerChatType)
+    {
+        mChatType = chatType;
+    }
     EEMSelectPlayerChatType(unsigned char *payload) { ImportMessage(payload); }
 
     virtual bool GetCanSendWhilePaused() const { return true; }
@@ -1619,7 +1702,11 @@ ASSERT_SIZE(EEMSelectPlayerChatType, 0x14);
 class EEMSelectTheseUnits : public EEMessage {
 public:
     EEMSelectTheseUnits(const std::vector<U32> &unitIDs)
-        : EEMessage(kEEMSelectTheseUnits, true), mUnitIDs(unitIDs) {}
+        : EEMessage(kEEMSelectTheseUnits, true)
+    {
+        for (U32 i = 0; i < unitIDs.size(); i++)
+            mUnitIDs.push_back(unitIDs[i]);
+    }
     EEMSelectTheseUnits(unsigned char *payload) { ImportMessage(payload); }
     virtual ~EEMSelectTheseUnits() {}
 
@@ -1638,7 +1725,10 @@ ASSERT_SIZE(EEMSelectTheseUnits, 0x20);
 
 class EEMSelectUnit : public EEMessage {
 public:
-    EEMSelectUnit(U32 unitID) : EEMessage(kEEMSelectUnit, true), mUnitID(unitID) {}
+    EEMSelectUnit(U32 unitID) : EEMessage(kEEMSelectUnit, true)
+    {
+        mUnitID = unitID;
+    }
     EEMSelectUnit(unsigned char *payload) { ImportMessage(payload); }
 
     virtual bool GetCanSendWhilePaused() const { return true; }

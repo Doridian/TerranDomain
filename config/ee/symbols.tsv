@@ -40,6 +40,8 @@
 004c0fbb	func	??0EEMImproveUnit@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c0fee	func	??0EEMZoomInfo@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c1027	func	??0EEMSetUnitBehavior@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c51b3	func	??0EEMFullPlayerInformation@@QAE@ABVEEPlayerOptions@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+004c523d	func	??0EEMPlayerSlotInfo@@QAE@EEABVUWideString@@E@Z	stores the class's vtable in a new object, and its fields from the arguments
 004c5c38	func	EEWonNet::ListGamesCallback	its own message 008a5f04 begins with the name
 004c5d56	func	EEWonNet::ListRoomCallback	its own message 008a5f20 begins with the name
 004c607e	func	EEWonNet::TempCallback	its own message 008a5f3c begins with the name
@@ -128,6 +130,7 @@
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
+00547e87	func	??0EEMLoadOrSaveGame@@QAE@ABVUWideString@@J_N1K1@Z	stores the class's vtable in a new object, and its fields from the arguments
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
 005b9e53	func	EEEvent::EEEvent	stores the class's vtable 00830800 in a new object (classes.tsv)
@@ -146,6 +149,10 @@
 005be640	func	??_GEETechTreeNode@@UAEPAXI@Z	slot 0 of its vtable 0083085c: the deleting destructor VC6 makes
 005be7b3	func	EETechTreeNode::~EETechTreeNode	stores the class's vtable 0083085c, called by its deleting destructor 005be640
 005bec77	func	EETechTreeNode::Load	reads a technology of dbtechtree.dat; named as the FSFile readers of lle
+005c2a2f	func	??0EEMInGameChat@@QAE@ABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
 0060a9fd	func	EEUGAttackGround::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060af9a	func	EEUGAttackUnit::DumpOOSInformation	its own message 008b27cc begins with the name
 0060c25b	func	EEUGBuildRepair::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
@@ -160,6 +167,7 @@
 00615502	func	EEUGPatrol::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 00615af3	func	EEUGUnloadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0061c35b	func	EEUnitClass::EEUnitClass	its own message 008b5f9c begins with the name
+00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
 0066c48f	func	EERandomMap::CreateRandomMap	its own message 008b9420 begins with the name
 0066c836	func	EERandomMap::CreateValidMap	its own message 008b9460 begins with the name
