@@ -96,3 +96,8 @@ player's own files. The original's look stays available.
 
 The expansion is a later version of the same source: `#if`s where it
 differs.
+
+Space needs changing for certain: it's water with another texture. In the
+data its terrain (`dbterrain`) has the same kind as the ground under water
+and Mars's water, and by the players' account a map can't have both space
+and water. The port should make it a kind of its own, beside water.

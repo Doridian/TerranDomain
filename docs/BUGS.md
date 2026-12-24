@@ -44,6 +44,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:00619b9d | The reader of `.tai` reports nothing: a missing file or a word it doesn't know is skipped. `priest prophet.tai` includes a file that doesn't exist | code |
 | `GELight::operator=` | Copies the intensity twice and leaves out the computed fields | code |
 | `GETransformation::MakeLookAtTransform` | Fills only two rows of the matrix | code |
+| ee:0066044d, 00660456 | With some of Windows' format settings the game plays wrongly (units fire without a pause, for one). The code sets the C library's locale to `English`, which should still take the user's own separators if English is the user's locale; numbers read from text (ee:005f8e8a, 004db2df, `sscanf` in `lle` and `rmap`) would then lose their decimals. What reaches the firing rate isn't found. The port must never read or write data by the user's locale | remembered by a player; the cause a guess |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
