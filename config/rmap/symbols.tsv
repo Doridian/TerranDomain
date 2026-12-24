@@ -36,3 +36,5 @@
 10009b24	func	EETreeClumps::~EETreeClumps	config/rmap/classes.tsv: what the deleting destructor calls
 10009b41	func	EETreeClumps::IsAvailable	our name: slot 2, as in EEFlatClumps
 10009bf7	func	EETreeClumps::AddTile	our name: slot 8, as in EEClumps
+1000a121	func	HMUFractal::GenerateFractalValue	slot 2 of HMUFractal (RTTI): overrides U2DFractal::GenerateFractalValue, an export of lle
+1000a367	func	??_GHMUFractal@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor

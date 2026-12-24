@@ -13,3 +13,13 @@
 10009b41	EETreeClumps::IsAvailable	as in EELandClumps::IsAvailable, twice
 100136a3	FUN_100136a3	y is loaded into its register at another place
 100137d2	FUN_100137d2	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers
+1000a301	FUN_1000a301	the vtable's address is stored as a constant, the original keeps it in a register for both stores
+1000a367	??_GHMUFractal@@UAEPAXI@Z	the inline destructor stores the vtable from a constant without the original's extra instruction
+1000a38a	FUN_1000a38a	the original has the tile's filter written out four times, ours is one function called four times
+1000ae2c	FUN_1000ae2c	the mean is stored at the loop's end, in the original at its start
+1000aeb3	FUN_1000aeb3	as in 1000ae2c
+1000afa8	FUN_1000afa8	the least distance and the next point have each other's place on the stack
+1000b045	FUN_1000b045	the FPU stack is cleaned up in a different order after the product
+1000b0fc	FUN_1000b0fc	the first of the two draws is a call of URandom::Generate, the original has it inline
+1000b1f0	FUN_1000b1f0	the terms of two sums are loaded in the other order
+1000b419	FUN_1000b419	the terms of sums are loaded in the other order, and the search through the fixed points ends with other jumps
