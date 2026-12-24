@@ -8,7 +8,6 @@
 #include "../../src/lle/GEFontBitmap.h"
 #include "../../src/lle/GELOD.h"
 #include "../../src/lle/GEModelManager.h"
-#include "../../src/lle/GERasterizer.h"
 #include "../../src/lle/GERectangle.h"
 #include "../../src/lle/GETextureManager.h"
 #include "../../src/lle/GEViewport.h"
@@ -17,6 +16,8 @@
 #include "../../src/lle/UGraph.h"
 #include "../../src/lle/UReferenceCounter.h"
 #define private public
+#include "../../src/lle/GERasterizer.h"
+#include "../../src/lle/UIManager.h"
 #include "../../src/lle/FSArchive.h"
 #include "../../src/lle/GEPolygonGroup.h"
 #include "../../src/lle/GETerrainMesh.h"
@@ -30,6 +31,11 @@
 #include "../../src/lle/NESynchronousClient.h"
 #include "../../src/lle/NESynchronousServer.h"
 #include "../../src/lle/NETimestampedMessage.h"
+#include "../../src/lle/UIBackground.h"
+#include "../../src/lle/UIBackgroundTable.h"
+#include "../../src/lle/UIESliderChange.h"
+#include "../../src/lle/UIFontTable.h"
+#include "../../src/lle/UIHotKey.h"
 
 typedef UReferenceCounter Counter;
 
@@ -57,6 +63,8 @@ struct NewMaterial {
 template class std::deque<NEMessage *>;
 template class std::deque<NEXferFile *>;
 template class std::deque<U32>;
+template class std::deque<UIForm::DirtyRectangle>;
+template class std::deque<UIManager::TriggeredEvent>;
 
 template class std::vector<Corner>;
 template class std::vector<ESChecksumEntry>;
@@ -69,6 +77,7 @@ template class std::vector<GEBoundingBox>;
 template class std::vector<std::vector<GEBoundingBox> >;
 template class std::vector<GELODVertex *>;
 template class std::vector<GEPolygon *>;
+template class std::vector<GERasterizer::Screen *>;
 template class std::vector<GERectangle>;
 template class std::vector<GETerrainMesh::GETMMaterial>;
 template class std::vector<GETerrainMesh::GETMPolygon *>;
@@ -94,6 +103,19 @@ template class std::vector<U32>;
 template class std::vector<std::vector<U32> >;
 template class std::vector<U2DSparseArrayPointContainerListHeader *>;
 template class std::vector<UGraphSeries>;
+template class std::vector<GEFont *>;
+template class std::vector<UICDatabase>;
+template class std::vector<UIBackground *>;
+template class std::vector<UIBackgroundTable *>;
+template class std::vector<UIEntity *>;
+template class std::vector<UIEventData>;
+template class std::vector<UIFontTable *>;
+template class std::vector<UIForm *>;
+template class std::vector<UIHotKey *>;
+template class std::vector<std::vector<UIHotKey *> >;
+template class std::vector<UIManager::ControlEventCallback>;
+template class std::vector<UIManager::FormEventCallback>;
+template class std::vector<UWideString *>;
 template class std::vector<UString *>;
 template class std::vector<UString>;
 template class std::vector<UWideString>;
@@ -131,6 +153,9 @@ typedef PAIR(Slot, XfersPointer) XfersPair;
 typedef PAIR(U32, SlotsByChecksum) ChecksumsPair;
 typedef PAIR(U32, Slot) ChecksumPair;
 typedef PAIR(U32, U32) CountPair;
+typedef UIEvent *EventPointer;
+typedef PAIR(U32, EventPointer) EventPair;
+typedef PAIR(float, UWideString) SliderTextPair;
 typedef GEModel *ModelPointer;
 typedef GETexture *TexturePointer;
 typedef PAIR(U32, S32) FramePair;
@@ -220,6 +245,8 @@ TREE(Slot, XfersPair)
 TREE(U32, ChecksumsPair)
 TREE(U32, ChecksumPair)
 TREE(U32, CountPair)
+TREE(U32, EventPair)
+TREE(float, SliderTextPair)
 
 typedef std::vector<Slot>::iterator SlotIterator;
 template void std::sort(SlotIterator, SlotIterator, NESlotComesFirst);
