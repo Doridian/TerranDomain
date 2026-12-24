@@ -29,8 +29,22 @@ inline pair<A, B> make_pair(const A &a, const B &b)
     return pair<A, B>(a, b);
 }
 
+// The comparison and the allocator, as the library's own base passes them: one
+// by reference, the other by value. Its constructor is a function of its own
+// where little is inlined (lle:100446ce).
+template <class Compare, class Allocator>
+class tree_base {
+protected:
+    tree_base(const Compare &compare, Allocator from) : mCompare(compare), mAllocator(from) {}
+
+    Compare mCompare;
+    Allocator mAllocator;
+};
+
 template <class K, class V, class Compare, class Allocator>
-class tree {
+class tree : protected tree_base<Compare, Allocator> {
+    typedef tree_base<Compare, Allocator> Base;
+
     struct Node {
         Node *mLeft;
         Node *mParent;
@@ -63,8 +77,8 @@ public:
         Node *mNode;
     };
 
-    tree(const Compare &compare, const Allocator &from) : mAllocator(from), mCompare(compare) { Init(); }
-    tree(const tree &other) : mAllocator(other.get_allocator()), mCompare(other.key_comp()) { Init(); Copy(other); }
+    tree(const Compare &compare, const Allocator &from) : Base(compare, from) { Init(); }
+    tree(const tree &other) : Base(other.key_comp(), other.get_allocator()) { Init(); Copy(other); }
     ~tree() { Tidy(); }
     tree &operator=(const tree &other);
 
@@ -88,8 +102,6 @@ private:
     void Copy(const tree &other);
     void Tidy();
 
-    Allocator mAllocator;
-    Compare mCompare;
     Node *mHead;
     size_type mSize;
 };
