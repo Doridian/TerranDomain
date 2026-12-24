@@ -80,6 +80,7 @@ public:
     pair<iterator, bool> insert(const V &value);
     iterator erase(iterator where);
     iterator erase(iterator first, iterator last);
+    size_type erase(const K &key);
     void clear();
 
 private:

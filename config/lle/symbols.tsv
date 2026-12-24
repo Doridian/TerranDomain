@@ -17,6 +17,17 @@
 100056d1	func	??_EGEModel@@MAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10005c6e	func	??_EGEScreen@@MAEPAXI@Z	slot 19 of its vtable: the deleting destructor VC6 makes
 100072c8	func	??_EGERasterizer@@MAEPAXI@Z	slot 69 of its vtable: the deleting destructor VC6 makes
+10007949	func	??_EISEntity@@MAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
+100079f4	func	??_EISDevice@@MAEPAXI@Z	slot 7 of its vtable: the deleting destructor VC6 makes
+10007bed	func	??_EISKeyboard@@EAEPAXI@Z	slot 7 of its vtable: the deleting destructor VC6 makes
+10007dbe	func	??_EISMouse@@EAEPAXI@Z	slot 7 of its vtable: the deleting destructor VC6 makes
+10007ef5	func	??_EISKey@@EAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
+1000808f	func	??_EISExtendedKey@@EAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
+10008166	func	??_EISMouseAxis@@EAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
+100082ba	func	??_EISMouseButton@@EAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
+1000b4ce	func	??_ESEConductor@@QAEPAXI@Z	among the exported class's inline members: its size and destructor; the deleting destructor VC6 makes
+1000bc3c	func	??_ESESMInstanceNode@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1000bf4c	func	??_ESEScore@@QAEPAXI@Z	among the exported class's inline members: its size and destructor; the deleting destructor VC6 makes
 1001a33c	func	?Clear@?$UList@PAVGELODVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a361	func	?Clear@?$UList@PAVGELODPolygon@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a386	func	?Clear@?$UList@PAVGELODMetaVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
@@ -35,6 +46,7 @@
 10035e9c	func	??1Screen@GERasterizer@@QAE@XZ	our name: a screen's states, deleted in Deactivate
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
+1004a803	func	ISShutdown	our name: what ISInitialize registers with URegisterShutdown
 1004f0b5	func	??0NEMessageManager@@QAE@PAVNESynchronousServer@@@Z	NESynchronousServer's constructor makes one; the class's name is its source file's (the path that ESVerify gets)
 1004f1a5	func	??1NEMessageManager@@QAE@XZ	NESynchronousServer's destructor deletes it
 1004f277	func	?AbortXfer@NEMessageManager@@QAEXK@Z	our name: marks the file of a transfer's ID; NESynchronousServer::AbortXfer's work
@@ -62,6 +74,14 @@
 10050924	func	??0NEXferFile@@QAE@ABVFSFileSpec@@E_N@Z	our name: a file on its way to a player, FSFileSpec and what NEMessageManager keeps with it
 10056f43	func	??0NECDIServer@@QAE@XZ	code: the class is our name; what the constructor of NESynchronousServer calls for the member at +0x30
 1005752d	func	?NEShutdown@@YAX_N@Z	code: NEInitialize registers it with URegisterShutdown; our name
+10059e8e	func	?push_back@?$vector@PAVSEScore@@V?$allocator@PAVSEScore@@@std@@@std@@QAEXABQAVSEScore@@@Z	the library's: SEScore::CreateSecondaryScores calls it for each segment
+1005d4a6	func	?insert@?$vector@USampleEntry@SESoundManager@@V?$allocator@USampleEntry@SESoundManager@@@std@@@std@@QAEXV?$vector_iterator@USampleEntry@SESoundManager@@PAU12@AAU12@@2@IABUSampleEntry@SESoundManager@@@Z	the library's: what SESoundManager::Load's push_back comes to, 24 bytes an element
+1005da2e	func	?sort@std@@YAXV?$vector_iterator@PAVSESMInstanceNode@@PAPAV1@AAPAV1@@1@0VSESMPriorityOrder@@@Z	the library's, with an order of ours by name: SESoundManager::Scavenger gives it both ends of its queue and an empty object
+1005de3f	func	SESMPriorityOrder::operator()	our name: the order Scavenger sorts its queue by
+1005e288	func	??_G?$UMemoryPool@VSESMInstanceNode@@@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1005e354	func	InitializeCDs	our name: SEInitialize calls it if CDs are wanted; it makes a SECD of each drive
+1005e59a	func	InitializeMixers	our name: SEInitialize's end; it makes a SEMixer of each ' snd' plug-in
+1005e631	func	SEShutdown	our name: what SEInitialize registers with URegisterShutdown
 1005e73f	func	ShutdownThreads	our name: what TSInitialize registers with URegisterShutdown
 1006140c	func	ReadSource	our name: the callback that Compress and Decompress give to implode and explode to read with
 10061461	func	WriteDestination	our name: the callback that Compress and Decompress give to implode and explode to write with
@@ -387,6 +407,11 @@
 10092f44	func	jpeg_fdct_islow	libjpeg 6b, jfdctint.c: matches byte for byte (make libs-check)
 1009323c	func	jpeg_fdct_ifast	libjpeg 6b, jfdctfst.c: matches byte for byte (make libs-check)
 1009341a	func	jpeg_fdct_float	libjpeg 6b, jfdctflt.c: matches byte for byte (make libs-check)
+10096784	data	c_dfDIMouse	VC6's DINPUT.LIB: the mouse's format, 7 objects; ISInitialize gives it to SetDataFormat
+1009679c	data	c_dfDIKeyboard	VC6's DINPUT.LIB: the keyboard's format, 256 objects; ISInitialize gives it to SetDataFormat
+10096854	data	GUID_IDirectMusicStyle	DirectMusic's: the same 16 bytes; SEScore::CreateSecondaryScores gives it to GetParam
+10096904	data	GUID_SysKeyboard	DirectInput's: the same 16 bytes, and ISInitialize gives it to CreateDevice
+10096914	data	GUID_SysMouse	DirectInput's: the same 16 bytes, and ISInitialize gives it to CreateDevice
 10096964	data	jpeg_std_message_table	libjpeg 6b, jerror.c: what jpeg_std_error refers to
 10096f08	data	first_pool_slop	libjpeg 6b, jmemmgr.c: what alloc_small refers to
 10096f10	data	extra_pool_slop	libjpeg 6b, jmemmgr.c: what alloc_small refers to
@@ -396,3 +421,6 @@
 10097218	data	base_dither_matrix	libjpeg 6b, jquant1.c: what make_odither_array refers to
 100d9130	data	sCosines	our name: the table UMCos reads its result from (UMCos matches with it): cosines of 0 to pi in 16384 steps
 100e9134	data	sArcCosines	our name: the table UMArcCos reads its result from: arc cosines of 0 to 1 in 32768 steps
+10128b94	data	sDirectInput	our name: where ISInitialize has DirectInputCreate put its interface
+10129084	data	sIsInitialized@PIMModule	our name: set by PIMInitialize, nothing reads it
+1012910c	data	gFirstCDVolume	our name: InitializeCDs keeps the first drive's volume in it, SEShutdown sets it again

@@ -12,7 +12,8 @@ class UString;
 
 // What PIMGetType returns.
 enum {
-    kPluginNetwork = 'ntwk'
+    kPluginNetwork = 'ntwk',
+    kPluginSound = ' snd'
 };
 
 class LLE_API PIMModule {

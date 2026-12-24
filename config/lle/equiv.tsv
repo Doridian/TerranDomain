@@ -8,6 +8,7 @@
 10002a72	FSArchive::FSArchive	tested	the compiler's copy constructor: the two empty objects (allocator, compare) in front of each map are read together, ours one by one; what the library's map does there is inline
 10002dc2	FSPersistentList::FSPersistentList	tested	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
 1000a881	NESynchronousServer::NESynchronousServer	tested	the compiler's copy constructor: the maps' two empty objects are read together, ours one by one, as in FSArchive's
+1000bceb	SESoundManager::SESoundManager	read	the compiler's copy constructor: the map's empty objects are read together, ours one by one, as in FSArchive::FSArchive's; read against the original
 1001c11a	IsShown	tested	one more unused stack slot in the original: every offset of the line is 4 off
 1001c5c1	ESCallerLog::Report	tested	the first map's constructor is a call in the original, inlined in ours
 100232ec	FSMemoryFile::Decompress	tested	base and index swapped in one lea, the end of the new data
@@ -19,12 +20,23 @@
 100468a9	GETransformation::Apply(const GETransformation &, GETransformation &)	tested	the order of a few loads and integer instructions; the same sums in the same order
 100470ec	GETransformation::SetOrientationRPY	tested	the two products of one sum are computed in the other order
 100471de	GETransformation::SetOrientationRYP	tested	the two products of one sum are computed in the other order
+1004a60f	ISInitialize	read	the stack slots of result and mouse swapped, nothing else: read against the original instruction by instruction
 1004fd49	NEMessageManager::RegisterSlot	tested	the registers: a zero is kept in ebx from the first loop on, and with it the counter on the stack; the original keeps one only after the loops
 10052903	NESynchronousClient::ProcessUserInputMessage	tested	the same instructions; the test of the throttle and the guaranteed branch come after the rest in the original
 10053460	NESynchronousServer::NESynchronousServer	tested	the place of two stores of constants among their neighbours, nothing else
 10054154	NESynchronousServer::LogChecksumResponse	tested	the registers: the original keeps the server's checksum in edi and spills it around the loop that counts, which turns that loop around
 10054ab8	NESynchronousServer::SendCommunicationsTick	tested	inlining: the original has the constructors of NEMPlayerConnectionCheck and NEMPlayerInput in place, ours calls them
 10055d2e	NESynchronousServer::Send	tested	the registers of the server and of the time left are swapped, and of two equal ends the other one is kept
+10057ca3	SECD::SetVolume	read	which of the two blocks that load an error code (1 and 10) has the shared pop: one jump the other way round
+1005914f	SEConductor::UnloadScore	read	ours keeps the result in memory from the start, the original in edi, set to 3 where the loop ends without a match or the id is -1; the same instructions otherwise
+10059d8f	SEScore::CreateSecondaryScores	read	one instruction: the first result is compared with a register that holds 0 in the original (cmp eax,ebx), with itself in ours (test eax,eax)
+1005a1eb	SESoundManager::~SESoundManager	read	the same calls in the same order; the compiler inlined other members of the vector's iterator in the queue's loop
+1005b223	SESoundManager::Load	read	one [] of the samples' vector is inlined whole in the original, in ours its iterator's + is called; the rest is the same
+1005b92f	SESoundManager::ReplaceCategoryInstance	read	where the instance's own sample loops, ours sets the result to -1 and tests it, the original goes where that leads
+1005ba83	SESoundManager::Scavenger	read	the same calls in the same order; the compiler inlined other members of the vectors' iterators, so the temporaries are in other places
+1005c43c	SESoundManager::SetMaxChannels	read	the vector's [] in the loop that clears the channels is inlined whole in ours, in the original its iterator's + is called
+1005ca1d	SESoundManager::Stop	read	the same calls in the same order; two [] of the channels' vector call its begin in the original, ours inlines it
+1005ccfa	SESoundManager::Unload	read	the same calls in the same order; the compiler inlined other members of the vectors' iterators
 1005e7fa	TMInitialize	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): the counter's flag is always cleared, the code behind it is still there
 1005e868	TMPoll::TMPoll	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): a jump past the performance counter's branch, and nops
 1005eaec	TMTimer::TMTimer	tested	mIsRepeating is stored between the division and mInterval
