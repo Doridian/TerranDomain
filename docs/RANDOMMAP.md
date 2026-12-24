@@ -1,6 +1,6 @@
 # The random map generator
 
-`Default.dll` (module `rmap`), the plug-in `pamrDefault`: 86 KB of code
+`Default.dll` (module `rmap`), the plug-in `Default` of type `rmap`: 86 KB of code
 behind eleven functions, `EERMPIM...`. How `ee` finds and loads a plug-in is
 in [ENGINE.md](ENGINE.md), what calls this one in `EERandomMap`
 ([OBJECTS.md](OBJECTS.md)).
@@ -20,11 +20,11 @@ The object's order, from ee:0066f4a6 and ee:0066b434:
 
 | | function | what it does | decompiled |
 | --- | --- | --- | --- |
-| 1 | `SetRandomMapValues` 1000c268 | defaults, then the `.rmv` script | no |
+| 1 | `SetRandomMapValues` 1000c268 | defaults, then the `.rmv` script | yes |
 | 2 | `GeneratePlayerPositions` 10002438 | the players' positions | yes |
 | 3 | `GenerateNeutralPositions` 10002173 | the outer neutrals', then the inner ones' | yes |
 | 4 | `CreatePlayerLandWaterMap` 1000149a | who owns which tile, the rest is water | yes |
-| 5 | `CreateNeutralLandWaterMap` 10006fbc | nothing: step 4 does the neutrals too | |
+| 5 | `CreateNeutralLandWaterMap` 10006fbc | nothing: step 4 does the neutrals too | yes |
 | 6 | `CreateFlatMap` 1000115e | the flat parts of the land | yes |
 | 7 | `CreateHeightMap` 1000a301 | the heights | yes |
 | 8 | `GenerateShallows` 10002c87 | shallow water between lands | yes |
@@ -32,10 +32,33 @@ The object's order, from ee:0066f4a6 and ee:0066b434:
 | 10 | `GenerateResources` 10002bc6 | mines, trees, berries, animals, fish, herds | yes |
 | 11 | `CreateTrees` 10001b86 | the forests | yes |
 
-Between 9 and 10, `ee` smooths the heights itself, checks the map
+Between 5 and 6, `ee` lists the water's tiles (ee:0066b369) for the fish.
+Between 9 and 10, it smooths the heights itself, checks the map
 (ee:0066b631), paints the terrain and puts the start units down. It tries up
 to 11 seeds until a map is valid (ee:0066d402); the next seed is a draw from
 the second generator, 2,000,000 at most.
+
+## The scripts
+
+Step 1 reads `NAME.rmv` from the directory in `RandomMap::scripts`
+(`src/rmap/Script.cpp` has every keyword). A line is one of:
+
+- `Keyword (arguments)`: the arguments are numbers, names or functions,
+  parted by commas or blanks. Integers or floats, as the keyword has it.
+- a directive: `#define (NAME, value)`, `#include "NAME"`, `#if`, `#elif`,
+  `#else`, `#endif`. A name that's defined already keeps its first value.
+- a comment, when the first word has `//` in it.
+
+From the start there are names for the sizes, epochs and resources, for the
+game's units, textures and terrains, and `$StartEpoch`, `$PlayerCount` and
+`$MapSize`. In arguments: `Between(low, high)`, `OneOf(a, b, ...)`. In
+conditions: a number, or one function (`AND`, `EQ`, `DEFINED`, `PERCENT`,
+...) of numbers; functions can't be nested.
+
+Elevations in a script are whole units; at the end all but the terrain's
+become 0 to 1 between `MinIntElevation` and `MaxIntElevation`. The code can
+print errors with the file and line, and has places for a user's keywords and
+functions, but nothing in the module turns these on.
 
 ## Random numbers
 
@@ -46,7 +69,23 @@ There are three generators, all `lle`'s `URandom` (`src/lle/URandom.h`):
 - the **fractal's** own, made for each fractal.
 
 All three start from the map's seed (ee:0066dc35), so they give the same
-series; what differs is how far each has got. The draws of the steps we have:
+series; what differs is how far each has got.
+
+**Precision matters.** A *float* is the generator's number divided by 2^31, and
+in ten places the original goes on with the quotient as it is in the FPU, not
+rounded to a float. The threads that load and draw the menus have 53 bits
+([SIMULATION.md](SIMULATION.md)); which one generates a map hasn't been watched
+in the running game. The test also runs with 24 bits, where the order of the
+operations shows: multiplying before the division gave another map for 2 of 20
+seeds.
+
+The draws, step by step:
+
+**Step 1** draws when a script says so, in the lines' order: `Between` of
+integers and `OneOf` an *integer*, `Between` of floats a *float*, `PERCENT`
+an *integer* unless it's 0 or 100. Conditions within a part that's left out
+aren't asked, and a `#define` keeps the text: `Between` in it is drawn anew
+each time the name is used.
 
 **Clumps** (`EEClumps`) are what land, flat parts and forests are made of. A
 clump starts at a center and gets a tile at a time:
@@ -91,7 +130,7 @@ draws nothing.
 **Step 10** goes through the seven resource types in order, for each through
 the players, then the neutrals; then the ring resources, then the herds.
 
-- A resource: *integer*, a tile of the area (for fish, of the deep water), per
+- A resource: *integer*, a tile of the area (for fish, of the water), per
   try, until one is right or `maxLoopCount` tries are over; then the best that
   came up is taken. A tree's kind is one more *integer* once it's placed.
 - The order of the neutrals is made at its first use: *integer*, the first
@@ -142,7 +181,7 @@ same map as in the original.
 | from | what | ours |
 | --- | --- | --- |
 | 10001000 | the steps for all areas, positions, shallows | `Areas`, `Positions`, `Shallows` |
-| 10006e01 | the exports | |
+| 10006e01 | the exports | `Plugin` |
 | 100070fe | `EEClumps` | `Clumps` |
 | 1000862b | `EEFlatClumps` | `FlatClumps` |
 | 10008996 | `EEIslandClumps` | `IslandClumps` |
@@ -150,7 +189,7 @@ same map as in the original.
 | 10009836 | `EETreeClumps` | `TreeClumps` |
 | 10009fad | `HMUFractal`, the filter | `HeightMap` |
 | 1000abde | points spread in a ring | `Points` |
-| 1000b672 | the script's parser | |
+| 1000b672 | the script's parser | `Script` |
 | 10013340 | questions about tiles | `Tiles` |
 | 10013a67 | resources | `Resources` |
 
@@ -159,7 +198,13 @@ Each object starts with copies of seven strings from a header of `lle`'s
 
 ## Checking
 
-`make match MOD=rmap`, and `tools/rmap_test.py [SEEDS]`: it calls the original
-DLL's steps 2 to 11 and ours on the same made-up maps, with and without
-rivers, neutrals, teams and shallows, and compares after each: every tile and
-height, the areas, the resources, the animals, and both generators.
+`make match MOD=rmap`, and `tools/rmap_test.py [SEEDS]`. That builds
+`src/rmap/` as a DLL and calls every step of it and of the original's
+`Default.dll` through the same exports, on three maps for each seed: a made-up
+one (with and without rivers, neutrals, teams and shallows), one of the game's
+own scripts, and `tests/rmap/keywords.txt`, which has every keyword and
+function. After each step it compares all the map has: fields, tiles, heights,
+areas, resources, units, and both generators.
+
+What the game does between the steps is made up in the test, so nothing here
+has been compared in the running game.

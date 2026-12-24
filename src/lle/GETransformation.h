@@ -8,10 +8,6 @@
 #include "GEOrientation.h"
 #include "UMath.h"
 
-#ifndef kUMHalfPi
-#define kUMHalfPi 1.5707964f         // UMath.h has it once the geometry is in
-#endif
-
 class LLE_API GETransformation {
 public:
     GETransformation();                 // the identity

@@ -150,6 +150,12 @@ void FUN_1000b045(URandom &random, const RandomMapRing &ring, GE2DPoint &point, 
     angle += 0.0175f;
 }
 
+double GenerateUnrounded(URandom &random)
+{
+    random.Generate();
+    return (double)random.GetSeed() / 2147483648.0;
+}
+
 void FUN_1000b0fc(URandom &random, const RandomMapRing &ring, PointList &points)
 {
     GETransformation turn(false);

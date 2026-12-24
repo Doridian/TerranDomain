@@ -5,7 +5,6 @@
 #define RMAP_ROUNDING_H
 
 #include "../lle/UFloat.h"
-#include "../lle/URandom.h"
 
 inline U32 RoundUnsigned(float value) { return (U32)URound(value); }
 
@@ -41,15 +40,6 @@ inline U32 FloorUnsigned(float value)
     if ((float)result > value)
         result--;
     return result;
-}
-
-// URandom::Generate before it's rounded to float (our name). Where the original
-// has Generate inline, it goes on with the quotient in the FPU's register; its
-// calls of lle's round. The modulus is always 2^31.
-inline double GenerateUnrounded(URandom &random)
-{
-    random.Generate();
-    return (double)random.GetSeed() / 2147483648.0;
 }
 
 #endif

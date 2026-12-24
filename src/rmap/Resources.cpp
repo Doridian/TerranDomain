@@ -2,6 +2,7 @@
 
 #include <math.h>
 
+#include "Points.h"
 #include "Rounding.h"
 #include "Tiles.h"
 
@@ -314,7 +315,7 @@ void FUN_10014b19(RandomMap &map, PlacedPoints &placed, S32 type, U32 area)
             U32 y;
             bool isPossible;
             if (type == kResourceFish) {
-                point = map.deepWater[map.randomIntegers.Generate(0, map.deepWater.size() - 1)];
+                point = map.water[map.randomIntegers.Generate(0, map.water.size() - 1)];
                 x = FloorUnsigned(point.GetX());
                 y = FloorUnsigned(point.GetY());
                 isPossible = FUN_100151f9(map, x, y);
@@ -444,8 +445,8 @@ void FUN_1001533d(RandomMap &map, PlacedPoints &placed, S32 type, U32 area)
                 } else {
                     best = FUN_100155cc(map, area, best, point);
                 }
-            } else if (!map.deepWater.empty()) {
-                point = map.deepWater[map.randomIntegers.Generate(0, map.deepWater.size() - 1)];
+            } else if (!map.water.empty()) {
+                point = map.water[map.randomIntegers.Generate(0, map.water.size() - 1)];
                 U32 x = FloorUnsigned(point.GetX());
                 U32 y = FloorUnsigned(point.GetY());
                 if (FUN_100151f9(map, x, y)) {
@@ -498,8 +499,8 @@ void FUN_1001568e(RandomMap &map, PlacedPoints &placed)
             bool hasBest = false;
             float bestOff = 0.0f;
             for (U32 j = 0; j < map.maxLoopCount && !isPlaced; j++) {
-                float angle = map.random.Generate() * 6.2831855f - 3.1415927f;
-                float away = map.random.Generate() * (ring.maximum - ring.minimum) + ring.minimum;
+                float angle = (float)(GenerateUnrounded(map.random) * 6.2831855f - 3.1415927f);
+                float away = (float)(GenerateUnrounded(map.random) * (ring.maximum - ring.minimum) + ring.minimum);
                 point.SetX(UMCos(angle) * away + centerX);
                 point.SetY(UMCos(1.5707964f - angle) * away + centerY);
                 S32 x = Floor(point.GetX());

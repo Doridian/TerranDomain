@@ -171,7 +171,7 @@ struct RandomMap {
     std::vector<RandomMapUnitName> units;               // 100
     std::vector<RandomMapTeam> teams;                   // 110
     std::vector<RandomMapResource> resources;           // 120
-    std::vector<GE2DPoint> deepWater;                   // 130 where fish may be
+    std::vector<GE2DPoint> water;                       // 130 its tiles, where fish may be: the game's
     std::vector<RandomMapName> terrainNames;            // 140
     std::vector<RandomMapName> textureNames;            // 150
     std::vector<RandomMapUnit> startUnits;              // 160

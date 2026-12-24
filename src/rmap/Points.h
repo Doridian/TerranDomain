@@ -25,6 +25,11 @@ float FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &rin
 // the nearest two
 float FUN_1000af40(PointList &points, GE2DPoint *&first, GE2DPoint *&second);
 float FUN_1000afa8(PointList &points, PointList &fixed, GE2DPoint *&first, GE2DPoint *&second);
+// URandom::Generate before it's rounded to float (our name), which the original
+// has inline in places. A call here, or VC6 would multiply by the factor that
+// follows before it divides, and that rounds differently, seen with the FPU at
+// 24 bits. The modulus is always 2^31.
+double GenerateUnrounded(URandom &random);
 // a point in the ring at the angle, and the angle for the next one
 void FUN_1000b045(URandom &random, const RandomMapRing &ring, GE2DPoint &point, float &angle);
 // random points in the ring

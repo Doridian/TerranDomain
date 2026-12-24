@@ -3,12 +3,14 @@
 
     tools/rmap_test.py [SEEDS [FIRST [24]]]    # default 50 from 1 on
 
-With 24, the FPU rounds to floats, as Direct3D 7 sets it by default. Builds tests/rmap/compare.cpp with src/rmap/*.cpp in build/rmap-test/ and runs
-it next to links to the player's DLLs from orig/ee/. Low-Level Engine.dll's
-import library is made from its export table.
+With 24, the FPU rounds to floats, as Direct3D 7 sets it by default. Builds
+src/rmap/ as a DLL and tests/rmap/compare.cpp in build/rmap-test/ and runs it
+next to links to the player's DLLs and map scripts from orig/ee/. The import
+library of Low-Level Engine.dll is made from its export table.
 """
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -37,19 +39,43 @@ def exports(dll: Path) -> list[str]:
     return [e.name.decode() for e in getattr(pe, "DIRECTORY_ENTRY_EXPORT").symbols if e.name]
 
 
+def script_names(scripts: Path) -> str:
+    """The names in the scripts that the game has to give them, for compare.cpp."""
+    text = "\n".join(p.read_text("latin-1") for p in sorted(scripts.rglob("*.rmv")))
+    defined = {n.strip() for n in re.findall(r"#define\s*\(\s*([^,\s)]+)", text)}
+    units: set[str] = set()
+    textures: set[str] = set()
+    for keyword, arguments in re.findall(r"^[ \t]*(\w+)[ \t]*\(([^)\r\n]*)\)", text, re.M):
+        names = [n for n in re.split(r"[\s,]+", arguments) if re.match(r"[A-Za-z]", n) and n not in defined]
+        if keyword in ("DefineForest", "DeclareRandomMapTerrain"):
+            textures.update(names[:1])
+            units.update(names[1:])
+        elif keyword.startswith("Place") or keyword in ("DefineHerd", "AvailableAnimals"):
+            units.update(names)
+        else:
+            textures.update(names)
+    return "".join(f"U {n}\n" for n in sorted(units)) + "".join(f"T {n}\n" for n in sorted(textures - units))
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for name in DLLS:
         link = OUT / name
         if not link.exists():
             link.symlink_to((ROOT / "orig" / "ee" / name).resolve())
+    scripts = ROOT / "orig" / "ee" / "Data" / "Random Map Scripts"
+    if not (OUT / "scripts").exists():
+        (OUT / "scripts").symlink_to(scripts.resolve())
+    (OUT / "names.txt").write_text(script_names(scripts), "latin-1")
+    (OUT / "keywords.rmv").write_text((ROOT / "tests" / "rmap" / "keywords.txt").read_text())
     names = exports(OUT / ENGINE)
     (OUT / "engine.def").write_text(f'LIBRARY "{ENGINE}"\nEXPORTS\n' + "".join(f"    {n}\n" for n in names))
     vc6("lib", "/nologo", "/machine:ix86", "/def:engine.def", "/out:engine.lib")
     flags = [f for f in match.FLAGS if not f.startswith("/I")] + match.DEFINES.get("rmap", [])
     sources = [f"..\\..\\src\\rmap\\{p.name}" for p in sorted((ROOT / "src" / "rmap").glob("*.cpp"))]
-    vc6(*[f for f in flags if f != "/c"], r"/I..\..\src\dinkum", r"/FI..\..\tests\rmap\vector_bodies.h", r"..\..\tests\rmap\compare.cpp", *sources,
-        "engine.lib", "user32.lib", "/Fecompare.exe")
+    build = [f for f in flags if f != "/c"] + [r"/I..\..\src\dinkum", r"/FI..\..\tests\rmap\library_bodies.h"]
+    vc6(*build, "/LD", *sources, "engine.lib", "/Feours.dll")
+    vc6(*build, r"..\..\tests\rmap\compare.cpp", "engine.lib", "user32.lib", "/Fecompare.exe")
     vc6_dir = Path(os.environ.get("VC6_DIR", Path.home() / ".local/share/terrandomain/vc6"))
     env = os.environ | {"WINEPREFIX": str(vc6_dir / "prefix"), "WINEDEBUG": "-all", "DISPLAY": "", "WAYLAND_DISPLAY": "",
                         "WINEDLLOVERRIDES": "mscoree,mshtml="}

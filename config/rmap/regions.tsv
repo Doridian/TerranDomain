@@ -1,4 +1,4 @@
 # Default.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	10015f30	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
-10015f30	10016118	crt	MSVCRT.LIB's objects (onexit, atexit, crtdll.obj with the entry point) and the import thunks
+10001000	10015ece	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10015ece	10016118	crt	MSVCRT.LIB's objects (the conversion of a float to an integer, onexit, atexit, crtdll.obj with the entry point) and the import thunks

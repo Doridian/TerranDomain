@@ -47,7 +47,13 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | `GETransformation::MakeLookAtTransform` | Fills only two rows of the matrix | code |
 | ee:0066044d, 00660456 | With some of Windows' format settings the game plays wrongly (units fire without a pause, for one). The code sets the C library's locale to `English`, which should still take the user's own separators if English is the user's locale; numbers read from text (ee:005f8e8a, 004db2df, `sscanf` in `lle` and `rmap`) would then lose their decimals. What reaches the firing rate isn't found. The port must never read or write data by the user's locale | remembered by a player; the cause a guess |
 | rmap:10014c21 (`EERMPIMGenerateResources`) | When a script wants fish for the players and the map has no deep water, it takes tile -1 of an empty list and crashes. For the neutrals the same code checks (rmap:100154cf) | seen, in `tools/rmap_test.py` |
+| rmap:10014c21 (`EERMPIMGenerateResources`) | When a script wants fish for the players and the map has no water tile at all, it takes tile -1 of an empty list and crashes. For the neutrals the same code checks (rmap:100154cf). Not seen with the game's own scripts | code; seen with an empty list in `tools/rmap_test.py` |
 | rmap:1001568e (ring resources) | When no tile has the right distances, it takes the one that came nearest, but compares a squared distance with limits that aren't squared, so it goes for a distance near the square root of the greatest one | code |
+| rmap:10002c87 (`EERMPIMGenerateShallows`) | With shallows on and no tile of land in any area, it takes the first point of an empty list and crashes (at 100049c9). The game's own scripts have shallows off | seen, in `tools/rmap_test.py` |
+| rmap:1000c268 (`EERMPIMSetRandomMapValues`) | A wall's y's widen the start's extent in x, not in y. No wall in the game's own scripts | seen, in `tools/rmap_test.py` |
+| rmap:1000dfb6 (`PlaceWorldUnitInRing`) | Goes on into `ShallowsElevation` and sets it to 0. The game's own scripts set it again later | seen, in `tools/rmap_test.py` |
+| rmap:1000fb67 (conditions) | The check for a function that isn't for conditions is `< 1000 && > 1001`, never true; such a one counts as false | code |
+| rmap:1000d40c (`Infinity`) | Stands for `0xFFFFFFFF`, which is read with `%d` and gives 0. No script of the game's uses it | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,

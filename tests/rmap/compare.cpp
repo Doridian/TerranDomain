@@ -8,52 +8,44 @@
 #include <string.h>
 #include <windows.h>
 
-#include "../../src/rmap/Areas.h"
-#include "../../src/rmap/HeightMap.h"
-#include "../../src/rmap/Positions.h"
-#include "../../src/rmap/Resources.h"
-#include "../../src/rmap/Shallows.h"
+#include "../../src/common/RandomMap.h"
+
 
 typedef S32 (*Step)(RandomMap &map);
+typedef S32 (*ReadScript)(RandomMap &map, const UString &name);
 
-static S32 CreateLand(RandomMap &map) { return FUN_1000149a(map, FUN_10006fd5, true, true); }
-
-static S32 PlaceNeutrals(RandomMap &map) { return FUN_10002173(map, (float)map.riverWidth); }
-
-static const struct {
-    const char *name;
-    Step ours;
-} kSteps[] = {
-    { "EERMPIMGeneratePlayerPositions", FUN_10002438 },
-    { "EERMPIMGenerateNeutralPositions", PlaceNeutrals },
-    { "EERMPIMCreatePlayerLandWaterMap", CreateLand },
-    { "EERMPIMCreateFlatMap", FUN_1000115e },
-    { "EERMPIMCreateHeightMap", FUN_1000a301 },
-    { "EERMPIMFilterHeightMap", FUN_1000a38a },
-    { "EERMPIMGenerateShallows", FUN_10002c87 },
-    { "EERMPIMGenerateResources", FUN_10002bc6 },
-    { "EERMPIMCreateTrees", FUN_10001b86 },
+static const char *const kSteps[] = {
+    "EERMPIMGeneratePlayerPositions",
+    "EERMPIMGenerateNeutralPositions",
+    "EERMPIMCreatePlayerLandWaterMap",
+    "EERMPIMCreateNeutralLandWaterMap",
+    "EERMPIMCreateFlatMap",
+    "EERMPIMCreateHeightMap",
+    "EERMPIMGenerateShallows",
+    "EERMPIMFilterHeightMap",
+    "EERMPIMGenerateResources",
+    "EERMPIMCreateTrees",
 };
 
-// An input: how much varies with the seed, so that all kinds of map come up.
-static RandomMap *MakeMap(U32 seed)
+static RandomMap &MakeEmptyMap(U32 seed)
 {
     void *memory = calloc(1, sizeof(RandomMap));
     RandomMap &map = *new (memory, kPlacement) RandomMap;
-    U32 grid = seed % 3 == 0 ? 128 : 64;
-    U32 width = grid - 6;
-    U32 players = 2 + seed % 5;
-    U32 inner = seed % 4 == 1 ? 2 : 0;
-    U32 outer = seed % 4 == 2 ? 1 : 0;
-    U32 i;
 
     map.random.SetSeed(seed);
-    map.randomIntegers = URandomIntegers();
     memcpy((void *)&map.randomIntegers, (void *)&map.random, sizeof map.random);
     map.seed = seed;
-    map.size = grid;
-    map.width = width;
-    map.height = width;
+    return map;
+}
+
+// The grids, for map.size and map.width, and the teams.
+static void AddGrids(RandomMap &map, U32 players)
+{
+    U32 grid = map.size;
+    U32 width = map.width;
+    U32 seed = map.seed;
+    U32 i;
+
     map.flat.resize(grid + 1);
     map.occupied.resize(grid + 1);
     map.valid.resize(grid + 1);
@@ -81,6 +73,23 @@ static RandomMap *MakeMap(U32 seed)
         team.positions.resize(team.players.size());
         map.teams.push_back(team);
     }
+}
+
+// An input: how much varies with the seed, so that all kinds of map come up.
+static RandomMap *MakeMap(U32 seed)
+{
+    RandomMap &map = MakeEmptyMap(seed);
+    U32 grid = seed % 3 == 0 ? 128 : 64;
+    U32 width = grid - 6;
+    U32 players = 2 + seed % 5;
+    U32 inner = seed % 4 == 1 ? 2 : 0;
+    U32 outer = seed % 4 == 2 ? 1 : 0;
+    U32 i;
+
+    map.size = grid;
+    map.width = width;
+    map.height = width;
+    AddGrids(map, players);
     map.playerRing.center = GE2DPoint(width * 0.5f, width * 0.5f);
     map.playerRing.inner = width * 0.2f;
     map.playerRing.outer = width * 0.3f;
@@ -145,7 +154,7 @@ static RandomMap *MakeMap(U32 seed)
     for (i = 0; i < kResourceTypes; i++) {
         map.resourcePlacementLimit[i].minimum = 9 + i * 4;
         map.resourcePlacementLimit[i].maximum = 60 + i * 20;
-        map.resourcePerPlayer[i] = i == kResourceFish ? 0 : 1 + (seed + i) % 3;
+        map.resourcePerPlayer[i] = 1 + (seed + i) % 3;
         map.resourcePerNeutralLand[i] = (seed + i) % 4;
     }
     for (i = 0; i < 2; i++) {
@@ -175,6 +184,63 @@ static RandomMap *MakeMap(U32 seed)
     return &map;
 }
 
+// A map from one of the game's scripts, before it's read. names.txt has what
+// the scripts use of the game's names, a U (unit) or T (texture) before each.
+static RandomMap *MakeScriptMap(U32 seed, const char *directory)
+{
+    RandomMap &map = MakeEmptyMap(seed);
+    FILE *file = fopen("names.txt", "r");
+    char line[256];
+
+    while (file != 0 && fgets(line, sizeof line, file) != 0) {
+        line[strcspn(line, "\r\n")] = 0;
+        if (line[0] == 'U') {
+            RandomMapUnitName unit;
+            unit.name = line + 2;
+            unit.id = map.units.size() + 100;
+            unit.size = 1 + map.units.size() % 3;
+            map.units.push_back(unit);
+        } else {
+            RandomMapName texture;
+            texture.name = line + 2;
+            texture.id = map.textureNames.size() + 1;
+            map.textureNames.push_back(texture);
+        }
+    }
+    if (file != 0)
+        fclose(file);
+    map.scripts = FSFileSpec(UString(directory));
+    map.mapSize = seed % 6;
+    map.startEpoch = seed % 14;
+    map.playerCount = 2 + seed % 5;
+    map.size = seed % 3 == 0 ? 128 : 64;
+    map.width = map.height = map.size - 6;
+    return &map;
+}
+
+// What the game does when the script has been read.
+static void FinishScriptMap(RandomMap &map)
+{
+    float half = map.width * 0.5f;
+
+    AddGrids(map, map.playerCount);
+    map.playerRing.center = map.neutralRing.center = GE2DPoint(half, half);
+    map.playerRing.inner = map.playerInnerRadius * half;
+    map.playerRing.outer = map.playerOuterRadius * half;
+    map.neutralRing.inner = map.neutralInnerRadius * half;
+    map.neutralRing.outer = map.neutralOuterRadius * half;
+}
+
+// The game does this between the steps (ee:0066b369).
+static void ListWater(RandomMap &map)
+{
+    map.water.clear();
+    for (U32 x = 0; x < map.size; x++)
+        for (U32 y = 0; y < map.size; y++)
+            if (map.valid[x][y] && map.land[x][y] == 0)
+                map.water.push_back(GE2DPoint((float)x, (float)y));
+}
+
 static int gDifferences;
 
 static void Differ(const char *what, U32 x, U32 y)
@@ -202,9 +268,43 @@ static void ComparePoints(const char *what, U32 index, std::vector<GE2DPoint> &a
                 Differ(what, index, i);
 }
 
+template <class List>
+static void CompareList(const char *what, List &a, List &b, U32 bytes)
+{
+    if (a.size() != b.size())
+        Differ(what, a.size(), b.size());
+    else
+        for (U32 i = 0; i < a.size(); i++)
+            if (memcmp(&a[i], &b[i], bytes) != 0)
+                Differ(what, i, 0);
+}
+
 static void Compare(RandomMap &a, RandomMap &b)
 {
     U32 i;
+
+    for (i = (char *)&a.startMinY - (char *)&a; i < sizeof a; i += sizeof(U32))
+        if (memcmp((char *)&a + i, (char *)&b + i, sizeof(U32)) != 0)
+            Differ("the field at", i, 0);
+    CompareList("an available animal", a.availableAnimals, b.availableAnimals, sizeof(S32));
+    if (memcmp(a.resourcePlacementLimit, b.resourcePlacementLimit, sizeof a.resourcePlacementLimit) != 0)
+        Differ("a resource's limits", 0, 0);
+    CompareList("a wall", a.walls, b.walls, sizeof(RandomMapWall));
+    CompareList("a terrain", a.terrains, b.terrains, sizeof(RandomMapTerrain));
+    CompareList("a terrain region", a.terrainRegions, b.terrainRegions, sizeof(RandomMapTerrainRegion));
+    CompareList("a herd", a.herds, b.herds, sizeof(RandomMapHerd));
+    CompareList("a random herd", a.randomHerdSet, b.randomHerdSet, sizeof(S32));
+    CompareList("a herd's placement", a.herdPlacements, b.herdPlacements, 6);
+    CompareList("a ring resource", a.ringResources, b.ringResources, sizeof(RandomMapRingResource));
+    CompareList("an available forest", a.availableForests, b.availableForests, sizeof(S32));
+    if (a.forests.size() != b.forests.size())
+        Differ("the number of forests", a.forests.size(), b.forests.size());
+    else
+        for (i = 0; i < a.forests.size(); i++) {
+            CompareList("a forest's trees", a.forests[i].trees, b.forests[i].trees, sizeof(S32));
+            if (a.forests[i].id != b.forests[i].id || a.forests[i].texture != b.forests[i].texture)
+                Differ("a forest", i, 0);
+        }
 
     if (memcmp(&a.random, &b.random, sizeof a.random) != 0)
         Differ("the floats' generator", a.random.GetSeed(), b.random.GetSeed());
@@ -251,17 +351,42 @@ static void Compare(RandomMap &a, RandomMap &b)
                 || a.resources[i].type != b.resources[i].type
                 || a.resources[i].type == kResourceTree && a.resources[i].kind != b.resources[i].kind)
                 Differ("a resource", i, 0);
-    ComparePoints("deep water", 0, a.deepWater, b.deepWater);
+    ComparePoints("water", 0, a.water, b.water);
     if (a.startUnits.size() != b.startUnits.size())
         Differ("the number of units", a.startUnits.size(), b.startUnits.size());
     else
         for (i = 0; i < a.startUnits.size(); i++) {
             RandomMapUnit &one = a.startUnits[i];
             RandomMapUnit &other = b.startUnits[i];
-            if (memcmp(&one, &other, 5 * sizeof(U32)) != 0 || one.isWorlds != other.isWorlds
+            if (memcmp(&one, &other, 4 * sizeof(U32)) != 0 || one.isAbsolute && one.field_10 != other.field_10
+                || one.isWorlds != other.isWorlds
                 || one.isInRing != other.isInRing || one.isAbsolute != other.isAbsolute)
                 Differ("a unit", i, 0);
         }
+}
+
+static std::vector<UString> GetScripts()
+{
+    std::vector<UString> scripts;
+    WIN32_FIND_DATA found;
+    HANDLE search = FindFirstFile("scripts\\*.rmv", &found);
+
+    if (search != INVALID_HANDLE_VALUE) {
+        do {
+            UString name(found.cFileName);
+            scripts.push_back(name.GetSubstring(0, name.GetLength() - 4));
+        } while (FindNextFile(search, &found));
+        FindClose(search);
+    }
+    return scripts;
+}
+
+static bool HasLand(const RandomMap &map)
+{
+    for (U32 i = 0; i < map.areas.size(); i++)
+        if (map.areas[i].tiles.size() != 0)
+            return true;
+    return false;
 }
 
 int main(int argc, char **argv)
@@ -269,45 +394,79 @@ int main(int argc, char **argv)
     U32 seeds = argc > 1 ? atoi(argv[1]) : 50;
     U32 first = argc > 2 ? atoi(argv[2]) : 1;
     HMODULE original = LoadLibrary("Default.dll");
+    HMODULE ours = LoadLibrary("ours.dll");
     U32 wrong = 0;
     U32 land = 0;
     U32 resources = 0;
     U32 units = 0;
+    U32 values = 0;
 
     if (argc > 3 && atoi(argv[3]) == 24)
         _controlfp(_PC_24, _MCW_PC);    // as Direct3D sets it
-    // reading a script does this, and it isn't exported: rmap:1001439b
-    void (*resetOriginal)() = (void (*)())((char *)original + 0x1439b);
     setvbuf(stdout, 0, _IONBF, 0);
-    if (original == 0) {
-        printf("Default.dll doesn't load: %lu\n", GetLastError());
+    if (original == 0 || ours == 0) {
+        printf("%s doesn't load: %lu\n", original == 0 ? "Default.dll" : "ours.dll", GetLastError());
         return 2;
     }
-    for (U32 seed = first; seed < first + seeds; seed++) {
-        RandomMap &a = *MakeMap(seed);
-        RandomMap &b = *MakeMap(seed);
+    ReadScript readOriginal = (ReadScript)GetProcAddress(original, "EERMPIMSetRandomMapValues");
+    ReadScript readOurs = (ReadScript)GetProcAddress(ours, "EERMPIMSetRandomMapValues");
+    std::vector<UString> scripts = GetScripts();
+    // each seed: a made-up map, one of the game's scripts, our script
+    for (U32 map = 0; map < seeds * 3; map++) {
+        U32 seed = first + map / 3;
+        bool isOurs = map % 3 == 2;
+        bool isScript = map % 3 != 0;
+        const char *directory = isOurs ? ".\\" : "scripts\\";
+        if (map % 3 == 1 && scripts.empty())
+            continue;
+        RandomMap &a = isScript ? *MakeScriptMap(seed, directory) : *MakeMap(seed);
+        RandomMap &b = isScript ? *MakeScriptMap(seed, directory) : *MakeMap(seed);
         U32 i;
-        resetOriginal();
-        FUN_1001439b();
         gDifferences = 0;
+        if (isScript) {
+            UString script = isOurs ? UString("keywords") : scripts[seed % scripts.size()];
+            if (readOriginal(a, script) != readOurs(b, script))
+                Differ("the result", 0, 0);
+            Compare(a, b);
+            if (gDifferences != 0)
+                printf("seed %u: %d differences after %s\n", seed, gDifferences, (const char *)script);
+            if (gDifferences != 0) {
+                wrong++;
+                continue;
+            }
+            values += a.startUnits.size() + a.forests.size() + a.ringResources.size() + a.herds.size();
+            FinishScriptMap(a);
+            FinishScriptMap(b);
+        } else {
+            // makes them forget the order of the last map's neutrals
+            readOriginal(*MakeScriptMap(seed, ".\\"), "keywords");
+            readOurs(*MakeScriptMap(seed, ".\\"), "keywords");
+        }
         Compare(a, b);
         for (i = 0; i < sizeof kSteps / sizeof kSteps[0] && gDifferences == 0; i++) {
-            Step theirs = (Step)GetProcAddress(original, kSteps[i].name);
-            if (theirs == 0) {
-                printf("no %s\n", kSteps[i].name);
+            Step theirs = (Step)GetProcAddress(original, kSteps[i]);
+            Step our = (Step)GetProcAddress(ours, kSteps[i]);
+            if (theirs == 0 || our == 0) {
+                printf("no %s\n", kSteps[i]);
                 return 2;
             }
-            // without deep water, the original crashes on this
-            if (kSteps[i].ours == FUN_10002bc6 && !a.deepWater.empty())
-                a.resourcePerPlayer[kResourceFish] = b.resourcePerPlayer[kResourceFish] = 1;
+            if (strcmp(kSteps[i], "EERMPIMCreateFlatMap") == 0) {
+                ListWater(a);
+                ListWater(b);
+            }
+            if (strcmp(kSteps[i], "EERMPIMGenerateShallows") == 0 && a.generateShallows
+                && (S32)a.maxShallowConnectionsPerPlayer > 0 && !HasLand(a)) {
+                printf("seed %u: no land at all, the original crashes in %s: left out\n", seed, kSteps[i]);
+                break;
+            }
             U32 start = GetTickCount();
             S32 result = theirs(a);
             U32 middle = GetTickCount();
-            if (kSteps[i].ours(b) != result)
+            if (our(b) != result)
                 Differ("the result", 0, 0);
             U32 end = GetTickCount();
             if (end - start > 4000)
-                printf("seed %u: %s took %u ms, ours %u ms\n", seed, kSteps[i].name, middle - start, end - middle);
+                printf("seed %u: %s took %u ms, ours %u ms\n", seed, kSteps[i], middle - start, end - middle);
             Compare(a, b);
         }
         for (U32 j = 0; j < a.areas.size(); j++)
@@ -315,11 +474,11 @@ int main(int argc, char **argv)
         resources += a.resources.size();
         units += a.startUnits.size();
         if (gDifferences != 0) {
-            printf("seed %u: %d differences after %s\n", seed, gDifferences, kSteps[i - 1].name);
+            printf("seed %u: %d differences after %s\n", seed, gDifferences, kSteps[i - 1]);
             wrong++;
         }
     }
-    printf("%u seeds, %u wrong (%u tiles of land, %u resources and trees, %u units)\n", seeds, wrong, land, resources,
+    printf("%u seeds, %u wrong (%u things from scripts, %u tiles of land, %u resources and trees, %u units)\n", seeds, wrong, values, land, resources,
            units);
     return wrong != 0;
 }
