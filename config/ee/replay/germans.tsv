@@ -1,0 +1,6 @@
+# The German campaign: ships and aircraft of the world wars
+start	campaign
+campaign	EETheGermans
+file	Scenarios\een1ve1s_operation 'sea lion'.scn
+seed	13
+ticks	30000

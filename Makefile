@@ -129,6 +129,12 @@ hook:
 hooks-check:
 	python3 -I tools/hook.py check
 
+# the recorded games played with our functions and without, compared tick for tick, and
+# the function to blame if they differ (docs/REPLAY.md; REC=file for one, JOBS=n at a time)
+.PHONY: replay
+replay: hook
+	$(PY) tools/replay.py check --bisect $(if $(JOBS),--jobs $(JOBS)) $(REC)
+
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
 	.env/bin/ty check
@@ -144,4 +150,5 @@ selftest: guard symbols-check objects-check hooks-check
 	python3 -I tools/dat.py schema
 	python3 -I tools/dat.py rows --check
 	python3 -I tools/tai.py selftest
+	python3 -I tools/replay.py check-files
 	python3 -I tools/test_names.py

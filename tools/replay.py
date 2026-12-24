@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""The replay harness (docs/REPLAY.md): one game played with our functions and
+without, compared tick for tick.
+
+  replay.py check [REC...] [--jobs N] [--ticks N]
+                    each recording (default: all of config/ee/replay/) twice, with
+                    every function of ours (make hook) and with none: the state's
+                    hashes must agree after every tick. Says how many of ours ran.
+                    Where they differ, says the first tick, which part of the
+                    state, and, with --bisect, the function to blame
+  replay.py bisect REC [--jobs N] [--ticks N] [--off NAMES]
+                    the same search by itself; --off: known to be broken, off throughout
+  replay.py play REC [--ticks N] [--hooks-off NAMES] [--hash FILE] [--calls FILE]
+                     [--dump FIRST-LAST:FILE] [--draw]
+                    once. --dump: every field hashed, and the raw objects, of these ticks
+  replay.py record REC OUT [--ticks N] [--fast]
+                    plays REC live, drawn and in real time, with the interface's
+                    orders taken too (tools/run.py click, with TD_RUN=replay-1), until
+                    --ticks or `replay.py stop`; then writes OUT: REC's game with the
+                    orders as they were executed. --fast: only what REC itself says and
+                    what the game sends of its own, at full speed
+  replay.py diff A B            two hash files
+  replay.py check-files         the recordings are well-formed (in selftest)
+  replay.py stop                every instance of ours; clean: and their prefixes and copies
+
+NAMES are run.py's --hooks-off. Every run is an instance of its own (TD_RUN=replay-N).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import NamedTuple
+
+ROOT = Path(__file__).resolve().parent.parent
+RECORDINGS = ROOT / "config" / "ee" / "replay"
+OUT = ROOT / "build" / "replay"
+RUN_PY = ROOT / "tools" / "run.py"
+STALL = 90          # seconds without a new hash: the game hangs
+START = 240         # until the first one
+JOBS = 3
+# the registry's Game Options, as the game first writes them; a recording's `option` lines change them
+OPTIONS = {
+    "Allow Custom Civs": "1", "Cheat Codes": "1", "Difficulty Level": "1", "Ending Epoch": "13", "Game Speed": "1",
+    "Game Unit Limit": "500", "Game Variant": "2", "Lock Speed": "0", "Lock Teams": "0", "Map Size": "1",
+    "Map Type": "Continental", "Record Game": "0", "Reveal Map": "0", "Starting Epoch": "0",
+    "Starting Resources": "0", "Wonders For Victory": "3",
+}
+# the columns of a hash line after the tick
+PARTS = ("random generator", "clock", "units", "order of the units", "players", "world (map, area effects, "
+         "calamities, continents, air traffic, selections)", "number of units")
+
+
+class ReplayError(Exception):
+    pass
+
+
+# --- recordings --------------------------------------------------------------------
+
+class Order(NamedTuple):
+    tick: int
+    force: bool
+    name: str
+    data: bytes
+
+
+class Recording(NamedTuple):
+    path: Path
+    head: list[str]             # the lines before the orders, comments too
+    start: str                  # random, scenario, campaign or saved
+    options: dict[str, str]
+    ticks: int
+    orders: list[Order]
+
+
+def load(path: Path) -> Recording:
+    head: list[str] = []
+    options: dict[str, str] = {}
+    fields: dict[str, str] = {}
+    orders: list[Order] = []
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        c = line.split("\t")
+        try:
+            if not line.strip() or line.startswith("#"):
+                head += [] if orders else [line]
+            elif c[0] == "order":
+                _, tick, force, name, data = c
+                orders.append(Order(int(tick), bool(int(force)), name, bytes.fromhex(data)))
+                if len(orders) > 1 and orders[-2].tick > orders[-1].tick:
+                    raise ValueError("orders not sorted by tick")
+                if not 4 < len(orders[-1].data) <= 0x240 or not 0x41 <= orders[-1].data[1] <= 0xaa:
+                    raise ValueError("not one of the game's messages")
+            elif c[0] == "option":
+                if c[1] not in OPTIONS:
+                    raise ValueError(f"unknown option {c[1]}")
+                options[c[1]] = c[2]
+                head.append(line)
+            elif c[0] in ("start", "seed", "ticks", "computers", "file", "campaign"):
+                fields[c[0]] = c[1]
+                head.append(line)
+            else:
+                raise ValueError(f"unknown line {c[0]}")
+        except (ValueError, IndexError) as e:
+            raise ReplayError(f"{path}:{n}: {e}")
+    start = fields.get("start", "")
+    if start not in ("random", "scenario", "campaign", "saved") or (start == "random") == ("file" in fields) \
+            or (start == "campaign") != ("campaign" in fields) \
+            or not fields.get("seed", "").isdigit() or not fields.get("ticks", "").isdigit():
+        raise ReplayError(f"{path}: wants start (random; scenario or saved, with file; campaign, with campaign and file), seed and ticks")
+    return Recording(path, head, start, options, int(fields["ticks"]), orders)
+
+
+def recordings(names: list[Path]) -> list[Recording]:
+    return [load(p) for p in names or sorted(RECORDINGS.glob("*.tsv"))]
+
+
+# --- one run -----------------------------------------------------------------------
+
+class Run(NamedTuple):
+    hashes: Path
+    end: str            # ticks, over, or what went wrong: crashed, hung
+    ticks: int
+    seconds: float      # from the first tick to the last
+
+    @property
+    def fine(self) -> bool:
+        return self.end in ("ticks", "over")
+
+
+def winpath(p: Path) -> str:
+    return "Z:" + str(p.resolve())
+
+
+def run_py(instance: str, *args: str, env: dict[str, str] | None = None, check: bool = True) -> None:
+    r = subprocess.run([sys.executable, "-I", str(RUN_PY), *args], capture_output=True, text=True,
+                       env={**os.environ, "TD_RUN": instance, **(env or {})})
+    if check and r.returncode:
+        raise ReplayError((r.stderr or r.stdout).strip())
+
+
+def game_pid(instance: str) -> int:
+    try:
+        return json.loads((ROOT / "build" / f"run-{instance}" / "state.json").read_text()).get("game", 0)
+    except (OSError, ValueError):
+        return 0
+
+
+def alive(pid: int) -> bool:
+    """Running: not gone, nor waiting for its parent to notice that it is."""
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] != "Z"
+    except OSError:
+        return False
+
+
+def last_line(path: Path) -> str:
+    try:
+        with open(path, "rb") as f:
+            f.seek(max(0, path.stat().st_size - 200))
+            return f.read().decode().rstrip("\n").rsplit("\n", 1)[-1]
+    except OSError:
+        return ""
+
+
+def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off: str = "", calls: Path | None = None,
+         dump: str = "", draw: bool = False, live: bool = False, orders: Path | None = None) -> Run:
+    hashes.parent.mkdir(parents=True, exist_ok=True)
+    hashes.unlink(missing_ok=True)
+    env = {"TD_REPLAY": winpath(rec.path), "TD_REPLAY_HASH": winpath(hashes),
+           "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(int(live)),
+           "TD_REPLAY_DRAW": str(int(draw or live))}
+    if orders:
+        env["TD_REPLAY_OUT"] = winpath(orders)
+    if dump:
+        span, _, file = dump.partition(":")
+        env["TD_REPLAY_DUMP"] = f"{span}:{winpath(Path(file))}"
+    args = ["start", "--hook", "--no-wait", "--hooks-off", hooks_off]
+    args += [f"--option={k}={v}" for k, v in {**OPTIONS, **rec.options}.items()]
+    if calls:
+        args += ["--calls", str(calls)]
+    end = ""
+    try:
+        run_py(instance, *args, env=env)
+        pid, seen, size = game_pid(instance), time.time(), 0
+        while not end:
+            time.sleep(0.25)
+            now = hashes.stat().st_size if hashes.exists() else 0
+            gone = not alive(pid)
+            if last_line(hashes).startswith("end\t"):
+                end = "end"
+            elif gone:
+                end = "crashed"
+            elif now != size:
+                seen, size = time.time(), now
+            elif not live and time.time() - seen > (STALL if size else START):
+                end = "hung"
+    finally:
+        run_py(instance, "stop", check=False)
+    last = last_line(hashes).split("\t")
+    if end == "end":
+        return Run(hashes, last[2], int(last[1]), int(last[3]) / 1000)
+    return Run(hashes, end, int(last[0]) if last[0].isdigit() else 0, 0)
+
+
+class Pool:
+    """Runs side by side, each on a free instance."""
+
+    def __init__(self, jobs: int) -> None:
+        self.free = [f"replay-{i + 1}" for i in range(jobs)]
+        self.lock = threading.Lock()
+        self.threads = ThreadPoolExecutor(jobs)
+        self.jobs = jobs
+
+    def submit(self, rec: Recording, hashes: Path, **how):  # noqa: ANN003, ANN201
+        def work() -> Run:
+            with self.lock:
+                instance = self.free.pop()
+            try:
+                return play(rec, instance, hashes, **how)
+            finally:
+                with self.lock:
+                    self.free.append(instance)
+        return self.threads.submit(work)
+
+
+# --- comparing ----------------------------------------------------------------------
+
+class Difference(NamedTuple):
+    tick: int
+    what: str
+
+
+def compare(a: Run, b: Run, ticks: int = 0) -> Difference | None:
+    """The first tick after which two runs' states differ, or None. ticks: a was
+    only to go so far, b may have gone on."""
+    if not a.ticks or not b.ticks:
+        return None if (a.end, a.ticks) == (b.end, b.ticks) else Difference(0, f"one {a.end}, the other {b.end}")
+    with open(a.hashes) as fa, open(b.hashes) as fb:
+        for la, lb in zip(fa, fb):
+            ca, cb = la.rstrip("\n").split("\t"), lb.rstrip("\n").split("\t")
+            if ca[0] == "end" or cb[0] == "end":
+                break
+            if ca != cb:
+                parts = [p for p, x, y in zip(PARTS, ca[1:], cb[1:]) if x != y]
+                return Difference(int(ca[0]), ", ".join(parts))
+    if ticks and a.end == "ticks" and a.ticks == ticks <= b.ticks:
+        return None
+    if (a.end, a.ticks) != (b.end, b.ticks):
+        return Difference(min(a.ticks, b.ticks), f"one {a.end} at {a.ticks}, the other {b.end} at {b.ticks}")
+    return None
+
+
+def read_dump(path: Path) -> dict[str, list[str]]:
+    """Each hashed object's fields, by kind and id."""
+    rows = [l.split("\t") for l in path.read_text().splitlines()] if path.exists() else []
+    return {f"{r[1]} {r[2]}": r[3:] for r in rows if "raw" not in r[1] and r[1] != "settings"}
+
+
+def fields(rec: Recording, pool: Pool, tick: int, off: str = "") -> None:
+    """Both once more up to the tick that differs, and which fields those are."""
+    if not tick:
+        return
+    dumps = [OUT / f"{rec.path.stem}.{kind}.dump" for kind in ("ours", "original")]
+    runs = [pool.submit(rec, d.with_suffix(".dump.hash"), ticks=tick, hooks_off=o, dump=f"{tick}-{tick}:{d}")
+            for d, o in zip(dumps, (off, "*"))]
+    if not compare(*(r.result() for r in runs)):
+        print("  the same when played again: the difference doesn't come every time")
+        return
+    a, b = map(read_dump, dumps)
+    differ = [k for k in {**a, **b} if a.get(k) != b.get(k)]
+    for k in differ[:12]:
+        if k not in a or k not in b:
+            print(f"  {k}: only with {'ours' if k in a else 'the original'}")
+            continue
+        both = [(x, y.partition("=")[2]) for x, y in zip(a[k], b[k]) if x != y]
+        print(f"  {k}: " + ", ".join(f"+0x{x} not {y}" for x, y in both[:8]) + (" ..." if len(both) > 8 else ""))
+    if len(differ) > 12:
+        print(f"  and {len(differ) - 12} more")
+
+
+def called(path: Path) -> dict[str, int]:
+    """Of ours, by module:address, how often each was called (a --calls file)."""
+    rows = [l.split("\t") for l in path.read_text().splitlines()]
+    return {r[0]: int(r[1]) for r in rows}
+
+
+def names(path: Path) -> dict[str, str]:
+    return {r[0]: r[2] for r in (l.split("\t") for l in path.read_text().splitlines())}
+
+
+def bisect(rec: Recording, pool: Pool, reference: Run, suspects: list[str], ticks: int, off: str) -> list[str]:
+    """The function that alone makes the game differ from the reference (all off).
+    Each round the suspects are split among the instances, a part of them ours in each."""
+    def words(ours: list[str]) -> str:
+        return " ".join(["*", *(f"!{s}" for s in ours)])
+
+    n = 0
+    while len(suspects) > 1:
+        k = max(2, min(pool.jobs, len(suspects)))
+        parts = [suspects[i::k] for i in range(k)]
+        n += 1
+        print(f"  round {n}: {len(suspects)} functions in {k} parts", flush=True)
+        runs = [pool.submit(rec, OUT / f"{rec.path.stem}.part{i}.hash", ticks=ticks, hooks_off=words(p))
+                for i, p in enumerate(parts)]
+        guilty = [p for p, r in zip(parts, runs) if compare(r.result(), reference, ticks)]
+        if not guilty:
+            print("  no part of them does it alone: it takes several together")
+            return suspects
+        if len(guilty) > 1:
+            print(f"  {len(guilty)} parts do it: following one")
+        suspects = guilty[0]
+    return suspects
+
+
+def reference_run(rec: Recording, pool: Pool, ticks: int):  # noqa: ANN201
+    return pool.submit(rec, OUT / f"{rec.path.stem}.original.hash", ticks=ticks, hooks_off="*")
+
+
+def blame(rec: Recording, pool: Pool, ticks: int, off: str = "") -> None:
+    calls = OUT / f"{rec.path.stem}.calls"
+    ours = pool.submit(rec, OUT / f"{rec.path.stem}.ours.hash", ticks=ticks, hooks_off=off, calls=calls)
+    original, mine = reference_run(rec, pool, ticks).result(), ours.result()
+    d = compare(mine, original)
+    if not d:
+        print(f"{rec.path.stem}: no difference in {mine.ticks} ticks")
+        return
+    print(f"{rec.path.stem}: differs after tick {d.tick}: {d.what}")
+    fields(rec, pool, d.tick, off)
+    name = names(calls)
+    # a crash may come before a last count: then all of them
+    suspects = [a for a, n in called(calls).items() if (n or not mine.fine) and a not in off.split()]
+    # a little further than the difference: alone, a function may take longer to show
+    guilty = bisect(rec, pool, original, suspects, min(ticks or rec.ticks, d.tick * 2 + 500), off)
+    for a in guilty:
+        print(f"{rec.path.stem}: to blame: {a} {name[a]}")
+
+
+# --- commands -----------------------------------------------------------------------
+
+def need_hook() -> None:
+    if not (ROOT / "build" / "hook" / "tdhook.dll").exists():
+        raise ReplayError("no build/hook/ (make hook)")
+
+
+def cmd_check(args: argparse.Namespace) -> None:
+    need_hook()
+    recs, pool = recordings(args.recordings), Pool(args.jobs)
+    runs = [(rec, pool.submit(rec, OUT / f"{rec.path.stem}.ours.hash", ticks=args.ticks,
+                              calls=OUT / f"{rec.path.stem}.calls"),
+             reference_run(rec, pool, args.ticks)) for rec in recs]
+    total: dict[str, int] = {}
+    bad: list[Recording] = []
+    for rec, a, b in runs:
+        ours, original = a.result(), b.result()
+        d = compare(ours, original)
+        if not original.fine:
+            d = d or Difference(original.ticks, f"the original {original.end}")
+        counts = called(OUT / f"{rec.path.stem}.calls")
+        for k, v in counts.items():
+            total[k] = total.get(k, 0) + v
+        ran = sum(1 for v in counts.values() if v)
+        if d:
+            bad.append(rec)
+            print(f"{rec.path.stem}: DIFFERS after tick {d.tick}: {d.what}")
+            fields(rec, pool, d.tick)
+        else:
+            print(f"{rec.path.stem}: {ours.ticks} ticks the same ({ours.end}; {ours.seconds:.1f} s), "
+                  f"{ran} of our {len(counts)} functions called", flush=True)
+    ran = sum(1 for v in total.values() if v)
+    print(f"replay: {len(recs) - len(bad)} of {len(recs)} recordings the same; "
+          f"{ran} of our {len(total)} functions called in all")
+    if args.bisect:
+        for rec in bad:
+            blame(rec, pool, args.ticks)
+    if bad:
+        raise SystemExit(1)
+
+
+def cmd_bisect(args: argparse.Namespace) -> None:
+    need_hook()
+    blame(load(args.recording), Pool(args.jobs), args.ticks, args.off)
+
+
+def cmd_play(args: argparse.Namespace) -> None:
+    need_hook()
+    rec = load(args.recording)
+    r = play(rec, "replay-1", args.hash or OUT / f"{rec.path.stem}.hash", args.ticks, args.hooks_off, args.calls,
+             args.dump, args.draw)
+    print(f"{rec.path.stem}: {r.end} at tick {r.ticks}, {r.seconds:.1f} s; {r.hashes}")
+
+
+def cmd_record(args: argparse.Namespace) -> None:
+    need_hook()
+    rec = load(args.recording)
+    raw = OUT / "record.orders"
+    raw.parent.mkdir(parents=True, exist_ok=True)
+    raw.unlink(missing_ok=True)
+    r = play(rec, "replay-1", OUT / "record.hash", args.ticks or (rec.ticks if args.fast else 10**9),
+             live=not args.fast, orders=raw)
+    if not r.ticks:
+        raise ReplayError(f"the game {r.end} before its first tick")
+    head = [f"ticks\t{r.ticks}" if l.startswith("ticks\t") else l for l in rec.head]
+    args.out.write_text("\n".join(head) + "\n" + (raw.read_text() if raw.exists() else ""))
+    print(f"{args.out}: {r.ticks} ticks, {len(load(args.out).orders)} orders")
+
+
+def cmd_diff(args: argparse.Namespace) -> None:
+    def run(p: Path) -> Run:
+        last = last_line(p).split("\t")
+        return Run(p, *((last[2], int(last[1])) if last[0] == "end" else ("cut off", int(last[0]))), 0)
+
+    d = compare(run(args.a), run(args.b))
+    print(f"the first difference is after tick {d.tick}: {d.what}" if d else "the same")
+    raise SystemExit(1 if d else 0)
+
+
+def cmd_check_files(args: argparse.Namespace) -> None:
+    recs = recordings([])
+    print(f"replay: {len(recs)} recordings, {sum(len(r.orders) for r in recs)} orders, ok")
+
+
+def instances() -> list[str]:
+    return [p.name.removeprefix("run-") for p in (ROOT / "build").glob("run-replay-*")]
+
+
+def cmd_stop(args: argparse.Namespace) -> None:
+    for i in instances():
+        run_py(i, "stop", check=False)
+
+
+def cmd_clean(args: argparse.Namespace) -> None:
+    cmd_stop(args)
+    home = Path(os.environ.get("TD_WINEPREFIX") or Path.home() / ".local" / "share" / "terrandomain" / "wine-game")
+    for i in instances():
+        shutil.rmtree(ROOT / "build" / f"run-{i}", ignore_errors=True)
+        shutil.rmtree(f"{home}-{i}", ignore_errors=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("check")
+    s.add_argument("recordings", nargs="*", type=Path)
+    s.add_argument("--jobs", type=int, default=JOBS)
+    s.add_argument("--ticks", type=int, default=0)
+    s.add_argument("--bisect", action="store_true")
+    s.set_defaults(run=cmd_check)
+    s = sub.add_parser("bisect")
+    s.add_argument("recording", type=Path)
+    s.add_argument("--jobs", type=int, default=JOBS)
+    s.add_argument("--ticks", type=int, default=0)
+    s.add_argument("--off", default="", metavar="NAMES")
+    s.set_defaults(run=cmd_bisect)
+    s = sub.add_parser("play")
+    s.add_argument("recording", type=Path)
+    s.add_argument("--ticks", type=int, default=0)
+    s.add_argument("--hooks-off", default="", metavar="NAMES")
+    s.add_argument("--hash", type=Path)
+    s.add_argument("--calls", type=Path)
+    s.add_argument("--dump", default="", metavar="FIRST-LAST:FILE")
+    s.add_argument("--draw", action="store_true")
+    s.set_defaults(run=cmd_play)
+    s = sub.add_parser("record")
+    s.add_argument("recording", type=Path)
+    s.add_argument("out", type=Path)
+    s.add_argument("--ticks", type=int, default=0)
+    s.add_argument("--fast", action="store_true")
+    s.set_defaults(run=cmd_record)
+    s = sub.add_parser("diff")
+    s.add_argument("a", type=Path)
+    s.add_argument("b", type=Path)
+    s.set_defaults(run=cmd_diff)
+    sub.add_parser("check-files").set_defaults(run=cmd_check_files)
+    sub.add_parser("stop").set_defaults(run=cmd_stop)
+    sub.add_parser("clean").set_defaults(run=cmd_clean)
+    args = ap.parse_args()
+    try:
+        args.run(args)
+    except ReplayError as e:
+        raise SystemExit(f"replay: {e}")
+
+
+if __name__ == "__main__":
+    main()

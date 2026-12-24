@@ -1,0 +1,6 @@
+# The Greeks' campaign: a siege, with triggers and heroes
+start	campaign
+campaign	EETheGreeks
+file	Scenarios\een1ve1s_the trojan war.scn
+seed	11
+ticks	30000

@@ -1,0 +1,6 @@
+# A tutorial about fighting
+start	campaign
+campaign	EELearningCampaign
+file	Scenarios\een1ve1s_combat and defense.scn
+seed	15
+ticks	15000

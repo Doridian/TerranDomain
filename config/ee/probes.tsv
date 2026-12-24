@@ -1,6 +1,14 @@
 # Calls in ee the hook DLL can point at a function of its own (docs/HOOK.md), sorted by address.
 # Columns: address of the call	what it calls	the probe, a function in hook/ee/	what for
+# Places in ee the hook DLL can point at a function of its own (docs/HOOK.md), sorted by address.
+# Columns: address of a call, or of a vtable's slot	what it calls	the probe, a function in hook/ee/	what for
 0042f3cd	FUN_0043f91a	EEComputerPlayer::probe_update	the update of one computer player, in the round 0042f395 goes
 0042f79d	FUN_0048b6e8	EECPResourceManager::probe_gathered	in 0042f783, the computer player's version of adding to its resources
 0043f535	FUN_0055be18	EEPlayer::probe_spent	in 0043f526, the computer player's version of paying one resource
+00535ef2	FUN_00522a36	replay_start	in WinMain: the command line's switches
+00546c6d	FUN_00547365	EEPhysics::replay_statistics	in the tick: a message sent by the clock
+00546c7e	FUN_005470b0	EEPhysics::replay_take	in the tick: takes the next communications tick and its orders
 00546e12	FUN_00545c8f	EEPhysics::probe_tick	the last call of the simulation tick 00546c63, made only when it simulated
+008285d8	FUN_004bee57	EEMStartLoading::replay_execute	Execute: the message that brings the seed
+0082c274	FUN_0051015d	EEGraphics::replay_frame	slot 4: a frame
+0082cb7c	FUN_00546c63	EEPhysics::replay_tick	slot 8: the tick

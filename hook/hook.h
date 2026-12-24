@@ -5,4 +5,7 @@
 // One line to the trace, if one is being written (TD_HOOK_TRACE).
 void trace_write(const char *line);
 
+// Ends the process at once, with the counts (TD_HOOK_CALLS) as they are now.
+void hook_finish();
+
 #endif

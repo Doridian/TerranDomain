@@ -1,0 +1,6 @@
+# The British campaign: a gunpowder battle
+start	campaign
+campaign	EETheBritish
+file	Scenarios\een1ve1s_the battle of waterloo.scn
+seed	12
+ticks	30000

@@ -1,0 +1,6 @@
+# The campaign of the future: robots and digital weapons
+start	campaign
+campaign	EETheFuture
+file	Scenarios\een1ve1s_novaya russia.scn
+seed	14
+ticks	30000

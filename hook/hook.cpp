@@ -12,6 +12,7 @@
 //                   functions ours, whatever the others say
 //   TD_HOOK_CALLS   a file: how often each of ours was called, every 2 seconds
 //   TD_HOOK_TRACE   a file: the probes on, and what they write
+//   TD_REPLAY       the probes on, for the replay harness (hook/ee/replay.cpp has its others)
 //   TD_HOOK_LOG     the log (default hook.log in the working directory): what
 //                   was done with each function
 // Nothing here uses a C runtime: our functions have the game's own.
@@ -29,8 +30,8 @@ struct Hook {
 };
 
 struct Probe {
-    DWORD site;         // a call (E8 rel32), from its module's base
-    DWORD callee;       // what it calls
+    DWORD site;         // a call (E8 rel32), or a vtable's slot, from its module's base
+    DWORD callee;       // what it calls, or points at
     void *ours;
     const char *name;
 };
@@ -77,7 +78,8 @@ static HANDLE g_log = INVALID_HANDLE_VALUE;
 static HANDLE g_trace = INVALID_HANDLE_VALUE;
 static HANDLE g_calls = INVALID_HANDLE_VALUE;
 static char g_off[32768];       // as long as a variable can be
-static CRITICAL_SECTION g_traceLock;
+static CRITICAL_SECTION g_traceLock, g_callsLock;
+static bool g_probes;
 
 static void write(HANDLE file, const char *text)
 {
@@ -235,6 +237,16 @@ static bool patch(BYTE *at, BYTE opcode, const void *to, DWORD size = JUMP)
     return true;
 }
 
+static bool patch_pointer(BYTE *at, const void *to)
+{
+    DWORD old;
+    if (!VirtualProtect(at, sizeof to, PAGE_READWRITE, &old))
+        return false;
+    *(const void **)at = to;
+    VirtualProtect(at, sizeof to, old, &old);
+    return true;
+}
+
 // Where the jump of hook i goes: with TD_HOOK_CALLS, a stub that counts first.
 static const void *destination(Bound &b, const Hook &h, DWORD i)
 {
@@ -315,14 +327,16 @@ static void attach(DWORD index, BYTE *base)
     wsprintfA(line, "%s: %lu of %lu functions ours\r\n", m.name, on, m.hookCount);
     write(g_log, line);
 
-    if (g_trace == INVALID_HANDLE_VALUE)
+    if (!g_probes)
         return;
     for (i = 0; i < m.probeCount; i++) {
         const Probe &p = m.probes[i];
         BYTE *site = base + p.site;
         const char *what = "on";
-        if (site[0] != 0xE8 || site + JUMP + *(LONG *)(site + 1) != base + p.callee)
-            what = "NOT A CALL";
+        if (*(BYTE **)site == base + p.callee)
+            what = patch_pointer(site, p.ours) ? "on" : "FAILED";
+        else if (site[0] != 0xE8 || site + JUMP + *(LONG *)(site + 1) != base + p.callee)
+            what = "NOT A CALL, NOR A SLOT";
         else if (!patch(site, 0xE8, p.ours))
             what = "FAILED";
         wsprintfA(line, "%s:%08lx probe %s %s\r\n", m.name, m.preferred + p.site, what, p.name);
@@ -367,20 +381,81 @@ static void CALLBACK notify(ULONG reason, const DllNotification *n, void *)
 
 // --- counting calls ---
 
+static void write_counts()
+{
+    if (g_calls == INVALID_HANDLE_VALUE)
+        return;
+    EnterCriticalSection(&g_callsLock);
+    SetFilePointer(g_calls, 0, NULL, FILE_BEGIN);
+    for (DWORD m = 0; m < g_moduleCount; m++)
+        for (DWORD i = 0; g_bound[m].counts && i < g_modules[m].hookCount; i++) {
+            char line[512];
+            const Hook &h = g_modules[m].hooks[i];
+            wsprintfA(line, "%s:%08lx\t%lu\t%.300s\r\n", g_modules[m].name, g_modules[m].preferred + h.original,
+                      g_bound[m].counts[i], h.name);
+            write(g_calls, line);
+        }
+    SetEndOfFile(g_calls);
+    LeaveCriticalSection(&g_callsLock);
+}
+
 static DWORD WINAPI count_calls(void *)
 {
-    for (;; Sleep(2000)) {
-        SetFilePointer(g_calls, 0, NULL, FILE_BEGIN);
-        for (DWORD m = 0; m < g_moduleCount; m++)
-            for (DWORD i = 0; g_bound[m].counts && i < g_modules[m].hookCount; i++) {
-                char line[512];
-                const Hook &h = g_modules[m].hooks[i];
-                wsprintfA(line, "%s:%08lx\t%lu\t%.300s\r\n", g_modules[m].name, g_modules[m].preferred + h.original,
-                          g_bound[m].counts[i], h.name);
-                write(g_calls, line);
-            }
-        SetEndOfFile(g_calls);
+    for (;; Sleep(2000))
+        write_counts();
+}
+
+void hook_finish()
+{
+    write_counts();
+    TerminateProcess(GetCurrentProcess(), 0);
+    Sleep(INFINITE);
+}
+
+// --- faults ---
+
+static void where(char *out, DWORD address)
+{
+    for (DWORD m = 0; m < g_moduleCount; m++) {
+        DWORD offset = address - (DWORD)g_bound[m].base;
+        if (g_bound[m].base && offset < g_modules[m].size) {
+            wsprintfA(out, " %s:%08lx", g_modules[m].name, g_modules[m].preferred + offset);
+            return;
+        }
     }
+    MEMORY_BASIC_INFORMATION info;
+    if (VirtualQuery((void *)address, &info, sizeof info) && info.AllocationBase == g_self)
+        wsprintfA(out, " tdhook:%08lx", address);
+    else
+        wsprintfA(out, " %08lx", address);
+}
+
+// The first bad accesses to the log, by module:address, with what looks like
+// return addresses on the stack. Some of them the program may handle itself.
+static LONG WINAPI fault(EXCEPTION_POINTERS *e)
+{
+    static LONG count;
+    if (e->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || InterlockedIncrement(&count) > 8)
+        return EXCEPTION_CONTINUE_SEARCH;
+    char line[64];
+    write(g_log, "fault: at");
+    where(line, e->ContextRecord->Eip);
+    write(g_log, line);
+    wsprintfA(line, ", address %08lx; stack:", e->ExceptionRecord->ExceptionInformation[1]);
+    write(g_log, line);
+    const DWORD *sp = (const DWORD *)e->ContextRecord->Esp;
+    for (int i = 0, n = 0; i < 400 && n < 24 && !IsBadReadPtr(sp + i, 4); i++) {
+        where(line, sp[i]);
+        // code of a module we know, after a call (e8, or ff with a register or a slot)
+        const BYTE *p = (const BYTE *)sp[i];
+        if (!strchr(line, ':') || IsBadReadPtr(p - 6, 6) ||
+            !(p[-5] == 0xe8 || p[-2] == 0xff || p[-3] == 0xff || p[-6] == 0xff))
+            continue;
+        write(g_log, line);
+        n++;
+    }
+    write(g_log, "\r\n");
+    return EXCEPTION_CONTINUE_SEARCH;
 }
 
 // --- DllMain ---
@@ -390,6 +465,7 @@ static bool install()
     char path[MAX_PATH], line[128];
     DWORD m, i, old;
     InitializeCriticalSection(&g_traceLock);
+    InitializeCriticalSection(&g_callsLock);
     g_log = create(GetEnvironmentVariableA("TD_HOOK_LOG", path, sizeof path) ? path : "hook.log");
     if (g_moduleCount > MODULES)
         return false;
@@ -411,8 +487,14 @@ static bool install()
     if (GetEnvironmentVariableA("TD_HOOK_TRACE", path, sizeof path)) {
         g_trace = create(path);
         if (g_trace == INVALID_HANDLE_VALUE)
-            write(g_log, "hook: can't write the trace, no probes\r\n");
+            write(g_log, "hook: can't write the trace\r\n");
     }
+    g_probes = g_trace != INVALID_HANDLE_VALUE || GetEnvironmentVariableA("TD_REPLAY", path, sizeof path) != 0;
+
+    typedef void *(WINAPI *AddHandler)(ULONG, LONG (WINAPI *)(EXCEPTION_POINTERS *));
+    AddHandler handle = (AddHandler)GetProcAddress(GetModuleHandleA("kernel32.dll"), "AddVectoredExceptionHandler");
+    if (handle)
+        handle(1, fault);
 
     collect_uses(false);
     for (m = 0; m < g_moduleCount; m++)

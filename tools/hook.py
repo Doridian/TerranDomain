@@ -123,7 +123,7 @@ class Probe(NamedTuple):
 
 
 def load_probes(mod: str) -> list[Probe]:
-    """config/<module>/probes.tsv: a call in the original, what it calls, ours in hook/<module>/."""
+    """config/<module>/probes.tsv: a call or a vtable's slot in the original, what it calls, ours in hook/<module>/."""
     path = modules.CONFIG / mod / "probes.tsv"
     rows: list[Probe] = []
     if not path.exists():
@@ -196,7 +196,7 @@ class Facts(TypedDict):
     names: dict[str, int]           # config/symbols.tsv, and names folded into those
     vtables: dict[str, int]         # by mangled name, from config/<module>/classes.tsv
     sizes: dict[str, int]           # of functions, by address (JSON's keys are strings)
-    probes: dict[str, int]          # call site: what it calls (0: not a call)
+    probes: dict[str, int]          # a call, or a vtable's slot: what it calls or holds (0: neither)
     learned: dict[str, int]         # see learn()
     conflicts: list[str]
     functions: list[Placed]
@@ -234,7 +234,10 @@ def cmd_place(args: argparse.Namespace) -> None:
     probes: dict[str, int] = {}
     for p in load_probes(args.module):
         code = exe.read(p.site, JUMP)
-        probes[str(p.site)] = p.site + JUMP + struct.unpack("<i", code[1:])[0] if code[0] == 0xE8 else 0
+        pointer = struct.unpack_from("<I", code)[0]
+        inside = modules.current().base <= pointer < modules.current().end
+        probes[str(p.site)] = pointer if inside else \
+            p.site + JUMP + struct.unpack("<i", code[1:])[0] if code[0] == 0xE8 else 0
     print(json.dumps(Facts(
         stamp=exe.pe.FILE_HEADER.TimeDateStamp,
         imports={i.name.decode(): i.address for d in getattr(exe.pe, "DIRECTORY_ENTRY_IMPORT", [])
@@ -794,7 +797,7 @@ def cmd_build(args: argparse.Namespace) -> None:
                 raise HookError(f"{m}/probes.tsv: {p.name} isn't defined in hook/{m}/")
             callee = mod.place("_" + p.callee)
             if not callee or f["probes"][str(p.site)] != callee:
-                raise HookError(f"{m}/probes.tsv: {p.site:08x} isn't a call to {p.callee}")
+                raise HookError(f"{m}/probes.tsv: {p.site:08x} is neither a call to {p.callee} nor a slot with it")
         linked += b.write(mod, code, [h.symbol for h in hooks] + [ours[p.name] for p in probes], OUT / "bound" / m)
 
         def text(s: str) -> str:

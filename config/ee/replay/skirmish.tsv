@@ -1,0 +1,6 @@
+# A random map with five computer players, from the first epoch
+start	random
+option	Map Size	3
+seed	77
+computers	5
+ticks	40000
