@@ -96,7 +96,8 @@ Thread messages: 0x401 quit, 0x402 stop, 0x403 stop and reset, 0x404 start;
 
 Only the players and units, the AI and the clocks above are inside a tick.
 Nothing in the AI's code (0042f000–004a0000) touches the network connection:
-every machine computes every computer player itself, on the shared generator.
+every machine computes every computer player itself, on the shared generator
+([COMPUTERPLAYER.md](COMPUTERPLAYER.md)).
 
 **The time step.** A CT carries PTs per second, `n`. 00553663 and 005476c1 make
 of it, in floats:

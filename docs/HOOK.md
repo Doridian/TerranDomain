@@ -176,7 +176,7 @@ of ours in `hook/<module>/` instead, only when `--trace FILE` is given. Such a
 function is bound to its module like `src/`'s, calls what the original
 called, and writes with `trace_write` (`hook/hook.h`).
 
-There is one so far, the base for the replay harness. `EEPhysics::probe_tick`
+The first is the base for the replay harness. `EEPhysics::probe_tick`
 stands in for the last call of the simulation's tick (ee:00546c63, which
 docs/OBJECTS.md describes), at ee:00546e12. That call is only made when the
 tick simulated something: the network granted it, and the flag at +0xe6 is
@@ -193,6 +193,14 @@ The first column goes on from one game to the next in a run. A skirmish left
 alone stops ticking after 9,336 calls (8,820 ticks), when the game opens the
 civilization screen; its check mark lets it go on. A tick comes every
 22 ms on the default settings, and takes less than one.
+
+The others watch the computer players (`hook/ee/computer.cpp`,
+[COMPUTERPLAYER.md](COMPUTERPLAYER.md)): the call that updates one (ee:0042f3cd), what it
+gathers (0042f79d) and what it pays (0043f535). Every 5 s of the game's time each
+computer player writes a line that starts with the word `computer`, among the
+ticks' lines: game time in ms, player, difficulty (0 to 2), epoch from 0,
+population, its limit, payments so far, and for food, wood, stone, gold and
+iron what it has, has gathered and has paid, as `200/0/0`.
 
 ## Tried
 

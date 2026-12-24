@@ -228,18 +228,18 @@ dbcolortable	0xa0	0xa0	i32	field_a0
 dbcolortable	0xa4	0xa4	i32	field_a4		
 dbcpbehavior	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
 dbcpbehavior	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
-dbcpbehavior	0x8	0x8	i32	field_8		
-dbcpbehavior	0xc	0xc	i32	field_c		
-dbcpbehavior	0x10	0x10	i32	field_10		
-dbcpbehavior	0x14	0x14	i32	field_14		
-dbcpbehavior	0x18	0x18	i32	field_18		
-dbcpbehavior	0x1c	0x1c	i32	field_1c		
+dbcpbehavior	0x8	0x8	i32	a_min		the range of the slider for it in the editor's dialog: ee:0057d409
+dbcpbehavior	0xc	0xc	i32	a_max		the same
+dbcpbehavior	0x10	0x10	i32	a		ee:00431697 sets the computer player with it (docs/COMPUTERPLAYER.md)
+dbcpbehavior	0x14	0x14	i32	b_min		as a_min
+dbcpbehavior	0x18	0x18	i32	b_max		as a_min
+dbcpbehavior	0x1c	0x1c	i32	b		as a
 dbcpbehavior	0x20	0x20	i32	field_20		
-dbcpbehavior	0x24	0x24	i32	field_24		
-dbcpbehavior	0x28	0x28	i32	field_28		
-dbcpbehavior	0x2c	0x2c	i32	field_2c		
-dbcpbehavior	0x30	0x30	f32	field_30		
-dbcpbehavior	0x34	0x34	i32	field_34		
+dbcpbehavior	0x24	0x24	i32	c_min		as a_min
+dbcpbehavior	0x28	0x28	i32	c_max		as a_min
+dbcpbehavior	0x2c	0x2c	i32	c_divisor		ee:0057d409: the slider's position divided by it is the value
+dbcpbehavior	0x30	0x30	f32	c		as a
+dbcpbehavior	0x34	0x34	i32	in_editor		ee:0057cd55 lists only the rows that have it
 dbeffects	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
 dbeffects	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
 dbeffects	0x8	0x8	i32	set		ee:5ba67e: the attribute becomes this
@@ -893,7 +893,7 @@ dbtechtree	0x88	0x88	i32	cost_gold		ee:5be8b4 by the resource, named in ee:5be9f
 dbtechtree	0x8c	0x8c	i32	field_8c		
 dbtechtree	0x90	0x90	i32	cost_iron		ee:5be8b4 by the resource, named in ee:5be9f9
 dbtechtree	0x94	0x94	i32	cost_food		ee:5be8b4 by the resource, named in ee:5be9f9
-dbtechtree	0x98	0x98	i32	field_98		
+dbtechtree	0x98	0x98	i32	time_ms		ms: ee:005be76b, and ee:005bd685, which halves an epoch's for a computer player
 dbtechtree	0x9c	0x9c	i32	field_9c	dbtechtree.id	ee:5bbc04 follows it with the tech
 dbtechtree	0xa0	0xa0	i32	field_a0	dbtechtree.id	ee:5bbc04 follows it with the tech
 dbtechtree	0xa4	0xa4	i32	field_a4	dbtechtree.id	beside the two above in the node (ee:5bec77)
@@ -904,7 +904,7 @@ dbtechtree	0xb4	0xb4	bool	makes_object		ee:5bf168 loads the object only then
 dbtechtree	0xb5	0xb5	bool	field_b5		
 dbtechtree	0xb6	0xb6	pad[2]	pad_b6		
 dbtechtree	0xb8	0xb8	i32	name_string	language	by its values, all strings of Language.dll
-dbtechtree	0xbc	0xbc	i32	field_bc		
+dbtechtree	0xbc	0xbc	i32	kind		ee:005bddbd completes an epoch's of one kind, 7, the unit upgrades; ee:004860d6, 00472427: 4 are the wonders
 dbtechtree	0xc0	0xc0	i32	field_c0		
 dbtechtree	0xc4	0xc4	i32	field_c4		
 dbtechtree	0xc8	0xc8	i32	field_c8		

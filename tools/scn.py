@@ -436,36 +436,54 @@ def player(c: Coder, d: Record) -> None:
         c.fields(d, "u32:aoc_ae8 i32*5:aoc_b50 i32*5:aoc_b64 i32:aoc_b78 u32:aoc_aec")
 
 
+# The names: each field is set from a row of dbcpbehavior (ee:00431697), and the row is a
+# variable of the scenario effect that sets it (ee:005b0581), a toggle that of ee:005b16ef.
+# docs/COMPUTERPLAYER.md says what each does
 COMPUTER = (
-    "bool:field_efa f32:field_bb4 i32:field_cd0 f32:field_bc0 f32:field_bbc i32:field_cd4 f32:field_bb8 "
-    "i32:field_cd8 i32:field_cdc i32:field_ce0 i32:field_ce4 i32:field_ce8 f32:field_bc4 i32:field_cf4 "
-    "i32:field_cf8 i32:field_cfc i32:field_d00 i32:field_d04 i32:field_d20 i32:field_d24 i32:field_d28 "
-    "i32:field_d2c f32:field_bc8 f32:field_bd8 i32:field_d40 i32:field_d44 f32:field_bdc i32:field_d50 "
-    "i32:field_d54 i32:field_d58 i32:field_d5c f32:field_bf0 f32:field_bf4 f32:field_bf8 f32:field_bfc "
-    "f32:field_c00 f32:field_c04 f32:field_c08 f32:field_c0c f32:field_c10 f32:field_c14 f32:field_c18 "
-    "f32:field_c1c f32:field_c20 f32:field_c24 f32:field_c28 f32:field_c2c i32:field_d7c f32:field_c34 "
-    "f32:field_c30 i32:field_d84 i32:field_d80 i32:field_d88 i32:field_d8c i32:field_d90 i32:field_d94 "
-    "i32:field_d9c i32:field_da0 i32:field_da4 i32:field_da8 i32:field_dac i32:field_db0 i32:field_db4 "
-    "i32:field_db8 i32:field_dbc i32:field_dd4 i32:field_dc0 i32:field_dc4 i32:field_dcc f32:field_c38 "
-    "f32:field_c40 f32:field_c44 f32:field_c48 i32:field_dfc f32:field_c4c f32:field_c50 i32:field_e00 "
-    "f32:field_c54 f32:field_c58 i32:field_e04 i32:field_e10 i32:field_e18 i32:field_e20 i32:field_e24 "
-    "i32:field_e28 i32:field_e2c i32:field_e30 i32:field_e34 i32:field_e38 i32:field_e3c i32:field_e40 "
-    "i32:field_e44 i32:field_e48 i32:field_e4c f32:field_c5c f32:field_c64 f32:field_c60 i32:field_e54 "
-    "i32:field_e58 i32:field_e5c i32:field_e60 i32:field_e64 i32:field_e68 i32:field_e6c i32:field_e70 "
-    "i32:field_e74 i32:field_e8c i32:field_e78 i32:field_e7c i32:field_e84 bool:field_efc bool:field_efb "
-    "bool:field_f00 bool:field_efe bool:field_efd bool:field_eff bool:field_f01 bool:field_ef4 "
-    "bool:field_f02 u32:field_ba4 i32:field_cec i32:field_cf0 i32:field_d08 i32:field_d0c i32:field_d30 "
-    "i32:field_d38 i32:field_d48 i32:field_d4c i32:field_d60 i32:field_d64 i32:field_df0 i32:field_df8 "
-    "i32:field_e08 i32:field_e0c u32:value_b i32:field_e80 i32:field_dc8 i32:field_dd8 i32:field_ddc "
-    "i32:field_de0 i32:field_de4 i32:field_de8 i32:field_dec f32:field_bcc f32:field_bd0 f32:field_bd4 "
-    "u32:field_eec f32:field_be0 f32:field_c68 f32:field_c6c "
+    "bool:field_efa f32:unit_cost_medium i32:carriers_max f32:carrier_cap_share f32:carrier_chance "
+    "i32:air_explorers f32:computer_vs_computer_aggression i32:attack_enemy_chance "
+    "i32:attack_claim_resource_chance i32:attack_revenge_chance i32:field_ce4 i32:field_ce8 f32:field_bc4 "
+    "i32:attack_delay_max i32:attack_delay_min i32:attack_frequency_max i32:attack_frequency_min i32:field_d04 "
+    "i32:initial_attack_delay_bound_max i32:initial_attack_delay_bound_min i32:initial_attack_delay_max "
+    "i32:initial_attack_delay_min f32:field_bc8 f32:town_guard_share i32:field_d40 i32:field_d44 "
+    "f32:citizen_share i32:defense_group_size_max i32:defense_group_size_min i32:epoch_minutes_max "
+    "i32:epoch_minutes_min f32:guard_continent_share f32:guard_chokepoint_air_share f32:guard_chokepoint_share "
+    "f32:guard_high_ground_share f32:field_c00 f32:field_c04 f32:field_c08 f32:field_c0c f32:field_c10 "
+    "f32:field_c14 f32:field_c18 f32:field_c1c f32:field_c20 f32:guard_town_share f32:field_c28 "
+    "f32:guard_waterway_share i32:heroes_max f32:hero_cap_share f32:hero_chance i32:improved_units "
+    "i32:improvements_per_unit i32:defense_replenish_delay_max i32:defense_replenish_delay_min i32:land_explorers "
+    "i32:field_d94 i32:airports_max i32:archery_ranges_max i32:barracks_max i32:docks_max i32:granaries_max "
+    "i32:hospitals_max i32:cyber_factories_max i32:cyber_laboratories_max i32:naval_yards_max "
+    "i32:universities_max i32:siege_factories_max i32:stables_max i32:temples_max f32:defensive_unit_cap "
+    "f32:attack_response_range f32:field_c44 f32:field_c48 i32:priests_max f32:priest_cap_share f32:priest_chance "
+    "i32:prophets_max f32:prophet_cap_share f32:prophet_chance i32:research_seconds i32:field_e10 "
+    "i32:sea_explorers i32:priorities_more i32:field_e24 i32:field_e28 i32:field_e2c i32:field_e30 i32:field_e34 "
+    "i32:field_e38 i32:field_e3c i32:field_e40 i32:field_e44 i32:field_e48 i32:field_e4c f32:field_c5c "
+    "f32:field_c64 f32:field_c60 i32:airports_per_units i32:archery_ranges_per_units i32:barracks_per_units "
+    "i32:docks_per_units i32:granaries_per_units i32:hospitals_per_units i32:cyber_factories_per_units "
+    "i32:cyber_laboratories_per_units i32:naval_yards_per_units i32:universities_per_units "
+    "i32:siege_factories_per_units i32:stables_per_units i32:temples_per_units bool:builds_and_repairs "
+    "bool:pays_one_percent bool:defends bool:field_efe bool:explores bool:gathers bool:field_f01 bool:attacks "
+    "bool:ignores_humans_level u32:difficulty i32:attack_frequency_factor_easy i32:attack_frequency_factor_hard "
+    "i32:initial_attack_factor_easy i32:initial_attack_factor_hard i32:attack_group_factor_easy "
+    "i32:attack_group_factor_hard i32:unit_cost_easy i32:unit_cost_hard i32:epoch_factor_easy "
+    "i32:epoch_factor_hard i32:population_factor_easy i32:population_factor_hard i32:research_factor_easy "
+    "i32:research_factor_hard u32:value_b i32:tank_factories_per_units i32:tank_factories_max "
+    "i32:military_buildings_min_easy i32:military_buildings_min_deathmatch_easy i32:military_buildings_min_medium "
+    "i32:military_buildings_min_deathmatch_medium i32:military_buildings_min_hard "
+    "i32:military_buildings_min_deathmatch_hard f32:counter_share f32:counter_share_islands "
+    "f32:counter_specialized_chance u32:field_eec f32:field_be0 f32:naval_unit_weight f32:air_unit_weight "
 )
 COMPUTER_2 = (
-    "i32:field_e94 bool:field_f05 i32:field_eb0 i32:field_eb4 i32:field_eb8 i32:field_ebc i32:field_ec0 "
-    "i32:field_ec4 i32:field_e98 i32:field_e9c i32:field_ea0 i32:field_ea4 i32:field_ea8 i32:field_eac "
-    "i32:field_df4 i32:field_d34 i32:field_cc0 i32:field_cc4 i32:field_cc8 i32:field_ca4 i32:field_ca8 "
-    "i32:field_cac i32:field_cb0 i32:field_cb4 i32:field_cb8 i32:field_cbc f32:field_c3c i32:field_d3c "
-    "u32:field_bac u32:field_bb0 u32:field_ef0 i32:field_d70 i32:field_d74 i32:field_d78 "
+    "i32:flame_throwers bool:has_attacked i32:defense_update_easy i32:defense_update_medium "
+    "i32:defense_update_hard i32:defense_update_deathmatch_easy i32:defense_update_deathmatch_medium "
+    "i32:defense_update_deathmatch_hard i32:town_guard_update_easy i32:town_guard_update_medium "
+    "i32:town_guard_update_hard i32:town_guard_update_deathmatch_easy i32:town_guard_update_deathmatch_medium "
+    "i32:town_guard_update_deathmatch_hard i32:population_factor_medium i32:attack_group_factor_medium "
+    "i32:ally_aid_easy i32:ally_aid_medium i32:ally_aid_hard i32:ships_deathmatch_easy "
+    "i32:ships_deathmatch_medium i32:ships_deathmatch_hard i32:ships_easy i32:ships_medium i32:ships_hard "
+    "i32:ship_minutes f32:siege_percentage i32:last_attack_buildings u32:field_bac u32:field_bb0 u32:field_ef0 "
+    "i32:expansion_seconds_easy i32:expansion_seconds_medium i32:expansion_seconds_hard "
 )
 
 
@@ -637,7 +655,7 @@ def computer(c: Coder, d: Record) -> None:
     c.record(d, "economy", economy)
     c.record(d, "exploration", exploration)
     c.fields(d, "u32:field_ba0 u32:field_ba8 u32:field_edc bool:field_ef6 bool:field_ef8 bool:field_ef7 bool:field_ef5 "
-                "u32:value_a bool:field_ef9")
+                "u32:value_a bool:active")
     c.records(d, "field_b4c", gatherer)
     c.fields(d, COMPUTER)
     c.records(d, "field_b6c", "u32:field_0 i32:field_4")

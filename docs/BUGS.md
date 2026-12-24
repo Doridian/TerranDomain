@@ -54,6 +54,12 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | rmap:1000dfb6 (`PlaceWorldUnitInRing`) | Goes on into `ShallowsElevation` and sets it to 0. The game's own scripts set it again later | seen, in `tools/rmap_test.py` |
 | rmap:1000fb67 (conditions) | The check for a function that isn't for conditions is `< 1000 && > 1001`, never true; such a one counts as false | code |
 | rmap:1000d40c (`Infinity`) | Stands for `0xFFFFFFFF`, which is read with `%d` and gives 0. No script of the game's uses it | code |
+| ee:005b0581 (`EESETSETSetAIAttribute`), rows 88, 114, 115, 116 | A scenario's effect stores minutes where the computer player keeps milliseconds: 00431697 multiplies the same rows of `dbcpbehavior` by 60000. After the effect its defence and town guard updates are always due | code |
+| ee:005b0dba (same), row 67 | The effect scales the price on medium by 0.01, and 0043106b does again. Rows 96 (easy, hard) are scaled once. After the effect, medium pays a hundredth of what was meant | code |
+| ee:005b0795 (same), row 12 | Writes its second value over the first (`+0xc64` twice), so the first is lost and `+0xc60` never changes | code |
+| ee:0048098a, `dbcpbehavior` row 4 | The setting for how many troops help an ally (15) is used as the pause between two calls for help for a human ally, in ms. For its own towns and computer allies the pause is 25 s and up | code |
+| ee:00482b10 | A computer player removes its obsolete units when *one* human can't see them, not when none can: the loop stops at the first who can't | code |
+| ee:006048ab, `dbcpbehavior` rows 16, 17, 27, 43, 45, 74 to 76, 80 to 85, 113 | The computer player's diplomacy does nothing, and nothing reads these settings, though scenarios can set them ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)) | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
