@@ -470,6 +470,100 @@ DIFFTEST(ModelLoad, "GEModel::Load")
     t.EmptyDirectory();
 }
 
+DIFFTEST(ModelConvert, "GEModel::ConvertLegacyModel")
+{
+    S32 (GEModel::*convert)();
+    S32 (GEModel::*allocate)(U32, GEModel::FrameMap &);
+    t.Function(convert);
+    t.Find("GEModel::AllocateInternalData", allocate);
+    ModelSide side(t);
+    while (t.Case(1500)) {
+        GEModel *model = side.Construct();
+        GEModel::FrameMap shared;
+        U32 polygonCount = t.Random(1, 24);
+        U32 vertexCount = t.Random(3, 20);
+        U32 pointCount = t.Random(1, 10);
+        U32 materialCount = t.Random(1, 3);
+        U32 groupCount = t.Random(0, 2);
+        U32 frameCount = t.Random(1, 4);
+        U32 i;
+        U32 j;
+        for (i = 0; i + 1 < frameCount; i++) {
+            if (t.OneIn(4))
+                shared[i] = frameCount - 1 - i;
+        }
+        model->mPolygonCount = polygonCount;
+        model->mVertexCount = vertexCount;
+        model->mMaterialCount = materialCount;
+        model->mFrameCount = frameCount;
+        model->mSubModelCount = 0;
+        t.Put((model->*allocate)(0, shared));
+        memset(model->mClipToPlane, 0, sizeof(model->mClipToPlane));
+        model->mCenterPoint = GE3DPoint(0.0f, 0.0f, 0.0f);
+
+        model->mLegacyPolygonCount = polygonCount;
+        model->mLegacyVertexCount = vertexCount;
+        model->mLegacyPointCount = pointCount;
+        model->mLegacyGroupCount = groupCount;
+        model->mLegacyPolygons = new GEModel::LegacyPolygon[polygonCount];
+        model->mLegacyVertexPoints = new U32[vertexCount];
+        model->mLegacyNormals = new GEVector *[frameCount];
+        model->mLegacyPoints = new GE3DPoint *[frameCount];
+        model->mLegacyMaterialPolygons = new GEModel::LegacyPolygonList[materialCount];
+        model->mLegacyGroups = new GEModel::LegacyPolygonList[groupCount];
+        for (i = 0; i < frameCount; i++) {
+            model->mLegacyNormals[i] = new GEVector[vertexCount];
+            model->mLegacyPoints[i] = new GE3DPoint[pointCount];
+            for (j = 0; j < vertexCount; j++)
+                model->mLegacyNormals[i][j] = GEVector(t.RandomFloat(-1.0f, 1.0f), (float)i, (float)j);
+            for (j = 0; j < pointCount; j++)
+                model->mLegacyPoints[i][j] = GE3DPoint(t.RandomFloat(-9.0f, 9.0f), (float)i, (float)j);
+        }
+        for (i = 0; i < vertexCount; i++)
+            model->mLegacyVertexPoints[i] = t.Random(0, pointCount - 1);
+        // few different coordinates, so that some corners agree
+        S32 variety = t.Random(0, 3);
+        for (i = 0; i < polygonCount; i++) {
+            for (j = 0; j < 3; j++) {
+                model->mLegacyPolygons[i].mTextureCoordinates[j] =
+                    GETextureCoordinate((float)t.Random(0, variety), (float)t.Random(0, 1));
+                model->mLegacyPolygons[i].mVertices[j] = t.Random(0, vertexCount - 1);
+            }
+        }
+        // each triangle is in one material, and in a group or none
+        for (i = 0; i < materialCount; i++) {
+            model->mLegacyMaterialPolygons[i].mPolygons = new U32[polygonCount];
+            model->mLegacyMaterialPolygons[i].mCount = 0;
+            model->mMaterials[i]->SetName(UString(i == 0 ? "one" : "another"));
+            model->mTextureFilenames[i] = t.OneIn(2) ? "first" : "second";
+        }
+        for (i = 0; i < groupCount; i++) {
+            model->mLegacyGroups[i].mPolygons = new U32[polygonCount];
+            model->mLegacyGroups[i].mCount = 0;
+        }
+        S32 grouped = t.Random(1, 4);
+        for (i = 0; i < polygonCount; i++) {
+            U32 of = t.Random(0, materialCount - 1);
+            GEModel::LegacyPolygonList &list = model->mLegacyMaterialPolygons[of];
+            list.mPolygons[list.mCount++] = i;
+            // all of the first material's now and then
+            if (groupCount > 0 && (t.OneIn(grouped) || (of == 0 && grouped == 2))) {
+                GEModel::LegacyPolygonList &group = model->mLegacyGroups[t.Random(0, groupCount - 1)];
+                group.mPolygons[group.mCount++] = i;
+            }
+        }
+        // the function leaves these, and its first array of vertex arrays
+        U32 *left[3];
+        for (i = 0; i < materialCount; i++)
+            left[i] = model->mLegacyMaterialPolygons[i].mPolygons;
+        t.Put((model->*convert)());
+        for (i = 0; i < materialCount; i++)
+            delete[] left[i];
+        PutModel(t, model);
+        side.Delete(model);
+    }
+}
+
 DIFFTEST(ModelLOD, "GEModel::ComputeLODReduction")
 {
     void (GEModel::*compute)(U32);

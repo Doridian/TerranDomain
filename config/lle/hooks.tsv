@@ -1264,6 +1264,7 @@
 10029309	GEModel::MutateVertexGenes	match	
 100293cc	GEModel::OptimizeMemoryCoherency	equiv	
 10029b9b	GEModel::OptimizeVertexCaching	match	
+1002a974	GEModel::ConvertLegacyModel	equiv	
 1002c18b	UString::`vector deleting dtor'	match	
 1002c248	GEModel::LoadLegacyVersion	match	
 1002c365	GEModel::LoadLegacyCountsChunk	match	

@@ -59,3 +59,4 @@
 10028892	GEModel::ComputeInitialTriOrdering	tested	how much of the library is inlined: the original calls the map's constructor and one of the iterators' operator+, ours has them inline. The rest is the same, but for the places on the stack
 100293cc	GEModel::OptimizeMemoryCoherency	tested	ebx and edi are swapped, and with them how two zeros are written; with the names swapped back every instruction is the same
 1002ece3	GEModel::ComputeLODReduction	tested	the places of locals on the stack, the order in which two results wait there for a constructor, and one store: without the places, only these lines differ
+1002a974	GEModel::ConvertLegacyModel	tested	registers and stack places, the order of the locals' constructors, and which loop counters live on the stack; the same calls in the same order

@@ -33,11 +33,29 @@ typedef UReferenceCounter Counter;
 struct Triangle {               // GEModelOptimize.cpp's
     U32 mVertices[3];
 };
+struct NewVertex {              // and GEModelLegacy.cpp's
+    GETextureCoordinate mCoordinate;
+    U32 mVertex;
+};
+struct Corner {
+    U32 mPolygon;
+    U32 mCorner;
+};
+struct SplitVertex : public NewVertex {
+    std::vector<Corner> mCorners;
+};
+struct NewMaterial {
+    UString mName;
+    UString mTextureFilename;
+    std::vector<U32> mPolygons;
+    U32 mTextureIndex;
+};
 
 template class std::deque<NEMessage *>;
 template class std::deque<NEXferFile *>;
 template class std::deque<U32>;
 
+template class std::vector<Corner>;
 template class std::vector<ESChecksumEntry>;
 template class std::vector<FSArchive>;
 template class std::vector<FSFileSpec>;
@@ -54,10 +72,15 @@ template class std::vector<NEMessage *>;
 template class std::vector<NEPendingMessage>;
 template class std::vector<NEProtocol *>;
 template class std::vector<NETimestampedMessage *>;
+template class std::vector<NewMaterial>;
+template class std::vector<NewVertex>;
 template class std::vector<S32>;
+template class std::vector<SplitVertex>;
 template class std::vector<Triangle>;
 template class std::vector<TSThread *>;
 template class std::vector<U2DPoint<S32> >;
+template class std::vector<U32>;
+template class std::vector<std::vector<U32> >;
 template class std::vector<U2DSparseArrayPointContainerListHeader *>;
 template class std::vector<UGraphSeries>;
 template class std::vector<UString *>;

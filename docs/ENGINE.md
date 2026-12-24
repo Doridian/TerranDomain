@@ -259,10 +259,12 @@ Terrain's functions (`Draw(GETerrainMesh &...)`, `DrawWater`,
 
 ## Models: what's used
 
-`src/lle/GEModel*.cpp` has everything of `GEModel` but `ConvertLegacyModel`
-(lle:1002a974), the last step of loading files of the format before 2. All the
-game's are version 2. No `ee`, not The Art of Conquest's either, and no plug-in
-imports these, which were for the tools that made the models: `Save`,
+`src/lle/GEModel*.cpp` has everything of `GEModel`. Files of version 1.3 (11
+of the game's, docs/FORMATS.md) go through `GEModelLegacy.cpp`: a skirmish loads
+three of them, so a port needs it, or the files converted.
+
+Neither game's `ee` imports these, nor does a plug-in; they were for the tools
+that made the models: `Save`,
 `ComputeLODReduction`, `ComputeOptimalDataOrdering`,
 `ComputeVertexCacheEfficiency`, `ComputeMemoryLocalityEfficiency`. `ee` itself
 uses `GEPhysicalModel`; of `GEModel` only `ComputeModelNormals`, for the models
