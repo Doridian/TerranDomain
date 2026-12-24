@@ -4,6 +4,7 @@
 #define LLE_UMATH_H
 
 #include "LLEApi.h"
+#include "UFloat.h"
 
 #include <math.h>
 
@@ -35,6 +36,7 @@ public:
 inline float UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
 
 inline float UMAbs(float value) { return value < 0.0f ? -value : value; }
+inline S32 UMAbs(S32 value) { return value >= 0 ? value : -value; }
 
 // The nearest integer, a half to the greater one. Written out, not with URound:
 // the original reads the moved value again. The conversion rounds as the
@@ -52,6 +54,41 @@ inline S32 UMRoundToNearest(float value)
     }
 #endif
     if ((float)result > moved)
+        result--;
+    return result;
+}
+
+// The greatest integer that isn't greater, by the same trick, and of what isn't
+// negative
+inline S32 UMFloor(float value)
+{
+    S32 result;
+#ifdef PORT
+    result = lrintf(value);
+#else
+    __asm {
+        fld value
+        fistp result
+    }
+#endif
+    if ((float)result > value)
+        result--;
+    return result;
+}
+
+inline U32 UMFloorUnsigned(float value)
+{
+    S32 rounded;
+#ifdef PORT
+    rounded = lrintf(value);
+#else
+    __asm {
+        fld value
+        fistp rounded
+    }
+#endif
+    U32 result = rounded;
+    if ((float)result > value)
         result--;
     return result;
 }

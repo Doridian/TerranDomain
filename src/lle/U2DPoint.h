@@ -14,6 +14,7 @@ public:
     U2DPoint() { mX = 0; mY = 0; }
     U2DPoint(T x, T y) { mX = x; mY = y; }
     U2DPoint(const U2DPoint &other) { mX = other.mX; mY = other.mY; }
+    ~U2DPoint() {}
     U2DPoint &operator=(const U2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }
 
     bool operator==(const U2DPoint &other) const;
@@ -21,6 +22,7 @@ public:
     T GetX() const { return mX; }
     T GetY() const { return mY; }
     void SetXY(T x, T y) { mX = x; mY = y; }
+    void SetX(T x) { mX = x; }
     void SetY(T y) { mY = y; }
     T DistanceToSquared(const U2DPoint &other) const;
 
