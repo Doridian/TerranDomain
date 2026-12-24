@@ -15,7 +15,7 @@ original; then the same C++ built 64-bit on a platform layer.
 - [x] The guard: nothing of the game can be committed.
 - [x] The tools per module (`config/modules.tsv`), one Ghidra project.
 
-## Phase 1: the toolchain and the map
+## Phase 1: the toolchain and the map (done)
 
 - [x] **The compiler and its flags** (docs/DECOMPILING.md): VC6 12.00.8168,
       `/O1 /G6 /MD /GR` for the game's code. All 616 functions of zlib,
@@ -25,7 +25,9 @@ original; then the same C++ built 64-bit on a platform layer.
       code among them. The small plug-ins aren't cut yet.
 - [x] **Classes from RTTI** (docs/CLASSES.md): names, bases, vtables, sizes,
       for every module.
-- [ ] **Names across modules**: `lle`'s exports, what `ee` imports of them.
+- [x] **Names across modules** (docs/ENGINE.md): `lle`'s exports demangled,
+      with their signatures, slots and sizes, and what each module imports of
+      them (`make exports`), typed in Ghidra.
 - [x] **Source files** (docs/OBJECTS.md): 106 of the game's `.cpp` and 21 of
       the engine's placed in `.text`, 59 of them with both ends known.
 - [x] **The original, running** under Wine on a hidden display, driven by a
