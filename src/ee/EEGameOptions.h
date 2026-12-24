@@ -10,6 +10,7 @@
 #include "../common/Types.h"
 #include "../lle/UWideString.h"
 
+class FSFile;
 class TSReadWriteLock;
 
 const U32 kNumPlayerOptions = 16;
@@ -22,22 +23,58 @@ enum {
     kPlayerTypeClosed = 4
 };
 
+// The settings of the lobby, one at a time (EEMGameOptions)
+enum EEGameOption {
+    kGameOptionGameType = 0,
+    kGameOptionMapSize = 1,
+    kGameOptionMapType = 2,             // the text
+    kGameOptionStartingResources = 3,
+    kGameOptionStartingEpoch = 4,
+    kGameOptionEndingEpoch = 5,
+    kGameOptionGameUnitLimit = 6,
+    kGameOptionWondersForVictory = 7,
+    kGameOptionGameVariant = 8,
+    kGameOptionDifficultyLevel = 9,
+    kGameOptionGameSpeed = 10,
+    kGameOptionRecordGame = 11,
+    kGameOptionAllowCustomCivs = 12,
+    kGameOptionRevealMap = 13,
+    kGameOptionLockTeams = 14,
+    kGameOptionLockSpeed = 15,
+    kGameOptionCheatCodes = 16,
+    kGameOptionVictoryAllowed = 17
+};
+
+// A player's (EEMPlayerInformation)
+enum EEPlayerOption {
+    kPlayerOptionType = 0,
+    kPlayerOptionPing = 1,
+    kPlayerOptionColor = 2,
+    kPlayerOptionTeam = 3,
+    kPlayerOptionCivilization = 4,
+    kPlayerOptionIsReady = 5
+};
+
 // A player's settings
 class EEPlayerOptions {
 public:
-    EEPlayerOptions() { FUN_0052478b(); }
-    void FUN_0052478b();
+    EEPlayerOptions();
+    EEPlayerOptions &operator=(const EEPlayerOptions &other);
 
-    S32 mType;
-    S32 mField_4;
+    S32 FUN_00524830(U32 major, U32 minor, FSFile &file);   // loads them
+    void FUN_005248d4();                                    // does nothing
+    S32 FUN_005248d5(FSFile &file) const;                   // saves them
+
+    U32 mType;
+    U32 mField_4;               // the type it had when it was loaded
     UWideString mName;
-    float mCitizenBonus;
-    S32 mPlayer;                // his place in the list
-    S32 mColor;
-    S32 mTeam;
-    S32 mCivilization;
-    S32 mField_30;
-    bool mField_34;
+    float mPing;                // EEMUpdatePingStat's
+    U32 mPlayer;                // his place in the list
+    U32 mColor;
+    U32 mTeam;
+    U32 mCivilization;
+    U32 mField_30;
+    bool mField_34;             // is it this machine's?
     bool mIsReady;
     bool mField_36;
 };
@@ -46,23 +83,36 @@ ASSERT_SIZE(EEPlayerOptions, 0x38);
 
 class EEGameOptions {
 public:
+    EEGameOptions();
+    EEGameOptions(const EEGameOptions &other);
+    ~EEGameOptions();
+    EEGameOptions &operator=(const EEGameOptions &other);   // what can't be is replaced
+
+    void FUN_00524e1f(S32 &width, S32 &height) const;       // the map's, in tiles
+    bool FUN_00524e74(UWideString &name) const;             // the campaign's? empty without one
+    bool FUN_00524ebb() const;                             // needs UIManager: not written yet
+    void FUN_00524ed6();                                    // a scenario's defaults
+    S32 FUN_0052501a(U32 major, U32 minor, FSFile &file);   // loads them
+    void FUN_00525521();
+    S32 FUN_00525538(FSFile &file) const;                   // saves them
+
     EEPlayerOptions mPlayers[kNumPlayerOptions];
-    UWideString mField_380;
+    UWideString mField_380;     // a campaign's archive
     UWideString mField_394;
-    UWideString mMapType;
+    UWideString mMapType;       // or the name of the scenario or saved game
     UWideString mField_3bc;
     TSReadWriteLock *mLock;     // the original's name, in a condition that ESVerify gets
-    S32 mGameSpeed;
-    S32 mGameType;              // 0 a random map, 1 a scenario, 2 a saved game, 4 a campaign's
-    S32 mMapSize;
-    S32 mStartingEpoch;
+    U32 mGameSpeed;
+    U32 mGameType;              // 0 a random map, 1 a scenario, 2 a saved game, 4 a campaign's
+    U32 mMapSize;
+    S32 mStartingEpoch;         // 14 for none
     S32 mEndingEpoch;
-    S32 mGameVariant;
-    S32 mStartingResources;
-    S32 mGameUnitLimit;
-    S32 mWondersForVictory;
-    S32 mDifficultyLevel;
-    S32 mField_3fc;
+    U32 mGameVariant;
+    U32 mStartingResources;
+    U32 mGameUnitLimit;
+    U32 mWondersForVictory;
+    U32 mDifficultyLevel;
+    U32 mField_3fc;
     bool mVictoryAllowed;
     bool mLockTeams;
     bool mLockSpeed;
@@ -70,10 +120,11 @@ public:
     bool mCheatCodes;
     bool mRecordGame;
     bool mAllowCustomCivs;
-    bool mField_407;
+    bool mField_407;            // not copied, saved or loaded
     bool mField_408;
     bool mField_409;
 
+    static EEPlayerOptions DAT_00913390;    // the defaults
     static EEGameOptions DAT_0091881c;      // the next game's
     static EEGameOptions DAT_00918eac;      // the last one's here, from the registry
 };

@@ -2463,7 +2463,7 @@ void EEMPlayerInformation::ExportMessage(unsigned char **payload, U32 &size)
         EXPORT(mSelectionSerial);
         EXPORT(mValue);
         EXPORT(mOption);
-        EXPORT(mCitizenBonus);
+        EXPORT(mPing);
         EXPORT(mPlayer);
         VERIFY(10184, theLocation == theMessageSize);
         size = theMessageSize;
@@ -2473,7 +2473,7 @@ void EEMPlayerInformation::ExportMessage(unsigned char **payload, U32 &size)
 U32 EEMPlayerInformation::ExportSize()
 {
     return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mValue) + sizeof(mOption)
-          + sizeof(mCitizenBonus) + sizeof(mPlayer);
+          + sizeof(mPing) + sizeof(mPlayer);
 }
 
 char *EEMPlayerInformation::GetMessageLabel() const
@@ -2488,7 +2488,7 @@ void EEMPlayerInformation::ImportMessage(unsigned char *inPayloadPointer)
     IMPORT(mSelectionSerial);
     IMPORT(mValue);
     IMPORT(mOption);
-    IMPORT(mCitizenBonus);
+    IMPORT(mPing);
     IMPORT(mPlayer);
 }
 
@@ -2509,7 +2509,7 @@ void EEMFullPlayerInformation::ExportMessage(unsigned char **payload, U32 &size)
         EXPORT(mField_28);
         mName.Export(*payload + theLocation);
         theLocation += mName.GetExportSize();
-        EXPORT(mCitizenBonus);
+        EXPORT(mPing);
         EXPORT(mColor);
         EXPORT(mTeam);
         EXPORT(mCivilization);
@@ -2524,7 +2524,7 @@ void EEMFullPlayerInformation::ExportMessage(unsigned char **payload, U32 &size)
 U32 EEMFullPlayerInformation::ExportSize()
 {
     return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mType)
-          + sizeof(mField_28) + mName.GetExportSize() + sizeof(mCitizenBonus) + sizeof(mColor)
+          + sizeof(mField_28) + mName.GetExportSize() + sizeof(mPing) + sizeof(mColor)
           + sizeof(mTeam) + sizeof(mCivilization) + sizeof(mIsReady) + sizeof(mField_40)
           + sizeof(mField_42);
 }
@@ -2543,7 +2543,7 @@ void EEMFullPlayerInformation::ImportMessage(unsigned char *inPayloadPointer)
     IMPORT(mType);
     IMPORT(mField_28);
     theLocation += mName.Import(inPayloadPointer + theLocation);
-    IMPORT(mCitizenBonus);
+    IMPORT(mPing);
     IMPORT(mColor);
     IMPORT(mTeam);
     IMPORT(mCivilization);

@@ -19,6 +19,8 @@ public:
     S32 FUN_004d6c57(FSFileSpec &file);         // reads the table
     void FUN_004d6d09();                        // empties it
     float GetField_0(U32 row) const { return mRows[row].field_0; }
+    S32 GetField_10(U32 row) const { return mRows[row].field_10; }
+    S32 GetField_14(U32 row) const { return mRows[row].field_14; }
 
     std::vector<DbWorldRow> mRows;
 };

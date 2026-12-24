@@ -1244,9 +1244,9 @@ ASSERT_SIZE(EEMPayTribute, 0x28);
 // A player's setting in the lobby.
 class EEMPlayerInformation : public EEMessage {
 public:
-    EEMPlayerInformation(S32 option, S32 player, S32 value, float citizenBonus) : EEMessage(kEEMPlayerInformation)
+    EEMPlayerInformation(S32 option, S32 player, S32 value, float ping) : EEMessage(kEEMPlayerInformation)
     {
-        mCitizenBonus = citizenBonus;
+        mPing = ping;
         mValue = value;
         mOption = option;
         mPlayer = player;
@@ -1262,7 +1262,7 @@ public:
     virtual char *GetMessageLabel() const;
 
     S32 mOption;                    // an EEPlayerOption
-    float mCitizenBonus;            // for kPlayerOptionCitizenBonus
+    float mPing;            // for kPlayerOptionPing
     S32 mPlayer;
     S32 mValue;                     // for the others
 };
@@ -1277,7 +1277,7 @@ public:
         mPlayer = options.mPlayer;
         mType = options.mType;
         mName = options.mName;
-        mCitizenBonus = options.mCitizenBonus;
+        mPing = options.mPing;
         mColor = options.mColor;
         mTeam = options.mTeam;
         mCivilization = options.mCivilization;
@@ -1299,7 +1299,7 @@ public:
     UWideString mName;
     S32 mType;
     S32 mField_28;
-    float mCitizenBonus;
+    float mPing;
     S32 mPlayer;
     S32 mColor;
     S32 mTeam;
@@ -2075,7 +2075,7 @@ ASSERT_SIZE(EEMUnselectAllUnits, 0x10);
 // A player's ping, for the lobby.
 class EEMUpdatePingStat : public EEMessage {
 public:
-    EEMUpdatePingStat(unsigned char player, S32 ping)
+    EEMUpdatePingStat(unsigned char player, float ping)
         : EEMessage(kEEMUpdatePingStat), mPlayer(player), mPing(ping) {}
     EEMUpdatePingStat(unsigned char *payload) { ImportMessage(payload); }
 
@@ -2087,7 +2087,7 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const;
 
-    S32 mPing;
+    float mPing;
     unsigned char mPlayer;
 };
 

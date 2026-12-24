@@ -16,6 +16,8 @@ public:
 
     static S32 Create(FSFileSpec &file);
     static void DeleteAll();
+    static U32 FUN_00525763() { return DAT_008cf528.size(); }
+    static EEGameVariant *Get(U32 index) { return DAT_008cf528[index]; }
 
 private:
     float mField_6c;
