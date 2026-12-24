@@ -2,6 +2,7 @@
 #ifndef LLE_TSLOCKABLE_H
 #define LLE_TSLOCKABLE_H
 
+#include "../common/StaticAssert.h"
 #include "ErrorSystem.h"
 #include "LLEApi.h"
 #include "TSScheduler.h"
@@ -23,5 +24,7 @@ public:
 private:
     TSReadWriteLock *mLock;
 };
+
+ASSERT_SIZE(TSLockable, 0x8);
 
 #endif

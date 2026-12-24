@@ -3,6 +3,7 @@
 #ifndef LLE_TSLOCKS_H
 #define LLE_TSLOCKS_H
 
+#include "../common/StaticAssert.h"
 #include "LLEApi.h"
 
 #ifndef PORT
@@ -62,5 +63,9 @@ private:
     TSEvent *mCanRead;
     long mReadLockCount;
 };
+
+ASSERT_SIZE(TSCriticalSection, 0x20);
+ASSERT_SIZE(TSEvent, 0x8);
+ASSERT_SIZE(TSReadWriteLock, 0x10);
 
 #endif
