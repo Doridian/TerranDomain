@@ -7,7 +7,8 @@ goes in ignored directories (`dump/`, `build/`), never in the repository
 
 Addresses are `module:address` (`config/modules.tsv`). So far: the `.ssa`
 archives, their compression, where the game looks for a file, a survey of
-what the archives hold, and the `.dat` tables of the database.
+what the archives hold, the `.dat` tables of the database, textures, models
+and scenarios.
 
 ## The `.ssa` archives
 
@@ -149,10 +150,10 @@ section below have been read from the code.
 | `.tga` | `textures\` | 31 | 405 | 37,976,490 | 26,501,622 | plain TGA, uncompressed true colour |
 | `.cem` | `models\` | 730 | 136 | 102,954,611 | 59,292,654 | models: `SSMF`, then a version; see "Models" below |
 | `.dat` | `db\` | 39 | 39 | 15,344,965 | 837,143 | the database's tables: a u32 count, then rows |
-| `.civ` | `civilizations\` | 21 | 23 | 3,338 | 3,207 | ready-made civilizations: a string, a u32 count, u32 ids |
+| `.civ` | `civilizations\` | 21 | 23 | 3,338 | 3,207 | ready-made civilizations: see "Scenarios" below |
 | `.tai` | `unit ai scripts\` | 58 | 72 | 135,366 | 59,146 | text with `//` comments |
-| `.scn` | `scenarios\` | 37 | 26 | 14,245,072 | 12,790,141 | scenarios: a u32, the file's size less 4, then strings; `PK01` blocks inside |
-| `.txt` | `campaigns\` | 5 | 4 | 1,740 | 1,438 | the campaign's scenarios in order: strings, each with a u32 length |
+| `.scn` | `scenarios\` | 37 | 26 | 14,245,072 | 12,790,141 | scenarios: the map, its objects and triggers; see "Scenarios" below |
+| `.txt` | `campaigns\` | 5 | 4 | 1,740 | 1,438 | the campaign's scenarios in order; see "Scenarios" below |
 | `.mp3` | `sounds\` | 1120 | 606 | 224,960,439 | 221,772,925 | MP3, some with an ID3 tag |
 | `.wav` | `sounds\` | 758 | 122 | 25,031,567 | 19,305,628 | RIFF WAVE |
 | `.jpg` | `scenarios\` | 42 | 30 | 48,234,871 | 48,233,035 | JPEG: the scenarios' pictures |
@@ -160,16 +161,14 @@ section below have been read from the code.
 | `.scc` | `civilizations\`, `unit ai scripts\` | 2 | 0 | 1,328 | 855 | Visual SourceSafe's own files, shipped by mistake |
 
 There is no separate terrain format in the archives: terrain textures are
-`.sst` and its tables `.dat`, so the height map must be in the `.scn`.
+`.sst` and its tables `.dat`, and the height map is in the `.scn`.
 
 ### Which look easy next
 
 1. **`.dat`.** Done: see "The `.dat` tables" below.
 2. **`.sst` and `.cem`.** Done: see "Textures" and "Models" below.
-3. **`.civ` and `.txt`.** Trivial, once the ids are known from the tables.
+3. **`.civ`, `.txt` and `.scn`.** Done: see "Scenarios" below.
 4. **`.tai`.** Text; the work is the parser's grammar.
-5. **`.scn`.** Last: large, compressed in parts, and it needs the objects'
-   own save code.
 
 ## The `.dat` tables
 
@@ -424,3 +423,204 @@ of a cube (`GetQuantizedVersion`, lle:10047b6c): column * 246 + face * 41 +
 row, the faces in the order -x, -y, -z, x, y, z. Larger numbers mean none.
 Each material becomes two, without and with the triangles of `player color`,
 and a vertex used with different texture coordinates becomes several.
+
+## Scenarios: `.scn`
+
+37 in Empire Earth, 26 in The Art of Conquest. `tools/scn.py` describes
+them, dumps them as JSON and builds them again, and draws their maps.
+`make scn-check` takes every one apart field by field, follows its
+references and writes it back byte for byte, compression included.
+
+**A scenario is a saved game.** Both are written by the same function
+(ee:54086a, by way of ee:540aca): the save dialog calls it (ee:4b890f), a
+quick save (`EEAQuickSaveLoad`, ee:5952d3) and what sets up the scenario
+editor's default scenario `ScenDefault` (ee:65f6cd), and nothing in the file
+says which it was. Every scenario has just the sections that the game wants
+of a saved game (ee:5414d4), down to what the players have explored and the
+effects that were running. No saved game was at hand to try. One would hold
+things that no scenario does. The classes are read here as the code has
+them, but no file has tried these parts:
+
+- buildings a player remembers on a tile (`terrain`, below) and calamities
+  (ee:53d352): `scn.py` refuses a file with one
+- effects of a kind other than the eight that occur: refused too
+- every order of a unit but going somewhere and gathering, storms,
+  aircraft and their airfields, patrols, towns, improvements, groups, most of
+  what the computer players plan, dialogs and pending effects: described, but
+  untested
+
+### The container
+
+| part | what | code |
+| --- | --- | --- |
+| size | u32, the file's size less 4 | |
+| header | below | `EEPSaveGameHeader`, ee:53f67e |
+| sections | up to the end of the file, in the order the header lists | ee:54086a |
+
+Each section is an `FSChunk` (lle:1002103c): u32 0, u32 version, u32 tag,
+u32 size, then that many bytes, compressed as in the archives (`PK01`) under
+the same rule. The tag says which persistent class wrote it (ee:534b1f), and
+the section is what the class's `Save` writes, with nothing around it. All 63
+files have the same eleven, in this order:
+
+| tag | class | in `scn.py` | what |
+| --- | --- | --- | --- |
+| 1 | `EEPChecksum`, ee:53d67e | `checksums` | a bool, then names with a u32 each |
+| 2 | `EEPTGeneric<unsigned long>` | `number` | a u32 |
+| 4 | `EEMap`, ee:5138c9 | `terrain` | below |
+| 3 | `EEPTRestorable<GE3DPoint>` | `view` | a point |
+| 6 | `EEScenarioManager`, ee:5a4aca | `manager` | triggers, below |
+| 10 | `EEEffectManager`, ee:4fc803 | `effects` | running effects: fire, smoke, farms' fields |
+| 12 | `EEEnvironmentManager`, ee:5243ad | `environment` | storms, colours |
+| 5 | `EEPPlayerHelper` | `players` | the players and all objects, below |
+| 7 | `EEPWorldHelper`, ee:53feb8 | `world` | teams and settings |
+| 8 | `EEPMultiplayerHelper`, ee:53ead5 | `multiplayer` | settings |
+| 11 | `EEPCalamityHelper`, ee:53d352 | `calamities` | two counts, both 0 everywhere |
+
+The version is Empire Earth's own, 231 (ee:5404a1), in all of its files and
+in five of the lessons that The Art of Conquest ships again; its others have
+248, 249 and 250. Empire Earth refuses anything newer than its own
+(ee:5414d4). From 248 on some classes write more, at the end of what they
+wrote before or as one entry more for the fifteenth epoch; `scn.py` names
+those fields `aoc_` and the offset in EE-AOC.exe's class.
+
+The header has the scenario's name and description, the version, the
+players' names, the date it was saved, 16 slots of settings, some forty more
+settings (ee:525538, ee:5248d5), the list of tags, and seven names of
+pictures, sounds and films (ee:5b571e), a copy of the scenario manager's.
+
+### Terrain
+
+The map is a rectangle of `width` by `height` tiles that stands on a corner
+in a square of `width + height`. x and y, for tiles as for objects, count in
+that square. Row y has the tiles from
+`max(height - 1 - y, y - height)` to
+`min(height + y, 2 * width + height - 1 - y)`, neither past the square; the
+tiles' corners have one row and one column more (`rows` in `scn.py`;
+ee:518b88, lle:1003f4dd).
+
+| part | what | code |
+| --- | --- | --- |
+| width, height, players | i32, i32, u32: 17 players | ee:519136 |
+| each tile | f32 height, 2 bytes a player (rounded up to 4) that are 0 but for one file, and a u32 count of the buildings remembered on it | `RTSTile` ee:519ff7, `EETile` ee:516d6b |
+| width, height | again, for the mesh | `GETerrainMesh::Save`, lle:1003f757 |
+| each tile | u8 terrain, a row of `dbterrain`; u8 water | |
+| each corner | f32 height, u8 colour | |
+| | u32, handed on with the water (`field_17c6dc`): 0 in 17 files, a large number in the others | |
+| default terrain | u32, a row of `dbterrain` | ee:5138c9 |
+| | two u32, 0 everywhere | |
+
+- **The heights that count are the corners'.** Water stands at height 0: a
+  corner below it is under water. A tile's own height is the mean of its
+  corners' or the lowest of them, but for 1407 of the 2 million tiles.
+- **water** is 0 on land and 1 under water. An odd number from 3 to 31
+  marks a shore, a tile with corners on both sides. 128 is on 88,615 tiles of
+  dry land; why isn't known.
+
+### Players and objects
+
+A u32 17, two u32 (the second is the local player), then 17 players: player
+0 is the world, which owns the trees, rocks and animals. Each is an i32 kind,
+0 human or 1 computer, an `EEPlayer` (ee:55aaa8) and, for a computer
+player, its plans (`EEComputerPlayer`, ee:43ded9, and the `EECP` classes).
+Most of a player's fields have no name yet. Those that do: `name`, `color`,
+the `tech_tree` with each tech by its `dbtechtree.id` and the `epoch`, the
+`civ` with the same ids as a `.civ` (below), and `units`.
+
+`units` is a hash table of 128 lists; an object is in list `id % 128`
+(ee:55fe79). 231,912 objects in all 63 files:
+
+| field | type | |
+| --- | --- | --- |
+| dbobject | u32 | what it is: a row of `dbobjects`, a live one for every object |
+| saved | bool | false for 2759, which are nothing but the two fields so far |
+| complex | bool | an `EEComplexUnit` (ee:5e6c29): it moves, fights or was built. Else an `EEUnit` (ee:616ebf), a tree or the like |
+| x, y | i32 | the tile; -10000 when it isn't on the map |
+| id | u32 | its own, unique in the file. References to objects are ids |
+| resource, amount | u32, i32 | what it holds to be gathered: 2 to 6 for the resources (ee:5b6fa0) |
+| health | f32 | the part it has left of its hit points (ee:616ebf) |
+
+A complex object goes on with some 130 fields and its orders
+(`RTSUnitGoal`, by kind ee:62841c).
+
+### Triggers
+
+`EEScenarioManager` holds lists of five things. Each has a name that the
+editor's user gave it, an id, and refers to others **by their place in the
+list**. In the lists of conditions, effects and objects place 0 is the game's
+own "none", and in that of areas so are 0 and 1; these aren't in the file
+(ee:59f9a8, ee:5a4aca), so place 1, or 2, is the file's first.
+
+| list | files' | what | code |
+| --- | --- | --- | --- |
+| triggers | 4052 | conditions and effects | `EESMTrigger`, ee:5b99ae |
+| conditions | 8399 | one test | `EESMCondition`, ee:5ab0e4 |
+| effects | 14,628 | one thing to do | `EESMEffect`, ee:5af9ec |
+| objects | 7322 | a description that finds objects | `EESMObject`, ee:5b7e6c |
+| areas | 2433 | a rectangle or a point | `EESMArea`, ee:5aa4da |
+
+Every 500 ms the game goes through all triggers (ee:5a1ed2, ee:5b93b0):
+
+- Only an `enabled` one is looked at. Its conditions are taken in order, each
+  perhaps `negated`; `connective` joins a condition to the next: 1 and, 2 or,
+  0 the last (ee:5b95aa).
+- If they hold, and have for `hold_seconds`, it is `fired`, and unless it
+  `repeats` no longer enabled.
+- Its effects follow, each after `delay_seconds`. Where the effects'
+  connective is 2, or, one of the groups is picked at random.
+
+A condition's `kind` (ee:5aa80b):
+
+| kind | true when |
+| --- | --- |
+| 0 | always |
+| 1 | `object` finds something |
+| 2 | a player's `quantity` (ee:5aacc4: resources, counts and so on) stands in `comparison` to `value` or to another player's: 0 <, 1 <=, 2 =, 3 >=, 4 > |
+| 3 | a player has the `tech`, or reached the epoch if it's below 14 |
+| 4 | the `trigger` is enabled, or has fired |
+| 5 | a player's `relation` to another is this one |
+| 6 | the time played is between `time_from` and `time_to` seconds, the hour of the day has come, or the game has this `difficulty` |
+| 7 | the last chat line contains `chat`, in whatever case |
+
+An effect has a `kind` too (ee:5ad29b), and for each kind a field that
+says which action:
+
+| kind | on | field | actions told apart so far |
+| --- | --- | --- | --- |
+| 1 | objects | `object_action`, 0 to 12 | 0 creates `object` for `players` (ee:5acd49) |
+| 2 | players | `player_action`, 0 to 11 | 5 gives the `tech` |
+| 3 | `trigger` | `trigger_action` | 0 enable, 1 disable, 2 set fired, 3 unset it |
+| 4 | the screen | `text_action` | 0 play `sound`; 1 add `objective` to one of three lists, or start it afresh; 2 and 3 show `text`, 2 with `object` as the speaker, for `text_seconds` |
+| 5 | the world | `world_action`, 0 to 6 | 0 sets the time of day |
+| 6 | computer players | `computer_action`, 0 to 6 | |
+
+An object (ee:5b5cae) is either a list of ids, `units`, or found afresh:
+those of `players` that are a `dbobject` or of a `type`, `among_object`,
+`in_area`, within `distance` of `near_object`, with a `property`
+(ee:5b6fa0; 0 health, 2 to 6 resources) from `range_from` to `range_to`; and
+between `count_from` and `count_to` of them. A `type` (ee:5b58a3) is 0 for
+any; 1 to 14, one more than an epoch; 15 to 71, 15 more than a row of
+`dbfamily`; 72 to 112, not found yet; from 113 on, 113 more than a row of
+`dbunitset`. In the expansion's own files, with an epoch more, all but the
+first are one higher.
+
+`scn.py check` follows 251,138 references. All of these lead somewhere: a
+trigger's conditions and effects, the areas, objects and triggers these name,
+and their techs. The exceptions are 5 effects whose `object` is past the end,
+1601 ids in the objects' lists that no object has, presumably deleted ones,
+and 19 techs of players.
+
+Open: most fields of the players, complex objects and computer players; the
+other actions; an object's `type` from 72 to 112.
+
+### `.civ` and the campaigns' `.txt`
+
+`civilizations\*.civ`, 21 and 23, is a name, a u32 length without the usual
+terminating zero and the bytes; then a u32 count and that many u32, 11 to 19
+of them: the bonuses the civilization has bought. The same ids are in the
+players' `civ`. Below 1766 they fall into groups of 64; the table they belong
+to hasn't been found.
+
+`campaigns\*.txt`, 5 and 4, has the file names of the campaign's scenarios
+in the order they are played, as strings to the end of the file (the name
+`ScenarioList.txt`, ee:6729ec).

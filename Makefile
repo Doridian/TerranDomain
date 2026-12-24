@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check scn-check
 
 all: check
 
@@ -103,6 +103,11 @@ sst-check:
 
 cem-check:
 	$(PY) tools/cem.py check
+
+# every scenario (.scn), civilization (.civ) and campaign's list (.txt) in orig/'s archives taken apart field by
+# field, its objects, terrain and triggers' references followed, and written back byte for byte (docs/FORMATS.md)
+scn-check:
+	$(PY) tools/scn.py check
 
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
