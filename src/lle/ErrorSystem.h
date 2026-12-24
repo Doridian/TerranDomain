@@ -21,6 +21,7 @@ enum {
     kErrorRunning = 5,          // a timer can't be changed while it runs
     kErrorIsOpen = 5,
     kErrorNoMoreFiles = 7,
+    kErrorNotSent = 7,          // a message was dropped
     kErrorNoMemory = 8,
     kErrorIncomplete = 9,       // fewer bytes than asked for
     kErrorFailed = 9,

@@ -1131,7 +1131,12 @@ bool NEMWorldDatabaseChecksumResponse::IsResponse(NEMessage *)
 
 U32 NEMXferMessage::ExportSize()
 {
-    return StaticExportSize();
+    return kHeaderSize + sizeof(unsigned char) + sizeof(U32) + sizeof(mData);
+}
+
+U32 NEMXferMessage::StaticExportSize()
+{
+    return kHeaderSize + sizeof(unsigned char) + sizeof(U32) + sizeof(((NEMXferMessage *)NULL)->mData);
 }
 
 void NEMXferMessage::ExportMessage(unsigned char **payload, U32 &size)

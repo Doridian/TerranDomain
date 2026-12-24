@@ -44,7 +44,9 @@ enum NEMessageType {
 // Whom a message is for, or from, when it's no player's slot.
 enum {
     kNESlotServer = 0xfe,
-    kNESlotAll = 0xff
+    kNESlotAll = 0xff,
+    // no slot. The original's name (in a condition that ESVerify gets)
+    knessPlayerSlotNotAvailable = 0xff
 };
 
 class LLE_API NEMessage : public UReferenceCounter {

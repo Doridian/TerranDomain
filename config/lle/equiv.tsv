@@ -18,6 +18,7 @@
 100468a9	GETransformation::Apply(const GETransformation &, GETransformation &)	tested	the order of a few loads and integer instructions; the same sums in the same order
 100470ec	GETransformation::SetOrientationRPY	tested	the two products of one sum are computed in the other order
 100471de	GETransformation::SetOrientationRYP	tested	the two products of one sum are computed in the other order
+10052903	NESynchronousClient::ProcessUserInputMessage	read	the same instructions; the test of the throttle and the guaranteed branch come after the rest in the original
 1005779c	PIMInitialize	read	the same code: the empty function it registers is folded by the linker with libjpeg's null_method
 1005e7fa	TMInitialize	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): the counter's flag is always cleared, the code behind it is still there
 1005e868	TMPoll::TMPoll	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): a jump past the performance counter's branch, and nops

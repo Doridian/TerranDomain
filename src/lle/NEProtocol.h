@@ -20,6 +20,12 @@ class TSEvent;
 class UString;
 class UWideString;
 
+// What Connect and Publish are asked for (Winsock's SOCK_STREAM and SOCK_DGRAM)
+enum {
+    kProtocolStream = 1,
+    kProtocolDatagrams = 2
+};
+
 class LLE_API NEProtocol {
 public:
     static U32 GetCount() { return sProtocols.size(); }

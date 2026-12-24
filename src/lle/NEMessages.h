@@ -681,6 +681,14 @@ private:
 
 ASSERT_SIZE(NEMWorldDatabaseChecksumResponse, 0x14);
 
+// What a NEMXferMessage is, and a NEMXferStatus says about a file
+enum {
+    kXferHeader = 0,        // the transfer's ID, the file's, its name
+    kXferData = 1,
+    kXferEnd = 2,
+    kXferAborted = 3
+};
+
 // A piece of a file. The payload always has all of mData.
 class LLE_API NEMXferMessage : public NEMessage {
 public:
@@ -704,7 +712,7 @@ public:
     unsigned char *GetData() const { return (unsigned char *)mData; }
     U32 GetDataSize() const { return mDataSize; }
     unsigned char GetID() const { return mID; }
-    static U32 StaticExportSize() { return kHeaderSize + sizeof(unsigned char) + sizeof(U32) + 1024; }
+    static U32 StaticExportSize();
 
 private:
     unsigned char mData[1024];
