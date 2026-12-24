@@ -52,3 +52,6 @@
 10036844	GERhombus::ComputeRotation	read	GE2DPoint's constructor is a call in the original's four inlined corners, inline in ours: the same points in the same order
 10045ad5	GETextureManager::RefreshAllTextures	read	the vector's last operator[]s are calls in the original, inline in ours, and a loop's first test isn't joined with the if before it: the same calls in the same order
 100449b3	GETexture::Load	read	one fstp and the load of a vtable come before five pushes instead of after them: nothing else differs
+10005868	GEModelManager::GEModelManager(const GEModelManager &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
+10032169	GEModel::Verify	read	the store of the loop's counter comes two instructions earlier: nothing else differs
+10030d54	GEModel::AllocateInternalData	read	the blocks for the failures are laid out in another order, and so which register holds zero: read block by block, the same calls, tests and stores

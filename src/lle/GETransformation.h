@@ -14,7 +14,6 @@ public:
     GETransformation(bool) {}           // nothing set
     GETransformation(const float elements[4][4]);
     GETransformation(const GETransformation &other);
-    ~GETransformation() {}
 
     GETransformation &operator=(const GETransformation &other);
     bool operator==(const GETransformation &other);
