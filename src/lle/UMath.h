@@ -1,0 +1,32 @@
+// The engine's mathematics (from lle's exports): quick and rough ones, and the
+// processor's precision.
+#ifndef LLE_UMATH_H
+#define LLE_UMATH_H
+
+#include "LLEApi.h"
+
+#include <math.h>
+
+LLE_API float UMArcCos(float cosine);
+LLE_API float UMArcTan(float tangent);
+LLE_API float UMArcTan2(float y, float x);
+LLE_API float UMCos(float angle);
+LLE_API float UMTan(float angle);
+
+// a x^2 + b x + c = 0; false when a and b are 0. Doesn't look for roots of
+// negative numbers.
+LLE_API bool UMQuadraticEquation(float a, float b, float c, float &first, float &second);
+
+// the flags of _controlfp
+LLE_API U32 UMGetFloatingPointPrecision();
+LLE_API U32 UMGetFloatingPointRoundingMode();
+LLE_API void UMSetFloatingPointPrecision(U32 precision);
+LLE_API void UMSetFloatingPointRoundingMode(U32 mode);
+
+class LLE_API UMFastMath {
+public:
+    static void BuildSqrtTable() {}     // there was a table once
+    static float Sqrt(float value) { return (float)sqrt(value); }
+};
+
+#endif

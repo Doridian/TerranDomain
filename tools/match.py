@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD", "/GR"]     # docs/DECOMPILING.md
+FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD", "/GR", "/D_MBCS", r"/I..\dinkum"]     # docs/DECOMPILING.md
 DEFINES = {"lle": ["/DLLE_BUILD"]}
 
 

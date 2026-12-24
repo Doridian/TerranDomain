@@ -1,0 +1,21 @@
+// A stand-in for the <algorithm> of Dinkumware's library for VC++ (2.33):
+// ours, see vector.
+#ifndef DINKUM_ALGORITHM
+#define DINKUM_ALGORITHM
+
+#include "memory.inl"
+
+namespace std {
+
+template <class In, class T>
+inline In find(In first, In last, const T &value)
+{
+    for (; first != last; ++first)
+        if (*first == value)
+            break;
+    return first;
+}
+
+}
+
+#endif

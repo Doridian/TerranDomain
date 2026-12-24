@@ -396,6 +396,11 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         note = " (no size in the map: ours used)"
     else:
         note = ""
+        # the map ends a function at a call it takes not to return (abort,
+        # ExitThread): the rest is up to the next function
+        if size < len(ours_code) and not any(addr < a < addr + len(ours_code) for a in exe.sizes) \
+                and exe.read(addr + size, len(ours_code) - size) == ours_code[size:]:
+            size = len(ours_code)
     orig_code = exe.read(addr, size)
 
     where: dict[str, int] = {}      # a name in the original's text: its address

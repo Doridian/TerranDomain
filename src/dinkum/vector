@@ -1,0 +1,165 @@
+// A stand-in for the <vector> of Dinkumware's library for VC++ (2.33), which
+// the original was compiled with; ours, written from what the compiled code
+// does (docs/DECOMPILING.md, "The STL"). VC6's own <vector> has pointers for
+// iterators; this one has a class. Only for matching: the port uses the
+// standard library's.
+#ifndef DINKUM_VECTOR
+#define DINKUM_VECTOR
+
+#include "memory.inl"
+
+namespace std {
+
+template <class T, class Pointer, class Reference>
+class vector_iterator {
+public:
+    vector_iterator() {}
+    explicit vector_iterator(Pointer pointer) : current(pointer) {}
+    vector_iterator(const vector_iterator<T, T *, T &> &other) : current(other.base()) {}
+
+    Pointer base() const { return current; }
+    Reference operator*() const { return *current; }
+    Pointer operator->() const { return &**this; }
+    vector_iterator &operator++() { ++current; return *this; }
+    vector_iterator operator++(int) { vector_iterator before = *this; ++current; return before; }
+    vector_iterator &operator--() { --current; return *this; }
+    vector_iterator operator--(int) { vector_iterator before = *this; --current; return before; }
+    vector_iterator &operator+=(ptrdiff_t count) { current += count; return *this; }
+    vector_iterator operator+(ptrdiff_t count) const { vector_iterator moved = *this; return moved += count; }
+    vector_iterator &operator-=(ptrdiff_t count) { current -= count; return *this; }
+    vector_iterator operator-(ptrdiff_t count) const { vector_iterator moved = *this; return moved -= count; }
+    Reference operator[](ptrdiff_t index) const { return *(*this + index); }
+    bool operator==(const vector_iterator &other) const { return current == other.current; }
+    bool operator!=(const vector_iterator &other) const { return !(*this == other); }
+    bool operator<(const vector_iterator &other) const { return current < other.current; }
+    ptrdiff_t operator-(const vector_iterator &other) const { return current - other.current; }
+
+protected:
+    Pointer current;
+};
+
+template <class T, class Allocator = allocator<T> >
+class vector {
+public:
+    typedef size_t size_type;
+    typedef vector_iterator<T, T *, T &> iterator;
+    typedef vector_iterator<T, const T *, const T &> const_iterator;
+
+    explicit vector(const Allocator &from = Allocator()) : mAllocator(from) { Buy(0); }
+    vector(const vector &other) : mAllocator(other.mAllocator)
+    {
+        if (Buy(other.size()))
+            mLast = Copy(other.begin(), other.end(), mFirst);
+    }
+    ~vector() { Tidy(); }
+
+    vector &operator=(const vector &other);
+
+    iterator begin() { return iterator(mFirst); }
+    const_iterator begin() const { return const_iterator(mFirst); }
+    iterator end() { return iterator(mLast); }
+    const_iterator end() const { return const_iterator(mLast); }
+
+    size_type size() const { return mFirst == 0 ? 0 : mLast - mFirst; }
+    size_type capacity() const { return mFirst == 0 ? 0 : mEnd - mFirst; }
+    size_type max_size() const { size_type count = (size_type)(-1) / sizeof(T); return 0 < count ? count : 1; }
+    bool empty() const { return size() == 0; }
+
+    T &operator[](size_type index) { return *(begin() + index); }
+    const T &operator[](size_type index) const { return *(begin() + index); }
+    T &front() { return *begin(); }
+    const T &front() const { return *begin(); }
+    T &back() { return *(end() - 1); }
+    const T &back() const { return *(end() - 1); }
+
+    void reserve(size_type count);
+    void resize(size_type count) { resize(count, T()); }
+    void resize(size_type count, T value)
+    {
+        if (size() < count)
+            insert(end(), count - size(), value);
+        else if (count < size())
+            erase(begin() + count, end());
+    }
+
+    void push_back(const T &value) { insert(end(), value); }
+    void pop_back() { erase(end() - 1); }
+
+    iterator insert(iterator where, const T &value)
+    {
+        size_type offset = size() == 0 ? 0 : where - begin();
+        insert(where, (size_type)1, value);
+        return begin() + offset;
+    }
+    void insert(iterator where, size_type count, const T &value);
+
+    iterator erase(iterator where)
+    {
+        copy(where + 1, end(), where);
+        Destroy(mLast - 1, mLast);
+        --mLast;
+        return where;
+    }
+    iterator erase(iterator first, iterator last)
+    {
+        if (first != last) {
+            T *newLast = copy(last, end(), first).base();
+            Destroy(newLast, mLast);
+            mLast = newLast;
+        }
+        return first;
+    }
+    void clear() { erase(begin(), end()); }
+
+private:
+    bool Buy(size_type count)
+    {
+        mFirst = 0;
+        mLast = 0;
+        mEnd = 0;
+        if (count == 0)
+            return false;
+        mFirst = (T *)operator new(count * sizeof(T));
+        mLast = mFirst;
+        mEnd = mFirst + count;
+        return true;
+    }
+    void Tidy()
+    {
+        if (mFirst != 0) {
+            Destroy(mFirst, mLast);
+            operator delete(mFirst);
+        }
+        mFirst = 0;
+        mLast = 0;
+        mEnd = 0;
+    }
+    void Destroy(T *first, T *last)
+    {
+        for (; first != last; ++first)
+            first->~T();
+    }
+    T *Copy(const_iterator first, const_iterator last, T *to)
+    {
+        for (; first != last; ++to, ++first)
+            new ((void *)to) T(*first);
+        return to;
+    }
+
+    Allocator mAllocator;
+    T *mFirst;
+    T *mLast;
+    T *mEnd;
+};
+
+template <class In, class Out>
+inline Out copy(In first, In last, Out to)
+{
+    for (; first != last; ++to, ++first)
+        *to = *first;
+    return to;
+}
+
+}
+
+#endif
