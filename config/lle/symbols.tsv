@@ -354,3 +354,5 @@
 10097058	data	extend_test	libjpeg 6b, jdhuff.c: what decode_mcu refers to
 10097098	data	extend_offset	libjpeg 6b, jdhuff.c: what decode_mcu refers to
 10097218	data	base_dither_matrix	libjpeg 6b, jquant1.c: what make_odither_array refers to
+100d9130	data	sCosines	our name: the table UMCos reads its result from (UMCos matches with it): cosines of 0 to pi in 16384 steps
+100e9134	data	sArcCosines	our name: the table UMArcCos reads its result from: arc cosines of 0 to 1 in 32768 steps

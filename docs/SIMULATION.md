@@ -369,8 +369,9 @@ civilization (00524ebb) and the end of a tick, and what it was for isn't clear.
   rounded to nearest; `UMArcCos` one of 32768 (lle:100e9134), a series above
   0.9995; `UMArcTan2` is `sqrt` and `UMArcCos`; `UMTan` is two `UMCos`;
   `UMArcTan` a series. The tables are data in the DLL, printed with six
-  decimals: they must be **read from the player's file or reproduced by rounding
-  to six decimals, not computed** with full precision.
+  decimals: not to be computed with full precision. `src/lle/UMathTables.h`
+  computes them as the original's developers did, all bits the same
+  (docs/DECOMPILING.md, "The maths tables").
 - `sqrt` is `msvcrt`'s, correctly rounded, so any IEEE `sqrt` will do. `pow` has
   one user in `ee`, 0051da2d (the camera's code); `log` one in `lle`, sound.
 - **Two conversions to integers.** `ee`'s `_ftol` (0053ba92) truncates. Inline

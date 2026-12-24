@@ -12,12 +12,13 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:004d4647 | `dbrandommap` is loaded wrongly: the header's value 10 is taken for the number of rows. The table seems unused ([FORMATS.md](FORMATS.md)) | code |
 | start-up | The game quits when there is no sound device ([RUNNING.md](RUNNING.md)) | seen |
 | ee:0052823c | Full screen only: the flag is set to 1 in the code, and no setting changes it | code |
-| lle:1001ed7f (`FSArchive::ListFiles`) | Never goes on to the next file: an endless loop, also for `FSPath::ListFiles`, if an archive has a file in it | code |
+| lle:1001ed7f (`FSArchive::ListFiles`) | Never goes on to the next file: an endless loop, also for `FSPath::ListFiles`, if an archive has a file in it | seen (`make difftest`) |
 | lle:10023edb (`FSPath::GetFileArchiveStatus`) | Always returns false, found or not | code |
 | lle:1002152b (`FSDebugFile::ReadText(unsigned char &)`) | Reads with `%u`, an `int`'s format, into a byte on the stack | code |
 | lle:100218b8 (`FSDebugFile::WriteText`) | Never sets how much it wrote | code |
 | lle:1001c2a6 (reads `Filter.txt`) | Lines that start with `;` aren't skipped: the character is taken for a length | code |
 | lle:1007e5ac (`UReferenceCounter::GetBucketMap`) | Always returns 0 | code |
+| lle:100602a8 (`U2DSparseArrayPointContainer::Insert`) | A point to the left of the first one is dropped without a word if its x is 0 or less; to the right of it any x goes | seen (`make difftest`) |
 | `UList::SetPoolSize`, `DumpPoolStats` | Work on a pool that nothing else uses | code |
 | ee:005f0fe9 (in 005f0f7e), aoc:005ff2e8 | The check that should have idle units look around only every 350 ms is the wrong way round: `Idle` is evaluated while the 350 ms *haven't* passed. So it's evaluated every tick, and a unit whose evaluation pauses for longer than that stays blind in `Idle` until something else changes its state ([UNITAI.md](UNITAI.md)) | code |
 | ee:004ac207 (`EECCTeleport`) | A way into the bug above: the calamity suspends the unit's script and resumes it without entering `Idle` again (ee:005ef8a8 does that only for a unit with a goal). An idle unit that was teleported should then ignore enemies until it's ordered or hit. How long the suspension lasts wasn't measured | code, the effect not seen |

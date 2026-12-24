@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck objects objects-check sst-check cem-check scn-check tai-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match difftest libs-check dat-check typecheck objects objects-check sst-check cem-check scn-check tai-check
 
 all: check
 
@@ -87,6 +87,11 @@ ssa-extract:
 # each matches, or is in config/<module>/equiv.tsv with the reason (SRC="UString" for some files)
 match:
 	$(PY) tools/match.py $(SRC) $(if $(V),-v)
+
+# our functions run against the original's with the same inputs (tests/, docs/DECOMPILING.md); PROVE=1 changes
+# our code to see that the tests notice (NAME="UMArcCos" for some functions, V=1 to list what lives)
+difftest:
+	$(PY) tools/difftest.py $(NAME) $(if $(PROVE),--prove) $(if $(V),-v)
 
 # the open-source libraries in ee and lle built with VC6, against the module's copies
 libs-check:

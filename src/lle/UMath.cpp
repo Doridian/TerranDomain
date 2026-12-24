@@ -3,51 +3,12 @@
 #include <float.h>
 
 #include "UFloat.h"
-
-// The tables' values are rounded to six decimals.
-#define PI 3.1415927f
-
-enum {
-    kArcCosines = 32768,        // of a cosine of 1
-    kCosines = 16384            // of an angle of pi
-};
+#include "UMathTables.h"
 
 static const float kAngleToIndex = kCosines / PI;
 static const float kThird = 1.0f / 3.0f;
 static const float kFifth = 1.0f / 5.0f;
 static const float kSeventh = 1.0f / 7.0f;
-
-#ifdef PORT
-#include <stdio.h>
-#include <stdlib.h>
-
-static float RoundToSixDecimals(float value)
-{
-    char text[32];
-    snprintf(text, sizeof(text), "%.6f", value);
-    return (float)atof(text);
-}
-
-static struct Tables {
-    Tables()
-    {
-        for (int i = 0; i <= kArcCosines; i++)
-            mArcCosines[i] = RoundToSixDecimals((float)acos((double)i / kArcCosines));
-        // 198 of the original's differ from these in the last decimal
-        for (int i = 0; i <= kCosines; i++)
-            mCosines[i] = RoundToSixDecimals((float)cos((double)((float)i / (kCosines / PI))));
-    }
-
-    float mArcCosines[kArcCosines + 1];
-    float mCosines[kCosines + 1];
-} sTables;
-
-#define sArcCosines sTables.mArcCosines
-#define sCosines sTables.mCosines
-#else
-extern const float sArcCosines[kArcCosines + 1];
-extern const float sCosines[kCosines + 1];
-#endif
 
 float UMArcCos(float cosine)
 {

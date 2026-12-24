@@ -112,7 +112,7 @@ def save_table(mod: str, rows: list[Row]) -> None:
         print(f"hook: {path.relative_to(ROOT)} written, {len(rows)} functions")
 
 
-def equivalents(mod: str) -> dict[int, str]:
+def equivalents(mod: str) -> dict[int, match.Equivalent]:
     return match.equivalents(modules.CONFIG / mod / "equiv.tsv")
 
 

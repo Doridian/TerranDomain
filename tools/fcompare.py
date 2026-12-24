@@ -28,6 +28,7 @@ Then:
              in the original, or a constant (a string, a float) has another
              value: check it
   NN%        the instructions' similarity (difflib), for a near miss
+  data       not a function: a variable that starts with another value
 """
 from __future__ import annotations
 
@@ -476,6 +477,38 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
     return status, lines
 
 
+def compare_data(obj: Coff, exe: Exe) -> list[str]:
+    """The variables here that the module exports or config/symbols.tsv names as
+    data: a line for each that starts with other bytes than the original's.
+    Addresses in them aren't compared, nor the compiler's own tables."""
+    named = {s.name: s.address for s in symbols.load() if s.kind == "data"}
+    lines: list[str] = []
+    for s in obj.symbols.values():
+        if s.name.startswith(("??_", ".", "$", "__real@")) or s.cls not in (2, 3):
+            continue
+        address = exe.exported.get(key(s.name), named.get(s.name, named.get(plain(s.name))))
+        if address is None:
+            continue
+        if s.sec > 0 and not obj.sections[s.sec - 1].code:
+            section = obj.sections[s.sec - 1]
+            end = min([o.value for o in obj.symbols.values() if o.sec == s.sec and o.value > s.value],
+                      default=len(section.data))
+            ours, relocs = bytearray(section.data[s.value:end]), section.relocs
+        elif s.sec == 0 and s.value:        # not initialised: the linker's to place, this big
+            ours, relocs = bytearray(s.value), {}
+        else:
+            continue
+        original = bytearray(exe.read(address, len(ours)))
+        for at in relocs:
+            if s.sec > 0 and s.value <= at < s.value + len(ours):
+                ours[at - s.value:at - s.value + 4] = original[at - s.value:at - s.value + 4] = b"\0\0\0\0"
+        if ours != original:
+            at = next(i for i, (x, y) in enumerate(zip(ours, original)) if x != y) & ~3
+            lines.append(f"  data  {address:08x}  {plain(s.name)}: at +{at:x} the original starts with "
+                         f"{original[at:at + 8].hex()}, ours with {ours[at:at + 8].hex()}")
+    return lines
+
+
 def report(verdict: tuple[str, list[str]]) -> str:
     print("\n".join(verdict[1]))
     return verdict[0]
@@ -513,6 +546,9 @@ def main() -> int:
                 print(f"     -            {plain(fn[0])} (not exported, not in config/symbols.tsv)")
                 continue
             results.append(report(compare(obj, fn, exe, a, args.verbose)))
+        for line in compare_data(obj, exe):
+            print(line)
+            results.append("data")
     return 0 if results and all(r == "match" for r in results) else 1
 
 

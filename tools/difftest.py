@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Our functions run against the original's (make difftest).
+
+  tools/difftest.py [NAME...]   every test in tests/<module>/ ($TD_MODULE), or
+                                those of the functions named
+  --prove                       change our machine code, one instruction at a
+                                time, and see that the test notices: each
+                                function's count, and with -v those that live
+  -j N                          that many at a time (4)
+  --keep                        the program as it's built already
+
+The program (tests/difftest/, docs/DECOMPILING.md) loads the player's module
+from orig/ and has ours linked in, the same objects that match.py compares. It
+runs under Wine without a display. Fails if a test does, and if an entry of
+config/<module>/equiv.tsv says `tested` and no test passes for it, or `read`
+though one does. One that says `differs` has to: with 24 bits, not with 53.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import NamedTuple
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fcompare  # noqa: E402
+import match  # noqa: E402
+import modules  # noqa: E402
+import symbols  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+MOD = modules.current()
+BUILD = ROOT / "build" / "difftest" / MOD.name
+EXE = BUILD / "difftest.exe"
+TABLE = BUILD / "table.tsv"
+OURS = 0x400000                 # the program's image base, the linker's default
+LIBRARIES = ["kernel32.lib", "user32.lib", "advapi32.lib", "ole32.lib", "winmm.lib"]
+# what our sources import of Dinkumware's library, which comes with the game
+DINKUM = "LIBRARY sxlrt233.dll\nEXPORTS\n ?gPointerToAssertFunction@std@@3P6AXPBDK0@ZA\n"
+RESULTS = {0: "agree", 1: "DIFFER", 2: "can't run", 4: "CRASH", 5: "too long"}
+TIMEOUT = 150
+
+
+class Function(NamedTuple):
+    original: int               # 0: only we have it
+    ours: int                   # 0: only the original has it
+    mangled: str
+    plain: str
+
+
+# --- building --------------------------------------------------------------------
+
+def stale(out: Path, sources: list[Path]) -> bool:
+    return not out.exists() or any(s.stat().st_mtime > out.stat().st_mtime for s in sources)
+
+
+def build() -> bool:
+    BUILD.mkdir(parents=True, exist_ok=True)
+    src = ROOT / "src"
+    tests = ROOT / "tests"
+    shared = [p for d in (src / MOD.name, src / "common", src / "dinkum") for p in d.iterdir()
+              if p.is_file() and p.suffix != ".cpp"]
+    objects: list[Path] = []
+    # ours first: the linker takes the first copy of an inline function
+    jobs = [(cpp, match.object_path(MOD, cpp), shared) for cpp in sorted((src / MOD.name).glob("*.cpp"))]
+    headers = shared + [p for p in (tests / "difftest").iterdir() if p.suffix != ".cpp"]
+    jobs += [(cpp, BUILD / f"{cpp.stem}.obj", headers)
+             for d in (tests / "difftest", tests / MOD.name) for cpp in sorted(d.glob("*.cpp"))]
+    for cpp, out, needs in jobs:
+        objects.append(out)
+        if stale(out, [cpp, *needs]):
+            error = match.compile_source(MOD, cpp, out)
+            if error is not None:
+                print(f"{error}\ndifftest: {cpp.relative_to(ROOT)} doesn't compile")
+                return False
+    vc6 = str(ROOT / "tools" / "vc6.sh")
+    (BUILD / "sxlrt233.def").write_text(DINKUM)
+    subprocess.run([vc6, "lib", "/nologo", "/machine:ix86", "/def:sxlrt233.def", "/out:sxlrt233.lib"], cwd=BUILD,
+                   capture_output=True, check=True)
+    EXE.unlink(missing_ok=True)
+    r = subprocess.run([vc6, "link", "/nologo", "/subsystem:console", "/opt:noref", "/opt:noicf",
+                        "/force:unresolved", "/map:difftest.map", "/out:difftest.exe", *[os.path.relpath(o, BUILD) for o in objects], "sxlrt233.lib", *LIBRARIES],
+                       cwd=BUILD, capture_output=True, text=True)
+    # what our sources call but nobody has written yet is at address 0
+    missing = sorted(set(re.findall(r"unresolved external symbol (.*)", r.stdout)))
+    if missing:
+        (BUILD / "missing.txt").write_text("\n".join(missing) + "\n")
+        print(f"difftest: {len(missing)} functions or containers' members aren't there "
+              f"({(BUILD / 'missing.txt').relative_to(ROOT)}): a test that needs one crashes at 00000000")
+    if not EXE.exists():
+        print("\n".join(sorted(set(r.stdout.splitlines()))))
+        print("difftest: the program doesn't link")
+        return False
+    write_table()
+    return True
+
+
+def ours() -> dict[str, int]:
+    """Every symbol of our program by its mangled name: its address."""
+    out: dict[str, int] = {}
+    for line in (BUILD / "difftest.map").read_text(errors="replace").splitlines():
+        m = re.match(r"^ [0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ", line)
+        if m and int(m.group(2), 16) > OURS:
+            out.setdefault(m.group(1), int(m.group(2), 16))
+    return out
+
+
+def write_table() -> None:
+    """The functions and variables both sides have, for the program: found as the
+    comparer finds them, by the export table and config/."""
+    exe = fcompare.Exe()
+    named = {s.name: s.address for s in symbols.load()}
+    rows: list[Function] = []
+    done: set[str] = set()
+    for name, address in ours().items():
+        plain = fcompare.plain(name)
+        original = exe.exported.get(fcompare.key(name), named.get(name, named.get(plain)))
+        if original is not None:
+            rows.append(Function(original, address, name, plain))
+            done |= {name, plain}
+    for name, address in [*exe.exported.items(), *named.items()]:
+        if name not in done:
+            rows.append(Function(address, 0, name, fcompare.plain(name)))
+    TABLE.write_text(f"{MOD.base:08x}\n" + "".join(f"{r.original:08x}\t{r.ours:08x}\t{r.mangled}\t{r.plain}\n"
+                                                    for r in rows))
+
+
+def read_table() -> list[Function]:
+    rows = [line.split("\t") for line in TABLE.read_text().splitlines()[1:]]
+    return [Function(int(a, 16), int(b, 16), m, p) for a, b, m, p in rows]
+
+
+# --- running ----------------------------------------------------------------------
+
+def windows(path: Path) -> str:
+    return "Z:" + str(path.absolute()).replace("/", "\\")
+
+
+def run(*args: str) -> tuple[int, str]:
+    data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    vc6 = Path(os.environ.get("VC6_DIR") or data / "terrandomain" / "vc6")
+    env = {**os.environ, "WINEPREFIX": str(vc6 / "prefix"), "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml=",
+           "WINEPATH": windows(MOD.path.parent), "DISPLAY": "", "WAYLAND_DISPLAY": ""}
+    try:
+        r = subprocess.run(["nice", "-n", "10", "wine", str(EXE), windows(MOD.path), windows(TABLE), *args], env=env,
+                           cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return 5, "no answer\n"
+    return r.returncode, r.stdout
+
+
+def find(table: list[Function], name: str) -> Function:
+    found = [f for f in table if name in (f.mangled, f.plain) and f.original and f.ours]
+    if len({f.original for f in found}) != 1:
+        raise SystemExit(f"difftest: {name}: {len(found)} functions have that name")
+    return found[0]
+
+
+# --- proving ----------------------------------------------------------------------
+
+def mutants(code: bytes, address: int, relocated: set[int]) -> list[tuple[int, bytes, str]]:
+    """Changes of one instruction each that leave the others in place: a branch
+    turned round or off by one, a constant or an offset off by one, a sum for a
+    difference: (address, the new bytes, what). Not the stack's size."""
+    import capstone
+    from capstone import x86
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.detail = True
+    out: list[tuple[int, bytes, str]] = []
+    # jl and jle, jb and jbe, ...: with and without the equal case
+    edges = {0x2: 0x6, 0x6: 0x2, 0x3: 0x7, 0x7: 0x3, 0xC: 0xE, 0xE: 0xC, 0xD: 0xF, 0xF: 0xD}
+
+    def add(ins: capstone.CsInsn, new: bytes | bytearray) -> None:
+        if bytes(new) != bytes(ins.bytes):
+            text = next(md.disasm(bytes(new), ins.address), None)
+            after = f"{text.mnemonic} {text.op_str}" if text else new.hex()
+            out.append((ins.address, bytes(new), f"{ins.address:08x}: {ins.mnemonic} {ins.op_str} -> {after}"))
+
+    for ins in md.disasm(code, address):
+        b = bytearray(ins.bytes)
+        op = b[0]
+        at = ins.address - address
+        if 0x70 <= op <= 0x7F or (op == 0x0F and 0x80 <= b[1] <= 0x8F):
+            i = 0 if op != 0x0F else 1
+            add(ins, b[:i] + bytes([b[i] ^ 1]) + b[i + 1:])
+            low = b[i] & 0xF
+            if low in edges:
+                add(ins, b[:i] + bytes([b[i] & 0xF0 | edges[low]]) + b[i + 1:])
+        elif op in (0x01, 0x03, 0x29, 0x2B):                        # add, sub
+            add(ins, bytes([op ^ 0x28]) + b[1:])
+        elif 0x40 <= op <= 0x4F:                                    # inc, dec
+            add(ins, bytes([op ^ 8]) + b[1:])
+        elif 0xD8 <= op <= 0xDF and op not in (0xDB, 0xDF, 0xD9, 0xDD):
+            field = b[1] >> 3 & 7
+            other = {0: 4, 4: 0, 1: 6, 6: 1}.get(field)             # fadd and fsub, fmul and fdiv
+            if other is not None and op != 0xDA:
+                add(ins, b[:1] + bytes([b[1] & 0xC7 | other << 3]) + b[2:])
+        if ins.imm_size and ins.imm_offset and not ins.group(x86.X86_GRP_BRANCH_RELATIVE):
+            if at + ins.imm_offset not in relocated and op != 0xC2 and b[:2] not in (b"\x83\xec", b"\x83\xc4"):
+                o = ins.imm_offset
+                add(ins, b[:o] + bytes([(b[o] + 1) & 0xFF]) + b[o + 1:])
+        if ins.disp_size and ins.disp_offset and at + ins.disp_offset not in relocated:
+            memory = [o.mem for o in ins.operands if o.type == x86.X86_OP_MEM]
+            if memory and memory[0].base not in (x86.X86_REG_EBP, x86.X86_REG_ESP):
+                o = ins.disp_offset
+                add(ins, b[:o] + bytes([(b[o] + 4) & 0xFF]) + b[o + 1:])
+    return out
+
+
+def our_code(f: Function) -> tuple[bytes, set[int]]:
+    """Our function's bytes and where they're relocated, from its object."""
+    for path in sorted((ROOT / "build" / "obj" / MOD.name).glob("*.obj")):
+        obj = fcompare.Coff(path)
+        for fn in obj.functions():
+            if fn.name == f.mangled:
+                section = obj.sections[fn.sec - 1]
+                return section.data[fn.start:fn.end], {o - fn.start for o in section.relocs}
+    raise SystemExit(f"difftest: {f.mangled} isn't in any object")
+
+
+def prove(names: list[str], table: list[Function], jobs: int, verbose: bool) -> bool:
+    ok = True
+    known = match.equivalents(MOD.config / "equiv.tsv")
+    for name in names:
+        f = find(table, name)
+        code, relocated = our_code(f)
+        tried = mutants(code, f.ours, relocated)
+        with ThreadPoolExecutor(jobs) as pool:
+            answers = list(pool.map(lambda m: run("run", name, f"{m[0]:08x}", m[1].hex()), tried))
+        # one that differs with 24 bits anyway has to with 53, too
+        differs = f.original in known and known[f.original].sure == "differs"
+        results = [0 if r == 1 and differs and "with 53 bits" not in text else r for r, text in answers]
+        n = Counter(results)
+        lives = [m[2] for m, r in zip(tried, results) if r == 0]
+        caught = len(tried) - len(lives)
+        broken = n[2] > 0 or (tried and not caught)
+        ok &= not broken
+        print(f"{caught:4} of {len(tried):3} caught  {f.original:08x}  {name}"
+              f"  ({n[1]} differ, {n[4]} crash, {n[5]} hang)" + ("  <- the test is no good" if broken else ""), flush=True)
+        if verbose:
+            for text in lives:
+                print(f"        lives: {text}")
+    return ok
+
+
+# --- the port's tables ------------------------------------------------------------
+
+def port_tables() -> bool:
+    """What a port computes for UMath's tables against the original's, bit for bit."""
+    compiler = shutil.which(os.environ.get("CXX", "c++"))
+    if compiler is None:
+        print("difftest: no C++ compiler here (CXX): the port's tables aren't checked")
+        return True
+    out = BUILD / "port-tables"
+    subprocess.run([compiler, "-std=c++17", "-O2", "-DPORT", "-o", str(out), str(ROOT / "tests/lle/PortTables.cc")], check=True)
+    values = subprocess.run([str(out)], check=True, capture_output=True).stdout
+    exe = fcompare.Exe()
+    ok = True
+    at = 0
+    for name, count in (("sArcCosines", 32769), ("sCosines", 16385)):
+        original = exe.read(exe.addresses[name], count * 4)
+        a, b = struct.unpack(f"<{count}I", original), struct.unpack_from(f"<{count}I", values, at)
+        at += count * 4
+        wrong = sum(x != y for x, y in zip(a, b))
+        ok &= wrong == 0
+        print(f"   {'agree' if not wrong else 'DIFFER'}  {exe.addresses[name]:08x}  {name} as the port computes it"
+              f"  ({count} values, {wrong} wrong)")
+    return ok
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("names", nargs="*")
+    ap.add_argument("--prove", action="store_true")
+    ap.add_argument("--keep", action="store_true")
+    ap.add_argument("-j", "--jobs", type=int, default=4)
+    ap.add_argument("-v", "--verbose", action="store_true")
+    args = ap.parse_args()
+    if not MOD.path.exists():
+        raise SystemExit("difftest: no original module: run make import")
+    if not (ROOT / "tests" / MOD.name).is_dir():
+        raise SystemExit(f"difftest: {MOD.name} has no tests")
+    if not (args.keep and EXE.exists()) and not build():
+        return 1
+    table = read_table()
+    code, text = run("list")
+    if code:
+        print(text)
+        raise SystemExit("difftest: the program doesn't start")
+    tests = text.split("\n")
+    tests = sorted((t.strip() for t in tests if t.strip()), key=lambda t: find(table, t).original)
+    if args.names:
+        wanted = [t for t in tests if t in args.names or find(table, t).plain in args.names]
+        if not wanted:
+            raise SystemExit(f"difftest: no test for {' '.join(args.names)}")
+        tests = wanted
+    if args.prove:
+        return 0 if prove(tests, table, args.jobs, args.verbose) else 1
+
+    ok = True
+    known = match.equivalents(MOD.config / "equiv.tsv")
+    passed: set[int] = set()
+    differing: set[int] = set()
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for name, (code, text) in zip(tests, pool.map(lambda t: run("run", t), tests)):
+            f = find(table, name)
+            lines = text.splitlines()
+            cases = lines.pop() if lines and lines[-1].endswith(" cases") else "?"
+            print(f"{RESULTS.get(code, f'exit {code}'):>8}  {f.original:08x}  {f.plain}  ({cases})")
+            if code == 1 and f.original in known and known[f.original].sure == "differs" and "with 53 bits" not in text:
+                differing.add(f.original)
+                print("          only with 24 bits, as equiv.tsv says")
+            elif code:
+                ok = False
+                print("\n".join("          " + line for line in lines))
+            else:
+                passed.add(f.original)
+    if not args.names:
+        if MOD.name == "lle":
+            ok &= port_tables()
+        for address, e in known.items():
+            found = "tested" if address in passed else "differs" if address in differing else "read"
+            if e.sure != found:
+                ok = False
+                print(f"difftest: {address:08x} {e.name} is `{e.sure}` in equiv.tsv, but its test, or that it "
+                      f"has none, says `{found}`")
+        n = Counter(e.sure for e in known.values())
+        print(f"difftest: {MOD.name}: {len(passed)} of {len(tests)} tests agree; of {len(known)} equivalents: "
+              + ", ".join(f"{n[s]} {s}" for s in match.SURE))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

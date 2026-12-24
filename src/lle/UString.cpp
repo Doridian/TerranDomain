@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-U32 UString::sDefaultAllocationLength = 64;
+U32 UString::sDefaultAllocationLength = 256;
 
 UString operator+(const UString &left, const UString &right)
 {

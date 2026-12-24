@@ -11,7 +11,7 @@ enum {
     kOSWindows95 = 1,
     kOSWindows98 = 2,
     kOSWindows2000 = 3,         // and later
-    kOSWindowsNT4 = 4
+    kOSWindowsNT4 = 4           // and before, Windows 3.1 with Win32s too
 };
 
 LLE_API U16 UGetOSLanguage();

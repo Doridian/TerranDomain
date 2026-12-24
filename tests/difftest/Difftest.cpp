@@ -1,0 +1,525 @@
+// Runs one test (Difftest.h):
+//
+//   difftest.exe MODULE.DLL TABLE list
+//   difftest.exe MODULE.DLL TABLE run ID [ADDRESS BYTES]
+//
+// TABLE has the functions' addresses on both sides, which tools/difftest.py
+// writes from config/ and the linker's map: the original's image base, then
+// lines of original, ours (0: none), the mangled name, the plain one, between
+// tabs. ADDRESS and BYTES change our code
+// first, for the check that a test notices. Exits with 0 if both sides agree,
+// 1 if they differ, 2 if it can't run, 4 if one crashed and 5 if it takes too
+// long.
+#include "Difftest.h"
+
+#include <float.h>
+#include <new.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+enum {
+    kAgree = 0,
+    kDiffer = 1,
+    kCannotRun = 2,
+    kCrashed = 4,
+    kTooLong = 5,
+
+    kMaximumCases = 200000,
+    kTimeLimit = 20000,
+    kFill = 0xcd,               // new memory
+    kFreed = 0xdd,
+    kGuard = 16,                // bytes behind a block, to see who writes there
+    kMagic = 0x7d1ff7e5
+};
+
+struct Name {
+    char *mOriginal;
+    char *mOurs;
+    char *mMangled;
+    char *mPlain;
+};
+
+static Name *sNames;
+static U32 sNameCount;
+static TestEntry *sEntries;
+static HMODULE sModule;
+static U32 sModuleOffset;       // where it's loaded, from its image base
+static const char *sWhat = "starting";
+static Test *sRunning;
+System gSystem;
+
+static void Fail(const char *what, const char *which)
+{
+    printf("difftest: %s: %s\n", what, which);
+    fflush(stdout);
+    TerminateProcess(GetCurrentProcess(), kCannotRun);
+}
+
+TestEntry::TestEntry(const char *name, void (*run)(Test &)) : mName(name), mRun(run), mNext(sEntries)
+{
+    sEntries = this;
+}
+
+// --- the heap: both modules' operators new and delete
+
+struct Block {
+    U32 mMagic;
+    Block *mSelf;
+    U32 mSize;
+    U32 mGuard;                 // what the bytes behind it are, not the same for every block
+};
+
+static S32 sLiveBlocks;
+static S32 sLiveBytes;
+static U32 sNews;
+static U32 sNewBytes;
+static U32 sOverruns;
+
+static void *__cdecl New(size_t size)
+{
+    if (gSystem.mFailingNew != 0 && --gSystem.mFailingNew == 0)
+        return 0;
+    Block *block = (Block *)malloc(sizeof(Block) + size + kGuard);
+    block->mMagic = kMagic;
+    block->mSelf = block;
+    block->mSize = size;
+    block->mGuard = sNews % 100 + 1;
+    memset(block + 1, kFill, size);
+    memset((char *)(block + 1) + size, block->mGuard, kGuard);
+    InterlockedIncrement(&sLiveBlocks);
+    sLiveBytes += size;
+    sNews++;
+    sNewBytes += size;
+    return block + 1;
+}
+
+static void __cdecl Delete(void *memory)
+{
+    Block *block = (Block *)memory - 1;
+    if (memory == 0)
+        return;
+    if (block->mMagic != kMagic || block->mSelf != block) {
+        free(memory);           // from before the operators were replaced
+        return;
+    }
+    unsigned char *guard = (unsigned char *)memory + block->mSize;
+    for (int i = 0; i < kGuard; i++) {
+        if (guard[i] != block->mGuard) {
+            sOverruns++;
+            break;
+        }
+    }
+    InterlockedDecrement(&sLiveBlocks);
+    sLiveBytes -= block->mSize;
+    block->mMagic = 0;
+    memset(memory, kFreed, block->mSize);
+    free(block);
+}
+
+// --- the system
+
+static DWORD __stdcall GetTime() { return gSystem.mTime; }
+static DWORD __stdcall GetSystemVersion() { return gSystem.mVersion; }
+static UINT __stdcall BeginPeriod(UINT period) { gSystem.mPeriods += period; return 0; }
+static UINT __stdcall EndPeriod(UINT period) { gSystem.mPeriods -= period; return 0; }
+
+static BOOL __stdcall GetCounter(LARGE_INTEGER *counter)
+{
+    counter->QuadPart = gSystem.mCounter;
+    return gSystem.mFrequency != 0;
+}
+
+static BOOL __stdcall GetFrequency(LARGE_INTEGER *frequency)
+{
+    if (gSystem.mFrequency == 0)
+        return FALSE;           // and the variable is as it was
+    frequency->QuadPart = gSystem.mFrequency;
+    return TRUE;
+}
+
+static struct Hook {
+    const char *mName;
+    void *mFunction;
+} sHooks[] = {
+    { "??2@YAPAXI@Z", (void *)New },
+    { "??3@YAXPAX@Z", (void *)Delete },
+    { "timeGetTime", (void *)GetTime },
+    { "timeBeginPeriod", (void *)BeginPeriod },
+    { "timeEndPeriod", (void *)EndPeriod },
+    { "GetVersion", (void *)GetSystemVersion },
+    { "QueryPerformanceCounter", (void *)GetCounter },
+    { "QueryPerformanceFrequency", (void *)GetFrequency },
+};
+
+static void ReplaceImports(HMODULE module)
+{
+    char *base = (char *)module;
+    IMAGE_NT_HEADERS *headers = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    IMAGE_IMPORT_DESCRIPTOR *library = (IMAGE_IMPORT_DESCRIPTOR *)(
+        base + headers->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT].VirtualAddress);
+    for (; library->Name != 0; library++) {
+        U32 *name = (U32 *)(base + (U32)library->OriginalFirstThunk);
+        U32 *slot = (U32 *)(base + (U32)library->FirstThunk);
+        for (; *name != 0; name++, slot++) {
+            if (*name & 0x80000000)
+                continue;
+            const char *text = (const char *)((IMAGE_IMPORT_BY_NAME *)(base + *name))->Name;
+            for (int i = 0; i < sizeof(sHooks) / sizeof(*sHooks); i++) {
+                if (strcmp(text, sHooks[i].mName) == 0) {
+                    DWORD old;
+                    VirtualProtect(slot, 4, PAGE_READWRITE, &old);
+                    *slot = (U32)sHooks[i].mFunction;
+                }
+            }
+        }
+    }
+}
+
+// --- the table
+
+static void ReadTable(const char *path)
+{
+    FILE *file = fopen(path, "rb");
+    if (file == 0)
+        Fail("no table", path);
+    fseek(file, 0, SEEK_END);
+    long size = ftell(file);
+    fseek(file, 0, SEEK_SET);
+    char *text = (char *)malloc(size + 1);
+    fread(text, 1, size, file);
+    text[size] = '\0';
+    fclose(file);
+    U32 lines = 0;
+    char *c;
+    for (c = text; *c != '\0'; c++)
+        lines += *c == '\n';
+    sNames = (Name *)malloc(lines * sizeof(Name));
+    // the first line is the image base
+    sModuleOffset = (U32)sModule - strtoul(strtok(text, "\n"), 0, 16);
+    for (c = strtok(0, "\t"); c != 0 && sNameCount < lines; c = strtok(0, "\t")) {
+        Name &name = sNames[sNameCount++];
+        name.mOriginal = (char *)strtoul(c, 0, 16);
+        name.mOurs = (char *)strtoul(strtok(0, "\t"), 0, 16);
+        name.mMangled = strtok(0, "\t");
+        name.mPlain = strtok(0, "\n");
+        if (name.mOriginal != 0)
+            name.mOriginal += sModuleOffset;
+    }
+}
+
+void *Test::Address(const char *name) const
+{
+    char *result = 0;
+    for (U32 i = 0; i < sNameCount; i++) {
+        if (strcmp(sNames[i].mMangled, name) != 0 && strcmp(sNames[i].mPlain, name) != 0)
+            continue;
+        char *address = mIsOriginal ? sNames[i].mOriginal : sNames[i].mOurs;
+        if (address == 0)
+            continue;
+        if (result != 0 && result != address)
+            Fail("several have the name, the mangled one is needed", name);
+        result = address;
+    }
+    if (result == 0)
+        Fail(mIsOriginal ? "the original has no" : "we have no", name);
+    return result;
+}
+
+// --- the tests
+
+U32 Test::Random()
+{
+    // xorshift: nothing of the generators under test
+    mSeed ^= mSeed << 13;
+    mSeed ^= mSeed >> 17;
+    mSeed ^= mSeed << 5;
+    return mSeed;
+}
+
+S32 Test::Random(S32 low, S32 high)
+{
+    U32 count = (U32)(high - low) + 1;
+    return count == 0 ? (S32)Random() : low + (S32)(Random() % count);
+}
+
+float Test::RandomFloat()
+{
+    static const U32 kSpecial[] = {
+        0x00000000, 0x80000000, 0x3f800000, 0xbf800000, 0x3f7fffff, 0x3f800001, 0xbf7fffff, 0xbf800001,
+        0x00000001, 0x80000001, 0x007fffff, 0x00800000, 0x7f7fffff, 0xff7fffff, 0x7f800000, 0xff800000,
+        0x7fc00000, 0xffc00000, 0x40490fdb, 0xc0490fdb, 0x3fc90fdb, 0xbfc90fdb, 0x3f000000, 0xbf000000,
+    };
+    U32 bits = OneIn(4) ? kSpecial[Random(0, sizeof(kSpecial) / sizeof(*kSpecial) - 1)] : Random();
+    if ((bits & 0x7f800000) == 0x7f800000 && (bits & 0x7fffff) != 0)
+        bits |= 0x400000;       // a signalling NaN changes when it's passed on
+    float value;
+    memcpy(&value, &bits, sizeof(value));
+    return value;
+}
+
+float Test::RandomFloat(float low, float high)
+{
+    return (float)(low + (double)Random() / 4294967295.0 * ((double)high - low));
+}
+
+void Test::RandomText(char *text, S32 maximumLength, const char *characters)
+{
+    S32 length = Random(0, maximumLength);
+    S32 count = characters != 0 ? strlen(characters) : 0;
+    for (S32 i = 0; i < length; i++)
+        text[i] = count > 0 ? characters[Random(0, count - 1)] : (char)Random(1, 255);
+    text[length] = '\0';
+}
+
+void Test::Put(const void *data, U32 size)
+{
+    if (mSize + size > mRoom) {
+        mRoom = (mSize + size) * 2;
+        mData = (char *)realloc(mData, mRoom);
+    }
+    memcpy(mData + mSize, data, size);
+    mSize += size;
+}
+
+void Test::Put(const char *text)
+{
+    if (text == 0)
+        Put((S32)-1);
+    else
+        Put(text, strlen(text) + 1);
+}
+
+struct FPU {
+    U32 mControl;
+    U32 mStatus;
+    U32 mTags;
+    U32 mRest[4];
+};
+
+static U32 sPrecision;          // the test's
+
+bool Test::Case(U32 count)
+{
+    // what the last one did to the heap and the FPU: its precision, and
+    // whether something is left on its stack
+    FPU fpu;
+    __asm fnstenv fpu
+    __asm fldcw word ptr fpu.mControl
+    if (mCase > 0) {
+        Put((fpu.mControl & 0xffff) << 16 | (fpu.mTags & 0xffff));
+        Put(sLiveBlocks);
+        Put(sLiveBytes);
+        Put(sNews);
+        Put(sNewBytes);
+        Put(sOverruns);
+    }
+    __asm fninit
+    _controlfp(sPrecision, _MCW_PC);
+    if (mCase >= count || mCase >= kMaximumCases)
+        return false;
+    mCases[mCase++] = mSize;
+    mSeed = mCase * 0x9e3779b9;
+    if (mSeed == 0)
+        mSeed = 1;
+    Random();
+    Random();
+    return true;
+}
+
+static void EmptyIt(const char *directory)
+{
+    char path[MAX_PATH];
+    WIN32_FIND_DATA found;
+    sprintf(path, "%s*.*", directory);
+    HANDLE search = FindFirstFile(path, &found);
+    if (search == INVALID_HANDLE_VALUE)
+        return;
+    do {
+        if (strcmp(found.cFileName, ".") == 0 || strcmp(found.cFileName, "..") == 0)
+            continue;
+        sprintf(path, "%s%s", directory, found.cFileName);
+        if (found.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+            strcat(path, "\\");
+            EmptyIt(path);
+            RemoveDirectory(path);
+        } else {
+            DeleteFile(path);
+        }
+    } while (FindNextFile(search, &found));
+    FindClose(search);
+}
+
+const char *Test::EmptyDirectory()
+{
+    static char sDirectory[MAX_PATH];
+    char temporary[MAX_PATH];
+    GetTempPath(sizeof(temporary), temporary);
+    sprintf(sDirectory, "%sdifftest-%x", temporary, GetCurrentProcessId());
+    CreateDirectory(sDirectory, 0);
+    strcat(sDirectory, "\\");
+    EmptyIt(sDirectory);
+    return sDirectory;
+}
+
+class Runner {
+public:
+    static void Run(Test &t, const TestEntry &entry, bool isOriginal);
+    static void *OriginalAddress(const char *name)
+    {
+        Test t;
+        t.mIsOriginal = true;
+        return t.Address(name);
+    }
+    static bool Compare(const Test &original, const Test &ours, const char *precision);
+};
+
+void Runner::Run(Test &t, const TestEntry &entry, bool isOriginal)
+{
+    t.mName = entry.mName;
+    t.mIsOriginal = isOriginal;
+    t.mCase = 0;
+    t.mSeed = 1;
+    t.mSize = 0;
+    t.mRoom = 1 << 20;
+    t.mData = (char *)malloc(t.mRoom);
+    t.mCases = (U32 *)malloc(kMaximumCases * sizeof(U32));
+    sLiveBlocks = 0;
+    sLiveBytes = 0;
+    sNews = 0;
+    sNewBytes = 0;
+    sOverruns = 0;
+    memset(&gSystem, 0, sizeof(gSystem));
+    sWhat = isOriginal ? "the original's side" : "our side";
+    sRunning = &t;
+    _controlfp(sPrecision, _MCW_PC);
+    entry.mRun(t);
+    if (t.mCase == 0)
+        Fail("no cases", entry.mName);
+}
+
+bool Runner::Compare(const Test &original, const Test &ours, const char *precision)
+{
+    U32 size = original.mSize < ours.mSize ? original.mSize : ours.mSize;
+    U32 at = 0;
+    while (at < size && original.mData[at] == ours.mData[at])
+        at++;
+    if (at == original.mSize && at == ours.mSize)
+        return true;
+    U32 which = 0;
+    while (which < original.mCase && original.mCases[which] <= at)
+        which++;
+    U32 first = which > 0 ? original.mCases[which - 1] : 0;
+    printf("%s: case %lu differs %lu bytes into it, with %s\n", original.mName, which, at - first, precision);
+    for (int side = 0; side < 2; side++) {
+        const Test &t = side == 0 ? original : ours;
+        printf("  %s:", side == 0 ? "original" : "ours    ");
+        for (U32 i = at & ~3; i < (at & ~3) + 32 && i < t.mSize; i++)
+            printf(i % 4 == 0 ? " %02x" : "%02x", (unsigned char)t.mData[i]);
+        printf("\n");
+    }
+    return false;
+}
+
+static LONG __stdcall ReportCrash(EXCEPTION_POINTERS *what)
+{
+    U32 at = what->ContextRecord->Eip;
+    printf("%s: %s crashed in case %lu: %08lx at %08lx\n", sEntries->mName, sWhat,
+           sRunning != 0 ? sRunning->GetCase() : 0, what->ExceptionRecord->ExceptionCode,
+           sRunning != 0 && at >= (U32)sModule ? at - sModuleOffset : at);
+    fflush(stdout);
+    TerminateProcess(GetCurrentProcess(), kCrashed);
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+static DWORD __stdcall Watch(void *thread)
+{
+    Sleep(kTimeLimit);
+    CONTEXT context;
+    context.ContextFlags = CONTEXT_CONTROL;
+    SuspendThread((HANDLE)thread);
+    GetThreadContext((HANDLE)thread, &context);
+    printf("%s takes too long, in case %lu. It's at %08lx", sWhat, sRunning != 0 ? sRunning->GetCase() : 0, context.Eip);
+    // from the return addresses in its frames
+    U32 *frame = (U32 *)context.Ebp;
+    for (int i = 0; i < 12 && !IsBadReadPtr(frame, 8) && frame[0] > (U32)frame; i++) {
+        printf(" < %08lx", frame[1]);
+        frame = (U32 *)frame[0];
+    }
+    printf("\n");
+    fflush(stdout);
+    TerminateProcess(GetCurrentProcess(), kTooLong);
+    return 0;
+}
+
+static void Patch(char *address, const char *bytes)
+{
+    U32 count = strlen(bytes) / 2;
+    DWORD old;
+    VirtualProtect(address, count, PAGE_EXECUTE_READWRITE, &old);
+    for (U32 i = 0; i < count; i++) {
+        unsigned value;
+        sscanf(bytes + i * 2, "%2x", &value);
+        address[i] = (char)value;
+    }
+}
+
+void *Original(const char *name)
+{
+    return Runner::OriginalAddress(name);
+}
+
+int main(int argc, char **argv)
+{
+    static const struct {
+        U32 mFlag;
+        const char *mName;
+    } kPrecisions[] = { { _PC_53, "53 bits" }, { _PC_24, "24 bits" } };
+    DWORD id;
+    if (argc < 4)
+        Fail("usage", "difftest.exe MODULE.DLL TABLE list|run ...");
+    TestEntry *entry;
+    if (strcmp(argv[3], "list") == 0) {
+        for (entry = sEntries; entry != 0; entry = entry->mNext)
+            printf("%s\n", entry->mName);
+        return 0;
+    }
+    for (entry = sEntries; entry != 0 && (argc < 5 || strcmp(entry->mName, argv[4]) != 0); entry = entry->mNext)
+        ;
+    if (entry == 0)
+        Fail("no such test", argc < 5 ? "" : argv[4]);
+    sEntries = entry;
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    SetUnhandledExceptionFilter(ReportCrash);
+    HANDLE self;
+    DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &self, 0, FALSE, DUPLICATE_SAME_ACCESS);
+    CreateThread(0, 0, Watch, self, 0, &id);
+    sModule = LoadLibraryEx(argv[1], 0, LOAD_WITH_ALTERED_SEARCH_PATH);
+    if (sModule == 0)
+        Fail("can't load", argv[1]);
+    ReadTable(argv[2]);
+    ReplaceImports(sModule);
+    ReplaceImports(GetModuleHandle(0));
+
+    SetUp();
+    if (argc > 6)
+        Patch((char *)strtoul(argv[5], 0, 16), argv[6]);
+
+    int result = kAgree;
+    U32 cases = 0;
+    for (int i = 0; i < sizeof(kPrecisions) / sizeof(*kPrecisions); i++) {
+        Test original;
+        Test ours;
+        sPrecision = kPrecisions[i].mFlag;
+        Runner::Run(original, *entry, true);
+        Runner::Run(ours, *entry, false);
+        if (!Runner::Compare(original, ours, kPrecisions[i].mName))
+            result = kDiffer;
+        cases += original.GetCase();
+    }
+    printf("%lu cases\n", cases);
+    fflush(stdout);
+    // without the destructors of either module
+    TerminateProcess(GetCurrentProcess(), result);
+    return 0;
+}

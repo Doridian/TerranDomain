@@ -19,8 +19,8 @@ U32 UGetOSType()
     U32 minor = HIBYTE(LOWORD(version));
     if (version < 0x80000000)
         return major < 5 ? kOSWindowsNT4 : kOSWindows2000;
-    if (major < 4)
-        return kOSWindows95;
+    if (major < 4)              // Windows 3.1 with Win32s
+        return kOSWindowsNT4;
     if (major > 4 || (major == 4 && minor >= 10))
         return kOSWindows98;
     if (major == 4 && minor < 10)

@@ -13,7 +13,7 @@
     mLength = _tcsclen(mText); \
     mTCHARLength = _tcsnbcnt(mText, mLength)
 
-U32 UWideString::sDefaultAllocationLength = 64;
+U32 UWideString::sDefaultAllocationLength = 256;
 
 UWideString operator+(const UWideString &left, const UWideString &right)
 {

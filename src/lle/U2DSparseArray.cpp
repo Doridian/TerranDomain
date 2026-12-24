@@ -306,14 +306,18 @@ void U2DSparseArrayPointContainer::GetOnlyExtremeEdgePoints(std::vector<U2DPoint
 void U2DSparseArrayPointContainer::Insert(const U2DPoint<S32> &point)
 {
     S32 bucket = point.GetX() - mFirst;
-    if (bucket < 0 || bucket >= (S32)mBuckets.size()) {
+    if (bucket < 0) {
         if (point.GetX() > 0) {
             ExpandArrayForPoint(point);
             InsertIntoBucket(point.GetX() - mFirst, point);
             mSize++;
         }
-    } else {
+    } else if (bucket < (S32)mBuckets.size()) {
         InsertIntoBucket(bucket, point);
+        mSize++;
+    } else {
+        ExpandArrayForPoint(point);
+        InsertIntoBucket(point.GetX() - mFirst, point);
         mSize++;
     }
 }

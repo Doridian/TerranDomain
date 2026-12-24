@@ -912,7 +912,7 @@
 100600ed	U2DSparseArrayPointContainer::GetClosestPoint	equiv	
 100601c4	U2DSparseArrayPointContainer::GetRandomPoint	equiv	
 10060260	U2DSparseArrayPointContainer::GetOnlyExtremeEdgePoints	match	
-100602a8	U2DSparseArrayPointContainer::Insert	equiv	
+100602a8	U2DSparseArrayPointContainer::Insert	match	
 100602f6	U2DSparseArrayPointContainer::Insert	match	
 10060330	U2DSparseArrayPointContainer::InsertIntoBucket	match	
 1006039d	U2DSparseArrayPointContainer::Remove	match	
@@ -1008,7 +1008,7 @@
 100803ee	UString::Save	match	
 1008043e	UString::Tokenize	equiv	
 100805e1	UGetOSLanguage	match	
-100805e7	UGetOSType	equiv	
+100805e7	UGetOSType	match	
 10080622	URegisterShutdown	match	
 10080634	UShutdown	match	
 1008068d	UShutdownInProgress	match	

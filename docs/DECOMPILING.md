@@ -141,6 +141,98 @@ Exported functions are found by their full names, so overloads are told
 apart. Strings and floats have no names to compare, so their values are
 compared: a wrong constant is `reloc`, not `match`.
 
+It compares the starting values of variables too, where their address is known
+(exported, or `data` in `config/<module>/symbols.tsv`). `make match` prints the
+number of distinct functions: an inline one is compiled into every object that
+uses it.
+
+## Testing equivalents
+
+An equivalent in `config/<module>/equiv.tsv` is `read` (someone compared the
+two) or `tested`: `make difftest MOD=lle` ran both with the same inputs and they
+agreed. `differs`: they agree with 53 bits, but with the graphics thread's 24 the
+last bits of a float don't; `make difftest` fails if it's any worse. Of `lle`'s
+that is one, `GE3DLine::Intersects` with a sphere (`1002568d`), and the others are
+tested. Reading alone had passed two that weren't equivalent (below).
+
+The program (`tests/difftest/`, built by VC6) loads the player's
+`Low-Level Engine.dll` and has our objects linked in, the very ones `make match`
+compares. Addresses come from the export table and `config/`, for ours from the
+linker's map. A test is written once and runs twice, for the original's side and
+ours, with the same random numbers. What it `Put`s has to be the same bit for
+bit. For each case the program also compares by itself:
+
+- the FPU's control word and whether its stack is empty afterwards. Every test
+  runs with 53 bits and with 24, as the physics and the graphics thread do;
+- the heap: both modules' `new` and `delete` are replaced. New memory is
+  filled with 0xcd, and the number of blocks, their sizes, what isn't freed and
+  writes past a block's end have to agree.
+
+The time, the performance counter and Windows' version are the test's to set
+(`gSystem`), and it can let a `new` fail. Each test has its own process, so one
+that crashes or hangs says where and the others go on. Our side's containers
+have members of our own (`tests/difftest/Dinkum.inl`), the original's its own.
+
+To add a function, write in `tests/<module>/`:
+
+```
+DIFFTEST(ArcCos, "UMArcCos")            // its name in config/; the mangled one for an overload
+{
+    double (*arcCos)(float);            // double: the FPU's register has more than a float
+    t.Function(arcCos);                 // this side's
+    while (t.Case(10000)) {
+        float cosine = t.RandomFloat();
+        t.Put(arcCos(cosine));
+    }
+}
+```
+
+- Objects with virtual functions or a pool behind them have to be made by
+  their own side's constructor: `t.Find("??0...", construct)`.
+- `#define private public` before the headers, after `Difftest.h`. Not
+  `protected`, if a virtual function is: its mangled name changes.
+- Variables that a function keeps (static ones) last from case to case, on
+  each side its own. Don't `Put` pointers.
+- A container's members that our objects need and don't have: instantiate it in
+  `tests/<module>/Containers.cpp`. What nobody has decompiled yet is left out
+  of the program with a note, and a test that needs it crashes at 00000000.
+- Our copy of something the original's side has to supply goes in
+  `tests/<module>/Module.cpp`.
+
+**Does a test notice anything?** `make difftest PROVE=1` changes our machine
+code, one instruction at a time (a branch turned round or off by one, a
+constant, an offset, a sum for a difference), and runs the function's test on
+each. `V=1` lists the changes that got through: look at them after writing a
+test, as each is a case it doesn't have, or a change that makes no difference.
+In December 2026 the 43 tests noticed 1056 of 1153 changes, and half or more in
+each function. Those that got through and were looked at are mostly the equal
+case of a minimum, or code that never runs. The weakest is
+`ESCallerLog::Report` (6 of 12): it returns nothing, so only its use of the heap
+is compared.
+
+What the tests found in functions that had been judged right:
+
+- `U2DSparseArrayPointContainer::Insert` (`lle:100602a8`): a point to the
+  right of the array is inserted whatever its x; ours dropped it at x = 0. The
+  corrected one matches byte for byte.
+- `UGetOSType` (`lle:100805e7`): 4, not 1, for Windows 3.1 with Win32s. It
+  matches now as well.
+- `UString` and `UWideString` allocate 256 characters by default, not 64
+  (`lle:101092b0`, `101092d0`). The functions matched: nothing compared
+  variables then.
+
+### The maths tables
+
+`UMCos` and `UMArcCos` read tables of 16385 and 32769 floats (`lle:100d9130`,
+`100e9134`). The port computes them, all the same bits (`src/lle/UMathTables.h`;
+`make difftest` checks it with the system's compiler), so it can stay in step with
+the original without a copy. The rule: the angle is `i * 3.1415927f / 16384`
+rounded to a float, its cosine is rounded to a float, that is printed with six
+decimals, and the text read as a float. Dividing `i` by the float `16384 / pi`
+instead gave 198 other values. One value more differs in its sign:
+the cosine of half of pi prints as `-0.000000`, which in a source file VC6 takes
+for 0, not -0.
+
 ## Writing a function
 
 1. A class goes in a header under `src/<module>/`, once, with its fields.
