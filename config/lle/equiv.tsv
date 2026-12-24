@@ -56,3 +56,6 @@
 10032169	GEModel::Verify	read	the store of the loop's counter comes two instructions earlier: nothing else differs
 10030d54	GEModel::AllocateInternalData	read	the blocks for the failures are laid out in another order, and so which register holds zero: read block by block, the same calls, tests and stores
 1002e39e	GEModel::Load	read	a register of its own holds zero, ours takes the result's while that is zero
+10028892	GEModel::ComputeInitialTriOrdering	read	how much of the library is inlined: the original calls the map's constructor and one of the iterators' operator+, ours has them inline. The rest is the same, but for the places on the stack
+100293cc	GEModel::OptimizeMemoryCoherency	read	ebx and edi are swapped, and with them how two zeros are written; with the names swapped back every instruction is the same
+1002ece3	GEModel::ComputeLODReduction	read	the places of locals on the stack, the order in which two results wait there for a constructor, and one store: without the places, only these lines differ

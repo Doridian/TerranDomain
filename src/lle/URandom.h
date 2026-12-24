@@ -45,21 +45,19 @@ private:
     U32 mIncrement;
 };
 
-class LLE_API URandomIntegers {
+// its base from what GEModel's optimizers do: they set the seed
+class LLE_API URandomIntegers : public URandom {
 public:
     URandomIntegers() {}
 
     S32 Generate(S32 low, S32 high)     // both included
     {
         S32 end = high + 1;
-        S32 result = URound(mRandom.Generate() * (end - low) + low);
+        S32 result = URound(URandom::Generate() * (end - low) + low);
         if (result == end)
             result = high;
         return result;
     }
-
-private:
-    URandom mRandom;
 };
 
 #endif

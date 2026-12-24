@@ -102,10 +102,10 @@ public:
 
     void ComputeBoundingVolumes();
     void ComputeLODReduction(U32 lodCount);
-    float ComputeMemoryLocalityEfficiency(U32 lod);
+    float ComputeMemoryLocalityEfficiency(U32 material);
     void ComputeModelNormals();
-    void ComputeOptimalDataOrdering(S32 vertexCacheTries, S32 memoryTries);
-    void ComputeVertexCacheEfficiency(U32 lod, float &missesPerPolygon, float &efficiency);
+    void ComputeOptimalDataOrdering(S32 generations, S32 repeats);
+    void ComputeVertexCacheEfficiency(U32 material, float &missesPerVertex, float &efficiency);
     S32 LoadTexturesForScreen(const GETextureDescription &description, U32 screen);
     void PrepareTransforms();                   // with those below it, before drawing
     void RemoveScale();
@@ -140,13 +140,13 @@ private:
     void SetSubModel(GEModel *model, U32 index);
 
     void ComputeInitialTriOrdering(TriListGenome &genome);
-    void ComputeInitialVertexOrdering(VertexListGenome &genome, U32 lod);
-    U32 ComputeMemoryCoherency(const VertexListGenome &genome, U32 lod);
+    void ComputeInitialVertexOrdering(VertexListGenome &genome, U32 material);
+    U32 ComputeMemoryCoherency(const VertexListGenome &genome, U32 material);
     U32 ComputeVertexCacheMisses(const TriListGenome &genome);
-    void MutateTriGenes(TriListGenome &genome, URandomIntegers &random, U32, U32);
-    void MutateVertexGenes(VertexListGenome &genome, URandomIntegers &random, U32, U32);
-    void OptimizeMemoryCoherency(S32 tries);
-    void OptimizeVertexCaching(S32 tries);
+    void MutateTriGenes(TriListGenome &genome, URandomIntegers &random, U32 distance, U32 count);
+    void MutateVertexGenes(VertexListGenome &genome, URandomIntegers &random, U32 distance, U32 count);
+    void OptimizeMemoryCoherency(S32 generations);
+    void OptimizeVertexCaching(S32 generations);
 
     S32 LoadHeaderChunk(FSFileSpec &file);
     S32 LoadCurrentVersion(FSFileSpec &file, FrameMap &sharedFrames);
