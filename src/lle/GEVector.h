@@ -1,53 +1,28 @@
-// The engine's points and vectors: GE2DPoint, GEVector (lle's exports).
+// GEVector: a direction in space (lle's exports).
 #ifndef LLE_GEVECTOR_H
 #define LLE_GEVECTOR_H
 
 #include "LLEApi.h"
+#include "UMath.h"
+#include "../common/StaticAssert.h"
 
-#include <math.h>
-
-class LLE_API GE2DPoint {
-public:
-    GE2DPoint() { mX = 0.0f; mY = 0.0f; }
-    GE2DPoint(float x, float y) { mX = x; mY = y; }
-    GE2DPoint(S32 x, S32 y) { mX = (float)x; mY = (float)y; }
-
-    GE2DPoint &operator+=(const GE2DPoint &other) { mX += other.mX; mY += other.mY; return *this; }
-    GE2DPoint &operator-=(const GE2DPoint &other) { mX -= other.mX; mY -= other.mY; return *this; }
-    bool operator==(const GE2DPoint &other) const { return mX == other.mX && mY == other.mY; }
-
-    void Clear() { mX = 0.0f; mY = 0.0f; }
-    void SetX(float x) { mX = x; }
-    void SetXY(float x, float y) { mX = x; mY = y; }
-    float GetX() const { return mX; }
-    float GetY() const { return mY; }
-
-    // an equivalent, not a match: the original's drops the squares' terms from
-    // the FPU's stack before it stores the sum for sqrt, ours after
-    float DistanceTo(const GE2DPoint &other) const
-    {
-        return (float)sqrt((mX - other.mX) * (mX - other.mX) + (mY - other.mY) * (mY - other.mY));
-    }
-    float DistanceToSquared(const GE2DPoint &other) const
-    {
-        return (mX - other.mX) * (mX - other.mX) + (mY - other.mY) * (mY - other.mY);
-    }
-
-private:
-    float mX;
-    float mY;
-};
+class FSFile;
+class GE3DPlane;
+class UString;
 
 class LLE_API GEVector {
 public:
+    GEVector() { mX = 0.0f; mY = 0.0f; mZ = 0.0f; }
     GEVector(float x, float y, float z) { mX = x; mY = y; mZ = z; }
     GEVector(const GEVector &other) { mX = other.mX; mY = other.mY; mZ = other.mZ; }
+    ~GEVector() {}
 
     GEVector &operator=(const GEVector &other) { mX = other.mX; mY = other.mY; mZ = other.mZ; return *this; }
     GEVector &operator+=(const GEVector &other) { mX += other.mX; mY += other.mY; mZ += other.mZ; return *this; }
     GEVector &operator-=(const GEVector &other) { mX -= other.mX; mY -= other.mY; mZ -= other.mZ; return *this; }
-    GEVector operator-() const { return GEVector(-mX, -mY, -mZ); }
+    GEVector operator-() const { GEVector result(-mX, -mY, -mZ); return result; }
     bool operator==(const GEVector &other) const { return mX == other.mX && mY == other.mY && mZ == other.mZ; }
+    bool operator!=(const GEVector &other) const { return mX != other.mX || mY != other.mY || mZ != other.mZ; }
 
     void Add(const GEVector &other, GEVector &result) const
     {
@@ -75,22 +50,44 @@ public:
     }
     float DotProduct(const GEVector &other) const { return mX * other.mX + mY * other.mY + mZ * other.mZ; }
 
-    // an equivalent, for GE2DPoint::DistanceTo's reason
-    float GetMagnitude() const { return (float)sqrt(GetMagnitudeSquared()); }
-    float GetMagnitudeSquared() const { return mX * mX + mY * mY + mZ * mZ; }
+    // an equivalent, not a match: one push for sqrt's argument is scheduled two
+    // instructions later
+    float GetMagnitude() const { return UMFastMath::Sqrt(mX * mX + mY * mY + mZ * mZ); }
+    float GetMagnitudeSquared() const { float square = mX * mX + mY * mY + mZ * mZ; return square; }
     void Normalize();
 
     float GetX() const { return mX; }
     float GetY() const { return mY; }
     float GetZ() const { return mZ; }
     void SetX(float x) { mX = x; }
+    void SetY(float y) { mY = y; }
     void SetZ(float z) { mZ = z; }
 
+    // the nearest of the 10086 directions that models use for their normals: all
+    // places of a 41 by 41 grid on each side of a cube
+    GEVector *GetQuantizedVersion() const;
+
+    S32 Load(FSFile &file);
+    S32 Save(FSFile &file) const;
+    // as the index of such a direction. (0, 0, 0) has none that's loaded again
+    static S32 LoadQuantizedIndex(FSFile &file, GEVector *&vector);
+    S32 SaveQuantizedIndex(FSFile &file) const;
+
 private:
+    struct QuantizedVectorArray;
+
     float mX;
     float mY;
     float mZ;
+
+    static const UString sVectorXStringID;
+    static const UString sVectorYStringID;
+    static const UString sVectorZStringID;
+    static const UString sQuantizedVectorIndexStringID;
+    static QuantizedVectorArray sQuantizedVectorArray;
 };
+
+ASSERT_SIZE(GEVector, 12);
 
 inline void GEVector::Normalize()
 {

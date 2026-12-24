@@ -13,6 +13,8 @@
 1001c3c0	func	ShutdownErrorSystem	our name: what ESInitialize registers with URegisterShutdown
 1001c483	func	Abort	our name: where ESVerify ends; only a jump to the import abort
 1002c18b	func	??_EUString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
+10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 1005e73f	func	ShutdownThreads	our name: what TSInitialize registers with URegisterShutdown
 1006140c	func	ReadSource	our name: the callback that Compress and Decompress give to implode and explode to read with
 10061461	func	WriteDestination	our name: the callback that Compress and Decompress give to implode and explode to write with

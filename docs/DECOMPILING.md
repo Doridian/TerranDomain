@@ -198,7 +198,66 @@ likely one): `TMInitialize` (`lle:1005e7fa`) and `TMPoll`'s constructor
 whose code is still there behind a forced jump. Ours has both, with a
 constant that chooses as the patch does, and `equiv.tsv` says so.
 
-Open: `sqrt` of a sum of squares (`lle:10001a24`, `10001bd4`, `10001d73`).
-The original drops the terms from the FPU's stack before it stores the sum
-for the call, ours after. A dozen ways to write it all gave ours.
-`GetMagnitude` and `DistanceTo` are marked as equivalents.
+`sqrt` is `UMFastMath::Sqrt(float)` (`lle:1000194e`), inlined: the sum of
+squares goes in as a float argument, and only then to the CRT's `double`.
+Written like that, `DistanceTo` (`lle:10001bd4`, `10001d73`) and the length in
+`GETransformation::Normalize` (`lle:10046d43`) match. `GEVector::GetMagnitude`
+and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
+
+### The geometry classes
+
+- **A getter and a member differ**: `GetX() - other.GetX()` loads both sides
+  (`fld; fld; fsubp`), `mX - other.mX` subtracts from memory.
+- **`if (a == b) return true; return false;`** ends in `mov al, 1`; `return a
+  == b;` in `push 1; pop eax`.
+- **A sum of products** is put in an order of the compiler's own; the order in
+  the source changes nothing, but which side is a getter's can.
+- **`if`/`else` and `?:` for one member**: with `if` the two stores are joined
+  and the value is loaded again, with `?:` it stays in its register.
+- **A loop that ends in `jmp` to its test**, not in a second test, is `while
+  (true)` with a `break` in ours (`GELODVertex::AddAdjacentPolygon`,
+  `lle:1002f847`).
+- **How much is inlined depends on what came before**: a call whose result
+  isn't used leaves no code, yet makes the compiler stop inlining earlier
+  (`GEViewport::GetFrustrumWorldPlanes`, `lle:10048fce`). It's probably what's
+  left of an assertion.
+- **`#pragma optimize("g", off)`**: `GEVector::GetQuantizedVersion`
+  (`lle:10047b6c`) reads each variable from the stack and writes it back.
+  Without global optimisation, the stack slots follow a hash of the
+  variables' names, 16 values of it, and within one the last declared comes
+  first. So the slots say a little about the names, never what they were;
+  ours are chosen to fall in the right places.
+
+### Floating point in the simulation
+
+What the engine's geometry relies on, for a port that has to compute the same
+(x86-64 has no x87 code by default). None of it is tested in a port yet.
+
+- **Precision.** Sums and products stay in the FPU's registers, at the
+  precision its control word sets, and are rounded to a float only when they
+  are stored: in a member, in a local the compiler puts on the stack, as an
+  argument. A `float` that stays in a register keeps the extra bits.
+  The engine keeps the control word at 53 bits: its threads set that when
+  they start and again when they find something else (`lle:10051ad8`,
+  `1004cc97`, `100526f0`, `10057f9d`, `1005ba83`), and loading a renderer or a
+  resource DLL sets it anew (`lle:100575d2`, `1007f4e3`). With 53 bits, SSE2
+  in `double`, rounded to `float` where the original stores, computes the
+  same, but for numbers too small for a `double`. Not known yet: whether
+  Direct3D 7 changes the main thread's when the device is made (it does,
+  unless it's asked not to), and what `ee` does about it.
+- **Order.** The compiler reorders sums, so the order is that of the machine
+  code, not of our source: a port's compiler may choose another.
+  `GE3DLine::Intersects` with a sphere (`lle:1002568d`) is the one function
+  where ours adds in another order than the original, too.
+- **`sqrt`** takes the sum from the register as a `double` and gives a
+  `float` (the CRT's `fsqrt`, which is rounded correctly).
+- **Sines** are `UMCos(1.5707964f - x)`, with `UMCos` a table of the engine's
+  own (`src/lle/UMath.cpp`), so they don't depend on a library.
+  `GEQuaternion`'s `Slerp` computes in `double`.
+- **Rounding to an integer** (`URound`) is `fistp`, as the
+  control word's rounding mode says: to the nearest, a half to the even one,
+  which the same threads check.
+  `GERectangle::RoundToNearest` adds 0.5 and corrects the result, so that it
+  is right in other modes. Casts call `_ftol`, which cuts off.
+- **Comparisons** with thresholds (0.001) use the register's value, before it
+  is rounded to a float.

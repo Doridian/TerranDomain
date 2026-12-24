@@ -29,4 +29,31 @@ public:
     static float Sqrt(float value) { return (float)sqrt(value); }
 };
 
+// not exported: inline in the original's header, by the code of its users
+#define kUMHalfPi 1.5707964f
+
+inline float UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
+
+inline float UMAbs(float value) { return value < 0.0f ? -value : value; }
+
+// The nearest integer, a half to the greater one. Written out, not with URound:
+// the original reads the moved value again. The conversion rounds as the
+// processor is set to: to the nearest, which the comparison then corrects.
+inline S32 UMRoundToNearest(float value)
+{
+    float moved = value + 0.5f;
+    S32 result;
+#ifdef PORT
+    result = lrintf(moved);
+#else
+    __asm {
+        fld moved
+        fistp result
+    }
+#endif
+    if ((float)result > moved)
+        result--;
+    return result;
+}
+
 #endif

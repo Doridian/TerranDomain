@@ -1,7 +1,5 @@
 # Functions of src/lle/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	reason
-10001a24	GEVector::GetMagnitude	the FPU stack is cleaned up in a different order around sqrt
-10001bd4	GE2DPoint::DistanceTo	the FPU stack is cleaned up in a different order around sqrt
 10002a72	FSArchive::FSArchive	the compiler's copy constructor: the two empty objects (allocator, compare) in front of each map are read together, ours one by one; what the library's map does there is inline
 10002dc2	FSPersistentList::FSPersistentList	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
 100232ec	FSMemoryFile::Decompress	base and index swapped in one lea, the end of the new data
@@ -33,3 +31,10 @@
 1001c5c1	ESCallerLog::Report	the first map's constructor is a call in the original, inlined in ours
 1007e43c	UReferenceCounter::Reference	two of the maps' constructors and one operator[] are calls in the original, inlined in ours
 1001c11a	IsShown	one more unused stack slot in the original: every offset of the line is 4 off
+10001a24	GEVector::GetMagnitude	the push that makes room for sqrt's double is two instructions later in the original; the same sum in the same order
+1002568d	GE3DLine::Intersects(GE3DPoint, float)	the six squares and products of the constant term are added in another order in the original: start.x, centre.x, start.y, start.z, centre.y, centre.z. Every order we wrote compiled to ours. The sum is in the FPU's precision, but its last bit may differ
+10025a93	GE3DLine::IntersectsIn2D	two loads before a product are swapped
+10034ea9	GEQuaternion::Normalize	the push for sqrt's double comes later in the original, as in GEVector::GetMagnitude
+100468a9	GETransformation::Apply(const GETransformation &, GETransformation &)	the order of a few loads and integer instructions; the same sums in the same order
+100470ec	GETransformation::SetOrientationRPY	the two products of one sum are computed in the other order
+100471de	GETransformation::SetOrientationRYP	the two products of one sum are computed in the other order
