@@ -194,7 +194,7 @@ class Facts(TypedDict):
     stamp: int
     imports: dict[str, int]         # "?f@C@@..." or "malloc": the slot
     exports: dict[str, int]         # by mangled name
-    names: dict[str, int]           # config/symbols.tsv, and names folded into those
+    names: dict[str, int]           # config/symbols.tsv, names folded into those, and what the vtables place
     vtables: dict[str, int]         # by mangled name, from config/<module>/classes.tsv
     sizes: dict[str, int]           # of functions, by address (JSON's keys are strings)
     probes: dict[str, int]          # a call, or a vtable's slot: what it calls or holds (0: neither)
@@ -221,11 +221,8 @@ def cmd_place(args: argparse.Namespace) -> None:
         learner.add_object(obj, path)
         for fn in obj.functions():
             plain = fcompare.plain(fn.name)
-            addr = exe.exported.get(fn.name) or exe.exported.get(plain) or by_name.get(fn.name) or by_name.get(plain) \
-                or by_name.get(exe.folded.get(plain, ""))
-            m = re.fullmatch(r"(?:\w+::)?FUN_([0-9a-f]{8})", plain)
-            if addr is None and m:
-                addr = int(m.group(1), 16)
+            addr = exe.exported.get(fn.name) or exe.exported.get(plain) or by_name.get(exe.folded.get(plain, "")) \
+                or exe.place(fn.name)
             if addr is not None:
                 verdict = fcompare.compare(obj, fn, exe, addr)[0]
                 static = any(s.name == fn.name and s.sec == fn.sec and s.cls == 3 for s in obj.symbols.values())
@@ -238,6 +235,12 @@ def cmd_place(args: argparse.Namespace) -> None:
                     learner.equivalents.append((body, addr))
     names = {s.name: s.address for s in symbols.load()}
     names.update({n: names[to] for n, to in exe.folded.items() if to in names})
+    for path in args.objects:           # overrides and destructors, by the vtables
+        for s in fcompare.Coff(path).symbols.values():
+            plain = fcompare.plain(s.name) if s.name.startswith("?") else ""
+            if plain and s.name not in names and plain not in names \
+                    and (at := exe.overrides.address(plain, s.name)) is not None:
+                names[s.name] = at
     learner.known.update(exe.exported)
     learner.suggest()
     probes: dict[str, int] = {}

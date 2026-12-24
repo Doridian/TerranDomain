@@ -1076,3 +1076,13 @@
 00919854	data	gArtificialIntelligence	checked by name at 00537400 (Empire Earth.cpp:1389), next to 005373ee which sets it
 00919858	data	gCheatCodes	checked by name at 00537430 (Empire Earth.cpp:1393), next to 0053741e which sets it
 00919870	data	sTimer	checked by name at 00534d5d (Empire Earth.cpp:1960), next to 00534d47 which sets it
+00919d40	data	RTSPlayer::sObserverModeStringID	made from the string "RTSPlayer-ObserverMode", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00919d50	data	RTSPlayer::sHashBucketLengthStringID	made from the string "RTSPlayer-HashBucketLength", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00919d60	data	RTSPlayer::sUnitCountStringID	made from the string "RTSPlayer-UnitCount", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00919d70	data	RTSPlayer::sPlayerNumberStringID	made from the string "RTSPlayer-PlayerNumber", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00919d80	data	RTSPlayer::sUniqueIDStringID	made from the string "RTSPlayer-UniqueID", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00919d98	data	RTSPlayer::sSaveVisMapStringID	made from the string "RTSPlayer-SaveVisMap", as lle names its own (GE2DPoint::sPointCoordXStringID)
+009424f0	data	RTSUnit::sSpecificDataStringID	made from the string "RTSUnit-Specific-Data", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00942500	data	RTSUnit::sTileYStringID	made from the string "RTSUnit-TileY", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00942510	data	RTSUnit::sTileXStringID	made from the string "RTSUnit-TileX", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00942528	data	RTSUnit::sUnitIDStringID	made from the string "RTSUnit-UnitID", as lle names its own (GE2DPoint::sPointCoordXStringID)

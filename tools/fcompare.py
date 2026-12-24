@@ -3,7 +3,8 @@
 
   tools/fcompare.py OBJ                       every function in OBJ that the module
                                               exports or config/symbols.tsv names,
-                                              or with a FUN_ name
+                                              with a FUN_ name, or that the
+                                              vtables give (tools/overrides.py)
   tools/fcompare.py OBJ SYMBOL ADDRESS        one function, by its symbol in OBJ
                                               and the original's address
   -v                                          the instructions side by side
@@ -49,6 +50,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demangle  # noqa: E402
 import exports  # noqa: E402
 import modules  # noqa: E402
+import overrides  # noqa: E402
 import symbols  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -257,6 +259,18 @@ class Exe:
         for a, t in exports.import_thunks(img).items():
             self.exact[a] = {imported(slot[t]).removeprefix("_imp_").removeprefix("" if cpp(slot[t]) else "_")}
         self.addresses = {n: a for a, n in self.names.items()} | self.exported
+        self.functions = {s.name: s.address for s in symbols.load() if s.kind == "func"}
+        self.overrides = overrides.Overrides(classes, self.read)
+
+    def place(self, symbol: str) -> int | None:
+        """The original's address of a function of ours by its symbol, or None."""
+        name = plain(symbol)
+        for a in (self.exported.get(key(symbol)), self.functions.get(symbol), self.functions.get(name),
+                  self.overrides.address(name, symbol)):
+            if a is not None:
+                return a
+        m = re.fullmatch(r"(?:\w+::)?FUN_([0-9a-f]{8})", name)
+        return int(m.group(1), 16) if m else None   # an address name: the address is in it
 
     def read(self, addr: int, size: int) -> bytes:
         # zeros past the section's bytes in the file (.data's uninitialised end)
@@ -369,7 +383,11 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         # an exported name is its address, whichever of the address's names it is
         if symbol in exe.exported:
             return exe.name(exe.exported[symbol])
-        return exe.folded.get(plain(symbol), key(symbol))
+        folded = exe.folded.get(plain(symbol))
+        if folded is None and symbol.startswith("?") and (at := exe.overrides.address(plain(symbol), symbol)) is not None \
+                and symbol not in exe.functions and plain(symbol) not in exe.functions:
+            return exe.name(at)
+        return folded or key(symbol)
 
     def ours_name(off: int, val: int, branch: bool) -> str | None:
         r = sec.relocs.get(start + off)
@@ -537,12 +555,8 @@ def main() -> int:
             fn = [f for f in fn if f.name in exe.exact.get(addr, set())] or fn
         results += [report(compare(obj, f, exe, addr, args.verbose)) for f in fn]
     else:
-        by_name = {s.name: s.address for s in symbols.load() if s.kind == "func"}
         for fn in fns:
-            a = exe.exported.get(key(fn[0]), by_name.get(fn[0], by_name.get(plain(fn[0]))))
-            m = re.fullmatch(r"(?:\w+::)?FUN_([0-9a-f]{8})", plain(fn[0]))
-            if a is None and m:
-                a = int(m.group(1), 16)   # an address name: the address is in it
+            a = exe.place(fn[0])
             if a is None:
                 print(f"     -            {plain(fn[0])} (not exported, not in config/symbols.tsv)")
                 continue
