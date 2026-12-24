@@ -1,0 +1,467 @@
+# Finding a way and moving
+
+How units find their way and move in the original (`ee`, unless said
+otherwise), why it goes wrong, and what a replacement has to keep. The tick is
+in [SIMULATION.md](SIMULATION.md), the states and goals in
+[UNITAI.md](UNITAI.md).
+
+How sure: read in the code unless it says **seen**, which is measured in the
+running game with the probes below. **Guess** is said where it is one. The
+functions have no names in the executable, so they keep their addresses;
+classes are named by RTTI.
+
+## In short
+
+- Two A* searches, one above the other: over a graph of *subsectors* (squares
+  of 7 to 21 tiles, split where they aren't connected), then over the map's
+  tiles, from one subsector's centre to the next.
+- One queue for each in the whole game, and about 32 nodes per queue and tick
+  for all players together. To hide the wait, a small search answers at once
+  and the unit walks its path until the real one arrives.
+- Moving units aren't obstacles to the search, only a cost when they stand.
+  Units push each other as soft circles, and may overlap. Only terrain and
+  buildings stop them.
+- A unit that makes no progress for about 4 s searches 50 nodes around what's
+  in its way; when that fails twice it gives the order up.
+- Large units (a diameter of 1 tile or more) hold each other up. One
+  that touches a standing one searches at once, and if there's no way round
+  gives up at the next touch. **This is what jams tanks and ships.**
+- A group shares one search of the graph. Its units search the tiles alone, and
+  walk at their own speeds unless the order had a facing.
+
+## Where it is
+
+| what | class | where |
+| --- | --- | --- |
+| queues, pools, delivery | `EEPathManager` (global 00917d00) | 004a09e8–004a4000 |
+| graph: sectors, continents, areas | `EEAIContinentManager` (00917bc8), `EEAIPathSubSector` | 00422b4d–0042ea00 |
+| the tile search and its costs | `EEAIPathGoal*`, `EEAIPathGoalModifier*`, `EEAIGPModifierEnemyAvoidance` | 004123dd–00414800, 0041cc00–0041ea00 |
+| the graph's search | `EEAIAStarPathGraphGoal` | 0041e584 |
+| what a unit may enter | `EEUnitClass` +0x5d6, `EEUnit` 006167c7, `EEComplexUnit` 005ec317 | |
+| following a path, giving up | `EEUnitClass`'s states | 0061ad41–00623200 |
+| moving, colliding | `EEPhysicsModel`, `EEPMLand`, `EEPMAirplane`, ... | 00548000–00552efe |
+| groups, formations | `EEActiveGroup`, `EEFormation`, `EEGroupPathRequest` | 004d7cfc, 005db4b8–005de000, 005f60e9–005f7100 |
+
+All of it runs in the physics thread. The searches are step 7 of the tick
+(004a396b, called at 00546d56), before the units' own step 10, so a path that
+was asked for in one tick arrives in the next at the earliest, unless it was
+small enough to be found at once.
+
+A unit holds: its waypoints (a deque at +0x7c, first +0x88, number +0x8c), its
+goals (+0x90, the present one +0x1f0), its tile (+0x1c, +0x20), position
+(+0x13c, +0x14c, +0x15c), speed (+0x238), diameter (+0x244), the ms it has been
+blocked (+0x248, a float), the push it gets (+0x230, +0x234), its result
+(+0x330) and its group (+0x1c8).
+
+**Saved** (`EEComplexUnit`'s 005e191d and 005e6c29): the waypoints, the goals,
+and for a unit whose search is running a flag and the tile it goes to. The
+search itself isn't: 004a3136 asks again for all of them after loading. So a
+loaded game doesn't go on exactly as the one that was saved.
+
+## Asking for a path
+
+| function | what for |
+| --- | --- |
+| 004a1aff (unit, from, to, urgent, cap, graph?, modifier) | a unit's path. Callers: `FindPath` 006222a8, the graph's delivery, loading |
+| 004a15e7, 004a1681 (164f) | a search of the graph alone: groups, computer player |
+| 004a189c | a bounded search at once, with its own box and modifier: attack and wall tests, the computer player |
+| 004a1e11 | the search around an obstacle, at once |
+| 004a35aa | cancels a unit's searches |
+| 004a1015, 004a0f98 | finishes a unit's or a group's search now (005eb119: when fewer than 3 waypoints are left) |
+| 004a151c, 004a14ce, 004a156e | has it one queued? |
+
+### Budget
+
+Each tick runs the graph's queue (004a399b), then the tiles' (004a3f1a), round
+robin: a search expands up to 15 nodes in its first turn, one more in each
+later turn up to 32, then goes to the end of its queue. The queue stops for
+this tick once **32 nodes** are done, so a tick does 32 to 63 per queue. That
+is for all players, whatever the machine. There is no limit on time.
+
+At most 35 tile searches and 25 graph searches have machines at a time.
+
+**Seen**: at most 61 tile nodes and 48 graph nodes in a tick, in every run. In a
+skirmish against one hard computer player the queues are almost always empty.
+All path finding took at most 1.0 ms in a tick, and 57 us per second of game time
+on average (12 minutes, 587 requests).
+
+The queue counts nodes, not time, so its results don't depend on the machine.
+That is what keeps multiplayer in step.
+
+A request that comes more than 7 times for the same unit is noticed (log at
++0x48, looked at every 10 and 30 s, 004a3a54, 004a3e19): the search is cancelled
+and the player's virtual +0xac is called: nothing for a human player; the computer's
+keeps a list of such units (0043f4ed) and counts, by place, its citizens' goals
+that fail (0046fd28). What it does with them wasn't followed.
+
+### The answer at once
+
+Every request first does a small search (004a24e1) in the same call. Its cap and
+the box it stays in are min(searches queued + 4, 11) plus the distance (a
+twentieth of it above 20 tiles). If it reaches the goal, that is the path. Otherwise the
+unit starts along what was found, and the full search goes on from its end.
+
+**Seen**: over open ground all of 23 requests were answered in full at once; 283
+of 440 with 120 units at a wall with a gap; 113 of 144 in a skirmish's first five
+minutes.
+
+The price: the first steps are chosen by a search that sees a few tiles, and
+the real path starts where they end. In a dead end the unit goes in first.
+
+## The graph
+
+004238dd ff. divide the map into square sectors, and each into subsectors: tiles
+that are connected inside it. A subsector knows its neighbours, its centre
+(+0x3c, +0x40), and whether it's open ground, a wall, a gate or a building
+(+0x54), with the owner (+0x58).
+
+| map up to | sector | next waypoint within |
+| --- | --- | --- |
+| 42 | 7 | 8 |
+| 58 | 10 | 10 |
+| 75 | 12 | 12 |
+| 105 | 15 | 14 |
+| 160 | 19 | 16 |
+| 220 | 21 | 18 |
+| larger | 7 | 14 |
+
+The last line looks like a slip (0042434f; BUGS.md): the size keeps its initial
+value, so the biggest maps have the most sectors, by far.
+
+Beside it, every tile has a *path area*, the number of the connected land or
+water it's in (00423e3f), and a continent. Two tiles in different areas have no
+way between them.
+
+The search costs 10 for a straight step and 14 for a diagonal one, whatever the
+ground, and estimates the rest as 10 × the Manhattan distance (which is too much
+for diagonals, so the path found needn't be the shortest). What a unit class may
+enter is a table by kind (0061e60c). Its limit is a number of nodes for each tile
+of distance (004a0ce8): 250 below 16 tiles, 75 up to 80, 90 up to 160, 110
+above; 40 at most if the goal's kind can't be entered, and 3 for a computer
+player's citizen that asked the same within 4 s.
+
+### How it follows the buildings
+
+A new or lost building that blocks, or a gate, marks its sectors
+(004288a7), and 004a3641 rebuilds them: **after 10 s** of game time for a new
+one, at once for a gate or a loss. One sector per 100 ms, and only in a tick
+where the graph's queue is empty. Until then the graph leads through the new
+wall. The tile search then finds the wall, and has to go round it, or ends at it.
+
+### Its result
+
+The centres of the subsectors on the way become goals of their own
+(`EEUGLocation` with +0x32), in front of the real one, and each is a search of
+the tiles when the unit gets there. 005f0844 moves on to the next one when the
+rest of the path is short enough ("next waypoint within"), or the unit is in
+the next sector already.
+
+**Seen** (single units on a flat empty map of 40 × 40, six directions): a unit
+from (40, 43) to (60, 40) went for (51, 37), then (59, 37), then its goal, and
+walked 23.4 tiles in place of 21.2. The six walked 6 to 16 % further than the
+straight line; grid paths alone would account for 0 to 8 %.
+
+## The tiles
+
+The grid is the map's tiles (`EEMap` 009183bc), eight neighbours, 10 and 14 as
+costs. The estimate is again 10 × Manhattan, so paths may have needless corners:
+the search is quick rather than right. A diagonal step needs *one* of the two
+tiles beside it free.
+
+### What can be entered
+
+By the tile's terrain type (tile +4) and the unit class's table (+0x5d6, from
+`dbobjects`):
+
+| type | what | land | ships | aircraft |
+| --- | --- | --- | --- | --- |
+| 0, 2, 4, 5, 6, 8, 11 | grass, rock, mud, snow, paving, sand | yes | no | yes |
+| 1 | deep water | no | yes | yes |
+| 9 | cliff textures | no | no | yes |
+| 10 | shore: under water, but shallow | yes, not buildings | no | yes |
+
+Some classes (hover tanks, amphibious mechs) may enter land and water. **Slopes
+never block**: a cliff does only by its texture, and height only makes a unit
+slower. No terrain or class of the data is a bridge or space by name.
+
+Then by who is on it (virtual +0x48 of each occupant):
+
+- a unit that can move: never blocks (but see "Large units" below);
+- a building, also an ally's or one's own, and a wall: blocks while it stands;
+- a gate: open, or its owner's or an ally's and not locked: free.
+
+### What costs more
+
+004125dd, 0041cfff: +50 for a tile with a unit standing in it, +150 if that one
+is big and the unit small; twice as much for big ones beside something
+impassable. **A unit that moves costs nothing**. Size counts nowhere else, so a
+large unit is sent through a gap of one tile as a small one is.
+
+- Ships (`EEAIPathGoalModifierSea`): × 5 where a ship lies, × 2 and × 3 near it, more
+  near the shore. For these the footprint is tested as well.
+- `EEAIGPModifierEnemyAvoidance` (computer player): +350 where the enemy is
+  strong.
+- Others: walls that don't count, an enemy that may be attacked on the way, the
+  computer player's planner of walls.
+
+Aircraft use the same search with everything allowed; between waypoints they
+don't look at tiles.
+
+### Its end
+
+- **Limit** (004a0e2f): 375 nodes per tile of distance below 16, 140 up to 80,
+  145 above; 40 at most if the goal is in another area and the unit can't cross
+  both.
+- **Blocked goal**: reached when beside it. For a diagonal neighbour the test
+  looks at the wrong tiles (BUGS.md), so only the four straight ones count.
+- **None found, or the limit**: the visited node nearest to the goal, by
+  Manhattan distance, and the path to it (004a5d16, 004a60ca). The unit isn't
+  told that its path is a partial one; it walks there, and asks again.
+
+**Seen**: a unit sent into a closed ring of houses walked to the ring, asked
+again twice, and stopped beside it.
+
+The path is a list of tile centres. Nothing smooths it (004a327e, 004a2b29,
+005ee4e6); only the last point is exact (005ee3d2).
+
+## Following it
+
+`PrepareToMove` (0061ad41) counts attempts; more than the goal allows (goal
+virtual +0x2c) and the unit goes to `Idle`, without a word to the player.
+`GetNextMoveWaypoint` (00620c31) looks at the next tile only: is it blocked,
+that is an obstacle. The scripts look for enemies at every waypoint. In
+`Advance` the physics moves the unit.
+
+**Steering** (`EEPMLand` 0054d7ae): towards the first waypoint, with the class's
+acceleration and turning. If the step's tile is blocked it tries x alone, then y
+alone, then stays, and the blocked time grows (0054e275).
+
+**Collision** (00549e61, 005498c4, 00549179): circles of diameter +0x244 (0.625
+tiles for a man, 1.5 for a tank). Who overlaps gets a push, larger the deeper.
+Pushes add up over all neighbours and are applied after the step, on passable
+tiles only (00549a08). An idle unit is pushed aside. Small units (either one
+below 1 tile, 005498c4) are never held apart, so they pass through each other. A
+citizen (+0x347) at work, with a goal of kind 4 or 6, pushes only those with the
+same target, and an open gate pushes nobody.
+
+A unit whose *last* waypoint lies inside another unit's circle stops where
+it is and counts as arrived (+0x330 = 8). So a second unit sent to a place stops
+beside the first.
+
+**Seen**: 20 against 20 on open ground went through each other: up to 107 pairs
+nearer than 0.6 tiles, the nearest 0.04, 0 to 13 % longer ways, no search
+for a way round. 10 against 10 through a gap of one tile: the same, at most 11 %
+longer. 24 through that gap: 5 to 19 %. The blocked time went up to 2.7 s, never
+far enough for a unit to act. Twenty sent to one point
+came to rest within 0.8 tiles of it, most of them overlapping.
+
+**Large units** (00548a3c when both have a diameter of 1 or more and the other's
+class can move; ships 0054f84c) hold each other up, though they still overlap in a
+crowd. If the one it touches **stands**, it's an obstacle at once (+0x20c), so
+the search around it comes without the 4 s. If that search failed (+0x330 = 2), the next touch **ends the order**: the goals are cleared
+and the unit is `Idle`, within a few ticks. So one tank that stops in a gap makes
+each one behind it stop too, for good.
+
+**Seen**, 12 tanks (diameter 1.5) against 12:
+
+- on open ground all got through, but slowly: the first arrived after 37 s, the
+  last after more than 57 s; 42 searches around, 6 to 35 % longer ways;
+- through a gap of one tile, 30 searches around, 25 of them without a way,
+  and **19 of the 24 gave up** in or before the gap, from 18 to 39 s after the
+  start. Most of them were gone within half a second of their first failed search.
+
+The same test with 120 clubmen: all arrived, no search around, at most 26 %
+longer.
+
+### An obstacle
+
+`ObstacleDetected` (0061b677) fires once the unit has been blocked for 4000 ms ×
+a **random** 0.75 to 1.25 (drawn at each test from the simulation's generator;
+half that for attackers, one and a half for citizens who gather).
+`RepathAroundObstacle` (006225e7) then searches 50 nodes, at once, to a waypoint
+up to 7 ahead, and splices the result in (004a2034). The first failure sets the
+result to 2, the second ends the order: `Idle`. In the skirmish this came up
+twice in 12 minutes, both times for animals.
+
+### Targets that move
+
+An attacker remembers its target's tile (`EEUGAttackUnit` +0x34, +0x38).
+`EnemyUnitMoved` is true whenever it changed, and asks for a new path, each with
+its quick search. The place is ahead of a moving target (0062c963), or beside a
+standing one (0062cf6a). Whether it can be reached at all is a search with its own
+bounds (0062d696), at most 25 attempts.
+
+### Citizens
+
+Places at a resource (00610e56): 2 for each free tile at its sides, 1 for each at
+its corners, up to a limit from `dbworld`. When all are taken, the citizen waits
+on a tile near it and is told when one is free (`WaitForOpenPosition`,
+`NotifyWaitingCitizen`), or looks for another resource (0060fcb8). They walk to
+the building and back by ordinary paths, each search anew.
+
+### Transports
+
+`EEUGLoadContainer` (00612fcf) holds two tiles, one for the transport and one for
+its passengers, and a distance to load over. Each side goes to its own by the
+ordinary search. It's how land units cross water: the searches never plan a
+crossing.
+
+## Groups
+
+A move order (`EEMPathTo` 004b9d7b) makes up to four `EEActiveGroup`s, by how
+their units move. A group has a formation (`EEFormation`; 004d7cfc: short line, long line,
+loose line, staggered, two wedges, two circles), whose slots are given to the
+units nearest to them, or in order along the way. Slots aren't tested: one in a
+cliff or a building gives a partial path.
+
+The units are divided by area, by what they may enter, and by distance (within
+10 tiles, 005f70a3), and each part does **one search of the graph**
+(005f670a), from its first unit. Each subsector's centre on the way becomes a
+place in formation for each unit; the centre itself for a slot that is off the
+map or in another area (005f6809). From there on each unit is on its own: its
+own tile searches, its own obstacles. Nothing waits for one that falls behind.
+
+**Speed.** The group sets a common speed only if the order has a facing, that is if
+the player dragged with the right button (`EEMPathTo` +0x1f, 005dd436; also when
+a transport unloads). Then it's the average, at most twice the slowest's
+(005dce49).
+
+**Seen**, with three clubmen (0.6 tiles a second) and a citizen (0.5): after a
+click each walked at its own speed; after a drag all four at 0.575, the average.
+So the slow ones get *faster* than they can alone.
+
+## What goes wrong, and why
+
+| what players see | cause | sure |
+| --- | --- | --- |
+| Detours over open ground | the way leads by sectors' centres, not straight; no smoothing | seen |
+| Zigzag, corners cut oddly | Manhattan estimate on a grid with diagonals | code |
+| A unit sets out the wrong way, or into a dead end first | the quick search's few tiles, walked before the real path is there | code |
+| Units run at a wall that was just built, or go round one that is gone | the graph is up to 10 s old, more when its queue is busy; one sector per 100 ms | code |
+| The group arrives one by one, in a long file | own speeds without a facing; no waiting | seen |
+| Everyone bunches in a gap | all take the same cheapest tiles: moving units cost nothing, and there's no room for a second path | seen |
+| Units stand inside each other | pushes are soft and nothing separates units on arrival | seen |
+| Dancing | large units that meet search around each other, to a place where the next one is | seen: up to 4 searches for one tank in 20 tiles |
+| Idle units are shoved around | pushes (00549a08) | code |
+| A unit stops for good, without a message | two failed searches of 50 nodes around an obstacle; or too many attempts; or the 7 repeats | code |
+| It stands for seconds before it does something | the 4 s of `ObstacleDetected` | code |
+| Tanks and ships jam, and stop for good at a gap, a bridge of land, a harbour | large units block each other, but the search doesn't know: a standing one isn't an obstacle to it, and a unit's size counts for nothing. The search around has 50 nodes, and one failure and one more touch end the order | seen for tanks; the ships from the code |
+| Late answers in big battles | 32 nodes a tick for all; long failing searches use up to 145 per tile of distance | code; not seen with one computer player |
+| Attackers re-plan all the time | a new path whenever the target changes its tile | code |
+
+The tests were made with one size of unit at a time, on flat ground. Slopes, mixed
+sizes and big battles weren't tested. One of the test maps was run twice and gave the
+same ways and times.
+
+## Watching it
+
+`hook/ee/pathfinding.cpp` writes to the trace (`tools/run.py start --hook
+--trace FILE`, [HOOK.md](HOOK.md)). Fields are separated by tabs; times are the
+game's, in ms.
+
+| line | fields |
+| --- | --- |
+| `paths`, each second | now, ticks, queued tile and graph searches, requests, answered at once, tile and graph searches done, tile and graph nodes, the most of each in a tick, most turns of a search, searches around an obstacle, those that found nothing, us, most us in a tick |
+| `path`, each request | now, player, unit, class, x, y, goal x, y, attempts, waypoints, answered at once |
+| `around`, each search around an obstacle | now, player, unit, x, y, goal x, y, points (below 2: none), result |
+| `unit`, each half second for one with a goal | now, player, unit, class, x and y × 100, state, order, waypoints, blocked ms, result, kind of goal |
+
+The node counts are of the queues; the searches done at once aren't in them.
+
+Test maps: `tools/scn.py build` makes a scenario from JSON. Take one that exists, flatten
+its terrain, copy units, give them an `EEUGLocation` as goal and the state 8021
+(`GetNextAutoWaypoint`), and load it as a saved game (`loadgame`,
+[RUNNING.md](RUNNING.md)); they set out in the first tick.
+
+## A replacement
+
+### What the rest of the game uses
+
+1. **Give this unit a way to there**: 004a1aff through the class's `FindPath`.
+   Results are waypoints in the unit and a result code; the scripts' triggers
+   read them (`ArrivedAtMoveWaypoint`, `OneWaypointRemaining`,
+   `ObstacleDetected`), so the `.tai` files hold as long as these do.
+2. **Is one pending, finish it, cancel it.**
+3. **A group's way** (005f670a, 004a15e7), as points for each unit.
+4. **Can it be reached, and how far** (004a189c, 0062d696, the areas): attack and
+   gathering goals, the computer player, which also has its own costs for tiles.
+5. **The areas and continents themselves**: the computer player and the map tests
+   read them.
+6. **The map changed here** (004288a7).
+
+A replacement behind these six can come in without touching the states. Movement
+and collision (`EEPM*`) are separate and can be replaced later.
+
+### What must be deterministic
+
+Every machine computes everything (SIMULATION.md), so:
+
+- **Budget in nodes, never in time**, and one fixed order: of requests in the
+  queue, of units in a list, of ties in the open list. No order by address
+  or by hash.
+- Work on several threads is possible if results are handed over at a fixed
+  tick, whether or not they were ready before.
+- The searches use integers. Movement and pushes are `float`s through the x87,
+  in the order of the lists. A port that plays against the original has to
+  repeat them bit for bit; one that plays only against itself could go to fixed
+  point.
+- **Random draws**: `ObstacleDetected` draws at each test. To drop or add
+  one changes every later draw of the game.
+- With other paths no recorded or network game of the original stays in step. So
+  it must be an option of a game, the same for all players, with the original's
+  kept for replays, comparisons and playing with the original.
+- Saves: waypoints and goals keep their format; anything else must be rebuilt
+  after loading, or go in a block of its own.
+
+### What it may cost
+
+The original's 64 nodes a tick were for a computer of 2001; it took below 1 ms
+in the worst tick seen, with 30 ticks a second at normal speed. Ten to a hundred times as many
+would be nothing today. This alone removes the late answers, the
+quick search's wrong starts and most of the partial paths, and is the
+smallest step.
+
+### What would fit
+
+In the order in which it pays:
+
+1. **A larger budget, an estimate that fits (octile), the right test for a
+   blocked goal, sectors updated at once.** Same structure, few lines.
+2. **Straightening**: move on to the farthest waypoint in a straight free line.
+   Drop the centres: use the borders between subsectors (as HPA* does), or only
+   the corridor of subsectors, and search the tiles inside it.
+3. **Clearance**: for each tile the distance to the next obstacle, for each
+   kind of movement. Gives large units their size, at one number per tile.
+4. **A flow field for a group** that goes to one place: one search for all, no
+   queue for the rest, and it holds when units are pushed off their way. The
+   subsector corridor bounds it. Formation slots only at the end.
+5. **Not giving up**: a large unit behind a standing one should wait, or ask it to
+   move, and try again. This is a small change by itself, and with 3 it removes the worst jam.
+6. **Local avoidance** (steering by neighbours' velocities, e.g. ORCA, in fixed
+   point) in place of pushes only: units go round each other, and those that stand
+   let others by. This changes the most, so last.
+7. **Groups**: common speed (the slowest's) as a choice for a plain order as well.
+
+### What the balance may rely on
+
+Guesses, to be tested with players:
+
+- Small units **pass through each other**: a gap hardly holds them up.
+  Hard collision would make walls, gates and choke points far stronger, and
+  melee units in a crowd weaker.
+- Overlapping units mean more of them reach a target, and area damage hits more
+  of them.
+- Slow units arrive late: mixed armies are weaker than they look. The
+  facing order's averaged speed makes slow siege faster than its number says.
+- The number of places at a resource, and the ways of the citizens, set the
+  income. A change there changes the whole economy.
+- A new wall takes effect on the graph after 10 s: enemies run at it first.
+- The computer player's timing and wall planner were tuned with these paths.
+
+## Open
+
+- Whether the graph's rebuild is held back for long in a busy game (from the
+  code it can be).
+- What isn't marked as seen above, with ships, many players, and at buildings and
+  resources.
+- Whether The Art of Conquest changed any of it.

@@ -77,7 +77,8 @@ Thread messages: 0x401 quit, 0x402 stop, 0x403 stop and reset, 0x404 start;
 4. 0053066a: units queued to be added to or removed from the world.
 5. 0054778a: in the civilization phase, its timer (`EEMCivTimerExpired`).
 6. 00547b6b: time of day, a random angle, the weather (005241c8).
-7. 004a396b: `EEPathManager` (00917d00).
+7. 004a396b: `EEPathManager` (00917d00), the searches for ways
+   ([PATHFINDING.md](PATHFINDING.md)).
 8. 00547742: area effects (00663dbd), every 2000 ms of game time.
 9. 00547a03: shift-key orders, every 4000 ms.
 10. 00547aad: **every player** (virtual +0x94), then **every unit**, last to first

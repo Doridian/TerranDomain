@@ -3,10 +3,17 @@
 0042f3cd	FUN_0043f91a	EEComputerPlayer::probe_update	the update of one computer player, in the round 0042f395 goes
 0042f79d	FUN_0048b6e8	EECPResourceManager::probe_gathered	in 0042f783, the computer player's version of adding to its resources
 0043f535	FUN_0055be18	EEPlayer::probe_spent	in 0043f526, the computer player's version of paying one resource
+004a39ff	FUN_004a2a4c	EEPathManager::probe_graph_done	a search of the graph that is done, in 004a399b
+004a3a36	FUN_00402314	EEPathQueue::probe_graph_again	a search of the graph that goes to the end of its queue
+004a3f8a	FUN_004a327e	EEPathManager::probe_tiles_done	a search of the tiles that is done, in 004a3f1a
+004a3fc1	FUN_00402314	EEPathQueue::probe_tiles_again	a search of the tiles that goes to the end of its queue
 00535ef2	FUN_00522a36	replay_start	in WinMain: the command line's switches
 00546c6d	FUN_00547365	EEPhysics::replay_statistics	in the tick: a message sent by the clock
 00546c7e	FUN_005470b0	EEPhysics::replay_take	in the tick: takes the next communications tick and its orders
+00546d56	FUN_004a396b	EEPathManager::probe_tick	the path finding of a tick (docs/PATHFINDING.md)
 00546e12	FUN_00545c8f	EEPhysics::probe_tick	the last call of the simulation tick 00546c63, made only when it simulated
+006224d0	FUN_004a1aff	EEPathManager::probe_request	a unit asks for a path to its goal
+006230e8	FUN_004a1e11	EEPathManager::probe_around	a unit's search around what is in its way
 00660461	FUN_0065ff57	MainLoop::replay_locale	in the main loop, after its setlocale
 008285d8	FUN_004bee57	EEMStartLoading::replay_execute	Execute: the message that brings the seed
 0082c274	FUN_0051015d	EEGraphics::replay_frame	slot 4: a frame
