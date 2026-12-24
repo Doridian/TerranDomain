@@ -2,3 +2,37 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+10007272	func	EEClumps::EEClumps	config/rmap/classes.tsv: stores the vtable, returns this
+10007356	func	??_GEEClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
+10007372	func	EEClumps::~EEClumps	config/rmap/classes.tsv: what the deleting destructor calls
+10007643	func	EEClumps::ClearBorder	our name: slot 3; empties the vector at 0x50
+1000764b	func	EEClumps::StartClump	our name: slot 4; clears the border, adds the center's tile
+100079a4	func	EEClumps::Start	our name: slot 1; sets the first center
+10007a9d	func	EEClumps::IsTaken	our name: slot 5; the grid's flag at the tile
+10007ad5	func	EEClumps::IsFree	our name: slot 6; the opposite of slot 5's on the map
+10007b74	func	EEClumps::FindNextCenter	our name: slot 7; sets the center after the current one
+10008084	func	EEClumps::AddTile	our name: slot 8; sets the grid's flag and counts the tile
+100081bd	func	EEClumps::AddClump	our name: slot 9; one more clump, for the tiles the current one lacks
+1000879f	func	EEFlatClumps::EEFlatClumps	config/rmap/classes.tsv: stores the vtable, returns this
+100087f5	func	??_GEEFlatClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
+10008811	func	EEFlatClumps::~EEFlatClumps	config/rmap/classes.tsv: what the deleting destructor calls
+1000881c	func	EEFlatClumps::StartClump	our name: slot 4, as in EEClumps
+1000894b	func	EEFlatClumps::IsAvailable	our name: slot 2; whether a tile can become part of the clump
+10008b0a	func	EEIslandClumps::EEIslandClumps	config/rmap/classes.tsv: stores the vtable, returns this
+10008b59	func	??_GEEIslandClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
+10008b75	func	EEIslandClumps::~EEIslandClumps	config/rmap/classes.tsv: what the deleting destructor calls
+10008b80	func	EEIslandClumps::IsAvailable	our name: slot 2, as in EEFlatClumps
+10008f5a	func	EELandClumps::EELandClumps	config/rmap/classes.tsv: stores the vtable, returns this
+10008ff2	func	??_GEELandClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
+1000900e	func	EELandClumps::~EELandClumps	config/rmap/classes.tsv: what the deleting destructor calls
+10009019	func	EELandClumps::StartClump	our name: slot 4, as in EEClumps
+10009187	func	EELandClumps::IsAvailable	our name: slot 2, as in EEFlatClumps
+100091ef	func	EELandClumps::IsTaken	our name: slot 5, as in EEClumps
+1000922a	func	EELandClumps::IsFree	our name: slot 6, as in EEClumps
+10009265	func	EELandClumps::AddTile	our name: slot 8, as in EEClumps
+1000931d	func	EELandClumps::AddClump	our name: slot 9, as in EEClumps
+100099aa	func	EETreeClumps::EETreeClumps	config/rmap/classes.tsv: stores the vtable, returns this
+10009b08	func	??_GEETreeClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
+10009b24	func	EETreeClumps::~EETreeClumps	config/rmap/classes.tsv: what the deleting destructor calls
+10009b41	func	EETreeClumps::IsAvailable	our name: slot 2, as in EEFlatClumps
+10009bf7	func	EETreeClumps::AddTile	our name: slot 8, as in EEClumps

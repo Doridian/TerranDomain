@@ -1,0 +1,285 @@
+// The random map: what the game (EERandomMap, ee:0066b434) and a map generator
+// (the plug-in Default.dll, module rmap) share. The game fills in the seed, the
+// sizes, the players and the names, the plug-in reads the map's script and
+// makes the map in it, one EERMPIM* call at a time. docs/RANDOMMAP.md.
+//
+// The fields that a script sets have its keywords' names (rmap:1000c6d0); the
+// others' names, and those of the structs, are ours.
+#ifndef COMMON_RANDOMMAP_H
+#define COMMON_RANDOMMAP_H
+
+#include "StaticAssert.h"
+#include "Types.h"
+#include "../lle/FSFileSpec.h"
+#include "../lle/GE2DPoint.h"
+#include "../lle/URandom.h"
+#include "../lle/UString.h"
+
+#include <vector>
+
+// by x, then y; one more than the map's tiles both ways
+typedef std::vector<std::vector<bool> > BoolGrid;
+typedef std::vector<std::vector<float> > FloatGrid;
+typedef std::vector<std::vector<S32> > OwnerGrid;
+
+// OwnerGrid's: 0 is water; a player's land has the player's number, from 1 on;
+// neutral land kNeutralOwner and its index
+enum { kNeutralOwner = 0x400 };
+
+// a land area's team when it is no player's
+enum {
+    kOuterNeutralTeam = -15,
+    kInnerNeutralTeam = -16
+};
+
+// the resources, in the order of the arrays below
+enum ResourceType {
+    kResourceStone = 0,
+    kResourceGold = 1,
+    kResourceTree = 2,
+    kResourceBerry = 3,
+    kResourceAnimal = 4,
+    kResourceFish = 5,
+    kResourceSteel = 6,         // or iron
+    kResourceTypes = 7
+};
+
+struct RandomMapDistances {     // squared, in tiles
+    float minimum;
+    float maximum;
+};
+
+struct RandomMapLandArea {      // a player's or a neutral's
+    std::vector<GE2DPoint> tiles;
+    std::vector<GE2DPoint> clumps;      // where each clump of it started
+    GE2DPoint position;
+    S32 radius;
+    S32 number;                 // a player's from 1 on, a neutral's from 0
+    S32 team;
+    U32 tileCount;
+    bool isNeutral;
+    bool isOuter;
+    bool isPlaced;
+};
+
+struct RandomMapUnitName {      // for the names in a script
+    UString name;
+    S32 id;
+    S32 size;                   // in tiles, at least 1
+};
+
+struct RandomMapName {
+    UString name;
+    S32 id;
+};
+
+struct RandomMapTeam {
+    std::vector<S32> players;
+    std::vector<GE2DPoint> positions;
+};
+
+struct RandomMapResource {      // one that was placed
+    GE2DPoint position;
+    S32 type;
+    S32 kind;                   // of tree: the forest's index
+};
+
+struct RandomMapUnit {          // one to place for every player
+    float angle;
+    float x;                    // from the player's position; in a ring, the
+    float y;                    // least and the greatest distance
+    S32 unit;
+    S32 field_10;
+    bool isWorlds;              // nobody's
+    bool isInRing;
+    bool isAbsolute;
+};
+
+struct RandomMapWall {          // from the player's position
+    S32 fromX;
+    S32 fromY;
+    S32 toX;
+    S32 toY;
+    S32 unit;
+};
+
+struct RandomMapTerrain {
+    S32 id;
+    S32 textures[31];           // for the elevations -10 to 20
+};
+
+struct RandomMapTerrainRegion { // of the terrain fractal's values
+    float low;
+    float high;
+    S32 terrain;
+};
+
+struct RandomMapClump {
+    RandomMapClump() { radius = 0.0f; }
+
+    void FUN_100092e6(const GE2DPoint &point);          // widens the radius to it
+
+    GE2DPoint center;
+    float radius;
+};
+
+struct RandomMapForest {
+    std::vector<S32> trees;
+    S32 id;
+    S32 texture;
+};
+
+struct RandomMapHerd {
+    S32 minimumDistance;
+    S32 maximumDistance;
+    S32 id;
+    S32 animal;
+    S32 count;
+};
+
+struct RandomMapHerdPlacement {
+    S32 herd;
+    bool isPerPlayer;
+    bool isRandom;
+};
+
+struct RandomMapRingResource {
+    S32 type;
+    S32 minimum;
+    S32 maximum;
+};
+
+struct RandomMapRing {
+    GE2DPoint center;
+    float inner;
+    float outer;
+};
+
+struct RandomMap {
+    URandom random;
+    URandomIntegers randomIntegers;
+    FSFileSpec scripts;                                 // 20 their directory
+    RandomMapDistances resourcePlacementLimit[kResourceTypes];  // 68
+    BoolGrid flat;                                      // a0
+    FloatGrid heights;                                  // b0 0 to 1
+    OwnerGrid land;                                     // c0
+    BoolGrid occupied;                                  // d0
+    std::vector<RandomMapLandArea> areas;               // e0 the players', outer neutrals, inner ones
+    BoolGrid valid;                                     // f0 the map is a diamond in the grid
+    std::vector<RandomMapUnitName> units;               // 100
+    std::vector<RandomMapTeam> teams;                   // 110
+    std::vector<RandomMapResource> resources;           // 120
+    std::vector<GE2DPoint> deepWater;                   // 130 where fish may be
+    std::vector<RandomMapName> terrainNames;            // 140
+    std::vector<RandomMapName> textureNames;            // 150
+    std::vector<RandomMapUnit> startUnits;              // 160
+    std::vector<RandomMapWall> walls;                   // 170
+    std::vector<RandomMapTerrain> terrains;             // 180
+    std::vector<RandomMapTerrainRegion> terrainRegions; // 190
+    std::vector<std::vector<RandomMapClump> > flatClumps;   // 1a0 of each area
+    std::vector<S32> availableAnimals;                  // 1b0
+    std::vector<RandomMapForest> forests;               // 1c0
+    std::vector<S32> availableForests;                  // 1d0 indices of forests
+    std::vector<RandomMapHerd> herds;                   // 1e0
+    std::vector<S32> randomHerdSet;                     // 1f0 indices of herds
+    std::vector<RandomMapHerdPlacement> herdPlacements; // 200
+    std::vector<RandomMapRingResource> ringResources;   // 210
+    float startMinY;                                    // 220 of the start units and walls
+    float startMinX;
+    float startMaxX;
+    float startMaxY;
+    RandomMapRing playerRing;                           // 230 and the outer neutrals'
+    RandomMapRing neutralRing;                          // 240 the inner neutrals'
+    S32 mapSize;                                        // 250 0 (tiny) to 5 (gigantic)
+    S32 startEpoch;
+    S32 playerCount;
+
+    float coastalToDeeperWaterPercentage;               // 25c
+    float convergentSampleSize;
+    float convergentThreshold;
+    float elevationScale;
+    float elevationUnit;                                // 26c 1 / (maxIntElevation - minIntElevation)
+    float flatElevation;
+    float forestChaosLevel;
+    float forestFreeRadius;
+    float initialElevation;
+    float innerNeutralFlatChaos;                        // 280
+    float innerNeutralLandChaos;
+    float innerNeutralPercentFlat;
+    float innerNeutralPercentLand;
+    float innerNeutralTreePercentage;
+    float landElevationThreshold;
+    float maxAngleBetweenTeamMembers;                   // 298 radians, degrees in a script
+    float maxResourceElevation;
+    float maxTreeElevation;
+    float neutralInnerRadius;
+    float neutralOuterRadius;
+    float outerNeutralFlatChaos;
+    float outerNeutralLandChaos;                        // 2b0
+    float outerNeutralPercentFlat;
+    float outerNeutralPercentLand;
+    float outerNeutralTreePercentage;
+    float percentLand;
+    float playerFlatChaos;
+    float playerInnerRadius;
+    float playerLandChaos;
+    float playerOuterRadius;                            // 2d0
+    float playerPercentFlat;
+    float playerTreePercentage;
+    float terrainChaos;
+    float shallowsElevation;
+    float heightMapChaos;
+    float heightMapSmoothness;
+    float landfillPercentage;
+    float resourceSeperation;                           // 2f0
+
+    S32 maxIntElevation;
+    S32 maxIterationsClumpGrowth;
+    U32 maximumTreesPerClump;
+    S32 minIntElevation;                                // 300
+    S32 waterBorder;
+    S32 shallowsWidth;
+    U32 maxShallowConnectionsPerPlayer;
+    S32 outerPushFromMapCenter;
+    S32 innerPushFromMapCenter;
+    S32 minimumStartPositionToMapEdge;
+    S32 resourceTerrainTexture[kResourceTypes];         // 31c
+    U32 resourcePerPlayer[kResourceTypes];              // 338
+    U32 resourcePerNeutralLand[kResourceTypes];         // 354
+    U32 forestsPerPlayer;                               // 370
+    U32 innerNeutralFlatClumps;
+    U32 innerNeutralLandClumps;
+    U32 width;                                          // 37c the map's, before size is made a power of 2
+    U32 size;                                           // 380 of the grids, without the last row
+    U32 height;
+    U32 maxClumpsPerForest;                             // 388
+    U32 maxLoopCount;
+    U32 maxTreeLoopCount;
+    U32 numInnerNeutrals;
+    U32 numOuterNeutrals;
+    U32 landPlayers;                                    // 39c the players in teams
+    U32 outerNeutralFlatClumps;
+    U32 outerNeutralLandClumps;
+    U32 playerFlatClumps;
+    U32 playerLandClumps;
+    U32 seed;                                           // 3b0
+    S32 riverWidth;
+    U32 validTiles;
+    S32 resourceToEdgeDistance;
+    S32 resourceToWaterDistance;                        // 3c0
+    U32 mapCharacteristics;
+    S32 cliffTexture;
+    bool teamGrowth;
+    bool filterHeightMap;
+    bool testingLandDistribution;
+    bool generateShallows;
+};
+
+#ifndef PORT
+ASSERT_SIZE(RandomMapLandArea, 0x3c);
+ASSERT_SIZE(RandomMapUnitName, 0x18);
+ASSERT_SIZE(RandomMapUnit, 0x18);
+ASSERT_SIZE(RandomMap, 0x3d0);
+#endif
+
+#endif

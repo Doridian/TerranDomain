@@ -1,0 +1,84 @@
+#include "LandClumps.h"
+
+#include "Rounding.h"
+#include "Tiles.h"
+
+EELandClumps::EELandClumps(RandomMap &map, BoolGrid &taken, std::vector<S32> &radii, U32 count, float chaos,
+                           U32 tiles, U32 tilesPerClump, S32 area, bool isNeutral)
+    : EEClumps(map, taken, chaos, count, tiles, tilesPerClump, radii), mLand(&map.land), mArea(area)
+{
+    mNumber = map.areas[area].number;
+    mIsNeutral = isNeutral;
+    mWaterBorder = map.waterBorder;
+    map.flatClumps[area].resize(count);
+    mTeam = map.areas[area].team;
+}
+
+EELandClumps::~EELandClumps()
+{
+}
+
+bool EELandClumps::StartClump(const GE2DPoint &center)
+{
+    RandomMap *map = mMap;
+    bool isStarted = EEClumps::StartClump(center);
+
+    if (isStarted && mCurrent == 0 && !mIsNeutral) {
+        S32 fromX = Floor(center.GetX() + map->startMinX);
+        S32 fromY = Floor(center.GetY() + map->startMinY);
+        S32 toX = Floor(center.GetX() + map->startMaxX) + 1;
+        S32 toY = Floor(center.GetY() + map->startMaxY) + 1;
+        for (S32 x = fromX; x <= toX; x++)
+            for (S32 y = fromY; y <= toY; y++)
+                if (FUN_10002139(map->valid, x, y) && IsFree(x, y))
+                    AddTile(x, y, true);
+    }
+    RandomMapClump &clump = mMap->flatClumps[mArea][mCurrent];
+    clump.center = center;
+    clump.radius = 0.0f;
+    return isStarted;
+}
+
+bool EELandClumps::IsAvailable(S32 x, S32 y)
+{
+    bool isAvailable = FUN_10007a8d(x, y);
+
+    if (isAvailable && mWaterBorder > 0)
+        isAvailable = !FUN_10013628(*mValid, x, y, URound(mMap->random.Generate(0.75f, 1.0f) * mWaterBorder));
+    return isAvailable;
+}
+
+bool EELandClumps::IsTaken(U32 x, U32 y)
+{
+    return FUN_10007b0d(x, y) && (*mLand)[x][y] != 0;
+}
+
+bool EELandClumps::IsFree(U32 x, U32 y)
+{
+    return FUN_10007b0d(x, y) && (*mLand)[x][y] == 0;
+}
+
+void EELandClumps::AddTile(S32 x, S32 y, bool)
+{
+    GE2DPoint tile(x, y);
+
+    EEClumps::AddTile(x, y, false);
+    (*mLand)[x][y] = mIsNeutral ? mNumber + kNeutralOwner : mNumber + 1;
+    mMap->flatClumps[mArea][mCurrent].FUN_100092e6(tile);
+}
+
+void RandomMapClump::FUN_100092e6(const GE2DPoint &point)
+{
+    float distance = point.DistanceToSquared(center);
+
+    if (distance > radius * radius)
+        radius = UMFastMath::Sqrt(distance);
+}
+
+void EELandClumps::AddClump()
+{
+    RandomMapClump clump;
+
+    EEClumps::AddClump();
+    mMap->flatClumps[mArea].push_back(clump);
+}
