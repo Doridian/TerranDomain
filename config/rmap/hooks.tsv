@@ -1,0 +1,136 @@
+# The functions the hook DLL replaces with ours (docs/HOOK.md), sorted by address.
+# make hook writes this file from what src/rmap/ defines and make match finds. By hand:
+# only the status fix, and its note.
+# Columns: address	name	status	note
+# status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
+# not the original: a bug in it, which the port fixes too; the note says which).
+1000115e	FUN_1000115e	equiv	
+1000149a	FUN_1000149a	equiv	
+10001b86	FUN_10001b86	equiv	
+10002139	FUN_10002139	equiv	
+10002173	FUN_10002173	equiv	
+10002438	FUN_10002438	equiv	
+1000263c	FUN_1000263c	equiv	
+10002bc6	FUN_10002bc6	match	
+10002c87	FUN_10002c87	equiv	
+10002eca	FUN_10002eca	equiv	
+10003130	FUN_10003130	equiv	
+100034e8	FUN_100034e8	equiv	
+10003aad	FUN_10003aad	match	
+10003ae0	FUN_10003ae0	equiv	
+10006fd5	FUN_10006fd5	match	
+10007272	EEClumps::EEClumps	match	
+10007356	EEClumps::`scalar deleting dtor'	match	
+10007372	EEClumps::~EEClumps	match	
+100073a5	EEClumps::FUN_100073a5	equiv	
+10007643	EEClumps::ClearBorder	equiv	
+1000764b	EEClumps::StartClump	match	
+100076ce	EEClumps::FUN_100076ce	match	
+1000771b	EEClumps::FUN_1000771b	match	
+1000775d	EEClumps::FUN_1000775d	match	
+10007783	EEClumps::FUN_10007783	match	
+1000779b	EEClumps::FUN_1000779b	match	
+1000788f	EEClumps::FUN_1000788f	match	
+100079a4	EEClumps::Start	match	
+100079d6	EEClumps::FUN_100079d6	match	
+10007a3a	EEClumps::FUN_10007a3a	match	
+10007a8d	EEClumps::FUN_10007a8d	match	
+10007a9d	EEClumps::IsTaken	match	
+10007ad5	EEClumps::IsFree	match	
+10007b0d	EEClumps::FUN_10007b0d	match	
+10007b42	EEClumps::FUN_10007b42	match	
+10007b74	EEClumps::FindNextCenter	equiv	
+10007e4a	EEClumps::FUN_10007e4a	equiv	
+10008084	EEClumps::AddTile	match	
+10008104	EEClumps::FUN_10008104	equiv	
+100081bd	EEClumps::AddClump	match	
+1000879f	EEFlatClumps::EEFlatClumps	match	
+100087f5	EEFlatClumps::`scalar deleting dtor'	match	
+10008811	EEFlatClumps::~EEFlatClumps	match	
+1000881c	EEFlatClumps::StartClump	equiv	
+1000894b	EEFlatClumps::IsAvailable	equiv	
+10008b0a	EEIslandClumps::EEIslandClumps	match	
+10008b59	EEIslandClumps::`scalar deleting dtor'	match	
+10008b75	EEIslandClumps::~EEIslandClumps	match	
+10008b80	EEIslandClumps::IsAvailable	match	
+10008bb2	EEIslandClumps::FUN_10008bb2	equiv	
+10008f5a	EELandClumps::EELandClumps	match	
+10008ff2	EELandClumps::`scalar deleting dtor'	match	
+1000900e	EELandClumps::~EELandClumps	match	
+10009019	EELandClumps::StartClump	equiv	
+10009187	EELandClumps::IsAvailable	equiv	
+100091ef	EELandClumps::IsTaken	match	
+1000922a	EELandClumps::IsFree	match	
+10009265	EELandClumps::AddTile	match	
+100092e6	RandomMapClump::FUN_100092e6	match	
+1000931d	EELandClumps::AddClump	match	
+100099aa	EETreeClumps::EETreeClumps	match	
+10009b08	EETreeClumps::`scalar deleting dtor'	match	
+10009b24	EETreeClumps::~EETreeClumps	match	
+10009b41	EETreeClumps::IsAvailable	equiv	
+10009b9d	EETreeClumps::FUN_10009b9d	match	
+10009bf7	EETreeClumps::AddTile	match	
+1000a121	HMUFractal::GenerateFractalValue	match	
+1000a301	FUN_1000a301	equiv	
+1000a367	HMUFractal::`scalar deleting dtor'	equiv	
+1000a38a	FUN_1000a38a	equiv	
+1000ad52	FUN_1000ad52	match	
+1000ad9b	FUN_1000ad9b	match	
+1000adea	FUN_1000adea	match	
+1000ae2c	FUN_1000ae2c	match	
+1000aeb3	FUN_1000aeb3	match	
+1000af40	FUN_1000af40	match	
+1000afa8	FUN_1000afa8	equiv	
+1000b045	FUN_1000b045	equiv	
+1000b0fc	FUN_1000b0fc	equiv	
+1000b1f0	FUN_1000b1f0	equiv	
+1000b419	FUN_1000b419	equiv	
+1000b94e	FUN_1000b94e	match	
+1000ba58	FUN_1000ba58	match	
+1000baed	FUN_1000baed	equiv	
+1000bb9a	FUN_1000bb9a	match	
+1000bbce	FUN_1000bbce	equiv	
+1000c138	FUN_1000c138	match	
+1000c15f	FUN_1000c15f	match	
+1000c268	FUN_1000c268	equiv	
+1000c6d0	FUN_1000c6d0	match	
+1000d398	FUN_1000d398	equiv	
+1000d40c	FUN_1000d40c	match	
+1000dbb8	FUN_1000dbb8	match	
+1000dc2c	FUN_1000dc2c	match	
+1000de19	FUN_1000de19	match	
+1000de77	FUN_1000de77	equiv	
+1000dfb6	FUN_1000dfb6	equiv	
+1000fb67	FUN_1000fb67	equiv	
+1000fece	FUN_1000fece	equiv	
+1000ff26	FUN_1000ff26	match	
+1000ff4d	FUN_1000ff4d	match	
+100134b4	FUN_100134b4	match	
+1001356e	FUN_1001356e	match	
+10013628	FUN_10013628	match	
+100136a3	FUN_100136a3	equiv	
+1001372f	FUN_1001372f	match	
+1001376f	FUN_1001376f	match	
+100137d2	FUN_100137d2	equiv	
+10013c13	FUN_10013c13	equiv	
+10013db2	FUN_10013db2	equiv	
+10013fbd	FUN_10013fbd	equiv	
+100140e6	FUN_100140e6	equiv	
+10014307	FUN_10014307	equiv	
+1001439b	FUN_1001439b	match	
+100143ad	FUN_100143ad	equiv	
+10014634	FUN_10014634	equiv	
+100147a7	FUN_100147a7	match	
+10014934	FUN_10014934	equiv	
+10014aad	FUN_10014aad	match	
+10014b19	FUN_10014b19	equiv	
+10014e1a	FUN_10014e1a	match	
+10014e36	FUN_10014e36	equiv	
+1001506d	FUN_1001506d	equiv	
+100151f9	FUN_100151f9	match	
+10015299	FUN_10015299	match	
+1001533d	FUN_1001533d	equiv	
+100155cc	FUN_100155cc	match	
+10015666	FUN_10015666	match	
+1001568e	FUN_1001568e	equiv	
+10015a2c	FUN_10015a2c	equiv	
