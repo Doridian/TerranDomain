@@ -9,7 +9,14 @@
 1000247f	func	??_EU2DSparseArrayPointContainer@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002775	func	??_EURegistry@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002ea3	func	??_EUReferenceCounter@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1000319e	func	??_EGETexture@@MAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10003356	func	??_EGEVertexArray@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1000402d	func	??_EGEFont@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1000477d	func	??_EGEMaterial@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10004a1c	func	??_EGEPolygonArray@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+100056d1	func	??_EGEModel@@MAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10005c6e	func	??_EGEScreen@@MAEPAXI@Z	slot 19 of its vtable: the deleting destructor VC6 makes
+100072c8	func	??_EGERasterizer@@MAEPAXI@Z	slot 69 of its vtable: the deleting destructor VC6 makes
 1001a33c	func	?Clear@?$UList@PAVGELODVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a361	func	?Clear@?$UList@PAVGELODPolygon@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a386	func	?Clear@?$UList@PAVGELODMetaVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
@@ -23,6 +30,9 @@
 1002ff58	func	?InsertFirst@?$UList@PAVGELODPolygon@@@@QAEXABQAVGELODPolygon@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1002ff8c	func	?InsertFirst@?$UList@PAVGELODVertex@@@@QAEXABQAVGELODVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1002ffc0	func	?InsertFirst@?$UList@PAVGELODMetaVertex@@@@QAEXABQAVGELODMetaVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+10035db7	func	??0Screen@GERasterizer@@QAE@PAVGEScreen@@@Z	our name: a screen's states, made in AddValidScreen
+10035e73	func	??0GERFogAttributes@@QAE@XZ	the class is exported by GetFogAttributes' argument; what is set are its fields
+10035e9c	func	??1Screen@GERasterizer@@QAE@XZ	our name: a screen's states, deleted in Deactivate
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 1004f0b5	func	??0NEMessageManager@@QAE@PAVNESynchronousServer@@@Z	NESynchronousServer's constructor makes one; the class's name is its source file's (the path that ESVerify gets)

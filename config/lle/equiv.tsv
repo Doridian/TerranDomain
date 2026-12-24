@@ -47,3 +47,7 @@
 1008023c	UString::Load	tested	the register for the result: the original keeps it on the stack and a zero in ebx
 100802cc	UString::NestedTokenize	tested	the registers: brackets has ebx in the original, inBrackets in ours
 1008043e	UString::Tokenize	tested	[eax+edi] in the original, [edi+eax] in ours: base and index of mText[i] swapped
+1000521a	GEModel::GEModel(const GEModel &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's; the registers follow from that
+10002f14	GETextureManager::GETextureManager(const GETextureManager &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
+10036844	GERhombus::ComputeRotation	read	GE2DPoint's constructor is a call in the original's four inlined corners, inline in ours: the same points in the same order
+10045ad5	GETextureManager::RefreshAllTextures	read	the vector's last operator[]s are calls in the original, inline in ours, and a loop's first test isn't joined with the if before it: the same calls in the same order

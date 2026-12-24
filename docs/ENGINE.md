@@ -162,6 +162,101 @@ SDL3 and a modern renderer go in. The renderers derive from `lle`'s abstract
 classes, and `dx7` exports those (`DX7Rasterizer`, `DX7Screen`, `DX7Surface`,
 `DX7Movie`, the vertex and polygon arrays), so the pure slots have names.
 
+## The renderer's interface
+
+What a renderer has to do, for the port's own. The interface is
+`src/lle/GERasterizer.h`, with `GEScreen`, `GESurface`, `GEVertexArray`,
+`GEPolygonArray` and `GEMovie`: six abstract classes. What follows is read
+from `dx7` (addresses without a module are `dx7`'s); `dx7tnl` exports the
+same classes and one more. The names of the constants are ours.
+
+**Getting in.** `GEInitialize` (lle:1004a2cc) loads every `'rast'` plug-in,
+asks each if it's valid and keeps its `GERasterizer` in `sRasterizers`. The
+plug-in calls `AddValidScreen` for each monitor it can use. `Activate` calls
+`ActivateRasterizer`, and from then on it's `GetActiveRasterizer()`: lines,
+points, rectangles, textures and models all ask that for their arrays, so
+none can be made before.
+
+**Screens.** Nearly every function takes the screen's index. `GERasterizer`
+has the states of each, a viewport first (`GERasterizer::Screen`). A
+renderer's setter compares with the state, sets the device, and calls
+`GERasterizer`'s to store it. So a renderer that keeps to that never needs a
+copy of its own.
+
+- `ActivateScreen(screen, textures, window, back buffers, hasZBuffer, format)`:
+  makes the surfaces: full screen a chain that flips, in a window the
+  desktop's and one to draw on. Then it sets every state to its default, all
+  0, but blending one and zero, projection, shading and shading colour source
+  1.
+- `ActivateRenderingSurface(screen, textures, window, width, height)`: only a
+  surface to draw on, for pictures that aren't shown.
+- `GEScreen::Capture` comes before `SetMode`. `CreateSurface` fills in what
+  the description leaves open. The kinds of surface and the pixel formats are
+  in `GESurface.h`.
+
+**A frame** is `BeginScene`, `Clear` and `ClearZBuffer`, the drawing,
+`EndScene`, `ShowScene`. `ShowScene` flips, or copies to the window, and works
+out the statistics every 12 frames. `BeginScene` and `EndScene` return 9 when
+the surface is lost, 1 for any other error; a surface's `Clear`, `CopyTo` and
+`Flip` return 13 when it's lost. `RestoreAllSurfaces` and the texture
+manager's `RefreshAllTextures` are there for that.
+
+**2D and 3D.** Each `Draw` sets its own mode. In 2D (`GEBitmap`, `GELine`,
+`GEPoint`, `GERhombus`) points are pixels, y down, and the colours are the
+vertices'. In 3D a model is drawn with its matrices, the viewport's camera and
+projection, and lights if lighting is on.
+
+- **Vertices** are of two types: standard (point, normal, texture coordinates;
+  white and opaque), and coloured (with a colour and an opacity).
+  `CreateVertexArray(type, size)`; an array is a renderer's own class, seen
+  only through its functions, and `CopyFrom` is only called with one of the
+  same type.
+- **A rectangle's** four vertices are drawn as the triangles 0 1 2 and 2 1 3.
+- **A texture with several images on one surface** (`GetFrameUVSize()` isn't
+  1) has its coordinates scaled and moved to the current image when it's
+  drawn.
+- **`Draw(GEModel *, screen, lodScale, orthographic)`** draws the models below
+  it, too (`DrawModelHierarchy`, 100042d3): `PrepareTransforms` must have been
+  called. For the first one, the level of detail is
+  `(1 - pixels * 800 / view width / lodScale) * levels`, `pixels` being
+  `GetPixelSize`; the ones below it use level 0 here. Between two animation
+  frames, vertices are interpolated by `GetFractionalFramePosition()`. A
+  model outside the view is skipped, those below it aren't. Each material is
+  a range of triangles and one of vertices, with its texture for the screen.
+
+**States.**
+
+| state | values |
+| --- | --- |
+| compare (alpha test, z) | 0 never, 1 less, 2 less or equal, 3 equal, 4 not equal, 5 greater or equal, 6 greater, 7 always |
+| blending | Direct3D's `D3DBLEND` less one, from 0 zero, 1 one, 4 source alpha, 5 its inverse, to 12 |
+| culling | 0 none, 1 clockwise, 2 counterclockwise; of all screens |
+| draw style | 0 solid, 1 wire frame, 2 points |
+| shading | 0 flat, 1 Gouraud |
+| shading colour source | 0 the material, 1 the vertices |
+| projection | 0 orthographic, 1 perspective |
+| z buffer | bit 0 write, bit 1 test |
+| fog, lighting, colour keying | on if 1, exactly |
+
+`SetTexture(texture or 0, screen)` promotes the texture, takes a reference,
+and applies its stage (`GETStage` in `GETexture.h`): how colour and opacity
+are made (0 the vertices' only, 1 the texture's only, 2 the product), outside
+of 0 to 1 (0 clamp, 1 mirror, 2 wrap), and the filters. It does so again when
+`HasChanged()`, then calls `ValidateChanges()`. Without a texture it's white
+times the vertices' colour.
+
+**What `dx7` leaves empty**, and a renderer may as well: `GetCaps` (always 0),
+`CreateTextureHandle`, `DemoteTexture`, `PromoteTexture`,
+`DestroyTextureHandle`, `SetDisplayNoTextureMode`, `SetDisplayOverdrawMode`.
+The first three are one function there, so the order of slots 72, 73 and 76
+isn't certain: 72 is `CreateTextureHandle`, as `GETexture`'s constructor calls
+it; the other two are taken in the order of the alphabet, which all others
+keep. There are 8 lights: `AddLight` returns 7 when there's no room,
+`RemoveLight` 9 for one that isn't there.
+
+Terrain's functions (`Draw(GETerrainMesh &...)`, `DrawWater`,
+`DrawGridLines`, `TransformToCamera`, `Light`...) aren't described yet.
+
 ## An order for decompiling
 
 Leaves first, by the calls between classes' exported functions. Except where

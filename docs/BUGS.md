@@ -60,6 +60,8 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:0048098a, `dbcpbehavior` row 4 | The setting for how many troops help an ally (15) is used as the pause between two calls for help for a human ally, in ms. For its own towns and computer allies the pause is 25 s and up | code |
 | ee:00482b10 | A computer player removes its obsolete units when *one* human can't see them, not when none can: the loop stops at the first who can't | code |
 | ee:006048ab, `dbcpbehavior` rows 16, 17, 27, 43, 45, 74 to 76, 80 to 85, 113 | The computer player's diplomacy does nothing, and nothing reads these settings, though scenarios can set them ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)) | code |
+| dx7:1000a87c (`DX7Rasterizer::SetAlphaTestingCompareState`) | Compares the new value with whether alpha testing is on, not with the last compare state, so a change can be skipped | code |
+| lle:10045190 (`GETexture::Save`) | Returns what closing the file returned: an error in writing is lost if the function opened it | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
