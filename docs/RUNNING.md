@@ -1,0 +1,177 @@
+# Running the original
+
+The later hook DLL and replay harness need the original game running, on
+Linux under Wine, without a window (or a sound) on the desktop.
+`tools/run.py` does that:
+
+```
+tools/run.py start            # Xvfb, the Wine prefix, the registry, the game; returns once its menu is up
+tools/run.py shot [FILE]      # a screenshot (default build/run/shot.png)
+tools/run.py click 512 268    # a click at a pixel of the screenshot; `move X Y`, `key Return`, `type TEXT`
+tools/run.py stop             # the game, the prefix's Wine processes, the Xvfb
+```
+
+It needs Wine, `Xvfb`, `xdotool` and ImageMagick's `import`. On Arch:
+`pacman -S wine xorg-server-xvfb xdotool imagemagick`. Tried with Wine
+Staging 11.23 (a 32-bit build). A start takes half a minute to a minute.
+
+`build/run/` holds copies of the player's files (clones where the file
+system can), and the game writes only there. The prefix is
+`~/.local/share/terrandomain/wine-game`, or `$TD_WINEPREFIX`. With
+`TD_RUN=NAME`, every command works on an instance of its own: `build/run-NAME/`
+and the prefix's path with `-NAME` after it. Instances run side by side;
+within one prefix the game refuses a second copy of itself (a named mutex,
+ee:0053883f).
+
+## A skirmish, scripted
+
+At 1024x768, from the main menu:
+
+```
+tools/run.py click 512 268          # Single Player
+tools/run.py click 745 145          # Play Random Map
+tools/run.py click 640 730          # Start Game; about 5 s on the default settings
+tools/run.py click --sync 341 433   # a click on the map
+tools/run.py key F10                # the game's menu
+```
+
+Leave a second or two between the clicks for the next screen. Right clicks
+are `--button 3`. In the save screen, click the name field before typing.
+
+To start in a saved game without the menus, see the switches below:
+`tools/run.py start 'loadgame "name.ees"'`.
+
+**The cursor.** The game reads the mouse through DirectInput as motion. It
+moves its cursor by `motion * (width / 640 * sensitivity + 1/16) * 4 / least`,
+where `least` is the smallest motion it has seen so far, from 100 down
+(ee:00510e5d; the 640 is measured, the rest is the code). `run.py` sets the
+sensitivity that brings the factor nearest to 1, makes a 1-pixel motion first,
+and takes both the pointer and the cursor into a corner. From then on a pixel
+of the screenshot is a pixel for `move`. The game puts its cursor in the middle
+when a game starts or loads, so the first `move` or `click` after that needs
+`--sync`. Edge scrolling is set to its slowest, so that this hardly moves the
+map; the arrow keys and the minimap still work.
+
+## The registry
+
+The game needs no value to be there. Its options object reads each one at
+start-up (ee:00527b5a) and creates the ones it misses with their defaults, all
+under `HKCU\Software\SSSI\Empire Earth` and its subkey `Game Options`, through
+`URegistry` (lle:1007ec4a and on). `run.py` sets these on every start and
+leaves the others as the game last saved them:
+
+| value | set to | why |
+| --- | --- | --- |
+| `Installed From Volume`, `Installed From Directory` | the run directory | else a checkout's path stays in a shared prefix; the default is the current directory's volume and path |
+| `Rasterizer Name` | `Direct3D` | `DX7HRDisplay.dll`, the game's default. `--tnl`: `Direct3D Hardware TnL`, `DX7HRTnLDisplay.dll`, which GOG sets. Both work |
+| `Game Window Width`, `Game Window Height` | 1024, 768 | the menus' size, which is fixed (ee:00538b41). The default is 800x600 |
+| `Game Bit Depth`, `Texture Bit Depth` | 32 | default 16 |
+| `Wait for VSync` | 0 | |
+| `Mouse Sensitivity`, `Side Scroll Speed` | 12, 0 | see above; whole percents |
+
+GOG's installer script sets the same key's install path, renderer, 32 bits,
+1920x1080, `Take JPG Screenshots` and `UseCandidateWindow`, plus keys the
+expansion reads. Others worth knowing, all in the same place: `Number Of
+AutoSaves` (10), `AutoSave In Milliseconds` (600000), `Music Enabled`, `Debug
+OOS Handling` (1), and the skirmish's settings in `Game Options`, among them
+`Map Type`, `Map Size`, `Game Speed` and `Reveal Map`.
+
+**No CD key is needed** for the menus or a single-player game: none is in the
+prefix. `HKLM\Software\Sierra\CDKeys` is read only by the WON code (ee:00410707,
+004107aa, 004c91a3, 007512d0), when signing in to the servers that are gone.
+GOG's script writes keys there; `run.py` doesn't.
+
+## Switches
+
+`WinMain` (ee:00535ca7) hands its command line to ee:00522a36 once the engine
+is up. It splits it at every `-` and `/`, and each switch at every `"`:
+
+| switch | what |
+| --- | --- |
+| `loadgame "name.ees"` | loads `Data/Saved Games/name.ees` and goes straight into it. Tried |
+| `hostgame "a" "b"` | hosts a multiplayer game with these two strings (ee:005227e4) |
+| `joinbyip "a" "b"` | joins one (ee:0052290d) |
+| `update_saved_games` | converts the saved games, logging to `saved game conversion.log` (ee:005221dc) |
+
+The last three are from the code only. Because of the splitting, a name can't
+contain `-` or `/`, and the quotes must arrive as they are: Wine escapes them in
+an argument, so `run.py` starts the game from a batch file when there are
+switches. There is no switch for a window, a debug mode, a seed or a recording.
+
+## Movies, window, sound
+
+- **Intro movies.** ee:00538867 plays three from `Data/Movies` and passes over
+  any it doesn't find, so `run.py` leaves that directory out. With `--movies`
+  they play, for about two minutes; Escape, space or a mouse button ends one
+  (from the code).
+- **Window mode.** None that a setting can choose: the full-screen flag
+  is set to 1 beside the settings (ee:0052823c), with no value read for it. In
+  Wine's desktop that's a window of the desktop's size.
+- **Sound.** Without a sound device the game quits just after its first
+  mode change (seen, not traced). So by default it gets one that swallows
+  everything: Wine's ALSA driver on a configuration with only the `null` device.
+  `--sound` uses the system's.
+
+## Wine
+
+- **DirectDraw.** Wine's own works. GOG's `ddraw.dll` is DDrawCompat, which
+  hooks Windows' display driver interface; under Wine it aborts as it loads
+  (exception c0000409, `--gog-ddraw`). So `run.py` overrides it with Wine's.
+- **Address space.** Xvfb renders with llvmpipe, inside the game's 2 GB in a
+  32-bit Wine. Its threads, one per core, use up what the game leaves (it maps
+  `data.ssa` twice, 156 MB each): on 32 cores the main menu ended in
+  `GL_OUT_OF_MEMORY` and a crash. `run.py` sets `LP_NUM_THREADS=4`, which leaves
+  about 400 MB in one piece.
+- **A Wine desktop.** Xvfb has no window manager, and DirectInput needs the
+  game in the foreground; in `explorer /desktop=...` Wine sees to that.
+- **DEP.** No section of GOG's `Empire Earth.exe` is marked executable. It runs
+  because the image doesn't ask for DEP either (no `NX_COMPAT`). A loader of ours
+  must keep DEP off for the process.
+- **Slow starts.** Here Wine's services wait 10 s each for three drivers
+  (`MountMgr`, `nsiproxy`, `NDIS`) that don't answer, whenever a session starts.
+  `run.py` uses one session for the registry and the game.
+
+## What the game writes
+
+All relative to the directory it starts in:
+
+- `Data/Saved Games/*.ees` (also the autosaves and quick saves),
+  `Data/Scenarios/`, `Users/<player>/Civilizations/`.
+- `0_Error.log`, `1_Error.log`...: the engine's log (`ESBeginRecording`,
+  lle:1001bf13). Empty in every run so far.
+- `OOS <date>.log`: the state dump when multiplayer goes out of step
+  (ee:00545ebf), with the units' state and the random generator's seed.
+
+**Debug output** goes to `OutputDebugString` through `ESDebugOut`
+(lle:1001bfee). `start --debug +debugstr` has it in `build/run/wine.log`, with
+Wine's other messages. A `Filter.txt` in the game's directory filters it by
+substring, one a line (lle:1001c11a). A first line of `-` (the
+default) shows all but those, `+` only those; `;` starts a comment line.
+With `--debug err+all` a crash is reported there too; Wine's crash dialog is off.
+
+## For the replay harness
+
+- **The random generator** is `URandom` (lle:100020cc): `seed = (seed *
+  0x343fd + 0x269ec3) % 2^31`, seed 1 if given 0.
+- **A game's seed.** The start button's handler (ee:005c9b91) calls
+  `srand(TMGetTime())` and sends one `rand()` to every player in
+  `EEMStartLoading`, at +0x14. Its handler (ee:004bee57) stores it in the
+  physics and the interface thread's objects. So a skirmish has one of 32768
+  seeds, and nothing outside sets it, but this one value is the place to fix it.
+  The multiplayer staging does the same (ee:0067e1d6). `loadgame` sends the time
+  itself (ee:00521f94); whether the saved state then replaces it is open.
+- **`NERecordPlayback`** (lle) sits between the network and the game's message
+  handling, in the client (+0xb4) and the server (+0x16c), both reachable through
+  the exported `GetRecordPlayback`. Its modes are 1 pass, 2 record and 3 playback
+  (+0x28). Recording to a file writes the start time, then for each message its
+  time, its size and its bytes. Playback runs a thread that delivers them on
+  their recorded times, with an exported switch between slow and normal. The
+  variants that take a name and not an `FSFileSpec` say they aren't
+  implemented.
+- **The game never turns it on.** `ee` imports none of its functions. The option
+  `Record Game` only travels between the settings, the setup screen and the
+  other players (its flag is read by ee:005cef89 alone). What's left in `ee` are
+  two messages acted on only during playback, `EEMRecordFrames` (ee:004bb007)
+  and `EEMZoomInfo` (ee:004bfde4), so the developers did replay games
+  with it. Turning it on takes a hook that calls the exported `RecordMode` and
+  `PlaybackMode` with an `FSFileSpec`.

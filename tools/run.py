@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""The original game, run under Wine on a hidden X display (docs/RUNNING.md).
+
+  run.py setup                  the Wine prefix, build/run/ and the registry
+  run.py start [--visible] [--movies] [--sound] [--tnl] [--gog-ddraw]
+               [--debug CHANNELS] [--timeout S] [SWITCH...]
+                                setup, then the game in a Wine desktop on a fresh
+                                Xvfb display (--visible: on $DISPLAY instead);
+                                returns once its main menu, or a loaded game, is
+                                on the screen. --movies: with the intro movies;
+                                --sound: heard, not swallowed; --tnl: the other
+                                renderer, DX7HRTnLDisplay.dll; --gog-ddraw: GOG's
+                                ddraw.dll (doesn't work under Wine). SWITCHes are
+                                the game's own, e.g. 'loadgame "name.ees"'
+  run.py shot [FILE]            a screenshot (default build/run/shot.png, or the
+                                instance's run directory)
+  run.py key KEY...             keys, by X keysym names (Return, Escape, s, ...)
+  run.py type TEXT              text, typed (click the field first)
+  run.py move X Y [--sync]      the game's cursor, to a pixel of the screenshot
+  run.py click [X Y] [--sync] [--button N] [--hold S]
+                                a mouse click (button 3 is the right one). --sync:
+                                find the cursor again, needed once after a game
+                                starts or loads, which puts it in the middle
+  run.py stop                   the game, the prefix's Wine processes and our Xvfb
+
+The prefix is $TD_WINEPREFIX, or ~/.local/share/terrandomain/wine-game. It
+holds nothing but this game, so stop's `wineserver -k` touches nothing else.
+build/run/ holds copies of the player's files from orig/ (clones where the
+file system can), so nothing the game writes can reach orig/.
+
+Several games run side by side as instances: with $TD_RUN=NAME, every command
+works on its own run directory, build/run-NAME/, and its own prefix, the
+default one's path with -NAME after it (made the first time). One prefix
+serves one game at a time, so each instance has one.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import signal
+import subprocess
+import time
+from pathlib import Path
+from typing import TypedDict
+
+ROOT = Path(__file__).resolve().parent.parent
+ORIG = ROOT / "orig" / "ee"
+INSTANCE = os.environ.get("TD_RUN", "")
+if INSTANCE and not INSTANCE.replace("-", "").replace("_", "").isalnum():
+    raise SystemExit(f"run: TD_RUN={INSTANCE!r}: letters, digits, - and _ only")
+SUFFIX = f"-{INSTANCE}" if INSTANCE else ""
+RUN = ROOT / "build" / f"run{SUFFIX}"
+STATE = RUN / "state.json"
+PREFIX = Path(str(Path(os.environ.get("TD_WINEPREFIX")
+                       or Path.home() / ".local" / "share" / "terrandomain" / "wine-game")) + SUFFIX)
+PROGRAM = "Empire Earth.exe"
+WIDTH, HEIGHT = 1024, 768
+# The game moves its cursor by the mouse's motion times (WIDTH / 640 *
+# sensitivity + 1/16) * 4 (ee:00510e5d), over the smallest motion seen so far:
+# with 0.12, the nearest to 1 the registry's whole percents give
+SENSITIVITY = 12
+SCALE = (WIDTH / 640 * SENSITIVITY / 100 + 1 / 16) * 4
+KEY = r"Software\SSSI\Empire Earth"
+
+
+class State(TypedDict, total=False):
+    """state.json: a started game's display, and our Xvfb's pid (None: --visible)."""
+    display: str
+    xvfb: int | None
+
+
+# an ALSA with one device, which swallows everything
+SILENT = """pcm.!default { type null }
+ctl.!default { type null }
+"""
+
+
+def env(display: str | None = None, gog_ddraw: bool = False, debug: str | None = None,
+        sound: bool = False) -> dict[str, str]:
+    e = dict(os.environ)
+    e["WINEPREFIX"] = str(PREFIX)
+    e["WINEDEBUG"] = debug or "-all"
+    # no Mono/Gecko prompts; Wine's own DirectDraw unless asked
+    e["WINEDLLOVERRIDES"] = "mscoree,mshtml=;ddraw=" + ("n,b" if gog_ddraw else "b")
+    # llvmpipe's threads each take 8 MB of stack, one per core by default: on a
+    # 32-core machine the 2 GB address space runs out as the menu comes up
+    e.setdefault("LP_NUM_THREADS", "4")
+    if not sound:
+        e["ALSA_CONFIG_PATH"] = str(RUN / "silent.conf")
+    e.pop("WAYLAND_DISPLAY", None)
+    e.pop("DISPLAY", None)
+    if display:
+        e["DISPLAY"] = display
+    return e
+
+
+def winpath(path: str | Path) -> str:
+    # Wine maps / to Z:
+    return "Z:" + str(path).replace("/", "\\")
+
+
+def need(*tools: str) -> None:
+    missing = [t for t in tools if not shutil.which(t)]
+    if missing:
+        raise SystemExit(f"run: missing {', '.join(missing)} (docs/RUNNING.md)")
+
+
+def registry(sound: bool = False, rasterizer: str = "Direct3D") -> str:
+    """REGEDIT4 text for the values we set. The game creates every value it
+    misses with its default (ee:00527b5a), so these are only ours."""
+    def esc(s: str) -> str:
+        return s.replace("\\", "\\\\").replace('"', '\\"')
+
+    def dword(v: int) -> str:
+        return f"dword:{v:08x}"
+
+    volume, directory = winpath(RUN).split(":", 1)
+    keys: list[tuple[str, dict[str, str]]] = [
+        (f"HKEY_CURRENT_USER\\{KEY}",
+         {"Installed From Volume": f'"{volume}:"',
+          "Installed From Directory": f'"{esc(directory)}\\\\"',
+          "Rasterizer Name": f'"{rasterizer}"',
+          "Game Window Width": dword(WIDTH), "Game Window Height": dword(HEIGHT),
+          "Game Bit Depth": dword(32), "Texture Bit Depth": dword(32),
+          "Wait for VSync": dword(0), "Mouse Sensitivity": dword(SENSITIVITY), "Side Scroll Speed": dword(0)}),
+        (r"HKEY_CURRENT_USER\Software\Wine\Drivers", {"Audio": "-" if sound else '"alsa"'}),
+        # a crash's report goes to wine.log, not to a dialog
+        (r"HKEY_CURRENT_USER\Software\Wine\WineDbg", {"ShowCrashDialog": dword(0)}),
+    ]
+    lines = ["REGEDIT4", ""]
+    for key, values in keys:
+        lines.append(f"[{key}]")
+        lines += [f'"{name}"={value}' for name, value in values.items()]
+        lines.append("")
+    return "\r\n".join(lines) + "\r\n"
+
+
+def copy_game() -> None:
+    """orig/ee into the run directory: only what isn't there yet, so the
+    game's own files (saves, players, logs) stay."""
+    RUN.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["cp", "-r", "--update=none", "--reflink=auto", "--no-preserve=mode",
+                    f"{ORIG}/.", str(RUN)], check=True)
+
+
+def cmd_setup(args: argparse.Namespace, display: str | None = None) -> None:
+    """On DISPLAY, the game's Wine session goes on from this one (starting one
+    can take half a minute). With none, waits for it to end: a session started
+    on another display, or none, keeps that one's size."""
+    need("wine", "wineboot", "wineserver")
+    if not (ORIG / PROGRAM).exists():
+        raise SystemExit("run: no orig/ (make import)")
+    copy_game()
+    (RUN / "silent.conf").write_text(SILENT)
+    if not args.movies:
+        # a movie the game doesn't find is skipped (ee:00538867)
+        shutil.rmtree(RUN / "Data" / "Movies", ignore_errors=True)
+    e = env(display)
+    if not (PREFIX / "system.reg").exists():
+        PREFIX.parent.mkdir(parents=True, exist_ok=True)
+        print(f"run: new Wine prefix {PREFIX}")
+        subprocess.run(["wineboot", "-i"], env=e, check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    reg = RUN / "td.reg"
+    reg.write_text(registry(args.sound, "Direct3D Hardware TnL" if args.tnl else "Direct3D"), newline="")
+    regedit = "C:\\windows\\syswow64\\regedit.exe"
+    if not (PREFIX / "drive_c" / "windows" / "syswow64").exists():
+        regedit = "regedit"   # a 32-bit prefix
+    subprocess.run(["wine", regedit, "/S", winpath(reg)], env=e, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not display:
+        subprocess.run(["wineserver", "-w"], env=e, check=False)
+
+
+def prefix_busy() -> int | None:
+    """The pid of a wineserver already serving our prefix (another checkout's
+    run, say): a second game would open its window on that one's display."""
+    for proc in Path("/proc").iterdir():
+        if not proc.name.isdigit():
+            continue
+        try:
+            if (proc / "comm").read_text().strip() != "wineserver":
+                continue
+            environ = (proc / "environ").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if f"WINEPREFIX={PREFIX}".encode() in environ:
+            return int(proc.name)
+    return None
+
+
+def load_state() -> State:
+    try:
+        return json.loads(STATE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def display_env() -> dict[str, str]:
+    st = load_state()
+    if "display" not in st:
+        raise SystemExit("run: not started (run.py start)")
+    return {**os.environ, "DISPLAY": st["display"]}
+
+
+def xdotool(*args: str, check: bool = True) -> str:
+    return subprocess.run(["xdotool", *args], env=display_env(),
+                          check=check, capture_output=True, text=True).stdout
+
+
+def start_xvfb() -> tuple[str, int]:
+    need("Xvfb")
+    r, w = os.pipe()
+    proc = subprocess.Popen(["Xvfb", "-displayfd", str(w), "-screen", "0",
+                             f"{WIDTH}x{HEIGHT}x24", "-nolisten", "tcp"],
+                            pass_fds=(w,), stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, start_new_session=True)
+    os.close(w)
+    with os.fdopen(r) as f:
+        number = f.readline().strip()
+    if not number:
+        proc.kill()
+        raise SystemExit("run: Xvfb didn't start")
+    return f":{number}", proc.pid
+
+
+def cmd_start(args: argparse.Namespace) -> None:
+    need("xdotool", "import")
+    if load_state().get("display"):
+        raise SystemExit("run: already started (run.py stop)")
+    busy = prefix_busy()
+    if busy:
+        raise SystemExit(f"run: {PREFIX} is in use (wineserver {busy}): stop that run first")
+    display: str | None
+    xvfb: int | None
+    if args.visible:
+        display, xvfb = os.environ.get("DISPLAY"), None
+        if not display:
+            raise SystemExit("run: --visible needs $DISPLAY")
+    else:
+        display, xvfb = start_xvfb()
+    RUN.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps({"display": display, "xvfb": xvfb}))
+    cmd_setup(args, display)
+    log = open(RUN / "wine.log", "w")
+    program = [winpath(RUN / PROGRAM)]
+    if args.switches:
+        # the game splits its command line at the quotes, and Wine would escape
+        # them in an argument: a batch file passes the line as it is
+        (RUN / "td.bat").write_text(f'@"{PROGRAM}" {" ".join(args.switches)}\r\n', newline="")
+        program = ["cmd", "/c", "td.bat"]
+    game = subprocess.Popen(["wine", "explorer", f"/desktop=TD,{WIDTH}x{HEIGHT}", *program],
+                     cwd=RUN, env=env(display, args.gog_ddraw, args.debug, args.sound),
+                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    deadline = time.time() + args.timeout
+    while time.time() < deadline:
+        if in_menu():
+            print(f"run: up on {display}")
+            return
+        if game.poll() is not None:
+            cmd_stop(args)
+            raise SystemExit(f"run: the game quit at once ({RUN / 'wine.log'})")
+        time.sleep(1)
+    cmd_stop(args)
+    raise SystemExit(f"run: no main menu after {args.timeout}s ({RUN / 'wine.log'})")
+
+
+def in_menu() -> bool:
+    """The main menu is up: it fills the screen, which the splash window and
+    the movies (640x480) leave plain in the lower right corner."""
+    out = subprocess.run(["import", "-window", "root", "-crop", "100x100+900+660", "-format", "%k", "info:"],
+                         env=display_env(), capture_output=True, text=True).stdout
+    return out.strip().isdigit() and int(out) > 500
+
+
+def sync() -> None:
+    """The game's cursor and the pointer both into the top left corner. The
+    1-pixel steps set the smallest motion; then right across and back, since
+    the cursor stops at the edges and moves a little further than the pointer."""
+    for x, y in ((500, 500), (501, 501), (0, 0), (WIDTH - 1, HEIGHT - 1), (0, 0)):
+        xdotool("mousemove", str(x), str(y))
+        time.sleep(0.04)
+
+
+def move(x: int, y: int, again: bool = False) -> None:
+    st = load_state()
+    if again or not st.get("synced"):
+        sync()
+        STATE.write_text(json.dumps({**st, "synced": True}))
+    xdotool("mousemove", str(round(x / SCALE)), str(round(y / SCALE)))
+
+
+def cmd_move(args: argparse.Namespace) -> None:
+    move(args.x, args.y, args.sync)
+
+
+def cmd_shot(args: argparse.Namespace) -> None:
+    need("import")
+    path = Path(args.file or RUN / "shot.png")
+    subprocess.run(["import", "-window", "root", str(path)], env=display_env(), check=True)
+    print(path)
+
+
+def cmd_click(args: argparse.Namespace) -> None:
+    if args.at:
+        if len(args.at) != 2:
+            raise SystemExit("run: click X Y")
+        move(*args.at, args.sync)
+        time.sleep(0.2)
+    xdotool("mousedown", args.button)
+    time.sleep(args.hold)
+    xdotool("mouseup", args.button)
+
+
+def cmd_stop(args: argparse.Namespace) -> None:
+    st = load_state()
+    if not st:
+        print("run: not started")   # the prefix may be another checkout's
+        return
+    subprocess.run(["wineserver", "-k"], env=env(), check=False,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    xvfb = st.get("xvfb")
+    if xvfb:
+        try:
+            os.kill(xvfb, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+    STATE.unlink(missing_ok=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("setup")
+    s.set_defaults(movies=False, sound=False, tnl=False)
+    s = sub.add_parser("start")
+    s.add_argument("--visible", action="store_true")
+    s.add_argument("--movies", action="store_true")
+    s.add_argument("--sound", action="store_true")
+    s.add_argument("--tnl", action="store_true")
+    s.add_argument("--gog-ddraw", action="store_true")
+    s.add_argument("--debug", metavar="CHANNELS", help="WINEDEBUG, e.g. +relay,-heap")
+    s.add_argument("--timeout", type=int, default=240)
+    s.add_argument("switches", nargs="*")
+    s = sub.add_parser("shot")
+    s.add_argument("file", nargs="?")
+    s = sub.add_parser("key")
+    s.add_argument("keys", nargs="+")
+    s = sub.add_parser("type")
+    s.add_argument("text")
+    s = sub.add_parser("move")
+    s.add_argument("x", type=int)
+    s.add_argument("y", type=int)
+    s.add_argument("--sync", action="store_true")
+    s = sub.add_parser("click")
+    s.add_argument("at", nargs="*", type=int, metavar="X Y")
+    s.add_argument("--button", default="1")
+    s.add_argument("--sync", action="store_true")
+    s.add_argument("--hold", type=float, default=0.15, metavar="S")
+    sub.add_parser("stop")
+    args = ap.parse_args()
+    if args.cmd == "key":
+        xdotool("key", "--delay", "100", *args.keys)
+    elif args.cmd == "type":
+        xdotool("type", "--delay", "120", args.text)
+    else:
+        {"setup": cmd_setup, "start": cmd_start, "shot": cmd_shot, "move": cmd_move, "click": cmd_click,
+         "stop": cmd_stop}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()
