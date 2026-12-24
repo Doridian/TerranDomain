@@ -362,10 +362,10 @@ S32 GETexture::Save(FSFileSpec &file, unsigned char kind, S32)
     bool wasOpen = file.GetIsOpen();
 
     if (wasOpen) {
-        if (file.GetFileAccess() != kFSWrite)
+        if (file.GetFileAccess() != kfsaWrite)
             return kErrorIncomplete;
     } else {
-        result = file.Open(kFSWrite);
+        result = file.Open(kfsaWrite);
         if (result != keseOK)
             return result;
     }

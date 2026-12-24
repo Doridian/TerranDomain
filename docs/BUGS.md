@@ -66,6 +66,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:100318d4 (`GEModel::RemoveModelScale`) | Calls `GetNormal` where it should call `SetNormal`: the corrected normals are thrown away | code |
 | lle:100314e0 (`GEModel::ComputeModelNormals`) | Doesn't clear its sums between frames, so each frame's normals have the earlier frames' in them | code |
 | lle:10030993 (`GEModel`'s empty constructor) | Leaves the counts of sub models, frames and materials unset: destroying a model whose loading failed early uses garbage | code |
+| lle:10028892 (`GEModel::ComputeInitialTriOrdering`) | A triangle with the same vertex twice puts it into the cache twice; the count of misses then goes below 0 and the loop up to it hardly ends. The game never calls it | seen (`make difftest`) |
 | lle:1002ece3 (`GEModel::ComputeLODReduction`) | Triangles in the player's colour should cost twice as much to take away, but the least cost so far is kept without the factor, so a dearer edge can win over a cheaper one. Leaks three lists too. The game never calls it | code |
 | lle:1003200c (`GEModel::SortTagPoints`) | Frames that share their tag points get them swapped once per frame. Only `Save` calls it, and the game never does | code |
 

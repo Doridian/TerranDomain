@@ -545,21 +545,6 @@ void deque<T, Allocator>::GrowMap(size_type blocks)
     mMapSize += blocks;
 }
 
-// --- algorithm: as few items as the library sorts by insertion, where equal ones
-// stay in their order
-
-template <class Random, class Less>
-void sort(Random first, Random last, Less isLess)
-{
-    for (Random at = first; at != last; ++at) {
-        for (Random to = at; to != first && isLess(*to, *(to - 1)); --to) {
-            unsigned char moved = *to;      // the only type that's sorted
-            *to = *(to - 1);
-            *(to - 1) = moved;
-        }
-    }
-}
-
 #undef KEY
 
 }

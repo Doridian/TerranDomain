@@ -57,7 +57,7 @@ GETexture *GETextureManager::LoadTexture(const UString &name, const GETextureDes
     if (i != mTextures.end())
         texture = i->second;
     else if (mTexturePath->FindFile(path, file) == keseOK) {
-        if (file->Open(kFSRead) == keseOK) {
+        if (file->Open(kfsaRead) == keseOK) {
             if (description.mPixelDepth == 16) {
                 surface.mPixelDepth = 16;
                 surface.mPixelFormat = description.mHasAlpha ? kPixelFormatA4R4G4B4 : kPixelFormatR5G6B5;
@@ -131,7 +131,7 @@ S32 GETextureManager::ReloadTexture(const UString &name, const GETextureDescript
         GETexture *texture = i->second;
         result = mTexturePath->FindFile(path, file);
         if (result == keseOK) {
-            result = file->Open(kFSRead);
+            result = file->Open(kfsaRead);
             if (result == keseOK) {
                 if (description.mPixelDepth == 16) {
                     surface.mPixelDepth = 16;
@@ -175,7 +175,7 @@ S32 GETextureManager::RefreshAllTextures()
     for (i = mTextures.begin(); i != mTextures.end(); ++i) {
         GETexture *texture = i->second;
         if (mTexturePath->FindFile(i->first, file) == keseOK) {
-            result = file->Open(kFSRead);
+            result = file->Open(kfsaRead);
             if (result == keseOK) {
                 GESurface *surface = texture->mSurface;
                 U32 j;

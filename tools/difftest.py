@@ -41,7 +41,7 @@ BUILD = ROOT / "build" / "difftest" / MOD.name
 EXE = BUILD / "difftest.exe"
 TABLE = BUILD / "table.tsv"
 OURS = 0x400000                 # the program's image base, the linker's default
-LIBRARIES = ["kernel32.lib", "user32.lib", "advapi32.lib", "ole32.lib", "winmm.lib"]
+LIBRARIES = ["kernel32.lib", "user32.lib", "advapi32.lib", "gdi32.lib", "ole32.lib", "winmm.lib"]
 # what our sources import of Dinkumware's library, which comes with the game
 DINKUM = "LIBRARY sxlrt233.dll\nEXPORTS\n ?gPointerToAssertFunction@std@@3P6AXPBDK0@ZA\n"
 RESULTS = {0: "agree", 1: "DIFFER", 2: "can't run", 4: "CRASH", 5: "too long"}

@@ -257,6 +257,20 @@ keep. There are 8 lights: `AddLight` returns 7 when there's no room,
 Terrain's functions (`Draw(GETerrainMesh &...)`, `DrawWater`,
 `DrawGridLines`, `TransformToCamera`, `Light`...) aren't described yet.
 
+## Models: what's used
+
+`src/lle/GEModel*.cpp` has everything of `GEModel` but `ConvertLegacyModel`
+(lle:1002a974), the last step of loading files of the format before 2. All the
+game's are version 2. No `ee`, not The Art of Conquest's either, and no plug-in
+imports these, which were for the tools that made the models: `Save`,
+`ComputeLODReduction`, `ComputeOptimalDataOrdering`,
+`ComputeVertexCacheEfficiency`, `ComputeMemoryLocalityEfficiency`. `ee` itself
+uses `GEPhysicalModel`; of `GEModel` only `ComputeModelNormals`, for the models
+it makes (`GEModelManager::CreateModel`).
+
+`U2DPolygon`, `U2DConvexHull` and `U2DGrahamsAlgorithm` (lle:1003fab2 to
+10041c99) are templates that only the terrain uses, and aren't exported.
+
 ## An order for decompiling
 
 Leaves first, by the calls between classes' exported functions. Except where

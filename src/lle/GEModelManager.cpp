@@ -83,7 +83,7 @@ GEModel *GEModelManager::LoadModel(const UString &name, GEModel::FrameMap &share
     if (i != mModels.end())
         model = i->second;
     else if (mModelPath->FindFile(path, file) == keseOK) {
-        if (file->Open(kFSRead) == keseOK) {
+        if (file->Open(kfsaRead) == keseOK) {
             model = new GEModel(this);
             if (model->Load(*file, sharedFrames, true) == keseOK) {
                 mModels[path] = model;

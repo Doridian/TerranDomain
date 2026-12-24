@@ -200,6 +200,11 @@ DIFFTEST(ArcCos, "UMArcCos")            // its name in config/; the mangled one 
 - A container's members that our objects need and don't have: instantiate it in
   `tests/<module>/Containers.cpp`. What nobody has decompiled yet is left out
   of the program with a note, and a test that needs it crashes at 00000000.
+- Containers of different kinds can be one tree to the linker, as `map<U32,
+  U32>` and `multimap<U32, U32>` are: `Containers.cpp` says how they're told
+  apart.
+- A renderer that only keeps vertices and triangles is in `tests/lle/Model.cpp`,
+  for what asks `GERasterizer::GetActiveRasterizer()`.
 - Our copy of something the original's side has to supply goes in
   `tests/<module>/Module.cpp`.
 
@@ -323,6 +328,27 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   variables' names, 16 values of it, and within one the last declared comes
   first. So the slots say a little about the names, never what they were;
   ours are chosen to fall in the right places.
+
+### The models
+
+- **A point constructed, then assigned** (`GE3DPoint p; p = points[i];`)
+  copies by `fld` and `mov`; one initialised with it by `movsd`.
+- **An iterator for the result**: `at = map.find(i); if (at == map.end())` and
+  the comparison in one expression evaluate `end()` in a different order.
+- **`new[]` and `delete[]`** of `lle` are the ones `<vector>` declares: include
+  it first.
+- **`size() > 0` and `size() != 0`** differ in `sar` and `test`.
+- **Where a loop's counter is increased**: `for (...; i++, ++it)` or `++it` in
+  the body changes which of them gets a stack slot.
+- **A bound from the same getter** (`end = Start() + Length(); for (j =
+  Start(); ...)`) is computed in the order it's written, and that decides
+  where `j` lives.
+- **`static const float` at file scope** stays in memory (`fsub`), a local
+  constant or a literal is folded into the integer's `fild`.
+- **A class whose destructor isn't exported** has none of its own: don't write
+  one, not even an empty one.
+- **Locals of blocks that don't overlap share a slot.** When only slots
+  differ, move declarations into or out of blocks first.
 
 ### Floating point in the simulation
 

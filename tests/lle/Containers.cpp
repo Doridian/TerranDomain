@@ -5,10 +5,16 @@
 #include "../../src/lle/ESChecksum.h"
 #include "../../src/lle/ESProfile.h"
 #include "../../src/lle/FSPersistent.h"
+#include "../../src/lle/GEFontBitmap.h"
+#include "../../src/lle/GELOD.h"
+#include "../../src/lle/GEModelManager.h"
+#include "../../src/lle/GERasterizer.h"
 #include "../../src/lle/GERectangle.h"
+#include "../../src/lle/GETextureManager.h"
 #include "../../src/lle/GEViewport.h"
 #include "../../src/lle/TSScheduler.h"
 #include "../../src/lle/U2DSparseArray.h"
+#include "../../src/lle/UGraph.h"
 #include "../../src/lle/UReferenceCounter.h"
 #define private public
 #include "../../src/lle/FSArchive.h"
@@ -24,6 +30,10 @@
 
 typedef UReferenceCounter Counter;
 
+struct Triangle {               // GEModelOptimize.cpp's
+    U32 mVertices[3];
+};
+
 template class std::deque<NEMessage *>;
 template class std::deque<NEXferFile *>;
 template class std::deque<U32>;
@@ -34,15 +44,22 @@ template class std::vector<FSFileSpec>;
 template class std::vector<GE2DPoint>;
 template class std::vector<GE3DPlane>;
 template class std::vector<GE3DPoint>;
+template class std::vector<GEBoundingBox>;
+template class std::vector<std::vector<GEBoundingBox> >;
+template class std::vector<GELODVertex *>;
 template class std::vector<GEPolygon *>;
 template class std::vector<GERectangle>;
+template class std::vector<GETexture *>;
 template class std::vector<NEMessage *>;
 template class std::vector<NEPendingMessage>;
 template class std::vector<NEProtocol *>;
 template class std::vector<NETimestampedMessage *>;
+template class std::vector<S32>;
+template class std::vector<Triangle>;
 template class std::vector<TSThread *>;
 template class std::vector<U2DPoint<S32> >;
 template class std::vector<U2DSparseArrayPointContainerListHeader *>;
+template class std::vector<UGraphSeries>;
 template class std::vector<UString *>;
 template class std::vector<UString>;
 template class std::vector<UWideString>;
@@ -80,8 +97,13 @@ typedef PAIR(Slot, XfersPointer) XfersPair;
 typedef PAIR(U32, SlotsByChecksum) ChecksumsPair;
 typedef PAIR(U32, Slot) ChecksumPair;
 typedef PAIR(U32, U32) CountPair;
+typedef GEModel *ModelPointer;
+typedef GETexture *TexturePointer;
+typedef PAIR(U32, S32) FramePair;
+typedef PAIR(UString, ModelPointer) ModelPair;
+typedef PAIR(UString, TexturePointer) TexturePair;
 
-// the only multimap: one more of the same key comes after the others
+// the only tree of multimaps: one more of the same key comes after the others
 typedef std::tree<U32, ChecksumPair, std::less<U32>, std::allocator<ChecksumPair> > ChecksumTree;
 std::pair<ChecksumTree::iterator, bool> ChecksumTree::insert(const ChecksumPair &value)
 {
@@ -98,15 +120,39 @@ std::pair<ChecksumTree::iterator, bool> ChecksumTree::insert(const ChecksumPair 
     return std::pair<iterator, bool>(iterator(added), true);
 }
 
+// NESynchronousServer has a map of numbers and the models' optimizers a
+// multimap, and both are the same tree to the linker. The map's operator[] adds
+// a 0, the multimap has a 0 only as its first
+typedef std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> > CountTree;
+std::pair<CountTree::iterator, bool> CountTree::insert(const CountPair &value)
+{
+    Node *parent = mHead;
+    Node *node = mHead->mParent;
+    bool isLeft = true;
+    while (!node->mIsNil) {
+        if (value.second == 0 && value.first == node->mValue.first)
+            return std::pair<iterator, bool>(iterator(node), false);
+        parent = node;
+        isLeft = value.first < node->mValue.first;
+        node = isLeft ? node->mLeft : node->mRight;
+    }
+    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
+    ++mSize;
+    return std::pair<iterator, bool>(iterator(added), true);
+}
+
 TREE(CounterPointer, ObjectPair)
 TREE(UString, UString)
 TREE(UString, FATPair)
 TREE(UString, CallerPair)
+TREE(UString, ModelPair)
+TREE(UString, TexturePair)
 TREE(UWideString, ProfilePair)
 TREE(UWideString, TagPair)
 TREE(Text, ReferencePair)
 TREE(S32, PersistentPair)
 TREE(U32, LinePair)
+TREE(U32, FramePair)
 TREE(U32, BucketPair)
 TREE(Slot, AnsweredPair)
 TREE(Slot, DebugPair)

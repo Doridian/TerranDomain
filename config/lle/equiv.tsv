@@ -47,15 +47,15 @@
 1008023c	UString::Load	tested	the register for the result: the original keeps it on the stack and a zero in ebx
 100802cc	UString::NestedTokenize	tested	the registers: brackets has ebx in the original, inBrackets in ours
 1008043e	UString::Tokenize	tested	[eax+edi] in the original, [edi+eax] in ours: base and index of mText[i] swapped
-1000521a	GEModel::GEModel(const GEModel &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's; the registers follow from that
-10002f14	GETextureManager::GETextureManager(const GETextureManager &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
-10036844	GERhombus::ComputeRotation	read	GE2DPoint's constructor is a call in the original's four inlined corners, inline in ours: the same points in the same order
+1000521a	GEModel::GEModel(const GEModel &)	tested	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's; the registers follow from that
+10002f14	GETextureManager::GETextureManager(const GETextureManager &)	tested	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
+10036844	GERhombus::ComputeRotation	tested	GE2DPoint's constructor is a call in the original's four inlined corners, inline in ours: the same points in the same order
 10045ad5	GETextureManager::RefreshAllTextures	read	the vector's last operator[]s are calls in the original, inline in ours, and a loop's first test isn't joined with the if before it: the same calls in the same order
 100449b3	GETexture::Load	read	one fstp and the load of a vtable come before five pushes instead of after them: nothing else differs
-10005868	GEModelManager::GEModelManager(const GEModelManager &)	read	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
-10032169	GEModel::Verify	read	the store of the loop's counter comes two instructions earlier: nothing else differs
-10030d54	GEModel::AllocateInternalData	read	the blocks for the failures are laid out in another order, and so which register holds zero: read block by block, the same calls, tests and stores
-1002e39e	GEModel::Load	read	a register of its own holds zero, ours takes the result's while that is zero
-10028892	GEModel::ComputeInitialTriOrdering	read	how much of the library is inlined: the original calls the map's constructor and one of the iterators' operator+, ours has them inline. The rest is the same, but for the places on the stack
-100293cc	GEModel::OptimizeMemoryCoherency	read	ebx and edi are swapped, and with them how two zeros are written; with the names swapped back every instruction is the same
-1002ece3	GEModel::ComputeLODReduction	read	the places of locals on the stack, the order in which two results wait there for a constructor, and one store: without the places, only these lines differ
+10005868	GEModelManager::GEModelManager(const GEModelManager &)	tested	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
+10032169	GEModel::Verify	tested	the store of the loop's counter comes two instructions earlier: nothing else differs
+10030d54	GEModel::AllocateInternalData	tested	the blocks for the failures are laid out in another order, and so which register holds zero: read block by block, the same calls, tests and stores
+1002e39e	GEModel::Load	tested	a register of its own holds zero, ours takes the result's while that is zero
+10028892	GEModel::ComputeInitialTriOrdering	tested	how much of the library is inlined: the original calls the map's constructor and one of the iterators' operator+, ours has them inline. The rest is the same, but for the places on the stack
+100293cc	GEModel::OptimizeMemoryCoherency	tested	ebx and edi are swapped, and with them how two zeros are written; with the names swapped back every instruction is the same
+1002ece3	GEModel::ComputeLODReduction	tested	the places of locals on the stack, the order in which two results wait there for a constructor, and one store: without the places, only these lines differ
