@@ -25,7 +25,7 @@ it. After a merge conflict in it, take either side and run `make hook` again.
 | status | what |
 | --- | --- |
 | `match` | VC6 compiles ours to the original's bytes |
-| `equiv` | it doesn't, but ours does the same; `equiv.tsv` says why. `make hooks-check` fails if the two disagree |
+| `equiv` | it doesn't, but ours does the same; `equiv.tsv` says why. One that a test showed to differ (`differs` there) stays the original's. `make hooks-check` fails if the two disagree |
 | `fix` | ours differs on purpose, to fix a bug the port has to fix too. Set by hand, with the reason in the note; `make hook` keeps it |
 
 A function that neither matches nor has a status is left the original's, and

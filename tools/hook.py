@@ -530,6 +530,9 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
         if r.status != "match" and len(names.get(r.address, ())) > 1:
             left.append(f"{r.address:08x} {r.name}: {r.status}, and the linker folded other functions into it")
             del hooked[r.address]
+        elif r.status == "equiv" and known[r.address].sure == "differs":
+            left.append(f"{r.address:08x} {r.name}: a test shows that ours differs (equiv.tsv)")
+            del hooked[r.address]
     for a in list(hooked):
         why = objection(rows[a][1])
         if why:
