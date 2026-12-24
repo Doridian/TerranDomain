@@ -23,7 +23,19 @@
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+0060a9fd	func	EEUGAttackGround::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060af9a	func	EEUGAttackUnit::DumpOOSInformation	its own message 008b27cc begins with the name
+0060c25b	func	EEUGBuildRepair::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0060e564	func	EEUGCastCalamity::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0060ecf6	func	EEUGExplore::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0060fb62	func	EEUGGather::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00612b41	func	EEUGHealUnit::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0061342e	func	EEUGLoadContainer::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00614334	func	EEUGLoadGarrison::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+006149db	func	EEUGLoadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00614e47	func	EEUGLocation::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00615502	func	EEUGPatrol::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00615af3	func	EEUGUnloadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0061c35b	func	EEUnitClass::EEUnitClass	its own message 008b5f9c begins with the name
 0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
 0066c48f	func	EERandomMap::CreateRandomMap	its own message 008b9420 begins with the name

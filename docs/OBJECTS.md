@@ -199,8 +199,9 @@ time passed, but is no more than `+0xb8`, the ticks granted by the network:
 the number granted and `+0x11` the speed. If more than one such message is
 waiting (counted in the object at 0091984c), it runs as fast as it can to
 catch up. Without a grant a tick does nothing but look for the next message,
-so the simulation is in lockstep with whoever sends them; single player
-seems to go the same way (not checked by running it). While paused, +0x1c (00546c3b) runs instead,
+so the simulation is in lockstep with whoever sends them; single player goes
+the same way, through a server of its own (docs/SIMULATION.md has the whole
+story, from the code). While stopped, +0x1c (00546c3b) runs instead,
 with `Sleep(1)`.
 
 A tick calls, in this order: 0053066a (world), 0054778a (if a flag is set),
