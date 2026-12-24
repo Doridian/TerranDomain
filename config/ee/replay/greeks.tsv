@@ -1,6 +1,7 @@
-# The Greeks' campaign: a siege, with triggers and heroes
+# From the Greeks' campaign
 start	campaign
 campaign	EETheGreeks
 file	Scenarios\een1ve1s_the trojan war.scn
 seed	11
 ticks	30000
+order	1904	0	Replant Farms	0081fffe00f6050006

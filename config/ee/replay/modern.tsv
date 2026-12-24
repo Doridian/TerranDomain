@@ -1,0 +1,20 @@
+# Plains from epoch 10, four computer players
+start	random
+option	Map Type	Plains
+option	Map Size	1
+option	Starting Epoch	10
+option	Starting Resources	2
+seed	502
+computers	4
+ticks	30000
+order	200	0	Replant Farms	0081fffe0007000002
+order	200	0	Replant Farms	0081fffe0007000003
+order	200	0	Replant Farms	0081fffe0007000004
+order	200	0	Replant Farms	0081fffe0007000005
+order	904	0	Replant Farms	0081fffe0007000005
+order	1080	0	Replant Farms	0081fffe0007000002
+order	1080	0	Replant Farms	0081fffe0007000004
+order	1080	0	Replant Farms	0081fffe0007000003
+order	4064	0	Civ Timer Expired	00a7fffe0001
+order	4584	0	Civ Timer Expired	00a7fffe0001
+order	5104	0	Civ Timer Expired	00a7fffe0000

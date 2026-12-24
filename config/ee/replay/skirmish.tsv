@@ -4,3 +4,6 @@ option	Map Size	3
 seed	77
 computers	5
 ticks	40000
+order	4064	0	Civ Timer Expired	00a7fffe0001
+order	4584	0	Civ Timer Expired	00a7fffe0001
+order	5104	0	Civ Timer Expired	00a7fffe0000

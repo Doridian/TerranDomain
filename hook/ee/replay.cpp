@@ -148,7 +148,7 @@ struct Order {
     unsigned char *bytes;
 };
 
-static bool g_on, g_live, g_draw, g_started;
+static bool g_on, g_live, g_take, g_draw, g_started;
 static HANDLE g_hash = INVALID_HANDLE_VALUE, g_out = INVALID_HANDLE_VALUE, g_dump = INVALID_HANDLE_VALUE;
 static U32 g_seed, g_haveSeed, g_end, g_dumpFirst, g_dumpLast;
 static char *g_text;            // the recording's lines
@@ -278,6 +278,7 @@ static void load()
         g_dump = CreateFileA(p + 1, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     }
     g_live = GetEnvironmentVariableA("TD_REPLAY_LIVE", value, sizeof value) && value[0] == '1';
+    g_take = g_live || value[0] == '2';
     g_draw = GetEnvironmentVariableA("TD_REPLAY_DRAW", value, sizeof value) && value[0] == '1';
     g_on = true;
 }
@@ -513,7 +514,7 @@ void EEPhysics::replay_take()
             g_granted += ((PhysicsTick *)m)->mTicks;
             taken++;
             ((UReferenceCounter *)m)->Dereference();
-        } else if ((m->mType < GAME_MESSAGES || g_live) && count < 512)
+        } else if ((m->mType < GAME_MESSAGES || g_take) && count < 512)
             due[count++] = m;
         else
             ((UReferenceCounter *)m)->Dereference();
@@ -567,7 +568,7 @@ void EEPhysics::replay_tick()
         FUN_00546c63();
         return;
     }
-    U32 start = TMGetTime();
+    U32 start = TMGetTime(), turns = 0;       // when taking the game's own orders, not too far ahead of them
     if (!g_begun)
         g_begun = start;
     do {
@@ -581,7 +582,7 @@ void EEPhysics::replay_tick()
         }
         if (mOver)
             finish("over");
-    } while (!g_live && mRunning && TMGetTime() - start < 100);
+    } while (!g_live && mRunning && TMGetTime() - start < 100 && !(g_take && ++turns >= 20));
 }
 
 // --- the seed ---

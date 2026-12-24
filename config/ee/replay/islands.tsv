@@ -1,0 +1,12 @@
+# Small islands from epoch 5 of 0 to 13, six computer players
+start	random
+option	Map Type	Small Islands
+option	Map Size	2
+option	Starting Epoch	5
+option	Starting Resources	2
+seed	501
+computers	6
+ticks	30000
+order	4064	0	Civ Timer Expired	00a7fffe0001
+order	4584	0	Civ Timer Expired	00a7fffe0001
+order	5104	0	Civ Timer Expired	00a7fffe0000

@@ -1,0 +1,44 @@
+# Played by the mouse: building, walls, training, a rally point, on a small map with two computer players
+start	random
+option	Starting Resources	2
+option	Starting Epoch	2
+option	Map Size	0
+seed	4242
+computers	2
+ticks	20000
+order	280	0	Replant Farms	0081fffe0009000002
+order	288	0	Replant Farms	0081fffe000a000003
+order	496	1	Unselect All Units	004bfffe01
+order	568	1	Unselect All Units	004bfffe02
+order	840	0	Replant Farms	0081fffe0209000002
+order	848	1	Select Unit	0048fffe0304000001
+order	952	0	Replant Farms	0081fffe030a000003
+order	1064	0	Build Unit	0056fffe03000030420000d0410404000000
+order	1096	1	Select Unit	0048fffe0403000001
+order	1144	0	Build Unit	0056fffe0400003c420000c0412d04000000
+order	1184	1	Select Unit	0048fffe0505000001
+order	1208	0	Path To	004dfffe052c61bb3fbb1d27424d96bf4101010000
+order	1232	1	Select Unit	0048fffe0601000001
+order	1288	0	Build Unit	0056fffe06000030420000b041ee0b000000
+order	1312	1	Select Unit	0048fffe0700000001
+order	1448	0	Research Technology	0052fffe07000000013204000000
+order	1480	0	Research Technology	0052fffe07000000013204000000
+order	1504	0	Research Technology	0052fffe0700000001f60b000000
+order	1560	0	Set Rally Goal	0066fffe07e7fb3c42d446b841ffffffff0000000100
+order	1592	1	Select Unit	0048fffe0802000001
+order	1672	1	Unselect All Units	004bfffe09
+order	2824	1	Select Unit	0048fffe0a06000001
+order	3032	1	Select Unit	0048fffe0b0d000001
+order	3064	0	Path To	004dfffe0bbc9515be00003e420000c44101010000
+order	3088	1	Select Unit	0048fffe0c0b000001
+order	3144	0	Build Wall	0059fffe0c000036420000b441000036420000b441ed0b000001000000
+order	3168	0	Build Wall	0059fffe0c000036420000b44100003a420000b441ed0b000001000000
+order	3232	1	Select Unit	0048fffe0d02000001
+order	3280	0	Build Unit	0056fffe0d000038420000d0410608000000
+order	3304	1	Select Unit	0048fffe0e05000001
+order	3336	0	Stop Active Group	008afffe0e
+order	3360	0	Path To	004dfffe0ee4f8e1be284f364221f9ff4101010000
+order	3392	1	Select Unit	0048fffe0f10000001
+order	3424	1	Unselect All Units	004bfffe10
+order	4008	0	Civ Timer Expired	00a7fffe1001
+order	4504	0	Civ Timer Expired	00a7fffe1001

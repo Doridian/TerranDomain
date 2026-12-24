@@ -15,12 +15,12 @@ without, compared tick for tick.
                     once. --dump: every field hashed, and the raw objects, of these ticks;
                     --comma: numbers in text read with a decimal comma, as the original does on
                     Windows with such a number format (docs/BUGS.md)
-  replay.py record REC OUT [--ticks N] [--fast]
+  replay.py record REC OUT [--ticks N] [--fast] [--instance N]
                     plays REC live, drawn and in real time, with the interface's
-                    orders taken too (tools/run.py click, with TD_RUN=replay-1), until
+                    orders taken too (tools/run.py click, with TD_RUN=replay-N), until
                     --ticks or `replay.py stop`; then writes OUT: REC's game with the
-                    orders as they were executed. --fast: only what REC itself says and
-                    what the game sends of its own, at full speed
+                    orders as they were executed. --fast: not in real time, undrawn: for a game with
+                    no orders but REC's and those the computer players send
   replay.py diff A B            two hash files
   replay.py check-files         the recordings are well-formed (in selftest)
   replay.py stop                every instance of ours; clean: and their prefixes and copies
@@ -33,6 +33,7 @@ import argparse
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import threading
@@ -176,12 +177,12 @@ def last_line(path: Path) -> str:
 
 
 def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off: str = "", calls: Path | None = None,
-         dump: str = "", draw: bool = False, live: bool = False, comma: bool = False, orders: Path | None = None) -> Run:
+         dump: str = "", draw: bool = False, live: int = 0, comma: bool = False, orders: Path | None = None) -> Run:
     hashes.parent.mkdir(parents=True, exist_ok=True)
     hashes.unlink(missing_ok=True)
     env = {"TD_REPLAY": winpath(rec.path), "TD_REPLAY_HASH": winpath(hashes),
-           "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(int(live)),
-           "TD_REPLAY_DRAW": str(int(draw or live)), "TD_REPLAY_COMMA": str(int(comma))}
+           "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(live),
+           "TD_REPLAY_DRAW": str(int(draw or live == 1)), "TD_REPLAY_COMMA": str(int(comma))}
     if orders:
         env["TD_REPLAY_OUT"] = winpath(orders)
     if dump:
@@ -205,7 +206,7 @@ def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off:
                 end = "crashed"
             elif now != size:
                 seen, size = time.time(), now
-            elif not live and time.time() - seen > (STALL if size else START):
+            elif live != 1 and time.time() - seen > (STALL if size else START):
                 end = "hung"
     finally:
         run_py(instance, "stop", check=False)
@@ -405,11 +406,11 @@ def cmd_play(args: argparse.Namespace) -> None:
 def cmd_record(args: argparse.Namespace) -> None:
     need_hook()
     rec = load(args.recording)
-    raw = OUT / "record.orders"
+    raw = OUT / f"record-{args.instance}.orders"
     raw.parent.mkdir(parents=True, exist_ok=True)
     raw.unlink(missing_ok=True)
-    r = play(rec, "replay-1", OUT / "record.hash", args.ticks or (rec.ticks if args.fast else 10**9),
-             live=not args.fast, orders=raw)
+    r = play(rec, f"replay-{args.instance}", raw.with_suffix(".hash"), args.ticks or (rec.ticks if args.fast else 10**9),
+             live=2 if args.fast else 1, orders=raw)
     if not r.ticks:
         raise ReplayError(f"the game {r.end} before its first tick")
     head = [f"ticks\t{r.ticks}" if l.startswith("ticks\t") else l for l in rec.head]
@@ -479,6 +480,7 @@ def main() -> None:
     s.add_argument("out", type=Path)
     s.add_argument("--ticks", type=int, default=0)
     s.add_argument("--fast", action="store_true")
+    s.add_argument("--instance", type=int, default=1, metavar="N")
     s.set_defaults(run=cmd_record)
     s = sub.add_parser("diff")
     s.add_argument("a", type=Path)
@@ -488,6 +490,7 @@ def main() -> None:
     sub.add_parser("stop").set_defaults(run=cmd_stop)
     sub.add_parser("clean").set_defaults(run=cmd_clean)
     args = ap.parse_args()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))     # play's finally stops the game
     try:
         args.run(args)
     except ReplayError as e:
