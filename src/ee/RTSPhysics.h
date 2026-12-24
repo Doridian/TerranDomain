@@ -5,9 +5,20 @@
 
 #include "../common/Types.h"
 
+class NEMessage;
+class TSThread;
+
 class RTSPhysics {
 public:
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
+    void FUN_00546f57(NEMessage *message);          // loads a game, in its own time (EEPhysics')
+
+    unsigned char mUnknown0[0x18];
+    U32 mSeed;
+    unsigned char mUnknown1c[0x18];
+    TSThread *mThread;
+    unsigned char mUnknown38[0x4c];
+    float mField_84;                                // time of the vote, EEPhysics'
 };
 
 #endif

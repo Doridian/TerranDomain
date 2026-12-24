@@ -153,11 +153,11 @@ ASSERT_SIZE(EEMAttackUnit, 0x18);
 // A wall's five parts around a point become a gate.
 class EEMBuildGate : public EEMessage {
 public:
-    EEMBuildGate(const GE2DPoint &point, S32 technology, float unknown1c, S32 player) : EEMessage(kEEMBuildGate)
+    EEMBuildGate(const GE2DPoint &point, S32 technology, S32 direction, S32 player) : EEMessage(kEEMBuildGate)
     {
         mPoint = point;
         mTechnology = technology;
-        mField_1c = unknown1c;
+        mDirection = direction;
         mPlayer = player;
     }
     EEMBuildGate(unsigned char *payload) { ImportMessage(payload); }
@@ -171,7 +171,7 @@ public:
 
     GE2DPoint mPoint;
     S32 mTechnology;
-    float mField_1c;
+    S32 mDirection;                 // 1 to 4: how it stands
     S32 mPlayer;
 };
 
@@ -641,16 +641,16 @@ public:
     virtual char *GetMessageLabel() const;
 
     UWideString mMapType;
-    S32 mGameSpeed;
-    S32 mGameType;
-    S32 mMapSize;
+    U32 mGameSpeed;
+    U32 mGameType;
+    U32 mMapSize;
     S32 mStartingEpoch;
     S32 mEndingEpoch;
-    S32 mGameVariant;
-    S32 mStartingResources;
-    S32 mGameUnitLimit;
-    S32 mWondersForVictory;
-    S32 mDifficultyLevel;
+    U32 mGameVariant;
+    U32 mStartingResources;
+    U32 mGameUnitLimit;
+    U32 mWondersForVictory;
+    U32 mDifficultyLevel;
     bool mVictoryAllowed;
     bool mLockTeams;
     bool mLockSpeed;
@@ -666,7 +666,7 @@ ASSERT_SIZE(EEMFullGameOptions, 0x54);
 // One of the lobby's settings.
 class EEMGameOptions : public EEMessage {
 public:
-    EEMGameOptions(S32 option, S32 value, const UWideString &text) : EEMessage(kEEMGameOptions)
+    EEMGameOptions(U32 option, U32 value, const UWideString &text) : EEMessage(kEEMGameOptions)
     {
         mOption = option;
         mValue = value;
@@ -681,9 +681,9 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const { return "Game Options"; }
 
-    S32 mOption;                    // an EEGameOption
+    U32 mOption;                    // an EEGameOption
     UWideString mText;
-    S32 mValue;
+    U32 mValue;
 };
 
 ASSERT_SIZE(EEMGameOptions, 0x2c);
@@ -1244,7 +1244,7 @@ ASSERT_SIZE(EEMPayTribute, 0x28);
 // A player's setting in the lobby.
 class EEMPlayerInformation : public EEMessage {
 public:
-    EEMPlayerInformation(S32 option, S32 player, S32 value, float ping) : EEMessage(kEEMPlayerInformation)
+    EEMPlayerInformation(U32 option, U32 player, U32 value, float ping) : EEMessage(kEEMPlayerInformation)
     {
         mPing = ping;
         mValue = value;
@@ -1261,10 +1261,10 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const;
 
-    S32 mOption;                    // an EEPlayerOption
+    U32 mOption;                    // an EEPlayerOption
     float mPing;            // for kPlayerOptionPing
-    S32 mPlayer;
-    S32 mValue;                     // for the others
+    U32 mPlayer;
+    U32 mValue;                     // for the others
 };
 
 ASSERT_SIZE(EEMPlayerInformation, 0x20);
@@ -1297,13 +1297,13 @@ public:
     virtual char *GetMessageLabel() const;
 
     UWideString mName;
-    S32 mType;
-    S32 mField_28;
+    U32 mType;
+    U32 mField_28;
     float mPing;
-    S32 mPlayer;
-    S32 mColor;
-    S32 mTeam;
-    S32 mCivilization;
+    U32 mPlayer;
+    U32 mColor;
+    U32 mTeam;
+    U32 mCivilization;
     bool mField_40;
     bool mIsReady;
     bool mField_42;

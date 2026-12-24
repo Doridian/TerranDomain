@@ -1,6 +1,20 @@
 #include "EEMessages.h"
 
 #include "../lle/ErrorSystem.h"
+#include "../lle/FSFileSpec.h"
+#include "../lle/TSLocks.h"
+#include "../lle/TSThread.h"
+#include "EEAction.h"
+#include "EEClient.h"
+#include "EEGameOptions.h"
+#include "EEPlayer.h"
+#include "EEPlayerOrders.h"
+#include "EEServer.h"
+#include "EEUserInterface.h"
+#include "EEWorld.h"
+#include "EmpireEarth.h"
+#include "Points.h"
+#include "RTSPhysics.h"
 
 #include <string.h>
 
@@ -492,6 +506,11 @@ bool EEMAttackGround::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMAttackPlayers::Execute()
+{
+    FUN_005346e4(mPlayer, mField_14);
+}
+
 void EEMAttackPlayers::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -563,6 +582,14 @@ bool EEMAttackUnit::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMBuildGate::Execute()
+{
+    Class_00409914 point;
+    point.x = (S32)mPoint.GetX();
+    point.y = (S32)mPoint.GetY();
+    FUN_006022e3(point, mPlayer, mTechnology, mDirection);
+}
+
 void EEMBuildGate::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -572,7 +599,7 @@ void EEMBuildGate::ExportMessage(unsigned char **payload, U32 &size)
         EXPORT(mSelectionSerial);
         EXPORT(mPoint);
         EXPORT(mTechnology);
-        EXPORT(mField_1c);
+        EXPORT(mDirection);
         EXPORT(mPlayer);
         VERIFY(2341, theLocation == theMessageSize);
         size = theMessageSize;
@@ -582,7 +609,7 @@ void EEMBuildGate::ExportMessage(unsigned char **payload, U32 &size)
 U32 EEMBuildGate::ExportSize()
 {
     return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPoint) + sizeof(mTechnology)
-          + sizeof(mField_1c) + sizeof(mPlayer);
+          + sizeof(mDirection) + sizeof(mPlayer);
 }
 
 char *EEMBuildGate::GetMessageLabel() const
@@ -597,7 +624,7 @@ void EEMBuildGate::ImportMessage(unsigned char *inPayloadPointer)
     IMPORT(mSelectionSerial);
     IMPORT(mPoint);
     IMPORT(mTechnology);
-    IMPORT(mField_1c);
+    IMPORT(mDirection);
     IMPORT(mPlayer);
 }
 
@@ -834,6 +861,20 @@ bool EEMChangeSelectedUnitCollisionSphere::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMChat::Execute()
+{
+    if (DAT_0091984c && mText.GetLength() > 0) {
+        unsigned char slot;
+        if (DAT_0091984c->IsClient() == true)
+            slot = static_cast<EEClient *>(DAT_0091984c)->GetMySendToSlot();
+        else
+            slot = kNESlotServer;
+        EEAAddChatMessage *action = new EEAAddChatMessage(mText, slot == GetOriginatingSlot());
+        gUserInterfaceThread->FUN_0066192f(action);
+        action->Dereference();
+    }
+}
+
 void EEMChat::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -995,6 +1036,11 @@ void EEMCivUpgrades::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMCivUpgrades::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMCivUpgradesRequested::Execute()
+{
+    FUN_00668783(mPlayer, mName, mUpgrades);
 }
 
 char *EEMCivUpgradesRequested::GetMessageLabel() const
@@ -1170,6 +1216,12 @@ bool EEMEdictPreProposalResponse::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMEdictProposal::Execute()
+{
+    EEWorld::DAT_00918300.mVoting.FUN_0052cca1(mEdict, 15);
+    gPhysicsThread->mField_84 = 0.0f;
+}
+
 void EEMEdictProposal::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1235,6 +1287,12 @@ void EEMEdictVote::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMEdictVote::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMEndCinematic::Execute()
+{
+    UWideString unused;
+    EEWorld::DAT_00918300.mScenarioManager->FUN_005a18d0();
 }
 
 void EEMEndCinematic::ExportMessage(unsigned char **payload, U32 &size)
@@ -1374,6 +1432,31 @@ bool EEMExplore::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMFullGameOptions::Execute()
+{
+    EEGameOptions::DAT_0091881c.mLock->WriteLock();
+    EEGameOptions::DAT_0091881c.mGameType = mGameType;
+    EEGameOptions::DAT_0091881c.mMapType = mMapType;
+    EEGameOptions::DAT_0091881c.mMapSize = mMapSize;
+    EEGameOptions::DAT_0091881c.mStartingResources = mStartingResources;
+    EEGameOptions::DAT_0091881c.mStartingEpoch = mStartingEpoch;
+    EEGameOptions::DAT_0091881c.mEndingEpoch = mEndingEpoch;
+    EEGameOptions::DAT_0091881c.mGameUnitLimit = mGameUnitLimit;
+    EEGameOptions::DAT_0091881c.mWondersForVictory = mWondersForVictory;
+    EEGameOptions::DAT_0091881c.mGameVariant = mGameVariant;
+    EEGameOptions::DAT_0091881c.mDifficultyLevel = mDifficultyLevel;
+    EEGameOptions::DAT_0091881c.mGameSpeed = mGameSpeed;
+    EEGameOptions::DAT_0091881c.mRecordGame = mRecordGame;
+    EEGameOptions::DAT_0091881c.mAllowCustomCivs = mAllowCustomCivs;
+    EEGameOptions::DAT_0091881c.mRevealMap = mRevealMap;
+    EEGameOptions::DAT_0091881c.mLockTeams = mLockTeams;
+    EEGameOptions::DAT_0091881c.mLockSpeed = mLockSpeed;
+    EEGameOptions::DAT_0091881c.mCheatCodes = mCheatCodes;
+    EEGameOptions::DAT_0091881c.mVictoryAllowed = mVictoryAllowed;
+    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    gUserInterfaceThread->FUN_00662004();
+}
+
 void EEMFullGameOptions::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1452,6 +1535,69 @@ bool EEMFullGameOptions::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMGameOptions::Execute()
+{
+    EEGameOptions::DAT_0091881c.mLock->WriteLock();
+    switch (mOption) {
+    case kGameOptionGameType:
+        EEGameOptions::DAT_0091881c.mGameType = mValue;
+        break;
+    case kGameOptionMapSize:
+        EEGameOptions::DAT_0091881c.mMapSize = mValue;
+        break;
+    case kGameOptionMapType:
+        EEGameOptions::DAT_0091881c.mMapType = mText;
+        break;
+    case kGameOptionStartingResources:
+        EEGameOptions::DAT_0091881c.mStartingResources = mValue;
+        break;
+    case kGameOptionStartingEpoch:
+        EEGameOptions::DAT_0091881c.mStartingEpoch = mValue;
+        break;
+    case kGameOptionEndingEpoch:
+        EEGameOptions::DAT_0091881c.mEndingEpoch = mValue;
+        break;
+    case kGameOptionGameUnitLimit:
+        EEGameOptions::DAT_0091881c.mGameUnitLimit = mValue;
+        break;
+    case kGameOptionWondersForVictory:
+        EEGameOptions::DAT_0091881c.mWondersForVictory = mValue;
+        break;
+    case kGameOptionGameVariant:
+        EEGameOptions::DAT_0091881c.mGameVariant = mValue;
+        break;
+    case kGameOptionDifficultyLevel:
+        EEGameOptions::DAT_0091881c.mDifficultyLevel = mValue;
+        break;
+    case kGameOptionGameSpeed:
+        EEGameOptions::DAT_0091881c.mGameSpeed = mValue;
+        break;
+    case kGameOptionRecordGame:
+        EEGameOptions::DAT_0091881c.mRecordGame = mValue > 0;
+        break;
+    case kGameOptionAllowCustomCivs:
+        EEGameOptions::DAT_0091881c.mAllowCustomCivs = mValue > 0;
+        break;
+    case kGameOptionRevealMap:
+        EEGameOptions::DAT_0091881c.mRevealMap = mValue > 0;
+        break;
+    case kGameOptionLockTeams:
+        EEGameOptions::DAT_0091881c.mLockTeams = mValue > 0;
+        break;
+    case kGameOptionLockSpeed:
+        EEGameOptions::DAT_0091881c.mLockSpeed = mValue > 0;
+        break;
+    case kGameOptionCheatCodes:
+        EEGameOptions::DAT_0091881c.mCheatCodes = mValue > 0;
+        break;
+    case kGameOptionVictoryAllowed:
+        EEGameOptions::DAT_0091881c.mVictoryAllowed = mValue > 0;
+        break;
+    }
+    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    gUserInterfaceThread->FUN_00662004();
+}
+
 void EEMGameOptions::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1489,6 +1635,16 @@ bool EEMGameOptions::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMGameRestarting::Execute()
+{
+    if (DAT_0091984c) {
+        if (DAT_0091984c->IsClient())
+            static_cast<EEClient *>(DAT_0091984c)->mField_f5 = false;
+        else
+            static_cast<EEServer *>(DAT_0091984c)->mField_34b = false;
+    }
+}
+
 void EEMGameRestarting::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1521,6 +1677,11 @@ void EEMGameRestarting::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMGameRestarting::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMGameSpeed::Execute()
+{
+    EEWorld::DAT_00918300.SetGameSpeed(mSpeed);
 }
 
 void EEMGameSpeed::ExportMessage(unsigned char **payload, U32 &size)
@@ -1871,6 +2032,12 @@ bool EEMKillUnit::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMLagStatus::Execute()
+{
+    EEWorld::DAT_00918300.mField_b94 = mField_10;
+    gUserInterfaceThread->FUN_00662019(mField_10, mField_12);
+}
+
 void EEMLagStatus::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2051,6 +2218,13 @@ void EEMLoadOrSaveGameResponse::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMLoadOrSaveGameResponse::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMLoadPercent::Execute()
+{
+    if (mPercent > 100)
+        mPercent = 100;
+    gUserInterfaceThread->FUN_0066203d(mPlayer, mPercent);
 }
 
 void EEMLoadPercent::ExportMessage(unsigned char **payload, U32 &size)
@@ -2452,6 +2626,36 @@ void EEMPayTribute::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMPayTribute::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMPlayerInformation::Execute()
+{
+    EEPlayerOptions options;
+    EEGameOptions::DAT_0091881c.mLock->WriteLock();
+    options = EEGameOptions::DAT_0091881c.mPlayers[mPlayer];
+    switch (mOption) {
+    case kPlayerOptionType:
+        options.mType = mValue;
+        break;
+    case kPlayerOptionPing:
+        options.mPing = mPing;
+        break;
+    case kPlayerOptionColor:
+        options.mColor = mValue;
+        break;
+    case kPlayerOptionTeam:
+        options.mTeam = mValue;
+        break;
+    case kPlayerOptionCivilization:
+        options.mCivilization = mValue;
+        break;
+    case kPlayerOptionIsReady:
+        options.mIsReady = mValue > 0;
+        break;
+    }
+    EEGameOptions::DAT_0091881c.mPlayers[mPlayer] = options;
+    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    gUserInterfaceThread->FUN_00661fe9(mPlayer, mOption);
 }
 
 void EEMPlayerInformation::ExportMessage(unsigned char **payload, U32 &size)
@@ -3638,6 +3842,20 @@ bool EEMSmartFarmers::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMStartLoading::Execute()
+{
+    FSFileSpec unusedFile;
+    UString unusedName;
+    EEGameOptions::DAT_0091881c.mLock->ReadLock();
+    EEGameOptions::DAT_0091881c.FUN_00525521();
+    EEGameOptions::DAT_0091881c.mLock->ReadUnlock();
+    gPhysicsThread->mSeed = mSeed;
+    gUserInterfaceThread->mSeed = mSeed;
+    DAT_0091984c->SetNumHumanPlayers(mNumHumanPlayers);
+    DAT_0091984c->SetIsMultiplayerSession(mNumHumanPlayers > 1);
+    gUserInterfaceThread->FUN_00661c8e();
+}
+
 void EEMStartLoading::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3706,6 +3924,11 @@ bool EEMStartLoadingResponse::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSnapToDaylight::Execute()
+{
+    gPhysicsThread->mThread->Post(0x503, NULL, NULL, true);
+}
+
 void EEMSnapToDaylight::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3769,6 +3992,16 @@ bool EEMStopActiveGroup::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMToggleCollisionDetection::Execute()
+{
+    if (mField_14 < 0) {
+        if (mField_10 > 0)
+            DAT_008abc80 = mField_10;
+        else
+            EEWorld::DAT_00918300.mField_b7c = (EEWorld::DAT_00918300.mField_b7c + 1) % 16;
+    }
+}
+
 void EEMToggleCollisionDetection::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3800,6 +4033,11 @@ void EEMToggleCollisionDetection::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMToggleCollisionDetection::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMToggleDayNight::Execute()
+{
+    gPhysicsThread->mThread->Post(0x502, NULL, NULL, true);
 }
 
 void EEMToggleDayNight::ExportMessage(unsigned char **payload, U32 &size)
@@ -3898,6 +4136,17 @@ void EEMUnselectAllUnits::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMUnselectAllUnits::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMUpdatePingStat::Execute()
+{
+    EEPlayerOptions options;
+    EEGameOptions::DAT_0091881c.mLock->WriteLock();
+    options = EEGameOptions::DAT_0091881c.mPlayers[mPlayer];
+    options.mPing = mPing;
+    EEGameOptions::DAT_0091881c.mPlayers[mPlayer] = options;
+    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    gUserInterfaceThread->FUN_00661fe9(mPlayer, kPlayerOptionPing);
 }
 
 void EEMUpdatePingStat::ExportMessage(unsigned char **payload, U32 &size)

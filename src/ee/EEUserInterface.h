@@ -1,0 +1,34 @@
+// EEUserInterface: what other threads tell the user interface, as messages to
+// the main thread. It isn't decompiled yet: this is only what others need of it.
+#ifndef EE_EEUSERINTERFACE_H
+#define EE_EEUSERINTERFACE_H
+
+#include "../common/StaticAssert.h"
+#include "../common/Types.h"
+
+class EEAction;
+class TSThread;
+class UWideString;
+
+class EEUserInterface {
+public:
+    virtual ~EEUserInterface();
+
+    void FUN_0066192f(EEAction *action);
+    void FUN_00661c8e();                                        // start loading
+    void FUN_00661f79(const UWideString &text, S32);            // a line of the game's messages
+    void FUN_00661fe9(U32 player, U32 option);                  // a player's settings changed
+    void FUN_00662004();                                        // the game's did
+    void FUN_00662019(unsigned short value, bool isLagging);
+    void FUN_0066203d(U32 player, U32 percent);                 // of loading
+
+    unsigned char mUnknown4[0x3c];
+    TSThread *mThread;
+    unsigned char mUnknown44[0x10];
+    U32 mSeed;
+    unsigned char mUnknown58[8];
+};
+
+ASSERT_SIZE(EEUserInterface, 0x60);
+
+#endif
