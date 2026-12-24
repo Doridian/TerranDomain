@@ -1,3 +1,9 @@
 # Low-Level Engine.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	1009361f	game	not cut yet: all of .text until the libraries in it are found
+10001000	10081662	game	the engine's code, /O1 (docs/DECOMPILING.md)
+10081662	100819b0	crt	MSVCRT.LIB's objects (crtdll.obj has the entry point) and its import thunks
+100819b0	10082a20	dinput	DINPUT.LIB's data formats for the mouse and the keyboard: data, no code
+10082a20	10082a30	imports	a jump to DirectInputCreateA
+10082a30	10083b84	pkware	PKWARE's Data Compression Library, from its .LIB (its copyright strings; implode, explode and what they call)
+10083b84	10083b96	imports	jumps to IMM32
+10083b96	1009361f	libjpeg	libjpeg 6b, built with the module's compiler: every function matches (make libs-check)

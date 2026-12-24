@@ -2,7 +2,8 @@
 """Compare our compiled functions with the original's (make compare).
 
   tools/fcompare.py OBJ                       every function in OBJ whose name is
-                                              in config/symbols.tsv, or a FUN_ name
+                                              in config/symbols.tsv, or a FUN_ name,
+                                              or that the module exports
   tools/fcompare.py OBJ SYMBOL ADDRESS        one function, by its symbol in OBJ
                                               and the original's address
   -v                                          the instructions side by side
@@ -19,7 +20,8 @@ name config/symbols.tsv or the map gives the target. Then:
              compiler's anonymous symbols (jump tables, string literals)
              pair with the original's unnamed addresses
   reloc      same bytes, but an address names one thing in ours and another
-             in the original: check it
+             in the original, or a constant (a string, a float) has another
+             value: check it
   NN%        the instructions' similarity (difflib), for a near miss
 """
 from __future__ import annotations
@@ -140,6 +142,8 @@ def plain(name: str) -> str:
     if name.startswith("?"):
         parts = name[1:].split("@@", 1)[0].split("@")
         return "::".join(reversed(parts[1:])) + "::" + parts[0] if len(parts) > 1 else parts[0]
+    if name.startswith("__imp_?"):      # an import of a C++ name
+        return name[1:]
     n = name[1:] if name[:1] in "_@" else name
     return re.sub(r"@\d+$", "", n)
 
@@ -158,18 +162,32 @@ class Exe:
                 a = int(c[0], 16)
                 self.sizes[a] = int(c[1])
                 self.names[a] = c[3]
+        # identical functions the linker folded into one, by the evidence's words
+        self.folded: dict[str, str] = {}
         for s in symbols.load():
             self.names[s.address] = s.name
+            if m := re.search(r"the same code as (.+), which the linker folds", s.evidence):
+                self.folded.update((n, s.name) for n in m.group(1).split(", "))
+        self.addresses = {n: a for a, n in self.names.items()}
         # the import table's slots, by the name VC6 gives them (__imp__F@N,
-        # which plain() makes _imp__F)
-        self.pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+        # which plain() makes _imp__F; __imp_?F@C@@... for C++)
+        self.pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"],
+                                                    pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
         for dll in getattr(self.pe, "DIRECTORY_ENTRY_IMPORT", []):
             for imp in dll.imports:
                 if imp.name:
-                    self.names[imp.address] = "_imp__" + imp.name.decode()
+                    n = imp.name.decode()
+                    self.names[imp.address] = ("_imp_" if n.startswith("?") else "_imp__") + n
+        # the exports by their full (mangled) names, overloads apart. Folding
+        # gives one address many: each names it as well as the others
+        self.exports: dict[str, int] = {}
+        for e in getattr(getattr(self.pe, "DIRECTORY_ENTRY_EXPORT", None), "symbols", []):
+            if e.name:
+                self.exports[e.name.decode()] = self.pe.OPTIONAL_HEADER.ImageBase + e.address
 
     def read(self, addr: int, size: int) -> bytes:
-        return self.pe.get_data(addr - self.pe.OPTIONAL_HEADER.ImageBase, size)
+        # zeros past the section's bytes in the file (.data's uninitialised end)
+        return self.pe.get_data(addr - self.pe.OPTIONAL_HEADER.ImageBase, size).ljust(size, b"\0")
 
     def name(self, addr: int) -> str:
         # Ghidra's default names for what nobody has named yet, so our C can
@@ -257,10 +275,17 @@ def unnamed(n: str) -> bool:
     return bool(re.match(r"^(thunk_)?(DAT|FUN|LAB|switchD|caseD)_[0-9a-f]+$", n))
 
 
-def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False) -> str:
+def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False) -> tuple[str, list[str]]:
+    """The verdict, and the lines that report it."""
     name, sec_i, start, end = fn
     sec = obj.sections[sec_i - 1]
     ours_code = sec.data[start:end]
+
+    def named(symbol: str) -> str:
+        # an exported name is its address, whichever of the address's names it is
+        if symbol in exe.exports:
+            return exe.name(exe.exports[symbol])
+        return exe.folded.get(plain(symbol), plain(symbol))
 
     def ours_name(off: int, val: int, branch: bool) -> str | None:
         r = sec.relocs.get(start + off)
@@ -268,18 +293,23 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
             if branch:  # a call to a function in the same section: no relocation
                 for s_ in obj.symbols.values():
                     if s_.sec == sec_i and s_.value == start + val and s_.cls in (2, 3):
-                        return plain(s_.name)
+                        return named(s_.name)
                 return f"{val:08x}"
             return None
         target = obj.symbols[r[0]]
         if branch and target.sec == sec_i and target.value == start:
             return "+0"     # a call to itself, as the original's side shows one
-        sym = plain(target.name)
+        sym = named(target.name)
         # a field of a global known by its address name (DAT_x.field): the
         # address it reaches, named as the original's side names it
         m = re.fullmatch(r"DAT_([0-9a-f]{8})", sym)
         if m and val and not branch:
             return exe.name(int(m.group(1), 16) + val)
+        if val and not branch and not anonymous(sym):
+            # past the symbol's start (a field, an array's end): the address it
+            # reaches where the symbol's is known
+            at = exe.addresses.get(sym)
+            return exe.name(at + val) if at is not None else f"{sym}+{val:x}"
         return sym
 
     size = exe.sizes.get(addr)
@@ -291,16 +321,32 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
     orig_code = exe.read(addr, size)
 
     def orig_name(off: int, val: int, branch: bool) -> str | None:
+        if not branch and start + off not in sec.relocs and ours_code[off:off + 4] == orig_code[off:off + 4]:
+            return None         # a number that only looks like an address
         if branch or IMAGE[0] <= val < IMAGE[1]:
             return exe.name(val)
         return None
 
+    def constant(off: int) -> bytes | None:
+        """What a relocation to a constant of ours (a literal, a float) points at."""
+        r = sec.relocs.get(start + off)
+        if r is None:
+            return None
+        t = obj.symbols[r[0]]
+        if t.sec <= 0 or obj.sections[t.sec - 1].code or not re.match(r"__real@|\?\?_C@|\$SG", t.name):
+            return None
+        d = obj.sections[t.sec - 1].data
+        ends = [s_.value for s_ in obj.symbols.values() if s_.sec == t.sec and s_.value > t.value]
+        d = d[t.value:min(ends, default=len(d))]
+        return d if t.name.startswith("__real@") else d[:d.find(b"\0") + 1] or d
+
     a = disasm(ours_code, 0, ours_name, lambda off: start + off in sec.relocs)
     # the compiler's padding to the next function isn't part of this one
     # (nop, int3, and the no-op moves and leas VC6 aligns jump tables with)
-    while len(a) > 1 and a[-1][0].hex() in PADDING:
-        a.pop()
     b = disasm(orig_code, addr, orig_name)
+    for side in (a, b):
+        while len(side) > 1 and side[-1][0].hex() in PADDING:
+            side.pop()
     same_bytes = [x for x, _ in a] == [x for x, _ in b]
     proposals: dict[str, str] = {}
     conflicts: set[tuple[str, str]] = set()
@@ -310,28 +356,42 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
             for x, y in zip(na, nb):
                 # the map keeps library names as the linker spells them (_malloc),
                 # and a method by its address name alone (FUN_x for Class::FUN_x)
-                if (x == y or x == plain(y) or x.endswith("::" + y)
-                        or (anonymous(x) and unnamed(y))):
+                # and a static function several files have by name@file
+                if (x == y or x == plain(y) or x == y.split("@")[0] or x.endswith("::" + y)
+                        or x.lstrip("_") == y.lstrip("_") or (anonymous(x) and unnamed(y))
+                        # past the start of something nobody has placed yet
+                        or re.search(r"\+[0-9a-f]+$", x)):
                     continue
                 if unnamed(y):
                     proposals[y] = x  # ours names what the original doesn't yet
                 else:
                     conflicts.add((y, x))
+        # the constants' names say nothing about their values: compare those
+        for off in sorted(o - start for o in sec.relocs if start <= o < end and o - start + 4 <= size):
+            want = constant(off)
+            at = struct.unpack_from("<I", orig_code, off)[0]
+            if want and IMAGE[0] <= at < IMAGE[1] and exe.read(at, len(want)) != want:
+                conflicts.add((f"constant at {at:08x} ({exe.read(at, len(want)).hex()})", want.hex()))
     ratio = difflib.SequenceMatcher(None, [x for x, _ in a], [x for x, _ in b], autojunk=False).ratio()
     status = ("match" if not conflicts else "reloc") if same_bytes else f"{ratio * 100:.0f}%"
-    print(f"{status:>6}  {addr:08x}  {plain(name)}{note}")
+    lines = [f"{status:>6}  {addr:08x}  {plain(name)}{note}"]
     if verbose and proposals:
         for y, x in sorted(proposals.items()):
-            print(f"        name: {y} is {x}")
+            lines.append(f"        name: {y} is {x}")
     if verbose and conflicts:
         for y, x in sorted(conflicts):
-            print(f"        differs: the original's {y}, ours {x}")
+            lines.append(f"        differs: the original's {y}, ours {x}")
     if verbose and not same_bytes:
         ta = [t for _, t in a]
         tb = [t for _, t in b]
         for line in difflib.unified_diff(tb, ta, "original", "ours", lineterm="", n=3):
-            print("        " + line)
-    return status
+            lines.append("        " + line)
+    return status, lines
+
+
+def report(verdict: tuple[str, list[str]]) -> str:
+    print("\n".join(verdict[1]))
+    return verdict[0]
 
 
 def main() -> int:
@@ -351,18 +411,18 @@ def main() -> int:
         fn = [f for f in fns if f[0] == args.symbol or plain(f[0]) == args.symbol]
         if not fn:
             raise SystemExit(f"fcompare: no function {args.symbol} in {args.obj}: {[f[0] for f in fns]}")
-        results.append(compare(obj, fn[0], exe, int(args.address, 16), args.verbose))
+        results.append(report(compare(obj, fn[0], exe, int(args.address, 16), args.verbose)))
     else:
         by_name = {s.name: s.address for s in symbols.load() if s.kind == "func"}
         for fn in fns:
-            a = by_name.get(plain(fn[0]))
+            a = exe.exports.get(fn[0]) or by_name.get(plain(fn[0]))
             m = re.fullmatch(r"(?:\w+::)?FUN_([0-9a-f]{8})", plain(fn[0]))
             if a is None and m:
                 a = int(m.group(1), 16)   # an address name: the address is in it
             if a is None:
                 print(f"     -            {plain(fn[0])} (not in config/symbols.tsv)")
                 continue
-            results.append(compare(obj, fn, exe, a, args.verbose))
+            results.append(report(compare(obj, fn, exe, a, args.verbose)))
     return 0 if results and all(r == "match" for r in results) else 1
 
 

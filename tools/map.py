@@ -124,7 +124,7 @@ def export(prog: Program, out: Path) -> None:
     (out / "vtables.tsv").write_text("address\tslots\twriters\ttargets\n" + "\n".join(vrows) + "\n")
 
     lines = [f"{'region':8s} {'functions':>9s} {'bytes':>9s} {'named':>6s}"]
-    for r in [x.region for x in regions] + ["?"]:
+    for r in [*dict.fromkeys(x.region for x in regions), "?"]:
         if stats[(r, "functions")]:
             lines.append(f"{r:8s} {stats[(r, 'functions')]:9d} {stats[(r, 'bytes')]:9d} {stats[(r, 'named')]:6d}")
     lines.append(f"vtables (candidates): {stats[('vtables', '')]}")

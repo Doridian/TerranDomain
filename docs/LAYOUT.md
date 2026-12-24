@@ -32,17 +32,14 @@ Thread`), the RTS engine (`RTS Engine\`) and the low-level engine
 (`Low-Level Engine\`). The class prefixes follow it: `EE`, `RTS`, and `GE`,
 `UI`, `FS`, `NE`, `SE`, `TS`, `U`, `ES` for the engine's parts.
 
-Compiler: Visual C++ 6. The Rich headers of `lle` and of the expansion's
-executable say 12.00.8168 for C++, the release build; the other DLLs of
-`orig/ee` say 12.00.8797 (service pack 5). `Empire Earth.exe` has no Rich
-header: GOG's build of it was rewritten in 2017, so it stays to be settled
-from code.
+Compiler: Visual C++ 6, 12.00.8168 for `ee` and `lle` and a later build,
+12.00.8799, for the plug-ins (docs/DECOMPILING.md).
 
 `.cms_t` and `.cms_d` in the executables are what SecuROM left. The game's
 code in `.text` doesn't branch into them.
 
-Libraries inside: zlib 1.1.3, libpng and libjpeg 6b in `ee`; libjpeg and
-PKWARE's Data Compression Library in `lle`.
+Libraries inside: zlib 1.1.3, libpng 1.0.12, libjpeg 6b and WON's API and
+lobby in `ee`; libjpeg 6b and PKWARE's Data Compression Library in `lle`.
 
 ## The data
 

@@ -1,3 +1,20 @@
 # Empire Earth.exe's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-00401000	00823000	game	not cut yet: all of .text until the libraries in it are found
+00401000	006836a0	game	the game's code, /O1 (docs/DECOMPILING.md)
+006836a0	00683940	crt	MSVCRT.LIB's objects (crtexew.obj has the entry point) and its import thunks
+00683940	00684450	imports	jumps to imports: nearly all to lle's virtual functions, for ee's vtables
+00684450	007e9370	won	WON's API and lobby (sources under WONAPI\WONLobby in its strings), from libraries built /O2 /GX: functions aligned to 16 bytes, exception frames, both unlike the game's
+007e9370	007eef80	libpng	libpng 1.0.12, built with the module's compiler: every function matches (make libs-check)
+007eef80	007f1270	libjpeg	libjpeg 6b, built with the module's compiler: every function matches (make libs-check)
+007f1270	007f1870	zlib	zlib 1.1.3, built with the module's compiler: every function matches (make libs-check)
+007f1870	007f4df0	libpng	libpng 1.0.12, built with the module's compiler: every function matches (make libs-check)
+007f4df0	007f4f30	zlib	zlib 1.1.3, built with the module's compiler: every function matches (make libs-check)
+007f4f30	007f69a0	libjpeg	libjpeg 6b, built with the module's compiler: every function matches (make libs-check)
+007f69a0	007f7960	zlib	zlib 1.1.3, built with the module's compiler: every function matches (make libs-check)
+007f7960	007f8940	libpng	libpng 1.0.12, built with the module's compiler: every function matches (make libs-check)
+007f8940	007ff440	libjpeg	libjpeg 6b, built with the module's compiler: every function matches (make libs-check)
+007ff440	008004d0	zlib	zlib 1.1.3, built with the module's compiler: every function matches (make libs-check)
+008004d0	008019e0	libjpeg	libjpeg 6b, built with the module's compiler: every function matches (make libs-check)
+008019e0	00801d70	zlib	zlib 1.1.3, built with the module's compiler: every function matches (make libs-check)
+00801d70	00801fa0	crt	the CRT's objects and import thunks that WON's code brings in
+00801fa0	00823000	won	unwinding code of the exception frames, which only WON's functions have
