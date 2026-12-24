@@ -25,7 +25,6 @@
 10054154	NESynchronousServer::LogChecksumResponse	read	the registers: the original keeps the server's checksum in edi and spills it around the loop that counts, which turns that loop around
 10054ab8	NESynchronousServer::SendCommunicationsTick	read	inlining: the original has the constructors of NEMPlayerConnectionCheck and NEMPlayerInput in place, ours calls them
 10055d2e	NESynchronousServer::Send	read	the registers of the server and of the time left are swapped, and of two equal ends the other one is kept
-1005779c	PIMInitialize	read	the same code: the empty function it registers is folded by the linker with libjpeg's null_method
 1005e7fa	TMInitialize	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): the counter's flag is always cleared, the code behind it is still there
 1005e868	TMPoll::TMPoll	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): a jump past the performance counter's branch, and nops
 1005eaec	TMTimer::TMTimer	tested	mIsRepeating is stored between the division and mInterval
@@ -37,7 +36,6 @@
 1005fe9c	U2DSparseArrayPointContainer::ExpandArrayForPoint	tested	ours keeps a zero in ecx, the original compares and stores the constant
 100600ed	U2DSparseArrayPointContainer::GetClosestPoint	tested	DistanceToSquared and the vector's back() are called in the original, inlined in ours
 100601c4	U2DSparseArrayPointContainer::GetRandomPoint	tested	the registers for the result and the number of tries
-100602a8	U2DSparseArrayPointContainer::Insert	read	the order of the branches
 10060443	U2DSparseArrayPointContainer::operator[]	tested	the vector's operator[] is a call in the original, inlined in ours; registers
 10061805	UEEncryptGUID	tested	the registers in the loop that packs four characters, and with them where the constant 2 is kept
 10061b3b	UEEncryptUString	tested	the registers in the loop that packs four characters, and the stack slots of the temporaries
@@ -49,4 +47,3 @@
 1008023c	UString::Load	tested	the register for the result: the original keeps it on the stack and a zero in ebx
 100802cc	UString::NestedTokenize	tested	the registers: brackets has ebx in the original, inBrackets in ours
 1008043e	UString::Tokenize	tested	[eax+edi] in the original, [edi+eax] in ours: base and index of mText[i] swapped
-100805e7	UGetOSType	read	the original compares with a 4 in eax, ours with the constant

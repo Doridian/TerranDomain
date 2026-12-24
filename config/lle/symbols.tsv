@@ -91,7 +91,7 @@
 100841ce	func	init_source	libjpeg 6b, jdatasrc.c: matches byte for byte (make libs-check)
 100841da	func	fill_input_buffer	libjpeg 6b, jdatasrc.c: matches byte for byte (make libs-check)
 10084246	func	skip_input_data	libjpeg 6b, jdatasrc.c: matches byte for byte (make libs-check)
-10084273	func	null_method	libjpeg 6b, jccolor.c: matches byte for byte (make libs-check); the same code as emit_dac, finish_pass2, finish_pass_1_quant, start_pass_dcolor, start_pass_downsample, term_source, which the linker folds
+10084273	func	null_method	libjpeg 6b, jccolor.c: matches byte for byte (make libs-check); the same code as ShutdownPlugins, emit_dac, finish_pass2, finish_pass_1_quant, start_pass_dcolor, start_pass_downsample, term_source, which the linker folds
 10084274	func	jpeg_std_error	libjpeg 6b, jerror.c: matches byte for byte (make libs-check)
 100842c0	func	error_exit	libjpeg 6b, jerror.c: matches byte for byte (make libs-check)
 100842dc	func	output_message	libjpeg 6b, jerror.c: matches byte for byte (make libs-check)

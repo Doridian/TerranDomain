@@ -135,41 +135,42 @@ S32 NEProtocolConfiguration::Load(FSFileSpec &file)
             mParameters = new Parameter[count];
             for (i = 0; i < count; i++) {
                 Parameter &parameter = mParameters[i];
-                if (parameter.mName.Load(file) != keseOK) {
-                    result = kErrorFailed;
-                    break;
-                }
-                if (file.Read(parameter.mIsDiscrete) != keseOK) {
-                    result = kErrorFailed;
-                    break;
-                }
-                if (parameter.mIsDiscrete) {
-                    if (file.Read(parameter.mDiscreteValue) != keseOK) {
+                if (parameter.mName.Load(file) == keseOK) {
+                    if (file.Read(parameter.mIsDiscrete) != keseOK) {
                         result = kErrorFailed;
                         break;
                     }
-                    result = file.Read(parameter.mDiscreteCount);
-                    if (result != keseOK) {
-                        result = kErrorFailed;
-                        break;
-                    }
-                    UString::SetDefaultAllocationLength(64);
-                    parameter.mDiscreteNames = new UString[parameter.mDiscreteCount];
-                    for (U32 j = 0; j < parameter.mDiscreteCount; j++) {
-                        result = parameter.mDiscreteNames[j].Load(file);
+                    if (parameter.mIsDiscrete) {
+                        if (file.Read(parameter.mDiscreteValue) != keseOK) {
+                            result = kErrorFailed;
+                            break;
+                        }
+                        result = file.Read(parameter.mDiscreteCount);
+                        if (result != keseOK) {
+                            result = kErrorFailed;
+                            break;
+                        }
+                        UString::SetDefaultAllocationLength(64);
+                        parameter.mDiscreteNames = new UString[parameter.mDiscreteCount];
+                        for (U32 j = 0; j < parameter.mDiscreteCount; j++) {
+                            result = parameter.mDiscreteNames[j].Load(file);
+                            if (result != keseOK) {
+                                result = kErrorFailed;
+                                break;
+                            }
+                        }
+                        if (result != keseOK)
+                            break;
+                    } else {
+                        result = parameter.mValue.Load(file);
                         if (result != keseOK) {
                             result = kErrorFailed;
                             break;
                         }
                     }
-                    if (result != keseOK)
-                        break;
                 } else {
-                    result = parameter.mValue.Load(file);
-                    if (result != keseOK) {
-                        result = kErrorFailed;
-                        break;
-                    }
+                    result = kErrorFailed;
+                    break;
                 }
             }
         } else {
@@ -193,39 +194,40 @@ S32 NEProtocolConfiguration::Save(FSFileSpec &file) const
             U32 count = mParameterCount;
             for (i = 0; i < count; i++) {
                 Parameter &parameter = mParameters[i];
-                if (parameter.mName.Save(file) != keseOK) {
-                    result = kErrorFailed;
-                    break;
-                }
-                if (file.Write(parameter.mIsDiscrete) != keseOK) {
-                    result = kErrorFailed;
-                    break;
-                }
-                if (parameter.mIsDiscrete) {
-                    if (file.Write(parameter.mDiscreteValue) != keseOK) {
+                if (parameter.mName.Save(file) == keseOK) {
+                    if (file.Write(parameter.mIsDiscrete) != keseOK) {
                         result = kErrorFailed;
                         break;
                     }
-                    result = file.Write(parameter.mDiscreteCount);
-                    if (result != keseOK) {
-                        result = kErrorFailed;
-                        break;
-                    }
-                    for (U32 j = 0; j < parameter.mDiscreteCount; j++) {
-                        result = parameter.mDiscreteNames[j].Save(file);
+                    if (parameter.mIsDiscrete) {
+                        if (file.Write(parameter.mDiscreteValue) != keseOK) {
+                            result = kErrorFailed;
+                            break;
+                        }
+                        result = file.Write(parameter.mDiscreteCount);
+                        if (result != keseOK) {
+                            result = kErrorFailed;
+                            break;
+                        }
+                        for (U32 j = 0; j < parameter.mDiscreteCount; j++) {
+                            result = parameter.mDiscreteNames[j].Save(file);
+                            if (result != keseOK) {
+                                result = kErrorFailed;
+                                break;
+                            }
+                        }
+                        if (result != keseOK)
+                            break;
+                    } else {
+                        result = parameter.mValue.Save(file);
                         if (result != keseOK) {
                             result = kErrorFailed;
                             break;
                         }
                     }
-                    if (result != keseOK)
-                        break;
                 } else {
-                    result = parameter.mValue.Save(file);
-                    if (result != keseOK) {
-                        result = kErrorFailed;
-                        break;
-                    }
+                    result = kErrorFailed;
+                    break;
                 }
             }
         } else {
