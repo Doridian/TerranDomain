@@ -37,9 +37,28 @@ enum {
     kErrorDoesNotFit = 22       // the compressed data into its buffer
 };
 
+class FSFileSpec;
+
+#ifndef PORT
+LLE_API void ESInitialize(HINSTANCE instance);
+#endif
+// errors go to a file in the given one's directory. They don't in this build:
+// it only opens and closes the file
+LLE_API S32 ESBeginRecording(FSFileSpec &file);
+LLE_API S32 ESEndRecording();
+
+// for the debugger. Filter.txt says which: "-" as its first line shows all
+// but the texts with one of the next lines in them, "+" only those. A text
+// that starts with ! is always shown
 LLE_API void ESDebugOut(const char *format, ...);
+LLE_API extern bool gErrorSystemFiltersInitialized;
+
+// what the system's function that failed gave as its reason
 LLE_API U32 ESGetNativeError();
 LLE_API U32 ESRecordNativeError(U32 error);
+// these do nothing in this build
+LLE_API void ESDumpStack(U32);
+LLE_API void ESReportMessage(const char *format, ...);
 LLE_API void ESQuietVerify(const char *file, U32 line, const char *condition);
 LLE_API void ESVerify(const char *file, U32 line, const char *condition);
 
