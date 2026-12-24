@@ -4,6 +4,7 @@
 #define LLE_URANDOM_H
 
 #include "LLEApi.h"
+#include "UFloat.h"
 
 class LLE_API URandom {
 public:
@@ -42,6 +43,23 @@ private:
     U32 mMultiplier;
     U32 mModulus;
     U32 mIncrement;
+};
+
+class LLE_API URandomIntegers {
+public:
+    URandomIntegers() {}
+
+    S32 Generate(S32 low, S32 high)     // both included
+    {
+        S32 end = high + 1;
+        S32 result = URound(mRandom.Generate() * (end - low) + low);
+        if (result == end)
+            result = high;
+        return result;
+    }
+
+private:
+    URandom mRandom;
 };
 
 #endif

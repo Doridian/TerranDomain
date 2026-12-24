@@ -6,3 +6,30 @@
 10002dc2	FSPersistentList::FSPersistentList	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
 100232ec	FSMemoryFile::Decompress	base and index swapped in one lea, the end of the new data
 10023fba	FSPath::ListFiles	the iterator's operator+ of mDirectories[i] is inline in other places: called for GetVolume and not for GetNextFile, ours the reverse
+1005e7fa	TMInitialize	patched by GOG: the counter's flag is always cleared, the code behind it is still there
+1005e868	TMPoll::TMPoll	patched by GOG: a jump past the performance counter's branch, and nops
+1005eaec	TMTimer::TMTimer	mIsRepeating is stored between the division and mInterval
+1005efe1	TSScheduler::CreateThread	the branch for no memory comes after the return in the original
+1005f6da	U2DFractal::ComputeFractal	the registers and how the loops' products are kept; the same sums in the same order
+1005fa25	U2DSparseArrayPointContainerListHeader::GetArrayElement	the loop is turned round in ours; the same sums and comparisons
+1005fb44	U2DSparseArrayPointContainerListHeader::Insert	the registers for this and the node before: the original spills this
+1005fd31	U2DSparseArrayPointContainer::ComputeCenterPoint	the result is loaded whole before it is stored, ours a member at a time
+1005fe9c	U2DSparseArrayPointContainer::ExpandArrayForPoint	ours keeps a zero in ecx, the original compares and stores the constant
+100600ed	U2DSparseArrayPointContainer::GetClosestPoint	DistanceToSquared and the vector's back() are called in the original, inlined in ours
+100601c4	U2DSparseArrayPointContainer::GetRandomPoint	the registers for the result and the number of tries
+100602a8	U2DSparseArrayPointContainer::Insert	the order of the branches
+10060443	U2DSparseArrayPointContainer::operator[]	the vector's operator[] is a call in the original, inlined in ours; registers
+10061805	UEEncryptGUID	the registers in the loop that packs four characters, and with them where the constant 2 is kept
+10061b3b	UEEncryptUString	the registers in the loop that packs four characters, and the stack slots of the temporaries
+1007dcc4	UMArcCos	the original loads its zero with fldz, ours from memory, and drops the series' terms from the FPU's stack in another order
+1007dda4	UMArcTan	fldz and a load from memory for the zero; the factors of two products the other way round
+1007dfd0	UMQuadraticEquation	the blocks that return true are laid out the other way round
+1007fd41	UString::operator=	the new length is kept in eax and copied to ebx, ours loads it again; one instruction
+1008023c	UString::Load	the register for the result: the original keeps it on the stack and a zero in ebx
+100802cc	UString::NestedTokenize	the registers: brackets has ebx in the original, inBrackets in ours
+1008043e	UString::Tokenize	[eax+edi] in the original, [edi+eax] in ours: base and index of mText[i] swapped
+100805e7	UGetOSType	the original compares with a 4 in eax, ours with the constant
+10001570	ESCallerLog::ESCallerLog	the compiler's copy constructor: the map's two empty objects are read together, ours one by one, as in FSArchive's
+1001c5c1	ESCallerLog::Report	the first map's constructor is a call in the original, inlined in ours
+1007e43c	UReferenceCounter::Reference	two of the maps' constructors and one operator[] are calls in the original, inlined in ours
+1001c11a	IsShown	one more unused stack slot in the original: every offset of the line is 4 off

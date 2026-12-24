@@ -49,6 +49,8 @@ reason 8168 should do for the plug-ins, which hasn't been tried.
 - **`/MD`**: imports are called through the import table. `strcmp`,
   `strlen`, `memcpy`, `sqrt` aren't declared `dllimport` in VC6's headers,
   so they go through a jump in the module, with `/MD` as well.
+- **`/D_MBCS`**: `<tchar.h>`'s functions are the multibyte ones
+  (`_mbslen`, `_mbsicmp`) in `UWideString` and `URegistry`.
 - **No `/GX`**: no function of the game's has an exception frame, in any
   module, though they use the STL and have destructors to run. In `ee` all
   2,397 frames are WON's.
@@ -75,7 +77,31 @@ in every module) isn't expected to match with VC6's headers. We don't
 decompile it. It reports errors with `std::_Throw`, its way without `/GX`.
 
 `src/dinkum/` has stand-ins of our own for the headers, close enough that
-code which uses them inline matches. The port uses its compiler's.
+code which uses them inline matches. The port uses its compiler's. Include
+them as `<vector>`, `<map>`; VC6's own must not come in. What
+differs from VC6's library, as the code shows it:
+
+- Each container begins with its empty allocator, one byte; `map` and `set`
+  have the empty compare object after it. Then `vector` has first, last and
+  end; `deque` the map of blocks (4096 bytes each), its size, the offset of
+  the first element and the count; `map` the head node and the count. A
+  node is left, parent, right, the value, its colour, and whether it is
+  the head.
+- `vector`'s iterators are classes, not pointers, passed by value in memory.
+  `push_back(x)` is `insert(end(), x)`, `back()` is `*(end() - 1)`.
+- `map::operator[]` is `insert(value_type(key, T())).first`, kept in a local.
+- `size() > 0` and `empty()` compile differently (`sar` against `test` with
+  a mask), so the original's choice shows.
+- `new[]` and `delete[]` call `operator new[]` and `operator delete[]` only
+  if these are declared, which the library's headers do and VC6's `<new.h>`
+  doesn't. A class whose vector destructor calls `operator delete[]` had
+  one of them included before it.
+- VC6 stops with an internal error (C1001) at any class with virtual
+  functions under `/GR` if `type_info` isn't complete, its private members
+  included: `src/dinkum/typeinfo`.
+- How many of a container's functions are inlined depends on how much the
+  function already has. Where the original calls a constructor or an
+  `operator[]` that ours has inline, nothing helped: `equiv.tsv`.
 
 ## The libraries
 
@@ -145,6 +171,31 @@ What has made VC6's output match:
   equal ends of blocks, so the source may repeat them.
 - **A result set in each branch**, not up front, where there's no register
   zeroed for it at the start.
+- **The order of declarations** gives stack slots and the order in which
+  zeroes are stored. A local set after a parameter's last use takes the
+  parameter's slot.
+- **`x = y` for each member against a constructor's initialiser list**
+  changes registers, and a copy constructor or `operator=` written out where
+  the compiler's would do changes what is inlined around it.
+- **A flag for a loop** (`while (!done)`) and a `break` give different
+  loops. So do one `result` for all ways out and a `return` in each.
+- **A macro that evaluates twice** (`max`, a sum of a value's bytes) isn't
+  the same as a local: the second evaluation is found and shared, but later.
+- **A float constant shared by its name** (`static const float`) is loaded
+  first and multiplied with memory; a literal is the memory operand.
+- **An implicit conversion** and the same one written out differ in whether
+  the temporary's address is computed again: `s != ';'` compares with a
+  `UString` that has room for 59 characters (`lle:1001c2a6`).
+- **Template members outside the class** aren't inlined.
+- **`fistp` of a float** is inline assembly in the original (`UFloat.h`):
+  casts call `_ftol`.
+- **A function that ends with a call** of one that doesn't return ends there
+  in the module's map, too. The comparer goes on when the bytes do.
+
+GOG's build of `lle` isn't as compiled: `TMInitialize` (`lle:1005e7fa`) and
+`TMPoll`'s constructor (`lle:1005e868`) are patched to always use
+`timeGetTime`, never the performance counter. Ours have the original's
+code, and `equiv.tsv` says so.
 
 Open: `sqrt` of a sum of squares (`lle:10001a24`, `10001bd4`, `10001d73`).
 The original drops the terms from the FPU's stack before it stores the sum

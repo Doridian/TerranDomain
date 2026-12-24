@@ -2,9 +2,24 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+10001287	func	??_EESChecksum@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+100015fe	func	??_EESCallerLog@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1000182a	func	??_ETSLockable@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10002219	func	??_EU2DFractal@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1000247f	func	??_EU2DSparseArrayPointContainer@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10002775	func	??_EURegistry@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10002ea3	func	??_EUReferenceCounter@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1001c11a	func	IsShown	our name: whether ESDebugOut shows a text; it reads Filter.txt the first time
+1001c3c0	func	ShutdownErrorSystem	our name: what ESInitialize registers with URegisterShutdown
+1001c483	func	Abort	our name: where ESVerify ends; only a jump to the import abort
+1002c18b	func	??_EUString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1005e73f	func	ShutdownThreads	our name: what TSInitialize registers with URegisterShutdown
 1006140c	func	ReadSource	our name: the callback that Compress and Decompress give to implode and explode to read with
 10061461	func	WriteDestination	our name: the callback that Compress and Decompress give to implode and explode to write with
+10061493	func	Encrypt	our name: rotates and XORs a value and writes it as hexadecimal digits
+100614d0	func	Decrypt	our name: the reverse of the function before it
 1006207c	func	_ftol	what libjpeg's conversions of floats call, __ftol in our build of it: lle's own, in place of the CRT's import
+1007bc59	func	??_EUWideString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1007f49c	func	GetFirstLanguage	our name: the callback of EnumResourceLanguages; it keeps the language and stops
 1007f4ab	func	GetFirstTable	our name: the callback of EnumResourceNames; it asks for the languages of each
 10081630	func	??_V@YAXPAX@Z	operator delete[]: only calls operator delete; what delete[] of UString compiles to calls it
