@@ -46,11 +46,11 @@ S32 FSDebugFile::Open(U32 access)
     mIsOpen = true;
     mFileAccess = access;
     if (mFile.GetLength() + mDirectory.GetLength() + mVolume.GetLength() <= MAX_PATH) {
-        if (access != kFSRead && access != kFSWrite) {
+        if (access != kfsaRead && access != kfsaWrite) {
             mIsOpen = false;
             result = kErrorFailed;
         } else {
-            if (access == kFSRead)
+            if (access == kfsaRead)
                 mode = "rt";
             else
                 mode = "wt";

@@ -8,7 +8,7 @@ FSBasicFile::FSBasicFile()
 {
     mVersion = 0;
     mIsOpen = false;
-    mFileAccess = kFSRead;
+    mFileAccess = kfsaRead;
 }
 
 FSBasicFile::FSBasicFile(const FSBasicFile &other)
@@ -18,7 +18,7 @@ FSBasicFile::FSBasicFile(const FSBasicFile &other)
     mFile = other.mFile;
     mVersion = 0;
     mIsOpen = false;
-    mFileAccess = kFSRead;
+    mFileAccess = kfsaRead;
 }
 
 S32 FSBasicFile::Delete()

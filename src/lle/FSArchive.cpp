@@ -113,9 +113,9 @@ U32 FSArchive::ComputeCompressedFileLength(const FSFileSpec &file, U32 level)
     FSFileSpec source(file);
     FSMemoryFile memoryFile;
     U32 size = 0;
-    S32 theResult = memoryFile.Open(kFSWrite);
+    S32 theResult = memoryFile.Open(kfsaWrite);
     if (theResult == keseOK || theResult == kErrorAlreadyDone) {
-        if (source.Open(kFSRead) == keseOK) {
+        if (source.Open(kfsaRead) == keseOK) {
             if (ReadIntoMemoryFile(source, memoryFile) == keseOK) {
                 theResult = memoryFile.Compress(level, size);
                 VERIFY(274, theResult == keseOK);
@@ -171,7 +171,7 @@ S32 FSArchive::Create(const FSFileSpec &directory, const UString &pattern, U32 l
         DumpFAT();
         mArchiveFile.Delete();
         mArchiveFile.Create();
-        result = mArchiveFile.Open(kFSWrite);
+        result = mArchiveFile.Open(kfsaWrite);
         if (result == keseOK) {
             result = WriteHeader();
             if (result == keseOK) {
@@ -226,7 +226,7 @@ S32 FSArchive::Create(const FSFileSpec &directory, std::vector<UString> &files, 
         DumpFAT();
         mArchiveFile.Delete();
         mArchiveFile.Create();
-        result = mArchiveFile.Open(kFSWrite);
+        result = mArchiveFile.Open(kfsaWrite);
         if (result == keseOK) {
             result = WriteHeader();
             if (result == keseOK) {
@@ -293,7 +293,7 @@ S32 FSArchive::ExtractAll(const FSFileSpec &directory)
                     result = keseOK;
                 if (result == keseOK) {
                     U32 length;
-                    result = file.Open(kFSWrite);
+                    result = file.Open(kfsaWrite);
                     if (result == keseOK && memoryFile->GetLength(length) == keseOK) {
                         U32 written;
                         result = file.Write(memoryFile->GetData(), length, written);
@@ -382,7 +382,7 @@ S32 FSArchive::Open()
 {
     S32 result;
     if (!mArchiveFile.GetIsOpen()) {
-        result = mArchiveFile.Open(kFSRead);
+        result = mArchiveFile.Open(kfsaRead);
         if (result == keseOK) {
             result = ReadHeader();
             if (result == keseOK) {
@@ -612,9 +612,9 @@ S32 FSArchive::WriteFATFiles(const FSFileSpec &directory, U32 level)
         VERIFY(1441, theFilePosition == theIter->second.mStart);
         file.SetFile(theIter->first);
         FSMemoryFile *memoryFile = new FSMemoryFile;
-        result = memoryFile->Open(kFSWrite);
+        result = memoryFile->Open(kfsaWrite);
         if (result == keseOK || result == kErrorAlreadyDone) {
-            result = file.Open(kFSRead);
+            result = file.Open(kfsaRead);
             if (result == keseOK) {
                 result = ReadIntoMemoryFile(file, *memoryFile);
                 if (result == keseOK) {

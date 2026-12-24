@@ -11,9 +11,9 @@ class UString;
 
 // How a file is opened.
 enum FSAccess {
-    kFSRead = 1,
-    kFSWrite = 2,
-    kFSAppend = 4
+    kfsaRead = 1,
+    kfsaWrite = 2,
+    kFSAppend = 4               // this name is ours
 };
 
 // Where SetPosition counts from: always from there into the file.

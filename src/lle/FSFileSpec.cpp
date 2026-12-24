@@ -10,7 +10,7 @@ FSFileSpec::FSFileSpec()
     mFileHandle = NULL;
     mStream = NULL;
     mIsOpen = false;
-    mFileAccess = kFSRead;
+    mFileAccess = kfsaRead;
 }
 
 FSFileSpec::FSFileSpec(const FSFileSpec &other)
@@ -43,7 +43,7 @@ FSFileSpec::FSFileSpec(const UString &path)
     mFileHandle = NULL;
     mStream = NULL;
     mIsOpen = false;
-    mFileAccess = kFSRead;
+    mFileAccess = kfsaRead;
 }
 
 FSFileSpec::~FSFileSpec()
@@ -62,7 +62,7 @@ FSFileSpec &FSFileSpec::operator=(const FSFileSpec &other)
     mFileHandle = NULL;
     mStream = NULL;
     mIsOpen = false;
-    mFileAccess = kFSRead;
+    mFileAccess = kfsaRead;
     return *this;
 }
 
@@ -72,11 +72,11 @@ bool FSFileSpec::operator<(FSFileSpec &other)
     bool openedOther = false;
     bool older = true;
     if (mFileHandle == NULL) {
-        if (Open(kFSRead) == keseOK)
+        if (Open(kfsaRead) == keseOK)
             opened = true;
     }
     if (other.mFileHandle == NULL) {
-        if (other.Open(kFSRead) == keseOK)
+        if (other.Open(kfsaRead) == keseOK)
             openedOther = true;
     }
     if (mFileHandle != NULL && other.mFileHandle != NULL) {
@@ -243,7 +243,7 @@ S32 FSFileSpec::GetFirstFile(const UString &pattern, FSFileSpec &file)
                 file.mFileHandle = NULL;
                 file.mStream = NULL;
                 file.mIsOpen = false;
-                file.mFileAccess = kFSRead;
+                file.mFileAccess = kfsaRead;
             } else
                 result = GetNextFile(file);
         } else {
@@ -277,7 +277,7 @@ S32 FSFileSpec::GetLength(U32 &length) const
 S32 FSFileSpec::GetLengthFromClosedFile(U32 &length)
 {
     U32 size = 0;
-    if (Open(kFSRead) == keseOK) {
+    if (Open(kfsaRead) == keseOK) {
         GetLength(size);
         Close();
         length = size;
@@ -308,7 +308,7 @@ S32 FSFileSpec::GetNextFile(FSFileSpec &file)
                 file.mIsOpen = false;
                 file.mFileHandle = NULL;
                 file.mStream = NULL;
-                file.mFileAccess = kFSRead;
+                file.mFileAccess = kfsaRead;
             } else
                 result = GetNextFile(file);
         } else {
@@ -337,7 +337,7 @@ void FSFileSpec::GetParentDirectory(FSFileSpec &parent) const
         parent.mFileHandle = NULL;
         parent.mStream = NULL;
         parent.mIsOpen = false;
-        parent.mFileAccess = kFSRead;
+        parent.mFileAccess = kfsaRead;
     } else {
         U32 last = mDirectory.FindBackwards(separator, mDirectory.GetLength() - 2);
         parent.mVolume = mVolume;
@@ -346,7 +346,7 @@ void FSFileSpec::GetParentDirectory(FSFileSpec &parent) const
         parent.mFileHandle = NULL;
         parent.mStream = NULL;
         parent.mIsOpen = false;
-        parent.mFileAccess = kFSRead;
+        parent.mFileAccess = kfsaRead;
     }
 }
 
@@ -415,9 +415,9 @@ S32 FSFileSpec::Open(U32 access)
     mFileAccess = access;
     if (mFile.GetLength() + mDirectory.GetLength() + mVolume.GetLength() <= MAX_PATH) {
         DWORD native;
-        if (access == kFSRead)
+        if (access == kfsaRead)
             native = GENERIC_READ;
-        else if (access == kFSWrite || access == kFSAppend)
+        else if (access == kfsaWrite || access == kFSAppend)
             native = GENERIC_WRITE;
         else
             native = GENERIC_READ | GENERIC_WRITE;
@@ -452,7 +452,7 @@ S32 FSFileSpec::Read(unsigned char *data, U32 size, U32 &read)
     S32 result = keseOK;
     if (mIsOpen == true) {
         if (mFileHandle != NULL) {
-            if (mFileAccess & kFSRead) {
+            if (mFileAccess & kfsaRead) {
                 BOOL done = ReadFile(mFileHandle, data, size, &read, NULL);
                 if (read == 0) {
                     if (done == TRUE)
@@ -496,7 +496,7 @@ S32 FSFileSpec::SetLength(U32 &length, bool)
     S32 result = keseOK;
     if (mIsOpen == true) {
         if (mFileHandle != NULL) {
-            if (!(mFileAccess & (kFSWrite | kFSAppend)))
+            if (!(mFileAccess & (kfsaWrite | kFSAppend)))
                 result = kErrorNotWritable;
             else if (SetFilePointer(mFileHandle, length, NULL, FILE_BEGIN) == 0xffffffff
                      || !SetEndOfFile(mFileHandle)) {
@@ -527,7 +527,7 @@ S32 FSFileSpec::SetPosition(S32 offset, U32 origin, bool)
                 DWORD at = SetFilePointer(mFileHandle, 0, NULL, method);
                 if (at != 0xffffffff) {
                     // the last test is never true, so nobody gets past the end, a writer neither
-                    if (at + offset <= size || (mFileAccess | kFSRead) == 0) {
+                    if (at + offset <= size || (mFileAccess | kfsaRead) == 0) {
                         if (SetFilePointer(mFileHandle, offset, NULL, method) == 0xffffffff) {
                             result = kErrorNative;
                             ESRecordNativeError(GetLastError());
@@ -578,7 +578,7 @@ S32 FSFileSpec::Write(const unsigned char *data, U32 size, U32 &written)
     S32 result = keseOK;
     if (mIsOpen == true) {
         if (mFileHandle != NULL) {
-            if (!(mFileAccess & (kFSWrite | kFSAppend)))
+            if (!(mFileAccess & (kfsaWrite | kFSAppend)))
                 result = kErrorNotWritable;
             else if (!WriteFile(mFileHandle, data, size, &written, NULL) || written != size) {
                 result = kErrorNative;
