@@ -90,7 +90,7 @@ from it. `FSArchive` is the `.ssa` archive ([FORMATS.md](FORMATS.md)),
 `FSPersistent`, `FSPersistentList` and `FSChunk` are the saved game's.
 
 **IS.** `ISDevice` (keyboard, mouse) has `ISEntity`s: keys, buttons, axes. The
-UI is their only user but for its set-up.
+UI is their only user but for its set-up. See "What a port replaces".
 
 **GE.** The math (`GEVector`, `GE3DPoint`, `GETransformation`, the most used,
 `GEBoundingBox`, `GEQuaternion`, `GERectangle`, `GERhombus`);
@@ -102,7 +102,7 @@ interface that a renderer implements.
 
 **SE.** `SESoundManager` (samples, a pool of `SESMInstanceNode`), `SEMixer` (the
 plug-in), `SEConductor` and `SEScore` (music, through COM: `CoCreateInstance`), `SECD`
-(MCI).
+(MCI). See "What a port replaces".
 
 **NE.** `NESynchronousCommunications` is the base of the lockstep client and
 server, which `EEClient` and `EEServer` derive from. A command is an
@@ -272,6 +272,102 @@ it makes (`GEModelManager::CreateModel`).
 
 `U2DPolygon`, `U2DConvexHull` and `U2DGrahamsAlgorithm` (lle:1003fab2 to
 10041c99) are templates that only the terrain uses, and aren't exported.
+
+## What a port replaces: input, sound, music
+
+`IS` and `SE` are decompiled (`src/lle/IS*`, `SE*`, `SPIM.h`), and so is the
+sound plug-in (`src/mss/`). What follows is what they ask of DirectInput,
+DirectMusic, MCI and Miles, which SDL and an open audio library have to do instead.
+
+### Keyboard and mouse
+
+DirectInput 7, the system's keyboard and mouse, each with a buffer of 256
+events. The keyboard isn't exclusive. The mouse is while the game is in front
+(`ISMouse::Resume`), and only then: `Suspend` gives it back. Both only work in
+front (`DISCL_FOREGROUND`), and one that's missing is an error of `ISInitialize`.
+
+- `Refresh` is called once a frame, and reads the buffered
+  events; if there were too many, the state as it is. Every key and button has
+  a counter that goes up at each press and each release, so its lowest bit is
+  "down", and the difference to the last frame's is how often it was pressed.
+  A press and release within a frame isn't lost: keep that.
+- **Key codes** are DirectInput's (`DIK_`: the keyboard's place codes, with
+  0x80 for the extended ones), 0 to 255, and the index of the entity. SDL's
+  scancodes need a table. 0xe0, 0xe1 and 0xe2 stand for either control, shift
+  and alt. The modifiers are 1 shift, 2 control, 4 alt.
+- Keys' names come from the resource file (121 ids in a row), or are the
+  English ones in the code if there's no file.
+- The mouse's entities are 0 to 2 the axes and 3 to 6 the buttons. X and Y are read
+  as they are now (`GetDeviceState`), the wheel from the events, 120 a
+  notch. The motion is relative, in the mouse's own counts: `ee` makes the
+  cursor from it and draws it itself. `SDL_SetWindowRelativeMouseMode`, without
+  the system's acceleration, is that.
+- A second press within `gDoublePressTimeDelta` (250 ms) is a double one; a key has
+  200 ms more.
+
+### Sounds
+
+`SESoundManager` decides what plays, and the plug-in plays it: 30 functions in C
+(`src/lle/SPIM.h`), on *channels* and *samples*. A replacement has to:
+
+- open the output at 22050 Hz, 16 bits, stereo (Miles' own mixer, over
+  DirectSound), and say how many channels there are: as many voices as
+  DirectSound says are free in hardware, if that's 1 to 64, else 16. `ee` uses the
+  part of them that a setting says, but at least 8;
+- load a file whole, from a path or from memory (a sound in an archive), in
+  any format that Miles knows by the file's name. All samples of it share the
+  data;
+- play a sample on a channel, once or for ever, from any place in it (it must
+  be able to tell and set the place, and the time played and left);
+- change volume (0 to 1), pan (-1 to 1) and pitch (a factor of the playback rate)
+  while it plays. Miles takes volume and pan in 128 steps. There is a master volume;
+- mix ahead 500 ms while a file is loaded (`SPIMSetLatency`), so that a slow
+  disk isn't heard. With a thread of the library's own that isn't needed.
+
+There is **no 3D sound** in the interface. `ee:0062ecd1` computes volume and
+pan from where the place is on the screen: silent if the player can't
+see the tile, quieter the farther it's outside the picture and the farther
+the camera is up; pitch is always 1. `ee:0053bfa4` sets them again for sounds that go on
+(`SetSoundParameters`).
+
+The rules of `SESoundManager`:
+
+- A sample has a category (`ee` has 50), and up to so many instances at a time. A
+  category has a share of the channels and a priority, 0 the most important.
+  `ee` gives category 49 priority 0 and all channels.
+- Without a free channel, a sound that isn't playing any more gives up its own, then
+  the least important one. A sound that's played once and gets none is
+  dropped. One that loops waits in a queue.
+- A thread of the manager's own looks every second: it frees the channels of sounds that
+  are over or below a volume of 0.01, puts loops that are too quiet in the
+  queue, and gives free channels to those that can be heard, by priority and
+  then volume, each from a random place. Everything is under one lock, which
+  `ee`'s calls take too.
+
+### Music
+
+`SEConductor` plays DirectMusic segments (`.sgt`, with their styles) from the
+folder `Data\Music\`: MIDI with instruments of its own, through the software
+synthesizer. The game asks for:
+
+- a piece (`SEScore`) and its repeats, and changes to another by a
+  transition that DirectMusic composes (`AutoTransition`: a fill, break, intro
+  or end);
+- an intensity: DirectMusic's master groove level;
+- volume and reverb, as the port's properties;
+- word of a piece that starts, ends, is about to end or is stopped, which
+  comes on a thread of the conductor's.
+
+`ee`'s `EEMusicManager` runs all that on a thread of its own. There is no library but
+DirectMusic that plays segments. The choices for a port are a player of our own
+for what these files use, over any synthesizer for DLS, or recordings that the
+player makes from their own files. Nothing breaks without music: the
+conductor can be off (`SetConductorState`), which is a setting of the game's.
+
+### CD audio
+
+`SECD` plays audio tracks by MCI. `ee` starts the engine without it
+(`SEInitialize`'s last argument is false), so a port can leave it out.
 
 ## An order for decompiling
 

@@ -11,7 +11,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:004bee57 (`EEMStartLoading`) | A game's seed is one `rand()` after `srand(time)`: 32768 different random maps for given settings | code |
 | ee:004d4647 | `dbrandommap` is loaded wrongly: the header's value 10 is taken for the number of rows. The table seems unused ([FORMATS.md](FORMATS.md)) | code |
 | lle:10053460 (`NESynchronousServer`'s constructor), 10051d37 | A game crashes as it starts, single player too, when its port (UDP 33334) is taken, by a second copy of the game for one: the server then has no `NERecordPlayback`, and `ProcessLocalUserInput` uses it unchecked | seen |
-| start-up | The game quits when there is no sound device ([RUNNING.md](RUNNING.md)) | seen |
+| lle:1005e59a (`InitializeMixers`), ee:005383da | The game quits when there is no sound device ([RUNNING.md](RUNNING.md)). The plug-in's `PIMIsValid` (`mss:100011da`) says no when Miles can't open a device, `InitializeMixers` deletes the mixer, `SEInitialize` returns `kErrorNotFound`, and the start-up (ee:00538360) has that in an `ESVerify`. All code after it uses the mixer without asking, so a fix is a mixer that plays nothing, not a skipped check | seen; the way there: code |
 | ee:0052823c | Full screen only: the flag is set to 1 in the code, and no setting changes it | code |
 | lle:1001ed7f (`FSArchive::ListFiles`) | Never goes on to the next file: an endless loop, also for `FSPath::ListFiles`, if an archive has a file in it | seen (`make difftest`) |
 | lle:10023edb (`FSPath::GetFileArchiveStatus`) | Always returns false, found or not | code |
@@ -43,6 +43,18 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | `generic air movement.tai`, `eagle.tai` | `BoardedTransport` is never true either: only code can end `BoardTransport`. No effect known | code |
 | `citizen.tai`, `land garrison.tai`, `land priest.tai`, `priest prophet.tai`, `military prophet.tai`, `military healer prophet.tai` | Triggers after one that always decides never run, 1 to 3 in each; `tools/tai.py lint` lists them. No effect known | code |
 | ee:00619b9d | The reader of `.tai` reports nothing: a missing file or a word it doesn't know is skipped. `priest prophet.tai` includes a file that doesn't exist | code |
+| lle:1004becc (`ISKeyboard::Refresh`) | Counts the buffered events in a byte: with exactly 256 of them, and no overflow, an endless loop | code |
+| the same | The state of shift, control and alt is turned round at each press and release of either key, so releasing one of two that are held clears the modifier | code |
+| lle:1004becc, `ISExtendedKey` | `JustDoublePressed` of the three keys that stand for a left and a right one is never true | code |
+| lle:1005b17b (`SESoundManager::GetVolume`) | Enters the lock twice and never leaves it: every other thread that uses the sounds then waits for ever. `ee` doesn't call it | code |
+| lle:10057f9d, 1005817c (`SEConductor::EventHandler`, `GetCurrentlyPlayingScore`), 10059d8f (`SEScore::CreateSecondaryScores`) | Never release the segment or the style that DirectMusic gave them | code |
+| lle:1005858f (`SEConductor::InitializePorts`) | Uses a null port if there is none with the effects it wants | code |
+| lle:100587ff (`SEConductor::LoadScore`) | Says it's fine, without giving an id, when the instruments can't be loaded | code |
+| lle:10058c08 (`SEConductor::SetIntensity`) | Sets 0 whatever it's asked for while the conductor is off | code |
+| lle:10058e79 (`SEConductor::SetVolume`) | Takes 1000 ln(v) for hundredths of a decibel, where 2000 log10(v) would be right: half the volume is 6.9 dB less, not 6.0 | code |
+| lle:10059061 (`SEConductor::UninitializeConductor`) | Waits for ever if the thread for DirectMusic's events couldn't be started | code |
+| lle:10057d69, 100579de (`SECD::Stop`, `Notify`) | Close the CD drive and open it anew. If that fails the old device's id stays, and `Stop` says it's fine | code |
+| lle:1005b223 (`SESoundManager::Load`) | A category that wasn't set up before has no percentage, only what was in the memory | code |
 | `GELight::operator=` | Copies the intensity twice and leaves out the computed fields | code |
 | `GETransformation::MakeLookAtTransform` | Fills only two rows of the matrix | code |
 | ee:0066044d, 00660456 | With some of Windows' format settings the game plays wrongly (units fire without a pause, for one). The code sets the C library's locale to `English`, which should still take the user's own separators if English is the user's locale; numbers read from text (ee:005f8e8a, 004db2df, `sscanf` in `lle` and `rmap`) would then lose their decimals. What reaches the firing rate isn't found. The port must never read or write data by the user's locale | remembered by a player; the cause a guess |

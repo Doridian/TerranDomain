@@ -213,6 +213,12 @@ Under Wine Staging 11.23, December 2026, on the default random map:
   `ee`'s 6. The other 412 haven't been tested by playing.
 - Two functions of `Default.dll` for the plug-ins: patched each of the five
   times it was loaded, and called.
+- Keyboard, mouse, sound and music (`IS*`, `SE*`) and the sound plug-in, with the
+  sound going nowhere: the menus and skirmishes of up to seven minutes, played with ours,
+  1898 functions in all. Sounds were loaded 195 times, played 70 and unloaded 102,
+  and pieces of music loaded and played. For that run the template members that
+  `Scavenger`, `Stop` and `Unload` of `SESoundManager` need were named by hand; without,
+  those three and the destructor stay the original's. CD audio wasn't tried.
 - `--hooks-off` with names, ranges, modules and exceptions.
 
 Not tried: Windows. The one thing used that Wine might treat differently is
