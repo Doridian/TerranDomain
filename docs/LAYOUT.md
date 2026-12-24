@@ -46,7 +46,7 @@ PKWARE's Data Compression Library in `lle`.
 
 ## The data
 
-`Data/data.ssa` (163 MB) and the campaigns are archives (magic `rass`: a
-count, then each member's name, offsets and size). `Data/Movies` is Bink,
+`Data/data.ssa` (163 MB) and the campaigns are archives
+(docs/FORMATS.md). `Data/Movies` is Bink,
 `Data/Music` DirectMusic (segments, styles, DLS). `Random Map Scripts` are
 text (`.rmv`).

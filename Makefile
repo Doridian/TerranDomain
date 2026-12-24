@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare typecheck
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare ssa-check ssa-extract typecheck
 
 all: check
 
@@ -53,6 +53,14 @@ export-names:
 # our compiled functions against the original's: make compare OBJ=build/obj/foo.obj
 compare:
 	$(PY) tools/fcompare.py $(OBJ) $(if $(V),-v)
+
+# every .ssa archive in orig/ parsed to the last byte and rebuilt by tools/ssa.py, byte for byte (docs/FORMATS.md)
+ssa-check:
+	$(PY) tools/ssa.py check
+
+# every .ssa archive's members into dump/ssa/ (ignored), with a manifest each for tools/ssa.py build
+ssa-extract:
+	$(PY) tools/ssa.py extract
 
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
