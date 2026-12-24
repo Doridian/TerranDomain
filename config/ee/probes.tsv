@@ -1,0 +1,3 @@
+# Calls in ee the hook DLL can point at a function of its own (docs/HOOK.md), sorted by address.
+# Columns: address of the call	what it calls	the probe, a function in hook/ee/	what for
+00546e12	FUN_00545c8f	EEPhysics::probe_tick	the last call of the simulation tick 00546c63, made only when it simulated

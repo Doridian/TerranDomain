@@ -8,6 +8,7 @@ Linux under Wine, without a window (or a sound) on the desktop.
 tools/run.py start            # Xvfb, the Wine prefix, the registry, the game; returns once its menu is up
 tools/run.py shot [FILE]      # a screenshot (default build/run/shot.png)
 tools/run.py click 512 268    # a click at a pixel of the screenshot; `move X Y`, `key Return`, `type TEXT`
+tools/run.py start --hook     # the same with our functions in it (docs/HOOK.md)
 tools/run.py stop             # the game, the prefix's Wine processes, the Xvfb
 ```
 

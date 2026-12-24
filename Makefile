@@ -114,6 +114,16 @@ scn-check:
 tai-check:
 	$(PY) tools/tai.py check
 
+# src/ in the original game: config/<module>/hooks.tsv written from what matches, then the hook DLL
+# and its loader in build/hook/ (docs/HOOK.md; V=1 says more)
+.PHONY: hook hooks-check
+hook:
+	$(PY) tools/hook.py build $(if $(V),-v)
+
+# every hooks.tsv is well-formed and agrees with equiv.tsv
+hooks-check:
+	python3 -I tools/hook.py check
+
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
 	.env/bin/ty check
@@ -123,7 +133,7 @@ guard:
 	python3 -I tools/guard.py --tracked
 
 # the checks CI runs (no game files needed)
-selftest: guard symbols-check objects-check
+selftest: guard symbols-check objects-check hooks-check
 	for f in tools/*.sh; do sh -n $$f; done
 	python3 -I -m py_compile tools/*.py
 	python3 -I tools/dat.py schema

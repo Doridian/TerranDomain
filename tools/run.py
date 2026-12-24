@@ -3,7 +3,8 @@
 
   run.py setup                  the Wine prefix, build/run/ and the registry
   run.py start [--visible] [--movies] [--sound] [--tnl] [--gog-ddraw]
-               [--debug CHANNELS] [--timeout S] [SWITCH...]
+               [--debug CHANNELS] [--timeout S]
+               [--hook [--hooks-off NAMES] [--calls FILE] [--trace FILE]] [SWITCH...]
                                 setup, then the game in a Wine desktop on a fresh
                                 Xvfb display (--visible: on $DISPLAY instead);
                                 returns once its main menu, or a loaded game, is
@@ -12,6 +13,12 @@
                                 renderer, DX7HRTnLDisplay.dll; --gog-ddraw: GOG's
                                 ddraw.dll (doesn't work under Wine). SWITCHes are
                                 the game's own, e.g. 'loadgame "name.ees"'
+                                --hook: with our functions in it (make hook;
+                                docs/HOOK.md), logged in the run directory's
+                                hook.log. --hooks-off: these left the original's,
+                                e.g. 'GEVector::Normalize lle:10001000-10002000',
+                                or '* !ee'; --calls: counts of the calls to each
+                                of ours; --trace: the probes' output
   run.py shot [FILE]            a screenshot (default build/run/shot.png, or the
                                 instance's run directory)
   run.py key KEY...             keys, by X keysym names (Return, Escape, s, ...)
@@ -56,6 +63,8 @@ STATE = RUN / "state.json"
 PREFIX = Path(str(Path(os.environ.get("TD_WINEPREFIX")
                        or Path.home() / ".local" / "share" / "terrandomain" / "wine-game")) + SUFFIX)
 PROGRAM = "Empire Earth.exe"
+HOOK = ROOT / "build" / "hook"
+LOADER = "tdload.exe"
 WIDTH, HEIGHT = 1024, 768
 # The game moves its cursor by the mouse's motion times (WIDTH / 640 *
 # sensitivity + 1/16) * 4 (ee:00510e5d), over the smallest motion seen so far:
@@ -228,6 +237,10 @@ def start_xvfb() -> tuple[str, int]:
 
 def cmd_start(args: argparse.Namespace) -> None:
     need("xdotool", "import")
+    if not args.hook and (args.hooks_off or args.calls or args.trace):
+        raise SystemExit("run: --hooks-off, --calls and --trace need --hook")
+    if args.hook and not (HOOK / LOADER).exists():
+        raise SystemExit("run: no build/hook/ (make hook)")
     if load_state().get("display"):
         raise SystemExit("run: already started (run.py stop)")
     busy = prefix_busy()
@@ -244,15 +257,25 @@ def cmd_start(args: argparse.Namespace) -> None:
     RUN.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"display": display, "xvfb": xvfb}))
     cmd_setup(args, display)
+    name = PROGRAM
+    e = env(display, args.gog_ddraw, args.debug, args.sound)
+    if args.hook:
+        name = LOADER
+        for f in (LOADER, "tdhook.dll"):
+            shutil.copy(HOOK / f, RUN / f)
+        e["TD_HOOKS_OFF"] = args.hooks_off
+        for variable, file in (("TD_HOOK_CALLS", args.calls), ("TD_HOOK_TRACE", args.trace)):
+            if file:
+                e[variable] = winpath(Path(file).resolve())
     log = open(RUN / "wine.log", "w")
-    program = [winpath(RUN / PROGRAM)]
+    program = [winpath(RUN / name)]
     if args.switches:
         # the game splits its command line at the quotes, and Wine would escape
         # them in an argument: a batch file passes the line as it is
-        (RUN / "td.bat").write_text(f'@"{PROGRAM}" {" ".join(args.switches)}\r\n', newline="")
+        (RUN / "td.bat").write_text(f'@"{name}" {" ".join(args.switches)}\r\n', newline="")
         program = ["cmd", "/c", "td.bat"]
     game = subprocess.Popen(["wine", "explorer", f"/desktop=TD,{WIDTH}x{HEIGHT}", *program],
-                     cwd=RUN, env=env(display, args.gog_ddraw, args.debug, args.sound),
+                     cwd=RUN, env=e,
                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     deadline = time.time() + args.timeout
     while time.time() < deadline:
@@ -343,6 +366,10 @@ def main() -> None:
     s.add_argument("--gog-ddraw", action="store_true")
     s.add_argument("--debug", metavar="CHANNELS", help="WINEDEBUG, e.g. +relay,-heap")
     s.add_argument("--timeout", type=int, default=240)
+    s.add_argument("--hook", action="store_true")
+    s.add_argument("--hooks-off", metavar="NAMES", default="")
+    s.add_argument("--calls", metavar="FILE")
+    s.add_argument("--trace", metavar="FILE")
     s.add_argument("switches", nargs="*")
     s = sub.add_parser("shot")
     s.add_argument("file", nargs="?")
