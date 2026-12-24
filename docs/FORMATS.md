@@ -6,8 +6,8 @@ goes in ignored directories (`dump/`, `build/`), never in the repository
 (CLAUDE.md, "Nothing of the game").
 
 Addresses are `module:address` (`config/modules.tsv`). So far: the `.ssa`
-archives, their compression, where the game looks for a file, and a survey
-of what the archives hold.
+archives, their compression, where the game looks for a file, a survey of
+what the archives hold, and the `.dat` tables of the database.
 
 ## The `.ssa` archives
 
@@ -163,14 +163,7 @@ There is no separate terrain format in the archives: terrain textures are
 
 ### Which look easy next
 
-1. **`.dat`.** In Empire Earth's `data.ssa`, 31 of the 39 are exactly their
-   count times one row size, such as `dbobjects` with 724 rows of 1948 bytes
-   and `dbuicontrols` with 3376 of 860. Rows look like structs written from
-   memory: some hold stale stack bytes and pointers, so not every byte means
-   something. Eight don't divide: `dbeffects`, `dbevents`, `dbgraphics`,
-   `dbrandommap`, `dbsounds`, `dbtechtree`, `dbterrain` and
-   `dbterraingraytextures`. `converteroutput.log` lists the tables by name
-   and may help with the columns.
+1. **`.dat`.** Done: see "The `.dat` tables" below.
 2. **`.sst`.** Little more than TGA. The two counts (one for nearly all) and
    the order of several images are what's to be found out.
 3. **`.civ` and `.txt`.** Trivial, once the ids are known from the tables.
@@ -179,3 +172,101 @@ There is no separate terrain format in the archives: terrain textures are
    and its siblings, lle:1002e39e on), each of which names its part.
 6. **`.scn`.** Last: large, compressed in parts, and it needs the objects'
    own save code.
+
+## The `.dat` tables
+
+`db\*.dat` in `data.ssa` is the game's database: 39 tables in each game,
+40 between them. `config/dat/tables.tsv` says which record each file holds,
+its row size in each game and what loads it. `config/dat/fields.tsv` has
+every field of every record: its offset in each game, type, name, what it
+refers to, and the evidence. Those two are the schema. `tools/dat.py`
+reads them, and refuses them unless the fields cover each row exactly.
+
+`make dat-check` takes every table apart field by field and writes it back,
+byte for byte. `tools/dat.py dump` writes them to `dump/dat/` as JSON, which
+`dat.py build` makes a table of again, or as TSV. `dat.py schema RECORD`
+prints a record.
+
+### Files
+
+A row is a C struct written from memory, so it has the compiler's padding,
+and what lies behind a string's terminator is stale. Rows come in a few
+layouts:
+
+| layout | what | tables |
+| --- | --- | --- |
+| `rows` | u32 count, then the rows; in four tables each row follows its strings | all but these |
+| `headed` | a u32, 10, before the count | `dbrandommap` |
+| `bare` | the rows, always 2000, without a count | `dbeffects` |
+| `events` | 1500 times: the row, a u32 count and that many u32 effects | `dbevents` |
+| `techtree` | per epoch, 14 (ee) or 15 (aoc): a u32 number of techs, the epoch's own row and its parents, then each tech's row and parents; parents are a u32 count and that many u32 objects | `dbtechtree` |
+
+The strings before a row are a u32 length and the bytes. Unlike the
+archives' strings they have no terminator, and the length doesn't count one.
+`dbsounds`, `dbterrain` and `dbterraingraytextures` have one, `dbgraphics`
+33 (ee:4d1c66).
+
+ee:536364 loads all but `dbobjects` (ee:62188d). `lle` loads the `dbui*`
+ones itself (`UIManager::LoadDatabase`, lle:1007824a). `dbrandommap` is
+broken and seems unused: its loader (ee:4d4647) takes the 10 for the count.
+Nothing was found that reads `dbterraingraytextures` or
+`copy of dbgamevariant`, an older copy left in Empire Earth's archive.
+
+### Rows
+
+Most rows have a `value`, their id in the database they were exported from,
+and an `index`, their position in the table. Rows of things deleted from it
+are still there, with an index of -1 (0 where a row was never used) and
+stale memory elsewhere. 112 of ee's 724 `dbobjects` are.
+
+A reference between tables is an index. The exception is a tech, which goes
+by `dbtechtree.id`: a number below 1000 plus 1000 times one more than its
+epoch, or for the epochs themselves just the epoch. 100000 is no tech. Names shown to the player are ids of strings in
+`Language.dll`.
+
+`converteroutput.log`, next to the tables in ee, is what the developers'
+converter printed while it wrote them. It names several columns, which
+fields.tsv quotes as "the converter's log". Other names come from the
+labels of the dump the game writes when a multiplayer game falls out of
+step (ee:5eb579), from the labels of the unit panel (ee:626e74) and, for
+the `dbui*` tables, from `lle`'s exported getters. 297 fields have a name
+and 815 don't. For those the type is what the values look like, unless the
+loader shows it.
+
+### How they fit together
+
+| from | to |
+| --- | --- |
+| `dbobjects` (units, buildings) | the `tech` that makes it, the `build_techs` it offers, its button, graphic, sounds, effects (`dbgfxeffects`), `dbupgrade` and `dbunitbehavior` |
+| `dbtechtree` | the `object` it makes, the `event` it fires, its button, four other techs, its parents: the objects that offer it |
+| `dbevents` | its effects |
+| `dbeffects` | an object or a `dbunitset`, and by its type a tech, graphic, sound, button or second object |
+| `dbunitset` | up to 8 families, 8 objects and 2 other sets |
+| `dbfamily` | the damage table: a row for the family that is hit, a column for the attacker's `ammo_type`, in percent (ee:407089) |
+| `dbweapontohit` | percentages for the six kinds of armour |
+
+When a tech is done, its event's effects are carried out (ee:5bf168; the
+switch over an effect's type is ee:5ba0d2, over the attribute it changes
+ee:5ba67e).
+
+`dat.py refs` follows every reference of the live rows. 26,944 in ee and
+30,865 in aoc find a live row or string, and 29 and 30 don't: in each game
+11 objects name a tech that is gone and 17 or 18 string ids find nothing,
+some of them 999999. The others are a tech's object in ee and a UI event's
+control in aoc. `build_techs` and the tech tree's parents say the same thing
+from both ends, and agree completely: 963 pairs in ee, 1126 in aoc.
+
+### What The Art of Conquest added
+
+A fifteenth epoch, and more rows in 21 of the tables. Four records grew:
+
+| record | ee | aoc | added |
+| --- | --- | --- | --- |
+| `dbobjects` | 1948 | 1960 | two bools in what was padding, at 0x2eb and 0x381, which move the one or two after them; 8 bytes before `build_techs`, always 0; a bool at the end |
+| `dbtechtree` | 264 | 268 | bools at 0xf6 and 0xf7, in what was padding, then 4 bytes of which three look like bools |
+| `dbeffects` | 68 | 88 | 20 bytes at the end, mostly 0 |
+| `dbcivilization` | 416 | 600 | 23 more pairs of floats after the 37 for bonuses, one for each civilization power; all 0 in the file, filled by aoc:681514 for one civilization it adds itself |
+
+`dbcivpowers`, those 23 powers, is new (aoc:683124). The other rows kept
+their layout. The shifts were found by comparing the columns of the rows
+that both games have.

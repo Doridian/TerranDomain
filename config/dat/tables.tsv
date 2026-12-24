@@ -1,0 +1,46 @@
+# The game's db\*.dat tables (docs/FORMATS.md): one line per file, checked by tools/dat.py.
+# Columns: file	layout	strings	record	ee	aoc	evidence
+# layout: rows (a u32 count, then the rows), headed (a u32 before that), bare (rows to the end), events or
+#   techtree (docs/FORMATS.md). strings: how many, each a u32 length and the bytes, come before each row.
+# record: the row's fields in fields.tsv. ee, aoc: a row's size, - in the game that has no such file.
+# evidence: the function that loads it, and the original's name for what it becomes where one is known.
+copy of dbgamevariant	rows	0	copy_of_dbgamevariant	184	-	none; an older dbgamevariant, left in the archive
+dbaiunittargeting	rows	0	dbaiunittargeting	160	160	ee:4cef72, aoc:4d47a1; must have 3 rows
+dbambientsounds	rows	0	dbambientsounds	152	152	ee:51a74e, aoc:525012
+dbanimals	rows	0	dbanimals	272	272	ee:4cf22e, aoc:4d4a5d; EEAnimal
+dbareaeffect	rows	0	dbareaeffect	188	188	ee:66396a, aoc:67b079
+dbbuttons	rows	0	dbbuttons	224	224	ee:4cfc3d, aoc:4d5500; EEButtonObject
+dbcalamity	rows	0	dbcalamity	236	236	ee:4a8b09, aoc:4ae070
+dbcivilization	rows	0	dbcivilization	416	600	ee:669292, aoc:681514; EECPCivilizationManager
+dbcivpowers	rows	0	dbcivpowers	-	152	aoc:683124
+dbcliffterrain	rows	0	dbcliffterrain	124	124	ee:4d5c0a, aoc:4dbb22; EECliffTerrainTable
+dbcolortable	rows	0	dbcolortable	168	168	ee:4d0508, aoc:4d5d91; EEColorTable
+dbcpbehavior	rows	0	dbcpbehavior	56	56	ee:4d070e, aoc:4d5f97
+dbeffects	bare	0	dbeffects	68	88	ee:5b9f42, aoc:5ca63b; 2000 rows
+dbevents	events	0	dbevents	104	104	ee:5b9f42, aoc:5ca63b; 1500 rows
+dbfamily	rows	0	dbfamily	380	380	ee:4d5ff9, aoc:4dbf11
+dbgamevariant	rows	0	dbgamevariant	276	276	ee:40f5fc, aoc:4d693c
+dbgfxeffects	rows	0	dbgfxeffects	232	232	ee:4d1340, aoc:4d6e9e; EEGraphicEffect
+dbgraphics	rows	33	dbgraphics	716	716	ee:4d1c66, aoc:4d7833; EEGraphicObject
+dbmusic	rows	0	dbmusic	196	196	ee:4d4150, aoc:4d9f6c; EEMusicObject
+dbobjects	rows	0	dbobjects	1948	1960	ee:62188d, aoc:4d689b; EEDbObject, then EEUnitClass
+dbpremadecivs	rows	0	dbpremadecivs	120	120	ee:66932b, aoc:681672
+dbrandommap	headed	0	dbrandommap	132	132	ee:4d4647, aoc:4da47b, which take the first u32 for the count; EERandomMapTable
+dbsounds	rows	1	dbsounds	132	132	ee:4d4840, aoc:4da680; EESoundObject
+dbstartingresources	rows	0	dbstartingresources	132	132	ee:4d4bc3, aoc:4daa05; EEStartingResources
+dbtechtree	techtree	0	dbtechtree	264	268	ee:5bb41b, aoc:5cbdf0
+dbterrain	rows	1	dbterrain	204	204	ee:4d54a0, aoc:4db2ce; EETerrainTable
+dbterraingraytextures	rows	1	dbterraingraytextures	120	120	none found; ee:8d1798 has its name
+dbterraintype	rows	0	dbterraintype	128	128	ee:4d5e16, aoc:4dbd2e; EETerrainTypeTable
+dbuiback	rows	0	dbuiback	308	308	lle:10063cf0; UIBackgroundTable
+dbuicontrolevents	rows	0	dbuicontrolevents	116	116	lle:1006e612; UIEvent
+dbuicontrols	rows	0	dbuicontrols	860	860	lle:10068525; UIDbControl, then UIControlsTable
+dbuifonts	rows	0	dbuifonts	128	128	lle:1006f039; UIFontTable
+dbuiformevents	rows	0	dbuiformevents	116	116	lle:1006e6a4; UIEvent
+dbuiforms	rows	0	dbuiforms	268	268	lle:1007030d; UIDbDataForms, then UIForm
+dbuihotkey	rows	0	dbuihotkey	124	124	lle:10075139; UIHotKey
+dbunitbehavior	rows	0	dbunitbehavior	124	124	ee:4d6a51, aoc:4dc973; EEUnitBehavior
+dbunitset	rows	0	dbunitset	184	184	ee:52c0a3, aoc:536fa9
+dbupgrade	rows	0	dbupgrade	240	240	ee:4d67ce, aoc:4dc6f0; EEUCUpgradeTable
+dbweapontohit	rows	0	dbweapontohit	132	132	ee:4d6b8b, aoc:4dcaad; must have 6 rows
+dbworld	rows	0	dbworld	28	28	ee:4d6c57, aoc:4dcb79; EEWorldTable

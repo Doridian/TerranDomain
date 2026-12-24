@@ -1,0 +1,1196 @@
+# The rows of the game's db\*.dat tables (docs/FORMATS.md): one line per field, checked by tools/dat.py.
+# Columns: record	ee	aoc	type	name	ref	evidence
+# record: a table of tables.tsv. ee, aoc: the field's offset in each game's row, - where it isn't.
+# type: i32, u32, f32, u8, bool (a byte), char[N] (a string), pad[N] (bytes nothing gives a meaning), or
+#   an array of one. Together they cover the row. Where no code settles it, the type is what the values look like.
+# name: from evidence (CLAUDE.md, "Don't guess names"), else field_ or pad_ and the offset.
+# ref: what the value finds: a table's field, .row for the position of a row, or language, a string of Language.dll.
+copy_of_dbgamevariant	0x0	-	char[100]	name		the converter's log prints it
+copy_of_dbgamevariant	0x64	-	i32	field_64		
+copy_of_dbgamevariant	0x68	-	i32	field_68		
+copy_of_dbgamevariant	0x6c	-	i32	field_6c		
+copy_of_dbgamevariant	0x70	-	i32	field_70		
+copy_of_dbgamevariant	0x74	-	i32	field_74		
+copy_of_dbgamevariant	0x78	-	i32	field_78		
+copy_of_dbgamevariant	0x7c	-	i32	field_7c		
+copy_of_dbgamevariant	0x80	-	i32	field_80		
+copy_of_dbgamevariant	0x84	-	i32	field_84		
+copy_of_dbgamevariant	0x88	-	i32	field_88		
+copy_of_dbgamevariant	0x8c	-	i32	field_8c		
+copy_of_dbgamevariant	0x90	-	i32	field_90		
+copy_of_dbgamevariant	0x94	-	i32	field_94		
+copy_of_dbgamevariant	0x98	-	i32	field_98		
+copy_of_dbgamevariant	0x9c	-	i32	field_9c		
+copy_of_dbgamevariant	0xa0	-	i32	field_a0		
+copy_of_dbgamevariant	0xa4	-	i32	field_a4		
+copy_of_dbgamevariant	0xa8	-	i32	field_a8		
+copy_of_dbgamevariant	0xac	-	i32	field_ac		
+copy_of_dbgamevariant	0xb0	-	i32	field_b0		
+copy_of_dbgamevariant	0xb4	-	f32	field_b4		
+dbaiunittargeting	0x0	0x0	char[100]	name		the converter's log prints it
+dbaiunittargeting	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbaiunittargeting	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbaiunittargeting	0x6c	0x6c	i32	field_6c		
+dbaiunittargeting	0x70	0x70	i32	field_70		
+dbaiunittargeting	0x74	0x74	i32	field_74		
+dbaiunittargeting	0x78	0x78	i32	field_78		
+dbaiunittargeting	0x7c	0x7c	i32	field_7c		
+dbaiunittargeting	0x80	0x80	i32	field_80		
+dbaiunittargeting	0x84	0x84	i32	field_84		
+dbaiunittargeting	0x88	0x88	i32	field_88		
+dbaiunittargeting	0x8c	0x8c	i32	field_8c		
+dbaiunittargeting	0x90	0x90	i32	field_90		
+dbaiunittargeting	0x94	0x94	i32	field_94		
+dbaiunittargeting	0x98	0x98	i32	field_98		
+dbaiunittargeting	0x9c	0x9c	i32	field_9c		
+dbambientsounds	0x0	0x0	char[100]	name		the converter's log prints it
+dbambientsounds	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbambientsounds	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbambientsounds	0x6c	0x6c	i32	sound	dbsounds.index	ee:51a316, ee:51a74e
+dbambientsounds	0x70	0x70	f32	field_70		
+dbambientsounds	0x74	0x74	f32	field_74		
+dbambientsounds	0x78	0x78	f32	field_78		
+dbambientsounds	0x7c	0x7c	f32	field_7c		
+dbambientsounds	0x80	0x80	f32	field_80		
+dbambientsounds	0x84	0x84	i32	field_84		
+dbambientsounds	0x88	0x88	i32	field_88		
+dbambientsounds	0x8c	0x8c	i32	field_8c		
+dbambientsounds	0x90	0x90	i32	field_90		
+dbambientsounds	0x94	0x94	i32	field_94		
+dbanimals	0x0	0x0	char[100]	name		the converter's log prints it
+dbanimals	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbanimals	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbanimals	0x6c	0x6c	i32	field_6c		
+dbanimals	0x70	0x70	i32	field_70		
+dbanimals	0x74	0x74	i32	field_74		
+dbanimals	0x78	0x78	bool	field_78		
+dbanimals	0x79	0x79	pad[3]	pad_79		
+dbanimals	0x7c	0x7c	i32	field_7c		
+dbanimals	0x80	0x80	i32	field_80		
+dbanimals	0x84	0x84	bool	field_84		
+dbanimals	0x85	0x85	bool	field_85		
+dbanimals	0x86	0x86	pad[2]	pad_86		
+dbanimals	0x88	0x88	i32	field_88		
+dbanimals	0x8c	0x8c	i32	field_8c		
+dbanimals	0x90	0x90	i32	field_90		
+dbanimals	0x94	0x94	i32	field_94		
+dbanimals	0x98	0x98	bool	field_98		
+dbanimals	0x99	0x99	pad[3]	pad_99		
+dbanimals	0x9c	0x9c	f32	field_9c		
+dbanimals	0xa0	0xa0	i32	field_a0		
+dbanimals	0xa4	0xa4	i32	field_a4		
+dbanimals	0xa8	0xa8	i32	field_a8		
+dbanimals	0xac	0xac	i32	field_ac		
+dbanimals	0xb0	0xb0	i32	field_b0		
+dbanimals	0xb4	0xb4	i32	field_b4		
+dbanimals	0xb8	0xb8	bool	field_b8		
+dbanimals	0xb9	0xb9	bool	field_b9		
+dbanimals	0xba	0xba	bool	field_ba		
+dbanimals	0xbb	0xbb	bool	field_bb		
+dbanimals	0xbc	0xbc	bool	field_bc		
+dbanimals	0xbd	0xbd	bool	field_bd		
+dbanimals	0xbe	0xbe	pad[2]	pad_be		
+dbanimals	0xc0	0xc0	f32	field_c0		
+dbanimals	0xc4	0xc4	f32	field_c4		
+dbanimals	0xc8	0xc8	i32	field_c8		
+dbanimals	0xcc	0xcc	i32	field_cc		
+dbanimals	0xd0	0xd0	i32	field_d0		
+dbanimals	0xd4	0xd4	i32	field_d4		
+dbanimals	0xd8	0xd8	f32	field_d8		
+dbanimals	0xdc	0xdc	i32	field_dc		
+dbanimals	0xe0	0xe0	i32	field_e0		
+dbanimals	0xe4	0xe4	i32	field_e4	dbgraphics.index	ee:4cf22e through ee:406a4f
+dbanimals	0xe8	0xe8	i32	field_e8	dbgraphics.index	ee:4cf22e through ee:406a4f
+dbanimals	0xec	0xec	i32	field_ec	dbgraphics.index	ee:4cf22e through ee:406a4f
+dbanimals	0xf0	0xf0	i32	field_f0	dbgraphics.index	ee:4cf22e through ee:406a4f
+dbanimals	0xf4	0xf4	i32	field_f4		
+dbanimals	0xf8	0xf8	i32	field_f8		
+dbanimals	0xfc	0xfc	i32	field_fc		
+dbanimals	0x100	0x100	i32	field_100		
+dbanimals	0x104	0x104	i32	field_104		
+dbanimals	0x108	0x108	i32	field_108		
+dbanimals	0x10c	0x10c	i32	field_10c		
+dbareaeffect	0x0	0x0	char[100]	name		the converter's log prints it
+dbareaeffect	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbareaeffect	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbareaeffect	0x6c	0x6c	i32	field_6c		
+dbareaeffect	0x70	0x70	i32	field_70		
+dbareaeffect	0x74	0x74	i32	field_74	dbgfxeffects.index	ee:664c71 through ee:404c83
+dbareaeffect	0x78	0x78	i32	field_78		
+dbareaeffect	0x7c	0x7c	i32	field_7c		
+dbareaeffect	0x80	0x80	i32	field_80	dbgfxeffects.index	ee:664c71 through ee:404c83
+dbareaeffect	0x84	0x84	i32	graphic	dbgraphics.index	ee:664c71 through ee:406a4f
+dbareaeffect	0x88	0x88	i32	field_88		
+dbareaeffect	0x8c	0x8c	i32	field_8c		
+dbareaeffect	0x90	0x90	i32	field_90		
+dbareaeffect	0x94	0x94	i32	field_94		
+dbareaeffect	0x98	0x98	i32	field_98		
+dbareaeffect	0x9c	0x9c	f32	field_9c		
+dbareaeffect	0xa0	0xa0	f32	field_a0		
+dbareaeffect	0xa4	0xa4	f32	field_a4		
+dbareaeffect	0xa8	0xa8	f32	field_a8		
+dbareaeffect	0xac	0xac	f32	field_ac		
+dbareaeffect	0xb0	0xb0	i32	field_b0		
+dbareaeffect	0xb4	0xb4	bool	field_b4		
+dbareaeffect	0xb5	0xb5	bool	field_b5		
+dbareaeffect	0xb6	0xb6	bool	field_b6		
+dbareaeffect	0xb7	0xb7	bool	field_b7		
+dbareaeffect	0xb8	0xb8	bool	field_b8		
+dbareaeffect	0xb9	0xb9	pad[3]	pad_b9		
+dbbuttons	0x0	0x0	char[100]	name		the converter's log prints it
+dbbuttons	0x64	0x64	char[100]	file		the texture's path, copied by ee:4cfc3d
+dbbuttons	0xc8	0xc8	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbbuttons	0xcc	0xcc	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbbuttons	0xd0	0xd0	i32	field_d0		
+dbbuttons	0xd4	0xd4	i32	field_d4		
+dbbuttons	0xd8	0xd8	i32	field_d8		
+dbbuttons	0xdc	0xdc	i32	ui_location		the converter's log prints it as UILocation
+dbcalamity	0x0	0x0	char[100]	name		the converter's log prints it
+dbcalamity	0x64	0x64	f32	field_64		
+dbcalamity	0x68	0x68	f32	field_68		
+dbcalamity	0x6c	0x6c	f32	field_6c		
+dbcalamity	0x70	0x70	f32	field_70		
+dbcalamity	0x74	0x74	i32	field_74		
+dbcalamity	0x78	0x78	f32	field_78		
+dbcalamity	0x7c	0x7c	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbcalamity	0x80	0x80	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbcalamity	0x84	0x84	i32	class_type		which class is made for it: the switch in ee:4a8b09
+dbcalamity	0x88	0x88	i32	field_88		
+dbcalamity	0x8c	0x8c	i32	field_8c		
+dbcalamity	0x90	0x90	i32	field_90		
+dbcalamity	0x94	0x94	i32	field_94		
+dbcalamity	0x98	0x98	i32	field_98		
+dbcalamity	0x9c	0x9c	i32	field_9c		
+dbcalamity	0xa0	0xa0	i32	field_a0		
+dbcalamity	0xa4	0xa4	i32	field_a4		
+dbcalamity	0xa8	0xa8	i32	field_a8		
+dbcalamity	0xac	0xac	i32	field_ac		
+dbcalamity	0xb0	0xb0	i32	field_b0		
+dbcalamity	0xb4	0xb4	i32	field_b4		
+dbcalamity	0xb8	0xb8	i32	field_b8		
+dbcalamity	0xbc	0xbc	i32	field_bc		
+dbcalamity	0xc0	0xc0	i32	field_c0		
+dbcalamity	0xc4	0xc4	i32	field_c4		
+dbcalamity	0xc8	0xc8	i32	field_c8		
+dbcalamity	0xcc	0xcc	bool	field_cc		
+dbcalamity	0xcd	0xcd	bool	field_cd		
+dbcalamity	0xce	0xce	pad[2]	pad_ce		
+dbcalamity	0xd0	0xd0	bool	field_d0		
+dbcalamity	0xd1	0xd1	bool	field_d1		
+dbcalamity	0xd2	0xd2	pad[2]	pad_d2		
+dbcalamity	0xd4	0xd4	i32	field_d4		
+dbcalamity	0xd8	0xd8	i32	field_d8		
+dbcalamity	0xdc	0xdc	i32	field_dc		
+dbcalamity	0xe0	0xe0	i32	field_e0		
+dbcalamity	0xe4	0xe4	i32	name_string	language	by its values, all strings of Language.dll
+dbcalamity	0xe8	0xe8	i32	field_e8		
+dbcivilization	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbcivilization	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbcivilization	0x8	0x8	char[100]	name		the converter's log prints it
+dbcivilization	0x6c	0x6c	i32	name_string	language	by its values, all strings of Language.dll
+dbcivilization	0x70	0x70	i32	field_70		ee:66994b returns it
+dbcivilization	0x74	0x74	i32	field_74		ee:66952c returns it
+dbcivilization	0x78	0x78	f32[74]	bonuses		37 pairs, asked for by number from 1: ee:66998e
+dbcivilization	-	0x1a0	f32[46]	power_bonuses		23 pairs, one for each dbcivpowers: aoc:681514
+dbcivpowers	-	0x0	char[100]	name		the converter's log prints it
+dbcivpowers	-	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbcivpowers	-	0x68	i32	number		which of dbcivilization's pairs it is, from 38: aoc:683235
+dbcivpowers	-	0x6c	f32	field_aoc_6c		aoc:681514 puts it in the pair's second half
+dbcivpowers	-	0x70	i32	field_aoc_70		
+dbcivpowers	-	0x74	i32	field_aoc_74		
+dbcivpowers	-	0x78	i32	field_aoc_78		
+dbcivpowers	-	0x7c	i32	field_aoc_7c		
+dbcivpowers	-	0x80	i32	field_aoc_80		
+dbcivpowers	-	0x84	f32	field_aoc_84		
+dbcivpowers	-	0x88	i32	field_aoc_88		
+dbcivpowers	-	0x8c	i32	field_aoc_8c		
+dbcivpowers	-	0x90	i32	field_aoc_90		
+dbcivpowers	-	0x94	i32	field_aoc_94		
+dbcliffterrain	0x0	0x0	char[100]	name		the converter's log prints it
+dbcliffterrain	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbcliffterrain	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbcliffterrain	0x6c	0x6c	i32	field_6c		
+dbcliffterrain	0x70	0x70	i32	field_70		
+dbcliffterrain	0x74	0x74	i32	field_74		
+dbcliffterrain	0x78	0x78	bool	field_78		
+dbcliffterrain	0x79	0x79	pad[3]	pad_79		
+dbcolortable	0x0	0x0	char[100]	name		the converter's log prints it
+dbcolortable	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbcolortable	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbcolortable	0x6c	0x6c	f32[3]	field_6c		ee:4d0508 copies the three as one
+dbcolortable	0x78	0x78	f32[3]	field_78		ee:4d0508 copies the three as one, and once more scaled
+dbcolortable	0x84	0x84	f32[3]	field_84		ee:4d0508 copies the three as one
+dbcolortable	0x90	0x90	i32	field_90		
+dbcolortable	0x94	0x94	i32	field_94		
+dbcolortable	0x98	0x98	i32	field_98		
+dbcolortable	0x9c	0x9c	i32	field_9c		
+dbcolortable	0xa0	0xa0	i32	field_a0		
+dbcolortable	0xa4	0xa4	i32	field_a4		
+dbcpbehavior	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbcpbehavior	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbcpbehavior	0x8	0x8	i32	field_8		
+dbcpbehavior	0xc	0xc	i32	field_c		
+dbcpbehavior	0x10	0x10	i32	field_10		
+dbcpbehavior	0x14	0x14	i32	field_14		
+dbcpbehavior	0x18	0x18	i32	field_18		
+dbcpbehavior	0x1c	0x1c	i32	field_1c		
+dbcpbehavior	0x20	0x20	i32	field_20		
+dbcpbehavior	0x24	0x24	i32	field_24		
+dbcpbehavior	0x28	0x28	i32	field_28		
+dbcpbehavior	0x2c	0x2c	i32	field_2c		
+dbcpbehavior	0x30	0x30	f32	field_30		
+dbcpbehavior	0x34	0x34	i32	field_34		
+dbeffects	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbeffects	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbeffects	0x8	0x8	i32	set		ee:5ba67e: the attribute becomes this
+dbeffects	0xc	0xc	f32	add		ee:5ba67e: added to the attribute
+dbeffects	0x10	0x10	f32	multiply		ee:5ba67e: the part of the attribute added
+dbeffects	0x14	0x14	i32	object	dbobjects.index	ee:5ba67e, ee:9418a0
+dbeffects	0x18	0x18	i32	new_object	dbobjects.index	ee:5ba59d: what type 19 turns the object into
+dbeffects	0x1c	0x1c	i32	unit_set	dbunitset.index	ee:5ba67e through ee:620f1e
+dbeffects	0x20	0x20	i32	type		the switch in ee:5ba0d2
+dbeffects	0x24	0x24	i32	graphic	dbgraphics.index	ee:5ba3d6
+dbeffects	0x28	0x28	i32	tech	dbtechtree.id	ee:5ba2b8 through ee:4019a1
+dbeffects	0x2c	0x2c	i32	attribute		which one type 2 changes: ee:5ba67e
+dbeffects	0x30	0x30	i32	sound	dbsounds.index	ee:5ba4a8
+dbeffects	0x34	0x34	i32	button	dbbuttons.index	ee:5ba2b8
+dbeffects	0x38	0x38	i32	behavior		set by attribute 0x28: ee:5bf168
+dbeffects	0x3c	0x3c	i32	field_3c		
+dbeffects	0x40	0x40	i32	field_40		
+dbeffects	-	0x44	i32	field_aoc_44		
+dbeffects	-	0x48	i32	field_aoc_48		
+dbeffects	-	0x4c	i32	field_aoc_4c		
+dbeffects	-	0x50	i32	field_aoc_50		
+dbeffects	-	0x54	bool	field_aoc_54		
+dbeffects	-	0x55	pad[3]	pad_aoc_55		
+dbevents	0x0	0x0	char[100]	name		the converter's log prints it
+dbevents	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbfamily	0x0	0x0	char[100]	name		the converter's log prints it
+dbfamily	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbfamily	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbfamily	0x6c	0x6c	i32[68]	damage_percent		ee:4d5ff9 makes it a factor; a row for the family that's hit, a column for dbobjects.ammo_type: ee:407089
+dbgamevariant	0x0	0x0	char[100]	name		the converter's log prints it
+dbgamevariant	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbgamevariant	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbgamevariant	0x6c	0x6c	f32	field_6c		
+dbgamevariant	0x70	0x70	i32	field_70		
+dbgamevariant	0x74	0x74	f32	field_74		
+dbgamevariant	0x78	0x78	i32	field_78		
+dbgamevariant	0x7c	0x7c	f32	field_7c		
+dbgamevariant	0x80	0x80	i32	field_80		
+dbgamevariant	0x84	0x84	i32	field_84		
+dbgamevariant	0x88	0x88	i32	field_88		
+dbgamevariant	0x8c	0x8c	i32	field_8c		
+dbgamevariant	0x90	0x90	i32	field_90		
+dbgamevariant	0x94	0x94	i32	field_94		
+dbgamevariant	0x98	0x98	i32	field_98		
+dbgamevariant	0x9c	0x9c	i32	field_9c		
+dbgamevariant	0xa0	0xa0	i32	field_a0		
+dbgamevariant	0xa4	0xa4	i32	field_a4		
+dbgamevariant	0xa8	0xa8	i32	field_a8		
+dbgamevariant	0xac	0xac	i32	field_ac		
+dbgamevariant	0xb0	0xb0	i32	field_b0		
+dbgamevariant	0xb4	0xb4	i32	field_b4		
+dbgamevariant	0xb8	0xb8	i32	field_b8		
+dbgamevariant	0xbc	0xbc	f32	field_bc		
+dbgamevariant	0xc0	0xc0	f32	field_c0		
+dbgamevariant	0xc4	0xc4	f32	field_c4		
+dbgamevariant	0xc8	0xc8	i32	field_c8		
+dbgamevariant	0xcc	0xcc	i32	field_cc		
+dbgamevariant	0xd0	0xd0	f32	field_d0		
+dbgamevariant	0xd4	0xd4	f32	field_d4		
+dbgamevariant	0xd8	0xd8	f32	field_d8		
+dbgamevariant	0xdc	0xdc	i32	field_dc		
+dbgamevariant	0xe0	0xe0	f32	field_e0		
+dbgamevariant	0xe4	0xe4	i32	field_e4		
+dbgamevariant	0xe8	0xe8	i32	field_e8		
+dbgamevariant	0xec	0xec	i32	field_ec		
+dbgamevariant	0xf0	0xf0	i32	field_f0		
+dbgamevariant	0xf4	0xf4	i32	field_f4		
+dbgamevariant	0xf8	0xf8	i32	field_f8		
+dbgamevariant	0xfc	0xfc	i32	field_fc		
+dbgamevariant	0x100	0x100	i32	field_100		
+dbgamevariant	0x104	0x104	i32	field_104		
+dbgamevariant	0x108	0x108	i32	field_108		
+dbgamevariant	0x10c	0x10c	bool	field_10c		
+dbgamevariant	0x10d	0x10d	pad[3]	pad_10d		
+dbgamevariant	0x110	0x110	i32	field_110		
+dbgfxeffects	0x0	0x0	char[100]	name		the converter's log prints it
+dbgfxeffects	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbgfxeffects	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbgfxeffects	0x6c	0x6c	i32	field_6c		
+dbgfxeffects	0x70	0x70	i32	field_70		
+dbgfxeffects	0x74	0x74	i32	graphic	dbgraphics.index	ee:4d11b5 through ee:406a4f
+dbgfxeffects	0x78	0x78	f32	field_78		
+dbgfxeffects	0x7c	0x7c	f32	field_7c		
+dbgfxeffects	0x80	0x80	f32	field_80		
+dbgfxeffects	0x84	0x84	i32	field_84		
+dbgfxeffects	0x88	0x88	i32	field_88		
+dbgfxeffects	0x8c	0x8c	i32	field_8c		
+dbgfxeffects	0x90	0x90	i32	field_90		
+dbgfxeffects	0x94	0x94	i32	field_94		
+dbgfxeffects	0x98	0x98	i32	field_98		
+dbgfxeffects	0x9c	0x9c	i32	field_9c	dbgfxeffects.index	another effect: ee:4d11b5, ee:4d1340
+dbgfxeffects	0xa0	0xa0	i32	field_a0	dbgfxeffects.index	another effect: ee:4d11b5, ee:4d1340
+dbgfxeffects	0xa4	0xa4	i32	field_a4	dbgfxeffects.index	another effect: ee:4d11b5, ee:4d1340
+dbgfxeffects	0xa8	0xa8	i32	name_string	language	by its values, all strings of Language.dll
+dbgfxeffects	0xac	0xac	f32	field_ac		
+dbgfxeffects	0xb0	0xb0	f32	field_b0		
+dbgfxeffects	0xb4	0xb4	f32	field_b4		
+dbgfxeffects	0xb8	0xb8	f32	field_b8		
+dbgfxeffects	0xbc	0xbc	i32	field_bc		
+dbgfxeffects	0xc0	0xc0	f32	field_c0		
+dbgfxeffects	0xc4	0xc4	f32	field_c4		
+dbgfxeffects	0xc8	0xc8	f32	field_c8		
+dbgfxeffects	0xcc	0xcc	f32	field_cc		
+dbgfxeffects	0xd0	0xd0	f32	field_d0		
+dbgfxeffects	0xd4	0xd4	f32	field_d4		
+dbgfxeffects	0xd8	0xd8	f32	field_d8		
+dbgfxeffects	0xdc	0xdc	bool	field_dc		
+dbgfxeffects	0xdd	0xdd	bool	field_dd		
+dbgfxeffects	0xde	0xde	bool	field_de		
+dbgfxeffects	0xdf	0xdf	bool	field_df		
+dbgfxeffects	0xe0	0xe0	bool	field_e0		
+dbgfxeffects	0xe1	0xe1	pad[3]	pad_e1		
+dbgfxeffects	0xe4	0xe4	i32	field_e4		
+dbgraphics	0x0	0x0	char[100]	name		the converter's log prints it
+dbgraphics	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbgraphics	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbgraphics	0x6c	0x6c	bool	field_6c		
+dbgraphics	0x6d	0x6d	pad[3]	pad_6d		
+dbgraphics	0x70	0x70	i32	field_70		
+dbgraphics	0x74	0x74	i32	field_74		
+dbgraphics	0x78	0x78	bool	field_78		
+dbgraphics	0x79	0x79	pad[3]	pad_79		
+dbgraphics	0x7c	0x7c	i32	field_7c		
+dbgraphics	0x80	0x80	i32	field_80		
+dbgraphics	0x84	0x84	i32	field_84		
+dbgraphics	0x88	0x88	bool	field_88		
+dbgraphics	0x89	0x89	pad[3]	pad_89		
+dbgraphics	0x8c	0x8c	i32	field_8c		
+dbgraphics	0x90	0x90	i32	field_90		
+dbgraphics	0x94	0x94	i32	field_94		
+dbgraphics	0x98	0x98	i32	field_98		
+dbgraphics	0x9c	0x9c	i32	field_9c		
+dbgraphics	0xa0	0xa0	bool	field_a0		
+dbgraphics	0xa1	0xa1	bool	field_a1		
+dbgraphics	0xa2	0xa2	pad[2]	pad_a2		
+dbgraphics	0xa4	0xa4	i32	field_a4		
+dbgraphics	0xa8	0xa8	i32	field_a8		
+dbgraphics	0xac	0xac	i32	field_ac		
+dbgraphics	0xb0	0xb0	bool	field_b0		
+dbgraphics	0xb1	0xb1	pad[3]	pad_b1		
+dbgraphics	0xb4	0xb4	i32	field_b4		
+dbgraphics	0xb8	0xb8	i32	field_b8		
+dbgraphics	0xbc	0xbc	i32	field_bc		
+dbgraphics	0xc0	0xc0	i32	field_c0		
+dbgraphics	0xc4	0xc4	i32	field_c4		
+dbgraphics	0xc8	0xc8	bool	field_c8		
+dbgraphics	0xc9	0xc9	bool	field_c9		
+dbgraphics	0xca	0xca	pad[2]	pad_ca		
+dbgraphics	0xcc	0xcc	i32	field_cc		
+dbgraphics	0xd0	0xd0	i32	field_d0		
+dbgraphics	0xd4	0xd4	i32	field_d4		
+dbgraphics	0xd8	0xd8	bool	field_d8		
+dbgraphics	0xd9	0xd9	pad[3]	pad_d9		
+dbgraphics	0xdc	0xdc	i32	field_dc		
+dbgraphics	0xe0	0xe0	i32	field_e0		
+dbgraphics	0xe4	0xe4	i32	field_e4		
+dbgraphics	0xe8	0xe8	i32	field_e8		
+dbgraphics	0xec	0xec	i32	field_ec		
+dbgraphics	0xf0	0xf0	bool	field_f0		
+dbgraphics	0xf1	0xf1	bool	field_f1		
+dbgraphics	0xf2	0xf2	pad[2]	pad_f2		
+dbgraphics	0xf4	0xf4	i32	field_f4		
+dbgraphics	0xf8	0xf8	i32	field_f8		
+dbgraphics	0xfc	0xfc	i32	field_fc		
+dbgraphics	0x100	0x100	bool	field_100		
+dbgraphics	0x101	0x101	pad[3]	pad_101		
+dbgraphics	0x104	0x104	i32	field_104		
+dbgraphics	0x108	0x108	i32	field_108		
+dbgraphics	0x10c	0x10c	i32	field_10c		
+dbgraphics	0x110	0x110	i32	field_110		
+dbgraphics	0x114	0x114	i32	field_114		
+dbgraphics	0x118	0x118	bool	field_118		
+dbgraphics	0x119	0x119	bool	field_119		
+dbgraphics	0x11a	0x11a	pad[2]	pad_11a		
+dbgraphics	0x11c	0x11c	i32	field_11c		
+dbgraphics	0x120	0x120	i32	field_120		
+dbgraphics	0x124	0x124	i32	field_124		
+dbgraphics	0x128	0x128	bool	field_128		
+dbgraphics	0x129	0x129	pad[3]	pad_129		
+dbgraphics	0x12c	0x12c	i32	field_12c		
+dbgraphics	0x130	0x130	bool	field_130		
+dbgraphics	0x131	0x131	bool	field_131		
+dbgraphics	0x132	0x132	pad[2]	pad_132		
+dbgraphics	0x134	0x134	i32	field_134		
+dbgraphics	0x138	0x138	i32	field_138		
+dbgraphics	0x13c	0x13c	i32	field_13c		
+dbgraphics	0x140	0x140	bool	field_140		
+dbgraphics	0x141	0x141	pad[3]	pad_141		
+dbgraphics	0x144	0x144	i32	field_144		
+dbgraphics	0x148	0x148	bool	field_148		
+dbgraphics	0x149	0x149	bool	field_149		
+dbgraphics	0x14a	0x14a	pad[2]	pad_14a		
+dbgraphics	0x14c	0x14c	i32	field_14c		
+dbgraphics	0x150	0x150	i32	field_150		
+dbgraphics	0x154	0x154	i32	field_154		
+dbgraphics	0x158	0x158	bool	field_158		
+dbgraphics	0x159	0x159	pad[3]	pad_159		
+dbgraphics	0x15c	0x15c	i32	field_15c		
+dbgraphics	0x160	0x160	i32	field_160		
+dbgraphics	0x164	0x164	i32	field_164		
+dbgraphics	0x168	0x168	i32	field_168		
+dbgraphics	0x16c	0x16c	i32	field_16c		
+dbgraphics	0x170	0x170	bool	field_170		
+dbgraphics	0x171	0x171	bool	field_171		
+dbgraphics	0x172	0x172	pad[2]	pad_172		
+dbgraphics	0x174	0x174	i32	field_174		
+dbgraphics	0x178	0x178	i32	field_178		
+dbgraphics	0x17c	0x17c	i32	field_17c		
+dbgraphics	0x180	0x180	bool	field_180		
+dbgraphics	0x181	0x181	pad[3]	pad_181		
+dbgraphics	0x184	0x184	i32	field_184		
+dbgraphics	0x188	0x188	i32	field_188		
+dbgraphics	0x18c	0x18c	i32	field_18c		
+dbgraphics	0x190	0x190	i32	field_190		
+dbgraphics	0x194	0x194	i32	field_194		
+dbgraphics	0x198	0x198	bool	field_198		
+dbgraphics	0x199	0x199	bool	field_199		
+dbgraphics	0x19a	0x19a	pad[2]	pad_19a		
+dbgraphics	0x19c	0x19c	i32	field_19c		
+dbgraphics	0x1a0	0x1a0	i32	field_1a0		
+dbgraphics	0x1a4	0x1a4	i32	field_1a4		
+dbgraphics	0x1a8	0x1a8	bool	field_1a8		
+dbgraphics	0x1a9	0x1a9	pad[3]	pad_1a9		
+dbgraphics	0x1ac	0x1ac	i32	field_1ac		
+dbgraphics	0x1b0	0x1b0	i32	field_1b0		
+dbgraphics	0x1b4	0x1b4	i32	field_1b4		
+dbgraphics	0x1b8	0x1b8	i32	field_1b8		
+dbgraphics	0x1bc	0x1bc	i32	field_1bc		
+dbgraphics	0x1c0	0x1c0	bool	field_1c0		
+dbgraphics	0x1c1	0x1c1	bool	field_1c1		
+dbgraphics	0x1c2	0x1c2	pad[2]	pad_1c2		
+dbgraphics	0x1c4	0x1c4	i32	field_1c4		
+dbgraphics	0x1c8	0x1c8	i32	field_1c8		
+dbgraphics	0x1cc	0x1cc	i32	field_1cc		
+dbgraphics	0x1d0	0x1d0	bool	field_1d0		
+dbgraphics	0x1d1	0x1d1	pad[3]	pad_1d1		
+dbgraphics	0x1d4	0x1d4	i32	field_1d4		
+dbgraphics	0x1d8	0x1d8	i32	field_1d8		
+dbgraphics	0x1dc	0x1dc	i32	field_1dc		
+dbgraphics	0x1e0	0x1e0	i32	field_1e0		
+dbgraphics	0x1e4	0x1e4	i32	field_1e4		
+dbgraphics	0x1e8	0x1e8	bool	field_1e8		
+dbgraphics	0x1e9	0x1e9	bool	field_1e9		
+dbgraphics	0x1ea	0x1ea	pad[2]	pad_1ea		
+dbgraphics	0x1ec	0x1ec	i32	field_1ec		
+dbgraphics	0x1f0	0x1f0	i32	field_1f0		
+dbgraphics	0x1f4	0x1f4	i32	field_1f4		
+dbgraphics	0x1f8	0x1f8	bool	field_1f8		
+dbgraphics	0x1f9	0x1f9	pad[3]	pad_1f9		
+dbgraphics	0x1fc	0x1fc	i32	field_1fc		
+dbgraphics	0x200	0x200	i32	field_200		
+dbgraphics	0x204	0x204	i32	field_204		
+dbgraphics	0x208	0x208	i32	field_208		
+dbgraphics	0x20c	0x20c	i32	field_20c		
+dbgraphics	0x210	0x210	bool	field_210		
+dbgraphics	0x211	0x211	bool	field_211		
+dbgraphics	0x212	0x212	pad[2]	pad_212		
+dbgraphics	0x214	0x214	i32	field_214		
+dbgraphics	0x218	0x218	i32	field_218		
+dbgraphics	0x21c	0x21c	i32	field_21c		
+dbgraphics	0x220	0x220	bool	field_220		
+dbgraphics	0x221	0x221	pad[3]	pad_221		
+dbgraphics	0x224	0x224	i32	field_224		
+dbgraphics	0x228	0x228	i32	field_228		
+dbgraphics	0x22c	0x22c	i32	field_22c		
+dbgraphics	0x230	0x230	i32	field_230		
+dbgraphics	0x234	0x234	i32	field_234		
+dbgraphics	0x238	0x238	bool	field_238		
+dbgraphics	0x239	0x239	bool	field_239		
+dbgraphics	0x23a	0x23a	pad[2]	pad_23a		
+dbgraphics	0x23c	0x23c	i32	field_23c		
+dbgraphics	0x240	0x240	i32	field_240		
+dbgraphics	0x244	0x244	i32	field_244		
+dbgraphics	0x248	0x248	bool	field_248		
+dbgraphics	0x249	0x249	pad[3]	pad_249		
+dbgraphics	0x24c	0x24c	i32	field_24c		
+dbgraphics	0x250	0x250	i32	field_250		
+dbgraphics	0x254	0x254	i32	field_254		
+dbgraphics	0x258	0x258	i32	field_258		
+dbgraphics	0x25c	0x25c	i32	field_25c		
+dbgraphics	0x260	0x260	bool	field_260		
+dbgraphics	0x261	0x261	bool	field_261		
+dbgraphics	0x262	0x262	pad[2]	pad_262		
+dbgraphics	0x264	0x264	i32	field_264		
+dbgraphics	0x268	0x268	i32	field_268		
+dbgraphics	0x26c	0x26c	i32	field_26c		
+dbgraphics	0x270	0x270	bool	field_270		
+dbgraphics	0x271	0x271	pad[3]	pad_271		
+dbgraphics	0x274	0x274	i32	field_274		
+dbgraphics	0x278	0x278	i32	field_278		
+dbgraphics	0x27c	0x27c	i32	field_27c		
+dbgraphics	0x280	0x280	i32	field_280		
+dbgraphics	0x284	0x284	i32	field_284		
+dbgraphics	0x288	0x288	bool	field_288		
+dbgraphics	0x289	0x289	pad[3]	pad_289		
+dbgraphics	0x28c	0x28c	i32	field_28c		
+dbgraphics	0x290	0x290	bool	field_290		
+dbgraphics	0x291	0x291	pad[3]	pad_291		
+dbgraphics	0x294	0x294	i32	field_294		
+dbgraphics	0x298	0x298	i32	field_298		
+dbgraphics	0x29c	0x29c	i32	field_29c		
+dbgraphics	0x2a0	0x2a0	i32	field_2a0		
+dbgraphics	0x2a4	0x2a4	i32	field_2a4		
+dbgraphics	0x2a8	0x2a8	i32	field_2a8		
+dbgraphics	0x2ac	0x2ac	i32	field_2ac		
+dbgraphics	0x2b0	0x2b0	bool	field_2b0		
+dbgraphics	0x2b1	0x2b1	pad[3]	pad_2b1		
+dbgraphics	0x2b4	0x2b4	f32	field_2b4		
+dbgraphics	0x2b8	0x2b8	i32	field_2b8		
+dbgraphics	0x2bc	0x2bc	f32	field_2bc		
+dbgraphics	0x2c0	0x2c0	i32	field_2c0		
+dbgraphics	0x2c4	0x2c4	i32	field_2c4		
+dbgraphics	0x2c8	0x2c8	bool	field_2c8		
+dbgraphics	0x2c9	0x2c9	pad[3]	pad_2c9		
+dbmusic	0x0	0x0	char[100]	name		the converter's log prints it
+dbmusic	0x64	0x64	f32	field_64		
+dbmusic	0x68	0x68	f32	field_68		
+dbmusic	0x6c	0x6c	char[52]	file		the name ee:4d4022 opens
+dbmusic	0xa0	0xa0	i32	field_a0		
+dbmusic	0xa4	0xa4	f32	field_a4		
+dbmusic	0xa8	0xa8	f32	field_a8		
+dbmusic	0xac	0xac	f32	field_ac		
+dbmusic	0xb0	0xb0	i32	field_b0		
+dbmusic	0xb4	0xb4	bool	field_b4		
+dbmusic	0xb5	0xb5	bool	field_b5		
+dbmusic	0xb6	0xb6	bool	field_b6		
+dbmusic	0xb7	0xb7	bool	field_b7		
+dbmusic	0xb8	0xb8	bool	field_b8		
+dbmusic	0xb9	0xb9	bool	field_b9		
+dbmusic	0xba	0xba	bool	field_ba		
+dbmusic	0xbb	0xbb	bool	field_bb		
+dbmusic	0xbc	0xbc	bool	field_bc		
+dbmusic	0xbd	0xbd	bool	field_bd		
+dbmusic	0xbe	0xbe	bool	field_be		
+dbmusic	0xbf	0xbf	bool	field_bf		
+dbmusic	0xc0	0xc0	bool	field_c0		
+dbmusic	0xc1	0xc1	bool	field_c1		
+dbmusic	0xc2	0xc2	bool	field_c2		
+dbmusic	0xc3	0xc3	pad[1]	pad_c3		
+dbobjects	0x0	0x0	char[100]	name		the converter's log prints it
+dbobjects	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbobjects	0x68	0x68	i32	family	dbfamily.index	the row of the damage table for what hits it: ee:407089, ee:61b677
+dbobjects	0x6c	0x6c	i32	field_6c		
+dbobjects	0x70	0x70	i32	epoch		the tech's, read over it when it has one (ee:61c35b)
+dbobjects	0x74	0x74	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbobjects	0x78	0x78	i32	hit_points		"Base Hit Points", ee:5eb579
+dbobjects	0x7c	0x7c	i32	field_7c		
+dbobjects	0x80	0x80	f32	min_range		"Min Range", ee:5eb579
+dbobjects	0x84	0x84	f32	range		"Base Range", ee:5eb579
+dbobjects	0x88	0x88	f32	line_of_sight		"LOS", ee:5eb579; the constructor caps it (ee:61c35b)
+dbobjects	0x8c	0x8c	f32	reload_time		"Base Reload Time", ee:5eb579; seconds, kept in ms
+dbobjects	0x90	0x90	f32	area_effect		"Base Area Effect", ee:5eb579
+dbobjects	0x94	0x94	f32	speed		"Max Vel", ee:5eb579; shown as Speed (ee:626e74)
+dbobjects	0x98	0x98	f32	acceleration		"Base Accel", ee:5eb579
+dbobjects	0x9c	0x9c	f32	angular_acceleration		"Ang Accel", ee:5eb579
+dbobjects	0xa0	0xa0	f32	max_angular_velocity		"Max Ang Vel", ee:5eb579
+dbobjects	0xa4	0xa4	f32	turret_max_angular_velocity		"Base Turret MaxAV", ee:5eb579
+dbobjects	0xa8	0xa8	bool	field_a8		
+dbobjects	0xa9	0xa9	pad[3]	pad_a9		
+dbobjects	0xac	0xac	i32	flight_time		"Base Flight Time", ee:5eb579; seconds, kept in ms
+dbobjects	0xb0	0xb0	f32	field_b0		
+dbobjects	0xb4	0xb4	f32	field_b4		
+dbobjects	0xb8	0xb8	bool	field_b8		
+dbobjects	0xb9	0xb9	pad[3]	pad_b9		
+dbobjects	0xbc	0xbc	i32	field_bc		
+dbobjects	0xc0	0xc0	i32	attack		shown as Attack: ee:62695f case 1, ee:626e74
+dbobjects	0xc4	0xc4	i32	armor_shock		shown as Shock: ee:627942, ee:62695f case 7
+dbobjects	0xc8	0xc8	i32	armor_arrow		shown as Arrow: ee:627942, ee:62695f case 2
+dbobjects	0xcc	0xcc	i32	armor_pierce		shown as Pierce: ee:627942, ee:62695f case 6
+dbobjects	0xd0	0xd0	i32	armor_gun		shown as Gun: ee:627942, ee:62695f case 3
+dbobjects	0xd4	0xd4	i32	armor_laser		shown as Laser: ee:627942, ee:62695f case 4
+dbobjects	0xd8	0xd8	i32	armor_missile		shown as Missile: ee:627942, ee:62695f case 5
+dbobjects	0xdc	0xdc	i32	field_dc	dbobjects.index	the object at row+0xdc, looked up by ee:62188d
+dbobjects	0xe0	0xe0	i32	ammo_type		"Ammo Type", ee:5eb579; the column of the damage table for what it hits: ee:407089
+dbobjects	0xe4	0xe4	bool	in_game		the converter's log prints it as InGame; ee:62188d skips the row when it's 0
+dbobjects	0xe5	0xe5	pad[3]	pad_e5		
+dbobjects	0xe8	0xe8	f32	field_e8		
+dbobjects	0xec	0xec	char[52]	field_ec		copied by ee:61c35b
+dbobjects	0x120	0x120	i32	class_type		which EEUnitClass is made for it: the switch in ee:62188d
+dbobjects	0x124	0x124	i32	field_124		
+dbobjects	0x128	0x128	i32	button	dbbuttons.index	ee:5bb037 looks it up
+dbobjects	0x12c	0x12c	i32	graphic	dbgraphics.index	ee:406a4f looks it up
+dbobjects	0x130	0x130	f32	field_130		
+dbobjects	0x134	0x134	f32	field_134		
+dbobjects	0x138	0x138	f32	field_138		
+dbobjects	0x13c	0x13c	f32	field_13c		
+dbobjects	0x140	0x140	f32	field_140		
+dbobjects	0x144	0x144	f32	field_144		
+dbobjects	0x148	0x148	f32	field_148		
+dbobjects	0x14c	0x14c	f32	field_14c		
+dbobjects	0x150	0x150	i32	field_150	dbsounds.index	ee:405a58 looks it up
+dbobjects	0x154	0x154	i32	field_154	dbsounds.index	ee:405a58 looks it up
+dbobjects	0x158	0x158	i32	field_158	dbsounds.index	ee:405a58 looks it up
+dbobjects	0x15c	0x15c	i32	field_15c	dbsounds.index	ee:405a58 looks it up
+dbobjects	0x160	0x160	i32	field_160	dbsounds.index	ee:405a58 looks it up
+dbobjects	0x164	0x164	i32	field_164	dbsounds.index	ee:405a58 looks it up
+dbobjects	0x168	0x168	i32	repair_rate		"Base Repair Rate", ee:5eb579
+dbobjects	0x16c	0x16c	i32	field_16c		
+dbobjects	0x170	0x170	i32	field_170		
+dbobjects	0x174	0x174	i32	field_174		
+dbobjects	0x178	0x178	i32	field_178		
+dbobjects	0x17c	0x17c	i32	field_17c		
+dbobjects	0x180	0x180	i32	field_180		
+dbobjects	0x184	0x184	i32	field_184		
+dbobjects	0x188	0x188	i32	field_188		
+dbobjects	0x18c	0x18c	i32	field_18c		
+dbobjects	0x190	0x190	i32	field_190		
+dbobjects	0x194	0x194	i32	field_194		
+dbobjects	0x198	0x198	i32	field_198		
+dbobjects	0x19c	0x19c	f32	field_19c		
+dbobjects	0x1a0	0x1a0	bool	field_1a0		
+dbobjects	0x1a1	0x1a1	pad[3]	pad_1a1		
+dbobjects	0x1a4	0x1a4	i32	field_1a4		
+dbobjects	0x1a8	0x1a8	f32	field_1a8		
+dbobjects	0x1ac	0x1ac	i32	field_1ac		
+dbobjects	0x1b0	0x1b0	i32	field_1b0		
+dbobjects	0x1b4	0x1b4	bool	field_1b4		
+dbobjects	0x1b5	0x1b5	bool	field_1b5		
+dbobjects	0x1b6	0x1b6	bool	field_1b6		
+dbobjects	0x1b7	0x1b7	bool	field_1b7		
+dbobjects	0x1b8	0x1b8	bool	field_1b8		
+dbobjects	0x1b9	0x1b9	bool	field_1b9		
+dbobjects	0x1ba	0x1ba	bool	field_1ba		
+dbobjects	0x1bb	0x1bb	bool	field_1bb		
+dbobjects	0x1bc	0x1bc	bool	field_1bc		
+dbobjects	0x1bd	0x1bd	pad[3]	pad_1bd		
+dbobjects	0x1c0	0x1c0	i32	leadership		shown as Leadership: ee:627942, ee:62695f case 10
+dbobjects	0x1c4	0x1c4	i32	field_1c4		
+dbobjects	0x1c8	0x1c8	bool	field_1c8		
+dbobjects	0x1c9	0x1c9	bool	field_1c9		
+dbobjects	0x1ca	0x1ca	pad[2]	pad_1ca		
+dbobjects	0x1cc	0x1cc	f32	field_1cc		
+dbobjects	0x1d0	0x1d0	i32	field_1d0		
+dbobjects	0x1d4	0x1d4	f32	field_1d4		
+dbobjects	0x1d8	0x1d8	i32	name_string	language	EEUnitClass+0x560, a string of Language.dll
+dbobjects	0x1dc	0x1dc	i32	field_1dc		
+dbobjects	0x1e0	0x1e0	i32	healing_points		"Base Healing Pts", ee:5eb579
+dbobjects	0x1e4	0x1e4	i32	field_1e4		
+dbobjects	0x1e8	0x1e8	bool	field_1e8		
+dbobjects	0x1e9	0x1e9	bool	field_1e9		
+dbobjects	0x1ea	0x1ea	bool	field_1ea		
+dbobjects	0x1eb	0x1eb	pad[1]	pad_1eb		
+dbobjects	0x1ec	0x1ec	i32	field_1ec		
+dbobjects	0x1f0	0x1f0	bool	fire_while_moving		"Fire While Moving", ee:5eb579
+dbobjects	0x1f1	0x1f1	pad[3]	pad_1f1		
+dbobjects	0x1f4	0x1f4	f32	field_1f4		
+dbobjects	0x1f8	0x1f8	f32	field_1f8		
+dbobjects	0x1fc	0x1fc	i32	field_1fc		
+dbobjects	0x200	0x200	f32	outer_collision_sphere		"Outer Coll Sphere", ee:5eb579
+dbobjects	0x204	0x204	f32	inner_collision_sphere		"Inner Coll Sphere", ee:5eb579
+dbobjects	0x208	0x208	bool	field_208		
+dbobjects	0x209	0x209	bool	field_209		
+dbobjects	0x20a	0x20a	pad[2]	pad_20a		
+dbobjects	0x20c	0x20c	f32	missile_delay_time		"Missle Delay Time", ee:5eb579; seconds, kept in ms
+dbobjects	0x210	0x210	f32	field_210		
+dbobjects	0x214	0x214	i32	ammunition		"Ammunition", ee:5eb579
+dbobjects	0x218	0x218	bool	field_218		
+dbobjects	0x219	0x219	bool	field_219		
+dbobjects	0x21a	0x21a	bool	affected_by_gravity		"Affected by Grav", ee:5eb579
+dbobjects	0x21b	0x21b	bool	shoots_high		"Shoots High", ee:5eb579
+dbobjects	0x21c	0x21c	i32	field_21c		
+dbobjects	0x220	0x220	i32	field_220		
+dbobjects	0x224	0x224	i32	field_224		
+dbobjects	0x228	0x228	i32	field_228		
+dbobjects	0x22c	0x22c	i32	field_22c		
+dbobjects	0x230	0x230	i32	field_230		
+dbobjects	0x234	0x234	bool	field_234		
+dbobjects	0x235	0x235	pad[3]	pad_235		
+dbobjects	0x238	0x238	i32	upgrade	dbupgrade.index	the EEUCUpgradeTable it gets: ee:61c35b, ee:8d202c
+dbobjects	0x23c	0x23c	i32	conversion_percent		"Cnvert %% per sec", ee:5eb579
+dbobjects	0x240	0x240	f32	field_240		
+dbobjects	0x244	0x244	bool	field_244		
+dbobjects	0x245	0x245	bool	field_245		
+dbobjects	0x246	0x246	bool	field_246		
+dbobjects	0x247	0x247	bool	field_247		
+dbobjects	0x248	0x248	bool	field_248		
+dbobjects	0x249	0x249	bool	field_249		
+dbobjects	0x24a	0x24a	pad[2]	pad_24a		
+dbobjects	0x24c	0x24c	i32	field_24c	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x250	0x250	i32	field_250	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x254	0x254	i32	field_254	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x258	0x258	i32	field_258	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x25c	0x25c	i32	field_25c	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x260	0x260	i32	field_260	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x264	0x264	i32	field_264	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x268	0x268	i32	field_268	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x26c	0x26c	i32	field_26c	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x270	0x270	i32	field_270	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x274	0x274	i32	field_274	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x278	0x278	i32	field_278	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x27c	0x27c	i32	field_27c	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x280	0x280	i32	field_280	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x284	0x284	i32	field_284	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x288	0x288	i32	field_288	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x28c	0x28c	i32	field_28c	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x290	0x290	i32	field_290	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x294	0x294	i32	field_294	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x298	0x298	i32	field_298	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x29c	0x29c	i32	field_29c	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x2a0	0x2a0	i32	field_2a0	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x2a4	0x2a4	i32	field_2a4	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x2a8	0x2a8	i32	field_2a8	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x2ac	0x2ac	i32	field_2ac	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x2b0	0x2b0	i32	field_2b0	dbgfxeffects.index	ee:404c83 looks it up
+dbobjects	0x2b4	0x2b4	i32	field_2b4		
+dbobjects	0x2b8	0x2b8	i32	field_2b8		
+dbobjects	0x2bc	0x2bc	i32	field_2bc		
+dbobjects	0x2c0	0x2c0	i32	field_2c0		
+dbobjects	0x2c4	0x2c4	i32	field_2c4		
+dbobjects	0x2c8	0x2c8	f32	field_2c8		
+dbobjects	0x2cc	0x2cc	i32	field_2cc		
+dbobjects	0x2d0	0x2d0	i32	field_2d0		
+dbobjects	0x2d4	0x2d4	i32	field_2d4		
+dbobjects	0x2d8	0x2d8	i32	field_2d8		
+dbobjects	0x2dc	0x2dc	bool	field_2dc		
+dbobjects	0x2dd	0x2dd	bool	field_2dd		
+dbobjects	0x2de	0x2de	bool	field_2de		
+dbobjects	0x2df	0x2df	bool	field_2df		
+dbobjects	0x2e0	0x2e0	bool	field_2e0		
+dbobjects	0x2e1	0x2e1	bool	field_2e1		
+dbobjects	0x2e2	0x2e2	bool	field_2e2		
+dbobjects	0x2e3	0x2e3	bool	field_2e3		
+dbobjects	0x2e4	0x2e4	bool	field_2e4		
+dbobjects	0x2e5	0x2e5	bool	field_2e5		
+dbobjects	0x2e6	0x2e6	bool	field_2e6		
+dbobjects	0x2e7	0x2e7	bool	field_2e7		
+dbobjects	0x2e8	0x2e8	bool	field_2e8		
+dbobjects	0x2e9	0x2e9	bool	field_2e9		
+dbobjects	0x2ea	0x2ea	bool	field_2ea		
+dbobjects	0x2eb	0x2ec	bool	field_2eb		
+dbobjects	0x2ec	0x2ed	bool	field_2ec		
+dbobjects	0x2ed	-	pad[3]	pad_2ed		
+dbobjects	-	0x2ee	pad[2]	pad_aoc_2ee		
+dbobjects	0x2f0	0x2f0	i32	field_2f0		
+dbobjects	0x2f4	0x2f4	i32	field_2f4		
+dbobjects	0x2f8	0x2f8	i32	field_2f8		
+dbobjects	0x2fc	0x2fc	i32	field_2fc		
+dbobjects	0x300	0x300	i32	field_300		
+dbobjects	0x304	0x304	i32	field_304		
+dbobjects	0x308	0x308	i32	field_308		
+dbobjects	0x30c	0x30c	f32	carry_amount		"Base Carry Ammt", ee:5eb579
+dbobjects	0x310	0x310	i32	field_310		
+dbobjects	0x314	0x314	i32	max_objects_carried		"Base Max Obj Carry", ee:5eb579
+dbobjects	0x318	0x318	bool	field_318		
+dbobjects	0x319	0x319	bool	field_319		
+dbobjects	0x31a	0x31a	bool	build_on_elevation		"Base Build On Elev", ee:5eb579
+dbobjects	0x31b	0x31b	pad[1]	pad_31b		
+dbobjects	0x31c	0x31c	i32	field_31c		
+dbobjects	0x320	0x320	i32	field_320		
+dbobjects	0x324	0x324	i32	field_324	dbobjects.index	the object at row+0x324, looked up by ee:62188d
+dbobjects	0x328	0x328	i32	field_328	dbobjects.index	the object at row+0x328, looked up by ee:62188d
+dbobjects	0x32c	0x32c	i32	field_32c		
+dbobjects	0x330	0x330	i32	field_330		
+dbobjects	0x334	0x334	i32	field_334		
+dbobjects	0x338	0x338	i32	field_338		
+dbobjects	0x33c	0x33c	i32	field_33c		
+dbobjects	0x340	0x340	i32	field_340	language	by its values, all strings of Language.dll
+dbobjects	0x344	0x344	i32	field_344		
+dbobjects	0x348	0x348	i32	field_348		
+dbobjects	0x34c	0x34c	i32	field_34c		
+dbobjects	0x350	0x350	i32	field_350		
+dbobjects	0x354	0x354	f32	field_354		
+dbobjects	0x358	0x358	f32	field_358		
+dbobjects	0x35c	0x35c	f32	field_35c		
+dbobjects	0x360	0x360	f32	field_360		
+dbobjects	0x364	0x364	f32	field_364		
+dbobjects	0x368	0x368	f32	field_368		
+dbobjects	0x36c	0x36c	bool	field_36c		
+dbobjects	0x36d	0x36d	pad[3]	pad_36d		
+dbobjects	0x370	0x370	i32	field_370		
+dbobjects	0x374	0x374	i32	build_tech_count		the converter's log prints it: BldTechArray[n]
+dbobjects	0x378	0x378	i32	tech	dbtechtree.id	the converter's log prints it as TechID; 100000 is none (ee:61c35b)
+dbobjects	0x37c	0x37c	bool	field_37c		
+dbobjects	0x37d	0x37d	bool	field_37d		
+dbobjects	0x37e	0x37e	bool	field_37e		
+dbobjects	0x37f	0x37f	bool	field_37f		
+dbobjects	0x380	0x380	bool	field_380		
+dbobjects	0x381	0x382	bool	field_381		
+dbobjects	0x382	-	pad[2]	pad_382		
+dbobjects	-	0x383	pad[1]	pad_aoc_383		
+dbobjects	0x384	0x384	i32	field_384	dbobjects.index	the object at row+0x384, looked up by ee:62188d
+dbobjects	0x388	0x388	i32	power		shown as Power on what has no flight time: ee:627942, ee:62695f case 8, ee:626e74
+dbobjects	0x38c	0x38c	i32	field_38c		
+dbobjects	0x390	0x390	i32	behavior	dbunitbehavior.index	ee:61c35b, ee:8d2044
+dbobjects	0x394	0x394	i32	field_394		
+dbobjects	0x398	0x398	f32	field_398		
+dbobjects	0x39c	0x39c	f32	field_39c		
+dbobjects	0x3a0	0x3a0	f32	field_3a0		
+dbobjects	0x3a4	0x3a4	f32	field_3a4		
+dbobjects	0x3a8	0x3a8	f32	field_3a8		
+dbobjects	0x3ac	0x3ac	bool	field_3ac		
+dbobjects	0x3ad	0x3ad	bool	field_3ad		
+dbobjects	0x3ae	0x3ae	bool	field_3ae		
+dbobjects	0x3af	0x3af	bool	field_3af		
+dbobjects	0x3b0	0x3b0	bool	field_3b0		
+dbobjects	0x3b1	0x3b1	char[100]	field_3b1		a string; nothing found that reads it
+dbobjects	0x415	0x415	char[100]	field_415		a string; nothing found that reads it
+dbobjects	0x479	0x479	pad[3]	pad_479		
+dbobjects	0x47c	0x484	i32[200]	build_techs	dbtechtree.id	the converter's log prints them as BldTechArray; the first build_tech_count count
+dbobjects	-	0x2eb	bool	field_aoc_2eb		
+dbobjects	-	0x381	bool	field_aoc_381		
+dbobjects	-	0x47c	i32	field_aoc_47c		
+dbobjects	-	0x480	i32	field_aoc_480		
+dbobjects	-	0x7a4	bool	field_aoc_7a4		
+dbobjects	-	0x7a5	pad[3]	pad_aoc_7a5		
+dbpremadecivs	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbpremadecivs	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbpremadecivs	0x8	0x8	char[100]	name		the converter's log prints it
+dbpremadecivs	0x6c	0x6c	i32	checksum		ee:66987e compares it with a sum over the .civ file
+dbpremadecivs	0x70	0x70	i32	name_string	language	ee:66987e; by its values, all strings of Language.dll
+dbpremadecivs	0x74	0x74	i32	epochs_string	language	by its values, all strings of Language.dll
+dbrandommap	0x0	0x0	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbrandommap	0x4	0x4	i32	field_4		
+dbrandommap	0x8	0x8	char[100]	name		the converter's log prints it
+dbrandommap	0x6c	0x6c	i32	field_6c		
+dbrandommap	0x70	0x70	i32	field_70		
+dbrandommap	0x74	0x74	i32	field_74		
+dbrandommap	0x78	0x78	i32	field_78		
+dbrandommap	0x7c	0x7c	i32	field_7c		
+dbrandommap	0x80	0x80	i32	field_80		
+dbsounds	0x0	0x0	char[100]	name		the converter's log prints it
+dbsounds	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbsounds	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbsounds	0x6c	0x6c	i32	field_6c		
+dbsounds	0x70	0x70	i32	field_70		
+dbsounds	0x74	0x74	i32	field_74		
+dbsounds	0x78	0x78	bool	field_78		
+dbsounds	0x79	0x79	pad[3]	pad_79		
+dbsounds	0x7c	0x7c	i32	field_7c		
+dbsounds	0x80	0x80	i32	field_80		
+dbstartingresources	0x0	0x0	char[100]	name		the converter's log prints it
+dbstartingresources	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbstartingresources	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbstartingresources	0x6c	0x6c	i32	name_string	language	ee:5ce77d
+dbstartingresources	0x70	0x70	i32	food		ee:4d4bc3; the player's resources in order: ee:52599b
+dbstartingresources	0x74	0x74	i32	wood		ee:4d4bc3; the player's resources in order: ee:52599b
+dbstartingresources	0x78	0x78	i32	stone		ee:4d4bc3; the player's resources in order: ee:52599b
+dbstartingresources	0x7c	0x7c	i32	gold		ee:4d4bc3; the player's resources in order: ee:52599b
+dbstartingresources	0x80	0x80	i32	iron		ee:4d4bc3; the player's resources in order: ee:52599b
+dbtechtree	0x0	0x0	char[100]	name		the converter's log prints it
+dbtechtree	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbtechtree	0x68	0x68	i32	id		what the converter's log prints as Value and everything refers to; ee:4019a1 finds a tech by it. An epoch's row holds the epoch
+dbtechtree	0x6c	0x6c	i32	from_epoch		the converter's log: From(0 to 14)
+dbtechtree	0x70	0x70	i32	to_epoch		the converter's log: From(0 to 14)
+dbtechtree	0x74	0x74	i32	event	dbevents.row	fired when it's done: ee:5bf168
+dbtechtree	0x78	0x78	i32	field_78		
+dbtechtree	0x7c	0x7c	i32	cost_wood		ee:5be8b4 by the resource, named in ee:5be9f9
+dbtechtree	0x80	0x80	i32	cost_stone		ee:5be8b4 by the resource, named in ee:5be9f9
+dbtechtree	0x84	0x84	i32	field_84		
+dbtechtree	0x88	0x88	i32	cost_gold		ee:5be8b4 by the resource, named in ee:5be9f9
+dbtechtree	0x8c	0x8c	i32	field_8c		
+dbtechtree	0x90	0x90	i32	cost_iron		ee:5be8b4 by the resource, named in ee:5be9f9
+dbtechtree	0x94	0x94	i32	cost_food		ee:5be8b4 by the resource, named in ee:5be9f9
+dbtechtree	0x98	0x98	i32	field_98		
+dbtechtree	0x9c	0x9c	i32	field_9c	dbtechtree.id	ee:5bbc04 follows it with the tech
+dbtechtree	0xa0	0xa0	i32	field_a0	dbtechtree.id	ee:5bbc04 follows it with the tech
+dbtechtree	0xa4	0xa4	i32	field_a4	dbtechtree.id	beside the two above in the node (ee:5bec77)
+dbtechtree	0xa8	0xa8	i32	field_a8	dbtechtree.id	ee:5bbc04 follows it with the tech
+dbtechtree	0xac	0xac	i32	object	dbobjects.index	what the tech makes: ee:5bf168 when 0xb4 is set
+dbtechtree	0xb0	0xb0	i32	button	dbbuttons.index	ee:5bb037; the converter's log prints it as Button
+dbtechtree	0xb4	0xb4	bool	makes_object		ee:5bf168 loads the object only then
+dbtechtree	0xb5	0xb5	bool	field_b5		
+dbtechtree	0xb6	0xb6	pad[2]	pad_b6		
+dbtechtree	0xb8	0xb8	i32	name_string	language	by its values, all strings of Language.dll
+dbtechtree	0xbc	0xbc	i32	field_bc		
+dbtechtree	0xc0	0xc0	i32	field_c0		
+dbtechtree	0xc4	0xc4	i32	field_c4		
+dbtechtree	0xc8	0xc8	i32	field_c8		
+dbtechtree	0xcc	0xcc	i32	field_cc		
+dbtechtree	0xd0	0xd0	i32	field_d0		
+dbtechtree	0xd4	0xd4	i32	field_d4		
+dbtechtree	0xd8	0xd8	i32	field_d8		
+dbtechtree	0xdc	0xdc	i32	field_dc		
+dbtechtree	0xe0	0xe0	i32	field_e0		
+dbtechtree	0xe4	0xe4	f32	field_e4		
+dbtechtree	0xe8	0xe8	f32	field_e8		
+dbtechtree	0xec	0xec	f32	field_ec		
+dbtechtree	0xf0	0xf0	f32	field_f0		
+dbtechtree	0xf4	0xf4	bool	field_f4		
+dbtechtree	0xf5	0xf5	bool	field_f5		
+dbtechtree	0xf6	-	pad[2]	pad_f6		
+dbtechtree	0xf8	0xfc	i32	field_f8		
+dbtechtree	0xfc	0x100	i32	field_fc		
+dbtechtree	0x100	0x104	i32	field_100		
+dbtechtree	0x104	0x108	i32	field_104		
+dbtechtree	-	0xf6	bool	field_aoc_f6		
+dbtechtree	-	0xf7	bool	field_aoc_f7		
+dbtechtree	-	0xf8	bool	field_aoc_f8		
+dbtechtree	-	0xf9	bool	field_aoc_f9		
+dbtechtree	-	0xfa	bool	field_aoc_fa		
+dbtechtree	-	0xfb	pad[1]	pad_aoc_fb		
+dbterrain	0x0	0x0	char[100]	name		the converter's log prints it
+dbterrain	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbterrain	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbterrain	0x6c	0x6c	i32	field_6c		
+dbterrain	0x70	0x70	i32	name_string	language	by its values, all strings of Language.dll
+dbterrain	0x74	0x74	i32	field_74		
+dbterrain	0x78	0x78	i32	field_78		
+dbterrain	0x7c	0x7c	i32	field_7c		
+dbterrain	0x80	0x80	i32	field_80		
+dbterrain	0x84	0x84	bool	field_84		
+dbterrain	0x85	0x85	bool	field_85		
+dbterrain	0x86	0x86	bool	field_86		
+dbterrain	0x87	0x87	pad[1]	pad_87		
+dbterrain	0x88	0x88	i32	field_88		
+dbterrain	0x8c	0x8c	i32[3]	range_first		ee:4d54a0 lists every number from each to its range_last
+dbterrain	0x98	0x98	i32[3]	range_last		ee:4d54a0
+dbterrain	0xa4	0xa4	i32	field_a4		
+dbterrain	0xa8	0xa8	i32	field_a8		
+dbterrain	0xac	0xac	i32	field_ac		
+dbterrain	0xb0	0xb0	i32[3]	color		ee:4d54a0: to floats, times one factor
+dbterrain	0xbc	0xbc	i32	field_bc		
+dbterrain	0xc0	0xc0	f32	field_c0		
+dbterrain	0xc4	0xc4	f32	field_c4		
+dbterrain	0xc8	0xc8	bool	field_c8		
+dbterrain	0xc9	0xc9	bool	field_c9		
+dbterrain	0xca	0xca	bool	field_ca		
+dbterrain	0xcb	0xcb	bool	field_cb		
+dbterraingraytextures	0x0	0x0	char[100]	name		the converter's log prints it
+dbterraingraytextures	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbterraingraytextures	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbterraingraytextures	0x6c	0x6c	i32[3]	color		as in dbterrain, whose colours it repeats
+dbterraintype	0x0	0x0	char[100]	name		the converter's log prints it
+dbterraintype	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbterraintype	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbterraintype	0x6c	0x6c	i32	field_6c		
+dbterraintype	0x70	0x70	i32	field_70		
+dbterraintype	0x74	0x74	i32	name_string	language	by its values, all strings of Language.dll
+dbterraintype	0x78	0x78	i32	field_78		
+dbterraintype	0x7c	0x7c	bool	field_7c		
+dbterraintype	0x7d	0x7d	pad[3]	pad_7d		
+dbuiback	0x0	0x0	char[100]	name		the converter's log prints it
+dbuiback	0x64	0x64	char[100]	texture_file		lle:10063cf0; GetTextureFile, lle:10010457
+dbuiback	0xc8	0xc8	f32	field_c8		
+dbuiback	0xcc	0xcc	f32	field_cc		
+dbuiback	0xd0	0xd0	f32	field_d0		
+dbuiback	0xd4	0xd4	f32	field_d4		
+dbuiback	0xd8	0xd8	i32	field_d8		
+dbuiback	0xdc	0xdc	i32	field_dc		
+dbuiback	0xe0	0xe0	f32	opacity		lle:10063cf0; GetOpacity, lle:10004179
+dbuiback	0xe4	0xe4	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbuiback	0xe8	0xe8	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbuiback	0xec	0xec	i32	form	dbuiforms.index	lle:10063cf0
+dbuiback	0xf0	0xf0	i32	field_f0		
+dbuiback	0xf4	0xf4	i32	field_f4		
+dbuiback	0xf8	0xf8	i32	field_f8		
+dbuiback	0xfc	0xfc	i32	field_fc		
+dbuiback	0x100	0x100	i32	background_type		lle:10063cf0; GetBackgroundType, lle:1000c15c
+dbuiback	0x104	0x104	i32	field_104		
+dbuiback	0x108	0x108	i32	field_108		
+dbuiback	0x10c	0x10c	i32	field_10c		
+dbuiback	0x110	0x110	i32	field_110		
+dbuiback	0x114	0x114	i32	field_114		
+dbuiback	0x118	0x118	i32	field_118		
+dbuiback	0x11c	0x11c	i32	draw_priority		lle:10063cf0; GetDrawPriority, lle:1000b349
+dbuiback	0x120	0x120	i32[3]	color		lle:10063cf0; GetColor, lle:100123e1
+dbuiback	0x12c	0x12c	bool	visible		lle:10063cf0; GetVisible, lle:10010469
+dbuiback	0x12d	0x12d	bool	has_alpha		lle:10063cf0; GetHasAlpha, lle:1001044f
+dbuiback	0x12e	0x12e	bool	attribute1		lle:10063cf0; GetAttribute1, lle:10010443
+dbuiback	0x12f	0x12f	bool	attribute2		lle:10063cf0; GetAttribute2, lle:10010447
+dbuiback	0x130	0x130	bool	attribute3		lle:10063cf0; GetAttribute3, lle:1001044b
+dbuiback	0x131	0x131	pad[3]	pad_131		
+dbuicontrolevents	0x0	0x0	char[100]	name		the converter's log prints it
+dbuicontrolevents	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbuicontrolevents	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbuicontrolevents	0x6c	0x6c	i32	control	dbuicontrols.row	lle:1006e612
+dbuicontrolevents	0x70	0x70	i32	field_70		
+dbuicontrols	0x0	0x0	char[100]	name		the converter's log prints it
+dbuicontrols	0x64	0x64	char[100]	normal_file		lle:10067fae; GetNormalFileName, lle:100107f3
+dbuicontrols	0xc8	0xc8	char[100]	pressed_file		lle:10067fae; GetPressedFileName, lle:1001080a
+dbuicontrols	0x12c	0x12c	char[100]	focused_file		lle:10067fae; GetFocusedFileName, lle:10010821
+dbuicontrols	0x190	0x190	char[100]	field_190		copied by lle:10067fae
+dbuicontrols	0x1f4	0x1f4	char[100]	field_1f4		copied by lle:10067fae
+dbuicontrols	0x258	0x258	f32	background_opacity		lle:10067fae; GetBackgroundOpacity, lle:10010838
+dbuicontrols	0x25c	0x25c	f32	text_box_opacity		lle:10067fae; GetTextBoxOpacity, lle:1001083f
+dbuicontrols	0x260	0x260	f32	scroll_bar_bg_opacity		lle:10067fae; GetScrollBarBgOpacity, lle:10010846
+dbuicontrols	0x264	0x264	i32	field_264		
+dbuicontrols	0x268	0x268	i32	field_268		
+dbuicontrols	0x26c	0x26c	i32	field_26c		
+dbuicontrols	0x270	0x270	i32	field_270		
+dbuicontrols	0x274	0x274	i32	field_274		
+dbuicontrols	0x278	0x278	f32	field_278		
+dbuicontrols	0x27c	0x27c	f32	field_27c		
+dbuicontrols	0x280	0x280	f32	field_280		
+dbuicontrols	0x284	0x284	f32	field_284		
+dbuicontrols	0x288	0x288	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbuicontrols	0x28c	0x28c	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbuicontrols	0x290	0x290	i32	form	dbuiforms.index	lle:10067fae, lle:10068525
+dbuicontrols	0x294	0x294	i32	group		lle:10067fae; GetGroup, lle:1000feeb
+dbuicontrols	0x298	0x298	i32	control_type		lle:10067fae; GetControlType, lle:1000e2da
+dbuicontrols	0x29c	0x29c	i32	form_index		lle:10067fae; GetFormIndex, lle:1000501d
+dbuicontrols	0x2a0	0x2a0	i32	border_thickness		lle:10067fae; GetBorderThickness, lle:1000f754
+dbuicontrols	0x2a4	0x2a4	i32	field_2a4		
+dbuicontrols	0x2a8	0x2a8	i32	field_2a8		
+dbuicontrols	0x2ac	0x2ac	i32	field_2ac		
+dbuicontrols	0x2b0	0x2b0	i32	field_2b0		
+dbuicontrols	0x2b4	0x2b4	i32[3]	background		lle:10067fae; GetBackground, lle:100107a4
+dbuicontrols	0x2c0	0x2c0	i32	field_2c0	language	by its values, all strings of Language.dll
+dbuicontrols	0x2c4	0x2c4	i32	field_2c4	language	by its values, all strings of Language.dll
+dbuicontrols	0x2c8	0x2c8	i32	font	dbuifonts.index	lle:10067fae; GetFontTableIndex, lle:1000f7bc
+dbuicontrols	0x2cc	0x2cc	i32[3]	text_foreground		lle:10067fae; GetTextForeground, lle:100107b7
+dbuicontrols	0x2d8	0x2d8	i32	field_2d8		
+dbuicontrols	0x2dc	0x2dc	i32	field_2dc		
+dbuicontrols	0x2e0	0x2e0	i32	field_2e0		
+dbuicontrols	0x2e4	0x2e4	i32	field_2e4		
+dbuicontrols	0x2e8	0x2e8	i32	field_2e8		
+dbuicontrols	0x2ec	0x2ec	i32[4]	pressed_texture_rect		lle:10067fae; GetPressedTextureRect, lle:10011653
+dbuicontrols	0x2fc	0x2fc	i32[4]	focused_texture_rect		lle:10067fae; GetFocusedTextureRect, lle:1001164f
+dbuicontrols	0x30c	0x30c	i32	field_30c		
+dbuicontrols	0x310	0x310	i32[3]	selected_list_box		lle:10067fae; GetSeletedListBox, lle:100107ca
+dbuicontrols	0x31c	0x31c	i32	field_31c		
+dbuicontrols	0x320	0x320	i32[3]	focused_line_color		lle:10067fae; GetFocusedLineColor, lle:100107dd
+dbuicontrols	0x32c	0x32c	i32	field_32c		
+dbuicontrols	0x330	0x330	i32	end_range		lle:10067fae; GetEndRange, lle:1000c931
+dbuicontrols	0x334	0x334	i32	current_range		lle:10067fae; GetCurrentRange, lle:1000c938
+dbuicontrols	0x338	0x338	i32	field_338		
+dbuicontrols	0x33c	0x33c	i32	field_33c	language	by its values, all strings of Language.dll
+dbuicontrols	0x340	0x340	i32	field_340		
+dbuicontrols	0x344	0x344	i32	field_344		
+dbuicontrols	0x348	0x348	i32	field_348		
+dbuicontrols	0x34c	0x34c	i32	field_34c		
+dbuicontrols	0x350	0x350	bool	is_visible		lle:10067fae; GetIsVisible, lle:10010877
+dbuicontrols	0x351	0x351	bool	start_checked		lle:10067fae; GetStartChecked, lle:1001087e
+dbuicontrols	0x352	0x352	bool	list_box_always_dirty		lle:10067fae; GetListBoxAlwaysDirty, lle:10010885
+dbuicontrols	0x353	0x353	bool	sort_list_box		lle:10067fae; GetSortListBox, lle:1001088c
+dbuicontrols	0x354	0x354	bool	focused_has_alpha		lle:10067fae; GetFocusedHasAlpha, lle:1001089a
+dbuicontrols	0x355	0x355	bool	pressed_has_alpha		lle:10067fae; GetPressedHasAlpha, lle:100108a1
+dbuicontrols	0x356	0x356	bool	normal_has_alpha		lle:10067fae; GetNormalHasAlpha, lle:100108a8
+dbuicontrols	0x357	0x357	bool	always_dirty		lle:10067fae; GetAlwaysDirty, lle:100108af
+dbuicontrols	0x358	0x358	bool	field_358		
+dbuicontrols	0x359	0x359	bool	field_359		
+dbuicontrols	0x35a	0x35a	bool	field_35a		
+dbuicontrols	0x35b	0x35b	pad[1]	pad_35b		
+dbuifonts	0x0	0x0	char[100]	name		the converter's log prints it
+dbuifonts	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbuifonts	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbuifonts	0x6c	0x6c	i32	face_string	language	lle:1006f039 loads the face's name from Language.dll
+dbuifonts	0x70	0x70	i32	field_70		
+dbuifonts	0x74	0x74	i32	field_74		
+dbuifonts	0x78	0x78	bool	field_78		
+dbuifonts	0x79	0x79	bool	field_79		
+dbuifonts	0x7a	0x7a	bool	field_7a		
+dbuifonts	0x7b	0x7b	bool	field_7b		
+dbuifonts	0x7c	0x7c	bool	field_7c		
+dbuifonts	0x7d	0x7d	pad[3]	pad_7d		
+dbuiformevents	0x0	0x0	char[100]	name		the converter's log prints it
+dbuiformevents	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbuiformevents	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbuiformevents	0x6c	0x6c	i32	form	dbuiforms.index	lle:1006e6a4
+dbuiformevents	0x70	0x70	i32	field_70		
+dbuiforms	0x0	0x0	char[100]	name		the converter's log prints it
+dbuiforms	0x64	0x64	char[100]	music_file		lle:1006f4c6; SetMusicFileName, lle:1000c9cc
+dbuiforms	0xc8	0xc8	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbuiforms	0xcc	0xcc	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbuiforms	0xd0	0xd0	i32	control_count		lle:1006f4c6; GetControlCount, lle:1000c876
+dbuiforms	0xd4	0xd4	i32	control_group_count		lle:1006f4c6; GetControlGroupCount, lle:1000c87d
+dbuiforms	0xd8	0xd8	f32	field_d8		
+dbuiforms	0xdc	0xdc	f32	field_dc		
+dbuiforms	0xe0	0xe0	f32	field_e0		
+dbuiforms	0xe4	0xe4	f32	field_e4		
+dbuiforms	0xe8	0xe8	i32	designed_width		lle:1006f4c6; GetDesignedWidth, lle:1000c884
+dbuiforms	0xec	0xec	i32	designed_height		lle:1006f4c6; GetDesignedHeight, lle:1000a6fd
+dbuiforms	0xf0	0xf0	i32	field_f0		
+dbuiforms	0xf4	0xf4	i32	field_f4		
+dbuiforms	0xf8	0xf8	i32	field_f8		
+dbuiforms	0xfc	0xfc	i32	field_fc		
+dbuiforms	0x100	0x100	i32	field_100		
+dbuiforms	0x104	0x104	i32	field_104		
+dbuiforms	0x108	0x108	bool	tabbing		lle:1006f4c6; SetTabbing
+dbuiforms	0x109	0x109	bool	use_tool_tips		lle:1006f4c6; SetUseToolTips, lle:1000c9de
+dbuiforms	0x10a	0x10a	bool	use_exclusive_coords		lle:1006f4c6; GetUseExclusiveCoords, lle:1000c92a
+dbuiforms	0x10b	0x10b	pad[1]	pad_10b		
+dbuihotkey	0x0	0x0	char[100]	name		the converter's log prints it
+dbuihotkey	0x64	0x64	f32	field_64		
+dbuihotkey	0x68	0x68	i32	field_68		
+dbuihotkey	0x6c	0x6c	i32	field_6c		
+dbuihotkey	0x70	0x70	i32	field_70		
+dbuihotkey	0x74	0x74	i32	field_74		
+dbuihotkey	0x78	0x78	i32	key		DirectInput's scan codes, by the rows named after keys
+dbunitbehavior	0x0	0x0	char[100]	name		the converter's log prints it
+dbunitbehavior	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbunitbehavior	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbunitbehavior	0x6c	0x6c	bool	field_6c		
+dbunitbehavior	0x6d	0x6d	bool	field_6d		
+dbunitbehavior	0x6e	0x6e	bool	field_6e		
+dbunitbehavior	0x6f	0x6f	bool	field_6f		
+dbunitbehavior	0x70	0x70	bool	field_70		
+dbunitbehavior	0x71	0x71	bool	field_71		
+dbunitbehavior	0x72	0x72	bool	field_72		
+dbunitbehavior	0x73	0x73	pad[1]	pad_73		
+dbunitbehavior	0x74	0x74	i32	field_74		
+dbunitbehavior	0x78	0x78	i32	field_78		
+dbunitset	0x0	0x0	char[100]	name		the converter's log prints it
+dbunitset	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbunitset	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbunitset	0x6c	0x6c	i32[8]	families	dbfamily.index	ee:52c0a3
+dbunitset	0x8c	0x8c	i32[8]	objects	dbobjects.index	ee:52c0a3
+dbunitset	0xac	0xac	i32	field_ac	dbunitset.index	a set in the set: ee:52c0a3
+dbunitset	0xb0	0xb0	i32	field_b0	dbunitset.index	a set in the set: ee:52c0a3
+dbunitset	0xb4	0xb4	bool	field_b4		
+dbunitset	0xb5	0xb5	pad[3]	pad_b5		
+dbupgrade	0x0	0x0	char[100]	name		the converter's log prints it
+dbupgrade	0x64	0x64	f32	step_attack		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x68	0x68	f32	step_hit_points		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x6c	0x6c	f32	step_speed		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x70	0x70	f32	step_range		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x74	0x74	f32	step_shock		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x78	0x78	f32	step_arrow		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x7c	0x7c	f32	step_pierce		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x80	0x80	f32	step_gun		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x84	0x84	f32	step_laser		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x88	0x88	f32	step_missile		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x8c	0x8c	f32	step_flight_time		ee:4d67ce to the improvement's slot, named in ee:626e74; for power too
+dbupgrade	0x90	0x90	i32	step_leadership		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x94	0x94	f32	step_area_effect		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x98	0x98	i32	step_transport		ee:4d67ce to the improvement's slot, named in ee:626e74
+dbupgrade	0x9c	0x9c	f32	cost_attack		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xa0	0xa0	f32	cost_hit_points		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xa4	0xa4	f32	cost_speed		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xa8	0xa8	f32	cost_range		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xac	0xac	f32	cost_shock		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xb0	0xb0	f32	cost_arrow		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xb4	0xb4	f32	cost_pierce		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xb8	0xb8	f32	cost_gun		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xbc	0xbc	f32	cost_laser		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xc0	0xc0	f32	cost_missile		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xc4	0xc4	f32	cost_flight_time		ee:4d67ce, times the tech's cost: ee:6405bd; for power too
+dbupgrade	0xc8	0xc8	i32	cost_leadership		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xcc	0xcc	i32	cost_repair		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xd0	0xd0	f32	cost_area_effect		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xd4	0xd4	i32	cost_transport		ee:4d67ce, times the tech's cost: ee:6405bd
+dbupgrade	0xd8	0xd8	i32	field_d8		
+dbupgrade	0xdc	0xdc	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbupgrade	0xe0	0xe0	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbupgrade	0xe4	0xe4	i32	field_e4		
+dbupgrade	0xe8	0xe8	i32	field_e8		
+dbupgrade	0xec	0xec	bool	field_ec		
+dbupgrade	0xed	0xed	pad[3]	pad_ed		
+dbweapontohit	0x0	0x0	char[100]	name		the converter's log prints it
+dbweapontohit	0x64	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbweapontohit	0x68	0x68	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbweapontohit	0x6c	0x6c	i32	percent_shock		the converter's log lists the rows as defenders in dbobjects' order of armour; ee:4d6b8b
+dbweapontohit	0x70	0x70	i32	percent_arrow		as percent_shock
+dbweapontohit	0x74	0x74	i32	percent_pierce		as percent_shock
+dbweapontohit	0x78	0x78	i32	percent_gun		as percent_shock
+dbweapontohit	0x7c	0x7c	i32	percent_laser		as percent_shock
+dbweapontohit	0x80	0x80	i32	percent_missile		as percent_shock
+dbworld	0x0	0x0	f32	field_0		
+dbworld	0x4	0x4	f32	field_4		
+dbworld	0x8	0x8	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value
+dbworld	0xc	0xc	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
+dbworld	0x10	0x10	i32	field_10		
+dbworld	0x14	0x14	i32	field_14		
+dbworld	0x18	0x18	i32	field_18		

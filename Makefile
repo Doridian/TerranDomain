@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract match libs-check typecheck
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names compare classes classes-check ssa-check ssa-extract match libs-check dat-check typecheck
 
 all: check
 
@@ -82,6 +82,10 @@ match:
 libs-check:
 	$(PY) tools/libs_check.py $(if $(V),-v)
 
+# every table of the game's database taken apart field by field and written back by tools/dat.py, byte for byte
+dat-check:
+	$(PY) tools/dat.py check
+
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck:
 	.env/bin/ty check
@@ -94,3 +98,4 @@ guard:
 selftest: guard symbols-check
 	for f in tools/*.sh; do sh -n $$f; done
 	python3 -I -m py_compile tools/*.py
+	python3 -I tools/dat.py schema
