@@ -105,7 +105,7 @@ were played live. (`--draw` shows little: at full speed only a few frames are dr
 ## The state of it
 
 December 2026, Wine Staging 11.23: all ten recordings, 285,000 ticks or over three hours of
-play, are the same with our 2,067 functions and without. 721 of them were called
+play, are the same with our 2,224 functions and without. 819 of them were called
 by at least one; the rest aren't tested by this.
 
 `GEVector::Normalize` made wrong on purpose by one part in a million: caught after tick 1,
@@ -123,7 +123,7 @@ two of ours together, it says so and lists what was left.
 | the real game | 25 ticks a second at these settings, 43 at the default ones |
 | a replay | 1,400 (`germans`) to 6,800 (`learning`) a second, on one core |
 | starting | 25 to 50 s, most of it Wine's session and the game's loading |
-| `make replay` with `JOBS=4` | 3 min 16 s for all ten, both ways |
+| `make replay` with `JOBS=4` | 3 min 44 s for all ten, the build included, both ways |
 
 Waiting is what limits the original: the server grants a CT's ticks only as they fall due.
 Without that, it's the simulation itself. So starts cost more than ticks, and long
