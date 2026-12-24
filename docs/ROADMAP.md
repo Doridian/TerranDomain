@@ -47,7 +47,8 @@ original; then the same C++ built 64-bit on a platform layer.
       - [ ] saves: by the code the same format as scenarios, not yet tried on
             one; some of what only they hold is refused so far;
       - [x] the unit AI scripts (`.tai`): `tools/tai.py`, docs/UNITAI.md.
-- [ ] The hook DLL, for the executable and for the DLLs (by export too).
+- [x] The hook DLL, for the executable and for the DLLs: `make hook`,
+      `tools/run.py start --hook` (docs/HOOK.md).
 - [ ] The replay harness: the simulation hashed each tick, with our
       functions and without. The game's lockstep and its own checksums
       (`ESChecksum`, `NERecordPlayback`) are the place to look first.

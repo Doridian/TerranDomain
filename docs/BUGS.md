@@ -7,7 +7,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 
 | where | what goes wrong | sure |
 | --- | --- | --- |
-| lle:10055099 (`TuneForSlowCPU`) | The simulation's rate, 1000 / (average ms per tick * 100/30), is cut to a byte before it's limited to the range 15 to 125. A machine that needs 1 ms a tick or less gets 300, so 44 ticks a second in place of 125, and jumps to 124 once ticks take 2 ms ([SIMULATION.md](SIMULATION.md)) | code |
+| lle:10055099 (`TuneForSlowCPU`) | The simulation's rate, 1000 / (average ms per tick * 100/30), is cut to a byte before it's limited to the range 15 to 125. A machine that needs 1 ms a tick or less gets 300, so 44 ticks a second in place of 125, and jumps to 124 once ticks take 2 ms ([SIMULATION.md](SIMULATION.md)) | seen: 2500 ticks in 57.6 s, so 43 a second |
 | ee:004bee57 (`EEMStartLoading`) | A game's seed is one `rand()` after `srand(time)`: 32768 different random maps for given settings | code |
 | ee:004d4647 | `dbrandommap` is loaded wrongly: the header's value 10 is taken for the number of rows. The table seems unused ([FORMATS.md](FORMATS.md)) | code |
 | start-up | The game quits when there is no sound device ([RUNNING.md](RUNNING.md)) | seen |
@@ -26,6 +26,8 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | `generic air movement.tai`, `eagle.tai` | `BoardedTransport` is never true either: only code can end `BoardTransport`. No effect known | code |
 | `citizen.tai`, `land garrison.tai`, `land priest.tai`, `priest prophet.tai`, `military prophet.tai`, `military healer prophet.tai` | Triggers after one that always decides never run, 1 to 3 in each; `tools/tai.py lint` lists them. No effect known | code |
 | ee:00619b9d | The reader of `.tai` reports nothing: a missing file or a word it doesn't know is skipped. `priest prophet.tai` includes a file that doesn't exist | code |
+| `GELight::operator=` | Copies the intensity twice and leaves out the computed fields | code |
+| `GETransformation::MakeLookAtTransform` | Fills only two rows of the matrix | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
