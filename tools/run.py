@@ -122,7 +122,8 @@ def private_network() -> tuple[list[str], int]:
     need("unshare", "nsenter", "ip", "sleep")
     holder = subprocess.Popen(["unshare", "--map-current-user", "--net", "--keep-caps", "sh", "-c",
                                "ip link set lo up && echo up && exec sleep infinity >&-"],
-                              stdout=subprocess.PIPE, text=True, start_new_session=True)
+                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              text=True, start_new_session=True)
     assert holder.stdout
     if holder.stdout.readline().strip() != "up":
         holder.kill()
