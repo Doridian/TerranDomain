@@ -416,7 +416,7 @@ Every machine computes everything (SIMULATION.md), so:
 ### What it may cost
 
 The original's 64 nodes a tick were for a computer of 2001; it took below 1 ms
-in the worst tick seen, with 30 ticks a second at normal speed. Ten to a hundred times as many
+in the worst tick seen, with 43 ticks a second at the default settings. Ten to a hundred times as many
 would be nothing today. This alone removes the late answers, the
 quick search's wrong starts and most of the partial paths, and is the
 smallest step.
