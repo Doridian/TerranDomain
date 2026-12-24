@@ -29,6 +29,7 @@
 1000b4ce	func	??_ESEConductor@@QAEPAXI@Z	among the exported class's inline members: its size and destructor; the deleting destructor VC6 makes
 1000bc3c	func	??_ESESMInstanceNode@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1000bf4c	func	??_ESEScore@@QAEPAXI@Z	among the exported class's inline members: its size and destructor; the deleting destructor VC6 makes
+1001568f	func	?GetEntityCount@UIEntityGroup@@QAEKXZ	its export; the same code as std::vector<UIBackgroundTable *, std::allocator<UIBackgroundTable *> >::size, which the linker folds
 1001a33c	func	?Clear@?$UList@PAVGELODVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a361	func	?Clear@?$UList@PAVGELODPolygon@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a386	func	?Clear@?$UList@PAVGELODMetaVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
@@ -136,9 +137,11 @@
 1006218c	func	??_GUUGraphSeriesDataPointSorter@@UAEPAXI@Z	slot 0 of its vtable (RTTI): the deleting destructor VC6 makes
 100625e6	func	?GetValueAt@@YA_NABVUGraphSeries@@JAAJ@Z	our name: what CombineGraph asks for a series' value at an x
 100632b7	func	??0UUGraphSeriesDataPointSorter@@QAE@ABV0@@Z	writes its vtable (RTTI): the copies std::sort is given
+1006cb19	func	_tcsnextc	the inline function of VC6's <tchar.h> for _MBCS, byte for byte
 1007bc59	func	??_EUWideString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1007f49c	func	GetFirstLanguage	our name: the callback of EnumResourceLanguages; it keeps the language and stops
 1007f4ab	func	GetFirstTable	our name: the callback of EnumResourceNames; it asks for the languages of each
+1007fa4d	func	UITerminate	our name: what UIInitialize registers with URegisterShutdown; it only jumps to UIBackgroundTable::DeleteAll
 10081630	func	??_V@YAXPAX@Z	operator delete[]: only calls operator delete; what delete[] of UString compiles to calls it
 10081650	func	??_U@YAPAXI@Z	operator new[]: only calls operator new; what new char[] in UString compiles to calls it
 1008166e	func	??_Gtype_info@@UAEPAXI@Z	VC6's MSVCRT.LIB, ti_inst.obj: the same bytes; calls the import ~type_info

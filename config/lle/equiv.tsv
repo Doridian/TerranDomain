@@ -86,3 +86,22 @@
 10043e98	U2DGrahamsAlgorithm<float>::IsBefore::IsNearer	tested	the place of two blocks at the end
 10046087	GETextureSet::GETextureSet	tested	the operands of one sum are swapped
 10029b9b	GEModel::OptimizeVertexCaching	read	base and index swapped in seven memory operands, [ecx + eax] for [eax + ecx]; nothing else differs
+100267d5	GEBitmap::ComputeStretchedCoordsAndScale	tested	the order of a few loads and stores between two divisions; the same instructions
+10063fc0	UIBFull::DrawBackground	tested	stack places and registers, and the order in which the rectangles are zeroed
+10065057	UIButton::CopyData	tested	the original calls GE2DPoint's constructor for the first of two points, ours has both inline
+1006fd78	UIForm::AddDirtyRectangle	tested	the loop's counter lives in a register, in the original on the stack
+10070ae6	UIForm::DrawClippedText	tested	registers and stack places; the original calls begin() of the vector of parts, ours has it inline
+1007083b	UIForm::DrawBackground	tested	stack places, and the order in which the two rectangles are zeroed
+100711c1	UIForm::GetToolTipShadowRectangle	tested	which of the sums wait on the FPU's stack and which in memory
+100738d2	UIFullBackground::DrawBackground	tested	stack places and registers, and the order in which the rectangles are zeroed
+10076099	UILayoutUtility::GetHorizontalPoint	tested	which of the cases share their last instructions
+10076127	UILayoutUtility::GetVerticalPoint	tested	which of the cases share their last instructions
+100776a5	UIManager::AddClippedForms	tested	which of the vectors' begin() are calls and which are inline
+100778df	UIManager::AddToVisibleForms	tested	which of the vectors' iterator operators are calls and which are inline
+10077a3f	UIManager::AddDirtyRectangle	tested	ebx holds the index, in ours edi, and the original computes the element's offset once
+10078913	UIManager::Push	tested	the original calls the iterator's operator+ and back(), ours has them inline
+1007c1af	UITextLabel::CopyData	tested	the two registers of one address are swapped
+1007c4ec	UITextLabel::DrawTextA	tested	registers and stack places
+100769a4	UIManager::UIManager	read	registers and stack places; the original calls the deque of events' constructor, ours has it inline. Followed through all 21 pictures: each gets the same texture and coordinates
+100774d8	UIManager::~UIManager	read	the original has the vector's second operator[] inline, ours calls the iterator's operator+
+1007946c	UIRadioButton::UIRadioButton	read	the original calls GE2DPoint's constructor for the second corner, ours has it inline
