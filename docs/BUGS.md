@@ -10,6 +10,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:10055099 (`TuneForSlowCPU`) | The simulation's rate, 1000 / (average ms per tick * 100/30), is cut to a byte before it's limited to the range 15 to 125. A machine that needs 1 ms a tick or less gets 300, so 44 ticks a second in place of 125, and jumps to 124 once ticks take 2 ms ([SIMULATION.md](SIMULATION.md)) | seen: 2500 ticks in 57.6 s, so 43 a second |
 | ee:004bee57 (`EEMStartLoading`) | A game's seed is one `rand()` after `srand(time)`: 32768 different random maps for given settings | code |
 | ee:004d4647 | `dbrandommap` is loaded wrongly: the header's value 10 is taken for the number of rows. The table seems unused ([FORMATS.md](FORMATS.md)) | code |
+| lle:10053460 (`NESynchronousServer`'s constructor), 10051d37 | A game crashes as it starts, single player too, when its port (UDP 33334) is taken, by a second copy of the game for one: the server then has no `NERecordPlayback`, and `ProcessLocalUserInput` uses it unchecked | seen |
 | start-up | The game quits when there is no sound device ([RUNNING.md](RUNNING.md)) | seen |
 | ee:0052823c | Full screen only: the flag is set to 1 in the code, and no setting changes it | code |
 | lle:1001ed7f (`FSArchive::ListFiles`) | Never goes on to the next file: an endless loop, also for `FSPath::ListFiles`, if an archive has a file in it | seen (`make difftest`) |

@@ -110,6 +110,15 @@ def winpath(path: str | Path) -> str:
     return "Z:" + str(path).replace("/", "\\")
 
 
+# In front of a Wine command: a network of its own with only a loopback device,
+# as a game that finds another's port (UDP 33334) taken crashes (docs/BUGS.md).
+# The sockets are wineserver's, which the first command starts, so every one
+# needs it. Never for Xvfb: from in there it can't see which displays are taken
+# and puts its socket in the place of the desktop's
+PRIVATE_NETWORK = ["unshare", "--map-current-user", "--net", "--keep-caps",
+                   "sh", "-c", 'ip link set lo up && exec "$@"', "sh"]
+
+
 def need(*tools: str) -> None:
     missing = [t for t in tools if not shutil.which(t)]
     if missing:
@@ -158,7 +167,7 @@ def cmd_setup(args: argparse.Namespace, display: str | None = None) -> None:
     """On DISPLAY, the game's Wine session goes on from this one (starting one
     can take half a minute). With none, waits for it to end: a session started
     on another display, or none, keeps that one's size."""
-    need("wine", "wineboot", "wineserver")
+    need("wine", "wineboot", "wineserver", "unshare", "ip")
     if not (ORIG / PROGRAM).exists():
         raise SystemExit("run: no orig/ (make import)")
     copy_game()
@@ -170,14 +179,14 @@ def cmd_setup(args: argparse.Namespace, display: str | None = None) -> None:
     if not (PREFIX / "system.reg").exists():
         PREFIX.parent.mkdir(parents=True, exist_ok=True)
         print(f"run: new Wine prefix {PREFIX}")
-        subprocess.run(["wineboot", "-i"], env=e, check=True,
+        subprocess.run([*PRIVATE_NETWORK, "wineboot", "-i"], env=e, check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     reg = RUN / "td.reg"
     reg.write_text(registry(args.sound, "Direct3D Hardware TnL" if args.tnl else "Direct3D"), newline="")
     regedit = "C:\\windows\\syswow64\\regedit.exe"
     if not (PREFIX / "drive_c" / "windows" / "syswow64").exists():
         regedit = "regedit"   # a 32-bit prefix
-    subprocess.run(["wine", regedit, "/S", winpath(reg)], env=e, check=True,
+    subprocess.run([*PRIVATE_NETWORK, "wine", regedit, "/S", winpath(reg)], env=e, check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not display:
         subprocess.run(["wineserver", "-w"], env=e, check=False)
@@ -232,6 +241,11 @@ def start_xvfb() -> tuple[str, int]:
     if not number:
         proc.kill()
         raise SystemExit("run: Xvfb didn't start")
+    # with -displayfd Xvfb writes no lock file, so one that's there is another server's
+    lock = Path(f"/tmp/.X{number}-lock")
+    if lock.exists() and lock.read_text().strip() != str(proc.pid):
+        proc.kill()
+        raise SystemExit(f"run: Xvfb took display :{number}, which is another server's")
     return f":{number}", proc.pid
 
 
@@ -274,7 +288,7 @@ def cmd_start(args: argparse.Namespace) -> None:
         # them in an argument: a batch file passes the line as it is
         (RUN / "td.bat").write_text(f'@"{name}" {" ".join(args.switches)}\r\n', newline="")
         program = ["cmd", "/c", "td.bat"]
-    game = subprocess.Popen(["wine", "explorer", f"/desktop=TD,{WIDTH}x{HEIGHT}", *program],
+    game = subprocess.Popen([*PRIVATE_NETWORK, "wine", "explorer", f"/desktop=TD,{WIDTH}x{HEIGHT}", *program],
                      cwd=RUN, env=e,
                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     deadline = time.time() + args.timeout
