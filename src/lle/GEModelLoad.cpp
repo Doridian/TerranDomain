@@ -3,14 +3,15 @@
 
 #include "ErrorSystem.h"
 #include "FSMemoryFile.h"
+#include "GEModelVersion.h"
 #include "GERasterizer.h"
 #include "GEScreen.h"
 #include "GETextureManager.h"
 
 static const char kModelMagic[] = "SSMF";       // GEModelSave.cpp's has it too
 
-static unsigned short sMinorVersion;
-static unsigned short sMajorVersion;
+unsigned short sMinorVersion;
+unsigned short sMajorVersion;
 
 // sharedFrames says which frames have another's vertices. The position goes
 // back to where it was when it fails.
