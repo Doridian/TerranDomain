@@ -17,20 +17,30 @@ original; then the same C++ built 64-bit on a platform layer.
 
 ## Phase 1: the toolchain and the map
 
-- [ ] **The compiler and its flags**, proven on the libraries the game built
-      itself (zlib, libpng, libjpeg) and on small functions.
-- [ ] **The libraries set aside**: every module's `.text` cut into regions.
-- [ ] **Classes from RTTI**: names, bases, vtables, for every module.
+- [x] **The compiler and its flags** (docs/DECOMPILING.md): VC6 12.00.8168,
+      `/O1 /G6 /MD /GR` for the game's code. All 616 functions of zlib,
+      libpng and libjpeg in `ee` and `lle` match byte for byte (`make
+      libs-check`), and so do the first 58 of the game's own (`make match`).
+- [x] **The libraries set aside**: `ee` and `lle` cut into regions, WON's
+      code among them. The small plug-ins aren't cut yet.
+- [x] **Classes from RTTI** (docs/CLASSES.md): names, bases, vtables, sizes,
+      for every module.
 - [ ] **Names across modules**: `lle`'s exports, what `ee` imports of them.
-- [ ] **Source files**: which functions each of the known `.cpp` holds.
+- [x] **Source files** (docs/OBJECTS.md): 106 of the game's `.cpp` and 21 of
+      the engine's placed in `.text`, 59 of them with both ends known.
 - [ ] **The original, running** under Wine, headless, driven by a script.
 
 ## Phase 2: the engine's spine
 
-- [ ] The archives (`.ssa`) and compression: a tool that lists, extracts
-      and rebuilds them.
-- [ ] The formats: models (`.cem`), textures, terrain, the database tables
-      (`.dat`), scenarios, saves.
+- [x] The archives (`.ssa`) and compression: `tools/ssa.py` lists, extracts
+      and rebuilds all 11 byte for byte.
+- [ ] The formats (docs/FORMATS.md):
+      - [x] the database tables (`.dat`): `tools/dat.py`; most fields of the
+            biggest records are still unnamed;
+      - [x] textures (`.sst`) and models (`.cem`): `tools/sst.py`,
+            `tools/cem.py`;
+      - [ ] scenarios (`.scn`, which hold the terrain) and saves;
+      - [ ] the unit AI scripts (`.tai`), civilizations (`.civ`).
 - [ ] The hook DLL, for the executable and for the DLLs (by export too).
 - [ ] The replay harness: the simulation hashed each tick, with our
       functions and without. The game's lockstep and its own checksums

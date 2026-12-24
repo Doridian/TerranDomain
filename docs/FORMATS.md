@@ -140,13 +140,14 @@ members carry the prefix `een1ve1s_`.
 
 All 11 archives together (`tools/ssa.py survey`), 6424 members. The sizes
 are in bytes, decompressed and as stored. "Appears to be" is from the first
-bytes and the sizes only. None of these has been read from the code yet.
+bytes and the sizes only. The kinds with a
+section below have been read from the code.
 
 | kind | in | EE | AoC | size | stored | appears to be |
 | --- | --- | --- | --- | --- | --- | --- |
-| `.sst` | `textures\` | 2095 | 22 | 151,458,304 | 96,500,001 | textures: a 15-byte header (00, two counts, width and height), then an uncompressed 24- or 32-bit TGA, or several |
+| `.sst` | `textures\` | 2095 | 22 | 151,458,304 | 96,500,001 | textures: see "Textures" below |
 | `.tga` | `textures\` | 31 | 405 | 37,976,490 | 26,501,622 | plain TGA, uncompressed true colour |
-| `.cem` | `models\` | 730 | 136 | 102,954,611 | 59,292,654 | models: `SSMF`, then a version; 855 are version 2 and 11 are 1 with a 3 |
+| `.cem` | `models\` | 730 | 136 | 102,954,611 | 59,292,654 | models: `SSMF`, then a version; see "Models" below |
 | `.dat` | `db\` | 39 | 39 | 15,344,965 | 837,143 | the database's tables: a u32 count, then rows |
 | `.civ` | `civilizations\` | 21 | 23 | 3,338 | 3,207 | ready-made civilizations: a string, a u32 count, u32 ids |
 | `.tai` | `unit ai scripts\` | 58 | 72 | 135,366 | 59,146 | text with `//` comments |
@@ -164,13 +165,10 @@ There is no separate terrain format in the archives: terrain textures are
 ### Which look easy next
 
 1. **`.dat`.** Done: see "The `.dat` tables" below.
-2. **`.sst`.** Little more than TGA. The two counts (one for nearly all) and
-   the order of several images are what's to be found out.
+2. **`.sst` and `.cem`.** Done: see "Textures" and "Models" below.
 3. **`.civ` and `.txt`.** Trivial, once the ids are known from the tables.
 4. **`.tai`.** Text; the work is the parser's grammar.
-5. **`.cem`.** `lle` exports a function per chunk (`GEModel::LoadHeaderChunk`
-   and its siblings, lle:1002e39e on), each of which names its part.
-6. **`.scn`.** Last: large, compressed in parts, and it needs the objects'
+5. **`.scn`.** Last: large, compressed in parts, and it needs the objects'
    own save code.
 
 ## The `.dat` tables

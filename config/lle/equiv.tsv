@@ -1,0 +1,4 @@
+# Functions of src/lle/ that are equivalent to the original but not byte for byte.
+# Columns: address	name	reason
+10001a24	GEVector::GetMagnitude	the FPU stack is cleaned up in a different order around sqrt
+10001bd4	GE2DPoint::DistanceTo	the FPU stack is cleaned up in a different order around sqrt

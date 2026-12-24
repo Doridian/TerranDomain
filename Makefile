@@ -78,13 +78,10 @@ ssa-check:
 ssa-extract:
 	$(PY) tools/ssa.py extract
 
-# src/<module>/ compiled with the game's flags (docs/DECOMPILING.md), every function compared
-CFLAGS := /nologo /c /W3 /O1 /G6 /MD /GR $(if $(filter lle,$(MOD)),/DLLE_BUILD)
+# src/<module>/ compiled with the game's flags (docs/DECOMPILING.md), every function compared:
+# each matches, or is in config/<module>/equiv.tsv with the reason (SRC="UString" for some files)
 match:
-	@mkdir -p build/obj/$(MOD)
-	@for f in $(notdir $(basename $(wildcard src/$(MOD)/*.cpp))); do \
-		(cd src/$(MOD) && nice -n 10 ../../tools/vc6.sh $(CFLAGS) /Fo../../build/obj/$(MOD)/$$f.obj $$f.cpp) || exit 1; \
-		$(PY) tools/fcompare.py build/obj/$(MOD)/$$f.obj $(if $(V),-v) || true; done
+	$(PY) tools/match.py $(SRC) $(if $(V),-v)
 
 # the open-source libraries in ee and lle built with VC6, against the module's copies
 libs-check:
