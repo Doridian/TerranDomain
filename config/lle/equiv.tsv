@@ -34,6 +34,7 @@
 10001a24	GEVector::GetMagnitude	the push that makes room for sqrt's double is two instructions later in the original; the same sum in the same order
 1002568d	GE3DLine::Intersects(GE3DPoint, float)	the six squares and products of the constant term are added in another order in the original: start.x, centre.x, start.y, start.z, centre.y, centre.z. Every order we wrote compiled to ours. The sum is in the FPU's precision, but its last bit may differ
 10025a93	GE3DLine::IntersectsIn2D	two loads before a product are swapped
+1002fc28	GELODMetaVertex::ComputeEdgeCollapseCost	in the first of the two evaluations of a dot product, the factors of two products the other way round
 10034ea9	GEQuaternion::Normalize	the push for sqrt's double comes later in the original, as in GEVector::GetMagnitude
 100468a9	GETransformation::Apply(const GETransformation &, GETransformation &)	the order of a few loads and integer instructions; the same sums in the same order
 100470ec	GETransformation::SetOrientationRPY	the two products of one sum are computed in the other order

@@ -9,10 +9,20 @@
 1000247f	func	??_EU2DSparseArrayPointContainer@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002775	func	??_EURegistry@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002ea3	func	??_EUReferenceCounter@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1000477d	func	??_EGEMaterial@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1001a33c	func	?Clear@?$UList@PAVGELODVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1001a361	func	?Clear@?$UList@PAVGELODPolygon@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1001a386	func	?Clear@?$UList@PAVGELODMetaVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1001b353	func	?Remove@?$UList@PAVGELODVertex@@@@QAEXPAU?$UListNode@PAVGELODVertex@@@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1001b38d	func	?Remove@?$UList@PAVGELODPolygon@@@@QAEXPAU?$UListNode@PAVGELODPolygon@@@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1001b3c7	func	?Remove@?$UList@PAVGELODMetaVertex@@@@QAEXPAU?$UListNode@PAVGELODMetaVertex@@@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001c11a	func	IsShown	our name: whether ESDebugOut shows a text; it reads Filter.txt the first time
 1001c3c0	func	ShutdownErrorSystem	our name: what ESInitialize registers with URegisterShutdown
 1001c483	func	Abort	our name: where ESVerify ends; only a jump to the import abort
 1002c18b	func	??_EUString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1002ff58	func	?InsertFirst@?$UList@PAVGELODPolygon@@@@QAEXABQAVGELODPolygon@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1002ff8c	func	?InsertFirst@?$UList@PAVGELODVertex@@@@QAEXABQAVGELODVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1002ffc0	func	?InsertFirst@?$UList@PAVGELODMetaVertex@@@@QAEXABQAVGELODMetaVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 1005e73f	func	ShutdownThreads	our name: what TSInitialize registers with URegisterShutdown

@@ -27,6 +27,17 @@ public:
     S32 GetCount() const { return mCount; }
     bool GetIsEmpty() const { return mFirst == 0; }
 
+    Node *Find(const T &data) const         // 0 if it isn't there
+    {
+        Node *node = mFirst;
+        while (true) {
+            if (node == 0 || node->mData == data)
+                break;
+            node = node->mNext;
+        }
+        return node;
+    }
+
     void Clear()
     {
         Node *node = mFirst;
@@ -38,6 +49,7 @@ public:
         mFirst = 0;
         mCount = 0;
     }
+    void InsertFirst(const T &data);
     // after 0: as the first
     void InsertAfter(Node *node, const T &data);
     void InsertBefore(Node *node, const T &data);
@@ -52,6 +64,20 @@ private:
 
 template <class T>
 UMemoryPool<UListNode<T> > UList<T>::sPool;
+
+template <class T>
+void UList<T>::InsertFirst(const T &data)
+{
+    Node *added = sPool.New();
+    added->mData = data;
+    added->mPrevious = 0;
+    added->mNext = 0;
+    added->mNext = mFirst;
+    if (mFirst != 0)
+        mFirst->mPrevious = added;
+    mFirst = added;
+    ++mCount;
+}
 
 template <class T>
 void UList<T>::InsertAfter(Node *node, const T &data)
