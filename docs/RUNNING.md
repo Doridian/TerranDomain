@@ -111,9 +111,10 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
   is set to 1 beside the settings (ee:0052823c), with no value read for it. In
   Wine's desktop that's a window of the desktop's size.
 - **Music.** After some five minutes of a skirmish the first piece starts, and then
-  the game can crash, in 2 of 3 runs so far: once the untouched original, once with the
-  hook (docs/HOOK.md), each in code that isn't the game's or nowhere. Whether that's Wine's
-  DirectMusic or the game isn't known.
+  the game can crash, in 3 of 6 long runs so far: once the untouched original, once with
+  the hook (docs/HOOK.md) and once with the hook but none of our functions, that time while
+  it waited in the civilization screen. The first two were in code that isn't the game's or
+  nowhere. Whether that's Wine's DirectMusic or the game isn't known.
 - **Sound.** Without a sound device the game quits just after its first
   mode change ([BUGS.md](BUGS.md) says where). So by default it gets one that swallows
   everything: Wine's ALSA driver on a configuration with only the `null` device.
