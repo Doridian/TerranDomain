@@ -9,7 +9,8 @@ the implementation of any class of the hierarchy, as long as that one is in no
 other slot there. One whose implementations are all shared (an empty function,
 which the linker folds with every other) is called Slot<offset in the vtable>.
 The deleting destructor (??_G, ??_E) and a class's only
-constructor and destructor come from the table's columns.
+constructor and destructor come from the table's columns. learn() has the rest from
+an object of ours: a class's vtable in it lists the names, the original's the addresses.
 
 A line in symbols.tsv or an export goes before these.
 """
@@ -40,6 +41,7 @@ class Overrides:
         self.rows: dict[str, Row] = {}
         self.families: dict[str, dict[int, set[int]]] = {}  # by root: a function's slots
         self.slots: dict[str, list[int]] = {}
+        self.learned: dict[str, int] = {}               # by mangled name, see learn()
         for line in classes.read_text().splitlines() if classes.exists() else []:
             c = line.split("\t")
             if not re.fullmatch(r"[0-9a-f]{8}", c[0]) or c[2] != "0":
@@ -59,11 +61,20 @@ class Overrides:
             name = base
         return name
 
+    def learn(self, vtable: str, slots: dict[int, str]) -> None:
+        """Where the virtual functions are that our vtable (??_7Class@@6B@) has, by slot."""
+        m = re.fullmatch(r"\?\?_7(\w+)@@6B@", vtable)
+        for i, name in slots.items() if m else ():
+            if i < len(own := self.slots.get(m.group(1), [])) and not name.startswith(("__imp_", "??_E", "__purecall")):
+                self.learned.setdefault(name, own[i])
+
     def address(self, plain: str, mangled: str = "") -> int | None:
         """Of a function by its Class::name (fcompare.plain) and mangled name, or None."""
         if m := re.match(r"\?\?_[GE](\w+)@@", mangled):
             row = self.rows.get(m.group(1))
             return row.deleting[0] if row and len(row.deleting) == 1 else None
+        if mangled in self.learned:
+            return self.learned[mangled]
         cls, _, name = plain.rpartition("::")
         row = self.rows.get(cls)
         if row is None:

@@ -157,6 +157,18 @@ class Coff:
         return out
 
 
+    def vtables(self) -> dict[str, dict[int, str]]:
+        """The classes' vtables here by symbol, and in each the functions by slot."""
+        out: dict[str, dict[int, str]] = {}
+        for s in self.symbols.values():
+            if s.name.startswith("??_7") and s.sec > 0:
+                relocs = self.sections[s.sec - 1].relocs
+                slots = out[s.name] = {}
+                while (r := relocs.get(s.value + 4 * len(slots))) is not None:
+                    slots[len(slots)] = self.symbols[r[0]].name
+        return out
+
+
 def plain(name: str) -> str:
     """A COFF symbol as config/symbols.tsv may name it: _f -> f, @f@8 -> f,
     _f@8 -> f, ?f@Class@@... -> Class::f, ??0Class@@... -> Class::Class,
@@ -261,6 +273,24 @@ class Exe:
         self.addresses = {n: a for a, n in self.names.items()} | self.exported
         self.functions = {s.name: s.address for s in symbols.load() if s.kind == "func"}
         self.overrides = overrides.Overrides(classes, self.read)
+
+    def size(self, addr: int) -> int | None:
+        """A function's, by the map. Ghidra doesn't always follow a switch, and ends
+        the function in it: VC6 puts the jump table right behind the code."""
+        size = self.sizes.get(addr)
+        if size is None:
+            return None
+        end = addr + size
+        after = min((a for a in self.sizes if a >= end), default=end)
+        for m in re.finditer(rb"\xff\x24[\x85\x8d\x95\x9d\xad\xb5\xbd](.{4})", self.read(addr, size), re.S):
+            if end < (table := struct.unpack("<I", m.group(1))[0]) <= after:
+                return table - addr
+        return size
+
+    def learn(self, obj: Coff) -> None:
+        """Where obj's virtual functions are, by its classes' vtables."""
+        for vtable, slots in obj.vtables().items():
+            self.overrides.learn(vtable, slots)
 
     def place(self, symbol: str) -> int | None:
         """The original's address of a function of ours by its symbol, or None."""
@@ -414,7 +444,7 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
             return exe.name(at + val) if at is not None else f"{sym}+{val:x}"
         return sym
 
-    size = exe.sizes.get(addr)
+    size = exe.size(addr)
     if size is None:
         size = len(ours_code)
         note = " (no size in the map: ours used)"
@@ -544,6 +574,7 @@ def main() -> int:
         raise SystemExit("fcompare: no the original module ($TD_MODULE): run make import")
     obj = Coff(args.obj)
     exe = Exe()
+    exe.learn(obj)
     fns = obj.functions()
     results: list[str] = []
     if args.symbol:

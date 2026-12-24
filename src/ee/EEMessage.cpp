@@ -1,0 +1,4035 @@
+#include "EEMessages.h"
+
+#include "../lle/ErrorSystem.h"
+
+#include <string.h>
+
+#define VERIFY(line, condition) \
+    if (!(condition)) \
+        ESVerify("C:\\sssi development\\Empire Earth\\Communications\\EEMessage.cpp", line, #condition)
+
+// a field to and from the payload, at theLocation
+#define EXPORT(field) \
+    memcpy(*payload + theLocation, &field, sizeof(field)); \
+    theLocation += sizeof(field)
+#define IMPORT(field) \
+    memcpy(&field, inPayloadPointer + theLocation, sizeof(field)); \
+    theLocation += sizeof(field)
+
+void EEMessage::FUN_004b18a8()
+{
+    for (S32 i = kEEMEdictProposal; i < 0xfe; i++)
+        sConstructors[i] = FUN_004b1b31;
+}
+
+NEMessage *EEMessage::FUN_004b1b31(unsigned char *inMemory)
+{
+    unsigned char type = inMemory[1];
+    NEMessage *message = NULL;
+    VERIFY(787, inMemory != NULL);
+    switch (type) {
+    case kEEMAddAndRemoveUnitsFromSelectedGroup:
+        message = new EEMAddAndRemoveUnitsFromSelectedGroup(inMemory);
+        break;
+    case kEEMAddPatrolPoint:
+        message = new EEMAddPatrolPoint(inMemory);
+        break;
+    case kEEMAddRemoveResources:
+        message = new EEMAddRemoveResources(inMemory);
+        break;
+    case kEEMAddUnitsToSelectedGroup:
+        message = new EEMAddUnitsToSelectedGroup(inMemory);
+        break;
+    case kEEMAddUnitToSelectedGroup:
+        message = new EEMAddUnitToSelectedGroup(inMemory);
+        break;
+    case kEEMAlwaysAddUnitToSelectedGroup:
+        message = new EEMAlwaysAddUnitToSelectedGroup(inMemory);
+        break;
+    case kEEMAttackGround:
+        message = new EEMAttackGround(inMemory);
+        break;
+    case kEEMAttackPlayers:
+        message = new EEMAttackPlayers(inMemory);
+        break;
+    case kEEMAttackUnit:
+        message = new EEMAttackUnit(inMemory);
+        break;
+    case kEEMBuildGate:
+        message = new EEMBuildGate(inMemory);
+        break;
+    case kEEMBuildUnit:
+        message = new EEMBuildUnit(inMemory);
+        break;
+    case kEEMBuildWall:
+        message = new EEMBuildWall(inMemory);
+        break;
+    case kEEMCameraLocationInfo:
+        message = new EEMCameraLocationInfo(inMemory);
+        break;
+    case kEEMCastCalamity:
+        message = new EEMCastCalamity(inMemory);
+        break;
+    case kEEMChangeSelectedUnitCollisionSphere:
+        message = new EEMChangeSelectedUnitCollisionSphere(inMemory);
+        break;
+    case kEEMChangeFormation:
+        message = new EEMChangeFormation(inMemory);
+        break;
+    case kEEMChat:
+        message = new EEMChat(inMemory);
+        break;
+    case kEEMCheatCode:
+        message = new EEMCheatCode(inMemory);
+        break;
+    case kEEMCivTimerExpired:
+        message = new EEMCivTimerExpired(inMemory);
+        break;
+    case kEEMCivUpgradesPurchased:
+        message = new EEMCivUpgradesPurchased(inMemory);
+        break;
+    case kEEMCivUpgradesRequested:
+        message = new EEMCivUpgradesRequested(inMemory);
+        break;
+    case kEEMClearAirportCommands:
+        message = new EEMClearAirportCommands(inMemory);
+        break;
+    case kEEMDisband:
+        message = new EEMDisband(inMemory);
+        break;
+    case kEEMDropoffResource:
+        message = new EEMDropoffResource(inMemory);
+        break;
+    case kEEMEdictProposal:
+        message = new EEMEdictProposal(inMemory);
+        break;
+    case kEEMEdictVote:
+        message = new EEMEdictVote(inMemory);
+        break;
+    case kEEMEdictPreProposal:
+        message = new EEMEdictPreProposal(inMemory);
+        break;
+    case kEEMEdictPreProposalResponse:
+        message = new EEMEdictPreProposalResponse(inMemory);
+        break;
+    case kEEMEnterShiftMode:
+        message = new EEMEnterShiftMode(inMemory);
+        break;
+    case kEEMExitShiftMode:
+        message = new EEMExitShiftMode(inMemory);
+        break;
+    case kEEMExplore:
+        message = new EEMExplore(inMemory);
+        break;
+    case kEEMFullGameOptions:
+        message = new EEMFullGameOptions(inMemory);
+        break;
+    case kEEMGameOptions:
+        message = new EEMGameOptions(inMemory);
+        break;
+    case kEEMGameRestarting:
+        message = new EEMGameRestarting(inMemory);
+        break;
+    case kEEMGameSpeed:
+        message = new EEMGameSpeed(inMemory);
+        break;
+    case kEEMGatherResource:
+        message = new EEMGatherResource(inMemory);
+        break;
+    case kEEMHackANewUnit:
+        message = new EEMHackANewUnit(inMemory);
+        break;
+    case kEEMHaltSelectedGroup:
+        message = new EEMHaltSelectedGroup(inMemory);
+        break;
+    case kEEMHealUnit:
+        message = new EEMHealUnit(inMemory);
+        break;
+    case kEEMImmediateCargoUnload:
+        message = new EEMImmediateCargoUnload(inMemory);
+        break;
+    case kEEMIncrementEpic:
+        message = new EEMIncrementEpic(inMemory);
+        break;
+    case kEEMIncrementRallyTimer:
+        message = new EEMIncrementRallyTimer(inMemory);
+        break;
+    case kEEMInGameChat:
+        message = new EEMInGameChat(inMemory);
+        break;
+    case kEEMKillUnit:
+        message = new EEMKillUnit(inMemory);
+        break;
+    case kEEMLagStatus:
+        message = new EEMLagStatus(inMemory);
+        break;
+    case kEEMLoadMainScreen:
+        message = new EEMLoadMainScreen(inMemory);
+        break;
+    case kEEMLoadMainScreenResponse:
+        message = new EEMLoadMainScreenResponse(inMemory);
+        break;
+    case kEEMLoadOrSaveGame:
+        message = new EEMLoadOrSaveGame(inMemory);
+        break;
+    case kEEMLoadOrSaveGameResponse:
+        message = new EEMLoadOrSaveGameResponse(inMemory);
+        break;
+    case kEEMLoadPercent:
+        message = new EEMLoadPercent(inMemory);
+        break;
+    case kEEMLoadUnitData:
+        message = new EEMLoadUnitData(inMemory);
+        break;
+    case kEEMLoadGarrison:
+        message = new EEMLoadGarrison(inMemory);
+        break;
+    case kEEMLoadTransport:
+        message = new EEMLoadTransport(inMemory);
+        break;
+    case kEEMLockUnlock:
+        message = new EEMLockUnlock(inMemory);
+        break;
+    case kEEMUnloadTransport:
+        message = new EEMUnloadTransport(inMemory);
+        break;
+    case kEEMMakeWorldVisible:
+        message = new EEMMakeWorldVisible(inMemory);
+        break;
+    case kEEMMigrationSlotInfo:
+        message = new EEMMigrationSlotInfo(inMemory);
+        break;
+    case kEEMNewEdictEnacted:
+        message = new EEMNewEdictEnacted(inMemory);
+        break;
+    case kEEMPathTo:
+        message = new EEMPathTo(inMemory);
+        break;
+    case kEEMPatrol:
+        message = new EEMPatrol(inMemory);
+        break;
+    case kEEMPayTribute:
+        message = new EEMPayTribute(inMemory);
+        break;
+    case kEEMFullPlayerInformation:
+        message = new EEMFullPlayerInformation(inMemory);
+        break;
+    case kEEMPlayerInformation:
+        message = new EEMPlayerInformation(inMemory);
+        break;
+    case kEEMPlayerSlotInfo:
+        message = new EEMPlayerSlotInfo(inMemory);
+        break;
+    case kEEMRecordFrames:
+        message = new EEMRecordFrames(inMemory);
+        break;
+    case kEEMRemoveUnitFromSelectedGroup:
+        message = new EEMRemoveUnitFromSelectedGroup(inMemory);
+        break;
+    case kEEMRepairUnit:
+        message = new EEMRepairUnit(inMemory);
+        break;
+    case kEEMReplantFarms:
+        message = new EEMReplantFarms(inMemory);
+        break;
+    case kEEMRemoveTechnology:
+        message = new EEMRemoveTechnology(inMemory);
+        break;
+    case kEEMRemoveImprovement:
+        message = new EEMRemoveImprovement(inMemory);
+        break;
+    case kEEMResearchTechnology:
+        message = new EEMResearchTechnology(inMemory);
+        break;
+    case kEEMReportStatistics:
+        message = new EEMReportStatistics(inMemory);
+        break;
+    case kEEMResign:
+        message = new EEMResign(inMemory);
+        break;
+    case kEEMReturnToBase:
+        message = new EEMReturnToBase(inMemory);
+        break;
+    case kEEMSavedGroupAddSelection:
+        message = new EEMSavedGroupAddSelection(inMemory);
+        break;
+    case kEEMSavedGroupClear:
+        message = new EEMSavedGroupClear(inMemory);
+        break;
+    case kEEMSavedGroupCreate:
+        message = new EEMSavedGroupCreate(inMemory);
+        break;
+    case kEEMSavedGroupSelect:
+        message = new EEMSavedGroupSelect(inMemory);
+        break;
+    case kEEMScrambleAircraft:
+        message = new EEMScrambleAircraft(inMemory);
+        break;
+    case kEEMSelectCustomPlayerForChat:
+        message = new EEMSelectCustomPlayerForChat(inMemory);
+        break;
+    case kEEMSelectPatrolGroup:
+        message = new EEMSelectPatrolGroup(inMemory);
+        break;
+    case kEEMSelectPlayerChatType:
+        message = new EEMSelectPlayerChatType(inMemory);
+        break;
+    case kEEMSelectTheseUnits:
+        message = new EEMSelectTheseUnits(inMemory);
+        break;
+    case kEEMSelectUnit:
+        message = new EEMSelectUnit(inMemory);
+        break;
+    case kEEMSelectUnits:
+        message = new EEMSelectUnits(inMemory);
+        break;
+    case kEEMSelfDestruct:
+        message = new EEMSelfDestruct(inMemory);
+        break;
+    case kEEMSendFlare:
+        message = new EEMSendFlare(inMemory);
+        break;
+    case kEEMSetAirportCommand:
+        message = new EEMSetAirportCommand(inMemory);
+        break;
+    case kEEMSetDiplomaticStance:
+        message = new EEMSetDiplomaticStance(inMemory);
+        break;
+    case kEEMSetRallyGoal:
+        message = new EEMSetRallyGoal(inMemory);
+        break;
+    case kEEMSetWaterLevel:
+        message = new EEMSetWaterLevel(inMemory);
+        break;
+    case kEEMSmartFarmers:
+        message = new EEMSmartFarmers(inMemory);
+        break;
+    case kEEMStartLoading:
+        message = new EEMStartLoading(inMemory);
+        break;
+    case kEEMStartLoadingResponse:
+        message = new EEMStartLoadingResponse(inMemory);
+        break;
+    case kEEMStopActiveGroup:
+        message = new EEMStopActiveGroup(inMemory);
+        break;
+    case kEEMSnapToDaylight:
+        message = new EEMSnapToDaylight(inMemory);
+        break;
+    case kEEMToggleCollisionDetection:
+        message = new EEMToggleCollisionDetection(inMemory);
+        break;
+    case kEEMToggleDayNight:
+        message = new EEMToggleDayNight(inMemory);
+        break;
+    case kEEMUnselectAllUnits:
+        message = new EEMUnselectAllUnits(inMemory);
+        break;
+    case kEEMUpdatePingStat:
+        message = new EEMUpdatePingStat(inMemory);
+        break;
+    case kEEMImproveUnit:
+        message = new EEMImproveUnit(inMemory);
+        break;
+    case kEEMZoomInfo:
+        message = new EEMZoomInfo(inMemory);
+        break;
+    case kEEMSetUnitBehavior:
+        message = new EEMSetUnitBehavior(inMemory);
+        break;
+    default:
+        VERIFY(1205, "Undefined message type" == NULL);
+        break;
+    }
+    return message;
+}
+
+void EEMAddPatrolPoint::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPoint);
+        VERIFY(1401, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMAddPatrolPoint::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPoint);
+}
+
+char *EEMAddPatrolPoint::GetMessageLabel() const
+{
+    return "Add Patrol Point";
+}
+
+void EEMAddPatrolPoint::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(1450, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPoint);
+}
+
+bool EEMAddPatrolPoint::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMAddRemoveResources::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mAmount);
+        EXPORT(mPlayer);
+        EXPORT(mResource);
+        EXPORT(mIsAdding);
+        VERIFY(1521, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMAddRemoveResources::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mAmount) + sizeof(mPlayer)
+          + sizeof(mResource) + sizeof(mIsAdding);
+}
+
+void EEMAddRemoveResources::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(1531, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mAmount);
+    IMPORT(mPlayer);
+    IMPORT(mResource);
+    IMPORT(mIsAdding);
+}
+
+bool EEMAddRemoveResources::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMAddUnitToSelectedGroup::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(1660, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMAddUnitToSelectedGroup::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMAddUnitToSelectedGroup::GetMessageLabel() const
+{
+    return "Add Unit To Selected Group";
+}
+
+void EEMAddUnitToSelectedGroup::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(1709, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMAddUnitToSelectedGroup::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+char *EEMAlwaysAddUnitToSelectedGroup::GetMessageLabel() const
+{
+    return "Always Add Units To Selected Group";
+}
+
+void EEMAttackGround::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mX);
+        EXPORT(mY);
+        VERIFY(1919, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMAttackGround::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mX) + sizeof(mY);
+}
+
+void EEMAttackGround::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(1955, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mX);
+    IMPORT(mY);
+}
+
+bool EEMAttackGround::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMAttackPlayers::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mField_14);
+        VERIFY(2034, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMAttackPlayers::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mField_14);
+}
+
+void EEMAttackPlayers::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(2070, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mField_14);
+}
+
+bool EEMAttackPlayers::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMAttackUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mIsQueued);
+        VERIFY(2204, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMAttackUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mIsQueued);
+}
+
+char *EEMAttackUnit::GetMessageLabel() const
+{
+    return "Attack Unit";
+}
+
+void EEMAttackUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(2254, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mIsQueued);
+}
+
+bool EEMAttackUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMBuildGate::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPoint);
+        EXPORT(mTechnology);
+        EXPORT(mField_1c);
+        EXPORT(mPlayer);
+        VERIFY(2341, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMBuildGate::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPoint) + sizeof(mTechnology)
+          + sizeof(mField_1c) + sizeof(mPlayer);
+}
+
+char *EEMBuildGate::GetMessageLabel() const
+{
+    return "Build Gate";
+}
+
+void EEMBuildGate::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(2393, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPoint);
+    IMPORT(mTechnology);
+    IMPORT(mField_1c);
+    IMPORT(mPlayer);
+}
+
+bool EEMBuildGate::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMBuildUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPoint);
+        EXPORT(mTechnology);
+        EXPORT(mIsQueued);
+        VERIFY(2689, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMBuildUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPoint) + sizeof(mTechnology)
+          + sizeof(mIsQueued);
+}
+
+char *EEMBuildUnit::GetMessageLabel() const
+{
+    return "Build Unit";
+}
+
+void EEMBuildUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(2740, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPoint);
+    IMPORT(mTechnology);
+    IMPORT(mIsQueued);
+}
+
+bool EEMBuildUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMBuildWall::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mStart);
+        EXPORT(mEnd);
+        EXPORT(mTechnology);
+        EXPORT(mPlayer);
+        VERIFY(2872, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMBuildWall::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mStart) + sizeof(mEnd)
+          + sizeof(mTechnology) + sizeof(mPlayer);
+}
+
+char *EEMBuildWall::GetMessageLabel() const
+{
+    return "Build Wall";
+}
+
+void EEMBuildWall::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(2924, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mStart);
+    IMPORT(mEnd);
+    IMPORT(mTechnology);
+    IMPORT(mPlayer);
+}
+
+bool EEMBuildWall::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMCameraLocationInfo::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mLocation);
+        VERIFY(3021, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMCameraLocationInfo::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mLocation);
+}
+
+void EEMCameraLocationInfo::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(3068, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mLocation);
+}
+
+bool EEMCameraLocationInfo::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMCastCalamity::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mTargetID);
+        EXPORT(mX);
+        EXPORT(mY);
+        EXPORT(mTechnology);
+        VERIFY(3273, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMCastCalamity::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mTargetID) + sizeof(mX)
+          + sizeof(mY) + sizeof(mTechnology);
+}
+
+void EEMCastCalamity::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(3311, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mTargetID);
+    IMPORT(mX);
+    IMPORT(mY);
+    IMPORT(mTechnology);
+}
+
+bool EEMCastCalamity::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMChangeFormation::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mFormation);
+        EXPORT(mField_14);
+        VERIFY(3412, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMChangeFormation::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mFormation) + sizeof(mField_14);
+}
+
+char *EEMChangeFormation::GetMessageLabel() const
+{
+    return "ChangeFormation";
+}
+
+void EEMChangeFormation::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(3462, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mFormation);
+}
+
+bool EEMChangeFormation::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMChangeSelectedUnitCollisionSphere::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mIsGrowing);
+        VERIFY(3600, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMChangeSelectedUnitCollisionSphere::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsGrowing);
+}
+
+char *EEMChangeSelectedUnitCollisionSphere::GetMessageLabel() const
+{
+    return "ChangeSelectedUnitCollisionSphere";
+}
+
+void EEMChangeSelectedUnitCollisionSphere::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(3649, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mIsGrowing);
+}
+
+bool EEMChangeSelectedUnitCollisionSphere::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMChat::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_24);
+        mText.Export(*payload + theLocation);
+        theLocation += mText.GetExportSize();
+        VERIFY(3733, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMChat::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_24) + mText.GetExportSize();
+}
+
+char *EEMChat::GetMessageLabel() const
+{
+    return "Chat";
+}
+
+void EEMChat::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(3777, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_24);
+    mText.Import(inPayloadPointer + theLocation);
+}
+
+bool EEMChat::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMCheatCode::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mCheat);
+        EXPORT(mArgument);
+        VERIFY(3862, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMCheatCode::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mCheat) + sizeof(mArgument);
+}
+
+char *EEMCheatCode::GetMessageLabel() const
+{
+    return "Cheat Code";
+}
+
+void EEMCheatCode::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(3912, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mCheat);
+    IMPORT(mArgument);
+}
+
+bool EEMCheatCode::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMCivTimerExpired::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mIsWarning);
+        VERIFY(4046, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMCivTimerExpired::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsWarning);
+}
+
+char *EEMCivTimerExpired::GetMessageLabel() const
+{
+    return "Civ Timer Expired";
+}
+
+void EEMCivTimerExpired::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(4095, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mIsWarning);
+}
+
+bool EEMCivTimerExpired::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMCivUpgrades::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    unsigned char numUpgrades = mUpgrades.size();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mNameStringID);
+        EXPORT(numUpgrades);
+        for (std::vector<unsigned short>::iterator i = mUpgrades.begin(); i != mUpgrades.end(); ++i) {
+            unsigned short upgrade = *i;
+            EXPORT(upgrade);
+        }
+        mName.Export(*payload + theLocation);
+        theLocation += mName.GetExportSize();
+        VERIFY(4200, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMCivUpgrades::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mNameStringID) + sizeof(unsigned char)
+        + mUpgrades.size() * sizeof(unsigned short) + mName.GetExportSize();
+}
+
+void EEMCivUpgrades::ImportMessage(unsigned char *inPayloadPointer)
+{
+    unsigned char numUpgrades = 0;
+    VERIFY(4220, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mNameStringID);
+    IMPORT(numUpgrades);
+    for (U32 i = 0; i < numUpgrades; i++) {
+        unsigned short upgrade;
+        IMPORT(upgrade);
+        mUpgrades.push_back(upgrade);
+    }
+    mName.Import(inPayloadPointer + theLocation);
+}
+
+bool EEMCivUpgrades::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+char *EEMCivUpgradesRequested::GetMessageLabel() const
+{
+    return "Civilization Builder requesting upgrades from server";
+}
+
+char *EEMCivUpgradesPurchased::GetMessageLabel() const
+{
+    return "Civilization Builder upgrades validated and purchased from server";
+}
+
+void EEMClearAirportCommands::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(4389, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMClearAirportCommands::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+char *EEMClearAirportCommands::GetMessageLabel() const
+{
+    return "Clear Airport Commands";
+}
+
+void EEMClearAirportCommands::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(4407, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMClearAirportCommands::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMDisband::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(4513, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMDisband::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+void EEMDisband::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(4524, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMDisband::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMDropoffResource::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(4719, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMDropoffResource::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMDropoffResource::GetMessageLabel() const
+{
+    return "Dropoff Resource";
+}
+
+void EEMDropoffResource::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(4768, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMDropoffResource::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMEdictPreProposal::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mEdict);
+        VERIFY(4827, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMEdictPreProposal::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mEdict);
+}
+
+void EEMEdictPreProposal::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(4837, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mEdict);
+}
+
+bool EEMEdictPreProposal::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMEdictPreProposalResponse::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mEdict);
+        EXPORT(mField_12);
+        VERIFY(4896, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMEdictPreProposalResponse::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mEdict) + sizeof(mField_12);
+}
+
+void EEMEdictPreProposalResponse::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(4906, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mEdict);
+    IMPORT(mField_12);
+}
+
+bool EEMEdictPreProposalResponse::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMEdictProposal::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mEdict);
+        VERIFY(4964, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMEdictProposal::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mEdict);
+}
+
+void EEMEdictProposal::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(4974, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mEdict);
+}
+
+bool EEMEdictProposal::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMEdictVote::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mEdict);
+        EXPORT(mField_12);
+        EXPORT(mField_13);
+        VERIFY(5043, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMEdictVote::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mEdict) + sizeof(mField_12)
+          + sizeof(mField_13);
+}
+
+void EEMEdictVote::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(5053, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mEdict);
+    IMPORT(mField_12);
+    IMPORT(mField_13);
+}
+
+bool EEMEdictVote::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMEndCinematic::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        VERIFY(5132, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMEndCinematic::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10);
+}
+
+char *EEMEndCinematic::GetMessageLabel() const
+{
+    return "End Cinematic";
+}
+
+void EEMEndCinematic::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(5181, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+}
+
+bool EEMEndCinematic::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMEnterShiftMode::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        VERIFY(5257, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMEnterShiftMode::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10);
+}
+
+char *EEMEnterShiftMode::GetMessageLabel() const
+{
+    return "Enter Shift Mode";
+}
+
+void EEMEnterShiftMode::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(5303, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+}
+
+bool EEMEnterShiftMode::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMExitShiftMode::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        VERIFY(5383, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMExitShiftMode::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10);
+}
+
+char *EEMExitShiftMode::GetMessageLabel() const
+{
+    return "Exit Shift Mode";
+}
+
+void EEMExitShiftMode::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(5429, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+}
+
+bool EEMExitShiftMode::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMExplore::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(5485, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMExplore::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+void EEMExplore::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(5495, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMExplore::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMFullGameOptions::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mAllowCustomCivs);
+        EXPORT(mField_53);
+        EXPORT(mCheatCodes);
+        EXPORT(mDifficultyLevel);
+        EXPORT(mEndingEpoch);
+        EXPORT(mGameSpeed);
+        EXPORT(mGameType);
+        EXPORT(mGameVariant);
+        EXPORT(mLockSpeed);
+        EXPORT(mLockTeams);
+        EXPORT(mMapSize);
+        EXPORT(mRecordGame);
+        EXPORT(mStartingResources);
+        EXPORT(mRevealMap);
+        EXPORT(mStartingEpoch);
+        EXPORT(mGameUnitLimit);
+        EXPORT(mVictoryAllowed);
+        EXPORT(mWondersForVictory);
+        mMapType.Export(*payload + theLocation);
+        theLocation += mMapType.GetExportSize();
+        VERIFY(5750, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMFullGameOptions::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mAllowCustomCivs) + sizeof(mField_53)
+          + sizeof(mCheatCodes) + sizeof(mDifficultyLevel) + sizeof(mEndingEpoch) + sizeof(mGameSpeed)
+          + sizeof(mGameType) + sizeof(mGameVariant) + sizeof(mLockSpeed) + sizeof(mLockTeams)
+          + sizeof(mMapSize) + sizeof(mRecordGame) + sizeof(mStartingResources) + sizeof(mRevealMap)
+          + sizeof(mStartingEpoch) + sizeof(mGameUnitLimit) + sizeof(mVictoryAllowed)
+          + sizeof(mWondersForVictory) + mMapType.GetExportSize();
+}
+
+char *EEMFullGameOptions::GetMessageLabel() const
+{
+    return "Full Game Options";
+}
+
+void EEMFullGameOptions::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(5815, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mAllowCustomCivs);
+    IMPORT(mField_53);
+    IMPORT(mCheatCodes);
+    IMPORT(mDifficultyLevel);
+    IMPORT(mEndingEpoch);
+    IMPORT(mGameSpeed);
+    IMPORT(mGameType);
+    IMPORT(mGameVariant);
+    IMPORT(mLockSpeed);
+    IMPORT(mLockTeams);
+    IMPORT(mMapSize);
+    IMPORT(mRecordGame);
+    IMPORT(mStartingResources);
+    IMPORT(mRevealMap);
+    IMPORT(mStartingEpoch);
+    IMPORT(mGameUnitLimit);
+    IMPORT(mVictoryAllowed);
+    IMPORT(mWondersForVictory);
+    mMapType.Import(inPayloadPointer + theLocation);
+}
+
+bool EEMFullGameOptions::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMGameOptions::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mOption);
+        EXPORT(mValue);
+        mText.Export(*payload + theLocation);
+        theLocation += mText.GetExportSize();
+        VERIFY(6012, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMGameOptions::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mOption) + sizeof(mValue)
+          + mText.GetExportSize();
+}
+
+void EEMGameOptions::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(6062, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mOption);
+    IMPORT(mValue);
+    mText.Import(inPayloadPointer + theLocation);
+}
+
+bool EEMGameOptions::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMGameRestarting::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(6146, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMGameRestarting::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+char *EEMGameRestarting::GetMessageLabel() const
+{
+    return "Game Restarting";
+}
+
+void EEMGameRestarting::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(6194, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMGameRestarting::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMGameSpeed::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mSpeed);
+        VERIFY(6271, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMGameSpeed::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mSpeed);
+}
+
+char *EEMGameSpeed::GetMessageLabel() const
+{
+    return "Game Speed";
+}
+
+void EEMGameSpeed::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(6320, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mSpeed);
+}
+
+bool EEMGameSpeed::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMGatherResource::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mIsQueued);
+        VERIFY(6435, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMGatherResource::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mIsQueued);
+}
+
+char *EEMGatherResource::GetMessageLabel() const
+{
+    return "Gather Resource";
+}
+
+void EEMGatherResource::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(6485, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mIsQueued);
+}
+
+bool EEMGatherResource::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMHackANewUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mObject);
+        EXPORT(mPoint);
+        EXPORT(mPlayer);
+        VERIFY(6554, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMHackANewUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mObject) + sizeof(mPoint) + sizeof(mPlayer);
+}
+
+void EEMHackANewUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(6564, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mObject);
+    IMPORT(mPoint);
+    IMPORT(mPlayer);
+}
+
+bool EEMHackANewUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMHaltSelectedGroup::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(6779, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMHaltSelectedGroup::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+char *EEMHaltSelectedGroup::GetMessageLabel() const
+{
+    return "Halt Selected Group";
+}
+
+void EEMHaltSelectedGroup::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(6810, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMHaltSelectedGroup::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMHealUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(6940, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMHealUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMHealUnit::GetMessageLabel() const
+{
+    return "Heal Unit";
+}
+
+void EEMHealUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(6971, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMHealUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMImmediateCargoUnload::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mCargoID);
+        EXPORT(mField_18);
+        VERIFY(7040, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMImmediateCargoUnload::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mCargoID)
+          + sizeof(mField_18);
+}
+
+void EEMImmediateCargoUnload::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7051, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mCargoID);
+    IMPORT(mField_18);
+}
+
+bool EEMImmediateCargoUnload::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMInGameChat::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        mText.Export(*payload + theLocation);
+        theLocation += mText.GetExportSize();
+        VERIFY(7233, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMInGameChat::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + mText.GetExportSize();
+}
+
+char *EEMInGameChat::GetMessageLabel() const
+{
+    return "In Game Chat";
+}
+
+void EEMInGameChat::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7276, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    mText.Import(inPayloadPointer + theLocation);
+}
+
+bool EEMInGameChat::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMIncrementEpic::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(7328, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMIncrementEpic::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+void EEMIncrementEpic::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7338, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMIncrementEpic::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMIncrementRallyTimer::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mFlight);
+        VERIFY(7426, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMIncrementRallyTimer::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mFlight);
+}
+
+char *EEMIncrementRallyTimer::GetMessageLabel() const
+{
+    return "Increment Rally Timer";
+}
+
+void EEMIncrementRallyTimer::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7472, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mFlight);
+}
+
+bool EEMIncrementRallyTimer::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMKillUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mIsWholeGroup);
+        VERIFY(7531, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMKillUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsWholeGroup);
+}
+
+void EEMKillUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7541, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mIsWholeGroup);
+}
+
+bool EEMKillUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLagStatus::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        EXPORT(mField_12);
+        VERIFY(7693, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLagStatus::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10) + sizeof(mField_12);
+}
+
+char *EEMLagStatus::GetMessageLabel() const
+{
+    return "Lag Status";
+}
+
+void EEMLagStatus::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7743, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+    IMPORT(mField_12);
+}
+
+bool EEMLagStatus::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLoadMainScreen::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        VERIFY(7804, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadMainScreen::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10);
+}
+
+void EEMLoadMainScreen::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7814, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+}
+
+bool EEMLoadMainScreen::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLoadMainScreenResponse::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mSlot);
+        EXPORT(mPlayer);
+        VERIFY(7914, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadMainScreenResponse::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mSlot) + sizeof(mPlayer);
+}
+
+void EEMLoadMainScreenResponse::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(7924, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mSlot);
+    IMPORT(mPlayer);
+}
+
+bool EEMLoadMainScreenResponse::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLoadOrSaveGame::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mIsSaving);
+        EXPORT(mField_1d);
+        EXPORT(mField_14);
+        EXPORT(mField_18);
+        EXPORT(mField_1e);
+        EXPORT(mSendToAllAndWaitMessageID);
+        mFileName.Export(*payload + theLocation);
+        theLocation += mFileName.GetExportSize();
+        VERIFY(8050, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadOrSaveGame::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsSaving) + sizeof(mField_1d)
+          + sizeof(mField_14) + sizeof(mField_18) + sizeof(mField_1e)
+          + sizeof(mSendToAllAndWaitMessageID) + mFileName.GetExportSize();
+}
+
+void EEMLoadOrSaveGame::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(8060, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mIsSaving);
+    IMPORT(mField_1d);
+    IMPORT(mField_14);
+    IMPORT(mField_18);
+    IMPORT(mField_1e);
+    IMPORT(mSendToAllAndWaitMessageID);
+    mFileName.Import(inPayloadPointer + theLocation);
+}
+
+bool EEMLoadOrSaveGame::IsResponse(NEMessage *message)
+{
+    bool isResponse = false;
+    if (message->GetType() == kEEMLoadOrSaveGameResponse && mField_14 == ((EEMLoadOrSaveGameResponse *)message)->mMessageID)
+        isResponse = true;
+    return isResponse;
+}
+
+void EEMLoadOrSaveGameResponse::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mMessageID);
+        VERIFY(8251, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadOrSaveGameResponse::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mMessageID);
+}
+
+void EEMLoadOrSaveGameResponse::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(8261, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mMessageID);
+}
+
+bool EEMLoadOrSaveGameResponse::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLoadPercent::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mPercent);
+        VERIFY(8324, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadPercent::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mPercent);
+}
+
+void EEMLoadPercent::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(8334, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mPercent);
+}
+
+bool EEMLoadPercent::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLoadUnitData::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mObject);
+        EXPORT(mField_14);
+        VERIFY(8401, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadUnitData::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mObject) + sizeof(mField_14);
+}
+
+void EEMLoadUnitData::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(8411, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mObject);
+    IMPORT(mField_14);
+}
+
+bool EEMLoadUnitData::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLoadGarrison::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mField_14);
+        EXPORT(mField_18);
+        VERIFY(8504, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadGarrison::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mField_14)
+          + sizeof(mField_18);
+}
+
+void EEMLoadGarrison::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(8514, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mField_14);
+    IMPORT(mField_18);
+}
+
+bool EEMLoadGarrison::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLoadTransport::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mPassengerID);
+        EXPORT(mField_18);
+        VERIFY(8723, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLoadTransport::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mPassengerID)
+          + sizeof(mField_18);
+}
+
+void EEMLoadTransport::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(8733, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mPassengerID);
+    IMPORT(mField_18);
+}
+
+bool EEMLoadTransport::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMLockUnlock::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mIsLocked);
+        VERIFY(8948, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMLockUnlock::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsLocked);
+}
+
+char *EEMLockUnlock::GetMessageLabel() const
+{
+    return "Lock Unlock";
+}
+
+void EEMLockUnlock::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(8972, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mIsLocked);
+}
+
+bool EEMLockUnlock::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMMakeWorldVisible::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(9051, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMMakeWorldVisible::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+void EEMMakeWorldVisible::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(9061, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMMakeWorldVisible::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMMigrationSlotInfo::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mSlot);
+        VERIFY(9187, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMMigrationSlotInfo::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mSlot);
+}
+
+void EEMMigrationSlotInfo::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(9203, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mSlot);
+}
+
+bool EEMMigrationSlotInfo::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMNewEdictEnacted::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mEdict);
+        EXPORT(mField_12);
+        EXPORT(mField_14);
+        EXPORT(mField_16);
+        VERIFY(9276, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMNewEdictEnacted::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mEdict) + sizeof(mField_12)
+          + sizeof(mField_14) + sizeof(mField_16);
+}
+
+void EEMNewEdictEnacted::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(9286, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mEdict);
+    IMPORT(mField_12);
+    IMPORT(mField_14);
+    IMPORT(mField_16);
+}
+
+bool EEMNewEdictEnacted::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMPathTo::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        EXPORT(mX);
+        EXPORT(mY);
+        EXPORT(mField_1c);
+        EXPORT(mField_1d);
+        EXPORT(mIsQueued);
+        EXPORT(mField_1f);
+        VERIFY(9480, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMPathTo::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10) + sizeof(mX) + sizeof(mY)
+          + sizeof(mField_1c) + sizeof(mField_1d) + sizeof(mIsQueued) + sizeof(mField_1f);
+}
+
+char *EEMPathTo::GetMessageLabel() const
+{
+    return "Path To";
+}
+
+void EEMPathTo::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(9535, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+    IMPORT(mX);
+    IMPORT(mY);
+    IMPORT(mField_1c);
+    IMPORT(mField_1d);
+    IMPORT(mIsQueued);
+    IMPORT(mField_1f);
+}
+
+bool EEMPathTo::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMPatrol::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(9706, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMPatrol::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMPatrol::GetMessageLabel() const
+{
+    return "Patrol";
+}
+
+void EEMPatrol::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(9755, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMPatrol::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMPayTribute::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mResource2);
+        EXPORT(mResource5);
+        EXPORT(mResource6);
+        EXPORT(mResource4);
+        EXPORT(mResource3);
+        EXPORT(mPlayer);
+        VERIFY(9833, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMPayTribute::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mResource2) + sizeof(mResource5)
+          + sizeof(mResource6) + sizeof(mResource4) + sizeof(mResource3) + sizeof(mPlayer);
+}
+
+void EEMPayTribute::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(9843, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mResource2);
+    IMPORT(mResource5);
+    IMPORT(mResource6);
+    IMPORT(mResource4);
+    IMPORT(mResource3);
+    IMPORT(mPlayer);
+}
+
+bool EEMPayTribute::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMPlayerInformation::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mValue);
+        EXPORT(mOption);
+        EXPORT(mCitizenBonus);
+        EXPORT(mPlayer);
+        VERIFY(10184, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMPlayerInformation::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mValue) + sizeof(mOption)
+          + sizeof(mCitizenBonus) + sizeof(mPlayer);
+}
+
+char *EEMPlayerInformation::GetMessageLabel() const
+{
+    return "Player Information";
+}
+
+void EEMPlayerInformation::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(10232, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mValue);
+    IMPORT(mOption);
+    IMPORT(mCitizenBonus);
+    IMPORT(mPlayer);
+}
+
+bool EEMPlayerInformation::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMFullPlayerInformation::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mType);
+        EXPORT(mField_28);
+        mName.Export(*payload + theLocation);
+        theLocation += mName.GetExportSize();
+        EXPORT(mCitizenBonus);
+        EXPORT(mColor);
+        EXPORT(mTeam);
+        EXPORT(mCivilization);
+        EXPORT(mIsReady);
+        EXPORT(mField_40);
+        EXPORT(mField_42);
+        VERIFY(10336, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMFullPlayerInformation::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mType)
+          + sizeof(mField_28) + mName.GetExportSize() + sizeof(mCitizenBonus) + sizeof(mColor)
+          + sizeof(mTeam) + sizeof(mCivilization) + sizeof(mIsReady) + sizeof(mField_40)
+          + sizeof(mField_42);
+}
+
+char *EEMFullPlayerInformation::GetMessageLabel() const
+{
+    return "Full Player Information";
+}
+
+void EEMFullPlayerInformation::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(10391, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mType);
+    IMPORT(mField_28);
+    theLocation += mName.Import(inPayloadPointer + theLocation);
+    IMPORT(mCitizenBonus);
+    IMPORT(mColor);
+    IMPORT(mTeam);
+    IMPORT(mCivilization);
+    IMPORT(mIsReady);
+    IMPORT(mField_40);
+    IMPORT(mField_42);
+}
+
+bool EEMFullPlayerInformation::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMPlayerSlotInfo::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_24);
+        EXPORT(mField_25);
+        EXPORT(mField_26);
+        mName.Export(*payload + theLocation);
+        theLocation += mName.GetExportSize();
+        VERIFY(10518, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMPlayerSlotInfo::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_24) + sizeof(mField_25)
+          + sizeof(mField_26) + mName.GetExportSize();
+}
+
+void EEMPlayerSlotInfo::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(10534, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_24);
+    IMPORT(mField_25);
+    IMPORT(mField_26);
+    mName.Import(inPayloadPointer + theLocation);
+}
+
+bool EEMPlayerSlotInfo::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMRecordFrames::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mIsRecording);
+        VERIFY(10628, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMRecordFrames::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mIsRecording);
+}
+
+void EEMRecordFrames::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(10663, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mIsRecording);
+}
+
+bool EEMRecordFrames::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMRemoveUnitFromSelectedGroup::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(10736, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMRemoveUnitFromSelectedGroup::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMRemoveUnitFromSelectedGroup::GetMessageLabel() const
+{
+    return "Remove Unit From Selected Group";
+}
+
+void EEMRemoveUnitFromSelectedGroup::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(10785, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMRemoveUnitFromSelectedGroup::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMRepairUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mIsQueued);
+        VERIFY(10937, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMRepairUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mIsQueued);
+}
+
+char *EEMRepairUnit::GetMessageLabel() const
+{
+    return "Repair Unit";
+}
+
+void EEMRepairUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(10987, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mIsQueued);
+}
+
+bool EEMRepairUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMReplantFarms::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(11048, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMReplantFarms::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMReplantFarms::GetMessageLabel() const
+{
+    return "Replant Farms";
+}
+
+void EEMReplantFarms::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(11058, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMReplantFarms::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMReportStatistics::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        EXPORT(mField_14);
+        VERIFY(11213, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMReportStatistics::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10) + sizeof(mField_14);
+}
+
+char *EEMReportStatistics::GetMessageLabel() const
+{
+    return "Report Statistics";
+}
+
+void EEMReportStatistics::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(11263, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+    IMPORT(mField_14);
+}
+
+bool EEMReportStatistics::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMResign::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(11322, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMResign::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+char *EEMResign::GetMessageLabel() const
+{
+    return "Resign";
+}
+
+void EEMResign::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(11332, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMResign::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMRemoveImprovement::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mImprovement);
+        VERIFY(11487, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMRemoveImprovement::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mImprovement);
+}
+
+char *EEMRemoveImprovement::GetMessageLabel() const
+{
+    return "Remove Improvement";
+}
+
+void EEMRemoveImprovement::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(11518, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mImprovement);
+}
+
+bool EEMRemoveImprovement::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMRemoveTechnology::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mTechnology);
+        EXPORT(mField_18);
+        EXPORT(mIsFive);
+        VERIFY(11675, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMRemoveTechnology::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mTechnology)
+          + sizeof(mField_18) + sizeof(mIsFive);
+}
+
+char *EEMRemoveTechnology::GetMessageLabel() const
+{
+    return "Remove Technology";
+}
+
+void EEMRemoveTechnology::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(11706, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mTechnology);
+    IMPORT(mField_18);
+    IMPORT(mIsFive);
+}
+
+bool EEMRemoveTechnology::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMResearchTechnology::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mTechnology);
+        EXPORT(mIsFive);
+        VERIFY(11891, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMResearchTechnology::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mTechnology)
+          + sizeof(mIsFive);
+}
+
+char *EEMResearchTechnology::GetMessageLabel() const
+{
+    return "Research Technology";
+}
+
+void EEMResearchTechnology::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(11922, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mTechnology);
+    IMPORT(mIsFive);
+}
+
+bool EEMResearchTechnology::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMReturnToBase::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mField_14);
+        VERIFY(12051, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMReturnToBase::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mField_14);
+}
+
+char *EEMReturnToBase::GetMessageLabel() const
+{
+    return "Return To Base";
+}
+
+void EEMReturnToBase::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(12101, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mField_14);
+}
+
+bool EEMReturnToBase::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSavedGroupAddSelection::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mGroup);
+        VERIFY(12199, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSavedGroupAddSelection::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mGroup);
+}
+
+char *EEMSavedGroupAddSelection::GetMessageLabel() const
+{
+    return "Add Selection To Saved Group";
+}
+
+void EEMSavedGroupAddSelection::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(12245, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mGroup);
+}
+
+bool EEMSavedGroupAddSelection::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSavedGroupClear::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mGroup);
+        VERIFY(12324, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSavedGroupClear::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mGroup);
+}
+
+char *EEMSavedGroupClear::GetMessageLabel() const
+{
+    return "Clear Saved Group";
+}
+
+void EEMSavedGroupClear::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(12370, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mGroup);
+}
+
+bool EEMSavedGroupClear::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSavedGroupCreate::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mGroup);
+        VERIFY(12443, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSavedGroupCreate::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mGroup);
+}
+
+char *EEMSavedGroupCreate::GetMessageLabel() const
+{
+    return "Create Saved Group";
+}
+
+void EEMSavedGroupCreate::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(12489, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mGroup);
+}
+
+bool EEMSavedGroupCreate::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSavedGroupSelect::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mGroup);
+        EXPORT(mIsCentering);
+        VERIFY(12614, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSavedGroupSelect::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mGroup) + sizeof(mIsCentering);
+}
+
+char *EEMSavedGroupSelect::GetMessageLabel() const
+{
+    return "Select Saved Group";
+}
+
+void EEMSavedGroupSelect::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(12661, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mGroup);
+    IMPORT(mIsCentering);
+}
+
+bool EEMSavedGroupSelect::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMScrambleAircraft::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mX);
+        EXPORT(mY);
+        EXPORT(mUnitID);
+        VERIFY(12770, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMScrambleAircraft::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mX) + sizeof(mY) + sizeof(mUnitID);
+}
+
+char *EEMScrambleAircraft::GetMessageLabel() const
+{
+    return "Scramble Aircraft";
+}
+
+void EEMScrambleAircraft::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(12818, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mX);
+    IMPORT(mY);
+    IMPORT(mUnitID);
+}
+
+bool EEMScrambleAircraft::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSelectCustomPlayerForChat::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mIsSelected);
+        VERIFY(12901, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSelectCustomPlayerForChat::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mIsSelected);
+}
+
+char *EEMSelectCustomPlayerForChat::GetMessageLabel() const
+{
+    return "Select Custom Player For Chat";
+}
+
+void EEMSelectCustomPlayerForChat::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(12948, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mIsSelected);
+}
+
+bool EEMSelectCustomPlayerForChat::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSelectPatrolGroup::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(13036, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSelectPatrolGroup::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMSelectPatrolGroup::GetMessageLabel() const
+{
+    return "Select Patrol Group";
+}
+
+void EEMSelectPatrolGroup::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13085, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMSelectPatrolGroup::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSelectPlayerChatType::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mChatType);
+        VERIFY(13159, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSelectPlayerChatType::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mChatType);
+}
+
+char *EEMSelectPlayerChatType::GetMessageLabel() const
+{
+    return "Select Player Chat Type";
+}
+
+void EEMSelectPlayerChatType::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13205, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mChatType);
+}
+
+bool EEMSelectPlayerChatType::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSelectTheseUnits::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    U32 numUnits = mUnitIDs.size();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(numUnits);
+        for (U32 i = 0; i < numUnits; i++) {
+            EXPORT(mUnitIDs[i]);
+        }
+        VERIFY(13305, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSelectTheseUnits::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(U32) + mUnitIDs.size() * sizeof(U32);
+}
+
+char *EEMSelectTheseUnits::GetMessageLabel() const
+{
+    return "Select These Units";
+}
+
+void EEMSelectTheseUnits::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13358, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    U32 numUnits;
+    IMPORT(numUnits);
+    for (U32 i = 0; i < numUnits; i++) {
+        U32 unitID;
+        IMPORT(unitID);
+        mUnitIDs.push_back(unitID);
+    }
+}
+
+bool EEMSelectTheseUnits::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSelectUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        VERIFY(13438, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSelectUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID);
+}
+
+char *EEMSelectUnit::GetMessageLabel() const
+{
+    return "Select Unit";
+}
+
+void EEMSelectUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13487, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+}
+
+bool EEMSelectUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSelectUnits::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPackedSize);
+        memcpy(*payload + theLocation, mPacked, mPackedSize);
+        theLocation += mPackedSize;
+        VERIFY(13599, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSelectUnits::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPackedSize) + mPackedSize;
+}
+
+char *EEMSelectUnits::GetMessageLabel() const
+{
+    return "Select Units";
+}
+
+void EEMSelectUnits::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13650, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPackedSize);
+    memcpy(mPacked, inPayloadPointer + theLocation, mPackedSize);
+    theLocation += mPackedSize;
+    FUN_004bd2c4(mPacked, mPackedSize, mUnitIDs);
+}
+
+bool EEMSelectUnits::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+char *EEMAddUnitsToSelectedGroup::GetMessageLabel() const
+{
+    return "Add Units To Selected Group";
+}
+
+char *EEMAddAndRemoveUnitsFromSelectedGroup::GetMessageLabel() const
+{
+    return "Remove Units From Selected Group";
+}
+
+void EEMSelfDestruct::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(13716, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSelfDestruct::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+void EEMSelfDestruct::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13727, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMSelfDestruct::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSendFlare::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPoint.x);
+        EXPORT(mPoint.y);
+        VERIFY(13812, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSendFlare::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPoint.x) + sizeof(mPoint.y);
+}
+
+void EEMSendFlare::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13822, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPoint.x);
+    IMPORT(mPoint.y);
+}
+
+bool EEMSendFlare::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSetAirportCommand::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPoint);
+        EXPORT(mCommand);
+        EXPORT(mTargetID);
+        EXPORT(mIsQueued);
+        VERIFY(13919, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSetAirportCommand::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPoint) + sizeof(mCommand)
+          + sizeof(mTargetID) + sizeof(mIsQueued);
+}
+
+void EEMSetAirportCommand::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(13929, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPoint);
+    IMPORT(mCommand);
+    IMPORT(mTargetID);
+    IMPORT(mIsQueued);
+}
+
+bool EEMSetAirportCommand::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSetDiplomaticStance::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mStance);
+        VERIFY(14200, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSetDiplomaticStance::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mStance);
+}
+
+void EEMSetDiplomaticStance::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(14210, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mStance);
+}
+
+bool EEMSetDiplomaticStance::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSetRallyGoal::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPoint);
+        EXPORT(mTargetID);
+        EXPORT(mUnitID);
+        EXPORT(mIsQueued);
+        VERIFY(14307, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSetRallyGoal::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPoint) + sizeof(mTargetID)
+          + sizeof(mUnitID) + sizeof(mIsQueued);
+}
+
+void EEMSetRallyGoal::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(14317, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPoint);
+    IMPORT(mTargetID);
+    IMPORT(mUnitID);
+    IMPORT(mIsQueued);
+}
+
+bool EEMSetRallyGoal::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSetWaterLevel::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        VERIFY(14697, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSetWaterLevel::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10);
+}
+
+void EEMSetWaterLevel::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(14707, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+}
+
+bool EEMSetWaterLevel::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSmartFarmers::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mIsQueued);
+        VERIFY(15019, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSmartFarmers::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mIsQueued);
+}
+
+char *EEMSmartFarmers::GetMessageLabel() const
+{
+    return "Smart Farmers";
+}
+
+void EEMSmartFarmers::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15069, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mIsQueued);
+}
+
+bool EEMSmartFarmers::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMStartLoading::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mNumHumanPlayers);
+        EXPORT(mSeed);
+        VERIFY(15136, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMStartLoading::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mNumHumanPlayers) + sizeof(mSeed);
+}
+
+void EEMStartLoading::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15146, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mNumHumanPlayers);
+    IMPORT(mSeed);
+}
+
+bool EEMStartLoading::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMStartLoadingResponse::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mSlot);
+        EXPORT(mPlayer);
+        EXPORT(mField_12);
+        VERIFY(15237, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMStartLoadingResponse::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mSlot) + sizeof(mPlayer) + sizeof(mField_12);
+}
+
+void EEMStartLoadingResponse::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15247, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mSlot);
+    IMPORT(mPlayer);
+    IMPORT(mField_12);
+}
+
+bool EEMStartLoadingResponse::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSnapToDaylight::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(15360, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSnapToDaylight::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+void EEMSnapToDaylight::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15370, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMSnapToDaylight::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMStopActiveGroup::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(15421, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMStopActiveGroup::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+char *EEMStopActiveGroup::GetMessageLabel() const
+{
+    return "Stop Active Group";
+}
+
+void EEMStopActiveGroup::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15445, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMStopActiveGroup::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMToggleCollisionDetection::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        EXPORT(mField_14);
+        VERIFY(15578, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMToggleCollisionDetection::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10) + sizeof(mField_14);
+}
+
+void EEMToggleCollisionDetection::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15588, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+    IMPORT(mField_14);
+}
+
+bool EEMToggleCollisionDetection::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMToggleDayNight::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(15655, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMToggleDayNight::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+void EEMToggleDayNight::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15665, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMToggleDayNight::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMUnloadTransport::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mField_10);
+        EXPORT(mX);
+        EXPORT(mY);
+        VERIFY(15729, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMUnloadTransport::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10) + sizeof(mX) + sizeof(mY);
+}
+
+void EEMUnloadTransport::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15740, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mField_10);
+    IMPORT(mX);
+    IMPORT(mY);
+}
+
+bool EEMUnloadTransport::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMUnselectAllUnits::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        VERIFY(15920, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMUnselectAllUnits::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial);
+}
+
+char *EEMUnselectAllUnits::GetMessageLabel() const
+{
+    return "Unselect All Units";
+}
+
+void EEMUnselectAllUnits::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(15968, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+}
+
+bool EEMUnselectAllUnits::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMUpdatePingStat::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mPlayer);
+        EXPORT(mPing);
+        VERIFY(16069, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMUpdatePingStat::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mPing);
+}
+
+char *EEMUpdatePingStat::GetMessageLabel() const
+{
+    return "Update Ping Stat";
+}
+
+void EEMUpdatePingStat::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(16119, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mPlayer);
+    IMPORT(mPing);
+}
+
+bool EEMUpdatePingStat::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMImproveUnit::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mUnitID);
+        EXPORT(mImprovement);
+        VERIFY(16232, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMImproveUnit::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mUnitID) + sizeof(mImprovement);
+}
+
+void EEMImproveUnit::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(16267, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mUnitID);
+    IMPORT(mImprovement);
+}
+
+bool EEMImproveUnit::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMZoomInfo::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mZoom);
+        VERIFY(16345, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMZoomInfo::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mZoom);
+}
+
+void EEMZoomInfo::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(16379, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mZoom);
+}
+
+bool EEMZoomInfo::IsResponse(NEMessage *message)
+{
+    return false;
+}
+
+void EEMSetUnitBehavior::ExportMessage(unsigned char **payload, U32 &size)
+{
+    U32 theMessageSize = ExportSize();
+    *payload = new unsigned char[theMessageSize];
+    if (*payload != NULL) {
+        U32 theLocation = ExportHeader(*payload);
+        EXPORT(mSelectionSerial);
+        EXPORT(mBehavior);
+        VERIFY(16463, theLocation == theMessageSize);
+        size = theMessageSize;
+    }
+}
+
+U32 EEMSetUnitBehavior::ExportSize()
+{
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mBehavior);
+}
+
+void EEMSetUnitBehavior::ImportMessage(unsigned char *inPayloadPointer)
+{
+    VERIFY(16498, inPayloadPointer != NULL);
+    U32 theLocation = ImportHeader(inPayloadPointer);
+    IMPORT(mSelectionSerial);
+    IMPORT(mBehavior);
+}
+
+bool EEMSetUnitBehavior::IsResponse(NEMessage *message)
+{
+    return false;
+}
+

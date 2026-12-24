@@ -12,6 +12,34 @@
 0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name
 00486924	func	EECPResearchManager::SetNextRandomResearchTime	its own message 008a2584 begins with the name
 00486a74	func	EECPResearchManager::Update	its own message 008a25dc begins with the name
+004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
+004c047e	func	??0EEMAddPatrolPoint@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c04c1	func	??0EEMAddUnitToSelectedGroup@@QAE@PAE@Z	called for a new EEMAlwaysAddUnitToSelectedGroup in 004b1b31 with the payload; stores the class's vtable
+004c052b	func	??0EEMBuildGate@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0568	func	??0EEMBuildUnit@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c05a5	func	??0EEMBuildWall@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c05ec	func	??0EEMCameraLocationInfo@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0634	func	??0EEMChat@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c06b2	func	??0EEMCivUpgrades@@QAE@XZ	called for a new EEMCivUpgradesRequested in 004b1b31, before its vtable is stored; stores EEMCivUpgrades'
+004c07bd	func	??0EEMGameOptions@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c083b	func	??0EEMFullGameOptions@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c087f	func	??0EEMHackANewUnit@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c08ce	func	??0EEMInGameChat@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c09b9	func	??0EEMLoadOrSaveGame@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0c8c	func	??0EEMFullPlayerInformation@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0cd0	func	??0EEMPlayerSlotInfo@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0d4e	func	??0EEMSelectTheseUnits@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0dd3	func	??0EEMSetAirportCommand@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0e1c	func	??0EEMSetRallyGoal@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0e77	func	??0EEMSnapToDaylight@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0eb0	func	??0EEMStopActiveGroup@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0ee3	func	??0EEMToggleCollisionDetection@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0f1c	func	??0EEMToggleDayNight@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0f55	func	??0EEMUnselectAllUnits@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0f88	func	??0EEMUpdatePingStat@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0fbb	func	??0EEMImproveUnit@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c0fee	func	??0EEMZoomInfo@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c1027	func	??0EEMSetUnitBehavior@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c5c38	func	EEWonNet::ListGamesCallback	its own message 008a5f04 begins with the name
 004c5d56	func	EEWonNet::ListRoomCallback	its own message 008a5f20 begins with the name
 004c607e	func	EEWonNet::TempCallback	its own message 008a5f3c begins with the name

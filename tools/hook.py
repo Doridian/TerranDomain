@@ -217,6 +217,8 @@ def cmd_place(args: argparse.Namespace) -> None:
     known = equivalents(args.module)
     by_name = {s.name: s.address for s in symbols.load() if s.kind == "func"}
     for path in args.objects:
+        exe.learn(fcompare.Coff(path))
+    for path in args.objects:
         obj = fcompare.Coff(path)
         learner.add_object(obj, path)
         for fn in obj.functions():
