@@ -33,25 +33,27 @@ original; then the same C++ built 64-bit on a platform layer.
 - [x] **The original, running** under Wine on a hidden display, driven by a
       script (`tools/run.py`, docs/RUNNING.md): menus, a skirmish, saves.
 
-## Phase 2: the engine's spine
+## Phase 2: the engine's spine (done)
 
 - [x] The archives (`.ssa`) and compression: `tools/ssa.py` lists, extracts
       and rebuilds all 11 byte for byte.
-- [ ] The formats (docs/FORMATS.md):
+- [x] The formats (docs/FORMATS.md):
       - [x] the database tables (`.dat`): `tools/dat.py`; most fields of the
             biggest records are still unnamed;
       - [x] textures (`.sst`) and models (`.cem`): `tools/sst.py`,
             `tools/cem.py`;
       - [x] scenarios (`.scn`, which hold the terrain), civilizations (`.civ`)
             and the campaigns' lists: `tools/scn.py`. Many fields are unnamed;
-      - [ ] saves: by the code the same format as scenarios, not yet tried on
-            one; some of what only they hold is refused so far;
+      - [x] saves: a scenario's format, also `tools/scn.py`, byte for byte on
+            the three tried. One with a calamity in progress is refused so far;
       - [x] the unit AI scripts (`.tai`): `tools/tai.py`, docs/UNITAI.md.
 - [x] The hook DLL, for the executable and for the DLLs: `make hook`,
       `tools/run.py start --hook` (docs/HOOK.md).
-- [ ] The replay harness: the simulation hashed each tick, with our
-      functions and without. The game's lockstep and its own checksums
-      (`ESChecksum`, `NERecordPlayback`) are the place to look first.
+- [x] The replay harness (docs/REPLAY.md): `make replay` plays ten recorded
+      games with our functions and with the original's, and compares the
+      state after each tick.
+- [x] Functions run against the original's with the same inputs, for `lle`
+      and `ee`: `make difftest`.
 
 ## Phase 3: decompilation
 
@@ -60,7 +62,29 @@ the RTS engine, the game.
 
 - [x] The random map generator, `Default.dll` (docs/RANDOMMAP.md): makes the
       original's maps, tile by tile.
-- [ ] `lle`: utilities, files, threads, geometry and the network are done.
+- [x] The plug-ins' own code: sound (`src/mss`), network (`src/tcp`) and the
+      Direct3D 7 renderer (`src/dx7`). What `dx7tnl` adds is described in
+      docs/ENGINE.md, not written.
+- [ ] `lle`: all but the lists, edit and combo boxes and a few other controls
+      (docs/ENGINE.md), `GEFontBitmap`, `GESurface`'s image files and some
+      small functions of the graphics (`GEMovie`, `GEInitialize`, the packing
+      of colours).
+- [ ] `ee`, the game itself (docs/GAMECODE.md). Done: most of the rule tables,
+      the messages but what most of them do, units' common base and the
+      headers of units and players. Next, side by side:
+      1. goals: `EEUnitGoal`, `EEUG*`, the queue. Most messages wait for them;
+      2. `EEComplexUnit`: life and saves, states, orders;
+      3. `EEUnitClass`, its states and triggers;
+      4. the behaviour of the classes, `EEUC*`;
+      5. unit actions, triggers and the reader of `.tai`;
+      6. groups and formations;
+      7. `EEPlayer`;
+      8. `EEWorld` and `RTSWorld`;
+      9. ghosts of what a player remembers (`EEDoppelganger*`);
+      10. movement and collision, `EEPM*` (docs/PATHFINDING.md).
+
+      Then path finding, the computer player, the technologies, the game's
+      interface, its graphics and sounds, the editor and the campaigns.
 
 When it's complete, that state gets a tag: the original's code, as it was,
 bugs included. Everything after it may change the game.
@@ -86,7 +110,8 @@ does, where it cheats and what ours needs is in docs/COMPUTERPLAYER.md.
 
 ## Polish: pathfinding and how it plays
 
-Better pathfinding, and the comforts of a modern strategy game. As with
+Better pathfinding (why it goes wrong, and what would fit, is in
+docs/PATHFINDING.md), and the comforts of a modern strategy game. As with
 every change to the simulation, all players of a game need the same.
 
 ## A remaster
@@ -104,4 +129,6 @@ differs.
 Space needs changing for certain: it's water with another texture. In the
 data its terrain (`dbterrain`) has the same kind as the ground under water
 and Mars's water, and by the players' account a map can't have both space
-and water. The port should make it a kind of its own, beside water.
+and water. The engine has one height of water for the whole map and one
+yes or no for each tile (docs/ENGINE.md, "Water, and space"). The port should
+make it a kind of its own, beside water.
