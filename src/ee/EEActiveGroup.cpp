@@ -7,10 +7,15 @@
 #include "EEMap.h"
 #include "EEPlayer.h"
 #include "EESelectedGroup.h"
+#include "EEUGAttackUnit.h"
 #include "EEUGLocation.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitGoal.h"
+#include "EmpireEarth.h"
+#include "RTSPhysics.h"
+#include "RTSTile.h"
+#include "UnitFunctions.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 
@@ -310,6 +315,58 @@ void EEActiveGroup::FUN_005de49c()
     }
 }
 
+void EEActiveGroup::FUN_005de545(EEComplexUnit *target, S32 x, S32 y)
+{
+    EEActiveGroup *others = NULL;
+    EEUnitClass *targetClass = target->mClass;
+    U32 i;
+
+    FUN_005de49c();
+    i = 0;
+    while (i < FUN_0055d82a()) {
+        EEComplexUnit *unit = FUN_0055d81b(i);
+        bool isShortSighted;
+        if (unit->mUpgrade->GetRange() > unit->mUpgrade->GetLineOfSight())
+            isShortSighted = true;
+        else
+            isShortSighted = false;
+        if (unit->mHitPoints <= 0) {
+            FUN_005f6e9e(unit);
+        } else if ((unit->mClass->mIndex == kUnitClass42 || unit->mClass->mField_224 == 15 || unit->FUN_004c02a3(targetClass)
+                    || (unit->mClass->GetIsPriest() && FUN_0062d65d(unit, target->mComplexUnit)))
+                   && (!isShortSighted || FUN_00631b64(target, unit->GetPlayer(), true))) {
+            i++;
+        } else {
+            FUN_005f6e9e(unit);
+            if (!unit->mClass->GetIsPriest() && !isShortSighted) {
+                if (others == NULL)
+                    others = new EEActiveGroup(mPlayer);
+                others->FUN_005f62fd(unit);
+            }
+        }
+    }
+    if (others != NULL) {
+        others->FUN_005dee09();
+        if (others->FUN_0055d82a() > 0) {
+            others->FUN_005f707b(mFormation);
+            float toX = (float)x;
+            GEVector way;
+            way.SetX(toX + 0.5f - others->FUN_004039d7()->GetX());
+            float toY = (float)y;
+            way.SetY(toY + 0.5f - others->FUN_004039d7()->GetY());
+            float yaw = UMArcTan2(-way.GetX(), way.GetY());
+            others->FUN_005dd436(new EEUGLocation(GE2DPoint(toX, toY), true, true, true, yaw, false, 0),
+                                 mUnknownb5);
+            others->mUnknown6c = 8000;
+            mPlayer->AddActiveGroup(others);
+            others->FUN_005dd463();
+            FUN_004b12a2(others, NULL, mPlayer->mPlayerNumber, kEffectMove, 0);
+            if (others->FUN_0055d82a() > 0)
+                mPlayer->FUN_00558f45(others->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, others->FUN_0055d82a() - 1)));
+        }
+    }
+}
+
 void EEActiveGroup::FUN_005de7cb()
 {
     U32 i = 0;
@@ -336,6 +393,111 @@ void EEActiveGroup::FUN_005de807()
     }
 }
 
+void EEActiveGroup::FUN_005de859(EEComplexUnit *target)
+{
+    EEActiveGroup *others = NULL;
+    EEActiveGroup *attackers = NULL;
+    EEComplexUnit *unit = NULL;
+    U32 i = 0;
+
+    while (i < FUN_0055d82a()) {
+        unit = FUN_0055d81b(i);
+        if (unit->mUnknown335 && unit->mHitPoints > 0 && unit->mClass->GetIsCitizen()) {
+            i++;
+        } else {
+            FUN_005f6e9e(unit);
+            if (unit->mHitPoints > 0 && unit->mUpgrade->mSpeed > 0.0f) {
+                if (target->mClass->mFamily == 17 && unit->FUN_004c02a3(target->mClass)) {
+                    if (attackers == NULL)
+                        attackers = new EEActiveGroup(mPlayer);
+                    attackers->FUN_005f62fd(unit);
+                } else {
+                    if (others == NULL)
+                        others = new EEActiveGroup(mPlayer);
+                    others->FUN_005f62fd(unit);
+                }
+            }
+        }
+    }
+    if (others != NULL) {
+        others->FUN_005f707b(mFormation);
+        GEVector way;
+        way.SetX(target->GetTileX() + 0.5f - others->FUN_004039d7()->GetX());
+        way.SetY(target->GetTileY() + 0.5f - others->FUN_004039d7()->GetY());
+        float yaw = UMArcTan2(-way.GetX(), way.GetY());
+        others->FUN_005dd436(new EEUGLocation(GE2DPoint(target->mTileX + 0.5f, target->mTileY + 0.5f), true, true, true,
+                                              yaw, false, 0),
+                              mUnknownb5);
+        others->mUnknown6c = 8000;
+        mPlayer->AddActiveGroup(others);
+        others->FUN_005dd463();
+        FUN_004b12a2(others, NULL, mPlayer->mPlayerNumber, kEffectMove, 0);
+        if (others->FUN_0055d82a() > 0)
+            mPlayer->FUN_00558f45(others->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, others->FUN_0055d82a() - 1)));
+    }
+    if (attackers != NULL) {
+        attackers->FUN_005dd436(new EEUGAttackUnit(attackers->FUN_004039d7(), target, true),
+                                 mUnknownb5);
+        attackers->mUnknown6c = 2001;
+        mPlayer->AddActiveGroup(attackers);
+        attackers->FUN_005dd463();
+        FUN_004b12a2(attackers, target, mPlayer->mPlayerNumber, kEffectAttack, 0);
+        if (attackers->FUN_0055d82a() > 0)
+            mPlayer->FUN_00558f45(attackers->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, attackers->FUN_0055d82a() - 1)));
+    }
+}
+
+void EEActiveGroup::FUN_005deb70(S32 x, S32 y)
+{
+    EEActiveGroup *others = NULL;
+    GE2DPoint to;
+    U32 i = 0;
+    S32 toX = x;
+    S32 toY = y;
+
+    while (i < FUN_0055d82a()) {
+        EEComplexUnit *unit = FUN_0055d81b(i);
+        if (unit->mUnknown335 && unit->mHitPoints > 0 && unit->mClass->GetIsCitizen()) {
+            i++;
+        } else {
+            FUN_005f6e9e(unit);
+            if (unit->mHitPoints > 0 && unit->mUpgrade->mSpeed > 0.0f) {
+                to.SetXY((float)x, (float)y);
+                RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
+                if (tile != NULL && unit->mTileX != -10000) {
+                    for (RTSTileUnit *other = tile->mFirstUnit; other != NULL; other = other->mNext) {
+                        if (((EEUnit *)other->mUnit)->mClass->mField_194 > 1 && !((EEUnit *)other->mUnit)->FUN_006167c7(unit)) {
+                            unit->FUN_0061680d((EEUnit *)other->mUnit, &toX, &toY);
+                            if (EEWorld::DAT_00918300.GetMap()->GetTile(toX, toY) != NULL) {
+                                to.SetXY((float)toX, (float)toY);
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (others == NULL)
+                    others = new EEActiveGroup(mPlayer);
+                others->FUN_005f62fd(unit);
+            }
+        }
+    }
+    if (others != NULL) {
+        others->FUN_005f707b(mFormation);
+        GEVector way;
+        way.SetX(x + 0.5f - others->FUN_004039d7()->GetX());
+        way.SetY(y + 0.5f - others->FUN_004039d7()->GetY());
+        float yaw = UMArcTan2(-way.GetX(), way.GetY());
+        others->FUN_005dd436(new EEUGLocation(to, true, true, true, yaw, false, 0),
+                              mUnknownb5);
+        others->mUnknown6c = 8000;
+        mPlayer->AddActiveGroup(others);
+        others->FUN_005dd463();
+        FUN_004b12a2(others, NULL, mPlayer->mPlayerNumber, kEffectMove, 0);
+        if (others->FUN_0055d82a() > 0)
+            mPlayer->FUN_00558f45(others->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, others->FUN_0055d82a() - 1)));
+    }
+}
+
 void EEActiveGroup::FUN_005dee09()
 {
     U32 i = 0;
@@ -347,6 +509,57 @@ void EEActiveGroup::FUN_005dee09()
             i++;
         else
             FUN_005f6e9e(unit);
+    }
+}
+
+void EEActiveGroup::FUN_005dee6a(S32 x, S32 y)
+{
+    EEActiveGroup *others = NULL;
+    GE2DPoint to;
+    U32 i = 0;
+    S32 toX = x;
+    S32 toY = y;
+
+    while (i < FUN_0055d82a()) {
+        EEComplexUnit *unit = FUN_0055d81b(i);
+        if (unit->mUnknown335 && unit->mHitPoints > 0 && unit->mClass->FUN_00404b37()) {
+            i++;
+        } else {
+            FUN_005f6e9e(unit);
+            if (unit->mHitPoints > 0 && unit->mUpgrade->mSpeed > 0.0f) {
+                to.SetXY((float)x, (float)y);
+                RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
+                if (tile != NULL && unit->mTileX != -10000) {
+                    for (RTSTileUnit *other = tile->mFirstUnit; other != NULL; other = other->mNext) {
+                        if (((EEUnit *)other->mUnit)->mClass->mField_194 > 1 && !((EEUnit *)other->mUnit)->FUN_006167c7(unit)) {
+                            unit->FUN_0061680d((EEUnit *)other->mUnit, &toX, &toY);
+                            if (EEWorld::DAT_00918300.GetMap()->GetTile(toX, toY) != NULL) {
+                                to.SetXY((float)toX, (float)toY);
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (others == NULL)
+                    others = new EEActiveGroup(mPlayer);
+                others->FUN_005f62fd(unit);
+            }
+        }
+    }
+    if (others != NULL) {
+        others->FUN_005f707b(mFormation);
+        GEVector way;
+        way.SetX(x + 0.5f - others->FUN_004039d7()->GetX());
+        way.SetY(y + 0.5f - others->FUN_004039d7()->GetY());
+        float yaw = UMArcTan2(-way.GetX(), way.GetY());
+        others->FUN_005dd436(new EEUGLocation(to, true, true, true, yaw, false, 0),
+                              mUnknownb5);
+        others->mUnknown6c = 8000;
+        mPlayer->AddActiveGroup(others);
+        others->FUN_005dd463();
+        FUN_004b12a2(others, NULL, mPlayer->mPlayerNumber, kEffectMove, 0);
+        if (others->FUN_0055d82a() > 0)
+            mPlayer->FUN_00558f45(others->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, others->FUN_0055d82a() - 1)));
     }
 }
 

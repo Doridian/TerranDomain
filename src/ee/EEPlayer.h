@@ -109,6 +109,7 @@ public:
     virtual void FUN_0055a5cc(S32 unitClass);
 
     EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
+    void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
     EETechTree *GetTechTree() const { return mTechTree; }
     EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
 

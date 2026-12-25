@@ -69,7 +69,7 @@ public:
     virtual void FUN_005ea210(S32 x, S32 y);
     virtual S32 FUN_0061648e();
     virtual void FUN_005eb579(FILE *file, S32);
-    virtual S32 FUN_006167c7(EEUnit *other);
+    virtual bool FUN_006167c7(EEUnit *other);
     virtual S32 FUN_00616808(EEUnit *other);
     virtual void FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance);
     virtual EEGraphicObject *FUN_006178fb();
@@ -87,6 +87,8 @@ public:
 
     static EEUnitBehavior *FUN_005e7c01(S32 index);
 
+    float GetX() const { return mModel.GetLocation().GetX(); }
+    float GetY() const { return mModel.GetLocation().GetY(); }
     void SetBehavior(EEUnitBehavior *behavior)
     {
         if (mBehavior != behavior)
@@ -102,6 +104,7 @@ public:
     void FUN_005e7c72(U32 frame);
     void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
     void ClearActiveGroup();                                        // the same
+    bool FUN_004c02a3(EEUnitClass *unitClass);                      // whether it can do damage to it
     void FUN_005e9412();
     void FUN_005e95d2();                                            // empties mCitizenBuildQueue
     void FUN_005e960d();                                            // empties mUnknownc4

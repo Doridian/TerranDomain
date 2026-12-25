@@ -18,6 +18,7 @@
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
 005db4b8	EEActiveGroup::FUN_005db4b8	read	the unit's tile is one U2DPoint in the original and copied inline, ours makes it from two numbers with a call to its constructor
 005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
+005de859	EEActiveGroup::FUN_005de859	read	the constant 0.5 is loaded once for two additions in the original, twice in ours
 005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
 005f6809	EEGroup::FUN_005f6809	tested	inlining: the original calls EEAIContinentManager's area lookup for the location, ours has it inline, and with it other registers and stack slots; same calls and stores in the same order
 005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own

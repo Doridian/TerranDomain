@@ -165,6 +165,11 @@ public:
     U32 GetIndex() const { return mIndex; }
     S32 GetTech() const { return mTech; }
     float GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
+    bool FUN_00404b37() const                                       // whether it carries units
+    {
+        return mClassType == kClassLandTransport || mClassType == kClassHelicopterTransport
+            || mClassType == kClassNavalTransport || mClassType == kClassFortress;
+    }
     bool GetIsCitizen() const { return mClassType == kClassLandCitizen || mClassType == kClassNavalCitizen; }
     bool GetIsPriest() const
     {

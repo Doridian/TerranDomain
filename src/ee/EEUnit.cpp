@@ -198,7 +198,7 @@ void EEUnit::FUN_00628bc6()
     RTSUnit::FUN_00628bc6();
 }
 
-S32 EEUnit::FUN_006167c7(EEUnit *other)
+bool EEUnit::FUN_006167c7(EEUnit *other)
 {
     return !mClass->mField_37c || (mHitPoints == 0 && mClass->mClassType != 1)
         || (mClass->mField_198 == 3 && other != NULL && other->mClass->mField_3ac);
