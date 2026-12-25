@@ -81,7 +81,8 @@ two functions stand before `Execute`:
 
 An unknown slot does nothing. What sends the type registers itself with the
 engine through ee:004b18a8, for all types up to 0xfd; ee:004b1b31 makes the
-object, NULL for 0x45, 0x69 and 0x9d. While a game is paused only the 32
+object. It has no 0x45, 0x69 and 0x9d (`EndCinematic` stays on its machine), and a type
+it doesn't have fails an `ESVerify`, which ends the program. While a game is paused only the 32
 classes go out whose `GetCanSendWhilePaused` says so.
 
 *From*: **P** a player, as an order; **L** a player's machine, in the lobby or

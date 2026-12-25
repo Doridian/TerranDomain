@@ -97,3 +97,4 @@ which multiplayer between the original and a port would have to keep.
 | ee:004bcd9d (`EEMSelectTheseUnits`), 004b9446 (`EEMLoadTransport`), 004b49bc (`EEMChangeFormation`) | An unknown unit, passenger or formation crashes the game: the result of the search is used unchecked | code |
 | ee:004bd2c4 (the reader of packed units) | Stops only when it's exactly at the size given, so a list that ends within a group is read on, past the message | code |
 | ee:004b6bd4, 004bee57, 004b642f and others | The game's speed, its start and its settings are taken from every slot, not just the host's ([NETWORK.md](NETWORK.md)) | code |
+| ee:004b1b31 (`EEMessage`'s factory) | A message of a type from 0x41 to 0xfd that the game doesn't have ends the receiver's program, by a failed `ESVerify`. For the port to check | code, `make difftest` |

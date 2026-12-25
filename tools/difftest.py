@@ -179,7 +179,7 @@ def build() -> bool:
         print("\n".join(sorted(set(r.stdout.splitlines()))))
         print("difftest: the program doesn't link")
         return False
-    write_table(places)
+    write_table(places, objects)
     return True
 
 
@@ -193,11 +193,13 @@ def ours() -> dict[str, int]:
     return out
 
 
-def write_table(places: dict[str, int]) -> None:
+def write_table(places: dict[str, int], objects: list[Path]) -> None:
     """The functions and variables both sides have, for the program: found as the
-    comparer finds them, by the export table and config/. places: what ours uses
-    of the original's."""
+    comparer finds them, by the export table, config/ and the vtables of our
+    objects. places: what ours uses of the original's."""
     exe = fcompare.Exe()
+    for path in objects:
+        exe.learn(fcompare.Coff(path))
     named = {s.name: s.address for s in symbols.load()}
     rows: list[Function] = []
     done: set[str] = set()
@@ -207,6 +209,8 @@ def write_table(places: dict[str, int]) -> None:
         original = places.get(name, original)
         if original is None and (m := re.search(r"(?:^|::)(?:FUN|DAT)_([0-9a-f]{8})$", plain)):
             original = int(m.group(1), 16)
+        if original is None and name.startswith("?"):
+            original = exe.overrides.address(plain, name)
         if original is not None:
             rows.append(Function(original, address, name, plain))
             done |= {name, plain}

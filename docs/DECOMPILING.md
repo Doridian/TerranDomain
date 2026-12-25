@@ -196,6 +196,9 @@ DIFFTEST(ArcCos, "UMArcCos")            // its name in config/; the mangled one 
   their own side's constructor: `t.Find("??0...", construct)`.
 - `#define private public` before the headers, after `Difftest.h`. Not
   `protected`, if a virtual function is: its mangled name changes.
+- A server or another large object that nobody can construct: zeroed memory with
+  a vtable of the test's own, and only the members the function gets to
+  (`tests/ee/Messages.cpp`).
 - Variables that a function keeps (static ones) last from case to case, on
   each side its own. Don't `Put` pointers.
 - A container's members that our objects need and don't have: instantiate it in
