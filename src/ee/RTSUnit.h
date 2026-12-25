@@ -59,6 +59,7 @@ public:
     virtual void FUN_00628bc6();                                    // before it's deleted or reused
     virtual void FUN_00628d98();
 
+    U32 GetUnitID() const { return mUnitID; }
     S32 GetTileX() const { return mTileX; }
     S32 GetTileY() const { return mTileY; }
 

@@ -5,8 +5,14 @@
 
 #include "../common/Types.h"
 
+class EEUnitSet {
+public:
+    bool FUN_0052bfa4(S32 object);              // whether it is in it
+};
+
 class EEUnitSetManager {
 public:
+    EEUnitSet *FUN_0040dd73(U32 set);           // NULL without
     bool FUN_004a7618(S32 object, S32 set);     // whether it is in it
 };
 

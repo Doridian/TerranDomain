@@ -61,6 +61,8 @@ public:
     static const UString sHashBucketLengthStringID;
     static const UString sObserverModeStringID;
 
+    U32 GetPlayerNumber() const { return mPlayerNumber; }
+
     std::vector<RTSUnit *> mToDelete;
     std::vector<RTSUnit *> mWaiting;            // to be added
     UWideString mName;

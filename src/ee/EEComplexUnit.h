@@ -118,6 +118,12 @@ public:
         if (mUnknown274 > 0)
             mUnknown274--;
     }
+    void SetPower(S32 power)
+    {
+        if (mPower != power)
+            mPower = power;
+    }
+    float GetCruiseAltitude() const { return mCruiseAltitude; }
     void SetPhysicsAction(U32 action)
     {
         if (mCurrentPhysicsAction != action)
