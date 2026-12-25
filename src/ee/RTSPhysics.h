@@ -19,6 +19,8 @@ public:
     TSThread *mThread;
     unsigned char mUnknown38[0x4c];
     float mField_84;                                // time of the vote, EEPhysics'
+    unsigned char mUnknown88[0x48];
+    U32 mTime;                                      // d0 of the game, in ms
 };
 
 #endif

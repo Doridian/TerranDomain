@@ -1,4 +1,4 @@
-// EEWheel: a part of a model that turns as the unit moves.
+// EEWheel: a wheel of a unit's model, which turns with the way the unit goes.
 #ifndef EE_EEWHEEL_H
 #define EE_EEWHEEL_H
 
@@ -9,16 +9,12 @@ class GEModel;
 
 class EEWheel {
 public:
-    EEWheel(GEModel *model);
-    EEWheel(const EEWheel &other);
+    EEWheel(const EEWheel *from);
     virtual ~EEWheel();
 
-    static bool FUN_0062890f(GEModel *model);       // whether its name makes it one
-
-private:
-    GEModel *mModel;
-    float mRadius;
-    float mAngle;                                   // from -pi to pi
+    GEModel *mModel;                    // 4
+    float mUnknown8;                    // 8
+    float mAngle;                       // c
 };
 
 ASSERT_SIZE(EEWheel, 0x10);

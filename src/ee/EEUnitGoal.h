@@ -1,0 +1,87 @@
+// EEUnitGoal: what a unit is told to do, an order: go there, attack that. A
+// unit has a queue of them (EEGoalQueueContainer). The kinds are the EEUG*
+// classes, which the state scripts work with (docs/UNITAI.md).
+// "Units\EEUnitGoal.cpp".
+#ifndef EE_EEUNITGOAL_H
+#define EE_EEUNITGOAL_H
+
+#include "../common/StaticAssert.h"
+#include "../common/Types.h"
+#include "../lle/UString.h"
+
+#include <stdio.h>
+
+class EEComplexUnit;
+class EEUnit;
+class FSFile;
+class GE3DPoint;
+class UWideString;
+
+// The kinds, in the order of the factory's switch.
+enum EEUnitGoalKind {
+    kGoalLocation = 1,
+    kGoalAttackUnit,
+    kGoalAttackGround,
+    kGoalBuildRepair,
+    kGoalGather = 6,
+    kGoalLoadTransport,
+    kGoalUnloadTransport,
+    kGoalPatrol,
+    kGoalExplore,
+    kGoalCastCalamity,
+    kGoalLoadGarrison,
+    kGoalHealUnit = 15
+};
+
+class EEUnitGoal {
+public:
+    EEUnitGoal(unsigned char kind, bool unknown1c);
+    virtual ~EEUnitGoal();
+    virtual S32 FUN_00614060(EEComplexUnit *unit);
+    virtual void FUN_006283f8(EEComplexUnit *unit, GE3DPoint &location);    // where the unit has to go for it
+    virtual bool FUN_004c207b(EEComplexUnit *unit);
+    virtual EEUnitGoal *FUN_0060a9cf() = 0;                         // a copy
+    virtual void DumpOOSInformation(FILE *file);
+    virtual S32 FUN_0060aa2a();                                     // its share of a checksum
+    virtual void FUN_0060aa52(UWideString &text);                   // adds what it is, for a log
+    virtual void FUN_0060aaa1(UWideString &text);                   // the same for a person
+    virtual bool Slot24();
+    virtual void FUN_0060aaf0(GE3DPoint &location) = 0;
+    virtual S32 FUN_006285bf();                                     // 3
+    virtual S32 FUN_004c2099();                                     // the state it starts with
+    virtual S32 FUN_004c2081();
+    virtual U32 FUN_004a8a2c();
+    virtual void FUN_0060b380(EEComplexUnit *unit);                 // it's now in the unit's queue
+    virtual void FUN_0060ab08(EEComplexUnit *unit);
+    virtual S32 FUN_006285c3(U32 major, U32 minor, FSFile &file);   // loads it
+    virtual void FUN_00611065(EEComplexUnit *unit);
+    virtual void FUN_0060cace(EEComplexUnit *unit);
+    virtual S32 FUN_0060b3ee(U32 major, U32 minor);                 // after loading everything
+    virtual void FUN_00628690(EEComplexUnit *unit);                 // starts it
+    virtual S32 FUN_006286af(U32 major, U32 minor, FSFile &file);   // saves it
+    virtual void FUN_004c2085(S32 value);
+    virtual void FUN_004c208f(S32 value);
+    virtual bool FUN_0062871e(EEComplexUnit *unit, S32 state);
+    virtual void Slot68(EEComplexUnit *unit);                       // it leaves the unit's queue
+    virtual void FUN_0060b931(EEUnit *unit, S32, EEUnit *by) = 0;   // a unit has become another
+    virtual bool FUN_004c209f(EEComplexUnit *unit) = 0;             // whether the unit can do it
+    virtual void FUN_0060d7a5(EEComplexUnit *unit);
+
+    static EEUnitGoal *FUN_0062841c(unsigned char kind);            // an empty one, to load
+
+    static U32 DAT_009424d8;            // the ids given out
+
+    bool mUnknown4;                     // 4  true
+    unsigned char mKind;                // 5
+    U32 mUnknown8;                      // 8  5000
+    S32 mUnknownc;                      // c
+    U32 mUnknown10;                     // 10  when it was made
+    U32 mUnknown14;                     // 14  its id
+    S32 mUnknown18;                     // 18
+    bool mUnknown1c;                    // 1c
+    bool mUnknown1d;                    // 1d
+};
+
+ASSERT_SIZE(EEUnitGoal, 0x20);
+
+#endif

@@ -129,7 +129,7 @@ void EEUnitClassUpgrade::FUN_00627942()
         mArmor[i] = mUnitClass->mArmor[i];
     mReloadTime = mUnitClass->mReloadTime;
     mAttack = mUnitClass->mAttack;
-    mField_130 = mUnitClass->mField_130;
+    mWorkRate = mUnitClass->mWorkRate;
     mFlightTime = mUnitClass->mFlightTime;
     mField_38c = mUnitClass->mField_38c;
     mLeadership = mUnitClass->mLeadership;
@@ -140,8 +140,8 @@ void EEUnitClassUpgrade::FUN_00627942()
     mHealingPoints = mUnitClass->mHealingPoints;
     mField_219 = mUnitClass->mField_219;
     mBuildOnElevation = mUnitClass->mBuildOnElevation;
-    mUnknown15e = mUnitClass->mUnknown60a;
-    mUnknown15f = mUnitClass->mUnknown60b;
+    mConvertBuilding = mUnitClass->mConvertBuilding;
+    mConvertPriest = mUnitClass->mConvertPriest;
     mField_240 = mUnitClass->GetField_240();
     mConversionPercent = mUnitClass->GetConversionPercent();
     mUnknown90 = mUnitClass->GetUnknown444();

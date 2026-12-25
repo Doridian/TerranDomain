@@ -150,6 +150,7 @@ public:
     EEUnitAction *FUN_00622017(S32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
 
+    EEGraphicEffect *GetField_250() const { return mField_250; }
     float GetField_e8() const { return mField_e8; }
     float GetRange() const { return mRange; }
     float GetAreaEffect() const { return mAreaEffect; }
@@ -272,7 +273,7 @@ public:
     S32 mEpoch;                                 // 508  its technology's
     S32 mReloadTime;                            // 50c  ms
     S32 mAttack;                                // 510
-    S32 mField_130;                             // 514  ms
+    S32 mWorkRate;                              // 514  ms
     S32 mTimes[7];                              // 518  ms: field_144, 140, 13c, 134, 148, 14c, 138
     S32 mFlightTime;                            // 534  ms
     S32 mLeadership;                            // 538
@@ -349,8 +350,8 @@ public:
     bool mField_234;                            // 607
     bool mField_209;                            // 608
     bool mField_245;                            // 609
-    bool mUnknown60a;                           // 60a  "Convert" in the dump of 005eb579
-    bool mUnknown60b;                           // 60b  the same
+    bool mConvertBuilding;                      // 60a  "Base Convert Blg"
+    bool mConvertPriest;                        // 60b  "Base Conver Priest"
     bool mField_244;                            // 60c
     bool mField_246;                            // 60d
     bool mField_37d;                            // 60e

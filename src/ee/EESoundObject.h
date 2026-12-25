@@ -29,7 +29,7 @@ public:
     S32 FUN_004d4a69(float, float, float);
     void FUN_004d4aee();                            // drops a reference: the last unloads it
 
-private:
+public:
     UString mFile;
     float mField_7c;                                // a hundredth of the table's
     U32 mSound;                                     // the sound engine's number for it

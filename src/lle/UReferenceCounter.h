@@ -45,6 +45,7 @@ protected:
     virtual ~UReferenceCounter() {}
 
     void SetReferenceCountToZeroWithoutDeleting() { mReferenceCount = 0; }
+    void SetReferenceCountToOne() { mReferenceCount = 1; }      // our name
 
 private:
     U32 mReferenceCount;

@@ -113,7 +113,7 @@ public:
     S32 mTimes[7];                              // 110
     S32 mField_38c;                             // 12c
     S32 mFlightTime;                            // 130
-    S32 mField_130;                             // 134
+    S32 mWorkRate;                              // 134
     S32 mReloadTime;                            // 138
     S32 mMaxObjectsCarried;                     // 13c
     S32 mRepairRate;                            // 140
@@ -129,8 +129,8 @@ private:
 public:
     bool mField_219;                            // 15c
     bool mBuildOnElevation;                     // 15d
-    bool mUnknown15e;                           // 15e  "Convert" in the dump of 005eb579
-    bool mUnknown15f;                           // 15f  the same
+    bool mConvertBuilding;                      // 15e
+    bool mConvertPriest;                        // 15f
     bool mUnknown160;                           // 160  true
 
 private:

@@ -10,8 +10,10 @@
 00401e1d	EEMCastCalamity::GetMessageLabel	match	
 0040349a	EEMSelectUnits::`scalar deleting dtor'	match	
 00403a42	EEMSetRallyGoal::GetMessageLabel	match	
+00404a8a	RTSTile::FUN_00404a8a	match	
 00404b58	EEMessage::EEMessage	match	
 00404c19	EEMLoadTransport::GetMessageLabel	match	
+00404c83	EEGraphicEffect::FUN_00404c83	match	
 00405a58	EESoundObject::FUN_00405a58	match	
 00405a7b	EEMImproveUnit::GetMessageLabel	match	
 00406a4f	EEGraphicObject::FUN_00406a4f	match	
@@ -605,6 +607,107 @@
 005be841	EETechTreeNode::FUN_005be841	match	
 005be88a	EETechTreeNode::FUN_005be88a	match	
 005bec77	EETechTreeNode::Load	match	
+00605670	EEUCHelicopterPriest::`scalar deleting dtor'	match	
+006161f4	EEUnit::EEUnit	match	
+00616218	EEUnit::`scalar deleting dtor'	match	
+00616234	EEUnit::~EEUnit	match	
+0061624b	EEUnit::FUN_0061624b	match	
+00616255	EEUnit::FUN_00616255	equiv	
+0061637d	EEUnit::FUN_0061637d	match	
+006163f3	EEUnit::FUN_006163f3	match	
+0061648e	EEUnit::FUN_0061648e	equiv	
+00616776	EEUnit::FUN_00616776	match	
+006167ab	EEUnit::FUN_006167ab	match	
+006167c2	EEUnit::FUN_00628bc6	match	
+006167c7	EEUnit::FUN_006167c7	match	
+00616808	EEUnit::FUN_00616808	match	
+0061680d	EEUnit::FUN_0061680d	match	
+006168cd	EEUnit::FUN_00628bf7	match	
+00616968	EEUnit::FUN_00628c45	match	
+00616a49	EEUnit::FUN_00616a49	equiv	
+00616b0c	EEUnit::FUN_00616b0c	match	
+00616b33	EEUnit::FUN_00616b33	match	
+00616b8a	EEUnit::FUN_00616b8a	match	
+00616bdd	EEUnit::FUN_00616bdd	match	
+00616bf5	EEUnit::FUN_00616bf5	match	
+00616c31	EEUnit::FUN_00616c31	match	
+00616dbb	EEUnit::FUN_00628d98	match	
+00616dd5	EEUnit::FUN_00628d9e	match	
+00616e4d	EEUnit::FUN_00616e4d	match	
+00616eaf	EEUnit::FUN_00628e89	match	
+00616ebf	EEUnit::FUN_00628e8e	match	
+00616f30	EEUnit::FUN_00616f30	match	
+00616f9d	EEUnit::FUN_00616f9d	equiv	
+0061724d	EEUnit::FUN_0061724d	match	
+006172bc	EEUnit::FUN_006172bc	match	
+00617841	EEUnit::FUN_00617841	match	
+006178f0	EEUnit::FUN_006178f0	match	
+006178f3	EEUnit::FUN_00628b8e	match	
+006178fb	EEUnit::FUN_006178fb	match	
+00617902	EEUnit::FUN_00628f9a	match	
+00617917	EEComplexUnit::FUN_00617917	match	
+0061c35b	EEUnitClass::EEUnitClass	match	
+0061d4e2	EEUnitClass::`scalar deleting dtor'	match	
+0061d4fe	EEUnitClass::~EEUnitClass	match	
+0062188d	EEUnitClass::FUN_0062188d	equiv	
+00622017	EEUnitClass::FUN_00622017	match	
+00622501	EEUnitClass::FUN_00622501	match	
+0062251a	EEUnitClass::FUN_0062251a	match	
+006263e9	EEUCAirplane::`scalar deleting dtor'	match	
+0062640b	EEUCAmbient::`scalar deleting dtor'	match	
+0062644b	EEUCProjectile::`scalar deleting dtor'	match	
+006264c5	EEUCBuilding::`scalar deleting dtor'	match	
+006264f9	EEUCTransport::EEUCTransport	match	
+0062651e	EEUCHelicopter::`scalar deleting dtor'	match	
+00626560	EEUCLand::`scalar deleting dtor'	match	
+00626582	EEUCLandCitizen::`scalar deleting dtor'	match	
+006265a4	EEUCMissile::`scalar deleting dtor'	match	
+006265c6	EEUCNaval::`scalar deleting dtor'	match	
+006265e8	EEUCTransport::`scalar deleting dtor'	match	
+0062660e	EEUCResource::`scalar deleting dtor'	match	
+0062664e	EEUCSubmergedNaval::`scalar deleting dtor'	match	
+00626676	EEUnitClassImprovement::EEUnitClassImprovement	match	
+00626692	EEUnitClassImprovement::`scalar deleting dtor'	match	
+006266ae	EEUnitClassImprovement::~EEUnitClassImprovement	match	
+006266b5	EEUnitClassImprovement::FUN_006266b5	match	
+006267ee	EEUnitClassImprovement::FUN_006267ee	match	
+00626834	EEUnitClassImprovement::FUN_00626834	match	
+0062695f	EEUnitClassImprovement::FUN_0062695f	match	
+00626e74	EEUnitClassImprovement::FUN_00626e74	match	
+00626f9a	EEUnitClassImprovement::FUN_00626f9a	match	
+00626fb0	EEUnitClassImprovement::FUN_00626fb0	match	
+00626ff3	EEUnitClassImprovement::FUN_00626ff3	match	
+00627030	EEUnitClassImprovement::FUN_00627030	match	
+00627078	EEUnitClassImprovement::FUN_00627078	match	
+00627412	EEUnitClassImprovement::FUN_00627412	match	
+00627452	EEUnitClassImprovement::FUN_00627452	match	
+0062769b	EEUnitClassImprovement::FUN_0062769b	match	
+00627765	EEUnitClassUpgrade::EEUnitClassUpgrade	match	
+006277be	EEUnitClassUpgrade::`scalar deleting dtor'	match	
+006277da	EEUnitClassUpgrade::~EEUnitClassUpgrade	match	
+00627855	EEUnitClassUpgrade::FUN_00627855	match	
+00627872	EEUnitClassUpgrade::FUN_00627872	match	
+006278b7	EEUnitClassUpgrade::FUN_006278b7	match	
+006278d8	EEUnitClassUpgrade::FUN_006278d8	match	
+006278dc	EEUnitClassUpgrade::FUN_006278dc	match	
+006278fd	EEUnitClassUpgrade::FUN_006278fd	match	
+00627915	EEUnitClassUpgrade::FUN_00627915	match	
+0062792b	EEUnitClassUpgrade::FUN_0062792b	match	
+00627942	EEUnitClassUpgrade::FUN_00627942	match	
+00627c45	EEUnitClassUpgrade::FUN_00627c45	match	
+00627c75	EEUnitClassUpgrade::FUN_00627c75	match	
+00627d0f	EEUnitClassUpgrade::FUN_00627d0f	match	
+00627e8f	EEUnitClassUpgrade::FUN_00627e8f	match	
+00627ebb	EEUnitClassUpgrade::FUN_00627ebb	match	
+00627f25	EEUnitClassUpgrade::FUN_00627f25	match	
+00627f89	EEUnitClassUpgrade::FUN_00627f89	match	
+00627fed	EEUnitClassUpgrade::FUN_00627fed	match	
+00628051	EEUnitClassUpgrade::FUN_00628051	match	
+006280e9	EEUnitClassUpgrade::FUN_006280e9	match	
+0062814d	EEUnitClassUpgrade::FUN_0062814d	match	
+006281bb	EEUnitClassUpgrade::FUN_006281bb	match	
+00628225	EEUnitClassUpgrade::FUN_00628225	match	
+00628285	EEUnitClassUpgrade::FUN_00628285	match	
 00628b1b	RTSUnit::RTSUnit	match	
 00628b3c	RTSUnit::`scalar deleting dtor'	match	
 00628b58	RTSUnit::~RTSUnit	match	

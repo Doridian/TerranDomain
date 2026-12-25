@@ -116,7 +116,6 @@ They need classes that nobody has decompiled:
 | what | where |
 | --- | --- |
 | loading the media | graphics `004d29bc`, `004d1ad4`, `004d2ed8`, `004d2f81`, `004d33c5`; terrain `004d579a`, `004d586f`, `004d5a54`, `004d5acb`; terrain colours `004d50bb`; buttons `004cfe6b`, `004cff8b`, `004d016b`, `004d036e`; model points `004d3c73`, `004d4d8e` |
-| unit classes | the factory `0062188d`: a switch on `dbobjects`' `field_120`, 0 to 0x1d, makes an `EEUC*`, each of 0x628 bytes |
 | tables of managers | civilizations `00669292`, calamities `004a8b09`, unit sets `0052c0a3`, area effects `0066396a`, ambient sounds `0051a74e` |
 | rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c`, effects `005ba072` ff., tech tree `005bb475`, `005bb8c5`, `005bb959`, `005bbc04`, `005bbd39` |
 
@@ -124,7 +123,7 @@ They need classes that nobody has decompiled:
 
 `EEMessage.cpp` has the game's 104 messages: constructors, wire format, factory, and what lets
 an order through ([NETWORK.md](NETWORK.md) has the table). Of their `Execute`s it has those that
-need no units; the rest are declared in `EEMessages.h` and wait for the unit and player classes.
+need no units; the rest are declared in `EEMessages.h` and wait for the code of units and players.
 `EEGameOptions.cpp` has the lobby's settings. `EEWorld.h`, `EEServer.h`, `EEClient.h`,
 `EEUserInterface.h` and a few more say at the top that they have only what others need.
 
@@ -134,6 +133,53 @@ need no units; the rest are declared in `EEMessages.h` and wait for the unit and
   assigns in its body before them.
 - `tools/overrides.py` finds a class's virtual functions by its vtable, so they need no line
   in `symbols.tsv`.
+
+## Units, players and the world
+
+A class has a header, whether or not its code is written: all its fields with
+their types, its virtual functions in the vtable's order, and its size checked
+(`ASSERT_SIZE`). **Include it; don't declare a part of it again.** Headers that
+say "it isn't decompiled yet: this is only what units need of it" are only
+the part that was needed: who writes the class completes the header.
+
+| header | what |
+| --- | --- |
+| `RTSUnit.h` | the engine's part of a unit: list, id, tile, player. Written |
+| `EEUnit.h` | every unit; all there is of a tree or a rock. Written |
+| `EEComplexUnit.h` | the rest of the units: 0x348 bytes, all fields. Only declared |
+| `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
+| `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
+| `RTSPlayer.h`, `EEPlayer.h` | a player: the engine's part is written, the game's declared |
+| `EEUnitGoal.h`, `EEGoalQueueContainer.h` | what a unit is to do: base class and queue |
+| `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300` |
+| `EEMap.h`, `RTSTile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles |
+
+`ee:00918300` to `00918eb0` is one object, the `EEWorld`. So an address in it,
+`009183bc` or `00918e84`, isn't a variable but a member: `mMap`, `mOwnPlayer`.
+The same goes for `EEAIContinentManager` at `00917bc8` and
+`EEDoppelgangerManager` at `00913b60`.
+
+**Virtual functions.** Without a real name, one is called `FUN_<address of one
+implementation>`, the same in every class that overrides it, whatever their own
+addresses are; `Slot<offset in the vtable>` if all of them are shared with other
+functions. `tools/overrides.py` finds each class's own through
+`config/ee/classes.tsv`, for `make match`, the hook and the tests, and so
+destructors and a class's only constructor: they need no line in `symbols.tsv`.
+A class derived without a destructor of its own still needs
+`virtual ~X() {}` if the original stores its vtable there.
+
+**A field's name** comes from what the original calls it, else it is
+`mUnknown<offset>` (`mField_<offset>` in units is a field of the row, at the row's offset), with what we know in the comment beside it:
+
+- a value from `dbobjects` has the row's name (`mHitPoints`, `mField_1d4`): name
+  it in `config/dat/fields.tsv` first;
+- `EEComplexUnit`'s dump for games out of sync, `005eb579`, prints most fields
+  with a label (`Coll Resolut Cnt`), and those of the upgrade;
+- a debug message or an assertion near the only place that sets it.
+
+Then rename it in the header and everywhere, and say in the comment where
+the name is from. What a save writes, and in which order (`005e6c29`,
+[FORMATS.md](FORMATS.md)), gives types.
 
 ## What has made it match
 
@@ -156,5 +202,16 @@ Besides what DECOMPILING.md lists:
   the first are expanded down to `begin()` and the last stay calls of
   `operator[]`; which, depends on everything before. `EEAnimal::Create` still
   differs by one.
+- **`push &y; push &x; call` of a point's constructor** and then its members read
+  from the stack: a named local, `U2DPoint<S32> tile(x, y); from = tile;`. An
+  unnamed one is copied through the pointer that comes back.
+- **A local that doesn't move into a dead parameter's place** is an array.
+- **`fld a; fcompp` instead of `fcomp a`**, or a value that is loaded before
+  other arguments are pushed: an inline getter.
+- **`and al, 20h; cmp al, 20h`**: a bit-field compared with `== true`.
+- **Several calls out of line that ours has inline** at the end of a small
+  function: a few `v.size();` without a use before them, probably an
+  assertion's remains (`EEUnit::FUN_006163f3`).
+- **`rep stosd`** is a loop of zeroes; `memset` stays a call.
 - **Element types don't show** where a container's functions are only called:
   take them from the size that is allocated or copied.

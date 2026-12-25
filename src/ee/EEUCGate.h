@@ -8,6 +8,8 @@
 class EEUCGate : public EEUCBuilding {
 public:
     EEUCGate(DbObjectRow &row) : EEUCBuilding(row, EEPhysicsModel::Get(kPhysicsModelBuilding)) {}
+    EEComplexUnit *FUN_006030ea(EEComplexUnit *unit);       // the last part but one
+    EEComplexUnit *FUN_0060310e(EEComplexUnit *unit);       // the last part of a gate
     virtual void FUN_00601fc5(EEUnit *gate, EEUnit *unit);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool, bool);
     virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool, bool);

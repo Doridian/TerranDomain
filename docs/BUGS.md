@@ -131,3 +131,5 @@ which multiplayer between the original and a port would have to keep.
 | ee:004bd2c4 (the reader of packed units) | Stops only when it's exactly at the size given, so a list that ends within a group is read on, past the message | code |
 | ee:004b6bd4, 004bee57, 004b642f and others | The game's speed, its start and its settings are taken from every slot, not just the host's ([NETWORK.md](NETWORK.md)) | code |
 | ee:004b1b31 (`EEMessage`'s factory) | A message of a type from 0x41 to 0xfd that the game doesn't have ends the receiver's program, by a failed `ESVerify`. For the port to check | code, `make difftest` |
+| ee:00616968 (`EEUnit`'s text for the debug view) | Shows the share of hit points as a percentage without multiplying by 100: 1.00% for a unit at full health | code |
+| ee:0061648e (whether a unit stands next to it) | Notes the next of three seconds to look in as (ms + 2) / 1000, probably meant 2 s: it's the present second, so it may look again at once | code; the effect not seen |

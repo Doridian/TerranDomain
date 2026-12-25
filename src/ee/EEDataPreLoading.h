@@ -1,0 +1,14 @@
+// EEDataPreLoading: the thread that loads models and sounds in the background. It
+// isn't decompiled yet: this is only what units need of it.
+#ifndef EE_EEDATAPRELOADING_H
+#define EE_EEDATAPRELOADING_H
+
+#include "../common/Types.h"
+
+class EEDataPreLoading {
+public:
+    void FUN_004ceebe(U32 player, U32 unitClass);       // it's to load the media of a class
+    void FUN_004ceef4(U32 player, U32 unitClass);       // it's to let go of them
+};
+
+#endif

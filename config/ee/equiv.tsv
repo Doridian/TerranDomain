@@ -8,4 +8,8 @@
 004d67ce	EEUCUpgradeTable::Create	tested	the original stores kUpgradeRepair's mStep twice, the compiler drops ours that is overwritten
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
-0062188d	EEUnitClass::FUN_0062188d	read	inlining: from the 17th class on the original calls the constructor of the base (EEUCTransport, EEUCLand, EEUCBuilding, EEUCBasicPriest ...) that ours has inline, and with it other registers and no ebp frame; same calls, constants and stores in the same order
+00616255	EEUnit::FUN_00616255	tested	the last branch jumps to the first `return true` in the original, ours has its own; same tests in the same order
+0061648e	EEUnit::FUN_0061648e	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for each tile, ours has them inline, and with it other registers; same tests, tiles and order
+00616a49	EEUnit::FUN_00616a49	tested	registers: the outer loop's x is in memory and `this` in a register in the original, the other way round in ours; same calls and tests in the same order
+00616f9d	EEUnit::FUN_00616f9d	tested	registers: x is in ebx and the old y in memory in the original, the other way round in ours; same calls, tests and stores in the same order. The test leaves out the small map, going off the map and rotting: read, and run by the replays
+0062188d	EEUnitClass::FUN_0062188d	read	inlining: from the 17th class on the original calls the constructor of the base (EEUCTransport, EEUCLand, EEUCBuilding, EEUCBasicPriest ...) that ours has inline, and with it other registers and no ebp frame; same calls, constants and stores in the same order (38 % the same bytes). No test: it needs all the tables; the game and the replays make every class with it

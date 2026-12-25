@@ -15,7 +15,7 @@ template <class T>
 class U2DPoint {
 public:
     U2DPoint() { mX = 0; mY = 0; }
-    U2DPoint(T x, T y) { mX = x; mY = y; }
+    U2DPoint(const T &x, const T &y);
     U2DPoint(const U2DPoint &other) { mX = other.mX; mY = other.mY; }
     ~U2DPoint() {}
     U2DPoint &operator=(const U2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }
@@ -41,6 +41,16 @@ private:
     T mX;
     T mY;
 };
+
+// ee calls it (ee:0047e9a3), lle has it inline
+#if defined(LLE_BUILD) || defined(PORT)
+template <class T>
+inline U2DPoint<T>::U2DPoint(const T &x, const T &y)
+{
+    mX = x;
+    mY = y;
+}
+#endif
 
 template <class T>
 bool U2DPoint<T>::operator==(const U2DPoint &other) const

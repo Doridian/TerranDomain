@@ -120,7 +120,7 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mTurretMaxAngularVelocity = row.turretMaxAngularVelocity;
     mField_19c = (S32)row.field_19c;
     mCarryAmount = (S32)row.carryAmount;
-    mField_130 = (S32)row.field_130;
+    mWorkRate = (S32)row.field_130;
     mTimes[0] = (S32)row.field_144;
     mTimes[1] = (S32)row.field_140;
     mTimes[2] = (S32)row.field_13c;
@@ -237,8 +237,8 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mField_230 = row.field_230;
     mField_209 = row.field_209;
     mField_245 = row.field_245;
-    mUnknown60a = false;
-    mUnknown60b = false;
+    mConvertBuilding = false;
+    mConvertPriest = false;
     mName.Copy(row.name, 0, strlen(row.name), 0, true);
     mField_240 = row.field_240;
     mConversionPercent = row.conversionPercent / 100.0f;

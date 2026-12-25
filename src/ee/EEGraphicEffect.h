@@ -35,7 +35,7 @@ public:
     void FUN_004d15a2(bool used);                   // references its graphics, and the other effects'
     void FUN_004d164b();                            // and lets go of them
 
-private:
+public:
     // the table's index until all of it is there
     union Other {
         U32 mIndex;
@@ -43,6 +43,8 @@ private:
     };
 
     void FUN_004d16d8();                            // notes it if its graphic isn't there
+
+    float GetField_b0() const { return mField_b0; }
 
     EEGraphicObject *mGraphic;                      // NULL for one of the set
     Other mField_9c;

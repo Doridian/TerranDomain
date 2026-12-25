@@ -8,7 +8,7 @@
 #include "../lle/TSThread.h"
 #include "../lle/UResourceFile.h"
 #include "EEAction.h"
-#include "EEActiveGroup.h"
+#include "EESelectedGroup.h"
 #include "EEClient.h"
 #include "EEGameOptions.h"
 #include "EEPlayer.h"
@@ -59,7 +59,7 @@ void EEMessage::FUN_004b18c5()
                 Execute();
                 if (mSelectionSerial == static_cast<EEServer *>(DAT_0091984c)->mOwnSelectionSerial) {
                     player->mPredictedSelection->FUN_005f92ff(player->mSelection);
-                    player->FUN_0055bb7c(player->mField_9d8);
+                    player->FUN_0055bb7c(player->mUnknown9d8);
                 }
             } else {
                 Execute();
@@ -75,7 +75,7 @@ void EEMessage::FUN_004b18c5()
                 EEWorld::DAT_00918300.mField_b9e = false;
                 if (mSelectionSerial == static_cast<EEClient *>(DAT_0091984c)->mOwnSelectionSerial) {
                     player->mPredictedSelection->FUN_005f92ff(player->mSelection);
-                    player->FUN_0055bb7c(player->mField_9d8);
+                    player->FUN_0055bb7c(player->mUnknown9d8);
                 }
             } else {
                 Execute();
@@ -3714,7 +3714,7 @@ EEMSelectUnits::EEMSelectUnits(const GERectangle &rectangle, U32 kinds, unsigned
     mRectangle = rectangle;
     mKinds = kinds;
     EEUnitPicker::DAT_009125d8.FUN_0050f589(
-        mRectangle, EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer], kinds, unitIDs);
+        mRectangle, EEWorld::DAT_00918300.GetOwnPlayer(), kinds, unitIDs);
     mPackedSize = FUN_004bd15a(unitIDs, EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mPlayerNumber,
                                mPacked);
     FUN_004bd2c4(mPacked, mPackedSize, mUnitIDs);

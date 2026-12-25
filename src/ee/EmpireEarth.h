@@ -6,6 +6,7 @@
 #include "../common/Types.h"
 
 class EEDatabase;
+class EEDataPreLoading;
 class EETechTree;
 class EEUIManager;
 class EEUserInterface;
@@ -18,6 +19,7 @@ class UResourceFile;
 class UWideString;
 
 extern RTSPhysics *gPhysicsThread;     // an EEPhysics
+extern EEDataPreLoading *gDataPreLoadingThread;
 extern SEConductor *DAT_00919844;
 extern SESoundManager *gSoundManager;
 extern S32 DAT_008abc80;                // 2000 as a game starts

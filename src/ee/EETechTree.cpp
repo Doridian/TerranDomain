@@ -7,6 +7,7 @@
 #include "DbRows.h"
 #include "EEButtonObject.h"
 #include "EEPlayer.h"
+#include "EEWorld.h"
 
 bool EETechTree::GetTechIDState(S32 id, bool &isResearched, bool &isObsolete, bool &isObsoleteInEditor)
 {
@@ -96,7 +97,7 @@ EEPlayer *EETechTree::FUN_005bc148()
 {
     if (mOwner != NULL)
         return mOwner;
-    return EEPlayer::DAT_00918374[mPlayer];
+    return EEWorld::DAT_00918300.GetPlayer(mPlayer);
 }
 
 EETechTreeEpoch::EETechTreeEpoch()
