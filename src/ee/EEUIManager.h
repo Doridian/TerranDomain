@@ -20,6 +20,8 @@ public:
 
     unsigned char mUnknown0[0x12c];
     Class_0060bd19 *mUnknown12c;                // 12c
+    unsigned char mUnknown130[0xc];
+    bool mUnknown13c;                           // 13c
 };
 
 #endif

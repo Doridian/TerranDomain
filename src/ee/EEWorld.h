@@ -71,7 +71,9 @@ public:
     U32 mOwnPlayer;                                     // b84 the number of the one who plays here
     unsigned char mUnknownb88[0xc];
     unsigned short mField_b94;                          // b94
-    unsigned char mUnknownb96[3];
+    bool mUnknownb96;                                   // b96
+    bool mUnknownb97;                                   // b97
+    bool mUnknownb98;                                   // b98
     bool mUnknownb99;                                   // b99
     unsigned char mUnknownb9a[4];
     bool mField_b9e;                                    // b9e while a client executes its own order
