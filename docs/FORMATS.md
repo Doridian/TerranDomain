@@ -568,7 +568,20 @@ the `tech_tree` with each tech by its `dbtechtree.id` and the `epoch`, the
 | health | f32 | the part it has left of its hit points (ee:616ebf) |
 
 A complex object goes on with some 130 fields and its orders
-(`RTSUnitGoal`, by kind ee:62841c).
+(`RTSUnitGoal`, by kind ee:62841c). `src/ee/EEComplexUnitSave.cpp` has them all, in order;
+the versions differ at the end (ee:5e191d reads five):
+
+| from version | more at the end |
+| --- | --- |
+| 201 | the bool +345; before, the object ends with the id +1f4 |
+| 205 | a list of i32, +cc |
+| 211 | two i32, +2dc and +2e0 |
+| 213 | the point +124 |
+| 226 | +31c |
+
+Hit points, power, reload and flight time are the part that is left of the most
+the upgrade gives, as f32, and turned back into points by ee:5e5e7a. Units are
+their ids until all are loaded: ee:5e6024 finds them again.
 
 ### Triggers
 

@@ -133,6 +133,14 @@ which multiplayer between the original and a port would have to keep.
 | ee:004b1b31 (`EEMessage`'s factory) | A message of a type from 0x41 to 0xfd that the game doesn't have ends the receiver's program, by a failed `ESVerify`. For the port to check | code, `make difftest` |
 | ee:00616968 (`EEUnit`'s text for the debug view) | Shows the share of hit points as a percentage without multiplying by 100: 1.00% for a unit at full health | code |
 | ee:0061648e (whether a unit stands next to it) | Notes the next of three seconds to look in as (ms + 2) / 1000, probably meant 2 s: it's the present second, so it may look again at once | code; the effect not seen |
+| ee:005ea87e (`EEComplexUnit`: whether a unit stands next to it) | For a neighbour that has no complex unit, asks whether that missing one is hidden: reads address 0x339 and crashes. Only one of a class with a speed gets that far, and we don't know of a simple unit that has one | code |
+| ee:005ea87e | Means to tell all parts of a gate or wall, but sets its own two flags again for each part | code, `make difftest` |
+| ee:005e979b (a unit takes over another's state) | Copies the other's two lists of area effects to themselves. The copy clears its target first, so the other unit loses them and this one gets none | code |
+| ee:005e979b | Copies the address of the getter 005f348e in place of what it returns, so +0x343 is always true afterwards | code |
+| ee:005ec9bb (units it can't get to) | Once the time of one entry is over, erases it and every entry behind it, whatever theirs | code, `make difftest` |
+| ee:005ee5b3 (units have become others) | Puts the buildings it's to build back once for each unit that was replaced: a building of the pair comes back both as the old and as the new one if there's another pair | code, `make difftest` |
+| ee:005ef0e4 (stops seeing) | Uses the tiles without asking whether they're on the map, which 005ea210 (starts to) does | code |
+| ee:005e191d, 005e6c29 (a unit's load and save) | An error at +0x304, and in the save also before the queues' and three lists' counts, is overwritten by the next result | code |
 | ee:0060cdcf (`EEUGBuildRepair`, whether someone is in the way of a building) | Keeps the answer for the last tile only: units on the others don't count | code |
 | ee:006286af's version of `EEUGExplore` | Saves an empty list of the tiles that can't be reached, so a loaded explorer tries them again | code |
 | ee:006285c3's version of `EEUGAttackUnit`, 00613a5c (`EEUGLoadContainer`'s save) | An error in reading the target's id, or in writing any passenger's but the last, is lost with the next result | code |

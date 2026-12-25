@@ -110,7 +110,7 @@ the real path starts where they end. In a dead end the unit goes in first.
 
 ## The graph
 
-004238dd ff. divide the map into square sectors, and each into subsectors: tiles
+004238dd ff. divide the map into square sectors (`EEAIPathSector`), and each into subsectors: tiles
 that are connected inside it. A subsector knows its neighbours, its centre
 (+0x3c, +0x40), and whether it's open ground, a wall, a gate or a building
 (+0x54), with the owner (+0x58).

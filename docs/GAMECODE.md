@@ -153,7 +153,7 @@ the part that was needed: who writes the class completes the header.
 | --- | --- |
 | `RTSUnit.h` | the engine's part of a unit: list, id, tile, player. Written |
 | `EEUnit.h` | every unit; all there is of a tree or a rock. Written |
-| `EEComplexUnit.h` | the rest of the units: 0x348 bytes, all fields. Only declared |
+| `EEComplexUnit.h` | the rest of the units: 0x348 bytes, all fields. Written, in two objects as the original has them: `EEComplexUnitSave.cpp` (our name; loads and saves) and `EEComplexUnit.cpp` |
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h` | a player: the engine's part is written, the game's declared |
@@ -257,3 +257,18 @@ Besides what DECOMPILING.md lists:
   = false; break;` in each case, and one `return result;`.
 - **A call where ours is inline**, and all registers after it differ: declare the callee without its
   body for a moment. If it matches then, only the inliner's budget differs; say so in `equiv.tsv`.
+- **`size() != 0`** is `test ecx, 0fffffffch`, `size() > 0` is `sar ecx, 2`.
+- **`const` shows**: through a `const` method or reference a vector's
+  `operator[]` is `[base + i * 4]`, else a call or `begin() + i`.
+- **Stack slots**: a local declared at the function's start has one of its own,
+  one declared in a block shares it with other blocks' (and with dead parameters).
+  Loops with separate counters in one slot had one variable.
+- **`vector.size();` without a use costs budget, `deque.size();` doesn't**, and what
+  is nested in an inline function goes out of line one level earlier than what is
+  written in place. So a loop that calls out of line may have been a small setter.
+- **`x = c ? a : b;`** into a variable whose address is taken stores in each
+  branch; through a local of its own, once after them.
+- **The vtable stored before the fields are copied**: a copy constructor written out
+  (`EEOrbital`).
+- **`&Class::Getter`** without its parentheses compiles to an address that's always true
+  (docs/BUGS.md, `ee:005e979b`).
