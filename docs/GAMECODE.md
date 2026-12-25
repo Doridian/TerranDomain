@@ -122,8 +122,9 @@ They need classes that nobody has decompiled:
 ## The messages
 
 `EEMessage.cpp` has the game's 104 messages: constructors, wire format, factory, and what lets
-an order through ([NETWORK.md](NETWORK.md) has the table). Of their `Execute`s it has those that
-need no units; the rest are declared in `EEMessages.h` and wait for the code of units and players.
+an order through ([NETWORK.md](NETWORK.md) has the table). Of their `Execute`s it has those
+about the game, the selection and groups; the rest are declared in `EEMessages.h` and wait for goals
+(attack, build, gather, load, rally) or for the user interface.
 `EEGameOptions.cpp` has the lobby's settings. `EEWorld.h`, `EEServer.h`, `EEClient.h`,
 `EEUserInterface.h` and a few more say at the top that they have only what others need.
 
@@ -133,6 +134,12 @@ need no units; the rest are declared in `EEMessages.h` and wait for the code of 
   assigns in its body before them.
 - `tools/overrides.py` finds a class's virtual functions by its vtable, so they need no line
   in `symbols.tsv`.
+
+**An order to the selection** makes its groups in `Execute`, one for each `EEActiveGroupKind`
+that has units: `new EEActiveGroup`, 005dd18b takes the units of that kind, 005dee09 leaves out who
+can't move, 005dd436 sets the goal, 005dd463 deals it out to the units. A unit that the order isn't for
+goes into a second group that just walks there (005de545, 005de859, 005deb70, 005dee6a). One unit,
+drawn at random, answers: that uses the simulation's random numbers.
 
 ## Units, players and the world
 
@@ -150,6 +157,9 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h` | a player: the engine's part is written, the game's declared |
+| `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written but for `EEActiveGroup`'s 005db641 and 005dd463 |
+| `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
+| `EEPPatrolGroup.h` | the flags of a patrol. Written |
 | `EEUnitGoal.h`, `EEGoalQueueContainer.h` | what a unit is to do: base class and queue |
 | `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300` |
 | `EEMap.h`, `RTSTile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles |

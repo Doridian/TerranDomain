@@ -3120,8 +3120,8 @@ void EEMPathTo::Execute()
             if (group->FUN_0055d82a() > 0) {
                 player->AddActiveGroup(group);
                 group->FUN_005dee09();
-                EEUGLocation *goal = new EEUGLocation(location, true, mField_1c, mField_1d, mYaw, false, 0);
-                goal->mUseGroupMovement = mField_1f;
+                EEUGLocation *goal = new EEUGLocation(location, true, mIsForcedMove, mShouldFace, mYaw, false, 0);
+                goal->mUseGroupMovement = mUseGroupMovement;
                 group->FUN_005dd27c();
                 group->FUN_004c00c2();
                 group->FUN_005dd436(goal, mIsQueued);
@@ -3147,10 +3147,10 @@ void EEMPathTo::ExportMessage(unsigned char **payload, U32 &size)
         EXPORT(mYaw);
         EXPORT(mX);
         EXPORT(mY);
-        EXPORT(mField_1c);
-        EXPORT(mField_1d);
+        EXPORT(mIsForcedMove);
+        EXPORT(mShouldFace);
         EXPORT(mIsQueued);
-        EXPORT(mField_1f);
+        EXPORT(mUseGroupMovement);
         VERIFY(9480, theLocation == theMessageSize);
         size = theMessageSize;
     }
@@ -3159,7 +3159,7 @@ void EEMPathTo::ExportMessage(unsigned char **payload, U32 &size)
 U32 EEMPathTo::ExportSize()
 {
     return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mYaw) + sizeof(mX) + sizeof(mY)
-          + sizeof(mField_1c) + sizeof(mField_1d) + sizeof(mIsQueued) + sizeof(mField_1f);
+          + sizeof(mIsForcedMove) + sizeof(mShouldFace) + sizeof(mIsQueued) + sizeof(mUseGroupMovement);
 }
 
 char *EEMPathTo::GetMessageLabel() const
@@ -3175,10 +3175,10 @@ void EEMPathTo::ImportMessage(unsigned char *inPayloadPointer)
     IMPORT(mYaw);
     IMPORT(mX);
     IMPORT(mY);
-    IMPORT(mField_1c);
-    IMPORT(mField_1d);
+    IMPORT(mIsForcedMove);
+    IMPORT(mShouldFace);
     IMPORT(mIsQueued);
-    IMPORT(mField_1f);
+    IMPORT(mUseGroupMovement);
 }
 
 bool EEMPathTo::IsResponse(NEMessage *message)

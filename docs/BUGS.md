@@ -133,3 +133,6 @@ which multiplayer between the original and a port would have to keep.
 | ee:004b1b31 (`EEMessage`'s factory) | A message of a type from 0x41 to 0xfd that the game doesn't have ends the receiver's program, by a failed `ESVerify`. For the port to check | code, `make difftest` |
 | ee:00616968 (`EEUnit`'s text for the debug view) | Shows the share of hit points as a percentage without multiplying by 100: 1.00% for a unit at full health | code |
 | ee:0061648e (whether a unit stands next to it) | Notes the next of three seconds to look in as (ms + 2) / 1000, probably meant 2 s: it's the present second, so it may look again at once | code; the effect not seen |
+| ee:005f70a3 (dividing a group for its path) | Goes through the submarines with an iterator compared with the end of the aircraft's list | code |
+| ee:005f670a (a group's search) | Lets go of the path request it got, and only then tests whether it got one | code |
+| ee:005f93f3 (the area of a selection) | Means to take the area most of the units are in, but compares pairs whose first part is the area: it gets the one with the highest number | code, `make difftest` |

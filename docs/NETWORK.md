@@ -105,7 +105,7 @@ missing or dead is checked unless the table says otherwise.
 | 0x4a | `RemoveUnitFromSelectedGroup` | P | u32 unit ID | Out of the selection |  |
 | 0x4b | `UnselectAllUnits` | P |  | Selects nothing |  |
 | 0x4c | `AttackUnit` | P | u32 unit ID, bool is queued | The selected units attack one |  |
-| 0x4d | `PathTo` | P | s32 +0x10, f32 x, f32 y, bool +0x1c, bool +0x1d, bool is queued, bool +0x1f | The selected units go somewhere |  |
+| 0x4d | `PathTo` | P | f32 yaw to face, f32 x, f32 y, bool is forced move, bool should face, bool is queued, bool use group movement | The selected units go somewhere |  |
 | 0x4e | `SelectUnits` | P | u8 size, packed units (below) | Selects units | The size |
 | 0x4f | `AddUnitsToSelectedGroup` | P | u8 size, packed units (below) | Into the selection | The size |
 | 0x50 | `AddAndRemoveUnitsFromSelectedGroup` | P | u8 size, packed units (below) | Each into the selection, or out of it if it's in | The size |
