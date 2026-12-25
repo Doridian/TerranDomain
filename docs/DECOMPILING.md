@@ -31,8 +31,10 @@ header, and 8168 reproduces that exactly as well, at `/O1`. For the same
 reason 8168 should do for the plug-ins. For `rmap` it does: small functions
 match with `ee`'s flags. In bigger ones 8799 inlines the library's templates
 by other limits, so which calls are inline differs. `tools/match.py` defines
-`DINKUM_INLINE_DEEPER` for `rmap`: with one call less in our `vector`'s
-`operator[]` 8168 comes closest. `lle` is 8168's and matches without.
+`DINKUM_INLINE_DEEPER` for `rmap` and `dx7`: with one call less in our `vector`'s
+`operator[]` 8168 comes closest. Which calls are inline then still depends on how an
+element is written: in `src/dx7/`, `AT(items, index)` and `LAST(items)` stand for `items[index]` and
+`items.back()` where that made a function match or come closer. `lle` is 8168's and matches without.
 
 ### The flags
 

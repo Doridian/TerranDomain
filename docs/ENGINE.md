@@ -248,14 +248,150 @@ times the vertices' colour.
 **What `dx7` leaves empty**, and a renderer may as well: `GetCaps` (always 0),
 `CreateTextureHandle`, `DemoteTexture`, `PromoteTexture`,
 `DestroyTextureHandle`, `SetDisplayNoTextureMode`, `SetDisplayOverdrawMode`.
-The first three are one function there, so the order of slots 72, 73 and 76
-isn't certain: 72 is `CreateTextureHandle`, as `GETexture`'s constructor calls
-it; the other two are taken in the order of the alphabet, which all others
-keep. There are 8 lights: `AddLight` returns 7 when there's no room,
-`RemoveLight` 9 for one that isn't there.
+The first three are one function there (1000a1ae, `return 0`), so its code
+can't settle slots 72, 73 and 76, and neither can `lle`'s: 72 is
+`CreateTextureHandle`, as `GETexture`'s constructor calls it, and 73 and 76 are
+called by nobody. They are
+taken in the order of the alphabet, which all others keep. There are 8 lights:
+`AddLight` returns 7 when there's no room, `RemoveLight` 9 for one that isn't
+there.
 
-Terrain's functions (`Draw(GETerrainMesh &...)`, `DrawWater`,
-`DrawGridLines`, `TransformToCamera`, `Light`...) aren't described yet.
+### Drawing the same picture
+
+What `dx7`'s code (`src/dx7/`) sets on Direct3D 7 for each call, so what a new
+renderer has to give. `dx7tnl` is the same but for the few functions
+[below](#dx7tnl).
+
+**Screen.** Monitors come from `DirectDrawEnumerateEx`; one counts if it has
+`DDCAPS_3D` and a device that rasterizes in hardware. `Capture` takes it
+exclusively, `SetMode` sets one of the modes that were enumerated, with its
+refresh rate. Full screen: a chain that flips, with or without waiting for the
+vertical blank (`mWaitForVSync`). In a window: a surface of the window's size,
+copied to its client area. The depth buffer belongs to the surface that is
+drawn to. Colours are 16 or 32 bits, depth 16, 24 or 32. There is **no gamma**:
+no slot, no ramp, no brightness of the renderer's own. Nothing is read back
+from the device but surfaces (`Lock`, `CopyTo`).
+
+**What the game can ask.** `Get32BitDeviceSupport` and `Get32BitTextureSupport`
+are found out by making a device and a texture (`Test32BitSupport`); without
+them it stays at 16 bits. `GetCanModulateTextureAlpha` is false only for a card
+whose name has both RAGE and PRO and that has 8 MB or less.
+`GetSupportsDirtyRectangles` is false for two cards (1002:5046, 121a:0009). A
+modern renderer answers yes to all four. Nothing asks for the largest texture
+or the number of stages, so no more than one stage is ever used, and textures
+are as large as the texture manager makes them.
+
+**Fixed for good**: no specular light, normals normalized by the device, the
+viewer at infinity, fog per vertex and linear, one texture stage (the second is
+disabled), texture coordinates 0.
+
+**Vertices.** One format: point, normal, diffuse colour, one pair of texture
+coordinates, 36 bytes (FVF 0x152). They go through a buffer of 2442 of them,
+filled from where the last call stopped and discarded when it's full. That is
+also the most one call can draw: a material's vertices have to fit,
+`DrawGridLines` leaves out the lines past it, and `DrawTerrainHighlight` draws
+in parts. A new renderer can have any size. The standard vertices (point,
+normal, coordinates) are made into these, white and opaque. Indices are 16
+bits.
+
+**2D** (`Set2DMode`). The projection makes a point a pixel of the view, y down
+(x * 2 / width - 1, 1 - y * 2 / height), view and world are the identity, and
+clipping is on. The colour is the vertex's times the texture's as the stage
+says. Lines are moved by 0.001 so that they end up in the right pixel. A text
+without a clip rectangle is written with GDI into the surface (so it has the
+system's fonts, and `Lock`s the frame), and if the font is an outlined one, the
+text first a pixel to the right and down, in black, or in white if its red,
+green and blue are 0.1 or less together. With a clip rectangle, and a bitmap
+font, its letters are bitmaps.
+
+**3D** (`Set3DMode`). World is the model's transformation, view is the camera's
+inverse with y and z exchanged (the game's z is up), projection the viewport's,
+perspective or orthographic. The view and projection are only set again when
+the viewport or the mode changed.
+
+**Models** (`Draw(GEModel *, ...)`). Per material: ambient and diffuse the
+material's colour, diffuse alpha its opacity times the model's, no emission.
+What light multiplies is this or the vertex's colour, as the shading colour
+source says. Lights are Direct3D's: directional or point ones with three
+attenuations and a range, one ambient for all. A model that's all inside the
+view is drawn with clipping off, any other with it on: a renderer can always
+clip. The interface has nothing for shadows: what the engine wants of them, it
+draws with these calls.
+
+**Terrain.** `TransformToCamera` comes first, for both layers: it moves the
+visible points into the camera's space on the processor, and sorts the
+triangles of each material into those that are wholly inside the view and those
+that cross its edge, and drops the rest (all three points outside of one same
+plane). Water and the ground under it move: with `phase` growing by time * the
+first number of `SetWaterRippleEffect`, and `wave = sin(x * y + phase)`,
+
+| what | its height |
+| --- | --- |
+| ground deeper than -0.5 | z - wave * the third number |
+| water over ground below 0 | wave * the second |
+| water elsewhere (the shore) | (wave - 1) * the second / 2 |
+
+If the camera hasn't moved, only those points are done again. The planes at the
+top and bottom are a pixel's width further out than the viewport's. A port can
+leave all of this to the GPU: the result is only the point after the camera,
+and which triangles to skip.
+
+`Light(mesh)` computes the vertices' colours, on the processor too: the ambient
+colour plus, for each directional light, its colour times the cosine to the
+normal (if positive), limited to 0..1, times the point's own colour. Water is
+lit as if flat. Point lights don't light the ground.
+
+`Draw(mesh)` then has lighting off, for each material its texture and two lists
+of triangles: those inside without clipping, those at the edge with it. A
+vertex's colour is the lit colour times the visibility of its tile (the fog of
+war: 0 black, up to 1), its alpha the polygon corner's opacity: ground
+materials overlap, and are blended by that. `DrawWater` is the same for the
+water's materials. When no tile of the map is in view, black triangles cover
+the view at the distance where the map would be.
+
+| call | what it draws |
+| --- | --- |
+| `DrawTerrainHighlight` | the tiles of a rectangle, each two triangles of one colour and opacity, at the ground's height, without a texture; only tiles whose four corners are visible |
+| `DrawGridLines` | lines along the tiles with a texture, at the ground's height but not below 0, and only if both ends are visible; the texture is moved along by `position`, for lines that march |
+| `DrawTerrainGrid` | the edges of all visible tiles in red |
+| `Draw3DLine` | a strip of points with a texture along it; each point has the length to the next one in textures, `position` is the first one's |
+
+**States** go to the device as they are: alpha test (the reference value is a
+float 0..1, times 255), z compare, fog colour, start and end (linear, in the
+camera's depth; the density and type are stored and not used), shading,
+dithering, antialiasing, culling. Blending is off when it's (one, zero) and on
+otherwise. The z buffer is on when it's tested or written, so writing alone
+still compares. Clears are of a rectangle, rounded to pixels.
+
+**Texture filters** (`GETStage`): 0 point, 1 linear, 2 anisotropic when it's
+made smaller, "flat cubic" when it's made larger. Mip maps are off, the
+nearest, or blended, with the stage's bias. Textures have the 8 colour formats
+of `GESurface.h`, or DXT1.
+
+**The numbers** the statistics want back: triangles drawn, their area (if
+profiling asks), texture changes, all per screen, added up in the drawing
+functions and divided every 12 frames in `ShowScene`.
+
+<a id="dx7tnl"></a>
+### dx7tnl: the other renderer
+
+`DX7HRTnLDisplay.dll` is `dx7`'s source compiled again and one more file.
+Compared by their instructions, without addresses, 579 of its functions are
+`dx7`'s; what is left are the static initialisers, which the linker put in
+another order, and these, all of the class `DX7TnLRasterizer` that derives from
+`DX7Rasterizer`:
+
+| function | how it differs from `DX7Rasterizer`'s |
+| --- | --- |
+| `GetIsScreenValid` (`dx7tnl:1000f4b7`) | the same, with a callback (1000f081) that wants a device with `D3DDEVCAPS_HWTRANSFORMANDLIGHT` as well as `HWRASTERIZATION` |
+| `ActivateTheScreen` (1000f0ea) | makes the device from `IID_IDirect3DTnLHalDevice`, not `IID_IDirect3DHALDevice`. It doesn't look at the card: alpha can always be modulated, dirty rectangles are always supported. The same render states and starting values otherwise |
+| `CreateVertexBuffers` (1000f438) | without `D3DVBCAPS_SYSTEMMEMORY`: the driver chooses the memory. The same format and size |
+| constructor, copy, destructors (1000f0c7, 1000189e, 100018b6, 1000f0df, 100018c8) | only call `DX7Rasterizer`'s |
+
+`RPIMGetRasterizer` returns one of these. So everything drawn, the terrain
+moved and lit on the processor included, is `dx7`'s, and the table in "Drawing
+the same picture" holds for both. In a skirmish loaded from the same saved
+game, their pictures (1024x768) differ in under 0.1% of the pixels.
 
 ## Models: what's used
 

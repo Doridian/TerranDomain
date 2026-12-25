@@ -77,6 +77,13 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:0048098a, `dbcpbehavior` row 4 | The setting for how many troops help an ally (15) is used as the pause between two calls for help for a human ally, in ms. For its own towns and computer allies the pause is 25 s and up | code |
 | ee:00482b10 | A computer player removes its obsolete units when *one* human can't see them, not when none can: the loop stops at the first who can't | code |
 | ee:006048ab, `dbcpbehavior` rows 16, 17, 27, 43, 45, 74 to 76, 80 to 85, 113 | The computer player's diplomacy does nothing, and nothing reads these settings, though scenarios can set them ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)) | code |
+| dx7:10008c73 (`AddFoundScreen`) | Keeps the screens that aren't valid and drops the valid ones. Only for a Windows without `DirectDrawEnumerateEx` | code |
+| dx7:1000c195 (`DX7Screen`'s constructor) | Tests the card's capabilities with `\|`, not `&`: every card is said to filter when it stretches or shrinks a surface | code |
+| dx7:1000cb74 (`EnumVideoModeCallback`), 1000cd4b (`SetMode`), 1000c6f1 (`CreateSurface`) | A video mode of a format that isn't known gets format 14, and both others look it up in a table of 12 | code |
+| dx7:10002616 (`DX7Movie::Initialize`) | Forgets the rectangle that the constructor was given: a movie is always drawn at its own size | code |
+| dx7:10002835 (`DX7Movie::PlayBink`) | Writes to the movie after it gave up its reference to it | code |
+| dx7:10002d9f, 10002fc5, 1000316c (`Draw` of a bitmap, line, point) | For a texture with several images, change the texture coordinates of the thing itself, so the second time it's drawn from another place. The line only changes its first end's | code |
+| dx7:10003f5a (`Draw3DLine`), 100057fb (`DrawGridLines`), 10005d04, 10006137 | Leave their own view matrix behind and don't say so (`mHasViewportChanged`), as the terrain does: what is drawn next in 3D has it, until the mode or viewport changes | code |
 | dx7:1000a87c (`DX7Rasterizer::SetAlphaTestingCompareState`) | Compares the new value with whether alpha testing is on, not with the last compare state, so a change can be skipped | code |
 | lle:10045190 (`GETexture::Save`) | Returns what closing the file returned: an error in writing is lost if the function opened it | code |
 | lle:100625e6, in `UGraph::CombineGraph` | A series' value at an x between two of its points should be the earlier one's. It's found, then overwritten with the later one's | code |
