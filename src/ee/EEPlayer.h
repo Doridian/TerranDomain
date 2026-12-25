@@ -69,6 +69,7 @@ public:
     virtual void FUN_00559db2(RTSUnit *unit);
     virtual S32 FUN_0055b25c(RTSUnit *unit, U32 major, U32 minor, FSFile &file);
     virtual void FUN_0055473f(EEUnitClass *unitClass, S32 improvement, float share);    // gives back its cost
+    void FUN_005545c9(EEPPatrolGroup *group);                       // one more, with a reference of its own
     virtual void FUN_005546f5(EETechTreeNode *technology, S32 unitClass, float share);    // the same
     virtual void FUN_0042f783(S32 resource, S32 amount);            // adds to a resource
     virtual void FUN_005553de(EEComplexUnit *unit);
@@ -109,6 +110,7 @@ public:
     virtual void FUN_0055a5cc(S32 unitClass);
 
     EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
+    EEAirTrafficControl *GetAirTrafficControl(S32 kind) const { return mAirTrafficControls[kind - 1]; }
     void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
     EETechTree *GetTechTree() const { return mTechTree; }
     EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }

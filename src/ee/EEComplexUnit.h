@@ -31,6 +31,7 @@ class EEUnitGoal;
 class EEUnitSet;
 class EEWheel;
 class EEPPatrolGroup;
+class EETown;
 class SESMInstanceNode;
 
 // A place on the way of a unit.
@@ -89,6 +90,14 @@ public:
 
     float GetX() const { return mModel.GetLocation().GetX(); }
     float GetY() const { return mModel.GetLocation().GetY(); }
+    EEUnitGoal *GetCurrentGoal() const { return mCurrentGoal; }
+    EEGoalQueueContainer &GetGoalQueue(U32 index) { return mGoalQueues[index]; }
+    std::vector<EEGoalQueueContainer> &GetGoalQueues() { return mGoalQueues; }
+    void SetUnknown33c(bool unknown33c)
+    {
+        if (mUnknown33c != unknown33c)
+            mUnknown33c = unknown33c;
+    }
     void SetBehavior(EEUnitBehavior *behavior)
     {
         if (mBehavior != behavior)
@@ -120,6 +129,7 @@ public:
     void FUN_005edca4(S32 damage, S32 &result);                     // damage as it is for this unit
     void FUN_005edf6b(const std::vector<GE3DPoint> &way);           // places to go to on the way of its order
     void FUN_005efc7c();                                            // finds mCurrentGoal
+    EETown *FUN_005ecb95();                                         // the town it's in, or the nearest
     void FUN_005efc8e();                                            // finds mUnknown1ec
     void FUN_005efcf0(S32 state);                                   // puts it in a state of its script
     void FUN_005efd6d(U32 animation, S32 time, bool);

@@ -10,10 +10,12 @@
 #include <vector>
 
 class EEComplexUnit;
+class GE3DPoint;
 
 class EEMap : public RTSMap {
 public:
     RTSTile *FUN_004039ac(U32 x, U32 y);                // the same as GetTile, but never inline
+    RTSTile *FUN_005185ca(const GE3DPoint &point, S32 *x, S32 *y);  // the tile nearest a place outside the map
     void FUN_00517f12();                                // shows no areas any more
     void FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas);    // shows the edge of all of them
 

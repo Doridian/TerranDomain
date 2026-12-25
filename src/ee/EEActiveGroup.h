@@ -7,6 +7,8 @@
 #include "../lle/GE3DPoint.h"
 #include "EEComplexUnit.h"
 #include "EEGroup.h"
+#include "EmpireEarth.h"
+#include "RTSPhysics.h"
 #include "EEUnitGoal.h"
 
 class EESelectedGroup;
@@ -63,6 +65,10 @@ public:
         mGoal = NULL;
     }
     void FUN_005dfd39(EEAGIncreasingVelocityUnitSorter sorter);
+    EEComplexUnit *GetRandomUnit() const                            // NULL if there's none
+    {
+        return FUN_0055d82a() > 0 ? FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, FUN_0055d82a() - 1)) : NULL;
+    }
     void FUN_005dd463();                                                // gives the goal to its units
 
     // what they all go by, or the unit's own

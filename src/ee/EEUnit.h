@@ -58,6 +58,7 @@ public:
     static EEUnit *FUN_00616776(EEUnitClass *unitClass, S32 x, S32 y, EEPlayer *player);
     static EEUnit *FUN_006167ab();
 
+    EEUnitClass *GetClass() const { return mClass; }
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }
 

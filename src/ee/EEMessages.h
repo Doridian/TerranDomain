@@ -1172,8 +1172,8 @@ ASSERT_SIZE(EEMNewEdictEnacted, 0x18);
 // The selected units go somewhere.
 class EEMPathTo : public EEMessage {
 public:
-    EEMPathTo(S32 unknown10, float x, float y, bool unknown1c, bool unknown1d, bool isQueued, bool unknown1f)
-        : EEMessage(kEEMPathTo), mField_10(unknown10), mX(x), mY(y), mField_1c(unknown1c),
+    EEMPathTo(float yaw, float x, float y, bool unknown1c, bool unknown1d, bool isQueued, bool unknown1f)
+        : EEMessage(kEEMPathTo), mYaw(yaw), mX(x), mY(y), mField_1c(unknown1c),
           mField_1d(unknown1d), mIsQueued(isQueued), mField_1f(unknown1f) {}
     EEMPathTo(unsigned char *payload) { ImportMessage(payload); }
 
@@ -1184,7 +1184,7 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const;
 
-    S32 mField_10;
+    float mYaw;
     float mX;
     float mY;
     bool mField_1c;

@@ -170,6 +170,8 @@ public:
         return mClassType == kClassLandTransport || mClassType == kClassHelicopterTransport
             || mClassType == kClassNavalTransport || mClassType == kClassFortress;
     }
+    S32 GetClassType() const { return mClassType; }
+    S32 GetField_344() const { return mField_344; }
     bool GetIsCitizen() const { return mClassType == kClassLandCitizen || mClassType == kClassNavalCitizen; }
     bool GetIsPriest() const
     {

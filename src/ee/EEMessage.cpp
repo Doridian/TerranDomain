@@ -9,6 +9,8 @@
 #include "../lle/TSThread.h"
 #include "../lle/UResourceFile.h"
 #include "EEAction.h"
+#include "EEActiveGroup.h"
+#include "EEAirTrafficControl.h"
 #include "EESelectedGroup.h"
 #include "EEClient.h"
 #include "EEDataPreLoading.h"
@@ -16,6 +18,7 @@
 #include "EEFormation.h"
 #include "EEGameOptions.h"
 #include "EEGraphicEffect.h"
+#include "EEMap.h"
 #include "EEMouse.h"
 #include "EEPPatrolGroup.h"
 #include "EEPlayer.h"
@@ -24,7 +27,12 @@
 #include "EEServer.h"
 #include "EESoundObject.h"
 #include "EETechTree.h"
+#include "EETown.h"
+#include "EEUCGate.h"
+#include "EEUGExplore.h"
+#include "EEUGGather.h"
 #include "EEUGLocation.h"
+#include "EEUGPatrol.h"
 #include "EEUIManager.h"
 #include "EEUnitBehavior.h"
 #include "EEUnitClass.h"
@@ -36,6 +44,7 @@
 #include "EmpireEarth.h"
 #include "Points.h"
 #include "RTSPhysics.h"
+#include "RTSTile.h"
 #include "SavedGames.h"
 
 #include <algorithm>
@@ -451,6 +460,51 @@ NEMessage *EEMessage::FUN_004b1b31(unsigned char *inMemory)
         break;
     }
     return message;
+}
+
+void EEMAddPatrolPoint::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEComplexUnit *first = selection->FUN_004039d7();
+
+    if (first != NULL) {
+        if (first->mClass->mIndex == 223) {
+            first->mUnknown1c4->FUN_005528d3(mPoint, player->mPlayerNumber, first);
+        } else {
+            EEUGPatrol *current = dynamic_cast<EEUGPatrol *>(first->GetCurrentGoal());
+            if (current != NULL) {
+                current->mPatrolGroup->FUN_00552616(mPoint, player->mPlayerNumber);
+            } else {
+                for (U32 kind = kActiveInAir; kind < kActiveKindCount; kind++) {
+                    EEActiveGroup *group = new EEActiveGroup(player);
+                    group->FUN_005dd18b(selection, 0, (EEActiveGroupKind)kind);
+                    if (group->FUN_0055d82a() > 0) {
+                        player->AddActiveGroup(group);
+                        group->FUN_005dee09();
+                        group->FUN_005de44a();
+                        EEUGPatrol *goal = new EEUGPatrol(true);
+                        goal->mPatrolGroup->FUN_00552616(mPoint, player->mPlayerNumber);
+                        player->FUN_005545c9(goal->mPatrolGroup);
+                        group->FUN_004c00c2();
+                        group->FUN_005dd436(goal, false);
+                        group->mUnknown6c = 8013;
+                        group->FUN_005dd463();
+                        if (group->FUN_0055d82a() > 0)
+                            player->FUN_00558f45(
+                                group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
+                    } else {
+                        group->Dereference();
+                    }
+                }
+            }
+        }
+    } else {
+        EEPPatrolGroup *patrol = new EEPPatrolGroup;
+        patrol->FUN_00552616(mPoint, player->mPlayerNumber);
+        player->FUN_005545c9(patrol);
+        patrol->Dereference();
+    }
 }
 
 void EEMAddPatrolPoint::ExportMessage(unsigned char **payload, U32 &size)
@@ -1200,6 +1254,37 @@ char *EEMCivUpgradesPurchased::GetMessageLabel() const
     return "Civilization Builder upgrades validated and purchased from server";
 }
 
+void EEMClearAirportCommands::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection != NULL) {
+        for (U32 i = 0; i < selection->FUN_0055d82a(); i++) {
+            EEComplexUnit *unit = selection->FUN_0055d81b(i);
+            if (unit->GetClass()->GetIndex() == 66) {
+                unit->GetGoalQueue(0).FUN_005f5ac9();
+                unit->GetGoalQueue(1).FUN_005f5ac9();
+                unit->GetGoalQueue(2).FUN_005f5ac9();
+                unit->GetGoalQueue(3).FUN_005f5ac9();
+                unit->FUN_005efcf0(13000);
+                unit->GetClass()->FUN_0061ad41(unit);
+                unit->GetPlayer()->GetAirTrafficControl(unit->GetClass()->GetField_344())->FUN_00542bc2(unit, 0);
+            } else if (unit->GetClass()->GetIndex() == 126 || unit->GetClass()->GetIndex() == 127) {
+                unit->mGoalQueues[0].FUN_005f5ac9();
+                unit->mGoalQueues[1].FUN_005f5ac9();
+                unit->FUN_005efcf0(13000);
+                unit->GetClass()->FUN_0061ad41(unit);
+                unit->GetPlayer()->GetAirTrafficControl(unit->GetClass()->GetField_344())->FUN_00542bc2(unit, 0);
+            } else if (unit->GetClass()->GetClassType() == kClassAirplane) {
+                unit->GetGoalQueues()[1].FUN_005f5ac9();
+            }
+            unit->FUN_005efc7c();
+            unit->FUN_005efc8e();
+        }
+    }
+}
+
 void EEMClearAirportCommands::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1286,6 +1371,30 @@ void EEMDisband::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMDisband::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMDropoffResource::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEComplexUnit *first = selection->FUN_004039d7();
+    U32 id = mUnitID;
+    EEComplexUnit *storage = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889(id));
+
+    if (first != NULL && storage != NULL) {
+        EEActiveGroup *group = new EEActiveGroup(player);
+        group->FUN_005dd18b(selection, 0, kActiveAll);
+        player->AddActiveGroup(group);
+        group->FUN_005deb70(storage->mTileX, storage->mTileY);
+        if (group->FUN_0055d82a() > 0) {
+            group->FUN_004c00c2();
+            group->FUN_005dd436(new EEUGGather(NULL, storage, true), false);
+            group->mUnknown6c = 4011;
+            group->FUN_005dd463();
+            if (group->FUN_0055d82a() > 0)
+                player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
+        }
+    }
 }
 
 void EEMDropoffResource::ExportMessage(unsigned char **payload, U32 &size)
@@ -1591,6 +1700,31 @@ void EEMExitShiftMode::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMExitShiftMode::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMExplore::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    for (U32 kind = kActiveInAir; kind < kActiveKindCount; kind++) {
+        EEActiveGroup *group = new EEActiveGroup(player);
+        group->FUN_005dd18b(selection, 1, (EEActiveGroupKind)kind);
+        if (group->FUN_0055d82a() > 0) {
+            player->AddActiveGroup(group);
+            group->FUN_005dee09();
+            group->FUN_004c00c2();
+            group->FUN_005dd436(new EEUGExplore(false), false);
+            group->mUnknown6c = 11002;
+            group->FUN_005dd463();
+            EEComplexUnit *unit = group->FUN_0055d82a() > 0
+                ? group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)) : NULL;
+            if (unit != NULL)
+                player->FUN_00558f45(unit);
+        } else {
+            group->Dereference();
+        }
+    }
 }
 
 void EEMExplore::ExportMessage(unsigned char **payload, U32 &size)
@@ -2721,6 +2855,23 @@ bool EEMLoadTransport::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMLockUnlock::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection->FUN_004039d7() != NULL) {
+        U32 count = selection->FUN_0055d82a();
+        for (U32 i = 0; i < count; i++) {
+            EEComplexUnit *unit = selection->FUN_0055d81b(i);
+            EEUCGate *gate = dynamic_cast<EEUCGate *>(unit->GetClass());
+            unit->SetUnknown33c(mIsLocked);
+            gate->FUN_006030fc(unit)->SetUnknown33c(mIsLocked);
+            gate->FUN_00603123(unit)->SetUnknown33c(mIsLocked);
+        }
+    }
+}
+
 void EEMLockUnlock::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2857,6 +3008,65 @@ bool EEMNewEdictEnacted::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMPathTo::Execute()
+{
+    GE3DLine line;
+    GE3DPoint location;
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    U32 number = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot())->mPlayerNumber;
+    S32 x = (S32)mX;
+    S32 y = (S32)mY;
+    EEComplexUnit *first = selection->FUN_004039d7();
+
+    if (first != NULL) {
+        RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
+        if (tile == NULL) {
+            tile = EEWorld::DAT_00918300.GetMap()->FUN_005185ca(GE3DPoint(x + 0.5f, y + 0.5f, 0.0f), &x, &y);
+            mX = x + 0.5f;
+            mY = y + 0.5f;
+        }
+        for (RTSTileUnit *other = tile->mFirstUnit; other != NULL; other = other->mNext) {
+            if (((EEUnit *)other->mUnit)->mClass->mField_194 > 1
+                && !((EEUnit *)other->mUnit)->FUN_006167c7(first->GetComplexUnit())) {
+                first->FUN_0061680d((EEUnit *)other->mUnit, &x, &y);
+                tile = EEWorld::DAT_00918300.GetMap()->GetTile(x, y);
+                if (tile != NULL) {
+                    mX = x + 0.5f;
+                    mY = y + 0.5f;
+                    break;
+                }
+                x = (S32)mX;
+                y = (S32)mY;
+                tile = EEWorld::DAT_00918300.GetMap()->GetTile(x, y);
+            }
+        }
+        location.SetX(mX);
+        location.SetY(mY);
+        location.SetZ(tile->GetHeight() >= 0.0f ? tile->GetHeight() : 0.0f);
+        for (U32 kind = kActiveInAir; kind < kActiveKindCount; kind++) {
+            EEActiveGroup *group = new EEActiveGroup(player);
+            group->FUN_005dd18b(selection, 0, (EEActiveGroupKind)kind);
+            if (group->FUN_0055d82a() > 0) {
+                player->AddActiveGroup(group);
+                group->FUN_005dee09();
+                EEUGLocation *goal = new EEUGLocation(location, true, mField_1c, mField_1d, mYaw, false, 0);
+                goal->mUseGroupMovement = mField_1f;
+                group->FUN_005dd27c();
+                group->FUN_004c00c2();
+                group->FUN_005dd436(goal, mIsQueued);
+                group->mUnknown6c = 8000;
+                group->FUN_005dd463();
+                if (group->FUN_0055d82a() > 0)
+                    player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
+                FUN_004b12a2(group, NULL, number, kEffectMove, 0);
+            } else {
+                group->Dereference();
+            }
+        }
+    }
+}
+
 void EEMPathTo::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2864,7 +3074,7 @@ void EEMPathTo::ExportMessage(unsigned char **payload, U32 &size)
     if (*payload != NULL) {
         U32 theLocation = ExportHeader(*payload);
         EXPORT(mSelectionSerial);
-        EXPORT(mField_10);
+        EXPORT(mYaw);
         EXPORT(mX);
         EXPORT(mY);
         EXPORT(mField_1c);
@@ -2878,7 +3088,7 @@ void EEMPathTo::ExportMessage(unsigned char **payload, U32 &size)
 
 U32 EEMPathTo::ExportSize()
 {
-    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_10) + sizeof(mX) + sizeof(mY)
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mYaw) + sizeof(mX) + sizeof(mY)
           + sizeof(mField_1c) + sizeof(mField_1d) + sizeof(mIsQueued) + sizeof(mField_1f);
 }
 
@@ -2892,7 +3102,7 @@ void EEMPathTo::ImportMessage(unsigned char *inPayloadPointer)
     VERIFY(9535, inPayloadPointer != NULL);
     U32 theLocation = ImportHeader(inPayloadPointer);
     IMPORT(mSelectionSerial);
-    IMPORT(mField_10);
+    IMPORT(mYaw);
     IMPORT(mX);
     IMPORT(mY);
     IMPORT(mField_1c);
@@ -2904,6 +3114,52 @@ void EEMPathTo::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMPathTo::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMPatrol::Execute()
+{
+    GE2DPoint point;
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEComplexUnit *first = selection->FUN_004039d7();
+    U32 id = mUnitID;
+    EEComplexUnit *start = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889(id));
+    U32 number = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot())->mPlayerNumber;
+
+    if (first != NULL && mUnitID == kNoUnit) {
+        EETown *town = first->FUN_005ecb95();
+        if (town != NULL && town->mPatrolGroup != NULL)
+            start = town->mPatrolGroup->FUN_005526e3(first->GetTileX(), first->GetTileY());
+    }
+    if (start != NULL && first != NULL) {
+        if (first->mClass->mIndex == 223) {
+            EEPPatrolGroup *patrol = first->mUnknown1c4;
+            point.SetX((float)start->mTileX);
+            point.SetY((float)start->mTileY);
+            patrol->FUN_00552616(point, player->mPlayerNumber);
+        } else {
+            EEPPatrolGroup *patrol = start->mUnknown1c4;
+            for (U32 kind = kActiveInAir; kind < kActiveKindCount; kind++) {
+                EEActiveGroup *group = new EEActiveGroup(player);
+                group->FUN_005dd18b(selection, 0, (EEActiveGroupKind)kind);
+                if (group->FUN_0055d82a() > 0) {
+                    player->AddActiveGroup(group);
+                    group->FUN_005dee09();
+                    EEUGPatrol *goal = new EEUGPatrol(patrol, start, true);
+                    group->FUN_004c00c2();
+                    group->FUN_005dd436(goal, false);
+                    group->mUnknown6c = 8013;
+                    group->FUN_005dd463();
+                    FUN_004b12a2(group, NULL, number, kEffectPatrol, 0);
+                    if (group->FUN_0055d82a() > 0)
+                        player->FUN_00558f45(
+                            group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
+                } else {
+                    group->Dereference();
+                }
+            }
+        }
+    }
 }
 
 void EEMPatrol::ExportMessage(unsigned char **payload, U32 &size)
