@@ -20,6 +20,10 @@ public:
 
     static void Create(FSFileSpec &events, FSFileSpec &effects);
 
+    static EEEvent *Get(S32 event)                  // NULL without; one too many pass
+    {
+        return event >= 0 && event <= (S32)kEventCount ? &DAT_0093b1b8[event] : NULL;
+    }
     U32 FUN_005bd4cb(U32 index) { return index < mEffectCount ? mEffects[index] : kNoEffect; }
 
 private:

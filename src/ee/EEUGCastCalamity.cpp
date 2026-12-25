@@ -328,7 +328,7 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     }
 }
 
-void EEUGCastCalamity::FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by)
+void EEUGCastCalamity::FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by)
 {
     if (mTargetUnit != NULL && mTargetUnit->mComplexUnit == unit) {
         mTargetUnit->FUN_004fcad3();

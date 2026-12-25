@@ -61,7 +61,8 @@ bool Farther_0060ba70::operator()(EEUnit *left, EEUnit *right) const
 {
     S32 leftDistance = mTile.DistanceToSquared(U2DPoint<S32>(left->mTileX, left->mTileY));
     S32 rightDistance = mTile.DistanceToSquared(U2DPoint<S32>(right->mTileX, right->mTileY));
-    return leftDistance > rightDistance;
+    bool result = leftDistance > rightDistance;
+    return result;
 }
 #pragma optimize("", on)
 
@@ -817,7 +818,7 @@ bool EEUGBuildRepair::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     return result;
 }
 
-void EEUGBuildRepair::FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by)
+void EEUGBuildRepair::FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by)
 {
     if (mTargetUnit != NULL && mTargetUnit->mComplexUnit != NULL && mTargetUnit->mComplexUnit == unit) {
         mTargetUnit->mComplexUnit->FUN_004fcad3();

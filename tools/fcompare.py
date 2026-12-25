@@ -226,6 +226,8 @@ def same(ours: str, names: set[str], addr: int) -> bool:
         # a method by its last name alone, and a static function that several
         # files have by name@file
         x = plain(ours) if cpp(ours) else ours
+        # classes.tsv spells a template's arguments as RTTI does (A<B*>)
+        x, y = x.replace(" *", "*"), y.replace(" *", "*")
         if (x == y or x == plain(y) or x == y.split("@")[0] or x.endswith("::" + y)
                 or x.lstrip("_") == y.lstrip("_")):
             return True

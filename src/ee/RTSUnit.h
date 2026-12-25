@@ -105,4 +105,10 @@ public:
 
 ASSERT_SIZE(RTSUnit, 0x2c);
 
+// for UReferenceContainer
+inline void DropReference(RTSUnit *unit)
+{
+    unit->FUN_004fcad3();
+}
+
 #endif

@@ -9,6 +9,7 @@ class EEUCTransport : public EEUnitClass {
 public:
     EEUCTransport(DbObjectRow &row, S32 model) : EEUnitClass(1, row, EEPhysicsModel::Get(model)) {}
     virtual ~EEUCTransport() {}
+    bool FUN_006090ed(EEUnit *container, EEUnit *unit);         // whether the unit is near enough to get in
     bool FUN_006092f3(EEUnit *container, EEUnit *unit, const U2DPoint<S32> *containerAt, const U2DPoint<S32> *unitsAt,
                       const U2DPoint<S32> *place);              // whether the unit can get out there
     virtual bool FUN_006264ed();
@@ -23,7 +24,7 @@ public:
     virtual bool FUN_00601e40(EEUnit *container, EEUnit *unit) = 0;
     virtual bool FUN_00609095(EEUnit *container, EEUnit *unit);
     virtual bool FUN_0060a15b(EEUnit *container, U32 x, U32 y);
-    virtual void FUN_0060a00f(U32, U32, U32, U32);
+    virtual void FUN_0060a00f(EEComplexUnit *unit, EEComplexUnit *container, GE3DPoint &middle, GE3DPoint &location);  // where a unit goes to get in
     virtual void FUN_0060a1fe(std::vector<EEUnit *> *units, U32, U32);
     virtual void FUN_0060a2ed(EEComplexUnit *container, U32, U32);
 };

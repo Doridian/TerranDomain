@@ -38,14 +38,14 @@ public:
     virtual S32 FUN_0060b3ee(U32 major, U32 minor);
     virtual S32 FUN_006286af(U32 major, U32 minor, FSFile &file) = 0;
     virtual bool FUN_0062871e(EEComplexUnit *unit, U32 trigger);
-    virtual void FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by);
+    virtual void FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by);
     virtual bool FUN_004c209f(EEComplexUnit *unit) { return true; }
     virtual S32 FUN_006147d9() = 0;                                 // how much is in the container
     virtual S32 FUN_006147e3() = 0;                                 // how much can be
     virtual bool FUN_00614a1f(EEComplexUnit *unit) = 0;
     virtual S32 FUN_006143ca() = 0;
     virtual S32 FUN_006143d7() = 0;
-    virtual void FUN_00613982(EEComplexUnit *unit);
+    virtual void FUN_00613982(std::vector<EEComplexUnit *>::iterator where);    // one less
     virtual bool FUN_00614484(EEComplexUnit *unit) = 0;             // it gets in
     virtual void FUN_0061416e() = 0;                                // mMinimumLoadingDistanceSquared
     virtual void FUN_006141b6() = 0;                                // where they meet
@@ -60,6 +60,7 @@ public:
     void FUN_00613a4c(EEComplexUnit *unit);                         // one less
     S32 FUN_00613a5c(U32 major, U32 minor, FSFile &file, const UString &id);
     bool FUN_00613cf3(EEComplexUnit *unit);                         // whether it's one of them
+    bool HasUnit(EEComplexUnit *unit) { return mLoadableUnits.Contains(unit); } // the same
 
     UReferenceContainer<EEComplexUnit *> mLoadableUnits;    // 20  "Loadable Unit List"
     std::vector<U32> mUnknown34;                            // 34  their ids while loading

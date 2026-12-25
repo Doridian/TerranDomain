@@ -23,7 +23,7 @@ public:
     virtual bool FUN_00601e40(EEUnit *container, EEUnit *unit);
     virtual bool FUN_00609095(EEUnit *container, EEUnit *unit);
     virtual bool FUN_0060a15b(EEUnit *container, U32 x, U32 y);
-    virtual void FUN_0060a00f(U32, U32, U32, U32);
+    virtual void FUN_0060a00f(EEComplexUnit *unit, EEComplexUnit *container, GE3DPoint &middle, GE3DPoint &location);  // where a unit goes to get in
     virtual void FUN_0060a2ed(EEComplexUnit *container, U32, U32);
 };
 

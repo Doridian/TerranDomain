@@ -133,7 +133,13 @@ public:
     float FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
     float FUN_005ffec0(const GE2DPoint &point);                     // the square of how far it is from it
     void FUN_0054a55b(float velocity);                              // its velocity, and mUnknown21c
+    float FUN_0060a845(const U2DPoint<S32> &tile);                  // the square of how far a tile's corner is
     float FUN_00489d06(EEUnit *other);                              // the square of how far away it is
+    void FUN_005ec443(float &x, float &y);                          // from its tile's corner to its middle
+    bool FUN_0044e4e0(EEComplexUnit *unit);                         // whether the unit is in it
+    S32 FUN_005e8715(EEComplexUnit *unit, bool);                    // takes the unit in: 7 if it can't
+    bool FUN_005e8830(EEComplexUnit *unit);                         // spends the unit on its garrison
+    void FUN_005eae25(S32);
     bool FUN_005e911a(EEUnit *unused, U32 resource);                // whether it carries none or this one
     void FUN_005e8651(EEComplexUnit *unit);                         // remembers that it didn't get to it
     void FUN_005e9412();
@@ -142,6 +148,8 @@ public:
     void FUN_005e9664(U32 queue);                                   // empties a queue of orders
     U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
     EEComplexUnit *GetPassenger(U32 index) const { return mUnknown6c[index]; }
+    EEUnitGoal *GetUnknown1ec() const { return mUnknown1ec; }
+    EEUnitGoal *GetCurrentGoal() const { return mCurrentGoal; }
     void FUN_005e974d();                                            // drops what mUnknown2c0 stands for
     bool FUN_005edc82();                                            // whether it's hurt, and not being built
     void FUN_005e9770();                                            // it stops

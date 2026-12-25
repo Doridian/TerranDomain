@@ -47,6 +47,11 @@
 0061296a	EEAIContinentManager::FUN_0061296a	read	the first area is kept as 16 bits in the original, as 32 in ours; the comparison is of 16 bits in both
 00612c2f	EEUGHealUnit::FUN_00612c2f	read	the range is multiplied with two loads and fmulp where ours has one and fmul
 00612ef8	EEUGHealUnit::FUN_0060d7a5	read	two loads the other way round and their registers
+00613080	??0EEUGLoadContainer@@QAE@EPAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z	read	the vector's constructor without an allocator is one of its own there, ours has the parameter; two pushes earlier
+006132b4	EEUGLoadContainer::FUN_006283f8	read	one of two copies of a tile is called (ee:0040d29d), ours are both inlined, and the registers follow; with that call written out it matches byte for byte
+006134ec	EEUGLoadContainer::FUN_0060aa2a	read	two terms of the sum the other way round
+00614203	EEUGLoadGarrison::FUN_00614203	read	arguments go through a register or not, and the flag is cleared an instruction later
+006148d4	EEUGLoadTransport::FUN_0061416e	read	a sum of two floats the other way round
 00615867	EEUGPatrol::FUN_0060b3ee	read	the original has the failure's assignments twice, ours jumps to the first
 00615a1f	EEUGUnloadTransport::EEUGUnloadTransport	read	registers of the transport's two loads
 00615c87	EEUGUnloadTransport::FUN_00615c87	read	the result is set in eax rather than al

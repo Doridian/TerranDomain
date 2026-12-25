@@ -4,27 +4,80 @@
 #define EE_UREFERENCECONTAINER_H
 
 #include "../common/Types.h"
+#include "../lle/UReferenceCounter.h"
 
+#include <algorithm>
 #include <vector>
+
+// How a reference is dropped: a unit has a way of its own (RTSUnit.h). Our name.
+inline void DropReference(UReferenceCounter *counter)
+{
+    counter->Dereference();
+}
+
+// It has a constructor of its own, without a parameter: ee:00570597. Our name.
+template <class T>
+class UReferenceVector : public std::vector<T> {
+};
 
 template <class T>
 class UReferenceContainer {
 public:
     UReferenceContainer() {}
-    virtual ~UReferenceContainer()
+    virtual ~UReferenceContainer() { Clear(); }
+
+    U32 FUN_0040dd91() const { return mItems.size(); }
+
+    // whether it's in there, and where
+    bool FUN_00664fda(const T &item, std::vector<T>::iterator &where)
+    {
+        where = std::find(mItems.begin(), mItems.end(), item);
+        return where != mItems.end();
+    }
+    bool Contains(const T &item)
+    {
+        std::vector<T>::iterator where;
+        return FUN_00664fda(item, where);
+    }
+    void Add(const T &item)
+    {
+        T added = item;
+        added->Reference();
+        mItems.push_back(added);
+    }
+    bool FUN_0055d34b(std::vector<T>::iterator &where)      // drops one
+    {
+        bool result = false;
+        if (where != mItems.end()) {
+            DropReference(*where);
+            result = true;
+            mItems.erase(where);
+        }
+        return result;
+    }
+    bool FUN_0055ceef(const T &item)                               // the same
+    {
+        std::vector<T>::iterator where;
+        bool result = false;
+        if (FUN_00664fda(item, where))
+            result = FUN_0055d34b(where);
+        return result;
+    }
+
+    // drops the references
+    void LetGo()
+    {
+        for (std::vector<T>::iterator item = mItems.begin(); item != mItems.end(); ++item)
+            DropReference(*item);
+        mItems.clear();
+    }
+    void Clear()
     {
         LetGo();
         mItems.clear();
     }
 
-    // drops the references, and leaves the pointers for the caller to clear
-    void LetGo()
-    {
-        for (std::vector<T>::iterator item = mItems.begin(); item != mItems.end(); ++item)
-            (*item)->Dereference();
-    }
-
-    std::vector<T> mItems;
+    UReferenceVector<T> mItems;
 };
 
 #endif

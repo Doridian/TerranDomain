@@ -101,6 +101,7 @@ public:
         return index < mData->mObjects.size() ? mData->mObjects[index] : mData->mField_104;
     }
 
+    S32 GetEvent() const { return mData->mEvent; }
     S32 GetField_cc() const { return mData->mField_cc; }
 
     TechData_005bd8cf *mData;

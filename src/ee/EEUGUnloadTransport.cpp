@@ -224,12 +224,12 @@ bool EEUGUnloadTransport::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     return result;
 }
 
-void EEUGUnloadTransport::FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by)
+void EEUGUnloadTransport::FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by)
 {
     if (mTransport == unit) {
         if (other->mPlayer == mTransport->mPlayer) {
             mTransport->FUN_004fcad3();
-            mTransport = (EEComplexUnit *)other;
+            mTransport = other;
             SetUnloadRange(mTransport->mClass->mField_3a8);
             mTransport->Reference();
         } else if (mTransport->mHitPoints > 0) {

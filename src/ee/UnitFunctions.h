@@ -27,7 +27,16 @@ void FUN_0062cf6a(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    
 bool FUN_0062d696(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &tile);
 bool FUN_0062f730(EEComplexUnit *unit);                     // whether there's an enemy near that it sees
 void FUN_00629ce5(EEComplexUnit *farm, EEComplexUnit *unit);   // sends the unit to gather there, or to build it
+// the tiles around another unit, for FUN_0062c697
+void FUN_0062c315(EEComplexUnit *unit, EEUnit *other, bool, S32, S32, std::vector<U2DPoint<S32> > &tiles);
+// the first of the tiles where the unit can stand to be at the other, and not
+// with the way to it blocked
+bool FUN_0062c697(std::vector<U2DPoint<S32> > &tiles, EEComplexUnit *unit, EEUnit *other, bool isBlockedOk,
+                  GE3DPoint &location);
+// whether something is in the way between two tiles, and the tile where
+bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);
 bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, bool, S32 toX, S32 toY, bool, GE3DPoint *location);  // whether the unit can stand there, and where
+EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass); // makes it another class's
 void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage);    // brings what it carries
 bool FUN_0062fb49(EEComplexUnit *granary, std::vector<EEComplexUnit *> &granaries);  // those beside it, with it
 EEComplexUnit *FUN_0062fc5f(EEComplexUnit *granary, bool, S32 *distance);    // a farm of its, or NULL

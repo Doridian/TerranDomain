@@ -429,7 +429,7 @@ bool EEUGAttackUnit::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     return result;
 }
 
-void EEUGAttackUnit::FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by)
+void EEUGAttackUnit::FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by)
 {
     if (unit == mAttackingUnit) {
         mAttackingUnit = (EEComplexUnit *)other;

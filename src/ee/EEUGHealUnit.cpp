@@ -222,10 +222,10 @@ void EEUGHealUnit::FUN_0060d7a5(EEComplexUnit *unit)
     }
 }
 
-void EEUGHealUnit::FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by)
+void EEUGHealUnit::FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by)
 {
     if (unit == mHealee)
-        FUN_00612de9((EEComplexUnit *)other);
+        FUN_00612de9(other);
 }
 
 bool EEUGHealUnit::FUN_004c209f(EEComplexUnit *unit)
