@@ -64,6 +64,5 @@ bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
 float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 
 bool FUN_0062d65d(EEComplexUnit *priest, EEComplexUnit *target);    // whether it can convert or heal it
-bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool);    // whether the player sees it
 
 #endif

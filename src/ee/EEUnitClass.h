@@ -29,17 +29,7 @@ class EEUnitBehavior;
 class GE3DPoint;
 class GETransformation;
 struct DbObjectRow;
-// the kinds of tiles, EEAIPathSubSector::mKind's, that a unit can be on
-struct Passable_0061e60c {
-    Passable_0061e60c()
-    {
-        memset(mIsPassable, 0, sizeof(mIsPassable));
-        mUnknown0 = 0;
-    }
-
-    S32 mUnknown0;
-    bool mIsPassable[17];
-};
+struct Passable_0061e60c;
 
 const S32 kUnitClassCount = 768;
 
@@ -207,6 +197,7 @@ public:
 
     bool IsGranary() const { return mIndex == 698 || mIndex == 52; }    // (our name)
 
+    static bool GetExists(U32 index) { return index < kUnitClassCount && DAT_009418a0[index] != NULL; }
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
     static std::vector<U32> DAT_00941890;                           // their indices, sorted by name
 

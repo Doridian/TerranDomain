@@ -22,7 +22,6 @@ public:
     void FUN_0055eda6(const U2DPoint<S32> &where, S32 kind, EEPlayer *player, S32 value, bool isNew);
     void FUN_0055edd2(const U2DPoint<S32> &where, const U2DPoint<S32> &from, S32 kind, EEPlayer *player, S32 value,
                       bool isNew);
-    void FUN_0055eda6(const U2DPoint<S32> &where, S32 kind, EEPlayer *player, S32 value, bool isNew);  // from nowhere
     void FUN_0055ef60(EEPlayer *player);                    // empties it
     void FUN_0055f0ce();                                    // loads its sounds
 

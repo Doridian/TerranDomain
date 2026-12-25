@@ -16,6 +16,7 @@
 #include "EEUGBuildRepair.h"
 #include "EEUnitClass.h"
 #include "FartherTile.h"
+#include "Passable.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"

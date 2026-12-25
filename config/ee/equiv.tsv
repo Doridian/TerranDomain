@@ -2,7 +2,6 @@
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee)
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	read	the same instructions, with esi and edi for each other
-004b575d	EEMDisband::Execute	read	inlining: the original calls EESoundObject::FUN_004d4a51, ours has it inline
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours
 004b7ed0	EEMKillUnit::Execute	read	inlining: the original calls vector's begin() for the first of the two reads of the table
 004bd15a	EEMSelectUnits::FUN_004bd15a	tested	the loop over the groups: ours checks the end at the bottom too, the original jumps to the top; everything else is the same
@@ -19,6 +18,15 @@
 00552ae1	EEPPatrolGroup::FUN_00552ae1	read	the result and the unit's id have each other's place on the stack
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
+005db4b8	EEActiveGroup::FUN_005db4b8	read	the unit's tile is one U2DPoint in the original and copied inline, ours makes it from two numbers with a call to its constructor
+005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
+005de859	EEActiveGroup::FUN_005de859	read	the constant 0.5 is loaded once for two additions in the original, twice in ours
+005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
+005f6809	EEGroup::FUN_005f6809	tested	inlining: the original calls EEAIContinentManager's area lookup for the location, ours has it inline, and with it other registers and stack slots; same calls and stores in the same order
+005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
+005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order
+005f912f	EESavedGroup::FUN_005f912f	tested	registers: the index is in edi and the vtable in ebp in the original, the other way round in ours
+005f93f3	EESelectedGroup::FUN_005f93f3	tested	inlining: the original calls the map's constructor, ours has it inline
 0060ad45	EEUGAttackUnit::EEUGAttackUnit	read	registers: the target is in ebx and the gate's part in edi in the original, the other way round in ours; same calls, tests and stores in the same order
 0060b5cb	EEUGAttackUnit::FUN_0062871e	read	one jump there is a setne, and which copy of the shared `return false` stays
 0060bad0	EEUGBuildRepair::EEUGBuildRepair	read	the loop to the first part tests at its end in the original, at its start in ours; the constant 0.5 is loaded once in the original, added from memory twice in ours

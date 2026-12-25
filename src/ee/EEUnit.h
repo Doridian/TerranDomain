@@ -59,9 +59,9 @@ public:
     static EEUnit *FUN_006167ab();
 
     U2DPoint<S32> FUN_00409823() const;                             // its tile
+    EEUnitClass *GetClass() const { return mClass; }
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }
-    EEUnitClass *GetClass() const { return mClass; }
     U32 GetResource() const { return mResource; }
 
     void FUN_0061624b(S32 amount);                                  // gives it a resource

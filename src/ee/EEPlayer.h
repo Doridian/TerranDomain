@@ -68,6 +68,9 @@ public:
     virtual void FUN_00559db2(RTSUnit *unit);
     virtual S32 FUN_0055b25c(RTSUnit *unit, U32 major, U32 minor, FSFile &file);
     virtual void FUN_0055473f(EEUnitClass *unitClass, S32 improvement, float share);    // gives back its cost
+    bool FUN_00554e85(EEUnit *unit, bool isAdding);                 // selects a unit: whether there's room for more
+    void FUN_00559850(EEPPatrolGroup *group);                       // one less
+    void FUN_005545c9(EEPPatrolGroup *group);                       // one more, with a reference of its own
     virtual void FUN_005546f5(EETechTreeNode *technology, S32 unitClass, float share);    // the same
     virtual void FUN_0042f783(S32 resource, S32 amount);            // adds to a resource
     virtual void FUN_005553de(EEComplexUnit *unit);
@@ -107,10 +110,13 @@ public:
     virtual void FUN_0043ff5f(EEComplexUnit *unit);
     virtual void FUN_0055a5cc(S32 unitClass);
 
+    EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
     void AddEvent(const U2DPoint<S32> &where, S32 kind, EEPlayer *player, S32 value, bool isNew)    // (our name)
     {
         mEvents.FUN_0055eda6(where, kind, player, value, isNew);
     }
+    EEAirTrafficControl *GetAirTrafficControl(S32 kind) const { return mAirTrafficControls[kind - 1]; }
+    void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
     EETechTree *GetTechTree() const { return mTechTree; }
     EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
 
@@ -126,6 +132,18 @@ public:
         if (--mUnknownab4 == 0)
             mUnknowna28 = 1;
     }
+    void FUN_005544d8(U32 unitClass, S32 improvement, bool, bool);  // improves a class
+    void FUN_00554640(std::vector<U32> &units);                     // selects those that aren't selected, and the other way round
+    void FUN_0055480e(U32 unit, bool);                              // selects it, too
+    void FUN_00554887(std::vector<U32> &units);                     // selects them, too
+    bool FUN_00555575(U32 unitClass, S32 improvement, UWideString &text);   // whether it can improve it; text says why not
+    void FUN_00555c79(U32 savedGroup);                              // empties it
+    S32 FUN_00556bb4(U32 unitClass, S32 improvement);
+    void FUN_005596d5(U32 unitClass, S32 improvement, S32);        // takes an improvement back
+    void FUN_005598b4(U32 unit);                                    // doesn't select it any more
+    void FUN_0055b2e2(U32 unit, bool, bool);                        // selects it alone
+    void FUN_0055b3fb(std::vector<U32> &units);                     // selects these alone
+    void FUN_0055bbe0(U32 unitClass);                               // mUnknowna2c
     void FUN_00554b86(EEUnit *unit);                                // a unit leaves the map
     EEUnit *FUN_00556490(EEComplexUnit *unit);                      // the nearest that's to be built, or NULL
     void FUN_0055cd08(U32 unitClass);                               // notes a class whose buttons may not be loaded

@@ -88,6 +88,27 @@ public:
 
     static EEUnitBehavior *FUN_005e7c01(S32 index);
 
+    float GetX() const { return mModel.GetLocation().GetX(); }
+    float GetY() const { return mModel.GetLocation().GetY(); }
+    EEPPatrolGroup *GetPatrolGroup() const { return mUnknown1c4; }
+    EEUnitGoal *GetCurrentGoal() const { return mCurrentGoal; }
+    EEGoalQueueContainer &GetGoalQueue(U32 index) { return mGoalQueues[index]; }
+    std::vector<EEGoalQueueContainer> &GetGoalQueues() { return mGoalQueues; }
+    void SetUnknown33c(bool unknown33c)
+    {
+        if (mUnknown33c != unknown33c)
+            mUnknown33c = unknown33c;
+    }
+    void SetBehavior(EEUnitBehavior *behavior)
+    {
+        if (mBehavior != behavior)
+            mBehavior = behavior;
+    }
+    void SetFlightTime(S32 time)
+    {
+        if (mFlightTime != time)
+            mFlightTime = time;
+    }
     U32 GetState() const { return mAction != NULL ? mAction->mState : 0; }     // of its script, 0 without
 
     void SetReloadTime(S32 time)
@@ -139,9 +160,11 @@ public:
     bool FUN_0044e4e0(EEComplexUnit *unit);                         // whether the unit is in it
     S32 FUN_005e8715(EEComplexUnit *unit, bool);                    // takes the unit in: 7 if it can't
     bool FUN_005e8830(EEComplexUnit *unit);                         // spends the unit on its garrison
-    void FUN_005eae25(S32);
     bool FUN_005e911a(EEUnit *unused, U32 resource);                // whether it carries none or this one
     void FUN_005e8651(EEComplexUnit *unit);                         // remembers that it didn't get to it
+    void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
+    void ClearActiveGroup();                                        // the same
+    bool FUN_004c02a3(EEUnitClass *unitClass);                      // whether it can do damage to it
     void FUN_005e9412();
     void FUN_005e95d2();                                            // empties mCitizenBuildQueue
     void FUN_005e960d();                                            // empties mUnknownc4
@@ -149,19 +172,21 @@ public:
     U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
     EEComplexUnit *GetPassenger(U32 index) const { return mUnknown6c[index]; }
     EEUnitGoal *GetUnknown1ec() const { return mUnknown1ec; }
-    EEUnitGoal *GetCurrentGoal() const { return mCurrentGoal; }
     void FUN_005e974d();                                            // drops what mUnknown2c0 stands for
     bool FUN_005edc82();                                            // whether it's hurt, and not being built
     void FUN_005e9770();                                            // it stops
     void FUN_005ea12d(U32 count);                                   // makes mUnknown204
     bool FUN_005ec9bb(EEComplexUnit *unit, bool);                   // whether it didn't get to it lately
     bool FUN_005ecad0(EEUnit *target);
+    void FUN_005eae25(U32 queue);
+    bool FUN_005ec2c3();                                            // whether it may be killed by its player
+    void FUN_005ef6a7();
+    void FUN_005ef738(S32 technology, bool);                        // doesn't have a technology any more
+    void FUN_005f0c73();                                            // stops
     void FUN_005ecd26(U32 queues, bool isRandom);                   // starts anew
     void FUN_005edca4(S32 damage, S32 &result);                     // damage as it is for this unit
     void FUN_005edf6b(const std::vector<GE3DPoint> &way);           // places to go to on the way of its order
     void FUN_005efc7c();                                            // finds mCurrentGoal
-    U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
-    bool FUN_0044e4e0(EEComplexUnit *unit);                         // whether the unit is in it
     bool FUN_005eeeb8(EEComplexUnit *unit);                         // one gets out
     float FUN_004446ae(S32 x, S32 y);                               // the distance to a tile's corner, squared
     EETown *FUN_005ecb95();                                         // the town it's in, or the nearest

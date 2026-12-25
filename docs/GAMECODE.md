@@ -157,6 +157,9 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h` | a player: the engine's part is written, the game's declared |
+| `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written but for `EEActiveGroup`'s 005db641 and 005dd463 |
+| `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
+| `EEPPatrolGroup.h` | the flags of a patrol. Written |
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |
 | `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300` |
 | `EEMap.h`, `RTSTile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles |

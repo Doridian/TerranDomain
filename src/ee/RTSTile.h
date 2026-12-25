@@ -28,7 +28,6 @@ public:
     }
 
     // whether a unit is on it
-    bool FUN_0051a037(RTSUnit *unit);
     float GetHeight() const { return mHeight; }
 
     U32 mUnitCount;                             // 4

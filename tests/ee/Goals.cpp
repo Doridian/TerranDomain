@@ -16,6 +16,7 @@
 #include "../../src/ee/EEUGLoadGarrison.h"
 #include "../../src/ee/EEUGUnloadTransport.h"
 #include "../../src/ee/EEWorldTable.h"
+#include "../../src/ee/Passable.h"
 #include "../../src/ee/UnitAIWords.h"
 #undef private
 

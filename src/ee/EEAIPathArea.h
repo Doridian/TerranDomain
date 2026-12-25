@@ -13,7 +13,7 @@ public:
     unsigned char mUnknown0[0x1c];
     S32 mUnknown1c;                             // 1c
     unsigned char mUnknown20[0x5a];
-    unsigned short mID;                         // 7a
+    U16 mID;                                    // 7a
     U32 mUnknown7c;                             // 7c a time
     unsigned char mUnknown80[2];
     U16 mNumber;                                // 82
