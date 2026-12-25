@@ -194,6 +194,7 @@
 00628828	func	??0EEUGUnloadTransport@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 006288a2	func	??0EEWheel@@QAE@PAVGEModel@@Z	stores the class's vtable (classes.tsv), from a part of a model
 006288e7	func	??0EEWheel@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
+00631a09	func	?EEUUGetIsUnitClassTargetable@@YA_NPAVEEUnitClass@@@Z	the condition of the check 008b29b0 names it, which 0060b544 makes with it
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
 0066c48f	func	EERandomMap::CreateRandomMap	its own message 008b9420 begins with the name

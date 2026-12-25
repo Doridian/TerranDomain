@@ -121,18 +121,18 @@ public:
     EETechTree *GetTechTree() const { return mTechTree; }
     EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
 
-    void FUN_005544d8(U32 unitClass, S32 improvement, bool, bool);  // improves a class
-    void FUN_00554640(std::vector<U32> &units);                     // selects those that aren't selected, and the other way round
-    void FUN_0055480e(U32 unit, bool);                              // selects it, too
-    void FUN_00554887(std::vector<U32> &units);                     // selects them, too
-    bool FUN_00555575(U32 unitClass, S32 improvement, UWideString &text);   // whether it can improve it; text says why not
-    void FUN_00555c79(U32 savedGroup);                              // empties it
-    S32 FUN_00556bb4(U32 unitClass, S32 improvement);
-    void FUN_005596d5(U32 unitClass, S32 improvement, S32);        // takes an improvement back
-    void FUN_005598b4(U32 unit);                                    // doesn't select it any more
-    void FUN_0055b2e2(U32 unit, bool, bool);                        // selects it alone
-    void FUN_0055b3fb(std::vector<U32> &units);                     // selects these alone
-    void FUN_0055bbe0(U32 unitClass);                               // mUnknowna2c
+    // one of its units has an order to attack, or hasn't any more (our names)
+    void AddAttacker()
+    {
+        if (mUnknownab4 == 0)
+            mUnknowna28 = 2;
+        mUnknownab4++;
+    }
+    void RemoveAttacker()
+    {
+        if (--mUnknownab4 == 0)
+            mUnknowna28 = 1;
+    }
     void FUN_00554b86(EEUnit *unit);                                // a unit leaves the map
     void FUN_00555a56(S32 object, EEButtonObject *button, S32);
     EEPPatrolGroup *FUN_00556dcf(U32 id);

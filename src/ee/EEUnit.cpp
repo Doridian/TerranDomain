@@ -569,9 +569,9 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
                 && GetPlayer()->mIsEnemy[attacker->mPlayer->mPlayerNumber]) {
                 EEComplexUnit *target = NULL;
                 if (attacker->mComplexUnit->mUnknown1e0 == NULL) {
-                    if (FUN_00631a09(attacker->mClass))
+                    if (EEUUGetIsUnitClassTargetable(attacker->mClass))
                         target = attacker->mComplexUnit;
-                } else if (FUN_00631a09(attacker->mComplexUnit->mUnknown1e0->mClass)) {
+                } else if (EEUUGetIsUnitClassTargetable(attacker->mComplexUnit->mUnknown1e0->mClass)) {
                     target = attacker->mComplexUnit->mUnknown1e0;
                 }
                 if (target != NULL) {

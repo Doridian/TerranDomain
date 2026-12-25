@@ -235,7 +235,7 @@ S32 EEUGLocation::FUN_006286af(U32 major, U32 minor, FSFile &file)
     return result;
 }
 
-bool EEUGLocation::FUN_0062871e(EEComplexUnit *unit, S32 trigger)
+bool EEUGLocation::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
 {
     bool isDone;
 

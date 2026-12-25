@@ -75,6 +75,10 @@ enum {
     kUnitOnWater = 4
 };
 
+// EEUnitClass::mField_bc: how many weapons there are (named by the same check as
+// GetWeapon)
+enum { keeucwTotal = 6 };
+
 // What armour is against: mArmor's.
 enum {
     kArmorShock,
@@ -147,10 +151,14 @@ public:
 
     static void FUN_0062188d();                                     // makes them all
     static void FUN_0062251a(EEUnitClass *unitClass);
+    void FUN_0061e11c(EEComplexUnit *unit);                         // the unit fires
+    bool FUN_0061fc51(EEComplexUnit *unit, EEUnit *target, bool);   // whether the unit can fire that way
+    bool FUN_0061fcaf(EEComplexUnit *unit, const GE3DPoint &target, bool);
     EEUnitAction *FUN_00622017(S32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
 
     EEGraphicEffect *GetField_250() const { return mField_250; }
+    U32 GetWeapon() const { return mField_bc; }     // named by a check in EEUGAttackUnit.cpp
     float GetField_e8() const { return mField_e8; }
     float GetRange() const { return mRange; }
     float GetAreaEffect() const { return mAreaEffect; }

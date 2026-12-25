@@ -61,6 +61,7 @@ public:
     EEUnitClass *GetClass() const { return mClass; }
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }
+    EEUnitClass *GetClass() const { return mClass; }
 
     void FUN_0061624b(S32 amount);                                  // gives it a resource
     // whether it can gather from another unit

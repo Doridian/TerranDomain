@@ -25,7 +25,7 @@ public:
     virtual S32 FUN_0060b3ee(U32 major, U32 minor);
     virtual void FUN_00628690(EEComplexUnit *unit) {}
     virtual S32 FUN_006286af(U32 major, U32 minor, FSFile &file);
-    virtual bool FUN_0062871e(EEComplexUnit *unit, S32 trigger);
+    virtual bool FUN_0062871e(EEComplexUnit *unit, U32 trigger);
     virtual void FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by);
     virtual bool FUN_004c209f(EEComplexUnit *unit);
     virtual void FUN_0060d7a5(EEComplexUnit *unit);

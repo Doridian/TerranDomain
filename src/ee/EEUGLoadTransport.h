@@ -23,7 +23,7 @@ public:
     virtual void FUN_0060aaa1(UWideString &text);
     virtual S32 FUN_006285c3(U32 major, U32 minor, FSFile &file);
     virtual S32 FUN_006286af(U32 major, U32 minor, FSFile &file);
-    virtual bool FUN_0062871e(EEComplexUnit *unit, S32 trigger);
+    virtual bool FUN_0062871e(EEComplexUnit *unit, U32 trigger);
     virtual S32 FUN_006147d9();
     virtual S32 FUN_006147e3();
     virtual bool FUN_00614a1f(EEComplexUnit *unit);

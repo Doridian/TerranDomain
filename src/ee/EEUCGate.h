@@ -10,8 +10,7 @@ public:
     EEUCGate(DbObjectRow &row) : EEUCBuilding(row, EEPhysicsModel::Get(kPhysicsModelBuilding)) {}
     EEComplexUnit *FUN_006030ea(EEComplexUnit *unit);       // the last part but one
     EEComplexUnit *FUN_0060310e(EEComplexUnit *unit);       // the last part of a gate
-    EEComplexUnit *FUN_006030fc(EEComplexUnit *unit);
-    EEComplexUnit *FUN_00603123(EEComplexUnit *unit);
+    bool FUN_00414bea(EEComplexUnit *unit);                 // whether it's open
     virtual void FUN_00601fc5(EEUnit *gate, EEUnit *unit);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool, bool);
     virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool, bool);

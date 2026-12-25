@@ -88,44 +88,32 @@ public:
 
     static EEUnitBehavior *FUN_005e7c01(S32 index);
 
-    float GetX() const { return mModel.GetLocation().GetX(); }
-    float GetY() const { return mModel.GetLocation().GetY(); }
-    EEPPatrolGroup *GetPatrolGroup() const { return mUnknown1c4; }
-    EEUnitGoal *GetCurrentGoal() const { return mCurrentGoal; }
-    EEGoalQueueContainer &GetGoalQueue(U32 index) { return mGoalQueues[index]; }
-    std::vector<EEGoalQueueContainer> &GetGoalQueues() { return mGoalQueues; }
-    void SetUnknown33c(bool unknown33c)
-    {
-        if (mUnknown33c != unknown33c)
-            mUnknown33c = unknown33c;
-    }
-    void SetBehavior(EEUnitBehavior *behavior)
-    {
-        if (mBehavior != behavior)
-            mBehavior = behavior;
-    }
-    void SetFlightTime(S32 time)
-    {
-        if (mFlightTime != time)
-            mFlightTime = time;
-    }
-    U32 GetState() const { return mAction != NULL ? mAction->mState : 0; }                                            // of its script, 0 without
+    U32 GetState() const { return mAction != NULL ? mAction->mState : 0; }     // of its script, 0 without
 
+    void SetReloadTime(S32 time)
+    {
+        if (mReloadTime != time)
+            mReloadTime = time;
+    }
+
+    EEComplexUnit *GetFirstPart()                                   // of a gate or a wall (our name)
+    {
+        EEComplexUnit *first = this;
+        while (first->mUnknown1cc != NULL)
+            first = first->mUnknown1cc;
+        return first;
+    }
     void FUN_005e7c72(U32 frame);
-    void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
-    void ClearActiveGroup();                                        // the same
-    bool FUN_004c02a3(EEUnitClass *unitClass);                      // whether it can do damage to it
+    float FUN_00489d06(EEUnit *other);                              // the square of how far away it is
+    void FUN_005e8651(EEComplexUnit *unit);                         // remembers that it didn't get to it
     void FUN_005e9412();
     void FUN_005e95d2();                                            // empties mCitizenBuildQueue
     void FUN_005e960d();                                            // empties mUnknownc4
     void FUN_005e9664(U32 queue);                                   // empties a queue of orders
     void FUN_005e9770();                                            // it stops
     void FUN_005ea12d(U32 count);                                   // makes mUnknown204
-    void FUN_005eae25(U32 queue);
-    bool FUN_005ec2c3();                                            // whether it may be killed by its player
-    void FUN_005ef6a7();
-    void FUN_005ef738(S32 technology, bool);                        // doesn't have a technology any more
-    void FUN_005f0c73();                                            // stops
+    bool FUN_005ec9bb(EEComplexUnit *unit, bool);                   // whether it didn't get to it lately
+    bool FUN_005ecad0(EEUnit *target);
     void FUN_005ecd26(U32 queues, bool isRandom);                   // starts anew
     void FUN_005edca4(S32 damage, S32 &result);                     // damage as it is for this unit
     void FUN_005edf6b(const std::vector<GE3DPoint> &way);           // places to go to on the way of its order
@@ -146,6 +134,9 @@ public:
     void FUN_005f0599(EEPPatrolGroup *group);                       // mUnknown1c4
     void FUN_005f05bd(EEUnitGoal *goal, bool, U32 queue);           // gives it an order
     void FUN_005f0755(EEComplexUnit *unit);                         // mUnknown1d4
+    bool FUN_005f0ce8(EEUnit *target);                              // whether it's in range
+    bool FUN_005f0e42(S32 x, S32 y);                                // whether a tile is
+    bool FUN_005f1089(EEUnit *target);                              // whether it's nearer than the range begins
     void FUN_005f077c(S32 value);                                   // mUnknown25c
     void FUN_005f34c1();                                            // lets go of mUnknown258
     void FUN_005f351d(EEComplexUnit *unit);                         // mUnknown1e0

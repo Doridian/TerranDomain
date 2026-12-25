@@ -152,7 +152,7 @@ S32 EEUnitGoal::FUN_006286af(U32 major, U32 minor, FSFile &file)
     return result;
 }
 
-bool EEUnitGoal::FUN_0062871e(EEComplexUnit *unit, S32 trigger)
+bool EEUnitGoal::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
 {
     if (trigger == kTriggerUnitFacingNotRequired)
         return true;
