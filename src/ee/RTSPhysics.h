@@ -4,6 +4,7 @@
 #define EE_RTSPHYSICS_H
 
 #include "../common/Types.h"
+#include "../lle/URandom.h"
 
 class NEMessage;
 class TSThread;
@@ -15,8 +16,8 @@ public:
     float GetUnknown8c() const { return mUnknown8c; }
 
     unsigned char mUnknown0[0x18];
-    U32 mSeed;
-    unsigned char mUnknown1c[0x18];
+    URandom mRandom;                                // 18
+    unsigned char mUnknown28[0xc];
     TSThread *mThread;
     unsigned char mUnknown38[0x4c];
     float mField_84;                                // time of the vote, EEPhysics'

@@ -8,7 +8,11 @@
 #include "../lle/U2DPoint.h"
 #include "EEAIPathArea.h"
 
+#include "EEAIPathArea.h"
+#include "EEUnit.h"
+
 class EEAIContinent;
+class EEAIPathArea;
 class EEAIPathSubSector;
 class EEUnit;
 
@@ -30,7 +34,26 @@ public:
         return 0;
     }
 
-    unsigned char mUnknown0[0x128];
+    EEAIPathSubSector *FUN_0042c52f(const U2DPoint<S32> &tile) { return FUN_0042c52f(tile.GetX(), tile.GetY()); }
+    EEAIPathSubSector *FUN_0042c52f(U32 x, U32 y);              // that a tile is in, or NULL
+    EEAIPathArea *FUN_00425cc3(const U2DPoint<S32> &tile);      // that a tile is in, or NULL
+    U16 FUN_00412f4c(U32 x, U32 y);                             // the number of the path area of a tile, 0 without
+    U16 FUN_006129b1(const U2DPoint<S32> &tile)                 // the same by looking for it
+    {
+        EEAIPathArea *area = FUN_00425cc3(tile);
+        return area != NULL ? area->mNumber : 0;
+    }
+    bool FUN_0061296a(EEUnit *unit, EEUnit *other)              // whether both are in the same path area
+    {
+        S32 y = unit->mTileY;
+        S32 x = unit->mTileX;
+        U16 area = FUN_00412f4c(other->GetTileX(), other->GetTileY());
+        return FUN_00412f4c(x, y) == area;
+    }
+
+    unsigned char mUnknown0[0x6c];
+    std::vector<EEAIPathArea *> mPathAreas;                     // 6c by their numbers
+    unsigned char mUnknown7c[0xac];
     U32 mWidth;                                                 // 128 in tiles
     U32 mHeight;                                                // 12c
 };

@@ -4844,7 +4844,7 @@ void EEMStartLoading::Execute()
     EEGameOptions::DAT_0091881c.mLock->ReadLock();
     EEGameOptions::DAT_0091881c.FUN_00525521();
     EEGameOptions::DAT_0091881c.mLock->ReadUnlock();
-    gPhysicsThread->mSeed = mSeed;
+    gPhysicsThread->mRandom.SetSeed(mSeed);
     gUserInterfaceThread->mSeed = mSeed;
     DAT_0091984c->SetNumHumanPlayers(mNumHumanPlayers);
     DAT_0091984c->SetIsMultiplayerSession(mNumHumanPlayers > 1);

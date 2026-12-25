@@ -35,6 +35,9 @@ public:
     // the right, 0 on it
     S32 GetSide(const U2DPoint &start, const U2DPoint &end) const;
 
+    // the tiles on the way to another point; in ee only, ee:004ea51e (our name)
+    void FUN_004ea51e(const U2DPoint &to, float width, std::vector<U2DPoint> &tiles) const;
+
     S32 Load(FSFile &file);
     S32 Save(FSFile &file) const;
 

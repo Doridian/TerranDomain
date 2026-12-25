@@ -103,8 +103,22 @@ public:
             first = first->mUnknown1cc;
         return first;
     }
+    void SetUnknown2b8(S32 time)
+    {
+        if (mUnknown2b8 != time)
+            mUnknown2b8 = time;
+    }
+    void SetPhysicsAction(U32 action)
+    {
+        if (mCurrentPhysicsAction != action)
+            mCurrentPhysicsAction = action;
+    }
     void FUN_005e7c72(U32 frame);
+    float FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
+    float FUN_005ffec0(const GE2DPoint &point);                     // the square of how far it is from it
+    void FUN_0054a55b(float velocity);                              // its velocity, and mUnknown21c
     float FUN_00489d06(EEUnit *other);                              // the square of how far away it is
+    bool FUN_005e911a(EEUnit *unused, U32 resource);                // whether it carries none or this one
     void FUN_005e8651(EEComplexUnit *unit);                         // remembers that it didn't get to it
     void FUN_005e9412();
     void FUN_005e95d2();                                            // empties mCitizenBuildQueue
@@ -133,6 +147,7 @@ public:
     void FUN_005f043b(const GETransformation &location, bool isInWorld);   // puts it there
     void FUN_005f0599(EEPPatrolGroup *group);                       // mUnknown1c4
     void FUN_005f05bd(EEUnitGoal *goal, bool, U32 queue);           // gives it an order
+    void FUN_005f0b9c(EEUnit *unit);                                // turns to it
     void FUN_005f0755(EEComplexUnit *unit);                         // mUnknown1d4
     bool FUN_005f0ce8(EEUnit *target);                              // whether it's in range
     bool FUN_005f0e42(S32 x, S32 y);                                // whether a tile is

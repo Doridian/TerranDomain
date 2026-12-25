@@ -59,6 +59,9 @@ public:
     virtual void FUN_00628bc6();                                    // before it's deleted or reused
     virtual void FUN_00628d98();
 
+    S32 GetTileX() const { return mTileX; }
+    S32 GetTileY() const { return mTileY; }
+
     // lets go of it: with the last reference it deletes itself in its own way
     void FUN_004fcad3()
     {

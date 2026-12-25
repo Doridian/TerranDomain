@@ -18,6 +18,7 @@ public:
     static void DeleteAll();
     static U32 FUN_00525763() { return DAT_008cf528.size(); }
     static EEGameVariant *Get(U32 index) { return DAT_008cf528[index]; }
+    float GetField_c4() const { return mField_c4; }
 
 private:
     float mField_6c;

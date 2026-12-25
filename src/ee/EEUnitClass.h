@@ -29,7 +29,17 @@ class EEUnitBehavior;
 class GE3DPoint;
 class GETransformation;
 struct DbObjectRow;
-struct Passable_0061e60c;
+// the kinds of tiles, EEAIPathSubSector::mKind's, that a unit can be on
+struct Passable_0061e60c {
+    Passable_0061e60c()
+    {
+        memset(mIsPassable, 0, sizeof(mIsPassable));
+        mUnknown0 = 0;
+    }
+
+    S32 mUnknown0;
+    bool mIsPassable[17];
+};
 
 const S32 kUnitClassCount = 768;
 
@@ -149,6 +159,7 @@ public:
     virtual void FUN_006225e7(EEComplexUnit *unit);                 // state RepathAroundObstacle
     virtual void FUN_00623450(EEComplexUnit *unit);
 
+    bool FUN_00404aee();                                            // whether it is a building to store at
     static void FUN_0062188d();                                     // makes them all
     static void FUN_0062251a(EEUnitClass *unitClass);
     void FUN_0061e11c(EEComplexUnit *unit);                         // the unit fires

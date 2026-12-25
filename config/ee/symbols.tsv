@@ -166,7 +166,7 @@
 0060e564	func	EEUGCastCalamity::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060ec79	func	??0EEUGExplore@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 0060ecf6	func	EEUGExplore::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
-0060f6a4	func	??0EEUGGather@@QAE@PAVEEUnit@@0_N@Z	with what it is for; stores the class's vtable (classes.tsv)
+0060f6a4	function	??0EEUGGather@@QAE@PAVEEUnit@@PAVEEComplexUnit@@_N@Z	the class's vtable; the second argument is the building, kept as an EEComplexUnit (the cast in 00611117)
 0060fb62	func	EEUGGather::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 00612a45	func	??0EEUGHealUnit@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 00612a8a	func	??0EEUGHealUnit@@QAE@PAVEEComplexUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)

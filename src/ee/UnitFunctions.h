@@ -4,7 +4,10 @@
 #define EE_UNITFUNCTIONS_H
 
 #include "../common/Types.h"
+#include "../lle/GE2DPoint.h"
 #include "../lle/U2DPoint.h"
+
+#include <vector>
 
 class EEComplexUnit;
 class EEPlayer;
@@ -20,6 +23,22 @@ void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    
 void FUN_0062cf6a(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // the same if it doesn't
 bool FUN_0062d696(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &tile);
 bool FUN_0062f730(EEComplexUnit *unit);                     // whether there's an enemy near that it sees
+void FUN_00629ce5(EEComplexUnit *farm, EEComplexUnit *unit);   // sends the unit to gather there, or to build it
+bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, bool, S32 toX, S32 toY, bool, GE3DPoint *location);  // whether the unit can stand there, and where
+void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage);    // brings what it carries
+bool FUN_0062fb49(EEComplexUnit *granary, std::vector<EEComplexUnit *> &granaries);  // those beside it, with it
+EEComplexUnit *FUN_0062fc5f(EEComplexUnit *granary, bool, S32 *distance);    // a farm of its, or NULL
+void FUN_00630c3b(S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // the tiles on its sides
+void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
+bool FUN_00631634(EEComplexUnit *unit, EEUnit *resource);   // whether it's near enough to gather
+bool FUN_00631777(const GE3DPoint &location, EEComplexUnit *unit, EEUnit *resource);    // the same from elsewhere
+bool FUN_0063286b(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // whether it can go there, and where to
+bool FUN_00632a11(EEComplexUnit *unit, EEComplexUnit *target, GE3DPoint &location);
+void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
+float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
+void FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
+void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where one can stand around it
+S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
 
 // ee:0062d528, in another file: the way from one place to another, as a yaw

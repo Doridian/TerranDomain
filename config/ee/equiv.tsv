@@ -19,15 +19,19 @@
 00552ae1	EEPPatrolGroup::FUN_00552ae1	read	the result and the unit's id have each other's place on the stack
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
-005db4b8	EEActiveGroup::FUN_005db4b8	read	the unit's tile is one U2DPoint in the original and copied inline, ours makes it from two numbers with a call to its constructor
-005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
-005de859	EEActiveGroup::FUN_005de859	read	the constant 0.5 is loaded once for two additions in the original, twice in ours
-005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
-005f6809	EEGroup::FUN_005f6809	tested	inlining: the original calls EEAIContinentManager's area lookup for the location, ours has it inline, and with it other registers and stack slots; same calls and stores in the same order
-005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
-005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order
-005f912f	EESavedGroup::FUN_005f912f	tested	registers: the index is in edi and the vtable in ebp in the original, the other way round in ours
-005f93f3	EESelectedGroup::FUN_005f93f3	tested	inlining: the original calls the map's constructor, ours has it inline
+0060ad45	EEUGAttackUnit::EEUGAttackUnit	read	registers: the target is in ebx and the gate's part in edi in the original, the other way round in ours; same calls, tests and stores in the same order
+0060b5cb	EEUGAttackUnit::FUN_0062871e	read	the case of the moved enemy joins the shared `result = false` in ours, in the original it jumps to that of the first case; same tests in the same order
+0060f76d	EEUGGather::FUN_006283f8	read	the end of the buildings tried is read before the result of find in ours, after it in the original; everything else is the same
+0060fe7e	EEUGGather::FUN_0060fe7e	read	inlining: in the second loop the original calls vector's begin() for the tile's coordinates four times out of six, ours has all inline, and with it other stack slots; same calls and tests in the same order
+0061029e	EEUGGather::FUN_0061029e	read	the time is read from memory after the kind of resource is compared in the original, before it in ours
+006106f9	EEUGGather::FUN_006106f9	read	registers and inlining: the original calls FUN_006129b1 and vector's operator[] for the forest that ours has inline, ours has the tiles' operator[] inline that the original calls, and with it other registers; same calls, tests and stores in the same order
+00610a3d	EEUGGather::FUN_00610a3d	read	inlining: the original calls vector_iterator's operator+ for each unit, ours has it inline, and with it other stack slots; same calls, tests and stores in the same order
+00610bb6	EEUGGather::FUN_00610bb6	read	registers: the goal is in edi and the unit in esi in the original, the other way round in ours; everything else is the same
+00610e56	EEUGGather::FUN_00610e56	read	inlining: the original calls vector's begin() and vector_iterator's operator+ for the tiles, ours has more of them inline, and with it other registers; same calls and tests in the same order
+00611065	EEUGGather::FUN_00611065	read	the point is copied from the waypoint with mov in the original, with fld in ours
+00611420	EEUGGather::FUN_0062871e	read	registers: the result is in bl, which is the zero it compares with, too, in the original, on the stack in ours; same calls and tests for each trigger
+00611801	EEUGGather::FUN_0060d7a5	read	registers: the goal is in edi and the unit in esi in the original, the other way round in ours, and EEGameVariant::Get is inline in ours; same calls, tests and stores in the same order
+0061296a	EEAIContinentManager::FUN_0061296a	read	the first area is kept as 16 bits in the original, as 32 in ours; the comparison is of 16 bits in both
 00616255	EEUnit::FUN_00616255	tested	the last branch jumps to the first `return true` in the original, ours has its own; same tests in the same order
 0061648e	EEUnit::FUN_0061648e	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for each tile, ours has them inline, and with it other registers; same tests, tiles and order
 00616a49	EEUnit::FUN_00616a49	tested	registers: the outer loop's x is in memory and `this` in a register in the original, the other way round in ours; same calls and tests in the same order

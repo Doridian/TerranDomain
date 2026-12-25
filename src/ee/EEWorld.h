@@ -35,6 +35,7 @@ public:
     virtual void FUN_005313d6();
     virtual void FUN_00531d18();
 
+    U32 FUN_0052e5f7(EEUnit *resource);                 // how many gather from it
     EEPlayer *FUN_0052e6ef(unsigned char slot);         // who plays from there
     void FUN_00530896(EEComplexUnit *unit);             // it's to rot away
     void FUN_00530913(EEComplexUnit *unit);             // it isn't in the world any more
@@ -50,7 +51,9 @@ public:
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
     EEPlayer *GetOwnPlayer() const { return GetPlayer(mOwnPlayer); }
 
-    unsigned char mUnknownd4[0x8fc];
+    unsigned char mUnknownd4[0x424];
+    U32 mGameVariant;                                   // 4f8 EEGameVariant::Get's
+    unsigned char mUnknown4fc[0x4d4];
     EECameraControl mCamera;                            // 9d0
     unsigned char mUnknownaa8[0x74];
     EEEffectManager *mEffects;                          // b1c

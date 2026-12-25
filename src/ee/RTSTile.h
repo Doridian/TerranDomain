@@ -19,6 +19,7 @@ public:
     RTSTile(float height);
     virtual ~RTSTile();
 
+    bool FUN_0051a037(RTSUnit *unit);           // whether a unit is on it
     // whether a player sees it
     bool FUN_00404a8a(RTSPlayer *player)
     {
