@@ -29,7 +29,7 @@ public:
     virtual void FUN_0060aa52(UWideString &text);
     virtual void FUN_0060aaa1(UWideString &text);
     virtual void FUN_0060aaf0(GE3DPoint &location);
-    virtual S32 FUN_006285bf() { return 9; }
+    virtual S32 FUN_006285bf();
     virtual S32 FUN_004c2099() { return kStatePrepareToMove; }
     virtual void FUN_0060b380(EEComplexUnit *unit) {}
     virtual void FUN_0060ab08(EEComplexUnit *unit);
@@ -37,16 +37,9 @@ public:
     virtual S32 FUN_0060b3ee(U32 major, U32 minor);
     virtual void FUN_00628690(EEComplexUnit *unit);
     virtual S32 FUN_006286af(U32 major, U32 minor, FSFile &file);
-    virtual bool FUN_0062871e(EEComplexUnit *unit, U32 trigger);
-    virtual void FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by);
+    virtual bool FUN_0062871e(EEComplexUnit *unit, S32 trigger);
+    virtual void FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by);
     virtual bool FUN_004c209f(EEComplexUnit *unit);
-
-    void SetUnloadRange(float range) { mUnloadRangeSquared = range * range; }
-    bool FUN_00615c87();                        // whether it's near enough
-    bool FUN_00615cbc();                        // whether it can unload there
-    void FUN_00615cf5();                        // finds where to
-    void FUN_00615f99(EEComplexUnit *transport);
-    void FUN_006160b2();                        // unloads
 
     static const UString sDataStringID;
 

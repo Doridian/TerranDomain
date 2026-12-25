@@ -16,6 +16,7 @@ public:
 
     class iterator {
     public:
+        iterator() : mOffset(0), mContainer(0) {}
         iterator(size_type offset, const deque *container) : mOffset(offset), mContainer(container) {}
         T &operator*() const
         {
@@ -28,6 +29,8 @@ public:
         iterator &operator++() { ++mOffset; return *this; }
         iterator &operator+=(size_type count) { mOffset += count; return *this; }
         iterator operator+(size_type count) const { iterator moved = *this; return moved += count; }
+        iterator &operator-=(size_type count) { mOffset -= count; return *this; }
+        iterator operator-(size_type count) const { iterator moved = *this; return moved -= count; }
         bool operator==(const iterator &other) const { return mOffset == other.mOffset; }
         bool operator!=(const iterator &other) const { return !(*this == other); }
 
@@ -49,11 +52,20 @@ public:
     deque &operator=(const deque &other);
 
     iterator begin() { return iterator(mOffset, this); }
+    iterator begin() const { return iterator(mOffset, this); }
     iterator end() { return iterator(mOffset + mSize, this); }
     size_type size() const { return mSize; }
     bool empty() const { return size() == 0; }
     T &front() { return *begin(); }
+    T &back() { return *(end() - 1); }
     T &operator[](size_type index) { return *(begin() + index); }
+    const T &operator[](size_type index) const { return *(begin() + index); }
+
+    // out of line in the original, defined where they're needed
+    void clear();
+    void push_front(const T &value);
+    void resize(size_type size, T value = T());
+    iterator insert(iterator where, const T &value);
 
     void push_back(const T &value)
     {

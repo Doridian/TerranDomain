@@ -40,6 +40,7 @@
 004c0fbb	func	??0EEMImproveUnit@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c0fee	func	??0EEMZoomInfo@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c1027	func	??0EEMSetUnitBehavior@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c203d	func	??0EEUGAttackGround@@QAE@ABVGE3DPoint@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 004c51b3	func	??0EEMFullPlayerInformation@@QAE@ABVEEPlayerOptions@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 004c523d	func	??0EEMPlayerSlotInfo@@QAE@EEABVUWideString@@E@Z	stores the class's vtable in a new object, and its fields from the arguments
 004c5c38	func	EEWonNet::ListGamesCallback	its own message 008a5f04 begins with the name
@@ -153,23 +154,46 @@
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
+005f5971	func	??0EEGoalQueueContainer@@QAE@PAVEEComplexUnit@@Z	stores the class's vtable (classes.tsv), from a unit
+005f59bf	func	??0EEGoalQueueContainer@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 0060a9fd	func	EEUGAttackGround::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060ad45	func	??0EEUGAttackUnit@@QAE@PAVEEComplexUnit@@PAVEEUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 0060af9a	func	EEUGAttackUnit::DumpOOSInformation	its own message 008b27cc begins with the name
+0060bad0	func	??0EEUGBuildRepair@@QAE@PAVEEPlayer@@PAVEEUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 0060c25b	func	EEUGBuildRepair::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0060e2ff	func	??0EEUGCastCalamity@@QAE@PAVEEComplexUnit@@PAVEEUnit@@JJJ_N@Z	with what it is for; stores the class's vtable (classes.tsv)
+0060e364	func	??0EEUGCastCalamity@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 0060e564	func	EEUGCastCalamity::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0060ec79	func	??0EEUGExplore@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 0060ecf6	func	EEUGExplore::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0060f6a4	func	??0EEUGGather@@QAE@PAVEEUnit@@0_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 0060fb62	func	EEUGGather::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00612a45	func	??0EEUGHealUnit@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
+00612a8a	func	??0EEUGHealUnit@@QAE@PAVEEComplexUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 00612b41	func	EEUGHealUnit::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0061342e	func	EEUGLoadContainer::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00614149	func	??0EEUGLoadGarrison@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 00614334	func	EEUGLoadGarrison::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+006148af	func	??0EEUGLoadTransport@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 006149db	func	EEUGLoadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 00614c86	func	??0EEUGLocation@@QAE@MMM_N00M0E@Z	with what it is for; stores the class's vtable (classes.tsv)
+00614ce6	func	??0EEUGLocation@@QAE@ABVGE2DPoint@@_N11M1E@Z	with what it is for; stores the class's vtable (classes.tsv)
+00614d47	func	??0EEUGLocation@@QAE@ABVGE3DPoint@@_N11M1E@Z	with what it is for; stores the class's vtable (classes.tsv)
+00614da9	func	??0EEUGLocation@@QAE@_N00E@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 00614e47	func	EEUGLocation::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00615446	func	??0EEUGPatrol@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
+0061549e	func	??0EEUGPatrol@@QAE@PAVEEPPatrolGroup@@PAVEEComplexUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 00615502	func	EEUGPatrol::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 00615a1f	func	??0EEUGUnloadTransport@@QAE@PAVEEComplexUnit@@JJ_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 00615af3	func	EEUGUnloadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0061c35b	func	EEUnitClass::EEUnitClass	its own message 008b5f9c begins with the name
+0062872c	func	??0EEUGAttackGround@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
+00628755	func	??0EEUGAttackUnit@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
+00628786	func	??0EEUGBuildRepair@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
+006287e2	func	??0EEUGGather@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
+00628828	func	??0EEUGUnloadTransport@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
+006288a2	func	??0EEWheel@@QAE@PAVGEModel@@Z	stores the class's vtable (classes.tsv), from a part of a model
+006288e7	func	??0EEWheel@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
 0066c48f	func	EERandomMap::CreateRandomMap	its own message 008b9420 begins with the name

@@ -12,6 +12,7 @@ class RTSPhysics {
 public:
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
     void FUN_00546f57(NEMessage *message);          // loads a game, in its own time (EEPhysics')
+    float GetUnknown8c() const { return mUnknown8c; }
 
     unsigned char mUnknown0[0x18];
     U32 mSeed;
@@ -19,7 +20,9 @@ public:
     TSThread *mThread;
     unsigned char mUnknown38[0x4c];
     float mField_84;                                // time of the vote, EEPhysics'
-    unsigned char mUnknown88[0x48];
+    unsigned char mUnknown88[4];
+    float mUnknown8c;                               // how much time a tick is, for what moves
+    unsigned char mUnknown90[0x40];
     U32 mTime;                                      // d0 of the game, in ms
 };
 

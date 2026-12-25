@@ -142,6 +142,7 @@ public:
     void FUN_005eff37(EEUnit *unit);                                 // mUnknown20c
     void FUN_005f007a(EEUnit *unit);                                // mUnknown1f8
     void FUN_005f0224(EEUnit *unit);                                // mUnknown1f4
+    void FUN_005f043b(const GETransformation &location, bool isInWorld);   // puts it there
     void FUN_005f0599(EEPPatrolGroup *group);                       // mUnknown1c4
     void FUN_005f05bd(EEUnitGoal *goal, bool, U32 queue);           // gives it an order
     void FUN_005f0755(EEComplexUnit *unit);                         // mUnknown1d4

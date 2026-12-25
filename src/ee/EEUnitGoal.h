@@ -61,11 +61,11 @@ public:
     virtual S32 FUN_0060b3ee(U32 major, U32 minor) { return keseOK; }   // after loading everything
     virtual void FUN_00628690(EEComplexUnit *unit);                 // starts it
     virtual S32 FUN_006286af(U32 major, U32 minor, FSFile &file);   // saves it
-    virtual void FUN_004c2085(U32 value) { mUnknown18 = value; }
+    virtual void FUN_004c2085(S32 value) { mUnknown18 = value; }
     virtual void FUN_004c208f(U32 value) { mUnknownc = value; }
-    virtual bool FUN_0062871e(EEComplexUnit *unit, U32 trigger);    // whether a trigger of the script is so
+    virtual bool FUN_0062871e(EEComplexUnit *unit, S32 trigger);    // whether a trigger of the script is so
     virtual void Slot68(EEComplexUnit *unit) {}                     // it leaves the unit's queue
-    virtual void FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by) = 0;     // a unit has become another
+    virtual void FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by) = 0;     // a unit has become another
     virtual bool FUN_004c209f(EEComplexUnit *unit) = 0;             // whether the unit can do it
     virtual void FUN_0060d7a5(EEComplexUnit *unit) {}
 

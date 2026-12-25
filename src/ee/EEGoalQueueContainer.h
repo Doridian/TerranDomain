@@ -11,6 +11,7 @@
 class EEComplexUnit;
 class EEUnitGoal;
 class FSFile;
+class UString;
 
 class EEGoalQueueContainer {
 public:
@@ -30,7 +31,9 @@ public:
     void FUN_005f5c82();                                            // deletes the last
     void FUN_005f5cbb();                                            // deletes the first
     S32 FUN_005f5d0c(U32 major, U32 minor, FSFile &file);           // saves it
-    void FUN_005f5dcf();
+    void FUN_005f5dcf();                                            // no time
+
+    static const UString sDataStringID;
 
     std::deque<EEUnitGoal *> mGoals;    // 4
     EEComplexUnit *mUnit;               // 18
