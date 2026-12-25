@@ -24,6 +24,12 @@ struct pair {
 };
 
 template <class A, class B>
+inline bool operator<(const pair<A, B> &left, const pair<A, B> &right)
+{
+    return left.first < right.first || !(right.first < left.first) && left.second < right.second;
+}
+
+template <class A, class B>
 inline pair<A, B> make_pair(const A &a, const B &b)
 {
     return pair<A, B>(a, b);

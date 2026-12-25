@@ -19,6 +19,10 @@ public:
     U2DPoint<T> GetTopRight() const { return U2DPoint<T>(mRight, mTop); }
     U2DPoint<T> GetBottomLeft() const { return U2DPoint<T>(mLeft, mBottom); }
     U2DPoint<T> GetBottomRight() const { return U2DPoint<T>(mRight, mBottom); }
+    void SetLeft(T left) { mLeft = left; }
+    void SetTop(T top) { mTop = top; }
+    void SetRight(T right) { mRight = right; }
+    void SetBottom(T bottom) { mBottom = bottom; }
     void SetTopLeft(const U2DPoint<T> &point) { mTop = point.GetY(); mLeft = point.GetX(); }
     void SetBottomRight(const U2DPoint<T> &point) { mBottom = point.GetY(); mRight = point.GetX(); }
     void Clear() { mTop = 0; mLeft = 0; mBottom = 0; mRight = 0; }

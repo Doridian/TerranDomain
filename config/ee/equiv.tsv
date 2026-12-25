@@ -11,6 +11,11 @@
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
+005f6809	EEGroup::FUN_005f6809	tested	inlining: the original calls EEAIContinentManager's area lookup for the location, ours has it inline, and with it other registers and stack slots; same calls and stores in the same order
+005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
+005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order
+005f912f	EESavedGroup::FUN_005f912f	tested	registers: the index is in edi and the vtable in ebp in the original, the other way round in ours
+005f93f3	EESelectedGroup::FUN_005f93f3	tested	inlining: the original calls the map's constructor, ours has it inline
 00616255	EEUnit::FUN_00616255	tested	the last branch jumps to the first `return true` in the original, ours has its own; same tests in the same order
 0061648e	EEUnit::FUN_0061648e	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for each tile, ours has them inline, and with it other registers; same tests, tiles and order
 00616a49	EEUnit::FUN_00616a49	tested	registers: the outer loop's x is in memory and `this` in a register in the original, the other way round in ours; same calls and tests in the same order

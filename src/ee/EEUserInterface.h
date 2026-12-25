@@ -21,6 +21,7 @@ public:
     void FUN_00662004();                                        // the game's did
     void FUN_00662019(unsigned short value, bool isLagging);
     void FUN_0066203d(U32 player, U32 percent);                 // of loading
+    void FUN_00662088(U32 number);                              // a saved group changed
     void FUN_00662165();                                        // show the selected units anew
 
     unsigned char mUnknown4[0x3c];

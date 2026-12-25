@@ -6,6 +6,11 @@
 #include "../lle/UReferenceCounter.h"
 
 class EEAreaEffect : public UReferenceCounter {
+public:
+    float GetReach() const { return mUnknown2c; }
+
+    unsigned char mUnknown8[0x24];
+    float mUnknown2c;                   // 2c  how far it reaches, in tiles
 };
 
 #endif

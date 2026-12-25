@@ -12,3 +12,13 @@ typedef std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::alloca
 template class std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::allocator<SlotPair> >;
 // VC6 doesn't instantiate a nested class's member that's defined outside
 void SlotTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+typedef std::pair<const U32, U32> CountPair;
+typedef std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> > CountTree;
+template class std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> >;
+void CountTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+typedef std::pair<const unsigned short, U32> AreaPair;
+typedef std::tree<unsigned short, AreaPair, std::less<unsigned short>, std::allocator<AreaPair> > AreaTree;
+template class std::tree<unsigned short, AreaPair, std::less<unsigned short>, std::allocator<AreaPair> >;
+void AreaTree::iterator::Next() { mNode = std::TreeNext(mNode); }

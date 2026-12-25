@@ -44,6 +44,17 @@ void swap(T &left, T &right)
     right = value;
 }
 
+template <class It>
+inline It max_element(It first, It last)
+{
+    It found = first;
+    if (first != last)
+        for (; ++first != last;)
+            if (*found < *first)
+                found = first;
+    return found;
+}
+
 // Drops all but the first of the equal ones in a row; what's behind the end it
 // gives stays as it was.
 template <class It>
