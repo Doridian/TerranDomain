@@ -33,6 +33,8 @@
 #include "EEUGGather.h"
 #include "EEUGLocation.h"
 #include "EEUGPatrol.h"
+#include "EEUCTransport.h"
+#include "EEUGUnloadTransport.h"
 #include "EEUIManager.h"
 #include "EEUnitBehavior.h"
 #include "EEUnitClass.h"
@@ -50,6 +52,8 @@
 #include <algorithm>
 #include <map>
 #include <string.h>
+
+extern S32 DAT_00912d60;    // what the units' labels show, for tests: 9 is the inner sphere, 10 the outer
 
 #define VERIFY(line, condition) \
     if (!(condition)) \
@@ -1024,6 +1028,54 @@ void EEMChangeFormation::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMChangeFormation::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMChangeSelectedUnitCollisionSphere::Execute()
+{
+    std::vector<EEUnit *> units;
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection != NULL) {
+        EEComplexUnit *first = selection->FUN_004039d7();
+        if (first != NULL) {
+            if (first->mClass->mTerrain & kUnitOnWater) {
+                for (U32 i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
+                    if (EEWorld::DAT_00918300.mPlayers[i] != NULL) {
+                        for (EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.mPlayers[i]->mFirstUnit; unit != NULL;
+                             unit = (EEUnit *)unit->mNext) {
+                            if (unit->GetComplexUnit() != NULL && unit->mClass->mIndex == first->mClass->mIndex)
+                                units.push_back(unit->GetComplexUnit());
+                        }
+                    }
+                }
+            }
+            if (mIsGrowing) {
+                switch (DAT_00912d60) {
+                case 9:
+                    first->mClass->mInnerCollisionSphere += 0.05f;
+                    break;
+                case 10:
+                    first->mClass->mOuterCollisionSphere += 0.05f;
+                    break;
+                default:
+                    return;
+                }
+            } else {
+                switch (DAT_00912d60) {
+                case 9:
+                    first->mClass->mInnerCollisionSphere -= 0.05f;
+                    break;
+                case 10:
+                    first->mClass->mOuterCollisionSphere -= 0.05f;
+                    break;
+                default:
+                    return;
+                }
+            }
+            first->mUnknown244 = first->mClass->GetInnerCollisionSphere();
+        }
+    }
 }
 
 void EEMChangeSelectedUnitCollisionSphere::ExportMessage(unsigned char **payload, U32 &size)
@@ -2222,6 +2274,24 @@ void EEMHealUnit::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMHealUnit::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMImmediateCargoUnload::Execute()
+{
+    EEUnit *container = EEWorld::DAT_00918300.GetUnit(mUnitID);
+    EEUnit *cargo = EEWorld::DAT_00918300.GetUnit(mCargoID);
+    S32 text = 0;
+
+    if (container != NULL && cargo != NULL && container->mHitPoints > 0 && container->GetComplexUnit()->FUN_0042e347() > 0
+        && container->GetComplexUnit()->FUN_0044e4e0(cargo->GetComplexUnit())
+        && !container->GetComplexUnit()->FUN_005eeeb8(cargo->GetComplexUnit())) {
+        if (container->mClass->FUN_00404b37())
+            text = dynamic_cast<EEUCTransport *>(container->GetClass())->FUN_006264e7();
+        U2DPoint<S32> at;
+        at.SetX(container->mTileX);
+        at.SetY(container->mTileY);
+        container->GetPlayer()->AddEvent(at, 2, container->GetPlayer(), text, false);
+    }
 }
 
 void EEMImmediateCargoUnload::ExportMessage(unsigned char **payload, U32 &size)
@@ -5074,6 +5144,61 @@ void EEMToggleDayNight::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMToggleDayNight::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMUnloadTransport::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    bool hasCargo = false;
+
+    if (selection->FUN_004039d7() != NULL) {
+        for (U32 kind = kActiveInAir; kind < kActiveKindCount; kind++) {
+            EEActiveGroup *group = new EEActiveGroup(player);
+            group->FUN_005dd18b(selection, 1, (EEActiveGroupKind)kind);
+            if (group->FUN_0055d82a() > 0) {
+                player->AddActiveGroup(group);
+                group->FUN_005dee6a(mX, mY);
+                EEComplexUnit *unit = group->FUN_004039d7();
+                if (unit != NULL) {
+                    EEUGUnloadTransport *unload = new EEUGUnloadTransport(unit->GetComplexUnit(), GetX(), GetY(), false);
+                    U32 count = group->FUN_0055d82a();
+                    for (U32 i = 0; i < count && !hasCargo; i++) {
+                        unit = group->FUN_0055d81b(i);
+                        if (unit->mClass->FUN_00404b37() && unit->GetComplexUnit()->FUN_0042e347() > 0)
+                            hasCargo = true;
+                        else
+                            hasCargo = false;
+                    }
+                    if (hasCargo)
+                        unload->FUN_00615f99(unit->GetComplexUnit());
+                    if (hasCargo && unload->FUN_00615cbc()) {
+                        group->FUN_004c00c2();
+                        group->FUN_005dd436(unload, false);
+                        group->mUnknown6c = 12001;
+                        group->FUN_005dd463();
+                    } else {
+                        delete unload;
+                        if (unit->mClass->FUN_00404b37() && unit->GetComplexUnit()->FUN_0042e347() > 0)
+{
+                            U2DPoint<S32> to;
+                            to.SetX(mX);
+                            to.SetY(mY);
+                            player->AddEvent(to, 2, player, 31803, false);
+                        }
+                        group->FUN_004c00c2();
+                        group->FUN_005dd436(new EEUGLocation((float)GetX(), (float)GetY(), 0.0f, false, true, false, 0.0f, false, 0), false);
+                        group->mUnknown6c = 8000;
+                        group->FUN_005dd463();
+                        FUN_004b12a2(group, NULL, player->mPlayerNumber, kEffectMove, 0);
+                    }
+                    player->FUN_00558f45(unit);
+                }
+            } else {
+                group->Dereference();
+            }
+        }
+    }
 }
 
 void EEMUnloadTransport::ExportMessage(unsigned char **payload, U32 &size)

@@ -2053,6 +2053,9 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const { return "Unload Unit(s) From Transport"; }
 
+    S32 GetX() const { return mX; }
+    S32 GetY() const { return mY; }
+
     S32 mField_10;
     S32 mX;
     S32 mY;

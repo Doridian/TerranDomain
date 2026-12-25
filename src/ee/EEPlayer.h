@@ -110,6 +110,10 @@ public:
     virtual void FUN_0055a5cc(S32 unitClass);
 
     EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
+    void AddEvent(const U2DPoint<S32> &where, S32 kind, EEPlayer *player, S32 value, bool isNew)    // (our name)
+    {
+        mEvents.FUN_0055eda6(where, kind, player, value, isNew);
+    }
     EEAirTrafficControl *GetAirTrafficControl(S32 kind) const { return mAirTrafficControls[kind - 1]; }
     void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
     EETechTree *GetTechTree() const { return mTechTree; }

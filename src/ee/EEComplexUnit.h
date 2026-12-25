@@ -129,6 +129,9 @@ public:
     void FUN_005edca4(S32 damage, S32 &result);                     // damage as it is for this unit
     void FUN_005edf6b(const std::vector<GE3DPoint> &way);           // places to go to on the way of its order
     void FUN_005efc7c();                                            // finds mCurrentGoal
+    U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
+    bool FUN_0044e4e0(EEComplexUnit *unit);                         // whether the unit is in it
+    bool FUN_005eeeb8(EEComplexUnit *unit);                         // one gets out
     EETown *FUN_005ecb95();                                         // the town it's in, or the nearest
     void FUN_005efc8e();                                            // finds mUnknown1ec
     void FUN_005efcf0(S32 state);                                   // puts it in a state of its script

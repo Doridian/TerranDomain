@@ -4,6 +4,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "EEPPatrolGroup.h"
 #include "EEUnitGoal.h"
 
 class EEComplexUnit;
@@ -28,10 +29,17 @@ public:
     virtual void FUN_00628690(EEComplexUnit *unit);
     virtual S32 FUN_006286af(U32 major, U32 minor, FSFile &file);
     virtual bool FUN_0062871e(EEComplexUnit *unit, U32 trigger);
-    virtual void FUN_0060b931(EEUnit *unit, EEUnit *other, EEUnit *by) {}
+    virtual void FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by) {}
     virtual bool FUN_004c209f(EEComplexUnit *unit) { return true; }
 
-    U32 FUN_006159be();                                             // how many flags the group has
+    void FUN_0055d8e5(EEPPatrolGroup *group)                        // changes the group
+    {
+        if (mPatrolGroup != NULL)
+            mPatrolGroup->Dereference();
+        mPatrolGroup = group;
+        if (mPatrolGroup != NULL)
+            mPatrolGroup->Reference();
+    }
 
     static const UString sDataStringID;
 
