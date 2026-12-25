@@ -26,6 +26,8 @@ public:
         return (mSeenBy[number / 2] >> (number % 2 * 16) & 0xff) > 0 || player->mUnknown465;
     }
 
+    // whether a unit is on it
+    bool FUN_0051a037(RTSUnit *unit);
     float GetHeight() const { return mHeight; }
 
     U32 mUnitCount;                             // 4

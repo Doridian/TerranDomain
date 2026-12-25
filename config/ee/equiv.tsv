@@ -16,6 +16,7 @@
 004d78e8	EEFLine::EEFLine	tested	registers: the count of a row is in ebx and the number left of the middle in ecx in the original, in edi and edx in ours; same stores in the same order
 004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
+00552ae1	EEPPatrolGroup::FUN_00552ae1	read	the result and the unit's id have each other's place on the stack
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
 005db4b8	EEActiveGroup::FUN_005db4b8	read	the unit's tile is one U2DPoint in the original and copied inline, ours makes it from two numbers with a call to its constructor

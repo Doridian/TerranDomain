@@ -90,6 +90,7 @@ public:
 
     float GetX() const { return mModel.GetLocation().GetX(); }
     float GetY() const { return mModel.GetLocation().GetY(); }
+    EEPPatrolGroup *GetPatrolGroup() const { return mUnknown1c4; }
     EEUnitGoal *GetCurrentGoal() const { return mCurrentGoal; }
     EEGoalQueueContainer &GetGoalQueue(U32 index) { return mGoalQueues[index]; }
     std::vector<EEGoalQueueContainer> &GetGoalQueues() { return mGoalQueues; }
@@ -132,6 +133,7 @@ public:
     U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
     bool FUN_0044e4e0(EEComplexUnit *unit);                         // whether the unit is in it
     bool FUN_005eeeb8(EEComplexUnit *unit);                         // one gets out
+    float FUN_004446ae(S32 x, S32 y);                               // the distance to a tile's corner, squared
     EETown *FUN_005ecb95();                                         // the town it's in, or the nearest
     void FUN_005efc8e();                                            // finds mUnknown1ec
     void FUN_005efcf0(S32 state);                                   // puts it in a state of its script

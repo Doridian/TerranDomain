@@ -16,6 +16,15 @@ inline In find(In first, In last, const T &value)
     return first;
 }
 
+template <class In, class Test>
+inline In find_if(In first, In last, Test test)
+{
+    for (; first != last; ++first)
+        if (test(*first))
+            break;
+    return first;
+}
+
 // sort: halves the range around a median of three while it has more than
 // sortedAtOnce, as deep as its size allows, then a heap; what's left is in
 // short runs, for an insertion sort. The last parameter of some is only there

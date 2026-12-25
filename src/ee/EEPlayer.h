@@ -69,6 +69,8 @@ public:
     virtual void FUN_00559db2(RTSUnit *unit);
     virtual S32 FUN_0055b25c(RTSUnit *unit, U32 major, U32 minor, FSFile &file);
     virtual void FUN_0055473f(EEUnitClass *unitClass, S32 improvement, float share);    // gives back its cost
+    bool FUN_00554e85(EEUnit *unit, bool isAdding);                 // selects a unit: whether there's room for more
+    void FUN_00559850(EEPPatrolGroup *group);                       // one less
     void FUN_005545c9(EEPPatrolGroup *group);                       // one more, with a reference of its own
     virtual void FUN_005546f5(EETechTreeNode *technology, S32 unitClass, float share);    // the same
     virtual void FUN_0042f783(S32 resource, S32 amount);            // adds to a resource
