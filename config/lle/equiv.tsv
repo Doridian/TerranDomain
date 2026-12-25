@@ -41,9 +41,7 @@
 1005fb44	U2DSparseArrayPointContainerListHeader::Insert	tested	the registers for this and the node before: the original spills this
 1005fd31	U2DSparseArrayPointContainer::ComputeCenterPoint	tested	the result is loaded whole before it is stored, ours a member at a time
 1005fe9c	U2DSparseArrayPointContainer::ExpandArrayForPoint	tested	ours keeps a zero in ecx, the original compares and stores the constant
-100600ed	U2DSparseArrayPointContainer::GetClosestPoint	tested	DistanceToSquared and the vector's back() are called in the original, inlined in ours
 100601c4	U2DSparseArrayPointContainer::GetRandomPoint	tested	the registers for the result and the number of tries
-10060443	U2DSparseArrayPointContainer::operator[]	tested	the vector's operator[] is a call in the original, inlined in ours; registers
 10061805	UEEncryptGUID	tested	the registers in the loop that packs four characters, and with them where the constant 2 is kept
 10061b3b	UEEncryptUString	tested	the registers in the loop that packs four characters, and the stack slots of the temporaries
 1007dcc4	UMArcCos	tested	the original loads its zero with fldz, ours from memory, and drops the series' terms from the FPU's stack in another order
@@ -66,7 +64,6 @@
 1002a974	GEModel::ConvertLegacyModel	tested	registers and stack places, the order of the locals' constructors, and which loop counters live on the stack; the same calls in the same order
 100069aa	GETerrainMesh::operator=	tested	base and index swapped in one mov; the rest differs only in the names of called functions
 100389b7	GETerrainMesh::GETerrainMesh	tested	the map's constructor is a call in the original, inlined in ours
-10038bf0	GETerrainMesh::~GETerrainMesh	tested	the same code: the empty destructor it calls is folded with ESProfile's in the original
 10038e18	GETerrainMesh::ComputeShorelines	tested	registers and stack places, and with them the order of loads; the same eight neighbours in the same order
 1003918d	GETerrainMesh::CreateFlatMesh	tested	ebx and edi are swapped for the height and the number of rows, and the places of locals on the stack
 1003981c	IsLineInView	read	where the block that returns false is: after the first condition, in ours after the last. It's static: tested as a part of UpdateVisibleTerrain
@@ -88,3 +85,4 @@
 100429de	U2DGrahamsAlgorithm<float>::Scan	tested	a register holds zero in the original for the comparisons with it, ours has it as a constant
 10043e98	U2DGrahamsAlgorithm<float>::IsBefore::IsNearer	tested	the place of two blocks at the end
 10046087	GETextureSet::GETextureSet	tested	the operands of one sum are swapped
+10029b9b	GEModel::OptimizeVertexCaching	read	base and index swapped in seven memory operands, [ecx + eax] for [eax + ecx]; nothing else differs

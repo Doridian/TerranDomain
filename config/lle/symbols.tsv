@@ -14,6 +14,7 @@
 1000402d	func	??_EGEFont@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1000477d	func	??_EGEMaterial@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10004a1c	func	??_EGEPolygonArray@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10004a84	func	ESProfile::~ESProfile	exported; the same code as GETerrainMesh::GETMRenderVertex::~GETMRenderVertex, which the linker folds
 100056d1	func	??_EGEModel@@MAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10005c6e	func	??_EGEScreen@@MAEPAXI@Z	slot 19 of its vtable: the deleting destructor VC6 makes
 100072c8	func	??_EGERasterizer@@MAEPAXI@Z	slot 69 of its vtable: the deleting destructor VC6 makes
