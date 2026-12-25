@@ -12,7 +12,8 @@ tools/replay.py stop                         # every game of ours; clean: their 
 ```
 
 `tools/replay.py` says the rest above its code. A run is an instance of the game
-of its own (`TD_RUN=replay-N`), without a display of yours or a network, so
+of its own (`TD_RUN=replay-N`; in a git worktree `replay-NAME-N`, with the last six
+letters of its directory; `replay.py clean` when done with it), without a display of yours or a network, so
 several go side by side (`--jobs`, 3 if not given; about a core and 1 GB each).
 
 What it proves: the simulation, on these games, does the same with our functions

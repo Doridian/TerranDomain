@@ -25,7 +25,8 @@ without, compared tick for tick.
   replay.py check-files         the recordings are well-formed (in selftest)
   replay.py stop                every instance of ours; clean: and their prefixes and copies
 
-NAMES are run.py's --hooks-off. Every run is an instance of its own (TD_RUN=replay-N).
+NAMES are run.py's --hooks-off. Every run is an instance of its own (TD_RUN=replay-N;
+replay-NAME-N in a git worktree, NAME being the last six letters of its directory).
 """
 from __future__ import annotations
 
@@ -49,6 +50,8 @@ RUN_PY = ROOT / "tools" / "run.py"
 STALL = 90          # seconds without a new hash: the game hangs
 START = 240         # until the first one
 JOBS = 3
+# in a git worktree with its name, as the Wine prefixes are the user's, not the checkout's
+NAME = f"replay-{ROOT.name[-6:]}-" if (ROOT / ".git").is_file() else "replay-"
 # the registry's Game Options, as the game first writes them; a recording's `option` lines change them
 OPTIONS = {
     "Allow Custom Civs": "1", "Cheat Codes": "1", "Difficulty Level": "1", "Ending Epoch": "13", "Game Speed": "1",
@@ -220,7 +223,7 @@ class Pool:
     """Runs side by side, each on a free instance."""
 
     def __init__(self, jobs: int) -> None:
-        self.free = [f"replay-{i + 1}" for i in range(jobs)]
+        self.free = [f"{NAME}{i + 1}" for i in range(jobs)]
         self.lock = threading.Lock()
         self.threads = ThreadPoolExecutor(jobs)
         self.jobs = jobs
@@ -398,7 +401,7 @@ def cmd_bisect(args: argparse.Namespace) -> None:
 def cmd_play(args: argparse.Namespace) -> None:
     need_hook()
     rec = load(args.recording)
-    r = play(rec, "replay-1", args.hash or OUT / f"{rec.path.stem}.hash", args.ticks, args.hooks_off, args.calls,
+    r = play(rec, f"{NAME}1", args.hash or OUT / f"{rec.path.stem}.hash", args.ticks, args.hooks_off, args.calls,
              args.dump, args.draw, comma=args.comma)
     print(f"{rec.path.stem}: {r.end} at tick {r.ticks}, {r.seconds:.1f} s; {r.hashes}")
 
@@ -409,7 +412,7 @@ def cmd_record(args: argparse.Namespace) -> None:
     raw = OUT / f"record-{args.instance}.orders"
     raw.parent.mkdir(parents=True, exist_ok=True)
     raw.unlink(missing_ok=True)
-    r = play(rec, f"replay-{args.instance}", raw.with_suffix(".hash"), args.ticks or (rec.ticks if args.fast else 10**9),
+    r = play(rec, f"{NAME}{args.instance}", raw.with_suffix(".hash"), args.ticks or (rec.ticks if args.fast else 10**9),
              live=2 if args.fast else 1, orders=raw)
     if not r.ticks:
         raise ReplayError(f"the game {r.end} before its first tick")
