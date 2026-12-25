@@ -36,6 +36,9 @@ ALLOWED: dict[str, set[int]] = {
     "tcp": {
         0x10001231,     # DllMain, likewise
     },
+    "dx7": {
+        0x10001C95,     # DllMain
+    },
     "mss": {
         0x100011C8,     # DllMain
     },

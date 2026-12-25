@@ -2,3 +2,25 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+1000115e	func	GetInfoOfMonitor	our name: calls sGetMonitorInfo with the structure's size set
+10001188	func	FindMonitorFunctions	our name: takes GetMonitorInfoA out of USER32.DLL, where Windows has it
+10001c95	func	DllMain	the entry point calls it; it only returns TRUE
+100086dd	func	?insert@?$vector@U?$pair@VGEColor@@VGEVector@@@std@@V?$allocator@U?$pair@VGEColor@@VGEVector@@@std@@@2@@std@@QAEXV?$vector_iterator@U?$pair@VGEColor@@VGEVector@@@std@@PAU12@AAU12@@2@IABU?$pair@VGEColor@@VGEVector@@@2@@Z	the library's: what Light's push_back comes to, 0x18 bytes an element
+10008c30	func	FindHardwareDevice	our name: EnumDevices's callback, stops at a device with D3DDEVCAPS_HWRASTERIZATION
+10008c73	func	AddFoundScreen	our name: the callback of DirectDrawEnumerate, makes a DX7Screen
+10008e6a	func	AddFoundScreenOfMonitor	our name: DirectDrawEnumerateEx's callback, for a device with its monitor
+1000bf2c	func	??G?$vector_iterator@PAUGETMPolygon@GETerrainMesh@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	the library's: back() of the lists that TransformToCamera makes
+1000d166	func	??H?$vector_iterator@PAUDevice@DX7Rasterizer@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	the library's: how the elements are reached; pointers of all kinds alike
+1000d1d2	func	?insert@?$vector@PAVDX7Screen@@V?$allocator@PAVDX7Screen@@@std@@@std@@QAEXV?$vector_iterator@PAVDX7Screen@@PAPAV1@AAPAV1@@2@IABQAVDX7Screen@@@Z	the library's: what the constructor's push_back to sScreens comes to; those of surfaces and devices are the same
+1000d41e	func	?insert@?$vector@UGEVideoMode@@V?$allocator@UGEVideoMode@@@std@@@std@@QAEXV?$vector_iterator@UGEVideoMode@@PAU1@AAU1@@2@IABUGEVideoMode@@@Z	the library's: what EnumVideoModeCallback's push_back comes to
+1000ee9e	func	__ftol	the conversion of a float to an integer that MSVCRT.LIB came to have: from st(0) to edx:eax, called for casts
+1000ef00	func	??_V@YAXPAX@Z	operator delete[]: calls operator delete
+1000ef20	func	??_U@YAPAXI@Z	operator new[]: calls operator new
+100162f0	data	sType	our name: what PIMGetType returns: 'rast'
+100162f4	data	sRasterizer	our name: what RPIMGetRasterizer returns
+10016968	data	sGetMonitorInfo	our name: GetMonitorInfoA, or NULL
+10016998	data	sDX7Rasterizer	our name: the rasterizer sRasterizer points to
+10016a48	data	sName	our name: what PIMGetName returns
+10016c68	data	sWaterPhase	our name: TransformToCamera adds the time by the ripples' speed, and gives it to sin
+10016ce8	data	sEnumeratingRasterizer	our name: whose screens the callbacks add to
+10016cec	data	?sLights@DX7Rasterizer@@1PAJA	our name: how many screens have each of the eight lights enabled

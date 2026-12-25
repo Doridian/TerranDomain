@@ -25,7 +25,12 @@ public:
     vector_iterator &operator--() { --current; return *this; }
     vector_iterator operator--(int) { vector_iterator before = *this; --current; return before; }
     vector_iterator &operator+=(ptrdiff_t count) { current += count; return *this; }
+#ifdef DINKUM_INLINE_DEEPER
+    // a call less, see operator[] below
+    vector_iterator operator+(ptrdiff_t count) const { return vector_iterator(current + count); }
+#else
     vector_iterator operator+(ptrdiff_t count) const { vector_iterator moved = *this; return moved += count; }
+#endif
     vector_iterator &operator-=(ptrdiff_t count) { current -= count; return *this; }
     vector_iterator operator-(ptrdiff_t count) const { vector_iterator moved = *this; return moved -= count; }
     Reference operator[](ptrdiff_t index) const { return *(*this + index); }
@@ -84,7 +89,11 @@ public:
 #endif
     T &front() { return *begin(); }
     const T &front() const { return *begin(); }
+#ifdef DINKUM_INLINE_DEEPER
+    T &back() { return *(iterator(mLast) - 1); }
+#else
     T &back() { return *(end() - 1); }
+#endif
     const T &back() const { return *(end() - 1); }
 
     void reserve(size_type count);

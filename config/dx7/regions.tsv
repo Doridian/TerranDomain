@@ -1,3 +1,4 @@
 # DX7HRDisplay.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	1000f13c	game	not cut yet: all of .text until the libraries in it are found
+10001000	1000ee9e	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/)
+1000ee9e	1000f13c	crt	MSVCRT.LIB's objects (the conversion of a float to an integer, new[] and delete[], onexit, atexit, type_info, crtdll.obj with the entry point) and the import thunks, DDRAW.LIB's last

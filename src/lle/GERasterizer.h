@@ -107,6 +107,7 @@ struct GERFogAttributes {
 ASSERT_SIZE(GERFogAttributes, 0x20);
 
 class LLE_API GERasterizer {
+protected:
     // What a screen has. The name is ours
     struct Screen : public GEViewport {
         Screen(GEScreen *screen);
@@ -354,9 +355,9 @@ protected:
     U32 mFieldAt34;                 // not set nor read in lle
     TSCriticalSection *mDrawingAccess;
     float mAmbientIntensity;
-    float mWaterRipple1;            // not read yet what they do
-    float mWaterRipple2;
-    float mWaterRipple3;
+    float mWaterRipple1;            // how fast the waves go (DX7Rasterizer::TransformToCamera)
+    float mWaterRipple2;            // how high they are
+    float mWaterRipple3;            // how much the ground under them seems to move
     U32 mCulling;
     bool mIsPolyAreaProfiling;
     bool mIsActivated;

@@ -1,0 +1,36 @@
+# Functions of src/dx7/ that are equivalent to the original but not byte for byte.
+# Columns: address	name	sure	reason
+# sure: read, tested or differs, as in config/lle/equiv.tsv
+10002d9f	Draw(GEBitmap *, U32)	read	the same loads and stores of the texture coordinates, an argument pushed before them instead of among them
+10002fc5	Draw(GELine *, U32, U32)	read	the 0.001 stays on the FPU stack in ours over the loop and is loaded for each sum in the original
+1000316c	Draw(GEPoint *, U32, U32)	read	other registers, the same instructions
+100033c0	Draw(GEText *, GESurface *)	read	the order of two loads for a sum, other registers and stack slots
+100035ff	Draw(GEText *, const GERectangle &, GESurface *)	read	a local is cleared one push later, other registers
+10003f5a	Draw3DLine	read	the original stores a parameter onto itself; two locals have each other's stack slots
+10004dcc	Draw(GETerrainMesh &, U32, bool)	read	which of the vectors' operators are inlined; the sums for the four corners drawn without a map are taken in another order
+100057fb	DrawGridLines	read	the first end's height is found once in ours; the two tests of visibility are in the other order, and neither changes anything
+10005d04	DrawTerrainGrid	read	ours has the + 1 of a neighbouring point's index in the address, the original in a register
+10006137	DrawTerrainHighlight	read	as DrawTerrainGrid, for the tile's corners, and other registers
+10006a87	DrawWater	read	which of the vectors' operators are inlined; ours counts down
+10006d19	Light	read	which of the vectors' operators and constructors are inlined, and other registers; the same operations on the same fields, counted
+10007204	TransformToCamera	read	other registers and stack slots, two assignments of a point called instead of inlined; the same operations on the same fields, counted
+10008c30	FindHardwareDevice	read	not optimized: two locals have each other's stack slots
+10008c73	AddFoundScreen	read	likewise: other stack slots only
+10008e6a	AddFoundScreenOfMonitor	read	likewise: other stack slots only
+100093dc	ActivateScreen	read	the order of the stores into the surfaces' descriptions
+1000a3bf	GetIsScreenValid	read	not optimized: the original reads a local it never set into another that is set next; other stack slots
+1000a5f6	Set2DMode	read	which of the vectors' operators are inlined
+1000a728	Set3DMode	read	which of the vectors' operators are inlined
+1000aafa	SetBlending	read	a comparison with 0 instead of with a register that holds it
+1000b34c	SetTexture	read	the operands of one comparison for equality in the other order
+1000badd	ShowScene	read	the order of independent loads around two calls
+1000c195	DX7Screen::DX7Screen	read	a register instead of the constant 0
+1000c34a	~DX7Screen	read	this compiler copies the iterators it passes to erase
+1000c3c6	Capture	read	the blocks for its errors at other places
+1000c6f1	CreateSurface	read	the blocks for the back buffer's kinds of memory at other places
+1000cb74	EnumVideoModeCallback	read	the loop's end as <= the last element instead of < the end, other registers
+1000cbef	GetDesktopRectangle	read	a larger frame and other stack slots
+1000da76	GetColor	read	1/255 stays on the FPU stack in ours and is loaded for each product in the original
+1000e22f	Copy16BitWithFilter	read	the original converts each channel to a float as it is read and ours when all are read; the same sums
+1000e6c0	Copy32BitWithFilter	read	as Copy16BitWithFilter
+1000eb50	DetachSurface	read	this compiler copies the iterators it passes to std::find and erase
