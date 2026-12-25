@@ -3,6 +3,8 @@
 #ifndef EE_EEEVENT_H
 #define EE_EEEVENT_H
 
+#include <stddef.h>
+
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "DbRows.h"

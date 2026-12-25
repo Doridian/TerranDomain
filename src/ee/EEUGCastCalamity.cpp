@@ -285,12 +285,15 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     GE3DPoint from;
     GE3DPoint location;
     U32 range = 1000;
+    bool result;
 
     switch (trigger) {
     case kTriggerEnemyUnitDestroyed:
         if (mTargetUnit != NULL && (mTargetUnit->mHitPoints == 0 || mTargetUnit->mTileX == kOffTheMap))
-            return true;
-        return false;
+            result = true;
+        else
+            result = false;
+        break;
     case kTriggerUnitInWeaponRange: {
         EETechTreeNode *node = unit->GetPlayer()->mTechTree->FUN_004019a1(mCalamityType);
         if (node != NULL) {
@@ -305,27 +308,38 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
         }
         if (mTargetUnit != NULL) {
             if (unit->FUN_00489d06(mTargetUnit) <= (float)(range * range))
-                return true;
+                result = true;
+            else
+                result = false;
         } else {
             unit->FUN_00616b0c(from);
             FUN_0060e605(location);
             if (from.DistanceToSquared(location) <= (float)(range * range))
-                return true;
+                result = true;
+            else
+                result = false;
         }
-        return false;
+        break;
     }
     case kTriggerFacingEnemyUnit:
-        if (mTargetUnit != NULL)
-            return unit->GetClass()->FUN_0061fc51(unit, mTargetUnit, false);
-        FUN_0060aaf0(location);
-        return unit->GetClass()->FUN_0061fcaf(unit, location, false);
+        if (mTargetUnit != NULL) {
+            result = unit->GetClass()->FUN_0061fc51(unit, mTargetUnit, false);
+        } else {
+            FUN_0060aaf0(location);
+            result = unit->GetClass()->FUN_0061fcaf(unit, location, false);
+        }
+        break;
     case kTriggerUnitFacingNotRequired:
-        return true;
+        result = true;
+        break;
     case kTriggerCalamityTargetStillValid:
-        return FUN_0060e793(unit);
+        result = FUN_0060e793(unit);
+        break;
     default:
-        return EEUnitGoal::FUN_0062871e(unit, trigger);
+        result = EEUnitGoal::FUN_0062871e(unit, trigger);
+        break;
     }
+    return result;
 }
 
 void EEUGCastCalamity::FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by)

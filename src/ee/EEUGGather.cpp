@@ -849,19 +849,18 @@ bool EEUGGather::FUN_006113bd(const GE3DPoint &location, EEComplexUnit *unit)
 bool EEUGGather::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
 {
     U2DPoint<S32> tile;
+    S32 x;
+    S32 y;
+    S32 z;
     bool result = false;
 
     switch (trigger) {
-    case kTriggerBlockedByWall: {
-        S32 x;
-        S32 y;
-        S32 z;
+    case kTriggerBlockedByWall:
         if (mIsGathering && mResourceTarget != NULL)
             result = FUN_00637f5a(unit, mResourceTarget, &x, &y, &z);
         else if (!mIsGathering && mStorageTarget != NULL)
             result = FUN_00637f5a(unit, mStorageTarget, &x, &y, &z);
         break;
-    }
     case kTriggerResourceCapacityFilled:
         result = unit->mResourceAmount >= unit->mUpgrade->mCarryAmount;
         break;

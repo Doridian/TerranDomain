@@ -387,7 +387,9 @@ bool EEUGAttackUnit::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
             result = false;
         break;
     case kTriggerEnemyUnitMoved:
-        if (mTargetUnit->mTileX != mLastKnownTargetX || mTargetUnit->mTileY != mLastKnownTargetY)
+        if (mTargetUnit->mTileX != mLastKnownTargetX)
+            result = true;
+        else if (mTargetUnit->mTileY != mLastKnownTargetY)
             result = true;
         else
             result = false;
