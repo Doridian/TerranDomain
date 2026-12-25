@@ -24,6 +24,7 @@ public:
         return index < DAT_008d1f78.size() ? DAT_008d1f78[index] : NULL;
     }
 
+    U32 GetSound() const { return mSound; }
     S32 FUN_004d49a6();                             // references it: the first loads it
     void FUN_004d4a51() { FUN_004d4a69(1.0f, 0.0f, 1.0f); }     // plays it once
     S32 FUN_004d4a69(float, float, float);

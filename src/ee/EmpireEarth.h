@@ -9,6 +9,7 @@ class EEDatabase;
 class EEDataPreLoading;
 class EETechTree;
 class EEUIManager;
+class EEMouse;
 class EEUserInterface;
 class FSPath;
 class NESynchronousCommunications;
@@ -32,6 +33,7 @@ extern UWideString DAT_00919ae8;               // what went wrong while loading 
 extern U32 DAT_009193f0;                // the difficulty chosen for a campaign or scenario
 extern NESynchronousCommunications *DAT_0091984c;   // an EEServer or an EEClient, NULL without a game
 extern EEUserInterface *gUserInterfaceThread;
+extern EEMouse *gMouse;
 
 void FUN_005346e4(U32 player, bool alliesToo);  // the computer's players attack him
 

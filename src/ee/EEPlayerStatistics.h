@@ -31,6 +31,7 @@ public:
 
     void FUN_0055db8e(U32 kind, U32 count);                 // subtracts
     void FUN_0055dbcf(U32 kind, U32 count);                 // adds
+    void FUN_0055dc0d(U32 kind, U32 value);                 // sets
     void FUN_0055d876(UWideString name);
     void FUN_0055dde0();
 

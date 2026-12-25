@@ -80,6 +80,8 @@ public:
     static const UString sTileYStringID;
     static const UString sSpecificDataStringID;
 
+    S32 GetTileX() const { return mTileX; }
+    S32 GetTileY() const { return mTileY; }
     U32 GetUnitID() const { return mUnitID; }
     U2DPoint<S32> GetTilePoint() const { return U2DPoint<S32>(mTileX, mTileY); }
 

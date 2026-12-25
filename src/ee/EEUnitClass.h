@@ -162,6 +162,8 @@ public:
     float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
     float GetField_240() const { return mField_240; }
     float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
+    U32 GetIndex() const { return mIndex; }
+    S32 GetTech() const { return mTech; }
     float GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
     bool GetIsCitizen() const { return mClassType == kClassLandCitizen || mClassType == kClassNavalCitizen; }
     bool GetIsPriest() const
@@ -174,6 +176,7 @@ public:
     float GetUnknown428() const { return mUnknown428; }
     S32 GetField_2f0(S32 index) const { return index < 4 ? mField_2f0[index] : 0; }
 
+    static bool GetExists(U32 index) { return index < kUnitClassCount && DAT_009418a0[index] != NULL; }
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
     static std::vector<U32> DAT_00941890;                           // their indices, sorted by name
 

@@ -46,6 +46,7 @@ public:
     }
     EEEffectManager *GetEffects() const { return mEffects; }
     EEMap *GetMap() const { return (EEMap *)mMap; }
+    EEUnit *GetUnit(U32 id) { return (EEUnit *)FUN_0053b889(id); }
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
     EEPlayer *GetOwnPlayer() const { return GetPlayer(mOwnPlayer); }
 

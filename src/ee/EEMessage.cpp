@@ -4,20 +4,35 @@
 #include "../lle/FSFileSpec.h"
 #include "../lle/TSLocks.h"
 #include "../lle/NEMessages.h"
+#include "../lle/SESoundManager.h"
 #include "../lle/TMTimer.h"
 #include "../lle/TSThread.h"
 #include "../lle/UResourceFile.h"
 #include "EEAction.h"
 #include "EESelectedGroup.h"
 #include "EEClient.h"
+#include "EEDataPreLoading.h"
+#include "EEEffectManager.h"
+#include "EEFormation.h"
 #include "EEGameOptions.h"
+#include "EEGraphicEffect.h"
+#include "EEMouse.h"
+#include "EEPPatrolGroup.h"
 #include "EEPlayer.h"
 #include "EEPlayerOrders.h"
+#include "EESavedGroup.h"
 #include "EEServer.h"
+#include "EESoundObject.h"
+#include "EETechTree.h"
+#include "EEUGLocation.h"
 #include "EEUIManager.h"
+#include "EEUnitBehavior.h"
+#include "EEUnitClass.h"
+#include "EEUnitClassUpgrade.h"
 #include "EEUnitPicker.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
+#include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "Points.h"
 #include "RTSPhysics.h"
@@ -474,6 +489,16 @@ bool EEMAddPatrolPoint::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMAddRemoveResources::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(mPlayer);
+
+    if (mIsAdding)
+        player->FUN_0042f783(mResource, mAmount);
+    else if (mAmount > 0 && mAmount <= (U32)player->mResources[mResource])
+        player->FUN_0055be18(mResource, mAmount);
+}
+
 void EEMAddRemoveResources::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -512,6 +537,27 @@ bool EEMAddRemoveResources::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMAddUnitToSelectedGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mUnitID);
+
+    if (unit != NULL) {
+        bool isTwice = (DAT_0091984c->IsClient() && static_cast<EEClient *>(DAT_0091984c)->mUnknownf4)
+            || (DAT_0091984c->IsServer() && static_cast<EEServer *>(DAT_0091984c)->mUnknown34a);
+        if (player->mSelection->FUN_005f6507(unit->GetComplexUnit()))
+            player->FUN_005598b4(mUnitID);
+        else
+            player->FUN_0055480e(mUnitID, true);
+        if (isTwice) {
+            if (player->mSelection->FUN_005f6507(unit->GetComplexUnit()))
+                player->FUN_005598b4(mUnitID);
+            else
+                player->FUN_0055480e(mUnitID, true);
+        }
+    }
+}
+
 void EEMAddUnitToSelectedGroup::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -546,6 +592,14 @@ void EEMAddUnitToSelectedGroup::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMAddUnitToSelectedGroup::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMAlwaysAddUnitToSelectedGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    if (EEWorld::DAT_00918300.FUN_0053b889(mUnitID) != NULL)
+        player->FUN_0055480e(mUnitID, true);
 }
 
 char *EEMAlwaysAddUnitToSelectedGroup::GetMessageLabel() const
@@ -868,6 +922,19 @@ bool EEMCastCalamity::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMChangeFormation::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEFormation *formation = EEFormation::FUN_004d7cfc((EEFormationKind)mFormation);
+
+    formation->mUnknown5c = mField_14;
+    selection->FUN_005f707b(formation);
+    if (selection->mSavedGroup != NULL)
+        selection->mSavedGroup->FUN_005f707b(formation);
+    formation->Dereference();
+}
+
 void EEMChangeFormation::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1167,6 +1234,31 @@ bool EEMClearAirportCommands::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMDisband::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection->FUN_004039d7() != NULL) {
+        EESoundObject *sound = EESoundObject::FUN_00405a58(14);
+        U32 count = selection->FUN_0055d82a();
+        for (U32 i = 0; i < count; i++) {
+            EEComplexUnit *unit = selection->FUN_0055d81b(i);
+            if (unit->mHitPoints > 0 && unit->mClass->mField_3ad) {
+                S32 hitPoints = unit->mHitPoints;
+                S32 most = unit->mUpgrade->GetHitPoints();
+                player->FUN_005546f5(player->GetTechTree()->FUN_004019a1(unit->mClass->GetTech()), unit->mClass->GetIndex(),
+                                     (float)hitPoints / most * 0.75f);
+                EEGraphicEffect *effect = EEGraphicEffect::FUN_00404c83(188);
+                EEWorld::DAT_00918300.mEffects->FUN_004fae07(unit, effect, 0, 1, 0, 0);
+                unit->FUN_00616c31(false, false, false);
+            }
+        }
+        if (sound != NULL && player == EEWorld::DAT_00918300.GetOwnPlayer())
+            sound->FUN_004d4a51();
+    }
+}
+
 void EEMDisband::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1411,6 +1503,15 @@ bool EEMEndCinematic::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMEnterShiftMode::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    player->mUnknownb49 = true;
+    if (player == EEWorld::DAT_00918300.GetOwnPlayer())
+        gMouse->mIsInShiftMode = true;
+}
+
 void EEMEnterShiftMode::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -1445,6 +1546,15 @@ void EEMEnterShiftMode::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMEnterShiftMode::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMExitShiftMode::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    player->mUnknownb49 = false;
+    if (player == EEWorld::DAT_00918300.GetOwnPlayer())
+        gMouse->mIsInShiftMode = false;
 }
 
 void EEMExitShiftMode::ExportMessage(unsigned char **payload, U32 &size)
@@ -1896,6 +2006,20 @@ bool EEMHackANewUnit::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMHaltSelectedGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    U32 count = selection->FUN_0055d82a();
+
+    for (U32 i = 0; i < count; i++) {
+        EEComplexUnit *unit = selection->FUN_0055d81b(i);
+        unit->FUN_005eae25(0);
+        unit->FUN_005efcf0(5000);
+        unit->mClass->FUN_0061ad41(unit);
+    }
+}
+
 void EEMHaltSelectedGroup::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2068,6 +2192,21 @@ bool EEMIncrementEpic::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMIncrementRallyTimer::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    for (U32 i = 0; i < selection->FUN_0055d82a(); i++) {
+        EEComplexUnit *unit = selection->FUN_0055d81b(i);
+        if (unit != NULL && unit->mClass->mIndex == 66) {
+            EEGoalQueueContainer &queue = unit->mGoalQueues[mFlight];
+            if (queue.mGoals.size() > 0)
+                queue.FUN_005f5b43(60000);
+        }
+    }
+}
+
 void EEMIncrementRallyTimer::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2102,6 +2241,48 @@ void EEMIncrementRallyTimer::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMIncrementRallyTimer::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+// whether killing it gives back a part of its cost: a unit that's still being built
+bool FUN_004b7e84(EEComplexUnit *unit)
+{
+    EEComplexUnit *other = unit->GetComplexUnit();
+
+    return other != NULL && other->mClass->Slot54() && other->mUnknown338 && !other->GetComplexUnit()->mUnknown340
+        && other->mClass->mIndex != 698 && other->mClass->mIndex != 52;
+}
+
+void EEMKillUnit::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection != NULL) {
+        if (!mIsWholeGroup) {
+            EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(selection->FUN_004039d7());
+            if (unit != NULL && (unit->mClass->mIndex == 223 || unit->mHitPoints > 0) && unit->FUN_005ec2c3()) {
+                if (FUN_004b7e84(unit)) {
+                    EETechTreeNode *technology = unit->GetPlayer()->GetTechTree()->FUN_004019a1(unit->mClass->GetTech());
+                    if (technology != NULL)
+                        unit->GetPlayer()->FUN_005546f5(technology, 32, DAT_00917bb0.GetField_0(45));
+                }
+                unit->FUN_00616c31(true, false, false);
+            }
+        } else {
+            U32 count = selection->FUN_0055d82a();
+            for (U32 i = 0; i < count; i++) {
+                EEComplexUnit *unit = selection->FUN_0055d81b(i);
+                if (unit != NULL && (unit->mClass->mIndex == 223 || unit->mHitPoints > 0) && unit->FUN_005ec2c3()) {
+                    if (FUN_004b7e84(unit)) {
+                        EETechTreeNode *technology = unit->GetPlayer()->GetTechTree()->FUN_004019a1(unit->mClass->GetTech());
+                        if (technology != NULL)
+                            unit->GetPlayer()->FUN_005546f5(technology, 32, DAT_00917bb0.GetField_0(45));
+                    }
+                    unit->FUN_00616c31(true, false, false);
+                }
+            }
+        }
+    }
 }
 
 void EEMKillUnit::ExportMessage(unsigned char **payload, U32 &size)
@@ -2415,6 +2596,24 @@ void EEMLoadPercent::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMLoadPercent::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMLoadUnitData::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    U32 i;
+
+    if (player->mUnknowna2c != mObject) {
+        for (i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++)
+            if (EEUnitClass::GetExists(player->mUnknowna2c))
+                gDataPreLoadingThread->FUN_004ceef4(EEWorld::DAT_00918300.GetPlayer(i)->mPlayerNumber,
+                                                    player->mUnknowna2c);
+        player->FUN_0055bbe0(mObject);
+        for (i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++)
+            if (EEUnitClass::GetExists(player->mUnknowna2c))
+                gDataPreLoadingThread->FUN_004ceebe(EEWorld::DAT_00918300.GetPlayer(i)->mPlayerNumber,
+                                                    player->mUnknowna2c);
+    }
 }
 
 void EEMLoadUnitData::ExportMessage(unsigned char **payload, U32 &size)
@@ -2988,6 +3187,13 @@ bool EEMRecordFrames::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMRemoveUnitFromSelectedGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    player->FUN_005598b4(mUnitID);
+}
+
 void EEMRemoveUnitFromSelectedGroup::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3098,6 +3304,16 @@ bool EEMReplantFarms::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMReportStatistics::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    if (player != NULL) {
+        player->mStatistics.FUN_0055dc0d(20, mField_10);
+        player->mStatistics.FUN_0055dc0d(21, mField_14);
+    }
+}
+
 void EEMReportStatistics::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3170,6 +3386,29 @@ bool EEMResign::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMRemoveImprovement::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mUnitID);
+
+    if (unit != NULL && unit->mHitPoints > 0) {
+        U32 unitClass = unit->mClass->mIndex;
+        U32 count = selection->FUN_0055d82a();
+        for (U32 i = 0; i < count; i++) {
+            EEComplexUnit *other = selection->FUN_0055d81b(i);
+            U32 otherClass = other->mClass->mIndex;
+            if (other->mHitPoints > 0 && otherClass == unitClass && other->GetComplexUnit() != NULL)
+            {
+                if (player->FUN_00556bb4(otherClass, mImprovement) == 0)
+                    player->FUN_005596d5(otherClass, mImprovement, 0);
+                else
+                    player->FUN_005596d5(otherClass, mImprovement, 1);
+            }
+        }
+    }
+}
+
 void EEMRemoveImprovement::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3206,6 +3445,35 @@ void EEMRemoveImprovement::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMRemoveImprovement::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMRemoveTechnology::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mUnitID);
+    U32 times = mIsFive ? 5 : 1;
+
+    if (unit != NULL && unit->mHitPoints > 0) {
+        U32 unitClass = unit->mClass->mIndex;
+        U32 count = selection->FUN_0055d82a();
+        for (U32 i = 0; i < count; i++) {
+            EEUnit *selected = selection->FUN_0055d81b(i);
+            EEComplexUnit *other = selected->GetComplexUnit();
+            if (selected->mHitPoints > 0 && selected->mClass->mIndex == unitClass && other != NULL) {
+                if (mIsFive) {
+                    for (U32 j = 0; j < times; j++)
+                        other->FUN_005ef738(mTechnology, false);
+                } else if (mField_18) {
+                    other->FUN_005ef6a7();
+                } else {
+                    other->FUN_005ef738(mTechnology, false);
+                }
+                if (player == EEWorld::DAT_00918300.GetOwnPlayer())
+                    gUserInterfaceThread->FUN_00661fd4();
+            }
+        }
+    }
 }
 
 void EEMRemoveTechnology::ExportMessage(unsigned char **payload, U32 &size)
@@ -3292,6 +3560,31 @@ bool EEMResearchTechnology::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMReturnToBase::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEComplexUnit *last = NULL;
+    EEUnit *baseUnit = EEWorld::DAT_00918300.GetUnit(mUnitID);
+
+    if (baseUnit != NULL) {
+        EEComplexUnit *base = baseUnit->GetComplexUnit();
+        if (base != NULL) {
+            for (U32 i = 0; i < selection->FUN_0055d82a(); i++) {
+                EEComplexUnit *unit = selection->FUN_0055d81b(i);
+                if (unit != NULL && unit->mClass->mClassType == kClassAirplane && unit->mFlightTime > 0) {
+                    unit->FUN_005f0755(base);
+                    if (!mField_14)
+                        unit->SetFlightTime(0);
+                    last = unit;
+                }
+            }
+            if (last != NULL)
+                player->FUN_00558f45(last);
+        }
+    }
+}
+
 void EEMReturnToBase::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3330,6 +3623,19 @@ bool EEMReturnToBase::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSavedGroupAddSelection::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESavedGroup *group = player->mSavedGroups[mGroup];
+    EESelectedGroup *selection = player->mSelection;
+
+    for (U32 i = 0; i < group->FUN_0055d82a(); i++) {
+        EEComplexUnit *unit = group->FUN_0055d81b(i);
+        if (unit != NULL && !selection->FUN_005f6507(unit))
+            selection->FUN_005f62fd(unit);
+    }
+}
+
 void EEMSavedGroupAddSelection::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3366,6 +3672,14 @@ bool EEMSavedGroupAddSelection::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSavedGroupClear::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    if (player->mSavedGroups[mGroup] != NULL && player->mSavedGroups[mGroup]->FUN_0055d82a() > 0)
+        player->FUN_00555c79(mGroup);
+}
+
 void EEMSavedGroupClear::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3400,6 +3714,14 @@ void EEMSavedGroupClear::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMSavedGroupClear::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMSavedGroupCreate::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    if (player->mSelection->FUN_0055d82a() > 0)
+        player->mSavedGroups[mGroup]->FUN_005f9097(player->mSelection);
 }
 
 void EEMSavedGroupCreate::ExportMessage(unsigned char **payload, U32 &size)
@@ -3516,6 +3838,14 @@ bool EEMScrambleAircraft::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSelectCustomPlayerForChat::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    if (player != NULL)
+        player->mUnknownb2c[mPlayer] = mIsSelected;
+}
+
 void EEMSelectCustomPlayerForChat::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3554,6 +3884,16 @@ bool EEMSelectCustomPlayerForChat::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSelectPatrolGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    U32 id = mUnitID;
+    EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889(id));
+
+    if (unit != NULL)
+        unit->mUnknown1c4->FUN_00552c5f(player, true);
+}
+
 void EEMSelectPatrolGroup::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3590,6 +3930,14 @@ bool EEMSelectPatrolGroup::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSelectPlayerChatType::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    if (player != NULL)
+        player->mUnknown9e0 = mChatType;
+}
+
 void EEMSelectPlayerChatType::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3624,6 +3972,18 @@ void EEMSelectPlayerChatType::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMSelectPlayerChatType::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMSelectTheseUnits::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    selection->FUN_005f6dfc();
+    for (std::vector<U32>::iterator id = mUnitIDs.begin(); id != mUnitIDs.end(); ++id) {
+        EEUnit *unit = EEWorld::DAT_00918300.GetUnit(*id);
+        selection->FUN_005f62fd(unit->mComplexUnit);
+    }
 }
 
 void EEMSelectTheseUnits::ExportMessage(unsigned char **payload, U32 &size)
@@ -3672,6 +4032,13 @@ bool EEMSelectTheseUnits::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSelectUnit::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    player->FUN_0055b2e2(mUnitID, true, true);
+}
+
 void EEMSelectUnit::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3718,6 +4085,13 @@ EEMSelectUnits::EEMSelectUnits(const GERectangle &rectangle, U32 kinds, unsigned
     mPackedSize = FUN_004bd15a(unitIDs, EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mPlayerNumber,
                                mPacked);
     FUN_004bd2c4(mPacked, mPackedSize, mUnitIDs);
+}
+
+void EEMSelectUnits::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    player->FUN_0055b3fb(mUnitIDs);
 }
 
 unsigned char EEMSelectUnits::FUN_004bd15a(const std::vector<U32> &unitIDs, U32 player, unsigned char *packed)
@@ -3853,14 +4227,48 @@ bool EEMSelectUnits::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMAddUnitsToSelectedGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    player->FUN_00554887(mUnitIDs);
+}
+
 char *EEMAddUnitsToSelectedGroup::GetMessageLabel() const
 {
     return "Add Units To Selected Group";
 }
 
+void EEMAddAndRemoveUnitsFromSelectedGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    bool isTwice = (DAT_0091984c->IsClient() && static_cast<EEClient *>(DAT_0091984c)->mUnknownf4)
+        || (DAT_0091984c->IsServer() && static_cast<EEServer *>(DAT_0091984c)->mUnknown34a);
+
+    player->FUN_00554640(mUnitIDs);
+    if (isTwice)
+        player->FUN_00554640(mUnitIDs);
+}
+
 char *EEMAddAndRemoveUnitsFromSelectedGroup::GetMessageLabel() const
 {
     return "Remove Units From Selected Group";
+}
+
+void EEMSelfDestruct::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection->FUN_004039d7() != NULL) {
+        U32 count = selection->FUN_0055d82a();
+        for (U32 i = 0; i < count; i++) {
+            EEComplexUnit *unit = selection->FUN_0055d81b(i);
+            if (unit->mHitPoints > 0 && unit->mClass->mField_384 != NULL)
+                unit->FUN_00616c31(true, false, false);
+        }
+        player->FUN_00558f45(selection->FUN_004039d7());
+    }
 }
 
 void EEMSelfDestruct::ExportMessage(unsigned char **payload, U32 &size)
@@ -4244,6 +4652,63 @@ bool EEMSnapToDaylight::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMStopActiveGroup::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection->FUN_004039d7() != NULL) {
+        U32 count = selection->FUN_0055d82a();
+        for (U32 i = 0; i < count; i++) {
+            EEComplexUnit *unit = selection->FUN_0055d81b(i);
+            if (unit->mHitPoints > 0) {
+                if (unit->mClass->mClassType == kClassAirplane) {
+                    unit->FUN_005e95d2();
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005eae25(0);
+                    U32 state = unit->GetState();
+                    if (state == 1006) {
+                        unit->FUN_005f05bd(new EEUGLocation((float)unit->GetTileX(), (float)unit->GetTileY(), 0.0f, false, true, false, 0.0f, false, 0), false, 0);
+                        unit->FUN_005efcf0(8000);
+                    } else {
+                    switch (state) {
+                    case 1000:
+                    case 1002:
+                    case 1003:
+                    case 1004:
+                    case 1005:
+                    case 1007:
+                    case 1008:
+                    case 1009:
+                    case 1010:
+                    case 1011:
+                    case 1012:
+                    case 1013:
+                    case 1014:
+                    case 1015:
+                    case 1016:
+                    case 1017:
+                    case 1018:
+                    case 1019:
+                    case 1020:
+                    case 1021:
+                    case 1022:
+                        break;
+                    default:
+                        unit->FUN_005f05bd(new EEUGLocation((float)unit->GetTileX(), (float)unit->GetTileY(), 0.0f, false, true, false, 0.0f, false, 0), false, 0);
+                        unit->FUN_005efcf0(8000);
+                        break;
+                    }
+                    }
+                    unit->mClass->FUN_0061ad41(unit);
+                } else {
+                    unit->FUN_005f0c73();
+                }
+            }
+        }
+    }
+}
+
 void EEMStopActiveGroup::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -4390,6 +4855,11 @@ bool EEMUnloadTransport::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMUnselectAllUnits::Execute()
+{
+    EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot())->FUN_0055c618();
+}
+
 void EEMUnselectAllUnits::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -4473,6 +4943,26 @@ bool EEMUpdatePingStat::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMImproveUnit::Execute()
+{
+    UWideString text;
+    EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mUnitID);
+
+    if (unit != NULL && unit->mHitPoints > 0) {
+        EEPlayer *player = unit->GetPlayer();
+        if (player->FUN_00555575(unit->mClass->GetIndex(), mImprovement, text)) {
+            player->FUN_005544d8(unit->mClass->mIndex, mImprovement, false, false);
+        } else {
+            if (player == EEWorld::DAT_00918300.GetOwnPlayer()) {
+                U32 sound = EESoundObject::FUN_00405a58(520)->mSound;
+                gSoundManager->Play(sound, 1.0f, 0.0f, 1.0f, 0, NULL);
+            }
+            if (text.GetLength() > 0 && player == EEWorld::DAT_00918300.GetOwnPlayer())
+                gUserInterfaceThread->FUN_00661f79(text, 0);
+        }
+    }
+}
+
 void EEMImproveUnit::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -4535,6 +5025,17 @@ void EEMZoomInfo::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMZoomInfo::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMSetUnitBehavior::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEUnitBehavior *behavior = EEUnitBehavior::DAT_008d2040[mBehavior];
+
+    for (U32 i = 0; i < selection->FUN_0055d82a(); i++)
+        if (selection->FUN_0055d81b(i)->mClass->mUnknown621)
+            selection->FUN_0055d81b(i)->SetBehavior(behavior);
 }
 
 void EEMSetUnitBehavior::ExportMessage(unsigned char **payload, U32 &size)

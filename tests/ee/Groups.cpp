@@ -388,3 +388,22 @@ DIFFTEST(ActiveGroupPlaces, "EEActiveGroup::FUN_005df185")
         group.Destroy(t);
     }
 }
+
+DIFFTEST(KilledUnitPays, "FUN_004b7e84")
+{
+    static const U32 kIndices[] = { 1, 52, 698 };
+    bool (*pays)(EEComplexUnit *);
+    t.Function(pays);
+    while (t.Case(1000)) {
+        MakeThings(t);
+        EEComplexUnit *unit = sThings[0];
+        EEComplexUnit *other = sThings[1];
+        unit->mComplexUnit = t.OneIn(5) ? NULL : other;
+        other->mComplexUnit = other;
+        other->mUnknown338 = !t.OneIn(5);
+        other->mUnknown340 = t.OneIn(5);
+        sClasses[1]->mIndex = kIndices[t.Random(0, 2)];
+        sClasses[1]->mUnknown4dc = !t.OneIn(5);
+        t.Put(pays(unit));
+    }
+}

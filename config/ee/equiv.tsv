@@ -1,8 +1,12 @@
 # Functions of src/ee/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee)
+004b575d	EEMDisband::Execute	read	inlining: the original calls EESoundObject::FUN_004d4a51, ours has it inline
+004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours
+004b7ed0	EEMKillUnit::Execute	read	inlining: the original calls vector's begin() for the first of the two reads of the table
 004bd15a	EEMSelectUnits::FUN_004bd15a	tested	the loop over the groups: ours checks the end at the bottom too, the original jumps to the top; everything else is the same
 004beffb	EEMStartLoadingResponse::Execute	tested	the number of players is read through a copy of the server's pointer from the stack instead of the one in ebx; one more load, everything else is the same
+004bf2d7	EEMStopActiveGroup::Execute	read	the tests of the state are in another order: the original has one switch, ours an if for 1006 before it
 004cf22e	EEAnimal::Create	tested	inlining: the last push_backs call the vector's operator[] in the original, ours has one of them inline, and with it another frame size
 004d070e	FUN_004d070e	tested	the square of row 48's c is read from memory twice in the original, once in ours
 004d67ce	EEUCUpgradeTable::Create	tested	the original stores kUpgradeRepair's mStep twice, the compiler drops ours that is overwritten

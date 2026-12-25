@@ -17,6 +17,7 @@
 #include "../lle/UList.h"
 #include "EEGoalQueueContainer.h"
 #include "EEUnit.h"
+#include "EEUnitAction.h"
 #include "EEUnitAreaEffectList.h"
 
 #include <deque>
@@ -25,7 +26,6 @@
 class EEActiveGroup;
 class EEHerd;
 class EEOrbital;
-class EEUnitAction;
 class EEUnitBehavior;
 class EEUnitGoal;
 class EEUnitSet;
@@ -87,7 +87,17 @@ public:
 
     static EEUnitBehavior *FUN_005e7c01(S32 index);
 
-    S32 GetState() const;                                           // of its script, 0 without
+    void SetBehavior(EEUnitBehavior *behavior)
+    {
+        if (mBehavior != behavior)
+            mBehavior = behavior;
+    }
+    void SetFlightTime(S32 time)
+    {
+        if (mFlightTime != time)
+            mFlightTime = time;
+    }
+    U32 GetState() const { return mAction != NULL ? mAction->mState : 0; }                                            // of its script, 0 without
 
     void FUN_005e7c72(U32 frame);
     void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
@@ -98,6 +108,11 @@ public:
     void FUN_005e9664(U32 queue);                                   // empties a queue of orders
     void FUN_005e9770();                                            // it stops
     void FUN_005ea12d(U32 count);                                   // makes mUnknown204
+    void FUN_005eae25(U32 queue);
+    bool FUN_005ec2c3();                                            // whether it may be killed by its player
+    void FUN_005ef6a7();
+    void FUN_005ef738(S32 technology, bool);                        // doesn't have a technology any more
+    void FUN_005f0c73();                                            // stops
     void FUN_005ecd26(U32 queues, bool isRandom);                   // starts anew
     void FUN_005edca4(S32 damage, S32 &result);                     // damage as it is for this unit
     void FUN_005edf6b(const std::vector<GE3DPoint> &way);           // places to go to on the way of its order
