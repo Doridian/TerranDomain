@@ -302,6 +302,9 @@ def cmd_start(args: argparse.Namespace) -> None:
         for variable, file in (("TD_HOOK_CALLS", args.calls), ("TD_HOOK_TRACE", args.trace)):
             if file:
                 e[variable] = winpath(Path(file).resolve())
+    else:       # the game loads every DLL beside it, to see if it's a plug-in: the last run's hook, too
+        for f in (LOADER, "tdhook.dll"):
+            (RUN / f).unlink(missing_ok=True)
     log = open(RUN / "wine.log", "w")
     program = [winpath(RUN / name)]
     if args.switches:
