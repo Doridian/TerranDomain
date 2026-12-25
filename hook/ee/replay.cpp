@@ -411,7 +411,8 @@ static U32 hash_player(const unsigned char *p)
         h.loose(p, 0xb60, 0xb68);
         h.loose(p, 0xb70, 0xb78);       // the lists' first bytes, at 0xb6c and 0xb7c, are never set
         h.loose(p, 0xb80, 0xc88);       // nor is 0xc8c, which nothing seems to use
-        h.loose(p, 0xc90, 0xf04);
+        h.loose(p, 0xc90, 0xf00);
+        h.field(0xf04, at(p, 0xf04) & 0xff);        // a bool; the bytes after it are never set
     }
     return h.v;
 }

@@ -94,7 +94,8 @@ What the port has to get right, too. Seen in the game, each now pinned or left o
 - **`EEMReportStatistics`**, sent by the wall clock (00547365).
 - **Which CT an order falls in.**
 - **Memory that's never set**: a player's two dwords at +0xaf0 and +0xaf4, a computer
-  player's word at +0xc8c and the first bytes of its lists at +0xb6c and +0xb7c. No
+  player's word at +0xc8c, the first bytes of its lists at +0xb6c and +0xb7c, and the
+  three after its bool at +0xf04 (`greeks` differed by them after tick 1, now and then). No
   effect on the game was seen, but whoever hashes or saves them gets rubbish.
 - **Addresses** in the players, which count as "something is there".
 
@@ -105,7 +106,7 @@ were played live. (`--draw` shows little: at full speed only a few frames are dr
 ## The state of it
 
 December 2026, Wine Staging 11.23: all ten recordings, 285,000 ticks or over three hours of
-play, are the same with our 2,224 functions and without. 819 of them were called
+play, are the same with our 2,615 functions and without. 1,005 of them were called
 by at least one; the rest aren't tested by this.
 
 `GEVector::Normalize` made wrong on purpose by one part in a million: caught after tick 1,
