@@ -79,7 +79,7 @@ void EETechTree::FUN_005bbb15(ESChecksum &checksum)
         ids.push_back(mEpochs[i].mData->mId);
     for (std::vector<U32>::iterator theIterator = ids.begin(); theIterator != ids.end(); ++theIterator, weight++) {
         if (!GetTechIDState(*theIterator, isResearched, isObsolete, isObsoleteInEditor))
-            ESVerify("C:\sssi development\Empire Earth\Tech Tree\EETechTree.cpp", 509,
+            ESVerify("C:\\sssi development\\Empire Earth\\Tech Tree\\EETechTree.cpp", 509,
                      "this->GetTechIDState(*theIterator, theCurrentNodeIsResearched, theCurrentNodeIsObsolete, "
                      "theScenEditorObsoleted)");
         S32 state = 0;

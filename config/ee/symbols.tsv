@@ -1016,6 +1016,8 @@
 00841890	data	cplext	zlib 1.1.3, inftrees.c: what inflate_trees_dynamic refers to
 0084190c	data	cpdist	zlib 1.1.3, inftrees.c: what inflate_trees_dynamic refers to
 00841984	data	cpdext	zlib 1.1.3, inftrees.c: what inflate_trees_dynamic refers to
+0089e000	data	__xc_a	where the constructors of globals begin: the entry point 00683798 gives it to _initterm, last before WinMain (msvcrt's crtexe.c)
+0089f15c	data	__xc_z	where they end, the other argument
 008cbb3c	data	onebppswaptable	libpng 1.0.12, pngtrans.c: what png_do_packswap refers to
 008cbc3c	data	twobppswaptable	libpng 1.0.12, pngtrans.c: what png_do_packswap refers to
 008cbd3c	data	fourbppswaptable	libpng 1.0.12, pngtrans.c: what png_do_packswap refers to

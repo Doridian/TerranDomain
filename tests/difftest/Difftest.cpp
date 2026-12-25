@@ -1,7 +1,16 @@
 // Runs one test (Difftest.h):
 //
-//   difftest.exe MODULE.DLL TABLE list
-//   difftest.exe MODULE.DLL TABLE run ID [ADDRESS BYTES]
+//   difftest.exe MODULE TABLE list
+//   difftest.exe MODULE TABLE run|run53|run24 ID [ADDRESS BYTES]
+//
+// MODULE is one of the game's DLLs, or its executable: that is copied to its
+// own address, which the linker has left free for it (tools/difftest.py), and
+// never started. Of its code only the static initialisers run, anew for each
+// side, and what a test calls.
+//
+// run is with the FPU at 53 bits, then at 24. For the executable each has to be
+// a process of its own: ours keeps its variables from the first to the second,
+// the original's side doesn't.
 //
 // TABLE has the functions' addresses on both sides, which tools/difftest.py
 // writes from config/ and the linker's map: the original's image base, then
@@ -17,6 +26,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+// The module has to be there before the constructors of our globals run: they
+// may call what only the original has.
+#pragma warning(disable: 4073)
+#pragma init_seg(lib)
 
 enum {
     kAgree = 0,
@@ -43,8 +57,9 @@ struct Name {
 static Name *sNames;
 static U32 sNameCount;
 static TestEntry *sEntries;
-static HMODULE sModule;
+static char *sModule;           // where it is
 static U32 sModuleOffset;       // where it's loaded, from its image base
+static bool sIsProgram;         // it's the executable, not a DLL
 static const char *sWhat = "starting";
 static Test *sRunning;
 System gSystem;
@@ -54,6 +69,12 @@ static void Fail(const char *what, const char *which)
     printf("difftest: %s: %s\n", what, which);
     fflush(stdout);
     TerminateProcess(GetCurrentProcess(), kCannotRun);
+}
+
+// Called instead of a function of ours that nobody has written yet (tools/difftest.py).
+extern "C" void MissingFunction(const char *name)
+{
+    Fail("nobody has written this yet, and where the original's is isn't known", name);
 }
 
 TestEntry::TestEntry(const char *name, void (*run)(Test &)) : mName(name), mRun(run), mNext(sEntries)
@@ -160,10 +181,14 @@ static struct Hook {
     { "QueryPerformanceFrequency", (void *)GetFrequency },
 };
 
-static void ReplaceImports(HMODULE module)
+static IMAGE_NT_HEADERS *Headers(char *base)
 {
-    char *base = (char *)module;
-    IMAGE_NT_HEADERS *headers = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    return (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+}
+
+// headers: at base, if it's a module that the system has loaded
+static void ReplaceImports(char *base, const IMAGE_NT_HEADERS *headers)
+{
     IMAGE_IMPORT_DESCRIPTOR *library = (IMAGE_IMPORT_DESCRIPTOR *)(
         base + headers->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT].VirtualAddress);
     for (; library->Name != 0; library++) {
@@ -184,20 +209,109 @@ static void ReplaceImports(HMODULE module)
     }
 }
 
+static void ReplaceImports(char *module)
+{
+    ReplaceImports(module, Headers(module));
+}
+
+// --- the executable
+
+// its place (tools/difftest.py): from the second page on, all of it
+extern "C" char gOriginalEnd[];
+
+typedef void (__cdecl *Initialiser)();
+
+static char *sVariables;                // its .data
+static char *sVariablesAtStart;         // as the file has it
+static U32 sVariablesSize;
+
+static char *ReadFile(const char *path, U32 *size)
+{
+    FILE *file = fopen(path, "rb");
+    if (file == 0)
+        Fail("can't read", path);
+    fseek(file, 0, SEEK_END);
+    *size = ftell(file);
+    fseek(file, 0, SEEK_SET);
+    char *data = (char *)malloc(*size + 1);
+    fread(data, 1, *size, file);
+    data[*size] = '\0';
+    fclose(file);
+    return data;
+}
+
+static void LoadImports(char *base, const IMAGE_NT_HEADERS *headers)
+{
+    IMAGE_IMPORT_DESCRIPTOR *library = (IMAGE_IMPORT_DESCRIPTOR *)(
+        base + headers->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT].VirtualAddress);
+    for (; library->Name != 0; library++) {
+        HMODULE from = LoadLibrary(base + library->Name);
+        if (from == 0)
+            Fail("can't load", base + library->Name);
+        U32 *name = (U32 *)(base + (U32)library->OriginalFirstThunk);
+        U32 *slot = (U32 *)(base + (U32)library->FirstThunk);
+        for (; *name != 0; name++, slot++) {
+            bool isNumber = (*name & 0x80000000) != 0;
+            const char *text = isNumber ? (const char *)(*name & 0xffff)
+                                        : (const char *)((IMAGE_IMPORT_BY_NAME *)(base + *name))->Name;
+            *slot = (U32)GetProcAddress(from, text);
+            if (*slot == 0)
+                Fail("an import is missing", isNumber ? base + library->Name : text);
+        }
+    }
+}
+
+// Its sections as the system would load them. Ours are behind them, and the
+// first page is our header.
+static void LoadProgram(const char *path)
+{
+    U32 size;
+    char *file = ReadFile(path, &size);
+    IMAGE_NT_HEADERS *headers = Headers(file);
+    char *base = (char *)headers->OptionalHeader.ImageBase;
+    if (base != (char *)GetModuleHandle(0)
+        || base + headers->OptionalHeader.SizeOfImage != gOriginalEnd)
+        Fail("there is no room for it", path);
+    IMAGE_SECTION_HEADER *section = IMAGE_FIRST_SECTION(headers);
+    for (int i = 0; i < headers->FileHeader.NumberOfSections; i++, section++) {
+        char *to = base + section->VirtualAddress;
+        U32 count = section->SizeOfRawData;
+        if (count > section->Misc.VirtualSize)
+            count = section->Misc.VirtualSize;
+        memcpy(to, file + section->PointerToRawData, count);
+        if (strcmp((const char *)section->Name, ".data") == 0) {
+            sVariables = to;
+            sVariablesSize = section->Misc.VirtualSize;
+            sVariablesAtStart = (char *)malloc(sVariablesSize);
+            memcpy(sVariablesAtStart, to, sVariablesSize);
+        }
+    }
+    if (sVariables == 0)
+        Fail("no .data", path);
+    LoadImports(base, headers);
+    ReplaceImports(base, headers);
+    ReplaceImports((char *)GetModuleHandle("Low-Level Engine.dll"));
+    sModule = base;
+    sIsProgram = true;
+}
+
+// Its variables as they are when WinMain starts. What they held is lost, not freed.
+static void StartVariables()
+{
+    memcpy(sVariables, sVariablesAtStart, sVariablesSize);
+    Initialiser *end = (Initialiser *)Original("__xc_z");
+    for (Initialiser *at = (Initialiser *)Original("__xc_a"); at < end; at++) {
+        if (*at != 0)
+            (*at)();
+    }
+}
+
 // --- the table
 
 static void ReadTable(const char *path)
 {
-    FILE *file = fopen(path, "rb");
-    if (file == 0)
-        Fail("no table", path);
-    fseek(file, 0, SEEK_END);
-    long size = ftell(file);
-    fseek(file, 0, SEEK_SET);
-    char *text = (char *)malloc(size + 1);
-    fread(text, 1, size, file);
-    text[size] = '\0';
-    fclose(file);
+    U32 size;
+    char *text = ReadFile(path, &size);
     U32 lines = 0;
     char *c;
     for (c = text; *c != '\0'; c++)
@@ -392,6 +506,9 @@ void Runner::Run(Test &t, const TestEntry &entry, bool isOriginal)
     t.mRoom = 1 << 20;
     t.mData = (char *)malloc(t.mRoom);
     t.mCases = (U32 *)malloc(kMaximumCases * sizeof(U32));
+    sWhat = "the original's static initialisers";
+    if (sIsProgram)
+        StartVariables();
     sLiveBlocks = 0;
     sLiveBytes = 0;
     sNews = 0;
@@ -432,7 +549,7 @@ bool Runner::Compare(const Test &original, const Test &ours, const char *precisi
 static LONG __stdcall ReportCrash(EXCEPTION_POINTERS *what)
 {
     U32 at = what->ContextRecord->Eip;
-    printf("%s: %s crashed in case %lu: %08lx at %08lx\n", sEntries->mName, sWhat,
+    printf("%s: %s crashed in case %lu: %08lx at %08lx\n", sEntries != 0 ? sEntries->mName : "", sWhat,
            sRunning != 0 ? sRunning->GetCase() : 0, what->ExceptionRecord->ExceptionCode,
            sRunning != 0 && at >= (U32)sModule ? at - sModuleOffset : at);
     fflush(stdout);
@@ -477,15 +594,40 @@ void *Original(const char *name)
     return Runner::OriginalAddress(name);
 }
 
+static struct Loader {
+    Loader();
+} sLoader;
+
+Loader::Loader()
+{
+    if (__argc < 4)
+        Fail("usage", "difftest.exe MODULE TABLE list|run|run53|run24 ...");
+    char **argv = __argv;
+    DWORD id;
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    SetUnhandledExceptionFilter(ReportCrash);
+    HANDLE self;
+    DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &self, 0, FALSE, DUPLICATE_SAME_ACCESS);
+    CreateThread(0, 0, Watch, self, 0, &id);
+    const char *path = argv[1];
+    if (stricmp(path + strlen(path) - 4, ".exe") == 0) {
+        LoadProgram(path);
+    } else {
+        sModule = (char *)LoadLibraryEx(path, 0, LOAD_WITH_ALTERED_SEARCH_PATH);
+        if (sModule == 0)
+            Fail("can't load", path);
+        ReplaceImports(sModule);
+    }
+    ReplaceImports((char *)GetModuleHandle(0));
+    ReadTable(argv[2]);
+}
+
 int main(int argc, char **argv)
 {
     static const struct {
         U32 mFlag;
         const char *mName;
     } kPrecisions[] = { { _PC_53, "53 bits" }, { _PC_24, "24 bits" } };
-    DWORD id;
-    if (argc < 4)
-        Fail("usage", "difftest.exe MODULE.DLL TABLE list|run ...");
     TestEntry *entry;
     if (strcmp(argv[3], "list") == 0) {
         for (entry = sEntries; entry != 0; entry = entry->mNext)
@@ -497,18 +639,6 @@ int main(int argc, char **argv)
     if (entry == 0)
         Fail("no such test", argc < 5 ? "" : argv[4]);
     sEntries = entry;
-    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
-    SetUnhandledExceptionFilter(ReportCrash);
-    HANDLE self;
-    DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &self, 0, FALSE, DUPLICATE_SAME_ACCESS);
-    CreateThread(0, 0, Watch, self, 0, &id);
-    sModule = LoadLibraryEx(argv[1], 0, LOAD_WITH_ALTERED_SEARCH_PATH);
-    if (sModule == 0)
-        Fail("can't load", argv[1]);
-    ReadTable(argv[2]);
-    ReplaceImports(sModule);
-    ReplaceImports(GetModuleHandle(0));
-
     SetUp();
     if (argc > 6)
         Patch((char *)strtoul(argv[5], 0, 16), argv[6]);
@@ -516,6 +646,8 @@ int main(int argc, char **argv)
     int result = kAgree;
     U32 cases = 0;
     for (int i = 0; i < sizeof(kPrecisions) / sizeof(*kPrecisions); i++) {
+        if (argv[3][3] != '\0' && strncmp(argv[3] + 3, kPrecisions[i].mName, 2) != 0)
+            continue;
         Test original;
         Test ours;
         sPrecision = kPrecisions[i].mFlag;

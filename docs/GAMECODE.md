@@ -72,6 +72,43 @@ first loads, others wait while a flag is set, all under a lock of the table's
 A checksum is taken over the tech tree alone (`005bbb15`), as part of the
 player's (`005568b6`). None is taken over the other tables.
 
+### Testing a loader
+
+Equivalents need a test (`make difftest MOD=ee`; DECOMPILING.md, "Testing
+equivalents"), in `tests/ee/`. The table is made up in the test:
+
+```
+DIFFTEST(CPBehavior, "FUN_004d070e")
+{
+    S32 (*load)(FSFileSpec &);
+    DbCPBehaviorRow *rows;
+    t.Function(load);
+    t.Find("DAT_008cfa80", rows);           // this side's
+    while (t.Case(300)) {
+        TableFile file(t, "behavior.dat");  // tests/ee/TableFile.h
+        U32 count = t.Random(0, 20);
+        file.Add(count);
+        for (U32 i = 0; i < count; i++) {
+            DbCPBehaviorRow row;
+            RandomRow(t, row);              // then the fields that matter
+            row.index = t.Random(-2, kCPBehaviorCount - 1);
+            file.Add(&row, sizeof(row));
+        }
+        t.Put(load(file.Spec()));
+        t.Put(rows, kCPBehaviorCount * sizeof(*rows));
+    }
+}
+```
+
+- Set each float field with `t.RandomFloat()`: random bits can be a signalling
+  NaN, which changes when it's copied.
+- `DeleteAll` at the end of a case, if `Create` doesn't empty the table first.
+- No files that end within a row: the rest of the row is what was on the stack.
+- Pointers aren't `Put`, but their place in a table is. `Tables.cpp` has graphics
+  that count as loaded, for a class that takes references.
+- Then `make difftest MOD=ee PROVE=1 V=1 NAME=FUN_004d070e`, and look at what
+  lived.
+
 ### Not written yet
 
 They need classes that nobody has decompiled:
@@ -104,8 +141,5 @@ Besides what DECOMPILING.md lists:
   the first are expanded down to `begin()` and the last stay calls of
   `operator[]`; which, depends on everything before. `EEAnimal::Create` still
   differs by one.
-- **The hook leaves an equivalent out** if it calls a container's function
-  that no matching one calls: nothing says where that is. So
-  `EEAnimal::Create` stays the original's.
 - **Element types don't show** where a container's functions are only called:
   take them from the size that is allocated or copied.

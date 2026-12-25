@@ -10,7 +10,8 @@
   --keep                        the program as it's built already
 
 The program (tests/difftest/, docs/DECOMPILING.md) loads the player's module
-from orig/ and has ours linked in, the same objects that match.py compares. It
+from orig/ and has ours linked in, the same objects that match.py compares. The
+executable goes to its own address, in room kept for it, and isn't started. It
 runs under Wine without a display. Fails if a test does, and if an entry of
 config/<module>/equiv.tsv says `tested` and no test passes for it, or `read`
 though one does. One that says `differs` has to: with 24 bits, not with 53.
@@ -31,6 +32,7 @@ from typing import NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fcompare  # noqa: E402
+import hook  # noqa: E402
 import match  # noqa: E402
 import modules  # noqa: E402
 import symbols  # noqa: E402
@@ -40,7 +42,10 @@ MOD = modules.current()
 BUILD = ROOT / "build" / "difftest" / MOD.name
 EXE = BUILD / "difftest.exe"
 TABLE = BUILD / "table.tsv"
-OURS = 0x400000                 # the program's image base, the linker's default
+# the executable can only be at its own address, which is where ours would be: it gets a section
+# in front of ours, the size of it
+IS_PROGRAM = MOD.path.suffix.lower() == ".exe"
+OURS = MOD.end if IS_PROGRAM else 0x400000      # where the program begins: the linker's default
 LIBRARIES = ["kernel32.lib", "user32.lib", "advapi32.lib", "gdi32.lib", "ole32.lib", "winmm.lib"]
 # what our sources import of Dinkumware's library, which comes with the game
 DINKUM = "LIBRARY sxlrt233.dll\nEXPORTS\n ?gPointerToAssertFunction@std@@3P6AXPBDK0@ZA\n"
@@ -59,6 +64,75 @@ class Function(NamedTuple):
 
 def stale(out: Path, sources: list[Path]) -> bool:
     return not out.exists() or any(s.stat().st_mtime > out.stat().st_mtime for s in sources)
+
+
+def imports(names: set[str]) -> list[Path]:
+    """Import libraries for what our objects take from the game's DLLs."""
+    import pefile
+    setattr(pefile, "MAX_SYMBOL_NAME_LENGTH", 4096)
+    out: list[Path] = []
+    if not IS_PROGRAM:
+        (BUILD / "sxlrt233.def").write_text(DINKUM)
+        out.append(BUILD / "sxlrt233.lib")
+    else:
+        for dll in (MOD.path.parent / "sxlrt233.dll", modules.load()["lle"].path):
+            pe = pefile.PE(str(dll), fast_load=True)
+            pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
+            exported = {e.name.decode() for e in getattr(pe, "DIRECTORY_ENTRY_EXPORT").symbols if e.name}
+            wanted = sorted(n for n in exported if n in names or "__imp_" + n in names)
+            stem = dll.stem.replace(" ", "-")
+            (BUILD / f"{stem}.def").write_text(f'LIBRARY "{dll.name}"\nEXPORTS\n' + "".join(f" {n}\n" for n in wanted))
+            out.append(BUILD / f"{stem}.lib")
+    for lib in out:
+        subprocess.run([str(ROOT / "tools" / "vc6.sh"), "lib", "/nologo", "/machine:ix86", f"/def:{lib.stem}.def",
+                        f"/out:{lib.name}"], cwd=BUILD, capture_output=True, check=True)
+    return out
+
+
+def undefined(objects: list[Path]) -> set[str]:
+    """What the objects use and none of them has."""
+    used: set[str] = set()
+    defined: set[str] = set()
+    for path in objects:
+        for s in fcompare.Coff(path).symbols.values():
+            if s.cls == 2:
+                (defined if s.sec != 0 or s.value else used).add(s.name)
+    return used - defined
+
+
+def originals(names: set[str], ours: list[Path]) -> dict[str, int]:
+    """Where an executable has what nobody has written yet: it's always at the
+    same address, so ours can use that."""
+    module = hook.Module(MOD, ours)
+    out: dict[str, int] = {}
+    for name in names:
+        if name.startswith("?") and not name.startswith(("??2@", "??3@")):      # not the C library's
+            address = module.place(name) or module.learned(name)
+            if address is not None:
+                out[name] = address
+    return out
+
+
+def write_extra(places: dict[str, int], missing: list[str]) -> Path:
+    """An object with originals(), and for what isn't anywhere something that says so."""
+    obj = hook.NewObject()
+    code, data = obj.add(".text", hook.NewObject.CODE), obj.add(".data", hook.NewObject.DATA)
+    if IS_PROGRAM:
+        # room for it, from the second page on: the linker puts code first, and this object is the first
+        size = MOD.end - MOD.base - 0x1000
+        room = obj.add(".game", 0xE00000A0, size)
+        obj.define("_gOriginalEnd", room, size)
+        for name, address in sorted(places.items()):
+            obj.define(name, room, address - MOD.base - 0x1000)
+    else:
+        obj.define("_gOriginalEnd", data, 0)
+    for i, name in enumerate(missing):
+        obj.put(data, fcompare.plain(name).encode() + b"\0", f"missing!{i}")
+        # push name; mov eax, MissingFunction; call eax
+        obj.put(code, b"\x68" + bytes(4) + b"\xB8" + bytes(4) + b"\xFF\xD0", name, {1: f"missing!{i}", 6: "_MissingFunction"})
+    path = BUILD / "extra.obj"
+    obj.write(path)
+    return path
 
 
 def build() -> bool:
@@ -81,24 +155,31 @@ def build() -> bool:
                 print(f"{error}\ndifftest: {cpp.relative_to(ROOT)} doesn't compile")
                 return False
     vc6 = str(ROOT / "tools" / "vc6.sh")
-    (BUILD / "sxlrt233.def").write_text(DINKUM)
-    subprocess.run([vc6, "lib", "/nologo", "/machine:ix86", "/def:sxlrt233.def", "/out:sxlrt233.lib"], cwd=BUILD,
-                   capture_output=True, check=True)
-    EXE.unlink(missing_ok=True)
-    r = subprocess.run([vc6, "link", "/nologo", "/subsystem:console", "/opt:noref", "/opt:noicf",
-                        "/force:unresolved", "/map:difftest.map", "/out:difftest.exe", *[os.path.relpath(o, BUILD) for o in objects], "sxlrt233.lib", *LIBRARIES],
-                       cwd=BUILD, capture_output=True, text=True)
-    # what our sources call but nobody has written yet is at address 0
-    missing = sorted(set(re.findall(r"unresolved external symbol (.*)", r.stdout)))
+    names = undefined(objects)
+    libraries = imports(names)
+    places = originals(names, [match.object_path(MOD, cpp) for cpp in sorted((src / MOD.name).glob("*.cpp"))]) \
+        if IS_PROGRAM else {}
+
+    def link(missing: list[str]) -> subprocess.CompletedProcess[str]:
+        EXE.unlink(missing_ok=True)
+        inputs = [os.path.relpath(o, BUILD) for o in [write_extra(places, missing), *objects, *libraries]]
+        return subprocess.run([vc6, "link", "/nologo", "/subsystem:console", "/opt:noref", "/opt:noicf",
+                               "/force:unresolved", "/map:difftest.map", "/out:difftest.exe",
+                               *inputs, *LIBRARIES], cwd=BUILD, capture_output=True, text=True)
+
+    r = link([])
+    # what our sources call but nobody has written yet
+    missing = sorted(set(re.findall(r'unresolved external symbol (?:".*" \()?([^\s")]+)', r.stdout)))
     if missing:
         (BUILD / "missing.txt").write_text("\n".join(missing) + "\n")
         print(f"difftest: {len(missing)} functions or containers' members aren't there "
-              f"({(BUILD / 'missing.txt').relative_to(ROOT)}): a test that needs one crashes at 00000000")
+              f"({(BUILD / 'missing.txt').relative_to(ROOT)}): a test that needs one stops there")
+        r = link(missing)
     if not EXE.exists():
         print("\n".join(sorted(set(r.stdout.splitlines()))))
         print("difftest: the program doesn't link")
         return False
-    write_table()
+    write_table(places)
     return True
 
 
@@ -112,16 +193,20 @@ def ours() -> dict[str, int]:
     return out
 
 
-def write_table() -> None:
+def write_table(places: dict[str, int]) -> None:
     """The functions and variables both sides have, for the program: found as the
-    comparer finds them, by the export table and config/."""
+    comparer finds them, by the export table and config/. places: what ours uses
+    of the original's."""
     exe = fcompare.Exe()
     named = {s.name: s.address for s in symbols.load()}
     rows: list[Function] = []
     done: set[str] = set()
-    for name, address in ours().items():
+    for name, address in [*ours().items(), *places.items()]:
         plain = fcompare.plain(name)
         original = exe.exported.get(fcompare.key(name), named.get(name, named.get(plain)))
+        original = places.get(name, original)
+        if original is None and (m := re.search(r"(?:^|::)(?:FUN|DAT)_([0-9a-f]{8})$", plain)):
+            original = int(m.group(1), 16)
         if original is not None:
             rows.append(Function(original, address, name, plain))
             done |= {name, plain}
@@ -154,6 +239,23 @@ def run(*args: str) -> tuple[int, str]:
     except subprocess.TimeoutExpired:
         return 5, "no answer\n"
     return r.returncode, r.stdout
+
+
+def run_test(name: str, *change: str) -> tuple[int, str]:
+    """A test with both of the FPU's precisions."""
+    if not IS_PROGRAM:
+        return run("run", name, *change)
+    worst, cases = 0, 0
+    lines: list[str] = []
+    for mode in ("run53", "run24"):         # a process each: see Difftest.cpp
+        code, text = run(mode, name, *change)
+        worst = max(worst, code)
+        for line in text.splitlines():
+            if m := re.fullmatch(r"(\d+) cases", line):
+                cases += int(m.group(1))
+            else:
+                lines.append(line)
+    return worst, "\n".join([*lines, *([f"{cases} cases"] if cases else [])])
 
 
 def find(table: list[Function], name: str) -> Function:
@@ -233,7 +335,7 @@ def prove(names: list[str], table: list[Function], jobs: int, verbose: bool) -> 
         code, relocated = our_code(f)
         tried = mutants(code, f.ours, relocated)
         with ThreadPoolExecutor(jobs) as pool:
-            answers = list(pool.map(lambda m: run("run", name, f"{m[0]:08x}", m[1].hex()), tried))
+            answers = list(pool.map(lambda m: run_test(name, f"{m[0]:08x}", m[1].hex()), tried))
         # one that differs with 24 bits anyway has to with 53, too
         differs = f.original in known and known[f.original].sure == "differs"
         results = [0 if r == 1 and differs and "with 53 bits" not in text else r for r, text in answers]
@@ -309,7 +411,7 @@ def main() -> int:
     passed: set[int] = set()
     differing: set[int] = set()
     with ThreadPoolExecutor(args.jobs) as pool:
-        for name, (code, text) in zip(tests, pool.map(lambda t: run("run", t), tests)):
+        for name, (code, text) in zip(tests, pool.map(run_test, tests)):
             f = find(table, name)
             lines = text.splitlines()
             cases = lines.pop() if lines and lines[-1].endswith(" cases") else "?"

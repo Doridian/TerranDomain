@@ -161,7 +161,7 @@ that is one, `GE3DLine::Intersects` with a sphere (`1002568d`), and the others a
 tested. Reading alone had passed two that weren't equivalent (below).
 
 The program (`tests/difftest/`, built by VC6) loads the player's
-`Low-Level Engine.dll` and has our objects linked in, the very ones `make match`
+`Low-Level Engine.dll` (for `ee` see below) and has our objects linked in, the very ones `make match`
 compares. Addresses come from the export table and `config/`, for ours from the
 linker's map. A test is written once and runs twice, for the original's side and
 ours, with the same random numbers. What it `Put`s has to be the same bit for
@@ -199,8 +199,9 @@ DIFFTEST(ArcCos, "UMArcCos")            // its name in config/; the mangled one 
 - Variables that a function keeps (static ones) last from case to case, on
   each side its own. Don't `Put` pointers.
 - A container's members that our objects need and don't have: instantiate it in
-  `tests/<module>/Containers.cpp`. What nobody has decompiled yet is left out
-  of the program with a note, and a test that needs it crashes at 00000000.
+  `tests/<module>/Containers.cpp`. What nobody has decompiled yet is listed in
+  `build/difftest/<module>/missing.txt`, and a test that needs it stops there
+  and says its name.
 - Containers of different kinds can be one tree to the linker, as `map<U32,
   U32>` and `multimap<U32, U32>` are: `Containers.cpp` says how they're told
   apart.
@@ -230,6 +231,44 @@ What the tests found in functions that had been judged right:
 - `UString` and `UWideString` allocate 256 characters by default, not 64
   (`lle:101092b0`, `101092d0`). The functions matched: nothing compared
   variables then.
+
+### The executable
+
+`make difftest MOD=ee` runs the functions of `Empire Earth.exe`, which can't be
+loaded like a DLL: it has no relocations, so it works at 0x400000 only. The test
+program is linked for that address itself, with an empty section in front
+(`.game`) as large as the game's image, and ours behind it. `LoadProgram`
+(`Difftest.cpp`) copies the sections of the player's file there and fills its
+import table, with the real `lle` and `sxlrt233.dll` among others.
+
+The game is never started. Its entry point doesn't run, only its static
+initialisers (the table `__xc_a` to `__xc_z` in `config/ee/symbols.tsv`), so
+its containers are there and empty. No window, and a warm run takes 0.1 s a
+test. Each test has its own process, and one for each of the FPU's precisions.
+`.cms_t` and `.cms_d` are copied like any section, and nothing in them is run.
+
+The other ways, and why not:
+
+- `LoadLibrary`, or mapping the file from a program that is elsewhere: the
+  address is taken by then. `lle` and `sxlrt233.dll` prefer the same one, and
+  Wine moved the second over 0x400000.
+- Inside the real process, through the hook's loader: that starts the game,
+  with its window and its state, for each test, and a crash ends it.
+
+**Whose variables.** Each side has its own copy of what `src/ee` defines: the
+tables are ours for our `Create`, the original's for its. `t.Find` gives this
+side's. What `src/ee` only declares, because nobody has written it, is the
+original's for both sides, function or variable, as in the hook. The
+original's variables are set back to the start before its side runs. So for a
+function that calls such code:
+
+- it's fine if that code changes only what it's given;
+- if it reads a table, it reads the original's: fill that one, too, or keep
+  the case away from it.
+
+`lle` is the original DLL for both sides, shared.
+
+The first run of a session takes half a minute, which is Wine starting.
 
 ### The maths tables
 
