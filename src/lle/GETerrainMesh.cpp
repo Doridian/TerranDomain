@@ -6,6 +6,7 @@
 #include "GETransformation.h"
 #include "GEViewport.h"
 #include "TMTimer.h"
+#include "U2DConvexHull.h"
 #include "U2DFractal.h"
 #include "URandom.h"
 #include "UString.h"
@@ -1369,6 +1370,54 @@ void GETerrainMesh::UpdateWaterAnimation()
 // own texture and, faded in over it, with those of the three tiles to its left
 // and below: as each one of these comes before it, only its points on their side
 // are opaque. The texture with the lowest address goes first, and fully.
+void GETerrainMesh::GetTileRowsInVolume(const std::vector<GE3DPoint> &points, std::vector<TileRow> &rows,
+                                        U2DPoint<S32> &bottomLeft, U2DPoint<S32> &topRight)
+{
+    std::map<S32, std::pair<S32, S32> > hullRows;
+    U2DConvexHull<float> hull;
+    std::vector<U2DPoint<float> > corners;
+    U2DPoint<float> corner;
+    S32 count = mTileRowCount;
+    S32 left = INT_MAX;
+    S32 bottom = INT_MAX;
+    std::map<S32, std::pair<S32, S32> >::iterator row;
+    S32 right = INT_MIN;
+    S32 top = INT_MIN;
+    for (U32 i = 0; i < points.size(); i++) {
+        corner.SetX(points[i].GetX());
+        corner.SetY(points[i].GetY());
+        corners.push_back(corner);
+    }
+    hull.SetPoints(corners, false);
+    hull.GetTileRows(hullRows);
+    for (row = hullRows.begin(); row != hullRows.end() && (*row).first < count; ++row) {
+        S32 y = (*row).first;
+        if (y >= 0) {
+            S32 first = (*row).second.first;
+            S32 last = (*row).second.second;
+            S32 start = mTileRows[y].mStart;
+            S32 end = mTileRows[y].mStart + mTileRows[y].mLength - 1;
+            if (last >= start && first <= end) {
+                if (first <= start)
+                    first = start;
+                if (last >= end)
+                    last = end;
+                rows.push_back(std::make_pair(y, std::make_pair(first, last)));
+                if (left >= first)
+                    left = first;
+                if (right <= last)
+                    right = last;
+                if (bottom >= y)
+                    bottom = y;
+                if (top <= y)
+                    top = y;
+            }
+        }
+    }
+    bottomLeft.SetXY(left, bottom);
+    topRight.SetXY(right, top);
+}
+
 void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &viewport, U32, U32, U32, bool orthographic)
 {
     std::vector<GE3DPoint> worldPoints;

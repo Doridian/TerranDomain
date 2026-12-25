@@ -44,6 +44,49 @@
 10035db7	func	??0Screen@GERasterizer@@QAE@PAVGEScreen@@@Z	our name: a screen's states, made in AddValidScreen
 10035e73	func	??0GERFogAttributes@@QAE@XZ	the class is exported by GetFogAttributes' argument; what is set are its fields
 10035e9c	func	??1Screen@GERasterizer@@QAE@XZ	our name: a screen's states, deleted in Deactivate
+10039743	func	IsBackEdgeInView	our name: called only by GETerrainMesh's functions for the edges, exported
+1003981c	func	IsLineInView	our name: called only by GETerrainMesh's functions for the edges, exported
+1003add5	func	IsFrontEdgeInView	our name: called only by GETerrainMesh's functions for the edges, exported
+1003b138	func	IsLeftEdgeInView	our name: called only by GETerrainMesh's functions for the edges, exported
+1003b4ab	func	IsRightEdgeInView	our name: called only by GETerrainMesh's functions for the edges, exported
+1003fab2	func	??_E?$U2DPolygon@M@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes; U2DConvexHull<float>'s is the same code
+1003fd94	func	??0?$U2DPolygon@M@@QAE@XZ	sets the vtable of U2DPolygon<float>, named in the RTTI
+10040486	func	?VirtualAt12@?$U2DPolygon@M@@UAEXXZ	our name for the member: slot 3 of U2DPolygon<float>'s vtable, named in the RTTI
+100404a1	func	?GetProjectedPoint@?$U2DPolygon@M@@UBE?AV?$U2DPoint@M@@ABV2@M00@Z	our name for the member: slot 4 of U2DPolygon<float>'s vtable, named in the RTTI
+10040588	func	?GetClosestPoint@?$U2DPolygon@M@@UBE?AV?$U2DPoint@M@@ABV2@@Z	our name for the member: slot 5 of U2DPolygon<float>'s vtable, named in the RTTI
+10040b80	func	?GetClosestPoints@?$U2DPolygon@M@@UBEXABV1@AAV?$U2DPoint@M@@1@Z	our name for the member: slot 6 of U2DPolygon<float>'s vtable, named in the RTTI
+10040e14	func	?GetClosestVertex@?$U2DPolygon@M@@UBE?AV?$U2DPoint@M@@ABV2@@Z	our name for the member: slot 7 of U2DPolygon<float>'s vtable, named in the RTTI
+10040ee4	func	?GetClosestVertexIndex@?$U2DPolygon@M@@UBEJABV?$U2DPoint@M@@@Z	our name for the member: slot 8 of U2DPolygon<float>'s vtable, named in the RTTI
+10040f6f	func	?Load@?$U2DPolygon@M@@UAEJAAVFSFile@@@Z	our name for the member: slot 9 of U2DPolygon<float>'s vtable, named in the RTTI
+10040fd5	func	?Save@?$U2DPolygon@M@@UBEJAAVFSFile@@@Z	our name for the member: slot 10 of U2DPolygon<float>'s vtable, named in the RTTI
+10041048	func	?Contains@?$U2DPolygon@M@@UBE_NABV?$U2DPoint@M@@@Z	our name for the member: slot 11 of U2DPolygon<float>'s vtable, named in the RTTI
+10041246	func	?ComputeCenter@?$U2DPolygon@M@@UAEXXZ	our name for the member: slot 12 of U2DPolygon<float>'s vtable, named in the RTTI
+100412a0	func	?MakeConvex@?$U2DPolygon@M@@UAEXXZ	our name for the member: slot 13 of U2DPolygon<float>'s vtable, named in the RTTI
+100412e9	func	?ComputeArea@?$U2DConvexHull@M@@UAEMXZ	our name for the member: slot 1 of U2DConvexHull<float>'s vtable, named in the RTTI
+100413ec	func	?SetPoints@?$U2DConvexHull@M@@UAEXABV?$vector@V?$U2DPoint@M@@V?$allocator@V?$U2DPoint@M@@@std@@@std@@_N@Z	our name for the member: slot 2 of U2DConvexHull<float>'s vtable, named in the RTTI
+1004156e	func	?GetTileRows@?$U2DConvexHull@M@@UBEXAAV?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@@Z	our name for the member: slot 14 of U2DConvexHull<float>'s vtable, named in the RTTI
+10041642	func	?AddTileRows@?$U2DConvexHull@M@@UBEXABVGE3DLine@@AAV?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@@Z	our name for the member: slot 15 of U2DConvexHull<float>'s vtable, named in the RTTI
+10041861	func	?Load@?$U2DConvexHull@M@@UAEJAAVFSFile@@@Z	our name for the member: slot 9 of U2DConvexHull<float>'s vtable, named in the RTTI
+1004186d	func	?Validate@?$U2DConvexHull@M@@UAEX_N@Z	our name for the member: slot 16 of U2DConvexHull<float>'s vtable, named in the RTTI
+1004196b	func	?Save@?$U2DConvexHull@M@@UBEJAAVFSFile@@@Z	our name for the member: slot 10 of U2DConvexHull<float>'s vtable, named in the RTTI
+10041977	func	?Contains@?$U2DConvexHull@M@@UBE_NABV?$U2DPoint@M@@@Z	our name for the member: slot 11 of U2DConvexHull<float>'s vtable, named in the RTTI
+10041acb	func	?DistanceTo@?$U2DPoint@M@@QBEMABV1@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10041af6	func	?DistanceToSquared@?$U2DPoint@M@@QBEMABV1@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10041c2b	func	?Clear@?$U2DConvexHull@M@@AAEXXZ	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10041c5b	func	?GetPointCount@?$U2DPolygon@M@@QBEKXZ	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10041c99	func	??_E?$U2DGrahamsAlgorithm@M@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10041cbe	func	?GetSide@?$U2DPoint@M@@QBEJABV1@0@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+1004209c	func	?Load@?$U2DPoint@M@@QAEJAAVFSFile@@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+100420d0	func	?Save@?$U2DPoint@M@@QBEJAAVFSFile@@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10042104	func	?Load@?$U2DRectangle@M@@QAEJAAVFSFile@@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10042156	func	?Save@?$U2DRectangle@M@@QBEJAAVFSFile@@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+100421a8	func	?Compute@?$U2DGrahamsAlgorithm@M@@QAEXABV?$vector@V?$U2DPoint@M@@V?$allocator@V?$U2DPoint@M@@@std@@@std@@AAV23@@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
+100422cd	func	?SortPoints@?$U2DPolygon@M@@IAEXABUIsLower@1@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10042491	func	??0IsBefore@?$U2DGrahamsAlgorithm@M@@QAE@ABV1@@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
+10042881	func	?MoveLowestToFront@?$U2DGrahamsAlgorithm@M@@AAEXXZ	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
+100428f3	func	?RemoveMarked@?$U2DGrahamsAlgorithm@M@@AAEXXZ	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
+100429de	func	?Scan@?$U2DGrahamsAlgorithm@M@@AAEXAAV?$vector@V?$U2DPoint@M@@V?$allocator@V?$U2DPoint@M@@@std@@@std@@@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
+10043012	func	??M?$U2DPoint@M@@QBE_NABV0@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 1004a803	func	ISShutdown	our name: what ISInitialize registers with URegisterShutdown

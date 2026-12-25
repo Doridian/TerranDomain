@@ -3,9 +3,12 @@
 #ifndef LLE_U2DPOINT_H
 #define LLE_U2DPOINT_H
 
+#include "ErrorSystem.h"
+#include "FSFile.h"
 #include "LLEApi.h"
 
 #include <algorithm>
+#include <math.h>
 #include <vector>
 
 template <class T>
@@ -18,13 +21,21 @@ public:
     U2DPoint &operator=(const U2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }
 
     bool operator==(const U2DPoint &other) const;
+    bool operator<(const U2DPoint &other) const;        // the lower one first, then the one to the right
 
     T GetX() const { return mX; }
     T GetY() const { return mY; }
     void SetXY(T x, T y) { mX = x; mY = y; }
     void SetX(T x) { mX = x; }
     void SetY(T y) { mY = y; }
+    T DistanceTo(const U2DPoint &other) const;
     T DistanceToSquared(const U2DPoint &other) const;
+    // 1 when this point is to the left of the way from start to end, -1 to
+    // the right, 0 on it
+    S32 GetSide(const U2DPoint &start, const U2DPoint &end) const;
+
+    S32 Load(FSFile &file);
+    S32 Save(FSFile &file) const;
 
 private:
     T mX;
@@ -38,9 +49,57 @@ bool U2DPoint<T>::operator==(const U2DPoint &other) const
 }
 
 template <class T>
+bool U2DPoint<T>::operator<(const U2DPoint &other) const
+{
+    return GetY() < other.GetY() || (GetY() == other.GetY() && GetX() > other.GetX());
+}
+
+template <class T>
+T U2DPoint<T>::DistanceTo(const U2DPoint &other) const
+{
+    T squared = (mX - other.GetX()) * (mX - other.GetX()) + (mY - other.GetY()) * (mY - other.GetY());
+    return (T)sqrt(squared);
+}
+
+template <class T>
 T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 {
-    return (mX - other.mX) * (mX - other.mX) + (mY - other.mY) * (mY - other.mY);
+    return (mX - other.GetX()) * (mX - other.GetX()) + (mY - other.GetY()) * (mY - other.GetY());
+}
+
+template <class T>
+S32 U2DPoint<T>::GetSide(const U2DPoint &start, const U2DPoint &end) const
+{
+    T area = (mY - start.mY) * (end.mX - start.mX) - (end.mY - start.mY) * (mX - start.mX);
+    if (area > 0.0)
+        return 1;
+    if (area < 0.0)
+        return -1;
+    return 0;
+}
+
+template <class T>
+S32 U2DPoint<T>::Load(FSFile &file)
+{
+    if (file.GetIsOpen()) {
+        S32 result = file.Read(mX);
+        if (result == keseOK)
+            result = file.Read(mY);
+        return result;
+    }
+    return kErrorNotOpen;
+}
+
+template <class T>
+S32 U2DPoint<T>::Save(FSFile &file) const
+{
+    if (file.GetIsOpen()) {
+        S32 result = file.Write(mX);
+        if (result == keseOK)
+            result = file.Write(mY);
+        return result;
+    }
+    return kErrorNotOpen;
 }
 
 // The average, or the point that's closest to it when it has to be one of

@@ -36,6 +36,37 @@ inline void IterSwap(It left, It right, T *)
     *right = value;
 }
 
+template <class T>
+void swap(T &left, T &right)
+{
+    T value = left;
+    left = right;
+    right = value;
+}
+
+// Drops all but the first of the equal ones in a row; what's behind the end it
+// gives stays as it was.
+template <class It>
+inline It unique(It first, It last)
+{
+    It start = first;
+    for (; first != last; first = start) {
+        if (++start == last)
+            return last;
+        if (*first == *start)
+            break;
+    }
+    if (first == last)
+        return last;
+    It to = first;
+    for (++start; start != last; ++start)
+        if (!(*first == *start)) {
+            *++to = *start;
+            first = start;
+        }
+    return ++to;
+}
+
 template <class In, class Out>
 inline Out copy_backward(In first, In last, Out to)
 {
@@ -187,6 +218,23 @@ inline void Sort(It first, It last, Size depth, Less less)
         Sort(first, middle, depth /= 2, less);
         first = middle;
     }
+}
+
+template <class T>
+struct SortLess {
+    bool operator()(const T &left, const T &right) const { return left < right; }
+};
+
+template <class It, class T>
+inline void SortAll(It first, It last, T *)
+{
+    sort(first, last, SortLess<T>());
+}
+
+template <class It>
+inline void sort(It first, It last)
+{
+    SortAll(first, last, ValueType(first));
 }
 
 template <class It, class Less>
