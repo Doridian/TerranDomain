@@ -139,7 +139,7 @@ public:
     void SetColorTable(std::vector<GEColor> &colors);
 
     // tiles
-    void DereferenceTile(U32 x, U32 y) { mTileRows[y].mTiles[x - mTileRows[y].mStart].mReferenceCount--; }
+    __forceinline void DereferenceTile(U32 x, U32 y) { mTileRows[y].mTiles[x - mTileRows[y].mStart].mReferenceCount--; }
     bool GetIsValidTile(U32 x, U32 y) const
     {
         return y < mTileRowCount && x - mTileRows[y].mStart < mTileRows[y].mLength;
@@ -155,7 +155,7 @@ public:
     bool GetIsBottomEdgeTile(S32 x, S32 y) const { return x - y == mBottomEdge; }
     U32 GetTextureSetID(U32 x, U32 y) const { return mTileRows[y].mTiles[x - mTileRows[y].mStart].mTextureSetID; }
     unsigned char GetWaterInfo(U32 x, U32 y) const { return mTileRows[y].mTiles[x - mTileRows[y].mStart].mWaterInfo; }
-    void ReferenceTile(U32 x, U32 y)
+    __forceinline void ReferenceTile(U32 x, U32 y)
     {
         GETMTile &tile = mTileRows[y].mTiles[x - mTileRows[y].mStart];
         if (tile.mReferenceCount > 0)

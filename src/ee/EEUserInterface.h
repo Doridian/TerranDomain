@@ -17,7 +17,7 @@ public:
     void FUN_0066192f(EEAction *action);
     void FUN_00661c8e();                                        // start loading
     void FUN_00661f79(const UWideString &text, S32);            // a line of the game's messages
-    void FUN_00661fd4();
+    void FUN_00661fd4();                                        // show anew what can be built
     void FUN_00661fe9(U32 player, U32 option);                  // a player's settings changed
     void FUN_00662004();                                        // the game's did
     void FUN_00662019(unsigned short value, bool isLagging);

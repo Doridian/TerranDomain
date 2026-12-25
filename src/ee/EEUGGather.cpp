@@ -872,11 +872,11 @@ bool EEUGGather::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     case kTriggerResourceAccessible: {
         EEUCBasicCitizen *citizen = dynamic_cast<EEUCBasicCitizen *>(unit->GetClass());
         if (unit->mClass->mClassType == kClassLandCitizen) {
-            if (mResourceTarget != NULL && mResourceTarget->mTile->mUnitCount != 1 &&
+            if (mResourceTarget != NULL && mResourceTarget->mTile->mTerrainType != 1 &&
                 DAT_00917bc8.FUN_0061296a(unit, mResourceTarget))
                 result = citizen->FUN_005ffe43(unit, mResourceTarget);
         } else if (unit->mClass->mClassType == kClassNavalCitizen) {
-            if (mResourceTarget != NULL && mResourceTarget->mTile->mUnitCount == 1 &&
+            if (mResourceTarget != NULL && mResourceTarget->mTile->mTerrainType == 1 &&
                 DAT_00917bc8.FUN_0061296a(unit, mResourceTarget))
                 result = citizen->FUN_005ffe43(unit, mResourceTarget);
         }

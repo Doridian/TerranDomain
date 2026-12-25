@@ -16,6 +16,7 @@
 class EEComplexUnit;
 class EEGraphicObject;
 class EEPlayer;
+class EETechTreeNode;
 class EEUnitClass;
 class EEUnitClassUpgrade;
 class GE3DPoint;
@@ -40,8 +41,8 @@ public:
     virtual void FUN_005ea210(S32 x, S32 y);                        // starts to see from there
     virtual S32 FUN_0061648e();
     virtual void FUN_005eb579(FILE *file, S32);                     // all of it, for the out of sync dump
-    virtual bool FUN_006167c7(EEUnit *other);                       // whether other may stand where it stands
-    virtual S32 FUN_00616808(EEUnit *other);
+    virtual bool FUN_006167c7(EEUnit *other);                      // whether other may stand where it stands
+    virtual S32 FUN_00616808(U32 parts);                           // a checksum of parts of it
     // the tile within distance of it that is on land or water as isWater says
     virtual void FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance);
     virtual EEGraphicObject *FUN_006178fb();
@@ -58,9 +59,11 @@ public:
     static EEUnit *FUN_00616776(EEUnitClass *unitClass, S32 x, S32 y, EEPlayer *player);
     static EEUnit *FUN_006167ab();
 
+    EETechTreeNode *FUN_0040dce7();                                 // the technology that makes it
     U2DPoint<S32> FUN_00409823() const;                             // its tile
     EEUnitClass *GetClass() const { return mClass; }
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
+    EEUnitClassUpgrade *GetUpgrade() const { return mUpgrade; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }
     U32 GetResource() const { return mResource; }
 

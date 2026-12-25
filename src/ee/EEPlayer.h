@@ -37,6 +37,7 @@ class EEUnit;
 class EEUnitClass;
 class EEUnitClassUpgrade;
 class EEWUnitsOffMapInfo;
+class RTSTile;
 
 const U32 kSavedGroupCount = 20;
 const U32 kPlayerCount = 17;                    // with the world
@@ -110,6 +111,13 @@ public:
     virtual void FUN_0043ff5f(EEComplexUnit *unit);
     virtual void FUN_0055a5cc(S32 unitClass);
 
+    U32 FUN_0040dcce() const { return mTowns.size(); }
+    EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
+
+    EETechTree *GetTechTree() const { return mTechTree; }
+    U32 GetUnknownae8() const { return mUnknownae8; }
+
+
     EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
     void AddEvent(const U2DPoint<S32> &where, S32 kind, EEPlayer *player, S32 value, bool isNew)    // (our name)
     {
@@ -117,8 +125,6 @@ public:
     }
     EEAirTrafficControl *GetAirTrafficControl(S32 kind) const { return mAirTrafficControls[kind - 1]; }
     void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
-    EETechTree *GetTechTree() const { return mTechTree; }
-    EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
 
     // one of its units has an order to attack, or hasn't any more (our names)
     void AddAttacker()
@@ -148,11 +154,20 @@ public:
     EEUnit *FUN_00556490(EEComplexUnit *unit);                      // the nearest that's to be built, or NULL
     void FUN_0055cd08(U32 unitClass);                               // notes a class whose buttons may not be loaded
     void FUN_0055cd84(U32 unitClass);                               // one whose media may not be
+    void FUN_00554e1c(EEUnit *unit);                                // one of mUnknown7ec if it isn't yet
+    void FUN_0055495e(EEComplexUnit *unit);                         // one of mUnknown894 if it isn't yet
+    void FUN_0055542d(EEComplexUnit *unit, bool);                   // it has a unit that makes a technology
+    bool FUN_0055c5bb(U32 unitID);                                  // whether a unit was loaded with the scenario
     void FUN_00555a56(S32 object, EEButtonObject *button, S32);
     EEPPatrolGroup *FUN_00556dcf(U32 id);
+    EEWUnitsOffMapInfo *FUN_005570af(EEUnit *unit);                 // of a unit that is in another; NULL without
     void FUN_00557182();                                            // makes what it has
     void FUN_00558c93(U32 unitClass);                               // references a class's media
     void FUN_00558cb6(U32 unitClass, unsigned char which);
+    void FUN_00559153(RTSTile *tile, U32 x, U32 y);                 // a unit of it sees a tile
+    void FUN_00555ef7(RTSTile *tile);                               // and doesn't any more
+    void FUN_00559e80(EEUnit *unit);                                // a unit is gone from it, into another
+    void FUN_0055bb9f(EEUnit *unknown9d8, bool);                    // makes it mUnknown9d8
     void FUN_00559df7(EEUnit *unit);                                // a unit comes back to it
     void FUN_0055c07f(U32 unitClass);
     void FUN_0055bb7c(EEUnit *unknown9d8);                          // makes it mUnknown9dc

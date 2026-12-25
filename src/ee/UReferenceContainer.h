@@ -71,6 +71,15 @@ public:
             DropReference(*item);
         mItems.clear();
     }
+    void FUN_005f1820(const UReferenceContainer &from)      // has the same ones
+    {
+        Clear();
+        for (std::vector<T>::const_iterator item = from.mItems.begin(); item != from.mItems.end(); ++item) {
+            T added = *item;
+            added->Reference();
+            mItems.push_back(added);
+        }
+    }
     void Clear()
     {
         LetGo();

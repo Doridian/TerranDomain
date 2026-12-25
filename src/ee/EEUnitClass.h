@@ -155,6 +155,14 @@ public:
     bool FUN_00404aee();                                            // whether it is a building to store at
     static void FUN_0062188d();                                     // makes them all
     static void FUN_0062251a(EEUnitClass *unitClass);
+    bool FUN_00404b37() const                                       // whether its units carry others
+    {
+        return mClassType == kClassLandTransport || mClassType == kClassHelicopterTransport
+            || mClassType == kClassNavalTransport || mClassType == kClassFortress;
+    }
+    bool FUN_0061e45d(U32 flag);
+    void FUN_006238f3(EEComplexUnit *unit);                         // leaves its mField_384
+    static EEUnitClass *FUN_005e7c16(S32 index) { return DAT_009418a0[index]; }
     void FUN_0061e11c(EEComplexUnit *unit);                         // the unit fires
     bool FUN_0061fc51(EEComplexUnit *unit, EEUnit *target, bool);   // whether the unit can fire that way
     bool FUN_0061fcaf(EEComplexUnit *unit, const GE3DPoint &target, bool);
@@ -162,6 +170,13 @@ public:
     void FUN_00622501();                                            // one of its units is gone
 
     EEGraphicEffect *GetField_250() const { return mField_250; }
+    S32 GetTech() const { return mTech; }
+    U32 GetIndex() const { return mIndex; }
+    bool GetIsBelow() const                                         // whether its units are under water
+    {
+        return mClassType == kClassSubmergedNaval || mClassType == kClassSeaAnimal;
+    }
+    float GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
     U32 GetWeapon() const { return mField_bc; }     // named by a check in EEUGAttackUnit.cpp
     float GetField_e8() const { return mField_e8; }
     float GetRange() const { return mRange; }
@@ -174,14 +189,6 @@ public:
     float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
     float GetField_240() const { return mField_240; }
     float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
-    U32 GetIndex() const { return mIndex; }
-    S32 GetTech() const { return mTech; }
-    float GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
-    bool FUN_00404b37() const                                       // whether it carries units
-    {
-        return mClassType == kClassLandTransport || mClassType == kClassHelicopterTransport
-            || mClassType == kClassNavalTransport || mClassType == kClassFortress;
-    }
     S32 GetClassType() const { return mClassType; }
     S32 GetField_344() const { return mField_344; }
     bool GetIsCitizen() const { return mClassType == kClassLandCitizen || mClassType == kClassNavalCitizen; }

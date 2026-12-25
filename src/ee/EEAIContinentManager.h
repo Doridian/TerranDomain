@@ -6,14 +6,14 @@
 
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
-#include "EEAIPathArea.h"
-
+#include "EEAIContinent.h"
 #include "EEAIPathArea.h"
 #include "EEUnit.h"
 
-class EEAIContinent;
-class EEAIPathArea;
+class EEAIPathSector;
 class EEAIPathSubSector;
+class EEComplexUnit;
+class EEAIPathArea;
 class EEUnit;
 
 class EEAIContinentManager {
@@ -34,6 +34,17 @@ public:
         return 0;
     }
 
+    EEAIPathSector *FUN_00425fd4(const U2DPoint<S32> &tile);    // the square that a tile is in, or NULL
+    EEAIPathSector *FUN_004612ce(EEUnit *unit);                 // that a unit is in
+
+    // whether there's a way from one continent to another
+    bool IsConnected(EEAIContinent *from, EEAIContinent *to) const
+    {
+        return mUnknownfc[from->mNumber * mUnknown124 + to->mNumber];
+    }
+    bool FUN_004256be(EEComplexUnit *unit, S32 x, S32 y);       // whether the unit can get to a tile
+    U16 FUN_00425f9f(const U2DPoint<S32> &tile, S32 which);     // 1 or 2: of the area of the tile
+
     EEAIPathSubSector *FUN_0042c52f(const U2DPoint<S32> &tile) { return FUN_0042c52f(tile.GetX(), tile.GetY()); }
     EEAIPathArea *FUN_00425cc3(const U2DPoint<S32> &tile);      // that a tile is in, or NULL
     U16 FUN_00412f4c(U32 x, U32 y);                             // the number of the path area of a tile, 0 without
@@ -52,7 +63,10 @@ public:
 
     unsigned char mUnknown0[0x6c];
     std::vector<EEAIPathArea *> mPathAreas;                     // 6c by their numbers
-    unsigned char mUnknown7c[0xac];
+    unsigned char mUnknown7c[0x80];
+    bool *mUnknownfc;                                           // fc  for each two continents
+    unsigned char mUnknown100[0x24];
+    S32 mUnknown124;                                            // 124
     U32 mWidth;                                                 // 128 in tiles
     U32 mHeight;                                                // 12c
 };

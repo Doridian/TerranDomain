@@ -7,6 +7,8 @@
 
 class EEDataPreLoading {
 public:
+    void FUN_004ceea3(U32 player, S32 technology);      // the same for what a technology makes
+    void FUN_004ceed9(U32 player, S32 technology);
     void FUN_004ceebe(U32 player, U32 unitClass);       // it's to load the media of a class
     void FUN_004ceef4(U32 player, U32 unitClass);       // it's to let go of them
 };

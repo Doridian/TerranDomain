@@ -58,8 +58,8 @@ public:
     void FUN_00628225(EEPlayer *player);                    // drops a reference to the class's media
     void FUN_00628285(EEPlayer *player);                    // drops a reference: the last unloads them
 
-    float GetAreaEffect() const { return mAreaEffect; }
     float GetField_e8() const { return mField_e8; }
+    float GetAreaEffect() const { return mAreaEffect; }
     float GetUnknown84() const { return mUnknown84; }
     U32 GetField_2f0(S32 index) const { return index < 4 ? mField_2f0[index] : 0; }
     float GetAttack() const { return mAttack; }

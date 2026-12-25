@@ -32,6 +32,7 @@ extern EEUIManager *gUIManager;
 extern UWideString DAT_00919ae8;               // what went wrong while loading or saving
 extern U32 DAT_009193f0;                // the difficulty chosen for a campaign or scenario
 extern NESynchronousCommunications *DAT_0091984c;   // an EEServer or an EEClient, NULL without a game
+extern bool DAT_0091986c;
 extern EEUserInterface *gUserInterfaceThread;
 extern EEMouse *gMouse;
 

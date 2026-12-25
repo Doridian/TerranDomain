@@ -10,6 +10,7 @@ class EEUnit;
 
 class EEEffectManager {
 public:
+    S32 FUN_004fbeb2(S32 effect);                       // ends one
     void FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, S32, S32, S32, S32);     // starts one at a unit
 };
 

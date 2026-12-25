@@ -27,8 +27,8 @@ public:
     T GetX() const { return mX; }
     T GetY() const { return mY; }
     void SetXY(T x, T y) { mX = x; mY = y; }
-    void SetX(T x) { mX = x; }
-    void SetY(T y) { mY = y; }
+    void SetX(const T &x) { mX = x; }
+    void SetY(const T &y) { mY = y; }
     T DistanceTo(const U2DPoint &other) const;
     T DistanceToSquared(const U2DPoint &other) const;
     float FUN_0041210d(const U2DPoint &other) const;    // the same as a float; ee's own

@@ -46,6 +46,8 @@ public:
     virtual void FUN_00559db2(RTSUnit *unit) = 0;
     virtual S32 FUN_0055b25c(RTSUnit *unit, U32 major, U32 minor, FSFile &file) = 0;    // saves one
 
+    U32 GetPlayerNumber() const { return mPlayerNumber; }
+    bool FUN_00513b62(RTSPlayer *other);                            // whether they are friends
     void FUN_0055f947();                                            // removes the units of mToDelete
     RTSUnit *FUN_0055fad7(U32 index);                               // one of mWaiting
     RTSUnit *FUN_0055fafb(U32 id);                                  // NULL without
@@ -61,7 +63,6 @@ public:
     static const UString sHashBucketLengthStringID;
     static const UString sObserverModeStringID;
 
-    U32 GetPlayerNumber() const { return mPlayerNumber; }
 
     std::vector<RTSUnit *> mToDelete;
     std::vector<RTSUnit *> mWaiting;            // to be added

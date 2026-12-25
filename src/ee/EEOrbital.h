@@ -15,11 +15,19 @@ public:
     {
         FUN_005f8e8a(model);
     }
+    EEOrbital(const EEOrbital &other)
+    {
+        mModel = other.mModel;
+        mSpeed = other.mSpeed;
+        mAngle = other.mAngle;
+    }
     virtual ~EEOrbital() {}
 
     static bool FUN_005f8e3f(GEModel *model);       // whether its name makes it one
 
     void FUN_005f8e8a(GEModel *model);              // the speed, from the model's name
+    float GetAngle() const { return mAngle; }
+    void SetAngle(float angle) { mAngle = angle; }
     void FUN_005f8fcc();                            // turns it for a tick
 
 private:

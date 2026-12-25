@@ -96,6 +96,7 @@ public:
     S32 Load(FSFileSpec &file, EETechTree *tree);
     S32 FUN_005be88a();                             // lets go of the data
     void FUN_005be841();                            // empties mCostsAfter
+    bool FUN_005befcb(U32 object);                  // whether an object is one of mObjects
     S32 FUN_0042e31f(U32 index)
     {
         return index < mData->mObjects.size() ? mData->mObjects[index] : mData->mField_104;

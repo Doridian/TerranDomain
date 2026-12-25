@@ -154,7 +154,16 @@
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
-005f5971	func	??0EEGoalQueueContainer@@QAE@PAVEEComplexUnit@@Z	stores the class's vtable (classes.tsv), from a unit
+005f1905	func	??0?$UMemoryPool@VEEComplexUnit@@@@QAE@XZ	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
+005f20fb	func	?Delete@?$UMemoryPool@VEEComplexUnit@@@@QAEXPAVEEComplexUnit@@@Z	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
+005f2168	func	?DumpStats@?$UMemoryPool@VEEComplexUnit@@@@QAEX_N@Z	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
+005f21f1	func	?New@?$UMemoryPool@VEEComplexUnit@@@@QAEPAVEEComplexUnit@@XZ	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
+005f22dc	func	?SetSize@?$UMemoryPool@VEEComplexUnit@@@@QAE_NKKK@Z	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
+005f23e9	func	?Clear@?$UList@PAVEEComplexUnit@@@@QAEXXZ	our name for the member (UList is in lle's exports): what the constructor 005e8394 and others do with a list of units
+005f240e	func	?InsertFirst@?$UList@PAVEEComplexUnit@@@@QAEXABQAVEEComplexUnit@@@Z	our name for the member (UList is in lle's exports): what the constructor 005e8394 and others do with a list of units
+005f2442	func	?Remove@?$UList@PAVEEComplexUnit@@@@QAEXPAU?$UListNode@PAVEEComplexUnit@@@@@Z	our name for the member (UList is in lle's exports): what the constructor 005e8394 and others do with a list of units
+005f2a32	func	?Grow@?$UMemoryPool@VEEComplexUnit@@@@AAE_NXZ	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
+005f5971	func	??0EEGoalQueueContainer@@QAE@PAVEEComplexUnit@@@Z	stores the class's vtable (classes.tsv), from a unit
 005f59bf	func	??0EEGoalQueueContainer@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 0060a9fd	func	EEUGAttackGround::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060ad45	func	??0EEUGAttackUnit@@QAE@PAVEEComplexUnit@@PAVEEUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)

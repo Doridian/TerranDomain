@@ -13,8 +13,8 @@
 const UString EEGoalQueueContainer::sDataStringID("EEGoalQueueContainer-Data");
 
 EEGoalQueueContainer::EEGoalQueueContainer(EEComplexUnit *unit)
-    : mUnit(unit)
 {
+    mUnit = unit;
     FUN_005f5dcf();
 }
 

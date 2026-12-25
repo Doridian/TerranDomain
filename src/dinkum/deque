@@ -4,7 +4,9 @@
 #ifndef DINKUM_DEQUE
 #define DINKUM_DEQUE
 
+#include "algorithm"
 #include "memory.inl"
+#include "vector"
 
 namespace std {
 
@@ -27,11 +29,16 @@ public:
             return mContainer->mMap[block][offset];
         }
         iterator &operator++() { ++mOffset; return *this; }
+        iterator &operator--() { --mOffset; return *this; }
         iterator &operator+=(size_type count) { mOffset += count; return *this; }
         iterator operator+(size_type count) const { iterator moved = *this; return moved += count; }
         iterator &operator-=(size_type count) { mOffset -= count; return *this; }
         iterator operator-(size_type count) const { iterator moved = *this; return moved -= count; }
-        bool operator==(const iterator &other) const { return mOffset == other.mOffset; }
+        size_type operator-(const iterator &other) const { return mOffset - other.mOffset; }
+        bool operator==(const iterator &other) const
+        {
+            return mContainer == other.mContainer && mOffset == other.mOffset;
+        }
         bool operator!=(const iterator &other) const { return !(*this == other); }
 
     private:
@@ -43,29 +50,17 @@ public:
     explicit deque(const Allocator &from = Allocator())
         : mAllocator(from), mMap(0), mMapSize(0), mOffset(0), mSize(0) {}
     deque(const deque &other);
-    ~deque()
-    {
-        while (!empty())
-            pop_back();
-        Free();
-    }
+    ~deque() { Tidy(); }
     deque &operator=(const deque &other);
 
-    iterator begin() { return iterator(mOffset, this); }
     iterator begin() const { return iterator(mOffset, this); }
-    iterator end() { return iterator(mOffset + mSize, this); }
+    iterator end() const { return iterator(mOffset + mSize, this); }
     size_type size() const { return mSize; }
     bool empty() const { return size() == 0; }
     T &front() { return *begin(); }
     T &back() { return *(end() - 1); }
     T &operator[](size_type index) { return *(begin() + index); }
     const T &operator[](size_type index) const { return *(begin() + index); }
-
-    // out of line in the original, defined where they're needed
-    void clear();
-    void push_front(const T &value);
-    void resize(size_type size, T value = T());
-    iterator insert(iterator where, const T &value);
 
     void push_back(const T &value)
     {
@@ -77,6 +72,18 @@ public:
             block -= mMapSize;
         if (mMap[block] == 0)
             mMap[block] = (T *)operator new(kPerBlock * sizeof(T));
+        ++mSize;
+        new ((void *)(mMap[block] + offset % kPerBlock)) T(value);
+    }
+    void push_front(const T &value)
+    {
+        if (mOffset % kPerBlock == 0 && mMapSize <= (mSize + kPerBlock) / kPerBlock)
+            GrowMap(kMapStep);
+        size_type offset = mOffset != 0 ? mOffset : mMapSize * kPerBlock;
+        size_type block = --offset / kPerBlock;
+        if (mMap[block] == 0)
+            mMap[block] = (T *)operator new(kPerBlock * sizeof(T));
+        mOffset = offset;
         ++mSize;
         new ((void *)(mMap[block] + offset % kPerBlock)) T(value);
     }
@@ -96,7 +103,34 @@ public:
             mOffset = 0;
     }
 
+    // out of line in the original, defined where they're needed
+    void resize(size_type size, T value = T());
+    iterator insert(iterator where, const T &value);
+    iterator erase(iterator where) { return erase(where, where + 1); }
+    iterator erase(iterator first, iterator last)
+    {
+        size_type before = first - begin();
+        size_type count = last - first;
+        if (before < (size_type)(end() - last)) {
+            copy_backward(begin(), first, last);
+            for (; 0 < count; --count)
+                pop_front();
+        } else {
+            copy(last, end(), first);
+            for (; 0 < count; --count)
+                pop_back();
+        }
+        return before == 0 ? begin() : begin() + before;
+    }
+    void clear() { Tidy(); }
+
 private:
+    void Tidy()
+    {
+        while (!empty())
+            pop_back();
+        Free();
+    }
     void Free();
     void GrowMap(size_type blocks);
 

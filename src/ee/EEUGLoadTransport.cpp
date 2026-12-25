@@ -37,7 +37,7 @@ void EEUGLoadTransport::FUN_0061416e()
     if (mLoadableUnits.FUN_0040dd91() > 0)
         distance = (*mLoadableUnits.mItems.begin())->mClass->mInnerCollisionSphere * 0.5f;
     float total = mContainer->mClass->mField_3a4 + distance;
-    mMinimumLoadingDistanceSquared = UMCeiling(total * total);
+    mMinimumLoadingDistanceSquared = UMCeil(total * total);
 }
 
 void EEUGLoadTransport::FUN_006141b6()

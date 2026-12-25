@@ -30,11 +30,9 @@ public:
     Node *Find(const T &data) const         // 0 if it isn't there
     {
         Node *node = mFirst;
-        while (true) {
-            if (node == 0 || node->mData == data)
-                break;
-            node = node->mNext;
-        }
+        for (; node != 0; node = node->mNext)
+            if (node->mData == data)
+                return node;
         return node;
     }
 

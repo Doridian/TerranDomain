@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/GETerrainMesh.h"
 
 class RTSTile;
 
@@ -15,9 +16,22 @@ public:
         return x < mSize && y < mSize ? mTiles[y * mSize + x] : NULL;
     }
 
-    unsigned char mUnknown[0x1816d4];
-    RTSTile **mTiles;                   // a row after the other
-    unsigned char mUnknown1816d8[0x24];
+    bool IsOnEdge(S32 x, S32 y) const
+    {
+        return x + y == mUnknown1816ec || y - x == mUnknown1816f4 || x + y == mUnknown1816f0
+            || x - y == mUnknown1816f4;
+    }
+
+    unsigned char mUnknown0[0x1c];
+    GETerrainMesh mTerrainMesh;         // 1c
+    unsigned char mUnknown1816b0[0x24];
+    RTSTile **mTiles;                   // 1816d4 a row after the other
+    unsigned char mUnknown1816d8[0x14];
+    // the map is a rhombus on its corner: x + y and x - y of its edges
+    S32 mUnknown1816ec;                 // x + y, one side
+    S32 mUnknown1816f0;                 // and the other
+    S32 mUnknown1816f4;                 // the difference, both ways
+    unsigned char mUnknown1816f8[4];
     U32 mSize;                          // in tiles, both ways
 };
 

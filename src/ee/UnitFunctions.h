@@ -7,17 +7,48 @@
 #include "../lle/GE2DPoint.h"
 #include "../lle/U2DPoint.h"
 
+#include "../lle/U2DPoint.h"
+#include "EmpireEarth.h"
+#include "RTSPhysics.h"
+
+#include <algorithm>
 #include <vector>
 
 class EEComplexUnit;
+class EEGraphicObject;
+class GE3DPoint;
+class GETransformation;
 class EEPlayer;
 class RTSPlayer;
 class RTSTile;
 class EEUnit;
 class EEUnitClass;
-class GE3DPoint;
+class EEUnitClassUpgrade;
 
-bool EEUUGetIsUnitClassTargetable(EEUnitClass *unitClass);                  // whether it is one that others go after when hit
+extern const float DAT_0082c730;                            // -10000: no place
+
+// The game's random numbers for std::random_shuffle (our name).
+struct ShuffleRandom {
+    S32 operator()(S32 count) const
+    {
+        S32 last = count - 1;
+        if (last < 0)
+            last = 0;
+        return gPhysicsThread->FUN_005531c2(0, last);
+    }
+};
+
+// ee:0042f21c for tiles: shuffles them. The iterators are the caller's own.
+template <class Iterator>
+void FUN_0042f21c(Iterator &first, Iterator &last)
+{
+    ShuffleRandom random;
+    std::random_shuffle(first, last, random);
+}
+
+U32 FUN_0055dd66(EEUnit *unit);                             // which statistic counts units of its kind, 0 for none
+void FUN_0062f971(U32 flags, std::vector<U32> &bits);   // adds each flag that's set
+bool EEUUGetIsUnitClassTargetable(EEUnitClass *unitClass);  // whether it is one that others go after when hit
 bool FUN_00631a70(EEUnit *unit, EEPlayer *player);          // whether it is hidden from the player
 bool FUN_00630e07(EEComplexUnit *unit, EEUnit *target);   // whether the unit can heal it
 bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool);    // whether the player sees it
@@ -64,5 +95,34 @@ bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
 float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 
 bool FUN_0062d65d(EEComplexUnit *priest, EEComplexUnit *target);    // whether it can convert or heal it
+
+EEGraphicObject *FUN_0062c5c3(EEPlayer *player, EEUnitClass *unitClass);    // what's shown until its own is loaded
+bool FUN_0062c7c8(const U2DPoint<S32> &tile, EEComplexUnit *unit);  // whether the unit can stand there
+// ee:0062d528, in another file: the way from one place to another, as a yaw
+// a free place for a unit at the sides of a square: whether there is one
+bool FUN_0062e201(const GE3DPoint &from, EEUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, S32 size, S32 distance,
+                  bool, bool, bool isNearest, bool overWater, GETransformation &location, EEUnit *other);
+float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
+void FUN_00630c3b(S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);  // the tiles on its sides
+void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
+void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
+float FUN_00637b76(float yaw, float least, float most);     // turned by a random part of a turn, in percent
+void FUN_005f8554(float x, float y, float radius, EEPlayer *player);    // the player sees a circle
+void FUN_005f896f(float x, float y, float radius, EEPlayer *player);    // and doesn't any more
+void FUN_005f8cc4(float x, float y, float newX, float newY, float radius, EEPlayer *player);    // sees another one
+bool FUN_0062c665(S32 technology, S32 other);               // whether they are the same: two of them are
+bool FUN_0062cbb3(EEComplexUnit *unit, EEUnitClassUpgrade *upgrade, const GE3DPoint &from, const GE3DPoint &to,
+                  float &angle);                            // whether a projectile of it flies so far
+void FUN_00630a9e(EEComplexUnit *unit, GE3DPoint &location);
+EEComplexUnit *FUN_00630e9c(EEUnit *resource);              // one who waits for a resource, or NULL
+bool FUN_00631444(EEComplexUnit *unit, EEUnit *target);     // whether it's in range: of one that shoots,
+bool FUN_0063189c(EEComplexUnit *unit, EEUnit *target);     // of one whose projectile flies in an arc,
+bool FUN_00631935(EEComplexUnit *unit, EEUnit *target, float distance);     // and of a mField_3b0
+// the square of how far a target is, from the unit or from another place
+float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, float y = DAT_0082c730);
+bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);   // whether the ground's in the way
+bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
+void FUN_00638b72(EEComplexUnit *to, EEComplexUnit *from, bool isOthers);   // the units that are in it
+void FUN_00638bee(EEComplexUnit *to, EEComplexUnit *from);              // its garrison
 
 #endif

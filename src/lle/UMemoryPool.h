@@ -7,6 +7,7 @@
 #include "UWideString.h"
 
 #include <typeinfo>
+#include <vector>
 #ifndef PORT
 #include <windows.h>
 #endif
@@ -31,7 +32,7 @@ public:
 
     T *GetItems() const { return mItems; }
     S32 GetCount() const { return mCount; }
-    S32 GetFreeCount() const { return mLastFree - mFree + 1; }
+    S32 GetFreeCount() const { return mLastFree + 1 - mFree; }
     T *New()
     {
         --mLastFree;
@@ -41,6 +42,24 @@ public:
     {
         ++mLastFree;
         *mLastFree = item - mItems;
+    }
+    void FUN_005f284f(std::vector<T *> &items) const        // adds those in use (ee's)
+    {
+        std::vector<S32> isFree;
+        std::vector<S32> used;
+        S32 count = mCount - GetFreeCount();
+        if (count > 0) {
+            isFree.resize(mCount, -1);
+            for (U32 *free = mFree; free <= mLastFree; ++free)
+                isFree[*free] = *free;
+            S32 i;
+            for (i = isFree.size() - 1; i >= 0; i--) {
+                if (isFree[i] == -1)
+                    used.push_back(i);
+            }
+            for (i = used.size() - 1; i >= 0; i--)
+                items.push_back(&mItems[used[i]]);
+        }
     }
 
 private:
@@ -59,6 +78,13 @@ public:
     bool Clear();               // false while there are items in use
     void DumpStats(bool toDebugger);
     U32 GetUsedCount() const;
+    void FUN_005f21cb(std::vector<T *> &items) const        // adds those in use (ee's)
+    {
+        if (!IsEmpty()) {
+            for (S32 i = mChunkCount - 1; i >= 0; i--)
+                mChunks[i]->FUN_005f284f(items);
+        }
+    }
     T *New();
     void Delete(T *item);
     // not while there are items in use
@@ -69,7 +95,6 @@ private:
 
     bool Grow();
     bool IsEmpty() const { return mChunks == 0; }
-    bool IsUnused() const;
 
     Chunk **mChunks;
     Chunk *mCurrent;            // one with free items, or 0
@@ -137,19 +162,19 @@ template <class T>
 T *UMemoryPool<T>::New()
 {
     T *result = 0;
-    if (IsEmpty()) {
-        Grow();
-    } else if (mCurrent == 0) {
-        Chunk **chunk;
-        for (chunk = mChunks; chunk != mLast; ++chunk) {
+    bool isFull = IsEmpty();
+    if (!isFull && mCurrent == 0) {
+        isFull = true;
+        for (Chunk **chunk = mChunks; chunk != mLast; ++chunk) {
             if ((*chunk)->GetFreeCount() != 0) {
                 mCurrent = *chunk;
+                isFull = false;
                 break;
             }
         }
-        if (chunk == mLast)
-            Grow();
     }
+    if (isFull)
+        Grow();
     if (mCurrent != 0) {
         result = mCurrent->New();
         if (mCurrent->GetFreeCount() == 0)
@@ -181,23 +206,13 @@ void UMemoryPool<T>::Delete(T *item)
         if ((U32)(item - mItems[i]) < mItemsPerChunk) {
             mCurrent = mChunks[i];
             mCurrent->Delete(item);
-            break;
+            ++mDeletions;
+            return;
         }
     }
-    if (i >= mChunkCount) {
-        ++mHeapDeletes;
-        delete item;
-    }
+    ++mHeapDeletes;
+    delete item;
     ++mDeletions;
-}
-
-template <class T>
-bool UMemoryPool<T>::IsUnused() const
-{
-    bool result = true;
-    for (U32 i = 0; i < mChunkCount && result == true; i++)
-        result = mChunks[i]->GetCount() == mChunks[i]->GetFreeCount();
-    return result;
 }
 
 template <class T>
@@ -205,7 +220,9 @@ bool UMemoryPool<T>::SetSize(U32 itemsPerChunk, U32 maximumChunks, U32 chunks)
 {
     bool result = IsEmpty();
     if (!result) {
-        result = IsUnused();
+        result = true;
+        for (U32 i = 0; i < mChunkCount && result == true; i++)
+            result = mChunks[i]->GetCount() - mChunks[i]->GetFreeCount() == 0;
         if (result)
             Clear();
     }

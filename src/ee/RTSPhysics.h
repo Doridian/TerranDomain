@@ -6,12 +6,18 @@
 #include "../common/Types.h"
 #include "../lle/URandom.h"
 
+class EEComplexUnit;
 class NEMessage;
 class TSThread;
 
 class RTSPhysics {
 public:
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
+    float FUN_005531a8(float least, float most);    // a random number
+    U32 GetTime() const { return mTime; }
+    // 0 if a unit isn't about to become another, 1 if it is and 3 if it's the
+    // new one; one more when the other is of another player
+    S32 FUN_00546478(EEComplexUnit *unit);
     void FUN_00546f57(NEMessage *message);          // loads a game, in its own time (EEPhysics')
     float GetUnknown8c() const { return mUnknown8c; }
 

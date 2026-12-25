@@ -7,6 +7,7 @@ class EEAIContinent {
 public:
     unsigned char mUnknown0[0xd8];
     bool mIsWater;                              // d8
+    U16 mNumber;                                // da
 };
 
 #endif

@@ -28,6 +28,8 @@ public:
     S32 FUN_004d49a6();                             // references it: the first loads it
     void FUN_004d4a51();                            // plays it once
     S32 FUN_004d4a69(float, float, float);
+    bool IsLooping() const { return mField_78; }
+
     void FUN_004d4aee();                            // drops a reference: the last unloads it
 
 public:

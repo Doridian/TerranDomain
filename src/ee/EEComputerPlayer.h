@@ -1,10 +1,11 @@
-// EEComputerPlayer and two of the managers that play for it. They aren't
+// EEComputerPlayer and three of the managers that play for it. They aren't
 // decompiled yet: this is only what units need of them. docs/COMPUTERPLAYER.md.
 #ifndef EE_EECOMPUTERPLAYER_H
 #define EE_EECOMPUTERPLAYER_H
 
 #include "EEPlayer.h"
 
+class EECPAttackCommander;
 class EEComplexUnit;
 
 class EECPResourceManager {
@@ -33,10 +34,17 @@ public:
     Class_00498017 *mUnknown48;                     // 48
 };
 
+class EECPCombatManager {
+public:
+    unsigned char mUnknown0[0x48];
+    EECPAttackCommander *mAttackCommander;          // 48  the constructor, 0046f0e7, makes it
+};
+
 class EEComputerPlayer : public EEPlayer {
 public:
-    unsigned char mUnknownb4c[0x44];
-    EECPCivilizationManager *mCivilization;         // b90
+    unsigned char mUnknownb48[0xb8c - sizeof(EEPlayer)];
+    EECPCombatManager *mCombatManager;          // b8c
+    EECPCivilizationManager *mCivilization;     // b90
 };
 
 #endif

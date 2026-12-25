@@ -11,6 +11,9 @@ class EEComplexUnit;
 
 class EEUnitAreaEffectList : public UReferenceContainer<EEAreaEffect *> {
 public:
+    void FUN_00664def(EEAreaEffect *effect);                                      // adds one
+    void FUN_00664f3d(const GE2DPoint &location, float height);                   // moves them along
+    void FUN_00664edb();                                                          // tells them the unit is gone
     void FUN_00664ea1(S32 kind, S32 &before, S32 &value, EEComplexUnit *unit);    // applies those of a kind
 };
 

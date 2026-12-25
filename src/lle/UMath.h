@@ -32,6 +32,7 @@ public:
 
 // not exported: inline in the original's header, by the code of its users
 #define kUMHalfPi 1.5707964f
+#define kUMTwoPi 6.2831855f
 
 inline float UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
 
@@ -76,8 +77,8 @@ inline S32 UMFloor(float value)
     return result;
 }
 
-// (Our name.)
-inline S32 UMCeiling(float value)
+// The least integer that isn't less
+inline S32 UMCeil(float value)
 {
     S32 result;
 #ifdef PORT

@@ -37,6 +37,9 @@ public:
 
     U32 FUN_0052e5f7(EEUnit *resource);                 // how many gather from it
     EEPlayer *FUN_0052e6ef(unsigned char slot);         // who plays from there
+    EEUnit *FUN_0052e728(S32 x, S32 y, U32 unitID);     // the waypoint shown for a unit on a tile
+    void FUN_0052e0aa(EEUnit *unit);                    // one less builds a unit
+    void FUN_0052e772(EEUnit *unit);                    // one more does
     void FUN_00530896(EEComplexUnit *unit);             // it's to rot away
     void FUN_00530913(EEComplexUnit *unit);             // it isn't in the world any more
 
@@ -53,7 +56,9 @@ public:
 
     unsigned char mUnknownd4[0x424];
     U32 mGameVariant;                                   // 4f8 EEGameVariant::Get's
-    unsigned char mUnknown4fc[0x4d4];
+    unsigned char mUnknown4fc[0x1d];
+    bool mUnknown519;                                   // 519
+    unsigned char mUnknown51a[0x4b6];
     EECameraControl mCamera;                            // 9d0
     unsigned char mUnknownaa8[0x74];
     EEEffectManager *mEffects;                          // b1c

@@ -15,27 +15,42 @@
 #include "../lle/GEPhysicalModel.h"
 #include "../lle/U2DPoint.h"
 #include "../lle/UList.h"
+#include "../lle/SESMInstanceNode.h"
+#include "../lle/UMemoryPool.h"
 #include "EEGoalQueueContainer.h"
 #include "EEUnit.h"
 #include "EEUnitAction.h"
 #include "EEUnitAreaEffectList.h"
+#include "EEUnitBehavior.h"
+#include "EEWheel.h"
 
 #include <deque>
 #include <vector>
 
+class FSFileSpec;
 class EEActiveGroup;
+class EETown;
 class EEHerd;
 class EEOrbital;
 class EEUnitBehavior;
 class EEUnitGoal;
 class EEUnitSet;
-class EEWheel;
 class EEPPatrolGroup;
 class EETown;
 class SESMInstanceNode;
 
+// Whether a place will do. Its virtual functions' names are ours: the class
+// has no name in the game that we know.
+class EEPlaceTest {
+public:
+    virtual ~EEPlaceTest() {}
+    virtual bool Slot4(const GE3DPoint &location) = 0;
+};
+
 // A place on the way of a unit.
 struct EEWaypoint {
+    EEWaypoint() : mUnknownc(0.0f), mUnknown10(0.0f) {}
+
     GE3DPoint mLocation;
     float mUnknownc;
     float mUnknown10;
@@ -43,12 +58,22 @@ struct EEWaypoint {
 
 // A unit that this one didn't get to, and until when it won't try again.
 struct EEUnreachedUnit {
-    S32 mTileX;                         // of this unit
-    S32 mTileY;
-    S32 mOtherTileX;
-    S32 mOtherTileY;
+    EEUnreachedUnit()
+        : mUnitID(0), mUntil(0)
+    {
+    }
+    bool operator==(U32 unitID) const { return mUnitID == unitID; }
+
+    U2DPoint<S32> mTile;                // of this unit
+    U2DPoint<S32> mOtherTile;
     U32 mUnitID;
     U32 mUntil;
+};
+
+// A unit that has become another.
+struct EEReplacedUnit {
+    EEComplexUnit *mFrom;
+    EEComplexUnit *mTo;
 };
 
 class EEComplexUnit : public EEUnit {
@@ -57,12 +82,18 @@ public:
     virtual ~EEComplexUnit();
     virtual void FUN_00628b8e();
     virtual void FUN_006163f3(RTSUnit *other);
-    virtual void FUN_005f3467();
+    virtual void FUN_005f3467() { FUN_005ea210(mTileX, mTileY); }
     virtual void FUN_00628bf7(UWideString &text);
     virtual void FUN_00628c45(UWideString &text);
     virtual S32 FUN_00628d9e(U32 major, U32 minor, FSFile &file);
-    virtual void FUN_00628f9a();
-    virtual void FUN_005f34b5();
+    virtual void FUN_00628f9a()                                     // before it goes back to the pool
+    {
+        FUN_005ecd26(1, false);
+        FUN_00616bdd();
+        FUN_00628cdd();
+        mIsValid = false;
+    }
+    virtual void FUN_005f34b5() { FUN_005ef0e4(mTileX, mTileY); }
     virtual S32 FUN_00628e89(U32 major, U32 minor);
     virtual S32 FUN_00628e8e(U32 major, U32 minor, FSFile &file);
     virtual void FUN_00628bc6();
@@ -71,10 +102,10 @@ public:
     virtual S32 FUN_0061648e();
     virtual void FUN_005eb579(FILE *file, S32);
     virtual bool FUN_006167c7(EEUnit *other);
-    virtual S32 FUN_00616808(EEUnit *other);
+    virtual S32 FUN_00616808(U32 parts);
     virtual void FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance);
     virtual EEGraphicObject *FUN_006178fb();
-    virtual bool FUN_005f3487();
+    virtual bool FUN_005f3487() { return mUnknown345; }
     virtual void FUN_00616b0c(GE3DPoint &location);
     virtual void FUN_00616c31(bool isSeen, bool, bool);
     virtual void FUN_00616bf5(bool isPreloading);
@@ -83,10 +114,10 @@ public:
     virtual void FUN_006178f0(S32 x, S32 y, S32 newX, S32 newY);
     virtual bool FUN_005ecc45(S32 x, S32 y);                        // whether it's on or next to a tile
     virtual bool FUN_005ed8c3(EEPlayer *player, EEUnitClass *unitClass, S32 x, S32 y, bool);
-    virtual void FUN_005f34eb(bool value);
+    virtual void FUN_005f34eb(bool value) { mUnknown345 = value; }
     virtual void FUN_005f1182(EEComplexUnit *from, EEComplexUnit *to);
 
-    static EEUnitBehavior *FUN_005e7c01(S32 index);
+    static EEUnitBehavior *FUN_005e7c01(S32 index) { return EEUnitBehavior::DAT_008d2040[index]; }
 
     float GetX() const { return mModel.GetLocation().GetX(); }
     float GetY() const { return mModel.GetLocation().GetY(); }
@@ -117,13 +148,6 @@ public:
             mReloadTime = time;
     }
 
-    EEComplexUnit *GetFirstPart()                                   // of a gate or a wall (our name)
-    {
-        EEComplexUnit *first = this;
-        while (first->mUnknown1cc != NULL)
-            first = first->mUnknown1cc;
-        return first;
-    }
     void SetUnknown2b8(S32 time)
     {
         if (mUnknown2b8 != time)
@@ -150,71 +174,224 @@ public:
         if (mCurrentPhysicsAction != action)
             mCurrentPhysicsAction = action;
     }
-    void FUN_005e7c72(U32 frame);
     float FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
     float FUN_005ffec0(const GE2DPoint &point);                     // the square of how far it is from it
     void FUN_0054a55b(float velocity);                              // its velocity, and mUnknown21c
     float FUN_0060a845(const U2DPoint<S32> &tile);                  // the square of how far a tile's corner is
     float FUN_00489d06(EEUnit *other);                              // the square of how far away it is
-    void FUN_005ec443(float &x, float &y);                          // from its tile's corner to its middle
-    bool FUN_0044e4e0(EEComplexUnit *unit);                         // whether the unit is in it
     S32 FUN_005e8715(EEComplexUnit *unit, bool);                    // takes the unit in: 7 if it can't
     bool FUN_005e8830(EEComplexUnit *unit);                         // spends the unit on its garrison
-    bool FUN_005e911a(EEUnit *unused, U32 resource);                // whether it carries none or this one
-    void FUN_005e8651(EEComplexUnit *unit);                         // remembers that it didn't get to it
     void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
     void ClearActiveGroup();                                        // the same
     bool FUN_004c02a3(EEUnitClass *unitClass);                      // whether it can do damage to it
-    void FUN_005e9412();
+    EEComplexUnit *GetFirstPart()                                   // of a gate or a wall (our name)
+    {
+        EEComplexUnit *first = this;
+        while (first->mUnknown1cc != NULL)
+            first = first->mUnknown1cc;
+        return first;
+    }
+    float GetGrowthRate() const { return mGrowthRate; }
+    EEUnitAction *GetAction() const { return mAction; }
+
+    bool FUN_005f348e() const { return mUnknown343; }
+    bool IsHidden() const { return mUnknown339 ? mUnknown33a : false; }     // (our name)
+    void FUN_005e7c38() { mUnknown214 = DAT_00831478; }
+    void FUN_005e7c44()                                             // lets go of mUnknown1dc
+    {
+        if (mUnknown1dc != NULL)
+            mUnknown1dc->FUN_004fcad3();
+        mUnknown1dc = NULL;
+    }
+    void FUN_005e7c5b()                                             // lets go of mUnknown1e0
+    {
+        if (mUnknown1e0 != NULL)
+            mUnknown1e0->FUN_004fcad3();
+        mUnknown1e0 = NULL;
+    }
+    void LetGoOfUnknown1e4()                                             // lets go of mUnknown1e4
+    {
+        if (mUnknown1e4 != NULL)
+            mUnknown1e4->FUN_004fcad3();
+        mUnknown1e4 = NULL;
+    }
+    void FUN_005e7c72(U32 frame);
+    void FUN_005e7ca3(S32 index, S32 value) { mUnknowncc[index] = value; }
+    void FUN_005e85f1(EEComplexUnit *unit);                         // one more of mUnknownb4
+    void FUN_005e8651(EEUnit *unit);                                // it can't get to a unit
+    bool FUN_005e88c6(S32 size, S32);
+    void FUN_005e8908(S32 technology, bool isFirst);                // into mBuildingQueue, and pays
+    void FUN_005e8a3b(EEComplexUnit *building);                     // is to build this first
+    void FUN_005e8b19(EEComplexUnit *building);                     // and this last
+    void FUN_005e8b77(EEComplexUnit *unit);                         // adds to mUnknownc4
+    void FUN_005e8bac(const GE3DPoint &location, bool);             // adds a waypoint
+    void FUN_005e8f0e();                                            // finds those near it: mUnknownc4
+    bool FUN_005e911a(EEUnit *unused, U32 resource);               // whether it carries none or this one
+    bool FUN_005e9131(EEComplexUnit *unit, U32 *);
+    void FUN_005e9412();                                            // lets go of mUnknownb4
+    void FUN_005e948a();                                            // of mUnknownf8
+    void FUN_005e94c1();                                            // of what it's building, and gets it paid back
     void FUN_005e95d2();                                            // empties mCitizenBuildQueue
     void FUN_005e960d();                                            // empties mUnknownc4
+    void FUN_005e9641();                                            // ends the effect mUnknown2bc
     void FUN_005e9664(U32 queue);                                   // empties a queue of orders
+    void FUN_005e974d();                                            // ends the effect mUnknown2c0
     U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
     EEComplexUnit *GetPassenger(U32 index) const { return mUnknown6c[index]; }
     EEUnitGoal *GetUnknown1ec() const { return mUnknown1ec; }
-    void FUN_005e974d();                                            // drops what mUnknown2c0 stands for
-    bool FUN_005edc82();                                            // whether it's hurt, and not being built
     void FUN_005e9770();                                            // it stops
+    static EEComplexUnit *FUN_005ea0af();                           // from the pool
+    static void FUN_005ea0d9(U32 itemsPerChunk, U32 maximumChunks); // the pool's size
+    static EEComplexUnit *FUN_005ea105(EEUnitClass *unitClass, const GETransformation &location, EEPlayer *player,
+                                       U32 queues);
     void FUN_005ea12d(U32 count);                                   // makes mUnknown204
-    bool FUN_005ec9bb(EEComplexUnit *unit, bool);                   // whether it didn't get to it lately
-    bool FUN_005ecad0(EEUnit *target);
-    void FUN_005eae25(U32 queue);
-    bool FUN_005ec2c3();                                            // whether it may be killed by its player
-    void FUN_005ef6a7();
-    void FUN_005ef738(S32 technology, bool);                        // doesn't have a technology any more
-    void FUN_005f0c73();                                            // stops
+    void FUN_005eae25(U32 queue);                                   // on to the next order of a queue
+    void FUN_005ea17a(bool isOnTile);                               // mUnknown2e0, by the tile or the class
+    void FUN_005eb000();                                            // the units in it die
+    void FUN_005eb0c4();                                            // its garrison is gone
+    static void FUN_005eb0d3();                                     // frees the pool
+    void FUN_005eb119();                                            // drops the searches for its ways
+    static void FUN_005eb15f();                                     // tells of units that weren't freed
+    static void FUN_005eb368(FSFileSpec &file);                     // the same, into a file
+    void FUN_005ec018();                                            // moves its area effects along
+    EEUnit *FUN_005ec0b8(S32 x, S32 y);                             // the waypoint shown for it on a tile, or NULL
+    // a place that suits, on the side of from: angles in percent of a turn
+    bool FUN_005ec141(const GE3DPoint &from, GE3DPoint &location, S32 tries, float leastAngle, float mostAngle,
+                      float leastDistance, float mostDistance, EEPlaceTest &test);
+    void FUN_005ec237();                                            // it's in another place
+    bool FUN_005ec271(S32 kind);                                    // whether an area effect of a kind affects it
+    bool FUN_005ec289(S32 kind, S32 &value);                        // and its value
+    bool FUN_005ec2c3();
+    EEComplexUnit *FUN_005ec40d(U32 unitID) const;                  // the unit in it with an id, or NULL
+    S32 FUN_005ec49b(GE3DPoint &location, float &distance);         // the next waypoint, and the way: 7 without
+    S32 FUN_005ec655(float &distance);
+    S32 FUN_005ec69d(GE3DPoint &location);
+    float FUN_005ec90c(bool isByFrame);                             // how high its model is
+    bool FUN_005ec9bb(EEUnit *unit, bool evenIfMoved);              // whether it didn't get to it lately
+    bool FUN_005ecab9();                                            // whether it gathers
+    bool FUN_005ecad0(EEUnit *other);                               // whether there's a way to it
+    U16 FUN_005ecb38();
+    EETown *FUN_005ecb95();                                         // the town it's in, or the nearest one
+    bool FUN_0044e4e0(EEComplexUnit *unit) const;                   // whether the unit is one of mUnknown6c
+    void SetUnknownb4(S32 index, EEComplexUnit *unit) { mUnknownb4[index] = unit; }
+    U32 FUN_004446d3() const { return mGoalQueues.size(); }
+    std::deque<EEUnitGoal *> &FUN_005f3473(U32 queue) { return mGoalQueues[queue].mGoals; }
+    void SetWheelAngle(U32 index, float angle)                      // (our name)
+    {
+        if (index < mWheelCount)
+            mWheels[index]->SetAngle(angle);
+    }
+    void FUN_005331a9();                                            // it doesn't collide
+    void FUN_005ec443(float &x, float &y);                          // from its first tile to its middle
     void FUN_005ecd26(U32 queues, bool isRandom);                   // starts anew
     void FUN_005edca4(S32 damage, S32 &result);                     // damage as it is for this unit
-    void FUN_005edf6b(const std::vector<GE3DPoint> &way);           // places to go to on the way of its order
-    void FUN_005efc7c();                                            // finds mCurrentGoal
+    bool FUN_005edb5e(U32 x, U32 y, EEWaypoint *&waypoint);         // finds its waypoint on a tile
+    bool FUN_005edc82() const;                                      // whether it's to be repaired
+    S32 FUN_005edcf4();                                             // drops the first waypoint: 7 without one
+    S32 FUN_005eddf2(GE3DPoint &location);                          // the second waypoint: 7 without one
+    EEComplexUnit *FUN_005ede39();                                  // the next that it's to build; the caller lets go
+    void FUN_005ede89(U32 queue);                                   // drops the orders that it can't follow
+    void FUN_005edf00(U32);                                         // it's done
+    void FUN_005edf6b(const std::vector<GE3DPoint> &path);          // goes along a way
+    void FUN_005ee3d2();                                            // its last waypoint is where its order is
+    void FUN_005ee4e6(std::vector<GE3DPoint> &path, bool);          // a new way
+    // units have become others: of its orders, of those in it and of what it builds
+    void FUN_005ee5b3(std::vector<EEReplacedUnit> &units);
+    void FUN_005ee7d7(const GE3DPoint &location);                   // puts its model on the ground there
+    void FUN_005eec61();                                            // drops all it's making, and gets it paid back
+    void FUN_005ee9e3(EEComplexUnit *unit);                         // a unit in it is gone
+    void FUN_005eeae8(S32 x, S32 y, bool);                          // the units in it get out
+    EEComplexUnit *FUN_005eed30(U32 index, const GETransformation &location);   // one gets out there; NULL if gone
     bool FUN_005eeeb8(EEComplexUnit *unit);                         // one gets out
+    EEComplexUnit *FUN_005ef068(U32 unitID, const GETransformation &location);  // the same by its id
+    bool FUN_005ee8ec(EEComplexUnit *unit);                         // one less of mUnknownb4
+    void FUN_005ee965(bool all);                                    // drops the way of its order
+    void FUN_005ef0ad(EEComplexUnit *unit);                         // one less of mUnknownc4
+    void FUN_005ef8a8();                                            // it leaves the map, into another unit
+    void FUN_005ef9e0(S32 x, S32 y);                                // the waypoint shown for it on a tile is gone
+    void FUN_005f09bb(EEComplexUnit *unit, EEComplexUnit *other);   // another in the place of a unit in it
+    void FUN_005ed24b(EEUnitClass *unitClass, const GETransformation &location, EEPlayer *player, U32 queues);
+    void FUN_005ef6a7();                                            // not mUnknown25c any more; gets it paid back
+    void FUN_005ef738(S32 technology, bool all);                    // a technology of its queue, the first or all
+    void FUN_005ef9ff();                                            // makes the next one of its queue
+    EEUnitGoal *FUN_005efc7c();                                     // finds mCurrentGoal
+    void FUN_005f0c73();                                            // stops
     float FUN_004446ae(S32 x, S32 y);                               // the distance to a tile's corner, squared
-    EETown *FUN_005ecb95();                                         // the town it's in, or the nearest
     void FUN_005efc8e();                                            // finds mUnknown1ec
     void FUN_005efcf0(S32 state);                                   // puts it in a state of its script
-    void FUN_005ec237();                                            // it shows its tile to its player
     void FUN_005eff65(bool, bool, bool);                            // it's built
     void FUN_005efd6d(U32 animation, S32 time, bool);
     void FUN_005eff14(EEUnit *unit);                                // mUnknown1fc
     void FUN_005eff37(EEUnit *unit);                                 // mUnknown20c
+    void FUN_005f010d(GEModel *model);
+    void FUN_005f0133(float growth);                                // mGrowthRate, and the sizes by it
+    void FUN_005f01cf(bool value);                                  // mUnknown33b
+    void FUN_005f0252(float x, float y, bool isInWorld);            // to another place
+    void FUN_005f033a(const GE3DPoint &location, bool isInWorld);
+    void FUN_005f0533(EEComplexUnit *unit);                         // the part before it: mUnknown1cc and 1d0
+    bool FUN_005f0844();                                            // whether it goes on from its waypoint already
+    void FUN_005f0a7b(GE3DPoint location);                          // turns to a place
+    void FUN_005f0ade(S32 x, S32 y, S32 size);                      // to the middle of some tiles
+    void FUN_005f0b9c(EEUnit *unit);                                // to a unit
+    bool FUN_005f0ce8(EEUnit *target);                              // whether it's in range
+    bool FUN_005f0e42(S32 x, S32 y);                                // whether a tile is
+    void FUN_005f0f7e();                                            // the next state of its script
+    bool FUN_005f1089(EEUnit *target);                              // whether it's next to it, of a range of 1
+    EEComplexUnit *FUN_005f1214();                                  // mUnknown1dc, NULL if it attacks no more
+    void FUN_005f133d(U32 height);                                  // moves its area effects along
+    void FUN_005f1463(EEGraphicObject *from, EEGraphicObject *to);  // another graphic
+    void FUN_005f16fd(S32 technology, S32 other);                   // a technology it makes has become another
+    void FUN_005f17af();                                            // makes its area effects anew
+    float FUN_004446ae(S32 x, S32 y) const;                         // the square of how far a tile is
     void FUN_005f007a(EEUnit *unit);                                // mUnknown1f8
     void FUN_005f0224(EEUnit *unit);                                // mUnknown1f4
     void FUN_005f043b(const GETransformation &location, bool isInWorld);   // puts it there
     void FUN_005f0599(EEPPatrolGroup *group);                       // mUnknown1c4
     void FUN_004412d4(EEUnitGoal *goal, U32 queue);                 // an order at the end of a queue
     void FUN_005f05bd(EEUnitGoal *goal, bool, U32 queue);           // gives it an order
-    void FUN_005f0b9c(EEUnit *unit);                                // turns to it
     void FUN_005f0755(EEComplexUnit *unit);                         // mUnknown1d4
-    bool FUN_005f0ce8(EEUnit *target);                              // whether it's in range
-    bool FUN_005f0e42(S32 x, S32 y);                                // whether a tile is
-    bool FUN_005f1089(EEUnit *target);                              // whether it's nearer than the range begins
     void FUN_005f077c(S32 value);                                   // mUnknown25c
-    void FUN_005f34c1();                                            // lets go of mUnknown258
-    void FUN_005f351d(EEComplexUnit *unit);                         // mUnknown1e0
-    void FUN_005f3542(SESMInstanceNode *node);                      // mUnknown258
+    void FUN_005f34c1()                                             // lets go of mUnknown258
+    {
+        if (mUnknown258 != NULL)
+            mUnknown258->Dereference();
+        mUnknown258 = NULL;
+    }
+    void FUN_005f34f8(EEComplexUnit *unit)                          // sets mUnknown1e4
+    {
+        if (mUnknown1e4 != unit) {
+            if (mUnknown1e4 != NULL)
+                mUnknown1e4->FUN_004fcad3();
+            mUnknown1e4 = unit;
+            unit->Reference();
+        }
+    }
+    void FUN_005f351d(EEComplexUnit *unit)                          // sets mUnknown1e0
+    {
+        if (mUnknown1e0 != unit) {
+            if (mUnknown1e0 != NULL)
+                mUnknown1e0->FUN_004fcad3();
+            mUnknown1e0 = unit;
+            unit->Reference();
+        }
+    }
+    void FUN_005f3542(SESMInstanceNode *node);                      // sets mUnknown258
     EEUnitGoal *FUN_005e154f(U32 queue);                            // the first of a queue, or NULL
     // ee:00617917, in EEUnit.cpp
     void FUN_00617917(EEComplexUnit *target);                       // mTarget
+
+    static const UString sDataStringID;
+    static const UString sCloakableOpacityStringID;
+    static const UString sIsCloakedStringID;
+    static const UString sDrawAreaEffectsStringID;
+    static const UString sAreaEffectsTickStringID;
+    static UMemoryPool<EEComplexUnit> DAT_009413b0;
+    static bool DAT_00941440;                               // shows the waypoints, for debugging
+    static bool DAT_008b0fa8;                               // units see
+    static const float DAT_00831478;          // -10000
+    static const float DAT_0083147c;          // the same
+    static const float DAT_00831480;          // 1
+    static const float DAT_00831484;          // 5
 
     std::vector<S32> mBuildingQueue;                        // 48  "Blg Queue"
     std::deque<EEComplexUnit *> mCitizenBuildQueue;         // 58  "Cit Build Que"
@@ -225,7 +402,7 @@ public:
     std::vector<EEComplexUnit *> mUnknownb4;                // b4
     UList<EEComplexUnit *> mUnknownc4;                      // c4
     std::vector<S32> mUnknowncc;                            // cc  three
-    float mUnknowndc[2];                                    // dc  -10000 for none
+    U2DPoint<float> mUnknowndc;                             // dc  -10000 for none
     EEUnitAreaEffectList mUnknowne4;                        // e4  the area effects it makes
     EEUnitAreaEffectList mUnknownf8;                        // f8  those it's affected by
     GE3DPoint mProjectileStart;                             // 10c
@@ -235,8 +412,7 @@ public:
     GEOrientation mAngularVelocity;                         // 17c "Yaw Velocity" etc.
     GEOrientation mUnknown188;                              // 188
     std::vector<U2DPoint<S32> > mUnknown194;                // 194 tiles
-    S32 mCollisionTileX;                                    // 1a4
-    S32 mCollisionTileY;                                    // 1a8
+    U2DPoint<S32> mCollisionTile;                           // 1a4
     GEColor mUnknown1ac;                                    // 1ac
     EEOrbital **mOrbitals;                                  // 1b8
     EEWheel **mWheels;                                      // 1bc
@@ -272,7 +448,7 @@ public:
     float mUnknown234;                                      // 234
     float mVelocity;                                        // 238
     float mUnknown23c;                                      // 23c
-    float mUnknown240;                                      // 240 1
+    float mGrowthRate;                                      // 240 1; "growth rate"
     float mUnknown244;                                      // 244 its diameter
     float mCollisionResolutionCount;                        // 248 "Coll Resolut Cnt"
     float mUnknown24c;                                      // 24c

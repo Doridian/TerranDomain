@@ -5,11 +5,11 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "EEUnitGoal.h"
 
 #include <deque>
 
 class EEComplexUnit;
-class EEUnitGoal;
 class FSFile;
 class UString;
 
@@ -21,6 +21,13 @@ public:
 
     EEGoalQueueContainer &operator=(const EEGoalQueueContainer &other);
 
+    EEUnitGoal *FUN_005f3434() { return mGoals.front(); }
+    EEUnitGoal *FUN_004fdff9(U32 index) { return mGoals[index]; }
+    void AddFirst(EEUnitGoal *goal)                                 // (our name)
+    {
+        mGoals.push_front(goal);
+        goal->FUN_0060b380(mUnit);
+    }
     void FUN_005f5aa2();                                            // empties it when its time is over
     void FUN_005f5ac9();                                            // empties it
     bool FUN_005f5b1c();

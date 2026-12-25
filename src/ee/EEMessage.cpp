@@ -3093,7 +3093,7 @@ void EEMPathTo::Execute()
     if (first != NULL) {
         RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
         if (tile == NULL) {
-            tile = EEWorld::DAT_00918300.GetMap()->FUN_005185ca(GE3DPoint(x + 0.5f, y + 0.5f, 0.0f), &x, &y);
+            tile = EEWorld::DAT_00918300.GetMap()->FUN_005185ca(GE3DPoint(x + 0.5f, y + 0.5f, 0.0f), x, y);
             mX = x + 0.5f;
             mY = y + 0.5f;
         }

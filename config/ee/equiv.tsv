@@ -22,6 +22,35 @@
 005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
 005de859	EEActiveGroup::FUN_005de859	read	the constant 0.5 is loaded once for two additions in the original, twice in ours
 005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
+005e191d	EEComplexUnit::FUN_00628d9e	read	order of two loads: a queue's address is the vector's start plus the offset in one instruction in the original, two in ours (three places); the rest is the same
+005e6024	EEComplexUnit::FUN_00628e89	tested	inlining: the original calls vector's and deque's begin() and operator+ and FUN_005e7c01 in more places, and with it another frame size; same calls, tests and stores in the same order
+005e9131	EEComplexUnit::FUN_005e9131	tested	stack slots: the result has a place of its own in the original, the parameter's in ours
+005e9664	EEComplexUnit::FUN_005e9664	read	a queue's order is taken with EEGoalQueueContainer::FUN_004fdff9 in the original, with deque's operator[] in ours: the same item
+005e979b	EEComplexUnit::FUN_006163f3	read	inlining: the original calls vector's operator[] for the three behaviours, ours FUN_005e7c01, which does that; and two registers
+005ea210	EEComplexUnit::FUN_005ea210	tested	registers and stack slots: the player and the class change places in the loops; same calls in the same order. The test leaves out the tiles around a unit of field_34c 3 and the circle's table: read
+005ea87e	EEComplexUnit::FUN_0061648e	tested	registers, and the places of the blocks that set the flags of a unit next to it
+005eae25	EEComplexUnit::FUN_005eae25	tested	inlining: the original calls vector's operator+ four times, ours five, and the two parts of the address of a queue are the other way round
+005eb15f	EEComplexUnit::FUN_005eb15f	read	registers: the zero is in ebx in the original, in edi in ours; same calls in the same order
+005eb579	EEComplexUnit::FUN_005eb579	read	inlining: the original calls deque's begin() and operator+ for the goals and waypoints, ours operator[]; the same lines with the same values in the same order
+005ec018	EEComplexUnit::FUN_005ec018	read	one float is copied with fld and fstp in the original, with mov in ours, and the order of the pushes around it
+005ec141	EEComplexUnit::FUN_005ec141	read	the y it starts from is added from memory in the original, from the FPU's stack in ours: the same float
+005ec317	EEComplexUnit::FUN_006167c7	tested	the places of the blocks that return; same tests in the same order. The test has no gate's class: read
+005ec507	EEComplexUnit::FUN_00616808	read	the order in which four numbers are added
+005ec7f9	EEComplexUnit::FUN_00616a49	tested	registers of the outer loop; same calls and tests in the same order
+005ec9bb	EEComplexUnit::FUN_005ec9bb	tested	the original clears the result once more before the comparison of the tiles
+005ed8c3	EEComplexUnit::FUN_005ed8c3	tested	registers: `this` is in memory and the loop's x in ebx in the original, the other way round in ours; same tiles, calls and stores in the same order
+005ede89	EEComplexUnit::FUN_005ede89	read	the two parts of the address of a queue are the other way round
+005edf6b	EEComplexUnit::FUN_005edf6b	read	the places of three blocks, and the order of the loads for a comparison of tiles
+005ee5b3	EEComplexUnit::FUN_005ee5b3	tested	inlining: the original calls vector's begin() for the queues and operator+ in other places, and with it other registers
+005eeeb8	EEComplexUnit::FUN_005eeeb8	tested	registers and stack slots: the flag for water is in edx in the original, in memory in ours; same calls with the same arguments
+005ef0e4	EEComplexUnit::FUN_005ef0e4	tested	registers and stack slots, as in FUN_005ea210; the test leaves out the same
+005ef9ff	EEComplexUnit::FUN_005ef9ff	read	inlining: the original calls vector's operator[] for the class's upgrades, ours has it inline as begin() and operator+, and evaluates the arguments of one call in another order; none has a side effect
+005efc8e	EEComplexUnit::FUN_005efc8e	tested	registers: `this` is in memory and the count in ebx in the original, the other way round in ours
+005f0844	EEComplexUnit::FUN_005f0844	tested	the place of the block at the end that returns the result
+005f0ade	EEComplexUnit::FUN_005f0ade	tested	stack slots of the two roundings, and the first is done before the second is computed in ours
+005f1214	EEComplexUnit::FUN_005f1214	tested	the order of the loads for the two differences: the same floats are subtracted
+005f1379	EEComplexUnit::FUN_006178f0	tested	the place of the block for a unit that comes onto the map
+005f1463	EEComplexUnit::FUN_005f1463	tested	registers and stack slots of the five loops; same calls and stores in the same order
 005f6809	EEGroup::FUN_005f6809	tested	inlining: the original calls EEAIContinentManager's area lookup for the location, ours has it inline, and with it other registers and stack slots; same calls and stores in the same order
 005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
 005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order

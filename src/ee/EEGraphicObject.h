@@ -66,6 +66,12 @@ public:
         return index < DAT_008d1d68.size() ? DAT_008d1d68[index] : NULL;
     }
 
+    GEModel *GetModel(U32 index) const { return mModels[index]; }
+    const EEOrbital *GetOrbital(U32 index) const { return mOrbitals[index]; }
+    const EEWheel *GetWheel(U32 index) const { return mWheels[index]; }
+    U32 FUN_0040dd91() const { return mTurrets.size(); }
+    U32 FUN_00575324() const { return mOrbitals.size(); }
+    U32 FUN_005f3421() const { return mWheels.size(); }
     ModelPoints_00570597 *FUN_004d291f(U32 animation, U32 trail);  // where the trail of damage starts; NULL without
     S32 FUN_004d2979(GEModel *model, U32 &index);   // a turret's index: keseOK, or 3 without
     S32 FUN_004d29bc();                             // references it: the first loads it

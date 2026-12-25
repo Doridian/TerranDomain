@@ -68,7 +68,7 @@ bool EEUnit::FUN_00616255(EEUnit *from, U32 x, U32 y, bool isKnown, bool evenIfE
                 if (from->mPlayer == mPlayer && from->mComplexUnit->mUnknown340
                     && from->mHitPoints == from->mUpgrade->GetHitPoints())
                     return true;
-            } else if (from->mTile->mUnitCount != 1 && from->mClass->mClassType != 6
+            } else if (from->mTile->mTerrainType != 1 && from->mClass->mClassType != 6
                        && from->mClass->mClassType != 22) {
                 if (from->mPlayer != mPlayer && GetPlayer()->mIsEnemy[from->mPlayer->mPlayerNumber])
                     return true;
@@ -204,7 +204,7 @@ bool EEUnit::FUN_006167c7(EEUnit *other)
         || (mClass->mField_198 == 3 && other != NULL && other->mClass->mField_3ac);
 }
 
-S32 EEUnit::FUN_00616808(EEUnit *)
+S32 EEUnit::FUN_00616808(U32)
 {
     return 0;
 }

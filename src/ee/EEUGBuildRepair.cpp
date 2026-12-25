@@ -213,15 +213,15 @@ S32 EEUGBuildRepair::FUN_0060bf56(EEComplexUnit *unit, bool isAsking)
         workers = max(workers, 1);
     if (!unit->GetPlayer()->mUnknownb41) {
         if (target->mUnknown340) {
-            amount = UMCeiling(hitPoints * (unit->mUpgrade->mRepairRate * 0.01f));
-            amount = UMCeiling(3.0f / (workers + 2.0f) * amount);
+            amount = UMCeil(hitPoints * (unit->mUpgrade->mRepairRate * 0.01f));
+            amount = UMCeil(3.0f / (workers + 2.0f) * amount);
         } else {
             float count = workers;
             float factor = mTargetUnit->mUpgrade->mUnknown94;
             float all = hitPoints;
             float time = mTargetTechTreeNode->FUN_005be76b() * factor;
             float rate = all / (time * (3.0f / (count + 2.0f)));
-            amount = min(UMCeiling(unit->mUpgrade->mWorkRate * rate / count), hitPoints);
+            amount = min(UMCeil(unit->mUpgrade->mWorkRate * rate / count), hitPoints);
         }
     } else {
         amount = hitPoints - target->mHitPoints;
