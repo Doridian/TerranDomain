@@ -107,6 +107,7 @@ public:
     virtual void FUN_0043ff5f(EEComplexUnit *unit);
     virtual void FUN_0055a5cc(S32 unitClass);
 
+    EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
     EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
 
     void FUN_00554b86(EEUnit *unit);                                // a unit leaves the map

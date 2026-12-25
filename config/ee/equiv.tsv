@@ -8,9 +8,13 @@
 004d67ce	EEUCUpgradeTable::Create	tested	the original stores kUpgradeRepair's mStep twice, the compiler drops ours that is overwritten
 004d7235	EEFCircle::FUN_004d7235	tested	the circle's least radius is copied with fld and fstp in the original, with mov in ours; the rest is the same
 004d78e8	EEFLine::EEFLine	tested	registers: the count of a row is in ebx and the number left of the middle in ecx in the original, in edi and edx in ours; same stores in the same order
+004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
+005db4b8	EEActiveGroup::FUN_005db4b8	read	the unit's tile is one U2DPoint in the original and copied inline, ours makes it from two numbers with a call to its constructor
+005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
+005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
 005f6809	EEGroup::FUN_005f6809	tested	inlining: the original calls EEAIContinentManager's area lookup for the location, ours has it inline, and with it other registers and stack slots; same calls and stores in the same order
 005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
 005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order

@@ -3,6 +3,7 @@
 #include "../difftest/Dinkum.inl"
 
 #include "../../src/common/Types.h"
+#include "../../src/lle/GE3DPoint.h"
 
 template class std::set<U32>;
 template class std::tree<U32, U32, std::less<U32>, std::allocator<U32> >;
@@ -22,3 +23,8 @@ typedef std::pair<const unsigned short, U32> AreaPair;
 typedef std::tree<unsigned short, AreaPair, std::less<unsigned short>, std::allocator<AreaPair> > AreaTree;
 template class std::tree<unsigned short, AreaPair, std::less<unsigned short>, std::allocator<AreaPair> >;
 void AreaTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+typedef std::pair<const U32, GE3DPoint> LocationPair;
+typedef std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> > LocationTree;
+template class std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> >;
+void LocationTree::iterator::Next() { mNode = std::TreeNext(mNode); }

@@ -80,6 +80,7 @@ public:
     static const UString sTileYStringID;
     static const UString sSpecificDataStringID;
 
+    U32 GetUnitID() const { return mUnitID; }
     U2DPoint<S32> GetTilePoint() const { return U2DPoint<S32>(mTileX, mTileY); }
 
     RTSUnitLink *mLink;                 // NULL for a simple unit, which is in no such list

@@ -65,7 +65,8 @@ void EEFLine::FUN_004d7235(std::vector<EEComplexUnit *> &units, std::vector<EEFo
     depth = 0;
     for (i = 0; i < count; i++) {
         EEComplexUnit *unit = units[i];
-        offset.SetX(row % 2 == 1 ? mOffsets[i % mPerRow] * size : mOffsets[i % mPerRow] * size + mStagger);
+        S32 column = i % mPerRow;
+        offset.SetX(row % 2 == 1 ? mOffsets[column] * size : mOffsets[column] * size + mStagger);
         float back = depth * mSpacing;
         offset.SetY(-(back * size));
         offset.SetZ(0.0f);

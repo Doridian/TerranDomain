@@ -4,6 +4,7 @@
 #define EE_RTSREGIONTABLE_H
 
 #include "../common/Types.h"
+#include "../lle/U2DPoint.h"
 
 #include <vector>
 
@@ -11,6 +12,8 @@ template <class T>
 class RTSRegionTable {
 public:
     virtual ~RTSRegionTable();
+
+    U2DPoint<S32> GetRegion(S32 x, S32 y) const { return U2DPoint<S32>(x / mTilesPerRegion, y / mTilesPerRegion); }
 
     std::vector<T> *mRegions;                   // 4
     S32 mTilesPerRegion;                        // 8  both ways

@@ -90,6 +90,8 @@ public:
     S32 GetState() const;                                           // of its script, 0 without
 
     void FUN_005e7c72(U32 frame);
+    void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
+    void ClearActiveGroup();                                        // the same
     void FUN_005e9412();
     void FUN_005e95d2();                                            // empties mCitizenBuildQueue
     void FUN_005e960d();                                            // empties mUnknownc4

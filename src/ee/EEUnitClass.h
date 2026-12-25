@@ -162,6 +162,12 @@ public:
     float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
     float GetField_240() const { return mField_240; }
     float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
+    float GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
+    bool GetIsCitizen() const { return mClassType == kClassLandCitizen || mClassType == kClassNavalCitizen; }
+    bool GetIsPriest() const
+    {
+        return mClassType == kClassLandPriest || mClassType == kClassNavalPriest || mClassType == kClassHelicopterPriest;
+    }
     float GetConversionPercent() const { return mConversionPercent; }
     float GetUnknown444() const { return mUnknown444; }
     float GetUnknown44c() const { return mUnknown44c; }

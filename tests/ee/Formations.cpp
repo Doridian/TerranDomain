@@ -58,6 +58,11 @@ static void Place(Test &t, EEFormationKind first, EEFormationKind last)
     }
 }
 
+DIFFTEST(FormationLine, "EEFLine::FUN_004d7235")
+{
+    Place(t, kFormationShortLine, kFormationStaggeredLine);
+}
+
 DIFFTEST(FormationLineOffsets, "EEFLine::EEFLine")
 {
     Place(t, kFormationShortLine, kFormationStaggeredLine);

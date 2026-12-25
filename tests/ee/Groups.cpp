@@ -5,6 +5,7 @@
 
 #define private public
 #include "../../src/ee/EEAIContinentManager.h"
+#include "../../src/ee/EEActiveGroup.h"
 #include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEAutoPathRequest.h"
 #include "../../src/ee/EEComplexUnit.h"
@@ -14,7 +15,9 @@
 #include "../../src/ee/EESavedGroup.h"
 #include "../../src/ee/EESelectedGroup.h"
 #include "../../src/ee/EEUnitClass.h"
+#include "../../src/ee/EEUnitClassUpgrade.h"
 #include "../../src/ee/EEWorld.h"
+#include "../../src/ee/EEWorldTable.h"
 
 extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void *address, U32 size, U32 protection, U32 *old);
 
@@ -313,6 +316,75 @@ DIFFTEST(SelectedGroupArea, "EESelectedGroup::FUN_005f93f3")
             group->mUnits.push_back(sThings[i]);
         t.Put((U32)(((EESelectedGroup *)group.operator->())->*areaOf)());
         group->mUnits.clear();
+        group.Destroy(t);
+    }
+}
+
+// An active group on zeroed memory: only its own functions are called, and its
+// virtual ones that count and give units, which are the saved group's too.
+class ActiveGroup {
+public:
+    ActiveGroup(Test &t) : mGroup(t)
+    {
+        memset(mBytes, 0, sizeof(mBytes));
+        memcpy(mBytes, mGroup.operator->(), 4);
+        new (&(*this)->mUnits) std::vector<EEComplexUnit *>;
+        new (&(*this)->mLocations) std::map<U32, GE3DPoint>;
+    }
+    void Destroy(Test &t)
+    {
+        (*this)->mUnits.~vector();
+        (*this)->mLocations.~map();
+        mGroup.Destroy(t);
+    }
+    EEActiveGroup *operator->() { return (EEActiveGroup *)mBytes; }
+
+private:
+    SavedGroup mGroup;
+    U32 mBytes[sizeof(EEActiveGroup) / 4];
+};
+
+DIFFTEST(ActiveGroupAverages, "EEActiveGroup::FUN_005dce49")
+{
+    void (EEActiveGroup::*compute)();
+    EEWorldTable *table;
+    static Made<EEUnitClassUpgrade> sUpgrades[kThings];
+    t.Function(compute);
+    t.Find("DAT_00917bb0", table);
+    while (t.Case(4000)) {
+        MakeThings(t);
+        ActiveGroup group(t);
+        table->mRows.resize(60);
+        table->mRows[49].field_0 = t.RandomFloat(0.5f, 2.0f);
+        for (S32 i = t.Random(0, kThings); --i >= 0;) {
+            EEUnitClassUpgrade *upgrade = sUpgrades[i];
+            sThings[i]->mUpgrade = upgrade;
+            upgrade->mSpeed = t.OneIn(5) ? 0.0f : t.RandomFloat(0.0f, 9.0f);
+            upgrade->mAcceleration = t.OneIn(5) ? 0.0f : t.RandomFloat(0.0f, 9.0f);
+            upgrade->mAngularAcceleration = t.OneIn(5) ? 0.0f : t.RandomFloat(0.0f, 9.0f);
+            upgrade->mMaxAngularVelocity = t.OneIn(5) ? 0.0f : t.RandomFloat(0.0f, 9.0f);
+            group->mUnits.push_back(sThings[i]);
+        }
+        (group.operator->()->*compute)();
+        t.Put(&group->mSpeed, (char *)&group->mUnknownb4 - (char *)&group->mSpeed);
+        group.Destroy(t);
+    }
+}
+
+DIFFTEST(ActiveGroupPlaces, "EEActiveGroup::FUN_005df185")
+{
+    bool (EEActiveGroup::*isTaken)(const GE3DPoint &);
+    t.Function(isTaken);
+    while (t.Case(4000)) {
+        MakeThings(t);
+        ActiveGroup group(t);
+        GE3DPoint location(t.RandomFloat(0.0f, 4.0f), t.RandomFloat(0.0f, 4.0f), 0.0f);
+        for (S32 i = t.Random(0, 5); --i >= 0;) {
+            sClasses[i]->mInnerCollisionSphere = t.RandomFloat(0.0f, 4.0f);
+            group->mLocations[t.OneIn(5) ? 77 : sThings[i]->mUnitID]
+                = t.OneIn(9) ? location : GE3DPoint(t.RandomFloat(0.0f, 4.0f), t.RandomFloat(0.0f, 4.0f), 0.0f);
+        }
+        t.Put((group.operator->()->*isTaken)(location));
         group.Destroy(t);
     }
 }

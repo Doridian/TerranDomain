@@ -67,6 +67,9 @@ public:
     float GetRange() const { return mRange; }
     float GetLineOfSight() const { return mLineOfSight; }
     float GetSpeed() const { return mSpeed; }
+    float GetAcceleration() const { return mAcceleration; }
+    float GetAngularAcceleration() const { return mAngularAcceleration; }
+    float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
     float GetArmor(S32 kind) const { return mArmor[kind]; }
     S32 GetFlightTime() const { return mFlightTime; }
     S32 GetPower() const { return mPower; }

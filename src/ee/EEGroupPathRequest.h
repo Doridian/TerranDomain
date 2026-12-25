@@ -18,6 +18,12 @@ public:
     virtual ~EEGroupPathRequest();
 
     bool HasUnit(S32 id) const { return std::find(mUnits.begin(), mUnits.end(), id) != mUnits.end(); }
+    void FUN_005e14bf(S32 id)           // a unit doesn't wait for it any more
+    {
+        std::vector<S32>::iterator found = std::find(mUnits.begin(), mUnits.end(), id);
+        if (found != mUnits.end())
+            mUnits.erase(found);
+    }
     void FUN_005f6180();                // gives it up
 
     std::vector<S32> mUnits;            // 4   their ids
