@@ -161,6 +161,7 @@ public:
     float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
     float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
     float GetField_240() const { return mField_240; }
+    float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
     float GetConversionPercent() const { return mConversionPercent; }
     float GetUnknown444() const { return mUnknown444; }
     float GetUnknown44c() const { return mUnknown44c; }

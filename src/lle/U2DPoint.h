@@ -30,6 +30,7 @@ public:
     void SetY(T y) { mY = y; }
     T DistanceTo(const U2DPoint &other) const;
     T DistanceToSquared(const U2DPoint &other) const;
+    float FUN_0041210d(const U2DPoint &other) const;    // the same as a float; ee's own
     // 1 when this point is to the left of the way from start to end, -1 to
     // the right, 0 on it
     S32 GetSide(const U2DPoint &start, const U2DPoint &end) const;
@@ -75,6 +76,14 @@ template <class T>
 T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 {
     return (mX - other.GetX()) * (mX - other.GetX()) + (mY - other.GetY()) * (mY - other.GetY());
+}
+
+template <class T>
+float U2DPoint<T>::FUN_0041210d(const U2DPoint &other) const
+{
+    T dy = mY - other.mY;
+    T dx = mX - other.mX;
+    return (float)(dx * dx) + (float)(dy * dy);
 }
 
 template <class T>

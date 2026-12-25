@@ -8,8 +8,12 @@
 class EEPlayer;
 class EEUnit;
 class EEUnitClass;
+class GE3DPoint;
 
 bool FUN_00631a09(EEUnitClass *unitClass);                  // whether it is one that others go after when hit
 bool FUN_00631a70(EEUnit *unit, EEPlayer *player);          // whether it is hidden from the player
+
+// ee:0062d528, in another file: the way from one place to another, as a yaw
+float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 
 #endif

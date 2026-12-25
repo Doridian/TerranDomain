@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/U2DPoint.h"
 #include "../lle/UReferenceCounter.h"
 #include "../lle/UString.h"
 
@@ -78,6 +79,8 @@ public:
     static const UString sTileXStringID;
     static const UString sTileYStringID;
     static const UString sSpecificDataStringID;
+
+    U2DPoint<S32> GetTilePoint() const { return U2DPoint<S32>(mTileX, mTileY); }
 
     RTSUnitLink *mLink;                 // NULL for a simple unit, which is in no such list
     RTSUnit *mNext;                     // in the player's list

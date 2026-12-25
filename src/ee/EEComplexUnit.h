@@ -98,6 +98,7 @@ public:
     void FUN_005ea12d(U32 count);                                   // makes mUnknown204
     void FUN_005ecd26(U32 queues, bool isRandom);                   // starts anew
     void FUN_005edca4(S32 damage, S32 &result);                     // damage as it is for this unit
+    void FUN_005edf6b(const std::vector<GE3DPoint> &way);           // places to go to on the way of its order
     void FUN_005efc7c();                                            // finds mCurrentGoal
     void FUN_005efc8e();                                            // finds mUnknown1ec
     void FUN_005efcf0(S32 state);                                   // puts it in a state of its script
