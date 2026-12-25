@@ -91,3 +91,9 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
 which multiplayer between the original and a port would have to keep.
+| ee:004b4aa6 (`EEMChangeFormation`) | `ImportMessage` leaves out the last field, +0x14, that `ExportMessage` writes. Every machine then puts a byte of whatever was in the memory into the group's formation (+0x5c), each its own | code |
+| ee:004b1a29 | Executes orders by the selection of the sender, but the messages that name a unit or a player themselves don't check that it's his: `ResearchTechnology`, `ImproveUnit`, `ImmediateCargoUnload`, `ScrambleAircraft`, `BuildWall`, `BuildGate`, `CivUpgradesRequested` ([NETWORK.md](NETWORK.md)). For the port to check | code |
+| ee:004b3357 (`EEMAddRemoveResources`), 004ba6be (`EEMPayTribute`), `EEMHackANewUnit` | Give any player resources or units, whoever sends them. A tribute isn't taken from the sender: the dialog did that before, with the first of these. For the port to check | code |
+| ee:004bcd9d (`EEMSelectTheseUnits`), 004b9446 (`EEMLoadTransport`), 004b49bc (`EEMChangeFormation`) | An unknown unit, passenger or formation crashes the game: the result of the search is used unchecked | code |
+| ee:004bd2c4 (the reader of packed units) | Stops only when it's exactly at the size given, so a list that ends within a group is read on, past the message | code |
+| ee:004b6bd4, 004bee57, 004b642f and others | The game's speed, its start and its settings are taken from every slot, not just the host's ([NETWORK.md](NETWORK.md)) | code |

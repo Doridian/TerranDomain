@@ -10,7 +10,7 @@ Also the ready-made civilizations, .civ, and the campaigns' lists of scenarios, 
   scn.py check                   every file in orig/'s archives taken apart field by field, its
                                  references followed, written back byte for byte (make scn-check)
 
-A scenario is a saved game: a header, then eleven sections, each what one
+A scenario is a saved game (.ees, which this reads too): a header, then eleven sections, each what one
 persistent class of the game writes. The functions below follow the classes'
 Save functions field for field; the comment above each gives its address.
 Each describes a structure once, for reading and writing alike.
@@ -207,6 +207,15 @@ def rows(width: int, height: int, corners: int = 0) -> list[tuple[int, int]]:
              min(height + corners + y, size - 1, size - 1 - (y - width - corners)) + 1) for y in range(size)]
 
 
+# EEDoppelganger, ee:005f3ca1, and EEComplexDoppelganger, ee:0040698f: an object as this player last
+# saw it, whatever has become of it since
+def doppelganger(c: Coder, d: Record) -> None:
+    c.fields(d, "bool:complex u32:unit u32:player")
+    if d["complex"]:
+        c.fields(d, "transform:field_10 i32:field_50 i32:field_5c u32:field_68 u32:field_54 f32:field_58 "
+                    "i32:field_60 i32:field_64 bool:field_6c")
+
+
 # EEMap, ee:005138c9; its tiles, 00519136; the mesh, GETerrainMesh::Save, lle:1003f757
 def terrain(c: Coder, d: Record) -> None:
     c.fields(d, "i32:width i32:height u32:players")
@@ -215,12 +224,16 @@ def terrain(c: Coder, d: Record) -> None:
     tiles = sum(hi - lo for lo, hi in rows(d["width"], d["height"]))
     corners = sum(hi - lo for lo, hi in rows(d["width"], d["height"], 1))
     seen = (d["players"] + 1) // 2 * 4          # RTSTile, ee:00519ff7: a u16 for each player, or two of them a u32
-    tile = struct.Struct(f"<f{seen}sI")
+    tile = struct.Struct(f"<f{seen}s")
     vertex = struct.Struct("<fB")
     if c.data is not None:
-        got = list(tile.iter_unpack(c.take(tiles * tile.size)))
-        if any(t[2] for t in got):              # EETile, ee:00516d6b: what the players remember of buildings
-            raise c.fail("a tile with doppelgangers, which only a saved game has")
+        got = []
+        d["remembered"] = []                    # EETile, ee:00516d6b: only games have any
+        for i in range(tiles):
+            got.append(tile.unpack(c.take(tile.size)))
+            for _ in range(c.count(0)):
+                d["remembered"].append({"tile": i})
+                doppelganger(c, d["remembered"][-1])
         d["tile_heights"] = array("f", (t[0] for t in got))
         d["tile_seen"] = b"".join(t[1] for t in got)
         c.expect(d["width"], "i32")
@@ -233,7 +246,15 @@ def terrain(c: Coder, d: Record) -> None:
     else:
         sight, types, water, colors = (bytes.fromhex(b) if isinstance(b, str) else b for b in
                                        (d["tile_seen"], d["types"], d["water"], d["corner_colors"]))
-        c.out.extend(tile.pack(h, sight[i * seen:(i + 1) * seen], 0) for i, h in enumerate(d["tile_heights"]))
+        remembered: dict[int, list[Record]] = {}
+        for r in d["remembered"]:
+            remembered.setdefault(r["tile"], []).append(r)
+        for i, h in enumerate(d["tile_heights"]):
+            c.out.append(tile.pack(h, sight[i * seen:(i + 1) * seen]))
+            here = remembered.get(i, [])
+            c.count(len(here))
+            for r in here:
+                doppelganger(c, r)
         c.expect(d["width"], "i32")
         c.expect(d["height"], "i32")
         cells = bytearray(2 * tiles)

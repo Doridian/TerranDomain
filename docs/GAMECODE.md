@@ -120,6 +120,21 @@ They need classes that nobody has decompiled:
 | tables of managers | civilizations `00669292`, calamities `004a8b09`, unit sets `0052c0a3`, area effects `0066396a`, ambient sounds `0051a74e` |
 | rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c`, effects `005ba072` ff., tech tree `005bb475`, `005bb8c5`, `005bb959`, `005bbc04`, `005bbd39` |
 
+## The messages
+
+`EEMessage.cpp` has the game's 104 messages: constructors, wire format, factory, and what lets
+an order through ([NETWORK.md](NETWORK.md) has the table). Of their `Execute`s it has those that
+need no units; the rest are declared in `EEMessages.h` and wait for the unit and player classes.
+`EEGameOptions.cpp` has the lobby's settings. `EEWorld.h`, `EEServer.h`, `EEClient.h`,
+`EEUserInterface.h` and a few more say at the top that they have only what others need.
+
+- An empty destructor has to be written out where the class has a deleting destructor of its
+  own that sets the vtable, and left out where it hasn't.
+- A constructor that's written with an initializer list sets the vtable after the members, one that
+  assigns in its body before them.
+- `tools/overrides.py` finds a class's virtual functions by its vtable, so they need no line
+  in `symbols.tsv`.
+
 ## What has made it match
 
 Besides what DECOMPILING.md lists:

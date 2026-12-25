@@ -432,20 +432,40 @@ them, dumps them as JSON and builds them again, and draws their maps.
 references and writes it back byte for byte, compression included.
 
 **A scenario is a saved game.** Both are written by the same function
-(ee:54086a, by way of ee:540aca): the save dialog calls it (ee:4b890f), a
-quick save (`EEAQuickSaveLoad`, ee:5952d3) and what sets up the scenario
-editor's default scenario `ScenDefault` (ee:65f6cd), and nothing in the file
-says which it was. Every scenario has just the sections that the game wants
-of a saved game (ee:5414d4), down to what the players have explored and the
-effects that were running. No saved game was at hand to try. One would hold
-things that no scenario does. The classes are read here as the code has
-them, but no file has tried these parts:
+(ee:54086a, by way of ee:540aca): the save dialog, a quick save
+(`EEAQuickSaveLoad`, ee:5952d3) and an autosave through ee:4b890f, and what sets
+up the scenario editor's default scenario `ScenDefault` (ee:65f6cd). Nothing in the
+file says which it was. Every scenario has just the sections that the game
+wants of a saved game (ee:5414d4), down to what the players have explored and
+the effects that were running.
 
-- buildings a player remembers on a tile (`terrain`, below) and calamities
-  (ee:53d352): `scn.py` refuses a file with one
+Saved games are `Data/Saved Games/*.ees`. Two made with the running game, a
+skirmish at its start and one some minutes on, have the same eleven sections in
+the same order, version 231, and `scn.py` reads them and writes them back byte for
+byte, through JSON too. They hold one thing no scenario does: the
+objects players remember on a tile (`remembered`, below).
+
+- **Written** (ee:540da3): the whole file into memory, then to the disk in one
+  go. There's no checksum over the file; the section `checksums` is the
+  simulation's, for finding what differs. While a game is written or read
+  the sound is off, and 642 ms pass first (ee:540bed).
+- **Read** (ee:540a15): ee:54139e first reads the header and steps over the
+  sections. It refuses a file with a newer version than the game's, or without one of
+  the sections 1 to 7, 10 and 11 (ee:5414d4). Then ee:540d3b reads them, and the objects find each other by their IDs
+  (`RepairPointers`).
+- **In a game with others** a save is an order: `EEMLoadOrSaveGame`
+  ([NETWORK.md](NETWORK.md)) has every machine write the file, and its
+  `Execute` doesn't load one there.
+- **Autosaves** are called `AutoSave` and the date; the oldest go when there are more than
+  the registry's `Number Of AutoSaves` (ee:54062b).
+
+These parts the classes are known to write, but no file has tried them:
+
+- remembered complex objects
+- calamities (ee:53d352): `scn.py` refuses a file with one
 - effects of a kind other than the eight that occur: refused too
-- every order of a unit but going somewhere and gathering, storms,
-  aircraft and their airfields, patrols, towns, improvements, groups, most of
+- most orders of a unit but going somewhere and gathering, storms,
+  aircraft and their airfields, patrols, towns, improvements, groups, much of
   what the computer players plan, dialogs and pending effects: described, but
   untested
 
@@ -502,7 +522,7 @@ ee:518b88, lle:1003f4dd).
 | part | what | code |
 | --- | --- | --- |
 | width, height, players | i32, i32, u32: 17 players | ee:519136 |
-| each tile | f32 height, 2 bytes a player (rounded up to 4) that are 0 but for one file, and a u32 count of the buildings remembered on it | `RTSTile` ee:519ff7, `EETile` ee:516d6b |
+| each tile | f32 height, 2 bytes a player (rounded up to 4) that are 0 but for one scenario, a u32 count of the objects remembered on it, and those | `RTSTile` ee:519ff7, `EETile` ee:516d6b |
 | width, height | again, for the mesh | `GETerrainMesh::Save`, lle:1003f757 |
 | each tile | u8 terrain, a row of `dbterrain`; u8 water | |
 | each corner | f32 height, u8 colour | |
@@ -516,6 +536,13 @@ ee:518b88, lle:1003f4dd).
 - **water** is 0 on land and 1 under water. An odd number from 3 to 31
   marks a shore, a tile with corners on both sides. 128 is on 88,615 tiles of
   dry land; why isn't known.
+
+- **remembered** is an object as a player last saw it, whatever has become of it
+  since: a bool whether it's a complex one, u32 its ID, u32 the player who remembers it.
+  For a complex one, such as a building, its transform and eight fields more follow
+  (`EEDoppelganger` ee:5f3ca1, `EEComplexDoppelganger` ee:40698f). No scenario has any. The
+  two saved games have 77, all of them simple ones of the world's, so the
+  complex ones are untested.
 
 ### Players and objects
 
