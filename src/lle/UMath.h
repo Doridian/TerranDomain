@@ -78,16 +78,15 @@ inline S32 UMFloor(float value)
 
 inline U32 UMFloorUnsigned(float value)
 {
-    S32 rounded;
+    U32 result;
 #ifdef PORT
-    rounded = lrintf(value);
+    result = lrintf(value);
 #else
     __asm {
         fld value
-        fistp rounded
+        fistp result
     }
 #endif
-    U32 result = rounded;
     if ((float)result > value)
         result--;
     return result;

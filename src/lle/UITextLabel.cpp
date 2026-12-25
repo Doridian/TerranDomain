@@ -342,7 +342,7 @@ U32 UITextLabel::ReadLine(const char *text)
                     char *end = _tcsninc(word, length);
                     _tcscpy(end, "");
                     mText->SetText(word);
-                    if ((U32)UMFloor(mText->GetTextExtent().GetWidth()) < UMFloorToU32(mTextRectangle.GetWidth())) {
+                    if ((U32)UMFloor(mText->GetTextExtent().GetWidth()) < UMFloorUnsigned(mTextRectangle.GetWidth())) {
                         count = length;
                         break;
                     }
