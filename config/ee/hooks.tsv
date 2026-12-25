@@ -9,8 +9,10 @@
 00401af4	EEAction::`scalar deleting dtor'	match	
 00401e1d	EEMCastCalamity::GetMessageLabel	match	
 0040349a	EEMSelectUnits::`scalar deleting dtor'	match	
+004039d7	EEGroup::FUN_004039d7	match	
 00403a42	EEMSetRallyGoal::GetMessageLabel	match	
 00404a8a	RTSTile::FUN_00404a8a	match	
+00404b37	EEUnitClass::FUN_00404b37	match	
 00404b58	EEMessage::EEMessage	match	
 00404c19	EEMLoadTransport::GetMessageLabel	match	
 00404c83	EEGraphicEffect::FUN_00404c83	match	
@@ -28,21 +30,28 @@
 0041210d	Class_00409914::FUN_0041210d	match	
 00417aa4	Class_00409914::FUN_00417aa4	match	
 0041da0d	Class_0040ddc6::FUN_0041da0d	match	
+0042e347	EEComplexUnit::FUN_0042e347	match	
 004b129c	EEMAddRemoveResources::GetCanSendWhilePaused	match	
 004b18a8	EEMessage::FUN_004b18a8	match	
 004b18c5	EEMessage::FUN_004b18c5	match	
 004b1a29	EEMessage::FUN_004b1a29	match	
 004b1b31	EEMessage::FUN_004b1b31	match	
+004b2ee6	EEMAddAndRemoveUnitsFromSelectedGroup::Execute	match	
 004b2f5b	EEMAddAndRemoveUnitsFromSelectedGroup::GetMessageLabel	match	
+004b2f61	EEMAddPatrolPoint::Execute	match	
 004b3140	EEMAddPatrolPoint::ExportMessage	match	
 004b31be	EEMAddPatrolPoint::GetMessageLabel	match	
 004b31c4	EEMAddPatrolPoint::ImportMessage	match	
 004b3214	EEMAddRemoveResources::ExportMessage	match	
 004b32cd	EEMAddRemoveResources::ImportMessage	match	
+004b3357	EEMAddRemoveResources::Execute	match	
+004b3395	EEMAddUnitToSelectedGroup::Execute	match	
 004b346a	EEMAddUnitToSelectedGroup::ExportMessage	match	
 004b34e8	EEMAddUnitToSelectedGroup::GetMessageLabel	match	
 004b34ee	EEMAddUnitToSelectedGroup::ImportMessage	match	
+004b353e	EEMAddUnitsToSelectedGroup::Execute	match	
 004b3566	EEMAddUnitsToSelectedGroup::GetMessageLabel	match	
+004b356c	EEMAlwaysAddUnitToSelectedGroup::Execute	match	
 004b35ab	EEMAlwaysAddUnitToSelectedGroup::GetMessageLabel	match	
 004b3759	EEMAttackGround::ExportMessage	match	
 004b37ea	EEMAttackGround::ImportMessage	match	
@@ -68,9 +77,11 @@
 004b4852	EEMCastCalamity::ExportMessage	match	
 004b4920	EEMBuildGate::ExportSize	match	
 004b4924	EEMCastCalamity::ImportMessage	match	
+004b49bc	EEMChangeFormation::Execute	match	
 004b4a11	EEMChangeFormation::ExportMessage	match	
 004b4aa0	EEMChangeFormation::GetMessageLabel	match	
 004b4aa6	EEMChangeFormation::ImportMessage	match	
+004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	equiv	
 004b4c25	EEMChangeSelectedUnitCollisionSphere::ExportMessage	match	
 004b4ca1	EEMChangeSelectedUnitCollisionSphere::GetMessageLabel	match	
 004b4ca7	EEMChangeSelectedUnitCollisionSphere::ImportMessage	match	
@@ -94,8 +105,11 @@
 004b5464	EEMClearAirportCommands::ExportMessage	match	
 004b54cf	EEMClearAirportCommands::GetMessageLabel	match	
 004b54d5	EEMClearAirportCommands::ImportMessage	match	
+004b5518	EEMClearAirportCommands::Execute	match	
 004b56af	EEMDisband::ExportMessage	match	
 004b571a	EEMDisband::ImportMessage	match	
+004b575d	EEMDisband::Execute	equiv	
+004b586f	EEMDropoffResource::Execute	match	
 004b59a1	EEMDropoffResource::ExportMessage	match	
 004b5a1f	EEMDropoffResource::GetMessageLabel	match	
 004b5a25	EEMDropoffResource::ImportMessage	match	
@@ -108,14 +122,17 @@
 004b5d08	EEMEdictProposal::Execute	match	
 004b5d29	EEMEdictVote::ExportMessage	match	
 004b5dc8	EEMEdictVote::ImportMessage	match	
+004b5f36	EEMEnterShiftMode::Execute	match	
 004b5f71	EEMEnterShiftMode::ExportMessage	match	
 004b5fef	EEMEnterShiftMode::GetMessageLabel	match	
 004b5ff5	EEMEnterShiftMode::ImportMessage	match	
+004b6045	EEMExitShiftMode::Execute	match	
 004b6080	EEMExitShiftMode::ExportMessage	match	
 004b60fe	EEMExitShiftMode::GetMessageLabel	match	
 004b6104	EEMExitShiftMode::ImportMessage	match	
 004b6154	EEMExplore::ExportMessage	match	
 004b61bf	EEMExplore::ImportMessage	match	
+004b6202	EEMExplore::Execute	match	
 004b642f	EEMFullGameOptions::Execute	match	
 004b64ee	EEMFullGameOptions::ExportMessage	match	
 004b66c6	EEMFullGameOptions::ExportSize	match	
@@ -140,6 +157,7 @@
 004b6f26	EEMAddRemoveResources::ExportSize	match	
 004b6f2a	EEMHackANewUnit::ExportMessage	match	
 004b6fcc	EEMHackANewUnit::ImportMessage	match	
+004b73c9	EEMHaltSelectedGroup::Execute	match	
 004b742c	EEMHaltSelectedGroup::ExportMessage	match	
 004b7497	EEMHaltSelectedGroup::GetMessageLabel	match	
 004b749d	EEMHaltSelectedGroup::ImportMessage	match	
@@ -148,6 +166,7 @@
 004b7690	EEMHealUnit::ImportMessage	match	
 004b76e0	EEMImmediateCargoUnload::ExportMessage	match	
 004b7782	EEMImmediateCargoUnload::ImportMessage	match	
+004b77fa	EEMImmediateCargoUnload::Execute	match	
 004b7ab1	EEMInGameChat::ExportMessage	match	
 004b7b36	EEMInGameChat::ExportSize	match	
 004b7b43	EEMInGameChat::GetMessageLabel	match	
@@ -155,11 +174,14 @@
 004b7b97	EEMClearAirportCommands::ExportSize	match	
 004b7b9b	EEMIncrementEpic::ExportMessage	match	
 004b7c06	EEMIncrementEpic::ImportMessage	match	
+004b7c6d	EEMIncrementRallyTimer::Execute	match	
 004b7ce6	EEMIncrementRallyTimer::ExportMessage	match	
 004b7d62	EEMIncrementRallyTimer::GetMessageLabel	match	
 004b7d68	EEMIncrementRallyTimer::ImportMessage	match	
 004b7db8	EEMKillUnit::ExportMessage	match	
 004b7e34	EEMKillUnit::ImportMessage	match	
+004b7e84	FUN_004b7e84	equiv	
+004b7ed0	EEMKillUnit::Execute	equiv	
 004b805e	EEMLagStatus::Execute	match	
 004b8081	EEMLagStatus::ExportMessage	match	
 004b810f	EEMLagStatus::ExportSize	match	
@@ -187,6 +209,7 @@
 004b8d0c	EEMAttackPlayers::ExportSize	match	
 004b8d10	EEMLoadUnitData::ExportMessage	match	
 004b8d9f	EEMLoadUnitData::ImportMessage	match	
+004b8e06	EEMLoadUnitData::Execute	match	
 004b8ed1	EEMImmediateCargoUnload::ExportSize	match	
 004b8ed5	EEMLoadGarrison::ExportMessage	match	
 004b8f77	EEMLoadGarrison::ImportMessage	match	
@@ -195,6 +218,7 @@
 004b9794	EEMLockUnlock::ExportMessage	match	
 004b9810	EEMLockUnlock::GetMessageLabel	match	
 004b9816	EEMLockUnlock::ImportMessage	match	
+004b9866	EEMLockUnlock::Execute	match	
 004b992d	EEMMakeWorldVisible::ExportMessage	match	
 004b9998	EEMMakeWorldVisible::ImportMessage	match	
 004b9b47	EEMMigrationSlotInfo::ExportMessage	match	
@@ -202,10 +226,12 @@
 004b9c39	EEMNewEdictEnacted::ExportSize	match	
 004b9c3d	EEMNewEdictEnacted::ExportMessage	match	
 004b9cf3	EEMNewEdictEnacted::ImportMessage	match	
+004b9d7b	EEMPathTo::Execute	match	
 004ba0a0	EEMPathTo::ExportMessage	match	
 004ba18f	EEMPathTo::ExportSize	match	
 004ba193	EEMPathTo::GetMessageLabel	match	
 004ba199	EEMPathTo::ImportMessage	match	
+004ba255	EEMPatrol::Execute	match	
 004ba458	EEMPatrol::ExportMessage	match	
 004ba4d6	EEMPatrol::GetMessageLabel	match	
 004ba4dc	EEMPatrol::ImportMessage	match	
@@ -225,6 +251,7 @@
 004baf84	EEMPlayerSlotInfo::ImportMessage	match	
 004bb0b5	EEMRecordFrames::ExportMessage	match	
 004bb131	EEMRecordFrames::ImportMessage	match	
+004bb181	EEMRemoveUnitFromSelectedGroup::Execute	match	
 004bb1a8	EEMRemoveUnitFromSelectedGroup::ExportMessage	match	
 004bb226	EEMRemoveUnitFromSelectedGroup::GetMessageLabel	match	
 004bb22c	EEMRemoveUnitFromSelectedGroup::ImportMessage	match	
@@ -234,15 +261,18 @@
 004bb551	EEMReplantFarms::ExportMessage	match	
 004bb5cf	EEMReplantFarms::ImportMessage	match	
 004bb61f	EEMReplantFarms::GetMessageLabel	match	
+004bb713	EEMReportStatistics::Execute	match	
 004bb754	EEMReportStatistics::ExportMessage	match	
 004bb7e5	EEMReportStatistics::GetMessageLabel	match	
 004bb7eb	EEMReportStatistics::ImportMessage	match	
 004bb852	EEMResign::ExportMessage	match	
 004bb8bd	EEMResign::ImportMessage	match	
 004bb900	EEMResign::GetMessageLabel	match	
+004bba03	EEMRemoveImprovement::Execute	match	
 004bbab3	EEMRemoveImprovement::ExportMessage	match	
 004bbb44	EEMRemoveImprovement::GetMessageLabel	match	
 004bbb4a	EEMRemoveImprovement::ImportMessage	match	
+004bbbb1	EEMRemoveTechnology::Execute	match	
 004bbcb9	EEMRemoveTechnology::ExportSize	match	
 004bbcbd	EEMRemoveTechnology::ExportMessage	match	
 004bbd74	EEMRemoveTechnology::GetMessageLabel	match	
@@ -250,15 +280,19 @@
 004bbfd7	EEMResearchTechnology::ExportMessage	match	
 004bc079	EEMResearchTechnology::GetMessageLabel	match	
 004bc07f	EEMResearchTechnology::ImportMessage	match	
+004bc0f7	EEMReturnToBase::Execute	match	
 004bc1c1	EEMReturnToBase::ExportMessage	match	
 004bc250	EEMReturnToBase::GetMessageLabel	match	
 004bc256	EEMReturnToBase::ImportMessage	match	
+004bc2bd	EEMSavedGroupAddSelection::Execute	match	
 004bc331	EEMSavedGroupAddSelection::ExportMessage	match	
 004bc3ad	EEMSavedGroupAddSelection::GetMessageLabel	match	
 004bc3b3	EEMSavedGroupAddSelection::ImportMessage	match	
+004bc403	EEMSavedGroupClear::Execute	match	
 004bc448	EEMSavedGroupClear::ExportMessage	match	
 004bc4c4	EEMSavedGroupClear::GetMessageLabel	match	
 004bc4ca	EEMSavedGroupClear::ImportMessage	match	
+004bc51a	EEMSavedGroupCreate::Execute	match	
 004bc564	EEMSavedGroupCreate::ExportMessage	match	
 004bc5e0	EEMSavedGroupCreate::GetMessageLabel	match	
 004bc5e6	EEMSavedGroupCreate::ImportMessage	match	
@@ -269,30 +303,37 @@
 004bc9c6	EEMCameraLocationInfo::ExportSize	match	
 004bc9ca	EEMScrambleAircraft::GetMessageLabel	match	
 004bc9d0	EEMScrambleAircraft::ImportMessage	match	
+004bca48	EEMSelectCustomPlayerForChat::Execute	match	
 004bca76	EEMSelectCustomPlayerForChat::ExportMessage	match	
 004bcb05	EEMSelectCustomPlayerForChat::GetMessageLabel	match	
 004bcb0b	EEMSelectCustomPlayerForChat::ImportMessage	match	
+004bcb72	EEMSelectPatrolGroup::Execute	match	
 004bcbcb	EEMSelectPatrolGroup::ExportMessage	match	
 004bcc49	EEMSelectPatrolGroup::GetMessageLabel	match	
 004bcc4f	EEMSelectPatrolGroup::ImportMessage	match	
+004bcc9f	EEMSelectPlayerChatType::Execute	match	
 004bccc9	EEMSelectPlayerChatType::ExportMessage	match	
 004bcd47	EEMSelectPlayerChatType::GetMessageLabel	match	
 004bcd4d	EEMSelectPlayerChatType::ImportMessage	match	
+004bcd9d	EEMSelectTheseUnits::Execute	match	
 004bcdee	EEMSelectTheseUnits::ExportMessage	match	
 004bcebb	EEMSelectTheseUnits::ExportSize	match	
 004bced6	EEMSelectTheseUnits::GetMessageLabel	match	
 004bcedc	EEMSelectTheseUnits::ImportMessage	match	
+004bcf73	EEMSelectUnit::Execute	match	
 004bcf9e	EEMSelectUnit::ExportMessage	match	
 004bd01c	EEMSelectUnit::GetMessageLabel	match	
 004bd022	EEMSelectUnit::ImportMessage	match	
 004bd15a	EEMSelectUnits::FUN_004bd15a	equiv	
 004bd2c4	EEMSelectUnits::FUN_004bd2c4	match	
+004bd35e	EEMSelectUnits::Execute	match	
 004bd386	EEMSelectUnits::ExportMessage	match	
 004bd425	EEMSelectUnits::ExportSize	match	
 004bd430	EEMSelectUnits::GetMessageLabel	match	
 004bd436	EEMSelectUnits::ImportMessage	match	
 004bd4b1	EEMSelfDestruct::ExportMessage	match	
 004bd51c	EEMSelfDestruct::ImportMessage	match	
+004bd55f	EEMSelfDestruct::Execute	match	
 004bd5e3	EEMSendFlare::ExportMessage	match	
 004bd674	EEMSendFlare::ImportMessage	match	
 004bd782	EEMSetAirportCommand::ExportSize	match	
@@ -319,6 +360,7 @@
 004bf223	EEMStopActiveGroup::ExportMessage	match	
 004bf28e	EEMStopActiveGroup::GetMessageLabel	match	
 004bf294	EEMStopActiveGroup::ImportMessage	match	
+004bf2d7	EEMStopActiveGroup::Execute	equiv	
 004bf453	EEMToggleCollisionDetection::ExportMessage	match	
 004bf4e4	EEMToggleCollisionDetection::ImportMessage	match	
 004bf54b	EEMToggleCollisionDetection::Execute	match	
@@ -327,6 +369,8 @@
 004bf620	EEMToggleDayNight::Execute	match	
 004bf63a	EEMUnloadTransport::ExportMessage	match	
 004bf6de	EEMUnloadTransport::ImportMessage	match	
+004bf756	EEMUnloadTransport::Execute	equiv	
+004bf9c7	EEMUnselectAllUnits::Execute	match	
 004bf9e7	EEMUnselectAllUnits::ExportMessage	match	
 004bfa52	EEMUnselectAllUnits::GetMessageLabel	match	
 004bfa58	EEMUnselectAllUnits::ImportMessage	match	
@@ -334,12 +378,15 @@
 004bfb13	EEMUpdatePingStat::ExportMessage	match	
 004bfba2	EEMUpdatePingStat::GetMessageLabel	match	
 004bfba8	EEMUpdatePingStat::ImportMessage	match	
+004bfc0d	EEMImproveUnit::Execute	match	
 004bfcec	EEMImproveUnit::ExportMessage	match	
 004bfd7d	EEMImproveUnit::ImportMessage	match	
 004bfe4c	EEMZoomInfo::ExportMessage	match	
 004bfeca	EEMZoomInfo::ImportMessage	match	
+004bff1a	EEMSetUnitBehavior::Execute	match	
 004bff8d	EEMSetUnitBehavior::ExportMessage	match	
 004c000b	EEMSetUnitBehavior::ImportMessage	match	
+004c00c2	EEActiveGroup::FUN_004c00c2	match	
 004c041e	EEMSelectUnits::EEMSelectUnits	match	
 004c047e	EEMAddPatrolPoint::EEMAddPatrolPoint	match	
 004c04bb	EEMAddRemoveResources::GetMessageLabel	match	
@@ -545,6 +592,37 @@
 004d6c57	EEWorldTable::FUN_004d6c57	match	
 004d6d09	EEWorldTable::FUN_004d6d09	match	
 004d711a	EEWorldTable::`scalar deleting dtor'	match	
+004d71f3	EEFCircle::EEFCircle	match	
+004d7235	EEFCircle::FUN_004d7235	equiv	
+004d782e	EEFormation::EEFormation	match	
+004d7873	EEFormation::`scalar deleting dtor'	match	
+004d7897	EEFDeepWedge::EEFDeepWedge	match	
+004d78c1	EEFDeepWedge::`scalar deleting dtor'	match	
+004d78dd	EEFDeepWedge::~EEFDeepWedge	match	
+004d78e8	EEFLine::EEFLine	equiv	
+004d799c	EEFLine::`scalar deleting dtor'	match	
+004d79b8	EEFLine::~EEFLine	match	
+004d79d9	EEFLine::FUN_004d7235	equiv	
+004d7c56	EEFLongLine::EEFLongLine	match	
+004d7c82	EEFLongLine::`scalar deleting dtor'	match	
+004d7c9e	EEFLongLine::~EEFLongLine	match	
+004d7ca9	EEFLooseLine::EEFLooseLine	match	
+004d7cd5	EEFLooseLine::`scalar deleting dtor'	match	
+004d7cf1	EEFLooseLine::~EEFLooseLine	match	
+004d7cfc	EEFormation::FUN_004d7cfc	match	
+004d7e0b	EEFormation::FUN_004d7e0b	match	
+004d7e79	EEFCircle::`scalar deleting dtor'	match	
+004d7e95	EEFShallowWedge::EEFShallowWedge	match	
+004d7ebf	EEFShallowWedge::`scalar deleting dtor'	match	
+004d7edb	EEFShallowWedge::~EEFShallowWedge	match	
+004d7ee6	EEFShortLine::EEFShortLine	match	
+004d7f12	EEFShortLine::`scalar deleting dtor'	match	
+004d7f2e	EEFShortLine::~EEFShortLine	match	
+004d7f39	EEFStaggeredLine::EEFStaggeredLine	match	
+004d7f65	EEFStaggeredLine::`scalar deleting dtor'	match	
+004d7f81	EEFStaggeredLine::~EEFStaggeredLine	match	
+004d7f8c	EEFWedge::EEFWedge	match	
+004d8079	EEFWedge::FUN_004d7235	equiv	
 004fcad3	RTSUnit::FUN_004fcad3	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	EEPlayerOptions::FUN_005248d4	match	
@@ -557,6 +635,27 @@
 00525538	EEGameOptions::FUN_00525538	match	
 00525763	EEGameVariant::FUN_00525763	match	
 0052577b	EEStartingResources::FUN_0052577b	match	
+0055255c	EEPPatrolGroup::EEPPatrolGroup	match	
+0055259f	EEPPatrolGroup::`scalar deleting dtor'	match	
+005525bb	EEPPatrolGroup::~EEPPatrolGroup	match	
+00552616	EEPPatrolGroup::FUN_00552616	match	
+005526b7	EEPPatrolGroup::FUN_005526b7	match	
+005526e3	EEPPatrolGroup::FUN_005526e3	match	
+0055274c	EEPPatrolGroup::FUN_0055274c	match	
+005527ca	EEPPatrolGroup::FUN_005527ca	match	
+00552879	EEPPatrolGroup::FUN_00552879	match	
+005528d3	EEPPatrolGroup::FUN_005528d3	match	
+00552947	EEPPatrolGroup::FUN_00552947	match	
+005529cd	EEPPatrolGroup::FUN_005529cd	match	
+00552a61	EEPPatrolGroup::FUN_00552a61	match	
+00552ae1	EEPPatrolGroup::FUN_00552ae1	equiv	
+00552bcb	EEPPatrolGroup::FUN_00552bcb	match	
+00552bd3	EEPPatrolGroup::FUN_00552bd3	match	
+00552c5f	EEPPatrolGroup::FUN_00552c5f	match	
+00552c98	EEPPatrolGroup::FUN_00552c98	match	
+0055d81b	EEGroup::FUN_0055d81b	match	
+0055d82a	EEGroup::FUN_0055d82a	match	
+0055d85a	EESelectedGroup::`scalar deleting dtor'	match	
 0055f7da	RTSPlayer::`scalar deleting dtor'	match	
 0055f897	RTSPlayer::~RTSPlayer	match	
 0055f8bb	RTSPlayer::FUN_0055f8bb	match	
@@ -607,6 +706,108 @@
 005be841	EETechTreeNode::FUN_005be841	match	
 005be88a	EETechTreeNode::FUN_005be88a	match	
 005bec77	EETechTreeNode::Load	match	
+005db33d	EEAGIncreasingVelocityUnitSorter::FUN_005db33d	match	
+005db37c	EEActiveGroup::EEActiveGroup	match	
+005db3ed	EEActiveGroup::`scalar deleting dtor'	match	
+005db409	EEActiveGroup::~EEActiveGroup	match	
+005db455	EEActiveGroup::FUN_005db455	match	
+005db4ae	EEActiveGroup::FUN_005db4ae	match	
+005db4b8	EEActiveGroup::FUN_005db4b8	equiv	
+005dce49	EEActiveGroup::FUN_005dce49	equiv	
+005dd18b	EEActiveGroup::FUN_005dd18b	match	
+005dd25f	EEAGIncreasingVelocityUnitSorter::`scalar deleting dtor'	match	
+005dd27c	EEActiveGroup::FUN_005dd27c	match	
+005dd2aa	EEActiveGroup::FUN_005dd2aa	match	
+005dd2d8	EEActiveGroup::FUN_005dd2d8	match	
+005dd355	EEActiveGroup::FUN_005dd355	match	
+005dd373	EEActiveGroup::FUN_005dd373	match	
+005dd391	EEActiveGroup::FUN_005dd391	match	
+005dd3b2	EEActiveGroup::FUN_005dd3b2	match	
+005dd3d3	EEActiveGroup::FUN_005dd3d3	match	
+005dd3f4	EEActiveGroup::FUN_005dd3f4	match	
+005dd415	EEActiveGroup::FUN_005dd415	match	
+005dd436	EEActiveGroup::FUN_005dd436	match	
+005de3fe	EEActiveGroup::FUN_005f6dfc	match	
+005de44a	EEActiveGroup::FUN_005de44a	match	
+005de49c	EEActiveGroup::FUN_005de49c	match	
+005de545	EEActiveGroup::FUN_005de545	match	
+005de7cb	EEActiveGroup::FUN_005de7cb	match	
+005de807	EEActiveGroup::FUN_005de807	match	
+005de859	EEActiveGroup::FUN_005de859	equiv	
+005deb70	EEActiveGroup::FUN_005deb70	match	
+005dee09	EEActiveGroup::FUN_005dee09	match	
+005dee6a	EEActiveGroup::FUN_005dee6a	match	
+005df0fc	EEActiveGroup::FUN_005f6e9e	match	
+005df185	EEActiveGroup::FUN_005df185	equiv	
+005df23d	EEActiveGroup::FUN_005df23d	match	
+005df33d	EEActiveGroup::FUN_005df33d	match	
+005df36c	EEActiveGroup::FUN_005f912f	match	
+005dfd39	EEActiveGroup::FUN_005dfd39	match	
+005e0451	EEAGIncreasingVelocityUnitSorter::EEAGIncreasingVelocityUnitSorter	match	
+005e14bf	EEGroupPathRequest::FUN_005e14bf	match	
+005e1521	EEActiveGroup::FUN_005f62fd	match	
+005e15a6	EEComplexUnit::FUN_005e15a6	match	
+005f60e9	EEGroupPathRequest::EEGroupPathRequest	match	
+005f6144	EEGroupPathRequest::`scalar deleting dtor'	match	
+005f6160	EEGroupPathRequest::~EEGroupPathRequest	match	
+005f6180	EEGroupPathRequest::FUN_005f6180	match	
+005f61a4	EEGroup::EEGroup	match	
+005f620f	EEGroup::`scalar deleting dtor'	match	
+005f622b	EEGroup::~EEGroup	match	
+005f62fd	EEGroup::FUN_005f62fd	match	
+005f6377	EEGroup::FUN_005f6377	match	
+005f6409	EEGroup::FUN_005f6409	match	
+005f6454	EEGroup::FUN_005f6454	match	
+005f6507	EEGroup::FUN_005f6507	match	
+005f652a	EEGroup::FUN_005f652a	match	
+005f658e	EEGroup::FUN_005f658e	match	
+005f65b7	EEGroup::FUN_005f65b7	match	
+005f65eb	EEGroup::FUN_005f65eb	match	
+005f6615	EEGroup::FUN_005f6615	match	
+005f6627	EEGroup::FUN_005f6627	match	
+005f667d	EEGroup::FUN_005f667d	match	
+005f670a	EEGroup::FUN_005f670a	match	
+005f6809	EEGroup::FUN_005f6809	equiv	
+005f6dca	EEGroup::FUN_005f6dca	match	
+005f6dfc	EEGroup::FUN_005f6dfc	match	
+005f6e52	EEGroup::FUN_005f6e52	match	
+005f6e9e	EEGroup::FUN_005f6e9e	match	
+005f6ec9	EEGroup::FUN_005f6ec9	equiv	
+005f6f62	EEGroup::FUN_005f6f62	match	
+005f6fea	EEGroup::FUN_005f6fea	match	
+005f707b	EEGroup::FUN_005f707b	match	
+005f70a3	EEGroup::FUN_005f70a3	equiv	
+005f7699	EEGroup::FUN_005f7699	match	
+005f900f	EESavedGroup::EESavedGroup	match	
+005f902e	EESavedGroup::`scalar deleting dtor'	match	
+005f904a	EESavedGroup::~EESavedGroup	match	
+005f9061	EESavedGroup::FUN_005f62fd	match	
+005f9097	EESavedGroup::FUN_005f9097	match	
+005f90c8	EESavedGroup::FUN_005f667d	match	
+005f90dc	EESavedGroup::FUN_005f6e9e	match	
+005f910b	EESavedGroup::FUN_005f6f62	match	
+005f911b	EESavedGroup::FUN_005f6fea	match	
+005f912f	EESavedGroup::FUN_005f912f	equiv	
+005f91bc	EESGUnitSorter::FUN_005f91bc	match	
+005f92e8	EESelectedGroup::~EESelectedGroup	match	
+005f92ff	EESelectedGroup::FUN_005f92ff	match	
+005f9329	EESelectedGroup::FUN_005f9329	match	
+005f9375	EESelectedGroup::FUN_005f62fd	match	
+005f9383	EESelectedGroup::FUN_005f9383	match	
+005f93b0	EESelectedGroup::FUN_005f93b0	match	
+005f93f3	EESelectedGroup::FUN_005f93f3	equiv	
+005f94b3	EESelectedGroup::FUN_005f667d	match	
+005f94e4	EESelectedGroup::FUN_005f6dfc	match	
+005f9502	EESelectedGroup::FUN_005f6e9e	match	
+005f9547	EESelectedGroup::FUN_005f6f62	match	
+005f9583	EESelectedGroup::FUN_005f6fea	match	
+005f95d3	EESelectedGroup::FUN_005f95d3	match	
+005f95f0	EESGUnitSorter::`scalar deleting dtor'	match	
+005f960d	EESelectedGroup::FUN_005f912f	match	
+005f969d	EESelectedGroup::FUN_005f969d	match	
+005f98c7	EESelectedGroup::FUN_005f98c7	match	
+005f9c29	EESelectedGroup::FUN_005f9c29	match	
+005f9db4	EESGUnitSorter::EESGUnitSorter	match	
 00605670	EEUCHelicopterPriest::`scalar deleting dtor'	match	
 006161f4	EEUnit::EEUnit	match	
 00616218	EEUnit::`scalar deleting dtor'	match	

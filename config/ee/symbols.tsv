@@ -154,6 +154,7 @@
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
 0060a9fd	func	EEUGAttackGround::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0060ad45	func	??0EEUGAttackUnit@@QAE@PAVEEComplexUnit@@PAVEEUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 0060af9a	func	EEUGAttackUnit::DumpOOSInformation	its own message 008b27cc begins with the name
 0060c25b	func	EEUGBuildRepair::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060e564	func	EEUGCastCalamity::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
@@ -163,8 +164,10 @@
 0061342e	func	EEUGLoadContainer::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 00614334	func	EEUGLoadGarrison::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 006149db	func	EEUGLoadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00614c86	func	??0EEUGLocation@@QAE@MMM_N00M0E@Z	with what it is for; stores the class's vtable (classes.tsv)
 00614e47	func	EEUGLocation::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 00615502	func	EEUGPatrol::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+00615a1f	func	??0EEUGUnloadTransport@@QAE@PAVEEComplexUnit@@JJ_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 00615af3	func	EEUGUnloadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0061c35b	func	EEUnitClass::EEUnitClass	its own message 008b5f9c begins with the name
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
