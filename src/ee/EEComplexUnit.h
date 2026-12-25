@@ -13,15 +13,18 @@
 #include "../lle/GEColor.h"
 #include "../lle/GEOrientation.h"
 #include "../lle/GEPhysicalModel.h"
+#include "../lle/SESMInstanceNode.h"
 #include "../lle/U2DPoint.h"
 #include "../lle/UList.h"
-#include "../lle/SESMInstanceNode.h"
 #include "../lle/UMemoryPool.h"
+#include "DbFamily.h"
 #include "EEGoalQueueContainer.h"
 #include "EEUnit.h"
 #include "EEUnitAction.h"
 #include "EEUnitAreaEffectList.h"
 #include "EEUnitBehavior.h"
+#include "EEUnitClass.h"
+#include "EEUnitClassUpgrade.h"
 #include "EEWheel.h"
 
 #include <deque>
@@ -140,6 +143,15 @@ public:
         if (mFlightTime != time)
             mFlightTime = time;
     }
+    void EnterState(S32 state)                                      // (our name)
+    {
+        FUN_005efcf0(state);
+        GetClass()->FUN_0061ad41(this);
+    }
+    EEComplexUnit *GetUnknown1d8() const { return mUnknown1d8; }
+    float GetVelocity() const { return mVelocity; }
+    bool GetUnknown335() const { return mUnknown335; }
+    bool GetUnknown341() const { return mUnknown341; }
     U32 GetState() const { return mAction != NULL ? mAction->mState : 0; }     // of its script, 0 without
 
     void SetReloadTime(S32 time)
@@ -183,7 +195,15 @@ public:
     bool FUN_005e8830(EEComplexUnit *unit);                         // spends the unit on its garrison
     void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
     void ClearActiveGroup();                                        // the same
-    bool FUN_004c02a3(EEUnitClass *unitClass);                      // whether it can do damage to it
+    bool FUN_004c02a3(EEUnitClass *unitClass)                       // whether it can do damage to it
+    {
+        S32 ammoType;
+        S32 family;
+
+        return mUpgrade->GetAttack() > 0.0f
+            && (ammoType = mClass->mAmmoType, family = unitClass->mFamily, unitClass->FUN_00605664())
+            && DAT_008d200c[family][ammoType] > 0.0f;
+    }
     EEComplexUnit *GetFirstPart()                                   // of a gate or a wall (our name)
     {
         EEComplexUnit *first = this;
@@ -354,7 +374,12 @@ public:
     void FUN_005f0224(EEUnit *unit);                                // mUnknown1f4
     void FUN_005f043b(const GETransformation &location, bool isInWorld);   // puts it there
     void FUN_005f0599(EEPPatrolGroup *group);                       // mUnknown1c4
-    void FUN_004412d4(EEUnitGoal *goal, U32 queue);                 // an order at the end of a queue
+    void FUN_004412d4(EEUnitGoal *goal, U32 queue)                  // an order at the end of a queue
+    {
+        mGoalQueues[queue].FUN_005e152f(goal);
+        FUN_005efc7c();
+        FUN_005efc8e();
+    }
     void FUN_005f05bd(EEUnitGoal *goal, bool, U32 queue);           // gives it an order
     void FUN_005f0755(EEComplexUnit *unit);                         // mUnknown1d4
     void FUN_005f077c(S32 value);                                   // mUnknown25c
@@ -383,7 +408,10 @@ public:
         }
     }
     void FUN_005f3542(SESMInstanceNode *node);                      // sets mUnknown258
-    EEUnitGoal *FUN_005e154f(U32 queue);                            // the first of a queue, or NULL
+    EEUnitGoal *FUN_005e154f(U32 queue)                             // the first of a queue, or NULL
+    {
+        return mGoalQueues.size() > queue && mGoalQueues[queue].mGoals.size() > 0 ? mGoalQueues[queue].mGoals.front() : NULL;
+    }
     // ee:00617917, in EEUnit.cpp
     void FUN_00617917(EEComplexUnit *target);                       // mTarget
 

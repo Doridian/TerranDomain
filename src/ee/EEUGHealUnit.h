@@ -31,6 +31,7 @@ public:
     virtual void FUN_0060d7a5(EEComplexUnit *unit);
 
     bool FUN_00612c2f(EEComplexUnit *unit, EEComplexUnit *healee);  // whether it's near enough
+    EEComplexUnit *FUN_004a9a9e() const { return mHealee; }
     void FUN_00612de9(EEComplexUnit *healee);                       // changes the healee
 
     static const UString sStringID;

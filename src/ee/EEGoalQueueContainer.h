@@ -33,6 +33,11 @@ public:
     bool FUN_005f5b1c();
     U32 FUN_005f5b29();                                             // how much time is left
     void FUN_005f5b43(U32 time);                                    // gives it time, or more of it
+    void FUN_005e152f(EEUnitGoal *goal)                             // adds one
+    {
+        mGoals.push_back(goal);
+        goal->FUN_0060b380(mUnit);
+    }
     void FUN_005f5b65(U32 index, EEUnitGoal *goal);                 // inserts one
     S32 FUN_005f5bad(U32 major, U32 minor, FSFile &file);           // loads it
     void FUN_005f5c82();                                            // deletes the last

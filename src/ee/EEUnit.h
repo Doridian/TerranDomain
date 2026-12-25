@@ -63,6 +63,8 @@ public:
     EETechTreeNode *FUN_0040dce7();                                 // the technology that makes it
     U2DPoint<S32> FUN_00409823() const;                             // its tile
     EEUnitClass *GetClass() const { return mClass; }
+    EEUnitClassUpgrade *GetUpgrade() const { return mUpgrade; }
+    S32 GetResourceAmount() const { return mResourceAmount; }
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
     EEUnitClassUpgrade *GetUpgrade() const { return mUpgrade; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }

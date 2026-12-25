@@ -62,6 +62,7 @@
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
 005db4b8	EEActiveGroup::FUN_005db4b8	read	the unit's tile is one U2DPoint in the original and copied inline, ours makes it from two numbers with a call to its constructor
 005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
+005dd463	EEActiveGroup::FUN_005dd463	read	inlining: the original calls vector's begin() and vector_iterator's operator+ for the second queue of an order to explore, heal or patrol, and the getter of who is healed, ours has some of them inline
 005de859	EEActiveGroup::FUN_005de859	read	the constant 0.5 is loaded once for two additions in the original, twice in ours
 005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
 005e191d	EEComplexUnit::FUN_00628d9e	read	order of two loads: a queue's address is the vector's start plus the offset in one instruction in the original, two in ours (three places); the rest is the same

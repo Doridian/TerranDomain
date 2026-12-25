@@ -46,6 +46,7 @@ public:
     bool FUN_0060b1ea(EEComplexUnit *unit);                         // whether the unit can get to it
     void FUN_0060b544(EEUnit *target);                              // changes the target
     void FUN_0060b9d8();                                            // where it is now
+    EEUnit *GetTargetUnit() const { return mTargetUnit; }
 
     static const UString sDataStringID;
 

@@ -70,6 +70,9 @@ public:
         return FUN_0055d82a() > 0 ? FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, FUN_0055d82a() - 1)) : NULL;
     }
     void FUN_005dd463();                                                // gives the goal to its units
+    void FUN_005db641();                                                // the same for one that is a place
+
+    bool GetUnknownb5() const { return mUnknownb5; }
 
     // what they all go by, or the unit's own
     float FUN_005dd355(EEComplexUnit *unit);                            // speed
@@ -99,7 +102,7 @@ public:
     std::vector<GE3DPoint> mUnknown48;                          // 48
     std::vector<GE3DPoint> mUnknown58;                          // 58
     EEUnitGoal *mGoal;                                          // 68
-    S32 mUnknown6c;                                             // 6c  5000; what the message that gave the order sets
+    U32 mUnknown6c;                                             // 6c  5000; what the message that gave the order sets
     EEActiveGroupValue mSpeed;                                  // 70
     EEActiveGroupValue mAcceleration;                           // 7c
     EEActiveGroupValue mMaxAngularVelocity;                     // 88

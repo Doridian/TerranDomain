@@ -32,6 +32,8 @@ public:
     virtual void FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by) {}
     virtual bool FUN_004c209f(EEComplexUnit *unit) { return true; }
 
+    EEComplexUnit *GetCurrentPatrolPoint() const { return mCurrentPatrolPoint; }
+    EEPPatrolGroup *GetPatrolGroup() const { return mPatrolGroup; }
     void FUN_0055d8e5(EEPPatrolGroup *group)                        // changes the group
     {
         if (mPatrolGroup != NULL)

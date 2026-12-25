@@ -50,6 +50,8 @@ public:
     virtual GE3DPoint &FUN_006129e2() { return mActualDestination; }
 
     bool FUN_0060fa29(EEComplexUnit *unit);
+    EEUnit *GetResourceTarget() const { return mResourceTarget; }
+    EEComplexUnit *GetStorageTarget() const { return mStorageTarget; }
     void FUN_0060fcb8(EEComplexUnit *unit);                         // state FindNewResource
     void FUN_0060fd4b(EEComplexUnit *unit);                         // state FindFarm
     void FUN_0060fdca(EEComplexUnit *unit);                         // states FindStorage and FindNewStorage

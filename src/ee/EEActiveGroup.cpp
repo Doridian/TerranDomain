@@ -1,14 +1,21 @@
 #include "EEActiveGroup.h"
 
 #include "../lle/UMath.h"
+#include "EEAIContinentManager.h"
 #include "EEAutoPathRequest.h"
 #include "EEFormation.h"
 #include "EEGroupPathRequest.h"
 #include "EEMap.h"
 #include "EEPlayer.h"
 #include "EESelectedGroup.h"
+#include "EEUCBasicPriest.h"
+#include "EEUGAttackGround.h"
 #include "EEUGAttackUnit.h"
+#include "EEUGExplore.h"
+#include "EEUGGather.h"
+#include "EEUGHealUnit.h"
 #include "EEUGLocation.h"
+#include "EEUGPatrol.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitGoal.h"
@@ -273,6 +280,325 @@ void EEActiveGroup::FUN_005dd436(EEUnitGoal *goal, bool unknownb5)
     mGoal = goal;
     mUnknownb5 = unknownb5;
     mUnknownb6 = goal->mKind == kGoalLocation && ((EEUGLocation *)goal)->mUseGroupMovement;
+}
+
+void EEActiveGroup::FUN_005dd463()
+{
+    GE3DPoint location;
+    U32 count = FUN_0055d82a();
+    bool isHealing = false;
+    U32 i;
+    S32 x;
+    S32 y;
+
+    if (count != 0)
+    switch (mUnknown6c) {
+    case kStateDisband:
+        FUN_005dd2aa();
+        break;
+    case kStateDropoffResource: {
+        EEUGGather *goal = dynamic_cast<EEUGGather *>(mGoal);
+        EEComplexUnit *storage = goal->GetStorageTarget();
+        for (i = 0; i < count; i++) {
+            EEComplexUnit *unit = FUN_0055d81b(i);
+            if (unit->GetUnknown335()) {
+                if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                    unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                } else if (unit->GetResourceAmount() > 0 && storage->FUN_005e911a(unit, unit->GetResource())) {
+                    EEUGGather *current = dynamic_cast<EEUGGather *>(unit->GetCurrentGoal());
+                    unit->FUN_005f007a(NULL);
+                    if (current == NULL)
+                        unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                    else
+                        current->FUN_0061135d(storage);
+                    unit->EnterState(kStateMoveToStorage);
+                } else {
+                    x = storage->GetTileX();
+                    y = storage->GetTileY();
+                    if (storage->GetClass()->GetField_194() > 1)
+                        unit->FUN_0061680d(storage, &x, &y);
+                    if (EEWorld::DAT_00918300.GetMap()->GetTile(x, y) == NULL) {
+                        x = storage->GetTileX();
+                        y = storage->GetTileY();
+                    }
+                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((float)x, (float)y), true, true, false, 0.0f, false, 0),
+                                       false, 0);
+                    unit->EnterState(kStatePrepareToMove);
+                }
+            }
+        }
+        break;
+    }
+    case kStateGatherResource: {
+        EEUGGather *goal = dynamic_cast<EEUGGather *>(mGoal);
+        EEUnit *resource = goal->GetResourceTarget();
+        for (i = 0; i < count; i++) {
+            EEComplexUnit *unit = FUN_0055d81b(i);
+            if (unit->GetUnknown335()) {
+                if (DAT_00917bc8.FUN_004256be(unit, resource->GetTileX(), resource->GetTileY())) {
+                    EEUGGather *current = dynamic_cast<EEUGGather *>(unit->GetCurrentGoal());
+                    if (current == NULL || current->GetResourceTarget() != resource) {
+                        if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                            unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                        } else {
+                            if (current != NULL && current->GetResourceTarget() != NULL && current->GetResourceTarget()->GetResource() != 3
+                                && current->GetResourceTarget()->GetClass()->GetFamily() != 17)
+                                unit->FUN_005f007a(NULL);
+                            unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                            unit->EnterState(kStateMoveToWaitingArea);
+                        }
+                    }
+                } else if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                    unit->FUN_004412d4(new EEUGLocation(GE2DPoint((float)resource->GetTileX(), (float)resource->GetTileY()), true,
+                                                        true, false, 0.0f, false, 0), 0);
+                } else {
+                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((float)resource->GetTileX(), (float)resource->GetTileY()), true,
+                                                        true, false, 0.0f, false, 0), false, 0);
+                    unit->EnterState(kStatePrepareToMove);
+                }
+            }
+        }
+        break;
+    }
+    case kStateAttackLocation: {
+        EEUGAttackGround *goal = dynamic_cast<EEUGAttackGround *>(mGoal);
+        for (i = 0; i < count; i++) {
+            EEComplexUnit *unit = FUN_0055d81b(i);
+            if (unit->GetUnknown335() && unit->GetClass()->GetField_3af()) {
+                if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+                    if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                        unit->GetGoalQueue(1).FUN_005f5b43(1);
+                    } else {
+                        unit->FUN_005e9664(0);
+                        unit->FUN_005e9664(1);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                        unit->GetGoalQueue(1).FUN_005f5b43(1);
+                    }
+                } else if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                    unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                } else {
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                    unit->EnterState(kStatePrepareToMove);
+                }
+            }
+        }
+        break;
+    }
+    case kStateAttackEnemyUnit: {
+        EEUGAttackUnit *goal = dynamic_cast<EEUGAttackUnit *>(mGoal);
+        EEUnit *target = goal->GetTargetUnit();
+        for (i = 0; i < count; i++) {
+            EEComplexUnit *unit = FUN_0055d81b(i);
+            if (unit->GetUnknown335()) {
+                bool isAirport = unit->GetClass()->GetIndex() == kUnitClass42;
+                bool isPlane = unit->GetClass()->GetClassType() == kClassAirplane;
+                bool isOnGround = unit->GetVelocity() == 0.0f || unit->mModel.GetLocation().GetZ() == unit->GetTile()->GetHeight();
+                bool isPriest = unit->GetClass()->GetIsPriest();
+                bool isCarrier = unit->GetClass()->GetField_224() == 15;
+                bool isInAirport = unit->GetUnknown1d8() != NULL;
+                if (isAirport) {
+                    if (GetUnknownb5()) {
+                        if (unit->FUN_005e154f(3) != NULL)
+                            unit->FUN_004412d4(goal->FUN_0060a9cf(), 3);
+                        else
+                            unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 3);
+                        if (unit->FUN_005e154f(2) != NULL)
+                            unit->FUN_004412d4(goal->FUN_0060a9cf(), 2);
+                        else
+                            unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 2);
+                        if (unit->FUN_005e154f(1) != NULL)
+                            unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                        else
+                            unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 1);
+                    } else {
+                        unit->FUN_005eae25(3);
+                        unit->FUN_005e9664(3);
+                        unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 3);
+                        unit->FUN_005eae25(2);
+                        unit->FUN_005e9664(2);
+                        unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 2);
+                        unit->FUN_005eae25(1);
+                        unit->FUN_005e9664(1);
+                        unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 1);
+                        unit->EnterState(kStateAirportOpen);
+                    }
+                } else if (isPlane && isInAirport) {
+                    if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                        unit->GetGoalQueue(1).FUN_005f5b43(1);
+                    } else {
+                        unit->FUN_005e9664(0);
+                        unit->FUN_005e9664(1);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                        unit->GetGoalQueue(1).FUN_005f5b43(1);
+                    }
+                } else if (isPlane && isOnGround) {
+                    if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                    } else {
+                        unit->FUN_005e9664(0);
+                        unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                        unit->EnterState(kStateTakeoff);
+                    }
+                } else if (isPriest) {
+                    bool unknown;
+                    EEUnit *complexTarget = target->GetComplexUnit();
+                    EEUCBasicPriest *priest = dynamic_cast<EEUCBasicPriest *>(unit->GetClass());
+                    if (complexTarget != NULL && priest->FUN_00600381(unit, complexTarget, &unknown)) {
+                        if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                            unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                        } else {
+                            unit->FUN_005e9664(0);
+                            unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                            unit->EnterState(kStateConvertEnemyUnit);
+                        }
+                    } else if (unit->FUN_004c02a3(target->GetClass())) {
+                        if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                            unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                        } else {
+                            unit->FUN_005e9664(0);
+                            unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                            unit->EnterState(kStateInitialAttackState);
+                        }
+                    }
+                } else if (isCarrier) {
+                    if (GetUnknownb5() && unit->FUN_005e154f(1) != NULL) {
+                        unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                    } else {
+                        unit->FUN_005e9664(1);
+                        unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 1);
+                        unit->EnterState(kStateAirportOpen);
+                    }
+                } else if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                    unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                } else {
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                    unit->EnterState(kStateInitialAttackState);
+                }
+            }
+        }
+        goal->mAttackingUnit = NULL;
+        break;
+    }
+    case kStateHealUnit: {
+        EEUGHealUnit *goal = dynamic_cast<EEUGHealUnit *>(mGoal);
+        goal->FUN_004a9a9e()->mModel.GetLocation().GetPosition(location);
+        for (i = 0; i < count; i++) {
+            EEComplexUnit *unit = FUN_0055d81b(i);
+            if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+                unit->FUN_005e9664(0);
+                unit->FUN_005e9664(1);
+                unit->FUN_004412d4(new EEUGLocation(location, false, true, false, 0.0f, false, 0), 0);
+                unit->FUN_004412d4(new EEUGLocation(location, false, true, false, 0.0f, false, 0), 1);
+                unit->GetGoalQueue(1).FUN_005f5b43(1);
+            } else if (unit->GetUnknown335() && goal->FUN_004c209f(unit)) {
+                unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                unit->EnterState(kStateHealUnit);
+                isHealing = true;
+            } else if (unit->GetUpgrade()->GetSpeed() > 0.0f) {
+                unit->FUN_005f05bd(new EEUGLocation(location, false, true, false, 0.0f, false, 0), false, 0);
+                unit->EnterState(kStatePrepareToMove);
+            }
+        }
+        if (isHealing)
+            FUN_004b12a2(this, goal->FUN_004a9a9e(), mPlayer->GetPlayerNumber(), kEffectPatrol, 0);
+        else
+            FUN_004b12a2(this, goal->FUN_004a9a9e(), mPlayer->GetPlayerNumber(), kEffectMove, 0);
+        break;
+    }
+    case kStateUnloadTransport:
+        mUnknownb6 = true;
+    case kStatePrepareToMove:
+        FUN_005db641();
+        break;
+    case kStateFindUnexploredArea: {
+        EEUGExplore *goal = dynamic_cast<EEUGExplore *>(mGoal);
+        for (i = 0; i < count; i++) {
+            EEComplexUnit *unit = FUN_0055d81b(i);
+            if (unit->GetUnknown335()) {
+                bool isAirport = unit->GetClass()->GetIndex() == kUnitClass42;
+                bool isPlane = unit->GetClass()->GetClassType() == kClassAirplane;
+                bool isOnGround = unit->GetVelocity() == 0.0f || unit->mModel.GetLocation().GetZ() == unit->GetTile()->GetHeight();
+                if (isPlane && unit->GetUnknown1d8() != NULL) {
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005e9664(1);
+                    unit->FUN_004412d4(goal->FUN_0060a9cf(), 0);
+                    unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                    unit->GetGoalQueue(1).FUN_005f5b43(1);
+                } else {
+                    if (isAirport) {
+                        x = unit->GetTileX();
+                        y = unit->GetTileY();
+                        EEUGExplore *copy;
+                        unit->FUN_005eae25(3);
+                        unit->FUN_005e9664(3);
+                        copy = dynamic_cast<EEUGExplore *>(goal->FUN_0060a9cf());
+                        copy->SetTileLocation(x, y);
+                        unit->FUN_005f05bd(copy, false, 3);
+                        unit->FUN_005eae25(2);
+                        unit->FUN_005e9664(2);
+                        copy = dynamic_cast<EEUGExplore *>(goal->FUN_0060a9cf());
+                        copy->SetTileLocation(x, y);
+                        unit->FUN_005f05bd(copy, false, 2);
+                        unit->FUN_005eae25(1);
+                        unit->FUN_005e9664(1);
+                        copy = dynamic_cast<EEUGExplore *>(goal->FUN_0060a9cf());
+                        copy->SetTileLocation(x, y);
+                        unit->FUN_005f05bd(copy, false, 1);
+                    } else {
+                        unit->FUN_005eae25(0);
+                        unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                    }
+                    unit->EnterState(kStateFindUnexploredArea);
+                    if (isAirport) {
+                        unit->EnterState(kStateAirportOpen);
+                    } else if (isPlane && isOnGround) {
+                        unit->EnterState(kStateTakeoff);
+                    }
+                }
+            }
+        }
+        break;
+    }
+    case kStateMoveToNextPatrolPoint: {
+        EEUGPatrol *goal = dynamic_cast<EEUGPatrol *>(mGoal);
+        for (i = 0; i < count; i++) {
+            EEComplexUnit *unit = FUN_0055d81b(i);
+            if (unit->GetUnknown335()) {
+                if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+                    EEComplexUnit *point = goal->GetCurrentPatrolPoint();
+                    if (point == NULL)
+                        point = goal->GetPatrolGroup()->FUN_0055d8ca();
+                    point->mModel.GetLocation().GetPosition(location);
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005e9664(1);
+                    unit->FUN_004412d4(new EEUGLocation(location, true, true, false, 0.0f, false, 0), 0);
+                    unit->FUN_004412d4(new EEUGLocation(location, true, true, false, 0.0f, false, 0), 1);
+                    unit->GetGoalQueue(1).FUN_005f5b43(1);
+                } else if (!unit->GetClass()->GetUnknown623()
+                           && (!unit->GetUnknown341() || unit->GetClass()->FUN_00622017(kStateGetNextPatrolPoint) == NULL)) {
+                    EEComplexUnit *point = goal->GetCurrentPatrolPoint();
+                    if (point == NULL)
+                        point = goal->GetPatrolGroup()->FUN_0055d8ca();
+                    point->mModel.GetLocation().GetPosition(location);
+                    unit->FUN_005f05bd(new EEUGLocation(location, true, true, false, 0.0f, false, 0), false, 0);
+                    unit->EnterState(kStatePrepareToMove);
+                } else {
+                    unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 0);
+                    unit->EnterState(kStateGetNextPatrolPoint);
+                }
+            }
+        }
+        break;
+    }
+    }
 }
 
 void EEActiveGroup::FUN_005f6dfc()

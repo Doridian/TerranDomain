@@ -34,6 +34,7 @@ public:
     virtual bool FUN_0060f59d();
 
     bool FUN_0060eda9(EEComplexUnit *unit);                         // chooses the next tile
+    void SetTileLocation(S32 x, S32 y) { mTileLocation.SetXY(x, y); }
 
     static const UString sDataStringID;
 

@@ -60,6 +60,7 @@ public:
     virtual void FUN_00628d98();
 
     U32 GetUnitID() const { return mUnitID; }
+    RTSTile *GetTile() const { return mTile; }
     S32 GetTileX() const { return mTileX; }
     S32 GetTileY() const { return mTileY; }
 

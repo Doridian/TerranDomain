@@ -191,6 +191,11 @@ public:
     float GetField_240() const { return mField_240; }
     float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
     S32 GetClassType() const { return mClassType; }
+    S32 GetFamily() const { return mFamily; }
+    S32 GetField_224() const { return mField_224; }
+    bool GetUnknown623() const { return mUnknown623; }
+    bool GetField_3af() const { return mField_3af; }
+    S32 GetField_194() const { return mField_194; }
     S32 GetField_344() const { return mField_344; }
     bool GetIsCitizen() const { return mClassType == kClassLandCitizen || mClassType == kClassNavalCitizen; }
     bool GetIsPriest() const
