@@ -201,6 +201,8 @@ def write_table(places: dict[str, int], objects: list[Path]) -> None:
     for path in objects:
         exe.learn(fcompare.Coff(path))
     named = {s.name: s.address for s in symbols.load()}
+    # the vtables, by config/<module>/classes.tsv (Class::vftable)
+    named |= {n: a for a, n in exe.names.items() if n.endswith("::vftable") and n not in named}
     rows: list[Function] = []
     done: set[str] = set()
     for name, address in [*ours().items(), *places.items()]:

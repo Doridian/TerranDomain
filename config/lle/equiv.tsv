@@ -64,3 +64,27 @@
 100293cc	GEModel::OptimizeMemoryCoherency	tested	ebx and edi are swapped, and with them how two zeros are written; with the names swapped back every instruction is the same
 1002ece3	GEModel::ComputeLODReduction	tested	the places of locals on the stack, the order in which two results wait there for a constructor, and one store: without the places, only these lines differ
 1002a974	GEModel::ConvertLegacyModel	tested	registers and stack places, the order of the locals' constructors, and which loop counters live on the stack; the same calls in the same order
+100069aa	GETerrainMesh::operator=	tested	base and index swapped in one mov; the rest differs only in the names of called functions
+100389b7	GETerrainMesh::GETerrainMesh	tested	the map's constructor is a call in the original, inlined in ours
+10038bf0	GETerrainMesh::~GETerrainMesh	tested	the same code: the empty destructor it calls is folded with ESProfile's in the original
+10038e18	GETerrainMesh::ComputeShorelines	tested	registers and stack places, and with them the order of loads; the same eight neighbours in the same order
+1003918d	GETerrainMesh::CreateFlatMesh	tested	ebx and edi are swapped for the height and the number of rows, and the places of locals on the stack
+1003981c	IsLineInView	read	where the block that returns false is: after the first condition, in ours after the last. It's static: tested as a part of UpdateVisibleTerrain
+1003b584	GETerrainMesh::GetMeshNormal	tested	the operands' order of some sums and products of two
+1003b6ac	GETerrainMesh::GetMeshZ	tested	two of the heights are loaded earlier, and the operands' order of sums; the same bits with 53 and with 24
+1003be69	GETerrainMesh::Intersects	tested	two loads for the differences to the line's start are in the other order
+1003c154	GETerrainMesh::GetTileRowsInVolume	tested	how much of the library is inlined, a register that holds zero, and the places of locals
+1003c5a0	GETerrainMesh::SetGlobalWaterState	tested	the vector's operator[] is inlined whole in the original, a call to the iterator's operator+ in ours
+1003c71d	GETerrainMesh::DoesLineIntersectTile	tested	where the block is that sets the result and leaves the loop
+1003cd4d	GETerrainMesh::UpdateVisibleTerrain	tested	esi and edi are swapped, and the compiler stops inlining at another place: in the original at the last blended pass, in ours at the water. The same passes, vertices and coordinates in the same order
+1003f4dd	GETerrainMesh::Load	tested	one more stack slot in the original, ebx is saved later, and the operands' order of the sum of a row's start and the point
+1003f757	GETerrainMesh::Save	tested	base and index swapped in one lea
+10040588	U2DPolygon<float>::GetClosestPoint	tested	the order of a push and the store of a difference before some calls, and the places of temporaries
+10040b80	U2DPolygon<float>::GetClosestPoints	tested	the last vector's operator[] is a call in the original, inlined in ours
+10041048	U2DPolygon<float>::Contains	tested	the vector's address is computed each time in the original, kept in a register in ours, with which more of begin() is inlined
+100413ec	U2DConvexHull<float>::SetPoints	tested	the last vector's operator[] is a call in the original, inlined in ours, and with it the registers
+1004156e	U2DConvexHull<float>::GetTileRows	tested	begin() is a call in the original, inlined in ours, and with it the registers
+1004186d	U2DConvexHull<float>::Validate	tested	the constructor of the algorithm's vector is a call in the original, one level of it inlined in ours
+100429de	U2DGrahamsAlgorithm<float>::Scan	tested	a register holds zero in the original for the comparisons with it, ours has it as a constant
+10043e98	U2DGrahamsAlgorithm<float>::IsBefore::IsNearer	tested	the place of two blocks at the end
+10046087	GETextureSet::GETextureSet	tested	the operands of one sum are swapped

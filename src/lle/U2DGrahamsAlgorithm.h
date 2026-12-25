@@ -28,8 +28,31 @@ private:
     struct IsBefore {
         IsBefore(const U2DGrahamsAlgorithm &algorithm) : mAlgorithm(&algorithm) { mFirst = algorithm.mPoints[0].mPoint; }
 
-        bool operator()(const IndexedPoint &point, const IndexedPoint &other) const;
-        bool IsNearer(const IndexedPoint &point, const IndexedPoint &other) const;
+        bool operator()(const IndexedPoint &point, const IndexedPoint &other) const
+        {
+            T side = (T)other.mPoint.GetSide(mFirst, point.mPoint);
+            if (side > 0.0f)
+                return true;
+            if (side < 0.0f)
+                return false;
+            return IsNearer(point, other);
+        }
+        bool IsNearer(const IndexedPoint &point, const IndexedPoint &other) const
+        {
+            T x = UMAbs(point.mPoint.GetX() - mFirst.GetX()) - UMAbs(other.mPoint.GetX() - mFirst.GetX());
+            T y = UMAbs(point.mPoint.GetY() - mFirst.GetY()) - UMAbs(other.mPoint.GetY() - mFirst.GetY());
+            if (x < 0.0f || y < 0.0f) {
+                point.mIsRemoved = true;
+                return true;
+            }
+            if (x > 0.0f || y > 0.0f)
+                other.mIsRemoved = true;
+            else if (point.mIndex > other.mIndex)
+                other.mIsRemoved = true;
+            else if (point.mIndex != other.mIndex)
+                point.mIsRemoved = true;
+            return false;
+        }
 
         const U2DGrahamsAlgorithm *mAlgorithm;
         U2DPoint<T> mFirst;
@@ -58,35 +81,6 @@ void U2DGrahamsAlgorithm<T>::Compute(const std::vector<U2DPoint<T> > &points, st
         RemoveMarked();
         Scan(hull);
     }
-}
-
-template <class T>
-bool U2DGrahamsAlgorithm<T>::IsBefore::operator()(const IndexedPoint &point, const IndexedPoint &other) const
-{
-    T side = (T)other.mPoint.GetSide(mFirst, point.mPoint);
-    if (side > 0.0f)
-        return true;
-    if (side < 0.0f)
-        return false;
-    return IsNearer(point, other);
-}
-
-template <class T>
-bool U2DGrahamsAlgorithm<T>::IsBefore::IsNearer(const IndexedPoint &point, const IndexedPoint &other) const
-{
-    T x = UMAbs(point.mPoint.GetX() - mFirst.GetX()) - UMAbs(other.mPoint.GetX() - mFirst.GetX());
-    T y = UMAbs(point.mPoint.GetY() - mFirst.GetY()) - UMAbs(other.mPoint.GetY() - mFirst.GetY());
-    if (x < 0.0f || y < 0.0f) {
-        point.mIsRemoved = true;
-        return true;
-    }
-    if (x > 0.0f || y > 0.0f)
-        other.mIsRemoved = true;
-    else if (point.mIndex > other.mIndex)
-        other.mIsRemoved = true;
-    else if (point.mIndex != other.mIndex)
-        point.mIsRemoved = true;
-    return false;
 }
 
 template <class T>

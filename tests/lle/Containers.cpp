@@ -19,6 +19,9 @@
 #define private public
 #include "../../src/lle/FSArchive.h"
 #include "../../src/lle/GEPolygonGroup.h"
+#include "../../src/lle/GETerrainMesh.h"
+#include "../../src/lle/GETextureSet.h"
+#include "../../src/lle/U2DConvexHull.h"
 #undef private
 #include "../../src/lle/NELagLossSimulator.h"
 #include "../../src/lle/NEMessageManager.h"
@@ -67,7 +70,13 @@ template class std::vector<std::vector<GEBoundingBox> >;
 template class std::vector<GELODVertex *>;
 template class std::vector<GEPolygon *>;
 template class std::vector<GERectangle>;
+template class std::vector<GETerrainMesh::GETMMaterial>;
+template class std::vector<GETerrainMesh::GETMPolygon *>;
+template class std::vector<GETerrainMesh::GETMRenderVertex *>;
+template class std::vector<GETerrainMesh::TileRow>;
 template class std::vector<GETexture *>;
+template class std::vector<std::vector<GETexture *> >;
+template class std::vector<GETextureSet *>;
 template class std::vector<NEMessage *>;
 template class std::vector<NEPendingMessage>;
 template class std::vector<NEProtocol *>;
@@ -78,6 +87,8 @@ template class std::vector<S32>;
 template class std::vector<SplitVertex>;
 template class std::vector<Triangle>;
 template class std::vector<TSThread *>;
+template class std::vector<U2DGrahamsAlgorithm<float>::IndexedPoint>;
+template class std::vector<U2DPoint<float> >;
 template class std::vector<U2DPoint<S32> >;
 template class std::vector<U32>;
 template class std::vector<std::vector<U32> >;
@@ -123,6 +134,10 @@ typedef PAIR(U32, U32) CountPair;
 typedef GEModel *ModelPointer;
 typedef GETexture *TexturePointer;
 typedef PAIR(U32, S32) FramePair;
+typedef std::pair<S32, S32> Range;
+typedef PAIR(float, Range) DistancePair;
+typedef PAIR(S32, Range) RowPair;
+typedef PAIR(TexturePointer, U32) TextureIndexPair;
 typedef PAIR(UString, ModelPointer) ModelPair;
 typedef PAIR(UString, TexturePointer) TexturePair;
 
@@ -164,7 +179,27 @@ std::pair<CountTree::iterator, bool> CountTree::insert(const CountPair &value)
     return std::pair<iterator, bool>(iterator(added), true);
 }
 
+// U2DPolygon's distances are a multimap, too
+typedef std::tree<float, DistancePair, std::less<float>, std::allocator<DistancePair> > DistanceTree;
+std::pair<DistanceTree::iterator, bool> DistanceTree::insert(const DistancePair &value)
+{
+    Node *parent = mHead;
+    Node *node = mHead->mParent;
+    bool isLeft = true;
+    while (!node->mIsNil) {
+        parent = node;
+        isLeft = value.first < node->mValue.first;
+        node = isLeft ? node->mLeft : node->mRight;
+    }
+    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
+    ++mSize;
+    return std::pair<iterator, bool>(iterator(added), true);
+}
+
 TREE(CounterPointer, ObjectPair)
+TREE(float, DistancePair)
+TREE(S32, RowPair)
+TREE(TexturePointer, TextureIndexPair)
 TREE(UString, UString)
 TREE(UString, FATPair)
 TREE(UString, CallerPair)

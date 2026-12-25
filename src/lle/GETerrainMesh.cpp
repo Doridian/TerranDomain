@@ -272,9 +272,9 @@ void GETerrainMesh::DefineNewEdgePolygon(U32 firstVertex, U32 first, U32 second,
 // Whether the camera may see a part of a line, in its own space (our name)
 static bool IsLineInView(const GEViewport &viewport, const GE3DPoint &start, const GE3DPoint &end)
 {
-    if (start.GetY() < viewport.GetFrontClippingDistance() && end.GetY() < viewport.GetFrontClippingDistance())
+    if (viewport.GetFrontClippingDistance() > start.GetY() && viewport.GetFrontClippingDistance() > end.GetY())
         return false;
-    if (start.GetY() > viewport.GetRearClippingDistance() && end.GetY() > viewport.GetRearClippingDistance())
+    if (viewport.GetRearClippingDistance() < start.GetY() && viewport.GetRearClippingDistance() < end.GetY())
         return false;
     if (!viewport.GetLeftPlane().IsPointOnOrAbovePlane(start) && !viewport.GetLeftPlane().IsPointOnOrAbovePlane(end))
         return false;

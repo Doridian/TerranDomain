@@ -87,6 +87,7 @@
 100428f3	func	?RemoveMarked@?$U2DGrahamsAlgorithm@M@@AAEXXZ	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 100429de	func	?Scan@?$U2DGrahamsAlgorithm@M@@AAEXAAV?$vector@V?$U2DPoint@M@@V?$allocator@V?$U2DPoint@M@@@std@@@std@@@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 10043012	func	??M?$U2DPoint@M@@QBE_NABV0@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10043e98	func	?IsNearer@IsBefore@?$U2DGrahamsAlgorithm@M@@QBE_NABUIndexedPoint@2@0@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 1004a803	func	ISShutdown	our name: what ISInitialize registers with URegisterShutdown
