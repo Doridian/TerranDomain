@@ -140,6 +140,10 @@ public:
     void FUN_005e95d2();                                            // empties mCitizenBuildQueue
     void FUN_005e960d();                                            // empties mUnknownc4
     void FUN_005e9664(U32 queue);                                   // empties a queue of orders
+    U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
+    EEComplexUnit *GetPassenger(U32 index) const { return mUnknown6c[index]; }
+    void FUN_005e974d();                                            // drops what mUnknown2c0 stands for
+    bool FUN_005edc82();                                            // whether it's hurt, and not being built
     void FUN_005e9770();                                            // it stops
     void FUN_005ea12d(U32 count);                                   // makes mUnknown204
     bool FUN_005ec9bb(EEComplexUnit *unit, bool);                   // whether it didn't get to it lately

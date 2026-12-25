@@ -23,7 +23,9 @@ public:
     float mField_84;                                // time of the vote, EEPhysics'
     unsigned char mUnknown88[4];
     float mUnknown8c;                               // how much time a tick is, for what moves
-    unsigned char mUnknown90[0x40];
+    unsigned char mUnknown90[0x14];
+    U32 mUnknowna4;                                 // a4 ms since the last tick, 0 at first
+    unsigned char mUnknowna8[0x28];
     U32 mTime;                                      // d0 of the game, in ms
 };
 

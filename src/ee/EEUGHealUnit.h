@@ -30,7 +30,7 @@ public:
     virtual bool FUN_004c209f(EEComplexUnit *unit);
     virtual void FUN_0060d7a5(EEComplexUnit *unit);
 
-    static bool FUN_00612c2f(EEComplexUnit *unit, EEComplexUnit *healee);  // whether it's near enough
+    bool FUN_00612c2f(EEComplexUnit *unit, EEComplexUnit *healee);  // whether it's near enough
     void FUN_00612de9(EEComplexUnit *healee);                       // changes the healee
 
     static const UString sStringID;

@@ -19,6 +19,7 @@ class GE3DPoint;
 
 bool EEUUGetIsUnitClassTargetable(EEUnitClass *unitClass);                  // whether it is one that others go after when hit
 bool FUN_00631a70(EEUnit *unit, EEPlayer *player);          // whether it is hidden from the player
+bool FUN_00630e07(EEComplexUnit *unit, EEUnit *target);   // whether the unit can heal it
 bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool);    // whether the player sees it
 EEComplexUnit *FUN_006311a8(EEUnit *unit, EEComplexUnit *part);     // the nearest to the unit of the parts of a gate
 void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // where to fire at it from, if it moves

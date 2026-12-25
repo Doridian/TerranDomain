@@ -104,6 +104,9 @@ class EEUnitClass : public UReferenceCounter {
 public:
     EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physicsModel);
     virtual ~EEUnitClass();
+    float GetField_3a0() const { return mField_3a0; }
+    float GetField_39c() const { return mField_39c; }
+    float GetField_3a8() const { return mField_3a8; }
     virtual void FUN_00608392(GE3DPoint &point);
     virtual void FUN_0060839e(GE3DPoint &point, U32 *x, U32 *y);    // the tile below a point, seen from the camera
     virtual void FUN_006070b8(EEUnit *unit, std::vector<GE3DPoint> *path, bool); // smooths a path

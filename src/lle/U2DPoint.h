@@ -36,6 +36,9 @@ public:
     // the right, 0 on it
     S32 GetSide(const U2DPoint &start, const U2DPoint &end) const;
 
+    // the distance, squared, in floats; ee:0041210d (our name; src/ee/Points.cpp has it)
+    float FUN_0041210d(const U2DPoint &other) const;
+
     // the tiles on the way to another point; in ee only, ee:004ea51e (our name)
     void FUN_004ea51e(const U2DPoint &to, float width, std::vector<U2DPoint> &tiles) const;
 

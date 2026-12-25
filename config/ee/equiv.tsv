@@ -45,6 +45,13 @@
 00611420	EEUGGather::FUN_0062871e	read	registers: the result is in bl, which is the zero it compares with, too, in the original, on the stack in ours; same calls and tests for each trigger
 00611801	EEUGGather::FUN_0060d7a5	read	registers: the goal is in edi and the unit in esi in the original, the other way round in ours, and EEGameVariant::Get is inline in ours; same calls, tests and stores in the same order
 0061296a	EEAIContinentManager::FUN_0061296a	read	the first area is kept as 16 bits in the original, as 32 in ours; the comparison is of 16 bits in both
+00612c2f	EEUGHealUnit::FUN_00612c2f	read	the range is multiplied with two loads and fmulp where ours has one and fmul
+00612ef8	EEUGHealUnit::FUN_0060d7a5	read	two loads the other way round and their registers
+00615867	EEUGPatrol::FUN_0060b3ee	read	the original has the failure's assignments twice, ours jumps to the first
+00615a1f	EEUGUnloadTransport::EEUGUnloadTransport	read	registers of the transport's two loads
+00615c87	EEUGUnloadTransport::FUN_00615c87	read	the result is set in eax rather than al
+00615e6a	EEUGUnloadTransport::FUN_00628690	read	the vector's operator+ is called, ours is inlined
+00615f99	EEUGUnloadTransport::FUN_00615f99	read	a pop one instruction earlier
 00616255	EEUnit::FUN_00616255	tested	the last branch jumps to the first `return true` in the original, ours has its own; same tests in the same order
 0061648e	EEUnit::FUN_0061648e	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for each tile, ours has them inline, and with it other registers; same tests, tiles and order
 00616a49	EEUnit::FUN_00616a49	tested	registers: the outer loop's x is in memory and `this` in a register in the original, the other way round in ours; same calls and tests in the same order
