@@ -118,6 +118,11 @@ public:
     U32 GetUnknownae8() const { return mUnknownae8; }
 
 
+    // whether neither is the other's enemy
+    bool FUN_00513b62(EEPlayer *other)
+    {
+        return other == this || (!mIsEnemy[other->mPlayerNumber] && !other->mIsEnemy[mPlayerNumber]);
+    }
     EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
     void AddEvent(const U2DPoint<S32> &where, S32 kind, EEPlayer *player, S32 value, bool isNew)    // (our name)
     {
@@ -172,6 +177,8 @@ public:
     void FUN_0055c07f(U32 unitClass);
     void FUN_0055bb7c(EEUnit *unknown9d8);                          // makes it mUnknown9dc
     void FUN_0055c618();                                            // selects nothing
+    void FUN_00555f79(const U2DPoint<S32> &where);                  // doesn't see the tiles around an attacker any more
+    void FUN_0055921b(const U2DPoint<S32> &where);                  // sees them
     void FUN_0055c0a2(S32 unitClass);                               // lets go of a class's media
 
     Class_0052198c mUnknown468;                                     // 468

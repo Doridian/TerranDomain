@@ -21,6 +21,7 @@ public:
         return x + y == mUnknown1816ec || y - x == mUnknown1816f4 || x + y == mUnknown1816f0
             || x - y == mUnknown1816f4;
     }
+    GETerrainMesh &GetTerrainMesh() { return mTerrainMesh; }
 
     unsigned char mUnknown0[0x1c];
     GETerrainMesh mTerrainMesh;         // 1c
