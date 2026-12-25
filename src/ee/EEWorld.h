@@ -6,6 +6,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "EEGameOptions.h"
 #include "EECameraControl.h"
 #include "EEMap.h"
 #include "EEPlayer.h"
@@ -19,12 +20,20 @@ class EEVoting {
 public:
     S32 FUN_0052cca1(unsigned short edict, unsigned short);     // 1 while there's another
 
-    unsigned char mUnknown[0x20];
+    unsigned char mUnknown[0xc];
 };
 
 class EEScenarioManager {
 public:
     void FUN_005a18d0();                                        // skips the rest of the cinematic
+};
+
+// A group of players
+class Class_004413d0 {
+public:
+    bool FUN_004413d0(U32 player);                              // whether one is in it
+
+    unsigned char mUnknown0[0x18];
 };
 
 class EEWorld : public RTSWorld {
@@ -36,12 +45,20 @@ public:
     virtual void FUN_00531d18();
 
     U32 FUN_0052e5f7(EEUnit *resource);                 // how many gather from it
+    void FUN_0052d5d7(U32 player, U32 other, U32 stance);       // what one is to another
+    void FUN_0052e2b7(bool, U32 player);                        // a player has lost
     EEPlayer *FUN_0052e6ef(unsigned char slot);         // who plays from there
     EEUnit *FUN_0052e728(S32 x, S32 y, U32 unitID);     // the waypoint shown for a unit on a tile
     void FUN_0052e0aa(EEUnit *unit);                    // one less builds a unit
     void FUN_0052e772(EEUnit *unit);                    // one more does
     void FUN_00530896(EEComplexUnit *unit);             // it's to rot away
     void FUN_00530913(EEComplexUnit *unit);             // it isn't in the world any more
+
+    U32 FUN_0044131b() const { return mUnknown9b0.size(); }
+    void FUN_0052d3fe();
+    unsigned short GetNextHerd() { return ++mLastHerd; }        // these two (our names)
+    S32 GetNextTown() { return ++mLastTown; }
+    void FUN_00530d4b();
 
     void SetGameSpeed(float speed)
     {
@@ -54,11 +71,12 @@ public:
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
     EEPlayer *GetOwnPlayer() const { return GetPlayer(mOwnPlayer); }
 
-    unsigned char mUnknownd4[0x424];
-    U32 mGameVariant;                                   // 4f8 EEGameVariant::Get's
-    unsigned char mUnknown4fc[0x1d];
-    bool mUnknown519;                                   // 519
-    unsigned char mUnknown51a[0x4b6];
+    S32 mUnknownd4;                                     // d4  the population a player may have
+    unsigned char mUnknownd8[0x38];
+    EEGameOptions mOptions;                             // 110 this game's
+    unsigned char mUnknown51c[0x494];
+    std::vector<Class_004413d0> mUnknown9b0;            // 9b0
+    unsigned char mUnknown9c0[0x10];
     EECameraControl mCamera;                            // 9d0
     unsigned char mUnknownaa8[0x74];
     EEEffectManager *mEffects;                          // b1c
@@ -66,6 +84,9 @@ public:
     EEScenarioManager *mScenarioManager;                // b24
     unsigned char mUnknownb28[0x34];
     EEVoting mVoting;                                   // b5c
+    unsigned short mLastHerd;                           // b68 the number of the last one made
+    S32 mLastTown;                                      // b6c the same
+    unsigned char mUnknownb70[0xc];
     S32 mField_b7c;                                     // b7c 0 to 15
     unsigned char mUnknownb80[4];
     U32 mOwnPlayer;                                     // b84 the number of the one who plays here

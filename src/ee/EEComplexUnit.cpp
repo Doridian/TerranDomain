@@ -100,7 +100,6 @@ const S32 kTechnology1916 = 1916;           // a calamity
 const S32 kFamily17 = 17;                   // EEUnitClass::mFamily
 const S32 kFamily46 = 46;
 const S32 kHeroField224 = 27;               // EEUnitClass::mField_224 of the heroes
-const S32 kNoTechnology = 100000;
 const S32 kNoWaypoint = 7;                  // an error that has no name
 const U32 kPlaceholderModel = 14;
 
@@ -271,7 +270,7 @@ void EEComplexUnit::FUN_005e8908(S32 technology, bool isFirst)
         bool can = node->mUnknown1d;
         if (can) {
             S32 object = node->mData->mObject;
-            if (object > 0 && IS_HERO(object) && !EEWorld::DAT_00918300.mUnknown519)
+            if (object > 0 && IS_HERO(object) && !EEWorld::DAT_00918300.mOptions.mField_409)
                 can = GetPlayer()->FUN_00555e93(true, true) < (S32)GetPlayer()->GetUnknownae8();
             if (can) {
                 if (isFirst)
@@ -1542,7 +1541,7 @@ void EEComplexUnit::FUN_00628bf7(UWideString &text)
     }
 }
 
-void EEComplexUnit::FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance)
+U2DPoint<S32> EEComplexUnit::FUN_00616a49(bool isWater, S32 distance)
 {
     EEComplexUnit *unit = mUnknown1d8 != NULL ? mUnknown1d8 : this;
     EEAIContinent *continent = DAT_00917bc8.FUN_0042c49a(unit);
@@ -1565,7 +1564,7 @@ void EEComplexUnit::FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance
             }
         }
     }
-    tile = found;
+    return found;
 }
 
 EEGraphicObject *EEComplexUnit::FUN_006178fb()

@@ -21,4 +21,21 @@ inline S32 URound(float value)
 }
 #endif
 
+// The next whole number, or the value if it is one (our name)
+inline float URoundUp(float value)
+{
+#ifdef PORT
+    return ceilf(value);
+#else
+    S32 result;
+    __asm {
+        fld value
+        fistp result
+    }
+    if (result < value)
+        result++;
+    return (float)result;
+#endif
+}
+
 #endif

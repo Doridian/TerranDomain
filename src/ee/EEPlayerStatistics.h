@@ -20,6 +20,8 @@ enum {
     kStatisticCitizens = 14,
     kStatisticHeroes = 15,              // units of family 8
     kStatisticWonders = 16,
+    kStatisticTributePaid = 17,
+    kStatisticTributeReceived = 18,
     kStatisticTilesSeen = 24
 };
 

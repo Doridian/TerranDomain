@@ -103,7 +103,7 @@ public:
     virtual void FUN_005eb579(FILE *file, S32);
     virtual bool FUN_006167c7(EEUnit *other);
     virtual S32 FUN_00616808(U32 parts);
-    virtual void FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance);
+    virtual U2DPoint<S32> FUN_00616a49(bool isWater, S32 distance);
     virtual EEGraphicObject *FUN_006178fb();
     virtual bool FUN_005f3487() { return mUnknown345; }
     virtual void FUN_00616b0c(GE3DPoint &location);
@@ -220,6 +220,13 @@ public:
     void FUN_005e85f1(EEComplexUnit *unit);                         // one more of mUnknownb4
     void FUN_005e8651(EEUnit *unit);                                // it can't get to a unit
     bool FUN_005e88c6(S32 size, S32);
+    U32 FUN_0049290c() const { return mBuildingQueue.size(); }
+    S32 GetQueued(U32 index) const { return mBuildingQueue[index]; }    // (our name)
+    void SetUnknown341(bool unknown341)
+    {
+        if (mUnknown341 != unknown341)
+            mUnknown341 = unknown341;
+    }
     void FUN_005e8908(S32 technology, bool isFirst);                // into mBuildingQueue, and pays
     void FUN_005e8a3b(EEComplexUnit *building);                     // is to build this first
     void FUN_005e8b19(EEComplexUnit *building);                     // and this last

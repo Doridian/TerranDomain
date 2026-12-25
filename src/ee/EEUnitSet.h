@@ -14,8 +14,12 @@ public:
 
 class EEUnitSetManager {
 public:
-    EEUnitSet *FUN_0040dd73(U32 set);           // NULL without
     EEUnitSet *GetSet(U32 set) { if (mSets.size() > set) return mSets[set]; else return NULL; }  // the same inline (our name)
+    U32 FUN_0040dd91() const { return mSets.size(); }
+    EEUnitSet *FUN_0040dd73(U32 set)            // NULL without
+    {
+        return set < FUN_0040dd91() ? mSets[set] : NULL;
+    }
     bool FUN_004a7618(S32 object, S32 set);     // whether it is in it
 
     unsigned char mUnknown0[4];

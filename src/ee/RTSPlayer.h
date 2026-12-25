@@ -36,7 +36,7 @@ public:
     virtual void FUN_0055fa5c(ESChecksum &checksum);
     virtual S32 FUN_00556a76() = 0;
     virtual S32 FUN_0055fc01(U32 major, U32 minor, FSFile &file);   // loads it
-    virtual void FUN_005592bf() {}
+    virtual void FUN_005592bf();
     virtual S32 FUN_0055fd9b(U32 major, U32 minor);                 // after loading everything
     virtual S32 FUN_0055fdc0(U32 major, U32 minor, FSFile &file);   // saves it
     virtual void FUN_0055f8fb(RTSUnit *unit, bool keepID);          // adds a unit
@@ -49,6 +49,7 @@ public:
     U32 GetPlayerNumber() const { return mPlayerNumber; }
     bool FUN_00513b62(RTSPlayer *other);                            // whether they are friends
     void FUN_0055f947();                                            // removes the units of mToDelete
+    RTSUnit *GetWaiting(U32 index) { return mWaiting[index]; }      // (our name)
     RTSUnit *FUN_0055fad7(U32 index);                               // one of mWaiting
     RTSUnit *FUN_0055fafb(U32 id);                                  // NULL without
     void FUN_0055fb2c();

@@ -296,3 +296,7 @@ S32 RTSPlayer::FUN_0055fe79(U32 major, U32 minor, FSFile &file)
     }
     return result;
 }
+
+void RTSPlayer::FUN_005592bf()
+{
+}

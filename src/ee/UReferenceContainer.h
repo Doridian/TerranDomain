@@ -26,6 +26,9 @@ public:
     UReferenceContainer() {}
     virtual ~UReferenceContainer() { Clear(); }
 
+    std::vector<T>::iterator begin() { return mItems.begin(); }
+    std::vector<T>::iterator end() { return mItems.end(); }
+    T &operator[](U32 index) { return mItems[index]; }
     U32 FUN_0040dd91() const { return mItems.size(); }
 
     // whether it's in there, and where
@@ -45,6 +48,11 @@ public:
         added->Reference();
         mItems.push_back(added);
     }
+    void AddOnce(const T &item)                 // unless it's in there
+    {
+        if (!Contains(item))
+            Add(item);
+    }
     bool FUN_0055d34b(std::vector<T>::iterator &where)      // drops one
     {
         bool result = false;
@@ -62,6 +70,19 @@ public:
         if (FUN_00664fda(item, where))
             result = FUN_0055d34b(where);
         return result;
+    }
+
+    bool Replace(const T &item, const T &by)
+    {
+        std::vector<T>::iterator where;
+        bool isFound = FUN_00664fda(item, where);
+
+        if (isFound) {
+            DropReference(*where);
+            *where = by;
+            (*where)->Reference();
+        }
+        return isFound;
     }
 
     // drops the references

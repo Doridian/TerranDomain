@@ -21,7 +21,7 @@ DIFFTEST(UnitCanGather, "EEUnit::FUN_00616255")
 
 DIFFTEST(UnitTileOnLand, "EEUnit::FUN_00616a49")
 {
-    void (EEUnit::*find)(U2DPoint<S32> &, bool, S32);
+    U2DPoint<S32> (EEUnit::*find)(bool, S32);
     static U16 sContinentOf[kSize * kSize];
     static Made<EEAIContinent> sContinents[4];
     EEAIContinent *continents[4];
@@ -43,8 +43,7 @@ DIFFTEST(UnitTileOnLand, "EEUnit::FUN_00616a49")
         EEUnit *unit = sThings[0];
         unit->mTileX = t.Random(-1, kSize);
         unit->mTileY = t.Random(-1, kSize);
-        U2DPoint<S32> tile;
-        (unit->*find)(tile, RandomBool(t), t.Random(0, 3));
+        U2DPoint<S32> tile = (unit->*find)(RandomBool(t), t.Random(0, 3));
         t.Put(tile.GetX());
         t.Put(tile.GetY());
     }

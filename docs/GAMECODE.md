@@ -156,7 +156,8 @@ the part that was needed: who writes the class completes the header.
 | `EEComplexUnit.h` | the rest of the units: 0x348 bytes, all fields. Written, in two objects as the original has them: `EEComplexUnitSave.cpp` (our name; loads and saves) and `EEComplexUnit.cpp` |
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
-| `RTSPlayer.h`, `EEPlayer.h` | a player: the engine's part is written, the game's declared |
+| `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written but for 0055b4ad, 0055bcea, 0055c00e, 0055cd08 and 0055cd84 |
+| `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written but for `EEActiveGroup`'s 005db641 and 005dd463 |
 | `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
 | `EEPPatrolGroup.h` | the flags of a patrol. Written |
@@ -255,6 +256,16 @@ Besides what DECOMPILING.md lists:
 - **A `switch` that gives a bool**, with shared ends `mov al, 1` and `xor al, al` and a plain
   `sete al` in other cases: `bool result;` without a value, `if (c) result = true; else result
   = false; break;` in each case, and one `return result;`.
+- **A dead `lea eax, [eax+ecx*4]`** before the element is read: `operator[]` of a `const` vector,
+  so the parameter or the member function is `const`.
+- **`mov eax, [x]; push eax`** where ours pushes from memory: the argument came through an
+  inline getter.
+- **An index computed anew each time (`[esi+ecx*4]`)** where ours counts by address: the
+  variable's address is taken elsewhere, as by `file.Read(i)`. The same variable is used for both.
+- **`size() > 0` is `sar; je`, `size() != 0` is `test ..., 0fffffffch`.**
+- **A jump that goes the other way with its operands swapped isn't the same**: `cmp [ecx], eax; jle`
+  and `cmp eax, [ecx]; jl` to one target are opposites (`EEPlayer::FUN_0055be2c`, 98 % the same
+  bytes, and wrong).
 - **A call where ours is inline**, and all registers after it differ: declare the callee without its
   body for a moment. If it matches then, only the inliner's budget differs; say so in `equiv.tsv`.
 - **`size() != 0`** is `test ecx, 0fffffffch`, `size() > 0` is `sar ecx, 2`.

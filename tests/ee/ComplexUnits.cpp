@@ -272,7 +272,7 @@ DIFFTEST(ComplexUnitUnreached, "EEComplexUnit::FUN_005ec9bb")
 
 DIFFTEST(ComplexUnitTileOnLand, "EEComplexUnit::FUN_00616a49")
 {
-    void (EEComplexUnit::*find)(U2DPoint<S32> &, bool, S32);
+    U2DPoint<S32> (EEComplexUnit::*find)(bool, S32);
     static U16 sContinentOf[kSize * kSize];
     static Made<EEAIContinent> sContinents[4];
     static Made<EEComplexUnit> sCarrier;
@@ -302,8 +302,7 @@ DIFFTEST(ComplexUnitTileOnLand, "EEComplexUnit::FUN_00616a49")
         sCarrier->mTileX = t.Random(-1, kSize);
         sCarrier->mTileY = t.Random(-1, kSize);
         unit->mUnknown1d8 = t.OneIn(3) ? (EEComplexUnit *)sCarrier : NULL;
-        U2DPoint<S32> tile;
-        (unit->*find)(tile, t.OneIn(2), t.Random(0, 3));
+        U2DPoint<S32> tile = (unit->*find)(t.OneIn(2), t.Random(0, 3));
         t.Put(tile.GetX());
         t.Put(tile.GetY());
     }

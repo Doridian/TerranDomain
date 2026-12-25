@@ -21,6 +21,10 @@ public:
         return x + y == mUnknown1816ec || y - x == mUnknown1816f4 || x + y == mUnknown1816f0
             || x - y == mUnknown1816f4;
     }
+    RTSTile *FUN_0040dd00(const U2DPoint<S32> &tile)            // NULL outside
+    {
+        return GetTile(tile.GetX(), tile.GetY());
+    }
     GETerrainMesh &GetTerrainMesh() { return mTerrainMesh; }
 
     unsigned char mUnknown0[0x1c];

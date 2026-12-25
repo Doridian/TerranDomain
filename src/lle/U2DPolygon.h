@@ -34,6 +34,8 @@ public:
     virtual void ComputeCenter();
     virtual void MakeConvex();
 
+    // ee's own: the box first
+    bool FUN_0040dda4(const U2DPoint<T> &point) const { return mBounds.FUN_0040ddc6(point) && Contains(point); }
     U32 GetPointCount() const;
 
 protected:

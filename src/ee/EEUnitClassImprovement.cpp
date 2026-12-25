@@ -153,6 +153,11 @@ float EEUnitClassImprovement::FUN_00626834(EEUnitClass *unitClass, U32 kind)
 }
 
 // What another level than the present one would change, as " + 3".
+S32 EEUnitClassImprovement::FUN_00626954(U32 kind)
+{
+    return mLevels[kind];
+}
+
 void EEUnitClassImprovement::FUN_0062695f(EEUnitClassUpgrade *upgrade, S32 level, U32 kind, UWideString &text)
 {
     EEUnitClass *unitClass = upgrade->mUnitClass;

@@ -15,6 +15,7 @@ class EEButtonObject;
 class EEPlayer;
 class EETechTree;
 class ESChecksum;
+class FSFile;
 class FSFileSpec;
 
 const S32 kEpochCount = 14;
@@ -95,6 +96,8 @@ public:
 
     S32 Load(FSFileSpec &file, EETechTree *tree);
     S32 FUN_005be88a();                             // lets go of the data
+    U32 FUN_00487268();                             // how many objects FUN_0042e31f has
+    bool FUN_005befcb(S32 object);                  // whether it has that object
     void FUN_005be841();                            // empties mCostsAfter
     bool FUN_005befcb(U32 object);                  // whether an object is one of mObjects
     S32 FUN_0042e31f(U32 index)
@@ -104,6 +107,7 @@ public:
 
     S32 GetEvent() const { return mData->mEvent; }
     S32 GetField_cc() const { return mData->mField_cc; }
+    S32 GetMadeObject() const { return mData->mObject; }    // (our name)
 
     TechData_005bd8cf *mData;
     EETechTree *mTree;
@@ -177,6 +181,17 @@ public:
     void FUN_005bb8ad();                            // lets go of the epochs' data
     // false without such a technology
     bool GetTechIDState(S32 id, bool &isResearched, bool &isObsolete, bool &isObsoleteInEditor);
+    void FUN_005bc15d();                            // the next epoch, up to the last
+    void FUN_005bc173(bool, bool);
+    S32 FUN_005bc1f2(U32 major, U32 minor, FSFile &file);       // loads it
+    S32 FUN_005bc632(U32 major, U32 minor, FSFile &file);       // saves it
+    S32 GetCurrentEpoch() const { return mCurrentEpoch; }   // (our name)
+    void FUN_005bc8f6(S32 start, S32 end);          // the epochs it has
+    S32 GetStartEpoch() const { return mStartEpoch; }       // (our name)
+    S32 GetEndEpoch() const { return mEndEpoch; }           // (our name)
+    void FUN_005bc927(S32 id, bool);
+    void FUN_005bc93e(EEPlayer *player);            // mOwner
+    void FUN_005bc9b1(EETechTree *other);           // the same as another
     void FUN_005bbad8(std::vector<U32> *ids);       // all technologies' ids, without the epochs'
     void FUN_005bbaf5(S32 epoch, std::vector<U32> *ids);
     void FUN_005bbb15(ESChecksum &checksum);        // adds the state of each technology
@@ -185,6 +200,11 @@ public:
     {
         S32 epoch = TechEpoch(id);
         return (U32)epoch < kEpochCount ? mEpochs[epoch].FUN_005bdfc1(id) : NULL;
+    }
+    bool GetIsResearched(S32 id)                    // (our name)
+    {
+        EETechTreeNode *node = FUN_004019a1(id);
+        return node != NULL ? node->mIsResearched : false;
     }
 
 private:

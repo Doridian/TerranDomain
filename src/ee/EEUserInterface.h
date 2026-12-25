@@ -7,6 +7,7 @@
 #include "../common/Types.h"
 
 class EEAction;
+class GEColor;
 class TSThread;
 class UWideString;
 
@@ -14,6 +15,8 @@ class EEUserInterface {
 public:
     virtual ~EEUserInterface();
 
+    // a line of a player's, in a colour, shown for so long
+    void FUN_00661e91(const GEColor &color, const UWideString &name, const UWideString &text, U32 time, S32);
     void FUN_0066192f(EEAction *action);
     void FUN_00661c8e();                                        // start loading
     void FUN_00661f79(const UWideString &text, S32);            // a line of the game's messages

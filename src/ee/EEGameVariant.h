@@ -9,6 +9,8 @@
 
 class FSFileSpec;
 
+extern U32 DAT_009187f8;                        // the one that's played
+
 class EEGameVariant {
 public:
     EEGameVariant();
@@ -19,6 +21,9 @@ public:
     static U32 FUN_00525763() { return DAT_008cf528.size(); }
     static EEGameVariant *Get(U32 index) { return DAT_008cf528[index]; }
     float GetField_c4() const { return mField_c4; }
+    static float GetShare(U32 unitClass) { return Get(DAT_009187f8)->FUN_0040f834(unitClass); }    // (our name)
+
+    float FUN_0040f834(S32 unitClass) const;    // its number for the first set that has the class, or 0
 
 private:
     float mField_6c;
@@ -58,5 +63,7 @@ private:
 };
 
 ASSERT_SIZE(EEGameVariant, 0x84);
+
+
 
 #endif

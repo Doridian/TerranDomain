@@ -25,7 +25,6 @@
 bool FUN_0053db96();                                                 // a setting of whoever loads the game
 
 const U32 kNone = 0xffffffff;
-const S32 kNoTechnology = 100000;
 const S32 kFirstImprovement = 200000;       // what can be improved by classes: no technology of the tree
 
 inline EEUnit *FindUnit(U32 id) { return (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(id); }

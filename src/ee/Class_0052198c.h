@@ -9,12 +9,25 @@
 
 #include <vector>
 
+class EEPlayer;
+class FSFile;
+
 class Class_0052198c {
 public:
     Class_0052198c();
 
-    std::vector<U32> mUnknown0;                 // 0
-    std::vector<U32> mUnknown10;                // 10
+    S32 FUN_00521b50(U32 major, U32 minor, FSFile &file);       // loads it
+    S32 FUN_00521df2(FSFile &file);             // saves it
+    void FUN_00521d1a(EEPlayer *player, U32 major, U32 minor);      // after loading everything
+    void FUN_00521ea7(S32 value);
+    void FUN_00521c9c(const std::vector<unsigned short> &bought, U32 player, bool);
+    void FUN_00521eb4(const UWideString &name);
+    const std::vector<unsigned short> &FUN_00672f8e() const { return mUnknown0; }
+    bool FUN_00521b09() const { return mUnknown3c; }
+    U32 FUN_004aab0a() const { return mUnknown34; }
+
+    std::vector<unsigned short> mUnknown0;      // 0   what it has bought
+    std::vector<unsigned short> mUnknown10;     // 10
     UWideString mName;                          // 20
     U32 mUnknown34;                             // 34
     U32 mUnknown38;                             // 38

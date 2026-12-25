@@ -205,7 +205,7 @@ bool EEUGHealUnit::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
 
 void EEUGHealUnit::FUN_0060d7a5(EEComplexUnit *unit)
 {
-    U32 elapsed = gPhysicsThread->mUnknowna4;
+    U32 elapsed = gPhysicsThread->mTickMilliseconds;
     if (elapsed == 0)
         elapsed = 1;
     if (unit->GetState() == kStateHealUnit && mHealee != NULL && !EEWorld::DAT_00918300.mUnknownba0 &&

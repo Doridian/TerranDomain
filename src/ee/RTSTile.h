@@ -31,7 +31,9 @@ public:
     void FUN_00519f4f(EEPlayer *player);        // one more unit of the player sees it
     void FUN_00519e26(EEPlayer *player);        // one less
 
-    // whether a unit is on it
+    // whether one ever looked at it by itself (our name)
+    bool GetIsSeenBy(U32 number) const { return (mSeenBy[number / 2] >> (number % 2 * 16) & 0xff) != 0; }
+    U32 GetSeenBy(U32 number) const { return mSeenBy[number / 2] >> (number % 2 * 16) & 0xff; }     // (our name)
     float GetHeight() const { return mHeight; }
 
     U32 mTerrainType;                           // 4  a row of dbterraintype: docs/PATHFINDING.md

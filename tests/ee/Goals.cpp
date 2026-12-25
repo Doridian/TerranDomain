@@ -237,7 +237,7 @@ DIFFTEST(BuildEvent, "EEUGBuildRepair::FUN_0060ca22")
     void (EEUGBuildRepair::*tell)();
     static Made<EEUGBuildRepair> sGoal;
     t.Function(tell);
-    Replace(0x0055eda6, NoteEvent);
+    Replace(t, "EEPPlayerEventList::FUN_0055eda6", NoteEvent);
     while (t.Case(1000)) {
         MakeUnits(t);
         sGoal->mTargetUnit = (EEComplexUnit *)sThings[1];
@@ -664,7 +664,7 @@ DIFFTEST(GatherTick, "EEUGGather::FUN_0060d7a5")
             variants[i] = sVariants[i];
             sVariants[i]->mField_c4 = t.RandomFloat(0.1f, 3.0f);
         }
-        EEWorld::DAT_00918300.mGameVariant = t.Random(0, 1);
+        EEWorld::DAT_00918300.mOptions.mGameVariant = t.Random(0, 1);
         if (t.OneIn(10))
             sGather->mResourceTarget = NULL;
         sThings[0]->mAnimation = t.Random(9, 12);

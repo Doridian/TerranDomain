@@ -20,6 +20,7 @@
 #include "EEGameOptions.h"
 #include "EEGraphicEffect.h"
 #include "EEMap.h"
+#include "EEMiniMap.h"
 #include "EEMouse.h"
 #include "EEPPatrolGroup.h"
 #include "EEPlayer.h"
@@ -1307,6 +1308,27 @@ char *EEMCivUpgradesPurchased::GetMessageLabel() const
     return "Civilization Builder upgrades validated and purchased from server";
 }
 
+void EEMCivUpgradesPurchased::Execute()
+{
+    UWideString name;
+    U32 number = mPlayer;
+    EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
+    bool isAllowed = EEWorld::DAT_00918300.mOptions.FUN_00524ebb() ? !player->mUnknownb47 : true;
+
+    if (isAllowed) {
+        name = mName;
+        if (mNameStringID != 0)
+            gResource->GetString(mNameStringID, name);
+        player->mUnknown468.FUN_00521eb4(name);
+        player->mUnknown468.FUN_00521c9c(mUpgrades, number, true);
+        player->mUnknownb47 = true;
+        if (player != EEWorld::DAT_00918300.GetOwnPlayer()) {
+            player->mUnknownb46 = true;
+            player->mUnknownb45 = true;
+        }
+    }
+}
+
 void EEMClearAirportCommands::Execute()
 {
     EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
@@ -2397,6 +2419,11 @@ bool EEMIncrementEpic::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMIncrementEpic::Execute()
+{
+    EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot())->mTechTree->FUN_005bc15d();
+}
+
 void EEMIncrementRallyTimer::Execute()
 {
     EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
@@ -3008,6 +3035,15 @@ bool EEMMakeWorldVisible::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMMakeWorldVisible::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    player->mUnknown465 = !player->mUnknown465;
+    if (player == EEWorld::DAT_00918300.GetOwnPlayer())
+        DAT_009428a8->FUN_005150f2();
+}
+
 void EEMMigrationSlotInfo::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3309,6 +3345,109 @@ void EEMPayTribute::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMPayTribute::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMPayTribute::Execute()
+{
+    char number[8];
+    UWideString format;
+    UWideString gold;
+    UWideString wood;
+    UWideString iron;
+    UWideString food;
+    UWideString stone;
+    UWideString text(1024);
+    UWideString space(" ");
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EEPlayer *other = EEWorld::DAT_00918300.GetPlayer(mPlayer);
+    EEPlayer *own;
+    U32 amount;
+
+    amount = mResource2;
+    if (amount > 0) {
+        player->FUN_004c00d8(0, 2, amount);
+        other->FUN_0042f783(2, amount);
+        other->FUN_004c00d8(1, 2, amount);
+    }
+    amount = mResource5;
+    if (amount > 0) {
+        player->FUN_004c00d8(0, 5, amount);
+        other->FUN_0042f783(5, amount);
+        other->FUN_004c00d8(1, 5, amount);
+    }
+    amount = mResource6;
+    if (amount > 0) {
+        player->FUN_004c00d8(0, 6, amount);
+        other->FUN_0042f783(6, amount);
+        other->FUN_004c00d8(1, 6, amount);
+    }
+    amount = mResource4;
+    if (amount > 0) {
+        player->FUN_004c00d8(0, 4, amount);
+        other->FUN_0042f783(4, amount);
+        other->FUN_004c00d8(1, 4, amount);
+    }
+    amount = mResource3;
+    if (amount > 0) {
+        player->FUN_004c00d8(0, 3, amount);
+        other->FUN_0042f783(3, amount);
+        other->FUN_004c00d8(1, 3, amount);
+    }
+    gResource->GetString(0x75a6, gold);
+    gResource->GetString(0x75a7, wood);
+    gResource->GetString(0x75a5, iron);
+    gResource->GetString(0x75a4, food);
+    gResource->GetString(0x75a8, stone);
+    own = EEWorld::DAT_00918300.GetOwnPlayer();
+    if (own == player) {
+        gResource->GetString(0x7b72, format);
+        sprintf(text, "%s %s ", (const char *)format, (const char *)other->mName);
+    } else if (own == other) {
+        gResource->GetString(0x7b70, format);
+        sprintf(text, "%s %s ", (const char *)player->mName, (const char *)format);
+    } else
+        return;
+    amount = mResource2;
+    if (amount > 0) {
+        itoa(amount, number, 10);
+        text += number;
+        text += space;
+        text += (const char *)food;
+        text += space;
+    }
+    amount = mResource3;
+    if (amount > 0) {
+        itoa(amount, number, 10);
+        text += number;
+        text += space;
+        text += (const char *)iron;
+        text += space;
+    }
+    amount = mResource4;
+    if (amount > 0) {
+        itoa(amount, number, 10);
+        text += number;
+        text += space;
+        text += (const char *)gold;
+        text += space;
+    }
+    amount = mResource5;
+    if (amount > 0) {
+        itoa(amount, number, 10);
+        text += number;
+        text += space;
+        text += (const char *)wood;
+        text += space;
+    }
+    amount = mResource6;
+    if (amount > 0) {
+        itoa(amount, number, 10);
+        text += number;
+        text += space;
+        text += (const char *)stone;
+        text += space;
+    }
+    gUserInterfaceThread->FUN_00661e91(player->mColor, player->mName, text, DAT_00917bb0.GetField_10(25), 0);
 }
 
 void EEMPlayerInformation::Execute()
@@ -3713,6 +3852,27 @@ bool EEMResign::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMResign::Execute()
+{
+    GEColor color(1.0f, 1.0f, 1.0f);
+    UWideString unused;
+    UWideString text;
+    UWideString format;
+    UWideString name;
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    if (!player->mUnknown467) {
+        EEWorld::DAT_00918300.FUN_0052e2b7(false, player->mPlayerNumber);
+        player->FUN_0055bcea(2);
+        if (player != EEWorld::DAT_00918300.GetOwnPlayer()) {
+            gResource->GetString(0x7c40, format);
+            sprintf(text, (const char *)format, (const char *)player->mName);
+            gResource->GetString(0x7c45, name);
+            gUserInterfaceThread->FUN_00661e91(color, name, text, DAT_00917bb0.GetField_10(25) * 2, 0);
+        }
+    }
+}
+
 void EEMRemoveImprovement::Execute()
 {
     EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
@@ -3885,6 +4045,57 @@ void EEMResearchTechnology::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMResearchTechnology::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMResearchTechnology::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mUnitID);
+    EEUnit *best = NULL;
+    U32 least = 10000;
+    U32 times = mIsFive ? 5 : 1;
+    bool isWonder = false;
+
+    if (unit != NULL && unit->mHitPoints > 0) {
+        EETechTree *tree = player->mTechTree;
+        S32 index = unit->mClass->GetIndex();
+        TechData_005bd8cf *data = tree->FUN_004019a1(mTechnology)->mData;
+        // one of them does it, not all
+        bool isOnce = data->mKind == 0 || data->mKind == 2 || data->mKind == 7 || data->mKind == 8;
+
+        if (data->mObject > 0) {
+            EEUnitClass *made = EEUnitClass::DAT_009418a0[data->mObject];
+
+            if (made != NULL && made->mField_224 == 27)
+                isWonder = true;
+        }
+
+        U32 count = selection->FUN_0055d82a();
+
+        for (U32 i = 0; i < count; i++) {
+            EEUnit *one = selection->FUN_0055d81b(i);
+            EEComplexUnit *complexUnit = one->mComplexUnit;
+
+            if (one->mHitPoints > 0 && (one->mClass->GetIndex() == index || one->mClass->FUN_00620ff4(index))
+                && complexUnit != NULL && complexUnit->mUnknown340)
+                for (U32 j = 0; j < times; j++) {
+                    if (!isOnce && (!isWonder || EEWorld::DAT_00918300.mOptions.mField_409))
+                        one->mComplexUnit->FUN_005e8908(mTechnology, mTechnology >= 0 && mTechnology < kEpochCount);
+                    else {
+                        S32 current = one->mComplexUnit->mUnknown25c;
+                        U32 queued = one->mComplexUnit->FUN_0049290c() + current != kNoTechnology;
+
+                        if (queued < least) {
+                            least = queued;
+                            best = one;
+                        }
+                    }
+                }
+        }
+        if ((isOnce || (isWonder && !EEWorld::DAT_00918300.mOptions.mField_409)) && best != NULL)
+            best->mComplexUnit->FUN_005e8908(mTechnology, mTechnology >= 0 && mTechnology < kEpochCount);
+    }
 }
 
 void EEMReturnToBase::Execute()
@@ -4745,6 +4956,23 @@ bool EEMSetDiplomaticStance::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSetDiplomaticStance::Execute()
+{
+    UWideString enemy;
+    UWideString ally;
+    UWideString format;
+    UWideString text(1024);
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    EEWorld::DAT_00918300.FUN_0052d5d7(player->mPlayerNumber, mPlayer, mStance);
+    gResource->GetString(0x734a, enemy);
+    gResource->GetString(0x7349, ally);
+    gResource->GetString(0x7b71, format);
+    sprintf(text, "%s %s %s", (const char *)player->mName, (const char *)format,
+            (const char *)(mStance == 0 ? ally : enemy));
+    gUserInterfaceThread->FUN_00661e91(player->mColor, player->mName, text, DAT_00917bb0.GetField_10(25), 0);
+}
+
 void EEMSetRallyGoal::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -5346,7 +5574,7 @@ void EEMImproveUnit::Execute()
 
     if (unit != NULL && unit->mHitPoints > 0) {
         EEPlayer *player = unit->GetPlayer();
-        if (player->FUN_00555575(unit->mClass->GetIndex(), mImprovement, text)) {
+        if (player->FUN_00555575(unit->mClass->GetIndex(), mImprovement, &text)) {
             player->FUN_005544d8(unit->mClass->mIndex, mImprovement, false, false);
         } else {
             if (player == EEWorld::DAT_00918300.GetOwnPlayer()) {

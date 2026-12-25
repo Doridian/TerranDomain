@@ -71,6 +71,7 @@ public:
         else
             FUN_00628d98();
     }
+    RTSTile *GetTile() const { return mTile; }                      // (our name)
     void FUN_00628ca3(S32 isOnTile);                                // starts its life
     void FUN_00628cdd();
     void FUN_00628d0a(RTSUnit *previous);                           // into a player's list

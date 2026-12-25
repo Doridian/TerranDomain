@@ -32,6 +32,7 @@ struct DbObjectRow;
 struct Passable_0061e60c;
 
 const S32 kUnitClassCount = 768;
+const S32 kNoTechnology = 100000;                // in place of a dbtechtree.id
 
 // dbobjects.class_type: which subclass is made
 enum {
@@ -110,7 +111,7 @@ public:
     virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool, bool); // makes a unit
     virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool, bool); // makes a unit
-    virtual EEUnit *FUN_0061e7ba(EEPlayer *player, U32 x, U32 y, GETransformation *transformation, bool); // makes a unit
+    virtual EEUnit *FUN_0061e7ba(EEPlayer *player, S32 x, S32 y, GETransformation *transformation, float yaw); // makes a unit
     virtual EEUnit *FUN_0061e99b(EEPlayer *player, float x, float y, GETransformation *transformation, bool); // makes a unit
     virtual void FUN_00620687(EEComplexUnit *unit);
     virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add); // the tiles around it
@@ -205,6 +206,14 @@ public:
     bool IsGranary() const { return mIndex == 698 || mIndex == 52; }    // (our name)
 
     static bool GetExists(U32 index) { return index < kUnitClassCount && DAT_009418a0[index] != NULL; }
+    void FUN_00623cc5();                                        // lets go of what it has loaded
+    bool FUN_00620ff4(S32 index) const;                         // whether it does for another: a citizen, a farmer
+    void FUN_006214cb();                                        // collects what it has loaded
+    static S32 GetTechOf(U32 index)
+    {
+        return DAT_009418a0[index] != NULL ? DAT_009418a0[index]->mTech : kNoTechnology;
+    }
+
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
     static std::vector<U32> DAT_00941890;                           // their indices, sorted by name
 

@@ -1,5 +1,5 @@
 // EEComputerPlayer and three of the managers that play for it. They aren't
-// decompiled yet: this is only what units need of them. docs/COMPUTERPLAYER.md.
+// decompiled yet: this is only what units and EEPlayer need of them. docs/COMPUTERPLAYER.md.
 #ifndef EE_EECOMPUTERPLAYER_H
 #define EE_EECOMPUTERPLAYER_H
 
@@ -42,6 +42,8 @@ public:
 
 class EEComputerPlayer : public EEPlayer {
 public:
+    void FUN_00431533(EEPlayer *player);
+
     unsigned char mUnknownb48[0xb8c - sizeof(EEPlayer)];
     EECPCombatManager *mCombatManager;          // b8c
     EECPCivilizationManager *mCivilization;     // b90

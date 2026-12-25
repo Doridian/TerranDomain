@@ -58,8 +58,13 @@ public:
     void FUN_00628225(EEPlayer *player);                    // drops a reference to the class's media
     void FUN_00628285(EEPlayer *player);                    // drops a reference: the last unloads them
 
-    float GetField_e8() const { return mField_e8; }
+    EEUnitClass *GetUnitClass() const { return mUnitClass; }    // (our name)
+    EEUnitClassImprovement &GetImprovement() { return mImprovement; }
+    S32 GetClassReferenceCount() const { return mClassReferenceCount; }
+    U32 GetReferenceCount() const { return mReferenceCount; }
+    S32 GetLevel(S32 improvement) { return mImprovement.FUN_00626954(improvement); }    // (our name)
     float GetAreaEffect() const { return mAreaEffect; }
+    float GetField_e8() const { return mField_e8; }
     float GetUnknown84() const { return mUnknown84; }
     U32 GetField_2f0(S32 index) const { return index < 4 ? mField_2f0[index] : 0; }
     float GetAttack() const { return mAttack; }
@@ -151,5 +156,8 @@ private:
 };
 
 ASSERT_SIZE(EEUnitClassUpgrade, 0x164);
+
+// makes a player's class have more hit points: its own times that
+void FUN_00638c1b(EEUnitClassUpgrade *upgrade, S32 unitClass, float share, EEPlayer *player);
 
 #endif

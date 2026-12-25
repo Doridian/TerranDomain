@@ -344,7 +344,7 @@ void EEUGGather::FUN_0061029e(EEComplexUnit *unit)
         unit->FUN_005f0b9c(mResourceTarget);
     S32 time = unit->mUpgrade->mTimes[FUN_00636c96(mResourceTarget)];
     if (mResourceTarget->mResource != 4)
-        unit->SetUnknown2b8(URound(EEGameVariant::Get(EEWorld::DAT_00918300.mGameVariant)->GetField_c4() * time));
+        unit->SetUnknown2b8(URound(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_c4() * time));
     else
         unit->SetUnknown2b8(time);
     unit->FUN_005e9770();
@@ -974,7 +974,7 @@ void EEUGGather::FUN_0060d7a5(EEComplexUnit *unit)
         mResourceTarget->FUN_00617841(unit);
     S32 time = unit->mUpgrade->mTimes[FUN_00636c96(mResourceTarget)];
     if (mResourceTarget->mResource != 4)
-        unit->SetUnknown2b8(URound(EEGameVariant::Get(EEWorld::DAT_00918300.mGameVariant)->GetField_c4() * time));
+        unit->SetUnknown2b8(URound(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_c4() * time));
     else
         unit->SetUnknown2b8(time);
 }

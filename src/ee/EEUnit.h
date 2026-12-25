@@ -13,6 +13,7 @@
 
 #include <stdio.h>
 
+class EETechTreeNode;
 class EEComplexUnit;
 class EEGraphicObject;
 class EEPlayer;
@@ -44,7 +45,7 @@ public:
     virtual bool FUN_006167c7(EEUnit *other);                      // whether other may stand where it stands
     virtual S32 FUN_00616808(U32 parts);                           // a checksum of parts of it
     // the tile within distance of it that is on land or water as isWater says
-    virtual void FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance);
+    virtual U2DPoint<S32> FUN_00616a49(bool isWater, S32 distance);
     virtual EEGraphicObject *FUN_006178fb();
     virtual bool FUN_005f3487();
     virtual void FUN_00616b0c(GE3DPoint &location);                 // the middle of its tile

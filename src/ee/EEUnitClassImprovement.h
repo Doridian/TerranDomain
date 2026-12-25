@@ -21,7 +21,7 @@ public:
     bool FUN_006266b5(EEUnitClass *unitClass, U32 kind);            // whether it can be improved
     void FUN_006267ee(EEUnitClassUpgrade *upgrade, EEUnitClassImprovement *to);    // adds these to it
     float FUN_00626834(EEUnitClass *unitClass, U32 kind);           // the class's own number
-    S32 FUN_00626954(U32 kind) { return mLevels[kind]; }
+    S32 FUN_00626954(U32 kind);                                     // its level
     void FUN_0062695f(EEUnitClassUpgrade *upgrade, S32 level, U32 kind, UWideString &text);
     void FUN_00626e74(EEUnitClass *unitClass, U32 kind, UWideString &text);     // its name
     U32 FUN_00626f9a(U32 kind);                                     // how much it counts in mTotal
@@ -32,6 +32,8 @@ public:
     void FUN_00627412(EEUnitClass *unitClass, EEUnitClassUpgrade *upgrade);     // applies them all again
     S32 FUN_00627452(EEUnitClass *unitClass, EEUnitClassUpgrade *upgrade, U32 major, U32 minor, FSFile &file);
     S32 FUN_0062769b(U32 major, U32 minor, FSFile &file);
+
+    U32 GetTotal() const { return mTotal; }
 
 private:
     S32 mLevels[kUpgradeCount];         // 4  from 1

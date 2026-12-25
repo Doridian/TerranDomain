@@ -11,6 +11,7 @@
 #include "EEUnit.h"
 
 class EEAIPathSector;
+class EEAIArea;
 class EEAIPathSubSector;
 class EEComplexUnit;
 class EEAIPathArea;
@@ -20,6 +21,8 @@ class EEAIContinentManager {
 public:
     bool IsOnMap(U32 x, U32 y) const { return x < mWidth && y < mHeight; }
 
+    U32 GetNextID() { return ++mLastID; }                       // (our name)
+    unsigned short FUN_00412f4c(U32 x, U32 y);                  // the id of a tile's area, or 0
     EEAIContinent *FUN_0041c537(U32 x, U32 y);                  // the continent a tile is in, or NULL
     EEAIContinent *FUN_0042c49a(EEUnit *unit);                  // that a unit is in
     EEAIPathArea *FUN_0042c4d5(EEUnit *unit);                   // the area of it that a unit is in
@@ -47,7 +50,6 @@ public:
 
     EEAIPathSubSector *FUN_0042c52f(const U2DPoint<S32> &tile) { return FUN_0042c52f(tile.GetX(), tile.GetY()); }
     EEAIPathArea *FUN_00425cc3(const U2DPoint<S32> &tile);      // that a tile is in, or NULL
-    U16 FUN_00412f4c(U32 x, U32 y);                             // the number of the path area of a tile, 0 without
     U16 FUN_006129b1(const U2DPoint<S32> &tile)                 // the same by looking for it
     {
         EEAIPathArea *area = FUN_00425cc3(tile);
@@ -61,11 +63,18 @@ public:
         return FUN_00412f4c(x, y) == area;
     }
 
+    void FUN_0042823e(EEAIArea *area);                          // forgets an area
+    void FUN_004285c6(EEUnit *unit);
+    void FUN_004288a7(EEUnit *unit, bool isGate);               // a building stands in the way
+    void FUN_0042c464(EEAIArea *area);                          // knows an area
+
     unsigned char mUnknown0[0x6c];
     std::vector<EEAIPathArea *> mPathAreas;                     // 6c by their numbers
     unsigned char mUnknown7c[0x80];
     bool *mUnknownfc;                                           // fc  for each two continents
-    unsigned char mUnknown100[0x24];
+    unsigned char mUnknown100[4];
+    U32 mLastID;                                                // 104 an area's
+    unsigned char mUnknown108[0x1c];
     S32 mUnknown124;                                            // 124
     U32 mWidth;                                                 // 128 in tiles
     U32 mHeight;                                                // 12c

@@ -271,7 +271,7 @@ void EEUnit::FUN_00628c45(UWideString &text)
     text += line;
 }
 
-void EEUnit::FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance)
+U2DPoint<S32> EEUnit::FUN_00616a49(bool isWater, S32 distance)
 {
     EEAIContinent *continent = DAT_00917bc8.FUN_0042c49a(this);
     U2DPoint<S32> result;
@@ -293,7 +293,7 @@ void EEUnit::FUN_00616a49(U2DPoint<S32> &tile, bool isWater, S32 distance)
             }
         }
     }
-    tile = result;
+    return result;
 }
 
 void EEUnit::FUN_00616b0c(GE3DPoint &location)

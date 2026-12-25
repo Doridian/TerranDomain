@@ -49,4 +49,9 @@ public:
 
 ASSERT_SIZE(EESoundObject, 0x30);
 
+class EEPlayer;
+
+// plays it if the player is the one who plays here
+U32 FUN_0053bb1d(EEPlayer *player, EESoundObject *sound);
+
 #endif
