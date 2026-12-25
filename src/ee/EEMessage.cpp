@@ -13,9 +13,7 @@
 #include "EEAirTrafficControl.h"
 #include "EESelectedGroup.h"
 #include "EEClient.h"
-#include "EEDataPreLoading.h"
-#include "EEEffectManager.h"
-#include "EEFormation.h"
+#include "EEComplexUnit.h"
 #include "EEGameOptions.h"
 #include "EEGraphicEffect.h"
 #include "EEMap.h"
@@ -25,20 +23,9 @@
 #include "EEPlayerOrders.h"
 #include "EESavedGroup.h"
 #include "EEServer.h"
-#include "EESoundObject.h"
-#include "EETechTree.h"
-#include "EETown.h"
-#include "EEUCGate.h"
-#include "EEUGExplore.h"
-#include "EEUGGather.h"
 #include "EEUGLocation.h"
-#include "EEUGPatrol.h"
-#include "EEUCTransport.h"
-#include "EEUGUnloadTransport.h"
 #include "EEUIManager.h"
-#include "EEUnitBehavior.h"
 #include "EEUnitClass.h"
-#include "EEUnitClassUpgrade.h"
 #include "EEUnitPicker.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
@@ -4142,6 +4129,20 @@ void EEMScrambleAircraft::ExportMessage(unsigned char **payload, U32 &size)
 U32 EEMScrambleAircraft::ExportSize()
 {
     return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mX) + sizeof(mY) + sizeof(mUnitID);
+}
+
+void EEMScrambleAircraft::Execute()
+{
+    EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(mUnitID);
+    if (unit != NULL && unit->mComplexUnit != NULL && unit->mComplexUnit->mClass->mClassType == kClassAirplane) {
+        EEComplexUnit *aircraft = unit->mComplexUnit;
+        EEUGLocation *goal = new EEUGLocation(GE2DPoint(mX, mY), false, false, false, 0.0f, false, 0);
+        aircraft->FUN_005e9664(0);
+        aircraft->FUN_005e9664(1);
+        aircraft->FUN_004412d4(goal, 0);
+        aircraft->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+        aircraft->mGoalQueues[1].FUN_005f5b43(1000);
+    }
 }
 
 char *EEMScrambleAircraft::GetMessageLabel() const
