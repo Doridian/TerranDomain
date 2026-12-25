@@ -2,6 +2,15 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+10003d7c	func	??4?$vector@VGE2DPoint@@V?$allocator@VGE2DPoint@@@std@@@std@@QAEAAV01@ABV01@@Z	called where our FUN_1000149a assigns one, the calls around it the same; elements of 8 bytes
+100049bd	func	?insert@?$vector@VGE2DPoint@@V?$allocator@VGE2DPoint@@@std@@@std@@QAEXV?$vector_iterator@VGE2DPoint@@PAV1@AAV1@@2@IABVGE2DPoint@@@Z	what the push_back (10003f1e) in FUN_1000263c comes to; elements of 8 bytes
+10004bfc	func	?insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXV?$vector_iterator@_NPA_NAA_N@2@IAB_N@Z	called by the resize (10004384) in FUN_1000263c; elements of one byte
+10004e58	func	?insert@?$vector@V?$vector@JV?$allocator@J@std@@@std@@V?$allocator@V?$vector@JV?$allocator@J@std@@@std@@@2@@std@@QAEXV?$vector_iterator@V?$vector@JV?$allocator@J@std@@@std@@PAV12@AAV12@@2@IABV?$vector@JV?$allocator@J@std@@@2@@Z	what the resize (10004002) in FUN_1000115e comes to; assigns with 100069b9
+100050b8	func	?insert@?$vector@URandomMapLandArea@@V?$allocator@URandomMapLandArea@@@std@@@std@@QAEXV?$vector_iterator@URandomMapLandArea@@PAU1@AAU1@@2@IABURandomMapLandArea@@@Z	what the push_back (10004059) in FUN_10002173 and FUN_10002438 comes to; elements of 60 bytes, as RandomMapLandArea
+10005920	func	?insert@?$vector@UShallowsCandidate@@V?$allocator@UShallowsCandidate@@@std@@@std@@QAEXV?$vector_iterator@UShallowsCandidate@@PAU1@AAU1@@2@IABUShallowsCandidate@@@Z	what the push_back (100040f6) in FUN_10002eca comes to; elements of 20 bytes, as ShallowsCandidate
+10005ba6	func	?insert@?$vector@UShallowsLine@@V?$allocator@UShallowsLine@@@std@@@std@@QAEXV?$vector_iterator@UShallowsLine@@PAU1@AAU1@@2@IABUShallowsLine@@@Z	what the push_back (10004164) in FUN_10002eca comes to; elements of 16 bytes, as ShallowsLine
+10005e0e	func	?insert@?$vector@URingPosition@@V?$allocator@URingPosition@@@std@@@std@@QAEXV?$vector_iterator@URingPosition@@PAU1@AAU1@@2@IABURingPosition@@@Z	called by the resize (100048ef) in FUN_100034e8; elements of 12 bytes, as RingPosition; the same code as ?insert@?$vector@URandomMapTerrainRegion@@V?$allocator@URandomMapTerrainRegion@@@std@@@std@@QAEXV?$vector_iterator@URandomMapTerrainRegion@@PAU1@AAU1@@2@IABURandomMapTerrainRegion@@@Z, ?insert@?$vector@URandomMapRingResource@@V?$allocator@URandomMapRingResource@@@std@@@std@@QAEXV?$vector_iterator@URandomMapRingResource@@PAU1@AAU1@@2@IABURandomMapRingResource@@@Z, which the linker folds (their push_backs 10010482 and 10010512)
+100069b9	func	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z	what the resize (10004002) of FUN_1000115e's vector of these copies them with; elements of 4 bytes
 10007272	func	EEClumps::EEClumps	config/rmap/classes.tsv: stores the vtable, returns this
 10007356	func	??_GEEClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
 10007372	func	EEClumps::~EEClumps	config/rmap/classes.tsv: what the deleting destructor calls
@@ -13,6 +22,7 @@
 10007b74	func	EEClumps::FindNextCenter	our name: slot 7; sets the center after the current one
 10008084	func	EEClumps::AddTile	our name: slot 8; sets the grid's flag and counts the tile
 100081bd	func	EEClumps::AddClump	our name: slot 9; one more clump, for the tiles the current one lacks
+10008344	func	?insert@?$vector@URandomMapHerdPlacement@@V?$allocator@URandomMapHerdPlacement@@@std@@@std@@QAEXV?$vector_iterator@URandomMapHerdPlacement@@PAU1@AAU1@@2@IABURandomMapHerdPlacement@@@Z	what the push_back (100104f2) in FUN_1000dfb6 comes to; elements of 8 bytes; the same code as ?insert@?$vector@UTilePosition@@V?$allocator@UTilePosition@@@std@@@std@@QAEXV?$vector_iterator@UTilePosition@@PAU1@AAU1@@2@IABUTilePosition@@@Z, which the linker folds (its push_back 10008243)
 1000879f	func	EEFlatClumps::EEFlatClumps	config/rmap/classes.tsv: stores the vtable, returns this
 100087f5	func	??_GEEFlatClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
 10008811	func	EEFlatClumps::~EEFlatClumps	config/rmap/classes.tsv: what the deleting destructor calls
@@ -31,10 +41,24 @@
 1000922a	func	EELandClumps::IsFree	our name: slot 6, as in EEClumps
 10009265	func	EELandClumps::AddTile	our name: slot 8, as in EEClumps
 1000931d	func	EELandClumps::AddClump	our name: slot 9, as in EEClumps
+10009488	func	?insert@?$vector@URandomMapClump@@V?$allocator@URandomMapClump@@@std@@@std@@QAEXV?$vector_iterator@URandomMapClump@@PAU1@AAU1@@2@IABURandomMapClump@@@Z	called by the resize (10009399) and what the push_back (10009379) comes to; elements of 12 bytes
 100099aa	func	EETreeClumps::EETreeClumps	config/rmap/classes.tsv: stores the vtable, returns this
 10009b08	func	??_GEETreeClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
 10009b24	func	EETreeClumps::~EETreeClumps	config/rmap/classes.tsv: what the deleting destructor calls
 10009b41	func	EETreeClumps::IsAvailable	our name: slot 2, as in EEFlatClumps
 10009bf7	func	EETreeClumps::AddTile	our name: slot 8, as in EEClumps
+10009cb0	func	?insert@?$vector@URandomMapResource@@V?$allocator@URandomMapResource@@@std@@@std@@QAEXV?$vector_iterator@URandomMapResource@@PAU1@AAU1@@2@IABURandomMapResource@@@Z	what the push_back (10009c40) comes to; elements of 16 bytes
 1000a121	func	HMUFractal::GenerateFractalValue	slot 2 of HMUFractal (RTTI): overrides U2DFractal::GenerateFractalValue, an export of lle
 1000a367	func	??_GHMUFractal@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
+10011619	func	?insert@?$vector@URandomMapUnit@@V?$allocator@URandomMapUnit@@@std@@@std@@QAEXV?$vector_iterator@URandomMapUnit@@PAU1@AAU1@@2@IABURandomMapUnit@@@Z	what the push_back (100103fe) in FUN_10013db2 comes to; elements of 24 bytes, as RandomMapUnit
+100118a3	func	?insert@?$vector@URandomMapTerrain@@V?$allocator@URandomMapTerrain@@@std@@@std@@QAEXV?$vector_iterator@URandomMapTerrain@@PAU1@AAU1@@2@IABURandomMapTerrain@@@Z	what the push_back (1001043e) in FUN_1000dfb6 comes to; elements of 128 bytes
+10011b32	func	?insert@?$vector@URandomMapForest@@V?$allocator@URandomMapForest@@@std@@@std@@QAEXV?$vector_iterator@URandomMapForest@@PAU1@AAU1@@2@IABURandomMapForest@@@Z	what the push_back (100104a2) in FUN_1000dfb6 comes to; elements of 24 bytes
+10011dc6	func	?insert@?$vector@URandomMapHerd@@V?$allocator@URandomMapHerd@@@std@@@std@@QAEXV?$vector_iterator@URandomMapHerd@@PAU1@AAU1@@2@IABURandomMapHerd@@@Z	what the push_back (100104d2) in FUN_1000dfb6 comes to; elements of 20 bytes; the same code as ?insert@?$vector@URandomMapWall@@V?$allocator@URandomMapWall@@@std@@@std@@QAEXV?$vector_iterator@URandomMapWall@@PAU1@AAU1@@2@IABURandomMapWall@@@Z, which the linker folds (its push_back 1001041e)
+10012072	func	?insert@?$vector@VUString@@V?$allocator@VUString@@@std@@@std@@QAEXV?$vector_iterator@VUString@@PAV1@AAV1@@2@IABVUString@@@Z	what the push_back (10010537) comes to; elements of 12 bytes
+10012b1f	func	?insert@?$vector@KV?$allocator@K@std@@@std@@QAEXV?$vector_iterator@KPAKAAK@2@IABK@Z	what the push_back (10003fe2) in FUN_10015a2c comes to; elements of 4 bytes; the same code as ?insert@?$vector@JV?$allocator@J@std@@@std@@QAEXV?$vector_iterator@JPAJAAJ@2@IABJ@Z, ?insert@?$vector@MV?$allocator@M@std@@@std@@QAEXV?$vector_iterator@MPAMAAM@2@IABM@Z, ?insert@?$vector@PAVEEFlatClumps@@V?$allocator@PAVEEFlatClumps@@@std@@@std@@QAEXV?$vector_iterator@PAVEEFlatClumps@@PAPAV1@AAPAV1@@2@IABQAVEEFlatClumps@@@Z, ?insert@?$vector@PAVEELandClumps@@V?$allocator@PAVEELandClumps@@@std@@@std@@QAEXV?$vector_iterator@PAVEELandClumps@@PAPAV1@AAPAV1@@2@IABQAVEELandClumps@@@Z, which the linker folds
+1001a7b0	data	gLines	our name: the vector of numbers whose last one every message is given; nothing fills it
+1001a7c8	data	gFiles	our name: the vector of UStrings whose last one every message is given; nothing fills it
+1001a7d8	data	gConditions	our name: the vector of numbers that FUN_1000dfb6 tests and changes at #if, #else and #endif
+1001a884	data	gIsPrintingErrors	our name: the byte tested before each message is printed
+1001a888	data	gUserKeyword	our name: called by FUN_1000dfb6 for a keyword it doesn't know, if it's set
+1001a88c	data	gUserFunction	our name: called by FUN_1000bbce for a function it doesn't know, if it's set

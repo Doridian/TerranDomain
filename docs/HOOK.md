@@ -69,7 +69,34 @@ Ours use the original's functions, variables, vtables and imports by name.
 6. what the original has at the same place in a function that matches. That is
    how the template members, operators `new[]` and `delete[]` and other things
    no table names are found. If one name of ours stands at two addresses this
-   way, `make hook` says so: a name is wrong somewhere.
+   way, `make hook` says so, unless both have the same code and call the same
+   functions: the linker kept two copies of some. Otherwise a name is wrong
+   somewhere, or stands for two things: `lle`'s `insert` of `map<U32, U32>` is
+   also `multimap`'s, which differs. There the one that our named functions call
+   goes first, `multimap`'s; `map`'s is only called by the original's own
+   `operator[]`. An equivalent that calls it directly would get the wrong one;
+7. the same for a function of ours that is found by 6 and matches there;
+8. what an equivalent has in a run of instructions that is the same on both
+   sides. It has to be confirmed.
+
+6 to 8 are `tools/learn.py`; `make difftest MOD=ee` uses it, too. An
+equivalent's runs pair the wrong things now and then (17 of 517), so 8 counts
+only if:
+
+- a function whose body we have matches the original's at that address;
+- a container's member that is only declared is called in the same order in
+  every equivalent that has it, and the address is that of another instance of
+  the member, or has much the same code as one, or isn't known as anything else;
+- a variable starts with the same bytes and is used as often.
+
+The check on that: asked for the names that are known for certain, without
+being told them, 8 confirmed 416 (`ee` 18, `lle` 315, `rmap` 83), all of them
+right, and none of the 17. The hook repeats a part of it each time: a name
+for which an equivalent says something else isn't used, and is reported.
+
+What it can't confirm needs a line in `symbols.tsv`, with the mangled name. If
+the linker folded several into one address, one is the name and the evidence
+lists the others: "the same code as X, Y, which the linker folds".
 
 What's left is linked against `msvcrt.lib`, which is the same DLL.
 

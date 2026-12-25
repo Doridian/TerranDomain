@@ -33,9 +33,11 @@ from typing import NamedTuple, TypedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fcompare  # noqa: E402    ($TD_MODULE decides whose: only cmd_place uses that)
+import learn  # noqa: E402
 import match  # noqa: E402
 import modules  # noqa: E402
 import symbols  # noqa: E402
+from learn import DIR32, REL32, static_scope  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -45,7 +47,6 @@ VC6 = ROOT / "tools" / "vc6.sh"
 OUR_FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD"]
 LIBS = ["msvcrt.lib", "kernel32.lib", "user32.lib"]
 STATUS = ("match", "equiv", "fix")
-REL32, DIR32 = 0x14, 0x06
 JUMP = 5            # jmp rel32
 
 
@@ -197,8 +198,9 @@ class Facts(TypedDict):
     vtables: dict[str, int]         # by mangled name, from config/<module>/classes.tsv
     sizes: dict[str, int]           # of functions, by address (JSON's keys are strings)
     probes: dict[str, int]          # a call, or a vtable's slot: what it calls or holds (0: neither)
-    learned: dict[str, int]         # see learn()
+    learned: dict[str, int]         # see tools/learn.py
     conflicts: list[str]
+    checked: int                    # names that the equivalents gave right (tools/learn.py)
     functions: list[Placed]
 
 
@@ -211,11 +213,12 @@ def cmd_place(args: argparse.Namespace) -> None:
     import pefile
     exe.pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     functions: list[Placed] = []
-    learned: dict[str, int] = {}
-    conflicts: list[str] = []
+    learner = learn.Learner(exe)
+    known = equivalents(args.module)
     by_name = {s.name: s.address for s in symbols.load() if s.kind == "func"}
     for path in args.objects:
         obj = fcompare.Coff(path)
+        learner.add_object(obj, path)
         for fn in obj.functions():
             plain = fcompare.plain(fn.name)
             addr = exe.exported.get(fn.name) or exe.exported.get(plain) or by_name.get(fn.name) or by_name.get(plain) \
@@ -227,10 +230,16 @@ def cmd_place(args: argparse.Namespace) -> None:
                 verdict = fcompare.compare(obj, fn, exe, addr)[0]
                 static = any(s.name == fn.name and s.sec == fn.sec and s.cls == 3 for s in obj.symbols.values())
                 functions.append(Placed(symbol=static_scope(path) * static + fn.name, name=plain, address=addr, verdict=verdict))
+                body = learn.Body(obj, fn, static_scope(path))
+                learner.known[functions[-1]["symbol"]] = addr
                 if verdict == "match":
-                    learn(obj, fn, exe, addr, static_scope(path), learned, conflicts)
+                    learner.matching(body, addr)
+                elif addr in known and verdict != "reloc":
+                    learner.equivalents.append((body, addr))
     names = {s.name: s.address for s in symbols.load()}
     names.update({n: names[to] for n, to in exe.folded.items() if to in names})
+    learner.known.update(exe.exported)
+    learner.suggest()
     probes: dict[str, int] = {}
     for p in load_probes(args.module):
         code = exe.read(p.site, JUMP)
@@ -244,34 +253,7 @@ def cmd_place(args: argparse.Namespace) -> None:
                  for i in d.imports if i.name},
         exports=exe.exported, names=names, vtables=vtables(args.module),
         sizes={str(a): s for a, s in exe.sizes.items()}, probes=probes, functions=functions,
-        learned=learned, conflicts=conflicts)))
-
-
-def static_scope(path: str | Path) -> str:
-    """What sets a static name of one object apart from another's."""
-    return Path(path).stem + "|"
-
-
-def learn(obj: fcompare.Coff, fn: fcompare.Function, exe: fcompare.Exe, addr: int, scope: str,
-          learned: dict[str, int], conflicts: list[str]) -> None:
-    """Where the original has what a matching function of ours uses: the
-    original's bytes say it at the same place. For names config/ doesn't have
-    (template members, vtables of templates, operator new[])."""
-    sec = obj.sections[fn.sec - 1]
-    for at, (i, typ) in sec.relocs.items():
-        s = obj.symbols.get(i)
-        if not s or not fn.start <= at < fn.end or typ not in (REL32, DIR32) or s.cls not in (2, 3, 105) \
-                or re.match(r"\$|\.|\?\?_C@|__real@", s.name) or (s.sec == fn.sec and s.cls == 3):
-            continue
-        value = struct.unpack("<I", exe.read(addr + at - fn.start, 4))[0]
-        if typ == REL32:
-            value += addr + at - fn.start + 4
-        else:
-            value -= struct.unpack_from("<I", sec.data, at)[0]
-        value &= 0xFFFFFFFF
-        name = scope + s.name if s.cls == 3 else s.name
-        if learned.setdefault(name, value) != value:
-            conflicts.append(f"{s.name} is {value:08x} in {fn.name}, {learned[name]:08x} elsewhere")
+        learned=learner.learned, conflicts=learner.conflicts, checked=learner.right)))
 
 
 def vtables(mod: str) -> dict[str, int]:
@@ -564,6 +546,9 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
         else:
             left.append(f"{a:08x} {hooked[a].name}: {size} bytes, with no room for a jump")
             del hooked[a]
+    if verbose:
+        print(f"hook: {mod.name}: the equivalents name {f['checked']} functions and variables that are known otherwise, "
+              "and agree but for what is said next")
     for line in f["conflicts"]:
         print(f"hook: {mod.name}: a name for two things of the original's: {line}")
     for line in dict.fromkeys(left):
