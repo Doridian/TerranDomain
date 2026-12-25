@@ -333,6 +333,13 @@ What has made VC6's output match:
   the temporary's address is computed again: `s != ';'` compares with a
   `UString` that has room for 59 characters (`lle:1001c2a6`).
 - **Template members outside the class** aren't inlined.
+- **The library's trees have a base** with the comparison and the allocator, which
+  gets the one by reference and the other by value (`tree_base` in
+  `src/dinkum/tree.inl`, `lle:100446ce`). Seven copy constructors of maps matched with it.
+- **A local that's declared and then assigned** isn't one that's initialized
+  (`GE3DPoint start; start = line.GetStart();`, `lle:10041642`), and
+  adding to a point's members isn't adding to two floats (`lle:10041246`).
+- **A result in a local before a `sqrt`** decides what's popped first (`lle:10041acb`).
 - **`fistp` of a float** is inline assembly in the original (`UFloat.h`):
   casts call `_ftol`.
 - **A function that ends with a call** of one that doesn't return ends there

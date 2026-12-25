@@ -103,6 +103,13 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | tcp:10002269 (`MakeServerSocket`) | Shuts the plug-in down and starts it again, with the locks a searching thread may be using | code |
 | tcp:10002ec6 (`FindGames`) | Doesn't close its second socket when it fails, for one because port 33334 is taken: the searcher leaks one each second | code |
 | tcp:`NPIMAcceptForXfer` | Finds a file connection's player by address only: of two behind the same one, the first gets both | code |
+| lle:1003cd4d (`GETerrainMesh::UpdateVisibleTerrain`) | Nothing checks how much is in view: more than 101 points in x or y, 12000 triangles of ground or 5000 of water are written past their arrays ([ENGINE.md](ENGINE.md)) | code |
+| lle:1003cd4d | Which of two neighbouring textures fades into the other goes by the textures' addresses, so it can change from one start to the next | code |
+| lle:1003c71d (`GETerrainMesh::DoesLineIntersectTile`) | Divides a tile into triangles from the upper left to the lower right, `GetMeshZ` (1003b6ac) from the lower left to the upper right: on uneven ground a line meets another surface than units stand on | code |
+| lle:100061b6 (`GETextureSet::GetTextureIndices`) | Gives only the column, never the row | code |
+| lle:10041048 (`U2DPolygon::Contains`) | Compares each corner with the one before as seen from the point, not with the point. Convex hulls have their own | code |
+| lle:10041642 (`U2DConvexHull`'s scan) | Rounds 0 and whole negative numbers down to the tile below, so a view that ends exactly there has one more row | code |
+| lle:100429de (`U2DGrahamsAlgorithm`'s scan) | With the same point twice in a list said to be valid, reads and writes before its stack. The game's only caller says it isn't valid | seen (`make difftest`) |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,

@@ -393,6 +393,107 @@ moved and lit on the processor included, is `dx7`'s, and the table in "Drawing
 the same picture" holds for both. In a skirmish loaded from the same saved
 game, their pictures (1024x768) differ in under 0.1% of the pixels.
 
+Terrain's functions: `TransformToCamera` (dx7:10007204), `Light` (10006d19),
+`Draw(GETerrainMesh &...)` (10004dcc), `DrawWater` (10006a87), `DrawGridLines`
+(100057fb), `DrawTerrainGrid` (10005d04) and `DrawTerrainHighlight` (10006137);
+what they do is under Terrain.
+
+## Terrain
+
+`GETerrainMesh` (`src/lle/GETerrainMesh.h`) is the ground and the water in one
+object of 1.5 MB, most of it the triangles and vertices of what's in view. A
+game has one. The renderer's side is read in `dx7`, not decompiled.
+
+### The map
+
+- A diamond in x and y, for the camera looks along y at a map that's turned by
+  45 degrees: `CreateFlatMesh(width, height)` (lle:1003918d) makes width + height
+  rows of tiles, each with its first x and its length. The edges are at constant
+  x + y and y - x. A tile is 1 by 1; points are the tiles' corners.
+- A point has a height, a colour (a place in a table of 256) and a normal, one
+  of `GEVector`'s quantized ones. `ComputeVertexNormal` makes it of the eight points around.
+- A tile has a texture set, how many units see it, and a byte for the water:
+  whether there is any, and which corners are at the shore (`ComputeShorelines`,
+  lle:10038e18, from the eight tiles around).
+- The colour of the ground is a fractal's (`U2DFractal`, 64 by 64 and repeated,
+  roughness 10.5, its seed saved with the map): it picks one of the terrain's set of
+  colours. Below the water, the depth picks one of the water's
+  (`SetColorSet`, `SetWaterColorSet`).
+
+### What the simulation takes
+
+These have to stay the same to the bit, and are tested so (`make difftest`):
+
+| function | what |
+| --- | --- |
+| `GetMeshZ` (lle:1003b6ac) | the height anywhere: a tile is two triangles, divided from its lower left to its upper right |
+| `GetMeshNormal` (lle:1003b584) | the four corners' normals, by distance |
+| `Intersects` (lle:1003be69) | a line and the ground, tile by tile. Its triangles (`DoesLineIntersectTile`, lle:1003c71d) are divided from the upper left to the lower right: the other way than `GetMeshZ`'s and than the drawn ones |
+| `GetClosestTile` (two) | a line's or a point's place on the map, moved in from beyond the edges |
+| `GetZ`, `SetZ`, the tiles' getters | inline in the original's header, so they're also in `ee`'s code |
+
+All else is for the eye. Two things cross the line: `UpdateFogOfWar` gets its
+counts from the simulation's `ReferenceTile` and `DereferenceTile` but writes only
+to the vertices, and `GetVisibileWaterTilePercentage` is about the view.
+
+### A frame, on the CPU
+
+1. `UpdateVisibleTerrain` (lle:1003cd4d) starts anew every frame. The camera's
+   volume gives eight points; their convex hull on the plane z = 0 (`U2DConvexHull`)
+   is walked edge by edge and gives the first and last tile of each row
+   (`GetTileRowsInVolume`, lle:1003c154). Heights aren't looked at.
+2. For each tile, up to five passes of two triangles (one at the map's edges),
+   put into a list per texture:
+   - an opaque one with the texture that's first in memory (the lowest address)
+     among its own and those of its neighbours to the left, below and below left;
+   - then a blended one for each of these four that has another texture, with
+     an opacity of 0 or 1 at each corner. That's all the blending there is: a
+     tile's texture fades out over the tiles to the right and above. Which one is
+     under the others is up to where the textures were allocated.
+3. A texture set has columns and rows of textures, each over n by n tiles
+   (`mTextureTileCoverage`). The coordinates are (x mod n) / n, with 1 in place of 0 at the far
+   side. There's no level of detail: one tile is two triangles at any distance.
+4. Water is a separate list: two triangles for a tile that has some, opacity 0.5
+   and 0 at the shore's corners, each tile with one of the set's images.
+5. Beyond the map's edges, black triangles go on to the rear clipping distance
+   (`Generate*EdgePolygons`, `Generate*Corner*`), from the points at the edge down.
+6. `UpdateFogOfWar` gives each point the sum over its four tiles of 0.25 where
+   somebody sees it now, 0.125 where somebody once has: the colour is multiplied
+   by it. So the fog is as fine as the tiles, and changes at once.
+7. The renderer's `TransformToCamera` (dx7:10007204) and `Light` (dx7:10006d19) go through every
+   visible point: the camera's matrix, the clipping planes, and for each of up to
+   eight directional lights max(0, normal * -direction), times the point's
+   colour. The results are single colours at the points; the card gets transformed
+   lists of 0x24 bytes a vertex (dx7:10006789) and a texture at a time.
+
+The limits are 101 by 101 visible points, 12000 triangles of ground and 5000 of
+water, and nothing checks them: a farther view needs larger arrays first, or none.
+For a remaster the whole map can be in one static vertex buffer, with the fog, the
+texture sets and the blending done in a shader from small textures of a texel per tile;
+the arrays above are only between `lle` and the renderer.
+
+### Water, and space
+
+- **The level is z = 0, everywhere.** It isn't stored: a point is under water when
+  its z is less than 0 (lle:1003c5a0, dx7:10007204), and the surface is drawn around 0.
+- **The look is the whole map's.** `SetGlobalWaterState` (lle:1003c5a0) takes one
+  texture set, one set of colours, one speed and one depth. The renderer has one
+  amplitude, one speed and one wave height for all of it.
+- **A tile only says water or not** (and its shores): one byte, of which bits 0 to 4
+  are used, saved with the map ([FORMATS.md](FORMATS.md)). Bits 5 to 7 are free, but
+  the original's `GetIsWaterTile` takes any value but 0 for water.
+- The images are the texture set's textures, in a pattern of 33 by 33 random
+  places (seed 1). `UpdateWaterAnimation` moves every tile on by one image each
+  `mWaterFrameTime` ms.
+- The waves are the renderer's: the surface's points go up and down by a sine of x * y and the
+  time, and so does the ground more than 0.5 under water, a little.
+
+Space as a kind of its own beside water needs a kind per tile (or per body) in
+place of that one state: its own texture set, colours, waves (none) and opacity,
+and with them a list of materials for each kind, as `mWaterMaterials` is one for
+all. Heights needn't change if space keeps z < 0 for its ground; what `ee` asks of
+"water" (who may go there) is a question for `ee`'s terrain types.
+
 ## Models: what's used
 
 `src/lle/GEModel*.cpp` has everything of `GEModel`. Files of version 1.3 (11
