@@ -378,6 +378,9 @@ def cmd_check(args: argparse.Namespace) -> None:
         ran = sum(1 for v in counts.values() if v)
         if d:
             bad.append(rec)
+            for run in (ours, original):        # what comes next plays it again, over these
+                if run.hashes.exists():
+                    shutil.copy(run.hashes, run.hashes.with_suffix(".differs"))
             print(f"{rec.path.stem}: DIFFERS after tick {d.tick}: {d.what}")
             fields(rec, pool, d.tick)
         else:

@@ -520,7 +520,8 @@ void EEPhysics::replay_take()
         else
             ((UReferenceCounter *)m)->Dereference();
     }
-    lock->Leave();
+    // The lock stays ours until our tick is in: the server's thread could put
+    // one of its own before it, of 44 ticks a second.
     U32 ticks = TICKS_PER_CT;
     for (; g_next < g_orderCount && g_orders[g_next].tick <= g_ticks && count < 1024; g_next++) {
         NEMessage *m = NEMessage::ConvertMemoryToMessage(g_orders[g_next].bytes);
@@ -536,8 +537,10 @@ void EEPhysics::replay_take()
             ticks = g_granted;
         g_granted = ticks == g_granted ? 0 : min(g_granted - ticks, 4 * TICKS_PER_CT);
     }
-    if (!ticks && !count && !taken)
+    if (!ticks && !count && !taken) {
+        lock->Leave();
         return;
+    }
     unsigned char bytes[11] = { 0, PHYSICS_TICK, 0xff, 0xff };
     *(U32 *)(bytes + 4) = count;
     bytes[8] = (unsigned char)ticks;
@@ -550,6 +553,7 @@ void EEPhysics::replay_take()
             export_order(due[i]);
         queue(this, due[i]);
     }
+    lock->Leave();
     FUN_005470b0();
     DAT_0091984c->mExecuted = executed + taken;     // the server counts its own
 }
