@@ -157,12 +157,36 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h` | a player: the engine's part is written, the game's declared |
-| `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written but for `EEActiveGroup`'s 005db641 and 005dd463 |
-| `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
-| `EEPPatrolGroup.h` | the flags of a patrol. Written |
-| `EEUnitGoal.h`, `EEGoalQueueContainer.h` | what a unit is to do: base class and queue |
+| `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |
 | `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300` |
 | `EEMap.h`, `RTSTile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles |
+
+### What a unit is to do
+
+A goal, `EEUG<what>`, is an order with all it needs: target, place, who does it. A unit has
+queues of them (`EEComplexUnit::mGoalQueues`), and `mCurrentGoal` is the first of the one in
+use. The goal doesn't act by itself. The unit's script ([UNITAI.md](UNITAI.md)) does, and calls three of its functions:
+
+- `FUN_0060ab08`, what a new state does (`kStateGatherResource` ...), a `switch` that
+  passes what it doesn't know to the base;
+- `FUN_0062871e`, whether a trigger is true (`kTriggerResourceInRange` ...), the same way;
+- `FUN_0060d7a5`, a tick of the work itself: gathering, building.
+
+Ids of states and triggers are in `UnitAIWords.h`. Others every goal has: `FUN_0060a9cf` a
+copy, `FUN_006283f8` where to go for it, `FUN_0060b931` a unit was replaced by another (an
+upgrade), `FUN_006285c3`, `FUN_0060b3ee` and `FUN_006286af` load, find the units by their ids afterwards, and save,
+`FUN_0060aa2a` its part of the checksum, `FUN_0060aa52` and `FUN_0060aaa1` texts for the
+debug view. A goal holds a reference to each unit it names.
+
+`EEUGLoadGarrison` and `EEUGLoadTransport` derive from `EEUGLoadContainer`, the others from
+`EEUnitGoal`. Not written: `EEUGExplore`'s search for its next tile (`0060eda9`), which needs
+the path finder's classes. The messages that give goals mostly make an
+`EEActiveGroup` of the selected units first.
+
+`tests/ee/Goals.cpp` tests those that don't match. **To test a function whose callees aren't
+written**, `Replace` puts a jump at the callee's address to one of ours that notes its
+arguments and answers at random: both sides call it, so what's compared is the function
+alone and the order of its calls.
 
 `ee:00918300` to `00918eb0` is one object, the `EEWorld`. So an address in it,
 `009183bc` or `00918e84`, isn't a variable but a member: `mMap`, `mOwnPlayer`.
@@ -225,3 +249,8 @@ Besides what DECOMPILING.md lists:
 - **`rep stosd`** is a loop of zeroes; `memset` stays a call.
 - **Element types don't show** where a container's functions are only called:
   take them from the size that is allocated or copied.
+- **A `switch` that gives a bool**, with shared ends `mov al, 1` and `xor al, al` and a plain
+  `sete al` in other cases: `bool result;` without a value, `if (c) result = true; else result
+  = false; break;` in each case, and one `return result;`.
+- **A call where ours is inline**, and all registers after it differ: declare the callee without its
+  body for a moment. If it matches then, only the inliner's budget differs; say so in `equiv.tsv`.

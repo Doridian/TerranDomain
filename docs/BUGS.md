@@ -136,3 +136,7 @@ which multiplayer between the original and a port would have to keep.
 | ee:005f70a3 (dividing a group for its path) | Goes through the submarines with an iterator compared with the end of the aircraft's list | code |
 | ee:005f670a (a group's search) | Lets go of the path request it got, and only then tests whether it got one | code |
 | ee:005f93f3 (the area of a selection) | Means to take the area most of the units are in, but compares pairs whose first part is the area: it gets the one with the highest number | code, `make difftest` |
+| ee:0060cdcf (`EEUGBuildRepair`, whether someone is in the way of a building) | Keeps the answer for the last tile only: units on the others don't count | code |
+| ee:006286af's version of `EEUGExplore` | Saves an empty list of the tiles that can't be reached, so a loaded explorer tries them again | code |
+| ee:006285c3's version of `EEUGAttackUnit`, 00613a5c (`EEUGLoadContainer`'s save) | An error in reading the target's id, or in writing any passenger's but the last, is lost with the next result | code |
+| ee:0060aaa1's versions of `EEUGCastCalamity`, `EEUGHealUnit` and `EEUGLoadContainer` | Texts for the debug view: five values for three places; a share as a percentage without multiplying by 100; a first line that is made and never added | code |

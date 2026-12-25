@@ -23,39 +23,39 @@
 0060b5cb	EEUGAttackUnit::FUN_0062871e	read	one jump there is a setne, and which copy of the shared `return false` stays
 0060bad0	EEUGBuildRepair::EEUGBuildRepair	read	the loop to the first part tests at its end in the original, at its start in ours; the constant 0.5 is loaded once in the original, added from memory twice in ours
 0060bc54	EEUGBuildRepair::FUN_0060bc54	read	the order in which a tile's address and the unit's x are loaded before they are compared
-0060bf56	EEUGBuildRepair::FUN_0060bf56	read	registers: 1 is loaded for each of the two maxima in the original, kept in ebx in ours, and with it another stack slot; same operations in the same order
-0060c407	FUN_0060c407	read	inlining: GE2DPoint's constructor is called for the middle in the original, inline in ours, and with it other stack slots; everything else is the same
-0060ca22	EEUGBuildRepair::FUN_0060ca22	read	the flag is read before the player in the original, after it in ours, and with it other registers
+0060bf56	EEUGBuildRepair::FUN_0060bf56	tested	registers: 1 is loaded for each of the two maxima in the original, kept in ebx in ours, and with it another stack slot; same operations in the same order
+0060c407	FUN_0060c407	tested	inlining: GE2DPoint's constructor is called for the middle in the original, inline in ours, and with it other stack slots; everything else is the same
+0060ca22	EEUGBuildRepair::FUN_0060ca22	tested	the flag is read before the player in the original, after it in ours, and with it other registers
 0060cc3a	EEUGBuildRepair::FUN_0060b3ee	read	the constant 0.5 is loaded once in the original, added from memory twice in ours
 0060ced6	EEUGBuildRepair::FUN_0060ced6	read	inlining: for the last units[i] the original has vector's begin() inline, ours calls it, and with it other stack slots; same calls and tests in the same order
 0060d12a	EEUGBuildRepair::FUN_0060d12a	read	stack slots and where the count of units is stored; same calls and tests in the same order
-0060d36c	EEUGBuildRepair::FUN_0060d36c	read	registers: the building is in edi and the goal in esi in the original, the building on the stack in ours; same calls and tests in the same order
-0060d4fd	EEUGBuildRepair::FUN_0062871e	read	registers, and where the results of two triggers are joined; same calls and tests for each trigger
-0060d759	EEUGBuildRepair::FUN_0060b931	read	registers: the NULL is in eax in the original, in edx in ours
+0060d36c	EEUGBuildRepair::FUN_0060d36c	tested	registers: the building is in edi and the goal in esi in the original, the building on the stack in ours; same calls and tests in the same order
+0060d4fd	EEUGBuildRepair::FUN_0062871e	tested	registers, and where the results of two triggers are joined; same calls and tests for each trigger
+0060d759	EEUGBuildRepair::FUN_0060b931	tested	registers: the NULL is in eax in the original, in edx in ours
 0060d7a5	EEUGBuildRepair::FUN_0060d7a5	read	stack slots, and the order of the factors of the time that's left: the work's time first in the original, the part that's missing first in ours
 0060ea58	EEUGCastCalamity::FUN_0062871e	read	register choice: two variables are in each other's register
 0060f76d	EEUGGather::FUN_006283f8	read	the end of the buildings tried is read before the result of find in ours, after it in the original; everything else is the same
-0060fe7e	EEUGGather::FUN_0060fe7e	read	inlining: in the second loop the original calls vector's begin() for the tile's coordinates four times out of six, ours has all inline, and with it other stack slots; same calls and tests in the same order
+0060fe7e	EEUGGather::FUN_0060fe7e	tested	inlining: in the second loop the original calls vector's begin() for the tile's coordinates four times out of six, ours has all inline, and with it other stack slots; same calls and tests in the same order
 0061029e	EEUGGather::FUN_0061029e	read	the time is read from memory after the kind of resource is compared in the original, before it in ours
-006106f9	EEUGGather::FUN_006106f9	read	registers and inlining: the original calls FUN_006129b1 and vector's operator[] for the forest that ours has inline, ours has the tiles' operator[] inline that the original calls, and with it other registers; same calls, tests and stores in the same order
-00610a3d	EEUGGather::FUN_00610a3d	read	inlining: the original calls vector_iterator's operator+ for each unit, ours has it inline, and with it other stack slots; same calls, tests and stores in the same order
-00610bb6	EEUGGather::FUN_00610bb6	read	registers: the goal is in edi and the unit in esi in the original, the other way round in ours; everything else is the same
-00610e56	EEUGGather::FUN_00610e56	read	inlining: the original calls vector's begin() and vector_iterator's operator+ for the tiles, ours has more of them inline, and with it other registers; same calls and tests in the same order
+006106f9	EEUGGather::FUN_006106f9	tested	registers and inlining: the original calls FUN_006129b1 and vector's operator[] for the forest that ours has inline, ours has the tiles' operator[] inline that the original calls, and with it other registers; same calls, tests and stores in the same order
+00610a3d	EEUGGather::FUN_00610a3d	tested	inlining: the original calls vector_iterator's operator+ for each unit, ours has it inline, and with it other stack slots; same calls, tests and stores in the same order
+00610bb6	EEUGGather::FUN_00610bb6	tested	registers: the goal is in edi and the unit in esi in the original, the other way round in ours; everything else is the same
+00610e56	EEUGGather::FUN_00610e56	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the tiles, ours has more of them inline, and with it other registers; same calls and tests in the same order
 00611065	EEUGGather::FUN_00611065	read	the point is copied from the waypoint with mov in the original, with fld in ours
-00611420	EEUGGather::FUN_0062871e	read	registers: the result is in bl, which is the zero it compares with, too, in the original, on the stack in ours; same calls and tests for each trigger
-00611801	EEUGGather::FUN_0060d7a5	read	registers: the goal is in edi and the unit in esi in the original, the other way round in ours, and EEGameVariant::Get is inline in ours; same calls, tests and stores in the same order
+00611420	EEUGGather::FUN_0062871e	tested	registers: the result is in bl, which is the zero it compares with, too, in the original, on the stack in ours; same calls and tests for each trigger
+00611801	EEUGGather::FUN_0060d7a5	tested	registers: the goal is in edi and the unit in esi in the original, the other way round in ours, and EEGameVariant::Get is inline in ours; same calls, tests and stores in the same order
 0061296a	EEAIContinentManager::FUN_0061296a	read	the first area is kept as 16 bits in the original, as 32 in ours; the comparison is of 16 bits in both
 00612c2f	EEUGHealUnit::FUN_00612c2f	read	the range is multiplied with two loads and fmulp where ours has one and fmul
 00612ef8	EEUGHealUnit::FUN_0060d7a5	read	two loads the other way round and their registers
 00613080	??0EEUGLoadContainer@@QAE@EPAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z	read	the vector's constructor without an allocator is one of its own there, ours has the parameter; two pushes earlier
 006132b4	EEUGLoadContainer::FUN_006283f8	read	one of two copies of a tile is called (ee:0040d29d), ours are both inlined, and the registers follow; with that call written out it matches byte for byte
 006134ec	EEUGLoadContainer::FUN_0060aa2a	read	two terms of the sum the other way round
-00614203	EEUGLoadGarrison::FUN_00614203	read	arguments go through a register or not, and the flag is cleared an instruction later
+00614203	EEUGLoadGarrison::FUN_00614203	tested	arguments go through a register or not, and the flag is cleared an instruction later
 006148d4	EEUGLoadTransport::FUN_0061416e	read	a sum of two floats the other way round
 00615867	EEUGPatrol::FUN_0060b3ee	read	the original has the failure's assignments twice, ours jumps to the first
 00615a1f	EEUGUnloadTransport::EEUGUnloadTransport	read	registers of the transport's two loads
 00615c87	EEUGUnloadTransport::FUN_00615c87	read	the result is set in eax rather than al
-00615e6a	EEUGUnloadTransport::FUN_00628690	read	the vector's operator+ is called, ours is inlined
+00615e6a	EEUGUnloadTransport::FUN_00628690	tested	the vector's operator+ is called, ours is inlined
 00615f99	EEUGUnloadTransport::FUN_00615f99	read	a pop one instruction earlier
 00616255	EEUnit::FUN_00616255	tested	the last branch jumps to the first `return true` in the original, ours has its own; same tests in the same order
 0061648e	EEUnit::FUN_0061648e	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for each tile, ours has them inline, and with it other registers; same tests, tiles and order

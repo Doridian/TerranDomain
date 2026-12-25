@@ -209,7 +209,7 @@ def write_table(places: dict[str, int], objects: list[Path]) -> None:
         plain = fcompare.plain(name)
         original = exe.exported.get(fcompare.key(name), named.get(name, named.get(plain)))
         original = places.get(name, original)
-        if original is None and name.startswith("?"):       # before the address in its name: an override's is another's
+        if original is None and name.startswith("?"):       # before its name: an override has its base's
             original = exe.overrides.address(plain, name)
         if original is None and (m := re.search(r"(?:^|::)(?:FUN|DAT)_([0-9a-f]{8})$", plain)):
             original = int(m.group(1), 16)
