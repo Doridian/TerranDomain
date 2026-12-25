@@ -202,7 +202,8 @@ public:
     float GetUnknown428() const { return mUnknown428; }
     S32 GetField_2f0(S32 index) const { return index < 4 ? mField_2f0[index] : 0; }
 
-    static bool GetExists(U32 index) { return index < kUnitClassCount && DAT_009418a0[index] != NULL; }
+    bool IsGranary() const { return mIndex == 698 || mIndex == 52; }    // (our name)
+
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
     static std::vector<U32> DAT_00941890;                           // their indices, sorted by name
 

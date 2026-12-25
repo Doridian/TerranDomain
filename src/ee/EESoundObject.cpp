@@ -138,3 +138,8 @@ void EESoundObject::FUN_004d4aee()
     }
     DAT_008d1f70.Leave();
 }
+
+void EESoundObject::FUN_004d4a51()
+{
+    FUN_004d4a69(1.0f, 0.0f, 1.0f);
+}

@@ -21,6 +21,18 @@
 005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
 0060ad45	EEUGAttackUnit::EEUGAttackUnit	read	registers: the target is in ebx and the gate's part in edi in the original, the other way round in ours; same calls, tests and stores in the same order
 0060b5cb	EEUGAttackUnit::FUN_0062871e	read	the case of the moved enemy joins the shared `result = false` in ours, in the original it jumps to that of the first case; same tests in the same order
+0060bad0	EEUGBuildRepair::EEUGBuildRepair	read	the loop to the first part tests at its end in the original, at its start in ours; the constant 0.5 is loaded once in the original, added from memory twice in ours
+0060bc54	EEUGBuildRepair::FUN_0060bc54	read	the order in which a tile's address and the unit's x are loaded before they are compared
+0060bf56	EEUGBuildRepair::FUN_0060bf56	read	registers: 1 is loaded for each of the two maxima in the original, kept in ebx in ours, and with it another stack slot; same operations in the same order
+0060c407	FUN_0060c407	read	inlining: GE2DPoint's constructor is called for the middle in the original, inline in ours, and with it other stack slots; everything else is the same
+0060ca22	EEUGBuildRepair::FUN_0060ca22	read	the flag is read before the player in the original, after it in ours, and with it other registers
+0060cc3a	EEUGBuildRepair::FUN_0060b3ee	read	the constant 0.5 is loaded once in the original, added from memory twice in ours
+0060ced6	EEUGBuildRepair::FUN_0060ced6	read	inlining: for the last units[i] the original has vector's begin() inline, ours calls it, and with it other stack slots; same calls and tests in the same order
+0060d12a	EEUGBuildRepair::FUN_0060d12a	read	stack slots and where the count of units is stored; same calls and tests in the same order
+0060d36c	EEUGBuildRepair::FUN_0060d36c	read	registers: the building is in edi and the goal in esi in the original, the building on the stack in ours; same calls and tests in the same order
+0060d4fd	EEUGBuildRepair::FUN_0062871e	read	registers, and where the results of two triggers are joined; same calls and tests for each trigger
+0060d759	EEUGBuildRepair::FUN_0060b931	read	registers: the NULL is in eax in the original, in edx in ours
+0060d7a5	EEUGBuildRepair::FUN_0060d7a5	read	stack slots, and the order of the factors of the time that's left: the work's time first in the original, the part that's missing first in ours
 0060f76d	EEUGGather::FUN_006283f8	read	the end of the buildings tried is read before the result of find in ours, after it in the original; everything else is the same
 0060fe7e	EEUGGather::FUN_0060fe7e	read	inlining: in the second loop the original calls vector's begin() for the tile's coordinates four times out of six, ours has all inline, and with it other stack slots; same calls and tests in the same order
 0061029e	EEUGGather::FUN_0061029e	read	the time is read from memory after the kind of resource is compared in the original, before it in ours

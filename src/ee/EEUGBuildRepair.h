@@ -52,7 +52,7 @@ public:
 
     bool FUN_0060bc54(EEComplexUnit *unit);
     bool FUN_0060bd19(EEComplexUnit *unit);
-    bool FUN_0060bf56(EEComplexUnit *unit, bool);
+    S32 FUN_0060bf56(EEComplexUnit *unit, bool);
     void FUN_0060c0f5(EEComplexUnit *unit);
     void FUN_0060c129(EEComplexUnit *unit);
     bool FUN_0060c927(EEComplexUnit *unit);
@@ -62,7 +62,7 @@ public:
     bool FUN_0060ced6();
     bool FUN_0060d12a();
     void FUN_0060d36c(EEComplexUnit *unit);
-    bool FUN_0060d4d0(EEComplexUnit *unit);
+    void FUN_0060d4d0(EEComplexUnit *unit);
     void FUN_0060dab4(EEComplexUnit *unit);
     void FUN_0060e268(const GE2DPoint &center);                     // mTargetCenter
     void FUN_0060e284();                                            // mTargetLocation: the center

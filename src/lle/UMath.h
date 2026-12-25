@@ -76,6 +76,23 @@ inline S32 UMFloor(float value)
     return result;
 }
 
+// (Our name.)
+inline S32 UMCeiling(float value)
+{
+    S32 result;
+#ifdef PORT
+    result = lrintf(value);
+#else
+    __asm {
+        fld value
+        fistp result
+    }
+#endif
+    if ((float)result < value)
+        result++;
+    return result;
+}
+
 inline U32 UMFloorUnsigned(float value)
 {
     U32 result;

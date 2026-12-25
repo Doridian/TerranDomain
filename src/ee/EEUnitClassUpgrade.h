@@ -65,6 +65,7 @@ public:
     float GetAttack() const { return mAttack; }
     float GetLeadership() const { return mLeadership; }
     float GetRange() const { return mRange; }
+    float GetUnknown94() const { return mUnknown94; }
     float GetLineOfSight() const { return mLineOfSight; }
     float GetSpeed() const { return mSpeed; }
     float GetPerSpeed() const { return mPerSpeed; }

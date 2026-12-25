@@ -7,9 +7,19 @@
 
 class UWideString;
 
+// one of its windows
+class Class_0060bd19 {
+public:
+    unsigned char mUnknown0[0x5df];
+    bool mUnknown5df;                           // 5df it's to be filled anew
+};
+
 class EEUIManager {
 public:
     void FUN_0065c6a9(const UWideString &text, S32, S32, S32, S32);     // a message box
+
+    unsigned char mUnknown0[0x12c];
+    Class_0060bd19 *mUnknown12c;                // 12c
 };
 
 #endif

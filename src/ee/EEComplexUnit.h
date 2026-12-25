@@ -108,6 +108,16 @@ public:
         if (mUnknown2b8 != time)
             mUnknown2b8 = time;
     }
+    void SetUnknown27c(S32 time)
+    {
+        if (mUnknown27c != time)
+            mUnknown27c = time;
+    }
+    void RemoveBuilder()                                            // (our name)
+    {
+        if (mUnknown274 > 0)
+            mUnknown274--;
+    }
     void SetPhysicsAction(U32 action)
     {
         if (mCurrentPhysicsAction != action)
@@ -139,6 +149,8 @@ public:
     EETown *FUN_005ecb95();                                         // the town it's in, or the nearest
     void FUN_005efc8e();                                            // finds mUnknown1ec
     void FUN_005efcf0(S32 state);                                   // puts it in a state of its script
+    void FUN_005ec237();                                            // it shows its tile to its player
+    void FUN_005eff65(bool, bool, bool);                            // it's built
     void FUN_005efd6d(U32 animation, S32 time, bool);
     void FUN_005eff14(EEUnit *unit);                                // mUnknown1fc
     void FUN_005eff37(EEUnit *unit);                                 // mUnknown20c

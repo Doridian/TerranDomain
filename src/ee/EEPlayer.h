@@ -30,7 +30,6 @@ class EEHerd;
 class EEPPatrolGroup;
 class EESavedGroup;
 class EESelectedGroup;
-class EETechnology;
 class EETechTree;
 class EETechTreeNode;
 class EETown;
@@ -69,9 +68,6 @@ public:
     virtual void FUN_00559db2(RTSUnit *unit);
     virtual S32 FUN_0055b25c(RTSUnit *unit, U32 major, U32 minor, FSFile &file);
     virtual void FUN_0055473f(EEUnitClass *unitClass, S32 improvement, float share);    // gives back its cost
-    bool FUN_00554e85(EEUnit *unit, bool isAdding);                 // selects a unit: whether there's room for more
-    void FUN_00559850(EEPPatrolGroup *group);                       // one less
-    void FUN_005545c9(EEPPatrolGroup *group);                       // one more, with a reference of its own
     virtual void FUN_005546f5(EETechTreeNode *technology, S32 unitClass, float share);    // the same
     virtual void FUN_0042f783(S32 resource, S32 amount);            // adds to a resource
     virtual void FUN_005553de(EEComplexUnit *unit);
@@ -87,7 +83,7 @@ public:
     virtual bool Slot74();                                          // whether a person plays it
     virtual S32 FUN_004a0230(S32);
     virtual S32 FUN_00556ebc(S32);
-    virtual bool FUN_00557115(EETechnology *technology, S32 unitClass, S32);
+    virtual bool FUN_00557115(EETechTreeNode *technology, S32 unitClass, S32);
     virtual void FUN_00557147(U32 player, S32 damage, EEUnit *unit);    // another player did damage to a unit
     virtual void FUN_0043d2fd(S32);
     virtual void FUN_00558f45(EEUnit *unit);
@@ -100,7 +96,7 @@ public:
     virtual void FUN_004a0236(S32 value);
     virtual void FUN_0043f4ed(EEComplexUnit *unit);
     virtual void FUN_0055bf4a(EEUnitClass *unitClass, S32 improvement); // pays for it
-    virtual void FUN_0055be2c(EETechnology *technology, S32 unitClass, float share);    // the same
+    virtual void FUN_0055be2c(EETechTreeNode *technology, S32 unitClass, float share);    // the same
     virtual void FUN_0055be18(S32 resource, S32 amount);            // subtracts
     virtual void FUN_0055c00e();
     virtual void FUN_0055c315(EEUnit *unit);                        // it has a unit more
@@ -111,13 +107,10 @@ public:
     virtual void FUN_0043ff5f(EEComplexUnit *unit);
     virtual void FUN_0055a5cc(S32 unitClass);
 
-    EEActiveGroup *FUN_005567b9(EEComplexUnit *unit);               // the one that a unit is in, or NULL
     void AddEvent(const U2DPoint<S32> &where, S32 kind, EEPlayer *player, S32 value, bool isNew)    // (our name)
     {
         mEvents.FUN_0055eda6(where, kind, player, value, isNew);
     }
-    EEAirTrafficControl *GetAirTrafficControl(S32 kind) const { return mAirTrafficControls[kind - 1]; }
-    void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
     EETechTree *GetTechTree() const { return mTechTree; }
     EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
 
@@ -134,6 +127,9 @@ public:
             mUnknowna28 = 1;
     }
     void FUN_00554b86(EEUnit *unit);                                // a unit leaves the map
+    EEUnit *FUN_00556490(EEComplexUnit *unit);                      // the nearest that's to be built, or NULL
+    void FUN_0055cd08(U32 unitClass);                               // notes a class whose buttons may not be loaded
+    void FUN_0055cd84(U32 unitClass);                               // one whose media may not be
     void FUN_00555a56(S32 object, EEButtonObject *button, S32);
     EEPPatrolGroup *FUN_00556dcf(U32 id);
     void FUN_00557182();                                            // makes what it has

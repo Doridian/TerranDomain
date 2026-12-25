@@ -12,12 +12,25 @@ public:
     bool FUN_0048b367(EEComplexUnit *unit);         // finds something else to do for a citizen
 };
 
+class Class_00468218 {
+public:
+    void FUN_00468218(EEComplexUnit *building);     // it isn't built after all
+};
+
+class Class_00498017 {
+public:
+    void FUN_00498017(EEComplexUnit *building);     // it's finished
+};
+
 class EECPCivilizationManager {
 public:
     virtual ~EECPCivilizationManager();
 
     unsigned char mUnknown4[0x34];
     EECPResourceManager *mResources;                // 38
+    Class_00468218 *mUnknown3c;                     // 3c
+    unsigned char mUnknown40[8];
+    Class_00498017 *mUnknown48;                     // 48
 };
 
 class EEComputerPlayer : public EEPlayer {

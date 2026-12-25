@@ -11,6 +11,8 @@
 
 class EEComplexUnit;
 class EEPlayer;
+class RTSPlayer;
+class RTSTile;
 class EEUnit;
 class EEUnitClass;
 class GE3DPoint;
@@ -34,9 +36,15 @@ bool FUN_00631634(EEComplexUnit *unit, EEUnit *resource);   // whether it's near
 bool FUN_00631777(const GE3DPoint &location, EEComplexUnit *unit, EEUnit *resource);    // the same from elsewhere
 bool FUN_0063286b(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // whether it can go there, and where to
 bool FUN_00632a11(EEComplexUnit *unit, EEComplexUnit *target, GE3DPoint &location);
+bool FUN_00629759(EEPlayer *player, U32 unitClass, RTSTile *tile, bool, std::vector<EEUnit *> &units);    // whether something is in the way of a building there, and what
+bool FUN_006297c1(EEPlayer *player, U32 unitClass, RTSTile *tile, bool, std::vector<EEUnit *> &units);    // the same for good
+unsigned char FUN_0062e5d2(EEUnit *unit, EEPlayer *player, U32 unitClass, bool);    // 2: it's in the way of it
+bool FUN_00631537(EEComplexUnit *unit, EEComplexUnit *target);  // whether it's near enough to build it
+S32 FUN_0063646b(const std::vector<U2DPoint<S32> > &tiles, std::vector<EEUnit *> &units);   // adds what stands there
+void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, const U2DPoint<S32> &tile, bool);    // sends off what's in the way
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
-void FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
+S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
 void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where one can stand around it
 S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);

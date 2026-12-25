@@ -21,6 +21,7 @@ public:
     U2DPoint &operator=(const U2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }
 
     bool operator==(const U2DPoint &other) const;
+    bool IsAt(const U2DPoint &other) const { return other.mX == mX && other.mY == mY; }
     bool operator<(const U2DPoint &other) const;        // the lower one first, then the one to the right
 
     T GetX() const { return mX; }
@@ -47,7 +48,7 @@ private:
 };
 
 // ee calls it (ee:0047e9a3), lle has it inline
-#if defined(LLE_BUILD) || defined(PORT)
+#if defined(LLE_BUILD) || defined(PORT) || defined(U2DPOINT_INLINE)
 template <class T>
 inline U2DPoint<T>::U2DPoint(const T &x, const T &y)
 {

@@ -245,6 +245,22 @@ struct SortLess {
     bool operator()(const T &left, const T &right) const { return left < right; }
 };
 
+template <class It, class Random, class Distance>
+void RandomShuffle(It first, It last, Random &random, Distance *)
+{
+    It next = first;
+    Distance count = 2;
+    for (; ++next != last; ++count)
+        iter_swap(next, first + random(count));
+}
+
+template <class It, class Random>
+void random_shuffle(It first, It last, Random &random)
+{
+    if (first != last)
+        RandomShuffle(first, last, random, (int *)0);
+}
+
 template <class It, class T>
 inline void SortAll(It first, It last, T *)
 {
