@@ -85,6 +85,10 @@ vector<T, Allocator> &vector<T, Allocator>::operator=(const vector<T, Allocator>
     if (this != &other) {
         size_type i;
         size_type count = other.size();
+        if (count == 0) {               // lets go of its memory, too (ee:00453a9b)
+            Tidy();
+            return *this;
+        }
         if (count > capacity()) {
             Tidy();
             Buy(count);

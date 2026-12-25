@@ -2,6 +2,7 @@
 // What they call that nobody has written yet is replaced here on both sides by
 // functions that note what they get and answer at random, so that only
 // the goal itself is compared, and the order of its calls.
+#include "Replace.h"
 #include "SmallWorld.h"
 
 #define private public
@@ -21,29 +22,6 @@
 #undef private
 
 static Test *sRun;
-
-static void WriteJump(void *from, void *to)
-{
-    DWORD old;
-    VirtualProtect(from, 5, PAGE_EXECUTE_READWRITE, &old);
-    *(char *)from = (char)0xe9;
-    *(U32 *)((char *)from + 1) = (U32)to - ((U32)from + 5);
-}
-
-// A function that nobody has written gives way to one of ours: both sides call
-// the original's. The program is always at its own addresses.
-static void Replace(U32 address, void *by)
-{
-    WriteJump((void *)address, by);
-}
-
-// One that's written, on this side
-static void Replace(Test &t, const char *name, void *by)
-{
-    void (*function)();
-    t.Find(name, function);
-    WriteJump((void *)function, by);
-}
 
 static void PutUnit(EEUnit *unit)
 {
@@ -175,15 +153,15 @@ static float __fastcall MeshHeight(void *, int, float x, float y)
 static void ReplaceOrders(Test &t)
 {
     Replace(*(U32 *)0x0082327c, MeshHeight);    // the imported GETerrainMesh::GetMeshZ
-    Replace(0x005f05bd, GiveGoal);
-    Replace(0x005efcf0, SetState);
+    Replace(t, "EEComplexUnit::FUN_005f05bd", GiveGoal);
+    Replace(t, "EEComplexUnit::FUN_005efcf0", SetState);
     Replace(0x005fec13, StartState);     // slot 74 of a citizen
     Replace(0x00636262, UnitsAround);
-    Replace(0x005e911a, CanBring);
+    Replace(t, "EEComplexUnit::FUN_005e911a", CanBring);
     Replace(0x0052e5f7, CountGatherers);
     Replace(0x0062f4d3, Bring);
     Replace(t, "EETechTreeEpoch::FUN_005bdfc1", NoNode);
-    Replace(0x005f007a, LookAt);
+    Replace(t, "EEComplexUnit::FUN_005f007a", LookAt);
 }
 
 DIFFTEST(BuildNext, "FUN_0060c407")
@@ -669,11 +647,11 @@ DIFFTEST(GatherTick, "EEUGGather::FUN_0060d7a5")
     t.Function(tick);
     ReplaceOrders(t);
     Replace(0x006172bc, Damage);            // through the units' original table
-    Replace(0x005efd6d, Animate);
+    Replace(t, "EEComplexUnit::FUN_005efd6d", Animate);
     Replace(t, "EEUnit::FUN_0061724d", Take);
     Replace(t, "EEUnit::FUN_0061624b", Get);
     Replace(t, "EEUnit::FUN_00617841", Turn);
-    Replace(0x005f0224, LookAt);
+    Replace(t, "EEComplexUnit::FUN_005f0224", LookAt);
     Replace(0x00636c96, KindOf);
     U32 *table;
     t.Find("EEGameVariant::DAT_008cf528", table);

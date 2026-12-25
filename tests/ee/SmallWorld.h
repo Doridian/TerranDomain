@@ -58,7 +58,7 @@ static void MakeWorld(Test &t)
         sTiles[i]->mSeenBy = sSeen[i];
         sSeen[i][0] = t.OneIn(2) ? t.Random() : 0;
         sSeen[i][1] = t.OneIn(2) ? t.Random() : 0;
-        sTiles[i]->mUnitCount = t.Random(0, 2);
+        sTiles[i]->mTerrainType = t.Random(0, 2);
     }
     for (i = 0; i < 3; i++) {
         sPlayers[i].Clear();

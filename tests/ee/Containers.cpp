@@ -4,6 +4,9 @@
 
 #include "../../src/common/Types.h"
 #include "../../src/lle/GE3DPoint.h"
+#include "../../src/ee/EEComplexUnit.h"
+#include "../../src/ee/EEGraphicObject.h"
+#include "../../src/ee/EEUnitSet.h"
 
 template class std::set<U32>;
 template class std::tree<U32, U32, std::less<U32>, std::allocator<U32> >;
@@ -28,3 +31,14 @@ typedef std::pair<const U32, GE3DPoint> LocationPair;
 typedef std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> > LocationTree;
 template class std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> >;
 void LocationTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+template class std::vector<EEPlayer *>;
+template class std::vector<EEComplexUnit *>;
+template class std::vector<EEAreaEffect *>;
+template class std::vector<EEUnitSet *>;
+template class std::vector<EEReplacedUnit>;
+template class std::vector<Turret_004d3cca *>;
+template class std::vector<EEOrbital *>;
+template class std::vector<EEWheel *>;
+template class std::vector<GE3DPoint>;
+template class std::deque<EEUnitGoal *>;
+template class std::deque<EEWaypoint>;

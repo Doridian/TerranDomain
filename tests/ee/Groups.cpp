@@ -108,7 +108,9 @@ static void MakeThings(Test &t)
     Replace(0x0041e111, (void *)AreaOfUnit);
     Replace(0x00425f16, (void *)AreaOfTile);
     Replace(0x0042c52f, (void *)SubSectorOfTile);
-    Replace(0x005edf6b, (void *)GoTheWay);
+    void (*goTheWay)();                     // written, so this side's
+    t.Find("EEComplexUnit::FUN_005edf6b", goTheWay);
+    Replace((U32)goTheWay, (void *)GoTheWay);
     DAT_00917bc8.mWidth = kSize - 2;
     DAT_00917bc8.mHeight = kSize - 3;
     for (i = 0; i < 5; i++)
