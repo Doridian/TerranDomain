@@ -165,7 +165,9 @@ class Coff:
                 relocs = self.sections[s.sec - 1].relocs
                 slots = out[s.name] = {}
                 while (r := relocs.get(s.value + 4 * len(slots))) is not None:
-                    slots[len(slots)] = self.symbols[r[0]].name
+                    f = self.symbols[r[0]]
+                    # ??_E that isn't here stands for ??_G (a weak symbol): no array of these is deleted
+                    slots[len(slots)] = f.name.replace("??_E", "??_G", 1) if f.sec == 0 else f.name
         return out
 
 

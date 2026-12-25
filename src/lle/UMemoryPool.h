@@ -88,20 +88,9 @@ private:
 
 template <class T>
 UMemoryPool<T>::UMemoryPool()
+    : mChunks(0), mCurrent(0), mLast(0), mItems(0), mHeapNews(0), mHeapDeletes(0), mItemsPerChunk(250),
+      mMaximumChunks(1), mChunkCount(0), mRequests(0), mDeletions(0), mPeak(0), mIsSizeSet(false)
 {
-    mChunks = 0;
-    mCurrent = 0;
-    mLast = 0;
-    mItems = 0;
-    mHeapNews = 0;
-    mHeapDeletes = 0;
-    mItemsPerChunk = 250;
-    mMaximumChunks = 1;
-    mChunkCount = 0;
-    mRequests = 0;
-    mDeletions = 0;
-    mPeak = 0;
-    mIsSizeSet = false;
 }
 
 template <class T>

@@ -8,9 +8,9 @@ function, in the class's own vtable. So a virtual function may be called after
 the implementation of any class of the hierarchy, as long as that one is in no
 other slot there. One whose implementations are all shared (an empty function,
 which the linker folds with every other) is called Slot<offset in the vtable>.
-The deleting destructor (??_G, ??_E) and a class's only
-constructor and destructor come from the table's columns. learn() has the rest from
-an object of ours: a class's vtable in it lists the names, the original's the addresses.
+A class's only constructor and destructor come from the table's columns. learn() has
+the rest from an object of ours, deleting destructors too: a class's vtable in it lists
+the names, the original's the addresses.
 
 A line in symbols.tsv or an export goes before these.
 """
@@ -29,7 +29,6 @@ class Row(NamedTuple):
     slots: int
     ctors: list[int]
     dtors: list[int]
-    deleting: list[int]
 
 
 def _addresses(column: str) -> list[int]:
@@ -49,7 +48,7 @@ class Overrides:
             vtable = int(c[0], 16)
             first = c[6].split(",")[0]
             self.rows[c[1]] = Row(vtable, "" if first == "-" or "@" in first else first, int(c[3]),
-                                  _addresses(c[8]), _addresses(c[9]), _addresses(c[10]))
+                                  _addresses(c[8]), _addresses(c[9]))
             self.slots[c[1]] = list(struct.unpack(f"<{c[3]}I", read(vtable, 4 * int(c[3]))))
         for name in self.rows:
             family = self.families.setdefault(self._root(name), {})
@@ -70,11 +69,10 @@ class Overrides:
 
     def address(self, plain: str, mangled: str = "") -> int | None:
         """Of a function by its Class::name (fcompare.plain) and mangled name, or None."""
-        if m := re.match(r"\?\?_[GE](\w+)@@", mangled):
-            row = self.rows.get(m.group(1))
-            return row.deleting[0] if row and len(row.deleting) == 1 else None
         if mangled in self.learned:
             return self.learned[mangled]
+        if mangled.startswith(("??_G", "??_E")):
+            return None         # which of the two a vtable has isn't in the table
         cls, _, name = plain.rpartition("::")
         row = self.rows.get(cls)
         if row is None:
