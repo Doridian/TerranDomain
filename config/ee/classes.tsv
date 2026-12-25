@@ -14,10 +14,10 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 00824aac	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode>>	0	1	0	-	-	-	00401564	-	004014c3	-	returns: 00401564
 00824ab4	EEAction	0	3	1-2	0	UReferenceCounter	-	005963a7	-	00401af4	-	unsure: 004050ee
 00824ac4	EEABuild	0	3	-	0-2	EEAction	0x18	00650bbb	004017be	00401b18	-	size: new at 0064ca7a
-00824ad8	EEMBuildGate	0	12	-	6-11	EEMessage	0x24	004019da	-	004c04fa	-	size: new at 004018ee
+00824ad8	EEMBuildGate	0	12	-	6-11	EEMessage	0x24	004019da,004c052b	-	004c04fa	-	size: new at 004018ee
 00824b0c	EEMessage	0	12	-	0-1	NEMessage	-	00404b58	-	004c04fa	UWideString@0x10,UWideString@0x14,UWideString@0x20	-
-00824b40	EEMBuildUnit	0	12	-	6-11	EEMessage	0x20	00401a41	-	004c04fa	-	size: new at 00401891
-00824b74	EEMBuildWall	0	12	-	6-11	EEMessage	0x28	00401a8e	-	004c04fa	-	size: new at 0040195b
+00824b40	EEMBuildUnit	0	12	-	6-11	EEMessage	0x20	00401a41,004c0568	-	004c04fa	-	size: new at 00401891
+00824b74	EEMBuildWall	0	12	-	6-11	EEMessage	0x28	00401a8e,004c05a5	-	004c04fa	-	size: new at 0040195b
 00824ba8	EEACalamity	0	3	-	0-2	EEAction	0x2c	00650c08	00401b34	00401e23	-	size: new at 0064ca97
 00824bb8	EEMCastCalamity	0	12	-	6-11	EEMessage	0x24	00401dd5	-	004c04fa	-	size: new at 00401c04
 00824bec	EEAFindGames	0	3	-	0-2	EEAction	0x24	00402022	00402071	00402055	-	size: new at 004101dc
@@ -35,7 +35,7 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 00824d1c	EEMSelectUnits	0	12	-	0,2,6-11	EEMessage	0x138	004bd072,004c041e	-	0040349a	-	size: new at 004033c6
 00824d50	EEMSelectPatrolGroup	0	12	-	6-11	EEMessage	0x14	004034d3	-	004c04fa	-	size: new at 0040339e
 00824d84	EEMPathTo	0	12	-	6-11	EEMessage	0x20	-	-	004c04fa	-	size: new at 004036c0
-00824db8	EEMSetRallyGoal	0	12	-	6-11	EEMessage	0x24	004039f2	-	004c04fa	-	size: new at 00403668
+00824db8	EEMSetRallyGoal	0	12	-	6-11	EEMessage	0x24	004039f2,004c0e1c	-	004c04fa	-	size: new at 00403668
 00824dec	EEAMouseClick	0	4	3	0-2	EEAction	0x10	00403a48	00403a7c	00403a60	-	size: new at 0064ca38
 00824e00	EEMLoadTransport	0	12	-	6-11	EEMessage	0x1c	00404bde	-	004c04fa	-	size: new at 00403b61
 00824e34	EEMAlwaysAddUnitToSelectedGroup	0	12	-	10-11	EEMAddUnitToSelectedGroup	0x14	-	-	004c04fa	-	size: new at 00403c4a
@@ -45,17 +45,17 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 00824f08	EEMSmartFarmers	0	12	-	6-11	EEMessage	0x18	-	-	004c04fa	-	size: new at 00404317
 00824f3c	EEMRepairUnit	0	12	-	6-11	EEMessage	0x18	-	-	004c04fa	-	size: new at 0040428f
 00824f70	EEMGatherResource	0	12	-	6-11	EEMessage	0x18	-	-	004c04fa	-	size: new at 0040423a
-00824fa4	EEMAddUnitToSelectedGroup	0	12	-	2,6-11	EEMessage	0x14	00404b84	-	004c04fa	-	size: new at 00403c7d
+00824fa4	EEMAddUnitToSelectedGroup	0	12	-	2,6-11	EEMessage	0x14	00404b84,004c04c1	-	004c04fa	-	size: new at 00403c7d
 00824fd8	EEMDropoffResource	0	12	-	6-11	EEMessage	0x14	00404bb1	-	004c04fa	-	size: new at 004047c3
 0082500c	EEMSelectUnit	0	12	-	2,6-11	EEMessage	0x14	00404c1f	-	004c04fa	-	size: new at 00403c93
-00825040	EEMUnselectAllUnits	0	12	-	2,6-11	EEMessage	0x10	00404c4c	-	004c04fa	-	size: new at 00403cbe
+00825040	EEMUnselectAllUnits	0	12	-	2,6-11	EEMessage	0x10	00404c4c,004c0f55	-	004c04fa	-	size: new at 00403cbe
 00825074	EEAResetAllPlayerInfo	0	3	-	0-2	EEAction	0x1c	006691a0	00404dd2	00404f85	-	size: new at 006682f2
 00825084	EEASaveGame	0	3	-	0-2	EEAction	0x30	00404fa1	00405073	00405057	UString@0xc,UString@0x1c	size: new at 005d6312
 00825098	EEAScroll	0	3	-	0-2	EEAction	0x48	0040509d	-	0040527e	TMPoll@0x20	size: new at 0058d51a
 008250a8	EEAServerMigration	0	3	-	0-2	EEAction	0xc	0040526a	-	0040527e	-	size: new at 004b0bd0
 008250b8	NEMClientReconnectionRequest	0	12	-	0,3,6-11	NEMessage	0x14	-	-	00405794	-	size: new at 00405714
 008250ec	EEMRemoveImprovement	0	12	-	6-11	EEMessage	0x18	-	-	004c04fa	-	size: new at 00405947
-00825120	EEMImproveUnit	0	12	-	6-11	EEMessage	0x18	-	-	004c04fa	-	size: new at 00405901
+00825120	EEMImproveUnit	0	12	-	6-11	EEMessage	0x18	004c0fbb	-	004c04fa	-	size: new at 00405901
 00825154	EEAWonNet	0	3	-	0-2	EEAction	0x94	00405aa7,00405bb0,00405cbb	00405da9	00405a8b	UWideString@0x18,UWideString@0x2c,UWideString@0x40,UWideString@0x54,UWideString@0x68	size: new at 004c8d75
 00825164	EEComplexDoppelganger	0	21	-	1-15,17-20	EEDoppelganger	0x70	00406564	00406586	0040f337	GETransformation@0x10	size: new at 0040f0a1
 008251bc	EECPASGUAirBomber	0	31	-	0,5,7,13,22,27	EECPAttackSubGroupUnit	0x84	00406abc,00406afb	00406b1a	00406adf	-	size: new at 0045548b
@@ -363,25 +363,25 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 008291b4	EEUIEProcessTimerExpired	0	4	-	0-1	UIEvent	0xc	-	-	0065af15	-	size: new at 004b501c
 008291c8	EEMFullGameOptions	0	12	-	0,6-11	EEMessage	0x54	004b633e,004c083b	-	004c0d1a	UWideString@0x10	size: new at 004b20cd
 008291fc	NEMStartGame	0	12	-	0,3,6-11	NEMessage	0x10	-	-	00547d9e	-	size: new at 004b852e
-00829230	EEMAddPatrolPoint	0	12	-	6-11	EEMessage	-	-	-	004c04fa	-	-
-00829264	EEMCameraLocationInfo	0	12	-	6-11	EEMessage	-	-	-	004c04fa	-	-
+00829230	EEMAddPatrolPoint	0	12	-	6-11	EEMessage	0x18	004c047e	-	004c04fa	-	size: new at 004b1b9d
+00829264	EEMCameraLocationInfo	0	12	-	6-11	EEMessage	0x1c	004c05ec	-	004c04fa	-	size: new at 004b1d58
 00829298	EEMChat	0	12	-	0,6-11	EEMessage	0x28	004c0634,005d01a2	-	004c0678	UWideString@0x10	size: new at 004b1e0b
-008292cc	EEMCivUpgrades	0	13	12	0,2,6-9	EEMessage	-	005d5c7f	004c072b	004c070f	UWideString@0x10	-
+008292cc	EEMCivUpgrades	0	13	12	0,2,6-9	EEMessage	-	004c06b2,005d5c7f	004c072b	004c070f	UWideString@0x10	-
 00829304	EEMGameOptions	0	12	-	0,6-11	EEMessage	0x2c	004c07bd,005d01f4	-	004c0807	UWideString@0x14	size: new at 004b20ea
-00829338	EEMHackANewUnit	0	12	-	6-11	EEMessage	0x20	00650b3c	-	004c04fa	-	size: new at 0064c6a4
+00829338	EEMHackANewUnit	0	12	-	6-11	EEMessage	0x20	004c087f,00650b3c	-	004c04fa	-	size: new at 004b219d
 0082936c	EEMInGameChat	0	12	-	0,2,6-11	EEMessage	0x24	004c08ce,005c2a2f	-	004c0912	UWideString@0x10	size: new at 004b22b4
 008293a0	EEMLoadOrSaveGame	0	12	-	0,2,4-11	EEMessage	0x34	004c09b9,00547e87	-	004c0a1b	UWideString@0x20	size: new at 004b2399
 008293d4	EEMFullPlayerInformation	0	12	-	0,2,6-11	EEMessage	0x44	004c0c8c,004c51b3	-	004c0d1a	UWideString@0x10	size: new at 004b2640
 00829408	EEMPlayerSlotInfo	0	12	-	0,6-11	EEMessage	0x28	004c0cd0,004c523d	-	004c0d1a	UWideString@0x10	size: new at 004b268f
 0082943c	EEMSelectTheseUnits	0	12	-	0,2,6-11	EEMessage	0x20	004c0d4e,00644ba5	-	004c0d9a	-	size: new at 004b2a30
-00829470	EEMSetAirportCommand	0	12	-	6-11	EEMessage	0x24	00659c52	-	004c04fa	-	size: new at 0065895c
-008294a4	EEMSnapToDaylight	0	12	-	6-11	EEMessage	-	-	-	004c04fa	-	-
-008294d8	EEMStopActiveGroup	0	12	-	6-11	EEMessage	0x10	-	-	004c04fa	-	size: new at 0065824a
-0082950c	EEMToggleCollisionDetection	0	12	-	6-11	EEMessage	-	-	-	004c04fa	-	-
-00829540	EEMToggleDayNight	0	12	-	6-11	EEMessage	-	-	-	004c04fa	-	-
-00829574	EEMUpdatePingStat	0	12	-	2,6-11	EEMessage	0x18	004c52ca	-	004c04fa	-	size: new at 004c4cbc
-008295a8	EEMZoomInfo	0	12	-	6-11	EEMessage	-	-	-	004c04fa	-	-
-008295dc	EEMSetUnitBehavior	0	12	-	6-11	EEMessage	0x14	-	-	004c04fa	-	size: new at 0064a3ad
+00829470	EEMSetAirportCommand	0	12	-	6-11	EEMessage	0x24	004c0dd3,00659c52	-	004c04fa	-	size: new at 004b2b03
+008294a4	EEMSnapToDaylight	0	12	-	6-11	EEMessage	0x10	004c0e77	-	004c04fa	-	size: new at 004b2c54
+008294d8	EEMStopActiveGroup	0	12	-	6-11	EEMessage	0x10	004c0eb0	-	004c04fa	-	size: new at 004b2c37
+0082950c	EEMToggleCollisionDetection	0	12	-	6-11	EEMessage	0x18	004c0ee3	-	004c04fa	-	size: new at 004b2c71
+00829540	EEMToggleDayNight	0	12	-	6-11	EEMessage	0x10	004c0f1c	-	004c04fa	-	size: new at 004b2c8e
+00829574	EEMUpdatePingStat	0	12	-	2,6-11	EEMessage	0x18	004c0f88,004c52ca	-	004c04fa	-	size: new at 004b2cba
+008295a8	EEMZoomInfo	0	12	-	6-11	EEMessage	0x14	004c0fee	-	004c04fa	-	size: new at 004b2ce6
+008295dc	EEMSetUnitBehavior	0	12	-	6-11	EEMessage	0x14	004c1027	-	004c04fa	-	size: new at 004b2cfc
 00829610	EEAAddChatMessage	0	3	-	0-2	EEAction	0x24	004c10a1	-	004c10e1	UWideString@0xc	size: new at 004b4d25
 00829620	EEUGAttackGround	0	30	-	2,4-8,10,12,16-17,21-22,25,27-28	EEUnitGoal	0x2c	004c203d,0062872c	-	006153e6	-	size: new at 004b36eb
 0082969c	EEUnitGoal	0	30	0-29	-	-	-	006283ab	-	006153e6	-	returns: 006283ab
