@@ -2032,6 +2032,7 @@
 1005cc9e	SESoundManager::StopAllOneShotSounds	match	
 1005ccfa	SESoundManager::Unload	equiv	
 1005cff8	SESoundManager::UpdateOneShotSounds	match	
+1005d059	UMemoryPool<SESMInstanceNode>::UMemoryPool<SESMInstanceNode>	match	
 1005da2e	std::sort	match	
 1005de3f	SESMPriorityOrder::operator()	match	
 1005e288	UMemoryPool<SESMInstanceNode>::`scalar deleting dtor'	match	

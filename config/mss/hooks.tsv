@@ -25,6 +25,7 @@
 1000158f	SPIMInitializeMixer	match	
 100015a0	SPIMIsChannelBusyPlaying	match	
 100015e5	SPIMLoadWaveData	equiv	
+100017e0	SampleData::`scalar deleting dtor'	match	
 10001812	SPIMMixAhead	match	
 1000181b	SPIMPlayChannel	match	
 10001871	SPIMProcessMessage	match	

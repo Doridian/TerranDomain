@@ -140,6 +140,7 @@ def drop_fid_in_game(prog: Program) -> int:
 def apply_symbols(prog: Program, types: signatures.Applier) -> int:
     """config/<module>/symbols.tsv. A function's mangled name also gives its
     type; the linker's thunk for an import has the import's name already."""
+    from ghidra.app.cmd.disassemble import DisassembleCommand
     from ghidra.app.cmd.function import CreateFunctionCmd
     from ghidra.program.model.symbol import SourceType
     from ghidra.util.task import TaskMonitor
@@ -150,6 +151,10 @@ def apply_symbols(prog: Program, types: signatures.Applier) -> int:
     for s in symbols.load():
         a = sp.getAddress(s.address)
         if s.kind == "func":
+            if prog.getListing().getInstructionAt(a) is None:
+                # code the analysis never reached: a function made there now would have 1 byte
+                fm.removeFunction(a)
+                DisassembleCommand(a, None, True).applyTo(prog, TaskMonitor.DUMMY)
             f = fm.getFunctionAt(a)
             if f is None:
                 CreateFunctionCmd(a).applyTo(prog, TaskMonitor.DUMMY)

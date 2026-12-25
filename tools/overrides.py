@@ -63,8 +63,9 @@ class Overrides:
     def learn(self, vtable: str, slots: dict[int, str]) -> None:
         """Where the virtual functions are that our vtable (??_7Class@@6B@) has, by slot."""
         m = re.fullmatch(r"\?\?_7(\w+)@@6B@", vtable)
-        for i, name in slots.items() if m else ():
-            if i < len(own := self.slots.get(m.group(1), [])) and not name.startswith(("__imp_", "??_E", "__purecall")):
+        own = self.slots.get(m.group(1), []) if m else []
+        for i, name in slots.items():
+            if i < len(own) and not name.startswith(("__imp_", "??_E", "__purecall")):
                 self.learned.setdefault(name, own[i])
 
     def address(self, plain: str, mangled: str = "") -> int | None:
