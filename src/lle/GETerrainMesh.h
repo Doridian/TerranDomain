@@ -229,9 +229,6 @@ public:
     GETMRenderVertex (&GetWaterRenderVertexArray())[kVisiblePoints][kVisiblePoints] { return mWaterVertices; }
 
 private:
-    GETMPoint &GetPoint(U32 x, U32 y) const { return mPointRows[y].mPoints[x - mPointRows[y].mStart]; }
-    GETMTile &GetTile(U32 x, U32 y) const { return mTileRows[y].mTiles[x - mTileRows[y].mStart]; }
-
     void InitializePlanes();
     // The ground goes on in black beyond the map's edges
     void CreateNewEdgeVertex(S32 x, S32 y, float z);
