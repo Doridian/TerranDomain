@@ -436,9 +436,12 @@ All else is for the eye. Two things cross the line: `UpdateFogOfWar` gets its
 counts from the simulation's `ReferenceTile` and `DereferenceTile` but writes only
 to the vertices, and `GetVisibileWaterTilePercentage` is about the view.
 
-### A frame, on the CPU
+### Drawing it, on the CPU
 
-1. `UpdateVisibleTerrain` (lle:1003cd4d) starts anew every frame. The camera's
+Steps 1 to 5 are done when the view changes (15 times in a skirmish of a minute with
+the camera moved once), 6 and 7 every frame (8731 times).
+
+1. `UpdateVisibleTerrain` (lle:1003cd4d) starts from nothing each time. The camera's
    volume gives eight points; their convex hull on the plane z = 0 (`U2DConvexHull`)
    is walked edge by edge and gives the first and last tile of each row
    (`GetTileRowsInVolume`, lle:1003c154). Heights aren't looked at.
