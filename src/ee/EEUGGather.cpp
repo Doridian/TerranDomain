@@ -1,4 +1,3 @@
-#define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUGGather.h"
 
 #include "../lle/FSFile.h"
@@ -16,6 +15,7 @@
 #include "EEUGAttackUnit.h"
 #include "EEUGBuildRepair.h"
 #include "EEUnitClass.h"
+#include "FartherTile.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"
@@ -36,27 +36,6 @@ inline float GetDistanceSquared(float x, float y, float toX, float toY)
 {
     return (y - toY) * (y - toY) + (x - toX) * (x - toX);
 }
-
-// The tiles in the order of how far they are from where a unit is: the
-// farthest first. Not compiled with optimization in the original.
-struct Farther_0060f5ea {
-    Farther_0060f5ea(EEComplexUnit *unit, const U2DPoint<S32> &tile);
-    bool operator()(const U2DPoint<S32> &left, const U2DPoint<S32> &right) const;
-
-    U2DPoint<float> mLocation;
-    U2DPoint<S32> mTile;
-    U16 mUnknown10;
-    EEComplexUnit *mUnit;
-};
-
-#pragma optimize("", off)
-bool Farther_0060f5ea::operator()(const U2DPoint<S32> &left, const U2DPoint<S32> &right) const
-{
-    float leftDistance = mLocation.DistanceToSquared(U2DPoint<float>(left.GetX(), left.GetY()));
-    float rightDistance = mLocation.DistanceToSquared(U2DPoint<float>(right.GetX(), right.GetY()));
-    return leftDistance > rightDistance;
-}
-#pragma optimize("", on)
 
 // The tiles in the order of how far they are from another
 struct Nearer_0060f67c {
