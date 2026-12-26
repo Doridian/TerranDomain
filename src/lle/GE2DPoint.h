@@ -16,7 +16,12 @@ public:
     GE2DPoint() { mX = 0.0f; mY = 0.0f; }
     GE2DPoint(float x, float y) { mX = x; mY = y; }
     GE2DPoint(S32 x, S32 y) { mX = (float)x; mY = (float)y; }
+#ifdef GE2DPOINT_COPY_IMPORTED
+    // some of the game's files call lle's: they define this before they include it
+    GE2DPoint(const GE2DPoint &other);
+#else
     GE2DPoint(const GE2DPoint &other) { *this = other; }
+#endif
     ~GE2DPoint() {}
 
     GE2DPoint &operator=(const GE2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }

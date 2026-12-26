@@ -234,6 +234,7 @@ public:
     EEGraphicEffect *GetField_250() const { return mField_250; }
     S32 GetTech() const { return mTech; }
     U32 GetIndex() const { return mIndex; }
+    const float &GetMinRange() const { return mMinRange; }
     bool GetIsBelow() const                                         // whether its units are under water
     {
         return mClassType == kClassSubmergedNaval || mClassType == kClassSeaAnimal;

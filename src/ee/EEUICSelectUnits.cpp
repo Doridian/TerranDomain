@@ -1,3 +1,4 @@
+#define GE2DPOINT_COPY_IMPORTED      // the inline copy constructor of GE2DPoint isn't used here
 #include "EEUICSelectUnits.h"
 
 #include "../lle/GELine.h"

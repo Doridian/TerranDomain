@@ -246,7 +246,7 @@ void EEGhostUnit::FUN_005f459c()
     memset(mHeights, 0, sizeof(mHeights));
 }
 
-void FUN_005f4608(U32, U32 index, EEPlayer *player, float angle, bool isAlone)
+void FUN_005f4608(const GE2DPoint &, U32 index, EEPlayer *player, float angle, bool isAlone)
 {
     EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[index];
     EEUnitClass *runway = EEUnitClass::DAT_009418a0[kUnitAirportRunway];

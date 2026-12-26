@@ -35,6 +35,7 @@ public:
     virtual ~EEUnitClassUpgrade();
 
     float GetUnknown90() const { return mUnknown90; }       // (our name)
+    S32 GetField350() const { return mField_350; }          // (our name)
 
     virtual void FUN_00627855(EEUnitClassUpgrade *from);
     void FUN_00627872(FSFileSpec &file);                    // writes whether it is loaded

@@ -8,6 +8,7 @@
 #include "../lle/GE2DPoint.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/GERectangle.h"
+#include "../lle/U2DPoint.h"
 #include "../lle/UWideString.h"
 #include "EEGameOptions.h"
 #include "EEMessage.h"
@@ -562,7 +563,7 @@ ASSERT_SIZE(EEMEdictVote, 0x14);
 // Nothing makes one of its bytes: the factory doesn't know its type.
 class EEMEndCinematic : public EEMessage {
 public:
-    EEMEndCinematic(S32 unknown10) : EEMessage(kEEMEndCinematic), mField_10(unknown10) {}
+    EEMEndCinematic(float unknown10) : EEMessage(kEEMEndCinematic), mField_10(unknown10) {}
     EEMEndCinematic(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -572,7 +573,7 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const;
 
-    S32 mField_10;
+    float mField_10;
 };
 
 ASSERT_SIZE(EEMEndCinematic, 0x14);
@@ -1844,7 +1845,9 @@ ASSERT_SIZE(EEMSelfDestruct, 0x10);
 // For the player's allies.
 class EEMSendFlare : public EEMessage {
 public:
-    EEMSendFlare(const Class_00409914 &point) : EEMessage(kEEMSendFlare), mPoint(point) {}
+    // The two points are one in the original: its compiler copied this one's as a plain struct
+    EEMSendFlare(const U2DPoint<S32> &point)
+        : EEMessage(kEEMSendFlare), mPoint(reinterpret_cast<const Class_00409914 &>(point)) {}
     EEMSendFlare(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);

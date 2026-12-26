@@ -31,6 +31,7 @@ public:
     virtual void FUN_0040164c();
     virtual void FUN_0056278e() {}
 
+    void FUN_004aef89(U32 unitID);                  // mUnitID
     void FUN_00401b59(const GE2DPoint &mouse);      // casts it there: posts this
     S32 FUN_00401c47(const GE2DPoint &mouse);       // why it can't be cast there, 0 if it can
 

@@ -5,6 +5,7 @@
 
 #include "ErrorSystem.h"
 #include "FSFile.h"
+#include "GE2DPoint.h"
 #include "GEVector.h"
 #include "LLEApi.h"
 #include "UMath.h"

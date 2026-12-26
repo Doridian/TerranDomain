@@ -93,6 +93,7 @@ extern U32 DAT_00919868;                // the checksum of the executable, for t
 extern EEGraphics *gGraphicsThread;
 extern EEMusicManager *gMusicManager;
 extern GEViewport DAT_00919470;                // what the camera sees of the world
+extern U32 DAT_00919434;                       // how many bits textures have for a pixel
 extern GETextureManager *gTextureManager;
 extern GEModelManager *gModelManager;
 extern GERasterizer *DAT_00919794;

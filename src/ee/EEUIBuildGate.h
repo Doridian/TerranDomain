@@ -24,6 +24,8 @@ public:
     virtual void FUN_0063fe56(const GE2DPoint &mouse);  // in each round, with the mouse in the view
     virtual void FUN_0063fdb4();                        // orders the part from mStart to mEnd
 
+    void SetTechnology(S32 technology) { mTechnology = technology; }        // (our name)
+
     U32 mState;                     // 4
     GE2DPoint mStart;               // 8  the middle of a tile
     GE2DPoint mEnd;                 // 10
@@ -44,6 +46,10 @@ public:
     virtual void FUN_0063fb12(const GE2DPoint &point, S32 direction);   // orders it
 
     void FUN_0063fb40();                                // the walls are no longer marked, and the ghosts gone
+
+    void SetClass(EEUnitClass *unitClass) { mClass = unitClass; }           // these three (our names)
+    void SetTechnology(S32 technology) { mTechnology = technology; }
+    void SetUnitSet(U32 unitSet) { mUnitSet = unitSet; }
 
     EEUnitClass *mClass;            // 4
     S32 mX;                         // 8  the tile where it was shown last

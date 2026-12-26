@@ -263,6 +263,7 @@ bool FUN_0063932e(EEPlayer *player, U32 unitClass, RTSTile *tile);
 // the tile under the mouse, or the closest one: whether the mouse is on the map
 bool FUN_0066322b(const GE2DPoint &mouse, RTSTile *&tile, S32 &x, S32 &y, bool);
 void FUN_00663100(const GE2DPoint &mouse, EEUnit *unit);    // shows where an order goes: a place or a unit
+void FUN_00663138(const GE3DPoint &place, EEUnit *unit);    // the same with a place in the world
 bool FUN_0066326e(const GE2DPoint &mouse, RTSTile *&tile, GE3DPoint &location, bool);
 void FUN_00638b72(EEComplexUnit *to, EEComplexUnit *from, bool isOthers);   // the units that are in it
 void FUN_00638bee(EEComplexUnit *to, EEComplexUnit *from);              // its garrison
