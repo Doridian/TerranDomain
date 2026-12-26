@@ -39,8 +39,9 @@ ASSERT_SIZE(EECPUMGatherUnitsScreenBase, 0x10);
 class EECPUGatherHeroesCount : public EECPUMGatherUnitsScreenBase {
 public:
     EECPUGatherHeroesCount(EEComputerPlayer *player, bool hasUnits, bool hasQueued)
-        : EECPUMGatherUnitsScreenBase(hasUnits, hasQueued, false), mPlayer(player)
+        : EECPUMGatherUnitsScreenBase(hasUnits, hasQueued, false)
     {
+        mPlayer = player;
     }
     virtual void FUN_0042dd0b(EEUnitClass *unitClass, Class_0049109b *queued);
     virtual void FUN_0042dd24(EEUnit *unit);

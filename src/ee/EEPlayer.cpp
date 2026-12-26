@@ -3670,3 +3670,25 @@ void EEPlayer::FUN_0055c631()
         }
     FUN_00555c9f();
 }
+
+// These do nothing for a person: EEComputerPlayer has them. Where the original
+// has them isn't known, as the linker keeps one empty function for all.
+void EEPlayer::FUN_0043033e(S32, S32)
+{
+}
+
+void EEPlayer::FUN_004306e8()
+{
+}
+
+void EEPlayer::FUN_0043d2fd(S32)
+{
+}
+
+void EEPlayer::FUN_0043d724(EEPlayer *, const U2DPoint<S32> &)
+{
+}
+
+void EEPlayer::FUN_0043f8e7(S32)
+{
+}

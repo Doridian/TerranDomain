@@ -87,9 +87,9 @@ public:
     virtual S32 FUN_00555e93(bool, bool);
     // whether it can have a technology; text says why not
     virtual bool FUN_0055574d(S32 technology, S32, S32, bool, S32, UWideString *text);
-    virtual void FUN_0043033e(S32, S32) {}
+    virtual void FUN_0043033e(S32, S32);
     virtual void FUN_00555b7d();                                    // deletes its herds
-    virtual void FUN_004306e8() {}
+    virtual void FUN_004306e8();
     virtual void FUN_00555bc6();                                    // deletes its towns
     virtual void FUN_00555ce7(EEUnit *unit);
     virtual S32 FUN_004a0229(S32 cost) { return cost; }             // what it pays of a cost
@@ -99,11 +99,11 @@ public:
     virtual S32 FUN_00556ebc(S32);
     virtual bool FUN_00557115(EETechTreeNode *technology, S32 unitClass, S32);
     virtual void FUN_00557147(U32 player, S32 damage, EEUnit *unit);    // another player did damage to a unit
-    virtual void FUN_0043d2fd(S32) {}
+    virtual void FUN_0043d2fd(S32);
     virtual void FUN_00558f45(EEUnit *unit);
     virtual void FUN_0055c7c0();
     virtual void FUN_0055c802();                                    // a tick
-    virtual void FUN_0043d724(EEPlayer *from, const U2DPoint<S32> &where) {}   // an ally sent a flare
+    virtual void FUN_0043d724(EEPlayer *from, const U2DPoint<S32> &where);     // an ally sent a flare
     virtual void FUN_00558fa5(std::vector<EEReplacedUnit> &units);                 // units become others
     virtual S32 FUN_0055a06c(U32 major, U32 minor);
     virtual void FUN_0055a569(S32);
@@ -116,7 +116,7 @@ public:
     virtual void FUN_0055c315(EEUnit *unit);                        // it has a unit more
     virtual void FUN_0055c397(EEUnit *unit, bool);                  // and one less
     virtual void FUN_0055c567(EEComplexUnit *unit);
-    virtual void FUN_0043f8e7(S32) {}
+    virtual void FUN_0043f8e7(S32);
     virtual bool FUN_0043fee3(EEComplexUnit *unit);
     virtual void FUN_0043ff5f(EEComplexUnit *unit) {}
     virtual bool FUN_0055a5cc(U32 unitClass);                       // starts its next queued improvement: whether there's none

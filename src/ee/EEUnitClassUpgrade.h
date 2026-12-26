@@ -34,6 +34,8 @@ public:
     EEUnitClassUpgrade(EEUnitClass *unitClass);
     virtual ~EEUnitClassUpgrade();
 
+    float GetUnknown90() const { return mUnknown90; }       // (our name)
+
     void FUN_00627855(EEUnitClassUpgrade *from);
     void FUN_00627872(FSFileSpec &file);                    // writes whether it is loaded
     EESoundObject *FUN_006278b7(U32 index);                 // -1 for one after the other

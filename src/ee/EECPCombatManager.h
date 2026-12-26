@@ -39,7 +39,7 @@ class EECPCombatManager {
 public:
     EECPCombatManager(EEComputerPlayer *player);
     virtual ~EECPCombatManager();
-    virtual void Slot4();
+    virtual void FUN_0047111d(S32, S32, S32, S32, S32, S32, S32);
 
     void FUN_0046fcf9();
     void FUN_0046fd01(S32, S32);

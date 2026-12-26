@@ -66,6 +66,21 @@ U32 DeleteAll(T &items)
     return count;
 }
 
+// These two are our names
+inline S32 GetRandom(S32 least, S32 most)
+{
+    return gPhysicsThread->FUN_005531c2(least, most);
+}
+
+inline S32 Limit(S32 value, S32 least, S32 most)
+{
+    if (value < least)
+        value = least;
+    if (value > most)
+        value = most;
+    return value;
+}
+
 void Class_0042f30a::FUN_0042f30a()
 {
     mPlayers.clear();
@@ -167,8 +182,8 @@ void EEComputerPlayer::FUN_0042f7a5()
 
     if (!mIgnoresHumansLevel) {
         for (U32 i = 0; i < EEWorld::DAT_00918300.FUN_0044131b() && !isLast; i++)
-            isLast = EEWorld::DAT_00918300.mUnknown9b0[i].mWonders->FUN_0052c3a0()
-                && !EEWorld::DAT_00918300.mUnknown9b0[i].FUN_004413d0(mPlayerNumber);
+            isLast = EEWorld::DAT_00918300.GetGroup(i).mWonders->FUN_0052c3a0()
+                && !EEWorld::DAT_00918300.GetGroup(i).FUN_004413d0(GetPlayerNumber());
         if (!isLast && !isDeathmatch) {
             for (U32 number = 1; number < EEWorld::DAT_00918300.mPlayerCount; number++) {
                 EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
@@ -192,12 +207,13 @@ void EEComputerPlayer::FUN_0042f7a5()
 void EEComputerPlayer::FUN_0042f912(U32 time)
 {
     std::vector<S32> tasks;
-    U32 attackMargin = mUnknowne24 * 1000;
-    U32 advanceMargin = mUnknowne28 * 1000;
-    U32 most = mPrioritiesMore + 1;
     std::vector<S32> later;             // these in any order
     U32 untilAttack = 0;
     U32 untilAdvance = 0;
+    U32 attackMargin = mUnknowne24 * 1000;
+    U32 advanceMargin = mUnknowne28 * 1000;
+    U32 most = mPrioritiesMore + 1;
+    U32 count;
     U32 i;
 
     if (mUnknowned8 > time)
@@ -327,9 +343,7 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
         }
     }
 
-    U32 count = tasks.size();
-
-    for (i = 0; i < count && i < most; i++) {
+    for (i = 0, count = tasks.size(); i < count && i < most; i++) {
         tasks[i];
         switch (tasks[i]) {
         case kTaskAdvance:
@@ -369,24 +383,24 @@ void EEComputerPlayer::FUN_005553de(EEComplexUnit *unit)
 {
     unit->SetUnknown341(true);
     mCombatManager->FUN_00471f8e(unit);
-    unit->SetUnknown324(290000);
+    unit->SetUnknown324(290008);
 }
 
-void EEComputerPlayer::FUN_00430205(std::map<S32, std::vector<U32> *> &classes,
+void EEComputerPlayer::FUN_00430205(std::map<U32, std::vector<U32> *> &classes,
                                     const EEAIFOUnitSelectionScreener &screener)
 {
     for (U32 i = 0; i < kUnitClassCount; i++) {
         EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[i];
 
         if (unitClass != NULL && unitClass->mInGame && screener.FUN_0042d99d(unitClass)) {
-            std::map<S32, std::vector<U32> *>::iterator at = classes.find(unitClass->mField_224);
+            std::map<U32, std::vector<U32> *>::iterator at = classes.find(unitClass->mField_224);
 
             if (at != classes.end())
-                (*at).second->push_back(unitClass->mIndex);
+                (*at).second->push_back(unitClass->GetIndex());
             else if (unitClass->mField_224 != 0) {
                 std::vector<U32> *indices = new std::vector<U32>;
 
-                indices->push_back(unitClass->mIndex);
+                indices->push_back(unitClass->GetIndex());
                 classes.insert(std::make_pair(unitClass->mField_224, indices));
             }
         }
@@ -419,8 +433,8 @@ void EEComputerPlayer::FUN_0043033e(S32 a, S32 b)
 
 void EEComputerPlayer::FUN_00430367()
 {
-    std::map<S32, std::vector<U32> *> classes;
-    std::map<S32, std::vector<U32> *>::iterator at;
+    std::map<U32, std::vector<U32> *> classes;
+    std::map<U32, std::vector<U32> *>::iterator at;
 
     FUN_00430205(classes, EEAIFOFavoriteUnitScreener(this, true, false, false, mTechTree->GetCurrentEpoch(), 0));
     if (classes.size() > 0) {
@@ -438,8 +452,8 @@ void EEComputerPlayer::FUN_00430367()
 
 void EEComputerPlayer::FUN_00430492()
 {
-    std::map<S32, std::vector<U32> *> classes;
-    std::map<S32, std::vector<U32> *>::iterator at;
+    std::map<U32, std::vector<U32> *> classes;
+    std::map<U32, std::vector<U32> *>::iterator at;
 
     FUN_00430205(classes, EEAIFOFavoriteUnitScreener(this, false, true, false, mTechTree->GetCurrentEpoch(), 0));
     if (classes.size() > 0) {
@@ -457,8 +471,8 @@ void EEComputerPlayer::FUN_00430492()
 
 void EEComputerPlayer::FUN_004305bd()
 {
-    std::map<S32, std::vector<U32> *> classes;
-    std::map<S32, std::vector<U32> *>::iterator at;
+    std::map<U32, std::vector<U32> *> classes;
+    std::map<U32, std::vector<U32> *>::iterator at;
 
     FUN_00430205(classes, EEAIFOFavoriteUnitScreener(this, false, false, true, mTechTree->GetCurrentEpoch(), 0));
     if (classes.size() > 0) {
@@ -484,9 +498,7 @@ void EEComputerPlayer::FUN_00555ce7(EEUnit *unit)
 {
     EEPlayer::FUN_00555ce7(unit);
     if (unit->mClass->Slot54()) {
-        U32 count = mAreas.size();
-
-        for (U32 i = 0; i < count; i++)
+        for (U32 i = 0, count = mAreas.size(); i < count; i++)
             mAreas[i]->FUN_0048746d(unit);
         mCivilization->mUnits->FUN_0048ee84(unit);
     }
@@ -515,19 +527,17 @@ void EEComputerPlayer::FUN_004307a7()
     U32 fish = 0;
     bool isIslands = map != NULL && map->GetIsIslands();
     U32 i;
+    U32 count;
 
     start = mCivilization->mBuild->mStart;
     if (nature != NULL && start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
         FUN_004312e3(resources, fish);
 
-        U32 count = resources.size();
-
-        for (i = 0; i < count; i++) {
+        for (i = 0, count = resources.size(); i < count; i++) {
             EEUnit *resource = resources[i];
             bool isIn = false;
-            U32 areas = mAreas.size();
 
-            for (U32 j = 0; j < areas && !isIn; j++)
+            for (U32 j = 0, areas = mAreas.size(); j < areas && !isIn; j++)
                 if (mAreas[j]->FUN_00488949(resource)) {
                     mAreas[j]->FUN_004873f0(resource);
                     isIn = true;
@@ -546,9 +556,13 @@ void EEComputerPlayer::FUN_004307a7()
             EEComplexUnit *capitol = capitols->front();
 
             if (capitol != NULL) {
-                if (mAreas.size() > 0)
+                bool isIn = false;
+
+                if (mAreas.size() > 0) {
                     mAreas[0]->FUN_0048746d(capitol);
-                if (mAreas.size() == 0 || mAreas[0]->mDropOff != capitol) {
+                    isIn = mAreas[0]->mDropOff == capitol;
+                }
+                if (!isIn) {
                     Class_0048737e *area = new Class_0048737e(this, NULL);
 
                     area->SetDropOff(capitol);
@@ -560,8 +574,7 @@ void EEComputerPlayer::FUN_004307a7()
 
         S32 nearest = distance * distance * 36;
 
-        count = mAreas.size();
-        for (i = 0; i < count; i++) {
+        for (i = 0, count = mAreas.size(); i < count; i++) {
             mAreas[i]->FUN_0048844c(middle);
             if (start.DistanceToSquared(middle) < nearest
                 && (!isIslands
@@ -582,9 +595,7 @@ void EEComputerPlayer::FUN_00430b98()
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     bool isIslands = map != NULL && map->GetIsIslands();
     bool isDone = false;
-    U32 count = mAreas.size();
-
-    for (U32 i = 0; i < count && !isDone; i++)
+    for (U32 i = 0, count = mAreas.size(); i < count && !isDone; i++)
         if (!mAreas[i]->mIsOwn) {
             mAreas[i]->FUN_0048844c(middle);
 
@@ -595,7 +606,7 @@ void EEComputerPlayer::FUN_00430b98()
                 for (U32 number = 0; number < EEWorld::DAT_00918300.mPlayerCount; number++) {
                     EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
 
-                    if (player != this && player->mIsEnemy[mPlayerNumber] != 0) {
+                    if (this != player && player->mIsEnemy[mPlayerNumber] != 0) {
                         FUN_006363cd(41, number, capitols);
                         for (std::vector<EEUnit *>::iterator capitol = capitols.begin();
                              capitol != capitols.end() && isFree; ++capitol)
@@ -605,7 +616,7 @@ void EEComputerPlayer::FUN_00430b98()
                     }
                 }
             if (isFree) {
-                mAreas[i]->FUN_00488a50(true, true);
+                FUN_0043142d(i)->FUN_00488a50(true, true);
                 isDone = true;
             }
         }
@@ -620,8 +631,8 @@ S32 EEComputerPlayer::FUN_00430d40(EEAIFOUnitsToKillScoringBase *scoring, bool i
 
     if (scoring->mPopulation > 0 && !mIgnoresHumansLevel) {
         for (EEUnit *unit = (EEUnit *)mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
-            if (unit->mComplexUnit != NULL && scoring->FUN_0042cf5e(unit->mComplexUnit))
-                units.insert(std::make_pair(scoring->FUN_0042cfb5(unit->mComplexUnit), unit->mComplexUnit));
+            if (unit->mComplexUnit != NULL && scoring->FUN_0042cf5e(unit->GetComplexUnit()))
+                units.insert(std::make_pair(scoring->FUN_0042cfb5(unit->GetComplexUnit()), unit->mComplexUnit));
 
         S32 population = 0;
 
@@ -655,10 +666,11 @@ U16 EEComputerPlayer::FUN_00430ed6(EEUnit *unit)
     std::map<U16, U32> counts;
     std::map<U16, U32>::iterator at;
     std::vector<U2DPoint<S32> > tiles;
+    U16 area;
 
     FUN_00633338(unit->mTileX, unit->mTileY, 1, tiles);
     for (std::vector<U2DPoint<S32> >::iterator tile = tiles.begin(); tile != tiles.end(); ++tile) {
-        U16 area = DAT_00917bc8.FUN_005f84d8(*tile);
+        area = DAT_00917bc8.FUN_005f84d8(*tile);
 
         if (area != 0)
             counts[area] = counts[area] + 1;
@@ -680,11 +692,13 @@ U16 EEComputerPlayer::FUN_00430ed6(EEUnit *unit)
 
 S32 EEComputerPlayer::FUN_004a0229(S32 cost)
 {
+    S32 result = cost;
+
     if (mPaysOnePercent)
-        cost = URound(cost * FUN_0043106b());
-    if (cost < 0)
-        cost = 0;
-    return cost;
+        result = URound(cost * FUN_0043106b());
+    if (result < 0)
+        result = 0;
+    return result;
 }
 
 float EEComputerPlayer::FUN_00430feb()
@@ -770,7 +784,11 @@ float EEComputerPlayer::FUN_004310f9()
 
 bool EEComputerPlayer::FUN_00431141()
 {
-    return EEWorld::DAT_00918300.mOptions.mStartingResources == 4 && !EEWorld::DAT_00918300.mOptions.mField_409;
+    bool result = false;
+
+    if (EEWorld::DAT_00918300.mOptions.mStartingResources == 4)
+        result = !EEWorld::DAT_00918300.mOptions.mField_409;
+    return result;
 }
 
 bool EEComputerPlayer::FUN_00431156()
@@ -842,7 +860,7 @@ U32 EEComputerPlayer::FUN_00431269(S32 classType, std::vector<U32> &classes)
 
         if (unitClass != NULL && unitClass->mClassType == classType && unitClass->mInGame
             && screener.FUN_0042d99d(unitClass))
-            classes.push_back(unitClass->mIndex);
+            classes.push_back(unitClass->GetIndex());
     }
     return classes.size();
 }
@@ -880,22 +898,17 @@ S32 EEComputerPlayer::FUN_004a0230(S32 object)
     return result;
 }
 
-Class_0048737e *EEComputerPlayer::FUN_0043142d(U32 index)
-{
-    return mAreas[index];
-}
-
 Class_0048737e *EEComputerPlayer::FUN_0043143d(EEUnit *unit)
 {
     std::vector<EEUnit *> resources;
+    std::vector<EEUnit *>::iterator at;
     Class_0048737e *result = NULL;
-    U32 count = mAreas.size();
-
-    for (U32 i = 0; i < count; i++) {
-        Class_0048737e *area = mAreas[i];
+    for (U32 i = 0, count = mAreas.size(); i < count; i++) {
+        Class_0048737e *area = FUN_0043142d(i);
 
         resources = area->mResources;
-        if (std::find(resources.begin(), resources.end(), unit) != resources.end()) {
+        at = std::find(resources.begin(), resources.end(), unit);
+        if (at != resources.end()) {
             result = area;
             break;
         }
@@ -1172,7 +1185,7 @@ void EEComputerPlayer::FUN_00431697()
     mUnknownd1c = 1;
     mUnknownd10 = 1;
     mUnknownd14 = 1;
-    mDropOffDistance = URound((float)sqrt((double)mDropOffDistance));
+    mDropOffDistance = URound((float)sqrt(mDropOffDistance));
     mBuildsAndRepairs = true;
     mPaysOnePercent = true;
     mDefends = true;
@@ -1199,17 +1212,20 @@ void EEComputerPlayer::FUN_00431697()
     result = file.Read(field)
 
 // One list of fields for each time that they changed. The original's compiler
-// gave up optimising a function of this size.
+// gave up global optimisation at a function of this size; ours needs to be
+// told. Without it the places on the stack go by the locals' names.
+#pragma optimize("g", off)
 S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
 {
-    S32 whole = 0;                      // settings that aren't there any more
-    S32 other = 0;
-    float number;
+    S32 result;
+    S32 unusedWhole = 0;                // settings that aren't there any more
+    S32 oldInt = 0;
     U32 count;
+    float unusedFloat;
     U32 i;
-    Class_0048737e *area;
-    S32 result = EEPlayer::FUN_0055fc01(major, minor, file);
+    Class_0048737e *item;               // an area
 
+    result = EEPlayer::FUN_0055fc01(major, minor, file);
     if (major == 0 && minor < 198) {
         if (result == keseOK)
             result = mCombatManager->FUN_004708a1(major, minor, file);
@@ -1230,9 +1246,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    area = new Class_0048737e(this, NULL);
-                    area->FUN_004887b3(major, minor, file);
-                    mAreas.push_back(area);
+                    item = new Class_0048737e(this, NULL);
+                    item->FUN_004887b3(major, minor, file);
+                    mAreas.push_back(item);
                 }
         }
         READ(mUnknownefa);
@@ -1259,13 +1275,13 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         READ(mInitialAttackDelayMin);
         READ(mUnknownbc8);
         READ(mTownGuardShare);
-        READ(number);
+        READ(unusedFloat);
         READ(mUnknownd40);
         READ(mUnknownd44);
         READ(mCitizenShare);
-        READ(whole);
-        READ(other);
-        READ(other);
+        READ(unusedWhole);
+        READ(oldInt);
+        READ(oldInt);
         READ(mDefenseGroupSizeMax);
         READ(mDefenseGroupSizeMin);
         READ(mEpochMinutesMax);
@@ -1311,7 +1327,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         READ(mDefensiveUnitCap);
         READ(mAttackResponseRange);
         READ(mUnknownc44);
-        READ(whole);
+        READ(unusedWhole);
         READ(mUnknownc48);
         READ(mPriestsMax);
         READ(mPriestCapShare);
@@ -1424,9 +1440,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    area = new Class_0048737e(this, NULL);
-                    area->FUN_004887b3(major, minor, file);
-                    mAreas.push_back(area);
+                    item = new Class_0048737e(this, NULL);
+                    item->FUN_004887b3(major, minor, file);
+                    mAreas.push_back(item);
                 }
         }
         READ(mUnknownefa);
@@ -1453,11 +1469,11 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         READ(mInitialAttackDelayMin);
         READ(mUnknownbc8);
         READ(mTownGuardShare);
-        READ(number);
+        READ(unusedFloat);
         READ(mUnknownd40);
         READ(mUnknownd44);
         READ(mCitizenShare);
-        READ(whole);
+        READ(unusedWhole);
         READ(mDefenseGroupSizeMax);
         READ(mDefenseGroupSizeMin);
         READ(mEpochMinutesMax);
@@ -1503,7 +1519,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         READ(mDefensiveUnitCap);
         READ(mAttackResponseRange);
         READ(mUnknownc44);
-        READ(whole);
+        READ(unusedWhole);
         READ(mUnknownc48);
         READ(mPriestsMax);
         READ(mPriestCapShare);
@@ -1628,9 +1644,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    area = new Class_0048737e(this, NULL);
-                    area->FUN_004887b3(major, minor, file);
-                    mAreas.push_back(area);
+                    item = new Class_0048737e(this, NULL);
+                    item->FUN_004887b3(major, minor, file);
+                    mAreas.push_back(item);
                 }
         }
         READ(mUnknownefa);
@@ -1660,7 +1676,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         READ(mUnknownd40);
         READ(mUnknownd44);
         READ(mCitizenShare);
-        READ(whole);
+        READ(unusedWhole);
         READ(mDefenseGroupSizeMax);
         READ(mDefenseGroupSizeMin);
         READ(mEpochMinutesMax);
@@ -1706,7 +1722,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         READ(mDefensiveUnitCap);
         READ(mAttackResponseRange);
         READ(mUnknownc44);
-        READ(whole);
+        READ(unusedWhole);
         READ(mUnknownc48);
         READ(mPriestsMax);
         READ(mPriestCapShare);
@@ -1836,9 +1852,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    area = new Class_0048737e(this, NULL);
-                    area->FUN_004887b3(major, minor, file);
-                    mAreas.push_back(area);
+                    item = new Class_0048737e(this, NULL);
+                    item->FUN_004887b3(major, minor, file);
+                    mAreas.push_back(item);
                 }
         }
         READ(mUnknownefa);
@@ -2049,9 +2065,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    area = new Class_0048737e(this, NULL);
-                    area->FUN_004887b3(major, minor, file);
-                    mAreas.push_back(area);
+                    item = new Class_0048737e(this, NULL);
+                    item->FUN_004887b3(major, minor, file);
+                    mAreas.push_back(item);
                 }
         }
         READ(mUnknownefa);
@@ -2266,9 +2282,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    area = new Class_0048737e(this, NULL);
-                    area->FUN_004887b3(major, minor, file);
-                    mAreas.push_back(area);
+                    item = new Class_0048737e(this, NULL);
+                    item->FUN_004887b3(major, minor, file);
+                    mAreas.push_back(item);
                 }
         }
         READ(mUnknownefa);
@@ -2484,9 +2500,9 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    area = new Class_0048737e(this, NULL);
-                    area->FUN_004887b3(major, minor, file);
-                    mAreas.push_back(area);
+                    item = new Class_0048737e(this, NULL);
+                    item->FUN_004887b3(major, minor, file);
+                    mAreas.push_back(item);
                 }
         }
         READ(mUnknownefa);
@@ -2687,6 +2703,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
     }
     return result;
 }
+#pragma optimize("g", on)
 
 #undef READ
 #undef READ_SINCE
@@ -2724,47 +2741,47 @@ void EEComputerPlayer::FUN_0043d3ab()
 
     if (epoch != kNoTechnology) {
         if (epoch >= 0 && epoch <= 3)
-            names.push_back("Babylon");
+            names.push_back(UString("Babylon"));
         if (epoch >= 0 && epoch <= 4 && !isWithoutSea)
-            names.push_back("Classical Greece");
+            names.push_back(UString("Classical Greece"));
         if (epoch >= 0 && epoch <= 4 && !isWithoutSea)
-            names.push_back("Carthage");
+            names.push_back(UString("Carthage"));
         if (epoch >= 0 && epoch <= 4)
-            names.push_back("Kingdom of Israel");
+            names.push_back(UString("Kingdom of Israel"));
         if (epoch >= 0 && epoch <= 4)
-            names.push_back("Assyrian Empire");
+            names.push_back(UString("Assyrian Empire"));
         if (epoch >= 0 && epoch <= 5)
-            names.push_back("Byzantine Rome");
+            names.push_back(UString("Byzantine Rome"));
         if (epoch >= 4 && epoch <= 8 && !isWithoutSea)
-            names.push_back("England");
+            names.push_back(UString("England"));
         if (epoch >= 4 && epoch <= 8)
-            names.push_back("Franks");
+            names.push_back(UString("Franks"));
         if (epoch >= 4 && epoch <= 8 && !isWithoutSea)
-            names.push_back("Spain");
+            names.push_back(UString("Spain"));
         if (epoch >= 4 && epoch <= 8)
-            names.push_back("Kingdom of Italy");
+            names.push_back(UString("Kingdom of Italy"));
         if (epoch >= 4 && epoch <= 8)
-            names.push_back("Austria");
+            names.push_back(UString("Austria"));
         if (epoch >= 4 && epoch <= 8)
-            names.push_back("Ottoman Empire");
+            names.push_back(UString("Ottoman Empire"));
         if (epoch >= 8 && epoch <= 13 && !isWithoutSea)
-            names.push_back("United States");
+            names.push_back(UString("United States"));
         if (epoch >= 8 && epoch <= 13)
-            names.push_back("Germany");
+            names.push_back(UString("Germany"));
         if (epoch >= 8 && epoch <= 13)
-            names.push_back("Russia");
+            names.push_back(UString("Russia"));
         if (epoch >= 8 && epoch <= 13 && !isWithoutSea)
-            names.push_back("Great Britain");
+            names.push_back(UString("Great Britain"));
         if (epoch >= 8 && epoch <= 13)
-            names.push_back("Italy");
+            names.push_back(UString("Italy"));
         if (epoch >= 8 && epoch <= 13)
-            names.push_back("France");
+            names.push_back(UString("France"));
         if (epoch >= 11 && epoch <= 13)
-            names.push_back("Rebel Forces");
+            names.push_back(UString("Rebel Forces"));
         if (epoch >= 11 && epoch <= 13)
-            names.push_back("China");
+            names.push_back(UString("China"));
         if (epoch >= 12 && epoch <= 13)
-            names.push_back("Novaya Russia");
+            names.push_back(UString("Novaya Russia"));
         if (names.size() > 0) {
             S32 index = gPhysicsThread->FUN_005531c2(0, names.size() - 1);
 
@@ -2772,6 +2789,12 @@ void EEComputerPlayer::FUN_0043d3ab()
             mUnknown7ac = names[index];
         }
     }
+}
+
+void EEComputerPlayer::FUN_0043d724(S32 x, S32 y)
+{
+    if (!mUnknown467)
+        mCombatManager->FUN_0047111d(x, y, 1, 1, 1, 1, 1);
 }
 
 void EEComputerPlayer::FUN_0043d74b()
@@ -2796,13 +2819,11 @@ void EEComputerPlayer::FUN_00558fa5(std::vector<EEReplacedUnit> &units)
 {
     mCombatManager->FUN_004716d1(units);
     mCivilization->FUN_0046d6ad(units);
-    for (std::vector<EEReplacedUnit>::iterator unit = units.begin(); unit != units.end(); ++unit) {
+    for (std::vector<EEReplacedUnit>::iterator unit = units.begin(); unit != units.end(); unit++) {
         EEComplexUnit *to = (*unit).mTo;
 
         if (to->mClass->FUN_00404aee()) {
-            U32 count = mAreas.size();
-
-            for (U32 i = 0; i < count; i++)
+            for (U32 i = 0, count = mAreas.size(); i < count; i++)
                 mAreas[i]->FUN_0048746d(to);
         }
     }
@@ -2835,9 +2856,7 @@ S32 EEComputerPlayer::FUN_0055fd9b(U32 major, U32 minor)
                 if (result == keseOK) {
                     mUnknowned8 += gPhysicsThread->mTime;
 
-                    U32 count = mAreas.size();
-
-                    for (U32 i = 0; i < count && result == keseOK; i++)
+                    for (U32 i = 0, count = mAreas.size(); i < count && result == keseOK; i++)
                         result = mAreas[i]->FUN_0048884a(major, minor);
                     if (result == keseOK)
                         mUnknownee8 += gPhysicsThread->mTime;
@@ -2851,7 +2870,7 @@ S32 EEComputerPlayer::FUN_0055fd9b(U32 major, U32 minor)
     mAttackDelayMax = mAttackDelayMin > mAttackDelayMax ? mAttackDelayMin : mAttackDelayMax;
     // older ones have the square of it
     if (result == keseOK && mDropOffDistance > 25)
-        mDropOffDistance = URound((float)sqrt((double)mDropOffDistance));
+        mDropOffDistance = URound((float)sqrt(mDropOffDistance));
     mUnknownf04 = true;
     if (EEUnitClass::DAT_009418a0[mFavoriteAir] == NULL) {
         FUN_00430367();
@@ -2897,7 +2916,7 @@ void EEComputerPlayer::FUN_0043db7d(EEComplexUnit *transport)
         FUN_006363cd(66, mPlayerNumber, units);
     if (units.size() > 0) {
         std::sort(units.begin(), units.end(), UnitSorter(transport->FUN_00409823()));
-        if (FUN_0062d91e(from, transport->mClass, units[0], false, location)) {
+        if (FUN_0062d91e(from, transport->GetClass(), units[0], false, location)) {
             transport->FUN_004412d4(new EEUGLocation(location.GetX(), location.GetY(), location.GetZ(), false, true,
                                                      false, 0.0f, false, 0),
                                     0);
@@ -2916,7 +2935,9 @@ void EEComputerPlayer::FUN_0055a569(S32 technology)
 
 void EEComputerPlayer::FUN_0043dcf4(U32 time)
 {
-    mUnknownedc = URound(mUnknownc5c * 1000.0f + (S32)time);
+    float seconds = mUnknownc5c;
+
+    mUnknownedc = URound(seconds * 1000.0f + time);
     mUnknownef6 = true;
 }
 
@@ -2926,30 +2947,26 @@ void EEComputerPlayer::FUN_0043dd2f(U32 time)
     S32 minutes;
 
     if (!mUnknownef5) {
-        minutes = gPhysicsThread->FUN_005531c2(mInitialAttackDelayMin, mInitialAttackDelayMax);
+        minutes = GetRandom(mInitialAttackDelayMin, mInitialAttackDelayMax);
         minutes += mUnknownd04 * epochs;
         if (FUN_00431141())
             minutes = URound(minutes * FUN_004310c8());
         else
             minutes = URound(minutes * FUN_00430feb());
-        if (minutes < mInitialAttackDelayBoundMin)
-            minutes = mInitialAttackDelayBoundMin;
-        if (minutes > mInitialAttackDelayBoundMax)
-            minutes = mInitialAttackDelayBoundMax;
+        minutes = Limit(minutes, mInitialAttackDelayBoundMin, mInitialAttackDelayBoundMax);
         mUnknowned8 = minutes * 60000 + time;
     } else {
-        minutes = gPhysicsThread->FUN_005531c2(mAttackFrequencyMin, mAttackFrequencyMax);
-        minutes += URound(mUnknownbc4 * epochs);
+        minutes = GetRandom(mAttackFrequencyMin, mAttackFrequencyMax);
+        float factor = mUnknownbc4;
+
+        minutes += URound(epochs * factor);
         if (FUN_00431141())
             minutes = URound(minutes * FUN_00431097());
         else
             minutes = URound(minutes * FUN_00431015());
-        if (minutes < mAttackDelayMin)
-            minutes = mAttackDelayMin;
-        if (minutes > mAttackDelayMax)
-            minutes = mAttackDelayMax;
-        mHasAttacked = true;
+        minutes = Limit(minutes, mAttackDelayMin, mAttackDelayMax);
         mUnknowned8 = minutes * 60000 + time;
+        mHasAttacked = true;
     }
 }
 
@@ -2981,8 +2998,8 @@ void EEComputerPlayer::FUN_0043deb4()
 S32 EEComputerPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
 {
     S32 result = EEPlayer::FUN_0055fdc0(major, minor, file);
-    U32 left;
     U32 count;
+    U32 i;
 
     if (result == keseOK)
         result = mCombatManager->FUN_00471cb4(major, minor, file);
@@ -2999,14 +3016,15 @@ S32 EEComputerPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
     WRITE(mUnknownef7);
     WRITE(mUnknownef5);
     if (result == keseOK) {
-        left = mUnknowned8 - gPhysicsThread->mTime;
+        U32 left = mUnknowned8 - gPhysicsThread->mTime;
+
         result = file.Write(left);
     }
     WRITE(mUnknownef9);
     if (result == keseOK) {
         count = mAreas.size();
         result = file.Write(count);
-        for (U32 i = 0; i < count; i++)
+        for (i = 0; i < count; i++)
             mAreas[i]->FUN_00488993(major, minor, file);
     }
     WRITE(mUnknownefa);
@@ -3144,7 +3162,8 @@ S32 EEComputerPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
     WRITE(mResearchFactorEasy);
     WRITE(mResearchFactorHard);
     if (result == keseOK) {
-        left = mUnknownee8 - gPhysicsThread->mTime;
+        U32 left = mUnknownee8 - gPhysicsThread->mTime;
+
         result = file.Write(left);
     }
     WRITE(mTankFactoriesPerUnits);
@@ -3162,6 +3181,14 @@ S32 EEComputerPlayer::FUN_0055fdc0(U32 major, U32 minor, FSFile &file)
     WRITE(mUnknownbe0);
     WRITE(mNavalUnitWeight);
     WRITE(mAirUnitWeight);
+    if (result == keseOK) {
+        count = mFavorites.size();
+        result = file.Write(count);
+        for (i = 0; i < count; i++) {
+            WRITE(mFavorites[i].first);
+            WRITE(mFavorites[i].second);
+        }
+    }
     WRITE(mFlameThrowers);
     WRITE(mHasAttacked);
     WRITE(mDefenseUpdateEasy);
@@ -3276,15 +3303,15 @@ void EEComputerPlayer::FUN_0055bf4a(EEUnitClass *unitClass, S32 improvement)
 
         if (node != NULL) {
             EEUCUpgradeTable *table = unitClass->mUpgrade;
-            EEUnitClassUpgrade *upgrade = mUpgrades[unitClass->mIndex];
+            EEUnitClassUpgrade *upgrade = GetUpgrade(unitClass->mIndex);
 
             if (table != NULL) {
-                float share = table->mUpgrades[improvement].mStep;
+                float share = table->GetCost(improvement);
 
                 share = FUN_00556b41(unitClass->mIndex, improvement) * share;
                 for (S32 resource = kFood; resource < kCostCount; resource++)
                     mCivilization->mResources->FUN_0048c595(
-                        resource, FUN_004a0229(URound(node->mData->mCosts[resource] * upgrade->mUnknown90 * share)));
+                        resource, FUN_004a0229(URound(node->mData->mCosts[resource] * upgrade->GetUnknown90() * share)));
             }
         }
     }
@@ -3348,16 +3375,14 @@ void EEComputerPlayer::FUN_0055c397(EEUnit *unit, bool flag)
     if (mExploration != NULL && unit->mComplexUnit != NULL)
         mExploration->FUN_0047b2f9(unit->mComplexUnit, flag);
     if (unit->mClass->Slot54()) {
-        U32 count = mAreas.size();
-
-        for (U32 i = 0; i < count; i++)
+        for (U32 i = 0, count = mAreas.size(); i < count; i++)
             mAreas[i]->FUN_00488a74(unit);
     }
 }
 
 void EEComputerPlayer::FUN_0055c567(EEComplexUnit *unit)
 {
-    U32 orders = unit->mGoalQueues[0].mGoals.size();
+    U32 orders = unit->FUN_005f3473(0).size();
 
     if (unit->mClass->FUN_00404b37()) {
         mCivilization->mResources->FUN_0048ce8f(unit);
@@ -3366,7 +3391,7 @@ void EEComputerPlayer::FUN_0055c567(EEComplexUnit *unit)
         if (unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == 7 && unit->FUN_0042e347() == 0)
             unit->FUN_005e9664(0);
     }
-    orders = unit->mGoalQueues[0].mGoals.size();
+    orders = unit->FUN_005f3473(0).size();
     if (unit->mUnknown341 && orders <= 1) {
         unit->SetUnknown341(false);
         mCombatManager->FUN_00471f29(unit);
@@ -3400,8 +3425,10 @@ void EEComputerPlayer::FUN_0043f91a(U32 time)
             FUN_004307a7();
         if (EEGameOptions::DAT_0091881c.mGameType == 0)
             FUN_0043d3ab();
-        mResources[kGold] += mExtraResources;
-        mResources[kIron] += mExtraResources;
+        S32 &extra = mExtraResources;
+
+        mResources[kGold] += extra;
+        mResources[kIron] += extra;
         mUnknownef5 = true;
         if (FUN_00431141()) {
             mCivilization->FUN_0046cd18();
@@ -3440,7 +3467,7 @@ void EEComputerPlayer::FUN_0043f91a(U32 time)
         mExploration->FUN_0047b395(time);
     } else if (mCombatManager != NULL)
         mCombatManager->FUN_0046fcf9();
-    if (mToKill.size() > 0) {
+    if (mToKill.size() != 0) {
         bool was = mCombatManager->mUnknown64;
 
         mCombatManager->mUnknown64 = false;
@@ -3471,8 +3498,7 @@ void EEComputerPlayer::FUN_0043fb96()
         FUN_004312e3(resources, fish);
         for (at = resources.begin(); at != resources.end();) {
             isIn = false;
-            count = mAreas.size();
-            for (i = 0; i < count && !isIn; i++)
+            for (i = 0, count = mAreas.size(); i < count && !isIn; i++)
                 isIn = mAreas[i]->FUN_00487407(*at);
             if (isIn)
                 at = resources.erase(at);
@@ -3481,8 +3507,7 @@ void EEComputerPlayer::FUN_0043fb96()
         }
         for (at = resources.begin(); at != resources.end();) {
             isIn = false;
-            count = mAreas.size();
-            for (i = 0; i < count && !isIn; i++)
+            for (i = 0, count = mAreas.size(); i < count && !isIn; i++)
                 if (mAreas[i]->FUN_00488949(*at)) {
                     mAreas[i]->FUN_004873f0(*at);
                     isIn = true;
@@ -3499,8 +3524,7 @@ void EEComputerPlayer::FUN_0043fb96()
             area = new Class_0048737e(this, resource);
             for (at = resources.begin(); at != resources.end();) {
                 isIn = false;
-                count = mAreas.size();
-                for (i = 0; i < count && !isIn; i++)
+                for (i = 0, count = mAreas.size(); i < count && !isIn; i++)
                     if (area->FUN_00488949(*at)) {
                         area->FUN_004873f0(*at);
                         isIn = true;
@@ -3532,17 +3556,14 @@ void EEComputerPlayer::FUN_0043fb96()
 
 bool EEComputerPlayer::FUN_0043fee3(EEComplexUnit *unit)
 {
-    bool result;
+    bool result = unit->mClass->GetIsCitizen();
 
-    if (unit->mClass->GetIsCitizen())
+    if (!result && unit->mClass->FUN_00404b37() && unit->FUN_0042e347() > 0) {
+        U32 i = 0;
+
         result = true;
-    else {
-        result = false;
-        if (unit->mClass->FUN_00404b37() && unit->FUN_0042e347() > 0) {
-            result = true;
-            for (U32 i = 0; i < unit->FUN_0042e347() && result; i++)
-                result = unit->mUnknown6c[i]->mClass->GetIsCitizen();
-        }
+        for (; i < unit->FUN_0042e347() && result; i++)
+            result = unit->GetPassenger(i)->mClass->GetIsCitizen();
     }
     return result;
 }
