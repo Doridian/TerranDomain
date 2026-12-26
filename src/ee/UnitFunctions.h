@@ -66,6 +66,14 @@ void FUN_00440311(Iterator &first, Iterator &last)
     std::random_shuffle(first, last, random);
 }
 
+// ee:004738af: the same for units, as above.
+template <class Iterator>
+void FUN_004738af(Iterator &first, Iterator &last)
+{
+    ShuffleRandom random;
+    std::random_shuffle(first, last, random);
+}
+
 U32 FUN_0055dd66(EEUnit *unit);                             // which statistic counts units of its kind, 0 for none
 void FUN_0062f971(U32 flags, std::vector<U32> &bits);   // adds each flag that's set
 bool EEUUGetIsUnitClassTargetable(EEUnitClass *unitClass);  // whether it is one that others go after when hit

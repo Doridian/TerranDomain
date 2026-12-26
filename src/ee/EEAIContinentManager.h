@@ -32,9 +32,15 @@ public:
 
     EEAIContinent *FUN_0042c48a(U16 number) const;                         // by its number
     EEAIContinent *GetContinent(U16 number) { return mContinents[number]; }     // the same, inline (our name)
+    EEAIContinent *FindContinent(U16 number) const { return mContinents[number]; }  // the same, const (our name)
     // whether there's a way from one continent to another (our name)
     bool IsConnected(U16 from, U16 to) const { return (mUnknownfc + from * mContinentCount)[to]; }
 
+    EEAIArea *FUN_004111f6(U32 id)                              // an area by its mID, or NULL
+    {
+        std::map<U32, EEAIArea *>::iterator area = mAreasByID.find(id);
+        return area != mAreasByID.end() ? (*area).second : NULL;
+    }
     U32 GetNextID() { return ++mLastID; }                       // (our name)
     bool FUN_004264bc(S32 x, S32 y, U16 continent) const;             // whether a tile is beside a continent, or in it
     void FUN_0042559f(std::vector<U16> &continents, U16 continent) const; // those that one gets to from one

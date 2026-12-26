@@ -317,6 +317,28 @@ public:
         if (mUnknown2ac != time)
             mUnknown2ac = time;
     }
+    void SetUnknown310(U32 time)
+    {
+        if (mUnknown310 != time)
+            mUnknown310 = time;
+    }
+    void SetUnknown314(U32 time)
+    {
+        if (mUnknown314 != time)
+            mUnknown314 = time;
+    }
+    float GetGrowthRate() const { return mGrowthRate; }
+    void LetGoOfUnknown1dc()
+    {
+        if (mUnknown1dc != NULL)
+            mUnknown1dc->FUN_004fcad3();
+        mUnknown1dc = NULL;
+    }
+    void SetHerd(EEHerd *herd)                                      // (our name)
+    {
+        if (mUnknown200 != herd)
+            mUnknown200 = herd;
+    }
     void SetUnknown2bc(S32 effect)
     {
         if (mUnknown2bc != effect)
@@ -464,7 +486,6 @@ public:
     bool GetIsPart() const { return mUnknown1cc != NULL || mUnknown1d0 != NULL; }      // of one (our name)
     EEComplexUnit *GetUnknown1cc() const { return mUnknown1cc; }    // (our name)
     void SetUnknown334(bool value) { if (mUnknown334 != value) mUnknown334 = value; }         // (our name)
-    float GetGrowthRate() const { return mGrowthRate; }
     EEUnitAction *GetAction() const { return mAction; }
 
     void FUN_006635b6(bool isCloaked);                              // mUnknown339; not mUnknown33a without

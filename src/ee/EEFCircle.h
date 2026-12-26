@@ -17,6 +17,7 @@ public:
     virtual void FUN_004d7235(std::vector<EEComplexUnit *> &units, std::vector<EEFormationSlot> &slots);
 
     float GetLeastRadius() const { return mLeastRadius; }
+    void SetLeastRadius(float radius) { mLeastRadius = radius; }
 
     float mHalfTurn;                    // 60  pi
     float mUnknown64;                   // 64  0.5

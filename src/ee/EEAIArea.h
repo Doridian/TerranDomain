@@ -19,6 +19,7 @@ enum {
     kAreaForest = 3,
     kAreaTown = 5,
     kAreaHill = 7,
+    kAreaHerd = 9,
     kAreaPath = 10
 };
 

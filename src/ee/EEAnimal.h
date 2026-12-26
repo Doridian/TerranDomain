@@ -18,7 +18,26 @@ public:
 
     static S32 Create(FSFileSpec &file);
     static void DeleteAll();
+    static EEAnimal *FUN_004a00a2(S32 index) { return DAT_008cfa38[index]; }     // by its own index
     static EEAnimal *FUN_004cfad2(S32 object);      // by the unit class's index in dbobjects
+
+    float GetField_c0() const { return mField_c0; }
+    float GetField_c4() const { return mField_c4; }             // these are our names
+    bool GetField_b9() const { return mField_b9; }
+    S32 GetField_70() const { return mField_70; }
+    S32 GetField_74() const { return mField_74; }
+    S32 GetField_7c() const { return mField_7c; }
+    S32 GetField_80() const { return mField_80; }
+    S32 GetField_a0() const { return mField_a0; }
+    S32 GetField_a4() const { return mField_a4; }
+    S32 GetField_a8() const { return mField_a8; }
+    S32 GetField_ac() const { return mField_ac; }
+    S32 GetField_b0() const { return mField_b0; }
+    S32 GetField_b4() const { return mField_b4; }
+    S32 GetField_d0() const { return mField_d0; }
+    S32 GetField_d4() const { return mField_d4; }
+    S32 GetField_dc() const { return mField_dc; }
+    S32 GetField_e0() const { return mField_e0; }
 
     void FUN_004cf1f3();                            // unloads the graphics it lists
     EEUnitClass *FUN_004cfac7();

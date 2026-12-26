@@ -208,6 +208,14 @@ public:
     void FUN_005545e3(EEPlayer *player);                            // another sees what it sees
     void FUN_00554932(U32 time);                                    // its wonders are later by that much
     void FUN_0055495e(EEComplexUnit *unit);                         // into mUnknown894
+    // adds its herds that pass a test
+    template <class Test>
+    void FUN_004a0007(const Test &test, std::vector<EEHerd *> &herds) const
+    {
+        for (S32 i = mHerds.size() - 1; i >= 0; i--)
+            if (test(mHerds[i]))
+                herds.push_back(mHerds[i]);
+    }
     bool FUN_00554bfd(EEComplexUnit *unit);                         // puts an animal in a herd
     void FUN_00554e1c(EEUnit *unit);                                // into mUnknown7ec
     bool FUN_00554f11(EEComplexUnit *unit);                         // puts a building in a town, and makes two one
