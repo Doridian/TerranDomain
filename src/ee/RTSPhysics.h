@@ -12,6 +12,7 @@
 #include "../lle/UString.h"
 
 #include <deque>
+#include <vector>
 
 class FSFile;
 class NEMessage;
@@ -49,6 +50,11 @@ public:
     float FUN_004446a5();                           // a random number from 0 to 1
     float GetRandom(float most) { return (mRandom.Generate() * 2.0f - 1.0f) * most; }    // from -most (our name)
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
+    template <class T>
+    S32 FUN_004605b6(const std::vector<T> &items)   // a random place in some
+    {
+        return FUN_005531c2(0, items.size() - 1);
+    }
     void FUN_00553663(float interval);              // how long a tick is, in seconds
 
     // (our name) has the thread do something

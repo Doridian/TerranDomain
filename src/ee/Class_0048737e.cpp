@@ -16,6 +16,7 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "RTSTile.h"
+#include "UnitClassRows.h"
 #include "UnitFunctions.h"
 #include "UnitsInArea.h"
 
@@ -36,24 +37,6 @@ struct TileSorter {
     }
 
     U2DPoint<S32> mFrom;
-};
-
-// Rows of dbobjects, as in EEUnitClass::mIndex (our names, after the rows')
-enum {
-    kBarracks = 34,
-    kHouse = 37,
-    kTemple = 39,
-    kSettlement = 43,
-    kGranary = 52,
-    kArcheryRange = 54,
-    kUniversity = 60,
-    kHospital = 62,
-    kSiegeFactory = 63,
-    kStable = 64,
-    kMissileBase = 67,
-    kTankFactory = 68,
-    kCyberFactory = 69,
-    kCyberLaboratory = 586
 };
 
 // The kinds of area effect that these buildings have (our names)

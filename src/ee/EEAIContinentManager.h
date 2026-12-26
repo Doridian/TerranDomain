@@ -27,6 +27,7 @@ public:
     void FUN_00427d42(RTSMap *map);                             // for a new game
     void FUN_00426a47(RTSMap *map);                             // finds them all anew
     EEAIContinent *FUN_0041c537(U32 x, U32 y);                  // the continent a tile is in, or NULL
+    EEAIContinent *FUN_0042c4c2(const U2DPoint<S32> &tile) { return FUN_0041c537(tile.GetX(), tile.GetY()); }
     EEAIContinent *FUN_0042c49a(EEUnit *unit);                  // that a unit is in
     EEAIPathArea *FUN_0042c4d5(EEUnit *unit);                   // the area of it that a unit is in
     U16 FUN_0041e111(EEUnit *unit);                  // the id of that area, or 0

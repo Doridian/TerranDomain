@@ -69,6 +69,7 @@ public:
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }
     U32 GetResource() const { return mResource; }
 
+    bool FUN_0046efcf() const;                                      // whether it's just a waypoint or a point of a path
     void FUN_0061624b(S32 amount);                                  // gives it a resource
     // whether it can gather from another unit
     bool FUN_00616255(EEUnit *from, U32 x, U32 y, bool isKnown, bool evenIfEmpty);

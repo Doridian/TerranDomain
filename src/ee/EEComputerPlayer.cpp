@@ -230,7 +230,7 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
     mCivilization->mResearch->mIsActive = false;
     mCivilization->mUnits->mIsActive = false;
     mCivilization->mBuilds = false;
-    mCivilization->mImprovesGranaries = false;
+    mCivilization->mBuildsHouses = false;
     mCombatManager->mDefenseCommander->mIsActive = false;
     mExploration->mIsActive = false;
     mCombatManager->mIsActive = false;
@@ -376,7 +376,7 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
             mCombatManager->mIsActive = true;
             break;
         case kTaskGranaries:
-            mCivilization->mImprovesGranaries = true;
+            mCivilization->mBuildsHouses = true;
             break;
         case kTask5:
             break;
@@ -914,7 +914,7 @@ S32 EEComputerPlayer::FUN_004a0230(S32 object)
     S32 result = 1;
 
     if (object == 32 || object == 480)
-        if (mCivilization->mTownCenter != NULL || mCivilization->mUnknown68 != 0)
+        if (mCivilization->mTownCenter != NULL || mCivilization->mTownCenterTime != 0)
             result = 50;
     return result;
 }

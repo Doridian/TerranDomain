@@ -141,6 +141,8 @@ public:
     void FUN_005bdb5a(S32 kind);                    // calls FUN_005bf168 of its technologies of a kind
     void FUN_005bddbd(S32 kind);                    // FUN_005bf335
     void FUN_005bdf6f(S32 kind);                    // and FUN_005bf592
+    S32 FUN_005bd681() const { return mUnknown48; }
+    S32 GetField_fc() const { return mField_fc; }
 
 private:
     std::vector<EETechTreeNode> mTechs;
@@ -205,6 +207,10 @@ public:
     {
         S32 epoch = TechEpoch(id);
         return (U32)epoch < kEpochCount ? mEpochs[epoch].FUN_005bdfc1(id) : NULL;
+    }
+    EETechTreeEpoch *GetEpoch(S32 epoch)            // NULL without (our name)
+    {
+        return epoch >= 0 && epoch < kEpochCount ? &mEpochs[epoch] : NULL;
     }
     bool GetIsResearched(S32 id)                    // (our name)
     {
