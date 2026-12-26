@@ -20,6 +20,7 @@
 004874f6	Class_0048737e::FUN_004874f6	read	registers and stack slots, and which operand of three commutative operations is loaded first; same calls, tests and stores in the same order. Run by the replays
 0048844c	Class_0048737e::FUN_0048844c	read	two stack slots change places, those of the temporaries of the first two reads; otherwise the same instructions. Run by the replays
 00488b73	FUN_00488b73<IsHouse>	read	stack slots: the region has the one before the corners' in the original, the one after them in ours; otherwise the same instructions. Run by the replays
+00488eb3	FUN_00488b73<IsUnfinishedHouse>	read	stack slots, as in 00488b73. Run by the replays
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other
 004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours

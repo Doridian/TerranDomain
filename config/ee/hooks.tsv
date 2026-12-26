@@ -119,6 +119,7 @@
 0043fb96	EEComputerPlayer::FUN_0043fb96	equiv	
 0043fee3	EEComputerPlayer::FUN_0043fee3	match	
 0043ff5f	EEComputerPlayer::FUN_0043ff5f	match	
+00440311	FUN_00440311	match	
 004412d4	EEComplexUnit::FUN_004412d4	match	
 0044131b	EEWorld::FUN_0044131b	match	
 00441337	EEAIFOFavoriteUnitScreener::EEAIFOFavoriteUnitScreener	match	
@@ -181,8 +182,8 @@
 00488a50	Class_0048737e::FUN_00488a50	match	
 00488a74	Class_0048737e::FUN_00488a74	match	
 00488b73	FUN_00488b73	equiv	
-0048f885	Class_0048e928::FUN_0048f885	match	
-0048f8af	Class_0048e928::FUN_0048f8af	match	
+0048f885	EECPUnitManager::FUN_0048f885	match	
+0048f8af	EECPUnitManager::FUN_0048f8af	match	
 0049290c	EEComplexUnit::FUN_0049290c	match	
 004a01dd	EEHumanPlayer::FUN_0055fc01	match	
 004a01f1	EEHumanPlayer::FUN_0055fd9b	match	

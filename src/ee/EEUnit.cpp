@@ -680,7 +680,7 @@ void EEUnit::FUN_00617841(EEUnit *by)
     EEAIPathArea *area = DAT_00917bc8.FUN_0042c4d5(this);
     S32 least = 3;
     S32 most = 3;
-    if (area != NULL && area->mUnknown7c <= gPhysicsThread->mTime && area->mUnknown1c > 1) {
+    if (area != NULL && area->mUnknown7c <= gPhysicsThread->mTime && area->mTiles.Size() > 1) {
         if (by != NULL && (by->mClass->mClassType == 6 || by->mClass->mClassType == 22)) {
             least = gPhysicsThread->FUN_005531c2(0, 2);
             most = gPhysicsThread->FUN_005531c2(1, 2);

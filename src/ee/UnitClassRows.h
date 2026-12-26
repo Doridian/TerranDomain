@@ -36,6 +36,7 @@ enum {
     kAntiAirGun = 145,
     kAntiAirMissile = 147,
     kFishingBoatModern = 211,
+    kForage = 55,
     kPathPoint = 223,
     kWaypoint = 260,
     kTransportStone = 313,

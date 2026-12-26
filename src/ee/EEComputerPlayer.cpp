@@ -4,7 +4,7 @@
 #include "../lle/UFloat.h"
 #include "EEArtificialIntelligence.h"
 #include "Class_0048737e.h"
-#include "Class_0048e928.h"
+#include "EECPUnitManager.h"
 #include "DbCPBehavior.h"
 #include "EEAIContinentManager.h"
 #include "EEAIFOUnitSelectionScreener.h"
@@ -15,6 +15,7 @@
 #include "EECPCombatManager.h"
 #include "EECPDiplomacyManager.h"
 #include "EECPExplorationManager.h"
+#include "EECPPersonnel.h"
 #include "EECPPlayerInteractionManager.h"
 #include "EECPResearchManager.h"
 #include "EECPResourceManager.h"
@@ -339,7 +340,7 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
             std::vector<S32>::iterator first = later.begin();
             std::vector<S32>::iterator last = later.end();
 
-            FUN_0042f21c(first, last);
+            FUN_00440311(first, last);
             tasks.insert(tasks.end(), later.begin(), later.end());
             for (i = 0; i < tasks.size(); i++)
                 tasks[i];

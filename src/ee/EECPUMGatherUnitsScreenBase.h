@@ -1,5 +1,5 @@
 // EECPUMGatherUnitsScreenBase: counts units of a kind that a computer player
-// has, is making and is to make. Class_0048e928::FUN_0048f18f asks it for each.
+// has, is making and is to make. EECPUnitManager::FUN_0048f18f asks it for each.
 #ifndef EE_EECPUMGATHERUNITSSCREENBASE_H
 #define EE_EECPUMGATHERUNITSSCREENBASE_H
 

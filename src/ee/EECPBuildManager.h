@@ -18,6 +18,9 @@ public:
 
     // whether a guard tower of its is nearer to a tile than a distance, squared
     bool FUN_00465508(S32 x, S32 y, float distance);
+    // whether a settlement, a town centre or a capitol is nearer to a tile than a distance
+    bool FUN_0046528a(S32 x, S32 y, float distance);
+    bool FUN_004660b9(S32 x, S32 y);                // whether armed units of others are around a tile
     // whether a building can stand at a tile: it's free, on the continent, not
     // where an enemy shoots ... isApart: with a tile free on each side
     bool FUN_004686e0(U16 continent, U32 unitClass, const U2DPoint<S32> &tile, S32 size, bool isApart, bool);

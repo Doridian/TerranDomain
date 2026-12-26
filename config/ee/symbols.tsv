@@ -26,10 +26,12 @@
 0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
 0043d724	func	EEComputerPlayer::FUN_0043d724	slot 0x98 of its vtable (008264c0); 39 bytes that the analysis did not see as a function
 0046c966	func	EECPCivilizationManager::AttemptEpochAdvance	its own message 008a1f68 begins with the name
+0046d6ad	func	EECPCivilizationManager::FUN_0046d6ad	in its vtable
 0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name
 0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name
 00486924	func	EECPResearchManager::SetNextRandomResearchTime	its own message 008a2584 begins with the name
 00486a74	func	EECPResearchManager::Update	its own message 008a25dc begins with the name
+00488eb3	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsUnfinishedHouse@@_N@Z	the template of 00488b73 with another test: 004882ec calls it
 0049c690	func	??0EEHerd@@QAE@XZ	called for a new object in 005575f3, without arguments; stores its vtable (classes.tsv)
 0049c73c	func	??0EEHerd@@QAE@PAVEEPlayer@@JG@Z	called for a new object in 00554bfd, with the player, the kind of animal and a number; stores its vtable (classes.tsv)
 004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls

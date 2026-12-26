@@ -4,7 +4,7 @@
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
 #include "Class_0048737e.h"
-#include "Class_0048e928.h"
+#include "EECPUnitManager.h"
 #include "EEAIContinentManager.h"
 #include "EECPBuildManager.h"
 #include "EECPResearchManager.h"
@@ -61,7 +61,7 @@ EECPCivilizationManager::EECPCivilizationManager(EEComputerPlayer *player)
     mPlayer = player;
     mResources = new EECPResourceManager(this);
     mBuild = new EECPBuildManager(this);
-    mUnits = new Class_0048e928(this);
+    mUnits = new EECPUnitManager(this);
     mResearch = new EECPResearchManager(this);
     mWalls = new EECPWallManager(this);
 

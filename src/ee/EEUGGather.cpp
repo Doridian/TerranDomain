@@ -499,7 +499,7 @@ void EEUGGather::FUN_006106f9(EEComplexUnit *unit)
         // the way to the tree is blocked: another of its forest that is on the way
         U16 number = DAT_00917bc8.FUN_006129b1(U2DPoint<S32>(mResourceTarget->GetTileX(), mResourceTarget->GetTileY()));
         EEAIPathArea *area = DAT_00917bc8.mPathAreas[number];
-        if (area != NULL && area->mUnknown1c > 1) {
+        if (area != NULL && area->mTiles.Size() > 1) {
             center.SetX(mResourceTarget->mTileX);
             center.SetY(mResourceTarget->mTileY);
             FUN_00636262(center, unit->mUpgrade->GetLineOfSight(), units);

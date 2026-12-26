@@ -13,7 +13,7 @@
 #include <map>
 #include <vector>
 
-class Class_0048e928;
+class EECPUnitManager;
 class EECPBuildManager;
 class EECPResearchManager;
 class EECPResourceManager;
@@ -67,7 +67,7 @@ public:
     EECPResourceManager *mResources;                // 38
     EECPBuildManager *mBuild;                       // 3c
     EECPResearchManager *mResearch;                 // 40
-    Class_0048e928 *mUnits;                         // 44
+    EECPUnitManager *mUnits;                         // 44
     EECPWallManager *mWalls;                        // 48
     EEComputerPlayer *mPlayer;                      // 4c
     EEComplexUnit *mSettlement;                     // 50   it's filling this up, to be a town centre

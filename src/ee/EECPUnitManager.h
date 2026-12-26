@@ -1,9 +1,9 @@
-// Class_0048e928: the units of a computer player by their class, and those it
+// EECPUnitManager: the units of a computer player by their class, and those it
 // is to make. docs/COMPUTERPLAYER.md calls it the unit manager; its own name
 // isn't known: it has no virtual functions, and no message says it. It isn't
 // decompiled yet: this is only what others need of it.
-#ifndef EE_CLASS_0048E928_H
-#define EE_CLASS_0048E928_H
+#ifndef EE_EECPUNITMANAGER_H
+#define EE_EECPUNITMANAGER_H
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
@@ -40,12 +40,13 @@ struct NearestUnitSorter {
     U2DPoint<S32> mFrom;
 };
 
-class Class_0048e928 {
+class EECPUnitManager {
 public:
-    Class_0048e928(EECPCivilizationManager *civilization);
-    ~Class_0048e928();
+    EECPUnitManager(EECPCivilizationManager *civilization);
+    ~EECPUnitManager();
 
     bool FUN_0048e9d8(U32 unitClass);               // whether some of a class are to be trained
+    bool FUN_0048ea2e(U32 unitClass);               // whether one is being trained
     S32 FUN_0048eddb();                             // how many citizens it wants, of the population limit
     void FUN_0048ee0d();
     void FUN_0048ee84(EEUnit *unit);
@@ -60,6 +61,7 @@ public:
     }
     S32 FUN_0048f8d6(U32 major, U32 minor, FSFile &file);           // loads it
     bool FUN_0048fa7d();                            // whether it is to train units of a later epoch
+    void FUN_0048fb05(S32 count);                   // trains fishing boats, if it has none and none are to be
     void FUN_0048fb70(U32 unitClass, S32 count, S32, U16 area);     // trains some, or first builds where
     void FUN_0048fe8d();
     void FUN_0048feb9(S32 epoch);                   // forgets what is to be trained of the epochs before one
@@ -85,6 +87,6 @@ public:
     unsigned char mUnknown141[3];
 };
 
-ASSERT_SIZE(Class_0048e928, 0x144);
+ASSERT_SIZE(EECPUnitManager, 0x144);
 
 #endif

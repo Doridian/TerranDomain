@@ -10,6 +10,8 @@
 
 namespace std {
 
+struct random_access_iterator_tag {};
+
 template <class T, class Pointer, class Reference>
 class vector_iterator {
 public:
@@ -109,6 +111,9 @@ public:
     void push_back(const T &value) { insert(end(), value); }
     void pop_back() { erase(end() - 1); }
 
+    template <class In>
+    void assign(In first, In last) { Assign(first, last, random_access_iterator_tag()); }
+
     iterator insert(iterator where, const T &value)
     {
         size_type offset = size() == 0 ? 0 : where - begin();
@@ -138,6 +143,12 @@ public:
     void clear() { erase(begin(), end()); }
 
 private:
+    template <class In>
+    void Assign(In first, In last, random_access_iterator_tag)
+    {
+        erase(begin(), end());
+        insert(begin(), first, last);
+    }
     bool Buy(size_type count)
     {
         mFirst = 0;

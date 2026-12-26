@@ -11,6 +11,7 @@
 
 class EECPAttackCommander;
 class EECPIntelligence;
+class EECPPersonnel;
 class EEComplexUnit;
 class EEComputerPlayer;
 class EEPlayer;
@@ -28,14 +29,6 @@ public:
     bool mIsActive;                     // 48   it has chosen the task
 };
 
-// Which of its units belongs to which of the managers
-class EECPPersonnel {
-public:
-    virtual ~EECPPersonnel();
-
-    void FUN_00482520();
-    void FUN_00482b10();
-};
 
 class EECPCombatManager {
 public:

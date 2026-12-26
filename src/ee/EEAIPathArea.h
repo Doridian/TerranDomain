@@ -3,20 +3,27 @@
 #ifndef EE_EEAIPATHAREA_H
 #define EE_EEAIPATHAREA_H
 
+#include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
+#include "EEAIArea.h"
 
-class EEAIPathArea {
+#include <vector>
+
+class EEAIPathArea : public EEAIArea {
 public:
     void FUN_0042c935(const U2DPoint<S32> &tile, S32 least, S32 most);
 
-    unsigned char mUnknown0[0x1c];
-    S32 mUnknown1c;                             // 1c
-    unsigned char mUnknown20[0x5a];
+    std::vector<U16> mUnknown68;                // 68
+    U16 mUnknown78;                             // 78
     U16 mID;                                    // 7a
     U32 mUnknown7c;                             // 7c a time
-    unsigned char mUnknown80[2];
+    U16 mUnknown80;                             // 80  of a forest: the mID of the area it is in?
     U16 mNumber;                                // 82
+    U16 mUnknown84;                             // 84
+    U16 mUnknown86;                             // 86
 };
+
+ASSERT_SIZE(EEAIPathArea, 0x88);
 
 #endif

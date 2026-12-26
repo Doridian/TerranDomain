@@ -11,6 +11,8 @@ public:
     EEUnit *FUN_005fef27(EEComplexUnit *unit, EEUnit *from, EEUnit *last, S32 range, U32 resource, std::vector<EEUnit *> &tried, bool);
     EEUnit *FUN_005ff50c(EEComplexUnit *unit, EEUnit *last, U32 resource, std::vector<EEUnit *> &tried);
     EEComplexUnit *FUN_005ff597(EEComplexUnit *unit, bool);         // the next building to store at, or NULL
+    // finds where a building can stand near one, on its continent
+    bool FUN_005fed5a(EEComplexUnit *unit, U32 unitClass, GE2DPoint &place);
     bool FUN_005ffe43(EEComplexUnit *unit, EEUnit *resource);       // whether there's room for the unit at it
     virtual ~EEUCBasicCitizen() {}
     virtual void FUN_0061ad41(EEComplexUnit *unit);
