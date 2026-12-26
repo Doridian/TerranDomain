@@ -699,14 +699,17 @@ A condition's `kind` (ee:5aa80b):
 An effect has a `kind` too (ee:5ad29b), and for each kind a field that
 says which action:
 
-| kind | on | field | actions told apart so far |
-| --- | --- | --- | --- |
-| 1 | objects | `object_action`, 0 to 12 | 0 creates `object` for `players` (ee:5acd49) |
-| 2 | players | `player_action`, 0 to 11 | 5 gives the `tech` |
-| 3 | `trigger` | `trigger_action` | 0 enable, 1 disable, 2 set fired, 3 unset it |
-| 4 | the screen | `text_action` | 0 play `sound`; 1 add `objective` to one of three lists, or start it afresh; 2 and 3 show `text`, 2 with `object` as the speaker, for `text_seconds` |
-| 5 | the world | `world_action`, 0 to 6 | 0 sets the time of day |
-| 6 | computer players | `computer_action`, 0 to 6 | |
+| kind | on | field |
+| --- | --- | --- |
+| 1 | objects | `object_action`, 0 to 12 |
+| 2 | players | `player_action`, 0 to 11 |
+| 3 | `trigger` | `trigger_action`, 0 to 3 |
+| 4 | the screen | `text_action`, 0 to 3 |
+| 5 | the world | `world_action`, 0 to 6 |
+| 6 | computer players | `computer_action`, 0 to 6 |
+
+What each action does, each property of an object and each order is in
+[GAMECODE.md](GAMECODE.md), "Scenarios".
 
 An object (ee:5b5cae) is either a list of ids, `units`, or found afresh:
 those of `players` that are a `dbobject` or of a `type`, `among_object`,
@@ -714,7 +717,7 @@ those of `players` that are a `dbobject` or of a `type`, `among_object`,
 (ee:5b6fa0; 0 health, 2 to 6 resources) from `range_from` to `range_to`; and
 between `count_from` and `count_to` of them. A `type` (ee:5b58a3) is 0 for
 any; 1 to 14, one more than an epoch; 15 to 71, 15 more than a row of
-`dbfamily`; 72 to 112, not found yet; from 113 on, 113 more than a row of
+`dbfamily`; 72 to 112, 72 more than `field_224` of `dbobjects`; from 113 on, 113 more than a row of
 `dbunitset`. In the expansion's own files, with an epoch more, all but the
 first are one higher.
 
@@ -725,7 +728,7 @@ and their techs. The exceptions are 5 effects whose `object` is past the end,
 and 19 techs of players.
 
 Open: most fields of the players, complex objects and computer players; the
-other actions; an object's `type` from 72 to 112.
+three actions on computer players.
 
 ### `.civ` and the campaigns' `.txt`
 

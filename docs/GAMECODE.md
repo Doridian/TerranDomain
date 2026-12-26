@@ -329,9 +329,8 @@ height is that of its effect (`mField_7c`).
 mean by an object) and `EESMArea`. They refer to each other by their place in
 a list, so whatever moves in one is told to the others (the virtual functions
 from 005a2964 to 005a2fd4). What the files hold is in [FORMATS.md](FORMATS.md),
-"Triggers". Written: loading and saving, the tick, triggers, conditions, areas.
-Not written: what an effect does (005ad29b), how an object is looked for
-(005b5cae), and what only the editor calls.
+"Triggers". Written: all that runs in a game but three actions on computer
+players (below). Not written: most of what only the editor calls.
 
 At the start (005a2659) the effects that belong to no trigger are done, and
 the clock is set so that the first tick tests the triggers. A tick (005a1ed2):
@@ -371,7 +370,131 @@ what a scenario needs mustn't be among them. The other effects, and the
 times that triggers have to hold, are put off by as long as it took and three
 seconds more, and the wonders' by as long as it took.
 
-`tests/ee/Scenarios.cpp` saves and loads scenarios with all of it.
+`tests/ee/Scenarios.cpp` saves and loads scenarios with all of it;
+`ScenarioThings.cpp`, `ScenarioRuns.cpp` and `ScenarioEffects.cpp` compare
+objects, the tick and the effects with the original.
+
+### What an object finds
+
+005b5cae finds an `EESMObject`'s units. With `mUnknown80` it is a fixed list
+of ids; else it is looked for, once, or anew each time with `mUnknown81`.
+A unit has to pass all of these, where 0 always means that it isn't asked:
+
+| field | asks |
+| --- | --- |
+| `mDbObject`, `mType` | the class (005b58a3). A type: 1 to 14 an epoch, 15 to 71 a row of `dbfamily` + 15, 72 to 112 `field_224` of `dbobjects` + 72, from 113 a row of `dbunitset` + 113. Class types 9, 11, 12, 20 and set 0x79 are never meant |
+| `mAmongObject` | it's one that another object finds, unless the two mean each other in a circle |
+| `mInArea`, `mIsNear` | 1 in the area, or near `mNearObject`; 2 not. Near (`mDistance`): 0 in sight, 1 in range, 2 adjacent |
+| `mUnknown78`, `mUnknown5c` | 1 in that state of its script, 2 not; 6001 to 6004 find dead units, too |
+| `mUnknown7c`, `mUnknown74`, `mUnknown60` | selected by, seen by these players: 1 yes, 2 no |
+| `mInRange`, `mProperty` | the property's value is between `mRangeFrom` and `mRangeTo`, perhaps in percent |
+
+More than `mCountTo` are cut down to that many at random; fewer than
+`mCountFrom` are none. For a new unit the same fields say where it goes
+(005b65a5): 25 random tiles are tried first, then all.
+
+A property is a number, the same for objects and for the effects that change
+one. "Set" is whether 005b8823 (a unit's) and 005b80ff (a class's, for one
+player, through its upgrade) can.
+
+| property | what (005b6fa0) | set |
+| --- | --- | --- |
+| 0 | hit points | yes |
+| 1; 2 to 6 | amount of the resource; of stone, gold, wood, food, iron only | yes |
+| 7 | flight time, seconds | yes |
+| 8 | units in it | no |
+| 9, 11 | `EEComplexUnit::mUnknown284`, `mUnknown337` (whether it's animated) | yes |
+| 10 | ammunition | yes |
+| 12 | reload time left | yes |
+| 13 | the model's scale | yes |
+| 14 | power | yes |
+| 15 | time until it has rotted away | yes |
+| 16 | `mUnknown340`, how far it's built | yes |
+| 17 to 19 | `mUnknowncc[0]` to `[2]` | yes |
+| 20 to 25 | armour, by its number | class |
+| 26 to 32 | reload time, attack, work rate, flight time, leadership, how many it carries, repair | class |
+| 33 to 39 | hit points, carried amount, healing, range, sight, speed * 20, power | class |
+| 40, 41 | the upgrade's `mUnknown160`; `mUnknownf8` * 100 | class |
+| 42 to 61 | the same as 20 to 39 as they are, not what upgrades added | no |
+| 64 to 72 | the class's `field_1b0`, `1ac`, `194`, `1d4`, its least range, `1e9`, `1e8`, `1ea`, `2e3` | no |
+
+62, 63, 73 and 74 have no value.
+
+### What an effect does
+
+005ad29b, by `mKind` and that kind's action. Players come from 005a23f6.
+
+| kind | action | what |
+| --- | --- | --- |
+| 1 objects | 0 | new units (005acd49), with the object's property if it has one |
+| | 1, 2 | stop; let go again (005af0bb) |
+| | 3, 4 | kill; take away (005af26f) |
+| | 5, 6 | an order on another object's units (005b1f5b); to an area (005b32cb) |
+| | 7 | behaviour (005b1826), `mUnknown15c`: 0 explore, 1 stop, 2 and 3 a gate locked open or not, 4 patrol the town's route, 5 to 10 the unit's behaviour - 5 |
+| | 8, 12 | change a property (005b1b4c): `mUnknown108` 0 add, 1 take away, 2 set |
+| | 9 | give to another player (005acc11) |
+| | 10, 11 | name (005ac64e); turn (005aee9a) |
+| 2 players | 0, 2 | wins; loses |
+| | 1 | the camera (005b007c) |
+| | 3 | diplomacy with others |
+| | 4 | a number (005ac7f5), below |
+| | 5 | a technology or epoch, `mUnknown191`: can be researched, or is obsolete |
+| | 6 | civilization points |
+| | 7, 8 | the picture fades in; out, in 3 seconds |
+| | 9, 10 | sees the whole map; no longer |
+| | 11 | a signal on the map, at an area or an object's first unit |
+| 3 a trigger | 0 to 3 | enable, disable, fired, not fired |
+| 4 text | 0 | play a sound |
+| | 1 | add to hints, instructions or history (`mObjectiveList`), or empty it |
+| | 2 | a line of dialogue: waits its turn, with a speaker |
+| | 3 | a message on the screen |
+| 5 world | 0, 1 | the time of day; whether it goes on |
+| | 2 | a calamity (0: a random one), on a tile, on units or on nothing |
+| | 3 | a graphic effect, on a tile or units; some kinds need two units, from one to the next |
+| | 4, 5 | a cinematic starts, with its speed; ends |
+| | 6 | the environment |
+| 6 computer players | 0, 1, 2 | 005ac03f, 005ab8be, 005ab55d: not written, they need classes of the computer player that aren't there yet |
+| | 3 | nothing |
+| | 4 | what it does at all, 005b16ef, `mUnknownec` 0 to 7 |
+| | 5 | its settings, 005b0581: rows 1 to 123 of `dbcpbehavior` |
+| | 6 | its favourites, 005b152a |
+
+A player's numbers (005ac7f5) are set, added to or taken from (0, 1, 2): 0 a
+random resource, 1 all of them, 2 stone, 3 gold, 4 wood, 5 food, 6 iron, 8 the
+population limit, 10 the computer's difficulty, 11 to 20 the scenario's own
+variables, 21 to 30 tribute paid (odd) and received (even) of food, wood,
+stone, gold, iron, above that a statistic.
+
+**Orders** (`mUnknown160`): 0 what is usual (attack an enemy, gather, heal,
+repair, or go there), 1 patrol, 2 only go, 3 get into a transport, 4 unload
+there, 5 garrison, from 7 on calamity number + 6, if it's researched. Units are
+dealt out to the targets one after the other. An area "off the map" takes units
+off it, and brings them back where they were, a building by the tiles of all
+its parts; a unit that isn't on the map comes onto it.
+
+**The camera** goes from one place to another in some seconds. If both are the
+same object, and it finds only camera objects (class 359), these are the
+points of a way.
+
+**Texts for translators.** 005a21c8 writes a scenario's texts to a file, each
+with a label of effect, condition or player and its number; 005a3899 reads it
+back, 005a506b checks it and 005a4845 puts the texts in place. 005b4fd5 lists
+the sounds and pictures that a scenario needs.
+
+### Which of it the campaign recordings do
+
+| recording | objects | players | text | trigger | world | computer |
+| --- | --- | --- | --- | --- | --- | --- |
+| british | 0, 1, 4, 6, 10, 12 | 1, 4 | 2 | 0, 1 | 0, 4, 5 | |
+| germans | 0, 1, 4 to 8, 10, 12 | 1, 4, 5, 10 | 2, 3 | 0 | 0, 1 | 1, 4, 5, 6 |
+| greeks | 1, 3, 5, 8, 10, 12 | 1, 5, 9 | 2 | | 4, 5 | |
+| future | 0, 4, 6 to 8, 10 to 12 | 1, 4, 9, 10 | 2 | | 4, 5 | 0, 5 |
+| learning | 1, 10 | 1 | 2 | | 4, 5 | |
+
+They ask properties 0, 1, 7 to 9, 16, 17, 38, 49, 51 and 60, set 0, 2, 4, 5, 7
+and 17 of units, and 27, 29, 33, 36, 37 and 40 of classes. The orders are
+0 and 2, on objects and to areas. Winning, diplomacy, calamities,
+graphic effects and all other orders are only in the tests.
 
 ## The actions (EEA*)
 
@@ -675,3 +798,12 @@ Besides what DECOMPILING.md lists:
   exports; the bodies mustn't be in its header (`UIListBox.h`).
 - **`push 1` each time, or a register with 1**: which one, depends on how many
   uses `this` has. Not controlled yet (`EEAJoinOrHostAGame::FUN_0040164c`).
+- **Less inline, more finely**: how many `size();` stand at a function's end sets how much is
+  expanded before them. `EESMEffect` has functions that match with 4, 5, 8, 12, 20 and 100, and with no
+  other number: count up and compare.
+- **`operator[]` stays a call** for a vector that comes through a getter, where the member itself is expanded.
+- **`return x >= 0 ? keseOK : 9;` and `x < 0 ? 9 : keseOK`** aren't the same code; nor are
+  `if (x != a) f(1); else f(2);` and `f(x == a ? 2 : 1)`.
+- **An equivalent's `switch` with fewer cases** looks like other registers: `EESMEffect::FUN_005b1f5b` had an
+  `if`/`else` where unknown orders do nothing. A test by what it calls (`Watch.h`) found that, a building's
+  parts in 005b32cb, and calls in another order; campaigns had run without a difference.

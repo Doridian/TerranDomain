@@ -77,6 +77,15 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | rmap:1000fb67 (conditions) | The check for a function that isn't for conditions is `< 1000 && > 1001`, never true; such a one counts as false | code |
 | rmap:1000d40c (`Infinity`) | Stands for `0xFFFFFFFF`, which is read with `%d` and gives 0. No script of the game's uses it | code |
 | ee:005b0581 (`EESETSETSetAIAttribute`), rows 88, 114, 115, 116 | A scenario's effect stores minutes where the computer player keeps milliseconds: 00431697 multiplies the same rows of `dbcpbehavior` by 60000. After the effect its defence and town guard updates are always due | code |
+| ee:005b65a5 (`EESMObject`: where a new unit goes) | "Not in the area" never keeps a unit out of a rectangle: the four comparisons are joined by "and", so no tile is outside of it, and none is found. For the area of a town or continent it looks among the wrong tiles, a list that is still empty, so all are allowed | code; the same in `make difftest` |
+| ee:005b6fa0 (an object's property) | 14, power, goes on into 15 and gives the time until it has rotted away. 22 and 44, the third armour, give the second | code; the same in `make difftest` |
+| ee:005b8823 (an effect sets a unit's property) | 1, the resource, gives it a random one, then goes on into 2: always stone | code; the same in `make difftest` |
+| ee:005b80ff (an effect changes a class's armour) | What is left is what the upgrades added plus the change, without the class's own armour, though the sum is what is kept everywhere else | code |
+| ee:005acd49 (an effect's new aircraft) | Turned to the middle of the map by a wrong y: x - y of its place, not half the map's size - y | code |
+| ee:005ad29b (an effect's signal on the map) | Crashes if the object's first unit is gone or is no complex unit | code |
+| ee:005ac7f5 (an effect on a player's statistic) | Adding goes to the statistic after the one that setting changes | code |
+| ee:005ac31b (a copy of an effect) | Leaves out `mUnknown3c`, and of a camera's whether it stays at a unit and follows its target (`mUnknown18a`, `18b`) | code |
+| ee:005b0581, row 12 | One setting of the computer player is written twice, so the first number has no effect | code |
 | ee:005b0dba (same), row 67 | The effect scales the price on medium by 0.01, and 0043106b does again. Rows 96 (easy, hard) are scaled once. After the effect, medium pays a hundredth of what was meant | code |
 | ee:005b0795 (same), row 12 | Writes its second value over the first (`+0xc64` twice), so the first is lost and `+0xc60` never changes | code |
 | ee:0048098a, `dbcpbehavior` row 4 | The setting for how many troops help an ally (15) is used as the pause between two calls for help for a human ally, in ms. For its own towns and computer allies the pause is 25 s and up | code |
