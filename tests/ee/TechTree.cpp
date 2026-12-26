@@ -335,16 +335,14 @@ DIFFTEST(TechAssign, "??4EETechTreeNode@@QAEAAV0@ABV0@@Z")
 }
 
 // The table of what changes each unit is made by its own side's 005bb475, from
-// its tree of all technologies, the events and their effects.
+// its tree of all technologies, the events and their effects. It isn't emptied, so
+// all cases have one tree, and the table grows.
 DIFFTEST(TechUpgrades, "EETechTree::FUN_005bbd39")
 {
     static const S32 types[] = { 6, 9, 15, 16, 17, 18, 20, 21, 2, 19 };
     static U32 effectsOf[100][4];
     bool (*isOfStart)(EETechTree *, U32, U32 &);
     void (*find)();
-
-
-    void (EETechTree::*deleteData)();
     EEUnitClass **classes;
     EEEvent *events;
     DbEffectRow *effects;
@@ -359,7 +357,7 @@ DIFFTEST(TechUpgrades, "EETechTree::FUN_005bbd39")
     t.Find("DAT_00919e70", effects);
     t.Find("DAT_00917de8", all);
 
-    t.Find("EETechTree::FUN_005bb8ad", deleteData);
+    EETechTree *tree = NULL;
     Tree made(t);
     while (t.Case(60)) {
         MakeWorld(t);
@@ -367,7 +365,8 @@ DIFFTEST(TechUpgrades, "EETechTree::FUN_005bbd39")
             classes[i + 1] = t.OneIn(8) ? NULL : (EEUnitClass *)sClasses[i];
             sClasses[i]->mIndex = i + 1;
         }
-        EETechTree *tree = made.Make(t);
+        if (tree == NULL)
+            tree = made.Make(t);
         std::vector<S32> ids;
         for (i = 0; i < 100; i++) {
             events[i].mEffects = effectsOf[i];
@@ -416,6 +415,6 @@ DIFFTEST(TechUpgrades, "EETechTree::FUN_005bbd39")
         }
         for (i = 0; i < 100; i++)
             events[i].mEffects = NULL;
-        made.Delete();
     }
+    made.Delete();
 }
