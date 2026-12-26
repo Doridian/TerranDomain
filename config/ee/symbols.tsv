@@ -100,6 +100,7 @@
 004d19ac	func	EEGraphicObject::~EEGraphicObject	stores the class's vtable 0082aaa8, called by its deleting destructor 004d1990
 004d1c66	func	EEGraphicObject::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
 004d1ec2	func	EEGraphicObject::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+004d3715	func	?Tidy@?$tree@VUString@@U?$pair@$$CBVUString@@K@std@@U?$less@VUString@@@3@V?$allocator@U?$pair@$$CBVUString@@K@std@@@3@@std@@AAEXXZ	the end of the map at 00941868, which its atexit function jumps to
 004d4022	func	EEMusicObject::EEMusicObject	stores the class's vtable 0082aab8 in a new object (classes.tsv)
 004d4119	func	??_GEEMusicObject@@UAEPAXI@Z	slot 0 of its vtable 0082aab8: the deleting destructor VC6 makes
 004d4135	func	EEMusicObject::~EEMusicObject	stores the class's vtable 0082aab8, called by its deleting destructor 004d4119
@@ -238,6 +239,8 @@
 00615502	func	EEUGPatrol::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 00615a1f	func	??0EEUGUnloadTransport@@QAE@PAVEEComplexUnit@@JJ_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 00615af3	func	EEUGUnloadTransport::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
+0061a106	func	?Tidy@?$tree@VUString@@U?$pair@$$CBVUString@@PAV?$map@KPAVEEUnitAction@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVEEUnitAction@@@std@@@3@@std@@@std@@U?$less@VUString@@@3@V?$allocator@U?$pair@$$CBVUString@@PAV?$map@KPAVEEUnitAction@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVEEUnitAction@@@std@@@3@@std@@@std@@@3@@std@@AAEXXZ	the end of the map at 00941878, which its atexit function jumps to
+0061a1b5	func	?Tidy@?$tree@KU?$pair@$$CBKVUString@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKVUString@@@std@@@2@@std@@AAEXXZ	the end of the map at 00941858, which its atexit function jumps to
 0061c35b	func	EEUnitClass::EEUnitClass	its own message 008b5f9c begins with the name
 0062872c	func	??0EEUGAttackGround@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 00628755	func	??0EEUGAttackUnit@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
