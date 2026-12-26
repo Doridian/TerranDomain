@@ -3727,12 +3727,12 @@ void EEUnitClass::FUN_00625842(EEComplexUnit *unit)
         float shown = unit->mUnknown218;
         if (!unit->IsHidden()) {
             if (shown < kMostShown)
-                shown += gPhysicsThread->GetTickTime() * DAT_009424ac * DAT_009424a8;
+                shown += gPhysicsThread->GetTickTime() * DAT_009424a8 * DAT_009424ac;
             if (shown > kMostShown)
                 shown = kMostShown;
         } else {
             if (shown > kLeastShown)
-                shown -= gPhysicsThread->GetTickTime() * DAT_009424ac * DAT_009424a8;
+                shown -= gPhysicsThread->GetTickTime() * DAT_009424a8 * DAT_009424ac;
             if (shown < kLeastShown)
                 shown = kLeastShown;
         }

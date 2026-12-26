@@ -6,6 +6,10 @@
 class Class_004ca0f5 {
 public:
     void FUN_004ca0f5();                        // lets go of the two sounds it plays
+    void FUN_004c86a0(S32);
+
+    unsigned char mUnknown0[0x186];
+    bool mUnknown186;                           // 186 this machine is behind a firewall, for the host
 };
 
 #endif

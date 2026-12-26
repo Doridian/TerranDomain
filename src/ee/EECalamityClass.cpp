@@ -143,7 +143,7 @@ EECalamity *EEUnitCalamityClass::FUN_004afca6(EEUnit *target, EEComplexUnit *ori
     return calamity;
 }
 
-S32 EEUnitCalamityClass::FUN_004a8a26(S32, S32, S32, S32)
+S32 EEUnitCalamityClass::FUN_004a8a26(const GE3DPoint &, S32, S32, bool)
 {
     S32 result = -1;
     EEUnit *unit = EEUnitPicker::DAT_009125d8.FUN_0050ec37(gMouse->GetLocation(), 0);

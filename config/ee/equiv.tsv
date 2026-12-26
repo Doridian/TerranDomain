@@ -1,6 +1,11 @@
 # Functions of src/ee/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee)
+00401c47	EEACalamity::FUN_00401c47	read	stack slots: x, y and isOnMap have changed places; otherwise the same instructions
+00402091	EEAFindGames::FUN_0040164c	read	registers: the original has the second loop's counter in ebx and loads GetLineCount's import twice, ours has the import there and the counter on the stack; the stack slots move with that
+00402bb8	EEAJoinOrHostAGame::FUN_0040164c	read	registers: while it hosts, ours keeps 1 in edi and this on the stack, the original pushes 1 each time and keeps this; three stack slots changed places, and the store of the ping comes three moves later
+00403cf1	EEAMouseClick::FUN_00403cf1	read	inlining: the original calls vector's operator[] for the first three of the four reads of a tile's doppelgangers, ours has them inline; with 16 unused getters more only one of these is left, the place of the block that calls FUN_00403ade (the same four times), one load of mIndex, and stack slots
+00405de2	EEAWonNet::FUN_0040164c	read	inlining: the original calls the iterator's operator+ where it reads the selected game, ours has it inline; with four more inline calls behind it only two stores of 0 differ (and with 0, or from a register)
 0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
 0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
 004124e9	EEAIAStarBoundedPathGoal::FUN_0041ce5f	tested	the stack slots of x and y change places. Whole searches in random rectangles
@@ -389,3 +394,4 @@
 006645b5	FUN_00488b73<HousesInCircle>	read	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has
 006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	tested	the kind is stored before the vtable in ours, after it in the original
 00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It matched until its headers declared more: nothing in the function has changed

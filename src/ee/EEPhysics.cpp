@@ -626,7 +626,7 @@ void EEPhysics::FUN_005470b0()
             mServerMessageQueue.pop_front();
             if (tick->GetGenerateChecksum() == true
                 && (DAT_0091984c->IsServer() == true
-                    || (DAT_0091984c->IsClient() == true && ((EEClient *)DAT_0091984c)->mUnknowne0[0] == 0))) {
+                    || (DAT_0091984c->IsClient() == true && ((EEClient *)DAT_0091984c)->mUnknowne0 == 0))) {
                 bool isDumping = tick->GetDumpTheWorld();
                 U32 checksum = FUN_00545ebf(isDumping, 1);
 

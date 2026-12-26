@@ -8,6 +8,7 @@
 #include "../lle/UIForm.h"
 #include "../lle/UIManager.h"
 
+class EEUIFScenarioEditor;
 class UWideString;
 
 // what shows a selected unit (its class's name isn't known)
@@ -33,18 +34,15 @@ public:
 
 ASSERT_SIZE(EEUIFMainGame, 0x5e4);
 
-// The form of the saved games or messages (its class's name isn't known)
-class Class_0058f623 {
-public:
-    void FUN_0058f623();
-};
-
 class EEUIManager : public UIManager {
 public:
-    void FUN_0065c6a9(const UWideString &text, S32, S32, S32, S32);     // a message box
+    EEUIFScenarioEditor *GetScenarioEditor() const { return mUnknown130; }  // NULL if it isn't open (our name)
+
+    // a message box; the callback gets the argument when its button is pressed
+    void FUN_0065c6a9(const UWideString &text, S32, U32 argument, void (*callback)(U32), bool);
 
     EEUIFMainGame *mUnknown12c;                 // 12c
-    Class_0058f623 *mUnknown130;                // 130
+    EEUIFScenarioEditor *mUnknown130;           // 130
     unsigned char mUnknown134[8];
     bool mUnknown13c;                           // 13c
     unsigned char mUnknown13d[3];

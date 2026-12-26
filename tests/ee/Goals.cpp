@@ -1420,7 +1420,7 @@ DIFFTEST(LoadsTransport, "EEMLoadTransport::Execute")
 
         EEMLoadTransport order((U32)t.Random(0, t.OneIn(9) ? kThings : kThings - 1),
                                t.OneIn(3) ? (U32)t.Random(0, kThings - 1) : kNoUnit, false);
-        order.mOriginatingSlot = (unsigned char)t.Random(0, 5);
+        order.SetOriginatingSlot((unsigned char)t.Random(0, 5));
         (order.*execute)();
 
         PutUnits(before);
@@ -1462,7 +1462,7 @@ DIFFTEST(ChangesCollisionSphere, "EEMChangeSelectedUnitCollisionSphere::Execute"
         *kind = t.Random(8, 11);
 
         EEMChangeSelectedUnitCollisionSphere order(RandomBool(t));
-        order.mOriginatingSlot = 3;
+        order.SetOriginatingSlot(3);
         (order.*execute)();
 
         for (i = 0; i < kThings; i++) {

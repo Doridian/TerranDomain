@@ -85,6 +85,10 @@ ASSERT_SIZE(EEMAddUnitToSelectedGroup, 0x14);
 // Into the selection.
 class EEMAlwaysAddUnitToSelectedGroup : public EEMAddUnitToSelectedGroup {
 public:
+    EEMAlwaysAddUnitToSelectedGroup(U32 unitID) : EEMAddUnitToSelectedGroup(unitID)
+    {
+        mType = kEEMAlwaysAddUnitToSelectedGroup;
+    }
     EEMAlwaysAddUnitToSelectedGroup(unsigned char *payload) : EEMAddUnitToSelectedGroup(payload) {}
 
     virtual void Execute();
@@ -133,8 +137,11 @@ ASSERT_SIZE(EEMAttackPlayers, 0x18);
 // The selected units attack one.
 class EEMAttackUnit : public EEMessage {
 public:
-    EEMAttackUnit(U32 unitID, bool isQueued)
-        : EEMessage(kEEMAttackUnit), mUnitID(unitID), mIsQueued(isQueued) {}
+    EEMAttackUnit(U32 unitID, bool isQueued) : EEMessage(kEEMAttackUnit)
+    {
+        mUnitID = unitID;
+        mIsQueued = isQueued;
+    }
     EEMAttackUnit(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -724,8 +731,11 @@ ASSERT_SIZE(EEMGameSpeed, 0x14);
 // The selected units gather.
 class EEMGatherResource : public EEMessage {
 public:
-    EEMGatherResource(U32 unitID, bool isQueued)
-        : EEMessage(kEEMGatherResource), mUnitID(unitID), mIsQueued(isQueued) {}
+    EEMGatherResource(U32 unitID, bool isQueued) : EEMessage(kEEMGatherResource)
+    {
+        mIsQueued = isQueued;
+        mUnitID = unitID;
+    }
     EEMGatherResource(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1174,9 +1184,17 @@ ASSERT_SIZE(EEMNewEdictEnacted, 0x18);
 // The selected units go somewhere.
 class EEMPathTo : public EEMessage {
 public:
-    EEMPathTo(float yaw, float x, float y, bool isForcedMove, bool shouldFace, bool isQueued, bool useGroupMovement)
-        : EEMessage(kEEMPathTo), mYaw(yaw), mX(x), mY(y), mIsForcedMove(isForcedMove),
-          mShouldFace(shouldFace), mIsQueued(isQueued), mUseGroupMovement(useGroupMovement) {}
+    EEMPathTo(float x, float y, bool isForcedMove, bool shouldFace, float yaw, bool isQueued, bool useGroupMovement)
+        : EEMessage(kEEMPathTo)
+    {
+        mX = x;
+        mY = y;
+        mIsForcedMove = isForcedMove;
+        mShouldFace = shouldFace;
+        mYaw = yaw;
+        mIsQueued = isQueued;
+        mUseGroupMovement = useGroupMovement;
+    }
     EEMPathTo(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1378,8 +1396,11 @@ ASSERT_SIZE(EEMRemoveUnitFromSelectedGroup, 0x14);
 
 class EEMRepairUnit : public EEMessage {
 public:
-    EEMRepairUnit(U32 unitID, bool isQueued)
-        : EEMessage(kEEMRepairUnit), mUnitID(unitID), mIsQueued(isQueued) {}
+    EEMRepairUnit(U32 unitID, bool isQueued) : EEMessage(kEEMRepairUnit)
+    {
+        mUnitID = unitID;
+        mIsQueued = isQueued;
+    }
     EEMRepairUnit(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1454,8 +1475,11 @@ ASSERT_SIZE(EEMResign, 0x10);
 // Takes an improvement that's still to be paid from a kind of units.
 class EEMRemoveImprovement : public EEMessage {
 public:
-    EEMRemoveImprovement(U32 unitID, S32 improvement)
-        : EEMessage(kEEMRemoveImprovement), mUnitID(unitID), mImprovement(improvement) {}
+    EEMRemoveImprovement(U32 unitID, S32 improvement) : EEMessage(kEEMRemoveImprovement)
+    {
+        mUnitID = unitID;
+        mImprovement = improvement;
+    }
     EEMRemoveImprovement(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1522,8 +1546,11 @@ ASSERT_SIZE(EEMResearchTechnology, 0x1c);
 // The selected aircraft land.
 class EEMReturnToBase : public EEMessage {
 public:
-    EEMReturnToBase(U32 unitID, bool unknown14)
-        : EEMessage(kEEMReturnToBase), mUnitID(unitID), mField_14(unknown14) {}
+    EEMReturnToBase(U32 unitID, bool unknown14) : EEMessage(kEEMReturnToBase)
+    {
+        mUnitID = unitID;
+        mField_14 = unknown14;
+    }
     EEMReturnToBase(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1780,6 +1807,8 @@ ASSERT_SIZE(EEMSelectUnits, 0x138);
 
 class EEMAddUnitsToSelectedGroup : public EEMSelectUnits {
 public:
+    EEMAddUnitsToSelectedGroup(const GERectangle &rectangle, U32 kinds)
+        : EEMSelectUnits(rectangle, kinds, kEEMAddUnitsToSelectedGroup) {}
     EEMAddUnitsToSelectedGroup(unsigned char *payload) : EEMSelectUnits(payload) {}
 
     virtual void Execute();
@@ -1789,6 +1818,8 @@ public:
 // Each into the selection, or out of it if it's in.
 class EEMAddAndRemoveUnitsFromSelectedGroup : public EEMSelectUnits {
 public:
+    EEMAddAndRemoveUnitsFromSelectedGroup(const GERectangle &rectangle, U32 kinds)
+        : EEMSelectUnits(rectangle, kinds, kEEMAddAndRemoveUnitsFromSelectedGroup) {}
     EEMAddAndRemoveUnitsFromSelectedGroup(unsigned char *payload) : EEMSelectUnits(payload) {}
 
     virtual void Execute();
@@ -1875,8 +1906,7 @@ ASSERT_SIZE(EEMSetDiplomaticStance, 0x18);
 class EEMSetRallyGoal : public EEMessage {
 public:
     EEMSetRallyGoal(U32 unitID, const GE2DPoint &point, U32 targetID, bool isQueued)
-        : EEMessage(kEEMSetRallyGoal), mUnitID(unitID), mPoint(point), mTargetID(targetID),
-          mIsQueued(isQueued) {}
+        : EEMessage(kEEMSetRallyGoal), mPoint(point), mTargetID(targetID), mUnitID(unitID), mIsQueued(isQueued) {}
     EEMSetRallyGoal(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1915,8 +1945,11 @@ ASSERT_SIZE(EEMSetWaterLevel, 0x14);
 // The selected citizens spread over the farms around a building.
 class EEMSmartFarmers : public EEMessage {
 public:
-    EEMSmartFarmers(U32 unitID, bool isQueued)
-        : EEMessage(kEEMSmartFarmers), mUnitID(unitID), mIsQueued(isQueued) {}
+    EEMSmartFarmers(U32 unitID, bool isQueued) : EEMessage(kEEMSmartFarmers)
+    {
+        mIsQueued = isQueued;
+        mUnitID = unitID;
+    }
     EEMSmartFarmers(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -2105,8 +2138,11 @@ ASSERT_SIZE(EEMUpdatePingStat, 0x18);
 // Pays an improvement for a unit's kind.
 class EEMImproveUnit : public EEMessage {
 public:
-    EEMImproveUnit(U32 unitID, S32 improvement)
-        : EEMessage(kEEMImproveUnit), mUnitID(unitID), mImprovement(improvement) {}
+    EEMImproveUnit(U32 unitID, S32 improvement) : EEMessage(kEEMImproveUnit)
+    {
+        mUnitID = unitID;
+        mImprovement = improvement;
+    }
     EEMImproveUnit(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);

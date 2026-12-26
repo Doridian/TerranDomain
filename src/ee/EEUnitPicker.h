@@ -18,7 +18,7 @@ public:
     void FUN_0050f589(const GERectangle &rectangle, EEPlayer *player, U32 kinds, std::vector<U32> &unitIDs);
 
     void FUN_0050f663();                        // empties it
-    EEUnit *FUN_0050ec37(const GE2DPoint &mouse, U32);      // the one under the mouse, with a reference more
+    EEUnit *FUN_0050ec37(const GE2DPoint &mouse, bool);     // the one under the mouse, with a reference more
 
     unsigned char mUnknown0[0x29c];
     TSCriticalSection *mUnknown29c;             // 29c

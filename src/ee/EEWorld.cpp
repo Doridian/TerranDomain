@@ -46,6 +46,7 @@
 #include "EESoundObject.h"
 #include "EETechTree.h"
 #include "EETerrainTable.h"
+#include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
@@ -721,7 +722,7 @@ U32 EEWorld::FUN_0052e5f7(EEUnit *resource)
     return count;
 }
 
-void EEWorld::FUN_0052e64e(const GE2DPoint &screen, GEVector &direction)
+void EEWorld::FUN_0052e64e(const GE2DPoint &screen, GE3DPoint &direction)
 {
     float scale = 1.0f / DAT_00919470.GetHalfWidth();
     float half = DAT_00919470.GetOrthographicRectangle().GetWidth() * 0.5f;

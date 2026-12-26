@@ -57,7 +57,8 @@ public:
     virtual EEContagionFunctor *Slot0c() { return 0; }         // what it does to units: for a loaded game
     virtual S32 FUN_004a8a22() { return mPower; }               // the power it takes
     virtual S32 Slot14() = 0;                                   // what it's cast on
-    virtual S32 FUN_004a8a26(S32, S32, S32, S32) { return -1; } // the ID of the unit under the mouse
+    // the ID of the unit under the mouse, or -1
+    virtual S32 FUN_004a8a26(const GE3DPoint &location, S32 x, S32 y, bool isOnMap) { return -1; }
     virtual S32 FUN_004a8a2c() { return mField_e0; }
     virtual void Slot20(const DbCalamityRow &row) = 0;
     virtual void Slot24(EECalamity *calamity) = 0;              // a new one gets what only its class knows
@@ -117,7 +118,7 @@ public:
 class EEUnitCalamityClass : public EECalamityClass {
 public:
     virtual S32 Slot14() { return kCalamityOnUnit; }
-    virtual S32 FUN_004a8a26(S32, S32, S32, S32);
+    virtual S32 FUN_004a8a26(const GE3DPoint &location, S32 x, S32 y, bool isOnMap);
     virtual S32 FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool isCasting, EEUnit *target);
     virtual bool Slot4c(EEComplexUnit *unit, EEUnit *target) = 0;   // whether it can have it
 

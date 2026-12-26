@@ -1,3 +1,8 @@
+0040164c	EEAAddChatMessage::FUN_0040164c	match	
+00401743	EEABootClientFromCanceledGame::FUN_0040164c	match	
+004017e3	EEABuild::FUN_004017e3	match	
+004018c7	EEABuild::FUN_004018c7	match	
+00401934	EEABuild::FUN_00401934	match	
 # The functions the hook DLL replaces with ours (docs/HOOK.md), sorted by address.
 # make hook writes this file from what src/ee/ defines and make match finds. By hand:
 # only the status fix, and its note.
@@ -7,19 +12,76 @@
 004019a1	EETechTree::FUN_004019a1	match	
 00401a2e	EEMessage::GetIsAvailableToSend	match	
 00401af4	EEAction::`scalar deleting dtor'	match	
+00401b59	EEACalamity::FUN_00401b59	match	
+00401c47	EEACalamity::FUN_00401c47	equiv	
+00401dd5	EEMCastCalamity::EEMCastCalamity	match	
 00401e1d	EEMCastCalamity::GetMessageLabel	match	
-0040349a	EEMSelectUnits::`scalar deleting dtor'	match	
+00401e3f	EEACenterCamera::FUN_0040164c	match	
+00401f3e	EEACenterCamera::FUN_00401f3e	match	
+00401fa1	EEACenterCamera::FUN_00401fa1	match	
+00402022	EEAFindGames::EEAFindGames	match	
+00402055	EEAFindGames::`scalar deleting dtor'	match	
+00402071	EEAFindGames::~EEAFindGames	match	
+00402091	EEAFindGames::FUN_0040164c	equiv	
+004023d5	FUN_004023d5	match	
+00402b1e	EEAJoinOrHostAGame::EEAJoinOrHostAGame	match	
+00402b72	EEAJoinOrHostAGame::`scalar deleting dtor'	match	
+00402b8e	EEAJoinOrHostAGame::~EEAJoinOrHostAGame	match	
+00402bb8	EEAJoinOrHostAGame::FUN_0040164c	equiv	
+004031ab	FUN_004031ab	match	
+004031e8	FUN_004031e8	match	
+004032e1	EEUIELEActivateMultiPlayerServer::`scalar deleting dtor'	match	
+0040330c	EEUIELEActivateMultiPlayerClient::`scalar deleting dtor'	match	
+0040335c	EEABuild::FUN_0040164c	match	
+0040337d	EEALasso::FUN_0040337d	match	
+0040349a	EEMAddUnitsToSelectedGroup::`scalar deleting dtor'	match	
+004034d3	EEMSelectPatrolGroup::EEMSelectPatrolGroup	match	
+0040352c	EEAMiniMap::FUN_0040164c	match	
+00403542	EEAMiniMap::FUN_00403542	match	
+0040373e	EEAMiniMap::FUN_0040373e	match	
 004039ac	EEMap::FUN_004039ac	match	
 004039d7	EEGroup::FUN_004039d7	match	
 00403a42	EEMSetRallyGoal::GetMessageLabel	match	
+00403aa1	EEAMouseClick::FUN_0040164c	match	
+00403ade	EEAMouseClick::FUN_00403ade	match	
+00403c1e	EEAMouseClick::FUN_00403c1e	match	
+00403cf1	EEAMouseClick::FUN_00403cf1	equiv	
 00404a8a	RTSTile::FUN_00404a8a	match	
+00404ac4	EEGroup::FUN_00404ac4	match	
 00404b37	EEUnitClass::FUN_00404b37	match	
 00404b58	EEMessage::EEMessage	match	
+00404bb1	EEMDropoffResource::EEMDropoffResource	match	
+00404bde	EEMLoadTransport::EEMLoadTransport	match	
 00404c19	EEMLoadTransport::GetMessageLabel	match	
+00404c1f	EEMSelectUnit::EEMSelectUnit	match	
 00404c70	EETile::FUN_00404c70	match	
 00404c83	EEGraphicEffect::FUN_00404c83	match	
+00404ce0	EEAPlayerEvent::FUN_0040164c	match	
+00404da1	EEARemovePlayer::FUN_0040164c	match	
+00404df2	EEAResetAllPlayerInfo::FUN_0040164c	match	
+00404fa1	EEASaveGame::EEASaveGame	match	
+00405000	EEASaveGame::FUN_0040164c	match	
+00405057	EEASaveGame::`scalar deleting dtor'	match	
+00405073	EEASaveGame::~EEASaveGame	match	
+0040509d	EEAScroll::EEAScroll	match	
+004050fc	EEAScroll::FUN_0040164c	match	
+004051a0	EEAScroll::FUN_004051a0	match	
+0040526a	EEAServerMigration::EEAServerMigration	match	
+0040527e	EEAScroll::`scalar deleting dtor'	match	
+0040529a	EEAServerMigration::FUN_0040164c	match	
+004058e7	EEAUpgradeImprovement::FUN_0040164c	match	
 00405a58	EESoundObject::FUN_00405a58	match	
 00405a7b	EEMImproveUnit::GetMessageLabel	match	
+00405a81	EEUIFScenarioEditor::FUN_00405a81	match	
+00405a8b	EEAWonNet::`scalar deleting dtor'	match	
+00405aa7	EEAWonNet::EEAWonNet	match	
+00405bb0	EEAWonNet::EEAWonNet	match	
+00405cbb	EEAWonNet::EEAWonNet	match	
+00405da9	EEAWonNet::~EEAWonNet	match	
+00405de2	EEAWonNet::FUN_0040164c	equiv	
+0040648f	UIListBox<EEUICWNGBLine>::GetCurrentSelection	match	
+004064c5	UIListBox<EEUICWNGBLine>::GetDisplayLine	match	
+004064f1	EEAUserPauseGame::FUN_0040164c	match	
 00406564	EEComplexDoppelganger::EEComplexDoppelganger	match	
 00406586	EEComplexDoppelganger::~EEComplexDoppelganger	match	
 0040659d	EEComplexDoppelganger::FUN_0040659d	match	
@@ -1368,7 +1430,7 @@
 004c04bb	EEMAddRemoveResources::GetMessageLabel	match	
 004c04c1	EEMAddUnitToSelectedGroup::EEMAddUnitToSelectedGroup	match	
 004c04f4	EEMAttackGround::GetMessageLabel	match	
-004c04fa	EEMReplantFarms::`scalar deleting dtor'	match	
+004c04fa	EEMBuildUnit::`scalar deleting dtor'	match	
 004c0525	EEMAttackPlayers::GetMessageLabel	match	
 004c052b	EEMBuildGate::EEMBuildGate	match	
 004c0568	EEMBuildUnit::EEMBuildUnit	match	
@@ -1619,6 +1681,7 @@
 004dd727	EEWorld::FUN_004dd727	match	
 004f43a5	EEAEManager::Slot8	match	
 004fcad3	RTSUnit::FUN_004fcad3	match	
+004fdff9	EEGoalQueueContainer::FUN_004fdff9	match	
 005112d5	EEMap::EEMap	match	
 0051136a	EEMap::EEMap	match	
 00511402	EEMap::~EEMap	match	
@@ -3545,7 +3608,11 @@
 00628e8e	RTSUnit::FUN_00628e8e	match	
 00628f47	RTSUnit::FUN_00628f47	match	
 00628f9a	RTSUnit::FUN_00628f9a	match	
+00640b5d	EEAUpgradeImprovement::EEAUpgradeImprovement	match	
+00640ba2	EEAUpgradeImprovement::`scalar deleting dtor'	match	
+00645b13	UIListBox<EEUICWNGBLine>::GetLineCount	match	
 00651420	EEAreaEffect::Slot20	match	
+00659c25	EEMHealUnit::EEMHealUnit	match	
 006634ff	EEAECloaking::EEAECloaking	match	
 00663517	EEAECloaking::`scalar deleting dtor'	match	
 00663533	EEAECloaking::~EEAECloaking	match	

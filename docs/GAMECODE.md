@@ -290,6 +290,47 @@ height is that of its effect (`mField_7c`).
 
 `tests/ee/AreaEffects.cpp` and `tests/ee/Calamities.cpp` run them.
 
+## The actions (EEA*)
+
+An `EEAction` is work for the thread of the user interface, that any thread may
+order: messages that have run (`EEMChat`, `EEMPlayerEvent`), the lobby, the
+network, and the interface itself, for what is to be done once it isn't busy.
+It's a `UReferenceCounter` with three virtual functions: the destructor,
+`FUN_0040164c`, which does it, and `FUN_0056278e`, which is empty in all of
+these. The classes are named from RTTI; EEUndo, EERedo and EESEA* are the
+scenario editor's.
+
+- `EEUserInterface::FUN_0066192f` takes a reference and puts it into the queue.
+- `006608d7` runs the queue, with the manager of the interface locked and the
+  world locked for writing. What has been done goes to a second queue, which
+  keeps the last 100; it empties the one of what can be done again if
+  `mField_8` is set.
+- `00661984` does the next of those again (EERedo, 00594b41).
+
+| Class | What it does | Made by |
+|---|---|---|
+| EEAAddChatMessage | shows a line of chat | EEMChat 004b4cf7 |
+| EEABootClientFromCanceledGame | leaves the form, with a message | EEClient 004afe78 004b0580 004b0b74, 0065fb7c 00660c45 |
+| EEABuild | orders the building that is placed | 0064ca7a 00658c60 0064df0a 0064df20 |
+| EEACalamity | orders the calamity that is placed | 0064ca97 0064f9c3 006594e7 |
+| EEACenterCamera | moves the camera to a place | 00560115 00560179 005601c5 |
+| EEAFindGames | fills the list with the games that were found | 004101d9 0041021a 00410c0f |
+| EEAJoinOrHostAGame | connects to a game, or opens one | 005227e4 0052290d 004c6898 004c84a8 |
+| EEALasso | selects what is in the rectangle | 0064ca55 005871b2 0058725b 00643583 0064366c |
+| EEAMiniMap | a click on the small map | 0065ee2e 0065e853 0065eafa |
+| EEAMouseClick | a click on the world; `FUN_00403cf1` is the right button's order | 0064c8b0 00583508 0058a70e |
+| EEAPlayerEvent | moves the camera to where the player's event was | 005d8af8 |
+| EEARemovePlayer | boots a player, on the host | 004c3839 00663432 005c9a0b |
+| EEAResetAllPlayerInfo | shows civilizations and epochs anew | 00668089 |
+| EEASaveGame | saves the game | 005d60cd |
+| EEAScroll | moves the camera, polled every 25 ms | 0058d3e1 0064c8b0 0058e30d 0064e197 |
+| EEAServerMigration | another player's machine becomes the host | EEClient 004b0b74 |
+| EEAUpgradeImprovement | orders the technology of a button | 006402dc 006409bb |
+| EEAUserPauseGame | pauses the game or lets it go on, on the host | 005d0890 00649f9a |
+| EEAWonNet | shows what WON's lobby has told | 004c8fbb 004c8ccf 004ca522 004cab2a |
+
+None of them times attacks or reads numbers from text.
+
 ## What has made it match
 
 Besides what DECOMPILING.md lists:
@@ -395,3 +436,17 @@ Besides what DECOMPILING.md lists:
 - **Behaviours are tested by what they call** (`tests/ee/Watch.h`): each callee is replaced by one that
   writes down its name and arguments and answers at random. It found a condition the wrong way round in
   a function (`EEUCBasicCitizen::FUN_0061ad41`) whose different order of blocks had hidden it.
+- **The budget counts what is still to come.** Inline calls behind a place
+  lower what is left there: `unit->GetClass();` a few times at the end shows
+  how many getters are missing (then look for fields that were read through
+  one), in the middle it only counts for what is before it.
+- **`fld x; fild; fadd st(1)`**: the integers were in locals first.
+- **`mov [ebp-4], 0` at a function's start**: the flag of a conditional
+  temporary with a destructor, such as a `GE2DPoint` within a `new`.
+- **A message's vtable before its fields**: its constructor assigns them in the
+  body, in the order that shows.
+- **A `const` accessor** can be inlined where the same one without it isn't.
+- **A call through an import that ours has inline**: a template that lle
+  exports; the bodies mustn't be in its header (`UIListBox.h`).
+- **`push 1` each time, or a register with 1**: which one, depends on how many
+  uses `this` has. Not controlled yet (`EEAJoinOrHostAGame::FUN_0040164c`).

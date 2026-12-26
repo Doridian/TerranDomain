@@ -18,7 +18,9 @@ public:
     U32 mUnknown98;                     // 98
     unsigned char mUnknown9c[4];
     volatile bool mIsInShiftMode;                // a0  EEMEnterShiftMode sets it, EEMExitShiftMode clears it
-    unsigned char mUnknowna1[0x3f];
+    unsigned char mUnknowna1[3];
+    bool mUnknowna4;                    // a4 the edges of the screen don't move the camera
+    unsigned char mUnknowna5[0x3b];
 };
 
 ASSERT_SIZE(EEMouse, 0xe0);

@@ -9,7 +9,7 @@
 #include "../lle/TMTimer.h"
 #include "../lle/TSThread.h"
 #include "../lle/UResourceFile.h"
-#include "EEAction.h"
+#include "EEAAddChatMessage.h"
 #include "EEActiveGroup.h"
 #include "EEAirTrafficControl.h"
 #include "EESelectedGroup.h"

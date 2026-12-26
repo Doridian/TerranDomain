@@ -64,6 +64,9 @@ extern U32 DAT_008cf760;                // 0 as a game starts
 extern UString DAT_009139a8;            // whose campaigns: FUN_00675f8a's
 extern UWideString DAT_00919308;        // the name of the one who plays here
 extern UWideString DAT_0091931c;        // and in a game of the lobby
+extern UWideString DAT_009192b8;        // and of the last game that he hosted
+extern UWideString DAT_00913260;        // the version, for those who connect
+extern U32 DAT_00919868;                // the checksum of the executable, for them too
 extern EEGraphics *gGraphicsThread;
 extern EEMusicManager *gMusicManager;
 extern GEViewport DAT_00919470;                // what the camera sees of the world

@@ -98,7 +98,7 @@ public:
 
     static Constructor sConstructors[256];      // by type
 
-private:
+protected:
     unsigned char mType;
     unsigned char mForSpecificSlot;
     unsigned char mOriginatingSlot;

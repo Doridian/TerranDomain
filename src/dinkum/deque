@@ -10,13 +10,23 @@
 
 namespace std {
 
+// What an iterator of a deque points to, for the algorithms (ValueType)
+template <class T>
+struct DequeIteratorOf {};
+
+template <class T>
+inline T *ValueType(const DequeIteratorOf<T> &)
+{
+    return 0;
+}
+
 template <class T, class Allocator = allocator<T> >
 class deque {
 public:
     typedef size_t size_type;
     enum { kPerBlock = 4096 / sizeof(T), kMapStep = 1 };
 
-    class iterator {
+    class iterator : public DequeIteratorOf<T> {
     public:
         iterator() : mOffset(0), mContainer(0) {}
         iterator(size_type offset, const deque *container) : mOffset(offset), mContainer(container) {}
@@ -29,12 +39,15 @@ public:
             return mContainer->mMap[block][offset];
         }
         iterator &operator++() { ++mOffset; return *this; }
+        iterator operator++(int) { iterator before = *this; ++*this; return before; }
         iterator &operator--() { --mOffset; return *this; }
-        iterator &operator+=(size_type count) { mOffset += count; return *this; }
-        iterator operator+(size_type count) const { iterator moved = *this; return moved += count; }
-        iterator &operator-=(size_type count) { mOffset -= count; return *this; }
-        iterator operator-(size_type count) const { iterator moved = *this; return moved -= count; }
-        size_type operator-(const iterator &other) const { return mOffset - other.mOffset; }
+        iterator &operator+=(ptrdiff_t count) { mOffset += count; return *this; }
+        iterator operator+(ptrdiff_t count) const { iterator moved = *this; return moved += count; }
+        iterator &operator-=(ptrdiff_t count) { mOffset -= count; return *this; }
+        iterator operator-(ptrdiff_t count) const { iterator moved = *this; return moved -= count; }
+        ptrdiff_t operator-(const iterator &other) const { return (ptrdiff_t)(mOffset - other.mOffset); }
+        bool operator<(const iterator &other) const { return mOffset < other.mOffset; }
+        bool operator<=(const iterator &other) const { return !(other < *this); }
         bool operator==(const iterator &other) const
         {
             return mContainer == other.mContainer && mOffset == other.mOffset;

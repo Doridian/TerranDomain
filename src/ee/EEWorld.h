@@ -203,6 +203,7 @@ public:
     S32 GetHour() const { return URound(mTimeOfDay * 24.0f); }     // (our name)
     EEEffectManager *GetEffects() const { return mEffects; }
     EEMap *GetMap() const { return (EEMap *)mMap; }
+    EECameraControl &GetCamera() { return mCamera; }        // (our name)
     EEUnit *GetUnit(U32 id) { return (EEUnit *)FUN_0053b889(id); }
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
     EEPlayer *GetOwnPlayer() const { return GetPlayer(mOwnPlayer); }
@@ -225,7 +226,7 @@ public:
     void FUN_0052e1ad();                                        // deletes them all
     void FUN_0052e203(FSFileSpec &file, bool leaksToo);         // writes which media are loaded
     void FUN_0052e577(const GETransformation &camera, bool always);
-    void FUN_0052e64e(const GE2DPoint &screen, GEVector &direction);
+    void FUN_0052e64e(const GE2DPoint &screen, GE3DPoint &direction);
     void FUN_0052e6b0(std::vector<EEPlayer *> &players);
     void FUN_0052f26a(RTSMap *map);
     void FUN_0052f727();                                        // loads what all players use
@@ -324,7 +325,7 @@ public:
     bool mUnknownb9f;                                   // b9f
     bool mUnknownba0;                                   // ba0 units can't be hurt, and nobody wins
     bool mUnknownba1;                                   // ba1 the media that all use are loaded
-    bool mUnknownba2;                                   // ba2
+    bool mUnknownba2;                                   // ba2 the player has stopped the game: EEAUserPauseGame
     bool mUnknownba3;                                   // ba3
 
     static EEWorld DAT_00918300;

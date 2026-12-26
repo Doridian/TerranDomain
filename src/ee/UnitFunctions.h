@@ -115,6 +115,8 @@ void FUN_00603883(std::vector<T> &all, Less less, Equal equal)
 
 bool FUN_0051f96f(EEUnit *unit);                            // and whether the player here does
 bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool);    // whether the player sees it
+bool FUN_00631ab5(EEUnit *unit, EEPlayer *player);          // whether he has explored one of its tiles
+bool FUN_006631f5(EEComplexUnit *&unit);                    // the first that the player here has selected: false without one
 EEComplexUnit *FUN_006311a8(EEUnit *unit, EEComplexUnit *part);     // the nearest to the unit of the parts of a gate
 void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // where to fire at it from, if it moves
 void FUN_0062cf6a(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // the same if it doesn't
@@ -249,6 +251,7 @@ bool FUN_00638d4f(EEPlayer *player, U32 unitClass, const GE3DPoint &location, S3
 bool FUN_0063932e(EEPlayer *player, U32 unitClass, RTSTile *tile);
 // the tile under the mouse, or the closest one: whether the mouse is on the map
 bool FUN_0066322b(const GE2DPoint &mouse, RTSTile *&tile, S32 &x, S32 &y, bool);
+void FUN_00663100(const GE2DPoint &mouse, EEUnit *unit);    // shows where an order goes: a place or a unit
 bool FUN_0066326e(const GE2DPoint &mouse, RTSTile *&tile, GE3DPoint &location, bool);
 void FUN_00638b72(EEComplexUnit *to, EEComplexUnit *from, bool isOthers);   // the units that are in it
 void FUN_00638bee(EEComplexUnit *to, EEComplexUnit *from);              // its garrison

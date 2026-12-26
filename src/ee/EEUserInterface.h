@@ -22,6 +22,7 @@ public:
     void FUN_00661b54();                                        // the epoch changed
     void FUN_00661c5e(bool isPaused);
     void FUN_00661c8e();                                        // start loading
+    void FUN_00661db4(void *);                                  // the game is saved
     void FUN_00661f79(const UWideString &text, S32);            // a line of the game's messages
     void FUN_00661fd4();                                        // show anew what can be built
     void FUN_00661fe9(U32 player, U32 option);                  // a player's settings changed

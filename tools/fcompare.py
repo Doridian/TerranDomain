@@ -534,6 +534,11 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         jump = at + 5 + struct.unpack("<i", code[1:])[0] if code[0] == 0xE9 else None
         return known is not None and known not in (at, jump)
 
+    def elsewhere_data(symbol: str, at: int | None) -> bool:
+        """Whether a variable of ours with an address name, or a field of it, isn't at at."""
+        m = re.match(r"\??DAT_([0-9a-f]{8})(?:@.*?)?(?:\+([0-9a-f]+))?$", symbol)
+        return m is not None and at is not None and int(m[1], 16) + int(m[2] or "0", 16) != at
+
     a = disasm(ours_code, 0, ours_name, lambda off: start + off in sec.relocs)
     # the compiler's padding to the next function isn't part of this one
     # (nop, int3, and the no-op moves and leas VC6 aligns jump tables with)
@@ -548,6 +553,9 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         for (_, ta), (_, tb) in zip(a, b):
             na, nb = re.findall(r"‹([^›]*)›", ta), re.findall(r"‹([^›]*)›", tb)
             for x, y in zip(na, nb):
+                if elsewhere_data(x, where.get(y)):
+                    conflicts.add((y, x))
+                    continue
                 if (x == y or same(x, exe.all_names(where[y]), where[y]) or (anonymous(x) and unnamed(y))
                         # past the start of something nobody has placed yet
                         or re.search(r"\+[0-9a-f]+$", x)):

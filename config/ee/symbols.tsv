@@ -1,3 +1,8 @@
+00405aa7	func	??0EEAWonNet@@QAE@JPAV?$UIListBox@VUWideString@@@@ABVUWideString@@_N@Z	called for a new object in 004c8fbb, with a kind, a list, a text and a flag; stores its vtable (classes.tsv)
+00405bb0	func	??0EEAWonNet@@QAE@JABVUWideString@@JJ_N11@Z	called for a new object in 004c8ccf, with a kind, a text, two numbers and three flags; stores its vtable (classes.tsv)
+00405cbb	func	??0EEAWonNet@@QAE@JPAVUITextLabel@@ABVUWideString@@1_N@Z	called for a new object in 004ca522, with a kind, a label, two texts and a flag; stores its vtable (classes.tsv)
+0040648f	func	?GetCurrentSelection@?$UIListBox@VEEUICWNGBLine@@@@QBEJAAK@Z	does what the export of lle for UIListBox<UWideString> does (lle:10014ab3), for the 32 bytes of this line; called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
+004064c5	func	?GetDisplayLine@?$UIListBox@VEEUICWNGBLine@@@@QBEKXZ	does what the export of lle for UIListBox<UWideString> does (lle:10014af0); called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
 # Our names for Empire Earth.exe's functions and data: one line per address, sorted.
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
@@ -161,7 +166,7 @@
 004a64ec	func	EEAIAStarBoundedPathGoal::FUN_004a64b5	does what EEAIAStarPathfindingGoal's 004a64b5 does, called by 004a59c4 in its place
 004a9034	func	?GetCalamityClassOffsetToSave@EECalamityManager@@QAE_NPAVEECalamityClass@@AAK@Z	the condition of the check at 0053d352 names it (EEPCalamityHelper.cpp line 345)
 004afb76	func	?FUN_004a8952@EELocationCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities at a place; calls 004a8952
-004afd04	func	?FUN_004a8a26@EEUnitCalamityClass@@UAEJJJJJ@Z	slot 18 of the vtables of all classes of calamities on a unit
+004afd04	func	?FUN_004a8a26@EEUnitCalamityClass@@UAEJABVGE3DPoint@@JJ_N@Z	slot 18 of the vtables of all classes of calamities on a unit
 004afd31	func	?FUN_004a8952@EEUnitCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities on a unit; calls 004a8952
 004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls
 004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
@@ -412,6 +417,7 @@
 006288e7	func	??0EEWheel@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 00631a09	func	?EEUUGetIsUnitClassTargetable@@YA_NPAVEEUnitClass@@@Z	the condition of the check 008b29b0 names it, which 0060b544 makes with it
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+00645b13	func	?GetLineCount@?$UIListBox@VEEUICWNGBLine@@@@QBEKXZ	does what the export of lle for UIListBox<UWideString> does (lle:10014b0a), for the 32 bytes of this line; called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
 006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
 006645b5	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInCircle@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
