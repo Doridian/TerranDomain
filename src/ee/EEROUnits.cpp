@@ -857,7 +857,7 @@ void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
     U32 width = DAT_009197a4->GetWidth();
     U32 height = DAT_009197a4->GetHeight();
     float right = width;
-    float side = right * kInterfaceSide;
+    float side = width * kInterfaceSide;
     float bottom = height * kInterfaceTop;
 
     view = DAT_008d2768.GetViewRectangle();
@@ -891,9 +891,10 @@ void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
 
                     if (corner.GetY() + height < bottom) {
                         gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                    } else if (corner.GetY() - height > bottom) {
+                        gUIManager->mUnknown12c->DrawClippedText(between, &text, NULL);
                     } else {
-                        if (corner.GetY() - height <= bottom)
-                            gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                        gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
                         gUIManager->mUnknown12c->DrawClippedText(between, &text, NULL);
                     }
                 } else {
@@ -916,9 +917,10 @@ void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
 
                     if (corner.GetY() + height < bottom) {
                         gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                    } else if (corner.GetY() - height > bottom) {
+                        gUIManager->mUnknown12c->DrawClippedText(between, &text, NULL);
                     } else {
-                        if (corner.GetY() - height <= bottom)
-                            gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                        gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
                         gUIManager->mUnknown12c->DrawClippedText(between, &text, NULL);
                     }
                 } else {
