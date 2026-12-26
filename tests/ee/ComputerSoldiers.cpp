@@ -620,8 +620,8 @@ DIFFTEST(ComputerDefendsWonder, "EECPCombatManager::FUN_0047283e")
     sGroupFunctions.Set(5, (void *)GetTask);
     for (i = 0; i < kGroups; i++)
         sGroupFunctions.Give((EECPAttackSubGroup *)sGroups[i]);
-    Replace(0x4738d6, (void *)GiveGroups);
-    Replace(0x450f36, (void *)NewGroup);
+    ReplaceBoth(t, 0x4738d6, "EECPAttackCommander::FUN_004738d6", (void *)GiveGroups);
+    ReplaceBoth(t, 0x450f36, "EECPAttackCommander::FUN_00450f36", (void *)NewGroup);
     Replace(0x484eb3, (void *)Say);
     Replace(0x47d99a, (void *)AnyEnemy);
     ReplaceBoth(t, 0x55701a, "EEPlayer::FUN_0055701a", (void *)TeamOf);

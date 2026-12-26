@@ -6,6 +6,10 @@
 #include "../../src/lle/GE3DPoint.h"
 #include "../../src/lle/U2DConvexHull.h"
 #include "../../src/ee/EEAirTrafficControl.h"
+#include "../../src/ee/EECPAttackCommander.h"
+#include "../../src/ee/EECPILocation.h"
+#include "../../src/ee/EECPIntelligence.h"
+#include "../../src/ee/EEAIChokePoint.h"
 #include "../../src/ee/EEAIContinentManager.h"
 #include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEComplexUnit.h"
@@ -15,7 +19,25 @@
 #include "../../src/ee/EERenderObject.h"
 #include "../../src/ee/EEUnitSet.h"
 #include "../../src/ee/RTSMap.h"
+#include "../../src/ee/EETown.h"
 #include "../../src/ee/EEUserInterface.h"
+
+// the insert of a multimap's tree: one more of the same key comes after the others
+#define MULTIMAP_INSERT(Tree, Pair) \
+std::pair<Tree::iterator, bool> Tree::insert(const Pair &value) \
+{ \
+    Node *parent = mHead; \
+    Node *node = mHead->mParent; \
+    bool isLeft = true; \
+    while (!node->mIsNil) { \
+        parent = node; \
+        isLeft = mCompare(value.first, node->mValue.first); \
+        node = isLeft ? node->mLeft : node->mRight; \
+    } \
+    Node *added = std::TreeAdd(mHead, parent, isLeft, value); \
+    ++mSize; \
+    return std::pair<iterator, bool>(iterator(added), true); \
+}
 
 template class std::set<U32>;
 template class std::tree<U32, U32, std::less<U32>, std::allocator<U32> >;
@@ -106,22 +128,34 @@ template class std::tree<EEUnit *, EEUnit *, std::less<EEUnit *>, std::allocator
 void UnitTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 typedef std::pair<GETexture *const, RenderSimpleObject *> SimpleObjectPair;
 typedef std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> > SimpleObjectTree;
-// a multimap's: one more of the same key comes after the others
-std::pair<SimpleObjectTree::iterator, bool> SimpleObjectTree::insert(const SimpleObjectPair &value)
-{
-    Node *parent = mHead;
-    Node *node = mHead->mParent;
-    bool isLeft = true;
-    while (!node->mIsNil) {
-        parent = node;
-        isLeft = value.first < node->mValue.first;
-        node = isLeft ? node->mLeft : node->mRight;
-    }
-    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
-    ++mSize;
-    return std::pair<iterator, bool>(iterator(added), true);
-}
+MULTIMAP_INSERT(SimpleObjectTree, SimpleObjectPair)
 template class std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> >;
 void SimpleObjectTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<RenderSimpleObject *>;
 template class std::vector<RenderPlacedBuilding>;
+
+// the parts of a computer player's groups by how far they are, and places by what they're worth; the most first
+typedef std::pair<const float, EECPAttackSubGroup *> NearPartPair;
+typedef std::tree<float, NearPartPair, std::greater<float>, std::allocator<NearPartPair> > NearPartTree;
+MULTIMAP_INSERT(NearPartTree, NearPartPair)
+template class std::tree<float, NearPartPair, std::greater<float>, std::allocator<NearPartPair> >;
+void NearPartTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+typedef std::pair<const S32, EECPAttackSubGroup *> AnsweringPartPair;
+typedef std::tree<S32, AnsweringPartPair, std::less<S32>, std::allocator<AnsweringPartPair> > AnsweringPartTree;
+MULTIMAP_INSERT(AnsweringPartTree, AnsweringPartPair)
+template class std::tree<S32, AnsweringPartPair, std::less<S32>, std::allocator<AnsweringPartPair> >;
+void AnsweringPartTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+typedef std::pair<const float, EECPILocation> PlacePair;
+typedef std::tree<float, PlacePair, std::greater<float>, std::allocator<PlacePair> > PlaceTree;
+MULTIMAP_INSERT(PlaceTree, PlacePair)
+template class std::tree<float, PlacePair, std::greater<float>, std::allocator<PlacePair> >;
+void PlaceTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+template class std::vector<EECPILocation>;
+template class std::vector<EECPIntelligencePlayerFile *>;
+typedef std::pair<const S32, EEAIChokePoint *> NearChokePointPair;
+typedef std::tree<S32, NearChokePointPair, std::less<S32>, std::allocator<NearChokePointPair> > NearChokePointTree;
+MULTIMAP_INSERT(NearChokePointTree, NearChokePointPair)
+template class std::tree<S32, NearChokePointPair, std::less<S32>, std::allocator<NearChokePointPair> >;
+void NearChokePointTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+template class std::vector<EETown *>;
+template class std::vector<EEAIChokePoint *>;

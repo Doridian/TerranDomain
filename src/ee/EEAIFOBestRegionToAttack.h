@@ -16,7 +16,7 @@ class EEAIFOBestRegionToAttack {
 public:
     EEAIFOBestRegionToAttack(EECPAttackSubGroup *group, const U2DPoint<S32> &from);     // ee:0042dc67
     virtual ~EEAIFOBestRegionToAttack() {}
-    virtual float FUN_0042dd02(const EECPILocation &place) = 0;     // the lower the better
+    virtual float FUN_0042dd02(const EECPILocation &place) = 0;     // the more the better
 
     U2DPoint<S32> mFrom;                // 4
     EECPAttackSubGroup *mGroup;         // c

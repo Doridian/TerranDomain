@@ -1051,7 +1051,7 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         most = URoundUpS32(most * 0.5f);
         break;
     }
-    // no new group when so many are on their way to flares already
+    // counts who is on the way to flares already; what comes of it is overwritten below (ee's mistake)
     mAttackCommander->FUN_004737e7(busy, onTheirWay);
     for (i = busy.size() - 1; i >= 0 && isMore == true; i--) {
         count += busy[i]->mUnits.size();
@@ -1071,7 +1071,7 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         for (i = groups.size() - 1; i >= 0; i--) {
             S32 distance = groups[i]->SlotD4().DistanceToSquared(where);
 
-            nearest.insert(std::pair<const S32, EECPAttackSubGroup *>(distance, groups[i]));
+            nearest.insert(std::make_pair(distance, groups[i]));
         }
         // the nearest, and with it those before it that are fighting
         if (nearest.size() > 0)
@@ -1100,6 +1100,16 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
             }
         }
     }
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
+    SPEND4(nearest);
     if (!chosen.empty()) {
         if (EEWorld::DAT_00918300.GetOwnPlayer() == from && isAnswering)
             switch (chosen[0]->mKind) {
@@ -1121,9 +1131,10 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         isMore = isMore && canBeNew;
         if (EEWorld::DAT_00918300.GetOwnPlayer() == from && isAnswering)
             mPlayer->mInteraction->FUN_00484eb3(kMessageNobodyComes, kMessagePause);
-        if (isMore)
-            mAttackCommander->FUN_00450f36(task, kStrategyAttack);
     }
+    // where one gets to, a new group as well, even if there should be none (canBeNew) and others are on their way
+    if (isMore)
+        mAttackCommander->FUN_00450f36(task, kStrategyAttack);
 }
 
 void EECPCombatManager::FUN_004716bc()

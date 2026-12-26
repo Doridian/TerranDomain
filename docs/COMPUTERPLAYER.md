@@ -8,9 +8,11 @@ Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
 `EECPCivilizationManager`, `EECPResourceManager`, `EECPBuildManager`, `EECPUnitManager`,
 `EECPResearchManager` and what chooses its soldiers (`EECPUnitSelector` with
 `EECPUnitSelectionGroup`, `EECPCombatStrategy` and `EECPUnitRequirement`), in `src/ee/`. Of
-`EECPCombatManager` there is all but what begins an attack (0046f4ff, 0046f015), the ways a
-flare, an epoch or a scenario make groups (0047111d, 00470e16, 00470160, 004708a1) and its
-files. The other managers have headers with only what these need.
+`EECPCombatManager` there is all that begins an attack, answers a flare or makes a group for
+an epoch or a scenario; its groups too (`EECPAttackCommander`, `EECPAttackGroup`,
+`EECPAGOrder`), but not the subgroups that fight (`EECPAttackSubGroup`, `EECPASG*`), the
+units in them (`EECPASGU*`), nor the commander for defence. The other managers have headers
+with only what these need.
 
 **(cheat)** in the text marks what a human couldn't know or do; the list is under Cheats.
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
@@ -104,7 +106,12 @@ is always in when it's under attack. A task that isn't chosen just stops for tha
 (0046d06b), and the tenth, number 5, does nothing.
 
 **Flares**: when an ally sends one, 0043d724 has the combat manager answer (0047111d): it
-sends a group there and says so in the chat, or says why not.
+sends soldiers there and says so in the chat, or says why not. To a place on a
+continent goes the nearest group that can get there, and if that one is fighting the next too,
+until one that isn't. A new group is always made as well: how many are on their way already
+is counted, against a limit by difficulty, but then nothing is done with it
+([BUGS.md](BUGS.md)). On open water only one that is already answering a flare goes, if it's
+within about 17 tiles or has nothing to do.
 
 **Economy.** Citizens are 45 % of the population limit, trained ten at a time (five on
 islands). Resources are grouped into areas (`+0xb4c`), sorted by distance from its
@@ -245,7 +252,9 @@ say what of. In this order:
    has no more antiaircraft units than it has itself, else 20 to 35 %; all times 0.9 to
    1.35. Ships: the share of water on the map times 0.85 to 1.15, corrected by which of
    the two is stronger at sea; none with under 100 tiles of water. Both are then moved
-   towards the shares of the enemy's own army by a setting (rows 111 and 112). The rest
+   towards the shares of the enemy's own army by a setting, rows 111 and 112. These are the
+   weights for ships and for aircraft, as the scenario editor names them, but **each is used
+   for the other** ([BUGS.md](BUGS.md)): 0.6 for aircraft and 0.7 for ships. The rest
    goes on land. What can't be made at all in one goes to another at random (00494b46).
 5. *Fit for it* (00496134): classes that aren't marked for attack, or defence, are dropped.
 6. *The requirements*, one after the other:
@@ -303,19 +312,20 @@ the enemy is weak or away, or whether the last attack is over.
    with both there, at computers with 10 % (row 91).
 2. It counts the units of each of them, and its own, on the spot **(cheat)**, and finds
    three candidates:
-   - the one whose units spread over an area that overlaps its own, with buildings of
-     both in there, the largest overlap first; else the nearest, by the middles of the
-     areas. Both come from all units, seen or not **(cheat)**;
+   - of those whose units spread over an area that overlaps its own, with units of both in
+     there, the one with the largest area of his own, not the largest overlap; else the
+     nearest, by the middles of the areas. Both come from all units, seen or not **(cheat)**;
    - one who gathers a resource that it wants and has nobody at, the one with the fewest
      gatherers there **(cheat)**: a human sees only who is in sight;
    - the one who did it the most damage (`+0xa70`).
-3. A draw from 0 to 100 decides: up to row 25 (71) the first, up to rows 25 + 26 (91) the
-   second, above that the third. A candidate that doesn't exist leaves its part to
-   another.
+3. Rows 25 and 26 (71 and 20) are meant to be the chances of the first and the second,
+   with the rest for the third. But the draw is from 0 to 1 and is compared with 71 and 91, so
+   **it's always the first if there is one** ([BUGS.md](BUGS.md)); the others only count when
+   it has no enemy with units in the first place.
 4. The group (00450f36) is gathered from its soldiers, or trained for. A place comes
    from the target's list of buildings, weighed by value and defence (0047d258) **(cheat)**. Land,
    sea, air, helicopters, submarines and transports have subgroups of their own
-   (`EECPASG*`), a unit in one a state machine (`EECPASGU*`).
+   (`EECPASG*`), a unit in one a state machine (`EECPASGU*`). See Groups, below.
 5. If it's losing its last buildings (under 9) after its first attack, it sends
    everything (00475120).
 
@@ -333,6 +343,53 @@ What makes it attack out of turn:
 
 When it reaches epoch 10, in a game that began earlier, it makes a group to defend at once,
 of special units and counters, and one of 1 to 4 units of class 163 if it can make them (00470e16).
+
+**Groups** (`EECPAttackGroup`). The commander (`EECPAttackCommander`) keeps them, each with
+a subgroup for each kind of unit in each path area. What a soldier and a subgroup do:
+
+- *A new soldier* (00453cf1) goes to a subgroup of its kind within 18 tiles, the **farthest**
+  of them, as the list is sorted the wrong way round ([BUGS.md](BUGS.md)); else it makes a new one.
+- *The place on land* (00455ecf): the first in the list of the enemy's places that it can
+  get to. *Aircraft* (00455d09): the first they can fly to. The list (0047d258) has his
+  buildings and units, seen or not **(cheat)**, by the town they are in and by how much
+  influence defends them. The functors that should sort it again for the group always say 0, so
+  its order decides. *Ships* aren't given one of these places.
+- *Ships* (0045462a) with 25 % attack a random building of the enemy's towns by their own or
+  a neighbouring water **(cheat)**; else guard the place a scenario names, with a chance of 90 % or more; else a
+  tile of their water; else the gathering place.
+- *With nothing to do* a group goes to one of the places of defence (004769f7: chokepoints,
+  heights, forests, towns, by chances), or to the gathering place.
+- *A unit left over* (00453e10) guards its continent, in subgroups of up to ten of a kind.
+  A new one gets a place for good: with 65 % its own town there that is worth most,
+  else one of the four chokepoints nearest to the unit, at random; the whole continent if there
+  is neither, or for ships and aircraft.
+- *Better units* (0045720d): on medium and hard it orders upgrades of the classes that a
+  group has, and pays them.
+
+**When a group fights, and when it stops** (`EECPASGLand` 004491dd with its conditions
+0044c6db and orders 00448f51; the others are alike). Read only, not written or seen:
+
+- A subgroup is one state machine, with a number for its state, asked in turn. In most states
+  it looks for targets again when a time is up, 1.5 s or more (0.5 s in a fight, longer with
+  30 enemies or more around); in between it only drops those that are dead, inside
+  something, no longer an enemy's, or out of sight. On Hard the last is not asked **(cheat)**.
+- **It fights as soon as it has a target** (condition 1008, state 3000), on the way as well.
+  When there is none left it goes on with its task, or takes the next.
+- **No condition compares its strength with the enemy's**, and none asks for losses. Units
+  aren't pulled back by health either.
+- *It gives up a fight* only in one case (0045e325): the player hasn't begun an attack of its
+  own yet, it's easy or medium and not a deathmatch, the task isn't against a wonder or an
+  answer to a flare (nor of kinds 11 and 12), and it's more than 6 tiles from any player's town. Then it leaves for
+  a town (00459de3).
+- *A task ends* (0045f1a3) by its kind: a unit to kill is dead; the target's place is free of
+  that player's units and buildings; or a guard's time is over, 10 s to 2 minutes, and then with
+  half a chance.
+- Between, a group on land waits for its stragglers, goes around walls (00449c96),
+  and asks for transports when its way leaves the continent.
+
+So a better one can be put in at two places without touching the units: who is attacked, with
+what and when (0046f4ff, 00450f36), and what a subgroup is to do next (`EECPAttackGroup`
+00455ecf, 00455d09, 0045462a, and the condition 0045e325 for a retreat).
 
 **How many soldiers** (0047049e): the population limit times 1 less the citizens' share
 (55 %), less those it has. The limit is its own, above **(cheat)**.
@@ -449,8 +506,8 @@ From the code. Playing would tell which matter.
 - Prophets cast the best calamity of the moment, by themselves: nothing coordinates them
   with an attack.
 - Settings that do nothing: rows 16, 17, 43, 45, 74 to 76, 80 to 85, 113, and 27 (the
-  chance of revenge, which is what's left). The scenario effect writes them, no code
-  reads them. Row 91 (computers against computers) is the 10 % above.
+  chance of revenge). Rows 25 and 26 are read, but on the wrong scale, so they decide nothing
+  either. The scenario effect writes them. Row 91 (computers against computers) is the 10 % above.
 
 Bugs are in [BUGS.md](BUGS.md).
 
@@ -493,6 +550,8 @@ reactions, less looking ahead, instead of prices.
 | 0042f3cd, the call in 0042f395 | in place of the update of one player, or of all with 0042f395 |
 | 0052599b | where the game's setup makes an `EEComputerPlayer`; ours can be another class or an `EEHumanPlayer` without a machine |
 | virtual +0x6c, +0x7c, +0x80, +0xb4, +0x54 of `EEComputerPlayer` | back to `EEPlayer`'s, and prices, limit, epochs are honest |
+| 0046f4ff, `EECPCombatManager` | whom it attacks and when: everything it knows of the enemies goes by here |
+| 00455ecf, 00455d09, 0045462a, `EECPAttackGroup` | where a group goes next |
 | 005bd685, 0043d330 | the epoch's half time and free upgrades |
 | virtual +0xa4 (0043dcbf), and the others of `EEComputerPlayer`'s own | events: an epoch reached, a change of stance (+0xa8) |
 | 0060fdca | where its citizens drop things off; to be left to ours |
@@ -508,7 +567,7 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 
 - Read only in part: the walls (from 00499e20, from the third epoch on), how groups
   board transports, the use of aircraft, defence groups' places (004769f7), the state
-  machines of the units in a group.
+  machines of the subgroups and of the units in them.
 - Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is
   always on.
 - What the cheats seen only in the code do in a long game. The epochs, for one.

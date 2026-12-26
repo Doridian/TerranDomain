@@ -249,6 +249,14 @@ which multiplayer between the original and a port would have to keep.
 | not found (unloading, by the mouse) | After the chat box was opened by its button at the top right and closed with Escape, a left click in the mode for unloading does nothing, and the mode stays | seen, with and without our code; the cause is open |
 | ee:0064c3a1 (the main form's list of classes to make units of) | Goes through 767 of the 768 classes, so one with the index 767 would be missing from the list | code |
 | ee:0064f86c, 0064f92a (start placing a gate or wall) | Read the technology's data before they look whether there is one | code |
+| ee:0046f4ff (`EECPCombatManager`, whom it attacks), rows 25 and 26 | Draws from 0 to 1 and compares it with settings from 0 to 100 (71, and 71 + 20): the first candidate, an enemy next to it or the nearest, always wins if there is one. Who gathers what it wants, and who hurt it most, are only attacked without one | code, `make difftest` |
+| the same | If it's to stop a victory by wonders (`mUnknown60`) and finds no wonder of that team, it goes on with a NULL and crashes. It isn't known whether that can happen | code |
+| ee:0047111d (a computer player answers a flare) | Counts who is on the way already, against a limit by difficulty, and then overwrites the answer. On a continent it also makes a new group every time, even if the caller doesn't want one (`canBeNew`), as soon as another group goes | code, `make difftest` |
+| ee:00453cf1 (`EECPAttackGroup`, a new soldier) | Sorts the subgroups within 18 tiles by distance, the farthest first, and takes the first: he goes to the farthest | code, `make difftest` |
+| ee:0045462a (`EECPAttackGroup`, what ships guard) | The chance for a place that a scenario names is the *larger* of 0.9 and 0.5 + 0.05 for each, so never under 90 %. The smaller was probably meant | code, `make difftest` |
+| ee:0045720d (`EECPAttackGroup`, better units) | Looks for a class it has listed already in the wrong list, so one can be there several times | code |
+| ee:00455ecf, 00455d09 (`EECPAttackGroup`, where a group goes) | The functors that are to sort the enemy's places for this group say 0 for each, so only the order of the list counts, which knows nothing of where the group is | code, `make difftest` |
+| ee:00495033 (`EECPUnitSelector`, aircraft and ships), rows 111 and 112 | Two settings are swapped: the weight for ships (`mNavalUnitWeight`) moves the share of aircraft towards the enemy's, the one for aircraft (`mAirUnitWeight`) that of ships. The scenario editor's names for them say which is which | code |
 
 ## Units that fire without a pause (open)
 
