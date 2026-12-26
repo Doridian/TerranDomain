@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import NamedTuple
 
@@ -28,6 +29,7 @@ import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD", "/GR", "/D_MBCS", r"/I..\dinkum"]     # docs/DECOMPILING.md
+JOBS = int(os.environ.get("TD_JOBS") or 2)          # compilers at a time
 DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"], "dx7": ["/DDINKUM_INLINE_DEEPER"]}
 
 
@@ -84,18 +86,22 @@ def main() -> int:
     scalar: dict[int, str] = {}
     copies = 0
     bad = 0
-    for cpp in sorted(src.glob("*.cpp")):
-        if args.names and cpp.stem not in args.names:
-            continue
+
+    def one(cpp: Path) -> tuple[str | None, subprocess.CompletedProcess[str] | None]:
         out = object_path(mod, cpp)
         error = compile_source(mod, cpp, out)
-        if error is not None:
+        return error, None if error is not None else subprocess.run(
+            [sys.executable, "-I", str(ROOT / "tools" / "fcompare.py"), str(out), *(["-v"] if args.verbose else [])],
+            capture_output=True, text=True)
+
+    sources = [cpp for cpp in sorted(src.glob("*.cpp")) if not args.names or cpp.stem in args.names]
+    pool = ThreadPoolExecutor(JOBS)
+    for cpp, (error, r) in zip(sources, pool.map(one, sources)):
+        if r is None:
             print(error)
             print(f"match: {cpp.name} doesn't compile")
             bad += 1
             continue
-        r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "fcompare.py"), str(out),
-                            *(["-v"] if args.verbose else [])], capture_output=True, text=True)
         if r.stderr.strip():
             print(r.stderr)
             bad += 1

@@ -28,6 +28,7 @@ import struct
 import subprocess
 import sys
 from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import NamedTuple, TypedDict
 
@@ -163,12 +164,11 @@ def compile_sources(sources: list[Path], flags: list[str], outdir: Path) -> list
     headers = max((h.stat().st_mtime for d in (SRC, HOOK) for h in d.rglob("*") if h.suffix != ".cpp"
                    and h.is_file()), default=0)
     headers = max(headers, (ROOT / "tools" / "match.py").stat().st_mtime)
-    objs: list[Path] = []
-    for cpp in sources:
+
+    def one(cpp: Path) -> Path:
         obj = outdir / f"{cpp.stem}.obj"
-        objs.append(obj)
         if obj.exists() and obj.stat().st_mtime > max(cpp.stat().st_mtime, headers):
-            continue
+            return obj
         obj.unlink(missing_ok=True)
         r = subprocess.run(["nice", "-n", "10", str(VC6), *flags, f"/Fo{os.path.relpath(obj, cpp.parent)}", cpp.name],
                            cwd=cpp.parent, capture_output=True, text=True)
@@ -178,7 +178,10 @@ def compile_sources(sources: list[Path], flags: list[str], outdir: Path) -> list
         if r.returncode or not obj.exists():
             obj.unlink(missing_ok=True)
             raise HookError(f"{cpp.relative_to(ROOT)} doesn't compile")
-    return objs
+        return obj
+
+    with ThreadPoolExecutor(match.JOBS) as pool:
+        return list(pool.map(one, sources))
 
 
 # --- what a module's names are (its own process: fcompare works on one module) ----
@@ -767,7 +770,8 @@ def link(args: list[str | Path]) -> None:
 
 
 def cmd_build(args: argparse.Namespace) -> None:
-    mods: dict[str, Module] = {}
+    found: dict[str, Future[Module]] = {}
+    pool = ThreadPoolExecutor(match.JOBS)
     probe_objs: dict[str, list[Path]] = {}
     for name, info in modules.load().items():
         sources = sorted((SRC / name).glob("*.cpp"))
@@ -778,7 +782,8 @@ def cmd_build(args: argparse.Namespace) -> None:
             continue
         objs = compile_sources(sources, [*match.FLAGS, *match.DEFINES.get(name, [])], ROOT / "build" / "obj" / name)
         probe_objs[name] = compile_sources(probes, match.FLAGS, OUT / "obj" / name)
-        mods[name] = Module(info, objs)
+        found[name] = pool.submit(Module, info, objs)       # a process each
+    mods = {name: f.result() for name, f in found.items()}
     hook_objs = compile_sources(sorted(HOOK.glob("*.cpp")), OUR_FLAGS, OUT / "obj")
     load = OUT / "obj" / "load.obj"
     hook_objs.remove(load)

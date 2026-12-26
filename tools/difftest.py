@@ -172,10 +172,14 @@ def build() -> bool:
     headers = shared + [p for p in (tests / "difftest").iterdir() if p.suffix != ".cpp"]
     jobs += [(cpp, BUILD / f"{cpp.stem}.obj", headers)
              for d in (tests / "difftest", tests / MOD.name) for cpp in sorted(d.glob("*.cpp"))]
-    for cpp, out, needs in jobs:
-        objects.append(out)
-        if stale(out, [cpp, *needs]):
-            error = match.compile_source(MOD, cpp, out)
+
+    def one(job: tuple[Path, Path, list[Path]]) -> str | None:
+        cpp, out, needs = job
+        return match.compile_source(MOD, cpp, out) if stale(out, [cpp, *needs]) else None
+
+    with ThreadPoolExecutor(match.JOBS) as pool:
+        for (cpp, out, _), error in zip(jobs, pool.map(one, jobs)):
+            objects.append(out)
             if error is not None:
                 print(f"{error}\ndifftest: {cpp.relative_to(ROOT)} doesn't compile")
                 return False

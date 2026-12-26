@@ -25,7 +25,12 @@ if [ ! -f "$WINEPREFIX/system.reg" ]; then
 	fi
 fi
 
-winpath() { winepath -w "$1" 2>/dev/null; }
+# Z: is / unless somebody changed the prefix; asking Wine takes longer than compiling
+if [ "$(readlink "$WINEPREFIX/dosdevices/z:")" = / ]; then
+	winpath() { printf 'Z:%s' "$1" | tr / '\\'; }
+else
+	winpath() { winepath -w "$1" 2>/dev/null; }
+fi
 export INCLUDE="$(winpath "$vc/include");$(winpath "$vc/atl/include");$(winpath "$vc/mfc/include")"
 export LIB="$(winpath "$vc/lib");$(winpath "$vc/mfc/lib")"
 export WINEPATH="$(winpath "$vc/bin")"
