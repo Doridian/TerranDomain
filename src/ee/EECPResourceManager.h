@@ -34,7 +34,7 @@ public:
     void FUN_0048b344(EEComplexUnit *unit);         // one does nothing now
     bool FUN_0048b367(EEComplexUnit *unit);         // has a settlement built, if a citizen has far to go
     void FUN_0048b662(EEComplexUnit *unit);         // one doesn't gather any more
-    void FUN_0048b6e8(S32 resource, S32 amount);    // the player has more of a resource
+    void FUN_0048b6e8(S32 resource, U32 amount);    // the player has more of a resource
     void FUN_0048b705();                            // finds the idle ones again
     void FUN_0048b778();                            // makes mForests, mAnimals and mFish
     void FUN_0048b9e9(EETechTreeNode *technology, S32 count);       // it needs what so many of one cost
@@ -49,7 +49,7 @@ public:
     EEUnit *FUN_0048c204(U32 resource, EEUnit *citizen, bool isFarthest);   // stone, gold or iron
     EEComplexUnit *FUN_0048c424(EEUnit *unit);      // the nearest of its docks
     EEComplexUnit *FUN_0048c4d0(EEUnit *unit);      // the nearest of its settlements and town centres
-    void FUN_0048c595(S32 resource, S32 amount);    // it's to have paid as much
+    void FUN_0048c595(S32 resource, U32 amount);    // it's to have paid as much
     S32 FUN_0048c5b2(U32 major, U32 minor, FSFile &file);           // loads it
     bool FUN_0048c748(U32 resource);                // whether a settlement is to be built already
     void FUN_0048c75b();                            // the resources have changed
@@ -66,7 +66,7 @@ public:
 
     std::vector<U32> mStorages[kResourceCount];     // 4    the classes to store it at; nothing uses them
     std::vector<U16> mForests;                      // 74   numbers of path areas, nearest first
-    std::vector<EEUnit *> mAnimals;                 // 84   those to hunt; both with a reference
+    std::vector<EEComplexUnit *> mAnimals;                 // 84   those to hunt; both with a reference
     std::vector<EEUnit *> mFish;                    // 94
     std::deque<EEComplexUnit *> mGatherers[kResourceCount];     // a4   for each, with a reference; 0 the idle
     EECPCivilizationManager *mCivilization;         // 130

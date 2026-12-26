@@ -67,6 +67,9 @@ public:
         return FUN_00412f4c(x, y) == area;
     }
 
+    EEAIPathArea *GetPathArea(U16 number) { return mPathAreas[number]; }     // (our names)
+    U32 GetPathAreaCount() const { return mPathAreas.size(); }
+
     void FUN_0042823e(EEAIArea *area);                          // forgets an area
     void FUN_004285c6(EEUnit *unit);
     void FUN_004288a7(EEUnit *unit, bool isGate);               // a building stands in the way

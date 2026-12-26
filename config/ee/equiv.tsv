@@ -21,6 +21,13 @@
 0048844c	Class_0048737e::FUN_0048844c	read	two stack slots change places, those of the temporaries of the first two reads; otherwise the same instructions. Run by the replays
 00488b73	FUN_00488b73<IsHouse>	read	stack slots: the region has the one before the corners' in the original, the one after them in ours; otherwise the same instructions. Run by the replays
 00488eb3	FUN_00488b73<IsUnfinishedHouse>	read	stack slots, as in 00488b73. Run by the replays
+0048a382	EECPResourceManager::FUN_0048a382	read	registers: the combat manager is in ebx and the transport on the stack in the original, the other way round in ours; the same calls. Run by the replays
+0048a554	EECPResourceManager::FUN_0048a554	read	registers and stack slots throughout, and the first in a queue is set to NULL before the test for it in some places; the same calls and tests in the same order. Run by the replays
+0048b367	EECPResourceManager::FUN_0048b367	read	two assignments of false that the original has once, and when the distance is loaded; the same tests. Run by the replays
+0048ba3b	EECPResourceManager::FUN_0048ba3b	read	whether it is safe there is also stored in the original, which nothing reads; one stack slot less in ours. Run by the replays
+0048bba8	EECPResourceManager::FUN_0048bba8	read	EEWorldTable::GetField_10 is inline in the original and a call in ours; which registers. Run by the replays
+0048c760	EECPResourceManager::FUN_0048c760	read	registers: the iterator is in ebx and the new unit in edi in the original, the other way round in ours. Run by the replays
+0048d263	EECPResourceManager::FUN_0048d263	read	the stack slot of what erase() returns: a local's in the original, the argument's in ours. Run by the replays
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other
 004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours
