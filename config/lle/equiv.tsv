@@ -104,3 +104,21 @@
 100769a4	UIManager::UIManager	read	registers and stack places; the original calls the deque of events' constructor, ours has it inline. Followed through all 21 pictures: each gets the same texture and coordinates
 100774d8	UIManager::~UIManager	read	the original has the vector's second operator[] inline, ours calls the iterator's operator+
 1007946c	UIRadioButton::UIRadioButton	read	the original calls GE2DPoint's constructor for the second corner, ours has it inline
+1001457f	UIListBox<UWideString>::CopyData	emulated	one store of a zero is an instruction earlier
+10014891	UIListBox<UWideString>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline
+10014c4c	UIListBox<UWideString>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU
+10015244	UIListBox<UWideString>::MouseMove	emulated	the original takes the scroll bar into esi before it passes the point on, ours into ecx after
+1006a262	UIEditBox::UIEditBox	emulated	the text's two colours are copied by a call in the original, inline in ours; the order of a few stores of zero and a register for the page's size
+1006a916	UIEditBox::AddChar	emulated	the places of locals on the stack, and one of them set an instruction later
+1006b149	UIEditBox::ChangeWidth	emulated	the left edge is loaded one instruction later, and the FPU's stack is emptied one later
+1006b1f3	UIEditBox::CheckScrollBar	emulated	the original calls GE2DPoint's constructor for the corners, ours has it inline, and with it the order of the loads
+1006b551	UIEditBox::CopyData	emulated	the order of two stores and of loads around a call, and one place on the stack
+1006bc35	UIEditBox::DeleteChar	emulated	the caret's old line and index have changed places on the stack
+1006bc88	UIEditBox::DeleteLine	emulated	the vector's last operator[] calls the iterator's operator+ in the original, inline in ours
+1006bdf0	UIEditBox::DeleteText	emulated	which of the vector's begin() and the iterators' operator+ are calls and which are inline
+1006c98a	UIEditBox::GetSelectedText	emulated	the registers: the caret's line has eax in the original, edx in ours, and with them the order of the three cases' blocks
+1006cf81	UIEditBox::MouseMove	emulated	how often the timer has run stays on the stack in the original, ours has it in ecx
+1006d246	UIEditBox::ProcessEnterKey	emulated	the vector's operator[] is inline in the original where ours calls the iterator's operator+
+1006d3e7	UIEditBox::ProcessControlInput	read	the vector's last operator[] calls the iterator's operator+ in the original, inline in ours. The emulator takes the key's place on the stack for written, as ours makes it with push ecx; with that left out it agreed on all 42 branches, and in the game both did the same with Ctrl+A, copy, paste, Home and End
+1006de69	UIEditBox::SetLocation	emulated	the left edge is loaded, and stored, one instruction later
+1006e0d2	UIEditBox::UpdateKeyboard	emulated	a comparison with a register that holds zero in place of a test of itself

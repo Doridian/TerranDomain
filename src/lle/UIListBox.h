@@ -1,7 +1,6 @@
 // UIListBox: a control with lines of which one can be selected, with a scroll
 // bar if there are more than fit (lle's exports, ee's constructors). ee has it
-// for lines of its own, too. It isn't decompiled yet: this has only what's
-// inline; EEAWonNet.cpp has three of the others for its games.
+// for lines of its own, too. The bodies are in UIListBox.inl.
 #ifndef LLE_UILISTBOX_H
 #define LLE_UILISTBOX_H
 
@@ -9,9 +8,24 @@
 #include "UIScrollBar.h"
 #include "UWideString.h"
 
+#include <algorithm>
 #include <vector>
 
 class TMPoll;
+
+// what fires a list's events, the database's numbers; the names are ours
+enum {
+    kTriggerSelectionChanged = 0x3eb,
+    kTriggerDoublePressed = 0x3ec,
+    kTriggerLineDown = 0x3ef,
+    kTriggerLineUp = 0x3f0
+};
+
+// keeps a line where it's put
+template <class T> class UILBNoSort {
+public:
+    bool operator()(const T &, const T &) const { return false; }
+};
 
 template <class T> class UIListBox : public UIControl {
 public:
@@ -56,44 +70,100 @@ protected:
     virtual void ProcessUp();
 
 public:
+    typedef std::vector<T>::iterator Iterator;
+
+    UIListBox(U32 id, std::vector<T> &lines, U32 lineHeight, bool autoSelect, const GERectangle &rectangle,
+              UIForm *form, U32 index, U32 borderThickness);
+
+    Iterator Begin() { return mLines.begin(); }
+    Iterator End() { return mLines.end(); }
+    void ChangeWidth(U32 width);
+    bool FindString(const T &line, U32 &index) const;
     S32 GetCurrentSelection(U32 &index) const;      // 0, or an error if nothing is selected
-    U32 GetDisplayLine() const;                     // the first that is shown
-    U32 GetLineCount() const;
-    const std::vector<T> &GetDataArray() const { return mLines; }
     const T &GetData(U32 index) const { return mLines[index]; }
+    const std::vector<T> &GetDataArray() const { return mLines; }
+    U32 GetDisplayLine() const;                     // the first that is shown
+    bool GetHasSelection() const { return mHasSelection; }
+    U32 GetLineCount() const;
     T &GetLine(U32 index) { return mLines[index]; }        // to change it (our name)
+    U32 GetNumberLinesDisplayed() const { return mNumberLinesDisplayed; }
     const UIScrollBar *GetScrollBar() const { return mScrollBar; }
+    bool GetScrollBarCaptured() const { return mScrollBarCaptured; }
+    GERhombus *GetSelectedBackground() const { return mSelectedBackground; }
+    // from this index on, where the sorter has it
+    template <class Less> void InsertLine(const T &line, U32 index, Less &less)
+    {
+        Iterator at = mLines.begin() + index;
+        U32 inserted;
+        at = std::lower_bound(at, mLines.end(), line, less);
+        if (at != mLines.end())
+            mLines.insert(at, line);
+        else
+            mLines.push_back(line);
+        inserted = at - mLines.begin();
+        SetDirty(true);
+        if (mSelectedIndex >= inserted && GetNumLines() > 1)
+            mSelectedIndex++;
+        CheckScrollBar();
+    }
+    void InsertLine(const T &line, U32 index) { InsertLine(line, index, UILBNoSort<T>()); }
+    void ReplaceLine(const T &line, U32 index);
+    bool ScrollBarExists() { return mScrollBar ? true : false; }
+    void SetAutoSelect(bool autoSelect) { mAutoSelect = autoSelect; }
+    void SetFocusedRectColor(const GEColor &color) { mFocusedRectColor = color; }
+    void SetScrollBarBgColor(const GEColor &color);
+    void SetScrollBarBgOpacity(float opacity);
+    void SetScrollBarCurrentRange(U32 value)
+    {
+        if (mScrollBar != 0)
+            mScrollBar->SetCurrentRangeValue(value);
+    }
     void SetStartingDisplayLine(U32 line)
     {
         if (mScrollBar != 0)
             mScrollBar->SetCurrentRangeValue(line);
     }
+    void Sort();
 
 protected:
+    void CheckScrollBar();                          // makes it, or has it deleted
+    S32 DrawScrollBarText();
+    const std::vector<T> &GetCopyLineArray() const { return mCopiedLines; }
+    const GERectangle &GetCopyTextRectangle() const { return mCopiedTextRectangle; }
+    U32 GetDrawCount() const { return mListDrawCount; }
+
     // the fields' names are ours
     std::vector<T> mLines;
-    std::vector<T> mCopiedLines;
+    std::vector<T> mCopiedLines;                    // those that are shown
     GERectangle mTextRectangle;
     GERectangle mCopiedTextRectangle;
-    GEColor mUnknowne0;
-    GEColor mUnknownec;
-    GEColor mUnknownf8;
+    GEColor mScrollBarBgColor;
+    GEColor mFocusedRectColor;                      // around the selected line, with the tab stop
+    GEColor mCopiedFocusedRectColor;
     GERhombus *mSelectedBackground;                 // 104
-    GERhombus *mUnknown108;
+    GERhombus *mCopiedSelectedBackground;
     UIScrollBar *mScrollBar;                        // 10c  or 0
-    TMPoll *mUnknown110;
-    TMPoll *mUnknown114;
+    TMPoll *mRepeatTimer;                           // of 0.1 s, for keys that are held
+    TMPoll *mDelayTimer;                            // of 0.5 s, before it repeats
     float mScrollBarBgOpacity;                      // 118
     U32 mNumberLinesDisplayed;                      // 11c
     U32 mSelectedIndex;                             // 120
     U32 mListDrawCount;                             // 124
     U32 mLineHeight;                                // 128
-    bool mAutoSelect;                               // 12c
-    bool mUnknown12d;
+    bool mAutoSelect;                               // 12c  the line under the mouse
+    bool mIsLineHeld;                               // by the mouse
     bool mScrollBarCaptured;                        // 12e
-    unsigned char mUnknown12f[4];
+    bool mCopiedHasFocus;
+    bool mCopiedHasSelection;                       // and it's in view
+    bool mDeletesScrollBar;                         // at the next CopyData
+    bool mCopiedHasScrollBar;
     bool mHasSelection;                             // 133
 };
+
+// UIListBox.cpp and ee's lists: the bodies, before an instance is made
+#ifdef UILISTBOX_BODIES
+#include "UIListBox.inl"
+#endif
 
 #ifndef PORT
 template class LLE_API UIListBox<UWideString>;

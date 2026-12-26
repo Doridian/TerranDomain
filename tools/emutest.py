@@ -55,7 +55,7 @@ MOD = modules.current()
 
 OURS = 0x20000000           # our code and data
 SCRATCH = 0x1F000000        # stubs of the emulator's own
-STACK = 0x10000000          # its lowest address
+STACK = 0x18000000 if MOD.base == 0x10000000 else 0x10000000     # its lowest address: not where the DLLs are
 STACK_SIZE = 0x40000
 ENTRY = STACK + 0x30000     # where esp is when a function starts
 HEAP = 0x30000000           # any pointer of the made-up world is in here

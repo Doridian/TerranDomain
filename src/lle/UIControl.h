@@ -53,6 +53,7 @@ enum {
 
 // what fires a control's events, the database's numbers; the names are ours
 enum {
+    kTriggerEnter = 0x3f1,          // the key, in a list or an edit box
     kTriggerMouseOver = 0x3f2,
     kTriggerMouseOut = 0x3f3
 };

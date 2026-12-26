@@ -139,6 +139,12 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:1007246c (`UIForm::Tab`) | If radio buttons are the last controls, it can look at one past the end | code |
 | `UIButton::ButtonUp` | Plays the sound for pressing the button; the one for letting go only decides whether | code |
 | lle:1007a04e (`UIScrollBar`'s constructor) | `x + (style == vertical) ? a : b` in place of `x + (style == vertical ? a : b)`, so a horizontal one gets a wrong rectangle | code |
+| lle:10019b0d, 1006eaa5 (`UIListBox::InsertLine`) | The place of a new line is worked out from an iterator that the insertion may have made invalid: the selection can move to a wrong line | code |
+| lle:10014f12, 10015181 (`UIListBox::ButtonDown`, `DoublePressed`) | A click below the last line fires the line's event all the same | code |
+| lle:1006cdca (`UIEditBox::Paste`) | Never deletes its buffer, and puts in what happens to be in it if the clipboard's memory can't be locked | code |
+| lle:1006a916 (`UIEditBox::AddChar`) | In a box for numbers, characters that it refuses count towards the most it takes, so a pasted text can end early | code |
+| lle:1006db34 (`UIEditBox::ScrollRight`) | Works with the caret's line, then puts the caret into line 0. No effect with a single line | code |
+| `UIEditBox::ProcessShiftInput` (lle) | Shift+Delete deletes the character before the caret, like Backspace | code |
 | lle:1006f1ec (`UIFontTable::DeleteAll`) | Lets go of the fonts but keeps the pointers. No effect at the program's end | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the

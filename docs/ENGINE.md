@@ -613,9 +613,10 @@ conductor can be off (`SetConductorState`), which is a setting of the game's.
 
 Decompiled (`src/lle/UI*`): events, hot keys, `UIForm`, `UIManager`, the
 backgrounds, `UIControl`, buttons (check boxes, radio, dual and blinking ones),
-labels, sliders, scroll bars, pictures, movies, and the tables of fonts and
-backgrounds. Not yet: the table of controls, lists, combo boxes, the edit box,
-the status bar, graphs, the input method's window and scrolling labels.
+labels, sliders, scroll bars, pictures, movies, lists (`UIListBox`, `UILBString`),
+the edit box, and the tables of fonts and backgrounds. Not yet: the table of
+controls, combo boxes, the status bar, graphs, the input method's window and
+scrolling labels.
 
 ### Where forms come from, and their layout
 
@@ -689,6 +690,36 @@ needs to convert the game's texts.
   NumLock off, and a repeat count of 16 or more is ignored.
 - The input method's texts go to the control with the keyboard; its window of
   candidates is drawn by the game, 0.2 by 0.35 of the window.
+
+### Lists and edit boxes
+
+What else in them depends on the size, for a window that changes it:
+
+- A list shows as many whole lines as fit within its borders, and only
+  `SetLocation` counts them again, not `ChangeWidth`. An edit box counts them
+  once, in its constructor: neither changes its height later, so a layout for
+  another size has to make it anew or needs a function of its own.
+- The scroll bar is 20 pixels wide (`kScrollBarWidth`) and taken off the text's
+  width. An edit box gets narrower by that when its lines fit again
+  (`CheckScrollBar`).
+- An edit box breaks its lines as they are typed and keeps them broken: it adds
+  up each character's own width. After a change of width or font the text would
+  have to be put in again.
+
+Input and text:
+
+- `UILBString` jumps to the next line that begins with the typed character,
+  whatever its case. The arrows, Page Up and Down, Home and End move the selection.
+- An edit box repeats held keys itself, from `ISKeyboard`'s state: 50 ms apart
+  after 500. The cursor blinks every 500 ms, and dragging past the edge scrolls every 25.
+- Ctrl with X, C, V works on the clipboard as `CF_TEXT`, so in the system's code
+  page; Ctrl+A selects everything, Ctrl+L empties or deletes the line. Enter fires the
+  trigger 0x3f1, in a box of several lines only with Ctrl.
+- Carets and selections are counted in characters, the input method's part of the
+  text comes from `ImmGetCompositionString` with an attribute for each byte. A box that
+  loses the keyboard cancels what's being composed. In a browser all of this, and the
+  clipboard, comes from the page's own events instead: `AddIMEResult`, `AddChar`,
+  `Copy` and `Paste` are where to put it in.
 
 ## An order for decompiling
 
