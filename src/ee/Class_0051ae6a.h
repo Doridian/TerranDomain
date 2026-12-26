@@ -31,6 +31,8 @@ ASSERT_SIZE(Class_0051a4c5, 0x54);
 class Class_0051ae6a {
 public:
     void FUN_0051ae6a(bool isOn);
+    void FUN_0051a9f0();                        // it stops
+    void FUN_0051aef8();                        // stops the sounds
     void FUN_0051af3c();                        // from the start again
 
     unsigned char mUnknown0[4];

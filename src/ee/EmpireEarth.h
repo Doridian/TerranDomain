@@ -24,7 +24,9 @@ class RTSMousePointer;
 class RTSRenderObject;
 class EEPhysics;
 class GEModelManager;
+class GEFont;
 class GERasterizer;
+class GEWindow;
 class GERectangle;
 class GETextureManager;
 class GEViewport;
@@ -93,6 +95,15 @@ extern GEViewport DAT_00919470;                // what the camera sees of the wo
 extern GETextureManager *gTextureManager;
 extern GEModelManager *gModelManager;
 extern GERasterizer *DAT_00919794;
+extern GEWindow *DAT_009197a4;                 // the game's window
+extern U32 DAT_00919420;                       // EEServer's constructor gets it
+extern bool DAT_00919464;                      // the text is written with an input method (IME)
+extern UString DAT_00919718;                   // a scenario's extension
+extern UString DAT_00919394;                   // the password for the search in the lobby
+extern UString DAT_008cf538;                   // and what is searched for
+extern bool DAT_008b0fa8;                      // set as a game starts
+extern UString DAT_00913a58;                   // the name of the interface's thread
+extern GEFont *gFontArial14;
 extern U32 DAT_00919428;                       // the screen
 extern bool DAT_00941444;                       // whether the building that the player is placing is shown
 extern EEUserInterface *gUserInterfaceThread;
@@ -106,6 +117,8 @@ extern RTSRenderObject *DAT_00943310;    // the shadows on the ground,
 extern RTSRenderObject *DAT_00943314;    // the ground,
 extern RTSRenderObject *DAT_00943318;    // the effects before all that
 
+void FUN_0053529d(U32 width, U32 height, bool);     // sets the resolution
+void FUN_00535c52();                            // lets go of what the graphics have of a game
 void FUN_005351e8(const GERectangle &rectangle);    // where the world is shown, on a screen of 1600 by 1200 units
 void FUN_00499a65();                            // clears 9 of 12 bytes at 008cf6d8
 void FUN_00534f42();                            // finds the data archive of the campaign again

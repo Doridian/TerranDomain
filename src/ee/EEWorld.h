@@ -186,6 +186,7 @@ public:
     void FUN_0052d27f(U32 player, U32 other);                   // these two are a team now
     void FUN_0052d3fe();                                        // allies' wonders let players have more units
     void FUN_0052d5d7(U32 player, U32 other, U32 isEnemy);      // what a player is to another
+    void FUN_005311f1(U32 playerCount);                         // so many players, without points or wonders
     void FUN_0052d9e8();                                        // all units see what is around them
     void FUN_0052df23();                                        // makes teams of all allies
     void FUN_0052e0d2();                                        // clears the players and lets go of the units

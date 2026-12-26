@@ -214,6 +214,7 @@ which multiplayer between the original and a port would have to keep.
 | ee:004a98ed (`EECCAreaEffect`) | Takes the height of its effect from the ground at its target, or 0 over water, by whether the tile of who casts it is water, not the target's | code; only what's drawn |
 | ee:0052f853 (how all have done, at a game's end) | Looks for the person who gathered most, to make up the computer players' numbers, and reads him without looking whether there is one. Without a person among the players it lists, the game crashes. One who resigned is still listed (seen). A person is left out when `mUnknown467` is set and `mUnknowna30` and `mUnknownb44` are not. Whether that can happen to the last one is open | code |
 | ee:004a6eef (`EETown`, a building leaves a town) | Counts down with `x = x > 0 ? x-- : 0`, which stores the old value again: how many of each kind a computer player's town has (`+0x7c` to `+0x90`) never goes down. Only what the town is worth does (`+0x78`) | code |
+| ee:00660c45 (the interface's messages) | Two cases have no end of their own. The one for a player who lags (`0x442`) goes on into the one for how much a player has loaded (`0x443`), and takes the value it was given for a control's number: if the form for loading shows, a bar moves that has nothing to do with it. That one goes on into `0x431`, and sets an event that is meant for whoever waits until the messages are done | code, `make difftest` |
 
 ## Units that fire without a pause (open)
 

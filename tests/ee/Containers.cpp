@@ -15,6 +15,7 @@
 #include "../../src/ee/EERenderObject.h"
 #include "../../src/ee/EEUnitSet.h"
 #include "../../src/ee/RTSMap.h"
+#include "../../src/ee/EEUserInterface.h"
 
 template class std::set<U32>;
 template class std::tree<U32, U32, std::less<U32>, std::allocator<U32> >;
@@ -84,6 +85,7 @@ template class std::vector<EEAreaEffect *>;
 template class std::vector<EEUnitSet *>;
 template class std::vector<EEReplacedUnit>;
 template class std::vector<Turret_004d3cca *>;
+template class std::vector<EEInterfaceMessage>;
 template class std::vector<EEOrbital *>;
 template class std::vector<EEWheel *>;
 template class std::vector<GE3DPoint>;

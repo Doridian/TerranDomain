@@ -294,22 +294,22 @@ void RTSGraphics::FUN_005103da()
     mThreadDone->Wait(INFINITE);
 }
 
-void RTSGraphics::FUN_005103fe()
+S32 RTSGraphics::FUN_005103fe()
 {
     while (mIsResuming)
         Sleep(1);
     mIsPausing = true;
-    mThread->Post(kGraphicsPause, NULL, NULL, true);
+    return mThread->Post(kGraphicsPause, NULL, NULL, true);
 }
 
-void RTSGraphics::FUN_0051042b(const FSFileSpec &movie, UReferenceCounter *control)
+S32 RTSGraphics::FUN_0051042b(const FSFileSpec &movie, UReferenceCounter *control)
 {
     FSFileSpec *file = new FSFileSpec(movie);
 
     if (control != NULL)
         control->Reference();
     mMovieControl = control;
-    mThread->Post(kGraphicsPlayMovie, file, NULL, true);
+    return mThread->Post(kGraphicsPlayMovie, file, NULL, true);
 }
 
 void RTSGraphics::FUN_00510479(RTSRenderObject *object)

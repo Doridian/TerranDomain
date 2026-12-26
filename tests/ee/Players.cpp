@@ -342,7 +342,7 @@ DIFFTEST(PlayerNextImprovement, "EEPlayer::FUN_0055a5cc")
     bool (EEPlayer::*next)(U32);
     t.Function(next);
     sTest = &t;
-    Replace(0x00661fd4, NoteRefresh);
+    Replace(t, "EEUserInterface::FUN_00661fd4", NoteRefresh);
     while (t.Case(5000)) {
         S32 i;
         MakeImproved(t);

@@ -443,6 +443,15 @@
 0055bcea	EEPlayer::FUN_0055bcea	tested	the part that both results share is at the first in the original and at the second in ours
 006309d0	FUN_006309d0	tested	order of the stores: the original copies one of the four coordinates through eax, ours through the FPU
 0063a57f	FUN_00488b73<IsNearPlace>	read	stack slots, as in 00488b73. Run by the test of 00635f39
+0065f6cd	EEUserInterface::FUN_0065f6cd	read	stack slots: the scenario's name and the unnamed strings for each other; otherwise the same instructions
+0065ff88	EEUserInterface::FUN_0065ff88	read	stack slots: the text and the unnamed strings for each other, and the number for EEServer is loaded earlier in the original; otherwise the same instructions
+006603c4	EEUserInterface::FUN_006603c4	tested	registers: the original keeps the index of the messages in the stack and the precision in esi throughout, ours the index in esi; and which end of the loop has its test
+0066062b	EEUserInterface::FUN_0066062b	tested	registers: the original has a frame in ebp and keeps the two events in the stack, ours has no frame and keeps them in edi
+006608d7	EEUserInterface::FUN_006608d7	tested	ebp and ebx for each other
+00660c45	EEUserInterface::FUN_00660c45	tested	which cases share their ends, registers for 0, and a call of the constructor of EEAction (005963a7) that ours has inline
+006619c9	EEUserInterface::FUN_006619c9	read	the number for EEServer is loaded three instructions earlier in the original
+006622dd	FUN_006622dd	tested	where the part is that three cases share, and an address in ecx that ours computes in eax
+006629cb	EEUserInterface::FUN_006629cb	read	the arguments of SetText are pushed before its label is found in ours, after it in the original
 006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
 00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
 00663f06	FUN_00488b73<IsAlive>	read	stack slots, as in 00488b73. Run by the replays
@@ -452,4 +461,3 @@
 006645b5	FUN_00488b73<HousesInCircle>	read	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has
 006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	tested	the kind is stored before the vtable in ours, after it in the original
 00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed

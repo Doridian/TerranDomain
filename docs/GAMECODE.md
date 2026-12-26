@@ -385,6 +385,85 @@ scenario editor's.
 
 None of them times attacks or reads numbers from text.
 
+## From the mouse to an order
+
+The user interface is the game's first thread, `EEUserInterface`
+(`src/ee/EEUserInterface.h`, `0065f047` to `00662e72`). It owns the window, the
+keys, the mouse and the forms. The other threads tell it things by messages
+(`TSThread::Post`; the functions from `00661aef` to `00662165` each post one),
+and actions, by its queue.
+
+One turn of its loop (`006603c4`), which then sleeps for a millisecond:
+
+1. It takes all messages that wait, Windows' among them, then does them one by
+   one (`00660c45`). A millisecond passes after each that it takes.
+2. `00661889` reads the keyboard and the mouse from DirectInput, and has
+   `RTSMouse` (`00510e5d`) move the pointer by what the mouse says.
+3. With the world locked for reading, `UIManager::UpdateUI` tells the form on
+   top: its controls, then its hot keys, or the form of the game itself
+   (`EEUIFMainGame`), which finds what is under the pointer. While the window
+   of the lobby shows, this is left out.
+4. Out of these come actions, `EEAMouseClick`, `EEALasso`, `EEABuild` ...
+   `006608d7` runs them, with the interface locked and the world locked for
+   writing. An action changes only what is the player's own, as the selection. An
+   order it makes into an `EEM*` message for the network's session, and all
+   machines carry it out in the same tick ("The messages", above).
+5. In camera mode (`0091986c`) it moves the camera on by the time that passed.
+
+So a click waits for the turn of the loop, for the world's lock, and then for
+the tick it is given. What is drawn is another thread's
+([GRAPHICS.md](GRAPHICS.md)), and the pointer a third's (`RTSMousePointer`) while
+the graphics thread doesn't draw. To change forms, resolution or world, this
+thread stops the graphics thread and waits for it (`00660819`), and lets it go
+on after that (`006622b2`).
+
+**Windows' own messages** (`006622dd`) bring only what DirectInput can't: text
+(`WM_CHAR`, not Tab, Escape, Backspace, Return, nor anything typed with Ctrl
+unless Alt is down too, which is AltGr), input methods, and what becomes of the
+window. When the game loses the focus, its window is minimised and the
+devices are let go; minimised, it is silent.
+
+The threads that meet here:
+
+| Thread | Does |
+| --- | --- |
+| user interface | input, forms, actions; loads and leaves games |
+| physics | the ticks, with the world locked for writing |
+| graphics | draws, and builds each frame's lists with the world locked for reading |
+| mouse pointer | draws the pointer while there are no frames |
+| loading | reads a game; tells how far it is (`006620a1`), and every 20 percent the other players |
+
+**Undo.** The queue also keeps the last 100 actions that the scenario editor can
+undo (`0066226d`) and do again (`00661984`).
+
+### What a port has to change
+
+- **Resolution.** Menus are at 1024x768 and the editor and loading for it at
+  800x600, by calls of `0065f314` with these numbers; a game has the player's.
+  A port gives them all the window's size and scales the forms.
+- **Wide screens.** The game's view is a rectangle of the 1600x1200 units that
+  forms are laid out in: 0 to 1600, and 35 to 1085 (`0065f4c6`, `0065f6cd`). Its
+  sides have to follow the screen, and the forms' places then need an anchor:
+  left, middle or right. `UIManager::RelayoutAllForms` already runs at each
+  change of resolution.
+- **Scrolling.** `EEAScroll` looks every 25 ms and moves one step, however much
+  time has passed (`FUN_004051a0` asks for the number of periods and uses only
+  whether there is one). Slower than 40 turns a second, it scrolls slower. The
+  way should be the time's.
+- **The mouse** moves by DirectInput's steps, by a factor that goes with the
+  resolution. A port takes the system's position, so its speed is the desktop's.
+- **Keys.** Hot keys are in the tables of the interface's database, by
+  DirectInput's codes. They name places on the keyboard, not letters, so SDL's scan
+  codes fit. What the player binds goes over these tables.
+- **The focus.** In a window, or on one of two screens, losing the focus
+  mustn't minimise the game.
+- **The loop** asks a thousand times a second. A port waits for events, but the
+  polls (hot keys that repeat, scrolling, blinking) need a turn with each frame.
+
+`tests/ee/UserInterface.cpp` runs the loop, the messages, the window's and the
+queue against the original's. Not written yet: the forms' own classes,
+`EEUIManager` and `EEUIMiniMap`.
+
 ## What has made it match
 
 Besides what DECOMPILING.md lists:

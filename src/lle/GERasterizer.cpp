@@ -471,3 +471,8 @@ GERasterizer::Screen::~Screen()
     if (mTexture != 0)
         mTexture->Dereference();
 }
+
+GESurface *GERasterizer::GetPrimarySurface(U32 screen) const
+{
+    return mScreens[screen]->mPrimarySurface;
+}

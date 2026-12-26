@@ -279,6 +279,8 @@ public:
         return node != NULL ? node->mIsResearched : false;
     }
 
+    S32 GetUnknown4f8() const { return mUnknown4f8; }      // (our name)
+
 private:
     friend class EETechTreeEpoch;
     friend class EETechTreeNode;

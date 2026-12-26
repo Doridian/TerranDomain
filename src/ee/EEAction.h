@@ -9,7 +9,7 @@
 
 class EEAction : public UReferenceCounter {
 public:
-    EEAction() : mField_8(false) {}
+    EEAction(bool field_8 = false) : mField_8(field_8) {}
     virtual ~EEAction() {}
 
     virtual void FUN_0040164c() = 0;                // does it

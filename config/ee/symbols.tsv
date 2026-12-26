@@ -177,6 +177,7 @@
 004afb76	func	?FUN_004a8952@EELocationCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities at a place; calls 004a8952
 004afd04	func	?FUN_004a8a26@EEUnitCalamityClass@@UAEJABVGE3DPoint@@JJ_N@Z	slot 18 of the vtables of all classes of calamities on a unit
 004afd31	func	?FUN_004a8952@EEUnitCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities on a unit; calls 004a8952
+004b029a	func	??1EEPSaveGameHeader@@QAE@XZ	called for a local variable at the end of 0065ff88
 004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls
 004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
 004c047e	func	??0EEMAddPatrolPoint@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
@@ -360,6 +361,7 @@
 0051d204	func	??4EECameraWaypoint@@QAEAAU0@ABU0@@Z	copies it
 0051dc7c	func	??0EECameraWaypoint@@QAE@XZ	makes a state of EECameraControl to go to, of a struct without RTTI; the name is ours
 00521704	func	?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@@3@@std@@AAEXXZ	what the initialiser of the maps at 008d2c78 (0050013f) calls
+0052198c	func	??0Class_0052198c@@QAE@XZ	called for a member of EEPlayer, at 468, in both of its constructors (00553c81, 00553ee0)
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
@@ -387,6 +389,7 @@
 005bec77	func	EETechTreeNode::Load	reads a technology of dbtechtree.dat; named as the FSFile readers of lle
 005bf6b3	func	??4EETechTreeNode@@QAEAAV0@ABV0@@Z	vector<EETechTreeNode>'s copying uses it; does nothing for itself; returns itself
 005c2a2f	func	??0EEMInGameChat@@QAE@ABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+005c2cc2	func	??0Class_005c2cc2@@QAE@XZ	called for the lines of chat in 00660c45 and 00661e91; the class has no name of its own
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments

@@ -8,7 +8,9 @@
 #include "../lle/UIForm.h"
 #include "../lle/UIManager.h"
 
+class EESMDialogMessage;
 class EEUIFScenarioEditor;
+class GEColor;
 class UWideString;
 
 // what shows a selected unit (its class's name isn't known)
@@ -24,9 +26,18 @@ public:
 // the one of the game itself
 class EEUIFMainGame : public UIForm {
 public:
+    void FUN_005248d4();                        // does nothing
+    void FUN_0064df36(bool);                    // empties it
+    void FUN_0064e0a8(const UWideString &epoch);
+    void FUN_0064e6ea(const GEColor &color, const UWideString &name, const UWideString &text, U32 time, U32 kind);
+    void FUN_0064e711(const EESMDialogMessage *message);
     void FUN_0064fc01(U32 state);               // mUnknown5c0
     void FUN_0064ea61();                        // the bars of a cutscene are gone
+    void FUN_0064f67d();                        // the game is paused
+    void FUN_0064f70d();                        // and goes on
     void FUN_0064fc73();                        // and they come
+    void FUN_0064fcfb();
+    void FUN_006504c2();                        // shows the selected units
 
     unsigned char mUnknown[0x4ec - sizeof(UIForm)];
     Class_0060bd19_4ec *mUnknown4ec;            // 4ec
@@ -43,16 +54,20 @@ ASSERT_SIZE(EEUIFMainGame, 0x5e4);
 
 class EEUIManager : public UIManager {
 public:
+    void FUN_005248d4();                        // does nothing
+    void FUN_0065b9f5();                        // makes the scenario editor's form
     EEUIFScenarioEditor *GetScenarioEditor() const { return mUnknown130; }  // NULL if it isn't open (our name)
 
     // a message box; the callback gets the argument when its button is pressed
     void FUN_0065c6a9(const UWideString &text, S32, U32 argument, void (*callback)(U32), bool);
 
+    EEUIFMainGame *GetUnknown12c() const { return mUnknown12c; }    // (our name)
+
     EEUIFMainGame *mUnknown12c;                 // 12c
     EEUIFScenarioEditor *mUnknown130;           // 130
     unsigned char mUnknown134[8];
-    bool mUnknown13c;                           // 13c
-    unsigned char mUnknown13d[3];
+    bool mUnknown13c;                           // 13c what is loaded is for the editor
+    bool mUnknown13d;                           // 13d
 };
 
 ASSERT_SIZE(EEUIManager, 0x140);

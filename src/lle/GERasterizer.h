@@ -289,7 +289,7 @@ public:
     float GetFramesPerSecond(U32 screen) const { return mScreens[screen]->mFramesPerSecond; }
     bool GetIsScreenActivated(U32 screen) const { return mScreens[screen]->mIsActivated; }
     U32 GetLighting(U32 screen) const { return mScreens[screen]->mLighting; }
-    GESurface *GetPrimarySurface(U32 screen) const { return mScreens[screen]->mPrimarySurface; }
+    GESurface *GetPrimarySurface(U32 screen) const;
     GESurface *GetRenderTarget(U32 screen) const { return mScreens[screen]->mRenderTarget; }
     float GetScenePolysPerFrame(U32 screen) const { return mScreens[screen]->mScenePolysPerFrame; }
     float GetScenePolysPerSecond(U32 screen) const { return mScreens[screen]->mScenePolysPerSecond; }

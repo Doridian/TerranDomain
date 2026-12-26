@@ -37,6 +37,8 @@ public:
 
 class EEUIFScenarioEditor : public UIForm {
 public:
+    void FUN_005248d4();                        // does nothing
+    void FUN_0058f1e4(U32 tab, U32 group);
     void FUN_0058f623();
     Class_00563102 *GetUnknown200() const { return mUnknown200; }       // (our name)
     EESEUnit *FUN_00405a81() const { return (EESEUnit *)mGroups[3]; }

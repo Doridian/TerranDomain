@@ -60,10 +60,12 @@ public:
     // the other threads call these; the graphics thread does it later
     void FUN_005103c5();                                    // kGraphicsClearRenderObjects
     void FUN_005103da();                                    // kGraphicsQuit, and waits for the thread's end
-    void FUN_005103fe();                                    // kGraphicsPause
-    void FUN_0051042b(const FSFileSpec &movie, UReferenceCounter *control);     // kGraphicsPlayMovie
+    S32 FUN_005103fe();                                    // kGraphicsPause
+    S32 FUN_0051042b(const FSFileSpec &movie, UReferenceCounter *control);     // kGraphicsPlayMovie
     void FUN_00510479(RTSRenderObject *object);             // kGraphicsAddRenderObject
     void FUN_00510492(bool value);                          // kGraphicsSetUnknown5b
+    bool IsPaused() const { return mIsPaused; }             // (our names)
+    bool IsMovieShown() const { return mIsMovieShown; }
     void FUN_005104ad(GERasterizer *rasterizer, U32 screen);    // kGraphicsSetRasterizer
     void FUN_005104c8(bool value);                          // kGraphicsSetUnknown54
     void FUN_005104e3();                                    // kGraphicsResume

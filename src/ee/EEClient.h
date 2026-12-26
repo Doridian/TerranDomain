@@ -42,7 +42,9 @@ public:
     unsigned char mOwnSelectionSerial;      // of the last one sent
     unsigned char mUnknownf4;
     bool mField_f5;                         // a new host is looked for; cleared as a game restarts
-    unsigned char mUnknownf6[6];
+    unsigned char mUnknownf6[4];
+    bool mUnknownfa;                        // the host has left the game before it started
+    unsigned char mUnknownfb;
 };
 
 ASSERT_SIZE(EEClient, 0xfc);

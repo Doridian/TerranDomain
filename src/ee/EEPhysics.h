@@ -43,6 +43,7 @@ public:
 
     void FUN_00545c3d();                            // drops the messages
     void FUN_00545cee();                            // plays all the ticks there are
+    void FUN_0054650e();                            // clears all
     U32 FUN_00545ebf(bool isDumping, U32 parts);    // the world's checksum
     UWideString FUN_005462e4();                     // the speed and the time, as text
     void FUN_00546433(U32 &minutes, U32 &seconds, U32 time);    // of a time, or of the game's
@@ -67,7 +68,6 @@ public:
 private:
     void FUN_00545b79();                            // saves the game by itself
     void FUN_00545d2a(bool isWon);                  // the game is over
-    void FUN_0054650e();                            // clears all
     void FUN_00546f84(EEComplexUnit *unit, EEComplexUnit *other);   // tells who looks at the unit
     void FUN_00547025();                            // puts the new units in the places of the others
     void FUN_00547365();                            // tells the others the own losses

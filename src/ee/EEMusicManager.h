@@ -9,6 +9,7 @@ class EEMusicManager {
 public:
     virtual ~EEMusicManager();
 
+    void FUN_0052721c();
     void FUN_0052723c(U32);                     // what to play next
     void FUN_005272b5();                        // starts it
 };
