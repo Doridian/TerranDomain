@@ -23,7 +23,7 @@ void FUN_005248d4();                            // nothing, for when all is done
 
 // Of each tile, while they are being looked for; else NULL
 extern S32 *DAT_008cf568;                       // kObstacle or 0
-extern S32 *DAT_008cf56c;                       // the id of the obstacle that is nearest
+extern U32 *DAT_008cf56c;                       // the id of the obstacle that is nearest
 extern bool *DAT_008cf570;                      // whether different obstacles meet there
 
 #endif

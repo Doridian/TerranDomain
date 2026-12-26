@@ -10,10 +10,7 @@
 // (our name) the tiles nearest to one first
 struct TileSorter {
     TileSorter(const U2DPoint<S32> &from) : mFrom(from) {}
-    bool operator()(const U2DPoint<S32> &a, const U2DPoint<S32> &b) const
-    {
-        return mFrom.DistanceToSquared(a) < mFrom.DistanceToSquared(b);
-    }
+    bool operator()(const U2DPoint<S32> &a, const U2DPoint<S32> &b) const;     // ee:00608d31
 
     U2DPoint<S32> mFrom;
 };

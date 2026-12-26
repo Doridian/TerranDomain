@@ -23,7 +23,9 @@ struct IsInHull {
     IsInHull(EEAIArea *area) : mArea(area) {}
     bool operator()(EEComplexUnit *unit) const
     {
-        return mArea->mHull.FUN_0040dda4(unit->GetTilePoint());
+        U2DPoint<S32> tile(unit->mTileX, unit->mTileY);
+
+        return mArea->mHull.FUN_0040dda4(tile);
     }
 
     EEAIArea *mArea;

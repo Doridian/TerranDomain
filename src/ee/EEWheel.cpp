@@ -13,7 +13,7 @@ const UString EEWheel::sWheel("wheel");
 EEWheel::EEWheel(GEModel *model)
 {
     mModel = model;
-    mRadius = model->GetGraphicsBoundingBox().GetHeight() * 0.5f;
+    mRadius = model->GetBoundingBox(0).GetHeight() * 0.5f;
     mAngle = 0.0f;
 }
 

@@ -72,8 +72,8 @@
 1004186d	func	?Validate@?$U2DConvexHull@M@@UAEX_N@Z	our name for the member: slot 16 of U2DConvexHull<float>'s vtable, named in the RTTI
 1004196b	func	?Save@?$U2DConvexHull@M@@UBEJAAVFSFile@@@Z	our name for the member: slot 10 of U2DConvexHull<float>'s vtable, named in the RTTI
 10041977	func	?Contains@?$U2DConvexHull@M@@UBE_NABV?$U2DPoint@M@@@Z	our name for the member: slot 11 of U2DConvexHull<float>'s vtable, named in the RTTI
-10041acb	func	?DistanceTo@?$U2DPoint@M@@QBEMABV1@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
-10041af6	func	?DistanceToSquared@?$U2DPoint@M@@QBEMABV1@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10041acb	func	?FUN_004120d7@?$U2DPoint@M@@QBEMABV1@@Z	named as ee's instance for longs, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10041af6	func	?DistanceToSquared@?$U2DPoint@M@@QBEMABV1@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it; the same code as U2DPoint<float>::FUN_0041210d, which the linker folds
 10041c2b	func	?Clear@?$U2DConvexHull@M@@QAEXXZ	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
 10041c5b	func	?GetPointCount@?$U2DPolygon@M@@QBEKXZ	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
 10041c99	func	??_E?$U2DGrahamsAlgorithm@M@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes

@@ -16,9 +16,8 @@ struct GEGridLine {
 
 template <class T>
 GEGridLine<T>::GEGridLine(const U2DPoint<T> &start, const U2DPoint<T> &end)
+    : mStart(start), mEnd(end)
 {
-    mStart = start;
-    mEnd = end;
 }
 
 #endif

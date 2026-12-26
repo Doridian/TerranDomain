@@ -125,6 +125,28 @@ template class std::deque<UnitDestination_004a41ab>;
 // what is drawn in a frame, by its texture, and the units that are seen
 typedef std::tree<EEUnit *, EEUnit *, std::less<EEUnit *>, std::allocator<EEUnit *> > UnitTree;
 template class std::tree<EEUnit *, EEUnit *, std::less<EEUnit *>, std::allocator<EEUnit *> >;
+template class std::map<S32, EEComplexUnit *>;
+template class std::map<U32, EEComplexUnit *>;
+template class std::map<U16, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> >;
+typedef std::pair<const float, std::pair<S32, S32> > PointsByDistance;
+typedef std::tree<float, PointsByDistance, std::less<float>, std::allocator<PointsByDistance> > PointsTree;
+// a multimap's: one more of the same key comes after the others
+std::pair<PointsTree::iterator, bool> PointsTree::insert(const PointsByDistance &value)
+{
+    Node *parent = mHead;
+    Node *node = mHead->mParent;
+    bool isLeft = true;
+    while (!node->mIsNil) {
+        parent = node;
+        isLeft = value.first < node->mValue.first;
+        node = isLeft ? node->mLeft : node->mRight;
+    }
+    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
+    ++mSize;
+    return std::pair<iterator, bool>(iterator(added), true);
+}
+template class std::tree<float, PointsByDistance, std::less<float>, std::allocator<PointsByDistance> >;
+template class std::set<EEAIPathArea *>;
 void UnitTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 typedef std::pair<GETexture *const, RenderSimpleObject *> SimpleObjectPair;
 typedef std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> > SimpleObjectTree;

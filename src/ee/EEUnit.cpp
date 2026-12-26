@@ -109,7 +109,7 @@ void EEUnit::FUN_006163f3(RTSUnit *other)
     mHitPoints = URound(GetPlayer()->mUpgrades[mClass->mIndex]->GetHitPoints()
                         * ((float)unit->mHitPoints / upgrade->GetHitPoints()));
     mResourceAmount = unit->mResourceAmount;
-    RTSUnit::FUN_006163f3(other);
+    FUN_006048ab(other);
 }
 
 bool EEUnit::FUN_0061648e()

@@ -20,6 +20,12 @@ inline T *ValueType(const DequeIteratorOf<T> &)
     return 0;
 }
 
+template <class T>
+inline random_access_iterator_tag IteratorCategory(const DequeIteratorOf<T> &)
+{
+    return random_access_iterator_tag();
+}
+
 template <class T, class Allocator = allocator<T> >
 class deque {
 public:
@@ -46,7 +52,7 @@ public:
         iterator &operator-=(ptrdiff_t count) { mOffset -= count; return *this; }
         iterator operator-(ptrdiff_t count) const { iterator moved = *this; return moved -= count; }
         ptrdiff_t operator-(const iterator &other) const { return (ptrdiff_t)(mOffset - other.mOffset); }
-        bool operator<(const iterator &other) const { return mOffset < other.mOffset; }
+        bool operator<(const iterator &other) const { return (ptrdiff_t)mOffset < (ptrdiff_t)other.mOffset; }
         bool operator<=(const iterator &other) const { return !(other < *this); }
         bool operator==(const iterator &other) const
         {
@@ -86,7 +92,7 @@ public:
         if (mMap[block] == 0)
             mMap[block] = (T *)operator new(kPerBlock * sizeof(T));
         ++mSize;
-        new ((void *)(mMap[block] + offset % kPerBlock)) T(value);
+        Construct(mMap[block] + offset % kPerBlock, value);
     }
     void push_front(const T &value)
     {
@@ -98,7 +104,7 @@ public:
             mMap[block] = (T *)operator new(kPerBlock * sizeof(T));
         mOffset = offset;
         ++mSize;
-        new ((void *)(mMap[block] + offset % kPerBlock)) T(value);
+        Construct(mMap[block] + offset % kPerBlock, value);
     }
     void pop_front()
     {
@@ -133,8 +139,8 @@ public:
     iterator erase(iterator where) { return erase(where, where + 1); }
     iterator erase(iterator first, iterator last)
     {
-        size_type before = first - begin();
         size_type count = last - first;
+        size_type before = first - begin();
         if (before < (size_type)(end() - last)) {
             copy_backward(begin(), first, last);
             for (; 0 < count; --count)

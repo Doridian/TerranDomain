@@ -39,11 +39,15 @@ public:
 
     bool operator()(UIHotKey *const &a, UIHotKey *const &b)
     {
+        bool result;
+
         if (a->GetAlwaysFire() && !b->GetAlwaysFire())
-            return false;
-        if (b->GetAlwaysFire() && !a->GetAlwaysFire())
-            return true;
-        return a->GetKeyCount() < b->GetKeyCount();
+            result = false;
+        else if (b->GetAlwaysFire() && !a->GetAlwaysFire())
+            result = true;
+        else
+            result = a->GetKeyCount() < b->GetKeyCount();
+        return result;
     }
 };
 

@@ -1,3 +1,4 @@
+#define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "Class_0048737e.h"
 
 #include "../lle/FSFile.h"
@@ -85,13 +86,15 @@ bool IsUnfinishedHouse::operator()(EEComplexUnit *unit) const                   
 
 bool IsOnTiles::operator()(EEUnit *unit)                                            // ee:00488d8c
 {
-    return std::find(mTiles.begin(), mTiles.end(), unit->GetTilePoint()) != mTiles.end();
+    std::vector<U2DPoint<S32> >::iterator found = std::find(mTiles.begin(), mTiles.end(), unit->GetTilePoint());
+
+    return found != mTiles.end();
 }
 
 bool EffectSorter::operator()(EEUnit *a, EEUnit *b) const                           // ee:004896af
 {
-    S32 first = 0;
-    S32 second = 0;
+    U32 first = 0;
+    U32 second = 0;
 
     if (DAT_00917548.FUN_00663ca0(mEffect, a->GetTileX(), a->GetTileY(), mPlayer))
         first = 1;

@@ -4,6 +4,7 @@
 #include "../lle/UMath.h"
 #include "../lle/UWideString.h"
 #include "EEAIContinentManager.h"
+#include "EEAIPathSector.h"
 #include "EEAIPathSubSector.h"
 #include "EEActiveGroup.h"
 #include "EEComplexUnit.h"
@@ -306,8 +307,8 @@ bool EEUGGather::FUN_0060fe7e(EEComplexUnit *unit)
 Farther_0060f5ea::Farther_0060f5ea(EEComplexUnit *unit, const U2DPoint<S32> &tile) : mTile(tile)
 {
     mUnit = unit;
-    EEAIForest *forest = DAT_00917bc8.FUN_00425cc3(tile);
-    mUnknown10 = forest != NULL ? forest->mNumber : 0;
+    EEAIPathSector *sector = DAT_00917bc8.FUN_00425fd4(tile);
+    mUnknown10 = sector != NULL ? sector->mNumber : 0;
     mLocation.SetXY(unit->mModel.GetLocation().GetX(), unit->mModel.GetLocation().GetY());
 }
 

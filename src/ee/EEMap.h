@@ -107,10 +107,10 @@ public:
     EETile *mTileArray;                                 // 181728 all tiles, mTiles points to them
     U32 *mSeenBy;                                       // 18172c and what they have as theirs
     U32 mUnknown181730;                                 // 181730 flags of the kind of map
-    S32 mDefaultTerrain;                                // 181734 a row of dbterrain, as are the tiles' texture sets
+    U32 mDefaultTerrain;                                // 181734 a row of dbterrain, as are the tiles' texture sets
     U32 mNextTile;                                      // 181738 the first in mTileArray that isn't used
     U32 mTileCount;                                     // 18173c
-    S32 mCliffTerrain;                                  // 181740 a row of dbcliffterrain
+    U32 mCliffTerrain;                                  // 181740 a row of dbcliffterrain
     U32 mChecksumPosition;                              // 181744
 
     static const float DAT_0082c550;                    // how steep the ground can be: mMaximumSlope

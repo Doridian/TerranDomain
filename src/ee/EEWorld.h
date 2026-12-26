@@ -83,12 +83,13 @@ public:
 ASSERT_SIZE(EEEnvironmentManager, 0x5c);
 
 // How a player did in the game that is over (its class's name isn't known)
-class Class_00532ba5 : public EEPlayerStatistics {
+class Class_00532ba5 {
 public:
     Class_00532ba5() : mUnknown318(1.0f, 1.0f, 1.0f) { FUN_0055e1a4(); }
 
     void FUN_0055e1a4();                                        // clears it
 
+    EEPlayerStatistics mStatistics;                             // 0 the player's (our name)
     UWideString mUnknown304;                                    // 304
     GEColor mUnknown318;                                        // 318
     U32 mUnknown324;                                            // 324
@@ -183,7 +184,7 @@ public:
     void FUN_005248d4();
     void FUN_0052d062(EEGhostUnit *ghost);                      // one more picture of a building to place
     EEGameVariant *FUN_005be772() const;                        // the one that's played: EETechTreeUpgrades.h
-    void FUN_0052d075(const EETeam &team);                      // a team more, with those it's allied with
+    void FUN_0052d075(const std::vector<U32> &players);         // a team more, with those it's allied with
     void FUN_0052d27f(U32 player, U32 other);                   // these two are a team now
     void FUN_0052d3fe();                                        // allies' wonders let players have more units
     void FUN_0052d5d7(U32 player, U32 other, U32 isEnemy);      // what a player is to another

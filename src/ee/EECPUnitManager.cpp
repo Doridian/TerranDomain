@@ -626,8 +626,8 @@ bool EECPUnitManager::FUN_0049014f(const QueuedUnits_0049014f &units, S32 &train
 {
     std::vector<EEComplexUnit *> buildings;
     std::vector<EEComplexUnit *> there;
-    std::map<U32, U32> counts;
-    std::map<U32, U32>::iterator at;
+    std::map<U16, U32> counts;
+    std::map<U16, U32>::iterator at;
     std::deque<EEComplexUnit *>::iterator j;
     std::deque<QueuedUnits_0049014f> unused;
     EETechTree *techTree = mPlayer->GetTechTree();
@@ -934,11 +934,19 @@ void EECPUnitManager::FUN_00490ad6(U32 time)
             }
 }
 
+// Compiled without optimisation, as the other sorts by distance
+#pragma optimize("", off)
 bool NearestUnitSorter::operator()(EEUnit *a, EEUnit *b) const
 {
-    return U2DPoint<S32>(a->mTileX, a->mTileY).DistanceToSquared(mFrom)
-        < U2DPoint<S32>(b->mTileX, b->mTileY).DistanceToSquared(mFrom);
+    U2DPoint<S32> first(a->GetTileX(), a->GetTileY());
+    U2DPoint<S32> second(b->GetTileX(), b->GetTileY());
+    S32 distance = first.DistanceToSquared(mFrom);
+    S32 thatDistance = second.DistanceToSquared(mFrom);
+    bool result = distance < thatDistance;
+
+    return result;
 }
+#pragma optimize("", on)
 
 bool CheapestClassSorter::operator()(U32 a, U32 b) const
 {

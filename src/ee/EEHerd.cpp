@@ -65,7 +65,7 @@ struct IsHerdTarget {
     }
     bool operator()(EEComplexUnit *unit) const
     {
-        return (unit->mClass->mTerrain & 4) && DAT_00917bc8.IsOnMap(unit->mTileX, unit->mTileY) && FUN_0049ff5f(unit);
+        return (unit->mClass->mTerrain & 4) && DAT_00917bc8.IsOnMap(unit->mTileX, unit->mTileY) ? FUN_0049ff5f(unit) : false;
     }
     bool FUN_0049ff5f(EEComplexUnit *unit) const;
 
@@ -91,8 +91,12 @@ struct IsPrey {
     IsPrey(EEHerd *herd) : mHerd(herd) {}
     bool operator()(const EEHerd *other) const
     {
-        return other != mHerd && other->mAnimal != mHerd->mAnimal && other->mUnknowna4 != NULL
-            && !other->mUnknowna4->mField_b9 && other->mContinent == mHerd->mContinent;
+        bool result = false;
+
+        if (other != mHerd && other->mAnimal != mHerd->mAnimal && other->mUnknowna4 != NULL
+            && !other->mUnknowna4->mField_b9 && other->mContinent == mHerd->mContinent)
+            result = true;
+        return result;
     }
 
     EEHerd *mHerd;

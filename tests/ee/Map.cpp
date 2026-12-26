@@ -223,3 +223,64 @@ DIFFTEST(MapPlayers, "EEMap::FUN_00511694")
         }
     }
 }
+
+static Test *sLoading;
+static bool sIsReadable;
+
+static S32 __fastcall LoadsBase(void *, int, U32 major, U32 minor, void *)
+{
+    sLoading->Put(major);
+    sLoading->Put(minor);
+    return sIsReadable ? 0 : 1;
+}
+
+// a terrain's or a cliff's number, one of none at times, or an error
+static S32 __fastcall ReadsNumber(void *, int, U32 *number)
+{
+    if (sLoading->OneIn(8))
+        return 2;
+    *number = sLoading->OneIn(4) ? 200 : sLoading->Random(0, 2);
+    return 0;
+}
+
+DIFFTEST(MapLoad, "?Load@EEMap@@UAEJKKPAVFSFile@@@Z")
+{
+    S32 (RTSMap::*load)(U32, U32, void *);
+    static void *virtuals[64];
+    static void **file = virtuals;
+    S32 *first;
+    t.Function(load);
+    sLoading = &t;
+    MapSide side(t);
+    t.Find("EETerrainTable::DAT_008d1fd0", first);
+    Replace(t, "RTSMap::Load", (void *)LoadsBase);
+    virtuals[0x5c / 4] = (void *)ReadsNumber;
+    while (t.Case(300)) {
+        side.Make(t.OneIn(2));
+        GETerrainMesh &mesh = side.mMap->mTerrainMesh;
+        sIsReadable = !t.OneIn(4);
+        *first = t.Random(0, 2);
+        bool isWithoutFirst = !sIsReadable && t.OneIn(2);
+        if (isWithoutFirst)
+            *first = -1;                // and nothing that needs it
+        for (S32 x = 0; x < side.mMap->mSize; x++) {
+            for (S32 y = 0; y < side.mMap->mSize; y++) {
+                if (mesh.GetIsValidTile(x, y)) {
+                    if (isWithoutFirst)
+                        mesh.SetTextureSet(x, y, t.Random(0, kFirstCliff - 1));
+                    else if (t.OneIn(6))
+                        mesh.SetTextureSet(x, y, kTerrains + 3);        // there's no such terrain
+                }
+            }
+        }
+        side.mMap->mDefaultTerrain = t.Random(0, 2);
+        side.mMap->mCliffTerrain = t.Random(0, 1);
+        t.Put((side.mMap->*load)(t.OneIn(3) ? 1 : 0, t.OneIn(4) ? 0xcb + t.Random(0, 1) : t.Random(0, 300), &file));
+        t.Put(side.mMap->mDefaultTerrain);
+        t.Put(side.mMap->mCliffTerrain);
+        t.Put(side.mMap->mUnknown181730);
+        t.Put(side.mMap->mUnitRegions != NULL);
+        t.Put(side.mMap->mEffectRegions != NULL);
+        side.Put();
+    }
+}

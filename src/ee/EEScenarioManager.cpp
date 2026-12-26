@@ -107,7 +107,7 @@ S32 EESMDialogMessage::Load(U32 major, U32 minor, FSFile *file)
 {
     S32 result;
 
-    if (major == 0 && minor < 200) {
+    if (major <= 0 && minor <= 199) {
         result = mText.Load(*file);
         if (result == keseOK)
             result = file->Read(mUnknown30);

@@ -27,7 +27,7 @@ public:
     std::vector<U2DPoint<S32> > mTiles;             // 3c  of the present one
     S32 mWidth;                                     // 4c  the map's
     S32 mHeight;                                    // 50
-    std::vector<S32> mOwners;                       // 54  the ids of the areas that meet there, one of each tile (our name)
+    std::vector<U32> mOwners;                       // 54  the ids of the areas that meet there, one of each tile (our name)
     S32 mCount;                                     // 64  how many tiles it will be
     S32 mNumber;                                    // 68  the present one's
 };

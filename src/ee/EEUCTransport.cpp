@@ -53,12 +53,17 @@ struct Nearer_00608d31 {
     U2DPoint<S32> mTile;
 };
 
+// Not compiled with optimization in the original; the linker folds it with TileSorter's
+#pragma optimize("", off)
 bool Nearer_00608d31::operator()(const U2DPoint<S32> &left, const U2DPoint<S32> &right) const
 {
-    S32 leftDistance = mTile.DistanceToSquared(left);
-    S32 rightDistance = mTile.DistanceToSquared(right);
-    return leftDistance < rightDistance;
+    S32 distance = mTile.DistanceToSquared(left);
+    S32 thatDistance = mTile.DistanceToSquared(right);
+    bool result = distance < thatDistance;
+
+    return result;
 }
+#pragma optimize("", on)
 
 S32 EEUCTransport::FUN_00608d6b(std::vector<EEUnit *> *units, U2DPoint<S32> toward, U2DPoint<S32> *place)
 {

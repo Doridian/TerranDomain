@@ -56,34 +56,10 @@ const U32 kCarriesCitizens = 290007;    // EEComplexUnit::mUnknown324
 // (our name) the smaller of two
 inline U32 Least(U32 a, U32 b) { return a < b ? a : b; }
 
-// These two were compiled without optimisation.
-#pragma optimize("", off)
-
 // (our name) the forests nearest to a tile first
 struct NearestAreaSorter {
     NearestAreaSorter(U2DPoint<S32> from) : mFrom(from) {}
-    bool operator()(U16 a, U16 b)       // ee:00489dca
-    {
-        U2DPoint<S32> first(0, 0);
-        U2DPoint<S32> second(0, 0);
-        EEAIForest *area;
-        S32 distance;
-        S32 otherDistance;
-        bool result = false;
-
-        area = DAT_00917bc8.mForests[a];
-        if (area != NULL) {
-            first = area->FUN_004113e2(mFrom);
-            area = DAT_00917bc8.mForests[b];
-            if (area != NULL) {
-                second = area->FUN_004113e2(mFrom);
-                distance = mFrom.DistanceToSquared(first);
-                otherDistance = mFrom.DistanceToSquared(second);
-                result = distance < otherDistance;
-            }
-        }
-        return result;
-    }
+    bool operator()(U16 a, U16 b);              // ee:00489dca
 
     U2DPoint<S32> mFrom;
 };
@@ -91,20 +67,47 @@ struct NearestAreaSorter {
 // (our name) the units nearest to a tile first
 struct NearestResourceSorter {
     NearestResourceSorter(U2DPoint<S32> from) : mFrom(from) {}
-    bool operator()(EEUnit *a, EEUnit *b)       // ee:00489ee0
-    {
-        U2DPoint<S32> first(a->GetTileX(), a->GetTileY());
-        U2DPoint<S32> second(b->GetTileX(), b->GetTileY());
-        S32 distance = mFrom.DistanceToSquared(first);
-        S32 otherDistance = mFrom.DistanceToSquared(second);
-        bool result = distance < otherDistance;
-
-        return result;
-    }
+    bool operator()(EEUnit *a, EEUnit *b);      // ee:00489ee0
 
     U2DPoint<S32> mFrom;
 };
 
+// These two were compiled without optimisation. The names of their locals decide
+// where these are in the frame.
+#pragma optimize("", off)
+bool NearestAreaSorter::operator()(U16 a, U16 b)
+{
+    U2DPoint<S32> tile;
+    U2DPoint<S32> otherTile;
+    EEAIForest *forest;
+    S32 distance;
+    S32 thatDistance;
+    bool result = false;
+
+    forest = DAT_00917bc8.GetForest(a);
+    if (forest != NULL) {
+        tile = forest->FUN_004113e2(mFrom);
+        forest = DAT_00917bc8.GetForest(b);
+        if (forest != NULL) {
+            otherTile = forest->FUN_004113e2(mFrom);
+            distance = mFrom.DistanceToSquared(tile);
+            thatDistance = mFrom.DistanceToSquared(otherTile);
+            result = distance < thatDistance;
+        }
+    }
+    return result;
+}
+
+bool NearestResourceSorter::operator()(EEUnit *a, EEUnit *b)
+{
+    U2DPoint<S32> tile(a->GetTileX(), a->GetTileY());
+    U2DPoint<S32> otherTile(b->GetTileX(), b->GetTileY());
+    S32 distance = mFrom.DistanceToSquared(tile);
+    S32 thatDistance = mFrom.DistanceToSquared(otherTile);
+    bool result = distance < thatDistance;
+
+    return result;
+}
 #pragma optimize("", on)
 
 // (our name) whether fewer than so many gather from it

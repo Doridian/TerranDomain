@@ -246,3 +246,28 @@ DIFFTEST(StartLoadingResponse, "EEMStartLoadingResponse::Execute")
         }
     }
 }
+
+// It takes nothing of the options that isn't copied as it is
+DIFFTEST(MessageOfOptions, "??0EEMFullGameOptions@@QAE@ABVEEGameOptions@@@Z")
+{
+    void (EEMFullGameOptions::*construct)(const void *);
+    t.Function(construct);
+    while (t.Case(500)) {
+        static U32 options[0x800 / 4];
+        static U32 room[sizeof(EEMFullGameOptions) / 4];
+        for (U32 i = 0; i < sizeof(options) / 4; i++)
+            options[i] = t.Random();
+        UWideString *map = new (&((EEGameOptions *)options)->mMapType) UWideString;
+        char text[20];
+        t.RandomText(text, sizeof(text) - 1, "abcXYZ 123");
+        *map = text;
+        memset(room, 0, sizeof(room));
+        EEMFullGameOptions *message = (EEMFullGameOptions *)room;
+        (message->*construct)(options);
+        t.Put(room + 2, 4);              // its type and the slots
+        t.Put(message->mIsExecutedAlways);
+        t.Put((const char *)message->mMapType);
+        U32 end = (U32)&message->mMapType + sizeof(UWideString) - (U32)room;
+        t.Put((char *)room + end, sizeof(EEMFullGameOptions) - end);
+    }
+}

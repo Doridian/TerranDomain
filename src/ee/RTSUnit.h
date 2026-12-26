@@ -47,6 +47,7 @@ public:
     virtual ~RTSUnit();
     virtual void FUN_00628b8e();                                    // takes it out of its lists
     virtual void FUN_006163f3(RTSUnit *other);                      // makes it like another
+    void FUN_006048ab(RTSUnit *other);                              // its own way of that: empty
     virtual void FUN_005f3467() = 0;
     virtual void FUN_00628bf7(UWideString &text);                   // adds what it is, for a log
     virtual void FUN_00628c45(UWideString &text);                   // the same for a person

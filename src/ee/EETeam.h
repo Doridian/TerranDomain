@@ -44,6 +44,11 @@ public:
         FUN_0052bca0(other);
         mVictoryCondition = new EEVCWonder(this);
     }
+    explicit EETeam(const std::vector<U32> &players)
+    {
+        mPlayers = players;
+        mVictoryCondition = new EEVCWonder(this);
+    }
     EETeam(const EETeam &other)
     {
         mPlayers = other.mPlayers;

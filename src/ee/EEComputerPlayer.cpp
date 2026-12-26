@@ -1,3 +1,4 @@
+#define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEComputerPlayer.h"
 
 #include "../lle/FSFile.h"
@@ -121,26 +122,28 @@ void EEArtificialIntelligence::FUN_0042f395()
 #pragma optimize("", off)
 bool AreaSorter::operator()(Class_0048737e *a, Class_0048737e *b) const
 {
-    U2DPoint<S32> tileA;
-    U2DPoint<S32> tileB;
+    S32 distance;
+    S32 thatDistance;
+    bool result;
+    U2DPoint<S32> first;
+    U2DPoint<S32> second;
 
-    a->FUN_0048844c(tileA);
-    b->FUN_0048844c(tileB);
-
-    S32 distanceA = mFrom.DistanceToSquared(tileA);
-    S32 distanceB = mFrom.DistanceToSquared(tileB);
-
-    return distanceA < distanceB;
+    a->FUN_0048844c(first);
+    b->FUN_0048844c(second);
+    distance = mFrom.DistanceToSquared(first);
+    thatDistance = mFrom.DistanceToSquared(second);
+    result = distance < thatDistance;
+    return result;
 }
 
 bool UnitSorter::operator()(EEUnit *a, EEUnit *b) const
 {
-    U2DPoint<S32> tileA(a->GetTileX(), a->GetTileY());
-    S32 distanceA = mFrom.DistanceToSquared(tileA);
-    U2DPoint<S32> tileB(b->GetTileX(), b->GetTileY());
-    S32 distanceB = mFrom.DistanceToSquared(tileB);
+    U2DPoint<S32> first(a->mTileX, a->mTileY);
+    S32 distance = mFrom.DistanceToSquared(first);
+    U2DPoint<S32> second(b->mTileX, b->mTileY);
+    S32 thatDistance = mFrom.DistanceToSquared(second);
 
-    return distanceA < distanceB;
+    return distance < thatDistance;
 }
 #pragma optimize("", on)
 

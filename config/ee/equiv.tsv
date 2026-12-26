@@ -15,6 +15,13 @@
 004124e9	EEAIAStarBoundedPathGoal::FUN_0041ce5f	tested	the stack slots of x and y change places. Whole searches in random rectangles
 00412fe7	EEAIPathGoalModifierSea::FUN_00414b77	tested	registers and stack slots: the cost, the reach and a ship are kept elsewhere. Random ships on a small map
 004136b9	EEAIBPGModifierSea::FUN_00414b77	tested	as 00412fe7
+00415461	U2DPolygon<long>::GetProjectedPoint	tested	the order of a store and a load
+0041553f	U2DPolygon<long>::GetClosestPoint	tested	a 0 is in a register in ours; the difference of two whole numbers is made in the FPU in places in the original, and before it in ours, which is the same for the map's; the order of two factors
+00415b36	U2DPolygon<long>::GetClosestPoints	tested	stack slots; the last vector's operator[] and an assignment are calls in the original, inlined in ours
+00416269	U2DConvexHull<long>::ComputeArea	tested	the first point's conversion is inline in the original, called in ours
+0041636d	U2DConvexHull<long>::SetPoints	tested	as lle's of floats: the last vector's operator[] is a call in the original, inlined in ours, and with it the registers
+00416530	U2DConvexHull<long>::GetTileRows	tested	as lle's of floats: begin() is a call in the original, inlined in ours, and with it the registers
+00416838	U2DConvexHull<long>::Validate	tested	as lle's of floats: the constructor of the algorithm's vector is a call in the original, one level of it inlined in ours
 0041a4e1	EEAIAStarGraphStorage::FUN_0041a4e1	tested	a loop whose jumps to its test and out of it are laid out in another order. Whole searches over random graphs, as for the next ones
 0041a8be	EEAIAStarGraphStorage::FUN_0041a8be	tested	an address with its base and index for each other
 0041aa52	EEAIAStarGraphStorage::FUN_0041aa52	tested	registers; two stack slots change places
@@ -118,6 +125,7 @@
 004a660c	EEPathManagerNode::EEPathManagerNode	tested	the zero of mUnknown24 is stored at another point
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other
 004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
+004b633e	EEMFullGameOptions::EEMFullGameOptions	tested	NEMessage's constructor is a call in the original, inlined in ours
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours
 004b7ed0	EEMKillUnit::Execute	read	inlining: the original calls vector's begin() for the first of the two reads of the table
 004b9446	EEMLoadTransport::Execute	tested	registers: a state is in ebx and the transport in memory in the original, the zero and the order in edi and ebx in ours; same calls and stores in the same order
@@ -162,6 +170,7 @@
 00510c6e	RTSMouse::FUN_00510c6e	tested	registers: the addresses of the two swapped pointers are in eax and ecx for each other. Run by every game that draws
 00511694	EEMap::FUN_00511694	tested	the stack slots of two locals are swapped, and a sum is added the other way round (94 %)
 0051183b	EEMap::FUN_0051183b	tested	the colour set is pushed from its field, where the original loads it into a register first (98 %)
+0051241d	EEMap::Load	tested	stack slots; EECliffTerrainTable::Get is inline in the original, called in ours
 00512fb0	EEMap::FUN_00512fb0	tested	inlining: the original calls URandom's constructor and the vector's operator[] where ours has them inline, so stack slots and registers differ throughout; the heights are compared on the FPU's stack instead of in memory (62 %)
 0051357b	EEMap::FUN_0051357b	tested	one comparison is with the FPU's stack instead of the local's copy in memory, and the terrain's type is pushed from its field (92 %)
 0051371f	EEMap::FUN_0051371f	tested	the original calls the vector's size() for the number of terrains, ours has it inline (90 %)
@@ -468,11 +477,7 @@
 00466c95	EECPBuildManager::FUN_00466c95	read	registers: the address of the coast's tile is added up as tiles plus offset in the original, offset plus tiles in ours
 00466ed4	EECPBuildManager::FUN_00466ed4	read	inlining in the last part: the original calls vector's begin() and operator+ for the corners of an area, ours has two of them inline; the block that erases a gate is elsewhere. The same 70 conditional jumps in the same order with the same targets
 0046802d	EECPBuildManager::FUN_0046802d	tested	inlining: the original calls std::pair's constructor (00469c0f), ours has it inline, and compares a copy of the queue's entry where ours compares the entry; same tests, calls and stores
-00468ba7	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_front	tested	the original calls the function that copies the entry into its place (004a51e1), ours has it inline
-00468c37	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_back	tested	the original calls the function that copies the entry into its place (004a51e1), ours has it inline
-00468d22	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::erase	tested	order of one subtraction (where minus the start and minus the block)
 0046996e	FUN_00488b73	read	stack slots and registers, as for 00488b73 itself; the test is always true. Run by the replays
-0046a52d	std::Partition	tested	inlining: the original calls TileSorter's comparison (00608d31), ours has it inline
 0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	tested	inlining: the original has the corners of the rectangle inline, ours calls U2DPoint's constructor for them; the same regions
 0046aa9f	LeastServedSorter::operator()	tested	stack slots and the order in which the counters are set to 0
 0046ba5f	std::PopHeap	read	the last entry is read before the comparison is copied in the original, after it in ours
@@ -485,8 +490,6 @@
 004905df	EECPUnitManager::FUN_004905df	tested	scheduling and registers where the two tiles are copied; the rest is the same
 00490866	EECPUnitManager::FUN_00490866	tested	order of blocks: what follows an epoch comes before what follows a technology in ours; the original calls vector's begin(), ours has it inline
 00490ad6	EECPUnitManager::FUN_00490ad6	tested	registers, and the block that erases an order stands once in ours, at another place
-004911dc	std::deque<QueuedUnits_0049014f, std::allocator<QueuedUnits_0049014f> >::erase	tested	registers and the order of the subtractions, as in 00468d22
-00491466	std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> >::insert	tested	the original hands it on to 00491748 with the iterators' category; ours does it in place
 0042f51a	NearestGateSorter::operator()	tested	stack slots, compiled without optimisation: the original has the result in the uppermost, ours in the lowest
 004a7d2d	EECalamity::FUN_004a7d2d	tested	the two registers of an address change places
 004a85fb	FUN_004a85fb	tested	a stack slot of its own instead of the parameter's, as in 0047bc46

@@ -138,18 +138,6 @@ inline It unique(It first, It last)
 }
 
 // the first that isn't less than the value, in a sorted range
-template <class It, class Size>
-inline void Distance(It first, It last, Size &count, random_access_iterator_tag)
-{
-    count += last - first;
-}
-
-template <class It, class Size>
-inline void Distance(It first, It last, Size &count)
-{
-    Distance(first, last, count, IteratorCategory(first));
-}
-
 template <class It, class T, class Size>
 inline It LowerBound(It first, It last, const T &value, Size *)
 {
@@ -182,7 +170,7 @@ inline bool binary_search(It first, It last, const T &value)
 }
 
 template <class In, class Out, class Equal>
-inline Out UniqueCopyBy(In first, In last, Out to, Equal equal)
+inline Out UniqueCopyBy(In first, In last, Out to, Equal equal, forward_iterator_tag)
 {
     In kept = first;
     for (*to++ = *kept; ++first != last;)
@@ -191,6 +179,18 @@ inline Out UniqueCopyBy(In first, In last, Out to, Equal equal)
             *to++ = *kept;
         }
     return to;
+}
+
+template <class In, class Out, class Equal>
+inline Out UniqueCopyBy(In first, In last, Out to, Equal equal, random_access_iterator_tag)
+{
+    return UniqueCopyBy(first, last, to, equal, forward_iterator_tag());
+}
+
+template <class In, class Out, class Equal>
+inline Out unique_copy(In first, In last, Out to, Equal equal)
+{
+    return first == last ? to : UniqueCopyBy(first, last, to, equal, IteratorCategory(first));
 }
 
 template <class It, class Equal>
@@ -206,15 +206,7 @@ template <class It, class Equal>
 inline It unique(It first, It last, Equal equal)
 {
     first = adjacent_find(first, last, equal);
-    return first == last ? last : UniqueCopyBy(first, last, first, equal);
-}
-
-template <class In, class Out>
-inline Out copy_backward(In first, In last, Out to)
-{
-    while (first != last)
-        *--to = *--last;
-    return to;
+    return unique_copy(first, last, first, equal);
 }
 
 template <class It, class Size, class T, class Less>
@@ -251,7 +243,7 @@ inline void MakeHeap(It first, It last, Less less, Size *, T *)
     Size count = last - first;
     for (Size hole = count / 2; 0 < hole;) {
         --hole;
-        AdjustHeap(first, hole, count, *(first + hole), less);
+        AdjustHeap(first, hole, count, T(*(first + hole)), less);
     }
 }
 
@@ -397,7 +389,7 @@ inline void MakeHeap(It first, It last, Size *, T *)
     Size count = last - first;
     for (Size hole = count / 2; 0 < hole;) {
         --hole;
-        AdjustHeap(first, hole, count, *(first + hole));
+        AdjustHeap(first, hole, count, T(*(first + hole)));
     }
 }
 

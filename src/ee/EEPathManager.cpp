@@ -135,7 +135,7 @@ void EEPathManager::FUN_004a0ce8(GraphMachine *machine, const U2DPoint<S32> &fro
 {
     std::deque<UnitDestination_004a41ab>::iterator last;
     EEAIPathSubSector *subSector = DAT_00917bc8.GetSubSectorAt(to);
-    S32 distance = from.DistanceTo(to);
+    S32 distance = from.FUN_00489d4c(to);
     U32 since = gPhysicsThread != NULL ? gPhysicsThread->GetTime() : 0;
     if (since > 4000)
         since -= 4000;
@@ -172,7 +172,7 @@ void EEPathManager::FUN_004a0e2f(EEAIAStarMachineBase *machine, EEComplexUnit *u
 {
     EEAIContinent *continent = DAT_00917bc8.FUN_0042c4c2(from);
     EEAIContinent *goalContinent = DAT_00917bc8.FUN_0041c537(to.GetX(), to.GetY());
-    S32 distance = from.DistanceTo(to);
+    S32 distance = from.FUN_00489d4c(to);
     bool isAmphibious = unit->GetClass()->mCanEnter[0] && unit->GetClass()->mCanEnter[1];
     S32 steps;
     if (distance <= 15)

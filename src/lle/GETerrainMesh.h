@@ -59,6 +59,9 @@ public:
         GETextureCoordinate mCoordinates[3];
     };
     struct GETMMaterial {
+        GETMMaterial() { mTexture = 0; }
+        ~GETMMaterial() { mPolygons.clear(); }
+
         GETexture *mTexture;
         std::vector<GETMPolygon *> mPolygons;
         // the renderer sorts them into these: room for a 0 at the end, and the

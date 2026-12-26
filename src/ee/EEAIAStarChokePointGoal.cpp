@@ -49,7 +49,7 @@ void EEAIAStarChokePointGoal::FUN_00414f0c()
     chokePoint->FUN_00411242(mTiles);
     chokePoint->FUN_004112a0(DAT_00918e20);
     std::sort(mOwners.begin(), mOwners.end());
-    std::vector<S32>::iterator last = std::unique(mOwners.begin(), mOwners.end());
+    std::vector<U32>::iterator last = std::unique(mOwners.begin(), mOwners.end());
     if (last != mOwners.end())
         mOwners.erase(last, mOwners.end());
     chokePoint->FUN_00420522(mOwners);

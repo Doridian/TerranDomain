@@ -12,7 +12,7 @@
 typedef EEAIAStarMachine<EEAIAStarChokePointStorage, EEAIAStarChokePointGoal, EEMap> ChokePointMachine;    // (our name)
 
 S32 *DAT_008cf568;
-S32 *DAT_008cf56c;
+U32 *DAT_008cf56c;
 bool *DAT_008cf570;
 static S32 DAT_008cf574;                        // their size
 static S32 DAT_008cf578;
@@ -72,7 +72,7 @@ void FUN_00420711(EEMap *map, S32 distance)
     delete[] DAT_008cf568;
     DAT_008cf568 = NULL;
     delete[] DAT_008cf56c;
-    DAT_008cf56c = new S32[width * height];
+    DAT_008cf56c = new U32[width * height];
     memset(DAT_008cf56c, 0, width * height * sizeof(S32));
     delete[] DAT_008cf570;
     DAT_008cf570 = new bool[width * height];

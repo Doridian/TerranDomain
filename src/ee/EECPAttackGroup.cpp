@@ -44,13 +44,15 @@ void FUN_00440311(const It &first, const It &last);     // puts them in any orde
 // (our name) towns by their continents, and the one that's worth most last
 struct TownWorthLess {
     TownWorthLess(EEComplexUnit *unit) : mUnit(unit) {}
-    bool operator()(EETown *a, EETown *b)       // ee:004590ab
-    {
-        return a->mArea < b->mArea || (a->mArea == b->mArea && a->mUnknown78 < b->mUnknown78);
-    }
+    bool operator()(EETown *a, EETown *b);
 
     EEComplexUnit *mUnit;       // nothing reads it
 };
+
+bool TownWorthLess::operator()(EETown *a, EETown *b)        // ee:004590ab
+{
+    return a->mArea < b->mArea || (a->mArea == b->mArea && a->mUnknown78 < b->mUnknown78);
+}
 
 EECPAttackGroup::EECPAttackGroup(EECPAttackCommander *commander)
 {

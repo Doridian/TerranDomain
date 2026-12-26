@@ -53,6 +53,8 @@ const U32 kPlayerCount = 17;                    // with the world
 
 // An improvement of a unit class that a player waits for.
 struct EEQueuedImprovement {
+    EEQueuedImprovement() : mUnknown0(0.0f) {}
+
     float mUnknown0;
     std::vector<U32> mUnknown4;                 // "Queued Improvements"
 };

@@ -64,7 +64,7 @@ struct Referencer {
 };
 
 struct Dereferencer {
-    void operator()(EEComplexUnit *unit) const { unit->Dereference(); }
+    void operator()(EEComplexUnit *unit) const { DropReference(unit); }
 };
 
 // ee:00496b51: whether a class isn't for what a group is for; what carries others always is

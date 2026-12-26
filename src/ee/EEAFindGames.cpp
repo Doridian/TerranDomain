@@ -11,7 +11,7 @@
 const U32 kFormFindGames = 30;
 
 struct EENameLess {
-    bool operator()(const UWideString *left, const UWideString *right) const { return *left < *right; }
+    bool operator()(UWideString *const &left, UWideString *const &right) const { return *left < *right; }
 };
 
 EEAFindGames::EEAFindGames(UIListBox<UWideString> *list)

@@ -120,6 +120,8 @@ EEGameOptions::EEGameOptions()
     mGameUnitLimit = 50;
     mWondersForVictory = 3;
     mGameSpeed = 1;
+    mDifficultyLevel = 0;
+    mField_3fc = 0;
     mVictoryAllowed = true;
     mLockTeams = false;
     mLockSpeed = false;
@@ -129,8 +131,6 @@ EEGameOptions::EEGameOptions()
     mAllowCustomCivs = false;
     mField_408 = false;
     mField_407 = true;
-    mDifficultyLevel = 0;
-    mField_3fc = 0;
     for (U32 i = 0; i < kNumPlayerOptions; i++)
         mPlayers[i] = DAT_00913390;
 }

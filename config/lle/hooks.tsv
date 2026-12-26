@@ -1477,6 +1477,10 @@
 1001b353	UList<GELODVertex *>::Remove	match	
 1001b38d	UList<GELODPolygon *>::Remove	match	
 1001b3c7	UList<GELODMetaVertex *>::Remove	match	
+1001b982	UMemoryPool<UListNode<GELODMetaVertex *> >::`scalar deleting dtor'	match	
+1001b9f1	UMemoryPool<UListNode<GELODPolygon *> >::`scalar deleting dtor'	match	
+1001ba38	UMemoryPool<UListNode<GELODVertex *> >::`scalar deleting dtor'	match	
+1001badc	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode> >::`scalar deleting dtor'	match	
 1001bf13	ESBeginRecording	match	
 1001bfee	ESDebugOut	match	
 1001c03c	ESEndRecording	match	
@@ -1985,6 +1989,7 @@
 1003cd4d	GETerrainMesh::UpdateVisibleTerrain	equiv	
 1003f4dd	GETerrainMesh::Load	equiv	
 1003f757	GETerrainMesh::Save	equiv	
+1003fab2	U2DConvexHull<float>::`scalar deleting dtor'	match	
 1003fd94	U2DPolygon<float>::U2DPolygon<float>	match	
 10040486	U2DPolygon<float>::VirtualAt12	match	
 100404a1	U2DPolygon<float>::GetProjectedPoint	match	
@@ -1994,7 +1999,7 @@
 10040ee4	U2DPolygon<float>::GetClosestVertexIndex	match	
 10040f6f	U2DPolygon<float>::Load	match	
 10040fd5	U2DPolygon<float>::Save	match	
-10041048	U2DPolygon<float>::Contains	equiv	
+10041048	U2DPolygon<float>::Contains	match	
 10041246	U2DPolygon<float>::ComputeCenter	match	
 100412a0	U2DPolygon<float>::MakeConvex	match	
 100412e9	U2DConvexHull<float>::ComputeArea	match	
@@ -2005,7 +2010,7 @@
 1004186d	U2DConvexHull<float>::Validate	equiv	
 1004196b	U2DConvexHull<float>::Save	match	
 10041977	U2DConvexHull<float>::Contains	match	
-10041acb	U2DPoint<float>::DistanceTo	match	
+10041acb	U2DPoint<float>::FUN_004120d7	match	
 10041af6	U2DPoint<float>::DistanceToSquared	match	
 10041c2b	U2DConvexHull<float>::Clear	match	
 10041c5b	U2DPolygon<float>::GetPointCount	match	
@@ -2610,6 +2615,7 @@
 1006039d	U2DSparseArrayPointContainer::Remove	match	
 10060419	U2DSparseArrayPointContainer::SetPoolSize	match	
 10060443	U2DSparseArrayPointContainer::operator[]	match	
+10060d33	UMemoryPool<UListNode<UListNode<U2DSparseArrayPointContainerNode> > >::`scalar deleting dtor'	match	
 10060f5f	U2DSparseArrayPointContainerNode::operator==	match	
 100611cd	UDataCompression::UDataCompression	match	
 100611f7	UDataCompression::~UDataCompression	match	

@@ -34,8 +34,8 @@ public:
     // whether it's in there, and where
     bool FUN_00664fda(const T &item, std::vector<T>::iterator &where)
     {
-        where = std::find(mItems.begin(), mItems.end(), item);
-        return where != mItems.end();
+        where = std::find(begin(), end(), item);
+        return where != end();
     }
     bool Contains(const T &item)
     {

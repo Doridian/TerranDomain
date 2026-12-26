@@ -73,6 +73,13 @@
 00413f33	func	EEAIBPGModifierWallsDoNotBlock::EEAIBPGModifierWallsDoNotBlock	sets its vtable 00825c78
 0041506c	func	EEAIAStarChokePointGoal::FUN_0041d4a0	what EEAIAStarPathfindingGoal's 0041d4a0 does, for this search; called by its machine
 00415302	func	?Tidy@?$tree@JU?$pair@$$CBJPAVEEAIChokePoint@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVEEAIChokePoint@@@std@@@2@@std@@AAEXXZ	what 004152c1, which matches, calls for its map as it goes
+00415461	func	U2DPolygon<long>::GetProjectedPoint	lle's template of whole numbers: the slot of lle's U2DPolygon<float>::GetProjectedPoint, in the vtable 00825e24
+0041553f	func	U2DPolygon<long>::GetClosestPoint	as 00415461: slot 5
+00415b36	func	U2DPolygon<long>::GetClosestPoints	as 00415461: slot 6
+00416269	func	U2DConvexHull<long>::ComputeArea	lle's template of whole numbers: the slot of lle's U2DConvexHull<float>::ComputeArea, in the vtable 00825ddc
+0041636d	func	U2DConvexHull<long>::SetPoints	as 00416269: slot 2
+00416530	func	U2DConvexHull<long>::GetTileRows	as 00416269: slot 14
+00416838	func	U2DConvexHull<long>::Validate	as 00416269: slot 16
 00419b8a	func	EEAIAStarContinentGoal::FUN_0041d4a0	what EEAIAStarPathfindingGoal's 0041d4a0 does, for this search; called by its machine
 0041a092	func	EEAIAStarFastStorage::FUN_0041f80b	hides the base's 0041f80b: the searches call one or the other by their storage
 0041a0cc	func	EEAIAStarFastStorage::FUN_004201e8	hides the base's 004201e8, as 0041a092 does
@@ -112,9 +119,12 @@
 0042ed95	func	?Init@?$tree@JU?$pair@$$CBJU?$pair@JJ@std@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@AAEXXZ	what 004115eb calls for its map of a hull's rows; the same code as std::tree<unsigned short, std::pair<const unsigned short, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> >, std::less<unsigned short>, std::allocator<std::pair<const unsigned short, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> > > >::Init, std::tree<U2DPoint<long>, std::pair<const U2DPoint<long>, unsigned long>, std::less<U2DPoint<long> >, std::allocator<std::pair<const U2DPoint<long>, unsigned long> > >::Init, std::tree<unsigned long, std::pair<const unsigned long, EEAIFOPAvailablePersonnelGatherer::Units>, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, EEAIFOPAvailablePersonnelGatherer::Units> > >::Init, std::tree<U2DPoint<long>, std::pair<const U2DPoint<long>, long>, std::less<U2DPoint<long> >, std::allocator<std::pair<const U2DPoint<long>, long> > >::Init, which the linker folds
 0042f51a	func	NearestGateSorter::operator()	0046b0c5 and 0046bad8, parts of the sort of 004697a6, call it; so does UnitSorter's sort (00440455)
 0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
+0042f61b	func	??0EEComputerPlayer@@QAE@XZ	stores the class's vtable (classes.tsv), without a name and a number
 0043d724	func	EEComputerPlayer::FUN_0043d724	slot 0x98 of its vtable (008264c0); 39 bytes that the analysis did not see as a function
 00441c35	func	??0EECPAGOrder@@QAE@XZ	the instance that 004563d1 calls
+00441f43	func	??4EECPAGOrder@@QAEAAV0@ABV0@@Z	beside its other members; copies the same fields, and calls 00441f22 and 00441f01 with the pointers
 00441fb3	func	??0EECPAGTask@@QAE@XZ	the instance that  calls
+00441fe1	func	??0EECPAGTask@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 004421fd	func	??4EECPAGTask@@QAEAAV0@ABV0@@Z	the instance that 00455ecf calls
 0044e535	func	?Clear@EECPILocation@@QAEXXZ	the instance that 00455ecf calls
 0044e5dc	func	?push_back@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXABVEECPAGOrder@@@Z	the instance that 004563d1 calls
@@ -213,7 +223,8 @@
 0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name
 0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name
 00473bc4	func	??0EECPCombatStrategy@@QAE@XZ	the instance that 00450e07 calls
-00473c2e	func	??0EECPCombatStrategy@@QAE@ABV0@@Z	the instance that 00450e07 calls
+00473c2e	func	??0EECPCombatStrategy@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
+0047c502	func	??0EECPILocation@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 00486924	func	EECPResearchManager::SetNextRandomResearchTime	its own message 008a2584 begins with the name
 00486a74	func	EECPResearchManager::Update	its own message 008a25dc begins with the name
 00488eb3	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsUnfinishedHouse@@_N@Z	the template of 00488b73 with another test: 004882ec calls it
@@ -226,6 +237,8 @@
 0049c73c	func	??0EEHerd@@QAE@PAVEEPlayer@@JG@Z	called for a new object in 00554bfd, with the player, the kind of animal and a number; stores its vtable (classes.tsv)
 0049fd8e	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsHerdTarget@@_N@Z	the template of 00488b73 with another test: 0049de02 calls it
 0049ffdf	func	?FUN_004605b6@RTSPhysics@@QAEJABV?$vector@UEEFormationSlot@@V?$allocator@UEEFormationSlot@@@std@@@std@@@Z	the template of 004605b6 for elements of 20 bytes: 0049cc37 calls it with a formation's places
+004a0141	func	??0EEHumanPlayer@@QAE@XZ	stores the class's vtable (classes.tsv), without them
+004a018a	func	??0EEHumanPlayer@@QAE@ABVUWideString@@K@Z	stores the class's vtable (classes.tsv), with a name and a number
 004a53b0	func	?FUN_004a53b0@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAE_NXZ	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
 004a5428	func	?FUN_004a5428@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAEXXZ	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
 004a5936	func	?FUN_004a53b0@?$EEAIAStarMachine@VEEAIAStarBoundedStorage@@VEEAIAStarBoundedPathGoal@@VEEMap@@@@IAE_NXZ	does what the member of EEAIAStarMachine<EEAIAStarStorage, ...> that it's named after does, called in its place by 004a50b4
@@ -246,6 +259,7 @@
 004afd04	func	?FUN_004a8a26@EEUnitCalamityClass@@UAEJABVGE3DPoint@@JJ_N@Z	slot 18 of the vtables of all classes of calamities on a unit
 004afd31	func	?FUN_004a8952@EEUnitCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities on a unit; calls 004a8952
 004b029a	func	??1EEPSaveGameHeader@@QAE@XZ	called for a local variable at the end of 0065ff88
+004b633e	func	??0EEMFullGameOptions@@QAE@ABVEEGameOptions@@@Z	stores the class's vtable (classes.tsv), from the options
 004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls
 004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
 004c047e	func	??0EEMAddPatrolPoint@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
@@ -378,6 +392,7 @@
 005112d5	func	??0EEMap@@QAE@XZ	sets EEMap's vtables, has no parameter
 0051136a	func	??0EEMap@@QAE@JJKJ@Z	sets EEMap's vtables, has four
 0051163a	func	??_EEETile@@UAEPAXI@Z	in EETile's vtable, with the loop over an array of them, 40 bytes each
+0051241d	func	?Load@EEMap@@UAEJKKPAVFSFile@@@Z	the class's vtable 0082c524, slot 1
 005139bc	func	?push_back@?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@QAEXABVGEColor@@@Z	called by EEMap 0051371f with the 16 bytes of a GEColor
 005139e8	func	??0?$RTSRegionTable@PAVEEComplexUnit@@@@QAE@PAVRTSMap@@J@Z	RTTI of the vtable it sets
 00513a88	func	??_G?$RTSRegionTable@PAVEEComplexUnit@@@@UAEPAXI@Z	slot 0 of the vtable with that name in the RTTI
@@ -431,13 +446,17 @@
 0051dc7c	func	??0EECameraWaypoint@@QAE@XZ	makes a state of EECameraControl to go to, of a struct without RTTI; the name is ours
 00521704	func	?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@@3@@std@@AAEXXZ	what the initialiser of the maps at 008d2c78 (0050013f) calls
 0052198c	func	??0Class_0052198c@@QAE@XZ	called for a member of EEPlayer, at 468, in both of its constructors (00553c81, 00553ee0)
+00524ac7	func	??0EEGameOptions@@QAE@ABV0@@Z	copies each member from another; EEUIFMainGame's and the messages' constructors call it for theirs
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
+0053d0e4	func	??4EEPCalamityHelper@@QAEAAV0@ABV0@@Z	copies both members from another, beside the class's others; nothing calls it
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
 00547e87	func	??0EEMLoadOrSaveGame@@QAE@ABVUWideString@@J_N1K1@Z	stores the class's vtable in a new object, and its fields from the arguments
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+0059f722	func	EESMDialogMessage::Load	the class's vtable 00830738, slot 0
+0059f80b	func	EESMDialogMessage::Save	the class's vtable 00830738, slot 1
 005a5402	func	?push_back@?$vector@PAVEESMTrigger@@V?$allocator@PAVEESMTrigger@@@std@@@std@@QAEXABQAVEESMTrigger@@@Z	the instance that 005a1505 calls
 005a542e	func	?push_back@?$vector@PAVEESMCondition@@V?$allocator@PAVEESMCondition@@@std@@@std@@QAEXABQAVEESMCondition@@@Z	the instance that 005a046b calls
 005a545a	func	?push_back@?$vector@PAVEESMEffect@@V?$allocator@PAVEESMEffect@@@std@@@std@@QAEXABQAVEESMEffect@@@Z	the instance that 005a0ff9 calls
@@ -630,7 +649,7 @@
 00628786	func	??0EEUGBuildRepair@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 006287e2	func	??0EEUGGather@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 00628828	func	??0EEUGUnloadTransport@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
-006288a2	func	??0EEWheel@@QAE@PAVGEModel@@Z	stores the class's vtable (classes.tsv), from a part of a model
+006288a2	func	??0EEWheel@@QAE@PAVGEModel@@@Z	stores the class's vtable (classes.tsv), from a part of a model
 006288e7	func	??0EEWheel@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 00631a09	func	?EEUUGetIsUnitClassTargetable@@YA_NPAVEEUnitClass@@@Z	the condition of the check 008b29b0 names it, which 0060b544 makes with it
 0063600b	func	??0IsNearPlace@@QAE@ABVGE3DPoint@@M@Z	our name for the test that 00635f39 makes for 0063a57f
@@ -655,10 +674,13 @@
 00650a51	func	?PopHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@0PAUWonderTime_0065051d@@@Z	the instance that 006509af calls
 00650aae	func	?PushHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@HHUWonderTime_0065051d@@@Z	the instance that 006509d4 calls
 00650afc	func	?PopHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@00UWonderTime_0065051d@@PAH@Z	the instance that 00650a51 calls
+00659b6f	func	EEUIFMainGame::UpdateKeyboard	the class's vtable 00834974, slot 11 (virtuals.tsv)
 00659b97	func	EEUIFMainGame::UpdateMouse	the class's vtable 00834974, slot 12 (virtuals.tsv)
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
 006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
 006645b5	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInCircle@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
+00664fac	func	?FUN_0055ceef@?$UReferenceContainer@PAVEEAreaEffect@@@@QAE_NABQAVEEAreaEffect@@@Z	the instance that ee:00664e0b calls; 0055ceef is the units'
+0066502d	func	?FUN_0055d34b@?$UReferenceContainer@PAVEEAreaEffect@@@@QAE_NAAV?$vector_iterator@PAVEEAreaEffect@@PAPAV1@AAPAV1@@std@@@Z	the instance that ee:00664fac calls; 0055d34b is the units'
 0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
 0066c48f	func	EERandomMap::CreateRandomMap	its own message 008b9420 begins with the name
 0066c836	func	EERandomMap::CreateValidMap	its own message 008b9460 begins with the name

@@ -31,9 +31,9 @@ private:
         bool operator()(const IndexedPoint &point, const IndexedPoint &other) const
         {
             T side = (T)other.mPoint.GetSide(mFirst, point.mPoint);
-            if (side > 0.0f)
+            if (side > 0)
                 return true;
-            if (side < 0.0f)
+            if (side < 0)
                 return false;
             return IsNearer(point, other);
         }
@@ -41,11 +41,11 @@ private:
         {
             T x = UMAbs(point.mPoint.GetX() - mFirst.GetX()) - UMAbs(other.mPoint.GetX() - mFirst.GetX());
             T y = UMAbs(point.mPoint.GetY() - mFirst.GetY()) - UMAbs(other.mPoint.GetY() - mFirst.GetY());
-            if (x < 0.0f || y < 0.0f) {
+            if (x < 0 || y < 0) {
                 point.mIsRemoved = true;
                 return true;
             }
-            if (x > 0.0f || y > 0.0f)
+            if (x > 0 || y > 0)
                 other.mIsRemoved = true;
             else if (point.mIndex > other.mIndex)
                 other.mIsRemoved = true;

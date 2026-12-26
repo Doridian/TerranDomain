@@ -27,10 +27,37 @@ extern __declspec(dllimport) void (*gPointerToAssertFunction)(const char *, unsi
 struct forward_iterator_tag {};
 struct random_access_iterator_tag {};
 
+template <class T, class U>
+inline void Construct(T *at, const U &value)
+{
+    new ((void *)at) T(value);
+}
+
 // empty, but a container has it as its first member, a byte
 template <class T>
 class allocator {
 };
+
+// how many there are, added to count
+template <class It, class Size>
+inline void Distance(It first, It last, Size &count, random_access_iterator_tag)
+{
+    count += last - first;
+}
+
+template <class It, class Size>
+inline void Distance(It first, It last, Size &count)
+{
+    Distance(first, last, count, IteratorCategory(first));
+}
+
+template <class In, class Out>
+inline Out copy_backward(In first, In last, Out to)
+{
+    while (first != last)
+        *--to = *--last;
+    return to;
+}
 
 }
 

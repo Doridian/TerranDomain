@@ -11,6 +11,7 @@
 10005ba6	func	?insert@?$vector@UShallowsLine@@V?$allocator@UShallowsLine@@@std@@@std@@QAEXV?$vector_iterator@UShallowsLine@@PAU1@AAU1@@2@IABUShallowsLine@@@Z	what the push_back (10004164) in FUN_10002eca comes to; elements of 16 bytes, as ShallowsLine
 10005e0e	func	?insert@?$vector@URingPosition@@V?$allocator@URingPosition@@@std@@@std@@QAEXV?$vector_iterator@URingPosition@@PAU1@AAU1@@2@IABURingPosition@@@Z	called by the resize (100048ef) in FUN_100034e8; elements of 12 bytes, as RingPosition; the same code as ?insert@?$vector@URandomMapTerrainRegion@@V?$allocator@URandomMapTerrainRegion@@@std@@@std@@QAEXV?$vector_iterator@URandomMapTerrainRegion@@PAU1@AAU1@@2@IABURandomMapTerrainRegion@@@Z, ?insert@?$vector@URandomMapRingResource@@V?$allocator@URandomMapRingResource@@@std@@@std@@QAEXV?$vector_iterator@URandomMapRingResource@@PAU1@AAU1@@2@IABURandomMapRingResource@@@Z, which the linker folds (their push_backs 10010482 and 10010512)
 100069b9	func	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z	what the resize (10004002) of FUN_1000115e's vector of these copies them with; elements of 4 bytes
+10006f91	func	DllMain	the entry point calls it; it only returns TRUE
 10007272	func	EEClumps::EEClumps	config/rmap/classes.tsv: stores the vtable, returns this
 10007356	func	??_GEEClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor
 10007372	func	EEClumps::~EEClumps	config/rmap/classes.tsv: what the deleting destructor calls

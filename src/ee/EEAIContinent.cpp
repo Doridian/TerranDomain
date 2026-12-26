@@ -146,7 +146,7 @@ void EEAIContinent::FUN_0042217c(bool isUnique)
     }
 }
 
-void EEAIContinent::FUN_0042c31b(S32 chokePoint)
+void EEAIContinent::FUN_0042c31b(U32 chokePoint)
 {
     mChokePoints.push_back(chokePoint);
     std::sort(mChokePoints.begin(), mChokePoints.end());

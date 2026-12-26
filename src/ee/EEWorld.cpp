@@ -167,9 +167,9 @@ void EEWorld::FUN_0052d062(EEGhostUnit *ghost)
     mUnknown9c0.push_back(ghost);
 }
 
-void EEWorld::FUN_0052d075(const EETeam &added)
+void EEWorld::FUN_0052d075(const std::vector<U32> &players)
 {
-    EETeam team(added);
+    EETeam team(players);
 
     for (U32 i = 0; i < mTeams.size(); i++) {
         bool isAllied = true;
@@ -1369,7 +1369,7 @@ void EEWorld::FUN_0052f853()
         (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown35c = found->second.mUnknown35c;
         (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown318 = player->mColor;
         (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown304 = player->mName + found->second.mUnknown364;
-        (*(mUnknownd8.mUnknown0.begin() + i)).EEPlayerStatistics::operator=(player->mStatistics);
+        (*(mUnknownd8.mUnknown0.begin() + i)).mStatistics = player->mStatistics;
         (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown360 = player->mUnknown464;
         (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown324 = player->mUnknowna30;
         (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown32c = player->mStatistics.mUnknown300 != 0 ? player->mStatistics.mUnknown300 : mUnknownd8.mUnknown2c;
@@ -1393,8 +1393,8 @@ void EEWorld::FUN_0052f853()
             (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown362 = true;
             if (i > 0)
                 persons++;
-            if ((*(mUnknownd8.mUnknown0.begin() + i)).FUN_0055dcc5(kStatisticTilesSeen) > mostSeen)
-                mostSeen = (*(mUnknownd8.mUnknown0.begin() + i)).FUN_0055dcc5(kStatisticTilesSeen);
+            if ((*(mUnknownd8.mUnknown0.begin() + i)).mStatistics.FUN_0055dcc5(kStatisticTilesSeen) > mostSeen)
+                mostSeen = (*(mUnknownd8.mUnknown0.begin() + i)).mStatistics.FUN_0055dcc5(kStatisticTilesSeen);
         } else {
             (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown362 = false;
         }
@@ -1412,7 +1412,7 @@ void EEWorld::FUN_0052f853()
                 seen = (U32)(gPhysicsThread->FUN_005531a8(0.6f, 0.75f) * mostSeen + 0.5f);
             else
                 seen = (U32)(gPhysicsThread->FUN_005531a8(0.6f, 0.9f) * mostSeen + 0.5f);
-            (*(mUnknownd8.mUnknown0.begin() + i)).FUN_0055dc0d(kStatisticTilesSeen, seen);
+            (*(mUnknownd8.mUnknown0.begin() + i)).mStatistics.FUN_0055dc0d(kStatisticTilesSeen, seen);
         }
     }    if (persons > 1 && mUnknownd8.mUnknown36 == true)
         mUnknownd8.mUnknown36 = false;
@@ -1566,7 +1566,7 @@ void EEWorld::FUN_00530c2f(U32 player)
         }
     }
     for (i = 0; i < rests.size(); i++)
-        FUN_0052d075((EETeam &)rests[i]);
+        FUN_0052d075(rests[i]);
     FUN_005248d4();
 }
 
@@ -1587,7 +1587,7 @@ void EEWorld::FUN_00530f24(U32 player, U32 other)
         }
     }
     for (U32 j = 0; j < rests.size(); j++)
-        FUN_0052d075((EETeam &)rests[j]);
+        FUN_0052d075(rests[j]);
     FUN_005248d4();
 }
 

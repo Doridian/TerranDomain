@@ -78,7 +78,6 @@
 1003f757	GETerrainMesh::Save	tested	base and index swapped in one lea
 10040588	U2DPolygon<float>::GetClosestPoint	tested	the order of a push and the store of a difference before some calls, and the places of temporaries
 10040b80	U2DPolygon<float>::GetClosestPoints	tested	the last vector's operator[] is a call in the original, inlined in ours
-10041048	U2DPolygon<float>::Contains	tested	the vector's address is computed each time in the original, kept in a register in ours, with which more of begin() is inlined
 100413ec	U2DConvexHull<float>::SetPoints	tested	the last vector's operator[] is a call in the original, inlined in ours, and with it the registers
 1004156e	U2DConvexHull<float>::GetTileRows	tested	begin() is a call in the original, inlined in ours, and with it the registers
 1004186d	U2DConvexHull<float>::Validate	tested	the constructor of the algorithm's vector is a call in the original, one level of it inlined in ours

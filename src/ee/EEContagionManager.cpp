@@ -24,13 +24,20 @@
 
 #define OOS "OUT OF SYNCH DUMP:  "
 
-EEContagionHelper::EEContagionHelper() : mCalamity(NULL), mTimeSinceSpread(0.0f), mFunctor(NULL)
+EEContagionHelper::EEContagionHelper()
 {
+    mCalamity = NULL;
+    mTimeSinceSpread = 0.0f;
+    mFunctor = NULL;
 }
 
 EEContagionHelper::EEContagionHelper(EEContagionFunctor *functor, EECalamity *calamity)
-    : mTimeSinceLastSpread(0.0f), mNumber(-1), mFunctor(functor), mTimeSinceSpread(0.0f), mCalamity(calamity)
 {
+    mTimeSinceLastSpread = 0.0f;
+    mNumber = -1;
+    mFunctor = functor;
+    mTimeSinceSpread = 0.0f;
+    mCalamity = calamity;
 }
 
 EEContagionHelper::~EEContagionHelper()

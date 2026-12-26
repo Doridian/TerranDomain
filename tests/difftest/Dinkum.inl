@@ -12,6 +12,7 @@
 #include <deque>
 #include <map>
 #include <set>
+#include <stdlib.h>
 #include <string.h>
 #include <vector>
 
@@ -35,6 +36,13 @@ void vector<T, Allocator>::reserve(size_type count)
     }
 }
 
+// throws there, for a vector that is too long
+template <class T, class Allocator>
+void vector<T, Allocator>::Xlen() const
+{
+    abort();
+}
+
 template <class T, class Allocator>
 void vector<T, Allocator>::insert(iterator where, size_type count, const T &value)
 {
@@ -48,10 +56,10 @@ void vector<T, Allocator>::insert(iterator where, size_type count, const T &valu
         if (grown < size() + count)
             grown = size() + count;
         T *items = (T *)operator new(grown * sizeof(T));
-        T *to = Copy(begin(), const_iterator(at), items);
+        T *to = Copy(const_iterator(mFirst), const_iterator(at), items);
         for (; count > 0; --count, ++to)
             new ((void *)to) T(copied);
-        to = Copy(const_iterator(at), end(), to);
+        to = Copy(const_iterator(at), const_iterator(mLast), to);
         if (mFirst != 0) {
             Destroy(mFirst, mLast);
             operator delete(mFirst);

@@ -80,7 +80,7 @@ public:
     typedef reverse_vector_iterator<iterator, T> reverse_iterator;
 
     explicit vector(const Allocator &from = Allocator()) : mAllocator(from) { Buy(0); }
-    explicit vector(size_type count)
+    explicit vector(size_type count) : mAllocator(Allocator())
     {
         if (Buy(count))
             mLast = Fill(mFirst, count, T());
@@ -146,53 +146,8 @@ public:
         return begin() + offset;
     }
     void insert(iterator where, size_type count, const T &value);
-    // VC6 can't have the body of a member's template outside of the class. What it does
-    // is the original's (ee:0041ddd5, 0041de0e for points); how it's written isn't.
     template <class It>
-    void insert(iterator where, It first, It last)
-    {
-        size_type count = 0;
-        for (It at = first; at != last; ++at)
-            ++count;
-        if (count == 0)
-            return;
-        size_type offset = where.base() - mFirst;
-        if (capacity() < size() + count) {
-            size_type grown = capacity() + capacity() / 2;
-            if (grown < size() + count)
-                grown = size() + count;
-            T *items = (T *)operator new(grown * sizeof(T));
-            T *to = Copy(begin(), const_iterator(mFirst + offset), items);
-            for (; first != last; ++to, ++first)
-                new ((void *)to) T(*first);
-            to = Copy(const_iterator(mFirst + offset), end(), to);
-            if (mFirst != 0) {
-                Destroy(mFirst, mLast);
-                operator delete(mFirst);
-            }
-            mFirst = items;
-            mLast = to;
-            mEnd = items + grown;
-        } else {
-            // from the last one on, into the raw memory or over what's there
-            T *end = mLast;
-            T *item = end;
-            while (item != mFirst + offset) {
-                --item;
-                if (item + count >= end)
-                    new ((void *)(item + count)) T(*item);
-                else
-                    item[count] = *item;
-            }
-            for (; first != last; ++item, ++first) {
-                if (item >= end)
-                    new ((void *)item) T(*first);
-                else
-                    *item = *first;
-            }
-            mLast = end + count;
-        }
-    }
+    void insert(iterator where, It first, It last) { InsertRange(where, first, last, IteratorCategory(first)); }
 
     iterator erase(iterator where)
     {
@@ -204,7 +159,7 @@ public:
     iterator erase(iterator first, iterator last)
     {
         if (first != last) {
-            T *newLast = copy(last, end(), first).base();
+            T *newLast = copy(last, end(), first.base());
             Destroy(newLast, mLast);
             mLast = newLast;
         }
@@ -219,6 +174,45 @@ private:
         erase(begin(), end());
         insert(begin(), first, last);
     }
+    // VC6 can't have the body of a member's template outside of the class
+    template <class It>
+    void InsertRange(iterator where, It first, It last, random_access_iterator_tag)
+    {
+        size_type count = 0;
+        Distance(first, last, count);
+        size_type room = capacity();
+        if (count == 0) {
+        } else if (max_size() - size() < count) {
+            Xlen();
+        } else if (room < size() + count) {
+            room = max_size() - room / 2 < room ? 0 : room + room / 2;
+            if (room < size() + count)
+                room = size() + count;
+            T *items = (T *)operator new(room * sizeof(T));
+            T *to = Copy(begin(), where, items);
+            to = Copy(first, last, to);
+            Copy(where, end(), to);
+            if (mFirst != 0) {
+                Destroy(mFirst, mLast);
+                operator delete(mFirst);
+            }
+            mEnd = items + room;
+            mLast = items + size() + count;
+            mFirst = items;
+        } else if ((size_type)(end() - where) < count) {
+            Copy(where, end(), where.base() + count);
+            It middle = first + (end() - where);
+            Copy(middle, last, mLast);
+            mLast += count;
+            copy(first, middle, where);
+        } else if (0 < count) {
+            iterator before = end();
+            mLast = Copy(before - count, before, mLast);
+            copy_backward(where, before - count, before);
+            copy(first, last, where);
+        }
+    }
+    void Xlen() const;                          // throws: too long
     bool Buy(size_type count)
     {
         mFirst = 0;
@@ -249,13 +243,14 @@ private:
     T *Fill(T *to, size_type count, const T &value)
     {
         for (; 0 < count; --count, ++to)
-            new ((void *)to) T(value);
+            Construct(to, value);
         return to;
     }
-    T *Copy(const_iterator first, const_iterator last, T *to)
+    template <class It>
+    T *Copy(It first, It last, T *to)
     {
         for (; first != last; ++to, ++first)
-            new ((void *)to) T(*first);
+            Construct(to, *first);
         return to;
     }
 

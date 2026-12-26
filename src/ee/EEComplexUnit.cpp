@@ -161,10 +161,10 @@ EEComplexUnit::~EEComplexUnit()
     EEComplexUnit::FUN_00628bc6();
 }
 
-struct MoreMUnknown240 {
+struct LessGrown {
     bool operator()(EEComplexUnit *left, EEComplexUnit *right) const
     {
-        return left->mGrowthRate > right->mGrowthRate;
+        return left->GetGrowthRate() < right->GetGrowthRate();
     }
 };
 
@@ -173,7 +173,7 @@ void EEComplexUnit::FUN_005e85f1(EEComplexUnit *unit)
     unit->Reference();
     unit->FUN_005f34f8(this);
     mUnknownb4.push_back(unit);
-    std::sort(mUnknownb4.begin(), mUnknownb4.end(), MoreMUnknown240());
+    std::sort(mUnknownb4.begin(), mUnknownb4.end(), LessGrown());
 }
 
 void EEComplexUnit::FUN_005e8651(EEUnit *unit)
@@ -744,7 +744,7 @@ void EEComplexUnit::FUN_006163f3(RTSUnit *other)
     }
     FUN_005efc7c();
     FUN_005efc8e();
-    RTSUnit::FUN_006163f3(other);
+    EEUnit::FUN_006163f3(other);
 }
 
 EEComplexUnit *EEComplexUnit::FUN_005ea0af()

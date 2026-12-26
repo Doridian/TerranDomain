@@ -38,8 +38,12 @@ static UString DAT_008cf768("EffectHandleStringID");
 #define OOS "OUT OF SYNCH DUMP:  "
 
 EECalamity::EECalamity(EECalamityClass *calamityClass, EEComplexUnit *originatingUnit)
-    : mEffectGeneration(6), mTargetUnit(NULL), mOriginatingUnit(NULL), mSound(NULL), mSound2(NULL)
+    : mEffectGeneration(6)
 {
+    mTargetUnit = NULL;
+    mOriginatingUnit = NULL;
+    mSound = NULL;
+    mSound2 = NULL;
     FUN_004a7d2d();
     mClass = calamityClass;
     FUN_004a850f(originatingUnit);
@@ -47,8 +51,12 @@ EECalamity::EECalamity(EECalamityClass *calamityClass, EEComplexUnit *originatin
 }
 
 EECalamity::EECalamity()
-    : mEffectGeneration(6), mTargetUnit(NULL), mOriginatingUnit(NULL), mSound(NULL), mSound2(NULL)
+    : mEffectGeneration(6)
 {
+    mTargetUnit = NULL;
+    mOriginatingUnit = NULL;
+    mSound = NULL;
+    mSound2 = NULL;
     FUN_004a7d2d();
 }
 

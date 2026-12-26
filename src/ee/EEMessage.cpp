@@ -5165,8 +5165,10 @@ EEMSelectUnits::EEMSelectUnits(const GERectangle &rectangle, U32 kinds, unsigned
     mKinds = kinds;
     EEUnitPicker::DAT_009125d8.FUN_0050f589(
         mRectangle, EEWorld::DAT_00918300.GetOwnPlayer(), kinds, unitIDs);
-    mPackedSize = FUN_004bd15a(unitIDs, EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mPlayerNumber,
-                               mPacked);
+
+    U32 player = EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mPlayerNumber;
+
+    mPackedSize = FUN_004bd15a(unitIDs, player, mPacked);
     FUN_004bd2c4(mPacked, mPackedSize, mUnitIDs);
 }
 

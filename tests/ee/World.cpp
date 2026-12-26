@@ -399,7 +399,7 @@ DIFFTEST(WorldStatistics, "EEWorld::FUN_0052f853")
         for (i = 0; i < world.mUnknownd8.mUnknown0.size(); i++) {
             Class_00532ba5 &one = world.mUnknownd8.mUnknown0[i];
 
-            PutStatistics(t, one);
+            PutStatistics(t, one.mStatistics);
             t.Put((const char *)one.mUnknown304);
             t.Put(one.mUnknown318.GetRed());
             t.Put(one.mUnknown318.GetGreen());

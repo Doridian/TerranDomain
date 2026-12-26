@@ -14,7 +14,7 @@ public:
 
     U2DConvexHull() {}
 
-    virtual T ComputeArea();
+    virtual float ComputeArea();
     virtual void SetPoints(const std::vector<U2DPoint<T> > &points, bool isValid);
     virtual S32 Load(FSFile &file);
     virtual S32 Save(FSFile &file) const;
@@ -26,20 +26,20 @@ public:
     void Clear();
 
 private:
-    T mArea;                                            // not set before SetPoints
+    float mArea;                                        // not set before SetPoints
 };
 
 template <class T>
-T U2DConvexHull<T>::ComputeArea()
+float U2DConvexHull<T>::ComputeArea()
 {
     mArea = 0;
     if (mPoints.size() >= 3) {
-        U2DPoint<T> first = *mPoints.begin();
+        U2DPoint<float> first = U2DToFloat(*mPoints.begin());
         for (S32 i = mPoints.size() - 1; i >= 2; i--)
             mArea += ((mPoints[i].GetX() - first.GetX()) * (mPoints[i - 1].GetY() - first.GetY()) -
                       (mPoints[i - 1].GetX() - first.GetX()) * (mPoints[i].GetY() - first.GetY())) * 0.5f;
     } else {
-        mArea = (T)mPoints.size();
+        mArea = mPoints.size();
     }
     return mArea;
 }

@@ -33,7 +33,7 @@ public:
     EEAIPathArea *FUN_0042186b(const U2DPoint<S32> &tile);      // its path area that a tile is in, or NULL
     void FUN_0042210b(U16 area);                                // one less
     void FUN_0042217c(bool isUnique);                           // sorts its shore
-    void FUN_0042c31b(S32 chokePoint);                          // one more choke point
+    void FUN_0042c31b(U32 chokePoint);                          // one more choke point
     void FUN_0042c361(U16 forest);                              // and forest
     void FUN_0042c3aa(U16 hill);                                // and hill
     void FUN_0042c3f3(U16 forest);                              // one forest less
@@ -41,7 +41,7 @@ public:
     void FUN_0041c463(U16 area);                                // and ship area
 
     std::vector<U2DPoint<S32> > mShore;         // 68  its tiles beside another continent (our name)
-    std::vector<S32> mChokePoints;              // 78  these are numbers in EEAIContinentManager's lists, in order (our names)
+    std::vector<U32> mChokePoints;              // 78  these are numbers in EEAIContinentManager's lists, in order (our names)
     std::vector<U16> mForests;                  // 88
     std::vector<U16> mAreas;                    // 98
     std::vector<U16> mHills;                    // a8

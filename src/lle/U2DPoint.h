@@ -35,10 +35,9 @@ public:
     void SetXY(T x, T y) { mX = x; mY = y; }
     void SetX(const T &x) { mX = x; }
     void SetY(const T &y) { mY = y; }
-    T DistanceTo(const U2DPoint &other) const;
     T DistanceToSquared(const U2DPoint &other) const;
-    float FUN_0041210d(const U2DPoint &other) const;    // the same as a float; ee's own
-    float FUN_004120d7(const U2DPoint &other) const;    // the distance as a float; ee's own
+    float FUN_0041210d(const U2DPoint &other) const;    // the same as a float: not cut off, whatever T is
+    float FUN_004120d7(const U2DPoint &other) const;    // the distance
     // 1 when this point is to the left of the way from start to end, -1 to
     // the right, 0 on it
     S32 GetSide(const U2DPoint &start, const U2DPoint &end) const;
@@ -61,6 +60,23 @@ private:
     T mX;
     T mY;
 };
+
+// A point as one of floats, and one of floats as one of T
+inline const U2DPoint<float> &U2DToFloat(const U2DPoint<float> &point) { return point; }
+
+inline U2DPoint<float> U2DToFloat(const U2DPoint<S32> &point)
+{
+    U2DPoint<float> result;
+    result.SetXY((float)point.GetX(), (float)point.GetY());
+    return result;
+}
+
+inline void U2DSetFromFloat(U2DPoint<float> &point, const U2DPoint<float> &from) { point = from; }
+
+inline void U2DSetFromFloat(U2DPoint<S32> &point, const U2DPoint<float> &from)
+{
+    point.SetXY((S32)from.GetX(), (S32)from.GetY());
+}
 
 // ee calls it (ee:0047e9a3), lle has it inline
 #if defined(LLE_BUILD) || defined(PORT) || defined(U2DPOINT_INLINE)
@@ -85,13 +101,6 @@ bool U2DPoint<T>::operator<(const U2DPoint &other) const
 }
 
 template <class T>
-T U2DPoint<T>::DistanceTo(const U2DPoint &other) const
-{
-    T squared = (mX - other.GetX()) * (mX - other.GetX()) + (mY - other.GetY()) * (mY - other.GetY());
-    return (T)sqrt(squared);
-}
-
-template <class T>
 T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 {
     return (mX - other.GetX()) * (mX - other.GetX()) + (mY - other.GetY()) * (mY - other.GetY());
@@ -100,9 +109,7 @@ T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 template <class T>
 float U2DPoint<T>::FUN_0041210d(const U2DPoint &other) const
 {
-    T dx = GetX() - other.GetX();
-    T dy = GetY() - other.GetY();
-    return (float)(dx * dx) + (float)(dy * dy);
+    return (float)((mX - other.GetX()) * (mX - other.GetX())) + (float)((mY - other.GetY()) * (mY - other.GetY()));
 }
 
 template <class T>
@@ -116,8 +123,8 @@ float U2DPoint<T>::FUN_005df3d5(const U2DPoint &other) const
 template <class T>
 T U2DPoint<T>::FUN_00489d4c(const U2DPoint &other) const
 {
-    T dx = mX - other.GetX();
     T dy = mY - other.GetY();
+    T dx = mX - other.GetX();
     return (T)sqrt((float)(dx * dx) + (float)(dy * dy));
 }
 
@@ -180,15 +187,14 @@ U2DPoint<T> U2DPoint<T>::FUN_005dffe3(const U2DPoint &start, const U2DPoint &end
 template <class T>
 float U2DPoint<T>::FUN_004120d7(const U2DPoint &other) const
 {
-    T dy = mY - other.mY;
-    T dx = mX - other.mX;
-    return (float)sqrt((float)(dx * dx) + (float)(dy * dy));
+    float squared = (float)((mX - other.GetX()) * (mX - other.GetX())) + (float)((mY - other.GetY()) * (mY - other.GetY()));
+    return (float)sqrt(squared);
 }
 
 template <class T>
 S32 U2DPoint<T>::GetSide(const U2DPoint &start, const U2DPoint &end) const
 {
-    T area = (mY - start.mY) * (end.mX - start.mX) - (end.mY - start.mY) * (mX - start.mX);
+    double area = (double)(mY - start.mY) * (double)(end.mX - start.mX) - (double)(end.mY - start.mY) * (double)(mX - start.mX);
     if (area > 0.0)
         return 1;
     if (area < 0.0)

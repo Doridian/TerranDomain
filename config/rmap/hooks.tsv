@@ -18,6 +18,7 @@
 100034e8	FUN_100034e8	equiv	
 10003aad	FUN_10003aad	match	
 10003ae0	FUN_10003ae0	equiv	
+10006f91	DllMain	match	
 10006f97	PIMGetName	match	
 10006f9d	PIMGetType	match	
 10006fa3	PIMIsValid	match	

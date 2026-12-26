@@ -68,7 +68,7 @@ void U2DRectangle<T>::Extend(const U2DPoint<T> &point)
     mLeft = GetLeft() < point.GetX() ? GetLeft() : point.GetX();
     mRight = GetRight() > point.GetX() ? GetRight() : point.GetX();
     mTop = GetTop() < point.GetY() ? GetTop() : point.GetY();
-    mBottom = point.GetY() < mBottom ? mBottom : point.GetY();
+    mBottom = mBottom > point.GetY() ? mBottom : point.GetY();
 }
 
 template <class T>
@@ -80,13 +80,27 @@ bool U2DRectangle<T>::FUN_0040ddc6(const U2DPoint<T> &point) const
 template <class T>
 bool U2DRectangle<T>::FUN_00473774(const U2DRectangle<T> &other, U2DRectangle<T> &both) const
 {
-    if (mLeft > other.mRight || mRight < other.mLeft || mTop > other.mBottom || mBottom < other.mTop)
-        return false;
-    both.mLeft = mLeft < other.mLeft ? other.mLeft : mLeft;
-    both.mRight = mRight > other.mRight ? other.mRight : mRight;
-    both.mTop = mTop < other.mTop ? other.mTop : mTop;
-    both.mBottom = mBottom > other.mBottom ? other.mBottom : mBottom;
-    return true;
+    bool result = mLeft <= other.mRight && mRight >= other.mLeft && mTop <= other.mBottom && mBottom >= other.mTop;
+
+    if (result) {
+        if (mLeft < other.mLeft)
+            both.mLeft = other.mLeft;
+        else
+            both.mLeft = mLeft;
+        if (mRight > other.mRight)
+            both.mRight = other.mRight;
+        else
+            both.mRight = mRight;
+        if (mTop < other.mTop)
+            both.mTop = other.mTop;
+        else
+            both.mTop = mTop;
+        if (mBottom > other.mBottom)
+            both.mBottom = other.mBottom;
+        else
+            both.mBottom = mBottom;
+    }
+    return result;
 }
 
 template <class T>
