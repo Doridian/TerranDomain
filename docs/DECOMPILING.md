@@ -487,5 +487,9 @@ What was slow before, so that it doesn't come back:
 - Each compiler started a Wine of its own: `vc6.sh` keeps one for two minutes.
 - The hook's facts were worked out anew each time: they're kept in `build/facts/`.
 - Recordings played the original again though it can't change: its hashes are kept.
+- The hook was linked anew before each game though nothing had changed: `build/hook/made.json`
+  says what it was made from (`hook.py build --again` links it all the same). And it looked
+  through a list of all our functions for each symbol.
+- Tests that made a file for every case: files go through Wine's server. Ask one file more.
 - The test program compared names one by one, and a few tests made far more cases than
   they needed to notice a change (`--prove` tells).

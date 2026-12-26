@@ -21,7 +21,9 @@ that is loaded. place() finds a name's address; bind() applies it.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import os
 import re
@@ -29,9 +31,9 @@ import struct
 import subprocess
 import sys
 from collections.abc import Callable
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import NamedTuple, TypedDict
+from typing import NamedTuple, TextIO, TypedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fcompare  # noqa: E402    ($TD_MODULE decides whose: only cmd_place uses that)
@@ -758,16 +760,18 @@ class Binder:
         for k, at, name in uses:
             objects[k].rebind(at, objects[k].undefined(name))
         used = {(k, i) for k, sec in reached for _, i, _ in objects[k].relocs(sec)}
+        named = set(roots)
         outdir.mkdir(parents=True, exist_ok=True)
         for k, o in enumerate(objects):
+            scope = static_scope(o.path)
             for sec in range(1, o.nsec + 1):
                 if (k, sec) not in reached:
                     o.drop(sec)
             for i, s in o.symbols.items():
                 if s.cls in (2, 105) and s.sec == 0 and (k, i) not in used:
                     o.forget(i)
-                elif s.cls == 3 and static_scope(o.path) + s.name in roots:
-                    o.rename(i, f"{mod.name}!{static_scope(o.path)}{s.name}")
+                elif s.cls == 3 and scope + s.name in named:
+                    o.rename(i, f"{mod.name}!{scope}{s.name}")
                 elif s.cls == 2 and s.sec > 0:
                     first = defined[s.name] == (k, s.sec, i) and (k, s.sec) in reached
                     o.rename(i, f"{mod.name}!{s.name}" if first else f"{mod.name}!unused!{k}!{s.name}")
@@ -801,9 +805,45 @@ def link(args: list[str | Path]) -> None:
         raise HookError("link failed")
 
 
+# --- when nothing has changed
+
+MADE = [OUT / "tdhook.dll", OUT / "tdhook.map", OUT / "tdload.exe"]
+
+
+def stat(paths: list[Path]) -> list[str]:
+    return [f"{p.relative_to(ROOT)} {(s := p.stat()).st_size} {s.st_mtime_ns}" for p in paths]
+
+
+def made_from(objs: list[Path]) -> str:
+    """What the DLL is made from, but hooks.tsv, which the build itself writes."""
+    text = [p for p in [*(ROOT / "config").rglob("*.tsv"), *(ROOT / "tools").glob("*.*")]
+            if p.name != "hooks.tsv" and p.is_file()]
+    h = hashlib.sha256("\n".join(stat(sorted(objs))).encode())
+    for info in modules.load().values():
+        h.update("\n".join(stat([info.path])).encode())
+    for p in sorted(text):
+        h.update(f"{p.relative_to(ROOT)}\0".encode() + p.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def tables() -> str:
+    return hashlib.sha256(b"\0".join(p.read_bytes() for p in sorted((ROOT / "config").glob("*/hooks.tsv")))).hexdigest()
+
+
+class Tee(io.StringIO):
+    """What is printed, kept as well: the next build says it again if it has nothing to do."""
+    def __init__(self, to: TextIO) -> None:
+        super().__init__()
+        self.to = to
+
+    def write(self, s: str) -> int:
+        self.to.write(s)
+        return super().write(s)
+
+
 def cmd_build(args: argparse.Namespace) -> None:
-    found: dict[str, Future[Module]] = {}
     pool = ThreadPoolExecutor(match.JOBS)
+    objs: dict[str, list[Path]] = {}
     probe_objs: dict[str, list[Path]] = {}
     for name, info in modules.load().items():
         sources = sorted((SRC / name).glob("*.cpp"))
@@ -812,13 +852,32 @@ def cmd_build(args: argparse.Namespace) -> None:
             if load_table(name) or load_probes(name):
                 raise HookError(f"config/{name}/ lists hooks or probes, but there is nothing in src/{name}/ or hook/{name}/")
             continue
-        objs = compile_sources(sources, [*match.FLAGS, *match.DEFINES.get(name, [])], ROOT / "build" / "obj" / name)
+        objs[name] = compile_sources(sources, [*match.FLAGS, *match.DEFINES.get(name, [])], ROOT / "build" / "obj" / name)
         probe_objs[name] = compile_sources(probes, match.FLAGS, OUT / "obj" / name)
-        found[name] = pool.submit(Module, info, objs)       # a process each
-    mods = {name: f.result() for name, f in found.items()}
     hook_objs = compile_sources(sorted(HOOK.glob("*.cpp")), OUR_FLAGS, OUT / "obj")
+
+    stamp = OUT / "made.json"
+    before = made_from([o for group in (*objs.values(), *probe_objs.values(), hook_objs) for o in group])
+    if not args.verbose and not args.again and stamp.exists() and all(p.exists() for p in MADE):
+        last = json.loads(stamp.read_text())
+        if [last["from"], last["tables"], last["made"]] == [before, tables(), stat(MADE)]:
+            print(last["said"], end="")
+            return
+    stamp.unlink(missing_ok=True)
+    said = Tee(sys.stdout)
+    with contextlib.redirect_stdout(said):
+        build(args, pool, objs, probe_objs, hook_objs)
+    if not args.verbose:
+        stamp.write_text(json.dumps({"from": before, "tables": tables(), "made": stat(MADE), "said": said.getvalue()}))
+
+
+def build(args: argparse.Namespace, pool: ThreadPoolExecutor, objs: dict[str, list[Path]],
+          probe_objs: dict[str, list[Path]], hook_objs: list[Path]) -> None:
+    info = modules.load()
+    found = {name: pool.submit(Module, info[name], objs[name]) for name in objs}       # a process each
+    mods = {name: f.result() for name, f in found.items()}
     load = OUT / "obj" / "load.obj"
-    hook_objs.remove(load)
+    hook_objs = [o for o in hook_objs if o != load]
 
     b = Binder(mods)
     linked: list[Path] = []
@@ -902,6 +961,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("build")
     s.add_argument("-v", "--verbose", action="store_true")
+    s.add_argument("--again", action="store_true", help="link it even if nothing has changed")
     sub.add_parser("check")
     s = sub.add_parser("place")
     s.add_argument("module")
