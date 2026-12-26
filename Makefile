@@ -14,7 +14,6 @@ all: check
 # (pyproject.toml, uv.lock; uv lock after changing a dependency)
 setup:
 	git config core.hooksPath tools/hooks
-	chmod +x tools/hooks/pre-commit tools/*.sh tools/*.py
 	@if command -v uv >/dev/null; then UV_PROJECT_ENVIRONMENT=.env uv sync -q --locked; \
 	else python3 -m venv .env && .env/bin/pip install -q 'pip>=25.1' && .env/bin/pip install -q --group tools --group dev; fi
 	@$(PY) -c 'import sys; sys.path.insert(0, "tools"); import genv; g = genv.ghidra_dir(); print("setup: Ghidra", g); print("setup: JDK", genv.java_home(g))'
