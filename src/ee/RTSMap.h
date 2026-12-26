@@ -30,7 +30,6 @@ public:
         return GetTile(tile.GetX(), tile.GetY());
     }
     S32 GetSize() const { return mSize; }               // (our name)
-    GETerrainMesh &GetTerrainMesh() { return mTerrainMesh; }
 
     unsigned char mUnknown4[0x18];
     GETerrainMesh mTerrainMesh;         // 1c
