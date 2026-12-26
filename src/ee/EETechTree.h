@@ -182,7 +182,6 @@ public:
     // false without such a technology
     bool GetTechIDState(S32 id, bool &isResearched, bool &isObsolete, bool &isObsoleteInEditor);
     void FUN_005bc15d();                            // the next epoch, up to the last
-    void FUN_005bc173(bool, bool);
     S32 FUN_005bc1f2(U32 major, U32 minor, FSFile &file);       // loads it
     S32 FUN_005bc632(U32 major, U32 minor, FSFile &file);       // saves it
     S32 GetCurrentEpoch() const { return mCurrentEpoch; }   // (our name)
@@ -195,6 +194,9 @@ public:
     void FUN_005bbad8(std::vector<U32> *ids);       // all technologies' ids, without the epochs'
     void FUN_005bbaf5(S32 epoch, std::vector<U32> *ids);
     void FUN_005bbb15(ESChecksum &checksum);        // adds the state of each technology
+    void FUN_005bc95a(bool isNew);                  // what can be built is to be shown anew
+    void FUN_005bc173(bool isLoaded, bool all);     // sets up what the epochs give
+    bool GetUnknown4fc() const { return mUnknown4fc; }
     EEPlayer *FUN_005bc148();
     EETechTreeNode *FUN_004019a1(S32 id)            // NULL without
     {

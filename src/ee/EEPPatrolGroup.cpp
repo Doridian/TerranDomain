@@ -187,7 +187,7 @@ S32 EEPPatrolGroup::FUN_00552ae1(U32 major, U32 minor)
     mPoints.clear();
     for (i = 0; i < ids.size() && result == 0; i++) {
         U32 id = ids[i];
-        EEComplexUnit *point = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889(id));
+        EEComplexUnit *point = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit(id));
         if (point != NULL) {
             if (point->GetPatrolGroup() != NULL && point->GetPatrolGroup() != this)
                 point->FUN_005f0599(this);

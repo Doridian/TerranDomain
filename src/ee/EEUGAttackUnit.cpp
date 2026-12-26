@@ -245,7 +245,7 @@ S32 EEUGAttackUnit::FUN_0060b3ee(U32 major, U32 minor)
     S32 result = 3;
 
     if ((U32)mTargetUnit != 0xffffffff) {
-        mTargetUnit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mTargetUnit);
+        mTargetUnit = EEWorld::DAT_00918300.GetUnit((U32)mTargetUnit);
         if (mTargetUnit != NULL) {
             mTargetUnit->Reference();
             result = keseOK;
@@ -255,7 +255,7 @@ S32 EEUGAttackUnit::FUN_0060b3ee(U32 major, U32 minor)
             }
             if ((U32)mAttackingUnit != 0xffffffff) {
                 mAttackingUnit =
-                    dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889((U32)mAttackingUnit));
+                    dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit((U32)mAttackingUnit));
                 if (mAttackingUnit != NULL) {
                     mAttackingUnit->GetPlayer()->AddAttacker();
                     result = keseOK;

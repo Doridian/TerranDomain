@@ -139,7 +139,7 @@ S32 EEUGUnloadTransport::FUN_006285c3(U32 major, U32 minor, FSFile &file)
 
 S32 EEUGUnloadTransport::FUN_0060b3ee(U32 major, U32 minor)
 {
-    EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mTransport);
+    EEUnit *unit = EEWorld::DAT_00918300.GetUnit((U32)mTransport);
     if (unit != NULL) {
         mTransport = unit->mComplexUnit;
         mTransport->Reference();

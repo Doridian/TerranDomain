@@ -16,6 +16,7 @@ class EEAIPathSubSector;
 class EEComplexUnit;
 class EEAIPathArea;
 class EEUnit;
+class RTSMap;
 
 class EEAIContinentManager {
 public:
@@ -23,6 +24,8 @@ public:
 
     U32 GetNextID() { return ++mLastID; }                       // (our name)
     unsigned short FUN_00412f4c(U32 x, U32 y);                  // the id of a tile's area, or 0
+    void FUN_00427d42(RTSMap *map);                             // for a new game
+    void FUN_00426a47(RTSMap *map);                             // finds them all anew
     EEAIContinent *FUN_0041c537(U32 x, U32 y);                  // the continent a tile is in, or NULL
     EEAIContinent *FUN_0042c49a(EEUnit *unit);                  // that a unit is in
     EEAIPathArea *FUN_0042c4d5(EEUnit *unit);                   // the area of it that a unit is in
@@ -74,7 +77,9 @@ public:
     bool *mUnknownfc;                                           // fc  for each two continents
     unsigned char mUnknown100[4];
     U32 mLastID;                                                // 104 an area's
-    unsigned char mUnknown108[0x1c];
+    unsigned char mUnknown108[8];
+    U32 mUnknown110;                                            // 110 its checksum
+    unsigned char mUnknown114[0x10];
     S32 mUnknown124;                                            // 124
     U32 mWidth;                                                 // 128 in tiles
     U32 mHeight;                                                // 12c

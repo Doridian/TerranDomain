@@ -176,7 +176,9 @@ the part that was needed: who writes the class completes the header.
 | `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
 | `EEPPatrolGroup.h` | the flags of a patrol. Written |
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |
-| `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300` |
+| `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300`. Written but for 0052f853, the statistics at the end |
+| `RTSPhysics.h`, `EEPhysics.h` | the thread that plays the ticks ([SIMULATION.md](SIMULATION.md)). Written |
+| `EETeam.h`, `EEGameState.h` | players allied for good and what they win by; a game to start, new or loaded, before the world has it (`EEWorld::FUN_0052e7c8`) |
 | `EEMap.h`, `RTSTile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles |
 
 ### What a unit is to do
@@ -295,5 +297,14 @@ Besides what DECOMPILING.md lists:
   branch; through a local of its own, once after them.
 - **The vtable stored before the fields are copied**: a copy constructor written out
   (`EEOrbital`).
+- **Less is inline in the original than in ours, all through a function**: `size();` of a vector
+  a few times *at its end*. The budget counts the whole function before anything is expanded
+  (`LESS_INLINING` in `EEWorld.cpp`; four functions match with it).
+- **`cmp; je; cmp; je; add; jmp`**, a loop that isn't turned round, was one inside an inline
+  function (`FindPlace` in `EEWorld.cpp`).
+- **`lea edi, [member]` after the member was loaded**: a reference, `T *&p = mMember; delete p; p = NULL;`.
+- **A zero in a register before a `test`**: an inline function with a result, not a condition in place.
+- **`dynamic_cast` names the type it casts from.** `EEWorld::GetUnit` gives an `EEUnit *`; from
+  `FUN_0053b889`'s `RTSUnit *` the type descriptor is another.
 - **`&Class::Getter`** without its parentheses compiles to an address that's always true
   (docs/BUGS.md, `ee:005e979b`).

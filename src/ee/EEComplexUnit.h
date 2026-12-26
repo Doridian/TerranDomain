@@ -75,6 +75,9 @@ struct EEUnreachedUnit {
 
 // A unit that has become another.
 struct EEReplacedUnit {
+    EEReplacedUnit() {}
+    EEReplacedUnit(EEComplexUnit *from, EEComplexUnit *to) : mFrom(from), mTo(to) {}
+
     EEComplexUnit *mFrom;
     EEComplexUnit *mTo;
 };
@@ -371,6 +374,7 @@ public:
     void FUN_005f0b9c(EEUnit *unit);                                // to a unit
     bool FUN_005f0ce8(EEUnit *target);                              // whether it's in range
     bool FUN_005f0e42(S32 x, S32 y);                                // whether a tile is
+    void FUN_00547e0e();                                            // a tick
     void FUN_005f0f7e();                                            // the next state of its script
     bool FUN_005f1089(EEUnit *target);                              // whether it's next to it, of a range of 1
     EEComplexUnit *FUN_005f1214();                                  // mUnknown1dc, NULL if it attacks no more

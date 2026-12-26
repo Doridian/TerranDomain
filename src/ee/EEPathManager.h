@@ -7,9 +7,11 @@
 #include "../lle/U2DPoint.h"
 
 #include <map>
+#include <stdio.h>
 #include <vector>
 
 
+class RTSMap;
 class EEAutoPathRequest;
 class EEComplexUnit;
 struct Passable_0061e60c;
@@ -27,6 +29,12 @@ public:
     void FUN_004a351e(EEAutoPathRequest *request);              // gives up a search
     bool FUN_004a156e(EEComplexUnit *unit, U2DPoint<S32> &to);  // false with where to, if a way of the unit's waits
     void FUN_005e7c26(const std::pair<U32, U2DPoint<S32> > &destination) { mUnknownac.push_back(destination); }
+
+    void FUN_004a1065(FILE *file);                              // all of it, for the out of sync dump
+    void FUN_004a0c11();                                        // drops all searches
+    void FUN_004a3136(RTSMap *map);     // for a new game
+    void FUN_004a332b();                                        // forgets everything, for the next game
+    void FUN_004a396b();                                        // a tick
 
     unsigned char mUnknown0[0xac];
     std::vector<std::pair<U32, U2DPoint<S32> > > mUnknownac;    // ac  units' ids and where to, of a saved game

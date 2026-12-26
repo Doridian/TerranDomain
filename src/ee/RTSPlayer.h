@@ -34,7 +34,7 @@ public:
     virtual void FUN_005554fb() = 0;
     virtual void FUN_0055fa26();                                    // lets go of mWaiting
     virtual void FUN_0055fa5c(ESChecksum &checksum);
-    virtual S32 FUN_00556a76() = 0;
+    virtual bool FUN_00556a76() = 0;
     virtual S32 FUN_0055fc01(U32 major, U32 minor, FSFile &file);   // loads it
     virtual void FUN_005592bf();
     virtual S32 FUN_0055fd9b(U32 major, U32 minor);                 // after loading everything
@@ -48,6 +48,8 @@ public:
 
     U32 GetPlayerNumber() const { return mPlayerNumber; }
     bool FUN_00513b62(RTSPlayer *other);                            // whether they are friends
+    void FUN_00526b3a(const GEColor &color);                        // mColor, and mDarkColor from it
+    U32 GetWaitingCount() const { return mWaiting.size(); }          // (our name)
     void FUN_0055f947();                                            // removes the units of mToDelete
     RTSUnit *GetWaiting(U32 index) { return mWaiting[index]; }      // (our name)
     RTSUnit *FUN_0055fad7(U32 index);                               // one of mWaiting
@@ -76,7 +78,7 @@ public:
     U32 mUniqueID;                              // the next unit's, 24 bits
     U32 mPlayerNumber;                          // 0 is the world
     U32 mUnitCount;
-    signed char mUnknown464;
+    unsigned char mUnknown464;
     bool mUnknown465;
     bool mUnknown466;
     bool mUnknown467;

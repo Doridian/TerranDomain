@@ -57,7 +57,7 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "ModelPoints.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"

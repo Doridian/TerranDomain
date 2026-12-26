@@ -235,12 +235,12 @@ S32 EEUGCastCalamity::FUN_0060b3ee(U32 major, U32 minor)
     S32 result = 3;
 
     if ((S32)mSourceUnit != -1) {
-        mSourceUnit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889((U32)mSourceUnit));
+        mSourceUnit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit((U32)mSourceUnit));
         if (mSourceUnit != NULL) {
             mSourceUnit->Reference();
             result = keseOK;
             if ((S32)mTargetUnit != -1) {
-                mTargetUnit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mTargetUnit);
+                mTargetUnit = EEWorld::DAT_00918300.GetUnit((U32)mTargetUnit);
                 if (mTargetUnit != NULL)
                     mTargetUnit->Reference();
             } else {

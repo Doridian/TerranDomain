@@ -9,7 +9,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 
 static const UString DAT_00919d30("EEPlayerStatistics-");
 

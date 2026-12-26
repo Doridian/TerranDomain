@@ -27,7 +27,7 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 

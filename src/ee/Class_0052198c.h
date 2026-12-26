@@ -24,6 +24,8 @@ public:
     void FUN_00521eb4(const UWideString &name);
     const std::vector<unsigned short> &FUN_00672f8e() const { return mUnknown0; }
     bool FUN_00521b09() const { return mUnknown3c; }
+    S32 FUN_00521da5(EEPlayer *player, U32 major, U32 minor);   // gives the player what it has bought
+    void FUN_00521cd2();
     U32 FUN_004aab0a() const { return mUnknown34; }
 
     std::vector<unsigned short> mUnknown0;      // 0   what it has bought

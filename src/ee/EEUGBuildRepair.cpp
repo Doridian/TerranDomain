@@ -547,7 +547,7 @@ S32 EEUGBuildRepair::FUN_0060b3ee(U32 major, U32 minor)
     S32 result = 3;
 
     if ((S32)mTargetUnit != -1) {
-        mTargetUnit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mTargetUnit);
+        mTargetUnit = EEWorld::DAT_00918300.GetUnit((U32)mTargetUnit);
         if (mTargetUnit != NULL) {
             mTargetUnit->Reference();
             mPlayer = mTargetUnit->GetPlayer();

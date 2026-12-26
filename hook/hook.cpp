@@ -34,6 +34,7 @@ struct Probe {
     DWORD callee;       // what it calls, or points at
     void *ours;
     const char *name;
+    void **slot;        // what the same call goes by in our function around it, or NULL
 };
 
 struct Module {
@@ -339,6 +340,8 @@ static void attach(DWORD index, BYTE *base)
             what = "NOT A CALL, NOR A SLOT";
         else if (!patch(site, 0xE8, p.ours))
             what = "FAILED";
+        if (p.slot != NULL)
+            *p.slot = p.ours;
         wsprintfA(line, "%s:%08lx probe %s %s\r\n", m.name, m.preferred + p.site, what, p.name);
         write(g_log, line);
     }

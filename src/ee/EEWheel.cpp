@@ -6,7 +6,7 @@
 #include "EEComplexUnit.h"
 #include "EEUnitClassUpgrade.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 
 const UString EEWheel::sWheel("wheel");
 

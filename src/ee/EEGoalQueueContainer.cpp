@@ -8,7 +8,7 @@
 #include "EEPlayer.h"
 #include "EEUnitGoal.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 
 const UString EEGoalQueueContainer::sDataStringID("EEGoalQueueContainer-Data");
 

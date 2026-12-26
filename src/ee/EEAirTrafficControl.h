@@ -5,6 +5,8 @@
 
 #include "../common/Types.h"
 
+#include <stdio.h>
+
 class EEComplexUnit;
 struct EEReplacedUnit;
 class EEPlayer;
@@ -18,6 +20,8 @@ public:
     virtual S32 FUN_00543cf3(U32 major, U32 minor, FSFile &file);   // saves it
     S32 FUN_00543b3a(U32 major, U32 minor);             // after loading everything
 
+    void DumpOOSInformation(FILE *file);
+    U32 FUN_005432d3();                                 // its part of the checksum
     void FUN_005428b2(EEComplexUnit *unit);             // one more airport
     void FUN_00542bc2(EEComplexUnit *unit, S32);        // a plane doesn't wait any more
     void FUN_00543710(std::vector<EEReplacedUnit> &units);    // units become others

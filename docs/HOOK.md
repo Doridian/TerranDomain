@@ -210,6 +210,12 @@ vtables, that go to a function of ours in `hook/<module>/` instead, only when
 function is bound to its module like `src/`'s, calls what the original
 called, and writes with `trace_write` (`hook/hook.h`).
 
+If the function around such a call is replaced by ours, the original's call never
+runs. So `tools/hook.py` lets our function make its own call of the same callee
+by a pointer, and `hook.cpp` puts the probe there as well: the harness works
+whichever of the two runs, with `--hooks-off` too. `make hook` fails if ours
+doesn't make the call, or if two probes in one function have the same callee.
+
 The first is the base for the replay harness. `EEPhysics::probe_tick`
 stands in for the last call of the simulation's tick (ee:00546c63, which
 docs/OBJECTS.md describes), at ee:00546e12. That call is only made when the

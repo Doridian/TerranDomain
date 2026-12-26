@@ -1,43 +1,91 @@
 // RTSPhysics: the thread that plays the game's ticks, and its random numbers.
-// It isn't decompiled yet: this is only what others need of it.
+// "RTS Engine\Physics\RTSPhysics.cpp". The names of the locks and events are the
+// original's, in conditions that ESVerify gets.
 #ifndef EE_RTSPHYSICS_H
 #define EE_RTSPHYSICS_H
 
+#include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/ErrorSystem.h"
+#include "../lle/TSThread.h"
 #include "../lle/URandom.h"
+#include "../lle/UString.h"
 
-class EEComplexUnit;
+#include <deque>
+
+class FSFile;
 class NEMessage;
-class TSThread;
+class RTSGraphics;
+class TMTimer;
+class TSCriticalSection;
+class TSEvent;
+
+// What the thread is told, by TSThread::Post. The names are ours.
+enum {
+    kPhysicsQuit = 0x401,
+    kPhysicsStop = 0x402,
+    kPhysicsReset = 0x403,                      // stop, and tick as fast as at first
+    kPhysicsStart = 0x404
+};
+
+const U32 kDoublePrecision = 0x10000;           // _PC_53: what UMSetFloatingPointPrecision takes
 
 class RTSPhysics {
 public:
-    void FUN_00545c8f();                            // ends the players' turns
-    S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
+    RTSPhysics(RTSGraphics *graphics, TMTimer *timer, U32 ticksPerSecond, S32 inThreadPriority);
+    virtual S32 FUN_0054664b(U32 major, U32 minor, FSFile &file);   // loads it
+    virtual void FUN_00546b16(NEMessage *message) = 0;              // queues a message
+    virtual S32 FUN_0054744b(U32 major, U32 minor, FSFile &file);   // saves it
+    virtual void FUN_005476c1() = 0;                                // the length of a tick is another
+    virtual ~RTSPhysics();
+    virtual void FUN_00546b0a() = 0;                                // locks the world
+    virtual void FUN_00546b26(U32 message, void *first, void *second);  // one of the thread's
+    virtual void FUN_00546c3b() = 0;                                // in place of a tick while it's stopped
+    virtual void FUN_00546c63() = 0;                                // a tick
+    virtual void FUN_00547446() = 0;
+    virtual void FUN_00547736() = 0;                                // unlocks the world
+
     float FUN_005531a8(float least, float most);    // a random number
-    U32 GetTime() const { return mTime; }
-    // 0 if a unit isn't about to become another, 1 if it is and 3 if it's the
-    // new one; one more when the other is of another player
-    S32 FUN_00546478(EEComplexUnit *unit);
-    void FUN_00546f57(NEMessage *message);          // loads a game, in its own time (EEPhysics')
-    float GetUnknown8c() const { return mUnknown8c; }
+    float GetRandom(float most) { return (mRandom.Generate() * 2.0f - 1.0f) * most; }    // from -most (our name)
+    S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
+    void FUN_00553663(float interval);              // how long a tick is, in seconds
 
-    float GetTickTime() const { return mTickTime; } // (our name)
+    // (our name) has the thread do something
+    S32 Post(U32 message, void *first = NULL, void *second = NULL)
+    {
+        S32 result = keseOK;
 
-    unsigned char mUnknown0[0x18];
+        if (mThread != NULL)
+            result = mThread->Post(message, first, second, true);
+        return result;
+    }
+
+    static U32 Main(void *inThisPointer);
+
+    static UString DAT_00919c08;                    // the thread's data's name
+
+    std::deque<NEMessage *> mServerMessageQueue;    // 4
     URandom mRandom;                                // 18
-    unsigned char mUnknown28[0xc];
-    TSThread *mThread;
-    unsigned char mUnknown38[0x4c];
-    float mField_84;                                // time of the vote, EEPhysics'
-    unsigned char mUnknown88[4];
-    float mUnknown8c;                               // how much time a tick is, for what moves
-    unsigned char mUnknown90[8];
-    float mTickTime;                                // 98 what a tick takes
-    unsigned char mUnknown9c[8];
-    U32 mTickMilliseconds;                          // a4 ms since the last tick, 0 at first
-    unsigned char mUnknowna8[0x28];
-    U32 mTime;                                      // d0 of the game, in ms
+    U32 mUnknown28;                                 // 28
+    volatile bool mIsRunning;                       // 2c
+    RTSGraphics *mGraphics;                         // 30
+    TSThread *mThread;                              // 34
+    TSEvent *mThreadCreated;                        // 38
+    TSEvent *mStartThreadMainLoop;                  // 3c
+    TSEvent *mThreadDone;                           // 40
+    TSEvent *mTimerTick;                            // 44
+    TMTimer *mTimer;                                // 48
+    TSCriticalSection *mServerMessageQueueLock;     // 4c
+    float mInterval;                                // 50 of a tick, in seconds
+    U32 mIntervalMilliseconds;                      // 54
+    U32 mTicksPerSecond;                            // 58
+    U32 mTickCalls;                                 // 5c since it was started
+    volatile U32 mTicksToMake;                      // 60 now
+    U32 mFirstTicksPerSecond;                       // 64
+    volatile bool mIsQuitting;                      // 68
+    bool mUnknown69;                                // 69 true
 };
+
+ASSERT_SIZE(RTSPhysics, 0x6c);
 
 #endif

@@ -8,7 +8,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "UnitFunctions.h"
 
 const UString EEUGHealUnit::sStringID("EEUGHealUnit-StringID");
@@ -122,7 +122,7 @@ S32 EEUGHealUnit::FUN_0060b3ee(U32 major, U32 minor)
 
     if (mHealee != NULL) {
         result = 3;
-        EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mHealee);
+        EEUnit *unit = EEWorld::DAT_00918300.GetUnit((U32)mHealee);
         if (unit != NULL) {
             mHealee = unit->mComplexUnit;
             if (mHealee != NULL) {

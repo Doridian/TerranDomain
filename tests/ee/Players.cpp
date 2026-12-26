@@ -263,7 +263,7 @@ DIFFTEST(PlayerWorldGroup, "EEPlayer::FUN_0055701a")
             for (S32 j = t.Random(0, 3); j > 0; j--)
                 ones[i].mPlayers.push_back(t.Random(0, 7));
         }
-        U32 *groups = (U32 *)&EEWorld::DAT_00918300.mUnknown9b0;
+        U32 *groups = (U32 *)&EEWorld::DAT_00918300.mTeams;
         groups[1] = (U32)ones;
         groups[2] = (U32)(ones + count);
         U32 found = (((EEPlayer *)sPlayer)->*find)();
@@ -450,7 +450,7 @@ DIFFTEST(PlayerRebuildsTree, "EEPlayer::FUN_0055a781")
     Replace(0x005bc1f2, LoadTree);
     Replace(0x005bc8f6, SetEpochs);
     Replace(0x005bc173, UpdateTree);
-    Replace(0x00530d4b, NoteWorld);
+    Replace(t, "EEWorld::FUN_00530d4b", NoteWorld);
     while (t.Case(2000)) {
         MakeThings(t);
         sPlayer->mTechTree = sTree;
@@ -652,8 +652,8 @@ DIFFTEST(PlayerDiplomacy, "EEPlayer::FUN_0055b8e1")
     Replace(t, "EEPlayer::FUN_0055940d", AllyNoMore);
     Replace(t, "EEPlayer::FUN_0055bb9f", NoteWonder);
     Replace(t, "EEPlayer::FUN_0055bc4e", NoteShown);
-    Replace(0x00530d4b, NoteWorld);
-    Replace(0x0052d3fe, NoteOther);
+    Replace(t, "EEWorld::FUN_00530d4b", NoteWorld);
+    Replace(t, "EEWorld::FUN_0052d3fe", NoteOther);
     Replace(0x005150f2, NoteOther);
     sUnitTable[0xc / 4] = (void *)Sees;
     sUnitTable[0x24 / 4] = (void *)SeesNoMore;

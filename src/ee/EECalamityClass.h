@@ -6,6 +6,11 @@
 
 #include "../common/Types.h"
 
+#include <stdio.h>
+
+#include <vector>
+
+class EECalamity;
 class EECalamityClass;
 class EEComplexUnit;
 class EEUnit;
@@ -13,6 +18,13 @@ class GE3DPoint;
 
 class EECalamityManager {
 public:
+    virtual ~EECalamityManager();
+    virtual void FUN_004a8f79(FILE *file);                      // all of them, for the out of sync dump
+    virtual U32 FUN_004a9085();                                 // their part of the checksum
+
+    void FUN_004a8aa4();                                        // ends them all
+    void FUN_004a90dd(U32 major, U32 minor, std::vector<EECalamity *> *calamities);   // those of a loaded game
+    void FUN_004a920d(float milliseconds);                      // a tick
     static EECalamityManager *FUN_0040cebd();                   // the only one, made when it's first needed
 
     bool FUN_004a8df4(S32 calamity, U32 sourceID, U32 player);  // starts one where the source is

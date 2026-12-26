@@ -5,37 +5,76 @@
 
 #include "../common/Types.h"
 
+class Class_004ca0f5;
+class Class_0052aa81;
+class Class_0052d9c0;
+class EEArtificialIntelligence;
 class EEDatabase;
 class EEDataPreLoading;
+class EEGraphics;
+class EEMusicManager;
 class EETechTree;
 class EEUIManager;
+class ESChecksum;
 class EEMouse;
 class EEUserInterface;
 class FSPath;
 class NESynchronousCommunications;
-class RTSPhysics;
+class EEPhysics;
+class GEModelManager;
+class GETextureManager;
+class GEViewport;
 class SEConductor;
 class SESoundManager;
 class UResourceFile;
+class UString;
 class UWideString;
 
-extern RTSPhysics *gPhysicsThread;     // an EEPhysics
+extern EEPhysics *gPhysicsThread;
+extern UString DAT_00913aa8;            // its name
 extern EEDataPreLoading *gDataPreLoadingThread;
 extern SEConductor *DAT_00919844;
 extern SESoundManager *gSoundManager;
+extern Class_004ca0f5 *DAT_00919850;
+extern Class_0052d9c0 *DAT_00943518;
+extern U32 DAT_008abc84;                // the units over that
+extern bool DAT_009128c9;               // the game is over
+extern UString DAT_00919b48;            // whose campaigns are played: "default"
 extern S32 DAT_008abc80;                // 2000 as a game starts
 extern UResourceFile *gResource;               // the game's strings, Language.dll
 extern FSPath *DAT_0091978c;           // where the game's files are
 extern EETechTree DAT_00917de8;        // nobody's: for looking technologies up
 extern EEDatabase DAT_009182e8;        // dbobjects, while the unit classes are made
+extern EEArtificialIntelligence *gArtificialIntelligence;
+extern Class_0052aa81 DAT_00918ea8;
+extern UString DAT_00919728;           // a saved game's extension
 extern EEUIManager *gUIManager;
 extern UWideString DAT_00919ae8;               // what went wrong while loading or saving
 extern U32 DAT_009193f0;                // the difficulty chosen for a campaign or scenario
 extern NESynchronousCommunications *DAT_0091984c;   // an EEServer or an EEClient, NULL without a game
 extern bool DAT_0091986c;
+extern bool DAT_009128cb;
+extern bool DAT_0091945d;               // options: Class_0051ae6a's
+extern bool DAT_00919465;               // and the weather
+extern U32 DAT_008cf760;                // 0 as a game starts
+extern UString DAT_009139a8;            // whose campaigns: FUN_00675f8a's
+extern UWideString DAT_00919308;        // the name of the one who plays here
+extern UWideString DAT_0091931c;        // and in a game of the lobby
+extern EEGraphics *gGraphicsThread;
+extern EEMusicManager *gMusicManager;
+extern GEViewport DAT_00919470;                // what the camera sees of the world
+extern GETextureManager *gTextureManager;
+extern GEModelManager *gModelManager;
+extern U32 DAT_00919428;                       // the screen
 extern EEUserInterface *gUserInterfaceThread;
 extern EEMouse *gMouse;
 
+void FUN_00499a65();                            // clears 9 of 12 bytes at 008cf6d8
+void FUN_00534f42();                            // finds the data archive of the campaign again
+// logs a text, and with a checksum whether the world has the same
+void FUN_0053bb63(const UString &text, bool locksWorld, const ESChecksum *checksum);
+void FUN_00535c1f();                            // stops the music and the sounds
+void FUN_00534d27();                            // makes sTimer
 void FUN_005346e4(U32 player, bool alliesToo);  // the computer's players attack him
 
 #endif

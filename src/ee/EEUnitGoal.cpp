@@ -17,7 +17,7 @@
 #include "EEUGUnloadTransport.h"
 #include "EEUnitClass.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 
 const UString EEUnitGoal::sDataStringID("EEUnitGoal-Data");
 U32 EEUnitGoal::DAT_009424d8 = 0;

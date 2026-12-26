@@ -158,7 +158,7 @@ S32 EEUGPatrol::FUN_0060b3ee(U32 major, U32 minor)
     S32 result = keseOK;
 
     if ((S32)mCurrentPatrolPoint != -1) {
-        mCurrentPatrolPoint = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889((U32)mCurrentPatrolPoint));
+        mCurrentPatrolPoint = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit((U32)mCurrentPatrolPoint));
         if (mCurrentPatrolPoint != NULL)
             mCurrentPatrolPoint->Reference();
         else

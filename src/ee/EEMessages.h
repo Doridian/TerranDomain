@@ -979,6 +979,8 @@ public:
     virtual void Execute();
     virtual char *GetMessageLabel() const { return "Load or Save"; }
 
+    U32 FUN_004b890f();             // does it: the message's id
+
     U32 mSendToAllAndWaitMessageID;
     U32 mField_14;
     S32 mField_18;

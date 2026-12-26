@@ -3,25 +3,49 @@
 #ifndef EE_EEUIMANAGER_H
 #define EE_EEUIMANAGER_H
 
+#include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UIForm.h"
+#include "../lle/UIManager.h"
 
 class UWideString;
 
-// one of its windows
-class Class_0060bd19 {
+// the one of the game itself
+class EEUIFMainGame : public UIForm {
 public:
-    unsigned char mUnknown0[0x5df];
+    unsigned char mUnknown[0x5df - sizeof(UIForm)];
     bool mUnknown5df;                           // 5df it's to be filled anew
+    unsigned char mUnknown5e0[3];
+    bool mUnknown5e3;                           // 5e3 its button for the civilization blinks
 };
 
-class EEUIManager {
+ASSERT_SIZE(EEUIFMainGame, 0x5e4);
+
+// The form of the saved games or messages (its class's name isn't known)
+class Class_0058f623 {
+public:
+    void FUN_0058f623();
+};
+
+class EEUIManager : public UIManager {
 public:
     void FUN_0065c6a9(const UWideString &text, S32, S32, S32, S32);     // a message box
 
-    unsigned char mUnknown0[0x12c];
-    Class_0060bd19 *mUnknown12c;                // 12c
-    unsigned char mUnknown130[0xc];
+    EEUIFMainGame *mUnknown12c;                 // 12c
+    Class_0058f623 *mUnknown130;                // 130
+    unsigned char mUnknown134[8];
     bool mUnknown13c;                           // 13c
+    unsigned char mUnknown13d[3];
 };
+
+ASSERT_SIZE(EEUIManager, 0x140);
+
+void FUN_005c2bfa();                            // the main form is as at the start
+void FUN_00667a8a(bool isBlinking);             // the button for the civilization's points
+
+// how long a player has for them, in milliseconds, and when he's told so
+U32 FUN_00667d48();
+U32 FUN_00667d4e();
+U32 FUN_00667d54();
 
 #endif

@@ -22,7 +22,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitGoal.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 #include "EEWorld.h"

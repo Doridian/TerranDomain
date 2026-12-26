@@ -8,7 +8,7 @@
 #include "DbRows.h"
 #include "EEGraphicObject.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 
 std::vector<EEGraphicEffect *> EEGraphicEffect::DAT_008d1d40;
 std::vector<EEGraphicObject *> EEGraphicEffect::DAT_008d18d8[kGraphicSetCount];

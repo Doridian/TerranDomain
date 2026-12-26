@@ -44,6 +44,8 @@ class EEUnitClassUpgrade;
 class EEUnitSet;
 struct EEReplacedUnit;
 class EEWUnitsOffMapInfo;
+class FSFileSpec;
+class RTSMap;
 class RTSTile;
 
 const U32 kSavedGroupCount = 20;
@@ -64,7 +66,7 @@ public:
     virtual void FUN_005554fb();
     virtual void FUN_0055fa26();
     virtual void FUN_0055fa5c(ESChecksum &checksum);
-    virtual S32 FUN_00556a76();
+    virtual bool FUN_00556a76();
     virtual S32 FUN_0055fc01(U32 major, U32 minor, FSFile &file);
     virtual void FUN_005592bf();
     virtual S32 FUN_0055fd9b(U32 major, U32 minor);
@@ -167,7 +169,7 @@ public:
     void FUN_00556d6e();                                            // and its towns
     S32 FUN_00556e11(bool withWaiting, bool withInside);            // its population
     bool FUN_00556ed1(EETechTreeNode *technology, S32 unitClass, S32 count);    // whether it can pay for it in the other way
-    U32 FUN_0055701a();                                             // which of the world's mUnknown9b0 it's in
+    U32 FUN_0055701a();                                             // which of the world's mTeams it's in
     EETown *FUN_0055706e(S32 number);                               // NULL without
     EEWUnitsOffMapInfo *FUN_005570af(EEUnit *unit);                 // NULL without
     U32 FUN_005570fd(U32 index);                                    // since when it has a wonder
@@ -253,7 +255,8 @@ public:
     void FUN_0055a736();                                            // its technologies are as at the start
     void FUN_0055b8bb(S32 amount);                                  // of each resource
     void FUN_0055b8cf(S32 value);
-    void FUN_0055b8e1(EEPlayer *player, U32 isEnemy, U32 isBoth);  // what another is to it
+    // what another is to it; its units and what it sees only change with a map
+    void FUN_0055b8e1(EEPlayer *player, U32 isEnemy, RTSMap *map);
     void FUN_0055bbed(bool isSharing, bool);                        // whether its allies see what it sees
     void FUN_0055bcea(U32 state);                                   // mUnknowna30, and tells the others
     void FUN_0055bc4e();                                            // the terrain shows what it sees
@@ -274,6 +277,11 @@ public:
     }
     void AddAlly(EEPlayer *player) { mAllies.push_back(player); }   // (our name)
     void FUN_0055bb7c(EEUnit *unknown9d8);                          // makes it mUnknown9dc
+    S32 FUN_0055aaa8(U32 major, U32 minor, FSFile &file);           // saves all but what is the computer's
+    S32 FUN_005575f3(U32 major, U32 minor, FSFile &file);           // and loads it
+    U32 GetIsEnemy(U32 player) const { return mIsEnemy[player]; }   // (our name)
+    S32 GetPopulationBonus() const { return mUnknownb1c; }          // our names: EEWorld::FUN_0052d3fe
+    void SetPopulationBonus(S32 bonus) { mUnknownb1c = bonus; }
     void FUN_0055c618();                                            // selects nothing
     void FUN_00555f79(const U2DPoint<S32> &where);                  // doesn't see the tiles around an attacker any more
     void FUN_0055921b(const U2DPoint<S32> &where);                  // sees them

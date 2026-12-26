@@ -271,6 +271,10 @@ function that calls such code:
 - if it reads a table, it reads the original's: fill that one, too, or keep
   the case away from it.
 
+The world (`EEWorld::DAT_00918300`) is ours by now, but stays the original's for
+both sides (`ONE_FOR_BOTH` in `tools/difftest.py`): the tests fill it, and so
+much else reads it.
+
 `lle` is the original DLL for both sides, shared.
 
 The first run of a session takes half a minute, which is Wine starting.

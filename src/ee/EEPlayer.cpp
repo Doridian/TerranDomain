@@ -1233,13 +1233,9 @@ EETown *EEPlayer::FUN_0055691a(const U2DPoint<S32> &tile, U2DPoint<S32> &nearest
     return town;
 }
 
-S32 EEPlayer::FUN_00556a76()
+bool EEPlayer::FUN_00556a76()
 {
-    S32 result = 0;
-
-    if (!mUnknown467 || mUnknowna30 != 0)
-        result = 1;
-    return result;
+    return !mUnknown467 || mUnknowna30 != 0;
 }
 
 EETown *EEPlayer::FUN_00556a8c(EEUnit *unit)
@@ -1434,7 +1430,7 @@ U32 EEPlayer::FUN_0055701a()
     U32 number = mPlayerNumber;
 
     for (U32 i = 0; i < EEWorld::DAT_00918300.FUN_0044131b(); i++)
-        if (EEWorld::DAT_00918300.mUnknown9b0[i].FUN_004413d0(number)) {
+        if (EEWorld::DAT_00918300.mTeams[i].FUN_004413d0(number)) {
             result = i;
             break;
         }
@@ -2179,7 +2175,7 @@ void EEPlayer::FUN_0055b8cf(S32 value)
     mUnknown468.FUN_00521ea7(value);
 }
 
-void EEPlayer::FUN_0055b8e1(EEPlayer *player, U32 isEnemy, U32 isBoth)
+void EEPlayer::FUN_0055b8e1(EEPlayer *player, U32 isEnemy, RTSMap *map)
 {
     EEPlayer *own = EEWorld::DAT_00918300.GetOwnPlayer();
     U32 *was = &mIsEnemy[player->mPlayerNumber];
@@ -2189,7 +2185,7 @@ void EEPlayer::FUN_0055b8e1(EEPlayer *player, U32 isEnemy, U32 isBoth)
     if (*was != isEnemy) {
         if (mUnknown466 == true && player->mUnknown466 == true) {
             if (isEnemy == 0) {
-                if (isBoth) {
+                if (map != NULL) {
                     for (i = 0; i < mUnknown8e8.size(); i++)
                         if (GetUnknown8e8(i) == 5)
                             player->FUN_00559472(this);

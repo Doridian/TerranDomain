@@ -593,6 +593,8 @@ class Binder:
             self.new.define(f"{m}!shadow", sec, 0)
         self.made: set[str] = set()
         self.kept: set[str] = set()     # functions of ours the original has no address for
+        # our functions that have a probe's call in them: (module, object, section) to its site by the callee
+        self.probed: dict[tuple[str, int, int], dict[int, int]] = {}
 
     def original(self, mod: str, addr: int) -> str:
         """The name of an address of a module: a place in its shadow."""
@@ -617,6 +619,15 @@ class Binder:
         if name not in self.made:
             self.made.add(name)
             self.new.put(self.code, b"\xFF\x25" + bytes(4), name, {2: slot})
+        return name
+
+    def probe_slot(self, mod: str, site: int, callee: int) -> str:
+        """The name of four bytes that a call of ours goes by, where the original's
+        is a probe's: what it calls, until hook.cpp puts the probe there."""
+        name = f"{mod}!{site:08x}!probe"
+        if name not in self.made:
+            self.made.add(name)
+            self.new.put(self.data, bytes(4), name, {0: self.original(mod, callee)})
         return name
 
     def target(self, mod: Module, symbol: str, relative: bool, ours: bool, scope: str) -> str | None:
@@ -685,6 +696,10 @@ class Binder:
                                     static_scope(o.path) if s.cls == 3 else "") \
                     if external or s.cls == 3 else None
                 if bound:
+                    sites = self.probed.get((mod.name, k, sec), {})
+                    callee = mod.place(s.name) if sites and typ == REL32 else None
+                    if callee in sites:
+                        bound = self.jump(self.probe_slot(mod.name, sites[callee], callee))
                     uses.append((k, at, bound))
                 elif external and s.name in defined:
                     k2, sec2, i2 = defined[s.name]
@@ -788,6 +803,15 @@ def cmd_build(args: argparse.Namespace) -> None:
             callee = mod.place("_" + p.callee)
             if not callee or f["probes"][str(p.site)] != callee:
                 raise HookError(f"{m}/probes.tsv: {p.site:08x} is neither a call to {p.callee} nor a slot with it")
+        for h in hooks:                 # one of ours in the place of a function with a probe in it
+            end = h.row.address + mod.facts["sizes"].get(str(h.row.address), 0)
+            for p in probes:
+                if h.row.address <= p.site < end:
+                    sites = b.probed.setdefault((m, *code.defined[h.symbol][:2]), {})
+                    callee = f["probes"][str(p.site)]
+                    if callee in sites:
+                        raise HookError(f"{m}/probes.tsv: {p.site:08x} and {sites[callee]:08x} are the same to our {h.row.name}")
+                    sites[callee] = p.site
         linked += b.write(mod, code, [h.symbol for h in hooks] + [ours[p.name] for p in probes], OUT / "bound" / m)
 
         def text(s: str) -> str:
@@ -802,9 +826,13 @@ def cmd_build(args: argparse.Namespace) -> None:
             b.new.put(table, struct.pack("<4I", h.row.address - base, h.via - base if h.via else 0, 0, 0),
                       refs={8: f"{m}!{h.symbol}", 12: text(h.row.name)})
         b.new.put(table, b"", f"{m}!probes")
+        moved = {site for (name, _, _), sites in b.probed.items() if name == m for site in sites.values()}
         for p in probes:
-            b.new.put(table, struct.pack("<4I", p.site - base, f["probes"][str(p.site)] - base, 0, 0),
-                      refs={8: f"{m}!{ours[p.name]}", 12: text(p.name)})
+            slot = f"{m}!{p.site:08x}!probe"
+            if p.site in moved and slot not in b.made:
+                raise HookError(f"{m}/probes.tsv: our function around {p.site:08x} doesn't call {p.callee}")
+            b.new.put(table, struct.pack("<5I", p.site - base, f["probes"][str(p.site)] - base, 0, 0, 0),
+                      refs={8: f"{m}!{ours[p.name]}", 12: text(p.name), **({16: slot} if p.site in moved else {})})
         records.append((struct.pack("<10I", 0, 0, f["stamp"], base, mod.info.end - base, 0,
                                     0, len(hooks), 0, len(probes)),
                         {0: text(m), 4: text(Path(mod.info.file).name), 20: f"{m}!shadow",

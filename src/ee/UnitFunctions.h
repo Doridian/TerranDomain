@@ -9,7 +9,7 @@
 
 #include "../lle/U2DPoint.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 
 #include <algorithm>
 #include <vector>

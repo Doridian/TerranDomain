@@ -42,11 +42,16 @@ public:
 
 class EEComputerPlayer : public EEPlayer {
 public:
+    EEComputerPlayer(const UWideString &name, U32 number);
+    virtual S32 FUN_0043d74b();
     void FUN_00431533(EEPlayer *player);
 
     unsigned char mUnknownb48[0xb8c - sizeof(EEPlayer)];
     EECPCombatManager *mCombatManager;          // b8c
     EECPCivilizationManager *mCivilization;     // b90
+    unsigned char mUnknownb94[0x36f];
+    bool mUnknownf03;                           // f03 a person is to play it: EEWorld::FUN_0052da13
+    unsigned char mUnknownf04[4];
 };
 
 #endif

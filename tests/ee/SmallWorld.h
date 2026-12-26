@@ -16,7 +16,7 @@
 #include "../../src/ee/EEUnitClassUpgrade.h"
 #include "../../src/ee/EEWorld.h"
 #include "../../src/ee/EmpireEarth.h"
-#include "../../src/ee/RTSPhysics.h"
+#include "../../src/ee/EEPhysics.h"
 #include "../../src/ee/RTSTile.h"
 
 const S32 kSize = 9;                // tiles, both ways
@@ -43,7 +43,7 @@ static Made<EEPlayer> sPlayers[3];
 static Made<EEUnitClass> sClasses[kThings];
 static Made<EEUnitClassUpgrade> sUpgrades[kThings];
 static Made<EEComplexUnit> sThings[kThings];
-static Made<RTSPhysics> sPhysics;
+static Made<EEPhysics> sPhysics;
 
 // the map with nothing on it, the players, and kThings units that stand nowhere
 static void MakeWorld(Test &t)

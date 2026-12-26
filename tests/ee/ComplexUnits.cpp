@@ -30,7 +30,7 @@
 #include "../../src/ee/EEWheel.h"
 #include "../../src/ee/EEWorld.h"
 #include "../../src/ee/EmpireEarth.h"
-#include "../../src/ee/RTSPhysics.h"
+#include "../../src/ee/EEPhysics.h"
 #include "../../src/ee/RTSTile.h"
 
 const S32 kSize = 9;                // tiles, both ways
@@ -59,7 +59,7 @@ static Made<EETechTree> sTechTree;
 static Made<TechData_005bd8cf> sTechnology;
 static Made<EEUnitClass> sClass;
 static Made<EEUnitClassUpgrade> sUpgrade;
-static Made<RTSPhysics> sPhysics;
+static Made<EEPhysics> sPhysics;
 static U32 sMiniMap[0x5000];
 static unsigned short sPixels[0x2000];
 
@@ -956,7 +956,7 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
     t.Function(finish);
     t.Find("EEUnitClass::DAT_009418a0", classes);
     sTest = &t;
-    Replace(0x0053b889, UnitOfId);
+    Replace(t, "RTSWorld::FUN_0053b889", UnitOfId);
     Replace(t, "EEUnit::FUN_00628e89", LoadedUnit);
     Replace(t, "EEPlayer::FUN_0055c5bb", WasGone);
     Replace(t, "EEPlayer::FUN_00556dcf", PatrolOf);

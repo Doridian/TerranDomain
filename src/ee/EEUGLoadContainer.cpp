@@ -12,7 +12,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "UnitFunctions.h"
 
 // By id, for all machines of a game to have the same order.
@@ -309,12 +309,12 @@ S32 EEUGLoadContainer::FUN_0060b3ee(U32 major, U32 minor)
 {
     S32 result = keseOK;
 
-    EEUnit *container = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mContainer);
+    EEUnit *container = EEWorld::DAT_00918300.GetUnit((U32)mContainer);
     if (container != NULL) {
         mContainer = container->mComplexUnit;
         mContainer->Reference();
         for (std::vector<U32>::iterator id = mUnknown34.begin(); id != mUnknown34.end(); ++id) {
-            EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(*id);
+            EEUnit *unit = EEWorld::DAT_00918300.GetUnit(*id);
             if (unit != NULL && unit->mComplexUnit != NULL)
                 FUN_0061321d(unit->mComplexUnit);
         }

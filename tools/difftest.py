@@ -51,6 +51,9 @@ LIBRARIES = ["kernel32.lib", "user32.lib", "advapi32.lib", "gdi32.lib", "ole32.l
 DINKUM = "LIBRARY sxlrt233.dll\nEXPORTS\n ?gPointerToAssertFunction@std@@3P6AXPBDK0@ZA\n"
 RESULTS = {0: "agree", 1: "DIFFER", 2: "can't run", 4: "CRASH", 5: "too long"}
 TIMEOUT = 150
+# Ours defines them, but both sides use the original's: large objects that the tests fill, and
+# that what nobody has written yet reads as well
+ONE_FOR_BOTH = {"ee": ["?DAT_00918300@EEWorld@@2V1@A"]}
 
 
 class Function(NamedTuple):
@@ -98,6 +101,28 @@ def undefined(objects: list[Path]) -> set[str]:
             if s.cls == 2:
                 (defined if s.sec != 0 or s.value else used).add(s.name)
     return used - defined
+
+
+def without(path: Path, names: list[str]) -> Path:
+    """The object, or a copy that only declares these variables, if it defines one."""
+    data = bytearray(path.read_bytes())
+    table, count = struct.unpack_from("<II", data, 8)
+    strings = table + 18 * count
+    found = False
+    i = 0
+    while i < count:
+        at = table + 18 * i
+        zero, offset = struct.unpack_from("<II", data, at)
+        name = data[strings + offset:data.index(0, strings + offset)] if zero == 0 else data[at:at + 8].rstrip(b"\0")
+        if name.decode() in names and struct.unpack_from("<h", data, at + 12)[0] > 0:
+            struct.pack_into("<Ih", data, at + 8, 0, 0)     # its value and section
+            found = True
+        i += 1 + data[at + 17]
+    if not found:
+        return path
+    out = BUILD / f"{path.stem}-without.obj"
+    out.write_bytes(data)
+    return out
 
 
 def originals(names: set[str], ours: list[Path]) -> dict[str, int]:
@@ -154,6 +179,7 @@ def build() -> bool:
             if error is not None:
                 print(f"{error}\ndifftest: {cpp.relative_to(ROOT)} doesn't compile")
                 return False
+    objects = [without(p, ONE_FOR_BOTH.get(MOD.name, [])) for p in objects]
     vc6 = str(ROOT / "tools" / "vc6.sh")
     names = undefined(objects)
     libraries = imports(names)

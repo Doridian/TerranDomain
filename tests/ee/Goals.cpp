@@ -164,7 +164,7 @@ static void ReplaceOrders(Test &t)
     Replace(0x005fec13, StartState);     // slot 74 of a citizen
     Replace(0x00636262, UnitsAround);
     Replace(t, "EEComplexUnit::FUN_005e911a", CanBring);
-    Replace(0x0052e5f7, CountGatherers);
+    Replace(t, "EEWorld::FUN_0052e5f7", CountGatherers);
     Replace(0x0062f4d3, Bring);
     Replace(t, "EETechTreeEpoch::FUN_005bdfc1", NoNode);
     Replace(t, "EEComplexUnit::FUN_005f007a", LookAt);
@@ -1369,7 +1369,7 @@ DIFFTEST(LoadsTransport, "EEMLoadTransport::Execute")
         if (sPlayerTable[i] == (void *)0x00558f45)
             sPlayerTable[i] = (void *)Answer;
     Replace(0x0052e6ef, (void *)WhoPlays);
-    Replace(0x0053b889, (void *)FindThing);
+    Replace(t, "RTSWorld::FUN_0053b889", (void *)FindThing);
     Replace(0x0060a1fe, (void *)ChooseWhoFits);
     Replace(t, "EEComplexUnit::FUN_005f05bd", (void *)GiveLoad);
     Replace(t, "EEComplexUnit::FUN_005efcf0", (void *)SetState);

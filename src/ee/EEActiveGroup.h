@@ -8,7 +8,7 @@
 #include "EEComplexUnit.h"
 #include "EEGroup.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "EEUnitGoal.h"
 
 class EESelectedGroup;

@@ -22,6 +22,24 @@
 004d78e8	EEFLine::EEFLine	tested	registers: the count of a row is in ebx and the number left of the middle in ecx in the original, in edi and edx in ours; same stores in the same order
 004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
+0052d3fe	EEWorld::FUN_0052d3fe	read	the loops' two pointers are advanced in the other order, ebx loaded after them
+0052d64b	EEWorld::FUN_0053b7ab	read	operand order: a deque's end is the start plus the count in the original and the count plus the start in ours; all else is the same
+0052e329	EEWorld::FUN_0052e329	read	inlining: ours has one of the reads of a player's upgrades a level further inline; same reads, calls and order
+0052e7c8	EEWorld::FUN_0052e7c8	read	84 %: inlining and registers: the original calls vector's operator[] for the players and push_back for the teams where ours has them inline, and with it the places of the variables on the stack; same calls with the same arguments in the same order. Every game goes through it, so the replays would show a difference
+0052f29a	EEWorld::FUN_0052f29a	read	scheduling: the original pushes the constructor's arguments before it reads the player's address; same values and calls
+0052f327	EEWorld::FUN_0052f327	read	80 %: inlining: the original calls vector's size() and operator[] for the state's players in the first loop where ours has a part of them inline, and with it which of the stack's places the loops' indices have; same calls with the same arguments in the same order. Every game goes through it, so the replays would show a difference
+00530989	EEWorld::FUN_00530989	read	scheduling around the deques' iterators
+00530d4b	EEWorld::FUN_00530d4b	read	as 0052d3fe
+005313d6	EEWorld::FUN_005313d6	tested	66 %: inlining: the original calls vector's size() and operator[], ours has them inline, and with it registers; same calls in the same order
+0053153e	EEWorld::FUN_0053153e	read	the local that is never read is cleared with mov instead of and
+00531913	EEWorld::FUN_00531913	read	inlining: other calls of vector's size() and begin() are inline than in the original, and with it registers; same tests in the same order
+00545d2a	EEPhysics::FUN_00545d2a	read	the campaign's folder is read before the UWideString's own address in ours, after it in the original; two moves, everything else is the same
+00545ebf	EEPhysics::FUN_00545ebf	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the active groups in the dump, ours has them inline, and with it other registers and frame size; same calls and sums in the same order
+005462e4	EEPhysics::FUN_005462e4	read	one load of the hour comes an instruction earlier
+00546478	EEPhysics::FUN_00546478	tested	inlining and registers: the original computes an entry's address anew for each read, ours keeps it; same tests in the same order
+00546c63	EEPhysics::FUN_00546c63	read	the sum of the time is added the other way round, and the second look at the result jumps past a test in ours which the original makes and that can only come out one way there
+005470b0	EEPhysics::FUN_005470b0	read	registers and inlining: the original calls deque's begin() for the first message, ours has it inline, and with it esi and edi are swapped; same calls, tests and stores in the same order. No test: it needs a server; the replays run it
+00547b6b	EEPhysics::FUN_00547b6b	read	inlining: the original calls EEEnvironmentManager::FUN_00547f25 that ours has inline, and the interval is loaded before the random number is made
 00552ae1	EEPPatrolGroup::FUN_00552ae1	read	the result and the unit's id have each other's place on the stack
 00554101	EEPlayer::~EEPlayer	read	inlining: the original has vector's begin() inline in the groups' second read, ours calls it, and with it other registers. Run by the replays
 0055473f	EEPlayer::FUN_0055473f	read	the class's number is pushed from memory, the original loads it first. No test, and no replay calls it

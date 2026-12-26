@@ -94,6 +94,22 @@ inline S32 UMCeil(float value)
     return result;
 }
 
+inline U32 UMCeilUnsigned(float value)
+{
+    U32 result;
+#ifdef PORT
+    result = lrintf(value);
+#else
+    __asm {
+        fld value
+        fistp result
+    }
+#endif
+    if ((float)result < value)
+        result++;
+    return result;
+}
+
 inline U32 UMFloorUnsigned(float value)
 {
     U32 result;

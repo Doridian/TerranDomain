@@ -16,6 +16,7 @@ public:
 
     static S32 Create(FSFileSpec &file);
     static void DeleteAll();
+    static const GEColor &FUN_00526b85(U32 index);      // the default without such a row
     // the index of the row with this color, or 0
     static U32 FUN_004d063f(const GEColor &color);
 

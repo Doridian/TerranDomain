@@ -7,6 +7,7 @@
 0040f5f5	func	EEGameVariant::~EEGameVariant	stores the class's vtable 00825ac0, called by its deleting destructor 0040f5d9
 0040f5fc	func	EEGameVariant::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
 0040f7f4	func	EEGameVariant::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
 0046c966	func	EECPCivilizationManager::AttemptEpochAdvance	its own message 008a1f68 begins with the name
 0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name
 0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name
@@ -236,6 +237,8 @@
 0066c836	func	EERandomMap::CreateValidMap	its own message 008b9460 begins with the name
 0066d6ac	func	EERandomMap::Initialize	its own message 008b95bc begins with the name
 0066eb76	func	EERandomMap::PaintTiles	its own message 008b9604 begins with the name
+00675e7f	func	??0Class_00675e7f@@QAE@XZ	called for a local variable in 0052e7c8 and 00545d2a; makes three empty lists. The class has no name of its own
+00675ed6	func	??1Class_00675e7f@@QAE@XZ	called for the same variable at the end
 00683620	func	??_V@YAXPAX@Z	its body calls operator delete; our delete[] is a call of it
 00683640	func	??_U@YAPAXI@Z	its body calls operator new; our new[] is a call of it
 006836a0	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z	the linker's thunk: jmp [00824a08], the import of sxlrt233.dll

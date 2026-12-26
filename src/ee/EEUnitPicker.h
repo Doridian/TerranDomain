@@ -9,10 +9,16 @@
 
 class EEPlayer;
 class GERectangle;
+class TSCriticalSection;
 
 class EEUnitPicker {
 public:
     void FUN_0050f589(const GERectangle &rectangle, EEPlayer *player, U32 kinds, std::vector<U32> &unitIDs);
+
+    void FUN_0050f663();                        // empties it
+
+    unsigned char mUnknown0[0x29c];
+    TSCriticalSection *mUnknown29c;             // 29c
 
     static EEUnitPicker DAT_009125d8;
 };

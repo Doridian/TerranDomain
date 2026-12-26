@@ -5,12 +5,15 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/FSRestorable.h"
 #include "../lle/GETerrainMesh.h"
 
 class RTSTile;
 
-class RTSMap {
+class RTSMap : public FSRestorable {
 public:
+    virtual ~RTSMap();
+
     RTSTile *GetTile(U32 x, U32 y)
     {
         return x < mSize && y < mSize ? mTiles[y * mSize + x] : NULL;
@@ -25,9 +28,10 @@ public:
     {
         return GetTile(tile.GetX(), tile.GetY());
     }
+    S32 GetSize() const { return mSize; }               // (our name)
     GETerrainMesh &GetTerrainMesh() { return mTerrainMesh; }
 
-    unsigned char mUnknown0[0x1c];
+    unsigned char mUnknown4[0x18];
     GETerrainMesh mTerrainMesh;         // 1c
     unsigned char mUnknown1816b0[0x24];
     RTSTile **mTiles;                   // 1816d4 a row after the other

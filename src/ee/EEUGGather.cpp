@@ -21,7 +21,7 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
@@ -701,7 +701,7 @@ S32 EEUGGather::FUN_0060b3ee(U32 major, U32 minor)
     S32 result = keseOK;
 
     if ((S32)mResourceTarget != -1) {
-        mResourceTarget = (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mResourceTarget);
+        mResourceTarget = EEWorld::DAT_00918300.GetUnit((U32)mResourceTarget);
         if (mResourceTarget != NULL)
             mResourceTarget->Reference();
         else
@@ -712,7 +712,7 @@ S32 EEUGGather::FUN_0060b3ee(U32 major, U32 minor)
         mIsGathering = false;
     }
     if (result == keseOK && (S32)mStorageTarget != -1) {
-        mStorageTarget = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889((U32)mStorageTarget));
+        mStorageTarget = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit((U32)mStorageTarget));
         if (mStorageTarget != NULL)
             mStorageTarget->Reference();
         else

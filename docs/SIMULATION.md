@@ -39,7 +39,7 @@ In short:
 
 | field | what |
 | --- | --- |
-| +0x04 | the queue of network messages (+0x10 first, +0x14 count), under the critical section +0x7c |
+| +0x04 | the queue of network messages (+0x10 first, +0x14 count), under the critical section +0x4c (+0x7c guards the orders to load and save) |
 | +0x18 | the `URandom` (seed; +0x1c, +0x20, +0x24 its constants) |
 | +0x2c | running |
 | +0x50, +0x54, +0x58 | tick interval in seconds (float), in ms, ticks per second |

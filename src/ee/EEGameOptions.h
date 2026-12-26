@@ -125,6 +125,7 @@ public:
     bool mField_409;
 
     static EEPlayerOptions DAT_00913390;    // the defaults
+    static EEGameOptions DAT_00917590;      // of the game that starts
     static EEGameOptions DAT_0091881c;      // the next game's
     static EEGameOptions DAT_00918eac;      // the last one's here, from the registry
 };
