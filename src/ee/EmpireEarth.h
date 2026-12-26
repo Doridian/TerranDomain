@@ -62,6 +62,7 @@ extern EEArtificialIntelligence *gArtificialIntelligence;
 extern Class_0052aa81 DAT_00918ea8;
 extern UString DAT_00919728;           // a saved game's extension
 extern EEUIManager *gUIManager;
+extern GEFont *gFontArial10;
 extern UWideString DAT_00919ae8;               // what went wrong while loading or saving
 extern U32 DAT_009193f0;                // the difficulty chosen for a campaign or scenario
 extern NESynchronousCommunications *DAT_0091984c;   // an EEServer or an EEClient, NULL without a game
@@ -86,6 +87,7 @@ extern bool DAT_00919454;               // and shadows
 extern float DAT_009193a8;              // how fast the view scrolls (EEAScroll)
 extern bool DAT_00919462;               // units have light and shade
 extern float DAT_009193b0;              // option: how loud the sounds are
+extern U32 DAT_009193c4;                // option: the camera's mode
 extern float DAT_009193c0;              // how far the fog begins before the end of the view
 extern U32 DAT_009193f8;                // the screen's height in pixels
 extern U32 DAT_009193fc;                // and its width

@@ -4,6 +4,7 @@
 #define EE_EEBUTTONOBJECT_H
 
 #include "../common/StaticAssert.h"
+#include "../lle/UIHotKey.h"
 #include "../lle/UString.h"
 #include "EEDatabase.h"
 
@@ -33,6 +34,14 @@ public:
     void FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle, U32);
     void FUN_004d016b(GEBitmap *bitmap, const GERectangle *rectangle, U32);
     S32 FUN_004d031c();                             // drops a reference
+
+    // the hot key that dbbuttons has for it, or NULL: that is what its ui_location is
+    UIHotKey *FUN_00652643() const
+    {
+        return mUILocation > 0 && mUILocation < (S32)UIHotKey::GetHotKeyCount() ? UIHotKey::GetHotKey(mUILocation)
+                                                                               : NULL;
+    }
+    S32 GetPlace() const { return mField_d8; }      // which button of the panel it's for (our name)
 
 private:
     S32 FUN_004cfe6b();                             // loads the texture

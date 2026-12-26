@@ -62,6 +62,7 @@ public:
     void FUN_00628285(EEPlayer *player);                    // drops a reference: the last unloads them
 
     EEUnitClass *GetUnitClass() const { return mUnitClass; }    // (our name)
+    bool GetCanImprove(U32 kind) { return mImprovement.FUN_006266b5(mUnitClass, kind); }    // (our name)
     EEUnitClassImprovement &GetImprovement() { return mImprovement; }
     S32 GetClassReferenceCount() const { return mClassReferenceCount; }
     U32 GetReferenceCount() const { return mReferenceCount; }
@@ -97,6 +98,7 @@ public:
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetRepairRate() const { return mRepairRate; }
     S32 GetCarryAmount() const { return mCarryAmount; }
+    const UWideString &GetName() const { return mName; }           // (our name)
     void FUN_005b4775(UWideString name) { mName = name; }
 
 private:

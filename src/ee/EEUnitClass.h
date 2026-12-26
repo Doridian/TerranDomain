@@ -234,6 +234,8 @@ public:
     EEGraphicEffect *GetField_250() const { return mField_250; }
     const UString &FUN_004973e0() const { return mName; }
     S32 GetTech() const { return mTech; }
+    EEUCUpgradeTable *GetUpgradeTable() const { return mUpgrade; }  // (our name)
+    S32 GetNameString() const { return mNameString; }               // (our name)
     U32 GetIndex() const { return mIndex; }
     const float &GetMinRange() const { return mMinRange; }
     bool GetIsBelow() const                                         // whether its units are under water

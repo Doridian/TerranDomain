@@ -129,8 +129,8 @@ public:
     void FUN_00661db4(UIForm *form);                            // closes forms to this one, or one for NULL
     void FUN_00661dcd(UIForm *form);                            // kInterfacePushForm
     void FUN_00661e03(UIForm *form, EEFormCallback *callback);  // kInterfaceDeleteForm
-    void FUN_00661e48();                                        // kInterfaceOwnCivilization
-    void FUN_00661e5d(UIForm *form);                            // kInterfaceSwapForm
+    S32 FUN_00661e48();                                         // kInterfaceOwnCivilization
+    S32 FUN_00661e5d(UIForm *form);                             // kInterfaceSwapForm
     void FUN_00661e76(U32 rasterizer, U32 screen);              // kInterfaceSetRasterizer
     // a line of a player's, in a colour, shown for so long
     S32 FUN_00661e91(const GEColor &color, const UWideString &name, const UWideString &text, U32 time, S32 kind);

@@ -6,6 +6,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/UIManager.h"
+#include "EEUIFMGMainGroup.h"
 #include "EEUIFMainGame.h"
 
 class EEUIFScenarioEditor;
@@ -37,6 +38,9 @@ public:
     void FUN_0065c6e5(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
     void FUN_0065c721(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
 
+    // the panel for the selected units shows their orders, or what they can build
+    void FUN_00658758();
+    void FUN_0065876d();
     EEUIFMainGame *GetUnknown12c() const { return mUnknown12c; }    // (our name)
 
     EEUIFMainGame *mUnknown12c;                 // 12c

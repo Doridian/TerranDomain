@@ -128,8 +128,7 @@ there was.
 
 `EEMiniMap` (00513d1d-00516b6d, `DAT_009428a8`) makes the pictures, its base
 `RTSMiniMap` (005197dd-00519c8d) has the transformations and the battles.
-`EEUIMiniMap` (0065df8a, 0065e5a6, 0065f314; not written yet) puts them on
-the screen.
+`EEUIMiniMap` (0065dd92-0065ee58; 0065df8a, 0065e5a6) puts them on the screen and takes the clicks.
 
 There are two pictures:
 

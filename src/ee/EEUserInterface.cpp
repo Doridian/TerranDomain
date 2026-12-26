@@ -75,6 +75,10 @@
 #include <string.h>
 #include <vector>
 
+// Less is inline in the original than in ours (docs/GAMECODE.md)
+#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
+#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
+
 #define VERIFY(line, condition)                                                                                       \
     if (!(condition))                                                                                                 \
         ESVerify("C:\\sssi development\\Empire Earth\\User Interface Thread\\EEUserInterface.cpp", line, #condition)
@@ -596,6 +600,7 @@ S32 EEUserInterface::FUN_006603c4(U32)
             Sleep(1);
         }
     }
+    LESS_INLINING_4;
     return keseOK;
 }
 
@@ -1365,14 +1370,14 @@ void EEUserInterface::FUN_00661e03(UIForm *form, EEFormCallback *callback)
     mThread->Post(kInterfaceDeleteForm, form, callback, true);
 }
 
-void EEUserInterface::FUN_00661e48()
+S32 EEUserInterface::FUN_00661e48()
 {
-    mThread->Post(kInterfaceOwnCivilization, NULL, NULL, true);
+    return mThread->Post(kInterfaceOwnCivilization, NULL, NULL, true);
 }
 
-void EEUserInterface::FUN_00661e5d(UIForm *form)
+S32 EEUserInterface::FUN_00661e5d(UIForm *form)
 {
-    mThread->Post(kInterfaceSwapForm, form, NULL, true);
+    return mThread->Post(kInterfaceSwapForm, form, NULL, true);
 }
 
 void EEUserInterface::FUN_00661e76(U32 rasterizer, U32 screen)

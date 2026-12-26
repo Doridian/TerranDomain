@@ -690,16 +690,106 @@ places on the keyboard (DirectInput's codes); the letters here are an American k
 
 A port that lets the player bind keys has to cover both places.
 
+### The panels of the main form
+
+Number 11 of the forms is the game's own. Its controls, by their numbers in the form (`UIForm::GetControl`):
+
+| controls | what | class |
+| --- | --- | --- |
+| 30, 31 | the bars for hit points and power | `EEUIFMGStatusBar` |
+| 32 to 40 | the attributes' numbers | |
+| 42, 43, 100 | the portrait, the name, the owner | `EEUICPortrait`, labels |
+| 41 | a label that's only ever hidden (`mUnknown98`) | |
+| 69 to 77 | the attributes | `EEUIFMGAttribute` |
+| 78 to 86 | the unit's orders | `EEUIFMGStatusButton` |
+| 110 to 205 | what can be built, trained or researched | `EEUIFMGStatusButton` |
+| 208 to 210 | the times left, for the one class of building that has timers (`006522c6`) | |
+| 222 | the pictures of all that are selected | `EEUICUnitIconBar` |
+| 228, 229, 232, 233 | the behaviours, whose look the button for them takes over | |
+| 236 to 243 | the formations, likewise | |
+| 244 | ends a mode | |
+
+- `EEUIFMGMainGroup` shows the selected units. Several share a panel, that of the first that lives
+  (`006518bb`). `00651a19` gives the buttons their orders and technologies. The place in the panel is
+  `field_d8` of `dbbuttons`; a technology's from 96 on goes to the last button.
+- `EEUIFMGStatusBox` (`006541e2`) has the numbers. The pictures are 48 parts of three textures
+  (`00655830`).
+- An attribute and the bar for hit points are buttons, too (`EEUIBUpgrade`): a click improves the unit, with a price that
+  goes up with its level (`006405bd` has the text).
+- Shift with a build button asks for five.
+
+**The small map** (`EEUIMiniMap`). The left button moves the camera, for as long as it's held, or sends a flare in
+that mode; the right one gives the selected units an order there. A click in the border counts for the
+nearest place on the map. The flare blinks red and white; near the control's edge
+everything is drawn anew for it.
+
+### Layout, and a window of any size
+
+What the user wants is a window that is resized freely, menus included, and a mouse that comes and goes. The
+original is nearer to the first than it looks.
+
+**How a place is given.** Forms, backgrounds and controls each have four numbers and four kinds in the
+database, one for each side (`UILayoutUtility`): from the left, from the right, from the middle to either
+side, a part of the whole, or from its own other side. `CalculateRectangle` makes pixels
+of them. The whole is always the *window*, not the form, so a dialog that moves has to move its controls as
+well.
+
+Of the 1368 controls of the database, 1354 have all four sides as parts of the window. The others are
+14 on five screens, with a side or more in pixels from the middle or an edge. 25 of the 38 forms are the whole window, the rest parts of it.
+So little depends on a size, but everything stretches: at 16:9 all is a third wider than at 4:3. `designed_width` and `designed_height`
+of a form (800x600, 1024x768, and 1600x1200 for the game's) are only for the
+scale of tiled backgrounds (`UIFullBackground`) and fonts.
+
+**What a change does today.** `0065f314` hides the pointer, has the graphics start again with the new size,
+and calls `UIManager::RelayoutAllForms`: for each open form its rectangle, its backgrounds, and for each control
+from the database `SetRectangle`, `SetupFont` and `ChangeFont`. Its callers all go from
+one screen to another; none was found that changes the size in a running game. For a window that changes at any time:
+
+| what | where | what it needs |
+| --- | --- | --- |
+| the size itself | `009193fc`, `009193f8` (the option), `DAT_009197a4` (the window) | One size, the window's. The code asks sometimes one, sometimes the other |
+| fixed sizes | `0065f314`'s callers: 1024x768 in the menus, 800x600 in the editor and while it loads | the window's |
+| forms that aren't open | `RelayoutAllForms` goes through the open ones | nothing: a form is laid out when it opens |
+| controls made in code | the scenario editor's, e.g. its small map at 662,454 to 795,587 (`0058d3e1`) | They have no row in the database. Give them one of 800x600 parts |
+| `EEUIFMGStatusBar` | its constructor (`006526e7`) works out the picture, the bar, the number and its font from the rectangle, once | the same again in a `SetRectangle` of its own: it inherits `UIControl`'s, which knows nothing of its parts |
+| `EEUIFMGStatusButton` | `SetLocation` moves its picture and the number in the queue, but nothing scales them | the scale of the picture and its font |
+| `EEUIFMGStatusBox` | `006549c1` fits the attributes' pictures to the buttons when the selection changes; `00655830` drops half of the textures' size for a screen up to 800 wide | to be filled anew (`EEUIFMainGame::mUnknown5df`); no dropping |
+| `EEUIMiniMap` | nothing: it asks for the window's size each time (`0065df8a`), as parts of 800 and 600 | a square map: one scale for both ways, and its background with it |
+| the view of the world | 0 to 1600 and 35 to 1085 of 1600x1200 units (`0065f4c6`), the bars over and under it (`EERenderObject`) | the window's sides |
+| depth under the panels | `005067d4` clears parts of the screen, as fractions of the width and height | the panels' own rectangles |
+| scrolling at the edges | `EEAScroll::mRectangle`, set when the main form is activated | set at each change |
+| the pointer's limits | `RTSMouse::mBounds`, by `0053a0ce` | the same |
+| a rectangle being drawn, an arrow | `EEUICSelectUnits`, `EEUICCommandUnits` keep pixels | to be ended |
+| a miss with the mouse | 17 % of the width (`EEUnitPicker`) | of the height, so that a wide window doesn't make it coarser |
+
+**A way for the port** (a proposal, not tried). Keep the database's parts, but of a 4:3 rectangle in place of the window, as high as the window,
+so nothing is stretched. Where it lies is one more thing for each control:
+
+- menus and dialogs: in the middle, with the background's picture filling the window behind them
+- the game's form: its panels kept at their own edges of the window. The database doesn't say which control
+  belongs to which edge, so the port needs a table of that for the 218 controls
+- a window narrower than 4:3 gets the rectangle by its width
+
+`GetHorizontalPoint` and `GetVerticalPoint` in `src/lle/UILayoutUtility.cpp` are the one place for all of this, as
+everything from the database goes through them.
+The art is made for up to 1024x768 (menus) and 1600x1200 (the panels), so above that it's
+scaled up with a filter; `UIFontTable::CreateClosestFont` makes a font for a height in pixels already.
+
+**The mouse.** `RTSMouse::00510e5d` adds up DirectInput's steps in exclusive mode, and nothing but
+`mPosition` says where the pointer is. `WM_ACTIVATE` puts it in the middle. For a port:
+
+- `mPosition` is the system's position in the window, and the system's pointer shows the game's pictures
+  (`RTSMouse::mPointers`), so `RTSMousePointer`'s thread goes
+- when it leaves the window, nothing is under it: no help texts, no scrolling at the edge, no pointer of ours
+- a button that is held keeps its control (`UIForm::mMouseCaptured`), so ask the system for the moves outside until it's
+  let go. Positions outside the window then come in: the small map cuts them off already (`0065eafa`), and the lasso
+  is cut to the view (`EEUICSelectUnits`)
+- scrolling at the edges needs the pointer kept inside, an option for full screen; else
+  the small map and the keys remain
+
 ### What a port has to change
 
-- **Resolution.** Menus are at 1024x768 and the editor and loading for it at
-  800x600, by calls of `0065f314` with these numbers; a game has the player's.
-  A port gives them all the window's size and scales the forms.
-- **Wide screens.** The game's view is a rectangle of the 1600x1200 units that
-  forms are laid out in: 0 to 1600, and 35 to 1085 (`0065f4c6`, `0065f6cd`). Its
-  sides have to follow the screen, and the forms' places then need an anchor:
-  left, middle or right. `UIManager::RelayoutAllForms` already runs at each
-  change of resolution.
+- **Resolution and wide screens**: "Layout, and a window of any size", above.
 - **Scrolling.** `EEAScroll` looks every 25 ms and moves one step, however much
   time has passed (`FUN_004051a0` asks for the number of periods and uses only
   whether there is one). Slower than 40 turns a second, it scrolls slower. The
@@ -716,9 +806,9 @@ A port that lets the player bind keys has to cover both places.
 
 `tests/ee/UserInterface.cpp` runs the loop, the messages, the window's and the
 queue against the original's, `tests/ee/MainForm.cpp` the modes and pointers
-that don't match, `tests/ee/MainFormRounds.cpp` what the form does in each round. Not
-written yet: the other forms, most events' `ProcessEvent`, the panel for the
-selected units (`EEUIFMGMainGroup`) and the small map's form.
+that don't match, `tests/ee/MainFormRounds.cpp` what the form does in each round. `tests/ee/SmallMap.cpp` and `tests/ee/UnitPanel.cpp` have the small map and the panel for the units. Not
+written yet: the other forms, and the events' `ProcessEvent` but for the main game's
+(`src/ee/EEUIEMainGameEvents.cpp`).
 
 `EEUIManager` turns the numbers of the interface's database into events: one
 function for each group of forms takes a control's number and makes the event

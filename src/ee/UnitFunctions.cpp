@@ -8,6 +8,8 @@
 #include "../lle/UMath.h"
 #include "../lle/UMathTables.h"
 #include "EEComplexUnit.h"
+#include "EEPlayer.h"
+#include "EESelectedGroup.h"
 #include "EEUnitClass.h"
 #include "UnitsInArea.h"
 
@@ -98,6 +100,20 @@ float FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other)
     float reach = unit->mClass->mInnerCollisionSphere;
     reach *= share;
     return reach;
+}
+
+U32 FUN_006332f2(EEPlayer *player)
+{
+    EEUnit *unit = NULL;
+    U32 id = (U32)-1;
+
+    if (player->mPredictedSelection->FUN_0055d82a() != 0)
+        unit = player->mPredictedSelection->FUN_0055d81b(0);
+    if (player->mUnknown9dc != NULL)
+        unit = player->mUnknown9dc;
+    if (unit != NULL)
+        id = unit->GetUnitID();
+    return id;
 }
 
 S32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEComplexUnit *> &units)

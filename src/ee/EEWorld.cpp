@@ -47,6 +47,7 @@
 #include "EEStartingResources.h"
 #include "EETechTree.h"
 #include "EETerrainTable.h"
+#include "EEUIMiniMap.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEUnitClass.h"
@@ -1006,7 +1007,7 @@ void EEWorld::FUN_0052f29a(EEGameState *state)
     delete DAT_009428a8;
     DAT_009428a8 = new EEMiniMap(GERasterizer::GetActiveRasterizer()->GetScreen(DAT_00919428), NULL, state->mPlayers[state->mOwnPlayer]);
     DAT_009428a8->FUN_00514536(GetMap());
-    FUN_0065ec44(DAT_009428a8);
+    EEUIMiniMap::FUN_0065ec44(DAT_009428a8);
 }
 
 void EEWorld::FUN_0052f327(EEGameState *state)

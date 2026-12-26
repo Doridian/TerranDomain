@@ -102,6 +102,4 @@ extern EEMiniMap *DAT_009428a8;
 // the point at a height that is seen at a point of the screen
 void FUN_00515921(const GEViewport &viewport, const GE2DPoint &screen, float z, GE2DPoint &ground);
 
-void FUN_0065ec44(EEMiniMap *map);                                          // the interface shows it
-
 #endif

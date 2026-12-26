@@ -261,6 +261,10 @@ public:
         if (at != mUnknown808.end())
             mUnknown808.erase(at);
     }
+    U32 FUN_00642e3d(U32 unitClass)                                 // the improvement it's at, or 16
+    {
+        return mQueuedImprovements.find(unitClass) != mQueuedImprovements.end() ? mQueuedImprovements.find(unitClass)->second.mUnknown4.front() : 16;
+    }
     void FUN_00557182();                                            // makes what it has
     void FUN_00558c93(U32 unitClass);                               // references a class's media
     void FUN_00558cb6(U32 unitClass, unsigned char which);

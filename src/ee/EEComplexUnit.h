@@ -125,6 +125,7 @@ public:
     virtual void FUN_005f34eb(bool value) { mUnknown345 = value; }
     virtual void FUN_005f1182(EEComplexUnit *from, EEComplexUnit *to);
 
+    EEUnitBehavior *GetBehavior() const { return mBehavior; }       // (our name)
     static EEUnitBehavior *FUN_005e7c01(S32 index) { return EEUnitBehavior::DAT_008d2040[index]; }
 
     float GetX() const { return mModel.GetLocation().GetX(); }
@@ -518,6 +519,7 @@ public:
     void FUN_005e85f1(EEComplexUnit *unit);                         // one more of mUnknownb4
     void FUN_005e8651(EEUnit *unit);                                // it can't get to a unit
     bool FUN_005e88c6(S32 size, S32);
+    EEComplexUnit *FUN_00652690(U32 index) const { return mCitizenBuildQueue[index]; }
     U32 FUN_0049290c() const { return mBuildingQueue.size(); }
     S32 GetQueued(U32 index) const { return mBuildingQueue[index]; }    // (our name)
     S32 GetUnknown25c() const { return mUnknown25c; }

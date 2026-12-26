@@ -16,6 +16,7 @@
 #include "EEPlayer.h"
 #include "EETerrainTable.h"
 #include "EETile.h"
+#include "EEUIMiniMap.h"
 #include "EEUnit.h"
 #include "EEUnitClass.h"
 #include "EEWorld.h"
@@ -323,7 +324,7 @@ void EEMiniMap::FUN_00514536(EEMap *map)
     fromWorld.Scale(1.0f, 1.0f / worldScaleY, 1.0f);
     fromWorld.Rotate(0.78539819f, 0.0f, 0.0f);
 
-    FUN_0065ec44(this);
+    EEUIMiniMap::FUN_0065ec44(this);
     mWorldSurface->Lock();
     mWorldPixels = (U16 *)mWorldSurface->GetMemoryAddress();
     mWorldPixelsPerRow = mWorldSurface->GetBytesPerRow() / 2;

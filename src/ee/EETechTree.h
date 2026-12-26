@@ -7,6 +7,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UIHotKey.h"
 
 #include <map>
 #include <vector>
@@ -35,7 +36,10 @@ enum {
 // TechData_005bd8cf::mKind (our names)
 enum {
     kTechWonder = 4,
-    kTechUnitUpgrade = 7
+    kTechCalamity = 5,                  // mField_cc is which
+    kTechWall = 6,
+    kTechUnitUpgrade = 7,
+    kTechHeal = 10
 };
 
 const unsigned char kMetAll = 31;       // EETechTreeNode::mMet
@@ -130,6 +134,12 @@ public:
     }
 
 
+    // the hot key that dbtechtree has for it, or NULL
+    UIHotKey *FUN_00652668() const
+    {
+        return mData->mField_d0 > 0 && mData->mField_d0 < (S32)UIHotKey::GetHotKeyCount()
+                   ? UIHotKey::GetHotKey(mData->mField_d0) : NULL;
+    }
     S32 GetId() const { return mData->mId; }        // (our name)
     S32 GetEvent() const { return mData->mEvent; }
     S32 GetField_cc() const { return mData->mField_cc; }
@@ -288,6 +298,11 @@ public:
     }
 
     S32 GetUnknown4f8() const { return mUnknown4f8; }      // (our name)
+    S32 FUN_0065165a() const                        // two epochs after the start, but at most the last and at least 3
+    {
+        S32 epoch = mStartEpoch + 2 <= mEndEpoch ? mStartEpoch + 2 : mEndEpoch;
+        return epoch > 3 ? epoch : 3;
+    }
     void ClearSOL() { mEpochs[mCurrentEpoch].mCurrentSOL = 0; }     // (our name)
 
 private:

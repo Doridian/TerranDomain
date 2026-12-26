@@ -56,12 +56,19 @@ public:
     void FUN_0058f623();
     Class_00563102 *GetUnknown200() const { return mUnknown200; }       // (our name)
     EESEUnit *FUN_00405a81() const { return (EESEUnit *)mGroups[3]; }
+    EEUnit *FUN_00597169() const                // the first of them
+    {
+        if (mUnits.size() == 0)
+            return NULL;
+        return mUnits[0];
+    }
 
     unsigned char mUnknown[0x200 - sizeof(UIForm)];
     Class_00563102 *mUnknown200;                // 200
     unsigned char mUnknown204[4];
     std::vector<EEUIFSEMainGroup *> mGroups;    // 208
-    unsigned char mUnknown218[0x2c];
+    std::vector<EEUnit *> mUnits;               // 218 those that are selected (our name)
+    unsigned char mUnknown228[0x1c];
     EditorArea *mArea;                          // 244 (our name)
     unsigned char mUnknown248[0x70];
 };

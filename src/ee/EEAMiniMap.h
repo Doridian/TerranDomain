@@ -27,8 +27,13 @@ public:
 
     GE2DPoint mPoint;               // c  on the small map
     S32 mKind;                      // 14
-    U32 mIsQueued : 1;              // 18 after the units' other orders
-    U32 mIsNotForced : 1;           // and they fight on the way
+    union {
+        U32 mModifierState;         // 18 the keys that are held, ISKeyboard's (our name)
+        struct {
+            U32 mIsQueued : 1;      // shift: after the units' other orders
+            U32 mIsNotForced : 1;   // control: and they fight on the way
+        };
+    };
 };
 
 ASSERT_SIZE(EEAMiniMap, 0x1c);

@@ -563,3 +563,10 @@
 00455442	FUN_00455442	tested	where the blocks of the default case are; otherwise the same instructions
 0045656e	EECPAttackGroup::FUN_0045656e	tested	one stack slot less in ours, and with it the places of the others
 00456d09	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075	tested	registers, one of them saved in the original only
+006522c6	EEUIFMGMainGroup::FUN_006522c6	tested	registers: the order that is compared with 2, 50 and 12 is in ecx, in ours in eax
+00657ba4	EEUIFMGStatusButton::GetHelpString	read	registers: the original has this in edi and the imports of UResourceFile::GetString and UWideString in ebx and edi, ours the other way round; no other instruction differs. Not tested: it needs the technologies, the calamities and the hot keys; each game with the mouse over a button runs it
+006405bd	EEUIBUpgrade::GetHelpString	tested	registers: the original has this in esi and the unit in edi, ours the other way round; no other instruction differs
+006526e7	EEUIFMGStatusBar::EEUIFMGStatusBar	read	the original calls GE2DPoint(float, float) for the place that it gives EEUIBUpgrade, ours stores both; and it has the code for the left side of the bar in both branches, ours once behind them, as the original leaves the size on the FPU stack in the second. Not tested: it makes the library's controls and pictures; each game runs it twice at the start
+00655830	EEUIFMGStatusBox::FUN_00655830	read	the order of the tests alone: which of three textures a picture is on is a switch with the ranges 24-27, 28-37 and 42-47, whose middle the original tests first, with the rest of the tests behind the function's end; ours tests them one after the other. Not tested: it loads the textures through the renderer; each game runs it at the start, and all pictures were right
+0065df8a	EEUIMiniMap::CopyData	tested	the order of two loads: the screen's number is loaded one instruction earlier in ours, before the flare's height is asked for
+0065e980	EEUIMiniMap::MouseLButtonUp	tested	EEMSendFlare's constructor is inline in ours, called in the original (00659ca2); the message is made from the same tile

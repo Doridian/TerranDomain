@@ -1527,7 +1527,12 @@ ASSERT_SIZE(EEMRemoveTechnology, 0x1c);
 class EEMResearchTechnology : public EEMessage {
 public:
     EEMResearchTechnology(U32 unitID, S32 technology, bool isFive)
-        : EEMessage(kEEMResearchTechnology), mUnitID(unitID), mTechnology(technology), mIsFive(isFive) {}
+        : EEMessage(kEEMResearchTechnology)
+    {
+        mUnitID = unitID;
+        mTechnology = technology;
+        mIsFive = isFive;
+    }
     EEMResearchTechnology(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -2181,7 +2186,7 @@ ASSERT_SIZE(EEMZoomInfo, 0x14);
 
 class EEMSetUnitBehavior : public EEMessage {
 public:
-    EEMSetUnitBehavior(S32 behavior) : EEMessage(kEEMSetUnitBehavior), mBehavior(behavior) {}
+    EEMSetUnitBehavior(S32 behavior) : EEMessage(kEEMSetUnitBehavior) { mBehavior = behavior; }
     EEMSetUnitBehavior(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);

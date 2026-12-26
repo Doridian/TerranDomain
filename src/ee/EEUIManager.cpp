@@ -1,5 +1,6 @@
 // EEUIManager: makes the forms of the game, and the events that the interface's database names by a number
 #include "EEUIManager.h"
+#include "EEUserInterface.h"
 #include "EEGraphics.h"
 #include "EEUIEMainGameEvents.h"
 #include "EEUIEvents.h"
@@ -933,4 +934,15 @@ S32 EEUIManager::UpdateMouse(const GE2DPoint &location)
         }
     }
     return UIManager::UpdateMouse(location);
+}
+
+S32 EEUIELoadUnit::ProcessEvent(UIForm *form, UIEntity *)
+{
+    ((EEUIFMainGame *)form)->mUnknown4e8->FUN_0064c74d();
+    return 0;
+}
+
+S32 EEUIECancel::ProcessEvent(UIForm *, UIEntity *)
+{
+    return gUserInterfaceThread->FUN_00661e5d(mForm);
 }
