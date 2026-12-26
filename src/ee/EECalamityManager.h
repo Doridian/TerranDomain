@@ -47,6 +47,7 @@ public:
 
     void FUN_004a8fab(std::vector<EECalamity *> *&calamities);         // those that are going on
     EECalamityClass *FUN_004a8fb7(const U32 &calamity);         // NULL without
+    bool FUN_004a905f(U32 calamity, S32 &target);               // what one is cast on (EECalamityClass::Slot14); false without
     EECalamityClass *FUN_004a900e(U32 index);                   // the same
     bool FUN_004a8fe3(EECalamity *calamity, U32 &index);        // which one it is; false without
     bool GetCalamityClassOffsetToSave(EECalamityClass *calamityClass, U32 &index);

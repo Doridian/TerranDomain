@@ -60,7 +60,7 @@ public:
     virtual void FUN_005553de(EEComplexUnit *unit);
     virtual S32 FUN_00555e93(bool isWithQueued, bool);
     virtual bool FUN_0055574d(S32 technology, S32, S32, bool, S32, UWideString *text);
-    virtual void FUN_0043033e(S32, S32);
+    virtual void FUN_0043033e(EEPlayer *other, S32);
     virtual void FUN_004306e8();
     virtual void FUN_00555ce7(EEUnit *unit);
     virtual S32 FUN_004a0229(S32 cost);
@@ -135,6 +135,55 @@ public:
     bool FUN_0043f66f(S32 task, S32 resource);      // whether it has enough of a resource for a task
     void FUN_0043f91a(U32 time);                    // plays
     void FUN_0043fb96();                            // finds its resources again, with new areas
+    void SetDifficulty(S32 difficulty)              // these two (our names)
+    {
+        if (difficulty >= 3)
+            difficulty = 2;
+        mDifficulty = difficulty;
+    }
+    void ChangeDifficulty(S32 change)
+    {
+        S32 difficulty = change + mDifficulty;
+        if (difficulty >= 3)
+            difficulty = 2;
+        if (difficulty < 0)
+            difficulty = 0;
+        mDifficulty = difficulty;
+    }
+
+    // these set the numbers below, too: EEComputerPlayerBuildings.h
+    void FUN_005b47cc(S32 number);
+    void FUN_005b480b(S32 number);
+    void FUN_005b484a(S32 number);
+    void FUN_005b4889(S32 number);
+    void FUN_005b48c8(S32 number);
+    void FUN_005b4907(S32 number);
+    void FUN_005b4946(S32 number);
+    void FUN_005b4985(S32 number);
+    void FUN_005b49c4(S32 number);
+    void FUN_005b4a03(S32 number);
+    void FUN_005b4a42(S32 number);
+    void FUN_005b4a81(S32 number);
+    void FUN_005b4ac0(S32 number);
+    void FUN_005b4aff(S32 number);
+    void FUN_005b4b3e(S32 number);
+    void FUN_005b4b7d(S32 number);
+    void FUN_005b4bbc(S32 number);
+    void FUN_005b4bfb(S32 number);
+    void FUN_005b4c3a(S32 number);
+    void FUN_005b4c79(S32 number);
+    void FUN_005b4cb8(S32 number);
+    void FUN_005b4cf7(S32 number);
+    void FUN_005b4d36(S32 number);
+    void FUN_005b4d75(S32 number);
+    void FUN_005b4db4(S32 number);
+    void FUN_005b4df3(S32 number);
+    void FUN_005b4e32(S32 number);
+    void FUN_005b4e71(S32 number);
+    void FUN_005b4eb0(S32 number);
+    void FUN_005b4eef(S32 number);
+    void FUN_005b4f2e(S32 number);
+    void FUN_005b4f6d(S32 number);
 
     // how many buildings it wants: one for so many units, and at most (our names)
     S32 GetBarracksPerUnits() const { return mBarracksPerUnits; }

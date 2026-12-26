@@ -12,6 +12,19 @@
 
 class FSFile;
 
+// EESMEffect::mKind (our names)
+enum {
+    kEffectObject = 1,
+    kEffectPlayer = 2,
+    kEffectTrigger = 3,
+    kEffectText = 4,
+    kEffectWorld = 5,
+    kEffectComputer = 6
+};
+
+
+const U32 kChangesProperty = 8;           // an EESMEffect::mObjectAction (our name)
+
 class EESMEffect {
 public:
     EESMEffect();
@@ -27,7 +40,32 @@ public:
 
     std::vector<U32> mObjects;                  // 4
     void FUN_005ab388();                                            // empties it
+    void FUN_005ac31b(const EESMEffect *other);                     // copies it, but for three of its fields
     void FUN_005ad29b(bool isCinematic);                            // does it
+    // changes something of a player: how is 0 set, 1 add, 2 take away
+    void FUN_005ac7f5(S32 player, U32 what, U32 how, S32 amount);
+    void FUN_005b007c();                                            // moves the camera
+    // what it does to computer players: 005ac03f, 005ab8be and 005ab55d give their combat manager orders
+    void FUN_005ac03f();
+    void FUN_005ab8be();
+    void FUN_005ab55d();
+    void FUN_005248d4() {}                                          // nothing: its code is EEPlayerOptions'
+    void FUN_005b16ef();                                            // what they do and don't do at all
+    void FUN_005b0581();
+    void FUN_005b152a();                                            // the units they like best
+    // what it does to objects
+    void FUN_005ac64e();                                            // names them
+    void FUN_005acc11();                                            // gives them to another player
+    void FUN_005acd49();                                            // makes new ones
+    void FUN_005aee9a();                                            // turns them
+    void FUN_005af0bb(bool stops);                                  // stops them, and what they do on their own; or not
+    void FUN_005af26f(bool isSeen);                                 // they die, or are only taken away
+    void FUN_005b1f5b();
+    void FUN_005b32cb();
+    void FUN_005b1826();
+    void FUN_005b1b4c();
+    float GetUnknown110() const { return mUnknown110; }             // (our name)
+    const UWideString &FUN_005b4fac() const { return mUnknown8c; }
 
     UWideString mName;                          // 14
     UWideString mUnknown28;                     // 28

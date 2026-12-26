@@ -124,6 +124,8 @@ void FUN_00603883(std::vector<T> &all, Less less, Equal equal)
 }
 
 bool FUN_0051f96f(EEUnit *unit);                            // and whether the player here does
+// the square of how far a tile is from a unit, and the tile of the unit that is nearest
+float FUN_006310b7(EEUnit *unit, S32 x, S32 y, S32 *nearestX, S32 *nearestY);
 bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool);    // whether the player sees it
 bool FUN_00631ab5(EEUnit *unit, EEPlayer *player);          // whether he has explored one of its tiles
 bool FUN_006631f5(EEComplexUnit *&unit);                    // the first that the player here has selected: false without one

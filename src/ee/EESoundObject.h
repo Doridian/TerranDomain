@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../lle/UString.h"
+#include "../lle/UWideString.h"
 #include "EEDatabase.h"
 
 #include <vector>
@@ -58,5 +59,10 @@ class GE3DPoint;
 void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, float *pan, float *pitch, float reach);
 
 U32 FUN_0053bb1d(EEPlayer *player, EESoundObject *sound);
+
+// loads a sound from a file, and starts it; both -1 without. The name may have .wav or .mp3 at its end, or neither
+void FUN_00534d85(const UString &name, U32 flags, U32 *sample, U32 *instance, bool isOneShot);
+
+extern UWideString DAT_00913ab8;                // the folder of the campaign that is played, before the names of its sounds
 
 #endif

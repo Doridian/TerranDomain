@@ -97,6 +97,7 @@ public:
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetRepairRate() const { return mRepairRate; }
     S32 GetCarryAmount() const { return mCarryAmount; }
+    void FUN_005b4775(UWideString name) { mName = name; }
 
 private:
     EEUnitClassImprovement mImprovement;                    // 4

@@ -260,6 +260,7 @@ public:
     S32 GetReloadTime() const { return mReloadTime; }
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetFlightTime() const { return mFlightTime; }
+    U32 GetAmmunition() const { return mAmmunition; }          // (our name)
     S32 GetLeadership() const { return mLeadership; }
     S32 GetField_38c() const { return mField_38c; }
     S32 GetArmor(U32 kind) const { return mArmor[kind]; }
@@ -270,6 +271,7 @@ public:
     float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
     S32 GetClassType() const { return mClassType; }
     S32 GetFamily() const { return mFamily; }
+    S32 GetEpoch() const { return mEpoch; }
     S32 GetField_224() const { return mField_224; }
     bool GetUnknown623() const { return mUnknown623; }
     bool GetField_3af() const { return mField_3af; }
@@ -301,6 +303,8 @@ public:
     {
         return DAT_009418a0[index] != NULL ? DAT_009418a0[index]->mTech : kNoTechnology;
     }
+
+    const UString &FUN_004973e0() const { return mName; }
 
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
     static const float DAT_00832060;                                // -10000: no yaw

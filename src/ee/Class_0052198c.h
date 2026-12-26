@@ -19,6 +19,7 @@ public:
     S32 FUN_00521b50(U32 major, U32 minor, FSFile &file);       // loads it
     S32 FUN_00521df2(FSFile &file);             // saves it
     void FUN_00521d1a(EEPlayer *player, U32 major, U32 minor);      // after loading everything
+    void FUN_00521b3f(U32 points);              // more of them, given by a scenario
     void FUN_00521ea7(S32 value);
     void FUN_00521c9c(const std::vector<unsigned short> &bought, U32 player, bool);
     void FUN_00521eb4(const UWideString &name);

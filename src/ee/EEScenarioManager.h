@@ -9,6 +9,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/FSPersistent.h"
+#include "../lle/UString.h"
 #include "../lle/UWideString.h"
 #include "EECameraControl.h"
 #include "EESMDialogMessage.h"
@@ -46,7 +47,7 @@ struct EESMPendingOrder {
 // A kind of unit whose media the scenario needs (its class's name isn't known)
 struct EESMPreload {
     U32 mPlayer;                                // 0
-    U32 mDbObject;                              // 4
+    U32 mUnitClass;                             // 4 dbobjects.index
 };
 
 class EEScenarioManager : public FSPersistent {
@@ -73,6 +74,7 @@ public:
     void FUN_005a2659();                                        // starts
     // the players that a condition or an effect means, and -1 if any of them will do
     S32 FUN_005a23f6(U32 which, std::vector<U32> *players, bool onlyOne);
+    void FUN_0059fe04(const EESMEffect *effect);                // a copy of one goes before the first tick, too
     void FUN_0059fe52(U32 effect, U32 due, bool isCinematic);   // has an effect wait
     EESMCondition *FUN_005a3019(U32 id);                        // the one with an ID, or NULL
     EESMEffect *FUN_005a3055(U32 id);
@@ -89,7 +91,17 @@ public:
             effect = mEffects[mPending[place].mEffect];
         return effect;
     }
+    // the texts, as a file for who translates them
+    S32 FUN_005a21c8(FSFileSpec &file);                         // writes it
+    S32 FUN_005a3899(FSFileSpec &file, U32 version, bool isChecked);    // reads it; version 0 has other labels
+    S32 FUN_005a43eb(const UString &label, U32 version, U32 &id, UWideString &name);
+    S32 FUN_005a446f(const UString &label, U32 version, U32 &id, UWideString &name);
+    S32 FUN_005a4546(const UString &label, U32 version, U32 &id, UWideString &name);
+    S32 FUN_005a4845(std::vector<UString> &names, U32 version, std::vector<UWideString> &texts);
+    S32 FUN_005a506b(std::vector<UString> &names, U32 version, std::vector<UWideString> &texts);
     void FUN_005a4f23();                                        // moves the camera of the test mode
+    void FUN_005a437b(EESMEffect *effect, bool isDone);         // the one of the effect that waits is done, or isn't
+    U32 FUN_005b47a8() const { return mDialog.size(); }
     void FUN_005a18d0();                                        // skips the rest of the cinematic
     void FUN_005a1ed2();                                        // a tick
     void FUN_005a45ca();                                        // the next line of the dialogue, or none

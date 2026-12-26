@@ -7,7 +7,9 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/FSFile.h"
+#include "../lle/FSFileSpec.h"
 #include "../lle/GEWindow.h"
+#include "DeleteAll.h"
 #include "EECameraControl.h"
 #include "EEGraphics.h"
 #include "EEMouse.h"
@@ -29,10 +31,21 @@
 #include "UnitFunctions.h"
 
 #include <algorithm>
+#include <mbstring.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 // spend the inliner's budget (docs/GAMECODE.md)
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 #define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
+
+#define MAGNITUDE(number) ((number) < 0.0f ? -(number) : (number))
+
+
+// a line for a log that this build doesn't have
+void FUN_00496648(const char *format, UString text, ...)
+{
+}
 
 const float DAT_008306dc = 500.0f;      // ms between two tests of the triggers
 const float DAT_008306e0 = 0.0f;
@@ -50,21 +63,20 @@ const U32 kNameNoEffect = 13005;
 const U32 kNameOffTheMap = 13006;
 const U32 kNameAnywhere = 13007;
 
+// what is wrong with a file of texts, the same (our names)
+const U32 kTextNoLabel = 10027;
+const U32 kTextNoEffect = 10028;
+const U32 kTextEffectWithoutText = 10029;
+const U32 kTextEffectRenamed = 10030;
+const U32 kTextConditionWithoutText = 10053;
+const U32 kTextNoCondition = 10054;
+const U32 kTextConditionRenamed = 10055;
+const U32 kTextNoPlayer = 10056;
+
+const U32 kNamesObject = 10;        // an effect's mObjectAction
+const U32 kConditionChat = 7;       // a condition's mKind
+
 bool FUN_0053db96();                                                 // a setting of whoever loads the game
-
-// Deletes everything in a list, and returns how many there were (our name)
-template <class List>
-U32 DeleteAll(List &things)
-{
-    U32 count = 0;
-
-    for (List::iterator at = things.begin(); at != things.end(); ++at) {
-        delete *at;
-        count++;
-    }
-    things.clear();
-    return count;
-}
 
 template <class T>
 S32 LoadAll(U32 major, U32 minor, FSFile *file, std::vector<T> &things)
@@ -213,7 +225,7 @@ EEScenarioManager::~EEScenarioManager()
 {
     for (U32 i = 0; i < mPreloads.size(); i++) {
         EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(mPreloads[i].mPlayer);
-        player->GetUpgrade(mPreloads[i].mDbObject)->FUN_00628285(player);
+        player->GetUpgrade(mPreloads[i].mUnitClass)->FUN_00628285(player);
         mPreloads[i];
     }
     DeleteAll(mTriggers);
@@ -228,6 +240,15 @@ EEScenarioManager::~EEScenarioManager()
 void EEScenarioManager::FUN_0059fdf2(const EESMDialogMessage &message)
 {
     mDialog.push_back(message);
+}
+
+void EEScenarioManager::FUN_0059fe04(const EESMEffect *effect)
+{
+    if (!mUnknown234) {
+        EESMEffect *copy = new EESMEffect;
+        copy->FUN_005ac31b(effect);
+        mStartEffects.push_back(copy);
+    }
 }
 
 void EEScenarioManager::FUN_0059fe52(U32 effect, U32 due, bool isCinematic)
@@ -409,6 +430,64 @@ void EEScenarioManager::FUN_005a1ed2()
     SPEND4(mPending);
 }
 
+// writes the texts of the scenario, for somebody to translate them (FUN_005a3899 reads them)
+S32 EEScenarioManager::FUN_005a21c8(FSFileSpec &file)
+{
+    UWideString text;
+    S32 result = mMedia.FUN_005b5580(file);
+    U32 i;
+
+    if (result == keseOK) {
+        for (i = 0; i < mEffects.size() && result == keseOK; i++) {
+            EESMEffect *effect = mEffects[i];
+            if (effect != NULL) {
+                text = "";
+                if (effect->mKind == kEffectText) {
+                    switch (effect->mTextAction) {
+                    case 1:
+                        text = effect->mObjective;
+                        break;
+                    case 2:
+                    case 3:
+                        text = effect->mText;
+                        break;
+                    }
+                } else if (effect->mKind == kEffectObject && effect->mObjectAction == kNamesObject)
+                    text = effect->mUnknown8c;
+                if (text.GetLength() > 0) {
+                    const char *name = effect->mName;
+                    U32 id = effect->mID;
+                    if (fprintf(file, "{%d_Effect:%s}\n", id, name) < 0
+                        || fprintf(file, "%s\n\n", (const char *)text) < 0)
+                        result = 9;
+                }
+            }
+        }
+        for (i = 0; i < mConditions.size() && result == keseOK; i++) {
+            EESMCondition *condition = mConditions[i];
+            if (condition != NULL) {
+                text = "";
+                if (condition->mKind == kConditionChat)
+                    text = condition->mChat;
+                if (text.GetLength() > 0) {
+                    const char *name = condition->mName;
+                    U32 id = condition->mID;
+                    if (fprintf(file, "{%d_Condition:%s}\n", id, name) < 0
+                        || fprintf(file, "%s\n\n", (const char *)text) < 0)
+                        result = 9;
+                }
+            }
+        }
+        for (i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
+            EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(i);
+            if (player != NULL && fprintf(file, "{%d_Player Name:%s}\n", i, (const char *)player->mName) < 0)
+                result = 9;
+        }
+    }
+    SPEND4(mEffects);
+    return result;
+}
+
 S32 EEScenarioManager::FUN_005a23f6(U32 which, std::vector<U32> *players, bool onlyOne)
 {
     U32 count = EEWorld::DAT_00918300.mPlayerCount;
@@ -492,6 +571,48 @@ void EEScenarioManager::FUN_005a2659()
             effect->FUN_005ad29b(false);
     }
     mUnknown234 = false;
+}
+
+void EEScenarioManager::FUN_005a26ac()
+{
+    std::vector<U32> players;
+    U32 i;
+
+    if (mPreloads.size() > 0) {
+        for (i = 0; i < mPreloads.size(); i++) {
+            EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(mPreloads[i].mPlayer);
+            EEUnitClassUpgrade *upgrade = player->GetUpgrade(mPreloads[i].mUnitClass);
+            upgrade->FUN_00628285(player);
+            FUN_00496648("Scenario:: Unloading Media for %S for player %d", upgrade->GetUnitClass()->FUN_004973e0(), mPreloads[i].mPlayer);
+        }
+    }
+    mPreloads.clear();
+
+    for (i = 0; i < mTriggers.size(); i++) {
+        EESMTrigger *trigger = mTriggers[i];
+        for (U32 j = 0; j < trigger->mEffects.size(); j++) {
+            EESMEffect *effect = mEffects[trigger->FUN_005b962d(j)->mEffect];
+            if (effect->mKind == kEffectObject && effect->mObjectAction == 0) {
+                EESMObject *object = mObjects[effect->mObject];
+                if (!object->GetUnknown80()) {
+                    FUN_005a23f6(object->GetPlayers(), &players, false);
+                    if (players.size() == 1) {
+                        U32 number = players[0];
+                        U32 unitClass = object->GetDbObject();
+                        if (unitClass != 0 && EEUnitClass::DAT_009418a0[unitClass] != NULL) {
+                            EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
+                            player->mUpgrades[unitClass]->FUN_00627d0f(player, 0x7f);
+                            EESMPreload preload;
+                            preload.mPlayer = number;
+                            preload.mUnitClass = unitClass;
+                            mPreloads.push_back(preload);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    SPEND4(players), SPEND4(players), players.size(), players.size();
 }
 
 void EEScenarioManager::FUN_005a2964(U32 trigger, U32 other)
@@ -844,6 +965,68 @@ failed:
     return result;
 }
 
+// Sets the texts that were read
+S32 EEScenarioManager::FUN_005a4845(std::vector<UString> &names, U32 version, std::vector<UWideString> &texts)
+{
+    UWideString name;
+    U32 id;
+    S32 result = keseOK;
+
+    for (U32 i = 0; i < names.size() && result == keseOK; i++) {
+        result = mMedia.FUN_005b5650(names[i], version, texts[i]);
+        if (result != keseOK) {
+            result = FUN_005a446f(names[i], version, id, name);
+            if (result == keseOK) {
+                EESMEffect *effect = FUN_005a3055(id);
+                if (effect != NULL) {
+                    effect->mName = name;
+                    if (effect->mKind == kEffectText) {
+                        switch (effect->mTextAction) {
+                        case 1:
+                            effect->mObjective = texts[i];
+                            break;
+                        case 2:
+                        case 3:
+                            effect->mText = texts[i];
+                            break;
+                        default:
+                            result = 9;
+                            break;
+                        }
+                    } else if (effect->mKind == kEffectObject) {
+                        if (effect->mObjectAction == kNamesObject)
+                            effect->mUnknown8c = UWideString(texts[i]);
+                        else
+                            result = 9;
+                    }
+                } else
+                    result = 9;
+            } else {
+                result = FUN_005a43eb(names[i], version, id, name);
+                if (result == keseOK) {
+                    EESMCondition *condition = FUN_005a3019(id);
+                    if (condition != NULL && condition->mKind == kConditionChat) {
+                        condition->mName = name;
+                        condition->mChat = texts[i];
+                    } else
+                        result = 9;
+                } else {
+                    result = FUN_005a4546(names[i], version, id, name);
+                    if (result == keseOK && id > 0 && id < EEWorld::DAT_00918300.mPlayerCount) {
+                        EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(id);
+                        if (player != NULL)
+                            player->mName = name;
+                        else
+                            result = 9;
+                    }
+                }
+            }
+        }
+    }
+    SPEND4(names);
+    return result;
+}
+
 S32 EEScenarioManager::Save(U32 major, U32 minor, FSFile *file)
 {
     S32 result;
@@ -959,6 +1142,141 @@ done:
     return result;
 }
 
+// without the end of a line at its end
+#define CUT_LINE(text)                                                          \
+    if ((text).GetLength() > 0 && (text)[(int)(text).GetLength() - 1] == '\n') {     \
+        if ((text).GetLength() > 1)                                             \
+            (text) = (text).GetIndexedSubstring(0, (text).GetLength() - 2);     \
+        else                                                                    \
+            (text) = "";                                                        \
+    }
+
+// Reads the texts that FUN_005a21c8 wrote, each after its name in brackets. mUnknown154 says
+// what doesn't fit, if it is checked.
+S32 EEScenarioManager::FUN_005a3899(FSFileSpec &file, U32 version, bool isChecked)
+{
+    char line[512];
+    EESMMediaStrings media;                     // nothing uses it
+    std::vector<UString> parts;
+    UWideString text;
+    std::vector<UString> names;
+    std::vector<UWideString> texts;
+    UString read;
+    UString brackets("{}");
+    bool hasName = false;
+    S32 result = keseOK;
+
+    while (!feof((FILE *)file) && result == keseOK) {
+        const char *got = fgets(line, sizeof(line), file);
+        if (got != NULL) {
+            read = got;
+            read.Tokenize(brackets, parts);
+            if (parts.size() == 2) {            // the name, and the end of the line
+                if (hasName == true) {
+                    CUT_LINE(text);
+                    CUT_LINE(text);
+                    texts.push_back(text);
+                    result = texts.size() != names.size() ? 9 : keseOK;
+                }
+                names.push_back(parts[0]);
+                text = "";
+                hasName = true;
+            } else if (parts.size() <= 2) {
+                if (hasName == true)
+                    text += got;
+            }
+        } else {
+            if (hasName == true) {
+                CUT_LINE(text);
+                CUT_LINE(text);
+                texts.push_back(text);
+            }
+            result = texts.size() != names.size() ? 9 : keseOK;
+        }
+    }
+    if (result == keseOK) {
+        if (isChecked == true)
+            result = FUN_005a506b(names, version, texts);
+        if (result == keseOK)
+            result = FUN_005a4845(names, version, texts);
+    }
+    return result;
+}
+
+void EEScenarioManager::FUN_005a437b(EESMEffect *effect, bool isDone)
+{
+    for (U32 i = 0; i < mPending.size(); i++) {
+        if (FUN_00573183(mPending[i].mEffect) == effect && mPending[i].mIsDone != isDone) {
+            mPending[i].mIsDone = isDone;
+            break;
+        }
+    }
+}
+
+// These three take a label apart: a condition's, an effect's and a player's number and name
+S32 EEScenarioManager::FUN_005a43eb(const UString &label, U32 version, U32 &id, UWideString &name)
+{
+    UWideString number;
+    S32 result;
+
+    U32 at = label.Find("_Condition:");
+    if (at > 0 && at < label.GetLength()) {
+        number.CopyString((const char *)label, at);
+        id = atoi(number);
+        if (at + 1 < label.GetLength())
+            name = (const char *)_mbsninc((const unsigned char *)(const char *)label, at + 11);
+        result = keseOK;
+    } else
+        result = 9;
+    return result;
+}
+
+S32 EEScenarioManager::FUN_005a446f(const UString &label, U32 version, U32 &id, UWideString &name)
+{
+    UWideString number;
+    S32 result;
+
+    if (version <= 0) {
+        U32 at = label.Find("_");
+        if (at > 0 && at < label.GetLength()) {
+            number.CopyString((const char *)label, at);
+            id = atoi(number);
+            if (at + 1 < label.GetLength())
+                name = (const char *)_mbsninc((const unsigned char *)(const char *)label, at + 1);
+            result = keseOK;
+        } else
+            result = 9;
+    } else {
+        U32 at = label.Find("_Effect:");
+        if (at > 0 && at < label.GetLength()) {
+            number.CopyString((const char *)label, at);
+            id = atoi(number);
+            if (at + 1 < label.GetLength())
+                name = (const char *)_mbsninc((const unsigned char *)(const char *)label, at + 8);
+            result = keseOK;
+        } else
+            result = 9;
+    }
+    return result;
+}
+
+S32 EEScenarioManager::FUN_005a4546(const UString &label, U32 version, U32 &id, UWideString &name)
+{
+    UWideString number;
+    S32 result;
+
+    U32 at = label.Find("_Player Name:");
+    if (at > 0 && at < label.GetLength()) {
+        number.CopyString((const char *)label, at);
+        id = atoi(number);
+        if (at + 1 < label.GetLength())
+            name = (const char *)_mbsninc((const unsigned char *)(const char *)label, at + 13);
+        result = keseOK;
+    } else
+        result = 9;
+    return result;
+}
+
 void EEScenarioManager::FUN_005a45ca()
 {
     U32 at = 0;
@@ -1001,4 +1319,101 @@ void EEScenarioManager::FUN_005a45ca()
     }
     gUserInterfaceThread->FUN_00661d82();
     gSoundManager->StopAllOneShotSounds();
+}
+
+void EEScenarioManager::FUN_005a4f23()
+{
+    GE3DPoint place = EEWorld::DAT_00918300.mUnknown5c.GetStart();
+    if (place.GetX() == mUnknown208 && place.GetY() == mUnknown20c) {
+        mUnknown235 = false;
+        return;
+    }
+
+    float speed = DAT_009193a8;
+    float step = (EEWorld::DAT_00918300.mCamera.GetZoom() + 0.5f) * speed;
+    float x = place.GetX() - mUnknown208;
+    float xSize = MAGNITUDE(x);
+    float y = place.GetY() - mUnknown20c;
+    float ySize = MAGNITUDE(y);
+    float stepX = xSize * step / (ySize + xSize);
+    float stepY = ySize * step / (ySize + xSize);
+    if (stepX > MAGNITUDE(x))
+        stepX = MAGNITUDE(x);
+    if (place.GetX() > mUnknown208)
+        stepX = -stepX;
+    if (stepY > MAGNITUDE(y))
+        stepY = MAGNITUDE(y);
+    if (place.GetY() > mUnknown20c)
+        stepY = -stepY;
+    place.SetX(place.GetX() + stepX);
+    place.SetY(place.GetY() + stepY);
+    EEWorld::DAT_00918300.mCamera.FUN_0051ec85(place, false, true);
+}
+
+// Looks whether the texts that were read are this scenario's: mUnknown154 gets what is wrong
+S32 EEScenarioManager::FUN_005a506b(std::vector<UString> &names, U32 version, std::vector<UWideString> &texts)
+{
+    UWideString format;
+    UWideString line;
+    UWideString name;
+    U32 id;
+
+    mUnknown154.clear();
+    for (U32 i = 0; i < names.size(); i++) {
+        if (mMedia.FUN_005b5772(names[i], version) == keseOK)
+            continue;
+        if (FUN_005a446f(names[i], version, id, name) == keseOK) {
+            EESMEffect *effect = FUN_005a3055(id);
+            if (effect != NULL) {
+                if ((effect->mKind == kEffectText
+                     && (effect->mTextAction == 1 || effect->mTextAction == 2 || effect->mTextAction == 3))
+                    || (effect->mKind == kEffectObject && effect->mObjectAction == kNamesObject)) {
+                    if (name != effect->mName) {
+                        gResource->GetString(kTextEffectRenamed, format);
+                        sprintf(line, format, (const char *)names[i], (const char *)effect->mName);
+                        mUnknown154.push_back(line);
+                    }
+                } else {
+                    gResource->GetString(kTextEffectWithoutText, format);
+                    sprintf(line, format, (const char *)names[i]);
+                    mUnknown154.push_back(line);
+                }
+            } else {
+                gResource->GetString(kTextNoEffect, format);
+                sprintf(line, format, id, (const char *)names[i]);
+                mUnknown154.push_back(line);
+            }
+        } else if (FUN_005a43eb(names[i], version, id, name) == keseOK) {
+            EESMCondition *condition = FUN_005a3019(id);
+            if (condition != NULL) {
+                if (condition->mKind == kConditionChat) {
+                    if (name != condition->mName) {
+                        gResource->GetString(kTextConditionRenamed, format);
+                        sprintf(line, format, (const char *)names[i], (const char *)condition->mName);
+                        mUnknown154.push_back(line);
+                    }
+                } else {
+                    gResource->GetString(kTextConditionWithoutText, format);
+                    sprintf(line, format, (const char *)names[i]);
+                    mUnknown154.push_back(line);
+                }
+            } else {
+                gResource->GetString(kTextNoCondition, format);
+                sprintf(line, format, id, (const char *)names[i]);
+                mUnknown154.push_back(line);
+            }
+        } else if (FUN_005a4546(names[i], version, id, name) == keseOK) {
+            if (id == 0 || id >= EEWorld::DAT_00918300.mPlayerCount) {
+                gResource->GetString(kTextNoPlayer, format);
+                sprintf(line, format, id);
+                mUnknown154.push_back(line);
+            }
+        } else {
+            gResource->GetString(kTextNoLabel, format);
+            sprintf(line, format, (const char *)names[i]);
+            mUnknown154.push_back(line);
+        }
+    }
+    SPEND4(names);
+    return mUnknown154.size() > 0 ? 9 : keseOK;
 }

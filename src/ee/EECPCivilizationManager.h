@@ -59,6 +59,9 @@ public:
     void FUN_0046e51e();                                    // chooses a settlement to fill up
     void FUN_0046e817();                                    // chooses a town centre to
 
+    void SetMost(S32 building, S32 number) { mMost[building] = number; }            // these two (our names)
+    void SetPerUnits(S32 building, S32 number) { mPerUnits[building] = number; }
+
     // These by the kind of building: its class, or the first of its epochs'.
     std::map<S32, S32> mUnitCounts;                 // 4    how many units it has that count for it
     std::map<S32, S32> mMost;                       // 10   it wants at most as many, 0 for no limit

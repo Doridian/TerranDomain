@@ -40,7 +40,7 @@ public:
     virtual void FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where, bool, bool isAnswering, bool, bool, bool);
 
     void FUN_0046fcf9();
-    void FUN_0046fd01(S32, S32);
+    void FUN_0046fd01(EEPlayer *other, S32);
     void FUN_0046fd28(EEComplexUnit *unit, bool);
     bool FUN_00470823(EEUnitClass *unitClass);              // whether its units can fight
     S32 FUN_004708a1(U32 major, U32 minor, FSFile &file);   // loads it

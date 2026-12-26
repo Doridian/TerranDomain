@@ -513,6 +513,7 @@ public:
         mUnknown1e4 = NULL;
     }
     void FUN_005e7c72(U32 frame);
+    S32 GetUnknowncc(S32 index) { return mUnknowncc[index]; }        // (our name)
     void FUN_005e7ca3(S32 index, S32 value) { mUnknowncc[index] = value; }
     void FUN_005e85f1(EEComplexUnit *unit);                         // one more of mUnknownb4
     void FUN_005e8651(EEUnit *unit);                                // it can't get to a unit

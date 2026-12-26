@@ -78,6 +78,7 @@ extern U32 DAT_00919448;                // the option for what's transparent
 extern bool DAT_00919452;               // the camera goes and sees farther
 extern bool DAT_00919453;               // the clouds are shown
 extern bool DAT_00919454;               // and shadows
+extern float DAT_009193a8;              // how fast the view scrolls (EEAScroll)
 extern bool DAT_00919462;               // units have light and shade
 extern float DAT_009193c0;              // how far the fog begins before the end of the view
 extern U32 DAT_009193f8;                // the screen's height in pixels

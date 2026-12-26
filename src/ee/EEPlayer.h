@@ -87,7 +87,7 @@ public:
     virtual S32 FUN_00555e93(bool, bool);
     // whether it can have a technology; text says why not
     virtual bool FUN_0055574d(S32 technology, S32, S32, bool, S32, UWideString *text);
-    virtual void FUN_0043033e(S32, S32);
+    virtual void FUN_0043033e(EEPlayer *other, S32);
     virtual void FUN_00555b7d();                                    // deletes its herds
     virtual void FUN_004306e8();
     virtual void FUN_00555bc6();                                    // deletes its towns
