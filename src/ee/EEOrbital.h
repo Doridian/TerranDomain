@@ -11,8 +11,10 @@ class GEModel;
 class EEOrbital {
 public:
     EEOrbital(GEModel *model)
-        : mModel(NULL), mSpeed(0.0f), mAngle(0.0f)
     {
+        mModel = NULL;
+        mSpeed = 0.0f;
+        mAngle = 0.0f;
         FUN_005f8e8a(model);
     }
     EEOrbital(const EEOrbital &other)

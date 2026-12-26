@@ -3,12 +3,39 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GEModel.h"
+#include "../lle/GEModelManager.h"
 #include "../lle/GETexture.h"
+#include "../lle/GETextureManager.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
 #include "EEOrbital.h"
 #include "EESoundObject.h"
 #include "EEWheel.h"
+#include "EmpireEarth.h"
+#include "MinMax.h"
+
+const U32 kDamageTrailCount = 70;
+const U32 kSharedMapCount = kAnimationCount + 1;    // and an empty one for the animations with a model of no name
+const U32 kLeastFramesToShare = 4;
+
+// what parts and points of models and materials are called
+const char kTurretName[] = "turret_";
+const char kPlayerColorName[] = "player color";
+const char kAttackPointName[] = "attack";
+const char kWeaponMountName[] = "weapon_mount";
+const char kStatusBarPointName[] = "status bar";
+// by the kind of an effect: the points that it starts from
+const char kEffectPointNames[kDamageTrailCount][64] = {
+    "damage_trail", "2ddebris", "invalid", "exhaust_trail", "2dexplosion", "2dfire", "impact", "impact",
+    "invalid", "weapon_mount", "invalid", "damage_trail", "water_splash", "light", "invalid", "invalid",
+    "invalid", "invalid", "blast_wave", "invalid", "invalid", "invalid", "winter_breath", "invalid",
+    "2dexplosion", "3ddebris", "invalid", "exhaust_trail", "3dexplosion", "3dfire", "weapon_mount",
+    "weapon_mount", "terrain_deformation", "weapon_mount", "water_ripple", "invalid", "invalid", "invalid",
+    "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
+    "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
+    "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid",
+    "invalid", "invalid", "invalid", "invalid", "invalid"
+};
 
 std::vector<EEGraphicObject *> EEGraphicObject::DAT_008d1d68;
 Class_004cfb95 EEGraphicObject::DAT_008d1d50;
@@ -143,6 +170,41 @@ void EEGraphicObject::DeleteAll()
     for (U32 i = 0; i < DAT_008d1d68.size(); i++)
         delete DAT_008d1d68[i];
     DAT_008d1d68.resize(0);
+}
+
+void EEGraphicObject::FUN_004d1ad4(GEModel *model, const GETransformation &parent)
+{
+    GE3DPoint origin;
+    GE3DPoint location;
+    GEVector forward(0.0f, 1.0f, 0.0f);             // nothing uses what becomes of it
+    GEVector direction;
+
+    if (model != NULL) {
+        GETransformation place(false);
+
+        parent.Apply(model->GetInternalTransform(0), place);
+        place.Apply(forward, direction);
+        if (model->GetName().Equals(kTurretName, strlen(kTurretName))) {
+            place.Apply(origin, location);
+
+            Turret_004d3cca *turret = new Turret_004d3cca(location, place, model);
+
+            mTurrets.push_back(turret);
+        } else if (EEOrbital::FUN_005f8e3f(model)) {
+            EEOrbital *orbital = new EEOrbital(model);
+
+            mOrbitals.push_back(orbital);
+        } else if (EEWheel::FUN_0062890f(model)) {
+            EEWheel *wheel = new EEWheel(model);
+
+            mWheels.push_back(wheel);
+        }
+
+        U32 count = model->GetSubModelCount();
+
+        for (U32 i = 0; i < count; i++)
+            FUN_004d1ad4(model->GetSubModel(i), place);
+    }
 }
 
 void EEGraphicObject::FUN_004d1f02(FSFileSpec &file)
@@ -450,6 +512,248 @@ S32 EEGraphicObject::FUN_004d2979(GEModel *model, U32 &index)
         }
     }
     return result;
+}
+
+S32 EEGraphicObject::FUN_004d29bc()
+{
+    GETransformation transformation;
+    GETextureDescription otherDescription;
+    GETextureDescription description;
+
+    otherDescription.mIs3DRenderable = false;
+    otherDescription.mIsTransparencyEnabled = false;
+    otherDescription.mPixelDepth = DAT_00919434;
+    otherDescription.mMipLevelsToDrop = 0;
+    otherDescription.mVolatility = 1;
+    otherDescription.mFrameFormat = 0;
+    otherDescription.mHasAlpha = true;
+    otherDescription.mCreateMIPMaps = true;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mPixelDepth = DAT_00919434;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mHasAlpha = mField_2b0;
+    description.mCreateMIPMaps = true;
+
+    GEModel::FrameMap sharedFrames[kSharedMapCount];
+    GEModel::FrameMap noSharedFrames;
+    std::map<UString, U32> files;                   // which of the maps above is a file's
+    std::map<UString, U32>::iterator file;
+    S32 result = keseOK;
+    U32 fileCount = 0;
+    U32 i;
+    U32 shared;
+
+    DAT_008d1d50.Enter();
+    if (mReferenceCount == 0) {
+        mReferenceCount = 1;
+        mIsLoading = true;
+        DAT_008d1d50.Leave();
+        // every second frame of a long animation is made from those beside it
+        for (i = 0; i < kAnimationCount; i++) {
+            if ((U32)mFrameCounts[i] > kLeastFramesToShare && mField_78[i]) {
+                if (mModelFiles[i] != NULL && mModelFiles[i]->GetLength() > 0) {
+                    file = files.find(*mModelFiles[i]);
+                    if (file == files.end()) {
+                        files.insert(std::pair<UString, U32>(*mModelFiles[i], fileCount));
+                        shared = fileCount;
+                        fileCount++;
+                    } else {
+                        shared = file->second;
+                    }
+                } else {
+                    shared = kAnimationCount;
+                }
+                if ((mFrameCounts[i] & 1) == 0) {
+                    for (U32 frame = mFirstFrames[i]; frame <= (U32)mLastFrames[i]; frame++) {
+                        if ((unsigned char)((frame - mFirstFrames[i]) & 1) == 1) {
+                            if (frame != mLastFrames[i])
+                                sharedFrames[shared].insert(std::pair<const U32, S32>(frame, -1));
+                            else
+                                sharedFrames[shared].insert(std::pair<const U32, S32>(frame - 1, 1));
+                        }
+                    }
+                } else {
+                    for (U32 frame = mFirstFrames[i]; frame <= (U32)mLastFrames[i]; frame++) {
+                        if ((unsigned char)((frame - mFirstFrames[i]) & 1) == 1)
+                            sharedFrames[shared].insert(std::pair<const U32, S32>(frame, -1));
+                    }
+                }
+            }
+        }
+        if (mModel == NULL && mModelFile != NULL && mModelFile->GetLength() > 0) {
+            mModel = gModelManager->LoadModel(*mModelFile, sharedFrames[kAnimationCount]);
+            if (mModel != NULL)
+                mModel->Reference();
+        }
+        if (mOtherModel == NULL && mOtherModelFile != NULL && mOtherModelFile->GetLength() > 0) {
+            mOtherModel = gModelManager->LoadModel(*mOtherModelFile, noSharedFrames);
+            if (mOtherModel != NULL)
+                mOtherModel->Reference();
+            else
+                result = 9;
+        }
+        description.mCreateMIPMaps = mField_2c8;
+        description.mMipLevelsToDrop = mField_2c0 + DAT_00919414;
+        if (description.mMipLevelsToDrop >= mField_2c4)
+            description.mMipLevelsToDrop = mField_2c4;
+        otherDescription.mMipLevelsToDrop = 0;
+        otherDescription.mCreateMIPMaps = true;
+        if (mTextureFile != NULL)
+            FUN_004d2ed8(*mTextureFile, mTexture, description, mField_6c);
+        if (mOtherTextureFile != NULL)
+            FUN_004d2ed8(*mOtherTextureFile, mOtherTexture, otherDescription, mField_6c);
+        for (i = 0; i < kAnimationCount; i++) {
+            if (mTextureFiles[i] != NULL && mTextureFiles[i]->GetLength() > 0) {
+                FUN_004d2ed8(*mTextureFiles[i], mTextures[i], description, mField_6c);
+            } else if (mTexture != NULL) {
+                mTexture->Reference();
+                mTextures[i] = mTexture;
+            }
+            if (mModelFiles[i] != NULL && mModelFiles[i]->GetLength() > 0) {
+                if ((U32)mFrameCounts[i] > kLeastFramesToShare && mField_78[i]) {
+                    file = files.find(*mModelFiles[i]);
+                    mModels[i] = gModelManager->LoadModel(*mModelFiles[i], sharedFrames[file->second]);
+                } else {
+                    mModels[i] = gModelManager->LoadModel(*mModelFiles[i], noSharedFrames);
+                }
+                if (mModels[i] != NULL)
+                    mModels[i]->Reference();
+                else
+                    result = 9;
+            } else if (mModel != NULL) {
+                mModel->Reference();
+                mModels[i] = mModel;
+            } else {
+                mModels[i] = NULL;
+            }
+            if (mModels[i] != NULL)
+                FUN_004d2f81(i, mModels[i], transformation);
+        }
+        for (i = 0; i < kAnimationCount; i++) {
+            if (mSounds[i] != NULL)
+                mSounds[i]->FUN_004d49a6();
+            if (mOtherSounds[i] != NULL)
+                mOtherSounds[i]->FUN_004d49a6();
+        }
+        if (mModel != NULL)
+            FUN_004d1ad4(mModel, transformation);
+        DAT_008d1d50.Enter();
+        mIsLoading = false;
+    } else {
+        mReferenceCount++;
+        DAT_008d1d50.Leave();
+        while (mIsLoading == true)
+            Sleep(1);
+        DAT_008d1d50.Enter();
+    }
+    DAT_008d1d50.Leave();
+    return result;
+}
+
+void EEGraphicObject::FUN_004d2ed8(const UString &file, GETexture *&texture, const GETextureDescription &description, U32)
+{
+    if (texture == NULL && file.GetLength() > 0) {
+        texture = gTextureManager->LoadTexture(file, description);
+        if (texture != NULL) {
+            texture->Reference();
+            texture->SetStageAlphaMode(kStageModulate, kAllStages);
+            texture->SetStageColorMode(kStageModulate, kAllStages);
+            texture->SetStageMinFilterMode(kFilterLinear, kAllStages);
+            texture->SetStageMagFilterMode(kFilterLinear, kAllStages);
+            texture->SetStageMipMapBias(mField_2bc, kAllStages);
+            texture->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
+            if (DAT_00919459)
+                texture->SetStageMipFilterMode(kFilterBest, kAllStages);
+            else
+                texture->SetStageMipFilterMode(kFilterLinear, kAllStages);
+        }
+    }
+}
+
+void EEGraphicObject::FUN_004d2f81(U32 animation, GEModel *model, const GETransformation &parent)
+{
+    U32 count = model->GetSubModelCount();
+    U32 pointCount = model->GetTagPointCount();
+    bool isFound = false;
+    GE3DPoint top;
+    GE3DPoint place;
+    GETransformation transformation(false);
+    GEModel *root = model;
+    GEModel *above;
+    PlayerColorMaterials_004d38ef *materials;
+    U32 i;
+
+    parent.Apply(model->GetInternalTransform(0), transformation);
+    above = model->GetParentModel();
+    while (above != NULL) {
+        root = above;
+        above = above->GetParentModel();
+    }
+    for (i = 0; i < pointCount; i++) {
+        if (root != mModels[0] || animation > 0) {
+            for (U32 trail = 0; trail < kDamageTrailCount; trail++) {
+                U32 length = strlen(kEffectPointNames[trail]);
+
+                if (length > 0 && model->GetTagPointName(i).Equals(kEffectPointNames[trail], length)) {
+                    ModelPointsMap *trails;
+                    ModelPoints_00570597 *points;
+                    std::map<U32, ModelPointsMap *>::iterator models = mDamageTrails.find(trail);
+
+                    if (models == mDamageTrails.end()) {
+                        trails = new ModelPointsMap;
+                        mDamageTrails.insert(std::pair<const U32, ModelPointsMap *>(trail, trails));
+                    } else {
+                        trails = models->second;
+                    }
+
+                    ModelPointsMap::iterator found = trails->find(root);
+
+                    if (found == trails->end()) {
+                        points = new ModelPoints_00570597;
+                        trails->insert(std::pair<GEModel *const, ModelPoints_00570597 *>(root, points));
+                    } else {
+                        points = found->second;
+                    }
+                    points->FUN_004d3c73(model, i);
+                }
+            }
+        }
+        if (model->GetTagPointName(i).Equals(kWeaponMountName, strlen(kWeaponMountName))) {
+            if (mWeaponMounts[animation] == NULL)
+                mWeaponMounts[animation] = new ModelPoints_00570597;
+            mWeaponMounts[animation]->FUN_004d3c73(model, i);
+        }
+        if (model->GetTagPointName(i).Equals(kAttackPointName, strlen(kAttackPointName))) {
+            transformation.Apply(model->GetTagPoint(i, 0), mAttackPoint);
+            if ((U32)mLastFrames[5] < model->GetFrameCount())
+                transformation.Apply(model->GetTagPoint(i, mLastFrames[5]), mLastAttackPoint);
+        }
+        if (model->GetTagPointName(i).Equals(kStatusBarPointName, strlen(kStatusBarPointName))) {
+            transformation.Apply(model->GetTagPoint(i, 0), mStatusBarPoint);
+            isFound = true;
+        }
+    }
+    if (!isFound) {
+        top.SetZ(model->GetBoundingBox(0).GetTopRightBack().GetZ());
+        transformation.Apply(top, place);
+        mStatusBarPoint.SetZ(EE_MAX(mStatusBarPoint.GetZ(), place.GetZ()));
+    }
+    isFound = false;
+    for (i = 0; i < model->GetMaterialCount(); i++) {
+        if (model->GetMaterial(i)->GetName() == kPlayerColorName) {
+            if (!isFound) {
+                isFound = true;
+                materials = new PlayerColorMaterials_004d38ef(model);
+                mPlayerColors[animation].push_back(materials);
+            }
+            mPlayerColors[animation][mPlayerColors[animation].size() - 1]->mMaterials.push_back(i);
+        }
+    }
+    for (i = 0; i < count; i++)
+        FUN_004d2f81(animation, model->GetSubModel(i), transformation);
 }
 
 void EEGraphicObject::FUN_004d33c5(const GEColor &color, U32 animation)

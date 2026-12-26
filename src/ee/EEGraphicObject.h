@@ -21,6 +21,7 @@ class GEColor;
 class GEModel;
 class GETexture;
 struct DbGraphicRow;
+struct GETextureDescription;
 
 const U32 kAnimationCount = 14;
 
@@ -141,6 +142,11 @@ public:
     volatile bool mIsLoading;                       // another thread is at it
 
 private:
+    void FUN_004d1ad4(GEModel *model, const GETransformation &parent);  // finds its turrets, orbitals and wheels
+    // loads a texture; the last isn't used
+    void FUN_004d2ed8(const UString &file, GETexture *&texture, const GETextureDescription &description, U32);
+    void FUN_004d2f81(U32 animation, GEModel *model, const GETransformation &parent);   // finds points and materials
+
     static std::vector<EEGraphicObject *> DAT_008d1d68;
     static Class_004cfb95 DAT_008d1d50;
     // four that something else makes and deletes: 005b9fe0
