@@ -2,6 +2,7 @@
 
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
+#include "../lle/UString.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
 #include "EEButtonObject.h"
@@ -9,6 +10,8 @@
 #include "EEGameVariant.h"
 #include "EEPlayer.h"
 #include "EEWorld.h"
+
+static const UString DAT_00941018("EETechTreeEpoch-EpochsCurrentSOL");      // not used either
 
 EETechTreeEpoch::EETechTreeEpoch()
     : mField_fc(0), mField_100(0), mCurrentSOL(0), mField_f8(0), mUnknown50(false)

@@ -5,6 +5,7 @@
 
 EEEvent EEEvent::DAT_0093b1b8[kEventCount];
 DbEffectRow DAT_00919e70[kEffectCount];
+bool DAT_008af394 = true;
 
 EEEvent::EEEvent()
     : mEffects(NULL), mEffectCount(0), mValue(0)

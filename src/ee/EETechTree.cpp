@@ -3,8 +3,10 @@
 #include "../lle/ESChecksum.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
+#include "../lle/UString.h"
 #include "EEEvent.h"
 #include "EEPlayer.h"
+#include "EETechTreeUpgrades.h"
 #include "EEUIManager.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
@@ -12,25 +14,17 @@
 
 #include <algorithm>
 
-// The technologies that change a unit or building, by the kind of effect.
-struct Upgrades_005bca73 {
-    Upgrades_005bca73() : mObsoleteBy(kNoTechnology) {}
-
-    std::vector<S32> mGraphics;
-    std::vector<S32> mSounds15;
-    std::vector<S32> mSounds20;
-    std::vector<S32> mSounds16;
-    std::vector<S32> mSounds17;
-    std::vector<S32> mSounds18;
-    std::vector<S32> mSounds21;
-    S32 mObsoleteBy;                                // what makes the one that makes it obsolete
-};
-
-ASSERT_SIZE(Upgrades_005bca73, 0x74);
+// The names of a tree's fields in a save by names. Nothing uses them.
+static const UString DAT_00941000("EETechTree-NumEpochs");
+static const UString DAT_00940fe8("EETechTree-NumTechIDs");
+static const UString DAT_00940fd8("EETechTree-TechNodeID");
+static const UString DAT_00940fc8("EETechTree-NodeIsResearched");
+static const UString DAT_00940fb8("EETechTree-NodeIsObsolete");
+static const UString DAT_00940fa8("EETechTree-CurrentEpoch");
+static const UString DAT_00940f98("EETechTree-StartEpoch");
+static const UString DAT_00940f88("EETechTree-EndEpoch");
 
 static std::map<U32, Upgrades_005bca73> DAT_00940f78;
-
-bool DAT_008af394 = true;                           // false while it goes to an epoch at once: units aren't replaced
 
 bool EETechTree::GetTechIDState(S32 id, bool &isResearched, bool &isObsolete, bool &isObsoleteInEditor)
 {

@@ -56,6 +56,8 @@ enum EEEffectType {
 
 class EEPlayer;
 
+extern bool DAT_008af394;               // false while a tree goes to an epoch at once
+
 // A technology's event for a player, by his number unless he is given; all its effects.
 S32 FUN_005ba072(S32 event, U32 player, S32 technology, EEPlayer *who);
 

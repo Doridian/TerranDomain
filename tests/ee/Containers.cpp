@@ -6,6 +6,7 @@
 #include "../../src/lle/GE3DPoint.h"
 #include "../../src/ee/EEComplexUnit.h"
 #include "../../src/ee/EEGraphicObject.h"
+#include "../../src/ee/EETechTreeUpgrades.h"
 #include "../../src/ee/EEUnitSet.h"
 #include "../../src/ee/RTSMap.h"
 
@@ -32,6 +33,12 @@ typedef std::pair<const U32, GE3DPoint> LocationPair;
 typedef std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> > LocationTree;
 template class std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> >;
 void LocationTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+// what upgrades each unit
+typedef std::pair<const U32, Upgrades_005bca73> UpgradesPair;
+typedef std::tree<U32, UpgradesPair, std::less<U32>, std::allocator<UpgradesPair> > UpgradesTree;
+template class std::tree<U32, UpgradesPair, std::less<U32>, std::allocator<UpgradesPair> >;
+void UpgradesTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<EEPlayer *>;
 template class std::vector<EEComplexUnit *>;
 template class std::vector<EEAreaEffect *>;
