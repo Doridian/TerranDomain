@@ -153,6 +153,31 @@
 004d711a	func	??_GEEWorldTable@@UAEPAXI@Z	slot 0 of its vtable 0082ab14: the deleting destructor VC6 makes
 0050fe16	func	RTSGraphics::Main	passed to TSScheduler::CreateThread in 0050fc0d, whose check at 0050fd46 names it
 005110fe	func	RTSMousePointer::Main	passed to TSScheduler::CreateThread in 00510fdf, whose check at 00511073 names it
+005112d5	func	??0EEMap@@QAE@XZ	sets EEMap's vtables, has no parameter
+0051136a	func	??0EEMap@@QAE@JJKJ@Z	sets EEMap's vtables, has four
+0051163a	func	??_EEETile@@UAEPAXI@Z	in EETile's vtable, with the loop over an array of them, 40 bytes each
+005139bc	func	?push_back@?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@QAEXABVGEColor@@@Z	called by EEMap 0051371f with the 16 bytes of a GEColor
+005139e8	func	??0?$RTSRegionTable@PAVEEComplexUnit@@@@QAE@PAVRTSMap@@J@Z	RTTI of the vtable it sets
+00513a88	func	??_G?$RTSRegionTable@PAVEEComplexUnit@@@@UAEPAXI@Z	slot 0 of the vtable with that name in the RTTI
+00513aa4	func	??1?$RTSRegionTable@PAVEEComplexUnit@@@@UAE@XZ	RTTI of the vtable it sets
+00513ac4	func	?Load@EEMap@@WBIBHAI@AEJKKPAVFSFile@@@Z	slot of EEMap's second vtable (FSPersistent's at 181708), jumps to Load
+00513acf	func	?Save@EEMap@@WBIBHAI@AEJKKPAVFSFile@@@Z	slot of EEMap's second vtable (FSPersistent's at 181708), jumps to Save
+00513b40	func	??_GEEEffectsTable@@UAEPAXI@Z	slot 0 of the vtable with that name in the RTTI
+00513c4c	func	??1?$RTSRegionTable@PAVEEEffect@@@@UAE@XZ	RTTI of the vtable it sets
+00513c61	func	??_G?$RTSRegionTable@PAVEEEffect@@@@UAEPAXI@Z	slot 0 of the vtable with that name in the RTTI
+00513c7d	func	??0?$RTSRegionTable@PAVEEEffect@@@@QAE@PAVRTSMap@@J@Z	RTTI of the vtable it sets
+005170c4	func	??0?$UMemoryPool@VEETUnitList@@@@QAE@XZ	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+0051712a	func	?Delete@?$UMemoryPool@VEETUnitList@@@@QAEXPAVEETUnitList@@@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+0051718d	func	?DumpStats@?$UMemoryPool@VEETUnitList@@@@QAEX_N@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+005171f0	func	?New@?$UMemoryPool@VEETUnitList@@@@QAEPAVEETUnitList@@XZ	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+005172df	func	?SetSize@?$UMemoryPool@VEETUnitList@@@@QAE_NKKK@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+005173ec	func	??0?$UMemoryPoolChunk@VEETUnitList@@@@QAE@K@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+0051746d	func	??_EEETUnitList@@UAEPAXI@Z	in its vtable, with the loop over an array of them, 12 bytes each
+005174dd	func	?Grow@?$UMemoryPool@VEETUnitList@@@@AAE_NXZ	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+00517550	func	??_GRTSTUnitList@@UAEPAXI@Z	in its vtable 0082c5ec
+00517579	func	??_G?$UMemoryPool@VEETUnitList@@@@UAEPAXI@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
+00519668	func	?clear@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAEXXZ	the vector of RTSMap's rectangles to show, 20 bytes each (mCriticalSectionForColoredRectangles guards it)
+00519777	func	??4RTSColoredRectangle@@QAEAAU0@ABU0@@Z	the vector of RTSMap's rectangles to show, 20 bytes each (mCriticalSectionForColoredRectangles guards it)
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import

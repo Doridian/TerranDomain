@@ -205,7 +205,6 @@ static void MakeCase(Test &t)
         thing->mUnknown270 = t.Random(1, 4);
         RTSTile *tile = sTiles[thing->mTileY * kSize + thing->mTileX];
         sNodes[i].mUnit = thing;
-        sNodes[i].mPrevious = NULL;
         sNodes[i].mNext = tile->mFirstUnit;
         tile->mFirstUnit = &sNodes[i];
     }

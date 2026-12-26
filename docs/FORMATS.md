@@ -528,7 +528,8 @@ ee:518b88, lle:1003f4dd).
 | each corner | f32 height, u8 colour | |
 | | u32, handed on with the water (`field_17c6dc`): 0 in 17 files, a large number in the others | |
 | default terrain | u32, a row of `dbterrain` | ee:5138c9 |
-| | two u32, 0 everywhere | |
+| flags | u32, 0 everywhere: 1 islands, 2 no sea ([MAP.md](MAP.md)) | |
+| cliffs | u32, a row of `dbcliffterrain`: 0 everywhere | |
 
 - **The heights that count are the corners'.** Water stands at height 0: a
   corner below it is under water. A tile's own height is the mean of its

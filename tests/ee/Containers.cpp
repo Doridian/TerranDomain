@@ -7,6 +7,7 @@
 #include "../../src/ee/EEComplexUnit.h"
 #include "../../src/ee/EEGraphicObject.h"
 #include "../../src/ee/EEUnitSet.h"
+#include "../../src/ee/RTSMap.h"
 
 template class std::set<U32>;
 template class std::tree<U32, U32, std::less<U32>, std::allocator<U32> >;
@@ -42,3 +43,8 @@ template class std::vector<EEWheel *>;
 template class std::vector<GE3DPoint>;
 template class std::deque<EEUnitGoal *>;
 template class std::deque<EEWaypoint>;
+// an edge has no default constructor, which the whole class would need
+void InstantiateAreaEdges(std::vector<RTSAreaEdge<S32> > &edges, const RTSAreaEdge<S32> &edge)
+{
+    edges.insert(edges.end(), 1, edge);
+}

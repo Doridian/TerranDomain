@@ -2,13 +2,16 @@
 
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
+#include "../lle/GETerrainMesh.h"
 #include "../lle/GETexture.h"
+#include "../lle/GETextureSet.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
 #include "EEButtonObject.h"
 #include "EEUnitClass.h"
 
 #include <string.h>
+#include <windows.h>
 
 std::vector<EETerrainTable *> EETerrainTable::DAT_008d1fd8;
 Class_004cfb95 EETerrainTable::DAT_008d1fb8;
@@ -121,6 +124,31 @@ void EETerrainTable::FUN_004d5723(FSFileSpec &file)
     }
 }
 
+void EETerrainTable::FUN_004d579a(GETerrainMesh &mesh)
+{
+    DAT_008d1fb8.Enter();
+    if (mReferenceCount == 0) {
+        mReferenceCount = 1;
+        mIsLoading = true;
+        DAT_008d1fb8.Leave();
+        FUN_004d5934();
+        DAT_008d1fb8.Enter();
+        GETextureSet *textures = mesh.GetRegisteredTextureSet(mUnknown40);
+        for (S32 y = 0; y < mTexturesHigh; y++) {
+            for (S32 x = 0; x < mTexturesWide; x++)
+                textures->SetTexture(mTexturesWide - x - 1, y, mTextures[mTexturesWide * y + x]);
+        }
+        mIsLoading = false;
+    } else {
+        mReferenceCount++;
+        DAT_008d1fb8.Leave();
+        while (mIsLoading == true)
+            Sleep(1);
+        DAT_008d1fb8.Enter();
+    }
+    DAT_008d1fb8.Leave();
+}
+
 void EETerrainTable::FUN_004d5934()
 {
     UString name;
@@ -133,6 +161,20 @@ void EETerrainTable::FUN_004d5934()
         sprintf(name, "%s_%d", (const char *)mTextureName, number);
         mTextures[i++] = FUN_004d586f(name);
     }
+}
+
+void EETerrainTable::FUN_004d5a54(GETextureSet *textures)
+{
+    while (mIsLoading == true)
+        Sleep(1);
+    DAT_008d1fb8.Enter();
+    if (mReferenceCount > 0) {
+        for (S32 y = 0; y < mTexturesHigh; y++) {
+            for (S32 x = 0; x < mTexturesWide; x++)
+                textures->SetTexture(mTexturesWide - x - 1, y, mTextures[mTexturesWide * y + x]);
+        }
+    }
+    DAT_008d1fb8.Leave();
 }
 
 void EETerrainTable::FUN_004d59af()
@@ -152,6 +194,31 @@ void EETerrainTable::FUN_004d59af()
             }
         }
     }
+}
+
+void EETerrainTable::FUN_004d5acb(GETerrainMesh &mesh)
+{
+    while (mIsLoading == true)
+        Sleep(1);
+    DAT_008d1fb8.Enter();
+    if (mReferenceCount == 1) {
+        mReferenceCount = 0;
+        GETextureSet *textures = mesh.GetRegisteredTextureSet(mUnknown40);
+        for (S32 y = 0; y < mTexturesHigh; y++) {
+            for (S32 x = 0; x < mTexturesWide; x++)
+                textures->SetTexture(x, y, NULL);
+        }
+        U32 count = mTexturesWide * mTexturesHigh;
+        for (U32 i = 0; i < count; i++) {
+            mTextures[i]->Dereference();
+            mTextures[i] = NULL;
+        }
+        delete[] mTextures;
+        mTextures = NULL;
+    } else if (mReferenceCount > 0) {
+        mReferenceCount--;
+    }
+    DAT_008d1fb8.Leave();
 }
 
 void EETerrainTable::FUN_004d5b81()

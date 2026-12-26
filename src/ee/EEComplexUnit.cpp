@@ -345,7 +345,7 @@ void EEComplexUnit::FUN_005e8bac(const GE3DPoint &location, bool evenOffTheMap)
         isGood = !map->IsOnEdge(x, y);
     } else {
         if (tile == NULL)
-            map->FUN_005185ca(location, x, y);
+            map->GetClosestTile(location, x, y);
         isGood = true;
     }
     if (isGood) {

@@ -180,3 +180,5 @@ which multiplayer between the original and a port would have to keep.
 | ee:0048d0a2 (`EECPResourceManager`, shares out the gatherers) | The number of deposits isn't set back between stone, gold and iron, so the limit for gold counts the stone too, and that for iron all three | code |
 | ee:0048bba8 (`EECPResourceManager`, finds a forage bush) | At the first bush on a tile it hasn't explored it stops looking, instead of trying the next area | code |
 | ee:0048c760 (`EECPResourceManager`, units become others) | For the new unit it asks whose the old one is, even when there's no old one | code |
+| ee:00511de6 (the map's part of the checksum) | At the end of a row of 64 by 64 squares it goes on at (y + 64) * (x + 64) instead of the next row's start, so from then on the squares lie askew and parts of the map are never compared. All machines do the same | code |
+| ee:0051241d (`EEMap::Load`) | Loses the error of the tiles' part (`RTSMap::Load`): the next read's result takes its place | code |

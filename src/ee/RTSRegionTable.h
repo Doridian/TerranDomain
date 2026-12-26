@@ -3,8 +3,12 @@
 #ifndef EE_RTSREGIONTABLE_H
 #define EE_RTSREGIONTABLE_H
 
+#include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/U2DPoint.h"
 #include "../lle/U2DRectangle.h"
+#include "../lle/UMath.h"
+#include "RTSMap.h"
 
 #include <vector>
 
@@ -30,7 +34,16 @@ EEComplexUnit *&RTSRegion<EEComplexUnit *>::FUN_00492969(S32 index);
 template <class T>
 class RTSRegionTable {
 public:
-    virtual ~RTSRegionTable();
+    RTSRegionTable(RTSMap *map, S32 tilesPerRegion)
+    {
+        U32 width = UMCeilUnsigned((float)map->mSize / tilesPerRegion);
+        mWidth = width;
+        mHeight = width;
+        mTilesPerRegion = tilesPerRegion;
+        mTilesInRegion = tilesPerRegion * tilesPerRegion;
+        mRegions = new RTSRegion<T>[mWidth * mHeight];
+    }
+    virtual ~RTSRegionTable() { delete[] mRegions; }
 
     U2DPoint<S32> GetRegion(S32 x, S32 y) const { return U2DPoint<S32>(x / mTilesPerRegion, y / mTilesPerRegion); }
 

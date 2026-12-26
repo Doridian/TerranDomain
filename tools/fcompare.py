@@ -310,6 +310,8 @@ class Exe:
     def place(self, symbol: str) -> int | None:
         """The original's address of a function of ours by its symbol, or None."""
         name = plain(symbol)
+        if symbol.startswith("??_G") and "??_E" + symbol[4:] in self.functions:
+            return None     # the linker took the one with the loop for arrays, from another object
         for a in (self.exported.get(key(symbol)), self.functions.get(symbol), self.functions.get(name),
                   self.overrides.address(name, symbol)):
             if a is not None:

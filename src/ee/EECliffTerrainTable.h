@@ -17,11 +17,17 @@ public:
     static S32 Create(FSFileSpec &file);
     static S32 DeleteAll();
     static U32 FUN_00513b94() { return DAT_008d1fc0.size(); }
+    S32 GetFirst() const { return mField_6c; }                          // (our name)
+    S32 GetLast() const { return mField_70; }                           // (our name)
+    static EECliffTerrainTable *GetRow(U32 index) { return DAT_008d1fc0[index]; }     // (our name)
+    static EECliffTerrainTable *Get(U32 index)                          // (our name)
+    {
+        return index < FUN_00513b94() ? DAT_008d1fc0[index] : NULL;
+    }
 
-private:
     UString mName;
-    S32 mField_6c;
-    S32 mField_70;
+    S32 mField_6c;                      // its terrains: the first row of dbterrain, for slopes that face -y
+    S32 mField_70;                      // and the last, for those that face +x; all of them for the rest
     S32 mField_74;
     bool mField_78;
 

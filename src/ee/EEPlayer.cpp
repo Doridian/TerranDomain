@@ -2290,7 +2290,7 @@ void EEPlayer::FUN_0055bc4e()
             RTSTile *tile = map->GetTile(x, y);
 
             if (tile != NULL)
-                map->GetTerrainMesh().SetTileReferenceCount(x, y, tile->GetSeenBy(mPlayerNumber));
+                map->GetTerrainMesh().SetTileReferenceCount(x, y, tile->FUN_0040f478(mPlayerNumber));
         }
 }
 

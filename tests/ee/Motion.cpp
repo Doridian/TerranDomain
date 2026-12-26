@@ -208,9 +208,9 @@ static void ReplaceOthers(Test &t)
     sUnitVirtuals[0x70 / 4] = (U32)Hit;
     sGoalVirtuals[0x28 / 4] = (U32)GoalPlace;
     Replace(*(U32 *)0x0082327c, MeshHeight);    // the imported GETerrainMesh::GetMeshZ
-    Replace(0x004c0201, GroundBelow);
+    Replace(t, "EEMap::FUN_004c0201", GroundBelow);
     Replace(0x004d5f2c, FamilyDamage);
-    Replace(0x0051200b, MiddleOfTile);
+    Replace(t, "EEMap::FUN_0051200b", MiddleOfTile);
     Replace(0x004fae07, NoteEffect);
     Replace(0x004fb842, NoteEffectAt);
     Replace(0x0062c7c8, MayStand);
@@ -236,9 +236,9 @@ static void MakeMovers(Test &t)
 
     MakeWorld(t);
     sMap->mTerrainMesh.mTileRows = sMeshRows;
-    sMap->mUnknown1816ec = t.Random(-1, 8);
-    sMap->mUnknown1816f0 = t.Random(8, 17);
-    sMap->mUnknown1816f4 = t.Random(2, 9);
+    sMap->mLeftEdge = t.Random(-1, 8);
+    sMap->mRightEdge = t.Random(8, 17);
+    sMap->mPlayableHeight = t.Random(2, 9);
     for (i = 0; i < kSize; i++) {
         sMeshRows[i].mTiles = sMeshTiles[i];
         sMeshRows[i].mStart = 0;

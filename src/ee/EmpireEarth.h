@@ -56,6 +56,7 @@ extern bool DAT_0091986c;
 extern bool DAT_009128cb;
 extern bool DAT_0091945d;               // options: Class_0051ae6a's
 extern bool DAT_00919465;               // and the weather
+extern bool DAT_00919461;               // the camera sees everything at one scale, not in perspective
 extern U32 DAT_008cf760;                // 0 as a game starts
 extern UString DAT_009139a8;            // whose campaigns: FUN_00675f8a's
 extern UWideString DAT_00919308;        // the name of the one who plays here

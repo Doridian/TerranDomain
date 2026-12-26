@@ -3,7 +3,7 @@
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
 100011c8	func	DllMain	the entry point calls it; it only returns TRUE
-100017e0	func	??_ESampleData@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+100017e0	func	??_GSampleData@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002500	func	RegisterAILShutdown	our name: SPIMActivateMixer calls it before AIL_startup; it gives AIL_shutdown to atexit
 1000314c	data	kMilesMaximum	our name: 127, what volumes and pans are multiplied by
 10005040	data	sVolume	our name: SPIMSetVolume keeps the volume in it, 1 at first

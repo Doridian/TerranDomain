@@ -13,6 +13,12 @@ public:
     virtual ~EETerrainColorTable() {}
 
     static void DeleteAll();
+    static U32 FUN_00513bac() { return DAT_008d1fa8.size(); }
+    static EETerrainColorTable *FUN_00513bc4(U32 index)
+    {
+        return index < DAT_008d1fa8.size() ? DAT_008d1fa8[index] : NULL;
+    }
+    const GEColor &GetColor() const { return mColor; }              // (our name)
 
 private:
     GEColor mColor;

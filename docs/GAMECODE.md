@@ -185,7 +185,7 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitAction.h`, `EEUnitTrigger.h`, `UnitAIWords.h` | what a unit does by itself: its script's states, their triggers, and the reader of the `.tai` files ([UNITAI.md](UNITAI.md)). Written |
 | `EEDoppelganger.h`, `EEComplexDoppelganger.h`, `EEDoppelgangerManager.h` | what players still see of units under the fog ([OBJECTS.md](OBJECTS.md), "Doppelgangers"). Written |
 | `EEGhostUnit.h` | the picture of a building that a player is placing. Written |
-| `EEMap.h`, `RTSTile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles |
+| `RTSMap.h`, `EEMap.h`, `RTSTile.h`, `EETile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles ([MAP.md](MAP.md)). Written |
 
 ### What a unit is to do
 

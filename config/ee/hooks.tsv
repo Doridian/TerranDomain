@@ -9,6 +9,7 @@
 00401af4	EEAction::`scalar deleting dtor'	match	
 00401e1d	EEMCastCalamity::GetMessageLabel	match	
 0040349a	EEMSelectUnits::`scalar deleting dtor'	match	
+004039ac	EEMap::FUN_004039ac	match	
 004039d7	EEGroup::FUN_004039d7	match	
 00403a42	EEMSetRallyGoal::GetMessageLabel	match	
 00404a8a	RTSTile::FUN_00404a8a	match	
@@ -674,6 +675,7 @@
 004c000b	EEMSetUnitBehavior::ImportMessage	match	
 004c00c2	EEActiveGroup::FUN_004c00c2	match	
 004c00d8	EEPlayer::FUN_004c00d8	match	
+004c0201	EEMap::FUN_004c0201	match	
 004c02a3	EEComplexUnit::FUN_004c02a3	match	
 004c041e	EEMSelectUnits::EEMSelectUnits	match	
 004c047e	EEMAddPatrolPoint::EEMAddPatrolPoint	match	
@@ -860,8 +862,11 @@
 004d54a0	EETerrainTable::Create	match	
 004d5696	EETerrainTable::DeleteAll	match	
 004d5723	EETerrainTable::FUN_004d5723	match	
+004d579a	EETerrainTable::FUN_004d579a	match	
 004d5934	EETerrainTable::FUN_004d5934	match	
 004d59af	EETerrainTable::FUN_004d59af	match	
+004d5a54	EETerrainTable::FUN_004d5a54	match	
+004d5acb	EETerrainTable::FUN_004d5acb	match	
 004d5b81	EETerrainTable::FUN_004d5b81	match	
 004d5be6	EECliffTerrainTable::EECliffTerrainTable	match	
 004d5c0a	EECliffTerrainTable::Create	match	
@@ -927,7 +932,121 @@
 004f43a5	EEUnitGoal::FUN_0060aa2a	match	
 004fcad3	RTSUnit::FUN_004fcad3	match	
 004fdff9	EEGoalQueueContainer::FUN_004fdff9	match	
+005112d5	EEMap::EEMap	match	
+0051136a	EEMap::EEMap	match	
+00511402	EEMap::~EEMap	match	
+00511531	EEMap::FUN_00511531	match	
+00511577	EEMap::FUN_00511577	match	
+0051163a	EETile::`vector deleting dtor'	match	
+00511694	EEMap::FUN_00511694	equiv	
+005117e6	EEMap::FUN_005117e6	match	
+0051183b	EEMap::FUN_0051183b	equiv	
+005119db	EEMap::FUN_005119db	match	
+00511b5b	EEMap::FUN_00511b5b	match	
+00511de6	EEMap::FUN_00511de6	match	
+00511f4d	EEMap::FUN_00511f4d	match	
+0051200b	EEMap::FUN_0051200b	match	
+00512075	EEMap::FUN_00512075	match	
+0051216a	EEMap::FUN_0051216a	match	
+00512257	EEMap::FUN_00512257	match	
+00512344	EEMap::FUN_00512344	match	
+0051237d	EEMap::FUN_0051237d	match	
+005123b3	EEMap::FUN_005123b3	match	
+00512878	EEMap::FUN_00512878	match	
+00512928	EEMap::FUN_00512928	match	
+005129ce	EEMap::FUN_005129ce	match	
+00512c6a	EEMap::FUN_00512c6a	match	
+00512d13	EEMap::FUN_00512d13	match	
+00512dfb	EEMap::FUN_00512dfb	match	
+00512fb0	EEMap::FUN_00512fb0	equiv	
+0051357b	EEMap::FUN_0051357b	equiv	
+0051371f	EEMap::FUN_0051371f	equiv	
+00513923	EEMap::FUN_00513923	match	
+00513941	EEMap::FUN_00513941	match	
+005139bc	std::vector<GEColor, std::allocator<GEColor> >::push_back	match	
+005139e8	RTSRegionTable<EEComplexUnit *>::RTSRegionTable<EEComplexUnit *>	match	
+00513a88	RTSRegionTable<EEComplexUnit *>::`scalar deleting dtor'	match	
+00513aa4	RTSRegionTable<EEComplexUnit *>::~RTSRegionTable<EEComplexUnit *>	match	
+00513ac4	EEMap::Load	match	
+00513acf	EEMap::Save	match	
+00513ae5	EEMap::FUN_00513ae5	match	
+00513b40	EEEffectsTable::`scalar deleting dtor'	match	
 00513b62	EEPlayer::FUN_00513b62	match	
+00513b94	EECliffTerrainTable::FUN_00513b94	match	
+00513bac	EETerrainColorTable::FUN_00513bac	match	
+00513bc4	EETerrainColorTable::FUN_00513bc4	match	
+00513be7	EETerrainTypeTable::FUN_00513be7	match	
+00513c0a	EETerrainTypeTable::FUN_00513c0a	match	
+00513c22	EETile::EETile	match	
+00513c4c	RTSRegionTable<EEEffect *>::~RTSRegionTable<EEEffect *>	match	
+00513c61	RTSRegionTable<EEEffect *>::`scalar deleting dtor'	match	
+00513c7d	RTSRegionTable<EEEffect *>::RTSRegionTable<EEEffect *>	match	
+00516b92	EETile::~EETile	match	
+00516bb1	EETile::FUN_00516bb1	match	
+00516bc1	EETile::FUN_00516bc1	match	
+00516bdf	EETile::FUN_00516bdf	match	
+00516bf7	EETile::FUN_00519e6a	match	
+00516c1b	EETile::FUN_00519e7b	match	
+00516c5a	EETile::FUN_00519eb8	match	
+00516cb9	EETile::FUN_00519ef5	match	
+00516d09	EETile::FUN_00516d09	match	
+00516d6b	EETile::FUN_00519ff7	match	
+00516e8c	EETile::FUN_0051a04e	equiv	
+005170af	EETile::FUN_005170af	match	
+005170c4	UMemoryPool<EETUnitList>::UMemoryPool<EETUnitList>	match	
+0051712a	UMemoryPool<EETUnitList>::Delete	match	
+0051718d	UMemoryPool<EETUnitList>::DumpStats	match	
+005171f0	UMemoryPool<EETUnitList>::New	match	
+005172df	UMemoryPool<EETUnitList>::SetSize	match	
+005173ec	UMemoryPoolChunk<EETUnitList>::UMemoryPoolChunk<EETUnitList>	match	
+0051746d	EETUnitList::`vector deleting dtor'	match	
+005174dd	UMemoryPool<EETUnitList>::Grow	match	
+00517550	RTSTUnitList::`scalar deleting dtor'	match	
+00517579	UMemoryPool<EETUnitList>::`scalar deleting dtor'	match	
+00517664	RTSMap::RTSMap	match	
+00517743	RTSMap::`scalar deleting dtor'	match	
+0051775f	RTSMap::~RTSMap	match	
+005177a0	RTSMap::FUN_005177a0	match	
+005178cb	RTSMap::FUN_005178cb	match	
+005179f9	RTSMap::FUN_005179f9	match	
+00517b09	RTSMap::FUN_00517b09	match	
+00517c10	RTSMap::FUN_00517c10	equiv	
+00517e3a	RTSMap::FUN_00517e3a	match	
+00517f12	RTSMap::FUN_00517f12	match	
+00517f1d	RTSMap::FUN_00517f1d	match	
+00518090	RTSMap::FUN_00518090	match	
+005182e2	RTSMap::FUN_005182e2	match	
+00518435	RTSMap::FUN_00518435	equiv	
+005185ca	RTSMap::FUN_005185ca	match	
+00518610	RTSMap::FUN_00518610	match	
+0051871b	RTSMap::FUN_0051871b	match	
+00518817	RTSMap::FUN_00518817	match	
+005189ac	RTSMap::FUN_005189ac	match	
+00518b3c	RTSMap::FUN_00518b3c	match	
+00518b88	RTSMap::Load	match	
+00518cb8	RTSMap::FUN_00518cb8	equiv	
+00519015	RTSMap::FUN_00519015	match	
+00519022	RTSMap::FUN_00519022	match	
+005190ae	RTSMap::FUN_005190ae	match	
+00519136	RTSMap::Save	match	
+005191ec	RTSMap::FUN_005191ec	equiv	
+00519668	std::vector<RTSColoredRectangle, std::allocator<RTSColoredRectangle> >::clear	match	
+00519777	RTSColoredRectangle::operator=	match	
+0051979c	RTSTile::FUN_0051979c	match	
+00519de6	RTSTile::RTSTile	match	
+00519e03	RTSTile::`scalar deleting dtor'	match	
+00519e1f	RTSTile::~RTSTile	match	
+00519e26	RTSTile::FUN_00519e26	match	
+00519e6a	RTSTile::FUN_00519e6a	match	
+00519e7b	RTSTile::FUN_00519e7b	match	
+00519eb8	RTSTile::FUN_00519eb8	match	
+00519ef5	RTSTile::FUN_00519ef5	match	
+00519f4f	RTSTile::FUN_00519f4f	match	
+00519f9e	RTSTile::FUN_00519f9e	match	
+00519fc1	RTSTile::FUN_00519fc1	match	
+00519ff7	RTSTile::FUN_00519ff7	match	
+0051a037	RTSTile::FUN_0051a037	match	
+0051a04e	RTSTile::FUN_0051a04e	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	EEPlayerOptions::FUN_005248d4	match	
 005248d5	EEPlayerOptions::FUN_005248d5	match	
@@ -1345,7 +1464,7 @@
 0055bb9f	EEPlayer::FUN_0055bb9f	match	
 0055bbe0	EEPlayer::FUN_0055bbe0	match	
 0055bbed	EEPlayer::FUN_0055bbed	match	
-0055bc4e	EEPlayer::FUN_0055bc4e	equiv	
+0055bc4e	EEPlayer::FUN_0055bc4e	match	
 0055be18	EEPlayer::FUN_0055be18	match	
 0055be2c	EEPlayer::FUN_0055be2c	match	
 0055bf4a	EEPlayer::FUN_0055bf4a	equiv	

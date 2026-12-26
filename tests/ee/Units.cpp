@@ -70,7 +70,6 @@ DIFFTEST(UnitHasNeighbour, "EEUnit::FUN_0061648e")
             if (x < 0 || y < 0 || x >= kSize || y >= kSize || t.OneIn(2))
                 continue;
             RTSTile *tile = sTiles[y * kSize + x];
-            sNodes[i].mPrevious = NULL;
             sNodes[i].mUnit = sThings[i];
             sNodes[i].mNext = tile->mFirstUnit;
             tile->mFirstUnit = &sNodes[i];

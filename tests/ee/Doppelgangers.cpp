@@ -139,7 +139,6 @@ static void Run(Test &t, Remember remember, Forget forget)
                 sClasses[i]->mField_194 = t.Random(0, 1);
             RTSTileUnit *node = &sNodes[i];
             node->mUnit = thing;
-            node->mPrevious = NULL;
             node->mNext = thing->mTile->mFirstUnit;
             thing->mTile->mFirstUnit = node;
         }

@@ -115,15 +115,15 @@ public:
     S32 Save(FSFile &file) const;
 
     // points
-    unsigned char GetColorTableIndex(U32 x, U32 y) const { return mPointRows[y].mPoints[x - mPointRows[y].mStart].mColorIndex; }
+    unsigned char GetColorTableIndex(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return row.mPoints[x - row.mStart].mColorIndex; }
     bool GetIsValidPoint(U32 x, U32 y) const
     {
         return y < mPointRowCount && x - mPointRows[y].mStart < mPointRows[y].mLength;
     }
     float GetMaximumZ() const { return mMaximumZ; }
     float GetMinimumZ() const { return mMinimumZ; }
-    const GEColor &GetVertexColor(U32 x, U32 y) const { return mColorTable[mPointRows[y].mPoints[x - mPointRows[y].mStart].mColorIndex]; }
-    GEVector *GetVertexNormal(U32 x, U32 y) const { return mPointRows[y].mPoints[x - mPointRows[y].mStart].mNormal; }
+    const GEColor &GetVertexColor(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return mColorTable[row.mPoints[x - row.mStart].mColorIndex]; }
+    GEVector *GetVertexNormal(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return row.mPoints[x - row.mStart].mNormal; }
     const GEColor &GetWaterColor(U32, U32) const { return mWaterColor; }
     float GetZ(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return row.mPoints[x - row.mStart].mZ; }
     void SetZ(U32 x, U32 y, float z)
@@ -139,7 +139,7 @@ public:
     void SetColorTable(std::vector<GEColor> &colors);
 
     // tiles
-    __forceinline void DereferenceTile(U32 x, U32 y) { mTileRows[y].mTiles[x - mTileRows[y].mStart].mReferenceCount--; }
+    __forceinline void DereferenceTile(U32 x, U32 y) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mReferenceCount--; }
     bool GetIsValidTile(U32 x, U32 y) const
     {
         return y < mTileRowCount && x - mTileRows[y].mStart < mTileRows[y].mLength;
@@ -153,8 +153,8 @@ public:
     bool GetIsTopEdgeTile(S32 x, S32 y) const { return y - x == mTopEdge; }
     bool GetIsRightEdgeTile(S32 x, S32 y) const { return x + y == mRightEdge; }
     bool GetIsBottomEdgeTile(S32 x, S32 y) const { return x - y == mBottomEdge; }
-    U32 GetTextureSetID(U32 x, U32 y) const { return mTileRows[y].mTiles[x - mTileRows[y].mStart].mTextureSetID; }
-    unsigned char GetWaterInfo(U32 x, U32 y) const { return mTileRows[y].mTiles[x - mTileRows[y].mStart].mWaterInfo; }
+    U32 GetTextureSetID(U32 x, U32 y) const { const GETMTileRow &row = mTileRows[y]; return row.mTiles[x - row.mStart].mTextureSetID; }
+    unsigned char GetWaterInfo(U32 x, U32 y) const { const GETMTileRow &row = mTileRows[y]; return row.mTiles[x - row.mStart].mWaterInfo; }
     __forceinline void ReferenceTile(U32 x, U32 y)
     {
         GETMTile &tile = mTileRows[y].mTiles[x - mTileRows[y].mStart];
@@ -163,10 +163,10 @@ public:
         else
             tile.mReferenceCount = 2;
     }
-    void SetIsWater(U32 x, U32 y, bool isWater) { mTileRows[y].mTiles[x - mTileRows[y].mStart].mWaterInfo = isWater ? kWater : 0; }
-    void SetTextureSet(U32 x, U32 y, U32 id) { mTileRows[y].mTiles[x - mTileRows[y].mStart].mTextureSetID = (unsigned char)id; }
-    void SetTileReferenceCount(U32 x, U32 y, U32 count) { mTileRows[y].mTiles[x - mTileRows[y].mStart].mReferenceCount = (unsigned short)count; }
-    void SetWaterInfo(U32 x, U32 y, unsigned char info) { mTileRows[y].mTiles[x - mTileRows[y].mStart].mWaterInfo = info; }
+    void SetIsWater(U32 x, U32 y, bool isWater) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mWaterInfo = isWater ? kWater : 0; }
+    void SetTextureSet(U32 x, U32 y, U32 id) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mTextureSetID = (unsigned char)id; }
+    void SetTileReferenceCount(U32 x, U32 y, U32 count) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mReferenceCount = (unsigned short)count; }
+    void SetWaterInfo(U32 x, U32 y, unsigned char info) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mWaterInfo = info; }
     void ComputeShorelines(U32 x, U32 y);       // after the water around it changed
 
     // sets of textures and of colours; they give an ID and 0
