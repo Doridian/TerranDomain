@@ -4,8 +4,8 @@ The opponent that builds, researches and attacks: how the original's works, how 
 cheats, where it's weak, and what one of ours needs. What a single unit does by itself
 is [UNITAI.md](UNITAI.md).
 
-Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`) and
-`EECPCivilizationManager`, in `src/ee/`. The other managers have headers with only what
+Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
+`EECPCivilizationManager` and `EECPResourceManager`, in `src/ee/`. The other managers have headers with only what
 these need.
 
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
@@ -106,6 +106,22 @@ islands). Resources are grouped into areas (`+0xb4c`), sorted by distance from i
 capitol; an area is its own when it's near or its turn has come. A citizen goes to the
 first area with a free place at the resource that is short, and a settlement is built
 where the way is over 6 tiles.
+
+**Who gathers what** (`EECPResourceManager`): what its tasks cost is added to a need for
+each resource (0048b9e9) and taken off when paid (0048d050). Every 5 s (0048d0a2) its
+gatherers are divided by the shares of the needs, at least one for each resource needed,
+and for stone, gold and iron no more than there are places at the deposits of its areas.
+Every 10 s (0048a554) idle citizens, and those waiting at a full deposit, fill what is
+short. For food in this order: forage bushes with a drop-off next to them, farms nobody
+works, animals within two drop-off distances of a settlement or town centre, bushes
+without a drop-off, bushes farther away, animals up to six distances away, a new farm,
+or on islands a fishing boat, eight at most. For wood the nearest forest of its
+continent, a single tree only for fewer than 8 citizens. For stone, gold and iron the
+farthest of its areas first. On islands citizens go to a deposit of another continent by
+transport (0048a382), of which it keeps up to four. Who is left over goes to gold, iron,
+stone, then wood (0048a1ae). A bush or deposit near armed units of others (004660b9), or
+less than 10 tiles from the nearest town of a player that isn't its enemy, is left alone; a
+bush or a deposit has to be on a tile it has explored, a tree or an animal hasn't.
 
 **Buildings** (0046cd18, every 30 s): of each kind, one for so many units it has, up to a
 maximum (rows 30 to 42, 95, 108, 109). What counts (0046c777): for a military building the

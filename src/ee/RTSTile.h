@@ -23,7 +23,7 @@ public:
     virtual ~RTSTile();
 
     bool FUN_0051a037(RTSUnit *unit);           // whether a unit is on it
-    // whether a player sees it
+    // whether a player has explored it: the count of its units that see it never falls back to 0
     bool FUN_00404a8a(RTSPlayer *player)
     {
         U32 number = player->mPlayerNumber;

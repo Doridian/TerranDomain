@@ -171,7 +171,7 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written but for 0055b4ad, 0055bcea, 0055c00e, 0055cd08 and 0055cd84 |
-| `EEComputerPlayer.h`, `Class_0048737e.h`, `EECPCivilizationManager.h` | a computer player, its resource areas and the manager of its towns ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `EECPUnitManager.h`, the units, are parts |
+| `EEComputerPlayer.h`, `Class_0048737e.h`, `EECPCivilizationManager.h`, `EECPResourceManager.h` | a computer player, its resource areas and the managers of its towns and of what it gathers ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `EECPUnitManager.h`, the units, are parts |
 | `UnitClassRows.h` | the rows of `dbobjects` that the code knows by number |
 | `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |
@@ -272,6 +272,13 @@ Besides what DECOMPILING.md lists:
 - **Several calls out of line that ours has inline** at the end of a small
   function: a few `v.size();` without a use before them, probably an
   assertion's remains (`EEUnit::FUN_006163f3`).
+- **A template's other instances need their own address.** `FUN_00488b73<IsHouse>` and
+  `<IsUnfinishedHouse>` have one name but two addresses. A call to the wrong one still
+  counts as a match (`V=1` only says `name: FUN_x is ...FUN_y`), and the hook binds it to
+  the address in the name. Give the second one its mangled name in `symbols.tsv`, or a
+  template of its own.
+- **`setb al; test al, al`** where a comparison alone would do: an inline function with a
+  `bool result = false; if (unit != NULL) result = ...; return result;`.
 - **`rep stosd`** is a loop of zeroes; `memset` stays a call.
 - **Element types don't show** where a container's functions are only called:
   take them from the size that is allocated or copied.

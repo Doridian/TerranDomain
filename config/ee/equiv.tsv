@@ -14,6 +14,7 @@
 0046cd18	EECPCivilizationManager::FUN_0046cd18	read	the end of the deque of farms is added up the other way round; otherwise the same instructions
 0046d77d	EECPCivilizationManager::FUN_0046d77d	read	two temporaries have each other's places on the stack; otherwise the same instructions
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	read	one push and one load are an instruction earlier around the call of FUN_005531a8; otherwise the same instructions
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	two registers are loaded the other way round after the last call of the first part; it matches when compiled in a file of its own. Run by the replays
 0046e817	EECPCivilizationManager::FUN_0046e817	read	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
 0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte

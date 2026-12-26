@@ -177,3 +177,6 @@ which multiplayer between the original and a port would have to keep.
 | ee:0043fb96 (`EEComputerPlayer`, finds its resources again) | With exactly one area goes on past the end of the list of areas | code |
 | ee:00430ed6 (`EEComputerPlayer`, the path area around a unit) | If no tile around the unit is in an area, reads the end of an empty map | code |
 | ee:00488a50 (a resource area) | Computes the area's middle and doesn't use it | code |
+| ee:0048d0a2 (`EECPResourceManager`, shares out the gatherers) | The number of deposits isn't set back between stone, gold and iron, so the limit for gold counts the stone too, and that for iron all three | code |
+| ee:0048bba8 (`EECPResourceManager`, finds a forage bush) | At the first bush on a tile it hasn't explored it stops looking, instead of trying the next area | code |
+| ee:0048c760 (`EECPResourceManager`, units become others) | For the new unit it asks whose the old one is, even when there's no old one | code |
