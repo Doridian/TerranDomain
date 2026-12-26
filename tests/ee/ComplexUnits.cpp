@@ -953,6 +953,10 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
     static Made<EEUGBuildRepair> sBuild;
     static U32 sTurret[8];
     EEUnitClass **classes;                      // this side's
+    void *locationTable = Original("EEUGLocation::vftable");
+    void *attackTable = Original("EEUGAttackUnit::vftable");
+    void *buildTable = Original("EEUGBuildRepair::vftable");
+
     t.Function(finish);
     t.Find("EEUnitClass::DAT_009418a0", classes);
     sTest = &t;
@@ -979,9 +983,9 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
         EEComplexUnit *unit = MakeUnit(t);
         EEUnitGoal *goals[] = { sLocation, sAttack, sBuild };
         sSlot54 = t.OneIn(2);
-        *(void **)(EEUGLocation *)sLocation = Original("EEUGLocation::vftable");
-        *(void **)(EEUGAttackUnit *)sAttack = Original("EEUGAttackUnit::vftable");
-        *(void **)(EEUGBuildRepair *)sBuild = Original("EEUGBuildRepair::vftable");
+        *(void **)(EEUGLocation *)sLocation = locationTable;
+        *(void **)(EEUGAttackUnit *)sAttack = attackTable;
+        *(void **)(EEUGBuildRepair *)sBuild = buildTable;
         sLocation->mKind = kGoalLocation;
         sAttack->mKind = kGoalAttackUnit;
         sBuild->mKind = kGoalBuildRepair;

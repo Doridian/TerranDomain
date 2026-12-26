@@ -1299,7 +1299,7 @@ void EEWorld::FUN_005310b3(RTSUnit *moved)
     if (unit == NULL)
         return;
     RTSUnit *previous = unit->mLink->mPrevious;
-    RTSDummyUnit *head = dynamic_cast<RTSDummyUnit *>(previous);
+    RTSDummyUnit *head = dynamic_cast<RTSDummyUnit *>((EEUnit *)previous);
     RTSUnit *next = unit->mLink->mNext;
     if (head != NULL && next == NULL)
         return;
@@ -1313,7 +1313,7 @@ void EEWorld::FUN_005310b3(RTSUnit *moved)
         if (previous->GetTileX() > unit->GetTileX()) {
             next = previous;
             previous = previous->mLink->mPrevious;
-            head = dynamic_cast<RTSDummyUnit *>(previous);
+            head = dynamic_cast<RTSDummyUnit *>((EEUnit *)previous);
         } else {
             previous = next;
             next = next->mLink->mNext;

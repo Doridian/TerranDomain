@@ -1368,7 +1368,7 @@ DIFFTEST(LoadsTransport, "EEMLoadTransport::Execute")
     for (i = 0; i < 64; i++)
         if (sPlayerTable[i] == (void *)0x00558f45)
             sPlayerTable[i] = (void *)Answer;
-    Replace(0x0052e6ef, (void *)WhoPlays);
+    Replace(t, "EEWorld::FUN_0052e6ef", (void *)WhoPlays);
     Replace(t, "RTSWorld::FUN_0053b889", (void *)FindThing);
     Replace(0x0060a1fe, (void *)ChooseWhoFits);
     Replace(t, "EEComplexUnit::FUN_005f05bd", (void *)GiveLoad);
@@ -1441,7 +1441,7 @@ DIFFTEST(ChangesCollisionSphere, "EEMChangeSelectedUnitCollisionSphere::Execute"
 
     t.Function(execute);
     t.Find("DAT_00912d60", kind);
-    Replace(0x0052e6ef, (void *)WhoPlays);
+    Replace(t, "EEWorld::FUN_0052e6ef", (void *)WhoPlays);
     while (t.Case(5000)) {
         MakeUnits(t);
         sSelection.Clear();
