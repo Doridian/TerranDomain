@@ -183,6 +183,8 @@ def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off:
          dump: str = "", draw: bool = False, live: int = 0, comma: bool = False, orders: Path | None = None) -> Run:
     hashes.parent.mkdir(parents=True, exist_ok=True)
     hashes.unlink(missing_ok=True)
+    if calls:
+        calls.unlink(missing_ok=True)
     env = {"TD_REPLAY": winpath(rec.path), "TD_REPLAY_HASH": winpath(hashes),
            "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(live),
            "TD_REPLAY_DRAW": str(int(draw or live == 1)), "TD_REPLAY_COMMA": str(int(comma))}
@@ -296,7 +298,10 @@ def fields(rec: Recording, pool: Pool, tick: int, off: str = "") -> None:
 
 
 def called(path: Path) -> dict[str, int]:
-    """Of ours, by module:address, how often each was called (a --calls file)."""
+    """Of ours, by module:address, how often each was called (a --calls file).
+    Nothing if the game crashed before it wrote the file."""
+    if not path.exists():
+        return {}
     rows = [l.split("\t") for l in path.read_text().splitlines()]
     return {r[0]: int(r[1]) for r in rows}
 
