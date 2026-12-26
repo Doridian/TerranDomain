@@ -21,6 +21,7 @@ public:
     void FUN_006637b3(float reach, const GE2DPoint &at, U32 player, EEUnitAreaEffectList &effects, EEComplexUnit *unit);
     EEAreaEffect *FUN_00663a5f(S32 index, EEComplexUnit *unit);         // a new one, for a unit
     void FUN_00663955();                // drops all effects of units
+    bool FUN_00663cba(S32 kind, S32 x, S32 y, U32 player);              // whether there's one on a tile
     void FUN_00663cd4(U32 index);       // references the effect's media
     void FUN_00663d94(U32 index);       // lets go of them
     void FUN_00663dbd(float milliseconds);      // every other second

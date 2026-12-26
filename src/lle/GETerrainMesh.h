@@ -125,7 +125,7 @@ public:
     const GEColor &GetVertexColor(U32 x, U32 y) const { return mColorTable[mPointRows[y].mPoints[x - mPointRows[y].mStart].mColorIndex]; }
     GEVector *GetVertexNormal(U32 x, U32 y) const { return mPointRows[y].mPoints[x - mPointRows[y].mStart].mNormal; }
     const GEColor &GetWaterColor(U32, U32) const { return mWaterColor; }
-    float GetZ(U32 x, U32 y) const { return mPointRows[y].mPoints[x - mPointRows[y].mStart].mZ; }
+    float GetZ(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return row.mPoints[x - row.mStart].mZ; }
     void SetZ(U32 x, U32 y, float z)
     {
         mPointRows[y].mPoints[x - mPointRows[y].mStart].mZ = z;

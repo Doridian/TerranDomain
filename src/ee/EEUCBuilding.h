@@ -29,6 +29,8 @@ public:
     virtual void FUN_00604e69(EEComplexUnit *unit);
     virtual void FUN_00606844(EEComplexUnit *unit);
     virtual bool FUN_00600a5c(EEComplexUnit *unit);
+
+    S32 FUN_00600e64(S32 x, S32 y);                         // which way an airport's runway goes from there: to the middle of the map
 };
 
 ASSERT_SIZE(EEUCBuilding, 0x628);

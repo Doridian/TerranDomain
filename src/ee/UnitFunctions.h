@@ -15,6 +15,7 @@
 #include <vector>
 
 class EEComplexUnit;
+class EEGhostUnit;
 class EEGraphicObject;
 class GE3DPoint;
 class GETransformation;
@@ -134,6 +135,17 @@ float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, 
 bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);   // whether the ground's in the way
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
+// which animation of its graphic a gate's part is, and turns it
+S32 FUN_006029ef(GETransformation &location, S32 direction, S32 part);
+void FUN_00602b38(const U2DPoint<S32> &middle, S32 direction, std::vector<U2DPoint<S32> > &tiles);    // a gate's
+void FUN_006383e9(EEGhostUnit *ghost, S32 piece, S32 steepness);        // the piece of a wall
+void FUN_00636c0e(const U2DPoint<S32> &granary, S32 index, U2DPoint<S32> &place);   // of a farm around it
+// whether a class's unit can be built on a tile, and a volcano
+bool FUN_00638d4f(EEPlayer *player, U32 unitClass, const GE3DPoint &location, S32 x, S32 y, S32, S32);
+bool FUN_0063932e(EEPlayer *player, U32 unitClass, RTSTile *tile);
+// the tile under the mouse, or the closest one: whether the mouse is on the map
+bool FUN_0066322b(const GE2DPoint &mouse, RTSTile *&tile, S32 &x, S32 &y, bool);
+bool FUN_0066326e(const GE2DPoint &mouse, RTSTile *&tile, GE3DPoint &location, bool);
 void FUN_00638b72(EEComplexUnit *to, EEComplexUnit *from, bool isOthers);   // the units that are in it
 void FUN_00638bee(EEComplexUnit *to, EEComplexUnit *from);              // its garrison
 

@@ -25,6 +25,7 @@
 
 
 class EECalamity;
+class EEGhostUnit;
 class EEGameState;
 
 // The vote on a player's proposal
@@ -215,6 +216,8 @@ public:
     U32 FUN_0044131b() const { return mTeams.size(); }
     unsigned short GetNextHerd() { return ++mLastHerd; }        // these two (our names)
     S32 GetNextTown() { return ++mLastTown; }
+    EEGhostUnit *GetGhost(U32 index) { return mUnknown9c0[index]; }
+    U32 FUN_004dd727() const { return mUnknown9c0.size(); }
 
     void SetGameSpeed(float speed)
     {
@@ -235,7 +238,7 @@ public:
     U32 GetResult() const { return mUnknownba0 ? 0 : mScenarioManager->mUnknown200; }
     void FUN_0052e2b7(unsigned char result, U32 player);        // a player is out of the game, or has won: 1
     void FUN_005248d4();
-    void FUN_0052d062(EEComplexUnit *unit);                     // keeps a unit that was drawn, to be deleted
+    void FUN_0052d062(EEGhostUnit *ghost);                      // one more picture of a building to place
     void FUN_0052d075(const EETeam &team);                      // a team more, with those it's allied with
     void FUN_0052d27f(U32 player, U32 other);                   // these two are a team now
     void FUN_0052d3fe();                                        // allies' wonders let players have more units
@@ -243,7 +246,7 @@ public:
     void FUN_0052d9e8();                                        // all units see what is around them
     void FUN_0052df23();                                        // makes teams of all allies
     void FUN_0052e0d2();                                        // clears the players and lets go of the units
-    void FUN_0052e1ad();                                        // deletes mUnknown9c0
+    void FUN_0052e1ad();                                        // deletes them all
     void FUN_0052e203(FSFileSpec &file, bool leaksToo);         // writes which media are loaded
     void FUN_0052e577(const GETransformation &camera, bool always);
     void FUN_0052e64e(const GE2DPoint &screen, GEVector &direction);
@@ -306,13 +309,13 @@ public:
     GEVector mWind;                                             // 998
     std::map<EEUnit *, U32> mUnknown9a4;                        // 9a4 how many gather from or build a unit
     std::vector<EETeam> mTeams;                                 // 9b0
-    std::vector<EEComplexUnit *> mUnknown9c0;                   // 9c0
+    std::vector<EEGhostUnit *> mUnknown9c0;                     // 9c0 the building that the player is placing
     EECameraControl mCamera;                            // 9d0
     std::map<U32, EEComplexUnit *> mUnknownad0;                 // ad0
     std::deque<EEComplexUnit *> mUnits;                         // adc those that have ticks
     std::deque<EEComplexUnit *> mUnknownaf0;                    // af0 those to have them
     std::deque<EEComplexUnit *> mUnknownb04;                    // b04 those to have none any more
-    TSCriticalSection *mUnknownb18;                             // b18
+    TSCriticalSection *mUnknownb18;                             // b18 for mUnknown9c0
     EEEffectManager *mEffects;                          // b1c
     EEInfluenceTable *mInfluence;                       // b20
     EEScenarioManager *mScenarioManager;                // b24

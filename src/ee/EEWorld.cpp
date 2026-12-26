@@ -19,6 +19,7 @@
 #include "Class_0051ae6a.h"
 #include "Class_00675e7f.h"
 #include "EEArtificialIntelligence.h"
+#include "EEGhostUnit.h"
 #include "EEGraphics.h"
 #include "EEMusicManager.h"
 #include "Class_0052d9c0.h"
@@ -138,7 +139,7 @@ EEWorld::~EEWorld()
     TSScheduler::DestroyCriticalSection(mUnknownb18);
     delete mInfluence;
     delete mEffects;
-    for (std::vector<EEComplexUnit *>::iterator each = mUnknown9c0.begin(); each != mUnknown9c0.end(); ++each)
+    for (std::vector<EEGhostUnit *>::iterator each = mUnknown9c0.begin(); each != mUnknown9c0.end(); ++each)
         delete *each;
     mUnknown9c0.clear();
     delete mScenarioManager;
@@ -155,9 +156,9 @@ void EEWorld::FUN_005248d4()
 {
 }
 
-void EEWorld::FUN_0052d062(EEComplexUnit *unit)
+void EEWorld::FUN_0052d062(EEGhostUnit *ghost)
 {
-    mUnknown9c0.push_back(unit);
+    mUnknown9c0.push_back(ghost);
 }
 
 void EEWorld::FUN_0052d075(const EETeam &added)
@@ -597,10 +598,10 @@ void EEWorld::FUN_0052e1ad()
 {
     DAT_00918300.mUnknownb18->Enter();
     while (mUnknown9c0.size() > 0) {
-        EEComplexUnit *unit = mUnknown9c0.back();
+        EEGhostUnit *ghost = mUnknown9c0.back();
 
         mUnknown9c0.pop_back();
-        delete unit;
+        delete ghost;
     }
     DAT_00918300.mUnknownb18->Leave();
 }

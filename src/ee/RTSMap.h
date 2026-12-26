@@ -19,6 +19,7 @@ public:
         return x < mSize && y < mSize ? mTiles[y * mSize + x] : NULL;
     }
 
+    GETerrainMesh &GetTerrainMesh() { return mTerrainMesh; }
     bool IsOnEdge(S32 x, S32 y) const
     {
         return x + y == mUnknown1816ec || y - x == mUnknown1816f4 || x + y == mUnknown1816f0

@@ -66,6 +66,7 @@ extern GEViewport DAT_00919470;                // what the camera sees of the wo
 extern GETextureManager *gTextureManager;
 extern GEModelManager *gModelManager;
 extern U32 DAT_00919428;                       // the screen
+extern bool DAT_00941444;                       // whether the building that the player is placing is shown
 extern EEUserInterface *gUserInterfaceThread;
 extern EEMouse *gMouse;
 

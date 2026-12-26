@@ -30,6 +30,7 @@ public:
     void FUN_0051200b(U32 x, U32 y, GE3DPoint &location); // the middle of a tile
     RTSTile *FUN_004039ac(const U2DPoint<S32> &tile) { return FUN_004039ac(tile.GetX(), tile.GetY()); }   // our name for the inline one
     RTSTile *FUN_004039ac(U32 x, U32 y);                // the same as GetTile, but never inline
+    S32 FUN_00517c10(U32 x, U32 y);                     // how many of a tile's corners are much higher than its lowest
     RTSTile *FUN_0040dd00(const U2DPoint<S32> &at);
 
     RTSTile *FUN_005185ca(const GE3DPoint &point, S32 &x, S32 &y);  // the tile closest to a point
