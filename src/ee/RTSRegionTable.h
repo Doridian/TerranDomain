@@ -4,9 +4,28 @@
 #define EE_RTSREGIONTABLE_H
 
 #include "../common/Types.h"
-#include "../lle/U2DPoint.h"
+#include "../lle/U2DRectangle.h"
 
 #include <vector>
+
+// What is in a region. The name is ours; in the original these two are calls of
+// functions that are the same as a vector's, where the vector's own are inline.
+template <class T>
+class RTSRegion {
+public:
+    S32 FUN_004a670a() const;                   // how many
+    T &FUN_00492969(S32 index);
+
+    std::vector<T> mUnits;
+};
+
+class EEComplexUnit;
+
+template <>
+S32 RTSRegion<EEComplexUnit *>::FUN_004a670a() const;
+
+template <>
+EEComplexUnit *&RTSRegion<EEComplexUnit *>::FUN_00492969(S32 index);
 
 template <class T>
 class RTSRegionTable {
@@ -15,7 +34,25 @@ public:
 
     U2DPoint<S32> GetRegion(S32 x, S32 y) const { return U2DPoint<S32>(x / mTilesPerRegion, y / mTilesPerRegion); }
 
-    std::vector<T> *mRegions;                   // 4
+    // the regions that a rectangle of tiles touches
+    U2DRectangle<S32> FUN_00411b87(const U2DRectangle<S32> &tiles) const
+    {
+        U2DRectangle<S32> regions;
+
+        regions.SetLeft(tiles.GetLeft() / mTilesPerRegion);
+        regions.SetBottom(tiles.GetBottom() / mTilesPerRegion);
+        regions.SetRight(tiles.GetRight() / mTilesPerRegion);
+        regions.SetTop(tiles.GetTop() / mTilesPerRegion);
+        return regions;
+    }
+
+    // what is in a region, NULL outside (our name)
+    RTSRegion<T> *GetUnits(U32 x, U32 y) const
+    {
+        return x < mWidth && y < mHeight ? &mRegions[mHeight * x + y] : NULL;
+    }
+
+    RTSRegion<T> *mRegions;                     // 4
     S32 mTilesPerRegion;                        // 8  both ways
     U32 mTilesInRegion;                         // c
     U32 mWidth;                                 // 10 in regions

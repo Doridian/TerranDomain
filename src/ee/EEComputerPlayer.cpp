@@ -2939,7 +2939,7 @@ void EEComputerPlayer::FUN_0043db7d(EEComplexUnit *transport)
         FUN_006363cd(66, mPlayerNumber, units);
     if (units.size() > 0) {
         std::sort(units.begin(), units.end(), UnitSorter(transport->FUN_00409823()));
-        if (FUN_0062d91e(from, transport->GetClass(), units[0], false, location)) {
+        if (FUN_0062d91e(from, transport->GetClass(), units.front(), false, location)) {
             transport->FUN_004412d4(new EEUGLocation(location.GetX(), location.GetY(), location.GetZ(), false, true,
                                                      false, 0.0f, false, 0),
                                     0);

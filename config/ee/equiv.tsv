@@ -12,6 +12,9 @@
 0043fb96	EEComputerPlayer::FUN_0043fb96	read	inlining: the original calls U2DPoint's operator= for the first statement, ours has it inline, and with it `this` is in edi instead of ebx, a zero isn't kept in a register, and one loop tests at its top; same calls and tests in the same order
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
 0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte
+004874f6	Class_0048737e::FUN_004874f6	read	registers and stack slots, and which operand of three commutative operations is loaded first; same calls, tests and stores in the same order. Run by the replays
+0048844c	Class_0048737e::FUN_0048844c	read	two stack slots change places, those of the temporaries of the first two reads; otherwise the same instructions. Run by the replays
+00488b73	FUN_00488b73<IsHouse>	read	stack slots: the region has the one before the corners' in the original, the one after them in ours; otherwise the same instructions. Run by the replays
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other
 004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours

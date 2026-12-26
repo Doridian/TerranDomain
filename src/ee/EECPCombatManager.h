@@ -3,9 +3,9 @@
 #ifndef EE_EECPCOMBATMANAGER_H
 #define EE_EECPCOMBATMANAGER_H
 
-#include "../lle/U2DPoint.h"
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/U2DPoint.h"
 
 #include <vector>
 
@@ -13,6 +13,7 @@ class EECPAttackCommander;
 class EECPIntelligence;
 class EEComplexUnit;
 class EEComputerPlayer;
+class EEPlayer;
 class EEUnit;
 class FSFile;
 struct EEReplacedUnit;

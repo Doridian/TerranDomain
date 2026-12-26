@@ -39,6 +39,7 @@ public:
     S32 GetSide(const U2DPoint &start, const U2DPoint &end) const;
 
     // ee's own
+    T FUN_00489d4c(const U2DPoint &other) const;        // the distance, whole
     float FUN_005df3d5(const U2DPoint &other) const;    // the way to the other, as a yaw
     U2DPoint FUN_005dffe3(const U2DPoint &start, const U2DPoint &end) const;    // where the line between them is nearest
     // the same with the cosine of the angle at start known
@@ -105,6 +106,14 @@ float U2DPoint<T>::FUN_005df3d5(const U2DPoint &other) const
     float y = (float)other.mY - (float)mY;
     float x = -((float)other.mX - (float)mX);
     return UMArcTan2(x, y);
+}
+
+template <class T>
+T U2DPoint<T>::FUN_00489d4c(const U2DPoint &other) const
+{
+    T dx = mX - other.GetX();
+    T dy = mY - other.GetY();
+    return (T)sqrt((float)(dx * dx) + (float)(dy * dy));
 }
 
 template <class T>

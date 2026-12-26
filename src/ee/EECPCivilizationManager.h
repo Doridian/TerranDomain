@@ -25,6 +25,7 @@ public:
     void AttemptEpochAdvance(U32 time);                     // 0046c966
     void SetNextEpochAdvanceTime(U32 time, bool isLate);    // 0046de8c
     void Update(U32 time);                                  // 0046e2c7
+    S32 FUN_0046d2b1();                                     // the class of a guard tower of its epoch
     void FUN_0046cd18();                                    // how many buildings of each kind it wants
     S32 FUN_0046d4a7(U32 major, U32 minor, FSFile &file);   // loads it
     void FUN_0046d745();

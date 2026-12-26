@@ -22,6 +22,8 @@ public:
     S32 mUnknown20;                     // 20  the kind
     unsigned char mUnknown24[8];
     float mUnknown2c;                   // 2c  how far it reaches, in tiles
+    unsigned char mUnknown30[0xc];
+    S32 mUnknown3c;                     // 3c  the most buildings that count, for EEAEMoraleFromBuildings
 };
 
 class EEAreaEffect : public UReferenceCounter {
@@ -55,5 +57,27 @@ public:
 };
 
 ASSERT_SIZE(EEAreaEffect, 0x1c);
+
+class EEAEMorale : public EEAreaEffect {
+public:
+    EEAEMorale(EEAreaEffectClass *effectClass);
+    virtual S32 FUN_00664202() = 0;                         // 4c how much
+    virtual S32 FUN_006640ae();
+};
+
+// The morale that a town centre or capitol gives for the houses around it
+class EEAEMoraleFromBuildings : public EEAEMorale {
+public:
+    EEAEMoraleFromBuildings(EEAreaEffectClass *effectClass);
+    virtual void Slot3c();                                  // ee:0066420f: count them again
+    virtual void Slot44(S32);                               // ee:00664214: counts them, if it has to
+    virtual S32 FUN_00664202();                             // how many there are, as far as they count
+
+    bool mIsOutdated;                   // 1c
+    S32 mMost;                          // 20 how many count
+    S32 mCount;                         // 24
+};
+
+ASSERT_SIZE(EEAEMoraleFromBuildings, 0x28);
 
 #endif

@@ -25,7 +25,7 @@ public:
     void FUN_0048746d(EEUnit *building);            // its mDropOff, if it's near and it has none yet
     bool FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile);  // finds a place for a building
     S32 FUN_00488279(U32 unitClass);                // the least radius of its area effects
-    float FUN_004882ec();                           // how much of what a granary holds is around the drop-off
+    float FUN_004882ec();                           // the houses around the drop-off, by how many count for its morale
     void FUN_0048844c(U2DPoint<S32> &tile);         // its middle, or a free tile next to it
     EEUnit *FUN_004886f2(U32 resource);             // one of a kind with something left, or NULL
     bool FUN_0048872f(S32 x, S32 y, U32 unitClass, S32 effect);
