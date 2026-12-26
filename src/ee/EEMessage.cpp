@@ -68,9 +68,12 @@
 #include <map>
 #include <string.h>
 
+const S32 kTechnology1074 = 1074;       // the heroes
 const S32 kTechnology1916 = 1916;       // a calamity that every one of the selection casts
 
 const U32 kUnitClass2a = 0x2a;          // a farm
+const U32 kUnitClass34 = 0x34;          // a granary
+const U32 kUnitClass2ba = 0x2ba;        // the later one
 const U32 kUnitClass42 = 0x42;          // an airport
 const U32 kUnitClassdf = 0xdf;          // a point of a patrol
 
@@ -923,6 +926,92 @@ bool EEMBuildGate::IsResponse(NEMessage *message)
     return false;
 }
 
+// The order of the farms around a new granary, from where the first builder is.
+struct Nearer_004c16c5 {
+    Nearer_004c16c5(const U2DPoint<S32> &tile) : mTile(tile) {}
+    bool operator()(EEComplexUnit *left, EEComplexUnit *right) const
+    {
+        if (left->GetUnknown340()) {
+            if (right->GetUnknown340())
+                return mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
+            return true;
+        }
+        if (right->GetUnknown340())
+            return false;
+        if (left->GetUnknown338()) {
+            if (right->GetUnknown338())
+                return mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
+            return true;
+        }
+        if (right->GetUnknown338())
+            return false;
+        return mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
+    }
+
+    U2DPoint<S32> mTile;
+};
+
+void EEMBuildUnit::Execute()
+{
+    std::vector<EEComplexUnit *> farms;
+    std::vector<EEUnit *> gone;
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    S32 distance = 1;
+
+    if (selection->FUN_004039d7() != NULL) {
+        EEActiveGroup *group = new EEActiveGroup(player);
+        group->FUN_005dd18b(selection, 0, kActiveAll);
+        player->AddActiveGroup(group);
+        group->FUN_005de807();
+        if (group->FUN_004039d7() != NULL) {
+            U32 unitClass = player->GetTechTree()->FUN_004019a1(mTechnology)->mData->mObject;
+            if ((!player->GetTechTree()->FUN_004019a1(kTechnology1074)->FUN_005befcb(unitClass) || player->mUnknownb18 == 0)
+                && player->FUN_0055574d(mTechnology, 32, 1, 1, 3, 0)
+                && FUN_00638d2a(player, unitClass, (S32)mPoint.GetX(), (S32)mPoint.GetY(), NULL, true)) {
+                EEUnit *building = FUN_0062ef8a(player, unitClass, (S32)mPoint.GetX(), (S32)mPoint.GetY());
+                if (unitClass == kUnitClass34 || unitClass == kUnitClass2ba) {
+                    EEComplexUnit *farm;
+                    do {
+                        farm = FUN_0062fc5f(building->GetComplexUnit(), true, &distance);
+                        if (farm != NULL)
+                            farms.push_back(farm);
+                    } while (farm != NULL);
+                    if (farms.size() > 0)
+                        std::sort(farms.begin(), farms.end(), Nearer_004c16c5(group->FUN_004039d7()->FUN_00409823()));
+                }
+                U32 j = 0;
+                for (U32 i = 0; i < group->FUN_0055d82a(); i++, j++) {
+                    U32 count = group->FUN_0055d82a();
+                    EEComplexUnit *unit = group->FUN_0055d81b(i);
+                    if (mIsQueued) {
+                        unit->FUN_005e8b19((EEComplexUnit *)building);
+                        EEUnitGoal *goal = unit->GetCurrentGoal();
+                        if (goal != NULL && goal->mKind != kGoalBuildRepair)
+                            unit->EnterState(kStateIdle);
+                    } else {
+                        unit->FUN_005e8a3b((EEComplexUnit *)building);
+                    }
+                    if (unitClass == kUnitClass34 || unitClass == kUnitClass2ba) {
+                        if (j < farms.size())
+                            unit->FUN_005e8b19(farms[j]);
+                        else if (farms.size() > 0)
+                            unit->FUN_005e8b19(farms[gPhysicsThread->FUN_005531c2(0, farms.size() - 1)]);
+                    }
+                    if (group->FUN_0055d82a() != count) {
+                        i--;
+                        gone.push_back(unit);
+                    }
+                }
+                for (U32 k = 0; k < gone.size(); k++)
+                    group->FUN_005db455(gone[k]->GetComplexUnit(), true);
+                if (group->FUN_0055d82a() > 0)
+                    player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
+            }
+        }
+    }
+}
+
 void EEMBuildUnit::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -962,6 +1051,29 @@ void EEMBuildUnit::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMBuildUnit::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMBuildWall::Execute()
+{
+    std::vector<EEUnit *> parts;
+    EEPlayer *player = (EEPlayer *)EEWorld::DAT_00918300.mPlayers[mPlayer];
+    EESelectedGroup *selection = player->mSelection;
+
+    if (selection->FUN_004039d7() != NULL) {
+        EEActiveGroup *group = new EEActiveGroup(player);
+        group->FUN_005dd18b(selection, 0, kActiveAll);
+        player->AddActiveGroup(group);
+        group->FUN_005de807();
+        if (group->FUN_004039d7() != NULL) {
+            EEUnitClass *unitClass
+                = EEUnitClass::DAT_009418a0[player->GetTechTree()->FUN_004019a1(mTechnology)->mData->mObject];
+            FUN_00629ddb(mStart, mEnd, unitClass, player, true, false, parts);
+            if (group->FUN_0055d82a() > 0)
+                player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
+        }
+        if (parts.size() > 0)
+            FUN_00629859(group, parts);
+    }
 }
 
 void EEMBuildWall::ExportMessage(unsigned char **payload, U32 &size)
@@ -4044,6 +4156,43 @@ bool EEMRemoveUnitFromSelectedGroup::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMRepairUnit::Execute()
+{
+    std::vector<EEUnit *> units;
+    std::vector<EEUnit *> gone;
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EESelectedGroup *selection = player->mSelection;
+    EEComplexUnit *target = (EEComplexUnit *)EEWorld::DAT_00918300.GetUnit(mUnitID);
+
+    if (selection->FUN_004039d7() != NULL && target != NULL) {
+        EEActiveGroup *group = new EEActiveGroup(player);
+        group->FUN_005dd18b(selection, 0, kActiveAll);
+        player->AddActiveGroup(group);
+        group->FUN_005deb70(target->mTileX, target->mTileY);
+        if (group->FUN_0055d82a() > 0) {
+            for (U32 i = 0; i < group->FUN_0055d82a(); i++)
+                units.push_back(group->FUN_0055d81b(i));
+            std::vector<EEUnit *>::iterator it = units.begin();
+            while (it != units.end()) {
+                EEComplexUnit *unit = (*it)->GetComplexUnit();
+                if (mIsQueued) {
+                    unit->FUN_005e8b19(target);
+                    ++it;
+                } else {
+                    unit->FUN_005e8a3b(target);
+                    unit->EnterState(kStateIdle);
+                    gone.push_back(unit);
+                    it = units.erase(it);
+                }
+            }
+            for (U32 j = 0; j < gone.size(); j++)
+                group->FUN_005db455(gone[j]->GetComplexUnit(), true);
+            if (group->FUN_0055d82a() > 0)
+                player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
+        }
+    }
+}
+
 void EEMRepairUnit::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -4080,6 +4229,37 @@ void EEMRepairUnit::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMRepairUnit::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMReplantFarms::Execute()
+{
+    if (mUnitID == kNoUnit) {
+        EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+        EESelectedGroup *selection = player->mSelection;
+        if (selection->FUN_004039d7() != NULL) {
+            U32 unitClass = selection->FUN_004039d7()->GetClass()->GetIndex();
+            if (unitClass == kUnitClass2ba || unitClass == kUnitClass34) {
+                U32 count = selection->FUN_0055d82a();
+                for (U32 i = 0; i < count; i++) {
+                    EEComplexUnit *unit = selection->FUN_0055d81b(i);
+                    U32 index = unit->GetClass()->GetIndex();
+                    if (index == kUnitClass2ba || index == kUnitClass34)
+                        FUN_0061efd9(unit, player);
+                }
+                gPhysicsThread->FUN_00545c8f();
+            }
+        }
+    } else {
+        EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mUnitID);
+        if (unit != NULL && unit->mLink != NULL) {
+            EEComplexUnit *granary = unit->GetComplexUnit();
+            U32 index = granary->GetClass()->GetIndex();
+            if (index == kUnitClass2ba || index == kUnitClass34) {
+                FUN_0061efd9(granary, granary->GetPlayer());
+                gPhysicsThread->FUN_00545c8f();
+            }
+        }
+    }
 }
 
 void EEMReplantFarms::ExportMessage(unsigned char **payload, U32 &size)

@@ -80,6 +80,13 @@ bool FUN_00632a11(EEComplexUnit *unit, EEComplexUnit *target, GE3DPoint &locatio
 bool FUN_00629759(EEPlayer *player, U32 unitClass, RTSTile *tile, bool, std::vector<EEUnit *> &units);    // whether something is in the way of a building there, and what
 bool FUN_006297c1(EEPlayer *player, U32 unitClass, RTSTile *tile, bool, std::vector<EEUnit *> &units);    // the same for good
 unsigned char FUN_0062e5d2(EEUnit *unit, EEPlayer *player, U32 unitClass, bool);    // 2: it's in the way of it
+bool FUN_00638d2a(EEPlayer *player, U32 unitClass, S32 x, S32 y, std::vector<EEUnit *> *inTheWay, bool);   // whether it can be built there
+EEUnit *FUN_0062ef8a(EEPlayer *player, U32 unitClass, S32 x, S32 y);    // starts a building there, and pays for it
+void FUN_0061efd9(EEComplexUnit *granary, EEPlayer *player);    // puts farms around it where there are none
+void FUN_00629859(EEActiveGroup *group, std::vector<EEUnit *> &parts);     // deals out the parts of a wall to build
+// builds a wall from one point to another, and adds its parts
+void FUN_00629ddb(GE2DPoint start, GE2DPoint end, EEUnitClass *unitClass, EEPlayer *player, bool isPaid, bool,
+                  std::vector<EEUnit *> &parts);
 bool FUN_00631537(EEComplexUnit *unit, EEComplexUnit *target);  // whether it's near enough to build it
 S32 FUN_0063646b(const std::vector<U2DPoint<S32> > &tiles, std::vector<EEUnit *> &units);   // adds what stands there
 void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, const U2DPoint<S32> &tile, bool);    // sends off what's in the way

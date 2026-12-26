@@ -12,6 +12,7 @@ class TSThread;
 
 class RTSPhysics {
 public:
+    void FUN_00545c8f();                            // ends the players' turns
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
     float FUN_005531a8(float least, float most);    // a random number
     U32 GetTime() const { return mTime; }
