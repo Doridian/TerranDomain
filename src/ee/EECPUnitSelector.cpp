@@ -67,14 +67,21 @@ struct Dereferencer {
     void operator()(EEComplexUnit *unit) const { unit->Dereference(); }
 };
 
-// ee:00496b51: whether a class isn't for what a group is for
+// ee:00496b51: whether a class isn't for what a group is for; what carries others always is
 struct UnfitClass {
     UnfitClass(S32 kind) : mKind(kind) {}
     bool operator()(const U32 &unitClass) const
     {
         EEUnitClass *of = EEUnitClass::DAT_009418a0[unitClass];
+        bool isUnfit = false;
 
-        return mKind == kStrategyAttack ? !of->mField_2eb : !of->mField_2ec;
+        if (!of->FUN_00404b37()) {
+            if (mKind == kStrategyAttack)
+                isUnfit = !of->mField_2eb;
+            else if (mKind == kStrategyDefense)
+                isUnfit = !of->mField_2ec;
+        }
+        return isUnfit;
     }
 
     S32 mKind;

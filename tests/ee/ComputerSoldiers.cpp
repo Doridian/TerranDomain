@@ -73,6 +73,9 @@ static void Tell(S32 what, S32 first, S32 second)
 }
 
 static void No() {}
+// what EEUnitClass::FUN_00404b37 asks for: what carries others is always fit
+static const S32 sCarriers[] = { kClassLandTransport, kClassHelicopterTransport, kClassNavalTransport, kClassFortress };
+
 static bool __fastcall IsBuilding(EEUnitClass *unitClass) { return unitClass->mClassType == 2; }
 static bool __fastcall GoesByLand(EEUnitClass *unitClass) { return unitClass->mIsInSet9; }
 static bool __fastcall CanBeMade(EETechTreeNode *node) { return node->mUnknown06; }
@@ -229,7 +232,7 @@ static void MakeSides(Test &t)
         sKinds[i]->mIndex = index;
         sKinds[i]->mTech = 1000 + i;
         sKinds[i]->mField_224 = i == 2 ? kFamilyHero : i == 3 ? kFamily15 : sFamilies[t.Random(0, 8)];
-        sKinds[i]->mClassType = t.OneIn(8) ? 2 : t.OneIn(8) ? 21 : 6;
+        sKinds[i]->mClassType = t.OneIn(8) ? 2 : t.OneIn(8) ? 21 : t.OneIn(6) ? sCarriers[t.Random(0, 3)] : 6;
         sKinds[i]->mTerrain = sTerrains[t.Random(0, 6)];
         sKinds[i]->mSpeed = t.OneIn(6) ? 0.0f : 2.5f;
         sKinds[i]->mField_2eb = !t.OneIn(3);
