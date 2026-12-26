@@ -959,7 +959,7 @@ DIFFTEST(GarrisonUpgrade, "EEUGLoadGarrison::FUN_00614203")
     t.Find("DAT_00919e70", effects);
     t.Find("EEUnitClass::DAT_009418a0", classes);
     Replace(t, "EETechTreeEpoch::FUN_005bdfc1", NodeOf);
-    Replace(t, "EETechTree::FUN_005bef72", CanResearch);       // through the nodes' original table
+    Replace(0x005bef72, CanResearch);       // through the nodes' original table
     while (t.Case(20000)) {
         S32 i;
         MakeUnits(t);
