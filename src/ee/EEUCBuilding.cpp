@@ -6,7 +6,9 @@
 #include "../lle/GEVector.h"
 #include "../lle/UMath.h"
 #include "EEAirTrafficControl.h"
+#include "EECCVolcano.h"
 #include "EECalamityClass.h"
+#include "EECalamityManager.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGoalQueueContainer.h"
@@ -40,8 +42,6 @@ const U32 kUnitDock = 36;
 const U32 kUnitNavalYard = 65;
 const U32 kUnitCameraObject = 359;              // it isn't put above it
 const U32 kUnitEnterpriseCarrier = 126;              // what's in it goes by the first queue
-const U32 keectVolcano = 9;
-
 void EEUCBuilding::FUN_00608392(GE3DPoint &point)
 {
     if (mIndex == kUnitDock || mIndex == kUnitNavalYard)
@@ -600,20 +600,6 @@ void EEUCBuilding::FUN_00601c74(EEComplexUnit *unit)
         break;
     }
     }
-}
-
-bool EECalamityManager::FindCalamityClass(U32 calamity, EECCVolcano *&calamityClass)
-{
-    bool result = false;
-    std::vector<EECalamityClass *> unused;
-
-    if (calamity < mClasses.size()) {
-        EECalamityClass *found = mClasses[calamity];
-        calamityClass = dynamic_cast<EECCVolcano *>(found);
-        if (calamityClass != NULL)
-            result = true;
-    }
-    return result;
 }
 
 // The linker keeps one of all the functions with the same code: these are others' too

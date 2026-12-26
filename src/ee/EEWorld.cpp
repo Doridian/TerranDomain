@@ -25,7 +25,8 @@
 #include "Class_0052d9c0.h"
 #include "EEAEManager.h"
 #include "EEButtonObject.h"
-#include "EECalamityClass.h"
+#include "EECalamityManager.h"
+#include "EEContagionManager.h"
 #include "EEClient.h"
 #include "EEEffectManager.h"
 #include "EEColorTable.h"
@@ -703,7 +704,7 @@ void EEWorld::FUN_0053b7e9(ESChecksum &checksum)
     checksum.AddChecksum("EEWorld", seed);
 }
 
-Class_004af3ae *EEWorld::FUN_0052e5ed()
+EEContagionManager *EEWorld::FUN_0052e5ed()
 {
     return mUnknownb2c->mUnknownc;
 }

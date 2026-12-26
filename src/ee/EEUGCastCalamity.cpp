@@ -4,7 +4,7 @@
 #include "../lle/UMath.h"
 #include "../lle/UWideString.h"
 #include "EEActiveGroup.h"
-#include "EECalamityClass.h"
+#include "EECalamityManager.h"
 #include "EEComplexUnit.h"
 #include "EEMap.h"
 #include "EETechTree.h"
@@ -301,9 +301,9 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
             if (calamity != NULL) {
                 EEUnitSet *set = DAT_00917570.FUN_0040dd73(145);
                 if (set != NULL && set->FUN_0052bfa4(unit->mClass->mIndex))
-                    range = calamity->mUnknown1c + URound(unit->mUpgrade->mRange);
+                    range = calamity->mRange + URound(unit->mUpgrade->mRange);
                 else
-                    range = calamity->mUnknown1c;
+                    range = calamity->mRange;
             }
         }
         if (mTargetUnit != NULL) {

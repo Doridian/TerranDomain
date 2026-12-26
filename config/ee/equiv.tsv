@@ -353,9 +353,39 @@
 00468ba7	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_front	tested	the original calls the function that copies the entry into its place (004a51e1), ours has it inline
 00468c37	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_back	tested	the original calls the function that copies the entry into its place (004a51e1), ours has it inline
 00468d22	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::erase	tested	order of one subtraction (where minus the start and minus the block)
-0046996e	FUN_00488b73	read	stack slots and registers, as for 00488b73 itself; the test is always true
+0046996e	FUN_00488b73	read	stack slots and registers, as for 00488b73 itself; the test is always true. Run by the replays
 0046a52d	std::Partition	tested	inlining: the original calls TileSorter's comparison (00608d31), ours has it inline
 0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	tested	inlining: the original has the corners of the rectangle inline, ours calls U2DPoint's constructor for them; the same regions
 0046aa9f	LeastServedSorter::operator()	tested	stack slots and the order in which the counters are set to 0
 0046ba5f	std::PopHeap	read	the last entry is read before the comparison is copied in the original, after it in ours
 0042f51a	NearestGateSorter::operator()	tested	stack slots, compiled without optimisation: the original has the result in the uppermost, ours in the lowest
+004a7d2d	EECalamity::FUN_004a7d2d	tested	the two registers of an address change places
+004a85fb	FUN_004a85fb	tested	a stack slot of its own instead of the parameter's, as in 0047bc46
+004a8699	FUN_004a8699	tested	registers and stack slots, as in 0047bce4
+004a8874	EECalamityClass::FUN_004a8874	tested	the volume that is within 0 and 1 is copied through a register, not the FPU
+004a9492	FUN_004a9492	tested	eax and ecx for each other
+004a9db7	EECCAreaEffect::FUN_004a9db7	tested	a vector's begin() that's a call in the original and inline in ours, and other registers for it
+004aa0af	EECCEarthquake::FUN_004aa0af	tested	the operands of two sums change places, and an angle's sign: a - (b - c) * a for (c - b) * a + a, which VC6 turns into a product
+004aa52e	EECCEarthquake::FUN_004aa52e	tested	a sum with a value on the FPU stack instead of memory
+004aa638	EECCEarthquake::Slot38	tested	registers and stack slots, and the order of some loads
+004ab020	EECCHurricane::Slot38	tested	two copies change places
+004ab328	EECCHurricane::Slot4c	tested	the order in which the constants and the arguments of a call are loaded
+004ac2d8	EECCTeleport::FUN_004ac2d8	tested	one of the points is made by a call of lle's constructor in the original and inline in ours
+004ad368	FUN_004ad368	tested	a vector's begin() that's a call in the original and inline in ours, registers and stack slots
+004adb20	EECCVolcano::FUN_004adb20	tested	registers, and the operands of a product change places
+004adeea	EECCVolcano::Slot4c	tested	one store to the stack is an instruction earlier
+004aeba5	EEContagionHelper::FUN_004aeba5	tested	a stack slot: the last value has the place of the unit's y in the original
+004af749	EEContagionManager::Save	tested	registers: this is in edi and the file in ebx, the other way round in ours
+004afca6	EEUnitCalamityClass::FUN_004afca6	tested	two stores change places
+0053d352	EEPCalamityHelper::Save	tested	a loop whose test is at its start in the original and at its end in ours
+0055b4ad	EEPlayer::FUN_0055b4ad	tested	stack slots; edi and ebx for each other in ours; which of the calls of vector::begin are inline
+0055bcea	EEPlayer::FUN_0055bcea	tested	the part that both results share is at the first in the original and at the second in ours
+006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
+00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
+00663f06	FUN_00488b73<IsAlive>	read	stack slots, as in 00488b73. Run by the replays
+00664214	EEAEMoraleFromBuildings::Slot44	read	two fields of a HousesInCircle are stored in the other order; otherwise the same instructions
+006643a1	FUN_00488b73<HousesInSquare>	read	stack slots, as in 00488b73. Run by the replays
+0066457a	HousesInSquare::FUN_0066457a	tested	one lea is three instructions earlier
+006645b5	FUN_00488b73<HousesInCircle>	read	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has
+006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	tested	the kind is stored before the vtable in ours, after it in the original
+00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original

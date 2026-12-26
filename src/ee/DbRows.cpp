@@ -107,11 +107,11 @@ void DbAreaEffectRow::Read(DbRowReader &from)
     from.Get(name);
     from.Get(value);
     from.Get(index);
-    from.Get(field_6c);
-    from.Get(field_70);
+    from.Get(kind);
+    from.Get(shape);
     from.Get(field_74);
-    from.Get(field_78);
-    from.Get(field_7c);
+    from.Get(unitSet);
+    from.Get(relation);
     from.Get(field_80);
     from.Get(graphic);
     from.Get(field_88);
@@ -119,10 +119,10 @@ void DbAreaEffectRow::Read(DbRowReader &from)
     from.Get(field_90);
     from.Get(field_94);
     from.Get(field_98);
-    from.Get(field_9c);
-    from.Get(field_a0);
-    from.Get(field_a4);
-    from.Get(field_a8);
+    from.Get(radius);
+    from.Get(red);
+    from.Get(green);
+    from.Get(blue);
     from.Get(field_ac);
     from.Get(field_b0);
     from.Get(field_b4);
@@ -186,6 +186,7 @@ void DbCalamityRow::Read(DbRowReader &from)
     from.Get(field_e0);
     from.Get(nameString);
     from.Get(field_e8);
+    from.Get(pad_e9);
 }
 
 void DbCivilizationRow::Read(DbRowReader &from)

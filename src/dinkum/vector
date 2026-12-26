@@ -61,6 +61,11 @@ public:
     typedef vector_iterator<T, const T *, const T &> const_iterator;
 
     explicit vector(const Allocator &from = Allocator()) : mAllocator(from) { Buy(0); }
+    explicit vector(size_type count)
+    {
+        if (Buy(count))
+            mLast = Fill(mFirst, count, T());
+    }
     vector(const vector &other) : mAllocator(other.mAllocator)
     {
         if (Buy(other.size()))
@@ -220,6 +225,12 @@ private:
     {
         for (; first != last; ++first)
             first->~T();
+    }
+    T *Fill(T *to, size_type count, const T &value)
+    {
+        for (; 0 < count; --count, ++to)
+            new ((void *)to) T(value);
+        return to;
     }
     T *Copy(const_iterator first, const_iterator last, T *to)
     {

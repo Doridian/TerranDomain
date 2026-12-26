@@ -460,9 +460,13 @@ public:
             first = first->mUnknown1cc;
         return first;
     }
+    bool GetIsPart() const { return mUnknown1cc != NULL || mUnknown1d0 != NULL; }      // of one (our name)
+    EEComplexUnit *GetUnknown1cc() const { return mUnknown1cc; }    // (our name)
+    void SetUnknown334(bool value) { if (mUnknown334 != value) mUnknown334 = value; }         // (our name)
     float GetGrowthRate() const { return mGrowthRate; }
     EEUnitAction *GetAction() const { return mAction; }
 
+    void FUN_006635b6(bool isCloaked);                              // mUnknown339; not mUnknown33a without
     bool FUN_005f348e() const { return mUnknown343; }
     bool IsHidden() const { return mUnknown339 ? mUnknown33a : false; }     // (our name)
     void FUN_005e7c38() { mUnknown214 = DAT_00831478; }
@@ -536,7 +540,7 @@ public:
                       float leastDistance, float mostDistance, EEPlaceTest &test);
     void FUN_005ec237();                                            // it's in another place
     bool FUN_005ec271(S32 kind);                                    // whether an area effect of a kind affects it
-    bool FUN_005ec289(S32 kind, S32 &value);                        // and its value
+    bool FUN_005ec289(S32 kind, EEGraphicEffect *&graphic);          // and what is shown at it
     bool FUN_005ec2c3();
     EEComplexUnit *FUN_005ec40d(U32 unitID) const;                  // the unit in it with an id, or NULL
     S32 FUN_005ec49b(GE3DPoint &location, float &distance);         // the next waypoint, and the way: 7 without
@@ -608,6 +612,11 @@ public:
     void FUN_005eff37(EEUnit *unit);                                 // mUnknown20c
     void FUN_005f010d(GEModel *model);
     void FUN_005f0133(float growth);                                // mGrowthRate, and the sizes by it
+    void FUN_004ac71b(const U2DPoint<float> &place)                 // mUnknowndc
+    {
+        if (!(mUnknowndc == place))
+            mUnknowndc = place;
+    }
     void FUN_005f01cf(bool value);                                  // mUnknown33b
     void FUN_005f0252(float x, float y, bool isInWorld);            // to another place
     void FUN_005f033a(const GE3DPoint &location, bool isInWorld);

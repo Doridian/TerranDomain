@@ -49,6 +49,12 @@ public:
     }
     ~GERectangle() {}
 
+    // operator= inline (our name)
+    void Copy(const GERectangle &other) { mTop = other.mTop; mLeft = other.mLeft; mBottom = other.mBottom; mRight = other.mRight; }
+#ifdef GERECTANGLE_ASSIGN_IMPORTED
+    // as GE3DPOINT_ASSIGN_IMPORTED (GE3DPoint.h)
+    GERectangle &operator=(const GERectangle &other);
+#else
     GERectangle &operator=(const GERectangle &other)
     {
         mTop = other.mTop;
@@ -57,6 +63,7 @@ public:
         mRight = other.mRight;
         return *this;
     }
+#endif
     bool operator==(const GERectangle &other) const
     {
         return mTop == other.mTop && mLeft == other.mLeft && mRight == other.mRight && mBottom == other.mBottom;

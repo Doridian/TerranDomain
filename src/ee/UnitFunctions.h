@@ -18,6 +18,7 @@
 // Not windows.h's max and min: of two equal ones they take the first (our names).
 #define LARGER(first, second) ((first) >= (second) ? (first) : (second))
 #define SMALLER(first, second) ((first) <= (second) ? (first) : (second))
+class GERectangle;
 
 class EEComplexUnit;
 class EEGhostUnit;
@@ -137,7 +138,6 @@ void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage);    // brings wha
 bool FUN_0062fb49(EEComplexUnit *granary, std::vector<EEComplexUnit *> &granaries);  // those beside it, with it
 EEComplexUnit *FUN_0062fc5f(EEComplexUnit *granary, bool, S32 *distance);    // a farm of its, or NULL
 void FUN_00630b90(S32 x, S32 y, S32 width, S32 height, std::vector<U2DPoint<S32> > &tiles);     // the tiles around a rectangle
-void FUN_00630de5(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles, bool);      // those around a unit
 void FUN_00630c3b(S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // the tiles on its sides
 void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
 bool FUN_00631634(EEComplexUnit *unit, EEUnit *resource);   // whether it's near enough to gather
@@ -162,6 +162,11 @@ void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, c
 void FUN_006355cc(S32 x, S32 y, S32 distance, bool isWhole, std::vector<U2DPoint<S32> > &tiles);
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
+S32 FUN_0063617e(const GERectangle &area, std::vector<EEComplexUnit *> &units);          // the same of an area
+S32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEComplexUnit *> &units);
+bool FUN_0062a829(EEUnit *, EEComplexUnit *unit);               // whether it's one that can walk away
+float FUN_006309d0(EEUnit *unit, EEUnit *other);            // the distance between them, squared
+float FUN_00632d7b(EEUnit *unit, EEUnit *other);            // how far a unit reaches in the direction of another
 S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
 void FUN_0063665f(const std::vector<U2DPoint<S32> > &tiles, U32 set, std::vector<EEUnit *> &units);     // of a set, there
 void FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);     // a player's units that are in a set

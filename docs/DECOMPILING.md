@@ -361,7 +361,24 @@ Written like that, `DistanceTo` (`lle:10001bd4`, `10001d73`) and the length in
 `GETransformation::Normalize` (`lle:10046d43`) match. `GEVector::GetMagnitude`
 and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
 
+- **A call of `operator+` in `v[i]`** where ours is inline: the budget again. `v.size(), v.size(), ...;`
+  before the loop (a comma expression, about fifteen times in `EECCHurricane::Slot38`; ten did
+  nothing). `v.begin()[i]` calls `begin()` where `v[i]` calls `operator+`.
+- **`mRows[25].field` is inline where a getter for it is not**: with the same code twice in a
+  function (`EEPlayer::FUN_0055bcea`), the getter's extra level is what goes out of line.
+- **A result that is stored after a `Read`** (`theCalamity = NULL` after the row) was assigned there,
+  not where it was declared.
+- **A local without its constructor's call**: `GETransformation place(false);`.
+- **An unsettled 99 %** with one load moved across a `test`: an iterator declared first and
+  assigned after (`EEContagionHelper::FUN_004aef93`).
+
 ### The geometry classes
+
+- **An assignment that is a call in one place and inline in another**: `GE3DPOINT_ASSIGN_IMPORTED`
+  (and `GERECTANGLE_ASSIGN_IMPORTED`) before the includes makes `operator=` the DLL's; `Copy()` is
+  the inline one.
+- **`mov` for a float**: member to member in an inline function (`a.mX = b.mX`: `Copy`,
+  `GE3DPoint::Get2DPoint(point)`). `a.SetX(b.GetX())` is `fld; fstp`.
 
 - **A getter and a member differ**: `GetX() - other.GetX()` loads both sides
   (`fld; fld; fsubp`), `mX - other.mX` subtracts from memory.

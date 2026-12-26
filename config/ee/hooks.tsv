@@ -43,6 +43,7 @@
 00406ab8	EEComplexDoppelganger::FUN_00406ab8	match	
 00409914	Class_00409914::FUN_00409914	match	
 00409931	Class_00409914::FUN_00409931	match	
+0040cebd	EECalamityManager::Instance	match	
 0040dcce	EEPlayer::FUN_0040dcce	match	
 0040dd73	EEUnitSetManager::FUN_0040dd73	match	
 0040dd91	EEUnitSetManager::FUN_0040dd91	match	
@@ -340,6 +341,7 @@
 004413b3	EECPUGatherHeroesCount::`scalar deleting dtor'	match	
 004413d0	EETeam::FUN_004413d0	match	
 004446d3	EEComplexUnit::FUN_004446d3	match	
+00444e8c	EEAEExtraDamageFunctor::Slot30	match	
 0044e46e	RTSTile::FUN_0044e46e	match	
 004605b6	RTSPhysics::FUN_004605b6	match	
 0046123f	EEComplexUnit::FUN_0046123f	match	
@@ -496,7 +498,7 @@
 0046e51e	EECPCivilizationManager::FUN_0046e51e	match	
 0046e817	EECPCivilizationManager::FUN_0046e817	equiv	
 0046efcf	EEUnit::FUN_0046efcf	match	
-00474e82	EEPlayer::FUN_0043033e	match	
+00474e82	EECalamityClass::Slot28	match	
 0047bc46	FUN_0047bc46	equiv	
 0047bce4	FUN_0047bce4	equiv	
 00487268	EETechTreeNode::FUN_00487268	match	
@@ -701,9 +703,283 @@
 004a668a	EEPathManager::FUN_004a668a	match	
 004a66e7	EEAIContinentManager::FUN_004a66e7	match	
 004a66f7	EEAIContinentManager::FUN_004a66f7	match	
-004a8a2c	EEUnitGoal::FUN_004a8a2c	match	
+004a7357	EEAEExtraDamageFunctor::EEAEExtraDamageFunctor	match	
+004a7380	EEAEExtraDamageFunctor::`scalar deleting dtor'	match	
+004a739c	EEAEExtraDamageFunctor::~EEAEExtraDamageFunctor	match	
+004a73b3	EEAEExtraDamageFunctor::Slot28	match	
+004a7418	EEAEExtraDamageFunctor::Slot2c	match	
+004a7428	EEContagionFunctor::FUN_004a7428	match	
+004a742f	EEAreaEffectFunctor::EEAreaEffectFunctor	match	
+004a7466	EEAreaEffectFunctor::`scalar deleting dtor'	match	
+004a7482	EEAreaEffectFunctor::Slot0c	match	
+004a7486	EEAreaEffectFunctor::Slot28	match	
+004a7547	EEAreaEffectFunctor::Slot24	match	
+004a7578	EEAreaEffectFunctor::Slot30	match	
+004a75f6	EEContagionFunctor::FUN_004a75f6	match	
+004a75fb	EEContagionFunctor::`scalar deleting dtor'	match	
+004a7c57	EECalamity::`scalar deleting dtor'	match	
+004a7cde	EECalamity::~EECalamity	match	
+004a7d2d	EECalamity::FUN_004a7d2d	equiv	
+004a7dd3	EECalamity::FUN_004a7dd3	match	
+004a7f6b	EECalamity::FUN_004a7f6b	match	
+004a8017	EECalamity::FUN_004a8017	match	
+004a8058	EECalamity::FUN_004a8058	match	
+004a8074	EECalamity::Load	match	
+004a82ba	EECalamity::Save	match	
+004a84ff	EECalamity::FUN_004a84ff	match	
+004a850f	EECalamity::FUN_004a850f	match	
+004a8543	EECalamity::FUN_004a8543	match	
+004a855d	EECalamity::FUN_004a855d	match	
+004a8577	EECalamity::FUN_004a8577	match	
+004a85fb	FUN_004a85fb	equiv	
+004a8699	FUN_004a8699	equiv	
+004a8735	EECalamity::FUN_004a8735	match	
+004a8759	EECalamity::FUN_004a8759	match	
+004a877b	EECalamityClass::EECalamityClass	match	
+004a878d	EECalamityClass::`scalar deleting dtor'	match	
+004a87a9	EECalamityClass::~EECalamityClass	match	
+004a87b0	EECalamityClass::FUN_004a87b0	match	
+004a8815	EECalamityClass::FUN_004a8815	match	
+004a8874	EECalamityClass::FUN_004a8874	equiv	
+004a8922	EECalamityClass::FUN_004a8922	match	
+004a8952	EECalamityClass::FUN_004a8952	match	
+004a8a22	EECalamityClass::FUN_004a8a22	match	
+004a8a26	EECalamityClass::FUN_004a8a26	match	
+004a8a2c	EECalamityClass::FUN_004a8a2c	match	
+004a8a30	EECalamityManager::EECalamityManager	match	
+004a8a66	EECalamityManager::`scalar deleting dtor'	match	
+004a8a82	EECalamityManager::~EECalamityManager	match	
+004a8aa4	EECalamityManager::FUN_004a8aa4	match	
+004a8b09	EECalamityManager::FUN_004a8b09	match	
+004a8df4	EECalamityManager::FUN_004a8df4	match	
+004a8e46	EECalamityManager::FUN_004a8e46	match	
+004a8f05	EECalamityManager::FUN_004a8f05	match	
+004a8f79	EECalamityManager::FUN_004a8f79	match	
+004a8fab	EECalamityManager::FUN_004a8fab	match	
+004a8fb7	EECalamityManager::FUN_004a8fb7	match	
+004a8fe3	EECalamityManager::FUN_004a8fe3	match	
+004a900e	EECalamityManager::FUN_004a900e	match	
+004a9034	EECalamityManager::GetCalamityClassOffsetToSave	match	
+004a9085	EECalamityManager::FUN_004a9085	match	
+004a90a8	EECalamityManager::FUN_004a90a8	match	
+004a90dd	EECalamityManager::FUN_004a90dd	match	
+004a9130	EECalamityManager::FUN_004a9130	match	
+004a9155	EECalamityManager::FUN_004a9155	match	
+004a91da	EECalamityManager::FUN_004a91da	match	
+004a920d	EECalamityManager::FUN_004a920d	match	
+004a92a4	FUN_004a92a4	match	
+004a943a	EEGlobalCalamityClass::FUN_004a943a	match	
+004a9492	FUN_004a9492	equiv	
+004a94c6	EECCAEExtraDamage::EECCAEExtraDamage	match	
+004a94e3	EECCAEExtraDamage::`scalar deleting dtor'	match	
+004a94ff	EECCAEExtraDamage::~EECCAEExtraDamage	match	
+004a950a	EECCAEExtraDamage::Slot04	match	
+004a962b	EECCAEExtraDamage::Slot08	match	
+004a9691	EECCAEExtraDamage::Slot20	match	
+004a973f	EECCAEExtraDamage::Slot24	match	
+004a9754	EECCAEExtraDamage::Slot38	match	
+004a985b	EECCAreaEffect::EECCAreaEffect	match	
+004a9887	EECCAreaEffect::`scalar deleting dtor'	match	
+004a98a3	EECCAreaEffect::~EECCAreaEffect	match	
+004a98ed	EECCAreaEffect::Slot04	match	
+004a9a35	EECCAreaEffect::Slot08	match	
+004a9a9e	EECCAreaEffect::Slot0c	match	
+004a9aa2	EECCAreaEffect::FUN_004a9aa2	match	
+004a9bb2	EECCAreaEffect::Slot20	match	
+004a9c83	EECCAreaEffect::Slot28	match	
+004a9cc3	EECCAreaEffect::Slot34	match	
+004a9cfa	EECCAreaEffect::Slot38	match	
+004a9db7	EECCAreaEffect::FUN_004a9db7	equiv	
+004a9f0f	EECCAreaEffect::Slot4c	match	
+004a9f2c	EECCEarthquake::EECCEarthquake	match	
+004a9f46	EECCEarthquake::`scalar deleting dtor'	match	
+004a9f62	EECCEarthquake::~EECCEarthquake	match	
+004a9f8e	EECCEarthquake::Slot04	match	
+004a9fb6	EECCEarthquake::FUN_004a9fb6	match	
+004aa0af	EECCEarthquake::FUN_004aa0af	equiv	
+004aa1ce	EECCEarthquake::Slot28	match	
+004aa201	EECCEarthquake::Slot2c	match	
+004aa262	EECCEarthquake::FUN_004aa262	match	
+004aa2c9	EECCEarthquake::FUN_004aa2c9	match	
+004aa2fd	EECCEarthquake::Slot08	match	
+004aa312	EECCEarthquake::Slot20	match	
+004aa3fd	EECCEarthquake::Slot24	match	
+004aa409	EECCEarthquake::FUN_004aa409	match	
+004aa4bc	EECCEarthquake::Slot34	match	
+004aa4e7	EECCEarthquake::FUN_004aa4e7	match	
+004aa52e	EECCEarthquake::FUN_004aa52e	equiv	
+004aa638	EECCEarthquake::Slot38	equiv	
+004aa956	EECCEarthquake::Slot4c	match	
+004aa996	EECCFire::EECCFire	match	
+004aa9cc	EECCFire::`scalar deleting dtor'	match	
+004aa9e8	EECCFire::~EECCFire	match	
+004aaa25	EECCFire::Slot04	match	
+004aaac3	EECCFire::Slot08	match	
+004aab0a	EECCFire::Slot0c	match	
+004aab0e	EECCFire::Slot20	match	
+004aabc0	EECCFire::Slot24	match	
+004aabfb	EECCFire::Slot28	match	
+004aac26	EECCFire::Slot38	match	
+004aac6d	EECCFire::Slot4c	match	
+004aac7c	EEContagionFunctor::FUN_004aac7c	match	
+004aaca7	EECCHurricane::EECCHurricane	match	
+004aacc7	EECCHurricane::`scalar deleting dtor'	match	
+004aace3	EECCHurricane::~EECCHurricane	match	
+004aad1c	EECCHurricane::Slot04	match	
+004aad83	EECCHurricane::FUN_004aad83	match	
+004aae31	EECCHurricane::Slot08	match	
+004aae81	EECCHurricane::Slot20	match	
+004aaf1b	EECCHurricane::Slot24	match	
+004aaf26	EECCHurricane::Slot28	match	
+004aaf7c	EECCHurricane::Slot2c	match	
+004aafdd	EECCHurricane::Slot34	match	
+004ab020	EECCHurricane::Slot38	equiv	
+004ab328	EECCHurricane::Slot4c	equiv	
+004ab42a	EECCLeprosy::EECCLeprosy	match	
+004ab454	EECCLeprosy::`scalar deleting dtor'	match	
+004ab470	EECCLeprosy::~EECCLeprosy	match	
+004ab4a0	EECCLeprosy::Slot04	match	
+004ab54f	EECCLeprosy::Slot08	match	
+004ab596	EECCLeprosy::Slot0c	match	
+004ab59a	EELocationCalamityClass::FUN_004ab59a	match	
+004ab5df	EECCLeprosy::FUN_004ab5df	match	
+004ab6c4	EECCLeprosy::Slot20	match	
+004ab74e	EECCLeprosy::Slot24	match	
+004ab75c	EECCLeprosy::Slot28	match	
+004ab777	EECCLeprosy::Slot34	match	
+004ab796	EECCLeprosy::Slot38	match	
+004ab812	EECCLeprosy::FUN_004ab812	match	
+004ab91b	EECCLeprosy::FUN_004ab91b	match	
+004aba7a	EECCLeprosy::Slot4c	match	
+004aba97	EECCMorale::EECCMorale	match	
+004abab7	EECCMorale::`scalar deleting dtor'	match	
+004abad3	EECCMorale::~EECCMorale	match	
+004abaf2	EECCMorale::Slot04	match	
+004abba1	EECCMorale::Slot08	match	
+004abc07	EECCMorale::Slot20	match	
+004abc61	EECCMorale::Slot28	match	
+004abc90	EECCMorale::Slot38	match	
+004abdc6	EECCMorale::Slot34	match	
+004abdf1	EECCMorale::Slot4c	match	
+004abe25	EECCPlague::EECCPlague	match	
+004abe54	EECCPlague::`scalar deleting dtor'	match	
+004abe70	EECCPlague::~EECCPlague	match	
+004abea0	EECCPlague::Slot04	match	
+004abeae	EECCPlague::Slot08	match	
+004abef5	EECCPlague::Slot0c	match	
+004abef9	EECCPlague::Slot20	match	
+004abfbb	EECCPlague::Slot24	match	
+004abff6	EECCPlague::Slot28	match	
+004ac025	EECCPlague::FUN_004ac025	match	
+004ac0b9	EECCPlague::Slot34	match	
+004ac0e4	EECCPlague::Slot38	match	
+004ac0fc	EECCPlague::Slot4c	match	
+004ac10b	EECCTeleport::EECCTeleport	match	
+004ac131	EECCTeleport::`scalar deleting dtor'	match	
+004ac14d	EECCTeleport::~EECCTeleport	match	
+004ac171	EECCTeleport::Slot04	match	
+004ac207	EECCTeleport::Slot08	match	
+004ac22b	EECCTeleport::Slot20	match	
+004ac2a9	EECCTeleport::Slot28	match	
+004ac2d8	EECCTeleport::FUN_004ac2d8	equiv	
+004ac57d	EECCTeleport::FUN_004ac57d	match	
+004ac5e6	EECCTeleport::Slot34	match	
+004ac60d	EECCTeleport::Slot38	match	
+004ac6e9	EECCTeleport::Slot4c	match	
+004ac71b	EEComplexUnit::FUN_004ac71b	match	
+004ac74e	EEWorld::FUN_004ac74e	match	
+004ac7f8	EECCTimeWarp::EECCTimeWarp	match	
+004ac824	EECCTimeWarp::`scalar deleting dtor'	match	
+004ac840	EECCTimeWarp::~EECCTimeWarp	match	
+004ac886	EECCTimeWarp::Slot04	match	
+004ac93d	EECCTimeWarp::Slot08	match	
+004aca28	EECCTimeWarp::Slot20	match	
+004acae2	EECCTimeWarp::Slot24	match	
+004acb49	EECCTimeWarp::Slot28	match	
+004acb8a	EECCTimeWarp::FUN_004acb8a	match	
+004acc75	EECCTimeWarp::FUN_004acc75	match	
+004ace89	EECCTimeWarp::FUN_004ace89	match	
+004acfd6	EECCTimeWarp::Slot34	match	
+004ad00d	EECCTimeWarp::Slot38	match	
+004ad25c	EECCTimeWarp::Slot4c	match	
 004ad296	EEComplexUnit::FUN_004ad296	match	
-004b129c	EEAIAStarGraphGoalBase<EEAIAStarGraphStorage>::FUN_0041e68c	match	
+004ad2e0	EECCVolcano::EECCVolcano	match	
+004ad300	EECCVolcano::`scalar deleting dtor'	match	
+004ad31c	EECCVolcano::~EECCVolcano	match	
+004ad368	FUN_004ad368	equiv	
+004ad79f	EECCVolcano::Slot04	match	
+004ad80e	EECCVolcano::FUN_004ad80e	match	
+004ad9c5	EECCVolcano::FUN_004ad9c5	match	
+004adad9	EECCVolcano::Slot08	match	
+004adb20	EECCVolcano::FUN_004adb20	equiv	
+004adc1e	EECCVolcano::Slot20	match	
+004adccf	EECCVolcano::Slot28	match	
+004add37	EECCVolcano::Slot2c	match	
+004add98	EECCVolcano::Slot34	match	
+004adde3	EECCVolcano::Slot30	match	
+004ade18	EECCVolcano::Slot38	match	
+004adeea	EECCVolcano::Slot4c	equiv	
+004ae979	EEContagionHelper::`scalar deleting dtor'	match	
+004ae9e7	EEContagionHelper::~EEContagionHelper	match	
+004aea34	EEContagionHelper::FUN_004aea34	match	
+004aead2	EEContagionHelper::FUN_004aead2	match	
+004aeb5c	EEContagionHelper::FUN_004aeb5c	match	
+004aeba5	EEContagionHelper::FUN_004aeba5	equiv	
+004aec97	EEContagionHelper::Load	match	
+004aeda3	EEContagionHelper::FUN_004aeda3	match	
+004aee1a	EEContagionHelper::FUN_004aee1a	match	
+004aee76	EEContagionHelper::FUN_004aee76	match	
+004aeedf	EEContagionHelper::Save	match	
+004aef75	EEContagionHelper::FUN_004aef75	match	
+004aef7f	EEContagionHelper::FUN_004aef7f	match	
+004aef89	EEContagionHelper::FUN_004aef89	match	
+004aef93	EEContagionHelper::FUN_004aef93	match	
+004af19e	EEContagionHelper::FUN_004af19e	match	
+004af208	EEContagionHelper::FUN_004af208	match	
+004af3ae	EEContagionManager::EEContagionManager	match	
+004af3e9	EEContagionManager::`scalar deleting dtor'	match	
+004af405	EEContagionManager::~EEContagionManager	match	
+004af420	EEContagionManager::FUN_004af420	match	
+004af484	EEContagionManager::FUN_004af484	match	
+004af4dc	EEContagionManager::FUN_004af4dc	match	
+004af54e	EEContagionManager::FUN_004af54e	match	
+004af573	EEContagionManager::FUN_004af573	match	
+004af5a8	EEContagionManager::FUN_004af5a8	match	
+004af5cb	EEContagionManager::Load	match	
+004af67a	EEContagionManager::FUN_004af67a	match	
+004af749	EEContagionManager::Save	equiv	
+004af7da	EEContagionManager::FUN_004af7da	match	
+004af82b	FUN_004af82b	match	
+004af85c	EEFireFunctor::EEFireFunctor	match	
+004af89e	EEFireFunctor::`scalar deleting dtor'	match	
+004af8ba	EEFireFunctor::~EEFireFunctor	match	
+004af8d4	EEFireFunctor::FUN_004a7428	match	
+004af8d8	EEFireFunctor::Slot14	match	
+004af8dc	EEFireFunctor::Slot18	match	
+004af8e0	EEFireFunctor::Slot0c	match	
+004af8e4	EEFireFunctor::Slot24	match	
+004af915	EEFireFunctor::Slot30	match	
+004af994	EEFireFunctor::Slot28	match	
+004afa3a	EEFireFunctor::Slot2c	match	
+004afa5d	EELeprosyFunctor::EELeprosyFunctor	match	
+004afa88	EEAreaEffectFunctor::Slot1c	match	
+004afa8b	EELeprosyFunctor::Slot0c	match	
+004afa8f	EELeprosyFunctor::Slot28	match	
+004afab6	EELeprosyFunctor::Slot24	match	
+004afae7	EELeprosyFunctor::Slot30	match	
+004afb29	EELocationCalamityClass::FUN_004afb29	match	
+004afb72	EELocationCalamityClass::Slot14	match	
+004afb76	EELocationCalamityClass::FUN_004a8952	match	
+004afbb9	EEPlagueFunctor::EEPlagueFunctor	match	
+004afbf3	EEPlagueFunctor::FUN_004a7428	match	
+004afbf7	EEAreaEffectFunctor::FUN_004a75f6	match	
+004afc1a	EEPlagueFunctor::Slot18	match	
+004afc20	EEPlagueFunctor::Slot30	match	
+004afc69	EEPlagueFunctor::Slot28	match	
+004afca6	EEUnitCalamityClass::FUN_004afca6	equiv	
+004afd04	EEUnitCalamityClass::FUN_004a8a26	match	
+004afd31	EEUnitCalamityClass::FUN_004a8952	match	
+004b129c	EEAECalamityImmunity::Slot20	match	
 004b129f	EEAIAStarGoalBase<EEAIAStarBoundedStorage, EEMap>::FUN_004b129f	match	
 004b18a8	EEMessage::FUN_004b18a8	match	
 004b18c5	EEMessage::FUN_004b18c5	match	
@@ -1337,9 +1613,11 @@
 004d7f8c	EEFWedge::EEFWedge	match	
 004d8079	EEFWedge::FUN_004d7235	equiv	
 004d84a2	EEAIAStarGraphMachineBase::FUN_004a445c	match	
+004d95e3	EECalamity::FUN_004d95e3	match	
+004d9f94	EECalamity::FUN_004d9f94	match	
 004daa16	ModelPoints_00570597::FUN_004daa16	match	
 004dd727	EEWorld::FUN_004dd727	match	
-004f43a5	EEUnitGoal::FUN_0060aa2a	match	
+004f43a5	EEAEManager::Slot8	match	
 004fcad3	RTSUnit::FUN_004fcad3	match	
 005112d5	EEMap::EEMap	match	
 0051136a	EEMap::EEMap	match	
@@ -1556,6 +1834,16 @@
 0053ba28	RTSWorld::FUN_0053ba28	match	
 0053ba3c	RTSWorld::FUN_0053ba3c	match	
 0053ba75	RTSDummyUnit::`scalar deleting dtor'	match	
+0053d016	EEPCalamityHelper::EEPCalamityHelper	match	
+0053d048	EEPCalamityHelper::`scalar deleting dtor'	match	
+0053d064	EEPCalamityHelper::~EEPCalamityHelper	match	
+0053d082	EEPCalamityHelper::FUN_0053d082	match	
+0053d0a2	EEPCalamityHelper::FUN_0053d0a2	match	
+0053d0b9	EEPCalamityHelper::FUN_0053d0b9	match	
+0053d199	EEPCalamityHelper::CreateDefault	match	
+0053d1b0	EEPCalamityHelper::Load	match	
+0053d255	EEPCalamityHelper::RepairPointers	match	
+0053d352	EEPCalamityHelper::Save	equiv	
 00545ab4	EEPhysics::EEPhysics	match	
 00545b2e	EEPhysics::`scalar deleting dtor'	match	
 00545b4a	EEPhysics::~EEPhysics	match	
@@ -1618,7 +1906,7 @@
 00549e61	EEPhysicsModel::FUN_00549e61	match	
 00549f82	EEPhysicsModel::FUN_00549f82	match	
 00549ff3	EEPhysicsModel::FUN_00549ff3	match	
-0054a4c7	EEAIAStarGraphMachineBase::FUN_004a4463	match	
+0054a4c7	EEAreaEffect::Slot44	match	
 0054a4ca	EEComplexUnit::FUN_0054a4ca	match	
 0054a4e7	EEComplexUnit::FUN_0054a4e7	match	
 0054a504	EEComplexUnit::FUN_0054a504	match	
@@ -1866,6 +2154,7 @@
 0055b25c	EEPlayer::FUN_0055b25c	equiv	
 0055b2e2	EEPlayer::FUN_0055b2e2	match	
 0055b3fb	EEPlayer::FUN_0055b3fb	match	
+0055b4ad	EEPlayer::FUN_0055b4ad	equiv	
 0055b8bb	EEPlayer::FUN_0055b8bb	match	
 0055b8cf	EEPlayer::FUN_0055b8cf	match	
 0055b8e1	EEPlayer::FUN_0055b8e1	equiv	
@@ -1874,9 +2163,11 @@
 0055bbe0	EEPlayer::FUN_0055bbe0	match	
 0055bbed	EEPlayer::FUN_0055bbed	match	
 0055bc4e	EEPlayer::FUN_0055bc4e	match	
+0055bcea	EEPlayer::FUN_0055bcea	equiv	
 0055be18	EEPlayer::FUN_0055be18	match	
 0055be2c	EEPlayer::FUN_0055be2c	match	
 0055bf4a	EEPlayer::FUN_0055bf4a	equiv	
+0055c00e	EEPlayer::FUN_0055c00e	match	
 0055c02a	EEPlayer::FUN_0055c02a	match	
 0055c03c	EEPlayer::FUN_0055c03c	match	
 0055c07f	EEPlayer::FUN_0055c07f	match	
@@ -1893,9 +2184,12 @@
 0055c802	EEPlayer::FUN_0055c802	equiv	
 0055cba4	EEPlayer::FUN_0055cba4	match	
 0055cc03	EEPlayer::FUN_0055cc03	equiv	
+0055cd08	EEPlayer::FUN_0055cd08	match	
+0055cd84	EEPlayer::FUN_0055cd84	match	
 0055d817	EEPlayer::FUN_0055d817	match	
 0055d81b	EEGroup::FUN_0055d81b	match	
 0055d82a	EEGroup::FUN_0055d82a	match	
+0055d83d	ApplyGeneratedEffectsToOthersFunctor::`scalar deleting dtor'	match	
 0055d85a	EESelectedGroup::`scalar deleting dtor'	match	
 0055d876	EEPlayerStatistics::FUN_0055d876	match	
 0055d891	EEPlayer::FUN_0055d891	match	
@@ -1965,7 +2259,7 @@
 0055fd9b	RTSPlayer::FUN_0055fd9b	match	
 0055fdc0	RTSPlayer::FUN_0055fdc0	match	
 0055fe79	RTSPlayer::FUN_0055fe79	match	
-0056278e	EEAIAStarGraphMachineBase::FUN_004a441d	match	
+0056278e	EEAreaEffect::Slot3c	match	
 00575324	EEGraphicObject::FUN_00575324	match	
 005a9c00	EEComplexDoppelganger::FUN_005a9c00	match	
 005b9e53	EEEvent::EEEvent	match	
@@ -2548,7 +2842,7 @@
 0060462a	EEUCHelicopter::FUN_0061ad41	match	
 006047ce	EEUCHelicopter::FUN_0062113b	match	
 00604852	EEUCHelicopter::FUN_0061b677	match	
-006048ab	EEAIAStarStorage::FUN_006048ab	match	
+006048ab	EEAreaEffect::FUN_0066353e	match	
 006048ae	EEUCHelicopter::FUN_00604e69	match	
 0060499f	EEUCHelicopterPriest::FUN_00605655	match	
 00604b73	EEUCHelicopterPriest::FUN_0061e737	match	
@@ -2575,7 +2869,8 @@
 00605605	EEUCLandPriest::FUN_0061e737	match	
 0060563c	EEUCHelicopterPriest::FUN_00605692	match	
 00605643	EEUCLandPriest::FUN_0062113b	match	
-0060564f	EEUGAttackGround::FUN_0060b931	match	
+0060564f	EECalamityClass::Slot30	match	
+00605652	EEAreaEffect::Slot48	match	
 0060565f	EEUCTorpedo::FUN_00605e0c	match	
 00605670	EEUCLandPriest::`scalar deleting dtor'	match	
 00605699	EEUCLandTransport::FUN_00608e30	equiv	
@@ -3215,7 +3510,7 @@
 006283ab	EEUnitGoal::EEUnitGoal	match	
 006283f8	EEUnitGoal::FUN_006283f8	match	
 0062841c	EEUnitGoal::FUN_0062841c	match	
-006285bf	EEUnitGoal::FUN_006285bf	match	
+006285bf	EEUnitCalamityClass::Slot14	match	
 006285c3	EEUnitGoal::FUN_006285c3	match	
 00628690	EEUnitGoal::FUN_00628690	match	
 006286af	EEUnitGoal::FUN_006286af	match	
@@ -3250,5 +3545,100 @@
 00628e8e	RTSUnit::FUN_00628e8e	match	
 00628f47	RTSUnit::FUN_00628f47	match	
 00628f9a	RTSUnit::FUN_00628f9a	match	
-00651420	EEUCAmbient::FUN_0062646d	match	
+00651420	EEAreaEffect::Slot20	match	
+006634ff	EEAECloaking::EEAECloaking	match	
+00663517	EEAECloaking::`scalar deleting dtor'	match	
+00663533	EEAECloaking::~EEAECloaking	match	
+0066353e	EEAECloaking::FUN_0066353e	match	
+0066354c	EEAECloaking::FUN_0066354c	match	
+00663565	EEAECloaking::FUN_00663565	match	
+006635b6	EEComplexUnit::FUN_006635b6	match	
+006635e1	EEAreaEffect::Slot2c	match	
+006635e6	EEAECloaking::FUN_006635e6	match	
+006635ed	EEAEEconomy::FUN_0066354c	match	
+0066365f	EEAEHealing::EEAEHealing	match	
+00663677	EEAEHealing::FUN_006648a8	match	
+006636a6	EEAEHealing::FUN_006635e6	match	
+006636ad	EEAEHealing::Slot48	match	
+00663707	EEAEHealing::`scalar deleting dtor'	match	
+00663729	EEAEManager::EEAEManager	match	
+00663760	EEAEManager::`scalar deleting dtor'	match	
+0066377c	EEAEManager::~EEAEManager	match	
+0066379c	EEAEManager::FUN_0066379c	match	
+006637b3	EEAEManager::FUN_006637b3	equiv	
+0066393e	EEAEManager::FUN_0066393e	match	
+00663955	EEAEManager::FUN_00663955	match	
+0066396a	EEAEManager::FUN_0066396a	match	
+00663a5f	EEAEManager::FUN_00663a5f	match	
+00663bc8	EEAEManager::FUN_00663bc8	equiv	
+00663c7b	EEAEManager::FUN_00663c7b	match	
+00663ca0	EEAEManager::FUN_00663ca0	match	
+00663cba	EEAEManager::FUN_00663cba	match	
+00663cd4	EEAEManager::FUN_00663cd4	match	
+00663cff	EEAEManager::FUN_00663cff	match	
+00663d1c	RebuildAreaEffectRegionListFunctor::RebuildAreaEffectRegionListFunctor	match	
+00663d43	EEAEManager::FUN_00663d43	match	
+00663d5a	EEAEManager::FUN_00663d5a	match	
+00663d94	EEAEManager::FUN_00663d94	match	
+00663dbd	EEAEManager::FUN_00663dbd	match	
+00663dfc	EEAEManager::FUN_00663dfc	match	
+00663e1c	EEAEManager::FUN_00663e1c	match	
+00663e3c	ClearAreaEffectsFunctor::FUN_0055c02a	match	
+00663e48	ApplyGeneratedEffectsToOthersFunctor::FUN_0055c02a	match	
+00663e54	UpdateGeneratedAreaEffectsFunctor::FUN_0055c02a	match	
+00663e69	RemoveRedundantAreaEffectsFunctor::FUN_0055c02a	match	
+00663e7b	UpdateAffectedByAreaEffectsFunctor::FUN_0055c02a	match	
+00663e95	RebuildAreaEffectRegionListFunctor::FUN_0055c02a	match	
+00663f06	FUN_00488b73	equiv	
+0066409a	EEAreaEffect::FUN_0066409a	match	
+006640ae	EEAEMorale::FUN_006635e6	match	
+006640b3	EEAEMorale::FUN_006640b3	match	
+006640ba	EEAEMorale::FUN_0066354c	match	
+0066410c	EEAEConversionImmunity::`scalar deleting dtor'	match	
+0066412e	EEAECalamityImmunity::`scalar deleting dtor'	match	
+00664150	EEAEEconomyFromUnits::FUN_006635e6	match	
+00664160	EEAEEconomyFromUnits::FUN_00664160	match	
+006641a3	EEAEEconomyFromUnits::Slot50	match	
+006641a8	EEAEEconomyFromUnits::`scalar deleting dtor'	match	
+006641ca	EEAEMoraleFromBuildings::EEAEMoraleFromBuildings	match	
+00664202	EEAEMoraleFromBuildings::FUN_006640b3	match	
+0066420f	EEAEMoraleFromBuildings::Slot3c	match	
+00664214	EEAEMoraleFromBuildings::Slot44	equiv	
+006643a1	FUN_00488b73	equiv	
+0066453f	HousesInSquare::FUN_0066453f	match	
+0066457a	HousesInSquare::FUN_0066457a	equiv	
+006645b5	FUN_00488b73	equiv	
+00664753	HousesInCircle::FUN_00664753	match	
+0066478e	HousesInCircle::FUN_0066478e	match	
+006647c3	EEAEMoraleFromMilitaryHeroes::EEAEMoraleFromMilitaryHeroes	match	
+006647db	EEAEMoraleFromMilitaryHeroes::FUN_006640b3	match	
+00664804	EEAEMorale::`scalar deleting dtor'	match	
+00664826	EEAreaEffect::EEAreaEffect	match	
+0066485e	EEAreaEffect::`scalar deleting dtor'	match	
+0066487a	EEAreaEffect::~EEAreaEffect	match	
+006648a8	EEAreaEffect::FUN_006648a8	match	
+006648cc	EEAreaEffect::FUN_006648cc	match	
+006648ef	EEAreaEffect::FUN_006648ef	match	
+0066494e	EEAreaEffect::FUN_0066494e	match	
+0066497b	EEAreaEffect::FUN_0066497b	match	
+0066498f	EEAreaEffect::FUN_0066498f	match	
+006649a0	EEAreaEffect::FUN_006649a0	match	
+006649af	EEAreaEffect::FUN_006649af	match	
+006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	equiv	
+00664a41	EEAreaEffectTemplate::`scalar deleting dtor'	match	
+00664a5d	EEAreaEffectTemplate::~EEAreaEffectTemplate	match	
+00664a89	EEAreaEffectTemplate::FUN_00664a89	match	
+00664af7	EEAreaEffectTemplate::FUN_00664af7	match	
+00664b52	EEAreaEffectTemplate::FUN_00664b52	match	
+00664be9	EEAreaEffectTemplate::FUN_00664be9	match	
+00664c71	EEAreaEffectTemplate::FUN_00664c71	match	
+00664d93	EEAreaEffectTemplate::FUN_00664d93	match	
+00664dc6	EEAreaEffectTemplate::FUN_00664dc6	match	
+00664def	EEUnitAreaEffectList::FUN_00664def	match	
+00664e0b	EEUnitAreaEffectList::FUN_00664e0b	equiv	
+00664ea1	EEUnitAreaEffectList::FUN_00664ea1	match	
+00664edb	EEUnitAreaEffectList::FUN_00664edb	match	
+00664f22	EEUnitAreaEffectList::FUN_00664f22	match	
+00664f3d	EEUnitAreaEffectList::FUN_00664f3d	match	
+00664f83	EEUnitAreaEffectList::FUN_00664f83	match	
 006751fd	EEUGExplore::FUN_004c209f	match	

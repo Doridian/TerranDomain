@@ -45,6 +45,7 @@ public:
     void FUN_004d16d8();                            // notes it if its graphic isn't there
 
     float GetField_b0() const { return mField_b0; }
+    float GetField_7c() const { return mField_7c; }
 
     EEGraphicObject *mGraphic;                      // NULL for one of the set
     Other mField_9c;

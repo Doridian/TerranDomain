@@ -30,6 +30,7 @@ public:
     S32 FUN_004fb6d4(EEComplexUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect, S32 *id, S32);  // to a place
     S32 FUN_004fb842(const GE3DPoint &location, EEGraphicEffect *effect, S32 *id);              // at a place
     S32 FUN_004fbb11(const GETransformation &location, EEGraphicEffect *effect, S32 *id);
+    S32 FUN_004fbc68(const GE3DPoint &from, const GE3DPoint &to, EEGraphicEffect *effect, S32 *id);    // from place to place
 };
 
 #endif

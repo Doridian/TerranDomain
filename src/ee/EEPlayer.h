@@ -131,6 +131,7 @@ public:
     U32 GetUnknownae8() const { return mUnknownae8; }
 
 
+    bool IsEnemy(EEPlayer *other) const { return other != this && mIsEnemy[other->mPlayerNumber] != 0; }     // (our name)
     // whether neither is the other's enemy
     bool FUN_00513b62(EEPlayer *other)
     {

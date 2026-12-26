@@ -23,7 +23,8 @@
 #include "EEAIContinentManager.h"
 #include "EEAirTrafficControl.h"
 #include "EEArtificialIntelligence.h"
-#include "EECalamityClass.h"
+#include "EECalamityManager.h"
+#include "EEContagionManager.h"
 #include "EEClient.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
@@ -215,7 +216,7 @@ U32 EEPhysics::FUN_00545ebf(bool isDumping, U32 parts)
             EEWorld::DAT_00918300.GetMap()->FUN_00512928(theFile);
         if (parts & 0x10) {
             EECalamityManager::Instance()->FUN_004a8f79(theFile);
-            EEWorld::DAT_00918300.FUN_0052e5ed()->Slot14(theFile);
+            EEWorld::DAT_00918300.FUN_0052e5ed()->FUN_004af4dc(theFile);
         }
         for (unit = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; unit != NULL; unit = unit->mLink->mNext)
             ((EEUnit *)unit)->FUN_005eb579(theFile, parts);

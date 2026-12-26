@@ -6,7 +6,7 @@
 #include "SmallWorld.h"
 
 #define private public
-#include "../../src/ee/EECalamityClass.h"
+#include "../../src/ee/EECalamityManager.h"
 #include "../../src/ee/EEMiniMap.h"
 #include "../../src/ee/EEPhysics.h"
 
@@ -93,7 +93,7 @@ DIFFTEST(WorldChecksum, "EEPhysics::FUN_00545ebf")
     sMapVirtuals[0x28 / 4] = (void *)NumberDump;
     Replace(0x005432d3, (void *)NumberSum);
     Replace(0x00542fdb, (void *)NumberDump);
-    Replace(0x0040cebd, (void *)Calamities);
+    Replace(t, "EECalamityManager::Instance", (void *)Calamities);
     Replace(t, "EEMap::FUN_00511de6", (void *)MapSum);
     Replace(t, "EEPathManager::FUN_004a1065", (void *)ClientDump);
     Replace(*(U32 *)0x00823b00, (void *)EndsRecording);      // the imported ESEndRecording

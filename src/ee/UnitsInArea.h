@@ -26,6 +26,11 @@ struct UnitIDEqual {
 // sorts them by number and drops those that are there twice
 void FUN_00411bd1(std::vector<EEComplexUnit *> &units, UnitIDLess, UnitIDEqual);
 
+// (our name) a test for FUN_00488b73: every unit
+struct IsAnyUnit {
+    bool operator()(EEComplexUnit *) const { return true; }
+};
+
 // Adds them to units, and says how many are in it then. A unit larger than a
 // tile can be in several of the map's regions: those are only there once if
 // isUnique.

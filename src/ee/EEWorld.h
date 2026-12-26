@@ -14,8 +14,10 @@
 #include "EEGameOptions.h"
 #include "EEInfluenceTable.h"
 #include "EEMap.h"
+#include "EEPCalamityHelper.h"
 #include "EEPlayer.h"
 #include "EETeam.h"
+#include "RTSTile.h"
 #include "RTSWorld.h"
 
 #include <deque>
@@ -27,7 +29,9 @@
 class EECalamity;
 class EEGameVariant;
 class EEGhostUnit;
+class EEContagionManager;
 class EEGameState;
+class EEGameVariant;
 
 // The vote on a player's proposal
 class EEVoting {
@@ -111,38 +115,6 @@ public:
 };
 
 ASSERT_SIZE(EEEnvironmentManager, 0x5c);
-
-// What goes on with calamities (its class's name isn't known)
-class Class_004af3ae {
-public:
-    virtual void Slot00() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot0c() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot14(FILE *file) = 0;                        // all of it, for the out of sync dump
-
-    void FUN_004af7da(EEUnit *unit, EEUnit *other);             // another in the place of a unit
-
-    unsigned char mUnknown4[0x24];
-};
-
-ASSERT_SIZE(Class_004af3ae, 0x28);
-
-class EEPCalamityHelper : public FSPersistent {
-public:
-    EEPCalamityHelper();
-    virtual S32 Load(U32 major, U32 minor, FSFile *file);
-    virtual S32 RepairPointers(U32 major, U32 minor);
-    virtual S32 Save(U32 major, U32 minor, FSFile *file);
-    virtual ~EEPCalamityHelper();
-    virtual FSPersistent *CreateDefault() const;
-
-    std::vector<EECalamity *> *mUnknown8;                       // 8 those of a loaded game
-    Class_004af3ae *mUnknownc;                                  // c
-};
-
-ASSERT_SIZE(EEPCalamityHelper, 0x10);
 
 // How a player did in the game that is over (its class's name isn't known)
 class Class_00532ba5 : public EEPlayerStatistics {
@@ -235,7 +207,8 @@ public:
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
     EEPlayer *GetOwnPlayer() const { return GetPlayer(mOwnPlayer); }
 
-    Class_004af3ae *FUN_0052e5ed();
+    bool FUN_004ac74e(U32 x, U32 y) { return GetMap()->GetTile(x, y)->mHeight < 0.0f; }     // whether a tile is under water
+    EEContagionManager *FUN_0052e5ed();
     // how the scenario has ended, 0 while it goes on (our name)
     U32 GetResult() const { return mUnknownba0 ? 0 : mScenarioManager->mUnknown200; }
     void FUN_0052e2b7(unsigned char result, U32 player);        // a player is out of the game, or has won: 1

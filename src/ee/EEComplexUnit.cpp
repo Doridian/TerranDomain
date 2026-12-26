@@ -1370,17 +1370,17 @@ void EEComplexUnit::FUN_005ec237()
 
 bool EEComplexUnit::FUN_005ec271(S32 kind)
 {
-    S32 value = 0;
-    return FUN_005ec289(kind, value);
+    EEGraphicEffect *effect = NULL;
+    return FUN_005ec289(kind, effect);
 }
 
-bool EEComplexUnit::FUN_005ec289(S32 kind, S32 &value)
+bool EEComplexUnit::FUN_005ec289(S32 kind, EEGraphicEffect *&graphic)
 {
     bool is = false;
     for (std::vector<EEAreaEffect *>::iterator effect = mUnknownf8.mItems.begin();
          effect != mUnknownf8.mItems.end(); ++effect) {
-        if ((*effect)->mClass->mUnknown20 == kind) {
-            value = (*effect)->mClass->mUnknown14;
+        if ((*effect)->mTemplate->mKind == kind) {
+            graphic = (*effect)->mTemplate->mEffect;
             is = true;
             break;
         }

@@ -58,6 +58,8 @@ public:
     S32 Save(FSFile &file);
 
 private:
+    friend class GE3DPoint;             // Get2DPoint
+
     float mX;
     float mY;
 

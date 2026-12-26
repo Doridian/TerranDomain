@@ -33,14 +33,17 @@
 #include "EEUGPatrol.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitSet.h"
+#include "EEUUUnitFunctor.h"
 #include "EEUserInterface.h"
 #include "EEWUnitsOffMapInfo.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "EEInfluenceTable.h"
+#include "Nearer.h"
 #include "RTSPhysics.h"
 #include "RTSTile.h"
+#include "UnitFunctions.h"
 
 #include <algorithm>
 #include <stdio.h>
@@ -3691,4 +3694,151 @@ void EEPlayer::FUN_0043d724(EEPlayer *, const U2DPoint<S32> &)
 
 void EEPlayer::FUN_0043f8e7(S32)
 {
+}
+
+// (its path isn't known: here, as only EEPlayer has it)
+class EEPSuggestRecomputeAllAreaEffects : public EEUUUnitFunctor {
+public:
+    virtual void FUN_0055c02a(EEComplexUnit *unit) { unit->mUnknowne4.FUN_00664f22(); }
+};
+
+void EEPlayer::FUN_0055c00e()
+{
+    EEPSuggestRecomputeAllAreaEffects functor;
+    FUN_00630944(this, &functor, false);
+}
+
+// What stands where a new building is goes: to the first of its waypoints that
+// is outside, or to the tiles around the building. As in EECCVolcano's
+// FUN_004ad368, a unit without a waypoint is moved to every free tile in turn.
+void EEPlayer::FUN_0055b4ad(EEUnit *building)
+{
+    GE3DPoint location;
+    GE3DPoint waypoint;
+    std::vector<EEComplexUnit *> units;
+    GE2DPoint point;
+    GERectangle area;
+    std::vector<U2DPoint<S32> > tiles;
+    GETransformation there(false);
+    S32 left = building->mTileX;
+    S32 top = building->mTileY;
+    EEUnitClass *unitClass = building->mClass;
+    S32 size = unitClass->mField_194;
+    S32 index = unitClass->mIndex;
+    float distance;
+
+    if (DAT_00917570.FUN_004a7618(index, 76))
+        return;
+    S32 right = left + size - 1;
+    area.SetBottom((float)(top + size - 1));
+    area.SetTop((float)top);
+    area.SetLeft((float)left);
+    area.SetRight((float)right);
+    FUN_0063617e(area, units);
+    U32 count = units.size();
+    for (U32 i = 0; i < count; i++) {
+        EEComplexUnit *unit = units[i]->mComplexUnit;
+        if (unit == NULL || unit == building || !FUN_0062a829(building, unit))
+            continue;
+        bool isMoved = false;
+        if (unit->GetWaypointCount() > 0)
+            while (unit->FUN_005edcf4() == 0) {
+                if (unit->FUN_005ec49b(waypoint, distance) != 0)
+                    continue;
+                point.SetX(waypoint.GetX());
+                point.SetY(waypoint.GetY());
+                if (!area.Contains(point)) {
+                    there = unit->GetLocation();
+                    there.SetPosition(waypoint);
+                    unit->FUN_005f043b(there, true);
+                    isMoved = true;
+                    break;
+                }
+            }
+        if (isMoved)
+            continue;
+        FUN_00630de5(0, left, top, size, tiles, false);
+        std::sort(tiles.begin(), tiles.end(), Nearer_004ae039(right, top));
+        U32 tileCount = tiles.size();
+        for (U32 j = 0; j < tileCount; j++) {
+            RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[j].GetX(), tiles[j].GetY());
+            if (tile != NULL && tile->mFirstUnit == NULL && FUN_0062c7c8(tiles[j], unit)) {
+                there = unit->GetLocation();
+                there.GetPosition(location);
+                location.SetX(tiles[j].GetX() + 0.5f);
+                location.SetY(tiles[j].GetY() + 0.5f);
+                if (EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(tiles[j].GetX(), tiles[j].GetY()))
+                    location.SetZ(EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(location.GetX(), location.GetY()));
+                there.SetX(location.GetX());
+                there.SetY(location.GetY());
+                there.SetZ(location.GetZ());
+                unit->FUN_005f043b(there, true);
+                unit->FUN_005e9770();
+                unit->FUN_005efcf0(kStateIdle);
+                unit->mClass->FUN_0061ad41(unit);
+            }
+        }
+    }
+}
+
+void EEPlayer::FUN_0055bcea(U32 state)
+{
+    GEColor color(1.0f, 1.0f, 1.0f);
+    UWideString text;
+    UWideString format;
+    UWideString title;
+    UWideString name;
+
+    if (state == 1) {
+        if (mUnknowna30 != 1) {
+            gResource->GetString(0x7c47, format);
+            gResource->GetString(0x7c45, title);
+            if (this != EEWorld::DAT_00918300.GetOwnPlayer()) {
+                if (Slot74())
+                    sprintf(text, (const char *)format, (const char *)mName);
+                else {
+                    sprintf(name, "%s - (%s)", (const char *)mUnknown468.mName, (const char *)mName);
+                    sprintf(text, (const char *)format, (const char *)name);
+                }
+                gUserInterfaceThread->FUN_00661e91(color, title, text, DAT_00917bb0.mRows[25].field_10 * 2, 0);
+            }
+        }
+    } else if (state == 2) {
+        if (mUnknowna30 != 2) {
+            gResource->GetString(0x7c46, format);
+            gResource->GetString(0x7c45, title);
+            if (this != EEWorld::DAT_00918300.GetOwnPlayer()) {
+                if (Slot74())
+                    sprintf(text, (const char *)format, (const char *)mName);
+                else {
+                    sprintf(name, "%s - (%s)", (const char *)mUnknown468.mName, (const char *)mName);
+                    sprintf(text, (const char *)format, (const char *)name);
+                }
+                gUserInterfaceThread->FUN_00661e91(color, title, text, DAT_00917bb0.mRows[25].field_10 * 2, 0);
+            }
+        }
+    }
+    mUnknowna30 = state;
+}
+
+void EEPlayer::FUN_0055cd08(U32 unitClass)
+{
+    if (mUpgrades[unitClass]->GetClassReferenceCount() == 0) {
+        UString *text = new UString;
+        sprintf(*text, "The unit %s BUTTONS might not have been preloaded for player %d - have a programmer verify this.\n",
+                (const char *)EEUnitClass::FUN_005e7c16(unitClass)->mName, mPlayerNumber);
+        mUnknown814.push_back(*text);
+        delete text;
+    }
+}
+
+void EEPlayer::FUN_0055cd84(U32 unitClass)
+{
+    if (mUpgrades[unitClass]->GetReferenceCount() == 0) {
+        UString *text = new UString;
+        sprintf(*text, "The unit %s might not have been preloaded for player %d - have a programmer verify this.\n",
+                (const char *)EEUnitClass::FUN_005e7c16(unitClass)->mName, mPlayerNumber);
+        mUnknown814.push_back(*text);
+        delete text;
+    }
 }

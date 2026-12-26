@@ -5,12 +5,16 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/GE2DPoint.h"
 
 class EEMouse {
 public:
     virtual ~EEMouse();
 
-    unsigned char mUnknown4[0x94];
+    const GE2DPoint &GetLocation() const { return mLocation; }
+
+    GE2DPoint mLocation;                // 4  what 004afd04 looks for a unit under
+    unsigned char mUnknownc[0x8c];
     U32 mUnknown98;                     // 98
     unsigned char mUnknown9c[4];
     volatile bool mIsInShiftMode;                // a0  EEMEnterShiftMode sets it, EEMExitShiftMode clears it

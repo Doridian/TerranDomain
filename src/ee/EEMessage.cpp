@@ -13,7 +13,7 @@
 #include "EEActiveGroup.h"
 #include "EEAirTrafficControl.h"
 #include "EESelectedGroup.h"
-#include "EECalamityClass.h"
+#include "EECalamityManager.h"
 #include "EEClient.h"
 #include "EEComplexUnit.h"
 #include "EEDataPreLoading.h"

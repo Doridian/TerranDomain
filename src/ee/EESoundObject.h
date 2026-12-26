@@ -24,6 +24,7 @@ public:
         return index < DAT_008d1f78.size() ? DAT_008d1f78[index] : NULL;
     }
 
+    float GetField_7c() const { return mField_7c; }
     U32 GetSound() const { return mSound; }
     S32 FUN_004d49a6();                             // references it: the first loads it
     void FUN_004d4a51();                            // plays it once
@@ -50,8 +51,12 @@ public:
 ASSERT_SIZE(EESoundObject, 0x30);
 
 class EEPlayer;
+class GE3DPoint;
 
 // plays it if the player is the one who plays here
+// how loud a sound at a place is for the camera, and where; the last one is for nothing
+void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, float *pan, float *pitch, float reach);
+
 U32 FUN_0053bb1d(EEPlayer *player, EESoundObject *sound);
 
 #endif

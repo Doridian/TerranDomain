@@ -73,7 +73,7 @@
 004696b2	func	?sort@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@@Z	00466ed4 sorts its towns with it
 004697a6	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@@Z	00466ed4 sorts the gates with it
 0046988a	func	?sort@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@@Z	00466ed4 sorts the areas with it
-0046996e	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAnyUnit@@_N@Z	the template of 00488b73 with a test that is always true: 00466ed4 calls it
+0046996e	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAnyUnit@@_N@Z	the template of 00488b73 with a test that is always true: 00466ed4 and 004aeba5 call it
 00469afc	func	?find_if@std@@YA?AV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@V21@0UIsOnContinent@@@Z	the instance that 004686e0 calls
 00469c47	func	?Sort@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0HUTileSorter@@@Z	the instance that 0046935a calls
 00469d54	func	?FUN_00469d54@?$RTSRegionTable@PAVEEComplexUnit@@@@QBEXABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	00469440 calls it with the map's table of units
@@ -159,6 +159,10 @@
 004a644b	func	EEAIAStarFastStorage::FUN_0041f876	hides the base's 0041f876, as 0041a092 does
 004a646e	func	EEAIAStarFastStorage::FUN_00420030	hides the base's 00420030, as 0041a092 does
 004a64ec	func	EEAIAStarBoundedPathGoal::FUN_004a64b5	does what EEAIAStarPathfindingGoal's 004a64b5 does, called by 004a59c4 in its place
+004a9034	func	?GetCalamityClassOffsetToSave@EECalamityManager@@QAE_NPAVEECalamityClass@@AAK@Z	the condition of the check at 0053d352 names it (EEPCalamityHelper.cpp line 345)
+004afb76	func	?FUN_004a8952@EELocationCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities at a place; calls 004a8952
+004afd04	func	?FUN_004a8a26@EEUnitCalamityClass@@UAEJJJJJ@Z	slot 18 of the vtables of all classes of calamities on a unit
+004afd31	func	?FUN_004a8952@EEUnitCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities on a unit; calls 004a8952
 004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls
 004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
 004c047e	func	??0EEMAddPatrolPoint@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
@@ -408,6 +412,9 @@
 006288e7	func	??0EEWheel@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 00631a09	func	?EEUUGetIsUnitClassTargetable@@YA_NPAVEEUnitClass@@@Z	the condition of the check 008b29b0 names it, which 0060b544 makes with it
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
+006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
+006645b5	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInCircle@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
 0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
 0066c48f	func	EERandomMap::CreateRandomMap	its own message 008b9420 begins with the name
 0066c836	func	EERandomMap::CreateValidMap	its own message 008b9460 begins with the name

@@ -15,8 +15,14 @@ public:
     GE3DPoint(const GETransformation &transformation);      // its position
     ~GE3DPoint() {}
 
+#ifdef GE3DPOINT_ASSIGN_IMPORTED
+    // some of the game's files call lle's: they define this before they include it
+    GE3DPoint &operator=(const GE3DPoint &other);
+    GE3DPoint &operator+=(const GE3DPoint &other);
+#else
     GE3DPoint &operator=(const GE3DPoint &other) { mX = other.mX; mY = other.mY; mZ = other.mZ; return *this; }
     GE3DPoint &operator+=(const GE3DPoint &other) { mX += other.mX; mY += other.mY; mZ += other.mZ; return *this; }
+#endif
     GE3DPoint &operator+=(const GEVector &offset)
     {
         mX += offset.GetX();
@@ -67,6 +73,7 @@ public:
             + (mZ - other.mZ) * (mZ - other.mZ);
     }
     GE2DPoint Get2DPoint() const { return GE2DPoint(GetX(), GetY()); }
+    void Get2DPoint(GE2DPoint &point) const { point.mX = mX; point.mY = mY; }    // (our name)
 
     // adds the points every step on the way to end, then end itself
     void InterpolateTo(const GE3DPoint &end, float step, std::vector<GE3DPoint> &points) const;
@@ -79,6 +86,7 @@ public:
     void SetZ(float z) { mZ = z; }
     void SetXY(float x, float y) { mX = x; mY = y; }
     void SetXYZ(float x, float y, float z) { mX = x; mY = y; mZ = z; }
+    void Copy(const GE3DPoint &other) { mX = other.mX; mY = other.mY; mZ = other.mZ; }    // operator= inline (our name)
 
     void GetChecksum(ESChecksum &checksum) const {}
     S32 Load(FSFile &file);

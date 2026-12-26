@@ -116,7 +116,7 @@ They need classes that nobody has decompiled:
 | what | where |
 | --- | --- |
 | loading the media | graphics `004d29bc`, `004d1ad4`, `004d2ed8`, `004d2f81`, `004d33c5`; terrain `004d579a`, `004d586f`, `004d5a54`, `004d5acb`; terrain colours `004d50bb`; buttons `004cfe6b`, `004cff8b`, `004d016b`, `004d036e`; model points `004d3c73`, `004d4d8e` |
-| tables of managers | civilizations `00669292`, calamities `004a8b09`, unit sets `0052c0a3`, area effects `0066396a`, ambient sounds `0051a74e` |
+| tables of managers | civilizations `00669292`, unit sets `0052c0a3`, ambient sounds `0051a74e` |
 | rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c`, effects of events `005ba072` ff. |
 
 ## The messages
@@ -170,7 +170,7 @@ the part that was needed: who writes the class completes the header.
 | `EEComplexUnit.h` | the rest of the units: 0x348 bytes, all fields. Written, in two objects as the original has them: `EEComplexUnitSave.cpp` (our name; loads and saves) and `EEComplexUnit.cpp` |
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
-| `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written but for 0055b4ad, 0055bcea, 0055c00e, 0055cd08 and 0055cd84 |
+| `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written |
 | `EEComputerPlayer.h`, `Class_0048737e.h`, `EECPCivilizationManager.h`, `EECPResourceManager.h`, `EECPBuildManager.h` | a computer player, its resource areas and the managers of its towns, of what it gathers and of what it builds ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `EECPUnitManager.h`, the units, are parts |
 | `UnitClassRows.h` | the rows of `dbobjects` that the code knows by number |
 | `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
@@ -180,6 +180,8 @@ the part that was needed: who writes the class completes the header.
 | `EEPPatrolGroup.h` | the flags of a patrol. Written |
 | `EEPhysicsModel.h`, `EEPM*.h` | how units move: one model for each kind (land, hovercraft, ships, submarines, sea animals, aircraft, birds, helicopters, buildings, shots, missiles), picked by the class. Written. `EEWorld`'s tick calls it for each unit: a step (0054d7ae), an attacker's (0054da82), a dying one's (0054ddff) or a standing one's (0054de35), then the collisions ([PATHFINDING.md](PATHFINDING.md)). `tests/ee/Motion.cpp` runs them on random units |
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |
+| `EEAreaEffect.h`, `EEAE*.h`, `EEAEManager.h`, `EEUnitAreaEffectList.h` | what a unit gives to those around it (healing, morale, economy, cloaking, immunity): below. Written |
+| `EECalamity.h`, `EECalamityClass.h`, `EECC*.h`, `EECalamityManager.h`, `EEContagion*.h`, `EEPCalamityHelper.h` | calamities: below. Written |
 | `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300`. Written but for 0052f853, the statistics at the end |
 | `RTSPhysics.h`, `EEPhysics.h` | the thread that plays the ticks ([SIMULATION.md](SIMULATION.md)). Written |
 | `EETeam.h`, `EEGameState.h` | players allied for good and what they win by; a game to start, new or loaded, before the world has it (`EEWorld::FUN_0052e7c8`) |
@@ -241,6 +243,52 @@ A class derived without a destructor of its own still needs
 Then rename it in the header and everywhere, and say in the comment where
 the name is from. What a save writes, and in which order (`005e6c29`,
 [FORMATS.md](FORMATS.md)), gives types.
+
+### Area effects
+
+`EEAEManager` has the rows of `dbareaeffect` as `EEAreaEffectTemplate`s and makes an
+`EEAreaEffect` of one for a unit. `mActive` has all that are going on. Every other second of
+game time (00663dbd) each of them finds the units in its circle again and tells them; a unit
+keeps what it stands in in its `EEUnitAreaEffectList` (`mUnknowne4`), which asks each effect of a
+kind for the value it changes, and takes the strongest. 0055c00e has all of a player's units
+look again, when a building of class 37 comes or goes.
+
+What counts in the simulation is the value, the kind and the reach. The graphic effect at a unit
+(006648cc) and the media that are referenced (00663cd4, 006649a0) are only drawn.
+
+### Calamities
+
+`EECalamityManager::Instance()` has the kinds, `EECalamityClass`, a row of `dbcalamity` each, and
+those that are going on, `EECalamity`: plain data, whose placeholders each kind uses as it likes.
+An order (`EEUGCastCalamity`) or a trigger starts one: without a target (004a8df4), on a tile
+(004a8e46) or on a unit (004a8f05). The kind's virtual functions do the rest: Slot04 begins it,
+Slot38 is a tick and gives 7 when it's over, Slot08 ends it.
+
+| kind | `class_type` | what |
+| --- | --- | --- |
+| `EECCEarthquake` | 3 | buildings in a circle that grows |
+| `EECCHurricane` | 4 | a unit that wanders and hurts those near it |
+| `EECCPlague` | 7 | spreads from unit to unit |
+| `EECCLeprosy` | 8 | hurts units, doesn't spread |
+| `EECCVolcano` | 9 | a building that throws rocks; who stands there is moved away |
+| `EECCFire` | 10 | on buildings and ships, spreads |
+| `EECCMorale` | 13 | a unit takes more damage |
+| `EECCTimeWarp` | 14 | a unit is gone for a while |
+| `EECCTeleport` | 15 | who casts it goes elsewhere |
+| `EECCAreaEffect`, `EECCAEExtraDamage` | 16, 17 | hurts the units at a place, or makes them easier to hurt |
+
+What spreads or stays with units is an `EEContagionHelper` of the world's `EEContagionManager`
+(`EEWorld::FUN_0052e5ed`): the units that have it, and an `EEContagionFunctor` with the kind's
+rules (whom it takes, how far, how probable in a second, what it does in a tick). 004aef93 spreads
+it, with a random number of the simulation's for each pair of units.
+
+**Drawn, not counted**: the graphic effects (`mBeginEffect`, `mHitEffect`, ...; `mEffectHandle`
+is what to stop), the sounds (`mSound`, `mSound2`), the earthquake's shaking of the camera
+(004aa52e). Two things tie them to the simulation, and a new way to draw has to keep them:
+several kinds wait for as long as their first graphic effect is (`mField_8c`), and a volcano's
+height is that of its effect (`mField_7c`).
+
+`tests/ee/AreaEffects.cpp` and `tests/ee/Calamities.cpp` run them.
 
 ## What has made it match
 

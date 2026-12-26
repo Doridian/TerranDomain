@@ -125,11 +125,11 @@ struct DbAreaEffectRow {
     char name[100];
     S32 value;
     S32 index;
-    S32 field_6c;
-    S32 field_70;
+    S32 kind;
+    S32 shape;
     S32 field_74;                       // dbgfxeffects.index
-    S32 field_78;
-    S32 field_7c;
+    S32 unitSet;                        // dbunitset.index
+    S32 relation;
     S32 field_80;                       // dbgfxeffects.index
     S32 graphic;                        // dbgraphics.index
     S32 field_88;
@@ -137,12 +137,12 @@ struct DbAreaEffectRow {
     S32 field_90;
     S32 field_94;
     S32 field_98;
-    float field_9c;
-    float field_a0;
-    float field_a4;
-    float field_a8;
+    float radius;
+    float red;
+    float green;
+    float blue;
     float field_ac;
-    S32 field_b0;
+    float field_b0;
     bool field_b4;
     bool field_b5;
     bool field_b6;
@@ -213,7 +213,8 @@ struct DbCalamityRow {
     S32 field_dc;
     S32 field_e0;
     S32 nameString;                     // a string of Language.dll
-    S32 field_e8;
+    bool field_e8;
+    unsigned char pad_e9[3];
 
 #ifdef PORT
     void Read(DbRowReader &from);

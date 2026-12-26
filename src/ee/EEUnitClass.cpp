@@ -17,6 +17,7 @@
 #include "EEAnimal.h"
 #include "EEButtonObject.h"
 #include "EECalamityClass.h"
+#include "EECalamityManager.h"
 #include "EEComplexUnit.h"
 #include "EEDatabase.h"
 #include "EEEffectManager.h"
@@ -723,7 +724,7 @@ void EEUnitClass::FUN_0061dae6(EEComplexUnit *unit, float radius, float attack, 
     EEComplexUnit *other;
     std::vector<EEComplexUnit *> hurt;
     float distance = radius * radius;
-    S32 value = 0;
+    EEGraphicEffect *value = NULL;
     S32 tileX = unit->mTileX;
     S32 tileY = unit->mTileY;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
@@ -750,8 +751,8 @@ void EEUnitClass::FUN_0061dae6(EEComplexUnit *unit, float radius, float attack, 
                     continue;
                 hurt.push_back(other);
                 if (unit->mClass->mIndex == 367 && other->FUN_005ec289(3, value)) {
-                    if (value != 0)
-                        EEWorld::DAT_00918300.mEffects->FUN_004fae07(other, (EEGraphicEffect *)value, 0, 0, 0, 0);
+                    if (value != NULL)
+                        EEWorld::DAT_00918300.mEffects->FUN_004fae07(other, value, 0, 0, 0, 0);
                     continue;
                 }
                 float share = GetDamageFactor(weapon, ammoType, other->GetClass(), unit->GetPlayer()->GetPlayerNumber(),
@@ -784,13 +785,13 @@ void EEUnitClass::FUN_0061dae6(EEComplexUnit *unit, float radius, float attack, 
 void EEUnitClass::FUN_0061de61(EEComplexUnit *unit, EEUnit *target)
 {
     EEComplexUnit *other = NULL;
-    S32 value = 0;
+    EEGraphicEffect *value = NULL;
 
     if (target != NULL)
         other = target->mComplexUnit;
     if (unit->mClass->mIndex == 367 && other != NULL && other->FUN_005ec289(3, value)) {
-        if (value != 0)
-            EEWorld::DAT_00918300.mEffects->FUN_004fae07(other, (EEGraphicEffect *)value, 0, 0, 0, 0);
+        if (value != NULL)
+            EEWorld::DAT_00918300.mEffects->FUN_004fae07(other, value, 0, 0, 0, 0);
         return;
     }
 

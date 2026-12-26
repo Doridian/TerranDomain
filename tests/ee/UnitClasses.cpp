@@ -426,7 +426,7 @@ DIFFTEST(ClassCloaks, "EEUnitClass::FUN_006240d8")
     Replace(0x635f39, FindNear);
     Replace(0x631a70, IsHiddenFrom);
     Replace(t, "EEComplexUnit::FUN_005ec271", HasEffect);
-    Replace(0x664ea1, ApplyEffect);
+    Replace(t, "EEUnitAreaEffectList::FUN_00664ea1", ApplyEffect);
     Replace(0x515d68, NoteMoved);
     while (t.Case(20000)) {
         MakeWorld(t);

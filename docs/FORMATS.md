@@ -462,7 +462,7 @@ objects players remember on a tile (`remembered`, below).
 These parts the classes are known to write, but no file has tried them:
 
 - remembered complex objects
-- calamities (ee:53d352): `scn.py` refuses a file with one
+- calamities (ee:53d352, below): `scn.py` refuses a file with one
 - effects of a kind other than the eight that occur: refused too
 - most orders of a unit but going somewhere and gathering, storms,
   aircraft and their airfields, patrols, towns, improvements, groups, much of
@@ -508,6 +508,33 @@ The header has the scenario's name and description, the version, the
 players' names, the date it was saved, 16 slots of settings, some forty more
 settings (ee:525538, ee:5248d5), the list of tags, and seven names of
 pictures, sounds and films (ee:5b571e), a copy of the scenario manager's.
+
+### Calamities
+
+`EEPCalamityHelper::Save`. No file that we have has one, so this is from the code, which matches.
+An s32 count and so many `EECalamity`s (ee:4a82ba), then the `EEContagionManager`: a u32 count
+and for each a u32, which calamity it belongs to, and an `EEContagionHelper`.
+
+| `EECalamity` | what |
+| --- | --- |
+| rectangle | 4 floats |
+| 2 points | the target's place, and one more: 3 floats each |
+| u32 count, s32s | which of its effects it has shown; six |
+| u32 | the target's unit ID, -1 without |
+| u32 | the kind: its row in `dbcalamity` |
+| 4 floats | the part of an earthquake or storm that's at its middle, two for the kind, height |
+| 2 s32 | for the kind |
+| float | milliseconds since it began |
+| u32 | the ID of who cast it, -1 for the scenario's |
+| u32 | the player |
+| 2 floats | milliseconds between its steps, and since the last |
+| 2 s32 | a tile, for the kind |
+| u32 | the graphic effect |
+| 5 bools | two for the kind, has begun, has a place, has a unit |
+
+An `EEContagionHelper` is a u32 count and the IDs of the units that have it, an s32 number (which a
+calamity keeps to find it), and two floats, milliseconds since it spread. On loading, a
+calamity whose caster is gone is dropped (ee:53d255), and a contagion without its calamity, too.
 
 ### Terrain
 

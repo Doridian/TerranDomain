@@ -27,6 +27,8 @@ public:
     float GetField_d4() const { return mField_d4; }
     float GetField_d8() const { return mField_d8; }
     S32 GetField_dc() const { return mField_dc; }
+    float GetField_e0() const { return mField_e0; }
+    S32 GetField_c8() const { return mField_c8; }
     static float GetShare(U32 unitClass) { return Get(DAT_009187f8)->FUN_0040f834(unitClass); }    // (our name)
 
 private:

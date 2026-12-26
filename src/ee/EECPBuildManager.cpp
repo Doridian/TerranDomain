@@ -183,11 +183,6 @@ struct IsOnContinent {
     U16 mContinent;
 };
 
-// (our name) every unit
-struct IsAnyUnit {
-    bool operator()(EEComplexUnit *) const { return true; }
-};
-
 // (our name) the citizens who are building or repairing a unit now
 struct IsWorkingOn {
     IsWorkingOn(EEUnit *target) : mTarget(target) {}

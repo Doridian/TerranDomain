@@ -203,3 +203,6 @@ which multiplayer between the original and a port would have to keep.
 | ee:005fb8e7 (a plane's way to its order) | Uses the result of a cast to `EEUGAttackUnit` without looking at it | code |
 | ee:005fbba0 (a plane's new state) | `Land` and `RecalculateLanding` read the plane's airport without looking whether it still has one | code, `make difftest` |
 | ee:006092f3 (whether a unit can get out of a transport) | Can be given no transport, as ee:00607410 does. In the case of one area a land transport or a fortress reads it anyway. Ships don't | code |
+| ee:004aa638 (`EECCEarthquake`'s tick) | A part of a wall or gate that is protected against calamities shows the effect of that and is hurt all the same; other buildings aren't | code, `make difftest` |
+| ee:004ad368 (`EECCVolcano`), 0055b4ad (`EEPlayer`, a new building) | A unit in the way that has no way out is moved to every free tile around in turn, the nearest first, instead of to the first: it ends on the farthest | code, `make difftest` |
+| ee:004a98ed (`EECCAreaEffect`) | Takes the height of its effect from the ground at its target, or 0 over water, by whether the tile of who casts it is water, not the target's | code; only what's drawn |
