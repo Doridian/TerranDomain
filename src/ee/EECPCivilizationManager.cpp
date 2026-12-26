@@ -20,7 +20,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
 

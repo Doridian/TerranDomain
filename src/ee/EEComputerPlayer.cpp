@@ -2,7 +2,7 @@
 
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
-#include "Class_0042f30a.h"
+#include "EEArtificialIntelligence.h"
 #include "Class_0048737e.h"
 #include "Class_0048e928.h"
 #include "DbCPBehavior.h"
@@ -26,7 +26,7 @@
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "RTSPhysics.h"
+#include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
@@ -86,7 +86,7 @@ inline S32 Limit(S32 value, S32 least, S32 most)
     return value;
 }
 
-void Class_0042f30a::FUN_0042f30a()
+void EEArtificialIntelligence::FUN_0042f30a()
 {
     mPlayers.clear();
     for (U32 i = 0; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
@@ -101,7 +101,7 @@ void Class_0042f30a::FUN_0042f30a()
     mNextTime = 0;
 }
 
-void Class_0042f30a::FUN_0042f395()
+void EEArtificialIntelligence::FUN_0042f395()
 {
     U32 now = gPhysicsThread->mTime;
 
@@ -187,8 +187,8 @@ void EEComputerPlayer::FUN_0042f7a5()
 
     if (!mIgnoresHumansLevel) {
         for (U32 i = 0; i < EEWorld::DAT_00918300.FUN_0044131b() && !isLast; i++)
-            SPEND4(EEWorld::DAT_00918300.mUnknown9b0), isLast = EEWorld::DAT_00918300.GetGroup(i).mWonders->FUN_0052c3a0()
-                && !EEWorld::DAT_00918300.GetGroup(i).FUN_004413d0(GetPlayerNumber());
+            SPEND4(EEWorld::DAT_00918300.mTeams), isLast = EEWorld::DAT_00918300.mTeams[i].mVictoryCondition->FUN_0052c3a0()
+                && !EEWorld::DAT_00918300.mTeams[i].FUN_004413d0(GetPlayerNumber());
         if (!isLast && !isDeathmatch) {
             for (U32 number = 1; number < EEWorld::DAT_00918300.mPlayerCount; number++) {
                 EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);

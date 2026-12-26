@@ -24,6 +24,8 @@ public:
     virtual U32 FUN_0052c5cf();
     virtual S32 FUN_0052c559(U32 major, U32 minor, FSFile *file);       // loads it
 
+    bool FUN_0052c3a0();                        // whether the team has enough wonders together
+
     U32 mUnknown4;
     EETeam *mTeam;
 };
