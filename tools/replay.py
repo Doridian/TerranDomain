@@ -55,6 +55,7 @@ OUT = ROOT / "build" / "replay"
 RUN_PY = ROOT / "tools" / "run.py"
 STALL = 90          # seconds without a new hash: the game hangs
 START = 240         # until the first one
+LEAVE = 15          # and to go, after its last tick
 JOBS = 3
 # in a git worktree with its name, as the Wine prefixes are the user's, not the checkout's
 NAME = f"replay-{ROOT.name[-6:]}-" if (ROOT / ".git").is_file() else "replay-"
@@ -219,6 +220,10 @@ def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off:
                 seen, size = time.time(), now
             elif live != 1 and time.time() - seen > (STALL if size else START):
                 end = "hung"
+        # it goes by itself, once the hook has written the counts of the calls for the last time
+        until = time.time() + LEAVE
+        while end == "end" and alive(pid) and time.time() < until:
+            time.sleep(0.05)
     finally:
         run_py(instance, "stop", check=False)
     last = last_line(hashes).split("\t")
