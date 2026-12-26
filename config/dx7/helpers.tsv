@@ -1,0 +1,13 @@
+# Our functions without a name in the original that differ from the original's there, but not in
+# what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
+# for anything), address (- if the original has it only inline, or not at
+# all; * for all instances), what differs.
+# Read the whole listing before adding one: a row is for good. Sorted.
+??0?$vector@*@std@@QAE@ABV01@@Z	10001ce3	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	10001e71	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector_iterator@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
+??G?$vector_iterator@UTransformStack@GERasterizer@@PAU12@AAU12@@std@@QBE?AV01@H@Z	-	inline in the original
+?clear@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
+?erase@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
+?pop_back@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
+?push_back@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there

@@ -8,7 +8,8 @@ Fails unless every variable starts with the original's value, where its address
 is known, and every function matches byte for byte or is in
 config/<module>/equiv.tsv: equivalent code that VC6 lays out differently, with
 how sure that is and the reason. One listed there that matches after all fails
-too: take it out.
+too: take it out. What such functions call without a name in the original (functors,
+template instances) is compared, too: tools/audit.py.
 
 An inline function is compiled into every object that uses it, so the counts
 are of distinct functions of the original: by address, a folded one is one.
@@ -25,6 +26,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import audit  # noqa: E402
 import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,6 +72,8 @@ def compile_source(mod: modules.Module, cpp: Path, out: Path) -> str | None:
     out.unlink(missing_ok=True)
     # cpp may be in tests/, too
     flags = ["/I" + os.path.relpath(ROOT / "src" / "dinkum", cpp.parent) if f.startswith("/I") else f for f in FLAGS]
+    if (ROOT / "tests") in cpp.parents:
+        flags.append("/Zm300")      # more memory for its templates than it takes by itself
     r = subprocess.run(["nice", "-n", "10", str(ROOT / "tools" / "vc6.sh"), *flags, *DEFINES.get(mod.name, []),
                         f"/Fo{os.path.relpath(out, cpp.parent)}", cpp.name], cwd=cpp.parent, capture_output=True, text=True)
     return r.stdout + r.stderr if r.returncode or not out.exists() else None
@@ -93,11 +97,13 @@ def main() -> int:
         out = object_path(mod, cpp)
         error = compile_source(mod, cpp, out)
         return error, None if error is not None else subprocess.run(
-            [sys.executable, "-I", str(ROOT / "tools" / "fcompare.py"), str(out), *(["-v"] if args.verbose else [])],
+            [sys.executable, "-I", str(ROOT / "tools" / "fcompare.py"), str(out), "--facts", *(["-v"] if args.verbose else [])],
             capture_output=True, text=True)
 
-    sources = [cpp for cpp in sorted(src.glob("*.cpp")) if not args.names or cpp.stem in args.names]
+    everything = sorted(src.glob("*.cpp"))
+    sources = [cpp for cpp in everything if not args.names or cpp.stem in args.names]
     pool = ThreadPoolExecutor(JOBS)
+    compared: list[Path] = []
     for cpp, (error, r) in zip(sources, pool.map(one, sources)):
         if r is None:
             print(error)
@@ -107,6 +113,8 @@ def main() -> int:
         if r.stderr.strip():
             print(r.stderr)
             bad += 1
+        else:
+            compared.append(object_path(mod, cpp))
         for line in r.stdout.splitlines():
             m = re.match(r"^ *(match|reloc|data|\d+%)  ([0-9a-f]{8})  (.*)", line)
             if not m:
@@ -131,9 +139,14 @@ def main() -> int:
         if addr not in matched:
             bad += 1
             print(f"{line}   <- should match")
+    wrong, helpers = audit.check(mod, compared, JOBS, len(compared) == len(everything), args.verbose)
+    bad += len(wrong)
+    for text in wrong:
+        line, *listing = text.split("\n")
+        print("\n".join([f"  helper          {line}   <- should match, or have a row in helpers.tsv", *listing]))
     sure = ", ".join(f"{sum(known[a].sure == s for a in equivalent)} {s}" for s in SURE)
     print(f"match: {mod.name}: {len(matched)} functions match byte for byte ({copies} with every object's copies), "
-          f"{len(equivalent)} equivalent ({sure}), {bad} wrong")
+          f"{len(equivalent)} equivalent ({sure}), {helpers}, {bad} wrong")
     return 1 if bad else 0
 
 

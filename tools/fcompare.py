@@ -107,6 +107,7 @@ class Coff:
             self.sections.append(Section(name=name, data=d[rawoff:rawoff + size] if rawoff else b"\0" * size,
                                          relocs=relocs, code=bool(chars & 0x20)))
         self.symbols: dict[int, Symbol] = {}
+        self.inline: set[int] = set()       # the sections that any object may have, too: inline functions, templates
         i = 0
         while i < nsym:
             o = symoff + 18 * i
@@ -115,6 +116,8 @@ class Coff:
                 else raw.rstrip(b"\0").decode("latin-1")
             value, secno, typ, cls, aux = struct.unpack_from("<IhHBB", d, o + 8)
             self.symbols[i] = Symbol(name=name, value=value, sec=secno, func=(typ >> 4) == 2, cls=cls)
+            if aux and cls == 3 and secno > 0 and name == self.sections[secno - 1].name and d[o + 18 + 14] == 2:
+                self.inline.add(secno)
             i += 1 + aux
 
     @cached_property
@@ -189,7 +192,7 @@ def plain(name: str) -> str:
             n = demangle.demangle(name).name.spell(tags=False)
             for t in ("`vftable'", "`local vftable'"):
                 if n.endswith("::" + t):
-                    return n[:-len(t)].replace("> >", ">>") + "vftable"     # as classes.tsv closes nested templates
+                    return n[:-len(t)].replace("> ", ">") + "vftable"     # as classes.tsv closes nested templates
             return n
         except demangle.Error:
             parts = name[1:].split("@@", 1)[0].split("@")
@@ -275,7 +278,7 @@ class Exe:
                 self.sizes[a] = int(c[1])
                 self.names[a] = c[3]
         # identical functions the linker folded into one, by the evidence's words
-        self.folded: dict[str, str] = {}
+        self.folded: dict[str, str] = {}        # use folded_into(): a plain name can have overloads
         self.given: dict[int, str] = {}         # config/symbols.tsv's
         classes = modules.current().config / "classes.tsv"
         for line in classes.read_text().splitlines() if classes.exists() else []:
@@ -310,10 +313,17 @@ class Exe:
 
     def size(self, addr: int) -> int | None:
         """A function's, by the map. Ghidra doesn't always follow a switch, and ends
-        the function in it: VC6 puts the jump table right behind the code."""
+        the function in it: VC6 puts the jump table right behind the code. Nor does a
+        function end with a comparison, or jump past its end on a condition: the next
+        one is its other part."""
         size = self.sizes.get(addr)
         if size is None:
             return None
+        if size > 2 and self.read(addr + size - 2, 1) in b"\x39\x3b" and self.sizes.get(addr + size) \
+                and disasm(self.read(addr, size), addr, lambda *_: None)[-1][1].startswith("cmp"):
+            size += self.sizes[addr + size]
+        if self.sizes.get(addr + size) and self.jumps_to(addr, size):
+            size += self.sizes[addr + size]
         end = addr + size
         after = next(iter(self.starts(end, end + 0x10000)), end)
         for m in re.finditer(rb"\xff\x24[\x85\x8d\x95\x9d\xad\xb5\xbd](.{4})", self.read(addr, size), re.S):
@@ -326,10 +336,28 @@ class Exe:
                 return table - addr
         return size
 
+    def jumps_to(self, addr: int, size: int) -> bool:
+        """Whether the function jumps on a condition to the place right behind it."""
+        data = self.read(addr, size)
+        near = re.finditer(rb"\x0f[\x80-\x8f](?=(.{4}))", data, re.S)
+        short = re.finditer(rb"[\x70-\x7f](?=(.))", data, re.S)
+        if not any(m.end() + 4 + struct.unpack("<i", m.group(1))[0] == size for m in near) \
+                and not any(m.end() + 1 + struct.unpack("b", m.group(1))[0] == size for m in short):
+            return False
+        there = f"\u2039{addr + size:x}\u203a"
+        return any(re.match("j(?!mp)", text) and there in text
+                   for _, text in disasm(data, addr, lambda _off, value, _branch: f"{value:x}"))
+
     def learn(self, obj: Coff) -> None:
         """Where obj's virtual functions are, by its classes' vtables."""
         for vtable, slots in obj.vtables().items():
             self.overrides.learn(vtable, slots)
+
+    def folded_into(self, symbol: str) -> str | None:
+        """The function that symbol (as COFF has it) was folded into. A plain name in the
+        evidence is for all of its overloads: place() has them compared, so that one that
+        isn't the same code fails, and is told apart by the mangled name."""
+        return self.folded.get(symbol) or self.folded.get(plain(symbol))
 
     def place(self, symbol: str) -> int | None:
         """The original's address of a function of ours by its symbol, or None."""
@@ -337,7 +365,7 @@ class Exe:
         if symbol.startswith("??_G") and "??_E" + symbol[4:] in self.functions:
             return None     # the linker took the one with the loop for arrays, from another object
         for a in (self.exported.get(key(symbol)), self.functions.get(symbol), self.functions.get(name),
-                  self.overrides.address(name, symbol)):
+                  self.functions.get(self.folded_into(symbol) or ""), self.overrides.address(name, symbol)):
             if a is not None:
                 return a
         m = re.fullmatch(r"(?:\w+::)?FUN_([0-9a-f]{8})", name)
@@ -454,7 +482,7 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         # an exported name is its address, whichever of the address's names it is
         if symbol in exe.exported:
             return exe.name(exe.exported[symbol])
-        folded = exe.folded.get(plain(symbol))
+        folded = exe.folded_into(symbol)
         if folded is None and symbol.startswith("?") and (at := exe.overrides.address(plain(symbol), symbol)) is not None \
                 and symbol not in exe.functions and plain(symbol) not in exe.functions:
             return exe.name(at)
@@ -591,6 +619,13 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
     return status, lines
 
 
+def only_names(verdict: tuple[str, list[str]]) -> bool:
+    """Whether a "reloc" of compare(verbose=True) is the same code whose calls go to other names."""
+    differs = [l for l in verdict[1] if l.startswith("        differs: ")]
+    return verdict[0] == "reloc" and all("'s constant at" not in l and not re.search(r"(?:'s |ours )\??DAT_", l)
+                                         for l in differs)
+
+
 def compare_data(obj: Coff, exe: Exe) -> list[str]:
     """The variables here that the module exports or config/symbols.tsv names as
     data: a line for each that starts with other bytes than the original's.
@@ -634,6 +669,7 @@ def main() -> int:
     ap.add_argument("symbol", nargs="?")
     ap.add_argument("address", nargs="?")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--facts", action="store_true", help="keep what tools/audit.py needs beside OBJ")
     args = ap.parse_args()
     if not EXE.exists():
         raise SystemExit("fcompare: no the original module ($TD_MODULE): run make import")
@@ -651,12 +687,17 @@ def main() -> int:
             fn = [f for f in fn if f.name in exe.exact.get(addr, set())] or fn
         results += [report(compare(obj, f, exe, addr, args.verbose)) for f in fn]
     else:
+        placed: dict[Function, tuple[int, str]] = {}
         for fn in fns:
             a = exe.place(fn[0])
             if a is None:
                 print(f"     -            {plain(fn[0])} (not exported, not in config/symbols.tsv)")
                 continue
             results.append(report(compare(obj, fn, exe, a, args.verbose)))
+            placed[fn] = a, results[-1]
+        if args.facts:
+            import audit
+            audit.save(Path(args.obj), audit.facts(obj, Path(args.obj), placed, exe.overrides.learned))
         for line in compare_data(obj, exe):
             print(line)
             results.append("data")

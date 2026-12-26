@@ -1,0 +1,67 @@
+# Our functions without a name in the original that differ from the original's there, but not in
+# what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
+# for anything), address (- if the original has it only inline, or not at all), what differs.
+# Read the whole listing before adding one: a row is for good. Sorted.
+??0?$tree@*@std@@QAE@ABU?$less@*@1@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Init
+??0?$vector@*@std@@QAE@ABV01@@Z	00429e69	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	00473ee9	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Buy
+??0EECPUnitRequirement@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
+??0EEMAttackGround@@QAE@MM@Z	-	inline in the original
+??0EEPlayer@@QAE@ABVUWideString@@K@Z	00553c81	the constructors of three trees and two vectors: the parts that are inline are others; the same members in the same order
+??0EEPlayer@@QAE@XZ	00553ee0	as with a name and a number
+??0Farther_0060f5ea@@QAE@PAVEEComplexUnit@@ABV?$U2DPoint@J@@@Z	0061021b	the sector's number is loaded as 16 bits in the original, widened in ours; it is stored as 16 bits
+??1?$GEGridLine@J@@QAE@XZ	-	inline in the original, which calls the vector's Tidy
+??1EECameraWaypoint@@QAE@XZ	-	does nothing
+??A?$vector@GV?$allocator@G@std@@@std@@QAEAAGI@Z	00492969	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours; what was found there is the units' own operator[]
+??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	-	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
+??H?$vector_iterator@UEEAirport_005fe9ae@@PAU1@AAU1@@std@@QBE?AV01@H@Z	-	inline in the original
+??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	-	inline in the original
+??RIsClusterOf@@QBE_NABU?$pair@V?$U2DRectangle@J@@K@std@@@Z	-	inline in the original's find_if (004694f3)
+??RNearestUnitSorter@@QBE_NPAVEEUnit@@0@Z	0042f51a	temporaries; the square of the distance is asked of the unit's place in ours, of the other place in the original, which is the same number
+??RUnitSorter@@QBE_NPAVEEUnit@@0@Z	0042f51a	stack slots only, which depend on the names of the variables (it isn't optimised)
+?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1e2a	the units are pushed from registers in the original, from memory in ours
+?AdjustHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	00419380	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?AdjustHeap@std@@YAXViterator@?$deque@PAVUWideString@@V?$allocator@PAVUWideString@@@std@@@1@HHPAVUWideString@@UEENameLess@@@Z	004028dd	the order in which two iterators are made
+?FUN_00411b87@?$RTSRegionTable@PAVEEComplexUnit@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	-	inline in the original
+?FUN_00411b87@?$RTSRegionTable@U?$pair@KJ@std@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	00411b87	the four quotients go through a rectangle on the stack in ours
+?FUN_004a578b@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAE_NXZ	004a578b	registers. The tests of the path manager run it
+?FUN_004a5807@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAEXXZ	004a5807	registers: the counter of the neighbours is on the stack in ours. The tests of the path manager run it
+?FUN_004a5f68@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAE_NXZ	004a5f68	registers. The tests of the path manager run it
+?FUN_004a5fd0@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAEXPAUEEAIAStarGraphNode@@PAVEEAIPathSubSector@@@Z	004a5fd0	the storage's lookups of a node among the open and the closed ones are calls in the original, inline in ours, and with it the registers. The tests of the path manager run it
+?FUN_005f284f@?$UMemoryPoolChunk@VEEComplexUnit@@@@QBEXAAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	005f284f	the second loop's operator[] calls the iterator's operator+ in the original, is inline in ours
+?FUN_005f82b4@?$U2DRectangle@J@@QBE?AV?$U2DPoint@J@@ABV2@@Z	005f82b4	the corners' constructors, inline and called, and with them registers and stack slots; the same corners in the same order. The test of 005f70a3 runs it
+?FUN_00625c84@?$RTSRegion@PAVEEComplexUnit@@@@QAEXABQAVEEComplexUnit@@@Z	00625c84	find is inline in the original, called in ours
+?Get@EECliffTerrainTable@@SAPAV1@K@Z	-	inline in the original
+?GetCount@EETerrainTable@@SAKXZ	00513c0a	the same function for another table's rows (EETerrainTable's is inline there in the original)
+?GetRow@EECliffTerrainTable@@SAPAV1@K@Z	-	inline in the original
+?GetSet@EEUnitSetManager@@QAEPAVEEUnitSet@@K@Z	-	inline in the original
+?InsertRange@?$vector@KV?$allocator@K@std@@@std@@AAEXV?$vector_iterator@KPAKAAK@2@V?$vector_iterator@KPBKABK@2@1Urandom_access_iterator_tag@2@@Z	00420ce2	two of its Copy are calls in the original, inline in ours
+?InsertUnguarded@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	00418be6	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?InsertionSort@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418944	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?IsNearer@IsBefore@?$U2DGrahamsAlgorithm@J@@QBE_NABUIndexedPoint@2@0@Z	-	the original calls it from the comparison, ours from the parts of sort that have the comparison inline
+?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UFarther_004be721@@PAPAVEEComplexUnit@@@Z	004c1ad2	the units are pushed from registers in the original, from memory in ours; the first turn of a loop is apart in ours
+?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UShortestQueueSorter@@PAPAVEEComplexUnit@@@Z	004921cc	registers: the lengths of two queues, and the first turn of two loops is apart in ours
+?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418abf	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1fa9	the units are pushed from registers in the original, from memory in ours
+?PushHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	004196af	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
+?Scan@?$U2DGrahamsAlgorithm@J@@AAEXAAV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@@Z	00417bb1	a 0 is in a register in the original; the last size() is inline in it, called in ours. The tests of the hulls run it
+?Tidy@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@AAEXXZ	005e14ba	the original's destructor jumps to it
+?Tidy@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
+?Tidy@?$vector@UEEReplacedUnit@@V?$allocator@UEEReplacedUnit@@@std@@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
+?Tidy@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@AAEXXZ	0051970d	the rectangle's destructor (its colours' delete[]) is a call in the original, inline in ours
+?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
+?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
+?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
+?clear@?$deque@*@std@@QAEXXZ	-	inline in the original
+?erase@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAE?AV?$vector_iterator@URTSColoredRectangle@@PAU1@AAU1@@2@V32@0@Z	005196a3	the rectangle's destructor, as in Tidy
+?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours
+?find_if@std@@YA?AV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@1@V21@0UIsClusterOf@@@Z	004694f3	the condition is inline in the original, called in ours
+?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
+?size@?$vector@PAVRTSUnit@@V?$allocator@PAVRTSUnit@@@std@@@std@@QBEIXZ	00575324	the original calls a function of the vector's owner, which has size() inline
+?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@@std@@@std@@QBEIXZ	-	inline in the original
+?size@?$vector@VEECPAGTask@@V?$allocator@VEECPAGTask@@@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
+EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	-	inline in the original
+EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	-	inline in the original

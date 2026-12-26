@@ -221,7 +221,6 @@ def cmd_place(args: argparse.Namespace) -> None:
     functions: list[Placed] = []
     learner = learn.Learner(exe)
     known = equivalents(args.module)
-    by_name = {s.name: s.address for s in symbols.load() if s.kind == "func"}
     for path in args.objects:
         exe.learn(fcompare.Coff(path))
     for path in args.objects:
@@ -229,8 +228,7 @@ def cmd_place(args: argparse.Namespace) -> None:
         learner.add_object(obj, path)
         for fn in obj.functions():
             plain = fcompare.plain(fn.name)
-            addr = exe.exported.get(fn.name) or exe.exported.get(plain) or by_name.get(exe.folded.get(plain, "")) \
-                or exe.place(fn.name)
+            addr = exe.exported.get(fn.name) or exe.exported.get(plain) or exe.place(fn.name)
             if addr is not None:
                 verdict = fcompare.compare(obj, fn, exe, addr)[0]
                 static = obj.is_static(fn)

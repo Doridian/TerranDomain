@@ -153,6 +153,39 @@ It compares the starting values of variables too, where their address is known
 number of distinct functions: an inline one is compiled into every object that
 uses it.
 
+### Helpers without a name
+
+A function that calls a helper of ours, a functor, a comparator, a template's instance, matches
+whatever the helper does, as long as the original's callee has no name. So `make match` goes on
+from there (`tools/audit.py`): what a matching function calls, place for place, has to match what
+the original calls there, and so on down. An equivalent's callees are paired with what the
+original calls by likeness, a virtual function by any object's vtable. It fails for
+
+- a helper that differs from the original's;
+- one that the original has nowhere, or only inline;
+- a function of our own, in a `.cpp` and not inline, that nothing gives an address: it isn't
+  compared, and the hook leaves the original's in. It gets a name in `symbols.tsv`, from its caller
+  or its vtable. (A static variable's initialiser that the compiler makes, `_$E`, isn't asked for);
+- a template's member with a `FUN_` number that isn't where this instance is. The hook would bind
+  all instances to that one: name each by its mangled name.
+
+With `SRC=` it only fails for what matching functions of these files call: what is paired by likeness
+is surer with all of them, and only printed.
+
+First make it match, or compare it by name and put it into `equiv.tsv` with a test. What is left
+goes in `config/<module>/helpers.tsv`: the symbol (`*` for anything), the address (`-` if the
+original has it only inline, `*` for all of a template's instances) and what differs. **Read all of
+`V=1`'s listing before you add a row**: it's for good, whatever the helper does later. A sorter whose
+only difference was `jae` for `jbe` had passed as "registers", and sorted the wrong way round; a
+missing `fldz` was a member that nobody set to 0. In doubt make the operands' order the same first.
+
+"The same code as X, Y, which the linker folds" in `symbols.tsv` gives an address to X and Y.
+A plain name is for all overloads, and every one of them is compared there: if one fails, write
+the mangled name of the right one.
+
+The plug-ins' `vector` members can't match: their compiler, 8799, makes an iterator right where
+it's passed, 8168 copies it there. `make audit-check` (part of `make typecheck`) is the self-test.
+
 ## Testing equivalents
 
 A row whose reason says "comes and goes with what the headers declare" always stays, whether the function

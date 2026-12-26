@@ -22,6 +22,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
 
+import demangle
+
 
 class Row(NamedTuple):
     vtable: int
@@ -46,21 +48,38 @@ def _addresses(column: str) -> list[int]:
     return [int(a, 16) for a in re.findall(r"\b[0-9a-f]{8}\b", column)]
 
 
+def _class(symbol: str) -> str:
+    """A class's name without spaces, as RTTI and demangle agree on, from what a symbol has of it."""
+    try:
+        return demangle.demangle(f"??_7{symbol}6B@").name.spell(tags=False).removesuffix("::`vftable'").replace(" ", "")
+    except demangle.Error:
+        return ""
+
+
 class Overrides:
     def __init__(self, classes: Path, read: Callable[[int, int], bytes]) -> None:
         self.rows: dict[str, Row] = {}
         self.families: dict[str, dict[int, set[int]]] = {}  # by root: a function's slots
         self.slots: dict[str, list[int]] = {}
+        self.tables: dict[tuple[str, str], list[int]] = {}  # every vtable's slots, by class and base; "" if it has one
         self.learned: dict[str, int] = {}               # by mangled name, see learn()
         for line in classes.read_text().splitlines() if classes.exists() else []:
             c = line.split("\t")
-            if not re.fullmatch(r"[0-9a-f]{8}", c[0]) or c[2] != "0":
+            if not re.fullmatch(r"[0-9a-f]{8}", c[0]):
                 continue
             vtable = int(c[0], 16)
+            own = list(struct.unpack(f"<{c[3]}I", read(vtable, 4 * int(c[3]))))
+            for base in re.findall(r"(?:[^,<]|<(?:[^<>]|<[^<>]*>)*>)+", c[6]):
+                base, _, at = base.partition("@")
+                if int(at or "0", 16) == int(c[2], 16):
+                    self.tables[c[1].replace(" ", ""), base.replace(" ", "")] = own
+            if c[2] != "0":
+                continue
+            self.tables[c[1].replace(" ", ""), ""] = own
             first, name = _first(c[6]), spelled(c[1])
             self.rows[name] = Row(vtable, "" if first == "-" or "@" in first else spelled(first), int(c[3]),
                                   _addresses(c[8]), _addresses(c[9]))
-            self.slots[name] = list(struct.unpack(f"<{c[3]}I", read(vtable, 4 * int(c[3]))))
+            self.slots[name] = own
         for name in self.rows:
             family = self.families.setdefault(self._root(name), {})
             for i, a in enumerate(self.slots[name]):
@@ -72,9 +91,10 @@ class Overrides:
         return name
 
     def learn(self, vtable: str, slots: dict[int, str]) -> None:
-        """Where the virtual functions are that our vtable (??_7Class@@6B@) has, by slot."""
-        m = re.fullmatch(r"\?\?_7(\w+)@@6B@", vtable)
-        own = self.slots.get(m.group(1), []) if m else []
+        """Where the virtual functions are that our vtable (??_7Class@@6B@, or ??_7Class@@6BBase@@@ of a
+        class with several) has, by slot."""
+        m = re.fullmatch(r"\?\?_7(.+?@@)6B(.*)@", vtable)
+        own = self.tables.get((_class(m[1]), _class(m[2]) if m[2] else ""), []) if m else []
         for i, name in slots.items():
             if i < len(own) and not name.startswith(("__imp_", "??_E", "__purecall")):
                 self.learned.setdefault(name, own[i])

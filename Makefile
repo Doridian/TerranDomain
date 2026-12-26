@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match difftest libs-check dat-check typecheck objects objects-check sst-check cem-check scn-check tai-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match difftest libs-check dat-check typecheck audit-check objects objects-check sst-check cem-check scn-check tai-check
 
 all: check
 
@@ -84,7 +84,8 @@ ssa-extract:
 	$(PY) tools/ssa.py extract
 
 # src/<module>/ compiled with the game's flags (docs/DECOMPILING.md), every function compared:
-# each matches, or is in config/<module>/equiv.tsv with the reason (SRC="UString" for some files)
+# each matches, or is in config/<module>/equiv.tsv with the reason (SRC="UString" for some files); so do
+# the helpers they call that have no name, or they are in helpers.tsv
 match:
 	$(PY) tools/match.py $(SRC) $(if $(V),-v)
 
@@ -147,8 +148,12 @@ replay: hook
 	$(PY) tools/replay.py check --bisect $(if $(JOBS),--jobs $(JOBS)) $(REC)
 
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
-typecheck:
+typecheck: audit-check
 	.env/bin/ty check
+
+# tools/audit.py, on objects made for it
+audit-check:
+	$(PY) tools/test_audit.py
 
 # every tracked file passes tools/guard.py
 guard:
