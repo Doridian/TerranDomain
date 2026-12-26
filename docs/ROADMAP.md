@@ -69,22 +69,19 @@ the RTS engine, the game.
       (docs/ENGINE.md), `GEFontBitmap`, `GESurface`'s image files and some
       small functions of the graphics (`GEMovie`, `GEInitialize`, the packing
       of colours).
-- [ ] `ee`, the game itself (docs/GAMECODE.md). Done: most of the rule tables,
-      the messages but what most of them do, units' common base and the
-      headers of units and players. Next, side by side:
-      1. goals: `EEUnitGoal`, `EEUG*`, the queue. Most messages wait for them;
-      2. `EEComplexUnit`: life and saves, states, orders;
-      3. `EEUnitClass`, its states and triggers;
-      4. the behaviour of the classes, `EEUC*`;
-      5. unit actions, triggers and the reader of `.tai`;
-      6. groups and formations;
-      7. `EEPlayer`;
-      8. `EEWorld` and `RTSWorld`;
-      9. ghosts of what a player remembers (`EEDoppelganger*`);
-      10. movement and collision, `EEPM*` (docs/PATHFINDING.md).
-
-      Then path finding, the computer player, the technologies, the game's
-      interface, its graphics and sounds, the editor and the campaigns.
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 46 % by size on 2026-12-26.
+      - Done, or nearly: the rule tables, units with their goals, states,
+        actions, orders and movement, players, the world, formations, ghosts,
+        technologies, scenarios with their conditions and effects, the main
+        form with the units' panel and the small map, the drawing of terrain
+        and units.
+      - Being written: the computer player (`EEAI*`, `EECP*`, the largest part
+        left; docs/COMPUTERPLAYER.md), path finding (docs/PATHFINDING.md), the
+        scenario editor, effects.
+      - Begun at most: the menus' forms and events (`EEUIE*`, `EEUIC*`), the
+        lobby's side of WON (`EEWonNet`, `WONAPI`), the settings of a random
+        map, the civilization builder, the campaign editor, music, `WinMain`
+        and what starts the threads.
 
 When it's complete, that state gets a tag: the original's code, as it was,
 bugs included. Everything after it may change the game.
