@@ -194,7 +194,8 @@ matches today or not.
 An equivalent in `config/<module>/equiv.tsv` is `read` (someone compared the
 two) or `tested`: `make difftest MOD=lle` ran both with the same inputs and they
 agreed. `differs`: they agree with 53 bits, but with the graphics thread's 24 the
-last bits of a float don't; `make difftest` fails if it's any worse. Of `lle`'s
+last bits of a float don't; `make difftest` fails if it's any worse. `emulated`: see
+"In an emulator" below. Of `lle`'s
 that is one, `GE3DLine::Intersects` with a sphere (`1002568d`), and the others are
 tested. Reading alone had passed two that weren't equivalent (below).
 
@@ -318,6 +319,63 @@ much else reads it.
 `lle` is the original DLL for both sides, shared.
 
 The first run of a session takes half a minute, which is Wine starting.
+
+### In an emulator
+
+Most of the executable's equivalents need a world around them that takes hours to
+make up. `make emutest MOD=ee` (`tools/emutest.py`, with Unicorn) needs no test to be
+written: it runs the original's function and ours in an emulated CPU, on memory where
+every address can be read. What is there depends only on the address and the input's
+seed, so it's the same for both: pointers, small numbers, floats, vectors, and the
+constants that the function compares with. A function that is called isn't run. The
+call is noted with its arguments, and it answers at random, also through the pointers
+into the stack it was given. Compared are:
+
+- the calls, in their order: which function (a virtual one by its slot), `this`, the
+  arguments as the callee's type has them (a `bool` is a byte);
+- all that is written outside the stack, at each call and at the end;
+- the result, the FPU's stack, and whether it crashes.
+
+Where only one side has a function inline, the tool steps into it on the other. Our
+code uses the original's variables and functions, by the names that the hook uses.
+
+`make emutest MOD=ee SEARCH=30 NAME=005e191d V=1` looks for inputs for 30 seconds: it
+starts from random ones and changes the numbers that decide the branches not taken yet.
+Whatever differs is printed with its input, and either ours is wrong or the tool has
+the world wrong: look at both functions there. `tools/emutest.py ADDRESS --search 30
+--keep` changes our code as `PROVE=1` does for a test, and keeps in
+`tests/ee/emulated.tsv` the inputs it takes to notice all that any input noticed. Those
+are what `make emutest` runs, and the function is `emulated` in `equiv.tsv`.
+
+What it can't say: whether both are right about what a called function changes in
+memory (it changes nothing but what it's given on the stack), and anything behind a
+branch that was never taken. It prints how many were. An `emulated` function has at
+least half of the changes noticed; one with less stays `read`. Where a virtual
+function's argument agrees only in its low byte, the search says so: that's fine for a
+`bool` and for nothing else.
+
+What it found in functions that had been judged right by reading, in December 2026:
+
+- A click with citizens selected (`ee:00403cf1`): if it hits no unit, the original looks
+  through all units on the tile for a tree; ours looked at the first one only. The first
+  unit's and the next one's place have the same offset, so the loop's jump back looked
+  like an `if`.
+- Loading a unit (`ee:005e191d`): after an error in the file, the original stops
+  before the list of destinations; ours still added one to it.
+- Farmers for a granary (`ee:004be8b4`): the selection of one of the group is inside the
+  test for an empty group in the original. Nothing can be seen of that.
+- The games' list of WON's lobby (`ee:00405de2`): the selection is only set back if the
+  list is longer than it was scrolled.
+- A unit made like another (`ee:005e979b`): the original passes the call on to `EEUnit`'s
+  function, which takes over the hit points; ours called `RTSUnit`'s. Both have the same
+  name. (`make match` finds this kind now, too: "Helpers without a name".)
+- The path finder's tables (`ee:00427d42`): the one of the sub-sectors is freed always,
+  only the other depends on the map's size; ours kept both on a large one. It matches now.
+- The control for ordering units (`ee:00641264`): 2 pixels wide and high, ours 1. Matches.
+
+Most are an `if` or a loop that ends elsewhere, which in a listing is one jump's
+target. Any difference further up moves those offsets as well, so it's easy to take
+them for the same: follow each to where it lands.
 
 ### The maths tables
 

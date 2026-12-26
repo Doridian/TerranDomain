@@ -1769,10 +1769,9 @@ void EEAIContinentManager::FUN_00427d42(RTSMap *map)
     FUN_00424a53((EEMap *)map);
     delete mUnknownf0;
     mUnknownf0 = NULL;
-    if (map->mPlayableHeight < 75 && EEWorld::DAT_00918300.mPlayerCount < 5 && (S32)EEWorld::DAT_00918300.mUnknownd0 < 1000) {
+    if (map->mPlayableHeight < 75 && EEWorld::DAT_00918300.mPlayerCount < 5 && (S32)EEWorld::DAT_00918300.mUnknownd0 < 1000)
         Free(mTileContinents);
-        Free(mTileSubSectors);
-    }
+    Free(mTileSubSectors);
     FUN_00423407();
     mUnknown130 = false;
 }

@@ -365,12 +365,13 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
                 result = file.Read(mUnknown310);
             if (result == keseOK)
                 result = file.Read(mUnknown30c);
-            if (result == keseOK)
+            if (result == keseOK) {
                 result = file.Read(isAtEnd);
-            if (result == keseOK)
-                result = destination.Load(file);
-            if (!isAtEnd)
-                DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+                if (result == keseOK)
+                    result = destination.Load(file);
+                if (!isAtEnd)
+                    DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+            }
             if (result == keseOK)
                 result = file.Read(mUnknown2c4);
             if (result == keseOK)
@@ -710,12 +711,13 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
                 result = file.Read(mUnknown310);
             if (result == keseOK)
                 result = file.Read(mUnknown30c);
-            if (result == keseOK)
+            if (result == keseOK) {
                 result = file.Read(isAtEnd);
-            if (result == keseOK)
-                result = destination.Load(file);
-            if (!isAtEnd)
-                DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+                if (result == keseOK)
+                    result = destination.Load(file);
+                if (!isAtEnd)
+                    DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+            }
             if (result == keseOK)
                 result = file.Read(mUnknown2c4);
             if (result == keseOK)
@@ -1065,12 +1067,13 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
                 result = file.Read(mUnknown310);
             if (result == keseOK)
                 result = file.Read(mUnknown30c);
-            if (result == keseOK)
+            if (result == keseOK) {
                 result = file.Read(isAtEnd);
-            if (result == keseOK)
-                result = destination.Load(file);
-            if (!isAtEnd)
-                DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+                if (result == keseOK)
+                    result = destination.Load(file);
+                if (!isAtEnd)
+                    DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+            }
             if (result == keseOK)
                 result = file.Read(mUnknown2c4);
             if (result == keseOK)
@@ -1424,12 +1427,13 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
                 result = file.Read(mUnknown310);
             if (result == keseOK)
                 result = file.Read(mUnknown30c);
-            if (result == keseOK)
+            if (result == keseOK) {
                 result = file.Read(isAtEnd);
-            if (result == keseOK)
-                result = destination.Load(file);
-            if (!isAtEnd)
-                DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+                if (result == keseOK)
+                    result = destination.Load(file);
+                if (!isAtEnd)
+                    DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+            }
             if (result == keseOK)
                 result = file.Read(mUnknown2c4);
             if (result == keseOK)
@@ -1785,12 +1789,13 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
                 result = file.Read(mUnknown310);
             if (result == keseOK)
                 result = file.Read(mUnknown30c);
-            if (result == keseOK)
+            if (result == keseOK) {
                 result = file.Read(isAtEnd);
-            if (result == keseOK)
-                result = destination.Load(file);
-            if (!isAtEnd)
-                DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+                if (result == keseOK)
+                    result = destination.Load(file);
+                if (!isAtEnd)
+                    DAT_00917d00.FUN_005e7c26(std::make_pair(mUnitID, destination));
+            }
             if (result == keseOK)
                 result = file.Read(mUnknown2c4);
             if (result == keseOK)

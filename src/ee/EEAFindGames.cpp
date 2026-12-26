@@ -54,15 +54,16 @@ void EEAFindGames::FUN_0040164c()
         }
         FUN_004023d5(mNames);
         count = ((EEClient *)DAT_0091984c)->GetDetectedGameCount();
-        for (U32 i = 0; i < count; i++) {
-            name = new UWideString;
-            if (((EEClient *)DAT_0091984c)->GetDetectedGame(i, address, service, *name) == 0)
-                mNames.push_back(name);
-            else
-                delete name;
+        if (count > 0) {
+            for (U32 i = 0; i < count; i++) {
+                name = new UWideString;
+                if (((EEClient *)DAT_0091984c)->GetDetectedGame(i, address, service, *name) == 0)
+                    mNames.push_back(name);
+                else
+                    delete name;
+            }
+            std::sort(mNames.begin(), mNames.end(), EENameLess());
         }
-        U32 j = 0;
-        std::sort(mNames.begin(), mNames.end(), EENameLess());
         if (mList->GetLineCount() > 0) {
             line = mList->GetDisplayLine();
             mList->GetCurrentSelection(selection);
@@ -70,7 +71,7 @@ void EEAFindGames::FUN_0040164c()
             selection = (U32)-1;
             mList->DeleteAllEntries();
         }
-        for (; j < count; j++) {
+        for (U32 j = 0; j < count; j++) {
             if (!mNames.empty()) {
                 if (**mNames.begin() == selected)
                     selection = j;

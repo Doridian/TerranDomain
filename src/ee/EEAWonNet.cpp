@@ -159,9 +159,10 @@ void EEAWonNet::FUN_0040164c()
                 }
                 numGames = 0;
             } else if (mText == UWideString("@@@")) {
-                if (games->GetLineCount() > gamesLine)
+                if (games->GetLineCount() > gamesLine) {
                     games->SetStartingDisplayLine(gamesLine);
-                games->ChangeSelectionIndex(selectedIndex, true, false);
+                    games->ChangeSelectionIndex(selectedIndex, true, false);
+                }
                 numGames = 0;
                 selectedIndex = 0;
             } else {

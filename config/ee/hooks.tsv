@@ -541,7 +541,7 @@
 00426577	EEAIContinentManager::FUN_00426577	equiv	
 00426a47	EEAIContinentManager::FUN_00426a47	match	
 004278c3	EEAIContinentManager::FUN_004278c3	equiv	
-00427d42	EEAIContinentManager::FUN_00427d42	equiv	
+00427d42	EEAIContinentManager::FUN_00427d42	match	
 00427dff	EEAIContinentManager::FUN_00427dff	match	
 0042809d	EEAIContinentManager::FUN_0042809d	match	
 0042823e	EEAIContinentManager::FUN_0042823e	match	
@@ -5018,7 +5018,7 @@
 0063fe56	EEUIBuildWall::FUN_0063fe56	match	
 00640b5d	EEAUpgradeImprovement::EEAUpgradeImprovement	match	
 00640ba2	EEAUpgradeImprovement::`scalar deleting dtor'	match	
-00641264	EEUICCommandUnits::EEUICCommandUnits	equiv	
+00641264	EEUICCommandUnits::EEUICCommandUnits	match	
 00641338	EEUICCommandUnits::`scalar deleting dtor'	match	
 00641354	EEUICCommandUnits::~EEUICCommandUnits	match	
 0064138b	EEUICCommandUnits::FUN_0064138b	match	

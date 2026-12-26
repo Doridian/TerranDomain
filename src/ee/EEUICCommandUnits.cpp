@@ -30,7 +30,7 @@
 const float kFarEnough = 0.02f;             // of the window's width, before the units are told where to look (our name)
 
 EEUICCommandUnits::EEUICCommandUnits(UIForm *form, U32 id, U32 index, EEAMouseClick *click)
-    : UIControl(0, id, GERectangle(DAT_00919470.GetViewRectangle().GetTopLeft(), 1.0f, 1.0f), form, index, 0)
+    : UIControl(0, id, GERectangle(DAT_00919470.GetViewRectangle().GetTopLeft(), 2.0f, 2.0f), form, index, 0)
     , mYaw(0.0f)
 {
     mCanFace = false;

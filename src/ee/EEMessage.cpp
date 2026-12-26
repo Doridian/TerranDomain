@@ -5958,9 +5958,9 @@ void EEMSmartFarmers::Execute()
                     unit->EnterState(kStatePrepareToMove);
                 }
             }
+            if (group->FUN_0055d82a() > 0)
+                player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
         }
-        if (group->FUN_0055d82a() > 0)
-            player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
         if (group != NULL) {
             player->AddActiveGroup(group);
             group->FUN_005dd2aa();

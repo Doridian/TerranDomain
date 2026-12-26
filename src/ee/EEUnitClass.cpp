@@ -91,7 +91,8 @@
 #include <string.h>
 
 #define VERIFY_AT(line, condition) \
-    ES_VERIFY_AT("C:\\sssi development\\Empire Earth\\Units\\EEUnitClass.cpp", line, condition)
+    if (!(condition)) \
+        ESVerify("C:\\sssi development\\Empire Earth\\Units\\EEUnitClass.cpp", line, #condition)
 
 const float kMostLineOfSight = 32.0f;
 
@@ -1832,7 +1833,7 @@ bool EEUnitClass::FUN_00620a68(EEComplexUnit *unit, float distance, EEComplexUni
     distance = distance == 0.0f ? unit->mUpgrade->mLineOfSight : distance;
     unit->FUN_00616b0c(location);
     found = NULL;
-    if (FUN_00635f39(location, distance, units) > 0) {
+    if ((U32)FUN_00635f39(location, distance, units) > 0) {
         for (S32 i = units.size() - 1; i >= 0; i--) {
             EEUnit *other = units[i];
             if (FUN_00630e07(unit, other) && unit->FUN_005ecad0(other)) {

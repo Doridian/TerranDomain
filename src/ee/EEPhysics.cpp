@@ -41,7 +41,8 @@
 #include <stdlib.h>
 
 #define EE_VERIFY(line, condition) \
-    ES_VERIFY_AT("C:\\sssi development\\Empire Earth\\Physics Thread\\EEPhysics.cpp", line, condition)
+    if (!(condition)) \
+        ESVerify("C:\\sssi development\\Empire Earth\\Physics Thread\\EEPhysics.cpp", line, #condition)
 
 UString EEPhysics::DAT_00919b58("EEPhysics Data");
 

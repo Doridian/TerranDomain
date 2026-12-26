@@ -209,12 +209,13 @@ rallyUnitKnown:
                 }
 unitKnown:
                 if (unit == NULL && hasCitizens == true && isOnMap) {
-                    if (FUN_0066322b(mouse, tile, tileX, tileY, false) && tile != NULL && tile->FUN_00404a8a(player)
-                        && tile->mFirstUnit != NULL
-                        && ((EEUnit *)tile->mFirstUnit->mUnit)->GetClass()->mUnknown619) {
-                        unit = (EEUnit *)tile->mFirstUnit->mUnit;
-                        unit->Reference();
-                    }
+                    if (FUN_0066322b(mouse, tile, tileX, tileY, false) && tile != NULL && tile->FUN_00404a8a(player))
+                        for (RTSTUnitList *at = tile->mFirstUnit; at != NULL; at = at->mNext)
+                            if (((EEUnit *)at->mUnit)->GetClass()->mUnknown619) {
+                                unit = (EEUnit *)at->mUnit;
+                                unit->Reference();
+                                break;
+                            }
                 }
                 if (unit != NULL && unit->GetClass()->mUnknown619 && !hasCitizens) {
                     passable = selection->FUN_005f6454();
