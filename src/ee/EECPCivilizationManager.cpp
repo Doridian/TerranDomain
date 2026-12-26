@@ -36,10 +36,9 @@ static const UString DAT_008cf638("EECPCivilizationManager-Data");
 // or sooner if it's behind them. It's never set, so 0 (docs/BUGS.md).
 static float DAT_008d0f40;
 
-inline bool EEUnit::FUN_0046efcf() const
-{
-    return mClass->mIndex == kWaypoint || mClass->mIndex == kPathPoint;
-}
+// no code, but less is inlined after it, as if something had been here that is
+// compiled out (docs/DECOMPILING.md)
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) the units that are on the same continent as a tile
 struct IsOnContinentOf {
@@ -52,8 +51,14 @@ struct IsOnContinentOf {
     U2DPoint<S32> mTile;
 };
 
-EECPCivilizationManager::EECPCivilizationManager(EEComputerPlayer *player) : mPlayer(player)
+bool EEUnit::FUN_0046efcf() const
 {
+    return mClass->mIndex == kWaypoint || mClass->mIndex == kPathPoint;
+}
+
+EECPCivilizationManager::EECPCivilizationManager(EEComputerPlayer *player)
+{
+    mPlayer = player;
     mResources = new EECPResourceManager(this);
     mBuild = new EECPBuildManager(this);
     mUnits = new Class_0048e928(this);
@@ -77,39 +82,40 @@ EECPCivilizationManager::EECPCivilizationManager(EEComputerPlayer *player) : mPl
     mUnitCounts[kTankFactory] = 0;
     mUnitCounts[kAntiAirGun] = 0;
 
-    mPerUnits[kBarracks] = mPlayer->mBarracksPerUnits;
-    mPerUnits[kArcheryRange] = mPlayer->mArcheryRangesPerUnits;
-    mPerUnits[kStable] = mPlayer->mStablesPerUnits;
-    mPerUnits[kDock] = mPlayer->mDocksPerUnits;
-    mPerUnits[kSiegeFactory] = mPlayer->mSiegeFactoriesPerUnits;
-    mPerUnits[kNavalYard] = mPlayer->mNavalYardsPerUnits;
-    mPerUnits[kAirport] = mPlayer->mAirportsPerUnits;
-    mPerUnits[kCyberFactory] = mPlayer->mCyberFactoriesPerUnits;
-    mPerUnits[kUniversity] = mPlayer->mUniversitiesPerUnits;
-    mPerUnits[kTemple] = mPlayer->mTemplesPerUnits;
-    mPerUnits[kHospital] = mPlayer->mHospitalsPerUnits;
-    mPerUnits[kFarm] = mPlayer->mGranariesPerUnits;
-    mPerUnits[kCyberLaboratory] = mPlayer->mCyberLaboratoriesPerUnits;
-    mPerUnits[kGuardTower] = mPlayer->mTowersPerUnits;
-    mPerUnits[kTankFactory] = mPlayer->mTankFactoriesPerUnits;
-    mPerUnits[kAntiAirGun] = mPlayer->mAntiAirPerUnits;
+    mPerUnits[kBarracks] = mPlayer->GetBarracksPerUnits();
+    mPerUnits[kArcheryRange] = mPlayer->GetArcheryRangesPerUnits();
+    mPerUnits[kStable] = mPlayer->GetStablesPerUnits();
+    mPerUnits[kDock] = mPlayer->GetDocksPerUnits();
+    mPerUnits[kSiegeFactory] = mPlayer->GetSiegeFactoriesPerUnits();
+    mPerUnits[kNavalYard] = mPlayer->GetNavalYardsPerUnits();
+    mPerUnits[kAirport] = mPlayer->GetAirportsPerUnits();
+    mPerUnits[kCyberFactory] = mPlayer->GetCyberFactoriesPerUnits();
+    mPerUnits[kUniversity] = mPlayer->GetUniversitiesPerUnits();
+    mPerUnits[kTemple] = mPlayer->GetTemplesPerUnits();
+    mPerUnits[kHospital] = mPlayer->GetHospitalsPerUnits();
+    mPerUnits[kFarm] = mPlayer->GetGranariesPerUnits();
+    mPerUnits[kCyberLaboratory] = mPlayer->GetCyberLaboratoriesPerUnits();
+    mPerUnits[kGuardTower] = mPlayer->GetTowersPerUnits();
+    mPerUnits[kTankFactory] = mPlayer->GetTankFactoriesPerUnits();
+    mPerUnits[kAntiAirGun] = mPlayer->GetAntiAirPerUnits();
 
-    mMost[kBarracks] = mPlayer->mBarracksMax;
-    mMost[kArcheryRange] = mPlayer->mArcheryRangesMax;
-    mMost[kStable] = mPlayer->mStablesMax;
-    mMost[kDock] = mPlayer->mDocksMax;
-    mMost[kSiegeFactory] = mPlayer->mSiegeFactoriesMax;
-    mMost[kNavalYard] = mPlayer->mNavalYardsMax;
-    mMost[kAirport] = mPlayer->mAirportsMax;
-    mMost[kCyberFactory] = mPlayer->mCyberFactoriesMax;
-    mMost[kUniversity] = mPlayer->mUniversitiesMax;
-    mMost[kTemple] = mPlayer->mTemplesMax;
-    mMost[kHospital] = mPlayer->mHospitalsMax;
-    mMost[kFarm] = mPlayer->mGranariesMax;
-    mMost[kCyberLaboratory] = mPlayer->mCyberLaboratoriesMax;
-    mMost[kGuardTower] = mPlayer->mTowersMax;
-    mMost[kTankFactory] = mPlayer->mTankFactoriesMax;
-    mMost[kAntiAirGun] = mPlayer->mAntiAirMax;
+    mMost[kBarracks] = mPlayer->GetBarracksMax();
+    mMost[kArcheryRange] = mPlayer->GetArcheryRangesMax();
+    mMost[kStable] = mPlayer->GetStablesMax();
+    mMost[kDock] = mPlayer->GetDocksMax();
+    mMost[kSiegeFactory] = mPlayer->GetSiegeFactoriesMax();
+    mMost[kNavalYard] = mPlayer->GetNavalYardsMax();
+    mMost[kAirport] = mPlayer->GetAirportsMax();
+    mMost[kCyberFactory] = mPlayer->GetCyberFactoriesMax();
+    mMost[kUniversity] = mPlayer->GetUniversitiesMax();
+    mMost[kTemple] = mPlayer->GetTemplesMax();
+    mMost[kHospital] = mPlayer->GetHospitalsMax();
+    mMost[kFarm] = mPlayer->GetGranariesMax();
+    mMost[kCyberLaboratory] = mPlayer->GetCyberLaboratoriesMax();
+    mMost[kGuardTower] = mPlayer->GetTowersMax();
+    mMost[kTankFactory] = mPlayer->GetTankFactoriesMax();
+    SPEND4(mUnknown28);
+    mMost[kAntiAirGun] = mPlayer->GetAntiAirMax();
 
     mHasStarted = false;
     mMeetsRequirements = false;
@@ -150,12 +156,15 @@ bool EECPCivilizationManager::FUN_0046c777(U32 unitClass, S32 change)
     EETechTreeNode *technology = tree->FUN_004019a1(EEUnitClass::GetTechOf(unitClass));
 
     if (technology != NULL) {
+        S32 maker;
         EEUnitClass *unit = EEUnitClass::DAT_009418a0[unitClass];
 
         if (!unit->Slot54()) {
             mUnitCounts[kFarm] += change;
             mUnitCounts[kUniversity] += change;
             mUnitCounts[kTemple] += change;
+            SPEND4(technology->mData->mObjects);
+            SPEND4(technology->mData->mObjects);
             mUnitCounts[kHospital] += change;
             mUnitCounts[kGuardTower] += change;
             isChanged = true;
@@ -167,8 +176,8 @@ bool EECPCivilizationManager::FUN_0046c777(U32 unitClass, S32 change)
                     isChanged = true;
                 }
             } else {
-                for (U32 i = 0; i < technology->mData->mObjects.size(); i++) {
-                    S32 maker = technology->FUN_0042e31f(i);
+                for (U32 i = 0; i < technology->FUN_00487268(); i++) {
+                    maker = technology->FUN_0042e31f(i);
                     EEUnitClass *building = EEUnitClass::DAT_009418a0[maker];
                     EETechTreeNode *node = tree->FUN_004019a1(EEUnitClass::GetTechOf(maker));
 
@@ -234,14 +243,32 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     U16 area = DAT_00917bc8.FUN_0041e111(building);
     bool isIslands = map != NULL && map->GetIsIslands();
+    S32 trained;
     S32 room = building->GetClass()->mField_338 - building->mUnknown284;
 
-    if (building->GetClass()->mIndex != kTownCenter || !isIslands) {
+    if (building->GetClass()->mIndex == kTownCenter && isIslands) {
+        if (room > 0) {
+            EETechTreeNode *technology = tree != NULL ? tree->FUN_004019a1(EEUnitClass::GetTechOf(kCitizen)) : NULL;
+
+            if (technology != NULL && mPlayer->FUN_00557115(technology, kTownCenter, room)) {
+                QueuedUnits_0049014f queued;
+
+                queued.mUnitClass = kCitizen;
+                queued.mCount = room;
+                queued.mUnknown8 = 0;
+                queued.mArea = area;
+                mUnits->FUN_0049014f(queued, trained);
+                room -= trained;
+            }
+            if (room > 0)
+                mUnits->FUN_0048fb70(kCitizen, room, 0, area);
+        }
+    } else {
         mUnits->FUN_0048f725(citizens);
         for (std::vector<EEComplexUnit *>::iterator at = citizens.begin(); at != citizens.end() && room > 0; ++at) {
             EEComplexUnit *citizen = *at;
 
-            if ((citizen->GetState() == kStateIdle || citizen->GetState() == kStateWaitForOpenPosition
+            if ((citizen->IsIdle() || citizen->GetState() == kStateWaitForOpenPosition
                  || (isIslands && mUnits->FUN_0048f7cb(citizen)))
                 && DAT_00917bc8.FUN_0041e111(citizen) == area && citizen->mUnknown1d8 == NULL) {
                 EEUGLoadGarrison *goal = dynamic_cast<EEUGLoadGarrison *>(building->GetUnknown1ec());
@@ -251,7 +278,7 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
                     units.push_back(citizen);
                     goal = new EEUGLoadGarrison(building, units, true);
                     building->FUN_005f05bd(goal, false, 0);
-                    building->FUN_005efcf0(kStateLoadIntoContainer);
+                    building->FUN_005efcf0(kStateWaitForGarrisonCost);
                     building->GetClass()->FUN_0061ad41(building);
                 } else
                     goal->FUN_0061321d(citizen);
@@ -264,22 +291,6 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
         }
         if (room > 0)
             building->FUN_005e88c6(building->mUnknown284 + room, building->mUnknown288);
-    } else if (room > 0) {
-        EETechTreeNode *technology = tree != NULL ? tree->FUN_004019a1(EEUnitClass::GetTechOf(kCitizen)) : NULL;
-
-        if (technology != NULL && mPlayer->FUN_00557115(technology, kTownCenter, room)) {
-            QueuedUnits_0049014f queued;
-            S32 trained;
-
-            queued.mUnitClass = kCitizen;
-            queued.mCount = room;
-            queued.mUnknown8 = 0;
-            queued.mArea = area;
-            mUnits->FUN_0049014f(queued, trained);
-            room -= trained;
-        }
-        if (room > 0)
-            mUnits->FUN_0048fb70(kCitizen, room, 0, area);
     }
 }
 
@@ -297,7 +308,7 @@ void EECPCivilizationManager::FUN_0046cd18()
         for (at = mUnitCounts.begin(); at != mUnitCounts.end(); ++at) {
             S32 kind = (*at).first;
             S32 units = (*at).second;
-            S32 unitClass;
+            U32 unitClass;
 
             if (kind == kGuardTower)
                 unitClass = FUN_0046d2b1();
@@ -402,11 +413,11 @@ void EECPCivilizationManager::FUN_0046d06b()
     U2DPoint<S32> place;
 
     if (!mBuild->FUN_00465640(kHouse)) {
-        for (U32 i = 0; i < mPlayer->mAreas.size(); i++) {
+        for (U32 i = 0; i < mPlayer->FUN_0046bf56(); i++) {
             Class_0048737e *area = mPlayer->FUN_0043142d(i);
 
             if (area->mDropOff != NULL && area->FUN_004882ec() < 1.0f && area->FUN_004874f6(kHouse, place)) {
-                mBuild->FUN_00468189(kHouse, place);
+                mBuild->FUN_00468189(kHouse, place.GetX(), place.GetY());
                 break;
             }
         }
@@ -564,6 +575,7 @@ S32 EECPCivilizationManager::FUN_0046d2b1()
 S32 EECPCivilizationManager::FUN_0046d327(bool isBySea, bool isByAir)
 {
     S32 unitClass = 0;
+    S32 ship;
 
     switch (mPlayer->mTechTree->GetCurrentEpoch()) {
     case 0:
@@ -594,16 +606,15 @@ S32 EECPCivilizationManager::FUN_0046d327(bool isBySea, bool isByAir)
         break;
     case 11:
     case 12:
-        if (isByAir)
-            unitClass = kTransportHelicopter;
-        else if (isBySea)
-            unitClass = kTransportAtomic;
-        break;
+        ship = kTransportAtomic;
+        goto byAirOrSea;
     case 13:
+        ship = kTransportGargantua;
+    byAirOrSea:
         if (isByAir)
             unitClass = kTransportHelicopter;
         else if (isBySea)
-            unitClass = kTransportGargantua;
+            unitClass = ship;
         break;
     }
     return unitClass;
@@ -655,7 +666,9 @@ S32 EECPCivilizationManager::FUN_0046d436()
             if (tree != NULL) {
                 S32 epoch = tree->GetCurrentEpoch();
 
-                latest = latest > epoch ? latest : epoch;
+                if (latest > epoch)
+                    epoch = latest;
+                latest = epoch;
             }
         }
     }
@@ -730,7 +743,7 @@ S32 EECPCivilizationManager::FUN_0046d4a7(U32 major, U32 minor, FSFile &file)
 
 bool EECPCivilizationManager::FUN_0046d68f(S32 resource, S32 amount)
 {
-    return mPlayer->mResources[resource] > amount;
+    return amount < mPlayer->mResources[resource];
 }
 
 void EECPCivilizationManager::FUN_0046d6ad(std::vector<EEReplacedUnit> &units)
@@ -742,9 +755,12 @@ void EECPCivilizationManager::FUN_0046d6ad(std::vector<EEReplacedUnit> &units)
             if (mSettlement == (*at).mFrom) {
                 FUN_0046df6b();
                 // on islands the citizens are from elsewhere: new ones for the place they left
-                if (map != NULL && map->GetIsIslands())
-                    mUnits->FUN_0048fb70(kCitizen, (*at).mFrom->GetClass()->mField_338, 0,
-                                         DAT_00917bc8.FUN_0041e111((*at).mFrom));
+                if (map != NULL && map->GetIsIslands()) {
+                    EEComplexUnit *settlement = (*at).mFrom;
+                    S32 room = settlement->GetClass()->mField_338;
+
+                    mUnits->FUN_0048fb70(kCitizen, room, 0, DAT_00917bc8.FUN_0041e111(settlement));
+                }
                 break;
             }
             if (mTownCenter == (*at).mFrom) {
@@ -786,7 +802,9 @@ void EECPCivilizationManager::FUN_0046d77d()
             && unitClass->mIndex != kFarm && (!unitClass->mIsInSet9 || unit->mHitPoints > 1)) {
             EEComplexUnit *building = unit->GetComplexUnit();
 
-            if (std::find(damaged.begin(), damaged.end(), building) == damaged.end())
+            std::vector<EEComplexUnit *>::iterator found = std::find(damaged.begin(), damaged.end(), building);
+
+            if (found == damaged.end())
                 damaged.push_back(unit->GetComplexUnit());
         }
     }
@@ -795,10 +813,10 @@ void EECPCivilizationManager::FUN_0046d77d()
         mUnits->FUN_0048f3a6(citizens);
         if (citizens.size() > 0)
             for (i = 0; i < count && citizens.size() > 0; i++) {
-                EEComplexUnit *building = damaged.begin()[i];
+                EEComplexUnit *building = damaged[i];
 
                 std::sort(citizens.begin(), citizens.end(),
-                          NearestUnitSorter(U2DPoint<S32>(building->GetTileX(), building->GetTileY())));
+                          NearestUnitSorter(building->mTileY, building->mTileX));
                 at = citizens.begin();
                 if (building->GetClass()->mIndex != kDock && building->GetClass()->mIndex != kNavalYard)
                     at = std::find_if(citizens.begin(), citizens.end(), IsOnContinentOf(building->FUN_00409823()));
@@ -881,6 +899,8 @@ S32 EECPCivilizationManager::FUN_0046dc72(U32 major, U32 minor, FSFile &file)
 {
     S32 result = mResources->FUN_0048ca54(major, minor, file);
 
+    U32 id;
+
     if (result == keseOK)
         result = mBuild->FUN_00468464(major, minor, file);
     if (result == keseOK)
@@ -913,7 +933,7 @@ S32 EECPCivilizationManager::FUN_0046dc72(U32 major, U32 minor, FSFile &file)
     if (result == keseOK)
         result = file.Write(mBuilds);
     if (result == keseOK) {
-        U32 id = mSettlement != NULL ? mSettlement->GetUnitID() : kNoUnit;
+        id = mSettlement != NULL ? mSettlement->GetUnitID() : kNoUnit;
 
         result = file.Write(id);
     }
@@ -930,7 +950,7 @@ S32 EECPCivilizationManager::FUN_0046dc72(U32 major, U32 minor, FSFile &file)
     if (result == keseOK)
         result = mWalls->FUN_00499a82(major, minor, file);
     if (result == keseOK) {
-        U32 id = mTownCenter != NULL ? mTownCenter->GetUnitID() : kNoUnit;
+        id = mTownCenter != NULL ? mTownCenter->GetUnitID() : kNoUnit;
 
         result = file.Write(id);
     }
@@ -954,7 +974,9 @@ void EECPCivilizationManager::SetNextEpochAdvanceTime(U32 time, bool isActual)
         ESDebugOut("EECPCivilizationManager::SetNextEpochAdvanceTime  setting actual next epoch advance time to %d\n",
                    time);
     } else {
-        float minutes = gPhysicsThread->FUN_005531a8(mPlayer->mEpochMinutesMin, mPlayer->mEpochMinutesMax);
+        S32 least = mPlayer->mEpochMinutesMin;
+        S32 most = mPlayer->mEpochMinutesMax;
+        float minutes = gPhysicsThread->FUN_005531a8(least, most);
 
         minutes = mPlayer->FUN_004310f9() * minutes;
         if (!mPlayer->mIgnoresHumansLevel) {
@@ -1032,7 +1054,7 @@ void EECPCivilizationManager::FUN_0046e0b9(EEUnit *unit)
             units.push_back(complex);
             goal = new EEUGLoadGarrison(building, units, true);
             building->FUN_005f05bd(goal, false, 0);
-            building->FUN_005efcf0(kStateLoadIntoContainer);
+            building->FUN_005efcf0(kStateWaitForGarrisonCost);
             building->GetClass()->FUN_0061ad41(building);
         } else
             goal->FUN_0061321d(complex);
@@ -1142,7 +1164,7 @@ void EECPCivilizationManager::FUN_0046e51e()
             FUN_0046df6b();
         if (mSettlement == NULL && !mUnits->FUN_0048e9d8(kCitizen) && !mUnits->FUN_0048e9d8(kFemaleCitizen)) {
             if (map != NULL && map->GetIsIslands()) {
-                for (U32 i = 0; i < mPlayer->mAreas.size() && mSettlement == NULL; i++) {
+                for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mSettlement == NULL; i++) {
                     EEComplexUnit *building = mPlayer->FUN_0043142d(i)->mDropOff;
 
                     if (building != NULL && building->GetClass()->mIndex == kSettlement
@@ -1159,7 +1181,7 @@ void EECPCivilizationManager::FUN_0046e51e()
                     }
                 }
             } else {
-                for (U32 i = 0; i < mPlayer->mAreas.size() && mSettlement == NULL; i++) {
+                for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mSettlement == NULL; i++) {
                     EEComplexUnit *building = mPlayer->FUN_0043142d(i)->mDropOff;
 
                     if (building != NULL && building->GetClass()->mIndex == kSettlement
@@ -1198,7 +1220,7 @@ void EECPCivilizationManager::FUN_0046e817()
         if (mTownCenter != NULL && mTownCenter->mHitPoints <= 0)
             FUN_0046e012();
         if (mTownCenter == NULL && !mUnits->FUN_0048e9d8(kCitizen) && !mUnits->FUN_0048e9d8(kFemaleCitizen)) {
-            for (U32 i = 0; i < mPlayer->mAreas.size() && mTownCenter == NULL; i++) {
+            for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mTownCenter == NULL; i++) {
                 EEComplexUnit *building = mPlayer->FUN_0043142d(i)->mDropOff;
 
                 if (building != NULL && building->GetClass()->mIndex == kTownCenter)

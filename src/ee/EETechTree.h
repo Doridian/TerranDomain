@@ -96,7 +96,7 @@ public:
 
     S32 Load(FSFileSpec &file, EETechTree *tree);
     S32 FUN_005be88a();                             // lets go of the data
-    U32 FUN_00487268();                             // how many objects FUN_0042e31f has
+    U32 FUN_00487268() { return mData->mObjects.size(); }       // how many objects FUN_0042e31f has
     bool FUN_005befcb(S32 object);                  // whether it has that object
     void FUN_005be841();                            // empties mCostsAfter
     bool FUN_005befcb(U32 object);                  // whether an object is one of mObjects
@@ -141,7 +141,7 @@ public:
     void FUN_005bdb5a(S32 kind);                    // calls FUN_005bf168 of its technologies of a kind
     void FUN_005bddbd(S32 kind);                    // FUN_005bf335
     void FUN_005bdf6f(S32 kind);                    // and FUN_005bf592
-    S32 FUN_005bd681() const { return mUnknown48; }
+    S32 FUN_005bd681() const;                       // how many of its technologies there are already
     S32 GetField_fc() const { return mField_fc; }
 
 private:

@@ -28,7 +28,7 @@ public:
     // builds one, after the others of its epoch or before them; not again if
     // it is to already, unless isAgain
     void FUN_0046802d(U32 unitClass, bool isAgain, bool isFirst);
-    void FUN_00468189(U32 unitClass, U2DPoint<S32> place);          // builds one there
+    void FUN_00468189(U32 unitClass, S32 x, S32 y);                 // builds one there
     void FUN_0046831b();
     void FUN_00468386(S32 epoch);                   // forgets what is to be built of the epochs before one
     S32 FUN_00468438(U32 major, U32 minor);         // after loading everything

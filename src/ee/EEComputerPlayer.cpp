@@ -919,6 +919,11 @@ S32 EEComputerPlayer::FUN_004a0230(S32 object)
     return result;
 }
 
+Class_0048737e *EEComputerPlayer::FUN_0043142d(U32 index)
+{
+    return mAreas[index];
+}
+
 Class_0048737e *EEComputerPlayer::FUN_0043143d(EEUnit *unit)
 {
     std::vector<EEUnit *> resources;

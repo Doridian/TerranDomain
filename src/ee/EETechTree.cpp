@@ -170,6 +170,11 @@ S32 EETechTreeEpoch::Load(FSFileSpec &file, EETechTree *tree)
     return result;
 }
 
+S32 EETechTreeEpoch::FUN_005bd681() const
+{
+    return mUnknown48;
+}
+
 S32 EETechTreeEpoch::FUN_005bd8fa()
 {
     for (U32 i = 0; i < mTechs.size(); i++)

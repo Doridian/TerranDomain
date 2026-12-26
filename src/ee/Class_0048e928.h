@@ -8,6 +8,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
+#include "EEUnit.h"
 
 #include <deque>
 #include <map>
@@ -33,6 +34,7 @@ ASSERT_SIZE(QueuedUnits_0049014f, 0x10);
 // (our name) the units nearest to a tile first
 struct NearestUnitSorter {
     NearestUnitSorter(const U2DPoint<S32> &from) : mFrom(from) {}
+    NearestUnitSorter(S32 y, S32 x) { mFrom.SetXY(x, y); }
     bool operator()(EEUnit *a, EEUnit *b) const;    // ee:0048e894
 
     U2DPoint<S32> mFrom;

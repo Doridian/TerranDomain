@@ -26,6 +26,7 @@
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEWheel.h"
+#include "UnitAIWords.h"
 
 #include <deque>
 #include <vector>
@@ -163,6 +164,7 @@ public:
     float GetVelocity() const { return mVelocity; }
     bool GetUnknown335() const { return mUnknown335; }
     bool GetUnknown341() const { return mUnknown341; }
+    bool IsIdle() const { return mAction != NULL && mAction->mState == kStateIdle; }    // (our name)
     U32 GetState() const { return mAction != NULL ? mAction->mState : 0; }     // of its script, 0 without
 
     void SetReloadTime(S32 time)
