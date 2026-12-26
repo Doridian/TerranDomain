@@ -15,6 +15,7 @@
 00404b37	EEUnitClass::FUN_00404b37	match	
 00404b58	EEMessage::EEMessage	match	
 00404c19	EEMLoadTransport::GetMessageLabel	match	
+00404c70	EETile::FUN_00404c70	match	
 00404c83	EEGraphicEffect::FUN_00404c83	match	
 00405a58	EESoundObject::FUN_00405a58	match	
 00405a7b	EEMImproveUnit::GetMessageLabel	match	
@@ -36,6 +37,7 @@
 0042e31f	EETechTreeNode::FUN_0042e31f	match	
 0042e347	EEComplexUnit::FUN_0042e347	match	
 0042f21c	FUN_0042f21c	match	
+004412d4	EEComplexUnit::FUN_004412d4	match	
 0044131b	EEWorld::FUN_0044131b	match	
 004446d3	EEComplexUnit::FUN_004446d3	match	
 00474e82	EEPlayer::FUN_0043033e	match	
@@ -54,7 +56,7 @@
 004a025d	EEHumanPlayer::`scalar deleting dtor'	match	
 004a8a2c	EEUnitGoal::FUN_004a8a2c	match	
 004b129c	EEHumanPlayer::Slot74	match	
-004b129f	EEPlayer::Slot74	match	
+004b129f	EEUnitGoal::Slot24	match	
 004b18a8	EEMessage::FUN_004b18a8	match	
 004b18c5	EEMessage::FUN_004b18c5	match	
 004b1a29	EEMessage::FUN_004b1a29	match	
@@ -76,11 +78,13 @@
 004b3566	EEMAddUnitsToSelectedGroup::GetMessageLabel	match	
 004b356c	EEMAlwaysAddUnitToSelectedGroup::Execute	match	
 004b35ab	EEMAlwaysAddUnitToSelectedGroup::GetMessageLabel	match	
+004b35b1	EEMAttackGround::Execute	match	
 004b3759	EEMAttackGround::ExportMessage	match	
 004b37ea	EEMAttackGround::ImportMessage	match	
 004b3851	EEMAttackPlayers::Execute	match	
 004b3862	EEMAttackPlayers::ExportMessage	match	
 004b38f1	EEMAttackPlayers::ImportMessage	match	
+004b3958	EEMAttackUnit::Execute	match	
 004b3b08	EEMAttackUnit::ExportMessage	match	
 004b3b97	EEMAttackUnit::GetMessageLabel	match	
 004b3b9d	EEMAttackUnit::ImportMessage	match	
@@ -88,15 +92,18 @@
 004b3c3a	EEMBuildGate::ExportMessage	match	
 004b3cf5	EEMBuildGate::GetMessageLabel	match	
 004b3cfb	EEMBuildGate::ImportMessage	match	
+004b3d85	EEMBuildUnit::Execute	match	
 004b40ea	EEMBuildUnit::ExportMessage	match	
 004b418c	EEMBuildUnit::GetMessageLabel	match	
 004b4192	EEMBuildUnit::ImportMessage	match	
+004b420a	EEMBuildWall::Execute	match	
 004b4340	EEMBuildWall::ExportMessage	match	
 004b43fb	EEMBuildWall::ExportSize	match	
 004b43ff	EEMBuildWall::GetMessageLabel	match	
 004b4405	EEMBuildWall::ImportMessage	match	
 004b448f	EEMCameraLocationInfo::ExportMessage	match	
 004b450d	EEMCameraLocationInfo::ImportMessage	match	
+004b455d	EEMCastCalamity::Execute	match	
 004b4852	EEMCastCalamity::ExportMessage	match	
 004b4920	EEMBuildGate::ExportSize	match	
 004b4924	EEMCastCalamity::ImportMessage	match	
@@ -174,6 +181,7 @@
 004b6bea	EEMGameSpeed::ExportMessage	match	
 004b6c68	EEMGameSpeed::GetMessageLabel	match	
 004b6c6e	EEMGameSpeed::ImportMessage	match	
+004b6cbe	EEMGatherResource::Execute	match	
 004b6e25	EEMGatherResource::ExportMessage	match	
 004b6eb4	EEMGatherResource::GetMessageLabel	match	
 004b6eba	EEMGatherResource::ImportMessage	match	
@@ -185,6 +193,7 @@
 004b742c	EEMHaltSelectedGroup::ExportMessage	match	
 004b7497	EEMHaltSelectedGroup::GetMessageLabel	match	
 004b749d	EEMHaltSelectedGroup::ImportMessage	match	
+004b74e0	EEMHealUnit::Execute	match	
 004b760c	EEMHealUnit::ExportMessage	match	
 004b768a	EEMHealUnit::GetMessageLabel	match	
 004b7690	EEMHealUnit::ImportMessage	match	
@@ -238,8 +247,10 @@
 004b8ed1	EEMImmediateCargoUnload::ExportSize	match	
 004b8ed5	EEMLoadGarrison::ExportMessage	match	
 004b8f77	EEMLoadGarrison::ImportMessage	match	
+004b8fef	EEMLoadGarrison::Execute	match	
 004b932c	EEMLoadTransport::ExportMessage	match	
 004b93ce	EEMLoadTransport::ImportMessage	match	
+004b9446	EEMLoadTransport::Execute	equiv	
 004b9794	EEMLockUnlock::ExportMessage	match	
 004b9810	EEMLockUnlock::GetMessageLabel	match	
 004b9816	EEMLockUnlock::ImportMessage	match	
@@ -282,12 +293,14 @@
 004bb1a8	EEMRemoveUnitFromSelectedGroup::ExportMessage	match	
 004bb226	EEMRemoveUnitFromSelectedGroup::GetMessageLabel	match	
 004bb22c	EEMRemoveUnitFromSelectedGroup::ImportMessage	match	
+004bb27c	EEMRepairUnit::Execute	match	
 004bb455	EEMRepairUnit::ExportMessage	match	
 004bb4e4	EEMRepairUnit::GetMessageLabel	match	
 004bb4ea	EEMRepairUnit::ImportMessage	match	
 004bb551	EEMReplantFarms::ExportMessage	match	
 004bb5cf	EEMReplantFarms::ImportMessage	match	
 004bb61f	EEMReplantFarms::GetMessageLabel	match	
+004bb625	EEMReplantFarms::Execute	match	
 004bb713	EEMReportStatistics::Execute	match	
 004bb754	EEMReportStatistics::ExportMessage	match	
 004bb7e5	EEMReportStatistics::GetMessageLabel	match	
@@ -366,16 +379,21 @@
 004bd55f	EEMSelfDestruct::Execute	match	
 004bd5e3	EEMSendFlare::ExportMessage	match	
 004bd674	EEMSendFlare::ImportMessage	match	
+004bd6db	EEMSendFlare::Execute	match	
 004bd782	EEMSetAirportCommand::ExportSize	match	
 004bd786	EEMSetAirportCommand::ExportMessage	match	
 004bd83f	EEMSetAirportCommand::ImportMessage	match	
+004bd8c9	EEMSetAirportCommand::Execute	equiv	
 004bdcd4	EEMSetDiplomaticStance::ExportMessage	match	
 004bdd65	EEMSetDiplomaticStance::ImportMessage	match	
 004bddcc	EEMSetDiplomaticStance::Execute	match	
 004bdeca	EEMSetRallyGoal::ExportMessage	match	
 004bdf83	EEMSetRallyGoal::ImportMessage	match	
+004be00d	EEMSetRallyGoal::Execute	match	
 004be655	EEMSetWaterLevel::ExportMessage	match	
 004be6d1	EEMSetWaterLevel::ImportMessage	match	
+004be721	Farther_004be721::operator()	match	
+004be8b4	EEMSmartFarmers::Execute	equiv	
 004bec67	EEMSmartFarmers::ExportMessage	match	
 004becf6	EEMSmartFarmers::GetMessageLabel	match	
 004becfc	EEMSmartFarmers::ImportMessage	match	
@@ -419,6 +437,7 @@
 004c000b	EEMSetUnitBehavior::ImportMessage	match	
 004c00c2	EEActiveGroup::FUN_004c00c2	match	
 004c00d8	EEPlayer::FUN_004c00d8	match	
+004c02a3	EEComplexUnit::FUN_004c02a3	match	
 004c041e	EEMSelectUnits::EEMSelectUnits	match	
 004c047e	EEMAddPatrolPoint::EEMAddPatrolPoint	match	
 004c04bb	EEMAddRemoveResources::GetMessageLabel	match	
@@ -506,6 +525,7 @@
 004c105a	EEMSetUnitBehavior::GetMessageLabel	match	
 004c10a1	EEAAddChatMessage::EEAAddChatMessage	match	
 004c10e1	EEAAddChatMessage::`scalar deleting dtor'	match	
+004c16c5	Nearer_004c16c5::operator()	match	
 004c203d	EEUGAttackGround::EEUGAttackGround	match	
 004c207b	EEUnitGoal::FUN_004c207b	match	
 004c2081	EEUnitGoal::FUN_004c2081	match	
@@ -972,7 +992,8 @@
 005db409	EEActiveGroup::~EEActiveGroup	match	
 005db455	EEActiveGroup::FUN_005db455	match	
 005db4ae	EEActiveGroup::FUN_005db4ae	match	
-005db4b8	EEActiveGroup::FUN_005db4b8	equiv	
+005db4b8	EEActiveGroup::FUN_005db4b8	match	
+005db641	EEActiveGroup::FUN_005db641	equiv	
 005dce49	EEActiveGroup::FUN_005dce49	equiv	
 005dd18b	EEActiveGroup::FUN_005dd18b	match	
 005dd25f	EEAGIncreasingVelocityUnitSorter::`scalar deleting dtor'	match	
@@ -987,6 +1008,7 @@
 005dd3f4	EEActiveGroup::FUN_005dd3f4	match	
 005dd415	EEActiveGroup::FUN_005dd415	match	
 005dd436	EEActiveGroup::FUN_005dd436	match	
+005dd463	EEActiveGroup::FUN_005dd463	equiv	
 005de3fe	EEActiveGroup::FUN_005f6dfc	match	
 005de44a	EEActiveGroup::FUN_005de44a	match	
 005de49c	EEActiveGroup::FUN_005de49c	match	
@@ -1002,10 +1024,25 @@
 005df23d	EEActiveGroup::FUN_005df23d	match	
 005df33d	EEActiveGroup::FUN_005df33d	match	
 005df36c	EEActiveGroup::FUN_005f912f	match	
+005df3d5	U2DPoint<long>::FUN_005df3d5	match	
+005df4bd	U2DRectangle<float>::FUN_0040ddc6	match	
+005dfafc	U2DRectangle<float>::FUN_005dfafc	match	
 005dfd39	EEActiveGroup::FUN_005dfd39	match	
+005dfdd8	U2DRectangle<float>::FUN_005dfdd8	match	
+005dffe3	U2DPoint<float>::FUN_005dffe3	equiv	
 005e0451	EEAGIncreasingVelocityUnitSorter::EEAGIncreasingVelocityUnitSorter	match	
+005e045c	U2DPoint<float>::DistanceToSquared	match	
+005e047b	U2DRectangle<float>::GetBottomLeft	match	
+005e0490	U2DRectangle<float>::GetBottomRight	match	
+005e04a5	U2DRectangle<float>::GetTopLeft	match	
+005e04bb	U2DRectangle<float>::GetTopRight	match	
+005e04d1	U2DPoint<float>::FUN_005e04d1	match	
+005e0641	EEAGSlower::operator()	match	
+005e0c51	U2DPoint<float>::FUN_005e0c51	equiv	
 005e14bf	EEGroupPathRequest::FUN_005e14bf	match	
 005e1521	EEActiveGroup::FUN_005f62fd	match	
+005e152f	EEGoalQueueContainer::FUN_005e152f	match	
+005e154f	EEComplexUnit::FUN_005e154f	match	
 005e15a6	EEComplexUnit::FUN_005e15a6	match	
 005e191d	EEComplexUnit::FUN_00628d9e	equiv	
 005e5e7a	EEComplexUnit::FUN_00616e4d	match	
