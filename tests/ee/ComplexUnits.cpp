@@ -958,8 +958,8 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
     sTest = &t;
     Replace(0x0053b889, UnitOfId);
     Replace(t, "EEUnit::FUN_00628e89", LoadedUnit);
-    Replace(0x0055c5bb, WasGone);
-    Replace(0x00556dcf, PatrolOf);
+    Replace(t, "EEPlayer::FUN_0055c5bb", WasGone);
+    Replace(t, "EEPlayer::FUN_00556dcf", PatrolOf);
     Replace(t, "EETechTree::FUN_004019a1", NodeOf);
     Replace(0x0040dce7, OwnNode);
     Replace((U32)Original("EEUnitGoal::FUN_0060b3ee"), LoadedGoal);
@@ -968,9 +968,9 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
     Replace(t, "EEGoalQueueContainer::FUN_005f5ac9", NoteEmptied);
     Replace(t, "EEComplexUnit::FUN_005efcf0", NoteState);
     Replace(t, "EEComplexUnit::FUN_005f007a", NoteTarget);
-    Replace(0x0055495e, NotePlayer);
-    Replace(0x00554e1c, NotePlayer);
-    Replace(0x0055542d, NoteTechnology);
+    Replace(t, "EEPlayer::FUN_0055495e", NotePlayer);
+    Replace(t, "EEPlayer::FUN_00554e1c", NotePlayer);
+    Replace(t, "EEPlayer::FUN_0055542d", NoteTechnology);
     Replace(0x004ceea3, NoteMedia);
     while (t.Case(40000)) {
         S32 i;

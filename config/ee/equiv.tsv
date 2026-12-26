@@ -2,9 +2,9 @@
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee)
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
-0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. No test, and no replay calls it
+0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	read	the same instructions, with esi and edi for each other
-004b538b	EEMCivUpgradesPurchased::Execute	read	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx. No test, and no replay calls it
+004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours
 004b7ed0	EEMKillUnit::Execute	read	inlining: the original calls vector's begin() for the first of the two reads of the table
 004ba6be	EEMPayTribute::Execute	read	three stack slots (a string, the number's buffer and a shared one) change places; the same instructions. No test, and no replay calls it
@@ -26,7 +26,7 @@
 005549d1	EEPlayer::FUN_0055f8fb	read	the class's number is pushed from memory, the original loads it first. Run by the replays
 00554bfd	EEPlayer::FUN_00554bfd	read	inlining: the original calls vector_iterator's operator+, ours has it inline. No test, and no replay calls it
 00554f11	EEPlayer::FUN_00554f11	read	inlining: the original calls vector's begin() and vector_iterator's operator+ in the loops over the towns, ours has some of them inline, and with it other registers; same calls and tests in the same order. Run by the replays
-00555575	EEPlayer::FUN_00555575	read	inlining: the original calls vector_iterator's operator+, ours has it inline. Run by the replays
+00555575	EEPlayer::FUN_00555575	tested	inlining: the original calls vector_iterator's operator+, ours has it inline
 0055574d	EEPlayer::FUN_0055574d	read	where the block that says why not stands, and the last result is made in bl instead of al. Run by the replays
 00555954	EEPlayer::FUN_00555954	tested	the same instructions, with ebx, esi and edi for one another
 005563f1	EEPlayer::FUN_005563f1	read	two stack slots: the original has the count in a local and the sound in the parameter's slot, ours the other way round. Run by the replays
@@ -38,20 +38,20 @@
 0055701a	EEPlayer::FUN_0055701a	tested	registers: ebx and ebp change places
 005570fd	EEPlayer::FUN_005570fd	tested	the original computes the element's address first (lea), ours reads it in one
 00557182	EEPlayer::FUN_00557182	read	the loop over the classes counts on the stack in the original, in edi in ours; three stores in another order. Run by the replays
-005575f3	EEPlayer::FUN_0055fc01	read	the file's error is kept in the parameter's slot in the original, in a local in ours; same reads and tests in the same order. Loads a skirmish in the game
-00558f45	EEPlayer::FUN_00558f45	read	registers: ebx and edi change places. Run by the replays
+005575f3	EEPlayer::FUN_0055fc01	read	the file's error is kept in the parameter's slot in the original, in a local in ours; same reads and tests in the same order. Three saved games loaded with it, among them one with queued improvements, went on like the original's for 5,200 ticks, and what they saved then is the same
+00558f45	EEPlayer::FUN_00558f45	tested	registers: ebx and edi change places
 00559515	EEPlayer::FUN_00559515	read	four bytes less stack; the same instructions. Run by the replays
 005598d5	EEPlayer::FUN_005598d5	read	two arguments are pushed from memory, the original loads them first. Run by the replays
-0055a091	EEPlayer::FUN_0055fd9b	read	inlining: the original calls vector_iterator's operator+ and begin() and the two getters of mUnknown468, ours has them inline, and with it other registers; same calls and tests in the same order. Loads a skirmish in the game
-0055a5cc	EEPlayer::FUN_0055a5cc	read	inlining: the original calls the table's getter (0048e817), ours has it inline. No test, and no replay calls it
-0055a781	EEPlayer::FUN_0055a781	read	inlining: the original calls vector_iterator's operator+, ours has it inline. No test, and no replay calls it
-0055a912	EEPlayer::FUN_0055a912	read	inlining: the original calls begin() and operator+ for the upgrades and an empty getter (00672f8e), ours has them inline. No test, and no replay calls it
-0055aaa8	EEPlayer::FUN_0055fdc0	read	registers: `this` and the file are in edi and esi in the original, the other way round in ours, some loops count by address there, and two calls of UReferenceContainer's count are inline in ours; same writes and tests in the same order. A game saved with ours loads in the original
-0055b25c	EEPlayer::FUN_0055b25c	read	the flag and the bool that's written are in locals in the original, in the parameters' slots in ours. No test, and no replay calls it
-0055b8e1	EEPlayer::FUN_0055b8e1	read	inlining: the original calls vector_iterator's operator+, ours has it inline. Run by the replays
+0055a091	EEPlayer::FUN_0055fd9b	read	inlining: the original calls vector_iterator's operator+ and begin() and the two getters of mUnknown468, ours has them inline, and with it other registers; same calls and tests in the same order. After three loaded games the 5,200 ticks and the saves are the same as the original's
+0055a5cc	EEPlayer::FUN_0055a5cc	tested	inlining: the original calls the table's getter (0048e817), ours has it inline
+0055a781	EEPlayer::FUN_0055a781	tested	inlining: the original calls vector_iterator's operator+, ours has it inline
+0055a912	EEPlayer::FUN_0055a912	tested	inlining: the original calls begin() and operator+ for the upgrades and an empty getter (00672f8e), ours has them inline
+0055aaa8	EEPlayer::FUN_0055fdc0	read	registers: `this` and the file are in edi and esi in the original, the other way round in ours, some loops count by address there, and two calls of UReferenceContainer's count are inline in ours; same writes and tests in the same order. The players in 16 games saved on the same tick are the same as the original's, byte for byte
+0055b25c	EEPlayer::FUN_0055b25c	tested	the flag and the bool that's written are in locals in the original, in the parameters' slots in ours
+0055b8e1	EEPlayer::FUN_0055b8e1	tested	inlining: the original calls vector_iterator's operator+, ours has it inline
 0055bc4e	EEPlayer::FUN_0055bc4e	tested	registers: the row and its offset are in edi and on the stack in the original, the other way round in ours; same reads and stores
 0055bf4a	EEPlayer::FUN_0055bf4a	read	two stack slots (the improvement's share and the cost) change places, and with them the load and the store of the first. Run by the replays
-0055c0e0	EEPlayer::FUN_0055c0e0	read	inlining: the original calls vector's operator[] for the upgrade, ours has it inline; the points are read into a local before the conversion. Run by the replays
+0055c0e0	EEPlayer::FUN_0055c0e0	tested	inlining: the original calls vector's operator[] for the upgrade, ours has it inline; the points are read into a local before the conversion
 0055c397	EEPlayer::FUN_0055c397	read	the class's number is pushed from memory, the original loads it first. Run by the replays
 0055c567	EEPlayer::FUN_0055c567	tested	inlining: the original calls the iterator's operator+ (0053cd30) for the first behaviour, ours has it inline, and with it no frame; same tests in the same order
 0055c631	EEPlayer::FUN_0055c631	read	inlining: the original calls vector_iterator's operator+ three times, ours has it inline, and with it other registers; same calls and tests in the same order. Run by the replays

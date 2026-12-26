@@ -802,7 +802,7 @@ DIFFTEST(BuildDone, "EEUGBuildRepair::FUN_0060d36c")
     Replace(t, "FUN_0060c407", GoOn);
     Replace(t, "FUN_0060c52e", Farm);
     Replace(t, "FUN_0060c634", Gather);
-    Replace(0x00556490, NextBuilding);
+    Replace(t, "?FUN_00556490@EEPlayer@@QBEPAVEEComplexUnit@@PAVEEUnit@@@Z", NextBuilding);
     while (t.Case(20000)) {
         MakeBuild(t);
         if (t.OneIn(10))
@@ -874,8 +874,8 @@ DIFFTEST(BuildTriggers, "EEUGBuildRepair::FUN_0062871e")
     Replace(t, "EEUGBuildRepair::FUN_0060d4d0", ClearSite);
     Replace(t, "EEUGBuildRepair::FUN_0060bf56", Amount);
     Replace(t, "EEUnitGoal::FUN_0062871e", HasRoom);
-    Replace(0x0055574d, CanPay);
-    Replace(0x00556854, CanRepair);
+    Replace(t, "EEPlayer::FUN_0055574d", CanPay);
+    Replace(t, "EEPlayer::FUN_00556854", CanRepair);
     while (t.Case(15000)) {
         MakeBuild(t);
         U32 trigger = sTriggers[t.Random(0, 10)];
