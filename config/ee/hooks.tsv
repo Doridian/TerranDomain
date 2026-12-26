@@ -112,6 +112,7 @@
 00406aab	EEComplexDoppelganger::FUN_00406aab	match	
 00406aaf	EEComplexDoppelganger::FUN_00406aaf	match	
 00406ab8	EEComplexDoppelganger::FUN_00406ab8	match	
+00409870	EECPAttackSubGroup::FUN_00409870	match	
 00409914	Class_00409914::FUN_00409914	match	
 00409931	Class_00409914::FUN_00409931	match	
 0040cebd	EECalamityManager::Instance	match	
@@ -597,6 +598,10 @@
 0042d732	EECPUSFavoriteUnitsScreen::FUN_0042d732	match	
 0042d833	EECPUSFavoriteUnitsScreen::FUN_0042d833	match	
 0042d99d	EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d	match	
+0042dc67	EEAIFOBestRegionToAttack::EEAIFOBestRegionToAttack	match	
+0042dc90	EEAIFOBestInfluenceRegionToAttack::EEAIFOBestInfluenceRegionToAttack	match	
+0042dcac	EEAIFOBestInfluenceRegionToAirStrike::EEAIFOBestInfluenceRegionToAirStrike	match	
+0042dd02	EEAIFOBestInfluenceRegionToAttack::FUN_0042dd02	match	
 0042dd0b	EECPUMGatherUnitsScreenBase::FUN_0042dd0b	match	
 0042dd24	EECPUMGatherUnitsScreenBase::FUN_0042dd24	match	
 0042dd36	EECPUMGatherUnitsScreenBase::FUN_0042dd36	match	
@@ -616,6 +621,7 @@
 0042e013	EECPUGatherHeroesCount::FUN_0042dd36	match	
 0042e31f	EETechTreeNode::FUN_0042e31f	match	
 0042e347	EEComplexUnit::FUN_0042e347	match	
+0042e35a	EEAIFOBestRegionToAttack::`scalar deleting dtor'	match	
 0042e377	EECPUSFavoriteUnitsScreen::`scalar deleting dtor'	match	
 0042e394	EEUnitSet::FUN_0042e394	match	
 0042e3e6	EEAIPathArea::FUN_0042e3e6	match	
@@ -736,18 +742,108 @@
 00441396	EEAIFOCurrentlyBuildableUnitScreener::`scalar deleting dtor'	match	
 004413b3	EECPUGatherCitizenUnitsCount::`scalar deleting dtor'	match	
 004413d0	EETeam::FUN_004413d0	match	
+00441c35	EECPAGOrder::EECPAGOrder	match	
+00441c65	EECPAGOrder::`scalar deleting dtor'	match	
+00441ced	EECPAGOrder::~EECPAGOrder	match	
+00441d0b	EECPAGOrder::FUN_00441d0b	match	
+00441db2	EECPAGOrder::FUN_00441db2	match	
+00441dc8	EECPAGOrder::FUN_00441dc8	match	
+00441dde	EECPAGOrder::FUN_00441dde	match	
+00441e2d	EECPAGOrder::FUN_00441e2d	match	
+00441f01	EECPAGOrder::FUN_00441f01	match	
+00441f22	EECPAGOrder::FUN_00441f22	match	
 00441f96	EECPILocation::`scalar deleting dtor'	match	
+00441fb3	EECPAGTask::EECPAGTask	match	
 0044203e	EECPAGTask::FUN_0044203e	match	
 004420da	EECPAGTask::FUN_004420da	match	
 0044213e	EECPAGTask::FUN_0044213e	match	
+004421fd	EECPAGTask::operator=	match	
 00442246	EECPAGTask::FUN_00442246	match	
 00442267	EECPAGTask::`scalar deleting dtor'	match	
 00442283	EECPAGTask::~EECPAGTask	match	
 004446d3	EEComplexUnit::FUN_004446d3	match	
 00444e8c	EEAEExtraDamageFunctor::Slot30	match	
 0044e46e	RTSTile::FUN_0044e46e	match	
+0044e535	EECPILocation::Clear	match	
+0044e5dc	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::push_back	match	
 0044f641	EECPILocation::FUN_0044f641	match	
+00450d0b	EECPAttackCommander::EECPAttackCommander	match	
+00450d56	EECPAttackCommander::`scalar deleting dtor'	match	
+00450d72	EECPAttackCommander::~EECPAttackCommander	match	
+00450dc2	EECPAttackCommander::FUN_00450dc2	match	
+00450e07	EECPAttackCommander::FUN_00450e07	equiv	
+00450f36	EECPAttackCommander::FUN_00450f36	match	
+0045106c	EECPAttackCommander::FUN_0045106c	match	
+004510f2	EECPAttackCommander::FUN_004510f2	match	
+0045113f	EECPAttackCommander::FUN_0045113f	match	
+004511ce	EECPAttackCommander::FUN_004511ce	match	
+0045125d	EECPAttackCommander::FUN_0045125d	match	
+0045129e	EECPAttackCommander::FUN_0045129e	match	
+004512f3	EECPAttackCommander::FUN_004512f3	match	
+00451334	EECPAttackCommander::FUN_00451334	match	
+00451391	EECPAttackCommander::FUN_00451391	match	
+004513d3	EECPAttackCommander::FUN_004513d3	match	
+004514a5	EECPAttackCommander::FUN_004514a5	match	
+004514de	EECPAttackCommander::FUN_004514de	equiv	
+00451557	EECPAttackCommander::FUN_00451557	match	
+004515c0	EECPAttackCommander::FUN_004515c0	match	
+0045160b	EECPAttackCommander::FUN_0045160b	match	
+00451684	EECPAttackCommander::FUN_00451684	match	
+004516c6	EECPAttackCommander::FUN_004516c6	match	
+0045182d	EECPUnitRequirement::EECPUnitRequirement	match	
+0045185d	EECPUnitRequirement::Clear	match	
 00451885	EECPUnitRequirement::`scalar deleting dtor'	match	
+004518a2	EECPAttackGroup::FUN_004518a2	match	
+004518c3	std::vector<EECPUnitRequirement, std::allocator<EECPUnitRequirement> >::push_back	match	
+00453c0d	EECPAttackGroup::EECPAttackGroup	match	
+00453c71	EECPAttackGroup::`scalar deleting dtor'	match	
+00453c8d	EECPAttackGroup::~EECPAttackGroup	match	
+00453cf1	EECPAttackGroup::FUN_00453cf1	equiv	
+00453e10	EECPAttackGroup::FUN_00453e10	equiv	
+004543bc	EECPAttackGroup::FUN_004543bc	match	
+00454485	EECPAttackGroup::FUN_00454485	match	
+0045462a	EECPAttackGroup::FUN_0045462a	equiv	
+00454b90	EECPAttackGroup::FUN_00454b90	match	
+00454c08	EECPAttackGroup::FUN_00454c08	match	
+00454c70	EECPAttackGroup::FUN_00454c70	match	
+00455251	EECPAttackGroup::FUN_00455251	equiv	
+00455331	FUN_00455331	match	
+00455442	FUN_00455442	equiv	
+00455790	EECPAttackGroup::FUN_00455790	match	
+00455834	EECPAttackGroup::FUN_00455834	match	
+0045587e	EECPAttackGroup::FUN_0045587e	match	
+004558cd	EECPAttackGroup::FUN_004558cd	match	
+0045590b	EECPAttackGroup::FUN_0045590b	match	
+00455944	EECPAttackGroup::FUN_00455944	match	
+00455986	EECPAttackGroup::FUN_00455986	match	
+00455a16	EECPAttackGroup::FUN_00455a16	match	
+00455a2f	EECPAttackGroup::FUN_00455a2f	match	
+00455c90	EECPAttackGroup::FUN_00455c90	match	
+00455d09	EECPAttackGroup::FUN_00455d09	match	
+00455ecf	EECPAttackGroup::FUN_00455ecf	equiv	
+00456069	EECPAttackGroup::FUN_00456069	match	
+00456077	EECPAttackGroup::FUN_00456077	match	
+00456154	EECPAttackGroup::FUN_00456154	match	
+004562c0	EECPAttackGroup::FUN_004562c0	match	
+0045636d	EECPAttackGroup::FUN_0045636d	match	
+00456379	EECPAttackGroup::FUN_00456379	match	
+004563d1	EECPAttackGroup::FUN_004563d1	match	
+004564fb	EECPAttackGroup::FUN_004564fb	match	
+0045656e	EECPAttackGroup::FUN_0045656e	equiv	
+00456d09	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075	equiv	
+00456d76	EECPAttackGroup::FUN_00456d76	match	
+00456e92	EECPAttackGroup::FUN_00456e92	match	
+004570a3	EECPAttackGroup::FUN_004570a3	match	
+004570e5	EECPAttackGroup::FUN_004570e5	match	
+0045717d	EECPAttackGroup::FUN_0045717d	match	
+0045720d	EECPAttackGroup::FUN_0045720d	match	
+00457597	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::resize	match	
+004575d5	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::pop_front	match	
+004578bc	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::Tidy	match	
+0045906e	EECPILocation::~EECPILocation	match	
+00459075	EEAIFOContinentScreenBase::FUN_00459075	match	
+00459082	EEAIFOContinentScreenBase::FUN_00459082	match	
+0045908e	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::`scalar deleting dtor'	match	
 004590d6	EECPUnitSelectionGroup::EECPUnitSelectionGroup	match	
 00459174	EEAIFOPAvailablePersonnelGatherer::`scalar deleting dtor'	match	
 00459199	EECPUnitSelectionGroup::~EECPUnitSelectionGroup	match	
@@ -907,12 +1003,14 @@
 0046e51e	EECPCivilizationManager::FUN_0046e51e	match	
 0046e817	EECPCivilizationManager::FUN_0046e817	equiv	
 0046efcf	EEUnit::FUN_0046efcf	match	
+0046f015	EECPGroupScreen::FUN_0046f015	match	
 0046f0e7	EECPCombatManager::EECPCombatManager	match	
 0046f1fd	EECPCombatManager::`scalar deleting dtor'	match	
 0046f219	EECPCombatManager::~EECPCombatManager	match	
 0046f289	EECPCombatManager::FUN_0046f289	match	
 0046f3a6	EECPCombatManager::FUN_0046f3a6	match	
 0046f4c1	EECPCombatManager::FUN_0046f4c1	match	
+0046f4ff	EECPCombatManager::FUN_0046f4ff	equiv	
 0046fcf9	EECPCombatManager::FUN_0046fcf9	match	
 0046fd01	EECPCombatManager::FUN_0046fd01	match	
 0046fd28	EECPCombatManager::FUN_0046fd28	equiv	
@@ -920,6 +1018,7 @@
 0046ffb7	EECPCombatManager::FUN_0046ffb7	match	
 004700e9	EECPCombatManager::FUN_004700e9	match	
 00470151	EECPCombatManager::FUN_00470151	match	
+00470160	EECPCombatManager::FUN_00470160	equiv	
 0047049e	EECPCombatManager::FUN_0047049e	equiv	
 0047051f	EECPCombatManager::FUN_0047051f	match	
 0047056a	EECPCombatManager::FUN_0047056a	match	
@@ -929,13 +1028,18 @@
 004706de	EECPCombatManager::FUN_004706de	match	
 004707d8	EECPCombatManager::FUN_004707d8	match	
 00470823	EECPCombatManager::FUN_00470823	match	
+004708a1	EECPCombatManager::FUN_004708a1	match	
+00470e16	EECPCombatManager::FUN_00470e16	match	
 00470ff5	EECPCombatManager::FUN_00470ff5	match	
+0047111d	EECPCombatManager::FUN_0047111d	equiv	
 004716bc	EECPCombatManager::FUN_004716bc	match	
 004716d1	EECPCombatManager::FUN_004716d1	match	
 004716f9	EECPCombatManager::FUN_004716f9	match	
 004717e1	EECPCombatManager::FUN_004717e1	match	
 004717f0	EECPCombatManager::FUN_004717f0	match	
 004718ba	EECPCombatManager::FUN_004718ba	match	
+00471980	EECPCombatManager::FUN_00471980	match	
+00471cb4	EECPCombatManager::FUN_00471cb4	match	
 00471f29	EECPCombatManager::FUN_00471f29	match	
 00471f8e	EECPCombatManager::FUN_00471f8e	match	
 00472037	EECPCombatManager::FUN_00472037	match	
@@ -946,10 +1050,20 @@
 00472427	EECPCombatManager::FUN_00472427	match	
 0047283e	EECPCombatManager::FUN_0047283e	equiv	
 00472bc1	EECPCombatManager::FUN_00472bc1	match	
+004737e7	EECPAttackCommander::FUN_004737e7	match	
+0047384b	EECPAttackCommander::FUN_0047384b	match	
 004738af	FUN_004738af	match	
+004738d6	EECPAttackCommander::FUN_004738d6	match	
+00473a06	EECPAttackGroup::FUN_00473a06	match	
+00473a53	EECPCountScreen::FUN_00473a53	match	
+00473a8c	EECPAttackGroup::FUN_00473a8c	match	
+00473ad9	EECPAttackGroup::FUN_00473ad9	match	
+00473b26	EECPWonderScreen::FUN_00473b26	match	
 00473b85	EEPhysics::FUN_00473b85	match	
 00473b9e	EECPCombatStrategy::FUN_00473b9e	match	
+00473bc4	EECPCombatStrategy::EECPCombatStrategy	match	
 00473c12	EECPCombatStrategy::`scalar deleting dtor'	match	
+00473c2e	EECPCombatStrategy::EECPCombatStrategy	match	
 00473c99	EECPCombatStrategy::~EECPCombatStrategy	match	
 00473ca7	EECPCombatStrategy::FUN_00473ca7	match	
 00473ce2	EECPCombatStrategy::FUN_00473ce2	match	
@@ -3631,6 +3745,7 @@
 005bf53b	EETechTreeNode::FUN_005bf53b	match	
 005bf592	EETechTreeNode::FUN_005bf592	match	
 005bf6b3	EETechTreeNode::operator=	equiv	
+005c329a	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::iterator::operator*	match	
 005c332f	EEUIECLECloseChatLog::`scalar deleting dtor'	match	
 005c8e95	EEUIEGSEVideoTab::`scalar deleting dtor'	match	
 005d7a90	EEUIESIEBriefing::`scalar deleting dtor'	match	
