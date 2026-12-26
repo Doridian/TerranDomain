@@ -559,7 +559,15 @@ static LONG __stdcall ReportCrash(EXCEPTION_POINTERS *what)
 
 static DWORD __stdcall Watch(void *thread)
 {
-    Sleep(kTimeLimit);
+    // the test's own time, as others may be using the machine; one that only waits gets longer
+    U32 start = GetTickCount();
+    FILETIME created, exited, kernel, user;
+    do {
+        Sleep(100);
+    } while (GetTickCount() - start < kTimeLimit * 10
+             && (!GetThreadTimes((HANDLE)thread, &created, &exited, &kernel, &user)
+                 || (user.dwLowDateTime / 10000 + kernel.dwLowDateTime / 10000 < kTimeLimit
+                     && user.dwHighDateTime == 0 && kernel.dwHighDateTime == 0)));
     CONTEXT context;
     context.ContextFlags = CONTEXT_CONTROL;
     SuspendThread((HANDLE)thread);
