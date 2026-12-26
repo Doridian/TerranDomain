@@ -10,6 +10,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/ErrorSystem.h"
 #include "../lle/URandom.h"
 #include "../lle/UReferenceCounter.h"
 #include "../lle/UString.h"
@@ -46,28 +47,36 @@ public:
     };
 
     EEEffect(EEUnit *unit, EEGraphicEffect *effect, U32 id, bool keepsUnit);
+    EEEffect(U32 id, bool keepsUnit)                // for the pool, or to be loaded: nothing else is set
+    {
+        mID = id;
+        mKeepsUnit = keepsUnit;
+        mUnknown2e = true;
+        mUnknown2d = false;
+        mPlayer = 0;
+    }
     virtual ~EEEffect();
     virtual void FUN_004f8dc6(bool used);           // references its graphics
     // before, and in place of, what EEROTerrain, EEROUnits and EEROWater draw
-    virtual void Slot08() = 0;
-    virtual void Slot0c() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot14() = 0;
-    virtual void Slot18() = 0;                      // draws it, with the water
+    virtual S32 Slot08() { return keseOK; }
+    virtual S32 Slot0c() { return keseOK; }
+    virtual S32 Slot10() { return keseOK; }
+    virtual S32 Slot14() { return keseOK; }
+    virtual S32 Slot18() { return keseOK; }         // draws it, with the water
     virtual void FUN_004f9a31();                    // lets go of its graphics
     virtual void FUN_004f9a02(EEUnit *unit, EEUnit *other);     // another in the place of a unit
     virtual S32 FUN_004f8512(List *lists);          // adds it to the lists it's drawn with; 0 when it did
     virtual void FUN_004f8b6c();                    // clears it, for the pool
     virtual void Slot2c() = 0;                      // copies what it needs from the world
     virtual void Slot30() = 0;
-    virtual void FUN_004d84a5() = 0;                // the last reference is gone: back to the pool
+    virtual void FUN_004d84a5() { Dereference(); }  // the last reference is gone: back to the pool
     virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);       // loads it
     virtual S32 FUN_004f9733();            // after loading everything
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);       // saves it
     virtual void FUN_004f9927(const GETransformation &transformation);  // it's there now
     virtual void FUN_004f984d(const GE3DPoint &location);
     virtual S32 Slot4c() = 0;                       // what became of it in this tick; 7: it's over
-    virtual void FUN_004d84ab() = 0;
+    virtual void FUN_004d84ab(U32, U32, U32, U32) {}
 
     // drops a reference; the last one gives it back to its pool
     void FUN_004fcad3()

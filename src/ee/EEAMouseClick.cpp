@@ -356,7 +356,7 @@ unitKnown:
         EEEffect *shown = EEWorld::DAT_00918300.GetEffects()->FUN_004fbe3e(id);
         U32 number = player->GetPlayerNumber();
         shown->mUnknown2d = true;
-        shown->mUnknown20 = number;
+        shown->mPlayer = number;
         shown->mUnknown2e = false;
         if (unit != NULL)
             unit->FUN_004fcad3();
