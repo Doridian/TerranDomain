@@ -113,6 +113,8 @@ public:
     bool mUnknowne5;                                // e5 and twice, that the time runs out
     bool mUnknowne6;                                // e6 the game is over
     bool mUnknowne7;                                // e7
+    U32 FUN_00473b85() const { return mUnknowne8.size(); }
+
     std::vector<EEReplacedUnit> mUnknowne8;   // e8 units, and what takes their places
 };
 

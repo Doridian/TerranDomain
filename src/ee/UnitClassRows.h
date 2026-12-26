@@ -4,6 +4,7 @@
 #define EE_UNITCLASSROWS_H
 
 enum {
+    kPriest = 1,
     kCitizen = 32,
     kBarracks = 34,
     kTownCenter = 35,
@@ -37,7 +38,9 @@ enum {
     kAircraftCarrier2 = 127,
     kAntiAirGun = 145,
     kAntiAirMissile = 147,
+    kHeroStone = 165,
     kFishingBoatModern = 211,
+    kProphet = 216,
     kForage = 55,
     kPathPoint = 223,
     kWaypoint = 260,

@@ -588,7 +588,8 @@ static DWORD __stdcall Watch(void *thread)
     U32 start = GetTickCount();
     FILETIME created, exited, kernel, user;
     do {
-        Sleep(100);
+        // not Sleep: a test may have put its own function in the place of that
+        WaitForSingleObject((HANDLE)thread, 100);
     } while (GetTickCount() - start < kTimeLimit * 10
              && (!GetThreadTimes((HANDLE)thread, &created, &exited, &kernel, &user)
                  || (user.dwLowDateTime / 10000 + kernel.dwLowDateTime / 10000 < kTimeLimit

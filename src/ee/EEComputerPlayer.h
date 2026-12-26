@@ -128,6 +128,9 @@ public:
     void FUN_0043de7c(U32 time);                    // when it has another resource area next
     void FUN_0043deb4();                            // when it goes to another island
     void FUN_0043f3e7(bool plays);
+    float GetCitizenShare() const { return mCitizenShare; }         // (our name)
+    float GetNavalUnitWeight() const { return mNavalUnitWeight; }       // (our names)
+    float GetAirUnitWeight() const { return mAirUnitWeight; }
     void FUN_0043f42e(float citizenShare);
     void FUN_0043f442(float factor);                // these three at its difficulty
     void FUN_0043f47b(float factor);

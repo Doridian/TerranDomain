@@ -25,6 +25,28 @@ inline In find_if(In first, In last, Test test)
     return first;
 }
 
+template <class In, class Out, class Test>
+inline Out remove_copy_if(In first, In last, Out to, Test test)
+{
+    for (; first != last; ++first)
+        if (!test(*first))
+            *to++ = *first;
+    return to;
+}
+
+template <class It, class Test>
+inline It remove_if(It first, It last, Test test)
+{
+    first = find_if(first, last, test);
+    if (first == last) {
+        return first;
+    } else {
+        It kept = first;
+
+        return remove_copy_if(++first, last, kept, test);
+    }
+}
+
 template <class In, class Does>
 inline Does for_each(In first, In last, Does does)
 {

@@ -48,6 +48,7 @@ public:
 
     float FUN_005531a8(float least, float most);    // a random number
     float FUN_004446a5();                           // a random number from 0 to 1
+    float GetRandomPart() { return mRandom.Generate(); }    // 004446a5, inline (our name)
     float GetRandom(float most) { return (mRandom.Generate() * 2.0f - 1.0f) * most; }    // from -most (our name)
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
     template <class T>

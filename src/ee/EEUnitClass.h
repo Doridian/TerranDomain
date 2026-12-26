@@ -232,6 +232,7 @@ public:
     EEGraphicEffect *GetField_24c() const { return mField_24c; }
     EEGraphicEffect *GetField_260() const { return mField_260; }
     EEGraphicEffect *GetField_250() const { return mField_250; }
+    const UString &FUN_004973e0() const { return mName; }
     S32 GetTech() const { return mTech; }
     U32 GetIndex() const { return mIndex; }
     const float &GetMinRange() const { return mMinRange; }
@@ -304,7 +305,6 @@ public:
         return DAT_009418a0[index] != NULL ? DAT_009418a0[index]->mTech : kNoTechnology;
     }
 
-    const UString &FUN_004973e0() const { return mName; }
 
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
     static const float DAT_00832060;                                // -10000: no yaw

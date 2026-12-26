@@ -59,12 +59,25 @@ inline T *ValueType(const vector_iterator<T, Pointer, Reference> &)
     return 0;
 }
 
+// one that goes from the end to the start; only what is used of it
+template <class It, class T>
+class reverse_vector_iterator {
+public:
+    explicit reverse_vector_iterator(T *pointer) : current(pointer) {}
+
+    T &operator*() const { return *(current - 1); }
+
+protected:
+    It current;
+};
+
 template <class T, class Allocator = allocator<T> >
 class vector {
 public:
     typedef size_t size_type;
     typedef vector_iterator<T, T *, T &> iterator;
     typedef vector_iterator<T, const T *, const T &> const_iterator;
+    typedef reverse_vector_iterator<iterator, T> reverse_iterator;
 
     explicit vector(const Allocator &from = Allocator()) : mAllocator(from) { Buy(0); }
     explicit vector(size_type count)
@@ -120,6 +133,7 @@ public:
     }
 
     void push_back(const T &value) { insert(end(), value); }
+    reverse_iterator rbegin() { return reverse_iterator(mLast); }
     void pop_back() { erase(end() - 1); }
 
     template <class In>

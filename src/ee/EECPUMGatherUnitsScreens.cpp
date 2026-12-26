@@ -8,8 +8,7 @@
 #include "EEComputerPlayer.h"
 #include "EEUnitClass.h"
 #include "UnitClassRows.h"
-
-const S32 kFamilyHero = 27;             // EEUnitClass::mField_224
+#include "UnitFamilies.h"
 
 bool EECPUGatheAircraftCarriersCount::FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued)
 {

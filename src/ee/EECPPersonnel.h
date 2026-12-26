@@ -7,10 +7,16 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/UReferenceCounter.h"
+#include "EEAIFOPAvailablePersonnelGatherer.h"
 
+#include <map>
+#include <set>
 #include <vector>
 
 class EEComplexUnit;
+class EEComputerPlayer;
+class EEUnit;
+struct EEReplacedUnit;
 
 // Units that a manager wants
 class EECPPersonnelRequest : public UReferenceCounter {
@@ -37,6 +43,7 @@ ASSERT_SIZE(EECPPersonnelRequest, 0x40);
 
 class EECPPersonnel {
 public:
+    EECPPersonnel(EEComputerPlayer *player);
     virtual ~EECPPersonnel();
 
     void FUN_00482520();
@@ -45,6 +52,30 @@ public:
     void FUN_00482b10();
     // asks for a unit of each of some classes, or for certain ones
     EECPPersonnelRequest *FUN_00482f68(std::vector<U32> &classes, std::vector<U32> &units, U16 area);
+    void FUN_0048294d(U32 time);            // its update
+    void FUN_00483114(std::vector<EEReplacedUnit> &units);
+    void FUN_00483a4d(EEUnit *unit);
+    void FUN_00483c59(EEComplexUnit *unit); // a unit is free
+    void FUN_00483ccb(EEComplexUnit *unit); // or no more
+    // gives counter each unit that's free, with its class
+    void FUN_00496748(EEAIFOPAvailablePersonnelGatherer *counter)
+    {
+        for (std::multimap<U32, EEComplexUnit *>::iterator at = mUnits.begin(); at != mUnits.end(); ++at) {
+            std::pair<U32, EEComplexUnit *> unit(*at);
+
+            counter->FUN_0042d155(unit);
+        }
+    }
+
+    std::multimap<U32, EEComplexUnit *> mUnits;         // 4    those in no group, by class
+    std::map<U32, EECPPersonnelRequest *> mRequests;    // 10   by their numbers
+    std::set<U32> mUnknown1c;                           // 1c
+    EEComputerPlayer *mPlayer;                          // 28
+    U32 mNextNumber;                                    // 2c   the next request's
+    U32 mNextUpdate;                                    // 30
+    bool mUnknown34;                                    // 34
 };
+
+ASSERT_SIZE(EECPPersonnel, 0x38);
 
 #endif

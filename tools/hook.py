@@ -531,7 +531,7 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
         a = fn["address"]
         if a in fixes:
             status, note = "fix", fixes[a].note
-        elif fn["verdict"] == "match":
+        elif fn["verdict"] == "match" and a not in known:
             status, note = "match", ""
         elif a in known and fn["verdict"] != "reloc":
             status, note = "equiv", ""

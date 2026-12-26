@@ -51,9 +51,16 @@
 0046cd18	EECPCivilizationManager::FUN_0046cd18	read	the end of the deque of farms is added up the other way round; otherwise the same instructions
 0046d77d	EECPCivilizationManager::FUN_0046d77d	read	two temporaries have each other's places on the stack; otherwise the same instructions
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	read	one push and one load are an instruction earlier around the call of FUN_005531a8; otherwise the same instructions
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed
 0046e817	EECPCivilizationManager::FUN_0046e817	read	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
+0046fd28	EECPCombatManager::FUN_0046fd28	tested	registers: the original divides the unit's tile x first and keeps y in ebx, ours the other way around; the original copies the new pair once more; otherwise the same calls
+0047049e	EECPCombatManager::FUN_0047049e	tested	stack slots: two of them have changed places; otherwise the same instructions
+0047283e	EECPCombatManager::FUN_0047283e	tested	one call: the original asks the container how many wonders there are, ours has that inline and asks the vector in it
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
 0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte
+0047c6cc	EECPILocation::FUN_0047c6cc	tested	the place of blocks: the original has the end that all kinds share after the first of them, ours after the last; other registers with it
+004858d9	EECPResearchManager::FUN_004858d9	tested	stack slots: the original's has 4 bytes less, and the store of an iterator comes later; otherwise the same instructions
+004869b1	EECPResearchManager::FUN_004869b1	tested	the place of the block that returns false; otherwise the same instructions
 004874f6	Class_0048737e::FUN_004874f6	read	registers and stack slots, and which operand of three commutative operations is loaded first; same calls, tests and stores in the same order. Run by the replays
 0048844c	Class_0048737e::FUN_0048844c	read	two stack slots change places, those of the temporaries of the first two reads; otherwise the same instructions. Run by the replays
 00488b73	FUN_00488b73<IsHouse>	read	stack slots: the region has the one before the corners' in the original, the one after them in ours; otherwise the same instructions. Run by the replays
@@ -65,6 +72,11 @@
 0048bba8	EECPResourceManager::FUN_0048bba8	read	EEWorldTable::GetField_10 is inline in the original and a call in ours; which registers. Run by the replays
 0048c760	EECPResourceManager::FUN_0048c760	read	registers: the iterator is in ebx and the new unit in edi in the original, the other way round in ours. Run by the replays
 0048d263	EECPResourceManager::FUN_0048d263	read	the stack slot of what erase() returns: a local's in the original, the argument's in ours. Run by the replays
+00492faa	EECPUnitSelector::FUN_00492faa	tested	the original keeps in al whether there is a class, and tests that; the last loop's operator[] is inline in the original, a call in ours
+0049352a	EECPUnitSelector::FUN_0049352a	tested	which of the containers' functions are inline, and registers with that
+0049400d	EECPUnitSelector::FUN_0049400d	tested	which of the containers' functions are inline, and registers with that
+00495033	EECPUnitSelector::FUN_00495033	tested	the order of some loads, and one stack slot; otherwise the same calculations
+00496134	EECPUnitSelector::FUN_00496134	tested	one comparison has its two operands the other way around
 0049c73c	EEHerd::EEHerd	tested	inlining: the original calls tree_base's constructor (00506766) for the map of graphics, ours has it in the call of the tree's; everything after it is the same
 0049cc37	EEHerd::FUN_0049cc37	tested	inlining: the original calls vector's operator[] for the continent, ours has it inline and calls the iterator's operator+; the rest is the same
 0049de43	EEHerd::FUN_0049de43	tested	registers: the original keeps the addresses of the range's left and top over the calls for a random number, ours reads them after through this

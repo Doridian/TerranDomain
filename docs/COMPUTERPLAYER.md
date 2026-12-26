@@ -5,10 +5,14 @@ cheats, where it's weak, and what one of ours needs. What a single unit does by 
 is [UNITAI.md](UNITAI.md).
 
 Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
-`EECPCivilizationManager`, `EECPResourceManager`, `EECPBuildManager` and `EECPUnitManager`
-(without what chooses its units, from 004929ab on), in `src/ee/`. The other managers have
-headers with only what these need.
+`EECPCivilizationManager`, `EECPResourceManager`, `EECPBuildManager`, `EECPUnitManager`,
+`EECPResearchManager` and what chooses its soldiers (`EECPUnitSelector` with
+`EECPUnitSelectionGroup`, `EECPCombatStrategy` and `EECPUnitRequirement`), in `src/ee/`. Of
+`EECPCombatManager` there is all but what begins an attack (0046f4ff, 0046f015), the ways a
+flare, an epoch or a scenario make groups (0047111d, 00470e16, 00470160, 004708a1) and its
+files. The other managers have headers with only what these need.
 
+**(cheat)** in the text marks what a human couldn't know or do; the list is under Cheats.
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
 too, with the probe below. Names of functions that nothing proves keep their addresses.
 
@@ -203,14 +207,66 @@ behind, but **nothing ever sets that factor**, 008d0f40, so it's 0 ([BUGS.md](BU
 With `+0xf02` set none of this applies. Before it advances it does the research that the
 epoch requires, and what it has queued of older epochs is forgotten.
 
-**Research**: every 100 s, first anything that helps citizens, then something cheap that
-it has the building for.
+**Research** (`EECPResearchManager`, 00486a74), one technology at a time, about every
+100 s (`mResearchSeconds`, times 0043118f by difficulty):
 
-**What it trains** (00494f0d): it takes the enemy's army as it is now, counts the unit
-types, and picks counters to them for 80 % of the group (40 % on islands), the rest by
-its favourite types, drawn again each epoch (00430492, 004305bd, 00430367). Then it adds
-by chance up to 3 priests, 1 prophet and heroes, each 2 to 20 % of its population at
-most (0049400d).
+1. It takes what it can research now, without the epochs and wonders. First comes
+   anything whose effect helps citizens or gathering, wherever that is researched; if
+   there's none, one drawn at random whose building it has.
+2. It wants more in stock than the price, but by its own prices, so 1 % of them
+   **(cheat)**. To ask whether a technology is possible it gives itself the price for a
+   moment and takes it back (00485c8f).
+3. The order goes to the building with the shortest queue. Without that building, it has
+   one built first.
+
+The last five it chose are kept, and what it chooses says nothing about its enemy: no
+technology is picked for the units it has or fights. For the next epoch (004860d6) it
+takes the cheapest of those that meet each requirement, as many as are missing. If there
+are none at all to research for one, it's **given** the requirement (005bd9b8) **(cheat)**.
+
+**What it trains** (`EECPUnitSelector`, 00494f0d). A group for attack or defence comes with
+a strategy (`EECPCombatStrategy`): how many, and requirements (`EECPUnitRequirement`) that
+say what of. In this order:
+
+1. *What there is* (00495adb): classes it can make now, and its free soldiers. For an
+   attack also idle ones of groups that defend. Of each kind of unit only the classes of
+   the newest epoch stay, besides transports and a few sets of older ones.
+2. *A count of the enemy* (00495c89), made anew at that moment from the enemy's own list
+   of units, seen or not **(cheat)**. Everything below goes by it.
+3. *The size* (00495569): a share of the enemy's number of soldiers, drawn between two
+   settings, for an attack times a factor by difficulty; at least 1. No more than there is room for:
+   the free population, plus what it may kill of its own (00430d40, 0042d0de: the old
+   ones and citizens too many). If the target is a wonder of a team that has enough of
+   them to win, all citizens beyond five may go. What still has no room is taken from
+   soldiers it has, the most numerous classes first.
+4. *Air, sea and land* (00495033). Aircraft from epoch 10 on. Their share is a sum of
+   chances: 10 to 30 % if the enemy's newest town is on another continent; 20 to 40 % if
+   that town is worth over 1.5 times its own newest and the enemy has no more towns than it; 5 to 20 % if the enemy
+   has no more antiaircraft units than it has itself, else 20 to 35 %; all times 0.9 to
+   1.35. Ships: the share of water on the map times 0.85 to 1.15, corrected by which of
+   the two is stronger at sea; none with under 100 tiles of water. Both are then moved
+   towards the shares of the enemy's own army by a setting (rows 111 and 112). The rest
+   goes on land. What can't be made at all in one goes to another at random (00494b46).
+5. *Fit for it* (00496134): classes that aren't marked for attack, or defence, are dropped.
+6. *The requirements*, one after the other:
+   - **counters** (0049352a): each class the enemy has gives points to the kinds of units
+     that counter it, 3, 2 and 1, however many there are of it. Of the classes it can make, shuffled, it takes
+     the first 3 to 5 with points (2 to 6 on land), each as often as it has points. Then
+     80 % of the group (row 53; 40 % on islands, row 110) is drawn from these, or is a
+     siege unit by a chance (row 54). A free unit of the first candidate goes before any draw.
+     Two kinds of land unit are limited by row 119.
+   - **the most numerous** (00492bae) of the soldiers it has, up to nine classes.
+   - **special** (0049400d): priests, prophets, heroes and aircraft carriers, each by a
+     chance, 1 to a maximum, and no more in all than a share of its population. The first
+     three only for a group that has units on land.
+   - **specified** (004929ab): a class, a kind or a type that the caller names. A building
+     among them is ordered from the builder.
+7. *Favourites* for what is left (00492faa): one class for air, one for sea and one for
+   land, drawn again each epoch (00430492, 004305bd, 00430367), or a random one if the
+   favourite can't be made.
+
+So against a mixed army the counters are nearly random: ten archers weigh as much as one
+elephant. What a unit costs, or how the last fight ended, isn't looked at.
 
 **How it trains them** (00490ad6): what it is to train stands in one list per epoch, each
 order a class, a number and the town or continent where they're to be. There's room for the
@@ -237,28 +293,62 @@ for docks, naval yards and guard towers also one who is on a continent whose sho
 site touches. For a farm, not one who works on a farm. At the map's edge anyone will do,
 whether he can get there or not.
 
-**Attacks** (0046f4ff), when the time has come:
+**Attacks** (0046f4ff). `EECPCombatManager`'s update (004720d8) runs the groups under way,
+defence and personnel first. A new attack begins only when the time for it has come
+(0043121e; `mUnknown60` skips that). The first time and the time between attacks are
+drawn when the last began (0043dd2f). **It doesn't ask whether it is strong enough**, whether
+the enemy is weak or away, or whether the last attack is over.
 
-1. With an enemy human and an enemy computer in the game, humans with 90 %, computers
-   with 10 % (row 91).
-2. Among those: 71 % the one whose land overlaps its own most, or else is nearest; 20 %
-   one who holds a resource that it needs and has none of; the rest, 9 %, who hurt it
-   most (`+0xa70`). Where one of the three doesn't exist, the others share its part.
-3. The group (00450f36) is gathered from its soldiers, or trained for. A place comes
-   from the target's list of buildings, weighed by value and defence (0047d258). Land,
+1. Of its enemies still in the game it looks at the humans only, or at the computers only:
+   with both there, at computers with 10 % (row 91).
+2. It counts the units of each of them, and its own, on the spot **(cheat)**, and finds
+   three candidates:
+   - the one whose units spread over an area that overlaps its own, with buildings of
+     both in there, the largest overlap first; else the nearest, by the middles of the
+     areas. Both come from all units, seen or not **(cheat)**;
+   - one who gathers a resource that it wants and has nobody at, the one with the fewest
+     gatherers there **(cheat)**: a human sees only who is in sight;
+   - the one who did it the most damage (`+0xa70`).
+3. A draw from 0 to 100 decides: up to row 25 (71) the first, up to rows 25 + 26 (91) the
+   second, above that the third. A candidate that doesn't exist leaves its part to
+   another.
+4. The group (00450f36) is gathered from its soldiers, or trained for. A place comes
+   from the target's list of buildings, weighed by value and defence (0047d258) **(cheat)**. Land,
    sea, air, helicopters, submarines and transports have subgroups of their own
    (`EECPASG*`), a unit in one a state machine (`EECPASGU*`).
-4. If it's losing its last buildings (under 9) after its first attack, it sends
+5. If it's losing its last buildings (under 9) after its first attack, it sends
    everything (00475120).
 
-A player who gets a wonder is attacked at once (00472427): by everything it has if the
-allied wonders are enough to win or it's a capitol, else with 5 to 10, 10 to 25 or 25 to
-40 % of its soldiers by difficulty.
+What makes it attack out of turn:
+
+- **A wonder** (00472bc1, when an enemy gets one) **(cheat)**: it learns of it, and where it
+  is, at once. 00472427 attacks it by everything it has if the allied wonders are enough
+  to win or it's a capitol, else with 5 to 10, 10 to 25 or 25 to 40 % of its soldiers by
+  difficulty, if it has at least four free. `mUnknown60` is set too, so the next update also attacks whoever is
+  nearest to a victory by wonders. While that victory is close (`mUnknown61`), 95 %
+  of its population may be soldiers instead of all but the citizens' share, and it attacks
+  a wonder again every 150 s. The place comes from the enemy's list of units **(cheat)**.
+- **An ally asks** (0046ffb7): it attacks what 00470ff5 finds of that enemy as it would a wonder.
+- **An ally's flare** (0047111d), see above.
+
+When it reaches epoch 10, in a game that began earlier, it makes a group to defend at once,
+of special units and counters, and one of 1 to 4 units of class 163 if it can make them (00470e16).
+
+**How many soldiers** (0047049e): the population limit times 1 less the citizens' share
+(55 %), less those it has. The limit is its own, above **(cheat)**.
 
 **Defence** (00476428, every 8 s): 45 % of its soldiers at most, spread over
 chokepoints, heights, towns and shores by weights. It measures the enemy armies within
 55, 30 or 55 tiles (easy, medium, hard; easy only for a human ally, else 15), and sends
 for help. It also helps allies.
+
+- *A wonder* of its own or an ally's (0047283e): 30 to 40, 20 to 30 or 10 to 15 % of its
+  groups by difficulty, fewer the harder it is, if it has at least four; all of them if the
+  team has enough wonders to win. A new group comes too. 004700e9 does the same for an ally
+  who asks, and halves the times until its defence looks again.
+- *A place where it isn't safe* (0046fd28): it counts, by the regions of the influence
+  table, where its units are in danger. A warning with a place counts five. Past 20 it calls
+  its own defence there, by the same way as an ally's flare, and forgets the count.
 
 **Calamities.** Every prophet weighs each calamity it can cast with an analyzer for it
 (`EECPASGUProphetCalamityAnalyzer*`), casts the best, and changes its mind only for one
@@ -279,7 +369,9 @@ the shuffles, the kind of target, group sizes, favourite types.
 | **population limit** | 004311b9 (+0x7c), 0042f7a5 | Not the game's: (2.4 × the smaller of its real limit and the largest human population + 0.6 × its real limit) / 3 × the difficulty's factor. On Hard that can be 40 % over the limit, and training checks only this (0055574d). It also keeps it small while the human is | seen; going over the limit not |
 | **all resources known** | 004312e3, 004307a7 | It walks the list of everything on the map that belongs to nobody (on islands, all but what is on
 its own continent outside its first area). Areas for settlements come from that, explored or not. A citizen is only sent to a deposit on an explored tile (0048c204, 0048bba8) | code |
-| **all enemies known** | 0047cbcc, 0047d11c, 0047d258 | "Intelligence" is a file for each player, made every 30 s from that player's own list of units: armies, types, buildings, places. Nothing asks what's visible. Targets, counters and defence all come from it | code |
+| **all enemies known** | 0047cbcc, 0047d11c, 0047d258 | "Intelligence" is a file for each player, made every 30 s, and again for each attack and each new group, from that player's own list of units: armies, types, buildings, places. Nothing asks what's visible. Targets, counters and defence all come from it | code |
+| **an epoch's requirement for free** | 004860d6 | If nothing can be researched for a requirement of the next epoch, it is simply given it (005bd9b8). A human has to have it | code |
+| **wonders announced** | 00472bc1 | It knows an enemy's wonder, and its place, the moment it's there | code |
 | **fire through the fog** | 00445c85, 00446026, 00446124, 004462ad, 004463a6, 0045ef78 | A group's unit may only take a target it sees (00631b64), except on Hard, where that is skipped for all but cloaked units | code |
 | **safe building sites** | 004660b9 | Before it builds, or sends citizens to a bush or a deposit, it looks for armed units of others around the place in the game's own tables, on tiles it can't see too | code |
 | **the coast known** | 00465e4f | The sites for docks are all tiles where the largest sea meets its continent, explored or not | code |
@@ -414,7 +506,7 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 
 ## Open
 
-- Read only in part: what chooses the units (`EECPUnitSelector`, 004929ab to 0049633f), the walls (from 00499e20, from the third epoch on), how groups
+- Read only in part: the walls (from 00499e20, from the third epoch on), how groups
   board transports, the use of aircraft, defence groups' places (004769f7), the state
   machines of the units in a group.
 - Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is

@@ -37,6 +37,8 @@ DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"], "dx7": ["
 # same inputs (make difftest) and agree, or differ in a float's last bits, but
 # only with the graphics thread's 24-bit FPU
 SURE = ("read", "tested", "differs")
+# in a reason: matches or not by what the headers happen to declare, so its row always stays
+SOMETIMES = "comes and goes with what the headers declare"
 
 
 class Equivalent(NamedTuple):
@@ -111,7 +113,7 @@ def main() -> int:
                 print(line)
                 continue
             status, addr = m.group(1), int(m.group(2), 16)
-            if status == "match" and addr not in known:
+            if status == "match" and (addr not in known or SOMETIMES in known[addr].reason):
                 matched.add(addr)
                 copies += 1
             elif status not in ("match", "reloc", "data") and addr in known:

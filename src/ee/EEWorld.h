@@ -172,6 +172,7 @@ public:
     EECameraControl &GetCamera() { return mCamera; }        // (our name)
     EEUnit *GetUnit(U32 id) { return (EEUnit *)FUN_0053b889(id); }
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
+    EETeam &GetTeam(U32 team) { return mTeams[team]; }         // (our name)
     EEPlayer *GetOwnPlayer() const { return GetPlayer(mOwnPlayer); }
 
     bool FUN_004ac74e(U32 x, U32 y) { return GetMap()->GetTile(x, y)->mHeight < 0.0f; }     // whether a tile is under water

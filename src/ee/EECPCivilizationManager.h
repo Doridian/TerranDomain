@@ -25,6 +25,12 @@ class EECPCivilizationManager {
 public:
     EECPCivilizationManager(EEComputerPlayer *player);
     virtual ~EECPCivilizationManager();
+
+    void StopAdvancing()                            // (our name)
+    {
+        mIsAdvancing = false;
+        mIsTimeNeeded = true;
+    }
     virtual void FUN_0046d6ad(std::vector<EEReplacedUnit> &units);  // units become others
 
     void AttemptEpochAdvance(U32 time);                     // 0046c966

@@ -24,4 +24,24 @@ public:
     S32 mTransports;                    // c   and of these
 };
 
+class EEComputerPlayer;
+
+// To make room for soldiers
+class EEAIFOUnitsToKillForMilitary : public EEAIFOUnitsToKillScoringBase {
+public:
+    EEAIFOUnitsToKillForMilitary(EEComputerPlayer *player, S32 citizens, S32 transports, S32 soldiers);
+    virtual bool FUN_0042cf5e(EEComplexUnit *unit);
+    virtual S32 FUN_0042cfb5(EEComplexUnit *unit);
+
+    S32 mSoldiers;                      // 10  and of what fights
+    EEComputerPlayer *mPlayer;          // 14
+};
+
+ASSERT_SIZE(EEAIFOUnitsToKillForMilitary, 0x18);
+
+// how many citizens a computer player has beyond the share of its population
+// that it wants; also their share, and how many there are
+S32 FUN_0042d017(EEComputerPlayer *player, float *share, S32 *count);
+S32 FUN_0042d0de(EEComputerPlayer *player);
+
 #endif

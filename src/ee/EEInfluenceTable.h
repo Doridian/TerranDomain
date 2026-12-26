@@ -22,6 +22,9 @@ public:
     // withNature: player 0 too
     S32 FUN_004a0651(U32 player, const U2DRectangle<S32> &regions, bool withNature);
 
+    S32 FUN_004446ef(U32 player, const U2DPoint<S32> &tile);    // how strong a player is where a tile is
+    S32 GetPower(U32 player, const U2DPoint<S32> &tile) { return FUN_004446ef(player, tile); }     // (our name)
+
     U32 mUnknown18;                             // 18 how many players
 };
 

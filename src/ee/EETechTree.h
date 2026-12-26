@@ -280,7 +280,14 @@ public:
         return node != NULL ? node->mIsResearched : false;
     }
 
+    bool GetIsAvailable(S32 id)                     // whether it can be made now (our name)
+    {
+        EETechTreeNode *node = FUN_004019a1(id);
+        return node != NULL ? node->FUN_005be746() : false;
+    }
+
     S32 GetUnknown4f8() const { return mUnknown4f8; }      // (our name)
+    void ClearSOL() { mEpochs[mCurrentEpoch].mCurrentSOL = 0; }     // (our name)
 
 private:
     friend class EETechTreeEpoch;

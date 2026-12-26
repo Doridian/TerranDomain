@@ -114,6 +114,13 @@ public:
         mUnitClass = unitClass;
         mFamily = family;
     }
+    void Set(S32 unitClass, S32 family)         // to count others (our name)
+    {
+        mCount = 0;
+        mQueued = 0;
+        mUnitClass = unitClass;
+        mFamily = family;
+    }
     virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
     virtual bool FUN_0042dd24(EEUnit *unit);
     virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);

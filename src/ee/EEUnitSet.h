@@ -5,11 +5,17 @@
 
 #include "../common/Types.h"
 
+#include <set>
 #include <vector>
 
 class EEUnitSet {
 public:
     bool FUN_0052bfa4(S32 object);              // whether it is in it
+    bool FUN_0042e394() const { return mFamilies.size() == 0 && mClasses.size() == 0; }     // whether it's empty
+
+    U32 mUnknown0;
+    std::set<S32> mFamilies;                    // 4    (our names)
+    std::set<S32> mClasses;                     // 10
 };
 
 class EEUnitSetManager {

@@ -155,6 +155,9 @@ uses it.
 
 ## Testing equivalents
 
+A row whose reason says "comes and goes with what the headers declare" always stays, whether the function
+matches today or not.
+
 An equivalent in `config/<module>/equiv.tsv` is `read` (someone compared the
 two) or `tested`: `make difftest MOD=lle` ran both with the same inputs and they
 agreed. `differs`: they agree with 53 bits, but with the graphics thread's 24 the

@@ -109,7 +109,7 @@
 0040dcce	EEPlayer::FUN_0040dcce	match	
 0040dd2e	EEAIArea::FUN_0040dd2e	match	
 0040dd73	EEUnitSetManager::FUN_0040dd73	match	
-0040dd91	EEUnitSetManager::FUN_0040dd91	match	
+0040dd91	EECPAttackGroup::FUN_0040dd91	match	
 0040ddc6	Class_0040ddc6::FUN_0040ddc6	match	
 0040df6c	EEDoppelgangerManager::EEDoppelgangerManager	match	
 0040df89	EEDoppelgangerManager::`scalar deleting dtor'	match	
@@ -411,9 +411,27 @@
 0042cc8b	EECPUGatheAircraftCarriersCount::FUN_0042dd0b	match	
 0042ccb4	EECPUGatheAircraftCarriersCount::FUN_0042dd24	match	
 0042ccd9	EECPUGatheAircraftCarriersCount::FUN_0042dd36	match	
+0042cd06	EEAIFOUnitsToKillScoringBase::FUN_0042cd06	match	
+0042ce13	EEAIFOUnitsToKillScoringBase::FUN_0042ce13	match	
+0042ce80	EEAIFOUnitsToKillScoringBase::FUN_0042ce80	match	
+0042cf33	EEAIFOUnitsToKillForMilitary::EEAIFOUnitsToKillForMilitary	match	
+0042cf5e	EEAIFOUnitsToKillForMilitary::FUN_0042cf5e	match	
+0042cfb5	EEAIFOUnitsToKillForMilitary::FUN_0042cfb5	match	
 0042cfee	EECPUGatherCitizenUnitsCount::FUN_0042dd0b	match	
+0042d017	FUN_0042d017	match	
+0042d0de	FUN_0042d0de	match	
 0042d101	EECPUGatherCitizenUnitsCount::FUN_0042dd24	match	
 0042d126	EECPUGatherCitizenUnitsCount::FUN_0042dd36	match	
+0042d155	EEAIFOPAvailablePersonnelGatherer::FUN_0042d155	match	
+0042d1a8	EEAIFOPAvailablePersonnelGatherer::FUN_0042d1a8	match	
+0042d1ed	EEAIFOPAvailablePersonnelGatherer::FUN_0042d1ed	match	
+0042d24d	EEAIFOPAvailablePersonnelGatherer::FUN_0042d24d	match	
+0042d2ad	NewestEpochSorter::operator()	match	
+0042d4a1	EEAIFOFavoriteUnitScreener::FUN_0042d99d	match	
+0042d629	EECPUSFavoriteUnitsScreen::FUN_0042d629	match	
+0042d732	EECPUSFavoriteUnitsScreen::FUN_0042d732	match	
+0042d833	EECPUSFavoriteUnitsScreen::FUN_0042d833	match	
+0042d99d	EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d	match	
 0042dd0b	EECPUMGatherUnitsScreenBase::FUN_0042dd0b	match	
 0042dd24	EECPUMGatherUnitsScreenBase::FUN_0042dd24	match	
 0042dd36	EECPUMGatherUnitsScreenBase::FUN_0042dd36	match	
@@ -433,6 +451,8 @@
 0042e013	EECPUGatherHeroesCount::FUN_0042dd36	match	
 0042e31f	EETechTreeNode::FUN_0042e31f	match	
 0042e347	EEComplexUnit::FUN_0042e347	match	
+0042e377	EECPUSFavoriteUnitsScreen::`scalar deleting dtor'	match	
+0042e394	EEUnitSet::FUN_0042e394	match	
 0042e464	EEAIPathSectorRegionInformation::EEAIPathSectorRegionInformation	match	
 0042e476	EEAIPathSectorRegionInformation::FUN_0042e476	match	
 0042e485	EEAIPathSectorRegionInformation::FUN_0042e485	match	
@@ -544,12 +564,25 @@
 004412d4	EEComplexUnit::FUN_004412d4	match	
 0044131b	EEWorld::FUN_0044131b	match	
 00441337	EEAIFOFavoriteUnitScreener::EEAIFOFavoriteUnitScreener	match	
-00441396	EEAIFOFavoriteUnitScreener::`scalar deleting dtor'	match	
-004413b3	EECPUGatherMilitaryUnitsCount::`scalar deleting dtor'	match	
+00441396	EEAIFOCurrentlyBuildableUnitScreener::`scalar deleting dtor'	match	
+004413b3	EECPUGatherCitizenUnitsCount::`scalar deleting dtor'	match	
 004413d0	EETeam::FUN_004413d0	match	
+00441f96	EECPILocation::`scalar deleting dtor'	match	
+0044203e	EECPAGTask::FUN_0044203e	match	
+004420da	EECPAGTask::FUN_004420da	match	
+0044213e	EECPAGTask::FUN_0044213e	match	
+00442246	EECPAGTask::FUN_00442246	match	
+00442267	EECPAGTask::`scalar deleting dtor'	match	
+00442283	EECPAGTask::~EECPAGTask	match	
 004446d3	EEComplexUnit::FUN_004446d3	match	
 00444e8c	EEAEExtraDamageFunctor::Slot30	match	
 0044e46e	RTSTile::FUN_0044e46e	match	
+0044f641	EECPILocation::FUN_0044f641	match	
+00451885	EECPUnitRequirement::`scalar deleting dtor'	match	
+004590d6	EECPUnitSelectionGroup::EECPUnitSelectionGroup	match	
+00459174	EEAIFOPAvailablePersonnelGatherer::`scalar deleting dtor'	match	
+00459199	EECPUnitSelectionGroup::~EECPUnitSelectionGroup	match	
+004591f5	EECPUnitSelectionGroup::`scalar deleting dtor'	match	
 004605b6	RTSPhysics::FUN_004605b6	match	
 0046123f	EEComplexUnit::FUN_0046123f	match	
 00464072	EEAIAStarPathGraphGoal::FUN_00464072	match	
@@ -699,17 +732,96 @@
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	equiv	
 0046df6b	EECPCivilizationManager::FUN_0046df6b	match	
 0046e012	EECPCivilizationManager::FUN_0046e012	match	
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	match	
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	equiv	
 0046e246	EECPCivilizationManager::FUN_0046e246	match	
 0046e2c7	EECPCivilizationManager::Update	match	
 0046e51e	EECPCivilizationManager::FUN_0046e51e	match	
 0046e817	EECPCivilizationManager::FUN_0046e817	equiv	
 0046efcf	EEUnit::FUN_0046efcf	match	
+0046f0e7	EECPCombatManager::EECPCombatManager	match	
+0046f1fd	EECPCombatManager::`scalar deleting dtor'	match	
+0046f219	EECPCombatManager::~EECPCombatManager	match	
+0046f289	EECPCombatManager::FUN_0046f289	match	
+0046f3a6	EECPCombatManager::FUN_0046f3a6	match	
+0046f4c1	EECPCombatManager::FUN_0046f4c1	match	
+0046fcf9	EECPCombatManager::FUN_0046fcf9	match	
+0046fd01	EECPCombatManager::FUN_0046fd01	match	
+0046fd28	EECPCombatManager::FUN_0046fd28	equiv	
+0046ff24	EECPCombatManager::FUN_0046ff24	match	
+0046ffb7	EECPCombatManager::FUN_0046ffb7	match	
+004700e9	EECPCombatManager::FUN_004700e9	match	
+00470151	EECPCombatManager::FUN_00470151	match	
+0047049e	EECPCombatManager::FUN_0047049e	equiv	
+0047051f	EECPCombatManager::FUN_0047051f	match	
+0047056a	EECPCombatManager::FUN_0047056a	match	
+004705cb	EECPCombatManager::FUN_004705cb	match	
+00470652	EECPCombatManager::FUN_00470652	match	
+0047067a	EECPCombatManager::FUN_0047067a	match	
+004706de	EECPCombatManager::FUN_004706de	match	
+004707d8	EECPCombatManager::FUN_004707d8	match	
+00470823	EECPCombatManager::FUN_00470823	match	
+00470ff5	EECPCombatManager::FUN_00470ff5	match	
+004716bc	EECPCombatManager::FUN_004716bc	match	
+004716d1	EECPCombatManager::FUN_004716d1	match	
+004716f9	EECPCombatManager::FUN_004716f9	match	
+004717e1	EECPCombatManager::FUN_004717e1	match	
+004717f0	EECPCombatManager::FUN_004717f0	match	
+004718ba	EECPCombatManager::FUN_004718ba	match	
+00471f29	EECPCombatManager::FUN_00471f29	match	
+00471f8e	EECPCombatManager::FUN_00471f8e	match	
+00472037	EECPCombatManager::FUN_00472037	match	
+00472067	EECPCombatManager::FUN_00472067	match	
+004720bd	EECPCombatManager::FUN_004720bd	match	
+004720d8	EECPCombatManager::FUN_004720d8	match	
+00472120	EECPCombatManager::FUN_00472120	match	
+00472427	EECPCombatManager::FUN_00472427	match	
+0047283e	EECPCombatManager::FUN_0047283e	equiv	
+00472bc1	EECPCombatManager::FUN_00472bc1	match	
 004738af	FUN_004738af	match	
+00473b85	EEPhysics::FUN_00473b85	match	
+00473b9e	EECPCombatStrategy::FUN_00473b9e	match	
+00473c12	EECPCombatStrategy::`scalar deleting dtor'	match	
+00473c99	EECPCombatStrategy::~EECPCombatStrategy	match	
+00473ca7	EECPCombatStrategy::FUN_00473ca7	match	
+00473ce2	EECPCombatStrategy::FUN_00473ce2	match	
+00473e71	EECPCombatStrategy::FUN_00473e71	match	
 00474e82	EECalamityClass::Slot28	match	
+00477c76	EEAIFOUnitsToKillForMilitary::`scalar deleting dtor'	match	
+0047a55c	EECPUMGatherUnitsScreenBase::EECPUMGatherUnitsScreenBase	match	
 0047bc46	FUN_0047bc46	equiv	
 0047bce4	FUN_0047bce4	equiv	
+0047c537	EECPILocation::FUN_0047c537	match	
+0047c59b	EECPILocation::FUN_0047c59b	match	
+0047c5c6	EECPILocation::FUN_0047c5c6	match	
+0047c5f9	EECPILocation::FUN_0047c5f9	match	
+0047c63c	EECPILocation::FUN_0047c63c	match	
+0047c676	EECPILocation::FUN_0047c676	match	
+0047c680	EECPILocation::FUN_0047c680	match	
+0047c6cc	EECPILocation::FUN_0047c6cc	equiv	
+0047c859	EECPILocation::FUN_0047c859	match	
+0047c879	EECPILocation::FUN_0047c879	match	
+00485844	EECPResearchManager::EECPResearchManager	match	
+004858d9	EECPResearchManager::FUN_004858d9	equiv	
+00485c17	EECPResearchManager::FUN_00485c17	match	
+00485c8f	EECPResearchManager::FUN_00485c8f	match	
+00485d95	EECPResearchManager::FUN_00485d95	match	
+00485ef7	EECPResearchManager::FUN_00485ef7	match	
+00485f32	EECPResearchManager::FUN_00485f32	match	
+00485f57	EECPResearchManager::FUN_00485f57	match	
+004860d6	EECPResearchManager::FUN_004860d6	match	
+00486511	EECPResearchManager::FUN_00486511	match	
+004865bc	EECPResearchManager::FUN_004865bc	match	
+004865d3	EECPResearchManager::FUN_004865d3	match	
+00486808	EECPResearchManager::FUN_00486808	match	
+00486924	EECPResearchManager::SetNextRandomResearchTime	match	
+00486977	EECPResearchManager::FUN_00486977	match	
+004869b1	EECPResearchManager::FUN_004869b1	equiv	
+00486a74	EECPResearchManager::Update	match	
+00486b90	EECPResearchManager::FUN_00486b90	match	
+00486c58	FUN_00486c58	match	
 00487268	EETechTreeNode::FUN_00487268	match	
+00487281	EECPResearchManager::`scalar deleting dtor'	match	
+0048729d	EECPResearchManager::~EECPResearchManager	match	
 004873f0	Class_0048737e::FUN_004873f0	match	
 00487407	Class_0048737e::FUN_00487407	match	
 0048746d	Class_0048737e::FUN_0048746d	match	
@@ -804,8 +916,39 @@
 004928b7	EEComplexUnit::FUN_004928b7	match	
 0049290c	EEComplexUnit::FUN_0049290c	match	
 0049291f	EEComplexUnit::FUN_0049291f	match	
+00492976	EECPUnitSelector::EECPUnitSelector	match	
+00492988	EECPUnitSelector::`scalar deleting dtor'	match	
+004929a4	EECPUnitSelector::~EECPUnitSelector	match	
+004929ab	EECPUnitSelector::FUN_004929ab	match	
+00492bae	EECPUnitSelector::FUN_00492bae	match	
+00492faa	EECPUnitSelector::FUN_00492faa	equiv	
+00493494	EECPUnitSelector::FUN_00493494	match	
+0049352a	EECPUnitSelector::FUN_0049352a	equiv	
+0049400d	EECPUnitSelector::FUN_0049400d	equiv	
+00494b46	EECPUnitSelector::FUN_00494b46	match	
+00494d39	EECPUnitSelector::FUN_00494d39	match	
+00494e6c	EECPUnitSelector::FUN_00494e6c	match	
+00494ebf	EECPUnitSelector::FUN_00494ebf	match	
+00494f0d	EECPUnitSelector::FUN_00494f0d	match	
+00495033	EECPUnitSelector::FUN_00495033	equiv	
+00495569	EECPUnitSelector::FUN_00495569	match	
+00495935	EECPUnitSelector::FUN_00495935	match	
+00495a59	EECPUSGatherUnitsFromDefendingGroups::FUN_00495a59	match	
+00495adb	EECPUnitSelector::FUN_00495adb	match	
+00495b40	EECPUnitSelector::FUN_00495b40	match	
+00495c89	EECPUnitSelector::FUN_00495c89	match	
+00495cec	EECPUnitSelector::FUN_00495cec	match	
+00495d5b	EECPUnitSelector::FUN_00495d5b	match	
+00495dbc	EECPUnitSelector::FUN_00495dbc	match	
+00496002	EECPUnitSelector::FUN_00496002	match	
+00496056	EECPUnitSelector::FUN_00496056	match	
+00496134	EECPUnitSelector::FUN_00496134	equiv	
 00496648	FUN_00496648	match	
+00496748	EECPPersonnel::FUN_00496748	match	
 004973e0	EEUnitClass::FUN_004973e0	match	
+004973e4	EECPUSGatherUnitsFromDefendingGroups::`scalar deleting dtor'	match	
+00497401	EECPCombatStrategy::FUN_00497401	match	
+0049740f	EECPCombatStrategy::FUN_0049740f	match	
 0049c690	EEHerd::EEHerd	match	
 0049c720	EEHerd::`scalar deleting dtor'	match	
 0049c73c	EEHerd::EEHerd	equiv	
