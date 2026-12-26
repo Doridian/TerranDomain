@@ -381,7 +381,7 @@ static U32 hash_unit(const unsigned char *u)
     if (at(u, 0x30) == (U32)u) {        // an EEComplexUnit
         h.range(u, 0x84, 0x8c);
         h.field(0xc8, at(u, 0xc8));
-        h.range(u, 0x10c, 0x11c);
+        h.range(u, 0x10c, 0x114);       // the constructor leaves the point it guards, at 0x118, as it found it
         h.range(u, 0x130, 0x16c);
         h.range(u, 0x174, 0x18c);
         h.range(u, 0x1a4, 0x1a8);

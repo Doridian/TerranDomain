@@ -132,14 +132,14 @@ What the port has to get right, too. Seen in the game, each now pinned or left o
   player's word at +0xc8c, the first bytes of its lists at +0xb6c and +0xb7c, and the
   three after its bool at +0xf04 (`greeks` differed by them after tick 1, now and then). No
   effect on the game was seen, but whoever hashes or saves them gets rubbish.
+- **The point a unit guards**, at +0x118, which its constructor doesn't set. A new unit now and
+  then has the point of one that's gone (`orders-air`, tick 2979: 13 of 600 plays, with the
+  original's functions as with ours), and units do read it (BUGS.md): set it to 0.
 - **Addresses** in the players, which count as "something is there".
 
 With these pinned, the original does the same as itself: 40,000 ticks of `skirmish`.
 Drawing and real time make no difference either, in the 4,736 ticks of `orders` that
 were played live. (`--draw` shows little: at full speed only a few frames are drawn.)
-
-Open: `orders-air` differed once, in the units after tick 2979, in some 240 plays with our functions
-and without. It's not known which of the two was the odd one.
 
 ## The state of it
 
