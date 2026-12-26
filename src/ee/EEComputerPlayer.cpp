@@ -36,6 +36,10 @@
 static const UString DAT_008cf598("EEComputerPlayer-Data");
 static const UString DAT_008cf580("EEComputerPlayer-CPU Only Flag");
 
+// no code, but less is inlined after it, as if something had been here that is
+// compiled out (docs/DECOMPILING.md)
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+
 // The areas nearest to a place first (our names, these two)
 struct AreaSorter {
     AreaSorter(const U2DPoint<S32> &from) : mFrom(from) {}
@@ -182,7 +186,7 @@ void EEComputerPlayer::FUN_0042f7a5()
 
     if (!mIgnoresHumansLevel) {
         for (U32 i = 0; i < EEWorld::DAT_00918300.FUN_0044131b() && !isLast; i++)
-            isLast = EEWorld::DAT_00918300.GetGroup(i).mWonders->FUN_0052c3a0()
+            SPEND4(EEWorld::DAT_00918300.mUnknown9b0), isLast = EEWorld::DAT_00918300.GetGroup(i).mWonders->FUN_0052c3a0()
                 && !EEWorld::DAT_00918300.GetGroup(i).FUN_004413d0(GetPlayerNumber());
         if (!isLast && !isDeathmatch) {
             for (U32 number = 1; number < EEWorld::DAT_00918300.mPlayerCount; number++) {
@@ -443,11 +447,12 @@ void EEComputerPlayer::FUN_00430367()
         at = classes.begin();
         for (S32 i = 0; i < index; i++)
             ++at;
-        mFavoriteAir = (*(*at).second)[gPhysicsThread->FUN_005531c2(0, (*at).second->size() - 1)];
+        index = gPhysicsThread->FUN_005531c2(0, (*at).second->size() - 1);
+        mFavoriteAir = (*(*at).second)[index];
         for (at = classes.begin(); at != classes.end(); ++at)
             delete (*at).second;
     }
-    mFavorites.push_back(std::pair<U32, S32>(mFavoriteAir, mTechTree->GetCurrentEpoch()));
+    mFavorites.push_back(std::make_pair(mFavoriteAir, mTechTree->GetCurrentEpoch()));
 }
 
 void EEComputerPlayer::FUN_00430492()
@@ -462,11 +467,12 @@ void EEComputerPlayer::FUN_00430492()
         at = classes.begin();
         for (S32 i = 0; i < index; i++)
             ++at;
-        mFavoriteLand = (*(*at).second)[gPhysicsThread->FUN_005531c2(0, (*at).second->size() - 1)];
+        index = gPhysicsThread->FUN_005531c2(0, (*at).second->size() - 1);
+        mFavoriteLand = (*(*at).second)[index];
         for (at = classes.begin(); at != classes.end(); ++at)
             delete (*at).second;
     }
-    mFavorites.push_back(std::pair<U32, S32>(mFavoriteLand, mTechTree->GetCurrentEpoch()));
+    mFavorites.push_back(std::make_pair(mFavoriteLand, mTechTree->GetCurrentEpoch()));
 }
 
 void EEComputerPlayer::FUN_004305bd()
@@ -481,12 +487,13 @@ void EEComputerPlayer::FUN_004305bd()
         at = classes.begin();
         for (S32 i = 0; i < index; i++)
             ++at;
-        mFavoriteNaval = (*(*at).second)[gPhysicsThread->FUN_005531c2(0, (*at).second->size() - 1)];
+        index = gPhysicsThread->FUN_005531c2(0, (*at).second->size() - 1);
+        mFavoriteNaval = (*(*at).second)[index];
         for (at = classes.begin(); at != classes.end(); ++at)
             delete (*at).second;
     }
     // the original's bug: not mFavoriteNaval, so no ship ever is a favourite in there
-    mFavorites.push_back(std::pair<U32, S32>(mFavoriteLand, mTechTree->GetCurrentEpoch()));
+    mFavorites.push_back(std::make_pair(mFavoriteLand, mTechTree->GetCurrentEpoch()));
 }
 
 void EEComputerPlayer::FUN_004306e8()
@@ -522,12 +529,13 @@ void EEComputerPlayer::FUN_004307a7()
     U2DPoint<S32> middle;
     std::vector<EEUnit *> unused;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
-    S32 distance = mDropOffDistance;
     EEPlayer *nature = EEWorld::DAT_00918300.GetPlayer(0);
     U32 fish = 0;
+    S32 distance = mDropOffDistance;
     bool isIslands = map != NULL && map->GetIsIslands();
     U32 i;
     U32 count;
+    Class_0048737e *area;
 
     start = mCivilization->mBuild->mStart;
     if (nature != NULL && start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
@@ -543,7 +551,7 @@ void EEComputerPlayer::FUN_004307a7()
                     isIn = true;
                 }
             if (!isIn) {
-                Class_0048737e *area = new Class_0048737e(this, resource);
+                area = new Class_0048737e(this, resource);
 
                 mAreas.push_back(area);
             }
@@ -560,10 +568,11 @@ void EEComputerPlayer::FUN_004307a7()
 
                 if (mAreas.size() > 0) {
                     mAreas[0]->FUN_0048746d(capitol);
-                    isIn = mAreas[0]->mDropOff == capitol;
+                    if (mAreas[0]->mDropOff == capitol)
+                        isIn = true;
                 }
                 if (!isIn) {
-                    Class_0048737e *area = new Class_0048737e(this, NULL);
+                    area = new Class_0048737e(this, NULL);
 
                     area->SetDropOff(capitol);
                     mAreas.insert(mAreas.begin(), area);
@@ -574,12 +583,21 @@ void EEComputerPlayer::FUN_004307a7()
 
         S32 nearest = distance * distance * 36;
 
+        SPEND4(mAreas), SPEND4(mAreas), mAreas.size();
         for (i = 0, count = mAreas.size(); i < count; i++) {
             mAreas[i]->FUN_0048844c(middle);
-            if (start.DistanceToSquared(middle) < nearest
-                && (!isIslands
-                    || DAT_00917bc8.FUN_0041c537(middle.GetX(), middle.GetY())
-                        == DAT_00917bc8.FUN_0041c537(start.GetX(), start.GetY())))
+            bool isNear = false;
+
+            if (start.DistanceToSquared(middle) < nearest) {
+                if (isIslands) {
+                    EEAIContinent *there = DAT_00917bc8.FUN_0041c537(middle.GetX(), middle.GetY());
+
+                    if (there == DAT_00917bc8.FUN_0041c537(start.GetX(), start.GetY()))
+                        isNear = true;
+                } else
+                    isNear = true;
+            }
+            if (isNear)
                 mAreas[i]->FUN_00488a50(true, false);
             else
                 mAreas[i]->FUN_00488a50(false, false);
@@ -609,10 +627,12 @@ void EEComputerPlayer::FUN_00430b98()
                     if (this != player && player->mIsEnemy[mPlayerNumber] != 0) {
                         FUN_006363cd(41, number, capitols);
                         for (std::vector<EEUnit *>::iterator capitol = capitols.begin();
-                             capitol != capitols.end() && isFree; ++capitol)
-                            if (DAT_00917bc8.FUN_00412f4c(middle.GetX(), middle.GetY())
-                                == DAT_00917bc8.FUN_0041e111(*capitol))
+                             capitol != capitols.end() && isFree; ++capitol) {
+                            U16 there = DAT_00917bc8.FUN_00412f4c(middle.GetX(), middle.GetY());
+
+                            if (DAT_00917bc8.FUN_0041e111(*capitol) == there)
                                 isFree = false;
+                        }
                     }
                 }
             if (isFree) {
@@ -3302,13 +3322,13 @@ void EEComputerPlayer::FUN_0055bf4a(EEUnitClass *unitClass, S32 improvement)
         EETechTreeNode *node = mTechTree->FUN_004019a1(technology);
 
         if (node != NULL) {
+            SPEND4(mUpgrades), SPEND4(mUpgrades), mUpgrades.size(), mUpgrades.size();
+
             EEUCUpgradeTable *table = unitClass->mUpgrade;
-            EEUnitClassUpgrade *upgrade = GetUpgrade(unitClass->mIndex);
+            EEUnitClassUpgrade *upgrade = GetUpgrade(unitClass->GetIndex());
 
             if (table != NULL) {
-                float share = table->GetCost(improvement);
-
-                share = FUN_00556b41(unitClass->mIndex, improvement) * share;
+                float share = FUN_00556b41(unitClass->GetIndex(), improvement) * table->GetCost(improvement);
                 for (S32 resource = kFood; resource < kCostCount; resource++)
                     mCivilization->mResources->FUN_0048c595(
                         resource, FUN_004a0229(URound(node->mData->mCosts[resource] * upgrade->GetUnknown90() * share)));
@@ -3382,7 +3402,9 @@ void EEComputerPlayer::FUN_0055c397(EEUnit *unit, bool flag)
 
 void EEComputerPlayer::FUN_0055c567(EEComplexUnit *unit)
 {
-    U32 orders = unit->FUN_005f3473(0).size();
+    SPEND4(mAreas), SPEND4(mAreas), SPEND4(mAreas), mAreas.size();
+
+    U32 orders = unit->GetGoalQueue(0).mGoals.size();
 
     if (unit->mClass->FUN_00404b37()) {
         mCivilization->mResources->FUN_0048ce8f(unit);
@@ -3391,7 +3413,7 @@ void EEComputerPlayer::FUN_0055c567(EEComplexUnit *unit)
         if (unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind == 7 && unit->FUN_0042e347() == 0)
             unit->FUN_005e9664(0);
     }
-    orders = unit->FUN_005f3473(0).size();
+    orders = unit->GetGoalQueue(0).mGoals.size();
     if (unit->mUnknown341 && orders <= 1) {
         unit->SetUnknown341(false);
         mCombatManager->FUN_00471f29(unit);
