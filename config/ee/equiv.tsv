@@ -3,6 +3,13 @@
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee)
 0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
 0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
+0042f7a5	EEComputerPlayer::FUN_0042f7a5	read	registers: the player and the world are in esi and edi for each other, and the player's number goes through edx in the original, ecx in ours; otherwise the same instructions. Run by the replays
+0042f912	EEComputerPlayer::FUN_0042f912	read	registers and stack slots: a zero stays in edi through the first branch in the original, and the last two loops over a vector whose elements nothing uses call vector_iterator's operator+, which ours has inline; same tests, in the same order, and the same tasks. Run by the replays
+00430b98	EEComputerPlayer::FUN_00430b98	read	inlining: the original calls vector_iterator's operator+ for the last of the three reads of mAreas[i], ours has it inline, and with it another frame size; otherwise the same instructions. Run by the replays
+004312e3	EEComputerPlayer::FUN_004312e3	read	registers: ebx is zero in the original and the count of fish is read from the stack, ours has the count's address in a register and compares with constants; same tests and calls in the same order. Run by the replays
+00431697	EEComputerPlayer::FUN_00431697	read	scheduling: one push ecx, of the place for sqrt's argument, stands four instructions later in the original. Run by the replays
+0043d7cc	EEComputerPlayer::FUN_00558fa5	read	registers: the units are in edi and the iterator in ebx in the original, the other way round in ours; otherwise the same instructions
+0043fb96	EEComputerPlayer::FUN_0043fb96	read	inlining: the original calls U2DPoint's operator= for the first statement, ours has it inline, and with it `this` is in edi instead of ebx, a zero isn't kept in a register, and one loop tests at its top; same calls and tests in the same order
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
 0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other

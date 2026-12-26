@@ -39,6 +39,7 @@ static const UString DAT_008cf580("EEComputerPlayer-CPU Only Flag");
 // no code, but less is inlined after it, as if something had been here that is
 // compiled out (docs/DECOMPILING.md)
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 // The areas nearest to a place first (our names, these two)
 struct AreaSorter {
@@ -683,31 +684,31 @@ S32 EEComputerPlayer::FUN_00430d40(EEAIFOUnitsToKillScoringBase *scoring, bool i
 
 U16 EEComputerPlayer::FUN_00430ed6(EEUnit *unit)
 {
-    std::map<U16, U32> counts;
     std::map<U16, U32>::iterator at;
+    std::map<U16, U32> counts;
     std::vector<U2DPoint<S32> > tiles;
     U16 area;
 
     FUN_00633338(unit->mTileX, unit->mTileY, 1, tiles);
     for (std::vector<U2DPoint<S32> >::iterator tile = tiles.begin(); tile != tiles.end(); ++tile) {
+        tiles.size(), tiles.size();
         area = DAT_00917bc8.FUN_005f84d8(*tile);
-
         if (area != 0)
             counts[area] = counts[area] + 1;
     }
 
-    U16 best;
+    // the original's bug: with no area around, counts is empty and this reads its head
     U32 most;
 
     at = counts.begin();
-    best = (*at).first;
+    area = (*at).first;
     most = (*at).second;
     for (++at; at != counts.end(); ++at)
         if ((*at).second > most) {
-            best = (*at).first;
+            area = (*at).first;
             most = (*at).second;
         }
-    return best;
+    return area;
 }
 
 S32 EEComputerPlayer::FUN_004a0229(S32 cost)
@@ -2811,10 +2812,10 @@ void EEComputerPlayer::FUN_0043d3ab()
     }
 }
 
-void EEComputerPlayer::FUN_0043d724(S32 x, S32 y)
+void EEComputerPlayer::FUN_0043d724(EEPlayer *from, const U2DPoint<S32> &where)
 {
     if (!mUnknown467)
-        mCombatManager->FUN_0047111d(x, y, 1, 1, 1, 1, 1);
+        mCombatManager->FUN_0047111d(from, where, true, true, true, true, true);
 }
 
 void EEComputerPlayer::FUN_0043d74b()
@@ -2866,6 +2867,8 @@ void EEComputerPlayer::FUN_005592bf()
 S32 EEComputerPlayer::FUN_0055fd9b(U32 major, U32 minor)
 {
     S32 result = EEPlayer::FUN_0055fd9b(major, minor);
+
+    SPEND16(mAreas), SPEND16(mAreas), SPEND16(mAreas), SPEND16(mAreas);
 
     if (result == keseOK) {
         result = mCombatManager->FUN_00471980(major, minor);

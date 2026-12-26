@@ -68,7 +68,7 @@ public:
     float GetAreaEffect() const { return mAreaEffect; }
     float GetField_e8() const { return mField_e8; }
     float GetUnknown84() const { return mUnknown84; }
-    U32 GetField_2f0(S32 index) const { return index < 4 ? mField_2f0[index] : 0; }
+    U32 GetField_2f0(U32 index) const { return index < 4 ? mField_2f0[index] : 0; }
     float GetAttack() const { return mAttack; }
     float GetLeadership() const { return mLeadership; }
     float GetRange() const { return mRange; }

@@ -75,6 +75,8 @@ EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass); /
 void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage);    // brings what it carries
 bool FUN_0062fb49(EEComplexUnit *granary, std::vector<EEComplexUnit *> &granaries);  // those beside it, with it
 EEComplexUnit *FUN_0062fc5f(EEComplexUnit *granary, bool, S32 *distance);    // a farm of its, or NULL
+void FUN_00630b90(S32 x, S32 y, S32 width, S32 height, std::vector<U2DPoint<S32> > &tiles);     // the tiles around a rectangle
+void FUN_00630de5(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles, bool);      // those around a unit
 void FUN_00630c3b(S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // the tiles on its sides
 void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
 bool FUN_00631634(EEComplexUnit *unit, EEUnit *resource);   // whether it's near enough to gather
@@ -93,6 +95,8 @@ void FUN_00629ddb(GE2DPoint start, GE2DPoint end, EEUnitClass *unitClass, EEPlay
 bool FUN_00631537(EEComplexUnit *unit, EEComplexUnit *target);  // whether it's near enough to build it
 S32 FUN_0063646b(const std::vector<U2DPoint<S32> > &tiles, std::vector<EEUnit *> &units);   // adds what stands there
 void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, const U2DPoint<S32> &tile, bool);    // sends off what's in the way
+// adds the tiles in a square around one, with or without its last row and column
+void FUN_006355cc(S32 x, S32 y, S32 distance, bool isWhole, std::vector<U2DPoint<S32> > &tiles);
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
 S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there

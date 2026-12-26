@@ -3,6 +3,7 @@
 #ifndef EE_EECPCOMBATMANAGER_H
 #define EE_EECPCOMBATMANAGER_H
 
+#include "../lle/U2DPoint.h"
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 
@@ -39,7 +40,9 @@ class EECPCombatManager {
 public:
     EECPCombatManager(EEComputerPlayer *player);
     virtual ~EECPCombatManager();
-    virtual void FUN_0047111d(S32, S32, S32, S32, S32, S32, S32);
+    // sends groups to a place that a player (one of its allies) asked for; it
+    // answers its own computer's player in the chat if isAnswering
+    virtual void FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where, bool, bool isAnswering, bool, bool, bool);
 
     void FUN_0046fcf9();
     void FUN_0046fd01(S32, S32);
