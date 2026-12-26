@@ -19,6 +19,7 @@ or `emulated` though one does. One that says `differs` has to: with 24 bits, not
 from __future__ import annotations
 
 import argparse
+import functools
 import os
 import re
 import shutil
@@ -68,7 +69,30 @@ class Function(NamedTuple):
 # --- building --------------------------------------------------------------------
 
 def stale(out: Path, sources: list[Path]) -> bool:
-    return not out.exists() or any(s.stat().st_mtime > out.stat().st_mtime for s in sources)
+    if not out.exists():
+        return True
+    made = out.stat().st_mtime
+    return any(s.stat().st_mtime > made for s in sources)
+
+
+INCLUDE = re.compile(rb'#include "([^"]+)"')
+
+
+@functools.cache
+def includes(path: Path) -> list[Path]:
+    """The files that one names in quotes, as far as they are there."""
+    paths = [Path(os.path.normpath(path.parent / n.decode("latin-1"))) for n in INCLUDE.findall(path.read_bytes())]
+    return [p for p in paths if p.is_file()]
+
+
+def lle_headers(cpp: Path) -> list[Path]:
+    """What a source takes of the engine's headers, in however many steps: the game's templates are there, too."""
+    seen, todo = {cpp}, [cpp]
+    while todo:
+        new = set(includes(todo.pop())) - seen
+        seen |= new
+        todo += new
+    return [p for p in seen if p.parent == ROOT / "src" / "lle" and p != cpp]
 
 
 def imports(names: set[str]) -> list[Path]:
@@ -178,7 +202,7 @@ def build() -> bool:
 
     def one(job: tuple[Path, Path, list[Path]]) -> str | None:
         cpp, out, needs = job
-        return match.compile_source(MOD, cpp, out) if stale(out, [cpp, *needs]) else None
+        return match.compile_source(MOD, cpp, out) if stale(out, [cpp, *needs, *lle_headers(cpp)]) else None
 
     with ThreadPoolExecutor(match.JOBS) as pool:
         for (cpp, out, _), error in zip(jobs, pool.map(one, jobs)):
