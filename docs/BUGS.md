@@ -292,6 +292,9 @@ Guesses, with nothing to show for them: that the player saw such a speed, or a r
 were lost (the row above), whose rules differ from what he expected; or that a program between the
 game and Windows did it, as GOG's `ddraw.dll` does today.
 
+The player doesn't remember a mod, but can't rule out changed files (2026-12-26). That keeps the
+loose script above possible, and leaves open whether the regional settings had anything to do with it.
+
 Still to look at, none of it possible here:
 
 - The clock of 2001. GOG's executable was patched to use `timeGetTime` (`src/lle/TMTimer.cpp`), the disc's
