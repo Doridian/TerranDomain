@@ -133,7 +133,7 @@ def originals(names: set[str], ours: list[Path]) -> dict[str, int]:
     out: dict[str, int] = {}
     for name in names:
         # not the C library's, and not what the import library has with its __imp_
-        if name.startswith("?") and not name.startswith(("??2@", "??3@")) and "__imp_" + name not in names:
+        if name.startswith("?") and name not in ("??2@YAPAXI@Z", "??3@YAXPAX@Z") and "__imp_" + name not in names:
             address = module.place(name) or module.learned(name)
             if address is not None:
                 out[name] = address
