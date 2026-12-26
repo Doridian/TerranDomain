@@ -502,6 +502,16 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
             return None if here else d[at:at + 4]
         return d if t.name.startswith("__real@") else d[:d.find(b"\0") + 1] or d
 
+    def elsewhere(symbol: str, at: int) -> bool:
+        """Whether a function of ours is known to be at another address than at: another
+        instance of the same template, or an overload, that has no name of its own yet.
+        The hook would call the one that's known."""
+        known = exe.place(symbol)
+        # the original may call it through a jump
+        code = exe.read(at, 5)
+        jump = at + 5 + struct.unpack("<i", code[1:])[0] if code[0] == 0xE9 else None
+        return known is not None and known not in (at, jump)
+
     a = disasm(ours_code, 0, ours_name, lambda off: start + off in sec.relocs)
     # the compiler's padding to the next function isn't part of this one
     # (nop, int3, and the no-op moves and leas VC6 aligns jump tables with)
@@ -520,7 +530,7 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
                         # past the start of something nobody has placed yet
                         or re.search(r"\+[0-9a-f]+$", x)):
                     continue
-                if unnamed(y):
+                if unnamed(y) and not elsewhere(x, where[y]):
                     proposals[y] = x  # ours names what the original doesn't yet
                 else:
                     conflicts.add((y, x))
