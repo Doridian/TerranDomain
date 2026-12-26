@@ -66,7 +66,6 @@ public:
     EEUnitClassUpgrade *GetUpgrade() const { return mUpgrade; }
     S32 GetResourceAmount() const { return mResourceAmount; }
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
-    EEUnitClassUpgrade *GetUpgrade() const { return mUpgrade; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }
     U32 GetResource() const { return mResource; }
 

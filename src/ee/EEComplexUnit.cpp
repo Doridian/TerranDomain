@@ -3069,7 +3069,7 @@ void EEComplexUnit::FUN_005f0599(EEPPatrolGroup *group)
 
 void EEComplexUnit::FUN_005f05bd(EEUnitGoal *goal, bool isBefore, U32 queue)
 {
-    SPEND4(mGoalQueues), SPEND4(mGoalQueues);
+    SPEND4(mGoalQueues), mGoalQueues.size();
     if (mGoalQueues.size() > queue) {
         if (mGoalQueues[queue].mGoals.size() > 0) {
             if (isBefore) {
