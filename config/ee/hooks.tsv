@@ -1384,6 +1384,10 @@
 004b5d08	EEMEdictProposal::Execute	match	
 004b5d29	EEMEdictVote::ExportMessage	match	
 004b5dc8	EEMEdictVote::ImportMessage	match	
+004b5e3d	EEMEndCinematic::Execute	match	
+004b5e62	EEMEndCinematic::ExportMessage	match	
+004b5ee0	EEMEndCinematic::GetMessageLabel	match	
+004b5ee6	EEMEndCinematic::ImportMessage	match	
 004b5f36	EEMEnterShiftMode::Execute	match	
 004b5f71	EEMEnterShiftMode::ExportMessage	match	
 004b5fef	EEMEnterShiftMode::GetMessageLabel	match	
@@ -1765,6 +1769,7 @@
 004c208f	EEUnitGoal::FUN_004c208f	match	
 004c2099	EEUGAttackGround::FUN_004c2099	match	
 004c209f	EEUGAttackGround::FUN_004c209f	match	
+004c532d	EEUIEMGPauseGame::`scalar deleting dtor'	match	
 004cef72	FUN_004cef72	match	
 004cf0a9	FUN_004cf0a9	match	
 004cf129	EEAnimal::EEAnimal	match	
@@ -2366,6 +2371,7 @@
 005334fa	EEGameState::FUN_005334fa	match	
 00533513	EEGameState::FUN_00533513	match	
 00533575	EEVCWonder::`scalar deleting dtor'	match	
+0053a0ce	RTSMouse::FUN_0053a0ce	match	
 0053b637	RTSWorld::RTSWorld	match	
 0053b6d4	RTSWorld::`scalar deleting dtor'	match	
 0053b6f0	RTSWorld::~RTSWorld	match	
@@ -2814,6 +2820,8 @@
 00575324	EEGraphicObject::FUN_00575324	match	
 00579460	EEScenarioManager::FUN_00579460	match	
 0057ed54	EEScenarioManager::FUN_0057ed54	match	
+0058c831	EEUIBuildWall::EEUIBuildWall	match	
+0058c86b	EEUIBuildWall::`scalar deleting dtor'	match	
 0059f887	EEScenarioManager::EEScenarioManager	match	
 0059f98c	EEScenarioManager::`scalar deleting dtor'	match	
 0059f9a8	EEScenarioManager::FUN_0059f9a8	match	
@@ -4219,6 +4227,7 @@
 00628e8e	RTSUnit::FUN_00628e8e	match	
 00628f47	RTSUnit::FUN_00628f47	match	
 00628f9a	RTSUnit::FUN_00628f9a	match	
+0062a7b6	FUN_0062a7b6	match	
 0062a829	FUN_0062a829	match	
 006309d0	FUN_006309d0	equiv	
 00630de5	FUN_00630de5	match	
@@ -4228,11 +4237,89 @@
 0063617e	FUN_0063617e	match	
 0063a57f	FUN_00488b73	equiv	
 0063a71d	IsNearPlace::operator()	match	
+0063fb12	EEUIBuildGate::FUN_0063fb12	match	
+0063fb2d	EEUIBuildGate::FUN_0063fb2d	match	
+0063fb40	EEUIBuildGate::FUN_0063fb40	match	
+0063fb76	EEUIBuildGate::FUN_0063fb76	match	
+0063fbbc	EEUIBuildGate::FUN_0063fbbc	match	
+0063fbf4	EEUIBuildGate::FUN_0063fbf4	match	
+0063fdb4	EEUIBuildWall::FUN_0063fdb4	match	
+0063fdcd	EEUIBuildWall::FUN_0063fdcd	match	
+0063fe19	EEUIBuildWall::FUN_0063fe19	match	
+0063fe56	EEUIBuildWall::FUN_0063fe56	match	
 00640b5d	EEAUpgradeImprovement::EEAUpgradeImprovement	match	
 00640ba2	EEAUpgradeImprovement::`scalar deleting dtor'	match	
+00641264	EEUICCommandUnits::EEUICCommandUnits	equiv	
+00641338	EEUICCommandUnits::`scalar deleting dtor'	match	
+00641354	EEUICCommandUnits::~EEUICCommandUnits	match	
+0064138b	EEUICCommandUnits::FUN_0064138b	match	
+006413c8	EEUICCommandUnits::CopyData	match	
+006413e6	EEUICCommandUnits::FUN_006413e6	match	
+00641630	EEUICCommandUnits::DrawPolygons	match	
+006418b1	EEUICCommandUnits::FUN_006418b1	match	
+0064198c	EEUICCommandUnits::MouseMove	equiv	
+00641b53	EEUICCommandUnits::MouseRButtonUp	match	
+00641c7f	EEUICCommandUnits::FUN_00641c7f	match	
+00642f2e	EEUICSelectUnits::EEUICSelectUnits	match	
+006430bc	EEUICSelectUnits::`scalar deleting dtor'	match	
+006430d8	EEUICSelectUnits::~EEUICSelectUnits	match	
+00643114	EEUICSelectUnits::CopyData	match	
+00643274	EEUICSelectUnits::DrawPolygons	equiv	
+00643583	EEUICSelectUnits::MouseLButtonDoublePressed	match	
+0064366c	EEUICSelectUnits::MouseLButtonUp	match	
+0064378e	EEUICSelectUnits::MouseMove	match	
+00643852	EEUICSelectUnits::FUN_00643852	match	
 00645b13	UIListBox<EEUICWNGBLine>::GetLineCount	match	
+0064df0a	EEUIFMainGame::FUN_0064df0a	match	
+0064df20	EEUIFMainGame::FUN_0064df20	match	
+0064e0a8	EEUIFMainGame::FUN_0064e0a8	match	
+0064ea61	EEUIFMainGame::FUN_0064ea61	match	
+0064eb64	EEUIFMainGame::FUN_0064eb64	match	
+0064ec5f	EEUIFMainGame::FUN_0064ec5f	match	
+0064edc6	EEUIFMainGame::FUN_0064edc6	match	
+0064ee0f	FUN_0064ee0f	equiv	
+0064f128	EEUIFMainGame::FUN_0064f128	match	
+0064f1e0	EEUIFMainGame::FUN_0064f1e0	match	
+0064f232	EEUIFMainGame::FUN_0064f232	equiv	
+0064f3c7	EEUIFMainGame::FUN_0064f3c7	match	
+0064f69a	EEUIFMainGame::FUN_0064f69a	match	
+0064f6e0	EEUIFMainGame::FUN_0064f6e0	match	
+0064f72a	EEUIFMainGame::FUN_0064f72a	match	
+0064f86c	EEUIFMainGame::FUN_0064f86c	match	
+0064f92a	EEUIFMainGame::FUN_0064f92a	match	
+0064f9c3	EEUIFMainGame::FUN_0064f9c3	match	
+0064fb30	EEUIFMainGame::FUN_0064fb30	match	
+0064fbb3	EEUIFMainGame::FUN_0064fbb3	match	
+0064fc01	EEUIFMainGame::FUN_0064fc01	match	
+0064fc73	EEUIFMainGame::FUN_0064fc73	match	
+0065029e	EEUIFMainGame::FUN_0065029e	match	
 00651420	EEAreaEffect::Slot20	match	
+00658785	EEUIEndCinematicModeEvent::ProcessEvent	match	
+006587bc	FUN_006587bc	equiv	
+006589ae	FUN_006589ae	match	
+006589c3	FUN_006589c3	match	
+006589d8	FUN_006589d8	match	
+006589ed	FUN_006589ed	match	
+00658a02	FUN_00658a02	match	
+00658a17	FUN_00658a17	match	
+00658a2c	FUN_00658a2c	match	
+00658a41	FUN_00658a41	equiv	
+00658c60	FUN_00658c60	equiv	
+00658e77	FUN_00658e77	match	
+00658ead	FUN_00658ead	match	
+00658ee3	FUN_00658ee3	match	
+00658fc2	FUN_00658fc2	match	
+006591fc	FUN_006591fc	match	
+00659391	FUN_00659391	equiv	
+006594e7	FUN_006594e7	equiv	
+00659656	FUN_00659656	match	
+006597ff	FUN_006597ff	match	
+006599af	FUN_006599af	match	
+00659a3b	FUN_00659a3b	match	
+00659b44	EEUIEndCinematicModeEvent::`scalar deleting dtor'	match	
+00659bf8	EEMEndCinematic::EEMEndCinematic	match	
 00659c25	EEMHealUnit::EEMHealUnit	match	
+00659ca2	EEMSendFlare::EEMSendFlare	match	
 0065f047	EEUserInterface::EEUserInterface	match	
 0065f13a	EEUserInterface::`scalar deleting dtor'	match	
 0065f156	EEUserInterface::~EEUserInterface	match	
