@@ -931,21 +931,25 @@ struct Nearer_004c16c5 {
     Nearer_004c16c5(const U2DPoint<S32> &tile) : mTile(tile) {}
     bool operator()(EEComplexUnit *left, EEComplexUnit *right) const
     {
+        bool result;
         if (left->GetUnknown340()) {
             if (right->GetUnknown340())
-                return mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
-            return true;
-        }
-        if (right->GetUnknown340())
-            return false;
-        if (left->GetUnknown338()) {
+                result = mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
+            else
+                result = true;
+        } else if (right->GetUnknown340()) {
+            result = false;
+        } else if (left->GetUnknown338()) {
             if (right->GetUnknown338())
-                return mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
-            return true;
+                result = mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
+            else
+                result = true;
+        } else if (right->GetUnknown338()) {
+            result = false;
+        } else {
+            result = mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
         }
-        if (right->GetUnknown338())
-            return false;
-        return mTile.DistanceToSquared(left->GetTilePoint()) < mTile.DistanceToSquared(right->GetTilePoint());
+        return result;
     }
 
     U2DPoint<S32> mTile;
