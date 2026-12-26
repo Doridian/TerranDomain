@@ -95,12 +95,36 @@ SDL3, one modern renderer in place of the two DirectDraw ones, sound, and
 video, then the 64-bit build. Fixes for the original's bugs and limits
 (docs/BUGS.md).
 
+- **The window** can be resized freely, menus included, without a setting or a
+  restart (docs/GAMECODE.md, "What a port has to change").
+- **The mouse** goes in and out of the window as in any other program. The
+  original takes it for itself alone (`src/lle/ISMouse.cpp`, DirectInput's
+  exclusive mode). Keeping it inside, for scrolling at the edges, is at most
+  an option for full screen.
+- **The browser** is a platform too, after Linux and Windows: the same C++ as
+  WebAssembly, with the player's own files. What that asks of the port from the
+  start: a renderer with a WebGL or WebGPU side, no thread that has to wait for
+  the main one, files read by an interface that can load them as they're needed.
+
 ## Phase 6: modern multiplayer
 
 WON's lobby is cut at an interface of ours, and the lockstep runs over a
 modern transport. A master server of our own takes the place of WON's, for
 finding and joining games. Before that goes online, everything the original
 trusts from the network without a check is checked.
+
+- **No compatibility with the original's network play.** Fixing its bugs changes
+  the simulation, so the two couldn't play together anyway. Its protocol
+  (docs/NETWORK.md) is a description of what the game needs, not a format to
+  keep.
+- **A transport that browsers have**: WebTransport over HTTP/3, or WebRTC where
+  players should talk directly. A browser can't listen for others, so games go
+  over a hub. Moon2510's (its docs/NETPLAY.md: a hub in Go that every
+  program, the browser's too, talks to by WebTransport) is the model.
+- **The same results everywhere.** In lockstep, Windows, Linux and the browser have to
+  compute every tick alike. The original counts on the x87's precision and
+  Microsoft's C library; the port needs its own fixed arithmetic for the
+  simulation, with the recordings (docs/REPLAY.md) as its test.
 
 ## A better computer player
 
