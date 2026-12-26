@@ -10,8 +10,8 @@ seed	600
 computers	2
 ticks	9000
 order	8	0	Cheat Code	0085fffe000b00000001000000
-order	8	0	Hack A New Unit	006bfffe00340000000000e04100008c4201
-order	8	0	Hack A New Unit	006bfffe002a0000000000004200008e4201
+order	8	0	Hack A New Unit	006bfffe00340000000000f8410000864201
+order	8	0	Hack A New Unit	006bfffe002a0000000000044200008e4201
 order	8	0	Hack A New Unit	006bfffe00a0020000000008420000784201
 order	8	0	Hack A New Unit	006bfffe003e000000000018420000844201
 order	8	0	Hack A New Unit	006bfffe0022000000000020420000904201
@@ -42,7 +42,7 @@ order	8	0	Hack A New Unit	006bfffe009c02000000009c4100004c4201
 order	8	0	Hack A New Unit	006bfffe009b0000000000784100003a4201
 order	8	0	Hack A New Unit	006bfffe00030100000000064200003a4201
 order	8	0	Hack A New Unit	006bfffe000301000000000a4200003a4201
-order	8	0	Hack A New Unit	006bfffe002b000000000090410000704201
+order	8	0	Hack A New Unit	006bfffe002b0000000000b0410000644201
 order	8	0	Hack A New Unit	006bfffe00200000000000b4410000854201
 order	8	0	Hack A New Unit	006bfffe00200000000000bc410000854201
 order	8	0	Hack A New Unit	006bfffe00200000000000c4410000854201
@@ -60,7 +60,7 @@ order	24	0	Add Remove Resources	009bfffe0064000000010000000300000000
 order	24	0	Add Remove Resources	009bfffe0000ca9a3b010000000300000000
 order	24	0	Select Player Chat Type	00a1fffe0001000000
 order	24	0	Select Custom Player For Chat	00a2fffe000200000001
-order	24	1	In Game Chat	007dfffe00060000006120776f72640000
+order	24	1	In Game Chat	007dfffe00080000006120776f72640000
 order	32	1	Select Unit	0048fffe0115000001
 order	32	1	Always Add Unit To Selected Group	0076fffe0216000001
 order	32	1	Always Add Unit To Selected Group	0076fffe0317000001
@@ -100,10 +100,10 @@ order	104	1	Always Add Unit To Selected Group	0076fffe1805000001
 order	104	0	Build Wall	0059fffe1800009041000050420000e041000050424627000001000000
 order	112	1	Select Unit	0048fffe1921000001
 order	112	0	Path To	004dfffe19000000000000f0410000584200000001
-order	120	1	Select Unit	0048fffe1a35000001
+order	120	1	Select Unit	0048fffe1a34000001
 order	120	0	Explore	0079fffe1a
-order	128	1	Select Unit	0048fffe1b36000001
-order	128	1	Always Add Unit To Selected Group	0076fffe1c37000001
+order	128	1	Select Unit	0048fffe1b35000001
+order	128	1	Always Add Unit To Selected Group	0076fffe1c36000001
 order	128	0	Change Formation	0078fffe1c04000000
 order	128	0	Enter Shift Mode	0088fffe1c00000000
 order	128	0	Path To	004dfffe1c000000000000f0410000804200000101
@@ -113,11 +113,15 @@ order	136	0	Set Diplomatic Stance	0099fffe1c0300000000000000
 order	136	1	Set Diplomatic Stance	0099ff02000100000000000000
 order	136	0	Pay Tribute	0044fffe1c0a000000140000001e000000280000003200000003
 order	144	0	Send Flare	009cfffe1c1e0000002d000000
+order	184	1	Load Or Save Game	0064fffe1c000100000000000000000000000000050000007464300000
+order	192	1	Load Or Save Game	0064fffe1c010100000000000000000000000000050000007464300000
 order	304	1	Select Unit	0048fffe1d1e000001
 order	304	1	Always Add Unit To Selected Group	0076fffe1e1f000001
 order	304	0	Attack Unit	004cfffe1e0900000200
 order	312	1	Select Unit	0048fffe1f2a000001
 order	312	0	Heal Unit	0092fffe1f28000001
+order	320	1	Load Or Save Game	0064fffe1f000100000000000000000000000000050000007464310000
+order	328	1	Load Or Save Game	0064fffe1f010100000000000000000000000000050000007464310000
 order	400	1	Select Unit	0048fffe200f000001
 order	400	0	Research Technology	0052fffe200f0000012a2b000001
 order	400	0	Research Technology	0052fffe200f0000012a2b000000
@@ -172,34 +176,38 @@ order	1316	0	Add Patrol Point	0072fffe350000e04100003042
 order	1316	0	Add Patrol Point	0072fffe350000a04100003042
 order	1332	1	Select Unit	0048fffe361e000001
 order	1332	1	Always Add Unit To Selected Group	0076fffe3721000001
-order	1332	0	Patrol	0073fffe3750000001
-order	1340	0	Select Patrol Group	0074fffe3750000001
-order	1340	0	Patrol	0073fffe3753000001
+order	1332	0	Patrol	0073fffe375a000001
+order	1340	0	Select Patrol Group	0074fffe375a000001
+order	1340	0	Patrol	0073fffe375d000001
 order	1348	1	Select Unit	0048fffe3817000001
 order	1348	0	Patrol	0073fffe38ffffffff
 order	1356	1	Select Unit	0048fffe3920000001
 order	1356	0	Path To	004dfffe39000000000000d0410000384201000000
 order	1356	0	Stop Active Group	008afffe39
 order	1364	0	Build Gate	0086fffe390000bc4100005242482700000100000001000000
-order	1392	1	Select Unit	0048fffe3a56000001
+order	1376	1	Load Or Save Game	0064fffe39000100000000000000000000000000050000007464320000
+order	1384	1	Load Or Save Game	0064fffe39010100000000000000000000000000050000007464320000
+order	1392	1	Select Unit	0048fffe3a60000001
 order	1392	0	Lock Unlock	008cfffe3a01
 order	1392	0	Lock Unlock	008cfffe3a00
 order	1400	1	Saved Group Select	0084fffe3b0100
 order	1400	1	Always Add Unit To Selected Group	0076fffe3c1d000001
 order	1400	0	Load Transport	0067fffe3c0b000001ffffffff00
-order	1408	1	Select Unit	0048fffe3d30000001
-order	1408	1	Always Add Unit To Selected Group	0076fffe3e31000001
+order	1408	1	Select Unit	0048fffe3d2f000001
+order	1408	1	Always Add Unit To Selected Group	0076fffe3e30000001
 order	1408	1	Always Add Unit To Selected Group	0076fffe3f28000001
 order	1408	0	Load Garrison	007bfffe3f2e0000010000000000
-order	1500	1	Select Unit	0048fffe4032000001
+order	1500	1	Select Unit	0048fffe4031000001
 order	1500	0	Load Garrison	007bfffe402e0000010000000000
-order	1508	1	Select Unit	0048fffe4133000001
-order	1508	1	Always Add Unit To Selected Group	0076fffe4234000001
+order	1508	1	Select Unit	0048fffe4132000001
+order	1508	1	Always Add Unit To Selected Group	0076fffe4233000001
 order	1508	0	Load Garrison	007bfffe42000000010000000000
+order	1540	1	Load Or Save Game	0064fffe42000100000000000000000000000000050000007464330000
+order	1548	1	Load Or Save Game	0064fffe42010100000000000000000000000000050000007464330000
 order	1700	1	Saved Group Add Selection	0082fffe4302
 order	1700	0	Load Transport	0067fffe430b000001ffffffff00
 order	1900	1	Select Unit	0048fffe4400000001
-order	1900	0	Immediate Cargo Unload	0095fffe44000000013300000100
+order	1900	0	Immediate Cargo Unload	0095fffe44000000013200000100
 order	1908	1	Select Unit	0048fffe452c000001
 order	1908	0	Self Destruct	00a5fffe45
 order	1916	1	Select Unit	0048fffe462d000001
@@ -213,6 +221,8 @@ order	2900	0	Saved Group Clear	0093fffe4802
 order	2908	0	Load Transport	0067fffe4821000001ffffffff00
 order	2916	1	Select Unit	0048fffe4920000001
 order	2916	0	Load Transport	0067fffe49210000012000000100
+order	2984	1	Load Or Save Game	0064fffe49000100000000000000000000000000050000007464340000
+order	2992	1	Load Or Save Game	0064fffe49010100000000000000000000000000050000007464340000
 order	3000	1	Select Unit	0048fffe4a1b000001
 order	3000	1	Always Add Unit To Selected Group	0076fffe4b1c000001
 order	3000	1	Always Add Unit To Selected Group	0076fffe4c1d000001
@@ -268,6 +278,8 @@ order	4400	0	Immediate Cargo Unload	0095fffe6d210000011700000100
 order	4500	1	Select Unit	0048fffe6e21000001
 order	4500	0	Unload Transport	0068fffe6e000000001f0000002e000000
 order	4560	0	Unload Transport	0068fffe6e000000000200000002000000
+order	4568	1	Load Or Save Game	0064fffe6e000100000000000000000000000000050000007464350000
+order	4576	1	Load Or Save Game	0064fffe6e010100000000000000000000000000050000007464350000
 order	4600	0	Make World Visible	0055fffe6e
 order	4600	0	Toggle Day Night	0062fffe6e
 order	4600	0	Snap To Daylight	0063fffe6e

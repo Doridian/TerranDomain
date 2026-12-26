@@ -114,7 +114,7 @@ def encode(kind: Kind, words: list[str], slot: int, serial: int) -> bytes:
             raise OrderError(f"{kind.name} has {len(kind.fields)} fields: {' '.join(kind.fields)}")
         if field == "str":
             s = b"" if words[at] == "~~" else words[at].replace("~", " ").encode("latin-1")
-            out += struct.pack("<I", len(s)) + s + b"\0\0"
+            out += struct.pack("<I", len(s) + 2) + s + b"\0\0"
         else:
             out += number(words[at], int(field.removeprefix("n")))
         at += 1
@@ -129,8 +129,8 @@ def decode(kind: Kind, data: bytes) -> list[str]:
     for field in kind.fields:
         if field == "str":
             n = struct.unpack_from("<I", data, at)[0]
-            words.append(data[at + 4:at + 4 + n].decode("latin-1").replace(" ", "~") or "~~")
-            at += n + 6
+            words.append(data[at + 4:at + 2 + n].decode("latin-1").replace(" ", "~") or "~~")
+            at += n + 4
         elif field.startswith("list"):
             size = int(field[4:])
             words += [text(data[i:i + size]) for i in range(at, len(data), size)]

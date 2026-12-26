@@ -1,0 +1,134 @@
+# Orders by hand (tools/orders.py): ships, submarines, carriers, transports and fishing boats
+start	random
+option	Map Type	Small Islands
+option	Map Size	0
+option	Starting Epoch	12
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+computers	1
+ticks	9000
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe002400000000004c420000f04101
+order	8	0	Hack A New Unit	006bfffe00410000000000f0410000284201
+order	8	0	Hack A New Unit	006bfffe007e00000000003a420000064201
+order	8	0	Hack A New Unit	006bfffe007100000000001a420000fc4101
+order	8	0	Hack A New Unit	006bfffe007100000000002e420000fc4101
+order	8	0	Hack A New Unit	006bfffe00d30000000000224200001e4201
+order	8	0	Hack A New Unit	006bfffe00d300000000002a4200001e4201
+order	8	0	Hack A New Unit	006bfffe00d30000000000324200001e4201
+order	8	0	Hack A New Unit	006bfffe007700000000003a420000224201
+order	8	0	Hack A New Unit	006bfffe0077000000000044420000224201
+order	8	0	Hack A New Unit	006bfffe00f600000000003a420000324201
+order	8	0	Hack A New Unit	006bfffe00f6000000000042420000324201
+order	8	0	Hack A New Unit	006bfffe00f600000000004a420000324201
+order	8	0	Hack A New Unit	006bfffe00a30000000000024200001a4201
+order	8	0	Hack A New Unit	006bfffe00a300000000000a4200001a4201
+order	8	0	Hack A New Unit	006bfffe008300000000000a4200002a4201
+order	8	0	Hack A New Unit	006bfffe00830000000000124200002a4201
+order	8	0	Hack A New Unit	006bfffe008500000000001a420000364201
+order	8	0	Hack A New Unit	006bfffe003501000000002a4200003a4201
+order	8	0	Hack A New Unit	006bfffe00820100000000f4410000124201
+order	8	0	Hack A New Unit	006bfffe00220100000000224200000e4201
+order	8	0	Hack A New Unit	006bfffe001f00000000001a420000cc4101
+order	8	0	Hack A New Unit	006bfffe001f00000000001e420000cc4101
+order	8	0	Hack A New Unit	006bfffe001f000000000022420000cc4101
+order	8	0	Hack A New Unit	006bfffe001f000000000026420000cc4101
+order	8	0	Hack A New Unit	006bfffe001f00000000002a420000cc4101
+order	8	0	Hack A New Unit	006bfffe009b00000000001e420000bc4101
+order	8	0	Hack A New Unit	006bfffe009b000000000024420000bc4101
+order	8	0	Hack A New Unit	006bfffe002000000000002a420000cc4101
+order	8	0	Hack A New Unit	006bfffe001f000000000016420000d44101
+order	8	0	Hack A New Unit	006bfffe001f00000000001a420000d44101
+order	8	0	Hack A New Unit	006bfffe001f00000000001e420000d44101
+order	16	0	Hack A New Unit	006bfffe00770000000000424200004e4202
+order	16	0	Hack A New Unit	006bfffe007700000000004c4200004e4202
+order	16	0	Hack A New Unit	006bfffe00f6000000000022420000524202
+order	16	0	Hack A New Unit	006bfffe00f600000000002a420000524202
+order	16	0	Hack A New Unit	006bfffe00830000000000f44100004a4202
+order	16	0	Hack A New Unit	006bfffe0024000000000018420000444202
+order	16	0	Hack A New Unit	006bfffe0071000000000032420000624202
+order	24	1	Select Unit	0048fffe010b000001
+order	24	1	Always Add Unit To Selected Group	0076fffe020c000001
+order	24	1	Always Add Unit To Selected Group	0076fffe030d000001
+order	24	0	Gather Resource	0051fffe037400000000
+order	32	1	Select Unit	0048fffe040e000001
+order	32	1	Always Add Unit To Selected Group	0076fffe050f000001
+order	32	1	Always Add Unit To Selected Group	0076fffe0610000001
+order	32	1	Always Add Unit To Selected Group	0076fffe0711000001
+order	32	1	Always Add Unit To Selected Group	0076fffe0812000001
+order	32	0	Attack Unit	004cfffe080600000200
+order	32	0	Attack Unit	004cfffe080700000201
+order	40	1	Select Unit	0048fffe0915000001
+order	40	1	Always Add Unit To Selected Group	0076fffe0a16000001
+order	40	0	Attack Unit	004cfffe0a0800000200
+order	48	1	Select Unit	0048fffe0b13000001
+order	48	1	Always Add Unit To Selected Group	0076fffe0c14000001
+order	48	0	Attack Ground	009ffffe0c0000084200004042
+order	48	0	Path To	004dfffe0c0000803f000008420000304200010001
+order	56	1	Select Unit	0048fffe0d17000001
+order	56	0	Attack Unit	004cfffe0d0000000200
+order	64	1	Select Unit	0048fffe0e18000001
+order	64	0	Attack Unit	004cfffe0e0b00000200
+order	72	1	Select Unit	0048fffe0f1b000001
+order	72	1	Always Add Unit To Selected Group	0076fffe101c000001
+order	72	1	Always Add Unit To Selected Group	0076fffe111d000001
+order	72	1	Always Add Unit To Selected Group	0076fffe121e000001
+order	72	1	Always Add Unit To Selected Group	0076fffe131f000001
+order	72	1	Always Add Unit To Selected Group	0076fffe1420000001
+order	72	1	Always Add Unit To Selected Group	0076fffe1521000001
+order	72	1	Always Add Unit To Selected Group	0076fffe1622000001
+order	72	0	Load Transport	0067fffe160a000001ffffffff00
+order	80	1	Select Unit	0048fffe171a000001
+order	80	0	Attack Unit	004cfffe170a00000200
+order	88	1	Select Unit	0048fffe1808000001
+order	88	0	Research Technology	0052fffe1808000001ef2e000000
+order	88	0	Research Technology	0052fffe1808000001f02e000000
+order	88	0	Research Technology	0052fffe1808000001ef2e000000
+order	96	1	Select Unit	0048fffe1906000001
+order	96	0	Research Technology	0052fffe1906000001522b000000
+order	96	0	Set Rally Goal	0066fffe190000304200002842820000000600000100
+order	104	1	Select Unit	0048fffe1a07000001
+order	104	0	Research Technology	0052fffe1a07000001e92e000000
+order	104	0	Research Technology	0052fffe1a070000011c27000000
+order	112	1	Load Or Save Game	0064fffe1a000100000000000000000000000000050000007464300000
+order	120	1	Load Or Save Game	0064fffe1a010100000000000000000000000000050000007464300000
+order	1000	1	Select Unit	0048fffe1b0a000001
+order	1000	0	Unload Transport	0068fffe1b000000002900000038000000
+order	1008	1	Load Or Save Game	0064fffe1b000100000000000000000000000000050000007464310000
+order	1016	1	Load Or Save Game	0064fffe1b010100000000000000000000000000050000007464310000
+order	1500	1	Select Unit	0048fffe1c08000001
+order	1500	0	Set Rally Goal	0066fffe1c0000304200007042000000020800000100
+order	1500	0	Set Rally Goal	0066fffe1c0000304200004842ffffffff0800000101
+order	1600	1	Load Or Save Game	0064fffe1c000100000000000000000000000000050000007464320000
+order	1608	1	Load Or Save Game	0064fffe1c010100000000000000000000000000050000007464320000
+order	2200	1	Select Unit	0048fffe1d08000001
+order	2200	0	Clear Airport Commands	0087fffe1d
+order	2300	1	Select Unit	0048fffe1e0e000001
+order	2300	0	Repair Unit	0057fffe1e0f00000100
+order	2400	1	Select Unit	0048fffe1f0b000001
+order	2400	0	Dropoff Resource	0061fffe1f06000001
+order	2408	1	Select Unit	0048fffe200c000001
+order	2408	1	Always Add Unit To Selected Group	0076fffe210d000001
+order	2408	0	Repair Unit	0057fffe210e00000100
+order	2600	1	Select Unit	0048fffe2208000001
+order	2600	0	Path To	004dfffe2200000000000048420000184200000001
+order	3000	1	Select Unit	0048fffe2310000001
+order	3000	1	Always Add Unit To Selected Group	0076fffe2411000001
+order	3000	1	Always Add Unit To Selected Group	0076fffe2512000001
+order	3000	0	Change Formation	0078fffe2502000000
+order	3000	0	Add Patrol Point	0072fffe250000484200002842
+order	3400	1	Select Unit	0048fffe2623000001
+order	3400	1	Always Add Unit To Selected Group	0076fffe2724000001
+order	3400	1	Always Add Unit To Selected Group	0076fffe2825000001
+order	3400	0	Load Transport	0067fffe2809000001ffffffff00
+order	3408	1	Load Or Save Game	0064fffe28000100000000000000000000000000050000007464330000
+order	3416	1	Load Or Save Game	0064fffe28010100000000000000000000000000050000007464330000
+order	3800	1	Select Unit	0048fffe2913000001
+order	3800	1	Always Add Unit To Selected Group	0076fffe2a14000001
+order	3800	0	Explore	0079fffe2a
+order	4000	1	Select Unit	0048fffe2b09000001
+order	4000	0	Unload Transport	0068fffe2b000000002a0000001c000000
+order	4500	1	Select Unit	0048fffe2c08000001
+order	4500	0	Kill Unit	005cfffe2c00
+order	8900	1	Resign	00a3fffe2c
