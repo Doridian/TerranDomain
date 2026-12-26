@@ -39,7 +39,7 @@ public:
     U32 mUnknown78;                                             // 78  the sum of their mField_370
     S32 mUnknown7c;                                             // 7c  those with mIsInSet9
     S32 mUnknown80;                                             // 80  the others, but those of 84
-    S32 mUnknown84;                                             // 84  those whose technology has the id 4
+    S32 mUnknown84;                                             // 84  those that are wonders
     S32 mUnknown88;                                             // 88  docks and naval yards
     S32 mUnknown8c;                                             // 8c  airports
     S32 mUnknown90;                                             // 90  all

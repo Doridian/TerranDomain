@@ -1,0 +1,127 @@
+#define U2DPOINT_INLINE     // the inline constructor of U2DPoint
+// Some of the functions of UnitFunctions.h.
+#include "UnitFunctions.h"
+#include "../lle/GERectangle.h"
+#include "../lle/GETransformation.h"
+#include "../lle/GEVector.h"
+#include "../lle/U2DRectangle.h"
+#include "../lle/UMath.h"
+#include "../lle/UMathTables.h"
+#include "EEComplexUnit.h"
+#include "EEUnitClass.h"
+#include "UnitsInArea.h"
+
+const float kLeastReach = 0.1f;
+
+// Whether a unit is within a distance of a place (our name)
+struct IsNearPlace {
+    IsNearPlace(const GE3DPoint &center, float radius)
+    {
+        mCenter = GE2DPoint(center.GetX(), center.GetY());
+        mRadiusSquared = radius * radius;
+    }
+    bool operator()(EEComplexUnit *unit) const
+    {
+        GE2DPoint location(unit->GetX(), unit->GetY());
+        return location.DistanceToSquared(mCenter) <= mRadiusSquared;
+    }
+
+    GE2DPoint mCenter;
+    float mRadiusSquared;                                       // 8
+};
+
+bool FUN_0062a829(EEUnit *, EEComplexUnit *unit)
+{
+    EEUnitClass *unitClass = unit->mClass;
+
+    if (unit->mHitPoints <= 0)
+        return false;
+    switch ((U32)unitClass->mClassType) {
+    case kClassResource:
+        if (unitClass->mSpeed == 0.0f)
+            return false;
+        break;
+    case kClassAmbient:
+    case kClassBuilding:
+    case kClassAirplane:
+    case kClassProjectile:
+    case kClassSubmergedNaval:
+    case kClassBomb:
+    case kClassMissile:
+    case kClassBuilding19:
+    case kClassTorpedo:
+    case kClassMiningBuilding:
+    case kClassGate:
+    case kClassFortress:
+        return false;
+    }
+    return true;
+}
+
+float FUN_006309d0(EEComplexUnit *unit, EEComplexUnit *other)
+{
+    GE3DPoint place = unit->GetLocation().GetPosition();
+    GE3DPoint othersPlace = other->GetLocation().GetPosition();
+    GE2DPoint location = place.Get2DPoint();
+    return location.DistanceToSquared(othersPlace.Get2DPoint());
+}
+
+void FUN_00630de5(S32 distance, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles, bool isAdding)
+{
+    FUN_00630c57(distance, x, y, size, size, tiles, isAdding);
+}
+
+// Its radius to the front and back, and down to a tenth of that at its sides
+float FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other)
+{
+    GEVector north(0.0f, 1.0f, 0.0f);
+    GEVector front(0.0f, 0.0f, 0.0f);
+    float otherX = other->mModel.GetLocation().GetElement(0, 3);
+    float x = unit->mModel.GetLocation().GetElement(0, 3);
+    float otherY = other->mModel.GetLocation().GetElement(1, 3);
+    float y = unit->mModel.GetLocation().GetElement(1, 3);
+
+    unit->GetLocation().Apply(north, front);
+    float yaw = UMArcTan2(-front.GetX(), front.GetY());
+    float way = UMArcTan2(otherX - x, -(otherY - y));
+    float angle = UMAbs(yaw - way);
+    if (angle > PI)
+        angle = 2.0f * PI - angle;
+    if (angle > PI / 2.0f) {
+        float other = PI;
+        other -= angle;
+        angle = other;
+    }
+    float share = 1.0f - angle * (2.0f / PI);
+    if (share <= kLeastReach)
+        share = kLeastReach;
+    float reach = unit->mClass->mInnerCollisionSphere;
+    reach *= share;
+    return reach;
+}
+
+S32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEComplexUnit *> &units)
+{
+    IsNearPlace isNear(center, radius);
+    U2DRectangle<S32> area;
+
+    units.clear();
+    area.SetTopLeft(U2DPoint<S32>(UMFloor(center.GetX() - radius), UMFloor(center.GetY() - radius)));
+    area.SetBottomRight(U2DPoint<S32>(UMCeil(center.GetX() + radius), UMCeil(center.GetY() + radius)));
+    return FUN_00488b73(area, units, isNear, true);
+}
+
+S32 FUN_0063617e(const GERectangle &area, std::vector<EEComplexUnit *> &units)
+{
+    std::vector<U2DPoint<S32> > tiles;
+    S32 right = UMFloor(area.GetRight());
+    S32 bottom = UMFloor(area.GetBottom());
+    S32 left = UMFloor(area.GetLeft());
+    S32 top = UMFloor(area.GetTop());
+
+    tiles.reserve((right - left) * (bottom - top));
+    for (S32 x = left; x <= right; x++)
+        for (S32 y = top; y <= bottom; y++)
+            tiles.push_back(U2DPoint<S32>(x, y));
+    return FUN_00635861(tiles, units);
+}

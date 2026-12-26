@@ -459,6 +459,9 @@
 006288a2	func	??0EEWheel@@QAE@PAVGEModel@@Z	stores the class's vtable (classes.tsv), from a part of a model
 006288e7	func	??0EEWheel@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
 00631a09	func	?EEUUGetIsUnitClassTargetable@@YA_NPAVEEUnitClass@@@Z	the condition of the check 008b29b0 names it, which 0060b544 makes with it
+0063600b	func	??0IsNearPlace@@QAE@ABVGE3DPoint@@M@Z	our name for the test that 00635f39 makes for 0063a57f
+0063a57f	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsNearPlace@@_N@Z	the template of 00488b73 with another test: 00635f39 calls it
+0063a71d	func	??RIsNearPlace@@QBE_NPAVEEComplexUnit@@@Z	the test, which 0063a57f calls
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 00645b13	func	?GetLineCount@?$UIListBox@VEEUICWNGBLine@@@@QBEKXZ	does what the export of lle for UIListBox<UWideString> does (lle:10014b0a), for the 32 bytes of this line; called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it

@@ -1824,7 +1824,7 @@ void EEUnitClass::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles,
 
 bool EEUnitClass::FUN_00620a68(EEComplexUnit *unit, float distance, EEComplexUnit *&found)
 {
-    std::vector<EEUnit *> units;
+    std::vector<EEComplexUnit *> units;
     bool result = false;
     GE3DPoint location;
 
@@ -2828,7 +2828,7 @@ bool EEFOFindNewTargetInMeleeRange::FUN_00623410(EEUnit *unit)
 void EEUnitClass::FUN_00623450(EEComplexUnit *unit)
 {
     GE3DPoint location;
-    std::vector<EEUnit *> units;
+    std::vector<EEComplexUnit *> units;
     U2DPoint<S32> tile;
     EEComplexUnit *attacker = unit->mUnknown1dc;
     EEUnitGoal *goal;
@@ -2845,7 +2845,7 @@ void EEUnitClass::FUN_00623450(EEComplexUnit *unit)
         unit->mModel.GetLocation().GetPosition(location);
         FUN_00635f39(location, 5.0f, units);
         for (S32 i = units.size() - 1; i >= 0; i--) {
-            EEComplexUnit *other = (EEComplexUnit *)At(units, i);
+            EEComplexUnit *other = At(units, i);
             if (other->mHitPoints > 0 && other->GetPlayer() == unit->GetPlayer() && other->mBehavior->mField_6e
                 && other->mBehavior->FUN_004d6b5b(other) && !other->mClass->mIsProjectile
                 && other->mClass->mClassType != kClassLandCitizen && other->FUN_004c02a3(attacker->mClass)
@@ -3125,7 +3125,7 @@ void EEUnitClass::FUN_0062405b(EEComplexUnit *unit, S32 passed, U32 frame)
 
 void EEUnitClass::FUN_006240d8(EEComplexUnit *unit)
 {
-    std::vector<EEUnit *> units;
+    std::vector<EEComplexUnit *> units;
     GE3DPoint location;
     EEPlayer *player = unit->GetPlayer();
     S32 value = 0;
@@ -3145,8 +3145,8 @@ void EEUnitClass::FUN_006240d8(EEComplexUnit *unit)
         } else
             radius = mField_330;
         if ((S32)FUN_00635f39(location, radius + 0.5f, units) > 0) {
-            std::vector<EEUnit *>::iterator i = units.begin();
-            std::vector<EEUnit *>::iterator end = units.end();
+            std::vector<EEComplexUnit *>::iterator i = units.begin();
+            std::vector<EEComplexUnit *>::iterator end = units.end();
             for (; i != end; ++i) {
                 EEUnit *other = *i;
                 if (other != unit && other->mHitPoints > 0) {

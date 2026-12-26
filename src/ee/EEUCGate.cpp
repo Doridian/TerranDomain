@@ -57,9 +57,9 @@ float EEMap::FUN_0060427f(U32 x, U32 y)
 }
 
 // One of a vector, which all are whole units (our name)
-inline EEComplexUnit *UnitAt(std::vector<EEUnit *> &units, U32 index)
+inline EEComplexUnit *UnitAt(std::vector<EEComplexUnit *> &units, U32 index)
 {
-    return (EEComplexUnit *)At(units, index);
+    return At(units, index);
 }
 
 // A gate becomes another class's (a new one of the other): its parts, too
@@ -337,7 +337,7 @@ bool EEUCGate::FUN_00602d37(EEUnit *unit)
 
 bool EEUCGate::FUN_00602d70(EEComplexUnit *unit)
 {
-    std::vector<EEUnit *> units;
+    std::vector<EEComplexUnit *> units;
     GE3DPoint location(0.0f, 0.0f, 0.0f);
     EEUnitSet *set = DAT_00917570.FUN_0040dd73(kSet98);
     bool result = false;
@@ -363,7 +363,7 @@ bool EEUCGate::FUN_00602d70(EEComplexUnit *unit)
 
 bool EEUCGate::FUN_00602ecd(EEComplexUnit *unit)
 {
-    std::vector<EEUnit *> units;
+    std::vector<EEComplexUnit *> units;
     GE3DPoint location(0.0f, 0.0f, 0.0f);
     EEUnitSet *set = DAT_00917570.GetSet(kSet98);
     EEPlayer *player = unit->GetPlayer();

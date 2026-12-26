@@ -209,3 +209,45 @@ which multiplayer between the original and a port would have to keep.
 | ee:004ad368 (`EECCVolcano`), 0055b4ad (`EEPlayer`, a new building) | A unit in the way that has no way out is moved to every free tile around in turn, the nearest first, instead of to the first: it ends on the farthest | code, `make difftest` |
 | ee:004a98ed (`EECCAreaEffect`) | Takes the height of its effect from the ground at its target, or 0 over water, by whether the tile of who casts it is water, not the target's | code; only what's drawn |
 | ee:0052f853 (how all have done, at a game's end) | Looks for the person who gathered most, to make up the computer players' numbers, and reads him without looking whether there is one. Without a person among the players it lists, the game crashes. One who resigned is still listed (seen). A person is left out when `mUnknown467` is set and `mUnknowna30` and `mUnknownb44` are not. Whether that can happen to the last one is open | code |
+| ee:004a6eef (`EETown`, a building leaves a town) | Counts down with `x = x > 0 ? x-- : 0`, which stores the old value again: how many of each kind a computer player's town has (`+0x7c` to `+0x90`) never goes down. Only what the town is worth does (`+0x78`) | code |
+
+## Units that fire without a pause (open)
+
+A player remembers this from Windows, with some settings for dates and numbers. The cause
+isn't known. The addresses are the callers of what reads text, clocks or settings, by the
+import tables of all modules.
+
+Ruled out:
+
+- **A unit's reload time as text.** It's a float in a record of `dbobjects`, times 1000
+  (`EEUnitClass`), copied to the player's upgrade and from there to the unit. ee:005fe95c
+  runs it down by the physics' `mTickMilliseconds`, not by a clock.
+- **The attack speed in saved games.** Loading and saving (ee:0053dee3, 00540da3) make an
+  `FSDebugFile`, which reads and writes decimals as text (lle:100215a7), but hand on the
+  binary `FSMemoryFile`.
+- **Decimals read by the user's locale.** `setlocale` is only called at ee:00660446 to
+  0066045a and 006a1944 (which only asks). What reads decimals from text: ee:004db503 (a
+  light's glow), 00520add and 00520b05 (`goto` in the chat), 005f8f15 and 005f8f91 (an
+  orbital's turning speed), 007f3a0f (libpng) and rmap:1000bb19. None is about attacks.
+  Four scenarios came out the same with a comma ([REPLAY.md](REPLAY.md)).
+- **ee:004d3f2d**, an `fscanf`: its format is `%s`, for a list of music. ee:005d37f1 reads
+  `%s%s`. No other `sscanf` of the executable has a decimal, except those above.
+- **C++ streams, OLE and `GetNumberFormat`.** No module imports a stream's operators or a
+  conversion of OLE's.
+- **`GetLocaleInfoA`** (ee:007bc0b0, the code page) and `localtime`, `mktime`, `strftime`:
+  the WON API's. The one other place, ee:00540939, makes the text of the date with `asctime`,
+  whose format is the same everywhere, for ee:005404a1, which saves a game.
+
+Still to look at:
+
+- The game's speed. A tick's milliseconds come from it (ee:005476c1: the ticks a second,
+  divided by the speed), and reload times run down by them: a wrong speed would shorten
+  every reload. Where the speed is set hasn't been followed back through all its callers.
+- Whether a thread computes with another precision than the simulation's. The renderers
+  set the FPU's (dx7:10002879, 100028f2, dx7tnl:100028e9, 10002962), as does lle:1007df91.
+  This has nothing to do with the regional settings, as far as is known.
+- The clock. GOG's executable was patched to use `timeGetTime` (`src/lle/TMTimer.cpp`),
+  the disc's of 2001 used `QueryPerformanceCounter`. The player's game may have been the
+  other one, so a cause may no longer be in ours.
+- The original on a real Windows with such a setting: here only Wine was used, whose C
+  library doesn't take the user's decimal symbol.

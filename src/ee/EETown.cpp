@@ -19,7 +19,6 @@
 #define LESS_INLINING_4 LESS_INLINING_2, LESS_INLINING_2
 #define LESS_INLINING_6 LESS_INLINING_4, LESS_INLINING_2
 
-const S32 kTechnologyOfUnknown84 = 4;
 const S32 kNearWater = 100;                     // squared, in tiles
 
 EETown::EETown(EEPlayer *player, S32 number)
@@ -81,7 +80,7 @@ bool EETown::FUN_004a6817(EEUnit *unit)
             mUnknown8c++;
             break;
         }
-        if (technology != NULL && technology->mData->mKind == kTechnologyOfUnknown84) {
+        if (technology != NULL && technology->mData->mKind == kTechWonder) {
             mUnknown84++;
             count--;
         }
@@ -266,7 +265,7 @@ bool EETown::FUN_004a6eef(EEUnit *unit)
             mUnknown8c = mUnknown8c > 0 ? mUnknown8c-- : 0;
             break;
         }
-        if (technology != NULL && technology->mData->mKind == kTechnologyOfUnknown84) {
+        if (technology != NULL && technology->mData->mKind == kTechWonder) {
             mUnknown84 = mUnknown84 > 0 ? mUnknown84-- : 0;
             count--;
         }

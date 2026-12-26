@@ -167,11 +167,12 @@ void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, c
 void FUN_006355cc(S32 x, S32 y, S32 distance, bool isWhole, std::vector<U2DPoint<S32> > &tiles);
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
+S32 FUN_00635861(const std::vector<U2DPoint<S32> > &tiles, std::vector<EEComplexUnit *> &units);   // those on some tiles
 S32 FUN_0063617e(const GERectangle &area, std::vector<EEComplexUnit *> &units);          // the same of an area
-S32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEComplexUnit *> &units);
+S32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEComplexUnit *> &units);      // in place of those it has
 bool FUN_0062a829(EEUnit *, EEComplexUnit *unit);               // whether it's one that can walk away
-float FUN_006309d0(EEUnit *unit, EEUnit *other);            // the distance between them, squared
-float FUN_00632d7b(EEUnit *unit, EEUnit *other);            // how far a unit reaches in the direction of another
+float FUN_006309d0(EEComplexUnit *unit, EEComplexUnit *other);            // the distance between them, squared
+float FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other);            // how far a unit reaches in the direction of another
 S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
 void FUN_0063665f(const std::vector<U2DPoint<S32> > &tiles, U32 set, std::vector<EEUnit *> &units);     // of a set, there
 S32 FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);      // adds a player's units that are in a set, how many
@@ -197,7 +198,6 @@ S32 FUN_00632ffc(S32 direction, bool isStraight);                           // o
 void FUN_00633413(EEComplexUnit *unit, EEUnit *&target, GE3DPoint &location, EEUnit *other);    // what it aims at
 void FUN_006335d6(EEComplexUnit *unit, const GE3DPoint &target, GE3DPoint &location);   // nine tenths of its range from it
 void FUN_0063366b(EEComplexUnit *unit, GE3DPoint &location);                // the same for a calamity
-U32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEUnit *> &units);  // the units there
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
 void FUN_0062ecd1(float volume, const GE3DPoint &location, float *result, float *pan, float *pitch, float);    // a sound as it's heard
 EEComplexUnit *FUN_0062fe01(EEUnit *unit);                                  // the nearest that attacks it

@@ -369,7 +369,7 @@
 006220e8	EEUnitClass::FUN_006220e8	read	inlining: the original calls FUN_0059e3c5 for the table's row, ours has it inline; and the order of two stores
 006222a8	EEUnitClass::FUN_006222a8	read	inlining: the original has the setter of the unit's mUnknown118 inline, ours calls it; and how -1 gets into a register
 006225e7	EEUnitClass::FUN_006225e7	tested	registers and stack slots; the original calls vector's begin() and deque's iterator in other places
-006233d2	EEFOFindNewTargetInMeleeRange::EEFOFindNewTargetInMeleeRange	read	order of the members' stores and the default argument's load
+006233d2	EEFOFindNewTargetInMeleeRange::EEFOFindNewTargetInMeleeRange	tested	order of the members' stores and the default argument's load
 00623450	EEUnitClass::FUN_00623450	tested	inlining: the original calls vector's begin() and operator+ in other places
 006238f3	EEUnitClass::FUN_006238f3	read	order of a push and a pop: an effect is loaded through its address in the original
 00623a53	EEUnitClass::FUN_00623a53	read	order of a load and a push, twice
@@ -415,6 +415,8 @@
 0053d352	EEPCalamityHelper::Save	tested	a loop whose test is at its start in the original and at its end in ours
 0055b4ad	EEPlayer::FUN_0055b4ad	tested	stack slots; edi and ebx for each other in ours; which of the calls of vector::begin are inline
 0055bcea	EEPlayer::FUN_0055bcea	tested	the part that both results share is at the first in the original and at the second in ours
+006309d0	FUN_006309d0	tested	order of the stores: the original copies one of the four coordinates through eax, ours through the FPU
+0063a57f	FUN_00488b73<IsNearPlace>	tested	stack slots, as in 00488b73
 006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
 00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
 00663f06	FUN_00488b73<IsAlive>	read	stack slots, as in 00488b73. Run by the replays

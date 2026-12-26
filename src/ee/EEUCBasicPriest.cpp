@@ -77,7 +77,7 @@ void EEUCBasicPriest::FUN_005fff1b(EEComplexUnit *unit)
 
 void EEUCBasicPriest::FUN_006000c6(EEComplexUnit *unit, EEUnit *target)
 {
-    std::vector<EEUnit *> units;
+    std::vector<EEComplexUnit *> units;
     GE3DPoint location;
     EEPlayer *player = target->GetPlayer();
 
