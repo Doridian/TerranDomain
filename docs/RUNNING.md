@@ -12,6 +12,13 @@ tools/run.py start --hook     # the same with our functions in it (docs/HOOK.md)
 tools/run.py stop             # the game, the prefix's Wine processes, the Xvfb
 ```
 
+**To play it yourself**, `make play` (`tools/run.py play`): in a window on your
+desktop, heard, with our functions in it, until you quit in the game.
+`--original` leaves ours out, `--size 1920x1080` makes the window larger than
+the menus' 1024x768 (they stay in its corner), `--movies` keeps the intro. It
+sets a resolution and 32 bits the first time only: from then on the settings
+are the player's.
+
 It needs Wine, `Xvfb`, `xdotool` and ImageMagick's `import`. On Arch:
 `pacman -S wine xorg-server-xvfb xdotool imagemagick`. Tried with Wine
 Staging 11.23 (a 32-bit build). A start takes half a minute to a minute.

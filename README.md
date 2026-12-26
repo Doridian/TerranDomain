@@ -9,8 +9,38 @@ multiplayer in place of the WON servers, and the old bugs fixed.
 None of the game's code or data is in this repository, and none ever will
 be: the port reads the player's own install.
 
-Status: phase 1, the map of the executable. Nothing plays yet.
+Status: decompiling. About 39 % of the developers' code is written again in
+C++ (by size, 2026-12-26): a third of the game itself, two thirds of its
+engine. There is no native port yet, but the original game already plays
+with all of that in the place of its own functions, under Wine on Linux.
 docs/ROADMAP.md has the plan.
+
+## Playing it
+
+Once, on Linux, with Wine and [uv](https://docs.astral.sh/uv/) installed:
+
+```
+make setup                       # the tools' venv
+make import                      # GOG's installer from empire_earth_gold_edition/ into orig/, every file checked
+tools/get_vc6.sh DISC.iso        # the compiler, from your own Visual C++ 6 disc
+make analyze-all                 # the maps of the originals (build/map/), needs Ghidra 11.4+
+```
+
+Then:
+
+```
+make play                        # builds what has changed, and starts the game in a window with our code in it
+tools/run.py play --original     # the untouched original, to compare
+tools/run.py play --size 1920x1080      # a larger window, for larger resolutions (Game Settings)
+```
+
+Quit in the game's menu as usual. Settings and saved games stay in
+`build/run-play/` and a Wine prefix of its own; your installed game isn't
+touched. Multiplayer isn't tested. If something is wrong, see whether the
+original does it too (docs/BUGS.md lists its bugs); `hook.log` and `wine.log`
+in `build/run-play/` say more about a crash.
+
+## Working on it
 
 ```
 make setup     # once: the pre-commit hook and the tools' venv

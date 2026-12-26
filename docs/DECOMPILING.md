@@ -462,3 +462,23 @@ What the engine's geometry relies on, for a port that has to compute the same
   is right in other modes. Casts call `_ftol`, which cuts off.
 - **Comparisons** with thresholds (0.001) use the register's value, before it
   is rounded to a float.
+
+## Keeping it fast
+
+Everything is checked often, so a step that waits for nothing costs hours a day.
+`make speed` measures the small steps that all others are made of, each against a
+limit in `tools/speed.py`; `TESTS=1` runs every test on its own as well and names
+those over 3 seconds. Run it after a large batch of work and after any change to the
+build. It takes about a minute, two with the tests, and doesn't mind a busy machine: a
+step over its limit is measured again, and the best time counts.
+
+What was slow before, so that it doesn't come back:
+
+- Wine opened every serial port as it started its devices, up to 30 seconds each
+  time: `winedevice.exe` stays off in everything that starts Wine (`tools/vc6.sh`,
+  `difftest.py`, `run.py`, `rmap_test.py`).
+- Each compiler started a Wine of its own: `vc6.sh` keeps one for two minutes.
+- The hook's facts were worked out anew each time: they're kept in `build/facts/`.
+- Recordings played the original again though it can't change: its hashes are kept.
+- The test program compared names one by one, and a few tests made far more cases than
+  they needed to notice a change (`--prove` tells).

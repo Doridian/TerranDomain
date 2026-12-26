@@ -61,6 +61,8 @@ make exports MOD=x  # its exports and imports as declarations, a header per clas
 make compare OBJ=x.obj MOD=x V=1   # our compiled functions against the original's
 make difftest MOD=lle              # our functions run against the original's, same inputs (docs/DECOMPILING.md)
 make selftest typecheck            # the checks CI runs
+make speed                         # the tools are as fast as they were (docs/DECOMPILING.md)
+make play                          # the game in a window, with our code in it (docs/RUNNING.md)
 tools/get_vc6.sh DISC.iso          # once: VC6 from your Visual C++ 6 disc into $VC6_DIR
 tools/vc6.sh /c /O2 x.cpp          # cl under Wine
 ```
@@ -102,5 +104,9 @@ Drafts worth keeping go in `scratch/<topic>/` of the main checkout.
   exist.
 - **In a git worktree**, Ghidra refuses project paths under `.claude/`:
   copy the project outside it and point `TD_GHIDRA_DIR` at the copy.
+- **Keep the tools fast.** `make speed TESTS=1` after a large batch of work and
+  after any change to the build, the tests or how Wine is started. What has
+  become slow is found and fixed before the next batch, not given a higher
+  limit.
 - Agents work in worktree branches, merged into `main` once their checks
   pass.

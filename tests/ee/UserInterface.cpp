@@ -196,9 +196,17 @@ static void WatchManager()
 }
 
 // before a side's first case
+// Real sleep would be nearly all of a test's time, and say nothing
+static void WINAPI Sleeps(DWORD milliseconds)
+{
+    sTest->Put("sleep");
+    sTest->Put((U32)milliseconds);
+}
+
 static void Start(Test &t)
 {
     sTest = &t;
+    WatchSystem("kernel32.dll", "Sleep", Sleeps);
     sInterface.Clear();
     for (S32 i = 0; i < kForms; i++) {
         sForms[i].Clear();
@@ -635,7 +643,7 @@ DIFFTEST(InterfaceLoop, "EEUserInterface::FUN_006603c4")
     sDevice.Give(device);
     gISMouse = (ISMouse *)device;
     gISKeyboard = (ISKeyboard *)device;
-    while (t.Case(100)) {
+    while (t.Case(2000)) {
         MakeObjects(t);
         sInterface->mIsQuitting = t.OneIn(20);
         DAT_0091986c = t.OneIn(2);

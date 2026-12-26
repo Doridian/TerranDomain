@@ -129,6 +129,17 @@ hook:
 hooks-check:
 	python3 -I tools/hook.py check
 
+# the game to play yourself, in a window, with our functions in it (docs/RUNNING.md; tools/run.py play --help)
+.PHONY: play
+play: hook
+	$(PY) tools/run.py play
+
+# the tools are as fast as they were: after a large batch of work, and after any change to the build or
+# the tests (docs/DECOMPILING.md; TESTS=1: every test on its own, too)
+.PHONY: speed
+speed:
+	$(PY) tools/speed.py $(if $(TESTS),--tests)
+
 # the recorded games played with our functions and without, compared tick for tick, and
 # the function to blame if they differ (docs/REPLAY.md; REC=file for one, JOBS=n at a time)
 .PHONY: replay

@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """The original game, run under Wine on a hidden X display (docs/RUNNING.md).
 
+  run.py play [--original] [--size WxH] [--movies] [--silent] [--tnl]
+                                to play it yourself: in a window on your desktop,
+                                heard, with our functions in it (make play;
+                                --original: without them); returns when you quit.
+                                --size: the window's, and so the largest
+                                resolution the game offers (1024x768). Settings
+                                and saved games are kept, in build/run-play/ and
+                                its prefix
   run.py setup                  the Wine prefix, build/run/ and the registry
   run.py start [--visible] [--movies] [--sound] [--tnl] [--gog-ddraw]
                [--debug CHANNELS] [--timeout S]
@@ -52,13 +60,15 @@ import os
 import shutil
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import TypedDict
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIG = ROOT / "orig" / "ee"
-INSTANCE = os.environ.get("TD_RUN", "")
+PLAY = sys.argv[1:2] == ["play"]
+INSTANCE = os.environ.get("TD_RUN", "play" if PLAY else "")
 if INSTANCE and not INSTANCE.replace("-", "").replace("_", "").isalnum():
     raise SystemExit(f"run: TD_RUN={INSTANCE!r}: letters, digits, - and _ only")
 SUFFIX = f"-{INSTANCE}" if INSTANCE else ""
@@ -144,9 +154,11 @@ def need(*tools: str) -> None:
         raise SystemExit(f"run: missing {', '.join(missing)} (docs/RUNNING.md)")
 
 
-def registry(sound: bool = False, rasterizer: str = "Direct3D", options: dict[str, str] | None = None) -> str:
+def registry(sound: bool = False, rasterizer: str = "Direct3D", options: dict[str, str] | None = None,
+             play: bool = False) -> str:
     """REGEDIT4 text for the values we set. The game creates every value it
-    misses with its default (ee:00527b5a), so these are only ours."""
+    misses with its default (ee:00527b5a), so these are only ours. A player's
+    (play) stay as the game last saved them."""
     def esc(s: str) -> str:
         return s.replace("\\", "\\\\").replace('"', '\\"')
 
@@ -154,14 +166,17 @@ def registry(sound: bool = False, rasterizer: str = "Direct3D", options: dict[st
         return f"dword:{v:08x}"
 
     volume, directory = winpath(RUN).split(":", 1)
+    ours = {"Game Window Width": dword(WIDTH), "Game Window Height": dword(HEIGHT),
+            "Game Bit Depth": dword(32), "Texture Bit Depth": dword(32)}
+    if not play:
+        ours |= {"Wait for VSync": dword(0), "Mouse Sensitivity": dword(SENSITIVITY), "Side Scroll Speed": dword(0)}
+    elif played_before():
+        ours = {}
     keys: list[tuple[str, dict[str, str]]] = [
         (f"HKEY_CURRENT_USER\\{KEY}",
          {"Installed From Volume": f'"{volume}:"',
           "Installed From Directory": f'"{esc(directory)}\\\\"',
-          "Rasterizer Name": f'"{rasterizer}"',
-          "Game Window Width": dword(WIDTH), "Game Window Height": dword(HEIGHT),
-          "Game Bit Depth": dword(32), "Texture Bit Depth": dword(32),
-          "Wait for VSync": dword(0), "Mouse Sensitivity": dword(SENSITIVITY), "Side Scroll Speed": dword(0)}),
+          "Rasterizer Name": f'"{rasterizer}"', **ours}),
         (r"HKEY_CURRENT_USER\Software\Wine\Drivers", {"Audio": "-" if sound else '"alsa"'}),
         # a crash's report goes to wine.log, not to a dialog
         (r"HKEY_CURRENT_USER\Software\Wine\WineDbg", {"ShowCrashDialog": dword(0)}),
@@ -174,6 +189,13 @@ def registry(sound: bool = False, rasterizer: str = "Direct3D", options: dict[st
         lines += [f'"{name}"={value}' for name, value in values.items()]
         lines.append("")
     return "\r\n".join(lines) + "\r\n"
+
+
+def played_before() -> bool:
+    try:
+        return KEY.replace("\\", "\\\\") in (PREFIX / "user.reg").read_text(errors="replace")
+    except OSError:
+        return False
 
 
 def copy_game() -> None:
@@ -204,7 +226,7 @@ def cmd_setup(args: argparse.Namespace, display: str | None = None, network: lis
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     reg = RUN / "td.reg"
     reg.write_text(registry(args.sound, "Direct3D Hardware TnL" if args.tnl else "Direct3D",
-                            dict(o.split("=", 1) for o in args.option)), newline="")
+                            dict(o.split("=", 1) for o in args.option), PLAY), newline="")
     regedit = "C:\\windows\\syswow64\\regedit.exe"
     if not (PREFIX / "drive_c" / "windows" / "syswow64").exists():
         regedit = "regedit"   # a 32-bit prefix
@@ -272,7 +294,8 @@ def start_xvfb() -> tuple[str, int]:
 
 
 def cmd_start(args: argparse.Namespace) -> None:
-    need("xdotool", "import")
+    if not PLAY:
+        need("xdotool", "import")
     if not args.hook and (args.hooks_off or args.calls or args.trace):
         raise SystemExit("run: --hooks-off, --calls and --trace need --hook")
     if args.hook and not (HOOK / LOADER).exists():
@@ -314,7 +337,7 @@ def cmd_start(args: argparse.Namespace) -> None:
         # them in an argument: a batch file passes the line as it is
         (RUN / "td.bat").write_text(f'@"{name}" {" ".join(args.switches)}\r\n', newline="")
         program = ["cmd", "/c", "td.bat"]
-    game = subprocess.Popen([*network, "wine", "explorer", f"/desktop=TD,{WIDTH}x{HEIGHT}", *program],
+    game = subprocess.Popen([*network, "wine", "explorer", f"/desktop=TD,{args.size or f'{WIDTH}x{HEIGHT}'}", *program],
                      cwd=RUN, env=e,
                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     STATE.write_text(json.dumps({**load_state(), "game": game.pid}))
@@ -331,6 +354,44 @@ def cmd_start(args: argparse.Namespace) -> None:
         time.sleep(1)
     cmd_stop(args)
     raise SystemExit(f"run: no main menu after {args.timeout}s ({RUN / 'wine.log'})")
+
+
+def game_runs() -> bool:
+    """The game itself, of our prefix: its loader and Wine's desktop end at other times."""
+    for proc in Path("/proc").iterdir():
+        if proc.name.isdigit():
+            try:
+                if (PROGRAM.encode() in (proc / "cmdline").read_bytes()
+                        and f"WINEPREFIX={PREFIX}".encode() in (proc / "environ").read_bytes().split(b"\0")
+                        and b"explorer" not in (proc / "cmdline").read_bytes()):
+                    return True
+            except OSError:
+                pass
+    return False
+
+
+def cmd_play(args: argparse.Namespace) -> None:
+    args.visible = args.no_wait = True
+    args.hook, args.sound = not args.original, not args.silent
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit("run: stopped"))
+    if load_state().get("display") and not prefix_busy():
+        cmd_stop(args)      # left by one that was killed
+    cmd_start(args)
+    print("run: starting; this returns when you quit the game", flush=True)
+    try:
+        deadline = time.time() + args.timeout
+        while not game_runs():
+            if time.time() > deadline:
+                raise SystemExit(f"run: the game didn't start ({RUN / 'wine.log'})")
+            time.sleep(1)
+        while game_runs():
+            time.sleep(1)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        cmd_stop(args)
+    if "Unhandled" in (RUN / "wine.log").read_text(errors="replace"):
+        print(f"run: the game crashed: {RUN / 'wine.log'}, {RUN / 'hook.log'}")
 
 
 def in_menu() -> bool:
@@ -401,6 +462,13 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("setup")
     s.set_defaults(movies=False, sound=False, tnl=False, option=[])
+    s = sub.add_parser("play")
+    s.add_argument("--original", action="store_true")
+    s.add_argument("--size", metavar="WxH")
+    s.add_argument("--movies", action="store_true")
+    s.add_argument("--silent", action="store_true")
+    s.add_argument("--tnl", action="store_true")
+    s.set_defaults(gog_ddraw=False, debug=None, timeout=60, hooks_off="", calls=None, trace=None, option=[], switches=[])
     s = sub.add_parser("start")
     s.add_argument("--visible", action="store_true")
     s.add_argument("--movies", action="store_true")
@@ -415,6 +483,7 @@ def main() -> None:
     s.add_argument("--trace", metavar="FILE")
     s.add_argument("--option", metavar="NAME=VALUE", action="append", default=[])
     s.add_argument("--no-wait", action="store_true")
+    s.set_defaults(size=None)
     s.add_argument("switches", nargs="*")
     s = sub.add_parser("shot")
     s.add_argument("file", nargs="?")
@@ -439,7 +508,7 @@ def main() -> None:
         xdotool("type", "--delay", "120", args.text)
     else:
         {"setup": cmd_setup, "start": cmd_start, "shot": cmd_shot, "move": cmd_move, "click": cmd_click,
-         "stop": cmd_stop}[args.cmd](args)
+         "stop": cmd_stop, "play": cmd_play}[args.cmd](args)
 
 
 if __name__ == "__main__":
