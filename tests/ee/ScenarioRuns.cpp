@@ -98,7 +98,7 @@ static void WatchAll(Test &t)
     Watch(t, "EEPlayer::FUN_00554932", "i:v");
     Watch(t, "EEPlayer::FUN_0055c618", ":v");
     Watch(t, "EESelectedGroup::FUN_005f92ff", "p:v");
-    Watch(0x0064fc01, "main game", "i:v");
+    Watch(t, "EEUIFMainGame::FUN_0064fc01", "i:v");
     Replace(t, "RTSWorld::FUN_0053b889", (void *)UnitOf);
     sWorldTable.Copy("EEWorld::vftable", 30);
     sWorldTable.Set(0x2c / 4, Watch("speed", ":v"));
