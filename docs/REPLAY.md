@@ -85,6 +85,18 @@ TD_RUN=replay-1 tools/run.py click 390 490; ...; tools/replay.py stop
 `orders.tsv` was made the second way. The game played live, drawn and in real time,
 and its replay had the same hash after every one of its 4,736 ticks.
 
+### Saving and loading
+
+`Load or Save` can be an order too: the harness saves between that tick and the
+next 8, in the instance's `Data/Saved Games/`. Its serial (the byte after the first
+four) has to be the last order's of the same player, or the order is dropped. With
+`start` `saved` and a file there, a recording goes on from one. So a game saved on
+the same tick with our functions and with the original's can be compared, section by
+section once unpacked (docs/FORMATS.md): all the same but the date, the clock's
+times and the server's figures (`multiplayer`, a slot's in `world`), and the
+terrain's colours, which differ between two runs of the original too. The game's own
+autosaves are off: another thread orders them, on any tick.
+
 ## What differed between two runs
 
 What the port has to get right, too. Seen in the game, each now pinned or left out:

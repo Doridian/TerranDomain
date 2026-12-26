@@ -94,6 +94,7 @@ public:
 class EEPhysics {
 public:
     void FUN_005470b0();
+    void FUN_005478bb();
     void FUN_00546c63();
     void FUN_00547365();
     void replay_tick();
@@ -490,6 +491,8 @@ static void queue(EEPhysics *physics, NEMessage *m)
     ((TSCriticalSection *)physics->mQueueLock)->Leave();
 }
 
+extern U32 DAT_0091943c;                // the time between autosaves
+
 // In place of the tick's call of 005470b0, which takes the next communications
 // tick from the queue and executes its orders. What the server sent is taken
 // out first: its grants count only live, its orders only live or for the
@@ -504,6 +507,11 @@ void EEPhysics::replay_take()
         FUN_005470b0();
         return;
     }
+    // An order to save waits for the server's pause between two communications
+    // ticks, and there is none here: now, on the same tick every time. The game
+    // orders its autosaves by way of another thread, on any tick: none.
+    DAT_0091943c = 0;
+    FUN_005478bb();
     TSCriticalSection *lock = (TSCriticalSection *)mQueueLock;
     lock->Enter();
     while (mQueue.mCount) {
