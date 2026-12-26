@@ -12,6 +12,7 @@
 #include "EEGameVariant.h"
 #include "EEGraphicObject.h"
 #include "EEPlayer.h"
+#include "EETechTreeUpgrades.h"
 #include "EESoundObject.h"
 #include "EEUnitSet.h"
 #include "EEWorld.h"

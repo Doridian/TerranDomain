@@ -9,6 +9,7 @@
 #include "EEEvent.h"
 #include "EEGameVariant.h"
 #include "EEPlayer.h"
+#include "EETechTreeUpgrades.h"
 #include "EEWorld.h"
 
 static const UString DAT_00941018("EETechTreeEpoch-EpochsCurrentSOL");      // not used either

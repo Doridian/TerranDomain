@@ -1,8 +1,10 @@
 #ifndef EE_EETECHTREEUPGRADES_H
 #define EE_EETECHTREEUPGRADES_H
 
+#include "EEGameVariant.h"
 #include "EETechTree.h"
 #include "EEUnitClass.h"
+#include "EEWorld.h"
 
 #include <vector>
 
@@ -21,5 +23,11 @@ struct Upgrades_005bca73 {
 };
 
 ASSERT_SIZE(Upgrades_005bca73, 0x74);
+
+// Only the technologies use it.
+inline EEGameVariant *EEWorld::FUN_005be772() const
+{
+    return EEGameVariant::Get(mOptions.mGameVariant);
+}
 
 #endif

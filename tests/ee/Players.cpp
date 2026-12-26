@@ -446,10 +446,10 @@ DIFFTEST(PlayerRebuildsTree, "EEPlayer::FUN_0055a781")
     Replace(t, "EEPlayer::FUN_0055a736", ResetTree);
     Replace(t, "EEPlayer::FUN_0055a912", ResetUpgrades);
     Replace(t, "EEPlayer::FUN_0055c0a2", NoteMade);
-    Replace(0x005bc632, SaveTree);
-    Replace(0x005bc1f2, LoadTree);
-    Replace(0x005bc8f6, SetEpochs);
-    Replace(0x005bc173, UpdateTree);
+    Replace(t, "EETechTree::FUN_005bc632", SaveTree);
+    Replace(t, "EETechTree::FUN_005bc1f2", LoadTree);
+    Replace(t, "EETechTree::FUN_005bc8f6", SetEpochs);
+    Replace(t, "EETechTree::FUN_005bc173", UpdateTree);
     Replace(t, "EEWorld::FUN_00530d4b", NoteWorld);
     while (t.Case(2000)) {
         MakeThings(t);
