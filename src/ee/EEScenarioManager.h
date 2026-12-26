@@ -38,7 +38,7 @@ ASSERT_SIZE(EESMPendingEffect, 0xc);
 
 // The one that is due first comes first (our name)
 struct EESMPendingOrder {
-    bool operator()(const EESMPendingEffect &left, const EESMPendingEffect &right) const
+    bool operator()(EESMPendingEffect left, EESMPendingEffect right) const
     {
         return left.mDue < right.mDue;
     }
@@ -91,6 +91,53 @@ public:
             effect = mEffects[mPending[place].mEffect];
         return effect;
     }
+    // for the editor: the lists sorted by name, but for what is always in them
+    void FUN_0059feb8();                                        // areas
+    void FUN_0059ff9d();                                        // conditions, apart from those of objects
+    void FUN_005a00ed();                                        // effects
+    void FUN_005a0213();                                        // objects, and their conditions
+    void FUN_005a046b();                                        // triggers
+    // a new one at the end, with a name of its own
+    EESMArea *FUN_005a0543();
+    EESMCondition *FUN_005a05c9();                              // before the objects' conditions
+    EESMEffect *FUN_005a0793();
+    EESMObject *FUN_005a081f();                                 // with its condition
+    EESMTrigger *FUN_005a095c();
+    // changes places with the next
+    void FUN_005a09e2(U32 area);
+    void FUN_005a0a3c(U32 condition);
+    void FUN_005a0ad5(U32 effect);
+    void FUN_005a0b2e(U32 object);
+    void FUN_005a0c5d(U32 trigger);
+    // deletes it, unless it's always there
+    bool FUN_005a0cb2(U32 area);
+    bool FUN_005a0d2b(U32 condition);
+    bool FUN_005a0da1(U32 effect);
+    bool FUN_005a0e1f(U32 object);                              // and its condition
+    bool FUN_005a0ed9(U32 trigger);
+    void FUN_005a0f46(U32 effect);                              // it no longer waits
+    // a copy at the end, with a name that says so
+    EESMArea *FUN_005a0ff9(U32 area);
+    EESMCondition *FUN_005a1144(U32 condition);
+    EESMEffect *FUN_005a1393(U32 effect);
+    EESMObject *FUN_005a1505(U32 object);
+    EESMTrigger *FUN_005a1764(U32 trigger);
+    // adds the names, with their IDs if mShowsIDs
+    void FUN_005a30c7(std::vector<UWideString> &names);         // areas without those that are always there
+    void FUN_005a3187(std::vector<UWideString> &names);         // areas
+    void FUN_005a3246(std::vector<UWideString> &names);         // conditions
+    void FUN_005a3406(std::vector<UWideString> &names);         // conditions without the first and the objects'
+    void FUN_005a34d6(std::vector<UWideString> &names);         // effects without the first
+    void FUN_005a3599(std::vector<UWideString> &names);         // effects
+    void FUN_005a365b(std::vector<UWideString> &names);         // objects without the first
+    void FUN_005a371b(std::vector<UWideString> &names);         // objects
+    void FUN_005a37da(std::vector<UWideString> &names);         // triggers
+    // changes places with the one before
+    void FUN_005a3c25(U32 area);
+    void FUN_005a3c59(U32 condition);
+    void FUN_005a3c8d(U32 effect);
+    void FUN_005a3cc1(U32 object);
+    void FUN_005a3dc7(U32 trigger);
     // the texts, as a file for who translates them
     S32 FUN_005a21c8(FSFileSpec &file);                         // writes it
     S32 FUN_005a3899(FSFileSpec &file, U32 version, bool isChecked);    // reads it; version 0 has other labels

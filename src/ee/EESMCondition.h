@@ -11,6 +11,18 @@
 
 class FSFile;
 
+// EESMCondition::mKind (our names)
+enum {
+    kConditionAlways,
+    kConditionObject,
+    kConditionQuantity,
+    kConditionTech,
+    kConditionTrigger,
+    kConditionDiplomacy,
+    kConditionTime,
+    kConditionChat
+};
+
 class EESMCondition {
 public:
     EESMCondition();

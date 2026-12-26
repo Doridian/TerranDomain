@@ -14,6 +14,12 @@ void *operator new[](size_t size);
 void operator delete[](void *memory);
 
 namespace std {
+struct nothrow_t {};
+extern __declspec(dllimport) const nothrow_t nothrow;
+}
+void *__cdecl operator new(size_t size, const std::nothrow_t &) throw();      // NULL when there is none
+
+namespace std {
 
 // what the library calls when its checks fail: a file, a line and the condition
 extern __declspec(dllimport) void (*gPointerToAssertFunction)(const char *, unsigned long, const char *);

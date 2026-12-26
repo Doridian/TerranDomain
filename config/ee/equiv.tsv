@@ -51,7 +51,6 @@
 0046cd18	EECPCivilizationManager::FUN_0046cd18	read	the end of the deque of farms is added up the other way round; otherwise the same instructions
 0046d77d	EECPCivilizationManager::FUN_0046d77d	read	two temporaries have each other's places on the stack; otherwise the same instructions
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	read	one push and one load are an instruction earlier around the call of FUN_005531a8; otherwise the same instructions
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed
 0046e817	EECPCivilizationManager::FUN_0046e817	read	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
 0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte
@@ -220,10 +219,18 @@
 0055c802	EEPlayer::FUN_0055c802	read	inlining: the original calls the table's vector_iterator operator+ and one end(), ours has them inline; the block for an improvement that can't go on stands elsewhere. Run by the replays
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
 0059fc5d	EEScenarioManager::~EEScenarioManager	tested	ours calls the destructor of the camera's place, which does nothing
+0059feb8	EEScenarioManager::FUN_0059feb8	tested	the map's constructor and vector's operator[] are inline in other places
+005a00ed	EEScenarioManager::FUN_005a00ed	tested	which of vector's operator[] are inline; the same calls
+005a046b	EEScenarioManager::FUN_005a046b	tested	the map's constructor is inline in ours, a call of 00506766 in the original
+005a0b2e	EEScenarioManager::FUN_005a0b2e	tested	which of vector's operator[] are inline where the conditions change places
+005a0ff9	EEScenarioManager::FUN_005a0ff9	tested	the order of a load and the increase of the last ID
+005a1505	EEScenarioManager::FUN_005a1505	tested	eax and ecx for each other around the number of objects
 005a18d0	EEScenarioManager::FUN_005a18d0	tested	vector's begin() and iterators are inline in one half and calls in the other, the other way round in the original
 005a1c33	EEScenarioManager::FUN_005a1c33	tested	the mouse's place is loaded and stored in another order, x and y as in the original
 005a1cda	EEScenarioManager::FUN_005a1cda	tested	a store of 0.0 a little earlier, and the order of two registers in an address
 005a1ed2	EEScenarioManager::FUN_005a1ed2	tested	the factors of one product in another order
+005a3246	EEScenarioManager::FUN_005a3246	tested	the object is looked up after the name's place in ours, before it in the original
+005a3cc1	EEScenarioManager::FUN_005a3cc1	tested	which of vector's operator[] are inline where the conditions change places
 005a3dfa	EEScenarioManager::Load	tested	the two halves of a delete that the failures share are at another place
 005a45ca	EEScenarioManager::FUN_005a45ca	tested	the first begin() is inline in ours and a call in the original
 005a4845	EEScenarioManager::FUN_005a4845	tested	vector's operator[] inline in ours where the original calls it, and the other way round

@@ -526,6 +526,325 @@ inline void sort(It first, It last, Less less)
     }
 }
 
+// the same places, by a comparison
+template <class It, class T, class Less, class Size>
+inline It LowerBound(It first, It last, const T &value, Less less, Size *)
+{
+    Size count = 0;
+    Distance(first, last, count);
+    for (; 0 < count;) {
+        Size half = count / 2;
+        It middle = first;
+        middle += half;
+        if (less(*middle, value)) {
+            first = ++middle;
+            count -= half + 1;
+        } else
+            count = half;
+    }
+    return first;
+}
+
+template <class It, class T, class Less>
+inline It lower_bound(It first, It last, const T &value, Less less)
+{
+    return LowerBound(first, last, value, less, (ptrdiff_t *)0);
+}
+
+template <class It, class T, class Less, class Size>
+inline It UpperBound(It first, It last, const T &value, Less less, Size *)
+{
+    Size count = 0;
+    Distance(first, last, count);
+    for (; 0 < count;) {
+        Size half = count / 2;
+        It middle = first;
+        middle += half;
+        if (!less(value, *middle)) {
+            first = ++middle;
+            count -= half + 1;
+        } else
+            count = half;
+    }
+    return first;
+}
+
+template <class It, class T, class Less>
+inline It upper_bound(It first, It last, const T &value, Less less)
+{
+    return UpperBound(first, last, value, less, (ptrdiff_t *)0);
+}
+
+// rotate: each value goes straight to its place, in as many rounds as the two parts' greatest common divisor
+template <class It, class Size, class T>
+inline void Rotate(It first, It middle, It last, Size *, T *)
+{
+    Size shift = middle - first;
+    Size count = last - first;
+    for (Size rest = shift; rest != 0;) {
+        Size next = count % rest;
+        count = rest;
+        rest = next;
+    }
+    if (count < last - first)
+        for (; 0 < count; --count) {
+            It start = first + count;
+            It to = start;
+            T value = *start;
+            It from = to + shift == last ? first : to + shift;
+            while (from != start) {
+                *to = *from;
+                to = from;
+                from = shift < last - from ? from + shift : first + (shift - (last - from));
+            }
+            *to = value;
+        }
+}
+
+template <class It>
+inline void Rotate(It first, It middle, It last, random_access_iterator_tag)
+{
+    Rotate(first, middle, last, (ptrdiff_t *)0, ValueType(first));
+}
+
+template <class It>
+inline void rotate(It first, It middle, It last)
+{
+    if (first != middle && middle != last)
+        Rotate(first, middle, last, IteratorCategory(first));
+}
+
+template <class T>
+inline void GiveBack(T *memory)
+{
+    operator delete(memory);
+}
+
+template <class T>
+inline void Destroy(T *made)
+{
+    made->~T();
+}
+
+// Writes into raw memory, as much of it as there was to be had. Copies write into the first one's.
+template <class T>
+class BufferIterator {
+public:
+    BufferIterator(ptrdiff_t count)
+    {
+        T *memory = 0;
+        for (; 0 < count; count /= 2)
+            if ((memory = (T *)operator new(count * sizeof(T), nothrow)) != 0)
+                break;
+        mBuffer.mFirst = memory;
+        mBuffer.mNext = memory;
+        mBuffer.mMade = memory;
+        mBuffer.mSize = count;
+        mShared = &mBuffer;
+    }
+    BufferIterator(const BufferIterator<T> &other)
+    {
+        mBuffer.mFirst = 0;
+        mBuffer.mNext = 0;
+        mBuffer.mMade = 0;
+        mBuffer.mSize = 0;
+        mShared = other.mShared;
+    }
+    ~BufferIterator()
+    {
+        if (mBuffer.mFirst != 0) {
+            for (T *made = mBuffer.mFirst; made != mBuffer.mMade; ++made)
+                Destroy(made);
+            GiveBack(mBuffer.mFirst);
+        }
+    }
+    BufferIterator<T> &operator=(const BufferIterator<T> &other)
+    {
+        mShared = other.mShared;
+        return *this;
+    }
+    BufferIterator<T> &operator=(const T &value)
+    {
+        if (mShared->mNext < mShared->mMade)
+            *mShared->mNext++ = value;
+        else {
+            new (mShared->mNext) T(value);
+            mShared->mMade = ++mShared->mNext;
+        }
+        return *this;
+    }
+    BufferIterator<T> &operator*() { return *this; }
+    BufferIterator<T> &operator++() { return *this; }
+    BufferIterator<T> &Restart()
+    {
+        mShared->mNext = mShared->mFirst;
+        return *this;
+    }
+    T *First() const { return mShared->mFirst; }
+    T *Last() const { return mShared->mNext; }
+    ptrdiff_t Size() const { return mShared->mSize; }
+
+private:
+    struct Buffer {
+        T *mFirst;
+        T *mNext;
+        T *mMade;                               // the end of those that have been values
+        ptrdiff_t mSize;
+    };
+    Buffer mBuffer;
+    Buffer *mShared;
+};
+
+template <class In, class In2, class Out, class Less>
+inline Out merge(In first, In last, In2 first2, In2 last2, Out to, Less less)
+{
+    for (; first != last && first2 != last2; ++to)
+        if (less(*first2, *first))
+            *to = *first2, ++first2;
+        else
+            *to = *first, ++first;
+    to = copy(first, last, to);
+    return copy(first2, last2, to);
+}
+
+template <class It, class It2, class Out, class Less>
+inline Out MergeBackward(It first, It last, It2 first2, It2 last2, Out to, Less less)
+{
+    for (;;)
+        if (first == last)
+            return copy_backward(first2, last2, to);
+        else if (first2 == last2)
+            return copy_backward(first, last, to);
+        else if (less(*--last2, *--last))
+            *--to = *last, ++last2;
+        else
+            *--to = *last2, ++last;
+}
+
+template <class It, class T, class Size>
+inline It BufferedRotate(It first, It middle, It last, Size left, Size right, BufferIterator<T> &buffer)
+{
+    if (left <= right && left <= buffer.Size()) {
+        copy(first, middle, buffer.Restart());
+        copy(middle, last, first);
+        return copy_backward(buffer.First(), buffer.Last(), last);
+    } else if (right <= buffer.Size()) {
+        copy(middle, last, buffer.Restart());
+        copy_backward(first, middle, last);
+        return copy(buffer.First(), buffer.Last(), first);
+    } else {
+        rotate(first, middle, last);
+        return first + right;
+    }
+}
+
+template <class It, class Size, class T, class Less>
+inline void BufferedMerge(It first, It middle, It last, Size left, Size right, BufferIterator<T> &buffer, Less less)
+{
+    if (left == 0 || right == 0)
+        ;
+    else if (left + right == 2) {
+        if (less(*middle, *first))
+            iter_swap(first, middle);
+    } else if (left <= right && left <= buffer.Size()) {
+        copy(first, middle, buffer.Restart());
+        merge(buffer.First(), buffer.Last(), middle, last, first, less);
+    } else if (right <= buffer.Size()) {
+        copy(middle, last, buffer.Restart());
+        MergeBackward(first, middle, buffer.First(), buffer.Last(), last, less);
+    } else {
+        It cut, cut2;
+        Size ofLeft, ofRight;
+        if (right < left) {
+            ofLeft = left / 2, ofRight = 0;
+            cut = first + ofLeft;
+            cut2 = lower_bound(middle, last, *cut, less);
+            Distance(middle, cut2, ofRight);
+        } else {
+            ofLeft = 0, ofRight = right / 2;
+            cut2 = middle + ofRight;
+            cut = upper_bound(first, middle, *cut2, less);
+            Distance(first, cut, ofLeft);
+        }
+        It newMiddle = BufferedRotate(cut, middle, cut2, left - ofLeft, ofRight, buffer);
+        BufferedMerge(first, cut, newMiddle, ofLeft, ofRight, buffer, less);
+        BufferedMerge(newMiddle, cut2, last, left - ofLeft, right - ofRight, buffer, less);
+    }
+}
+
+template <class It, class Out, class Size, class Less>
+inline void ChunkedMerge(It first, It last, Out to, Size chunk, Size count, Less less)
+{
+    for (; 2 * chunk <= count; count -= 2 * chunk) {
+        It second = first + chunk;
+        It next = second + chunk;
+        to = merge(first, second, second, next, to, less);
+        first = next;
+    }
+    if (count <= chunk)
+        copy(first, last, to);
+    else {
+        It second = first + chunk;
+        merge(first, second, second, last, to, less);
+    }
+}
+
+// chunks of 7, each sorted by insertion, and then merged there and back, twice as long each time
+enum { chunkSize = 7 };
+
+template <class It, class Size, class T, class Less>
+inline void ChunkedMergeSort(It first, It last, Size count, BufferIterator<T> &buffer, Less less)
+{
+    It from = first;
+    for (Size left = count; chunkSize <= left; left -= chunkSize) {
+        It next = from + chunkSize;
+        InsertionSort(from, next, less);
+        from = next;
+    }
+    InsertionSort(from, last, less);
+    for (Size chunk = chunkSize; chunk < count;) {
+        ChunkedMerge(first, last, buffer.Restart(), chunk, count, less);
+        ChunkedMerge(buffer.First(), buffer.Last(), first, chunk *= 2, count, less);
+        chunk *= 2;
+    }
+}
+
+template <class It, class Size, class T, class Less>
+inline void BufferedMergeSort(It first, It last, Size count, BufferIterator<T> &buffer, Less less)
+{
+    if (count <= sortedAtOnce)
+        InsertionSort(first, last, less);
+    else {
+        Size half = (count + 1) / 2;
+        It middle = first + half;
+        if (half <= buffer.Size()) {
+            ChunkedMergeSort(first, middle, half, buffer, less);
+            ChunkedMergeSort(middle, last, count - half, buffer, less);
+        } else {
+            BufferedMergeSort(first, middle, half, buffer, less);
+            BufferedMergeSort(middle, last, count - half, buffer, less);
+        }
+        BufferedMerge(first, middle, last, half, count - half, buffer, less);
+    }
+}
+
+template <class It, class Size, class T, class Less>
+inline void StableSort(It first, It last, Size *, T *, Less less)
+{
+    Size count = 0;
+    Distance(first, last, count);
+    BufferIterator<T> buffer(count);
+    BufferedMergeSort(first, last, count, buffer, less);
+}
+
+// equal ones stay in their order
+template <class It, class Less>
+inline void stable_sort(It first, It last, Less less)
+{
+    if (first != last)
+        StableSort(first, last, (ptrdiff_t *)0, ValueType(first), less);
+}
+
 }
 
 #endif

@@ -16,18 +16,6 @@
 // spend the inliner's budget (docs/GAMECODE.md)
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
-// EESMCondition::mKind (our names)
-enum {
-    kConditionAlways,
-    kConditionObject,
-    kConditionQuantity,
-    kConditionTech,
-    kConditionTrigger,
-    kConditionDiplomacy,
-    kConditionTime,
-    kConditionChat
-};
-
 EESMCondition::EESMCondition()
 {
     {

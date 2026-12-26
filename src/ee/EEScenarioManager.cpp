@@ -1,5 +1,4 @@
 // "Scenario Manager\EEScenarioManager.cpp" by the order of .text; the name is the class's.
-// Not all of it is written yet: loading and saving, and what the scenario editor calls.
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EEScenarioManager.h"
 
@@ -63,6 +62,10 @@ const U32 kNameNoEffect = 13005;
 const U32 kNameOffTheMap = 13006;
 const U32 kNameAnywhere = 13007;
 
+// added to a name: that it is a copy, that the condition is an object's
+const U32 kNameCopy = 13002;
+const U32 kNameExists = 13003;
+
 // what is wrong with a file of texts, the same (our names)
 const U32 kTextNoLabel = 10027;
 const U32 kTextNoEffect = 10028;
@@ -74,7 +77,6 @@ const U32 kTextConditionRenamed = 10055;
 const U32 kTextNoPlayer = 10056;
 
 const U32 kNamesObject = 10;        // an effect's mObjectAction
-const U32 kConditionChat = 7;       // a condition's mKind
 
 bool FUN_0053db96();                                                 // a setting of whoever loads the game
 
@@ -260,7 +262,7 @@ void EEScenarioManager::FUN_0059fe52(U32 effect, U32 due, bool isCinematic)
     pending.mDue = due;
     pending.mIsCinematic = isCinematic;
     mPending.push_back(pending);
-    std::sort(mPending.begin(), mPending.end(), EESMPendingOrder());
+    std::stable_sort(mPending.begin(), mPending.end(), EESMPendingOrder());
 }
 
 FSPersistent *EEScenarioManager::CreateDefault() const
@@ -268,9 +270,448 @@ FSPersistent *EEScenarioManager::CreateDefault() const
     return new EEScenarioManager;
 }
 
+// by name
+struct EESMNameOrder {
+    bool operator()(const EESMArea *left, const EESMArea *right) const { return left->mName < right->mName; }
+    bool operator()(const EESMCondition *left, const EESMCondition *right) const { return left->mName < right->mName; }
+    bool operator()(const EESMEffect *left, const EESMEffect *right) const { return left->mName < right->mName; }
+    bool operator()(const EESMObject *left, const EESMObject *right) const { return left->mName < right->mName; }
+    bool operator()(const EESMTrigger *left, const EESMTrigger *right) const { return left->mName < right->mName; }
+};
+
+// where each has gone: from its place before to the one it has now
+#define FIND_PLACES(places, before, now, first)                 \
+    for (i = first; i < (now).size(); i++)                      \
+        for (U32 j = 0; j < (before).size(); j++)               \
+            if ((before)[j] == (now)[i]) {                      \
+                (places).insert(std::pair<const U32, U32>(j, i));   \
+                break;                                          \
+            }
+
+// the first condition of an object
+#define FIND_OBJECTS_CONDITION(place)                           \
+    for (place = 0; place < mConditions.size(); place++)        \
+        if (mConditions[place]->mKind == kConditionObject)      \
+            break
+
+void EEScenarioManager::FUN_0059feb8()
+{
+    std::vector<EESMArea *> before(mAreas);
+    std::map<U32, U32> places;
+    U32 i;
+    SPEND4(mConditions);
+
+    std::stable_sort(mAreas.begin() + 2, mAreas.end(), EESMNameOrder());
+    FIND_PLACES(places, before, mAreas, 0);
+    FUN_005a2f27(places);
+}
+
+void EEScenarioManager::FUN_0059ff9d()
+{
+    std::vector<EESMCondition *> before(mConditions);
+    std::map<U32, U32> places;
+    U32 i;
+    mConditions.size(), mConditions.size(), mConditions.size();
+
+    FIND_OBJECTS_CONDITION(i);
+    std::stable_sort(mConditions.begin() + 1, mConditions.end() - (mConditions.size() - i), EESMNameOrder());
+    FIND_PLACES(places, before, mConditions, 0);
+    FUN_005a2b0d(places);
+}
+
+void EEScenarioManager::FUN_005a00ed()
+{
+    std::vector<EESMEffect *> before(mEffects);
+    std::map<U32, U32> places;
+    U32 i;
+
+    std::stable_sort(mEffects.begin() + 1, mEffects.end(), EESMNameOrder());
+    FIND_PLACES(places, before, mEffects, 1);
+    FUN_005a2c1f(places);
+}
+
+void EEScenarioManager::FUN_005a0213()
+{
+    std::vector<EESMObject *> before(mObjects);
+    std::vector<EESMCondition *> conditionsBefore(mConditions);
+    std::map<U32, U32> places;
+    U32 i;
+
+    std::stable_sort(mObjects.begin() + 1, mObjects.end(), EESMNameOrder());
+    FIND_OBJECTS_CONDITION(i);
+    std::stable_sort(mConditions.begin() + i, mConditions.end(), EESMNameOrder());
+    FIND_PLACES(places, before, mObjects, 1);
+    FUN_005a2d8d(places);
+    places.clear();
+    FIND_PLACES(places, conditionsBefore, mConditions, 1);
+    FUN_005a2b0d(places);
+    SPEND4(mConditions), mConditions.size();
+}
+
+void EEScenarioManager::FUN_005a046b()
+{
+    std::vector<EESMTrigger *> before(mTriggers);
+    std::map<U32, U32> places;
+    U32 i;
+
+    std::stable_sort(mTriggers.begin(), mTriggers.end(), EESMNameOrder());
+    FIND_PLACES(places, before, mTriggers, 0);
+    FUN_005a2a1b(places);
+}
+
+EESMArea *EEScenarioManager::FUN_005a0543()
+{
+    UWideString name;
+
+    sprintf(name, "<Area%d>", mLastAreaID++);
+    EESMArea *area = new EESMArea;
+    area->mName = name;
+    area->mID = mLastAreaID;
+    mAreas.push_back(area);
+    return area;
+}
+
+EESMCondition *EEScenarioManager::FUN_005a05c9()
+{
+    std::vector<EESMCondition *> before(mConditions);
+    std::map<U32, U32> places;
+    UWideString name;
+    U32 i;
+
+    FIND_OBJECTS_CONDITION(i);
+    sprintf(name, "<Condition%d>", mLastConditionID++);
+    EESMCondition *condition = new EESMCondition;
+    condition->mName = name;
+    condition->mID = mLastConditionID;
+    mConditions.insert(mConditions.begin() + i, condition);
+    FIND_PLACES(places, before, mConditions, 0);
+    FUN_005a2b0d(places);
+    SPEND4(mConditions);
+    return condition;
+}
+
+EESMEffect *EEScenarioManager::FUN_005a0793()
+{
+    UWideString name;
+
+    sprintf(name, "<Effect%d>", mLastEffectID++);
+    EESMEffect *effect = new EESMEffect;
+    effect->mName = name;
+    effect->mID = mLastEffectID;
+    mEffects.push_back(effect);
+    return effect;
+}
+
+EESMObject *EEScenarioManager::FUN_005a081f()
+{
+    UWideString name;
+    UWideString exists;
+
+    EESMObject *object = new EESMObject;
+    object->mID = ++mLastObjectID;
+    mObjects.push_back(object);
+    if (mObjects.size() > 1) {
+        EESMCondition *condition = new EESMCondition;
+        mConditions.push_back(condition);
+        mLastConditionID++;
+        gResource->GetString(kNameExists, exists);
+        sprintf(name, "<%d:%s %s>", mLastConditionID, (const char *)object->mName, (const char *)exists);
+        condition->mName = name;
+        condition->mID = mLastConditionID;
+        condition->mKind = kConditionObject;
+        condition->mObject = mObjects.size() - 1;
+    }
+    return object;
+}
+
+EESMTrigger *EEScenarioManager::FUN_005a095c()
+{
+    UWideString name;
+
+    sprintf(name, "<Trigger%d>", mLastTriggerID++);
+    EESMTrigger *trigger = new EESMTrigger;
+    trigger->mName = name;
+    trigger->mID = mLastTriggerID;
+    mTriggers.push_back(trigger);
+    return trigger;
+}
+
+void EEScenarioManager::FUN_005a09e2(U32 area)
+{
+    EESMArea *moved = mAreas[area];
+
+    if (area > 1 && area != mAreas.size() - 1) {
+        mAreas[area] = mAreas[area + 1];
+        mAreas[area + 1] = moved;
+        FUN_005a2e70(area, area + 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a0a3c(U32 condition)
+{
+    EESMCondition *moved = mConditions[condition];
+    U32 i;
+
+    FIND_OBJECTS_CONDITION(i);
+    if (condition > 0 && condition < i && condition < mConditions.size() - 1) {
+        mConditions[condition] = mConditions[condition + 1];
+        mConditions[condition + 1] = moved;
+        FUN_005a2ac8(condition, condition + 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a0ad5(U32 effect)
+{
+    EESMEffect *moved = mEffects[effect];
+
+    if (effect > 0 && effect != mEffects.size() - 1) {
+        mEffects[effect] = mEffects[effect + 1];
+        mEffects[effect + 1] = moved;
+        FUN_005a2b4e(effect, effect + 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a0b2e(U32 object)
+{
+    EESMObject *moved = mObjects[object];
+    mConditions.size(), mConditions.size();
+
+    if (object > 0 && object != mObjects.size() - 1) {
+        mObjects[object] = mObjects[object + 1];
+        mObjects[object + 1] = moved;
+        for (U32 i = 1; i < mConditions.size(); i++) {
+            EESMCondition *condition = mConditions[i];
+            if (condition->mKind == kConditionObject && condition->mObject == object) {
+                mConditions[i] = mConditions[i + 1];
+                mConditions[i + 1] = condition;
+                FUN_005a2ac8(i, i + 1);
+                break;
+            }
+        }
+        FUN_005a2c9e(object, object + 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a0c5d(U32 trigger)
+{
+    EESMTrigger *moved = mTriggers[trigger];
+
+    if (trigger != mTriggers.size() - 1) {
+        mTriggers[trigger] = mTriggers[trigger + 1];
+        mTriggers[trigger + 1] = moved;
+        FUN_005a2964(trigger, trigger + 1);
+    }
+}
+
+bool EEScenarioManager::FUN_005a0cb2(U32 area)
+{
+    if (area >= 2) {
+        EESMArea *gone = FUN_0056dfb7(area);
+        mAreas.erase(mAreas.begin() + area);
+        delete gone;
+        FUN_005a2e70(area, (U32)-1);
+        return true;
+    }
+    return false;
+}
+
+bool EEScenarioManager::FUN_005a0d2b(U32 condition)
+{
+    bool result = false;
+
+    if (condition != 0) {
+        EESMCondition *gone = FUN_0056d186(condition);
+        mConditions.erase(mConditions.begin() + condition);
+        delete gone;
+        FUN_005a2ac8(condition, (U32)-1);
+        result = true;
+    }
+    return result;
+}
+
+bool EEScenarioManager::FUN_005a0da1(U32 effect)
+{
+    bool result = false;
+
+    if (effect != 0) {
+        EESMEffect *gone = FUN_00573183(effect);
+        FUN_005a0f46(effect);
+        mEffects.erase(mEffects.begin() + effect);
+        delete gone;
+        FUN_005a2b4e(effect, (U32)-1);
+        result = true;
+    }
+    return result;
+}
+
+bool EEScenarioManager::FUN_005a0e1f(U32 object)
+{
+    bool result = true;
+
+    if (object > 0) {
+        EESMObject *gone = FUN_00579460(object);
+        mObjects.erase(mObjects.begin() + object);
+        delete gone;
+        for (U32 i = 1; i < mConditions.size(); i++)
+            if (mConditions[i]->mKind == kConditionObject && mConditions[i]->mObject == object) {
+                FUN_005a0d2b(i);
+                break;
+            }
+        FUN_005a2c9e(object, (U32)-1);
+    } else {
+        result = false;
+    }
+    return result;
+}
+
+bool EEScenarioManager::FUN_005a0ed9(U32 trigger)
+{
+    EESMTrigger *gone = FUN_0057ed54(trigger);
+
+    mTriggers.erase(mTriggers.begin() + trigger);
+    delete gone;
+    FUN_005a2964(trigger, (U32)-1);
+    return true;
+}
+
+void EEScenarioManager::FUN_005a0f46(U32 effect)
+{
+    for (U32 i = 0; i < mPending.size(); i++)
+        if (mPending[i].mEffect == effect) {
+            mPending.erase(mPending.begin() + i);
+            i--;
+        }
+}
+
 void EEScenarioManager::FUN_005a0fbd(U32 place)
 {
     mPending.erase(mPending.begin() + place);
+}
+
+// a name without the brackets that the editor gives a new one
+#define DROP_BRACKETS(name)                                     \
+    if ((name).GetLength() > 2 && (name)[0] == '<') {           \
+        name = (const char *)_mbsninc((const unsigned char *)(const char *)(name), 1); \
+        if ((name)[(int)(name).GetLength() - 1] == '>')              \
+            (name).CopyString(name, (name).GetLength() - 1);    \
+    }
+
+EESMArea *EEScenarioManager::FUN_005a0ff9(U32 area)
+{
+    UWideString name;
+    UWideString old;
+
+    old = mAreas[area]->mName;
+    DROP_BRACKETS(old);
+    UWideString isCopy;
+    gResource->GetString(kNameCopy, isCopy);
+    sprintf(name, "<%s_%s>", (const char *)old, (const char *)isCopy);
+    EESMArea *copy = new EESMArea;
+    copy->FUN_005a9ffe(mAreas[area]);
+    copy->mName = name;
+    copy->mID = ++mLastAreaID;
+    mLastAreaID++;
+    mAreas.push_back(copy);
+    mAreas.size();
+    return copy;
+}
+
+EESMCondition *EEScenarioManager::FUN_005a1144(U32 condition)
+{
+    std::vector<EESMCondition *> before(mConditions);
+    std::map<U32, U32> places;
+    UWideString name;
+    UWideString old;
+    U32 place;
+    U32 i;
+    SPEND4(mConditions), SPEND4(mConditions), mConditions.size();
+
+    FIND_OBJECTS_CONDITION(place);
+    old = mConditions[condition]->mName;
+    DROP_BRACKETS(old);
+    UWideString isCopy;
+    gResource->GetString(kNameCopy, isCopy);
+    sprintf(name, "<%s_%s>", (const char *)old, (const char *)isCopy);
+    EESMCondition *copy = new EESMCondition;
+    copy->FUN_005aa733(mConditions[condition]);
+    copy->mName = name;
+    copy->mID = ++mLastConditionID;
+    mConditions.insert(mConditions.begin() + place, copy);
+    FIND_PLACES(places, before, mConditions, 0);
+    FUN_005a2b0d(places);
+    return copy;
+}
+
+EESMEffect *EEScenarioManager::FUN_005a1393(U32 effect)
+{
+    UWideString name;
+    UWideString old;
+
+    old = mEffects[effect]->mName;
+    old = mEffects[effect]->mName;
+    DROP_BRACKETS(old);
+    UWideString isCopy;
+    gResource->GetString(kNameCopy, isCopy);
+    sprintf(name, "<%s_%s>", (const char *)old, (const char *)isCopy);
+    EESMEffect *copy = new EESMEffect;
+    copy->FUN_005ac31b(mEffects[effect]);
+    copy->mName = name;
+    copy->mID = ++mLastEffectID;
+    mEffects.push_back(copy);
+    return copy;
+}
+
+EESMObject *EEScenarioManager::FUN_005a1505(U32 object)
+{
+    UWideString name;
+    UWideString old;
+    UWideString inside;
+
+    old = mObjects[object]->mName;
+    old = mObjects[object]->mName;
+    UWideString isCopy;
+    gResource->GetString(kNameCopy, isCopy);
+    if (old.GetLength() > 2 && old[0] == '<') {
+        inside = (const char *)_mbsninc((const unsigned char *)(const char *)old, 1);
+        if (inside[(int)inside.GetLength() - 1] == '>')
+            old.CopyString(inside, inside.GetLength() - 1);
+        sprintf(name, "<%s_%s>", (const char *)old, (const char *)isCopy);
+    } else {
+        sprintf(name, "%s_%s", (const char *)old, (const char *)isCopy);
+    }
+    EESMObject *copy = new EESMObject;
+    copy->FUN_005b5bdc(mObjects[object]);
+    copy->FUN_005b8f23(name);
+    copy->mID = ++mLastObjectID;
+    mObjects.push_back(copy);
+    EESMCondition *condition = new EESMCondition;
+    mConditions.push_back(condition);
+    UWideString exists;
+    gResource->GetString(kNameExists, exists);
+    condition->mName = copy->mName + " " + exists;
+    condition->mKind = kConditionObject;
+    condition->mObject = mObjects.size() - 1;
+    condition->mID = ++mLastConditionID;
+    return copy;
+}
+
+EESMTrigger *EEScenarioManager::FUN_005a1764(U32 trigger)
+{
+    UWideString name;
+    UWideString old;
+
+    old = mTriggers[trigger]->mName;
+    old = mTriggers[trigger]->mName;
+    DROP_BRACKETS(old);
+    UWideString isCopy;
+    gResource->GetString(kNameCopy, isCopy);
+    sprintf(name, "<%s_%s>", (const char *)old, (const char *)isCopy);
+    EESMTrigger *copy = new EESMTrigger;
+    copy->FUN_005b9261(mTriggers[trigger]);
+    copy->mName = name;
+    copy->mID = ++mLastTriggerID;
+    mTriggers.push_back(copy);
+    return copy;
 }
 
 void EEScenarioManager::FUN_005a18d0()
@@ -290,7 +731,7 @@ void EEScenarioManager::FUN_005a18d0()
             mPending[i].mIsDone = true;
         }
     }
-    std::sort(mPending.begin(), mPending.end(), EESMPendingOrder());
+    std::stable_sort(mPending.begin(), mPending.end(), EESMPendingOrder());
     for (U32 j = 0; j < mTriggers.size(); j++) {
         if (!FUN_0057ed54(j)->mUnknown5b && FUN_0057ed54(j)->mHoldSeconds > 0) {
             U32 since = FUN_0057ed54(j)->mTrueSince;
@@ -814,6 +1255,153 @@ U32 EEScenarioManager::FUN_005a3094(const EESMObject *object)
             return i;
     }
     return -1;
+}
+
+// what the editor shows of an item: its name, perhaps after its ID
+#define ADD_NAME(items, i)                                      \
+    if (mShowsIDs)                                              \
+        sprintf(id, "[%d]", (items)[i]->mID);                   \
+    name = (const char *)(id + (const char *)(items)[i]->mName);    \
+    names.push_back(name)
+
+#define ADD_NAMES(items, first)                                 \
+    UWideString name;                                           \
+    UString id;                                                 \
+    U32 count = (items).size();                                 \
+    for (U32 i = first; i < count; i++) {                       \
+        ADD_NAME(items, i);                                     \
+    }
+
+void EEScenarioManager::FUN_005a30c7(std::vector<UWideString> &names)
+{
+    ADD_NAMES(mAreas, 2);
+}
+
+void EEScenarioManager::FUN_005a3187(std::vector<UWideString> &names)
+{
+    ADD_NAMES(mAreas, 0);
+}
+
+void EEScenarioManager::FUN_005a3246(std::vector<UWideString> &names)
+{
+    UWideString name;
+    UString id;
+    U32 count = mConditions.size();
+    mConditions.size(), mConditions.size(), mConditions.size();
+
+    for (U32 i = 0; i < count; i++) {
+        if (mShowsIDs)
+            sprintf(id, "[%d]", mConditions[i]->mID);
+        if (mConditions[i]->mKind == kConditionObject) {
+            UWideString open("<");
+            mConditions[i]->mName = open + FUN_00579460(mConditions[i]->mObject)->mName + " Exists>";
+        }
+        name = (const char *)(id + (const char *)mConditions[i]->mName);
+        names.push_back(name);
+    }
+}
+
+void EEScenarioManager::FUN_005a3406(std::vector<UWideString> &names)
+{
+    UWideString name;
+    UString id;
+    U32 count = mConditions.size();
+
+    for (U32 i = 1; i < count; i++) {
+        if (mConditions[i]->mKind != kConditionObject) {
+            ADD_NAME(mConditions, i);
+        }
+    }
+}
+
+void EEScenarioManager::FUN_005a34d6(std::vector<UWideString> &names)
+{
+    ADD_NAMES(mEffects, 1);
+}
+
+void EEScenarioManager::FUN_005a3599(std::vector<UWideString> &names)
+{
+    ADD_NAMES(mEffects, 0);
+}
+
+void EEScenarioManager::FUN_005a365b(std::vector<UWideString> &names)
+{
+    ADD_NAMES(mObjects, 1);
+}
+
+void EEScenarioManager::FUN_005a371b(std::vector<UWideString> &names)
+{
+    ADD_NAMES(mObjects, 0);
+}
+
+void EEScenarioManager::FUN_005a37da(std::vector<UWideString> &names)
+{
+    ADD_NAMES(mTriggers, 0);
+}
+
+void EEScenarioManager::FUN_005a3c25(U32 area)
+{
+    EESMArea *moved = mAreas[area];
+
+    if (area > 2) {
+        mAreas[area] = mAreas[area - 1];
+        mAreas[area - 1] = moved;
+        FUN_005a2e70(area, area - 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a3c59(U32 condition)
+{
+    EESMCondition *moved = mConditions[condition];
+
+    if (condition > 1) {
+        mConditions[condition] = mConditions[condition - 1];
+        mConditions[condition - 1] = moved;
+        FUN_005a2ac8(condition, condition - 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a3c8d(U32 effect)
+{
+    EESMEffect *moved = mEffects[effect];
+
+    if (effect > 1) {
+        mEffects[effect] = mEffects[effect - 1];
+        mEffects[effect - 1] = moved;
+        FUN_005a2b4e(effect, effect - 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a3cc1(U32 object)
+{
+    EESMObject *moved = mObjects[object];
+    SPEND4(mConditions);
+
+    if (object > 1) {
+        mObjects[object] = mObjects[object - 1];
+        mObjects[object - 1] = moved;
+        for (U32 i = 1; i < mConditions.size(); i++) {
+            EESMCondition *condition = mConditions[i];
+            if (condition->mKind == kConditionObject && condition->mObject == object) {
+                mConditions[i] = mConditions[i - 1];
+                mConditions[i - 1] = condition;
+                FUN_005a2ac8(i, i - 1);
+                break;
+            }
+        }
+        FUN_005a2c9e(object, object - 1);
+    }
+}
+
+void EEScenarioManager::FUN_005a3dc7(U32 trigger)
+{
+    EESMTrigger *moved = mTriggers[trigger];
+
+    if (trigger != 0) {
+        mTriggers[trigger] = mTriggers[trigger - 1];
+        mTriggers[trigger - 1] = moved;
+        FUN_005a2964(trigger, trigger - 1);
+    }
 }
 
 S32 EEScenarioManager::Load(U32 major, U32 minor, FSFile *file)

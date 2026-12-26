@@ -699,7 +699,7 @@
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	equiv	
 0046df6b	EECPCivilizationManager::FUN_0046df6b	match	
 0046e012	EECPCivilizationManager::FUN_0046e012	match	
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	equiv	
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	match	
 0046e246	EECPCivilizationManager::FUN_0046e246	match	
 0046e2c7	EECPCivilizationManager::Update	match	
 0046e51e	EECPCivilizationManager::FUN_0046e51e	match	
@@ -2832,8 +2832,34 @@
 0059fdf2	EEScenarioManager::FUN_0059fdf2	match	
 0059fe04	EEScenarioManager::FUN_0059fe04	match	
 0059fe52	EEScenarioManager::FUN_0059fe52	match	
+0059feb8	EEScenarioManager::FUN_0059feb8	equiv	
+0059ff9d	EEScenarioManager::FUN_0059ff9d	match	
+005a00ed	EEScenarioManager::FUN_005a00ed	equiv	
+005a0213	EEScenarioManager::FUN_005a0213	match	
+005a046b	EEScenarioManager::FUN_005a046b	equiv	
+005a0543	EEScenarioManager::FUN_005a0543	match	
+005a05c9	EEScenarioManager::FUN_005a05c9	match	
 005a0779	EEScenarioManager::CreateDefault	match	
+005a0793	EEScenarioManager::FUN_005a0793	match	
+005a081f	EEScenarioManager::FUN_005a081f	match	
+005a095c	EEScenarioManager::FUN_005a095c	match	
+005a09e2	EEScenarioManager::FUN_005a09e2	match	
+005a0a3c	EEScenarioManager::FUN_005a0a3c	match	
+005a0ad5	EEScenarioManager::FUN_005a0ad5	match	
+005a0b2e	EEScenarioManager::FUN_005a0b2e	equiv	
+005a0c5d	EEScenarioManager::FUN_005a0c5d	match	
+005a0cb2	EEScenarioManager::FUN_005a0cb2	match	
+005a0d2b	EEScenarioManager::FUN_005a0d2b	match	
+005a0da1	EEScenarioManager::FUN_005a0da1	match	
+005a0e1f	EEScenarioManager::FUN_005a0e1f	match	
+005a0ed9	EEScenarioManager::FUN_005a0ed9	match	
+005a0f46	EEScenarioManager::FUN_005a0f46	match	
 005a0fbd	EEScenarioManager::FUN_005a0fbd	match	
+005a0ff9	EEScenarioManager::FUN_005a0ff9	equiv	
+005a1144	EEScenarioManager::FUN_005a1144	match	
+005a1393	EEScenarioManager::FUN_005a1393	match	
+005a1505	EEScenarioManager::FUN_005a1505	equiv	
+005a1764	EEScenarioManager::FUN_005a1764	match	
 005a18d0	EEScenarioManager::FUN_005a18d0	equiv	
 005a1c33	EEScenarioManager::FUN_005a1c33	equiv	
 005a1cda	EEScenarioManager::FUN_005a1cda	equiv	
@@ -2856,7 +2882,21 @@
 005a3019	EEScenarioManager::FUN_005a3019	match	
 005a3055	EEScenarioManager::FUN_005a3055	match	
 005a3094	EEScenarioManager::FUN_005a3094	match	
+005a30c7	EEScenarioManager::FUN_005a30c7	match	
+005a3187	EEScenarioManager::FUN_005a3187	match	
+005a3246	EEScenarioManager::FUN_005a3246	equiv	
+005a3406	EEScenarioManager::FUN_005a3406	match	
+005a34d6	EEScenarioManager::FUN_005a34d6	match	
+005a3599	EEScenarioManager::FUN_005a3599	match	
+005a365b	EEScenarioManager::FUN_005a365b	match	
+005a371b	EEScenarioManager::FUN_005a371b	match	
+005a37da	EEScenarioManager::FUN_005a37da	match	
 005a3899	EEScenarioManager::FUN_005a3899	match	
+005a3c25	EEScenarioManager::FUN_005a3c25	match	
+005a3c59	EEScenarioManager::FUN_005a3c59	match	
+005a3c8d	EEScenarioManager::FUN_005a3c8d	match	
+005a3cc1	EEScenarioManager::FUN_005a3cc1	equiv	
+005a3dc7	EEScenarioManager::FUN_005a3dc7	match	
 005a3dfa	EEScenarioManager::Load	equiv	
 005a437b	EEScenarioManager::FUN_005a437b	match	
 005a43eb	EEScenarioManager::FUN_005a43eb	match	
@@ -2867,9 +2907,89 @@
 005a4aca	EEScenarioManager::Save	equiv	
 005a4f23	EEScenarioManager::FUN_005a4f23	equiv	
 005a506b	EEScenarioManager::FUN_005a506b	equiv	
+005a5402	std::vector<EESMTrigger *, std::allocator<EESMTrigger *> >::push_back	match	
+005a542e	std::vector<EESMCondition *, std::allocator<EESMCondition *> >::push_back	match	
+005a545a	std::vector<EESMEffect *, std::allocator<EESMEffect *> >::push_back	match	
+005a54e7	std::vector<EESMObject *, std::allocator<EESMObject *> >::push_back	match	
+005a5513	std::vector<EESMArea *, std::allocator<EESMArea *> >::push_back	match	
+005a553f	std::vector<EESMDialogMessage, std::allocator<EESMDialogMessage> >::push_back	match	
+005a55f2	std::vector<EESMPendingEffect, std::allocator<EESMPendingEffect> >::push_back	match	
+005a561e	std::vector<EESMPendingEffect, std::allocator<EESMPendingEffect> >::erase	match	
+005a567f	std::vector<EESMDialogMessage, std::allocator<EESMDialogMessage> >::insert	match	
+005a56cf	std::vector<EESMDialogMessage, std::allocator<EESMDialogMessage> >::Buy	match	
+005a5a96	DeleteAll	match	
+005a5ad3	DeleteAll	match	
+005a5b10	DeleteAll	match	
+005a5b4d	DeleteAll	match	
+005a5b7d	DeleteAll	match	
+005a5bba	std::stable_sort	match	
+005a5bee	std::stable_sort	match	
+005a5c22	std::stable_sort	match	
+005a5c56	std::stable_sort	match	
+005a5c8a	std::stable_sort	match	
+005a5cbe	std::stable_sort	match	
+005a5fda	std::StableSort	match	
+005a6047	std::StableSort	match	
+005a60b4	std::StableSort	match	
+005a6121	std::StableSort	match	
+005a618e	std::StableSort	match	
+005a61fb	std::StableSort	match	
+005a628c	std::BufferIterator<EESMPendingEffect>::BufferIterator<EESMPendingEffect>	match	
+005a632f	std::Distance	match	
+005a635a	std::BufferedMergeSort	match	
+005a6473	std::BufferedMergeSort	match	
+005a6589	std::BufferedMergeSort	match	
+005a669f	std::BufferedMergeSort	match	
+005a67b5	std::BufferedMergeSort	match	
+005a68cb	std::BufferedMergeSort	match	
+005a69e1	std::Distance	match	
+005a69f6	std::InsertionSort	match	
+005a6a1f	std::ChunkedMergeSort	match	
+005a6b06	std::BufferedMerge	match	
+005a6e3f	std::BufferedMerge	match	
+005a7165	std::BufferedMerge	match	
+005a748b	std::InsertionSort	match	
+005a74b4	std::ChunkedMergeSort	match	
+005a759b	std::BufferedMerge	match	
+005a78ea	std::BufferedMerge	match	
+005a7cf7	std::BufferedMerge	match	
+005a8051	std::InsertionSort	match	
+005a80fb	std::vector_iterator<EESMPendingEffect, EESMPendingEffect *, EESMPendingEffect &>::operator++	match	
+005a8101	std::ChunkedMerge	match	
+005a8245	std::ChunkedMerge	match	
+005a82f2	std::copy	match	
+005a832f	std::merge	match	
+005a83cc	std::MergeBackward	match	
+005a847a	std::lower_bound	match	
+005a84b2	std::upper_bound	match	
+005a84ea	std::BufferedRotate	match	
+005a873b	std::vector_iterator<EEUnit *, EEUnit **, EEUnit *&>::operator++	match	
+005a892a	std::InsertionSort	match	
+005a89d6	std::ChunkedMerge	match	
+005a8b12	std::ChunkedMerge	match	
+005a8baa	std::merge	match	
+005a8c40	std::MergeBackward	match	
+005a8ceb	std::lower_bound	match	
+005a8d23	std::upper_bound	match	
+005a90d6	std::BufferIterator<EESMPendingEffect>::operator=	match	
+005a9115	std::BufferIterator<EESMEffect *>::operator=	match	
+005a9152	std::InsertUnguarded	match	
+005a9192	std::merge	match	
+005a9272	std::merge	match	
+005a932b	std::LowerBound	match	
+005a93b0	std::UpperBound	match	
+005a9435	std::rotate	match	
+005a9554	std::InsertUnguarded	match	
+005a959f	std::merge	match	
+005a9681	std::merge	match	
+005a9701	std::LowerBound	match	
+005a9782	std::UpperBound	match	
+005a9a26	std::Rotate	match	
+005a9a8e	std::Rotate	match	
 005a9c00	EEComplexDoppelganger::FUN_005a9c00	match	
 005a9cdb	EEScenarioManager::FUN_005a9cdb	match	
 005a9d1b	FUN_005a9d1b	match	
+005a9d66	std::vector_iterator<GE3DPoint, GE3DPoint *, GE3DPoint &>::operator+	match	
 005a9d7b	EESMArea::EESMArea	match	
 005a9df8	EESMArea::~EESMArea	match	
 005a9e1d	EESMArea::FUN_005a9e1d	match	
@@ -2921,8 +3041,21 @@
 005b1b4c	EESMEffect::FUN_005b1b4c	equiv	
 005b1f5b	EESMEffect::FUN_005b1f5b	equiv	
 005b32cb	EESMEffect::FUN_005b32cb	equiv	
+005b411b	std::sort	match	
+005b4205	std::InsertionSort	match	
+005b422e	std::Sort	match	
+005b4301	std::InsertAllUnguarded	match	
+005b4352	std::InsertionSort	match	
+005b43ef	std::make_heap	match	
+005b4429	std::sort_heap	match	
+005b446a	std::Partition	match	
+005b458a	std::InsertUnguarded	match	
+005b476e	EEUnitClass::GetIndex	match	
 005b4775	EEUnitClassUpgrade::FUN_005b4775	match	
+005b4790	EEPlayer::GetUpgrade	match	
+005b47a4	EEUnit::GetUpgrade	match	
 005b47a8	EEScenarioManager::FUN_005b47a8	match	
+005b47c1	EEWorld::GetPlayer	match	
 005b47cc	EEComputerPlayer::FUN_005b47cc	match	
 005b480b	EEComputerPlayer::FUN_005b480b	match	
 005b484a	EEComputerPlayer::FUN_005b484a	match	

@@ -371,6 +371,100 @@
 00547e87	func	??0EEMLoadOrSaveGame@@QAE@ABVUWideString@@J_N1K1@Z	stores the class's vtable in a new object, and its fields from the arguments
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+005a5402	func	?push_back@?$vector@PAVEESMTrigger@@V?$allocator@PAVEESMTrigger@@@std@@@std@@QAEXABQAVEESMTrigger@@@Z	the instance that 005a1505 calls
+005a542e	func	?push_back@?$vector@PAVEESMCondition@@V?$allocator@PAVEESMCondition@@@std@@@std@@QAEXABQAVEESMCondition@@@Z	the instance that 005a046b calls
+005a545a	func	?push_back@?$vector@PAVEESMEffect@@V?$allocator@PAVEESMEffect@@@std@@@std@@QAEXABQAVEESMEffect@@@Z	the instance that 005a0ff9 calls
+005a54e7	func	?push_back@?$vector@PAVEESMObject@@V?$allocator@PAVEESMObject@@@std@@@std@@QAEXABQAVEESMObject@@@Z	the instance that 005a046b calls
+005a5513	func	?push_back@?$vector@PAVEESMArea@@V?$allocator@PAVEESMArea@@@std@@@std@@QAEXABQAVEESMArea@@@Z	the instance that 005a046b calls
+005a553f	func	?push_back@?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@QAEXABVEESMDialogMessage@@@Z	the instance that 0059fc5d calls
+005a55f2	func	?push_back@?$vector@UEESMPendingEffect@@V?$allocator@UEESMPendingEffect@@@std@@@std@@QAEXABUEESMPendingEffect@@@Z	the instance that 0059fc5d calls
+005a561e	func	?erase@?$vector@UEESMPendingEffect@@V?$allocator@UEESMPendingEffect@@@std@@@std@@QAE?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@2@V32@@Z	the instance that 005a1ed2 calls
+005a567f	func	?insert@?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@QAE?AV?$vector_iterator@VEESMDialogMessage@@PAV1@AAV1@@2@V32@ABVEESMDialogMessage@@@Z	the instance that 005a506b calls
+005a56cf	func	?Buy@?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@AAE_NI@Z	the instance that  calls
+005a5786	func	?insert@?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@QAEXV?$vector_iterator@VEESMDialogMessage@@PAV1@AAV1@@2@IABVEESMDialogMessage@@@Z	the instance that 005a506b calls
+005a5a96	func	?DeleteAll@@YAKAAV?$vector@PAVEESMTrigger@@V?$allocator@PAVEESMTrigger@@@std@@@std@@@Z	the instance that  calls
+005a5ad3	func	?DeleteAll@@YAKAAV?$vector@PAVEESMCondition@@V?$allocator@PAVEESMCondition@@@std@@@std@@@Z	the instance that  calls
+005a5b10	func	?DeleteAll@@YAKAAV?$vector@PAVEESMEffect@@V?$allocator@PAVEESMEffect@@@std@@@std@@@Z	the instance that  calls
+005a5b4d	func	?DeleteAll@@YAKAAV?$vector@PAVEESMObject@@V?$allocator@PAVEESMObject@@@std@@@std@@@Z	the instance that  calls
+005a5b7d	func	?DeleteAll@@YAKAAV?$vector@PAVEESMArea@@V?$allocator@PAVEESMArea@@@std@@@std@@@Z	the instance that  calls
+005a5bba	func	?stable_sort@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0UEESMPendingOrder@@@Z	the instance that 0059fc5d calls
+005a5bee	func	?stable_sort@std@@YAXV?$vector_iterator@PAVEESMArea@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@@Z	the instance that 0059feb8 calls
+005a5c22	func	?stable_sort@std@@YAXV?$vector_iterator@PAVEESMCondition@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@@Z	the instance that 005a00ed calls
+005a5c56	func	?stable_sort@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@@Z	the instance that 005a00ed calls
+005a5c8a	func	?stable_sort@std@@YAXV?$vector_iterator@PAVEESMObject@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@@Z	the instance that 005a00ed calls
+005a5cbe	func	?stable_sort@std@@YAXV?$vector_iterator@PAVEESMTrigger@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@@Z	the instance that 005a046b calls
+005a5fda	func	?StableSort@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0PAHPAUEESMPendingEffect@@UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a6047	func	?StableSort@std@@YAXV?$vector_iterator@PAVEESMArea@@PAPAV1@AAPAV1@@1@0PAHPAPAVEESMArea@@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a60b4	func	?StableSort@std@@YAXV?$vector_iterator@PAVEESMCondition@@PAPAV1@AAPAV1@@1@0PAHPAPAVEESMCondition@@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a6121	func	?StableSort@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0PAHPAPAVEESMEffect@@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a618e	func	?StableSort@std@@YAXV?$vector_iterator@PAVEESMObject@@PAPAV1@AAPAV1@@1@0PAHPAPAVEESMObject@@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a61fb	func	?StableSort@std@@YAXV?$vector_iterator@PAVEESMTrigger@@PAPAV1@AAPAV1@@1@0PAHPAPAVEESMTrigger@@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a628c	func	??0?$BufferIterator@UEESMPendingEffect@@@std@@QAE@H@Z	the instance that 005a506b calls
+005a632f	func	?Distance@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0AAH@Z	the instance that 005a506b calls
+005a635a	func	?BufferedMergeSort@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0HAAV?$BufferIterator@UEESMPendingEffect@@@1@UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a6473	func	?BufferedMergeSort@std@@YAXV?$vector_iterator@PAVEESMArea@@PAPAV1@AAPAV1@@1@0HAAV?$BufferIterator@PAVEESMArea@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a6589	func	?BufferedMergeSort@std@@YAXV?$vector_iterator@PAVEESMCondition@@PAPAV1@AAPAV1@@1@0HAAV?$BufferIterator@PAVEESMCondition@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a669f	func	?BufferedMergeSort@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0HAAV?$BufferIterator@PAVEESMEffect@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a67b5	func	?BufferedMergeSort@std@@YAXV?$vector_iterator@PAVEESMObject@@PAPAV1@AAPAV1@@1@0HAAV?$BufferIterator@PAVEESMObject@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a68cb	func	?BufferedMergeSort@std@@YAXV?$vector_iterator@PAVEESMTrigger@@PAPAV1@AAPAV1@@1@0HAAV?$BufferIterator@PAVEESMTrigger@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a69e1	func	?Distance@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0AAHUrandom_access_iterator_tag@1@@Z	the instance that 005a506b calls
+005a69f6	func	?InsertionSort@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a6a1f	func	?ChunkedMergeSort@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0HAAV?$BufferIterator@UEESMPendingEffect@@@1@UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a6b06	func	?BufferedMerge@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00HHAAV?$BufferIterator@UEESMPendingEffect@@@1@UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a6e3f	func	?BufferedMerge@std@@YAXV?$vector_iterator@PAVEESMArea@@PAPAV1@AAPAV1@@1@00HHAAV?$BufferIterator@PAVEESMArea@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a7165	func	?BufferedMerge@std@@YAXV?$vector_iterator@PAVEESMCondition@@PAPAV1@AAPAV1@@1@00HHAAV?$BufferIterator@PAVEESMCondition@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a748b	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a74b4	func	?ChunkedMergeSort@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0HAAV?$BufferIterator@PAVEESMEffect@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a759b	func	?BufferedMerge@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@00HHAAV?$BufferIterator@PAVEESMEffect@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a78ea	func	?BufferedMerge@std@@YAXV?$vector_iterator@PAVEESMObject@@PAPAV1@AAPAV1@@1@00HHAAV?$BufferIterator@PAVEESMObject@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a7cf7	func	?BufferedMerge@std@@YAXV?$vector_iterator@PAVEESMTrigger@@PAPAV1@AAPAV1@@1@00HHAAV?$BufferIterator@PAVEESMTrigger@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
+005a8051	func	?InsertionSort@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0UEESMPendingOrder@@PAUEESMPendingEffect@@@Z	the instance that 005a506b calls
+005a80fb	func	??E?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@std@@QAEAAV01@XZ	the instance that 005a7cf7 calls
+005a8101	func	?ChunkedMerge@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0V?$BufferIterator@UEESMPendingEffect@@@1@HHUEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a8245	func	?ChunkedMerge@std@@YAXPAUEESMPendingEffect@@0V?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@HHUEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a82f2	func	?copy@std@@YA?AV?$BufferIterator@UEESMPendingEffect@@@1@V?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0V21@@Z	the instance that 005a7cf7 calls
+005a832f	func	?merge@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@PAUEESMPendingEffect@@0V21@11UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a83cc	func	?MergeBackward@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@0PAUEESMPendingEffect@@10UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a847a	func	?lower_bound@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@0ABUEESMPendingEffect@@UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a84b2	func	?upper_bound@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@0ABUEESMPendingEffect@@UEESMPendingOrder@@@Z	the instance that 005a506b calls
+005a84ea	func	?BufferedRotate@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@00HHAAV?$BufferIterator@UEESMPendingEffect@@@1@@Z	the instance that 005a506b calls
+005a873b	func	??E?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@std@@QAEAAV01@XZ	the instance that 005a8245 calls; the same code as std::vector_iterator<Class_0048737e *, Class_0048737e **, Class_0048737e *&>::operator++, std::vector_iterator<EEAIChokePoint *, EEAIChokePoint **, EEAIChokePoint *&>::operator++, std::vector_iterator<EEUnit *, EEUnit **, EEUnit *&>::operator++, which the linker folds
+005a892a	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@PAPAVEESMEffect@@@Z	the instance that 005a7165 calls
+005a89d6	func	?ChunkedMerge@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0V?$BufferIterator@PAVEESMEffect@@@1@HHUEESMNameOrder@@@Z	the instance that 005a7165 calls
+005a8b12	func	?ChunkedMerge@std@@YAXPAPAVEESMEffect@@0V?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@HHUEESMNameOrder@@@Z	the instance that 005a7165 calls
+005a8baa	func	?merge@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@PAPAVEESMEffect@@0V21@11UEESMNameOrder@@@Z	the instance that 005a7165 calls
+005a8c40	func	?MergeBackward@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@V21@0PAPAVEESMEffect@@10UEESMNameOrder@@@Z	the instance that 005a7165 calls
+005a8ceb	func	?lower_bound@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEESMEffect@@UEESMNameOrder@@@Z	the instance that 005a7165 calls
+005a8d23	func	?upper_bound@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEESMEffect@@UEESMNameOrder@@@Z	the instance that 005a7165 calls
+005a90d6	func	??4?$BufferIterator@UEESMPendingEffect@@@std@@QAEAAV01@ABUEESMPendingEffect@@@Z	the instance that 005a8245 calls
+005a9115	func	??4?$BufferIterator@PAVEESMEffect@@@std@@QAEAAV01@ABQAVEESMEffect@@@Z	the instance that 005a9272 calls
+005a9152	func	?InsertUnguarded@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@UEESMPendingEffect@@UEESMPendingOrder@@@Z	the instance that 005a7cf7 calls
+005a9192	func	?merge@std@@YA?AV?$BufferIterator@UEESMPendingEffect@@@1@V?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@000V21@UEESMPendingOrder@@@Z	the instance that 005a7cf7 calls
+005a9272	func	?merge@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@PAUEESMPendingEffect@@000V21@UEESMPendingOrder@@@Z	the instance that 005a8245 calls
+005a932b	func	?LowerBound@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@0ABUEESMPendingEffect@@UEESMPendingOrder@@PAH@Z	the instance that 005a8101 calls
+005a93b0	func	?UpperBound@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@0ABUEESMPendingEffect@@UEESMPendingOrder@@PAH@Z	the instance that 005a8101 calls
+005a9435	func	?rotate@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00@Z	the instance that 005a84ea calls
+005a9554	func	?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@PAVEESMEffect@@UEESMNameOrder@@@Z	the instance that 005a8245 calls
+005a959f	func	?merge@std@@YA?AV?$BufferIterator@PAVEESMEffect@@@1@V?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@000V21@UEESMNameOrder@@@Z	the instance that 005a8245 calls
+005a9681	func	?merge@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@PAPAVEESMEffect@@000V21@UEESMNameOrder@@@Z	the instance that 005a8245 calls
+005a9701	func	?LowerBound@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEESMEffect@@UEESMNameOrder@@PAH@Z	the instance that 005a8baa calls
+005a9782	func	?UpperBound@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEESMEffect@@UEESMNameOrder@@PAH@Z	the instance that 005a8baa calls
+005a9a26	func	?Rotate@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00Urandom_access_iterator_tag@1@@Z	the instance that 005a9192 calls
+005a9a8e	func	?Rotate@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00PAHPAUEESMPendingEffect@@@Z	the instance that 005a9681 calls
+005a9d66	func	??H?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 005a1ed2 calls; the same code as std::vector_iterator<GE3DPoint, GE3DPoint *, GE3DPoint &>::operator+, std::vector_iterator<GE3DPoint, const GE3DPoint *, const GE3DPoint &>::operator+, which the linker folds
+005b411b	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that  calls
+005b4205	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that 005b32cb calls
+005b422e	func	?Sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0HUGivenAwayOrder@@@Z	the instance that 005b32cb calls
+005b4301	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@PAPAVEEUnit@@@Z	the instance that 005b32cb calls
+005b4352	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@PAPAVEEUnit@@@Z	the instance that 005b32cb calls
+005b43ef	func	?make_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that 005b32cb calls
+005b4429	func	?sort_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that 005b32cb calls
+005b446a	func	?Partition@std@@YA?AV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@V21@0UGivenAwayOrder@@PAPAVEEUnit@@@Z	the instance that 005b32cb calls
+005b458a	func	?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@PAVEEUnit@@UGivenAwayOrder@@@Z	the instance that 005b32cb calls
+005b476e	func	?GetIndex@EEUnitClass@@QBEKXZ	the instance that  calls
+005b4790	func	?GetUpgrade@EEPlayer@@QAEPAVEEUnitClassUpgrade@@K@Z	the instance that  calls
+005b47a4	func	?GetUpgrade@EEUnit@@QBEPAVEEUnitClassUpgrade@@XZ	the instance that  calls
+005b47c1	func	?GetPlayer@EEWorld@@QBEPAVEEPlayer@@K@Z	the instance that  calls
 005b9e53	func	EEEvent::EEEvent	stores the class's vtable 00830800 in a new object (classes.tsv)
 005b9e67	func	??_GEEEvent@@UAEPAXI@Z	slot 0 of its vtable 00830800: the deleting destructor VC6 makes
 005b9e83	func	EEEvent::~EEEvent	stores the class's vtable 00830800, called by its deleting destructor 005b9e67
@@ -488,6 +582,7 @@
 00675ed6	func	??1Class_00675e7f@@QAE@XZ	called for the same variable at the end
 00683620	func	??_V@YAXPAX@Z	its body calls operator delete; our delete[] is a call of it
 00683640	func	??_U@YAPAXI@Z	its body calls operator new; our new[] is a call of it
+00683660	func	??2@YAPAXIABUnothrow_t@std@@@Z	linked in from the library: what stable_sort's buffer is made with, given the import std::nothrow
 006836a0	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z	the linker's thunk: jmp [00824a08], the import of sxlrt233.dll
 006836a6	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z	the linker's thunk: jmp [00824a04], the import of sxlrt233.dll
 006836ac	func	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	the linker's thunk: jmp [008249f8], the import of sxlrt233.dll
