@@ -16,6 +16,7 @@ class EEComplexUnit;
 class EEComputerPlayer;
 class EEPlayer;
 class EEUnit;
+class EEUnitClass;
 class FSFile;
 struct EEReplacedUnit;
 
@@ -41,6 +42,7 @@ public:
     void FUN_0046fcf9();
     void FUN_0046fd01(S32, S32);
     void FUN_0046fd28(EEComplexUnit *unit, bool);
+    bool FUN_00470823(EEUnitClass *unitClass);              // whether its units can fight
     S32 FUN_004708a1(U32 major, U32 minor, FSFile &file);   // loads it
     void FUN_00470e16(S32 epoch);                           // the player has a new epoch
     void FUN_004716bc();

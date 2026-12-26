@@ -94,6 +94,10 @@ public:
     void FUN_0051357b(U32 left, U32 right, U32 bottom, U32 top);
     void FUN_00513923(S32 cliffTerrain);                // another kind of cliffs, everywhere
 
+    bool FUN_00492878(S32 x, S32 y) const                       // whether a tile is on the edge of it
+    {
+        return x + y == mLeftEdge || y - x == mPlayableHeight || x + y == mRightEdge || x - y == mPlayableHeight;
+    }
     bool GetIsIslands() const { return (mUnknown181730 & 1) == 1; }     // these two (our names)
     bool GetIsWithoutSea() const { return (mUnknown181730 & 2) == 2; }
 

@@ -107,6 +107,7 @@ DIFFTEST(BuildLater, "EECPBuildManager::FUN_0046802d")
     t.Find("EEUnitClass::DAT_009418a0", classes);
     sTest = &t;
     Replace(0x48eb1f, IsUnfinished);
+    Replace(t, "EECPUnitManager::FUN_0048eb1f", IsUnfinished);
     Replace(0x4019a1, GetTechnology);
     Replace(t, "EETechTree::FUN_004019a1", GetTechnology);
     Replace(0x48b9e9, Need);

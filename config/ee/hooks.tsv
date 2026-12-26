@@ -406,6 +406,29 @@
 0042ca9d	EEAIForest::FUN_0042ca9d	equiv	
 0042cb4b	EEAIForest::FUN_004116bc	match	
 0042cc69	EEAIForest::`scalar deleting dtor'	match	
+0042cc8b	EECPUGatheAircraftCarriersCount::FUN_0042dd0b	match	
+0042ccb4	EECPUGatheAircraftCarriersCount::FUN_0042dd24	match	
+0042ccd9	EECPUGatheAircraftCarriersCount::FUN_0042dd36	match	
+0042cfee	EECPUGatherCitizenUnitsCount::FUN_0042dd0b	match	
+0042d101	EECPUGatherCitizenUnitsCount::FUN_0042dd24	match	
+0042d126	EECPUGatherCitizenUnitsCount::FUN_0042dd36	match	
+0042dd0b	EECPUMGatherUnitsScreenBase::FUN_0042dd0b	match	
+0042dd24	EECPUMGatherUnitsScreenBase::FUN_0042dd24	match	
+0042dd36	EECPUMGatherUnitsScreenBase::FUN_0042dd36	match	
+0042dd51	EECPUGatherMilitaryUnitsCount::EECPUGatherMilitaryUnitsCount	match	
+0042dd83	EECPUGatherMilitaryUnitsCount::FUN_0042dd0b	match	
+0042ddd2	EECPUGatherMilitaryUnitsCount::FUN_0042dd24	match	
+0042de19	EECPUGatherMilitaryUnitsCount::FUN_0042dd36	match	
+0042de71	EECPUGatherTransportUnitsCount::EECPUGatherTransportUnitsCount	match	
+0042de9c	EECPUGatherTransportUnitsCount::FUN_0042dd0b	match	
+0042dec6	EECPUGatherTransportUnitsCount::FUN_0042dd24	match	
+0042deec	EECPUGatherTransportUnitsCount::FUN_0042dd36	match	
+0042df1a	EECPUGatherSpecialUnitsCount::FUN_0042dd0b	match	
+0042df55	EECPUGatherSpecialUnitsCount::FUN_0042dd24	match	
+0042df8c	EECPUGatherSpecialUnitsCount::FUN_0042dd36	match	
+0042dfcd	EECPUGatherHeroesCount::FUN_0042dd0b	match	
+0042dff2	EECPUGatherHeroesCount::FUN_0042dd24	match	
+0042e013	EECPUGatherHeroesCount::FUN_0042dd36	match	
 0042e31f	EETechTreeNode::FUN_0042e31f	match	
 0042e347	EEComplexUnit::FUN_0042e347	match	
 0042e464	EEAIPathSectorRegionInformation::EEAIPathSectorRegionInformation	match	
@@ -520,7 +543,7 @@
 0044131b	EEWorld::FUN_0044131b	match	
 00441337	EEAIFOFavoriteUnitScreener::EEAIFOFavoriteUnitScreener	match	
 00441396	EEAIFOFavoriteUnitScreener::`scalar deleting dtor'	match	
-004413b3	EECPUGatherHeroesCount::`scalar deleting dtor'	match	
+004413b3	EECPUGatherMilitaryUnitsCount::`scalar deleting dtor'	match	
 004413d0	EETeam::FUN_004413d0	match	
 004446d3	EEComplexUnit::FUN_004446d3	match	
 00444e8c	EEAEExtraDamageFunctor::Slot30	match	
@@ -740,9 +763,44 @@
 0048d050	EECPResourceManager::FUN_0048d050	match	
 0048d0a2	EECPResourceManager::FUN_0048d0a2	match	
 0048d263	EECPResourceManager::FUN_0048d263	equiv	
+0048e9d8	EECPUnitManager::FUN_0048e9d8	match	
+0048ea2e	EECPUnitManager::FUN_0048ea2e	match	
+0048eb1f	EECPUnitManager::FUN_0048eb1f	match	
+0048eb80	EECPUnitManager::FUN_0048eb80	match	
+0048eddb	EECPUnitManager::FUN_0048eddb	match	
+0048ee0d	EECPUnitManager::FUN_0048ee0d	match	
+0048ee84	EECPUnitManager::FUN_0048ee84	equiv	
+0048f09f	EECPUnitManager::FUN_0048f09f	match	
+0048f18f	EECPUnitManager::FUN_0048f18f	equiv	
+0048f3a6	EECPUnitManager::FUN_0048f3a6	equiv	
+0048f41c	EECPUnitManager::FUN_0048f41c	match	
+0048f43f	EECPUnitManager::FUN_0048f43f	match	
+0048f463	EECPUnitManager::FUN_0048f463	equiv	
+0048f725	EECPUnitManager::FUN_0048f725	match	
+0048f7cb	EECPUnitManager::FUN_0048f7cb	match	
+0048f819	EECPUnitManager::FUN_0048f819	match	
+0048f84e	EECPUnitManager::FUN_0048f84e	match	
 0048f885	EECPUnitManager::FUN_0048f885	match	
 0048f8af	EECPUnitManager::FUN_0048f8af	match	
+0048f8d6	EECPUnitManager::FUN_0048f8d6	match	
+0048fa7d	EECPUnitManager::FUN_0048fa7d	match	
+0048fab5	EECPUnitManager::FUN_0048fab5	match	
+0048fb05	EECPUnitManager::FUN_0048fb05	match	
+0048fb70	EECPUnitManager::FUN_0048fb70	equiv	
+0048fe8d	EECPUnitManager::FUN_0048fe8d	match	
+0048feb9	EECPUnitManager::FUN_0048feb9	match	
+0048ffa8	EECPUnitManager::FUN_0048ffa8	match	
+0048ffc1	EECPUnitManager::FUN_0048ffc1	match	
+0049014f	EECPUnitManager::FUN_0049014f	equiv	
+004905df	EECPUnitManager::FUN_004905df	equiv	
+00490866	EECPUnitManager::FUN_00490866	equiv	
+00490ad6	EECPUnitManager::FUN_00490ad6	equiv	
+004910bd	std::deque<QueuedUnits_0049014f, std::allocator<QueuedUnits_0049014f> >::iterator::operator*	match	
+004911dc	std::deque<QueuedUnits_0049014f, std::allocator<QueuedUnits_0049014f> >::erase	equiv	
+00491466	std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> >::insert	equiv	
+004928b7	EEComplexUnit::FUN_004928b7	match	
 0049290c	EEComplexUnit::FUN_0049290c	match	
+0049291f	EEComplexUnit::FUN_0049291f	match	
 004a01dd	EEHumanPlayer::FUN_0055fc01	match	
 004a01f1	EEHumanPlayer::FUN_0055fd9b	match	
 004a0201	EEHumanPlayer::FUN_0055fdc0	match	

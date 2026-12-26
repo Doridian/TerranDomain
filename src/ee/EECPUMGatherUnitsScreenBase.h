@@ -1,5 +1,6 @@
 // EECPUMGatherUnitsScreenBase: counts units of a kind that a computer player
 // has, is making and is to make. EECPUnitManager::FUN_0048f18f asks it for each.
+// The kinds are the classes after it.
 #ifndef EE_EECPUMGATHERUNITSSCREENBASE_H
 #define EE_EECPUMGATHERUNITSSCREENBASE_H
 
@@ -12,8 +13,9 @@ class EEComplexUnit;
 class EEComputerPlayer;
 class EEUnit;
 class EEUnitClass;
-struct Class_0049109b;
+struct QueuedUnits_0049014f;
 
+// Each says of what it's asked for whether it counts.
 class EECPUMGatherUnitsScreenBase {
 public:
     EECPUMGatherUnitsScreenBase(bool hasUnits, bool hasQueued, bool isEach)     // ee:0047a55c
@@ -21,9 +23,9 @@ public:
     {
     }
     virtual ~EECPUMGatherUnitsScreenBase() {}
-    virtual void FUN_0042dd0b(EEUnitClass *unitClass, Class_0049109b *queued);
-    virtual void FUN_0042dd24(EEUnit *unit);
-    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);     // whether they count
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);    // those to be made
+    virtual bool FUN_0042dd24(EEUnit *unit);
+    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);     // all of a class
 
     S32 GetTotal() const { return mCount + mQueued; }       // (our name)
 
@@ -36,6 +38,7 @@ public:
 
 ASSERT_SIZE(EECPUMGatherUnitsScreenBase, 0x10);
 
+// Those of the hero class type.
 class EECPUGatherHeroesCount : public EECPUMGatherUnitsScreenBase {
 public:
     EECPUGatherHeroesCount(EEComputerPlayer *player, bool hasUnits, bool hasQueued)
@@ -43,11 +46,81 @@ public:
     {
         mPlayer = player;
     }
-    virtual void FUN_0042dd0b(EEUnitClass *unitClass, Class_0049109b *queued);
-    virtual void FUN_0042dd24(EEUnit *unit);
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
+    virtual bool FUN_0042dd24(EEUnit *unit);
     virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);
 
     EEComputerPlayer *mPlayer;          // 10
+};
+
+// Citizens and fishing boats.
+class EECPUGatherCitizenUnitsCount : public EECPUMGatherUnitsScreenBase {
+public:
+    EECPUGatherCitizenUnitsCount(EEComputerPlayer *player, bool hasUnits, bool hasQueued)
+        : EECPUMGatherUnitsScreenBase(hasUnits, hasQueued, false)
+    {
+        mPlayer = player;
+    }
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
+    virtual bool FUN_0042dd24(EEUnit *unit);
+    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);
+
+    EEComputerPlayer *mPlayer;          // 10
+};
+
+// Aircraft carriers. The name has no r in the original.
+class EECPUGatheAircraftCarriersCount : public EECPUMGatherUnitsScreenBase {
+public:
+    EECPUGatheAircraftCarriersCount(EEComputerPlayer *player, bool hasUnits, bool hasQueued)
+        : EECPUMGatherUnitsScreenBase(hasUnits, hasQueued, false)
+    {
+        mPlayer = player;
+    }
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
+    virtual bool FUN_0042dd24(EEUnit *unit);
+    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);
+
+    EEComputerPlayer *mPlayer;          // 10
+};
+
+// What fights (EECPCombatManager::FUN_00470823), or the places it takes.
+class EECPUGatherMilitaryUnitsCount : public EECPUMGatherUnitsScreenBase {
+public:
+    EECPUGatherMilitaryUnitsCount(EEComputerPlayer *player, bool hasUnits, bool hasQueued, bool isPlaces);
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
+    virtual bool FUN_0042dd24(EEUnit *unit);
+    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);
+
+    EEComputerPlayer *mPlayer;          // 10
+    bool mIsPlaces;                     // 14
+};
+
+class EECPUGatherTransportUnitsCount : public EECPUMGatherUnitsScreenBase {
+public:
+    EECPUGatherTransportUnitsCount(EEComputerPlayer *player, bool hasUnits, bool hasQueued);
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
+    virtual bool FUN_0042dd24(EEUnit *unit);
+    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);
+
+    EEComputerPlayer *mPlayer;          // 10
+};
+
+// Those of a class, or of a mField_224; 0 for any other.
+class EECPUGatherSpecialUnitsCount : public EECPUMGatherUnitsScreenBase {
+public:
+    EECPUGatherSpecialUnitsCount(EEComputerPlayer *player, S32 unitClass, S32 family, bool hasUnits, bool hasQueued)
+        : EECPUMGatherUnitsScreenBase(hasUnits, hasQueued, false), mPlayer(player)
+    {
+        mUnitClass = unitClass;
+        mFamily = family;
+    }
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
+    virtual bool FUN_0042dd24(EEUnit *unit);
+    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units);
+
+    EEComputerPlayer *mPlayer;          // 10
+    S32 mUnitClass;                     // 14
+    S32 mFamily;                        // 18
 };
 
 #endif

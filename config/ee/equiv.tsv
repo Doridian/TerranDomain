@@ -393,6 +393,17 @@
 0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	tested	inlining: the original has the corners of the rectangle inline, ours calls U2DPoint's constructor for them; the same regions
 0046aa9f	LeastServedSorter::operator()	tested	stack slots and the order in which the counters are set to 0
 0046ba5f	std::PopHeap	read	the last entry is read before the comparison is copied in the original, after it in ours
+0048ee84	EECPUnitManager::FUN_0048ee84	tested	registers and inlining: the original calls vector's operator[] where ours calls begin() and adds; same tests and other calls in the same order
+0048f18f	EECPUnitManager::FUN_0048f18f	tested	stack slots and registers; the same calls in the same order
+0048f3a6	EECPUnitManager::FUN_0048f3a6	tested	the original works out an address that it doesn't use
+0048f463	EECPUnitManager::FUN_0048f463	tested	inlining: the original calls the test for the map's edge (00492878), the one for a unit's area (00492948) and U2DPoint's constructor, ours has them inline; other registers and stack slots with it
+0048fb70	EECPUnitManager::FUN_0048fb70	tested	stack slots: two of the arguments' places are used the other way round for the counters
+0049014f	EECPUnitManager::FUN_0049014f	tested	inlining: the original calls begin(), operator== and the map's operator[] and destructor in places where ours has them inline, and the other way round; stack slots and registers with it
+004905df	EECPUnitManager::FUN_004905df	tested	scheduling and registers where the two tiles are copied; the rest is the same
+00490866	EECPUnitManager::FUN_00490866	tested	order of blocks: what follows an epoch comes before what follows a technology in ours; the original calls vector's begin(), ours has it inline
+00490ad6	EECPUnitManager::FUN_00490ad6	tested	registers, and the block that erases an order stands once in ours, at another place
+004911dc	std::deque<QueuedUnits_0049014f, std::allocator<QueuedUnits_0049014f> >::erase	tested	registers and the order of the subtractions, as in 00468d22
+00491466	std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> >::insert	tested	the original hands it on to 00491748 with the iterators' category; ours does it in place
 0042f51a	NearestGateSorter::operator()	tested	stack slots, compiled without optimisation: the original has the result in the uppermost, ours in the lowest
 004a7d2d	EECalamity::FUN_004a7d2d	tested	the two registers of an address change places
 004a85fb	FUN_004a85fb	tested	a stack slot of its own instead of the parameter's, as in 0047bc46

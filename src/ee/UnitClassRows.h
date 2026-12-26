@@ -33,6 +33,8 @@ enum {
     kTransportImperial = 112,
     kTransportAtomic = 113,
     kTransportGargantua = 114,
+    kAircraftCarrier1 = 126,
+    kAircraftCarrier2 = 127,
     kAntiAirGun = 145,
     kAntiAirMissile = 147,
     kFishingBoatModern = 211,

@@ -255,8 +255,8 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
 
                 queued.mUnitClass = kCitizen;
                 queued.mCount = room;
-                queued.mUnknown8 = 0;
-                queued.mArea = area;
+                queued.mTown = 0;
+                queued.mContinent = area;
                 mUnits->FUN_0049014f(queued, trained);
                 room -= trained;
             }

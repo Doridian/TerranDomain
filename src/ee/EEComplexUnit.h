@@ -28,6 +28,7 @@
 #include "EEWheel.h"
 #include "UnitAIWords.h"
 
+#include <algorithm>
 #include <deque>
 #include <vector>
 
@@ -495,11 +496,17 @@ public:
     bool FUN_005e88c6(S32 size, S32);
     U32 FUN_0049290c() const { return mBuildingQueue.size(); }
     S32 GetQueued(U32 index) const { return mBuildingQueue[index]; }    // (our name)
+    S32 GetUnknown25c() const { return mUnknown25c; }
     void SetUnknown341(bool unknown341)
     {
         if (mUnknown341 != unknown341)
             mUnknown341 = unknown341;
     }
+    bool FUN_004928b7(S32 technology)                               // whether it's in it
+    {
+        return std::find(mBuildingQueue.begin(), mBuildingQueue.end(), technology) != mBuildingQueue.end();
+    }
+    void FUN_0049291f() { mBuildingQueue.erase(mBuildingQueue.begin()); }   // forgets the first
     void FUN_005e8908(S32 technology, bool isFirst);                // into mBuildingQueue, and pays
     void FUN_005e8a3b(EEComplexUnit *building);                     // is to build this first
     void FUN_005e8b19(EEComplexUnit *building);                     // and this last

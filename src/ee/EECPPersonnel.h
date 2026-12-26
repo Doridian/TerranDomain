@@ -40,6 +40,7 @@ public:
     virtual ~EECPPersonnel();
 
     void FUN_00482520();
+    void FUN_004825c6(U32 unitClass, S32 count);    // so many of a class won't be trained
     void FUN_00482908(U32 request);         // forgets one
     void FUN_00482b10();
     // asks for a unit of each of some classes, or for certain ones

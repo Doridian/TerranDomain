@@ -171,7 +171,7 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written |
-| `EEComputerPlayer.h`, `Class_0048737e.h`, `EECPCivilizationManager.h`, `EECPResourceManager.h`, `EECPBuildManager.h` | a computer player, its resource areas and the managers of its towns, of what it gathers and of what it builds ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `EECPUnitManager.h`, the units, are parts |
+| `EEComputerPlayer.h`, `Class_0048737e.h`, `EECPCivilizationManager.h`, `EECPResourceManager.h`, `EECPBuildManager.h`, `EECPUnitManager.h`, `EECPUMGatherUnitsScreenBase.h` | a computer player, its resource areas and the managers of its towns, of what it gathers, builds and trains, and the ways to count its units ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `EECPUnitManager.h`, the units, are parts |
 | `UnitClassRows.h` | the rows of `dbobjects` that the code knows by number |
 | `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |

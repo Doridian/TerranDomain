@@ -58,6 +58,7 @@ public:
     bool FUN_0060c927(EEComplexUnit *unit);
     void FUN_0060ca22();
     void FUN_0060cb04(EEComplexUnit *unit);
+    EEUnit *GetTargetUnit() const { return mTargetUnit; }           // (our name)
     bool FUN_0060cdcf();
     bool FUN_0060ced6();
     bool FUN_0060d12a();

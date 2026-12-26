@@ -191,6 +191,10 @@ which multiplayer between the original and a port would have to keep.
 | ee:0046580a (`EECPBuildManager`, starts a building) | If the farm it is to work on is gone, it queues the farm again and still sends the citizen, with an order that has no building | code |
 | ee:00466c95 (`EECPBuildManager`, a place for a dock) | If a place fits but no citizen can get there, it says it has found one without giving it: the dock is then tried at whatever place the caller had, the map's corner | code |
 | ee:00467d18 (`EECPBuildManager`, loads it) | Reads where the player started and doesn't keep it | code |
+| ee:0048eb80 (`EECPUnitManager`, takes back orders) | Counts orders that weren't begun off the number in training (`mTrainedCount`), not off the number still to train (`mToTrainCount`, `mCounts`), and skips the order after one that it takes out | code |
+| ee:0048ee84 (`EECPUnitManager`, a new building shares the queues) | What is queued was paid when it was queued, and is paid again when it's put into another building's queue. It is dealt out by the number of all such buildings, though only those of the same continent get any: the rest all goes to the new one | code, `make difftest` |
+| ee:0048fb70 (`EECPUnitManager`, a new order) | Whether a building is to come first is decided by comparing the building's class with the transport's, which is never the same: a dock for a transport on islands doesn't come first | code |
+| ee:0048fe8d (`EECPUnitManager`, forgets everything) | Empties the lists of the first 7 of 14 epochs | code |
 | ee:00511de6 (the map's part of the checksum) | At the end of a row of 64 by 64 squares it goes on at (y + 64) * (x + 64) instead of the next row's start, so from then on the squares lie askew and parts of the map are never compared. All machines do the same | code |
 | ee:0051241d (`EEMap::Load`) | Loses the error of the tiles' part (`RTSMap::Load`): the next read's result takes its place | code |
 | ee:0062028b (`EEUnitClass`) | Compares `class_type` with 366, which is the index of the volcano in `dbobjects`: no type is that large, so the exception for volcanoes never applies | code |

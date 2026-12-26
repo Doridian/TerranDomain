@@ -86,6 +86,7 @@ public:
     virtual void FUN_0043d724(EEPlayer *from, const U2DPoint<S32> &where);  // the combat manager answers the flare
     virtual void FUN_0043d74b();                    // makes its areas anew, and what goes by them
 
+    EECPCombatManager *GetCombatManager() const { return mCombatManager; }      // (our name)
     void FUN_00431697();                            // its settings and its managers
     void FUN_0042f7a5();                            // mUnknownccc, by the population of the people who play
     void FUN_0042f912(U32 time);                    // chooses its tasks

@@ -5,8 +5,9 @@ cheats, where it's weak, and what one of ours needs. What a single unit does by 
 is [UNITAI.md](UNITAI.md).
 
 Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
-`EECPCivilizationManager`, `EECPResourceManager` and `EECPBuildManager`, in `src/ee/`. The other managers have headers with only what
-these need.
+`EECPCivilizationManager`, `EECPResourceManager`, `EECPBuildManager` and `EECPUnitManager`
+(without what chooses its units, from 004929ab on), in `src/ee/`. The other managers have
+headers with only what these need.
 
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
 too, with the probe below. Names of functions that nothing proves keep their addresses.
@@ -211,6 +212,31 @@ its favourite types, drawn again each epoch (00430492, 004305bd, 00430367). Then
 by chance up to 3 priests, 1 prophet and heroes, each 2 to 20 % of its population at
 most (0049400d).
 
+**How it trains them** (00490ad6): what it is to train stands in one list per epoch, each
+order a class, a number and the town or continent where they're to be. There's room for the
+population's limit, less who is there and who is in training.
+
+1. If this is one of its tasks at the moment (`mIsActive`) and no citizen is queued or
+   being made, it orders citizens up to their share of the limit (`mCitizenShare`), ten at a
+   time, five on islands.
+2. One transport, if one is ordered and can be paid, whether there's room or not.
+3. Then the lists, from the first epoch to the present one. An order that fits and can be
+   paid is trained whole, else one unit of it. If it can't pay for a whole order of others
+   than citizens, that one waits too while they outnumber the citizens and citizens are
+   ordered.
+
+A new order (0048fb70) is added to one that's there for the same class. If it has no
+building for it, it has **every** kind built that could make the unit, the cheapest first,
+not only one. An order goes to the buildings of its town, else of its continent, else of
+the continent that has most of them (0049014f): sorted by the length of their queues, and
+dealt out one unit each in turn. A building that is lost gives its queue back as new orders
+(00490866), and a new one takes a share of the others' (0048ee84).
+
+**Who builds** (0048f463): the nearest idle citizen from whose path area one gets there,
+for docks, naval yards and guard towers also one who is on a continent whose shore the
+site touches. For a farm, not one who works on a farm. At the map's edge anyone will do,
+whether he can get there or not.
+
 **Attacks** (0046f4ff), when the time has come:
 
 1. With an enemy human and an enemy computer in the game, humans with 90 %, computers
@@ -324,6 +350,9 @@ From the code. Playing would tell which matter.
   group on its way doesn't notice that its target is stronger now.
 - **No diplomacy** at all: the manager is empty. Nor does it pay tribute: only the
   interface makes an `EEMPayTribute` (005c5e67).
+- It trains by the order of its lists, not by need: what an attack waits for stands behind
+  the orders of earlier epochs, and an order that can't be paid is tried again each time.
+- Without the building for a unit it spends on all the kinds that make it.
 - No wonders.
 - Prophets cast the best calamity of the moment, by themselves: nothing coordinates them
   with an attack.
@@ -385,7 +414,7 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 
 ## Open
 
-- Read only in part: the walls (from 00499e20, from the third epoch on), how groups
+- Read only in part: what chooses the units (`EECPUnitSelector`, 004929ab to 0049633f), the walls (from 00499e20, from the third epoch on), how groups
   board transports, the use of aircraft, defence groups' places (004769f7), the state
   machines of the units in a group.
 - Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is
