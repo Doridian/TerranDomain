@@ -36,6 +36,8 @@ public:
     void FUN_00468540(U32 time);                    // plays
     void FUN_00468218(EEComplexUnit *building);     // it isn't built after all
 
+    void GetStart(U2DPoint<S32> &start) const { start = mStart; }   // (our name)
+
     unsigned char mUnknown4[0x128];
     U2DPoint<S32> mStart;               // 12c  where the player started; kOffTheMap for nowhere yet
     unsigned char mUnknown134[0x18];

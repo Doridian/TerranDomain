@@ -334,6 +334,7 @@ void EECPCivilizationManager::FUN_0046cd18()
                     } else {
                         std::deque<EEComplexUnit *> *farms = mUnits->FUN_0048f8af(kFarm);
 
+                        // without one, count is still that of the kind before
                         if (farms != NULL) {
                             count = 0;
                             unfinished = 0;
@@ -1152,10 +1153,19 @@ void EECPCivilizationManager::FUN_0046e51e()
     std::vector<EEComplexUnit *> citizens;
     std::vector<EEComplexUnit *> settlements;
     U2DPoint<S32> start;
+    EEComplexUnit *building;
     EETechTree *tree = mPlayer->mTechTree;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
 
-    start = mBuild->mStart;
+    SPEND4(citizens);
+    SPEND4(citizens);
+    SPEND4(citizens);
+    SPEND4(citizens);
+    SPEND4(citizens);
+    SPEND4(citizens);
+    SPEND4(citizens);
+    SPEND4(citizens);
+    mBuild->GetStart(start);
     if (start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
         EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(start.GetX(), start.GetY());
         EETechTreeNode *technology = tree->FUN_004019a1(EEUnitClass::GetTechOf(kCitizen));
@@ -1165,14 +1175,16 @@ void EECPCivilizationManager::FUN_0046e51e()
         if (mSettlement == NULL && !mUnits->FUN_0048e9d8(kCitizen) && !mUnits->FUN_0048e9d8(kFemaleCitizen)) {
             if (map != NULL && map->GetIsIslands()) {
                 for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mSettlement == NULL; i++) {
-                    EEComplexUnit *building = mPlayer->FUN_0043142d(i)->mDropOff;
+                    Class_0048737e *area = mPlayer->FUN_0043142d(i);
+
+                    building = area->mDropOff;
 
                     if (building != NULL && building->GetClass()->mIndex == kSettlement
                         && !building->FUN_005ec271(kEffectSettlement)) {
                         mUnits->FUN_0048f725(citizens);
                         for (std::vector<EEComplexUnit *>::iterator at = citizens.begin(); at != citizens.end();)
                             if (mUnits->FUN_0048f7cb(*at)
-                                && DAT_00917bc8.FUN_0042c49a(building) == DAT_00917bc8.FUN_0042c49a(*at))
+                                && DAT_00917bc8.FUN_0042c49a(*at) == DAT_00917bc8.FUN_0042c49a(building))
                                 ++at;
                             else
                                 at = citizens.erase(at);
@@ -1182,7 +1194,9 @@ void EECPCivilizationManager::FUN_0046e51e()
                 }
             } else {
                 for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mSettlement == NULL; i++) {
-                    EEComplexUnit *building = mPlayer->FUN_0043142d(i)->mDropOff;
+                    Class_0048737e *area = mPlayer->FUN_0043142d(i);
+
+                    building = area->mDropOff;
 
                     if (building != NULL && building->GetClass()->mIndex == kSettlement
                         && !building->FUN_005ec271(kEffectSettlement)
@@ -1213,6 +1227,8 @@ void EECPCivilizationManager::FUN_0046e817()
     std::vector<EEComplexUnit *> centers;
     EETechTree *tree = mPlayer->mTechTree;
     U2DPoint<S32> start = mBuild->mStart;
+    SPEND4(centers);
+    SPEND4(centers);
 
     if (start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
         EETechTreeNode *technology = tree->FUN_004019a1(EEUnitClass::GetTechOf(kCitizen));
@@ -1227,13 +1243,11 @@ void EECPCivilizationManager::FUN_0046e817()
                     centers.push_back(building);
             }
             if (centers.size() > 0) {
-                EEComplexUnit *building = centers.begin()[gPhysicsThread->FUN_004605b6(centers)];
+                EEComplexUnit *building = centers[gPhysicsThread->FUN_004605b6(centers)];
 
                 if (building != NULL) {
                     U32 room = building->GetClass()->mField_338 - building->mUnknown284;
-                    U32 enough = URound(room * 2.5f);
-
-                    if (mUnits->FUN_0048f819() >= enough || mPlayer->FUN_00557115(technology, kTownCenter, room)) {
+                    if (mUnits->FUN_0048f819() >= (U32)URound(room * 2.5f) || mPlayer->FUN_00557115(technology, kTownCenter, room)) {
                         mTownCenter = building;
                         building->Reference();
                         FUN_0046ca7e(mTownCenter);
