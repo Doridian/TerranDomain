@@ -885,6 +885,21 @@
 004a668a	EEPathManager::FUN_004a668a	match	
 004a66e7	EEAIContinentManager::FUN_004a66e7	match	
 004a66f7	EEAIContinentManager::FUN_004a66f7	match	
+004a67a5	EETown::EETown	match	
+004a67e4	EETown::`scalar deleting dtor'	match	
+004a6800	EETown::~EETown	match	
+004a6817	EETown::FUN_004a6817	match	
+004a69e3	EETown::FUN_004a69e3	match	
+004a6ace	EETown::FUN_004a6ace	match	
+004a6b7f	EETown::FUN_004a6b7f	match	
+004a6bca	EETown::FUN_004a6bca	match	
+004a6cb4	EETown::FUN_004a6cb4	match	
+004a6da1	EETown::FUN_004115b4	match	
+004a6e54	EETown::FUN_004a6e54	match	
+004a6eef	EETown::FUN_004a6eef	match	
+004a7054	EETown::FUN_004a7054	match	
+004a7111	EETown::FUN_004a7111	match	
+004a7295	EETown::FUN_004a7295	match	
 004a7357	EEAEExtraDamageFunctor::EEAEExtraDamageFunctor	match	
 004a7380	EEAEExtraDamageFunctor::`scalar deleting dtor'	match	
 004a739c	EEAEExtraDamageFunctor::~EEAEExtraDamageFunctor	match	
@@ -3969,6 +3984,15 @@
 00628e8e	RTSUnit::FUN_00628e8e	match	
 00628f47	RTSUnit::FUN_00628f47	match	
 00628f9a	RTSUnit::FUN_00628f9a	match	
+0062a829	FUN_0062a829	match	
+006309d0	FUN_006309d0	equiv	
+00630de5	FUN_00630de5	match	
+00632d7b	FUN_00632d7b	match	
+00635f39	FUN_00635f39	match	
+0063600b	IsNearPlace::IsNearPlace	match	
+0063617e	FUN_0063617e	match	
+0063a57f	FUN_00488b73	equiv	
+0063a71d	IsNearPlace::operator()	match	
 00640b5d	EEAUpgradeImprovement::EEAUpgradeImprovement	match	
 00640ba2	EEAUpgradeImprovement::`scalar deleting dtor'	match	
 00645b13	UIListBox<EEUICWNGBLine>::GetLineCount	match	
