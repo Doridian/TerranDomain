@@ -60,7 +60,7 @@ public:
     virtual void FUN_005553de(EEComplexUnit *unit);
     virtual S32 FUN_00555e93(bool isWithQueued, bool);
     virtual bool FUN_0055574d(S32 technology, S32, S32, bool, S32, UWideString *text);
-    virtual void FUN_0043033e(EEPlayer *other, S32);
+    virtual void FUN_0043033e(EEPlayer *other, bool isGone);
     virtual void FUN_004306e8();
     virtual void FUN_00555ce7(EEUnit *unit);
     virtual S32 FUN_004a0229(S32 cost);

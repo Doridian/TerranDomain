@@ -103,6 +103,7 @@ public:
     void pop_front()
     {
         if (!empty()) {
+            Destroy(mMap[mOffset / kPerBlock] + mOffset % kPerBlock);
             ++mOffset;
             if (mMapSize * kPerBlock <= mOffset)
                 mOffset = 0;
@@ -112,13 +113,23 @@ public:
     }
     void pop_back()
     {
-        if (!empty() && --mSize == 0)
-            mOffset = 0;
+        if (!empty()) {
+            size_type last = mSize + mOffset - 1;
+            size_type block = last / kPerBlock;
+
+            if (mMapSize <= block)
+                block -= mMapSize;
+            Destroy(mMap[block] + last % kPerBlock);
+            if (--mSize == 0)
+                mOffset = 0;
+        }
     }
 
     // out of line in the original, defined where they're needed
-    void resize(size_type size, T value = T());
+    void resize(size_type size) { resize(size, T()); }
+    void resize(size_type size, T value);
     iterator insert(iterator where, const T &value);
+    void insert(iterator where, iterator first, iterator last) { Insert(where, first, last, IteratorTag()); }
     iterator erase(iterator where) { return erase(where, where + 1); }
     iterator erase(iterator first, iterator last)
     {
@@ -138,12 +149,16 @@ public:
     void clear() { Tidy(); }
 
 private:
+    struct IteratorTag {};
+
+    static void Destroy(T *value) { value->~T(); }
     void Tidy()
     {
         while (!empty())
             pop_back();
         Free();
     }
+    void Insert(iterator where, iterator first, iterator last, IteratorTag);
     void Free();
     void GrowMap(size_type blocks);
 

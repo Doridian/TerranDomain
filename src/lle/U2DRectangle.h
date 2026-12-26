@@ -43,6 +43,7 @@ public:
     // ee's own
     bool FUN_0040ddc6(const U2DPoint<T> &point) const;      // is the point in it?
     void FUN_0041da0d(S32 amount, bool notNegative);        // grow on every side
+    bool FUN_00473774(const U2DRectangle &other, U2DRectangle &both) const;  // what both have, if anything
     void FUN_0045f734(U2DPoint<T> &center) const;
     U2DPoint<T> FUN_005f82b4(const U2DPoint<T> &point) const;   // the corner that's nearest to the point
 
@@ -74,6 +75,18 @@ template <class T>
 bool U2DRectangle<T>::FUN_0040ddc6(const U2DPoint<T> &point) const
 {
     return point.GetX() >= mLeft && point.GetX() <= mRight && point.GetY() >= mTop && point.GetY() <= mBottom;
+}
+
+template <class T>
+bool U2DRectangle<T>::FUN_00473774(const U2DRectangle<T> &other, U2DRectangle<T> &both) const
+{
+    if (mLeft > other.mRight || mRight < other.mLeft || mTop > other.mBottom || mBottom < other.mTop)
+        return false;
+    both.mLeft = mLeft < other.mLeft ? other.mLeft : mLeft;
+    both.mRight = mRight > other.mRight ? other.mRight : mRight;
+    both.mTop = mTop < other.mTop ? other.mTop : mTop;
+    both.mBottom = mBottom > other.mBottom ? other.mBottom : mBottom;
+    return true;
 }
 
 template <class T>

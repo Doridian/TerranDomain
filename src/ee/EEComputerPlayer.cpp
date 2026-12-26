@@ -431,7 +431,7 @@ bool EEComputerPlayer::FUN_0055574d(S32 technology, S32 a, S32 b, bool c, S32 d,
     return result;
 }
 
-void EEComputerPlayer::FUN_0043033e(EEPlayer *a, S32 b)
+void EEComputerPlayer::FUN_0043033e(EEPlayer *a, bool b)
 {
     mCombatManager->FUN_0046fd01(a, b);
     EEPlayer::FUN_0043033e(a, b);

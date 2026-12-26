@@ -138,7 +138,6 @@ EECPResourceManager::~EECPResourceManager()
 {
     U32 i;
 
-    mAnimals.size(), mAnimals.size();       // the same with two
     for (i = 0; i < kResourceCount; i++) {
         mStorages[i].clear();
         while (mGatherers[i].size() > 0) {

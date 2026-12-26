@@ -8,6 +8,8 @@
 #include "../lle/U2DPoint.h"
 #include "../lle/UString.h"
 #include "EEAIContinentManager.h"
+#include "EEMap.h"
+#include "EEWorld.h"
 
 class EEUnit;
 class FSFile;
@@ -33,6 +35,10 @@ public:
         mKind = kLocationNone;
         mPlayer = 0;
         mTile.SetXY(0, 0);
+    }
+    bool FUN_0044e547() const                           // whether it's on the map
+    {
+        return EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(mTile) != NULL;
     }
     bool FUN_0047c537();                                // whether it's on the map; its area's tile if not
     bool FUN_0047c59b(const EECPILocation &other) const;        // whether they are next to each other

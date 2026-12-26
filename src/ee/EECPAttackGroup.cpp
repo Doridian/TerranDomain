@@ -1,0 +1,1022 @@
+#include "EECPAttackGroup.h"
+
+#include "../lle/FSFile.h"
+#include "EEAIContinent.h"
+#include "EEAIContinentManager.h"
+#include "EEAIFOBestRegionToAttack.h"
+#include "EECPAttackCommander.h"
+#include "EECPAttackSubGroup.h"
+#include "EECPCombatManager.h"
+#include "EECPCombatStrategy.h"
+#include "EECPIntelligence.h"
+#include "EECPUnitSelectionGroup.h"
+#include "EECPUnitSelector.h"
+#include "EEComplexUnit.h"
+#include "EEComputerPlayer.h"
+#include "EEPhysics.h"
+#include "EEUnitClass.h"
+#include "EEWorld.h"
+#include "EmpireEarth.h"
+#include "UnitClassRows.h"
+
+#include <map>
+
+const float kNearGroup = 324.0f;        // a unit joins a group that's within 18 tiles (squared)
+
+// calls that take from what the compiler inlines in the rest of a function
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+
+// (our name)
+template <class It>
+void FUN_00440311(const It &first, const It &last);     // puts them in any order
+
+EECPAttackGroup::EECPAttackGroup(EECPAttackCommander *commander)
+{
+    mCommander = commander;
+    mIsDone = false;
+    mUnknown64 = 0;
+    mNumber = commander->mPlayer->mCombatManager->TakeGroupNumber();
+    mContinent = 0;
+}
+
+EECPAttackGroup::~EECPAttackGroup()
+{
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--) {
+        mSubGroups[i]->Slot30();
+        mSubGroups[i]->Dereference();
+    }
+    mSubGroups.clear();
+}
+
+bool EECPAttackGroup::FUN_00453cf1(EECPPersonnelRequest *request, EEComplexUnit *unit)
+{
+    SPEND4(mSubGroups);
+    mSubGroups.size(), mSubGroups.size();
+    EEUnitClass *unitClass = unit->mClass;
+    std::multimap<float, EECPAttackSubGroup *> nearest;
+    U2DPoint<S32> tile;
+    bool isTaken = false;
+    S32 kind = FUN_00455986(unitClass);
+
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
+        if (mSubGroups[i]->mKind == kind) {
+            mSubGroups[i]->Slot40(tile, true, false);
+
+            float distance = unit->FUN_004446ae(tile.GetX(), tile.GetY());
+
+            if (distance < kNearGroup)
+                nearest.insert(std::pair<const float, EECPAttackSubGroup *>(distance, mSubGroups[i]));
+        }
+    if (nearest.size() > 0) {
+        EECPAttackSubGroup *group = (*nearest.begin()).second;
+
+        isTaken = true;
+        group->Slot4(unit);
+    }
+    return isTaken;
+}
+
+void EECPAttackGroup::FUN_004543bc(EECPAttackSubGroup *group)
+{
+    EECPAGTask task;
+    EECPILocation place;
+    EECPILocation from;
+
+    task.mPlayer = mTask.mPlayer;
+    group->Slot48(from);
+    if (FUN_00455d09(group, from, place)) {
+        task.mUnknown30 = true;
+        task.mUnknown28 = 2;
+        task.mLocation = place;
+    } else {
+        mCommander->mPlayer->mCombatManager->mDefenseCommander->FUN_004769f7(group, task, mContinent != 0);
+    }
+    if (!task.mUnknown30) {
+        task.mUnknown28 = 8;
+        task.mLocation = group->mUnknowne4;
+        task.mUnknown30 = true;
+    }
+    group->Slot14(task);
+}
+
+void EECPAttackGroup::FUN_00454485(EECPAttackSubGroup *group)
+{
+    EECPILocation place;
+    EECPILocation from;
+    EECPAGTask task;
+
+    task.mPlayer = mTask.mPlayer;
+    group->Slot48(from);
+    if (group->mRole == kRoleAttack || group->mRole == kRoleNone) {
+        if (FUN_00455ecf(group, from, place)) {
+            group->mRole = kRoleAttack;
+            task.mUnknown28 = 2;
+            task.mLocation = place;
+            task.mUnknown30 = true;
+            group->Slot14(task);
+            U32 time = gPhysicsThread->mTime;
+
+            if (group->Slot134(time))
+                goto found;
+            task.mUnknown30 = false;
+        }
+        group->mRole = kRoleNone;
+    }
+    mCommander->mPlayer->mCombatManager->mDefenseCommander->FUN_004769f7(group, task, mContinent != 0);
+    if (!task.mUnknown30 && mContinent != 0) {
+        EEAIContinent *continent = DAT_00917bc8.FUN_0042c48a(mContinent);
+
+        if (mContinent != 0) {
+            place.mArea = continent->mID;
+            place.mKind = kAreaContinent;
+            place.mTile = continent->FUN_004115b4();
+            task.mLocation = place;
+            task.mUnknown28 = 1;
+            task.mUnknown30 = true;
+        }
+    }
+found:
+    if (!task.mUnknown30) {
+        task.mUnknown28 = 8;
+        task.mLocation = group->mUnknowne4;
+        task.mUnknown30 = task.mLocation.FUN_0044e547();
+        if (!task.mUnknown30) {
+            task.mUnknown28 = 8;
+
+            EECPILocation here(group->SlotD4());
+
+            task.mLocation = here;
+            task.mUnknown30 = true;
+        }
+    }
+    group->Slot14(task);
+}
+
+void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
+{
+    std::vector<U2DPoint<S32> > unused;
+    std::vector<EEComplexUnit *> units;
+    std::vector<U16> continents;
+    EECPILocation place;
+    EECPILocation from;
+    EECPAGTask task;
+    EECPIntelligencePlayerFile *file = mCommander->GetFile(mTask.mPlayer);
+    bool isFound;
+    S32 i;
+
+    task.mPlayer = mTask.mPlayer;
+    group->Slot48(from);
+    isFound = FUN_00456069(group, from, place);
+    if (isFound) {
+        task.mUnknown28 = 2;
+        task.mLocation = place;
+        task.mUnknown30 = true;
+    }
+    // now and then one of the enemy's buildings, by the water they're on or by another
+    if (!task.mUnknown30 && gPhysicsThread->FUN_004446a5() <= 0.25f) {
+        U16 continent = group->SlotB8();
+
+        file->FUN_0047d11c(units, continent);
+        if (units.size() > 0) {
+            U32 index = gPhysicsThread->FUN_005531c2(0, units.size() - 1);
+
+            if (index < units.size()) {
+                place.mTile.X() = units[index]->mTileX;
+                place.mTile.Y() = units[index]->mTileY;
+                task.mUnknown28 = 7;
+                task.FUN_00442246(units[index]);
+                task.mLocation = place;
+                task.mUnknown30 = true;
+            }
+        } else {
+            DAT_00917bc8.FUN_00425541(continents, continent);
+            for (i = continents.size() - 1; i >= 0; i--) {
+                EEAIContinent *water = DAT_00917bc8.mContinents[continents[i]];
+
+                if (water != NULL && water->mKind == kContinentWater) {
+                    file->FUN_0047d11c(units, water->GetNumber());
+                    if (units.size() > 0) {
+                        U32 index = gPhysicsThread->FUN_005531c2(0, units.size() - 1);
+
+                        if (index < units.size()) {
+                            place.mTile.X() = units[index]->mTileX;
+                            place.mTile.Y() = units[index]->mTileY;
+                            task.mUnknown28 = 7;
+                            task.FUN_00442246(units[index]);
+                            task.mLocation = place;
+                            task.mUnknown30 = true;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    if (!task.mUnknown30 && gPhysicsThread->FUN_004446a5() <= 1.0f) {
+        U16 continent = group->SlotB8();
+        EECPCombatManager *manager = mCommander->mPlayer->mCombatManager;
+
+        if (manager->mDefenseTasks.size() > 0) {
+            // mostly one of the tasks that scenarios gave it: nine times in ten at least
+            float chance = 0.9f > manager->mDefenseTasks.size() * 0.05f + 0.5f
+                               ? 0.9f
+                               : manager->mDefenseTasks.size() * 0.05f + 0.5f;
+
+            if (gPhysicsThread->FUN_004446a5() < chance) {
+                isFound = mCommander->mPlayer->mCombatManager->FUN_00470160(task, false, true, continent);
+                task.mUnknown30 = isFound;
+            }
+        }
+        if (!isFound) {
+            EEAIContinent *water = DAT_00917bc8.FUN_0042c48a(continent);
+
+            if (water != NULL) {
+                if (water->mKind == kContinentWater) {
+                    place.mArea = water->mID;
+                    place.mKind = kAreaContinent;
+                    place.mTile = water->EEAIArea::FUN_004115b4();
+                    task.mUnknown28 = 1;
+                    task.mLocation = place;
+                    task.mUnknown30 = true;
+                } else {
+                    DAT_00917bc8.FUN_00425541(continents, continent);
+                    for (i = continents.size() - 1; i >= 0; i--) {
+                        water = DAT_00917bc8.FUN_0042c48a(continents[i]);
+                        if (water != NULL && water->mKind == kContinentWater) {
+                            place.mArea = water->mID;
+                            place.mKind = kAreaContinent;
+                            place.mTile = water->EEAIArea::FUN_004115b4();
+                            task.mUnknown28 = 1;
+                            task.mLocation = place;
+                            task.mUnknown30 = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (!task.mUnknown30) {
+        task.mUnknown28 = 8;
+        task.mLocation = group->mUnknowne4;
+        task.mUnknown30 = true;
+    }
+    if (!task.mUnknown30) {
+        task.mUnknown28 = 8;
+
+        EECPILocation here(group->SlotD4());
+
+        task.mLocation = here;
+        task.mUnknown30 = true;
+    }
+    group->Slot14(task);
+}
+
+void EECPAttackGroup::FUN_00454b90(EEPlayer *player, bool isGone)
+{
+    std::vector<EECPAttackSubGroup *>::iterator at;
+
+    if (player != NULL && mTask.mPlayer == player) {
+        if (isGone) {
+            for (at = mSubGroups.begin(); at != mSubGroups.end(); ++at) {
+                EECPAttackSubGroup *group = *at;
+
+                group->Slot11C();
+                FUN_00455c90(group);
+                group->Slot68();
+                group->Slot30();
+                group->Dereference();
+            }
+            mSubGroups.clear();
+            mIsDone = true;
+        } else {
+            for (at = mSubGroups.begin(); at != mSubGroups.end(); ++at)
+                (*at)->Slot24(true);
+        }
+    }
+}
+
+bool EECPAttackGroup::FUN_00454c08(EECPAttackSubGroup *group, EECPAttackSubGroup *other)
+{
+    bool isJoined = group != NULL && other != NULL && group->mKind == other->mKind;
+
+    if (isJoined) {
+        for (U32 i = 0; i < other->FUN_00409870(); i++) {
+            EEComplexUnit *unit = other->FUN_00409883(i);
+
+            group->Slot4(unit);
+        }
+        other->Slot108();
+    }
+    return isJoined;
+}
+
+void EECPAttackGroup::FUN_00454c70(const EECPUnitSelectionGroup &units, std::vector<EECPAttackSubGroup *> &groups)
+{
+    typedef std::pair<std::vector<U32>, std::vector<U32> > Units;    // classes, and units there are
+
+    std::map<S32, Units> kinds;
+    std::map<S32, Units>::iterator at;
+    S32 kind = kSubGroupNone;
+    EECPILocation place(mTask.mLocation);
+    EECPAGTask task(mTask);
+    EECPAttackSubGroup *group = NULL;
+    S32 i;
+
+    if (mTask.mUnknown28 != 7 && mTask.mUnknown28 != 11 && mTask.mUnknown28 != 12 && mTask.mUnknown28 != 10
+        && mTask.mUnknown28 != 1 && (place.mTile.GetX() != 0 || place.mTile.GetY() != 0 || place.mArea != 0)) {
+        if (task.mLocation.mTile.GetX() == 0 && task.mLocation.mTile.GetY() == 0)
+            place.FUN_0047c63c();
+        task.mLocation = place;
+        task.mUnknown28 = 2;
+        task.mUnknown30 = true;
+    }
+    for (i = units.mUnits.size() - 1; i >= 0; i--) {
+        EEUnit *unit = EEWorld::DAT_00918300.GetUnit(units.mUnits[i]);
+
+        if (unit != NULL && unit->mLink != NULL) {
+            kind = FUN_00455986(unit->mClass);
+            at = kinds.find(kind);
+            if (at != kinds.end()) {
+                (*at).second.second.push_back(unit->GetUnitID());
+            } else {
+                std::pair<std::map<S32, Units>::iterator, bool> added =
+                    kinds.insert(std::make_pair(kind, std::make_pair(std::vector<U32>(), std::vector<U32>())));
+
+                if (added.second == true) {
+                    at = added.first;
+                    (*at).second.second.push_back(unit->GetUnitID());
+                }
+            }
+        }
+    }
+    for (i = units.mClasses.size() - 1; i >= 0; i--) {
+        EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[units.mClasses[i]];
+
+        if (unitClass != NULL) {
+            kind = FUN_00455986(unitClass);
+            at = kinds.find(kind);
+            if (at != kinds.end()) {
+                (*at).second.first.push_back(units.mClasses[i]);
+            } else {
+                std::pair<std::map<S32, Units>::iterator, bool> added =
+                    kinds.insert(std::make_pair(kind, std::make_pair(std::vector<U32>(), std::vector<U32>())));
+
+                if (added.second == true) {
+                    at = added.first;
+                    (*at).second.first.push_back(units.mClasses[i]);
+                }
+            }
+        }
+    }
+    for (at = kinds.begin(); at != kinds.end(); ++at) {
+        switch ((*at).first) {
+        case kSubGroupLand:
+            group = new EECPASGLand(this, kSubGroupLand);
+            break;
+        case kSubGroupSea:
+            group = new EECPASGSea(this, kSubGroupSea);
+            break;
+        case kSubGroupAir:
+            group = new EECPASGAir(this, kSubGroupAir);
+            break;
+        case kSubGroupSeaTransport:
+            group = new EECPASGSeaTransport(this, kSubGroupSeaTransport);
+            break;
+        case kSubGroupAirTransport:
+            group = new EECPASGAirTransport(this, kSubGroupAirTransport);
+            break;
+        case kSubGroupHelicopter:
+            group = new EECPASGHelicopter(this, kSubGroupHelicopter);
+            break;
+        case kSubGroupAntiMatterStorm:
+            group = new EECPASGHelicopter(this, kSubGroupAntiMatterStorm);
+            break;
+        case kSubGroupHurricane:
+            group = new EECPASGSea(this, kSubGroupHurricane);
+            break;
+        case kSubGroupSubmarine:
+            group = new EECPASGSubmarine(this, kSubGroupSubmarine);
+            break;
+        }
+        switch (units.mStrategy->mKind) {
+        case 1:
+        case 5:
+            group->mRole = kRoleDefense;
+            break;
+        case 0:
+        case 4:
+            group->mRole = kRoleAttack;
+            break;
+        }
+        group->Slot8((*at).second.first, (*at).second.second, units.mStrategy->mUnknown24, units.mStrategy->mUnknown20);
+        groups.push_back(group);
+        if (group->SlotF0(task))
+            group->Slot14(task);
+    }
+}
+
+void EECPAttackGroup::FUN_00455251(const EECPUnitSelectionGroup &units)
+{
+    std::vector<EECPAttackSubGroup *> groups;
+    std::vector<EECPILocation> places;
+    EECPIntelligencePlayerFile *file = mCommander->GetFile(mTask.mPlayer);
+
+    switch (mTask.mUnknown28) {
+    default:
+        file->FUN_0047d258(places, -1);
+        if (places.size() <= 0)
+            break;
+        if (!mTask.mLocation.FUN_0044e547())
+            mTask.mLocation = EECPILocation();
+    case 1:
+    case 7:
+    case 10:
+    case 11:
+    case 12:
+        FUN_00454c70(units, groups);
+    }
+    for (U32 i = 0; i < groups.size(); i++)
+        mSubGroups.push_back(groups[i]);
+}
+
+void EECPAttackGroup::FUN_00455790(EECPAttackSubGroup *group)
+{
+    std::vector<EECPAttackSubGroup *>::iterator at;
+
+    FUN_00455c90(group);
+    at = std::find(mSubGroups.begin(), mSubGroups.end(), group);
+    if (at != mSubGroups.end()) {
+        mSubGroups.erase(at);
+        group->Slot68();
+        group->Slot30();
+        group->Dereference();
+    }
+    if (!mIsDone)
+        mIsDone = mSubGroups.size() == 0;
+}
+
+EECPAttackSubGroup *EECPAttackGroup::FUN_00455834(EEComplexUnit *unit)
+{
+    EECPAttackSubGroup *group = NULL;
+
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
+        if (mSubGroups[i]->Slot8C(unit)) {
+            group = mSubGroups[i];
+            break;
+        }
+    return group;
+}
+
+S32 EECPAttackGroup::FUN_0045587e(EEComplexUnit *unit, std::vector<EECPAttackSubGroup *> &groups)
+{
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
+        mSubGroups[i]->FUN_0045bc8c(unit, groups);
+    return groups.size();
+}
+
+void EECPAttackGroup::FUN_004558cd(std::vector<EEComplexUnit *> &units)
+{
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
+        if (mSubGroups[i]->mRole != kRoleAttack)
+            mSubGroups[i]->FUN_0045c702(units);
+}
+
+void EECPAttackGroup::FUN_0045590b(std::vector<EECPILocation> &places)
+{
+    EEPlayer *enemy = mTask.mPlayer;
+    EECPIntelligence *intelligence = mCommander->mIntelligence;
+    EECPIntelligencePlayerFile *file = intelligence->FUN_0044471f(enemy);
+
+    places.clear();
+    file->FUN_0047d258(places, -1);
+    FUN_006048ab(places);
+}
+
+EECPAttackSubGroup *EECPAttackGroup::FUN_00455944(U32 number)
+{
+    EECPAttackSubGroup *group = NULL;
+
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
+        if (mSubGroups[i]->mNumber == number) {
+            group = mSubGroups[i];
+            break;
+        }
+    return group;
+}
+
+S32 EECPAttackGroup::FUN_00455986(EEUnitClass *unitClass)
+{
+    S32 kind = kSubGroupNone;
+
+    if (!(unitClass->mTerrain & kUnitOnLand) && unitClass->mField_224 != 27) {
+        if (unitClass->mTerrain & kUnitOnWater) {
+            if (unitClass->mIndex != kHurricane) {
+                if (!unitClass->FUN_00404b37())
+                    kind = unitClass->mClassType == kClassSubmergedNaval ? kSubGroupSubmarine : kSubGroupSea;
+                else
+                    kind = kSubGroupSeaTransport;
+            } else {
+                kind = kSubGroupHurricane;
+            }
+        } else if (unitClass->mTerrain & kUnitInAir) {
+            if (unitClass->mIndex != kAntiMatterStorm) {
+                if (!unitClass->FUN_00404b37())
+                    kind = unitClass->FUN_006264ed() ? kSubGroupHelicopter : kSubGroupAir;
+                else
+                    kind = kSubGroupAirTransport;
+            } else {
+                kind = kSubGroupAntiMatterStorm;
+            }
+        }
+    } else {
+        kind = kSubGroupLand;
+    }
+    return kind;
+}
+
+bool EECPAttackGroup::FUN_00455a16(EEComplexUnit *unit)
+{
+    bool isIn = false;
+
+    if (mContinent != 0)
+        isIn = FUN_00455834(unit) != NULL;
+    return isIn;
+}
+
+S32 EECPAttackGroup::FUN_00455a2f(U32 major, U32 minor, FSFile &file)
+{
+    S32 result;
+    U32 count = 0;
+    S32 kind = 0;
+    U32 i;
+
+    mTask.FUN_0044203e(major, minor, file);
+    result = file.Read(count);
+    if (result == keseOK) {
+        mSubGroups.resize(count, NULL);
+        for (i = 0; i < count; i++) {
+            EECPAttackSubGroup *group = NULL;
+
+            kind = 0;
+            if (result == keseOK)
+                result = file.Read(kind);
+            switch (kind) {
+            case kSubGroupLand:
+                group = new EECPASGLand(this, kind);
+                break;
+            case kSubGroupSea:
+            case kSubGroupHurricane:
+                group = new EECPASGSea(this, kind);
+                break;
+            case kSubGroupAir:
+                group = new EECPASGAir(this, kind);
+                break;
+            case kSubGroupSeaTransport:
+                group = new EECPASGSeaTransport(this, kind);
+                break;
+            case kSubGroupAirTransport:
+                group = new EECPASGAirTransport(this, kind);
+                break;
+            case kSubGroupHelicopter:
+            case kSubGroupAntiMatterStorm:
+                group = new EECPASGHelicopter(this, kind);
+                break;
+            case kSubGroupSubmarine:
+                group = new EECPASGSubmarine(this, kind);
+                break;
+            }
+            mSubGroups[i] = group;
+            group->Reference();
+            group->Dereference();
+            if (result == keseOK)
+                group->SlotF8(major, minor, file);          // whatever comes of it
+        }
+        count = 0;
+        result = file.Read(count);
+        if (result == keseOK) {
+            mOrders.resize(count);
+            for (i = 0; i < count; i++)
+                if (result == keseOK)
+                    result = mOrders[i].FUN_00441d0b(major, minor, file);
+            if (result == keseOK)
+                result = file.Read(mNumber);
+            if (result == keseOK)
+                result = file.Read(mContinent);
+            if (result == keseOK)
+                result = file.Read(mIsDone);
+        }
+    }
+    return result;
+}
+
+void EECPAttackGroup::FUN_00455c90(EECPAttackSubGroup *group)
+{
+    if (group != NULL)
+        for (S32 i = mOrders.size() - 1; i >= 0; i--)
+            if (mOrders[i].mSubGroup == group || mOrders[i].mOther == group)
+                mOrders[i].mIsSet = false;
+}
+
+bool EECPAttackGroup::FUN_00455d09(EECPAttackSubGroup *group, const EECPILocation &from, EECPILocation &place)
+{
+    typedef std::multimap<float, EECPILocation> Places;
+
+    EEAIFOBestInfluenceRegionToAirStrike best(group, from.mTile, gPhysicsThread->FUN_004446a5());
+    Places sorted;
+    std::vector<EECPILocation> places;
+    std::vector<EECPILocation> targets;
+    EECPILocation here(from);
+    EECPASGAir *air = dynamic_cast<EECPASGAir *>(group);
+    float value;
+    bool isFound = false;
+
+    place.Clear();
+    FUN_0045590b(places);
+    if (places.size() > 0) {
+        if (air != NULL) {
+            air->Slot1E8(places, targets);
+            for (S32 i = targets.size() - 1; i >= 0; i--) {
+                value = best.FUN_0042dd02(targets[i]);
+
+                sorted.insert(std::make_pair(value, targets[i]));
+            }
+            if (sorted.size() > 0) {
+                place = (*sorted.begin()).second;
+                isFound = true;
+            }
+        } else {
+            isFound = true;
+            place = places.begin()[0];
+        }
+    }
+    return isFound;
+}
+
+bool EECPAttackGroup::FUN_00455ecf(EECPAttackSubGroup *group, const EECPILocation &from, EECPILocation &place)
+{
+    typedef std::multimap<float, EECPILocation> Places;
+
+    EEAIFOBestInfluenceRegionToAttack best(group, from.mTile);
+    Places sorted;
+    Places::iterator at;
+    std::vector<EECPILocation> places;
+    EECPILocation here(from);
+    float value;
+    bool isFound = false;
+
+    place.Clear();
+    if (mContinent == 0 && here.FUN_0047c537()) {
+        FUN_0045590b(places);
+        if (places.size() > 0) {
+            if (group != NULL) {
+                for (S32 i = places.size() - 1; i >= 0; i--) {
+                    value = best.FUN_0042dd02(places[i]);
+
+                    sorted.insert(std::make_pair(value, places[i]));
+                }
+for (at = sorted.begin(); !(at == sorted.end()); ++at)
+                    if (group->SlotC8((*at).second)) {
+                        place = (*at).second;
+                        isFound = true;
+                        break;
+                    }
+            } else {
+                place = places.begin()[0];
+                isFound = true;
+            }
+        }
+    }
+    return isFound;
+}
+
+bool EECPAttackGroup::FUN_00456069(EECPAttackSubGroup *group, const EECPILocation &from, EECPILocation &place)
+{
+    place.Clear();
+    return false;
+}
+
+void EECPAttackGroup::FUN_00456077(const EECPCombatStrategy &strategy, const std::vector<U32> &units)
+{
+    EECPUnitSelectionGroup group;
+
+    group.mLocation = mTask.mLocation;
+    group.mPlayer = mCommander->mPlayer;
+    group.mEnemy = mTask.mPlayer;
+    group.mUnits = units;
+    group.mStrategy = strategy.FUN_00473e71();
+    group.mTask = mTask;
+    mCommander->mPlayer->mCombatManager->mUnitSelector->FUN_00494f0d(&group);
+    if (EEWorld::DAT_00918300.mUnknownb9b && mCommander->mPlayer->mCombatManager->mIsActive
+        && mCommander->mPlayer->mDifficulty != 0)
+        FUN_0045720d(group);
+    FUN_00455251(group);
+    mIsDone = mSubGroups.size() == 0;
+}
+
+void EECPAttackGroup::FUN_00456154()
+{
+    mSubGroups.size(), mSubGroups.size(), mSubGroups.size();
+    std::map<U16, S32> counts;
+    std::map<U16, S32>::iterator at;
+    U16 continent = 0;
+    S32 i;
+
+    for (i = mSubGroups.size() - 1; i >= 0; i--) {
+        mSubGroups[i]->Slot104();
+        if (mContinent != 0) {
+            continent = mSubGroups[i]->SlotB8();
+            if (continent != 0) {
+                at = counts.find(continent);
+                if (at != counts.end())
+                    (*at).second += mSubGroups[i]->FUN_00409870();
+                else
+                    counts.insert(std::pair<const U16, S32>(continent, mSubGroups[i]->FUN_00409870()));
+            }
+        }
+    }
+    // it guards the one where most of it are
+    S32 most = 0;
+
+    if (mContinent != 0) {
+        continent = 0;
+        for (at = counts.begin(); at != counts.end(); ++at)
+            if (continent == 0 || (*at).second > most) {
+                continent = (*at).first;
+                most = (*at).second;
+            }
+        mContinent = continent;
+    }
+}
+
+bool EECPAttackGroup::FUN_004562c0(EECPAGOrder *order, U32 time)
+{
+    switch (order->mKind) {
+    case kOrderLoseUnit:
+        FUN_00456379(order);
+        break;
+    case kOrderSplit:
+        FUN_00456e92(order->mSubGroup);
+        break;
+    case kOrderRemove:
+        FUN_00455790(order->mSubGroup);
+        break;
+    case kOrderState:
+        order->mSubGroup->SlotEC(order->mState, time);
+        break;
+    case kOrderJoin:
+        if (order->mOther != NULL)
+            FUN_00454c08(order->mSubGroup, order->mOther);
+        break;
+    case kOrderState1004:
+        order->mSubGroup->SlotEC(1004, time);
+        break;
+    case kOrderNewTask:
+        FUN_004564fb(order->mSubGroup);
+        break;
+    case kOrderState6007:
+        order->mSubGroup->SlotEC(6007, time);
+        break;
+    }
+    return true;
+}
+
+bool EECPAttackGroup::FUN_0045636d(EEUnit *unit) { return FUN_004570e5(unit); }
+
+void EECPAttackGroup::FUN_00456379(EECPAGOrder *order)
+{
+    EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit(order->mUnit));
+
+    if (unit != NULL)
+        order->mSubGroup->Slot130(unit);
+    if (order->mSubGroup->FUN_00409870() == 0)
+        FUN_00455790(order->mSubGroup);
+}
+
+S32 EECPAttackGroup::FUN_004563d1(U32 major, U32 minor)
+{
+    S32 result = mTask.FUN_004420da(major, minor);
+    U32 i;
+
+    if (result == keseOK) {
+        bool hasTask = mTask.mPlayer != NULL;
+
+        for (i = 0; i < mSubGroups.size(); i++)
+            if (result == keseOK)
+                result = mSubGroups[i]->Slot110(major, minor);
+        for (i = 0; i < mOrders.size(); i++)
+            if (result == keseOK)
+                result = mOrders[i].FUN_00441dde(major, minor, this);
+        // a group without a task goes, and parts without units
+        i = 0;
+        while (i < mSubGroups.size()) {
+            if (!hasTask || ((*(mSubGroups.begin() + i))->FUN_00409870() == 0 && mSubGroups[i]->mUnknown188 == NULL)) {
+                U32 count = mSubGroups.size();
+
+                FUN_00455790(mSubGroups[i]);
+                if (count != mSubGroups.size())
+                    i = 0;
+                else
+                    i++;
+            } else {
+                i++;
+            }
+        }
+        if (!hasTask)
+            mContinent = 0;
+    }
+    return result;
+}
+
+void EECPAttackGroup::FUN_004564fb(EECPAttackSubGroup *group)
+{
+    if (dynamic_cast<EECPASGLand *>(group) != NULL)
+        FUN_00454485(group);
+    else if (dynamic_cast<EECPASGSea *>(group) != NULL)
+        FUN_0045462a(group);
+    else if (dynamic_cast<EECPASGAir *>(group) != NULL)
+        FUN_004543bc(group);
+}
+
+S32 EECPAttackGroup::FUN_00456d76(U32 major, U32 minor, FSFile &file)
+{
+    U32 count = 0;
+    S32 result;
+    U32 i;
+
+    mTask.FUN_0044213e(major, minor, file);
+    count = mSubGroups.size();
+    result = file.Write(count);
+    if (result == keseOK)
+        for (i = 0; i < count; i++) {
+            S32 kind = mSubGroups[i]->mKind;
+
+            if (result == keseOK)
+                result = file.Write(kind);
+            if (result == keseOK)
+                result = mSubGroups[i]->Slot114(major, minor, file);
+        }
+    count = mOrders.size();
+    result = file.Write(count);
+    if (result == keseOK)
+        for (i = 0; i < count; i++)
+            if (result == keseOK)
+                result = mOrders[i].FUN_00441e2d(major, minor, file);
+    if (result == keseOK)
+        result = file.Write(mNumber);
+    if (result == keseOK)
+        result = file.Write(mContinent);
+    if (result == keseOK)
+        result = file.Write(mIsDone);
+    return result;
+}
+
+void EECPAttackGroup::FUN_00456e92(EECPAttackSubGroup *group)
+{
+    std::vector<EEComplexUnit *> units;
+    EECPAttackSubGroup *other = NULL;
+    EECPAGOrder order;
+
+    if (group != NULL) {
+        if (group->FUN_00409870() > 1) {
+            group->Slot94(units);
+            if (units.size() > 0) {
+                switch (FUN_00455986(units[0]->mClass)) {
+                case kSubGroupLand:
+                    other = new EECPASGLand(this, kSubGroupLand);
+                    break;
+                case kSubGroupSea:
+                    other = new EECPASGSea(this, kSubGroupSea);
+                    break;
+                case kSubGroupHurricane:
+                    other = new EECPASGSea(this, kSubGroupHurricane);
+                    break;
+                case kSubGroupSubmarine:
+                    other = new EECPASGSubmarine(this, kSubGroupSubmarine);
+                    break;
+                case kSubGroupAir:
+                    other = new EECPASGAir(this, kSubGroupAir);
+                    break;
+                case kSubGroupAirTransport:
+                    other = new EECPASGAirTransport(this, kSubGroupAirTransport);
+                    break;
+                case kSubGroupSeaTransport:
+                    other = new EECPASGSeaTransport(this, kSubGroupSeaTransport);
+                    break;
+                case kSubGroupHelicopter:
+                    other = new EECPASGHelicopter(this, kSubGroupHelicopter);
+                    break;
+                case kSubGroupAntiMatterStorm:
+                    other = new EECPASGHelicopter(this, kSubGroupAntiMatterStorm);
+                    break;
+                }
+                if (other != NULL) {
+                    group->Slot5C(other, units);
+                    if (other->FUN_00409870() != 0) {
+                        mSubGroups.push_back(other);
+                    } else {
+                        FUN_00455c90(other);
+                        other->Slot30();
+                        other->Dereference();
+                        other = NULL;
+                    }
+                }
+            }
+        } else {
+            group->mTask.mUnknown30 = false;
+        }
+    }
+}
+
+bool EECPAttackGroup::FUN_004570a3(EEComplexUnit *old, EEComplexUnit *unit)
+{
+    bool isIn = false;
+
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--) {
+        isIn = mSubGroups[i]->Slot128(old, unit);
+        if (isIn)
+            break;
+    }
+    return isIn;
+}
+
+bool EECPAttackGroup::FUN_004570e5(EEUnit *unit)
+{
+    EECPAGOrder order;
+    EEComplexUnit *leaving = unit->mComplexUnit;
+    bool isIn = false;
+
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--) {
+        isIn = mSubGroups[i]->Slot130(leaving);
+        if (isIn && mSubGroups[i]->FUN_00409870() == 0) {
+            order.mKind = kOrderRemove;
+            order.FUN_00441f22(mSubGroups[i]);
+            order.mIsSet = true;
+            mOrders.push_back(order);
+            break;
+        }
+    }
+    return isIn;
+}
+
+void EECPAttackGroup::FUN_0045717d(U32 time)
+{
+    for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
+        if (mSubGroups[i]->mNextUpdate <= time)
+            mSubGroups[i]->Slot168(time);
+    while (!mOrders.empty()) {
+        if (mOrders.front().mIsSet)
+            FUN_004562c0(&mOrders.front(), time);
+        mOrders.pop_front();
+    }
+}
+
+void EECPAttackGroup::FUN_0045720d(EECPUnitSelectionGroup &units)
+{
+    std::vector<U32> classes;
+    std::vector<U32> improvements;
+    EEComputerPlayer *player = mCommander->mPlayer;
+    S32 count;
+    S32 most;
+    U32 i;
+    U32 j;
+    U32 k;
+
+    count = player->mImprovedUnits;
+    most = player->mImprovementsPerUnit;
+    // ee's mistake: it looks for them in the other list, so one can be there several times
+    for (j = 0; j < units.mClasses.size(); j++)
+        if (std::find(improvements.begin(), improvements.end(), units.mClasses[j]) == improvements.end())
+            classes.push_back(units.mClasses[j]);
+    for (j = 0; j < units.mUnits.size(); j++) {
+        EEUnit *unit = EEWorld::DAT_00918300.GetUnit(units.mUnits[j]);
+
+        if (unit != NULL
+            && std::find(improvements.begin(), improvements.end(), (U32)unit->mClass->GetIndex()) == improvements.end())
+            classes.push_back(unit->mClass->GetIndex());
+    }
+    FUN_00440311(classes.begin(), classes.end());
+    for (i = 0; i < (U32)count; i++)
+        if (classes.size() > i) {
+            EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[classes[i]];
+
+            player->GetUpgrade(unitClass->mIndex);
+            improvements.clear();
+            for (j = 0; j < 16; j++)
+                if (player->FUN_00555575(unitClass->GetIndex(), j, NULL))
+                    improvements.push_back(j);
+            FUN_00440311(improvements.begin(), improvements.end());
+            for (j = 0; j < (U32)most; j++)
+                if (improvements.size() > j) {
+                    U32 improvement = improvements[j];
+
+                    SPEND4(classes);
+                    SPEND4(classes);
+                    SPEND4(classes);
+                    for (k = 0; k <= j; k++)
+                        if (player->FUN_00555575(unitClass->GetIndex(), improvement, NULL)) {
+                            player->FUN_0055bf4a(unitClass, improvement);
+                            player->FUN_0055c0e0(unitClass->mIndex, improvement, false);
+                        }
+                }
+        }
+}

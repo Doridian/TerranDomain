@@ -1203,9 +1203,9 @@ bool EECPUSGatherUnitsFromDefendingGroups::FUN_00495a59(EEComplexUnit *unit) con
         EECPAttackSubGroup *group = mPlayer->mCombatManager->mAttackCommander->FUN_0045125d(unit);
 
         if (group != NULL) {
-            if (group->mState != kGroupState2006 && group->mState != kGroupState8001 && group->mUnknown1d8 >= 0
-                && (group->mUnknown1d8 <= 1 || group->mUnknown1d8 == 3))
-                result = group->mGroup->mUnknown68 == 0;
+            if (group->mState != kGroupState2006 && group->mState != kGroupState8001 && group->mRole >= 0
+                && (group->mRole <= 1 || group->mRole == 3))
+                result = group->mGroup->mContinent == 0;
             else
                 result = false;
         }

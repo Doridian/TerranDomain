@@ -38,7 +38,9 @@ enum {
     kAircraftCarrier2 = 127,
     kAntiAirGun = 145,
     kAntiAirMissile = 147,
+    kCruiser = 163,
     kHeroStone = 165,
+    kHurricane = 182,
     kFishingBoatModern = 211,
     kProphet = 216,
     kForage = 55,
@@ -48,8 +50,10 @@ enum {
     kEagle = 327,
     kVolcano = 366,
     kTransportHelicopter = 376,
+    kNavalMine = 386,
     kFemaleCitizen = 480,
-    kCyberLaboratory = 586
+    kCyberLaboratory = 586,
+    kAntiMatterStorm = 660
 };
 
 #endif

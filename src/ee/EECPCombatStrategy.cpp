@@ -4,36 +4,17 @@
 #include "EEComputerPlayer.h"
 
 EECPCombatStrategy::EECPCombatStrategy()
+    : mAirShare(0.0f), mNavalShare(0.0f), mLandShare(0.0f), mUnknown20(0), mUnknown24(0), mSize(0), mLeft(0),
+      mAirCount(0), mNavalCount(0), mLandCount(0), mKind(kStrategyAttack), mUsesFavorites(true)
 {
-    mAirShare = 0.0f;
-    mUnknown20 = 0;
-    mUnknown24 = 0;
-    mNavalShare = 0.0f;
-    mSize = 0;
-    mLeft = 0;
-    mAirCount = 0;
-    mNavalCount = 0;
-    mLandShare = 0.0f;
-    mLandCount = 0;
-    mKind = kStrategyAttack;
-    mUsesFavorites = true;
 }
 
 EECPCombatStrategy::EECPCombatStrategy(const EECPCombatStrategy &other)
-    : mRequirements(other.mRequirements)
+    : mRequirements(other.mRequirements), mAirShare(other.mAirShare), mNavalShare(other.mNavalShare),
+      mLandShare(other.mLandShare), mUnknown20(other.mUnknown20), mUnknown24(other.mUnknown24), mSize(other.mSize),
+      mLeft(other.mLeft), mAirCount(other.mAirCount), mNavalCount(other.mNavalCount), mLandCount(other.mLandCount),
+      mKind(other.mKind), mUsesFavorites(other.mUsesFavorites)
 {
-    mAirShare = other.mAirShare;
-    mNavalShare = other.mNavalShare;
-    mLandShare = other.mLandShare;
-    mUnknown20 = other.mUnknown20;
-    mUnknown24 = other.mUnknown24;
-    mSize = other.mSize;
-    mLeft = other.mLeft;
-    mAirCount = other.mAirCount;
-    mNavalCount = other.mNavalCount;
-    mLandCount = other.mLandCount;
-    mKind = other.mKind;
-    mUsesFavorites = other.mUsesFavorites;
 }
 
 EECPCombatStrategy::~EECPCombatStrategy()

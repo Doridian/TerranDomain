@@ -18,16 +18,9 @@ enum {
 class EECPUnitRequirement {
 public:
     EECPUnitRequirement()
+        : mUnknown4(-1), mUnknown8(-1), mLeft(0), mCount(0), mClassType(kClassTypeCount), mUnitClass(0),
+          mUnknown1c(23), mFamily(0), mKind(kUnitsCounter)
     {
-        mUnknown4 = -1;
-        mUnknown8 = -1;
-        mLeft = 0;
-        mCount = 0;
-        mClassType = kClassTypeCount;
-        mUnitClass = 0;
-        mUnknown1c = 23;
-        mFamily = 0;
-        mKind = kUnitsCounter;
     }
     EECPUnitRequirement(const EECPUnitRequirement &other)
     {
@@ -56,6 +49,18 @@ public:
         return *this;
     }
 
+    void Clear()                        // ee:0045185d (our name)
+    {
+        mUnknown4 = -1;
+        mUnknown8 = -1;
+        mClassType = kClassTypeCount;
+        mUnitClass = 0;
+        mUnknown1c = 23;
+        mFamily = 0;
+        mKind = kUnitsCounter;
+        mLeft = 0;
+        mCount = 0;
+    }
     void Took()                         // one of them was found (our name)
     {
         mLeft = mLeft - 1 > 0 ? mLeft - 1 : 0;

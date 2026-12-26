@@ -3676,7 +3676,7 @@ void EEPlayer::FUN_0055c631()
 
 // These do nothing for a person: EEComputerPlayer has them. Where the original
 // has them isn't known, as the linker keeps one empty function for all.
-void EEPlayer::FUN_0043033e(EEPlayer *, S32)
+void EEPlayer::FUN_0043033e(EEPlayer *, bool)
 {
 }
 

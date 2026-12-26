@@ -16,6 +16,7 @@
 class EEComplexUnit;
 class EEComputerPlayer;
 class EEUnit;
+class FSFile;
 struct EEReplacedUnit;
 
 // Units that a manager wants
@@ -45,6 +46,9 @@ class EECPPersonnel {
 public:
     EECPPersonnel(EEComputerPlayer *player);
     virtual ~EECPPersonnel();
+    virtual S32 FUN_00482d0a(U32 major, U32 minor, FSFile &file);   // loads it
+    virtual S32 FUN_0048379f(U32 major, U32 minor);                 // after loading everything
+    virtual S32 FUN_00483ae4(U32 major, U32 minor, FSFile &file);   // saves it
 
     void FUN_00482520();
     void FUN_004825c6(U32 unitClass, S32 count);    // so many of a class won't be trained

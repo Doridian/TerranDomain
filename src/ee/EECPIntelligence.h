@@ -6,6 +6,8 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/U2DRectangle.h"
+#include "EECPILocation.h"
 
 #include <map>
 #include <vector>
@@ -33,8 +35,10 @@ public:
     // counts the player's units, all there are; twice a minute unless isNow
     void FUN_0047cbcc(EEComputerPlayer *computer, bool isNow, bool withArmies);
     S32 FUN_0047d0e6(S32 family);                   // how many units of a mField_224
-    S32 FUN_0047d11c(U16 continent);                // how many buildings that make towns, on a continent; 0: all
-    S32 FUN_0047d1c0(U16 continent);                // how many units there
+    void FUN_0047d11c(std::vector<EEComplexUnit *> &units, U16 continent);  // the buildings that make towns, on a continent; 0: all
+    // its places to attack, the least defended first
+    void FUN_0047d258(std::vector<EECPILocation> &places, S32);
+    void FUN_0047d1c0(U16 continent, std::vector<EEComplexUnit *> &units);  // all its units there
 
     // (our names) how strong it is, and which share of that flies or is at sea
     U32 GetPower() const { return mAirPower + mLandPower + mNavalPower; }
@@ -44,7 +48,7 @@ public:
     std::vector<EECPIArmy *> mArmies;               // 4
     std::vector<ClassCount> mClasses;               // 14   the most numerous first
     std::vector<FamilyCount> mFamilies;             // 24
-    S32 mUnknown34[4];                              // 34   a rectangle around its units
+    U2DRectangle<S32> mBounds;                      // 34   around its units (our name)
     EEPlayer *mPlayer;                              // 44
     EEComputerPlayer *mComputer;                    // 48   whose this is
     float mStrength;                                // 4c   how many soldiers it has
@@ -75,6 +79,8 @@ public:
     virtual ~EECPIntelligence();
 
     EECPIntelligencePlayerFile *FUN_0044471f(EEPlayer *player);     // made when there's none
+    // one with its units counted, made when there is none
+    EECPIntelligencePlayerFile *FUN_0047d90b(EEComputerPlayer *computer, EEPlayer *player);
     EEPlayer *FUN_0047d99a(EEPlayer *player);                   // any of its enemies, by chance; without one player 0
 
     EEComputerPlayer *mPlayer;                                  // 4

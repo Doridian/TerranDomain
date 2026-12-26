@@ -747,7 +747,7 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
                         if (others[j] != players[i]) {
                             EEWorld::DAT_00918300.FUN_0052d5d7(player->mPlayerNumber, others[j], mUnknowncc);
                             if (mUnknowncc != 1)
-                                player->FUN_0043033e(EEWorld::DAT_00918300.GetPlayer(others[j]), 0);
+                                player->FUN_0043033e(EEWorld::DAT_00918300.GetPlayer(others[j]), false);
                         }
                     }
                 }

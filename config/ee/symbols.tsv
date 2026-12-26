@@ -90,7 +90,18 @@
 0042f51a	func	NearestGateSorter::operator()	0046b0c5 and 0046bad8, parts of the sort of 004697a6, call it; so does UnitSorter's sort (00440455)
 0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
 0043d724	func	EEComputerPlayer::FUN_0043d724	slot 0x98 of its vtable (008264c0); 39 bytes that the analysis did not see as a function
+00441c35	func	??0EECPAGOrder@@QAE@XZ	the instance that 004563d1 calls
+00441fb3	func	??0EECPAGTask@@QAE@XZ	the instance that  calls
+004421fd	func	??4EECPAGTask@@QAEAAV0@ABV0@@Z	the instance that 00455ecf calls
+0044e535	func	?Clear@EECPILocation@@QAEXXZ	the instance that 00455ecf calls
+0044e5dc	func	?push_back@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXABVEECPAGOrder@@@Z	the instance that 004563d1 calls
 004505fd	func	?Tidy@?$tree@JU?$pair@$$CBJJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXXZ	for the maps of numbers: what ~EECPCivilizationManager (0046c6e9) calls for its three; the same code as std::tree<unsigned long, std::pair<const unsigned long, long>, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, long> > >::Tidy, which the linker folds
+0045182d	func	??0EECPUnitRequirement@@QAE@XZ	the instance that 00450e07 calls
+0045185d	func	?Clear@EECPUnitRequirement@@QAEXXZ	the instance that 00450e07 calls
+004518c3	func	?push_back@?$vector@VEECPUnitRequirement@@V?$allocator@VEECPUnitRequirement@@@std@@@std@@QAEXABVEECPUnitRequirement@@@Z	the instance that 00450e07 calls
+00457597	func	?resize@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXI@Z	the instance that 00455251 calls
+004575d5	func	?pop_front@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXXZ	the instance that 004563d1 calls
+004578bc	func	?Tidy@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@AAEXXZ	the instance that  calls
 00465008	func	??RTownContinentSorter@@QAE_NABU?$pair@PAVEEAIContinent@@PAVEETown@@@std@@0@Z	the comparison of 004696b2
 00465082	func	??RChokePointSorter@@QAE_NPAVEEAIArea@@0@Z	the comparison of 0046988a
 00468ba7	func	?push_front@?$deque@U?$pair@KV?$U2DPoint@J@@@std@@V?$allocator@U?$pair@KV?$U2DPoint@J@@@std@@@2@@std@@QAEXABU?$pair@KV?$U2DPoint@J@@@2@@Z	the instance that 0046569c calls
@@ -176,6 +187,8 @@
 0046d6ad	func	EECPCivilizationManager::FUN_0046d6ad	in its vtable
 0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name
 0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name
+00473bc4	func	??0EECPCombatStrategy@@QAE@XZ	the instance that 00450e07 calls
+00473c2e	func	??0EECPCombatStrategy@@QAE@ABV0@@Z	the instance that 00450e07 calls
 00486924	func	EECPResearchManager::SetNextRandomResearchTime	its own message 008a2584 begins with the name
 00486a74	func	EECPResearchManager::Update	its own message 008a25dc begins with the name
 00488eb3	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsUnfinishedHouse@@_N@Z	the template of 00488b73 with another test: 004882ec calls it
@@ -515,6 +528,7 @@
 005bf6b3	func	??4EETechTreeNode@@QAEAAV0@ABV0@@Z	vector<EETechTreeNode>'s copying uses it; does nothing for itself; returns itself
 005c2a2f	func	??0EEMInGameChat@@QAE@ABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005c2cc2	func	??0Class_005c2cc2@@QAE@XZ	called for the lines of chat in 00660c45 and 00661e91; the class has no name of its own
+005c329a	func	??Diterator@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QBEAAVEECPAGOrder@@XZ	the instance that 00455251 calls
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
