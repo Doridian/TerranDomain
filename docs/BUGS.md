@@ -225,6 +225,9 @@ which multiplayer between the original and a port would have to keep.
 | ee:005035ad (the entry of a unit remembered in the fog) | For a building that was unfinished when last seen, looks up its owner's building-site graphic by the entry's `mPlayer`, which it never sets: it is still the number of whatever unit the entry was used for before. The wrong player's upgrade can be asked, so the site can look like another epoch's | code; only what's drawn |
 | ee:00502622 (a unit's entry) | The colour of a waypoint's mark comes from the id of its unit: one part is `id % 6 * 0.2`, but the others `(id + 1) * 0.2` and `(id + 2) * 0.2`, without the remainder, so for nearly all units they are over 1, and there are far fewer colours than meant | code; only what's drawn |
 | the same | The mark of a waypoint is put in the list of shadows by the test for the unit it belongs to | code; only what's drawn |
+| ee:00658a41 (attack ground, by the mouse) | Nearer than the unit's least range no order goes out, but the mark of an order is shown at the place all the same, and the mode ends | code, `make difftest` |
+| ee:00659a3b (the keys in a cinematic) | F1 is only looked for if the keyboard has no Escape key, so it never ends a cinematic | code |
+| ee:0064f86c, 0064f92a (start placing a gate or wall) | Read the technology's data before they look whether there is one | code |
 
 ## Units that fire without a pause (open)
 

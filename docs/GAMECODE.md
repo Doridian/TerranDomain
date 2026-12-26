@@ -465,6 +465,61 @@ The threads that meet here:
 **Undo.** The queue also keeps the last 100 actions that the scenario editor can
 undo (`0066226d`) and do again (`00661984`).
 
+### What the mouse does over the world
+
+The form of the game (`EEUIFMainGame`) is always in one mode (`mUnknown5c0`,
+changed by `0064fc01`). A table has a function for each mode that gets the mouse,
+and one that gets the keys (`src/ee/EEUIFMainGameModes.cpp`). None runs while a
+control has the mouse.
+
+| Mode | A click | Function |
+| --- | --- | --- |
+| 0 | selects, or gives an order | `00659656` |
+| 1 | places a building | `00658c60` |
+| 2 | sets a rally point | `006597ff` |
+| 3 | unloads a transport there | `006591fc` |
+| 4 | moves the camera | `006599af` |
+| 5 | casts a calamity | `006594e7` |
+| 6, 11 | places a wall; a gate | `00658ead`, `00658e77` |
+| 7 | garrisons the unit there | `00658fc2` |
+| 8 to 10, 12 to 15 | an order for the planes of an airport or carrier | `006587bc` |
+| 16 | heals | `00659391` |
+| 17 | nothing: a cinematic | |
+| 18 | sends a flare | `00658ee3` |
+| 19 | attacks the ground | `00658a41` |
+
+With shift held, placing, rally points and the planes' orders stay in their mode,
+and the order is queued. For rally points and planes, the mode then ends when shift is let go.
+
+**Selecting** (`EEUICSelectUnits`). The left button takes the mouse. After 10 pixels
+it draws a rectangle, and `EEALasso` selects what is in it. A double click on one's own living unit selects
+all of its class in sight.
+
+**Ordering** (`EEUICCommandUnits`). The right button's order goes out when the
+button is let go. Dragged further than 2 percent of the window's width, it also says
+where the units are to look, and an arrow shows it. Only if one of the selected can be
+told so: ships, land units, citizens, priests, transports, helicopters, but not planes.
+Without a drag they look the way they go, from the middle of the selection to
+the place.
+
+**The pointer** over a unit (`0065029e`) says what a right click would do. It asks for each
+thing that the selected units can do (the bits of `EEGroup::mUnknown38`), in the order 0x10, 4, 0x40,
+1, 2, and the last that has an answer wins. For an enemy (`0064ee0f`): attack if one of
+the units can damage it and isn't nearer than its least range, "too close" if all that can
+are, else none. A priest (`0064f232`) heals its own and converts an enemy's, if one of the selected
+can.
+
+**Placing a building.** Pictures of it (`EEGhostUnit`) follow the mouse, and each knows
+whether it can be there (`mCanBeThere`). A click counts only if all can. Farms are the exception: with several,
+those that can't be there are left out. The order carries only the first picture's tile. Walls take a click for the start and one for each end, and the right button ends them.
+A gate goes only on a wall. A calamity that needs no place is cast at once (`0064f9c3`).
+
+**Hot keys** come from two places. The interface's database has the forms' own, and `0064c8b0`
+adds those of the game in code, in three groups that `0064fbb3` turns on and off:
+the digits (select a saved group, twice to go there, with shift to add it, with ctrl to save it), Alt with S, D, G
+or A for the units' behaviour, Alt+F for the flare, F1 to F11, space for the last event, and ctrl with letters for the
+next unit of a kind. A port that lets the player bind keys has to cover both.
+
 ### What a port has to change
 
 - **Resolution.** Menus are at 1024x768 and the editor and loading for it at
@@ -490,8 +545,9 @@ undo (`0066226d`) and do again (`00661984`).
   polls (hot keys that repeat, scrolling, blinking) need a turn with each frame.
 
 `tests/ee/UserInterface.cpp` runs the loop, the messages, the window's and the
-queue against the original's. Not written yet: the forms' own classes,
-`EEUIManager` and `EEUIMiniMap`.
+queue against the original's, `tests/ee/MainForm.cpp` the modes and pointers
+that don't match. Not written yet: the main form's constructor with its hot
+keys (`0064c8b0`), what it does from `0064fd4e` on but for `0065029e`, the other forms and `EEUIManager`.
 
 ## What has made it match
 
@@ -585,6 +641,13 @@ Besides what DECOMPILING.md lists:
 - **`v.begin()[i]`** is `imul; add; mov [eax+28h]`, `v[i]` one level more of inline functions:
   `[ecx+eax+28h]` (`EEAirTrafficControl::FUN_005fe9ae`). `At(v, i)` (`UnitFunctions.h`) is one more
   than that, and moves which of them stay calls.
+- **`mov eax, [x]; fld [y]`** where a point is set: `SetX(x); SetY(y);`, not `SetXY` or a constructor.
+- **A call of a point's copy constructor from lle** where ours calls `operator=`: the header's
+  inline one isn't used (`GE2DPOINT_COPY_IMPORTED` in `EEUICSelectUnits.cpp`).
+- **`mov eax, [x+41ch]` stored twice, then `fld; fld; fmulp`**: a getter's result squared, through an
+  inline function that returns it by value.
+- **Which of two pointers gets `ebx`** can hang on the order of their declarations alone
+  (`EEUIFMainGame::FUN_0064f128`): try all orders before anything else.
 - **`x + 0.5f` of two fields by their getters** loads 0.5 once, `SetXY(a->GetTileX() + 0.5f, a->GetTileY()
   + 0.5f)`; of the fields themselves twice.
 - **`fld x; fmul [constant]`** is a literal or a `#define`, `fld [constant]; fmul x` a `const float`.

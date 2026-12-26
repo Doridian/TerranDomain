@@ -48,6 +48,11 @@ tools/run.py key F10                # the game's menu
 Leave a second or two between the clicks for the next screen. Right clicks
 are `--button 3`. In the save screen, click the name field before typing.
 
+**F10 by its name is sometimes lost.** xdotool presses Alt with it, by Xvfb's
+keyboard map, and Wine then doesn't always hand it to DirectInput: in 60
+presses 14 never reached the game, with the hook or without. By its number none of 60 was lost:
+`tools/run.py key 76`.
+
 To start in a saved game without the menus, see the switches below:
 `tools/run.py start 'loadgame "name.ees"'`.
 
