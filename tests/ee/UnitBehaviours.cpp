@@ -659,7 +659,7 @@ DIFFTEST(PriestTriggers, "EEUCBasicPriest::FUN_0061b677")
 
 // ---- what a priest converts ----
 
-static U32 SomeUnits(const GE3DPoint &location, float distance, std::vector<EEUnit *> &units)
+static S32 SomeUnits(const GE3DPoint &location, float distance, std::vector<EEComplexUnit *> &units)
 {
     sTest->Put(&location, sizeof(location));
     sTest->Put(distance);
@@ -685,7 +685,7 @@ DIFFTEST(PriestHasConverted, "EEUCBasicPriest::FUN_006000c6")
     Watch(t, "EEUCBasicPriest::FUN_005ffeea", "u:r");
     Watch(t, "EEUCBasicPriest::FUN_00600381", "uuB:b");
     Watch(0x638670, "converts", "_uib:w");
-    Replace(0x635f39, SomeUnits);
+    Replace(t, "FUN_00635f39", (void *)SomeUnits);
     WatchSounds();
     while (t.Case(20000)) {
         MakeWorld(t);
@@ -819,7 +819,7 @@ DIFFTEST(GateOpens, "EEUCGate::FUN_00602ecd")
         sets->mSets.push_back(i == 98 ? (EEUnitSet *)sSet : NULL);
     sUnitVirtuals.Copy("EEComplexUnit::vftable", 60);
     sUnitVirtuals.Set(23, Watch("middle", "L:v"));
-    Replace(0x635f39, SomeUnits);
+    Replace(t, "FUN_00635f39", (void *)SomeUnits);
     Watch(t, "EEUnitSet::FUN_0052bfa4", "i:b");
     Watch(t, "EEComplexUnit::FUN_00406d5e", "u:f");
     while (t.Case(40000)) {

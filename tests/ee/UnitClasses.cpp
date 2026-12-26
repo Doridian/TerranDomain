@@ -391,7 +391,7 @@ DIFFTEST(ClassNextFrame, "EEUnitClass::FUN_0062462b")
 
 // ---- cloaks ----
 
-static U32 FindNear(const GE3DPoint &location, float distance, std::vector<EEUnit *> &units)
+static S32 FindNear(const GE3DPoint &location, float distance, std::vector<EEComplexUnit *> &units)
 {
     sTest->Put(&location, sizeof(location));
     sTest->Put(distance);
@@ -423,7 +423,7 @@ DIFFTEST(ClassCloaks, "EEUnitClass::FUN_006240d8")
     void (EEUnitClass::*cloak)(EEComplexUnit *);
     t.Function(cloak);
     sTest = &t;
-    Replace(0x635f39, FindNear);
+    Replace(t, "FUN_00635f39", (void *)FindNear);
     Replace(0x631a70, IsHiddenFrom);
     Replace(t, "EEComplexUnit::FUN_005ec271", HasEffect);
     Replace(t, "EEUnitAreaEffectList::FUN_00664ea1", ApplyEffect);
@@ -791,7 +791,7 @@ DIFFTEST(ClassHelps, "EEUnitClass::FUN_00623450")
     Replace(t, "EEComplexUnit::FUN_005ec9bb", Rarely);
     Replace(t, "EEUnitClass::FUN_00622017", ActionOf);
     Replace(0x631b64, OneOf3);
-    Replace(0x635f39, FindNear);
+    Replace(t, "FUN_00635f39", (void *)FindNear);
     Replace(0x4d6b5b, Mostly);
     Replace(t, "EEComplexUnit::FUN_004c02a3", Mostly);
     Replace(0x62d696, HasPlace);
