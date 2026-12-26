@@ -489,11 +489,17 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         if r is None:
             return None
         t = obj.symbols[r[0]]
-        if t.sec <= 0 or obj.sections[t.sec - 1].code or not re.match(r"__real@|\?\?_C@|\$SG", t.name):
+        # static const float kSmall: a constant with a name of ours
+        named = t.cls == 3 and re.match(r"_k[A-Z]\w*$", t.name)
+        if t.sec <= 0 or obj.sections[t.sec - 1].code or not (named or re.match(r"__real@|\?\?_C@|\$SG", t.name)):
             return None
         d = obj.sections[t.sec - 1].data
         ends = [s_.value for s_ in obj.symbols.values() if s_.sec == t.sec and s_.value > t.value]
         d = d[t.value:min(ends, default=len(d))]
+        if named:
+            at = struct.unpack_from("<I", ours_code, off)[0]     # one of its fields or elements
+            here = t.value + at in obj.sections[t.sec - 1].relocs
+            return None if here else d[at:at + 4]
         return d if t.name.startswith("__real@") else d[:d.find(b"\0") + 1] or d
 
     a = disasm(ours_code, 0, ours_name, lambda off: start + off in sec.relocs)

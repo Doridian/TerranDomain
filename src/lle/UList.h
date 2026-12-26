@@ -24,7 +24,7 @@ public:
     ~UList() { Clear(); }
 
     Node *GetFirst() const { return mFirst; }
-    S32 GetCount() const { return mCount; }
+    U32 GetCount() const { return mCount; }
     bool GetIsEmpty() const { return mFirst == 0; }
 
     Node *Find(const T &data) const         // 0 if it isn't there
@@ -57,7 +57,7 @@ public:
 
 private:
     Node *mFirst;
-    S32 mCount;
+    U32 mCount;
 };
 
 template <class T>

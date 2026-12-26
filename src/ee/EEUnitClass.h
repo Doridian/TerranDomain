@@ -131,7 +131,7 @@ public:
     virtual void FUN_006211d7(EEUnit *unit);                        // starts a simple unit
     virtual void FUN_006211ec(EEUnit *unit);                        // into the map's region
     virtual void FUN_00621259(EEUnit *unit);                        // into its tile's list
-    virtual void FUN_006213d8(EEComplexUnit *unit, float distance);
+    virtual bool FUN_006213d8(EEComplexUnit *unit, float distance);   // whether it's at its waypoint
     virtual void FUN_006058a0(EEUnit *unit);
     virtual void FUN_00622544(EEUnit *unit);                        // out of the map's region
     virtual void FUN_006225d3(EEUnit *unit);                        // out of its tile's list
@@ -170,6 +170,8 @@ public:
     EEUnitAction *FUN_00622017(S32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
 
+    EEGraphicEffect *GetField_24c() const { return mField_24c; }
+    EEGraphicEffect *GetField_260() const { return mField_260; }
     EEGraphicEffect *GetField_250() const { return mField_250; }
     S32 GetTech() const { return mTech; }
     void FUN_0061efd9(EEUnit *granary, EEPlayer *player);   // puts farms around it where there are none
@@ -182,11 +184,17 @@ public:
     float GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
     U32 GetWeapon() const { return mField_bc; }     // named by a check in EEUGAttackUnit.cpp
     float GetField_e8() const { return mField_e8; }
+    bool GetField_1c8() const { return mField_1c8; }
+    bool GetField_1c9() const { return mField_1c9; }
+    float GetField_1cc() const { return mField_1cc; }
+    float GetField_1d4() const { return mField_1d4; }
+    float GetField_2c8() const { return mField_2c8; }
+    float GetField_358() const { return mField_358; }
+    float GetField_b0() const { return mField_b0; }
     float GetRange() const { return mRange; }
     float GetAreaEffect() const { return mAreaEffect; }
     float GetLineOfSight() const { return mLineOfSight; }
     float GetAcceleration() const { return mAcceleration; }
-    float GetField_1d4() const { return mField_1d4; }
     float GetSpeed() const { return mSpeed; }
     float GetAngularAcceleration() const { return mAngularAcceleration; }
     float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }

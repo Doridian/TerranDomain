@@ -233,7 +233,7 @@ that is an obstacle. The scripts look for enemies at every waypoint. In
 `Advance` the physics moves the unit.
 
 **Steering** (`EEPMLand` 0054d7ae): towards the first waypoint, with the class's
-acceleration and turning. If the step's tile is blocked it tries x alone, then y
+acceleration and turning. If the step's tile is blocked it tries y alone, then x
 alone, then stays, and the blocked time grows (0054e275).
 
 **Collision** (00549e61, 005498c4, 00549179): circles of diameter +0x244 (0.625

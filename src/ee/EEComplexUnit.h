@@ -201,6 +201,66 @@ public:
     float FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
     float FUN_005ffec0(const GE2DPoint &point);                     // the square of how far it is from it
     void FUN_0054a55b(float velocity);                              // its velocity, and mUnknown21c
+    // its numbers, or its group's while that goes by one speed; inline in EEActiveGroup.h
+    float FUN_0046123f();                                           // speed
+    float FUN_0054a4ca();                                           // acceleration
+    float FUN_0054a4e7();                                           // angular velocity
+    float FUN_0054a504();                                           // angular acceleration
+    float FUN_0054a521();                                           // 1 / acceleration
+    float FUN_0054a53e();                                           // 1 / angular acceleration
+    void SetAngularVelocity(const GEOrientation &angularVelocity) { mAngularVelocity = angularVelocity; }    // (our name)
+    const GEOrientation &GetUnknown188() const { return mUnknown188; }
+    void SetUnknown188(const GEOrientation &unknown188) { mUnknown188 = unknown188; }
+    void SetUnknown118(const GE3DPoint &location) { mUnknown118 = location; }
+    float GetYawVelocity() const { return mAngularVelocity.GetYaw(); }                  // (our name)
+    float GetCollisionResolutionCount() const { return mCollisionResolutionCount; }     // (our name)
+    float GetUnknown220() const { return mUnknown220; }
+    void SetUnknown220(float unknown220)
+    {
+        if (mUnknown220 != unknown220)
+            mUnknown220 = unknown220;
+    }
+    float GetUnknown24c() const { return mUnknown24c; }
+    unsigned char GetCurrentGoalKind() const { return mCurrentGoal != NULL ? mCurrentGoal->mKind : 0; }     // (our name)
+    void SetVelocity(float velocity)                                // (our name)
+    {
+        if (mVelocity != velocity)
+            mVelocity = velocity;
+    }
+    float GetUnknown230() const { return mUnknown230; }
+    float GetUnknown234() const { return mUnknown234; }
+    void SetUnknown230(float x)
+    {
+        if (mUnknown230 != x)
+            mUnknown230 = x;
+    }
+    void SetUnknown234(float y)
+    {
+        if (mUnknown234 != y)
+            mUnknown234 = y;
+    }
+    void SetCollisionState(U16 state)                               // (our name)
+    {
+        if (mCollisionState != state)
+            mCollisionState = state;
+    }
+    void SetUnknown2fc(U32 unknown2fc)
+    {
+        if (mUnknown2fc != unknown2fc)
+            mUnknown2fc = unknown2fc;
+    }
+    void SetUnknown337(bool unknown337)
+    {
+        if (mUnknown337 != unknown337)
+            mUnknown337 = unknown337;
+    }
+    void SetUnknown33f(bool unknown33f)
+    {
+        if (mUnknown33f != unknown33f)
+            mUnknown33f = unknown33f;
+    }
+    const GETransformation &GetLocation() const { return mModel.GetLocation(); }
+    S32 GetWaypointCount() const { return mWaypoints.size(); }      // (our name)
     float FUN_0060a845(const U2DPoint<S32> &tile);                  // the square of how far a tile's corner is
     float FUN_00489d06(EEUnit *other);                              // the square of how far away it is
     S32 FUN_005e8715(EEComplexUnit *unit, bool);                    // takes the unit in: 7 if it can't

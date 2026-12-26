@@ -122,16 +122,23 @@ void FUN_005f8cc4(float x, float y, float newX, float newY, float radius, EEPlay
 bool FUN_0062c665(S32 technology, S32 other);               // whether they are the same: two of them are
 bool FUN_0062cbb3(EEComplexUnit *unit, EEUnitClassUpgrade *upgrade, const GE3DPoint &from, const GE3DPoint &to,
                   float &angle);                            // whether a projectile of it flies so far
+void FUN_0062a4b8(EEComplexUnit *unit, GE3DPoint &location);   // as deep as it goes there
 void FUN_00630a9e(EEComplexUnit *unit, GE3DPoint &location);
 EEComplexUnit *FUN_00630e9c(EEUnit *resource);              // one who waits for a resource, or NULL
 bool FUN_00631444(EEComplexUnit *unit, EEUnit *target);     // whether it's in range: of one that shoots,
 bool FUN_0063189c(EEComplexUnit *unit, EEUnit *target);     // of one whose projectile flies in an arc,
 bool FUN_00631935(EEComplexUnit *unit, EEUnit *target, float distance);     // and of a mField_3b0
 // the square of how far a target is, from the unit or from another place
+void FUN_00633413(EEComplexUnit *unit, EEUnit *&target, GE3DPoint &location, EEUnit *other);    // what it aims at
 float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, float y = DAT_0082c730);
 bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);   // whether the ground's in the way
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
+void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
 void FUN_00638b72(EEComplexUnit *to, EEComplexUnit *from, bool isOthers);   // the units that are in it
 void FUN_00638bee(EEComplexUnit *to, EEComplexUnit *from);              // its garrison
+
+// writes a line for debugging: empty, as the linker folds it with others
+class GEOrientation;
+void FUN_0056278e(const char *format, U32 id, GEOrientation orientation);
 
 #endif

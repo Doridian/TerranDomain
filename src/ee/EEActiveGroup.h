@@ -7,6 +7,7 @@
 #include "../lle/GE3DPoint.h"
 #include "EEComplexUnit.h"
 #include "EEGroup.h"
+#include "EEUnitClassUpgrade.h"
 #include "EmpireEarth.h"
 #include "EEPhysics.h"
 #include "EEUnitGoal.h"
@@ -145,6 +146,54 @@ inline void EEComplexUnit::ClearActiveGroup()
     if (mActiveGroup != NULL)
         mActiveGroup->Dereference();
     mActiveGroup = NULL;
+}
+
+inline float EEComplexUnit::FUN_0046123f()
+{
+    if (mActiveGroup != NULL)
+        return mActiveGroup->FUN_005dd355(this);
+    return mUpgrade->GetSpeed();
+}
+
+inline float EEComplexUnit::FUN_0054a4ca()
+{
+    if (mActiveGroup != NULL)
+        return mActiveGroup->FUN_005dd373(this);
+    return mUpgrade->GetAcceleration();
+}
+
+inline float EEComplexUnit::FUN_0054a4e7()
+{
+    if (mActiveGroup != NULL)
+        return mActiveGroup->FUN_005dd391(this);
+    return mUpgrade->GetMaxAngularVelocity();
+}
+
+inline float EEComplexUnit::FUN_0054a504()
+{
+    if (mActiveGroup != NULL)
+        return mActiveGroup->FUN_005dd3b2(this);
+    return mUpgrade->GetAngularAcceleration();
+}
+
+inline float EEComplexUnit::FUN_0054a521()
+{
+    if (mActiveGroup != NULL)
+        return mActiveGroup->FUN_005dd3f4(this);
+    return mUpgrade->GetPerAcceleration();
+}
+
+inline float EEComplexUnit::FUN_0054a53e()
+{
+    if (mActiveGroup != NULL)
+        return mActiveGroup->FUN_005dd415(this);
+    return mUpgrade->GetPerAngularAcceleration();
+}
+
+inline void EEComplexUnit::FUN_0054a55b(float velocity)
+{
+    SetVelocity(velocity);
+    mUnknown21c = velocity > mUpgrade->GetUnknownbc() ? velocity : mUpgrade->GetUnknownbc();
 }
 
 #endif

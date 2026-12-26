@@ -6,13 +6,21 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/GETransformation.h"
 
 #include <vector>
 
+class GE3DPoint;
 class GEModel;
 
 struct ModelPoint_004d4d8e {
     ModelPoint_004d4d8e(GEModel *model, U32 point);
+
+    void FUN_004d4d8e(U32 frame, GE3DPoint &location);          // where it is in a frame
+    // the same after a turret's own turn, and in the world
+    void FUN_004d4e19(U32 frame, const GETransformation &turret, GE3DPoint &location);
+    void FUN_004d4ec4(U32 frame, const GETransformation &unit, GE3DPoint &location);
+    void FUN_004d4ff2(U32 frame, const GETransformation &unit, const GETransformation &turret, GETransformation &result);
 
     GEModel *mModel;                                // referenced
     U32 mPoint;
@@ -27,6 +35,23 @@ public:
 
     void FUN_004d3c73(GEModel *model, U32 point);   // adds one
     void FUN_004d4d49();                            // empties it
+
+    // scales the axes of a transformation, for FUN_004d4ec4. It has nothing of the points.
+    void FUN_004daa16(GETransformation &transformation, float scale)
+    {
+        transformation.SetElement(0, 0, transformation.GetElement(0, 0) * scale);
+        transformation.SetElement(0, 1, transformation.GetElement(0, 1) * scale);
+        transformation.SetElement(0, 2, transformation.GetElement(0, 2) * scale);
+        transformation.SetElement(1, 0, transformation.GetElement(1, 0) * scale);
+        transformation.SetElement(1, 1, transformation.GetElement(1, 1) * scale);
+        transformation.SetElement(1, 2, transformation.GetElement(1, 2) * scale);
+        transformation.SetElement(2, 0, transformation.GetElement(2, 0) * scale);
+        transformation.SetElement(2, 1, transformation.GetElement(2, 1) * scale);
+        transformation.SetElement(2, 2, transformation.GetElement(2, 2) * scale);
+    }
+
+    U32 GetCount() const { return mPoints.size(); }                 // these two are our names
+    ModelPoint_004d4d8e *GetPoint(U32 index) { return mPoints[index]; }
 
     std::vector<ModelPoint_004d4d8e *> mPoints;
 };

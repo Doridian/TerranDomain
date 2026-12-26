@@ -46,6 +46,7 @@ public:
     virtual void FUN_00547736() = 0;                                // unlocks the world
 
     float FUN_005531a8(float least, float most);    // a random number
+    float FUN_004446a5();                           // a random number from 0 to 1
     float GetRandom(float most) { return (mRandom.Generate() * 2.0f - 1.0f) * most; }    // from -most (our name)
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
     void FUN_00553663(float interval);              // how long a tick is, in seconds

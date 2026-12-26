@@ -14,7 +14,7 @@ public:
     virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
     virtual void FUN_0061ad41(EEComplexUnit *unit);
     virtual void FUN_0062113b(EEComplexUnit *unit);
-    virtual void FUN_006213d8(EEComplexUnit *unit, float distance);
+    virtual bool FUN_006213d8(EEComplexUnit *unit, float distance);
     virtual bool FUN_0061b677(EEComplexUnit *unit, S32 trigger);
     virtual void FUN_00604e69(EEComplexUnit *unit);
 };

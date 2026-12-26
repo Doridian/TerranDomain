@@ -8,6 +8,7 @@
 
 class EEGraphicEffect;
 class EEUnit;
+class GE3DPoint;
 
 class EEEffectManager : public FSRestorable {
 public:
@@ -20,6 +21,7 @@ public:
     void FUN_004fbe75();                                // ends them all
     void FUN_004fc94e();                                // a tick
     S32 FUN_004fbeb2(S32 effect);                       // ends one
+    S32 FUN_004fb842(const GE3DPoint &location, EEGraphicEffect *effect, S32 *id);              // at a place
     void FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, S32, S32, S32, S32);     // starts one at a unit
 };
 

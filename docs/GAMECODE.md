@@ -175,6 +175,7 @@ the part that was needed: who writes the class completes the header.
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |
 | `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
 | `EEPPatrolGroup.h` | the flags of a patrol. Written |
+| `EEPhysicsModel.h`, `EEPM*.h` | how units move: one model for each kind (land, hovercraft, ships, submarines, sea animals, aircraft, birds, helicopters, buildings, shots, missiles), picked by the class. Written. `EEWorld`'s tick calls it for each unit: a step (0054d7ae), an attacker's (0054da82), a dying one's (0054ddff) or a standing one's (0054de35), then the collisions ([PATHFINDING.md](PATHFINDING.md)). `tests/ee/Motion.cpp` runs them on random units |
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |
 | `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300`. Written but for 0052f853, the statistics at the end |
 | `RTSPhysics.h`, `EEPhysics.h` | the thread that plays the ticks ([SIMULATION.md](SIMULATION.md)). Written |

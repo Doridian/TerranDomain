@@ -76,6 +76,9 @@ public:
     float GetPerSpeed() const { return mPerSpeed; }
     float GetPerMaxAngularVelocity() const { return mPerMaxAngularVelocity; }
     float GetAcceleration() const { return mAcceleration; }
+    float GetPerAcceleration() const { return mPerAcceleration; }
+    float GetUnknownbc() const { return mUnknownbc; }
+    float GetPerAngularAcceleration() const { return mPerAngularAcceleration; }
     float GetAngularAcceleration() const { return mAngularAcceleration; }
     float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
     float GetArmor(S32 kind) const { return mArmor[kind]; }

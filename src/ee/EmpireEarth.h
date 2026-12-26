@@ -37,7 +37,7 @@ extern SEConductor *DAT_00919844;
 extern SESoundManager *gSoundManager;
 extern Class_004ca0f5 *DAT_00919850;
 extern Class_0052d9c0 *DAT_00943518;
-extern U32 DAT_008abc84;                // the units over that
+extern U32 DAT_008abc84;                // all units / DAT_008abc80, rounded up: how much more they push
 extern bool DAT_009128c9;               // the game is over
 extern UString DAT_00919b48;            // whose campaigns are played: "default"
 extern S32 DAT_008abc80;                // 2000 as a game starts
