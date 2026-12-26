@@ -294,14 +294,14 @@ dbgamevariant	0xb0	0xb0	i32	field_b0
 dbgamevariant	0xb4	0xb4	f32	field_b4		
 dbgamevariant	0xb8	0xb8	i32	field_b8		
 dbgamevariant	0xbc	0xbc	f32	field_bc		
-dbgamevariant	0xc0	0xc0	f32	field_c0		
+dbgamevariant	0xc0	0xc0	f32	field_c0		ee:005bd5d2: an epoch costs so many times as much
 dbgamevariant	0xc4	0xc4	f32	field_c4		
 dbgamevariant	0xc8	0xc8	i32	field_c8		
 dbgamevariant	0xcc	0xcc	i32	field_cc		
-dbgamevariant	0xd0	0xd0	f32	field_d0		
-dbgamevariant	0xd4	0xd4	f32	field_d4		
-dbgamevariant	0xd8	0xd8	f32	field_d8		
-dbgamevariant	0xdc	0xdc	i32	field_dc		
+dbgamevariant	0xd0	0xd0	f32	field_d0		ee:005bd5d2: with field_c0 for the first epoch after the start
+dbgamevariant	0xd4	0xd4	f32	field_d4		ee:005bd5d2: with field_c0 for the second
+dbgamevariant	0xd8	0xd8	f32	field_d8		ee:005be8b4: what is of the unit set field_dc costs so many times as much
+dbgamevariant	0xdc	0xdc	i32	field_dc	dbunitset.index	ee:005be8b4
 dbgamevariant	0xe0	0xe0	f32	field_e0		
 dbgamevariant	0xe4	0xe4	i32	field_e4		
 dbgamevariant	0xe8	0xe8	i32	field_e8		
@@ -886,7 +886,7 @@ dbtechtree	0x68	0x68	i32	id		what the converter's log prints as Value and everyt
 dbtechtree	0x6c	0x6c	i32	from_epoch		the converter's log: From(0 to 14)
 dbtechtree	0x70	0x70	i32	to_epoch		the converter's log: From(0 to 14)
 dbtechtree	0x74	0x74	i32	event	dbevents.row	fired when it's done: ee:5bf168
-dbtechtree	0x78	0x78	i32	field_78		
+dbtechtree	0x78	0x78	i32	field_78	dbevents.row	fired when it's obsolete: ee:005bf4c8, ee:005bdbac
 dbtechtree	0x7c	0x7c	i32	cost_wood		ee:5be8b4 by the resource, named in ee:5be9f9
 dbtechtree	0x80	0x80	i32	cost_stone		ee:5be8b4 by the resource, named in ee:5be9f9
 dbtechtree	0x84	0x84	i32	field_84		
@@ -902,7 +902,7 @@ dbtechtree	0xa8	0xa8	i32	field_a8	dbtechtree.id	ee:5bbc04 follows it with the te
 dbtechtree	0xac	0xac	i32	object	dbobjects.index	what the tech makes: ee:5bf168 when 0xb4 is set
 dbtechtree	0xb0	0xb0	i32	button	dbbuttons.index	ee:5bb037; the converter's log prints it as Button
 dbtechtree	0xb4	0xb4	bool	makes_object		ee:5bf168 loads the object only then
-dbtechtree	0xb5	0xb5	bool	field_b5		
+dbtechtree	0xb5	0xb5	bool	field_b5		ee:005bc4b6: once researched it counts for the next epoch, as many as whose field_fc says
 dbtechtree	0xb6	0xb6	pad[2]	pad_b6		
 dbtechtree	0xb8	0xb8	i32	name_string	language	by its values, all strings of Language.dll
 dbtechtree	0xbc	0xbc	i32	kind		ee:005bddbd completes an epoch's of one kind, 7, the unit upgrades; ee:004860d6, 00472427: 4 are the wonders
@@ -920,10 +920,10 @@ dbtechtree	0xe8	0xe8	f32	field_e8
 dbtechtree	0xec	0xec	f32	field_ec		
 dbtechtree	0xf0	0xf0	f32	field_f0		
 dbtechtree	0xf4	0xf4	bool	field_f4		
-dbtechtree	0xf5	0xf5	bool	field_f5		
+dbtechtree	0xf5	0xf5	bool	field_f5		ee:005bb959 clears mIsObsoleteInEditor of these unless the saved game has them so
 dbtechtree	0xf6	-	pad[2]	pad_f6		
 dbtechtree	0xf8	0xfc	i32	field_f8		
-dbtechtree	0xfc	0x100	i32	field_fc		
+dbtechtree	0xfc	0x100	i32	field_fc		an epoch's row: how many technologies with field_b5 it needs, ee:005bd9b8
 dbtechtree	0x100	0x104	i32	field_100		
 dbtechtree	0x104	0x108	i32	field_104		
 dbtechtree	-	0xf6	bool	field_aoc_f6		

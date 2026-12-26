@@ -268,3 +268,30 @@ message names it, along with the threads' mains and the globals of
   no such class is known.
 - `gFontArial8` to `gFontArial16` a second time (009197dc to 009197f0): the
   checks repeat the first six names for other variables.
+
+## Technologies
+
+`EETechTree` (`ee:005bb05a`-`005bf795`, `src/ee/EETechTree*.cpp`) is one
+player's: 14 `EETechTreeEpoch`, each a technology itself, with the
+`EETechTreeNode` of its epoch. The nodes' data (`dbtechtree`'s rows) belong to
+the tree at `ee:00917de8`, which is nobody's, and every player's nodes point
+to them.
+
+- A technology can be researched once `mMet` has all five of its bits: its epoch
+  and up to four other technologies (`005bf283`). An epoch, once enough
+  technologies with `field_b5` are researched in the one before (`005bd9b8`).
+  Both then send an event (2001, 2002) that has no row in `dbevents`.
+- What it does is its event's effects (`005ba072`), and so is becoming obsolete.
+  Going to an epoch at once, as at a game's start, researches all of the epochs
+  before (`005bc54d`), with the effects kept from replacing units
+  (`008af394`).
+- Costs (`005be8b4`, `005bd5d2`) are the row's, times the class's factor for this
+  player, times the game variant's: for epochs by how far they are from the
+  start, for units and buildings of its set. Wonders get dearer with each epoch
+  after their own.
+- A static table made at the start (`005bb475`) says which technologies change
+  each unit's picture and sounds, and which makes it obsolete, so that what's
+  replaced before the first epoch of a game isn't loaded (`005bbd39`).
+- A saved game has only what's researched since the start epoch, or obsolete, each
+  epoch's count and which epochs the game has (`005bc632`); loading notes the ids
+  and `005bc173` applies them.

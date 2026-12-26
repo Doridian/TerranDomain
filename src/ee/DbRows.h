@@ -384,7 +384,7 @@ struct DbGameVariantRow {
     float field_d0;
     float field_d4;
     float field_d8;
-    S32 field_dc;
+    S32 field_dc;                       // dbunitset.index
     float field_e0;
     S32 field_e4;
     S32 field_e8;
@@ -1042,7 +1042,7 @@ struct DbTechTreeRow {
     S32 fromEpoch;
     S32 toEpoch;
     S32 event;                          // dbevents.row
-    S32 field_78;
+    S32 field_78;                       // dbevents.row
     S32 costWood;
     S32 costStone;
     S32 field_84;
