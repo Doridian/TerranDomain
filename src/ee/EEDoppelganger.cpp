@@ -5,11 +5,11 @@
 #include "EEDoppelgangerManager.h"
 #include "EEGraphicObject.h"
 #include "EEPlayer.h"
+#include "EETile.h"
 #include "EEUnit.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
-#include "RTSTile.h"
 
 EEDoppelganger::EEDoppelganger()
 {
@@ -111,7 +111,7 @@ S32 EEDoppelganger::RepairPointers(U32 majorVersion, U32 minorVersion)
             DAT_00913b60.FUN_0040e14f(this);
         }
     } else if (!Slot30()) {
-        mTile->FUN_00516bb1(this);
+        ((EETile *)mTile)->FUN_00516bb1(this);
         mUnit->GetUpgrade()->mGraphic->FUN_004d29bc();
     }
     return result;

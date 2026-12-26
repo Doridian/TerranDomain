@@ -741,7 +741,7 @@ void EEUnitClass::FUN_0062188d()
     std::sort(DAT_00941890.begin(), DAT_00941890.end(), UnitClassLess());
 }
 
-EEUnitAction *EEUnitClass::FUN_00622017(S32 state)
+EEUnitAction *EEUnitClass::FUN_00622017(U32 state)
 {
     EEUnitAction *action = NULL;
     EEUnitActionMap::iterator i;

@@ -172,7 +172,7 @@ public:
     static bool FUN_0061c251(EEComplexUnit *unit);                  // whether one of its orders is to go, whatever comes
     bool FUN_00620a68(EEComplexUnit *unit, float distance, EEComplexUnit *&found);  // finds one near it to heal
     void FUN_006220e8(EEComplexUnit *unit);
-    EEUnitAction *FUN_00622017(S32 state);                          // NULL without
+    EEUnitAction *FUN_00622017(U32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
 
     EEGraphicEffect *GetField_24c() const { return mField_24c; }

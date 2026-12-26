@@ -67,7 +67,7 @@ static void __fastcall NoteUnmark(void *, int, EEDoppelganger *doppelganger, S32
 static void PutTiles(Test &t)
 {
     for (S32 i = 0; i < kSize * kSize; i++) {
-        RTSTile *tile = sTiles[i];
+        EETile *tile = sTiles[i];
         t.Put((U32)tile->mDoppelgangers.size());
         for (U32 j = 0; j < tile->mDoppelgangers.size(); j++) {
             EEDoppelganger *doppelganger = tile->mDoppelgangers[j];

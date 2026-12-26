@@ -7,9 +7,9 @@
 #include "EEMiniMap.h"
 #include "EEPlayer.h"
 #include "EETechTree.h"
+#include "EETile.h"
 #include "EEUnitClass.h"
 #include "EEWorld.h"
-#include "RTSTile.h"
 #include "UnitFunctions.h"
 
 enum {
@@ -98,8 +98,8 @@ bool EEDoppelgangerManager::FUN_0040e1b5(RTSTile *tile, EEUnit *unit, U32 player
     bool result = false;
 
     if (tile != NULL) {
-        for (U32 i = 0; i < tile->FUN_00404c70() && !result; i++) {
-            EEDoppelganger *doppelganger = tile->GetDoppelganger(i);
+        for (U32 i = 0; i < ((EETile *)tile)->FUN_00404c70() && !result; i++) {
+            EEDoppelganger *doppelganger = ((EETile *)tile)->GetDoppelganger(i);
             if (doppelganger->mPlayer == owner && unit == doppelganger->mUnit)
                 result = true;
             else
@@ -113,8 +113,8 @@ bool EEDoppelgangerManager::FUN_0040e218(RTSTile *tile, EEUnit *unit)
 {
     bool result = false;
 
-    for (U32 i = 0; i < tile->FUN_00404c70(); i++) {
-        EEDoppelganger *doppelganger = tile->GetDoppelganger(i);
+    for (U32 i = 0; i < ((EETile *)tile)->FUN_00404c70(); i++) {
+        EEDoppelganger *doppelganger = ((EETile *)tile)->GetDoppelganger(i);
         if (unit == doppelganger->mUnit) {
             result = true;
             break;
@@ -128,8 +128,8 @@ EEDoppelganger *EEDoppelgangerManager::FUN_0040e257(RTSTile *tile, EEUnit *unit,
     EEDoppelganger *result = NULL;
     EEPlayer *owner = EEWorld::DAT_00918300.GetPlayer(player);
 
-    for (U32 i = 0; i < tile->FUN_00404c70(); i++) {
-        EEDoppelganger *doppelganger = tile->GetDoppelganger(i);
+    for (U32 i = 0; i < ((EETile *)tile)->FUN_00404c70(); i++) {
+        EEDoppelganger *doppelganger = ((EETile *)tile)->GetDoppelganger(i);
         if (doppelganger->mPlayer == owner && unit == doppelganger->mUnit) {
             result = doppelganger;
             break;
@@ -146,7 +146,7 @@ void EEDoppelgangerManager::FUN_0040e2ab(EEDoppelganger *doppelganger, S32 x, S3
         for (U32 i = 0; i < size; i++) {
             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(x + i, y + j);
             if (tile != NULL)
-                tile->FUN_00516bb1(doppelganger);
+                ((EETile *)tile)->FUN_00516bb1(doppelganger);
         }
     }
     if (isAirport == true) {
@@ -300,8 +300,8 @@ void EEDoppelgangerManager::FUN_0040e85e(RTSTile *tile, S32 x, S32 y, EEPlayer *
     bool isOwn = EEWorld::DAT_00918300.GetOwnPlayer() == player;
     U32 i = 0;
 
-    while (i < tile->FUN_00404c70()) {
-        EEDoppelganger *doppelganger = tile->GetDoppelganger(i);
+    while (i < ((EETile *)tile)->FUN_00404c70()) {
+        EEDoppelganger *doppelganger = ((EETile *)tile)->GetDoppelganger(i);
         EEComplexDoppelganger *complex = doppelganger->FUN_00406a7a();
         if (doppelganger->mPlayer == player) {
             bool isAirport = doppelganger->mUnit->GetClass()->GetIndex() == kUnitAirport;
@@ -331,8 +331,8 @@ void EEDoppelgangerManager::FUN_0040e926(EEPlayer *player)
                 RTSTile *tile = map->GetTile(x, y);
                 if (tile != NULL) {
                     U32 i = 0;
-                    while (i < tile->FUN_00404c70()) {
-                        EEDoppelganger *doppelganger = tile->GetDoppelganger(i);
+                    while (i < ((EETile *)tile)->FUN_00404c70()) {
+                        EEDoppelganger *doppelganger = ((EETile *)tile)->GetDoppelganger(i);
                         if ((doppelganger->FUN_00406a72() == NULL || doppelganger->FUN_00406a72() == tile)
                             && (doppelganger->mPlayer == player || doppelganger->FUN_005f3b59() == player)) {
                             bool isAirport = doppelganger->mUnit->GetClass()->GetIndex() == kUnitAirport;
@@ -358,7 +358,7 @@ void EEDoppelgangerManager::FUN_0040ea69(EEDoppelganger *doppelganger, S32 x, S3
         for (U32 i = 0; i < size; i++) {
             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(x + i, y + j);
             if (tile != NULL)
-                tile->FUN_00516d09(doppelganger);
+                ((EETile *)tile)->FUN_00516d09(doppelganger);
         }
     }
     if (isAirport == true) {

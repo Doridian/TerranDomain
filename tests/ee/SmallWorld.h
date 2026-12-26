@@ -11,6 +11,7 @@
 #include "../../src/ee/EEAIContinentManager.h"
 #include "../../src/ee/EEComplexUnit.h"
 #include "../../src/ee/EEInfluenceTable.h"
+#include "../../src/ee/EETile.h"
 #include "../../src/ee/EEUnit.h"
 #include "../../src/ee/EEUnitClass.h"
 #include "../../src/ee/EEUnitClassUpgrade.h"
@@ -35,7 +36,7 @@ private:
 };
 
 static Made<EEMap> sMap;
-static Made<RTSTile> sTiles[kSize * kSize];
+static Made<EETile> sTiles[kSize * kSize];
 static RTSTile *sTilePointers[kSize * kSize];
 static U32 sSeen[kSize * kSize][2];
 static RTSTileUnit sNodes[kThings];
