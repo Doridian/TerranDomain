@@ -2599,6 +2599,7 @@
 0051f2f3	EECameraControl::FUN_0051f2f3	match	
 0051f96f	FUN_0051f96f	match	
 00521b3b	Class_0052198c::FUN_00521b3b	match	
+00522e30	EEUIEMSEMultiPlayer::`scalar deleting dtor'	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	FUN_005248d4	match	
 005248d5	EEPlayerOptions::FUN_005248d5	match	
@@ -3580,6 +3581,11 @@
 005bf53b	EETechTreeNode::FUN_005bf53b	match	
 005bf592	EETechTreeNode::FUN_005bf592	match	
 005bf6b3	EETechTreeNode::operator=	equiv	
+005c332f	EEUIECLECloseChatLog::`scalar deleting dtor'	match	
+005c8e95	EEUIEGSEVideoTab::`scalar deleting dtor'	match	
+005d7a90	EEUIESIEBriefing::`scalar deleting dtor'	match	
+005d7abb	EEUIESIEMovie::`scalar deleting dtor'	match	
+005d7b11	EEUIESIEStart::`scalar deleting dtor'	match	
 005db33d	EEAGIncreasingVelocityUnitSorter::FUN_005db33d	match	
 005db37c	EEActiveGroup::EEActiveGroup	match	
 005db3ed	EEActiveGroup::`scalar deleting dtor'	match	
@@ -4926,6 +4932,144 @@
 00659bf8	EEMEndCinematic::EEMEndCinematic	match	
 00659c25	EEMHealUnit::EEMHealUnit	match	
 00659ca2	EEMSendFlare::EEMSendFlare	match	
+00659cdd	EEUIManager::EEUIManager	equiv	
+00659eeb	EEUIManager::`scalar deleting dtor'	match	
+00659f07	EEUIManager::~EEUIManager	match	
+00659f31	FUN_00659f31	equiv	
+0065a1a5	FUN_0065a1a5	equiv	
+0065a46d	FUN_0065a46d	equiv	
+0065a81e	FUN_0065a81e	match	
+0065a9e6	FUN_0065a9e6	match	
+0065abe0	FUN_0065abe0	match	
+0065ac0d	FUN_0065ac0d	equiv	
+0065af15	EEDSUIAdjustCommandSoundOne::`scalar deleting dtor'	match	
+0065af3a	FUN_0065af3a	equiv	
+0065b496	FUN_0065b496	match	
+0065b684	FUN_0065b684	match	
+0065b7da	FUN_0065b7da	match	
+0065b9f5	EEUIManager::FUN_0065b9f5	match	
+0065ba24	FUN_0065ba24	match	
+0065bbe6	FUN_0065bbe6	match	
+0065bcbd	FUN_0065bcbd	match	
+0065bdb8	FUN_0065bdb8	match	
+0065c5b3	EEUIManager::CreateForm	match	
+0065c5ee	FUN_0065c5ee	match	
+0065c618	EEUIManager::FUN_0065c618	match	
+0065c634	EEUIManager::FUN_0065c634	match	
+0065c66d	EEUIManager::FUN_0065c66d	match	
+0065c6a9	EEUIManager::FUN_0065c6a9	match	
+0065c6e5	EEUIManager::FUN_0065c6e5	match	
+0065c721	EEUIManager::FUN_0065c721	match	
+0065c99d	EEUIManager::UpdateKeyboard	match	
+0065ca9f	EEUIManager::UpdateMouse	match	
+0065cb0d	EEUIELoadUnit::`scalar deleting dtor'	match	
+0065cb38	EEUIESIEBack::`scalar deleting dtor'	match	
+0065cb63	EEUIESIEClose::`scalar deleting dtor'	match	
+0065cb8e	EEUIESIEHints::`scalar deleting dtor'	match	
+0065cbb9	EEUIESIEHistory::`scalar deleting dtor'	match	
+0065cbe4	EEUIESIEMap::`scalar deleting dtor'	match	
+0065cc0f	EEUISIEMouseOverButton::`scalar deleting dtor'	match	
+0065cc3a	EEUISIEMouseOutButton::`scalar deleting dtor'	match	
+0065cc65	EEUIESIEOpen::`scalar deleting dtor'	match	
+0065cca1	EEUIECancel::`scalar deleting dtor'	match	
+0065cccc	EEUIEFormationChange::`scalar deleting dtor'	match	
+0065ccf7	EEUIEMGEndScenarioDialog::`scalar deleting dtor'	match	
+0065cd22	EEUIEMGDisplayStatistics::`scalar deleting dtor'	match	
+0065cd4d	EEUIEMGDisplayCivBuilder::`scalar deleting dtor'	match	
+0065cd78	EEUIEMGDisplayDiplomacy::`scalar deleting dtor'	match	
+0065cda3	EEUIEMGDisplayScenarioIntro::`scalar deleting dtor'	match	
+0065cdce	EEUIEMGIncrementRallyTimer::`scalar deleting dtor'	match	
+0065ce0d	EEUIESLEActivateForm::`scalar deleting dtor'	match	
+0065ce38	EEUIESLEDeleteFile::`scalar deleting dtor'	match	
+0065ce63	EEUIESLELoadFile::EEUIESLELoadFile	match	
+0065ceac	EEUIESLELoadFile::`scalar deleting dtor'	match	
+0065cec8	EEUIESLELoadFile::~EEUIESLELoadFile	match	
+0065cef3	EEUIESLESaveFile::EEUIESLESaveFile	match	
+0065cf3c	EEUIESLESaveFile::`scalar deleting dtor'	match	
+0065cf58	EEUIESLESaveFile::~EEUIESLESaveFile	match	
+0065cf83	EEUIESLDisplayNewFile::`scalar deleting dtor'	match	
+0065cfae	EEUIESLECancelSave::`scalar deleting dtor'	match	
+0065cfd9	EEUIESSEOpen::`scalar deleting dtor'	match	
+0065d004	EEUIEMSEGameSettings::`scalar deleting dtor'	match	
+0065d02f	EEUIEMSEExitGame::`scalar deleting dtor'	match	
+0065d05a	EEUIEMSESinglePlayer::`scalar deleting dtor'	match	
+0065d085	EEUIEMSETestButton::`scalar deleting dtor'	match	
+0065d0b0	EEUIEMSEOpen::`scalar deleting dtor'	match	
+0065d0db	EEUIESPECampaign::`scalar deleting dtor'	match	
+0065d106	EEUIESPECivCampaign::`scalar deleting dtor'	match	
+0065d131	EEUIESPELearningScenarios::`scalar deleting dtor'	match	
+0065d15c	EEUIESPELoadGame::`scalar deleting dtor'	match	
+0065d187	EEUIESPEMainMenu::`scalar deleting dtor'	match	
+0065d1b2	EEUIESPERandomMap::`scalar deleting dtor'	match	
+0065d1dd	EEUIESPLECancel::`scalar deleting dtor'	match	
+0065d208	EEUIESPLELoadFile::EEUIESPLELoadFile	match	
+0065d251	EEUIESPLELoadFile::`scalar deleting dtor'	match	
+0065d26d	EEUIESPLELoadFile::~EEUIESPLELoadFile	match	
+0065d298	EEUIESPLEOpen::`scalar deleting dtor'	match	
+0065d2c3	EEUIECECloseChat::`scalar deleting dtor'	match	
+0065d2ee	EEUIECEOpenChat::`scalar deleting dtor'	match	
+0065d319	EEUIECECancel::`scalar deleting dtor'	match	
+0065d344	EEUIEGSEAudioTab::`scalar deleting dtor'	match	
+0065d36f	EEUIEGSECancel::`scalar deleting dtor'	match	
+0065d39a	EEUIEGSEInterfaceTab::`scalar deleting dtor'	match	
+0065d3c5	EEUIEGSEMusicQualityRadio::`scalar deleting dtor'	match	
+0065d3f0	EEUIEGSEMusicVolumeSlider::`scalar deleting dtor'	match	
+0065d41b	EEUIEGSERenderingSystemListBox::`scalar deleting dtor'	match	
+0065d446	EEUIEGSERestoreDefault::`scalar deleting dtor'	match	
+0065d471	EEUIEGSESoundVolumeSlider::`scalar deleting dtor'	match	
+0065d49c	EEUIEGSETestSoundVolume::`scalar deleting dtor'	match	
+0065d4c7	EEUIEGSEVideoCardComboBox::`scalar deleting dtor'	match	
+0065d4f2	EEUIEGSEGraphicsQuality::`scalar deleting dtor'	match	
+0065d51d	EEUIEGSEAdvancedGraphicsSettingsChanged::`scalar deleting dtor'	match	
+0065d548	EEUIEPCEBackToSinglePlayer::`scalar deleting dtor'	match	
+0065d573	EEUIEPCECampaign1::`scalar deleting dtor'	match	
+0065d59e	EEUIEPCECampaign2::`scalar deleting dtor'	match	
+0065d5c9	EEUIEPCECampaign3::`scalar deleting dtor'	match	
+0065d5f4	EEUIEPCECampaign4::`scalar deleting dtor'	match	
+0065d61f	EEUIEPCECustomCampaign::`scalar deleting dtor'	match	
+0065d64a	EEUIEPCELearningCampaign::`scalar deleting dtor'	match	
+0065d675	EEUIESCLECancel::`scalar deleting dtor'	match	
+0065d6a0	EEUIESCLELoadFile::EEUIESCLELoadFile	match	
+0065d6e9	EEUIESCLELoadFile::`scalar deleting dtor'	match	
+0065d705	EEUIESCLELoadFile::~EEUIESCLELoadFile	match	
+0065d730	EEUIESCLEOpen::`scalar deleting dtor'	match	
+0065d75b	EEUIEWNSCancel::`scalar deleting dtor'	match	
+0065d786	EEUIEWNSOpen::`scalar deleting dtor'	match	
+0065d7b1	EEUIEPGSETabSummary::`scalar deleting dtor'	match	
+0065d7dc	EEUIEPGSETabTimeLine::`scalar deleting dtor'	match	
+0065d807	EEUIEPGSETabMilitary::`scalar deleting dtor'	match	
+0065d832	EEUIEPGSETabEconomy::`scalar deleting dtor'	match	
+0065d85d	EEUIEPGSETabEpoch::`scalar deleting dtor'	match	
+0065d888	EEUIEPGSETabSociety::`scalar deleting dtor'	match	
+0065d8b3	EEUIEPGSETabMisc::`scalar deleting dtor'	match	
+0065d8de	EEUIEPGSEExit::`scalar deleting dtor'	match	
+0065d909	EEUIEPGSEPlayerChecked::`scalar deleting dtor'	match	
+0065d934	EEUIEPGSEPlayerUnChecked::`scalar deleting dtor'	match	
+0065d95f	EEUIEPGSEOpen::`scalar deleting dtor'	match	
+0065d98a	EEUIEPGSEClose::`scalar deleting dtor'	match	
+0065d9b5	EEUIEPGSENextGraph::`scalar deleting dtor'	match	
+0065d9e0	EEUIEDSOpen::`scalar deleting dtor'	match	
+0065da0b	EEUIEEEESubMenuOpen::`scalar deleting dtor'	match	
+0065da36	EEUIEEEEEditor::`scalar deleting dtor'	match	
+0065da61	EEUIEEEEMainMenu::`scalar deleting dtor'	match	
+0065da8c	EEUIEEEEScenarioEditor::`scalar deleting dtor'	match	
+0065dab7	EEUIEEEECivBuilder::`scalar deleting dtor'	match	
+0065dae2	EEUIECEOpen::`scalar deleting dtor'	match	
+0065db0d	EEUIECEClose::`scalar deleting dtor'	match	
+0065db38	EEUIECEAddScenario::`scalar deleting dtor'	match	
+0065db63	EEUIECERemoveScenario::`scalar deleting dtor'	match	
+0065db8e	EEUIECEMoveScenarioUp::`scalar deleting dtor'	match	
+0065dbb9	EEUIECEMoveScenarioDown::`scalar deleting dtor'	match	
+0065dbe4	EEUIECECampaignNameChanged::`scalar deleting dtor'	match	
+0065dc0f	EEUIECECampaignSave::`scalar deleting dtor'	match	
+0065dc3a	EEUIECECampaignSelected::`scalar deleting dtor'	match	
+0065dc65	EEUIECECampaignNew::`scalar deleting dtor'	match	
+0065dc90	EEUIECEPasswordEntered::`scalar deleting dtor'	match	
+0065dcbb	EEUIECECampaignDelete::`scalar deleting dtor'	match	
+0065dce6	EEUIECEMainScreen::`scalar deleting dtor'	match	
+0065dd11	EEUIECEScenarioEditorOpen::`scalar deleting dtor'	match	
+0065dd3c	EEUIECLEOpenChatLog::`scalar deleting dtor'	match	
+0065dd67	EEUIECLEMousePressed::`scalar deleting dtor'	match	
 0065f047	EEUserInterface::EEUserInterface	match	
 0065f13a	EEUserInterface::`scalar deleting dtor'	match	
 0065f156	EEUserInterface::~EEUserInterface	match	

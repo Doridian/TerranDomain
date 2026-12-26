@@ -42,6 +42,7 @@ public:
 
 class EEUIFScenarioEditor : public UIForm {
 public:
+    EEUIFScenarioEditor(UIManager *manager);
     void FUN_005248d4();                        // does nothing
     void FUN_0058f1e4(U32 tab, U32 group);
     void FUN_0058f623();

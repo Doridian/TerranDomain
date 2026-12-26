@@ -1,5 +1,5 @@
-// EEUIManager: the windows of the user interface. It isn't decompiled yet: this
-// is only what others need of it.
+// EEUIManager: the forms of the user interface (from RTTI). What makes its own controls and backgrounds isn't
+// decompiled yet.
 #ifndef EE_EEUIMANAGER_H
 #define EE_EEUIMANAGER_H
 
@@ -13,18 +13,36 @@ class UWideString;
 
 class EEUIManager : public UIManager {
 public:
+    EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 screen, U32);
+    virtual ~EEUIManager();
+    virtual UIBackground *CreateUserDefinedBackground(const UIBackgroundTable &table);
+    virtual UIControl *CreateUserDefinedControl(UIControlsTable &table);
+    virtual UIForm *CreateForm(const UIDbDataForms &data);
+
+protected:
+    virtual S32 UpdateKeyboard();
+    virtual S32 UpdateMouse(const GE2DPoint &location);
+
+public:
     void FUN_005248d4();                        // does nothing
     void FUN_0065b9f5();                        // makes the scenario editor's form
     EEUIFScenarioEditor *GetScenarioEditor() const { return mUnknown130; }  // NULL if it isn't open (our name)
 
-    // a message box; the callback gets the argument when its button is pressed
-    void FUN_0065c6a9(const UWideString &text, S32, U32 argument, void (*callback)(U32), bool);
+    void FUN_0065c618();                        // the scenario editor's form goes
+
+    // message boxes, with GEText's alignment; the callback gets the argument when its button is pressed
+    void FUN_0065c634(const UWideString &text, S32 alignment, void (*callback)(const char *), bool isPassword);    // what is typed
+    void FUN_0065c66d(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), U32 time);
+    void FUN_0065c6a9(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), bool isShown);
+    void FUN_0065c6e5(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
+    void FUN_0065c721(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
 
     EEUIFMainGame *GetUnknown12c() const { return mUnknown12c; }    // (our name)
 
     EEUIFMainGame *mUnknown12c;                 // 12c
     EEUIFScenarioEditor *mUnknown130;           // 130
-    unsigned char mUnknown134[8];
+    unsigned char mUnknown134[4];
+    U32 mUnknown138;                            // 138
     bool mUnknown13c;                           // 13c what is loaded is for the editor
     bool mUnknown13d;                           // 13d
 };

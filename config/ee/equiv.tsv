@@ -528,6 +528,12 @@
 00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
 00663f06	FUN_00488b73<IsAlive>	read	stack slots, as in 00488b73. Run by the replays
 00664214	EEAEMoraleFromBuildings::Slot44	read	two fields of a HousesInCircle are stored in the other order; otherwise the same instructions
+00659cdd	EEUIManager::EEUIManager	read	UIEvent's constructor is inline in the original for the event it makes
+00659f31	FUN_00659f31	tested	for which of the events UIEvent's constructor is inline
+0065a1a5	FUN_0065a1a5	tested	the same
+0065a46d	FUN_0065a46d	tested	a constant is loaded into its register two instructions later in ours
+0065ac0d	FUN_0065ac0d	tested	for which of the events UIEvent's constructor is inline
+0065af3a	FUN_0065af3a	tested	the same, and the last one's own constructor isn't
 006643a1	FUN_00488b73<HousesInSquare>	read	stack slots, as in 00488b73. Run by the replays
 0066457a	HousesInSquare::FUN_0066457a	tested	one lea is three instructions earlier
 006645b5	FUN_00488b73<HousesInCircle>	read	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has

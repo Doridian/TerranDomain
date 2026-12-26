@@ -365,4 +365,89 @@ public:
 
 ASSERT_SIZE(EEUIEWheelZoom, 0xc);
 
+// the statistics in a game
+class EEUIEMGDisplayStatistics : public UIEvent {
+public:
+    virtual ~EEUIEMGDisplayStatistics() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGDisplayStatistics, 0xc);
+
+// the diplomacy
+class EEUIEMGDisplayDiplomacy : public UIEvent {
+public:
+    virtual ~EEUIEMGDisplayDiplomacy() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGDisplayDiplomacy, 0xc);
+
+// a unit is chosen in the lists of Class_0064c3a1
+class EEUIELoadUnit : public UIEvent {
+public:
+    virtual ~EEUIELoadUnit() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIELoadUnit, 0xc);
+
+class EEUIEMGIncrementRallyTimer : public UIEvent {
+public:
+    EEUIEMGIncrementRallyTimer(unsigned char kind) { mKind = kind; }
+    virtual ~EEUIEMGIncrementRallyTimer() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    unsigned char mKind;        // c  1 to 3 (our name)
+};
+
+ASSERT_SIZE(EEUIEMGIncrementRallyTimer, 0x10);
+
+// what a scenario says goes
+class EEUIEMGEndScenarioDialog : public UIEvent {
+public:
+    virtual ~EEUIEMGEndScenarioDialog() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGEndScenarioDialog, 0xc);
+
+// the civilization builder
+class EEUIEMGDisplayCivBuilder : public UIEvent {
+public:
+    virtual ~EEUIEMGDisplayCivBuilder() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGDisplayCivBuilder, 0xc);
+
+// the introduction of the scenario
+class EEUIEMGDisplayScenarioIntro : public UIEvent {
+public:
+    virtual ~EEUIEMGDisplayScenarioIntro() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGDisplayScenarioIntro, 0xc);
+
+// the selected units take another formation
+class EEUIEFormationChange : public UIEvent {
+public:
+    EEUIEFormationChange(U32 formation) { mFormation = formation; }
+    virtual ~EEUIEFormationChange() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    U32 mFormation;             // c  0 to 7 (our name)
+};
+
+ASSERT_SIZE(EEUIEFormationChange, 0x10);
+
 #endif
