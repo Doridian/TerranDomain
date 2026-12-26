@@ -2,7 +2,8 @@
 # Columns: address	name	sure	reason
 # sure: read (judged by reading both), or tested (make difftest runs both with the same
 # inputs, and they agree), or differs (they agree with the FPU at 53 bits, with 24 the last
-# bits of a float don't)
+# bits of a float don't), or emulated (make emutest runs both in an emulator, with everything they call
+# replaced: docs/DECOMPILING.md)
 10001a24	GEVector::GetMagnitude	tested	the push that makes room for sqrt's double is two instructions later in the original; the same sum in the same order
 1001c11a	IsShown	tested	one more unused stack slot in the original: every offset of the line is 4 off
 1001c5c1	ESCallerLog::Report	tested	the first map's constructor is a call in the original, inlined in ours

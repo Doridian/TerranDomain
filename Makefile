@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match difftest libs-check dat-check typecheck audit-check objects objects-check sst-check cem-check scn-check tai-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match difftest emutest libs-check dat-check typecheck audit-check objects objects-check sst-check cem-check scn-check tai-check
 
 all: check
 
@@ -93,6 +93,11 @@ match:
 # our code to see that the tests notice (NAME="UMArcCos" for some functions, V=1 to list what lives)
 difftest:
 	$(PY) tools/difftest.py $(NAME) $(if $(PROVE),--prove) $(if $(V),-v)
+
+# our equivalents run against the original's in an emulator, on memory that is made up (docs/DECOMPILING.md):
+# the inputs in tests/<module>/emulated.tsv, or SEARCH=30 seconds for new ones; PROVE, NAME (addresses), V as above
+emutest:
+	$(PY) tools/emutest.py $(NAME) $(if $(SEARCH),--search $(SEARCH)) $(if $(PROVE),--prove) $(if $(V),-v)
 
 # the open-source libraries in ee and lle built with VC6, against the module's copies
 libs-check:

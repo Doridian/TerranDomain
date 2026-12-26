@@ -14,7 +14,7 @@ from orig/ and has ours linked in, the same objects that match.py compares. The
 executable goes to its own address, in room kept for it, and isn't started. It
 runs under Wine without a display. Fails if a test does, and if an entry of
 config/<module>/equiv.tsv says `tested` and no test passes for it, or `read`
-though one does. One that says `differs` has to: with 24 bits, not with 53.
+or `emulated` though one does. One that says `differs` has to: with 24 bits, not with 53.
 """
 from __future__ import annotations
 
@@ -491,7 +491,7 @@ def main() -> int:
             ok &= port_tables()
         for address, e in known.items():
             found = "tested" if address in passed else "differs" if address in differing else "read"
-            if e.sure != found:
+            if e.sure != found and (e.sure, found) != ("emulated", "read"):      # make emutest looks after those
                 ok = False
                 print(f"difftest: {address:08x} {e.name} is `{e.sure}` in equiv.tsv, but its test, or that it "
                       f"has none, says `{found}`")

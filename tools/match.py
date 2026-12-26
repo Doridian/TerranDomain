@@ -37,8 +37,9 @@ DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"], "dx7": ["
 
 # how sure an equivalent is: only by reading the two; or both were run with the
 # same inputs (make difftest) and agree, or differ in a float's last bits, but
-# only with the graphics thread's 24-bit FPU
-SURE = ("read", "tested", "differs")
+# only with the graphics thread's 24-bit FPU; or both were run in an emulator, on
+# memory that is made up (make emutest), and agree
+SURE = ("read", "tested", "differs", "emulated")
 # in a reason: matches or not by what the headers happen to declare, so its row always stays
 SOMETIMES = "comes and goes with what the headers declare"
 
