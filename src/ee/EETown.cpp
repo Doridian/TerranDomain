@@ -25,7 +25,7 @@ EETown::EETown(EEPlayer *player, S32 number)
 {
     mPlayer = player;
     mNumber = number;
-    mUnknown64 = 5;
+    mType = kAreaTown;
     mArea = 0;
     mPatrolGroup = NULL;
     mIsNearWater = false;

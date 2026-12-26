@@ -17,6 +17,7 @@ enum {
     kAreaContinent = 1,
     kAreaChokePoint = 2,
     kAreaForest = 3,
+    kAreaTown = 5,
     kAreaHill = 7,
     kAreaPath = 10
 };
