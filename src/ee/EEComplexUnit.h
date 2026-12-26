@@ -160,6 +160,12 @@ public:
             mReloadTime = time;
     }
 
+    void SetUnknown298(S32 index)
+    {
+        if (mUnknown298 != index)
+            mUnknown298 = index;
+    }
+    void SetUnknown2dc(S32 quarter) { mUnknown2dc = quarter; }
     void SetUnknown2b8(S32 time)
     {
         if (mUnknown2b8 != time)

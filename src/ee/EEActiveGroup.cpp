@@ -1,3 +1,4 @@
+#define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEActiveGroup.h"
 
 #include "../lle/UMath.h"
@@ -16,6 +17,7 @@
 #include "EEUGHealUnit.h"
 #include "EEUGLocation.h"
 #include "EEUGPatrol.h"
+#include "EEUGUnloadTransport.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEUnitGoal.h"
@@ -36,6 +38,45 @@ const U32 kUnitClass182 = 0x182;
 const U32 kUnitClass1ff = 0x1ff;
 const U32 kUnitClass294 = 0x294;
 const S32 kPartDistance = 10;               // tiles between units that go the same way
+
+// A place of the formation or a unit, by its index, and how far it is from the
+// line that the units go along. (Our names, as those of the three below.)
+typedef std::pair<U32, float> EEAGDistance;
+typedef std::pair<U32, EEComplexUnit *> EEAGPlace;      // the index in the group, and the unit
+
+struct EEAGNearer {
+    bool operator()(const EEAGDistance &left, const EEAGDistance &right) const { return left.second < right.second; }
+};
+
+// The slower first, of those the bigger, then by where they are in the group.
+class EEAGSlower {
+public:
+    EEAGSlower(bool isForward) { mIsForward = isForward; }
+
+    bool operator()(const EEAGPlace &left, const EEAGPlace &right) const
+    {
+        EEUnitClass *leftClass = left.second->GetClass();
+        EEUnitClass *rightClass = right.second->GetClass();
+        bool isBefore = false;
+
+        if (leftClass->GetSpeed() < rightClass->GetSpeed()) {
+            isBefore = true;
+        } else if (leftClass->GetSpeed() == rightClass->GetSpeed()) {
+            if (leftClass->GetInnerCollisionSphere() == rightClass->GetInnerCollisionSphere()) {
+                if (mIsForward == true)
+                    isBefore = left.first < right.first;
+                else
+                    isBefore = left.first > right.first;
+            } else {
+                isBefore = leftClass->GetInnerCollisionSphere() > rightClass->GetInnerCollisionSphere();
+            }
+        }
+        return isBefore;
+    }
+
+private:
+    bool mIsForward;
+};
 
 bool EEAGIncreasingVelocityUnitSorter::FUN_005db33d(EEComplexUnit *const &left, EEComplexUnit *const &right) const
 {
@@ -103,6 +144,386 @@ bool EEActiveGroup::FUN_005db4b8(std::vector<EEComplexUnit *> &units)
         isAsked = parts.size() != 0;
     }
     return isAsked;
+}
+
+void EEActiveGroup::FUN_005db641()
+{
+    std::vector<EEFormationSlot> slots;
+    std::vector<EEAGDistance> slotOrder;
+    std::vector<EEAGDistance> unitOrder;
+    std::vector<EEComplexUnit *> queued;
+    std::vector<EEComplexUnit *> airports;
+    U2DRectangle<float> bounds;
+    EEUnitGoal *goal = NULL;
+    EEFormation *formation = mFormation;
+    U2DPoint<S32> tile;
+    U2DPoint<S32> from;
+    GE3DPoint location;
+    GE3DPoint destination;
+    GE3DPoint unitLocation;
+    U2DPoint<float> to;
+    U2DPoint<float> nearest;
+    float unitX = 0.0f;
+    float unitY = 0.0f;
+    float slotX = 0.0f;
+    float slotY = 0.0f;
+    float radius = 0.0f;
+    float yaw = 0.0f;
+    U32 idleCount = 0;
+    U32 facingCount = 0;
+    bool isTurned = false;
+    bool isUnloading = false;
+    U32 count;
+    U32 i;
+    EEComplexUnit *unit;
+
+    mGoal->FUN_0060aaf0(destination);
+    switch (mGoal->mKind) {
+    case kGoalUnloadTransport:
+        count = FUN_0055d82a();
+        for (i = 0; i < count; i++) {
+            unit = FUN_0055d81b(i);
+            if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+                if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                    unit->FUN_004412d4(new EEUGLocation(destination, mGoal->GetUnknown1c(), true, false, 0.0f, false, 0), 0);
+                    unit->FUN_004412d4(new EEUGLocation(destination, mGoal->GetUnknown1c(), true, false, 0.0f, false, 0), 1);
+                } else {
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005e9664(1);
+                    unit->FUN_004412d4(new EEUGLocation(destination, mGoal->GetUnknown1c(), true, false, 0.0f, false, 0), 0);
+                    unit->FUN_004412d4(new EEUGLocation(destination, mGoal->GetUnknown1c(), true, false, 0.0f, false, 0), 1);
+                }
+                unit->GetGoalQueue(1).FUN_005f5b43(1);
+                FUN_005f6e9e(unit);
+                count = FUN_0055d82a();
+                i--;
+            }
+        }
+        break;
+    case kGoalLocation: {
+        EEUGLocation *order = dynamic_cast<EEUGLocation *>(mGoal);
+        count = FUN_0055d82a();
+        for (i = 0; i < count; i++) {
+            unit = FUN_0055d81b(i);
+            if (unit->GetClass()->GetClassType() == kClassAirplane && unit->GetUnknown1d8() != NULL) {
+                if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+                    unit->FUN_004412d4(new EEUGLocation(destination, order->GetUnknown1c(), order->GetIsForcedMove(), false,
+                                                        0.0f, false, 0), 0);
+                    unit->FUN_004412d4(new EEUGLocation(destination, order->GetUnknown1c(), order->GetIsForcedMove(), false,
+                                                        0.0f, false, 0), 1);
+                } else {
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005e9664(1);
+                    unit->FUN_004412d4(new EEUGLocation(destination, order->GetUnknown1c(), order->GetIsForcedMove(), false,
+                                                        0.0f, false, 0), 0);
+                    unit->FUN_004412d4(new EEUGLocation(destination, order->GetUnknown1c(), order->GetIsForcedMove(), false,
+                                                        0.0f, false, 0), 1);
+                }
+                unit->GetGoalQueue(1).FUN_005f5b43(1);
+                FUN_005f6e9e(unit);
+                count = FUN_0055d82a();
+                i--;
+            }
+        }
+        break;
+    }
+    }
+
+    if (FUN_0055d82a() == 0)
+        return;
+
+    switch (mGoal->mKind) {
+    case kGoalLocation:
+        isTurned = true;
+        yaw = dynamic_cast<EEUGLocation *>(mGoal)->GetYaw();
+        break;
+    case kGoalUnloadTransport: {
+        EEUGUnloadTransport *order = dynamic_cast<EEUGUnloadTransport *>(mGoal);
+        if (FUN_0055d82a() > 0) {
+            tile = order->GetUnloadTile();
+            isTurned = true;
+            unit = FUN_0055d81b(0);
+            from.SetXY(unit->GetTileX(), unit->GetTileY());
+            yaw = from.FUN_005df3d5(tile);
+        }
+        break;
+    }
+    default:
+        isTurned = false;
+        yaw = 0.0f;
+        break;
+    }
+    formation->SetLocation(destination);
+    if (isTurned)
+        formation->SetFacing(yaw);
+    formation->FUN_004d7e0b(this, slots);
+
+    U32 slotCount = slots.size();
+    for (i = 0; i < slotCount; i++) {
+        slotX += slots[i].mLocation.GetX();
+        slotY += slots[i].mLocation.GetY();
+    }
+    float slotTotal = (float)slotCount;
+    slotX /= slotTotal;
+    slotY /= slotTotal;
+
+    count = FUN_0055d82a();
+    for (i = 0; i < count; i++) {
+        unit = FUN_0055d81b(i);
+        if (i != 0) {
+            bounds.Extend(U2DPoint<float>(unit->GetX(), unit->GetY()));
+        } else {
+            bounds.SetTopLeft(U2DPoint<float>(unit->GetX(), unit->GetY()));
+            bounds.SetBottomRight(U2DPoint<float>(unit->GetX(), unit->GetY()));
+        }
+        radius = unit->GetClass()->GetInnerCollisionSphere() < radius ? radius : unit->GetClass()->GetInnerCollisionSphere();
+        unitX += unit->GetX();
+        unitY += unit->GetY();
+    }
+    float speed = mSpeed.mAverage;
+    unit = NULL;
+    unitX /= (float)FUN_0055d82a();
+    unitY /= (float)FUN_0055d82a();
+
+    if (!mUnknownb6 || radius >= 1.0f || speed <= 0.5f) {
+        to.SetXY(destination.GetX(), destination.GetY());
+        nearest = bounds.FUN_005dfafc(to);
+        float distance = nearest.DistanceToSquared(to);
+        float width = bounds.GetWidth();
+        float height = bounds.GetHeight();
+        float size = width > height ? width : height;
+        if (!bounds.FUN_0040ddc6(to) && size * size < distance) {
+            // far away: the units keep the order in which they stand across the way there
+            std::vector<float> distances;
+            float x = slotX - unitX;
+            float y = unitY - slotY;
+            float across0 = UMAbs(x);
+            float along0 = UMAbs(y);
+            x /= along0 + across0;
+            across0 = UMAbs(x);
+            along0 = UMAbs(y);
+            y /= across0 + along0;
+            float least = FLT_MAX;
+            float most = FLT_MIN;
+            float alongX = y * 0.1f;
+            float alongY = x * -0.1f;
+            count = slots.size();
+            slotOrder.reserve(count);
+            distances.reserve(count);
+            for (i = 0; i < count; i++) {
+                float across = UMAbs(slots[i].mLocation.GetX() * y + slots[i].mLocation.GetY() * x);
+                float along = UMAbs(slots[i].mLocation.GetX() * alongY + slots[i].mLocation.GetY() * alongX);
+                slotOrder.push_back(std::make_pair(i, along + across));
+                distances.push_back(along);
+                if (least >= along)
+                    least = along;
+                if (most <= along)
+                    most = along;
+            }
+            std::sort(slotOrder.begin(), slotOrder.end(), EEAGNearer());
+
+            least = FLT_MAX;
+            most = FLT_MIN;
+            distances.clear();
+            count = FUN_0055d82a();
+            unitOrder.reserve(count);
+            for (i = 0; i < count; i++) {
+                float across = UMAbs(FUN_0055d81b(i)->GetX() * y + FUN_0055d81b(i)->mModel.GetLocation().GetY() * x);
+                float along = UMAbs(FUN_0055d81b(i)->GetX() * alongY + FUN_0055d81b(i)->mModel.GetLocation().GetY() * alongX);
+                unitOrder.push_back(std::make_pair(i, along + across));
+                distances.push_back(along);
+                if (least >= along)
+                    least = along;
+                if (most <= along)
+                    most = along;
+            }
+            std::sort(unitOrder.begin(), unitOrder.end(), EEAGNearer());
+
+            count = slotOrder.size();
+            for (i = 0; i < count; i++)
+                slots[slotOrder[i].first].mUnit = FUN_0055d81b(unitOrder[i].first);
+        } else {
+            // near: each takes the place that's nearest to it, the slowest first
+            std::deque<U32> free;
+            std::vector<EEAGPlace> places;
+            GE3DPoint place;
+            U2DPoint<S32> center(UMFloor(destination.GetX()), UMFloor(destination.GetY()));
+            S32 index;
+
+            places.resize(mUnits.size(), EEAGPlace());
+            for (index = mUnits.size() - 1; index >= 0; index--) {
+                places[index].first = index;
+                places[index].second = mUnits[index];
+                mUnits[index]->FUN_00616b0c(place);
+                if (FUN_0062d460(place, destination) <= kUMHalfPi)
+                    facingCount++;
+            }
+            std::sort(places.begin(), places.end(), EEAGSlower(facingCount >= mUnits.size() / 2));
+
+            S32 freeCount = slots.size();
+            free.resize(freeCount, 0);
+            for (index = 0; index < freeCount; index++)
+                free[index] = index;
+            U32 placeCount = places.size();
+            for (i = 0; i < placeCount; i++) {
+                float least = FLT_MAX;
+                S32 best = -1;
+                places[i].second->FUN_00616b0c(unitLocation);
+                for (index = free.size() - 1; index >= 0; index--) {
+                    float distance = unitLocation.DistanceToSquared(slots[free[index]].mLocation);
+                    if (distance < least || best == -1) {
+                        least = distance;
+                        best = index;
+                    }
+                }
+                slots[free[best]].mUnit = places[i].second;
+                free.erase(free.begin() + best);
+            }
+        }
+    }
+
+    if (GetUnknownb5() == true)
+        queued.reserve(slotCount);
+    for (i = 0; i < slotCount; i++) {
+        location = slots[i].mLocation;
+        unit = slots[i].mUnit;
+        if (unit == NULL)
+            continue;
+        unit->SetUnknown298(i);
+        unit->SetUnknown2dc((S32)((float)i / slotTotal * 4.0f));
+        if (unit->GetCurrentGoal() == NULL)
+            idleCount++;
+
+        switch (mGoal->mKind) {
+        case kGoalUnloadTransport:
+            if (unit->GetClass()->FUN_00404b37() && unit->GetComplexUnit()->FUN_0042e347() > 0) {
+                goal = new EEUGUnloadTransport(unit, UMFloor(location.GetX()), UMFloor(location.GetY()), true);
+                if (dynamic_cast<EEUGUnloadTransport *>(goal)->FUN_00615cbc()) {
+                    isUnloading = true;
+                    break;
+                }
+                delete goal;
+            }
+            goal = new EEUGLocation(location, false, true, false, 0.0f, false, 0);
+            break;
+        case kGoalLocation: {
+            EEUGLocation *order = dynamic_cast<EEUGLocation *>(mGoal);
+            goal = new EEUGLocation(location, order->GetUnknown1c(), order->GetIsForcedMove(), order->GetShouldFace(),
+                                    slots[i].mFacing, false, 1);
+            break;
+        }
+        }
+
+        if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+            if (goal->mKind == kGoalLocation)
+                dynamic_cast<EEUGLocation *>(goal)->SetGroupPathState(0);
+        } else {
+            goal->SetUnknown1d(true);
+            if (GetUnknownb5())
+                queued.push_back(unit);
+        }
+
+        if (unit->GetClass()->GetField_224() == 15) {
+            goal->FUN_0060aaf0(destination);
+            bool isFirst = false;
+            if (GetUnknownb5()) {
+                U32 x = UMFloorUnsigned(destination.GetX());
+                U32 y = UMFloorUnsigned(destination.GetY());
+                if (EEWorld::DAT_00918300.GetMap()->GetTile(x, y) != NULL
+                    && EEWorld::DAT_00918300.GetMap()->GetTile(x, y)->GetHeight() >= 0.0f) {
+                    if (unit->FUN_005e154f(1) == NULL)
+                        isFirst = true;
+                    unit->FUN_004412d4(goal, 1);
+                    if (isFirst) {
+                        unit->FUN_005efcf0(kStateAirportOpen);
+                        unit->GetClass()->FUN_0061ad41(unit);
+                    }
+                } else {
+                    if (unit->FUN_005e154f(0) == NULL)
+                        isFirst = true;
+                    unit->FUN_004412d4(goal, 0);
+                    if (isFirst) {
+                        unit->FUN_005efcf0(kStatePrepareToMove);
+                        unit->GetClass()->FUN_0061ad41(unit);
+                    }
+                }
+            } else {
+                U32 x = UMFloorUnsigned(destination.GetX());
+                U32 y = UMFloorUnsigned(destination.GetY());
+                if (EEWorld::DAT_00918300.GetMap()->GetTile(x, y) != NULL
+                    && EEWorld::DAT_00918300.GetMap()->GetTile(x, y)->GetHeight() >= 0.0f) {
+                    unit->FUN_005e9664(1);
+                    unit->FUN_005f05bd(goal, false, 1);
+                    unit->FUN_005efcf0(kStateAirportOpen);
+                    unit->GetClass()->FUN_0061ad41(unit);
+                } else {
+                    unit->FUN_005eae25(0);
+                    unit->FUN_005e9664(0);
+                    unit->FUN_005f05bd(goal, false, 0);
+                    unit->FUN_005efcf0(kStatePrepareToMove);
+                    unit->GetClass()->FUN_0061ad41(unit);
+                }
+            }
+        } else if (unit->GetClass()->GetIndex() == kUnitClass42) {
+            if (GetUnknownb5()) {
+                if (unit->FUN_005e154f(3) != NULL)
+                    unit->FUN_004412d4(goal, 3);
+                else
+                    unit->FUN_005f05bd(goal, false, 3);
+                if (unit->FUN_005e154f(2) != NULL)
+                    unit->FUN_004412d4(goal->FUN_0060a9cf(), 2);
+                else
+                    unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 2);
+                if (unit->FUN_005e154f(1) != NULL)
+                    unit->FUN_004412d4(goal->FUN_0060a9cf(), 1);
+                else
+                    unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 1);
+            } else {
+                unit->FUN_005eae25(3);
+                unit->FUN_005e9664(3);
+                unit->FUN_005f05bd(goal, false, 3);
+                unit->FUN_005eae25(2);
+                unit->FUN_005e9664(2);
+                unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 2);
+                unit->FUN_005eae25(1);
+                unit->FUN_005e9664(1);
+                unit->FUN_005f05bd(goal->FUN_0060a9cf(), false, 1);
+                unit->FUN_005efcf0(kStateAirportOpen);
+                unit->GetClass()->FUN_0061ad41(unit);
+            }
+            airports.push_back(unit);
+        } else if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
+            unit->FUN_004412d4(goal, 0);
+        } else {
+            unit->FUN_005eae25(0);
+            unit->FUN_005e9664(0);
+            unit->FUN_005f05bd(goal, false, 0);
+            if (unit->GetClass()->GetClassType() == kClassAirplane) {
+                location.SetZ(unit->GetClass()->GetField_1d4() + location.GetZ());
+                if (unit->GetState() == kStateIdle) {
+                    unit->FUN_005efcf0(kStateTakeoff);
+                    unit->GetClass()->FUN_0061ad41(unit);
+                } else {
+                    unit->FUN_005efcf0(kStatePrepareToMove);
+                    unit->GetClass()->FUN_0061ad41(unit);
+                }
+            } else {
+                unit->FUN_005efcf0(kStatePrepareToMove);
+                unit->GetClass()->FUN_0061ad41(unit);
+            }
+        }
+    }
+
+    for (i = 0; i < airports.size(); i++)
+        FUN_005f6e9e(airports[i]);
+    if (mGoal->mKind == kGoalUnloadTransport)
+        FUN_004b12a2(this, NULL, mPlayer->GetPlayerNumber(), isUnloading ? kEffectUnload : kEffectMove, 0);
+    if (!GetUnknownb5() || idleCount != 0) {
+        if (!GetUnknownb5())
+            FUN_005db4ae();
+        else if (!queued.empty())
+            FUN_005db4b8(queued);
+    }
 }
 
 void EEActiveGroup::FUN_005dce49()

@@ -41,6 +41,7 @@ public:
     virtual void FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by);
     virtual bool FUN_004c209f(EEComplexUnit *unit);
 
+    const U2DPoint<S32> &GetUnloadTile() const { return mUnloadTile; }
     void SetUnloadRange(float range) { mUnloadRangeSquared = range * range; }
     bool FUN_00615c87();                        // whether it's near enough
     bool FUN_00615cbc();                        // whether it can unload there

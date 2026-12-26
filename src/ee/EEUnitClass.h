@@ -184,6 +184,7 @@ public:
     float GetAreaEffect() const { return mAreaEffect; }
     float GetLineOfSight() const { return mLineOfSight; }
     float GetAcceleration() const { return mAcceleration; }
+    float GetField_1d4() const { return mField_1d4; }
     float GetSpeed() const { return mSpeed; }
     float GetAngularAcceleration() const { return mAngularAcceleration; }
     float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }

@@ -57,6 +57,11 @@ public:
     static EEFormation *FUN_004d7cfc(EEFormationKind kind);     // makes one, or NULL
 
     void SetLocation(const GE3DPoint &location) { mLocation = location; }
+    void SetFacing(float facing)
+    {
+        mFacing = facing;
+        mOrientation.SetOrientationYPR(facing, 0.0f, 0.0f);
+    }
     float GetFacing() const { return mFacing; }
 
     GETransformation mOrientation;      // 8   where its front is

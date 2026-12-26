@@ -15,10 +15,12 @@ public:
     T GetTop() const { return mTop; }
     T GetRight() const { return mRight; }
     T GetBottom() const { return mBottom; }
-    U2DPoint<T> GetTopLeft() const { return U2DPoint<T>(mLeft, mTop); }
-    U2DPoint<T> GetTopRight() const { return U2DPoint<T>(mRight, mTop); }
-    U2DPoint<T> GetBottomLeft() const { return U2DPoint<T>(mLeft, mBottom); }
-    U2DPoint<T> GetBottomRight() const { return U2DPoint<T>(mRight, mBottom); }
+    T GetWidth() const { return mRight - mLeft; }
+    T GetHeight() const { return mBottom - mTop; }
+    U2DPoint<T> GetTopLeft() const { U2DPoint<T> corner(mLeft, mTop); return corner; }
+    U2DPoint<T> GetTopRight() const { U2DPoint<T> corner(mRight, mTop); return corner; }
+    U2DPoint<T> GetBottomLeft() const { U2DPoint<T> corner(mLeft, mBottom); return corner; }
+    U2DPoint<T> GetBottomRight() const { U2DPoint<T> corner(mRight, mBottom); return corner; }
     void SetLeft(T left) { mLeft = left; }
     void SetTop(T top) { mTop = top; }
     void SetRight(T right) { mRight = right; }
@@ -32,6 +34,11 @@ public:
     bool FUN_0040ddc6(const U2DPoint<T> &point) const;      // is the point in it?
     void FUN_0045f734(U2DPoint<T> &center) const;
     U2DPoint<T> FUN_005f82b4(const U2DPoint<T> &point) const;   // the corner that's nearest to the point
+
+    // the point of its edge that's nearest to a point outside
+    U2DPoint<T> FUN_005dfafc(const U2DPoint<T> &point) const;
+    // the nearest corner, and the two next to it
+    U2DPoint<T> FUN_005dfdd8(const U2DPoint<T> &point, U2DPoint<T> &left, U2DPoint<T> &right) const;
 
     S32 Load(FSFile &file);
     S32 Save(FSFile &file) const;
@@ -89,6 +96,59 @@ U2DPoint<T> U2DRectangle<T>::FUN_005f82b4(const U2DPoint<T> &point) const
     distance = point.FUN_0041210d(corner);
     if (distance < least)
         closest = corner;
+    return closest;
+}
+
+template <class T>
+U2DPoint<T> U2DRectangle<T>::FUN_005dfafc(const U2DPoint<T> &point) const
+{
+    U2DPoint<T> left;
+    U2DPoint<T> right;
+    U2DPoint<T> onLeft;
+    U2DPoint<T> corner = FUN_005dfdd8(point, left, right);
+    U2DPoint<T> closest = corner;
+
+    onLeft = point.FUN_005dffe3(corner, left);
+    T distance = onLeft.DistanceToSquared(point);
+    closest = point.FUN_005dffe3(corner, right);
+    if (closest.DistanceToSquared(point) > distance)
+        closest = onLeft;
+    return closest;
+}
+
+template <class T>
+U2DPoint<T> U2DRectangle<T>::FUN_005dfdd8(const U2DPoint<T> &point, U2DPoint<T> &left, U2DPoint<T> &right) const
+{
+    U2DPoint<T> corner = GetTopLeft();
+    U2DPoint<T> closest = corner;
+    T distance = point.DistanceToSquared(corner);
+    T least = distance;
+
+    left = GetBottomLeft();
+    right = GetTopRight();
+    corner = GetBottomLeft();
+    distance = point.DistanceToSquared(corner);
+    if (distance < least) {
+        closest = corner;
+        least = distance;
+        left = GetBottomRight();
+        right = GetTopLeft();
+    }
+    corner = GetTopRight();
+    distance = point.DistanceToSquared(corner);
+    if (distance < least) {
+        closest = corner;
+        least = distance;
+        left = GetTopLeft();
+        right = GetBottomRight();
+    }
+    corner = GetBottomRight();
+    distance = point.DistanceToSquared(corner);
+    if (distance < least) {
+        closest = corner;
+        left = GetBottomLeft();
+        right = GetTopRight();
+    }
     return closest;
 }
 

@@ -123,7 +123,8 @@ ASSERT_SIZE(EEActiveGroup, 0xb8);
 enum {
     kEffectMove = 184,
     kEffectAttack,
-    kEffectPatrol
+    kEffectPatrol,
+    kEffectUnload
 };
 
 // shows an order's effect for a group, on the ground or at the unit it's about

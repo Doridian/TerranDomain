@@ -75,6 +75,7 @@ public:
     static U32 DAT_009424d8;            // the ids given out
 
     bool GetUnknown1c() const { return mUnknown1c; }
+    void SetUnknown1d(bool unknown1d) { mUnknown1d = unknown1d; }
 
     bool mUnknown4;                     // 4  true
     unsigned char mKind;                // 5

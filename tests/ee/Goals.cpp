@@ -7,14 +7,17 @@
 
 #define private public
 #include "../../src/ee/EEAIPathArea.h"
+#include "../../src/ee/EEActiveGroup.h"
 #include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEEvent.h"
+#include "../../src/ee/EEFormation.h"
 #include "../../src/ee/EEGameVariant.h"
 #include "../../src/ee/EETechTree.h"
 #include "../../src/ee/EEUCBasicCitizen.h"
 #include "../../src/ee/EEUGBuildRepair.h"
 #include "../../src/ee/EEUGGather.h"
 #include "../../src/ee/EEUGLoadGarrison.h"
+#include "../../src/ee/EEUGLocation.h"
 #include "../../src/ee/EEUGUnloadTransport.h"
 #include "../../src/ee/EEWorldTable.h"
 #include "../../src/ee/Passable.h"
@@ -907,7 +910,7 @@ DIFFTEST(UnloadStart, "EEUGUnloadTransport::FUN_00628690")
     static EEComplexUnit *passengers[3];
     t.Function(start);
     ReplaceOrders(t);
-    Replace(t, "EEUGUnloadTransport::FUN_00615cf5", FindUnloadTile);
+    Replace(t, "EEUGUnloadTransport::FUN_00615cf5", (void *)FindUnloadTile);
     while (t.Case(10000)) {
         MakeUnits(t);
         sGoal.Clear();
@@ -979,5 +982,239 @@ DIFFTEST(GarrisonUpgrade, "EEUGLoadGarrison::FUN_00614203")
         sGoal->mContainer = sThings[0];
         (sGoal->*find)();
         t.Put((EEUGLoadGarrison *)sGoal, sizeof(EEUGLoadGarrison));
+    }
+}
+
+// --- a group's order for its units
+
+static Made<EEGoalQueueContainer> sQueues[kThings][4];
+static Made<EEActiveGroup> sGroup;
+static std::vector<EEFormationSlot> *sSlots;
+
+static void PutLocation(const GE3DPoint &location)
+{
+    sRun->Put(location.GetX());
+    sRun->Put(location.GetY());
+    sRun->Put(location.GetZ());
+}
+
+// what an order says, whichever it is
+static void PutOrder(EEUnitGoal *goal)
+{
+    PutGoal(goal);
+    sRun->Put(goal->mUnknown1d);
+    if (goal->mKind == kGoalLocation) {
+        EEUGLocation *order = (EEUGLocation *)goal;
+        PutLocation(order->mLocation);
+        sRun->Put(order->mYaw);
+        sRun->Put(order->mIsForcedMove);
+        sRun->Put(order->mShouldFace);
+        sRun->Put(order->mIsAutoWaypoint);
+        sRun->Put((U32)order->mGroupPathState);
+    } else if (goal->mKind == kGoalUnloadTransport) {
+        EEUGUnloadTransport *order = (EEUGUnloadTransport *)goal;
+        PutUnit(order->mTransport);
+        sRun->Put(order->mUnloadTile.GetX());
+        sRun->Put(order->mUnloadTile.GetY());
+    }
+}
+
+static void __fastcall GiveOrder(EEComplexUnit *unit, int, EEUnitGoal *goal, bool now, U32 queue)
+{
+    sRun->Put("order");
+    PutUnit(unit);
+    PutOrder(goal);
+    sRun->Put(now);
+    sRun->Put(queue);
+}
+
+static void __fastcall StopQueue(EEComplexUnit *unit, int, U32 queue)
+{
+    sRun->Put("stop");
+    PutUnit(unit);
+    sRun->Put(queue);
+}
+
+static void __fastcall EmptyQueue(EEComplexUnit *unit, int, U32 queue)
+{
+    sRun->Put("empty");
+    PutUnit(unit);
+    sRun->Put(queue);
+}
+
+static void __fastcall LeaveGroup(EEActiveGroup *group, int, EEComplexUnit *unit)
+{
+    sRun->Put("leave");
+    PutUnit(unit);
+    for (U32 i = 0; i < group->mUnits.size(); i++)
+        if (group->mUnits[i] == unit) {
+            group->mUnits.erase(group->mUnits.begin() + i);
+            break;
+        }
+}
+
+static bool __fastcall AskWays(EEActiveGroup *, int, std::vector<EEComplexUnit *> &units)
+{
+    sRun->Put("ways");
+    for (U32 i = 0; i < units.size(); i++)
+        PutUnit(units[i]);
+    return true;
+}
+
+static bool __fastcall AskAllWays(EEActiveGroup *)
+{
+    sRun->Put("all ways");
+    return true;
+}
+
+static void __fastcall GivePlaces(EEFormation *formation, int, EEGroup *group, std::vector<EEFormationSlot> &slots)
+{
+    GEVector front;
+    PutLocation(formation->mLocation);
+    sRun->Put(formation->mFacing);
+    formation->mOrientation.Apply(GEVector(1.0f, 0.0f, 0.0f), front);
+    sRun->Put(front.GetX());
+    sRun->Put(front.GetY());
+    for (U32 i = 0; i < group->mUnits.size(); i++)
+        slots.push_back((*sSlots)[i]);
+}
+
+static void ShowEffect(EEActiveGroup *, EEUnit *target, U32 player, U32 effect, U32 queue)
+{
+    sRun->Put("effect");
+    PutUnit(target);
+    sRun->Put(player);
+    sRun->Put(effect);
+    sRun->Put(queue);
+}
+
+static bool __fastcall MayUnload(EEUGUnloadTransport *goal)
+{
+    sRun->Put("can unload");
+    PutOrder(goal);
+    return sRun->OneIn(2);
+}
+
+static void __fastcall LookForTile(EEUGUnloadTransport *)
+{
+    sRun->Put("find tile");
+}
+
+DIFFTEST(GroupGoesToPlace, "EEActiveGroup::FUN_005db641")
+{
+    static const S32 sTypes[] = { kClassAirplane, kClassAirplane, kClassLandTransport, kClassNavalTransport, 0, 1, 25 };
+    static void *sGroupTable[32];
+    static void *sFormationTable[4];
+    static Made<EEFormation> sFormation;
+    static Made<EEUnitAction> sActions[kThings];
+    static void *sClassTable[2][64];
+    static Made<EEUGLocation> sPlace;
+    static Made<EEUGUnloadTransport> sUnload;
+    void (EEActiveGroup::*go)();
+    void *place = Original("EEUGLocation::vftable");
+    void *unload = Original("EEUGUnloadTransport::vftable");
+    S32 i;
+
+    t.Function(go);
+    memcpy(sGroupTable, Original("EEActiveGroup::vftable"), sizeof(sGroupTable));
+    sGroupTable[0x28 / 4] = (void *)LeaveGroup;
+    sGroupTable[0x40 / 4] = (void *)AskWays;
+    sGroupTable[0x44 / 4] = (void *)AskAllWays;
+    sFormationTable[1] = (void *)GivePlaces;
+    sClassTable[0][0x74 / 4] = (void *)StartState;
+    Replace(*(U32 *)0x0082327c, MeshHeight);    // the imported GETerrainMesh::GetMeshZ
+    Replace(0x005f05bd, (void *)GiveOrder);
+    Replace(0x005efcf0, SetState);
+    Replace(0x005eae25, (void *)StopQueue);
+    Replace(0x005e9664, (void *)EmptyQueue);
+    Replace(0x004b12a2, (void *)ShowEffect);
+    Replace(t, "EEUGUnloadTransport::FUN_00615cbc", (void *)MayUnload);
+    Replace(t, "EEUGUnloadTransport::FUN_00615cf5", (void *)LookForTile);
+    while (t.Case(20000)) {
+        std::vector<EEFormationSlot> slots;
+        U32 count = t.Random(1, kThings);
+        bool isNear = RandomBool(t);
+
+        MakeUnits(t);
+        sSlots = &slots;
+        for (i = 0; i < kSize * kSize; i++)
+            sTiles[i]->mHeight = t.RandomFloat(-1.0f, 1.0f);
+        sGroup.Clear();
+        sFormation.Clear();
+        *(void ***)(EEActiveGroup *)sGroup = sGroupTable;
+        *(void ***)(EEFormation *)sFormation = sFormationTable;
+        sFormation->mOrientation.SetOrientationYPR(0.0f, 0.0f, 0.0f);
+        sGroup->mFormation = sFormation;
+        sGroup->mPlayer = sPlayers[t.Random(0, 2)];
+        sGroup->mUnknownb5 = RandomBool(t);
+        sGroup->mUnknownb6 = RandomBool(t);
+        sGroup->mSpeed.mAverage = t.RandomFloat(0.0f, 1.0f);
+        std::vector<EEComplexUnit *> &units = *new (&sGroup->mUnits) std::vector<EEComplexUnit *>;
+        for (i = 0; i < kThings; i++) {
+            EEComplexUnit *thing = sThings[i];
+            *(void ***)(EEUnitClass *)sClasses[i] = sClassTable[0];
+            sClasses[i]->mClassType = sTypes[t.Random(0, 6)];
+            sClasses[i]->mIndex = t.OneIn(5) ? 0x42 : 7;
+            sClasses[i]->mField_224 = t.OneIn(5) ? 15 : 3;
+            sClasses[i]->mField_1d4 = 2.0f;
+            sClasses[i]->mSpeed = (float)t.Random(1, 2);
+            sClasses[i]->mInnerCollisionSphere = t.OneIn(4) ? t.RandomFloat(0.0f, 2.0f) : 0.5f;
+            sActions[i]->mState = t.OneIn(2) ? kStateIdle : kStateTakeoff;
+            thing->mAction = t.OneIn(3) ? NULL : (EEUnitAction *)sActions[i];
+            thing->mUnknown1d8 = t.OneIn(3) ? thing : NULL;
+            thing->mModel.mLocation.SetPosition(
+                GE3DPoint(t.RandomFloat(0.0f, 4.0f), t.RandomFloat(0.0f, 4.0f), t.RandomFloat(0.0f, 1.0f)));
+            for (S32 j = 0; j < 4; j++) {
+                sQueues[i][j].Clear();
+                sQueues[i][j]->mUnit = thing;
+                if (t.OneIn(3))
+                    sQueues[i][j]->mGoals.push_back((EEUGLocation *)sPlace);
+            }
+            ((U32 *)&thing->mGoalQueues)[1] = (U32)&sQueues[i][0];
+            ((U32 *)&thing->mGoalQueues)[2] = ((U32 *)&thing->mGoalQueues)[3] = (U32)&sQueues[i][4];
+            thing->mCurrentGoal = sQueues[i][0]->mGoals.size() > 0 ? (EEUGLocation *)sPlace : NULL;
+            if (t.OneIn(2))
+                ((std::vector<EEComplexUnit *> *)new (&thing->mUnknown6c) std::vector<EEComplexUnit *>)->push_back(thing);
+            if (i < (S32)count)
+                units.push_back(thing);
+        }
+        for (i = 0; i < kThings; i++)
+            slots.push_back(EEFormationSlot(isNear ? GE3DPoint(t.RandomFloat(0.0f, 4.0f), t.RandomFloat(0.0f, 4.0f), 0.0f)
+                                                   : GE3DPoint(t.RandomFloat(5.0f, 8.0f), t.RandomFloat(5.0f, 8.0f), 0.0f),
+                                            t.OneIn(3) ? (EEComplexUnit *)sThings[t.Random(0, count - 1)] : NULL,
+                                            t.RandomFloat(0.0f, 6.0f)));
+        sPlace.Clear();
+        *(void **)(EEUGLocation *)sPlace = place;
+        sPlace->mKind = kGoalLocation;
+        sPlace->mUnknown1c = RandomBool(t);
+        sPlace->mIsForcedMove = RandomBool(t);
+        sPlace->mShouldFace = RandomBool(t);
+        sPlace->mYaw = t.RandomFloat(0.0f, 6.0f);
+        sPlace->mLocation = isNear ? GE3DPoint(t.RandomFloat(0.0f, 4.0f), t.RandomFloat(0.0f, 4.0f), 0.0f)
+                                   : GE3DPoint(t.RandomFloat(-3.0f, 8.0f), t.RandomFloat(-3.0f, 8.0f), 0.0f);
+        sUnload.Clear();
+        *(void **)(EEUGUnloadTransport *)sUnload = unload;
+        sUnload->mKind = kGoalUnloadTransport;
+        sUnload->mUnknown1c = RandomBool(t);
+        sUnload->mUnloadTile.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        sGroup->mGoal = t.OneIn(2) ? (EEUnitGoal *)(EEUGLocation *)sPlace : (EEUGUnloadTransport *)sUnload;
+        ((EEActiveGroup *)sGroup->*go)();
+
+        for (i = 0; i < kThings; i++) {
+            EEComplexUnit *thing = sThings[i];
+            t.Put(thing->mUnknown298);
+            t.Put(thing->mUnknown2dc);
+            for (S32 j = 0; j < 4; j++) {
+                std::deque<EEUnitGoal *> &goals = sQueues[i][j]->mGoals;
+                t.Put((U32)goals.size());
+                t.Put(sQueues[i][j]->mUnknown20);
+                t.Put(sQueues[i][j]->mUnknown24);
+                for (U32 k = 0; k < goals.size(); k++)
+                    PutOrder(goals[k]);
+                goals.~deque();
+            }
+            thing->mUnknown6c.~vector();
+        }
+        units.~vector();
     }
 }

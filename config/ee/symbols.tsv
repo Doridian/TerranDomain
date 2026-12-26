@@ -156,6 +156,19 @@
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
+005df3d5	func	?FUN_005df3d5@?$U2DPoint@J@@QBEMABV1@@Z	called by EEActiveGroup's FUN_005db641 with two points of longs
+005df4bd	func	?FUN_0040ddc6@?$U2DRectangle@M@@QBE_NABV?$U2DPoint@M@@@Z	ee:0040ddc6 for floats
+005dfafc	func	?FUN_005dfafc@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@ABV2@@Z	called by EEActiveGroup's FUN_005db641 on its rectangle of floats
+005dfdd8	func	?FUN_005dfdd8@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@ABV2@AAV2@1@Z	called by ee:005dfafc on the same rectangle
+005dffe3	func	?FUN_005dffe3@?$U2DPoint@M@@QBE?AV1@ABV1@0@Z	called by ee:005dfafc on its point
+005e045c	func	?DistanceToSquared@?$U2DPoint@M@@QBEMABV1@@Z	computes it for floats, called by ee:005dfafc
+005e047b	func	?GetBottomLeft@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@XZ	returns those two members
+005e0490	func	?GetBottomRight@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@XZ	returns those two members
+005e04a5	func	?GetTopLeft@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@XZ	returns those two members
+005e04bb	func	?GetTopRight@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@XZ	returns those two members
+005e04d1	func	?FUN_005e04d1@?$U2DPoint@M@@QBE?AV1@MABV1@0@Z	called by ee:005dffe3 on the same point
+005e0641	func	??REEAGSlower@@QBE_NABU?$pair@KPAVEEComplexUnit@@@std@@0@Z	the comparison that the sort of ee:005dfbb9 calls
+005e0c51	func	?FUN_005e0c51@?$U2DPoint@M@@QBEMABV1@@Z	called by ee:005e04d1 with two points
 005f1905	func	??0?$UMemoryPool@VEEComplexUnit@@@@QAE@XZ	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
 005f20fb	func	?Delete@?$UMemoryPool@VEEComplexUnit@@@@QAEXPAVEEComplexUnit@@@Z	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
 005f2168	func	?DumpStats@?$UMemoryPool@VEEComplexUnit@@@@QAEX_N@Z	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)

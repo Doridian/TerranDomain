@@ -91,6 +91,9 @@ void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where
 S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
 
+// ee:0062d460, the same: the angle between north and the way from the second
+// place to the first, 0 to pi
+float FUN_0062d460(const GE3DPoint &to, const GE3DPoint &from);
 // ee:0062d528, in another file: the way from one place to another, as a yaw
 float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 
