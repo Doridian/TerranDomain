@@ -130,6 +130,9 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
   `data.ssa` twice, 156 MB each): on 32 cores the main menu ended in
   `GL_OUT_OF_MEMORY` and a crash. `run.py` sets `LP_NUM_THREADS=4`, which leaves
   about 400 MB in one piece.
+  A campaign's scenario seems to need more than that: the untouched original
+  crashes within seconds of its start (a write to address 0 in one of the
+  system's libraries). With `LP_NUM_THREADS=1` there is time for a screenshot.
 - **A Wine desktop.** Xvfb has no window manager, and DirectInput needs the
   game in the foreground; in `explorer /desktop=...` Wine sees to that.
 - **DEP.** No section of GOG's `Empire Earth.exe` is marked executable. It runs

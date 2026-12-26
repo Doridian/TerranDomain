@@ -28,6 +28,7 @@ class GERasterizer;
 class GERectangle;
 class GETextureManager;
 class GEViewport;
+class GEWindow;
 class SEConductor;
 class GEViewport;
 class SESoundManager;
@@ -96,6 +97,7 @@ extern U32 DAT_00919428;                       // the screen
 extern bool DAT_00941444;                       // whether the building that the player is placing is shown
 extern EEUserInterface *gUserInterfaceThread;
 extern EEMouse *gMouse;
+extern GEWindow *DAT_009197a4;           // the game's window
 
 extern RTSRenderObject *DAT_00943304;    // what draws the interface,
 extern RTSRenderObject *DAT_00943308;    // the water,

@@ -202,6 +202,17 @@
 0055c631	EEPlayer::FUN_0055c631	read	inlining: the original calls vector_iterator's operator+ three times, ours has it inline, and with it other registers; same calls and tests in the same order. Run by the replays
 0055c802	EEPlayer::FUN_0055c802	read	inlining: the original calls the table's vector_iterator operator+ and one end(), ours has them inline; the block for an improvement that can't go on stands elsewhere. Run by the replays
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
+0059fc5d	EEScenarioManager::~EEScenarioManager	read	ours calls the destructor of the camera's place, which does nothing
+005a18d0	EEScenarioManager::FUN_005a18d0	read	vector's begin() and iterators are inline in one half and calls in the other, the other way round in the original
+005a1c33	EEScenarioManager::FUN_005a1c33	read	the mouse's place is loaded and stored in another order, x and y as in the original
+005a1cda	EEScenarioManager::FUN_005a1cda	read	a store of 0.0 a little earlier, and the order of two registers in an address
+005a1ed2	EEScenarioManager::FUN_005a1ed2	read	the factors of one product in another order
+005a3dfa	EEScenarioManager::Load	tested	the two halves of a delete that the failures share are at another place
+005a45ca	EEScenarioManager::FUN_005a45ca	read	the first begin() is inline in ours and a call in the original
+005a4aca	EEScenarioManager::Save	tested	the result is in eax in ours, in ebx in the second half of the original, and what counts there in memory
+005aa1e1	EESMArea::FUN_005aa1e1	read	a push of ebx two instructions earlier
+005aa80b	EESMCondition::FUN_005aa80b	read	other registers where a technology is looked at
+005b57c5	EESMObject::EESMObject	read	the 1 is in eax and stored last in ours, in ecx and among the zeroes in the original
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
 005ba67e	FUN_005ba67e	tested	the same calls in the same order; where a class's hit points are read, stack slots, and two instructions in the FPU for one. Random effects on made-up classes and units
 005bbd39	EETechTree::FUN_005bbd39	tested	the inliner's budget: the fourth of the seven size() is inline in the original, a call in ours
@@ -437,3 +448,4 @@
 006645b5	FUN_00488b73<HousesInCircle>	read	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has
 006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	tested	the kind is stored before the vtable in ours, after it in the original
 00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed

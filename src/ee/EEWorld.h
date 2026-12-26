@@ -16,6 +16,7 @@
 #include "EEMap.h"
 #include "EEPCalamityHelper.h"
 #include "EEPlayer.h"
+#include "EEScenarioManager.h"
 #include "EETeam.h"
 #include "RTSTile.h"
 #include "RTSWorld.h"
@@ -49,43 +50,6 @@ public:
 };
 
 ASSERT_SIZE(EEVoting, 0xc);
-
-// The scenario's triggers, and who has won
-class EEScenarioManager : public FSPersistent {
-public:
-    EEScenarioManager();
-    virtual S32 Load(U32 major, U32 minor, FSFile *file);
-    virtual S32 Save(U32 major, U32 minor, FSFile *file);
-    virtual ~EEScenarioManager();
-    virtual FSPersistent *CreateDefault() const;
-    virtual void FUN_005a26ac();
-    virtual void FUN_005a2f27(S32);
-    virtual void FUN_005a2e70(S32);
-    virtual void FUN_005a2b0d(S32);
-    virtual void FUN_005a2ac8(S32);
-    virtual void FUN_005a2c1f(S32);
-    virtual void FUN_005a2b4e(S32);
-    virtual void FUN_005a2d8d(S32);
-    virtual void FUN_005a2c9e(S32);
-    virtual void FUN_005a2a1b(S32);
-    virtual void FUN_005a2964(S32);
-    virtual void FUN_005a2fd4(U32 unit, U32 other);             // another in the place of a unit
-
-    void FUN_005a2659();                                        // starts
-    void FUN_005a18d0();                                        // skips the rest of the cinematic
-    void FUN_005a1ed2();                                        // a tick
-    void FUN_005a45ca();                                        // the cinematic is over
-
-    unsigned char mUnknown8[0x1f8];
-    U32 mUnknown200;                                            // 200 1 once the game is won, 2 lost
-    unsigned char mUnknown204[0x31];
-    bool mUnknown235;                                           // 235 it moves the camera itself
-    bool mUnknown236;
-    bool mUnknown237;                                           // 237 a cinematic is on
-    unsigned char mUnknown238[4];
-};
-
-ASSERT_SIZE(EEScenarioManager, 0x23c);
 
 // The weather
 class EEEnvironmentManager : public FSPersistent {

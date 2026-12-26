@@ -24,6 +24,7 @@ public:
 // the one of the game itself
 class EEUIFMainGame : public UIForm {
 public:
+    void FUN_0064fc01(U32 state);               // mUnknown5c0
     void FUN_0064ea61();                        // the bars of a cutscene are gone
     void FUN_0064fc73();                        // and they come
 
@@ -31,7 +32,8 @@ public:
     Class_0060bd19_4ec *mUnknown4ec;            // 4ec
     unsigned char mUnknown4f0[0xd0];
     U32 mUnknown5c0;                            // 5c0
-    unsigned char mUnknown5c4[0x1b];
+    unsigned char mUnknown5c4[0x1a];
+    bool mUnknown5de;                           // 5de a cinematic is on
     bool mUnknown5df;                           // 5df it's to be filled anew
     unsigned char mUnknown5e0[3];
     bool mUnknown5e3;                           // 5e3 its button for the civilization blinks

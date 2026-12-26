@@ -293,6 +293,57 @@ height is that of its effect (`mField_7c`).
 
 `tests/ee/AreaEffects.cpp` and `tests/ee/Calamities.cpp` run them.
 
+## Scenarios
+
+`EEScenarioManager` (`EEWorld::mScenarioManager`) has the lists of a scenario:
+`EESMTrigger`, `EESMCondition`, `EESMEffect`, `EESMObject` (what the others
+mean by an object) and `EESMArea`. They refer to each other by their place in
+a list, so whatever moves in one is told to the others (the virtual functions
+from 005a2964 to 005a2fd4). What the files hold is in [FORMATS.md](FORMATS.md),
+"Triggers". Written: loading and saving, the tick, triggers, conditions, areas.
+Not written: what an effect does (005ad29b), how an object is looked for
+(005b5cae), and what only the editor calls.
+
+At the start (005a2659) the effects that belong to no trigger are done, and
+the clock is set so that the first tick tests the triggers. A tick (005a1ed2):
+
+1. If a line of dialogue waits and nobody is speaking, the next one starts
+   (005a45ca); in a cinematic, the next that belongs to it.
+2. The step is added to the time played. During a cinematic it is divided by
+   the game's speed, so a cinematic always takes as long.
+3. Without a person who is still playing, nothing of the following happens.
+4. Once 500 ms have gone by, all triggers are tested **in the list's order**
+   (005b93b0). None of them does anything yet: a trigger that fires puts its
+   effects in the list of those that wait, `mPending`, sorted by when they are
+   due (0059fe52).
+5. Then the effects that are due are done (005ad29b), the earliest first. In a
+   cinematic only those that go on in one. What they change, another trigger's
+   state too, is seen by the next test, half a second later.
+6. The last chat line is forgotten: a condition has one test to see it.
+
+A trigger is tested only while it's enabled, and in a cinematic only if it's
+marked for that (`mUnknown5b`). Its conditions are gone through in order
+(005b95aa): "or" after one that holds ends it with success, "and" after one
+that doesn't goes on behind the next "or". So "and" binds more tightly. If it
+has to hold for some seconds, the time since when it does is kept, and lost as
+soon as it doesn't. When it fires it's disabled, unless it repeats. "Or"
+between effects makes groups, and a random number of the simulation's picks
+one of them; each effect waits for its own delay from now, not from the one
+before.
+
+"Any player" in a condition is met by one player, "all players" by each of
+them; 005a23f6 makes a list of players of such a code, and says which it was.
+"Random" is drawn anew each time, from the simulation's numbers.
+
+A cinematic starts with 005a1cda (the camera and the game's speed are kept,
+the selection and the other dialogue go) and is over after 005a18d0, which
+also skips it: effects of it that still wait are dropped, **not done**, so
+what a scenario needs mustn't be among them. The other effects, and the
+times that triggers have to hold, are put off by as long as it took and three
+seconds more, and the wonders' by as long as it took.
+
+`tests/ee/Scenarios.cpp` saves and loads scenarios with all of it.
+
 ## The actions (EEA*)
 
 An `EEAction` is work for the thread of the user interface, that any thread may

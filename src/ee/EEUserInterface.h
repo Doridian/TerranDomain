@@ -7,6 +7,7 @@
 #include "../common/Types.h"
 
 class EEAction;
+class EESMDialogMessage;
 class GEColor;
 class TSThread;
 class UReferenceCounter;
@@ -23,6 +24,8 @@ public:
     void FUN_00661b54();                                        // the epoch changed
     void FUN_00661c5e(bool isPaused);
     void FUN_00661c8e();                                        // start loading
+    void FUN_00661b69(const EESMDialogMessage &message);        // shows and says it
+    void FUN_00661d82();                                        // nobody is speaking any more
     void FUN_00661db4(void *);                                  // the game is saved
     void FUN_00661d61(UReferenceCounter *control);              // its movie ended
     void FUN_00661f79(const UWideString &text, S32);            // a line of the game's messages

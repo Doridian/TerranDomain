@@ -637,6 +637,25 @@ Every 500 ms the game goes through all triggers (ee:5a1ed2, ee:5b93b0):
 - Its effects follow, each after `delay_seconds`. Where the effects'
   connective is 2, or, one of the groups is picked at random.
 
+What of a scenario is running is in the same block: the effects that wait
+(place, when they're due in ms, whether they go on in a cinematic), the effects
+to do at the start, the last id of each list, the time played, the dialogue
+that waits and the last chat line (ee:5a3dfa, ee:5a4aca).
+
+Older files are put right as they are loaded:
+
+- a `player_action` over 11 loses 2, and becomes 0 if it's still over 11;
+- in versions below 0.205 an object's `property` over 16, and the same number
+  of an effect, get 3 more;
+- a condition's `relation` over 1 is 1;
+- a condition on an object without an object is dropped, which moves the
+  places of those after it;
+- a line of dialogue says whether it is a cinematic's only from 0.200 on, and
+  an object whether its range is in percent from minor 21.
+
+The game can still write minors below 42, but without fields that it always
+reads: it can't load these itself.
+
 A condition's `kind` (ee:5aa80b):
 
 | kind | true when |
