@@ -1,6 +1,8 @@
 # Functions of src/ee/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee)
+0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
+0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
 0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other
@@ -140,6 +142,10 @@
 005f1214	EEComplexUnit::FUN_005f1214	tested	the order of the loads for the two differences: the same floats are subtracted
 005f1379	EEComplexUnit::FUN_006178f0	tested	the place of the block for a unit that comes onto the map
 005f1463	EEComplexUnit::FUN_005f1463	tested	registers and stack slots of the five loops; same calls and stores in the same order
+005f47f4	FUN_005f47f4	read	registers: the class's number goes through ecx for the second and third ghost in the original, edx in ours
+005f4a1c	FUN_005f4a1c	tested	inlining: the original calls vector's begin() for the tile's x and y, ours has it inline, and with it another frame size; the rest is the same
+005f4dda	FUN_005f4dda	tested	inlining: the original calls vector's operator[] for the first ghost, which it does nothing with, ours only the iterator's operator+; the rest is the same
+005f5224	FUN_005f5224	tested	inlining and stack slots: the original calls vector's operator[] for the three ghosts, ours the iterator's operator+; other registers in the last part's loop
 005f6809	EEGroup::FUN_005f6809	tested	inlining: the original calls EEAIContinentManager's area lookup for the location, ours has it inline, and with it other registers and stack slots; same calls and stores in the same order
 005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
 005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order
@@ -188,5 +194,3 @@
 00616a49	EEUnit::FUN_00616a49	tested	registers: the outer loop's x is in memory and `this` in a register in the original, the other way round in ours; same calls and tests in the same order
 00616f9d	EEUnit::FUN_00616f9d	tested	registers: x is in ebx and the old y in memory in the original, the other way round in ours; same calls, tests and stores in the same order. The test leaves out the small map, going off the map and rotting: read, and run by the replays
 0062188d	EEUnitClass::FUN_0062188d	read	inlining: from the 17th class on the original calls the constructor of the base (EEUCTransport, EEUCLand, EEUCBuilding, EEUCBasicPriest ...) that ours has inline, and with it other registers and no ebp frame; same calls, constants and stores in the same order (38 % the same bytes). No test: it needs all the tables; the game and the replays make every class with it
-0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
-0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same

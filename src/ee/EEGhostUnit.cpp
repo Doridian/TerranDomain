@@ -535,9 +535,9 @@ void FUN_005f5224(const GE2DPoint &mouse, S32 &direction)
         }
         if (under != NULL)
             under->FUN_004fcad3();
-        EEGhostUnit *first = EEWorld::DAT_00918300.mUnknown9c0[0];
-        EEGhostUnit *middle = EEWorld::DAT_00918300.mUnknown9c0[1];
-        EEGhostUnit *last = EEWorld::DAT_00918300.mUnknown9c0[2];
+        EEGhostUnit *first = EEWorld::DAT_00918300.GetGhost(0);
+        EEGhostUnit *middle = EEWorld::DAT_00918300.GetGhost(1);
+        EEGhostUnit *last = EEWorld::DAT_00918300.GetGhost(2);
         tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
         if (tile != NULL) {
             RTSTileUnit *link = tile->mFirstUnit;
