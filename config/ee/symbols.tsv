@@ -14,6 +14,7 @@
 00486a74	func	EECPResearchManager::Update	its own message 008a25dc begins with the name
 0049c690	func	??0EEHerd@@QAE@XZ	called for a new object in 005575f3, without arguments; stores its vtable (classes.tsv)
 0049c73c	func	??0EEHerd@@QAE@PAVEEPlayer@@JG@Z	called for a new object in 00554bfd, with the player, the kind of animal and a number; stores its vtable (classes.tsv)
+004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls
 004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
 004c047e	func	??0EEMAddPatrolPoint@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c04c1	func	??0EEMAddUnitToSelectedGroup@@QAE@PAE@Z	called for a new EEMAlwaysAddUnitToSelectedGroup in 004b1b31 with the payload; stores the class's vtable

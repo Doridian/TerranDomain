@@ -718,7 +718,7 @@ void EEMAttackGround::Execute()
                 if (unit != NULL) {
                     group->FUN_004c00c2();
                     group->FUN_005dd436(new EEUGAttackGround(location, true), false);
-                    group->mUnknown6c = 2002;
+                    group->mUnknown6c = kStateAttackLocation;
                     group->FUN_005dd463();
                     FUN_004b12a2(group, NULL, number, kEffectAttack, 0);
                     player->FUN_00558f45(unit);
@@ -822,7 +822,7 @@ void EEMAttackUnit::Execute()
                 if (unit != NULL) {
                     group->FUN_004c00c2();
                     group->FUN_005dd436(new EEUGAttackUnit(selection->FUN_004039d7(), target, true), mIsQueued);
-                    group->mUnknown6c = 2001;
+                    group->mUnknown6c = kStateAttackEnemyUnit;
                     group->FUN_005dd463();
                     FUN_004b12a2(group, target, number, kEffectAttack, 0);
                     player->FUN_00558f45(unit);
@@ -1063,7 +1063,7 @@ void EEMCastCalamity::Execute()
                     if (unit->mHitPoints > 0 && node->FUN_005befcb(unit->mClass->mIndex)
                         && calamity->FUN_004a8952(unit, location, mX, mY, true, NULL) == 0) {
                         unit->FUN_005f05bd(new EEUGCastCalamity(unit, target, mX, mY, mTechnology, true), false, 0);
-                        unit->EnterState(8000);
+                        unit->EnterState(kStatePrepareToMove);
                         group->FUN_005db455(unit, true);
                     }
                 }
@@ -1079,7 +1079,7 @@ void EEMCastCalamity::Execute()
                     if (unit->mHitPoints > 0 && error == 0 && node->FUN_005befcb(unit->mClass->mIndex)
                         && unit->GetPower() >= calamity->FUN_004a8a22()) {
                         unit->FUN_005f05bd(new EEUGCastCalamity(unit, target, mX, mY, mTechnology, true), false, 0);
-                        unit->EnterState(8000);
+                        unit->EnterState(kStatePrepareToMove);
                         group->FUN_005db455(unit, true);
                         isCast = true;
                     }
@@ -2308,7 +2308,7 @@ void EEMGatherResource::Execute()
         if (group->FUN_0055d82a() != 0) {
             group->FUN_004c00c2();
             group->FUN_005dd436(new EEUGGather(resource, NULL, true), mIsQueued);
-            group->mUnknown6c = 4004;
+            group->mUnknown6c = kStateGatherResource;
             group->FUN_005dd463();
             FUN_004b12a2(group, resource, number, kEffectPatrol, 0);
             if (group->FUN_0055d82a() > 0)
@@ -2453,7 +2453,7 @@ void EEMHealUnit::Execute()
                 player->AddActiveGroup(group);
                 group->FUN_004c00c2();
                 group->FUN_005dd436(new EEUGHealUnit(healee, true), false);
-                group->mUnknown6c = 16001;
+                group->mUnknown6c = kStateHealUnit;
                 group->FUN_005dd463();
                 if (group->FUN_0055d82a() > 0)
                     player->FUN_00558f45(group->FUN_0055d81b(gPhysicsThread->FUN_005531c2(0, group->FUN_0055d82a() - 1)));
@@ -3115,16 +3115,16 @@ void EEMLoadGarrison::Execute()
                     if (load->mIsValid) {
                         building->FUN_005f05bd(load, false, 0);
                         if (building->mUpgrade->GetSpeed() > 0.0f)
-                            building->EnterState(8000);
+                            building->EnterState(kStatePrepareToMove);
                         else
-                            building->EnterState(12003);
+                            building->EnterState(kStatePickedUpLoadableUnits);
                     }
                 }
                 if (load->mIsValid) {
                     for (std::vector<EEComplexUnit *>::iterator i = garrison.begin(); i != garrison.end(); ++i) {
                         unit = *i;
                         unit->FUN_005f05bd(load->FUN_0060a9cf(), false, 0);
-                        unit->FUN_005efcf0(8000);
+                        unit->FUN_005efcf0(kStatePrepareToMove);
                     unit->mClass->FUN_0061ad41(unit);
                     }
                 } else {
@@ -3144,7 +3144,7 @@ void EEMLoadGarrison::Execute()
                     group->FUN_005dee09();
                     if (group->FUN_0055d82a() > 0) {
                         group->FUN_005dd436(new EEUGLocation(TileToPoint(building->GetTilePoint()), true, true, false, 0.0f, false, 0), false);
-                        group->mUnknown6c = 8000;
+                        group->mUnknown6c = kStatePrepareToMove;
                         player->AddActiveGroup(group);
                         group->FUN_005dd463();
                     } else {
@@ -3226,16 +3226,16 @@ void EEMLoadTransport::Execute()
                     load = new EEUGLoadTransport(transport, passengers, true);
                     transport->FUN_005f05bd(load, false, 0);
                     if (transport->mUpgrade->GetSpeed() > 0.0f)
-                        transport->FUN_005efcf0(8000);
+                        transport->FUN_005efcf0(kStatePrepareToMove);
                     else
-                        transport->FUN_005efcf0(12003);
+                        transport->FUN_005efcf0(kStatePickedUpLoadableUnits);
                     transport->mClass->FUN_0061ad41(transport);
                 }
                 place = load->mLoadableUnitRendezvousTile;
                 for (std::vector<EEComplexUnit *>::iterator i = passengers.begin(); i != passengers.end(); ++i) {
                     unit = *i;
                     unit->FUN_005f05bd(load->FUN_0060a9cf(), false, 0);
-                    unit->FUN_005efcf0(8000);
+                    unit->FUN_005efcf0(kStatePrepareToMove);
                     unit->mClass->FUN_0061ad41(unit);
                 }
             } else {
@@ -3252,7 +3252,7 @@ void EEMLoadTransport::Execute()
                     group->FUN_005dee09();
                     if (group->FUN_0055d82a() > 0) {
                         group->FUN_005dd436(new EEUGLocation(TileToPoint(place), true, true, false, 0.0f, false, 0), false);
-                        group->mUnknown6c = 8000;
+                        group->mUnknown6c = kStatePrepareToMove;
                         player->AddActiveGroup(group);
                         group->FUN_005dd463();
                     } else {
@@ -5248,8 +5248,14 @@ void EEMSetAirportCommand::Execute()
         ammoType = 12;
         break;
     case 9:
+        ammoType = 0;
+        break;
     case 10:
+        ammoType = 0;
+        break;
     case 12:
+        ammoType = 0;
+        break;
     case 13:
         ammoType = 0;
         break;
@@ -5260,16 +5266,14 @@ void EEMSetAirportCommand::Execute()
     if (mTargetID != kNoUnit) {
         EEUnit *target = EEWorld::DAT_00918300.GetUnit(mTargetID);
         if (target != NULL) {
+            S32 family;
             if (player != target->GetPlayer() && target->GetPlayer()->mIsEnemy[player->mPlayerNumber]
-                && FUN_00631b64(target, player, true)) {
-                S32 family = target->mClass->mFamily;
-                if ((target->mClass->FUN_00605664() && DAT_008d200c[family][ammoType] > 0.0f) || mCommand == 15)
-                    goal = new EEUGAttackUnit(first != NULL ? first : target->GetComplexUnit(), target, true);
-                else
-                    goal = new EEUGLocation(mPoint, true, true, false, 0.0f, false, 0);
-            } else {
+                && FUN_00631b64(target, player, true)
+                && ((family = target->mClass->mFamily, target->mClass->FUN_00605664() && DAT_008d200c[family][ammoType] > 0.0f)
+                    || mCommand == 15))
+                goal = new EEUGAttackUnit(first != NULL ? first : target->GetComplexUnit(), target, true);
+            else
                 goal = new EEUGLocation(mPoint, true, true, false, 0.0f, false, 0);
-            }
         }
     } else {
         goal = new EEUGLocation(mPoint, true, true, false, 0.0f, false, 0);
@@ -5279,21 +5283,11 @@ void EEMSetAirportCommand::Execute()
     if (selection != NULL) {
         for (U32 i = 0; i < selection->FUN_0055d82a(); i++) {
             EEComplexUnit *unit = selection->FUN_0055d81b(i);
-            if (unit->mClass->mIndex == kUnitClass42 && goal != NULL) {
+            if (unit->GetClass()->GetIndex() == kUnitClass42 && goal != NULL) {
                 EEUGAttackUnit *attack = NULL;
                 if (dynamic_cast<EEUGAttackUnit *>(goal) != NULL)
                     attack = dynamic_cast<EEUGAttackUnit *>(goal->FUN_0060a9cf());
                 switch (mCommand) {
-                case 8:
-                case 14:
-                    if (!mIsQueued)
-                        unit->FUN_005e9664(1);
-                    unit->FUN_004412d4(attack != NULL ? attack : goal->FUN_0060a9cf(), 1);
-                    if (mCommand == 14) {
-                        unit->GetGoalQueue(1).FUN_005f5dcf();
-                        unit->GetGoalQueue(1).FUN_005f5b43(60000);
-                    }
-                    break;
                 case 9:
                 case 13:
                     if (!mIsQueued)
@@ -5302,6 +5296,16 @@ void EEMSetAirportCommand::Execute()
                     if (mCommand == 13) {
                         unit->GetGoalQueue(2).FUN_005f5dcf();
                         unit->GetGoalQueue(2).FUN_005f5b43(60000);
+                    }
+                    break;
+                case 8:
+                case 14:
+                    if (!mIsQueued)
+                        unit->FUN_005e9664(1);
+                    unit->FUN_004412d4(attack != NULL ? attack : goal->FUN_0060a9cf(), 1);
+                    if (mCommand == 14) {
+                        unit->GetGoalQueue(1).FUN_005f5dcf();
+                        unit->GetGoalQueue(1).FUN_005f5b43(60000);
                     }
                     break;
                 case 10:
@@ -5450,12 +5454,12 @@ void EEMSetRallyGoal::Execute()
                     goals.push_back(goal);
                     effect = kEffectPatrol;
                     effectTarget = target;
-                } else if (target->GetPlayer() != source->GetPlayer()
+                } else if (target->mPlayer != (RTSPlayer *)source->GetPlayer()
                            && target->GetPlayer()->mIsEnemy[source->GetPlayer()->mPlayerNumber]) {
                     bool isKnown = FUN_00631b64(target, source->GetPlayer(), true);
                     if (!isKnown) {
                         for (U32 i = 0; i < ((EETile *)target->GetTile())->FUN_00404c70() && !isKnown; i++)
-                            isKnown = ((EETile *)target->GetTile())->mDoppelgangers[i]->mUnit == target;
+                            isKnown = ((EETile *)target->GetTile())->GetDoppelganger(i)->GetUnit() == target;
                     }
                     if (isKnown && EEUUGetIsUnitClassTargetable(target->mClass)
                         && (source->mClass->mClassType != 3 || source->FUN_004c02a3(target->mClass))) {
@@ -5469,15 +5473,18 @@ void EEMSetRallyGoal::Execute()
                         effect = kEffectMove;
                     }
                 } else if (target->GetPlayer() == source->GetPlayer()) {
-                    if (target->mClass->mIndex == kUnitClass2a
-                        || (target->mClass->Slot54() && target->mHitPoints < target->mUpgrade->mHitPoints)) {
+                    if (target->mClass->mIndex == kUnitClass2a) {
+                        goal = new EEUGBuildRepair(target->GetPlayer(), target, true);
+                        goals.push_back(goal);
+                        effect = kEffectPatrol;
+                        effectTarget = target;
+                    } else if (target->mClass->Slot54() && target->mHitPoints < target->mUpgrade->mHitPoints) {
                         goal = new EEUGBuildRepair(target->GetPlayer(), target, true);
                         goals.push_back(goal);
                         effect = kEffectPatrol;
                         effectTarget = target;
                     } else if (target->mClass->mIndex == kUnitClassdf) {
-                        EEComplexUnit *point = target->GetComplexUnit();
-                        goal = new EEUGPatrol(point->GetPatrolGroup(), point, true);
+                        goal = new EEUGPatrol(target->GetComplexUnit()->GetPatrolGroup(), target->GetComplexUnit(), true);
                         goals.push_back(goal);
                         effect = kEffectPatrol;
                         effectTarget = target;
@@ -5564,9 +5571,10 @@ void EEMSetRallyGoal::Execute()
                             }
                             if (goals.size() > 0) {
                                 if (unit->GetState() == kStateIdle)
-                                    unit->EnterState(kStateTakeoff);
+                                    unit->FUN_005efcf0(kStateTakeoff);
                                 else
-                                    unit->EnterState(kStatePrepareToMove);
+                                    unit->FUN_005efcf0(kStatePrepareToMove);
+                                unit->mClass->FUN_0061ad41(unit);
                             }
                         } else {
                             if (!mIsQueued || isItself)
@@ -5716,7 +5724,7 @@ void EEMSmartFarmers::Execute()
             } while (farm != NULL);
             for (S32 i = 0; i < count; i++) {
                 EEComplexUnit *unit = group->FUN_0055d81b(i);
-                EEUGGather *gather = dynamic_cast<EEUGGather *>(unit->mUnknown1ec);
+                EEUGGather *gather = dynamic_cast<EEUGGather *>(unit->GetUnknown1ec());
                 if (gather != NULL && gather->mResourceTarget != NULL && gather->mResourceTarget->mClass->mIndex == kUnitClass2a) {
                     farm = gather->mResourceTarget->mComplexUnit;
                     granaries.clear();
@@ -5744,7 +5752,7 @@ void EEMSmartFarmers::Execute()
                     unit->FUN_005f05bd(new EEUGGather(NULL, granary, true), false, 0);
                     unit->EnterState(kStateMoveToStorage);
                 } else {
-                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((float)granary->mTileX, (float)granary->mTileY), true, true, false,
+                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((float)granary->GetTileX(), (float)granary->GetTileY()), true, true, false,
                                                         0.0f, false, 0), false, 0);
                     unit->EnterState(kStatePrepareToMove);
                 }
@@ -6135,7 +6143,7 @@ void EEMUnloadTransport::Execute()
                     if (hasCargo && unload->FUN_00615cbc()) {
                         group->FUN_004c00c2();
                         group->FUN_005dd436(unload, false);
-                        group->mUnknown6c = 12001;
+                        group->mUnknown6c = kStateUnloadTransport;
                         group->FUN_005dd463();
                     } else {
                         delete unload;
@@ -6148,7 +6156,7 @@ void EEMUnloadTransport::Execute()
                         }
                         group->FUN_004c00c2();
                         group->FUN_005dd436(new EEUGLocation((float)GetX(), (float)GetY(), 0.0f, false, true, false, 0.0f, false, 0), false);
-                        group->mUnknown6c = 8000;
+                        group->mUnknown6c = kStatePrepareToMove;
                         group->FUN_005dd463();
                         FUN_004b12a2(group, NULL, player->mPlayerNumber, kEffectMove, 0);
                     }

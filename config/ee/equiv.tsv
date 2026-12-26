@@ -7,8 +7,11 @@
 004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours
 004b7ed0	EEMKillUnit::Execute	read	inlining: the original calls vector's begin() for the first of the two reads of the table
+004b9446	EEMLoadTransport::Execute	tested	registers: a state is in ebx and the transport in memory in the original, the zero and the order in edi and ebx in ours; same calls and stores in the same order
 004ba6be	EEMPayTribute::Execute	read	three stack slots (a string, the number's buffer and a shared one) change places; the same instructions. No test, and no replay calls it
 004bd15a	EEMSelectUnits::FUN_004bd15a	tested	the loop over the groups: ours checks the end at the bottom too, the original jumps to the top; everything else is the same
+004bd8c9	EEMSetAirportCommand::Execute	read	stack slots: `this` and the kind of ammunition (later the loop's index) are in each other's place, and the order of two blocks of one instruction
+004be8b4	EEMSmartFarmers::Execute	read	the block that clears the farm is there twice in the original, for two of the ifs, and once in ours; the rest is the same
 004beffb	EEMStartLoadingResponse::Execute	tested	the number of players is read through a copy of the server's pointer from the stack instead of the one in ebx; one more load, everything else is the same
 004bf2d7	EEMStopActiveGroup::Execute	read	the tests of the state are in another order: the original has one switch, ours an if for 1006 before it
 004bf756	EEMUnloadTransport::Execute	read	two registers change places
