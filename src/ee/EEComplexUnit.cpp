@@ -3569,6 +3569,11 @@ void EEComplexUnit::FUN_005f17af()
 }
 
 // inline in the original, where FUN_005efd6d calls it all the same: ours would be expanded there
+std::deque<EEUnitGoal *> &EEComplexUnit::FUN_005f3473(U32 queue)
+{
+    return mGoalQueues[queue].mGoals;
+}
+
 void EEComplexUnit::FUN_005f3542(SESMInstanceNode *node)
 {
     FUN_005f34c1();

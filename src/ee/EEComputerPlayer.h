@@ -49,7 +49,9 @@ public:
     unsigned char mUnknownb48[0xb8c - sizeof(EEPlayer)];
     EECPCombatManager *mCombatManager;          // b8c
     EECPCivilizationManager *mCivilization;     // b90
-    unsigned char mUnknownb94[0x36f];
+    unsigned char mUnknownb94[0xac];
+    float mUnknownc40;                          // c40 how near an attacker has to be for its units to hit back
+    unsigned char mUnknownc44[0x2bf];
     bool mUnknownf03;                           // f03 a person is to play it: EEWorld::FUN_0052da13
     unsigned char mUnknownf04[4];
 };

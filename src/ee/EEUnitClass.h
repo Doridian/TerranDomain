@@ -26,6 +26,7 @@ class EESoundObject;
 class EEUCUpgradeTable;
 class EEUnit;
 class EEUnitBehavior;
+class EEUnitGoal;
 class GE3DPoint;
 class GETransformation;
 struct DbObjectRow;
@@ -136,7 +137,7 @@ public:
     virtual void FUN_00622544(EEUnit *unit);                        // out of the map's region
     virtual void FUN_006225d3(EEUnit *unit);                        // out of its tile's list
     virtual void FUN_0062371e(EEComplexUnit *unit);
-    virtual S32 FUN_0061b677(EEComplexUnit *unit, S32 trigger);    // whether a trigger of its state is true
+    virtual S32 FUN_0061b677(EEComplexUnit *unit, U32 trigger);    // whether a trigger of its state is true
     virtual void FUN_00621544(EEPlayer *player);
     virtual void FUN_00621605(EEPlayer *player);                    // loads its media
     virtual bool FUN_00606109(EEComplexUnit *unit, float);
@@ -167,6 +168,10 @@ public:
     void FUN_0061e11c(EEComplexUnit *unit);                         // the unit fires
     bool FUN_0061fc51(EEComplexUnit *unit, EEUnit *target, bool);   // whether the unit can fire that way
     bool FUN_0061fcaf(EEComplexUnit *unit, const GE3DPoint &target, bool);
+    bool FUN_0061ac11(EEComplexUnit *unit, EEUnitGoal *goal);       // looks for a new target: whether it has one
+    static bool FUN_0061c251(EEComplexUnit *unit);                  // whether one of its orders is to go, whatever comes
+    bool FUN_00620a68(EEComplexUnit *unit, float distance, EEComplexUnit *&found);  // finds one near it to heal
+    void FUN_006220e8(EEComplexUnit *unit);
     EEUnitAction *FUN_00622017(S32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
 
@@ -231,6 +236,10 @@ public:
     }
 
     static EEUnitClass *DAT_009418a0[kUnitClassCount];              // by dbobjects.index; NULL for a deleted row
+    static const float DAT_00832060;                                // -10000: no yaw
+    static const float DAT_00832064;
+    static const float DAT_00832068;
+    static S32 DAT_008abc7c;                                        // how long a unit waits for an obstacle, ms
     static std::vector<U32> DAT_00941890;                           // their indices, sorted by name
 
     UString mScript;                            // 8  its .tai

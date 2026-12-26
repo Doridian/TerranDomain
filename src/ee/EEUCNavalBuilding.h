@@ -16,7 +16,7 @@ public:
     virtual void FUN_0061ad41(EEComplexUnit *unit);
     virtual void FUN_0062113b(EEComplexUnit *unit);
     virtual bool FUN_006213d8(EEComplexUnit *unit, float distance);
-    virtual S32 FUN_0061b677(EEComplexUnit *unit, S32 trigger);
+    virtual S32 FUN_0061b677(EEComplexUnit *unit, U32 trigger);
     virtual void FUN_00604e69(EEComplexUnit *unit);
     virtual void FUN_00606844(EEComplexUnit *unit);
     virtual bool FUN_00600a5c(EEComplexUnit *unit);

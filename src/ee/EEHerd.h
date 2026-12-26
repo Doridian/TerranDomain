@@ -5,6 +5,7 @@
 
 #include "EEAIArea.h"
 
+class EEAnimal;
 class EEComplexUnit;
 class EEPlayer;
 class EEUnit;
@@ -18,6 +19,8 @@ public:
     virtual void FUN_004115b4();
 
     static bool FUN_0049e237(EEUnit *unit);                     // whether a unit is one that lives in herds
+    void FUN_0049ca4a(EEComplexUnit *unit);                     // one is attacked: they hit back
+    void FUN_0049dee8(EEComplexUnit *unit, bool);               // or its parents do
     bool FUN_0049c882(EEComplexUnit *unit);                     // adds one
     void FUN_0049e158(U32 time);
     S32 FUN_0049e277(U32 major, U32 minor, FSFile &file);       // loads it
@@ -29,7 +32,9 @@ public:
 
     unsigned char mUnknown68[0xc];
     std::vector<EEComplexUnit *> mUnits;                        // 74
-    unsigned char mUnknown84[0x38];
+    unsigned char mUnknown84[0x20];
+    EEAnimal *mUnknowna4;                                       // a4
+    unsigned char mUnknowna8[0x14];
     S32 mAnimal;                                                // bc
     unsigned char mUnknownc0[4];
     S32 mUnknownc4;                                             // c4

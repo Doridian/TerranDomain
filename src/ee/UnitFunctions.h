@@ -135,6 +135,8 @@ float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, 
 bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);   // whether the ground's in the way
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
+EEUnit *FUN_0062ebd2(EEComplexUnit *unit);                  // the target for it near its tile, or another tile
+EEUnit *FUN_0062ebee(EEComplexUnit *unit, S32 x, S32 y, float factor);  // factor: of its line of sight
 // which animation of its graphic a gate's part is, and turns it
 S32 FUN_006029ef(GETransformation &location, S32 direction, S32 part);
 void FUN_00602b38(const U2DPoint<S32> &middle, S32 direction, std::vector<U2DPoint<S32> > &tiles);    // a gate's

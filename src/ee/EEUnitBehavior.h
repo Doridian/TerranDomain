@@ -7,12 +7,15 @@
 
 #include <vector>
 
+class EEComplexUnit;
 class FSFileSpec;
 
 class EEUnitBehavior {
 public:
     EEUnitBehavior();
     virtual ~EEUnitBehavior();
+
+    bool FUN_004d6b5b(EEComplexUnit *unit);         // whether the unit may leave its place
 
     static S32 Create(FSFileSpec &file);
     static void DeleteAll();

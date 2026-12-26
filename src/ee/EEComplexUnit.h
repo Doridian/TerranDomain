@@ -192,6 +192,54 @@ public:
         if (mPower != power)
             mPower = power;
     }
+    void SetRottingAwayTime(S32 time)
+    {
+        if (mRottingAwayTime != time)
+            mRottingAwayTime = time;
+    }
+    void SetUnknown2ac(S32 time)
+    {
+        if (mUnknown2ac != time)
+            mUnknown2ac = time;
+    }
+    void SetUnknown2fc(U32 unknown2fc)
+    {
+        if (mUnknown2fc != unknown2fc)
+            mUnknown2fc = unknown2fc;
+    }
+    void SetUnknown337(bool unknown337)
+    {
+        if (mUnknown337 != unknown337)
+            mUnknown337 = unknown337;
+    }
+    void SetUnknown33f(bool unknown33f)
+    {
+        if (mUnknown33f != unknown33f)
+            mUnknown33f = unknown33f;
+    }
+    void SetCollisionState(U16 state)
+    {
+        if (mCollisionState != state)
+            mCollisionState = state;
+    }
+    void SetUnknown214(float yaw)
+    {
+        if (mUnknown214 != yaw)
+            mUnknown214 = yaw;
+    }
+    void SetUnknown22c(float unknown22c)
+    {
+        if (mUnknown22c != unknown22c)
+            mUnknown22c = unknown22c;
+    }
+    void FUN_005fe8e6(const GE3DPoint &place)
+    {
+        if (mUnknown118 != place)
+            mUnknown118 = place;
+    }
+    float FUN_0060a86b(const GE3DPoint &location);  // the square of how far it is from it
+    float FUN_0046123f();                           // how fast it can go now
+    bool GetIsWithin(EEComplexUnit *other, float range) { return FUN_00406d5e(other) < range; }     // (our name)
     float GetCruiseAltitude() const { return mCruiseAltitude; }
     void SetPhysicsAction(U32 action)
     {
@@ -374,7 +422,7 @@ public:
     bool FUN_0044e4e0(EEComplexUnit *unit) const;                   // whether the unit is one of mUnknown6c
     void SetUnknownb4(S32 index, EEComplexUnit *unit) { mUnknownb4[index] = unit; }
     U32 FUN_004446d3() const { return mGoalQueues.size(); }
-    std::deque<EEUnitGoal *> &FUN_005f3473(U32 queue) { return mGoalQueues[queue].mGoals; }
+    std::deque<EEUnitGoal *> &FUN_005f3473(U32 queue);
     void SetWheelAngle(U32 index, float angle)                      // (our name)
     {
         if (index < mWheelCount)
