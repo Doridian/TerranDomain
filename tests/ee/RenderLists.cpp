@@ -99,7 +99,7 @@ static void SetUpLists(Test &t)
     Replace(LowLevel("?GetMeshZ@GETerrainMesh@@QBEMMM@Z"), Height);
     Replace(LowLevel("?SetModel@GEPhysicalModel@@QAEXPAVGEModel@@@Z"), KeepModel);
     Replace(LowLevel("??1GEPhysicalModel@@QAE@XZ"), ForgetModel);
-    Replace(0x0050f6e2, NotePick);
+    Replace(t, "EEUnitPicker::FUN_0050f6e2", NotePick);
     Replace(0x0051a5d5, NoteSound);
     Replace(t, "EEGraphicObject::FUN_004d29bc", NoteLoad);
     sUnitVirtuals[0x40 / 4] = (U32)Yes0;

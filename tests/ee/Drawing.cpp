@@ -77,10 +77,11 @@ static void FindGame(Test &t)
     t.Find("gAreaEffectTexture", sEdgeTexture);
 }
 
-// --- the renderer: what a function is told, by its place in the table
+// --- the renderer: what a function is told, by its place in the table. Its name must differ from Frames.cpp's State:
+// the linker keeps one of two templates with the same name, and with it one file's sRun
 
 template <U32 SLOT>
-struct State {
+struct DrawnState {
     static S32 __fastcall Note1(void *, int, U32 value) { sRun->Put(SLOT); sRun->Put(value); return 0; }
     static S32 __fastcall Note2(void *, int, U32 value, U32 screen) { Note1(NULL, 0, value); sRun->Put(screen); return 0; }
     static S32 __fastcall Note3(void *, int, U32 value, U32 other, U32 screen)
@@ -182,26 +183,26 @@ static void SetUpRenderer(Test &t)
     sRun = &t;
     FindGame(t);
     sRasterizerVirtuals[0x4c / 4] = (U32)NoteModel;
-    sRasterizerVirtuals[0x38 / 4] = (U32)State<0x38>::NoteMesh;
+    sRasterizerVirtuals[0x38 / 4] = (U32)DrawnState<0x38>::NoteMesh;
     sRasterizerVirtuals[0x58 / 4] = (U32)NoteLine;
     sRasterizerVirtuals[0x5c / 4] = (U32)NoteGridLines;
     sRasterizerVirtuals[0x60 / 4] = (U32)NoteSky;
-    sRasterizerVirtuals[0x64 / 4] = (U32)State<0x64>::NoteMesh;
+    sRasterizerVirtuals[0x64 / 4] = (U32)DrawnState<0x64>::NoteMesh;
     sRasterizerVirtuals[0x68 / 4] = (U32)NoteHighlight;
     sRasterizerVirtuals[0x80 / 4] = (U32)CanModulate;
-    sRasterizerVirtuals[0x94 / 4] = (U32)State<0x94>::Note2;    // the alpha test,
-    sRasterizerVirtuals[0x9c / 4] = (U32)State<0x9c>::Note2;    // its value,
-    sRasterizerVirtuals[0xa4 / 4] = (U32)State<0xa4>::Note2;    // ambient light,
-    sRasterizerVirtuals[0xac / 4] = (U32)State<0xac>::Note3;    // blending,
-    sRasterizerVirtuals[0xb4 / 4] = (U32)State<0xb4>::Note1;    // culling,
-    sRasterizerVirtuals[0xcc / 4] = (U32)State<0xcc>::Note2;    // fog,
-    sRasterizerVirtuals[0xd0 / 4] = (U32)State<0xd0>::NoteColor;
-    sRasterizerVirtuals[0xd4 / 4] = (U32)State<0xd4>::Note3;
-    sRasterizerVirtuals[0xd8 / 4] = (U32)State<0xd8>::Note2;
-    sRasterizerVirtuals[0xec / 4] = (U32)State<0xec>::Note2;    // where colours are from,
+    sRasterizerVirtuals[0x94 / 4] = (U32)DrawnState<0x94>::Note2;    // the alpha test,
+    sRasterizerVirtuals[0x9c / 4] = (U32)DrawnState<0x9c>::Note2;    // its value,
+    sRasterizerVirtuals[0xa4 / 4] = (U32)DrawnState<0xa4>::Note2;    // ambient light,
+    sRasterizerVirtuals[0xac / 4] = (U32)DrawnState<0xac>::Note3;    // blending,
+    sRasterizerVirtuals[0xb4 / 4] = (U32)DrawnState<0xb4>::Note1;    // culling,
+    sRasterizerVirtuals[0xcc / 4] = (U32)DrawnState<0xcc>::Note2;    // fog,
+    sRasterizerVirtuals[0xd0 / 4] = (U32)DrawnState<0xd0>::NoteColor;
+    sRasterizerVirtuals[0xd4 / 4] = (U32)DrawnState<0xd4>::Note3;
+    sRasterizerVirtuals[0xd8 / 4] = (U32)DrawnState<0xd8>::Note2;
+    sRasterizerVirtuals[0xec / 4] = (U32)DrawnState<0xec>::Note2;    // where colours are from,
     sRasterizerVirtuals[0xf8 / 4] = (U32)NoteViewport;
-    sRasterizerVirtuals[0x100 / 4] = (U32)State<0x100>::Note2;  // and depth
-    sRasterizerVirtuals[0x104 / 4] = (U32)State<0x104>::Note2;
+    sRasterizerVirtuals[0x100 / 4] = (U32)DrawnState<0x100>::Note2;  // and depth
+    sRasterizerVirtuals[0x104 / 4] = (U32)DrawnState<0x104>::Note2;
     *(U32 **)(GERasterizer *)sRasterizer = sRasterizerVirtuals;
     screen = sScreen;
     Fill(sRasterizer->mScreens, &screen, 1);
