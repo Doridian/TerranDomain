@@ -537,7 +537,7 @@ DIFFTEST(GatherToResource, "EEUGGather::FUN_006106f9")
         S32 i;
         for (i = 0; i < 3; i++) {
             sAreas[i]->mNumber = (U16)i;
-            sAreas[i]->mUnknown1c = t.Random(1, 4);
+            ((S32 *)&sAreas[i]->mTiles)[6] = t.Random(1, 4);     // how many tiles it has
             areas[i] = t.OneIn(8) ? NULL : (EEAIPathArea *)sAreas[i];
         }
         for (i = 0; i < kThings; i++) {

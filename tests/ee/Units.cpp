@@ -118,7 +118,7 @@ DIFFTEST(UnitToTile, "EEUnit::FUN_00616f9d")
         sInfluence->mTilesPerRegion = 3;
         sInfluence->mWidth = 3;
         sInfluence->mHeight = 3;
-        sInfluence->mRegions = (std::vector<std::pair<U32, S32> > *)sCells;
+        sInfluence->mRegions = (RTSRegion<std::pair<U32, S32> > *)sCells;
         sInfluence->mUnknown18 = 3;
         for (i = 0; i < 9; i++) {
             sCells[i][1] = (U32)sStrengths[i];
