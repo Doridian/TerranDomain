@@ -975,6 +975,11 @@ class Pair:
         ecx = uc.reg_read(ECX)
         target = site.target
         key: object
+        if site.reg and target is not None:
+            # `target` is what the listing's last mov before it put there, and the call may be reached from elsewhere
+            v = uc.reg_read(REGS[w.md.reg_name(site.reg)])
+            if v in w.fake_names:
+                target = w.through(v)
         if target is None:
             if site.mem is not None:
                 base, index, scale, disp = site.mem

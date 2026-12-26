@@ -264,8 +264,8 @@ DIFFTEST(PlacedBuildings, "EERenderObject::FUN_00501c29")
             t.Put(building.mSize);
             t.Put(building.mFrame);
             t.Put(building.mNextFrame);
-            t.Put(&building.mUnknown144, 4);
-            t.Put(building.mUnknown148, sizeof(RenderPlacedBuilding) - 0x148);
+            t.Put(building.mTileX);
+            t.Put(&building.mTileY, sizeof(RenderPlacedBuilding) - 0x148);
         }
         lists->mPlacedBuildings.clear();
     }

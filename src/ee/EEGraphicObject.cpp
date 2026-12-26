@@ -520,18 +520,18 @@ S32 EEGraphicObject::FUN_004d29bc()
     GETextureDescription otherDescription;
     GETextureDescription description;
 
+    otherDescription.mMipLevelsToDrop = 0;
     otherDescription.mIs3DRenderable = false;
     otherDescription.mIsTransparencyEnabled = false;
     otherDescription.mPixelDepth = DAT_00919434;
-    otherDescription.mMipLevelsToDrop = 0;
     otherDescription.mVolatility = 1;
     otherDescription.mFrameFormat = 0;
     otherDescription.mHasAlpha = true;
     otherDescription.mCreateMIPMaps = true;
+    description.mMipLevelsToDrop = 0;
     description.mIs3DRenderable = false;
     description.mIsTransparencyEnabled = false;
     description.mPixelDepth = DAT_00919434;
-    description.mMipLevelsToDrop = 0;
     description.mVolatility = 1;
     description.mFrameFormat = 0;
     description.mHasAlpha = mField_2b0;
@@ -546,6 +546,7 @@ S32 EEGraphicObject::FUN_004d29bc()
     U32 i;
     U32 shared;
 
+    mTurrets.size();                                // for the inliner: it leaves the constructors of the maps alone
     DAT_008d1d50.Enter();
     if (mReferenceCount == 0) {
         mReferenceCount = 1;
@@ -673,6 +674,8 @@ void EEGraphicObject::FUN_004d2ed8(const UString &file, GETexture *&texture, con
     }
 }
 
+EEGraphicObject::ModelPointsMap::ModelPointsMap() {}
+
 void EEGraphicObject::FUN_004d2f81(U32 animation, GEModel *model, const GETransformation &parent)
 {
     U32 count = model->GetSubModelCount();
@@ -692,8 +695,39 @@ void EEGraphicObject::FUN_004d2f81(U32 animation, GEModel *model, const GETransf
         root = above;
         above = above->GetParentModel();
     }
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
+    mTurrets.size();
     for (i = 0; i < pointCount; i++) {
-        if (root != mModels[0] || animation > 0) {
+        if (root != mModels[0] || animation <= 0) {
             for (U32 trail = 0; trail < kDamageTrailCount; trail++) {
                 U32 length = strlen(kEffectPointNames[trail]);
 

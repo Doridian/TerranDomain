@@ -7,10 +7,13 @@
 #define private public
 #define protected public
 #include "../lle/Arrays.h"
+#include "../../src/lle/GEFont.h"
 #include "../../src/lle/GEMaterial.h"
 #include "../../src/lle/GEModel.h"
 #include "../../src/lle/GERasterizer.h"
+#include "../../src/lle/GEText.h"
 #include "../../src/lle/GETexture.h"
+#include "../../src/lle/GEWindow.h"
 #include "../../src/lle/TSLocks.h"
 #include "../../src/ee/Class_005900bb.h"
 #include "../../src/ee/EEEffect.h"
@@ -18,6 +21,7 @@
 #include "../../src/ee/EERenderObject.h"
 #include "../../src/ee/EEROTerrain.h"
 #include "../../src/ee/EEROUnits.h"
+#include "../../src/ee/EEROUserInterface.h"
 #include "../../src/ee/EESelectedGroup.h"
 #include "../../src/ee/EEUIFScenarioEditor.h"
 #include "../../src/ee/EEUIManager.h"
@@ -635,6 +639,114 @@ DIFFTEST(OnScreen, "EEROUnits::FUN_0050dd81")
             point = sViewport->GetCamera().GetPosition();
         (*place)(point, result);
         t.Put(&result, sizeof(result));
+    }
+}
+
+// --- the names over units, and that of the unit under the mouse
+
+static Made<GEFont> sFonts[3];
+static EEUIFMainGame *const kMainGame = (EEUIFMainGame *)0x1000;        // only passed on
+static EEUIFScenarioEditor *const kEditor = (EEUIFScenarioEditor *)0x2000;
+
+static void __fastcall MeasureText(GEText *text)
+{
+    // depends on what was shown and with which font, as the size does
+    text->mTextExtent = GERectangle(1.0f, 2.0f, 10.0f + 5 * (S32)(text->mFont->mReferenceCount % 3), 60.0f);
+}
+
+static S32 __fastcall NoteText(void *form, int, const GERectangle &rectangle, GEText *text, UIControl *control)
+{
+    sRun->Put("text");
+    sRun->Put(form == kMainGame);
+    sRun->Put(form == kEditor);
+    sRun->Put(&rectangle, sizeof(rectangle));
+    sRun->Put((const char *)UString(text->mText));
+    for (S32 i = 0; i < 3; i++)
+        sRun->Put(text->mFont == (GEFont *)sFonts[i]);
+    sRun->Put(&text->mLocation, sizeof(text->mLocation));
+    sRun->Put(&text->mFgColor, sizeof(text->mFgColor));
+    sRun->Put(text->mAlignment);
+    sRun->Put(text->mIsTransparent);
+    sRun->Put(control == NULL);
+    return 0;
+}
+
+static float sNameX;
+static float sNameY;
+
+static void PlaceName(const GE3DPoint &point, GE2DPoint &result)
+{
+    sRun->Put(&point, sizeof(point));
+    result.SetX(sNameX);
+    result.SetY(sNameY);
+}
+
+DIFFTEST(Names, "EEROUnits::FUN_0050bd9d")
+{
+    const S32 kNames = 3;
+    static const char *const kWhat[4] = { "", " First", "Second", " " };
+    static const U32 kWidths[8] = { 640, 800, 1024, 1279, 1280, 1599, 1600, 1920 };
+    void (EEROUnits::*draw)(RenderUnit *, U32);
+    static EEROUnits *units;
+    static Made<GEWindow> window;
+    static Made<EEUIManager> manager;
+    RenderUnit **underMouse;
+    UWideString *player;
+    bool *hasPanel;
+    S32 i;
+
+    t.Function(draw);
+    SetUpRenderer(t);
+    SetUpModels(t);
+    t.Find("EERenderObject::DAT_009128a4", underMouse);
+    t.Find("EERenderObject::DAT_00912890", player);
+    t.Find("EEROUserInterface::DAT_00912ff0", hasPanel);
+    new (player) UWideString("Somebody");
+    Replace(LowLevel("?ComputeTextExtent@GEText@@AAEXXZ"), MeasureText);
+    Replace(LowLevel("?DrawClippedText@UIForm@@QAEJABVGERectangle@@PAVGEText@@PAVUIControl@@@Z"), NoteText);
+    Replace(t, "EEROUnits::FUN_0050dd81", PlaceName);
+    new (sViewport) GEViewport;
+    gFontTahoma9 = sFonts[0];
+    gFontTahoma12 = sFonts[1];
+    gFontTahoma16 = sFonts[2];
+    DAT_009197a4 = window;
+    gUIManager = manager;
+    manager->mUnknown12c = kMainGame;
+    manager->mUnknown130 = kEditor;
+
+    RenderUnit *listed = (RenderUnit *)calloc(kNames, sizeof(RenderUnit));
+
+    for (i = 0; i < kNames; i++)
+        new (&listed[i].mName) UWideString;
+    while (t.Case(20000)) {
+        static float health[4];
+        U32 width = t.OneIn(3) ? t.Random(100, 3000) : kWidths[t.Random(0, 7)];
+        U32 height = t.Random(100, 2000);
+
+        for (i = 0; i < 3; i++)
+            sFonts[i]->mReferenceCount = 100 + i;
+        window->mWidth = width;
+        window->mHeight = height;
+        sViewport->SetViewRectangle(GERectangle(0.0f, 0.0f, (float)height, (float)width));
+        DAT_0091986c = t.OneIn(4);
+        *hasPanel = t.OneIn(2);
+        *underMouse = t.OneIn(4) ? NULL : &listed[t.Random(0, kNames - 1)];
+        sNameX = t.RandomFloat(-10.0f, 2000.0f);
+        // around the top of the interface, where a name is in both parts
+        sNameY = t.OneIn(5) ? t.RandomFloat(0.0f, 2000.0f) : height * 0.7135416865348816f + t.RandomFloat(-60.0f, 90.0f);
+        for (i = 0; i < kNames; i++) {
+            listed[i].mState = t.OneIn(5) ? 0 : t.Random(1, 9);
+            listed[i].mName = UWideString(kWhat[t.Random(0, 3)]);
+            listed[i].mPlayerColor = GEColor(t.RandomFloat(0.0f, 1.0f), 0.5f, 0.75f);
+            RandomTransformation(t, listed[i].mTransform);
+            listed[i].mScale = t.RandomFloat(0.1f, 3.0f);
+            listed[i].mGraphic = sGraphics[t.Random(0, 1)];
+            listed[i].mGraphic->mStatusBarPoint = GE3DPoint(t.RandomFloat(-9.0f, 9.0f), t.RandomFloat(-9.0f, 9.0f), 2.0f);
+            Fill(listed[i].mHealth, health, t.Random(0, 3));
+        }
+        (units->*draw)(listed, t.Random(0, kNames));
+        for (i = 0; i < 3; i++)
+            t.Put(sFonts[i]->mReferenceCount);
     }
 }
 

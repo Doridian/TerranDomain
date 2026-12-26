@@ -54,7 +54,7 @@ ASSERT_SIZE(PlayerColorMaterials_004d38ef, 0x14);
 
 class EEGraphicObject {
 public:
-    typedef std::map<GEModel *, ModelPoints_00570597 *> ModelPointsMap;
+    struct ModelPointsMap : public std::map<GEModel *, ModelPoints_00570597 *> { ModelPointsMap(); };
 
     EEGraphicObject();
     virtual ~EEGraphicObject();
