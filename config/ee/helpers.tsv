@@ -5,6 +5,7 @@
 ??0?$tree@*@std@@QAE@ABU?$less@*@1@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Init
 ??0?$vector@*@std@@QAE@ABV01@@Z	00429e69	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	00473ee9	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	004fe670	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Buy
 ??0EECPUnitRequirement@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline

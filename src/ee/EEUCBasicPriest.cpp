@@ -45,7 +45,7 @@ void EEUCBasicPriest::FUN_005fff1b(EEComplexUnit *unit)
         if (target->GetPlayer() != unit->GetPlayer()
             && unit->GetPlayer()->mIsEnemy[target->GetPlayer()->mPlayerNumber]) {
             if (unit->mUnknown2bc == -1) {
-                S32 effect;
+                U32 effect;
                 if (EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(target, EEGraphicEffect::FUN_00404c83(kEffectConversion),
                                                                      &effect, 0, 0, 0) == 0)
                     unit->SetUnknown2bc(effect);

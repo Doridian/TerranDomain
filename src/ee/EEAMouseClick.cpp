@@ -334,7 +334,7 @@ unitKnown:
             message = new EEMPathTo(x, y, !isNotForced, shouldFace, yaw, isQueued, useGroupMovement);
 
         EEGraphicEffect *effect;
-        S32 id;
+        U32 id;
 
         if (unit == NULL
             || (unit->mHitPoints <= 0
@@ -355,9 +355,9 @@ unitKnown:
 
         EEEffect *shown = EEWorld::DAT_00918300.GetEffects()->FUN_004fbe3e(id);
         U32 number = player->GetPlayerNumber();
-        shown->mUnknown2d = true;
+        shown->mIsForPlayer = true;
         shown->mPlayer = number;
-        shown->mUnknown2e = false;
+        shown->mIsSaved = false;
         if (unit != NULL)
             unit->FUN_004fcad3();
         if (message != NULL) {

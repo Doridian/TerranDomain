@@ -79,7 +79,7 @@ bool EECCMorale::Slot04(EECalamity *calamity)
 {
     bool result = false;
     EEComplexUnit *unit = NULL;
-    S32 effect;
+    U32 effect;
 
     if (calamity->FUN_004a8058(unit)) {
         if (mBeginEffect != NULL && calamity->mOriginatingUnit != NULL) {
@@ -127,7 +127,7 @@ S32 EECCMorale::Slot38(EECalamity *calamity, float milliseconds)
             calamity->FUN_004a8058(unit);
             EEGraphicEffect *shown = unit->mClass->mField_2a8;
             if (shown != NULL) {
-                S32 effect;
+                U32 effect;
                 EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(unit, shown, &effect, 0, 0, 0);
                 if (calamity->mEffectHandle != kNoEffect.mID) {
                     EEWorld::DAT_00918300.GetEffects()->FUN_004fbeb2(calamity->mEffectHandle);

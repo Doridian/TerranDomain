@@ -25,7 +25,7 @@ GEPolygonArray *EEEffect::DAT_008d2660;
 GEModel *EEEffect::DAT_008d2664;
 GEModel *EEEffect::DAT_008d2668;
 
-EEEffect::EEEffect(EEUnit *unit, EEGraphicEffect *effect, U32 id, bool keepsUnit)
+EEEffect::EEEffect(EEUnit *unit, EEGraphicEffect *effect, U32 kind, bool keepsUnit)
 {
     FUN_004f8d0b();
     mUnit = unit;
@@ -36,12 +36,12 @@ EEEffect::EEEffect(EEUnit *unit, EEGraphicEffect *effect, U32 id, bool keepsUnit
         mEffect->Reference();
     mRegionX = -1;
     mRegionY = -1;
-    mID = id;
+    mKind = kind;
     mKeepsUnit = keepsUnit;
-    mUnknown2d = false;
+    mIsForPlayer = false;
     mPlayer = 0;
-    mUnknown2e = true;
-    mUnknown1c = DAT_0082c15c;
+    mIsSaved = true;
+    mID = DAT_0082c15c;
     FUN_004f8dc6(!EEWorld::DAT_00918300.mUnknownb98);
 }
 
@@ -60,8 +60,8 @@ EEEffect::~EEEffect()
     }
     mRegionX = -1;
     mRegionY = -1;
-    mUnknown10 = 0;
-    mUnknown14 = 0;
+    mNext = NULL;
+    mPrevious = NULL;
 }
 
 void EEEffect::FUN_004f83a7()
@@ -124,7 +124,7 @@ S32 EEEffect::FUN_004f8512(List *lists)
 {
     S32 result = keseOK;
 
-    if (mUnknown2d && mPlayer != EEWorld::DAT_00918300.mOwnPlayer)
+    if (mIsForPlayer && mPlayer != EEWorld::DAT_00918300.mOwnPlayer)
         result = kEffectNotSeen;
     return result;
 }
@@ -270,8 +270,8 @@ void EEEffect::FUN_004f8b6c()
     }
     mRegionX = -1;
     mRegionY = -1;
-    mUnknown10 = 0;
-    mUnknown14 = 0;
+    mNext = NULL;
+    mPrevious = NULL;
 }
 
 void EEEffect::FUN_004f8bfb()
@@ -339,15 +339,15 @@ void EEEffect::FUN_004f8d0b()
 {
     mUnit = NULL;
     mEffect = NULL;
-    mUnknown10 = 0;
-    mUnknown14 = 0;
-    mUnknown1c = DAT_0082c15c;
+    mNext = NULL;
+    mPrevious = NULL;
+    mID = DAT_0082c15c;
     mRegionX = -1;
     mRegionY = -1;
     mPlayer = 0;
     mKeepsUnit = false;
-    mUnknown2e = true;
-    mUnknown2d = false;
+    mIsSaved = true;
+    mIsForPlayer = false;
 }
 
 S32 EEEffect::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
@@ -370,7 +370,7 @@ S32 EEEffect::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
     mUnitID = value;
     if (result != keseOK)
         return result;
-    result = file->Read(mUnknown1c);
+    result = file->Read(mID);
     if (result != keseOK)
         return result;
     return file->Read(mKeepsUnit);
@@ -662,7 +662,7 @@ S32 EEEffect::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
     result = file->Write(unit);
     if (result != keseOK)
         return result;
-    result = file->Write(mUnknown1c);
+    result = file->Write(mID);
     if (result != keseOK)
         return result;
     return file->Write(mKeepsUnit);

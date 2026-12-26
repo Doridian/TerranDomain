@@ -559,7 +559,7 @@ DIFFTEST(EffectsSeen, "EERenderObject::FUN_005010a9")
         for (i = 0; i < kEffects; i++) {
             S32 region = t.Random(0, kRegions * kRegions - 1);
 
-            sEffects[i]->mUnknown2d = (unsigned char)t.Random(0, 2);
+            sEffects[i]->mIsForPlayer = (unsigned char)t.Random(0, 2);
             sEffects[i]->mPlayer = t.Random(0, 2);
             inRegions[region][counts[region]++] = sEffects[i];
         }

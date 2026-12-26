@@ -55,7 +55,7 @@ bool EECCAEExtraDamage::Slot04(EECalamity *calamity)
 {
     bool result = false;
     GE3DPoint location;
-    S32 effect;
+    U32 effect;
     S32 number = EEWorld::DAT_00918300.FUN_0052e5ed()->FUN_004af420(mFunctor, calamity, NULL);
 
     if (EEWorld::DAT_00918300.FUN_0052e5ed()->FUN_004af5a8(number) != NULL) {
@@ -103,7 +103,7 @@ S32 EECCAEExtraDamage::Slot38(EECalamity *calamity, float milliseconds)
     if (calamity->GetTimeAlive() >= (float)mWait && !calamity->mBoolPlaceHolder1) {
         calamity->mBoolPlaceHolder1 = true;
         if (mPlaceEffect != NULL) {
-            S32 effect;
+            U32 effect;
             location = calamity->mTargetLocation;
             location.SetZ(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetMeshZ(location.GetX(), location.GetY())
                           + 0.05f);

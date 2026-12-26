@@ -31,6 +31,7 @@ class GETransformation;
 class GEVertexArray;
 
 const S32 kEffectNotSeen = 10;                      // what FUN_004f8512 gives for one that isn't to be drawn (our name)
+const S32 kEffectIsOver = 7;                        // Slot4c: EEEffectManager ends it (our name)
 const U32 kPicturesTogether = 512;                  // that are drawn at once
 
 class EEEffect : public UReferenceCounter {
@@ -46,13 +47,13 @@ public:
         U32 mVertexCount;
     };
 
-    EEEffect(EEUnit *unit, EEGraphicEffect *effect, U32 id, bool keepsUnit);
-    EEEffect(U32 id, bool keepsUnit)                // for the pool, or to be loaded: nothing else is set
+    EEEffect(EEUnit *unit, EEGraphicEffect *effect, U32 kind, bool keepsUnit);
+    EEEffect(U32 kind, bool keepsUnit)                // for the pool, or to be loaded: nothing else is set
     {
-        mID = id;
+        mKind = kind;
         mKeepsUnit = keepsUnit;
-        mUnknown2e = true;
-        mUnknown2d = false;
+        mIsSaved = true;
+        mIsForPlayer = false;
         mPlayer = 0;
     }
     virtual ~EEEffect();
@@ -68,7 +69,7 @@ public:
     virtual S32 FUN_004f8512(List *lists);          // adds it to the lists it's drawn with; 0 when it did
     virtual void FUN_004f8b6c();                    // clears it, for the pool
     virtual void Slot2c() = 0;                      // copies what it needs from the world
-    virtual void Slot30() = 0;
+    virtual S32 Slot30() = 0;                       // starts it
     virtual void FUN_004d84a5() { Dereference(); }  // the last reference is gone: back to the pool
     virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);       // loads it
     virtual S32 FUN_004f9733();            // after loading everything
@@ -92,6 +93,8 @@ public:
     void FUN_004f8cb7(EEUnit *unit, EEGraphicEffect *effect, bool keepsUnit);   // starts one from the pool
     void FUN_004f8cf8(bool keepsUnit);              // the same, to be loaded
     void FUN_004f8d0b();
+
+    U32 GetID() const { return mID; }               // (our name)
 
     static void FUN_004f83a7();                     // makes what the pictures are collected in
     static void FUN_004f8b26();                     // and deletes it
@@ -127,16 +130,19 @@ public:
         U32 mUnitID;                                //    while it's loaded, -1 without
     };
     EEGraphicEffect *mEffect;                       // c  referenced
-    U32 mUnknown10;                                 // 10
-    U32 mUnknown14;                                 // 14
-    U32 mID;                                        // 18 (our name)
-    U32 mUnknown1c;                                 // 1c
+    EEEffect *mNext;                                // 10 in EEEffectManager's list
+    EEEffect *mPrevious;                            // 14
+    U32 mKind;                                      // 18 which class it is: as its EEGraphicEffect's mField_6c (our name)
+    U32 mID;                                        // 1c its number in EEEffectManager
     U32 mPlayer;                                    // 20 the number of the player it's for,
     S32 mRegionX;                                   // 24 of the map's mEffectRegions, -1 for none
     S32 mRegionY;                                   // 28
     bool mKeepsUnit;                                // 2c stays with its unit when that becomes another (our name)
-    bool mUnknown2d;                                // 2d and whether only he sees it
-    bool mUnknown2e;                                // 2e true
+    bool mIsForPlayer;                              // 2d and whether only he sees it (our name)
+    bool mIsSaved;                                  // 2e (our name)
+
+    static GEModel *DAT_008d2664;                   // squares of 1: flat,
+    static GEModel *DAT_008d2668;                   // and upright
 
 private:
     static Pictures DAT_008d2618;                   // in front of what's behind them
@@ -144,9 +150,7 @@ private:
     static URandomIntegers DAT_008d2638;
     static UString DAT_008d2650;
     static GEPolygonArray *DAT_008d2660;            // two triangles for each four vertices
-    static GEModel *DAT_008d2664;                   // squares of 1: flat,
-    static GEModel *DAT_008d2668;                   // and upright
-    static const U32 DAT_0082c15c;
+    static const U32 DAT_0082c15c;                  // no number: 0
 };
 
 ASSERT_SIZE(EEEffect, 0x30);

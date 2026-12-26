@@ -127,7 +127,7 @@ bool EECCTimeWarp::Slot04(EECalamity *calamity)
 {
     EEComplexUnit *target = NULL;
     GE3DPoint location;
-    S32 effect;
+    U32 effect;
     bool result = false;
 
     if (calamity->FUN_004a8058(target)) {
@@ -179,7 +179,7 @@ void EECCTimeWarp::Slot08(EECalamity *calamity)
 
 void EECCTimeWarp::FUN_004acb8a(const GE3DPoint &location, EECalamity *calamity, bool isLeaving)
 {
-    S32 effect;
+    U32 effect;
 
     if (isLeaving) {
         if (mLeaveEffect != NULL) {

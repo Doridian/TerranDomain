@@ -12,8 +12,8 @@ class RTSTile;
 
 class EEEffect3D : public EEEffect {
 public:
-    EEEffect3D(EEUnit *unit, EEGraphicEffect *effect, U32 id, bool keepsUnit) : EEEffect(unit, effect, id, keepsUnit) {}
-    EEEffect3D(U32 id) : EEEffect(id, false) {}
+    EEEffect3D(EEUnit *unit, EEGraphicEffect *effect, U32 kind, bool keepsUnit) : EEEffect(unit, effect, kind, keepsUnit) {}
+    EEEffect3D(U32 kind) : EEEffect(kind, false) {}
     virtual ~EEEffect3D() {}
     virtual S32 FUN_004f8512(List *lists);          // whether the camera sees it
     virtual void FUN_004f8b6c();
@@ -21,6 +21,12 @@ public:
     virtual S32 FUN_004f9733() { return EEEffect::FUN_004f9733(); }
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual bool FUN_004fac04(RTSTile *tile);       // whether the player sees it when it's there
+
+    void SetTransformation(const GETransformation &transformation)      // (our name)
+    {
+        mTransformation = transformation;
+        FUN_004f9927(transformation);
+    }
 
 protected:
     void FUN_004fac1c(EEUnit *unit, EEGraphicEffect *effect);

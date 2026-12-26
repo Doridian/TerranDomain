@@ -42,14 +42,14 @@ ASSERT_SIZE(Picture_004fa864, 0x24);
 
 class EEEffect2D : public EEEffect {
 public:
-    EEEffect2D(EEUnit *unit, EEGraphicEffect *effect, GEModel *model, U32 id, bool keepsUnit)
-        : EEEffect(unit, effect, id, keepsUnit), mModel(model)
+    EEEffect2D(EEUnit *unit, EEGraphicEffect *effect, GEModel *model, U32 kind, bool keepsUnit)
+        : EEEffect(unit, effect, kind, keepsUnit), mModel(model)
     {
         if (mModel != NULL)
             mModel->Reference();
         mRadius = 0.0f;
     }
-    EEEffect2D(GEModel *model, U32 id, bool keepsUnit) : EEEffect(id, keepsUnit), mModel(model)
+    EEEffect2D(GEModel *model, U32 kind, bool keepsUnit) : EEEffect(kind, keepsUnit), mModel(model)
     {
         if (mModel != NULL)
             mModel->Reference();

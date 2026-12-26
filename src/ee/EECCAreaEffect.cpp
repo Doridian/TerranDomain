@@ -115,7 +115,7 @@ bool EECCAreaEffect::Slot04(EECalamity *calamity)
             location.SetZ(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetMeshZ(location.GetX(), location.GetY()));
         else
             location.SetZ(0.0f);
-        S32 effect;
+        U32 effect;
         EEWorld::DAT_00918300.GetEffects()->FUN_004fb6d4(calamity->mOriginatingUnit, location, mBeginEffect, &effect, 0);
         calamity->mEffectHandle = effect;
         if (mSoundObject != NULL) {

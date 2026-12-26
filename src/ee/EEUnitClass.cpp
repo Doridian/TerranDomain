@@ -1988,7 +1988,7 @@ bool EEUnitClass::FUN_00620ff4(S32 unitClass) const
 
 void EEUnitClass::FUN_00621019(EEComplexUnit *unit)
 {
-    S32 effectID = 0;
+    U32 effectID = 0;
     EEUGHealUnit *goal = (EEUGHealUnit *)unit->mCurrentGoal;
 
     unit->FUN_005e9770();

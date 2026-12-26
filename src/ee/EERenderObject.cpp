@@ -424,8 +424,8 @@ void EERenderObject::FUN_005010a9()
                 for (i = 0; i < count; i++) {
                     EEEffect *seen = region->mUnits[i];
 
-                    if (seen->mUnknown2d == 0
-                        || (seen->mUnknown2d == 1 && seen->mPlayer == EEWorld::DAT_00918300.mOwnPlayer)) {
+                    if (seen->mIsForPlayer == 0
+                        || (seen->mIsForPlayer == 1 && seen->mPlayer == EEWorld::DAT_00918300.mOwnPlayer)) {
                         seen->Slot2c();
                         if (seen->FUN_004f8512(DAT_008d2c78) == 0)
                             seen->Reference();
