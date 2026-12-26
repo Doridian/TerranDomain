@@ -42,8 +42,10 @@ public:
         RTSRegion<std::pair<U32, S32> > *found = GetUnits(x, y);
         return found != NULL ? found->mUnits[mUnknown18].second - found->mUnits[player].second : 0;
     }
-    S32 FUN_004446ef(U32 player, const U2DPoint<S32> &tile);    // how strong a player is where a tile is
-    S32 GetPower(U32 player, const U2DPoint<S32> &tile) { return FUN_004446ef(player, tile); }     // (our name)
+    S32 FUN_004446ef(U32 player, const U2DPoint<S32> &tile)             // how strong a player is where a tile is
+    {
+        return FUN_00414bcb(player, FUN_0046138c(tile));
+    }
 
     U32 mUnknown18;                             // 18 how many players
 };

@@ -79,13 +79,29 @@ public:
         V &operator*() const { return Value(mNode); }
         V *operator->() const { return &**this; }
         iterator &operator++() { Next(); return *this; }
+        iterator &operator--() { Previous(); return *this; }
         bool operator==(const iterator &other) const { return mNode == other.mNode; }
         bool operator!=(const iterator &other) const { return !(*this == other); }
 
     private:
         void Next();
+        void Previous();
 
         Node *mNode;
+    };
+
+    class reverse_iterator {
+    public:
+        reverse_iterator() {}
+        explicit reverse_iterator(iterator at) : mAt(at) {}
+
+        V &operator*() const { iterator before = mAt; return *--before; }
+        reverse_iterator &operator++() { --mAt; return *this; }
+        bool operator==(const reverse_iterator &other) const { return mAt == other.mAt; }
+        bool operator!=(const reverse_iterator &other) const { return !(*this == other); }
+
+    private:
+        iterator mAt;                   // the one after it
     };
 
     tree(const Compare &compare, const Allocator &from) : Base(compare, from) { Init(); }
@@ -98,6 +114,8 @@ public:
 
     iterator begin() const { return iterator(Left(mHead)); }
     iterator end() const { return iterator(mHead); }
+    reverse_iterator rbegin() const { return reverse_iterator(end()); }
+    reverse_iterator rend() const { return reverse_iterator(begin()); }
     size_type size() const { return mSize; }
     bool empty() const { return size() == 0; }
 

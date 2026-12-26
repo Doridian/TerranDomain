@@ -19,6 +19,7 @@ public:
     EECPAGTask &operator=(const EECPAGTask &other);
 
     void FUN_00442246(EEComplexUnit *target);
+    S32 GetPlayerNumber() const { return mPlayer != NULL ? mPlayer->mPlayerNumber : -1; }   // (our name)
 
     EECPILocation mLocation;            // 4
     EEComplexUnit *mTarget;             // 1c   it holds a reference

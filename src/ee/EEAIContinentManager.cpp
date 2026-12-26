@@ -2197,3 +2197,8 @@ void EEAIContinentManager::FUN_004288a7(EEUnit *unit, bool isGate)
         DAT_00917d00.FUN_004a36f3(true, isGate);
     }
 }
+
+EEAIPathSubSector *EEAIContinentManager::FUN_0044f62e(const U2DPoint<S32> &tile) const
+{
+    return FUN_0042c52f(tile.GetX(), tile.GetY());
+}

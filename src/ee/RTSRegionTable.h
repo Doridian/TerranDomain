@@ -53,6 +53,10 @@ public:
     virtual ~RTSRegionTable() { delete[] mRegions; }
 
     U2DPoint<S32> GetRegion(S32 x, S32 y) const { return U2DPoint<S32>(x / mTilesPerRegion, y / mTilesPerRegion); }
+    U2DPoint<S32> FUN_0046138c(const U2DPoint<S32> &tile) const
+    {
+        return U2DPoint<S32>(tile.GetX() / mTilesPerRegion, tile.GetY() / mTilesPerRegion);
+    }
     RTSRegion<T> *FUN_00414c3e(const U2DPoint<S32> &region)   // what is in one, NULL outside
     {
         U32 x = region.GetX();

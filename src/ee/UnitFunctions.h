@@ -103,6 +103,9 @@ void FUN_006368f4(EEUnit *building);                                        // o
 void FUN_00636b26(EEUnit *building);
 void FUN_006377b0(EEUnit *building);                                        // and off them
 void FUN_0063797d(EEUnit *building);
+float FUN_0062d563(const U2DPoint<S32> &from, const U2DPoint<S32> &to);     // the way from one tile to another, as a yaw
+// what holds some units: which 1 those that can't enter tiles of type 1, 2 those that can, else all; the first one always
+void FUN_0062c8a6(std::vector<EEComplexUnit *> &units, GERectangle &bounds, S32 which);
 // one of a vector (our name)
 template <class T>
 inline T &At(std::vector<T> &all, U32 index)

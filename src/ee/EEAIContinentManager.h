@@ -140,6 +140,7 @@ public:
         return mUnknownf0 != NULL ? mUnknownf0[x * mWidth + y] : FUN_00425632(x, y);
     }
     unsigned short FUN_00412f4c(U32 x, U32 y) const;                  // the number of a tile's continent, or 0
+    U16 GetContinentAt(const U2DPoint<S32> &tile) const { return FUN_00412f4c(tile.GetX(), tile.GetY()); }     // (our name)
     void FUN_00427d42(RTSMap *map);                             // for a new game
     void FUN_00426a47(RTSMap *map);                             // finds them all anew
     EEAIContinent *FUN_0041c537(U32 x, U32 y) const;                  // the continent a tile is in, or NULL
@@ -179,6 +180,7 @@ public:
     U16 FUN_00425f9f(const U2DPoint<S32> &tile, S32 which) const;     // 1 or 2: of the area of the tile
 
     EEAIPathSubSector *GetSubSectorAt(const U2DPoint<S32> &tile) const { return FUN_0042c52f(tile.GetX(), tile.GetY()); }
+    EEAIPathSubSector *FUN_0044f62e(const U2DPoint<S32> &tile) const;       // the same, never inline
     EEAIForest *FUN_00425cc3(const U2DPoint<S32> &tile) const;        // that a tile is in, or NULL
     U16 FUN_006129b1(const U2DPoint<S32> &tile) const                 // its number, or 0
     {

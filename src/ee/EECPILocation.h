@@ -36,10 +36,8 @@ public:
         mPlayer = 0;
         mTile.SetXY(0, 0);
     }
-    bool FUN_0044e547() const                           // whether it's on the map
-    {
-        return EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(mTile) != NULL;
-    }
+    bool FUN_0044e547() const;                          // whether it's on the map
+    bool IsOnMap() const { return EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(mTile) != NULL; }    // the same where the original has it inline
     bool FUN_0047c537();                                // whether it's on the map; its area's tile if not
     bool FUN_0047c59b(const EECPILocation &other) const;        // whether they are next to each other
     bool FUN_0047c5c6(const EECPILocation &other) const;        // whether one gets from one to the other

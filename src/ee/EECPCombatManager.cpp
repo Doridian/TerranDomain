@@ -58,7 +58,6 @@ const S32 kNearFlare = 300;             // and one that a group with an order st
 // calls that take from what the compiler inlines in the rest of a function
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
-void FUN_00459a53(U32 count, U32 size);
 float FUN_004f8c48(float least, float most);    // a random number that isn't the game's
 
 // (our name) a share of a number, rounded up
@@ -83,7 +82,7 @@ EECPCombatManager::EECPCombatManager(EEComputerPlayer *player)
     mDefenseCommander = new EECPDefenseCommander(player);
     mDefenseCommander->mAttackCommander = mAttackCommander;
     mUnitSelector = new EECPUnitSelector(player);
-    FUN_00459a53(0x200, 25);
+    EECPASTargetUnit::FUN_00459a53(0x200, 25);
     mIsActive = false;
     mUnknown63 = false;
     mUnknown64 = true;
@@ -1002,7 +1001,7 @@ EEComplexUnit *EECPCombatManager::FUN_00470ff5(EEPlayer *player)
 
             tile.SetXY(unit->mTileX, unit->mTileY);
 
-            value += influence->GetPower(player->mPlayerNumber, tile);
+            value += influence->FUN_004446ef(player->GetPlayerNumber(), tile);
 
             EEComplexUnit *one = unit->mComplexUnit;
 
@@ -1069,7 +1068,7 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         }
         mAttackCommander->FUN_0047384b(groups, screen);
         for (i = groups.size() - 1; i >= 0; i--) {
-            S32 distance = groups[i]->SlotD4().DistanceToSquared(where);
+            S32 distance = groups[i]->FUN_0045c904().DistanceToSquared(where);
 
             nearest.insert(std::make_pair(distance, groups[i]));
         }
@@ -1084,17 +1083,17 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
         // nobody gets there on foot or by ship: one of those that go to flares already
         isMore = false;
         for (i = busy.size() - 1; i >= 0; i--) {
-            S32 distance = busy[i]->SlotD4().DistanceToSquared(where);
+            S32 distance = busy[i]->FUN_0045c904().DistanceToSquared(where);
 
             nearest.insert(std::pair<const S32, EECPAttackSubGroup *>(distance, busy[i]));
         }
         for (at = nearest.begin(); at != nearest.end(); ++at) {
             EECPAttackSubGroup *group = (*at).second;
 
-            group->mUnknown1bc = 0;
-            group->Slot134(gPhysicsThread->mTime);
+            group->mNextGuard = 0;
+            group->FUN_0045f1a3(gPhysicsThread->mTime);
             if (!group->mTask.mUnknown30
-                || (group->FUN_00409870() > 0 && group->SlotD4().DistanceToSquared(where) <= kNearFlare)) {
+                || (group->FUN_00409870() > 0 && group->FUN_0045c904().DistanceToSquared(where) <= kNearFlare)) {
                 chosen.push_back(group);
                 break;
             }
@@ -1126,7 +1125,7 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
                 break;
             }
         for (i = chosen.size() - 1; i >= 0; i--)
-            chosen[i]->Slot14(task);
+            chosen[i]->FUN_00459b93(task);
     } else {
         isMore = isMore && canBeNew;
         if (EEWorld::DAT_00918300.GetOwnPlayer() == from && isAnswering)
@@ -1537,7 +1536,7 @@ void EECPCombatManager::FUN_00472427(EEComplexUnit *wonder)
         isAll = true;
     }
     for (i = chosen.size() - 1; i >= 0; i--)
-        chosen[i]->Slot14(task);
+        chosen[i]->FUN_00459b93(task);
 
     S32 more = isWonder && isAll ? 5 : 1;
 
@@ -1615,7 +1614,7 @@ void EECPCombatManager::FUN_0047283e(EEComplexUnit *wonder)
         chosen = groups;
     }
     for (i = chosen.size() - 1; i >= 0; i--)
-        chosen[i]->Slot14(task);
+        chosen[i]->FUN_00459b93(task);
     mAttackCommander->FUN_00450f36(task, 1);
     if (isWonder && EEWorld::DAT_00918300.GetOwnPlayer() == wonder->mPlayer
         && !EEWorld::DAT_00918300.mOptions.mField_409)

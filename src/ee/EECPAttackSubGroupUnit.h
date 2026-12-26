@@ -10,53 +10,94 @@
 #include "../common/Types.h"
 #include "../lle/UReferenceCounter.h"
 #include "EECPILocation.h"
+#include "EEComplexUnit.h"
 
 class EECPAttackSubGroup;
+class EECPASTargetUnit;
 class EEComplexUnit;
+class FSFile;
 
 class EECPAttackSubGroupUnit : public UReferenceCounter {
 public:
     EECPAttackSubGroupUnit(EEComplexUnit *unit, EECPAttackSubGroup *group);
     EECPAttackSubGroupUnit(EECPAttackSubGroup *group);
     virtual ~EECPAttackSubGroupUnit();
-    virtual void Slot4();
-    virtual void Slot8();
-    virtual void Slotc();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual void Slot1c();
-    virtual void Slot20();
-    virtual void Slot24();
-    virtual void Slot28();
-    virtual void Slot2c();
-    virtual void Slot30();
-    virtual void Slot34();
-    virtual void Slot38();
-    virtual void Slot3c();
-    virtual void Slot40();
-    virtual void Slot44();
+    virtual void FUN_00461827();                                    // attacks what it attacks already
+    virtual float FUN_00461854(EECPASTargetUnit *target);           // how good a target is, 0 for none
+    virtual EEComplexUnit *FUN_00461ec5(bool isAny);                // the best in reach of a calamity of its
+    // the best target, and where to attack it from
+    virtual EECPASTargetUnit *FUN_004620df(bool isAny, U2DPoint<S32> &from);
+    virtual bool FUN_0046286f();                                    // takes the best one: whether it has a target
+    virtual bool Slot18();
+    virtual void FUN_00462981();                                    // gets away, or goes on
+    virtual void FUN_00463340();                                    // chooses what it's like
+    virtual S32 FUN_00463173(EECPASTargetUnit *target);             // what's in favour of a target
+    virtual void FUN_00463688(S32 state, U32 time);                 // another state
+    virtual bool FUN_00463b0d(EECPASTargetUnit *target);            // whether it can attack one
+    virtual bool FUN_00463b77();                                    // whether it's hurt and one of the targets attacks it
+    virtual bool FUN_00463d1f(EECPASTargetUnit *target);
+    // loads it
+    virtual S32 FUN_00463d6d(U32 major, U32 minor, FSFile &file);
+    // goes to where a unit is, or where it's going
+    virtual void FUN_00463eac(EEComplexUnit *unit, bool isPeaceful, bool isAhead);
+    virtual S32 FUN_00463fae(U32 major, U32 minor);                 // after loading everything
+    // saves it
+    virtual S32 FUN_00464088(U32 major, U32 minor, FSFile &file);
     virtual void Slot48();
-    virtual void Slot4c();
-    virtual void Slot50();
-    virtual void Slot54();
-    virtual void Slot58();
-    virtual void Slot5c();
-    virtual void Slot60();
-    virtual void Slot64();
-    virtual void Slot68();
-    virtual void Slot6c();
-    virtual void Slot70();
-    virtual void Slot74();
-    virtual void Slot78();
+    virtual bool FUN_00464207();                                    // whether its target is dead, or can't be seen
+    virtual bool FUN_0046428a(S32 condition, U32 time);             // whether one of its states' conditions is so
+    virtual bool FUN_0046438b(float distance);                      // whether the one it follows is farther away
+    virtual bool FUN_0046441c();                                    // whether it's done with its target
+    virtual float FUN_00461ebc(EECPASTargetUnit *target);           // 1
+    virtual float FUN_00461768(EECPASTargetUnit *target);
+    virtual float FUN_004617c3(EECPASTargetUnit *target);           // how hurt it is
+    virtual float FUN_004617ec(EECPASTargetUnit *target);           // what it's worth
+    virtual void FUN_004637de(U32 time);                            // its update
+    virtual bool FUN_00463beb();                                    // whether an enemy's calamity can reach it
+    virtual bool Slot74();
+    virtual void FUN_00464417();
 
-    unsigned char mUnknown8[0x1c];                  // 8    two containers
+    EEComplexUnit *GetUnit() const { return mUnit; }        // (our name)
+    float GetUnknown64() const { return mUnknown64; }
+    // whether it can't be sent anywhere
+    bool FUN_004447a1() const;
+    void FUN_00406d8f();                            // it has no target any more
+    void SetTarget(EEComplexUnit *target)           // (our name)
+    {
+        FUN_00406d8f();
+        mTarget = target;
+        mTarget->Reference();
+    }
+    void FUN_0046136f(EEComplexUnit *unit)          // its unit is another one now
+    {
+        if (mUnit != NULL)
+            mUnit->FUN_004fcad3();
+        mUnit = unit;
+        mUnit->Reference();
+    }
+
+    unsigned char mUnknown8[0xc];                   // 8    a container
+    unsigned char mUnknown14[0x10];                 // 14   a vector of 16 bytes
     EECPILocation mUnknown24;                       // 24
-    unsigned char mUnknown3c[8];                    // 3c
+    U2DPoint<S32> mUnknown3c;                       // 3c
     EEComplexUnit *mUnit;                           // 44   (our names)
     EEComplexUnit *mTarget;                         // 48
     EECPAttackSubGroup *mGroup;                     // 4c
-    unsigned char mUnknown50[0x34];                 // 50
+    EECPAttackSubGroupUnit *mUnknown50;             // 50   another one that it goes to
+    S32 mKind;                                      // 54   kSubGroupUnitAny and so on
+    S32 mState;                                     // 58   (our name)
+    S32 mUnknown5c;                                 // 5c   how its last look for a target went
+    float mUnknown60;                               // 60   what it's like, 0 to 1 each
+    float mUnknown64;                               // 64   those of 0.7 and more may be split off
+    float mUnknown68;                               // 68
+    float mUnknown6c;                               // 6c
+    U32 mNextUpdate;                                // 70   (our name)
+    S32 mUnknown74;                                 // 74   -1 or 1
+    U32 mUnknown78;                                 // 78   a time
+    U32 mUnknown7c;                                 // 7c   how important it is
+    bool mUnknown80;                                // 80   it's of the quarter that's nearest to breaking
+    bool mUnknown81;                                // 81
+    bool mUnknown82;                                // 82   its enemy is no more
 };
 
 ASSERT_SIZE(EECPAttackSubGroupUnit, 0x84);

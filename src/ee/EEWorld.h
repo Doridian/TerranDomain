@@ -166,6 +166,7 @@ public:
         FUN_00531d18();
     }
     float GetTimeOfDay() const { return mTimeOfDay; }
+    EEInfluenceTable *GetInfluence() const { return mInfluence; }
     float GetWindDirection() const { return mWindDirection; }
     S32 GetHour() const { return URound(mTimeOfDay * 24.0f); }     // (our name)
     EEEffectManager *GetEffects() const { return mEffects; }

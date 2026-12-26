@@ -79,6 +79,8 @@ public:
     void FUN_00473a8c(std::vector<EECPAttackSubGroup *> &groups, EECPGroupScreen &screen);
     void FUN_00473ad9(std::vector<EECPAttackSubGroup *> &groups, EECPWonderScreen &screen);
 
+    EEPlayer *FUN_00461319() const { return (EEPlayer *)EEWorld::DAT_00918300.mPlayers[mTask.GetPlayerNumber()]; }     // whom it attacks
+
     std::vector<EECPAttackSubGroup *> mSubGroups;       // 4
     std::deque<EECPAGOrder> mOrders;                    // 14   for its next update (our name)
     EECPAGTask mTask;                                   // 28   (our name)

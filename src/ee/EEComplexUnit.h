@@ -153,6 +153,16 @@ public:
         if (mUnknown324 != time)
             mUnknown324 = time;
     }
+    void SetUnknown328(U32 unknown328)
+    {
+        if (mUnknown328 != unknown328)
+            mUnknown328 = unknown328;
+    }
+    void SetUnknown32c(U32 unknown32c)
+    {
+        if (mUnknown32c != unknown32c)
+            mUnknown32c = unknown32c;
+    }
     void SetFlightTime(S32 time)
     {
         if (mFlightTime != time)

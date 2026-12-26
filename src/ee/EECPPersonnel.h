@@ -20,22 +20,41 @@ class FSFile;
 struct EEReplacedUnit;
 
 // Units that a manager wants
+class EECPPersonnel;
+
 class EECPPersonnelRequest : public UReferenceCounter {
 public:
     // (our name) one of them
     struct Unit {
+        Unit &operator=(const Unit &other)
+        {
+            mUnit = other.mUnit;
+            mUnknown4 = other.mUnknown4;
+            mUnknown8 = other.mUnknown8;
+            mUnknownc = other.mUnknownc;
+            return *this;
+        }
+
         EEComplexUnit *mUnit;               // NULL until it's there
         U32 mUnknown4;                      // 4 its class?
-        U32 mUnknown8[2];
+        U32 mUnknown8;
+        bool mUnknownc;
     };
 
     virtual ~EECPPersonnelRequest();
 
     void FUN_0048199a();                    // has those trained that are missing
     void FUN_00482028();                    // the last unit isn't its any more
+    void FUN_00481857();                    // its units are free
+    bool FUN_00444767() const;              // whether it has none any more
+    EEComplexUnit *FUN_00444760() const;    // the last
 
     std::vector<Unit> mUnits;               // 8
-    unsigned char mUnknown18[0x20];
+    unsigned char mUnknown18[8];
+    EECPPersonnel *mPersonnel;              // 20
+    float mPart;                            // 24   how much of it is there, 0 to 1 (our name)
+    unsigned char mUnknown28[0xc];
+    U32 mUntil;                             // 34   it's given up then (our name)
     S32 mState;                             // 38   1 once all are there
     U32 mNumber;                            // 3c
 };
@@ -56,6 +75,15 @@ public:
     void FUN_00482b10();
     // asks for a unit of each of some classes, or for certain ones
     EECPPersonnelRequest *FUN_00482f68(std::vector<U32> &classes, std::vector<U32> &units, U16 area);
+    // the same for a town, near a tile
+    EECPPersonnelRequest *FUN_00483038(std::vector<U32> &classes, std::vector<U32> &units, S32 town,
+                                       const U2DPoint<S32> &tile);
+    EECPPersonnelRequest *FUN_004612ef(U32 number)                          // one by its number, or NULL
+    {
+        std::map<U32, EECPPersonnelRequest *>::iterator at = mRequests.find(number);
+
+        return at != mRequests.end() ? (*at).second : NULL;
+    }
     void FUN_0048294d(U32 time);            // its update
     void FUN_00483114(std::vector<EEReplacedUnit> &units);
     void FUN_00483a4d(EEUnit *unit);

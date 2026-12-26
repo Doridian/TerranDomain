@@ -34,6 +34,7 @@ public:
 
     // counts the player's units, all there are; twice a minute unless isNow
     void FUN_0047cbcc(EEComputerPlayer *computer, bool isNow, bool withArmies);
+    float FUN_0047d0d9(float sight) const;          // how far a group looks whose unit sees that far
     S32 FUN_0047d0e6(S32 family);                   // how many units of a mField_224
     void FUN_0047d11c(std::vector<EEComplexUnit *> &units, U16 continent);  // the buildings that make towns, on a continent; 0: all
     // its places to attack, the least defended first

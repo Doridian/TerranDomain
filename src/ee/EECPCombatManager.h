@@ -126,7 +126,8 @@ public:
     void FUN_0047283e(EEComplexUnit *wonder);               // defends one
     void FUN_00472bc1(EEComplexUnit *wonder);               // somebody has a wonder
 
-    U32 TakeGroupNumber() { return mNextGroup++; }  // (our name)
+    U32 TakeGroupNumber() { return mNextGroup++; }  // (our names)
+    U32 TakeSubGroupNumber() { return mNextSubGroup++; }
 
     std::map<U2DPoint<S32>, S32> mUnsafe;           // 4    how often a region wasn't safe (our name)
     std::vector<EECPAGTask> mDefenseTasks;          // 10   what scenarios have it do (our names)

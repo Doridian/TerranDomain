@@ -122,7 +122,3 @@ S32 EEInfluenceTable::FUN_004a0651(U32 player, const U2DRectangle<S32> &regions,
     return sum;
 }
 
-S32 EEInfluenceTable::FUN_004446ef(U32 player, const U2DPoint<S32> &tile)
-{
-    return FUN_00414bcb(player, GetRegion(tile.GetX(), tile.GetY()));
-}

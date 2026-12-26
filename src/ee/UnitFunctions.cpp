@@ -141,3 +141,46 @@ S32 FUN_0063617e(const GERectangle &area, std::vector<EEComplexUnit *> &units)
             tiles.push_back(U2DPoint<S32>(x, y));
     return FUN_00635861(tiles, units);
 }
+
+float FUN_0062d563(const U2DPoint<S32> &from, const U2DPoint<S32> &to)
+{
+    float y = (float)to.GetY() - (float)from.GetY();
+    float x = -((float)to.GetX() - (float)from.GetX());
+
+    return UMArcTan2(x, y);
+}
+
+void FUN_0062c8a6(std::vector<EEComplexUnit *> &units, GERectangle &bounds, S32 which)
+{
+    GE2DPoint tile(0.0f, 0.0f);
+
+    if (units.size() > 0) {
+        EEComplexUnit *first = units[0];
+
+        tile.SetX((float)first->mTileX);
+        tile.SetY((float)first->mTileY);
+        bounds.SetLeft(tile.GetX());
+        bounds.SetRight(tile.GetX());
+        bounds.SetBottom(tile.GetY());
+        bounds.SetTop(tile.GetY());
+        for (U32 i = 1; i < units.size(); i++) {
+            EEComplexUnit *unit = units[i];
+
+            bool isOne = true;
+
+            switch (which) {
+            case 1:
+                isOne = !unit->mClass->mCanEnter[1];
+                break;
+            case 2:
+                isOne = unit->mClass->mCanEnter[1];
+                break;
+            }
+            if (isOne) {
+                tile.SetX((float)unit->mTileX);
+                tile.SetY((float)unit->mTileY);
+                bounds.Extend(tile);
+            }
+        }
+    }
+}

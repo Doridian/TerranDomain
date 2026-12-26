@@ -424,7 +424,7 @@ public:
     S32 mLeadership;                            // 538
     S32 mMaxObjectsCarried;                     // 53c
     S32 mField_370;                             // 540  1 if it is 0 and it can attack
-    U32 mBuildTechCount;                        // 544
+    S32 mBuildTechCount;                        // 544
     S32 mField_1a8;                             // 548  ms
     S32 mField_1b0;                             // 54c
     S32 mField_338;                             // 550

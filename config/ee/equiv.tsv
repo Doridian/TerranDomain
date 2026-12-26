@@ -472,6 +472,7 @@
 0062462b	EEUnitClass::FUN_0062462b	tested	registers
 00624df8	EEUnitClass::FUN_00624df8	tested	registers and stack slots, and vector's operator[] called where ours has it inline; every call, test and store is there in the same order
 00625a31	EEUnitClass::FUN_00625a31	tested	inlining: the original calls vector's begin() and operator+, and with it other registers
+0062c8a6	FUN_0062c8a6	tested	inlining: the original calls the iterator's operator+ in the loop, ours reads the vector
 00465185	EECPBuildManager::FUN_00465185	tested	the product of the two reaches is fld, fld, fmulp in the original and fld, fmul with memory in ours; the rest is the same
 0046569c	EECPBuildManager::FUN_0046569c	emulated	scheduling: the push of the unit's class number and the load of the unit manager are the other way round before one call
 00466235	EECPBuildManager::FUN_00466235	emulated	stack slots: -2 minus the airport's size is worked out in its slot in the original, in a register in ours; same jumps, calls and stores in the same order
@@ -566,6 +567,38 @@
 00455442	FUN_00455442	tested	where the blocks of the default case are; otherwise the same instructions
 0045656e	EECPAttackGroup::FUN_0045656e	tested	one stack slot less in ours, and with it the places of the others
 00456d09	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075	tested	registers, one of them saved in the original only
+00459373	EECPASTargetStats::FUN_00459373	emulated	block order: where mWonders is counted, before the jump behind the others in the original
+00459478	EECPAttackSubGroup::EECPAttackSubGroup	tested	inlining: the original calls tree_base's constructor for the first two maps and reads mUnknownb98 once; the order of three stores
+00459980	EECPAttackSubGroup::FUN_00459980	emulated	registers: the way to mPersonnel in ecx in the original, in eax in ours
+00459add	EECPAttackSubGroup::FUN_00459add	emulated	the original has no frame pointer
+00459ca3	EECPAttackSubGroup::FUN_00459ca3	emulated	registers: the target in edi and the unit in esi in the original, the other way round in ours
+00459de3	EECPAttackSubGroup::FUN_00459de3	emulated	stack slots, and vector's begin inline or a call
+0045a11d	EECPAttackSubGroup::FUN_0045a11d	emulated	registers: the map is read before the point is stored in ours
+0045a524	EECPAttackSubGroup::FUN_0045a524	tested	the original keeps the tile in a register and the found units' loop counters elsewhere; stack slots and the order of stores of the same point
+0045ac36	EECPAttackSubGroup::FUN_0045ac36	emulated	registers: the unit in ecx in the original, in edx in ours
+0045ad9b	EECPAttackSubGroup::FUN_0045ad9b	tested	the order in which the two parts of the place become numbers, without an effect of its own
+0045af8c	EECPAttackSubGroup::FUN_0045af8c	emulated	the original stores the product and loads it again, which is the same float
+0045b231	EECPAttackSubGroup::FUN_0045b231	tested	registers: which one holds 0
+0045b4fb	EECPAttackSubGroup::FUN_0045b4fb	tested	the call of a vector's operator[] whose result nobody uses is before or after a push
+0045b826	EECPAttackSubGroup::FUN_0045b826	tested	registers and block order: which of the two units is pushed first in the listing
+0045b9bd	EECPAttackSubGroup::FUN_0045b9bd	tested	inlining: which of the reads of mUnits call the iterator's operator+ and which begin; block order
+0045bd56	EECPAttackSubGroup::FUN_0045bd56	tested	registers: the sight in ecx or edx
+0045bfc9	EECPAttackSubGroup::FUN_0045bfc9	tested	stack slots, and vector's begin inline or a call
+0045c44b	EECPAttackSubGroup::FUN_0045c44b	emulated	the original gets each unit's address before it reads it
+0045c5f0	EECPAttackSubGroup::FUN_0045c5f0	tested	stack slots, and in which register the best continent is kept
+0045c8ba	EECPAttackSubGroup::FUN_0045c8ba	emulated	the original stores begin() of its units and doesn't use it
+0045ca47	EECPAttackSubGroup::FUN_0045ca47	tested	the original has the map's end inline, ours calls it
+0045ccc3	EECPAttackSubGroup::FUN_0045ccc3	tested	stack slots and registers: the way it's split is in edi in the original; vector's size inline or a call
+0045cfea	EECPAttackSubGroup::FUN_0045cfea	tested	registers: how the new unit's place in the vector is computed
+0045d347	EECPAttackSubGroup::FUN_0045d347	emulated	stack slots, and the order in which the parts of a point are stored
+0045d663	EECPAttackSubGroup::FUN_0045d663	emulated	registers: the counter in ebx in the original, on the stack in ours
+0045da13	EECPAttackSubGroup::FUN_0045da13	tested	registers: the way to mPersonnel in ecx in the original, in eax in ours
+0045dc5c	EECPAttackSubGroup::FUN_0045dc5c	tested	stack slots of two numbers, and one goes through a register
+0045df96	EECPAttackSubGroup::FUN_0045df96	emulated	the constant 0.5 is loaded once in the original, with the graphics thread's 24 bits the same sum
+0045e0ff	EECPAttackSubGroup::FUN_0045e0ff	tested	registers: the way in edi and the offset in esi in the original, the other way round in ours
+0045e325	EECPAttackSubGroup::FUN_0045e325	emulated	stack slots, and vector's size inline or a call
+0045e6d1	EECPAttackSubGroup::FUN_0045e6d1	emulated	block order: where two of the states' blocks and the end are
+0045eae7	EECPAttackSubGroup::FUN_0045eae7	tested	the original gets each target's address before it reads it; registers
 006522c6	EEUIFMGMainGroup::FUN_006522c6	tested	registers: the order that is compared with 2, 50 and 12 is in ecx, in ours in eax
 00657ba4	EEUIFMGStatusButton::GetHelpString	read	registers: the original has this in edi and the imports of UResourceFile::GetString and UWideString in ebx and edi, ours the other way round; no other instruction differs. Not tested: it needs the technologies, the calamities and the hot keys; each game with the mouse over a button runs it
 006405bd	EEUIBUpgrade::GetHelpString	tested	registers: the original has this in esi and the unit in edi, ours the other way round; no other instruction differs

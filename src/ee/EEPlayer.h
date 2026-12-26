@@ -296,6 +296,7 @@ public:
         mUnknownab8[isReceived][resource - 2] += amount;
         mStatistics.FUN_0055dbcf(isReceived ? kStatisticTributeReceived : kStatisticTributePaid, amount);
     }
+    EEPlayer *GetAlly(U32 index) { return mAllies[index]; }         // (our name)
     void AddAlly(EEPlayer *player) { mAllies.push_back(player); }   // (our name)
     void FUN_0055bb7c(EEUnit *unknown9d8);                          // makes it mUnknown9dc
     S32 FUN_0055aaa8(U32 major, U32 minor, FSFile &file);           // saves all but what is the computer's

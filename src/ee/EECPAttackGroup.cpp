@@ -66,7 +66,7 @@ EECPAttackGroup::EECPAttackGroup(EECPAttackCommander *commander)
 EECPAttackGroup::~EECPAttackGroup()
 {
     for (S32 i = mSubGroups.size() - 1; i >= 0; i--) {
-        mSubGroups[i]->Slot30();
+        mSubGroups[i]->FUN_0045a1b0();
         mSubGroups[i]->Dereference();
     }
     mSubGroups.clear();
@@ -85,7 +85,7 @@ bool EECPAttackGroup::FUN_00453cf1(EECPPersonnelRequest *request, EEComplexUnit 
 
     for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
         if (mSubGroups[i]->mKind == kind) {
-            mSubGroups[i]->Slot40(tile, true, false);
+            mSubGroups[i]->FUN_0045a524(tile, true, false);
 
             float distance = unit->FUN_004446ae(tile.GetX(), tile.GetY());
 
@@ -96,7 +96,7 @@ bool EECPAttackGroup::FUN_00453cf1(EECPPersonnelRequest *request, EEComplexUnit 
         EECPAttackSubGroup *group = (*reached.begin()).second;
 
         isTaken = true;
-        group->Slot4(unit);
+        group->FUN_0045973a(unit);
     }
     return isTaken;
 }
@@ -120,7 +120,7 @@ bool EECPAttackGroup::FUN_00453e10(EEComplexUnit *unit)
     if (!unit->mClass->FUN_00404b37() || (unit->mClass->mTerrain & kUnitOnLand)) {
         for (i = mSubGroups.size() - 1; i >= 0; i--)
             if (mSubGroups[i]->mUnits.size() < kMostGuards && mSubGroups[i]->mKind == kind) {
-                mSubGroups[i]->Slot4(unit);
+                mSubGroups[i]->FUN_0045973a(unit);
                 return true;
             }
         task.mPlayer = mCommander->mPlayer->mCombatManager->mIntelligence->FUN_0047d99a(mCommander->mPlayer);
@@ -151,7 +151,7 @@ bool EECPAttackGroup::FUN_00453e10(EEComplexUnit *unit)
         if (group != NULL) {
             bool isWhole = true;
 
-            group->Slot4(unit);
+            group->FUN_0045973a(unit);
             mSubGroups.push_back(group);
             if (group->mKind == kSubGroupLand || group->mKind == kSubGroupHelicopter
                 || group->mKind == kSubGroupAntiMatterStorm) {
@@ -221,7 +221,7 @@ bool EECPAttackGroup::FUN_00453e10(EEComplexUnit *unit)
                 }
             }
             if (task.mUnknown30)
-                group->Slot14(task);
+                group->FUN_00459b93(task);
         }
     }
     return isTaken;
@@ -234,7 +234,7 @@ void EECPAttackGroup::FUN_004543bc(EECPAttackSubGroup *group)
     EECPILocation from;
 
     task.mPlayer = mTask.mPlayer;
-    group->Slot48(from);
+    group->FUN_0044e7cb(from);
     if (FUN_00455d09(group, from, place)) {
         task.mUnknown28 = 2;
         task.mLocation = place;
@@ -251,7 +251,7 @@ void EECPAttackGroup::FUN_004543bc(EECPAttackSubGroup *group)
         task.mLocation = group->mUnknowne4;
         task.mUnknown30 = true;
     }
-    group->Slot14(task);
+    group->FUN_00459b93(task);
 }
 
 void EECPAttackGroup::FUN_00454485(EECPAttackSubGroup *group)
@@ -261,17 +261,17 @@ void EECPAttackGroup::FUN_00454485(EECPAttackSubGroup *group)
     EECPAGTask task;
 
     task.mPlayer = mTask.mPlayer;
-    group->Slot48(from);
+    group->FUN_0044e7cb(from);
     if (group->mRole == kRoleAttack || group->mRole == kRoleNone) {
         if (FUN_00455ecf(group, from, place)) {
             group->mRole = kRoleAttack;
             task.mUnknown28 = 2;
             task.mLocation = place;
             task.mUnknown30 = true;
-            group->Slot14(task);
+            group->FUN_00459b93(task);
             U32 time = gPhysicsThread->mTime;
 
-            if (group->Slot134(time))
+            if (group->FUN_0045f1a3(time))
                 goto found;
             task.mUnknown30 = false;
         }
@@ -297,17 +297,17 @@ found:
     if (!given.mUnknown30) {
         task.mUnknown28 = 8;
         task.mLocation = group->mUnknowne4;
-        task.mUnknown30 = task.mLocation.FUN_0044e547();
+        task.mUnknown30 = task.mLocation.IsOnMap();
     }
     if (!task.mUnknown30) {
         task.mUnknown28 = 8;
 
-        EECPILocation here(group->SlotD4());
+        EECPILocation here(group->FUN_0045c904());
 
         task.mLocation = here;
         task.mUnknown30 = true;
     }
-    group->Slot14(task);
+    group->FUN_00459b93(task);
 }
 
 void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
@@ -348,7 +348,7 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
     SPEND4(units);
 
     task.mPlayer = mTask.mPlayer;
-    group->Slot48(from);
+    group->FUN_0044e7cb(from);
     isFound = FUN_00456069(group, from, place);
     if (isFound) {
         task.mUnknown28 = 2;
@@ -357,7 +357,7 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
     }
     // now and then one of the enemy's buildings, by the water they're on or by another
     if (!task.mUnknown30 && gPhysicsThread->FUN_004446a5() <= 0.25f) {
-        U16 continent = group->SlotB8();
+        U16 continent = group->FUN_0045c5f0();
 
         file->FUN_0047d11c(units, continent);
         if (units.size() > 0) {
@@ -396,7 +396,7 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
         }
     }
     if (!task.mUnknown30 && gPhysicsThread->FUN_004446a5() <= 1.0f) {
-        U16 continent = group->SlotB8();
+        U16 continent = group->FUN_0045c5f0();
         EECPCombatManager *manager = mCommander->mPlayer->mCombatManager;
 
         if (manager->mDefenseTasks.size() > 0) {
@@ -448,12 +448,12 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
     if (!given.mUnknown30) {
         task.mUnknown28 = 8;
 
-        EECPILocation here(group->SlotD4());
+        EECPILocation here(group->FUN_0045c904());
 
         task.mLocation = here;
         task.mUnknown30 = true;
     }
-    group->Slot14(task);
+    group->FUN_00459b93(task);
 }
 
 void EECPAttackGroup::FUN_00454b90(EEPlayer *player, bool isGone)
@@ -465,17 +465,17 @@ void EECPAttackGroup::FUN_00454b90(EEPlayer *player, bool isGone)
             for (at = mSubGroups.begin(); at != mSubGroups.end(); ++at) {
                 EECPAttackSubGroup *group = *at;
 
-                group->Slot11C();
+                group->FUN_0045df96();
                 FUN_00455c90(group);
-                group->Slot68();
-                group->Slot30();
+                group->FUN_0045b4fb();
+                group->FUN_0045a1b0();
                 group->Dereference();
             }
             mSubGroups.clear();
             mIsDone = true;
         } else {
             for (at = mSubGroups.begin(); at != mSubGroups.end(); ++at)
-                (*at)->Slot24(true);
+                (*at)->FUN_0045a01e(true);
         }
     }
 }
@@ -488,9 +488,9 @@ bool EECPAttackGroup::FUN_00454c08(EECPAttackSubGroup *group, EECPAttackSubGroup
         for (U32 i = 0; i < other->FUN_00409870(); i++) {
             EEComplexUnit *unit = other->FUN_00409883(i);
 
-            group->Slot4(unit);
+            group->FUN_0045973a(unit);
         }
-        other->Slot108();
+        other->FUN_0045eba5();
     }
     return isJoined;
 }
@@ -596,10 +596,10 @@ void EECPAttackGroup::FUN_00454c70(const EECPUnitSelectionGroup &units, std::vec
             group->mRole = kRoleAttack;
             break;
         }
-        group->Slot8((*at).second.first, (*at).second.second, units.mStrategy->mUnknown24, units.mStrategy->mUnknown20);
+        group->FUN_00459980((*at).second.first, (*at).second.second, units.mStrategy->mUnknown24, units.mStrategy->mUnknown20);
         groups.push_back(group);
-        if (group->SlotF0(task))
-            group->Slot14(task);
+        if (group->FUN_0045eb9b(task))
+            group->FUN_00459b93(task);
     }
 }
 
@@ -727,8 +727,8 @@ void EECPAttackGroup::FUN_00455790(EECPAttackSubGroup *group)
     at = std::find(mSubGroups.begin(), mSubGroups.end(), group);
     if (at != mSubGroups.end()) {
         mSubGroups.erase(at);
-        group->Slot68();
-        group->Slot30();
+        group->FUN_0045b4fb();
+        group->FUN_0045a1b0();
         group->Dereference();
     }
     if (!mIsDone)
@@ -740,7 +740,7 @@ EECPAttackSubGroup *EECPAttackGroup::FUN_00455834(EEComplexUnit *unit)
     EECPAttackSubGroup *group = NULL;
 
     for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
-        if (mSubGroups[i]->Slot8C(unit)) {
+        if (mSubGroups[i]->FUN_0045bc50(unit)) {
             group = mSubGroups[i];
             break;
         }
@@ -869,7 +869,7 @@ S32 EECPAttackGroup::FUN_00455a2f(U32 major, U32 minor, FSFile &file)
             group->Reference();
             group->Dereference();
             if (result == keseOK)
-                group->SlotF8(major, minor, file);          // whatever comes of it
+                group->FUN_0045cfea(major, minor, file);          // whatever comes of it
         }
         count = 0;
         result = file.Read(count);
@@ -955,7 +955,7 @@ bool EECPAttackGroup::FUN_00455ecf(EECPAttackSubGroup *group, const EECPILocatio
                     sorted.insert(std::make_pair(value, places[i]));
                 }
                 for (at = sorted.begin(); at != sorted.end(); ++at)
-                    if (group->SlotC8((*at).second)) {
+                    if (group->FUN_0045c8ba((*at).second)) {
                         place = (*at).second;
                         isFound = true;
                         break;
@@ -1002,9 +1002,9 @@ void EECPAttackGroup::FUN_00456154()
     S32 i;
 
     for (i = mSubGroups.size() - 1; i >= 0; i--) {
-        mSubGroups[i]->Slot104();
+        mSubGroups[i]->FUN_0045d624();
         if (mContinent != 0) {
-            continent = mSubGroups[i]->SlotB8();
+            continent = mSubGroups[i]->FUN_0045c5f0();
             if (continent != 0) {
                 at = counts.find(continent);
                 if (at != counts.end())
@@ -1041,20 +1041,20 @@ bool EECPAttackGroup::FUN_004562c0(EECPAGOrder *order, U32 time)
         FUN_00455790(order->mSubGroup);
         break;
     case kOrderState:
-        order->mSubGroup->SlotEC(order->mState, time);
+        order->mSubGroup->FUN_0045e6d1(order->mState, time);
         break;
     case kOrderJoin:
         if (order->mOther != NULL)
             FUN_00454c08(order->mSubGroup, order->mOther);
         break;
     case kOrderState1004:
-        order->mSubGroup->SlotEC(1004, time);
+        order->mSubGroup->FUN_0045e6d1(1004, time);
         break;
     case kOrderNewTask:
         FUN_004564fb(order->mSubGroup);
         break;
     case kOrderState6007:
-        order->mSubGroup->SlotEC(6007, time);
+        order->mSubGroup->FUN_0045e6d1(6007, time);
         break;
     }
     return true;
@@ -1067,7 +1067,7 @@ void EECPAttackGroup::FUN_00456379(EECPAGOrder *order)
     EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit(order->mUnit));
 
     if (unit != NULL)
-        order->mSubGroup->Slot130(unit);
+        order->mSubGroup->FUN_0045ef36(unit);
     if (order->mSubGroup->FUN_00409870() == 0)
         FUN_00455790(order->mSubGroup);
 }
@@ -1083,7 +1083,7 @@ S32 EECPAttackGroup::FUN_004563d1(U32 major, U32 minor)
 
         for (i = 0; i < mSubGroups.size(); i++)
             if (result == keseOK)
-                result = mSubGroups[i]->Slot110(major, minor);
+                result = mSubGroups[i]->FUN_0045da13(major, minor);
         for (i = 0; i < mOrders.size(); i++)
             if (result == keseOK)
                 result = mOrders[i].FUN_00441dde(major, minor, this);
@@ -1134,7 +1134,7 @@ S32 EECPAttackGroup::FUN_00456d76(U32 major, U32 minor, FSFile &file)
             if (result == keseOK)
                 result = file.Write(kind);
             if (result == keseOK)
-                result = mSubGroups[i]->Slot114(major, minor, file);
+                result = mSubGroups[i]->FUN_0045dc5c(major, minor, file);
         }
     count = mOrders.size();
     result = file.Write(count);
@@ -1223,7 +1223,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                                     units.mUnits.erase(units.mUnits.begin() + i);
                                 }
                             }
-                            made->Slot8(units.mClasses, onLand, 0, 0);
+                            made->FUN_00459980(units.mClasses, onLand, 0, 0);
                             transport->TransportSlot20(dynamic_cast<EECPASGLand *>(group));
                             mSubGroups.push_back(made);
                         } else {
@@ -1286,7 +1286,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                                 units.mUnits.erase(units.mUnits.begin() + i);
                             }
                         }
-                        made->Slot8(units.mClasses, onLand, water, 0);
+                        made->FUN_00459980(units.mClasses, onLand, water, 0);
                         transport->TransportSlot20(dynamic_cast<EECPASGLand *>(group));
                         mSubGroups.push_back(made);
                     }
@@ -1324,7 +1324,7 @@ void EECPAttackGroup::FUN_00456e92(EECPAttackSubGroup *group)
 
     if (group != NULL) {
         if (group->FUN_00409870() > 1) {
-            group->Slot94(units);
+            group->FUN_0045bfc9(units);
             if (units.size() > 0) {
                 switch (FUN_00455986(units[0]->mClass)) {
                 case kSubGroupLand:
@@ -1356,12 +1356,12 @@ void EECPAttackGroup::FUN_00456e92(EECPAttackSubGroup *group)
                     break;
                 }
                 if (other != NULL) {
-                    group->Slot5C(other, units);
+                    group->FUN_0045b231(other, units);
                     if (other->FUN_00409870() != 0) {
                         mSubGroups.push_back(other);
                     } else {
                         FUN_00455c90(other);
-                        other->Slot30();
+                        other->FUN_0045a1b0();
                         other->Dereference();
                         other = NULL;
                     }
@@ -1378,7 +1378,7 @@ bool EECPAttackGroup::FUN_004570a3(EEComplexUnit *old, EEComplexUnit *unit)
     bool isIn = false;
 
     for (S32 i = mSubGroups.size() - 1; i >= 0; i--) {
-        isIn = mSubGroups[i]->Slot128(old, unit);
+        isIn = mSubGroups[i]->FUN_0045edac(old, unit);
         if (isIn)
             break;
     }
@@ -1392,7 +1392,7 @@ bool EECPAttackGroup::FUN_004570e5(EEUnit *unit)
     bool isIn = false;
 
     for (S32 i = mSubGroups.size() - 1; i >= 0; i--) {
-        isIn = mSubGroups[i]->Slot130(leaving);
+        isIn = mSubGroups[i]->FUN_0045ef36(leaving);
         if (isIn && mSubGroups[i]->FUN_00409870() == 0) {
             order.mKind = kOrderRemove;
             order.FUN_00441f22(mSubGroups[i]);
@@ -1408,7 +1408,7 @@ void EECPAttackGroup::FUN_0045717d(U32 time)
 {
     for (S32 i = mSubGroups.size() - 1; i >= 0; i--)
         if (mSubGroups[i]->mNextUpdate <= time)
-            mSubGroups[i]->Slot168(time);
+            mSubGroups[i]->FUN_0045eb89(time);
     while (!mOrders.empty()) {
         if (mOrders.front().mIsSet)
             FUN_004562c0(&mOrders.front(), time);

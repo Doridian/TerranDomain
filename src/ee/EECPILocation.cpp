@@ -219,3 +219,8 @@ EECPILocation &EECPILocation::operator=(const EECPILocation &other)
     mPlayer = other.mPlayer;
     return *this;
 }
+
+bool EECPILocation::FUN_0044e547() const
+{
+    return EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(mTile) != NULL;
+}
