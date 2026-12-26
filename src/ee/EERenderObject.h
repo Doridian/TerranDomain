@@ -92,7 +92,7 @@ struct RenderUnit {
     U32 mID;                                        // 138 the unit's
     U32 mPlayer;                                    // 13c its number
     U32 mMorale;                                    // 140 how strong the effect on it is
-    bool mUnknown144;                               // 144
+    bool mCanBeThere;                               // 144 of a building being placed
     bool mIsRemembered;                             // 145 what's remembered of it
     bool mHasTint;                                  // 146
     bool mIsGate;                                   // 147 a part that opens
@@ -119,12 +119,14 @@ struct RenderSimpleObject {
 
 ASSERT_SIZE(RenderSimpleObject, 0x3c);
 
+const S32 kPlacedTiles = 12;                        // EEGhostUnit's kGhostTiles
+
 // A building that the player is placing, before it's there
 struct RenderPlacedBuilding : public RenderUnit {
-    float mUnknown148[144];                         // 148 of each of its tiles
-    bool mUnknown388[144];                          // 388
-    S32 mUnknown418;                                // 418
-    S32 mUnknown41c;                                // 41c
+    float mHeights[kPlacedTiles][kPlacedTiles];     // 148 the ground's, at the corners of its tiles
+    bool mIsFree[kPlacedTiles][kPlacedTiles];       // 388 each tile
+    S32 mTileX;                                     // 418
+    S32 mTileY;                                     // 41c
 };
 
 ASSERT_SIZE(RenderPlacedBuilding, 0x420);

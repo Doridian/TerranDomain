@@ -645,7 +645,7 @@ void EERenderObject::FUN_00501c29()
             building.mBuildingSite = NULL;
             building.mIsRemembered = false;
             building.mScale = ghost->FUN_00506227();
-            building.mUnknown144 = ghost->mCanBeThere;
+            building.mCanBeThere = ghost->mCanBeThere;
             building.mType = ghost->mClass->mClassType;
             building.mSize = ghost->mClass->mField_194;
             building.mPlayerColor = ghost->mPlayer->mColor;
@@ -653,10 +653,10 @@ void EERenderObject::FUN_00501c29()
             building.mType = ghost->mClass->mClassType;
             building.mHasTint = false;
             building.mIsGate = false;
-            building.mUnknown418 = ghost->mTileX;
-            building.mUnknown41c = ghost->mTileY;
-            memcpy(building.mUnknown388, ghost->mIsFree, sizeof(ghost->mIsFree));
-            memcpy(building.mUnknown148, ghost->mHeights, sizeof(ghost->mHeights));
+            building.mTileX = ghost->mTileX;
+            building.mTileY = ghost->mTileY;
+            memcpy(building.mIsFree, ghost->mIsFree, sizeof(ghost->mIsFree));
+            memcpy(building.mHeights, ghost->mHeights, sizeof(ghost->mHeights));
             building.mTransform = ghost->mLocation;
             building.mTransform.SetZ(building.mTransform.GetZ() + 0.001f);
             DAT_008d2cb8.mPlacedBuildings.push_back(building);

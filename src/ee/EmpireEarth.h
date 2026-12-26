@@ -118,6 +118,9 @@ extern UString DAT_00913a58;                   // the name of the interface's th
 extern GEFont *gFontArial10;
 extern GEFont *gFontArial12;
 extern GEFont *gFontArial14;
+extern GEFont *gFontTahoma9;
+extern GEFont *gFontTahoma12;
+extern GEFont *gFontTahoma16;
 extern U32 DAT_00919428;                       // the screen
 extern bool DAT_00941444;                       // whether the building that the player is placing is shown
 extern EEUserInterface *gUserInterfaceThread;

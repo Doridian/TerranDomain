@@ -2,16 +2,25 @@
 
 #include "../lle/GELine.h"
 #include "../lle/GEMaterial.h"
+#include "../lle/ErrorSystem.h"
 #include "../lle/GEModel.h"
+#include "../lle/GEModelManager.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GERhombus.h"
+#include "../lle/GEText.h"
 #include "../lle/GETexture.h"
+#include "../lle/GETextureManager.h"
 #include "../lle/GEWindow.h"
 #include "EEGraphicObject.h"
+#include "EEROUserInterface.h"
+#include "EEUIFScenarioEditor.h"
+#include "EEUIManager.h"
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "MinMax.h"
+
+#define EE_FILE "C:\\sssi development\\Empire Earth\\Graphics Thread\\EEROUnits.cpp"
 
 // Those that are macros are immediates in the original's code or worked out by the compiler.
 const U32 kUnitWaypoint = 260;                      // the index in dbobjects
@@ -23,6 +32,12 @@ const float kSolidOpacity = 0.6f;                   // from there on it hides wh
 const float kTransparentLight = 0.59f;              // of what's transparent without modulated alpha
 const float kBarBright = 0.75f;                     // so far a bar goes from its color to bright
 const float kCircleMargin = 0.3f;
+const float kInterfaceSide = 0.1806640625f;          // shares of the window that the interface takes,
+const float kInterfaceTop = 0.7135416865348816f;    // and where it begins
+const float kPlacedTintShare = 0.6f;
+const U32 kGridLineCount = 64;                      // that are drawn at once
+#define kPi 3.1415927f
+#define kTwoPi 6.2831855f
 #define kBarWidth (1.0f / 1024.0f)                  // the bars' sizes, by the window's
 #define kBarHeight (1.0f / 768.0f)
 
@@ -41,6 +56,7 @@ GEColor DAT_00912c68(1.0f, 1.0f, 1.0f);
 
 // up to which radius the first two circles are for
 float DAT_008a8194[2] = { 0.75f, 1.5f };
+float DAT_008a81a0[kCircleModelCount] = { 0.08f, 0.05f, 0.025f };   // how thick they are drawn, of their diameter
 U32 DAT_008a81ac = 24;                              // the bars' width in pixels,
 float DAT_008a81b0 = 2.0f;                          // height
 float DAT_008a81b4 = 5.0f;                          // and distance
@@ -223,6 +239,189 @@ void EEROUnits::FUN_00509fdd(RenderUnit &unit, const GEColor &color, const GECol
         sBGBar->SetRectangle(otherRectangle);
         sBGBar->SetColorPerVertex(DAT_00912c88, restColor, restColor, restColor);
         DAT_00919794->Draw(sBGBar, screen);
+    }
+}
+
+void EEROUnits::FUN_0050a4a1(RenderPlacedBuilding &building)
+{
+    GETextureCoordinate end;
+    GETextureCoordinate start;
+    GE3DPoint place;
+    GE2DPoint corner;
+    GERFogAttributes fogAttributes;
+    U32 screen = DAT_00919428;
+    S32 size = building.mSize;
+    S32 tileX = building.mTileX;
+    U32 lineCount = 0;
+    S32 tileY = building.mTileY;
+    bool isEdgeAlongX[kPlacedTiles][kPlacedTiles];  // of what can't be built on
+    bool isEdgeAlongY[kPlacedTiles][kPlacedTiles];
+    S32 row;
+    S32 column;
+    float x;
+    float y;
+
+    memset(isEdgeAlongX, 0, sizeof(isEdgeAlongX));
+    memset(isEdgeAlongY, 0, sizeof(isEdgeAlongY));
+    building.mOpacity = 1.0f;
+    if (building.mScale != 0.0f) {
+        DAT_00919794->SetShadingColorSource(kShadingColorMaterial, DAT_00919428);
+        FUN_00504ba4();
+        if (building.mCanBeThere) {
+            FUN_0050b4ac(building);
+        } else {
+            // red by fog, as a unit's tint is made
+            GE3DPoint seen;
+            GE3DPoint center;
+            U32 fog = DAT_00919794->GetFog(screen);
+
+            DAT_00919794->GetFogAttributes(fogAttributes, screen);
+            building.mTransform.Apply(building.mGraphic->mModels[building.mAnimation]->GetCenterPoint(), center);
+            DAT_008d2768.GetCameraInverse().Apply(center, seen);
+
+            float fogStart = seen.GetY() - kFogDepth * kPlacedTintShare;
+            float fogEnd = fogStart + kFogDepth;
+
+            DAT_00919794->SetFog(1, screen);
+            DAT_00919794->SetFogColor(GEColor(1.0f, 0.0f, 0.0f), screen);
+            DAT_00919794->SetFogRange(fogStart, fogEnd, screen);
+            FUN_0050b4ac(building);
+            DAT_00919794->SetFog(fog, screen);
+            DAT_00919794->SetFogType(fogAttributes.mType, screen);
+            DAT_00919794->SetFogColor(fogAttributes.mColor, screen);
+            DAT_00919794->SetFogRange(fogAttributes.mStart, fogAttributes.mEnd, screen);
+        }
+    }
+    if (building.mClass->Slot54()) {
+        FUN_0050496b();
+        FUN_0050486a();
+        DAT_00919794->SetShadingColorSource(kShadingColorVertex, DAT_00919428);
+        DAT_008d2768.SetDepthRange(0.0f, 0.0f);
+        DAT_00919794->SetViewport(DAT_008d2768, screen);
+        DAT_00919794->SetZBuffer(kZBufferTest, screen);
+        DAT_00919794->SetZCompare(kCompareLess, screen);
+
+        float half;
+
+        if (size % 2 == 0)
+            half = size * 0.5f;
+        else
+            half = (size - 1) * 0.5f;
+
+        float left = tileX - half;
+        float top = tileY - half;
+
+        // the dots move with the waves
+        start.SetU(DAT_008d2b90);
+        end.SetU(DAT_008d2b90 + 3.0f);
+        for (row = 0; row <= size; row++) {
+            for (column = 0; column <= size; column++) {
+                if ((row == 0 || row == size) && column != size) {
+                    DAT_00912cc8[lineCount].SetTextureCoordinates(start, end);
+                    DAT_00912cc8[lineCount].SetColor(DAT_00912cb8);
+                    x = column + left;
+                    place.SetX(x);
+                    y = row + top;
+                    place.SetY(y);
+                    place.SetZ(building.mHeights[column][row]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetStartPoint(corner);
+                    place.SetX(x + 1.0f);
+                    place.SetY(y);
+                    place.SetZ(building.mHeights[column + 1][row]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetEndPoint(corner);
+                    lineCount++;
+                    if (lineCount == kGridLineCount) {
+                        DAT_00919794->Draw(DAT_00912cc8, lineCount, screen);
+                        lineCount = 0;
+                    }
+                }
+                if ((column == 0 || column == size) && row != size) {
+                    DAT_00912cc8[lineCount].SetTextureCoordinates(start, end);
+                    DAT_00912cc8[lineCount].SetColor(DAT_00912cb8);
+                    x = column + left;
+                    place.SetX(x);
+                    y = row + top;
+                    place.SetY(y);
+                    place.SetZ(building.mHeights[column][row]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetStartPoint(corner);
+                    place.SetX(x);
+                    place.SetY(y + 1.0f);
+                    place.SetZ(building.mHeights[column][row + 1]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetEndPoint(corner);
+                    lineCount++;
+                    if (lineCount == kGridLineCount) {
+                        DAT_00919794->Draw(DAT_00912cc8, lineCount, screen);
+                        lineCount = 0;
+                    }
+                }
+            }
+        }
+        for (row = 0; row < size; row++) {
+            for (column = 0; column < size; column++) {
+                if (!building.mIsFree[column][row]) {
+                    isEdgeAlongX[column][row] ^= 1;
+                    isEdgeAlongX[column][row + 1] ^= 1;
+                    isEdgeAlongY[column][row] ^= 1;
+                    isEdgeAlongY[column + 1][row] ^= 1;
+                }
+            }
+        }
+        for (row = 0; row <= size; row++) {
+            for (column = 0; column <= size; column++) {
+                if (isEdgeAlongX[column][row] && column != size) {
+                    DAT_00912cc8[lineCount].SetTextureCoordinates(start, end);
+                    DAT_00912cc8[lineCount].SetColor(DAT_00912ca8);
+                    x = column + left;
+                    place.SetX(x);
+                    y = row + top;
+                    place.SetY(y);
+                    place.SetZ(building.mHeights[column][row]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetStartPoint(corner);
+                    place.SetX(x + 1.0f);
+                    place.SetY(y);
+                    place.SetZ(building.mHeights[column + 1][row]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetEndPoint(corner);
+                    lineCount++;
+                    if (lineCount == kGridLineCount) {
+                        DAT_00919794->Draw(DAT_00912cc8, lineCount, screen);
+                        lineCount = 0;
+                    }
+                }
+                if (isEdgeAlongY[column][row] && row != size) {
+                    DAT_00912cc8[lineCount].SetTextureCoordinates(start, end);
+                    DAT_00912cc8[lineCount].SetColor(DAT_00912ca8);
+                    x = column + left;
+                    place.SetX(x);
+                    y = row + top;
+                    place.SetY(y);
+                    place.SetZ(building.mHeights[column][row]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetStartPoint(corner);
+                    place.SetX(x);
+                    place.SetY(y + 1.0f);
+                    place.SetZ(building.mHeights[column][row + 1]);
+                    FUN_0050dd81(place, corner);
+                    DAT_00912cc8[lineCount].SetEndPoint(corner);
+                    lineCount++;
+                    if (lineCount == kGridLineCount) {
+                        DAT_00919794->Draw(DAT_00912cc8, lineCount, screen);
+                        lineCount = 0;
+                    }
+                }
+            }
+        }
+        if (lineCount > 0)
+            DAT_00919794->Draw(DAT_00912cc8, lineCount, screen);
+        DAT_008d2768.SetDepthRange(0.0f, 1.0f);
+        DAT_00919794->SetViewport(DAT_008d2768, screen);
+        DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
+        DAT_00919794->SetZCompare(kCompareLessEqual, screen);
     }
 }
 
@@ -644,6 +843,419 @@ void EEROUnits::FUN_00508390()
         EEEffect::FUN_004f8c2b();
     }
     DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, DAT_00919428);
+}
+
+void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
+{
+    GE2DPoint corner;
+    GE3DPoint place;
+    GERectangle view;                               // above the interface
+    GERectangle between;                            // and between its left and right parts
+    GEText text(gFontTahoma9);
+    GE3DPoint point;
+    UWideString name;
+    U32 width = DAT_009197a4->GetWidth();
+    U32 height = DAT_009197a4->GetHeight();
+    float right = width;
+    float side = right * kInterfaceSide;
+    float bottom = height * kInterfaceTop;
+
+    view = DAT_008d2768.GetViewRectangle();
+    if (!DAT_0091986c) {
+        between = view;
+        between.SetTop(bottom);
+        if (EEROUserInterface::DAT_00912ff0)
+            between.SetLeft(side);
+        between.SetRight(right - side);
+        view.SetBottom(bottom);
+    }
+    text.SetFgColor(GEColor(1.0f, 1.0f, 1.0f));
+    text.SetIsTransparent(true);
+    text.SetAlignment(kTextCentered);
+    if (width >= 1600)
+        text.SetFont(gFontTahoma16);
+    else if (width >= 1280)
+        text.SetFont(gFontTahoma12);
+    for (U32 i = 0; i < count; i++) {
+        if (units[i].mState != 0) {
+            name = units[i].mName;
+            if (name != "" && name[0] == ' ') {
+                text.SetText(name);
+                place.SetX(units[i].mTransform.GetX());
+                place.SetY(units[i].mTransform.GetY());
+                place.SetZ(units[i].mTransform.GetZ());
+                FUN_0050dd81(place, corner);
+                text.SetLocation(corner);
+                if (!DAT_0091986c) {
+                    float height = text.GetTextExtent().GetHeight();
+
+                    if (corner.GetY() + height < bottom) {
+                        gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                    } else {
+                        if (corner.GetY() - height <= bottom)
+                            gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                        gUIManager->mUnknown12c->DrawClippedText(between, &text, NULL);
+                    }
+                } else {
+                    gUIManager->mUnknown130->DrawClippedText(view, &text, NULL);
+                }
+            } else if (DAT_009128a4 == &units[i]) {
+                sprintf(name, "%s", (const char *)DAT_00912890);
+                text.SetText(name);
+                place.SetX(units[i].mGraphic->mStatusBarPoint.GetX() * units[i].mScale);
+                place.SetY(units[i].mGraphic->mStatusBarPoint.GetY() * units[i].mScale);
+                place.SetZ(units[i].mGraphic->mStatusBarPoint.GetZ() * units[i].mScale);
+                units[i].mTransform.Apply(place, point);
+                FUN_0050dd81(point, corner);
+                // over its bars
+                corner.SetY(corner.GetY() - units[i].mHealth.size() * 5.0f - 10.0f);
+                text.SetLocation(corner);
+                text.SetFgColor(units[i].mPlayerColor);
+                if (!DAT_0091986c) {
+                    float height = text.GetTextExtent().GetHeight();
+
+                    if (corner.GetY() + height < bottom) {
+                        gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                    } else {
+                        if (corner.GetY() - height <= bottom)
+                            gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
+                        gUIManager->mUnknown12c->DrawClippedText(between, &text, NULL);
+                    }
+                } else {
+                    gUIManager->mUnknown130->DrawClippedText(view, &text, NULL);
+                }
+            }
+        }
+    }
+}
+
+void EEROUnits::FUN_0050c1a2()
+{
+    GETransformation transformation;
+    GETextureDescription description;
+
+    description.mMipLevelsToDrop = 0;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mPixelDepth = 16;
+    description.mVolatility = 1;
+    description.mHasAlpha = true;
+    description.mCreateMIPMaps = true;
+
+    GE3DPoint point;
+    GE3DPoint turned;
+    GE3DPoint outer;
+    GE3DPoint inner;
+    GETextureCoordinate start;
+    GETextureCoordinate end(3.0f, 0.0f);
+    UString name;
+    U32 sides;
+    U32 vertex;
+    S32 i;
+    U32 j;
+
+    sBGBar = new GERhombus;
+    sFGBar = new GERhombus;
+    ES_VERIFY_AT(EE_FILE, 1782, sBGBar != NULL);
+    ES_VERIFY_AT(EE_FILE, 1783, sFGBar != NULL);
+    description.mPixelDepth = 16;
+    description.mHasAlpha = false;
+    description.mCreateMIPMaps = false;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    name = "textures\\DottedLine";
+    DAT_00912cc4 = gTextureManager->LoadTexture(name, description);
+    DAT_00912cc4->Reference();
+    DAT_00912cc4->SetStageAlphaMode(kStageModulate, kAllStages);
+    DAT_00912cc4->SetStageColorMode(kStageModulate, kAllStages);
+    DAT_00912cc4->SetStageMinFilterMode(kFilterPoint, kAllStages);
+    DAT_00912cc4->SetStageMagFilterMode(kFilterPoint, kAllStages);
+    DAT_00912cc4->SetStageMipFilterMode(kFilterPoint, kAllStages);
+    DAT_00912cc4->SetStageMipMapBias(0.0f, kAllStages);
+    DAT_00912cc4->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
+    description.mPixelDepth = 16;
+    description.mHasAlpha = true;
+    description.mCreateMIPMaps = true;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    name = "textures\\UnitCommandConfirmation";
+    DAT_00912d30 = gTextureManager->LoadTexture(name, description);
+    DAT_00912d30->Reference();
+    DAT_00912d30->SetStageAlphaMode(kStageModulate, kAllStages);
+    DAT_00912d30->SetStageColorMode(kStageModulate, kAllStages);
+    DAT_00912d30->SetStageMinFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d30->SetStageMagFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d30->SetStageMipFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d30->SetStageMipMapBias(-1.0f, kAllStages);
+    DAT_00912d30->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
+    name = "textures\\PathCommandConfirmation";
+    DAT_00912d34 = gTextureManager->LoadTexture(name, description);
+    DAT_00912d34->Reference();
+    DAT_00912d34->SetStageAlphaMode(kStageModulate, kAllStages);
+    DAT_00912d34->SetStageColorMode(kStageModulate, kAllStages);
+    DAT_00912d34->SetStageMinFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d34->SetStageMagFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d34->SetStageMipFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d34->SetStageMipMapBias(-1.0f, kAllStages);
+    DAT_00912d34->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
+    name = "textures\\ClickCommandConfirmation";
+    DAT_00912d38 = gTextureManager->LoadTexture(name, description);
+    DAT_00912d38->Reference();
+    DAT_00912d38->SetStageAlphaMode(kStageModulate, kAllStages);
+    DAT_00912d38->SetStageColorMode(kStageModulate, kAllStages);
+    DAT_00912d38->SetStageMinFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d38->SetStageMagFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d38->SetStageMipFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d38->SetStageMipMapBias(-1.0f, kAllStages);
+    DAT_00912d38->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
+    DAT_00912cc8 = new GELine[kGridLineCount];
+    for (i = 0; i < (S32)kGridLineCount; i++) {
+        DAT_00912cc8[i].SetColor(DAT_00912cb8);
+        DAT_00912cc8[i].SetTexture(DAT_00912cc4, DAT_00919428);
+        DAT_00912cc8[i].SetTextureCoordinates(start, end);
+    }
+    name = "textures\\UnitSelection";
+    DAT_00912d50 = gTextureManager->LoadTexture(name, description);
+    DAT_00912d50->Reference();
+    DAT_00912d50->SetStageAlphaMode(kStageModulate, kAllStages);
+    DAT_00912d50->SetStageColorMode(kStageModulate, kAllStages);
+    DAT_00912d50->SetStageMinFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d50->SetStageMagFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d50->SetStageMipFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d50->SetStageMipMapBias(-1.0f, kAllStages);
+    DAT_00912d50->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
+    name = "textures\\UnitAreaEffectCircle";
+    DAT_00912d54 = gTextureManager->LoadTexture(name, description);
+    DAT_00912d54->Reference();
+    DAT_00912d54->SetStageAlphaMode(kStageModulate, kAllStages);
+    DAT_00912d54->SetStageColorMode(kStageModulate, kAllStages);
+    DAT_00912d54->SetStageMinFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d54->SetStageMagFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d54->SetStageMipFilterMode(kFilterLinear, kAllStages);
+    DAT_00912d54->SetStageMipMapBias(-1.0f, kAllStages);
+    DAT_00912d54->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
+    // the ring of morale: seven triangles around the middle, and one of three
+    {
+        UString modelName("area effect");
+
+        DAT_00912d40 = gModelManager->CreateModel(10, 26, 1, 0, 1, 0, modelName, kVertexArrayColored);
+    }
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 0);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 3);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 6);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 9);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 12);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 15);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 18);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 25);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 22);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.0f, 0.0f, 0.0f), 23);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.5f, 0.0f, 0.0f), 19);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(0.5f, 0.0f, 0.0f), 24);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(-0.5f, 0.0f, 0.0f), 17);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(GE3DPoint(-0.5f, 0.0f, 0.0f), 21);
+    point.SetX(0.5f);
+    point.SetY(0.0f);
+    point.SetZ(0.0f);
+    transformation.Revolve(-kPi / 7.0f, 0.0f, 0.0f);
+    transformation.Apply(point, turned);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 13);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 20);
+    transformation.Revolve(-kPi / 7.0f, 0.0f, 0.0f);
+    transformation.Apply(point, turned);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 7);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 14);
+    transformation.Revolve(-kPi / 7.0f, 0.0f, 0.0f);
+    transformation.Apply(point, turned);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 1);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 8);
+    transformation.Revolve(-kPi / 7.0f, 0.0f, 0.0f);
+    transformation.Apply(point, turned);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 2);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 4);
+    transformation.Revolve(-kPi / 7.0f, 0.0f, 0.0f);
+    transformation.Apply(point, turned);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 5);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 10);
+    transformation.Revolve(-kPi / 7.0f, 0.0f, 0.0f);
+    transformation.Apply(point, turned);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 11);
+    DAT_00912d40->GetVertexArray(0)->SetPoint(turned, 16);
+    for (j = 0; j < 26; j++) {
+        DAT_00912d40->GetVertexArray(0)->GetPoint(point, j);
+        DAT_00912d40->GetVertexArray(0)->SetTextureCoordinate(
+            GETextureCoordinate(point.GetX() + 0.5f, -(point.GetY() - 0.5f)), j);
+    }
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(0, 0);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(0, 1);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(0, 2);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(1, 3);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(1, 4);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(1, 5);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(2, 6);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(2, 7);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(2, 8);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(3, 9);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(3, 10);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(3, 11);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(4, 12);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(4, 13);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(4, 14);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(5, 15);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(5, 16);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(5, 17);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(6, 18);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(6, 19);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(6, 20);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(7, 21);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(7, 22);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(7, 25);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(8, 25);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(8, 22);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(8, 23);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex1(9, 25);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex2(9, 23);
+    DAT_00912d40->GetPolygonArray(0)->SetVertexIndex3(9, 24);
+    for (j = 0; j < 26; j++) {
+        DAT_00912d40->GetVertexArray(0)->SetColor(DAT_00912d10, j);
+        DAT_00912d40->GetVertexArray(0)->SetOpacity(1.0f, j);
+    }
+    DAT_00912d40->GetMaterial(0)->SetPolygonStartingIndex(0, 0);
+    DAT_00912d40->GetMaterial(0)->SetPolygonRangeLength(10, 0);
+    DAT_00912d40->GetMaterial(0)->SetVertexStartingIndex(0);
+    DAT_00912d40->GetMaterial(0)->SetVertexRangeLength(26);
+    DAT_00912d40->GetMaterial(0)->SetTexture(DAT_00912d54, DAT_00919428);
+    DAT_00912d40->ComputeModelNormals();
+    DAT_00912d40->ComputeBoundingVolumes();
+    if (DAT_00919418 == 0)
+        sides = 6;
+    else
+        sides = DAT_00919418 == 1 ? 8 : 10;
+
+    float angle = kTwoPi / sides;
+
+    for (i = 0; i < (S32)kCircleModelCount; i++) {
+        {
+            UString modelName("unit selection");
+
+            DAT_00912d44[i] = gModelManager->CreateModel(sides * 2, sides * 2, 1, 0, 1, 0, modelName,
+                                                         kVertexArrayColored);
+        }
+        outer.SetX(0.0f);
+        outer.SetY(0.5f);
+        outer.SetZ(0.0f);
+        inner = GE3DPoint(0.0f, 0.5f - DAT_008a81a0[i], 0.0f);
+        DAT_00912d44[i]->GetVertexArray(0)->SetPoint(outer, 0);
+        DAT_00912d44[i]->GetVertexArray(0)->SetPoint(inner, 1);
+        DAT_00912d44[i]->GetVertexArray(0)->SetTextureCoordinate(GETextureCoordinate(0.5f, 0.0f), 0);
+        DAT_00912d44[i]->GetVertexArray(0)->SetTextureCoordinate(GETextureCoordinate(0.5f, 1.0f), 1);
+        transformation.MakeIdentity();
+
+        U32 vertexCount = sides * 2;
+
+        vertex = 2;
+        for (j = 1; j < sides; j++) {
+            transformation.Revolve(angle, 0.0f, 0.0f);
+            transformation.Apply(outer, turned);
+            DAT_00912d44[i]->GetVertexArray(0)->SetPoint(turned, vertex);
+            DAT_00912d44[i]->GetVertexArray(0)->SetTextureCoordinate(GETextureCoordinate(0.5f, 0.0f), vertex);
+            vertex++;
+            transformation.Apply(inner, turned);
+            DAT_00912d44[i]->GetVertexArray(0)->SetPoint(turned, vertex);
+            DAT_00912d44[i]->GetVertexArray(0)->SetTextureCoordinate(GETextureCoordinate(0.5f, 1.0f), vertex);
+            vertex++;
+        }
+        j = 0;
+        vertex = 0;
+        while (j < vertexCount - 2) {
+            DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex1(j, vertex);
+            DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex2(j, vertex + 2);
+            DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex3(j, vertex + 1);
+            j++;
+            DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex1(j, vertex + 1);
+            DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex2(j, vertex + 2);
+            DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex3(j, vertex + 3);
+            j++;
+            vertex += 2;
+        }
+        DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex1(j, vertex);
+        DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex2(j, 0);
+        DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex3(j, vertex + 1);
+        j++;
+        DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex1(j, vertex + 1);
+        DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex2(j, 0);
+        DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex3(j, 1);
+        if (DAT_00919418 == 0) {
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 0);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 1);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 2);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 3);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 4);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 5);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 6);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 7);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 8);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 9);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 10);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 11);
+            for (j = 0; j < 12; j++)
+                DAT_00912d44[i]->GetVertexArray(0)->SetOpacity(1.0f, j);
+        } else if (DAT_00919418 == 1) {
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 0);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 1);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 2);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 3);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 4);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 5);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 6);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 7);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 8);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 9);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 10);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 11);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 12);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 13);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 14);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 15);
+            for (j = 0; j < 16; j++)
+                DAT_00912d44[i]->GetVertexArray(0)->SetOpacity(1.0f, j);
+        } else {
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 0);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 1);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 2);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 3);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 4);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 5);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 6);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 7);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 8);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 9);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 10);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 11);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 12);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 13);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 14);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 15);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 16);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 17);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 18);
+            DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 19);
+            for (j = 0; j < 20; j++)
+                DAT_00912d44[i]->GetVertexArray(0)->SetOpacity(1.0f, j);
+        }
+        DAT_00912d44[i]->GetMaterial(0)->SetPolygonStartingIndex(0, 0);
+        DAT_00912d44[i]->GetMaterial(0)->SetPolygonRangeLength(vertexCount, 0);
+        DAT_00912d44[i]->GetMaterial(0)->SetVertexStartingIndex(0);
+        DAT_00912d44[i]->GetMaterial(0)->SetVertexRangeLength(vertexCount);
+        DAT_00912d44[i]->GetMaterial(0)->SetTexture(DAT_00912d50, DAT_00919428);
+        DAT_00912d44[i]->ComputeModelNormals();
+        DAT_00912d44[i]->ComputeBoundingVolumes();
+    }
 }
 
 void EEROUnits::FUN_0050dc3a()
