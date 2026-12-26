@@ -847,7 +847,7 @@ DIFFTEST(ContagionNear, "EEContagionHelper::FUN_004aeba5")
     void (EEContagionHelper::*find)(float, EEComplexUnit *, std::vector<EEComplexUnit *> &);
     static Made<EEContagionHelper> sHelper;
     t.Function(find);
-    Replace(t, "?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAny@@_N@Z",
+    Replace(t, "?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAnyUnit@@_N@Z",
             (void *)UnitsOnTiles);
     while (t.Case(3000)) {
         MakeCalamity(t);

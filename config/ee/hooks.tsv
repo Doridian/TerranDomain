@@ -1,14 +1,14 @@
-0040164c	EEAAddChatMessage::FUN_0040164c	match	
-00401743	EEABootClientFromCanceledGame::FUN_0040164c	match	
-004017e3	EEABuild::FUN_004017e3	match	
-004018c7	EEABuild::FUN_004018c7	match	
-00401934	EEABuild::FUN_00401934	match	
 # The functions the hook DLL replaces with ours (docs/HOOK.md), sorted by address.
 # make hook writes this file from what src/ee/ defines and make match finds. By hand:
 # only the status fix, and its note.
 # Columns: address	name	status	note
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
+0040164c	EEAAddChatMessage::FUN_0040164c	match	
+00401743	EEABootClientFromCanceledGame::FUN_0040164c	match	
+004017e3	EEABuild::FUN_004017e3	match	
+004018c7	EEABuild::FUN_004018c7	match	
+00401934	EEABuild::FUN_00401934	match	
 004019a1	EETechTree::FUN_004019a1	match	
 00401a2e	EEMessage::GetIsAvailableToSend	match	
 00401af4	EEAction::`scalar deleting dtor'	match	
@@ -554,7 +554,7 @@
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	equiv	
 0046df6b	EECPCivilizationManager::FUN_0046df6b	match	
 0046e012	EECPCivilizationManager::FUN_0046e012	match	
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	match	
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	equiv	
 0046e246	EECPCivilizationManager::FUN_0046e246	match	
 0046e2c7	EECPCivilizationManager::Update	match	
 0046e51e	EECPCivilizationManager::FUN_0046e51e	match	
