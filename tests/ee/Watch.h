@@ -10,7 +10,8 @@
 //   results: v nothing   b a bool   r 0 to 3   f a float from -1 to 1   d one from 0 to 200
 //            o one of sOthers
 //            u one of the things or NULL   w one of the things   n NULL   g sGiven   h this, with sMade's functions
-// A function that isn't a member starts with '_'.
+// A function that isn't a member starts with '_'. One that starts with '@' says
+// first which of the things it was called for.
 #ifndef TESTS_EE_WATCH_H
 #define TESTS_EE_WATCH_H
 
@@ -34,6 +35,7 @@ static void PutThing(Test &t, void *unit)
 struct Watched {
     const char *mName;
     const char *mWhat;
+    bool mSaysWhose;
 };
 
 static Watched sWatched[200];
@@ -95,6 +97,8 @@ static void NoteArguments(const Watched &watched, U32 *arguments)
 static U32 Answer(const Watched *watched, U32 *arguments, void *object)
 {
     Test &t = *sTest;
+    if (watched->mSaysWhose)
+        PutThing(t, object);
     NoteArguments(*watched, arguments);
     switch (*(strchr(watched->mWhat, ':') + 1)) {
     case 'b':
@@ -116,8 +120,10 @@ static U32 Answer(const Watched *watched, U32 *arguments, void *object)
     return 0;
 }
 
-static double AnswerFloat(const Watched *watched, U32 *arguments, void *)
+static double AnswerFloat(const Watched *watched, U32 *arguments, void *object)
 {
+    if (watched->mSaysWhose)
+        PutThing(*sTest, object);
     NoteArguments(*watched, arguments);
     return strchr(watched->mWhat, ':')[1] == 'd' ? sTest->Random(0, 200) * 0.5 : sTest->RandomFloat(-1.0f, 1.0f);
 }
@@ -129,6 +135,9 @@ static void *Watch(const char *name, const char *what)
     unsigned char *code = sCode[sWatchedCount];
     Watched *watched = &sWatched[sWatchedCount++];
     DWORD old;
+    watched->mSaysWhose = *what == '@';
+    if (watched->mSaysWhose)
+        what++;
     const char *end = strchr(what, ':');
     bool isMember = *what != '_';
     void *answer = end[1] == 'f' || end[1] == 'd' ? (void *)AnswerFloat : (void *)Answer;

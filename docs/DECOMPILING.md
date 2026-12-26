@@ -236,6 +236,10 @@ What the tests found in functions that had been judged right:
 - `UString` and `UWideString` allocate 256 characters by default, not 64
   (`lle:101092b0`, `101092d0`). The functions matched: nothing compared
   variables then.
+- A building's tick (`ee:00624df8`): for an airport whose first order isn't an
+  attack, the original leaves out that there is a direction to come out
+  towards. Ours said there is one, and what an airport makes could come out
+  elsewhere.
 
 ### The executable
 

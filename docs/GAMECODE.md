@@ -177,6 +177,7 @@ the part that was needed: who writes the class completes the header.
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |
 | `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
 | `EEPathManager`, `EEPathManagerNode.h`, `EEAIAStar*`, `EEAIPathGoalModifiers` | how units find their way ([PATHFINDING.md](PATHFINDING.md)): the queues and what comes in and out of them, one search as a template over its storage and goal (tiles, a box of tiles, the graph), and what makes a step dearer. Written; the graph itself (`EEAIContinentManager`) is only fields and the functions these use |
+| `EEHerd.h`, `EEAnimal.h` | the animals: herds, below, and the rows of `dbanimals`. `EEHerd` is written |
 | `EEPPatrolGroup.h` | the flags of a patrol. Written |
 | `EEPhysicsModel.h`, `EEPM*.h` | how units move: one model for each kind (land, hovercraft, ships, submarines, sea animals, aircraft, birds, helicopters, buildings, shots, missiles), picked by the class. Written. `EEWorld`'s tick calls it for each unit: a step (0054d7ae), an attacker's (0054da82), a dying one's (0054ddff) or a standing one's (0054de35), then the collisions ([PATHFINDING.md](PATHFINDING.md)). `tests/ee/Motion.cpp` runs them on random units |
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |
@@ -258,6 +259,34 @@ look again, when a building of class 37 comes or goes.
 
 What counts in the simulation is the value, the kind and the reach. The graphic effect at a unit
 (006648cc) and the media that are referenced (00663cd4, 006649a0) are only drawn.
+
+### Herds
+
+An `EEHerd` is a set of animals of one kind (`mUnknowna4`, a row of `dbanimals`) that belong to
+one player, mostly the world. It is an `EEAIArea`: its tiles are those its animals stand on, and
+`mRange` is where they wander, the tiles' bounds and up to `field_ac` more on each side. An animal
+joins (0049c882) if the herd is empty, or if it is of the kind, on the same continent, within
+`field_cc` tiles of the hull, and the herd isn't full (0049efdb).
+
+0049e158 is a tick, about every second of game time (every two while it stalks). `mUnknownc4` is
+the state; the names are ours:
+
+| state | what | goes on to |
+| --- | --- | --- |
+| 0 wanders (0049f5ef) | an idle animal whose time has come goes to a random tile, its young to tiles next to that (0049d5f7); one may be born (0049eb14) | 2, if the row's `field_b9` says that they hunt and there's prey (0049e022); 7 or 9 for the kinds 11 and 10, with a chance of 0.45 |
+| 2 stalks (0049fc11) | the herd stands in a circle around its prey, and forms it again when the prey moves (0049f0c3) | 3 when `mNextHunt` has come, 0 without prey |
+| 3 hunts (0049f4fb) | each animal that has nothing to do attacks | 0 when the prey is dead |
+| 4 (0049f4f3) | nothing; nothing in the class sets it | |
+| 7 sits around a ship (0049f333), 9 flies around one (0049f405) | birds; [BUGS.md](BUGS.md) for how both end | 0 |
+| 10 leaves (0049f83d) | each animal goes to a place off the map, by a corner of a square around a tile outside | 11 when all are gone |
+
+Who is attacked (0049ca4a) flees; a kind with `field_b9` hits back instead in a quarter of the
+cases, if it can hurt the attacker. The leader (0049d43e) is the animal with the most hit points.
+A birth has a parent: with a chance of 0.065 one that has one or two young, else a grown one that has
+none, or failing that any that has at most two. So none has more than three.
+
+All of it is simulation: every random number is `gPhysicsThread`'s, in the order of the code. Only
+`mGraphics` is for drawing. `tests/ee/Herds.cpp` runs the functions that don't match byte for byte.
 
 ### Calamities
 

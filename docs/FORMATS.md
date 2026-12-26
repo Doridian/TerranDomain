@@ -611,6 +611,33 @@ Hit points, power, reload and flight time are the part that is left of the most
 the upgrade gives, as f32, and turned back into points by ee:5e5e7a. Units are
 their ids until all are loaded: ee:5e6024 finds them again.
 
+A herd of animals (`EEHerd`, written by ee:49ebf2, read by ee:49e277), in the order of the file:
+
+| type | what |
+| --- | --- |
+| u32 | the kind: its row in `dbanimals` |
+| u32 | the player |
+| 2 u32 | the leader's and the target's unit IDs, -1 without |
+| 4 s32 | where it wanders: left, top, right, bottom |
+| u16 | its number |
+| f32 | not used by the class |
+| bool | whether it breeds |
+| u32 | the kind again, which a unit is compared with; 1000 for none |
+| u32 | the ID of an area where it goes instead, if there is one |
+| u32 | its state ([GAMECODE.md](GAMECODE.md), "Herds") |
+| u32 | when the next is born, in milliseconds of the game like all its times |
+| 3 u32 | not used by the class, when its next tick is, not used |
+| s32, s32 | how far from it one may be to join, squared; how many it takes |
+| u16 | its continent |
+| u32 | when it hunts next |
+| 2 s32 | the target's tile when it set out |
+| 2 s32 | not used by the class |
+| u32 count, u32s | its units' IDs |
+| 3 u32 | two times for birds that visit ships (kind 10, then kind 11), and one that isn't used |
+
+Reading goes on to the count whatever failed before it: an error up to there is lost. ee:49e6df then
+finds the units by their IDs, drops those that are gone, and works out the hull anew.
+
 ### Triggers
 
 `EEScenarioManager` holds lists of five things. Each has a name that the
