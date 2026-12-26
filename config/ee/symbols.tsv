@@ -24,6 +24,7 @@
 0040f5fc	func	EEGameVariant::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
 0040f7f4	func	EEGameVariant::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
+0043d724	func	EEComputerPlayer::FUN_0043d724	slot 0x98 of its vtable (008264c0); 39 bytes that the analysis did not see as a function
 0046c966	func	EECPCivilizationManager::AttemptEpochAdvance	its own message 008a1f68 begins with the name
 0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name
 0046e2c7	func	EECPCivilizationManager::Update	its own message 008a2130 begins with the name

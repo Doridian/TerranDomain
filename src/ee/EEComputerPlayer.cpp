@@ -914,7 +914,7 @@ S32 EEComputerPlayer::FUN_004a0230(S32 object)
     S32 result = 1;
 
     if (object == 32 || object == 480)
-        if (mCivilization->mTownCenter != NULL || mCivilization->mTownCenterTime != 0)
+        if (mCivilization->mSettlement != NULL || mCivilization->mTownCenterTime != 0)
             result = 50;
     return result;
 }
@@ -929,8 +929,9 @@ Class_0048737e *EEComputerPlayer::FUN_0043143d(EEUnit *unit)
     std::vector<EEUnit *> resources;
     std::vector<EEUnit *>::iterator at;
     Class_0048737e *result = NULL;
+    SPEND4(mAreas);
     for (U32 i = 0, count = mAreas.size(); i < count; i++) {
-        Class_0048737e *area = FUN_0043142d(i);
+        Class_0048737e *area = mAreas[i];
 
         resources = area->mResources;
         at = std::find(resources.begin(), resources.end(), unit);

@@ -170,3 +170,10 @@ which multiplayer between the original and a port would have to keep.
 | restarting a random map from the game's menu | Crashes now and then: twice in eight tries of the original under Wine (a minute of a skirmish, F10, restart, yes), each time at another address and before the new game shows. With the hook twice in five | seen; the cause not looked for |
 | ee:005f4dda (`EEGhostUnit`s of an airport) | Tests the runway against every picture that was there before, not just the airport's | code |
 | ee:00619ac0 (the reader of the scripts) | Makes the state `Idle` before anything has registered the states' names if the first script asked for is missing or empty: its name is then copied from past the end of an empty map | code; garbage or a crash, seen while writing its test |
+| ee:0046de8c (`EECPCivilizationManager::SetNextEpochAdvanceTime`) | The factor that is to make the time to the next epoch longer for a computer player ahead of the humans and shorter for one behind, 008d0f40, is never set and so 0. Ahead, the time has come at once; behind, the division gives infinity, so 2^31 ms: it stays behind until another player advances ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)) | code |
+| ee:0046cd18 (how many buildings it lacks) | As long as it has no farm, the number of farms is that of the kind counted just before, the temples | code |
+| ee:0046e2c7 (`EECPCivilizationManager::Update`) | If the technology 14020 made no building or unit, it would be given to 00485f32 as the number of a unit class, far past the end of their table | code; it makes one |
+| ee:004305bd (`EEComputerPlayer`, its favourite ship) | Remembers its favourite on land in the list of earlier favourites instead of the ship it has just chosen | code |
+| ee:0043fb96 (`EEComputerPlayer`, finds its resources again) | With exactly one area goes on past the end of the list of areas | code |
+| ee:00430ed6 (`EEComputerPlayer`, the path area around a unit) | If no tile around the unit is in an area, reads the end of an empty map | code |
+| ee:00488a50 (a resource area) | Computes the area's middle and doesn't use it | code |

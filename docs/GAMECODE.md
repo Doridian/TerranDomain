@@ -171,6 +171,8 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written but for 0055b4ad, 0055bcea, 0055c00e, 0055cd08 and 0055cd84 |
+| `EEComputerPlayer.h`, `Class_0048737e.h`, `EECPCivilizationManager.h` | a computer player, its resource areas and the manager of its towns ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `Class_0048e928.h`, the units, are parts |
+| `UnitClassRows.h` | the rows of `dbobjects` that the code knows by number |
 | `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |
 | `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
@@ -312,3 +314,12 @@ Besides what DECOMPILING.md lists:
   `FUN_0053b889`'s `RTSUnit *` the type descriptor is another.
 - **`&Class::Getter`** without its parentheses compiles to an address that's always true
   (docs/BUGS.md, `ee:005e979b`).
+- **A small function that is always called**, however trivial (`return mAreas.size()`), was in
+  another `.cpp`. One that is inline with a call left inside it (`size()`, `operator=`) was
+  an inline member that calls that: `FUN_00487268() { return mData->mObjects.size(); }`.
+- **`map[key] = x->GetValue()`** reads the value first, into a temporary; from a plain field the
+  key is looked up first.
+- **`for (i = 0, count = v.size(); i < count; i++)`** gives the `je` for an empty vector.
+- **`v.front()`** where element 0 is read without the call of `operator+` that `v[0]` has.
+- **`isFound = condition; if (isFound) x = y;`** when the original's `isFound = false` stands apart.
+- **`B *x = f(i)->mField;`** and **`A *a = f(i); B *x = a->mField;`** use different registers.

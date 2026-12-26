@@ -4,6 +4,10 @@ The opponent that builds, researches and attacks: how the original's works, how 
 cheats, where it's weak, and what one of ours needs. What a single unit does by itself
 is [UNITAI.md](UNITAI.md).
 
+Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`) and
+`EECPCivilizationManager`, in `src/ee/`. The other managers have headers with only what
+these need.
+
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
 too, with the probe below. Names of functions that nothing proves keep their addresses.
 
@@ -91,7 +95,11 @@ a price of their own, up to 200 %.
 task is left out if a resource it needs is below a threshold (rows 55 to 63), some at
 the end are shuffled, and the first five run for the next 30 s: advancing, gathering,
 research, training, building, defending, exploring, improving units, granaries. Defence
-is always in when it's under attack. A task that isn't chosen just stops for that time.
+is always in when it's under attack. A task that isn't chosen just stops for that time. The one called granaries builds houses
+(0046d06b), and the tenth, number 5, does nothing.
+
+**Flares**: when an ally sends one, 0043d724 has the combat manager answer (0047111d): it
+sends a group there and says so in the chat, or says why not.
 
 **Economy.** Citizens are 45 % of the population limit, trained ten at a time (five on
 islands). Resources are grouped into areas (`+0xb4c`), sorted by distance from its
@@ -99,17 +107,42 @@ capitol; an area is its own when it's near or its turn has come. A citizen goes 
 first area with a free place at the resource that is short, and a settlement is built
 where the way is over 6 tiles.
 
-**Buildings** (0046cd18): of each military type, one for so many units it wants, up to a
-maximum (rows 30 to 42, 95, 108, 109), and at least the number above. Docks are left out
-on maps with flag 2 of `+0x181730` set. 0046d77d repairs what is under 80 % every 31 s.
-A site nobody reaches is given up after two minutes, refunded and queued again. **It
-never builds a wonder**: no list holds one, and 004860d6 leaves out the technologies of
-that kind.
+**Buildings** (0046cd18, every 30 s): of each kind, one for so many units it has, up to a
+maximum (rows 30 to 42, 95, 108, 109). What counts (0046c777): for a military building the
+units that can be made there; for farms, universities, temples, hospitals and towers
+everything that isn't a building; for antiaircraft guns its buildings. Of a military kind
+that it has none of it builds the number above at once. Docks and naval yards are left out on maps with
+flag 2 of `+0x181730` set, airports until its first attack. With no farm being built it
+builds a granary instead, whose farms come by themselves. 0046d77d repairs what is under
+80 % every 31 s, each with the nearest idle citizen of the continent. A site nobody
+reaches is given up after two minutes, refunded and queued again. **It never builds a
+wonder**: 004860d6 leaves out the technologies of that kind. Its first update does queue
+one (0046e2c7), the Time Machine, technology 14020, whose building is of an epoch that
+the game doesn't have.
 
-**Epochs** (0046c966). The time is random (table above), twice as long if it's ahead of
-the best human, half if it's behind (0046d436). If somebody else advances past it,
-00431533 brings the time forward. It never gets ahead of the best human by more than
-one, unless `+0xf02` is set: it looks again every minute.
+**Where they go** (004874f6): one site at a time for each area. Guard towers near its gold
+and iron, toward the town centre and apart from each other; settlements in the middle of
+the area; houses around the town centre, for its morale, two tiles away from resources;
+military buildings from the outside inwards; temples, universities and hospitals next to
+resources that the effect of the others of their kind doesn't reach yet.
+
+**Town centres and capitols** (0046e51e, 0046e817; rows 99 and 100, minutes): from time to
+time it takes one of its settlements, and one of its town centres, at random, if it has
+2.5 times the citizens and fishing boats that are missing in it or can pay for them. Idle
+citizens go in, each new one too, until it becomes the next kind (0046ca7e, 0046e0b9). A
+town centre on islands gets citizens trained for it.
+
+**Epochs** (0046c966). The time is random (table above) and goes by the best human's epoch
+(0046d436). 0046de8c multiplies it by a factor if it's ahead of him and divides it if it's
+behind, but **nothing ever sets that factor**, 008d0f40, so it's 0 ([BUGS.md](BUGS.md)):
+
+- ahead, the time has come at once. Then 0046c966 looks every minute whether the human
+  has caught up, and only then goes on: it never gets ahead by more than one epoch.
+- behind, the time is 2³¹ ms later, 25 days. It only advances once somebody else does:
+  00431533 then sets a new time, 1 to 12 minutes from now (1 to 2 if that is epoch 9).
+
+With `+0xf02` set none of this applies. Before it advances it does the research that the
+epoch requires, and what it has queued of older epochs is forgotten.
 
 **Research**: every 100 s, first anything that helps citizens, then something cheap that
 it has the building for.
@@ -160,7 +193,8 @@ the shuffles, the kind of target, group sizes, favourite types.
 | **free upgrades** | 0043d330 → 005bddbd | With an epoch it gets all of that epoch's unit upgrades (technologies of kind 7; there are 141 in all) at once. A human researches them one by one, 30 to 90 s each | code |
 | **100 gold and iron** | 0043f91a, row 101 | on top of the starting resources | seen |
 | **population limit** | 004311b9 (+0x7c), 0042f7a5 | Not the game's: (2.4 × the smaller of its real limit and the largest human population + 0.6 × its real limit) / 3 × the difficulty's factor. On Hard that can be 40 % over the limit, and training checks only this (0055574d). It also keeps it small while the human is | seen; going over the limit not |
-| **all resources known** | 004312e3, 004307a7 | It walks the list of everything on the map that belongs to nobody. Areas for settlements come from that, explored or not. A citizen is only sent to a deposit on an explored tile (0048c204, 0048bba8) | code |
+| **all resources known** | 004312e3, 004307a7 | It walks the list of everything on the map that belongs to nobody (on islands, all but what is on
+its own continent outside its first area). Areas for settlements come from that, explored or not. A citizen is only sent to a deposit on an explored tile (0048c204, 0048bba8) | code |
 | **all enemies known** | 0047cbcc, 0047d11c, 0047d258 | "Intelligence" is a file for each player, made every 30 s from that player's own list of units: armies, types, buildings, places. Nothing asks what's visible. Targets, counters and defence all come from it | code |
 | **fire through the fog** | 00445c85, 00446026, 00446124, 004462ad, 004463a6, 0045ef78 | A group's unit may only take a target it sees (00631b64), except on Hard, where that is skipped for all but cloaked units | code |
 | **the human's level** | 0046d436, 0042f7a5 | reads humans' epoch and population. It's as much against itself as for it | code |
@@ -292,6 +326,7 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 - Read only in part: the walls (from 00499e20, from the third epoch on), how groups
   board transports, the use of aircraft, defence groups' places (004769f7), the state
   machines of the units in a group.
-- The third game variant (009187fc = 5), for which every task is always on.
+- Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is
+  always on.
 - What the cheats seen only in the code do in a long game. The epochs, for one.
 - The Art of Conquest's differences.
