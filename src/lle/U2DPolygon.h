@@ -40,6 +40,8 @@ public:
     U32 FUN_00412187() const { return mPoints.size(); }         // the same, ee's own
     const U2DRectangle<T> &GetBounds() const { return mBounds; }
     const U2DPoint<T> &GetCenter() const { return mCenter; }
+    std::vector<U2DPoint<T> > &GetPoints() { return mPoints; }      // and these
+    U2DPoint<T> &GetPoint(U32 index) { return mPoints[index]; }
 
 protected:
     // A point's order by y, then from right to left

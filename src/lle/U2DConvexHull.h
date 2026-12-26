@@ -23,9 +23,9 @@ public:
     virtual void AddTileRows(const GE3DLine &line, Rows &rows) const;
     virtual void Validate(bool isValid);
 
-private:
     void Clear();
 
+private:
     T mArea;                                            // not set before SetPoints
 };
 
