@@ -17,6 +17,7 @@ class EEOrbital;
 class EESoundObject;
 class EEWheel;
 class FSFileSpec;
+class GEColor;
 class GEModel;
 class GETexture;
 struct DbGraphicRow;
@@ -82,6 +83,7 @@ public:
     ModelPoints_00570597 *FUN_004d291f(U32 animation, U32 trail);  // where the trail of damage starts; NULL without
     S32 FUN_004d2979(GEModel *model, U32 &index);   // a turret's index: keseOK, or 3 without
     S32 FUN_004d29bc();                             // references it: the first loads it
+    void FUN_004d33c5(const GEColor &color, U32 animation);     // gives the model a player's color
     S32 FUN_004d343b();                             // drops a reference: the last unloads it
 
     std::vector<Turret_004d3cca *> mTurrets;

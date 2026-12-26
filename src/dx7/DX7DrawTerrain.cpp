@@ -266,7 +266,7 @@ S32 DX7Rasterizer::Draw(GETerrainMesh &mesh, U32 screen, bool orthographic)
 }
 
 // Lines from point to point, over the water where there is some
-S32 DX7Rasterizer::DrawGridLines(GETerrainMesh &mesh, std::vector<std::pair<U2DPoint<S32>, U2DPoint<S32> > > &lines,
+S32 DX7Rasterizer::DrawGridLines(GETerrainMesh &mesh, std::vector<GEGridLine<S32> > &lines,
                                  GETexture *texture, float position, U32 screen, bool orthographic)
 {
     HRESULT error;
@@ -331,10 +331,10 @@ S32 DX7Rasterizer::DrawGridLines(GETerrainMesh &mesh, std::vector<std::pair<U2DP
         LockVB(vertexCount, screen, vertices);
         vertices += mDevices[screen]->mVertexCount;
         for (U32 i = 0; i < lineCount; i++) {
-            U32 fromX = lines[i].first.GetX();
-            U32 fromY = lines[i].first.GetY();
-            U32 toX = lines[i].second.GetX();
-            U32 toY = lines[i].second.GetY();
+            U32 fromX = lines[i].mStart.GetX();
+            U32 fromY = lines[i].mStart.GetY();
+            U32 toX = lines[i].mEnd.GetX();
+            U32 toY = lines[i].mEnd.GetY();
             if (fromX >= left && fromX < right && toX >= left && toX < right && fromY >= bottom && fromY < top
                 && toY >= bottom && toY < top && mesh.GetTerrainPointVisibilityArray()[fromX - left][fromY - bottom]
                 && mesh.GetTerrainPointVisibilityArray()[toX - left][toY - bottom]) {

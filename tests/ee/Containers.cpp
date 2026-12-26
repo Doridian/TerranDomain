@@ -94,7 +94,7 @@ template class std::vector<ModelPoint_004d4d8e *>;
 template class std::deque<EEUnitGoal *>;
 template class std::deque<EEWaypoint>;
 // an edge has no default constructor, which the whole class would need
-void InstantiateAreaEdges(std::vector<RTSAreaEdge<S32> > &edges, const RTSAreaEdge<S32> &edge)
+void InstantiateAreaEdges(std::vector<GEGridLine<S32> > &edges, const GEGridLine<S32> &edge)
 {
     edges.insert(edges.end(), 1, edge);
 }

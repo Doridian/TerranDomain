@@ -452,6 +452,16 @@ S32 EEGraphicObject::FUN_004d2979(GEModel *model, U32 &index)
     return result;
 }
 
+void EEGraphicObject::FUN_004d33c5(const GEColor &color, U32 animation)
+{
+    for (U32 i = 0; i < mPlayerColors[animation].size(); i++) {
+        PlayerColorMaterials_004d38ef *materials = mPlayerColors[animation][i];
+
+        for (U32 j = 0; j < materials->mMaterials.size(); j++)
+            materials->mModel->GetMaterial(materials->mMaterials[j])->SetColor(color);
+    }
+}
+
 S32 EEGraphicObject::FUN_004d343b()
 {
     U32 i;

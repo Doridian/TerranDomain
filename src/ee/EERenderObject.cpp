@@ -354,7 +354,7 @@ void EERenderObject::FUN_00500d10(RenderUnit *entries, U32 &count)
         entries[i].mWheelModels.clear();
     }
     DAT_008d2cb8.mUnitUnderMouse = NULL;
-    DAT_008d2cb8.mUnknown3f87c = 0;
+    DAT_008d2cb8.mSimpleUnderMouse = NULL;
     count = 0;
 }
 

@@ -147,8 +147,17 @@
 00503b83	EERenderObject::FUN_00503b83	read	registers: the original keeps the tile on the stack and the address of the units' entries in a register, ours the other way round; and two equal ends of branches are joined at another one. Run by every game that draws
 00503a7f	EERenderObject::FUN_00503a7f	tested	inlining: the original calls vector_iterator's operator+ for the screen's viewport, ours has it inline, and with it less stack. Run by every game that draws
 00506333	RenderLists::RenderLists	tested	inlining: the original calls the constructor of map's base for each of the six maps, ours has it inline; the same fields
+00508390	EEROTerrain::FUN_00508390	tested	registers: in the loop over the map's highlights the original keeps the world's address in edi and reads the opacity again; same calls in the same order. The test has no effects: their loop is the same instructions
+00508a49	EEROTerrain::FUN_00508a49	tested	floating point registers: the original stores the corners before it moves them, ours keeps them in registers, and the points' coordinates are pushed in another order; the numbers are whole, so nothing is rounded
+00509219	EEROTerrain::FUN_00509219	tested	floating point registers: the original stores the corners before it moves them, ours keeps them in registers; the numbers are whole, so nothing is rounded
+0050ae59	EEROUnits::FUN_0050ae59	tested	registers: the screen's number is on the stack in the original, in ebx in ours, which also keeps the graphic's reference value for the alpha test in a register where the original reads it again, and has the end of both calls with it once
+0050b4ac	EEROUnits::FUN_0050b4ac	tested	registers: as 0050ae59, and the model is on the stack in the original, in ebx in ours
+0050b9a4	EEROUnits::FUN_0050b9a4	tested	inlining: the original calls vector's iterator + for the screen whose fog it keeps (00444889), ours has it inline
+0050dd81	EEROUnits::FUN_0050dd81	tested	the two factors of the point's y are loaded in the other order
 0050df0d	EEROUserInterface::FUN_005067d4	tested	scheduling: the height is loaded one instruction later, twice. Run by every game that draws
 0050e012	EEROUserInterface::FUN_00508390	tested	inlining: the original calls the renderer's accessors for the fog and the alpha test, and vector_iterator's operator+, ours has them inline, and with it other registers and stack. Run by every game that draws
+0050e5ba	EEUnitPicker::FUN_0050e5ba	tested	the same instructions but for base and index of an address, exchanged twice
+0050ec37	EEUnitPicker::FUN_0050ec37	tested	inlining: the original has begin() of the list of picks inline once more, and with it other stack slots; and base and index of an address exchanged
 0051015d	RTSGraphics::FUN_0051015d	tested	inlining: the original calls vector_iterator's operator+ for the screen's viewport where it clears, ours has it inline, and with it less stack. Run by every game that draws
 00510c6e	RTSMouse::FUN_00510c6e	tested	registers: the addresses of the two swapped pointers are in eax and ecx for each other. Run by every game that draws
 00511694	EEMap::FUN_00511694	tested	the stack slots of two locals are swapped, and a sum is added the other way round (94 %)

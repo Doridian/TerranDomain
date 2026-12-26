@@ -2,6 +2,7 @@
 
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
+#include "../lle/GEModelManager.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/UMath.h"
 #include "EEGraphicObject.h"
@@ -31,6 +32,43 @@ void EEROGroundShadows::FUN_00506fb9()
 
 void EEROGroundShadows::FUN_005067d4()
 {
+}
+
+void EEROGroundShadows::FUN_00506851()
+{
+    GETextureCoordinate topLeft(0.0f, 0.0f);
+    GETextureCoordinate topRight(1.0f, 0.0f);
+    GETextureCoordinate bottomLeft(0.0f, 1.0f);
+    GETextureCoordinate bottomRight(1.0f, 1.0f);
+
+    {
+        UString name("StaticShadow");
+
+        DAT_009128fc = gModelManager->CreateModel(2, 4, 1, 0, 1, 0, name, kVertexArrayColored);
+    }
+    DAT_009128fc->Reference();
+    DAT_009128fc->GetVertexArray(0)->SetPoint(GE3DPoint(-0.5f, 0.5f, 0.0f), 0);
+    DAT_009128fc->GetVertexArray(0)->SetPoint(GE3DPoint(0.5f, 0.5f, 0.0f), 1);
+    DAT_009128fc->GetVertexArray(0)->SetPoint(GE3DPoint(-0.5f, -0.5f, 0.0f), 2);
+    DAT_009128fc->GetVertexArray(0)->SetPoint(GE3DPoint(0.5f, -0.5f, 0.0f), 3);
+    DAT_009128fc->GetVertexArray(0)->SetTextureCoordinate(topLeft, 0);
+    DAT_009128fc->GetVertexArray(0)->SetTextureCoordinate(topRight, 1);
+    DAT_009128fc->GetVertexArray(0)->SetTextureCoordinate(bottomLeft, 2);
+    DAT_009128fc->GetVertexArray(0)->SetTextureCoordinate(bottomRight, 3);
+    DAT_009128fc->GetPolygonArray(0)->SetVertexIndex1(0, 0);
+    DAT_009128fc->GetPolygonArray(0)->SetVertexIndex2(0, 3);
+    DAT_009128fc->GetPolygonArray(0)->SetVertexIndex3(0, 1);
+    DAT_009128fc->GetPolygonArray(0)->SetVertexIndex1(1, 0);
+    DAT_009128fc->GetPolygonArray(0)->SetVertexIndex2(1, 2);
+    DAT_009128fc->GetPolygonArray(0)->SetVertexIndex3(1, 3);
+    DAT_009128fc->GetMaterial(0)->SetColor(GEColor(1.0f, 1.0f, 1.0f));
+    DAT_009128fc->GetMaterial(0)->SetOpacity(1.0f);
+    DAT_009128fc->GetMaterial(0)->SetPolygonStartingIndex(0, 0);
+    DAT_009128fc->GetMaterial(0)->SetPolygonRangeLength(2, 0);
+    DAT_009128fc->GetMaterial(0)->SetVertexStartingIndex(0);
+    DAT_009128fc->GetMaterial(0)->SetVertexRangeLength(4);
+    DAT_009128fc->ComputeModelNormals();
+    DAT_009128fc->ComputeBoundingVolumes();
 }
 
 void EEROGroundShadows::FUN_00508390()
@@ -126,4 +164,9 @@ void EEROGroundShadows::FUN_00506d14(RenderLists::UnitMap &units)
         model->PrepareTransforms();
         DAT_00919794->Draw(model, screen, 1.0f, DAT_00919461);
     }
+}
+
+void EEROGroundShadows::FUN_00506e94()
+{
+    DAT_009128fc->Dereference();
 }

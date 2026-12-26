@@ -77,6 +77,10 @@ extern bool DAT_00919467;               // screenshots are JPEGs, otherwise BMPs
 extern bool DAT_00919468;               // the interface is drawn anew in each frame, whatever the renderer can
 extern U32 DAT_00919448;                // the option for what's transparent
 extern bool DAT_00919452;               // the camera goes and sees farther
+extern U32 DAT_00919414;                // how many levels of detail of the textures are left out
+extern U32 DAT_00919418;                // how much detail models have: 0 as much as the graphic says, 1 half, 2 all
+extern bool DAT_0091944f;               // models move between the frames of an animation
+extern bool DAT_00919459;               // textures are filtered between their levels
 extern bool DAT_00919453;               // the clouds are shown
 extern bool DAT_00919454;               // and shadows
 extern float DAT_009193a8;              // how fast the view scrolls (EEAScroll)

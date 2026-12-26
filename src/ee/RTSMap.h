@@ -9,6 +9,7 @@
 #include "../lle/GE2DPoint.h"
 #include "../lle/GE3DLine.h"
 #include "../lle/GE3DPoint.h"
+#include "../lle/GEGridLine.h"
 #include "../lle/GETerrainMesh.h"
 #include "../lle/U2DPoint.h"
 #include "../lle/U2DRectangle.h"
@@ -40,22 +41,15 @@ struct RTSColoredRectangle {
 
 ASSERT_SIZE(RTSColoredRectangle, 0x14);
 
-// A piece of the edge of the areas that are shown, a tile long. (The names are ours.)
-// A template, as the constructor is never inline.
-template <class T>
-struct RTSAreaEdge {
-    RTSAreaEdge(const U2DPoint<T> &start, const U2DPoint<T> &end);
-
-    U2DPoint<T> mStart;                         // 0
-    U2DPoint<T> mEnd;                           // 8
+// A place on the ground that is shown in a colour. Nothing was found that adds one. (The names are ours.)
+struct RTSHighlight {
+    U2DRectangle<S32> mArea;                    // 0
+    GEColor mColor;                             // 10
+    float mOpacity;                             // 1c 0: take it away
+    U32 mUnknown20;                             // 20
 };
 
-template <class T>
-RTSAreaEdge<T>::RTSAreaEdge(const U2DPoint<T> &start, const U2DPoint<T> &end)
-{
-    mStart = start;
-    mEnd = end;
-}
+ASSERT_SIZE(RTSHighlight, 0x24);
 
 class TSCriticalSection;
 
@@ -77,6 +71,7 @@ public:
     }
 
     GETerrainMesh &GetTerrainMesh() { return mTerrainMesh; }
+    std::vector<RTSHighlight> &GetHighlights() { return mHighlights; }      // (our name)
     float GetMeshZ(float x, float y) { return GetTerrainMesh().GetMeshZ(x, y); }        // (our name)
     bool IsOnEdge(S32 x, S32 y) const
     {
@@ -117,12 +112,12 @@ public:
     void FUN_005190ae(RTSPlayer *player);               // the player has seen all of it once
     void FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas);    // shows the edge of all of them
 
-    std::vector<U32> mUnknown4;         // 4
+    std::vector<RTSHighlight> mHighlights;      // 4 (our name)
     TSCriticalSection *mCriticalSectionForColoredRectangles;        // 14 the original's name (its check at 00517727)
     U32 mUnknown18;
     GETerrainMesh mTerrainMesh;         // 1c
     std::vector<RTSColoredRectangle> mColoredRectangles;            // 1816b0
-    std::vector<RTSAreaEdge<S32> > mUnknown1816c0;                   // 1816c0 the edges of the areas shown
+    std::vector<GEGridLine<S32> > mUnknown1816c0;   // 1816c0 the edges of the areas shown
     U32 mUnknown1816d0;
     RTSTile **mTiles;                   // 1816d4 a row after the other
     float mMaximumSlope;                // 1816d8

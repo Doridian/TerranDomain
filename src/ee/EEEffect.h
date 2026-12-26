@@ -10,6 +10,7 @@
 #include <deque>
 #include <map>
 
+class GE3DPoint;
 class GETexture;
 
 class EEEffect : public UReferenceCounter {
@@ -58,5 +59,9 @@ public:
     static void FUN_004f8c2b();                     // lets go of it
     static void FUN_004f9716();                     // draws what was collected
 };
+
+// What isn't lit by the renderer's fog: how much of it is left in the fog, 1 to
+// 0, when fog is 1. It turns the renderer's fog off then, and leaves it off
+void FUN_0050fb71(const GE3DPoint &point, U32 fog, float &left);
 
 #endif

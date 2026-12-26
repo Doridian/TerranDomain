@@ -19,6 +19,9 @@ public:
     void FUN_00506c21(RenderLists::SimpleMap &objects);
     void FUN_00506d14(RenderLists::UnitMap &units);
 
+    static void FUN_00506851();                     // makes the model for all shadows
+    static void FUN_00506e94();                     // and lets go of it
+
     static GEModel *DAT_009128fc;                   // what a shadow's picture is on
 };
 

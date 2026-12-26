@@ -356,9 +356,9 @@ void EEWorld::FUN_0053b7ab()
     mUnknownb99 = true;
     if (!UShutdownInProgress() && mMap != NULL) {
         FUN_0052f853();
-        EEUnitPicker::DAT_009125d8.mUnknown29c->Enter();
+        EEUnitPicker::DAT_009125d8.mLock->Enter();
         EEUnitPicker::DAT_009125d8.FUN_0050f663();
-        EEUnitPicker::DAT_009125d8.mUnknown29c->Leave();
+        EEUnitPicker::DAT_009125d8.mLock->Leave();
     }
     if (gUIManager != NULL && gUIManager->mUnknown130 != NULL)
         gUIManager->mUnknown130->FUN_0058f623();
@@ -934,9 +934,9 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     DAT_009174e0.FUN_0051af3c();
     gGraphicsThread->FUN_004ffd92();
     gGraphicsThread->FUN_004ffd4f();
-    EEUnitPicker::DAT_009125d8.mUnknown29c->Enter();
+    EEUnitPicker::DAT_009125d8.mLock->Enter();
     EEUnitPicker::DAT_009125d8.FUN_0050f663();
-    EEUnitPicker::DAT_009125d8.mUnknown29c->Leave();
+    EEUnitPicker::DAT_009125d8.mLock->Leave();
     DAT_009428a8->FUN_00515611();
     DAT_00917d00.FUN_004a3136(mMap);
     gUserInterfaceThread->FUN_006620a1(27.0f / 30.0f);

@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/GERectangle.h"
 #include "../lle/UIForm.h"
 
 #include <vector>
@@ -40,6 +41,13 @@ public:
     TSThread *mThread;                          // 4
 };
 
+// The tiles under the mouse that a tool of the editor would change (its class's name isn't known)
+struct EditorArea {
+    GERectangle mArea;                          // 0
+    unsigned char mUnknown10[0x1c];
+    bool mIsShown;                              // 2c
+};
+
 class EEUIFScenarioEditor : public UIForm {
 public:
     EEUIFScenarioEditor(UIManager *manager);
@@ -53,7 +61,9 @@ public:
     Class_00563102 *mUnknown200;                // 200
     unsigned char mUnknown204[4];
     std::vector<EEUIFSEMainGroup *> mGroups;    // 208
-    unsigned char mUnknown218[0xa0];
+    unsigned char mUnknown218[0x2c];
+    EditorArea *mArea;                          // 244 (our name)
+    unsigned char mUnknown248[0x70];
 };
 
 ASSERT_SIZE(EEUIFScenarioEditor, 0x2b8);

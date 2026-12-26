@@ -8,6 +8,7 @@
 #define LLE_GERASTERIZER_H
 
 #include "GEViewport.h"
+#include "GEGridLine.h"
 #include "GEPolygonArray.h"
 #include "GEScreen.h"
 #include "GESurface.h"
@@ -188,7 +189,7 @@ public:
                      GETexture *texture, U32 screen, bool) = 0;
     virtual S32 Draw3DLine(std::vector<std::pair<GE3DPoint, float> > &points, GETexture *texture, float, U32 screen,
                            bool) = 0;
-    virtual S32 DrawGridLines(GETerrainMesh &mesh, std::vector<std::pair<U2DPoint<S32>, U2DPoint<S32> > > &lines,
+    virtual S32 DrawGridLines(GETerrainMesh &mesh, std::vector<GEGridLine<S32> > &lines,
                               GETexture *texture, float, U32 screen, bool) = 0;
     virtual S32 DrawSky(GEModel *sky, U32 screen, float lodScale, bool orthographic) = 0;
     virtual S32 DrawTerrainGrid(GETerrainMesh &mesh, U32 screen, bool) = 0;

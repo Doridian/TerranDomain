@@ -659,7 +659,7 @@ void RTSMap::FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas)
                     break;
             }
             if (i == count)
-                mUnknown1816c0.push_back(RTSAreaEdge<S32>(from, to));
+                mUnknown1816c0.push_back(GEGridLine<S32>(from, to));
         }
         from.SetY(bottom);
         to.SetY(bottom);
@@ -671,7 +671,7 @@ void RTSMap::FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas)
                     break;
             }
             if (i == count)
-                mUnknown1816c0.push_back(RTSAreaEdge<S32>(from, to));
+                mUnknown1816c0.push_back(GEGridLine<S32>(from, to));
         }
         from.SetX(left);
         to.SetX(left);
@@ -683,7 +683,7 @@ void RTSMap::FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas)
                     break;
             }
             if (i == count)
-                mUnknown1816c0.push_back(RTSAreaEdge<S32>(from, to));
+                mUnknown1816c0.push_back(GEGridLine<S32>(from, to));
         }
         from.SetX(right);
         to.SetX(right);
@@ -695,7 +695,7 @@ void RTSMap::FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas)
                     break;
             }
             if (i == count)
-                mUnknown1816c0.push_back(RTSAreaEdge<S32>(from, to));
+                mUnknown1816c0.push_back(GEGridLine<S32>(from, to));
         }
     }
 }

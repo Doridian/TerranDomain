@@ -149,7 +149,7 @@ struct RenderLists {
     RenderUnit mUnitEntries[kMaxRenderUnits];       // 78
     RenderSimpleObject mSimpleEntries[kMaxRenderSimpleObjects];     // 29078
     RenderUnit *mUnitUnderMouse;                    // 3f878
-    U32 mUnknown3f87c;                              // 3f87c
+    RenderSimpleObject *mSimpleUnderMouse;          // 3f87c
     U32 mUnitCount;                                 // 3f880
     U32 mSimpleCount;                               // 3f884
 };
