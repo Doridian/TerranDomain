@@ -238,8 +238,8 @@ DIFFTEST(FrameSetUp, "EERenderObject::FUN_0050130d")
     sRun = &t;
     Replace(t, "EERenderObject::FUN_005049d6", NoteTerrain);
     Replace(0x005351e8, NoteView);
-    Replace(0x0064ea61, NoteShow);
-    Replace(0x0064fc73, NoteHide);
+    Replace(t, "EEUIFMainGame::FUN_0064ea61", NoteShow);
+    Replace(t, "EEUIFMainGame::FUN_0064fc73", NoteHide);
     sRasterizerVirtuals[0x18 / 4] = (U32)NoteClear;
     sRasterizerVirtuals[0x88 / 4] = (U32)NoteLight;
     sRasterizerVirtuals[0xf8 / 4] = (U32)NoteViewport;
