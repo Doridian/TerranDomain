@@ -167,3 +167,5 @@ which multiplayer between the original and a port would have to keep.
 | ee:004bd8c9 (`EEMSetAirportCommand`, command 15: all three kinds of aircraft) | With a target to attack puts one and the same goal into three queues, and each of them deletes it | code |
 | ee:00545ebf (the dump of a game out of sync) | Prints 0 for the overall checksum, always: the sum is only computed after the dump is written | code, `make difftest` |
 | restarting a random map from the game's menu | Crashes now and then: twice in eight tries of the original under Wine (a minute of a skirmish, F10, restart, yes), each time at another address and before the new game shows. With the hook twice in five | seen; the cause not looked for |
+| ee:005f4dda (`EEGhostUnit`s of an airport) | Tests the runway against every picture that was there before, not just the airport's | code |
+| ee:00619ac0 (the reader of the scripts) | Makes the state `Idle` before anything has registered the states' names if the first script asked for is missing or empty: its name is then copied from past the end of an empty map | code; garbage or a crash, seen while writing its test |

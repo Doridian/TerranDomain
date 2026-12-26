@@ -98,6 +98,10 @@ keeps every script it has read by name, and stores it at +0x370: a map from
 state id to `EEUnitAction`. Units of all kinds with the same script share it,
 and a unit's present state is the pointer at its +0x1e8.
 
+The reader and the machine are `src/ee/EEUnitAction.h` and `EEUnitTrigger.h`,
+the class's part, entering states and testing triggers, is in
+`EEUnitClassAI.cpp`.
+
 | `EEUnitAction` (0x28 bytes) | |
 | --- | --- |
 | +0x04 | its triggers, a vector |
@@ -109,7 +113,7 @@ and a unit's present state is the pointer at its +0x1e8.
 | +0x04, +0x14 | its conditions, two vectors |
 | +0x24, +0x28 | the actions for true and false |
 | +0x2c, +0x30 | their state ids |
-| +0x34, +0x38 | two floats, 100.0; nothing found reads them |
+| +0x34, +0x38 | two floats, 100.0 with a state for true or for false, 0 without; nothing found reads them |
 | +0x3c, +0x3d | `anyof` (the default), `allof` |
 
 ## How it runs
@@ -132,9 +136,20 @@ can change things: `NewTargetSelected`, for one, gives the unit its new goal.
 So the order of conditions is part of the behaviour, and a port must keep the
 short circuits.
 
-If the goal that answered isn't the unit's current one any more, the unit
+The answer is 0 for no, 1 for yes and 2 for yes from a goal that isn't the
+unit's current one: the goal that's asked is the one at the unit's +0x1ec. If the
+goal that answered isn't the unit's current one any more, the unit
 changes goals (005ee965) and the state is evaluated again, or it goes to
 `Idle` if it has none left.
+
+**Of the class's triggers** these do more than look: `EnemyUnitSpotted` and
+`CanISeeEnemy` give the unit an order to attack what they find (0061ac11, at
+most once per `dbobjects` field_1dc), `NextWaypointRetrieved` and
+`NoMoreWaypoints` drop its searches for a way, `ArrivedAtMoveWaypoint` and
+`NoMoreWaypoints` clear its collision state, `ObstacleDetected` starts its
+count anew. An order to go that isn't forced (0061c251, an attack move)
+makes a unit look for enemies, pursue them and not flee, whatever its
+behaviour says.
 
 **Timers** (`OneSecondElapsed` and the like: 1000, 1500, 2000, 3000 ms) count
 game time from the goal's start.

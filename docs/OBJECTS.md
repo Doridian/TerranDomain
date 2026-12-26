@@ -210,6 +210,30 @@ A tick calls, in this order: 0053066a (world), 0054778a (if a flag is set),
 005a1ed2 (scenario manager). What each does is read from its callees and
 globals only, so none of these has a name in `symbols.tsv` yet.
 
+## Doppelgangers
+
+What a player still sees under the fog. A tile that a player's last unit
+leaves is remembered (0040e41e): each unit on it that stays where it is, a
+building, a tree or a deposit, gets an `EEDoppelganger` for him, in the list
+of every tile that it stands on (`RTSTile`). It holds a reference to the unit,
+so one that is destroyed meanwhile lasts as long as somebody remembers it.
+When the player sees the tile again, all that he remembers there is deleted
+(0040e85e), and the real units show, or nothing.
+
+- `EEDoppelganger` is all there is for a simple unit, one tile in size. What it
+  doesn't keep it asks the unit for.
+- `EEComplexDoppelganger` keeps what can change: the graphic, animation and
+  frame, the place and the scale, the hit points, and whether it was finished.
+- `EEDoppelgangerManager` (`00913b60`) makes them from two pools, finds and
+  deletes them. An airport's are in the lists of its runway's tiles too.
+- Both are saved with a game, by the ids of unit and player; after loading they
+  find these again, or are dropped.
+
+`EEGhostUnit` is another thing, in spite of the name: the picture of a building
+that a player is *placing*, under the mouse, with a colour for each tile below
+it. All those of one placement are in `EEWorld` (+0x9c0): an airport and its
+runway, the farms at a granary, the parts of a gate, the pieces of a wall.
+
 ## What to decompile first
 
 Files with both ends known, few functions, and few calls out of the file

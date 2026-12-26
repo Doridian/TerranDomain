@@ -180,6 +180,9 @@ the part that was needed: who writes the class completes the header.
 | `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300`. Written but for 0052f853, the statistics at the end |
 | `RTSPhysics.h`, `EEPhysics.h` | the thread that plays the ticks ([SIMULATION.md](SIMULATION.md)). Written |
 | `EETeam.h`, `EEGameState.h` | players allied for good and what they win by; a game to start, new or loaded, before the world has it (`EEWorld::FUN_0052e7c8`) |
+| `EEUnitAction.h`, `EEUnitTrigger.h`, `UnitAIWords.h` | what a unit does by itself: its script's states, their triggers, and the reader of the `.tai` files ([UNITAI.md](UNITAI.md)). Written |
+| `EEDoppelganger.h`, `EEComplexDoppelganger.h`, `EEDoppelgangerManager.h` | what players still see of units under the fog ([OBJECTS.md](OBJECTS.md), "Doppelgangers"). Written |
+| `EEGhostUnit.h` | the picture of a building that a player is placing. Written |
 | `EEMap.h`, `RTSTile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles |
 
 ### What a unit is to do
