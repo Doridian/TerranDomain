@@ -13,6 +13,8 @@ public:
     virtual ~EEAIForest() {}
     virtual bool FUN_004116bc(const U2DPoint<S32> &tile);           // takes a tile away, and its tree
 
+    U16 GetNumber() const { return mNumber; }                       // (our names)
+    U16 GetContinent() const { return mContinent; }
     bool FUN_0042c935(const U2DPoint<S32> &tile, S32 distance, S32 count);  // marks some of its trees near a tile
     void FUN_0042ca9d();                                            // finds mTreeKind
 

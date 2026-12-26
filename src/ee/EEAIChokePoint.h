@@ -9,6 +9,8 @@ public:
     EEAIChokePoint();
     virtual ~EEAIChokePoint();
 
+    void FUN_00420522(const std::vector<S32> &owners);          // adds these to its list
+
     std::vector<S32> mUnknown68;                // 68  in order, each once
     S32 mNumber;                                // 78
     U16 mContinent;                             // 7c  its number

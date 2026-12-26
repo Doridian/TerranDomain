@@ -170,3 +170,15 @@ void EEAIContinent::FUN_0042c3f3(U16 forest)
     if (found != mForests.end() && *found == forest)
         mForests.erase(found);
 }
+
+void EEAIContinent::FUN_0041c402(U16 area)
+{
+    if (std::find(mLandAreas.begin(), mLandAreas.end(), area) == mLandAreas.end())
+        mLandAreas.push_back(area);
+}
+
+void EEAIContinent::FUN_0041c463(U16 area)
+{
+    if (std::find(mShipAreas.begin(), mShipAreas.end(), area) == mShipAreas.end())
+        mShipAreas.push_back(area);
+}

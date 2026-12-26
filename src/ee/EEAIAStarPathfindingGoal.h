@@ -27,6 +27,8 @@ public:
     bool FUN_0041d36a(RTSTile *tile, S32 x, S32 y, bool isEnd); // whether the unit can stand there
     bool FUN_0041d4a0(U32 x, U32 y, bool isEnd);                // whether a tile can be entered
 
+    using EEAIAStarPathfindingGoalBase::FUN_004a648d;
+
     U32 FUN_004a64b5(U32 fromX, U32 fromY, U32 x, U32 y)
     {
         return mModifier == NULL ? FUN_0041cfff(fromX, fromY, x, y) : mModifier->FUN_00414b77(fromX, fromY, x, y);
@@ -35,6 +37,8 @@ public:
     {
         return mModifier == NULL ? FUN_0041d36a(tile, x, y, isEnd) : mModifier->FUN_00414b7d(tile, x, y, isEnd);
     }
+    bool IsTurnOver(S32 steps) const { return mStepsPerTurn != -1 && steps >= mStepsPerTurn; }      // (our name)
+    bool IsOverLimit(S32 steps) const { return mLimit != -1 && steps >= mLimit; }                   // (our name)
     S32 GetEstimate(S32 x, S32 y, S32 toX, S32 toY) const       // (our name)
     {
         return (UMAbs(x - toX) + UMAbs(y - toY)) * 10;

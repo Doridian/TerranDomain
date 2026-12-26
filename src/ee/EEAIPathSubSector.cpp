@@ -140,3 +140,36 @@ bool EEAIPathSubSector::FUN_0042e9de(U32 player)
     }
     return result;
 }
+
+void EEAIPathSubSector::FUN_0042ec8b(const std::vector<U2DPoint<S32> > &tiles)
+{
+    mTiles.Create(tiles);
+}
+
+void EEAIPathSubSector::FUN_0042ec48(U16 id)
+{
+    if (mBetween.size() > 0) {
+        std::multimap<U16, SubSectorPair>::iterator end = mBetween.upper_bound(id);
+        std::multimap<U16, SubSectorPair>::iterator at = mBetween.lower_bound(id);
+        if (at != mBetween.end())
+            mBetween.erase(at, end);
+    }
+}
+
+bool EEAIPathSubSector::FUN_0042eb94(EEAIPathSubSector *other)
+{
+    bool result = false;
+    std::multimap<U16, SubSectorPair>::iterator at;
+    for (at = mBetween.begin(); at != mBetween.end();) {
+        if ((*at).first == other->mID || (*at).second.first == other || (*at).second.second == other)
+            at = mBetween.erase(at);
+        else
+            ++at;
+    }
+    std::vector<EEAIPathSubSector *>::iterator found = std::find(mNeighbours.begin(), mNeighbours.end(), other);
+    if (found != mNeighbours.end()) {
+        result = true;
+        mNeighbours.erase(found);
+    }
+    return result;
+}

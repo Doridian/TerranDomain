@@ -10,8 +10,9 @@ running game with the probes below. **Guess** is said where it is one. The
 functions have no names in the executable, so they keep their addresses;
 classes are named by RTTI. The path manager and both searches are written
 (`src/ee/EEPathManager`, `EEAIAStar*`, `EEAIPathGoalModifiers`), and
-`make difftest` runs whole searches of ours and of the original's on random maps and graphs;
-how the graph is built and changed isn't written yet.
+`make difftest` runs whole searches of ours and of the original's on random maps and graphs.
+What builds the graph and keeps it up to date is written too (`src/ee/EEAIContinentManager`),
+but for 00426abd.
 
 ## In short
 
@@ -166,7 +167,54 @@ The questions the rest of the game asks:
 | 00421946 | the shore that ships of some areas can reach |
 | 0042e9de | does a gate let a player through |
 
-What builds and changes them isn't decompiled yet: 004230c6-00425219 and 00426577-00428dfd.
+### How it is built
+
+Everything is found by flooding: the same A* machine (`EEAIAStarMachine`), with a
+goal that says which tiles belong together and never reaches an end, so it
+stops when nothing connected is left. It starts at the last tile of the map, goes
+through all, and searches from each that nothing has claimed yet. Each kind has a goal and a storage of its own
+(`EEAIAStarContinentGoal`, `...HillGoal`, `...PathAreaGoal`, `...PathSectorGoal`, `...ChokePointGoal`).
+
+When the map is made (00426a47), from the terrain alone:
+
+1. Continents (00423452): one kind each. Tiles that only touch at a corner belong together
+   for cliffs and the map's edge alone. 004235f0 then writes the table of the tiles' continents,
+   which ones touch, and their shores.
+2. Hills (00423c9d): tiles on land that are high enough.
+
+When a game starts (00427d42), with its units and trees:
+
+1. How near each water tile is to the shore (00426577): 10 for each of the eight neighbours that is
+   one, 10 more for each cliff's, negated if the tile is a shore itself, cut to ±120. In the tile (+0x14) and in
+   a table that lasts until the end of this list.
+2. Path areas (004240d3, the rule in 0041b627 and 0041b9c9): land without
+   anything, a forest, deep water and shallow water (each in three: at a shore, near one, far
+   from it), cliffs, the edge. **Each building is an area of its own**, a wall or a gate too.
+3. Sectors (0042434f): squares by the table above, in columns, numbered from 1. Then a search from
+   each tile inside its square and its path area: that is a subsector, with its centre
+   and its neighbours (004246e8). Two that only touch at a corner are
+   neighbours with the two in between noted (00423255), which the
+   search asks when it goes that way.
+4. Choke points (0042340f): the computer player's, not the search's. One that
+   touches the map's edge is dropped again if all but one of the areas it's of touch it, too (00427dff).
+5. How many trees are around each land tile (00426577 again), in the same field as the shores.
+6. What ships reach (00423e3f with 1), then what land units reach (with 2): floods over path areas, which give
+   each the number that 00425f9f compares. Ships go through docks and naval yards.
+7. The rectangles of the scenario (00424a53).
+
+Small maps (below 75, fewer than five players, fewer than 1000 of `EEWorld`'s +0xd0) then free the
+tables of continents and subsectors, to save 4 bytes per tile, and from then on look
+through a square's subsectors, tile by tile, for every question about a tile (0042602d).
+
+### What it costs
+
+- Building: five floods over all tiles (continents, path areas, subsectors, ships, land)
+  and a smaller one for the hills. A node, and a lookup in a hashed list, for each tile. Once per game.
+- A change: the whole square again, whatever changed in it: up to 21 × 21 tiles, and the borders with all its
+  neighbours (00424ddd, one tile further on each side). Then each tile whose
+  kind changed goes through 00426abd alone, which may split or join path areas and goes
+  through **all** subsectors of the map for each area it drops.
+- Memory: a subsector holds a list of its tiles, a path area another one.
 
 The search costs 10 for a straight step, 14 for a diagonal one and 1 between
 subsectors of one sector, whatever the
@@ -184,10 +232,41 @@ of a way, or none, whether or not one exists.
 ### How it follows the buildings
 
 A new or lost building that blocks, or a gate, marks its sectors
-(004288a7), and 004a3641 rebuilds them: **after 10 s** of game time for a new
-one, at once for a gate or a loss. One sector per 100 ms, and only in a tick
+(004288a7, 00422db6), and 004a3641 rebuilds them: **after 10 s** of game time for a new
+one, at once for a gate or a loss, unless a change is waiting already: then both wait
+for the first one's time (004a36f3). One sector per 100 ms (004278c3), and only in a tick
 where the graph's queue is empty. Until then the graph leads through the new
 wall. The tile search then finds the wall, and has to go round it, or ends at it.
+
+For a sector, 004278c3 deletes its subsectors (0042809d; their ids are used again), floods it
+anew with the units that stand there now, joins the new ones to their neighbours (00424ddd), corrects the path
+areas of tiles that are another kind now (00426abd), and tells each new subsector its area.
+
+A tree that is gone (004285c6) leaves its forest, and lowers the count of trees of the nine tiles around at once.
+Whether the forest's path area opens isn't asked there.
+
+Never made anew during a game: continents, hills, choke points, the
+nearness to shores.
+
+### Where it is weak
+
+For a better one, which is a later goal:
+
+- **It is late.** 10 s, then ten sectors a second at best, and none while graph searches
+  wait, which is when there are many units. A town that burns
+  or a long wall touches many sectors.
+- **The size of a square decides the detour.** Ways go from centre to centre, and
+  the centre is of the subsector's tiles, wherever the unit enters it. The largest maps have the smallest squares by mistake.
+- **Many small areas.** Each building is a path area and a subsector, so a dense town has
+  more nodes than open country, though none can be entered.
+- **It knows no width.** A gap of a tile joins two subsectors for a tank as for a man.
+- **Reachability is by continent** for land units (004256be): it has the numbers that would tell
+  (+0x86), but doesn't ask them, so a walled goal costs a whole search.
+- **One field for two things**: the tile's +0x14 is the nearness of the shore on water and the trees on land.
+
+What a replacement has to keep: the results must be the same on every machine, so its
+order and its budget may depend on the game's state only, never on time.
+
 
 ### Its result
 

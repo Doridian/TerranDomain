@@ -39,6 +39,8 @@ public:
 
     TMap *GetMap() const { return mMap; }                                   // (our name)
     TGoal &GetGoal() { return mGoal; }                                      // (our name)
+    // for searches one after the other in the same storage, whose tiles stay as they are (our name)
+    void SetSize(S32 width, S32 height) { FUN_0041fbef(width, height); }
 
 protected:
     bool FUN_004a53b0();                                                    // opens the first node

@@ -37,14 +37,16 @@ public:
     void FUN_0042c361(U16 forest);                              // and forest
     void FUN_0042c3aa(U16 hill);                                // and hill
     void FUN_0042c3f3(U16 forest);                              // one forest less
+    void FUN_0041c402(U16 area);                                // one more land area, if it's new
+    void FUN_0041c463(U16 area);                                // and ship area
 
     std::vector<U2DPoint<S32> > mShore;         // 68  its tiles beside another continent (our name)
     std::vector<S32> mChokePoints;              // 78  these are numbers in EEAIContinentManager's lists, in order (our names)
     std::vector<U16> mForests;                  // 88
     std::vector<U16> mAreas;                    // 98
     std::vector<U16> mHills;                    // a8
-    std::vector<U16> mUnknownb8;                // b8
-    std::vector<U16> mUnknownc8;                // c8
+    std::vector<U16> mShipAreas;                // b8  the EEAIPathArea::mShipArea of its path areas (our names)
+    std::vector<U16> mLandAreas;                // c8  and mLandArea
     unsigned char mKind;                        // d8  kContinentLand and so on
     U16 mNumber;                                // da
 };

@@ -26,6 +26,12 @@ public:
     void FUN_0042e696();                                        // deletes its subsectors
     void FUN_0042e6d8(U16 area);                                // a path area is no longer in it
 
+    void SetPlace(const U2DPoint<S32> &place, const U2DRectangle<S32> &tiles)
+    {
+        mPlace = place;
+        mTiles = tiles;
+    }
+
     std::map<U16, EEAIPathSubSector *> mSubSectors;     // 4   by their ids
     std::vector<EEAIContinent *> mContinents;           // 10  the subsectors'
     std::vector<U16> mAreas;                            // 20  the ids of the subsectors' path areas, in order

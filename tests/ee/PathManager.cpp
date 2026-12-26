@@ -680,3 +680,215 @@ DIFFTEST(Dump, "EEPathManager::FUN_004a1065")
             continents->mSubSectors.pop_back();
     }
 }
+
+// ---- a unit asks for a way ----
+
+class FakeTiles : public TileMachine {
+public:
+    FakeTiles() : TileMachine(kSearchLand, sMap) {}
+    virtual void FUN_004a4fe1()
+    {
+        Put(mGoal.mStart);
+        Put(mGoal.mGoal);
+        Put(mGoal.mUnknown54);
+        Put(mTarget);
+        sRun->Put(mGoal.mLimit);
+        sRun->Put(mGoal.mStepsPerTurn);
+        sRun->Put(mNoCorners);
+        sRun->Put(mIsRunning);
+        mIsRunning = sRun->OneIn(2);
+    }
+    virtual void FUN_004a431b() { sRun->Put(431); }
+    virtual void FUN_004a4387(S32 limit) { mGoal.mLimit = limit; }
+};
+
+static FakeTiles *sTileMachine;
+
+static bool __fastcall AnswerGraph(EEPathManager *, int, EEComplexUnit *unit, const U2DPoint<S32> &from,
+                                   const U2DPoint<S32> &to, U32 player, U32 id, S32 limit,
+                                   EEAIGraphPathGoalModifierBase *modifier, bool isInOneTurn)
+{
+    PutUnit(unit);
+    Put(from);
+    Put(to);
+    sRun->Put(player);
+    sRun->Put(id);
+    sRun->Put(limit);
+    sRun->Put((U32)modifier);
+    sRun->Put(isInOneTurn);
+    MakeWaypoints(*sRun, unit);
+    return sRun->OneIn(2);
+}
+
+static void __fastcall NoteSentTo(EEPathManager *, int, EEComplexUnit *unit, const U2DPoint<S32> &to)
+{
+    PutUnit(unit);
+    Put(to);
+}
+
+static void __fastcall NoteCancel(EEPathManager *, int, EEComplexUnit *unit, bool withGraph)
+{
+    PutUnit(unit);
+    sRun->Put(withGraph);
+}
+
+static bool __fastcall AnswerFirst(EEPathManager *, int, EEComplexUnit *unit, EEMap *, U32 id, const U2DPoint<S32> &from,
+                                   U2DPoint<S32> &to)
+{
+    PutUnit(unit);
+    sRun->Put(id);
+    Put(from);
+    Put(to);
+    to = RandomTile(*sRun);
+    return sRun->OneIn(3);
+}
+
+static TileMachine *__fastcall GiveTiles(EEPathManager *, int, U32 id, EEMap *map)
+{
+    sRun->Put(id);
+    sRun->Put(map == (EEMap *)sMap);
+    return sTileMachine;
+}
+
+static void __fastcall NoteFree(EEPathManager *, int, EEAIAStarMachineBase *machine) { sRun->Put(machine == sTileMachine); }
+
+static void __fastcall NoteFound(EEPathManager *, int, EEPathManagerNode *node)
+{
+    PutUnit(node->mUnit);
+    Put(node->mGoal);
+    sRun->Put(node->mMachine == sTileMachine);
+    sRun->Put(node->mTurns);
+}
+
+static bool __fastcall AnswerHuman(EEPlayer *) { return sRun->OneIn(2); }
+
+DIFFTEST(AsksForWay, "EEPathManager::FUN_004a1aff")
+{
+    void (EEPathManager::*ask)(EEComplexUnit *, const U2DPoint<S32> &, const U2DPoint<S32> &, bool, S32, bool,
+                               EEAIGraphPathGoalModifierBase *);
+    static U32 playerVirtuals[0x80];
+    S32 i;
+    t.Function(ask);
+    EEPathManager *manager = Manager(t);
+    sTileMachine = new FakeTiles;
+    for (i = 0; i < 0x80; i++)
+        playerVirtuals[i] = (U32)AnswerHuman;
+    Replace(t, "EEPathManager::FUN_004a164f", AnswerGraph);
+    Replace(t, "EEPathManager::FUN_004a0b53", NoteSentTo);
+    Replace(t, "EEPathManager::FUN_004a35aa", NoteCancel);
+    Replace(t, "EEPathManager::FUN_004a24e1", AnswerFirst);
+    Replace(t, "EEPathManager::FUN_004a13ee", GiveTiles);
+    Replace(t, "EEPathManager::FUN_004a0e2f", NoteSteps);
+    Replace(t, "EEPathManager::FUN_004a327e", NoteFound);
+    Replace(t, "EEPathManager::FUN_004a3414", NoteFree);
+    Replace(t, "EEAIAStarPathfindingGoalBase::FUN_0041d67e", NoteUnit);
+    while (t.Case(40000)) {
+        MakeUnits(t);
+        for (i = 0; i < 3; i++)
+            *(U32 **)(EEPlayer *)sPlayers[i] = playerVirtuals;
+        EEComplexUnit *unit = sThings[0];
+        unit->mUnknown2d4 = t.Random(0, 9);
+        unit->mUnknown341 = t.OneIn(4);
+        unit->mUnknown1cc = t.OneIn(4) ? (EEComplexUnit *)sThings[1] : NULL;
+        EEUGLocation goal(t.RandomFloat(0.0f, 90.0f), t.RandomFloat(0.0f, 90.0f), 0.0f, false, false, false, 0.0f, t.OneIn(2), 0);
+        unit->mCurrentGoal = t.OneIn(4) ? NULL : &goal;
+        U2DPoint<S32> from = RandomTile(t);
+        if (t.OneIn(20))
+            from.SetX(-10000);
+        if (t.OneIn(20))
+            from.SetY(-10000);
+        sTileMachine->mIsRunning = t.OneIn(2);
+        sTileMachine->mNoCorners = false;
+        (manager->*ask)(unit, from, RandomTile(t), t.OneIn(2), t.OneIn(2) ? t.Random(-1, 0) : t.Random(1, 300), t.OneIn(2),
+                        (EEAIGraphPathGoalModifierBase *)t.Random(0, 1));
+        t.Put(unit->mUnknown2d4);
+        t.Put((U32)manager->mSearches.size());
+        t.Put(unit->GetReferenceCount());
+        for (; manager->mSearches.size() != 0; manager->mSearches.pop_back()) {
+            NoteFound(manager, 0, manager->mSearches.back());
+            manager->mSearches.back()->FUN_004a099f();
+        }
+        unit->mCurrentGoal = NULL;
+        FreeWaypoints(unit);
+    }
+}
+
+static EEUnit *__fastcall AnswerUnit(EEWorld *, int, U32 id)
+{
+    sRun->Put(id);
+    return id < kThings ? (EEUnit *)(EEComplexUnit *)sThings[id] : NULL;
+}
+
+// after loading a game
+DIFFTEST(AsksAgain, "EEPathManager::FUN_004a3136")
+{
+    void (EEPathManager::*ask)(RTSMap *);
+    U32 virtuals[2];
+    t.Function(ask);
+    EEPathManager *manager = Manager(t);
+    ReplaceWays(t);
+    Replace(t, "RTSWorld::FUN_0053b889", AnswerUnit);
+    Replace(t, "EEPathManager::FUN_004a1aff", NoteRequest);
+    virtuals[0] = ((U32 *)Original("EEComplexUnit::vftable"))[-1];      // its type is all that's asked for
+    while (t.Case(10000)) {
+        MakeUnits(t);
+        EEUGLocation goal(1.0f, 2.0f, 0.0f, false, false, false, 0.0f, t.OneIn(2), 0);
+        EEUGAttackUnit attack(false);
+        S32 i;
+        for (i = 0; i < kThings; i++) {
+            *(U32 **)(EEComplexUnit *)sThings[i] = virtuals + 1;
+            sThings[i]->mCurrentGoal = t.OneIn(3) ? NULL : t.OneIn(2) ? (EEUnitGoal *)&goal : &attack;
+        }
+        for (i = t.Random(0, 5); i > 0; i--)
+            manager->mUnknownac.push_back(std::make_pair((U32)t.Random(0, kThings + 1), RandomTile(t)));
+        (manager->*ask)((RTSMap *)(EEMap *)sMap);
+        t.Put((U32)manager->mUnknownac.size());
+    }
+}
+
+DIFFTEST(TakesWay, "EEPathManager::FUN_004a32c0")
+{
+    void (EEPathManager::*take)(EEPathManagerNode *);
+    static Made<EEPathManagerNode> node;
+    t.Function(take);
+    EEPathManager *manager = Manager(t);
+    ReplaceWays(t);
+    while (t.Case(10000)) {
+        MakeUnits(t);
+        EEComplexUnit *unit = sThings[0];
+        for (S32 i = t.Random(0, 3); i > 0; i--)
+            unit->mUnknown194.push_back(RandomTile(t));
+        node->mMachine = sBounded;
+        node->mUnit = unit;
+        (manager->*take)(node);
+        t.Put(unit->mUnknown33e);
+        t.Put((U32)unit->mUnknown194.size());
+        typedef std::vector<U2DPoint<S32> > Tiles;
+        unit->mUnknown194.~Tiles();
+        memset(&unit->mUnknown194, 0, sizeof(unit->mUnknown194));
+    }
+}
+
+DIFFTEST(NodeStarts, "EEPathManagerNode::EEPathManagerNode")
+{
+    static Made<EEPathManagerNode> node;
+    static Made<EEAutoPathRequest> request;
+    void (__fastcall *make)(void *, int, EEComplexUnit *, EEAIAStarMachineBase *, EEAIAStarGraphMachineBase *, EEAutoPathRequest *);
+    t.Function(make);
+    Manager(t);
+    while (t.Case(1000)) {
+        MakeUnits(t);
+        request.Clear();
+        memset((void *)(EEPathManagerNode *)node, 0xcd, sizeof(EEPathManagerNode));
+        make(node, 0, t.OneIn(2) ? NULL : (EEComplexUnit *)sThings[0], (EEAIAStarMachineBase *)t.Random(0, 9),
+             (EEAIAStarGraphMachineBase *)t.Random(0, 9), t.OneIn(2) ? NULL : (EEAutoPathRequest *)request);
+        Put(node->mGoal);
+        t.Put((U32)node->mMachine);
+        t.Put((U32)node->mGraphMachine);
+        t.Put(node->mRequest == (EEAutoPathRequest *)request);
+        PutUnit(node->mUnit);
+        t.Put(&node->mUnknown20, 0x14);
+        t.Put(sThings[0]->GetReferenceCount());
+        t.Put(request->GetReferenceCount());
+    }
+}

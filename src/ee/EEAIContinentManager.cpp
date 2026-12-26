@@ -1,16 +1,64 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEAIContinentManager.h"
 
+#include "ChokePoints.h"
+#include "EEAIAStarContinentGoal.h"
+#include "EEAIAStarHillGoal.h"
+#include "EEAIAStarMachine.h"
+#include "EEAIAStarPathAreaGoal.h"
+#include "EEAIAStarPathSectorGoal.h"
 #include "EEAIPathSector.h"
 #include "EEAIPathSubSector.h"
 #include "EEComplexUnit.h"
 #include "EEMap.h"
 #include "EEUnitClass.h"
 #include "EEWorld.h"
+#include "EEAIFOContinentScreenBase.h"
+#include "EEPathManager.h"
+#include "EESMArea.h"
+#include "UnitFunctions.h"
+#include "EEScenarioManager.h"
 #include "RTSTile.h"
+#include "UnitClassRows.h"
 #include "UnitFunctions.h"
 
 #include <algorithm>
+
+// no code, but less is inlined after it (docs/DECOMPILING.md). (Our name.)
+#define TEN_SIZES(list) \
+    list.size(), list.size(), list.size(), list.size(), list.size(), \
+    list.size(), list.size(), list.size(), list.size(), list.size()
+#define EIGHTY_SIZES(list) \
+    TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list), \
+    TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list)
+
+S32 DAT_00917dc8;
+
+// the searches that find the areas (our names)
+typedef EEAIAStarMachine<EEAIAStarHillStorage, EEAIAStarHillGoal, EEMap> HillMachine;
+typedef EEAIAStarMachine<EEAIAStarPathAreaStorage, EEAIAStarPathAreaGoal, EEMap> PathAreaMachine;
+
+template class EEAIAStarMachine<EEAIAStarContinentStorage, EEAIAStarContinentGoal, EEMap>;
+template class EEAIAStarMachine<EEAIAStarHillStorage, EEAIAStarHillGoal, EEMap>;
+template class EEAIAStarMachine<EEAIAStarPathAreaStorage, EEAIAStarPathAreaGoal, EEMap>;
+template class EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>;
+
+void FUN_005248d4()
+{
+}
+
+// Deletes all of a list, and says how many there were. (The name is ours.)
+template <class T>
+S32 DeleteAll(std::vector<T> &list)
+{
+    S32 count = 0;
+    for (std::vector<T>::iterator at = list.begin(); at != list.end(); ++at) {
+        delete *at;
+        count++;
+    }
+    list.clear();
+    return count;
+}
 
 EEAIContinent *EEAIContinentManager::FUN_0041c537(U32 x, U32 y) const
 {
@@ -495,14 +543,14 @@ EEAIContinent *EEAIContinentManager::FUN_0042c48a(U16 number) const
     return mContinents[number];
 }
 
-EEAIContinent *EEAIContinentManager::FUN_0042c49a(EEUnit *unit) const
-{
-    return IsOnMap(unit->mTileX, unit->mTileY) ? FUN_0041c537(unit->mTileX, unit->mTileY) : NULL;
-}
-
 EEAIContinent *EEAIContinentManager::FUN_0042c4c2(const U2DPoint<S32> &tile) const
 {
     return FUN_0041c537(tile.GetX(), tile.GetY());
+}
+
+EEAIContinent *EEAIContinentManager::FUN_0042c49a(EEUnit *unit) const
+{
+    return IsOnMap(unit->mTileX, unit->mTileY) ? FUN_0041c537(unit->mTileX, unit->mTileY) : NULL;
 }
 
 EEAIForest *EEAIContinentManager::FUN_0042c4d5(EEUnit *unit) const
@@ -541,4 +589,1377 @@ U16 EEAIContinentManager::FUN_0042c557(U32 x, U32 y) const
 void EEAIContinentManager::FUN_0042c59a(EEAIPathSector *sector)
 {
     mSectors[sector->mNumber] = sector;
+}
+
+S32 EEAIContinentManager::FUN_00422934(const U2DPoint<S32> &tile)
+{
+    RTSTile *mapTile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tile);
+    S32 result = 0;
+    if (mapTile != NULL) {
+        EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(tile.GetX(), tile.GetY());
+        if (continent->mKind == kContinentLand) {
+            if (mapTile->mTerrainType == kTerrainShallowWater) {
+                S32 shore = DAT_00917bc8.FUN_00425632(tile.GetX(), tile.GetY());
+                if (shore < 0)
+                    result = kPathAreaShallowNegative;
+                else
+                    result = shore > 0 ? kPathAreaShallowPositive : kPathAreaShallow;
+            } else
+                result = kPathAreaLand;
+            if (FUN_0042ca21(mapTile) != 0) {
+                for (RTSTUnitList *at = mapTile->mFirstUnit; at != NULL; at = at->mNext) {
+                    EEUnit *unit = (EEUnit *)at->mUnit;
+                    if (unit->mClass->mField_198 == 3 && unit->mResourceAmount > 0) {
+                        result = kPathAreaForest;
+                        break;
+                    }
+                }
+            } else {
+                for (RTSTUnitList *at = mapTile->mFirstUnit; at != NULL; at = at->mNext) {
+                    EEUnit *unit = (EEUnit *)at->mUnit;
+                    if ((unit->mClass->mField_37c || unit->mClass->mClassType == kClassGate) && !unit->FUN_005f3487()
+                        && unit->mHitPoints > 0 && (unit->mClass->mField_198 != 3 || unit->mResourceAmount > 0)) {
+                        result = kPathAreaBuilding;
+                        if (unit->mClass->mClassType == kClassGate)
+                            result = kPathAreaGate;
+                        else if (unit->mClass->mIsInSet9)
+                            result = kPathAreaWall;
+                        break;
+                    }
+                }
+            }
+        } else if (continent->mKind == kContinentWater) {
+            S32 shore = DAT_00917bc8.FUN_00425632(tile.GetX(), tile.GetY());
+            if (shore < 0)
+                result = kPathAreaDeepNegative;
+            else
+                result = shore > 0 ? kPathAreaDeepPositive : kPathAreaDeepWater;
+        } else if (continent->mKind == kContinentOutside)
+            result = kPathAreaOutside;
+        else if (continent->mKind == kContinentCliff)
+            result = kPathAreaCliff;
+    }
+    return result;
+}
+
+S32 EEAIContinentManager::FUN_00422a8b(const U2DPoint<S32> &tile)
+{
+    RTSTile *mapTile = EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(tile);
+    S32 result = -1;
+    if (mapTile != NULL) {
+        for (RTSTUnitList *at = mapTile->mFirstUnit; at != NULL; at = at->mNext) {
+            EEUnit *unit = (EEUnit *)at->mUnit;
+            if ((unit->mClass->mField_37c || unit->mClass->mClassType == kClassGate) && !unit->FUN_005f3487()
+                && unit->mHitPoints > 0 && (unit->mClass->mField_198 != 3 || unit->mResourceAmount > 0)) {
+                result = unit->mUnitID;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+void EEAIContinentManager::FUN_00422af4()
+{
+    DAT_00917bc8.FUN_004230c6();
+    delete[] DAT_00917bc8.mUnknownfc;
+    delete[] DAT_00917bc8.mTileContinents;
+    delete[] DAT_00917bc8.mUnknownf0;
+    delete[] DAT_00917bc8.mTileSubSectors;
+    DAT_00917bc8.mUnknownfc = NULL;
+    DAT_00917bc8.mTileContinents = NULL;
+    DAT_00917bc8.mUnknownf0 = NULL;
+    DAT_00917bc8.mTileSubSectors = NULL;
+    FUN_005248d4();
+    EEAIAStarStorage::FUN_0041f759();
+}
+
+void EEAIContinentManager::FUN_00422db6(std::vector<U2DPoint<S32> > &tiles)
+{
+    std::sort(tiles.begin(), tiles.end());
+    std::vector<U2DPoint<S32> >::iterator end = std::unique(tiles.begin(), tiles.end());
+    if (end != tiles.end())
+        tiles.erase(end, tiles.end());
+    for (S32 i = tiles.size() - 1; i >= 0; i--) {
+        EEAIPathSector *sector = FUN_00425fd4(tiles[i]);
+        if (sector != NULL) {
+            std::map<U16, std::vector<U2DPoint<S32> > >::iterator at = mChangedTiles.find(sector->mNumber);
+            if (at != mChangedTiles.end()) {
+                (*at).second.push_back(tiles[i]);
+            } else {
+                std::pair<std::map<U16, std::vector<U2DPoint<S32> > >::iterator, bool> made =
+                    mChangedTiles.insert(std::make_pair(sector->mNumber, std::vector<U2DPoint<S32> >()));
+                if (made.second == true) {
+                    (*made.first).second.push_back(*(tiles.begin() + i));
+                }
+            }
+        }
+    }
+}
+
+bool EEAIContinentManager::FUN_00422fa3(const U2DPoint<S32> &tile, U2DPoint<S32> waterTile, std::vector<U2DPoint<S32> > &shores)
+{
+    bool result = false;
+    if (DAT_00917bc8.IsOnMap(tile.GetX(), tile.GetY())) {
+        EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(tile.GetX(), tile.GetY());
+        result = true;
+        if (continent != NULL && continent->mKind == kContinentLand) {
+            result = EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(tile)->mTerrainType == kTerrainShallowWater;
+            if (!result) {
+                shores.push_back(tile);
+                continent->mShore.push_back(tile);
+                continent->mShore.push_back(waterTile);
+            }
+        }
+    }
+    return result;
+}
+
+void EEAIContinentManager::FUN_0042301d(EEMap *map, EEAIPathArea **&areas)
+{
+    S32 width = map->GetSize();
+    S32 height = map->GetSize();
+    for (S32 x = width - 1; x >= 0; x--) {
+        for (S32 y = map->GetSize() - 1; y >= 0; y--) {
+            if (IsOnMap(x, y) && map->GetTile(x, y) != NULL)
+                areas[x * height + y] = FUN_00425f16(U2DPoint<S32>(x, y));
+            else
+                areas[x * height + y] = NULL;
+        }
+    }
+}
+
+void EEAIContinentManager::FUN_004230c6()
+{
+    mChangedTiles.clear();
+    FUN_00423175();
+    FUN_004231a4();
+    FUN_004231af();
+    FUN_00423187();
+    FUN_004231f5();
+    FUN_004231bd();
+    FUN_004231c8();
+    mSubSectors.clear();
+    mAreasByID.clear();
+    mLastID = 0;
+    mUnknown108 = 0;
+    mNextAreaID = 0;
+    mLastSubSectorID = 0;
+    mUnknown110 = 0;
+    mUnknown114 = 0;
+    mUnknown118 = 0;
+    mContinentCount = 0;
+    mWidth = 0;
+    mHeight = 0;
+    mState = 0;
+    mUnknown1c.clear();
+    mUnknown2c.clear();
+    mFreeAreaIDs.clear();
+}
+
+void EEAIContinentManager::FUN_00423175()
+{
+    DeleteAll(mChokePoints);
+    FUN_005248d4();
+}
+
+void EEAIContinentManager::FUN_00423187()
+{
+    DeleteAll(mContinents);
+    mLandTileCount = 0;
+    mWaterTileCount = 0;
+}
+
+void EEAIContinentManager::FUN_004231a4()
+{
+    DeleteAll(mForests);
+}
+
+void EEAIContinentManager::FUN_004231af()
+{
+    DeleteAll(mHills);
+}
+
+void EEAIContinentManager::FUN_004231bd()
+{
+    DeleteAll(mAreas);
+}
+
+void EEAIContinentManager::FUN_004231c8()
+{
+    DeleteAll(mSectors);
+    mLastSubSectorID = 0;
+    mFreeSubSectorIDs.clear();
+    mSectorRegions.FUN_0042e476();
+}
+
+void EEAIContinentManager::FUN_004231f5()
+{
+    DeleteAll(mRectangleAreas);
+}
+
+S32 EEAIContinentManager::FUN_00423203(U32 x, U32 y)
+{
+    S32 result = 0;
+    RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(x, y);
+    if (tile != NULL)
+        for (RTSTUnitList *at = tile->mFirstUnit; at != NULL; at = at->mNext)
+            if (((EEUnit *)at->mUnit)->mClass->mField_198 == 3)
+                result += 10;
+    return result;
+}
+
+void EEAIContinentManager::FUN_00423255(std::vector<EEAIPathSubSector *> *&subSectors, EEAIPathSubSector *subSector,
+                                        const U16 &other, bool isDiagonal, const SubSectorPair &between)
+{
+    EEAIPathSubSector *neighbour = (*subSectors)[other];
+    if (neighbour != NULL) {
+        if (!isDiagonal) {
+            if (subSector->FUN_0042c2f9(other)) {
+                subSector->FUN_0042ec48(other);
+                neighbour->FUN_0042ec48(subSector->mID);
+            }
+        } else {
+            if (!subSector->FUN_0041e7c3(neighbour))
+                subSector->AddBetween(other, between);
+            if (!neighbour->FUN_0041e7c3(subSector))
+                neighbour->AddBetween(subSector->mID, between);
+        }
+        if (!subSector->FUN_0041e7c3(neighbour))
+            subSector->AddNeighbour(neighbour);
+        if (!neighbour->FUN_0041e7c3(subSector))
+            neighbour->AddNeighbour(subSector);
+    }
+}
+
+void EEAIContinentManager::FUN_004233b7()
+{
+    delete[] mUnknownf0;
+    mUnknownf0 = new S32[mWidth * mHeight];
+    memset(mUnknownf0, 0, mWidth * mHeight * sizeof(S32));
+}
+
+void EEAIContinentManager::FUN_00423407()
+{
+    mUnknown110 = 0;
+}
+
+void EEAIContinentManager::FUN_0042340f(EEMap *map)
+{
+    S32 size = map->mPlayableHeight;
+    S32 distance = 7;
+    if (size <= 42)
+        distance = 4;
+    else if (size <= 58)
+        distance = 5;
+    else if (size <= 75)
+        distance = 6;
+    else if (size <= 105)
+        distance = 6;
+    FUN_00420711(map, distance);
+    FUN_00427dff();
+}
+
+void EEAIContinentManager::FUN_00423452(EEMap *map)
+{
+    ContinentMachine machine(6, map);
+    std::map<U16, EEAIContinent *>::iterator at;
+    machine.SetSize(map->GetSize(), map->GetSize());
+    for (S32 x = map->GetSize() - 1; x >= 0; x--) {
+        for (S32 y = map->GetSize() - 1; y >= 0; y--) {
+            if (machine.GetTile(x, y).mNumber == 0) {
+                RTSTile *tile = map->FUN_004039ac(x, y);
+                if (tile != NULL) {
+                    machine.SetNoCorners(tile->mTerrainType != kTerrainCliff && !map->IsOnEdge(x, y));
+                    machine.GetGoal().mStart.SetXY(x, y);
+                    machine.GetGoal().mGoal.SetXY(map->GetSize(), map->GetSize());
+                    machine.FUN_004a4fe1();
+                    machine.GetGoal().FUN_00419a35();
+                    machine.GetGoal().FUN_00419ae0();
+                }
+            }
+        }
+    }
+    FUN_00423187();
+    mContinents.resize(machine.GetGoal().mNumber, NULL);
+    EEAIAStarContinentGoal &goal = machine.GetGoal();
+    for (at = goal.mContinents.begin(); at != goal.mContinents.end(); ++at) {
+        EEAIContinent *continent = (*at).second;
+        if (continent->mKind != kContinentWater)
+            mLandTileCount += continent->mTiles.Size();
+        else
+            mWaterTileCount += continent->mTiles.Size();
+        continent->mID = GetNextID();
+        FUN_0042c464(continent);
+        mContinents[(*at).first] = continent;
+    }
+    FUN_004235f0(machine, map);
+}
+
+void EEAIContinentManager::FUN_004235f0(ContinentMachine &machine, EEMap *map)
+{
+    U2DPoint<S32> beside;
+    EEMap *itsMap = machine.GetGoal().mMap;
+    delete[] mUnknownfc;
+    delete[] mTileContinents;
+    mUnknown1c.clear();
+    mWidth = map->GetWidth();
+    mHeight = map->GetHeight();
+    mTileContinents = new U16[mWidth * mHeight];
+    mContinentCount = machine.GetGoal().mNumber;
+    mUnknownfc = new bool[mContinentCount * mContinentCount];
+    memset(mUnknownfc, 0, mContinentCount * mContinentCount);
+
+    S32 width = machine.GetWidth();
+    S32 height = machine.GetHeight();
+    for (S32 x = 0; x < width; x++) {
+        for (S32 y = 0; y < height; y++) {
+            U16 other;
+            U16 number = machine.GetTile(x, y).mNumber;
+            mTileContinents[x * mWidth + y] = number;
+            if (number != 0) {
+                mUnknownfc[mContinentCount * number + number] = true;
+                mUnknownfc[mContinentCount * number + number] = true;
+                if (machine.GetTile(x, y).mKind != kContinentOutside) {
+                    if (x - 1 >= 0 && y >= 0) {
+                        other = machine.GetTile(x - 1, y).mNumber;
+                        if (other != number && other != 0 && machine.GetTile(x - 1, y).mKind != kContinentOutside) {
+                            mUnknownfc[mContinentCount * number + other] = true;
+                            mUnknownfc[mContinentCount * other + number] = true;
+                        }
+                    }
+                    if (x >= 0 && y - 1 >= 0) {
+                        other = machine.GetTile(x, y - 1).mNumber;
+                        if (other != number && other != 0 && machine.GetTile(x, y - 1).mKind != kContinentOutside) {
+                            mUnknownfc[mContinentCount * number + other] = true;
+                            mUnknownfc[mContinentCount * other + number] = true;
+                        }
+                    }
+                    FUN_004282b8(itsMap, x, y);
+                }
+            }
+        }
+    }
+
+    for (S32 i = mUnknown1c.size() - 1; i >= 0; i--) {
+        EEAIContinent *continent = GetContinentOf(mUnknown1c[i]);
+        if (continent != NULL) {
+            continent->mShore.push_back(mUnknown1c[i]);
+            if (continent->mKind == kContinentWater) {
+                beside.SetXY(mUnknown1c[i].GetX() - 1, mUnknown1c[i].GetY());
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+                beside.SetXY(mUnknown1c[i].GetX() - 1, mUnknown1c[i].GetY() + 1);
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+                beside.SetXY(mUnknown1c[i].GetX() - 1, mUnknown1c[i].GetY() - 1);
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+                beside.SetXY(mUnknown1c[i].GetX() + 1, mUnknown1c[i].GetY());
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+                beside.SetXY(mUnknown1c[i].GetX() + 1, mUnknown1c[i].GetY() + 1);
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+                beside.SetXY(mUnknown1c[i].GetX() + 1, mUnknown1c[i].GetY() - 1);
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+                beside.SetXY(mUnknown1c[i].GetX(), mUnknown1c[i].GetY() - 1);
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+                beside.SetXY(mUnknown1c[i].GetX(), mUnknown1c[i].GetY() + 1);
+                FUN_00422fa3(beside, mUnknown1c[i], mUnknown1c);
+            }
+        }
+    }
+
+    std::sort(mUnknown1c.begin(), mUnknown1c.end());
+    std::vector<U2DPoint<S32> >::iterator end = std::unique(mUnknown1c.begin(), mUnknown1c.end());
+    if (end != mUnknown1c.end())
+        mUnknown1c.erase(end, mUnknown1c.end());
+    std::sort(mUnknown2c.begin(), mUnknown2c.end());
+    for (S32 j = mContinents.size() - 1; j > 0; j--)
+        if (mContinents[j] != NULL)
+            mContinents[j]->FUN_0042217c(true);
+}
+
+void EEAIContinentManager::FUN_00423c9d(EEMap *map)
+{
+    HillMachine machine(10, map);
+    std::map<U16, EEAIHill *>::iterator at;
+    machine.SetSize(map->GetSize(), map->GetSize());
+    machine.mNoCorners = false;
+    for (S32 x = map->GetSize() - 1; x >= 0; x--) {
+        for (S32 y = map->GetSize() - 1; y >= 0; y--) {
+            EEAIContinent *continent = FUN_0041c537(x, y);
+            if (continent != NULL && continent->mKind != kContinentWater && machine.GetTile(x, y).mNumber == 0) {
+                RTSTile *tile = map->FUN_004039ac(x, y);
+                if (tile != NULL) {
+                    S32 level = UMFloor(tile->GetHeight() / (map->GetMaximumSlope() * 0.5f) + 0.00001f);
+                    if (tile->mTerrainType != kTerrainCliff && level >= 4) {
+                        machine.GetGoal().mStart.SetXY(x, y);
+                        machine.GetGoal().mGoal.SetXY(map->GetSize(), map->GetSize());
+                        machine.FUN_004a4fe1();
+                        machine.GetGoal().FUN_0041ad4a();
+                        machine.GetGoal().FUN_0041adf8();
+                    }
+                }
+            }
+        }
+    }
+    mHills.resize(machine.GetGoal().mNumber, NULL);
+    EEAIAStarHillGoal &goal = machine.GetGoal();
+    for (at = goal.mHills.begin(); at != goal.mHills.end(); ++at) {
+        EEAIHill *hill = (*at).second;
+        hill->mID = GetNextID();
+        mHills[hill->mNumber] = hill;
+        EEAIContinent *continent = FindContinent(hill->mContinent);
+        if (continent != NULL)
+            continent->FUN_0042c3aa(hill->mNumber);
+        FUN_0042c464(hill);
+    }
+}
+
+void EEAIContinentManager::FUN_00423e3f(EEMap *map, S32 what)
+{
+    PathAreaMachine machine(14, map);
+    EEAIPathArea **areas = NULL;
+    S32 size = map->GetSize();
+    machine.SetSize(size, size);
+    machine.mNoCorners = true;
+    areas = new EEAIPathArea *[size * size];
+    FUN_0042301d(map, areas);
+    machine.GetGoal().mTileAreas = areas;
+    machine.GetGoal().mWidth = size;
+    for (S32 x = map->GetSize() - 1; x >= 0; x--) {
+        for (S32 y = map->GetSize() - 1; y >= 0; y--) {
+            RTSTile *tile = map->FUN_004039ac(x, y);
+            if (tile != NULL) {
+                bool isIt;
+                if (what == EEAIAStarPathAreaGoal::kFindShipAreas)
+                    isIt = tile->mTerrainType == kTerrainDeepWater || tile->mTerrainType == kTerrainShallowWater;
+                else
+                    isIt = tile->mTerrainType != kTerrainDeepWater;
+                if (isIt == true) {
+                    EEAIPathArea *area = areas[x * size + y];
+                    if (area != NULL && area->mKind != kPathAreaForest) {
+                        if (what != EEAIAStarPathAreaGoal::kFindShipAreas)
+                            goto notShips;
+                        if (area->mShipArea != 0) {
+notShips:
+                            if (what != EEAIAStarPathAreaGoal::kFindLandAreas)
+                                continue;
+                            if (area->mLandArea != 0)
+                                continue;
+                        } else {
+                            bool isForShips;
+                            RTSTUnitList *at;
+                            switch (area->mKind) {
+                            case kPathAreaDeepWater:
+                            case kPathAreaShallow:
+                            case kPathAreaShallowNegative:
+                            case kPathAreaShallowPositive:
+                            case kPathAreaDeepNegative:
+                            case kPathAreaDeepPositive:
+                                isForShips = true;
+                                break;
+                            case kPathAreaBuilding:
+                                isForShips = false;
+                                for (at = tile->mFirstUnit; at != NULL && !isForShips; at = at->mNext) {
+                                    EEUnit *unit = (EEUnit *)at->mUnit;
+                                    if ((unit->mClass->mIndex == kDock || unit->mClass->mIndex == kNavalYard)
+                                        && unit->mHitPoints > 0 && !unit->FUN_005f3487())
+                                        isForShips = true;
+                                    else
+                                        isForShips = false;
+                                }
+                                break;
+                            default:
+                                isForShips = false;
+                            }
+                            if (!isForShips)
+                                continue;
+                        }
+                        {
+                            machine.GetGoal().mWhat = what;
+                            // kPathAreaCliff's number, which kTerrainCliff is meant to be
+                            machine.SetNoCorners(tile->mTerrainType != kPathAreaCliff && !map->IsOnEdge(x, y));
+                            machine.GetGoal().mStart.SetXY(x, y);
+                            machine.GetGoal().mGoal.SetXY(map->GetSize(), map->GetSize());
+                            machine.FUN_004a4fe1();
+                            machine.GetGoal().FUN_0041b3dc();
+                            machine.GetGoal().FUN_0041b470();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (what == EEAIAStarPathAreaGoal::kFindLandAreas)
+        mUnknown114 = machine.GetGoal().mNumber;
+    else if (what == EEAIAStarPathAreaGoal::kFindShipAreas)
+        mUnknown118 = machine.GetGoal().mNumber;
+    delete[] areas;
+    machine.ForgetLookedAt();
+    machine.FUN_004a431b();
+}
+
+void EEAIContinentManager::FUN_004240d3(EEMap *map)
+{
+    PathAreaMachine machine(14, map);
+    std::map<U16, EEAIPathArea *>::iterator at;
+    std::map<U16, EEAIForest *>::iterator forestAt;
+    machine.SetSize(map->GetSize(), map->GetSize());
+    machine.mNoCorners = true;
+    for (S32 x = map->GetSize() - 1; x >= 0; x--) {
+        for (S32 y = map->GetSize() - 1; y >= 0; y--) {
+            if (FUN_0041c537(x, y) != NULL && machine.GetArea(x, y) == 0) {
+                machine.GetGoal().mStart.SetXY(x, y);
+                machine.GetGoal().mGoal.SetXY(map->GetSize(), map->GetSize());
+                machine.FUN_004a4fe1();
+                machine.GetGoal().FUN_0041b3dc();
+                machine.GetGoal().FUN_0041b470();
+            }
+        }
+    }
+    TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas);
+    U16 count = machine.GetGoal().mNextArea;
+    mAreas.resize(count, NULL);
+    mNextAreaID = count;
+    EEAIAStarPathAreaGoal &goal = machine.GetGoal();
+    for (at = goal.mAreas.begin(); at != goal.mAreas.end(); ++at) {
+        EEAIPathArea *area = (*at).second;
+        area->EEAIArea::mID = GetNextID();
+        mAreas[area->GetID()] = area;
+        EEAIContinent *continent = FUN_0042c48a(area->GetContinent());
+        if (continent != NULL)
+            continent->FUN_00421657(area->mID);
+        FUN_0042c464(area);
+    }
+    mForests.resize(goal.mNextForest, NULL);
+    for (forestAt = goal.mForests.begin(); forestAt != goal.mForests.end(); ++forestAt) {
+        EEAIForest *forest = (*forestAt).second;
+        forest->mID = GetNextID();
+        mForests[forest->GetNumber()] = forest;
+        EEAIContinent *continent = mContinents[forest->GetContinent()];
+        if (continent != NULL)
+            continent->FUN_0042c361(forest->mNumber);
+        FUN_0042c464(forest);
+    }
+    machine.ForgetLookedAt();
+    machine.FUN_004a431b();
+    FUN_0042434f(map, &machine);
+    for (S32 i = mSubSectors.size() - 1; i >= 0; i--) {
+        EEAIPathSubSector *subSector = mSubSectors[i];
+        if (subSector != NULL) {
+            EEAIContinent *continent = FindContinent(subSector->mContinent);
+            if (continent != NULL)
+                subSector->mSector->FUN_0042e564(continent);
+        }
+    }
+}
+
+void EEAIContinentManager::FUN_0042434f(EEMap *map, EEAIAStarPathAreaStorage *areas)
+{
+    PathSectorMachine machine(15, map);
+    std::map<U16, EEAIPathSubSector *>::iterator at;
+    U2DRectangle<S32> tiles;
+    U2DPoint<S32> place;
+    U2DPoint<S32> last;
+    S32 size = 7;
+    S32 number = 1;
+    FUN_004231c8();
+    if (map->mPlayableHeight <= 42) {
+        size = 7;
+        DAT_00917dc8 = 8;
+    } else if (map->mPlayableHeight <= 58) {
+        size = 10;
+        DAT_00917dc8 = 10;
+    } else if (map->mPlayableHeight <= 75) {
+        size = 12;
+        DAT_00917dc8 = 12;
+    } else if (map->mPlayableHeight <= 105) {
+        size = 15;
+        DAT_00917dc8 = 14;
+    } else if (map->mPlayableHeight <= 160) {
+        size = 19;
+        DAT_00917dc8 = 16;
+    } else if (map->mPlayableHeight <= 220) {
+        size = 21;
+        DAT_00917dc8 = 18;
+    } else
+        DAT_00917dc8 = 14;
+    machine.SetSize(map->GetSize(), map->GetSize());
+    mSectorRegions.FUN_0042e485(map, size);
+    mSectors.resize(mSectorRegions.mCountY * mSectorRegions.mCountX + 1, NULL);
+    for (S32 i = 0; i < mSectorRegions.mCountX; i++) {
+        for (S32 j = 0; j < mSectorRegions.mCountY; j++) {
+            EEAIPathSector *sector = new EEAIPathSector();
+            place.SetXY(i, j);
+            sector->mNumber = number++;
+            EEAIPathSectorRegionInformation &regions = mSectorRegions;
+            S32 left = regions.mSize * place.GetX();
+            S32 top = regions.mSize * place.GetY();
+            if (left < 0)
+                left = 0;
+            tiles.SetLeft(left);
+            if (top < 0)
+                top = 0;
+            tiles.SetTop(top);
+            last = regions.FUN_0042c294(place);
+            tiles.SetRight(last.GetX() < map->GetSize() - 1 ? last.GetX() : map->GetSize() - 1);
+            tiles.SetBottom(last.GetY() < map->GetSize() - 1 ? last.GetY() : map->GetSize() - 1);
+            sector->SetPlace(place, tiles);
+            FUN_0042c59a(sector);
+        }
+    }
+    machine.GetGoal().mAreas = areas;
+    machine.mNoCorners = false;
+    for (S32 x = map->GetSize() - 1; x >= 0; x--) {
+        for (S32 y = map->GetSize() - 1; y >= 0; y--) {
+            if (machine.GetSubSector(x, y) == 0 && map->GetTile(x, y) != NULL) {
+                EEAIPathSector *sector = FUN_00425fd4(U2DPoint<S32>(x, y));
+                machine.GetGoal().mSector = sector;
+                machine.GetGoal().mSectorBounds = sector->mTiles;
+                machine.GetGoal().mStart.SetXY(x, y);
+                machine.GetGoal().mGoal.SetXY(map->GetSize(), map->GetSize());
+                machine.FUN_004a4fe1();
+                machine.GetGoal().FUN_0041e8ec();
+                machine.GetGoal().FUN_0041e990();
+            }
+        }
+    }
+    mSubSectors.resize(mLastSubSectorID + 1, NULL);
+    EEAIAStarPathSectorGoal &goal = machine.GetGoal();
+    for (at = goal.mSubSectors.begin(); at != goal.mSubSectors.end(); ++at) {
+        EEAIPathSubSector *subSector = (*at).second;
+        subSector->FUN_0042c2d5();
+        mSubSectors[(*at).first] = subSector;
+        EEAIPathArea *area = GetArea(subSector->mArea);
+        if (area != NULL) {
+            EEAIPathSector *sector = FUN_00425fd4(subSector->mCenter);
+            if (sector != NULL) {
+                area->FUN_0042e3e6(sector->mNumber);
+                sector->FUN_0042e5c1(area->mID);
+            }
+        }
+    }
+    FUN_004246e8(machine, map);
+}
+
+void EEAIContinentManager::FUN_004246e8(PathSectorMachine &machine, EEMap *map)
+{
+    SubSectorPair between(NULL, NULL);
+    U16 other;
+    S32 count;
+    std::vector<EEAIPathSubSector *> *subSectors = &mSubSectors;
+    other = 0;
+    delete[] mTileSubSectors;
+    mTileSubSectors = new U16[mWidth * mHeight];
+    S32 width = machine.GetWidth();
+    S32 height = machine.GetHeight();
+    for (S32 x = 0; x < width; x++) {
+        for (S32 y = 0; y < height; y++) {
+            U16 id = machine.GetSubSector(x, y);
+            mTileSubSectors[x * mWidth + y] = id;
+            between.first = NULL;
+            between.second = NULL;
+            if (id != 0) {
+                EEAIPathSubSector *subSector = FUN_004a66e7(id);
+                if (x - 1 >= 0 && y >= 0) {
+                    other = machine.GetSubSector(x - 1, y);
+                    if (other != id && other != 0)
+                        FUN_00423255(subSectors, subSector, other, false, between);
+                }
+                if (x >= 0 && y - 1 >= 0) {
+                    other = machine.GetSubSector(x, y - 1);
+                    if (other != id && other != 0)
+                        FUN_00423255(subSectors, subSector, other, false, between);
+                }
+                if (x - 1 >= 0 && y - 1 >= 0) {
+                    other = machine.GetSubSector(x - 1, y - 1);
+                    if (other != id && other != 0) {
+                        count = 0;
+                        if (y >= 0) {
+                            U16 side = machine.GetSubSector(x - 1, y);
+                            if (side != id && side != other) {
+                                if (side != 0) {
+                                    EEAIPathSubSector *first = (*subSectors)[side];
+                                    if (first != NULL) {
+                                        count = 1;
+                                        between.first = first;
+                                    }
+                                }
+                            } else
+                                count = 0;
+                        }
+                        if (count == 1 && x >= 0) {
+                            U16 side = machine.GetSubSector(x, y - 1);
+                            if (side != id && side != other) {
+                                if (side != 0) {
+                                    EEAIPathSubSector *second = (*subSectors)[side];
+                                    if (second != NULL) {
+                                        count = 2;
+                                        between.second = second;
+                                    }
+                                }
+                            } else
+                                count = 0;
+                        }
+                        if (count != 2) {
+                            between.first = NULL;
+                            between.second = NULL;
+                        }
+                        FUN_00423255(subSectors, subSector, other, count == 2, between);
+                    }
+                }
+                if (x + 1 < width && y - 1 >= 0) {
+                    other = machine.GetSubSector(x + 1, y - 1);
+                    if (other != id && other != 0) {
+                        count = 0;
+                        if (y < height) {
+                            U16 side = machine.GetSubSector(x + 1, y);
+                            if (side != id && side != other) {
+                                if (side != 0) {
+                                    EEAIPathSubSector *first = (*subSectors)[side];
+                                    if (first != NULL) {
+                                        count = 1;
+                                        between.first = first;
+                                    }
+                                }
+                            } else
+                                count = 0;
+                        }
+                        if (count == 1 && x >= 0) {
+                            U16 side = machine.GetSubSector(x, y - 1);
+                            if (side != id && side != other) {
+                                if (side != 0) {
+                                    EEAIPathSubSector *second = (*subSectors)[side];
+                                    if (second != NULL) {
+                                        count = 2;
+                                        between.second = second;
+                                    }
+                                }
+                            } else
+                                count = 0;
+                        }
+                        if (count != 2) {
+                            between.first = NULL;
+                            between.second = NULL;
+                        }
+                        FUN_00423255(subSectors, subSector, other, count == 2, between);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void EEAIContinentManager::FUN_00424a53(EEMap *map)
+{
+    U2DRectangle<S32> rectangle;
+    std::vector<U2DPoint<S32> > tiles;
+    S32 number = 1;
+    S32 count = 0;
+    if (EEWorld::DAT_00918300.mScenarioManager != NULL) {
+        std::vector<EESMArea *> &areas = EEWorld::DAT_00918300.mScenarioManager->mAreas;
+        for (S32 i = areas.size() - 1; i >= 0; i--)
+            if (areas[i] != NULL && !areas[i]->FUN_005aa1aa() && areas[i]->mRectangle.GetHeight() > 0.0f
+                && areas[i]->mRectangle.GetWidth() > 0.0f)
+                count++;
+        if (count > 0) {
+            mRectangleAreas.resize(count + 1, NULL);
+            for (S32 j = mRectangleAreas.size() - 1; j >= 0; j--)
+                mRectangleAreas[j] = NULL;
+            // those that are off the map weren't counted
+            for (S32 k = areas.size() - 1; k >= 0; k--) {
+                if (areas[k] != NULL && areas[k]->mRectangle.GetHeight() > 0.0f
+                    && areas[k]->mRectangle.GetWidth() > 0.0f) {
+                    EEAIRectangleArea *area = new EEAIRectangleArea();
+                    area->mLandCount = 0;
+                    area->mWaterCount = 0;
+                    area->mNumber = number++;
+                    area->mID = GetNextID();
+                    area->mType = kAreaRectangle;
+                    area->mUnknown78 = areas[k]->mID;
+                    rectangle.SetTop((S32)areas[k]->mRectangle.GetTop());
+                    rectangle.SetBottom((S32)areas[k]->mRectangle.GetBottom());
+                    rectangle.SetLeft((S32)areas[k]->mRectangle.GetLeft());
+                    rectangle.SetRight((S32)areas[k]->mRectangle.GetRight());
+                    area->SetRectangle(rectangle);
+                    tiles.clear();
+                    for (S32 x = rectangle.GetLeft(); x <= rectangle.GetRight(); x++)
+                        for (S32 y = rectangle.GetTop(); y <= rectangle.GetBottom(); y++)
+                            tiles.push_back(U2DPoint<S32>(x, y));
+                    area->FUN_00411242(tiles);
+                    FUN_00422f63(area);
+                }
+            }
+        }
+    }
+}
+
+void EEAIContinentManager::FUN_00424ddd(std::map<U16, std::vector<U2DPoint<S32> > > &sectors, std::vector<EEAIPathSubSector *> &subSectors)
+{
+    std::vector<EEAIPathSubSector *> *all = &mSubSectors;
+    SubSectorPair between(NULL, NULL);
+    std::vector<U2DPoint<S32> > tiles;
+    std::map<U16, std::vector<U2DPoint<S32> > >::iterator at;
+    U16 other = 0;
+    S32 count;
+    for (S32 i = subSectors.size() - 1; i >= 0; i--) {
+        EEAIPathSubSector *made = subSectors[i];
+        made->mTiles.BuildPointList(tiles, true);
+        if (mTileSubSectors != NULL)
+            for (S32 j = tiles.size() - 1; j >= 0; j--)
+                SetTileSubSector(tiles[j], made->GetID());
+    }
+    for (at = sectors.begin(); at != sectors.end(); ++at) {
+        EEAIPathSector *sector = FUN_0042c51f((*at).first);
+        S32 size = EEWorld::DAT_00918300.mMap->GetSize();
+        S32 right = sector->mTiles.GetRight() + 2 < size ? sector->mTiles.GetRight() + 2 : size;
+        S32 bottom = sector->mTiles.GetBottom() + 2 < size ? sector->mTiles.GetBottom() + 2 : size;
+        for (S32 x = sector->mTiles.GetLeft() - 1 > 0 ? sector->mTiles.GetLeft() - 1 : 0; x < right; x++) {
+            for (S32 y = sector->mTiles.GetTop() - 1 > 0 ? sector->mTiles.GetTop() - 1 : 0; y < bottom; y++) {
+                U16 id = FUN_0042c557(x, y);
+                if (mTileSubSectors != NULL)
+                    mTileSubSectors[x * mWidth + y] = id;
+                between.first = NULL;
+                between.second = NULL;
+                if (id != 0) {
+                    EEAIPathSubSector *subSector = FUN_004a66e7(id);
+                    if (x - 1 >= 0 && y >= 0) {
+                        other = FUN_0042c557(x - 1, y);
+                        if (other != id && other != 0)
+                            FUN_00423255(all, subSector, other, false, between);
+                    }
+                    if (x >= 0 && y - 1 >= 0) {
+                        other = FUN_0042c557(x, y - 1);
+                        if (other != id && other != 0)
+                            FUN_00423255(all, subSector, other, false, between);
+                    }
+                    if (x - 1 >= 0 && y - 1 >= 0) {
+                        other = FUN_0042c557(x - 1, y - 1);
+                        if (other != id && other != 0) {
+                            count = 0;
+                            if (y >= 0) {
+                                U16 side = FUN_0042c557(x - 1, y);
+                                if (side != id && side != other) {
+                                    if (side != 0) {
+                                        EEAIPathSubSector *first = (*all)[side];
+                                        if (first != NULL) {
+                                            count = 1;
+                                            between.first = first;
+                                        }
+                                    }
+                                } else
+                                    count = 0;
+                            }
+                            if (count == 1 && x >= 0) {
+                                U16 side = FUN_0042c557(x, y - 1);
+                                if (side != id && side != other) {
+                                    if (side != 0) {
+                                        EEAIPathSubSector *second = (*all)[side];
+                                        if (second != NULL) {
+                                            count = 2;
+                                            between.second = second;
+                                        }
+                                    }
+                                } else
+                                    count = 0;
+                            }
+                            if (count != 2) {
+                                between.first = NULL;
+                                between.second = NULL;
+                            }
+                            FUN_00423255(all, subSector, other, count == 2, between);
+                        }
+                    }
+                    if (x + 1 < right && y - 1 >= 0) {
+                        other = FUN_0042c557(x + 1, y - 1);
+                        if (other != id && other != 0) {
+                            count = 0;
+                            if (y < bottom) {
+                                U16 side = FUN_0042c557(x + 1, y);
+                                if (side != id && side != other) {
+                                    if (side != 0) {
+                                        EEAIPathSubSector *first = (*all)[side];
+                                        if (first != NULL) {
+                                            count = 1;
+                                            between.first = first;
+                                        }
+                                    }
+                                } else
+                                    count = 0;
+                            }
+                            if (count == 1 && x >= 0) {
+                                U16 side = FUN_0042c557(x, y - 1);
+                                if (side != id && side != other) {
+                                    if (side != 0) {
+                                        EEAIPathSubSector *second = (*all)[side];
+                                        if (second != NULL) {
+                                            count = 2;
+                                            between.second = second;
+                                        }
+                                    }
+                                } else
+                                    count = 0;
+                            }
+                            if (count != 2) {
+                                between.first = NULL;
+                                between.second = NULL;
+                            }
+                            FUN_00423255(all, subSector, other, count == 2, between);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+U16 EEAIContinentManager::FUN_00425219(S32 what, const U2DPoint<S32> &tile, S32 kind)
+{
+    U16 result = 0;
+    std::vector<U2DPoint<S32> > tiles;
+    EEMap *map = (EEMap *)EEWorld::DAT_00918300.mMap;
+    if (map != NULL) {
+        if (what == EEAIAStarPathAreaGoal::kFindLandAreas) {
+            tiles.reserve(8);
+            tiles.push_back(U2DPoint<S32>(tile.GetX() - 1, tile.GetY() - 1));
+            tiles.push_back(U2DPoint<S32>(tile.GetX() - 1, tile.GetY()));
+            tiles.push_back(U2DPoint<S32>(tile.GetX() - 1, tile.GetY() + 1));
+            tiles.push_back(U2DPoint<S32>(tile.GetX(), tile.GetY() - 1));
+            tiles.push_back(U2DPoint<S32>(tile.GetX(), tile.GetY() + 1));
+            tiles.push_back(U2DPoint<S32>(tile.GetX() + 1, tile.GetY() - 1));
+            tiles.push_back(U2DPoint<S32>(tile.GetX() + 1, tile.GetY()));
+            tiles.push_back(U2DPoint<S32>(tile.GetX() + 1, tile.GetY() + 1));
+            for (S32 i = tiles.size() - 1; i >= 0; i--) {
+                if (map->FUN_004039ac(tiles[i]) != NULL) {
+                    EEAIPathArea *area = FUN_00425f16(tiles[i]);
+                    if (area != NULL) {
+                        switch (area->mKind) {
+                        case kPathAreaDeepWater:
+                            break;
+                        case kPathAreaCliff:
+                        case kPathAreaForest:
+                        case kPathAreaOutside:
+                            if (kind != area->mKind)
+                                break;
+                        default:
+                            result = area->mLandArea;
+                            i = -1;
+                        }
+                    }
+                }
+            }
+        } else if (what == EEAIAStarPathAreaGoal::kFindShipAreas) {
+            if (map->FUN_004039ac(tile) != NULL) {
+                RTSTile *itsTile = map->FUN_004039ac(tile);
+                if (itsTile->mTerrainType == kTerrainDeepWater || itsTile->mTerrainType == kTerrainShallowWater) {
+                    tiles.reserve(8);
+                    tiles.push_back(U2DPoint<S32>(tile.GetX() - 1, tile.GetY() - 1));
+                    tiles.push_back(U2DPoint<S32>(tile.GetX() - 1, tile.GetY()));
+                    tiles.push_back(U2DPoint<S32>(tile.GetX() - 1, tile.GetY() + 1));
+                    tiles.push_back(U2DPoint<S32>(tile.GetX(), tile.GetY() - 1));
+                    tiles.push_back(U2DPoint<S32>(tile.GetX(), tile.GetY() + 1));
+                    tiles.push_back(U2DPoint<S32>(tile.GetX() + 1, tile.GetY() - 1));
+                    tiles.push_back(U2DPoint<S32>(tile.GetX() + 1, tile.GetY()));
+                    tiles.push_back(U2DPoint<S32>(tile.GetX() + 1, tile.GetY() + 1));
+                    for (S32 i = tiles.size() - 1; i >= 0; i--) {
+                        if (map->FUN_0040dd00(*(tiles.begin() + i)) != NULL) {
+                            RTSTile *besideTile = map->FUN_0040dd00(*(tiles.begin() + i));
+                            if (besideTile->mTerrainType == kTerrainDeepWater || besideTile->mTerrainType == kTerrainShallowWater) {
+                                EEAIPathArea *area = FUN_00425f16(*(tiles.begin() + i));
+                                if (area != NULL) {
+                                    result = area->mShipArea;
+                                    i = -1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}
+
+void EEAIContinentManager::FUN_00425a1c(U16 continent, U16 other, std::vector<U16> &continents, EEAIFOContinentScreenBase &screen)
+{
+    std::vector<U16> itsContinents;
+    std::vector<U16> othersContinents;
+    continents.clear();
+    FUN_00425541(itsContinents, continent);
+    FUN_00425541(othersContinents, other);
+    for (S32 i = itsContinents.size() - 1; i >= 0; i--)
+        if (screen.FUN_00459075(itsContinents[i]))
+            continents.push_back(itsContinents[i]);
+    for (S32 j = othersContinents.size() - 1; j >= 0; j--)
+        if (screen.FUN_00459075(othersContinents[j]))
+            continents.push_back(othersContinents[j]);
+    std::sort(continents.begin(), continents.end());
+    std::vector<U16>::iterator end = std::unique(continents.begin(), continents.end());
+    if (end != continents.end())
+        continents.erase(end, continents.end());
+}
+
+void EEAIContinentManager::FUN_00426577(bool isShore)
+{
+    EEMap *map = (EEMap *)EEWorld::DAT_00918300.mMap;
+    for (S32 x = mWidth - 1; x >= 0; x--) {
+        for (S32 y = mHeight - 1; y >= 0; y--) {
+            RTSTile *tile = map->FUN_004039ac(x, y);
+            if (tile != NULL) {
+                S32 value;
+                if (isShore) {
+                    if (tile->mTerrainType != kTerrainDeepWater && tile->mTerrainType != kTerrainShallowWater)
+                        continue;
+                    value = FUN_0042c4f6(x, y - 1) ? 10 : 0;
+                    value += FUN_0042c4f6(x, y + 1) ? 10 : 0;
+                    value += FUN_0042c4f6(x + 1, y - 1) ? 10 : 0;
+                    value += FUN_0042c4f6(x + 1, y) ? 10 : 0;
+                    value += FUN_0042c4f6(x + 1, y + 1) ? 10 : 0;
+                    value += FUN_0042c4f6(x - 1, y - 1) ? 10 : 0;
+                    value += FUN_0042c4f6(x - 1, y) ? 10 : 0;
+                    value += FUN_0042c4f6(x - 1, y + 1) ? 10 : 0;
+                    if (!mUnknown2c.empty()) {
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x, y - 1)) ? 10 : 0;
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x, y + 1)) ? 10 : 0;
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x + 1, y - 1)) ? 10 : 0;
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x + 1, y)) ? 10 : 0;
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x + 1, y + 1)) ? 10 : 0;
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x - 1, y - 1)) ? 10 : 0;
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x - 1, y)) ? 10 : 0;
+                        value += std::binary_search(mUnknown2c.begin(), mUnknown2c.end(), U2DPoint<S32>(x - 1, y + 1)) ? 10 : 0;
+                    }
+                    if (FUN_0042c4f6(x, y))
+                        value = -10 - value;
+                } else {
+                    if (tile->mTerrainType == kTerrainDeepWater || tile->mTerrainType == kTerrainShallowWater)
+                        continue;
+                    value = FUN_00423203(x, y);
+                    value += FUN_00423203(x, y + 1);
+                    value += FUN_00423203(x, y - 1);
+                    value += FUN_00423203(x + 1, y - 1);
+                    value += FUN_00423203(x + 1, y);
+                    value += FUN_00423203(x + 1, y + 1);
+                    value += FUN_00423203(x - 1, y - 1);
+                    value += FUN_00423203(x - 1, y);
+                    value += FUN_00423203(x - 1, y + 1);
+                }
+                if (value != 0) {
+                    mUnknownf0[x * mWidth + y] = value;
+                    if (value <= -120)
+                        value = -120;
+                    if (value >= 120)
+                        value = 120;
+                    tile->mUnknown14 = (signed char)value;
+                }
+            }
+        }
+    }
+    mUnknown2c.clear();
+}
+
+void EEAIContinentManager::FUN_00426a47(RTSMap *map)
+{
+    mUnknown130 = true;
+    FUN_004230c6();
+    delete[] mUnknownfc;
+    delete[] mTileContinents;
+    delete[] mUnknownf0;
+    delete[] mTileSubSectors;
+    mUnknownfc = NULL;
+    mTileContinents = NULL;
+    mUnknownf0 = NULL;
+    mTileSubSectors = NULL;
+    FUN_00423452((EEMap *)map);
+    FUN_00423c9d((EEMap *)map);
+}
+
+bool EEAIContinentManager::FUN_004278c3()
+{
+    PathSectorMachine machine(15, (EEMap *)EEWorld::DAT_00918300.mMap);
+    std::map<U16, std::vector<U2DPoint<S32> > > sectors;
+    std::map<U16, std::vector<U2DPoint<S32> > >::iterator at;
+    std::map<U16, EEAIPathSubSector *>::iterator subSectorAt;
+    std::vector<EEAIPathSubSector *> made;
+    U2DRectangle<S32> tiles;
+    EEMap *map = (EEMap *)EEWorld::DAT_00918300.mMap;
+    machine.mNoCorners = true;
+    machine.GetGoal().mIsUpdate = true;
+    S32 count = 0;
+    for (at = mChangedTiles.begin(); at != mChangedTiles.end() && count < 1; ++at, count++)
+        sectors.insert(*at);
+    if (sectors.begin() != sectors.end()) {
+        for (at = sectors.begin(); at != sectors.end(); ++at) {
+            EEAIPathSector *sector = mSectors[(*at).first];
+            FUN_0042809d(sector);
+            FUN_00428283(sector);
+            tiles.Extend(sector->mTiles.GetTopLeft());
+            tiles.Extend(sector->mTiles.GetBottomRight());
+        }
+    } else {
+        S32 size = map->GetSize();
+        tiles.SetTop(0);
+        tiles.SetLeft(0);
+        tiles.SetBottom(size);
+        tiles.SetRight(size);
+    }
+    machine.GetGoal().SetBounds(tiles);
+    S32 end = map->GetSize();
+    machine.SetSize(end, end);
+    for (at = sectors.begin(); at != sectors.end(); ++at) {
+        EEAIPathSector *sector = mSectors[(*at).first];
+        for (S32 x = sector->mTiles.GetRight(); x >= sector->mTiles.GetLeft(); x--) {
+            for (S32 y = sector->mTiles.GetBottom(); y >= sector->mTiles.GetTop(); y--) {
+                if (machine.GetSubSector(x, y) == 0 && map->FUN_004039ac(x, y) != NULL) {
+                    sector = FUN_00425fd4(U2DPoint<S32>(x, y));
+                    machine.GetGoal().SetSector(sector);
+                    machine.GetGoal().mStart.SetXY(x, y);
+                    machine.GetGoal().mGoal.SetXY(map->GetSize(), map->GetSize());
+                    machine.FUN_004a4fe1();
+                    machine.GetGoal().FUN_0041e8ec();
+                    machine.GetGoal().FUN_0041e990();
+                }
+            }
+        }
+    }
+    if (mLastSubSectorID >= mSubSectors.size())
+        mSubSectors.insert(mSubSectors.end(), mLastSubSectorID - mSubSectors.size() + 1, (EEAIPathSubSector *)NULL);
+    for (subSectorAt = machine.GetGoal().mSubSectors.begin(); subSectorAt != machine.GetGoal().mSubSectors.end(); ++subSectorAt) {
+        EEAIPathSubSector *subSector = (*subSectorAt).second;
+        subSector->FUN_0042c2d5();
+        mSubSectors[(*subSectorAt).first] = subSector;
+        subSector->mUnknown5c = true;
+        made.push_back(subSector);
+    }
+    FUN_00424ddd(sectors, made);
+    mState = 2;
+    for (S32 i = machine.GetGoal().mChangedTiles.size() - 1; i >= 0; i--)
+        FUN_00426abd(machine.GetGoal().mChangedTiles[i]);
+    for (S32 j = made.size() - 1; j >= 0; j--) {
+        made[j]->mUnknown5c = true;
+        EEAIPathArea *area = FUN_00425f16(made[j]->mCenter);
+        if (area != NULL) {
+            EEAIPathSector *sector = FUN_00425fd4(made[j]->mCenter);
+            if (sector != NULL) {
+                sector->FUN_0042e5c1(area->mID);
+                area->FUN_0042e3e6(sector->mNumber);
+            }
+            made[j]->mArea = area->mID;
+        }
+        made[j]->mUnknown5c = false;
+    }
+    mState = 0;
+    FUN_00423407();
+    return mChangedTiles.size() == 0;
+}
+
+// (our name)
+inline void Free(U16 *&list)
+{
+    delete[] list;
+    list = NULL;
+}
+
+void EEAIContinentManager::FUN_00427d42(RTSMap *map)
+{
+    FUN_004233b7();
+    FUN_00426577(true);
+    FUN_004240d3((EEMap *)map);
+    FUN_0042340f((EEMap *)map);
+    FUN_00426577(false);
+    FUN_00423e3f((EEMap *)map, EEAIAStarPathAreaGoal::kFindShipAreas);
+    FUN_00423e3f((EEMap *)map, EEAIAStarPathAreaGoal::kFindLandAreas);
+    FUN_00424a53((EEMap *)map);
+    delete mUnknownf0;
+    mUnknownf0 = NULL;
+    if (map->mPlayableHeight < 75 && EEWorld::DAT_00918300.mPlayerCount < 5 && (S32)EEWorld::DAT_00918300.mUnknownd0 < 1000) {
+        Free(mTileContinents);
+        Free(mTileSubSectors);
+    }
+    FUN_00423407();
+    mUnknown130 = false;
+}
+
+void EEAIContinentManager::FUN_00427dff()
+{
+    std::vector<EEAIContinent *> outside;
+    U2DPoint<S32> tile;
+    U2DPoint<S32> othersTile;
+    for (S32 i = mContinents.size() - 1; i >= 0; i--)
+        if (mContinents[i] != NULL && mContinents[i]->mKind == kContinentOutside)
+            outside.push_back(mContinents[i]);
+    for (S32 j = mChokePoints.size() - 1; j >= 0; j--) {
+        EEAIChokePoint *chokePoint = mChokePoints[j];
+        if (chokePoint != NULL) {
+            for (S32 k = outside.size() - 1; k >= 0; k--) {
+                outside[k]->FUN_0041143b(chokePoint, tile, othersTile);
+                if (tile.DistanceToSquared(othersTile) <= 1) {
+                    S32 count = 0;
+                    for (S32 m = chokePoint->mUnknown68.size() - 1; m >= 0; m--) {
+                        EEAIArea *owner = FUN_004111f6(chokePoint->mUnknown68.begin()[m]);
+                        if (owner != NULL) {
+                            for (S32 n = outside.size() - 1; n >= 0; n--) {
+                                if (owner != outside[n]) {
+                                    tile = U2DPoint<S32>(0, 0);
+                                    othersTile = U2DPoint<S32>(0, 0);
+                                    outside[n]->FUN_0041143b(owner, tile, othersTile);
+                                    if (tile.DistanceToSquared(othersTile) <= 1)
+                                        count++;
+                                }
+                            }
+                        }
+                    }
+                    if (count > 0 && count >= chokePoint->mUnknown68.size() - 1) {
+                        FUN_0042823e(chokePoint);
+                        mChokePoints.begin()[j] = NULL;
+                        delete chokePoint;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void EEAIContinentManager::FUN_0042809d(EEAIPathSector *sector)
+{
+    std::map<U16, EEAIPathSubSector *>::iterator at;
+    std::vector<U2DPoint<S32> > tiles;
+    std::vector<U16> ids;
+    ids.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
+    ids.reserve(sector->mSubSectors.size());
+    for (at = sector->mSubSectors.begin(); at != sector->mSubSectors.end(); ++at) {
+        EEAIPathSubSector *subSector = (*at).second;
+        for (S32 i = subSector->mNeighbours.size() - 1; i >= 0; i--)
+            subSector->mNeighbours[i]->FUN_0042eb94(subSector);
+        SetSubSector(subSector->mID, NULL);
+        subSector->mTiles.BuildPointList(tiles, true);
+        if (mTileSubSectors != NULL)
+            for (S32 j = tiles.size() - 1; j >= 0; j--) {
+                SetTileSubSector(tiles[j], 0);
+            }
+        ids.push_back(subSector->GetID());
+    }
+    sector->FUN_0042e696();
+    if (ids.size() > 0)
+        mFreeSubSectorIDs.insert(mFreeSubSectorIDs.end(), ids.begin(), ids.end());
+}
+
+bool EEAIContinentManager::FUN_0042823e(EEAIArea *area)
+{
+    std::map<U32, EEAIArea *>::iterator at = mAreasByID.find(area->GetUniqueID());
+    bool isKnown = at != mAreasByID.end();
+    if (isKnown)
+        mAreasByID.erase(at);
+    return isKnown;
+}
+
+void EEAIContinentManager::FUN_00428283(EEAIPathSector *sector)
+{
+    std::map<U16, std::vector<U2DPoint<S32> > >::iterator at = mChangedTiles.find(sector->mNumber);
+    if (at != mChangedTiles.end())
+        mChangedTiles.erase(at);
+}
+
+// whether a tile beside one is a shore, or a cliff. (Our name.) A macro: the original has it eight times in the code.
+#define LOOK_FOR_SHORE(getTile) \
+    { \
+        RTSTile *beside = getTile; \
+        if (beside != NULL) { \
+            S32 terrain = beside->mTerrainType; \
+            bool isShore = !(terrain == kTerrainDeepWater || terrain == kTerrainShallowWater || terrain == kTerrainCliff); \
+            isNearCliff = isNearCliff || (!isShore && terrain == kTerrainCliff); \
+            if (isShore) \
+                goto shore; \
+        } \
+    }
+
+void EEAIContinentManager::FUN_004282b8(EEMap *map, S32 x, S32 y)
+{
+    RTSTile *tile = map->FUN_004039ac(x, y);
+    bool isNearCliff = false;
+    if (tile != NULL && (tile->mTerrainType == kTerrainDeepWater || tile->mTerrainType == kTerrainShallowWater)) {
+        RTSTile *first = map->FUN_004039ac(x - 1, y);
+        if (first != NULL) {
+            S32 terrain = first->mTerrainType;
+            bool isShore = !(terrain == kTerrainDeepWater || terrain == kTerrainShallowWater || terrain == kTerrainCliff);
+            isNearCliff = !isShore && terrain == kTerrainCliff;
+            if (isShore)
+                goto shore;
+        }
+        LOOK_FOR_SHORE(map->FUN_004039ac(x - 1, y + 1))
+        LOOK_FOR_SHORE(map->FUN_004039ac(x - 1, y - 1))
+        LOOK_FOR_SHORE(map->FUN_004039ac(x + 1, y))
+        LOOK_FOR_SHORE(map->GetTile(x + 1, y + 1))
+        LOOK_FOR_SHORE(map->GetTile(x + 1, y - 1))
+        LOOK_FOR_SHORE(map->GetTile(x, y - 1))
+        LOOK_FOR_SHORE(map->GetTile(x, y + 1))
+        if (isNearCliff)
+            mUnknown2c.push_back(U2DPoint<S32>(x, y));
+    }
+    return;
+shore:
+    mUnknown1c.push_back(U2DPoint<S32>(x, y));
+}
+
+// one tree less near a tile. (Our name.) A macro, as above.
+#define TAKE_TREE(getter, placeX, placeY) \
+    { \
+        S32 y = placeY; \
+        S32 x = placeX; \
+        RTSTile *beside = map->getter(x, y); \
+        if (beside != NULL && beside->mUnknown14 > 0) { \
+            S32 value = beside->mUnknown14 - 10; \
+            if (value < 0) \
+                value = 0; \
+            beside->mUnknown14 = (signed char)value; \
+        } \
+    }
+
+void EEAIContinentManager::FUN_004285c6(EEUnit *unit)
+{
+    EIGHTY_SIZES(mAreas);
+    U2DPoint<S32> place = unit->GetTilePoint();
+    EEMap *map = (EEMap *)EEWorld::DAT_00918300.mMap;
+    RTSTile *tile = map->FUN_004039ac(place.GetX(), place.GetY());
+    EEAIForest *forest = FUN_0042c4d5(unit);
+    bool isGone = true;
+    if (tile != NULL && FUN_0042ca21(tile) != 0) {
+        for (RTSTUnitList *at = tile->mFirstUnit; at != NULL; at = at->mNext) {
+            EEUnit *other = (EEUnit *)at->mUnit;
+            if (other->mClass->mField_198 == 3 && other->mResourceAmount > 0) {
+                isGone = false;
+                break;
+            }
+        }
+    }
+    if (forest != NULL && isGone) {
+        forest->FUN_004116bc(unit->GetTilePoint());
+        TAKE_TREE(FUN_004039ac, place.GetX(), place.GetY())
+        TAKE_TREE(FUN_004039ac, place.GetX() - 1, place.GetY() - 1)
+        TAKE_TREE(FUN_004039ac, place.GetX() - 1, place.GetY())
+        TAKE_TREE(FUN_004039ac, place.GetX() - 1, place.GetY() + 1)
+        TAKE_TREE(GetTile, place.GetX(), place.GetY() - 1)
+        TAKE_TREE(GetTile, place.GetX(), place.GetY() + 1)
+        TAKE_TREE(GetTile, place.GetX() + 1, place.GetY() - 1)
+        TAKE_TREE(GetTile, place.GetX() + 1, place.GetY())
+        TAKE_TREE(GetTile, place.GetX() + 1, place.GetY() + 1)
+        if (forest->mTiles.Size() <= 0) {
+            EEAIContinent *continent = FindContinent(forest->mContinent);
+            if (continent != NULL) {
+                continent->FUN_0042c3f3(forest->mNumber);
+                mForests[forest->mNumber] = NULL;
+                FUN_0042823e(forest);
+                delete forest;
+            }
+        }
+    }
+}
+
+void EEAIContinentManager::FUN_004288a7(EEUnit *unit, bool isGate)
+{
+    std::vector<U2DPoint<S32> > tiles;
+    if (mAreasByID.size() > 0 && !mUnknown130 && EEWorld::DAT_00918300.mMap != NULL && !unit->FUN_005f3487()
+        && (unit->mClass->mField_37c || unit->mClass->mClassType == kClassGate)) {
+        FUN_00635629(unit, tiles);
+        FUN_00422db6(tiles);
+        DAT_00917d00.FUN_004a36f3(true, isGate);
+    }
 }

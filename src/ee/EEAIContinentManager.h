@@ -1,6 +1,5 @@
 // EEAIContinentManager: the map as the path finding sees it: continents and
-// their parts. What finds them isn't decompiled yet.
-// docs/PATHFINDING.md.
+// their parts, how they are found and kept up to date. docs/PATHFINDING.md.
 #ifndef EE_EEAICONTINENTMANAGER_H
 #define EE_EEAICONTINENTMANAGER_H
 
@@ -12,16 +11,30 @@
 #include "EEAIHill.h"
 #include "EEAIPathSectorRegionInformation.h"
 #include "EEAIPathArea.h"
+#include "EEAIPathSubSector.h"
 #include "EEAIRectangleArea.h"
 #include "EEUnit.h"
 
+class EEAIAStarContinentGoal;
+class EEAIAStarContinentStorage;
+class EEAIAStarPathAreaStorage;
+class EEAIAStarPathSectorGoal;
+class EEAIAStarPathSectorStorage;
 class EEAIPathSector;
 class EEAIArea;
-class EEAIPathSubSector;
+class EEAIFOContinentScreenBase;
 class EEComplexUnit;
+class EEMap;
 class EEUnit;
 class RTSMap;
 class URandom;
+
+template <class TStorage, class TGoal, class TMap>
+class EEAIAStarMachine;
+
+// the searches that find the areas, two of them (our names)
+typedef EEAIAStarMachine<EEAIAStarContinentStorage, EEAIAStarContinentGoal, EEMap> ContinentMachine;
+typedef EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap> PathSectorMachine;
 
 class EEAIContinentManager {
 public:
@@ -45,6 +58,52 @@ public:
     bool FUN_004264bc(S32 x, S32 y, U16 continent) const;             // whether a tile is beside a continent, or in it
     void FUN_0042559f(std::vector<U16> &continents, U16 continent) const; // those that one gets to from one
     void FUN_00425541(std::vector<U16> &continents, U16 continent) const; // the same with itself
+    // those that one gets to from both, and that the screen lets through
+    void FUN_00425a1c(U16 continent, U16 other, std::vector<U16> &continents, EEAIFOContinentScreenBase &screen);
+    // how the graph is built
+    static S32 FUN_00422934(const U2DPoint<S32> &tile);         // what a path area of a tile is: kPathAreaLand and so on
+    static S32 FUN_00422a8b(const U2DPoint<S32> &tile);         // the ID of the building on a tile, or -1
+    void FUN_00422db6(std::vector<U2DPoint<S32> > &tiles);      // these have changed: their sectors are to be done again
+    // whether a tile beside deep water isn't dry land; if it is, it's a shore, and the water's tile is beside it
+    bool FUN_00422fa3(const U2DPoint<S32> &tile, U2DPoint<S32> waterTile, std::vector<U2DPoint<S32> > &shores);
+    void FUN_0042301d(EEMap *map, EEAIPathArea **&areas);       // the path area of each tile
+    void FUN_004230c6();                                        // forgets all; these a part of it:
+    void FUN_00423175();                                        // choke points
+    void FUN_00423187();                                        // continents
+    void FUN_004231a4();                                        // forests
+    void FUN_004231af();                                        // hills
+    void FUN_004231bd();                                        // path areas
+    void FUN_004231c8();                                        // sectors
+    void FUN_004231f5();                                        // rectangles
+    S32 FUN_00423203(U32 x, U32 y);                             // 10 for each tree on a tile
+    // makes a subsector the neighbour of another, unless it is; the diagonal ones with what's between them
+    void FUN_00423255(std::vector<EEAIPathSubSector *> *&subSectors, EEAIPathSubSector *subSector, const U16 &other,
+                      bool isDiagonal, const SubSectorPair &between);
+    void FUN_004233b7();                                        // makes mUnknownf0
+    void FUN_00423407();                                        // no checksum
+    void FUN_0042340f(EEMap *map);                              // finds the choke points
+    void FUN_00423452(EEMap *map);                              // the continents
+    void FUN_004235f0(ContinentMachine &machine, EEMap *map);  // which one each tile is of, and their shores
+    void FUN_00423c9d(EEMap *map);                              // the hills
+    void FUN_00423e3f(EEMap *map, S32 what);                    // what ships reach, and what walks (EEAIAStarPathAreaGoal)
+    void FUN_004240d3(EEMap *map);                              // the path areas and forests, then the sectors
+    void FUN_0042434f(EEMap *map, EEAIAStarPathAreaStorage *areas);     // the sectors and their subsectors
+    void FUN_004246e8(PathSectorMachine &machine, EEMap *map); // who are neighbours
+    void FUN_00424a53(EEMap *map);                              // the rectangles of the scenario
+    // the neighbours of new subsectors, in these sectors
+    void FUN_00424ddd(std::map<U16, std::vector<U2DPoint<S32> > > &sectors, std::vector<EEAIPathSubSector *> &subSectors);
+    void FUN_00426577(bool isShore);                            // how near each tile is to the shore, or to trees
+    void FUN_00426abd(const U2DPoint<S32> &tile);               // the path area of a tile that has changed
+    void FUN_00427dff();                                        // drops the choke points at the map's edge
+    void SetTileSubSector(const U2DPoint<S32> &tile, U16 id) { mTileSubSectors[mWidth * tile.GetX() + tile.GetY()] = id; }
+    void SetSubSector(U16 id, EEAIPathSubSector *subSector) { mSubSectors[id] = subSector; }
+    EEAIPathSector *GetSector(U16 number) { return mSectors[number]; }
+    void FUN_0042809d(EEAIPathSector *sector);                  // deletes the subsectors of a sector
+    void FUN_00428283(EEAIPathSector *sector);                  // its tiles haven't changed any more
+    void FUN_004282b8(EEMap *map, S32 x, S32 y);                // whether a tile is at a shore or beside a cliff: into the lists
+    // the ship area (1) or land area (2) of the tiles beside one, or 0
+    U16 FUN_00425219(S32 what, const U2DPoint<S32> &tile, S32 kind);
+
     static void FUN_00422af4();                                 // forgets everything, for the end of a game
     void FUN_00422d7b(EEAIChokePoint *chokePoint);              // one more choke point
     void FUN_00422f63(EEAIRectangleArea *area);                         // and rectangle
@@ -75,6 +134,11 @@ public:
     U16 FUN_0042c557(U32 x, U32 y) const;                             // the id of a tile's subsector, or 0
     void FUN_0042c59a(EEAIPathSector *sector);                  // one more square
     S32 FUN_00425632(U32 x, U32 y) const;                             // a tile's mUnknown14, 0 outside
+    // the same, from the table while the areas are being looked for (our name)
+    S32 GetShoreValue(U32 x, U32 y) const
+    {
+        return mUnknownf0 != NULL ? mUnknownf0[x * mWidth + y] : FUN_00425632(x, y);
+    }
     unsigned short FUN_00412f4c(U32 x, U32 y) const;                  // the number of a tile's continent, or 0
     void FUN_00427d42(RTSMap *map);                             // for a new game
     void FUN_00426a47(RTSMap *map);                             // finds them all anew
@@ -85,6 +149,7 @@ public:
         return number != 0 ? FUN_0042c48a(number) : NULL;
     }
     EEAIContinent *FUN_0042c4c2(const U2DPoint<S32> &tile) const;     // the same
+    EEAIContinent *GetContinentOf(const U2DPoint<S32> &tile) const { return FUN_0041c537(tile.GetX(), tile.GetY()); }  // the same, inline (our name)
     EEAIContinent *FUN_0042c49a(EEUnit *unit) const;                  // that a unit is in
     EEAIForest *FUN_0042c4d5(EEUnit *unit) const;                     // the forest that a unit is in, or NULL
     U16 FUN_0041e111(EEUnit *unit) const;                             // the number of the continent it's on, or 0
@@ -135,10 +200,11 @@ public:
     }
 
     EEAIForest *GetForest(U16 number) const { return mForests[number]; }           // (our names)
+    EEAIPathArea *GetArea(U16 id) const { return mAreas[id]; }
     U32 GetForestCount() const { return mForests.size(); }
 
-    void FUN_0042823e(EEAIArea *area);                          // forgets an area
-    void FUN_004285c6(EEUnit *unit);
+    bool FUN_0042823e(EEAIArea *area);                          // forgets an area: whether it was known
+    void FUN_004285c6(EEUnit *unit);                            // a tree is gone
     void FUN_004288a7(EEUnit *unit, bool isGate);               // a building stands in the way
     void FUN_0042c464(EEAIArea *area);                          // knows an area
 
@@ -184,5 +250,6 @@ public:
 };
 
 extern EEAIContinentManager DAT_00917bc8;
+extern S32 DAT_00917dc8;                        // how long a way is that is found without the sectors, by the map's size
 
 #endif

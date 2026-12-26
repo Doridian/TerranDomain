@@ -107,3 +107,61 @@ DIFFTEST(TargetInMeleeRange, "EEFOFindNewTargetInMeleeRange::EEFOFindNewTargetIn
         t.Put(*(float *)&test[3]);
     }
 }
+
+// Those on the tiles of an area, and those in its hull: templates over a test
+// that holds the area alone.
+static bool __fastcall IsOnTile(EEAIArea *area, int, const U2DPoint<S32> &tile)
+{
+    sTest->Put(&tile, 8);
+    return area->mHull.FUN_0040dda4(tile) && (tile.GetX() * 5 + tile.GetY() * 3) % 4 < 2;
+}
+
+static void UnitsOfArea(Test &t)
+{
+    const S32 kAreas = 8;
+    EEAIArea *areas[kAreas];
+    S32 (*find)(const U2DRectangle<S32> &, std::vector<EEComplexUnit *> &, EEAIArea *const &, bool);
+    t.Function(find);
+    sTest = &t;
+    // the tiles' pools would count as what a side does to the heap
+    Replace(t, "EEAIArea::FUN_0040dd2e", (void *)IsOnTile);
+    for (S32 i = 0; i < kAreas; i++) {
+        std::vector<U2DPoint<S32> > corners;
+        S32 left = i % 3;
+        S32 top = i % 4;
+        S32 right = 5 + i % 4;
+        S32 bottom = 8 - i % 2;
+        corners.push_back(U2DPoint<S32>(left, top));
+        corners.push_back(U2DPoint<S32>(right, top));
+        corners.push_back(U2DPoint<S32>(right, bottom));
+        corners.push_back(U2DPoint<S32>(left, bottom));
+        areas[i] = new EEAIContinent;
+        areas[i]->mHull.SetPoints(corners, false);
+    }
+    while (t.Case(5000)) {
+        RTSRegion<EEComplexUnit *> regions[kRegions];
+        std::vector<EEComplexUnit *> units;
+        U2DRectangle<S32> bounds;
+
+        PlaceUnits(t, regions);
+        if (t.OneIn(2))
+            units.push_back(sThings[0]);
+        bounds.SetTopLeft(U2DPoint<S32>(t.Random(-1, 4), t.Random(-1, 4)));
+        bounds.SetBottomRight(U2DPoint<S32>(t.Random(4, 9), t.Random(4, 9)));
+        t.Put(find(bounds, units, areas[t.Random(0, kAreas - 1)], t.OneIn(2)));
+        for (U32 j = 0; j < units.size(); j++)
+            t.Put(UnitIndex(units[j]));
+    }
+}
+
+DIFFTEST(UnitsOnTiles,
+         "?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsOnTiles@@_N@Z")
+{
+    UnitsOfArea(t);
+}
+
+DIFFTEST(UnitsInHull,
+         "?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsInHull@@_N@Z")
+{
+    UnitsOfArea(t);
+}

@@ -19,6 +19,7 @@ enum {
     kAreaForest = 3,
     kAreaTown = 5,
     kAreaHill = 7,
+    kAreaRectangle = 8,
     kAreaHerd = 9,
     kAreaPath = 10
 };
@@ -39,6 +40,7 @@ public:
     virtual void FUN_0041166f();                                    // its hull anew, from its tiles
     virtual bool FUN_004116bc(const U2DPoint<S32> &tile);           // takes one away
 
+    U32 GetUniqueID() const { return mID; }                         // (our name)
     void FUN_004112a0(EEInfluenceTable *table);                     // the regions of the map it's in
     float FUN_0041135b(EEAIArea *other);                            // the square of the distance of the two hulls
     void FUN_004115eb(std::vector<U2DPoint<S32> > &tiles);          // the tiles its hull's edge goes through

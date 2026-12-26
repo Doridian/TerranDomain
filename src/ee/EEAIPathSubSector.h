@@ -36,7 +36,15 @@ public:
     {
         return std::find(mNeighbours.begin(), mNeighbours.end(), other) != mNeighbours.end();
     }
+    void AddNeighbour(EEAIPathSubSector *other) { mNeighbours.push_back(other); }       // (our name)
     U32 FUN_004a65a9() const { return mNeighbours.size(); }
+    void FUN_0042ec8b(const std::vector<U2DPoint<S32> > &tiles);    // these are its tiles
+    U16 GetID() const { return mID; }           // (our name)
+    void FUN_0042c2d5() { mCenter = mTiles.ComputeCenterPoint(true); }     // finds mCenter
+    bool FUN_0042c2f9(U16 id) const { return mBetween.find(id) != mBetween.end(); }     // whether something lies before a diagonal neighbour
+    void AddBetween(U16 id, const SubSectorPair &between) { mBetween.insert(std::make_pair(id, between)); }     // (our name)
+    bool FUN_0042eb94(EEAIPathSubSector *other);    // forgets a neighbour, and what it lies between: whether it was one
+    void FUN_0042ec48(U16 id);                      // and nothing does any more
     EEComplexUnit *FUN_0042e814();                  // the building that it's under, for some kinds
     // what lies between it and a diagonal neighbour, by its id; always false
     bool FUN_0042e988(U16 id, std::vector<SubSectorPair> &between);

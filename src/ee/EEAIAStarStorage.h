@@ -83,6 +83,9 @@ public:
         return hash % mHashSize;
     }
     unsigned char *GetState(S32 x, S32 y) const { return mStates + mWidth * x + y; }    // (our name)
+    S32 GetWidth() const { return mWidth; }         // (our names)
+    S32 GetHeight() const { return mHeight; }
+    void ForgetLookedAt() { mHasLookedAt = false; } // the states stay as they are (our name)
     void AddState(const EEAIAStarNode *node, unsigned char state)       // (our name)
     {
         unsigned char *at = mStates + node->mX * mWidth + node->mY;

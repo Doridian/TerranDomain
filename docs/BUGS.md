@@ -62,6 +62,9 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:0054bc24 (`EEPMAirplane`) | The tick that brings an aircraft to a halt computes where its last speed and turn take it, then puts it back where it was: it neither glides on nor turns, only its speed runs down | code |
 | ee:0054f6c8 (`EEPMNaval`) | A sinking ship tips over at most as fast as its class *moves* (tiles a second), not as fast as it turns | code |
 | ee:0042434f | The size of the path finding's sectors is chosen by the map's size up to 220 and left at its initial 7 above, the value for the smallest. A campaign map of 225 x 165 exists | code |
+| ee:00424a53 (the rectangles of a scenario) | Counts them without those off the map, makes the vector that large, and then makes all of them: their numbers can go past its end | code |
+| ee:00423e3f (what ships and what land units reach) | Compares a tile's terrain with 3, a cliff's number among path areas, where a cliff's terrain is 9: so corners never connect cliffs here, as they do for the continents (00423452) | code |
+| ee:004a36f3 | A gate or a lost building should change the path finding's graph at once, but not if a new building is waiting for its 10 s: then it waits, too | code |
 | ee:0041cca8 (at 0041cd40), 0041230d | Whether a blocked goal is reached from a diagonal neighbour is tested with the goal's own tile and the one behind the neighbour, not the two beside. So it never is, and a goal whose four straight neighbours are blocked too costs the search its whole limit | code |
 | ee:004a3641 | The path finding's graph takes in a new building only 10 s later, one sector per 100 ms, and only in a tick when no search of it is queued: units go for a way that is closed | code |
 | `GELight::operator=` | Copies the intensity twice and leaves out the computed fields | code |

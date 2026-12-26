@@ -7,6 +7,7 @@
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
 #include "EEAIAStarMachineBase.h"
+#include "EEAIAStarStorage.h"
 
 template <class TStorage, class TMap>
 class EEAIAStarGoalBase {
@@ -42,8 +43,20 @@ public:
         mUnknown2d = false;
     }
 
-    bool IsTurnOver(S32 steps) const { return mStepsPerTurn != -1 && steps >= mStepsPerTurn; }      // (our name)
-    bool IsOverLimit(S32 steps) const { return mLimit != -1 && steps >= mLimit; }                   // (our name)
+    // For a search that only spreads over tiles that belong together, all steps are the same,
+    // it ends when there's nothing left, whatever the limits are, and it has no way as its result. Goals for ways hide these.
+    void FUN_0041cbfb() { FUN_00429561(); }
+    bool FUN_0041cca8(EEAIAStarNode *node) { return node == NULL; }
+    void FUN_0041cd75(std::vector<U2DPoint<S32> > &way) {}
+    void FUN_0041cdec(std::vector<U2DPoint<S32> > &way, std::vector<U2DPoint<S32> > &tiles) {}
+    void FUN_0041ce5f(std::vector<GE3DPoint> &way) {}
+    void FUN_0041cf00(std::vector<GE3DPoint> &way, std::vector<U2DPoint<S32> > &tiles) {}
+    S32 FUN_004a648d(const U2DPoint<S32> &from, const U2DPoint<S32> &to) { return 1; }
+    U32 FUN_004a64b5(U32 fromX, U32 fromY, U32 x, U32 y) { return 1; }
+    S32 GetEstimate(S32 x, S32 y, S32 toX, S32 toY) const { return 1; }                             // (our name)
+
+    bool IsTurnOver(S32 steps) const { return false; }          // a turn is all of it (our names)
+    bool IsOverLimit(S32 steps) const { return false; }
 
     U2DPoint<S32> mStart;               // 4   where from
     U2DPoint<S32> mGoal;                // c   where to

@@ -12,6 +12,7 @@ public:
     virtual U2DPoint<S32> FUN_004115b4();       // any of its tiles that is on the map
     virtual U2DPoint<S32> FUN_0042ef84(U32, U32);   // any of its tiles; what it's given isn't used
 
+    void SetRectangle(const U2DRectangle<S32> &rectangle) { mRectangle = rectangle; }  // (our name)
     U16 FUN_0042ee4c();                         // finds mContinent, and counts its tiles
 
     U2DRectangle<S32> mRectangle;               // 68

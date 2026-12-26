@@ -32,6 +32,7 @@ public:
     virtual void FUN_004a43d5(const U2DPoint<S32> &start) = 0;  // where from
     virtual void FUN_004a43c4(S32 x, S32 y) = 0;
 
+    void SetNoCorners(bool noCorners) { mNoCorners = noCorners; }   // (our name)
     U32 GetID() const { return mID; }                           // (our name)
     S32 GetSteps() const { return mSteps; }                     // (our name)
     bool GetIsRunning() const { return mIsRunning; }            // (our name)
