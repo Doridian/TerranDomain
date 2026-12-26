@@ -40,6 +40,8 @@
                                 a mouse click (button 3 is the right one). --sync:
                                 find the cursor again, needed once after a game
                                 starts or loads, which puts it in the middle
+  run.py drag X Y X2 Y2 [--button N]
+                                the button held from one place to the other
   run.py stop                   the game, the prefix's Wine processes and our Xvfb
 
 The prefix is $TD_WINEPREFIX, or ~/.local/share/terrandomain/wine-game. It
@@ -80,11 +82,12 @@ PROGRAM = "Empire Earth.exe"
 HOOK = ROOT / "build" / "hook"
 LOADER = "tdload.exe"
 WIDTH, HEIGHT = 1024, 768
-# The game moves its cursor by the mouse's motion times (WIDTH / 640 *
-# sensitivity + 1/16) * 4 (ee:00510e5d), over the smallest motion seen so far:
-# with 0.12, the nearest to 1 the registry's whole percents give
-SENSITIVITY = 12
-SCALE = (WIDTH / 640 * SENSITIVITY / 100 + 1 / 16) * 4
+# The game moves its cursor by the mouse's motion times (width / 640 *
+# sensitivity + 1/16) * 4 (ee:00510e5d), over the smallest motion seen so far.
+# 15 makes that 1 at the scenario editor's 800x600 and 1.21 at 1024x768. It
+# mustn't be less than 1: Wine keeps the pointer in the game's window, so the
+# cursor wouldn't get to the right and lower edges
+SENSITIVITY = 15
 KEY = r"Software\SSSI\Empire Earth"
 # by keycode: by name, xdotool holds Alt with them, and then Wine sometimes keeps the key from DirectInput
 FUNCTION_KEYS = {**{f"F{n}": str(66 + n) for n in range(1, 11)}, "F11": "95", "F12": "96"}
@@ -96,6 +99,7 @@ class State(TypedDict, total=False):
     xvfb: int | None
     network: int        # the process that holds the private network
     game: int           # the game's Wine process
+    synced: list[int]   # the game's resolution when the cursor was last found
 
 
 # an ALSA with one device, which swallows everything
@@ -404,21 +408,33 @@ def in_menu() -> bool:
     return out.strip().isdigit() and int(out) > 500
 
 
-def sync() -> None:
+def game_size() -> tuple[int, int]:
+    """The game's resolution now: 1024x768 in the menus and most games, 800x600 in the scenario editor."""
+    for window in xdotool("search", "--name", "^Empire Earth$", check=False).split():
+        size = dict(line.split("=", 1) for line in xdotool("getwindowgeometry", "--shell", window, check=False).splitlines())
+        if int(size.get("WIDTH", 0)) >= 640:
+            return int(size["WIDTH"]), int(size["HEIGHT"])
+    return WIDTH, HEIGHT
+
+
+def sync(width: int, height: int) -> None:
     """The game's cursor and the pointer both into the top left corner. The
     1-pixel steps set the smallest motion; then right across and back, since
     the cursor stops at the edges and moves a little further than the pointer."""
-    for x, y in ((500, 500), (501, 501), (0, 0), (WIDTH - 1, HEIGHT - 1), (0, 0)):
+    for x, y in ((500, 500), (501, 501), (0, 0), (width - 1, height - 1), (0, 0)):
         xdotool("mousemove", str(x), str(y))
         time.sleep(0.04)
 
 
 def move(x: int, y: int, again: bool = False) -> None:
     st = load_state()
-    if again or not st.get("synced"):
-        sync()
-        STATE.write_text(json.dumps({**st, "synced": True}))
-    xdotool("mousemove", str(round(x / SCALE)), str(round(y / SCALE)))
+    width, height = game_size()
+    if again or st.get("synced") != [width, height]:
+        sync(width, height)
+        STATE.write_text(json.dumps({**st, "synced": [width, height]}))
+    # the same for both: all of the game's resolutions here are 4:3
+    scale = (width / 640 * SENSITIVITY / 100 + 1 / 16) * 4
+    xdotool("mousemove", str(round(x / scale)), str(round(y / scale)))
 
 
 def cmd_move(args: argparse.Namespace) -> None:
@@ -440,6 +456,20 @@ def cmd_click(args: argparse.Namespace) -> None:
         time.sleep(0.2)
     xdotool("mousedown", args.button)
     time.sleep(args.hold)
+    xdotool("mouseup", args.button)
+
+
+def cmd_drag(args: argparse.Namespace) -> None:
+    x, y, x2, y2 = args.at
+    move(x, y)
+    time.sleep(0.2)
+    xdotool("mousedown", args.button)
+    time.sleep(0.2)
+    steps = 10
+    for i in range(1, steps + 1):
+        move(x + (x2 - x) * i // steps, y + (y2 - y) * i // steps)
+        time.sleep(0.05)
+    time.sleep(0.2)
     xdotool("mouseup", args.button)
 
 
@@ -502,6 +532,9 @@ def main() -> None:
     s.add_argument("--button", default="1")
     s.add_argument("--sync", action="store_true")
     s.add_argument("--hold", type=float, default=0.15, metavar="S")
+    s = sub.add_parser("drag")
+    s.add_argument("at", nargs=4, type=int, metavar="X")
+    s.add_argument("--button", default="1")
     sub.add_parser("stop")
     args = ap.parse_args()
     if args.cmd == "key":
@@ -509,7 +542,7 @@ def main() -> None:
     elif args.cmd == "type":
         xdotool("type", "--delay", "120", args.text)
     else:
-        {"setup": cmd_setup, "start": cmd_start, "shot": cmd_shot, "move": cmd_move, "click": cmd_click,
+        {"setup": cmd_setup, "start": cmd_start, "shot": cmd_shot, "move": cmd_move, "click": cmd_click, "drag": cmd_drag,
          "stop": cmd_stop, "play": cmd_play}[args.cmd](args)
 
 
