@@ -16,7 +16,7 @@ public:
     virtual void FUN_00621259(EEUnit *unit);
     virtual bool FUN_006213d8(EEComplexUnit *unit, float distance);
     virtual void FUN_006225d3(EEUnit *unit);
-    virtual bool FUN_0061b677(EEComplexUnit *unit, S32 trigger);
+    virtual S32 FUN_0061b677(EEComplexUnit *unit, S32 trigger);
     virtual void FUN_00604e69(EEComplexUnit *unit);
     virtual void FUN_00608e30(std::vector<EEUnit *> *units, EEUnit *container, U2DPoint<S32> *containerAt, U2DPoint<S32> *unitsAt);
     virtual void FUN_00608e52(EEUnit *container, const U2DPoint<S32> *near, U2DPoint<S32> *containerAt, U2DPoint<S32> *unitsAt, U2DPoint<S32> *place);

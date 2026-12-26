@@ -136,7 +136,7 @@ public:
     virtual void FUN_00622544(EEUnit *unit);                        // out of the map's region
     virtual void FUN_006225d3(EEUnit *unit);                        // out of its tile's list
     virtual void FUN_0062371e(EEComplexUnit *unit);
-    virtual bool FUN_0061b677(EEComplexUnit *unit, S32 trigger);    // whether a trigger of its state is true
+    virtual S32 FUN_0061b677(EEComplexUnit *unit, S32 trigger);    // whether a trigger of its state is true
     virtual void FUN_00621544(EEPlayer *player);
     virtual void FUN_00621605(EEPlayer *player);                    // loads its media
     virtual bool FUN_00606109(EEComplexUnit *unit, float);

@@ -13,7 +13,7 @@ public:
     virtual void FUN_0062113b(EEComplexUnit *unit);
     virtual void FUN_006211ec(EEUnit *unit);
     virtual void FUN_00622544(EEUnit *unit);
-    virtual bool FUN_0061b677(EEComplexUnit *unit, S32 trigger);
+    virtual S32 FUN_0061b677(EEComplexUnit *unit, S32 trigger);
     virtual bool FUN_00606109(EEComplexUnit *unit, float);
     virtual void FUN_00604e69(EEComplexUnit *unit);
     virtual void FUN_00606844(EEComplexUnit *unit);
