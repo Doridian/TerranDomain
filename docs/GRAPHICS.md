@@ -197,9 +197,9 @@ It moves by real time, whatever thread calls it, so a port can call it once a fr
 
 ## What a new renderer has to reproduce
 
-The order of a frame matters, as most of it is blended or drawn without the z-buffer. The
-lists and their order (`00503b83`) are decompiled; what `EEROTerrain` and `EEROUnits` draw has
-been read, not written yet.
+The order of a frame matters, as most of it is blended or drawn without the z-buffer. All of
+this is decompiled but three functions of `EEROUnits`, which have only been read: the building
+being placed (`0050a4a1`), the names (`0050bd9d`) and how the textures and bars are made (`0050c1a2`).
 
 **Making the lists**, once per tick (`009128cc`), however many frames are drawn from it:
 
@@ -217,20 +217,80 @@ it finds the units in the selection rectangle; and it chooses the music (below).
 **Drawing**, in the order of the render objects:
 
 1. Effects of the first list.
-2. The ground (`00508390`): the terrain, then the sky behind it (at the far end of the z range,
-   with the far plane at 20000), the clouds if `00919453` is set, the highlight under a building
-   being placed and those of the map's own list, then without depth the terrain's grid, the
-   editor's grid lines and lines in space (`009128b0`: nothing ever adds one), and the effects
+2. The ground (`00508390`): the terrain, then the sky behind it, the clouds if `00919453` is set,
+   the highlight of the area that the scenario editor's tool is on (white, at half opacity) and
+   those of the map's own list, then in front of all of it (a depth range of 0 to 0) the terrain's
+   grid, the edges of areas, lines in space (`009128b0`: nothing ever adds one), and the effects
    that lie on the ground.
 3. Shadows on the ground.
-4. Units (`0050d90e`): without depth the circles under what is selected, the ranges and the
-   morale marks; then trees, units, see-through units, see-through trees, buildings being placed;
-   more circles; without depth again the status bars; then the units' effects.
+4. Units (`0050d90e`): in front of the ground (a depth range of 0 to 0) the circles under what is
+   selected, trees first, and the rings of morale; then trees, units, see-through units, see-through
+   trees, buildings being placed; the circles of selected aircraft, which are hidden by what is
+   before them; in front of all again the status bars; then the units' effects.
 5. Water, and the effects over it.
 6. The interface, over a part of the z-buffer that is cleared for it.
 
 Within a list the order is by texture, not by distance, for see-through things too. Two
 see-through units over each other can so come out in either order.
+
+**The sky** (`0050750a`, `00509219`) is a model of 20 points: five rings of four corners, 10000 beyond
+the corners of the map's rhombus, at the heights -4500, 0, 150, 1000 and 10000. Each ring has one
+colour, the two lowest the same, mixed between 17 entries for the time of day (`00912910`). The
+horizon's colour is also the fog's (`008d2a80`). It is drawn without fog and light, with the far
+plane at 20000 and a depth range of 1 to 1, so behind everything.
+
+**The clouds** (`00507029`, `00508a49`) are one flat ring of 8 points at the height 200: opaque up to
+3000 beyond the map, and nothing at 4500. The texture repeats every 4000 and moves the same way on
+both axes. They are drawn like the sky but always in perspective, even when the rest isn't.
+
+**The terrain** is blended by its points' alpha, writes the depth, and doesn't test alpha.
+
+**Units and trees** (`0050b4ac`, `0050ae59`):
+
+- The alpha test's reference is the graphic's own (`dbgraphics`), or 0.03 when the thing is
+  more see-through than that. What has an opacity of 0.6 or less doesn't write the depth.
+- The player's colour is a material's colour, which the graphic lists for each animation (`004d33c5`).
+- All materials but the first take the image of the texture that their own index says, or the first
+  image if there aren't so many.
+- Turrets and what turns beside them (yaw), wheels (pitch) and gates (which move away from
+  their first frame's place) are parts of the model with a matrix each, set just before drawing.
+- `00919418` picks the detail: the graphic's own factor for the levels of detail, half of it, or 1.
+- Without `0091944f` a model doesn't move between two frames of its animation.
+- A **tint** is made with fog: of the tint's colour, 500 deep, and starting so far before the
+  unit's centre as the tint is strong. The unit has no other fog then. A renderer with shaders
+  just mixes the colour in, by `mTintShare`.
+- Where the hardware can't multiply the texture's alpha by the opacity, see-through things are added
+  to the picture instead (one, one) with less light. No renderer of today needs that.
+
+**Circles** are models in three sizes, for a radius up to 0.75, up to 1.5 and more, drawn at 1.3 times
+the radius for units, without the 0.3 for trees and aircraft. The ring of morale
+is eight triangles, as many in green as the effect is strong, the others light blue.
+
+**Status bars** (`0050bc0b`, `00509fdd`) are in pixels: 24/1024 of the window's width (24 at least) and
+2/768 of its height (2 at least), the rows 5/768 apart. The place is the graphic's own point over the
+unit, on the screen, rounded down to a whole pixel. A bar goes from its colour to bright grey at three
+quarters of its length, and back; the lost part is a second such bar in the other colour. Health is
+green over red, one row for each unit in a transport; power is blue over white. They are shown for
+what is selected and what is under the mouse.
+
+**Names** (`0050bd9d`, read) are Tahoma 9, 12 from 1280 pixels of width on and 16 from 1600 on, and are
+cut off where the interface begins.
+
+**Under the mouse** (`EEUnitPicker`, `0050ec37`). A new renderer needs the same answer, or orders go
+to other units. The picker has its own copy of the units that were listed, with their models:
+
+1. Each is tried against the line under the mouse: first its boxes, 1.2 times as big as it is seen, then
+   those that were hit by their triangles, at the usual size. Trees are at 0.9 both times.
+2. One whose box but no triangle is hit is a *miss*. It counts only if it's smaller than 17 % of the
+   screen's width, and never for a tree.
+3. Of the hits the nearest is taken. Two within 3 units of depth count as equally near, and with the
+   option for see-through things all do; then the kind decides: enemy, resource (when gatherers are
+   selected), friend, mine, tree, building or wall, other. The misses are compared the same way.
+4. A hit goes before a miss, unless something is selected and the miss is of a higher kind.
+
+What is less than 0.35 opaque can't be picked, nor can projectiles and path points. The rectangle
+(`0050e5ba`) takes what has its centre in it, or its bounding sphere and a point of the model, of a
+coarser level of detail: units, or if there are none, one of the buildings.
 
 What an entry says beyond a model's place and frame:
 
@@ -279,6 +339,8 @@ For the port, bigger resolutions, wide screens and more frames.
 | Without perspective | option `00919461`: distance -40, a square rectangle whatever the aspect ratio | `0051ee75` |
 | Frame rate | none, `Sleep(1)`; vsync in the registry | `0050fe16` |
 | Things in view | 512 units, 1536 simple objects | the lists |
+| Status bars | by the window's width and height, one after the other: wide on a wide screen | `0050bc0b` |
+| What a miss with the mouse may be | 17 % of `009193fc`, the width in pixels, or of 800 in the editor | `0050ec37` |
 | Ground in view | 101x101 points, 12000 triangles, 5000 of water | [ENGINE.md](ENGINE.md) |
 
 What follows from it:
@@ -303,17 +365,16 @@ What follows from it:
 What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`,
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
 its choice of what is drawn with all the lists, screenshots, and the
-render objects for effects, shadows on the ground, water and the interface. The rest, in
+render objects, but for three functions of `EEROUnits`, and what is under the mouse. The rest, in
 parts of about 40 KB, has been read only as far as this page says:
 
 | Part | Range | KB | What |
 | --- | --- | --- | --- |
-| 1 | `00506ea0`-`00509a7b` with `00506851`, `00506e94` | 14 | `EEROTerrain`. Written of this part: the lists of units (`00502622`, `005035ad`, `00503b83`), where frames between ticks begin, and the picture of the whole map |
-| 2 | `00509a7b`-`0050de4c`, `0050e403`-`0050fc0d`, `004d29bc`-`004d3715` | 28 | `EEROUnits` (`0050c1a2` alone is 6 KB), `EEUnitPicker`, and loading of an `EEGraphicObject`'s models |
-| 3 | `004f7e3a`-`004fec18` | 25 | the effects' bases, `EEEffectManager`, `EEGraphicalGoal*`. Before the effects themselves |
-| 4 | `004d8391`-`004e1bc7` | 38 | the flat effects |
-| 5 | `004e1bc7`-`004ec4f0` | 45 | the solid ones, first half |
-| 6 | `004ec4f0`-`004f7e3a` | 46 | second half. `004f494b` alone is 8 KB |
+| 1 | `0050a4a1`, `0050bd9d`, `0050c1a2`, `004d29bc`-`004d3715` | 13 | of `EEROUnits` the building being placed, the names, and the making of textures and models (6 KB), and loading of an `EEGraphicObject`'s models. The place to mix two ticks for smoother movement is `00502622` |
+| 2 | `004f7e3a`-`004fec18` | 25 | the effects' bases, `EEEffectManager`, `EEGraphicalGoal*`. Before the effects themselves |
+| 3 | `004d8391`-`004e1bc7` | 38 | the flat effects |
+| 4 | `004e1bc7`-`004ec4f0` | 45 | the solid ones, first half |
+| 5 | `004ec4f0`-`004f7e3a` | 46 | second half. `004f494b` alone is 8 KB |
 
 Not known: what reads the event that is set after each tick, whether a screenshot can be
 anything but a BMP (`00919467` is never seen set), and what `00919452` is for: it sends the

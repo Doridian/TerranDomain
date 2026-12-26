@@ -192,7 +192,7 @@ the part that was needed: who writes the class completes the header.
 | `EEGhostUnit.h` | the picture of a building that a player is placing. Written |
 | `EEEvent.h` | events: what a technology does, a list of effects each (`EEEffectType`). Most change a number of a class for one player (`EEEffectAttribute`), and with it his units'. Written |
 | `EEMiniMap.h`, `RTSMiniMap.h` | the small map ([MAP.md](MAP.md)). Written, but not `EEUIMiniMap`, which draws it |
-| `RTSGraphics.h`, `EEGraphics.h`, `RTSRenderObject.h`, `EERenderObject.h`, `EERO*.h`, `EECameraControl.h`, `RTSMouse.h` | the thread that draws, what a frame is made of, the camera and the mouse ([GRAPHICS.md](GRAPHICS.md)). Written in part |
+| `RTSGraphics.h`, `EEGraphics.h`, `RTSRenderObject.h`, `EERenderObject.h`, `EERO*.h`, `EECameraControl.h`, `RTSMouse.h`, `EEUnitPicker.h` | the thread that draws, what a frame is made of, the camera, the mouse and what is under it ([GRAPHICS.md](GRAPHICS.md)). Written in part |
 | `RTSMap.h`, `EEMap.h`, `RTSTile.h`, `EETile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles ([MAP.md](MAP.md)). Written |
 
 ### What a unit is to do
