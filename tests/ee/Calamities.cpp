@@ -693,7 +693,7 @@ DIFFTEST(EarthquakeShakes, "EECCEarthquake::FUN_004aa52e")
         sEarthquake->mShakeInterval = t.RandomFloat(0.0f, 2.0f);
         sCalamity->mFloatPlaceHolder1 = t.RandomFloat(0.0f, 2.0f);
         sCalamity->mEpicenterFactor = t.RandomFloat(0.0f, 0.3f);
-        EEWorld::DAT_00918300.mCamera.mUnknownd8 = t.RandomFloat(0.0f, 1.0f);
+        EEWorld::DAT_00918300.mCamera.mProgress = t.RandomFloat(0.0f, 1.0f);
         sPlayers[1]->mUnknownb48 = t.OneIn(4);
         (sEarthquake->*shake)(sCalamity, t.RandomFloat(0.0f, 1.0f));
         t.Put(sCalamity->mFloatPlaceHolder1);

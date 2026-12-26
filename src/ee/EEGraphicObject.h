@@ -102,8 +102,8 @@ public:
     GEModel *mModels[kAnimationCount];
     GEModel *mModel;
     GETexture *mTexture;
-    GEModel *mOtherModel;
-    GETexture *mOtherTexture;
+    GEModel *mOtherModel;                           // for its shadow; NULL without one of its own
+    GETexture *mOtherTexture;                       // of its shadow
     EESoundObject *mSounds[kAnimationCount];
     EESoundObject *mOtherSounds[kAnimationCount];
     S32 mField_29c;

@@ -1,26 +1,23 @@
-// EEMouse: the mouse, gMouse. Only what others use of it is here yet; its base
-// is RTSMouse.
+// EEMouse: the mouse, gMouse, with the pointers of this game.
+// "Empire Earth\Graphics Thread\", next to EEGraphics.
 #ifndef EE_EEMOUSE_H
 #define EE_EEMOUSE_H
 
-#include "../common/StaticAssert.h"
-#include "../common/Types.h"
-#include "../lle/GE2DPoint.h"
+#include "RTSMouse.h"
 
-class EEMouse {
+const U32 kEEMousePointerCount = 14;
+
+class EEMouse : public RTSMouse {
 public:
-    virtual ~EEMouse();
+    EEMouse();
+    virtual ~EEMouse() {}
+    virtual S32 FUN_00510abc(GEScreen *screen);             // 004ffede
+    virtual S32 FUN_00510e04();                             // 004fff25
+    virtual GESurface *FUN_005109e3(U32 pointer) const;     // 004ffebe
 
-    const GE2DPoint &GetLocation() const { return mLocation; }
+    const GE2DPoint &GetLocation() const { return mPosition; }
 
-    GE2DPoint mLocation;                // 4  what 004afd04 looks for a unit under
-    unsigned char mUnknownc[0x8c];
-    U32 mUnknown98;                     // 98
-    unsigned char mUnknown9c[4];
-    volatile bool mIsInShiftMode;                // a0  EEMEnterShiftMode sets it, EEMExitShiftMode clears it
-    unsigned char mUnknowna1[3];
-    bool mUnknowna4;                    // a4 the edges of the screen don't move the camera
-    unsigned char mUnknowna5[0x3b];
+    GESurface *mUnknowna8[kEEMousePointerCount];            // a8 the pointers after RTSMouse's
 };
 
 ASSERT_SIZE(EEMouse, 0xe0);

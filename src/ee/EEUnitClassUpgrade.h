@@ -69,6 +69,7 @@ public:
     float GetAreaEffect() const { return mAreaEffect; }
     float GetField_e8() const { return mField_e8; }
     float GetUnknownc0() const { return mUnknownc0; }
+    float GetUnknownf8() const { return mUnknownf8; }
     float GetConversionPercent() const { return mConversionPercent; }
     float GetField_240() const { return mField_240; }
     S32 GetField_38c() const { return mField_38c; }

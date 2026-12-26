@@ -73,7 +73,7 @@ NEMessage *EEAMouseClick::FUN_00403ade(EEGroup *selection, U32 kind, U32 unitID)
 void EEAMouseClick::FUN_00403c1e(U32 flags)
 {
     NEMessage *message;
-    EEUnit *unit = EEUnitPicker::DAT_009125d8.FUN_0050ec37(gMouse->mLocation, 0);
+    EEUnit *unit = EEUnitPicker::DAT_009125d8.FUN_0050ec37(gMouse->mPosition, 0);
 
     if (unit != NULL) {
         if (flags & kAdds)

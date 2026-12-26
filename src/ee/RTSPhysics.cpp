@@ -183,11 +183,11 @@ U32 RTSPhysics::Main(void *inThisPointer)
                     physics->mTicksToMake--;
                 }
             }
-            physics->mGraphics->mUnknown24->Set();
+            physics->mGraphics->mRenderNow->Set();
             physics->FUN_00547736();
         } else {
             physics->FUN_00546c3b();
-            physics->mGraphics->mUnknown24->Set();
+            physics->mGraphics->mRenderNow->Set();
             Sleep(1);
         }
     }

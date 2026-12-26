@@ -1,0 +1,241 @@
+# The graphics thread
+
+How the game makes a picture out of the world: `Empire Earth\Graphics Thread\`
+(`ee:004d8391` to `0050fc0d`), its base in `RTS Engine\Graphics\` (`0050fc0d` to
+`005112d5`), and the camera (`0051c9fc` to `0051f98b`). What the renderer does
+with the calls is in [ENGINE.md](ENGINE.md), "The renderer's interface"; the
+ticks are in [SIMULATION.md](SIMULATION.md). All addresses are `ee`'s.
+
+In short: one thread draws, as fast as it can, from the world as the last tick
+left it. **Nothing is interpolated between ticks**: units and their animations
+move at the ticks' rate, whatever the frame rate. Only effects, water, swaying
+trees and the fades go by the clock.
+
+## What is where
+
+| Range | What |
+| --- | --- |
+| `004d8391`-`004e1bc7` | the flat effects, `EEE2D*`, 22 classes on `EEEffect2D` |
+| `004e1bc7`-`004f7e3a` | the solid ones, `EEE3D*`, on `EEEffect3D`; `004f7e3a` `EEEDamagedEffect` |
+| `004f8270`-`004fad0a` | their bases: `EEEffect` (21 slots, the renderer's states), `EEEffect2D`, `EEEffect3D` |
+| `004fad0a`-`004fcb50` | `EEEffectManager`: makes effects (`004fae07`, `004fb4df`, `004fb6d4`, `004fb842`), has them go on at each tick (`004fc94e`) |
+| `004fcb50`-`004fec18` | `EEGraphicalGoal`, `EEGraphicalGoalManager` (`+0x24` of the effects' manager) |
+| `004fec18`-`004ffe5b` | `EEGraphics`, the thread's class |
+| `004ffe9d`-`004fff53` | `EEMouse` |
+| `004fff75`-`00506796` | `EERenderObject`: the lists of what is to be drawn, made anew for each frame, and helpers for the renderer's states. All static |
+| `00506796`-`00506ea0` | `EEROEffects`, `EEROGroundShadows` |
+| `00506ea0`-`00509a7b` | `EEROTerrain`: ground, sky, grid lines, highlights |
+| `00509a7b`-`0050de4c` | `EEROUnits`: units, trees, status bars, names |
+| `0050de4c`-`0050e403` | `EEROUserInterface`, `EEROWater` |
+| `0050e403`-`0050fc0d` | `EEUnitPicker`: which unit is under the mouse (`0050ec37`) |
+| `0050fc0d`-`005105e6` | `RTSGraphics` |
+| `005105e6`-`005112d5` | `RTSMouse`, `RTSMousePointer` |
+| `0051ca95`-`0051f98b` | `EECameraControl` |
+
+Ghidra misses one function: `00500379`, 1165 bytes, which makes the lists
+(message `0x503`).
+
+## The threads
+
+`005386dd` (`Empire Earth.cpp`) makes the threads: music, mouse pointer,
+graphics, pre-loading, physics. `EEGraphics` is made with the renderer
+(`00919794`), the screen's number (`00919428`), the mouse, the interface's
+manager and priority 0.
+
+- **Main thread**: Windows' messages, the interface's events, the camera
+  (`006603c4` calls `0051ee75` with the seconds since the last time).
+- **Physics**: the ticks. It moves the camera too (`00546c63`).
+- **Graphics**: everything below.
+- **Mouse pointer** (`005110fe`): draws the pointer on the screen's surface
+  while no frame does, so that it's smooth at a low frame rate.
+
+`RTSGraphics::Main` (`0050fe16`) loops until it's told to quit:
+
+1. takes one message, if there is one (slot 2);
+2. sets the FPU to 24 bits and rounding to nearest, if something changed it;
+3. unless the lobby shows, or it's paused: reads the mouse's position and
+   draws a frame (slot 4);
+4. `Sleep(1)`.
+
+So there is no cap on the frame rate but the `Sleep` and, with `Wait for
+VSync` in the registry, the screen's. `+0x24` is an event that the physics
+sets after each tick ("render now" in the check's text); nothing here waits
+for it.
+
+### A frame
+
+`0051015d`, with virtual functions which `EEGraphics` adds to:
+
+| Slot | | Does |
+| --- | --- | --- |
+| 3 | `004fed2d`, `0050fdf0` | **builds**: takes the locks, calls slot 0 of each render object |
+| 5 | `0051033c` | slot 1 of each |
+| | | clears the screen if `+0x10` says so, `BeginScene` |
+| 6 | `00510363` | **draws**: slot 2 of each |
+| | | `EndScene` |
+| 7 | `004fefd1`, `0051039e` | slot 3 of each: text, on the surface |
+| | | the pointer, `ShowScene`, the pointer's background back |
+| 1 | `004feec9` | only when the surfaces were lost: restores them, has everything drawn again |
+
+While a movie plays (`+0x44`), it is drawn instead.
+
+A game has six render objects, put in this order by `00504daf`: `EEROEffects`,
+`EEROTerrain`, `EEROGroundShadows`, `EEROUnits`, `EEROWater`,
+`EEROUserInterface`. `00504e21` leaves the interface out (screenshots). They
+have no state of their own; it is all static, in `EERenderObject`.
+
+### Locks
+
+`EEGraphics +0x70` says what is locked:
+
+| Mode | |
+| --- | --- |
+| 0 | reading the world (`009183b8`) and the interface, only while building |
+| 1 | the same until the frame is drawn |
+| 2 | writing the world, while building |
+| 3 | writing the world, until the frame is drawn |
+
+It is 0, and nothing was found that sends message `0x502`, which changes it. So **drawing
+happens beside the next tick**, and must not look at a unit: everything it
+needs is copied into the lists. What the lists point to (graphics, models,
+textures) has to live longer than a frame.
+
+### Messages
+
+`RTSGraphics` (`0050ff22`): `0x401` quit, `0x402` pause, `0x403` resume, `0x404`
+add a render object, `0x405`, `0x406` clear them, `0x407` another renderer and
+screen, `0x408` hide or show the world (then draw the interface again), `0x409`
+another interface, `0x40a` `+0x5b`, `0x40b` vsync, `0x40c` play a movie, `0x40d`
+end it, `0x40e` show how often each pixel is drawn, `0x40f` leave the textures
+out.
+
+`EEGraphics` (`004fedef`): `0x502` the locks, `0x503` make the lists, `0x504`
+free them, `0x505` a screenshot, `0x506`/`0x507` fade the light in and out, `0x508`/`0x509`
+fade the bars above and below a cutscene, `0x50a` set `+0x6c` (`004ffe0b`
+posts it and waits: all before it is done), `0x50b` draw the interface again.
+
+## The lists
+
+The render object that comes first builds them for all. `00503b83` goes over
+the rows of tiles that `GETerrainMesh` says can be seen, and over the units on
+each tile, with their children and what is left of them in the fog
+(`005008b8`: does the player see it, is it in view?):
+
+| List | Entries | Most | Filled by |
+| --- | --- | --- | --- |
+| units, `008d2d30` | 0x148 bytes | **512** | `00502622`, and `005035ad` for doppelgangers |
+| simple objects (trees), `008fbd30` | 0x3c bytes | **1536** | `00501dff`, `00502224` |
+| buildings being placed, `008d2d00` | 0x420 bytes | | `00501c29` |
+| effects, `008d2c78` | five lists | | `005010a9` |
+
+What is beyond the limits isn't drawn. Maps by texture and by model
+(`008d2cb8` to `008d2cf4`) put the entries in an order with few changes of
+state. The five lists of effects are drawn with the shadows, after the units,
+with the terrain, the units and the water.
+
+An entry of a unit is a copy: where it is, how it's turned, its parts'
+matrices, the player's colour, opacity, scale, status bars, name, and its
+**animation, frame, next frame and the fraction between them, as the tick left
+them in the unit** (`+0x178`, `+0x23c`, `+0x308`). Its class and graphic are
+pointers. `005044d7` finds the opacity: under construction, see-through by the
+option `00919448`, or fading near the top of the view.
+
+`0050130d` sets up the frame: the clock, the light by the time of day
+(`00918e74`, between 17 entries of colours and directions, `008d2ac4` to
+`008d2ba8`), fades, the bars, and a copy of the camera's viewport (`00919470` to
+`008d2768`). It comes with the lists, under the lock.
+
+## The light
+
+`0050130d` interpolates between 17 entries, an hour and a half apart: 0 is sunrise, 8
+sunset. From 0.5625 to 0.9375 of the day the light comes from `EEWorld +0x980`, else from
+`+0x98c`. The ground is transformed again when the view has changed, and otherwise every
+100 ms at most (`00503a7f`). Trees sway by a counter that grows by 2 every 34 ms
+(`009128e8`).
+
+## The camera
+
+`EECameraControl` (`EEWorld +0x9d0`, `src/ee/EECameraControl.h`) always is on its way from
+one state to another, or at its end. A state has four parts, and where the camera is
+(`0051d2f2`) is made of them in this order:
+
+1. the **offset** from the place, in the directions of
+2. the **orientation** around the place (a quaternion);
+3. the **place** itself, then all of it is kept above the ground (`0051cc45`);
+4. a **turn** of the camera where it is (a quaternion), for scenarios.
+
+`0051e79c` starts a way: from where it is now (`0051ebb0`) to a new state, at 15 tiles in a
+second, or as fast as the unit it follows, but in 0.4 seconds at most. `0051ee75` goes on by
+a number of seconds, follows the units (the one it's at, `+0xd0`, and the one it looks at,
+`+0xd4`), and sets the viewport: the camera, the field of view, near and far (`0051ce31`).
+Waypoints (0xa4 bytes each, `0051cc26`) are gone through one after the other (`0051d29c`);
+until then nothing else moves the camera.
+
+`0051ddd7` is behind nearly every order to it: go to a unit or a place, look at another,
+with a zoom and a time. Scrolling is `0051e2e6`: along the ground, not beyond the map's
+edges. How far away it is comes from one number, the zoom, `+0xe0`: 0 near, 1 far, which is
+where one plays. The pitch comes from it too (`0051da2d`), in four modes (`+0xf4`): the
+usual one, one (1) that looks down earlier as it goes away, one that keeps its
+orientation, and one from close to a unit (3).
+
+It moves by real time, whatever thread calls it, so a port can call it once a frame.
+
+## Where things are fixed
+
+For the port, bigger resolutions, wide screens and more frames.
+
+| What | Value | Where |
+| --- | --- | --- |
+| Resolution | registry `Game Window Width`, `Height`; bits `009193f4` | `00527b5a` reads them to `009193fc`, `009193f8`; `005392e9` finds the mode, or takes 800x600x16 if the screen hasn't got it |
+| Menus | 1024x768 always | `00538b41` |
+| Aspect ratio | the world's view is lines 35 to 1085 of a screen of **1600x1200 units**, scaled to the real one: 4:3 is built in | `005351e8`; the bars in `0050130d`; the interface's in `0050df0d` |
+| Field of view | 30 degrees (`0082c710`) | `0051c9fc` to `0091328c`, used in `0051ee75`. `GEViewport` takes the tangent of half of it and its own aspect ratio (`src/lle/GEViewport.cpp`) |
+| Zoom | from -0.1 (`0082c6e4`) to -20.5 (`0082c700`); to -42 (`0082c708`) in the scenario editor, in camera mode 3 and with `00919452`; from 0 (`0082c6e8`) in the editor | `0051ee75`, `0051da2d` |
+| Pitch | from -5 (`0082c714`) at zoom 0 to -35 degrees (`0082c718`) at 1; in mode 3 from 0 | `0051da2d` |
+| Yaw | 45 degrees, `0082c6e0` | |
+| Height over the ground | at least 0.4 (`0082c6d4`), 0.1 in mode 3 | |
+| Draw distance | 35 (`0082c704`), or 58 (`0082c70c`) where the zoom goes to -42 | `0051ce31`, which also finds the near plane, between 0.1 and 85 |
+| Fog | the last part before the far plane | `005047b2` |
+| Interface | its part of the z-buffer is cleared at fixed shares of the screen: right of 82.75 % and below 71.67 %, and the left 17 % when something is selected (`0082c470` to `0082c478`) | `0050df0d` |
+| Cutscenes | bars leave 2.35:1 (`0082c300`) | `0050130d` |
+| Without perspective | option `00919461`: distance -40, a square rectangle whatever the aspect ratio | `0051ee75` |
+| Frame rate | none, `Sleep(1)`; vsync in the registry | `0050fe16` |
+| Things in view | 512 units, 1536 simple objects | the lists |
+| Ground in view | 101x101 points, 12000 triangles, 5000 of water | [ENGINE.md](ENGINE.md) |
+
+What follows from it:
+
+- **Wide screens.** The 30 degrees are the **width's** (`GEViewport` divides
+  the height's by the aspect ratio), so on a wide screen the game shows as much
+  from left to right as on 4:3, and less from top to bottom. To show more, the
+  angle has to grow with the aspect ratio: `2 * atan(tan(15°) * aspect / (4/3))`.
+  Then more tiles and units are in view: the lists and the ground's points have
+  to grow, and the effects' and the picker's use of the rectangle be checked.
+  The interface is laid out for 4:3.
+- **Further out.** The far plane, the fog and the limits all go together.
+- **More frames than ticks.** The place for it is the entry of a unit
+  (`00502622`): keep the last tick's place, turn and frame beside this one's
+  and mix them when drawing. Nothing of the simulation has to change, and
+  drawing already works only from the copies.
+- **New models.** An entry refers to an `EEGraphicObject` and a `GEModel`; the
+  maps by texture assume one texture for each model's material.
+
+## What is left
+
+What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`,
+`RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
+and the render objects for effects, shadows on the ground, water and the interface. The
+rest, in parts of about 40 KB, has been read only as far as this page says:
+
+| Part | Range | KB | What |
+| --- | --- | --- | --- |
+| 1 | `004ff1c1`; in `EERenderObject` `005008b8`, `00501c29`, `00501dff`-`005035ad`, `00503b83`, `005044d7`; `00506ea0`-`00509a7b` with `00506851`, `00506e94` | 31 | the lists of units and trees, and `EEROTerrain`. First: whatever draws needs it, and frames between ticks begin here |
+| 2 | `00509a7b`-`0050de4c`, `0050e403`-`0050fc0d`, `004d29bc`-`004d3715` | 28 | `EEROUnits` (`0050c1a2` alone is 6 KB), `EEUnitPicker`, and loading of an `EEGraphicObject`'s models |
+| 3 | `004f7e3a`-`004fec18` | 25 | the effects' bases, `EEEffectManager`, `EEGraphicalGoal*`. Before the effects themselves |
+| 4 | `004d8391`-`004e1bc7` | 38 | the flat effects |
+| 5 | `004e1bc7`-`004ec4f0` | 45 | the solid ones, first half |
+| 6 | `004ec4f0`-`004f7e3a` | 46 | second half. `004f494b` alone is 8 KB |
+
+Not known: what reads the event that is set after each tick, whether a screenshot can be
+anything but a BMP (`00919467` is never seen set), and what `00919452` is for: it sends the
+camera further out and is never seen set either.

@@ -85,6 +85,15 @@
 004d78e8	EEFLine::EEFLine	tested	registers: the count of a row is in ebx and the number left of the middle in ecx in the original, in edi and edx in ours; same stores in the same order
 004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
+004feec9	EEGraphics::FUN_00510144	read	registers: `this` is in edi and Sleep in esi in the original, the other way round in ours; otherwise the same instructions
+005010a9	EERenderObject::FUN_005010a9	read	inlining: the original has the mesh's two accessors of visible rows inline and calls deque's operator== at the end of a list, ours the other way round, and with it other registers and stack; same calls, sums and tests in the same order. Run by every game that draws
+0050130d	EERenderObject::FUN_0050130d	tested	floating point registers: the original reads the milliseconds since the last frame from the stack each time, ours keeps them in a register, and the sums of two products are in another order; the same terms
+00503a7f	EERenderObject::FUN_00503a7f	read	inlining: the original calls vector_iterator's operator+ for the screen's viewport, ours has it inline, and with it less stack. Run by every game that draws
+00506333	RenderLists::RenderLists	read	inlining: the original calls the constructor of map's base for each of the six maps, ours has it inline; the same fields. Run at the start, before the hook is there
+0050df0d	EEROUserInterface::FUN_005067d4	read	scheduling: the height is loaded one instruction later, twice. Run by every game that draws
+0050e012	EEROUserInterface::FUN_00508390	read	inlining: the original calls the renderer's accessors for the fog and the alpha test, and vector_iterator's operator+, ours has them inline, and with it other registers and stack. Run by every game that draws
+0051015d	RTSGraphics::FUN_0051015d	read	inlining: the original calls vector_iterator's operator+ for the screen's viewport where it clears, ours has it inline, and with it less stack. Run by every game that draws
+00510c6e	RTSMouse::FUN_00510c6e	read	registers: the addresses of the two swapped pointers are in eax and ecx for each other. Run by every game that draws
 00511694	EEMap::FUN_00511694	tested	the stack slots of two locals are swapped, and a sum is added the other way round (94 %)
 0051183b	EEMap::FUN_0051183b	tested	the colour set is pushed from its field, where the original loads it into a register first (98 %)
 00512fb0	EEMap::FUN_00512fb0	tested	inlining: the original calls URandom's constructor and the vector's operator[] where ours has them inline, so stack slots and registers differ throughout; the heights are compared on the FPU's stack instead of in memory (62 %)
@@ -99,6 +108,8 @@
 00518435	RTSMap::FUN_00518435	tested	two registers swapped, the rectangle's and the row's (88 %)
 00518cb8	RTSMap::FUN_00518cb8	tested	the last loops' columns are counted in another register, with a copy less (85 %)
 005191ec	RTSMap::FUN_005191ec	tested	stack slots of the two points and the counters, and one begin() that the original calls and ours has inline (78 %)
+0051d2f2	EECameraControl::FUN_0051d2f2	tested	the three sums of the last move have their operands the other way round
+0051ddd7	EECameraControl::FUN_0051ddd7	tested	the offset is moved to another FPU register before it is stored
 0052d3fe	EEWorld::FUN_0052d3fe	read	the loops' two pointers are advanced in the other order, ebx loaded after them
 0052d64b	EEWorld::FUN_0053b7ab	read	operand order: a deque's end is the start plus the count in the original and the count plus the start in ours; all else is the same
 0052e329	EEWorld::FUN_0052e329	read	inlining: ours has one of the reads of a player's upgrades a level further inline; same reads, calls and order
@@ -399,4 +410,3 @@
 006645b5	FUN_00488b73<HousesInCircle>	read	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has
 006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	tested	the kind is stored before the vtable in ours, after it in the original
 00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It matched until its headers declared more: nothing in the function has changed

@@ -107,7 +107,9 @@ public:
             FUN_005241c8(time);
     }
 
-    unsigned char mUnknown8[0x40];
+    unsigned char mUnknown8[0x2c];
+    float mUnknown34;                                           // 34 how fast the clouds go
+    unsigned char mUnknown38[0x10];
     U32 mUnknown48;                                             // 48 when it's to change
     unsigned char mUnknown4c[0xc];
     bool mUnknown58;                                            // 58

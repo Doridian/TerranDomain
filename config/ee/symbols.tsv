@@ -284,6 +284,15 @@
 004d6b1b	func	EEUnitBehavior::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 004d6c31	func	EEWorldTable::EEWorldTable	stores the class's vtable 0082ab14 in a new object (classes.tsv)
 004d711a	func	??_GEEWorldTable@@UAEPAXI@Z	slot 0 of its vtable 0082ab14: the deleting destructor VC6 makes
+00500e1e	func	??4RenderPlacedBuilding@@QAEAAU0@ABU0@@Z	copies one of 0x420 bytes, after 00500e88 for what it is derived from; the name is ours
+00500e88	func	??4RenderUnit@@QAEAAU0@ABU0@@Z	copies all fields of what 00506442 makes; the name is ours
+00504f9d	func	?Tidy@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@@3@@std@@AAEXXZ	the end of a map: what the atexit function of the maps at 008d2c78 (00500175) calls
+0050627b	func	??0RenderLight@@QAE@XZ	fills the static object at 00912540, of a class without RTTI; the name is ours
+00506333	func	??0RenderLists@@QAE@XZ	makes the static object at 008d2cb8, of a class without RTTI; the name is ours
+00506442	func	??0RenderUnit@@QAE@XZ	called for each of the 512 entries of 008d2d30 by 00506333; the class has no RTTI, the name is ours
+005064f0	func	??1RenderUnit@@QAE@XZ	frees what 00506442 makes
+00506555	func	?Tidy@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@PAURenderUnit@@@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@PAURenderUnit@@@std@@@3@@std@@AAEXXZ	the end of a map: what the atexit function of the object at 008d2cb8 (005000ca) calls for the maps of units
+00506580	func	?Tidy@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@PAURenderSimpleObject@@@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@PAURenderSimpleObject@@@std@@@3@@std@@AAEXXZ	and for those of simple objects
 0050fe16	func	RTSGraphics::Main	passed to TSScheduler::CreateThread in 0050fc0d, whose check at 0050fd46 names it
 005110fe	func	RTSMousePointer::Main	passed to TSScheduler::CreateThread in 00510fdf, whose check at 00511073 names it
 005112d5	func	??0EEMap@@QAE@XZ	sets EEMap's vtables, has no parameter
@@ -338,6 +347,9 @@
 00519c6a	func	??0?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE@XZ	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
 00519c8d	func	?Insert@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@AAEXV?$list_iterator@URTSMiniMapBattle@@@2@ABURTSMiniMapBattle@@@Z	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
 00519ce5	func	?erase@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE?AV?$list_iterator@URTSMiniMapBattle@@@2@V32@0@Z	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
+0051d204	func	??4EECameraWaypoint@@QAEAAU0@ABU0@@Z	copies it
+0051dc7c	func	??0EECameraWaypoint@@QAE@XZ	makes a state of EECameraControl to go to, of a struct without RTTI; the name is ours
+00521704	func	?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@@3@@std@@AAEXXZ	what the initialiser of the maps at 008d2c78 (0050013f) calls
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
@@ -1345,6 +1357,8 @@
 008ce158	data	fixed_tl	zlib 1.1.3, inftrees.c: what inflate_trees_fixed refers to
 008cf158	data	fixed_td	zlib 1.1.3, inftrees.c: what inflate_trees_fixed refers to
 008cf348	data	inflate_mask	zlib 1.1.3, infblock.c: what inflate_blocks refers to
+008d2760	data	?sLastTime@?1??FUN_0050130d@EERenderObject@@QAEXXZ@4KA	the time of the last frame, static in 0050130d; the name is ours
+008d2764	data	?$S238@?1??FUN_0050130d@EERenderObject@@QAEXXZ@4EA	bit 0: that 008d2760 is set (0050138e): the guard VC6 makes for it, whose number changes with the headers
 00912d58	data	sFGBar	checked by name at 0050c2c0 (EEROUnits.cpp:1783), next to 0050c2a8 which compares it
 00912d5c	data	sBGBar	checked by name at 0050c2a3 (EEROUnits.cpp:1782), next to 0050c285 which compares it
 00919770	data	gResource	checked by name at 00535e73 (Empire Earth.cpp:3652), next to 00535e5b which compares it

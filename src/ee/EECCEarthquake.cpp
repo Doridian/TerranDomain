@@ -233,7 +233,7 @@ void EECCEarthquake::FUN_004aa52e(EECalamity *calamity, float seconds)
                 player->mUnknownb48 = true;
                 float distance = mShake * seconds;
                 distance *= calamity->GetEpicenterFactor();
-                EEWorld::DAT_00918300.mCamera.FUN_0051d56a(EEWorld::DAT_00918300.mCamera.GetUnknownd8(), point);
+                EEWorld::DAT_00918300.mCamera.FUN_0051d56a(EEWorld::DAT_00918300.mCamera.GetProgress(), point);
                 float x = UMCos(angle) * distance;
                 float y = point.GetY();
                 point.SetX(x + point.GetX());

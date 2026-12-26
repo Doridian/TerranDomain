@@ -20,8 +20,12 @@ class EEMouse;
 class EEUserInterface;
 class FSPath;
 class NESynchronousCommunications;
+class RTSMousePointer;
+class RTSRenderObject;
 class EEPhysics;
 class GEModelManager;
+class GERasterizer;
+class GERectangle;
 class GETextureManager;
 class GEViewport;
 class SEConductor;
@@ -34,6 +38,9 @@ class UWideString;
 extern EEPhysics *gPhysicsThread;
 extern UString DAT_00913aa8;            // its name
 extern EEDataPreLoading *gDataPreLoadingThread;
+extern UString DAT_00913a98;            // the graphics thread's name
+extern UString DAT_00913a78;            // and the mouse pointer's
+extern RTSMousePointer *gMousePointerThread;
 extern SEConductor *DAT_00919844;
 extern SESoundManager *gSoundManager;
 extern Class_004ca0f5 *DAT_00919850;
@@ -56,9 +63,21 @@ extern UWideString DAT_00919ae8;               // what went wrong while loading 
 extern U32 DAT_009193f0;                // the difficulty chosen for a campaign or scenario
 extern NESynchronousCommunications *DAT_0091984c;   // an EEServer or an EEClient, NULL without a game
 extern bool DAT_0091986c;
+extern bool DAT_009128ca;               // the lists of what to draw are there (EERenderObject)
 extern bool DAT_009128cb;
+extern bool DAT_009128cc;
 extern bool DAT_0091945d;               // options: Class_0051ae6a's
 extern bool DAT_00919465;               // and the weather
+extern bool DAT_00919467;               // screenshots are JPEGs, otherwise BMPs
+extern bool DAT_00919468;               // the interface is drawn anew in each frame, whatever the renderer can
+extern U32 DAT_00919448;                // the option for what's transparent
+extern bool DAT_00919452;               // the camera goes and sees farther
+extern bool DAT_00919453;               // the clouds are shown
+extern bool DAT_00919454;               // and shadows
+extern bool DAT_00919462;               // units have light and shade
+extern float DAT_009193c0;              // how far the fog begins before the end of the view
+extern U32 DAT_009193f8;                // the screen's height in pixels
+extern U32 DAT_009193fc;                // and its width
 extern bool DAT_00919461;               // the camera sees everything at one scale, not in perspective
 extern U32 DAT_008cf760;                // 0 as a game starts
 extern UString DAT_009139a8;            // whose campaigns: FUN_00675f8a's
@@ -72,11 +91,20 @@ extern EEMusicManager *gMusicManager;
 extern GEViewport DAT_00919470;                // what the camera sees of the world
 extern GETextureManager *gTextureManager;
 extern GEModelManager *gModelManager;
+extern GERasterizer *DAT_00919794;
 extern U32 DAT_00919428;                       // the screen
 extern bool DAT_00941444;                       // whether the building that the player is placing is shown
 extern EEUserInterface *gUserInterfaceThread;
 extern EEMouse *gMouse;
 
+extern RTSRenderObject *DAT_00943304;    // what draws the interface,
+extern RTSRenderObject *DAT_00943308;    // the water,
+extern RTSRenderObject *DAT_0094330c;    // the units,
+extern RTSRenderObject *DAT_00943310;    // the shadows on the ground,
+extern RTSRenderObject *DAT_00943314;    // the ground,
+extern RTSRenderObject *DAT_00943318;    // the effects before all that
+
+void FUN_005351e8(const GERectangle &rectangle);    // where the world is shown, on a screen of 1600 by 1200 units
 void FUN_00499a65();                            // clears 9 of 12 bytes at 008cf6d8
 void FUN_00534f42();                            // finds the data archive of the campaign again
 // logs a text, and with a checksum whether the world has the same
