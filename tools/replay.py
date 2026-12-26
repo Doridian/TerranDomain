@@ -2,10 +2,12 @@
 """The replay harness (docs/REPLAY.md): one game played with our functions and
 without, compared tick for tick.
 
-  replay.py check [REC...] [--jobs N] [--ticks N]
+  replay.py check [REC...] [--jobs N] [--ticks N] [--fresh]
                     each recording (default: all of config/ee/replay/) twice, with
                     every function of ours (make hook) and with none: the state's
                     hashes must agree after every tick. Says how many of ours ran.
+                    The original's hashes are kept for the next time, in $XDG_DATA_HOME/terrandomain/replay
+                    by all that they depend on, and are made again if ours differ, or with --fresh.
                     Where they differ, says the first tick, which part of the
                     state, and, with --bisect, the function to blame
   replay.py bisect REC [--jobs N] [--ticks N] [--off NAMES]
@@ -31,6 +33,7 @@ replay-NAME-N in a git worktree, NAME being the last six letters of its director
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -42,6 +45,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import NamedTuple
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORDINGS = ROOT / "config" / "ee" / "replay"
@@ -338,6 +344,61 @@ def reference_run(rec: Recording, pool: Pool, ticks: int):  # noqa: ANN201
     return pool.submit(rec, OUT / f"{rec.path.stem}.original.hash", ticks=ticks, hooks_off="*")
 
 
+class Kept:
+    """What the original's runs gave, for every checkout of this user: none of
+    our functions is in them, only what of the hook starts the game and hashes."""
+
+    def __init__(self) -> None:
+        data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+        self.dir = data / "terrandomain" / "replay"
+        self.common = hashlib.sha256(subprocess.run(["wine", "--version"], capture_output=True, check=True).stdout)
+        files = [p for p in sorted((ROOT / "hook").rglob("*")) if p.is_file()]
+        files += [ROOT / "src" / "lle" / "LLEApi.h", ROOT / "config" / "ee" / "probes.tsv", RUN_PY, Path(__file__), ROOT / "game.sha1"]
+        files += [m.path for _, m in sorted(modules.load().items()) if m.path.exists()]
+        for p in files:
+            self.add(self.common, p)
+
+    @staticmethod
+    def add(h: hashlib._Hash, p: Path) -> None:
+        data = p.read_bytes()
+        h.update(f"{p.name}\0{len(data)}\0".encode())
+        h.update(data)
+
+    def path(self, rec: Recording, ticks: int) -> Path:
+        h = self.common.copy()
+        self.add(h, rec.path)
+        return self.dir / f"{rec.path.stem}-{ticks or rec.ticks}-{h.hexdigest()[:24]}.hash"
+
+    def get(self, rec: Recording, ticks: int) -> Run | None:
+        path = self.path(rec, ticks)
+        try:
+            end, count, seconds = path.with_suffix(".run").read_text().split()
+            hashes = OUT / f"{rec.path.stem}.original.hash"
+            OUT.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, hashes)
+            path.touch()
+            path.with_suffix(".run").touch()
+        except (OSError, ValueError):
+            return None
+        return Run(hashes, end, int(count), float(seconds))
+
+    def put(self, rec: Recording, ticks: int, run: Run) -> None:
+        if not run.fine:
+            return
+        self.dir.mkdir(parents=True, exist_ok=True)
+        for old in self.dir.iterdir():
+            if time.time() - old.stat().st_mtime > 14 * 86400:
+                old.unlink(missing_ok=True)
+        path = self.path(rec, ticks)
+        path.with_suffix(".run").unlink(missing_ok=True)
+        # each at once, and the one that says it's there last: others may be at it
+        for to, write in ((path, lambda p: shutil.copyfile(run.hashes, p)),
+                          (path.with_suffix(".run"), lambda p: p.write_text(f"{run.end} {run.ticks} {run.seconds}\n"))):
+            new = to.with_name(f"{to.name}.{os.getpid()}")
+            write(new)
+            new.replace(to)
+
+
 def blame(rec: Recording, pool: Pool, ticks: int, off: str = "") -> None:
     calls = OUT / f"{rec.path.stem}.calls"
     ours = pool.submit(rec, OUT / f"{rec.path.stem}.ours.hash", ticks=ticks, hooks_off=off, calls=calls)
@@ -366,15 +427,26 @@ def need_hook() -> None:
 
 def cmd_check(args: argparse.Namespace) -> None:
     need_hook()
-    recs, pool = recordings(args.recordings), Pool(args.jobs)
+    recs, pool, kept = recordings(args.recordings), Pool(args.jobs), Kept()
+    # the longest first, or it would be running alone at the end
+    before = {rec.path: None if args.fresh else kept.get(rec, args.ticks) for rec in recs}
+    recs.sort(key=lambda r: -(args.ticks or r.ticks))
     runs = [(rec, pool.submit(rec, OUT / f"{rec.path.stem}.ours.hash", ticks=args.ticks,
                               calls=OUT / f"{rec.path.stem}.calls"),
-             reference_run(rec, pool, args.ticks)) for rec in recs]
+             None if before[rec.path] else reference_run(rec, pool, args.ticks)) for rec in recs]
     total: dict[str, int] = {}
     bad: list[Recording] = []
     for rec, a, b in runs:
-        ours, original = a.result(), b.result()
+        ours, original = a.result(), b.result() if b else before[rec.path]
+        assert original is not None
         d = compare(ours, original)
+        if d and b is None:
+            print(f"{rec.path.stem}: differs from what is kept of the original: once more", flush=True)
+            b = reference_run(rec, pool, args.ticks)
+            original = b.result()
+            d = compare(ours, original)
+        if b is not None:
+            kept.put(rec, args.ticks, original)
         if not original.fine:
             d = d or Difference(original.ticks, f"the original {original.end}")
         counts = called(OUT / f"{rec.path.stem}.calls")
@@ -468,6 +540,7 @@ def main() -> None:
     s.add_argument("recordings", nargs="*", type=Path)
     s.add_argument("--jobs", type=int, default=JOBS)
     s.add_argument("--ticks", type=int, default=0)
+    s.add_argument("--fresh", action="store_true")
     s.add_argument("--bisect", action="store_true")
     s.set_defaults(run=cmd_check)
     s = sub.add_parser("bisect")

@@ -8,6 +8,8 @@ tracked file) and fails if one is any of:
 - of a kind the game ships or the analysis produces (executables, archives,
   music, video, disassembly, Ghidra/IDA databases, ...), by extension;
 - under a directory that holds the player's files or generated output;
+- a decompiler's output, by the names that Ghidra gives (our tools, which
+  look for them, aside);
 - bigger than MAX_SIZE, unless listed in ALLOW_BIG (nothing of ours should
   be: the port reads the player's own files at run time).
 
@@ -17,6 +19,7 @@ it) and by CI (`--tracked`).
 from __future__ import annotations
 
 import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -35,6 +38,11 @@ BANNED_EXT = {
     ".rep", ".bin", ".zip", ".7z", ".rar", ".cab", ".iso",
 }
 BANNED_DIRS = ("orig/", "empire_earth_gold_edition/", "build/", "scratch/", "ghidra/", "dump/")
+
+
+# Ghidra's types, arguments, variables and pseudo-functions
+DECOMPILED = re.compile(rb"\b(undefined[1248]|param_[0-9]+|[a-z]{1,3}Var[0-9]+|local_[0-9a-f]+|(CONCAT|SUB)[1-8]{2}"
+                        rb"|(unaff|extraout)_[A-Z]\w*)\b")
 
 
 def known_hashes() -> set[str]:
@@ -76,6 +84,9 @@ def main() -> int:
         data = blob(path, tracked)
         if hashlib.sha1(data).hexdigest() in sums:
             bad.append((path, "a file of the game (its sha1 is in game.sha1)"))
+        elif not low.startswith("tools/") and (m := DECOMPILED.search(data)):
+            line = data.count(b"\n", 0, m.start()) + 1
+            bad.append((path, f"line {line}: {m.group().decode()}: a decompiler's output?"))
         elif len(data) > MAX_SIZE and path not in ALLOW_BIG:
             bad.append((path, f"{len(data)} bytes, over {MAX_SIZE}"))
     for path, why in bad:

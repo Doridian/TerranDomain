@@ -164,8 +164,8 @@ two of ours together, it says so and lists what was left.
 | --- | --- |
 | the real game | 25 ticks a second at these settings, 43 at the default ones |
 | a replay | 1,400 (`germans`) to 6,800 (`learning`) a second, on one core |
-| starting | 25 to 50 s, most of it Wine's session and the game's loading |
-| `make replay` with `JOBS=4` | 3 min 44 s for the first ten, the build included, both ways |
+| starting | 4 s, most of it the game's loading (Wine's devices, which it doesn't need, would take 30 s more) |
+| `make replay` with `JOBS=3` | 2 min 9 s for all fourteen, both ways, and about half once the original's hashes are kept |
 
 Waiting is what limits the original: the server grants a CT's ticks only as they fall due.
 Without that, it's the simulation itself. So starts cost more than ticks, and long
