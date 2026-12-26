@@ -66,6 +66,7 @@
 0046d77d	EECPCivilizationManager::FUN_0046d77d	read	two temporaries have each other's places on the stack; otherwise the same instructions
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	read	one push and one load are an instruction earlier around the call of FUN_005531a8; otherwise the same instructions
 0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed
+005b1826	EESMEffect::FUN_005b1826	read	which of two locals has which place on the stack. It comes and goes with what the headers declare: nothing in the function has changed
 0046e817	EECPCivilizationManager::FUN_0046e817	read	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
 0046fd28	EECPCombatManager::FUN_0046fd28	tested	registers: the original divides the unit's tile x first and keeps y in ebx, ours the other way around; the original copies the new pair once more; otherwise the same calls
 0047049e	EECPCombatManager::FUN_0047049e	tested	stack slots: two of them have changed places; otherwise the same instructions

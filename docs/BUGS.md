@@ -244,6 +244,8 @@ which multiplayer between the original and a port would have to keep.
 | the same | The mark of a waypoint is put in the list of shadows by the test for the unit it belongs to | code; only what's drawn |
 | ee:00658a41 (attack ground, by the mouse) | Nearer than the unit's least range no order goes out, but the mark of an order is shown at the place all the same, and the mode ends | code, `make difftest` |
 | ee:00659a3b (the keys in a cinematic) | F1 is only looked for if the keyboard has no Escape key, so it never ends a cinematic | code |
+| not found (unloading, by the mouse) | After the chat box was opened by its button at the top right and closed with Escape, a left click in the mode for unloading does nothing, and the mode stays | seen, with and without our code; the cause is open |
+| ee:0064c3a1 (the main form's list of classes to make units of) | Goes through 767 of the 768 classes, so one with the index 767 would be missing from the list | code |
 | ee:0064f86c, 0064f92a (start placing a gate or wall) | Read the technology's data before they look whether there is one | code |
 
 ## Units that fire without a pause (open)

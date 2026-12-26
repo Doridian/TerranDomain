@@ -717,7 +717,12 @@ A port that lets the player bind keys has to cover both places.
 `tests/ee/UserInterface.cpp` runs the loop, the messages, the window's and the
 queue against the original's, `tests/ee/MainForm.cpp` the modes and pointers
 that don't match, `tests/ee/MainFormRounds.cpp` what the form does in each round. Not
-written yet: the other forms, the events' `ProcessEvent` and `EEUIManager`.
+written yet: the other forms, most events' `ProcessEvent`, the panel for the
+selected units (`EEUIFMGMainGroup`) and the small map's form.
+
+`EEUIManager` turns the numbers of the interface's database into events: one
+function for each group of forms takes a control's number and makes the event
+(`src/ee/EEUIManager.cpp`, the classes in `src/ee/EEUIEvents.h`).
 
 ## What has made it match
 

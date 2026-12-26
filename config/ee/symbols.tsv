@@ -447,7 +447,7 @@
 005a78ea	func	?BufferedMerge@std@@YAXV?$vector_iterator@PAVEESMObject@@PAPAV1@AAPAV1@@1@00HHAAV?$BufferIterator@PAVEESMObject@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
 005a7cf7	func	?BufferedMerge@std@@YAXV?$vector_iterator@PAVEESMTrigger@@PAPAV1@AAPAV1@@1@00HHAAV?$BufferIterator@PAVEESMTrigger@@@1@UEESMNameOrder@@@Z	the instance that 005a506b calls
 005a8051	func	?InsertionSort@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0UEESMPendingOrder@@PAUEESMPendingEffect@@@Z	the instance that 005a506b calls
-005a80fb	func	??E?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@std@@QAEAAV01@XZ	the instance that 005a7cf7 calls
+005a80fb	func	??E?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@std@@QAEAAV01@XZ	the instance that 005a7cf7 calls; the same code as std::vector_iterator<WonderTime_0065051d, WonderTime_0065051d *, WonderTime_0065051d &>::operator++, which the linker folds
 005a8101	func	?ChunkedMerge@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0V?$BufferIterator@UEESMPendingEffect@@@1@HHUEESMPendingOrder@@@Z	the instance that 005a506b calls
 005a8245	func	?ChunkedMerge@std@@YAXPAUEESMPendingEffect@@0V?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@HHUEESMPendingOrder@@@Z	the instance that 005a506b calls
 005a82f2	func	?copy@std@@YA?AV?$BufferIterator@UEESMPendingEffect@@@1@V?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@0V21@@Z	the instance that 005a7cf7 calls
@@ -479,7 +479,7 @@
 005a9782	func	?UpperBound@std@@YA?AV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEESMEffect@@UEESMNameOrder@@PAH@Z	the instance that 005a8baa calls
 005a9a26	func	?Rotate@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00Urandom_access_iterator_tag@1@@Z	the instance that 005a9192 calls
 005a9a8e	func	?Rotate@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00PAHPAUEESMPendingEffect@@@Z	the instance that 005a9681 calls
-005a9d66	func	??H?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 005a1ed2 calls; the same code as std::vector_iterator<GE3DPoint, GE3DPoint *, GE3DPoint &>::operator+, std::vector_iterator<GE3DPoint, const GE3DPoint *, const GE3DPoint &>::operator+, which the linker folds
+005a9d66	func	??H?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 005a1ed2 calls; the same code as std::vector_iterator<GE3DPoint, GE3DPoint *, GE3DPoint &>::operator+, std::vector_iterator<GE3DPoint, const GE3DPoint *, const GE3DPoint &>::operator+, std::vector_iterator<WonderTime_0065051d, WonderTime_0065051d *, WonderTime_0065051d &>::operator+, which the linker folds
 005b411b	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that  calls
 005b4205	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that 005b32cb calls
 005b422e	func	?Sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0HUGivenAwayOrder@@@Z	the instance that 005b32cb calls
@@ -598,9 +598,9 @@
 0063a71d	func	??RIsNearPlace@@QBE_NPAVEEComplexUnit@@@Z	the test, which 0063a57f calls
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 00645b13	func	?GetLineCount@?$UIListBox@VEEUICWNGBLine@@@@QBEKXZ	does what the export of lle for UIListBox<UWideString> does (lle:10014b0a), for the 32 bytes of this line; called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
+0064c3a1	func	Class_0064c3a1::Class_0064c3a1	called for a member of EEUIFMainGame in its constructor (0064c8b0); the class has no name of its own
 006504f1	func	?push_back@?$vector@UWonderTime_0065051d@@V?$allocator@UWonderTime_0065051d@@@std@@@std@@QAEXABUWonderTime_0065051d@@@Z	the instance that 0064fd4e calls
 0065051d	func	?sort@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@0@Z	the instance that 0064fd4e calls
-006505c8	func	?copy_backward@std@@YA?AV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@V21@00@Z	the instance that 00650717 calls
 006505f5	func	?InsertionSort@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@0@Z	the instance that 0065051d calls
 0065061a	func	?Sort@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@0H@Z	the instance that 0065051d calls
 006506df	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@0PAUWonderTime_0065051d@@@Z	the instance that 0065051d calls
@@ -615,7 +615,8 @@
 00650a51	func	?PopHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@0PAUWonderTime_0065051d@@@Z	the instance that 006509af calls
 00650aae	func	?PushHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@HHUWonderTime_0065051d@@@Z	the instance that 006509d4 calls
 00650afc	func	?PopHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@00UWonderTime_0065051d@@PAH@Z	the instance that 00650a51 calls
-00662ab4	func	?insert@?$vector@UWonderTime_0065051d@@V?$allocator@UWonderTime_0065051d@@@std@@@std@@QAE?AV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@2@V32@ABUWonderTime_0065051d@@@Z	the instance that 006504f1 calls
+00659b97	func	EEUIFMainGame::UpdateMouse	the class's vtable 00834974, slot 12 (virtuals.tsv)
+00662ab4	func	?insert@?$vector@UWonderTime_0065051d@@V?$allocator@UWonderTime_0065051d@@@std@@@std@@QAE?AV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@2@V32@ABUWonderTime_0065051d@@@Z	the instance that 006504f1 calls; the same code as std::vector<EESMPendingEffect, std::allocator<EESMPendingEffect> >::insert, which the linker folds
 00662b0e	func	?insert@?$vector@UWonderTime_0065051d@@V?$allocator@UWonderTime_0065051d@@@std@@@std@@QAEXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@2@IABUWonderTime_0065051d@@@Z	the instance that 00662ab4 calls
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
 006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it

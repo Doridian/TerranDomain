@@ -634,15 +634,17 @@ S32 EEUIFMainGame::UpdateKeyboard()
 
 S32 EEUIFMainGame::UpdateMouse()
 {
+    S32 error = keseOK;
+
     mUnknown5e0 = false;
     if (mUnknown5c0 != kModeCinematic) {
         mUnknown4e8->FUN_0064c7a3(GetMouseLocation());
         if (!GetIsMouseCaptured()) {
-            UIForm::UpdateMouse();
+            error = UIForm::UpdateMouse();
             if (!GetIsMouseCaptured())
-                mMouseHandlers[mUnknown5c0](GetMouseLocation(), this);
+                error = mMouseHandlers[mUnknown5c0](GetMouseLocation(), this);
         } else
-            UIForm::UpdateMouse();
+            error = UIForm::UpdateMouse();
     }
-    return 0;
+    return error;
 }

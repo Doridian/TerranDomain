@@ -3357,7 +3357,7 @@
 005b0581	EESMEffect::FUN_005b0581	match	
 005b152a	EESMEffect::FUN_005b152a	match	
 005b16ef	EESMEffect::FUN_005b16ef	match	
-005b1826	EESMEffect::FUN_005b1826	match	
+005b1826	EESMEffect::FUN_005b1826	equiv	
 005b1b4c	EESMEffect::FUN_005b1b4c	equiv	
 005b1f5b	EESMEffect::FUN_005b1f5b	equiv	
 005b32cb	EESMEffect::FUN_005b32cb	equiv	
@@ -4810,6 +4810,7 @@
 0064378e	EEUICSelectUnits::MouseMove	match	
 00643852	EEUICSelectUnits::FUN_00643852	match	
 00645b13	UIListBox<EEUICWNGBLine>::GetLineCount	match	
+0064c3a1	Class_0064c3a1::Class_0064c3a1	match	
 0064c561	Class_0064c3a1::FUN_0064c561	equiv	
 0064c6e0	Class_0064c3a1::FUN_0064c6e0	match	
 0064c74d	Class_0064c3a1::FUN_0064c74d	match	
@@ -4863,7 +4864,6 @@
 006504c2	EEUIFMainGame::FUN_006504c2	match	
 006504f1	std::vector<WonderTime_0065051d, std::allocator<WonderTime_0065051d> >::push_back	match	
 0065051d	std::sort	match	
-006505c8	std::copy_backward	match	
 006505f5	std::InsertionSort	match	
 0065061a	std::Sort	match	
 006506df	std::InsertAllUnguarded	match	
@@ -4929,6 +4929,7 @@
 00659a3b	FUN_00659a3b	match	
 00659b44	EEUIEndCinematicModeEvent::`scalar deleting dtor'	match	
 00659b6f	EEUIFMainGame::UpdateKeyboard	match	
+00659b97	EEUIFMainGame::UpdateMouse	match	
 00659bf8	EEMEndCinematic::EEMEndCinematic	match	
 00659c25	EEMHealUnit::EEMHealUnit	match	
 00659ca2	EEMSendFlare::EEMSendFlare	match	

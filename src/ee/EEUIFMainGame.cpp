@@ -152,7 +152,7 @@ Class_0064c3a1::Class_0064c3a1(EEUIFMainGame *form)
     mUnknown28 = -1;
     mState = 0;
     mForm = form;
-    for (U32 i = 0; i < kUnitClassCount; i++) {
+    for (S32 i = 0; i < kUnitClassCount - 1; i++) {             // the last one is left out
         EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[i];
 
         if (unitClass != NULL && unitClass->mInGame && unitClass->mClassType != 9 && unitClass->mClassType != 11
