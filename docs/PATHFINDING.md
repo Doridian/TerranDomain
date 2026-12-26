@@ -11,8 +11,9 @@ functions have no names in the executable, so they keep their addresses;
 classes are named by RTTI. The path manager and both searches are written
 (`src/ee/EEPathManager`, `EEAIAStar*`, `EEAIPathGoalModifiers`), and
 `make difftest` runs whole searches of ours and of the original's on random maps and graphs.
-What builds the graph and keeps it up to date is written too (`src/ee/EEAIContinentManager`),
-but for 00426abd.
+What builds the graph and keeps it up to date is written too (`src/ee/EEAIContinentManager`), and so are
+the changes that others make to its costs (`EEAIGraphPathGoalModifiers`). `make difftest` builds the graphs of
+random maps with both, and again after units came and went (`tests/ee/Graph.cpp`).
 
 ## In short
 
@@ -229,6 +230,41 @@ above; 40 at most if the goal's kind can't be entered, and 3 for a computer
 player's citizen that asked the same within 4 s. So such a citizen gets a stump
 of a way, or none, whether or not one exists.
 
+### Who changes the costs
+
+A search of the graph can be given an object that decides its two questions in place of the goal: what a step costs
+(`FUN_00414b89`, in place of 0041e584) and whether a subsector can be entered (`FUN_00414b8f`, in place of 0041e5b6).
+004a65bc and 004a65e4 are the switch: with an object they ask it, without one the goal itself.
+All of the objects but the storms' are the computer player's. Only positive costs come out (1 at least), and the estimate stays 10 a square,
+so whatever makes a step dearer makes the search look at more nodes for the same way.
+
+"Strength" is `EEInfluenceTable`'s: for each region of 9 × 9 tiles and each player the sum of its units' worth (+0x370 of the class),
+kept up to date as units enter and leave a region (004a04fd, 004a056b), so asking is a lookup.
+
+| object | for | what a step costs | what can be entered |
+| --- | --- | --- | --- |
+| none | everyone | 10 straight, 14 diagonal, 1 inside a square | the class's table by kind; a gate asks whose it is |
+| `EEAIGPModifierEnemyAvoidance` (004140bf) | a computer player's citizens, and transports with nothing else on board (0043fee3) | the same, **+350** if an enemy has any strength in the 3 × 3 regions around the subsector's centre. Not by how much: a scout counts as an army | the same |
+| `EEAIGPGModifierLandAttackSubGroupRoutePlanner` | an attack group's way over land (0044bc57) | 10 or 14; **a wall +750**, its own or a friend's +3750, **a gate +800**, each times its factor, also for the two that a diagonal step passes between; + 1.85 × the target's strength in the region, times a factor; then × the factor of forests, cliffs or water; × 10 for a wall entered from water, but not at the start; × 50 on a continent that is neither where it starts nor where it goes, unless any will do | the table, and gates it may pass; of the walls that the table lets it into never its own or a friend's; unless the factor for water is 0, a diagonal from water to water needs water beside |
+| `...LandWallAvoider` | the short ways of an attack group's members near their target (00449c96, 0044a450) | 10 or 14; × 2 for a wall, × 2 for a diagonal past one | what the land attack may |
+| `...ComputerPlayerWallPlanner` (00414780) | the way that the walls are planned across (004982ac) | 10, 14, 1, as without one | the same, and gates of its own and of friends that are not locked |
+| `...SeaRoutePlanner`, `...HelicopterAttack...`, `...AirplaneAttack...` | ships and aircraft of an attack group | 10 or 14, + the target's strength in the region × a factor | the class's table |
+
+What it means for a way: 350 is 25 to 35 squares, so a computer player's citizen makes a detour of most of a map to stay out of
+a region next to one with a single enemy soldier. A wall is worth 54 to 75 squares, so an attack comes through the gap or
+the other side of a town if there is one at all, and through the wall only if the town is closed: a gate and a wall are nearly the same to it.
+The factors are 15 floats (`EERouteFactors`). The group gives them itself (its slot +0x54); for the wall avoider,
+which uses none of them for its costs, all are 1 (the gate's 0 for some groups).
+
+What it costs: 9 regions times the players for each node of the enemy avoidance, a copy of a small list for each node of the land attack,
+nothing worth counting for the others. The two for the ways of storms (`EEAIGPGModifierStormRoutePlannerRain`, `...Snow`) aren't written yet.
+
+Where a better one plugs in: at 004a65bc and 004a65e4 for the costs, and in the groups for the choice of factors.
+A new search keeps the computer player's habits if it asks the same two questions of the same objects for each
+border it crosses. If its nodes are finer than a subsector, the additions (350, 750, 800, the strength) are for *entering* a
+subsector, once each, and have to stay so, or walls become dearer with the number of steps across them. An honest and
+smarter enemy avoidance would weigh the strength (it is in the table already) and use a smaller number.
+
 ### How it follows the buildings
 
 A new or lost building that blocks, or a gate, marks its sectors
@@ -331,10 +367,8 @@ large unit is sent through a gap of one tile as a small one is.
   place dearer than any detour. A computer player's ships look at the tile only, unless they are transports.
   The tiles that a standing ship covers are blocked from the start (0041d73a),
   if it's as large as the unit or stands for longer; its own group's aren't.
-- `EEAIGPModifierEnemyAvoidance` (computer player): +350 where the enemy is
-  strong.
-- Others: walls that don't count, an enemy that may be attacked on the way, the
-  computer player's planner of walls.
+- Others: walls that don't count, an enemy that may be attacked on the way. The computer
+  player's are for the graph ("Who changes the costs" above).
 
 Aircraft use the same search with everything allowed; between waypoints they
 don't look at tiles.

@@ -121,7 +121,8 @@
 0040dd2e	EEAIArea::FUN_0040dd2e	match	
 0040dd73	EEUnitSetManager::FUN_0040dd73	match	
 0040dd91	EECPAttackGroup::FUN_0040dd91	match	
-0040ddc6	Class_0040ddc6::FUN_0040ddc6	match	
+0040dda4	U2DPolygon<long>::FUN_0040dda4	match	
+0040ddc6	U2DRectangle<long>::FUN_0040ddc6	match	
 0040df6c	EEDoppelgangerManager::EEDoppelgangerManager	match	
 0040df89	EEDoppelgangerManager::`scalar deleting dtor'	match	
 0040dfa5	EEDoppelgangerManager::~EEDoppelgangerManager	match	
@@ -180,7 +181,9 @@
 004116bc	EEAIArea::FUN_004116bc	match	
 0041181f	FUN_00488b73	equiv	
 004119bd	FUN_00488b73	equiv	
-0041210d	Class_00409914::FUN_0041210d	match	
+004120d7	U2DPoint<long>::FUN_004120d7	match	
+0041210d	U2DPoint<long>::FUN_0041210d	match	
+00412187	U2DPolygon<long>::FUN_00412187	match	
 0041219a	EEAIAStarBoundedPathGoal::EEAIAStarBoundedPathGoal	match	
 004121de	EEAIAStarBoundedPathGoal::`scalar deleting dtor'	match	
 004121fa	EEAIAStarBoundedPathGoal::~EEAIAStarBoundedPathGoal	match	
@@ -217,12 +220,32 @@
 00413e6b	EEAIBPGModifierEnemyIsAttackableByUnit::FUN_00414b7d	match	
 00413f33	EEAIBPGModifierWallsDoNotBlock::EEAIBPGModifierWallsDoNotBlock	match	
 00413f4b	EEAIBPGModifierWallsDoNotBlock::FUN_00414b7d	match	
+00413fe1	EEAIGPGModiferUseInfluenceCostsBase::EEAIGPGModiferUseInfluenceCostsBase	match	
+0041401b	EEAIGPGModiferUseInfluenceCostsBase::EEAIGPGModiferUseInfluenceCostsBase	match	
+0041404d	EEAIGPGModiferUseInfluenceCostsBase::FUN_0041404d	match	
+004140a5	EEAIGPModifierEnemyAvoidance::EEAIGPModifierEnemyAvoidance	match	
+004140bf	EEAIGPModifierEnemyAvoidance::FUN_00414b89	equiv	
+00414187	EEAIGPGModifierLandAttackSubGroupRoutePlanner::EEAIGPGModifierLandAttackSubGroupRoutePlanner	match	
+004141e8	EEAIGPGModifierLandAttackSubGroupRoutePlanner::FUN_00414b89	match	
+0041459a	EEAIGPGModifierLandAttackSubGroupRoutePlanner::FUN_00414b8f	match	
+00414764	EEAIGPGModifierComputerPlayerWallPlanner::EEAIGPGModifierComputerPlayerWallPlanner	match	
+00414780	EEAIGPGModifierComputerPlayerWallPlanner::FUN_00414780	match	
+00414870	EEAIGPGModifierComputerPlayerWallPlanner::FUN_00414b8f	match	
 004148b9	EEAIBPGModifierWallsDoNotBlock::FUN_00414b77	match	
 004148e1	EEAIGPGModifierComputerPlayerWallPather::FUN_00414b7d	match	
+0041497f	EEAIGPGModifierSeaRoutePlanner::EEAIGPGModifierSeaRoutePlanner	match	
+004149bc	EEAIGPGModifierSeaRoutePlanner::FUN_00414b89	match	
+00414a3d	EEAIGPModifierEnemyAvoidance::FUN_00414b8f	match	
+00414a85	EEAIGPGModifierHelicopterAttackSubGroupRoutePlanner::EEAIGPGModifierHelicopterAttackSubGroupRoutePlanner	match	
+00414aca	EEAIGPGModifierAirplaneAttackSubGroupRoutePlanner::EEAIGPGModifierAirplaneAttackSubGroupRoutePlanner	match	
+00414b0f	EEAIGPGModifierAirplaneAttackSubGroupRoutePlanner::FUN_00414b89	match	
 00414b77	EEAIPathGoalModifierBase::FUN_00414b77	match	
 00414b7d	EEAIPathGoalModifierBase::FUN_00414b7d	match	
+00414b89	EEAIGraphPathGoalModifierBase::FUN_00414b89	match	
+00414b8f	EEAIGraphPathGoalModifierBase::FUN_00414b8f	match	
 00414b9b	EEAIBoundedPathGoalModifierBase::FUN_00414b9b	match	
 00414ba7	EEAIBoundedPathGoalModifierBase::`scalar deleting dtor'	match	
+00414bcb	EEInfluenceTable::FUN_00414bcb	match	
 00414c14	EEUCGate::FUN_00414c14	match	
 00414c67	EEAIAStarBoundedStorage::EEAIAStarBoundedStorage	match	
 00414c87	EEAIAStarBoundedStorage::`scalar deleting dtor'	match	
@@ -264,8 +287,16 @@
 00416838	U2DConvexHull<long>::Validate	equiv	
 00416939	U2DConvexHull<long>::Save	match	
 00416945	U2DConvexHull<long>::Contains	match	
+00416a40	U2DConvexHull<long>::Clear	match	
 00416b83	U2DGrahamsAlgorithm<long>::`scalar deleting dtor'	match	
+00416ba8	U2DPoint<long>::GetSide	match	
+004172b6	U2DGrahamsAlgorithm<long>::Compute	match	
+00417658	U2DGrahamsAlgorithm<long>::IsBefore::IsBefore	match	
+00417a32	U2DGrahamsAlgorithm<long>::MoveLowestToFront	match	
 00417aa4	Class_00409914::FUN_00417aa4	match	
+00417ac6	U2DGrahamsAlgorithm<long>::RemoveMarked	match	
+00417bb1	U2DGrahamsAlgorithm<long>::Scan	equiv	
+0041904a	U2DGrahamsAlgorithm<long>::IsBefore::IsNearer	match	
 0041983b	EEAIAStarChokePointStorage::EEAIAStarChokePointStorage	match	
 00419851	EEAIAStarChokePointStorage::`scalar deleting dtor'	match	
 0041986d	EEAIAStarChokePointStorage::~EEAIAStarChokePointStorage	match	
@@ -374,7 +405,7 @@
 0041d73a	EEAIAStarPathfindingGoalBase::FUN_0041d73a	match	
 0041d8a7	Class_0041d812::FUN_0041d8a7	match	
 0041d920	Class_0041d812::FUN_0041d920	equiv	
-0041da0d	Class_0040ddc6::FUN_0041da0d	match	
+0041da0d	U2DRectangle<long>::FUN_0041da0d	match	
 0041e111	EEAIContinentManager::FUN_0041e111	match	
 0041e29c	EEAIAStarPathGraphGoal::EEAIAStarPathGraphGoal	match	
 0041e2dd	EEAIAStarPathGraphGoal::`scalar deleting dtor'	match	
@@ -540,6 +571,7 @@
 004264fc	EEAIContinentManager::FUN_004264fc	match	
 00426577	EEAIContinentManager::FUN_00426577	equiv	
 00426a47	EEAIContinentManager::FUN_00426a47	match	
+00426abd	EEAIContinentManager::FUN_00426abd	equiv	
 004278c3	EEAIContinentManager::FUN_004278c3	equiv	
 00427d42	EEAIContinentManager::FUN_00427d42	match	
 00427dff	EEAIContinentManager::FUN_00427dff	match	
@@ -563,10 +595,12 @@
 00429095	EEAIAStarMachine<EEAIAStarChokePointStorage, EEAIAStarChokePointGoal, EEMap>::FUN_004a43b7	match	
 004290a2	EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>	match	
 004290ef	EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::~EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>	match	
+0042920b	std::vector<std::pair<U2DPoint<long>, EEAIPathArea *>, std::allocator<std::pair<U2DPoint<long>, EEAIPathArea *> > >::push_back	match	
 00429237	EEAIAStarMachine<EEAIAStarContinentStorage, EEAIAStarContinentGoal, EEMap>::`scalar deleting dtor'	match	
 00429253	EEAIAStarMachine<EEAIAStarHillStorage, EEAIAStarHillGoal, EEMap>::`scalar deleting dtor'	match	
 0042926f	EEAIAStarMachine<EEAIAStarPathAreaStorage, EEAIAStarPathAreaGoal, EEMap>::`scalar deleting dtor'	match	
 0042928b	EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::`scalar deleting dtor'	match	
+004294cd	std::vector<std::pair<U2DPoint<long>, EEAIPathArea *>, std::allocator<std::pair<U2DPoint<long>, EEAIPathArea *> > >::insert	match	
 004299e4	EEAIAStarMachine<EEAIAStarContinentStorage, EEAIAStarContinentGoal, EEMap>::FUN_004a4fe1	match	
 00429a67	EEAIAStarMachine<EEAIAStarHillStorage, EEAIAStarHillGoal, EEMap>::FUN_004a4fe1	match	
 00429aea	EEAIAStarMachine<EEAIAStarPathAreaStorage, EEAIAStarPathAreaGoal, EEMap>::FUN_004a4fe1	match	
@@ -579,6 +613,7 @@
 0042a66d	EEAIAStarMachine<EEAIAStarPathAreaStorage, EEAIAStarPathAreaGoal, EEMap>::FUN_004a5428	match	
 0042a999	EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::FUN_004a53b0	match	
 0042aa10	EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::FUN_004a5428	match	
+0042af49	std::adjacent_find	match	
 0042b4df	EEAIAStarMachine<EEAIAStarContinentStorage, EEAIAStarContinentGoal, EEMap>::FUN_004a5d16	match	
 0042b5f3	EEAIAStarMachine<EEAIAStarContinentStorage, EEAIAStarContinentGoal, EEMap>::FUN_004a5ef5	match	
 0042b669	EEAIAStarMachine<EEAIAStarHillStorage, EEAIAStarHillGoal, EEMap>::FUN_004a5d16	match	
@@ -588,6 +623,7 @@
 0042b96a	EEAIAStarMachine<EEAIAStarPathAreaStorage, EEAIAStarPathAreaGoal, EEMap>::FUN_004a5ef5	match	
 0042b9e0	EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::FUN_004a5d16	match	
 0042baf4	EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::FUN_004a5ef5	match	
+0042be78	std::InsertUnguarded	match	
 0042c294	EEAIPathSectorRegionInformation::FUN_0042c294	match	
 0042c2b8	EEAIPathSectorRegionInformation::`scalar deleting dtor'	match	
 0042c2d5	EEAIPathSubSector::FUN_0042c2d5	match	
@@ -804,7 +840,10 @@
 00442267	EECPAGTask::`scalar deleting dtor'	match	
 00442283	EECPAGTask::~EECPAGTask	match	
 004446d3	EEComplexUnit::FUN_004446d3	match	
+004446ef	EEInfluenceTable::FUN_004446ef	match	
 00444e8c	EEAEExtraDamageFunctor::Slot30	match	
+0044695d	EEAIGPGModifierLandWallAvoider::FUN_00414b89	match	
+0044a42c	EEAIGraphPathGoalModifierBase::`scalar deleting dtor'	match	
 0044e46e	RTSTile::FUN_0044e46e	match	
 0044e535	EECPILocation::Clear	match	
 0044e5dc	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::push_back	match	
@@ -890,6 +929,7 @@
 00459174	EEAIFOPAvailablePersonnelGatherer::`scalar deleting dtor'	match	
 00459199	EECPUnitSelectionGroup::~EECPUnitSelectionGroup	match	
 004591f5	EECPUnitSelectionGroup::`scalar deleting dtor'	match	
+0045f734	U2DRectangle<long>::FUN_0045f734	match	
 004605b6	RTSPhysics::FUN_004605b6	match	
 0046123f	EEComplexUnit::FUN_0046123f	match	
 00464072	EEAIAStarPathGraphGoal::FUN_00464072	match	
@@ -1126,6 +1166,7 @@
 0047c6cc	EECPILocation::FUN_0047c6cc	equiv	
 0047c859	EECPILocation::FUN_0047c859	match	
 0047c879	EECPILocation::FUN_0047c879	match	
+0048082c	EEInfluenceTable::FUN_0048082c	match	
 00485844	EECPResearchManager::EECPResearchManager	match	
 004858d9	EECPResearchManager::FUN_004858d9	equiv	
 00485c17	EECPResearchManager::FUN_00485c17	match	
@@ -1336,6 +1377,18 @@
 004a0243	EEHumanPlayer::FUN_004a0243	match	
 004a024a	EEHumanPlayer::FUN_004a024a	match	
 004a025d	EEHumanPlayer::`scalar deleting dtor'	match	
+004a028d	EEInfluenceTable::EEInfluenceTable	match	
+004a02b5	EEInfluenceTable::`scalar deleting dtor'	match	
+004a02d1	EEInfluenceTable::~EEInfluenceTable	match	
+004a02dc	EEInfluenceTable::FUN_004a02dc	match	
+004a0389	EEInfluenceTable::FUN_004a0389	match	
+004a03fa	EEInfluenceTable::FUN_004a03fa	match	
+004a04fd	EEInfluenceTable::FUN_004a04fd	match	
+004a056b	EEInfluenceTable::FUN_004a056b	match	
+004a05e4	EEInfluenceTable::FUN_004a05e4	match	
+004a0651	EEInfluenceTable::FUN_004a0651	match	
+004a0869	EEInfluenceTable::FUN_004a0869	match	
+004a08be	RTSRegionTable<std::pair<unsigned long, long> >::`scalar deleting dtor'	match	
 004a08da	EEAutoPathRequest::EEAutoPathRequest	match	
 004a0953	EEAutoPathRequest::`scalar deleting dtor'	match	
 004a096f	EEAutoPathRequest::~EEAutoPathRequest	match	
@@ -5239,13 +5292,17 @@
 00628f9a	RTSUnit::FUN_00628f9a	match	
 0062a7b6	FUN_0062a7b6	match	
 0062a829	FUN_0062a829	match	
+0062f451	FUN_0062f451	match	
 006309d0	FUN_006309d0	equiv	
 00630de5	FUN_00630de5	match	
 00632d7b	FUN_00632d7b	match	
+00632e7c	FUN_00632e7c	match	
+00632f42	FUN_00632f42	match	
 006332f2	FUN_006332f2	match	
 00635f39	FUN_00635f39	match	
 0063600b	IsNearPlace::IsNearPlace	match	
 0063617e	FUN_0063617e	match	
+00637ab9	FUN_00637ab9	match	
 0063a57f	FUN_00488b73	equiv	
 0063a71d	IsNearPlace::operator()	match	
 0063fb12	EEUIBuildGate::FUN_0063fb12	match	

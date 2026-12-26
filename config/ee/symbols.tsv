@@ -26,6 +26,8 @@
 0040bb62	func	??0EECPASGUProphet@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 8
 0040bbb5	func	??0EECPASGUProphet@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
 0040cebd	func	?Instance@EECalamityManager@@SAPAV1@XZ	the condition of the check at 00600c6c names it; the class's one instance, new at 0040cec8
+0040dda4	func	?FUN_0040dda4@?$U2DPolygon@J@@QBE_NABV?$U2DPoint@J@@@Z	only its address; what is called on U2DPolygon<long>, whose vtable is in the RTTI
+0040ddc6	func	?FUN_0040ddc6@?$U2DRectangle@J@@QBE_NABV?$U2DPoint@J@@@Z	only its address; what 0040dda4 calls on the polygon's rectangle
 0040ddec	func	??0EECPASGUSea@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 5
 0040de2b	func	??0EECPASGUSea@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
 0040de61	func	??0EECPASGUTransport@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 4
@@ -53,6 +55,9 @@
 0040f7f4	func	EEGameVariant::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 0041181f	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsOnTiles@@_N@Z	the template of 00488b73 with another test: 00411396 calls it
 004119bd	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsInHull@@_N@Z	the template of 00488b73 with another test: 004113bc calls it
+004120d7	func	?FUN_004120d7@?$U2DPoint@J@@QBEMABV1@@Z	only its address; what 00415b36 of U2DPolygon<long> calls
+0041210d	func	?FUN_0041210d@?$U2DPoint@J@@QBEMABV1@@Z	only its address; what 00415b36 of U2DPolygon<long> calls
+00412187	func	?FUN_00412187@?$U2DPolygon@J@@QBEKXZ	only its address; what is called on U2DPolygon<long>, whose vtable is in the RTTI; the same code as U2DPolygon<long>::GetPointCount, which the linker folds
 0041221f	func	EEAIAStarBoundedPathGoal::FUN_0041cbfb	the same as EEAIAStarPathfindingGoal's 0041cbfb, which the search calls by the kind of its goal
 0041224d	func	EEAIAStarBoundedPathGoal::FUN_0041d5dd	slot 1 of its second vtable 00825bf8, as 0041d5dd is of the base's 00826050
 00412274	func	EEAIAStarBoundedPathGoal::FUN_0041cc0f	slot 2 of its vtable 00825bd0, as 0041cc0f is of EEAIAStarPathfindingGoal's
@@ -71,15 +76,38 @@
 00413d6a	func	EEAIBPGModifierEnemyIsAttackableByUnit::EEAIBPGModifierEnemyIsAttackableByUnit	sets its vtable 00825c54
 00413dc4	func	EEAIBPGModifierEnemyIsAttackableByUnit::~EEAIBPGModifierEnemyIsAttackableByUnit	called by its deleting destructor, slot 0 of its vtable 00825c54
 00413f33	func	EEAIBPGModifierWallsDoNotBlock::EEAIBPGModifierWallsDoNotBlock	sets its vtable 00825c78
+00413fe1	func	??0EEAIGPGModiferUseInfluenceCostsBase@@QAE@JJABUEERouteFactors@@@Z	sets the vtable of EEAIGPGModiferUseInfluenceCostsBase, named in the RTTI; the one of the two that takes the factors
+0041401b	func	??0EEAIGPGModiferUseInfluenceCostsBase@@QAE@JJ@Z	sets the vtable of EEAIGPGModiferUseInfluenceCostsBase, named in the RTTI; the one of the two without the factors
 0041506c	func	EEAIAStarChokePointGoal::FUN_0041d4a0	what EEAIAStarPathfindingGoal's 0041d4a0 does, for this search; called by its machine
 00415302	func	?Tidy@?$tree@JU?$pair@$$CBJPAVEEAIChokePoint@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVEEAIChokePoint@@@std@@@2@@std@@AAEXXZ	what 004152c1, which matches, calls for its map as it goes
+00415446	func	U2DPolygon<long>::VirtualAt12	slot 3 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
 00415461	func	U2DPolygon<long>::GetProjectedPoint	lle's template of whole numbers: the slot of lle's U2DPolygon<float>::GetProjectedPoint, in the vtable 00825e24
 0041553f	func	U2DPolygon<long>::GetClosestPoint	as 00415461: slot 5
 00415b36	func	U2DPolygon<long>::GetClosestPoints	as 00415461: slot 6
+00415dcf	func	U2DPolygon<long>::GetClosestVertex	slot 7 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
+00415e90	func	U2DPolygon<long>::GetClosestVertexIndex	slot 8 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
+00415f10	func	U2DPolygon<long>::Load	slot 9 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
+00415f76	func	U2DPolygon<long>::Save	slot 10 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
+00415fe9	func	U2DPolygon<long>::Contains	slot 11 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
+004161b8	func	U2DPolygon<long>::ComputeCenter	slot 12 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
+00416220	func	U2DPolygon<long>::MakeConvex	slot 13 of the vtable of U2DPolygon<long>, named in the RTTI; the member has the name of the one for floats (lle)
 00416269	func	U2DConvexHull<long>::ComputeArea	lle's template of whole numbers: the slot of lle's U2DConvexHull<float>::ComputeArea, in the vtable 00825ddc
 0041636d	func	U2DConvexHull<long>::SetPoints	as 00416269: slot 2
 00416530	func	U2DConvexHull<long>::GetTileRows	as 00416269: slot 14
+0041660a	func	U2DConvexHull<long>::AddTileRows	slot 15 of the vtable of U2DConvexHull<long>, named in the RTTI; the member has the name of the one for floats (lle)
+0041682c	func	U2DConvexHull<long>::Load	slot 9 of the vtable of U2DConvexHull<long>, named in the RTTI; the member has the name of the one for floats (lle)
 00416838	func	U2DConvexHull<long>::Validate	as 00416269: slot 16
+00416939	func	U2DConvexHull<long>::Save	slot 10 of the vtable of U2DConvexHull<long>, named in the RTTI; the member has the name of the one for floats (lle)
+00416945	func	U2DConvexHull<long>::Contains	slot 11 of the vtable of U2DConvexHull<long>, named in the RTTI; the member has the name of the one for floats (lle)
+00416a40	func	?Clear@?$U2DConvexHull@J@@QAEXXZ	what 0041636d calls first; the member has the name of the one for floats (lle)
+00416ba8	func	?GetSide@?$U2DPoint@J@@QBEJABV1@0@Z	what 00416945 and 00417bb1 call; the member has the name of the one for floats (lle)
+004172b6	func	?Compute@?$U2DGrahamsAlgorithm@J@@QAEXABV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@AAV23@@Z	what 00416838 calls; the member has the name of the one for floats (lle)
+00417658	func	??0IsBefore@?$U2DGrahamsAlgorithm@J@@QAE@ABV1@@Z	the first of what 004172b6 calls for its sort; the member has the name of the one for floats (lle)
+00417a32	func	?MoveLowestToFront@?$U2DGrahamsAlgorithm@J@@AAEXXZ	what 004172b6 calls before the sort; the member has the name of the one for floats (lle)
+00417ac6	func	?RemoveMarked@?$U2DGrahamsAlgorithm@J@@AAEXXZ	what 004172b6 calls after the sort; the member has the name of the one for floats (lle)
+00417bb1	func	?Scan@?$U2DGrahamsAlgorithm@J@@AAEXAAV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@@Z	the last that 004172b6 calls; the member has the name of the one for floats (lle)
+00419015	func	??RIsBefore@?$U2DGrahamsAlgorithm@J@@QBE_NABUIndexedPoint@1@0@Z	what the pieces of the sort of 004172b6 call; the member has the name of the one for floats (lle)
+0041904a	func	?IsNearer@IsBefore@?$U2DGrahamsAlgorithm@J@@QBE_NABUIndexedPoint@2@0@Z	what 00419015 calls at its end; the member has the name of the one for floats (lle)
 00419b8a	func	EEAIAStarContinentGoal::FUN_0041d4a0	what EEAIAStarPathfindingGoal's 0041d4a0 does, for this search; called by its machine
 0041a092	func	EEAIAStarFastStorage::FUN_0041f80b	hides the base's 0041f80b: the searches call one or the other by their storage
 0041a0cc	func	EEAIAStarFastStorage::FUN_004201e8	hides the base's 004201e8, as 0041a092 does
@@ -89,6 +117,7 @@
 0041c3cd	func	?Init@?$tree@PAVEEAIPathArea@@PAV1@U?$less@PAVEEAIPathArea@@@std@@V?$allocator@PAVEEAIPathArea@@@3@@std@@AAEXXZ	what 0041b8a6 calls for its set, after tree_base's constructor
 0041d498	func	?FUN_0041d3e5@EEAIAStarPathfindingGoal@@WDA@AE_NXZ	the adjustor for slot 2 of its second vtable 0082601c
 0041d5f3	func	EEAIAStarPathfindingGoalBase::FUN_0041d3e5	slot 2 of its vtable 00826050, which EEAIAStarPathfindingGoal's 0041d3e5 overrides
+0041da0d	func	?FUN_0041da0d@?$U2DRectangle@J@@QAEXJ_N@Z	only its address; what is called on the rectangles of the searches, as 0040ddc6 is
 0041eae7	func	EEAIAStarPathSectorGoal::FUN_0041d4a0	what EEAIAStarPathfindingGoal's 0041d4a0 does, for this search; called by its machine
 0042047c	func	EEAIAStarTerrainStorage::FUN_0041f876	hides the base's 0041f876, as 0041a092 does
 004204cd	func	EEAIAStarTerrainStorage::FUN_00420030	hides the base's 00420030, as 0041a092 does
@@ -99,6 +128,10 @@
 0042145f	func	?FUN_004a6339@?$EEAIAStarMachine@VEEAIAStarChokePointStorage@@VEEAIAStarChokePointGoal@@VEEMap@@@@IAEPAUEEAIAStarNode@@XZ	a member of EEAIAStarMachine<EEAIAStarChokePointStorage, ...>, called by its 00420c5f or by what that calls; the same code as EEAIAStarMachine<EEAIAStarContinentStorage, EEAIAStarContinentGoal, EEMap>::FUN_004a6339, EEAIAStarMachine<EEAIAStarHillStorage, EEAIAStarHillGoal, EEMap>::FUN_004a6339, EEAIAStarMachine<EEAIAStarPathAreaStorage, EEAIAStarPathAreaGoal, EEMap>::FUN_004a6339, EEAIAStarMachine<EEAIAStarPathSectorStorage, EEAIAStarPathSectorGoal, EEMap>::FUN_004a6339, which the linker folds
 004214ae	func	EEAIAStarFastStorage::FUN_0041f92c	hides the base's 0041f92c, as 0041a092 does
 004214d6	func	EEAIAStarFastStorage::FUN_0041f981	hides the base's 0041f981, as 0041a092 does
+0042914f	func	?reserve@?$vector@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@V?$allocator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@@2@@std@@QAEXI@Z	what 00426abd calls for its places with their areas
+0042920b	func	?push_back@?$vector@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@V?$allocator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@@2@@std@@QAEXABU?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@2@@Z	the instance that 00426abd calls
+004294cd	func	?insert@?$vector@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@V?$allocator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@@2@@std@@QAE?AV?$vector_iterator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@PAU12@AAU12@@2@V32@ABU?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@2@@Z	the instance that 0042920b calls
+0042958a	func	?insert@?$vector@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@V?$allocator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@@2@@std@@QAEXV?$vector_iterator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@PAU12@AAU12@@2@IABU?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@2@@Z	the instance that 004294cd calls
 00429eb0	func	?FUN_004a53b0@?$EEAIAStarMachine@VEEAIAStarContinentStorage@@VEEAIAStarContinentGoal@@VEEMap@@@@IAE_NXZ	a member of EEAIAStarMachine<EEAIAStarContinentStorage, ...>, called by its 004299e4 or by what that calls
 00429f27	func	?FUN_004a5428@?$EEAIAStarMachine@VEEAIAStarContinentStorage@@VEEAIAStarContinentGoal@@VEEMap@@@@IAEXXZ	a member of EEAIAStarMachine<EEAIAStarContinentStorage, ...>, called by its 004299e4 or by what that calls
 0042a253	func	?FUN_004a53b0@?$EEAIAStarMachine@VEEAIAStarHillStorage@@VEEAIAStarHillGoal@@VEEMap@@@@IAE_NXZ	a member of EEAIAStarMachine<EEAIAStarHillStorage, ...>, called by its 00429a67 or by what that calls
@@ -107,6 +140,7 @@
 0042a66d	func	?FUN_004a5428@?$EEAIAStarMachine@VEEAIAStarPathAreaStorage@@VEEAIAStarPathAreaGoal@@VEEMap@@@@IAEXXZ	a member of EEAIAStarMachine<EEAIAStarPathAreaStorage, ...>, called by its 00429aea or by what that calls
 0042a999	func	?FUN_004a53b0@?$EEAIAStarMachine@VEEAIAStarPathSectorStorage@@VEEAIAStarPathSectorGoal@@VEEMap@@@@IAE_NXZ	a member of EEAIAStarMachine<EEAIAStarPathSectorStorage, ...>, called by its 00429b6d or by what that calls
 0042aa10	func	?FUN_004a5428@?$EEAIAStarMachine@VEEAIAStarPathSectorStorage@@VEEAIAStarPathSectorGoal@@VEEMap@@@@IAEXXZ	a member of EEAIAStarMachine<EEAIAStarPathSectorStorage, ...>, called by its 00429b6d or by what that calls
+0042af49	func	?adjacent_find@std@@YA?AV?$vector_iterator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@PAU12@AAU12@@1@V21@0USameArea@@@Z	what the unique of 00426abd calls: the areas' numbers (+7a) are the same
 0042b4df	func	?FUN_004a5d16@?$EEAIAStarMachine@VEEAIAStarContinentStorage@@VEEAIAStarContinentGoal@@VEEMap@@@@IAE_NXZ	a member of EEAIAStarMachine<EEAIAStarContinentStorage, ...>, called by its 004299e4 or by what that calls
 0042b5f3	func	?FUN_004a5ef5@?$EEAIAStarMachine@VEEAIAStarContinentStorage@@VEEAIAStarContinentGoal@@VEEMap@@@@IAE_NKK@Z	a member of EEAIAStarMachine<EEAIAStarContinentStorage, ...>, called by its 004299e4 or by what that calls
 0042b669	func	?FUN_004a5d16@?$EEAIAStarMachine@VEEAIAStarHillStorage@@VEEAIAStarHillGoal@@VEEMap@@@@IAE_NXZ	a member of EEAIAStarMachine<EEAIAStarHillStorage, ...>, called by its 00429a67 or by what that calls
@@ -116,9 +150,10 @@
 0042b96a	func	?FUN_004a5ef5@?$EEAIAStarMachine@VEEAIAStarPathAreaStorage@@VEEAIAStarPathAreaGoal@@VEEMap@@@@IAE_NKK@Z	a member of EEAIAStarMachine<EEAIAStarPathAreaStorage, ...>, called by its 00429aea or by what that calls
 0042b9e0	func	?FUN_004a5d16@?$EEAIAStarMachine@VEEAIAStarPathSectorStorage@@VEEAIAStarPathSectorGoal@@VEEMap@@@@IAE_NXZ	a member of EEAIAStarMachine<EEAIAStarPathSectorStorage, ...>, called by its 00429b6d or by what that calls
 0042baf4	func	?FUN_004a5ef5@?$EEAIAStarMachine@VEEAIAStarPathSectorStorage@@VEEAIAStarPathSectorGoal@@VEEMap@@@@IAE_NKK@Z	a member of EEAIAStarMachine<EEAIAStarPathSectorStorage, ...>, called by its 00429b6d or by what that calls
+0042be78	func	?InsertUnguarded@std@@YAXV?$vector_iterator@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@std@@PAU12@AAU12@@1@U?$pair@V?$U2DPoint@J@@PAVEEAIPathArea@@@1@UAreaIDSorter@@@Z	the end of the sort that 00426abd calls: by the areas' numbers (+7a)
 0042c6e1	func	?insert@?$tree@GU?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@std@@U?$less@G@2@V?$allocator@U?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$tree@GU?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@std@@U?$less@G@2@V?$allocator@U?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@2@@Z	what 00423255 calls to add to its multimap, the second time directly and the first through 0042c605
 0042d2ad	func	??RNewestEpochSorter@@QBE_NABK0@Z	what 00496dfb calls to sort classes of units, the newest epoch first; the name of the class is ours
-0042ed95	func	?Init@?$tree@JU?$pair@$$CBJU?$pair@JJ@std@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@AAEXXZ	what 004115eb calls for its map of a hull's rows; the same code as std::tree<unsigned short, std::pair<const unsigned short, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> >, std::less<unsigned short>, std::allocator<std::pair<const unsigned short, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> > > >::Init, std::tree<U2DPoint<long>, std::pair<const U2DPoint<long>, unsigned long>, std::less<U2DPoint<long> >, std::allocator<std::pair<const U2DPoint<long>, unsigned long> > >::Init, std::tree<unsigned long, std::pair<const unsigned long, EEAIFOPAvailablePersonnelGatherer::Units>, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, EEAIFOPAvailablePersonnelGatherer::Units> > >::Init, std::tree<U2DPoint<long>, std::pair<const U2DPoint<long>, long>, std::less<U2DPoint<long> >, std::allocator<std::pair<const U2DPoint<long>, long> > >::Init, which the linker folds
+0042ed95	func	?Init@?$tree@JU?$pair@$$CBJU?$pair@JJ@std@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@AAEXXZ	what 004115eb calls for its map of a hull's rows; the same code as std::tree<unsigned short, std::pair<const unsigned short, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> >, std::less<unsigned short>, std::allocator<std::pair<const unsigned short, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> > > >::Init, std::tree<U2DPoint<long>, std::pair<const U2DPoint<long>, unsigned long>, std::less<U2DPoint<long> >, std::allocator<std::pair<const U2DPoint<long>, unsigned long> > >::Init, std::tree<unsigned long, std::pair<const unsigned long, EEAIFOPAvailablePersonnelGatherer::Units>, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, EEAIFOPAvailablePersonnelGatherer::Units> > >::Init, std::tree<U2DPoint<long>, std::pair<const U2DPoint<long>, long>, std::less<U2DPoint<long> >, std::allocator<std::pair<const U2DPoint<long>, long> > >::Init, std::tree<float, std::pair<const float, std::pair<long, long> >, std::less<float>, std::allocator<std::pair<const float, std::pair<long, long> > > >::Init, which the linker folds
 0042f51a	func	NearestGateSorter::operator()	0046b0c5 and 0046bad8, parts of the sort of 004697a6, call it; so does UnitSorter's sort (00440455)
 0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
 0042f61b	func	??0EEComputerPlayer@@QAE@XZ	stores the class's vtable (classes.tsv), without a name and a number
@@ -137,6 +172,7 @@
 00457597	func	?resize@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXI@Z	the instance that 00455251 calls
 004575d5	func	?pop_front@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXXZ	the instance that 004563d1 calls
 004578bc	func	?Tidy@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@AAEXXZ	the instance that  calls
+0045f734	func	?FUN_0045f734@?$U2DRectangle@J@@QBEXAAV?$U2DPoint@J@@@Z	only its address; what is called on the rectangles that 0040ddc6 is
 00461551	func	??0EECPAttackSubGroupUnit@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 0
 00461673	func	??0EECPAttackSubGroupUnit@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
 00465008	func	??RTownContinentSorter@@QAE_NABU?$pair@PAVEEAIContinent@@PAVEETown@@@std@@0@Z	the comparison of 004696b2

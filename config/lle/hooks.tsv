@@ -2026,7 +2026,7 @@
 100428f3	U2DGrahamsAlgorithm<float>::RemoveMarked	match	
 100429de	U2DGrahamsAlgorithm<float>::Scan	equiv	
 10043012	U2DPoint<float>::operator<	match	
-10043e98	U2DGrahamsAlgorithm<float>::IsBefore::IsNearer	equiv	
+10043e98	U2DGrahamsAlgorithm<float>::IsBefore::IsNearer	match	
 100446f4	GEText::ComputeTextExtent	match	
 100447ec	GETexture::GETexture	match	
 10044868	GETexture::GETexture	match	

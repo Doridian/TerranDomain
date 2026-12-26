@@ -15,6 +15,7 @@
 004124e9	EEAIAStarBoundedPathGoal::FUN_0041ce5f	tested	the stack slots of x and y change places. Whole searches in random rectangles
 00412fe7	EEAIPathGoalModifierSea::FUN_00414b77	tested	registers and stack slots: the cost, the reach and a ship are kept elsewhere. Random ships on a small map
 004136b9	EEAIBPGModifierSea::FUN_00414b77	tested	as 00412fe7
+004140bf	EEAIGPModifierEnemyAvoidance::FUN_00414b89	tested	registers: the original keeps the cost in memory and the 1 that is the least in a register, ours the cost in a register; stack slots with it
 00415461	U2DPolygon<long>::GetProjectedPoint	tested	the order of a store and a load
 0041553f	U2DPolygon<long>::GetClosestPoint	tested	a 0 is in a register in ours; the difference of two whole numbers is made in the FPU in places in the original, and before it in ours, which is the same for the map's; the order of two factors
 00415b36	U2DPolygon<long>::GetClosestPoints	tested	stack slots; the last vector's operator[] and an assignment are calls in the original, inlined in ours
@@ -22,18 +23,19 @@
 0041636d	U2DConvexHull<long>::SetPoints	tested	as lle's of floats: the last vector's operator[] is a call in the original, inlined in ours, and with it the registers
 00416530	U2DConvexHull<long>::GetTileRows	tested	as lle's of floats: begin() is a call in the original, inlined in ours, and with it the registers
 00416838	U2DConvexHull<long>::Validate	tested	as lle's of floats: the constructor of the algorithm's vector is a call in the original, one level of it inlined in ours
+00417bb1	U2DGrahamsAlgorithm<long>::Scan	tested	a register holds zero in the original for the comparisons with it, ours has it as a constant
 0041a4e1	EEAIAStarGraphStorage::FUN_0041a4e1	tested	a loop whose jumps to its test and out of it are laid out in another order. Whole searches over random graphs, as for the next ones
 0041a8be	EEAIAStarGraphStorage::FUN_0041a8be	tested	an address with its base and index for each other
 0041aa52	EEAIAStarGraphStorage::FUN_0041aa52	tested	registers; two stack slots change places
 0041aca8	EEAIAStarGraphStorage::FUN_0041aca8	tested	registers: the node and the place in the list for each other
-0041b627	EEAIAStarPathAreaGoal::FUN_0041b627	emulated	block order: the one place that sets the result to false is in the case of land in the original, of cliffs in ours
-0041b8a6	EEAIAStarPathAreaGoal::FUN_0041b8a6	emulated	inlining: the original has the set's constructor inline and calls what it calls (00506766, 0041c3cd), ours calls the set's
-0041b9c9	EEAIAStarPathAreaGoal::FUN_0041d4a0	read	registers and block order: the building's id that a loop found stays in a register in the original, ours goes through the variable; where the result is set to false. In the emulator the same, but its inputs notice only 152 of 411 changes
+0041b627	EEAIAStarPathAreaGoal::FUN_0041b627	tested	block order: the one place that sets the result to false is in the case of land in the original, of cliffs in ours
+0041b8a6	EEAIAStarPathAreaGoal::FUN_0041b8a6	tested	inlining: the original has the set's constructor inline and calls what it calls (00506766, 0041c3cd), ours calls the set's
+0041b9c9	EEAIAStarPathAreaGoal::FUN_0041d4a0	tested	registers and block order: the building's id that a loop found stays in a register in the original, ours goes through the variable; where the result is set to false
 0041ce5f	EEAIAStarPathfindingGoal::FUN_0041ce5f	tested	fild and faddp, where ours has fiadd. Whole searches on random maps
 0041d920	Class_0041d812::FUN_0041d920	tested	the first of the two finds of a tile is by a call of operator[] in the original; stack slots
 0041e421	EEAIAStarPathGraphGoal::FUN_0041e421	tested	cmp al, bl, where bl is 1, where ours has test al, al
 0041e48d	EEAIAStarPathGraphGoal::FUN_0041e48d	tested	as 0041e421
-0041ec45	EEAIAStarPathSectorGoal::FUN_0041ec45	read	registers and block order, as in 0041b9c9. In the emulator the same, but its inputs notice only 134 of 384 changes
+0041ec45	EEAIAStarPathSectorGoal::FUN_0041ec45	tested	registers and block order, as in 0041b9c9
 0041f876	EEAIAStarStorage::FUN_0041f876	tested	an address with its base and index for each other. Whole searches on random maps, as for the next ones
 0041f9f2	EEAIAStarStorage::FUN_0041f9f2	tested	registers: the zero is in eax in ours, and written out in the original
 0041fd53	EEAIAStarStorage::FUN_0041fd53	tested	registers and stack slots: the goal is read once in the original, its x again and again in ours
@@ -41,23 +43,24 @@
 00420030	EEAIAStarStorage::FUN_00420030	tested	registers in the first lines, and stack slots of the loops
 00420259	EEAIAStarStorage::FUN_00414cae	tested	one load is two instructions earlier
 00420385	EEAIAStarStorage::FUN_00420385	tested	registers: the node and the place in the list for each other
-00420844	FUN_00420844	emulated	registers: the height and the start of the row change places
-00420a98	FUN_00420a98	emulated	registers: the continent and the manager's address change places if the two kinds are compared as in the original; ours has a switch there
+00420844	FUN_00420844	tested	registers: the height and the start of the row change places
+00420a98	FUN_00420a98	tested	registers: the continent and the manager's address change places if the two kinds are compared as in the original; ours has a switch there
 00421946	EEAIContinent::FUN_00421946	tested	inlining: other calls of vector's members are inline in the eight looks at the neighbours; registers and stack slots with it
 0042217c	EEAIContinent::FUN_0042217c	tested	stack slots of the iterators
 00422b4d	EEAIContinentManager::EEAIContinentManager	tested	inlining: the original calls the constructor of tree_base (00506766) for the two maps, ours has it inline
-00422fa3	FUN_00422fa3	emulated	registers: the tile and the continent change places
-00423255	FUN_00423255	read	the original loads the subsector's area and doesn't use it. In the emulator the same, but for that load from a bad pointer
-004235f0	EEAIContinentManager::FUN_004235f0	emulated	which stack slots the temporaries of the eight tiles beside a shore's are in
-00424ddd	EEAIContinentManager::FUN_00424ddd	emulated	registers: the original keeps the tile's place in memory and the column before it in a register, ours the other way, so slots differ throughout
-00425219	EEAIContinentManager::FUN_00425219	read	the register of the result, and with it one jump out of the loop in place of ending its count. In the emulator the same, but its inputs notice only 19 of 97 changes
+00422fa3	EEAIContinentManager::FUN_00422fa3	tested	registers: the tile and the continent change places
+00423255	EEAIContinentManager::FUN_00423255	tested	the original loads the subsector's area and doesn't use it
+004235f0	EEAIContinentManager::FUN_004235f0	tested	which stack slots the temporaries of the eight tiles beside a shore's are in
+00424ddd	EEAIContinentManager::FUN_00424ddd	tested	registers: the original keeps the tile's place in memory and the column before it in a register, ours the other way, so slots differ throughout
+00425219	EEAIContinentManager::FUN_00425219	tested	the register of the result, and with it one jump out of the loop in place of ending its count
 004256be	EEAIContinentManager::FUN_004256be	tested	inlining: U2DPoint's constructor is a call in the original, which keeps the addresses of the unit's tile for it; the result is in memory there, in a register in ours
 00425834	EEAIContinentManager::FUN_00425834	tested	registers: this and the continent for each other; two stack slots change places
 004258f9	EEAIContinentManager::FUN_004258f9	tested	stack slots
 00426168	EEAIContinentManager::FUN_00426168	tested	layout: the comparison with the kind is there twice in ours, for each way to it
 004262ff	EEAIContinentManager::FUN_004262ff	tested	inlining: of the seven reads of the list the sixth has begin() inline in the original, in ours the seventh
-00426577	EEAIContinentManager::FUN_00426577	emulated	inlining: the original calls begin() and end() of the list of tiles beside cliffs, ours has them inline
-004278c3	EEAIContinentManager::FUN_004278c3	emulated	inlining: the original calls the rectangle's operator= and the vector's operator[] where ours has them inline or the other way round, so slots differ throughout
+00426577	EEAIContinentManager::FUN_00426577	tested	inlining: the original calls begin() and end() of the list of tiles beside cliffs, ours has them inline
+00426abd	EEAIContinentManager::FUN_00426abd	tested	inlining: which calls of the vectors' begin(), end() and the iterators' operator+ are inline, some hundred of them; registers and stack slots with it
+004278c3	EEAIContinentManager::FUN_004278c3	tested	inlining: the original calls the rectangle's operator= and the vector's operator[] where ours has them inline or the other way round, so slots differ throughout
 0042ca9d	EEAIForest::FUN_0042ca9d	tested	inlining: the original has the map's constructor inline and calls what it calls (00506766, 0041c366), ours calls the map's
 0042e9de	EEAIPathSubSector::FUN_0042e9de	tested	registers: the gate and the zero for each other
 0042f7a5	EEComputerPlayer::FUN_0042f7a5	emulated	registers: the player and the world are in esi and edi for each other, and the player's number goes through edx in the original, ecx in ours; otherwise the same instructions. Run by the replays

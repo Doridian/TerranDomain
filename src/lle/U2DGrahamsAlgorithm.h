@@ -30,7 +30,7 @@ private:
 
         bool operator()(const IndexedPoint &point, const IndexedPoint &other) const
         {
-            T side = (T)other.mPoint.GetSide(mFirst, point.mPoint);
+            S32 side = other.mPoint.GetSide(mFirst, point.mPoint);
             if (side > 0)
                 return true;
             if (side < 0)
@@ -45,11 +45,15 @@ private:
                 point.mIsRemoved = true;
                 return true;
             }
-            if (x > 0 || y > 0)
+            if (x > 0 || y > 0) {
                 other.mIsRemoved = true;
-            else if (point.mIndex > other.mIndex)
+                return false;
+            }
+            if (point.mIndex > other.mIndex) {
                 other.mIsRemoved = true;
-            else if (point.mIndex != other.mIndex)
+                return false;
+            }
+            if (point.mIndex != other.mIndex)
                 point.mIsRemoved = true;
             return false;
         }

@@ -217,7 +217,7 @@ DIFFTEST(WorldNewUnits, "EEWorld::FUN_005313d6")
     sClassVirtuals[0x84 / 4] = (void *)NoteClassUnit;
     sClassVirtuals[0x80 / 4] = (void *)NoteClassTile;
     Replace(t, "EEMiniMap::FUN_00515d68", (void *)NoteMiniMap);
-    Replace(0x004a04fd, (void *)NoteInfluence);
+    Replace(t, "EEInfluenceTable::FUN_004a04fd", (void *)NoteInfluence);
     Replace(t, "EEComplexUnit::FUN_005e960d", (void *)NoteStart);
     Replace(t, "EEComplexUnit::FUN_005e8f0e", (void *)NoteEnd);
     while (t.Case(20000)) {
