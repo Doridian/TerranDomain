@@ -455,6 +455,16 @@
 0055bcea	EEPlayer::FUN_0055bcea	tested	the part that both results share is at the first in the original and at the second in ours
 006309d0	FUN_006309d0	tested	order of the stores: the original copies one of the four coordinates through eax, ours through the FPU
 0063a57f	FUN_00488b73<IsNearPlace>	read	stack slots, as in 00488b73. Run by the test of 00635f39
+00641264	EEUICCommandUnits::EEUICCommandUnits	read	the rectangle's fields are stored in another order; otherwise the same instructions. It makes the arrow's model and texture, so it needs the engine
+0064198c	EEUICCommandUnits::MouseMove	tested	a register is cleared one instruction earlier than in the original
+00643274	EEUICSelectUnits::DrawPolygons	tested	the last two points' constructor is inline in ours, and called in the original
+0064ee0f	FUN_0064ee0f	tested	registers, the order of a product's factors, and 0.5 is loaded once for two sums in the original
+0064f232	EEUIFMainGame::FUN_0064f232	tested	the order of the blocks: the loop's condition is at its end in ours, and at its start in the original
+006587bc	FUN_006587bc	tested	the order of the blocks: where it returns
+00658a41	FUN_00658a41	tested	registers and stack slots, and the message's constructor is inline in the original
+00658c60	FUN_00658c60	tested	where a register is saved, and the order in which the points are cleared
+00659391	FUN_00659391	tested	the viewport's operator[] is called in the original, and inline in ours
+006594e7	FUN_006594e7	tested	the same, and where it returns
 0065f6cd	EEUserInterface::FUN_0065f6cd	read	stack slots: the scenario's name and the unnamed strings for each other; otherwise the same instructions
 0065ff88	EEUserInterface::FUN_0065ff88	read	stack slots: the text and the unnamed strings for each other, and the number for EEServer is loaded earlier in the original; otherwise the same instructions
 006603c4	EEUserInterface::FUN_006603c4	tested	registers: the original keeps the index of the messages in the stack and the precision in esi throughout, ours the index in esi; and which end of the loop has its test
