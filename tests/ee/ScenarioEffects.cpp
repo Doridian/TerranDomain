@@ -430,7 +430,7 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(0x005d6904, "form", "_:g");
     Watch(0x005d6cfe, "form shows", "b:v");
     Replace(t, "EEScenarioManager::FUN_0059fdf2", (void *)Says);
-    Watch(0x0065c6a9, "box", "piipb:v");
+    Watch(t, "EEUIManager::FUN_0065c6a9", "piipb:v");
     Watch(t, "EEUserInterface::FUN_00661e91", "pppii:r");
     Watch(t, "EECalamityManager::Instance", "_:g");
     Watch(t, "EECalamityManager::FUN_004a8fb7", "p:o");

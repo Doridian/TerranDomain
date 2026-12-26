@@ -5156,7 +5156,6 @@
 006622b2	EEUserInterface::FUN_006622b2	match	
 006622dd	FUN_006622dd	equiv	
 006629cb	EEUserInterface::FUN_006629cb	equiv	
-00662ab4	std::vector<WonderTime_0065051d, std::allocator<WonderTime_0065051d> >::insert	match	
 00662de8	EEMLoadPercent::EEMLoadPercent	match	
 00662e1c	EEUIEPDCSFormOpen::`scalar deleting dtor'	match	
 00662e47	EEUIEPDCSFormClose::`scalar deleting dtor'	match	

@@ -616,8 +616,6 @@
 00650aae	func	?PushHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@HHUWonderTime_0065051d@@@Z	the instance that 006509d4 calls
 00650afc	func	?PopHeap@std@@YAXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@1@00UWonderTime_0065051d@@PAH@Z	the instance that 00650a51 calls
 00659b97	func	EEUIFMainGame::UpdateMouse	the class's vtable 00834974, slot 12 (virtuals.tsv)
-00662ab4	func	?insert@?$vector@UWonderTime_0065051d@@V?$allocator@UWonderTime_0065051d@@@std@@@std@@QAE?AV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@2@V32@ABUWonderTime_0065051d@@@Z	the instance that 006504f1 calls; the same code as std::vector<EESMPendingEffect, std::allocator<EESMPendingEffect> >::insert, which the linker folds
-00662b0e	func	?insert@?$vector@UWonderTime_0065051d@@V?$allocator@UWonderTime_0065051d@@@std@@@std@@QAEXV?$vector_iterator@UWonderTime_0065051d@@PAU1@AAU1@@2@IABUWonderTime_0065051d@@@Z	the instance that 00662ab4 calls
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
 006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
 006645b5	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInCircle@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
