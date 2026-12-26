@@ -658,6 +658,10 @@ Loader::Loader()
 
 int main(int argc, char **argv)
 {
+    // where tools/difftest.py wants the tests' files: Wine gives TMP itself, so it can't come from outside
+    char temporary[MAX_PATH];
+    if (GetEnvironmentVariable("TD_TEMP", temporary, sizeof(temporary)) != 0)
+        SetEnvironmentVariable("TMP", temporary);
     static const struct {
         U32 mFlag;
         const char *mName;

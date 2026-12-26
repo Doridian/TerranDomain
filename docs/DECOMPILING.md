@@ -491,5 +491,6 @@ What was slow before, so that it doesn't come back:
   says what it was made from (`hook.py build --again` links it all the same). And it looked
   through a list of all our functions for each symbol.
 - Tests that made a file for every case: files go through Wine's server. Ask one file more.
+  Their files are in memory (`TD_TEMP`, set by `difftest.py`): on a busy disk one waited 20 seconds.
 - The test program compared names one by one, and a few tests made far more cases than
   they needed to notice a change (`--prove` tells).

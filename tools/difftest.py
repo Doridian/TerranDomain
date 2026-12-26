@@ -25,6 +25,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
@@ -266,17 +267,23 @@ def windows(path: Path) -> str:
     return "Z:" + str(path.absolute()).replace("/", "\\")
 
 
+SHM = Path("/dev/shm")
+
+
 def run(*args: str) -> tuple[int, str]:
     data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
     vc6 = Path(os.environ.get("VC6_DIR") or data / "terrandomain" / "vc6")
     env = {**os.environ, "WINEPREFIX": str(vc6 / "prefix"), "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml,winedevice.exe,explorer.exe=",
            "WINEPATH": windows(MOD.path.parent), "DISPLAY": "", "WAYLAND_DISPLAY": ""}
-    try:
-        r = subprocess.run(["nice", "-n", "10", "wine", str(EXE), windows(MOD.path), windows(TABLE), *args], env=env,
-                           cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=TIMEOUT)
-    except subprocess.TimeoutExpired:
-        return 5, "no answer\n"
-    return r.returncode, r.stdout
+    # a test's files in memory, if there's a place: on a busy disk one test waited 20 s for them
+    with tempfile.TemporaryDirectory(prefix="difftest-", dir=SHM if os.access(SHM, os.W_OK) else None) as d:
+        env["TD_TEMP"] = windows(Path(d))
+        try:
+            r = subprocess.run(["nice", "-n", "10", "wine", str(EXE), windows(MOD.path), windows(TABLE), *args], env=env,
+                               cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            return 5, "no answer\n"
+        return r.returncode, r.stdout
 
 
 # with both of the FPU's precisions, a process each: see Difftest.cpp
