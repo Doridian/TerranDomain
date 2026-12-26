@@ -222,6 +222,9 @@ which multiplayer between the original and a port would have to keep.
 | ee:0049d5f7 (`EEHerd`, an animal wanders with its young) | After sending each of the young it sets when the parent goes next, not when that young one does | code |
 | ee:0049cc37 (`EEHerd`, birds sit down around a ship) | Never frees the formation it makes, and limits the number of a waypoint to how many there are, one past the last | code, `make difftest` |
 | ee:00624df8 (a tick of a building that makes units) | An airport asks its first order where it is, but forgets to say that it has one unless that is an attack, so what it makes comes out on any side instead of the one towards the order | code, `make difftest` |
+| ee:005035ad (the entry of a unit remembered in the fog) | For a building that was unfinished when last seen, looks up its owner's building-site graphic by the entry's `mPlayer`, which it never sets: it is still the number of whatever unit the entry was used for before. The wrong player's upgrade can be asked, so the site can look like another epoch's | code; only what's drawn |
+| ee:00502622 (a unit's entry) | The colour of a waypoint's mark comes from the id of its unit: one part is `id % 6 * 0.2`, but the others `(id + 1) * 0.2` and `(id + 2) * 0.2`, without the remainder, so for nearly all units they are over 1, and there are far fewer colours than meant | code; only what's drawn |
+| the same | The mark of a waypoint is put in the list of shadows by the test for the unit it belongs to | code; only what's drawn |
 
 ## Units that fire without a pause (open)
 

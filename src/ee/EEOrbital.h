@@ -26,6 +26,7 @@ public:
     static bool FUN_005f8e3f(GEModel *model);       // whether its name makes it one
 
     void FUN_005f8e8a(GEModel *model);              // the speed, from the model's name
+    GEModel *GetModel() const { return mModel; }    // (our name)
     float GetAngle() const { return mAngle; }
     void SetAngle(float angle) { mAngle = angle; }
     void FUN_005f8fcc();                            // turns it for a tick

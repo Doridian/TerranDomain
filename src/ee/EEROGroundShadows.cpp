@@ -119,7 +119,7 @@ void EEROGroundShadows::FUN_00506d14(RenderLists::UnitMap &units)
 
         if (1.0f < share)
             share = 1.0f;
-        float size = EEUnitClass::FUN_005e7c16(unit->mUnknown114)->mField_e8;
+        float size = EEUnitClass::FUN_005e7c16(unit->mIndex)->mField_e8;
         model->SetGraphicsScale(unit->mScale / size * unit->mUnknownf0 * share);
         model->SetOpacity(unit->mOpacity);
         model->GetMaterial(0)->SetTexture(unit->mGraphic->mOtherTexture, screen);

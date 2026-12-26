@@ -194,6 +194,11 @@ void EEComplexUnit::FUN_005e8651(EEUnit *unit)
     }
 }
 
+U32 EEComplexUnit::FUN_0042e347() const
+{
+    return mUnknown6c.size();
+}
+
 S32 EEComplexUnit::FUN_005e8715(EEComplexUnit *unit, bool evenIfFull)
 {
     S32 result;

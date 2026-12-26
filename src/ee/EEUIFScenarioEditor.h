@@ -9,6 +9,7 @@
 
 #include <vector>
 
+class EEUICSelectUnits;
 class EEUnit;
 class TSThread;
 
@@ -22,6 +23,10 @@ public:
 class EESEUnit : public EEUIFSEMainGroup {
 public:
     void FUN_0058be4b(EEUnit *unit);            // shows it, NULL for none
+    EEUICSelectUnits *GetSelectUnits() const { return mSelectUnits; }       // (our name)
+
+    unsigned char mUnknown4[0x108];
+    EEUICSelectUnits *mSelectUnits;             // 10c where they're selected (our name)
 };
 
 // Tells the thread of a screen about players (its class's name isn't known)

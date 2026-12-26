@@ -25,6 +25,7 @@ class EEGraphicObject;
 class EEUnit;
 class EEUnitClass;
 class GEBitmap;
+class GEModel;
 class GETexture;
 class RTSTile;
 
@@ -32,6 +33,13 @@ const U32 kMaxRenderUnits = 512;                    // more aren't drawn
 const U32 kMaxRenderSimpleObjects = 1536;
 const U32 kEffectListCount = 5;
 const U32 kTimesOfDay = 17;                         // from sunrise to sunrise, each an hour and a half
+
+// EERenderObject::DAT_009128d0. It is never set: always the first
+enum {
+    kCircleSize = 0,
+    kCircleLineOfSight = 1,
+    kCircleRange = 2
+};
 
 // Which of the lists of effects are drawn when
 enum {
@@ -49,33 +57,33 @@ enum {
 struct RenderUnit {
     GETransformation mTransform;                    // 0
     GEColor mPlayerColor;                           // 40
-    GEColor mUnknown4c;                             // 4c
+    GEColor mTint;                                  // 4c
     std::vector<float> mHealth;                     // 58 0 to 1, its own first, then those of the units in it
     std::vector<float> mTurretAngles;               // 68
-    std::vector<U32> mUnknown78;                    // 78 of its orbitals: these two
-    std::vector<float> mUnknown88;                  // 88
-    std::vector<U32> mUnknown98;                    // 98 and its wheels
-    std::vector<float> mUnknowna8;                  // a8
-    std::vector<float> mUnknownb8;                  // b8 of its turrets, too
+    std::vector<GEModel *> mTurretModels;           // 78
+    std::vector<float> mOrbitalAngles;              // 88
+    std::vector<GEModel *> mOrbitalModels;          // 98
+    std::vector<float> mWheelAngles;                // a8
+    std::vector<GEModel *> mWheelModels;            // b8
     UWideString mName;                              // c8 to be shown over it
     EEUnitClass *mClass;                            // dc
     EEGraphicObject *mGraphic;                      // e0
-    EEGraphicObject *mUnknowne4;                    // e4 of what it's built from, while it's built
+    EEGraphicObject *mBuildingSite;                 // e4 of what it's built from, while it's built
     float mScale;                                   // e8
     float mUnknownec;                               // ec the class's 464, of the circle around a selected one
     float mUnknownf0;                               // f0 the class's 468 and 46c, of its shadow
     float mUnknownf4;                               // f4
     float mGroundHeight;                            // f8 for its shadow
     float mOpacity;                                 // fc 0 to 1
-    float mUnknown100;                              // 100 a second bar's share, -1 without
+    float mPower;                                   // 100 0 to 1, for a second bar; -1 without
     float mFrameFraction;                           // 104 how far it is between the two frames
-    S32 mUnknown108;                                // 108
-    float mUnknown10c;                              // 10c
+    float mGateOpening;                             // 108
+    float mTintShare;                               // 10c
     U32 mType;                                      // 110 the class's 4b4
-    U32 mUnknown114;                                // 114 and its index
-    U32 mUnknown118;                                // 118
-    U32 mUnknown11c;                                // 11c of what it does
-    S32 mUnknown120;                                // 120 100000 for none
+    U32 mIndex;                                     // 114 and its index
+    U32 mFamily;                                    // 118 and family
+    U32 mState;                                     // 11c of its script
+    S32 mTechnology;                                // 120 that it makes, kNoTechnology for none
     U32 mAnimation;                                 // 124
     S32 mSize;                                      // 128 in tiles
     S32 mFrame;                                     // 12c
@@ -83,11 +91,11 @@ struct RenderUnit {
     U32 mUnknown134;                                // 134
     U32 mID;                                        // 138 the unit's
     U32 mPlayer;                                    // 13c its number
-    U32 mUnknown140;                                // 140
+    U32 mMorale;                                    // 140 how strong the effect on it is
     bool mUnknown144;                               // 144
-    bool mUnknown145;                               // 145 what's remembered of it
-    bool mUnknown146;                               // 146 mUnknown4c counts
-    bool mUnknown147;                               // 147
+    bool mIsRemembered;                             // 145 what's remembered of it
+    bool mHasTint;                                  // 146
+    bool mIsGate;                                   // 147 a part that opens
 };
 
 ASSERT_SIZE(RenderUnit, 0x148);
@@ -177,11 +185,20 @@ struct RenderLight {
 
 ASSERT_SIZE(RenderLight, 0x90);
 
+// A line on the ground. Nothing ever adds one
+struct RenderLine {
+    std::vector<std::pair<GE3DPoint, float> > mPoints;  // 0
+    GETexture *mTexture;                            // 10
+    float mWidth;                                   // 14
+};
+
+ASSERT_SIZE(RenderLine, 0x18);
+
 // What the lists of a frame are made with
 struct RenderFrame {
     EEUnit *mUnitUnderMouse;                        // 0
     float mCameraYaw;                               // 4 less 45 degrees: what always faces the camera has it
-    float mUnknown8;                                // 8 how many units fight, for the music
+    float mFightingUnits;                           // 8 for the music
     U32 mUnknownc;                                  // c the tick it's of
     bool mCountsSounds;                             // 10 what is seen counts for the sounds around
 };
@@ -209,6 +226,11 @@ public:
     static bool FUN_00502200(RTSTile *tile);        // whether the last unit on a tile is such a one
     void FUN_00502224(EEDoppelganger *doppelganger, RenderSimpleObject *object, U32 &count,
                       RenderLists::SimpleMap &objects, U32 most, S32 x, S32 y, RenderFrame &frame);
+    // lists a unit or a building
+    void FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists::UnitMap &objects, RenderFrame &frame);
+    // list what's remembered of a building or a deposit
+    void FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *object, U32 &count, RenderLists::UnitMap &objects,
+                      U32 most, S32 x, S32 y, RenderFrame &frame);
     void FUN_00503a7f();                            // the ground that can be seen
     void FUN_00503b83();                            // lists the units
     static void FUN_005042fe();                     // frees the lists
@@ -262,6 +284,13 @@ public:
     static GEBitmap *DAT_009128c4;
     static float DAT_009128c0;                      // 1 less the opacity of a cloaked unit that one sees through
     static std::vector<U32> DAT_008d2a90;           // the units in the rectangle that is being drawn
+    static RenderUnit *DAT_009128a4;                // the unit under the mouse, if it's another player's,
+    static UWideString DAT_00912890;                // and that player's name
+    static U32 DAT_009128d0;                        // what a selected unit's circle shows: kCircleSize
+    static std::vector<RenderLine> DAT_009128b0;
+    static U32 DAT_009128f0;                        // the tick of this frame
+    static U32 DAT_009128f4;                        // when the music was chosen
+    static U32 DAT_009128f8;                        // when the trees moved
     static U32 DAT_009128e8;                        // how far the trees sway, in degrees
 };
 

@@ -635,3 +635,10 @@ void EEUCGate::FUN_00604e69(EEComplexUnit *unit)
     }
     EEUCBuilding::FUN_00604e69(unit);
 }
+
+bool EEUCGate::FUN_00414c14(EEComplexUnit *unit)
+{
+    EEComplexUnit *next = unit->mUnknown1d0;
+
+    return next != NULL && next->mUnknown1d0 == NULL && unit->mUnknown1cc != NULL;
+}

@@ -33,11 +33,24 @@ public:
     void FUN_0051ae6a(bool isOn);
     void FUN_0051a9f0();                        // it stops
     void FUN_0051aef8();                        // stops the sounds
+    void FUN_0051adc1();                        // plays what fits what was counted
+    bool FUN_00506262() const                   // whether it's time to count again
+    {
+        return mUnknown58 >= mUnknown5c && mUnknown64 == true && !mUnknown65;
+    }
     void FUN_0051af3c();                        // from the start again
+
+    // a frame shows a unit (our names)
+    void CountUnit(EEComplexUnit *unit) { mUnknown4.FUN_0051a4c5(unit); }
+    void CountSimpleUnit(EEUnit *unit) { mUnknown4.FUN_00506249(unit); }
 
     unsigned char mUnknown0[4];
     Class_0051a4c5 mUnknown4;                   // 4
     S32 mUnknown58;                             // 58 how many frames since it counted
+    S32 mUnknown5c;                             // 5c and when it's to count again
+    S32 mUnknown60;                             // 60 so many frames later
+    bool mUnknown64;                            // 64 it's on
+    bool mUnknown65;                            // 65
 };
 
 extern Class_0051ae6a DAT_009174e0;

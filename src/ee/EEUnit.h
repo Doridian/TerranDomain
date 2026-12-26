@@ -65,6 +65,7 @@ public:
     U2DPoint<S32> FUN_00409823() const;                             // its tile
     EEUnitClass *GetClass() const { return mClass; }
     EEUnitClassUpgrade *GetUpgrade() const { return mUpgrade; }
+    S32 GetHitPoints() const { return mHitPoints; }                 // (our name)
     S32 GetResourceAmount() const { return mResourceAmount; }
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }

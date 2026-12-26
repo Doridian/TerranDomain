@@ -248,6 +248,8 @@ public:
     float GetField_2c8() const { return mField_2c8; }
     float GetField_358() const { return mField_358; }
     float GetField_b0() const { return mField_b0; }
+    float GetField_1f4() const { return mField_1f4; }
+    float GetField_1fc() const { return mField_1fc; }
     float GetRange() const { return mRange; }
     float GetAreaEffect() const { return mAreaEffect; }
     float GetLineOfSight() const { return mLineOfSight; }

@@ -31,6 +31,7 @@ struct Turret_004d3cca {
         mTransformation = transformation;
         mModel = model;
     }
+    GEModel *GetModel() const { return mModel; }                    // (our name)
 
     GE3DPoint mPoint;
     GETransformation mTransformation;

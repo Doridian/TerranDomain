@@ -70,6 +70,7 @@ extern bool DAT_009128ca;               // the lists of what to draw are there (
 extern bool DAT_009128cb;
 extern bool DAT_009128cc;
 extern bool DAT_0091945d;               // options: Class_0051ae6a's
+extern bool DAT_0091945f;               // the music goes by how much fighting there is to see
 extern bool DAT_00919465;               // and the weather
 extern bool DAT_00919467;               // screenshots are JPEGs, otherwise BMPs
 extern bool DAT_00919468;               // the interface is drawn anew in each frame, whatever the renderer can

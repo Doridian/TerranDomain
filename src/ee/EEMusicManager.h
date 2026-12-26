@@ -12,6 +12,10 @@ public:
     void FUN_0052721c();
     void FUN_0052723c(U32);                     // what to play next
     void FUN_005272b5();                        // starts it
+    U32 GetMood() const { return mMood; }       // (our name)
+
+    unsigned char mUnknown4[0x44];
+    U32 mMood;                                  // 48 what is played: 1 peace to 3 battle (our name)
 };
 
 #endif

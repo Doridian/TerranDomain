@@ -195,6 +195,69 @@ orientation, and one from close to a unit (3).
 
 It moves by real time, whatever thread calls it, so a port can call it once a frame.
 
+## What a new renderer has to reproduce
+
+The order of a frame matters, as most of it is blended or drawn without the z-buffer. The
+lists and their order (`00503b83`) are decompiled; what `EEROTerrain` and `EEROUnits` draw has
+been read, not written yet.
+
+**Making the lists**, once per tick (`009128cc`), however many frames are drawn from it:
+
+1. The frame's light and camera (`0050130d`), the ground's points; the old lists are emptied.
+2. The rows of tiles in view, one after the other. For each unit on a tile: its entry
+   (`00502622`), or that of a tree (`00501dff`). A thing on more than one tile is listed once.
+   Gates are listed by their first part and go on through the others (`+0x1d0`).
+   After each tile that the player doesn't see now, what he remembers there (`005035ad`, `00502224`).
+3. The buildings being placed (`00501c29`), which don't count towards the 512.
+
+The same pass does three things that aren't drawing, and a new renderer that replaces it has to
+keep them: it fills the unit picker (`EEUnitPicker`), so what isn't listed can't be clicked;
+it finds the units in the selection rectangle; and it chooses the music (below).
+
+**Drawing**, in the order of the render objects:
+
+1. Effects of the first list.
+2. The ground (`00508390`): the terrain, then the sky behind it (at the far end of the z range,
+   with the far plane at 20000), the clouds if `00919453` is set, the highlight under a building
+   being placed and those of the map's own list, then without depth the terrain's grid, the
+   editor's grid lines and lines in space (`009128b0`: nothing ever adds one), and the effects
+   that lie on the ground.
+3. Shadows on the ground.
+4. Units (`0050d90e`): without depth the circles under what is selected, the ranges and the
+   morale marks; then trees, units, see-through units, see-through trees, buildings being placed;
+   more circles; without depth again the status bars; then the units' effects.
+5. Water, and the effects over it.
+6. The interface, over a part of the z-buffer that is cleared for it.
+
+Within a list the order is by texture, not by distance, for see-through things too. Two
+see-through units over each other can so come out in either order.
+
+What an entry says beyond a model's place and frame:
+
+- A building under construction is scaled in height by its hit points over the most it can have,
+  with the graphic of its building site beside it.
+- Units whose class says so (`+0x1a0`) always face the camera: the yaw is the camera's less
+  45 degrees.
+- The status bar's value is -1 for none. Morale has the kinds 2, 5 and 6.
+- Circles for ranges have a mode; `009128d0`, which looks like a switch for them, is only read.
+
+**The music** goes by what the pass sees, every 250 ms: the share of units in view that fight.
+None is calm (1). From calm, a share of a half or more starts the mood of battle (3), less that of
+a skirmish (2). From 2 it takes 0.65 to get to 3, and 3 stays until nobody fights.
+The numbers are the game's, the names are ours. More in view (a wide screen, a camera further
+out) means a smaller share, so a port should count in the original's view, or accept it.
+
+**A picture of the whole map** (`004ff1c1`, F9 with Ctrl or Alt) is put together from views
+without perspective, side by side: it changes the camera, draws a frame, copies it, and puts
+everything back. It zooms in by steps of 0.1 until a view fits the screen's surface, and halves the
+picture's width when that isn't enough. In the scenario editor a view is 800x600. A new renderer
+needs a target that can be read back, and a frame drawn on demand with the lists made again.
+
+**Limits of the old one**, beside the table below: 512 units and 1536 trees, and what comes after
+that in the rows of tiles, so at the near or far edge, is missing; one texture and one place of
+the light per frame for all units; entries that keep what they aren't given (one bug comes from
+it, [BUGS.md](BUGS.md)); the state of the world as the last tick left it.
+
 ## Where things are fixed
 
 For the port, bigger resolutions, wide screens and more frames.
@@ -239,13 +302,13 @@ What follows from it:
 
 What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`,
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
-its choice of what is drawn with the lists of trees and of buildings being placed, and the
+its choice of what is drawn with all the lists, screenshots, and the
 render objects for effects, shadows on the ground, water and the interface. The rest, in
 parts of about 40 KB, has been read only as far as this page says:
 
 | Part | Range | KB | What |
 | --- | --- | --- | --- |
-| 1 | `004ff1c1`; in `EERenderObject` `00502622`, `005035ad`, `00503b83`; `00506ea0`-`00509a7b` with `00506851`, `00506e94` | 26 | the lists of units, and `EEROTerrain`. First: whatever draws needs it, and frames between ticks begin here |
+| 1 | `00506ea0`-`00509a7b` with `00506851`, `00506e94` | 14 | `EEROTerrain`. Written of this part: the lists of units (`00502622`, `005035ad`, `00503b83`), where frames between ticks begin, and the picture of the whole map |
 | 2 | `00509a7b`-`0050de4c`, `0050e403`-`0050fc0d`, `004d29bc`-`004d3715` | 28 | `EEROUnits` (`0050c1a2` alone is 6 KB), `EEUnitPicker`, and loading of an `EEGraphicObject`'s models |
 | 3 | `004f7e3a`-`004fec18` | 25 | the effects' bases, `EEEffectManager`, `EEGraphicalGoal*`. Before the effects themselves |
 | 4 | `004d8391`-`004e1bc7` | 38 | the flat effects |

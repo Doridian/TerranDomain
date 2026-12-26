@@ -50,7 +50,7 @@ public:
     virtual void FUN_00510363();                                        // 004fefcc
     virtual void FUN_0051039e();                                        // 004fefd1
     virtual void FUN_004ff00f(EEScreenshot *screenshot);                // makes it and saves it
-    virtual void FUN_004ff1c1(EEScreenshot *screenshot);                // makes it. Not written yet
+    virtual void FUN_004ff1c1(EEScreenshot *screenshot);                // makes it
 
     // post a message to the thread each
     void FUN_004ffd4f();                                    // kGraphicsMakeLists

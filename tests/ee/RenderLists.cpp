@@ -255,7 +255,7 @@ DIFFTEST(PlacedBuildings, "EERenderObject::FUN_00501c29")
             t.Put(&building.mTransform, sizeof(building.mTransform));
             t.Put(&building.mPlayerColor, sizeof(building.mPlayerColor));
             t.Put(building.mGraphic == (EEGraphicObject *)sGraphic);
-            t.Put(building.mUnknowne4 == NULL);
+            t.Put(building.mBuildingSite == NULL);
             t.Put(building.mClass->mIndex);
             t.Put(building.mScale);
             t.Put(building.mFrameFraction);

@@ -217,6 +217,7 @@ public:
         if (mUnknown29c != hitPoints)
             mUnknown29c = hitPoints;
     }
+    float GetTurretAngle(U32 index) const { return mUnknown204[index]; }    // (our name)
     void SetTurretAngle(U32 index, float angle)                     // (our name)
     {
         if (mUnknown204[index] != angle)
@@ -422,6 +423,7 @@ public:
         if (mVelocity != velocity)
             mVelocity = velocity;
     }
+    float GetUnknown228() const { return mUnknown228; }
     float GetUnknown230() const { return mUnknown230; }
     float GetUnknown234() const { return mUnknown234; }
     void SetUnknown230(float x)
@@ -544,7 +546,7 @@ public:
     void FUN_005e9641();                                            // ends the effect mUnknown2bc
     void FUN_005e9664(U32 queue);                                   // empties a queue of orders
     void FUN_005e974d();                                            // ends the effect mUnknown2c0
-    U32 FUN_0042e347() const { return mUnknown6c.size(); }          // how many units are in it
+    U32 FUN_0042e347() const;                                       // how many units are in it
     EEComplexUnit *GetPassenger(U32 index) const { return mUnknown6c[index]; }
     EEUnitGoal *GetUnknown1ec() const { return mUnknown1ec; }
     void FUN_005e9770();                                            // it stops

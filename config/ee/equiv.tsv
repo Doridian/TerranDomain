@@ -51,7 +51,6 @@
 0046cd18	EECPCivilizationManager::FUN_0046cd18	read	the end of the deque of farms is added up the other way round; otherwise the same instructions
 0046d77d	EECPCivilizationManager::FUN_0046d77d	read	two temporaries have each other's places on the stack; otherwise the same instructions
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	read	one push and one load are an instruction earlier around the call of FUN_005531a8; otherwise the same instructions
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	read	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed
 0046e817	EECPCivilizationManager::FUN_0046e817	read	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
 0047bc46	FUN_0047bc46	read	two stack slots change places. Run by the replays
 0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte
@@ -109,19 +108,22 @@
 004d78e8	EEFLine::EEFLine	tested	registers: the count of a row is in ebx and the number left of the middle in ecx in the original, in edi and edx in ours; same stores in the same order
 004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
-004feec9	EEGraphics::FUN_00510144	read	registers: `this` is in edi and Sleep in esi in the original, the other way round in ours; otherwise the same instructions
+004feec9	EEGraphics::FUN_00510144	tested	registers: `this` is in edi and Sleep in esi in the original, the other way round in ours; otherwise the same instructions
+004ff1c1	EEGraphics::FUN_004ff1c1	read	floating point registers: the original converts the map's width twice, ours keeps it from the first time; and other stack slots
 005008b8	EERenderObject::FUN_005008b8	tested	registers: whether it's food of nobody's is cleared first in ours, in an else in the original; and for a simple unit the class is read again and the first of two floats stored earlier
-005010a9	EERenderObject::FUN_005010a9	read	inlining: the original has the mesh's two accessors of visible rows inline and calls deque's operator== at the end of a list, ours the other way round, and with it other registers and stack; same calls, sums and tests in the same order. Run by every game that draws
+005010a9	EERenderObject::FUN_005010a9	tested	inlining: the original has the mesh's two accessors of visible rows inline and calls deque's operator== at the end of a list, ours the other way round, and with it other registers and stack; same calls, sums and tests in the same order. The test keeps the lists empty: how the old ones are let go is only read, and run by every game that draws
 0050130d	EERenderObject::FUN_0050130d	tested	floating point registers: the original reads the milliseconds since the last frame from the stack each time, ours keeps them in a register, and the sums of two products are in another order; the same terms
 00501c29	EERenderObject::FUN_00501c29	tested	inlining: the original has the colour's operator= inline where ours calls the low-level engine's; and size() once more, for its value to be thrown away
 00501dff	EERenderObject::FUN_00501dff	tested	inlining: the original calls GETransformation::SetPosition, ours has it inline, and with it other registers and a smaller frame
 00502224	EERenderObject::FUN_00502224	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the player's upgrade, ours has them inline, and with it other registers and a smaller frame; two floats are copied through the FPU in the original
-00503a7f	EERenderObject::FUN_00503a7f	read	inlining: the original calls vector_iterator's operator+ for the screen's viewport, ours has it inline, and with it less stack. Run by every game that draws
-00506333	RenderLists::RenderLists	read	inlining: the original calls the constructor of map's base for each of the six maps, ours has it inline; the same fields. Run at the start, before the hook is there
-0050df0d	EEROUserInterface::FUN_005067d4	read	scheduling: the height is loaded one instruction later, twice. Run by every game that draws
-0050e012	EEROUserInterface::FUN_00508390	read	inlining: the original calls the renderer's accessors for the fog and the alpha test, and vector_iterator's operator+, ours has them inline, and with it other registers and stack. Run by every game that draws
-0051015d	RTSGraphics::FUN_0051015d	read	inlining: the original calls vector_iterator's operator+ for the screen's viewport where it clears, ours has it inline, and with it less stack. Run by every game that draws
-00510c6e	RTSMouse::FUN_00510c6e	read	registers: the addresses of the two swapped pointers are in eax and ecx for each other. Run by every game that draws
+00502622	EERenderObject::FUN_00502622	read	scheduling: the original loads the player from the stack before it jumps on whether the editor is on, ours after; otherwise the same instructions. Run by every game that draws
+00503b83	EERenderObject::FUN_00503b83	read	registers: the original keeps the tile on the stack and the address of the units' entries in a register, ours the other way round; and two equal ends of branches are joined at another one. Run by every game that draws
+00503a7f	EERenderObject::FUN_00503a7f	tested	inlining: the original calls vector_iterator's operator+ for the screen's viewport, ours has it inline, and with it less stack. Run by every game that draws
+00506333	RenderLists::RenderLists	tested	inlining: the original calls the constructor of map's base for each of the six maps, ours has it inline; the same fields
+0050df0d	EEROUserInterface::FUN_005067d4	tested	scheduling: the height is loaded one instruction later, twice. Run by every game that draws
+0050e012	EEROUserInterface::FUN_00508390	tested	inlining: the original calls the renderer's accessors for the fog and the alpha test, and vector_iterator's operator+, ours has them inline, and with it other registers and stack. Run by every game that draws
+0051015d	RTSGraphics::FUN_0051015d	tested	inlining: the original calls vector_iterator's operator+ for the screen's viewport where it clears, ours has it inline, and with it less stack. Run by every game that draws
+00510c6e	RTSMouse::FUN_00510c6e	tested	registers: the addresses of the two swapped pointers are in eax and ecx for each other. Run by every game that draws
 00511694	EEMap::FUN_00511694	tested	the stack slots of two locals are swapped, and a sum is added the other way round (94 %)
 0051183b	EEMap::FUN_0051183b	tested	the colour set is pushed from its field, where the original loads it into a register first (98 %)
 00512fb0	EEMap::FUN_00512fb0	tested	inlining: the original calls URandom's constructor and the vector's operator[] where ours has them inline, so stack slots and registers differ throughout; the heights are compared on the FPU's stack instead of in memory (62 %)

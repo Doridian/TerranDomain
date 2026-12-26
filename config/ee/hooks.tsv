@@ -208,6 +208,7 @@
 00414b7d	EEAIPathGoalModifierBase::FUN_00414b7d	match	
 00414b9b	EEAIBoundedPathGoalModifierBase::FUN_00414b9b	match	
 00414ba7	EEAIBoundedPathGoalModifierBase::`scalar deleting dtor'	match	
+00414c14	EEUCGate::FUN_00414c14	match	
 00414c67	EEAIAStarBoundedStorage::EEAIAStarBoundedStorage	match	
 00414c87	EEAIAStarBoundedStorage::`scalar deleting dtor'	match	
 00414ca3	EEAIAStarBoundedStorage::~EEAIAStarBoundedStorage	match	
@@ -698,7 +699,7 @@
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	equiv	
 0046df6b	EECPCivilizationManager::FUN_0046df6b	match	
 0046e012	EECPCivilizationManager::FUN_0046e012	match	
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	equiv	
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	match	
 0046e246	EECPCivilizationManager::FUN_0046e246	match	
 0046e2c7	EECPCivilizationManager::Update	match	
 0046e51e	EECPCivilizationManager::FUN_0046e51e	match	
@@ -1936,6 +1937,7 @@
 004fefcc	EEGraphics::FUN_00510363	match	
 004fefd1	EEGraphics::FUN_0051039e	match	
 004ff00f	EEGraphics::FUN_004ff00f	match	
+004ff1c1	EEGraphics::FUN_004ff1c1	equiv	
 004ffd4f	EEGraphics::FUN_004ffd4f	match	
 004ffd64	EEGraphics::FUN_004ffd64	match	
 004ffd79	EEGraphics::FUN_004ffd79	match	
@@ -1969,7 +1971,10 @@
 00501dff	EERenderObject::FUN_00501dff	equiv	
 00502200	EERenderObject::FUN_00502200	match	
 00502224	EERenderObject::FUN_00502224	equiv	
+00502622	EERenderObject::FUN_00502622	equiv	
+005035ad	EERenderObject::FUN_005035ad	match	
 00503a7f	EERenderObject::FUN_00503a7f	equiv	
+00503b83	EERenderObject::FUN_00503b83	equiv	
 005042fe	EERenderObject::FUN_005042fe	match	
 00504442	EERenderObject::FUN_00504442	match	
 0050448b	EERenderObject::FUN_0050448b	match	
@@ -1988,6 +1993,8 @@
 00504daf	EERenderObject::FUN_00504daf	match	
 00504e21	EERenderObject::FUN_00504e21	match	
 005061eb	RTSRenderObject::`scalar deleting dtor'	match	
+00506249	Class_0051a4c5::FUN_00506249	match	
+00506262	Class_0051ae6a::FUN_00506262	match	
 0050627b	RenderLight::RenderLight	match	
 00506333	RenderLists::RenderLists	equiv	
 00506442	RenderUnit::RenderUnit	match	
@@ -2272,6 +2279,7 @@
 0051f23f	EECameraControl::FUN_0051f23f	match	
 0051f2f3	EECameraControl::FUN_0051f2f3	match	
 0051f96f	FUN_0051f96f	match	
+00521b3b	Class_0052198c::FUN_00521b3b	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	EEPlayerOptions::FUN_005248d4	match	
 005248d5	EEPlayerOptions::FUN_005248d5	match	
