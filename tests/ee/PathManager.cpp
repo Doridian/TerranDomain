@@ -361,6 +361,32 @@ DIFFTEST(WayFound, "EEPathManager::FUN_004a2b29")
     }
 }
 
+// The unit stands on a tile of its new way, and is to be put on it there. It
+// never is, on either side (docs/BUGS.md).
+DIFFTEST(CutsOff, "EEPathManager::FUN_004a2214")
+{
+    bool (EEPathManager::*cut)(EEComplexUnit *, std::vector<GE3DPoint> &);
+    t.Function(cut);
+    EEPathManager *manager = Manager(t);
+    ReplaceWays(t);
+    while (t.Case(20000)) {
+        std::vector<GE3DPoint> way;
+        MakeUnits(t);
+        EEComplexUnit *unit = sThings[0];
+        MakeWaypoints(t, unit);
+        for (S32 i = 0; i < 9; i++)             // from its goal back to where it asked
+            way.push_back(GE3DPoint(i + 0.5f, 4.5f, 0.0f));
+        GETransformation location;
+        location.SetX(way[t.Random(0, 8)].GetX());
+        location.SetY(4.5f);
+        unit->mModel.SetLocation(location);
+        bool isCut = (manager->*cut)(unit, way);
+        t.Put(isCut);
+        Put(way);
+        FreeWaypoints(unit);
+    }
+}
+
 // ---- a way over the graph was found ----
 
 static void PutGoal(const EEUGLocation *goal)
@@ -517,7 +543,7 @@ DIFFTEST(GraphLimit, "EEPathManager::FUN_004a0ce8")
     void (EEPathManager::*limit)(GraphMachine *, const U2DPoint<S32> &, const U2DPoint<S32> &);
     t.Function(limit);
     EEPathManager *manager = Manager(t);
-    Replace(0x0042c52f, AnswerSubSector);
+    Replace(t, "EEAIContinentManager::FUN_0042c52f", AnswerSubSector);
     while (t.Case(20000)) {
         MakeUnits(t);
         S32 i;
@@ -561,8 +587,8 @@ DIFFTEST(TileLimit, "EEPathManager::FUN_004a0e2f")
     void (EEPathManager::*limit)(EEAIAStarMachineBase *, EEComplexUnit *, const U2DPoint<S32> &, const U2DPoint<S32> &);
     t.Function(limit);
     EEPathManager *manager = Manager(t);
-    Replace(0x0042c4c2, AnswerContinentAt);
-    Replace(0x0041c537, AnswerContinent);
+    Replace(t, "EEAIContinentManager::FUN_0042c4c2", AnswerContinentAt);
+    Replace(t, "EEAIContinentManager::FUN_0041c537", AnswerContinent);
     while (t.Case(10000)) {
         MakeUnits(t);
         (manager->*limit)(sBounded, sThings[0], U2DPoint<S32>(t.Random(0, 200), t.Random(0, 30)), RandomTile(t));

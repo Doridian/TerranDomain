@@ -13,9 +13,8 @@ class EETown : public EEAIArea {
 public:
     EETown(EEPlayer *player, S32 number);
     virtual ~EETown();
-    virtual void FUN_004115b4();
+    virtual U2DPoint<S32> FUN_004115b4();
 
-    bool FUN_0040dd2e(const U2DPoint<S32> &tile);               // whether a tile is in it
     static bool FUN_004a6e54(EEUnit *unit);                     // whether a unit is one that makes towns
     bool FUN_004a6817(EEUnit *unit);                            // adds one
     void FUN_004a6ace(EETown *other);                           // takes over another's

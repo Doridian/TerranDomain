@@ -56,16 +56,6 @@ TIMEOUT = 300
 # that what nobody has written yet reads as well
 ONE_FOR_BOTH = {"ee": ["?DAT_00918300@EEWorld@@2V1@A"]}
 
-# what the linker made one of with others that are the same, so that symbols.tsv can't name it,
-# and that no matching function calls
-FOLDED = {"ee": {
-    # the maps of RenderLists, whose constructor (00506333) is an equivalent
-    "?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@PAURenderUnit@@@std@@U?$less@PAVGETexture@@@3@"
-    "V?$allocator@U?$pair@QAVGETexture@@PAURenderUnit@@@std@@@3@@std@@AAEXXZ": 0x0041c366,
-    "?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@PAURenderSimpleObject@@@std@@U?$less@PAVGETexture@@@3@"
-    "V?$allocator@U?$pair@QAVGETexture@@PAURenderSimpleObject@@@std@@@3@@std@@AAEXXZ": 0x0041c366,
-}}
-
 
 class Function(NamedTuple):
     original: int               # 0: only we have it
@@ -144,7 +134,7 @@ def originals(names: set[str], ours: list[Path]) -> dict[str, int]:
     for name in names:
         # not the C library's, and not what the import library has with its __imp_
         if name.startswith("?") and not name.startswith(("??2@", "??3@")) and "__imp_" + name not in names:
-            address = module.place(name) or module.learned(name) or FOLDED.get(MOD.name, {}).get(name)
+            address = module.place(name) or module.learned(name)
             if address is not None:
                 out[name] = address
     return out

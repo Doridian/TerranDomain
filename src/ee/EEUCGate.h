@@ -18,7 +18,7 @@ const U32 kGateParts = 5;
 class EEUCGate : public EEUCBuilding {
 public:
     EEUCGate(DbObjectRow &row) : EEUCBuilding(row, EEPhysicsModel::Get(kPhysicsModelBuilding)) {}
-    bool FUN_00414bea(EEComplexUnit *unit);                 // whether it stays open
+    bool FUN_00414bea(EEComplexUnit *unit);                 // whether it is one of the last two parts, which never open
     EEComplexUnit *FUN_00602af1(EEComplexUnit *unit, S32 part);     // one of the five, from the middle one
     bool FUN_00602d70(EEComplexUnit *unit);                 // whether an enemy of a certain set is at it
     bool FUN_00602ecd(EEComplexUnit *unit);                 // or a friend that goes on land, too

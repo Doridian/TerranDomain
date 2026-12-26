@@ -15,8 +15,8 @@ public:
     EEHerd(EEPlayer *player, S32 animal, unsigned short number);
     EEHerd();
     virtual ~EEHerd();
-    virtual void FUN_00411242();
-    virtual void FUN_004115b4();
+    virtual void FUN_00411242(const std::vector<U2DPoint<S32> > &tiles);
+    virtual U2DPoint<S32> FUN_004115b4();
 
     static bool FUN_0049e237(EEUnit *unit);                     // whether a unit is one that lives in herds
     void FUN_0049ca4a(EEComplexUnit *unit);                     // one is attacked: they hit back

@@ -8,6 +8,7 @@
 #include "../lle/UString.h"
 #include "Class_0048737e.h"
 #include "EEAEManager.h"
+#include "EEAIChokePoint.h"
 #include "EEAIContinent.h"
 #include "EEAIContinentManager.h"
 #include "EECPCivilizationManager.h"
@@ -75,9 +76,9 @@ struct TownContinentSorter {
     U2DPoint<S32> mFrom;
 };
 
-// (our name) the areas nearest to a tile first
-struct PathAreaSorter {
-    PathAreaSorter(const U2DPoint<S32> &from) : mFrom(from) {}
+// (our name) the choke points nearest to a tile first
+struct ChokePointSorter {
+    ChokePointSorter(const U2DPoint<S32> &from) : mFrom(from) {}
     bool operator()(EEAIArea *a, EEAIArea *b)       // ee:00465082
     {
         S32 distance;
@@ -835,12 +836,12 @@ bool EECPBuildManager::FUN_00466c95(U32 unitClass, S32 size, U2DPoint<S32> &plac
 }
 
 // Where a tower goes: on islands to the shore near the towns, then into the
-// areas with resources, then beside the gates, and last anywhere in the parts of
-// the continent near the towns that have none yet
+// areas with resources, then beside the gates, and last anywhere in the choke
+// points of the continent near the towns that have none yet
 bool EECPBuildManager::FUN_00466ed4(U32 unitClass, S32 size, U2DPoint<S32> &place)
 {
     std::vector<EEUnit *> gates;
-    std::vector<EEAIPathArea *> areas;
+    std::vector<EEAIChokePoint *> chokePoints;
     std::vector<EEComplexUnit *> units;
     std::vector<TownContinent> towns;
     U2DPoint<S32> tile;
@@ -874,7 +875,7 @@ bool EECPBuildManager::FUN_00466ed4(U32 unitClass, S32 size, U2DPoint<S32> &plac
             }
             std::sort(towns.begin(), towns.end(), TownContinentSorter(mStart));
             for (std::vector<TownContinent>::iterator k = towns.begin(); k != towns.end() && !result; ++k) {
-                shore = (*k).first->mUnknown68;
+                shore = (*k).first->mShore;
                 town = (*k).second;
 
                 tile = town->mHull.GetCenter();
@@ -947,22 +948,22 @@ bool EECPBuildManager::FUN_00466ed4(U32 unitClass, S32 size, U2DPoint<S32> &plac
             }
         }
         if (!result) {
-            DAT_00917bc8.FUN_00425834(areas, DAT_00917bc8.FUN_0041c537(mStart.GetX(), mStart.GetY())->GetNumber(), true);
-            if (areas.size() > 0) {
-                std::sort(areas.begin(), areas.end(), PathAreaSorter(mStart));
-                for (i = 0, count = areas.size(); i < count && !result; i++) {
+            DAT_00917bc8.FUN_00425834(chokePoints, DAT_00917bc8.FUN_0041c537(mStart.GetX(), mStart.GetY())->GetNumber(), true);
+            if (chokePoints.size() > 0) {
+                std::sort(chokePoints.begin(), chokePoints.end(), ChokePointSorter(mStart));
+                for (i = 0, count = chokePoints.size(); i < count && !result; i++) {
                     bool isNear;
 
                     for (j = 0, isNear = false; j < mPlayer->FUN_0040dcce() && !isNear; j++) {
                         town = mPlayer->GetTown(j);
 
-                        isNear = town->mHull.GetCenter().DistanceToSquared(areas[i]->mHull.GetCenter()) < 50;
+                        isNear = town->mHull.GetCenter().DistanceToSquared(chokePoints[i]->mHull.GetCenter()) < 50;
                     }
                     if (isNear) {
-                        rectangle.SetTop(areas[i]->mHull.GetBounds().GetTop());
-                        rectangle.SetLeft(areas[i]->mHull.GetBounds().GetLeft());
-                        rectangle.SetBottom(areas[i]->mHull.GetBounds().GetBottom());
-                        rectangle.SetRight(areas[i]->mHull.GetBounds().GetRight());
+                        rectangle.SetTop(chokePoints[i]->mHull.GetBounds().GetTop());
+                        rectangle.SetLeft(chokePoints[i]->mHull.GetBounds().GetLeft());
+                        rectangle.SetBottom(chokePoints[i]->mHull.GetBounds().GetBottom());
+                        rectangle.SetRight(chokePoints[i]->mHull.GetBounds().GetRight());
                         float reach = mPlayer->GetUpgrade(unitClass)->GetRange() * 2.0f;
 
                         rectangle.FUN_0041da0d(URound(reach), true);
@@ -974,7 +975,7 @@ bool EECPBuildManager::FUN_00466ed4(U32 unitClass, S32 size, U2DPoint<S32> &plac
                         for (j = 0; j < unitCount && !isGuarded; j++)
                             isGuarded = units[j]->mHitPoints > 0 && units[j]->mClass->mIndex == unitClass;
                         if (!isGuarded) {
-                            areas[i]->mTiles.BuildPointList(tiles, 1);
+                            chokePoints[i]->mTiles.BuildPointList(tiles, 1);
                             std::sort(tiles.begin(), tiles.end(), TileSorter(mStart));
                             for (j = 0, tileCount = tiles.size(); j < tileCount && !result; j++)
                                 result = FUN_0062e940(mPlayer, unitClass, tiles[j].GetX(), tiles[j].GetY(), size, size, false);

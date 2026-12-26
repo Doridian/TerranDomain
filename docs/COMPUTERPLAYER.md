@@ -171,7 +171,7 @@ builder can't reach is taken away, paid back and queued again at the same place
 | house (0046d06b) | isn't chosen here: the civilization's manager gives the place |
 | dock, naval yard (00466c95) | the coast's tile nearest to its start that is over 8.6 tiles from its other docks and yards |
 | airport (00466235) | 5 to 99 tiles from its start, with room for a runway of 4 pieces, else of 3 |
-| tower (00466ed4) | on islands on the shore nearest to each of its towns; else at the mines of its areas (004874f6); else within 5 tiles of a gate; else in an area next to a town. Never where another tower is within 1.5 times its range, or twice for the last |
+| tower (00466ed4) | on islands on the shore nearest to each of its towns; else at the mines of its areas (004874f6); else within 5 tiles of a gate; else in a choke point next to a town. Never where another tower is within 1.5 times its range, or twice for the last |
 | antiaircraft gun (004665a0) | beside a capitol that none reaches, else a wonder, else the place with the most buildings within half its range |
 | wonder (004679b2) | around its start with 10 free tiles, then 8, down to 2; it needs its walls' plan |
 

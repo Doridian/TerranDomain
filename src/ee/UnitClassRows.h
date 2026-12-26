@@ -40,6 +40,7 @@ enum {
     kPathPoint = 223,
     kWaypoint = 260,
     kTransportStone = 313,
+    kEagle = 327,
     kVolcano = 366,
     kTransportHelicopter = 376,
     kFemaleCitizen = 480,

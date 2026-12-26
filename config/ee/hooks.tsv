@@ -107,6 +107,7 @@
 00409931	Class_00409914::FUN_00409931	match	
 0040cebd	EECalamityManager::Instance	match	
 0040dcce	EEPlayer::FUN_0040dcce	match	
+0040dd2e	EEAIArea::FUN_0040dd2e	match	
 0040dd73	EEUnitSetManager::FUN_0040dd73	match	
 0040dd91	EEUnitSetManager::FUN_0040dd91	match	
 0040ddc6	Class_0040ddc6::FUN_0040ddc6	match	
@@ -150,6 +151,21 @@
 0040f5f5	EEGameVariant::~EEGameVariant	match	
 0040f5fc	EEGameVariant::Create	match	
 0040f7f4	EEGameVariant::DeleteAll	match	
+00411220	EEAIArea::FUN_00411220	match	
+00411242	EEAIArea::FUN_00411242	match	
+004112a0	EEAIArea::FUN_004112a0	equiv	
+0041135b	EEAIArea::FUN_0041135b	match	
+00411396	EEAIArea::FUN_00411396	match	
+004113bc	EEAIArea::FUN_004113bc	match	
+004113e2	EEAIArea::FUN_004113e2	match	
+00411423	EEAIArea::FUN_00411423	match	
+0041143b	EEAIArea::FUN_0041143b	match	
+004115b4	EEAIArea::FUN_004115b4	match	
+004115eb	EEAIArea::FUN_004115eb	equiv	
+0041166f	EEAIArea::FUN_0041166f	match	
+004116bc	EEAIArea::FUN_004116bc	match	
+0041181f	FUN_00488b73	equiv	
+004119bd	FUN_00488b73	equiv	
 0041210d	Class_00409914::FUN_0041210d	match	
 0041219a	EEAIAStarBoundedPathGoal::EEAIAStarBoundedPathGoal	match	
 004121fa	EEAIAStarBoundedPathGoal::~EEAIAStarBoundedPathGoal	match	
@@ -169,6 +185,7 @@
 00412e80	EEAIAStarPathfindingGoalBase::FUN_00412e80	match	
 00412eb3	EEAIAStarBoundedPathGoal::FUN_0041d4a0	match	
 00412f15	EEAIAStarBoundedPathGoal::FUN_00412f15	match	
+00412f4c	EEAIContinentManager::FUN_00412f4c	match	
 00412fe7	EEAIPathGoalModifierSea::FUN_00414b77	equiv	
 004135b5	EEAIPathGoalModifierSea::FUN_00414b7d	match	
 00413660	EEAIBoundedPathGoalModifierBase::EEAIBoundedPathGoalModifierBase	match	
@@ -194,7 +211,13 @@
 00414c87	EEAIAStarBoundedStorage::`scalar deleting dtor'	match	
 00414ca3	EEAIAStarBoundedStorage::~EEAIAStarBoundedStorage	match	
 00414cae	EEAIAStarBoundedStorage::FUN_00414cae	match	
+004151cc	EEAIChokePoint::EEAIChokePoint	match	
+004151fd	EEAIArea::EEAIArea	match	
+00415239	EEAIArea::`scalar deleting dtor'	match	
+00415255	EEAIArea::~EEAIArea	match	
+00415289	EEAIChokePoint::`scalar deleting dtor'	match	
 004152ea	EEAIAStarGoalBase<EEAIAStarBoundedStorage, EEMap>::FUN_004152ea	match	
+0041536f	U2DPolygon<long>::U2DPolygon<long>	match	
 00417aa4	Class_00409914::FUN_00417aa4	match	
 0041a045	EEAIAStarFastStorage::EEAIAStarFastStorage	match	
 0041a05b	EEAIAStarFastStorage::`scalar deleting dtor'	match	
@@ -223,6 +246,9 @@
 0041abf2	EEAIAStarGraphStorage::FUN_0041abf2	match	
 0041ac43	EEAIAStarGraphStorage::FUN_0041ac43	match	
 0041aca8	EEAIAStarGraphStorage::FUN_0041aca8	equiv	
+0041c4c4	EEAIPathArea::EEAIPathArea	match	
+0041c50b	EEAIPathArea::`scalar deleting dtor'	match	
+0041c537	EEAIContinentManager::FUN_0041c537	match	
 0041cb96	EEAIAStarPathfindingGoal::EEAIAStarPathfindingGoal	match	
 0041cbd6	EEAIAStarPathfindingGoal::~EEAIAStarPathfindingGoal	match	
 0041cbfb	EEAIAStarPathfindingGoal::FUN_0041cbfb	match	
@@ -254,6 +280,7 @@
 0041d8a7	Class_0041d812::FUN_0041d8a7	match	
 0041d920	Class_0041d812::FUN_0041d920	equiv	
 0041da0d	Class_0040ddc6::FUN_0041da0d	match	
+0041e111	EEAIContinentManager::FUN_0041e111	match	
 0041e29c	EEAIAStarPathGraphGoal::EEAIAStarPathGraphGoal	match	
 0041e2dd	EEAIAStarPathGraphGoal::`scalar deleting dtor'	match	
 0041e2f9	EEAIAStarPathGraphGoal::~EEAIAStarPathGraphGoal	match	
@@ -302,16 +329,109 @@
 0042047c	EEAIAStarTerrainStorage::FUN_0041f876	match	
 004204b6	EEAIAStarTerrainStorage::FUN_004204b6	match	
 004204cd	EEAIAStarTerrainStorage::FUN_00420030	match	
+00420508	EEAIChokePoint::~EEAIChokePoint	match	
 00420bf7	EEAIAStarMachine<EEAIAStarBoundedStorage, EEAIAStarBoundedPathGoal, EEMap>::FUN_004a4380	match	
 004214ae	EEAIAStarFastStorage::FUN_0041f92c	match	
 004214d6	EEAIAStarFastStorage::FUN_0041f981	match	
 004214fe	EEAIAStarMachineBase::EEAIAStarMachineBase	match	
 00421527	EEAIAStarMachineBase::FUN_00421527	match	
 0042152c	EEAIAStarMachineBase::`scalar deleting dtor'	match	
+00421549	EEAIContinent::EEAIContinent	match	
+004215e2	EEAIContinent::`scalar deleting dtor'	match	
+004215fe	EEAIContinent::~EEAIContinent	match	
+00421657	EEAIContinent::FUN_00421657	match	
+004216d8	EEAIContinent::FUN_0041143b	match	
+0042186b	EEAIContinent::FUN_0042186b	match	
+004218cb	EEAIContinent::FUN_004218cb	match	
+00421946	EEAIContinent::FUN_00421946	equiv	
+004220cb	EEAIContinent::FUN_004220cb	match	
+0042210b	EEAIContinent::FUN_0042210b	match	
+0042217c	EEAIContinent::FUN_0042217c	equiv	
+00422b4d	EEAIContinentManager::EEAIContinentManager	equiv	
+00422cc6	EEAIContinentManager::`scalar deleting dtor'	match	
+00422ce2	EEAIContinentManager::~EEAIContinentManager	match	
+00422d7b	EEAIContinentManager::FUN_00422d7b	match	
+00422f63	EEAIContinentManager::FUN_00422f63	match	
+00425541	EEAIContinentManager::FUN_00425541	match	
+0042559f	EEAIContinentManager::FUN_0042559f	match	
+00425601	EEAIContinentManager::FUN_00425601	match	
+00425632	EEAIContinentManager::FUN_00425632	match	
+0042566f	EEAIContinentManager::FUN_0042566f	match	
+004256be	EEAIContinentManager::FUN_004256be	equiv	
+004257c2	EEAIContinentManager::FUN_004257c2	match	
+00425834	EEAIContinentManager::FUN_00425834	equiv	
+004258f9	EEAIContinentManager::FUN_004258f9	equiv	
+00425be4	EEAIContinentManager::FUN_00425be4	match	
+00425c0e	EEAIContinentManager::FUN_00425c0e	match	
+00425c31	EEAIContinentManager::FUN_00425c31	match	
+00425c50	EEAIContinentManager::FUN_00425c50	match	
+00425cc3	EEAIContinentManager::FUN_00425cc3	match	
+00425d38	EEAIContinentManager::FUN_00425d38	match	
+00425db0	EEAIContinentManager::FUN_00425db0	match	
+00425e8d	EEAIContinentManager::FUN_00425e8d	match	
+00425ece	EEAIContinentManager::FUN_00425ece	match	
+00425f16	EEAIContinentManager::FUN_00425f16	match	
+00425f9f	EEAIContinentManager::FUN_00425f9f	match	
+00425fd4	EEAIContinentManager::FUN_00425fd4	match	
+0042602d	EEAIContinentManager::FUN_0042602d	match	
+0042609f	EEAIContinentManager::FUN_0042609f	match	
+004260bb	EEAIContinentManager::FUN_004260bb	match	
+00426168	EEAIContinentManager::FUN_00426168	equiv	
+00426254	EEAIContinentManager::FUN_00426254	match	
+004262b5	EEAIContinentManager::FUN_004262b5	match	
+004262ff	EEAIContinentManager::FUN_004262ff	equiv	
+004264bc	EEAIContinentManager::FUN_004264bc	match	
+004264fc	EEAIContinentManager::FUN_004264fc	match	
 00429095	EEAIAStarMachine<EEAIAStarBoundedStorage, EEAIAStarBoundedPathGoal, EEMap>::FUN_004a4387	match	
+0042c294	EEAIPathSectorRegionInformation::FUN_0042c294	match	
+0042c2b8	EEAIPathSectorRegionInformation::`scalar deleting dtor'	match	
+0042c31b	EEAIContinent::FUN_0042c31b	match	
+0042c361	EEAIContinent::FUN_0042c361	match	
+0042c3aa	EEAIContinent::FUN_0042c3aa	match	
+0042c3f3	EEAIContinent::FUN_0042c3f3	match	
+0042c464	EEAIContinentManager::FUN_0042c464	match	
+0042c48a	EEAIContinentManager::FUN_0042c48a	match	
+0042c49a	EEAIContinentManager::FUN_0042c49a	match	
+0042c4c2	EEAIContinentManager::FUN_0042c4c2	match	
+0042c4d5	EEAIContinentManager::FUN_0042c4d5	match	
+0042c4f6	EEAIContinentManager::FUN_0042c4f6	match	
+0042c51f	EEAIContinentManager::FUN_0042c51f	match	
+0042c52f	EEAIContinentManager::FUN_0042c52f	match	
+0042c557	EEAIContinentManager::FUN_0042c557	match	
+0042c59a	EEAIContinentManager::FUN_0042c59a	match	
+0042c901	EEAIForest::EEAIForest	match	
+0042c935	EEAIForest::FUN_0042c935	match	
+0042ca21	FUN_0042ca21	match	
+0042ca4f	FUN_0042ca4f	match	
+0042ca9d	EEAIForest::FUN_0042ca9d	equiv	
+0042cb4b	EEAIForest::FUN_004116bc	match	
+0042cc69	EEAIForest::`scalar deleting dtor'	match	
 0042e31f	EETechTreeNode::FUN_0042e31f	match	
 0042e347	EEComplexUnit::FUN_0042e347	match	
+0042e464	EEAIPathSectorRegionInformation::EEAIPathSectorRegionInformation	match	
+0042e476	EEAIPathSectorRegionInformation::FUN_0042e476	match	
+0042e485	EEAIPathSectorRegionInformation::FUN_0042e485	match	
+0042e4c5	EEAIPathSector::EEAIPathSector	match	
+0042e520	EEAIPathSector::`scalar deleting dtor'	match	
+0042e53c	EEAIPathSector::~EEAIPathSector	match	
+0042e564	EEAIPathSector::FUN_0042e564	match	
+0042e5c1	EEAIPathSector::FUN_0042e5c1	match	
+0042e63f	EEAIPathSector::FUN_0042e63f	match	
+0042e696	EEAIPathSector::FUN_0042e696	match	
+0042e6d8	EEAIPathSector::FUN_0042e6d8	match	
+0042e757	EEAIPathSubSector::EEAIPathSubSector	match	
+0042e7bb	EEAIPathSubSector::`scalar deleting dtor'	match	
+0042e7d7	EEAIPathSubSector::~EEAIPathSubSector	match	
+0042e814	EEAIPathSubSector::FUN_0042e814	match	
+0042e988	EEAIPathSubSector::FUN_0042e988	match	
+0042e9de	EEAIPathSubSector::FUN_0042e9de	equiv	
+0042edf5	AStarGraphableObjectBase::`scalar deleting dtor'	match	
+0042ee12	EEAIRectangleArea::EEAIRectangleArea	match	
+0042ee4c	EEAIRectangleArea::FUN_0042ee4c	match	
+0042ef84	EEAIRectangleArea::FUN_0042ef84	match	
+0042ef94	EEAIRectangleArea::FUN_004115b4	match	
 0042f21c	FUN_0042f21c	match	
+0042f2e8	EEAIRectangleArea::`scalar deleting dtor'	match	
 0042f30a	EEArtificialIntelligence::FUN_0042f30a	match	
 0042f395	EEArtificialIntelligence::FUN_0042f395	match	
 0042f51a	NearestGateSorter::operator()	equiv	
@@ -409,7 +529,7 @@
 0046123f	EEComplexUnit::FUN_0046123f	match	
 00464072	EEAIAStarPathGraphGoal::FUN_00464072	match	
 00465008	TownContinentSorter::operator()	match	
-00465082	PathAreaSorter::operator()	match	
+00465082	ChokePointSorter::operator()	match	
 004650f8	EECPBuildManager::EECPBuildManager	match	
 00465185	EECPBuildManager::FUN_00465185	equiv	
 0046528a	EECPBuildManager::FUN_0046528a	match	

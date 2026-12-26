@@ -20,6 +20,7 @@
 #define SMALLER(first, second) ((first) <= (second) ? (first) : (second))
 class GERectangle;
 
+class URandom;
 class EEComplexUnit;
 class EEGhostUnit;
 class EEGraphicObject;
@@ -79,6 +80,7 @@ void FUN_0062d22b(EEUnit *unit, EESoundObject *sound, float *volume, float *pan,
 bool FUN_00605d3c(EEComplexUnit *unit, EEUnit *target);     // whether it's over the target
 void FUN_0062a476(EEUnit *unit, GE3DPoint &location);    // in the water, as deep as its class may be
 void FUN_006291a0(EEUnit *unit, std::vector<GE3DPoint> *path, bool);    // smooths a ship's path
+S32 FUN_0063323f(S32 first, S32 last, URandom &random);     // any number from first to last
 void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);              // those that far away
 EEComplexUnit *FUN_00638670(EEUnit *unit, U32 player, bool);        // makes a unit another player's: the new one
 void FUN_006368f4(EEUnit *building);                                        // onto the tiles it takes

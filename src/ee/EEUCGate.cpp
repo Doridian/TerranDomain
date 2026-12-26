@@ -176,7 +176,7 @@ void EEUCGate::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S3
     for (; part != NULL; part = part->mUnknown1d0)
         if (!FUN_00602d37(part))
             EEUnitClass::FUN_00620a1c(part, tiles, distance, true);
-    FUN_00603883(*tiles, std::SortLess<U2DPoint<S32> >(), EqualTo<U2DPoint<S32> >());
+    FUN_00603883(*tiles, std::less<U2DPoint<S32> >(), EqualTo<U2DPoint<S32> >());
 }
 
 bool FUN_006028df(EEUnit *unit, S32 direction, U32 set, std::vector<EEUnit *> &units)

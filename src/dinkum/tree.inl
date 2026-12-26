@@ -102,6 +102,8 @@ public:
     bool empty() const { return size() == 0; }
 
     iterator find(const K &key) const;
+    iterator lower_bound(const K &key) const { return iterator(LowerBound(key)); }
+    iterator upper_bound(const K &key) const { return iterator(UpperBound(key)); }
     pair<iterator, bool> insert(const V &value);
     iterator erase(iterator where);
     iterator erase(iterator first, iterator last);
@@ -109,6 +111,8 @@ public:
     void clear();
 
 private:
+    Node *LowerBound(const K &key) const;
+    Node *UpperBound(const K &key) const;
     void Init();
     void Copy(const tree &other);
     void Tidy();

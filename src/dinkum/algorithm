@@ -72,31 +72,95 @@ inline It max_element(It first, It last)
     return found;
 }
 
+// the first of two equal ones in a row
+template <class It>
+inline It adjacent_find(It first, It last)
+{
+    for (It before = first; before != last && ++first != last; before = first)
+        if (*before == *first)
+            return before;
+    return last;
+}
+
+template <class In, class Out>
+inline Out UniqueCopy(In first, In last, Out to, forward_iterator_tag)
+{
+    In kept = first;
+    for (*to++ = *kept; ++first != last;)
+        if (!(*kept == *first)) {
+            kept = first;
+            *to++ = *kept;
+        }
+    return to;
+}
+
+template <class In, class Out>
+inline Out UniqueCopy(In first, In last, Out to, random_access_iterator_tag)
+{
+    return UniqueCopy(first, last, to, forward_iterator_tag());
+}
+
+template <class In, class Out>
+inline Out unique_copy(In first, In last, Out to)
+{
+    return first == last ? to : UniqueCopy(first, last, to, IteratorCategory(first));
+}
+
 // Drops all but the first of the equal ones in a row; what's behind the end it
 // gives stays as it was.
 template <class It>
 inline It unique(It first, It last)
 {
-    It start = first;
-    for (; first != last; first = start) {
-        if (++start == last)
-            return last;
-        if (*first == *start)
-            break;
+    first = adjacent_find(first, last);
+    return unique_copy(first, last, first);
+}
+
+// the first that isn't less than the value, in a sorted range
+template <class It, class Size>
+inline void Distance(It first, It last, Size &count, random_access_iterator_tag)
+{
+    count += last - first;
+}
+
+template <class It, class Size>
+inline void Distance(It first, It last, Size &count)
+{
+    Distance(first, last, count, IteratorCategory(first));
+}
+
+template <class It, class T, class Size>
+inline It LowerBound(It first, It last, const T &value, Size *)
+{
+    Size count = 0;
+    Distance(first, last, count);
+    for (; 0 < count;) {
+        Size half = count / 2;
+        It middle = first;
+        middle += half;
+        if (*middle < value) {
+            first = ++middle;
+            count -= half + 1;
+        } else
+            count = half;
     }
-    if (first == last)
-        return last;
-    It to = first;
-    for (++start; start != last; ++start)
-        if (!(*first == *start)) {
-            *++to = *start;
-            first = start;
-        }
-    return ++to;
+    return first;
+}
+
+template <class It, class T>
+inline It lower_bound(It first, It last, const T &value)
+{
+    return LowerBound(first, last, value, (ptrdiff_t *)0);
+}
+
+template <class It, class T>
+inline bool binary_search(It first, It last, const T &value)
+{
+    It found = lower_bound(first, last, value);
+    return found != last && !(value < *found);
 }
 
 template <class In, class Out, class Equal>
-inline Out UniqueCopy(In first, In last, Out to, Equal equal)
+inline Out UniqueCopyBy(In first, In last, Out to, Equal equal)
 {
     In kept = first;
     for (*to++ = *kept; ++first != last;)
@@ -120,7 +184,7 @@ template <class It, class Equal>
 inline It unique(It first, It last, Equal equal)
 {
     first = adjacent_find(first, last, equal);
-    return first == last ? last : UniqueCopy(first, last, first, equal);
+    return first == last ? last : UniqueCopyBy(first, last, first, equal);
 }
 
 template <class In, class Out>
@@ -276,10 +340,151 @@ inline void Sort(It first, It last, Size depth, Less less)
     }
 }
 
-template <class T>
-struct SortLess {
-    bool operator()(const T &left, const T &right) const { return left < right; }
-};
+// the same with <
+template <class It, class Size, class T>
+inline void PushHeap(It first, Size hole, Size top, T value)
+{
+    for (Size parent = (hole - 1) / 2; top < hole && *(first + parent) < value; parent = (hole - 1) / 2) {
+        *(first + hole) = *(first + parent);
+        hole = parent;
+    }
+    *(first + hole) = value;
+}
+
+template <class It, class Size, class T>
+inline void AdjustHeap(It first, Size hole, Size count, T value)
+{
+    Size top = hole;
+    Size child = 2 * hole + 2;
+    for (; child < count; child = 2 * child + 2) {
+        if (*(first + child) < *(first + (child - 1)))
+            --child;
+        *(first + hole) = *(first + child);
+        hole = child;
+    }
+    if (child == count) {
+        *(first + hole) = *(first + (child - 1));
+        hole = child - 1;
+    }
+    PushHeap(first, hole, top, value);
+}
+
+template <class It, class Size, class T>
+inline void MakeHeap(It first, It last, Size *, T *)
+{
+    Size count = last - first;
+    for (Size hole = count / 2; 0 < hole;) {
+        --hole;
+        AdjustHeap(first, hole, count, *(first + hole));
+    }
+}
+
+template <class It>
+inline void make_heap(It first, It last)
+{
+    if (2 <= last - first)
+        MakeHeap(first, last, (ptrdiff_t *)0, ValueType(first));
+}
+
+template <class It, class T, class Size>
+inline void PopHeap(It first, It last, It to, T value, Size *)
+{
+    *to = *first;
+    AdjustHeap(first, Size(0), Size(last - first), value);
+}
+
+template <class It, class T>
+inline void PopHeap(It first, It last, T *)
+{
+    PopHeap(first, last - 1, last - 1, *(last - 1), (ptrdiff_t *)0);
+}
+
+template <class It>
+inline void pop_heap(It first, It last)
+{
+    PopHeap(first, last, ValueType(first));
+}
+
+template <class It>
+inline void sort_heap(It first, It last)
+{
+    for (; 1 < last - first; --last)
+        pop_heap(first, last);
+}
+
+template <class It, class T>
+inline void InsertUnguarded(It last, T value)
+{
+    for (It next = last; value < *--next; last = next)
+        *last = *next;
+    *last = value;
+}
+
+template <class It, class T>
+inline void InsertAllUnguarded(It first, It last, T *)
+{
+    for (; first != last; ++first)
+        InsertUnguarded(first, *first);
+}
+
+template <class It, class T>
+inline void InsertionSortTyped(It first, It last, T *)
+{
+    if (first != last)
+        for (It next = first; ++next != last;) {
+            T value = *next;
+            if (!(value < *first))
+                InsertUnguarded(next, value);
+            else {
+                It after = next;
+                copy_backward(first, next, ++after);
+                *first = value;
+            }
+        }
+}
+
+template <class It>
+inline void InsertionSort(It first, It last)
+{
+    InsertionSortTyped(first, last, ValueType(first));
+}
+
+template <class It, class T>
+inline It Partition(It first, It last, T *)
+{
+    It middle = first + (last - first) / 2;
+    if (*middle < *first)
+        iter_swap(first, middle);
+    if (*(last - 1) < *middle)
+        iter_swap(middle, last - 1);
+    if (*middle < *first)
+        iter_swap(first, middle);
+    T value = *middle;
+    for (;; ++first) {
+        for (; *first < value; ++first)
+            ;
+        for (; value < *--last;)
+            ;
+        if (last <= first)
+            return first;
+        iter_swap(first, last);
+    }
+}
+
+template <class It, class Size>
+inline void Sort(It first, It last, Size depth)
+{
+    while (sortedAtOnce < last - first) {
+        if (depth == 0) {
+            make_heap(first, last);
+            sort_heap(first, last);
+            break;
+        }
+        It middle = Partition(first, last, ValueType(first));
+        Sort(first, middle, depth /= 2);
+        first = middle;
+    }
+}
 
 template <class It, class Random, class Distance>
 void RandomShuffle(It first, It last, Random &random, Distance *)
@@ -297,16 +502,16 @@ void random_shuffle(It first, It last, Random &random)
         RandomShuffle(first, last, random, (int *)0);
 }
 
-template <class It, class T>
-inline void SortAll(It first, It last, T *)
-{
-    sort(first, last, SortLess<T>());
-}
-
 template <class It>
 inline void sort(It first, It last)
 {
-    SortAll(first, last, ValueType(first));
+    if (last - first <= sortedAtOnce)
+        InsertionSort(first, last);
+    else {
+        Sort(first, last, last - first);
+        InsertionSort(first, first + sortedAtOnce);
+        InsertAllUnguarded(first + sortedAtOnce, last, ValueType(first));
+    }
 }
 
 template <class It, class Less>

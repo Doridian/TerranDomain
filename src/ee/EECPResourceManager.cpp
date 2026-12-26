@@ -59,22 +59,22 @@ inline U32 Least(U32 a, U32 b) { return a < b ? a : b; }
 // These two were compiled without optimisation.
 #pragma optimize("", off)
 
-// (our name) the path areas nearest to a tile first
+// (our name) the forests nearest to a tile first
 struct NearestAreaSorter {
     NearestAreaSorter(U2DPoint<S32> from) : mFrom(from) {}
     bool operator()(U16 a, U16 b)       // ee:00489dca
     {
         U2DPoint<S32> first(0, 0);
         U2DPoint<S32> second(0, 0);
-        EEAIPathArea *area;
+        EEAIForest *area;
         S32 distance;
         S32 otherDistance;
         bool result = false;
 
-        area = DAT_00917bc8.mPathAreas[a];
+        area = DAT_00917bc8.mForests[a];
         if (area != NULL) {
             first = area->FUN_004113e2(mFrom);
-            area = DAT_00917bc8.mPathAreas[b];
+            area = DAT_00917bc8.mForests[b];
             if (area != NULL) {
                 second = area->FUN_004113e2(mFrom);
                 distance = mFrom.DistanceToSquared(first);
@@ -551,7 +551,7 @@ bool EECPResourceManager::FUN_0048b367(EEComplexUnit *unit)
                         && DAT_00917bc8.FUN_0041e111(unit) != DAT_00917bc8.FUN_0041e111(other))) {
                     result = !FUN_0048c748(resource->mResource);
                     if (result && resource->mResource == kWood) {
-                        EEAIPathArea *forest = DAT_00917bc8.FUN_0042c4d5(resource);
+                        EEAIForest *forest = DAT_00917bc8.FUN_0042c4d5(resource);
 
                         if (forest == NULL || forest->mTiles.Size() < 5)
                             result = false;
@@ -641,8 +641,8 @@ void EECPResourceManager::FUN_0048b778()
     SPEND4(mForests);
     SPEND4(mForests);
     mForests.clear();
-    for (i = 0; i < DAT_00917bc8.GetPathAreaCount(); i++) {
-        EEAIPathArea *area = DAT_00917bc8.GetPathArea(i);
+    for (i = 0; i < DAT_00917bc8.GetForestCount(); i++) {
+        EEAIForest *area = DAT_00917bc8.GetForest(i);
 
         if (area != NULL)
             {
@@ -877,13 +877,13 @@ EEUnit *EECPResourceManager::FUN_0048c060(S32 count, EEUnit *citizen)
     mCivilization->mBuild->GetStart(start);
     if (start.GetX() != kOffTheMap && start.GetY() != kOffTheMap)
         for (i = 0, areas = mForests.size(); i < areas && result == NULL; i++) {
-            EEAIPathArea *area = DAT_00917bc8.GetPathArea(mForests[i]);
+            EEAIForest *area = DAT_00917bc8.GetForest(mForests[i]);
             RTSTileUnit *link;
 
             if (area == NULL)
                 continue;
             if (citizen != NULL) {
-                U16 around = area->mUnknown80;
+                U16 around = area->mContinent;
 
                 if (DAT_00917bc8.FUN_0041e111(citizen) != around)
                     continue;

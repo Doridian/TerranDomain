@@ -208,7 +208,7 @@ public:
     bool FUN_0061fee0(EEComplexUnit *unit, const GE3DPoint &target, bool isAnywhere);   // whether its turrets point there
     void FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPoint &location);  // fires its mField_dc
     void FUN_00620830(EEComplexUnit *unit);                         // ripples on the water
-    EEAIContinent *FUN_00620b3a(EEUnit *unit, EEUnit *other);       // the water next to a unit, other's if it's in some
+    EEAIContinent *FUN_00620b3a(EEUnit *unit, EEUnit *other);       // the land next to a unit, other's if it's on some
     U32 FUN_00620eed();                                             // how many queues of orders its units have
     static void FUN_00620f1e(S32 set, std::vector<EEUnitClass *> &classes); // those in a set
     bool FUN_00620f6b(U32 unitClass);                               // whether both are of the same few

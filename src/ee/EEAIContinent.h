@@ -1,26 +1,51 @@
-// EEAIContinent: land, or water, that hangs together. It isn't decompiled yet:
-// this is only what others need of it.
+// EEAIContinent: land, or water, that hangs together, and what's in it.
+// docs/PATHFINDING.md.
 #ifndef EE_EEAICONTINENT_H
 #define EE_EEAICONTINENT_H
 
-#include "../common/StaticAssert.h"
-#include "../common/Types.h"
-#include "../lle/U2DPoint.h"
 #include "EEAIArea.h"
 
-#include <vector>
+class EEAIPathArea;
+
+// what a continent is (our names)
+enum {
+    kContinentLand = 1,
+    kContinentWater = 2,
+    kContinentCliff = 3,
+    kContinentOutside = 4               // beyond the map's edge
+};
 
 class EEAIContinent : public EEAIArea {
 public:
-    virtual void FUN_004218cb(U16 continent, std::vector<U2DPoint<S32> > &tiles);   // where one gets from it to another
-    virtual void FUN_004220cb(U16 area, std::vector<U2DPoint<S32> > &tiles);        // where one gets to an area of another
-    virtual void Slot34();
+    EEAIContinent();
+    virtual ~EEAIContinent();
+    // the same between its shore and another's, if both have one
+    virtual bool FUN_0041143b(EEAIArea *other, U2DPoint<S32> &tile, U2DPoint<S32> &othersTile);
+    // the tiles of its shore from where there's a way to a path area, or all for 0
+    virtual void FUN_004218cb(U16 area, std::vector<U2DPoint<S32> > &tiles);
+    // the tiles of its shore that are in reach of ships of one of these areas, or all if there's a 0 among them
+    virtual void FUN_004220cb(U16 area, std::vector<U2DPoint<S32> > &tiles);
+    virtual void FUN_00421946(std::vector<U16> &areas, std::vector<U2DPoint<S32> > &tiles);
 
-    U16 GetNumber() const { return mNumber; }
+    U16 GetNumber() const { return mNumber; }                   // (our name)
 
-    std::vector<U2DPoint<S32> > mUnknown68;     // 68  its shore?
-    unsigned char mUnknown78[0x60];
-    unsigned char mKind;                        // d8  1 land, 2 water, 3 neither: a transport ship at 2 asks for the land beside it (0060a15b), at 1 for water between
+    void FUN_00421657(U16 area);                                // one more path area
+    EEAIPathArea *FUN_0042186b(const U2DPoint<S32> &tile);      // its path area that a tile is in, or NULL
+    void FUN_0042210b(U16 area);                                // one less
+    void FUN_0042217c(bool isUnique);                           // sorts its shore
+    void FUN_0042c31b(S32 chokePoint);                          // one more choke point
+    void FUN_0042c361(U16 forest);                              // and forest
+    void FUN_0042c3aa(U16 hill);                                // and hill
+    void FUN_0042c3f3(U16 forest);                              // one forest less
+
+    std::vector<U2DPoint<S32> > mShore;         // 68  its tiles beside another continent (our name)
+    std::vector<S32> mChokePoints;              // 78  these are numbers in EEAIContinentManager's lists, in order (our names)
+    std::vector<U16> mForests;                  // 88
+    std::vector<U16> mAreas;                    // 98
+    std::vector<U16> mHills;                    // a8
+    std::vector<U16> mUnknownb8;                // b8
+    std::vector<U16> mUnknownc8;                // c8
+    unsigned char mKind;                        // d8  kContinentLand and so on
     U16 mNumber;                                // da
 };
 

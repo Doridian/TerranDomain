@@ -127,8 +127,8 @@ DIFFTEST(ClassWaterBeside, "EEUnitClass::FUN_00620b3a")
     t.Function(find);
     sTest = &t;
     sClassVirtuals[0x44 / 4] = (U32)FindTiles;
-    Replace(0x42c49a, ContinentOfUnit);
-    Replace(0x41c537, ContinentOfTile);
+    Replace(t, "EEAIContinentManager::FUN_0042c49a", ContinentOfUnit);
+    Replace(t, "EEAIContinentManager::FUN_0041c537", ContinentOfTile);
     while (t.Case(20000)) {
         S32 i;
         MakeWorld(t);

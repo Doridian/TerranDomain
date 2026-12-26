@@ -1,6 +1,5 @@
 // EEAIPathSubSector: a node of the path finding's graph: tiles that hang together
-// within a square of the map (EEAIPathSector). docs/PATHFINDING.md. It isn't decompiled
-// yet: this is only what units, groups and the search over the graph need of it.
+// within a square of the map (EEAIPathSector). docs/PATHFINDING.md.
 #ifndef EE_EEAIPATHSUBSECTOR_H
 #define EE_EEAIPATHSUBSECTOR_H
 
@@ -9,6 +8,7 @@
 #include "../lle/U2DPoint.h"
 #include "../lle/U2DSparseArray.h"
 
+#include <algorithm>
 #include <map>
 #include <vector>
 
@@ -26,7 +26,10 @@ typedef std::pair<EEAIPathSubSector *, EEAIPathSubSector *> SubSectorPair;     /
 
 class EEAIPathSubSector : public AStarGraphableObjectBase {
 public:
+    EEAIPathSubSector();
     virtual ~EEAIPathSubSector();
+
+    bool Contains(const U2DPoint<S32> &tile) const { return mTiles.Contains(tile); }    // (our name)
 
     // whether it's a neighbour
     bool FUN_0041e7c3(EEAIPathSubSector *other) const
@@ -44,9 +47,9 @@ public:
     std::vector<EEAIPathSubSector *> mNeighbours;   // 2c
     U2DPoint<S32> mCenter;                          // 3c  one of its tiles
     EEAIPathSector *mSector;                        // 44
-    unsigned char mUnknown48[4];
-    U16 mUnknown4c;                                 // 4c
-    U16 mUnknown4e;                                 // 4e
+    S32 mTileCount;                                 // 48
+    U16 mContinent;                                 // 4c  its number
+    U16 mArea;                                      // 4e  the id of its path area
     U16 mID;                                        // 50
     U32 mKind;                                      // 54
     U32 mPlayer;                                    // 58  whose building it's under

@@ -18,6 +18,9 @@ namespace std {
 // what the library calls when its checks fail: a file, a line and the condition
 extern __declspec(dllimport) void (*gPointerToAssertFunction)(const char *, unsigned long, const char *);
 
+struct forward_iterator_tag {};
+struct random_access_iterator_tag {};
+
 // empty, but a container has it as its first member, a byte
 template <class T>
 class allocator {

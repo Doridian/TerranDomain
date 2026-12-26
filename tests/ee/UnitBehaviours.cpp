@@ -770,8 +770,8 @@ DIFFTEST(CitizenResource, "EEUCBasicCitizen::FUN_005fef27")
     continents->mHeight = kSize;
     Watch(t, "EEUnit::FUN_00616255", "uiibb:b");
     Watch(t, "EEUnit::FUN_00545a2a", "u:d");
-    Watch(0x4256be, "gets to", "uii:b");
-    Watch(0x425f16, "area", "t:o");
+    Watch(t, "EEAIContinentManager::FUN_004256be", "uii:b");
+    Watch(t, "EEAIContinentManager::FUN_00425f16", "t:o");
     Watch(t, "EEUCBasicCitizen::FUN_005ff7ef", "uiiiiL:v");
     Watch(t, "EEUCBasicCitizen::FUN_005ffe43", "uu:b");
     while (t.Case(30000)) {
@@ -994,12 +994,12 @@ DIFFTEST(TransportMeets, "EEUCTransport::FUN_00609869")
     sTest = &t;
     t.Find("DAT_00917bc8", continents);
     continents->mUnknownfc = sConnected;
-    continents->mUnknown124 = 2;
+    continents->mContinentCount = 2;
     sContinentVirtuals.Fill(Shore);
-    Replace(0x41c537, ContinentOf);
+    Replace(t, "EEAIContinentManager::FUN_0041c537", ContinentOf);
     Replace(t, "FUN_0060979a", Nearer);
-    Watch(0x425f9f, "area", "ti:r");
-    Watch(0x4264bc, "beside", "iis:b");
+    Watch(t, "EEAIContinentManager::FUN_00425f9f", "ti:r");
+    Watch(t, "EEAIContinentManager::FUN_004264bc", "iis:b");
     Watch(t, "FUN_006096df", "_uttbT:v");
     Watch(t, "EEUCTransport::FUN_00609c7b", "utttbT:f");
     while (t.Case(60000)) {

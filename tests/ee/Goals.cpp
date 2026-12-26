@@ -6,7 +6,7 @@
 #include "SmallWorld.h"
 
 #define private public
-#include "../../src/ee/EEAIPathArea.h"
+#include "../../src/ee/EEAIForest.h"
 #include "../../src/ee/EEActiveGroup.h"
 #include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEEvent.h"
@@ -411,7 +411,7 @@ DIFFTEST(GatherToStorage, "EEUGGather::FUN_00610a3d")
 }
 
 static Made<EEAIPathSubSector> sSectors[3];
-static Made<EEAIPathArea> sAreas[3];
+static Made<EEAIForest> sAreas[3];
 
 static EEAIPathSubSector *__fastcall SectorOf(EEAIContinentManager *, int, U32 x, U32 y)
 {
@@ -460,8 +460,8 @@ DIFFTEST(GatherWaitingArea, "EEUGGather::FUN_0060fe7e")
     bool (EEUGGather::*find)(EEComplexUnit *);
     t.Function(find);
     Replace(0x00636734, TilesAround);
-    Replace(0x0042c52f, SectorOf);
-    Replace(0x00425fd4, RegionOf);
+    Replace(t, "EEAIContinentManager::FUN_0042c52f", SectorOf);
+    Replace(t, "EEAIContinentManager::FUN_00425fd4", RegionOf);
     Replace(t, "EEAIPathSubSector::FUN_0041e7c3", IsNeighbour);
     Replace(t, "EEUnitClass::FUN_0061e60c", WhereItCanGo);
     Replace(0x0062bfca, CanStand);
@@ -485,11 +485,11 @@ static bool IsReachable(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location
     return sRun->OneIn(3);
 }
 
-static EEAIPathArea *__fastcall AreaOf(EEAIContinentManager *, int, const U2DPoint<S32> &tile)
+static EEAIForest *__fastcall AreaOf(EEAIContinentManager *, int, const U2DPoint<S32> &tile)
 {
     PutTile(tile);
     S32 area = (tile.GetX() + 2 * tile.GetY()) & 3;
-    return area == 3 ? NULL : (EEAIPathArea *)sAreas[area];
+    return area == 3 ? NULL : (EEAIForest *)sAreas[area];
 }
 
 static void __fastcall Line(const U2DPoint<S32> *from, int, const U2DPoint<S32> &to, float width,
@@ -524,23 +524,23 @@ static bool __fastcall CanReach(EEUCBasicCitizen *citizen, int, EEComplexUnit *u
 DIFFTEST(GatherToResource, "EEUGGather::FUN_006106f9")
 {
     void (EEUGGather::*go)(EEComplexUnit *);
-    static EEAIPathArea *areas[3];
+    static EEAIForest *areas[3];
     t.Function(go);
     ReplaceOrders(t);
     Replace(0x0063286b, IsReachable);
-    Replace(0x00425cc3, AreaOf);
+    Replace(t, "EEAIContinentManager::FUN_00425cc3", AreaOf);
     Replace(0x004ea51e, Line);
     Replace(t, "EEUnit::FUN_00616255", CanGather);
     Replace(t, "EEUCBasicCitizen::FUN_005ffe43", CanReach);
-    ((EEAIPathArea ***)&DAT_00917bc8.mPathAreas)[1] = areas;
-    ((EEAIPathArea ***)&DAT_00917bc8.mPathAreas)[2] = areas + 3;
+    ((EEAIForest ***)&DAT_00917bc8.mForests)[1] = areas;
+    ((EEAIForest ***)&DAT_00917bc8.mForests)[2] = areas + 3;
     while (t.Case(20000)) {
         MakeGather(t);
         S32 i;
         for (i = 0; i < 3; i++) {
             sAreas[i]->mNumber = (U16)i;
             ((S32 *)&sAreas[i]->mTiles)[6] = t.Random(1, 4);     // how many tiles it has
-            areas[i] = t.OneIn(8) ? NULL : (EEAIPathArea *)sAreas[i];
+            areas[i] = t.OneIn(8) ? NULL : (EEAIForest *)sAreas[i];
         }
         for (i = 0; i < kThings; i++) {
             if (t.OneIn(2))
@@ -558,8 +558,8 @@ DIFFTEST(GatherToResource, "EEUGGather::FUN_006106f9")
         (sGather->*go)(sThings[0]);
         PutGather();
     }
-    ((U32 *)&DAT_00917bc8.mPathAreas)[1] = 0;
-    ((U32 *)&DAT_00917bc8.mPathAreas)[2] = 0;
+    ((U32 *)&DAT_00917bc8.mForests)[1] = 0;
+    ((U32 *)&DAT_00917bc8.mForests)[2] = 0;
 }
 
 static bool __fastcall YesOrNo(EEUnitGoal *, int, EEComplexUnit *unit)
@@ -735,7 +735,7 @@ DIFFTEST(GatherTriggers, "EEUGGather::FUN_0062871e")
     Replace(t, "EEUGGather::FUN_00610e56", HasRoom);
     Replace(t, "EEUnitGoal::FUN_0062871e", HasRoom);
     Replace(0x00637f5a, IsWallBetween);
-    Replace(0x00412f4c, AreaNumber);
+    Replace(t, "EEAIContinentManager::FUN_00412f4c", AreaNumber);
     Replace(t, "EEUCBasicCitizen::FUN_005ffe43", CanReach);
     Replace(0x00635924, PathCost);
     while (t.Case(20000)) {

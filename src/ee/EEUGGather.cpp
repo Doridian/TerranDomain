@@ -257,7 +257,7 @@ bool EEUGGather::FUN_0060fe7e(EEComplexUnit *unit)
     std::sort(tiles.begin(), tiles.end(), farther);
     EEAIPathSubSector *sector = DAT_00917bc8.FUN_0042c52f(mResourceTarget->GetTileX(), mResourceTarget->GetTileY());
     while (!result && !tiles.empty()) {
-        EEAIPathSubSector *other = DAT_00917bc8.FUN_0042c52f(tiles.back());
+        EEAIPathSubSector *other = DAT_00917bc8.GetSubSectorAt(tiles.back());
         if (other == sector) {
             result = true;
         } else {
@@ -306,8 +306,8 @@ bool EEUGGather::FUN_0060fe7e(EEComplexUnit *unit)
 Farther_0060f5ea::Farther_0060f5ea(EEComplexUnit *unit, const U2DPoint<S32> &tile) : mTile(tile)
 {
     mUnit = unit;
-    EEAIPathArea *area = DAT_00917bc8.FUN_00425cc3(tile);
-    mUnknown10 = area != NULL ? area->mNumber : 0;
+    EEAIForest *forest = DAT_00917bc8.FUN_00425cc3(tile);
+    mUnknown10 = forest != NULL ? forest->mNumber : 0;
     mLocation.SetXY(unit->mModel.GetLocation().GetX(), unit->mModel.GetLocation().GetY());
 }
 
@@ -498,8 +498,8 @@ void EEUGGather::FUN_006106f9(EEComplexUnit *unit)
     if (mResourceTarget->mResource == 3 && !FUN_0063286b(unit, mResourceTarget, location)) {
         // the way to the tree is blocked: another of its forest that is on the way
         U16 number = DAT_00917bc8.FUN_006129b1(U2DPoint<S32>(mResourceTarget->GetTileX(), mResourceTarget->GetTileY()));
-        EEAIPathArea *area = DAT_00917bc8.mPathAreas[number];
-        if (area != NULL && area->mTiles.Size() > 1) {
+        EEAIForest *forest = DAT_00917bc8.mForests[number];
+        if (forest != NULL && forest->mTiles.Size() > 1) {
             center.SetX(mResourceTarget->mTileX);
             center.SetY(mResourceTarget->mTileY);
             FUN_00636262(center, unit->mUpgrade->GetLineOfSight(), units);

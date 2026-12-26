@@ -843,7 +843,7 @@ DIFFTEST(ComplexUnitNearlyThere, "EEComplexUnit::FUN_005f0844")
     Replace(t, "EEPathManager::FUN_004a151c", YesOrNo);
     Replace(t, "EEPathManager::FUN_004a14ce", YesOrNo);
     Replace(0x004612ce, SectorOfUnit);
-    Replace(0x00425fd4, SectorOfTile);
+    Replace(t, "EEAIContinentManager::FUN_00425fd4", SectorOfTile);
     while (t.Case(40000)) {
         S32 i;
         MakeWorld(t);

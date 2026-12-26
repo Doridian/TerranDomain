@@ -677,19 +677,19 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
 
 void EEUnit::FUN_00617841(EEUnit *by)
 {
-    EEAIPathArea *area = DAT_00917bc8.FUN_0042c4d5(this);
+    EEAIForest *forest = DAT_00917bc8.FUN_0042c4d5(this);
     S32 least = 3;
     S32 most = 3;
-    if (area != NULL && area->mUnknown7c <= gPhysicsThread->mTime && area->mTiles.Size() > 1) {
+    if (forest != NULL && forest->mUnknown7c <= gPhysicsThread->mTime && forest->mTiles.Size() > 1) {
         if (by != NULL && (by->mClass->mClassType == 6 || by->mClass->mClassType == 22)) {
             least = gPhysicsThread->FUN_005531c2(0, 2);
             most = gPhysicsThread->FUN_005531c2(1, 2);
         }
         U2DPoint<S32> tile;
         tile.SetXY(mTileX, mTileY);
-        area->FUN_0042c935(tile, least, most);
+        forest->FUN_0042c935(tile, least, most);
         U32 now = gPhysicsThread->mTime;
-        area->mUnknown7c = now + gPhysicsThread->FUN_005531c2(125000, 275000);
+        forest->mUnknown7c = now + gPhysicsThread->FUN_005531c2(125000, 275000);
     }
 }
 

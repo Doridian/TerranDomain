@@ -4,7 +4,9 @@
 
 #include "../../src/common/Types.h"
 #include "../../src/lle/GE3DPoint.h"
+#include "../../src/lle/U2DConvexHull.h"
 #include "../../src/ee/EEAirTrafficControl.h"
+#include "../../src/ee/EEAIContinentManager.h"
 #include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEComplexUnit.h"
 #include "../../src/ee/EEGraphicObject.h"
@@ -55,7 +57,25 @@ typedef std::pair<const U32, EEPathManager::DestinationCounts *> UnitCountsPair;
 typedef std::tree<U32, UnitCountsPair, std::less<U32>, std::allocator<UnitCountsPair> > UnitCountsTree;
 template class std::tree<U32, UnitCountsPair, std::less<U32>, std::allocator<UnitCountsPair> >;
 void UnitCountsTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+typedef std::pair<const U32, EEAIArea *> AreaByIDPair;
+typedef std::tree<U32, AreaByIDPair, std::less<U32>, std::allocator<AreaByIDPair> > AreaByIDTree;
+template class std::tree<U32, AreaByIDPair, std::less<U32>, std::allocator<AreaByIDPair> >;
+void AreaByIDTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+typedef std::pair<const U16, std::vector<U2DPoint<S32> > > ChangedTilesPair;
+typedef std::tree<U16, ChangedTilesPair, std::less<U16>, std::allocator<ChangedTilesPair> > ChangedTilesTree;
+template class std::tree<U16, ChangedTilesPair, std::less<U16>, std::allocator<ChangedTilesPair> >;
+void ChangedTilesTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+// the rows of a hull
+typedef std::pair<const S32, std::pair<S32, S32> > RowPair;
+typedef std::tree<S32, RowPair, std::less<S32>, std::allocator<RowPair> > RowTree;
+template class std::tree<S32, RowPair, std::less<S32>, std::allocator<RowPair> >;
+void RowTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<EEAIPathSubSector *>;
+template class std::vector<EEAIChokePoint *>;
+template class std::vector<U2DGrahamsAlgorithm<S32>::IndexedPoint>;
 template class std::vector<std::pair<UnitDestination_004a41ab, U32> >;
 template class std::vector<EEPlayer *>;
 template class std::vector<EEComplexUnit *>;

@@ -225,6 +225,38 @@ tree<K, V, Compare, Allocator> &tree<K, V, Compare, Allocator>::operator=(const 
 #define KEY(node) (*(const K *)&(node)->mValue)
 
 template <class K, class V, class Compare, class Allocator>
+tree<K, V, Compare, Allocator>::Node *tree<K, V, Compare, Allocator>::LowerBound(const K &key) const
+{
+    Node *found = mHead;
+    Node *node = mHead->mParent;
+    while (!node->mIsNil) {
+        if (mCompare(KEY(node), key)) {
+            node = node->mRight;
+        } else {
+            found = node;
+            node = node->mLeft;
+        }
+    }
+    return found;
+}
+
+template <class K, class V, class Compare, class Allocator>
+tree<K, V, Compare, Allocator>::Node *tree<K, V, Compare, Allocator>::UpperBound(const K &key) const
+{
+    Node *found = mHead;
+    Node *node = mHead->mParent;
+    while (!node->mIsNil) {
+        if (mCompare(key, KEY(node))) {
+            found = node;
+            node = node->mLeft;
+        } else {
+            node = node->mRight;
+        }
+    }
+    return found;
+}
+
+template <class K, class V, class Compare, class Allocator>
 tree<K, V, Compare, Allocator>::iterator tree<K, V, Compare, Allocator>::find(const K &key) const
 {
     Node *found = mHead;

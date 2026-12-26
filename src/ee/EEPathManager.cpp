@@ -134,7 +134,7 @@ void EEPathManager::FUN_004a0c9c()
 void EEPathManager::FUN_004a0ce8(GraphMachine *machine, const U2DPoint<S32> &from, const U2DPoint<S32> &to)
 {
     std::deque<UnitDestination_004a41ab>::iterator last;
-    EEAIPathSubSector *subSector = DAT_00917bc8.FUN_0042c52f(to);
+    EEAIPathSubSector *subSector = DAT_00917bc8.GetSubSectorAt(to);
     S32 distance = from.DistanceTo(to);
     U32 since = gPhysicsThread != NULL ? gPhysicsThread->GetTime() : 0;
     if (since > 4000)
@@ -430,11 +430,11 @@ bool EEPathManager::FUN_004a1681(EEComplexUnit *unit, const U2DPoint<S32> &from,
 
     FUN_004a668a(EEWorld::DAT_00918300.GetMap(), start);
     startTile = start;
-    EEAIPathSubSector *startSubSector = DAT_00917bc8.FUN_0042c52f(start);
+    EEAIPathSubSector *startSubSector = DAT_00917bc8.GetSubSectorAt(start);
     start = startSubSector->mSector->mPlace;
     FUN_004a668a(EEWorld::DAT_00918300.GetMap(), end);
     endTile = end;
-    EEAIPathSubSector *endSubSector = DAT_00917bc8.FUN_0042c52f(end);
+    EEAIPathSubSector *endSubSector = DAT_00917bc8.GetSubSectorAt(end);
     end = endSubSector->mSector->mPlace;
 
     goal.FUN_0041e704(unit);

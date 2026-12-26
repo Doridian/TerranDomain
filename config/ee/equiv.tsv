@@ -8,6 +8,10 @@
 00405de2	EEAWonNet::FUN_0040164c	read	inlining: the original calls the iterator's operator+ where it reads the selected game, ours has it inline; with four more inline calls behind it only two stores of 0 differ (and with 0, or from a register)
 0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
 0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
+004112a0	EEAIArea::FUN_004112a0	tested	inlining: the original calls the constructor of U2DPoint from two coordinates for the first corner, ours has it inline; registers and stack slots with it
+004115eb	EEAIArea::FUN_004115eb	tested	inlining: the original has the map's constructor inline and calls what it calls (00506766, 0042ed95), ours calls the map's
+0041181f	FUN_00488b73(const U2DRectangle<long> &, std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> > &, const IsOnTiles &, bool)	read	two stack slots change places, as in 00488b73
+004119bd	FUN_00488b73(const U2DRectangle<long> &, std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> > &, const IsInHull &, bool)	read	as 0041181f
 004124e9	EEAIAStarBoundedPathGoal::FUN_0041ce5f	tested	the stack slots of x and y change places. Whole searches in random rectangles
 00412fe7	EEAIPathGoalModifierSea::FUN_00414b77	tested	registers and stack slots: the cost, the reach and a ship are kept elsewhere. Random ships on a small map
 004136b9	EEAIBPGModifierSea::FUN_00414b77	tested	as 00412fe7
@@ -26,6 +30,16 @@
 00420030	EEAIAStarStorage::FUN_00420030	tested	registers in the first lines, and stack slots of the loops
 00420259	EEAIAStarStorage::FUN_00414cae	tested	one load is two instructions earlier
 00420385	EEAIAStarStorage::FUN_00420385	tested	registers: the node and the place in the list for each other
+00421946	EEAIContinent::FUN_00421946	tested	inlining: other calls of vector's members are inline in the eight looks at the neighbours; registers and stack slots with it
+0042217c	EEAIContinent::FUN_0042217c	tested	stack slots of the iterators
+00422b4d	EEAIContinentManager::EEAIContinentManager	tested	inlining: the original calls the constructor of tree_base (00506766) for the two maps, ours has it inline
+004256be	EEAIContinentManager::FUN_004256be	tested	inlining: U2DPoint's constructor is a call in the original, which keeps the addresses of the unit's tile for it; the result is in memory there, in a register in ours
+00425834	EEAIContinentManager::FUN_00425834	tested	registers: this and the continent for each other; two stack slots change places
+004258f9	EEAIContinentManager::FUN_004258f9	tested	stack slots
+00426168	EEAIContinentManager::FUN_00426168	tested	layout: the comparison with the kind is there twice in ours, for each way to it
+004262ff	EEAIContinentManager::FUN_004262ff	tested	inlining: of the seven reads of the list the sixth has begin() inline in the original, in ours the seventh
+0042ca9d	EEAIForest::FUN_0042ca9d	tested	inlining: the original has the map's constructor inline and calls what it calls (00506766, 0041c366), ours calls the map's
+0042e9de	EEAIPathSubSector::FUN_0042e9de	tested	registers: the gate and the zero for each other
 0042f7a5	EEComputerPlayer::FUN_0042f7a5	read	registers: the player and the world are in esi and edi for each other, and the player's number goes through edx in the original, ecx in ours; otherwise the same instructions. Run by the replays
 0042f912	EEComputerPlayer::FUN_0042f912	read	registers and stack slots: a zero stays in edi through the first branch in the original, and the last two loops over a vector whose elements nothing uses call vector_iterator's operator+, which ours has inline; same tests, in the same order, and the same tasks. Run by the replays
 00430b98	EEComputerPlayer::FUN_00430b98	read	inlining: the original calls vector_iterator's operator+ for the last of the three reads of mAreas[i], ours has it inline, and with it another frame size; otherwise the same instructions. Run by the replays

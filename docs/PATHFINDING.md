@@ -136,9 +136,37 @@ that are connected inside it. A subsector knows its neighbours, its centre
 The last line looks like a slip (0042434f; BUGS.md): the size keeps its initial
 value, so the biggest maps have the most sectors, by far.
 
-Beside it, every tile has a *path area*, the number of the connected land or
-water it's in (00423e3f), and a continent. Two tiles in different areas have no
-way between them.
+Beside it, every tile has a *continent* and a *path area*. Two tiles in different
+path areas have no way between them.
+
+`EEAIContinentManager` (00917bc8) holds all of it, in lists by number, 0 unused:
+
+| what | where | |
+| --- | --- | --- |
+| continents (`EEAIContinent`) | +0x3c | connected tiles of one kind (+0xd8), decided by the terrain alone (00419b8a): 1 land, shallow water included, 2 deep water, 3 cliffs, 4 the edge of the map |
+| sectors | +0x4c | with their subsectors, continents and path areas |
+| subsectors | +0x5c | the graph's nodes. Ids are given back and used again (00425e8d) |
+| forests, hills, choke points | +0x6c, +0x8c, +0x9c | each lies on a continent, which knows their numbers |
+| path areas (`EEAIPathArea`) | +0x7c | what is connected once buildings are counted (00423e3f). Ids are used again too (00425ece). Each has the number of the area that ships (+0x84) and that land units (+0x86) can reach from it |
+| rectangles | +0xac | rectangles of tiles, with how many are land and water |
+
+A tile's continent and subsector are in two tables, `x * width + y` (+0xf4, +0xf8).
+While those aren't there the tile's sector is searched instead (00425c50,
+0042602d). +0xfc says for each two continents whether they touch.
+
+The questions the rest of the game asks:
+
+| | |
+| --- | --- |
+| 00412f4c, 0041c537 | a tile's continent |
+| 0042c52f, 00425f16 | its subsector, its path area. If the subsector has +0x5c set, the sector is searched for the area |
+| 004256be | can this unit get there: the same continent, or a unit that flies, or a ship and the same water (00425f9f). For a land unit this doesn't ask about path areas, so a walled place counts as reachable |
+| 004258f9 | the nearest land beside this water |
+| 004262ff, 004264bc | is a tile in or beside a continent |
+| 00421946 | the shore that ships of some areas can reach |
+| 0042e9de | does a gate let a player through |
+
+What builds and changes them isn't decompiled yet: 004230c6-00425219 and 00426577-00428dfd.
 
 The search costs 10 for a straight step, 14 for a diagonal one and 1 between
 subsectors of one sector, whatever the
@@ -255,7 +283,8 @@ to bring it onto the new path:
 
 1. 004a2214 should cut off what lies behind it: it looks for the unit's tile in the path. **It
    never finds it**, because the comparison is inside the rounding: `floor(y == tile)`, and a
-   path's places are in the middle of tiles.
+   path's places are in the middle of tiles. A test puts a unit on its path 20000 times, and nothing is cut
+   (`make difftest`, 004a2214); the turning back itself hasn't been recorded in the game.
 2. If the unit still has waypoints and the path is longer than 4, a search of 50 nodes
    goes from where it is to the 10th place of the path, in a box of 26 tiles. If it gets
    there, it takes the place of the path's first steps. If not, the unit gets the path as it is.

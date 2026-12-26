@@ -45,7 +45,7 @@ public:
     bool FUN_0046efcf();                        // whether it only marks a place: 223 or 260
     virtual bool FUN_006167c7(EEUnit *other);                      // whether other may stand where it stands
     virtual S32 FUN_00616808(U32 parts);                           // a checksum of parts of it
-    // the tile within distance of it that is on land or water as isLand says
+    // a tile within distance of it that is on land if isLand (false finds none: no continent is of kind 0)
     virtual U2DPoint<S32> FUN_00616a49(bool isLand, S32 distance);
     virtual EEGraphicObject *FUN_006178fb();
     virtual bool FUN_005f3487();

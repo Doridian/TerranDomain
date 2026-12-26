@@ -105,10 +105,14 @@ static void MakeThings(Test &t)
     sTest = &t;
     sTable[0x54 / 4] = (void *)Flies;
     sTable[0x28 / 4] = (void *)CanEnter;
-    Replace(0x0041e111, (void *)AreaOfUnit);
-    Replace(0x00425f16, (void *)AreaOfTile);
-    Replace(0x0042c52f, (void *)SubSectorOfTile);
-    void (*goTheWay)();                     // written, so this side's
+    void (*function)();                     // written, so this side's
+    t.Find("EEAIContinentManager::FUN_0041e111", function);
+    Replace((U32)function, (void *)AreaOfUnit);
+    t.Find("EEAIContinentManager::FUN_00425f16", function);
+    Replace((U32)function, (void *)AreaOfTile);
+    t.Find("EEAIContinentManager::FUN_0042c52f", function);
+    Replace((U32)function, (void *)SubSectorOfTile);
+    void (*goTheWay)();
     t.Find("EEComplexUnit::FUN_005edf6b", goTheWay);
     Replace((U32)goTheWay, (void *)GoTheWay);
     DAT_00917bc8.mWidth = kSize - 2;
