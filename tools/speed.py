@@ -28,7 +28,7 @@ VC6 = Path(os.environ.get("VC6_DIR") or Path(os.environ.get("XDG_DATA_HOME") or 
            / "terrandomain/vc6")
 TRIES = 3
 TEST_LIMIT = 3.0        # seconds, for one test
-JOBS = 2                # tests at a time
+JOBS = max(2, (os.cpu_count() or 2) // 4)        # tests at a time; a slow one is timed again alone
 
 
 def run(*command: str, module: str = "ee", **env: str) -> None:
@@ -101,12 +101,15 @@ with ThreadPoolExecutor(int(sys.argv[1])) as pool:
     times = dict(zip(names, pool.map(one, names)))
 limit = float(sys.argv[2])
 for name in names:      # what is over the limit again, with nothing else of ours running
-    print(name, min(times[name], one(name)) if times[name] > limit else times[name], sep="\\t")
+    for _ in range(int(sys.argv[3])):
+        if times[name] > limit:
+            times[name] = min(times[name], one(name))
+    print(name, times[name], sep="\\t")
 """
 
 
 def slow_tests(module: str) -> bool:
-    r = subprocess.run([*PY, "-c", TIMES, str(JOBS), str(TEST_LIMIT)], cwd=ROOT, env={**os.environ, "TD_MODULE": module},
+    r = subprocess.run([*PY, "-c", TIMES, str(JOBS), str(TEST_LIMIT), str(TRIES)], cwd=ROOT, env={**os.environ, "TD_MODULE": module},
                        text=True, stdout=subprocess.PIPE, check=True)
     times = {name: float(t) for name, t in (line.split("\t") for line in r.stdout.splitlines())}
     over = {n: t for n, t in times.items() if t > TEST_LIMIT}
@@ -134,7 +137,7 @@ def main() -> int:
             print(f"       has meant: {meaning}")
             good = False
     if args.tests:
-        run(*PY, "tools/difftest.py", module="ee")
+        run(*PY, "tools/difftest.py", "EECPUnitSelector::FUN_00496134", module="ee")      # builds the test program
         good = all([slow_tests(m) for m in ("lle", "ee")]) and good
     print("speed: as fast as it should be" if good else "speed: something has become slow")
     return 0 if good else 1

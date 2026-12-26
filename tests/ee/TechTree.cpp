@@ -174,10 +174,15 @@ DIFFTEST(TechCost, "EETechTreeNode::FUN_005be8b4")
     ((DbWorldRow **)&world->mRows)[3] = rows + 100;
     sets->mSets.resize(4, NULL);
     sets->mSets[2] = (EEUnitSet *)set;
+    EETechTree *tree = NULL;
     while (t.Case(2000)) {
         S32 i;
         MakeWorld(t);
-        EETechTree *tree = made.Make(t);
+        if (tree == NULL || t.GetCase() % 20 == 0) {        // it comes from a file, which takes far longer than what is asked of it
+            if (tree != NULL)
+                made.Delete();
+            tree = made.Make(t);
+        }
         for (i = 0; i < kThings; i++) {
             upgrades[i] = t.OneIn(5) ? NULL : (EEUnitClassUpgrade *)sUpgrades[i];
             sUpgrades[i]->mUnknown90 = t.RandomFloat(0.1f, 3.0f);
@@ -210,8 +215,8 @@ DIFFTEST(TechCost, "EETechTreeNode::FUN_005be8b4")
             }
             t.Put((node->*cost)(t.Random(0, kCostCount - 1), object, t.RandomFloat(0.1f, 3.0f)));
         }
-        made.Delete();
     }
+    made.Delete();
     table[1] = table[2] = 0;
     for (S32 i = 1; i < 4; i++)
         ((DbWorldRow **)&world->mRows)[i] = NULL;

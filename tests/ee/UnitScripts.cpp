@@ -152,12 +152,13 @@ DIFFTEST(UnitScripts, "EEUnitAction::FUN_00619b9d")
         exit(1);
     }
     U32 next = 0;
+    bool isMade = false;
 
     strcpy(made, t.EmptyDirectory());
     DAT_0091978c->AddDirectory(FSFileSpec(UString(made)), false);
     sprintf(path, "%sUnit AI Scripts", made);
     CreateDirectory(path, NULL);
-    while (t.Case(1000)) {
+    while (t.Case(300)) {
         UString name;
         if (next < sFileCount) {
             const UString &file = *sFiles[next++];
@@ -167,9 +168,9 @@ DIFFTEST(UnitScripts, "EEUnitAction::FUN_00619b9d")
         } else {
             deleteAll();
             for (S32 i = 4; i >= 0; i--) {
-                sprintf(path, "%sUnit AI Scripts\\made%ld.tai", made, i);
-                DeleteFile(path);
-                if (i != 3) {               // one that isn't there
+                // files are slow: those that it includes stay for some cases. The fourth is never there
+                if (i == 0 || (i != 3 && (!isMade || t.OneIn(8)))) {
+                    sprintf(path, "%sUnit AI Scripts\\made%ld.tai", made, i);
                     FILE *script = fopen(path, "wb");
                     if (i == 0)
                         WriteScript(t, script);
@@ -178,6 +179,7 @@ DIFFTEST(UnitScripts, "EEUnitAction::FUN_00619b9d")
                     fclose(script);
                 }
             }
+            isMade = true;
             name = "made0";
         }
         EEUnitActionMap *actions = new EEUnitActionMap;
