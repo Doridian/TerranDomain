@@ -43,6 +43,7 @@
 004c0fbb	func	??0EEMImproveUnit@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c0fee	func	??0EEMZoomInfo@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c1027	func	??0EEMSetUnitBehavior@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
+004c16c5	func	??RNearer_004c16c5@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMBuildUnit::Execute calls
 004c203d	func	??0EEUGAttackGround@@QAE@ABVGE3DPoint@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 004c51b3	func	??0EEMFullPlayerInformation@@QAE@ABVEEPlayerOptions@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 004c523d	func	??0EEMPlayerSlotInfo@@QAE@EEABVUWideString@@E@Z	stores the class's vtable in a new object, and its fields from the arguments

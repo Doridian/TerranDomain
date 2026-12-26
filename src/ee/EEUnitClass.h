@@ -172,6 +172,7 @@ public:
 
     EEGraphicEffect *GetField_250() const { return mField_250; }
     S32 GetTech() const { return mTech; }
+    void FUN_0061efd9(EEUnit *granary, EEPlayer *player);   // puts farms around it where there are none
     bool FUN_00620f6b(U32 unitClass);           // whether a rally point for that class is for this one, too
     U32 GetIndex() const { return mIndex; }
     bool GetIsBelow() const                                         // whether its units are under water

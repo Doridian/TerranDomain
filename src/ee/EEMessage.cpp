@@ -958,6 +958,7 @@ void EEMBuildUnit::Execute()
     EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
     EESelectedGroup *selection = player->mSelection;
     S32 distance = 1;
+    EEComplexUnit *farm;
 
     if (selection->FUN_004039d7() != NULL) {
         EEActiveGroup *group = new EEActiveGroup(player);
@@ -971,7 +972,6 @@ void EEMBuildUnit::Execute()
                 && FUN_00638d2a(player, unitClass, (S32)mPoint.GetX(), (S32)mPoint.GetY(), NULL, true)) {
                 EEUnit *building = FUN_0062ef8a(player, unitClass, (S32)mPoint.GetX(), (S32)mPoint.GetY());
                 if (unitClass == kUnitClass34 || unitClass == kUnitClass2ba) {
-                    EEComplexUnit *farm;
                     do {
                         farm = FUN_0062fc5f(building->GetComplexUnit(), true, &distance);
                         if (farm != NULL)
@@ -980,8 +980,7 @@ void EEMBuildUnit::Execute()
                     if (farms.size() > 0)
                         std::sort(farms.begin(), farms.end(), Nearer_004c16c5(group->FUN_004039d7()->FUN_00409823()));
                 }
-                U32 j = 0;
-                for (U32 i = 0; i < group->FUN_0055d82a(); i++, j++) {
+                for (U32 i = 0, j = 0; i < group->FUN_0055d82a(); i++, j++) {
                     U32 count = group->FUN_0055d82a();
                     EEComplexUnit *unit = group->FUN_0055d81b(i);
                     if (mIsQueued) {
@@ -4244,7 +4243,7 @@ void EEMReplantFarms::Execute()
                     EEComplexUnit *unit = selection->FUN_0055d81b(i);
                     U32 index = unit->GetClass()->GetIndex();
                     if (index == kUnitClass2ba || index == kUnitClass34)
-                        FUN_0061efd9(unit, player);
+                        unit->GetClass()->FUN_0061efd9(unit, player);
                 }
                 gPhysicsThread->FUN_00545c8f();
             }
@@ -4255,7 +4254,7 @@ void EEMReplantFarms::Execute()
             EEComplexUnit *granary = unit->GetComplexUnit();
             U32 index = granary->GetClass()->GetIndex();
             if (index == kUnitClass2ba || index == kUnitClass34) {
-                FUN_0061efd9(granary, granary->GetPlayer());
+                granary->GetClass()->FUN_0061efd9(granary, granary->GetPlayer());
                 gPhysicsThread->FUN_00545c8f();
             }
         }
