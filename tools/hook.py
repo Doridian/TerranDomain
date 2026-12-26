@@ -40,6 +40,7 @@ import fcompare  # noqa: E402    ($TD_MODULE decides whose: only cmd_place uses 
 import learn  # noqa: E402
 import match  # noqa: E402
 import modules  # noqa: E402
+import overrides  # noqa: E402
 import symbols  # noqa: E402
 from learn import DIR32, REL32, static_scope  # noqa: E402
 
@@ -268,7 +269,8 @@ def cmd_place(args: argparse.Namespace) -> None:
 
 
 def vtables(mod: str) -> dict[str, int]:
-    """??_7Class@@6B@, and ??_7Class@@6BBase@@@ for a class with several, to their addresses."""
+    """??_7Class@@6B@, and ??_7Class@@6BBase@@@ for a class with several, to their addresses. A template's
+    is under its plain name, Class<T>::vftable, if it has one."""
     rows = [l.split("\t") for l in (modules.CONFIG / mod / "classes.tsv").read_text().splitlines()
             if l and not l.startswith(("#", "vtable\t"))]
     count: dict[str, int] = {}
@@ -277,7 +279,9 @@ def vtables(mod: str) -> dict[str, int]:
     out: dict[str, int] = {}
     for addr, cls, offset, *rest in rows:
         if not re.fullmatch(r"\w+", cls):
-            continue        # a template's mangled name isn't its RTTI's
+            if count[cls] == 1:     # a template's mangled name isn't its RTTI's
+                out[f"{overrides.spelled(cls)}::vftable"] = int(addr, 16)
+            continue
         if count[cls] == 1:
             out[f"??_7{cls}@@6B@"] = int(addr, 16)
             continue
@@ -345,8 +349,9 @@ class Module:
         if symbol in f["exports"]:
             return f["exports"][symbol]
         if symbol.startswith("??_7"):
-            if symbol in f["vtables"]:
-                return f["vtables"][symbol]
+            for name in (symbol, fcompare.plain(symbol)):
+                if name in f["vtables"]:
+                    return f["vtables"][name]
             m = re.match(r"\?\?_7Class_([0-9a-f]{8})@@6B", symbol)
             return int(m.group(1), 16) if m else None
         if symbol.startswith(("??_C@", "??_R", "__imp_", "__real@")):
@@ -361,7 +366,10 @@ class Module:
         return None
 
     def learned(self, symbol: str) -> int | None:
-        a = self.facts["learned"].get(symbol)
+        scope, bar, static = symbol.partition("|")
+        a = self.facts["names"].get(f"{static.removeprefix('_')}@{scope}") if bar else None    # symbols.tsv's x@File
+        if a is None:
+            a = self.facts["learned"].get(symbol)
         return a if a is not None and self.inside(a) else None
 
     def slot(self, symbol: str) -> int | None:

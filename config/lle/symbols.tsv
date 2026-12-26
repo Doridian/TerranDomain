@@ -39,6 +39,7 @@
 1001c11a	func	IsShown	our name: whether ESDebugOut shows a text; it reads Filter.txt the first time
 1001c3c0	func	ShutdownErrorSystem	our name: what ESInitialize registers with URegisterShutdown
 1001c483	func	Abort	our name: where ESVerify ends; only a jump to the import abort
+1002a226	func	?Tidy@?$tree@KU?$pair@$$CBKK@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAEXXZ	the library's: what ComputeInitialTriOrdering, OptimizeMemoryCoherency and OptimizeVertexCaching end their multimap with. LogChecksumResponse ends its map with 100561df, the same code down to the erasing that calls itself: VC6's trees of a map and a multimap are two types, ours one
 1002c18b	func	??_EUString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1002ff58	func	?InsertFirst@?$UList@PAVGELODPolygon@@@@QAEXABQAVGELODPolygon@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1002ff8c	func	?InsertFirst@?$UList@PAVGELODVertex@@@@QAEXABQAVGELODVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
@@ -118,6 +119,7 @@
 1005029e	func	?GetFirstUnanswered@NEMessageManager@@QAEEK@Z	our name: the first slot that hasn't answered a message
 100502e9	func	?GetNextUnanswered@NEMessageManager@@QAEEEK@Z	our name: the slot after one that hasn't answered a message
 10050924	func	??0NEXferFile@@QAE@ABVFSFileSpec@@E_N@Z	our name: a file on its way to a player, FSFileSpec and what NEMessageManager keeps with it
+10056870	func	?Init@?$tree@PAVUReferenceCounter@@U?$pair@QAVUReferenceCounter@@PAV?$map@PBDKU?$less@PBD@std@@V?$allocator@U?$pair@QBDK@std@@@2@@std@@@std@@U?$less@PAVUReferenceCounter@@@3@V?$allocator@U?$pair@QAVUReferenceCounter@@PAV?$map@PBDKU?$less@PBD@std@@V?$allocator@U?$pair@QBDK@std@@@2@@std@@@std@@@3@@std@@AAEXXZ	the library's: what Reference's new maps come to (10056354, the constructor, calls it); a node of 0x18 bytes; the others are what callers that match call there, and the maps of Reference and LogChecksumResponse, by 10056354 and 1005610f; the same code as ?Init@?$tree@EU?$pair@$$CBEPAUNEPlayerTiming@@@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEPAUNEPlayerTiming@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@EU?$pair@$$CBEPAV?$deque@PAUNEXferFile@@V?$allocator@PAUNEXferFile@@@std@@@std@@@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEPAV?$deque@PAUNEXferFile@@V?$allocator@PAUNEXferFile@@@std@@@std@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@JU?$pair@$$CBJPAVFSPersistent@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVFSPersistent@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKE@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKE@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKPAVSESMInstanceNode@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVSESMInstanceNode@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKPAVUIEvent@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVUIEvent@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@K@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@K@std@@@3@@std@@AAEXXZ, ?Init@?$tree@PBDU?$pair@QBDK@std@@U?$less@PBD@2@V?$allocator@U?$pair@QBDK@std@@@2@@std@@AAEXXZ, which the linker folds
 10056f43	func	??0NECDIServer@@QAE@XZ	code: the class is our name; what the constructor of NESynchronousServer calls for the member at +0x30
 1005752d	func	?NEShutdown@@YAX_N@Z	code: NEInitialize registers it with URegisterShutdown; our name
 10059e8e	func	?push_back@?$vector@PAVSEScore@@V?$allocator@PAVSEScore@@@std@@@std@@QAEXABQAVSEScore@@@Z	the library's: SEScore::CreateSecondaryScores calls it for each segment
@@ -472,3 +474,4 @@
 10128b94	data	sDirectInput	our name: where ISInitialize has DirectInputCreate put its interface
 10129084	data	sIsInitialized@PIMModule	our name: set by PIMInitialize, nothing reads it
 1012910c	data	gFirstCDVolume	our name: InitializeCDs keeps the first drive's volume in it, SEShutdown sets it again
+10129124	data	sIsInitialized@TMTimer	our name: set by TMInitialize, nothing reads it
