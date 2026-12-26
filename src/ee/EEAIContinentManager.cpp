@@ -1671,6 +1671,241 @@ void EEAIContinentManager::FUN_00426a47(RTSMap *map)
     FUN_00423c9d((EEMap *)map);
 }
 
+// a tile and the path area it's in (all our names)
+typedef std::pair<U2DPoint<S32>, EEAIPathArea *> TileInArea;
+
+struct AreaIDSorter {
+    bool operator()(const TileInArea &tile, const TileInArea &other) const { return tile.second->mID < other.second->mID; }
+};
+
+struct SameArea {
+    bool operator()(const TileInArea &tile, const TileInArea &other) const { return tile.second->mID == other.second->mID; }
+};
+
+#define LOOK_FOR_AREA(x, y) \
+    beside.SetXY(x, y); \
+    found = FUN_00425f16(beside); \
+    if (found != NULL) \
+        around.push_back(std::make_pair(beside, found));
+
+void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
+{
+    TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas);
+    std::vector<TileInArea> around;
+    std::vector<TileInArea> joined;
+    std::vector<EEAIPathArea *> unused;
+    std::vector<EEAIPathArea *> dropped;
+    std::vector<U2DPoint<S32> > tiles;
+    std::vector<U2DPoint<S32> > othersTiles;
+    std::vector<U16> sectors;
+    U2DPoint<S32> beside;
+    U2DPoint<S32> corner;
+    EEAIPathSubSector *subSector = FUN_0042c52f(tile.GetX(), tile.GetY());
+    EEAIPathArea *largest = NULL;
+    EEAIPathArea *area = DAT_00917bc8.FUN_00425f16(tile);
+    EEAIPathArea *made = NULL;
+    RTSTile *mapTile = ((EEMap *)EEWorld::DAT_00918300.mMap)->FUN_004039ac(tile.GetX(), tile.GetY());
+    S32 kind = FUN_00422934(tile);
+    U16 continentNumber = DAT_00917bc8.FUN_00412f4c(tile.GetX(), tile.GetY());
+    U16 id = 0;
+    bool isJoined = true;
+    EEAIPathArea *found;
+    S32 i;
+    S32 j;
+
+    if (area != NULL && area->mKind != kind) {
+        if (subSector != NULL)
+            subSector->mUnknown5c = true;
+        if (mapTile != NULL) {
+            around.reserve(8);
+            LOOK_FOR_AREA(tile.GetX() - 1, tile.GetY() - 1)
+            LOOK_FOR_AREA(tile.GetX() - 1, tile.GetY())
+            LOOK_FOR_AREA(tile.GetX() - 1, tile.GetY() + 1)
+            LOOK_FOR_AREA(tile.GetX(), tile.GetY() - 1)
+            LOOK_FOR_AREA(tile.GetX(), tile.GetY() + 1)
+            LOOK_FOR_AREA(tile.GetX() + 1, tile.GetY() - 1)
+            LOOK_FOR_AREA(tile.GetX() + 1, tile.GetY())
+            LOOK_FOR_AREA(tile.GetX() + 1, tile.GetY() + 1)
+            if (around.size() > 1) {
+                for (i = around.size() - 1; i >= 0; i--) {
+                    if (around[i].second->mKind == kind && around[i].second->mContinent == area->mContinent) {
+                        if (kind == kPathAreaBuilding)
+                            isJoined = area->mUnitID == FUN_00422a8b(tile);
+                        // once a corner is cut off it stays false for the tiles that follow
+                        if (isJoined) {
+                            if (tile.GetX() != around.begin()[i].first.GetX() && tile.GetY() != around[i].first.GetY()) {
+                                switch (kind) {
+                                case kPathAreaCliff:
+                                case kPathAreaBuilding5:
+                                case kPathAreaOutside:
+                                case kPathAreaBuilding:
+                                case kPathAreaWall:
+                                case kPathAreaGate:
+                                    break;
+                                default: {
+                                    S32 direction = FUN_0062f451(tile.GetX(), tile.GetY(), around.begin()[i].first.GetX(), around[i].first.GetY());
+                                    FUN_00632f42(tile, corner, FUN_00637ab9(direction, 1, true), 1);
+                                    found = FUN_00425f16(corner);
+                                    if (found != NULL && found->mKind == kind) {
+                                        FUN_00632f42(tile, corner, FUN_00637ab9(direction, 1, false), 1);
+                                        found = FUN_00425f16(corner);
+                                        if (found != NULL && found->mKind == kind)
+                                            break;
+                                    }
+                                    isJoined = false;
+                                    continue;
+                                }
+                                }
+                            }
+                            isJoined = true;
+                            joined.push_back(around[i]);
+                        }
+                    }
+                }
+            } else if (around.size() == 1) {
+                EEAIPathArea *only = (*around.begin()).second;
+                if (kind == only->mKind && continentNumber == only->mContinent)
+                    made = only;
+            }
+            std::sort(joined.begin(), joined.end(), AreaIDSorter());
+            std::vector<TileInArea>::iterator last = std::unique(joined.begin(), joined.end(), SameArea());
+            joined.erase(last, joined.end());
+            if (joined.size() > 0) {
+                for (i = joined.size() - 1; i >= 0; i--)
+                    if (largest == NULL || joined[i].second->mTiles.Size() > largest->mTiles.Size())
+                        largest = joined[i].second;
+                if (largest != NULL) {
+                    largest->mTiles.BuildPointList(tiles, true);
+                    largest->mTiles.Insert(tile);
+                    tiles.push_back(tile);
+                    for (i = joined.size() - 1; i >= 0; i--) {
+                        if (joined.begin()[i].second != largest) {
+                            dropped.push_back((*(joined.begin() + i)).second);
+                            (*(joined.begin() + i)).second->mTiles.BuildPointList(othersTiles, true);
+                            tiles.insert(tiles.end(), othersTiles.begin(), othersTiles.end());
+                        }
+                    }
+                    largest->FUN_00411242(tiles);
+                    id = largest->mID;
+                }
+            } else if (made != NULL) {
+                made->mTiles.BuildPointList(tiles, true);
+                tiles.push_back(tile);
+                made->FUN_00411242(tiles);
+                id = made->mID;
+            } else {
+                made = new EEAIPathArea;
+                made->mContinent = DAT_00917bc8.FUN_00412f4c(tile.GetX(), tile.GetY());
+                made->mKind = kind;
+                made->mID = FUN_00425ece();
+                made->EEAIArea::mID = GetNextID();
+                if (kind == kPathAreaBuilding)
+                    made->mUnitID = FUN_00422a8b(tile);
+                if (mapTile->mTerrainType == kTerrainDeepWater) {
+                    U16 ships = FUN_00425219(EEAIAStarPathAreaGoal::kFindShipAreas, tile, kind);
+                    if (ships == 0)
+                        ships = (U16)mUnknown118++;
+                    made->mShipArea = ships;
+                } else if (kind != kPathAreaForest) {
+                    U16 land = FUN_00425219(EEAIAStarPathAreaGoal::kFindLandAreas, tile, kind);
+                    if (land == 0)
+                        land = (U16)mUnknown114++;
+                    made->mLandArea = land;
+                    if (mapTile->mTerrainType == kTerrainDeepWater || mapTile->mTerrainType == kTerrainShallowWater) {
+                        switch (kind) {
+                        case kPathAreaDeepWater:
+                        case kPathAreaShallow:
+                        case kPathAreaShallowNegative:
+                        case kPathAreaShallowPositive:
+                        case kPathAreaDeepNegative:
+                        case kPathAreaDeepPositive:
+                        case kPathAreaBuilding: {
+                            U16 ships = FUN_00425219(EEAIAStarPathAreaGoal::kFindShipAreas, tile, kind);
+                            if (ships == 0)
+                                ships = (U16)mUnknown118++;
+                            made->mShipArea = ships;
+                        }
+                        }
+                    }
+                }
+                tiles.push_back(tile);
+                made->FUN_00411242(tiles);
+                U16 number = made->mID;
+                if (number >= mAreas.size())
+                    mAreas.push_back(made);
+                else
+                    mAreas.begin()[number] = made;
+                id = made->mID;
+                FUN_0042c464(made);
+                EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(tile.GetX(), tile.GetY());
+                if (continent != NULL)
+                    continent->FUN_00421657(made->mID);
+            }
+        }
+        for (i = dropped.size() - 1; i >= 0; i--) {
+            EEAIPathArea *gone = dropped[i];
+            EEAIContinent *continent = DAT_00917bc8.FUN_0042c48a(gone->GetContinent());
+            if (continent != NULL)
+                continent->FUN_0042210b(gone->mID);
+            const std::vector<U16> &gonesSectors = gone->mSectors;
+            sectors.insert(sectors.end(), gonesSectors.begin(), gonesSectors.end());
+            for (j = gone->mSectors.size() - 1; j >= 0; j--) {
+                EEAIPathSector *sector = FUN_0042c51f(gone->mSectors[j]);
+                if (sector != NULL) {
+                    sector->FUN_0042e6d8(gone->mID);
+                    sector->FUN_0042e5c1(id);
+                }
+            }
+            for (j = mSubSectors.size() - 1; j >= 0; j--)
+                if (mSubSectors[j] != NULL && (*(mSubSectors.begin() + j))->mArea == gone->mID)
+                    mSubSectors.begin()[j]->mArea = id;
+            FUN_0042823e(gone);
+            mAreas[gone->GetID()] = NULL;
+            mFreeAreaIDs.push_back(gone->GetID());
+            delete gone;
+        }
+        area->FUN_004116bc(tile);
+        if (area->mTiles.Size() == 0) {
+            EEAIContinent *continent = DAT_00917bc8.GetContinent(area->GetContinent());
+            if (continent != NULL)
+                continent->FUN_0042210b(area->mID);
+            for (j = area->mSectors.size() - 1; j >= 0; j--) {
+                EEAIPathSector *sector = GetSector(area->mSectors.begin()[j]);
+                if (sector != NULL)
+                    sector->FUN_0042e6d8(area->mID);
+            }
+            for (j = mSubSectors.size() - 1; j >= 0; j--) {
+                EEAIPathSubSector *other = mSubSectors.begin()[j];
+                if (other != NULL && other->mArea == area->mID)
+                    other->mArea = id;
+            }
+            FUN_0042823e(area);
+            mAreas.begin()[area->GetID()] = NULL;
+            mFreeAreaIDs.push_back(area->GetID());
+            delete area;
+        }
+        area = GetArea(id);
+        if (area != NULL) {
+            EEAIPathSector *sector = FUN_00425fd4(tile);
+            if (sector != NULL) {
+                sector->FUN_0042e5c1(id);
+                area->FUN_0042e3e6(sector->mNumber);
+            }
+            std::sort(sectors.begin(), sectors.end());
+            std::vector<U16>::iterator end = std::unique(sectors.begin(), sectors.end());
+            if (end != sectors.end())
+                sectors.erase(end, sectors.end());
+            for (j = sectors.size() - 1; j >= 0; j--) {
+                EEAIPathSector *other = GetSector(sectors.begin()[j]);
+                if (other != NULL) {
+                    other->FUN_0042e5c1(id);
+                    area->FUN_0042e3e6(other->mNumber);
+                }
+            }
+        }
+    }
+}
+
 bool EEAIContinentManager::FUN_004278c3()
 {
     PathSectorMachine machine(15, (EEMap *)EEWorld::DAT_00918300.mMap);

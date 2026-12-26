@@ -207,6 +207,9 @@ float FUN_0062d460(const GE3DPoint &to, const GE3DPoint &from);
 float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 
 S32 FUN_0062f451(S32 x, S32 y, S32 otherX, S32 otherY);     // the direction from one tile to another, 0 to 7
+void FUN_00632f42(const U2DPoint<S32> &tile, U2DPoint<S32> &other, S32 direction, S32 distance);     // the tile that far in a direction
+// the direction that many further round the circle 0, 4, 5, 6, 7, 3, 2, 1, or back
+S32 FUN_00637ab9(S32 direction, S32 count, bool isForward);
 S32 FUN_0045049e(EEUnit *unit, EEUnit *other);              // and from one unit to another
 void FUN_00630c57(S32 distance, S32 x, S32 y, S32 width, S32 height, std::vector<U2DPoint<S32> > &tiles, bool);
 void FUN_00630de5(S32 distance, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles, bool isAdding);    // of a square

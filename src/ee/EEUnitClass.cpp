@@ -44,7 +44,7 @@
 #include "EEUIManager.h"
 #include "EEUIFMGGroup.h"
 #include "EEFOFindNewTarget.h"
-#include "EEAIGPModifierEnemyAvoidance.h"
+#include "EEAIGraphPathGoalModifiers.h"
 #include "EEUCAirAnimal.h"
 #include "EEUCAirplane.h"
 #include "EEUCAmbient.h"
