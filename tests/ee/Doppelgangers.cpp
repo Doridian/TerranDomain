@@ -99,10 +99,10 @@ static void Run(Test &t, Remember remember, Forget forget)
     t.Find("EEDoppelgangerManager::EEDoppelgangerManager", construct);
     Replace(t, "EEGraphicObject::FUN_004d29bc", NoteLoad);
     Replace(t, "EEGraphicObject::FUN_004d343b", NoteUnload);
-    Replace(0x0040dce7, NodeOf);
-    Replace(0x0062c5c3, WallGraphic);
-    Replace(0x00513eea, NoteMark);
-    Replace(0x00514305, NoteUnmark);
+    Replace(t, "EEUnit::FUN_0040dce7", NodeOf);
+    Replace(t, "FUN_0062c5c3", WallGraphic);
+    Replace(t, "EEMiniMap::FUN_00513eea", NoteMark);
+    Replace(t, "EEMiniMap::FUN_00514305", NoteUnmark);
     DAT_009428a8 = (EEMiniMap *)miniMap;
     sUnitVirtuals[0x54 / 4] = (U32)GraphicOf;
     sUnitVirtuals[0x58 / 4] = (U32)IsWall;

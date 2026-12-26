@@ -4,6 +4,7 @@
 #include "../difftest/Difftest.h"
 #include "Replace.h"
 #define private public
+#include "../../src/lle/GEViewport.h"
 #include "../../src/lle/TSLocks.h"
 #include "SmallWorld.h"
 
@@ -128,20 +129,20 @@ static void SetUpGhosts(Test &t)
 
     sTest = &t;
     t.Find("EEUnitClass::DAT_009418a0", sClassTable);
-    Replace(0x00638d4f, IsFree);
-    Replace(0x0063932e, IsFreeForVolcano);
-    Replace(0x00663cba, HasCalamity);
-    Replace(0x00600e64, DirectionOf);
-    Replace(0x006029ef, TurnPart);
-    Replace(0x00602b38, PartTiles);
-    Replace(0x006383e9, WallPiece);
-    Replace(0x00517c10, Steepness);
-    Replace(0x00636c0e, FarmPlace);
-    Replace(0x0066322b, MouseTile);
-    Replace(0x0066326e, MousePlace);
-    Replace(0x0050ec37, UnderMouse);
-    Replace(0x004ceebe, NoteMedia);
-    Replace(0x004ceef4, NoteMedia);
+    Replace(t, "FUN_00638d4f", IsFree);
+    Replace(t, "FUN_0063932e", IsFreeForVolcano);
+    Replace(t, "EEAEManager::FUN_00663cba", HasCalamity);
+    Replace(t, "EEUCBuilding::FUN_00600e64", DirectionOf);
+    Replace(t, "FUN_006029ef", TurnPart);
+    Replace(t, "FUN_00602b38", PartTiles);
+    Replace(t, "FUN_006383e9", WallPiece);
+    Replace(t, "EEMap::FUN_00517c10", Steepness);
+    Replace(t, "FUN_00636c0e", FarmPlace);
+    Replace(t, "FUN_0066322b", MouseTile);
+    Replace(t, "FUN_0066326e", MousePlace);
+    Replace(t, "EEUnitPicker::FUN_0050ec37", UnderMouse);
+    Replace(t, "EEDataPreLoading::FUN_004ceebe", NoteMedia);
+    Replace(t, "EEDataPreLoading::FUN_004ceef4", NoteMedia);
     EEWorld::DAT_00918300.mUnknownb18 = lock;
     InitializeCriticalSection(&lock->mCriticalSection);
     for (S32 i = 0; i < 2; i++) {
@@ -164,7 +165,7 @@ static void MakeCase(Test &t)
     sDirection = t.Random(0, 4);
     sMouseX = t.Random(-1, kSize);
     sMouseY = t.Random(-1, kSize);
-    DAT_00919480 = GERectangle(GE2DPoint(0.0f, 0.0f), GE2DPoint(100.0f, 100.0f));
+    DAT_00919470.SetViewRectangle(GERectangle(GE2DPoint(0.0f, 0.0f), GE2DPoint(100.0f, 100.0f)));
     sMap->mTerrainMesh.mPointRows = sRows;
     for (i = 0; i < kSize + 2; i++) {
         sRows[i].mStart = 0;
