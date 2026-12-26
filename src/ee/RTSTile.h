@@ -6,6 +6,9 @@
 #include "../common/Types.h"
 #include "RTSPlayer.h"
 
+#include <vector>
+
+class EEDoppelganger;
 class EEPlayer;
 class RTSUnit;
 
@@ -28,6 +31,11 @@ public:
         return (mSeenBy[number / 2] >> (number % 2 * 16) & 0xff) > 0 || player->mUnknown465;
     }
 
+    U32 FUN_0040f478(U32 number) const { return mSeenBy[number / 2] >> (number % 2 * 16) & 0xff; }
+    U32 FUN_00404c70() const { return mDoppelgangers.size(); }
+    EEDoppelganger *GetDoppelganger(U32 index) const { return mDoppelgangers[index]; }
+    void FUN_00516bb1(EEDoppelganger *doppelganger);    // one more is on it
+    void FUN_00516d09(EEDoppelganger *doppelganger);    // one less
     void FUN_00519f4f(EEPlayer *player);        // one more unit of the player sees it
     void FUN_00519e26(EEPlayer *player);        // one less
 
@@ -41,6 +49,7 @@ public:
     U32 *mSeenBy;                               // c  16 bits for each player
     float mHeight;                              // 10
     signed char mUnknown14;                     // 14  below 0 on water, above on land?
+    std::vector<EEDoppelganger *> mDoppelgangers;   // 18  what players remember here
 };
 
 #endif

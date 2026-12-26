@@ -9,6 +9,7 @@
 #include "../lle/U2DPoint.h"
 
 class EEPlayer;
+class EEDoppelganger;
 class EEUnit;
 class GE2DPoint;
 class GERasterizer;
@@ -25,6 +26,8 @@ public:
     void FUN_00514536(RTSMap *map);                                         // a map to show
     void FUN_005150f2();                                                    // all of it is to be drawn anew
     void FUN_00515611();                                                    // where the camera is
+    void FUN_00513eea(EEDoppelganger *doppelganger, S32 x, S32 y, bool isAirport);  // a player remembers a unit there
+    void FUN_00514305(EEDoppelganger *doppelganger, S32 x, S32 y, bool isAirport);  // and doesn't any more
     void FUN_0051426e(S32 x, S32 y);                                        // a tile is seen
     void FUN_005141e9(S32 x, S32 y);                                        // by one unit less
     void FUN_00515d68(EEUnit *unit, S32 x, S32 y, S32 newX, S32 newY);      // a unit moves

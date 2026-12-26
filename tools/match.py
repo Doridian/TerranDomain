@@ -81,6 +81,7 @@ def main() -> int:
     known = equivalents(mod.config / "equiv.tsv")
     matched: set[int] = set()
     equivalent: set[int] = set()
+    scalar: dict[int, str] = {}
     copies = 0
     bad = 0
     for cpp in sorted(src.glob("*.cpp")):
@@ -110,9 +111,18 @@ def main() -> int:
             elif status not in ("match", "reloc", "data") and addr in known:
                 equivalent.add(addr)
                 print(f"{line}   (equivalent, {known[addr].sure}: equiv.tsv)")
+            elif status.endswith("%") and m.group(3).endswith("`scalar deleting dtor'"):
+                scalar[addr] = line
             else:
                 bad += 1
                 print(f"{line}   <- " + ("matches: take it out of equiv.tsv" if status == "match" else "should match"))
+    # An object without a new[] or delete[] of a class has only its scalar
+    # deleting destructor; the linker takes another object's vector one for the
+    # vtable (a weak symbol), so it's that one that has to match.
+    for addr, line in scalar.items():
+        if addr not in matched:
+            bad += 1
+            print(f"{line}   <- should match")
     sure = ", ".join(f"{sum(known[a].sure == s for a in equivalent)} {s}" for s in SURE)
     print(f"match: {mod.name}: {len(matched)} functions match byte for byte ({copies} with every object's copies), "
           f"{len(equivalent)} equivalent ({sure}), {bad} wrong")

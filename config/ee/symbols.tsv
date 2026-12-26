@@ -2,6 +2,22 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+0040ec06	func	??0?$UMemoryPool@VEEDoppelganger@@@@QAE@XZ	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
+0040ec40	func	??0?$UMemoryPool@VEEComplexDoppelganger@@@@QAE@XZ	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
+0040ec7a	func	?Delete@?$UMemoryPool@VEEDoppelganger@@@@QAEXPAVEEDoppelganger@@@Z	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
+0040ecd4	func	?DumpStats@?$UMemoryPool@VEEDoppelganger@@@@QAEX_N@Z	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
+0040ed37	func	?New@?$UMemoryPool@VEEDoppelganger@@@@QAEPAVEEDoppelganger@@XZ	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
+0040ee19	func	?SetSize@?$UMemoryPool@VEEDoppelganger@@@@QAE_NKKK@Z	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
+0040ef26	func	?Delete@?$UMemoryPool@VEEComplexDoppelganger@@@@QAEXPAVEEComplexDoppelganger@@@Z	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
+0040ef8a	func	?DumpStats@?$UMemoryPool@VEEComplexDoppelganger@@@@QAEX_N@Z	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
+0040efed	func	?New@?$UMemoryPool@VEEComplexDoppelganger@@@@QAEPAVEEComplexDoppelganger@@XZ	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
+0040f0cf	func	?SetSize@?$UMemoryPool@VEEComplexDoppelganger@@@@QAE_NKKK@Z	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
+0040f1dc	func	??0?$UMemoryPoolChunk@VEEDoppelganger@@@@QAE@K@Z	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
+0040f25c	func	??0?$UMemoryPoolChunk@VEEComplexDoppelganger@@@@QAE@K@Z	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
+0040f2dc	func	??_EEEDoppelganger@@UAEPAXI@Z	in EEDoppelganger's vtable, with the loop over an array of them
+0040f337	func	??_EEEComplexDoppelganger@@UAEPAXI@Z	in EEComplexDoppelganger's vtable, with the loop over an array of them
+0040f392	func	?Grow@?$UMemoryPool@VEEDoppelganger@@@@AAE_NXZ	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
+0040f405	func	?Grow@?$UMemoryPool@VEEComplexDoppelganger@@@@AAE_NXZ	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
 0040f5d0	func	EEGameVariant::EEGameVariant	stores the class's vtable 00825ac0 in a new object (classes.tsv)
 0040f5d9	func	??_GEEGameVariant@@UAEPAXI@Z	slot 0 of its vtable 00825ac0: the deleting destructor VC6 makes
 0040f5f5	func	EEGameVariant::~EEGameVariant	stores the class's vtable 00825ac0, called by its deleting destructor 0040f5d9
