@@ -583,6 +583,11 @@ S32 FUN_006597ff(const GE2DPoint &mouse, EEUIFMainGame *form)
     return 0;
 }
 
+bool CameraKeyboard(EEUIFMainGame *)
+{
+    return false;
+}
+
 S32 FUN_006599af(const GE2DPoint &mouse, EEUIFMainGame *form)
 {
     bool isInView = DAT_00919470.GetViewRectangle().Contains(mouse);

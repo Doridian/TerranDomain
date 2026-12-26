@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <vector>
 
+class EEPlayer;
 class EETeam;
 class FSFile;
 
@@ -25,6 +26,8 @@ public:
     virtual S32 FUN_0052c559(U32 major, U32 minor, FSFile *file);       // loads it
 
     bool FUN_0052c3a0();                        // whether the team has enough wonders together
+    // the player whose wonder is the last of those it needs, or NULL, and how long it has to stand yet
+    EEPlayer *FUN_0052c3f9(U32 &time);
 
     U32 mUnknown4;
     EETeam *mTeam;

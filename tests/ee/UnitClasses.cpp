@@ -463,7 +463,7 @@ DIFFTEST(ClassHealsInside, "EEUnitClass::FUN_00625a31")
     Replace(t, "EEUnit::FUN_00616f30", NoteHitPoints);
     sSelectionVirtuals[0xc / 4] = (U32)IsSelected;
     sShownVirtuals[0x10 / 4] = (U32)NoteShown;
-    sWindow->mUnknown4ec = (Class_0060bd19_4ec *)&sShown;
+    sWindow->mGroups[kGroupMain] = (EEUIFMGGroup *)&sShown;
     gUIManager = (EEUIManager *)sManager;
     gUIManager->mUnknown12c = sWindow;
     while (t.Case(20000)) {

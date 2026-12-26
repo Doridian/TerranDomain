@@ -504,6 +504,10 @@
 00641264	EEUICCommandUnits::EEUICCommandUnits	read	the rectangle's fields are stored in another order; otherwise the same instructions. It makes the arrow's model and texture, so it needs the engine
 0064198c	EEUICCommandUnits::MouseMove	tested	a register is cleared one instruction earlier than in the original
 00643274	EEUICSelectUnits::DrawPolygons	tested	the last two points' constructor is inline in ours, and called in the original
+0064c561	Class_0064c3a1::FUN_0064c561	tested	the order of the blocks: the own player comes after the others in ours; and the import is kept in a register
+0064dd8d	EEUIFMainGame::FUN_0064dd8d	tested	whether the last line is free is compared with true once more in the original
+0064e197	EEUIFMainGame::CopyData	tested	a zero and the player are kept in registers in ours, two stack slots, and the order of two instructions; GetLine is inline
+0064fd4e	EEUIFMainGame::FUN_0064fd4e	tested	stack slots, where the counter is kept, and which of the vectors' functions are inline
 0064ee0f	FUN_0064ee0f	tested	registers, the order of a product's factors, and 0.5 is loaded once for two sums in the original
 0064f232	EEUIFMainGame::FUN_0064f232	tested	the order of the blocks: the loop's condition is at its end in ours, and at its start in the original
 006587bc	FUN_006587bc	tested	the order of the blocks: where it returns

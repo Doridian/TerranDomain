@@ -80,6 +80,7 @@ extern bool DAT_00919453;               // the clouds are shown
 extern bool DAT_00919454;               // and shadows
 extern float DAT_009193a8;              // how fast the view scrolls (EEAScroll)
 extern bool DAT_00919462;               // units have light and shade
+extern float DAT_009193b0;              // option: how loud the sounds are
 extern float DAT_009193c0;              // how far the fog begins before the end of the view
 extern U32 DAT_009193f8;                // the screen's height in pixels
 extern U32 DAT_009193fc;                // and its width
@@ -124,6 +125,8 @@ void FUN_0053529d(U32 width, U32 height, bool);     // sets the resolution
 void FUN_00535c52();                            // lets go of what the graphics have of a game
 void FUN_005351e8(const GERectangle &rectangle);    // where the world is shown, on a screen of 1600 by 1200 units
 void FUN_00499a65();                            // clears 9 of 12 bytes at 008cf6d8
+// plays the sound in a file with a name, .wav or .mp3; instance is -1 if there's none
+void FUN_00534d85(const UString &name, U32 category, U32 &sample, U32 &instance, bool);
 void FUN_00534f42();                            // finds the data archive of the campaign again
 // logs a text, and with a checksum whether the world has the same
 void FUN_0053bb63(const UString &text, bool locksWorld, const ESChecksum *checksum);

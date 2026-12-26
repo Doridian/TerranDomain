@@ -22,7 +22,7 @@ public:
         kIsNotForced = 2
     };
 
-    EEAMouseClick() : mMessage(NULL) {}
+    EEAMouseClick();
     virtual ~EEAMouseClick()
     {
         if (mMessage != NULL)

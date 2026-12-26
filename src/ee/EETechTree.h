@@ -263,6 +263,7 @@ public:
     void FUN_005bc173(bool isLoaded, bool all);     // sets up what the epochs give
     bool GetUnknown4fc() const { return mUnknown4fc; }
     void SetUnknown4f0(S32 epochs) { mUnknown4f0 = epochs; }          // (our name)
+    S32 GetUnknown4f4() const { return mUnknown4f4; }                 // the same
     void SetUnknown4f4(S32 graphic) { mUnknown4f4 = graphic; }        // (our name)
     EEPlayer *FUN_005bc148();
     EETechTreeNode *FUN_004019a1(S32 id)            // NULL without

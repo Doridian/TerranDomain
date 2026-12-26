@@ -6,16 +6,20 @@
 # not the original: a bug in it, which the port fixes too; the note says which).
 0040164c	EEAAddChatMessage::FUN_0040164c	match	
 00401743	EEABootClientFromCanceledGame::FUN_0040164c	match	
+004017be	EEABuild::~EEABuild	match	
 004017e3	EEABuild::FUN_004017e3	match	
 004018c7	EEABuild::FUN_004018c7	match	
 00401934	EEABuild::FUN_00401934	match	
 004019a1	EETechTree::FUN_004019a1	match	
 00401a2e	EEMessage::GetIsAvailableToSend	match	
 00401af4	EEAction::`scalar deleting dtor'	match	
+00401b18	EEABuild::`scalar deleting dtor'	match	
+00401b34	EEACalamity::~EEACalamity	match	
 00401b59	EEACalamity::FUN_00401b59	match	
 00401c47	EEACalamity::FUN_00401c47	equiv	
 00401dd5	EEMCastCalamity::EEMCastCalamity	match	
 00401e1d	EEMCastCalamity::GetMessageLabel	match	
+00401e23	EEACalamity::`scalar deleting dtor'	match	
 00401e3f	EEACenterCamera::FUN_0040164c	match	
 00401f3e	EEACenterCamera::FUN_00401f3e	match	
 00401fa1	EEACenterCamera::FUN_00401fa1	match	
@@ -32,16 +36,21 @@
 004031e8	FUN_004031e8	match	
 004032e1	EEUIELEActivateMultiPlayerServer::`scalar deleting dtor'	match	
 0040330c	EEUIELEActivateMultiPlayerClient::`scalar deleting dtor'	match	
+00403337	EEALasso::~EEALasso	match	
 0040335c	EEABuild::FUN_0040164c	match	
 0040337d	EEALasso::FUN_0040337d	match	
 0040349a	EEMAddUnitsToSelectedGroup::`scalar deleting dtor'	match	
 004034d3	EEMSelectPatrolGroup::EEMSelectPatrolGroup	match	
+00403500	EEALasso::`scalar deleting dtor'	match	
 0040352c	EEAMiniMap::FUN_0040164c	match	
 00403542	EEAMiniMap::FUN_00403542	match	
 0040373e	EEAMiniMap::FUN_0040373e	match	
 004039ac	EEMap::FUN_004039ac	match	
 004039d7	EEGroup::FUN_004039d7	match	
 00403a42	EEMSetRallyGoal::GetMessageLabel	match	
+00403a48	EEAMouseClick::EEAMouseClick	match	
+00403a60	EEAMouseClick::`scalar deleting dtor'	match	
+00403a7c	EEAMouseClick::~EEAMouseClick	match	
 00403aa1	EEAMouseClick::FUN_0040164c	match	
 00403ade	EEAMouseClick::FUN_00403ade	match	
 00403c1e	EEAMouseClick::FUN_00403c1e	match	
@@ -3128,6 +3137,13 @@
 0057ed54	EEScenarioManager::FUN_0057ed54	match	
 0058c831	EEUIBuildWall::EEUIBuildWall	match	
 0058c86b	EEUIBuildWall::`scalar deleting dtor'	match	
+0058c888	EEUIBuildGate::`scalar deleting dtor'	match	
+0058fc95	EEUIEWheelZoom::`scalar deleting dtor'	match	
+0058fcc0	EEUIEHotKeyZoom::`scalar deleting dtor'	match	
+0058fd48	EEUIEDisableMouseMove::`scalar deleting dtor'	match	
+0058fd73	EEUIEEnableMouseMove::`scalar deleting dtor'	match	
+0058fdc9	EEUIERotateCamera::`scalar deleting dtor'	match	
+00590090	EEUIEMGToggleShowHiddenUnits::`scalar deleting dtor'	match	
 0059f887	EEScenarioManager::EEScenarioManager	match	
 0059f98c	EEScenarioManager::`scalar deleting dtor'	match	
 0059f9a8	EEScenarioManager::FUN_0059f9a8	match	
@@ -4788,10 +4804,30 @@
 0064378e	EEUICSelectUnits::MouseMove	match	
 00643852	EEUICSelectUnits::FUN_00643852	match	
 00645b13	UIListBox<EEUICWNGBLine>::GetLineCount	match	
+0064c561	Class_0064c3a1::FUN_0064c561	equiv	
+0064c6e0	Class_0064c3a1::FUN_0064c6e0	match	
+0064c74d	Class_0064c3a1::FUN_0064c74d	match	
+0064c7a3	Class_0064c3a1::FUN_0064c7a3	match	
+0064c866	Class_0064c3a1::FUN_0064c866	match	
+0064c8b0	EEUIFMainGame::EEUIFMainGame	match	
+0064dbb0	EEUIFMainGame::`scalar deleting dtor'	match	
+0064dbcc	EEUIFMainGame::~EEUIFMainGame	match	
+0064dcbf	EEUIFMainGame::Activate	match	
+0064dd8d	EEUIFMainGame::FUN_0064dd8d	equiv	
 0064df0a	EEUIFMainGame::FUN_0064df0a	match	
 0064df20	EEUIFMainGame::FUN_0064df20	match	
+0064df36	EEUIFMainGame::FUN_0064df36	match	
 0064e0a8	EEUIFMainGame::FUN_0064e0a8	match	
+0064e0c4	EEUIFMainGame::Close	match	
+0064e113	EEUIFMainGame::Deactivate	match	
+0064e197	EEUIFMainGame::CopyData	equiv	
+0064e5fe	EEUIFMainGame::FUN_0064e5fe	match	
+0064e6ea	EEUIFMainGame::FUN_0064e6ea	match	
+0064e711	EEUIFMainGame::FUN_0064e711	match	
+0064e8df	EEUIFMainGame::DrawPolygons	match	
+0064e9ad	EEUIFMainGame::FUN_0064e9ad	match	
 0064ea61	EEUIFMainGame::FUN_0064ea61	match	
+0064eb02	EEUIFMainGame::FUN_0064eb02	match	
 0064eb64	EEUIFMainGame::FUN_0064eb64	match	
 0064ec5f	EEUIFMainGame::FUN_0064ec5f	match	
 0064edc6	EEUIFMainGame::FUN_0064edc6	match	
@@ -4800,17 +4836,68 @@
 0064f1e0	EEUIFMainGame::FUN_0064f1e0	match	
 0064f232	EEUIFMainGame::FUN_0064f232	equiv	
 0064f3c7	EEUIFMainGame::FUN_0064f3c7	match	
+0064f409	EEUIFMainGame::Open	match	
+0064f67d	EEUIFMainGame::FUN_0064f67d	match	
 0064f69a	EEUIFMainGame::FUN_0064f69a	match	
 0064f6e0	EEUIFMainGame::FUN_0064f6e0	match	
+0064f70d	EEUIFMainGame::FUN_0064f70d	match	
 0064f72a	EEUIFMainGame::FUN_0064f72a	match	
 0064f86c	EEUIFMainGame::FUN_0064f86c	match	
 0064f92a	EEUIFMainGame::FUN_0064f92a	match	
 0064f9c3	EEUIFMainGame::FUN_0064f9c3	match	
+0064fb04	EEUIFMainGame::FUN_0064fb04	match	
 0064fb30	EEUIFMainGame::FUN_0064fb30	match	
 0064fbb3	EEUIFMainGame::FUN_0064fbb3	match	
 0064fc01	EEUIFMainGame::FUN_0064fc01	match	
 0064fc73	EEUIFMainGame::FUN_0064fc73	match	
+0064fcfb	EEUIFMainGame::FUN_0064fcfb	match	
+0064fd4e	EEUIFMainGame::FUN_0064fd4e	equiv	
 0065029e	EEUIFMainGame::FUN_0065029e	match	
+00650480	EEUIFMainGame::FUN_00650480	match	
+006504c2	EEUIFMainGame::FUN_006504c2	match	
+006504f1	std::vector<WonderTime_0065051d, std::allocator<WonderTime_0065051d> >::push_back	match	
+0065051d	std::sort	match	
+006505c8	std::copy_backward	match	
+006505f5	std::InsertionSort	match	
+0065061a	std::Sort	match	
+006506df	std::InsertAllUnguarded	match	
+00650717	std::InsertionSortTyped	match	
+006507c0	std::make_heap	match	
+006507fa	std::sort_heap	match	
+00650830	std::Partition	match	
+00650925	std::InsertUnguarded	match	
+0065094d	std::MakeHeap	match	
+006509af	std::pop_heap	match	
+006509d4	std::AdjustHeap	match	
+00650a51	std::PopHeap	match	
+00650aae	std::PushHeap	match	
+00650afc	std::PopHeap	match	
+00650b87	EEMLoadUnitData::EEMLoadUnitData	match	
+00650bbb	EEABuild::EEABuild	match	
+00650bdd	EEUIEKeyboardScroll::`scalar deleting dtor'	match	
+00650c08	EEACalamity::EEACalamity	match	
+00650c38	EEUIEMGCancelUIMode::`scalar deleting dtor'	match	
+00650c63	EEUIEMGDisplayChat::`scalar deleting dtor'	match	
+00650c8e	EEUIEMGDisplayOptions::`scalar deleting dtor'	match	
+00650cb9	EEUIEMGEnterShiftMode::`scalar deleting dtor'	match	
+00650ce4	EEUIEMGExitShiftMode::`scalar deleting dtor'	match	
+00650d0f	EEUIEMGFlareMode::`scalar deleting dtor'	match	
+00650d3a	EEUIEMGEnterScenarioEditor::`scalar deleting dtor'	match	
+00650d65	EEUIEMGInGameLoadAndSave::`scalar deleting dtor'	match	
+00650d90	EEUIEMGCancelUpdateState::`scalar deleting dtor'	match	
+00650dbb	EEUIEMGToggleGameClock::`scalar deleting dtor'	match	
+00650de6	EEUIEMGKillUnits::`scalar deleting dtor'	match	
+00650e11	EEUIEMGAttackPlayer::`scalar deleting dtor'	match	
+00650e3c	EEUIEMGUnitBehavior::`scalar deleting dtor'	match	
+00650e67	EEUIEMGFollowUnit::`scalar deleting dtor'	match	
+00650e92	EEUIEMGTogglePerspective::`scalar deleting dtor'	match	
+00650ebd	EEUIEMGChangeGameSpeed::`scalar deleting dtor'	match	
+00650ee8	EEUIEMGShowPreviousMessages::`scalar deleting dtor'	match	
+00650f13	EEUIESelectClosestAircraft::`scalar deleting dtor'	match	
+00650f3e	EEUIEHKAddSelectionToGroup::`scalar deleting dtor'	match	
+00650f69	EEUIEHKCreateGroup::`scalar deleting dtor'	match	
+00650f94	EEUIEHKUnitSelection::`scalar deleting dtor'	match	
+00650fbf	EEUIEHKPlayerEvent::`scalar deleting dtor'	match	
 00651420	EEAreaEffect::Slot20	match	
 00658785	EEUIEndCinematicModeEvent::ProcessEvent	match	
 006587bc	FUN_006587bc	equiv	
@@ -4835,6 +4922,7 @@
 006599af	FUN_006599af	match	
 00659a3b	FUN_00659a3b	match	
 00659b44	EEUIEndCinematicModeEvent::`scalar deleting dtor'	match	
+00659b6f	EEUIFMainGame::UpdateKeyboard	match	
 00659bf8	EEMEndCinematic::EEMEndCinematic	match	
 00659c25	EEMHealUnit::EEMHealUnit	match	
 00659ca2	EEMSendFlare::EEMSendFlare	match	
@@ -4923,6 +5011,7 @@
 006622b2	EEUserInterface::FUN_006622b2	match	
 006622dd	FUN_006622dd	equiv	
 006629cb	EEUserInterface::FUN_006629cb	equiv	
+00662ab4	std::vector<WonderTime_0065051d, std::allocator<WonderTime_0065051d> >::insert	match	
 00662de8	EEMLoadPercent::EEMLoadPercent	match	
 00662e1c	EEUIEPDCSFormOpen::`scalar deleting dtor'	match	
 00662e47	EEUIEPDCSFormClose::`scalar deleting dtor'	match	

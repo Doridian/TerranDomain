@@ -191,6 +191,7 @@ public:
     void SetTabbing(bool isOn);
     bool SetTabStop(U32 index);
     void SetUseToolTips(bool useToolTips) { mUseToolTips = useToolTips; }
+    void SetHasToolTipShadow(bool hasToolTipShadow) { mHasToolTipShadow = hasToolTipShadow; }     // (our name)
     void ShiftTab();
     void Tab();
     void UnloadBackgrounds();

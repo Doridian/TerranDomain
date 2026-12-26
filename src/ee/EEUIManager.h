@@ -32,6 +32,7 @@ public:
 ASSERT_SIZE(EEUIManager, 0x140);
 
 void FUN_005c2bfa();                            // the main form is as at the start
+U32 FUN_005c2c07();                             // more than 0: its control 253 shows
 void FUN_00667a8a(bool isBlinking);             // the button for the civilization's points
 
 bool FUN_00651420();                            // always false

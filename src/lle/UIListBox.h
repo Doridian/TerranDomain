@@ -61,6 +61,7 @@ public:
     U32 GetLineCount() const;
     const std::vector<T> &GetDataArray() const { return mLines; }
     const T &GetData(U32 index) const { return mLines[index]; }
+    T &GetLine(U32 index) { return mLines[index]; }        // to change it (our name)
     const UIScrollBar *GetScrollBar() const { return mScrollBar; }
     void SetStartingDisplayLine(U32 line)
     {

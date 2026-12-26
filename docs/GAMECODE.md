@@ -656,11 +656,39 @@ whether it can be there (`mCanBeThere`). A click counts only if all can. Farms a
 those that can't be there are left out. The order carries only the first picture's tile. Walls take a click for the start and one for each end, and the right button ends them.
 A gate goes only on a wall. A calamity that needs no place is cast at once (`0064f9c3`).
 
-**Hot keys** come from two places. The interface's database has the forms' own, and `0064c8b0`
-adds those of the game in code, in three groups that `0064fbb3` turns on and off:
-the digits (select a saved group, twice to go there, with shift to add it, with ctrl to save it), Alt with S, D, G
-or A for the units' behaviour, Alt+F for the flare, F1 to F11, space for the last event, and ctrl with letters for the
-next unit of a kind. A port that lets the player bind keys has to cover both.
+**Hot keys** come from two places. The interface's database has the forms' own, and the main form's
+constructor (`0064c8b0`) adds those of the game in code, in three groups that `0064fbb3` turns on and off. They name
+places on the keyboard (DirectInput's codes); the letters here are an American keyboard's:
+
+| key | what it does |
+| --- | --- |
+| 1 to 0 | selects a saved group; twice goes there |
+| the same with shift, ctrl, alt | adds the group to the selection; saves the selection as the group; selects it and goes there |
+| Alt+S, D, G, A | the units' behaviour 0, 1, 2 and 5 |
+| B, A, F, D (with shift as well) | selects the closest aircraft of kind 0, 1, 2 or 3 |
+| ctrl and A, B, C, D, F, G, I, N, Q, R, S, V, X or Y | the next unit of a class; H without ctrl is the town centers |
+| `,` (with shift as well) | the next unit that can fight and has nothing to do |
+| Tab (with shift as well) | the next citizen that has nothing to do |
+| `.` | the camera follows the unit |
+| space | goes to the last event |
+| arrows; `[`, `]`; `` ` `` held | scroll; zoom; the camera turns with the mouse |
+| shift, held | orders are queued |
+| Delete, shift+Delete | kills the selected units |
+| Alt+F | the flare |
+| Escape | ends the mode |
+| Return, the keypad's Enter | the chat |
+| Page Up | the messages before |
+| the keypad's + and - | the game's speed |
+| F1 | back to the scenario editor |
+| F2 | the perspective |
+| F3 | pause |
+| F4, shift+F4, ctrl+F4 | saves quickly, loads that, the form for both |
+| F5 | shows hidden units |
+| F10 | the options, when it's let go |
+| F11 | the clock or the frames per second |
+| Ctrl+Alt+Z, Ctrl+Shift+Z | sends `EEMAttackPlayers`: a test's |
+
+A port that lets the player bind keys has to cover both places.
 
 ### What a port has to change
 
@@ -688,8 +716,8 @@ next unit of a kind. A port that lets the player bind keys has to cover both.
 
 `tests/ee/UserInterface.cpp` runs the loop, the messages, the window's and the
 queue against the original's, `tests/ee/MainForm.cpp` the modes and pointers
-that don't match. Not written yet: the main form's constructor with its hot
-keys (`0064c8b0`), what it does from `0064fd4e` on but for `0065029e`, the other forms and `EEUIManager`.
+that don't match, `tests/ee/MainFormRounds.cpp` what the form does in each round. Not
+written yet: the other forms, the events' `ProcessEvent` and `EEUIManager`.
 
 ## What has made it match
 

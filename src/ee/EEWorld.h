@@ -154,6 +154,7 @@ public:
     void FUN_00530913(EEComplexUnit *unit);             // it isn't in the world any more
 
     U32 FUN_0044131b() const { return mTeams.size(); }
+    EETeam &GetTeam(U32 index) { return mTeams[index]; }        // (our name)
     unsigned short GetNextHerd() { return ++mLastHerd; }        // these two (our names)
     S32 GetNextTown() { return ++mLastTown; }
     EEGhostUnit *GetGhost(U32 index) { return mUnknown9c0[index]; }

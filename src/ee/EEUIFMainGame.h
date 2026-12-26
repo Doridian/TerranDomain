@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/GE3DPoint.h"
 #include "../lle/GERhombus.h"
 #include "../lle/UIForm.h"
 #include "../lle/UWideString.h"
@@ -21,6 +22,7 @@ class EECalamityClass;
 class EEComplexUnit;
 class EESMDialogMessage;
 class EEUIFMainGame;
+class EEUIFMGGroup;
 class EEUnit;
 class EEUnitClass;
 class GEColor;
@@ -77,22 +79,13 @@ enum {
     kPointerFlare = 22
 };
 
-// what shows a selected unit (its class's name isn't known)
-class Class_0060bd19_4ec {
-public:
-    virtual void Slot00() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot0c() = 0;
-    virtual void Slot10() = 0;                  // the unit isn't as it was
-};
-
 // Makes units for testing, or clones or removes them, with the lists of the form for that (its name
 // isn't known)
 class Class_0064c3a1 {
 public:
     Class_0064c3a1(EEUIFMainGame *form);
-    ~Class_0064c3a1();
+    ~Class_0064c3a1() {}
+    void FUN_005248d4();                        // does nothing
     void FUN_006048ab(const GE2DPoint &point);  // empty
     void FUN_0064c561(const GE2DPoint &point);  // makes one there, with shift or control held
     void FUN_0064c6e0();                        // fills the list
@@ -109,23 +102,49 @@ public:
 
 ASSERT_SIZE(Class_0064c3a1, 0x2c);
 
+// The parts that the panel can show, EEUIFMainGame::mGroups; the names are their classes'
+enum {
+    kGroupMain = 0,
+    kGroupStatistics = 1,
+    kGroupChat = 2,
+    kGroupDiplomacy = 3,
+    kGroupOptions = 4,
+    kGroupCivBuilder = 5,
+    kNumGroups
+};
+
 typedef bool (*EEUIKeyboardHandler)(EEUIFMainGame *form);       // true: the hot keys aren't looked at
 typedef S32 (*EEUIMouseHandler)(const GE2DPoint &mouse, EEUIFMainGame *form);
 
 class EEUIFMainGame : public UIForm {
 public:
+    EEUIFMainGame(UIManager *manager, const UIDbDataForms &data);
+    virtual ~EEUIFMainGame();
+    virtual void Activate();
+    virtual void Deactivate();
     virtual S32 UpdateKeyboard();
     virtual S32 UpdateMouse();
 
+protected:
+    virtual void Close();
+    virtual S32 CopyData();
+    virtual S32 DrawPolygons();
+    virtual void Open();
+
+public:
     void FUN_005248d4();                        // does nothing
+    // shows what someone says for a time in milliseconds
+    void FUN_0064dd8d(const GEColor &color, const UWideString &name, const UWideString &text, U32 time);
     void FUN_0064df0a(const GE2DPoint &point, S32 direction);           // orders a gate
     void FUN_0064df20(const GE2DPoint &start, const GE2DPoint &end);    // and a wall
-    void FUN_0064df36(bool);                    // empties it
+    void FUN_0064df36(bool isShown);            // the panels are as the player's epoch has them, or without pictures
     void FUN_0064e0a8(const UWideString &epoch);
+    void FUN_0064e5fe(U32 group);               // makes one of mGroups
     void FUN_0064e6ea(const GEColor &color, const UWideString &name, const UWideString &text, U32 time, U32 kind);
     void FUN_0064e711(const EESMDialogMessage *message);
-    void FUN_0064e9ad(bool);                    // closes the group of buttons that is open
+    void FUN_0064e9ad(U32 group);               // shows another group of the form's controls
     void FUN_0064ea61();                        // the bars of a cutscene are gone
+    void FUN_0064eb02(bool isPaused);           // the line that says so
     bool FUN_0064edc6(const GE2DPoint &mouse);  // chooses the pointer; whether the mouse is in the view
     S32 FUN_0064eb64(EEUnit *unit, U32 flags, bool isHidden);               // the pointer over a unit, 0 for the usual one:
     S32 FUN_0064ec5f(EEUnit *unit, U32 flags, U32 selected, bool isHidden); // by what the selected units can do.
@@ -139,6 +158,7 @@ public:
     void FUN_0064f86c(S32 technology);          // for a gate
     void FUN_0064f92a(S32 technology);          // for a wall
     void FUN_0064f9c3(S32 technology);          // for a calamity
+    void FUN_0064fb04(U32 height);              // moves the lines of what is said down
     void FUN_0064fb30();                        // whom to heal
     void FUN_0064fbb3(U32 keys);                // which hot keys work
     void FUN_0065029e();                        // the pointer, by what is under it
@@ -146,13 +166,13 @@ public:
     void FUN_0064f70d();                        // and goes on
     void FUN_0064fc01(U32 mode);                // changes mUnknown5c0
     void FUN_0064fc73();                        // and they come
-    void FUN_0064fcfb();
+    void FUN_0064fcfb();                        // the text of a scenario goes
+    void FUN_0064fd4e();                        // shows the player's numbers, five times a second
+    void FUN_00650480();                        // the buttons of the saved groups
     void FUN_006504c2();                        // shows the selected units
 
     UWideString mUnknown1a0[36];                // 1a0
-    U32 mUnknown470;                            // 470
-    U32 mUnknown474;                            // 474
-    U32 mUnknown478;                            // 478
+    GE3DPoint mUnknown470;                      // 470
     GERhombus mUnknown47c;                      // 47c
     EEUIBuildWall mWall;                        // 494
     EEUIBuildGate mGate;                        // 4b4
@@ -162,8 +182,7 @@ public:
     unsigned char mUnknown4e0[4];
     TSCriticalSection *mErrorCriticalSection;   // 4e4 the original's name, from an assertion
     Class_0064c3a1 *mUnknown4e8;                // 4e8
-    Class_0060bd19_4ec *mUnknown4ec;            // 4ec the first of six that show something
-    unsigned char mUnknown4f0[0x14];
+    EEUIFMGGroup *mGroups[kNumGroups];          // 4ec what the panel can show (our name)
     TMPoll *mUnknown504;                        // 504
     EEAScroll *mScroll;                         // 508
     EEAMouseClick *mClick;                      // 50c
@@ -214,6 +233,7 @@ S32 FUN_00659656(const GE2DPoint &mouse, EEUIFMainGame *form);
 S32 FUN_006597ff(const GE2DPoint &mouse, EEUIFMainGame *form);
 S32 FUN_006599af(const GE2DPoint &mouse, EEUIFMainGame *form);
 bool FUN_00651420(EEUIFMainGame *form);         // always false
+bool CameraKeyboard(EEUIFMainGame *form);       // the same for kModeCamera (our name): the linker folds them
 bool FUN_00659a3b(EEUIFMainGame *form);         // of a cinematic: the only keys then
 
 #endif

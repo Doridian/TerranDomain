@@ -22,6 +22,10 @@
 #include "UnitFunctions.h"
 #include "EmpireEarth.h"
 
+EEAMouseClick::EEAMouseClick() : mMessage(NULL)
+{
+}
+
 void EEAMouseClick::FUN_0040164c()
 {
     if (mMessage != NULL) {

@@ -42,6 +42,7 @@
 #include "EEPathManager.h"
 #include "EESelectedGroup.h"
 #include "EEUIManager.h"
+#include "EEUIFMGGroup.h"
 #include "EEFOFindNewTarget.h"
 #include "EEAIGPModifierEnemyAvoidance.h"
 #include "EEUCAirAnimal.h"
@@ -3770,7 +3771,7 @@ void EEUnitClass::FUN_00625904(EEComplexUnit *unit)
 #define UPDATE_SELECTED(unit)                                                                                 \
     if (unit->GetPlayer() == EEWorld::DAT_00918300.GetOwnPlayer()                                             \
         && unit->GetPlayer()->mSelection->FUN_005f6507(unit))                                                 \
-        gUIManager->mUnknown12c->mUnknown4ec->Slot10();
+        gUIManager->mUnknown12c->mGroups[kGroupMain]->Slot10();
 
 void EEUnitClass::FUN_00625a31(EEComplexUnit *unit)
 {

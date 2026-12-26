@@ -44,6 +44,11 @@ public:
     void FUN_00510e5d();                                    // reads the device
     void FUN_0053a0ce(const GERectangle &bounds);           // stays in others
     void FUN_00510dad();                                    // keeps it in its bounds
+    void SetPosition(const GE2DPoint &position)             // (our name)
+    {
+        mPosition = position;
+        FUN_00510dad();
+    }
 
     GE2DPoint mPosition;                                    // 4
     GE2DPoint mDrawnPosition;                               // c
