@@ -8,6 +8,7 @@
 
 class EECalamityClass;
 class EEComplexUnit;
+class EEUnit;
 class GE3DPoint;
 
 class EECalamityManager {
@@ -35,8 +36,9 @@ public:
     virtual void Slot28(S32, S32);
     virtual void Slot2c(S32);
     virtual void Slot30(EEComplexUnit *unit, S32 x, S32 y);     // before it's cast
-
-    S32 FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool, bool);   // why it can't be cast, 0 if it can
+    virtual void Slot34(S32);
+    virtual void Slot38() = 0;
+    virtual S32 FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool, EEUnit *target);   // why it can't be cast, 0 if it can
 
     unsigned char mUnknown4[0x18];
     U32 mUnknown1c;                                             // 1c how far, in tiles

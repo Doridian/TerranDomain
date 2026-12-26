@@ -125,6 +125,9 @@ public:
     float GetX() const { return mModel.GetLocation().GetX(); }
     float GetY() const { return mModel.GetLocation().GetY(); }
     EEPPatrolGroup *GetPatrolGroup() const { return mUnknown1c4; }
+    bool GetUnknown340() const { return mUnknown340; }
+    bool GetUnknown338() const { return mUnknown338; }
+    S32 GetPower() const { return mPower; }
     EEUnitGoal *GetCurrentGoal() const { return mCurrentGoal; }
     EEGoalQueueContainer &GetGoalQueue(U32 index) { return mGoalQueues[index]; }
     std::vector<EEGoalQueueContainer> &GetGoalQueues() { return mGoalQueues; }

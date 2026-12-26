@@ -166,7 +166,7 @@ bool EEUGCastCalamity::FUN_0060e793(EEComplexUnit *unit)
     if (node != NULL) {
         EECalamityClass *calamity = EECalamityManager::FUN_0040cebd()->FUN_004a8fb7(node->GetField_cc());
         if (calamity != NULL)
-            result = calamity->FUN_004a8952(unit, location, mTileX, mTileY, true, false) == 0;
+            result = calamity->EECalamityClass::FUN_004a8952(unit, location, mTileX, mTileY, true, NULL) == 0;
     }
     return result;
 }

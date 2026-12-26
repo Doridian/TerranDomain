@@ -128,7 +128,7 @@ enum {
 };
 
 // shows an order's effect for a group, on the ground or at the unit it's about
-void FUN_004b12a2(EEActiveGroup *group, EEUnit *target, U32 player, U32 effect, U32 queue);
+void FUN_004b12a2(EEGroup *group, EEUnit *target, U32 player, U32 effect, U32 queue);
 
 inline void EEComplexUnit::FUN_005e15a6(EEActiveGroup *group)
 {

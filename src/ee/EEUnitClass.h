@@ -172,6 +172,7 @@ public:
 
     EEGraphicEffect *GetField_250() const { return mField_250; }
     S32 GetTech() const { return mTech; }
+    bool FUN_00620f6b(U32 unitClass);           // whether a rally point for that class is for this one, too
     U32 GetIndex() const { return mIndex; }
     bool GetIsBelow() const                                         // whether its units are under water
     {
