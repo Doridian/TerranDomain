@@ -18,11 +18,11 @@ public:
     virtual S32 FUN_0061b677(EEComplexUnit *unit, U32 trigger);
     virtual void FUN_00604e69(EEComplexUnit *unit);
     virtual void FUN_00606844(EEComplexUnit *unit);
-    virtual void FUN_0062462b(EEComplexUnit *unit);
+    virtual S32 FUN_0062462b(EEComplexUnit *unit);
     virtual void FUN_00608e30(std::vector<EEUnit *> *units, EEUnit *container, U2DPoint<S32> *containerAt, U2DPoint<S32> *unitsAt);
     virtual bool FUN_00601e40(EEUnit *container, EEUnit *unit);
     virtual bool FUN_0060a15b(EEUnit *container, U32 x, U32 y);
-    virtual void FUN_0060a00f(EEComplexUnit *unit, EEComplexUnit *container, GE3DPoint &middle, GE3DPoint &location);  // where a unit goes to get in
+    virtual bool FUN_0060a00f(EEComplexUnit *unit, EEComplexUnit *container, GE3DPoint &middle, GE3DPoint &location);  // where a unit goes to get in
 };
 
 ASSERT_SIZE(EEUCHelicopterTransport, 0x628);

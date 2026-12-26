@@ -14,7 +14,13 @@ public:
 
 class EEUnitSetManager {
 public:
-    EEUnitSet *GetSet(U32 set) { if (mSets.size() > set) return mSets[set]; else return NULL; }  // the same inline (our name)
+    EEUnitSet *GetSet(U32 set)                  // the same, inline (our name)
+    {
+        if (mSets.size() > set)
+            return mSets[set];
+        else
+            return NULL;
+    }
     U32 FUN_0040dd91() const { return mSets.size(); }
     EEUnitSet *FUN_0040dd73(U32 set)            // NULL without
     {

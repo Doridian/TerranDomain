@@ -52,7 +52,7 @@ void EEUGExplore::FUN_0060aaa1(UWideString &text)
     text += "Exploring";
 }
 
-void EEUGExplore::FUN_0060f318(GE2DPoint &point)
+void EEUGExplore::FUN_0060f318(GE3DPoint &point)
 {
     float half = 0.5f;
     point.SetX(mTileLocation.GetX() + half);

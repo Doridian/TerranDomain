@@ -285,7 +285,7 @@ DIFFTEST(ComplexUnitTileOnLand, "EEComplexUnit::FUN_00616a49")
         MakeWorld(t);
         for (i = 0; i < 4; i++) {
             continents[i] = sContinents[i];
-            sContinents[i]->mIsWater = i == 1 || t.OneIn(4);
+            sContinents[i]->mKind = i == 1 || t.OneIn(4);
         }
         for (i = 0; i < kSize * kSize; i++)
             sContinentOf[i] = t.OneIn(3) ? t.Random(0, 3) : 1;
@@ -714,7 +714,7 @@ DIFFTEST(ComplexUnitTakesCalamities, "EEComplexUnit::FUN_005e9131")
     bool (EEComplexUnit::*take)(EEComplexUnit *, U32 *);
     t.Function(take);
     sTest = &t;
-    Replace(0x0061e45d, HasCalamity);
+    Replace(t, "EEUnitClass::FUN_0061e45d", HasCalamity);
     while (t.Case(10000)) {
         MakeWorld(t);
         MakeOthers();
@@ -786,8 +786,8 @@ DIFFTEST(ComplexUnitOneGetsOut, "EEComplexUnit::FUN_005eeeb8")
     static const S32 sTypes[] = { 0, kClassFortress, kClassLandTransport, kClassNavalTransport };
     t.Function(getOut);
     sTest = &t;
-    Replace(0x00601e40, MayEnter);
-    Replace(0x00605094, MayEnter);
+    Replace(t, "EEUCFortress::FUN_00601e40", MayEnter);
+    Replace(t, "EEUCHelicopterTransport::FUN_00601e40", MayEnter);
     Replace(0x0052bfa4, IsInSet);
     Replace(0x0062e201, FindFreePlace);
     Replace(t, "EEComplexUnit::FUN_005eed30", NoteGetsOut);

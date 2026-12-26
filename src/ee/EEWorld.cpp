@@ -376,7 +376,7 @@ void EEWorld::FUN_0053b7ab()
     delete scenarioManager;
     scenarioManager = NULL;
     mTeams.clear();
-    EECalamityManager::FUN_0040cebd()->FUN_004a8aa4();
+    EECalamityManager::Instance()->FUN_004a8aa4();
     for (U32 i = 1; i < mPlayerCount; i++) {
         if (mPlayers[i] != NULL && GetPlayer(i)->mUnknowna2c < 768) {
             for (U32 j = 1; j < mPlayerCount; j++) {
@@ -919,7 +919,7 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
         mEnvironment->FUN_005248d4();
     FUN_0053115b(state->mCalamities);
     if (mUnknownb2c->mUnknown8 != NULL)
-        EECalamityManager::FUN_0040cebd()->FUN_004a90dd(state->mMajor, state->mMinor, mUnknownb2c->mUnknown8);
+        EECalamityManager::Instance()->FUN_004a90dd(state->mMajor, state->mMinor, mUnknownb2c->mUnknown8);
     gUserInterfaceThread->FUN_006620a1(26.0f / 30.0f);
     state->ReadUnlock();
     gMusicManager->FUN_0052723c(1);
@@ -1214,7 +1214,7 @@ void EEWorld::FUN_00530989()
 void EEWorld::FUN_0053b90b()
 {
     mEffects->FUN_004fbe75();
-    EECalamityManager::FUN_0040cebd()->FUN_004a8aa4();
+    EECalamityManager::Instance()->FUN_004a8aa4();
     FUN_0053115b(new EEPCalamityHelper);
     FUN_0052e0d2();
     EEScenarioManager *&scenarioManager = mScenarioManager;

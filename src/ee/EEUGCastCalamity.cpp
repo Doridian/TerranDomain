@@ -50,7 +50,7 @@ void EEUGCastCalamity::FUN_0060e3c1(EEComplexUnit *unit)
 {
     EETechTreeNode *node = unit->GetPlayer()->mTechTree->FUN_004019a1(mCalamityType);
     if (node != NULL) {
-        EECalamityClass *calamity = EECalamityManager::FUN_0040cebd()->FUN_004a8fb7(node->GetField_cc());
+        EECalamityClass *calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
         if (calamity != NULL)
             calamity->Slot30(unit, mTileX, mTileY);
     }
@@ -65,19 +65,19 @@ void EEUGCastCalamity::FUN_0060e411(EEComplexUnit *unit)
     EEPlayer *player = unit->GetPlayer();
     EETechTreeNode *node = player->mTechTree->FUN_004019a1(mCalamityType);
     if (node != NULL) {
-        EECalamityClass *calamity = EECalamityManager::FUN_0040cebd()->FUN_004a8fb7(node->GetField_cc());
+        EECalamityClass *calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
         if (calamity != NULL) {
             switch (calamity->Slot14()) {
             case 1:
-                isCast = EECalamityManager::FUN_0040cebd()->FUN_004a8df4(
+                isCast = EECalamityManager::Instance()->FUN_004a8df4(
                     node->GetField_cc(), mSourceUnit->GetUnitID(), player->GetPlayerNumber());
                 break;
             case 2:
-                isCast = EECalamityManager::FUN_0040cebd()->FUN_004a8e46(
+                isCast = EECalamityManager::Instance()->FUN_004a8e46(
                     node->GetField_cc(), mSourceUnit->GetUnitID(), mTileX, mTileY, player->GetPlayerNumber());
                 break;
             case 3:
-                isCast = EECalamityManager::FUN_0040cebd()->FUN_004a8f05(node->GetField_cc(), mSourceUnit->GetUnitID(),
+                isCast = EECalamityManager::Instance()->FUN_004a8f05(node->GetField_cc(), mSourceUnit->GetUnitID(),
                                                                          mTargetUnit->GetUnitID(),
                                                                          player->GetPlayerNumber());
                 break;
@@ -164,7 +164,7 @@ bool EEUGCastCalamity::FUN_0060e793(EEComplexUnit *unit)
 
     EETechTreeNode *node = unit->GetPlayer()->mTechTree->FUN_004019a1(mCalamityType);
     if (node != NULL) {
-        EECalamityClass *calamity = EECalamityManager::FUN_0040cebd()->FUN_004a8fb7(node->GetField_cc());
+        EECalamityClass *calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
         if (calamity != NULL)
             result = calamity->EECalamityClass::FUN_004a8952(unit, location, mTileX, mTileY, true, NULL) == 0;
     }
@@ -297,7 +297,7 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     case kTriggerUnitInWeaponRange: {
         EETechTreeNode *node = unit->GetPlayer()->mTechTree->FUN_004019a1(mCalamityType);
         if (node != NULL) {
-            EECalamityClass *calamity = EECalamityManager::FUN_0040cebd()->FUN_004a8fb7(node->GetField_cc());
+            EECalamityClass *calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
             if (calamity != NULL) {
                 EEUnitSet *set = DAT_00917570.FUN_0040dd73(145);
                 if (set != NULL && set->FUN_0052bfa4(unit->mClass->mIndex))

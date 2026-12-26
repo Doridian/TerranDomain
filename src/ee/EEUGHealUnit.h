@@ -31,8 +31,9 @@ public:
     virtual void FUN_0060d7a5(EEComplexUnit *unit);
 
     bool FUN_00612c2f(EEComplexUnit *unit, EEComplexUnit *healee);  // whether it's near enough
-    EEComplexUnit *FUN_004a9a9e() const;                            // the healee; folded with others that return their 38
     void FUN_00612de9(EEComplexUnit *healee);                       // changes the healee
+
+    EEComplexUnit *FUN_004a9a9e() const;                            // mHealee
 
     static const UString sStringID;
 

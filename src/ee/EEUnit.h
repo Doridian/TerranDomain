@@ -42,6 +42,7 @@ public:
     virtual void FUN_005ea210(S32 x, S32 y);                        // starts to see from there
     virtual S32 FUN_0061648e();
     virtual void FUN_005eb579(FILE *file, S32);                     // all of it, for the out of sync dump
+    bool FUN_0046efcf();                        // whether it only marks a place: 223 or 260
     virtual bool FUN_006167c7(EEUnit *other);                      // whether other may stand where it stands
     virtual S32 FUN_00616808(U32 parts);                           // a checksum of parts of it
     // the tile within distance of it that is on land or water as isWater says
@@ -68,6 +69,16 @@ public:
     EEPlayer *GetPlayer() const { return (EEPlayer *)mPlayer; }
     EEComplexUnit *GetComplexUnit() const { return mComplexUnit; }
     U32 GetResource() const { return mResource; }
+    void SetResource(U32 resource)                                  // (our name)
+    {
+        if (mResource != resource)
+            mResource = resource;
+    }
+    void SetResourceAmount(S32 amount)
+    {
+        if (mResourceAmount != amount)
+            mResourceAmount = amount;
+    }
 
     bool FUN_0046efcf() const;                                      // whether it's just a waypoint or a point of a path
     void FUN_0061624b(S32 amount);                                  // gives it a resource

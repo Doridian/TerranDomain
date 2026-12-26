@@ -10,10 +10,22 @@
 
 class UWideString;
 
+// what shows a selected unit (its class's name isn't known)
+class Class_0060bd19_4ec {
+public:
+    virtual void Slot00() = 0;
+    virtual void Slot04() = 0;
+    virtual void Slot08() = 0;
+    virtual void Slot0c() = 0;
+    virtual void Slot10() = 0;                  // the unit isn't as it was
+};
+
 // the one of the game itself
 class EEUIFMainGame : public UIForm {
 public:
-    unsigned char mUnknown[0x5df - sizeof(UIForm)];
+    unsigned char mUnknown[0x4ec - sizeof(UIForm)];
+    Class_0060bd19_4ec *mUnknown4ec;            // 4ec
+    unsigned char mUnknown4f0[0xef];
     bool mUnknown5df;                           // 5df it's to be filled anew
     unsigned char mUnknown5e0[3];
     bool mUnknown5e3;                           // 5e3 its button for the civilization blinks

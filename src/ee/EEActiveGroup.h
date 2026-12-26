@@ -4,6 +4,7 @@
 #ifndef EE_EEACTIVEGROUP_H
 #define EE_EEACTIVEGROUP_H
 
+#include "EEUnitClassUpgrade.h"
 #include "../lle/GE3DPoint.h"
 #include "EEComplexUnit.h"
 #include "EEGroup.h"
@@ -188,6 +189,13 @@ inline float EEComplexUnit::FUN_0054a53e()
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd415(this);
     return mUpgrade->GetPerAngularAcceleration();
+}
+
+inline float EEComplexUnit::FUN_00626391()
+{
+    if (mActiveGroup != NULL)
+        return mActiveGroup->FUN_005dd3d3(this);
+    return mUpgrade->GetPerSpeed();
 }
 
 inline void EEComplexUnit::FUN_0054a55b(float velocity)

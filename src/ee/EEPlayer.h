@@ -97,6 +97,9 @@ public:
     virtual bool Slot74() { return false; }                         // whether a person plays it
     virtual S32 FUN_004a0230(S32) { return 1; }
     virtual S32 FUN_00556ebc(S32);
+    void AddUnknownb10(S32 places) { mUnknownb10 += places; }       // (our name)
+    void RemoveUnknownb10(S32 places) { mUnknownb10 -= places; }    // (our name)
+    S32 FUN_00556e11(bool, bool);                                   // the places its units take
     virtual bool FUN_00557115(EETechTreeNode *technology, S32 unitClass, S32);
     virtual void FUN_00557147(U32 player, S32 damage, EEUnit *unit);    // another player did damage to a unit
     virtual void FUN_0043d2fd(S32);
@@ -122,6 +125,7 @@ public:
     virtual bool FUN_0055a5cc(U32 unitClass);                       // starts its next queued improvement: whether there's none
 
     EEUnitClassUpgrade *GetUpgrade(U32 unitClass)  { return mUpgrades[unitClass]; }
+    EEUnitClassUpgrade *GetUpgradeOf(EEUnitClass *unitClass) { return GetUpgrade(unitClass->GetIndex()); }  // (our name)
 
     EETechTree *GetTechTree() const { return mTechTree; }
     U32 GetUnknownae8() const { return mUnknownae8; }
@@ -137,6 +141,8 @@ public:
     {
         mEvents.FUN_0055eda6(where, kind, player, value, isNew);
     }
+    float GetUnknowna34() const { return mUnknowna34; }
+    float GetUnknowna3c() const { return mUnknowna3c; }
     EEAirTrafficControl *GetAirTrafficControl(S32 kind) const { return mAirTrafficControls[kind - 1]; }
     void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
 
@@ -167,7 +173,6 @@ public:
     bool FUN_00556c16(U32 unitClass, S32 improvement);              // whether it can't be improved more
     void FUN_00556d0d();                                            // gives its herds new ids
     void FUN_00556d6e();                                            // and its towns
-    S32 FUN_00556e11(bool withWaiting, bool withInside);            // its population
     bool FUN_00556ed1(EETechTreeNode *technology, S32 unitClass, S32 count);    // whether it can pay for it in the other way
     U32 FUN_0055701a();                                             // which of the world's mTeams it's in
     EETown *FUN_0055706e(S32 number);                               // NULL without

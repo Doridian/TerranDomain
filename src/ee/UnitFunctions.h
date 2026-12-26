@@ -8,21 +8,29 @@
 #include "../lle/U2DPoint.h"
 
 #include "../lle/U2DPoint.h"
+#include "EEUnit.h"
 #include "EmpireEarth.h"
 #include "EEPhysics.h"
 
 #include <algorithm>
 #include <vector>
 
+// Not windows.h's max and min: of two equal ones they take the first (our names).
+#define LARGER(first, second) ((first) >= (second) ? (first) : (second))
+#define SMALLER(first, second) ((first) <= (second) ? (first) : (second))
+
 class EEComplexUnit;
 class EEGhostUnit;
 class EEGraphicObject;
+class EESoundObject;
 class GE3DPoint;
 class GETransformation;
 class EEPlayer;
 class RTSPlayer;
 class RTSTile;
+class EEFOFindNewTargetScreenBase;
 class EEUnit;
+class EEUnitGoal;
 class EEUnitClass;
 class EEUnitClassUpgrade;
 
@@ -61,6 +69,50 @@ void FUN_0062f971(U32 flags, std::vector<U32> &bits);   // adds each flag that's
 bool EEUUGetIsUnitClassTargetable(EEUnitClass *unitClass);  // whether it is one that others go after when hit
 bool FUN_00631a70(EEUnit *unit, EEPlayer *player);          // whether it is hidden from the player
 bool FUN_00630e07(EEComplexUnit *unit, EEUnit *target);   // whether the unit can heal it
+bool FUN_0062e8d7(EEUnit *unit, U32 unitClass, S32 x, S32 y, S32 width, S32 height, bool);  // whether it can be built there
+void FUN_00630b90(S32 x, S32 y, S32 width, S32 height, std::vector<U2DPoint<S32> > &tiles);     // the tiles around those
+void FUN_00631236(S32, S32 x, S32 y, S32 width, S32 height, std::vector<U2DPoint<S32> > &tiles);
+void FUN_00635288(const GE3DPoint &middle, float radius, std::vector<U2DPoint<S32> > &tiles);   // the tiles around it
+// a sound as loud as it is where the unit is
+void FUN_0062d22b(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
+bool FUN_00605d3c(EEComplexUnit *unit, EEUnit *target);     // whether it's over the target
+void FUN_0062a476(EEUnit *unit, GE3DPoint &location);    // in the water, as deep as its class may be
+void FUN_006291a0(EEUnit *unit, std::vector<GE3DPoint> *path, bool);    // smooths a ship's path
+void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);              // those that far away
+EEComplexUnit *FUN_00638670(EEUnit *unit, U32 player, bool);        // makes a unit another player's: the new one
+void FUN_006368f4(EEUnit *building);                                        // onto the tiles it takes
+void FUN_00636b26(EEUnit *building);
+void FUN_006377b0(EEUnit *building);                                        // and off them
+void FUN_0063797d(EEUnit *building);
+// one of a vector (our name)
+template <class T>
+inline T &At(std::vector<T> &all, U32 index)
+{
+    return all[index];
+}
+
+// what std::unique does by itself (our name)
+template <class T>
+struct EqualTo {
+    bool operator()(const T &left, const T &right) const { return left == right; }
+};
+
+// sorts it and leaves the second of the same out
+template <class T, class Less, class Equal>
+typename std::vector<T>::iterator FUN_006038ce(std::vector<T> &all, Less less, Equal equal)
+{
+    std::sort(all.begin(), all.end(), less);
+    return std::unique(all.begin(), all.end(), equal);
+}
+
+template <class T, class Less, class Equal>
+void FUN_00603883(std::vector<T> &all, Less less, Equal equal)
+{
+    typename std::vector<T>::iterator end = FUN_006038ce(all, less, equal);
+    all.erase(end, all.end());
+}
+
+bool FUN_0051f96f(EEUnit *unit);                            // and whether the player here does
 bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool);    // whether the player sees it
 EEComplexUnit *FUN_006311a8(EEUnit *unit, EEComplexUnit *part);     // the nearest to the unit of the parts of a gate
 void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // where to fire at it from, if it moves
@@ -109,11 +161,13 @@ void FUN_006355cc(S32 x, S32 y, S32 distance, bool isWhole, std::vector<U2DPoint
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
 S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
+void FUN_0063665f(const std::vector<U2DPoint<S32> > &tiles, U32 set, std::vector<EEUnit *> &units);     // of a set, there
 void FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);     // a player's units that are in a set
 void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);   // the tiles in a square around one
 void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where one can stand around it
 S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1
-bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
+// whether something is in the way to it: a unit, or NULL with the tile where the ground is
+bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, EEUnit **between, S32 *x, S32 *y);
 
 // ee:0062d460, the same: the angle between north and the way from the second
 // place to the first, 0 to pi
@@ -121,16 +175,39 @@ float FUN_0062d460(const GE3DPoint &to, const GE3DPoint &from);
 // ee:0062d528, in another file: the way from one place to another, as a yaw
 float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 
+S32 FUN_0062f451(S32 x, S32 y, S32 otherX, S32 otherY);     // the direction from one tile to another, 0 to 7
+S32 FUN_0045049e(EEUnit *unit, EEUnit *other);              // and from one unit to another
+void FUN_00630c57(S32 distance, S32 x, S32 y, S32 width, S32 height, std::vector<U2DPoint<S32> > &tiles, bool);
+void FUN_00630de5(S32 distance, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles, bool isAdding);    // of a square
+bool FUN_00630466(EEComplexUnit *unit, GE2DPoint &location);                // where to flee from what attacks it
+void FUN_00632f73(const GE2DPoint &from, GE2DPoint &to, S32 direction, S32 distance);
+S32 FUN_00632ffc(S32 direction, bool isStraight);                           // one of those that go away from it
+void FUN_00633413(EEComplexUnit *unit, EEUnit *&target, GE3DPoint &location, EEUnit *other);    // what it aims at
+void FUN_006335d6(EEComplexUnit *unit, const GE3DPoint &target, GE3DPoint &location);   // nine tenths of its range from it
+void FUN_0063366b(EEComplexUnit *unit, GE3DPoint &location);                // the same for a calamity
+U32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEUnit *> &units);  // the units there
+void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
+void FUN_0062ecd1(float volume, const GE3DPoint &location, float *result, float *pan, float *pitch, float);    // a sound as it's heard
+EEComplexUnit *FUN_0062fe01(EEUnit *unit);                                  // the nearest that attacks it
+bool FUN_0062e940(EEPlayer *player, U32 unitClass, S32 x, S32 y, S32 width, S32 height, bool); // whether there's room for a building
+bool FUN_0062e1cf(const GE3DPoint &from, EEUnitClass *unitClass, S32 x, S32 y, S32 size, S32 distance, bool, bool,
+                  bool, GETransformation &location, EEUnit *other);
+bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *building, bool, GETransformation &location);   // where a ship comes out
+void FUN_0063379d(S32 x, S32 y, S32 toX, S32 toY, std::vector<U2DPoint<S32> > &tiles, bool, bool);  // the tiles between two
+
 bool FUN_0062d65d(EEComplexUnit *priest, EEComplexUnit *target);    // whether it can convert or heal it
 
 EEGraphicObject *FUN_0062c5c3(EEPlayer *player, EEUnitClass *unitClass);    // what's shown until its own is loaded
+bool FUN_00637c09(S32 x, S32 y, float, EEUnit **other, bool);       // whether nothing big is on a tile
+void FUN_0063305a(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles, float);     // the tiles it takes
+bool FUN_00630013(EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goal, EEComplexUnit *unit,
+                  const U2DPoint<S32> &tile, S32 distance, bool, bool);         // finds a new target
 bool FUN_0062c7c8(const U2DPoint<S32> &tile, EEComplexUnit *unit);  // whether the unit can stand there
 // ee:0062d528, in another file: the way from one place to another, as a yaw
 // a free place for a unit at the sides of a square: whether there is one
 bool FUN_0062e201(const GE3DPoint &from, EEUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, S32 size, S32 distance,
                   bool, bool, bool isNearest, bool overWater, GETransformation &location, EEUnit *other);
 float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
-void FUN_00630c3b(S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);  // the tiles on its sides
 void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
 // the tile so many tiles away: 0 to 7 are south-west, west, north-west, north, south, south-east, east, north-east
 void FUN_00632e7c(S32 x, S32 y, S32 *otherX, S32 *otherY, S32 direction, S32 distance);
@@ -150,7 +227,6 @@ bool FUN_00631444(EEComplexUnit *unit, EEUnit *target);     // whether it's in r
 bool FUN_0063189c(EEComplexUnit *unit, EEUnit *target);     // of one whose projectile flies in an arc,
 bool FUN_00631935(EEComplexUnit *unit, EEUnit *target, float distance);     // and of a mField_3b0
 // the square of how far a target is, from the unit or from another place
-void FUN_00633413(EEComplexUnit *unit, EEUnit *&target, GE3DPoint &location, EEUnit *other);    // what it aims at
 float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, float y = DAT_0082c730);
 bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);   // whether the ground's in the way
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);

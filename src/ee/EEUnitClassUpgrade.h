@@ -65,8 +65,13 @@ public:
     S32 GetClassReferenceCount() const { return mClassReferenceCount; }
     U32 GetReferenceCount() const { return mReferenceCount; }
     S32 GetLevel(S32 improvement) { return mImprovement.FUN_00626954(improvement); }    // (our name)
+    float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
     float GetAreaEffect() const { return mAreaEffect; }
     float GetField_e8() const { return mField_e8; }
+    float GetUnknownc0() const { return mUnknownc0; }
+    float GetConversionPercent() const { return mConversionPercent; }
+    float GetField_240() const { return mField_240; }
+    S32 GetField_38c() const { return mField_38c; }
     float GetUnknown84() const { return mUnknown84; }
     U32 GetField_2f0(U32 index) const { return index < 4 ? mField_2f0[index] : 0; }
     float GetAttack() const { return mAttack; }

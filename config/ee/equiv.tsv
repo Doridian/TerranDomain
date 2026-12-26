@@ -218,6 +218,54 @@
 005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order
 005f912f	EESavedGroup::FUN_005f912f	tested	registers: the index is in edi and the vtable in ebp in the original, the other way round in ours
 005f93f3	EESelectedGroup::FUN_005f93f3	tested	inlining: the original calls the map's constructor, ours has it inline
+005fa7a5	EEUCAirAnimal::FUN_0061e737	read	a product: the original loads both factors, ours multiplies by the second from memory
+005fa9f2	EEUCAirAnimal::FUN_0061ad41	tested	order of blocks: the end that three states share is behind another of them; and how the angular velocity of a dying one is copied
+005fb688	EEUCAirplane::FUN_0061e737	read	a product: the original loads both factors, ours multiplies by the second from memory
+005fb8e7	EEUCAirplane::FUN_005fb8e7	read	one jump goes to a jump in the original, to where that goes in ours
+005fbba0	EEUCAirplane::FUN_0061ad41	tested	order of blocks: the end that four states share is behind another of them; the loop over the airports' registers; and how the angular velocity of a dying one is copied
+005fc749	EEUCAirplane::FUN_005fc749	read	two stack slots change places, and with them two blocks of an if
+005fcaa8	EEUCAirplane::FUN_005fcaa8	read	registers: one pointer is loaded over another in the original
+005fd12f	EEUCAirplane::FUN_005fd12f	read	one float is stored a few instructions earlier
+005fe1ee	EEUCAirplane::FUN_005fe1ee	read	the scale has a place of its own on the stack in the original
+005fe6aa	EEUCAirplane::FUN_00604e69	tested	inlining: the original calls vector's begin() and operator+ for the queues of orders, and with it registers and stack slots
+005fec13	EEUCBasicCitizen::FUN_0061ad41	tested	the switch: a table of jumps in the original, comparisons in ours
+005fef27	EEUCBasicCitizen::FUN_005fef27	tested	inlining and registers: other calls of the iterators' and vector's members are inline
+005ff597	EEUCBasicCitizen::FUN_005ff597	tested	registers and stack slots
+005ffeea	EEUCBasicPriest::FUN_005ffeea	tested	one register
+005fff1b	EEUCBasicPriest::FUN_005fff1b	read	stack slots of the three factors of the chance
+006000c6	EEUCBasicPriest::FUN_006000c6	tested	registers and stack slots, and vector's begin() is inline in ours
+00600267	EEUCBasicPriest::FUN_0061ad41	read	registers: the player and the tile of the target are loaded in another order
+00600381	EEUCBasicPriest::FUN_00600381	tested	registers: the unit's and the target's change places; false is set at the end in ours
+006004f4	EEUCBasicPriest::FUN_0061b677	tested	two conditions' jumps are the other way round, and one to the same end is left out
+00600664	EEUCBasicPriest::FUN_00604e69	tested	registers: the original keeps 0 in one
+00600888	EEUCBomb::FUN_00606109	read	registers, and stack slots of the speed and the pitch
+00600a5c	EEUCBuilding::FUN_00600a5c	tested	inlining: which calls of vector's begin() and operator+ are inline differs, and stack slots
+00601041	EEUCBuilding::FUN_00620a1c	tested	stack slots of the four sides, and y is converted before x once
+0060147b	EEUCBuilding::FUN_0060147b	tested	registers and stack slots, and which ends of the loops over the orders are joined
+006022e3	FUN_006022e3	read	stack slots, and the original calls the copy of an iterator that ours has inline
+00602d70	EEUCGate::FUN_00602d70	read	the two sides of a ?: change places
+00602ecd	EEUCGate::FUN_00602ecd	tested	inlining: the original has EEUnitSetManager's lookup of the set inline, ours calls it; and order of blocks
+00603069	FUN_00603069	tested	registers, and where the flag is set to false
+006038ce	FUN_006038ce	read	registers of the iterator that is returned
+006040f1	EEMap::FUN_006040f1	tested	registers and order of blocks: the original reads the four corners through other addresses
+0060427f	EEMap::FUN_0060427f	tested	registers and order of blocks, as 006040f1
+00605699	EEUCLandTransport::FUN_00608e30	read	one register
+006057cd	EEUCLandTransport::FUN_00609095	tested	where the first tile's area is kept over the second call
+00605844	EEUCLandTransport::FUN_0060a15b	tested	where the first tile's area and this are kept over the calls
+00605d3c	FUN_00605d3c	tested	registers and stack slots of the loops
+0060697e	EEUCNavalBuilding::FUN_00600a5c	tested	inlining: the original calls vector's begin() and operator+ where ours computes the address
+006072e3	EEUCNavalTransport::FUN_00608e30	read	registers: a pointer is loaded over another in the original
+00607410	EEUCNavalTransport::FUN_00608e52	tested	registers and stack slots, and inlining of the iterators' operators
+0060766b	EEUCNavalTransport::FUN_0060a15b	read	the block that returns false is at the end in ours
+00607e2b	EEUCProjectile::FUN_00606109	read	registers of a call's arguments
+006083b2	EEUCSeaAnimal::FUN_006070b8	tested	inlining: the original calls vector's operator+ for the points' addresses; registers and stack slots
+0060864e	EEUCSubmergedNaval::FUN_0060839e	read	a float is negated and stored a few instructions earlier
+00608d6b	EEUCTransport::FUN_00608d6b	tested	registers: 0 and the vector change places
+006090ed	EEUCTransport::FUN_006090ed	read	registers of the tile that is looked for, and the block that found it is behind the loop
+006092f3	EEUCTransport::FUN_006092f3	tested	registers: the flag for the siege towers is in one in the original, on the stack in ours
+00609869	EEUCTransport::FUN_00609869	tested	two comparisons more in ours, of flags that the original knows
+00609c7b	EEUCTransport::FUN_00609c7b	read	registers, and two equal ends joined in another place
+0060a1fe	EEUCTransport::FUN_0060a1fe	read	the animation's flags are read again from memory in the original
 0060ad45	EEUGAttackUnit::EEUGAttackUnit	read	registers: the target is in ebx and the gate's part in edi in the original, the other way round in ours; same calls, tests and stores in the same order
 0060b5cb	EEUGAttackUnit::FUN_0062871e	read	one jump there is a setne, and which copy of the shared `return false` stays
 0060bad0	EEUGBuildRepair::EEUGBuildRepair	read	the loop to the first part tests at its end in the original, at its start in ours; the constant 0.5 is loaded once in the original, added from memory twice in ours
@@ -263,4 +311,35 @@
 00619b9d	EEUnitAction::FUN_00619b9d	tested	stack slots, the order of two comparisons, and the length of the token kept over a call for "remove()"; the rest is the same
 0061ad41	EEUnitClass::FUN_0061ad41	tested	inlining: for the state CheckRange the original has the setter of the unit's mUnknown118 (005fe8e6) inline with calls of GE3DPoint's operators in it, ours calls the setter; two stack slots, and which ends of the last cases are shared. Every state is tested
 0061b677	EEUnitClass::FUN_0061b677	tested	registers: the trigger is in ebx and the goal in edi in the original, the other way round in ours, with other stack slots for it; the goal's answer comes last in the original, first in ours. Every trigger is tested
+0061dae6	EEUnitClass::FUN_0061dae6	read	order of loads around the product of damage and share, which are its factors the other way round in one place; the rest is the same
+0061de61	EEUnitClass::FUN_0061de61	read	inlining: the original calls vector's operator[] for the player's upgrade, ours its operator+
+0061e11c	EEUnitClass::FUN_0061e11c	read	order of two blocks: the shot that hits the ground is behind the one at a unit
+0061e500	EEUnitClass::FUN_0061e500	read	the 1.0 it returns is fld1 in the original, a constant's load in ours
+0061e60c	EEUnitClass::FUN_0061e60c	tested	inlining: the original has EEUnitSetManager's lookup of the set inline, ours calls it
+0061eb9d	EEUnitClass::FUN_0061eb9d	read	stack slots: z and the complex unit change places
+0061ed60	EEUnitClass::FUN_0061ed60	read	one register copied an instruction earlier
+0061efd9	EEUnitClass::FUN_0061efd9	tested	registers and stack slots of the two loops' positions
+0061f0de	EEUnitClass::FUN_0061f0de	read	the last part's position is computed in the pushed register in the original, in x and y themselves in ours: they aren't used after it
+0061f2c1	EEUnitClass::FUN_0061f2c1	read	registers: the pointers' step goes through edx in the original, eax in ours
+0061f3b6	EEUnitClass::FUN_0061f3b6	read	one store an instruction earlier
+0061f4a4	EEUnitClass::FUN_0061f4a4	tested	registers: y goes through ebx in the original, edx in ours, and the map the other way
+0061f59a	EEUnitClass::FUN_0061f59a	tested	registers and stack slots of the loops
+0061f6a4	EEUnitClass::FUN_0061f6a4	tested	inlining, and with it registers: other parts of the two hit tests are calls
+0061fcaf	EEUnitClass::FUN_0061fcaf	tested	registers and stack slots: this has a place on the stack in the original, a register in ours
+0061fee0	EEUnitClass::FUN_0061fee0	tested	registers and stack slots
+00620a68	EEUnitClass::FUN_00620a68	read	the default distance is taken by a jump over the parameter's reload in the original
+00620b3a	EEUnitClass::FUN_00620b3a	tested	inlining: the original calls vector's begin() and operator+ where ours computes the address
+00621277	EEUnitClass::FUN_00621277	tested	inlining: the original calls FUN_005b9d91 for the first of the two points' addresses, ours has it inline; and stack slots
 0062188d	EEUnitClass::FUN_0062188d	read	inlining: from the 17th class on the original calls the constructor of the base (EEUCTransport, EEUCLand, EEUCBuilding, EEUCBasicPriest ...) that ours has inline, and with it other registers and no ebp frame; same calls, constants and stores in the same order (38 % the same bytes). No test: it needs all the tables; the game and the replays make every class with it
+006220e8	EEUnitClass::FUN_006220e8	read	inlining: the original calls FUN_0059e3c5 for the table's row, ours has it inline; and the order of two stores
+006222a8	EEUnitClass::FUN_006222a8	read	inlining: the original has the setter of the unit's mUnknown118 inline, ours calls it; and how -1 gets into a register
+006225e7	EEUnitClass::FUN_006225e7	tested	registers and stack slots; the original calls vector's begin() and deque's iterator in other places
+006233d2	EEFOFindNewTargetInMeleeRange::EEFOFindNewTargetInMeleeRange	read	order of the members' stores and the default argument's load
+00623450	EEUnitClass::FUN_00623450	tested	inlining: the original calls vector's begin() and operator+ in other places
+006238f3	EEUnitClass::FUN_006238f3	read	order of a push and a pop: an effect is loaded through its address in the original
+00623a53	EEUnitClass::FUN_00623a53	read	order of a load and a push, twice
+006240d8	EEUnitClass::FUN_006240d8	tested	registers and stack slots: the radius and the area effect's value change places
+0062428c	EEUnitClass::FUN_0062428c	tested	stack slots
+0062462b	EEUnitClass::FUN_0062462b	tested	registers
+00624df8	EEUnitClass::FUN_00624df8	read	registers and stack slots, and vector's operator[] called where ours has it inline; every call, test and store is there in the same order
+00625a31	EEUnitClass::FUN_00625a31	tested	inlining: the original calls vector's begin() and operator+, and with it other registers

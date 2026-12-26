@@ -77,6 +77,7 @@ public:
     void SetX(float x) { mX = x; }
     void SetY(float y) { mY = y; }
     void SetZ(float z) { mZ = z; }
+    void SetXY(float x, float y) { mX = x; mY = y; }
     void SetXYZ(float x, float y, float z) { mX = x; mY = y; mZ = z; }
 
     void GetChecksum(ESChecksum &checksum) const {}

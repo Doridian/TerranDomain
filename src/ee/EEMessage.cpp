@@ -1172,7 +1172,7 @@ void EEMCastCalamity::Execute()
         if (mTechnology == kTechnology1916) {
             node = player->GetTechTree()->FUN_004019a1(kTechnology1916);
             if (node != NULL) {
-                calamity = EECalamityManager::FUN_0040cebd()->FUN_004a8fb7(node->GetField_cc());
+                calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
                 for (U32 i = 0; i < selection->FUN_0055d82a(); i++) {
                     EEComplexUnit *unit = selection->FUN_0055d81b(i);
                     if (unit->mHitPoints > 0 && node->FUN_005befcb(unit->mClass->mIndex)
@@ -1186,7 +1186,7 @@ void EEMCastCalamity::Execute()
         } else {
             node = player->GetTechTree()->FUN_004019a1(mTechnology);
             if (node != NULL) {
-                calamity = EECalamityManager::FUN_0040cebd()->FUN_004a8fb7(node->GetField_cc());
+                calamity = EECalamityManager::Instance()->FUN_004a8fb7(node->GetField_cc());
                 U32 count = selection->FUN_0055d82a();
                 for (U32 i = 0; i < count && !isCast; i++) {
                     EEComplexUnit *unit = selection->FUN_0055d81b(i);

@@ -13,8 +13,6 @@
 #include "UnitFunctions.h"
 
 enum {
-    kUnitAirport = 66,
-    kUnitPathPoint = 223,
     kUnitWaypoint = 260
 };
 

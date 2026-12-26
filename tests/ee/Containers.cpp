@@ -4,6 +4,7 @@
 
 #include "../../src/common/Types.h"
 #include "../../src/lle/GE3DPoint.h"
+#include "../../src/ee/EEAirTrafficControl.h"
 #include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEComplexUnit.h"
 #include "../../src/ee/EEGraphicObject.h"
@@ -65,6 +66,8 @@ template class std::vector<Turret_004d3cca *>;
 template class std::vector<EEOrbital *>;
 template class std::vector<EEWheel *>;
 template class std::vector<GE3DPoint>;
+template class std::vector<EEAirport_005fe9ae>;
+template class std::vector<ModelPoint_004d4d8e *>;
 template class std::deque<EEUnitGoal *>;
 template class std::deque<EEWaypoint>;
 // an edge has no default constructor, which the whole class would need

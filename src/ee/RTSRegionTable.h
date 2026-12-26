@@ -10,6 +10,7 @@
 #include "../lle/UMath.h"
 #include "RTSMap.h"
 
+#include <algorithm>
 #include <vector>
 
 // What is in a region. The name is ours; in the original these two are calls of
@@ -19,6 +20,12 @@ class RTSRegion {
 public:
     S32 FUN_004a670a() const;                   // how many
     T &FUN_00492969(S32 index);
+    void FUN_00625c84(const T &unit)            // takes one out
+    {
+        std::vector<T>::iterator found = std::find(mUnits.begin(), mUnits.end(), unit);
+        if (found != mUnits.end())
+            mUnits.erase(found);
+    }
 
     std::vector<T> mUnits;
 };
@@ -74,6 +81,7 @@ public:
     {
         return x < mWidth && y < mHeight ? &mRegions[mHeight * x + y] : NULL;
     }
+    RTSRegion<T> *FUN_00414c3e(const U2DPoint<S32> &region) const { return GetUnits(region.GetX(), region.GetY()); }
 
     RTSRegion<T> *mRegions;                     // 4
     S32 mTilesPerRegion;                        // 8  both ways

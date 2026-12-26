@@ -2,7 +2,10 @@
 #ifndef EE_EEUCBASICCITIZEN_H
 #define EE_EEUCBASICCITIZEN_H
 
+#include "../lle/GE2DPoint.h"
 #include "EEUnitClass.h"
+
+class RTSTile;
 
 class EEUCBasicCitizen : public EEUnitClass {
 public:
@@ -14,6 +17,10 @@ public:
     // finds where a building can stand near one, on its continent
     bool FUN_005fed5a(EEComplexUnit *unit, U32 unitClass, GE2DPoint &place);
     bool FUN_005ffe43(EEComplexUnit *unit, EEUnit *resource);       // whether there's room for the unit at it
+    bool FUN_005fed5a(EEUnit *unit, U32 unitClass, GE2DPoint &place);       // the nearest place to build it at
+    // where the unit goes to work at tiles
+    void FUN_005ff7ef(EEComplexUnit *unit, S32 x, S32 y, S32 width, S32 height, GE3DPoint &location);
+    bool FUN_005ffd43(RTSTile *tile);                               // whether something there is in the way
     virtual ~EEUCBasicCitizen() {}
     virtual void FUN_0061ad41(EEComplexUnit *unit);
     virtual void FUN_0062113b(EEComplexUnit *unit);

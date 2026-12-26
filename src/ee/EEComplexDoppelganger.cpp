@@ -10,8 +10,6 @@
 #include "EEWorld.h"
 #include "UnitFunctions.h"
 
-const U32 kUnitAirport = 66;
-
 EEComplexDoppelganger::EEComplexDoppelganger()
 {
     FUN_0040659d();

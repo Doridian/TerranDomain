@@ -322,7 +322,7 @@ bool EEUGAttackUnit::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
     bool result = false;
     S32 x = 0;
     S32 y;
-    S32 z;
+    EEUnit *between;
 
     switch (trigger) {
     case kTriggerEnemyUnitDestroyed:
@@ -407,7 +407,7 @@ bool EEUGAttackUnit::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
         break;
     case kTriggerBlockedByWall:
         if (!unit->mUpgrade->mField_219)
-            result = FUN_00637f5a(unit, mTargetUnit, &x, &y, &z);
+            result = FUN_00637f5a(unit, mTargetUnit, &between, &x, &y);
         break;
     case kTriggerTargetIsSpecialEnemy:
         result = FUN_0060b175(unit);

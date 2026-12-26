@@ -55,6 +55,8 @@ public:
     RTSTile *FUN_004039ac(U32 x, U32 y);                // the same as GetTile, but never inline
     S32 FUN_00517c10(U32 x, U32 y);                     // how many of a tile's corners are much higher than its lowest
     RTSTile *FUN_0040dd00(const U2DPoint<S32> &at);
+    float FUN_006040f1(U32 x, U32 y);                   // a tile's highest corner
+    float FUN_0060427f(U32 x, U32 y);                   // and its lowest
     RTSTile *GetClosestTile(const GE3DPoint &point, S32 &x, S32 &y) { return FUN_005185ca(point, x, y); }
     S32 FUN_00513ae5() const                            // how many tiles it has, those in the rhombus
     {

@@ -22,7 +22,13 @@ class EEAIContinentManager {
 public:
     bool IsOnMap(U32 x, U32 y) const { return x < mWidth && y < mHeight; }
 
+    EEAIContinent *GetContinent(U16 number) { return mContinents[number]; }     // (our name)
+    // whether there's a way from one continent to another (our name)
+    bool IsConnected(U16 from, U16 to) const { return (mUnknownfc + from * mUnknown124)[to]; }
+
     U32 GetNextID() { return ++mLastID; }                       // (our name)
+    bool FUN_004264bc(S32 x, S32 y, U16 continent);             // whether a tile is beside a continent, or in it
+    void FUN_0042559f(std::vector<U16> &continents, U16 continent); // those that one gets to from one
     S32 FUN_00425632(U32 x, U32 y);                             // a tile's mUnknown14, 0 outside
     unsigned short FUN_00412f4c(U32 x, U32 y);                  // the id of a tile's area, or 0
     void FUN_00427d42(RTSMap *map);                             // for a new game
@@ -48,7 +54,7 @@ public:
     // whether there's a way from one continent to another
     bool IsConnected(EEAIContinent *from, EEAIContinent *to) const
     {
-        return mUnknownfc[from->mNumber * mUnknown124 + to->mNumber];
+        return mUnknownfc[from->GetNumber() * mUnknown124 + to->GetNumber()];
     }
     bool FUN_004256be(EEComplexUnit *unit, S32 x, S32 y);       // whether the unit can get to a tile
     U16 FUN_00425f9f(const U2DPoint<S32> &tile, S32 which);     // 1 or 2: of the area of the tile
@@ -59,6 +65,12 @@ public:
     {
         EEAIPathArea *area = FUN_00425cc3(tile);
         return area != NULL ? area->mNumber : 0;
+    }
+    // whether two tiles are in the same area (our name)
+    bool IsSameArea(U32 x, U32 y, U32 otherX, U32 otherY)
+    {
+        U16 area = FUN_00412f4c(otherX, otherY);
+        return FUN_00412f4c(x, y) == area;
     }
     bool FUN_0061296a(EEUnit *unit, EEUnit *other)              // whether both are in the same path area
     {
@@ -81,7 +93,9 @@ public:
     std::vector<EEAIPathSubSector *> &GetSubSectors() { return mSubSectors; }   // (our name)
     bool FUN_004278c3();                                        // changes the graph; false when it can't now
 
-    unsigned char mUnknown0[0x5c];
+    unsigned char mUnknown0[0x3c];
+    std::vector<EEAIContinent *> mContinents;                   // 3c by their numbers (our name)
+    unsigned char mUnknown4c[0x10];
     std::vector<EEAIPathSubSector *> mSubSectors;               // 5c by their ids
     std::vector<EEAIPathArea *> mPathAreas;                     // 6c by their numbers
     unsigned char mUnknown7c[0x80];

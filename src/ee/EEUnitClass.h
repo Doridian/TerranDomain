@@ -16,10 +16,12 @@
 
 #include <vector>
 
+class EEAIContinent;
 class EEButtonObject;
 class EEComplexUnit;
 class EEGraphicEffect;
 class EEGraphicObject;
+class EEMap;
 class EEPhysicsModel;
 class EEPlayer;
 class EESoundObject;
@@ -28,12 +30,23 @@ class EEUnit;
 class EEUnitBehavior;
 class EEUnitGoal;
 class GE3DPoint;
+class GETerrainMesh;
 class GETransformation;
 struct DbObjectRow;
 struct Passable_0061e60c;
 
 const S32 kUnitClassCount = 768;
 const S32 kNoTechnology = 100000;                // in place of a dbtechtree.id
+
+// units by dbobjects.index (our names)
+enum {
+    kUnitFarm = 42,
+    kUnitAirport = 66,
+    kUnitSiegeTower = 103,                             // these two unload anywhere
+    kUnitHeavySiegeTower = 308,
+    kUnitPathPoint = 223,                              // a simple unit that's made as a complex one
+    kUnitAirportPart = 240
+};
 
 // dbobjects.class_type: which subclass is made
 enum {
@@ -110,10 +123,10 @@ public:
     virtual float FUN_00605655(EEComplexUnit *unit, GE3DPoint &point); // the height it should have there
     virtual void FUN_0061e60c(EEUnit *unit, Passable_0061e60c &passable); // what kinds of tiles it can be on
     virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
-    virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool, bool); // makes a unit
-    virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool, bool); // makes a unit
-    virtual EEUnit *FUN_0061e7ba(EEPlayer *player, S32 x, S32 y, GETransformation *transformation, float yaw); // makes a unit
-    virtual EEUnit *FUN_0061e99b(EEPlayer *player, float x, float y, GETransformation *transformation, bool); // makes a unit
+    virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool isPreloading, EEUnit *after); // makes a unit
+    virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool isPreloading, EEUnit *after); // makes a unit
+    virtual EEUnit *FUN_0061e7ba(EEPlayer *player, U32 x, U32 y, EEMap *map, float yaw); // makes a unit; map may be NULL
+    virtual EEUnit *FUN_0061e99b(EEPlayer *player, float x, float y, EEMap *map, float yaw); // the same
     virtual void FUN_00620687(EEComplexUnit *unit);
     virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add); // the tiles around it
     virtual bool Slot48();
@@ -140,12 +153,12 @@ public:
     virtual S32 FUN_0061b677(EEComplexUnit *unit, U32 trigger);    // whether a trigger of its state is true
     virtual void FUN_00621544(EEPlayer *player);
     virtual void FUN_00621605(EEPlayer *player);                    // loads its media
-    virtual bool FUN_00606109(EEComplexUnit *unit, float);
+    virtual bool FUN_00606109(EEComplexUnit *unit, const GE3DPoint &target);
     virtual void FUN_00623d3e(EEPlayer *player);
     virtual void FUN_00623dff(EEPlayer *player);                    // lets go of its media
     virtual void FUN_00604e69(EEComplexUnit *unit);                 // each tick
     virtual void FUN_00606844(EEComplexUnit *unit);
-    virtual void FUN_0062462b(EEComplexUnit *unit);
+    virtual S32 FUN_0062462b(EEComplexUnit *unit);                  // its model's next frame: how many have passed
     virtual void FUN_00620122(EEUnit *unit);                        // it dies
     virtual void FUN_00620207(EEComplexUnit *unit);
     virtual void FUN_00620c31(EEComplexUnit *unit);                 // state GetNextMoveWaypoint
@@ -175,12 +188,51 @@ public:
     EEUnitAction *FUN_00622017(U32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
 
+    // adds a waypoint above the ground; isForced takes the closest tile if there's none there
+    void FUN_0061d72c(EEComplexUnit *unit, float x, float y, float height, bool isForced);
+    void FUN_0061d80b(GETerrainMesh &terrain, U32 x, U32 y, float &z);  // levels the ground for a building: z on it
+    // hurts what is in the radius, but not the target
+    void FUN_0061dae6(EEComplexUnit *unit, float radius, float attack, S32 ammoType, S32 weapon, EEUnit *target);
+    void FUN_0061de61(EEComplexUnit *unit, EEUnit *target);         // hurts the target, and what's around it
+    bool FUN_0061e3e7(EEUnitClass *unitClass);                      // whether it can be loaded into one
+    float FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target);        // the damage's factor for how high they are
+    void FUN_0061efd9(EEUnit *granary, EEPlayer *player);           // makes the farms around it
+    void FUN_0061f0de(EEComplexUnit *unit, EEPlayer *player, bool isPreloading);    // makes an airport's other parts
+    // level the ground for an airport, one for each direction
+    static void FUN_0061f2c1(EEComplexUnit *unit);
+    static void FUN_0061f3b6(EEComplexUnit *unit);
+    static void FUN_0061f4a4(EEComplexUnit *unit);
+    static void FUN_0061f59a(EEComplexUnit *unit);
+    static void FUN_0061f68f();                                     // lets go of them all
+    EEComplexUnit *FUN_0061f6a4(EEComplexUnit *projectile);         // what it hits, or NULL
+    bool FUN_0061fee0(EEComplexUnit *unit, const GE3DPoint &target, bool isAnywhere);   // whether its turrets point there
+    void FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPoint &location);  // fires its mField_dc
+    void FUN_00620830(EEComplexUnit *unit);                         // ripples on the water
+    EEAIContinent *FUN_00620b3a(EEUnit *unit, EEUnit *other);       // the water next to a unit, other's if it's in some
+    U32 FUN_00620eed();                                             // how many queues of orders its units have
+    static void FUN_00620f1e(S32 set, std::vector<EEUnitClass *> &classes); // those in a set
+    bool FUN_00620f6b(U32 unitClass);                               // whether both are of the same few
+    void FUN_00621277(EEComplexUnit *unit, const GE3DPoint &from, const GE3DPoint &to, bool isForced);  // waypoints on the way
+    void FUN_00622050(EEComplexUnit *unit);                         // turns its turrets back
+    static void FUN_006225b1(U32 index);
+    void FUN_00623a53(EEComplexUnit *unit, EEUnit *target, const GE3DPoint &location);  // the same from a turret
+    void FUN_0062405b(EEComplexUnit *unit, S32 passed, U32 frame);  // fires at the animation's frame
+    void FUN_006048ab(EEComplexUnit *unit);                         // empty
+    void FUN_006240d8(EEComplexUnit *unit);                         // whether a cloaked unit can be seen
+    void FUN_0062428c(EEComplexUnit *unit);                         // turns its turrets to the target
+    void FUN_00624ced(EEComplexUnit *unit);
+    void FUN_00624d47(EEComplexUnit *unit);                         // now and then ripples
+    void FUN_00624df8(EEComplexUnit *unit);                         // a tick of a building
+    void FUN_006256fb(EEComplexUnit *unit);                         // a tick of what moves
+    void FUN_00625842(EEComplexUnit *unit);                         // how much of a cloaked unit is seen
+    void FUN_00625904(EEComplexUnit *unit);                         // moves its sound along
+    void FUN_00625a31(EEComplexUnit *unit);                         // heals those in it
+    void FUN_00625b47(EEComplexUnit *unit);                         // heals itself
+
     EEGraphicEffect *GetField_24c() const { return mField_24c; }
     EEGraphicEffect *GetField_260() const { return mField_260; }
     EEGraphicEffect *GetField_250() const { return mField_250; }
     S32 GetTech() const { return mTech; }
-    void FUN_0061efd9(EEUnit *granary, EEPlayer *player);   // puts farms around it where there are none
-    bool FUN_00620f6b(U32 unitClass);           // whether a rally point for that class is for this one, too
     U32 GetIndex() const { return mIndex; }
     bool GetIsBelow() const                                         // whether its units are under water
     {
@@ -218,6 +270,7 @@ public:
     {
         return mClassType == kClassLandPriest || mClassType == kClassNavalPriest || mClassType == kClassHelicopterPriest;
     }
+    EEUnitBehavior *GetBehavior() const { return mBehavior; }
     float GetConversionPercent() const { return mConversionPercent; }
     float GetUnknown444() const { return mUnknown444; }
     float GetUnknown44c() const { return mUnknown44c; }

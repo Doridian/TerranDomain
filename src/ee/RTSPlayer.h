@@ -7,6 +7,7 @@
 #include "../lle/GEColor.h"
 #include "../lle/UString.h"
 #include "../lle/UWideString.h"
+#include "RTSUnit.h"
 
 #include <vector>
 
@@ -47,6 +48,11 @@ public:
     virtual S32 FUN_0055b25c(RTSUnit *unit, U32 major, U32 minor, FSFile &file) = 0;    // saves one
 
     U32 GetPlayerNumber() const { return mPlayerNumber; }
+    void AddWaiting(RTSUnit *unit)                                  // (our name)
+    {
+        mWaiting.push_back(unit);
+        unit->Reference();
+    }
     bool FUN_00513b62(RTSPlayer *other);                            // whether they are friends
     void FUN_00526b3a(const GEColor &color);                        // mColor, and mDarkColor from it
     U32 GetWaitingCount() const { return mWaiting.size(); }          // (our name)

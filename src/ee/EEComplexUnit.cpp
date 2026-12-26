@@ -83,7 +83,6 @@ const float EEComplexUnit::DAT_00831484 = 5.0f;
 enum {
     kUnit32 = 32,
     kUnit52 = 52,
-    kUnitAirport = 66,
     kUnitEnterpriseCarrier = 126,
     kUnitNexusCarrier = 127,
     kUnit209 = 209,
@@ -1549,14 +1548,14 @@ U2DPoint<S32> EEComplexUnit::FUN_00616a49(bool isWater, S32 distance)
     U2DPoint<S32> found;
     found.SetXY(unit->GetTileX(), unit->GetTileY());
     S32 size = unit->mClass->mField_194;
-    if (size > 1 && (continent == NULL || continent->mIsWater != isWater)) {
+    if (size > 1 && (continent == NULL || continent->mKind != isWater)) {
         S32 endX = mTileX + size + distance;
         S32 endY = mTileY + size + distance;
         for (S32 x = mTileX - distance; x < endX; x++) {
             for (S32 y = mTileY - distance; y < endY; y++) {
                 if (DAT_00917bc8.IsOnMap(x, y)) {
                     continent = DAT_00917bc8.FUN_0041c537(x, y);
-                    if (continent != NULL && continent->mIsWater == isWater) {
+                    if (continent != NULL && continent->mKind == isWater) {
                         found.SetXY(x, y);
                         x = endX;
                         break;
@@ -3413,10 +3412,10 @@ EEComplexUnit *EEComplexUnit::FUN_005f1214()
             if (attack != NULL) {
                 S32 y;
                 S32 x;
-                S32 height;
+                EEUnit *between;
                 if (attack->mTargetUnit == this && mUnknown1dc->FUN_005f0ce8(this)
                     && (mClass->mShootsHigh || mUpgrade->mField_219
-                        || !FUN_00637f5a(mUnknown1dc, this, &height, &x, &y)))
+                        || !FUN_00637f5a(mUnknown1dc, this, &between, &x, &y)))
                     break;
             } else {
                 EEUGAttackGround *ground = dynamic_cast<EEUGAttackGround *>(mUnknown1dc->GetCurrentGoal());

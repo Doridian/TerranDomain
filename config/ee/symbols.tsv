@@ -2,6 +2,7 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+0040cebd	func	?Instance@EECalamityManager@@SAPAV1@XZ	the condition of the check at 00600c6c names it; the class's one instance, new at 0040cec8
 0040ec06	func	??0?$UMemoryPool@VEEDoppelganger@@@@QAE@XZ	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
 0040ec40	func	??0?$UMemoryPool@VEEComplexDoppelganger@@@@QAE@XZ	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
 0040ec7a	func	?Delete@?$UMemoryPool@VEEDoppelganger@@@@QAEXPAVEEDoppelganger@@@Z	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
@@ -273,6 +274,7 @@
 005f2a32	func	?Grow@?$UMemoryPool@VEEComplexUnit@@@@AAE_NXZ	what the code does is lle's pool, for the class 348 bytes long (its constructor 005e8394)
 005f5971	func	??0EEGoalQueueContainer@@QAE@PAVEEComplexUnit@@@Z	stores the class's vtable (classes.tsv), from a unit
 005f59bf	func	??0EEGoalQueueContainer@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
+00601d57	func	?FindCalamityClass@EECalamityManager@@QAE_NKAAPAVEECCVolcano@@@Z	the condition of the check at 00600c6c names it; casts to EECCVolcano
 0060a9fd	func	EEUGAttackGround::DumpOOSInformation	slot 5 of its vtable, as EEUGAttackUnit::DumpOOSInformation (0060af9a) is of its; both derive from EEUnitGoal
 0060ad45	func	??0EEUGAttackUnit@@QAE@PAVEEComplexUnit@@PAVEEUnit@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 0060af9a	func	EEUGAttackUnit::DumpOOSInformation	its own message 008b27cc begins with the name

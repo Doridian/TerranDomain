@@ -127,6 +127,7 @@ public:
     static EEUnitBehavior *FUN_005e7c01(S32 index) { return EEUnitBehavior::DAT_008d2040[index]; }
 
     float GetX() const { return mModel.GetLocation().GetX(); }
+    U32 GetAnimation() const { return mAnimation; }
     float GetY() const { return mModel.GetLocation().GetY(); }
     EEPPatrolGroup *GetPatrolGroup() const { return mUnknown1c4; }
     bool GetUnknown340() const { return mUnknown340; }
@@ -170,6 +171,7 @@ public:
         FUN_005efcf0(state);
         GetClass()->FUN_0061ad41(this);
     }
+    EEComplexUnit *GetUnknown1d4() const { return mUnknown1d4; }
     EEComplexUnit *GetUnknown1d8() const { return mUnknown1d8; }
     float GetVelocity() const { return mVelocity; }
     bool GetUnknown335() const { return mUnknown335; }
@@ -189,10 +191,145 @@ public:
             mUnknown298 = index;
     }
     void SetUnknown2dc(S32 quarter) { mUnknown2dc = quarter; }
+    void SetAmmunition(U32 ammunition)
+    {
+        if (mAmmunition != ammunition)
+            mAmmunition = ammunition;
+    }
+    void SetUnknown1c0(EEUnitClass *unitClass)
+    {
+        if (mUnknown1c0 != unitClass)
+            mUnknown1c0 = unitClass;
+    }
+    void SetCruiseAltitude(float altitude)
+    {
+        if (mCruiseAltitude != altitude)
+            mCruiseAltitude = altitude;
+    }
+    void SetUnknown22c(float unknown22c)
+    {
+        if (mUnknown22c != unknown22c)
+            mUnknown22c = unknown22c;
+    }
+    void SetUnknown29c(S32 hitPoints)
+    {
+        if (mUnknown29c != hitPoints)
+            mUnknown29c = hitPoints;
+    }
+    void SetTurretAngle(U32 index, float angle)                     // (our name)
+    {
+        if (mUnknown204[index] != angle)
+            mUnknown204[index] = angle;
+    }
+    void SetUnknown33a(bool unknown33a)
+    {
+        if (mUnknown33a != unknown33a)
+            mUnknown33a = unknown33a;
+    }
+    void SetUnknown23c(float unknown23c)
+    {
+        if (mUnknown23c != unknown23c)
+            mUnknown23c = unknown23c;
+    }
+    void SetUnknown308(U32 frame)
+    {
+        if (mUnknown308 != frame)
+            mUnknown308 = frame;
+    }
+    void SetUnknown280(S32 time)
+    {
+        if (mUnknown280 != time)
+            mUnknown280 = time;
+    }
+    void SetUnknown2b4(S32 time)
+    {
+        if (mUnknown2b4 != time)
+            mUnknown2b4 = time;
+    }
+    bool IsVisible(const GEViewport &viewport, bool isOrthographic)     // (our name)
+    {
+        return mModel.Intersects(viewport, isOrthographic);
+    }
+    void SetRottingAwayTime(S32 time)
+    {
+        if (mRottingAwayTime != time)
+            mRottingAwayTime = time;
+    }
+    void FUN_006009e7(const GE3DPoint &location)                    // where a projectile starts
+    {
+        if (mProjectileStart != location)
+            mProjectileStart = location;
+    }
+    void SetUnknown294(S32 unitID)
+    {
+        if (mUnknown294 != unitID)
+            mUnknown294 = unitID;
+    }
+    void SetUnknown290(S32 time)
+    {
+        if (mUnknown290 != time)
+            mUnknown290 = time;
+    }
+    void SetUnknown218(float unknown218)
+    {
+        if (mUnknown218 != unknown218)
+            mUnknown218 = unknown218;
+    }
+    void SetUnknown214(float yaw)
+    {
+        if (mUnknown214 != yaw)
+            mUnknown214 = yaw;
+    }
+    void FUN_004ad296(const GEColor &color)
+    {
+        if (mUnknown1ac != color)
+            mUnknown1ac = color;
+    }
+    void SetUnknown33d(bool unknown33d)
+    {
+        if (mUnknown33d != unknown33d)
+            mUnknown33d = unknown33d;
+    }
+    void SetUnknown270(U32 direction)
+    {
+        if (mUnknown270 != direction)
+            mUnknown270 = direction;
+    }
+    void SetUnknown228(float opening)
+    {
+        if (mUnknown228 != opening)
+            mUnknown228 = opening;
+    }
+    void SetUnknown26c(U32 direction)
+    {
+        if (mUnknown26c != direction)
+            mUnknown26c = direction;
+    }
+    void FUN_005248d4();                                            // does nothing: EEPlayerOptions' is the same code
     void SetUnknown2b8(S32 time)
     {
         if (mUnknown2b8 != time)
             mUnknown2b8 = time;
+    }
+    void SetUnknown2ac(S32 time)
+    {
+        if (mUnknown2ac != time)
+            mUnknown2ac = time;
+    }
+    void SetUnknown2bc(S32 effect)
+    {
+        if (mUnknown2bc != effect)
+            mUnknown2bc = effect;
+    }
+    void SetUnknown2cc(S32 time)
+    {
+        if (mUnknown2cc != time)
+            mUnknown2cc = time;
+    }
+    void SetUnknown300(U32 time)
+    {
+        if (mUnknown300 != time)
+            mUnknown300 = time;
     }
     void SetUnknown27c(S32 time)
     {
@@ -209,26 +346,6 @@ public:
         if (mPower != power)
             mPower = power;
     }
-    void SetRottingAwayTime(S32 time)
-    {
-        if (mRottingAwayTime != time)
-            mRottingAwayTime = time;
-    }
-    void SetUnknown2ac(S32 time)
-    {
-        if (mUnknown2ac != time)
-            mUnknown2ac = time;
-    }
-    void SetUnknown214(float yaw)
-    {
-        if (mUnknown214 != yaw)
-            mUnknown214 = yaw;
-    }
-    void SetUnknown22c(float unknown22c)
-    {
-        if (mUnknown22c != unknown22c)
-            mUnknown22c = unknown22c;
-    }
     void FUN_005fe8e6(const GE3DPoint &place)
     {
         if (mUnknown118 != place)
@@ -237,16 +354,27 @@ public:
     float FUN_0060a86b(const GE3DPoint &location);  // the square of how far it is from it
     bool GetIsWithin(EEComplexUnit *other, float range) { return FUN_00406d5e(other) < range; }     // (our name)
     float GetCruiseAltitude() const { return mCruiseAltitude; }
+    void SetPhysicsOrder(U32 order)                                 // (our name)
+    {
+        if (mCurrentPhysicsOrder != order)
+            mCurrentPhysicsOrder = order;
+    }
     void SetPhysicsAction(U32 action)
     {
         if (mCurrentPhysicsAction != action)
             mCurrentPhysicsAction = action;
     }
     float FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
-    float FUN_005ffec0(const GE2DPoint &point);                     // the square of how far it is from it
+    float FUN_005ffec0(const GE2DPoint &point)                      // the square of how far it is from it
+    {
+        float y = GetY() - point.GetY();
+        float x = GetX() - point.GetX();
+        return x * x + y * y;
+    }
     void FUN_0054a55b(float velocity);                              // its velocity, and mUnknown21c
     // its numbers, or its group's while that goes by one speed; inline in EEActiveGroup.h
     float FUN_0046123f();                                           // speed
+    float FUN_00626391();                                           // 1 / speed
     float FUN_0054a4ca();                                           // acceleration
     float FUN_0054a4e7();                                           // angular velocity
     float FUN_0054a504();                                           // angular acceleration
@@ -297,6 +425,11 @@ public:
     {
         if (mUnknown337 != unknown337)
             mUnknown337 = unknown337;
+    }
+    void SetUnknown335(bool unknown335)
+    {
+        if (mUnknown335 != unknown335)
+            mUnknown335 = unknown335;
     }
     void SetUnknown33f(bool unknown33f)
     {
@@ -418,7 +551,7 @@ public:
     bool FUN_0044e4e0(EEComplexUnit *unit) const;                   // whether the unit is one of mUnknown6c
     void SetUnknownb4(S32 index, EEComplexUnit *unit) { mUnknownb4[index] = unit; }
     U32 FUN_004446d3() const { return mGoalQueues.size(); }
-    std::deque<EEUnitGoal *> &FUN_005f3473(U32 queue);
+    std::deque<EEUnitGoal *> &FUN_005f3473(U32 queue);              // the orders of a queue
     void SetWheelAngle(U32 index, float angle)                      // (our name)
     {
         if (index < mWheelCount)
@@ -453,6 +586,13 @@ public:
     void FUN_005ef8a8();                                            // it leaves the map, into another unit
     void FUN_005ef9e0(S32 x, S32 y);                                // the waypoint shown for it on a tile is gone
     void FUN_005f09bb(EEComplexUnit *unit, EEComplexUnit *other);   // another in the place of a unit in it
+    void FUN_00600822();                                            // runs mUnknown22c down
+    void FUN_0060086a();                                            // turns its turrets, each tick
+    void FUN_005fe930();                                            // these run its times down: mReloadTime
+    void FUN_005fe95c();
+    void FUN_005fe985();
+    void FUN_006054ad();                                            // its wheels turn
+    void FUN_006055bb();
     void FUN_005ed24b(EEUnitClass *unitClass, const GETransformation &location, EEPlayer *player, U32 queues);
     void FUN_005ef6a7();                                            // not mUnknown25c any more; gets it paid back
     void FUN_005ef738(S32 technology, bool all);                    // a technology of its queue, the first or all

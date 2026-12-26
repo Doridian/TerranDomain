@@ -32,7 +32,7 @@ DIFFTEST(UnitTileOnLand, "EEUnit::FUN_00616a49")
         MakeWorld(t);
         for (i = 0; i < 4; i++) {
             continents[i] = sContinents[i];
-            sContinents[i]->mIsWater = i == 1 || t.OneIn(4);
+            sContinents[i]->mKind = i == 1 || t.OneIn(4);
         }
         for (i = 0; i < kSize * kSize; i++)
             sContinentOf[i] = t.OneIn(3) ? t.Random(0, 3) : 1;

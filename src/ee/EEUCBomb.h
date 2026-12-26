@@ -7,7 +7,7 @@
 class EEUCBomb : public EEUCProjectile {
 public:
     EEUCBomb(DbObjectRow &row) : EEUCProjectile(row) {}
-    virtual bool FUN_00606109(EEComplexUnit *unit, float);
+    virtual bool FUN_00606109(EEComplexUnit *unit, const GE3DPoint &target);
     virtual void FUN_00604e69(EEComplexUnit *unit);
 };
 

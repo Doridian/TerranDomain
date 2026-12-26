@@ -214,7 +214,7 @@ U32 EEPhysics::FUN_00545ebf(bool isDumping, U32 parts)
         if (parts & 4)
             EEWorld::DAT_00918300.GetMap()->FUN_00512928(theFile);
         if (parts & 0x10) {
-            EECalamityManager::FUN_0040cebd()->FUN_004a8f79(theFile);
+            EECalamityManager::Instance()->FUN_004a8f79(theFile);
             EEWorld::DAT_00918300.FUN_0052e5ed()->Slot14(theFile);
         }
         for (unit = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; unit != NULL; unit = unit->mLink->mNext)
@@ -258,7 +258,7 @@ U32 EEPhysics::FUN_00545ebf(bool isDumping, U32 parts)
     if (parts & 0x100)
         checksum += DAT_00917bc8.mUnknown110;
     if (parts & 0x10)
-        checksum += EECalamityManager::FUN_0040cebd()->FUN_004a9085();
+        checksum += EECalamityManager::Instance()->FUN_004a9085();
     TMGetTime();
     DAT_00919b6c = checksum;
     return checksum;
@@ -514,7 +514,7 @@ void EEPhysics::FUN_00546c63()
             FUN_00547a03();
             FUN_00547aad();
             EEWorld::DAT_00918300.mEffects->FUN_004fc94e();
-            EECalamityManager::FUN_0040cebd()->FUN_004a920d(mTickTime);
+            EECalamityManager::Instance()->FUN_004a920d(mTickTime);
             gArtificialIntelligence->FUN_0042f395();
             before = EEWorld::DAT_00918300.GetResult();
             EEWorld::DAT_00918300.mScenarioManager->FUN_005a1ed2();

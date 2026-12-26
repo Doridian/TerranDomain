@@ -93,6 +93,7 @@ public:
     virtual ~EEEnvironmentManager();
     virtual FSPersistent *CreateDefault() const;
 
+    bool FUN_005240c9(const U2DPoint<S32> &tile, bool, bool);   // whether it rains or snows there
     void FUN_005241c8(U32 time);
     void FUN_005244a9(bool isOn);
     void FUN_005248d4();                                        // does nothing

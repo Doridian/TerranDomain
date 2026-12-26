@@ -277,14 +277,14 @@ U2DPoint<S32> EEUnit::FUN_00616a49(bool isWater, S32 distance)
     U2DPoint<S32> result;
     result.SetXY(mTileX, mTileY);
     S32 size = mClass->mField_194;
-    if (size > 1 && (continent == NULL || continent->mIsWater != isWater)) {
+    if (size > 1 && (continent == NULL || continent->mKind != isWater)) {
         S32 lastX = mTileX + size + distance;
         S32 lastY = mTileY + size + distance;
         for (S32 i = mTileX - distance; i < lastX; i++) {
             for (S32 j = mTileY - distance; j < lastY; j++) {
                 if ((U32)i < DAT_00917bc8.mWidth && (U32)j < DAT_00917bc8.mHeight) {
                     continent = DAT_00917bc8.FUN_0041c537(i, j);
-                    if (continent != NULL && continent->mIsWater == isWater) {
+                    if (continent != NULL && continent->mKind == isWater) {
                         result.SetXY(i, j);
                         i = lastX;
                         break;

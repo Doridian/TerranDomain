@@ -95,6 +95,34 @@ inline It unique(It first, It last)
     return ++to;
 }
 
+template <class In, class Out, class Equal>
+inline Out UniqueCopy(In first, In last, Out to, Equal equal)
+{
+    In kept = first;
+    for (*to++ = *kept; ++first != last;)
+        if (!equal(*kept, *first)) {
+            kept = first;
+            *to++ = *kept;
+        }
+    return to;
+}
+
+template <class It, class Equal>
+inline It adjacent_find(It first, It last, Equal equal)
+{
+    for (It next; (next = first) != last && ++first != last;)
+        if (equal(*next, *first))
+            return next;
+    return last;
+}
+
+template <class It, class Equal>
+inline It unique(It first, It last, Equal equal)
+{
+    first = adjacent_find(first, last, equal);
+    return first == last ? last : UniqueCopy(first, last, first, equal);
+}
+
 template <class In, class Out>
 inline Out copy_backward(In first, In last, Out to)
 {

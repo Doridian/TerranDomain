@@ -188,3 +188,15 @@ which multiplayer between the original and a port would have to keep.
 | ee:0048c760 (`EECPResourceManager`, units become others) | For the new unit it asks whose the old one is, even when there's no old one | code |
 | ee:00511de6 (the map's part of the checksum) | At the end of a row of 64 by 64 squares it goes on at (y + 64) * (x + 64) instead of the next row's start, so from then on the squares lie askew and parts of the map are never compared. All machines do the same | code |
 | ee:0051241d (`EEMap::Load`) | Loses the error of the tiles' part (`RTSMap::Load`): the next read's result takes its place | code |
+| ee:0062028b (`EEUnitClass`) | Compares `class_type` with 366, which is the index of the volcano in `dbobjects`: no type is that large, so the exception for volcanoes never applies | code |
+| ee:00620b3a (`EEUnitClass`, the next tile that suits) | When no tile is on the right continent it returns one of the wrong ones, as if it were found | code |
+| ee:00623d3e (`EEUnitClass`) | Reads the row of a technology without looking whether the technology exists | code |
+| ee:005ff597 (where a citizen takes what it carries) | Compares a granary's distance with itself, so once it has one no other is nearer: of several around a farm the first counts, or the storage of before | code, `make difftest` |
+| ee:0060147b (a plane leaves its hangar) | For an order to attack that has lost its target, the way there is made from the target anyway: a null pointer | code |
+| the same | With orders of the building's own that aren't attacks, it asks the order before, not this one, whether the plane can do it and where it is | code, `make difftest` |
+| ee:005fd3d6, 005fd69d, 005fd966, 005fdc2e (the way down to an airport) | Read the height of the tile at each waypoint without looking whether it's on the map: a null pointer for an airport near the edge | code |
+| ee:005fd3d6, 005fd69d | How near the plane is to the start of the way down is measured on the wrong side of the airport, `start - width` where the waypoint is at `start + width`. The other two directions have it right | code |
+| ee:005fcaa8 (the way down to a carrier) | Measures the same from the carrier's west, whichever way the carrier faces | code |
+| ee:005fb8e7 (a plane's way to its order) | Uses the result of a cast to `EEUGAttackUnit` without looking at it | code |
+| ee:005fbba0 (a plane's new state) | `Land` and `RecalculateLanding` read the plane's airport without looking whether it still has one | code, `make difftest` |
+| ee:006092f3 (whether a unit can get out of a transport) | Can be given no transport, as ee:00607410 does. In the case of one area a land transport or a fortress reads it anyway. Ships don't | code |

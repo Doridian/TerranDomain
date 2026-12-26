@@ -7,6 +7,9 @@
 class EEUCBasicPriest : public EEUnitClass {
 public:
     EEUCBasicPriest(DbObjectRow &row, EEPhysicsModel *model) : EEUnitClass(1, row, model) {}
+    S32 FUN_005ffeea(EEComplexUnit *unit);                          // the power it takes to convert something
+    void FUN_005fff1b(EEComplexUnit *unit);                         // converts its target, each tick
+    void FUN_006000c6(EEComplexUnit *unit, EEUnit *target);         // the target is converted
     virtual ~EEUCBasicPriest() {}
     virtual bool Slot10();
     virtual void FUN_0061ad41(EEComplexUnit *unit);

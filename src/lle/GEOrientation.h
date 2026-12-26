@@ -28,6 +28,7 @@ public:
     void SetYaw(float yaw) { mYaw = yaw; }
     void SetPitch(float pitch) { mPitch = pitch; }
     void SetRoll(float roll) { mRoll = roll; }
+    void Set(float yaw, float pitch, float roll) { mYaw = yaw; mPitch = pitch; mRoll = roll; }    // (our name)
 
     void Normalize();       // each angle from -pi to pi
 

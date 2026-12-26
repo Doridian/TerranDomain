@@ -116,8 +116,10 @@ static void MakeUnits(Test &t)
     static void *complexUnit = Original("EEComplexUnit::vftable");
     static Made<EETechTree> sTree;
     static const S32 sIndices[] = { 7, 35, 41, 42, 52, 698 };
+    EEUnitClass **classes;
     S32 i;
 
+    t.Find("EEUnitClass::DAT_009418a0", classes);
     sRun = &t;
     MakeWorld(t);
     for (i = 0; i < 3; i++) {
@@ -140,7 +142,7 @@ static void MakeUnits(Test &t)
         thing->mUnknown338 = RandomBool(t);
         thing->mHitPoints = t.Random(-1, 4);
         thing->mCurrentPhysicsAction = t.Random(0, 2);
-        EEUnitClass::DAT_009418a0[sClasses[i]->mIndex] = sClasses[i];
+        classes[sClasses[i]->mIndex] = sClasses[i];
     }
 }
 
@@ -161,7 +163,7 @@ static void ReplaceOrders(Test &t)
     Replace(*(U32 *)0x0082327c, MeshHeight);    // the imported GETerrainMesh::GetMeshZ
     Replace(t, "EEComplexUnit::FUN_005f05bd", GiveGoal);
     Replace(t, "EEComplexUnit::FUN_005efcf0", SetState);
-    Replace(0x005fec13, StartState);     // slot 74 of a citizen
+    Replace(t, "EEUCBasicCitizen::FUN_0061ad41", StartState);     // slot 74 of a citizen
     Replace(0x00636262, UnitsAround);
     Replace(t, "EEComplexUnit::FUN_005e911a", CanBring);
     Replace(t, "EEWorld::FUN_0052e5f7", CountGatherers);
@@ -461,7 +463,7 @@ DIFFTEST(GatherWaitingArea, "EEUGGather::FUN_0060fe7e")
     Replace(0x0042c52f, SectorOf);
     Replace(0x00425fd4, RegionOf);
     Replace(t, "EEAIPathSubSector::FUN_0041e7c3", IsNeighbour);
-    Replace(0x0061e60c, WhereItCanGo);
+    Replace(t, "EEUnitClass::FUN_0061e60c", WhereItCanGo);
     Replace(0x0062bfca, CanStand);
     while (t.Case(10000)) {
         MakeGather(t);
@@ -529,7 +531,7 @@ DIFFTEST(GatherToResource, "EEUGGather::FUN_006106f9")
     Replace(0x00425cc3, AreaOf);
     Replace(0x004ea51e, Line);
     Replace(t, "EEUnit::FUN_00616255", CanGather);
-    Replace(0x005ffe43, CanReach);
+    Replace(t, "EEUCBasicCitizen::FUN_005ffe43", CanReach);
     ((EEAIPathArea ***)&DAT_00917bc8.mPathAreas)[1] = areas;
     ((EEAIPathArea ***)&DAT_00917bc8.mPathAreas)[2] = areas + 3;
     while (t.Case(20000)) {
@@ -734,7 +736,7 @@ DIFFTEST(GatherTriggers, "EEUGGather::FUN_0062871e")
     Replace(t, "EEUnitGoal::FUN_0062871e", HasRoom);
     Replace(0x00637f5a, IsWallBetween);
     Replace(0x00412f4c, AreaNumber);
-    Replace(0x005ffe43, CanReach);
+    Replace(t, "EEUCBasicCitizen::FUN_005ffe43", CanReach);
     Replace(0x00635924, PathCost);
     while (t.Case(20000)) {
         MakeGather(t);
@@ -1370,7 +1372,7 @@ DIFFTEST(LoadsTransport, "EEMLoadTransport::Execute")
             sPlayerTable[i] = (void *)Answer;
     Replace(t, "EEWorld::FUN_0052e6ef", (void *)WhoPlays);
     Replace(t, "RTSWorld::FUN_0053b889", (void *)FindThing);
-    Replace(0x0060a1fe, (void *)ChooseWhoFits);
+    Replace(t, "EEUCTransport::FUN_0060a1fe", (void *)ChooseWhoFits);
     Replace(t, "EEComplexUnit::FUN_005f05bd", (void *)GiveLoad);
     Replace(t, "EEComplexUnit::FUN_005efcf0", (void *)SetState);
     Replace(t, "EEUGLoadTransport::FUN_006141b6", (void *)FindRendezvous);

@@ -298,7 +298,12 @@ class Exe:
         end = addr + size
         after = min((a for a in self.sizes if a >= end), default=end)
         for m in re.finditer(rb"\xff\x24[\x85\x8d\x95\x9d\xad\xb5\xbd](.{4})", self.read(addr, size), re.S):
-            if end < (table := struct.unpack("<I", m.group(1))[0]) <= after:
+            table = struct.unpack("<I", m.group(1))[0]
+            if end < table <= after:
+                return table - addr
+            # the map can have functions in between that are the switch's cases
+            if end < table < addr + 0x10000 and addr < struct.unpack("<I", self.read(table, 4))[0] < table \
+                    and all(self.names[a].startswith("FUN_") for a in self.sizes if addr < a < table):
                 return table - addr
         return size
 

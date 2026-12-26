@@ -331,3 +331,19 @@ Besides what DECOMPILING.md lists:
 - **`v.front()`** where element 0 is read without the call of `operator+` that `v[0]` has.
 - **`isFound = condition; if (isFound) x = y;`** when the original's `isFound = false` stands apart.
 - **`B *x = f(i)->mField;`** and **`A *a = f(i); B *x = a->mField;`** use different registers.
+- **`v.begin()[i]`** is `imul; add; mov [eax+28h]`, `v[i]` one level more of inline functions:
+  `[ecx+eax+28h]` (`EEAirTrafficControl::FUN_005fe9ae`). `At(v, i)` (`UnitFunctions.h`) is one more
+  than that, and moves which of them stay calls.
+- **`x + 0.5f` of two fields by their getters** loads 0.5 once, `SetXY(a->GetTileX() + 0.5f, a->GetTileY()
+  + 0.5f)`; of the fields themselves twice.
+- **`fld x; fmul [constant]`** is a literal or a `#define`, `fld [constant]; fmul x` a `const float`.
+- **A getter as an argument puts its load off** past the pushes of those after it: `GetField_1d4() * 0.5f`.
+- **`x->mModel.GetLocation().GetX()`** copies a float with `mov`, `x->GetX()`, one level more, with `fld`.
+- **A matrix whose last row is stored after the others were set** is four `SetElement(3, i, ...)`.
+  A test with uninitialised memory wouldn't have shown it: it was 95 % the same bytes.
+- **Getters instead of fields** in all of a function are worth a try each: `scratch` programs that did
+  that by themselves, one field at a time, and kept what made the diff shorter found
+  `EEUCGate::FUN_00601fc5` and took `EEUCTransport::FUN_00609869` from 85 lines to 3.
+- **Behaviours are tested by what they call** (`tests/ee/Watch.h`): each callee is replaced by one that
+  writes down its name and arguments and answers at random. It found a condition the wrong way round in
+  a function (`EEUCBasicCitizen::FUN_0061ad41`) whose different order of blocks had hidden it.

@@ -29,11 +29,8 @@
 
 enum {
     kUnitDock = 36,
-    kUnitFarm = 42,
     kUnitGranary = 52,
     kUnitNavyYard = 65,
-    kUnitAirport = 66,
-    kUnitPathPoint = 223,
     kUnitAirportRunway = 240,
     kUnitVolcano = 366,
     kUnitGranaryImproved = 698

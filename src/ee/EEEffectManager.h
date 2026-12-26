@@ -7,8 +7,12 @@
 #include "../lle/FSRestorable.h"
 
 class EEGraphicEffect;
+class EEComplexUnit;
 class EEUnit;
 class GE3DPoint;
+class GETransformation;
+
+extern U32 DAT_0091941c;                        // how much detail of effects is shown: their mField_e4 is at most this
 
 class EEEffectManager : public FSRestorable {
 public:
@@ -21,8 +25,11 @@ public:
     void FUN_004fbe75();                                // ends them all
     void FUN_004fc94e();                                // a tick
     S32 FUN_004fbeb2(S32 effect);                       // ends one
+    S32 FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, S32 *id, S32, S32, S32);     // starts one at a unit
+    S32 FUN_004fb4df(EEComplexUnit *unit, EEUnit *target, EEGraphicEffect *effect, S32 *id);    // from one to another
+    S32 FUN_004fb6d4(EEComplexUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect, S32 *id, S32);  // to a place
     S32 FUN_004fb842(const GE3DPoint &location, EEGraphicEffect *effect, S32 *id);              // at a place
-    void FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, S32, S32, S32, S32);     // starts one at a unit
+    S32 FUN_004fbb11(const GETransformation &location, EEGraphicEffect *effect, S32 *id);
 };
 
 #endif

@@ -25,6 +25,7 @@ class GEModelManager;
 class GETextureManager;
 class GEViewport;
 class SEConductor;
+class GEViewport;
 class SESoundManager;
 class UResourceFile;
 class UString;
@@ -40,6 +41,8 @@ extern Class_0052d9c0 *DAT_00943518;
 extern U32 DAT_008abc84;                // all units / DAT_008abc80, rounded up: how much more they push
 extern bool DAT_009128c9;               // the game is over
 extern UString DAT_00919b48;            // whose campaigns are played: "default"
+extern GEViewport DAT_00919470;         // what is seen of the world
+extern bool DAT_00919461;               // and whether it's orthographic
 extern S32 DAT_008abc80;                // 2000 as a game starts
 extern UResourceFile *gResource;               // the game's strings, Language.dll
 extern FSPath *DAT_0091978c;           // where the game's files are

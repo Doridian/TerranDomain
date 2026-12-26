@@ -29,7 +29,7 @@ public:
     virtual void FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EEComplexUnit *by) {}
     virtual bool FUN_004c209f(EEComplexUnit *unit) { return true; }
     virtual void FUN_0060f2f4(UWideString &text);
-    virtual void FUN_0060f318(GE2DPoint &point);                    // the middle of the tile
+    virtual void FUN_0060f318(GE3DPoint &point);                    // the middle of the tile
     virtual bool FUN_0060f599();
     virtual bool FUN_0060f59d();
 
