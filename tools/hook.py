@@ -21,6 +21,7 @@ that is loaded. place() finds a name's address; bind() applies it.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -285,7 +286,38 @@ def vtables(mod: str) -> dict[str, int]:
     return out
 
 
+def facts_key(objs: list[Path]) -> str:
+    """The contents of all that facts() depends on, as one hash."""
+    h = hashlib.sha256(sys.version.encode())
+    files = [p for d in (modules.CONFIG, ROOT / "build" / "map") for p in d.rglob("*.tsv")]
+    files += [m.path for m in modules.load().values() if m.path.exists()]
+    for p in [*sorted(files), *sorted((ROOT / "tools").glob("*.py")), *objs]:
+        data = p.read_bytes()
+        if p.suffix == ".obj":
+            data = data[:4] + data[8:]      # without the time it was compiled
+        h.update(f"{p.absolute()}\0{len(data)}\0".encode())
+        h.update(data)
+    return h.hexdigest()[:32]
+
+
 def facts(mod: str, objs: list[Path]) -> Facts:
+    """What `place` says, or said when everything was the same: it takes a while,
+    and both the hook and the tests need it."""
+    store = ROOT / "build" / "facts" / mod
+    kept = store / f"{facts_key(objs)}.json"
+    if kept.exists():
+        return json.loads(kept.read_text())
+    out = place(mod, objs)
+    store.mkdir(parents=True, exist_ok=True)
+    for old in sorted(store.glob("*.json"), key=lambda p: p.stat().st_mtime)[:-3]:
+        old.unlink(missing_ok=True)
+    new = kept.with_suffix(f".{os.getpid()}")
+    new.write_text(json.dumps(out))
+    new.replace(kept)       # at once: another may be reading
+    return out
+
+
+def place(mod: str, objs: list[Path]) -> Facts:
     r = subprocess.run([sys.executable, "-I", __file__, "place", mod, *map(str, objs)],
                        capture_output=True, text=True, env={**os.environ, "TD_MODULE": mod})
     if r.returncode:

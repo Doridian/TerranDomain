@@ -17,6 +17,7 @@ too, and a name for which it says something else isn't used at all.
 from __future__ import annotations
 
 import difflib
+import functools
 import re
 import struct
 from pathlib import Path
@@ -53,6 +54,7 @@ class Variable(NamedTuple):
     value: int          # its offset, or then its size
 
 
+@functools.cache
 def same_name(symbol: str) -> str | None:
     """What instances of one template's member have in common: the member and
     the template, without the arguments."""
@@ -272,7 +274,8 @@ class Instruction(NamedTuple):
     addresses: list[int]    # those operands
 
 
-def instructions(code: bytes, base: int) -> list[Instruction]:
+@functools.cache
+def instructions(code: bytes, base: int) -> tuple[Instruction, ...]:
     import capstone
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     md.detail = True
@@ -287,9 +290,12 @@ def instructions(code: bytes, base: int) -> list[Instruction]:
         if ins.group(capstone.CS_GRP_BRANCH_RELATIVE):
             b = b[:ins.imm_offset]
         out.append(Instruction(ins.address - base, ins.size, bytes(b), addresses))
-    return out
+    return tuple(out)
 
 
+@functools.cache
 def alike(a: bytes, b: bytes) -> bool:
     x, y = ([i.shape for i in instructions(code, 0)] for code in (a, b))
-    return difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= ALIKE
+    match = difflib.SequenceMatcher(None, x, y, autojunk=False)
+    # the quick ones are never less than the real one
+    return match.real_quick_ratio() >= ALIKE and match.quick_ratio() >= ALIKE and match.ratio() >= ALIKE

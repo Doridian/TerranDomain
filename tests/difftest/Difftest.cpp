@@ -308,6 +308,27 @@ static void StartVariables()
 
 // --- the table
 
+// Tests look names up in every case, so they are found by hash: each of a function's two names has
+// a link, twice the function's index and one more for the plain name
+const U32 kBuckets = 0x4000;
+static U32 sFirstLinks[kBuckets];       // links are counted from 1
+static U32 *sNextLinks;
+
+static U32 Bucket(const char *name)
+{
+    U32 hash = 0;
+    for (; *name != '\0'; name++)
+        hash = hash * 33 + (unsigned char)*name;
+    return (hash ^ hash >> 15) % kBuckets;
+}
+
+static void AddLink(U32 link, const char *name)
+{
+    U32 &first = sFirstLinks[Bucket(name)];
+    sNextLinks[link] = first;
+    first = link + 1;
+}
+
 static void ReadTable(const char *path)
 {
     U32 size;
@@ -317,6 +338,7 @@ static void ReadTable(const char *path)
     for (c = text; *c != '\0'; c++)
         lines += *c == '\n';
     sNames = (Name *)malloc(lines * sizeof(Name));
+    sNextLinks = (U32 *)malloc(lines * 2 * sizeof(U32));
     // the first line is the image base
     sModuleOffset = (U32)sModule - strtoul(strtok(text, "\n"), 0, 16);
     for (c = strtok(0, "\t"); c != 0 && sNameCount < lines; c = strtok(0, "\t")) {
@@ -327,16 +349,19 @@ static void ReadTable(const char *path)
         name.mPlain = strtok(0, "\n");
         if (name.mOriginal != 0)
             name.mOriginal += sModuleOffset;
+        AddLink((sNameCount - 1) * 2, name.mMangled);
+        AddLink((sNameCount - 1) * 2 + 1, name.mPlain);
     }
 }
 
 void *Test::Address(const char *name) const
 {
     char *result = 0;
-    for (U32 i = 0; i < sNameCount; i++) {
-        if (strcmp(sNames[i].mMangled, name) != 0 && strcmp(sNames[i].mPlain, name) != 0)
+    for (U32 link = sFirstLinks[Bucket(name)]; link != 0; link = sNextLinks[link - 1]) {
+        const Name &found = sNames[(link - 1) / 2];
+        if (strcmp((link - 1) % 2 != 0 ? found.mPlain : found.mMangled, name) != 0)
             continue;
-        char *address = mIsOriginal ? sNames[i].mOriginal : sNames[i].mOurs;
+        char *address = mIsOriginal ? found.mOriginal : found.mOurs;
         if (address == 0)
             continue;
         if (result != 0 && result != address)

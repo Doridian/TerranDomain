@@ -151,8 +151,9 @@ DIFFTEST(EncryptGUID, "UEEncryptGUID")
     void (*encrypt)(U32, UString &, U32, UString &);
     t.Function(encrypt);
     while (t.Case(10000)) {
-        // short of room, it cuts. Long ones for the bytes of the length
-        bool isLong = t.OneIn(500);
+        // short of room, it cuts. Long ones for the bytes of the length: few, as it copies all it
+        // has for every four characters
+        bool isLong = t.OneIn(2000);
         UString string = RandomString(t, isLong ? 100000 : 60, t.OneIn(4) ? 0 : "0123456789ABCDEF-{}");
         UString encrypted((U32)(isLong ? 300000 : t.Random(1, 300)));
         encrypt(t.OneIn(5) ? t.Random(0, 3) : t.Random(), string, t.Random(0, 3), encrypted);

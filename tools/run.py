@@ -98,7 +98,9 @@ def env(display: str | None = None, gog_ddraw: bool = False, debug: str | None =
     e["WINEPREFIX"] = str(PREFIX)
     e["WINEDEBUG"] = debug or "-all"
     # no Mono/Gecko prompts; Wine's own DirectDraw unless asked
-    e["WINEDLLOVERRIDES"] = "mscoree,mshtml=;ddraw=" + ("n,b" if gog_ddraw else "b")
+    # and no devices: Wine opens every serial port as it starts them, and closing one can take
+    # Linux half a minute. The game uses none
+    e["WINEDLLOVERRIDES"] = "mscoree,mshtml,winedevice.exe=;ddraw=" + ("n,b" if gog_ddraw else "b")
     # llvmpipe's threads each take 8 MB of stack, one per core by default: on a
     # 32-core machine the 2 GB address space runs out as the menu comes up
     e.setdefault("LP_NUM_THREADS", "4")

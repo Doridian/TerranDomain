@@ -5,6 +5,7 @@
 #   tools/vc6.sh /c /O2 /Fofoo.obj foo.cpp     # cl
 #   tools/vc6.sh link ...                      # another tool from vc98/bin
 #   tools/vc6.sh -version                      # cl's banner and the files' versions
+#   tools/vc6.sh -start                        # only sees to it that the prefix's Wine runs
 #
 # $VC6_DIR (default ~/.local/share/terrandomain/vc6), from tools/get_vc6.sh.
 # The Wine prefix is $VC6_DIR/prefix, made on first use.
@@ -14,7 +15,8 @@ dir=${VC6_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/terrandomain/vc6}
 vc=$dir/vc98
 [ -f "$vc/bin/cl.exe" ] || { echo "vc6: no $vc/bin/cl.exe: run tools/get_vc6.sh with your Visual Studio 6 disc" >&2; exit 1; }
 
-# no desktop and no devices: a compiler needs neither, and Wine takes up to half a minute to start them
+# No desktop and no devices: a compiler needs neither. Wine opens every serial port as it
+# starts its devices, and closing one can take Linux half a minute
 export WINEPREFIX="$dir/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml,winedevice.exe,explorer.exe="
 export DISPLAY= WAYLAND_DISPLAY=
 if [ ! -f "$WINEPREFIX/system.reg" ]; then
@@ -45,6 +47,7 @@ export INCLUDE="$(winpath "$vc/include");$(winpath "$vc/atl/include");$(winpath 
 export LIB="$(winpath "$vc/lib");$(winpath "$vc/mfc/lib")"
 export WINEPATH="$(winpath "$vc/bin")"
 
+[ "${1:-}" != "-start" ] || exit 0
 if [ "${1:-}" = "-version" ]; then
 	wine "$vc/bin/cl.exe" 2>&1 | tr -d '\r' | head -n 2
 	exit 0

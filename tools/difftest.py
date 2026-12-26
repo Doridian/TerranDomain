@@ -26,6 +26,7 @@ import struct
 import subprocess
 import sys
 from collections import Counter
+from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import NamedTuple
@@ -267,7 +268,7 @@ def windows(path: Path) -> str:
 def run(*args: str) -> tuple[int, str]:
     data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
     vc6 = Path(os.environ.get("VC6_DIR") or data / "terrandomain" / "vc6")
-    env = {**os.environ, "WINEPREFIX": str(vc6 / "prefix"), "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml=",
+    env = {**os.environ, "WINEPREFIX": str(vc6 / "prefix"), "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml,winedevice.exe,explorer.exe=",
            "WINEPATH": windows(MOD.path.parent), "DISPLAY": "", "WAYLAND_DISPLAY": ""}
     try:
         r = subprocess.run(["nice", "-n", "10", "wine", str(EXE), windows(MOD.path), windows(TABLE), *args], env=env,
@@ -277,14 +278,15 @@ def run(*args: str) -> tuple[int, str]:
     return r.returncode, r.stdout
 
 
-def run_test(name: str, *change: str) -> tuple[int, str]:
-    """A test with both of the FPU's precisions."""
-    if not IS_PROGRAM:
-        return run("run", name, *change)
+# with both of the FPU's precisions, a process each: see Difftest.cpp
+MODES = ("run53", "run24") if IS_PROGRAM else ("run",)
+
+
+def joined(answers: Iterable[tuple[int, str]]) -> tuple[int, str]:
+    """The answers of a test's processes as one."""
     worst, cases = 0, 0
     lines: list[str] = []
-    for mode in ("run53", "run24"):         # a process each: see Difftest.cpp
-        code, text = run(mode, name, *change)
+    for code, text in answers:
         worst = max(worst, code)
         for line in text.splitlines():
             if m := re.fullmatch(r"(\d+) cases", line):
@@ -292,6 +294,16 @@ def run_test(name: str, *change: str) -> tuple[int, str]:
             else:
                 lines.append(line)
     return worst, "\n".join([*lines, *([f"{cases} cases"] if cases else [])])
+
+
+def run_change(name: str, *change: str) -> tuple[int, str]:
+    """A test of a changed function: it's over once one of the precisions notices."""
+    answers: list[tuple[int, str]] = []
+    for mode in MODES:
+        answers.append(run(mode, name, *change))
+        if answers[-1][0]:
+            break
+    return joined(answers)
 
 
 def find(table: list[Function], name: str) -> Function:
@@ -371,7 +383,7 @@ def prove(names: list[str], table: list[Function], jobs: int, verbose: bool) -> 
         code, relocated = our_code(f)
         tried = mutants(code, f.ours, relocated)
         with ThreadPoolExecutor(jobs) as pool:
-            answers = list(pool.map(lambda m: run_test(name, f"{m[0]:08x}", m[1].hex()), tried))
+            answers = list(pool.map(lambda m: run_change(name, f"{m[0]:08x}", m[1].hex()), tried))
         # one that differs with 24 bits anyway has to with 53, too
         differs = f.original in known and known[f.original].sure == "differs"
         results = [0 if r == 1 and differs and "with 53 bits" not in text else r for r, text in answers]
@@ -427,6 +439,8 @@ def main() -> int:
         raise SystemExit(f"difftest: {MOD.name} has no tests")
     if not (args.keep and EXE.exists()) and not build():
         return 1
+    # or the first test would start Wine's services, which keep its output open as long as they run
+    subprocess.run([str(ROOT / "tools" / "vc6.sh"), "-start"], check=True)
     table = read_table()
     code, text = run("list")
     if code:
@@ -448,7 +462,9 @@ def main() -> int:
     agreeing = 0            # more than passed when two share an address
     differing: set[int] = set()
     with ThreadPoolExecutor(args.jobs) as pool:
-        for name, (code, text) in zip(tests, pool.map(run_test, tests)):
+        running = [[pool.submit(run, mode, name) for mode in MODES] for name in tests]
+        for name, parts in zip(tests, running):
+            code, text = joined(p.result() for p in parts)
             f = find(table, name)
             lines = text.splitlines()
             cases = lines.pop() if lines and lines[-1].endswith(" cases") else "?"

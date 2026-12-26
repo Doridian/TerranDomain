@@ -78,7 +78,7 @@ def main() -> int:
     vc6(*build, r"..\..\tests\rmap\compare.cpp", "engine.lib", "user32.lib", "/Fecompare.exe")
     vc6_dir = Path(os.environ.get("VC6_DIR", Path.home() / ".local/share/terrandomain/vc6"))
     env = os.environ | {"WINEPREFIX": str(vc6_dir / "prefix"), "WINEDEBUG": "-all", "DISPLAY": "", "WAYLAND_DISPLAY": "",
-                        "WINEDLLOVERRIDES": "mscoree,mshtml="}
+                        "WINEDLLOVERRIDES": "mscoree,mshtml,winedevice.exe,explorer.exe="}
     return subprocess.run(["wine", "compare.exe", *sys.argv[1:]], cwd=OUT, env=env, timeout=1800).returncode
 
 
