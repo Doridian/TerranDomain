@@ -28,6 +28,8 @@ public:
 
     T GetX() const { return mX; }
     T GetY() const { return mY; }
+    T &X() { return mX; }                               // to change them
+    T &Y() { return mY; }
     void SetXY(T x, T y) { mX = x; mY = y; }
     void SetX(const T &x) { mX = x; }
     void SetY(const T &y) { mY = y; }
@@ -95,8 +97,8 @@ T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 template <class T>
 float U2DPoint<T>::FUN_0041210d(const U2DPoint &other) const
 {
-    T dy = mY - other.mY;
-    T dx = mX - other.mX;
+    T dx = GetX() - other.GetX();
+    T dy = GetY() - other.GetY();
     return (float)(dx * dx) + (float)(dy * dy);
 }
 

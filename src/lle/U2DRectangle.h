@@ -10,6 +10,14 @@ class U2DRectangle {
 public:
     U2DRectangle() { mTop = 0; mLeft = 0; mBottom = 0; mRight = 0; }
     ~U2DRectangle() {}
+    U2DRectangle &operator=(const U2DRectangle &other)
+    {
+        mTop = other.mTop;
+        mLeft = other.mLeft;
+        mBottom = other.mBottom;
+        mRight = other.mRight;
+        return *this;
+    }
 
     T GetLeft() const { return mLeft; }
     T GetTop() const { return mTop; }
@@ -30,8 +38,11 @@ public:
     void Clear() { mTop = 0; mLeft = 0; mBottom = 0; mRight = 0; }
     void Extend(const U2DPoint<T> &point);
 
+    bool IsInside(T x, T y) const { return x >= mLeft && x <= mRight && y >= mTop && y <= mBottom; }
+
     // ee's own
     bool FUN_0040ddc6(const U2DPoint<T> &point) const;      // is the point in it?
+    void FUN_0041da0d(S32 amount, bool notNegative);        // grow on every side
     void FUN_0045f734(U2DPoint<T> &center) const;
     U2DPoint<T> FUN_005f82b4(const U2DPoint<T> &point) const;   // the corner that's nearest to the point
 
@@ -63,6 +74,19 @@ template <class T>
 bool U2DRectangle<T>::FUN_0040ddc6(const U2DPoint<T> &point) const
 {
     return point.GetX() >= mLeft && point.GetX() <= mRight && point.GetY() >= mTop && point.GetY() <= mBottom;
+}
+
+template <class T>
+void U2DRectangle<T>::FUN_0041da0d(S32 amount, bool notNegative)
+{
+    mLeft -= amount;
+    mTop -= amount;
+    mRight += amount;
+    mBottom += amount;
+    if (notNegative) {
+        mLeft = mLeft > 0 ? mLeft : 0;
+        mTop = mTop > 0 ? mTop : 0;
+    }
 }
 
 template <class T>

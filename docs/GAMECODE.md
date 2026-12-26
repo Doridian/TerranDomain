@@ -176,6 +176,7 @@ the part that was needed: who writes the class completes the header.
 | `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |
 | `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
+| `EEPathManager`, `EEPathManagerNode.h`, `EEAIAStar*`, `EEAIPathGoalModifiers` | how units find their way ([PATHFINDING.md](PATHFINDING.md)): the queues and what comes in and out of them, one search as a template over its storage and goal (tiles, a box of tiles, the graph), and what makes a step dearer. Written; the graph itself (`EEAIContinentManager`) is only fields and the functions these use |
 | `EEPPatrolGroup.h` | the flags of a patrol. Written |
 | `EEPhysicsModel.h`, `EEPM*.h` | how units move: one model for each kind (land, hovercraft, ships, submarines, sea animals, aircraft, birds, helicopters, buildings, shots, missiles), picked by the class. Written. `EEWorld`'s tick calls it for each unit: a step (0054d7ae), an attacker's (0054da82), a dying one's (0054ddff) or a standing one's (0054de35), then the collisions ([PATHFINDING.md](PATHFINDING.md)). `tests/ee/Motion.cpp` runs them on random units |
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |

@@ -8,7 +8,10 @@ in [SIMULATION.md](SIMULATION.md), the states and goals in
 How sure: read in the code unless it says **seen**, which is measured in the
 running game with the probes below. **Guess** is said where it is one. The
 functions have no names in the executable, so they keep their addresses;
-classes are named by RTTI.
+classes are named by RTTI. The path manager and both searches are written
+(`src/ee/EEPathManager`, `EEAIAStar*`, `EEAIPathGoalModifiers`), and
+`make difftest` runs whole searches of ours and of the original's on random maps and graphs;
+how the graph is built and changed isn't written yet.
 
 ## In short
 
@@ -88,8 +91,11 @@ on average (12 minutes, 587 requests).
 The queue counts nodes, not time, so its results don't depend on the machine.
 That is what keeps multiplayer in step.
 
-A request that comes more than 7 times for the same unit is noticed (log at
-+0x48, looked at every 10 and 30 s, 004a3a54, 004a3e19): the search is cancelled
+A unit that is sent to the same place again and again is noticed. Requests
+go into a log (+0x48, the newest first; 004a1aff leaves some players' and units' out, by
+flags that aren't understood). Every 10 s the last 5.5 s of it are counted by unit and
+place (004a3a54), and every 30 s units with a count of 8 or more are stopped
+(004a3e19): the search is cancelled
 and the player's virtual +0xac is called: nothing for a human player; the computer's
 keeps a list of such units (0043f4ed) and counts, by place, its citizens' goals
 that fail (0046fd28). What it does with them wasn't followed.
@@ -104,6 +110,8 @@ unit starts along what was found, and the full search goes on from its end.
 **Seen**: over open ground all of 23 requests were answered in full at once; 283
 of 440 with 120 units at a wall with a gap; 113 of 144 in a skirmish's first five
 minutes.
+
+With exactly 10 searches queued the 11 becomes 14, a slip without effect.
 
 The price: the first steps are chosen by a search that sees a few tiles, and
 the real path starts where they end. In a dead end the unit goes in first.
@@ -132,13 +140,18 @@ Beside it, every tile has a *path area*, the number of the connected land or
 water it's in (00423e3f), and a continent. Two tiles in different areas have no
 way between them.
 
-The search costs 10 for a straight step and 14 for a diagonal one, whatever the
-ground, and estimates the rest as 10 × the Manhattan distance (which is too much
-for diagonals, so the path found needn't be the shortest). What a unit class may
+The search costs 10 for a straight step, 14 for a diagonal one and 1 between
+subsectors of one sector, whatever the
+ground (0041e584), and estimates the rest as 10 × the Manhattan distance (which is too much
+for diagonals, so the path found needn't be the shortest). A diagonal step needs
+something passable between the two (0041e5fa), and a gate asks who it is (0042e9de).
+It ends at the goal's subsector, or at a neighbour of it if the goal's kind can't be
+entered (0041e3c0). What a unit class may
 enter is a table by kind (0061e60c). Its limit is a number of nodes for each tile
 of distance (004a0ce8): 250 below 16 tiles, 75 up to 80, 90 up to 160, 110
 above; 40 at most if the goal's kind can't be entered, and 3 for a computer
-player's citizen that asked the same within 4 s.
+player's citizen that asked the same within 4 s. So such a citizen gets a stump
+of a way, or none, whether or not one exists.
 
 ### How it follows the buildings
 
@@ -168,6 +181,12 @@ costs. The estimate is again 10 × Manhattan, so paths may have needless corners
 the search is quick rather than right. A diagonal step needs *one* of the two
 tiles beside it free.
 
+Tiles are looked at in the order north, west, east, south, then the corners from
+the north-west clockwise. Open nodes are in lists by a hash of their tile (53; 27 for the
+graph's), and the 15 cheapest in one list in order (`EEAIAStarStorage`). When that list
+is empty all others are looked through for the next 15. Which of several equally cheap ways
+is taken follows from these orders alone.
+
 ### What can be entered
 
 By the tile's terrain type (tile +4) and the unit class's table (+0x5d6, from
@@ -192,13 +211,19 @@ Then by who is on it (virtual +0x48 of each occupant):
 
 ### What costs more
 
-004125dd, 0041cfff: +50 for a tile with a unit standing in it, +150 if that one
-is big and the unit small; twice as much for big ones beside something
-impassable. **A unit that moves costs nothing**. Size counts nowhere else, so a
+004125dd, 0041cfff: +50 for each unit in the tile that stands (is idle or attacks),
++150 if that one is big and the unit small. Those of the unit's own group are left out,
+unless they are big. For a big unit all of it is doubled if one of four
+tiles around is raised, can't be entered, or the *tile itself* is in another area
+(meant was probably the neighbour). **A unit that moves costs nothing**. Size counts nowhere else, so a
 large unit is sent through a gap of one tile as a small one is.
 
-- Ships (`EEAIPathGoalModifierSea`): × 5 where a ship lies, × 2 and × 3 near it, more
-  near the shore. For these the footprint is tested as well.
+- Ships (`EEAIPathGoalModifierSea`, 00412fe7; 004136b9 in a box): × 5 where a ship lies
+  still, then × 2 for each tile beside with one, two tiles around from epoch 10 on (× 3 at
+  the corners); × 2 near the shore. The factors multiply, so a few ships side by side make a
+  place dearer than any detour. A computer player's ships look at the tile only, unless they are transports.
+  The tiles that a standing ship covers are blocked from the start (0041d73a),
+  if it's as large as the unit or stands for longer; its own group's aren't.
 - `EEAIGPModifierEnemyAvoidance` (computer player): +350 where the enemy is
   strong.
 - Others: walls that don't count, an enemy that may be attacked on the way, the
@@ -214,6 +239,7 @@ don't look at tiles.
   both.
 - **Blocked goal**: reached when beside it. For a diagonal neighbour the test
   looks at the wrong tiles (BUGS.md), so only the four straight ones count.
+- **In a box** (004a189c, 004a1e11, 004a24e1): the same search, in one turn, with at most 200 nodes.
 - **None found, or the limit**: the visited node nearest to the goal, by
   Manhattan distance, and the path to it (004a5d16, 004a60ca). The unit isn't
   told that its path is a partial one; it walks there, and asks again.
@@ -223,6 +249,18 @@ again twice, and stopped beside it.
 
 The path is a list of tile centres. Nothing smooths it (004a327e, 004a2b29,
 005ee4e6); only the last point is exact (005ee3d2).
+
+**Joining it to the unit** (004a2b29). The unit has walked on meanwhile. Two things are
+to bring it onto the new path:
+
+1. 004a2214 should cut off what lies behind it: it looks for the unit's tile in the path. **It
+   never finds it**, because the comparison is inside the rounding: `floor(y == tile)`, and a
+   path's places are in the middle of tiles.
+2. If the unit still has waypoints and the path is longer than 4, a search of 50 nodes
+   goes from where it is to the 10th place of the path, in a box of 26 tiles. If it gets
+   there, it takes the place of the path's first steps. If not, the unit gets the path as it is.
+
+So what is short, or can't be joined, is walked from where the search began: the unit turns back.
 
 ## Following it
 
@@ -337,6 +375,10 @@ So the slow ones get *faster* than they can alone.
 | Detours over open ground | the way leads by sectors' centres, not straight; no smoothing | seen |
 | Zigzag, corners cut oddly | Manhattan estimate on a grid with diagonals | code |
 | A unit sets out the wrong way, or into a dead end first | the quick search's few tiles, walked before the real path is there | code |
+| A unit turns back for a few steps when it has just set out | its path begins where it was when it asked, and what's behind it isn't cut off (004a2214) | code |
+| Ships go far around others, or not at all | the costs near ships that lie still multiply; each covers all tiles of its size | code |
+| A computer player's citizens stand about | 3 nodes per tile of distance for the second request within 4 s | code |
+| A unit walks to the wrong side of a wall or river and stops | the nearest node by Manhattan distance is taken when there is no way, and nobody is told | seen |
 | Units run at a wall that was just built, or go round one that is gone | the graph is up to 10 s old, more when its queue is busy; one sector per 100 ms | code |
 | The group arrives one by one, in a long file | own speeds without a facing; no waiting | seen |
 | Everyone bunches in a gap | all take the same cheapest tiles: moving units cost nothing, and there's no room for a second path | seen |

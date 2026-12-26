@@ -23,6 +23,32 @@
 0040f5f5	func	EEGameVariant::~EEGameVariant	stores the class's vtable 00825ac0, called by its deleting destructor 0040f5d9
 0040f5fc	func	EEGameVariant::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
 0040f7f4	func	EEGameVariant::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+0041221f	func	EEAIAStarBoundedPathGoal::FUN_0041cbfb	the same as EEAIAStarPathfindingGoal's 0041cbfb, which the search calls by the kind of its goal
+0041224d	func	EEAIAStarBoundedPathGoal::FUN_0041d5dd	slot 1 of its second vtable 00825bf8, as 0041d5dd is of the base's 00826050
+00412274	func	EEAIAStarBoundedPathGoal::FUN_0041cc0f	slot 2 of its vtable 00825bd0, as 0041cc0f is of EEAIAStarPathfindingGoal's
+0041230d	func	EEAIAStarBoundedPathGoal::FUN_0041cca8	the same as EEAIAStarPathfindingGoal's 0041cca8, called by 004a59c4 as that one by 004a5428
+00412407	func	EEAIAStarBoundedPathGoal::FUN_0041cd75	does what EEAIAStarPathfindingGoal's 0041cd75 does; slot 7 of its vtable
+00412476	func	EEAIAStarBoundedPathGoal::FUN_0041cdec	does what EEAIAStarPathfindingGoal's 0041cdec does; slot 8 of its vtable
+004124e9	func	EEAIAStarBoundedPathGoal::FUN_0041ce5f	does what EEAIAStarPathfindingGoal's 0041ce5f does; slot 6 of its vtable
+0041256a	func	EEAIAStarBoundedPathGoal::FUN_0041cf00	does what EEAIAStarPathfindingGoal's 0041cf00 does; slot 5 of its vtable
+004125dd	func	EEAIAStarBoundedPathGoal::FUN_0041cfff	the same code as EEAIAStarPathfindingGoal's 0041cfff
+00412948	func	EEAIAStarBoundedPathGoal::FUN_0041d3e5	slot 3 of its vtable 00825bd0, as 0041d3e5 is of EEAIAStarPathfindingGoal's
+004129d1	func	EEAIAStarBoundedPathGoal::FUN_0041d662	slot 3 of its second vtable 00825bf8, as 0041d662 is of the base's 00826050
+00412e78	func	?FUN_0041d3e5@EEAIAStarBoundedPathGoal@@WDA@AE_NXZ	the adjustor for slot 2 of its second vtable 00825bf8
+00412eb3	func	EEAIAStarBoundedPathGoal::FUN_0041d4a0	what EEAIAStarPathfindingGoal's 0041d4a0 does, in the bounds; called by 004a62c3 as that one by 004a5ef5
+00413660	func	EEAIBoundedPathGoalModifierBase::EEAIBoundedPathGoalModifierBase	sets its vtable 00825c2c
+004136a1	func	EEAIBPGModifierSea::EEAIBPGModifierSea	sets its vtable 00825c40
+00413d6a	func	EEAIBPGModifierEnemyIsAttackableByUnit::EEAIBPGModifierEnemyIsAttackableByUnit	sets its vtable 00825c54
+00413dc4	func	EEAIBPGModifierEnemyIsAttackableByUnit::~EEAIBPGModifierEnemyIsAttackableByUnit	called by its deleting destructor, slot 0 of its vtable 00825c54
+00413f33	func	EEAIBPGModifierWallsDoNotBlock::EEAIBPGModifierWallsDoNotBlock	sets its vtable 00825c78
+0041a092	func	EEAIAStarFastStorage::FUN_0041f80b	hides the base's 0041f80b: the searches call one or the other by their storage
+0041a0cc	func	EEAIAStarFastStorage::FUN_004201e8	hides the base's 004201e8, as 0041a092 does
+0041d498	func	?FUN_0041d3e5@EEAIAStarPathfindingGoal@@WDA@AE_NXZ	the adjustor for slot 2 of its second vtable 0082601c
+0041d5f3	func	EEAIAStarPathfindingGoalBase::FUN_0041d3e5	slot 2 of its vtable 00826050, which EEAIAStarPathfindingGoal's 0041d3e5 overrides
+0042047c	func	EEAIAStarTerrainStorage::FUN_0041f876	hides the base's 0041f876, as 0041a092 does
+004204cd	func	EEAIAStarTerrainStorage::FUN_00420030	hides the base's 00420030, as 0041a092 does
+004214ae	func	EEAIAStarFastStorage::FUN_0041f92c	hides the base's 0041f92c, as 0041a092 does
+004214d6	func	EEAIAStarFastStorage::FUN_0041f981	hides the base's 0041f981, as 0041a092 does
 0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
 0043d724	func	EEComputerPlayer::FUN_0043d724	slot 0x98 of its vtable (008264c0); 39 bytes that the analysis did not see as a function
 004505fd	func	?Tidy@?$tree@JU?$pair@$$CBJJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXXZ	for the maps of numbers: what ~EECPCivilizationManager (0046c6e9) calls for its three
@@ -35,6 +61,21 @@
 00488eb3	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsUnfinishedHouse@@_N@Z	the template of 00488b73 with another test: 004882ec calls it
 0049c690	func	??0EEHerd@@QAE@XZ	called for a new object in 005575f3, without arguments; stores its vtable (classes.tsv)
 0049c73c	func	??0EEHerd@@QAE@PAVEEPlayer@@JG@Z	called for a new object in 00554bfd, with the player, the kind of animal and a number; stores its vtable (classes.tsv)
+004a53b0	func	?FUN_004a53b0@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAE_NXZ	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
+004a5428	func	?FUN_004a5428@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAEXXZ	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
+004a5936	func	?FUN_004a53b0@?$EEAIAStarMachine@VEEAIAStarBoundedStorage@@VEEAIAStarBoundedPathGoal@@VEEMap@@@@IAE_NXZ	does what the member of EEAIAStarMachine<EEAIAStarStorage, ...> that it's named after does, called in its place by 004a50b4
+004a59c4	func	?FUN_004a5428@?$EEAIAStarMachine@VEEAIAStarBoundedStorage@@VEEAIAStarBoundedPathGoal@@VEEMap@@@@IAEXXZ	does what the member of EEAIAStarMachine<EEAIAStarStorage, ...> that it's named after does, called in its place by 004a50b4
+004a5d16	func	?FUN_004a5d16@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAE_NXZ	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
+004a5e13	func	?FUN_004a5e13@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAEXPAUEEAIAStarNode@@JJ@Z	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
+004a5ef5	func	?FUN_004a5ef5@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAE_NKK@Z	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
+004a60ca	func	?FUN_004a5d16@?$EEAIAStarMachine@VEEAIAStarBoundedStorage@@VEEAIAStarBoundedPathGoal@@VEEMap@@@@IAE_NXZ	does what the member of EEAIAStarMachine<EEAIAStarStorage, ...> that it's named after does, called in its place by 004a50b4
+004a61de	func	?FUN_004a5e13@?$EEAIAStarMachine@VEEAIAStarBoundedStorage@@VEEAIAStarBoundedPathGoal@@VEEMap@@@@IAEXPAUEEAIAStarNode@@JJ@Z	does what the member of EEAIAStarMachine<EEAIAStarStorage, ...> that it's named after does, called in its place by 004a50b4
+004a62c3	func	?FUN_004a5ef5@?$EEAIAStarMachine@VEEAIAStarBoundedStorage@@VEEAIAStarBoundedPathGoal@@VEEMap@@@@IAE_NKK@Z	does what the member of EEAIAStarMachine<EEAIAStarStorage, ...> that it's named after does, called in its place by 004a50b4
+004a6339	func	?FUN_004a6339@?$EEAIAStarMachine@VEEAIAStarStorage@@VEEAIAStarPathfindingGoal@@VEEMap@@@@IAEPAUEEAIAStarNode@@XZ	a member of the search whose vtables 00827c68 and 00827cac are (classes.tsv)
+004a63c7	func	?FUN_004a6339@?$EEAIAStarMachine@VEEAIAStarBoundedStorage@@VEEAIAStarBoundedPathGoal@@VEEMap@@@@IAEPAUEEAIAStarNode@@XZ	does what the member of EEAIAStarMachine<EEAIAStarStorage, ...> that it's named after does, called in its place by 004a50b4
+004a644b	func	EEAIAStarFastStorage::FUN_0041f876	hides the base's 0041f876, as 0041a092 does
+004a646e	func	EEAIAStarFastStorage::FUN_00420030	hides the base's 00420030, as 0041a092 does
+004a64ec	func	EEAIAStarBoundedPathGoal::FUN_004a64b5	does what EEAIAStarPathfindingGoal's 004a64b5 does, called by 004a59c4 in its place
 004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls
 004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
 004c047e	func	??0EEMAddPatrolPoint@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable

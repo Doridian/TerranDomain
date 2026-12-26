@@ -697,7 +697,7 @@ class Binder:
                     if external or s.cls == 3 else None
                 if bound:
                     sites = self.probed.get((mod.name, k, sec), {})
-                    callee = mod.place(s.name) if sites and typ == REL32 else None
+                    callee = mod.place(s.name) or mod.learned(s.name) if sites and typ == REL32 else None
                     if callee in sites:
                         bound = self.jump(self.probe_slot(mod.name, sites[callee], callee))
                     uses.append((k, at, bound))

@@ -46,6 +46,16 @@ public:
     virtual ~RTSRegionTable() { delete[] mRegions; }
 
     U2DPoint<S32> GetRegion(S32 x, S32 y) const { return U2DPoint<S32>(x / mTilesPerRegion, y / mTilesPerRegion); }
+    RTSRegion<T> *FUN_00414c3e(const U2DPoint<S32> &region)   // what is in one, NULL outside
+    {
+        U32 x = region.GetX();
+        if (x < mWidth) {
+            U32 y = region.GetY();
+            if (y < mHeight)
+                return &mRegions[x * mHeight + y];
+        }
+        return NULL;
+    }
 
     // the regions that a rectangle of tiles touches
     U2DRectangle<S32> FUN_00411b87(const U2DRectangle<S32> &tiles) const

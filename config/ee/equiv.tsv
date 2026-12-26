@@ -3,6 +3,24 @@
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee)
 0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
 0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
+004124e9	EEAIAStarBoundedPathGoal::FUN_0041ce5f	tested	the stack slots of x and y change places. Whole searches in random rectangles
+00412fe7	EEAIPathGoalModifierSea::FUN_00414b77	tested	registers and stack slots: the cost, the reach and a ship are kept elsewhere. Random ships on a small map
+004136b9	EEAIBPGModifierSea::FUN_00414b77	tested	as 00412fe7
+0041a4e1	EEAIAStarGraphStorage::FUN_0041a4e1	tested	a loop whose jumps to its test and out of it are laid out in another order. Whole searches over random graphs, as for the next ones
+0041a8be	EEAIAStarGraphStorage::FUN_0041a8be	tested	an address with its base and index for each other
+0041aa52	EEAIAStarGraphStorage::FUN_0041aa52	tested	registers; two stack slots change places
+0041aca8	EEAIAStarGraphStorage::FUN_0041aca8	tested	registers: the node and the place in the list for each other
+0041ce5f	EEAIAStarPathfindingGoal::FUN_0041ce5f	tested	fild and faddp, where ours has fiadd. Whole searches on random maps
+0041d920	Class_0041d812::FUN_0041d920	tested	the first of the two finds of a tile is by a call of operator[] in the original; stack slots
+0041e421	EEAIAStarPathGraphGoal::FUN_0041e421	tested	cmp al, bl, where bl is 1, where ours has test al, al
+0041e48d	EEAIAStarPathGraphGoal::FUN_0041e48d	tested	as 0041e421
+0041f876	EEAIAStarStorage::FUN_0041f876	tested	an address with its base and index for each other. Whole searches on random maps, as for the next ones
+0041f9f2	EEAIAStarStorage::FUN_0041f9f2	tested	registers: the zero is in eax in ours, and written out in the original
+0041fd53	EEAIAStarStorage::FUN_0041fd53	tested	registers and stack slots: the goal is read once in the original, its x again and again in ours
+0041fe7e	EEAIAStarStorage::FUN_0041fe7e	tested	an address with its base and index for each other
+00420030	EEAIAStarStorage::FUN_00420030	tested	registers in the first lines, and stack slots of the loops
+00420259	EEAIAStarStorage::FUN_00414cae	tested	one load is two instructions earlier
+00420385	EEAIAStarStorage::FUN_00420385	tested	registers: the node and the place in the list for each other
 0042f7a5	EEComputerPlayer::FUN_0042f7a5	read	registers: the player and the world are in esi and edi for each other, and the player's number goes through edx in the original, ecx in ours; otherwise the same instructions. Run by the replays
 0042f912	EEComputerPlayer::FUN_0042f912	read	registers and stack slots: a zero stays in edi through the first branch in the original, and the last two loops over a vector whose elements nothing uses call vector_iterator's operator+, which ours has inline; same tests, in the same order, and the same tasks. Run by the replays
 00430b98	EEComputerPlayer::FUN_00430b98	read	inlining: the original calls vector_iterator's operator+ for the last of the three reads of mAreas[i], ours has it inline, and with it another frame size; otherwise the same instructions. Run by the replays
@@ -28,6 +46,21 @@
 0048bba8	EECPResourceManager::FUN_0048bba8	read	EEWorldTable::GetField_10 is inline in the original and a call in ours; which registers. Run by the replays
 0048c760	EECPResourceManager::FUN_0048c760	read	registers: the iterator is in ebx and the new unit in edi in the original, the other way round in ours. Run by the replays
 0048d263	EECPResourceManager::FUN_0048d263	read	the stack slot of what erase() returns: a local's in the original, the argument's in ours. Run by the replays
+004a0ce8	EEPathManager::FUN_004a0ce8	tested	registers and two stack slots; the last product is taken the other way round
+004a0e2f	EEPathManager::FUN_004a0e2f	tested	the operands of the last product
+004a1065	EEPathManager::FUN_004a1065	tested	inlining: size() and operator[] of the subsectors' vector are calls in the original
+004a189c	EEPathManager::FUN_004a189c	tested	registers and stack slots; the bounds are clamped in other registers
+004a1aff	EEPathManager::FUN_004a1aff	read	one store of a zero is earlier. Run by the replays
+004a1e11	EEPathManager::FUN_004a1e11	tested	inlining: the bounds are assigned by a call of operator= in the original
+004a2034	EEPathManager::FUN_004a2034	tested	inlining: the original gets the place of the waypoint a second time with calls, and has more stack slots
+004a24e1	EEPathManager::FUN_004a24e1	tested	registers: the number of steps is in edx in the original, on the stack in ours
+004a26e3	EEPathManager::FUN_004a26e3	tested	inlining: operator[] of the way is a call here and there; stack slots
+004a2a4c	EEPathManager::FUN_004a2a4c	tested	a register for the tile's y
+004a2b29	EEPathManager::FUN_004a2b29	tested	registers and stack slots; the bounds are clamped in another order; vector's begin() is inlined or not
+004a3136	EEPathManager::FUN_004a3136	read	the original gets the element's place twice more without using it. For a loaded game only
+004a32c0	EEPathManager::FUN_004a32c0	read	registers
+004a3a54	EEPathManager::FUN_004a3a54	tested	inlining of vector's and map's members; registers and stack slots
+004a660c	EEPathManagerNode::EEPathManagerNode	read	the zero of mUnknown24 is stored at another point
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other
 004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
 004b7e84	FUN_004b7e84	tested	registers: the class goes through esi in the original, eax in ours

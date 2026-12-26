@@ -23,6 +23,7 @@ public:
     bool IsOnMap(U32 x, U32 y) const { return x < mWidth && y < mHeight; }
 
     U32 GetNextID() { return ++mLastID; }                       // (our name)
+    S32 FUN_00425632(U32 x, U32 y);                             // a tile's mUnknown14, 0 outside
     unsigned short FUN_00412f4c(U32 x, U32 y);                  // the id of a tile's area, or 0
     void FUN_00427d42(RTSMap *map);                             // for a new game
     void FUN_00426a47(RTSMap *map);                             // finds them all anew
@@ -75,7 +76,13 @@ public:
     void FUN_004288a7(EEUnit *unit, bool isGate);               // a building stands in the way
     void FUN_0042c464(EEAIArea *area);                          // knows an area
 
-    unsigned char mUnknown0[0x6c];
+    EEAIPathSubSector *FUN_004a66e7(U16 id) const { return mSubSectors[id]; }
+    U32 FUN_004a66f7() const { return mSubSectors.size(); }
+    std::vector<EEAIPathSubSector *> &GetSubSectors() { return mSubSectors; }   // (our name)
+    bool FUN_004278c3();                                        // changes the graph; false when it can't now
+
+    unsigned char mUnknown0[0x5c];
+    std::vector<EEAIPathSubSector *> mSubSectors;               // 5c by their ids
     std::vector<EEAIPathArea *> mPathAreas;                     // 6c by their numbers
     unsigned char mUnknown7c[0x80];
     bool *mUnknownfc;                                           // fc  for each two continents

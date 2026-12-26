@@ -4,19 +4,25 @@
 
 #include "../../src/common/Types.h"
 #include "../../src/lle/GE3DPoint.h"
+#include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEComplexUnit.h"
 #include "../../src/ee/EEGraphicObject.h"
 #include "../../src/ee/EETechTreeUpgrades.h"
+#include "../../src/ee/EEPathManager.h"
 #include "../../src/ee/EEUnitSet.h"
 #include "../../src/ee/RTSMap.h"
 
 template class std::set<U32>;
 template class std::tree<U32, U32, std::less<U32>, std::allocator<U32> >;
 
+typedef std::tree<U2DPoint<S32>, U2DPoint<S32>, std::less<U2DPoint<S32> >, std::allocator<U2DPoint<S32> > > TileTree;
+template class std::tree<U2DPoint<S32>, U2DPoint<S32>, std::less<U2DPoint<S32> >, std::allocator<U2DPoint<S32> > >;
+
 typedef std::pair<const unsigned char, unsigned char> SlotPair;
 typedef std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::allocator<SlotPair> > SlotTree;
 template class std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::allocator<SlotPair> >;
 // VC6 doesn't instantiate a nested class's member that's defined outside
+void TileTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 void SlotTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const U32, U32> CountPair;
@@ -39,6 +45,17 @@ typedef std::pair<const U32, Upgrades_005bca73> UpgradesPair;
 typedef std::tree<U32, UpgradesPair, std::less<U32>, std::allocator<UpgradesPair> > UpgradesTree;
 template class std::tree<U32, UpgradesPair, std::less<U32>, std::allocator<UpgradesPair> >;
 void UpgradesTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+typedef std::pair<const U2DPoint<S32>, U32> PlaceCountPair;
+typedef std::tree<U2DPoint<S32>, PlaceCountPair, std::less<U2DPoint<S32> >, std::allocator<PlaceCountPair> > PlaceCountTree;
+template class std::tree<U2DPoint<S32>, PlaceCountPair, std::less<U2DPoint<S32> >, std::allocator<PlaceCountPair> >;
+void PlaceCountTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+
+typedef std::pair<const U32, EEPathManager::DestinationCounts *> UnitCountsPair;
+typedef std::tree<U32, UnitCountsPair, std::less<U32>, std::allocator<UnitCountsPair> > UnitCountsTree;
+template class std::tree<U32, UnitCountsPair, std::less<U32>, std::allocator<UnitCountsPair> >;
+void UnitCountsTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+template class std::vector<EEAIPathSubSector *>;
+template class std::vector<std::pair<UnitDestination_004a41ab, U32> >;
 template class std::vector<EEPlayer *>;
 template class std::vector<EEComplexUnit *>;
 template class std::vector<EEAreaEffect *>;
@@ -55,3 +72,4 @@ void InstantiateAreaEdges(std::vector<RTSAreaEdge<S32> > &edges, const RTSAreaEd
 {
     edges.insert(edges.end(), 1, edge);
 }
+template class std::deque<UnitDestination_004a41ab>;

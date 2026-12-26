@@ -2217,7 +2217,7 @@ void EEComplexUnit::FUN_005edf6b(const std::vector<GE3DPoint> &path)
                     U2DPoint<S32> tile;
                     tile.SetXY(x, y);
                     EEAIPathSector *other = DAT_00917bc8.FUN_00425fd4(tile);
-                    if (nearby < 3 && sector->mUnknown40.DistanceToSquared(other->mUnknown40) < 2) {
+                    if (nearby < 3 && sector->mPlace.DistanceToSquared(other->mPlace) < 2) {
                         nearby++;
                         continue;
                     }
@@ -3158,7 +3158,7 @@ bool EEComplexUnit::FUN_005f0844()
                             most = UMCeil(mUnknown2dc / DAT_00831484 * most);
                     }
                     if ((S32)mWaypoints.size() <= most
-                        && sector->mUnknown40.DistanceToSquared(last->mUnknown40) < 2)
+                        && sector->mPlace.DistanceToSquared(last->mPlace) < 2)
                         is = true;
                 }
             }

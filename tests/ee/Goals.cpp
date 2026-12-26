@@ -372,7 +372,7 @@ DIFFTEST(GatherRoom, "EEUGGather::FUN_00610e56")
     ReplaceOrders(t);
     Replace(0x00630c3b, Sides);
     Replace(0x00631425, Corners);
-    Replace(0x005ec317, CanStandWith);      // through the units' original table
+    Replace(t, "EEComplexUnit::FUN_006167c7", CanStandWith);      // through the units' original table
     while (t.Case(10000)) {
         MakeGather(t);
         ((DbWorldRow **)&DAT_00917bb0.mRows)[1] = sRows;
@@ -460,7 +460,7 @@ DIFFTEST(GatherWaitingArea, "EEUGGather::FUN_0060fe7e")
     Replace(0x00636734, TilesAround);
     Replace(0x0042c52f, SectorOf);
     Replace(0x00425fd4, RegionOf);
-    Replace(0x0041e7c3, IsNeighbour);
+    Replace(t, "EEAIPathSubSector::FUN_0041e7c3", IsNeighbour);
     Replace(0x0061e60c, WhereItCanGo);
     Replace(0x0062bfca, CanStand);
     while (t.Case(10000)) {
@@ -652,7 +652,7 @@ DIFFTEST(GatherTick, "EEUGGather::FUN_0060d7a5")
     static EEGameVariant *variants[2];
     t.Function(tick);
     ReplaceOrders(t);
-    Replace(0x006172bc, Damage);            // through the units' original table
+    Replace(t, "EEUnit::FUN_006172bc", Damage);            // through the units' original table
     Replace(t, "EEComplexUnit::FUN_005efd6d", Animate);
     Replace(t, "EEUnit::FUN_0061724d", Take);
     Replace(t, "EEUnit::FUN_0061624b", Get);

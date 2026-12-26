@@ -88,6 +88,8 @@ public:
     U32 GetPlayerCount() const { return mPlayerCount; }
     float GetMaximumSlope() const { return mMaximumSlope; }         // (our name)
     S32 GetSize() const { return mSize; }               // (our name)
+    const U32 &GetWidth() const { return mSize; }          // (our name)
+    const U32 &GetHeight() const { return mSize; }         // (our name)
 
     // the change of a corner's height goes on outwards while the slope is too steep; each
     // of these four does one side and gives how far it got

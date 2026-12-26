@@ -13,7 +13,7 @@ public:
     virtual ~EEAIPathSector();
 
     unsigned char mUnknown4[0x3c];
-    U2DPoint<S32> mUnknown40;           // 40  its place among the squares
+    U2DPoint<S32> mPlace;               // 40  its place among the squares
     unsigned char mUnknown48[4];
 };
 

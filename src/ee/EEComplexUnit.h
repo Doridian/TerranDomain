@@ -155,6 +155,16 @@ public:
         if (mFlightTime != time)
             mFlightTime = time;
     }
+    void SetUnknown33e(bool unknown33e)
+    {
+        if (mUnknown33e != unknown33e)
+            mUnknown33e = unknown33e;
+    }
+    void SetUnknown2d4(S32 unknown2d4)
+    {
+        if (mUnknown2d4 != unknown2d4)
+            mUnknown2d4 = unknown2d4;
+    }
     void EnterState(S32 state)                                      // (our name)
     {
         FUN_005efcf0(state);

@@ -95,7 +95,7 @@ DIFFTEST(WorldChecksum, "EEPhysics::FUN_00545ebf")
     Replace(0x00542fdb, (void *)NumberDump);
     Replace(0x0040cebd, (void *)Calamities);
     Replace(t, "EEMap::FUN_00511de6", (void *)MapSum);
-    Replace(0x004a1065, (void *)ClientDump);
+    Replace(t, "EEPathManager::FUN_004a1065", (void *)ClientDump);
     Replace(*(U32 *)0x00823b00, (void *)EndsRecording);      // the imported ESEndRecording
     const char *directory = t.EmptyDirectory();
     SetCurrentDirectoryA(directory);

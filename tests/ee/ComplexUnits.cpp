@@ -609,7 +609,7 @@ DIFFTEST(ComplexUnitMakesWay, "EEComplexUnit::FUN_005ed8c3")
     Replace(t, "EEComplexUnit::FUN_005f05bd", NoteOrder);
     Replace(t, "EEComplexUnit::FUN_005efcf0", NoteState);
     Replace(t, "EEUGGather::FUN_0060fe7e", FindsPlace);
-    Replace(0x0061ad41, NoteClassState);
+    Replace(t, "EEUnitClass::FUN_0061ad41", NoteClassState);
     Replace(0x0062c7c8, CanStandOn);
     while (t.Case(20000)) {
         MakeWorld(t);
@@ -840,8 +840,8 @@ DIFFTEST(ComplexUnitNearlyThere, "EEComplexUnit::FUN_005f0844")
     static Made<EEUGAttackGround> sGround;
     t.Function(isNearly);
     sTest = &t;
-    Replace(0x004a151c, YesOrNo);
-    Replace(0x004a14ce, YesOrNo);
+    Replace(t, "EEPathManager::FUN_004a151c", YesOrNo);
+    Replace(t, "EEPathManager::FUN_004a14ce", YesOrNo);
     Replace(0x004612ce, SectorOfUnit);
     Replace(0x00425fd4, SectorOfTile);
     while (t.Case(40000)) {
@@ -864,7 +864,7 @@ DIFFTEST(ComplexUnitNearlyThere, "EEComplexUnit::FUN_005f0844")
         sClass->mTerrain = (unsigned char)t.Random(0, 7);
         unit->mUnknown2dc = t.Random(0, 2) * t.Random(1, 300);
         for (i = 0; i < 2; i++)
-            sSectors[i]->mUnknown40.SetXY(t.Random(0, 2), t.Random(0, 2));
+            sSectors[i]->mPlace.SetXY(t.Random(0, 2), t.Random(0, 2));
         t.Put((unit->*isNearly)());
     }
 }

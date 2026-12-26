@@ -268,7 +268,7 @@ class Exe:
         for line in classes.read_text().splitlines() if classes.exists() else []:
             c = line.split("\t")
             if re.fullmatch(r"[0-9a-f]{8}", c[0]):
-                self.names[int(c[0], 16)] = f"{c[1]}::vftable"
+                self.names[int(c[0], 16)] = f"{overrides.spelled(c[1])}::vftable"
         for s in symbols.load():
             self.names[s.address] = self.given[s.address] = s.name
             if m := re.search(r"the same code as (.+), which the linker folds", s.evidence):

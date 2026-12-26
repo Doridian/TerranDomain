@@ -160,6 +160,11 @@ which multiplayer between the original and a port would have to keep.
 | ee:00556ed1 | Such a price counts as payable if any resource suffices, one that costs nothing of it, too | code |
 | ee:0055f047 (loading a player's events) | Results of the reads are ignored | code |
 | ee:0055aaa8 (saving a player) | Goes on after an error in a queued improvement or in several of the lists, and may return success | code |
+| ee:004a2214 (cuts a new path off where the unit is now) | Rounds the result of the comparison in place of the number: `floor(y == tile)`. A path's places are in the middle of tiles, so it never cuts anything, and the unit goes back to where it was when it asked, unless 004a2b29 finds a short way to join ([PATHFINDING.md](PATHFINDING.md)) | code |
+| ee:004a1065 (the path finder's part of the out of sync dump) | Casts the queues' nodes to the searches they hold, which they aren't, so it says of each only that it doesn't know it. For the graph's it would read the other queue | seen (`make difftest`) |
+| ee:004a26e3 (a group's way over the graph) | The length it gives is the sum of each place's distance from the *first* one | seen (`make difftest`) |
+| ee:0041f876, 00420259 (a search's grid) | On a map of another size than before, clears the new grid by what was looked at on the old one, and writes outside it. The machines are deleted between games, so it doesn't happen | seen (`make difftest`) |
+| ee:004125dd, 0041cfff (what a step costs a big unit) | Asks for the path area of the tile itself where it looks at the ones around it | code |
 | ee:005f70a3 (dividing a group for its path) | Goes through the submarines with an iterator compared with the end of the aircraft's list | code |
 | ee:005f670a (a group's search) | Lets go of the path request it got, and only then tests whether it got one | code |
 | ee:005f93f3 (the area of a selection) | Means to take the area most of the units are in, but compares pairs whose first part is the area: it gets the one with the highest number | code, `make difftest` |

@@ -132,6 +132,9 @@ bool FUN_0062e201(const GE3DPoint &from, EEUnit *unit, EEUnitClass *unitClass, S
 float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 void FUN_00630c3b(S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);  // the tiles on its sides
 void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
+// the tile so many tiles away: 0 to 7 are south-west, west, north-west, north, south, south-east, east, north-east
+void FUN_00632e7c(S32 x, S32 y, S32 *otherX, S32 *otherY, S32 direction, S32 distance);
+void FUN_0063305a(EEComplexUnit *unit, std::vector<U2DPoint<S32> > &tiles, float more);     // the tiles it stands on
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00637b76(float yaw, float least, float most);     // turned by a random part of a turn, in percent
 void FUN_005f8554(float x, float y, float radius, EEPlayer *player);    // the player sees a circle

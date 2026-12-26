@@ -31,6 +31,17 @@ class Row(NamedTuple):
     dtors: list[int]
 
 
+def spelled(name: str) -> str:
+    """A class of classes.tsv as demangle spells it: RTTI's templates have no spaces between their arguments."""
+    return re.sub(r",(?! )", ", ", name)
+
+
+def _first(bases: str) -> str:
+    """The first of the bases, which has commas of its own if it's a template."""
+    found = re.match(r"(?:[^,<]|<(?:[^<>]|<[^<>]*>)*>)*", bases)
+    return found.group(0) if found else ""
+
+
 def _addresses(column: str) -> list[int]:
     return [int(a, 16) for a in re.findall(r"\b[0-9a-f]{8}\b", column)]
 
@@ -46,10 +57,10 @@ class Overrides:
             if not re.fullmatch(r"[0-9a-f]{8}", c[0]) or c[2] != "0":
                 continue
             vtable = int(c[0], 16)
-            first = c[6].split(",")[0]
-            self.rows[c[1]] = Row(vtable, "" if first == "-" or "@" in first else first, int(c[3]),
+            first, name = _first(c[6]), spelled(c[1])
+            self.rows[name] = Row(vtable, "" if first == "-" or "@" in first else spelled(first), int(c[3]),
                                   _addresses(c[8]), _addresses(c[9]))
-            self.slots[c[1]] = list(struct.unpack(f"<{c[3]}I", read(vtable, 4 * int(c[3]))))
+            self.slots[name] = list(struct.unpack(f"<{c[3]}I", read(vtable, 4 * int(c[3]))))
         for name in self.rows:
             family = self.families.setdefault(self._root(name), {})
             for i, a in enumerate(self.slots[name]):

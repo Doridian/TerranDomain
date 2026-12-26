@@ -121,8 +121,53 @@ public:
         return begin() + offset;
     }
     void insert(iterator where, size_type count, const T &value);
-    template <class In>
-    void insert(iterator where, In first, In last);
+    // VC6 can't have the body of a member's template outside of the class. What it does
+    // is the original's (ee:0041ddd5, 0041de0e for points); how it's written isn't.
+    template <class It>
+    void insert(iterator where, It first, It last)
+    {
+        size_type count = 0;
+        for (It at = first; at != last; ++at)
+            ++count;
+        if (count == 0)
+            return;
+        size_type offset = where.base() - mFirst;
+        if (capacity() < size() + count) {
+            size_type grown = capacity() + capacity() / 2;
+            if (grown < size() + count)
+                grown = size() + count;
+            T *items = (T *)operator new(grown * sizeof(T));
+            T *to = Copy(begin(), const_iterator(mFirst + offset), items);
+            for (; first != last; ++to, ++first)
+                new ((void *)to) T(*first);
+            to = Copy(const_iterator(mFirst + offset), end(), to);
+            if (mFirst != 0) {
+                Destroy(mFirst, mLast);
+                operator delete(mFirst);
+            }
+            mFirst = items;
+            mLast = to;
+            mEnd = items + grown;
+        } else {
+            // from the last one on, into the raw memory or over what's there
+            T *end = mLast;
+            T *item = end;
+            while (item != mFirst + offset) {
+                --item;
+                if (item + count >= end)
+                    new ((void *)(item + count)) T(*item);
+                else
+                    item[count] = *item;
+            }
+            for (; first != last; ++item, ++first) {
+                if (item >= end)
+                    new ((void *)item) T(*first);
+                else
+                    *item = *first;
+            }
+            mLast = end + count;
+        }
+    }
 
     iterator erase(iterator where)
     {
