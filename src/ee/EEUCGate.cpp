@@ -389,7 +389,7 @@ bool EEUCGate::FUN_00602ecd(EEComplexUnit *unit)
     return result;
 }
 
-void FUN_00603069(const U2DPoint<S32> &tile, U32 &direction)
+bool FUN_00603069(const U2DPoint<S32> &tile, U32 &direction)
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     RTSTile *there = map->GetTile(tile.GetX(), tile.GetY());
@@ -404,6 +404,7 @@ void FUN_00603069(const U2DPoint<S32> &tile, U32 &direction)
                 direction = unit->mComplexUnit->mUnknown270;
             }
         }
+    return isFound;
 }
 
 EEComplexUnit *EEUCGate::FUN_006030ea(EEComplexUnit *unit)

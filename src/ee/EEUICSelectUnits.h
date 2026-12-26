@@ -1,24 +1,57 @@
-// EEUICSelectUnits: the part of the main form where the world is shown, and
-// where units are selected with the mouse (from RTTI). It isn't decompiled yet:
-// this is only what the graphics need of it.
+// EEUICSelectUnits: the view of the world as a control, for selecting units with a click, a double
+// click or a rectangle (from RTTI). It is hidden but while the left button is held.
 #ifndef EE_EEUICSELECTUNITS_H
 #define EE_EEUICSELECTUNITS_H
 
 #include "../common/StaticAssert.h"
-#include "../common/Types.h"
+#include "../lle/GE2DPoint.h"
 #include "../lle/GERectangle.h"
 #include "../lle/UIControl.h"
 
+class EEALasso;
+class EEAMouseClick;
+class GELine;
+
 class EEUICSelectUnits : public UIControl {
 public:
-    // (our names)
-    bool GetIsSelecting() const { return mIsSelecting; }
-    const GERectangle &GetSelection() const { return mSelection; }
+    EEUICSelectUnits(UIForm *form, U32 id, U32 index, EEAMouseClick *click, EEALasso *lasso);
+    virtual ~EEUICSelectUnits();
 
-    GERectangle mSelection;                     // a0 that the player draws
-    unsigned char mUnknownb0[0x20];
-    bool mUnknownd0;                            // d0
-    bool mIsSelecting;                          // d1 whether he does (our name)
+    virtual S32 CopyData();
+    virtual S32 DrawPolygons();
+
+protected:
+    virtual S32 MouseLButtonDown() { return 0; }
+    virtual S32 MouseLButtonUp();                       // selects
+
+public:
+    virtual S32 MouseLButtonDoublePressed();            // selects all in sight of the unit's class
+
+protected:
+    virtual S32 MouseMove(const GE2DPoint &location);
+    virtual S32 MouseRButtonDown() { return 0; }
+    virtual S32 MouseRButtonUp() { return 0; }
+    virtual void TabbedTo() {}
+    virtual void TabbedFrom() {}
+
+public:
+    virtual S32 UpdateKeyboard() { return 0; }
+
+    void FUN_00643852(const GE2DPoint &mouse);          // the left button was pressed there
+
+    // what's drawn (our names)
+    bool GetIsSelecting() const { return mIsRectangleDrawn; }
+    const GERectangle &GetSelection() const { return mDrawnRectangle; }
+
+    GERectangle mDrawnRectangle;    // a0
+    GE2DPoint mStart;               // b0  where the button was pressed
+    GE2DPoint mEnd;                 // b8  and where the mouse is
+    GELine *mLines;                 // c0  eight: a black rectangle around a white one, or below it
+    unsigned char mUnknownc4[4];
+    EEAMouseClick *mClick;          // c8
+    EEALasso *mLasso;               // cc
+    bool mIsRectangle;              // d0  the mouse went far enough for one
+    bool mIsRectangleDrawn;         // d1
 };
 
 ASSERT_SIZE(EEUICSelectUnits, 0xd4);

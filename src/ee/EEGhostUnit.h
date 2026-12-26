@@ -61,6 +61,7 @@ void FUN_005f4608(U32, U32 unitClass, EEPlayer *player, float angle, bool isAlon
 void FUN_005f47f4(float angle, EEUnitClass *unitClass, EEPlayer *player);               // for a gate
 // for a wall: a part at each tile
 void FUN_005f4a1c(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &models, S32 technology, EEPlayer *player, float angle);
+void FUN_00629d75(std::vector<U2DPoint<S32> > &tiles, S32 technology, U32 player);     // chooses the parts, too
 
 void FUN_005f4d1c(EEGhostUnit *ghost, U32 index);           // moves a farm to its place around the granary
 void FUN_005f4dda(const GE2DPoint &mouse);                  // moves a building's

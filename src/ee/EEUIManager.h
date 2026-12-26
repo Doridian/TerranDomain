@@ -27,6 +27,8 @@ public:
 class EEUIFMainGame : public UIForm {
 public:
     void FUN_005248d4();                        // does nothing
+    void FUN_0064df0a(const GE2DPoint &point, S32 direction);           // orders a gate
+    void FUN_0064df20(const GE2DPoint &start, const GE2DPoint &end);    // and a wall
     void FUN_0064df36(bool);                    // empties it
     void FUN_0064e0a8(const UWideString &epoch);
     void FUN_0064e6ea(const GEColor &color, const UWideString &name, const UWideString &text, U32 time, U32 kind);

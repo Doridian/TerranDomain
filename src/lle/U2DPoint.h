@@ -18,6 +18,7 @@ class U2DPoint {
 public:
     U2DPoint() { mX = 0; mY = 0; }
     U2DPoint(const T &x, const T &y);
+    explicit U2DPoint(const GE2DPoint &point) { mX = (T)point.GetX(); mY = (T)point.GetY(); }  // its tile
     U2DPoint(const U2DPoint &other) { mX = other.mX; mY = other.mY; }
     ~U2DPoint() {}
     U2DPoint &operator=(const U2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }

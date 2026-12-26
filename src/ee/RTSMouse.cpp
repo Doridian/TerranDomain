@@ -302,3 +302,9 @@ void RTSMouse::FUN_00510e5d()
     else
         mWheel = 0;
 }
+
+void RTSMouse::FUN_0053a0ce(const GERectangle &bounds)
+{
+    mBounds = bounds;
+    FUN_00510dad();
+}

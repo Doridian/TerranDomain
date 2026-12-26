@@ -46,7 +46,7 @@ EEComplexUnit *FUN_006029a9(EEComplexUnit *unit);           // the first part
 EEUnit *FUN_006029bc(std::vector<EEUnit *> &units);   // the one in the middle
 S32 FUN_006029ef(GETransformation &place, S32 direction, S32 part);     // turns a part; its animation
 void FUN_00602b38(const U2DPoint<S32> &middle, S32 direction, std::vector<U2DPoint<S32> > &tiles);  // the five tiles
-void FUN_00603069(const U2DPoint<S32> &tile, U32 &direction);           // that of the marked wall there
+bool FUN_00603069(const U2DPoint<S32> &tile, U32 &direction);           // that of the marked wall there; false without
 void FUN_00603135(EEPlayer *player, U32 set);               // unmarks them
 void FUN_0060331e(EEPlayer *player, U32 set);               // marks them
 bool FUN_006036c7(const std::vector<U2DPoint<S32> > &tiles);            // whether the ground is flat enough
