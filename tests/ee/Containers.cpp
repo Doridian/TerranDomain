@@ -10,6 +10,7 @@
 #include "../../src/ee/EECPAttackCommander.h"
 #include "../../src/ee/EECPILocation.h"
 #include "../../src/ee/EECPIntelligence.h"
+#include "../../src/ee/EECPPersonnel.h"
 #include "../../src/ee/EEAIChokePoint.h"
 #include "../../src/ee/EEAIContinentManager.h"
 #include "../../src/ee/EEAIPathSubSector.h"
@@ -185,3 +186,11 @@ template class std::vector<EEAIChokePoint *>;
 template class std::vector<EEAIRectangleArea *>;
 template class std::deque<QueuedUnits_0049014f>;
 template class std::deque<EEUnreachedUnit>;
+
+// the units that a group of the computer player asked for, and what it attacks
+typedef std::pair<const U32, EECPPersonnelRequest *> RequestPair;
+typedef std::tree<U32, RequestPair, std::less<U32>, std::allocator<RequestPair> > RequestTree;
+MULTIMAP_INSERT(RequestTree, RequestPair)        // no test inserts a number twice
+template class std::tree<U32, RequestPair, std::less<U32>, std::allocator<RequestPair> >;
+template class std::vector<EECPPersonnelRequest::Unit>;
+template class std::vector<EECPASTargetUnit *>;

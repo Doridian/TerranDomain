@@ -10,8 +10,9 @@ Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
 `EECPUnitSelectionGroup`, `EECPCombatStrategy` and `EECPUnitRequirement`), in `src/ee/`. Of
 `EECPCombatManager` there is all that begins an attack, answers a flare or makes a group for
 an epoch or a scenario; its groups too (`EECPAttackCommander`, `EECPAttackGroup`,
-`EECPAGOrder`), but not the subgroups that fight (`EECPAttackSubGroup`, `EECPASG*`), the
-units in them (`EECPASGU*`), nor the commander for defence. The other managers have headers
+`EECPAGOrder`) and what all subgroups that fight have in common (`EECPAttackSubGroup`), but not
+the five kinds of them (`EECPASG*`), the units in them (`EECPASGU*`), nor the commander for
+defence. The other managers have headers
 with only what these need.
 
 **(cheat)** in the text marks what a human couldn't know or do; the list is under Cheats.
@@ -370,26 +371,91 @@ a subgroup for each kind of unit in each path area. What a soldier and a subgrou
 - *Better units* (0045720d): on medium and hard it orders upgrades of the classes that a
   group has, and pays them.
 
-**When a group fights, and when it stops** (`EECPASGLand` 004491dd with its conditions
-0044c6db and orders 00448f51; the others are alike). Read only, not written or seen:
+**When a group fights, and when it stops.** What all kinds of subgroups share is written and
+tested (`EECPAttackSubGroup`); which state follows which, on land (`EECPASGLand` 004491dd), is
+only read.
 
-- A subgroup is one state machine, with a number for its state, asked in turn. In most states
-  it looks for targets again when a time is up, 1.5 s or more (0.5 s in a fight, longer with
-  30 enemies or more around); in between it only drops those that are dead, inside
-  something, no longer an enemy's, or out of sight. On Hard the last is not asked **(cheat)**.
+- A subgroup is one state machine, with a number for its state (table below). In most states
+  it looks for targets again (0045be53) when a time is up, 1.5 s for each player in the game
+  (0.5 s in a fight); 5 s more from 30 targets on, 8 s from 40, 19 s from 80. It looks up to
+  20 tiles around the rectangle that its units are in. In between it only drops targets
+  (0045ef78): those that are dead, inside something, no longer an enemy's, or out of sight. On
+  Hard the last is not asked, unless the unit is a hidden one **(cheat)**.
 - **It fights as soon as it has a target** (condition 1008, state 3000), on the way as well.
   When there is none left it goes on with its task, or takes the next.
 - **No condition compares its strength with the enemy's**, and none asks for losses. Units
   aren't pulled back by health either.
 - *It gives up a fight* only in one case (0045e325): the player hasn't begun an attack of its
-  own yet, it's easy or medium and not a deathmatch, the task isn't against a wonder or an
-  answer to a flare (nor of kinds 11 and 12), and it's more than 6 tiles from any player's town. Then it leaves for
-  a town (00459de3).
-- *A task ends* (0045f1a3) by its kind: a unit to kill is dead; the target's place is free of
-  that player's units and buildings; or a guard's time is over, 10 s to 2 minutes, and then with
-  half a chance.
+  own yet (`mHasAttacked`), it's easy or medium and not a deathmatch, the task isn't an answer
+  to a flare or a wonder, nor of kinds 10 to 12, and it's more than 6 tiles from its nearest
+  town and from its allies'. Then it leaves for its nearest town (00459de3). An ally's is never
+  chosen, though it was meant to be ([BUGS.md](BUGS.md)).
+- *A task ends* (0045f1a3) by its kind. An attack on a place (0045f234) goes on while the table
+  of influence says that the enemy has any strength in the region of that place, seen or not
+  **(cheat)**, or, once he has no buildings, within two regions of it; and until the group is
+  within 8 tiles, or in the same subsector, and has no targets. A guard's time is over after 10 s to
+  2 minutes (0045f4f5), and then with half a chance.
+- *It splits* (0045ccc3) at most once, if it has 3 units or more and doesn't guard a continent.
+  This is asked while it gathers: with 35 % on easy and 65 % otherwise if its units stand in several places,
+  into those; else with 10 % or 35 %: by continents if they are on several, with 25 % those whose
+  `mUnknown64` is 0.7 or more, with 15 % the fastest or slowest half, else simply half.
+- How careful its ways are (0045af8c) is drawn for each task: 0.8 to 1.1 (then 1) with 42 %, 0.1 to
+  0.3 with 25 %, any of 0.1 to 1 otherwise.
 - Between, a group on land waits for its stragglers, goes around walls (00449c96),
   and asks for transports when its way leaves the continent.
+
+What it does when it gets into a state (0045e6d1), and what leads on from there on land
+(004491dd; the first condition that is met counts). Conditions and states have separate
+numbers. **code**, only the first column tested:
+
+| state | does | next |
+| --- | --- | --- |
+| 0 | asks its group for a task if it has units and none (004564fb) | no units: 1000; 1008: 3000; 1018: 1004; 3009: 6007; 1002: the state of its task (0045edf6) |
+| 1000 asks for units | nothing | 1021: 1002; has got them: 1001 |
+| 1001 gathers | takes its units, waits up to 30 s | no units: 6007; 1020 or 1001: 0 |
+| 1002 is given up | tells its group so | |
+| 1004 begins its way | (00448f51) | without a task or units: 0; else 2000 |
+| 1006 splits | tells its group so | 0 |
+| 1022 | goes to its task's place unless that's within ten tiles | 0 |
+| 2000 looks for a way | (00448f51), asks again after 0.5 s in place of 2.5 | 4005: 8000; task over: 0; a way (1004): 2003; 1008: 3000 |
+| 2001 goes | to the next point of its way (0045d347) | its task's state; 1008: 3000; task over: 0; stragglers (5006): 2002; all have stopped (1006): 2003; 3009: 6007 |
+| 2002 waits | | its task's state; 5002 or not 5007 any more: 0 |
+| 2003 next point | (00448f51) | its task's state; 1008: 3000; task over: 0; there is one (1005): 2001; 3009: 6007; else 2004 |
+| 2004 end of its way | | 4005: 8000; its task's state; 1008: 3000; else 0 |
+| 2005 to 2007, 3003, 8000, 9002 | aboard and off a transport, and fights while it waits for one (4000 all aboard, 4002 none, 4005 there is a transport for it, 4008 that has units) | each other; 0 |
+| 3000 fights | nothing: its units do | no targets: 0; 1023: 3004 |
+| 3004 retreats | leaves for a town, forgets its targets | all have stopped: 0 |
+| 6000 | (00448f51) | 1008: 3000; not 3005 any more: 0 |
+| 6002 guards | looks for a place, again after 10 to 120 s (0045e672) | 1008: 3000; task over: 0; 3010: 6008 |
+| 6006 follows | goes to where its target is, again after 15 to 70 s (0045ec4e) | 1008: 3000; task over: 0; 1018: 1004 |
+| 6007 returns | goes to where it gathered (0045df96) | there: 1002; 1008: 3000 |
+| 6008 patrols | goes to another tile of the area it guards | 6002; task over: 0 |
+| 10000 attacks | goes to the place unless that's within ten tiles | 1008: 3000; 3011: 0 |
+
+The state of its task (0045edf6): kinds 1, 10 and 11 of a task guard (6002), 2 attacks a place
+(10000), 7 and 12 follow a unit (6006), 8 returns (6007), 3 to 5 are for special kinds (6000, 6003, 6005).
+Guards and attacks begin when it's within 8 tiles and has no more way to go; an attack
+only while the enemy has strength there **(cheat)**.
+
+The conditions (0045e888; 0044c6db adds those of a group on land):
+
+| number | true if |
+| --- | --- |
+| 1000, 1013, 1015 | it has units; 1000 also if it won't get any |
+| 1001 | all of them are in the sector where they gather, or as good as there, or the 30 s are over |
+| 1002 | its task goes on |
+| 1003 | it has no units, or is where it gathered |
+| 1008 | it has targets |
+| 1018 | it isn't where its task is |
+| 1020 | it has its group split it, just now |
+| 1021 | it has asked for units and none has come |
+| 1023 | it retreats |
+| 3007, 3009 | its task is to guard; to return, or it has no units |
+| 3010 | its target is more than ten tiles from the middle of its units, or its guard is over (0045c9ce) |
+| 3011 | its attack on a place is over |
+| 10000 | the day's second half |
+| 10001 | its enemy sees none of it: it looks with the enemy's eyes **(cheat)** |
+| 10004 | it's where its task is |
 
 So a better one can be put in at two places without touching the units: who is attacked, with
 what and when (0046f4ff, 00450f36), and what a subgroup is to do next (`EECPAttackGroup`
@@ -435,6 +501,8 @@ its own continent outside its first area). Areas for settlements come from that,
 | **wonders announced** | 00472bc1 | It knows an enemy's wonder, and its place, the moment it's there | code |
 | **fire through the fog** | 00445c85, 00446026, 00446124, 004462ad, 004463a6, 0045ef78 | A group's unit may only take a target it sees (00631b64), except on Hard, where that is skipped for all but cloaked units | code |
 | **safe building sites** | 004660b9 | Before it builds, or sends citizens to a bush or a deposit, it looks for armed units of others around the place in the game's own tables, on tiles it can't see too | code |
+| **the enemy's strength in a region** | 0045e25a, 0045f234 | Whether an attack on a place begins and goes on is asked of the table of influence, which counts all units and buildings, seen or not | code, `make difftest` |
+| **what the enemy sees** | 0045c48b | A subgroup can ask whether its enemy sees any of its units | code |
 | **the coast known** | 00465e4f | The sites for docks are all tiles where the largest sea meets its continent, explored or not | code |
 | **the human's level** | 0046d436, 0042f7a5 | reads humans' epoch and population. It's as much against itself as for it | code |
 | **old units vanish** | 00482b10, from 0043d330 | At an epoch from the 10th on, its obsolete units of some types are killed (virtual +0x60, 005ed43f), which frees population. They have to be out of a human's sight; with several humans, out of one's is enough | code |
@@ -570,8 +638,8 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 ## Open
 
 - Read only in part: the walls (from 00499e20, from the third epoch on), how groups
-  board transports, the use of aircraft, defence groups' places (004769f7), the state
-  machines of the subgroups and of the units in them.
+  board transports, the use of aircraft, defence groups' places (004769f7), what the subgroups
+  of each kind have of their own, and the state machines of the units in them.
 - Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is
   always on.
 - What the cheats seen only in the code do in a long game. The epochs, for one.

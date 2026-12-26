@@ -848,7 +848,7 @@
 00444767	EECPPersonnelRequest::FUN_00444767	match	
 004447a1	EECPAttackSubGroupUnit::FUN_004447a1	match	
 004447b7	EECPAttackSubGroup::FUN_004447b7	match	
-00444c0a	std::vector_iterator<EECPPersonnelRequest::Unit, EECPPersonnelRequest::Unit *, EECPPersonnelRequest::Unit &>::operator+	match	
+00444c0a	std::vector_iterator<U2DGrahamsAlgorithm<long>::IndexedPoint, U2DGrahamsAlgorithm<long>::IndexedPoint *, U2DGrahamsAlgorithm<long>::IndexedPoint &>::operator+	match	
 00444e8c	EEAEExtraDamageFunctor::Slot30	match	
 0044695d	EEAIGPGModifierLandWallAvoider::FUN_00414b89	match	
 0044a42c	EEAIGraphPathGoalModifierBase::`scalar deleting dtor'	match	
@@ -943,7 +943,6 @@
 00459174	EEAIFOPAvailablePersonnelGatherer::`scalar deleting dtor'	match	
 00459199	EECPUnitSelectionGroup::~EECPUnitSelectionGroup	match	
 004591f5	EECPUnitSelectionGroup::`scalar deleting dtor'	match	
-0045f734	U2DRectangle<long>::FUN_0045f734	match	
 00459373	EECPASTargetStats::FUN_00459373	equiv	
 00459437	EECPASTargetStats::FUN_00459437	match	
 00459478	EECPAttackSubGroup::EECPAttackSubGroup	equiv	
@@ -1056,6 +1055,7 @@
 0045f4f5	EECPAttackSubGroup::FUN_0045f4f5	match	
 0045f6f5	EECPAttackSubGroup::FUN_0045f6f5	match	
 0045f70e	EECPAttackSubGroup::FUN_0045f70e	match	
+0045f734	U2DRectangle<long>::FUN_0045f734	match	
 0045f80d	UMemoryPool<EECPASTargetUnit>::UMemoryPool<EECPASTargetUnit>	match	
 0045f872	std::deque<EECPAttackSubGroup::WayPart, std::allocator<EECPAttackSubGroup::WayPart> >::resize	match	
 0045f88d	std::deque<EECPAttackSubGroup::WayPart, std::allocator<EECPAttackSubGroup::WayPart> >::push_back	match	
@@ -1311,9 +1311,9 @@
 0047c6cc	EECPILocation::FUN_0047c6cc	equiv	
 0047c859	EECPILocation::FUN_0047c859	match	
 0047c879	EECPILocation::FUN_0047c879	match	
-0048082c	EEInfluenceTable::FUN_0048082c	match	
 0047c8b7	EECPILocation::operator=	match	
 0047d0d9	EECPIntelligencePlayerFile::FUN_0047d0d9	match	
+0048082c	EEInfluenceTable::FUN_0048082c	match	
 00481857	EECPPersonnelRequest::FUN_00481857	match	
 004841f6	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::clear	match	
 00485844	EECPResearchManager::EECPResearchManager	match	
@@ -5441,9 +5441,9 @@
 00628f9a	RTSUnit::FUN_00628f9a	match	
 0062a7b6	FUN_0062a7b6	match	
 0062a829	FUN_0062a829	match	
-0062f451	FUN_0062f451	match	
 0062c8a6	FUN_0062c8a6	equiv	
 0062d563	FUN_0062d563	match	
+0062f451	FUN_0062f451	match	
 006309d0	FUN_006309d0	equiv	
 00630de5	FUN_00630de5	match	
 00632d7b	FUN_00632d7b	match	
