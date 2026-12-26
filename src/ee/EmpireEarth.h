@@ -39,6 +39,7 @@ class UString;
 class UWideString;
 
 extern EEPhysics *gPhysicsThread;
+extern UString DAT_00913a68;            // of the scenario editor's
 extern UString DAT_00913aa8;            // its name
 extern EEDataPreLoading *gDataPreLoadingThread;
 extern UString DAT_00913a98;            // the graphics thread's name
@@ -87,7 +88,7 @@ extern bool DAT_00919454;               // and shadows
 extern float DAT_009193a8;              // how fast the view scrolls (EEAScroll)
 extern bool DAT_00919462;               // units have light and shade
 extern float DAT_009193b0;              // option: how loud the sounds are
-extern U32 DAT_009193c4;                // option: the camera's mode
+extern U32 DAT_009193c4;                // what the camera does, by the options (EECameraControl.h)
 extern float DAT_009193c0;              // how far the fog begins before the end of the view
 extern U32 DAT_009193f8;                // the screen's height in pixels
 extern U32 DAT_009193fc;                // and its width
@@ -114,6 +115,8 @@ extern UString DAT_00919394;                   // the password for the search in
 extern UString DAT_008cf538;                   // and what is searched for
 extern bool DAT_008b0fa8;                      // set as a game starts
 extern UString DAT_00913a58;                   // the name of the interface's thread
+extern GEFont *gFontArial10;
+extern GEFont *gFontArial12;
 extern GEFont *gFontArial14;
 extern U32 DAT_00919428;                       // the screen
 extern bool DAT_00941444;                       // whether the building that the player is placing is shown
@@ -133,7 +136,6 @@ void FUN_00535c52();                            // lets go of what the graphics 
 void FUN_005351e8(const GERectangle &rectangle);    // where the world is shown, on a screen of 1600 by 1200 units
 void FUN_00499a65();                            // clears 9 of 12 bytes at 008cf6d8
 // plays the sound in a file with a name, .wav or .mp3; instance is -1 if there's none
-void FUN_00534d85(const UString &name, U32 category, U32 &sample, U32 &instance, bool);
 void FUN_00534f42();                            // finds the data archive of the campaign again
 // logs a text, and with a checksum whether the world has the same
 void FUN_0053bb63(const UString &text, bool locksWorld, const ESChecksum *checksum);

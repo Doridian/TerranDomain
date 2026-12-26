@@ -6,9 +6,18 @@
 #include "../common/Types.h"
 #include "../lle/UString.h"
 
+class FSFile;
+
 // saves the game under this name. 0 if that worked, otherwise DAT_00919ae8 says why
 S32 FUN_00540aca(const UString &name, U32 time, bool unknown, UString text);
 // loads the game of this name, with the same result
 S32 FUN_00540a15(const UString &file, S32 unknown, bool unknown2, UString directory, bool startsGraphics);
+
+// the name of a game's file: with its extension, or without for "txt" in its place
+UString FUN_005401a5(const UString &name, bool isWhole);
+// saves the game under this name into the two files
+S32 FUN_0054086a(const UString &name, U32 time, FSFile *game, FSFile *header);
+// loads the game from this file
+S32 FUN_00540997(FSFile &file, S32, bool, bool startsGraphics);
 
 #endif

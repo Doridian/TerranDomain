@@ -293,6 +293,18 @@ S32 EECalamityManager::FUN_004a8b09(FSFile &file)
     return result;
 }
 
+bool EECalamityManager::FUN_004a905f(U32 calamity, S32 &target)
+{
+    bool result = false;
+    EECalamityClass *calamityClass = FUN_004a8fb7(calamity);
+
+    if (calamityClass != NULL) {
+        target = calamityClass->Slot14();
+        result = true;
+    }
+    return result;
+}
+
 void EECalamityManager::FUN_004a90a8(EEPlayer *player, const U32 &calamity)
 {
     if (calamity < mClasses.size()) {

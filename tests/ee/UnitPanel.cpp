@@ -212,7 +212,7 @@ DIFFTEST(UpgradeHelp, "EEUIBUpgrade::GetHelpString")
     Replace(t, "EEPlayer::FUN_00556b41", LevelOf);
     Replace(t, "EEUnitClassImprovement::FUN_006266b5", CanImprove);
     while (t.Case(5000)) {
-        U32 *units = (U32 *)&sEditor->mUnits;   // its begin and ends
+        U32 *units = (U32 *)&sEditor->mSelection;   // its begin and ends
         UWideString text(t.OneIn(2) ? "" : "before");
 
         MakeWorld(t);

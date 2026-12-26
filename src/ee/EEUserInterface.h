@@ -15,6 +15,7 @@ class Class_0052198c;
 class Class_005c2cc2;
 class EEAction;
 class EEAQuickSaveLoad;
+class EEAQuickSaveLoad;
 class EESMDialogMessage;
 class FSFile;
 class FSFileSpec;
@@ -38,11 +39,11 @@ enum {
     kInterfaceLoadGame = 0x408,
     kInterfaceLoadProgress = 0x40a,
     kInterfaceLoadText = 0x40b,
-    kInterfaceQuickSaveLoad = 0x40c,            // nothing posts it
+    kInterfaceQuickSaveLoad = 0x40c,
     kInterfaceSwapForm = 0x40d,
     kInterfaceProcessEvent = 0x40e,
     kInterfaceTestScenario = 0x40f,
-    kInterfaceLeaveForMenu = 0x410,             // nothing posts it
+    kInterfaceLeaveForMenu = 0x410,
     kInterfaceEditor = 0x411,
     kInterfaceLeaveGame = 0x412,
     kInterfaceStartLoadingEditor = 0x413,
@@ -112,9 +113,11 @@ public:
     void FUN_00661b54();                                        // the epoch changed
     void FUN_00661b69(const EESMDialogMessage &message);        // kInterfaceDialog
     void FUN_00661b9e(U32 tab, U32 group);                      // kInterfaceEditorTab
+    void FUN_00661bb9();                                        // kInterfaceTestScenario
     void FUN_00661bce(bool);                                    // kInterfaceBackToGame
     void FUN_00661be9();                                        // kInterfaceLeaveGame
     void FUN_00661bfe(bool isCanceled);                         // kInterfaceLeaveLoading
+    void FUN_00661c19();                                        // kInterfaceLeaveForMenu
     void FUN_00661c2e(bool isNew);                              // kInterfaceEditor
     void FUN_00661c49();                                        // kInterfaceQuit
     void FUN_00661c5e(bool isPaused);
@@ -128,7 +131,9 @@ public:
     void FUN_00661d97(Class_0052198c *civilization, bool);      // kInterfaceCivilization
     void FUN_00661db4(UIForm *form);                            // closes forms to this one, or one for NULL
     void FUN_00661dcd(UIForm *form);                            // kInterfacePushForm
+    void FUN_00661de6(EEAQuickSaveLoad *action);                // kInterfaceQuickSaveLoad
     void FUN_00661e03(UIForm *form, EEFormCallback *callback);  // kInterfaceDeleteForm
+    void FUN_00661e33();                                        // kInterfaceStartGame
     S32 FUN_00661e48();                                         // kInterfaceOwnCivilization
     S32 FUN_00661e5d(UIForm *form);                             // kInterfaceSwapForm
     void FUN_00661e76(U32 rasterizer, U32 screen);              // kInterfaceSetRasterizer

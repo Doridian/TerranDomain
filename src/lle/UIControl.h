@@ -198,6 +198,7 @@ public:
     bool GetRightMouseButtonDown() const;
     U32 GetScreenIndex() const;
     SESoundManager *GetSoundManager() const;
+    U32 GetID() const { return mID; }                   // (our name)
     U32 GetStringTableID() const { return mStringTableID; }
     UIEvent *GetTriggerEvent(U32 trigger);              // or 0
     U32 GetWidth() const { return UMFloor(mRectangle.GetWidth() + 1.0f); }

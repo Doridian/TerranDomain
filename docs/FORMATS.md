@@ -741,3 +741,24 @@ to hasn't been found.
 `campaigns\*.txt`, 5 and 4, has the file names of the campaign's scenarios
 in the order they are played, as strings to the end of the file (the name
 `ScenarioList.txt`, ee:6729ec).
+
+## The scenario editor's elevation maps
+
+`Data/Scenarios/Elevation Maps/`, for a new map in the scenario editor (ee:005957f7). GOG's
+installation has none, but the editor lists those that are there. Two files with one name:
+
+| file | what |
+| --- | --- |
+| `NAME.txt` | two decimal numbers with white space between or after them: the columns and the rows. The first 32 bytes are read |
+| `NAME.dat` | columns * rows signed 16-bit numbers, little endian, row by row and nothing else: the heights. If it's shorter, it isn't used |
+
+The new map gets the width that was asked for, and the height that gives it the picture's
+proportions. The picture's corners are laid on the diamond's, and each of the map's points takes the
+nearest number. A positive one is multiplied by "height" / "the greatest number" of the page, and no more
+than the height comes out; a negative one likewise by the depth. Between 0 and -0.1 becomes 0.
+
+`tests/ee/ScenarioEditor.cpp` writes such files, and makes maps of them with both sides.
+
+The two that the editor's page for the triggers writes (ee:0058ca8c), `ScenarioTriggers.scn` and `.txt`
+in the game's directory: the first is just the scenario's triggers ("Triggers", above) with
+nothing around them, and is read again by ee:0058d34e. The second is for reading.

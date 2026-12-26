@@ -6,6 +6,7 @@
 #include "../../src/lle/GE3DPoint.h"
 #include "../../src/lle/U2DConvexHull.h"
 #include "../../src/ee/EEAirTrafficControl.h"
+#include "../../src/ee/EECPUnitManager.h"
 #include "../../src/ee/EECPAttackCommander.h"
 #include "../../src/ee/EECPILocation.h"
 #include "../../src/ee/EECPIntelligence.h"
@@ -181,3 +182,6 @@ template class std::tree<S32, NearChokePointPair, std::less<S32>, std::allocator
 void NearChokePointTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<EETown *>;
 template class std::vector<EEAIChokePoint *>;
+template class std::vector<EEAIRectangleArea *>;
+template class std::deque<QueuedUnits_0049014f>;
+template class std::deque<EEUnreachedUnit>;

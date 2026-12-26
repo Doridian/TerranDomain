@@ -64,6 +64,7 @@ public:
     RTSTile *GetTile() const { return mTile; }
     S32 GetTileX() const { return mTileX; }
     S32 GetTileY() const { return mTileY; }
+    void SetTile(S32 x, S32 y) { mTileX = x; mTileY = y; }          // without telling the map (our name)
 
     // lets go of it: with the last reference it deletes itself in its own way
     void FUN_004fcad3()

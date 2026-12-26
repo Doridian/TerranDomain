@@ -224,6 +224,11 @@ public:
         if (mUnknown204[index] != angle)
             mUnknown204[index] = angle;
     }
+    void SetUnknown339(bool unknown339)
+    {
+        if (mUnknown339 != unknown339)
+            mUnknown339 = unknown339;
+    }
     void SetUnknown33a(bool unknown33a)
     {
         if (mUnknown33a != unknown33a)

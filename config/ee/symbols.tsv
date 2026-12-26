@@ -232,7 +232,7 @@
 00488eb3	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsUnfinishedHouse@@_N@Z	the template of 00488b73 with another test: 004882ec calls it
 00491048	func	?clear@?$tree@KU?$pair@$$CBKK@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEXXZ	the instance that 0048fe8d calls
 00491087	func	?clear@?$tree@KU?$pair@$$CBKPAV?$deque@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAV?$deque@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@std@@@2@@std@@QAEXXZ	the instance that  calls
-004910bd	func	??Diterator@?$deque@UQueuedUnits_0049014f@@V?$allocator@UQueuedUnits_0049014f@@@std@@@std@@QBEAAUQueuedUnits_0049014f@@XZ	the instance that 0048eb80 calls
+004910bd	func	??Diterator@?$deque@UQueuedUnits_0049014f@@V?$allocator@UQueuedUnits_0049014f@@@std@@@std@@QBEAAUQueuedUnits_0049014f@@XZ	the instance that 0048eb80 calls; the same code as std::deque<EEPaintBox, std::allocator<EEPaintBox> >::iterator::operator*, which the linker folds
 004911dc	func	?erase@?$deque@UQueuedUnits_0049014f@@V?$allocator@UQueuedUnits_0049014f@@@std@@@std@@QAE?AViterator@12@V312@0@Z	the instance that 0048eb80 calls
 00491466	func	?insert@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@QAEXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@2@Viterator@?$deque@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@2@1@Z	the instance that 0048f725 calls
 0049c690	func	??0EEHerd@@QAE@XZ	called for a new object in 005575f3, without arguments; stores its vtable (classes.tsv)
@@ -457,7 +457,88 @@
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
 00547e87	func	??0EEMLoadOrSaveGame@@QAE@ABVUWideString@@J_N1K1@Z	stores the class's vtable in a new object, and its fields from the arguments
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
+005627ed	func	??0EESELoadThread@@QAE@PAVEEUIFScenarioEditor@@J@Z	its checks name the file and the members; called for a new object by the form of the scenario editor
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+0058e26b	func	?Close@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+0058e30d	func	?CopyData@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+0058f0d0	func	?DrawBackground@EEUIFScenarioEditor@@MAEJABVGERectangle@@@Z	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+0058f182	func	?DrawPolygons@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+0058f363	func	?Open@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+0058fc52	func	?UpdateMouse@EEUIFScenarioEditor@@UAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+005900bb	func	??0Class_005900bb@@QAE@AAKABVGE2DPoint@@PAVUIForm@@PAVGEFont@@@Z	called for a new object in 0058e5ec, for the scenario editor's form; the class has no name of its own
+005904f0	func	??1Class_005900bb@@QAE@XZ	called by the destructor of EEUIFScenarioEditor, before it frees the object; the class has no name of its own
+00596889	func	??0EESEADeleteUnit@@QAE@K_N@Z	called for a new object, whose vtable is EESEADeleteUnit's (RTTI)
+005968c5	func	??0EESEADeleteUnit@@QAE@K@Z	called for a new object, whose vtable is EESEADeleteUnit's (RTTI)
+00596bbe	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses
+00596c7b	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses; the same code as ?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@@Z, which the linker folds
+00596ca4	func	?Sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0HUPathPointsFirst@@@Z	the instance EESEADeleteUnit uses
+00596d77	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@PAPAVEEUnit@@@Z	the instance EESEADeleteUnit uses; the same code as ?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@PAPAVEEUnit@@@Z, which the linker folds
+00596e25	func	?make_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses
+00596e5f	func	?sort_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses
+00596ea0	func	?Partition@std@@YA?AV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@V21@0UPathPointsFirst@@PAPAVEEUnit@@@Z	the instance EESEADeleteUnit uses; the same code as ?Partition@std@@YA?AV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@V21@0UMountainsPathPointsFirst@@PAPAVEEUnit@@@Z, which the linker folds
+00596fe9	func	?pop_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses
+00597012	func	?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@HHPAVEEUnit@@UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses; the same code as ?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@HHPAVEEUnit@@UMountainsPathPointsFirst@@@Z, which the linker folds
+0059708d	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@PAPAVEEUnit@@@Z	the instance EESEADeleteUnit uses; the same code as ?PopHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@PAPAVEEUnit@@@Z, which the linker folds
+005970e0	func	?PushHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@HHPAVEEUnit@@UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses; the same code as ?PushHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@HHPAVEEUnit@@UMountainsPathPointsFirst@@@Z, which the linker folds
+00597135	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@00PAVEEUnit@@UPathPointsFirst@@PAH@Z	the instance EESEADeleteUnit uses; the same code as ?PopHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@00PAVEEUnit@@UMountainsPathPointsFirst@@PAH@Z, which the linker folds
+0059776f	func	??4EEMovedUnit@@QAEAAU0@ABU0@@Z	the instance EESEAMoveUnit uses
+00597ad9	func	?back@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAEAAUEEMovedUnit@@XZ	the instance EESEAMoveUnit uses
+00597ae0	func	?push_back@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAEXABUEEMovedUnit@@@Z	the instance EESEAMoveUnit uses
+00597b0c	func	?pop_back@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAEXXZ	the instance EESEAMoveUnit uses
+00597b40	func	?erase@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAE?AV?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@2@V32@@Z	the instance EESEAMoveUnit uses
+00597ba1	func	?clear@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAEXXZ	the instance EESEAMoveUnit uses
+00597bdc	func	?size@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QBEIXZ	the instance EESEAMoveUnit uses
+00597bf2	func	?insert@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAE?AV?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@2@V32@ABUEEMovedUnit@@@Z	the instance EESEAMoveUnit uses
+00597c49	func	?erase@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAE?AV?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@2@V32@0@Z	the instance EESEAMoveUnit uses
+00597c8d	func	?Buy@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@AAE_NI@Z	the instance EESEAMoveUnit uses
+00597cc4	func	??H?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance EESEAMoveUnit uses
+00597cd6	func	??G?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance EESEAMoveUnit uses
+00597cea	func	?insert@?$vector@UEEMovedUnit@@V?$allocator@UEEMovedUnit@@@std@@@std@@QAEXV?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@2@IABUEEMovedUnit@@@Z	the instance EESEAMoveUnit uses
+00597fd9	func	?copy@std@@YA?AV?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@1@V21@00@Z	the instance EESEAMoveUnit uses
+00598002	func	?copy@std@@YAPAUEEMovedUnit@@V?$vector_iterator@UEEMovedUnit@@PAU1@AAU1@@1@0PAU2@@Z	the instance EESEAMoveUnit uses
+0059842d	func	?back@?$deque@UEEElevationBox@@V?$allocator@UEEElevationBox@@@std@@@std@@QAEAAUEEElevationBox@@XZ	the instance of the editor's actions; the same code as std::deque<EEWaypoint, std::allocator<EEWaypoint> >::back, which the linker folds
+0059844c	func	?push_back@?$deque@UEEElevationBox@@V?$allocator@UEEElevationBox@@@std@@@std@@QAEXABUEEElevationBox@@@Z	the instance of the editor's actions; the same code as std::deque<EEWaypoint, std::allocator<EEWaypoint> >::push_back, which the linker folds
+005986fb	func	?back@?$deque@UEEPaintBox@@V?$allocator@UEEPaintBox@@@std@@@std@@QAEAAUEEPaintBox@@XZ	the instance of the editor's actions
+0059871a	func	?push_back@?$deque@UEEPaintBox@@V?$allocator@UEEPaintBox@@@std@@@std@@QAEXABUEEPaintBox@@@Z	the instance of the editor's actions; the same code as std::deque<QueuedUnits_0049014f, std::allocator<QueuedUnits_0049014f> >::push_back, which the linker folds
+00598798	func	?GrowMap@?$deque@UEEPaintBox@@V?$allocator@UEEPaintBox@@@std@@@std@@AAEXI@Z	the instance that 005986fb calls; the same code as ?GrowMap@?$deque@UQueuedUnits_0049014f@@V?$allocator@UQueuedUnits_0049014f@@@std@@@std@@AAEXI@Z, which the linker folds
+00598898	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@@Z	the instance of the editor's actions
+00598955	func	?Sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0HUMountainsPathPointsFirst@@@Z	the instance that 00598898 calls
+00598a28	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@PAPAVEEUnit@@@Z	the instance that 00598898 calls; the same code as ?InsertAllUnguarded@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@PAPAVEEUnit@@@Z, which the linker folds
+00598a59	func	?make_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@@Z	the instance that 00598955 calls
+00598a93	func	?sort_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@@Z	the instance that 00598955 calls
+00598ad4	func	?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@PAVEEUnit@@UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses; the same code as ?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@PAVEEUnit@@UMountainsPathPointsFirst@@@Z, which the linker folds
+00598b0d	func	?MakeHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@PAHPAPAVEEUnit@@@Z	the instance EESEADeleteUnit uses; the same code as ?MakeHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@PAHPAPAVEEUnit@@@Z, which the linker folds
+00598b51	func	?pop_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UMountainsPathPointsFirst@@@Z	the instance that 00598a59 calls
+0059900b	func	?back@?$vector@UEEPlacedGate@@V?$allocator@UEEPlacedGate@@@std@@@std@@QAEAAUEEPlacedGate@@XZ	the instance of the editor's actions; the same code as std::vector<EEFormationSlot, std::allocator<EEFormationSlot> >::back, which the linker folds
+00599012	func	?push_back@?$vector@UEEPlacedGate@@V?$allocator@UEEPlacedGate@@@std@@@std@@QAEXABUEEPlacedGate@@@Z	the instance of the editor's actions
+0059903e	func	?pop_back@?$vector@UEEPlacedGate@@V?$allocator@UEEPlacedGate@@@std@@@std@@QAEXXZ	the instance of the editor's actions; the same code as std::vector<EEFormationSlot, std::allocator<EEFormationSlot> >::pop_back, which the linker folds
+00599072	func	?insert@?$vector@UEEPlacedGate@@V?$allocator@UEEPlacedGate@@@std@@@std@@QAE?AV?$vector_iterator@UEEPlacedGate@@PAU1@AAU1@@2@V32@ABUEEPlacedGate@@@Z	the instance of the editor's actions
+005990cc	func	?erase@?$vector@UEEPlacedGate@@V?$allocator@UEEPlacedGate@@@std@@@std@@QAE?AV?$vector_iterator@UEEPlacedGate@@PAU1@AAU1@@2@V32@@Z	the instance of the editor's actions; the same code as ?erase@?$vector@UEEFormationSlot@@V?$allocator@UEEFormationSlot@@@std@@@std@@QAE?AV?$vector_iterator@UEEFormationSlot@@PAU1@AAU1@@2@V32@@Z, which the linker folds
+00599130	func	?insert@?$vector@UEEPlacedGate@@V?$allocator@UEEPlacedGate@@@std@@@std@@QAEXV?$vector_iterator@UEEPlacedGate@@PAU1@AAU1@@2@IABUEEPlacedGate@@@Z	the instance of the editor's actions
+00599458	func	?copy@std@@YA?AV?$vector_iterator@UEEPlacedGate@@PAU1@AAU1@@1@V21@00@Z	the instance of the editor's actions; the same code as ?copy@std@@YA?AV?$vector_iterator@UEEFormationSlot@@PAU1@AAU1@@1@V21@00@Z, which the linker folds
+005994dc	func	??0EEPlacedGate@@QAE@XZ	the instance of the editor's actions
+005996f8	func	??4EEPlacedUnit@@QAEAAU0@ABU0@@Z	the instance of the editor's actions
+005999a6	func	?back@?$vector@UEEPlacedUnit@@V?$allocator@UEEPlacedUnit@@@std@@@std@@QAEAAUEEPlacedUnit@@XZ	the instance of the editor's actions
+005999d9	func	?pop_back@?$vector@UEEPlacedUnit@@V?$allocator@UEEPlacedUnit@@@std@@@std@@QAEXXZ	the instance of the editor's actions
+00599a48	func	?size@?$vector@UEEPlacedUnit@@V?$allocator@UEEPlacedUnit@@@std@@@std@@QBEIXZ	the instance of the editor's actions
+00599ab8	func	?erase@?$vector@UEEPlacedUnit@@V?$allocator@UEEPlacedUnit@@@std@@@std@@QAE?AV?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@2@V32@@Z	the instance that 0059972a calls
+00599b5d	func	??G?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 0059972a calls
+00599e3e	func	??H?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 0059972a calls
+00599e85	func	?copy@std@@YA?AV?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@1@V21@00@Z	the instance that 0059972a calls
+00599f59	func	??0EEPlacedUnit@@QAE@XZ	the instance of the editor's actions
+0059a0cb	func	?back@?$vector@UEEPlacedWall@@V?$allocator@UEEPlacedWall@@@std@@@std@@QAEAAUEEPlacedWall@@XZ	the instance that  calls
+0059a0d2	func	?push_back@?$vector@UEEPlacedWall@@V?$allocator@UEEPlacedWall@@@std@@@std@@QAEXABUEEPlacedWall@@@Z	the instance that  calls
+0059a0fe	func	?pop_back@?$vector@UEEPlacedWall@@V?$allocator@UEEPlacedWall@@@std@@@std@@QAEXXZ	the instance that  calls
+0059a132	func	?insert@?$vector@UEEPlacedWall@@V?$allocator@UEEPlacedWall@@@std@@@std@@QAE?AV?$vector_iterator@UEEPlacedWall@@PAU1@AAU1@@2@V32@ABUEEPlacedWall@@@Z	the instance that  calls
+0059a18c	func	?erase@?$vector@UEEPlacedWall@@V?$allocator@UEEPlacedWall@@@std@@@std@@QAE?AV?$vector_iterator@UEEPlacedWall@@PAU1@AAU1@@2@V32@@Z	the instance that  calls
+0059a1f0	func	?insert@?$vector@UEEPlacedWall@@V?$allocator@UEEPlacedWall@@@std@@@std@@QAEXV?$vector_iterator@UEEPlacedWall@@PAU1@AAU1@@2@IABUEEPlacedWall@@@Z	the instance that  calls
+0059a4c3	func	??4EEPlacedWall@@QAEAAU0@ABU0@@Z	the instance that  calls
+0059a519	func	?copy@std@@YA?AV?$vector_iterator@UEEPlacedWall@@PAU1@AAU1@@1@V21@00@Z	the instance that  calls
+0059a5c9	func	??0EEPlacedWall@@QAE@XZ	the instance that  calls
+0059f087	func	??0?$deque@UEEPaintBox@@V?$allocator@UEEPaintBox@@@std@@@std@@QAE@XZ	called for the member at c of the new EESEAPaintTerrain in 005955fe, and writes what an empty deque has; the same code as std::deque<EEComplexUnit *, std::allocator<EEComplexUnit *> >::deque, which the linker folds
+0059f4b8	func	?ProcessEvent@EESEESaveScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEESaveScenario (RTTI), in the slot of this function's in its base class
+0059f4ec	func	?ProcessEvent@EESEETestScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEETestScenario (RTTI), in the slot of this function's in its base class
+0059f550	func	?ProcessEvent@EESEEExitScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEExitScenario (RTTI), in the slot of this function's in its base class
 0059f722	func	EESMDialogMessage::Load	the class's vtable 00830738, slot 0
 0059f80b	func	EESMDialogMessage::Save	the class's vtable 00830738, slot 1
 005a5402	func	?push_back@?$vector@PAVEESMTrigger@@V?$allocator@PAVEESMTrigger@@@std@@@std@@QAEXABQAVEESMTrigger@@@Z	the instance that 005a1505 calls
@@ -541,6 +622,7 @@
 005a9a26	func	?Rotate@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00Urandom_access_iterator_tag@1@@Z	the instance that 005a9192 calls
 005a9a8e	func	?Rotate@std@@YAXV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@00PAHPAUEESMPendingEffect@@@Z	the instance that 005a9681 calls
 005a9d66	func	??H?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 005a1ed2 calls; the same code as std::vector_iterator<GE3DPoint, GE3DPoint *, GE3DPoint &>::operator+, std::vector_iterator<GE3DPoint, const GE3DPoint *, const GE3DPoint &>::operator+, std::vector_iterator<WonderTime_0065051d, WonderTime_0065051d *, WonderTime_0065051d &>::operator+, which the linker folds
+005acb49	func	??RGivenAwayOrder@@QBE_NPAVEEUnit@@0@Z	what 005acc11's sort calls to compare two units
 005b411b	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that  calls
 005b4205	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UGivenAwayOrder@@@Z	the instance that 005b32cb calls
 005b422e	func	?Sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0HUGivenAwayOrder@@@Z	the instance that 005b32cb calls
@@ -1604,6 +1686,7 @@
 008ce158	data	fixed_tl	zlib 1.1.3, inftrees.c: what inflate_trees_fixed refers to
 008cf158	data	fixed_td	zlib 1.1.3, inftrees.c: what inflate_trees_fixed refers to
 008cf348	data	inflate_mask	zlib 1.1.3, infblock.c: what inflate_blocks refers to
+008d2758	data	?sLastTime@?1??FUN_00503a7f@EERenderObject@@QAEXXZ@4KA	the time of the last frame, static in 00503a7f; the name is ours
 008d2760	data	?sLastTime@?1??FUN_0050130d@EERenderObject@@QAEXXZ@4KA	the time of the last frame, static in 0050130d; the name is ours
 008d2764	data	?$S238@?1??FUN_0050130d@EERenderObject@@QAEXXZ@4EA	bit 0: that 008d2760 is set (0050138e): the guard VC6 makes for it, whose number changes with the headers
 00912c54	data	gAreaEffectTexture	checked by name at 0050824f (EEROTerrain.cpp:465)

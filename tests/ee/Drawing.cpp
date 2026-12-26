@@ -12,6 +12,7 @@
 #include "../../src/lle/GERasterizer.h"
 #include "../../src/lle/GETexture.h"
 #include "../../src/lle/TSLocks.h"
+#include "../../src/ee/Class_005900bb.h"
 #include "../../src/ee/EEEffect.h"
 #include "../../src/ee/EEGraphicObject.h"
 #include "../../src/ee/EERenderObject.h"
@@ -231,7 +232,7 @@ DIFFTEST(Ground, "EEROTerrain::FUN_00508390")
     static Made<RTSHighlight> highlights[4];
     static Made<RenderLine> lines[3];
     static Made<GEGridLine<S32> > edges[2];
-    static EditorArea area;
+    static Made<Class_005900bb> brush;
     static Made<GEModel> sky;
     static Made<GEModel> clouds;
     S32 i;
@@ -269,10 +270,10 @@ DIFFTEST(Ground, "EEROTerrain::FUN_00508390")
         Fill(*sLines, (RenderLine *)lines[0], t.Random(0, 3));
         Fill(*sEdges, (GEGridLine<S32> *)edges[0], t.Random(0, 2));
         manager->mUnknown130 = t.OneIn(2) ? NULL : (EEUIFScenarioEditor *)editor;
-        editor->mArea = &area;
-        area.mIsShown = t.OneIn(2);
-        area.mArea = GERectangle(t.RandomFloat(-9.0f, 90.0f), t.RandomFloat(-9.0f, 90.0f), t.RandomFloat(-9.0f, 90.0f),
-                                 t.RandomFloat(-9.0f, 90.0f));
+        editor->mBrush = brush;
+        brush->mIsShown = t.OneIn(2);
+        brush->mArea = GERectangle(t.RandomFloat(-9.0f, 90.0f), t.RandomFloat(-9.0f, 90.0f), t.RandomFloat(-9.0f, 90.0f),
+                                  t.RandomFloat(-9.0f, 90.0f));
         terrain->mGridSize = t.Random(0, 15);
         *sEdgeTexture = (GETexture *)t.Random(0, 9);
         *sWave = t.RandomFloat(0.0f, 9.0f);

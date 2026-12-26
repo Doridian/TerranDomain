@@ -5,7 +5,13 @@
 #define private public
 #define protected public
 #include "../../src/ee/EEActiveGroup.h"
+#include "../../src/ee/EEAIContinent.h"
+#include "../../src/ee/EEAIContinentManager.h"
+#include "../../src/ee/EEAIRectangleArea.h"
 #include "../../src/ee/EEAirTrafficControl.h"
+#include "../../src/ee/EECPCombatManager.h"
+#include "../../src/ee/EECPCombatStrategy.h"
+#include "../../src/ee/EECPIntelligence.h"
 #include "../../src/ee/EECalamityClass.h"
 #include "../../src/ee/EECalamityManager.h"
 #include "../../src/ee/EECameraControl.h"
@@ -22,6 +28,7 @@
 #include "../../src/ee/EESelectedGroup.h"
 #include "../../src/ee/EESoundObject.h"
 #include "../../src/ee/EETechTree.h"
+#include "../../src/ee/EETown.h"
 #include "../../src/ee/EEUGLoadGarrison.h"
 #include "../../src/ee/EEUGLoadTransport.h"
 #include "../../src/ee/EEUGPatrol.h"
@@ -401,9 +408,9 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(t, "EESMEffect::FUN_005af0bb", "b:v");
     Watch(t, "EESMEffect::FUN_005af26f", "b:v");
     Watch(t, "EESMEffect::FUN_005ac7f5", "iiii:v");
-    Watch(0x005ab55d, "computer 2", ":v");
-    Watch(0x005ab8be, "computer 1", ":v");
-    Watch(0x005ac03f, "computer 0", ":v");
+    Watch(t, "EESMEffect::FUN_005ab55d", ":v");
+    Watch(t, "EESMEffect::FUN_005ab8be", ":v");
+    Watch(t, "EESMEffect::FUN_005ac03f", ":v");
     Watch(t, "EEPlayer::FUN_0055bcea", "i:v");
     Watch(t, "EEWorld::FUN_0052e2b7", "bi:v");
     Watch(t, "EEWorld::FUN_0052d5d7", "iii:v");
@@ -419,13 +426,13 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(t, "EEPlayer::FUN_00558cb6", "ii:v");
     Watch(t, "EEScenarioManager::FUN_0059fe04", "p:v");
     Watch(t, "EEMiniMap::FUN_005150f2", ":v");
-    Watch(0x00521b3f, "points", "i:v");
+    Watch(t, "Class_0052198c::FUN_00521b3f", "i:v");
     Watch(0x00667a8a, "button", "_b:v");
     Watch(0x0062f0e8, "makes", "_ppi:v");
     Watch(t, "EESoundObject::FUN_004d4a51", ":v");
     Replace(t, "EESoundObject::FUN_00405a58", (void *)SoundOf);
     Watch(t, "EEPPlayerEventList::FUN_0055eda6", "tipib:v");
-    Replace(0x00534d85, (void *)PlaysFile);
+    Replace(t, "FUN_00534d85", (void *)PlaysFile);
     Replace(*(U32 *)0x00823718, Watch("registers", "ii:r"));    // the imported SESoundManager::RegisterOneShotSound
     Watch(0x005d6904, "form", "_:g");
     Watch(0x005d6cfe, "form shows", "b:v");
@@ -434,7 +441,7 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(t, "EEUserInterface::FUN_00661e91", "pppii:r");
     Watch(t, "EECalamityManager::Instance", "_:g");
     Watch(t, "EECalamityManager::FUN_004a8fb7", "p:o");
-    Replace(0x004a905f, (void *)CastOn);
+    Replace(t, "EECalamityManager::FUN_004a905f", (void *)CastOn);
     Watch(t, "EECalamityManager::FUN_004a8df4", "iii:v");
     Watch(t, "EECalamityManager::FUN_004a8e46", "iiiii:v");
     Watch(t, "EECalamityManager::FUN_004a8f05", "iiii:v");
@@ -520,6 +527,195 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     }
     sIsRunning = false;
 }
+
+// ---- a computer player's soldiers ----
+
+static Made<EEComputerPlayer> sComputers[3];
+static Made<EECPCombatManager> sSoldiers[3];
+static Made<EETown> sTown[2];
+static Made<EEAIContinent> sContinents[3];
+static Made<EEAIRectangleArea> sRectangles[3];
+
+static void PutPlayer(EEPlayer *player)
+{
+    S32 i;
+    for (i = 0; i < 3 && (EEPlayer *)(EEComputerPlayer *)sComputers[i] != player; i++)
+        ;
+    sTest->Put(player == NULL ? -1 : i);
+}
+
+static EEPlayer *__fastcall AnyEnemy(EECPIntelligence *intelligence, int, EEPlayer *player)
+{
+    sTest->Put("enemy");
+    sTest->Put((U32)intelligence);
+    PutPlayer(player);
+    return sTest->OneIn(3) ? NULL : (EEPlayer *)(EEComputerPlayer *)sComputers[sTest->Random(0, 2)];
+}
+
+static void PutOrder(const EECPAGTask &task, const EECPCombatStrategy &strategy, const std::vector<U32> &units)
+{
+    Test &t = *sTest;
+    U32 i;
+
+    t.Put(&task.mLocation.mTile, 20);
+    PutThing(t, task.mTarget);
+    PutPlayer(task.mPlayer);
+    t.Put(task.mUnknown24);
+    t.Put(task.mUnknown28);
+    t.Put(task.mUnknown2c);
+    t.Put(task.mUnknown30);
+    t.Put(task.mUnknown31);
+    t.Put(strategy.mSize);
+    t.Put(strategy.mLeft);
+    t.Put(strategy.mKind);
+    t.Put(strategy.mUsesFavorites);
+    for (i = 0; i < strategy.mRequirements.size(); i++)
+        t.Put(&strategy.mRequirements.begin()[i].mUnknown4, sizeof(EECPUnitRequirement) - 4);
+    for (i = 0; i < units.size(); i++)
+        t.Put(units.begin()[i]);
+}
+
+static bool __fastcall IsPossible(EECPCombatManager *, int, const EECPAGTask &task, const EECPCombatStrategy &strategy,
+                                  const std::vector<U32> &units)
+{
+    sTest->Put("possible");
+    PutOrder(task, strategy, units);
+    return !sTest->OneIn(3);
+}
+
+static EECPAttackGroup *__fastcall NewGroup(EECPAttackCommander *commander, int, const EECPAGTask &task,
+                                            const EECPCombatStrategy &strategy, const std::vector<U32> &units)
+{
+    sTest->Put("new group");
+    sTest->Put((U32)commander);
+    PutOrder(task, strategy, units);
+    return NULL;
+}
+
+static void __fastcall AnyTile(EECPILocation *place)
+{
+    sTest->Put("any tile");
+    place->mTile.SetXY(sTest->Random(0, 5), sTest->Random(0, 5));
+}
+
+static U32 __fastcall LargestContinent(EEAIContinentManager *, int, unsigned char kind)
+{
+    sTest->Put("largest");
+    sTest->Put(kind);
+    return sTest->Random(0, 2);
+}
+
+static EEAIContinent *__fastcall ContinentAt(const EEAIContinentManager *, int, U32 x, U32 y)
+{
+    sTest->Put("continent");
+    sTest->Put(x);
+    sTest->Put(y);
+    return sTest->OneIn(3) ? NULL : (EEAIContinent *)sContinents[1];
+}
+
+static void ComputerOrders(Test &t)
+{
+    static Virtuals sComputerTable;
+    EEAIContinentManager *continents;
+    EEUnitClass **classes;
+    void (EESMEffect::*act)();
+    S32 i;
+
+    t.Function(act);
+    t.Find("DAT_00917bc8", continents);
+    t.Find("EEUnitClass::DAT_009418a0", classes);
+    Common(t);
+    sComputerTable.Copy("EEComputerPlayer::vftable", 60);
+    Replace(t, "EECPIntelligence::FUN_0047d99a", (void *)AnyEnemy);
+    Replace(t, "EECPCombatManager::FUN_0047067a", (void *)IsPossible);
+    Replace(t, "EECPAttackCommander::FUN_0045106c", (void *)NewGroup);
+    Replace(t, "EECPILocation::FUN_0047c879", (void *)AnyTile);
+    Replace(t, "EEAIContinentManager::FUN_00425db0", (void *)LargestContinent);
+    Replace(t, "EEAIContinentManager::FUN_0041c537", (void *)ContinentAt);
+    Watch(t, "EECPCombatManager::FUN_004707d8", "u:b");
+    Watch(t, "EECPCombatManager::FUN_004706de", "iib:b");
+    Watch(t, "EECPCombatManager::FUN_0046f289", "ii:v");
+    Watch(t, "EECPCombatManager::FUN_0046f3a6", "ii:v");
+    Watch(t, "EECPCombatManager::FUN_004716f9", "ib:b");
+    Watch(t, "EECPCombatManager::FUN_004718ba", "ib:b");
+    while (t.Case(20000)) {
+        Make(t);
+        if (t.OneIn(50))
+            EEWorld::DAT_00918300.mScenarioManager = NULL;
+        for (i = 0; i < 2; i++) {
+            sTown[i].Clear();
+            sTown[i]->mID = 50 + i;
+        }
+        continents->mContinents.clear();
+        continents->mRectangleAreas.clear();
+        for (i = 0; i < 3; i++) {
+            sContinents[i].Clear();
+            sContinents[i]->mID = 60 + i;
+            continents->mContinents.push_back(t.OneIn(3) ? NULL : (EEAIContinent *)sContinents[i]);
+            sRectangles[i].Clear();
+            sRectangles[i]->mID = 70 + i;
+            sRectangles[i]->mUnknown78 = t.Random(0, 5);
+            if (!t.OneIn(3))
+                continents->mRectangleAreas.push_back(t.OneIn(3) ? NULL : (EEAIRectangleArea *)sRectangles[i]);
+            sComputers[i].Clear();
+            // one is no computer player
+            if (t.OneIn(5))
+                sPlayerTable.Give((EEPlayer *)(EEComputerPlayer *)sComputers[i]);
+            else
+                sComputerTable.Give((EEPlayer *)(EEComputerPlayer *)sComputers[i]);
+            sComputers[i]->mPlayerNumber = i;
+            sComputers[i]->mCombatManager = sSoldiers[i];
+            // only numbers, to see whom it asks
+            sSoldiers[i]->mAttackCommander = (EECPAttackCommander *)(10 + i);
+            sSoldiers[i]->mIntelligence = (EECPIntelligence *)(20 + i);
+            sComputers[i]->mFavoriteLand = 20 + i;
+            for (S32 j = t.Random(0, 2); j > 0; j--)
+                sComputers[i]->mTowns.push_back(sTown[t.Random(0, 1)]);
+            for (S32 k = 0; k < 3; k++)
+                sComputers[i]->mIsEnemy[k] = t.Random(0, 1);
+            EEWorld::DAT_00918300.mPlayers[i] = sComputers[i];
+        }
+        for (i = 0; i < kThings; i++) {
+            sThings[i]->mPlayer = sComputers[t.Random(0, 2)];
+            sThings[i]->mComplexUnit = t.OneIn(6) ? NULL : (EEComplexUnit *)sThings[i];
+            sThings[i]->mUnknown341 = RandomBool(t);
+            sThings[i]->mUnknown1d8 = t.OneIn(3) ? (EEComplexUnit *)sThings[t.Random(0, kThings - 1)] : NULL;
+            sClasses[i]->mField_318 = !t.OneIn(3);
+            if (sThings[i]->mTileX < 0)
+                sThings[i]->mTileX = 0;
+        }
+        for (i = 0; i < 6; i++)
+            classes[i] = i == 3 ? NULL : (EEUnitClass *)sClasses[i % kThings];
+        for (i = 0; i < kObjects; i++) {
+            static const U32 sTypes[] = { 0, 0, 0, 1, 14, 15, 70, 71, 112, 113 };
+            if (t.OneIn(3))
+                sObjects[i]->mUnits.clear();
+            sObjects[i]->mType = sTypes[t.Random(0, 9)];
+            sObjects[i]->mDbObject = t.Random(0, 5);
+            sObjects[i]->mCountFrom = t.Random(0, 3);
+            sObjects[i]->mCountTo = t.Random(0, 3);
+        }
+        if (t.OneIn(3))
+            sAreas[2]->mPoint.SetXY(t.Random(-1, 1), t.Random(-1, 1));
+        EESMEffect *effect = sEffect;
+        effect->mArea120 = t.Random(0, kAreas);
+        effect->mObject124 = t.Random(0, kObjects);
+        for (i = t.Random(0, 4); i > 0; i--)
+            effect->mObjects.push_back(t.Random(0, kObjects));
+        (effect->*act)();
+        for (i = 0; i < kThings; i++) {
+            t.Put(sThings[i]->mUnknown341);
+            t.Put(((U32 *)(EEComplexUnit *)sThings[i])[1]);     // references
+        }
+        t.Put(sPhysics->mRandom.GetSeed());
+        for (i = 0; i < 6; i++)
+            classes[i] = NULL;
+    }
+}
+
+DIFFTEST(EffectComputerDefends, "EESMEffect::FUN_005ab55d") { ComputerOrders(t); }
+DIFFTEST(EffectComputerAttacks, "EESMEffect::FUN_005ab8be") { ComputerOrders(t); }
+DIFFTEST(EffectComputerTarget, "EESMEffect::FUN_005ac03f") { ComputerOrders(t); }
 
 // ---- orders ----
 

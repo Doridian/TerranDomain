@@ -43,6 +43,7 @@ public:
     S32 FUN_005108ee(GESurface *surface, const GE2DPoint &origin, bool isWindowed);    // puts back what it covered
     void FUN_00510e5d();                                    // reads the device
     void FUN_0053a0ce(const GERectangle &bounds);           // stays in others
+    void SetBounds(const GERectangle &bounds) { mBounds = bounds; FUN_00510dad(); }     // the same, inline (our name)
     void FUN_00510dad();                                    // keeps it in its bounds
     void SetPosition(const GE2DPoint &position)             // (our name)
     {

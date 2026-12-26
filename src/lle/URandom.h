@@ -48,7 +48,7 @@ private:
 // its base from what GEModel's optimizers do: they set the seed
 class LLE_API URandomIntegers : public URandom {
 public:
-    URandomIntegers() {}
+    URandomIntegers() : URandom(0) {}
 
     S32 Generate(S32 low, S32 high)     // both included
     {

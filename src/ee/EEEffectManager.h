@@ -26,6 +26,7 @@ public:
 
     void FUN_004fbe75();                                // ends them all
     void FUN_004fc94e();                                // a tick
+    void FUN_004fc9c7(S32 left, S32 top, S32 right, S32 bottom);    // the ground there has changed, for each of them
     EEEffect *FUN_004fbe3e(S32 effect);                 // by its id, or NULL
     S32 FUN_004fbeb2(S32 effect);                       // ends one
     S32 FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, S32 *id, S32, S32, S32);     // starts one at a unit

@@ -219,6 +219,7 @@ def cmd_place(args: argparse.Namespace) -> None:
     import pefile
     exe.pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     functions: list[Placed] = []
+    found: dict[int, int] = {}          # the size of what matches, for the functions that Ghidra hasn't found
     learner = learn.Learner(exe)
     known = equivalents(args.module)
     for path in args.objects:
@@ -237,6 +238,7 @@ def cmd_place(args: argparse.Namespace) -> None:
                 learner.known[functions[-1]["symbol"]] = addr
                 if verdict == "match":
                     learner.matching(body, addr)
+                    found.setdefault(addr, fn.end - fn.start)
                 elif addr in known and verdict != "reloc":
                     learner.equivalents.append((body, addr))
     names = {s.name: s.address for s in symbols.load()}
@@ -261,7 +263,7 @@ def cmd_place(args: argparse.Namespace) -> None:
         imports={i.name.decode(): i.address for d in getattr(exe.pe, "DIRECTORY_ENTRY_IMPORT", [])
                  for i in d.imports if i.name},
         exports=exe.exported, names=names, vtables=vtables(args.module),
-        sizes={str(a): s for a, s in exe.sizes.items()}, probes=probes, functions=functions,
+        sizes={str(a): s for a, s in (found | exe.sizes).items()}, probes=probes, functions=functions,
         learned=learner.learned, conflicts=learner.conflicts, checked=learner.right)))
 
 

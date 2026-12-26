@@ -330,8 +330,7 @@ height is that of its effect (`mField_7c`).
 mean by an object) and `EESMArea`. They refer to each other by their place in
 a list, so whatever moves in one is told to the others (the virtual functions
 from 005a2964 to 005a2fd4). What the files hold is in [FORMATS.md](FORMATS.md),
-"Triggers". Written: all that runs in a game but three actions on computer
-players (below). Not written: `005ab55d`, `005ab8be` and `005ac03f`, which need the computer player's classes.
+"Triggers". Written: all that runs in a game.
 
 At the start (005a2659) the effects that belong to no trigger are done, and
 the clock is set so that the first tick tests the triggers. A tick (005a1ed2):
@@ -472,7 +471,9 @@ player, through its upgrade) can.
 | | 3 | a graphic effect, on a tile or units; some kinds need two units, from one to the next |
 | | 4, 5 | a cinematic starts, with its speed; ends |
 | | 6 | the environment |
-| 6 computer players | 0, 1, 2 | 005ac03f, 005ab8be, 005ab55d: not written, they need classes of the computer player that aren't there yet |
+| 6 computer players | 0 | attack or defend a unit (`mObject124`) or an area (`mArea120`) from now on, or no more (`mUnknown18c`), 005ac03f |
+| | 1 | a group of the units and kinds of units of `mObjects` goes there, 005ab8be: units that are there already are taken, else as many as the object says are looked for |
+| | 2 | a group of the kind of `mObject124` defends its first town, or the largest continent, 005ab55d |
 | | 3 | nothing |
 | | 4 | what it does at all, 005b16ef, `mUnknownec` 0 to 7 |
 | | 5 | its settings, 005b0581: rows 1 to 123 of `dbcpbehavior` |
@@ -514,6 +515,48 @@ They ask properties 0, 1, 7 to 9, 16, 17, 38, 49, 51 and 60, set 0, 2, 4, 5, 7
 and 17 of units, and 27, 29, 33, 36, 37 and 40 of classes. The orders are
 0 and 2, on objects and to areas. Winning, diplomacy, calamities,
 graphic effects and all other orders are only in the tests.
+
+### The scenario editor
+
+A form of its own (`EEUIFScenarioEditor`, `UIManager`'s form in the place of the main game's) over a
+world that stands still. Its sources were three directories: `Scenario Editor` (0055ff5a-005955c3
+and 0059a9c4-0059f722) and `Scenario Editor Actions` (005955c3-0059a9c4).
+
+**Pages.** Six buttons (`EEUIFSEMainButton`) switch between groups of controls: the map
+(`EEUIFSEMap`), the elevation (`EEUIFSEElevation`), the terrain (`EEUIFSETerrain`), the units
+(`EESEUnit`), the players (`EESEPlayerScreen`), and the triggers (`EESETriggerScreen`), and there is one
+for the instructions (`EESEInstructions`). Those of the terrain, the elevation and the units each have a
+control that covers the view and takes the mouse. Written: the form, the buttons and the page for
+the elevation.
+
+**What changes the world is an action** (`EESEA*`), posted to the interface's thread like the main
+game's: deleting, moving, placing and turning units, walls and gates, painting, a new map, saving.
+For each action there would be a way back, `FUN_0056278e`, and the queues of the last 100 actions,
+"undo" and "redo" are all there (`EEUserInterface`, 0066226d and 00661984). But in every action
+that function is empty: **the original's undo takes an action off the list and changes nothing.**
+
+**Painting.** The control (`EEUIFSEPaint`) makes one action when the button goes down. Moving adds a
+box of tiles for each tile on the way, as large as the brush, and posts the action again; the action
+does the boxes that it hasn't done yet. For the elevation the left button paints the chosen height, from -24 to 40
+steps of 0.2041; the right one
+takes hold of the ground and draws it up and down along an upright plane through the point.
+"Mountains" are four such steps each. How steep the sides get is the brush's: `RTSMap` raises what is around
+([MAP.md](MAP.md)).
+
+**Loading.** What the editor needs loaded, a player's technologies of so many epochs, a kind of ground with the
+units that grow on it, or a class whose ghost follows the mouse, is loaded by a thread
+(`EESELoadThread`), which shows the name of what it's at (`EESEAChangeLoadText`). Whatever has to come
+after that is posted through this thread, too, and passed on in turn: testing or leaving, and quick
+saves. The thread ends with the message that closes the editor.
+
+**A new map** (`EESEACreateBlankMap`) is flat, or gets its heights from an elevation map
+([FORMATS.md](FORMATS.md)): it is turned by 45 degrees and stretched over the diamond, and the
+page's four boxes say which number is how high and how deep.
+
+**Quick saves** (`EEAQuickSaveLoad`) go into memory; a scenario's also to the disk, as `EEQuickSave`.
+Testing a scenario makes one first, and coming back loads it.
+
+`tests/ee/ScenarioEditor.cpp` compares the painting and the new map with the original's.
 
 ## The actions (EEA*)
 

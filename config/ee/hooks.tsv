@@ -1544,6 +1544,7 @@
 004a8fe3	EECalamityManager::FUN_004a8fe3	match	
 004a900e	EECalamityManager::FUN_004a900e	match	
 004a9034	EECalamityManager::GetCalamityClassOffsetToSave	match	
+004a905f	EECalamityManager::FUN_004a905f	match	
 004a9085	EECalamityManager::FUN_004a9085	match	
 004a90a8	EECalamityManager::FUN_004a90a8	match	
 004a90dd	EECalamityManager::FUN_004a90dd	match	
@@ -2818,6 +2819,7 @@
 0051f2f3	EECameraControl::FUN_0051f2f3	match	
 0051f96f	FUN_0051f96f	match	
 00521b3b	Class_0052198c::FUN_00521b3b	match	
+00521b3f	Class_0052198c::FUN_00521b3f	match	
 00522e30	EEUIEMSEMultiPlayer::`scalar deleting dtor'	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	FUN_005248d4	match	
@@ -2906,6 +2908,7 @@
 005334fa	EEGameState::FUN_005334fa	match	
 00533513	EEGameState::FUN_00533513	match	
 00533575	EEVCWonder::`scalar deleting dtor'	match	
+00534d85	FUN_00534d85	match	
 0053a0ce	RTSMouse::FUN_0053a0ce	match	
 0053b5bd	UMemoryPool<UListNode<EEComplexUnit *> >::`scalar deleting dtor'	match	
 0053b637	RTSWorld::RTSWorld	match	
@@ -3351,24 +3354,257 @@
 0055fd9b	RTSPlayer::FUN_0055fd9b	match	
 0055fdc0	RTSPlayer::FUN_0055fdc0	match	
 0055fe79	RTSPlayer::FUN_0055fe79	match	
+005604a1	EEUIFScenarioEditor::FUN_005604a1	match	
 0056278e	EEAIAStarMachineBase::FUN_004a431b	match	
+0056278f	EEUIFSEMainGroup::`scalar deleting dtor'	match	
+005627ed	EESELoadThread::EESELoadThread	match	
+005628ee	EESEAChangeLoadText::EESEAChangeLoadText	match	
+00562915	EESEAChangeLoadText::FUN_0040164c	match	
+0056292a	EESEAChangeLoadText::`scalar deleting dtor'	match	
+0056295d	EESELoadThread::FUN_0056295d	match	
+0056298e	EESELoadThread::FUN_0056298e	match	
+00562afb	EESELoadThread::FUN_00562afb	match	
+00562d07	EESELoadThread::FUN_00562d07	match	
+00562e76	EESELoadThread::Main	match	
+00562f24	EESELoadThread::FUN_00562f24	match	
+0056302f	EESELoadThread::FUN_0056302f	match	
+00563085	EESELoadThread::FUN_00563085	match	
+0056309a	EESELoadThread::FUN_0056309a	match	
+005630af	EESELoadThread::FUN_005630af	match	
+005630cc	EESELoadThread::FUN_005630cc	match	
+005630e9	EESELoadThread::FUN_005630e9	match	
+00563102	EESELoadThread::FUN_00563102	match	
+0056311d	EESELoadThread::FUN_0056311d	match	
+0056313a	EESELoadThread::FUN_0056313a	match	
+00563155	EESELoadThread::FUN_00563155	match	
+0056316a	EESELoadThread::FUN_0056316a	match	
+00563183	EESELoadThread::FUN_00563183	match	
 0056d186	EEScenarioManager::FUN_0056d186	match	
 0056dfb7	EEScenarioManager::FUN_0056dfb7	match	
+0056dfe4	EEUIFScenarioEditor::FUN_0056dfe4	match	
+0056e07a	EESEAPaintArea::EESEAPaintArea	match	
 0056e126	EESMArea::FUN_0056e126	match	
 00573183	EEScenarioManager::FUN_00573183	match	
 00575324	EEGraphicObject::FUN_00575324	match	
 00579460	EEScenarioManager::FUN_00579460	match	
 0057ed54	EEScenarioManager::FUN_0057ed54	match	
+00589864	EEUIFScenarioEditor::FUN_00589864	match	
 0058c831	EEUIBuildWall::EEUIBuildWall	match	
 0058c86b	EEUIBuildWall::`scalar deleting dtor'	match	
 0058c888	EEUIBuildGate::`scalar deleting dtor'	match	
+0058e1e7	EEUIFScenarioEditor::FUN_0058e1e7	match	
+0058e26b	EEUIFScenarioEditor::Close	match	
+0058e30d	EEUIFScenarioEditor::CopyData	match	
+0058f0d0	EEUIFScenarioEditor::DrawBackground	match	
+0058f182	EEUIFScenarioEditor::DrawPolygons	match	
+0058f188	EEUIFScenarioEditor::FUN_0058f188	match	
+0058f1e4	EEUIFScenarioEditor::FUN_0058f1e4	match	
+0058f2b8	EEUIFScenarioEditor::FUN_0058f2b8	match	
+0058f326	EEUIFScenarioEditor::FUN_0058f326	match	
+0058f34a	EEUIFScenarioEditor::FUN_0058f34a	match	
+0058f363	EEUIFScenarioEditor::Open	match	
+0058f60a	EEUIFScenarioEditor::FUN_0058f60a	match	
+0058f623	EEUIFScenarioEditor::FUN_0058f623	match	
+0058f688	EEUIFScenarioEditor::FUN_0058f688	match	
+0058f753	EEUIFScenarioEditor::FUN_0058f753	match	
+0058f866	EEUIFScenarioEditor::FUN_0058f866	match	
+0058f883	EEUIFScenarioEditor::FUN_0058f883	match	
+0058f8d8	EEUIFScenarioEditor::FUN_0058f8d8	match	
+0058f912	EEUIFScenarioEditor::FUN_0058f912	match	
+0058f960	EEUIFScenarioEditor::FUN_0058f960	match	
+0058fc52	EEUIFScenarioEditor::UpdateMouse	match	
 0058fc95	EEUIEWheelZoom::`scalar deleting dtor'	match	
 0058fcc0	EEUIEHotKeyZoom::`scalar deleting dtor'	match	
 0058fd48	EEUIEDisableMouseMove::`scalar deleting dtor'	match	
 0058fd73	EEUIEEnableMouseMove::`scalar deleting dtor'	match	
 0058fdc9	EEUIERotateCamera::`scalar deleting dtor'	match	
+0058fdf4	EEAQuickSaveLoad::EEAQuickSaveLoad	match	
+0058fe30	EEAQuickSaveLoad::`scalar deleting dtor'	match	
+0058fe4c	EEAQuickSaveLoad::~EEAQuickSaveLoad	match	
+0058feaa	EESEEHideUI::EESEEHideUI	match	
+0058fee6	EESEEHideUI::`scalar deleting dtor'	match	
+0058ff11	EESEEQuickLoad::EESEEQuickLoad	match	
+0058ff31	EESEEQuickLoad::`scalar deleting dtor'	match	
+0058ff65	EESEEQuickSave::EESEEQuickSave	match	
+0058ff85	EESEEQuickSave::`scalar deleting dtor'	match	
 00590090	EEUIEMGToggleShowHiddenUnits::`scalar deleting dtor'	match	
+005900bb	Class_005900bb::Class_005900bb	match	
+005904f0	Class_005900bb::~Class_005900bb	match	
+0059051e	Class_005900bb::FUN_0059051e	match	
+00590605	EEUIEElevationTool::ProcessEvent	match	
+00590734	EEUIFSEElevation::EEUIFSEElevation	match	
+00590fd8	EEUIEElevationTool::`scalar deleting dtor'	match	
+00591003	EEUIFSEElevation::`scalar deleting dtor'	match	
+0059101f	EEUIFSEElevation::~EEUIFSEElevation	match	
+005910a1	EEUIFSEElevation::FUN_0058b9f4	match	
+005910cf	EEUIFSEElevation::FUN_0058c4f1	match	
+0059113d	EEUIFSEESElevation::EEUIFSEESElevation	match	
+0059119b	EEUIFSEESElevation::`scalar deleting dtor'	match	
+005911b7	EEUIFSEESElevation::~EEUIFSEESElevation	match	
+005911dd	EEUIFSEESElevation::ChangeRange	match	
+00591586	EEUIFSEMainButton::`scalar deleting dtor'	match	
+005915a2	EEUIFSEMainButton::~EEUIFSEMainButton	match	
+005915cd	EEUIFSEMainButton::Check	match	
+0059162b	EEUIFSEMainButton::FUN_0059162b	match	
+00591670	EEUIFSEMainButton::UnCheck	match	
+00593cb6	EEUIFSEPaint::EEUIFSEPaint	match	
+00593d5e	EEUIFSEPaint::`scalar deleting dtor'	match	
+00593d7a	EEUIFSEPaint::~EEUIFSEPaint	match	
+00593d9d	EEUIFSEPaint::FUN_00593d9d	match	
+00593ddc	EEUIFSEPaint::CopyData	match	
+00593dfa	EEUIFSEPaint::MouseLButtonDown	match	
+00593f73	EEUIFSEPaint::MouseLButtonUp	match	
+0059400b	EEUIFSEPaint::MouseMove	equiv	
+00594216	EEUIFSEPaintElevation::EEUIFSEPaintElevation	match	
+00594266	EEUIFSEPaintElevation::`scalar deleting dtor'	match	
+00594282	EEUIFSEPaintElevation::~EEUIFSEPaintElevation	match	
+0059428d	EEUIFSEPaintElevation::FUN_0059428d	match	
+0059447a	EEUIFSEPaintElevation::MouseLButtonUp	match	
+0059449f	EEUIFSEPaintElevation::MouseMove	match	
+0059474e	EEUIFSEPaintElevation::MouseRButtonDown	equiv	
+00594888	EEUIFSEPaintElevation::MouseRButtonUp	match	
+0059491d	EESEAPaintElevation::EESEAPaintElevation	match	
+00594962	EESEAPaintElevation::`scalar deleting dtor'	match	
+0059497e	EESEAPaintElevation::~EESEAPaintElevation	match	
+005949a6	EEUIFSERBBrush::EEUIFSERBBrush	match	
+00594a29	EEUIFSERBBrush::Check	match	
+00594a3e	EEUIFSERBBrush::`scalar deleting dtor'	match	
+00594a61	EEUIFSERedo::EEUIFSERedo	match	
+00594b00	EEUIFSERedo::`scalar deleting dtor'	match	
+00594b1c	EEUIFSERedo::~EEUIFSERedo	match	
+00594b3b	EEARedo::FUN_0040164c	match	
+00594b46	EEUIFSEUndo::EEUIFSEUndo	match	
+00594be5	EEUIFSEUndo::`scalar deleting dtor'	match	
+00594c16	EEUIFSERedo::ButtonUp	match	
+00594c34	EEAUndo::FUN_0040164c	match	
+005952d3	EEAQuickSaveLoad::FUN_0040164c	match	
+0059554b	EEAQuickSaveLoad::FUN_0059554b	match	
+005955c3	EESEACreateBlankMap::EESEACreateBlankMap	match	
+005955fe	EESEACreateBlankMap::FUN_0040164c	equiv	
+005957f7	EESEACreateBlankMap::FUN_005957f7	equiv	
+005963a7	EEAction::EEAction	match	
+005963c0	EESEAPaintTerrain::`scalar deleting dtor'	match	
+00596889	EESEADeleteUnit::EESEADeleteUnit	match	
+005968c5	EESEADeleteUnit::EESEADeleteUnit	match	
+00596913	EESEADeleteUnit::FUN_00596913	match	
+00596990	EESEADeleteUnit::FUN_0040164c	match	
+00596b48	EESEADeleteUnit::FUN_00596b48	match	
+00596bbe	std::sort	match	
+00596c7b	std::InsertionSort	match	
+00596ca4	std::Sort	match	
+00596d77	std::InsertionSort	match	
+00596e25	std::make_heap	match	
+00596e5f	std::sort_heap	match	
+00596ea0	std::Partition	match	
+00596fe9	std::pop_heap	match	
+00597012	std::AdjustHeap	match	
+0059708d	std::PopHeap	match	
+005970e0	std::PushHeap	match	
+00597135	std::PopHeap	match	
 00597169	EEUIFScenarioEditor::FUN_00597169	match	
+0059718f	EESEAExitScenario::EESEAExitScenario	match	
+005971a3	EESEAExitScenario::FUN_0040164c	match	
+005971b6	EESEALasso::FUN_005971b6	match	
+0059724d	EESEALasso::FUN_0040164c	match	
+005972b9	EESEALasso::FUN_005972b9	match	
+005972db	EESEAMouseClick::FUN_0040164c	match	
+005973b4	EESEAMouseClick::FUN_00403cf1	match	
+0059743e	EESEAMoveUnit::EESEAMoveUnit	match	
+00597472	EESEAMoveUnit::FUN_0040164c	match	
+0059776f	EEMovedUnit::operator=	match	
+005977a3	EESEAMoveUnit::FUN_005977a3	match	
+00597826	EESEAMoveUnit::FUN_00597826	match	
+00597a17	EESEAMoveUnit::FUN_00597a17	match	
+00597ad9	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::back	match	
+00597ae0	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::push_back	match	
+00597b0c	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::pop_back	match	
+00597b40	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::erase	match	
+00597ba1	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::clear	match	
+00597bdc	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::size	match	
+00597bf2	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::insert	match	
+00597c49	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::erase	match	
+00597c8d	std::vector<EEMovedUnit, std::allocator<EEMovedUnit> >::Buy	match	
+00597cc4	std::vector_iterator<EEMovedUnit, EEMovedUnit *, EEMovedUnit &>::operator+	match	
+00597cd6	std::vector_iterator<EEMovedUnit, EEMovedUnit *, EEMovedUnit &>::operator-	match	
+00597fd9	std::copy	match	
+00598002	std::copy	match	
+005980ad	EESEAMoveUnit::`scalar deleting dtor'	match	
+005980df	EESEAPaintArea::FUN_0040164c	match	
+005980f4	EESEAPaintArea::FUN_005980f4	match	
+00598165	EESEAPaintElevation::FUN_0040164c	match	
+00598362	EESEAPaintElevation::FUN_00598362	match	
+0059842d	std::deque<EEWaypoint, std::allocator<EEWaypoint> >::back	match	
+0059844c	std::deque<EEWaypoint, std::allocator<EEWaypoint> >::push_back	match	
+005984e0	EESEAPaintMoutains::FUN_0040164c	match	
+005986cb	EESEAPaintMoutains::FUN_00598362	match	
+005986fb	std::deque<EEPaintBox, std::allocator<EEPaintBox> >::back	match	
+0059871a	std::deque<QueuedUnits_0049014f, std::allocator<QueuedUnits_0049014f> >::push_back	match	
+00598898	std::sort	match	
+00598955	std::Sort	match	
+00598a28	std::InsertAllUnguarded	match	
+00598a59	std::make_heap	match	
+00598a93	std::sort_heap	match	
+00598ad4	std::InsertUnguarded	match	
+00598b0d	std::MakeHeap	match	
+00598b51	std::pop_heap	match	
+00598b7a	EESEAPaintTerrain::FUN_00598b7a	match	
+00598ca8	EESEAPaintTerrain::FUN_0040164c	match	
+00598d81	EESEAPaintTerrain::FUN_00598362	match	
+00598e97	EESEAPlaceGate::FUN_0040164c	match	
+00598f3d	EESEAPlaceGate::FUN_00598f3d	match	
+0059900b	std::vector<EEFormationSlot, std::allocator<EEFormationSlot> >::back	match	
+00599012	std::vector<EEPlacedGate, std::allocator<EEPlacedGate> >::push_back	match	
+0059903e	std::vector<EEFormationSlot, std::allocator<EEFormationSlot> >::pop_back	match	
+00599072	std::vector<EEPlacedGate, std::allocator<EEPlacedGate> >::insert	match	
+005990cc	std::vector<EEFormationSlot, std::allocator<EEFormationSlot> >::erase	match	
+00599458	std::copy	equiv	
+005994dc	EEPlacedGate::EEPlacedGate	match	
+005994ef	EESEAPlaceUnit::FUN_0040164c	match	
+005996f8	EEPlacedUnit::operator=	match	
+005999a6	std::vector<EEPlacedUnit, std::allocator<EEPlacedUnit> >::back	match	
+005999d9	std::vector<EEPlacedUnit, std::allocator<EEPlacedUnit> >::pop_back	match	
+00599a48	std::vector<EEPlacedUnit, std::allocator<EEPlacedUnit> >::size	match	
+00599ab8	std::vector<EEPlacedUnit, std::allocator<EEPlacedUnit> >::erase	match	
+00599b5d	std::vector_iterator<EEPlacedUnit, EEPlacedUnit *, EEPlacedUnit &>::operator-	match	
+00599e3e	std::vector_iterator<EEPlacedUnit, EEPlacedUnit *, EEPlacedUnit &>::operator+	match	
+00599e85	std::copy	match	
+00599f59	EEPlacedUnit::EEPlacedUnit	match	
+00599f78	EESEAPlaceWall::FUN_0040164c	match	
+0059a050	EESEAPlaceWall::FUN_0059a050	match	
+0059a0cb	std::vector<EEPlacedWall, std::allocator<EEPlacedWall> >::back	match	
+0059a0d2	std::vector<EEPlacedWall, std::allocator<EEPlacedWall> >::push_back	match	
+0059a0fe	std::vector<EEPlacedWall, std::allocator<EEPlacedWall> >::pop_back	match	
+0059a132	std::vector<EEPlacedWall, std::allocator<EEPlacedWall> >::insert	match	
+0059a18c	std::vector<EEPlacedWall, std::allocator<EEPlacedWall> >::erase	match	
+0059a4c3	EEPlacedWall::operator=	match	
+0059a519	std::copy	match	
+0059a5c9	EEPlacedWall::EEPlacedWall	match	
+0059a5fe	EESEAQuickSaveLoad::FUN_0040164c	match	
+0059a613	EESEAQuickSaveScenario::FUN_0040164c	match	
+0059a63f	EESEARotateUnits::FUN_0040164c	match	
+0059a6dc	EESEARotateUnits::FUN_0059a6dc	match	
+0059a6f2	EESEASaveScenario::EESEASaveScenario	match	
+0059a706	EESEASaveScenario::FUN_0040164c	match	
+0059a8df	EEUIESLSaveScreen::EEUIESLSaveScreen	match	
+0059a921	EEUIESLSaveScreen::`scalar deleting dtor'	match	
+0059a93d	EEUIESLSaveScreen::~EEUIESLSaveScreen	match	
+0059a968	EESEATechTree::FUN_0040164c	match	
+0059a99d	EESEATestScenario::EESEATestScenario	match	
+0059a9b1	EESEATestScenario::FUN_0040164c	match	
+0059f00e	EESEAPaintMoutains::EESEAPaintMoutains	match	
+0059f038	EESEAPaintMoutains::`scalar deleting dtor'	match	
+0059f087	std::deque<EEPaintBox, std::allocator<EEPaintBox> >::deque<EEPaintBox, std::allocator<EEPaintBox> >	match	
+0059f4b8	EESEESaveScenario::ProcessEvent	match	
+0059f4ec	EESEETestScenario::ProcessEvent	match	
+0059f520	FUN_0059f520	match	
+0059f550	EESEEExitScenario::ProcessEvent	match	
+0059f5a0	FUN_0059f5a0	match	
+0059f5e2	EESEEQuickSave::ProcessEvent	match	
+0059f61b	EESEAQuickSaveScenario::EESEAQuickSaveScenario	match	
+0059f63b	EESEAQuickSaveScenario::`scalar deleting dtor'	match	
+0059f699	EEUIESLLoadScreen::EEUIESLLoadScreen	match	
+0059f6db	EEUIESLLoadScreen::`scalar deleting dtor'	match	
+0059f6f7	EEUIESLLoadScreen::~EEUIESLLoadScreen	match	
 0059f722	EESMDialogMessage::Load	match	
 0059f80b	EESMDialogMessage::Save	match	
 0059f887	EEScenarioManager::EEScenarioManager	match	
@@ -3562,9 +3798,13 @@
 005ab2d3	EESMEffect::EESMEffect	match	
 005ab337	EESMEffect::~EESMEffect	match	
 005ab388	EESMEffect::FUN_005ab388	match	
+005ab55d	EESMEffect::FUN_005ab55d	equiv	
+005ab8be	EESMEffect::FUN_005ab8be	equiv	
+005ac03f	EESMEffect::FUN_005ac03f	equiv	
 005ac31b	EESMEffect::FUN_005ac31b	match	
 005ac64e	EESMEffect::FUN_005ac64e	match	
 005ac7f5	EESMEffect::FUN_005ac7f5	match	
+005acb49	GivenAwayOrder::operator()	match	
 005acc11	EESMEffect::FUN_005acc11	match	
 005acd49	EESMEffect::FUN_005acd49	match	
 005ad29b	EESMEffect::FUN_005ad29b	equiv	
@@ -5503,9 +5743,11 @@
 00661b54	EEUserInterface::FUN_00661b54	match	
 00661b69	EEUserInterface::FUN_00661b69	match	
 00661b9e	EEUserInterface::FUN_00661b9e	match	
+00661bb9	EEUserInterface::FUN_00661bb9	match	
 00661bce	EEUserInterface::FUN_00661bce	match	
 00661be9	EEUserInterface::FUN_00661be9	match	
 00661bfe	EEUserInterface::FUN_00661bfe	match	
+00661c19	EEUserInterface::FUN_00661c19	match	
 00661c2e	EEUserInterface::FUN_00661c2e	match	
 00661c49	EEUserInterface::FUN_00661c49	match	
 00661c5e	EEUserInterface::FUN_00661c5e	match	
@@ -5519,7 +5761,9 @@
 00661d97	EEUserInterface::FUN_00661d97	match	
 00661db4	EEUserInterface::FUN_00661db4	match	
 00661dcd	EEUserInterface::FUN_00661dcd	match	
+00661de6	EEUserInterface::FUN_00661de6	match	
 00661e03	EEUserInterface::FUN_00661e03	match	
+00661e33	EEUserInterface::FUN_00661e33	match	
 00661e48	EEUserInterface::FUN_00661e48	match	
 00661e5d	EEUserInterface::FUN_00661e5d	match	
 00661e76	EEUserInterface::FUN_00661e76	match	

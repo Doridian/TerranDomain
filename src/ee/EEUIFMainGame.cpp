@@ -847,7 +847,7 @@ void EEUIFMainGame::FUN_0064e711(const EESMDialogMessage *message)
         {
             UString directory("Sounds\\");
 
-            FUN_00534d85(directory + UString(message->mSound), 0x31, sample, instance, true);
+            FUN_00534d85(directory + UString(message->mSound), 0x31, &sample, &instance, true);
         }
         if (instance != -1)
             label->ScrollText(gSoundManager->GetTotalPlayTimeInMilli(sample) + 300, message->mUnknown34);

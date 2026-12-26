@@ -570,3 +570,11 @@
 00655830	EEUIFMGStatusBox::FUN_00655830	read	the order of the tests alone: which of three textures a picture is on is a switch with the ranges 24-27, 28-37 and 42-47, whose middle the original tests first, with the rest of the tests behind the function's end; ours tests them one after the other. Not tested: it loads the textures through the renderer; each game runs it at the start, and all pictures were right
 0065df8a	EEUIMiniMap::CopyData	tested	the order of two loads: the screen's number is loaded one instruction earlier in ours, before the flare's height is asked for
 0065e980	EEUIMiniMap::MouseLButtonUp	tested	EEMSendFlare's constructor is inline in ours, called in the original (00659ca2); the message is made from the same tile
+005ab55d	EESMEffect::FUN_005ab55d	tested	other parts of vector are inline, and so other stack slots; which branch comes first
+005ab8be	EESMEffect::FUN_005ab8be	tested	other parts of vector and of the lists' getters are inline, and so other registers and stack slots; which branch comes first
+005ac03f	EESMEffect::FUN_005ac03f	tested	other parts of vector are inline, and so other stack slots; the end of the two ways is one in ours
+0059400b	EEUIFSEPaint::MouseMove	tested	the first element of the way is got by a call of vector_iterator's operator+ in the original, and in ours inline
+0059474e	EEUIFSEPaintElevation::MouseRButtonDown	tested	ours calls the empty destructor of the line that nothing uses
+005957f7	EESEACreateBlankMap::FUN_005957f7	tested	another variable is in a register while the boxes are read, and so other stack slots
+005955fe	EESEACreateBlankMap::FUN_0040164c	tested	the original has the world's address in a register for a call near the end
+00599458	std::copy(std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>)   (equivalent, read: equiv.tsv)	read	comes and goes with what the headers declare: EEGroup.cpp's instance matches; in EEHerd.cpp, where GE3DPoint's operator= is lle's, the slot's own assignment is inline and calls that. The same 20 bytes are copied, in the same order

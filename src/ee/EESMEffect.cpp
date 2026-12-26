@@ -6,7 +6,16 @@
 #include "../lle/FSFile.h"
 #include "../lle/SESoundManager.h"
 #include "DeleteAll.h"
+#include "EEAIContinent.h"
+#include "EEAIContinentManager.h"
+#include "EEAIRectangleArea.h"
 #include "EECalamityManager.h"
+#include "EECPAGTask.h"
+#include "EECPAttackCommander.h"
+#include "EECPCombatManager.h"
+#include "EECPCombatStrategy.h"
+#include "EECPIntelligence.h"
+#include "EECPUnitRequirement.h"
 #include "EEUnitBehavior.h"
 #include "EEUGPatrol.h"
 #include "EEUGExplore.h"
@@ -194,6 +203,320 @@ void EESMEffect::FUN_005ab388()
     mUnknown18b = false;
     mID = 0;
     mUnknown18c = true;
+}
+
+// The enemy (or, for a player's own town, whom to keep in mind) that a computer player's group is made for
+#define TASK_PLAYER(task, enemy, isEnemy)                                                    \
+    (task).mPlayer = (isEnemy) ? EEWorld::DAT_00918300.GetPlayer((enemy)->GetPlayerNumber()) \
+                               : EEWorld::DAT_00918300.GetPlayer(0)
+
+void EESMEffect::FUN_005ab55d()
+{
+    std::vector<U32> units;                     // none: it takes those it finds
+    std::vector<U32> players;
+    EECPCombatStrategy strategy;
+    EECPUnitRequirement requirement;
+    EECPILocation place;
+    EECPAGTask task;
+    EEAIContinent *continent = NULL;
+    EETown *town = NULL;                        // the last player's, if this one has none
+    bool isAnyNumber = false;
+
+    if (EEWorld::DAT_00918300.mScenarioManager == NULL)
+        return;
+    EEWorld::DAT_00918300.mScenarioManager->FUN_005a23f6(mPlayers, &players, true);
+    SPEND20(units);
+    for (S32 i = players.size() - 1; i >= 0; i--) {
+        EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(players[i]));
+        if (player == NULL)
+            continue;
+        if (player->mTowns.size() > 0)
+            town = player->mTowns[0];
+        if (town == NULL) {
+            continent = DAT_00917bc8.mContinents[DAT_00917bc8.FUN_00425db0(1)];
+            if (continent == NULL)
+                continent = DAT_00917bc8.mContinents[DAT_00917bc8.FUN_00425db0(0)];
+            if (continent == NULL)
+                continue;
+        }
+        EECPCombatManager *manager = player->GetCombatManager();
+        if (town != NULL) {
+            place.mArea = town->mID;
+            place.mKind = kAreaTown;
+        } else {
+            place.mArea = continent->mID;
+            place.mKind = kAreaContinent;
+        }
+        place.FUN_0047c879();
+        task.mLocation = place;
+        EEPlayer *enemy = manager->GetIntelligence()->FUN_0047d99a(player);
+        TASK_PLAYER(task, enemy, enemy != NULL);
+        task.mUnknown28 = 1;
+        task.mUnknown30 = true;
+        strategy.FUN_00473ca7();
+        strategy.mUsesFavorites = false;
+        strategy.mKind = kStrategyDefense;
+        requirement.Clear();
+        EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FUN_00579460(mObject124);
+        if (object == NULL)
+            continue;
+        if (object->mCountFrom != 0 || object->mCountTo != 0) {
+            S32 count = gPhysicsThread->FUN_005531c2(LESS_OF(object->mCountFrom, object->mCountTo),
+                                                     GREATER_OF(object->mCountTo, object->mCountFrom));
+            requirement.mCount = requirement.mLeft = count;
+            if (!isAnyNumber) {
+                strategy.mSize += count;
+                strategy.mLeft = strategy.mSize + count;
+            }
+        } else {
+            isAnyNumber = true;
+            strategy.mSize = 0;
+            strategy.mLeft = 0;
+        }
+        if (object->mType == 0) {
+            if (EEUnitClass::DAT_009418a0[object->mDbObject] != NULL
+                && EEUnitClass::DAT_009418a0[object->mDbObject]->mField_318) {
+                requirement.mKind = kUnitsSpecified;
+                requirement.mUnitClass = object->mDbObject;
+                strategy.mRequirements.push_back(requirement);
+            }
+        } else if (object->mType <= 14) {
+            requirement.mKind = kUnitsSpecified;
+            requirement.mUnitClass = player->mFavoriteLand;
+            strategy.mRequirements.push_back(requirement);
+        } else if (object->mType < 71) {
+            requirement.mKind = kUnitsSpecified;
+            requirement.mUnknown1c = object->mType - 14;
+            strategy.mRequirements.push_back(requirement);
+        } else if (object->mType <= 112) {
+            requirement.mKind = kUnitsSpecified;
+            requirement.mFamily = object->mType - 70;
+            strategy.mRequirements.push_back(requirement);
+        }
+        if (manager->FUN_0047067a(task, strategy, units))
+            manager->mAttackCommander->FUN_0045106c(task, strategy, units);
+    }
+}
+
+void EESMEffect::FUN_005ab8be()
+{
+    std::vector<U32> units;
+    std::vector<U32> players;
+    EECPCombatStrategy strategy;
+    EECPUnitRequirement requirement;
+    EECPILocation place;
+    EECPAGTask task;
+    EEPlayer *enemy = NULL;
+    U32 area = 0;                               // where to; that of the last player's, if this one finds none
+    U32 target = 0;                             // or to which unit
+    U32 count = 0;                              // how many units the scenario names
+    bool isAnyNumber = false;
+    bool isContinent = false;
+
+    if (EEWorld::DAT_00918300.mScenarioManager == NULL)
+        return;
+    EEWorld::DAT_00918300.mScenarioManager->FUN_005a23f6(mPlayers, &players, true);
+    for (S32 i = players.size() - 1; i >= 0; i--) {
+        EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(players[i]));
+        if (player == NULL)
+            continue;
+        EECPCombatManager *manager = player->GetCombatManager();
+        task.mUnknown2c = 2;
+        if (mUnknown189) {
+            EESMArea *where = EEWorld::DAT_00918300.mScenarioManager->FUN_0056dfb7(mArea120);
+            if (where != NULL && !where->FUN_005aa1aa() && !where->FUN_005aa1bf()) {
+                for (S32 j = DAT_00917bc8.mRectangleAreas.size() - 1; j >= 0; j--) {
+                    if (DAT_00917bc8.mRectangleAreas[j] != NULL
+                        && DAT_00917bc8.mRectangleAreas[j]->mUnknown78 == where->mID) {
+                        area = DAT_00917bc8.mRectangleAreas[j]->mID;
+                        break;
+                    }
+                }
+                if (area == 0) {
+                    S32 x = where->mPoint.GetX();
+                    S32 y = where->mPoint.GetY();
+                    if (x >= 0 && y >= 0) {
+                        EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(x, y);
+                        if (continent != NULL) {
+                            area = continent->mID;
+                            isContinent = true;
+                        }
+                    }
+                }
+            }
+        }
+        if (!mUnknown189) {
+            EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FUN_00579460(mObject124);
+            if (object != NULL && object->mUnits.size() > 0) {
+                target = object->mUnits[0];
+                for (S32 j = object->mUnits.size() - 1; j >= 0; j--) {
+                    EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit(object->mUnits[j]));
+                    if (unit != NULL && unit->mHitPoints > 0) {
+                        target = unit->GetUnitID();
+                        task.FUN_00442246(unit);
+                    }
+                }
+            }
+        }
+        if (area != 0) {
+            place.mArea = area;
+            place.mKind = isContinent ? kAreaContinent : kLocationRectangle;
+            place.FUN_0047c879();
+            task.mLocation = place;
+            enemy = manager->GetIntelligence()->FUN_0047d99a(player);
+        } else if (target != 0) {
+            EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit(target));
+            if (unit != NULL) {
+                enemy = unit->GetPlayer();
+                if (unit->mUnknown1d8 != NULL)
+                    place.mTile = unit->mUnknown1d8->GetTilePoint();
+                else
+                    place.mTile = unit->GetTilePoint();
+                task.mLocation = place;
+            } else {
+                enemy = manager->GetIntelligence()->FUN_0047d99a(player);
+            }
+        }
+        TASK_PLAYER(task, enemy, enemy != NULL && enemy != player);
+        task.mUnknown30 = true;
+        if (mUnknown18a) {
+            if (target != 0) {
+                if (task.mTarget != NULL && task.mTarget->GetPlayer() != player
+                    && player->mIsEnemy[task.mTarget->GetPlayer()->GetPlayerNumber()] != 0)
+                    task.mUnknown28 = 7;
+                else
+                    task.mUnknown28 = 1;
+            } else {
+                task.mUnknown28 = 2;
+            }
+        } else {
+            task.mUnknown28 = 1;
+        }
+        strategy.FUN_00473ca7();
+        strategy.mUsesFavorites = mUnknown18b;
+        strategy.mKind = mUnknown18a ? kStrategyDeathmatchAttack : kStrategyDeathmatchDefense;
+        for (S32 k = mObjects.size() - 1; k >= 0; k--) {
+            requirement.Clear();
+            EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FUN_00579460(mObjects[k]);
+            if (object == NULL)
+                continue;
+            if (object->FUN_005b5cae(false) && !object->mUnits.empty()) {
+                count += object->mUnits.size();
+                units.insert(units.end(), object->mUnits.begin(), object->mUnits.end());
+                continue;
+            }
+            if (object->mCountFrom != 0 || object->mCountTo != 0) {
+                S32 number = gPhysicsThread->FUN_005531c2(LESS_OF(object->mCountFrom, object->mCountTo),
+                                                          GREATER_OF(object->mCountTo, object->mCountFrom));
+                requirement.mCount = requirement.mLeft = number;
+                if (!isAnyNumber) {
+                    strategy.mSize += number;
+                    strategy.mLeft = strategy.mSize + number;
+                }
+            } else {
+                isAnyNumber = true;
+                strategy.mSize = 0;
+                strategy.mLeft = 0;
+            }
+            if (object->mType == 0) {
+                if (EEUnitClass::DAT_009418a0[object->mDbObject] != NULL
+                    && EEUnitClass::DAT_009418a0[object->mDbObject]->mField_318) {
+                    requirement.mKind = kUnitsSpecified;
+                    requirement.mUnitClass = object->mDbObject;
+                    strategy.mRequirements.push_back(requirement);
+                }
+            } else if (object->mType <= 14) {
+                requirement.mKind = kUnitsSpecified;
+                requirement.mUnitClass = player->mFavoriteLand;
+                strategy.mRequirements.push_back(requirement);
+            } else if (object->mType < 71) {
+                requirement.mKind = kUnitsSpecified;
+                requirement.mUnknown1c = object->mType - 14;
+                strategy.mRequirements.push_back(requirement);
+            } else if (object->mType <= 112) {
+                requirement.mKind = kUnitsSpecified;
+                requirement.mFamily = object->mType - 70;
+                strategy.mRequirements.push_back(requirement);
+            }
+        }
+        // the units that it doesn't have, or that can't fight now, are left out
+        for (S32 m = units.size() - 1; m >= 0; m--) {
+            EEUnit *unit = EEWorld::DAT_00918300.GetUnit(units[m]);
+            if (unit != NULL && unit->GetComplexUnit() != NULL && unit->GetPlayer() == player && unit->mHitPoints > 0
+                && player->GetCombatManager()->FUN_004707d8(unit->GetComplexUnit())) {
+                EEComplexUnit *complexUnit = unit->GetComplexUnit();
+                if (complexUnit->mUnknown341 == true)
+                    complexUnit->SetUnknown341(false);
+            } else {
+                units.erase(units.begin() + m);
+            }
+        }
+        if (manager->FUN_0047067a(task, strategy, units))
+            manager->mAttackCommander->FUN_0045106c(task, strategy, units);
+    }
+}
+
+void EESMEffect::FUN_005ac03f()
+{
+    std::vector<U32> units;                     // not used
+    std::vector<U32> players;
+    U32 area = 0;                               // the last player's, if this one finds none
+
+    if (EEWorld::DAT_00918300.mScenarioManager == NULL)
+        return;
+    EEWorld::DAT_00918300.mScenarioManager->FUN_005a23f6(mPlayers, &players, true);
+    for (S32 i = players.size() - 1; i >= 0; i--) {
+        EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(players[i]));
+        if (player == NULL)
+            continue;
+        EECPCombatManager *manager = player->GetCombatManager();
+        EESMArea *where = EEWorld::DAT_00918300.mScenarioManager->FUN_0056dfb7(mArea120);
+        if (where != NULL && !where->FUN_005aa1aa() && !where->FUN_005aa1bf()) {
+            for (S32 j = DAT_00917bc8.mRectangleAreas.size() - 1; j >= 0; j--) {
+                if (DAT_00917bc8.mRectangleAreas[j] != NULL
+                    && DAT_00917bc8.mRectangleAreas[j]->mUnknown78 == where->mID) {
+                    area = DAT_00917bc8.mRectangleAreas[j]->mID;
+                    break;
+                }
+            }
+            if (area == 0) {
+                S32 x = where->mPoint.GetX();
+                S32 y = where->mPoint.GetY();
+                if (x >= 0 && y >= 0) {
+                    EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(x, y);
+                    if (continent != NULL)
+                        area = continent->mID;
+                }
+            }
+        }
+        U32 target = -1;
+        EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FUN_00579460(mObject124);
+        if (object != NULL && object->mUnits.size() > 0) {
+            target = object->mUnits[0];
+            for (S32 k = object->mUnits.size() - 1; k >= 0; k--) {
+                EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.GetUnit(object->mUnits[k]));
+                if (unit != NULL && unit->mHitPoints > 0)
+                    target = unit->GetUnitID();
+            }
+        }
+        if (mUnknown18c && !manager->FUN_004706de(area, target, mUnknown18a))
+            continue;
+        if (mUnknown18a) {
+            if (mUnknown18c)
+                manager->FUN_0046f289(target, area);
+            else if (target != -1)
+                manager->FUN_004716f9(target, true);
+            else
+                manager->FUN_004718ba(area, false);
+        } else {
+            if (mUnknown18c)
+                manager->FUN_0046f3a6(target, area);
+            else if (target != -1)
+                manager->FUN_004716f9(target, true);
+            else
+                manager->FUN_004718ba(area, false);
+        }
+    }
 }
 
 void EESMEffect::FUN_005ac31b(const EESMEffect *other)

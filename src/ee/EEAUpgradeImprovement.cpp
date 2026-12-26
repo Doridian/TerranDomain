@@ -5,6 +5,7 @@
 #include "EEMessages.h"
 #include "EEPlayer.h"
 #include "EESoundObject.h"
+#include "EESEUnit.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEUnitClass.h"

@@ -1,4 +1,5 @@
 #define GERECTANGLE_ASSIGN_IMPORTED
+#include "Class_005900bb.h"
 #include "EEROTerrain.h"
 
 #include "../lle/ErrorSystem.h"
@@ -412,7 +413,7 @@ void EEROTerrain::FUN_00508390()
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, DAT_00919428);
     DAT_00919794->SetZBuffer(0, DAT_00919428);
     if (gUIManager->mUnknown130 != NULL) {
-        EditorArea *&edited = gUIManager->mUnknown130->mArea;
+        Class_005900bb *&edited = gUIManager->mUnknown130->mBrush;
 
         rectangle = edited->mArea;
         if (edited->mIsShown) {

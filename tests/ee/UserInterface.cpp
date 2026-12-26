@@ -408,6 +408,7 @@ DIFFTEST(InterfaceMessages, "EEUserInterface::FUN_00660c45")
     WatchThread(t);
     t.Find("EEUserInterface::FUN_0066062b", civilization);
     Watch(t, "EEUserInterface::FUN_0066062b", "ibb:v");
+    Watch(t, "EEUIFScenarioEditor::FUN_0058f1e4", "ii:v");
     while (t.Case(4000)) {
         U32 number = t.OneIn(40) ? WM_QUIT : t.Random(0x3ff, kLast);
         void *first = (void *)t.Random(-1, 5), *second = (void *)t.Random(-1, 5);

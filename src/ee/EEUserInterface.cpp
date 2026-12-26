@@ -1276,6 +1276,11 @@ void EEUserInterface::FUN_00661b9e(U32 tab, U32 group)
     mThread->Post(kInterfaceEditorTab, (void *)tab, (void *)group, true);
 }
 
+void EEUserInterface::FUN_00661bb9()
+{
+    mThread->Post(kInterfaceTestScenario, NULL, NULL, true);
+}
+
 void EEUserInterface::FUN_00661bce(bool unknown)
 {
     mThread->Post(kInterfaceBackToGame, (void *)unknown, NULL, true);
@@ -1289,6 +1294,11 @@ void EEUserInterface::FUN_00661be9()
 void EEUserInterface::FUN_00661bfe(bool isCanceled)
 {
     mThread->Post(kInterfaceLeaveLoading, NULL, (void *)isCanceled, true);
+}
+
+void EEUserInterface::FUN_00661c19()
+{
+    mThread->Post(kInterfaceLeaveForMenu, NULL, NULL, true);
 }
 
 void EEUserInterface::FUN_00661c2e(bool isTested)
@@ -1365,9 +1375,20 @@ void EEUserInterface::FUN_00661dcd(UIForm *form)
     mThread->Post(kInterfacePushForm, form, NULL, true);
 }
 
+void EEUserInterface::FUN_00661de6(EEAQuickSaveLoad *action)
+{
+    action->Reference();
+    mThread->Post(kInterfaceQuickSaveLoad, action, NULL, true);
+}
+
 void EEUserInterface::FUN_00661e03(UIForm *form, EEFormCallback *callback)
 {
     mThread->Post(kInterfaceDeleteForm, form, callback, true);
+}
+
+void EEUserInterface::FUN_00661e33()
+{
+    mThread->Post(kInterfaceStartGame, NULL, NULL, true);
 }
 
 S32 EEUserInterface::FUN_00661e48()

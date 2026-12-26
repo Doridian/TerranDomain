@@ -72,6 +72,9 @@ public:
     U32 GetTexturesHigh() const { return mTexturesHigh; }
     U32 GetTilesPerTexture() const { return mField_74; }
     static U32 GetCount() { return DAT_008d1fd8.size(); }
+    U32 GetObjectCount() const { return mObjects.size(); }         // these three (our names)
+    U32 GetObjectAt(U32 index) const { return mObjects[index]; }
+    S32 GetNameString() const { return mNameString; }
 
     static std::vector<EETerrainTable *> DAT_008d1fd8;
     static Class_004cfb95 DAT_008d1fb8;

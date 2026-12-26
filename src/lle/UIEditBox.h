@@ -11,6 +11,7 @@ public:
     virtual ~UIEditBox();
 
     const char *GetText(U32 line) const;
+    S32 GetTextAsInt(U32 line) const;
     const UWideString *GetLines() const { return mLines; }      // (our name)
 
 private:

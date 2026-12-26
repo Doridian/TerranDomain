@@ -2,6 +2,7 @@
 
 #include "EEPlayer.h"
 #include "EETechTree.h"
+#include "EESELoadThread.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEWorld.h"

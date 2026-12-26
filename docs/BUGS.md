@@ -228,7 +228,9 @@ which multiplayer between the original and a port would have to keep.
 | ee:004a6eef (`EETown`, a building leaves a town) | Counts down with `x = x > 0 ? x-- : 0`, which stores the old value again: how many of each kind a computer player's town has (`+0x7c` to `+0x90`) never goes down. Only what the town is worth does (`+0x78`) | code |
 | ee:00473ce2 (`EECPCombatStrategy`, how many of a group fly, are at sea and on land) | Divides two whole numbers, of the army of one player by that of both, before it makes a decimal of it | code |
 | ee:00492faa (`EECPUnitSelector`, favourites) | If the favourite aircraft or ship can be made, it's asked for, and then as many again on land: the group gets too large. Only the way over a random class clears the number | code |
-| ee:005ac03f (a scenario's effect for a computer player's attack and defence) | It adds an order to attack to one list (0046f289, `mAttackTasks`), but calls it off by 004716f9 and 004718ba, which look only in the list of defence (`mDefenseTasks`): an order to attack stays | code |
+| ee:005ac03f (a scenario's effect for a computer player's attack and defence) | It adds an order to attack to one list (0046f289, `mAttackTasks`), but calls it off by 004716f9 and 004718ba, which look only in the list of defence (`mDefenseTasks`): an order to attack stays | code, `make difftest` |
+| ee:005ab55d, 005ab8be (a scenario's effects that have a computer player make a group) | How many units are still to be found becomes the size of the group and the last object's number on top (`mLeft = mSize + number`): with one object, twice as many as wanted | code, `make difftest` |
+| ee:005ab55d, 005ab8be, 005ac03f (the same for several computer players) | The town, the place and the target that one player's part finds are kept for the next one: one without a town defends the town of another | code, `make difftest` |
 | ee:004858d9 (`EECPResearchManager`, whether a technology helps citizens) | Reads an effect without looking whether it exists. Its one caller only gives it some that do | code |
 | ee:00486924 (`SetNextRandomResearchTime`) | Writes a whole number to the log as a decimal | code |
 | ee:00660c45 (the interface's messages) | Two cases have no end of their own. The one for a player who lags (`0x442`) goes on into the one for how much a player has loaded (`0x443`), and takes the value it was given for a control's number: if the form for loading shows, a bar moves that has nothing to do with it. That one goes on into `0x431`, and sets an event that is meant for whoever waits until the messages are done | code, `make difftest` |
@@ -260,6 +262,9 @@ which multiplayer between the original and a port would have to keep.
 | ee:0045720d (`EECPAttackGroup`, better units) | Looks for a class it has listed already in the wrong list, so one can be there several times | code |
 | ee:00455ecf, 00455d09 (`EECPAttackGroup`, where a group goes) | The functors that are to sort the enemy's places for this group say 0 for each, so only the order of the list counts, which knows nothing of where the group is | code, `make difftest` |
 | ee:00495033 (`EECPUnitSelector`, aircraft and ships), rows 111 and 112 | Two settings are swapped: the weight for ships (`mNavalUnitWeight`) moves the share of aircraft towards the enemy's, the one for aircraft (`mAirUnitWeight`) that of ships. The scenario editor's names for them say which is which | code |
+| ee:0056278e (what undoes an action), 0066226d | Empty in every action of the scenario editor, so "undo" takes the action off the list and changes nothing ([GAMECODE.md](GAMECODE.md)) | code |
+| ee:005957f7 (a new map by an elevation map) | Never frees the heights it read. A file for the size with nothing but digits in its first 32 bytes is read past the end of the line's buffer | code |
+| ee:0059a706 (`EESEASaveScenario`) | Makes an event for the save dialog that it then forgets, and makes another | code |
 
 ## Units that fire without a pause (open)
 

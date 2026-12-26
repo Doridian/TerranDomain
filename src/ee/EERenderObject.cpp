@@ -21,6 +21,7 @@
 #include "EESelectedGroup.h"
 #include "EEUCGate.h"
 #include "EEUICSelectUnits.h"
+#include "EESEUnit.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEUnitGoal.h"
