@@ -151,4 +151,5 @@ selftest: guard symbols-check objects-check hooks-check
 	python3 -I tools/dat.py rows --check
 	python3 -I tools/tai.py selftest
 	python3 -I tools/replay.py check-files
+	python3 -I tools/orders.py check
 	python3 -I tools/test_names.py

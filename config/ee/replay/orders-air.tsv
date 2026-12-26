@@ -1,0 +1,109 @@
+# Orders by hand (tools/orders.py): airports, aircraft and helicopters
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	11
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+computers	2
+ticks	12000
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe00420000000000f0410000804201
+order	8	0	Hack A New Unit	006bfffe00420000000000c0410000484201
+order	8	0	Hack A New Unit	006bfffe00250000000000044200005c4201
+order	8	0	Hack A New Unit	006bfffe002500000000000c4200005c4201
+order	8	0	Hack A New Unit	006bfffe00250000000000144200005c4201
+order	16	0	Hack A New Unit	006bfffe00080000000000d44100003a4201
+order	16	0	Hack A New Unit	006bfffe00080000000000dc4100003a4201
+order	16	0	Hack A New Unit	006bfffe00080000000000e44100003a4201
+order	16	0	Hack A New Unit	006bfffe00d90000000000f44100003a4201
+order	16	0	Hack A New Unit	006bfffe00d90000000000024200003a4201
+order	16	0	Hack A New Unit	006bfffe003001000000000e4200003a4201
+order	16	0	Hack A New Unit	006bfffe00090000000000164200003a4201
+order	16	0	Hack A New Unit	006bfffe00060000000000e44100002e4201
+order	16	0	Hack A New Unit	006bfffe00060000000000f44100002e4201
+order	16	0	Hack A New Unit	006bfffe00310100000000064200002e4201
+order	16	0	Hack A New Unit	006bfffe005a0000000000124200002e4201
+order	24	0	Hack A New Unit	006bfffe00cc000000000022420000224202
+order	24	0	Hack A New Unit	006bfffe00cc000000000026420000224202
+order	24	0	Hack A New Unit	006bfffe00cc00000000002a420000224202
+order	24	0	Hack A New Unit	006bfffe0091000000000020420000084202
+order	24	0	Hack A New Unit	006bfffe0025000000000018420000f04102
+order	24	0	Hack A New Unit	006bfffe000800000000001a420000c44102
+order	24	0	Hack A New Unit	006bfffe000800000000001e420000c44102
+order	40	1	Select Unit	0048fffe0106000001
+order	40	0	Research Technology	0052fffe0106000001e12e000000
+order	40	0	Research Technology	0052fffe0106000001e12e000000
+order	40	0	Research Technology	0052fffe01060000011d2f000000
+order	40	0	Research Technology	0052fffe0106000001e02e000000
+order	40	0	Research Technology	0052fffe0106000001fc2e000000
+order	48	1	Select Unit	0048fffe021d000001
+order	48	1	Always Add Unit To Selected Group	0076fffe031e000001
+order	48	1	Always Add Unit To Selected Group	0076fffe041f000001
+order	48	0	Return To Base	0090fffe040600000101
+order	56	1	Select Unit	0048fffe0520000001
+order	56	1	Always Add Unit To Selected Group	0076fffe0621000001
+order	56	0	Attack Ground	009ffffe0600000c4200008841
+order	64	1	Select Unit	0048fffe0722000001
+order	64	0	Attack Unit	004cfffe070600000200
+order	72	1	Select Unit	0048fffe0823000001
+order	72	0	Attack Unit	004cfffe080000000200
+order	80	1	Select Unit	0048fffe0924000001
+order	80	1	Always Add Unit To Selected Group	0076fffe0a25000001
+order	80	0	Attack Unit	004cfffe0a0700000200
+order	80	0	Attack Unit	004cfffe0a0a00000201
+order	88	1	Select Unit	0048fffe0b26000001
+order	88	0	Attack Unit	004cfffe0b0900000200
+order	96	1	Select Unit	0048fffe0c27000001
+order	96	0	Path To	004dfffe0c00000000000034420000344200000001
+order	400	1	Select Unit	0048fffe0d06000001
+order	400	0	Set Rally Goal	0066fffe0d0000084200002042ffffffff0600000100
+order	400	0	Set Rally Goal	0066fffe0d00000c4200008041000000020600000101
+order	1500	1	Select Unit	0048fffe0e06000001
+order	1500	0	Set Airport Command	0080fffe0e00001a420000f04109000000ffffffff00
+order	1500	0	Set Airport Command	0080fffe0e000022420000f0410d000000ffffffff01
+order	1500	0	Set Airport Command	0080fffe0e000018420000f04108000000ffffffff00
+order	1500	0	Set Airport Command	0080fffe0e000024420000f0410e000000ffffffff01
+order	1500	0	Set Airport Command	0080fffe0e00001c420000f0410a000000ffffffff00
+order	1500	0	Set Airport Command	0080fffe0e000020420000f0410c000000ffffffff01
+order	1508	0	Increment Rally Timer	008efffe0e01
+order	1508	0	Increment Rally Timer	008efffe0e02
+order	1508	0	Increment Rally Timer	008efffe0e03
+order	1516	0	Set Airport Command	0080fffe0e00000c4200008841090000000000000201
+order	2000	0	Scramble Aircraft	00a0fffe0e280000001e0000001d000001
+order	2000	0	Scramble Aircraft	00a0fffe0e1e000000280000001e000001
+order	2500	1	Select Unit	0048fffe0f20000001
+order	2500	1	Always Add Unit To Selected Group	0076fffe1021000001
+order	2500	1	Always Add Unit To Selected Group	0076fffe1123000001
+order	2500	0	Return To Base	0090fffe110600000100
+order	2600	1	Select Unit	0048fffe1224000001
+order	2600	1	Always Add Unit To Selected Group	0076fffe1325000001
+order	2600	0	Halt Selected Group	0058fffe13
+order	2600	0	Path To	004dfffe13000000000000e0410000704200000001
+order	3000	1	Select Unit	0048fffe1406000001
+order	3000	0	Set Airport Command	0080fffe1400000c42000088410f0000000000000200
+order	3800	0	Clear Airport Commands	0087fffe14
+order	3808	1	Select Unit	0048fffe151d000001
+order	3808	1	Always Add Unit To Selected Group	0076fffe161e000001
+order	3808	1	Always Add Unit To Selected Group	0076fffe171f000001
+order	3808	0	Clear Airport Commands	0087fffe17
+order	3808	0	Set Unit Behavior	009efffe1705000000
+order	3900	1	Select Unit	0048fffe1806000001
+order	3900	0	Set Airport Command	0080fffe1800002842000028420f000000ffffffff01
+order	3900	0	Set Airport Command	0080fffe180000284200002842090000000000000301
+order	5000	1	Select Unit	0048fffe1924000001
+order	5000	1	Always Add Unit To Selected Group	0076fffe1a25000001
+order	5000	1	Always Add Unit To Selected Group	0076fffe1b26000001
+order	5000	0	Add Patrol Point	0072fffe1b0000e04100004042
+order	5008	1	Select Unit	0048fffe1c27000001
+order	5008	0	Explore	0079fffe1c
+order	5100	1	Select Unit	0048fffe1d1f000001
+order	5100	0	Add Patrol Point	0072fffe1d0000f0410000f041
+order	5200	1	Select Unit	0048fffe1e20000001
+order	5200	1	Always Add Unit To Selected Group	0076fffe1f21000001
+order	5200	0	Attack Ground	009ffffe1f0000084200008041
+order	7000	1	Select Unit	0048fffe2006000001
+order	7000	0	Set Airport Command	0080fffe2000000c42000088410e0000000000000200
+order	8000	1	Select Unit	0048fffe2106000001
+order	8000	0	Kill Unit	005cfffe2100

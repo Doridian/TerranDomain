@@ -375,6 +375,7 @@ static U32 hash_unit(const unsigned char *u)
     const unsigned char *owner = (const unsigned char *)at(u, 0x18);
     h.field(0x18, owner ? at(owner, 0x45c) : 0xff);
     h.range(u, 0x1c, 0x24);
+    h.field(0x2c, at((const unsigned char *)at(u, 0x2c), 0x4b8));       // the kind of unit, dbobjects' index
     h.field(0x28, at(u, 0x28) & 0xff);
     h.field(0x3c, at(u, 0x3c));
     if (at(u, 0x30) == (U32)u) {        // an EEComplexUnit
@@ -423,6 +424,13 @@ public:
     int FUN_00545ebf(U32 dump, U32 flags);
 };
 
+class RTSWorld {
+public:
+    unsigned char *FUN_0053b889(U32 id);        // a unit, or NULL
+};
+
+extern RTSWorld DAT_00918300;
+
 static void hash_tick(EEPhysics *physics)
 {
     static U32 world;           // the map and more: not every tick, it's slow
@@ -439,6 +447,12 @@ static void hash_tick(EEPhysics *physics)
         if (at(u, 0x30) == (U32)u)
             dump_raw("unit raw", u, 0x348);
         count++;
+    }
+    // what stands about without a tick of its own, trees and mines: nature's, for a dump only
+    for (i = 0; dumping() && i < 0x10000; i++) {
+        u = DAT_00918300.FUN_0053b889(i);
+        if (u && at(u, 0x30) != (U32)u)
+            hash_unit(u);
     }
     // the order the tick goes through them, last to first
     for (i = 0; i < DAT_00918ddc.mCount; i++) {

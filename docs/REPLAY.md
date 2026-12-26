@@ -85,6 +85,19 @@ TD_RUN=replay-1 tools/run.py click 390 490; ...; tools/replay.py stop
 `orders.tsv` was made the second way. The game played live, drawn and in real time,
 and its replay had the same hash after every one of its 4,736 ticks.
 
+### By hand
+
+`tools/orders.py show` prints a recording's orders with their fields, and `make` turns
+such a text into a recording: `do 1000 AttackUnit 0x02000006 0`. The top byte of a unit's id
+is its player (0 is nature: animals, trees, mines), the rest counts that player's units from 0. `HackANewUnit
+KIND X Y PLAYER`, the developers' own order, makes any unit of `dbobjects` anywhere, finished
+buildings too, and `CheatCode 11 1` gives 100,000 of everything, so a few seconds of
+play have what would take an hour to build. To find a unit's id, `play --dump TICK-TICK:FILE`:
+a unit's line has its id, +0x1c and +0x20 its tile, +0x2c its kind; trees and mines are in the dump too, though they have no tick.
+
+`orders-land`, `orders-air` and `orders-magic` are made so: they give nearly every order there is
+for a selection, on the map of one seed.
+
 ### Saving and loading
 
 `Load or Save` can be an order too: the harness saves between that tick and the
