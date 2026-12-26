@@ -116,6 +116,8 @@ public:
         return begin() + offset;
     }
     void insert(iterator where, size_type count, const T &value);
+    template <class In>
+    void insert(iterator where, In first, In last);
 
     iterator erase(iterator where)
     {

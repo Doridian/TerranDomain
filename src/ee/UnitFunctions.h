@@ -68,6 +68,9 @@ bool FUN_0062c697(std::vector<U2DPoint<S32> > &tiles, EEComplexUnit *unit, EEUni
 // whether something is in the way between two tiles, and the tile where
 bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);
 bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, bool, S32 toX, S32 toY, bool, GE3DPoint *location);  // whether the unit can stand there, and where
+// a place next to a transport's landing for it to stand, and which way
+bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, bool, GETransformation &location);
+void FUN_00668465(const UString &name, EEPlayer *player);   // gives the player a civilization of the game's
 EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass); // makes it another class's
 void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage);    // brings what it carries
 bool FUN_0062fb49(EEComplexUnit *granary, std::vector<EEComplexUnit *> &granaries);  // those beside it, with it
@@ -94,6 +97,7 @@ void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
 S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
 void FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);     // a player's units that are in a set
+void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);   // the tiles in a square around one
 void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where one can stand around it
 S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1
 bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);

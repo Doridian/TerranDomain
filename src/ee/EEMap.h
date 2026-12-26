@@ -50,9 +50,15 @@ public:
     void FUN_00517f12();                                // shows no areas any more
     void FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas);    // shows the edge of all of them
 
+    void FUN_005190ae(EEPlayer *player);                // the player has seen all of it once
+    bool GetIsIslands() const { return (mUnknown181730 & 1) == 1; }     // these two (our names)
+    bool GetIsWithoutSea() const { return (mUnknown181730 & 2) == 2; }
+
     U32 mPlayerCount;                       // 181700
     unsigned char mUnknown181704[0x20];
     RTSRegionTable<EEComplexUnit *> *mUnitRegions;      // 181724
+    unsigned char mUnknown181728[8];
+    U32 mUnknown181730;                                 // 181730 flags of the kind of map
 };
 
 #endif

@@ -138,6 +138,9 @@ public:
     S32 FUN_005bd8fa();                             // lets go of the data, its technologies' too
     void FUN_005bd94c(std::vector<U32> *ids);       // adds its technologies' ids
     EETechTreeNode *FUN_005bdfc1(S32 id);           // itself or a technology; NULL without
+    void FUN_005bdb5a(S32 kind);                    // calls FUN_005bf168 of its technologies of a kind
+    void FUN_005bddbd(S32 kind);                    // FUN_005bf335
+    void FUN_005bdf6f(S32 kind);                    // and FUN_005bf592
 
 private:
     std::vector<EETechTreeNode> mTechs;

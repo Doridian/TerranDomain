@@ -13,6 +13,7 @@
 #include "../lle/UWideString.h"
 #include "EEActiveGroup.h"
 #include "EEUnitSet.h"
+#include "EECPCombatManager.h"
 #include "EEComputerPlayer.h"
 #include "EECPAttackSubGroupUnit.h"
 #include "EECPAttackCommander.h"

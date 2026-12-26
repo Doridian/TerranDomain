@@ -144,6 +144,11 @@ public:
         if (mBehavior != behavior)
             mBehavior = behavior;
     }
+    void SetUnknown324(U32 time)
+    {
+        if (mUnknown324 != time)
+            mUnknown324 = time;
+    }
     void SetFlightTime(S32 time)
     {
         if (mFlightTime != time)

@@ -12,6 +12,11 @@ struct less {
     bool operator()(const T &left, const T &right) const { return left < right; }
 };
 
+template <class T>
+struct greater {
+    bool operator()(const T &left, const T &right) const { return left > right; }
+};
+
 template <class A, class B>
 struct pair {
     pair() : first(A()), second(B()) {}

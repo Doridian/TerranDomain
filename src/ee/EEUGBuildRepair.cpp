@@ -8,6 +8,9 @@
 #include "../lle/UWideString.h"
 #include "EEActiveGroup.h"
 #include "EEComplexUnit.h"
+#include "EECPBuildManager.h"
+#include "EECPCivilizationManager.h"
+#include "EECPWallManager.h"
 #include "EEComputerPlayer.h"
 #include "EEDataPreLoading.h"
 #include "EEMap.h"
@@ -157,7 +160,7 @@ bool EEUGBuildRepair::FUN_0060bd19(EEComplexUnit *unit)
             player->FUN_0055cd08(mTargetUnit->mClass->mIndex);
             target->FUN_005eff65(true, true, true);
             if (player->mComputerPlayer != NULL)
-                player->mComputerPlayer->mCivilization->mUnknown48->FUN_00498017(target);
+                player->mComputerPlayer->mCivilization->mWalls->FUN_00498017(target);
             if (player == EEWorld::DAT_00918300.GetOwnPlayer()) {
                 EESoundObject *sound = target->mUpgrade->mField_150;
                 if (sound != NULL)
@@ -506,7 +509,7 @@ void EEUGBuildRepair::FUN_0060cace(EEComplexUnit *unit)
     if (player != NULL && mTargetUnit != NULL) {
         EEComplexUnit *target = mTargetUnit->mComplexUnit;
         if (!target->mUnknown340)
-            player->mCivilization->mUnknown3c->FUN_00468218(target);
+            player->mCivilization->mBuild->FUN_00468218(target);
     }
 }
 

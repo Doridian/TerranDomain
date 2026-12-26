@@ -7,6 +7,8 @@
 #include "EEAIPathSubSector.h"
 #include "EEActiveGroup.h"
 #include "EEComplexUnit.h"
+#include "EECPCivilizationManager.h"
+#include "EECPResourceManager.h"
 #include "EEComputerPlayer.h"
 #include "EEGameVariant.h"
 #include "EEMap.h"
