@@ -559,3 +559,6 @@
 00470160	EECPCombatManager::FUN_00470160	tested	which of the container functions are inline, registers and stack slots
 0047111d	EECPCombatManager::FUN_0047111d	tested	which of the container functions are inline, registers and stack slots
 00453e10	EECPAttackGroup::FUN_00453e10	tested	which of the container functions are inline, registers and stack slots
+00455442	FUN_00455442	tested	where the blocks of the default case are; otherwise the same instructions
+0045656e	EECPAttackGroup::FUN_0045656e	tested	one stack slot less in ours, and with it the places of the others
+00456d09	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075	tested	registers, one of them saved in the original only

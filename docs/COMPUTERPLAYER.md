@@ -363,6 +363,10 @@ a subgroup for each kind of unit in each path area. What a soldier and a subgrou
   A new one gets a place for good: with 65 % its own town there that is worth most,
   else one of the four chokepoints nearest to the unit, at random; the whole continent if there
   is neither, or for ships and aircraft.
+- *Transports* (0045656e): when a group on land has to cross water, by helicopter from
+  epoch 11 on, if it has an airport or can make a transport that flies; else by ship, if there's water
+  between where it goes aboard and where ashore. As many as it needs for the room its units take,
+  chosen like soldiers, and trained for this group.
 - *Better units* (0045720d): on medium and hard it orders upgrades of the classes that a
   group has, and pays them.
 

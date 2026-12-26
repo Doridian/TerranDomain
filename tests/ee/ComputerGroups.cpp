@@ -4,11 +4,13 @@
 #include "SmallWorld.h"
 
 #include "../../src/ee/EEAIChokePoint.h"
+#include "../../src/ee/EEAIFOContinentScreen.h"
 #include "../../src/ee/EEAIRectangleArea.h"
 #include "../../src/ee/EECPAGTask.h"
 #include "../../src/ee/EECPAttackCommander.h"
 #include "../../src/ee/EECPAttackGroup.h"
 #include "../../src/ee/EECPAttackSubGroup.h"
+#include "../../src/ee/EECPAttackSubGroupUnit.h"
 #include "../../src/ee/EECPBuildManager.h"
 #include "../../src/ee/EECPCivilizationManager.h"
 #include "../../src/ee/EECPCombatManager.h"
@@ -16,6 +18,8 @@
 #include "../../src/ee/EECPIntelligence.h"
 #include "../../src/ee/EECPPlayerInteractionManager.h"
 #include "../../src/ee/EECPResourceManager.h"
+#include "../../src/ee/EECPUnitManager.h"
+#include "../../src/ee/EECPUnitRequirement.h"
 #include "../../src/ee/EECPUnitSelectionGroup.h"
 #include "../../src/ee/EEComputerPlayer.h"
 #include "../../src/ee/EEComplexUnit.h"
@@ -577,6 +581,245 @@ DIFFTEST(ComputerNewGuard, "EECPAttackGroup::FUN_00453e10")
         ForgetSides();
     }
     sNoEnemy = false;
+}
+
+// virtual functions of the original's class for the test's: dynamic_cast needs what is in front of them
+static U32 *TakeVirtuals(U32 (&table)[0x101], U32 original)
+{
+    table[0] = ((U32 *)original)[-1];
+    for (S32 i = 1; i < 0x101; i++)
+        table[i] = (U32)No;
+    return table + 1;
+}
+static U32 sLandTable[0x101];
+static U32 sSeaTable[0x101];
+static U32 sFlyingTable[0x101];
+static U32 sFloatingTable[0x101];
+static U32 sCarrierTable[0x101];
+static Made<EECPASGLand> sLandPart;
+static std::deque<EEComplexUnit *> sAirports;
+
+static void PutNumbers(const std::vector<U32> &numbers)
+{
+    sTest->Put((U32)numbers.size());
+    for (U32 i = 0; i < numbers.size(); i++)
+        sTest->Put(numbers[i]);
+}
+static void __fastcall Room(EECPASGLand *, void *, S32 &air, S32 &sea, S32 &onlyAir)
+{
+    air = Next(9);
+    sea = Next(3) == 0 ? 0 : Next(12);
+    onlyAir = Next(3) == 0 ? 0 : Next(12);
+}
+static void __fastcall AsksForUnits(EECPAttackSubGroup *part, void *, const std::vector<U32> &classes,
+                                    const std::vector<U32> &units, U16 area, S32 kind)
+{
+    Tell(26, part->mKind, area * 10 + kind);
+    PutNumbers(classes);
+    PutNumbers(units);
+}
+static void __fastcall Takes(void *, void *, EECPASGLand *group) { Tell(27, group == sLandPart, 0); }
+static EECPAttackSubGroup *MadeTransport(EECPAttackSubGroup *part, S32 which, EECPAttackGroup *group, S32 kind,
+                                         U32 *table)
+{
+    Tell(28, which, kind);
+    memset((void *)part, 0, sizeof(EECPASGAirTransport));
+    *(U32 **)part = table;
+    ((U32 *)part)[1] = 1;               // references
+    *(U32 **)((char *)part + sizeof(EECPAttackSubGroup)) = sCarrierTable + 1;
+    part->mGroup = group;
+    part->mKind = kind;
+    return part;
+}
+static EECPAttackSubGroup *__fastcall MadeFlying(EECPAttackSubGroup *part, void *, EECPAttackGroup *group, S32 kind)
+{
+    return MadeTransport(part, 0, group, kind, sFlyingTable + 1);
+}
+static EECPAttackSubGroup *__fastcall MadeFloating(EECPAttackSubGroup *part, void *, EECPAttackGroup *group, S32 kind)
+{
+    return MadeTransport(part, 1, group, kind, sFloatingTable + 1);
+}
+static std::deque<EEComplexUnit *> *__fastcall Airports(EECPUnitManager *, void *, U32 unitClass)
+{
+    Tell(29, unitClass, 0);
+    sAirports.clear();
+    if (Next(2) != 0)
+        sAirports.push_back(sThings[0]);
+    return Next(3) == 0 ? NULL : &sAirports;
+}
+static S32 __fastcall TransportNow(EECPCivilizationManager *) { return Next(6); }
+static S32 __fastcall TransportFor(EECPCivilizationManager *, void *, bool isBySea, bool isByAir)
+{
+    Tell(30, isBySea, isByAir);
+    return Next(6);
+}
+static void __fastcall ChooseUnits(EECPUnitSelector *, void *, EECPUnitSelectionGroup *units)
+{
+    EECPCombatStrategy *strategy = units->mStrategy;
+    S32 i;
+
+    Tell(31, units->mPlayer == sComputer, units->mEnemy == NULL ? -1 : (S32)units->mEnemy->mPlayerNumber);
+    Tell(strategy->mSize, strategy->mLeft, strategy->mUsesFavorites * 10 + strategy->mKind);
+    sTest->Put((U32)strategy->mRequirements.size());
+    for (i = 0; i < (S32)strategy->mRequirements.size(); i++)
+        Tell(strategy->mRequirements[i].mClassType, strategy->mRequirements[i].mKind,
+             strategy->mRequirements[i].mUnitClass);
+    // what it was given last time is still there, as in the game
+    for (i = Next(3); i > 0; i--)
+        units->mClasses.push_back(1 + Next(4));
+    for (i = Next(4); i > 0; i--)
+        units->mUnits.push_back(Next(kThings + 1));
+}
+static EEUnit *__fastcall UnitByNumber(void *, void *, U32 id)
+{
+    return id < (U32)kThings ? (EEUnit *)(EEComplexUnit *)sThings[id] : NULL;
+}
+static void __fastcall WatersBetween(EEAIContinentManager *, void *, U16 first, U16 second,
+                                     std::vector<U16> &continents, EEAIFOContinentScreenContinentsShareAdjacentID &screen)
+{
+    Tell(32, first, second);
+    Tell(screen.mFirst, screen.mSecond, screen.mUnknown8);
+    continents.clear();
+    for (S32 i = Next(3); i > 0; i--)
+        continents.push_back((U16)Next(5));
+}
+
+DIFFTEST(ComputerAsksForTransports, "EECPAttackGroup::FUN_0045656e")
+{
+    EECPASGTransport *(EECPAttackGroup::*ask)(EECPAttackSubGroup *);
+    static Made<EECPAttackGroup> sGroup;
+    static Made<EECPUnitManager> sUnits;
+    static Made<EETechTree> sTree;
+    EEUnitClass **classes;
+    S32 i;
+
+    t.Function(ask);
+    ReplaceGame(t);
+    t.Find("EEUnitClass::DAT_009418a0", classes);
+    ReplaceBoth(t, 0x48f8af, "EECPUnitManager::FUN_0048f8af", (void *)Airports);
+    ReplaceBoth(t, 0x46d0ef, "EECPCivilizationManager::FUN_0046d0ef", (void *)TransportNow);
+    ReplaceBoth(t, 0x46d327, "EECPCivilizationManager::FUN_0046d327", (void *)TransportFor);
+    ReplaceBoth(t, 0x494f0d, "EECPUnitSelector::FUN_00494f0d", (void *)ChooseUnits);
+    ReplaceBoth(t, 0x53b889, "RTSWorld::FUN_0053b889", (void *)UnitByNumber);
+    ReplaceBoth(t, 0x425a1c, "EEAIContinentManager::FUN_00425a1c", (void *)WatersBetween);
+    Replace(0x444d19, (void *)MadeFlying);
+    Replace(0x44f741, (void *)MadeFloating);
+    TakeVirtuals(sLandTable, 0x826ca8)[0x1f4 / 4] = (U32)Room;
+    TakeVirtuals(sSeaTable, 0x826f10);
+    TakeVirtuals(sFlyingTable, 0x826818)[8 / 4] = (U32)AsksForUnits;
+    TakeVirtuals(sFloatingTable, 0x8270f8)[8 / 4] = (U32)AsksForUnits;
+    TakeVirtuals(sCarrierTable, 0x826a18)[0x20 / 4] = (U32)Takes;
+    sGroup.Clear();
+    sUnits.Clear();
+    sTree.Clear();
+    while (t.Case(30000)) {
+        EECPAttackGroup *group;
+        EECPASGTransport *transport;
+
+        MakeSides(t);
+        group = MakeGroup(t, sGroup);
+        sCivilization->mUnits = sUnits;
+        sComputer->mTechTree = sTree;
+        sTree->mCurrentEpoch = t.Random(10, 13);
+        DAT_00917bc8.mWaterTileCount = t.Random(0, 3);
+        for (i = 1; i <= 4; i++) {
+            classes[i] = t.OneIn(8) ? NULL : (EEUnitClass *)sClasses[i];
+            sClasses[i]->mField_1b0 = t.Random(0, 5);
+        }
+        for (i = 0; i < kThings; i++)
+            sThings[i]->mUnitID = 5000 + i;
+        sLandPart.Clear();
+        *(U32 **)(EECPASGLand *)sLandPart = t.OneIn(9) ? sSeaTable + 1 : sLandTable + 1;
+        sLandPart->mUnknown1f8.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        sLandPart->mEmbark.SetXY(t.Random(0, 1) * t.Random(0, kSize - 1), t.Random(0, 1) * t.Random(0, kSize - 1));
+        sLandPart->mLand.SetXY(t.Random(0, 1) * t.Random(0, kSize - 1), t.Random(0, 1) * t.Random(0, kSize - 1));
+        transport = (group->*ask)((EECPASGLand *)sLandPart);
+        t.Put(transport != NULL);
+        t.Put(sLandPart->mUnknown248);
+        t.Put((U32)group->mSubGroups.size());
+        if (transport != NULL) {
+            EECPAttackSubGroup *last = group->mSubGroups[group->mSubGroups.size() - 1];
+
+            t.Put(last->mKind);
+            t.Put((S32)((char *)transport - (char *)last));
+            t.Put(last->GetReferenceCount());
+        }
+        for (i = 1; i <= 4; i++)
+            classes[i] = NULL;
+        group->mSubGroups.clear();
+        ForgetSides();
+    }
+}
+
+DIFFTEST(ContinentsShareWater, "EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075")
+{
+    typedef EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID Screen;
+    bool (Screen::*is)(U16);
+    static Made<Screen> sScreen;
+    static bool sConnected[kContinents * kContinents];
+
+    t.Function(is);
+    ReplaceGame(t);
+    while (t.Case(20000)) {
+        MakeSides(t);
+        sScreen.Clear();
+        sScreen->mFirst = (U16)t.Random(0, kContinents - 1);
+        sScreen->mSecond = (U16)t.Random(0, kContinents - 1);
+        for (S32 i = 0; i < kContinents * kContinents; i++)
+            sConnected[i] = t.OneIn(2);
+        DAT_00917bc8.mUnknownfc = sConnected;
+        DAT_00917bc8.mContinentCount = kContinents;
+        t.Put((sScreen->*is)((U16)t.Random(0, kContinents - 1)));
+        DAT_00917bc8.mUnknownfc = NULL;
+        ForgetSides();
+    }
+}
+
+// one of the constructors of what a group knows of a unit, by its address, with a unit or without
+template <S32 kAddress>
+struct MadeUnit {
+    static void *__fastcall With(void *made, void *, EEComplexUnit *unit, EECPAttackSubGroup *group)
+    {
+        Tell(33, kAddress, Number(unit));
+        sTest->Put(PartNumber(group));
+        return made;
+    }
+    static void *__fastcall Without(void *made, void *, EECPAttackSubGroup *group)
+    {
+        Tell(34, kAddress, PartNumber(group));
+        return made;
+    }
+};
+#define MADE_UNIT(with, without) \
+    Replace(with, (void *)MadeUnit<with>::With); \
+    Replace(without, (void *)MadeUnit<without>::Without)
+
+DIFFTEST(ComputerUnitOfGroup, "FUN_00455442")
+{
+    EECPAttackSubGroupUnit *(*make)(EEComplexUnit *, EECPAttackSubGroup *, S32);
+
+    t.Function(make);
+    ReplaceGame(t);
+    MADE_UNIT(0x461551, 0x461673);
+    MADE_UNIT(0x406abc, 0x406afb);
+    MADE_UNIT(0x406da8, 0x406de7);
+    MADE_UNIT(0x406e11, 0x406e50);
+    MADE_UNIT(0x40de61, 0x40dea0);
+    MADE_UNIT(0x40ddec, 0x40de2b);
+    MADE_UNIT(0x409a41, 0x409a80);
+    MADE_UNIT(0x4071b1, 0x4071f0);
+    MADE_UNIT(0x40bb62, 0x40bbb5);
+    MADE_UNIT(0x406ffb, 0x40703a);
+    MADE_UNIT(0x408a8c, 0x408acb);
+    MADE_UNIT(0x406f92, 0x406fd1);
+    while (t.Case(500)) {
+        MakeSides(t);
+        void *made = make(t.OneIn(2) ? NULL : (EEComplexUnit *)sThings[1], sParts[2], t.Random(-1, 13));
+
+        t.Put(made != NULL);
+        operator delete(made);
+        ForgetSides();
+    }
 }
 
 DIFFTEST(ComputerGuardsContinent, "EECPAttackCommander::FUN_00450e07")

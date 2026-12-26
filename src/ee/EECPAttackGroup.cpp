@@ -5,11 +5,16 @@
 #include "EEAIContinent.h"
 #include "EEAIContinentManager.h"
 #include "EEAIFOBestRegionToAttack.h"
+#include "EEAIFOContinentScreen.h"
 #include "EECPAttackCommander.h"
 #include "EECPAttackSubGroup.h"
 #include "EECPCombatManager.h"
+#include "EECPAttackSubGroupUnit.h"
+#include "EECPCivilizationManager.h"
 #include "EECPCombatStrategy.h"
 #include "EECPIntelligence.h"
+#include "EECPUnitManager.h"
+#include "EECPUnitRequirement.h"
 #include "EECPUnitSelectionGroup.h"
 #include "EECPUnitSelector.h"
 #include "EEComplexUnit.h"
@@ -26,6 +31,7 @@
 
 const float kNearGroup = 324.0f;        // a unit joins a group that's within 18 tiles (squared)
 
+const S32 kFlyingTransports = 11;       // the first epoch with helicopters
 const U32 kMostGuards = 10;             // units in a part that guards a continent
 
 // calls that take from what the compiler inlines in the rest of a function
@@ -619,6 +625,98 @@ void EECPAttackGroup::FUN_00455251(const EECPUnitSelectionGroup &units)
         mSubGroups.push_back(groups[i]);
 }
 
+EECPAttackSubGroupUnit *FUN_00455331(EEComplexUnit *unit, EECPAttackSubGroup *group, bool isLoaded)
+{
+    S32 kind = kSubGroupUnitAny;
+
+    if (!isLoaded && unit != NULL) {
+        EEUnitClass *unitClass = unit->mClass;
+
+        if (!unitClass->FUN_00404b37()) {
+            if (unitClass->mTerrain & kUnitOnWater) {
+                kind = unitClass->mField_224 != 15 ? kSubGroupUnitSea : kSubGroupUnitCarrier;
+                goto Found;
+            }
+            if (unitClass->mTerrain & kUnitInAir) {
+                if (unitClass->mUnknown61f && unitClass->mIsInSet38) {
+                    kind = kSubGroupUnitMechProphet;
+                    goto Found;
+                }
+                if (unitClass->FUN_006264ed())
+                    kind = kSubGroupUnitHelicopter;
+                else
+                    kind = unitClass->mField_224 == 14 ? kSubGroupUnitBomber : kSubGroupUnitFighter;
+                goto Found;
+            }
+            if (unitClass->mUnknown61f && unitClass->mField_224 != 27) {
+                if (unitClass->mIndex == kProphet) {
+                    kind = kSubGroupUnitProphet;
+                    goto Found;
+                }
+                if (unitClass->mIsInSet38) {
+                    kind = kSubGroupUnitMechProphet;
+                    goto Found;
+                }
+            }
+            if (unitClass->mClassType == kClassLandPriest || unitClass->mClassType == kClassNavalPriest
+                || unitClass->mClassType == kClassHelicopterPriest) {
+                if (unitClass->mIndex == kPriest) {
+                    kind = kSubGroupUnitPriest;
+                    goto Found;
+                }
+                if (unitClass->mIsInSet38) {
+                    kind = kSubGroupUnitMechPriest;
+                    goto Found;
+                }
+            }
+            if (unitClass->mField_224 == 27)
+                kind = kSubGroupUnitHero;
+        } else {
+            kind = kSubGroupUnitTransport;
+        }
+    Found:
+        return FUN_00455442(unit, group, kind);
+    }
+    return FUN_00455442(unit, group, kind);
+}
+
+EECPAttackSubGroupUnit *FUN_00455442(EEComplexUnit *unit, EECPAttackSubGroup *group, S32 kind)
+{
+    switch (kind) {
+    default:
+        if (unit != NULL)
+            return new EECPAttackSubGroupUnit(unit, group);
+        break;
+    case kSubGroupUnitAny:
+        if (unit != NULL)
+            return new EECPAttackSubGroupUnit(unit, group);
+        break;
+    case kSubGroupUnitBomber:
+        return unit != NULL ? new EECPASGUAirBomber(unit, group) : new EECPASGUAirBomber(group);
+    case kSubGroupUnitCarrier:
+        return unit != NULL ? new EECPASGUAircraftCarrier(unit, group) : new EECPASGUAircraftCarrier(group);
+    case kSubGroupUnitFighter:
+        return unit != NULL ? new EECPASGUAirFighter(unit, group) : new EECPASGUAirFighter(group);
+    case kSubGroupUnitTransport:
+        return unit != NULL ? new EECPASGUTransport(unit, group) : new EECPASGUTransport(group);
+    case kSubGroupUnitSea:
+        return unit != NULL ? new EECPASGUSea(unit, group) : new EECPASGUSea(group);
+    case kSubGroupUnitPriest:
+        return unit != NULL ? new EECPASGUPriest(unit, group) : new EECPASGUPriest(group);
+    case kSubGroupUnitMechPriest:
+        return unit != NULL ? new EECPASGUMechPriest(unit, group) : new EECPASGUMechPriest(group);
+    case kSubGroupUnitProphet:
+        return unit != NULL ? new EECPASGUProphet(unit, group) : new EECPASGUProphet(group);
+    case kSubGroupUnitHero:
+        return unit != NULL ? new EECPASGUHero(unit, group) : new EECPASGUHero(group);
+    case kSubGroupUnitMechProphet:
+        return unit != NULL ? new EECPASGUMechProphet(unit, group) : new EECPASGUMechProphet(group);
+    case kSubGroupUnitHelicopter:
+        return unit != NULL ? new EECPASGUHelicopter(unit, group) : new EECPASGUHelicopter(group);
+    }
+    return new EECPAttackSubGroupUnit(group);
+}
+
 void EECPAttackGroup::FUN_00455790(EECPAttackSubGroup *group)
 {
     std::vector<EECPAttackSubGroup *>::iterator at;
@@ -1049,6 +1147,171 @@ S32 EECPAttackGroup::FUN_00456d76(U32 major, U32 minor, FSFile &file)
     if (result == keseOK)
         result = file.Write(mIsDone);
     return result;
+}
+
+EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
+{
+    std::vector<U32> onLand;
+    std::vector<U16> waters;
+    EECPCombatStrategy strategy;
+    EECPUnitRequirement requirement;
+    EECPUnitSelectionGroup units;
+    EECPAttackSubGroup *made = NULL;
+    EECPASGTransport *transport = NULL;
+    EECPASGLand *land = dynamic_cast<EECPASGLand *>(group);
+    S32 onlyAir = 0;
+    S32 air = 0;
+    S32 sea = 0;
+    U16 water = 0;
+    S32 room = 0;
+    S32 perUnit;
+    S32 unitClass;
+    S32 i;
+
+    units.mPlayer = mCommander->mPlayer;
+    units.mEnemy = mTask.mPlayer;
+    if (land != NULL) {
+        EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(land->mUnknown1f8.GetX(), land->mUnknown1f8.Y());
+
+        land->Slot1F4(air, sea, onlyAir);
+        if (mCommander->mPlayer->mTechTree->GetCurrentEpoch() >= kFlyingTransports && onlyAir > 0) {
+            std::deque<EEComplexUnit *> *airports = mCommander->mPlayer->mCivilization->mUnits->FUN_0048f8af(kAirport);
+            bool canFly = airports != NULL && airports->size() != 0;
+
+            if (!canFly) {
+                unitClass = mCommander->mPlayer->mCivilization->FUN_0046d0ef();
+                if (unitClass != 0 && EEUnitClass::DAT_009418a0[unitClass] != NULL)
+                    canFly = (EEUnitClass::DAT_009418a0[unitClass]->mTerrain & kUnitInAir) != 0;
+            }
+            if (canFly) {
+                strategy.FUN_00473ca7();
+                unitClass = mCommander->mPlayer->mCivilization->FUN_0046d327(false, true);
+                if (unitClass != 0 && EEUnitClass::DAT_009418a0[unitClass] != NULL) {
+                    perUnit = EEUnitClass::DAT_009418a0[unitClass]->mField_1b0;
+                    if (perUnit > 0) {
+                        S32 count = (S32)URoundUp((float)onlyAir / perUnit);
+
+                        strategy.mSize = count;
+                        strategy.mLeft = count;
+                        strategy.mUsesFavorites = false;
+                        strategy.mKind = kStrategyAttack;
+                        requirement.Clear();
+                        requirement.mClassType = kClassHelicopterTransport;
+                        requirement.mKind = kUnitsSpecified;
+                        strategy.mRequirements.push_back(requirement);
+                        units.mStrategy = strategy.FUN_00473e71();
+                        mCommander->mPlayer->mCombatManager->mUnitSelector->FUN_00494f0d(&units);
+                        if (units.mClasses.size() > 0) {
+                            made = new EECPASGAirTransport(this, kSubGroupAirTransport);
+                            transport = dynamic_cast<EECPASGTransport *>(made);
+                            for (i = units.mClasses.size() - 1; i >= 0; i--) {
+                                EEUnitClass *chosen = EEUnitClass::DAT_009418a0[units.mClasses[i]];
+
+                                if (chosen != NULL)
+                                    room += chosen->mField_1b0;
+                            }
+                            // one more if there isn't room for all
+                            if (room > 0 && onlyAir > 0 && room < onlyAir && (float)room / onlyAir < 1.0f)
+                                units.mClasses.push_back(units.mClasses.front());
+                            for (i = units.mUnits.size() - 1; i >= 0; i--) {
+                                EEUnit *unit = EEWorld::DAT_00918300.GetUnit(units.mUnits[i]);
+
+                                if (unit != NULL && (unit->mClass->mTerrain & kUnitOnLand)) {
+                                    onLand.push_back(unit->GetUnitID());
+                                    units.mUnits.erase(units.mUnits.begin() + i);
+                                }
+                            }
+                            made->Slot8(units.mClasses, onLand, 0, 0);
+                            transport->TransportSlot20(dynamic_cast<EECPASGLand *>(group));
+                            mSubGroups.push_back(made);
+                        } else {
+                            land->mUnknown248 = true;
+                        }
+                    }
+                }
+            }
+        }
+        if (sea > 0 && (S32)DAT_00917bc8.mWaterTileCount > 0 && made == NULL
+            && (continent == NULL || continent->mKind != kContinentCliff)) {
+            strategy.FUN_00473ca7();
+            unitClass = mCommander->mPlayer->mCivilization->FUN_0046d327(true, false);
+            if (unitClass != 0 && EEUnitClass::DAT_009418a0[unitClass] != NULL) {
+                perUnit = EEUnitClass::DAT_009418a0[unitClass]->mField_1b0;
+                if (perUnit > 0) {
+                    strategy.FUN_00473ca7();
+
+                    S32 count = (S32)URoundUp((float)sea / perUnit);
+
+                    strategy.mSize = count;
+                    strategy.mLeft = count;
+                    strategy.mUsesFavorites = false;
+                    strategy.mKind = kStrategyAttack;
+                    requirement.Clear();
+                    requirement.mClassType = kClassNavalTransport;
+                    requirement.mKind = kUnitsSpecified;
+                    strategy.mRequirements.push_back(requirement);
+                    units.mStrategy = strategy.FUN_00473e71();
+                    mCommander->mPlayer->mCombatManager->mUnitSelector->FUN_00494f0d(&units);
+                    if (units.mClasses.size() > 0) {
+                        made = new EECPASGSeaTransport(this, kSubGroupSeaTransport);
+                        made->Reference();
+                        made->Dereference();
+                        transport = dynamic_cast<EECPASGTransport *>(made);
+                        for (i = units.mClasses.size() - 1; i >= 0; i--) {
+                            EEUnitClass *chosen = EEUnitClass::DAT_009418a0[units.mClasses[i]];
+
+                            if (chosen != NULL)
+                                room += chosen->mField_1b0;
+                        }
+                        if (room > 0 && sea > 0 && room < sea && (float)room / sea < 1.0f)
+                            units.mClasses.push_back(units.mClasses.front());
+                        // the water between where it goes aboard and where ashore
+                        if ((land->mEmbark.GetX() != 0 || land->mEmbark.GetY() != 0)
+                            && (land->mLand.GetX() != 0 || land->mLand.GetY() != 0)) {
+                            U16 from = DAT_00917bc8.FUN_00412f4c(land->mEmbark.GetX(), land->mEmbark.GetY());
+                            U16 to = DAT_00917bc8.FUN_00412f4c(land->mLand.GetX(), land->mLand.GetY());
+                            EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID screen(from, to);
+
+                            DAT_00917bc8.FUN_00425a1c(from, to, waters, screen);
+                            if (waters.size() > 0)
+                                water = waters[0];
+                        }
+                        for (i = units.mUnits.size() - 1; i >= 0; i--) {
+                            EEUnit *unit = EEWorld::DAT_00918300.GetUnit(units.mUnits[i]);
+
+                            if (unit != NULL && (unit->mClass->mTerrain & kUnitOnLand)) {
+                                onLand.push_back(unit->GetUnitID());
+                                units.mUnits.erase(units.mUnits.begin() + i);
+                            }
+                        }
+                        made->Slot8(units.mClasses, onLand, water, 0);
+                        transport->TransportSlot20(dynamic_cast<EECPASGLand *>(group));
+                        mSubGroups.push_back(made);
+                    }
+                }
+            }
+        }
+    }
+    return transport;
+}
+
+bool EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075(U16 continent)
+{
+    bool is;
+    U32 number = continent;
+
+    if (continent == mFirst || continent == mSecond)
+        return true;
+    is = false;
+
+    EEAIContinent *const &water = DAT_00917bc8.mContinents.begin()[number];
+
+    if (water != NULL && water->mKind == kContinentWater) {
+        is = DAT_00917bc8.IsConnected(mFirst, continent);
+        if (is)
+            is = DAT_00917bc8.IsConnected(mSecond, continent);
+    }
+    return is;
 }
 
 void EECPAttackGroup::FUN_00456e92(EECPAttackSubGroup *group)

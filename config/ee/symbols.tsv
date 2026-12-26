@@ -7,7 +7,29 @@
 00405cbb	func	??0EEAWonNet@@QAE@JPAVUITextLabel@@ABVUWideString@@1_N@Z	called for a new object in 004ca522, with a kind, a label, two texts and a flag; stores its vtable (classes.tsv)
 0040648f	func	?GetCurrentSelection@?$UIListBox@VEEUICWNGBLine@@@@QBEJAAK@Z	does what the export of lle for UIListBox<UWideString> does (lle:10014ab3), for the 32 bytes of this line; called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
 004064c5	func	?GetDisplayLine@?$UIListBox@VEEUICWNGBLine@@@@QBEKXZ	does what the export of lle for UIListBox<UWideString> does (lle:10014af0); called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
+00406abc	func	??0EECPASGUAirBomber@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 1
+00406afb	func	??0EECPASGUAirBomber@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+00406da8	func	??0EECPASGUAircraftCarrier@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 2
+00406de7	func	??0EECPASGUAircraftCarrier@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+00406e11	func	??0EECPASGUAirFighter@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 3
+00406e50	func	??0EECPASGUAirFighter@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+00406f92	func	??0EECPASGUHelicopter@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 11
+00406fd1	func	??0EECPASGUHelicopter@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+00406ffb	func	??0EECPASGUHero@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 9
+0040703a	func	??0EECPASGUHero@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+004071b1	func	??0EECPASGUMechPriest@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 7
+004071f0	func	??0EECPASGUMechPriest@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+00408a8c	func	??0EECPASGUMechProphet@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 10
+00408acb	func	??0EECPASGUMechProphet@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+00409a41	func	??0EECPASGUPriest@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 6
+00409a80	func	??0EECPASGUPriest@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+0040bb62	func	??0EECPASGUProphet@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 8
+0040bbb5	func	??0EECPASGUProphet@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
 0040cebd	func	?Instance@EECalamityManager@@SAPAV1@XZ	the condition of the check at 00600c6c names it; the class's one instance, new at 0040cec8
+0040ddec	func	??0EECPASGUSea@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 5
+0040de2b	func	??0EECPASGUSea@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
+0040de61	func	??0EECPASGUTransport@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 4
+0040dea0	func	??0EECPASGUTransport@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
 0040ec06	func	??0?$UMemoryPool@VEEDoppelganger@@@@QAE@XZ	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
 0040ec40	func	??0?$UMemoryPool@VEEComplexDoppelganger@@@@QAE@XZ	lle's pool, for the class 112 bytes long (its constructor 00406564); called by the manager of the doppelgangers
 0040ec7a	func	?Delete@?$UMemoryPool@VEEDoppelganger@@@@QAEXPAVEEDoppelganger@@@Z	lle's pool, for the class 16 bytes long (its constructor 005f3af8); called by the manager of the doppelgangers
@@ -102,6 +124,8 @@
 00457597	func	?resize@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXI@Z	the instance that 00455251 calls
 004575d5	func	?pop_front@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QAEXXZ	the instance that 004563d1 calls
 004578bc	func	?Tidy@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@AAEXXZ	the instance that  calls
+00461551	func	??0EECPAttackSubGroupUnit@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z	the constructor for a unit: stores the vtable of the RTTI's class; what 00455442 makes for kind 0
+00461673	func	??0EECPAttackSubGroupUnit@@QAE@PAVEECPAttackSubGroup@@@Z	the same without a unit, before it's loaded
 00465008	func	??RTownContinentSorter@@QAE_NABU?$pair@PAVEEAIContinent@@PAVEETown@@@std@@0@Z	the comparison of 004696b2
 00465082	func	??RChokePointSorter@@QAE_NPAVEEAIArea@@0@Z	the comparison of 0046988a
 00468ba7	func	?push_front@?$deque@U?$pair@KV?$U2DPoint@J@@@std@@V?$allocator@U?$pair@KV?$U2DPoint@J@@@std@@@2@@std@@QAEXABU?$pair@KV?$U2DPoint@J@@@2@@Z	the instance that 0046569c calls
