@@ -107,7 +107,7 @@ public:
     virtual void FUN_00628bc6();
     virtual void FUN_00628d98();
     virtual void FUN_005ea210(S32 x, S32 y);
-    virtual S32 FUN_0061648e();
+    virtual bool FUN_0061648e();
     virtual void FUN_005eb579(FILE *file, S32);
     virtual bool FUN_006167c7(EEUnit *other);
     virtual S32 FUN_00616808(U32 parts);

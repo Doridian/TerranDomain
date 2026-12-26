@@ -12,6 +12,7 @@
 #include "../../src/ee/EEGraphicObject.h"
 #include "../../src/ee/EETechTreeUpgrades.h"
 #include "../../src/ee/EEPathManager.h"
+#include "../../src/ee/EERenderObject.h"
 #include "../../src/ee/EEUnitSet.h"
 #include "../../src/ee/RTSMap.h"
 
@@ -96,3 +97,29 @@ void InstantiateAreaEdges(std::vector<RTSAreaEdge<S32> > &edges, const RTSAreaEd
     edges.insert(edges.end(), 1, edge);
 }
 template class std::deque<UnitDestination_004a41ab>;
+
+// what is drawn in a frame, by its texture, and the units that are seen
+typedef std::tree<EEUnit *, EEUnit *, std::less<EEUnit *>, std::allocator<EEUnit *> > UnitTree;
+template class std::tree<EEUnit *, EEUnit *, std::less<EEUnit *>, std::allocator<EEUnit *> >;
+void UnitTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+typedef std::pair<GETexture *const, RenderSimpleObject *> SimpleObjectPair;
+typedef std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> > SimpleObjectTree;
+// a multimap's: one more of the same key comes after the others
+std::pair<SimpleObjectTree::iterator, bool> SimpleObjectTree::insert(const SimpleObjectPair &value)
+{
+    Node *parent = mHead;
+    Node *node = mHead->mParent;
+    bool isLeft = true;
+    while (!node->mIsNil) {
+        parent = node;
+        isLeft = value.first < node->mValue.first;
+        node = isLeft ? node->mLeft : node->mRight;
+    }
+    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
+    ++mSize;
+    return std::pair<iterator, bool>(iterator(added), true);
+}
+template class std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> >;
+void SimpleObjectTree::iterator::Next() { mNode = std::TreeNext(mNode); }
+template class std::vector<RenderSimpleObject *>;
+template class std::vector<RenderPlacedBuilding>;

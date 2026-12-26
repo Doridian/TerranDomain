@@ -140,6 +140,21 @@ them in the unit** (`+0x178`, `+0x23c`, `+0x308`). Its class and graphic are
 pointers. `005044d7` finds the opacity: under construction, see-through by the
 option `00919448`, or fading near the top of the view.
 
+How they fade, the least of these counts:
+
+- With the option at 1, whatever a unit stands behind (slot `+0x40`), and at 2 every
+  class with the flag `+0x618`, is drawn at 0.35.
+- What is left of a unit goes from 1 to 0 while it rots away.
+- A cloaked unit has its own opacity (`+0x218`). An enemy's that one sees through is stretched
+  from between 0.6 and 1 to between 0 and 0.6.
+- Classes that say so (slot `+0x54`) fade in the front half of the view's depth, to nothing at
+  the near plane, unless there's no perspective.
+
+Trees vary by their id alone, so it's the same on every machine and in every frame: moved by
+an eighth of their size to one of nine places, one of eleven sizes (1 to 1.25), and somewhere
+else in the sway. The sway is no more than the fraction between the first two frames of the
+model. A tree between two others, on the tiles at two opposite corners of its own, has no shadow.
+
 `0050130d` sets up the frame: the clock, the light by the time of day
 (`00918e74`, between 17 entries of colours and directions, `008d2ac4` to
 `008d2ba8`), fades, the bars, and a copy of the camera's viewport (`00919470` to
@@ -224,12 +239,13 @@ What follows from it:
 
 What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`,
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
-and the render objects for effects, shadows on the ground, water and the interface. The
-rest, in parts of about 40 KB, has been read only as far as this page says:
+its choice of what is drawn with the lists of trees and of buildings being placed, and the
+render objects for effects, shadows on the ground, water and the interface. The rest, in
+parts of about 40 KB, has been read only as far as this page says:
 
 | Part | Range | KB | What |
 | --- | --- | --- | --- |
-| 1 | `004ff1c1`; in `EERenderObject` `005008b8`, `00501c29`, `00501dff`-`005035ad`, `00503b83`, `005044d7`; `00506ea0`-`00509a7b` with `00506851`, `00506e94` | 31 | the lists of units and trees, and `EEROTerrain`. First: whatever draws needs it, and frames between ticks begin here |
+| 1 | `004ff1c1`; in `EERenderObject` `00502622`, `005035ad`, `00503b83`; `00506ea0`-`00509a7b` with `00506851`, `00506e94` | 26 | the lists of units, and `EEROTerrain`. First: whatever draws needs it, and frames between ticks begin here |
 | 2 | `00509a7b`-`0050de4c`, `0050e403`-`0050fc0d`, `004d29bc`-`004d3715` | 28 | `EEROUnits` (`0050c1a2` alone is 6 KB), `EEUnitPicker`, and loading of an `EEGraphicObject`'s models |
 | 3 | `004f7e3a`-`004fec18` | 25 | the effects' bases, `EEEffectManager`, `EEGraphicalGoal*`. Before the effects themselves |
 | 4 | `004d8391`-`004e1bc7` | 38 | the flat effects |

@@ -447,7 +447,7 @@ DIFFTEST(ComplexUnitIsPassable, "EEComplexUnit::FUN_006167c7")
 
 DIFFTEST(ComplexUnitHasNeighbour, "EEComplexUnit::FUN_0061648e")
 {
-    S32 (EEComplexUnit::*look)();
+    bool (EEComplexUnit::*look)();
     static RTSTileUnit sNodes[6];
     static Made<EEComplexUnit> sOthers[6];
     static Made<EEUnitClass> sOtherClass;

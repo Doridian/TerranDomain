@@ -5,15 +5,22 @@
 #include "../lle/TMTimer.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UMath.h"
+#include "Class_0051ae6a.h"
+#include "EEComplexUnit.h"
+#include "EEDoppelganger.h"
+#include "EEGhostUnit.h"
 #include "EEGraphicObject.h"
 #include "EEGraphics.h"
 #include "EEMap.h"
+#include "EEPlayer.h"
 #include "EEUIManager.h"
 #include "EEUnitPicker.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
+#include <algorithm>
 #include <float.h>
+#include <string.h>
 
 // The world is shown between these lines of a screen of 1600 by 1200 units
 const float kViewLeft = 0.0f;
@@ -23,13 +30,22 @@ const float kViewBottom = 1085.0f;
 const float kRadiansPerDegree = 0.017453292f;
 const float kWaveSpeed = 0.8f;                      // in a second
 const float kUnknown82c2ec = 50.0f;
-const float kUnknown82c2f0 = 0.35f;
-const float kUnknown82c2f4 = 0.025f;
+const float kTransparentOpacity = 0.35f;            // by the option
+const float kScalePart = 0.025f;                    // trees have eleven sizes, by their ids
 const float kHighAmbientFactor = 0.6f;
 const float kHighSunFactor = 10.0f;
 const float kInverseFilmAspectRatio = 1.0f / 2.35f; // of cutscenes
 const float kFogStartPerStep = 4.0f;
 const float kFogStart = 4.0f;
+const float kTopPart = 0.5f;                        // of the view: what is higher fades
+const float kOpaque = 1.0f;
+const float kCloakedOpacity = 0.6f;                 // of an enemy that one sees through
+
+// (our name)
+inline bool IsVisible(const GEPhysicalModel &model, const GEViewport &viewport, bool isOrthographic)
+{
+    return model.Intersects(viewport, isOrthographic);
+}
 
 RenderLists EERenderObject::DAT_008d2cb8;
 EEEffect::List EERenderObject::DAT_008d2c78[kEffectListCount];
@@ -59,6 +75,9 @@ float EERenderObject::DAT_009128e4;
 bool EERenderObject::DAT_009128ec;
 bool EERenderObject::DAT_009128c8;
 GEBitmap *EERenderObject::DAT_009128c4;
+float EERenderObject::DAT_009128c0 = kOpaque - kCloakedOpacity;
+std::vector<U32> EERenderObject::DAT_008d2a90;
+U32 EERenderObject::DAT_009128e8;
 
 EERenderObject::EERenderObject()
 {
@@ -195,6 +214,95 @@ void EERenderObject::FUN_0050086f(U32 milliseconds)
         DAT_009128e0 = FLT_MAX;
     else
         DAT_009128e0 = 1.0f / milliseconds;
+}
+
+bool EERenderObject::FUN_005008b8(EEUnit *unit, RTSTile *tile, std::set<EEUnit *> &seen)
+{
+    GEPhysicalModel model;
+    GETransformation place(false);
+    GE3DPoint point;
+    GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
+    EEUnitClassUpgrade *upgrade = unit->mUpgrade;
+    EEComplexUnit *complexUnit = unit->mComplexUnit;
+    EEPlayer *player = EEWorld::DAT_00918300.GetOwnPlayer();
+    bool isSeen = true;
+    bool isFood = false;
+
+    if (unit->mResource == 2 && unit->mResourceAmount > 0 && complexUnit != NULL
+        && unit->mClass->mClassType != kClassLandCitizen && unit->mClass->mClassType != kClassNavalCitizen
+        && unit->mPlayer->mPlayerNumber == 0)
+        isFood = true;                      // nobody's, as an animal's
+    if ((tile->FUN_0044e46e(player) || isFood || DAT_0091986c) && upgrade->mField_e8 != 0.0f) {
+        if (!unit->mClass->mUnknown619 && unit->mClass->mIndex != kUnitPathPoint) {
+            if (DAT_008d2cb8.mUnitCount < kMaxRenderUnits
+                && !(complexUnit != NULL && complexUnit->GetState() == kStateDead)) {
+                if (unit->mClass->mField_194 > 1) {
+                    isSeen = false;
+                    if (seen.find(unit) == seen.end()) {
+                        isSeen = true;
+                        seen.insert(unit);
+                    }
+                }
+                if (isSeen) {
+                    if (complexUnit != NULL) {
+                        if (complexUnit->mClass->mClassType != kClassGate)
+                            isSeen = complexUnit->IsVisible(DAT_00919470, DAT_00919461);
+                        if (isSeen && !DAT_0091986c) {
+                            if (complexUnit->mClass->mIndex == kUnitPathPoint)
+                                isSeen = unit->mPlayer == player && FUN_00651420();
+                            else if (complexUnit->FUN_005f3487())
+                                isSeen = unit->mPlayer == player;
+                            else if (complexUnit->mClass->mIsInSet8a)
+                                isSeen = false;
+                        }
+                    } else {
+                        float half = unit->mClass->mField_194 * 0.5f;
+
+                        point.SetX(unit->mTileX + half);
+                        point.SetY(unit->mTileY + half);
+                        point.SetZ(mesh.GetMeshZ(point.GetX(), point.GetY()));
+                        place.SetOrientationYPR(DAT_00912540.mCameraYaw, 0.0f, 0.0f);
+                        place.SetPosition(point);
+                        place.SetElement(3, 0, 0.0f);
+                        place.SetElement(3, 1, 0.0f);
+                        place.SetElement(3, 2, 0.0f);
+                        place.SetElement(3, 3, 1.0f);
+                        model.SetModel(unit->FUN_006178fb()->GetModel(0));
+                        model.SetFrame(0);
+                        model.SetLocationAndScale(place, upgrade->mField_e8);
+                        isSeen = IsVisible(model, DAT_00919470, DAT_00919461);
+                        if (isSeen)
+                            isSeen = !unit->FUN_0046efcf() || unit->mPlayer == player;
+                    }
+                }
+            } else {
+                isSeen = false;
+            }
+        } else if (unit->mClass->mUnknown619 && DAT_008d2cb8.mSimpleCount < kMaxRenderSimpleObjects) {
+            S32 id = unit->mUnitID;
+            S32 size = unit->mClass->mField_194;
+            float half = size * 0.5f;
+
+            point.SetX((id % 3 - 1) * size * 0.125f + unit->mTileX + half);
+            point.SetY((id / 3 % 3 - 1) * size * 0.125f + unit->mTileY + half);
+            point.SetZ(mesh.GetMeshZ(point.GetX(), point.GetY()));
+            place.SetOrientationYPR(DAT_00912540.mCameraYaw, 0.0f, 0.0f);
+            place.SetPosition(point);
+            place.SetElement(3, 0, 0.0f);
+            place.SetElement(3, 1, 0.0f);
+            place.SetElement(3, 2, 0.0f);
+            place.SetElement(3, 3, 1.0f);
+            model.SetModel(unit->FUN_006178fb()->GetModel(0));
+            model.SetFrame(0);
+            model.SetLocationAndScale(place, upgrade->mField_e8);
+            isSeen = IsVisible(model, DAT_00919470, DAT_00919461);
+        } else {
+            isSeen = false;
+        }
+    } else {
+        isSeen = false;
+    }
+    return isSeen;
 }
 
 void EERenderObject::FUN_00500ce6(RenderSimpleObject *entries, U32 &count)
@@ -484,6 +592,213 @@ void EERenderObject::FUN_0050130d()
     DAT_009128ca = true;
 }
 
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+
+void EERenderObject::FUN_00501c29()
+{
+    RenderPlacedBuilding building;
+    U32 i;
+
+    EEWorld::DAT_00918300.mUnknownb18->Enter();
+    if (DAT_00941444) {
+        std::vector<EEGhostUnit *> &ghosts = EEWorld::DAT_00918300.mUnknown9c0;
+
+        // for the inliner's budget, which the original had spent by here
+        SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts);
+        ghosts.size();
+
+        for (i = 0; i < ghosts.size(); i++) {
+            EEGhostUnit *ghost = ghosts[i];
+
+            building.mGraphic = ghost->FUN_00506208();
+            building.mGraphic->FUN_004d29bc();
+            building.mFrame = ghost->mFrame;
+            building.mNextFrame = ghost->mFrame;
+            building.mFrameFraction = 0.0f;
+            building.mAnimation = ghost->mAnimation;
+            building.mUnknowne4 = NULL;
+            building.mUnknown145 = false;
+            building.mScale = ghost->FUN_00506227();
+            building.mUnknown144 = ghost->mCanBeThere;
+            building.mType = ghost->mClass->mClassType;
+            building.mSize = ghost->mClass->mField_194;
+            building.mPlayerColor = ghost->mPlayer->mColor;
+            building.mClass = ghost->mClass;
+            building.mType = ghost->mClass->mClassType;
+            building.mUnknown146 = false;
+            building.mUnknown147 = false;
+            building.mUnknown418 = ghost->mTileX;
+            building.mUnknown41c = ghost->mTileY;
+            memcpy(building.mUnknown388, ghost->mIsFree, sizeof(ghost->mIsFree));
+            memcpy(building.mUnknown148, ghost->mHeights, sizeof(ghost->mHeights));
+            building.mTransform = ghost->mLocation;
+            building.mTransform.SetZ(building.mTransform.GetZ() + 0.001f);
+            DAT_008d2cb8.mPlacedBuildings.push_back(building);
+        }
+    }
+    EEWorld::DAT_00918300.mUnknownb18->Leave();
+}
+
+void EERenderObject::FUN_00501dff(EEUnit *unit, RenderSimpleObject *object, RenderLists::SimpleMap &objects,
+                                  RenderFrame &frame)
+{
+    GEPhysicalModel model;                          // nothing uses it
+    GETransformation place(false);
+    EEPlayer *player = EEWorld::DAT_00918300.GetOwnPlayer();
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+    S32 id = unit->GetUnitID();
+    EEUnitClassUpgrade *upgrade = unit->GetUpgrade();
+    S32 size = unit->GetClass()->mField_194;
+    bool hasShadow;
+
+    object->mPosition.SetX((id % 3 - 1) * size * 0.125f + size * 0.5f + unit->mTileX);
+    object->mPosition.SetY((id / 3 % 3 - 1) * size * 0.125f + unit->GetClass()->mField_194 * 0.5f + unit->mTileY);
+    object->mPosition.SetZ(map->GetMeshZ(object->mPosition.GetX(), object->mPosition.GetY()));
+    place.SetOrientationYPR(frame.mCameraYaw, 0.0f, 0.0f);
+    place.SetPosition(object->mPosition);
+    place.SetElement(3, 0, 0.0f);
+    place.SetElement(3, 1, 0.0f);
+    place.SetElement(3, 2, 0.0f);
+    place.SetElement(3, 3, 1.0f);
+    if (frame.mCountsSounds)
+        DAT_009174e0.mUnknown4.FUN_00506249(unit);
+    object->mHealth = (float)unit->mHitPoints / upgrade->mHitPoints;
+    object->mUnknown38 = false;
+    object->mGraphic = unit->FUN_006178fb();
+    object->mGraphic->FUN_004d29bc();
+    object->mScale = upgrade->mField_e8;
+    object->mScale *= (S32)(unit->GetUnitID() % 11) * kScalePart + 1.0f;
+
+    S32 x = unit->mTileX;
+    S32 y = unit->mTileY;
+
+    hasShadow = !FUN_00502200(map->GetTile(x - 1, y - 1));
+    if (!hasShadow)
+        hasShadow = !FUN_00502200(map->GetTile(x + 1, y + 1));
+    if (!hasShadow) {
+        object->mUnknown18 = 0.0f;
+        object->mUnknown1c = 0.0f;
+    } else {
+        object->mUnknown18 = unit->GetClass()->mField_1f8;
+        object->mUnknown1c = unit->GetClass()->mField_1fc;
+    }
+    if (unit == player->mUnknown9d8
+        || (DAT_0091986c
+            && (unit->mUnknown29
+                || std::find(DAT_008d2a90.begin(), DAT_008d2a90.end(), unit->GetUnitID()) != DAT_008d2a90.end()))) {
+        object->mUnknown14 = unit->GetClass()->mField_1f4;
+        DAT_008d2cb8.mSelectedSimpleObjects.push_back(object);
+    }
+    object->mAnimation = 0;
+
+    U32 frameCount = object->mGraphic->GetModel(object->mAnimation)->GetFrameCount();
+
+    object->mFrame = 0;
+    object->mNextFrame = object->mFrame;
+    if (frameCount > 1) {
+        object->mFrame++;
+
+        S32 angle = (DAT_009128e8 + unit->GetUnitID() * 8) % 360 - 180;
+        float fraction = (UMSin(angle * kRadiansPerDegree) + 1.0f) * 0.5f;
+
+        if (fraction < 0.0f)
+            fraction = 0.0f;
+        else if (fraction > 1.0f)
+            fraction = 1.0f;
+        object->mFrameFraction = fraction;
+    } else {
+        object->mFrameFraction = 0.0f;
+    }
+    objects.insert(RenderLists::SimpleMap::value_type(object->mGraphic->mTextures[object->mAnimation], object));
+    EEUnitPicker::DAT_009125d8.FUN_0050f6e2(unit, place, object->mOpacity);
+    DAT_008d2cb8.mSimpleShadows.insert(RenderLists::SimpleMap::value_type(object->mGraphic->mOtherTexture, object));
+}
+
+bool EERenderObject::FUN_00502200(RTSTile *tile)
+{
+    bool result = false;
+
+    if (tile != NULL) {
+        for (RTSTUnitList *unit = tile->mFirstUnit; unit != NULL && !result; unit = unit->mNext)
+            result = ((EEUnit *)unit->mUnit)->GetClass()->mUnknown619;
+    }
+    return result;
+}
+
+void EERenderObject::FUN_00502224(EEDoppelganger *doppelganger, RenderSimpleObject *object, U32 &count,
+                                  RenderLists::SimpleMap &objects, U32 most, S32 x, S32 y, RenderFrame &frame)
+{
+    GEPhysicalModel model;
+    GETransformation place(false);
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+    S32 id = doppelganger->mUnit->mUnitID;
+    float scale = doppelganger->mUnit->mClass->mField_e8;
+    S32 size = doppelganger->mUnit->mClass->mField_194;
+    bool hasShadow;
+
+    object->mPosition.SetX((id % 3 - 1) * size * 0.125f + size * 0.5f + x);
+    object->mPosition.SetY((id / 3 % 3 - 1) * size * 0.125f + doppelganger->mUnit->mClass->mField_194 * 0.5f + y);
+    object->mPosition.SetZ(map->GetMeshZ(object->mPosition.GetX(), object->mPosition.GetY()));
+    place.SetOrientationYPR(frame.mCameraYaw, 0.0f, 0.0f);
+    place.SetPosition(object->mPosition);
+    place.SetElement(3, 0, 0.0f);
+    place.SetElement(3, 1, 0.0f);
+    place.SetElement(3, 2, 0.0f);
+    place.SetElement(3, 3, 1.0f);
+
+    U32 animation = doppelganger->FUN_00406a76();
+
+    model.SetModel(doppelganger->FUN_00406a92()->GetModel(animation));
+    model.SetFrame(0);
+    model.SetLocationAndScale(place, scale);
+    if (count < most && IsVisible(model, DAT_00919470, DAT_00919461)) {
+        S32 hitPoints = ((EEPlayer *)doppelganger->FUN_005f3b59())
+                            ->mUpgrades[doppelganger->mUnit->mClass->mIndex]->mHitPoints;
+
+        object->mScale = scale;
+        object->mHealth = (float)doppelganger->FUN_00406aaf() / hitPoints;
+        object->mUnknown38 = true;
+        object->mOpacity = 1.0f;
+        object->mScale = ((S32)(doppelganger->mUnit->mUnitID % 11) * kScalePart + 1.0f) * scale;
+        object->mGraphic = doppelganger->FUN_00406a92();
+        object->mGraphic->FUN_004d29bc();
+        hasShadow = !FUN_00502200(map->GetTile(x - 1, y - 1));
+        if (!hasShadow)
+            hasShadow = !FUN_00502200(map->GetTile(x + 1, y + 1));
+        if (!hasShadow) {
+            object->mUnknown18 = 0.0f;
+            object->mUnknown1c = 0.0f;
+        } else {
+            object->mUnknown18 = doppelganger->mUnit->mClass->mField_1f8;
+            object->mUnknown1c = doppelganger->mUnit->mClass->mField_1fc;
+        }
+        object->mAnimation = doppelganger->FUN_00406a76();
+        object->mFrame = doppelganger->FUN_00406a8e();
+        object->mNextFrame = object->mFrame;
+        if (object->mFrame + 1 < object->mGraphic->GetModel(object->mAnimation)->GetFrameCount()) {
+            object->mFrame++;
+
+            S32 angle = (DAT_009128e8 + doppelganger->mUnit->mUnitID * 8) % 360 - 180;
+            float fraction = (UMSin(angle * kRadiansPerDegree) + 1.0f) * 0.5f;
+
+            if (fraction < 0.0f)
+                fraction = 0.0f;
+            else if (fraction > 1.0f)
+                fraction = 1.0f;
+            object->mFrameFraction = fraction;
+        } else {
+            object->mFrameFraction = 0.0f;
+        }
+        if (frame.mCountsSounds)
+            DAT_009174e0.mUnknown4.FUN_00506249(doppelganger->mUnit);
+        objects.insert(RenderLists::SimpleMap::value_type(object->mGraphic->mTextures[0], object));
+        EEUnitPicker::DAT_009125d8.FUN_0050f6e2(doppelganger->mUnit, place, object->mOpacity);
+        DAT_008d2cb8.mSimpleShadows.insert(
+            RenderLists::SimpleMap::value_type(object->mGraphic->mOtherTexture, object));
+        count++;
+    }
+}
+
 void EERenderObject::FUN_00503a7f()
 {
     static U32 sLastTime = TMGetTime();
@@ -560,6 +875,99 @@ void EERenderObject::FUN_0050448b(U32 milliseconds)
         DAT_009128d8 = FLT_MAX;
     else
         DAT_009128d8 = 1.0f / milliseconds;
+}
+
+// (our name)
+inline void PlaceAt(GETransformation &place, S32 x, S32 y, float half)
+{
+    place.SetX(x + half);
+    place.SetY(y + half);
+}
+
+bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
+{
+    EEComplexUnit *complexUnit = unit->mComplexUnit;
+    bool isTransparent;
+
+    opacity = 1.0f;
+    isTransparent = false;
+    U32 transparency = DAT_00912540.mTransparency;
+
+    if (transparency == 1 && (unit->mClass->mField_3ae || (unit->mFlags & 0x10) == 0x10) && unit->FUN_0061648e()) {
+        isTransparent = true;
+        opacity = kTransparentOpacity;
+    } else if (transparency == 2 && unit->mClass->mField_3ae) {
+        isTransparent = true;
+        opacity = kTransparentOpacity;
+    } else if (complexUnit != NULL) {
+        if (complexUnit->GetState() != kStateUnitRotting) {
+            if (complexUnit->mUnknown339 && !DAT_0091986c) {
+                float value = complexUnit->mUnknown218;
+
+                opacity = value;
+                if (value < 1.0f)
+                    isTransparent = true;
+                if (EEWorld::DAT_00918300.GetOwnPlayer() != complexUnit->GetPlayer()
+                    && complexUnit->GetPlayer()->mIsEnemy[EEWorld::DAT_00918300.GetOwnPlayer()->mPlayerNumber] != 0
+                    && !((EEPlayer *)EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer])->mUnknown467) {
+                    value = (value - kCloakedOpacity) / DAT_009128c0 * kCloakedOpacity;
+                    opacity = value;
+                    if (value < 0.0f)
+                        opacity = 0.0f;
+                    else if (value > kCloakedOpacity)
+                        opacity = kCloakedOpacity;
+                }
+            } else {
+                opacity = 1.0f;
+            }
+        } else {
+            S32 time = unit->mClass->mField_1a8;
+
+            if (time != 0)
+                opacity = (float)unit->mComplexUnit->mRottingAwayTime / time;
+            else
+                opacity = 0.0f;
+        }
+    }
+    if (unit->mClass->Slot54() && !EEWorld::DAT_00918300.mUnknownba0 && !DAT_00919461) {
+        GE3DPoint center;
+        GE3DPoint seen;
+        S32 frame;
+        float scale;
+        GEModel *model;
+        float part = 1.0f / (DAT_00919470.GetRearClippingDistance() - DAT_00919470.GetFrontClippingDistance());
+        float top = part * kTopPart;
+
+        if (complexUnit != NULL) {
+            model = unit->FUN_006178fb()->GetModel(complexUnit->mAnimation);
+            scale = complexUnit->mModel.GetScale();
+            frame = complexUnit->mModel.GetFrame();
+            complexUnit->mModel.GetLocation().Apply(model->GetCenterPoint(), center);
+        } else {
+            GETransformation place;
+
+            PlaceAt(place, unit->mTileX, unit->mTileY, 0.5f);
+            place.SetZ(EEWorld::DAT_00918300.GetMap()->GetMeshZ(place.GetX(), place.GetY()));
+            model = unit->FUN_006178fb()->GetModel(0);
+            frame = 0;
+            scale = unit->mUpgrade->mField_e8;
+            place.Apply(model->GetCenterPoint(), center);
+        }
+        DAT_00919470.GetCameraInverse().Apply(center, seen);
+
+        float distance = (seen.GetY() - model->GetBoundingRadius(frame) * scale
+                          - DAT_00919470.GetFrontClippingDistance()) * part;
+
+        if (distance < top) {
+            distance /= top;
+            isTransparent = true;
+            if (distance < 0.0f)
+                distance = 0.0f;
+            if (distance < opacity)
+                opacity = distance;
+        }
+    }
+    return isTransparent;
 }
 
 void EERenderObject::FUN_005047b2()

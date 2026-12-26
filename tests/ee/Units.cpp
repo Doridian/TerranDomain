@@ -51,7 +51,7 @@ DIFFTEST(UnitTileOnLand, "EEUnit::FUN_00616a49")
 
 DIFFTEST(UnitHasNeighbour, "EEUnit::FUN_0061648e")
 {
-    S32 (EEUnit::*look)();
+    bool (EEUnit::*look)();
     EEUnit *(*make)();
     t.Function(look);
     t.Find("EEUnit::FUN_006167ab", make);

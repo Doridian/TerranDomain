@@ -923,7 +923,7 @@ void EEComplexUnit::FUN_005ea210(S32 x, S32 y)
         }                                                                                                    \
     }
 
-S32 EEComplexUnit::FUN_0061648e()
+bool EEComplexUnit::FUN_0061648e()
 {
     SPEND64(mBuildingQueue), SPEND64(mBuildingQueue);
     if (mUnknown346 && !IS_HIDDEN_HERE(this) && mTileX != kOffTheMap) {

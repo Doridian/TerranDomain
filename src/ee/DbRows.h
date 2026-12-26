@@ -808,7 +808,7 @@ struct DbObjectRow {
     unsigned char pad_1f1[3];
     float field_1f4;
     float field_1f8;
-    S32 field_1fc;
+    float field_1fc;
     float outerCollisionSphere;
     float innerCollisionSphere;
     bool field_208;

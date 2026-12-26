@@ -100,8 +100,12 @@
 004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
 004feec9	EEGraphics::FUN_00510144	read	registers: `this` is in edi and Sleep in esi in the original, the other way round in ours; otherwise the same instructions
+005008b8	EERenderObject::FUN_005008b8	tested	registers: whether it's food of nobody's is cleared first in ours, in an else in the original; and for a simple unit the class is read again and the first of two floats stored earlier
 005010a9	EERenderObject::FUN_005010a9	read	inlining: the original has the mesh's two accessors of visible rows inline and calls deque's operator== at the end of a list, ours the other way round, and with it other registers and stack; same calls, sums and tests in the same order. Run by every game that draws
 0050130d	EERenderObject::FUN_0050130d	tested	floating point registers: the original reads the milliseconds since the last frame from the stack each time, ours keeps them in a register, and the sums of two products are in another order; the same terms
+00501c29	EERenderObject::FUN_00501c29	tested	inlining: the original has the colour's operator= inline where ours calls the low-level engine's; and size() once more, for its value to be thrown away
+00501dff	EERenderObject::FUN_00501dff	tested	inlining: the original calls GETransformation::SetPosition, ours has it inline, and with it other registers and a smaller frame
+00502224	EERenderObject::FUN_00502224	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the player's upgrade, ours has them inline, and with it other registers and a smaller frame; two floats are copied through the FPU in the original
 00503a7f	EERenderObject::FUN_00503a7f	read	inlining: the original calls vector_iterator's operator+ for the screen's viewport, ours has it inline, and with it less stack. Run by every game that draws
 00506333	RenderLists::RenderLists	read	inlining: the original calls the constructor of map's base for each of the six maps, ours has it inline; the same fields. Run at the start, before the hook is there
 0050df0d	EEROUserInterface::FUN_005067d4	read	scheduling: the height is loaded one instruction later, twice. Run by every game that draws

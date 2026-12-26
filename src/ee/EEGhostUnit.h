@@ -37,6 +37,7 @@ public:
     float FUN_005f4c8b() const;         // half its size, rounded up
     void FUN_005f4db7(S32 animation);   // looks as at the start of an animation
     EEGraphicObject *FUN_00506208() const;      // its player's graphic of the class
+    float FUN_00506227() const;                 // and its player's scale of it
 
     GETransformation mLocation;                 // 4
     // the ground's height at the corners of its tiles, by x and then y

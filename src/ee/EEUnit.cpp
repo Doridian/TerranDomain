@@ -112,7 +112,7 @@ void EEUnit::FUN_006163f3(RTSUnit *other)
     RTSUnit::FUN_006163f3(other);
 }
 
-S32 EEUnit::FUN_0061648e()
+bool EEUnit::FUN_0061648e()
 {
     if (!EEWorld::DAT_00918300.mUnknownba0) {
         if (mUnknown44_5 == true) {

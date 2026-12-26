@@ -1906,6 +1906,7 @@
 00500379	EERenderObject::FUN_00500379	match	
 00500823	EERenderObject::FUN_00500823	match	
 0050086f	EERenderObject::FUN_0050086f	match	
+005008b8	EERenderObject::FUN_005008b8	equiv	
 00500ce6	EERenderObject::FUN_00500ce6	match	
 00500d10	EERenderObject::FUN_00500d10	match	
 00500db2	EERenderObject::FUN_00500db2	match	
@@ -1913,10 +1914,15 @@
 00500e88	RenderUnit::operator=	match	
 005010a9	EERenderObject::FUN_005010a9	equiv	
 0050130d	EERenderObject::FUN_0050130d	equiv	
+00501c29	EERenderObject::FUN_00501c29	equiv	
+00501dff	EERenderObject::FUN_00501dff	equiv	
+00502200	EERenderObject::FUN_00502200	match	
+00502224	EERenderObject::FUN_00502224	equiv	
 00503a7f	EERenderObject::FUN_00503a7f	equiv	
 005042fe	EERenderObject::FUN_005042fe	match	
 00504442	EERenderObject::FUN_00504442	match	
 0050448b	EERenderObject::FUN_0050448b	match	
+005044d7	EERenderObject::FUN_005044d7	match	
 005047b2	EERenderObject::FUN_005047b2	match	
 0050486a	EERenderObject::FUN_0050486a	match	
 00504881	EERenderObject::FUN_00504881	match	

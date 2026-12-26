@@ -64,5 +64,6 @@ void FUN_00667a8a(bool isBlinking);             // the button for the civilizati
 U32 FUN_00667d48();
 U32 FUN_00667d4e();
 U32 FUN_00667d54();
+bool FUN_00651420();                            // always false
 
 #endif

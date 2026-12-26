@@ -17,12 +17,16 @@
 #include "RTSRenderObject.h"
 
 #include <map>
+#include <set>
 #include <vector>
 
+class EEDoppelganger;
 class EEGraphicObject;
+class EEUnit;
 class EEUnitClass;
 class GEBitmap;
 class GETexture;
+class RTSTile;
 
 const U32 kMaxRenderUnits = 512;                    // more aren't drawn
 const U32 kMaxRenderSimpleObjects = 1536;
@@ -173,6 +177,17 @@ struct RenderLight {
 
 ASSERT_SIZE(RenderLight, 0x90);
 
+// What the lists of a frame are made with
+struct RenderFrame {
+    EEUnit *mUnitUnderMouse;                        // 0
+    float mCameraYaw;                               // 4 less 45 degrees: what always faces the camera has it
+    float mUnknown8;                                // 8 how many units fight, for the music
+    U32 mUnknownc;                                  // c the tick it's of
+    bool mCountsSounds;                             // 10 what is seen counts for the sounds around
+};
+
+ASSERT_SIZE(RenderFrame, 0x14);
+
 class EERenderObject : public RTSRenderObject {
 public:
     EERenderObject();
@@ -181,17 +196,26 @@ public:
     static void FUN_00500379();                     // makes the lists
     static void FUN_00500823(U32 milliseconds);     // moves the bars of a cutscene out in so long
     static void FUN_0050086f(U32 milliseconds);     // and in
+    // whether a unit on a tile is seen; one of several tiles only once
+    bool FUN_005008b8(EEUnit *unit, RTSTile *tile, std::set<EEUnit *> &seen);
     static void FUN_00500ce6(RenderSimpleObject *entries, U32 &count);      // clears them
     static void FUN_00500d10(RenderUnit *entries, U32 &count);              // and them
     static void FUN_00500db2();                     // and the buildings being placed
     static void FUN_005010a9();                     // lists the effects that can be seen
     void FUN_0050130d();                            // the time, the light and the view of this frame
+    void FUN_00501c29();                            // lists the building that is being placed
+    // list a tree or the like, and what's remembered of one
+    void FUN_00501dff(EEUnit *unit, RenderSimpleObject *object, RenderLists::SimpleMap &objects, RenderFrame &frame);
+    static bool FUN_00502200(RTSTile *tile);        // whether the last unit on a tile is such a one
+    void FUN_00502224(EEDoppelganger *doppelganger, RenderSimpleObject *object, U32 &count,
+                      RenderLists::SimpleMap &objects, U32 most, S32 x, S32 y, RenderFrame &frame);
     void FUN_00503a7f();                            // the ground that can be seen
     void FUN_00503b83();                            // lists the units
     static void FUN_005042fe();                     // frees the lists
     static void FUN_00504442(U32 milliseconds);     // fades the light in, in so long
     static void FUN_0050448b(U32 milliseconds);     // and out
     // sets the renderer's fog and light
+    bool FUN_005044d7(EEUnit *unit, float &opacity);   // how much of it is seen: whether not all
     static void FUN_005047b2();                     // fog, by the distance
     static void FUN_0050486a();                     // none
     static void FUN_00504881();                     // no light: what's drawn has its own colours
@@ -236,6 +260,9 @@ public:
     static bool DAT_009128ec;                       // they are to be cleared again
     static bool DAT_009128c8;                       // the lists are made
     static GEBitmap *DAT_009128c4;
+    static float DAT_009128c0;                      // 1 less the opacity of a cloaked unit that one sees through
+    static std::vector<U32> DAT_008d2a90;           // the units in the rectangle that is being drawn
+    static U32 DAT_009128e8;                        // how far the trees sway, in degrees
 };
 
 ASSERT_SIZE(EERenderObject, 4);

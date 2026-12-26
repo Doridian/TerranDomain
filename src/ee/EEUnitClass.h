@@ -372,7 +372,7 @@ public:
     float mLineOfSight;                         // 460  32 at most
     float mField_1f4;                           // 464
     float mField_1f8;                           // 468
-    S32 mField_1fc;                             // 46c
+    float mField_1fc;                           // 46c
     float mOuterCollisionSphere;                // 470
     float mInnerCollisionSphere;                // 474
     float mField_210;                           // 478  radians

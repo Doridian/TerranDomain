@@ -689,7 +689,7 @@ dbobjects	0x1f0	0x1f0	bool	fire_while_moving		"Fire While Moving", ee:5eb579
 dbobjects	0x1f1	0x1f1	pad[3]	pad_1f1		
 dbobjects	0x1f4	0x1f4	f32	field_1f4		
 dbobjects	0x1f8	0x1f8	f32	field_1f8		
-dbobjects	0x1fc	0x1fc	i32	field_1fc		
+dbobjects	0x1fc	0x1fc	f32	field_1fc		
 dbobjects	0x200	0x200	f32	outer_collision_sphere		"Outer Coll Sphere", ee:5eb579
 dbobjects	0x204	0x204	f32	inner_collision_sphere		"Inner Coll Sphere", ee:5eb579
 dbobjects	0x208	0x208	bool	field_208		

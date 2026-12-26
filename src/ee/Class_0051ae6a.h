@@ -4,10 +4,38 @@
 #ifndef EE_CLASS_0051AE6A_H
 #define EE_CLASS_0051AE6A_H
 
+#include "../common/StaticAssert.h"
+#include "../common/Types.h"
+#include "EEUnit.h"
+#include "EEUnitClass.h"
+
+class EEComplexUnit;
+
+// What of the things that sound a frame shows: how many of each kind (its class's name isn't
+// known)
+class Class_0051a4c5 {
+public:
+    void FUN_0051a4c5(EEComplexUnit *unit);
+    void FUN_0051a5d5(EEUnit *unit);            // one that's drawn as a tree is
+    void FUN_00506249(EEUnit *unit)
+    {
+        if (unit->GetClass()->mField_198 == 3)
+            FUN_0051a5d5(unit);
+    }
+
+    unsigned char mUnknown0[0x54];
+};
+
+ASSERT_SIZE(Class_0051a4c5, 0x54);
+
 class Class_0051ae6a {
 public:
     void FUN_0051ae6a(bool isOn);
     void FUN_0051af3c();                        // from the start again
+
+    unsigned char mUnknown0[4];
+    Class_0051a4c5 mUnknown4;                   // 4
+    S32 mUnknown58;                             // 58 how many frames since it counted
 };
 
 extern Class_0051ae6a DAT_009174e0;
