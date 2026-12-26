@@ -441,6 +441,7 @@ def main() -> int:
     ok = True
     known = match.equivalents(MOD.config / "equiv.tsv")
     passed: set[int] = set()
+    agreeing = 0            # more than passed when two share an address
     differing: set[int] = set()
     with ThreadPoolExecutor(args.jobs) as pool:
         for name, (code, text) in zip(tests, pool.map(run_test, tests)):
@@ -456,6 +457,7 @@ def main() -> int:
                 print("\n".join("          " + line for line in lines))
             else:
                 passed.add(f.original)
+                agreeing += 1
     if not args.names:
         if MOD.name == "lle":
             ok &= port_tables()
@@ -466,7 +468,7 @@ def main() -> int:
                 print(f"difftest: {address:08x} {e.name} is `{e.sure}` in equiv.tsv, but its test, or that it "
                       f"has none, says `{found}`")
         n = Counter(e.sure for e in known.values())
-        print(f"difftest: {MOD.name}: {len(passed)} of {len(tests)} tests agree; of {len(known)} equivalents: "
+        print(f"difftest: {MOD.name}: {agreeing} of {len(tests)} tests agree; of {len(known)} equivalents: "
               + ", ".join(f"{n[s]} {s}" for s in match.SURE))
     return 0 if ok else 1
 
