@@ -1,50 +1,73 @@
 // EEEffect: an effect, as smoke or an explosion, drawn by the graphics thread
-// (docs/GRAPHICS.md). It isn't decompiled yet: this is only what the render
-// objects need of it. "Empire Earth\Graphics Thread\".
+// (docs/GRAPHICS.md). Most are flat pictures that face the camera: EEEffect2D,
+// or models: EEEffect3D. "Empire Earth\Graphics Thread\EEEffect.cpp".
+//
+// Flat pictures aren't drawn one by one: those of one texture are collected,
+// up to 512 of them, and drawn together, in one of two ways: added to what is
+// behind them, or in front of it as opaque as they are.
 #ifndef EE_EEEFFECT_H
 #define EE_EEEFFECT_H
 
+#include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/URandom.h"
 #include "../lle/UReferenceCounter.h"
+#include "../lle/UString.h"
+#include "../lle/GE3DPoint.h"
 
 #include <deque>
 #include <map>
 
-class GE3DPoint;
+class EEGraphicEffect;
+class EEGraphicObject;
+class EEUnit;
+class FSFile;
+class GEColor;
+class GEModel;
+class GEPolygonArray;
 class GETexture;
+class GETransformation;
+class GEVertexArray;
+
+const S32 kEffectNotSeen = 10;                      // what FUN_004f8512 gives for one that isn't to be drawn (our name)
+const U32 kPicturesTogether = 512;                  // that are drawn at once
 
 class EEEffect : public UReferenceCounter {
 public:
     // those of one texture are drawn together (our name)
     typedef std::map<GETexture *, std::deque<EEEffect *> > List;
 
-    virtual S32 FUN_004f8dc6() = 0;
+    // flat pictures of one texture that wait to be drawn (our name)
+    struct Pictures {
+        GEVertexArray *mVertices;                   // four each
+        GETexture *mTexture;
+        float mAlphaReference;                      // the least that any of them needs
+        U32 mVertexCount;
+    };
+
+    EEEffect(EEUnit *unit, EEGraphicEffect *effect, U32 id, bool keepsUnit);
+    virtual ~EEEffect();
+    virtual void FUN_004f8dc6(bool used);           // references its graphics
     // before, and in place of, what EEROTerrain, EEROUnits and EEROWater draw
     virtual void Slot08() = 0;
     virtual void Slot0c() = 0;
     virtual void Slot10() = 0;
     virtual void Slot14() = 0;
     virtual void Slot18() = 0;                      // draws it, with the water
-    virtual void FUN_004f9a31() = 0;
-    virtual void FUN_004f9a02() = 0;
-    virtual S32 FUN_004f8512(List *lists) = 0;      // adds it to the lists it's drawn with; 0 when it did
-    virtual void FUN_004f8b6c() = 0;
+    virtual void FUN_004f9a31();                    // lets go of its graphics
+    virtual void FUN_004f9a02(EEUnit *unit, EEUnit *other);     // another in the place of a unit
+    virtual S32 FUN_004f8512(List *lists);          // adds it to the lists it's drawn with; 0 when it did
+    virtual void FUN_004f8b6c();                    // clears it, for the pool
     virtual void Slot2c() = 0;                      // copies what it needs from the world
     virtual void Slot30() = 0;
     virtual void FUN_004d84a5() = 0;                // the last reference is gone: back to the pool
-    virtual void FUN_004f8d38() = 0;
-    virtual void FUN_004f9733() = 0;
-    virtual void FUN_004f97bc() = 0;
-    virtual void FUN_004f9927() = 0;
-    virtual void FUN_004f984d() = 0;
+    virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);       // loads it
+    virtual S32 FUN_004f9733();            // after loading everything
+    virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);       // saves it
+    virtual void FUN_004f9927(const GETransformation &transformation);  // it's there now
+    virtual void FUN_004f984d(const GE3DPoint &location);
     virtual S32 Slot4c() = 0;                       // what became of it in this tick; 7: it's over
     virtual void FUN_004d84ab() = 0;
-
-    unsigned char mUnknown8[0x18];
-    U32 mUnknown20;                                 // 20 the number of the player it's for,
-    unsigned char mUnknown24[9];
-    unsigned char mUnknown2d;                       // 2d and whether only he sees it: 0 all do, 1 he does
-    bool mUnknown2e;                                // 2e true
 
     // drops a reference; the last one gives it back to its pool
     void FUN_004fcad3()
@@ -55,10 +78,69 @@ public:
             FUN_004d84a5();
     }
 
-    static void FUN_004f842f(GETexture *texture);   // starts to collect polygons with a texture
+    const GE3DPoint &FUN_004f8464() const;          // where its unit is
+    EEGraphicObject *FUN_004f8ca7() const;          // its graphic, or one at random of its set
+    void FUN_004f8cb7(EEUnit *unit, EEGraphicEffect *effect, bool keepsUnit);   // starts one from the pool
+    void FUN_004f8cf8(bool keepsUnit);              // the same, to be loaded
+    void FUN_004f8d0b();
+
+    static void FUN_004f83a7();                     // makes what the pictures are collected in
+    static void FUN_004f8b26();                     // and deletes it
+    static void FUN_004f8dbc();                     // makes the two planes
+    static void FUN_004f9a27();                     // and lets go of them
+    static void FUN_004f852a();
+    static void FUN_004f8827();
+    static void FUN_004f8bfb();
+    static void FUN_004f8c13();
+    static void FUN_004f842f(GETexture *texture);   // starts to collect pictures with a texture
     static void FUN_004f8c2b();                     // lets go of it
     static void FUN_004f9716();                     // draws what was collected
+    static void FUN_004f9569();                     // the one kind,
+    static void FUN_004f9658();                     // and the other
+    static float FUN_004f8dd9(const GE3DPoint &point, U32 fog);        // how much of it is left in the fog
+
+    // a picture that faces the camera, added to what is behind it
+    static void FUN_004f8e65(const GE3DPoint &location, const GEColor &color, float roll, float size, float opacity,
+                             float brightness, float alphaReference);
+    // one that lies on the ground
+    static void FUN_004f90d9(const GE3DPoint &location, const GEColor &color, float yaw, float size, float opacity,
+                             float brightness, float alphaReference);
+    // and one that faces the camera
+    static void FUN_004f931c(const GE3DPoint &location, const GEColor &color, float roll, float size, float opacity,
+                             float brightness, float alphaReference);
+
+    static float FUN_004f8c48(float low, float high);           // random numbers: not the world's, as each player
+    static S32 FUN_004f8c62(S32 low, S32 high);                 // sees others
+    static float FUN_004f8c9c();                                // 0 to 1
+
+    union {
+        EEUnit *mUnit;                              // 8  what it's at, referenced; NULL without
+        U32 mUnitID;                                //    while it's loaded, -1 without
+    };
+    EEGraphicEffect *mEffect;                       // c  referenced
+    U32 mUnknown10;                                 // 10
+    U32 mUnknown14;                                 // 14
+    U32 mID;                                        // 18 (our name)
+    U32 mUnknown1c;                                 // 1c
+    U32 mPlayer;                                    // 20 the number of the player it's for,
+    S32 mRegionX;                                   // 24 of the map's mEffectRegions, -1 for none
+    S32 mRegionY;                                   // 28
+    bool mKeepsUnit;                                // 2c stays with its unit when that becomes another (our name)
+    bool mUnknown2d;                                // 2d and whether only he sees it
+    bool mUnknown2e;                                // 2e true
+
+private:
+    static Pictures DAT_008d2618;                   // in front of what's behind them
+    static Pictures DAT_008d2628;                   // added to it
+    static URandomIntegers DAT_008d2638;
+    static UString DAT_008d2650;
+    static GEPolygonArray *DAT_008d2660;            // two triangles for each four vertices
+    static GEModel *DAT_008d2664;                   // squares of 1: flat,
+    static GEModel *DAT_008d2668;                   // and upright
+    static const U32 DAT_0082c15c;
 };
+
+ASSERT_SIZE(EEEffect, 0x30);
 
 // What isn't lit by the renderer's fog: how much of it is left in the fog, 1 to
 // 0, when fog is 1. It turns the renderer's fog off then, and leaves it off

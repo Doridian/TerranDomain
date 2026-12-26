@@ -27,6 +27,8 @@ public:
             mUnits.erase(found);
     }
 
+    void FUN_004ea4f2(const T &unit) { mUnits.push_back(unit); }
+
     std::vector<T> mUnits;
 };
 
@@ -134,6 +136,22 @@ public:
         return x < mWidth && y < mHeight ? &mRegions[mHeight * x + y] : NULL;
     }
     RTSRegion<T> *FUN_00414c3e(const U2DPoint<S32> &region) const { return GetUnits(region.GetX(), region.GetY()); }
+
+    // something comes to a region, and leaves it; nothing happens outside (our names)
+    void Add(const T &unit, U32 x, U32 y)
+    {
+        RTSRegion<T> *region = GetUnits(x, y);
+
+        if (region != NULL)
+            region->FUN_004ea4f2(unit);
+    }
+    void Remove(const T &unit, U32 x, U32 y)
+    {
+        RTSRegion<T> *region = GetUnits(x, y);
+
+        if (region != NULL)
+            region->FUN_00625c84(unit);
+    }
 
     RTSRegion<T> *mRegions;                     // 4
     S32 mTilesPerRegion;                        // 8  both ways

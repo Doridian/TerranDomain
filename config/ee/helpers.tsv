@@ -33,6 +33,7 @@
 ?FUN_005f284f@?$UMemoryPoolChunk@VEEComplexUnit@@@@QBEXAAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	005f284f	the second loop's operator[] calls the iterator's operator+ in the original, is inline in ours
 ?FUN_005f82b4@?$U2DRectangle@J@@QBE?AV?$U2DPoint@J@@ABV2@@Z	005f82b4	the corners' constructors, inline and called, and with them registers and stack slots; the same corners in the same order. The test of 005f70a3 runs it
 ?FUN_00625c84@?$RTSRegion@PAVEEComplexUnit@@@@QAEXABQAVEEComplexUnit@@@Z	00625c84	find is inline in the original, called in ours
+?FUN_00625c84@?$RTSRegion@PAVEEEffect@@@@QAEXABQAVEEEffect@@@Z	00625c84	find is inline in the original, called in ours
 ?Get@EECliffTerrainTable@@SAPAV1@K@Z	-	inline in the original
 ?GetContinent@EEAIContinentManager@@QAEPAVEEAIContinent@@G@Z	-	inline in the original
 ?GetCount@EETerrainTable@@SAKXZ	00513c0a	the same function for another table's rows (EETerrainTable's is inline there in the original)

@@ -68,6 +68,8 @@ public:
     float mField_d8;
     S32 mField_6c;                                  // which set of graphics
     S32 mField_70;
+    S32 GetIndex() const { return mIndex; }         // (our name)
+
     S32 mIndex;
     S32 mField_90;
     S32 mField_94;
