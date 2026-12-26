@@ -286,7 +286,7 @@ static EEUnitGoal *MakeGoal(Test &t, S32 i)
     EEUnitGoal *goal = (EEUnitGoal *)sGoals[i];
     memset(sGoals[i], 0, sizeof(sGoals[i]));
     *(void **)goal = sGoalSlots;
-    goal->mKind = kinds[t.Random(0, 7)];
+    goal->mKind = kinds[t.OneIn(3) ? 1 : t.OneIn(4) ? 3 : t.Random(0, 7)];
     goal->mUnknown1c = RandomBool(t);
     goal->mUnknown18 = t.Random(0, 3) * 500;
     if (goal->mKind == kGoalAttackUnit)
@@ -320,7 +320,7 @@ static EEComplexUnit *MakeAll(Test &t)
     *families = sFamilyRows;
     EEWorld::DAT_00918300.mUnknownb99 = t.OneIn(4);
     sPhysics->mRandom = URandom(t.Random(1, 100000));
-    sPhysics->mTime = t.Random(0, 4000);
+    sPhysics->mTime = RandomBool(t) ? t.Random(0, 4000) : t.Random(0, 8) * 500;
     static DbWorldRow sWorldRows[100];
     sWorldRows[78].field_0 = (float)t.Random(0, 4);
     ((DbWorldRow **)&world->mRows)[1] = sWorldRows;
@@ -464,6 +464,14 @@ DIFFTEST(UnitTriggers, "EEUnitClass::FUN_0061b677")
         EEComplexUnit *unit = MakeAll(t);
         S32 range = t.Random(0, 11);
         U32 trigger = t.Random(ranges[range][0], ranges[range][1]);
+        if (t.OneIn(4))                 // the two with the most to them
+            trigger = RandomBool(t) ? kTriggerObstacleDetected : kTriggerShouldIRetaliate;
+        if (trigger == kTriggerShouldIRetaliate && t.Random(0, 4) != 0) {
+            unit->mUnknown1dc = sThings[2];
+            sBehavior->mField_6e = true;
+            if (unit->mUnknown1ec != NULL)
+                unit->mUnknown1ec->mUnknown1c = false;
+        }
         t.Put(trigger);
         t.Put((sClasses[0]->*is)(unit, trigger));
         PutAll(unit);
