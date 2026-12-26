@@ -242,17 +242,53 @@ Ruled out:
 - **`GetLocaleInfoA`** (ee:007bc0b0, the code page) and `localtime`, `mktime`, `strftime`:
   the WON API's. The one other place, ee:00540939, makes the text of the date with `asctime`,
   whose format is the same everywhere, for ee:005404a1, which saves a game.
+- **The game's speed** (`EEWorld` +0xc0, ee:009183c0). ee:005476c1 is its only way into the length of a
+  tick, and five places write it, none from text:
+  - the world's constructor, 1;
+  - ee:0052eb72, the start of a game, from its `EEGameState` (+0x4dc). That is 1 (ee:005258b8), a row of
+    the database picked by the lobby's setting 0 to 3 (ee:005266b8; ee:00524ac7's copy takes 1 for
+    anything above), or four bytes of a saved game's or scenario's header (ee:0053fe75);
+  - ee:004b6bdc, the message `EEMGameSpeed`. Only ee:0064a2a3 makes one, for the keys, and stays between two
+    rows of the database. Whoever receives it checks nothing;
+  - ee:005ad53f, a trigger's effect: a tenth of (its number + 1);
+  - ee:005a1c46, the end of a cinematic: what it was before (ee:005a1d12).
 
-Still to look at:
+  The Art of Conquest has the same five, and the same eleven that read it (aoc:00930e00).
+- **Settings.** All that is read from the registry are whole numbers and strings (`URegistry` has nothing
+  else), and only the two `atof` above, in the chat's `goto`, make a decimal of a string.
+- **The units' scripts** have no numbers ([UNITAI.md](UNITAI.md)), and an animation's frame times are
+  whole numbers in a binary table.
+- **The clock alone.** It decides when ticks run, never how much a tick takes off a reload: `mTickMilliseconds`
+  is computed from the ticks a second that the server gave out. A clock that runs fast makes the whole
+  game fast, walking and building as well.
+- **The FPU's precision.** Reload times are whole milliseconds, taken off as whole numbers. The tick's
+  length, 1000 * speed / ticks a second, is one rounding of a float: with 24 bits it's the same
+  millisecond, or the next one if it was half way between two.
+- **The Art of Conquest** as a witness: `setlocale` twice (aoc:00677a3a, 006a63e4), `atof` twice, and the
+  same number of `sscanf`, `fscanf` and `strtod` as `ee`. If it has the bug, it has the same cause; nothing
+  was changed there that looks like a repair.
 
-- The game's speed. A tick's milliseconds come from it (ee:005476c1: the ticks a second,
-  divided by the speed), and reload times run down by them: a wrong speed would shorten
-  every reload. Where the speed is set hasn't been followed back through all its callers.
-- Whether a thread computes with another precision than the simulation's. The renderers
-  set the FPU's (dx7:10002879, 100028f2, dx7tnl:100028e9, 10002962), as does lle:1007df91.
-  This has nothing to do with the regional settings, as far as is known.
-- The clock. GOG's executable was patched to use `timeGetTime` (`src/lle/TMTimer.cpp`),
-  the disc's of 2001 used `QueryPerformanceCounter`. The player's game may have been the
-  other one, so a cause may no longer be in ours.
+Shown, from the code: a unit fires when its attack animation passes one frame (ee:0062405b), or at once on
+entering `kStateAttackEnemyUnit` or `kStateAttackLocation` if the animation begins with that frame (ee:0060ab08 and
+its like). **Neither looks at the reload time.** Only a trigger in the unit's script does, which lets it into the state again. So
+a unit fires without a pause if its script gets into the state again and again, if its reload time is 0, or if a tick is
+longer than the reload time. That last takes a speed above 100, at which everything else goes wrong as well.
+
+The scripts have two triggers for it. `Reloaded` (ee:0061b677) is true when the reload time has run out; 15
+scripts use it. `ReadyToFireAgain` is the same in a goal to attack a place (ee:0060ac49), but **the wrong way
+round in a goal to attack a unit** (ee:0060b5cb, at +0x174): true while the time is still full, so straight after
+a shot. Only `volcano.tai` uses it, in both games, and not with such a goal as far as is known, so
+it does nothing in the game as shipped. A changed script that used it would give exactly this bug, and a loose script
+wins over the archive's.
+
+Guesses, with nothing to show for them: that the player saw such a speed, or a random map whose decimals
+were lost (the row above), whose rules differ from what he expected; or that a program between the
+game and Windows did it, as GOG's `ddraw.dll` does today.
+
+Still to look at, none of it possible here:
+
+- The clock of 2001. GOG's executable was patched to use `timeGetTime` (`src/lle/TMTimer.cpp`), the disc's
+  used `QueryPerformanceCounter`, so the player's game may not have been ours.
 - The original on a real Windows with such a setting: here only Wine was used, whose C
-  library doesn't take the user's decimal symbol.
+  library doesn't take the user's decimal symbol. If it's seen there, note `EEWorld` +0xc0, and the unit's
+  +0x2a0 and its upgrade's +0x138 (reload times, ms).
