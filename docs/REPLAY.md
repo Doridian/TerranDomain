@@ -95,8 +95,17 @@ buildings too, and `CheatCode 11 1` gives 100,000 of everything, so a few second
 play have what would take an hour to build. To find a unit's id, `play --dump TICK-TICK:FILE`:
 a unit's line has its id, +0x1c and +0x20 its tile, +0x2c its kind; trees and mines are in the dump too, though they have no tick.
 
-`orders-land`, `orders-air` and `orders-magic` are made so: they give nearly every order there is
-for a selection, on the map of one seed.
+`orders-land`, `orders-air`, `orders-magic` and `orders-sea` are made so: they give nearly every
+order there is for a selection, and each saves the game and loads it again a few times while
+those orders are under way. Mind:
+
+- A unit's id depends on everything made before it, so a new unit goes last, or every id is looked up again.
+- Orders that name a unit which isn't there, and a few for the wrong kind of unit, crash the original
+  ([BUGS.md](BUGS.md)).
+- `HackANewUnit` doesn't ask whether the place is on the map. A building on its outermost
+  diagonal gets a random height, another in every process.
+- One machine isn't enough to see that a recording always goes the same: that height was the same in every run
+  here, and another on a second machine.
 
 ### Saving and loading
 
@@ -129,11 +138,17 @@ With these pinned, the original does the same as itself: 40,000 ticks of `skirmi
 Drawing and real time make no difference either, in the 4,736 ticks of `orders` that
 were played live. (`--draw` shows little: at full speed only a few frames are drawn.)
 
+Open: `orders-air` differed once, in the units after tick 2979, in some 240 plays with our functions
+and without. It's not known which of the two was the odd one.
+
 ## The state of it
 
-December 2026, Wine Staging 11.23: all ten recordings, 285,000 ticks or over three hours of
-play, are the same with our 2,615 functions and without. 1,005 of them were called
-by at least one; the rest aren't tested by this.
+December 2026, Wine Staging 11.23: all 14 recordings, 324,000 ticks or three and a half hours of
+play, are the same with our 5,573 functions and without. 2,879 of them were called
+by at least one, 486 only by the four written by hand; the rest aren't tested by this. The
+`Execute`s of ours that none calls are for the lobby and the network: `Chat`, `CivUpgradesPurchased`,
+`CivUpgradesRequested`, `FullGameOptions`, `GameOptions`, `GameRestarting`, `GameSpeed`, `LagStatus`
+and `PlayerInformation`.
 
 `GEVector::Normalize` made wrong on purpose by one part in a million: caught after tick 1,
 as the map itself comes out differently, and named out of 349 suspects in five rounds,
@@ -150,7 +165,7 @@ two of ours together, it says so and lists what was left.
 | the real game | 25 ticks a second at these settings, 43 at the default ones |
 | a replay | 1,400 (`germans`) to 6,800 (`learning`) a second, on one core |
 | starting | 25 to 50 s, most of it Wine's session and the game's loading |
-| `make replay` with `JOBS=4` | 3 min 44 s for all ten, the build included, both ways |
+| `make replay` with `JOBS=4` | 3 min 44 s for the first ten, the build included, both ways |
 
 Waiting is what limits the original: the server grants a CT's ticks only as they fall due.
 Without that, it's the simulation itself. So starts cost more than ticks, and long

@@ -161,13 +161,13 @@ missing or dead is checked unless the table says otherwise.
 | 0x83 | `SavedGroupCreate` | P | u8 group | The selection as a numbered group | The number |
 | 0x84 | `SavedGroupSelect` | P | u8 group, bool is centering | Selects a numbered group | The number |
 | 0x85 | `CheatCode` | P | s32 cheat, s32 argument | A cheat, if the game allows them (ee:00520339) |  |
-| 0x86 | `BuildGate` | P | 2 f32 point, s32 technology, s32 direction, s32 player | A wall's five parts around a point become a gate | The player, and that he is the sender |
+| 0x86 | `BuildGate` | P | 2 f32 point, s32 technology, s32 direction, s32 player | A wall's five parts around a point become a gate | The player, and that he is the sender; that the five parts are there |
 | 0x87 | `ClearAirportCommands` | P |  | The selected airports, carriers and aircraft forget their orders |  |
 | 0x88 | `EnterShiftMode` | P | s32 +0x10 | The player holds the key that queues orders |  |
 | 0x89 | `ExitShiftMode` | P | s32 +0x10 | And no longer |  |
 | 0x8a | `StopActiveGroup` | P |  | The selected units stop |  |
 | 0x8b | `RemoveImprovement` | P | u32 unit ID, s32 improvement | Takes back an improvement that's still to be paid |  |
-| 0x8c | `LockUnlock` | P | bool is locked | Locks the selected gates |  |
+| 0x8c | `LockUnlock` | P | bool is locked | Locks the selected gates | That they are gates |
 | 0x8d | `ChangeSelectedUnitCollisionSphere` | D | bool is growing | Makes all units of the selected one's kind bigger or smaller | The sender |
 | 0x8e | `IncrementRallyTimer` | P | u8 flight | The selected airports' flights start a minute later |  |
 | 0x8f | `SmartFarmers` | P | u32 unit ID, bool is queued | The selected citizens spread over the farms around a building |  |
