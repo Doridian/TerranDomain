@@ -117,7 +117,7 @@ They need classes that nobody has decompiled:
 | --- | --- |
 | loading the media | graphics `004d29bc`, `004d1ad4`, `004d2ed8`, `004d2f81`, `004d33c5`; terrain `004d579a`, `004d586f`, `004d5a54`, `004d5acb`; terrain colours `004d50bb`; buttons `004cfe6b`, `004cff8b`, `004d016b`, `004d036e`; model points `004d3c73`, `004d4d8e` |
 | tables of managers | civilizations `00669292`, calamities `004a8b09`, unit sets `0052c0a3`, area effects `0066396a`, ambient sounds `0051a74e` |
-| rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c`, effects `005ba072` ff., tech tree `005bb475`, `005bb8c5`, `005bb959`, `005bbc04`, `005bbd39` |
+| rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c`, effects of events `005ba072` ff. |
 
 ## The messages
 
