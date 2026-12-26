@@ -21,7 +21,12 @@ public:
     static U32 FUN_00525763() { return DAT_008cf528.size(); }
     static EEGameVariant *Get(U32 index) { return DAT_008cf528[index]; }
     float FUN_0040f834(S32 unitClass) const;    // what a class's hit points are more by, 0 without
+    float GetField_c0() const { return mField_c0; }
     float GetField_c4() const { return mField_c4; }
+    float GetField_d0() const { return mField_d0; }
+    float GetField_d4() const { return mField_d4; }
+    float GetField_d8() const { return mField_d8; }
+    S32 GetField_dc() const { return mField_dc; }
     static float GetShare(U32 unitClass) { return Get(DAT_009187f8)->FUN_0040f834(unitClass); }    // (our name)
 
 private:
@@ -36,11 +41,11 @@ private:
     float mField_ac;
     float mField_b4;
     float mField_bc;
-    float mField_c0;
+    float mField_c0;                    // epochs cost so many times as much
     float mField_c4;
-    float mField_d0;
-    float mField_d4;
-    float mField_d8;
+    float mField_d0;                    // and the first after the start
+    float mField_d4;                    // the second
+    float mField_d8;                    // what's of the set mField_dc
     float mField_e0;
     S32 mField_70;
     S32 mField_78;

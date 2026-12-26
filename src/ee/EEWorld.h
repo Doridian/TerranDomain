@@ -12,6 +12,7 @@
 #include "EECameraControl.h"
 #include "EEEffectManager.h"
 #include "EEGameOptions.h"
+#include "EEGameVariant.h"
 #include "EEInfluenceTable.h"
 #include "EEMap.h"
 #include "EEPlayer.h"
@@ -239,6 +240,7 @@ public:
     void FUN_0052e2b7(unsigned char result, U32 player);        // a player is out of the game, or has won: 1
     void FUN_005248d4();
     void FUN_0052d062(EEGhostUnit *ghost);                      // one more picture of a building to place
+    EEGameVariant *FUN_005be772() const { return EEGameVariant::Get(mOptions.mGameVariant); }   // the one that's played
     void FUN_0052d075(const EETeam &team);                      // a team more, with those it's allied with
     void FUN_0052d27f(U32 player, U32 other);                   // these two are a team now
     void FUN_0052d3fe();                                        // allies' wonders let players have more units

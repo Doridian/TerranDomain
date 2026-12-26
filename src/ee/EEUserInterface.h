@@ -19,6 +19,7 @@ public:
     void FUN_00661e91(const GEColor &color, const UWideString &name, const UWideString &text, U32 time, S32);
     void FUN_0066192f(EEAction *action);
     void FUN_00661b3f();
+    void FUN_00661b54();                                        // the epoch changed
     void FUN_00661c5e(bool isPaused);
     void FUN_00661c8e();                                        // start loading
     void FUN_00661f79(const UWideString &text, S32);            // a line of the game's messages

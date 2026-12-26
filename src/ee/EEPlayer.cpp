@@ -1520,7 +1520,7 @@ void EEPlayer::FUN_00557182()
             mUpgrades[j] = NULL;
     }
     mTechTree = new EETechTree;
-    mTechTree->FUN_005bc9b1(&DAT_00917de8);
+    *mTechTree = DAT_00917de8;
     for (i = 0; i < 2; i++)
         mAirTrafficControls[i] = new EEAirTrafficControl(this);
     mUnknowna34 = 1.0f;
@@ -2097,7 +2097,7 @@ bool EEPlayer::FUN_0055a5cc(U32 unitClass)
 
 void EEPlayer::FUN_0055a736()
 {
-    mTechTree->FUN_005bc9b1(&DAT_00917de8);
+    *mTechTree = DAT_00917de8;
     mTechTree->FUN_005bd4e4(mPlayerNumber);
     mTechTree->FUN_005bc93e(this);
     mUnknownb40 = false;
@@ -2749,7 +2749,7 @@ S32 EEPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         if (result == keseOK) {
             if (isThere) {
                 mTechTree = new EETechTree;
-                mTechTree->FUN_005bc9b1(&DAT_00917de8);
+                *mTechTree = DAT_00917de8;
                 mTechTree->FUN_005bd4e4(mPlayerNumber);
                 mTechTree->FUN_005bc93e(this);
                 result = mTechTree->FUN_005bc1f2(0, minor, file);
@@ -2919,7 +2919,7 @@ S32 EEPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         if (result == keseOK) {
             if (isThere) {
                 mTechTree = new EETechTree;
-                mTechTree->FUN_005bc9b1(&DAT_00917de8);
+                *mTechTree = DAT_00917de8;
                 mTechTree->FUN_005bd4e4(mPlayerNumber);
                 mTechTree->FUN_005bc93e(this);
                 result = mTechTree->FUN_005bc1f2(0, minor, file);
@@ -3100,7 +3100,7 @@ S32 EEPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
         if (result == keseOK) {
             if (isThere) {
                 mTechTree = new EETechTree;
-                mTechTree->FUN_005bc9b1(&DAT_00917de8);
+                *mTechTree = DAT_00917de8;
                 mTechTree->FUN_005bd4e4(mPlayerNumber);
                 mTechTree->FUN_005bc93e(this);
                 result = mTechTree->FUN_005bc1f2(major, minor, file);
@@ -3350,7 +3350,7 @@ S32 EEPlayer::FUN_0055fd9b(U32 major, U32 minor)
 void EEPlayer::FUN_0055a781(bool unknown1)
 {
     std::vector<S32> objects;
-    std::vector<U32> ids;
+    std::vector<S32> ids;
     S32 start = mTechTree->GetStartEpoch();
     S32 end = mTechTree->GetEndEpoch();
     FSMemoryFile file;

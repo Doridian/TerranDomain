@@ -194,13 +194,16 @@
 005bb3a8	func	??_GEETechTree@@UAEPAXI@Z	slot 0 of its vtable 00830808: the deleting destructor VC6 makes
 005bb3c4	func	EETechTree::~EETechTree	stores the class's vtable 00830808, called by its deleting destructor 005bb3a8
 005bb41b	func	EETechTree::Create	reads dbtechtree.dat (00536364); named as the same loader of lle, UIBackgroundTable::Create
+005bc9b1	func	??4EETechTree@@QAEAAV0@ABV0@@Z	copies the epochs one by one with 005bdff7; returns itself
 005bd54e	func	EETechTreeEpoch::EETechTreeEpoch	stores the class's vtable 00830838 in a new object (classes.tsv)
 005bd594	func	??_GEETechTreeEpoch@@UAEPAXI@Z	slot 0 of its vtable 00830838: the deleting destructor VC6 makes
 005bd5b0	func	EETechTreeEpoch::~EETechTreeEpoch	stores the class's vtable 00830838, called by its deleting destructor 005bd594
 005bd6a8	func	EETechTreeEpoch::Load	reads an epoch of dbtechtree.dat; named as the FSFile readers of lle
+005bdff7	func	??4EETechTreeEpoch@@QAEAAV0@ABV0@@Z	copies each field and the technologies with 005bf6b3; returns itself
 005be640	func	??_GEETechTreeNode@@UAEPAXI@Z	slot 0 of its vtable 0083085c: the deleting destructor VC6 makes
 005be7b3	func	EETechTreeNode::~EETechTreeNode	stores the class's vtable 0083085c, called by its deleting destructor 005be640
 005bec77	func	EETechTreeNode::Load	reads a technology of dbtechtree.dat; named as the FSFile readers of lle
+005bf6b3	func	??4EETechTreeNode@@QAEAAV0@ABV0@@Z	vector<EETechTreeNode>'s copying uses it; does nothing for itself; returns itself
 005c2a2f	func	??0EEMInGameChat@@QAE@ABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments

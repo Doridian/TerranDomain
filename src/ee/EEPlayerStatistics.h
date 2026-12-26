@@ -16,12 +16,15 @@ const U32 kStatisticCount = 31;
 
 // What the statistics count, as far as it's known.
 enum {
+    kStatisticEpoch = 12,
     kStatisticMilitary = 13,            // units that move, by FUN_0055dd66
     kStatisticCitizens = 14,
     kStatisticHeroes = 15,              // units of family 8
     kStatisticWonders = 16,
     kStatisticTributePaid = 17,
     kStatisticTributeReceived = 18,
+    kStatisticTechnologies = 19,
+    kStatisticTechnologiesReady = 22,   // that could be researched
     kStatisticTilesSeen = 24
 };
 

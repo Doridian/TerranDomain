@@ -136,7 +136,10 @@
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
 0055f255	EEPPlayerEventList::FUN_0055f255	read	the small map's flag is set after both coordinates in the original, between them in ours
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
-005bbb15	EETechTree::FUN_005bbb15	tested	two stores of the constant 14, to the loop's counter and to the weight, in the other order
+005bbd39	EETechTree::FUN_005bbd39	read	the inliner's budget: the fourth of the seven size() is inline in the original, a call in ours
+005bdae1	EETechTreeEpoch::FUN_005bf168	read	the node's address is computed before its mData is loaded, not after
+005be8b4	EETechTreeNode::FUN_005be8b4	read	the amount is in ecx and mData in eax, the other way round in ours
+005bf6b3	EETechTreeNode::operator=	read	assigning to itself leaves by the common end, in ours by a copy of it
 005db641	EEActiveGroup::FUN_005db641	tested	register allocation in a function of 6 KB: the calls and their order are the same, the order for a unit stays in edi where the original keeps it on the stack too, and with that most places on the stack differ
 005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
 005dd463	EEActiveGroup::FUN_005dd463	read	inlining: the original calls vector's begin() and vector_iterator's operator+ for the second queue of an order to explore, heal or patrol, and the getter of who is healed, ours has some of them inline

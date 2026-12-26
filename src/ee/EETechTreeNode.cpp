@@ -2,10 +2,26 @@
 
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
+#include "../lle/UResourceFile.h"
+#include "../lle/UWideString.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
+#include "EEAEManager.h"
 #include "EEButtonObject.h"
+#include "EEEvent.h"
+#include "EEGameVariant.h"
+#include "EEGraphicObject.h"
 #include "EEPlayer.h"
+#include "EESoundObject.h"
+#include "EEUnitSet.h"
+#include "EEWorld.h"
+#include "EEWorldTable.h"
+#include "EmpireEarth.h"
+
+#include <algorithm>
+#include <stdlib.h>
+#include <string.h>
+#include <windows.h>
 
 EETechTreeNode::EETechTreeNode()
     : mData(NULL), mTree(NULL), mButton(NULL), mEpoch(0), mToEpoch(kEpochCount - 1), mUnknown1d(true),
@@ -123,14 +139,381 @@ S32 EETechTreeNode::Load(FSFileSpec &file, EETechTree *tree)
         mIsObsoleteInEditor = true;
     mEpoch = TechEpoch(mData->mId);
     mButton = EEButtonObject::FUN_005bb037(row.button);
-    mUnmet = 0;
+    mMet = 0;
     if (mData->mField_9c == 0)
-        mUnmet = 2;
+        mMet = 2;
     if (mData->mField_a0 == 0)
-        mUnmet |= 4;
+        mMet |= 4;
     if (mData->mField_a4 == 0)
-        mUnmet |= 8;
+        mMet |= 8;
     if (mData->mField_a8 == 0)
-        mUnmet |= 16;
+        mMet |= 16;
     return result;
+}
+
+#define LESS_INLINING mData->mObjects.size()
+
+S32 EETechTreeNode::FUN_005be8b4(S32 cost, U32 object, float factor)
+{
+    EEPlayer *player = mTree->FUN_005bc148();
+    std::map<U32, S32 *>::iterator i;
+
+    i = mData->mCostsAfter.find(object);
+    S32 amount = i != mData->mCostsAfter.end() ? i->second[cost] : mData->mCosts[cost];
+
+    if (mData->mMakesObject) {
+        EEUnitClassUpgrade *upgrade = player->GetUpgrade(mData->mObject);
+        if (mData->mKind == kTechWonder && mEpoch != 0)
+            factor = ((mTree->mCurrentEpoch - mEpoch) * DAT_00917bb0.GetField_0(80) + 1.0f) * factor;
+        if (DAT_00917570.FUN_0040dd73(EEGameVariant::Get(DAT_009187f8)->GetField_dc()) != NULL
+            && DAT_00917570.FUN_0040dd73(EEGameVariant::Get(DAT_009187f8)->GetField_dc())->FUN_0052bfa4(GetMadeObject()))
+            factor *= EEWorld::DAT_00918300.FUN_005be772()->GetField_d8();
+        if (upgrade != NULL) {
+            float times = upgrade->mUnknown90;
+            amount = (S32)(times * amount * factor + 0.0001f);
+        }
+    } else {
+        amount = (S32)(amount * factor + 0.0001f);
+    }
+    return amount;
+    LESS_INLINING;
+    LESS_INLINING;
+    LESS_INLINING;
+}
+
+void EETechTreeNode::FUN_005be9f9(UWideString &text, S32 object, float factor)
+{
+    UWideString name;
+    char number[32];
+
+    text = "";
+    if (FUN_005be8b4(kFood, object, 1.0f) > 0) {
+        gResource->GetString(kFoodName, name);
+        text = name;
+        text += ": ";
+        _itoa(FUN_005be8b4(kFood, object, factor), number, 10);
+        text += number;
+        text += " ";
+    }
+    if (FUN_005be8b4(kGold, object, 1.0f) > 0) {
+        gResource->GetString(kFoodName + kGold - kFood, name);
+        text += name;
+        text += ": ";
+        _itoa(FUN_005be8b4(kGold, object, factor), number, 10);
+        text += number;
+        text += " ";
+    }
+    if (FUN_005be8b4(kIron, object, 1.0f) > 0) {
+        gResource->GetString(kFoodName + kIron - kFood, name);
+        text += name;
+        text += ": ";
+        _itoa(FUN_005be8b4(kIron, object, factor), number, 10);
+        text += number;
+        text += " ";
+    }
+    if (FUN_005be8b4(kStone, object, 1.0f) > 0) {
+        gResource->GetString(kFoodName + kStone - kFood, name);
+        text += name;
+        text += ": ";
+        _itoa(FUN_005be8b4(kStone, object, factor), number, 10);
+        text += number;
+        text += " ";
+    }
+    if (FUN_005be8b4(kWood, object, 1.0f) > 0) {
+        gResource->GetString(kFoodName + kWood - kFood, name);
+        text += name;
+        text += ": ";
+        _itoa(FUN_005be8b4(kWood, object, factor), number, 10);
+        text += number;
+        text += " ";
+    }
+}
+
+bool EETechTreeNode::FUN_005be746()
+{
+    return mUnknown06 && !FUN_005be74a() && !mIsObsoleteInEditor && mEpoch <= mTree->mCurrentEpoch
+        && (mData->mMakesObject || !mIsResearched)
+        && (mData->mKind != kTechWonder || mTree->mCurrentEpoch == mTree->mEndEpoch
+            || mTree->mCurrentEpoch - mTree->mStartEpoch >= mTree->mUnknown4f0);
+}
+
+bool EETechTreeNode::FUN_005befcb(U32 object)
+{
+    std::vector<U32>::iterator i;
+
+    i = std::find(mData->mObjects.begin(), mData->mObjects.end(), object);
+    return i != mData->mObjects.end();
+}
+
+bool EETechTreeNode::FUN_005be74a()
+{
+    return mIsObsolete || mToEpoch < mTree->mCurrentEpoch;
+}
+
+bool EETechTreeNode::FUN_005bf041() const
+{
+    if (mData->mObject > 0) {
+        EEUnitClass *unitClass = EEUnitClass::FUN_005e7c16(mData->mObject);
+        if (unitClass != NULL && (unitClass->mFamily == 3 || unitClass->mFamily == 22) && !mIsObsoleteInEditor
+            && mToEpoch >= mTree->mStartEpoch)
+            return true;
+    }
+    return false;
+}
+
+bool EETechTreeNode::FUN_005bf080(S32 id)
+{
+    bool result = id == mData->mId;
+    EETechTreeNode *node;
+
+    if (!result) {
+        result = id == mData->mField_9c;
+        if (!result && mData->mField_9c != mData->mId) {
+            node = mTree->FUN_004019a1(mData->mField_9c);
+            if (node != NULL) {
+                result = node->FUN_005bf080(id);
+                if (!result && mData->mField_a0 != mData->mId) {
+                    result = id == mData->mField_a0;
+                    if (!result) {
+                        node = mTree->FUN_004019a1(mData->mField_a0);
+                        if (node != NULL) {
+                            result = node->FUN_005bf080(id);
+                            if (!result && mData->mField_a4 != mData->mId) {
+                                result = id == mData->mField_a4;
+                                if (!result) {
+                                    node = mTree->FUN_004019a1(mData->mField_a4);
+                                    if (node != NULL) {
+                                        result = node->FUN_005bf080(id);
+                                        if (!result && mData->mField_a8 != mData->mId) {
+                                            result = id == mData->mField_a8;
+                                            if (!result) {
+                                                node = mTree->FUN_004019a1(mData->mField_a8);
+                                                if (node != NULL)
+                                                    result = node->FUN_005bf080(id);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}
+
+void EETechTreeNode::FUN_005bf168(EEPlayer *player)
+{
+    if (mData->mMakesObject) {
+        player->FUN_00558cb6(mData->mObject, 0x7f);
+        player->FUN_00558c93(mData->mObject);
+    }
+    EEEvent *event = EEEvent::Get(mData->mEvent);
+    if (event != NULL) {
+        for (U32 i = 0; i < event->GetEffectCount(); i++) {
+            DbEffectRow *effect = GetEffect(event->FUN_005bd4cb(i));
+            switch (effect->type) {
+            case kEffectButton:
+                EEButtonObject::FUN_005bb037(effect->button)->FUN_004cfdcd();
+                break;
+            case kEffectAttribute:
+                if (effect->attribute == 40)
+                    DAT_00917548.FUN_00663cd4(effect->behavior);
+                break;
+            case kEffectGraphic:
+                EEGraphicObject::FUN_00406a4f(effect->graphic)->FUN_004d29bc();
+                break;
+            case kEffectSound15:
+            case kEffectSound16:
+            case kEffectSound17:
+            case kEffectSound18:
+            case kEffectSound20:
+            case kEffectSound21:
+                EESoundObject::FUN_00405a58(effect->sound)->FUN_004d49a6();
+                break;
+            case kEffectReplace:
+                player->FUN_00558cb6(effect->newObject, 0x7f);
+                break;
+            }
+            Sleep(1);
+        }
+    }
+    player->FUN_0043d2fd(mData->mId);
+}
+
+void EETechTreeNode::FUN_005bf283(S32 id)
+{
+    if (!mUnknown06) {
+        if (id >= 0 && id < kEpochCount)
+            mMet |= 1;
+        else if (id == mData->mField_9c)
+            mMet |= 2;
+        else if (id == mData->mField_a0)
+            mMet |= 4;
+        else if (id == mData->mField_a4)
+            mMet |= 8;
+        else if (id == mData->mField_a8)
+            mMet |= 16;
+        if (mMet == kMetAll) {
+            mUnknown06 = true;
+            FUN_005ba072(kEventTechReady, mTree->mPlayer, mData->mId, mTree->mOwner);
+            EEPlayer *player = mTree->FUN_005bc148();
+            player->mStatistics.FUN_0055dbcf(kStatisticTechnologiesReady, 1);
+            mTree->FUN_005bc95a(false);
+        }
+    }
+}
+
+void EETechTreeNode::FUN_005bf31e()
+{
+    mIsObsolete = false;
+    mMet = kMetAll;
+    mUnknown06 = true;
+    mTree->FUN_005bc95a(false);
+}
+
+S32 EETechTreeNode::FUN_005bf335()
+{
+    S32 result;
+
+    if (mData->mKind == 5 || mData->mKind == 3 || mData->mId < kTechsPerEpoch
+        || mData->mId >= (kEpochCount + 1) * kTechsPerEpoch || mIsObsoleteInEditor) {
+        result = kErrorFailed;
+    } else if (mIsResearched) {
+        result = kErrorAlreadyDone;
+    } else if (mUnknown06) {
+        mIsResearched = true;
+        FUN_005ba072(mData->mEvent, mTree->mPlayer, mData->mId, mTree->mOwner);
+        result = keseOK;
+        mTree->FUN_005bc95a(false);
+        mTree->FUN_005bc3b1(mData->mId);
+    } else {
+        result = kErrorFailed;
+    }
+    return result;
+}
+
+void EETechTreeNode::FUN_005bf3b3(bool isObsolete, bool withOthers)
+{
+    std::vector<S32> ids;
+    U32 i;
+
+    if (isObsolete != mIsObsoleteInEditor) {
+        if (withOthers == true && mData->mId != 0) {
+            mTree->FUN_005bbad8(&ids);
+            if (isObsolete == true) {
+                for (i = 0; i < ids.size(); i++) {
+                    EETechTreeNode *node = mTree->FUN_004019a1(ids[i]);
+                    if (node != NULL && node->mData->mId != mData->mId
+                        && (node->mData->mField_9c == mData->mId || node->mData->mField_a0 == mData->mId
+                            || node->mData->mField_a4 == mData->mId || node->mData->mField_a8 == mData->mId))
+                        node->FUN_005bf3b3(true, true);
+                }
+            } else {
+                for (i = 0; i < ids.size(); i++) {
+                    EETechTreeNode *node = mTree->FUN_004019a1(ids[i]);
+                    if (node != NULL && node->mData->mId != mData->mId
+                        && (mData->mField_9c == node->mData->mId || mData->mField_a0 == node->mData->mId
+                            || mData->mField_a4 == node->mData->mId || mData->mField_a8 == node->mData->mId))
+                        node->FUN_005bf3b3(isObsolete, true);
+                }
+            }
+        }
+        mIsObsoleteInEditor = isObsolete;
+    }
+}
+
+void EETechTreeNode::FUN_005bf4c8(bool isObsolete, bool keepMedia)
+{
+    if (isObsolete) {
+        if (!mIsObsolete) {
+            mIsObsolete = true;
+            FUN_005ba072(mData->mField_78, mTree->mPlayer, mData->mId, mTree->mOwner);
+            mTree->FUN_005bc95a(false);
+            if (!keepMedia && FUN_005bf041() == true && mUnknown1f == true) {
+                mTree->FUN_005bc148()->FUN_0055c0a2(mData->mObject);
+                mUnknown1f = false;
+            }
+        }
+    } else {
+        mIsObsolete = false;
+    }
+}
+
+void EETechTreeNode::FUN_005bf53b(S32 button)
+{
+    for (U32 i = 0; i < mData->mObjects.size(); i++)
+        mTree->FUN_005bc148()->FUN_00555a56(GetObjects()[i], mButton, EEButtonObject::FUN_005bb037(button));
+    mButton = EEButtonObject::FUN_005bb037(button);
+}
+
+void EETechTreeNode::FUN_005bf592(EEPlayer *player)
+{
+    if (mData->mMakesObject) {
+        player->FUN_0055c0a2(mData->mObject);
+        player->FUN_0055c07f(mData->mObject);
+    }
+    EEEvent *event = EEEvent::Get(mData->mEvent);
+    if (event != NULL) {
+        for (U32 i = 0; i < event->GetEffectCount(); i++) {
+            DbEffectRow *effect = GetEffect(event->FUN_005bd4cb(i));
+            switch (effect->type) {
+            case kEffectButton:
+                EEButtonObject::FUN_005bb037(effect->button)->FUN_004d031c();
+                break;
+            case kEffectAttribute:
+                if (effect->attribute == 40)
+                    DAT_00917548.FUN_00663cd4(effect->behavior);
+                break;
+            case kEffectGraphic:
+                EEGraphicObject::FUN_00406a4f(effect->graphic)->FUN_004d343b();
+                break;
+            case kEffectSound15:
+            case kEffectSound16:
+            case kEffectSound17:
+            case kEffectSound18:
+            case kEffectSound20:
+            case kEffectSound21:
+                EESoundObject::FUN_00405a58(effect->sound)->FUN_004d4aee();
+                break;
+            case kEffectReplace:
+                player->FUN_0055c0a2(effect->newObject);
+                break;
+            }
+        }
+    }
+    player->FUN_0043f8e7(mData->mId);
+}
+
+EETechTreeNode &EETechTreeNode::operator=(const EETechTreeNode &other)
+{
+    std::map<U32, S32 *>::iterator i;
+
+    if (&other == this)
+        return *this;
+    mData = other.mData;
+    mEpoch = other.mEpoch;
+    mToEpoch = other.mToEpoch;
+    mMet = other.mMet;
+    mData->mMakesObject = other.mData->mMakesObject;
+    mIsResearched = other.mIsResearched;
+    mIsObsolete = other.mIsObsolete;
+    mUnknown06 = other.mUnknown06;
+    mUnknown1d = other.mUnknown1d;
+    mUnknown1f = other.mUnknown1f;
+    mIsObsoleteInEditor = other.mIsObsoleteInEditor;
+    FUN_005be841();
+    i = other.mData->mCostsAfter.begin();
+    while (true) {
+        if (i == other.mData->mCostsAfter.end())
+            break;
+        S32 *costs = new S32[kCostCount];
+        memcpy(costs, i->second, kCostCount * sizeof(S32));
+        mData->mCostsAfter.insert(std::map<U32, S32 *>::value_type(i->first, costs));
+        ++i;
+    }
+    mButton = other.mButton;
+    return *this;
 }

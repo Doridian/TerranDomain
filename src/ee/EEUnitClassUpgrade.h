@@ -105,7 +105,7 @@ public:
     float mUnknown84;                           // 84  1
     float mField_240;                           // 88
     float mConversionPercent;                   // 8c
-    float mUnknown90;                           // 90  1
+    float mUnknown90;                           // 90  1: the cost is so many times as much
     float mUnknown94;                           // 94  1
     float mField_e8;                            // 98
     float mRange;                               // 9c
