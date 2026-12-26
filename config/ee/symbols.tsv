@@ -50,9 +50,91 @@
 004204cd	func	EEAIAStarTerrainStorage::FUN_00420030	hides the base's 00420030, as 0041a092 does
 004214ae	func	EEAIAStarFastStorage::FUN_0041f92c	hides the base's 0041f92c, as 0041a092 does
 004214d6	func	EEAIAStarFastStorage::FUN_0041f981	hides the base's 0041f981, as 0041a092 does
+0042f51a	func	NearestGateSorter::operator()	0046b0c5 and 0046bad8, parts of the sort of 004697a6, call it; so does UnitSorter's sort (00440455)
 0042f57a	func	??0EEComputerPlayer@@QAE@ABVUWideString@@K@Z	called for a new object in 0052e329 with a name and a number; stores its vtable (classes.tsv)
 0043d724	func	EEComputerPlayer::FUN_0043d724	slot 0x98 of its vtable (008264c0); 39 bytes that the analysis did not see as a function
 004505fd	func	?Tidy@?$tree@JU?$pair@$$CBJJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXXZ	for the maps of numbers: what ~EECPCivilizationManager (0046c6e9) calls for its three
+00465008	func	??RTownContinentSorter@@QAE_NABU?$pair@PAVEEAIContinent@@PAVEETown@@@std@@0@Z	the comparison of 004696b2
+00465082	func	??RPathAreaSorter@@QAE_NPAVEEAIArea@@0@Z	the comparison of 0046988a
+00468ba7	func	?push_front@?$deque@U?$pair@KV?$U2DPoint@J@@@std@@V?$allocator@U?$pair@KV?$U2DPoint@J@@@std@@@2@@std@@QAEXABU?$pair@KV?$U2DPoint@J@@@2@@Z	the instance that 0046569c calls
+00468c37	func	?push_back@?$deque@U?$pair@KV?$U2DPoint@J@@@std@@V?$allocator@U?$pair@KV?$U2DPoint@J@@@std@@@2@@std@@QAEXABU?$pair@KV?$U2DPoint@J@@@2@@Z	the instance that 0046802d calls
+00468cca	func	?push_back@?$vector@U?$pair@V?$U2DRectangle@J@@K@std@@V?$allocator@U?$pair@V?$U2DRectangle@J@@K@std@@@2@@std@@QAEXABU?$pair@V?$U2DRectangle@J@@K@2@@Z	004665a0 adds to its clusters with it, 20 bytes each
+00468cf6	func	?push_back@?$vector@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@V?$allocator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@@2@@std@@QAEXABU?$pair@PAVEEAIContinent@@PAVEETown@@@2@@Z	00466ed4 adds to its towns with it, 8 bytes each
+00468d22	func	?erase@?$deque@U?$pair@KV?$U2DPoint@J@@@std@@V?$allocator@U?$pair@KV?$U2DPoint@J@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z	the instance that 00468386 calls
+00468ed9	func	?insert@?$vector@U?$pair@V?$U2DRectangle@J@@K@std@@V?$allocator@U?$pair@V?$U2DRectangle@J@@K@std@@@2@@std@@QAE?AV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@2@V32@ABU?$pair@V?$U2DRectangle@J@@K@2@@Z	the instance that 00468cca calls
+00468f6d	func	?insert@?$vector@U?$pair@V?$U2DRectangle@J@@K@std@@V?$allocator@U?$pair@V?$U2DRectangle@J@@K@std@@@2@@std@@QAEXV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@2@IABU?$pair@V?$U2DRectangle@J@@K@2@@Z	the instance that 00468ed9 calls
+0046928a	func	?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UIsWorkingOn@@@Z	the instance that 00465a8e calls
+004692b1	func	??RIsWorkingOn@@QBE_NPAVEEComplexUnit@@@Z	the instance that 0046928a calls
+004692eb	func	?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UIsToBuild@@@Z	the instance that 00465a8e calls
+00469312	func	??RIsToBuild@@QBE_NPAVEEComplexUnit@@@Z	the instance that 004692eb calls
+0046935a	func	?sort@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UTileSorter@@@Z	the instance that 00465e4f calls
+00469440	func	?FUN_00469440@?$RTSRegionTable@PAVEEComplexUnit@@@@QBEXABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUUnitIDLess@@@Z	004660b9 calls it for the units around a place; it calls 00469d54, sorts by number and drops what's there twice
+004695ec	func	?sort@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@@Z	the instance that 004668cf calls
+004696b2	func	?sort@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@@Z	00466ed4 sorts its towns with it
+004697a6	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@@Z	00466ed4 sorts the gates with it
+0046988a	func	?sort@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@@Z	00466ed4 sorts the areas with it
+0046996e	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAnyUnit@@_N@Z	the template of 00488b73 with a test that is always true: 00466ed4 calls it
+00469afc	func	?find_if@std@@YA?AV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@V21@0UIsOnContinent@@@Z	the instance that 004686e0 calls
+00469c47	func	?Sort@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0HUTileSorter@@@Z	the instance that 0046935a calls
+00469d54	func	?FUN_00469d54@?$RTSRegionTable@PAVEEComplexUnit@@@@QBEXABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	00469440 calls it with the map's table of units
+00469f22	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@@Z	the instance that 004695ec calls
+00469f4f	func	?Sort@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0HULeastServedSorter@@@Z	the instance that 004695ec calls
+0046a02b	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@PAPAVClass_0048737e@@@Z	the instance that 004695ec calls
+0046a05f	func	?InsertionSort@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@@Z	the instance that 004696b2 calls
+0046a092	func	?Sort@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0HUTownContinentSorter@@@Z	the instance that 004696b2 calls
+0046a19f	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@PAU?$pair@PAVEEAIContinent@@PAVEETown@@@1@@Z	the instance that 004696b2 calls
+0046a1e4	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@@Z	the instance that 004697a6 calls
+0046a217	func	?Sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0HUNearestGateSorter@@@Z	the instance that 004697a6 calls
+0046a31f	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@@Z	the instance that 0046988a calls
+0046a352	func	?Sort@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0HUPathAreaSorter@@@Z	the instance that 0046988a calls
+0046a45a	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@PAPAVEEAIPathArea@@@Z	the instance that 0046988a calls
+0046a49c	func	?make_heap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UTileSorter@@@Z	the instance that 00469c47 calls
+0046a4e0	func	?sort_heap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UTileSorter@@@Z	the instance that 00469c47 calls
+0046a52d	func	?Partition@std@@YA?AV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@V21@0UTileSorter@@PAV?$U2DPoint@J@@@Z	the instance that 00469c47 calls
+0046a644	func	?FUN_0046a644@?$RTSRegionTable@PAVEEComplexUnit@@@@QBEXABV?$U2DRectangle@J@@AAV?$vector@PAV?$RTSRegion@PAVEEComplexUnit@@@@V?$allocator@PAV?$RTSRegion@PAVEEComplexUnit@@@@@std@@@std@@@Z	00469d54 calls it with the map's table of units
+0046a9ff	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@PAPAVClass_0048737e@@@Z	the instance that 00469f22 calls
+0046aa9f	func	??RLeastServedSorter@@QBE_NPAVClass_0048737e@@0@Z	the instance that 0046a9ff calls
+0046abbe	func	?make_heap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@@Z	the instance that 00469f4f calls
+0046abfb	func	?sort_heap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@@Z	the instance that 00469f4f calls
+0046ac3f	func	?Partition@std@@YA?AV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@V21@0ULeastServedSorter@@PAPAVClass_0048737e@@@Z	the instance that 00469f4f calls
+0046ad5f	func	?InsertUnguarded@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@PAVClass_0048737e@@ULeastServedSorter@@@Z	the instance that 0046a02b calls
+0046ad92	func	?InsertionSort@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@PAU?$pair@PAVEEAIContinent@@PAVEETown@@@1@@Z	the instance that 0046a05f calls
+0046ae50	func	?make_heap@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@@Z	the instance that 0046a092 calls
+0046ae94	func	?sort_heap@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@@Z	the instance that 0046a092 calls
+0046aee1	func	?Partition@std@@YA?AV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@V21@0UTownContinentSorter@@PAU?$pair@PAVEEAIContinent@@PAVEETown@@@1@@Z	the instance that 0046a092 calls
+0046aff8	func	?InsertUnguarded@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@U?$pair@PAVEEAIContinent@@PAVEETown@@@1@UTownContinentSorter@@@Z	the instance that 0046a19f calls
+0046b034	func	?make_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@@Z	the instance that 0046a217 calls
+0046b078	func	?sort_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@@Z	the instance that 0046a217 calls
+0046b0c5	func	?Partition@std@@YA?AV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@V21@0UNearestGateSorter@@PAPAVEEUnit@@@Z	the instance that 004409d2 calls
+0046b1e5	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@PAPAVEEAIPathArea@@@Z	the instance that 0046a31f calls
+0046b296	func	?make_heap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@@Z	the instance that 0046a352 calls
+0046b2da	func	?sort_heap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@@Z	the instance that 0046a352 calls
+0046b327	func	?Partition@std@@YA?AV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@V21@0UPathAreaSorter@@PAPAVEEAIPathArea@@@Z	the instance that 0046a352 calls
+0046b447	func	?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@PAVEEAIPathArea@@UPathAreaSorter@@@Z	the instance that 0046a45a calls
+0046b47a	func	?push_back@?$vector@PAV?$RTSRegion@PAVEEComplexUnit@@@@V?$allocator@PAV?$RTSRegion@PAVEEComplexUnit@@@@@std@@@std@@QAEXABQAV?$RTSRegion@PAVEEComplexUnit@@@@@Z	0046a644 adds the regions with it
+0046b4a6	func	?pop_heap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UTileSorter@@@Z	the instance that 0046a4e0 calls
+0046b58e	func	?MakeHeap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@PAHPAPAVClass_0048737e@@@Z	the instance that 0046abbe calls
+0046b5d5	func	?pop_heap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@@Z	the instance that 0046abfb calls
+0046b602	func	?MakeHeap@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@PAHPAU?$pair@PAVEEAIContinent@@PAVEETown@@@1@@Z	the instance that 0046ae50 calls
+0046b662	func	?pop_heap@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@@Z	the instance that 0046ae94 calls
+0046b695	func	?MakeHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@PAHPAPAVEEUnit@@@Z	the instance that 0046b034 calls
+0046b6f2	func	?pop_heap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@@Z	the instance that 0046b078 calls
+0046b725	func	?MakeHeap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@PAHPAPAVEEAIPathArea@@@Z	the instance that 0046b296 calls
+0046b782	func	?pop_heap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@@Z	the instance that 0046b2da calls
+0046b904	func	?AdjustHeap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@HHPAVClass_0048737e@@ULeastServedSorter@@@Z	the instance that 0046b58e calls
+0046b975	func	?PopHeap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@0ULeastServedSorter@@PAPAVClass_0048737e@@@Z	the instance that 0046b5d5 calls
+0046b9cb	func	?AdjustHeap@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@HHU?$pair@PAVEEAIContinent@@PAVEETown@@@1@UTownContinentSorter@@@Z	the instance that 0046b602 calls
+0046ba5f	func	?PopHeap@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@0UTownContinentSorter@@PAU?$pair@PAVEEAIContinent@@PAVEETown@@@1@@Z	the instance that 0046b662 calls
+0046bad8	func	?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@HHPAVEEUnit@@UNearestGateSorter@@@Z	the instance that 00440f9f calls
+0046bb52	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UNearestGateSorter@@PAPAVEEUnit@@@Z	the instance that 0046b6f2 calls
+0046bbc2	func	?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@HHPAVEEAIPathArea@@UPathAreaSorter@@@Z	the instance that 0046b725 calls
+0046bc3c	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@0UPathAreaSorter@@PAPAVEEAIPathArea@@@Z	the instance that 0046b782 calls
+0046bd4c	func	?PushHeap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@HHPAVClass_0048737e@@ULeastServedSorter@@@Z	the instance that 0046b904 calls
+0046bd9b	func	?PopHeap@std@@YAXV?$vector_iterator@PAVClass_0048737e@@PAPAV1@AAPAV1@@1@00PAVClass_0048737e@@ULeastServedSorter@@PAH@Z	the instance that 0046b975 calls
+0046bdd2	func	?PushHeap@std@@YAXV?$vector_iterator@U?$pair@PAVEEAIContinent@@PAVEETown@@@std@@PAU12@AAU12@@1@HHU?$pair@PAVEEAIContinent@@PAVEETown@@@1@UTownContinentSorter@@@Z	the instance that 0046b9cb calls
+0046be7f	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@00PAVEEUnit@@UNearestGateSorter@@PAH@Z	the instance that 0046bb52 calls
+0046bec3	func	?PushHeap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@HHPAVEEAIPathArea@@UPathAreaSorter@@@Z	the instance that 0046bbc2 calls
+0046bf12	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEAIPathArea@@PAPAV1@AAPAV1@@1@00PAVEEAIPathArea@@UPathAreaSorter@@PAH@Z	the instance that 0046bc3c calls
 0046c966	func	EECPCivilizationManager::AttemptEpochAdvance	its own message 008a1f68 begins with the name
 0046d6ad	func	EECPCivilizationManager::FUN_0046d6ad	in its vtable
 0046de8c	func	EECPCivilizationManager::SetNextEpochAdvanceTime	its own message 008a2070 begins with the name

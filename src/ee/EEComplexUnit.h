@@ -110,7 +110,7 @@ public:
     virtual void FUN_005eb579(FILE *file, S32);
     virtual bool FUN_006167c7(EEUnit *other);
     virtual S32 FUN_00616808(U32 parts);
-    virtual U2DPoint<S32> FUN_00616a49(bool isWater, S32 distance);
+    virtual U2DPoint<S32> FUN_00616a49(bool isLand, S32 distance);
     virtual EEGraphicObject *FUN_006178fb();
     virtual bool FUN_005f3487() { return mUnknown345; }
     virtual void FUN_00616b0c(GE3DPoint &location);

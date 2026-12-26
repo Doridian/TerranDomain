@@ -1541,21 +1541,21 @@ void EEComplexUnit::FUN_00628bf7(UWideString &text)
     }
 }
 
-U2DPoint<S32> EEComplexUnit::FUN_00616a49(bool isWater, S32 distance)
+U2DPoint<S32> EEComplexUnit::FUN_00616a49(bool isLand, S32 distance)
 {
     EEComplexUnit *unit = mUnknown1d8 != NULL ? mUnknown1d8 : this;
     EEAIContinent *continent = DAT_00917bc8.FUN_0042c49a(unit);
     U2DPoint<S32> found;
     found.SetXY(unit->GetTileX(), unit->GetTileY());
     S32 size = unit->mClass->mField_194;
-    if (size > 1 && (continent == NULL || continent->mKind != isWater)) {
+    if (size > 1 && (continent == NULL || continent->mKind != isLand)) {
         S32 endX = mTileX + size + distance;
         S32 endY = mTileY + size + distance;
         for (S32 x = mTileX - distance; x < endX; x++) {
             for (S32 y = mTileY - distance; y < endY; y++) {
                 if (DAT_00917bc8.IsOnMap(x, y)) {
                     continent = DAT_00917bc8.FUN_0041c537(x, y);
-                    if (continent != NULL && continent->mKind == isWater) {
+                    if (continent != NULL && continent->mKind == isLand) {
                         found.SetXY(x, y);
                         x = endX;
                         break;

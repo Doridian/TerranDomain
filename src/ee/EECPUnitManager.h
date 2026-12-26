@@ -47,9 +47,14 @@ public:
 
     bool FUN_0048e9d8(U32 unitClass);               // whether some of a class are to be trained
     bool FUN_0048ea2e(U32 unitClass);               // whether one is being trained
+    bool FUN_0048eb1f(U32 unitClass);               // whether one of a class isn't finished
     S32 FUN_0048eddb();                             // how many citizens it wants, of the population limit
     void FUN_0048ee0d();
     void FUN_0048ee84(EEUnit *unit);
+    EEComplexUnit *FUN_0048f09f();                  // one who can't reach what he's to build, or NULL
+    // the citizen nearest to a tile, to a unit, for a building of a class
+    EEComplexUnit *FUN_0048f41c(const U2DPoint<S32> &tile, U32 unitClass);
+    EEComplexUnit *FUN_0048f43f(EEUnit *unit, U32 unitClass);
     void FUN_0048f3a6(std::vector<EEComplexUnit *> &units);         // the citizens with nothing better to do
     void FUN_0048f725(std::vector<EEComplexUnit *> &units);         // all its citizens
     bool FUN_0048f7cb(EEComplexUnit *unit);         // whether one is alive, on the map and at most gathers

@@ -186,6 +186,9 @@ which multiplayer between the original and a port would have to keep.
 | ee:0048d0a2 (`EECPResourceManager`, shares out the gatherers) | The number of deposits isn't set back between stone, gold and iron, so the limit for gold counts the stone too, and that for iron all three | code |
 | ee:0048bba8 (`EECPResourceManager`, finds a forage bush) | At the first bush on a tile it hasn't explored it stops looking, instead of trying the next area | code |
 | ee:0048c760 (`EECPResourceManager`, units become others) | For the new unit it asks whose the old one is, even when there's no old one | code |
+| ee:0046580a (`EECPBuildManager`, starts a building) | If the farm it is to work on is gone, it queues the farm again and still sends the citizen, with an order that has no building | code |
+| ee:00466c95 (`EECPBuildManager`, a place for a dock) | If a place fits but no citizen can get there, it says it has found one without giving it: the dock is then tried at whatever place the caller had, the map's corner | code |
+| ee:00467d18 (`EECPBuildManager`, loads it) | Reads where the player started and doesn't keep it | code |
 | ee:00511de6 (the map's part of the checksum) | At the end of a row of 64 by 64 squares it goes on at (y + 64) * (x + 64) instead of the next row's start, so from then on the squares lie askew and parts of the map are never compared. All machines do the same | code |
 | ee:0051241d (`EEMap::Load`) | Loses the error of the tiles' part (`RTSMap::Load`): the next read's result takes its place | code |
 | ee:0062028b (`EEUnitClass`) | Compares `class_type` with 366, which is the index of the volcano in `dbobjects`: no type is that large, so the exception for volcanoes never applies | code |

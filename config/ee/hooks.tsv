@@ -251,6 +251,7 @@
 0042f21c	FUN_0042f21c	match	
 0042f30a	EEArtificialIntelligence::FUN_0042f30a	match	
 0042f395	EEArtificialIntelligence::FUN_0042f395	match	
+0042f51a	NearestGateSorter::operator()	equiv	
 0042f57a	EEComputerPlayer::EEComputerPlayer	match	
 0042f5ff	EEComputerPlayer::`scalar deleting dtor'	match	
 0042f699	EEComputerPlayer::~EEComputerPlayer	match	
@@ -343,7 +344,125 @@
 004605b6	RTSPhysics::FUN_004605b6	match	
 0046123f	EEComplexUnit::FUN_0046123f	match	
 00464072	EEAIAStarPathGraphGoal::FUN_00464072	match	
+00465008	TownContinentSorter::operator()	match	
+00465082	PathAreaSorter::operator()	match	
+004650f8	EECPBuildManager::EECPBuildManager	match	
+00465185	EECPBuildManager::FUN_00465185	equiv	
+0046528a	EECPBuildManager::FUN_0046528a	match	
+00465468	EECPBuildManager::FUN_00465468	match	
+00465508	EECPBuildManager::FUN_00465508	match	
+004655a4	EECPBuildManager::FUN_004655a4	match	
+00465640	EECPBuildManager::FUN_00465640	match	
+0046569c	EECPBuildManager::FUN_0046569c	equiv	
+0046580a	EECPBuildManager::FUN_0046580a	match	
+00465a8e	EECPBuildManager::FUN_00465a8e	match	
+00465c9f	EECPBuildManager::FUN_00465c9f	match	
+00465e4f	EECPBuildManager::FUN_00465e4f	match	
+004660b9	EECPBuildManager::FUN_004660b9	match	
+00466235	EECPBuildManager::FUN_00466235	equiv	
+0046643b	EECPBuildManager::FUN_0046643b	match	
+0046646b	EECPBuildManager::FUN_0046646b	match	
+004665a0	EECPBuildManager::FUN_004665a0	equiv	
+004668cf	EECPBuildManager::FUN_004668cf	match	
+00466abe	EECPBuildManager::FUN_00466abe	match	
+00466c20	EECPBuildManager::FUN_00466c20	match	
+00466c95	EECPBuildManager::FUN_00466c95	equiv	
+00466ed4	EECPBuildManager::FUN_00466ed4	equiv	
+004679b2	EECPBuildManager::FUN_004679b2	match	
+00467b1e	EECPBuildManager::FUN_00467b1e	match	
+00467d18	EECPBuildManager::FUN_00467d18	match	
+00467e9f	EECPBuildManager::FUN_00467e9f	match	
+00467ff5	EECPBuildManager::FUN_00467ff5	match	
+0046802d	EECPBuildManager::FUN_0046802d	equiv	
+00468189	EECPBuildManager::FUN_00468189	match	
+00468218	EECPBuildManager::FUN_00468218	match	
+0046831b	EECPBuildManager::FUN_0046831b	match	
+00468386	EECPBuildManager::FUN_00468386	match	
+00468438	EECPBuildManager::FUN_00468438	match	
+00468464	EECPBuildManager::FUN_00468464	match	
+00468540	EECPBuildManager::FUN_00468540	match	
+004686ad	FUN_004686ad	match	
+004686e0	EECPBuildManager::FUN_004686e0	match	
+00468ba7	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_front	equiv	
+00468c37	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_back	equiv	
+00468cca	std::vector<std::pair<U2DRectangle<long>, unsigned long>, std::allocator<std::pair<U2DRectangle<long>, unsigned long> > >::push_back	match	
+00468cf6	std::vector<std::pair<EEAIContinent *, EETown *>, std::allocator<std::pair<EEAIContinent *, EETown *> > >::push_back	match	
+00468d22	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::erase	equiv	
+00468ed9	std::vector<std::pair<U2DRectangle<long>, unsigned long>, std::allocator<std::pair<U2DRectangle<long>, unsigned long> > >::insert	match	
+0046928a	std::find_if	match	
+004692b1	IsWorkingOn::operator()	match	
+004692eb	std::find_if	match	
+00469312	IsToBuild::operator()	match	
+0046935a	std::sort	match	
+00469440	RTSRegionTable<EEComplexUnit *>::FUN_00469440	match	
+004695ec	std::sort	match	
+004696b2	std::sort	match	
+004697a6	std::sort	match	
+0046988a	std::sort	match	
+0046996e	FUN_00488b73	equiv	
+00469afc	std::find_if	match	
+00469c47	std::Sort	match	
+00469d54	RTSRegionTable<EEComplexUnit *>::FUN_00469d54	match	
+00469f22	std::InsertionSort	match	
+00469f4f	std::Sort	match	
+0046a02b	std::InsertAllUnguarded	match	
+0046a05f	std::InsertionSort	match	
+0046a092	std::Sort	match	
+0046a19f	std::InsertAllUnguarded	match	
+0046a1e4	std::InsertionSort	match	
+0046a217	std::Sort	match	
+0046a31f	std::InsertionSort	match	
+0046a352	std::Sort	match	
+0046a45a	std::InsertAllUnguarded	match	
+0046a49c	std::make_heap	match	
+0046a4e0	std::sort_heap	match	
+0046a52d	std::Partition	equiv	
+0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	equiv	
+0046a9ff	std::InsertionSort	match	
+0046aa9f	LeastServedSorter::operator()	equiv	
+0046abbe	std::make_heap	match	
+0046abfb	std::sort_heap	match	
+0046ac3f	std::Partition	match	
+0046ad5f	std::InsertUnguarded	match	
+0046ad92	std::InsertionSort	match	
+0046ae50	std::make_heap	match	
+0046ae94	std::sort_heap	match	
+0046aee1	std::Partition	match	
+0046aff8	std::InsertUnguarded	match	
+0046b034	std::make_heap	match	
+0046b078	std::sort_heap	match	
+0046b0c5	std::Partition	match	
+0046b1e5	std::InsertionSort	match	
+0046b296	std::make_heap	match	
+0046b2da	std::sort_heap	match	
+0046b327	std::Partition	match	
+0046b447	std::InsertUnguarded	match	
+0046b47a	std::vector<RTSRegion<EEComplexUnit *> *, std::allocator<RTSRegion<EEComplexUnit *> *> >::push_back	match	
+0046b4a6	std::pop_heap	match	
+0046b58e	std::MakeHeap	match	
+0046b5d5	std::pop_heap	match	
+0046b602	std::MakeHeap	match	
+0046b662	std::pop_heap	match	
+0046b695	std::MakeHeap	match	
+0046b6f2	std::pop_heap	match	
+0046b725	std::MakeHeap	match	
+0046b782	std::pop_heap	match	
+0046b904	std::AdjustHeap	match	
+0046b975	std::PopHeap	match	
+0046b9cb	std::AdjustHeap	match	
+0046ba5f	std::PopHeap	equiv	
+0046bad8	std::AdjustHeap	match	
+0046bb52	std::PopHeap	match	
+0046bbc2	std::AdjustHeap	match	
+0046bc3c	std::PopHeap	match	
+0046bd4c	std::PushHeap	match	
+0046bd9b	std::PopHeap	match	
+0046bdd2	std::PushHeap	match	
+0046be7f	std::PopHeap	match	
+0046bec3	std::PushHeap	match	
+0046bf12	std::PopHeap	match	
 0046bf56	EEComputerPlayer::FUN_0046bf56	match	
+0046bf6f	EECPBuildManager::`scalar deleting dtor'	match	
 0046bffc	EECPCivilizationManager::EECPCivilizationManager	match	
 0046c6cd	EECPCivilizationManager::`scalar deleting dtor'	match	
 0046c6e9	EECPCivilizationManager::~EECPCivilizationManager	match	

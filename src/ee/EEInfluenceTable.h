@@ -18,8 +18,11 @@ public:
 
     void FUN_004a04fd(EEUnit *unit, S32 x, S32 y);      // a unit enters a region
     void FUN_004a056b(EEUnit *unit, S32 x, S32 y);      // and leaves it
+    // how strong the others that aren't a player's friends are in some regions;
+    // withNature: player 0 too
+    S32 FUN_004a0651(U32 player, const U2DRectangle<S32> &regions, bool withNature);
 
-    U32 mUnknown18;
+    U32 mUnknown18;                             // 18 how many players
 };
 
 #endif

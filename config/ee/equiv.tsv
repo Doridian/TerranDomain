@@ -343,3 +343,19 @@
 0062462b	EEUnitClass::FUN_0062462b	tested	registers
 00624df8	EEUnitClass::FUN_00624df8	read	registers and stack slots, and vector's operator[] called where ours has it inline; every call, test and store is there in the same order
 00625a31	EEUnitClass::FUN_00625a31	tested	inlining: the original calls vector's begin() and operator+, and with it other registers
+00465185	EECPBuildManager::FUN_00465185	tested	the product of the two reaches is fld, fld, fmulp in the original and fld, fmul with memory in ours; the rest is the same
+0046569c	EECPBuildManager::FUN_0046569c	read	scheduling: the push of the unit's class number and the load of the unit manager are the other way round before one call
+00466235	EECPBuildManager::FUN_00466235	read	stack slots: -2 minus the airport's size is worked out in its slot in the original, in a register in ours; same jumps, calls and stores in the same order
+004665a0	EECPBuildManager::FUN_004665a0	read	inlining: the original calls std::pair's constructor (00469c2b) for a cluster, ours has it inline, and with it other registers and the loop over the buildings turned; same tests and calls in the same order
+00466c95	EECPBuildManager::FUN_00466c95	read	registers: the address of the coast's tile is added up as tiles plus offset in the original, offset plus tiles in ours
+00466ed4	EECPBuildManager::FUN_00466ed4	read	inlining in the last part: the original calls vector's begin() and operator+ for the corners of an area, ours has two of them inline; the block that erases a gate is elsewhere. The same 70 conditional jumps in the same order with the same targets
+0046802d	EECPBuildManager::FUN_0046802d	tested	inlining: the original calls std::pair's constructor (00469c0f), ours has it inline, and compares a copy of the queue's entry where ours compares the entry; same tests, calls and stores
+00468ba7	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_front	tested	the original calls the function that copies the entry into its place (004a51e1), ours has it inline
+00468c37	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::push_back	tested	the original calls the function that copies the entry into its place (004a51e1), ours has it inline
+00468d22	std::deque<std::pair<unsigned long, U2DPoint<long> >, std::allocator<std::pair<unsigned long, U2DPoint<long> > > >::erase	tested	order of one subtraction (where minus the start and minus the block)
+0046996e	FUN_00488b73	read	stack slots and registers, as for 00488b73 itself; the test is always true
+0046a52d	std::Partition	tested	inlining: the original calls TileSorter's comparison (00608d31), ours has it inline
+0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	tested	inlining: the original has the corners of the rectangle inline, ours calls U2DPoint's constructor for them; the same regions
+0046aa9f	LeastServedSorter::operator()	tested	stack slots and the order in which the counters are set to 0
+0046ba5f	std::PopHeap	read	the last entry is read before the comparison is copied in the original, after it in ours
+0042f51a	NearestGateSorter::operator()	tested	stack slots, compiled without optimisation: the original has the result in the uppermost, ours in the lowest

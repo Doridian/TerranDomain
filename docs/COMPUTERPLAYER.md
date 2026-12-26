@@ -5,7 +5,7 @@ cheats, where it's weak, and what one of ours needs. What a single unit does by 
 is [UNITAI.md](UNITAI.md).
 
 Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
-`EECPCivilizationManager` and `EECPResourceManager`, in `src/ee/`. The other managers have headers with only what
+`EECPCivilizationManager`, `EECPResourceManager` and `EECPBuildManager`, in `src/ee/`. The other managers have headers with only what
 these need.
 
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
@@ -136,7 +136,49 @@ wonder**: 004860d6 leaves out the technologies of that kind. Its first update do
 one (0046e2c7), the Time Machine, technology 14020, whose building is of an epoch that
 the game doesn't have.
 
-**Where they go** (004874f6): one site at a time for each area. Guard towers near its gold
+**The builder** (`EECPBuildManager`, 00468540). It has a queue for each epoch. Every 3 s
+it goes from the oldest epoch to the present one, takes the first of a queue, and starts
+the first building that may be built now; what may not goes to the end of its queue, and
+so does what finds no place or no citizen (0046580a). It asks for a place first and then
+for the nearest citizen who can get there, and puts the site down itself. If a temple,
+university, hospital, farm or granary finds none, or a dock or naval yard and it has one
+already, it's forgotten instead. Every 2 minutes it sends
+a citizen to each unfinished building that nobody works on (00465a8e). When a builder
+dies another one goes, or the site is queued again with its place (0046569c). A site its
+builder can't reach is taken away, paid back and queued again at the same place
+(00465c9f).
+
+**Whether a building fits** (004686e0), on top of what holds for a human:
+
+- its tile is in the path area it builds for; a dock's or naval yard's shore is;
+- no armed unit of others is around, a region of the influence table each way, or one
+  tile on small island maps (004660b9; one that won't look for enemies for another minute
+  doesn't count);
+- it's more than 3 tiles from its settlements, town centres and capitols, 4 from its
+  gates (not on islands), 2 from the ends of its runways, and a farm isn't on a forage bush;
+- it closes no way: of the ring of tiles around it, those a citizen can walk on have to
+  be in one piece. A dock needs 3 tiles in the ring where a boat can go.
+
+**Which place it takes** (00467b1e), the first that fits:
+
+| building | where |
+| --- | --- |
+| barracks, archery range, stable, the factories and laboratories (00466c20) | in its own areas, one after the other, so that they spread evenly |
+| settlement (004668cf) | the first area that has no drop-off |
+| temple, university, hospital (004668cf) | of the areas with a drop-off, first where the fewest resources have that effect already |
+| granary (00466abe) | the first area with room for the farms around it, from just outside the drop-off's distance to 29 tiles farther |
+| farm | where one was laid out with the granary and nobody has begun it |
+| house (0046d06b) | isn't chosen here: the civilization's manager gives the place |
+| dock, naval yard (00466c95) | the coast's tile nearest to its start that is over 8.6 tiles from its other docks and yards |
+| airport (00466235) | 5 to 99 tiles from its start, with room for a runway of 4 pieces, else of 3 |
+| tower (00466ed4) | on islands on the shore nearest to each of its towns; else at the mines of its areas (004874f6); else within 5 tiles of a gate; else in an area next to a town. Never where another tower is within 1.5 times its range, or twice for the last |
+| antiaircraft gun (004665a0) | beside a capitol that none reaches, else a wonder, else the place with the most buildings within half its range |
+| wonder (004679b2) | around its start with 10 free tiles, then 8, down to 2; it needs its walls' plan |
+
+It never looks at what a place is worth against an enemy: height, chokepoints and the
+direction he comes from play no part, and nothing is ever moved or given up.
+
+**Where in an area** (004874f6): one site at a time for each area. Guard towers near its gold
 and iron, toward the town centre and apart from each other; settlements in the middle of
 the area; houses around the town centre, for its morale, two tiles away from resources;
 military buildings from the outside inwards; temples, universities and hospitals next to
@@ -213,6 +255,8 @@ the shuffles, the kind of target, group sizes, favourite types.
 its own continent outside its first area). Areas for settlements come from that, explored or not. A citizen is only sent to a deposit on an explored tile (0048c204, 0048bba8) | code |
 | **all enemies known** | 0047cbcc, 0047d11c, 0047d258 | "Intelligence" is a file for each player, made every 30 s from that player's own list of units: armies, types, buildings, places. Nothing asks what's visible. Targets, counters and defence all come from it | code |
 | **fire through the fog** | 00445c85, 00446026, 00446124, 004462ad, 004463a6, 0045ef78 | A group's unit may only take a target it sees (00631b64), except on Hard, where that is skipped for all but cloaked units | code |
+| **safe building sites** | 004660b9 | Before it builds, or sends citizens to a bush or a deposit, it looks for armed units of others around the place in the game's own tables, on tiles it can't see too | code |
+| **the coast known** | 00465e4f | The sites for docks are all tiles where the largest sea meets its continent, explored or not | code |
 | **the human's level** | 0046d436, 0042f7a5 | reads humans' epoch and population. It's as much against itself as for it | code |
 | **old units vanish** | 00482b10, from 0043d330 | At an epoch from the 10th on, its obsolete units of some types are killed (virtual +0x60, 005ed43f), which frees population. They have to be out of a human's sight; with several humans, out of one's is enough | code |
 | **orders by hand** | 005f05bd, 005e8908, 0062ef8a | It sets its units' goals, trains and places buildings in the objects themselves: no selection, no message, no delay to the next communications turn, any number at a time, all over the map | code |
@@ -268,8 +312,10 @@ From the code. Playing would tell which matter.
   formula, and in its epoch.
 - Five of ten tasks at a time: a player short of a resource stops building or exploring
   for 30 s and more.
-- One building every 3 s from the list, one site at a time; a place that can't be
-  reached costs two minutes and is tried again.
+- One building every 3 s from the list, one site at a time. A place that can't be
+  reached is tried again, at the same tile.
+- The first place that fits is taken, never the best of several, and most searches go
+  outward from its start. A temple for which there's no room is forgotten.
 - **Its economy isn't tested by its prices.** At 1 % it never runs short, so nothing
   shows how poorly citizens are spread; without the cheat the thresholds, which look at
   what is in stock, would stop most tasks. A fair version needs a new economy, not just

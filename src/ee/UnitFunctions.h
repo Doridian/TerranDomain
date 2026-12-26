@@ -147,6 +147,8 @@ bool FUN_00632a11(EEComplexUnit *unit, EEComplexUnit *target, GE3DPoint &locatio
 bool FUN_00629759(EEPlayer *player, U32 unitClass, RTSTile *tile, bool, std::vector<EEUnit *> &units);    // whether something is in the way of a building there, and what
 bool FUN_006297c1(EEPlayer *player, U32 unitClass, RTSTile *tile, bool, std::vector<EEUnit *> &units);    // the same for good
 unsigned char FUN_0062e5d2(EEUnit *unit, EEPlayer *player, U32 unitClass, bool);    // 2: it's in the way of it
+bool FUN_0062e940(EEPlayer *player, U32 unitClass, S32 x, S32 y, S32 width, S32 height, bool); // whether there's room for a building
+EEUnit *FUN_0063634a(const U2DPoint<S32> &tile, U32 unitClass);     // one of a class that stands on a tile, or NULL
 bool FUN_00638d2a(EEPlayer *player, U32 unitClass, S32 x, S32 y, std::vector<EEUnit *> *inTheWay, bool);   // whether it can be built there
 EEUnit *FUN_0062ef8a(EEPlayer *player, U32 unitClass, S32 x, S32 y);    // starts a building there, and pays for it
 void FUN_00629859(EEActiveGroup *group, std::vector<EEUnit *> &parts);     // deals out the parts of a wall to build
@@ -189,7 +191,6 @@ U32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEUnit *> &u
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
 void FUN_0062ecd1(float volume, const GE3DPoint &location, float *result, float *pan, float *pitch, float);    // a sound as it's heard
 EEComplexUnit *FUN_0062fe01(EEUnit *unit);                                  // the nearest that attacks it
-bool FUN_0062e940(EEPlayer *player, U32 unitClass, S32 x, S32 y, S32 width, S32 height, bool); // whether there's room for a building
 bool FUN_0062e1cf(const GE3DPoint &from, EEUnitClass *unitClass, S32 x, S32 y, S32 size, S32 distance, bool, bool,
                   bool, GETransformation &location, EEUnit *other);
 bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *building, bool, GETransformation &location);   // where a ship comes out

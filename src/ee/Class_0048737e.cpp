@@ -16,6 +16,7 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "RTSTile.h"
+#include "TileTests.h"
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
 #include "UnitsInArea.h"
@@ -27,17 +28,6 @@ const S32 kLeastRadius = 5;             // of tiles, around the middle of an are
 // no code, but less is inlined after it, as if something had been here that is
 // compiled out (docs/DECOMPILING.md)
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
-// (our name) as EEComputerPlayer's sorters: the tiles nearest to one first
-struct TileSorter {
-    TileSorter(const U2DPoint<S32> &from) : mFrom(from) {}
-    bool operator()(const U2DPoint<S32> &a, const U2DPoint<S32> &b) const
-    {
-        return mFrom.DistanceToSquared(a) < mFrom.DistanceToSquared(b);
-    }
-
-    U2DPoint<S32> mFrom;
-};
 
 // The kinds of area effect that these buildings have (our names)
 enum { kEffectHospital = 1, kEffectTemple = 3, kEffectUniversity = 4, kEffectHouses = 5 };

@@ -37,6 +37,8 @@ public:
     // ee's own: the box first
     bool FUN_0040dda4(const U2DPoint<T> &point) const { return mBounds.FUN_0040ddc6(point) && Contains(point); }
     U32 GetPointCount() const;
+    const U2DRectangle<T> &GetBounds() const { return mBounds; }    // these two (our names)
+    const U2DPoint<T> &GetCenter() const { return mCenter; }
 
 protected:
     // A point's order by y, then from right to left

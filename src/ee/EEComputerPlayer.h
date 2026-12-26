@@ -115,6 +115,7 @@ public:
     U32 FUN_00431269(S32 classType, std::vector<U32> &classes);     // adds those of a type it can make now
     void FUN_004312e3(std::vector<EEUnit *> &resources, U32 &fish);     // the resources on its land
     U32 FUN_0046bf56() const;                       // how many areas
+    U32 GetAreaCount() const { return mAreas.size(); }      // (our name) the same, inline
     Class_0048737e *FUN_0043142d(U32 index);        // and one of them
     Class_0048737e *FUN_0043143d(EEUnit *unit);     // the area that it's in, or NULL
     void FUN_00431533(EEPlayer *player);            // another player has a new epoch: its own may be sooner

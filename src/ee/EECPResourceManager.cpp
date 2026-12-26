@@ -30,6 +30,7 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "RTSTile.h"
+#include "TileTests.h"
 #include "UnitAIWords.h"
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
@@ -115,18 +116,6 @@ inline bool HasRoom(EEUnit *unit, U32 most)
         result = EEWorld::DAT_00918300.FUN_0052e5f7(unit) < most;
     return result;
 }
-
-// (our name) the units not farther from a tile than so much, squared
-struct IsWithinDistance {
-    IsWithinDistance(const U2DPoint<S32> &from, float distance) : mFrom(from), mDistance(distance) {}
-    bool operator()(EEUnit *unit) const         // ee:00469251
-    {
-        return U2DPoint<S32>(unit->GetTileX(), unit->GetTileY()).DistanceToSquared(mFrom) <= mDistance;
-    }
-
-    U2DPoint<S32> mFrom;
-    float mDistance;
-};
 
 EECPResourceManager::EECPResourceManager(EECPCivilizationManager *civilization) : mCivilization(civilization)
 {
