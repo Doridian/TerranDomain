@@ -741,8 +741,9 @@
 004d7f81	EEFStaggeredLine::~EEFStaggeredLine	match	
 004d7f8c	EEFWedge::EEFWedge	match	
 004d8079	EEFWedge::FUN_004d7235	equiv	
-004d84a2	EEUnitGoal::FUN_004c2099	match	
+004d84a2	EEDoppelganger::FUN_00406a76	match	
 004daa16	ModelPoints_00570597::FUN_004daa16	match	
+004dd727	EEWorld::FUN_004dd727	match	
 004f43a5	EEUnitGoal::FUN_0060aa2a	match	
 004fcad3	RTSUnit::FUN_004fcad3	match	
 004fdff9	EEGoalQueueContainer::FUN_004fdff9	match	
