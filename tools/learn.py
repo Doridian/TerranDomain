@@ -71,11 +71,12 @@ class Learner:
         self.bodies: dict[str, Body] = {}       # our functions, by name
         self.variables: dict[str, Variable] = {}
         self.equivalents: list[tuple[Body, int]] = []
+        self._calls: dict[int, list[int]] = {}
 
     def add_object(self, obj: Coff, path: str | Path) -> None:
         scope = static_scope(path)
         for fn in obj.functions():
-            static = any(s.name == fn.name and s.sec == fn.sec and s.cls == 3 for s in obj.symbols.values())
+            static = obj.is_static(fn)
             self.bodies.setdefault(scope * static + fn.name, Body(obj, fn, scope))
         for s in obj.symbols.values():
             if s.cls not in (2, 3) or s.name.startswith((".", "$")):
@@ -137,9 +138,12 @@ class Learner:
 
     def calls(self, address: int) -> list[int]:
         """What the original's function calls directly, in its order."""
+        if address in self._calls:
+            return self._calls[address]
         code = self.code(address)
-        return [(address + i.offset + 5 + struct.unpack_from("<i", code, i.offset + 1)[0]) & 0xFFFFFFFF
+        self._calls[address] = [(address + i.offset + 5 + struct.unpack_from("<i", code, i.offset + 1)[0]) & 0xFFFFFFFF
                 for i in instructions(code, address) if code[i.offset] == 0xE8]
+        return self._calls[address]
 
     def same_code(self, a: int, b: int) -> bool:
         """Two copies of one function, which the linker might have folded."""

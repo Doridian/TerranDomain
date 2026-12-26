@@ -14,7 +14,8 @@ dir=${VC6_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/terrandomain/vc6}
 vc=$dir/vc98
 [ -f "$vc/bin/cl.exe" ] || { echo "vc6: no $vc/bin/cl.exe: run tools/get_vc6.sh with your Visual Studio 6 disc" >&2; exit 1; }
 
-export WINEPREFIX="$dir/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
+# no desktop and no devices: a compiler needs neither, and Wine takes up to half a minute to start them
+export WINEPREFIX="$dir/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml,winedevice.exe,explorer.exe="
 export DISPLAY= WAYLAND_DISPLAY=
 if [ ! -f "$WINEPREFIX/system.reg" ]; then
 	# a 32-bit prefix where Wine can make one; WoW64 builds (Wine 9 on)
@@ -25,6 +26,15 @@ if [ ! -f "$WINEPREFIX/system.reg" ]; then
 	fi
 fi
 
+# Wine stays for two minutes after the last program, so that the next one starts at once.
+# Its services start here, with no output of their own: they'd keep the compiler's open, and
+# whoever reads that would wait for them. (It fails if there's a server already.)
+(
+	! command -v flock >/dev/null || flock 9        # one of several that start at the same time
+	if wineserver -p120 </dev/null >/dev/null 2>&1 9>&-; then
+		wine "$vc/bin/cl.exe" </dev/null >/dev/null 2>&1 9>&- || true
+	fi
+) 9>"$dir/start.lock"
 # Z: is / unless somebody changed the prefix; asking Wine takes longer than compiling
 if [ "$(readlink "$WINEPREFIX/dosdevices/z:")" = / ]; then
 	winpath() { printf 'Z:%s' "$1" | tr / '\\'; }

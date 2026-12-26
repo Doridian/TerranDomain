@@ -39,6 +39,7 @@ import os
 import re
 import struct
 import sys
+from bisect import bisect_left
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -127,6 +128,13 @@ class Coff:
         t = plain(name)
         s = exports.parse(name) if t in self.overloaded else None
         return t + demangle.params(s.func, tags=False) if s is not None and s.kind == "function" else t
+
+    @cached_property
+    def statics(self) -> set[tuple[str, int]]:
+        return {(s.name, s.sec) for s in self.symbols.values() if s.cls == 3}
+
+    def is_static(self, fn: Function) -> bool:
+        return (fn.name, fn.sec) in self.statics
 
     @staticmethod
     def _str(d: bytes, o: int) -> str:
@@ -253,6 +261,7 @@ class Exe:
         setattr(pefile, "MAX_SYMBOL_NAME_LENGTH", 4096)     # 512 cuts the names of maps of maps
         self.pe = pefile.PE(str(EXE), fast_load=True)
         self.sizes: dict[int, int] = {}
+        self._starts: list[int] = []            # sizes' keys in order
         self.names: dict[int, str] = {}
         self.exact: dict[int, set[str]] = {}    # names as key() has them, from the tables
         if MAP.exists():
@@ -289,6 +298,12 @@ class Exe:
         self.functions = {s.name: s.address for s in symbols.load() if s.kind == "func"}
         self.overrides = overrides.Overrides(classes, self.read)
 
+    def starts(self, first: int, end: int) -> list[int]:
+        """The addresses of the functions from first up to end."""
+        if len(self._starts) != len(self.sizes):
+            self._starts = sorted(self.sizes)
+        return self._starts[bisect_left(self._starts, first):bisect_left(self._starts, end)]
+
     def size(self, addr: int) -> int | None:
         """A function's, by the map. Ghidra doesn't always follow a switch, and ends
         the function in it: VC6 puts the jump table right behind the code."""
@@ -296,14 +311,14 @@ class Exe:
         if size is None:
             return None
         end = addr + size
-        after = min((a for a in self.sizes if a >= end), default=end)
+        after = next(iter(self.starts(end, end + 0x10000)), end)
         for m in re.finditer(rb"\xff\x24[\x85\x8d\x95\x9d\xad\xb5\xbd](.{4})", self.read(addr, size), re.S):
             table = struct.unpack("<I", m.group(1))[0]
             if end < table <= after:
                 return table - addr
             # the map can have functions in between that are the switch's cases
             if end < table < addr + 0x10000 and addr < struct.unpack("<I", self.read(table, 4))[0] < table \
-                    and all(self.names[a].startswith("FUN_") for a in self.sizes if addr < a < table):
+                    and all(self.names[a].startswith("FUN_") for a in self.starts(addr + 1, table)):
                 return table - addr
         return size
 
@@ -474,7 +489,7 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         note = ""
         # the map ends a function at a call it takes not to return (abort,
         # ExitThread): the rest is up to the next function
-        if size < len(ours_code) and not any(addr < a < addr + len(ours_code) for a in exe.sizes) \
+        if size < len(ours_code) and not exe.starts(addr + 1, addr + len(ours_code)) \
                 and exe.read(addr + size, len(ours_code) - size) == ours_code[size:]:
             size = len(ours_code)
     orig_code = exe.read(addr, size)

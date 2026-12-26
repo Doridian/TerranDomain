@@ -230,7 +230,7 @@ def cmd_place(args: argparse.Namespace) -> None:
                 or exe.place(fn.name)
             if addr is not None:
                 verdict = fcompare.compare(obj, fn, exe, addr)[0]
-                static = any(s.name == fn.name and s.sec == fn.sec and s.cls == 3 for s in obj.symbols.values())
+                static = obj.is_static(fn)
                 functions.append(Placed(symbol=static_scope(path) * static + fn.name, name=plain, address=addr, verdict=verdict))
                 body = learn.Body(obj, fn, static_scope(path))
                 learner.known[functions[-1]["symbol"]] = addr
