@@ -2138,6 +2138,7 @@
 004d1f6a	EEGraphicObject::FUN_004d1f6a	match	
 004d291f	EEGraphicObject::FUN_004d291f	match	
 004d2979	EEGraphicObject::FUN_004d2979	match	
+004d33c5	EEGraphicObject::FUN_004d33c5	match	
 004d343b	EEGraphicObject::FUN_004d343b	match	
 004d3cad	EEOrbital::`scalar deleting dtor'	match	
 004d3e81	EEMusicObject::FUN_004d3e81	match	
@@ -2327,9 +2328,42 @@
 00506819	EEROGroundShadows::`scalar deleting dtor'	match	
 00506835	EEROGroundShadows::~EEROGroundShadows	match	
 00506840	EEROGroundShadows::FUN_00506fb9	match	
+00506851	EEROGroundShadows::FUN_00506851	match	
 00506ad8	EEROGroundShadows::FUN_00508390	match	
 00506c21	EEROGroundShadows::FUN_00506c21	match	
 00506d14	EEROGroundShadows::FUN_00506d14	match	
+00506e94	EEROGroundShadows::FUN_00506e94	match	
+00506f7c	EEROTerrain::EEROTerrain	match	
+00506f92	EEROTerrain::`scalar deleting dtor'	match	
+00506fae	EEROTerrain::~EEROTerrain	match	
+00506fb9	EEROTerrain::FUN_00506fb9	match	
+00507029	EEROTerrain::FUN_00507029	match	
+0050750a	EEROTerrain::FUN_0050750a	match	
+00508390	EEROTerrain::FUN_00508390	equiv	
+005089c2	EEROTerrain::FUN_005089c2	match	
+005089ee	EEROTerrain::FUN_005089ee	match	
+00508a49	EEROTerrain::FUN_00508a49	equiv	
+00509219	EEROTerrain::FUN_00509219	equiv	
+00509ccd	EEROUnits::EEROUnits	match	
+00509cdf	EEROUnits::`scalar deleting dtor'	match	
+00509cfb	EEROUnits::~EEROUnits	match	
+00509d06	EEROUnits::FUN_00506fb9	match	
+00509d0b	EEROUnits::FUN_00509d0b	match	
+00509e00	EEROUnits::FUN_00509e00	match	
+00509fdd	EEROUnits::FUN_00509fdd	match	
+0050ac6d	EEROUnits::FUN_0050ac6d	match	
+0050ae59	EEROUnits::FUN_0050ae59	equiv	
+0050af9b	EEROUnits::FUN_0050af9b	match	
+0050b235	EEROUnits::FUN_0050b235	match	
+0050b348	EEROUnits::FUN_0050b348	match	
+0050b41f	EEROUnits::FUN_0050b41f	match	
+0050b4ac	EEROUnits::FUN_0050b4ac	equiv	
+0050b9a4	EEROUnits::FUN_0050b9a4	equiv	
+0050bc0b	EEROUnits::FUN_0050bc0b	match	
+0050d90e	EEROUnits::FUN_00508390	match	
+0050dc3a	EEROUnits::FUN_0050dc3a	match	
+0050dcc0	EEROUnits::FUN_0050dcc0	match	
+0050dd81	EEROUnits::FUN_0050dd81	equiv	
 0050de78	EEROUserInterface::EEROUserInterface	match	
 0050de93	EEROUserInterface::`scalar deleting dtor'	match	
 0050deaf	EEROUserInterface::~EEROUserInterface	match	
@@ -2342,6 +2376,22 @@
 0050e1db	EEROWater::~EEROWater	match	
 0050e1e6	EEROWater::FUN_00506fb9	match	
 0050e1f4	EEROWater::FUN_00508390	match	
+0050e34b	EEUnitPicker::FUN_0050e34b	match	
+0050e403	EEUnitPicker::EEUnitPicker	match	
+0050e4c6	EEUnitPicker::`scalar deleting dtor'	match	
+0050e540	EEUnitPicker::~EEUnitPicker	match	
+0050e57f	EEUnitPicker::FUN_0050e57f	match	
+0050e5ba	EEUnitPicker::FUN_0050e5ba	equiv	
+0050e813	EEUnitPicker::FUN_0050e813	match	
+0050e9e9	EEUnitPicker::FUN_0050e9e9	match	
+0050ec37	EEUnitPicker::FUN_0050ec37	equiv	
+0050f45a	EEUnitPicker::FUN_0050f45a	match	
+0050f589	EEUnitPicker::FUN_0050f589	match	
+0050f5ef	EEUnitPicker::FUN_0050f5ef	match	
+0050f663	EEUnitPicker::FUN_0050f663	match	
+0050f691	EEUnitPicker::FUN_0050f691	match	
+0050f6e2	EEUnitPicker::FUN_0050f6e2	match	
+0050fb71	FUN_0050fb71	match	
 0050fc0d	RTSGraphics::RTSGraphics	match	
 0050fd8d	RTSGraphics::`scalar deleting dtor'	match	
 0050fda9	RTSGraphics::~RTSGraphics	match	
