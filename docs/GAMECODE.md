@@ -330,7 +330,7 @@ mean by an object) and `EESMArea`. They refer to each other by their place in
 a list, so whatever moves in one is told to the others (the virtual functions
 from 005a2964 to 005a2fd4). What the files hold is in [FORMATS.md](FORMATS.md),
 "Triggers". Written: all that runs in a game but three actions on computer
-players (below). Not written: most of what only the editor calls.
+players (below). Not written: `005ab55d`, `005ab8be` and `005ac03f`, which need the computer player's classes.
 
 At the start (005a2659) the effects that belong to no trigger are done, and
 the clock is set so that the first tick tests the triggers. A tick (005a1ed2):
@@ -372,7 +372,25 @@ seconds more, and the wonders' by as long as it took.
 
 `tests/ee/Scenarios.cpp` saves and loads scenarios with all of it;
 `ScenarioThings.cpp`, `ScenarioRuns.cpp` and `ScenarioEffects.cpp` compare
-objects, the tick and the effects with the original.
+objects, the tick and the effects with the original, `ScenarioLists.cpp` the lists.
+
+### The editor's lists
+
+Objects, areas, conditions, effects and triggers are five vectors, and what
+refers to one of them keeps its **place** in the vector, not its id. So each
+change of a list tells the others where everything is now:
+
+- **Sorting by name** (`0059feb8`, `005a00ed`, `005a046b` and the two between)
+  makes a map of old places to new ones. Names that are alike keep their order.
+- **Moving one up or down** (`005a3c25` to `005a3dc7`, `005a09e2` to `005a0c5d`)
+  swaps two places.
+- **Deleting** (`005a0cb2` to `005a0ed9`) tells them that the place is gone. The
+  first two areas stay.
+- **A copy** (`005a0ff9` to `005a1764`) has a new id and a name that says so.
+
+An object, but for the first, has a condition of kind 1 of its own, and the two are
+made, copied, moved and deleted together. The lists of names for the forms are
+`005a30c7` to `005a37da`.
 
 ### What an object finds
 
@@ -702,7 +720,11 @@ Besides what DECOMPILING.md lists:
 - **`and al, 20h; cmp al, 20h`**: a bit-field compared with `== true`.
 - **Several calls out of line that ours has inline** at the end of a small
   function: a few `v.size();` without a use before them, probably an
-  assertion's remains (`EEUnit::FUN_006163f3`).
+  assertion's remains (`EEUnit::FUN_006163f3`). At a function's start they count
+  differently: `005a1144` needs nine there, `005a0213` five at its end.
+- **Name a template's instances in `symbols.tsv`** once their caller matches. A call
+  to an original function without a name is taken for right, whatever ours calls:
+  `0059fe52` matched with `std::sort` where the original has `std::stable_sort`.
 - **A template's other instances need their own address.** `FUN_00488b73<IsHouse>` and
   `<IsUnfinishedHouse>` have one name but two addresses. A call to the wrong one still
   counts as a match (`V=1` only says `name: FUN_x is ...FUN_y`), and the hook binds it to
