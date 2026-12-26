@@ -12,11 +12,14 @@
 #include "../../src/ee/EEEvent.h"
 #include "../../src/ee/EEFormation.h"
 #include "../../src/ee/EEGameVariant.h"
+#include "../../src/ee/EEMessages.h"
+#include "../../src/ee/EESelectedGroup.h"
 #include "../../src/ee/EETechTree.h"
 #include "../../src/ee/EEUCBasicCitizen.h"
 #include "../../src/ee/EEUGBuildRepair.h"
 #include "../../src/ee/EEUGGather.h"
 #include "../../src/ee/EEUGLoadGarrison.h"
+#include "../../src/ee/EEUGLoadTransport.h"
 #include "../../src/ee/EEUGLocation.h"
 #include "../../src/ee/EEUGUnloadTransport.h"
 #include "../../src/ee/EEWorldTable.h"
@@ -1123,10 +1126,10 @@ DIFFTEST(GroupGoesToPlace, "EEActiveGroup::FUN_005db641")
     sFormationTable[1] = (void *)GivePlaces;
     sClassTable[0][0x74 / 4] = (void *)StartState;
     Replace(*(U32 *)0x0082327c, MeshHeight);    // the imported GETerrainMesh::GetMeshZ
-    Replace(0x005f05bd, (void *)GiveOrder);
-    Replace(0x005efcf0, SetState);
-    Replace(0x005eae25, (void *)StopQueue);
-    Replace(0x005e9664, (void *)EmptyQueue);
+    Replace(t, "EEComplexUnit::FUN_005f05bd", (void *)GiveOrder);
+    Replace(t, "EEComplexUnit::FUN_005efcf0", (void *)SetState);
+    Replace(t, "EEComplexUnit::FUN_005eae25", (void *)StopQueue);
+    Replace(t, "EEComplexUnit::FUN_005e9664", (void *)EmptyQueue);
     Replace(0x004b12a2, (void *)ShowEffect);
     Replace(t, "EEUGUnloadTransport::FUN_00615cbc", (void *)MayUnload);
     Replace(t, "EEUGUnloadTransport::FUN_00615cf5", (void *)LookForTile);
@@ -1216,5 +1219,255 @@ DIFFTEST(GroupGoesToPlace, "EEActiveGroup::FUN_005db641")
             thing->mUnknown6c.~vector();
         }
         units.~vector();
+    }
+}
+
+// --- the order to get into a transport
+
+static EEPlayer *__fastcall WhoPlays(EEWorld *, int, unsigned char slot)
+{
+    sRun->Put((U32)slot);
+    return sPlayers[1];
+}
+
+static EEUnit *__fastcall FindThing(EEWorld *, int, U32 id)
+{
+    sRun->Put(id);
+    return id < (U32)kThings ? (EEComplexUnit *)sThings[id] : NULL;
+}
+
+static void PutUnits(std::vector<EEComplexUnit *> &units)
+{
+    sRun->Put((U32)units.size());
+    for (U32 i = 0; i < units.size(); i++)
+        PutUnit(units[i]);
+}
+
+// some have no room, or not all the passengers fit
+static void __fastcall ChooseWhoFits(EEUnitClass *, int, std::vector<EEComplexUnit *> *units, EEComplexUnit *container,
+                                     std::vector<EEComplexUnit *> *others)
+{
+    sRun->Put("fits");
+    PutUnit(container);
+    PutUnits(*units);
+    S32 share = sRun->Random(1, 3);
+    for (U32 i = 0; i < units->size();) {
+        if (sRun->OneIn(share)) {
+            others->push_back((*units)[i]);
+            units->erase(units->begin() + i);
+        } else {
+            i++;
+        }
+    }
+}
+
+static void PutLoad(EEUnitGoal *goal)
+{
+    PutGoal(goal);
+    if (goal->mKind != kGoalLoadTransport)
+        return;
+    EEUGLoadTransport *load = (EEUGLoadTransport *)goal;
+    PutUnit(load->mContainer);
+    PutUnits(load->mLoadableUnits.mItems);
+    sRun->Put(load->mContainerRendezvousTile.GetX());
+    sRun->Put(load->mLoadableUnitRendezvousTile.GetX());
+    sRun->Put(load->mLoadableUnitRendezvousTile.GetY());
+    sRun->Put(load->mMinimumLoadingDistanceSquared);
+}
+
+static void __fastcall GiveLoad(EEComplexUnit *unit, int, EEUnitGoal *goal, bool now, U32 queue)
+{
+    sRun->Put("load");
+    PutUnit(unit);
+    PutLoad(goal);
+    sRun->Put(now);
+    sRun->Put(queue);
+}
+
+static void __fastcall FindRendezvous(EEUGLoadTransport *load)
+{
+    load->mContainerRendezvousTile.SetXY(sRun->Random(0, 8), sRun->Random(0, 8));
+    load->mLoadableUnitRendezvousTile.SetXY(sRun->Random(0, 8), sRun->Random(0, 8));
+}
+
+static void __fastcall FindLoadDistance(EEUGLoadTransport *load)
+{
+    load->mMinimumLoadingDistanceSquared = sRun->RandomFloat(0.0f, 9.0f);
+}
+
+static void __fastcall TakeNoAverages(EEActiveGroup *)
+{
+}
+
+static bool __fastcall IsOfKind(EEActiveGroup *, int, EEComplexUnit *unit, U32 kind)
+{
+    sRun->Put("kind");
+    PutUnit(unit);
+    sRun->Put(kind);
+    return sRun->OneIn(3);
+}
+
+static void __fastcall JoinGroup(EEActiveGroup *group, int, EEComplexUnit *unit, bool isLeaving)
+{
+    sRun->Put("join");
+    PutUnit(unit);
+    sRun->Put(isLeaving);
+    group->mUnits.push_back(unit);
+}
+
+static void __fastcall DropWhoCannotMove(EEActiveGroup *group)
+{
+    sRun->Put("who can move");
+    PutUnits(group->mUnits);
+    if (sRun->OneIn(4))
+        group->mUnits.clear();
+}
+
+static void __fastcall SetGroupGoal(EEActiveGroup *group, int, EEUnitGoal *goal, bool unknownb5)
+{
+    sRun->Put("group's goal");
+    PutOrder(goal);
+    sRun->Put(unknownb5);
+}
+
+static void __fastcall DealOut(EEActiveGroup *group)
+{
+    sRun->Put("deal out");
+    PutUnits(group->mUnits);
+    sRun->Put(group->mUnknown6c);
+    sRun->Put((U32)sPlayers[1]->mActiveGroups.size());
+    sRun->Put(sPlayers[1]->mActiveGroups.back() == group);
+}
+
+static void __fastcall Answer(EEPlayer *player, int, EEUnit *unit)
+{
+    sRun->Put("answer");
+    sRun->Put(player->mPlayerNumber);
+    PutUnit(unit);
+}
+
+DIFFTEST(LoadsTransport, "EEMLoadTransport::Execute")
+{
+    static const S32 sTypes[] = { kClassLandTransport, kClassHelicopterTransport, kClassNavalTransport, kClassFortress, 1 };
+    static void *sTransportTable[66];           // the first is the class's type, for dynamic_cast
+    static void *sPlayerTable[64];
+    static Made<EEUGLoadTransport> sLoad;
+    static Made<EEUGLocation> sElsewhere;
+    static Made<EESelectedGroup> sSelection;
+    static RTSUnitLink sLink;
+    void (EEMLoadTransport::*execute)();
+    void *load = Original("EEUGLoadTransport::vftable");
+    void *location = Original("EEUGLocation::vftable");
+    void *selected = Original("EESelectedGroup::vftable");
+    S32 i;
+
+    t.Function(execute);
+    memcpy(sTransportTable, (void **)Original("EEUCLandTransport::vftable") - 1, sizeof(sTransportTable));
+    sTransportTable[1 + 0x74 / 4] = (void *)StartState;
+    memcpy(sPlayerTable, Original("EEPlayer::vftable"), sizeof(sPlayerTable));
+    for (i = 0; i < 64; i++)
+        if (sPlayerTable[i] == (void *)0x00558f45)
+            sPlayerTable[i] = (void *)Answer;
+    Replace(0x0052e6ef, (void *)WhoPlays);
+    Replace(0x0053b889, (void *)FindThing);
+    Replace(0x0060a1fe, (void *)ChooseWhoFits);
+    Replace(t, "EEComplexUnit::FUN_005f05bd", (void *)GiveLoad);
+    Replace(t, "EEComplexUnit::FUN_005efcf0", (void *)SetState);
+    Replace(t, "EEUGLoadTransport::FUN_006141b6", (void *)FindRendezvous);
+    Replace(t, "EEUGLoadTransport::FUN_0061416e", (void *)FindLoadDistance);
+    Replace(t, "EEActiveGroup::FUN_005dce49", (void *)TakeNoAverages);
+    Replace(t, "EEActiveGroup::FUN_005dd2d8", (void *)IsOfKind);
+    Replace(t, "EEActiveGroup::FUN_005db455", (void *)JoinGroup);
+    Replace(t, "EEActiveGroup::FUN_005dee09", (void *)DropWhoCannotMove);
+    Replace(t, "EEActiveGroup::FUN_005dd436", (void *)SetGroupGoal);
+    Replace(t, "EEActiveGroup::FUN_005dd463", (void *)DealOut);
+    while (t.Case(20000)) {
+        MakeUnits(t);
+        for (i = 0; i < kThings; i++) {
+            EEComplexUnit *thing = sThings[i];
+            *(void ***)(EEUnitClass *)sClasses[i] = sTransportTable + 1;
+            sClasses[i]->mClassType = sTypes[t.Random(0, 4)];
+            sUpgrades[i]->mSpeed = t.OneIn(3) ? 0.0f : 1.0f;
+            thing->mUnitID = kThings - i;
+            thing->mLink = t.OneIn(8) ? NULL : &sLink;
+        }
+        sLoad.Clear();
+        *(void **)(EEUGLoadTransport *)sLoad = load;
+        sLoad->mKind = kGoalLoadTransport;
+        std::vector<EEComplexUnit *> &before = *new (&sLoad->mLoadableUnits.mItems) std::vector<EEComplexUnit *>;
+        if (t.OneIn(2))
+            before.push_back(sThings[t.Random(0, kThings - 1)]);
+        sLoad->mContainer = sThings[0];
+        sLoad->mLoadableUnitRendezvousTile.SetXY(t.Random(0, 8), t.Random(0, 8));
+        sElsewhere.Clear();
+        *(void **)(EEUGLocation *)sElsewhere = location;
+        sElsewhere->mKind = kGoalLocation;
+        for (i = 0; i < kThings; i++)
+            sThings[i]->mUnknown1ec = t.OneIn(3) ? NULL
+                : t.OneIn(2) ? (EEUnitGoal *)(EEUGLocation *)sElsewhere : (EEUGLoadTransport *)sLoad;
+        sSelection.Clear();
+        *(void **)(EESelectedGroup *)sSelection = selected;
+        std::vector<EEComplexUnit *> &chosen = *new (&sSelection->mUnits) std::vector<EEComplexUnit *>;
+        S32 leaveOut = t.Random(1, 6);
+        for (i = 0; i < kThings; i++)
+            if (!t.OneIn(leaveOut))
+                chosen.push_back(sThings[i]);
+        *(void ***)(EEPlayer *)sPlayers[1] = sPlayerTable;
+        sPlayers[1]->mSelection = sSelection;
+        new (&sPlayers[1]->mActiveGroups) std::vector<EEActiveGroup *>;
+
+        EEMLoadTransport order((U32)t.Random(0, t.OneIn(9) ? kThings : kThings - 1),
+                               t.OneIn(3) ? (U32)t.Random(0, kThings - 1) : kNoUnit, false);
+        order.mOriginatingSlot = (unsigned char)t.Random(0, 5);
+        (order.*execute)();
+
+        PutUnits(before);
+        t.Put((U32)sPlayers[1]->mActiveGroups.size());
+        sPlayers[1]->mActiveGroups.~vector();
+        chosen.~vector();
+        before.~vector();
+    }
+}
+
+// --- a key that makes the selected units' class wider or narrower
+
+DIFFTEST(ChangesCollisionSphere, "EEMChangeSelectedUnitCollisionSphere::Execute")
+{
+    static Made<EESelectedGroup> sSelection;
+    void (EEMChangeSelectedUnitCollisionSphere::*execute)();
+    void *selected = Original("EESelectedGroup::vftable");
+    S32 *kind;
+    S32 i;
+
+    t.Function(execute);
+    t.Find("DAT_00912d60", kind);
+    Replace(0x0052e6ef, (void *)WhoPlays);
+    while (t.Case(5000)) {
+        MakeUnits(t);
+        sSelection.Clear();
+        *(void **)(EESelectedGroup *)sSelection = selected;
+        std::vector<EEComplexUnit *> &chosen = *new (&sSelection->mUnits) std::vector<EEComplexUnit *>;
+        for (i = 0; i < kThings; i++) {
+            sClasses[i]->mTerrain = (unsigned char)t.Random(0, 7);
+            sClasses[i]->mInnerCollisionSphere = t.RandomFloat(0.0f, 2.0f);
+            sClasses[i]->mOuterCollisionSphere = t.RandomFloat(0.0f, 2.0f);
+            sThings[i]->mNext = i + 1 < kThings ? (EEComplexUnit *)sThings[i + 1] : NULL;
+            if (t.OneIn(3))
+                chosen.push_back(sThings[i]);
+        }
+        sPlayers[2]->mFirstUnit = sThings[0];
+        sPlayers[1]->mSelection = t.OneIn(10) ? NULL : (EESelectedGroup *)sSelection;
+        *kind = t.Random(8, 11);
+
+        EEMChangeSelectedUnitCollisionSphere order(RandomBool(t));
+        order.mOriginatingSlot = 3;
+        (order.*execute)();
+
+        for (i = 0; i < kThings; i++) {
+            t.Put(sClasses[i]->mInnerCollisionSphere);
+            t.Put(sClasses[i]->mOuterCollisionSphere);
+            t.Put(sThings[i]->mUnknown244);
+        }
+        chosen.~vector();
     }
 }

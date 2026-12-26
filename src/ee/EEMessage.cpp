@@ -5383,6 +5383,22 @@ bool EEMSelfDestruct::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMSendFlare::Execute()
+{
+    std::vector<EEPlayer *> allies;
+    U2DPoint<S32> where(0, 0);
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    allies = player->mAllies;
+    where.SetX(mPoint.x);
+    where.SetY(mPoint.y);
+    player->AddEvent(where, 3, player, -1, true);
+    for (std::vector<EEPlayer *>::iterator ally = allies.begin(); ally != allies.end(); ++ally) {
+        (*ally)->AddEvent(where, 3, *ally, -1, true);
+        (*ally)->FUN_0043d724(player, where);
+    }
+}
+
 void EEMSendFlare::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();

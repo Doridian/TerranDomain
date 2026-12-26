@@ -155,3 +155,6 @@ which multiplayer between the original and a port would have to keep.
 | ee:005f70a3 (dividing a group for its path) | Goes through the submarines with an iterator compared with the end of the aircraft's list | code |
 | ee:005f670a (a group's search) | Lets go of the path request it got, and only then tests whether it got one | code |
 | ee:005f93f3 (the area of a selection) | Means to take the area most of the units are in, but compares pairs whose first part is the area: it gets the one with the highest number | code, `make difftest` |
+| ee:005db641 (`EEActiveGroup`, places for a walk) | The direction there is made one of length 1 with x already divided when y is, so it's skewed; that direction is what units and places are sorted by | code, `make difftest` |
+| ee:005db641 | From far away, gives each of the formation's places to a unit without asking whether there are as many units | code |
+| ee:004bd8c9 (`EEMSetAirportCommand`, command 15: all three kinds of aircraft) | With a target to attack puts one and the same goal into three queues, and each of them deletes it | code |

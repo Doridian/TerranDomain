@@ -123,8 +123,8 @@ They need classes that nobody has decompiled:
 
 `EEMessage.cpp` has the game's 104 messages: constructors, wire format, factory, and what lets
 an order through ([NETWORK.md](NETWORK.md) has the table). Of their `Execute`s it has those
-about the game, the selection and groups; the rest are declared in `EEMessages.h` and wait for goals
-(attack, build, gather, load, rally) or for the user interface.
+about the game, the players, the selection and groups; ten are only declared in `EEMessages.h` and wait
+for the user interface, the camera or the server (among them cheats, chat and the zoom).
 `EEGameOptions.cpp` has the lobby's settings. `EEWorld.h`, `EEServer.h`, `EEClient.h`,
 `EEUserInterface.h` and a few more say at the top that they have only what others need.
 
@@ -140,6 +140,20 @@ that has units: `new EEActiveGroup`, 005dd18b takes the units of that kind, 005d
 can't move, 005dd436 sets the goal, 005dd463 deals it out to the units. A unit that the order isn't for
 goes into a second group that just walks there (005de545, 005de859, 005deb70, 005dee6a). One unit,
 drawn at random, answers: that uses the simulation's random numbers.
+
+**005dd463 deals the order out.** The group's `mUnknown6c` is the state that the units' scripts are to
+enter, and says which goal it is. Each unit gets a copy of its own (0060a9cf). It replaces the goals
+of queue 0, or goes to their end if the order is queued (`mUnknownb5`) and the unit has something to
+do. Aircraft in an airport get it in queue 1 too, for after the start; an airport gets it in 1 to 3, one
+for each kind of aircraft. A priest or doctor that can do nothing with the target gets another order,
+such as to walk there.
+
+**A walk goes to a place each** (005db641): the group's formation makes the places around the target.
+From far away (further than the group is wide, and not from around it) units and places are both
+sorted across the way there, with a tenth of the distance along it added, and the first unit gets the
+first place, so that few cross. From near, the slowest unit first takes the free place that's nearest
+to it, then the next. Aircraft in an airport are handled before, without a place. When unloading, only
+those with passengers get the order to; the others just walk.
 
 ## Units, players and the world
 
@@ -158,7 +172,7 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written but for 0055b4ad, 0055bcea, 0055c00e, 0055cd08 and 0055cd84 |
 | `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
-| `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written but for `EEActiveGroup`'s 005db641 and 005dd463 |
+| `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |
 | `EEGroupPathRequest.h`, `EEFormation.h`, `EEF*.h` | a group's way, and its formation. Written |
 | `EEPPatrolGroup.h` | the flags of a patrol. Written |
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |

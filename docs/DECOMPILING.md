@@ -374,6 +374,12 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   isn't used leaves no code, yet makes the compiler stop inlining earlier
   (`GEViewport::GetFrustrumWorldPlanes`, `lle:10048fce`). It's probably what's
   left of an assertion.
+  Every inline getter and `size()` counts, too, although it leaves no code
+  either: where the original calls something small that ours has inline, more
+  getters before it help, and where ours calls, reading the members directly
+  does. It counts in the order of the source. VC6 may lay out a `switch`'s
+  cases in another, so which of them has the calls tells how they were
+  written (`EEMSetAirportCommand::Execute`, `ee:004bd8c9`).
 - **`#pragma optimize("g", off)`**: `GEVector::GetQuantizedVersion`
   (`lle:10047b6c`) reads each variable from the stack and writes it back.
   Without global optimisation, the stack slots follow a hash of the

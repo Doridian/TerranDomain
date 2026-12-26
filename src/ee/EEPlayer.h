@@ -101,7 +101,7 @@ public:
     virtual void FUN_00558f45(EEUnit *unit);
     virtual void FUN_0055c7c0();
     virtual void FUN_0055c802();                                    // a tick
-    virtual void FUN_0043d724(S32, S32) {}
+    virtual void FUN_0043d724(EEPlayer *from, const U2DPoint<S32> &where) {}   // an ally sent a flare
     virtual void FUN_00558fa5(std::vector<EEReplacedUnit> &units);                 // units become others
     virtual S32 FUN_0055a06c(U32 major, U32 minor);
     virtual void FUN_0055a569(S32);
