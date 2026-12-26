@@ -654,7 +654,7 @@ DIFFTEST(PlayerDiplomacy, "EEPlayer::FUN_0055b8e1")
     Replace(t, "EEPlayer::FUN_0055bc4e", NoteShown);
     Replace(t, "EEWorld::FUN_00530d4b", NoteWorld);
     Replace(t, "EEWorld::FUN_0052d3fe", NoteOther);
-    Replace(0x005150f2, NoteOther);
+    Replace(t, "EEMiniMap::FUN_005150f2", NoteOther);
     sUnitTable[0xc / 4] = (void *)Sees;
     sUnitTable[0x24 / 4] = (void *)SeesNoMore;
     while (t.Case(5000)) {

@@ -299,6 +299,30 @@
 00513c4c	func	??1?$RTSRegionTable@PAVEEEffect@@@@UAE@XZ	RTTI of the vtable it sets
 00513c61	func	??_G?$RTSRegionTable@PAVEEEffect@@@@UAEPAXI@Z	slot 0 of the vtable with that name in the RTTI
 00513c7d	func	??0?$RTSRegionTable@PAVEEEffect@@@@QAE@PAVRTSMap@@J@Z	RTTI of the vtable it sets
+00516071	func	?Find@?$UList@UMMPlayerUnit@EEMiniMap@@@@QBEPAU?$UListNode@UMMPlayerUnit@EEMiniMap@@@@UMMPlayerUnit@EEMiniMap@@@Z	lle's list, for the small map's marks: its pool is the one at 00944fe0, whose vtable has the class by RTTI
+00516098	func	?Clear@?$UList@UMMPlayerUnit@EEMiniMap@@@@QAEXXZ	lle's list, for the small map's marks: its pool is the one at 00944fe0, whose vtable has the class by RTTI
+005160bd	func	?InsertAfter@?$UList@UMMPlayerUnit@EEMiniMap@@@@QAEXPAU?$UListNode@UMMPlayerUnit@EEMiniMap@@@@ABUMMPlayerUnit@EEMiniMap@@@Z	lle's list, for the small map's marks: its pool is the one at 00944fe0, whose vtable has the class by RTTI
+00516117	func	?InsertFirst@?$UList@UMMPlayerUnit@EEMiniMap@@@@QAEXABUMMPlayerUnit@EEMiniMap@@@Z	lle's list, for the small map's marks: its pool is the one at 00944fe0, whose vtable has the class by RTTI
+00516151	func	?Remove@?$UList@UMMPlayerUnit@EEMiniMap@@@@QAEXPAU?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@Z	lle's list, for the small map's marks: its pool is the one at 00944fe0, whose vtable has the class by RTTI
+0051618b	func	?Clear@?$UList@UMMMapUnit@EEMiniMap@@@@QAEXXZ	lle's list, for the small map's marks: its pool is the one at 00944fa0, whose vtable has the class by RTTI
+005161b0	func	?InsertAfter@?$UList@UMMMapUnit@EEMiniMap@@@@QAEXPAU?$UListNode@UMMMapUnit@EEMiniMap@@@@ABUMMMapUnit@EEMiniMap@@@Z	lle's list, for the small map's marks: its pool is the one at 00944fa0, whose vtable has the class by RTTI
+00516209	func	?InsertFirst@?$UList@UMMMapUnit@EEMiniMap@@@@QAEXABUMMMapUnit@EEMiniMap@@@Z	lle's list, for the small map's marks: its pool is the one at 00944fa0, whose vtable has the class by RTTI
+00516243	func	?Remove@?$UList@UMMMapUnit@EEMiniMap@@@@QAEXPAU?$UListNode@UMMMapUnit@EEMiniMap@@@@@Z	lle's list, for the small map's marks: its pool is the one at 00944fa0, whose vtable has the class by RTTI
+0051627d	func	?SetSize@?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@QAE_NKKK@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fe0, or its vtable's class by RTTI
+0051638a	func	?SetSize@?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@QAE_NKKK@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fa0, or its vtable's class by RTTI
+00516543	func	??0?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@QAE@XZ	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fe0, or its vtable's class by RTTI
+0051657d	func	??0?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@QAE@XZ	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fa0, or its vtable's class by RTTI
+005165b7	func	??0?$UMemoryPoolChunk@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@QAE@K@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fe0, or its vtable's class by RTTI
+00516622	func	??0?$UMemoryPoolChunk@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@QAE@K@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fa0, or its vtable's class by RTTI
+0051668e	func	?Delete@?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@QAEXPAU?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fe0, or its vtable's class by RTTI
+005166e4	func	?New@?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@QAEPAU?$UListNode@UMMPlayerUnit@EEMiniMap@@@@XZ	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fe0, or its vtable's class by RTTI
+005167c7	func	?Delete@?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@QAEXPAU?$UListNode@UMMMapUnit@EEMiniMap@@@@@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fa0, or its vtable's class by RTTI
+00516826	func	?New@?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@QAEPAU?$UListNode@UMMMapUnit@EEMiniMap@@@@XZ	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fa0, or its vtable's class by RTTI
+0051690f	func	?Grow@?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@AAE_NXZ	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fe0, or its vtable's class by RTTI
+00516982	func	?Grow@?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@AAE_NXZ	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fa0, or its vtable's class by RTTI
+00516a47	func	??8MMMapUnit@EEMiniMap@@QBE_NABU01@@Z	called by the search in a list of them (inline in 00515d68) with four fields compared
+00516a77	func	??_G?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@UAEPAXI@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fe0, or its vtable's class by RTTI
+00516a99	func	??_G?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@UAEPAXI@Z	lle's pool, for the nodes of a list of the small map's marks: called with the one at 00944fa0, or its vtable's class by RTTI
 005170c4	func	??0?$UMemoryPool@VEETUnitList@@@@QAE@XZ	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
 0051712a	func	?Delete@?$UMemoryPool@VEETUnitList@@@@QAEXPAVEETUnitList@@@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
 0051718d	func	?DumpStats@?$UMemoryPool@VEETUnitList@@@@QAEX_N@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
@@ -311,6 +335,9 @@
 00517579	func	??_G?$UMemoryPool@VEETUnitList@@@@UAEPAXI@Z	lle's pool, for EETUnitList (12 bytes, its vtable 0082c5e8's constructor is in New): EETile's static at 00913038
 00519668	func	?clear@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAEXXZ	the vector of RTSMap's rectangles to show, 20 bytes each (mCriticalSectionForColoredRectangles guards it)
 00519777	func	??4RTSColoredRectangle@@QAEAAU0@ABU0@@Z	the vector of RTSMap's rectangles to show, 20 bytes each (mCriticalSectionForColoredRectangles guards it)
+00519c6a	func	??0?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE@XZ	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
+00519c8d	func	?Insert@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@AAEXV?$list_iterator@URTSMiniMapBattle@@@2@ABURTSMiniMapBattle@@@Z	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
+00519ce5	func	?erase@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE?AV?$list_iterator@URTSMiniMapBattle@@@2@V32@0@Z	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
@@ -1377,3 +1404,5 @@
 00942500	data	RTSUnit::sTileYStringID	made from the string "RTSUnit-TileY", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00942510	data	RTSUnit::sTileXStringID	made from the string "RTSUnit-TileX", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00942528	data	RTSUnit::sUnitIDStringID	made from the string "RTSUnit-UnitID", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00944fa0	data	?sPool@?$UList@UMMMapUnit@EEMiniMap@@@@2V?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@A	the vtable its constructor sets, by RTTI
+00944fe0	data	?sPool@?$UList@UMMPlayerUnit@EEMiniMap@@@@2V?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@A	the vtable its constructor sets, by RTTI

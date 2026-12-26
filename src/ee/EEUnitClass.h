@@ -253,6 +253,13 @@ public:
     float GetLineOfSight() const { return mLineOfSight; }
     float GetAcceleration() const { return mAcceleration; }
     float GetSpeed() const { return mSpeed; }
+    S32 GetAttack() const { return mAttack; }                       // from here our names
+    S32 GetReloadTime() const { return mReloadTime; }
+    S32 GetHitPoints() const { return mHitPoints; }
+    S32 GetFlightTime() const { return mFlightTime; }
+    S32 GetLeadership() const { return mLeadership; }
+    S32 GetField_38c() const { return mField_38c; }
+    S32 GetArmor(U32 kind) const { return mArmor[kind]; }
     float GetAngularAcceleration() const { return mAngularAcceleration; }
     float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
     float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }

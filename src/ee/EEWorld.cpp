@@ -44,6 +44,7 @@
 #include "EEPPatrolGroup.h"
 #include "EEServer.h"
 #include "EESoundObject.h"
+#include "EEStartingResources.h"
 #include "EETechTree.h"
 #include "EETerrainTable.h"
 #include "EEUIFScenarioEditor.h"
@@ -56,6 +57,7 @@
 #include "EmpireEarth.h"
 
 #include <algorithm>
+#include <map>
 #include <stdio.h>
 
 void FUN_004db772(bool);                    // lets go of the model that orbitals share
@@ -65,6 +67,8 @@ void FUN_004db772(bool);                    // lets go of the model that orbital
 // release perhaps: this makes up for it, and does nothing either.
 #define LESS_INLINING mTeams.size()
 #define LESS_INLINING_5 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
+#define LESS_INLINING_7 LESS_INLINING_5; LESS_INLINING; LESS_INLINING
+#define LESS_INLINING_28 LESS_INLINING_7; LESS_INLINING_7; LESS_INLINING_7; LESS_INLINING_7
 
 const S32 kAlliedWonder = 4;                // the wonder that lets allies have more units
 const U32 kMaxPlayers = 17;
@@ -1001,7 +1005,7 @@ void EEWorld::FUN_0052f29a(EEGameState *state)
 {
     delete DAT_009428a8;
     DAT_009428a8 = new EEMiniMap(GERasterizer::GetActiveRasterizer()->GetScreen(DAT_00919428), NULL, state->mPlayers[state->mOwnPlayer]);
-    DAT_009428a8->FUN_00514536(mMap);
+    DAT_009428a8->FUN_00514536(GetMap());
     FUN_0065ec44(DAT_009428a8);
 }
 
@@ -1111,6 +1115,307 @@ S32 EEWorld::FUN_0052f7f6()
         }
     }
     return result;
+}
+
+// What a computer player has gathered is made up: from what the best person has.
+void EEWorld::FUN_0052f853()
+{
+    LESS_INLINING_28;
+    LESS_INLINING_28;
+
+    std::multimap<S32, U32, std::greater<S32> >::iterator at;
+    std::multimap<S32, U32, std::greater<S32> > scores;
+    std::map<U32, Class_00532ba5> results;
+    Class_00532ba5 result;
+    UWideString unused;
+    UWideString computerName;
+    std::vector<U32> players;
+    bool isOwnMissing = false;
+    U32 persons = 0;
+    U32 i;
+
+    mUnknownd8.mUnknown24 = mUnknownb90;
+    mUnknownd8.mUnknown30 = GetMap()->FUN_00513ae5();
+    mUnknownd8.mUnknown35 = mUnknownb96;
+    mUnknownd8.mUnknown34 = mUnknownb9f;
+    mUnknownd8.mUnknown36 = mOptions.mField_409 || (mOptions.mField_380.GetLength() > 0 && mOptions.mField_3fc > 0);
+    mUnknownd8.mUnknown37 = mOptions.mField_380.GetLength() > 0 && mOptions.mField_3fc > 0;
+    mUnknownd8.mUnknown2c = gPhysicsThread->mTime;
+    if (mUnknownd8.mUnknown37)
+        mUnknownd8.mUnknown10 = mOptions.mField_380;
+    players.clear();
+    for (i = 0; i < mPlayerCount; i++) {
+        EEPlayer *player = GetPlayer(i);
+
+        if (player->mUnknown467 && player->mUnknowna30 == 0) {
+            if (GetPlayer(mOwnPlayer) == player)
+                isOwnMissing = true;
+            if (!player->mUnknownb44)
+                continue;
+        }
+        players.push_back(i);
+    }
+
+    U32 computers = 0;
+
+    scores.clear();
+    for (i = 0; i < players.size(); i++) {
+        EEPlayer *player = GetPlayer(players[i]);
+
+        if (!player->Slot74()) {
+            gResource->GetString(30241, computerName);
+            if (player->mName.Equals(computerName))
+                sprintf(result.mUnknown364, " #%d", ++computers);
+            else
+                result.mUnknown364 = "";
+            for (U32 resource = 2; resource < 7; resource++) {
+                S32 start = EEStartingResources::FUN_00526bc1(mOptions.mStartingResources)->mResources[resource - 2];
+                U32 statistic;
+
+                switch (resource) {
+                case 2:
+                    statistic = 7;
+                    break;
+                case 3:
+                    statistic = 8;
+                    break;
+                case 4:
+                    statistic = 10;
+                    break;
+                case 5:
+                    statistic = 9;
+                    break;
+                case 6:
+                    statistic = 11;
+                    break;
+                default:
+                    continue;
+                }
+
+                EEPlayer *best = NULL;
+
+                for (U32 j = 0; j < players.size(); j++) {
+                    EEPlayer *other = GetPlayer(players[j]);
+
+                    if (other->Slot74()) {
+                        if (best == NULL || other->mStatistics.FUN_0055dcc5(statistic) > best->mStatistics.FUN_0055dcc5(statistic))
+                            best = other;
+                    }
+                }
+
+                S32 most = best->mStatistics.FUN_0055dcc5(statistic);
+                S32 mostUsed = most - best->mResources[resource] + start;
+                U32 isEnemy;
+
+                if (player != best)
+                    isEnemy = best->mIsEnemy[player->mPlayerNumber];
+
+                float factor = gPhysicsThread->FUN_005531a8(0.5f, 1.5f);
+                U32 gathered;
+                U32 used;
+
+                if (most > 0) {
+                    gathered = URound(most * factor);
+                    used = URound(mostUsed * factor);
+                } else {
+                    used = player->mStatistics.FUN_0055dcc5(statistic);
+                    gathered = used;
+                }
+
+                S32 missing = used - start - gathered;
+
+                if (missing > 0)
+                    gathered += missing;
+                used -= URound(gPhysicsThread->FUN_005531a8(0.03f, 0.06f) * used);
+                if (gathered > player->mStatistics.FUN_0055dcc5(statistic))
+                    player->mStatistics.FUN_0055dc0d(statistic, gathered);
+                else
+                    gathered = player->mStatistics.FUN_0055dcc5(statistic);
+                player->mResources[resource] = start - used + gathered;
+            }
+        } else {
+            result.mUnknown364 = "";
+        }
+
+        S32 economy = 0;
+        S32 epochs = 0;
+        S32 fighting = 0;
+        S32 society = 0;
+        S32 gathered = 0;
+        S32 start = 0;
+        S32 left = 0;
+        S32 score;
+
+        if (player->mPlayerNumber != 0) {
+            player->mStatistics.FUN_0055e022();
+            for (S32 kind = 0; kind < (S32)kStatisticCount; kind++) {
+                U32 highest = player->mStatistics.FUN_0055dcc5(kind);
+                U32 count = player->mStatistics.GetStatistic(kind).mValues.size();
+
+                switch (kind) {
+                case 1:
+                    fighting += highest * -15;
+                    break;
+                case 2:
+                    fighting += highest * 50;
+                    break;
+                case 3:
+                case 5:
+                    fighting += highest * 20;
+                    break;
+                case 4:
+                    fighting += highest * -5;
+                    break;
+                case 7:
+                    gathered += highest;
+                    economy += highest / 10;
+                    left += player->mResources[2];
+                    start += EEStartingResources::FUN_00526bc1(mOptions.mStartingResources)->mResources[0];
+                    break;
+                case 8:
+                    gathered += highest;
+                    economy += highest / 10;
+                    left += player->mResources[3];
+                    start += EEStartingResources::FUN_00526bc1(mOptions.mStartingResources)->mResources[1];
+                    break;
+                case 9:
+                    gathered += highest;
+                    economy += highest / 8;
+                    left += player->mResources[5];
+                    start += EEStartingResources::FUN_00526bc1(mOptions.mStartingResources)->mResources[3];
+                    break;
+                case 10:
+                    gathered += highest;
+                    economy += highest / 10;
+                    left += player->mResources[4];
+                    start += EEStartingResources::FUN_00526bc1(mOptions.mStartingResources)->mResources[2];
+                    break;
+                case 11:
+                    gathered += highest;
+                    economy += highest / 8;
+                    left += player->mResources[6];
+                    start += EEStartingResources::FUN_00526bc1(mOptions.mStartingResources)->mResources[4];
+                    break;
+                case kStatisticEpoch: {
+                    U32 first;
+
+                    if (player->mStatistics.GetStatistic(kind).mValues.size() <= 1)
+                        first = 0;
+                    else
+                        first = player->mStatistics.GetStatistic(kind).mValues[1].mValue;
+
+                    for (U32 j = 0; j < count; j++) {
+                        U32 time = player->mStatistics.GetStatistic(kind).mValues[j].mTime + 1;
+                        U32 epoch = player->mStatistics.GetStatistic(kind).mValues[j].mValue;
+
+                        if (epoch < first)
+                            epoch = first;
+                        epochs += (S32)((double)mUnknownd8.mUnknown2c / time * (epoch - first) * 100.0 + 0.5);
+                    }
+                    break;
+                }
+                case kStatisticMilitary:
+                    fighting += highest * 10;
+                    break;
+                case kStatisticCitizens:
+                    society += highest * 10;
+                    break;
+                case kStatisticHeroes:
+                    society += player->mStatistics.FUN_0055dd02(kind) * 100;
+                    break;
+                case kStatisticWonders:
+                    society += highest * 500;
+                    break;
+                case kStatisticTributeReceived:
+                    gathered += highest;
+                    break;
+                case kStatisticTechnologies:
+                    society += highest * 2;
+                    break;
+                }
+            }
+
+            S32 used = (gathered - left + start) / 4;
+            S32 least = mUnknownd8.mUnknown36 ? left : 0;
+
+            economy += used > least ? used : least;
+            score = society + fighting + epochs + economy;
+        } else {
+            score = 0x7fffffff;
+        }
+        result.mUnknown350 = economy;
+        result.mUnknown354 = epochs;
+        result.mUnknown358 = fighting;
+        result.mUnknown35c = society;
+        result.mUnknown34c = score;
+        scores.insert(std::pair<const S32, U32>(score, players[i]));
+        results.insert(std::pair<U32, Class_00532ba5>(players[i], result));
+    }
+    mUnknownd8.mUnknown0.clear();
+    mUnknownd8.mUnknown0.resize(scores.size());
+
+    U32 mostSeen = 0;
+
+    for (i = 0, at = scores.begin(); at != scores.end(); ++at, ++i) {
+        EEPlayer *player = GetPlayer(at->second);
+        std::map<U32, Class_00532ba5>::iterator found = results.find(at->second);
+
+        player->mStatistics.FUN_0055dc0d(kStatisticCitizens, player->mStatistics.FUN_0055dcd3(kStatisticCitizens));
+        player->mStatistics.FUN_0055dc0d(kStatisticMilitary, player->mStatistics.FUN_0055dcd3(kStatisticMilitary));
+        mUnknownd8.mUnknown0[i].mUnknown34c = found->second.mUnknown34c;
+        mUnknownd8.mUnknown0[i].mUnknown350 = found->second.mUnknown350;
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown354 = found->second.mUnknown354;
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown358 = found->second.mUnknown358;
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown35c = found->second.mUnknown35c;
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown318 = player->mColor;
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown304 = player->mName + found->second.mUnknown364;
+        (*(mUnknownd8.mUnknown0.begin() + i)).EEPlayerStatistics::operator=(player->mStatistics);
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown360 = player->mUnknown464;
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown324 = player->mUnknowna30;
+        (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown32c = player->mStatistics.mUnknown300 != 0 ? player->mStatistics.mUnknown300 : mUnknownd8.mUnknown2c;
+        if (player->mPlayerNumber > 0)
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown328 = mOptions.mPlayers[player->mPlayerNumber - 1].mTeam;
+        else
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown328 = 0;
+        for (U32 resource = 2; resource < 7; resource++)
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown330[resource] = player->mResources[resource];
+        if (player->mPlayerNumber == mOwnPlayer) {
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown361 = true;
+            mUnknownd8.mUnknown28 = i;
+        } else if (isOwnMissing) {
+            isOwnMissing = false;
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown361 = true;
+            mUnknownd8.mUnknown28 = i;
+        } else {
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown361 = false;
+        }
+        if (player->Slot74()) {
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown362 = true;
+            if (i > 0)
+                persons++;
+            if ((*(mUnknownd8.mUnknown0.begin() + i)).FUN_0055dcc5(kStatisticTilesSeen) > mostSeen)
+                mostSeen = (*(mUnknownd8.mUnknown0.begin() + i)).FUN_0055dcc5(kStatisticTilesSeen);
+        } else {
+            (*(mUnknownd8.mUnknown0.begin() + i)).mUnknown362 = false;
+        }
+    }
+    for (i = 0, at = scores.begin(); at != scores.end(); ++at, ++i) {
+        EEPlayer *player = GetPlayer(at->second);
+
+        if (!player->Slot74()) {
+            U32 state = player->mUnknowna30;
+            U32 seen;
+
+            if (state == 1)
+                seen = (U32)(gPhysicsThread->FUN_005531a8(0.75f, 0.9f) * mostSeen + 0.5f);
+            else if (state == 2)
+                seen = (U32)(gPhysicsThread->FUN_005531a8(0.6f, 0.75f) * mostSeen + 0.5f);
+            else
+                seen = (U32)(gPhysicsThread->FUN_005531a8(0.6f, 0.9f) * mostSeen + 0.5f);
+            (*(mUnknownd8.mUnknown0.begin() + i)).FUN_0055dc0d(kStatisticTilesSeen, seen);
+        }
+    }    if (persons > 1 && mUnknownd8.mUnknown36 == true)
+        mUnknownd8.mUnknown36 = false;
 }
 
 void EEWorld::FUN_00530659()

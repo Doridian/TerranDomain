@@ -117,7 +117,7 @@ They need classes that nobody has decompiled:
 | --- | --- |
 | loading the media | graphics `004d29bc`, `004d1ad4`, `004d2ed8`, `004d2f81`, `004d33c5`; terrain `004d579a`, `004d586f`, `004d5a54`, `004d5acb`; terrain colours `004d50bb`; buttons `004cfe6b`, `004cff8b`, `004d016b`, `004d036e`; model points `004d3c73`, `004d4d8e` |
 | tables of managers | civilizations `00669292`, unit sets `0052c0a3`, ambient sounds `0051a74e` |
-| rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c`, effects of events `005ba072` ff. |
+| rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c` |
 
 ## The messages
 
@@ -182,12 +182,14 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitGoal.h`, `EEUG*.h`, `EEGoalQueueContainer.h` | what a unit is to do: below. Written |
 | `EEAreaEffect.h`, `EEAE*.h`, `EEAEManager.h`, `EEUnitAreaEffectList.h` | what a unit gives to those around it (healing, morale, economy, cloaking, immunity): below. Written |
 | `EECalamity.h`, `EECalamityClass.h`, `EECC*.h`, `EECalamityManager.h`, `EEContagion*.h`, `EEPCalamityHelper.h` | calamities: below. Written |
-| `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300`. Written but for 0052f853, the statistics at the end |
+| `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300`. Written. 0052f853 sums up the game at its end: the score of each player, for economy, epoch, military and society. What a computer player has gathered is made up there, from 0.5 to 1.5 of the best person's, and so is how much it explored |
 | `RTSPhysics.h`, `EEPhysics.h` | the thread that plays the ticks ([SIMULATION.md](SIMULATION.md)). Written |
 | `EETeam.h`, `EEGameState.h` | players allied for good and what they win by; a game to start, new or loaded, before the world has it (`EEWorld::FUN_0052e7c8`) |
 | `EEUnitAction.h`, `EEUnitTrigger.h`, `UnitAIWords.h` | what a unit does by itself: its script's states, their triggers, and the reader of the `.tai` files ([UNITAI.md](UNITAI.md)). Written |
 | `EEDoppelganger.h`, `EEComplexDoppelganger.h`, `EEDoppelgangerManager.h` | what players still see of units under the fog ([OBJECTS.md](OBJECTS.md), "Doppelgangers"). Written |
 | `EEGhostUnit.h` | the picture of a building that a player is placing. Written |
+| `EEEvent.h` | events: what a technology does, a list of effects each (`EEEffectType`). Most change a number of a class for one player (`EEEffectAttribute`), and with it his units'. Written |
+| `EEMiniMap.h`, `RTSMiniMap.h` | the small map ([MAP.md](MAP.md)). Written, but not `EEUIMiniMap`, which draws it |
 | `RTSMap.h`, `EEMap.h`, `RTSTile.h`, `EETile.h`, `RTSRegionTable.h` | the map, its tiles with the units on them, and squares of tiles ([MAP.md](MAP.md)). Written |
 
 ### What a unit is to do

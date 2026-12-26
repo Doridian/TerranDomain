@@ -27,13 +27,16 @@ public:
     U32 GetCount() const { return mCount; }
     bool GetIsEmpty() const { return mFirst == 0; }
 
-    Node *Find(const T &data) const         // 0 if it isn't there
+    Node *Find(T data) const                // 0 if it isn't there
     {
-        Node *node = mFirst;
-        for (; node != 0; node = node->mNext)
-            if (node->mData == data)
-                return node;
-        return node;
+        Node *found = 0;
+        for (Node *node = mFirst; node != 0; node = node->mNext) {
+            if (node->mData == data) {
+                found = node;
+                break;
+            }
+        }
+        return found;
     }
 
     void Clear()
@@ -85,12 +88,15 @@ void UList<T>::InsertAfter(Node *node, const T &data)
     added->mPrevious = 0;
     added->mNext = 0;
     if (node != 0) {
-        added->mPrevious = node;
         if (node->mNext != 0) {
+            added->mPrevious = node;
             added->mNext = node->mNext;
-            node->mNext->mPrevious = added;
+            added->mNext->mPrevious = added;
+            node->mNext = added;
+        } else {
+            added->mPrevious = node;
+            node->mNext = added;
         }
-        node->mNext = added;
     } else {
         added->mNext = mFirst;
         if (mFirst != 0)

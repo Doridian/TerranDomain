@@ -129,11 +129,11 @@ public:
     U32 mUnknown328;                                            // 328
     U32 mUnknown32c;                                            // 32c
     U32 mUnknown330[7];                                         // 330
-    U32 mUnknown34c;                                            // 34c
-    U32 mUnknown350;                                            // 350
-    U32 mUnknown354;                                            // 354
-    U32 mUnknown358;                                            // 358
-    U32 mUnknown35c;                                            // 35c
+    U32 mUnknown34c;                                            // 34c the score, of the four that follow
+    U32 mUnknown350;                                            // 350 for resources
+    U32 mUnknown354;                                            // 354 for epochs
+    U32 mUnknown358;                                            // 358 for fighting
+    U32 mUnknown35c;                                            // 35c for citizens, heroes, wonders and technologies
     signed char mUnknown360;                                    // 360
     bool mUnknown361;                                           // 361
     bool mUnknown362;                                           // 362

@@ -186,7 +186,11 @@ def plain(name: str) -> str:
     that the compiler makes, as well."""
     if name.startswith("?"):
         try:
-            return demangle.demangle(name).name.spell(tags=False).replace("`vftable'", "vftable").replace("`local vftable'", "vftable")
+            n = demangle.demangle(name).name.spell(tags=False)
+            for t in ("`vftable'", "`local vftable'"):
+                if n.endswith("::" + t):
+                    return n[:-len(t)].replace("> >", ">>") + "vftable"     # as classes.tsv closes nested templates
+            return n
         except demangle.Error:
             parts = name[1:].split("@@", 1)[0].split("@")
             return "::".join(reversed(parts))

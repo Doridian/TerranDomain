@@ -73,6 +73,7 @@ public:
     U32 FUN_0055dcd3(U32 kind);                             // what it is
     U32 FUN_0055dd02(U32 kind);                             // how often it rose
     static U32 FUN_0055dd66(EEUnit *unit);                  // which kind a unit counts as, 0 for none
+    EEPlayerStatistic GetStatistic(U32 kind) { return mStatistics[kind]; }     // a copy (our name)
     void FUN_0055dde0();                                    // all back to 0
     void FUN_0055e022();                                    // drops values of number 12 that say nothing new
 

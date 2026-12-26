@@ -15,6 +15,7 @@ Read in the code, and tested where it says so in `config/ee/equiv.tsv`.
 | `RTSTile`, `EETile` | a tile: its height, its kind of terrain, a list of the units on it, how many units of each player see it, and what players remember of units (`EEDoppelganger`) | 0051979c–0051a072, 00513c22, 00516b92–00517579 |
 | `RTSMap` | the tiles and the mesh (`GETerrainMesh`), changing heights, finding a tile by a line, areas that are shown | 0051759b–005197dd |
 | `EEMap` | textures and colours, cliffs, the water, unit and effect regions | 005112d5–00513c7d |
+| `RTSMiniMap`, `EEMiniMap` | the small map, below | 00513d1d–00516b6d, 005197dd–00519c8d |
 | `RTSRegionTable` | squares of tiles with lists of units (3 tiles wide) or effects (10) | 005139e8, 00513c7d |
 
 The world has one, `EEWorld::GetMap()`. The map is a rhombus: a rectangle on
@@ -122,6 +123,70 @@ than the number of his units that see it, so 1 is under the fog (00519f4f,
 00519e26). What he remembers there are doppelgangers ([OBJECTS.md](OBJECTS.md)). 00519022 gives the mesh the counts of the player who's
 shown. 00511694 makes room for another number of players and keeps what
 there was.
+
+## The small map
+
+`EEMiniMap` (00513d1d-00516b6d, `DAT_009428a8`) makes the pictures, its base
+`RTSMiniMap` (005197dd-00519c8d) has the transformations and the battles.
+`EEUIMiniMap` (0065df8a, 0065e5a6, 0065f314; not written yet) puts them on
+the screen.
+
+There are two pictures:
+
+| | the ground | units and fog |
+| --- | --- | --- |
+| size | 128 by 128 | 64 by 64 |
+| format | 5-6-5 | A4R4G4B4, drawn over the ground |
+| filter | linear | none |
+| made | the whole at once (00515a8e), later only where the ground changes (00515ac4, in tiles) | a pixel at a time, when a tile is seen or a unit moves |
+
+**Scale** (00514536). The map lies on its corner, so it's turned by 45 degrees
+and stands upright, with y mirrored. Its longer playable side times sqrt(2) is
+as long as 127 pixels of the ground, or as the units' picture less one. What the
+shorter side leaves free is halved into margins, from 4 pixels on. Both ways are
+kept as transformations, for clicks. `mPointsWide` and `mPointsHigh` are how many
+tiles a pixel of the ground covers, rounded up.
+
+**A pixel of the ground** (00514c21) is the mean of all points of the mesh within
+half a pixel of it, or the nearest point if there's none. A point's colour is
+
+    the terrain's colour * the point's own colour * light + (0.103, 0.133, 0.188)
+
+cut at 1. The terrain's colour is `EETerrainTable`'s, from `dbterrain`, by the
+tile's texture set; at the far edges the neighbour's. The point's own is the one
+the mesh is drawn with. The light is the point's normal times the direction
+(0, 1.5, 1), made one long. A point that faces away
+counts as black in the mean; a nearest point that does is black without the
+addition, too.
+
+**A pixel of units** (005154d9) is the first of these that there is:
+
+1. a unit there that the player sees, in its player's colour. Deposits of
+   resources, all of player 0, have their class's (`EEColorTable`, by `mField_334`;
+   68 isn't shown).
+   Deposits come first in a pixel's list, so a unit doesn't cover them
+2. a unit he remembers there, in the player's `mDarkColor`, 0.6 of the colour
+3. the fog: black for unexplored, half black for explored, clear where he sees
+
+Airports mark three more pixels, by the way they face. The outline of what the
+camera shows (00515611) is the screen's four corners on height 0, with the camera
+lowered to -30 degrees at least 5 high, and its sides no longer than the front.
+
+The interface counts in 800 by 600 and stretches to the screen: the ground's
+picture is drawn at its size there, the units' at twice its size.
+
+### For the port
+
+- **Other sizes.** The sizes are constants (`kMiniMapWorldSize`, 127 in 00514536), and
+  everything else follows from the two transformations. A greater picture has
+  pixels with no point of the mesh in them, which then take the nearest point's
+  colour: blocks. Interpolate there.
+  The units' picture is 64 pixels for any map, so on a map of 200 tiles a pixel is
+  over 4 tiles, and small groups hide each other.
+- **New terrain.** Nothing here knows water, land or coast: a new kind of
+  ground needs only its colour in `dbterrain`. That goes for space, too. But the
+  light is added to everything, so black comes out as (0.103, 0.133, 0.188), a dark
+  blue. Real black, or stars, needs a rule of its own in 00514c21.
 
 ## For the lockstep
 

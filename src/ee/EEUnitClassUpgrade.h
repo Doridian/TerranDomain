@@ -36,7 +36,7 @@ public:
 
     float GetUnknown90() const { return mUnknown90; }       // (our name)
 
-    void FUN_00627855(EEUnitClassUpgrade *from);
+    virtual void FUN_00627855(EEUnitClassUpgrade *from);
     void FUN_00627872(FSFileSpec &file);                    // writes whether it is loaded
     EESoundObject *FUN_006278b7(U32 index);                 // -1 for one after the other
     EEUnitClassImprovement *FUN_006278d8();
@@ -91,6 +91,7 @@ public:
     float GetArmor(S32 kind) const { return mArmor[kind]; }
     S32 GetFlightTime() const { return mFlightTime; }
     S32 GetPower() const { return mPower; }
+    S32 GetReloadTime() const { return mReloadTime; }       // (our name)
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetRepairRate() const { return mRepairRate; }
     S32 GetCarryAmount() const { return mCarryAmount; }

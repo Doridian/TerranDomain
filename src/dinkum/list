@@ -1,0 +1,112 @@
+// A stand-in for the <list> of Dinkumware's library for VC++ (2.33): ours,
+// see vector. Linked both ways in a ring that a node without a value closes;
+// a node is next, previous, value.
+#ifndef DINKUM_LIST
+#define DINKUM_LIST
+
+#include "memory.inl"
+
+namespace std {
+
+template <class T>
+struct list_node {
+    list_node *mNext;
+    list_node *mPrevious;
+    T mValue;
+};
+
+// not nested in list: VC6 inlines a member defined outside of its class if it
+// returns a nested type
+template <class T>
+class list_iterator {
+public:
+    list_iterator() : mNode(0) {}
+    list_iterator(list_node<T> *node) : mNode(node) {}
+    T &operator*() const { return mNode->mValue; }
+    T *operator->() const { return &**this; }
+    list_iterator &operator++() { mNode = mNode->mNext; return *this; }
+    list_iterator operator++(int) { list_iterator before = *this; ++*this; return before; }
+    list_iterator &operator--() { mNode = mNode->mPrevious; return *this; }
+    bool operator==(const list_iterator &other) const { return mNode == other.mNode; }
+    bool operator!=(const list_iterator &other) const { return !(*this == other); }
+
+    list_node<T> *mNode;
+};
+
+template <class T, class Allocator = allocator<T> >
+class list {
+    typedef list_node<T> Node;
+
+public:
+    typedef size_t size_type;
+    typedef list_iterator<T> iterator;
+
+    list() : mAllocator(Allocator()), mHead(NewNode()), mSize(0) {}
+    ~list()
+    {
+        erase(begin(), end());
+        operator delete(mHead);
+        mHead = 0;
+        mSize = 0;
+    }
+
+    iterator begin() { return iterator(mHead == 0 ? 0 : mHead->mNext); }
+    iterator end() { return iterator(mHead); }
+    size_type size() const { return mSize; }
+    bool empty() const { return size() == 0; }
+    T &front() { return *begin(); }
+    void push_back(const T &value) { Insert(end(), value); }
+    void push_front(const T &value) { Insert(begin(), value); }
+    iterator erase(iterator where)
+    {
+        // not where++, with which VC6 doesn't inline this in the other erase
+        Node *node = where.mNode;
+        where.mNode = node->mNext;
+        node->mPrevious->mNext = node->mNext;
+        node->mNext->mPrevious = node->mPrevious;
+        operator delete(node);
+        --mSize;
+        return where;
+    }
+    // out of line in the original
+    iterator erase(iterator first, iterator last);
+    void clear() { erase(begin(), end()); }
+
+private:
+    Node *NewNode(Node *next = 0, Node *previous = 0)
+    {
+        Node *node = (Node *)operator new(sizeof(Node));
+        node->mNext = next != 0 ? next : node;
+        node->mPrevious = previous != 0 ? previous : node;
+        return node;
+    }
+    void Insert(iterator where, const T &value);
+    void Grow(size_type count);         // checks the size and adds to it: only declared
+
+    Allocator mAllocator;
+    Node *mHead;
+    size_type mSize;
+};
+
+template <class T, class Allocator>
+void list<T, Allocator>::Insert(list_iterator<T> where, const T &value)
+{
+    Node *next = where.mNode;
+    Node *node = NewNode(next, next->mPrevious);
+    Grow(1);
+    new ((void *)&node->mValue) T(value);
+    next->mPrevious = node;
+    node->mPrevious->mNext = node;
+}
+
+template <class T, class Allocator>
+list_iterator<T> list<T, Allocator>::erase(list_iterator<T> first, list_iterator<T> last)
+{
+    while (first != last)
+        erase(first++);
+    return first;
+}
+
+}
+
+#endif

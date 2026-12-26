@@ -1731,6 +1731,54 @@
 00513c4c	RTSRegionTable<EEEffect *>::~RTSRegionTable<EEEffect *>	match	
 00513c61	RTSRegionTable<EEEffect *>::`scalar deleting dtor'	match	
 00513c7d	RTSRegionTable<EEEffect *>::RTSRegionTable<EEEffect *>	match	
+00513d83	EEMiniMap::EEMiniMap	match	
+00513e89	EEMiniMap::`scalar deleting dtor'	match	
+00513ea5	EEMiniMap::~EEMiniMap	match	
+00513eea	EEMiniMap::FUN_00513eea	match	
+00514160	EEMiniMap::FUN_00514160	match	
+0051416f	EEMiniMap::FUN_0051416f	match	
+005141e9	EEMiniMap::FUN_005141e9	match	
+0051426e	EEMiniMap::FUN_0051426e	match	
+00514305	EEMiniMap::FUN_00514305	match	
+00514536	EEMiniMap::FUN_00514536	equiv	
+00514a8a	EEMiniMap::FUN_00514a8a	match	
+00514b33	EEMiniMap::FUN_00514b33	match	
+00514c21	EEMiniMap::FUN_00514c21	equiv	
+005150f2	EEMiniMap::FUN_005150f2	match	
+00515404	EEMiniMap::FUN_00515404	match	
+005154d9	EEMiniMap::FUN_005154d9	match	
+00515611	EEMiniMap::FUN_00515611	equiv	
+00515921	FUN_00515921	match	
+00515a8e	EEMiniMap::FUN_00515a8e	match	
+00515ac4	EEMiniMap::FUN_00515ac4	match	
+00515ca1	EEMiniMap::FUN_00515ca1	match	
+00515d68	EEMiniMap::FUN_00515d68	equiv	
+00516071	UList<EEMiniMap::MMPlayerUnit>::Find	match	
+00516098	UList<EEMiniMap::MMPlayerUnit>::Clear	match	
+005160bd	UList<EEMiniMap::MMPlayerUnit>::InsertAfter	match	
+00516117	UList<EEMiniMap::MMPlayerUnit>::InsertFirst	match	
+00516151	UList<EEMiniMap::MMPlayerUnit>::Remove	match	
+0051618b	UList<EEMiniMap::MMMapUnit>::Clear	match	
+005161b0	UList<EEMiniMap::MMMapUnit>::InsertAfter	match	
+00516209	UList<EEMiniMap::MMMapUnit>::InsertFirst	match	
+00516243	UList<EEMiniMap::MMMapUnit>::Remove	match	
+0051627d	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::SetSize	match	
+0051638a	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::SetSize	match	
+00516543	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >	match	
+0051657d	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >	match	
+005165b7	UMemoryPoolChunk<UListNode<EEMiniMap::MMPlayerUnit> >::UMemoryPoolChunk<UListNode<EEMiniMap::MMPlayerUnit> >	match	
+00516622	UMemoryPoolChunk<UListNode<EEMiniMap::MMMapUnit> >::UMemoryPoolChunk<UListNode<EEMiniMap::MMMapUnit> >	match	
+0051668e	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::Delete	match	
+005166e4	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::New	match	
+005167c7	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::Delete	match	
+00516826	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::New	match	
+0051690f	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::Grow	match	
+00516982	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::Grow	match	
+005169f5	EEColorTable::FUN_005169f5	match	
+00516a1e	EEColorTable::FUN_00516a1e	match	
+00516a47	EEMiniMap::MMMapUnit::operator==	match	
+00516a77	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::`scalar deleting dtor'	match	
+00516a99	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::`scalar deleting dtor'	match	
 00516b92	EETile::~EETile	match	
 00516bb1	EETile::FUN_00516bb1	match	
 00516bc1	EETile::FUN_00516bc1	match	
@@ -1783,6 +1831,13 @@
 00519668	std::vector<RTSColoredRectangle, std::allocator<RTSColoredRectangle> >::clear	match	
 00519777	RTSColoredRectangle::operator=	match	
 0051979c	RTSTile::FUN_0051979c	match	
+005197dd	RTSMiniMap::RTSMiniMap	match	
+00519b42	RTSMiniMap::`scalar deleting dtor'	match	
+00519b5e	RTSMiniMap::~RTSMiniMap	match	
+00519bc1	RTSMiniMap::FUN_00519bc1	match	
+00519c6a	std::list<RTSMiniMapBattle, std::allocator<RTSMiniMapBattle> >::list<RTSMiniMapBattle, std::allocator<RTSMiniMapBattle> >	match	
+00519c8d	std::list<RTSMiniMapBattle, std::allocator<RTSMiniMapBattle> >::Insert	match	
+00519ce5	std::list<RTSMiniMapBattle, std::allocator<RTSMiniMapBattle> >::erase	match	
 00519de6	RTSTile::RTSTile	match	
 00519e03	RTSTile::`scalar deleting dtor'	match	
 00519e1f	RTSTile::~RTSTile	match	
@@ -1808,6 +1863,7 @@
 00525538	EEGameOptions::FUN_00525538	match	
 00525763	EEGameVariant::FUN_00525763	match	
 0052577b	EEStartingResources::FUN_0052577b	match	
+00526bc1	EEStartingResources::FUN_00526bc1	match	
 00526ddd	EETeam::~EETeam	match	
 0052cc65	EEVoting::EEVoting	match	
 0052cc7e	EEVoting::`scalar deleting dtor'	match	
@@ -1846,6 +1902,7 @@
 0052f327	EEWorld::FUN_0052f327	equiv	
 0052f727	EEWorld::FUN_0052f727	match	
 0052f7f6	EEWorld::FUN_0052f7f6	match	
+0052f853	EEWorld::FUN_0052f853	equiv	
 00530659	EEWorld::FUN_00530659	match	
 0053066a	EEWorld::FUN_0053066a	match	
 00530896	EEWorld::FUN_00530896	match	
@@ -2295,7 +2352,7 @@
 0055f047	EEPPlayerEventList::FUN_0055f047	match	
 0055f0ce	EEPPlayerEventList::FUN_0055f0ce	match	
 0055f14c	EEPPlayerEventList::FUN_0055f14c	match	
-0055f255	EEPPlayerEventList::FUN_0055f255	equiv	
+0055f255	EEPPlayerEventList::FUN_0055f255	match	
 0055f2a2	EEPPlayerEventList::FUN_0055f2a2	match	
 0055f2eb	EEPPlayerEventList::FUN_0055f2eb	match	
 0055f342	EEPPlayerEventList::FUN_0055f342	match	
@@ -2331,6 +2388,20 @@
 005b9e98	FUN_005b9e98	match	
 005b9ee6	FUN_005b9ee6	match	
 005b9f42	EEEvent::Create	equiv	
+005ba072	FUN_005ba072	match	
+005ba0d2	FUN_005ba0d2	match	
+005ba24b	FUN_005ba24b	match	
+005ba2b8	FUN_005ba2b8	match	
+005ba383	FUN_005ba383	match	
+005ba3d6	FUN_005ba3d6	match	
+005ba4a8	FUN_005ba4a8	match	
+005ba59d	FUN_005ba59d	match	
+005ba67e	FUN_005ba67e	equiv	
+005baebf	FUN_005baebf	match	
+005baedd	FUN_005baedd	match	
+005baf21	FUN_005baf21	match	
+005baf56	FUN_005baf56	match	
+005baf8f	FUN_005baf8f	match	
 005bb037	EEButtonObject::FUN_005bb037	match	
 005bb2b2	EETechTree::GetTechIDState	match	
 005bb2ed	EETechTree::EETechTree	match	

@@ -135,6 +135,7 @@ bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, boo
 // a place next to a transport's landing for it to stand, and which way
 bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, bool, GETransformation &location);
 void FUN_00668465(const UString &name, EEPlayer *player);   // gives the player a civilization of the game's
+void FUN_0062f0e8(EEPlayer *player, EEUnitClass *from, S32 technology);   // who makes a class queues another technology
 EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass); // makes it another class's
 void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage);    // brings what it carries
 bool FUN_0062fb49(EEComplexUnit *granary, std::vector<EEComplexUnit *> &granaries);  // those beside it, with it
@@ -171,7 +172,7 @@ float FUN_006309d0(EEUnit *unit, EEUnit *other);            // the distance betw
 float FUN_00632d7b(EEUnit *unit, EEUnit *other);            // how far a unit reaches in the direction of another
 S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
 void FUN_0063665f(const std::vector<U2DPoint<S32> > &tiles, U32 set, std::vector<EEUnit *> &units);     // of a set, there
-void FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);     // a player's units that are in a set
+S32 FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);      // adds a player's units that are in a set, how many
 void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);   // the tiles in a square around one
 void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where one can stand around it
 S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1

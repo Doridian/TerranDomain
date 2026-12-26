@@ -427,7 +427,7 @@ DIFFTEST(ClassCloaks, "EEUnitClass::FUN_006240d8")
     Replace(0x631a70, IsHiddenFrom);
     Replace(t, "EEComplexUnit::FUN_005ec271", HasEffect);
     Replace(t, "EEUnitAreaEffectList::FUN_00664ea1", ApplyEffect);
-    Replace(0x515d68, NoteMoved);
+    Replace(t, "EEMiniMap::FUN_00515d68", NoteMoved);
     while (t.Case(20000)) {
         MakeWorld(t);
         EEComplexUnit *unit = sThings[0];

@@ -9,6 +9,8 @@
 #include "../../src/ee/EECalamityManager.h"
 #include "../../src/ee/EEMiniMap.h"
 #include "../../src/ee/EEPhysics.h"
+#include "../../src/ee/EEStartingResources.h"
+#include "../../src/ee/EEUIManager.h"
 
 #include <stdio.h>
 
@@ -214,7 +216,7 @@ DIFFTEST(WorldNewUnits, "EEWorld::FUN_005313d6")
     static void *sClassVirtuals[0x100];
     sClassVirtuals[0x84 / 4] = (void *)NoteClassUnit;
     sClassVirtuals[0x80 / 4] = (void *)NoteClassTile;
-    Replace(0x00515d68, (void *)NoteMiniMap);
+    Replace(t, "EEMiniMap::FUN_00515d68", (void *)NoteMiniMap);
     Replace(0x004a04fd, (void *)NoteInfluence);
     Replace(t, "EEComplexUnit::FUN_005e960d", (void *)NoteStart);
     Replace(t, "EEComplexUnit::FUN_005e8f0e", (void *)NoteEnd);
@@ -266,5 +268,160 @@ DIFFTEST(WorldNewUnits, "EEWorld::FUN_005313d6")
         }
         world.RTSWorld::mUnits.mFirst = NULL;
         world.mInfluence = NULL;
+    }
+}
+
+// --- how all have done ------------------------------------------------------------
+
+static U32 sPersons;                        // a bit each
+static U32 sDraws;
+
+static bool __fastcall IsPerson(EEPlayer *player) { return (sPersons >> player->mPlayerNumber & 1) != 0; }
+static float __fastcall Between(void *, S32, float least, float most)
+{
+    sDraws = sDraws * 0x343fd + 0x269ec3;
+    return least + (most - least) * (sDraws >> 16 & 0x7fff) / 32767.0f;
+}
+static S32 __fastcall GiveString(void *, S32, S32, UWideString &text)
+{
+    text = "Computer";
+    return 0;
+}
+
+static void PutStatistics(Test &t, EEPlayerStatistics &statistics)
+{
+    for (U32 kind = 0; kind < kStatisticCount; kind++) {
+        EEPlayerStatistic &one = statistics.mStatistics[kind];
+
+        t.Put(one.mHighest);
+        t.Put((U32)one.mValues.size());
+        for (U32 i = 0; i < one.mValues.size(); i++) {
+            t.Put(one.mValues[i].mValue);
+            t.Put(one.mValues[i].mTime);
+        }
+    }
+}
+
+DIFFTEST(WorldStatistics, "EEWorld::FUN_0052f853")
+{
+    const U32 kPlayers = 6;
+    static const char *const sNames[] = { "Computer", "Computer", "Somebody", "Anna", "" };
+    static Made<EEPlayer> sAll[kPlayers];
+    static Made<EEPhysics> sPhysics;
+    static Made<EEUIManager> sManager;
+    static Made<EEMap> sGround;
+    static Made<EEStartingResources> sStarts[3];
+    static void *sVirtuals[0x80];
+    void (EEWorld::*count)();
+    std::vector<EEStartingResources *> *starts;
+    t.Function(count);
+    t.Find("EEStartingResources::DAT_008d1f90", starts);
+    sVirtuals[0x74 / 4] = (void *)IsPerson;
+    Replace(t, "RTSPhysics::FUN_005531a8", (void *)Between);
+    Replace(*(U32 *)0x0082319c, (void *)GiveString);         // the imported UResourceFile::GetString
+    new (starts) std::vector<EEStartingResources *>;
+    for (U32 row = 0; row < 3; row++)
+        starts->push_back(sStarts[row]);
+    while (t.Case(3000)) {
+        EEWorld &world = EEWorld::DAT_00918300;
+        U32 i, j;
+
+        memset(&world, 0, sizeof(world));
+        sPhysics.Clear();
+        sGround.Clear();
+        gPhysicsThread = (EEPhysics *)sPhysics;
+        gUIManager = (EEUIManager *)sManager;
+        sPhysics->mTime = t.Random(1, 9000000);
+        sDraws = t.Random();
+        world.mMap = sGround;
+        sGround->mPlayableWidth = t.Random(10, 90);
+        sGround->mPlayableHeight = t.Random(10, 90);
+        for (i = 0; i < 3; i++) {
+            for (j = 0; j < 5; j++)
+                sStarts[i]->mResources[j] = t.Random(0, 1000);
+        }
+        new (&world.mUnknownd8.mUnknown0) std::vector<Class_00532ba5>;
+        new (&world.mUnknownd8.mUnknown10) UWideString;
+        new (&world.mOptions.mField_380) UWideString;
+        if (t.OneIn(2))
+            world.mOptions.mField_380 = "campaign";
+        world.mOptions.mField_3fc = t.Random(0, 1);
+        world.mOptions.mField_409 = t.OneIn(3);
+        world.mOptions.mStartingResources = t.Random(0, 2);
+        for (i = 0; i < kPlayers - 1; i++)
+            world.mOptions.mPlayers[i].mTeam = t.Random(0, 9);
+        world.mUnknownb90 = t.Random();
+        world.mUnknownb96 = t.OneIn(2);
+        world.mUnknownb9f = t.OneIn(2);
+        world.mPlayerCount = t.Random(2, kPlayers);
+        world.mOwnPlayer = t.Random(1, world.mPlayerCount - 1);
+        sPersons = t.Random(0, 63) | 2;         // without a person among them the original reads at NULL
+        for (i = 0; i < kPlayers; i++) {
+            EEPlayer *player = sAll[i];
+
+            sAll[i].Clear();
+            *(void ***)player = sVirtuals;
+            world.mPlayers[i] = player;
+            player->mPlayerNumber = i;
+            new (&player->mName) UWideString(sNames[t.Random(0, 4)]);
+            player->mColor = GEColor(t.RandomFloat(0.0f, 1.0f), t.RandomFloat(0.0f, 1.0f), t.RandomFloat(0.0f, 1.0f));
+            player->mUnknown464 = t.Random(0, 9);
+            player->mUnknown467 = i != 1 && t.OneIn(2);
+            player->mUnknowna30 = t.OneIn(2) ? 0 : t.Random(1, 3);
+            player->mUnknownb44 = t.OneIn(2);
+            for (j = 0; j < 7; j++)
+                player->mResources[j] = t.Random(0, 3000);
+            new (&player->mStatistics) EEPlayerStatistics;
+            player->mStatistics.mUnknown300 = t.OneIn(2) ? 0 : t.Random(1, 9000000);
+            for (j = 0; j < kStatisticCount; j++) {
+                EEPlayerStatistic &one = player->mStatistics.mStatistics[j];
+
+                one.mIsWhole = t.OneIn(2);
+                one.mHighest = t.OneIn(5) ? 0 : t.Random(0, 5000);
+                one.mValues.resize(t.Random(1, 4));
+                for (U32 k = 0; k < one.mValues.size(); k++) {
+                    one.mValues[k].mValue = t.Random(0, 14);
+                    one.mValues[k].mTime = t.Random(0, 9000000);
+                }
+            }
+        }
+        (world.*count)();
+        t.Put(world.mUnknownd8.mUnknown24);
+        t.Put(world.mUnknownd8.mUnknown28);
+        t.Put(world.mUnknownd8.mUnknown2c);
+        t.Put(world.mUnknownd8.mUnknown30);
+        t.Put(world.mUnknownd8.mUnknown34);
+        t.Put(world.mUnknownd8.mUnknown35);
+        t.Put(world.mUnknownd8.mUnknown36);
+        t.Put(world.mUnknownd8.mUnknown37);
+        t.Put((const char *)world.mUnknownd8.mUnknown10);
+        t.Put((U32)world.mUnknownd8.mUnknown0.size());
+        for (i = 0; i < world.mUnknownd8.mUnknown0.size(); i++) {
+            Class_00532ba5 &one = world.mUnknownd8.mUnknown0[i];
+
+            PutStatistics(t, one);
+            t.Put((const char *)one.mUnknown304);
+            t.Put(one.mUnknown318.GetRed());
+            t.Put(one.mUnknown318.GetGreen());
+            t.Put(one.mUnknown318.GetBlue());
+            t.Put(one.mUnknown324);
+            t.Put(one.mUnknown328);
+            t.Put(one.mUnknown32c);
+            for (j = 2; j < 7; j++)
+                t.Put(one.mUnknown330[j]);
+            t.Put(one.mUnknown34c);
+            t.Put(one.mUnknown350);
+            t.Put(one.mUnknown354);
+            t.Put(one.mUnknown358);
+            t.Put(one.mUnknown35c);
+            t.Put(one.mUnknown360);
+            t.Put(one.mUnknown361);
+            t.Put(one.mUnknown362);
+        }
+        for (i = 0; i < world.mPlayerCount; i++) {
+            PutStatistics(t, sAll[i]->mStatistics);
+            for (j = 2; j < 7; j++)
+                t.Put(sAll[i]->mResources[j]);
+        }
     }
 }

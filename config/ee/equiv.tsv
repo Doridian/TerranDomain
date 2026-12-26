@@ -90,6 +90,10 @@
 00512fb0	EEMap::FUN_00512fb0	tested	inlining: the original calls URandom's constructor and the vector's operator[] where ours has them inline, so stack slots and registers differ throughout; the heights are compared on the FPU's stack instead of in memory (62 %)
 0051357b	EEMap::FUN_0051357b	tested	one comparison is with the FPU's stack instead of the local's copy in memory, and the terrain's type is pushed from its field (92 %)
 0051371f	EEMap::FUN_0051371f	tested	the original calls the vector's size() for the number of terrains, ours has it inline (90 %)
+00514536	EEMiniMap::FUN_00514536	tested	0.5 is loaded once for both coordinates of the far corner in the original, and added from memory twice in ours
+00514c21	EEMiniMap::FUN_00514c21	tested	registers and stack slots; the light is volatile in ours, because VC6 would keep it in the FPU and not round it
+00515611	EEMiniMap::FUN_00515611	tested	the constructors in GERectangle's corners are calls in the original, inlined in ours, which copies with operator=
+00515d68	EEMiniMap::FUN_00515d68	tested	two pairs of independent instructions around the units' middle are swapped
 00516e8c	EETile::FUN_0051a04e	tested	registers: the row and the tile's x are in other ones, and a sum of two is spelled the other way; the same calls, comparisons and constants (51 % the same bytes)
 00517c10	RTSMap::FUN_00517c10	tested	the stack slots of the four corners' heights are in another order (81 %)
 00518435	RTSMap::FUN_00518435	tested	two registers swapped, the rectangle's and the row's (88 %)
@@ -101,6 +105,7 @@
 0052e7c8	EEWorld::FUN_0052e7c8	read	84 %: inlining and registers: the original calls vector's operator[] for the players and push_back for the teams where ours has them inline, and with it the places of the variables on the stack; same calls with the same arguments in the same order. Every game goes through it, so the replays would show a difference
 0052f29a	EEWorld::FUN_0052f29a	read	scheduling: the original pushes the constructor's arguments before it reads the player's address; same values and calls
 0052f327	EEWorld::FUN_0052f327	read	80 %: inlining: the original calls vector's size() and operator[] for the state's players in the first loop where ours has a part of them inline, and with it which of the stack's places the loops' indices have; same calls with the same arguments in the same order. Every game goes through it, so the replays would show a difference
+0052f853	EEWorld::FUN_0052f853	tested	the same calls in the same order; registers and stack slots, and a load of best's mIsEnemy that nothing uses, which only the original keeps
 00530989	EEWorld::FUN_00530989	read	scheduling around the deques' iterators
 00530d4b	EEWorld::FUN_00530d4b	read	as 0052d3fe
 005313d6	EEWorld::FUN_005313d6	tested	66 %: inlining: the original calls vector's size() and operator[], ours has them inline, and with it registers; same calls in the same order
@@ -172,8 +177,8 @@
 0055c631	EEPlayer::FUN_0055c631	read	inlining: the original calls vector_iterator's operator+ three times, ours has it inline, and with it other registers; same calls and tests in the same order. Run by the replays
 0055c802	EEPlayer::FUN_0055c802	read	inlining: the original calls the table's vector_iterator operator+ and one end(), ours has them inline; the block for an improvement that can't go on stands elsewhere. Run by the replays
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
-0055f255	EEPPlayerEventList::FUN_0055f255	read	the small map's flag is set after both coordinates in the original, between them in ours
 005b9f42	EEEvent::Create	tested	the number of rows goes through ecx in the original, eax in ours
+005ba67e	FUN_005ba67e	tested	the same calls in the same order; where a class's hit points are read, stack slots, and two instructions in the FPU for one. Random effects on made-up classes and units
 005bbd39	EETechTree::FUN_005bbd39	tested	the inliner's budget: the fourth of the seven size() is inline in the original, a call in ours
 005bdae1	EETechTreeEpoch::FUN_005bf168	tested	the node's address is computed before its mData is loaded, not after
 005be8b4	EETechTreeNode::FUN_005be8b4	tested	the amount is in ecx and mData in eax, the other way round in ours

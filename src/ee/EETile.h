@@ -32,6 +32,7 @@ public:
 
     U32 FUN_00404c70() const { return mDoppelgangers.size(); }
     EEDoppelganger *GetDoppelganger(U32 index) const { return mDoppelgangers[index]; }
+    EEDoppelganger *GetDoppelgangerAt(U32 index) { return mDoppelgangers[index]; }     // the same, not const (our name)
     void FUN_00516bb1(EEDoppelganger *doppelganger);                // adds one
     void FUN_00516d09(EEDoppelganger *doppelganger);                // takes it away
 
