@@ -325,7 +325,7 @@ static EEComplexUnit *MakeAll(Test &t)
     sWorldRows[78].field_0 = (float)t.Random(0, 4);
     ((DbWorldRow **)&world->mRows)[1] = sWorldRows;
     (*behaviors)[48].c = (float)t.Random(0, 4);
-    sComputer->mUnknownc40 = (float)t.Random(0, 4);
+    sComputer->mAttackResponseRange = (float)t.Random(0, 4);
     sGraphic.Clear();
     for (i = 0; i < (S32)kAnimationCount; i++) {
         sGraphic->mFrameCounts[i] = t.Random(0, 2);

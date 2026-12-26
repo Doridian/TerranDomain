@@ -19,13 +19,68 @@
 00404c83	EEGraphicEffect::FUN_00404c83	match	
 00405a58	EESoundObject::FUN_00405a58	match	
 00405a7b	EEMImproveUnit::GetMessageLabel	match	
+00406564	EEComplexDoppelganger::EEComplexDoppelganger	match	
+00406586	EEComplexDoppelganger::~EEComplexDoppelganger	match	
+0040659d	EEComplexDoppelganger::FUN_0040659d	match	
+004065bf	EEComplexDoppelganger::FUN_005f3b21	match	
+004065dc	EEComplexDoppelganger::FUN_005f3b60	match	
+0040672b	EEComplexDoppelganger::FUN_005f3b99	match	
+004067a0	EEComplexDoppelganger::Load	match	
+00406909	EEComplexDoppelganger::RepairPointers	match	
+0040698f	EEComplexDoppelganger::Save	match	
 00406a4f	EEGraphicObject::FUN_00406a4f	match	
+00406a72	EEDoppelganger::FUN_00406a72	match	
+00406a76	EEComplexDoppelganger::FUN_00406a76	match	
+00406a7a	EEComplexDoppelganger::FUN_00406a7a	match	
+00406a7d	EEComplexDoppelganger::FUN_00406a7d	match	
+00406a8e	EEComplexDoppelganger::FUN_00406a8e	match	
+00406a92	EEComplexDoppelganger::FUN_00406a92	match	
+00406a96	EEComplexDoppelganger::FUN_00406a96	match	
+00406a9a	EEComplexDoppelganger::FUN_00406a9a	match	
+00406aab	EEComplexDoppelganger::FUN_00406aab	match	
+00406aaf	EEComplexDoppelganger::FUN_00406aaf	match	
+00406ab8	EEComplexDoppelganger::FUN_00406ab8	match	
 00409914	Class_00409914::FUN_00409914	match	
 00409931	Class_00409914::FUN_00409931	match	
 0040dcce	EEPlayer::FUN_0040dcce	match	
 0040dd73	EEUnitSetManager::FUN_0040dd73	match	
 0040dd91	EEGraphicObject::FUN_0040dd91	match	
 0040ddc6	Class_0040ddc6::FUN_0040ddc6	match	
+0040df6c	EEDoppelgangerManager::EEDoppelgangerManager	match	
+0040df89	EEDoppelgangerManager::`scalar deleting dtor'	match	
+0040dfa5	EEDoppelgangerManager::~EEDoppelgangerManager	match	
+0040dfcc	EEDoppelgangerManager::FUN_0040dfcc	match	
+0040dff9	EEDoppelgangerManager::FUN_0040dff9	match	
+0040e14f	EEDoppelgangerManager::FUN_0040e14f	match	
+0040e1b5	EEDoppelgangerManager::FUN_0040e1b5	match	
+0040e218	EEDoppelgangerManager::FUN_0040e218	match	
+0040e257	EEDoppelgangerManager::FUN_0040e257	match	
+0040e2ab	EEDoppelgangerManager::FUN_0040e2ab	match	
+0040e41e	EEDoppelgangerManager::FUN_0040e41e	equiv	
+0040e5f4	FUN_0040e5f4	match	
+0040e70f	EEDoppelgangerManager::FUN_0040e70f	match	
+0040e842	EEDoppelgangerManager::FUN_0040e842	match	
+0040e85e	EEDoppelgangerManager::FUN_0040e85e	equiv	
+0040e926	EEDoppelgangerManager::FUN_0040e926	match	
+0040ea69	EEDoppelgangerManager::FUN_0040ea69	match	
+0040ebdc	EEDoppelgangerManager::FUN_0040ebdc	match	
+0040ebf1	EEDoppelgangerManager::FUN_0040ebf1	match	
+0040ec06	UMemoryPool<EEDoppelganger>::UMemoryPool<EEDoppelganger>	match	
+0040ec40	UMemoryPool<EEComplexDoppelganger>::UMemoryPool<EEComplexDoppelganger>	match	
+0040ec7a	UMemoryPool<EEDoppelganger>::Delete	match	
+0040ecd4	UMemoryPool<EEDoppelganger>::DumpStats	match	
+0040ed37	UMemoryPool<EEDoppelganger>::New	match	
+0040ee19	UMemoryPool<EEDoppelganger>::SetSize	match	
+0040ef26	UMemoryPool<EEComplexDoppelganger>::Delete	match	
+0040ef8a	UMemoryPool<EEComplexDoppelganger>::DumpStats	match	
+0040efed	UMemoryPool<EEComplexDoppelganger>::New	match	
+0040f0cf	UMemoryPool<EEComplexDoppelganger>::SetSize	match	
+0040f1dc	UMemoryPoolChunk<EEDoppelganger>::UMemoryPoolChunk<EEDoppelganger>	match	
+0040f25c	UMemoryPoolChunk<EEComplexDoppelganger>::UMemoryPoolChunk<EEComplexDoppelganger>	match	
+0040f2dc	EEDoppelganger::`vector deleting dtor'	match	
+0040f337	EEComplexDoppelganger::`vector deleting dtor'	match	
+0040f392	UMemoryPool<EEDoppelganger>::Grow	match	
+0040f405	UMemoryPool<EEComplexDoppelganger>::Grow	match	
 0040f5d0	EEGameVariant::EEGameVariant	match	
 0040f5d9	EEGameVariant::`scalar deleting dtor'	match	
 0040f5f5	EEGameVariant::~EEGameVariant	match	
@@ -157,7 +212,7 @@
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	equiv	
 0046df6b	EECPCivilizationManager::FUN_0046df6b	match	
 0046e012	EECPCivilizationManager::FUN_0046e012	match	
-0046e0b9	EECPCivilizationManager::FUN_0046e0b9	equiv	
+0046e0b9	EECPCivilizationManager::FUN_0046e0b9	match	
 0046e246	EECPCivilizationManager::FUN_0046e246	match	
 0046e2c7	EECPCivilizationManager::Update	match	
 0046e51e	EECPCivilizationManager::FUN_0046e51e	match	
@@ -237,7 +292,7 @@
 004a024a	EEHumanPlayer::FUN_004a024a	match	
 004a025d	EEHumanPlayer::`scalar deleting dtor'	match	
 004a8a2c	EEUnitGoal::FUN_004a8a2c	match	
-004b129c	EEHumanPlayer::Slot74	match	
+004b129c	EEComplexDoppelganger::Slot30	match	
 004b129f	EEPlayer::Slot74	match	
 004b18a8	EEMessage::FUN_004b18a8	match	
 004b18c5	EEMessage::FUN_004b18c5	match	
@@ -866,8 +921,9 @@
 004d7f81	EEFStaggeredLine::~EEFStaggeredLine	match	
 004d7f8c	EEFWedge::EEFWedge	match	
 004d8079	EEFWedge::FUN_004d7235	equiv	
-004d84a2	EEUnitGoal::FUN_004c2099	match	
+004d84a2	EEDoppelganger::FUN_00406a76	match	
 004daa16	ModelPoints_00570597::FUN_004daa16	match	
+004dd727	EEWorld::FUN_004dd727	match	
 004f43a5	EEUnitGoal::FUN_0060aa2a	match	
 004fcad3	RTSUnit::FUN_004fcad3	match	
 004fdff9	EEGoalQueueContainer::FUN_004fdff9	match	
@@ -1382,6 +1438,7 @@
 0055fdc0	RTSPlayer::FUN_0055fdc0	match	
 0055fe79	RTSPlayer::FUN_0055fe79	match	
 00575324	EEGraphicObject::FUN_00575324	match	
+005a9c00	EEComplexDoppelganger::FUN_005a9c00	match	
 005b9e53	EEEvent::EEEvent	match	
 005b9e67	EEEvent::`scalar deleting dtor'	match	
 005b9e83	EEEvent::~EEEvent	match	
@@ -1649,6 +1706,40 @@
 005f3542	EEComplexUnit::FUN_005f3542	match	
 005f355f	EEMReplantFarms::EEMReplantFarms	match	
 005f366a	EEUnitAreaEffectList::`scalar deleting dtor'	match	
+005f3af8	EEDoppelganger::EEDoppelganger	match	
+005f3b0a	EEDoppelganger::~EEDoppelganger	match	
+005f3b15	EEDoppelganger::FUN_005f3b15	match	
+005f3b21	EEDoppelganger::FUN_005f3b21	match	
+005f3b52	EEDoppelganger::FUN_005f3b52	match	
+005f3b59	EEDoppelganger::FUN_005f3b59	match	
+005f3b60	EEDoppelganger::FUN_005f3b60	match	
+005f3b99	EEDoppelganger::FUN_005f3b99	match	
+005f3bd6	EEDoppelganger::Load	match	
+005f3c09	EEDoppelganger::RepairPointers	match	
+005f3ca1	EEDoppelganger::Save	match	
+005f3d15	EEDoppelganger::FUN_00406a92	match	
+005f3d35	EEDoppelganger::FUN_00406aab	match	
+005f3d42	EEDoppelganger::FUN_00406aaf	match	
+005f3d46	EEDoppelganger::FUN_005a9c00	match	
+005f3d4c	EEGhostUnit::EEGhostUnit	match	
+005f3dc9	EEGhostUnit::`scalar deleting dtor'	match	
+005f3de5	EEGhostUnit::~EEGhostUnit	match	
+005f3e48	EEGhostUnit::FUN_005f3e48	match	
+005f4064	EEGhostUnit::FUN_005f4064	match	
+005f4189	EEGhostUnit::FUN_005f4189	match	
+005f436f	EEGhostUnit::FUN_005f436f	match	
+005f459c	EEGhostUnit::FUN_005f459c	match	
+005f4608	FUN_005f4608	match	
+005f47f4	FUN_005f47f4	equiv	
+005f4a1c	FUN_005f4a1c	equiv	
+005f4c14	EEGhostUnit::GetChecksum	match	
+005f4c8b	EEGhostUnit::FUN_005f4c8b	match	
+005f4ce0	EEGhostUnit::Load	match	
+005f4d1c	FUN_005f4d1c	match	
+005f4d68	EEGhostUnit::Save	match	
+005f4db7	EEGhostUnit::FUN_005f4db7	match	
+005f4dda	FUN_005f4dda	equiv	
+005f5224	FUN_005f5224	equiv	
 005f5971	EEGoalQueueContainer::EEGoalQueueContainer	match	
 005f59a3	EEGoalQueueContainer::`scalar deleting dtor'	match	
 005f59bf	EEGoalQueueContainer::EEGoalQueueContainer	match	
@@ -1725,7 +1816,8 @@
 005f98c7	EESelectedGroup::FUN_005f98c7	match	
 005f9c29	EESelectedGroup::FUN_005f9c29	match	
 005f9db4	EESGUnitSorter::EESGUnitSorter	match	
-006048ab	EEPlayer::FUN_0043ff5f	match	
+005fe8e6	EEComplexUnit::FUN_005fe8e6	match	
+006048ab	EEDoppelganger::FUN_00406a9a	match	
 0060564f	EEUGAttackGround::FUN_0060b931	match	
 00605670	EEUCHelicopterPriest::`scalar deleting dtor'	match	
 0060a8eb	EEUGAttackGround::FUN_006283f8	match	
@@ -2080,6 +2172,36 @@
 006178fb	EEUnit::FUN_006178fb	match	
 00617902	EEUnit::FUN_00628f9a	match	
 00617917	EEComplexUnit::FUN_00617917	match	
+00617ad1	FUN_00617ad1	match	
+00617b42	FUN_00617b42	match	
+00617c19	EEUnitTrigger::~EEUnitTrigger	match	
+00617c34	EEUnitTrigger::FUN_00617c34	match	
+00617cfc	EEUnitTrigger::FUN_00617cfc	match	
+00618b74	EEUnitTrigger::FUN_00618b74	match	
+00618bc3	EEUnitTrigger::FUN_00618bc3	match	
+00618be0	EEUnitTrigger::FUN_00618be0	match	
+00618ccb	EEUnitTrigger::FUN_00618ccb	match	
+00618dc0	EEUnitAction::~EEUnitAction	match	
+00618e11	EEUnitAction::FUN_00618e11	match	
+00618ed9	EEUnitAction::FUN_00618ed9	match	
+00619030	EEUnitAction::FUN_00619030	match	
+006199eb	EEUnitAction::FUN_006199eb	match	
+00619a3a	EEUnitAction::FUN_00619a3a	match	
+00619a57	EEUnitAction::FUN_00619a57	match	
+00619a84	EEUnitAction::FUN_00619a84	match	
+00619ac0	EEUnitAction::FUN_00619ac0	match	
+00619b9d	EEUnitAction::FUN_00619b9d	equiv	
+00619ff5	EEUnitAction::FUN_00619ff5	match	
+0061a020	EEUnitAction::FUN_0061a020	match	
+0061aaf9	EEUnitTrigger::EEUnitTrigger	match	
+0061ab48	EEUnitTrigger::FUN_0061ab48	match	
+0061ab6f	EEUnitTrigger::`scalar deleting dtor'	match	
+0061ab8b	EEUnitAction::EEUnitAction	match	
+0061abd0	EEUnitAction::`scalar deleting dtor'	match	
+0061ac11	EEUnitClass::FUN_0061ac11	match	
+0061ad41	EEUnitClass::FUN_0061ad41	equiv	
+0061b677	EEUnitClass::FUN_0061b677	equiv	
+0061c251	EEUnitClass::FUN_0061c251	match	
 0061c35b	EEUnitClass::EEUnitClass	match	
 0061d4e2	EEUnitClass::`scalar deleting dtor'	match	
 0061d4fe	EEUnitClass::~EEUnitClass	match	

@@ -217,7 +217,7 @@ public:
     float mHeroCapShare;                            // c34 row 51 c
     float mDefensiveUnitCap;                        // c38 row 20 c
     float mSiegePercentage;                         // c3c row 119 c, %
-    float mAttackResponseRange;                     // c40 row 48 c
+    float mAttackResponseRange;                     // c40 row 48: how near an attacker has to be for its units to hit back
     float mUnknownc44;                              // c44 row 43 c
     float mUnknownc48;                              // c48 row 69 c
     float mPriestCapShare;                          // c4c row 49 c

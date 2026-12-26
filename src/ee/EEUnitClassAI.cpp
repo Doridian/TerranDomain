@@ -387,7 +387,7 @@ S32 EEUnitClass::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
         case kTriggerIsAttackerInRetaliationRange:
             if (unit->mUnknown1dc != NULL) {
                 if (unit->GetPlayer()->mComputerPlayer != NULL)
-                    is = unit->GetIsWithin(unit->mUnknown1dc, unit->GetPlayer()->mComputerPlayer->mUnknownc40);
+                    is = unit->GetIsWithin(unit->mUnknown1dc, unit->GetPlayer()->mComputerPlayer->mAttackResponseRange);
                 else
                     is = unit->GetIsWithin(unit->mUnknown1dc, DAT_008cfa80[48].c);
             }
@@ -587,7 +587,7 @@ S32 EEUnitClass::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
                         }
                         bool isWithin;
                         if (unit->GetPlayer()->mComputerPlayer != NULL)
-                            isWithin = unit->GetIsWithin(attacker, unit->GetPlayer()->mComputerPlayer->mUnknownc40);
+                            isWithin = unit->GetIsWithin(attacker, unit->GetPlayer()->mComputerPlayer->mAttackResponseRange);
                         else
                             isWithin = unit->GetIsWithin(attacker, DAT_008cfa80[48].c);
                         is = isWithin && unit->FUN_005ecad0(attacker);
