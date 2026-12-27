@@ -230,6 +230,8 @@ def same(ours: str, names: set[str], addr: int) -> bool:
     """Whether our symbol (its key()) names what the original has at addr,
     whose names are given. Mangled names must be equal; a name that isn't
     mangled (the map's, or config/symbols.tsv's Class::f) says less."""
+    # the guard of a function's static variables: symbols.tsv has it without its number, as hook.py does
+    ours = re.sub(r"^_?\?\$S\d+@", "?$S@", ours)
     if ours in names:
         return True
     if re.fullmatch(rf"(?:FUN|DAT)_{addr:08x}", plain(ours).rsplit("::", 1)[-1]):

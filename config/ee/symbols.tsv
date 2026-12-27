@@ -2248,6 +2248,10 @@
 00919d70	data	RTSPlayer::sPlayerNumberStringID	made from the string "RTSPlayer-PlayerNumber", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00919d80	data	RTSPlayer::sUniqueIDStringID	made from the string "RTSPlayer-UniqueID", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00919d98	data	RTSPlayer::sSaveVisMapStringID	made from the string "RTSPlayer-SaveVisMap", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00941180	data	?DAT_00941180@?1??ProcessEvent@EEUIEGSEVideoCardComboBox@@UAEJPAVUIForm@@PAVUIEntity@@@Z@4VUWideString@@A	the last selection, static in 005c6fbd
+00941194	data	?$S@?1??ProcessEvent@EEUIEGSEVideoCardComboBox@@UAEJPAVUIForm@@PAVUIEntity@@@Z@4EA	bit 0: that 00941180 is set (005c6fbd): the guard VC6 makes for it, without its number
+00941198	data	?DAT_00941198@?1??ProcessEvent@EEUIEGSERenderingSystemListBox@@UAEJPAVUIForm@@PAVUIEntity@@@Z@4VUWideString@@A	the last selection, static in 005c69b0
+009411ac	data	?$S@?1??ProcessEvent@EEUIEGSERenderingSystemListBox@@UAEJPAVUIForm@@PAVUIEntity@@@Z@4EA	bit 0: that 00941198 is set (005c69b0): the guard VC6 makes for it, without its number
 009424f0	data	RTSUnit::sSpecificDataStringID	made from the string "RTSUnit-Specific-Data", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00942500	data	RTSUnit::sTileYStringID	made from the string "RTSUnit-TileY", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00942510	data	RTSUnit::sTileXStringID	made from the string "RTSUnit-TileX", as lle names its own (GE2DPoint::sPointCoordXStringID)

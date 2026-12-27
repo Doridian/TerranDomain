@@ -332,10 +332,9 @@ S32 EEUIEGSERenderingSystemListBox::ProcessEvent(UIForm *form, UIEntity *)
 
     list->GetCurrentSelection(rasterizer);
     text = list->GetData(rasterizer);
-    if (DAT_00941198 != text) {
+    if (DAT_00941198 != text)
         FUN_005c8216(form, DAT_00918ea8.FUN_0049740f());
-        DAT_00941198 = text;
-    }
+    DAT_00941198 = text;
     return 0;
 }
 
@@ -374,10 +373,9 @@ S32 EEUIEGSEVideoCardComboBox::ProcessEvent(UIForm *form, UIEntity *)
     UIComboBox *card = (UIComboBox *)form->GetControl(kVideoCard);
 
     text = card->GetListBox()->GetData(card->GetSelection());
-    if (DAT_00941180 != text) {
+    if (DAT_00941180 != text)
         FUN_005c82ac(form, DAT_00918ea8.FUN_0049740f());
-        DAT_00941180 = text;
-    }
+    DAT_00941180 = text;
     return 0;
 }
 
@@ -646,10 +644,10 @@ static S32 FUN_005c76a2(UIForm *form, U32 &mode)
     if (screen == -1)
         screen = 0;
     DAT_00918ea8.mSettings.mNetworkAdapter = adapter->GetSelection();
-    if (DAT_00918ea8.mSettings.mRasterizerName != GERasterizer::GetRasterizer(rasterizer)->GetName()
+    if (DAT_00918ea8.mSettings.mRasterizerName != GERasterizer::GetRasterizers()[rasterizer]->GetName()
         || DAT_00918ea8.mSettings.mScreenID != screen) {
         gUserInterfaceThread->FUN_00661e76(rasterizer, screen);
-        name = GERasterizer::GetRasterizer(rasterizer)->GetName();
+        name = GERasterizer::GetRasterizers()[rasterizer]->GetName();
         DAT_00918ea8.mSettings.mRasterizerName = name;
         DAT_00918ea8.mSettings.mScreenID = screen;
     }

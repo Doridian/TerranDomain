@@ -23,6 +23,7 @@
 ??A?$vector@PAVEECPAttackSubGroupUnit@@V?$allocator@PAVEECPAttackSubGroupUnit@@@std@@@std@@QAEAAPAVEECPAttackSubGroupUnit@@I@Z	-	inline in the original's EECPASGLand::FUN_00447dec, which calls begin() there
 ??A?$vector@PAVEEPlayer@@V?$allocator@PAVEEPlayer@@@std@@@std@@QAEAAPAVEEPlayer@@I@Z	-	inline in the original's EECPASGAirTransport::FUN_0045b1dc, which calls begin() there
 ??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	-	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
+??H?$vector_iterator@PAVGERasterizer@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z	-	inline in the original, in the vector's operator[] (00492969)
 ??H?$vector_iterator@UEEAirport_005fe9ae@@PAU1@AAU1@@std@@QBE?AV01@H@Z	-	inline in the original
 ??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	-	inline in the original
 ??RIsClusterOf@@QBE_NABU?$pair@V?$U2DRectangle@J@@K@std@@@Z	-	inline in the original's find_if (004694f3)

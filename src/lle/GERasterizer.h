@@ -250,6 +250,7 @@ public:
     static GERasterizer *GetActiveRasterizer() { return sActiveRasterizer; }
     static GERasterizer *GetRasterizer(U32 index) { return sRasterizers[index]; }
     static U32 GetRasterizerCount() { return sRasterizers.size(); }
+    static std::vector<GERasterizer *> &GetRasterizers() { return sRasterizers; }     // (our name)
 
     const GEColor &GetAmbientColor() const { return mAmbientColor; }
     float GetAmbientIntensity() const { return mAmbientIntensity; }
