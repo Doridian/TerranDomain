@@ -4,6 +4,7 @@
 #include "../lle/GERectangle.h"
 #include "../lle/GETransformation.h"
 #include "../lle/GEVector.h"
+#include "../lle/GEViewport.h"
 #include "../lle/U2DRectangle.h"
 #include "../lle/UMath.h"
 #include "../lle/UMathTables.h"
@@ -11,9 +12,22 @@
 #include "EEPlayer.h"
 #include "EESelectedGroup.h"
 #include "EEUnitClass.h"
+#include "RTSTile.h"
+#include "MinMax.h"
+#include "EmpireEarth.h"
+#include "EEWorld.h"
+#include "EEMap.h"
 #include "UnitsInArea.h"
 
 const float kLeastReach = 0.1f;
+
+// how a sound's place becomes its volume and side (our names)
+const float kMiddle = 0.25f;                        // half of the screen's width is 1: so far a sound stays in the middle
+const float kFadeOutside = 0.25f;                   // how far outside of the picture one can be heard
+const float kHeardBehind = 4.0f;                    // and how far behind the camera
+static const float kPanSlope = 1.0f / (1.0f - kMiddle);
+static const float kOutsideSlope = 1.0f / kFadeOutside;
+static const float kBehindSlope = 1.0f / kHeardBehind;
 
 // Whether a unit is within a distance of a place (our name)
 struct IsNearPlace {
@@ -182,5 +196,64 @@ void FUN_0062c8a6(std::vector<EEComplexUnit *> &units, GERectangle &bounds, S32 
                 bounds.Extend(tile);
             }
         }
+    }
+}
+
+void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, float *pan, float *pitch, float)
+{
+    GE3DPoint camera(0.0f, 0.0f, 0.0f);
+    GE3DPoint onScreen(0.0f, 0.0f, 0.0f);
+    float limit = DAT_00919470.GetYClippingPlane();
+    float loud = 1.0f;
+    float loudAbove = 1.0f;
+    float side = 0.0f;
+    float depth;
+    S32 tileY = UMFloor(location.GetY());
+    S32 tileX = UMFloor(location.GetX());
+    RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(tileX, tileY);
+
+    if (tile != NULL && tile->FUN_0044e46e(EEWorld::DAT_00918300.GetOwnPlayer())) {
+        FUN_0053c193(location, onScreen, depth);
+
+        float x = depth < 0.0f ? -onScreen.GetX() : onScreen.GetX();
+
+        if (x < -kMiddle)
+            side = -((-x - kMiddle) * kPanSlope);
+        else if (x > kMiddle)
+            side = (x - kMiddle) * kPanSlope;
+        camera.SetX(EEWorld::DAT_00918300.mUnknown1c.GetX());
+        camera.SetY(EEWorld::DAT_00918300.mUnknown1c.GetY());
+        camera.SetZ(EEWorld::DAT_00918300.mUnknown1c.GetZ());
+        if (camera.DistanceToSquared(location) > 25.0f) {
+            float screenX = onScreen.GetX();
+            float y = onScreen.GetY();
+            if (screenX < -1.0f)
+                loud = 1.0f - (-screenX - 1.0f) * kOutsideSlope;
+            else if (screenX > 1.0f)
+                loud = 1.0f - (screenX - 1.0f) * kOutsideSlope;
+            if (y < -limit)
+                loudAbove = 1.0f - (-y - limit) * kOutsideSlope;
+            else if (y > DAT_00919470.GetYClippingPlane())
+                loudAbove = 1.0f - (y - limit) * kOutsideSlope;
+            if (loudAbove < loud)
+                loud = loudAbove;
+        }
+        if (depth < 0.0f) {
+            float behind = -depth;
+
+            loudAbove = behind > kHeardBehind ? 0.0f : 1.0f - behind * kBehindSlope;
+        } else if (depth >= 27.0f) {
+            loudAbove = (35.0f - depth) * 0.125f;
+        }
+        if (loudAbove < loud)
+            loud = loudAbove;
+        *pitch = 1.0f;
+        *pan = EE_MAX(EE_MIN(side, 1.0f), -1.0f);
+        loud = EE_MAX(EE_MIN(loud, 1.0f), 0.0f);
+        *loudness = loud * volume;
+    } else {
+        *pitch = 1.0f;
+        *pan = 0.0f;
+        *loudness = 0.0f;
     }
 }

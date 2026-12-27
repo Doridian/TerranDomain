@@ -207,6 +207,7 @@ extern UWideString DAT_00913ad0;        // and the learning campaign
 void FUN_00663432();                            // leaves the game, as a server or a client
 void FUN_00534f42();                            // finds the data archive of the campaign again
 // logs a text, and with a checksum whether the world has the same
+void FUN_0053c193(const GE3DPoint &location, GE3DPoint &result, float &depth);     // where the frame shows a place
 void FUN_0053bb63(const UString &text, bool locksWorld, const ESChecksum *checksum);
 void FUN_00535c1f();                            // stops the music and the sounds
 void FUN_00534d27();                            // makes sTimer
