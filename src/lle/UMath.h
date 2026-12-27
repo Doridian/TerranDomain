@@ -26,7 +26,7 @@ LLE_API void UMSetFloatingPointRoundingMode(U32 mode);
 
 class LLE_API UMFastMath {
 public:
-    static void BuildSqrtTable() {}     // there was a table once
+    static void BuildSqrtTable();       // there was a table once
     static float Sqrt(float value) { return (float)sqrt(value); }
 };
 

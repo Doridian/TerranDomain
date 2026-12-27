@@ -87,7 +87,7 @@ public:
     bool mUnknown5ab;                           // 5ab
     bool mEnableAnimalHerds;                    // 5ac
     bool mTrilinearFilter;                      // 5ad
-    bool mUnknown5ae;                           // 5ae full screen, always: nothing in the registry (ee:0052823c)
+    bool mIsFullScreen;                         // 5ae always (our name): nothing in the registry (ee:0052823c)
     bool mReverbEnabled;                        // 5af
     bool mWaitForVSync;                         // 5b0
     bool mAmbientSounds;                        // 5b1
@@ -116,7 +116,7 @@ public:
     ~Class_0052aa81();
 
     bool FUN_00527ac5();                        // may blood be shown?
-    void FUN_00527ae7();                        // makes the defaults of the language
+    static void FUN_00527ae7();                 // makes the defaults of the language
     S32 FUN_00527b5a();                         // reads it, and writes what isn't there
     S32 FUN_0052a19a();                         // the same for "Game Options", the last game's
     S32 FUN_0052aa81();                         // writes it

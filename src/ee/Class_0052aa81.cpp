@@ -74,7 +74,7 @@ Class_0052779d::Class_0052779d()
     mDisplayShadows = true;
     mUnknown5a6 = false;
     mUnitLighting = true;
-    mUnknown5ae = true;
+    mIsFullScreen = true;
     mReverbEnabled = true;
     mUnknown5a0 = true;
     mWaitForVSync = true;
@@ -245,7 +245,7 @@ S32 Class_0052aa81::FUN_00527b5a()
         value = mValues.mWaitForVSync ? 1 : 0;
         mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Wait for VSync"), value);
     }
-    mValues.mUnknown5ae = true;
+    mValues.mIsFullScreen = true;
     mValues.mUnknown598 = 0;
     mValues.mShowAutoWaypoints = false;
     result = mRegistry.GetRegistryValue(kCurrentUser, UWideString(kKey), UWideString("Installed From Volume"), text);

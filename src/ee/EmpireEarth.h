@@ -5,6 +5,9 @@
 
 #include "../common/Types.h"
 
+struct HHOOK__;
+struct HINSTANCE__;
+
 class EEWonNet;
 class Class_0052aa81;
 class Class_0052d9c0;
@@ -34,6 +37,7 @@ class GEWindow;
 class SEConductor;
 class GEViewport;
 class SESoundManager;
+class TMTimer;
 class UResourceFile;
 class UString;
 class UWideString;
@@ -57,6 +61,18 @@ extern bool DAT_00919461;               // and whether it's orthographic
 extern S32 DAT_008abc80;                // 2000 as a game starts
 extern UResourceFile *gResource;               // the game's strings, Language.dll
 extern FSPath *DAT_0091978c;           // where the game's files are
+extern FSPath *DAT_00919790;           // where the saved games are
+extern UString DAT_00919708;           // an archive's extension
+extern UString DAT_00919760;           // a file that isn't part of the checksum, encrypted
+extern HINSTANCE__ *DAT_0091985c;      // the executable's
+extern HHOOK__ *DAT_00919864;          // 00536099's
+extern U32 DAT_008aa06c;               // six numbers that the language's strings 50 to 55 can set
+extern U32 DAT_008aa070;
+extern U32 DAT_008aa074;
+extern U32 DAT_008aa078;
+extern U32 DAT_008aa07c;
+extern U32 DAT_008aa080;
+extern TMTimer *sTimer;                // what the physics thread's ticks go by
 extern EETechTree DAT_00917de8;        // nobody's: for looking technologies up
 extern EEDatabase DAT_009182e8;        // dbobjects, while the unit classes are made
 extern EEArtificialIntelligence *gArtificialIntelligence;
@@ -159,5 +175,16 @@ void FUN_0053bb63(const UString &text, bool locksWorld, const ESChecksum *checks
 void FUN_00535c1f();                            // stops the music and the sounds
 void FUN_00534d27();                            // makes sTimer
 void FUN_005346e4(U32 player, bool alliesToo);  // the computer's players attack him
+
+UString FUN_00667d5a(bool isWhole);             // the directory of the user's games: with "Users\\default\\" before it, if whole
+void FUN_0053590d(U32 width, U32 height, U32 depth, bool);  // the video mode
+bool FUN_00522c91(const char *commandLine);     // takes the command line to pieces
+bool FUN_00522a36(const char *commandLine);     // and does what it says, once the game is there
+bool FUN_005360ca();                            // makes all parts of the game
+void FUN_00536308();                            // and the last of it, after the films
+void FUN_00538867();                            // plays the films
+bool FUN_0053883f();                            // whether this is the only one
+void FUN_00535fcc();                            // ends a game: each thread is stopped before what it uses is let go of
+void FUN_00535c70();                            // tells the managers where the files are
 
 #endif

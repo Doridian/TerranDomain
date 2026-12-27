@@ -172,6 +172,7 @@ public:
     EEEffectManager *GetEffects() const { return mEffects; }
     EEMap *GetMap() const { return (EEMap *)mMap; }
     EECameraControl &GetCamera() { return mCamera; }        // (our name)
+    void FUN_0052d64b();                                        // lets go of a game
     EEUnit *GetUnit(U32 id) { return (EEUnit *)FUN_0053b889(id); }
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
     EETeam &GetTeam(U32 team) { return mTeams[team]; }         // (our name)

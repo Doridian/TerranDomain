@@ -100,7 +100,7 @@ public:
     EEUserInterface();
     virtual ~EEUserInterface();
 
-    S32 FUN_006603c4(U32);                                      // its loop, until the game quits
+    S32 FUN_006603c4(const UString &);                                // its loop, until the game quits
     void FUN_0066192f(EEAction *action);                        // does it in the next turn of the loop
     S32 FUN_0066226d();                                         // undoes the last one, 7 for none
     S32 FUN_00661984();                                         // and does it again

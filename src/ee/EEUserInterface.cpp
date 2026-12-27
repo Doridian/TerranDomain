@@ -540,7 +540,7 @@ void EEUserInterface::FUN_00660248()
     gUIManager->UnlockUIForCopyData();
 }
 
-S32 EEUserInterface::FUN_006603c4(U32)
+S32 EEUserInterface::FUN_006603c4(const UString &)
 {
     std::vector<EEInterfaceMessage> messages;
     UWideString text;

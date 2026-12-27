@@ -28,6 +28,7 @@ public:
 
     static U32 Main(void *inThisPointer);
     void FUN_005112a4(U32 message, void *first, void *second);
+    void FUN_0053a0f1();                            // ends its thread
 
     GESurface *mSurface;                            // 4 the screen's
     TSThread *mThread;                              // 8
