@@ -24,14 +24,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import multiprocessing
 import re
 import struct
 import sys
 import time
 from collections import Counter, deque
 from collections.abc import Callable, Iterable
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache, partial
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -1476,10 +1474,9 @@ def hints(jobs: int) -> str:
     store = match.ROOT / "build" / "jumps" / f"{emutest.MOD.name}.json"
     kept: dict[str, list[str]] = json.loads(store.read_text()) if store.exists() else {}
     todo = [a for a in sorted(want) if kept.get(f"{a:08x}", [""])[0] != want[a]]
-    with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("fork")) as pool:
-        for a, found in zip(todo, pool.map(partial(look, known=known, verbose=False), todo)):
-            if found is not None:
-                kept[f"{a:08x}"] = [want[a], *found]
+    for a, found in emutest.in_own_process(partial(look, known=known, verbose=False), todo, jobs):
+        if found is not None:
+            kept[f"{a:08x}"] = [want[a], *found]
     store.parent.mkdir(parents=True, exist_ok=True)
     store.write_text(json.dumps(kept, indent=0, sort_keys=True))
     now = {a: Looked(*kept[f"{a:08x}"][1:]) for a in sorted(want) if f"{a:08x}" in kept}
@@ -1508,19 +1505,18 @@ def main() -> int:
     known = match.equivalents(emutest.MOD.config / "equiv.tsv")
     wanted = [int(x, 16) for x in args.addresses] or sorted(CHECKED.get(emutest.MOD.name, {}) if args.check else known)
     WORLD = emutest.World()
-    with ProcessPoolExecutor(args.jobs, mp_context=multiprocessing.get_context("fork")) as pool:
-        if args.prove or args.check:
-            results = []
-            for r in pool.map(prove, wanted):
-                results.append(r)
-                print(r[2], flush=True)
-            noticed, of = sum(r[0] for r in results), sum(r[1] for r in results)
-            print(f"jumps: {noticed} of {of} jumps turned round are found")
-            least = CHECKED.get(emutest.MOD.name, {}) if args.check else {}
-            return 1 if any(r[0] < least.get(a, 0) for a, r in zip(wanted, results)) else 0
-        for found in pool.map(partial(look, known=known, verbose=args.verbose), wanted):
-            if found is not None:
-                print(found.text, flush=True)
+    if args.prove or args.check:
+        results: dict[int, tuple[int, int, str]] = {}
+        for a, r in emutest.in_own_process(prove, wanted, args.jobs):
+            results[a] = r
+            print(r[2], flush=True)
+        noticed, of = sum(r[0] for r in results.values()), sum(r[1] for r in results.values())
+        print(f"jumps: {noticed} of {of} jumps turned round are found")
+        least = CHECKED.get(emutest.MOD.name, {}) if args.check else {}
+        return 1 if any(r[0] < least.get(a, 0) for a, r in results.items()) else 0
+    for _, found in emutest.in_own_process(partial(look, known=known, verbose=args.verbose), wanted, args.jobs):
+        if found is not None:
+            print(found.text, flush=True)
     return 0
 
 

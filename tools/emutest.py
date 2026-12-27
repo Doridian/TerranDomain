@@ -24,7 +24,9 @@ written outside the stack up to each call, and the result.
 from __future__ import annotations
 
 import argparse
+import functools
 import multiprocessing
+import multiprocessing.connection
 import os
 import random
 import re
@@ -33,7 +35,7 @@ import sys
 import time
 import zlib
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -1853,6 +1855,38 @@ def work(a: int, job: Job) -> Answer:
             p.close()
 
 
+def in_own_process[A, B](do: Callable[[A], B], what: Sequence[A], jobs: int) -> Iterator[tuple[A, B]]:
+    """x and do(x) for each, jobs at a time, in the order they end. Each in a process of its own, forked from this one: what
+    has been loaded for one function (the names, the places) would change what the next is found to call."""
+    context = multiprocessing.get_context("fork")
+    running: dict[Any, tuple[A, Any]] = {}
+    todo = list(what)[::-1]
+
+    def one(x: A, end: Any) -> None:
+        end.send(do(x))
+        end.close()
+
+    while todo or running:
+        while todo and len(running) < max(jobs, 1):
+            x = todo.pop()
+            ours, theirs = context.Pipe(False)
+            process = context.Process(target=one, args=(x, theirs))
+            process.start()
+            theirs.close()
+            running[ours] = x, process
+        ready: Any = multiprocessing.connection.wait(list(running))
+        for end in ready:
+            x, process = running.pop(end)
+            try:
+                answer = end.recv()
+            except EOFError:
+                process.join()
+                raise SystemExit(f"{Path(sys.argv[0]).stem}: the process for {f'{x:08x}' if isinstance(x, int) else x} "
+                                 f"ended with {process.exitcode} and no answer") from None
+            process.join()
+            yield x, answer
+
+
 def main() -> int:
     global WORLD
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1884,19 +1918,17 @@ def main() -> int:
     job = Job(known, inputs, args.search, args.seed, args.prove, args.keep, args.most, args.verbose)
     agreeing = 0
     thin: list[int] = []
-    with ProcessPoolExecutor(args.jobs, mp_context=multiprocessing.get_context("fork")) as pool:
-        for answer in as_completed([pool.submit(work, a, job) for a in which]):
-            a, agrees, text, needed, reach = answer.result()
-            print(text, flush=True)
-            ok &= agrees
-            agreeing += agrees
-            if reach < 0.5:
-                thin.append(a)
-            if args.keep and needed:
-                keep(a, needed)
-            elif args.keep and agrees:
-                ok = False
-                print(f"            {a:08x}: no input was worth keeping, so there is no proof: write a test")
+    for a, (_, agrees, text, needed, reach) in in_own_process(functools.partial(work, job=job), which, args.jobs):
+        print(text, flush=True)
+        ok &= agrees
+        agreeing += agrees
+        if reach < 0.5:
+            thin.append(a)
+        if args.keep and needed:
+            keep(a, needed)
+        elif args.keep and agrees:
+            ok = False
+            print(f"            {a:08x}: no input was worth keeping, so there is no proof: write a test")
     if not args.addresses:
         if thin:
             print(f"emutest: {len(thin)} take less than half of their branches, which proves little (a test does more): "

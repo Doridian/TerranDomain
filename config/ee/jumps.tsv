@@ -27,4 +27,5 @@
 005fbba0	EEUCAirplane::FUN_0061ad41	calls that are inline on one side (005fe9ae in ours, 005fe8e6 in one of three places in the original); the walk takes a field that is -10000.0f for one that may be 0 as well
 0062c7c8	FUN_0062c7c8	the other tile's answer, a bool: a jump to 1 or 0 in the original, returned as it is in ours
 0062d91e	FUN_0062d91e	(x / 2 + 1) / 2 in ours, x / 4 + 1 / 2 in the original: halving is exact, so the same number
+0063379d	FUN_0063379d	the sign of a direction: 2 * !negative - 1 in the original, 1 - 2 * negative in ours; the walk takes them for two numbers
 00635463	FUN_00635463	the comparators given to 006038ce are empty objects: the original and ours push whatever is in the argument's place, and nobody reads it
