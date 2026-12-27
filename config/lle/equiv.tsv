@@ -83,7 +83,6 @@
 1004156e	U2DConvexHull<float>::GetTileRows	tested	begin() is a call in the original, inlined in ours, and with it the registers
 1004186d	U2DConvexHull<float>::Validate	tested	the constructor of the algorithm's vector is a call in the original, one level of it inlined in ours
 100429de	U2DGrahamsAlgorithm<float>::Scan	tested	a register holds zero in the original for the comparisons with it, ours has it as a constant
-10046087	GETextureSet::GETextureSet	tested	the operands of one sum are swapped
 10029b9b	GEModel::OptimizeVertexCaching	read	base and index swapped in seven memory operands, [ecx + eax] for [eax + ecx]; nothing else differs
 100267d5	GEBitmap::ComputeStretchedCoordsAndScale	tested	the order of a few loads and stores between two divisions; the same instructions
 10063fc0	UIBFull::DrawBackground	tested	stack places and registers, and the order in which the rectangles are zeroed

@@ -238,6 +238,7 @@ S32 EEUIEGSEInGameOk::ProcessEvent(UIForm *form, UIEntity *)
         gUserInterfaceThread->FUN_00661bce(false);
     form->SetMusicFileName(DAT_009411b0);
     LESS_INLINING_4;
+    LESS_INLINING;
     return result;
 }
 

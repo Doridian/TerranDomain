@@ -2197,7 +2197,7 @@
 10045e49	GETextureManager::RemoveTexture	match	
 10045ecc	GETextureManager::SetTexturePath	match	
 10045eed	GETextureManager::UpdateMIPFilterMode	match	
-10046087	GETextureSet::GETextureSet	equiv	
+10046087	GETextureSet::GETextureSet	match	
 100460d8	GETextureSet::~GETextureSet	match	
 1004612b	GETextureSet::SetTexture	match	
 100466c8	GETransformation::GETransformation	match	

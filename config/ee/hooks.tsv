@@ -4882,7 +4882,7 @@
 005671e0	EESEUIBDiplomacy::FUN_005671e0	match	
 00567211	EESEUIBDiplomacy::FUN_00567211	match	
 00567277	EESEUIBDiplomacy::ButtonUp	match	
-005672ac	Class_005672ac::Class_005672ac	equiv	
+005672ac	Class_005672ac::Class_005672ac	match	
 0056814a	Class_005672ac::~Class_005672ac	match	
 00568279	Class_005672ac::FUN_00568279	equiv	
 0056835a	Class_005672ac::FUN_0056835a	match	
