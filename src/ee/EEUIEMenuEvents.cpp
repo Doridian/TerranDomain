@@ -44,7 +44,6 @@ const U32 kKeyControl = 0xe0;
 const U32 kKeyShift = 0xe1;
 const U32 kNoHotKey = 0x7fff;
 
-bool FUN_0067f2a5(bool isStarted);              // whether to play in the lobby; always, when it hasn't started
 void FUN_0067dcef();                            // the lobby
 
 static Class_0052198c DAT_00941140;             // the civilization that is made outside a game

@@ -58,6 +58,11 @@ public:
     }
     void FUN_0053a115();                            // kPhysicsQuit, and waits for the thread's end
     void FUN_00553663(float interval);              // how long a tick is, in seconds
+    void SetUnknown69(bool value)                   // (our name)
+    {
+        mUnknown69 = value;
+        FUN_00553663(mInterval);
+    }
 
     // (our name) has the thread do something
     S32 Post(U32 message, void *first = NULL, void *second = NULL)

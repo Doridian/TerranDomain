@@ -192,9 +192,9 @@ static EEServer *MakeServer(char *room)
     *(void ***)room = sServerFunctions;
     new ((void *)&server->mSendToSlots) SlotMap;
     // who plays from which slot, for FUN_004c37c4
-    new ((void *)server->mUnknown214) SlotMap;
+    new ((void *)&server->mSlotsByPlace) SlotMap;
     for (unsigned char slot = 0; slot < 6; slot++)
-        ((SlotMap *)server->mUnknown214)->insert(std::pair<const unsigned char, unsigned char>(slot, 5 - slot));
+        server->mSlotsByPlace.insert(std::pair<const unsigned char, unsigned char>(slot, 5 - slot));
     return server;
 }
 

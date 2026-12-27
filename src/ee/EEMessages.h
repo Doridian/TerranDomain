@@ -948,8 +948,8 @@ ASSERT_SIZE(EEMLoadMainScreen, 0x14);
 
 class EEMLoadMainScreenResponse : public EEMessage {
 public:
-    EEMLoadMainScreenResponse(unsigned char slot, unsigned char player)
-        : EEMessage(kEEMLoadMainScreenResponse, true), mSlot(slot), mPlayer(player) {}
+    EEMLoadMainScreenResponse(unsigned char slot, U32 player)
+        : EEMessage(kEEMLoadMainScreenResponse, true), mSlot(slot), mPlayer((unsigned char)player) {}
     EEMLoadMainScreenResponse(unsigned char *payload) { ImportMessage(payload); }
 
     virtual bool GetCanSendWhilePaused() const { return true; }
@@ -1143,7 +1143,7 @@ ASSERT_SIZE(EEMMakeWorldVisible, 0x10);
 class EEMMigrationSlotInfo : public EEMessage {
 public:
     EEMMigrationSlotInfo(unsigned char player, unsigned char slot)
-        : EEMessage(kEEMMigrationSlotInfo), mPlayer(player), mSlot(slot) {}
+        : EEMessage(kEEMMigrationSlotInfo, true), mPlayer(player), mSlot(slot) {}
     EEMMigrationSlotInfo(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1318,6 +1318,8 @@ public:
     virtual void Execute() {}
     virtual char *GetMessageLabel() const;
 
+    float GetPing() const { return mPing; }
+
     UWideString mName;
     U32 mType;
     U32 mField_28;
@@ -1335,10 +1337,10 @@ ASSERT_SIZE(EEMFullPlayerInformation, 0x44);
 
 class EEMPlayerSlotInfo : public EEMessage {
 public:
-    EEMPlayerSlotInfo(unsigned char unknown25, unsigned char unknown24, const UWideString &name,
-                      unsigned char unknown26)
-        : EEMessage(kEEMPlayerSlotInfo, true), mField_25(unknown25), mField_24(unknown24), mName(name),
-          mField_26(unknown26) {}
+    EEMPlayerSlotInfo(unsigned char slot, unsigned char player, const UWideString &name,
+                      unsigned char isBehindFirewall)
+        : EEMessage(kEEMPlayerSlotInfo, true), mSlot(slot), mPlayer(player), mName(name),
+          mIsBehindFirewall(isBehindFirewall) {}
     EEMPlayerSlotInfo(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -1349,9 +1351,9 @@ public:
     virtual char *GetMessageLabel() const { return "Player Slot Info"; }
 
     UWideString mName;
-    unsigned char mField_24;
-    unsigned char mField_25;
-    unsigned char mField_26;
+    unsigned char mPlayer;
+    unsigned char mSlot;
+    unsigned char mIsBehindFirewall;
 };
 
 ASSERT_SIZE(EEMPlayerSlotInfo, 0x28);

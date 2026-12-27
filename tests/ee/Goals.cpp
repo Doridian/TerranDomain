@@ -1138,7 +1138,7 @@ DIFFTEST(GroupGoesToPlace, "EEActiveGroup::FUN_005db641")
     Replace(t, "EEComplexUnit::FUN_005efcf0", (void *)SetState);
     Replace(t, "EEComplexUnit::FUN_005eae25", (void *)StopQueue);
     Replace(t, "EEComplexUnit::FUN_005e9664", (void *)EmptyQueue);
-    Replace(0x004b12a2, (void *)ShowEffect);
+    Replace(t, "FUN_004b12a2", (void *)ShowEffect);
     Replace(t, "EEUGUnloadTransport::FUN_00615cbc", (void *)MayUnload);
     Replace(t, "EEUGUnloadTransport::FUN_00615cf5", (void *)LookForTile);
     while (t.Case(20000)) {

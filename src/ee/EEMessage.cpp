@@ -2,14 +2,19 @@
 #include "CivilizationBuilder.h"
 #include "EEMessages.h"
 
+#include <windows.h>
+
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
+#include "../lle/ISMouse.h"
 #include "../lle/TSLocks.h"
 #include "../lle/NEMessages.h"
+#include "../lle/NERecordPlayback.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/TMTimer.h"
 #include "../lle/TSThread.h"
 #include "../lle/UResourceFile.h"
+#include "Class_0052aa81.h"
 #include "EEAAddChatMessage.h"
 #include "EEActiveGroup.h"
 #include "EEAirTrafficControl.h"
@@ -20,10 +25,12 @@
 #include "EEComplexUnit.h"
 #include "EEDataPreLoading.h"
 #include "EEDoppelganger.h"
+#include "EEEffect.h"
 #include "EEEffectManager.h"
 #include "EEFormation.h"
 #include "EEGameOptions.h"
 #include "EEGraphicEffect.h"
+#include "EEGraphics.h"
 #include "EEMap.h"
 #include "EEMiniMap.h"
 #include "EEMouse.h"
@@ -50,6 +57,10 @@
 #include "EEUGPatrol.h"
 #include "EEUCTransport.h"
 #include "EEUGUnloadTransport.h"
+#include "EEUIEProcessTimerExpired.h"
+#include "EEUIFMGMainGroup.h"
+#include "EEUIFMainGame.h"
+#include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEUnitBehavior.h"
 #include "EEUnitClass.h"
@@ -102,6 +113,124 @@ inline GE2DPoint TileToPoint(const U2DPoint<S32> &tile)
 
 // the players that have loaded, of those EEMLoadMainScreenResponse waits for
 static unsigned char DAT_008cfa05;
+static UWideString DAT_008cf9f0;                // nothing uses it
+
+// An order's effect is shown where the units go. Only some of a group have one: those at its front in a line, and in a
+// circle twenty of them. It's by the last order of the queue, for an aircraft or an airport of the queue whose last
+// order is the newest.
+void FUN_004b12a2(EEGroup *group, EEUnit *target, U32 player, U32 effect, U32 queue)
+{
+    GE3DPoint location(0.0f, 0.0f, 0.0f);
+    GE3DPoint ground(0.0f, 0.0f, 0.0f);
+    U32 newest = 0;
+    U32 index = queue;
+    U32 id;
+    U32 shownCount = 0;
+    bool isShown = false;
+    U32 kind = group->mFormation->mKind;
+    if (DAT_0091984c->GetIsGamePaused())
+        return;
+    EEGraphicEffect *attack = EEGraphicEffect::FUN_00404c83(kEffectAttack);
+    EEGraphicEffect *move = EEGraphicEffect::FUN_00404c83(kEffectMove);
+    EEGraphicEffect *patrol = EEGraphicEffect::FUN_00404c83(kEffectPatrol);
+    U32 step = UMCeil(group->FUN_0055d82a() * 0.05f);
+    if (step == 0)
+        step = 1;
+    if (kind == kFormationLongLine || kind == kFormationLooseLine || kind == kFormationStaggeredLine
+        || kind == kFormationDeepWedge || kind == kFormationShallowWedge)
+        kind = kFormationLongLine;
+    U32 i;
+    for (i = 0; i < group->FUN_0055d82a(); i++) {
+        EEComplexUnit *unit = group->FUN_0055d81b(i);
+        if ((kind == kFormationShortLine && (U32)unit->mUnknown298 < 15)
+            || (kind == kFormationLongLine && (U32)unit->mUnknown298 < 20)
+            || ((kind == kFormationInwardCircle || kind == kFormationOutwardCircle) && i % step == 0)) {
+            if (unit->mClass->mField_224 == 15 || unit->mClass->mIndex == kUnitAirport) {
+                for (U32 j = 0; j < unit->FUN_004446d3(); j++) {
+                    if (unit->GetGoalQueue(j).mGoals.size() != 0) {
+                        EEUnitGoal *goal = unit->GetGoalQueue(j).mGoals.back();
+                        if (goal != NULL && newest <= goal->FUN_004a8a2c()) {
+                            newest = goal->FUN_004a8a2c();
+                            index = j;
+                        }
+                    }
+                }
+            } else
+                index = queue;
+            EEUnitGoal *goal = index < unit->FUN_004446d3() && unit->GetGoalQueue(index).mGoals.size() != 0
+                                   ? unit->GetGoalQueue(index).mGoals.back() : NULL;
+            if (goal != NULL) {
+                if (effect == kEffectMove && dynamic_cast<EEUGLocation *>(goal) != NULL) {
+                    goal->FUN_0060aaf0(location);
+                    if (EEWorld::DAT_00918300.GetMap()->GetTile((U32)location.GetX(), (U32)location.GetY()) != NULL) {
+                        EEWorld::DAT_00918300.GetMap()->FUN_004c0201(location, ground);
+                        unit->mClass->FUN_00608392(ground);
+                        if (ground.GetZ() < 0.0f)
+                            ground.SetZ(0.0f);
+                        EEWorld::DAT_00918300.mEffects->FUN_004fb6d4(unit, ground, move, &id, index);
+                        EEWorld::DAT_00918300.mEffects->FUN_004fbe3e(id)->SetForPlayer(player);
+                        isShown = true;
+                    }
+                } else if (effect == kEffectAttack && dynamic_cast<EEUGAttackUnit *>(goal) != NULL)
+                    break;
+                else if (effect == kEffectAttack && dynamic_cast<EEUGAttackGround *>(goal) != NULL) {
+                    goal->FUN_0060aaf0(ground);
+                    EEWorld::DAT_00918300.mEffects->FUN_004fb6d4(NULL, ground, attack, &id, index);
+                    EEWorld::DAT_00918300.mEffects->FUN_004fbe3e(id)->SetForPlayer(player);
+                    return;
+                } else if (effect == kEffectUnload) {
+                    goal->FUN_0060aaf0(ground);
+                    if (goal->mKind == kGoalUnloadTransport) {
+                        EEUGUnloadTransport *unload = dynamic_cast<EEUGUnloadTransport *>(goal);
+                        if (unload != NULL && unload->mTransport != NULL
+                            && unload->mTransport->mClass->mClassType == kClassFortress)
+                            unload->mTransport->FUN_00616b0c(ground);
+                    }
+                    EEWorld::DAT_00918300.mEffects->FUN_004fb6d4(unit, ground, move, &id, index);
+                    shownCount++;
+                    EEWorld::DAT_00918300.mEffects->FUN_004fbe3e(id)->SetForPlayer(player);
+                    isShown = true;
+                    if (shownCount == 10)
+                        return;
+                } else {
+                    if (target != NULL) {
+                        if (dynamic_cast<EEUGBuildRepair *>(goal) != NULL || dynamic_cast<EEUGGather *>(goal) != NULL
+                            || dynamic_cast<EEUGLoadGarrison *>(goal) != NULL)
+                            break;
+                        EEWorld::DAT_00918300.mEffects->FUN_004fae07(target, patrol, &id, false, 0, index);
+                    } else {
+                        goal->FUN_0060aaf0(ground);
+                        EEWorld::DAT_00918300.mEffects->FUN_004fb6d4(NULL, ground, patrol, &id, index);
+                    }
+                    EEWorld::DAT_00918300.mEffects->FUN_004fbe3e(id)->SetForPlayer(player);
+                    isShown = true;
+                    break;
+                }
+            } else
+                isShown = true;             // so that a group without orders isn't searched again below
+        }
+    }
+    if (!isShown) {
+        for (i = 0; i < group->FUN_0055d82a(); i++) {
+            EEComplexUnit *unit = group->FUN_0055d81b(i);
+            EEUnitGoal *goal = NULL;
+            if (index < unit->FUN_004446d3()) {
+                EEGoalQueueContainer &goals = unit->mGoalQueues[index];
+                goal = goals.mGoals.size() > 0 ? goals.mGoals.back() : NULL;
+            }
+            if (goal != NULL && effect != kEffectMove
+                && ((effect == kEffectAttack && dynamic_cast<EEUGLocation *>(goal) != NULL)
+                    || (effect == kEffectPatrol && dynamic_cast<EEUGLocation *>(goal) != NULL))) {
+                goal->FUN_0060aaf0(location);
+                EEWorld::DAT_00918300.GetMap()->FUN_004c0201(location, ground);
+                unit->mClass->FUN_00608392(ground);
+                EEWorld::DAT_00918300.mEffects->FUN_004fb6d4(unit, ground, move, &id, index);
+                EEWorld::DAT_00918300.mEffects->FUN_004fbe3e(id)->SetForPlayer(player);
+                return;
+            }
+        }
+    }
+}
 
 void EEMessage::FUN_004b18a8()
 {
@@ -1480,6 +1609,37 @@ bool EEMCheatCode::IsResponse(NEMessage *message)
     return false;
 }
 
+// The time to build a civilization is over: the form is closed for those who still have it open.
+void EEMCivTimerExpired::Execute()
+{
+    UWideString text;
+    EEPlayer *own = EEWorld::DAT_00918300.GetOwnPlayer();
+    if (!own->mUnknownb46 && !own->mUnknown467) {
+        if (mIsWarning) {
+            EESoundObject *sound = EESoundObject::FUN_00405a58(0x3a8);
+            if (sound != NULL)
+                sound->FUN_004d4a51();
+            gResource->GetString(0x7c43, text);
+            gUserInterfaceThread->FUN_00661f79(text, 0);
+        } else {
+            EEUIEProcessTimerExpired *event = new EEUIEProcessTimerExpired();
+            gUserInterfaceThread->FUN_00661cf8(event, NULL);
+            event->Dereference();
+            gResource->GetString(0x7c44, text);
+            gUserInterfaceThread->FUN_00661f79(text, 0);
+            for (U32 i = 1; i < EEWorld::DAT_00918300.mPlayerCount; i++) {
+                if (i != EEWorld::DAT_00918300.mOwnPlayer)
+                    EEWorld::DAT_00918300.GetPlayer(i)->mUnknownb45 = true;
+            }
+        }
+    }
+}
+
+S32 EEUIEProcessTimerExpired::ProcessEvent(UIForm *form, UIEntity *entity)
+{
+    return FUN_006677da();
+}
+
 void EEMCivTimerExpired::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2479,6 +2639,73 @@ bool EEMGatherResource::IsResponse(NEMessage *message)
     return false;
 }
 
+void EEMHackANewUnit::Execute()
+{
+    GETransformation location;
+    GE3DPoint point(0.0f, 0.0f, 0.0f);
+    GE3DPoint ground(0.0f, 0.0f, 0.0f);
+    GE2DPoint at;
+    at = mPoint;
+    EEPlayer *sender = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    U32 number = mPlayer;
+    EEWorld::DAT_00918300.GetMap()->FUN_004039ac((U32)mPoint.GetX(), (U32)mPoint.GetY());
+    EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
+    if (mObject == 0x300)
+        mObject = sender->mUnknowna2c;
+    if (mObject == 0x300)
+        return;
+    EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[mObject];
+    // the world's
+    if ((unitClass != NULL && unitClass->mClassType == kClassAmbient) || unitClass->mClassType == kClassResource) {
+        player = EEWorld::DAT_00918300.GetPlayer(0);
+        number = 0;
+    }
+    if (unitClass == NULL)
+        return;
+    if (!unitClass->Slot54()) {
+        point.SetX(at.GetX());
+        point.SetY(at.GetY());
+        EEWorld::DAT_00918300.GetMap()->FUN_004c0201(point, ground);
+        location.SetOrientationYPR(3.1415927f, 0.0f, 0.0f);
+        location.SetPosition(ground);
+        EEUnit *unit = unitClass->FUN_0061eb9d(location, number, false, NULL);
+        if (unit->mLink != NULL) {
+            unit->mComplexUnit->SetReloadTime(0);
+            unit->mComplexUnit->SetPower(unit->mComplexUnit->mUpgrade->mPower);
+        }
+        if (number == EEWorld::DAT_00918300.GetOwnPlayer()->mPlayerNumber
+            && player->GetUpgrade(unitClass->mIndex)->mField_150 != NULL)
+            gSoundManager->Play(player->GetUpgrade(unitClass->mIndex)->mField_150->GetSound(),
+                                player->GetUpgrade(unitClass->mIndex)->mField_150->GetField_7c(), 0.0f, 1.0f, false,
+                                NULL);
+    } else {
+        // a building needs all its corners on the map
+        float half = (S32)player->GetUpgrade(unitClass->mIndex)->mField_e8 / 2;
+        GE2DPoint corner1(at.GetX() + half, at.GetY() + half);
+        if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac((U32)corner1.GetX(), (U32)corner1.GetY()) != NULL) {
+            GE2DPoint corner2(at.GetX() - half, corner1.GetY());
+            if (EEWorld::DAT_00918300.GetMap()->GetTile((U32)corner2.GetX(), (U32)corner2.GetY()) != NULL) {
+                GE2DPoint corner3(corner1.GetX(), at.GetY() - half);
+                if (EEWorld::DAT_00918300.GetMap()->GetTile((U32)corner3.GetX(), (U32)corner3.GetY()) != NULL) {
+                    GE2DPoint corner4(corner2.GetX(), corner3.GetY());
+                    U32 y = (U32)corner4.GetY();
+                    U32 x = (U32)corner4.GetX();
+                    if (EEWorld::DAT_00918300.GetMap()->GetTile(x, y) != NULL) {
+                        EEUnit *unit = unitClass->FUN_0061ed60(x, y, number, false, NULL);
+                        if (unit->mLink != NULL)
+                            unit->mComplexUnit->FUN_005eff65(true, false, true);
+                        if (number == EEWorld::DAT_00918300.GetOwnPlayer()->mPlayerNumber) {
+                            EESoundObject *sound = unit->mUpgrade->mField_150;
+                            if (sound != NULL)
+                                gSoundManager->Play(sound->GetSound(), sound->GetField_7c(), 0.0f, 1.0f, false, NULL);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 void EEMHackANewUnit::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -2676,6 +2903,53 @@ void EEMImmediateCargoUnload::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMImmediateCargoUnload::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+// Everyone gets it, and it's here that it's decided who sees it: by whom the sender talks to.
+void EEMInGameChat::Execute()
+{
+    UWideString prefix;
+    EEPlayer *sender = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EEPlayer *own = EEWorld::DAT_00918300.GetOwnPlayer();
+    if (sender != NULL && own != NULL) {
+        if (own == sender
+            || (sender->mUnknown464 != 0xff
+                && (sender->mUnknown9e0 == 0 || (sender->mUnknown9e0 == 1 && sender->mIsEnemy[own->mPlayerNumber] == 0)
+                    || (sender->mUnknown9e0 == 2 && sender->mIsEnemy[own->mPlayerNumber] != 0)
+                    || (sender->mUnknown9e0 == 3 && sender->mUnknownb2c[own->mPlayerNumber])))) {
+            if (!sender->mUnknown467 || own->mUnknown467) {
+                switch (sender->mUnknown9e0) {
+                case 0:
+                    gResource->GetString(0x1c06, prefix);
+                    break;
+                case 1:
+                    gResource->GetString(0x1c03, prefix);
+                    break;
+                case 2:
+                    gResource->GetString(0x1c04, prefix);
+                    break;
+                case 3:
+                    gResource->GetString(0x1c05, prefix);
+                    break;
+                default:
+                    prefix = "";
+                    break;
+                }
+                if (sender->mUnknown467)
+                    gResource->GetString(0x1c22, prefix);
+                if (prefix.GetLength() != 0)
+                    prefix = prefix + " ";
+                gUserInterfaceThread->FUN_00661e91(sender->mColor, sender->mName, prefix + mText,
+                                                   DAT_00917bb0.GetField_10(25), 0);
+                if (sender != own) {
+                    EESoundObject *sound = EESoundObject::FUN_00405a58(0x3ae);
+                    if (sound != NULL)
+                        sound->FUN_004d4a51();
+                }
+            }
+        }
+        EEWorld::DAT_00918300.mScenarioManager->mChat = mText;
+    }
 }
 
 void EEMInGameChat::ExportMessage(unsigned char **payload, U32 &size)
@@ -2917,6 +3191,32 @@ bool EEMLagStatus::IsResponse(NEMessage *message)
     return false;
 }
 
+// The server's, when everyone has loaded: the game's form is shown, and the server gets to know that it is.
+void EEMLoadMainScreen::Execute()
+{
+    if (mField_10) {
+        gGraphicsThread->FUN_005104e3();
+        while (gGraphicsThread->IsPaused())
+            Sleep(1);
+    } else {
+        gGraphicsThread->FUN_005103fe();
+        while (!gGraphicsThread->IsPaused())
+            Sleep(1);
+        if (EEWorld::DAT_00918300.mUnknownb97 == true) {
+            gUIManager->SwapForm(gUIManager->mUnknown12c);
+            gUIManager->mUnknown12c->mUnknown5e2 = false;
+            gUIManager->mUnknown12c->mUnknown5e3 = false;
+            gUIManager->mUnknown12c->FUN_0064fc01(0x11);
+        } else
+            gUIManager->SwapForm(gUIManager->mUnknown130);
+        EEWorld::DAT_00918300.mCamera.FUN_0051ee75(1.0f);
+        DAT_0091984c->ProcessLocalUserInput(
+            new EEMLoadMainScreenResponse(EEWorld::DAT_00918300.GetOwnPlayer()->GetSlot(),
+                                          EEWorld::DAT_00918300.mOwnPlayer),
+            kNESlotServer);
+    }
+}
+
 void EEMLoadMainScreen::ExportMessage(unsigned char **payload, U32 &size)
 {
     U32 theMessageSize = ExportSize();
@@ -3073,6 +3373,34 @@ void EEMLoadOrSaveGame::ImportMessage(unsigned char *inPayloadPointer)
     IMPORT(mIsAutoSave);
     IMPORT(mSendToAllAndWaitMessageID);
     mFileName.Import(inPayloadPointer + theLocation);
+}
+
+U32 EEMLoadOrSaveGame::FUN_004b890f()
+{
+    GE2DPoint position = gMouse->mPosition;
+    UString pattern;
+    UString autoSaves;
+    UWideString unused1;
+    UWideString unused2;
+    UString directory;
+    directory = "data\\";
+    directory += "Saved Games\\";
+    gISMouse->SetUseBufferedMovement(false);
+    S32 result = FUN_00540aca(UString((const char *)mFileName), mField_18, mField_1d, directory);
+    if (mIsAutoSave == true) {
+        autoSaves = UString("data\\") + UString("Saved Games\\");
+        pattern = UString("AutoSave") + UString("*") + DAT_00919728;
+        FUN_0054062b(pattern, autoSaves, DAT_00918ea8.FUN_0049740f().mNumberOfAutoSaves);
+    }
+    if (DAT_0091984c->IsServer() && !mField_1d && result == keseOK)
+        gUserInterfaceThread->FUN_00661db4(NULL);
+    gISMouse->Refresh();
+    gISMouse->SetUseBufferedMovement(true);
+    gMouse->FUN_00510e5d();
+    gMouse->SetPosition(position);
+    if (result != keseOK)
+        gUIManager->FUN_0065c6a9(DAT_00919ae8, true, 0, 0, true);
+    return mField_14;
 }
 
 bool EEMLoadOrSaveGame::IsResponse(NEMessage *message)
@@ -3514,6 +3842,31 @@ void EEMMakeWorldVisible::Execute()
     player->mUnknown465 = !player->mUnknown465;
     if (player == EEWorld::DAT_00918300.GetOwnPlayer())
         DAT_009428a8->FUN_005150f2();
+}
+
+// The new host's: where a player is now, or that he hasn't come along.
+void EEMMigrationSlotInfo::Execute()
+{
+    UWideString text;
+    UWideString format;
+    if (mSlot == 0xff) {
+        if (EEWorld::DAT_00918300.GetPlayer(mPlayer)->mUnknown464 != 0xff
+            && EEWorld::DAT_00918300.GetPlayer(mPlayer)->mUnknown464 != kNESlotServer) {
+            gResource->GetString(0x7794, format);
+            sprintf(text, format, (const char *)EEWorld::DAT_00918300.GetPlayer(mPlayer)->mName);
+            gUserInterfaceThread->FUN_00661f79(text, 1);
+        }
+        if (!EEWorld::DAT_00918300.GetPlayer(mPlayer)->mUnknown467) {
+            EEWorld::DAT_00918300.FUN_0052e2b7(0, mPlayer);
+            EEWorld::DAT_00918300.GetPlayer(mPlayer)->FUN_0055bcea(2);
+        }
+    }
+    EEWorld::DAT_00918300.GetPlayer(mPlayer)->mUnknown464 = mSlot;
+    if (mPlayer == EEWorld::DAT_00918300.GetOwnPlayer()->mPlayerNumber
+        && DAT_0091984c->IsClient()) {
+        gResource->GetString(0x77aa, text);
+        gUserInterfaceThread->FUN_00661f79(text, 0);
+    }
 }
 
 void EEMMigrationSlotInfo::ExportMessage(unsigned char **payload, U32 &size)
@@ -4062,9 +4415,9 @@ void EEMPlayerSlotInfo::ExportMessage(unsigned char **payload, U32 &size)
     if (*payload != NULL) {
         U32 theLocation = ExportHeader(*payload);
         EXPORT(mSelectionSerial);
-        EXPORT(mField_24);
-        EXPORT(mField_25);
-        EXPORT(mField_26);
+        EXPORT(mPlayer);
+        EXPORT(mSlot);
+        EXPORT(mIsBehindFirewall);
         mName.Export(*payload + theLocation);
         theLocation += mName.GetExportSize();
         VERIFY(10518, theLocation == theMessageSize);
@@ -4074,8 +4427,8 @@ void EEMPlayerSlotInfo::ExportMessage(unsigned char **payload, U32 &size)
 
 U32 EEMPlayerSlotInfo::ExportSize()
 {
-    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mField_24) + sizeof(mField_25)
-          + sizeof(mField_26) + mName.GetExportSize();
+    return kHeaderSize + sizeof(mSelectionSerial) + sizeof(mPlayer) + sizeof(mSlot)
+          + sizeof(mIsBehindFirewall) + mName.GetExportSize();
 }
 
 void EEMPlayerSlotInfo::ImportMessage(unsigned char *inPayloadPointer)
@@ -4083,15 +4436,34 @@ void EEMPlayerSlotInfo::ImportMessage(unsigned char *inPayloadPointer)
     VERIFY(10534, inPayloadPointer != NULL);
     U32 theLocation = ImportHeader(inPayloadPointer);
     IMPORT(mSelectionSerial);
-    IMPORT(mField_24);
-    IMPORT(mField_25);
-    IMPORT(mField_26);
+    IMPORT(mPlayer);
+    IMPORT(mSlot);
+    IMPORT(mIsBehindFirewall);
     mName.Import(inPayloadPointer + theLocation);
 }
 
 bool EEMPlayerSlotInfo::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+// Only while a recording is played, which ee never asks for (NERecordPlayback).
+void EEMRecordFrames::Execute()
+{
+    if (((DAT_0091984c->IsClient() == true
+          && static_cast<EEClient *>(DAT_0091984c)->GetRecordPlayback()->GetMode() == knerpmPlaying)
+         || (DAT_0091984c->IsServer() == true
+             && static_cast<EEServer *>(DAT_0091984c)->GetRecordPlayback()->GetMode() == knerpmPlaying))
+        && GetOriginatingSlot() == EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mUnknown464) {
+        gGraphicsThread->FUN_00510492(mIsRecording);
+        gPhysicsThread->SetUnknown69(mIsRecording);
+        if (DAT_0091984c->IsClient()) {
+            if (mIsRecording)
+                static_cast<EEClient *>(DAT_0091984c)->GetRecordPlayback()->SetSlowPlayback();
+            else
+                static_cast<EEClient *>(DAT_0091984c)->GetRecordPlayback()->SetNormalPlayback();
+        }
+    }
 }
 
 void EEMRecordFrames::ExportMessage(unsigned char **payload, U32 &size)
@@ -4836,6 +5208,35 @@ void EEMSavedGroupCreate::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMSavedGroupCreate::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMSavedGroupSelect::Execute()
+{
+    GE3DPoint where(0.0f, 0.0f, 0.0f);
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+    EEUIFMGMainGroup *panel = static_cast<EEUIFMGMainGroup *>(gUIManager->mUnknown12c->mGroups[kGroupMain]);
+    unsigned char slot = GetOriginatingSlot();
+    unsigned char ownSlot = EEWorld::DAT_00918300.GetOwnPlayer()->mUnknown464;
+    player->mSelection->FUN_005f93b0(player->mSavedGroups[mGroup], true);
+    if (slot == ownSlot && EEWorld::DAT_00918300.mField_b9e == true) {
+        gMouse->mPointer = 0;
+        panel->FUN_00651a19(panel->FUN_006518bb());
+        panel->Slot10();
+        gUIManager->mUnknown12c->FUN_0064fc01(0);
+        gUIManager->mUnknown12c->mUnknown5de = false;
+        EEComplexUnit *unit = player->mPredictedSelection->FUN_004039d7();
+        if (unit != NULL) {
+            if (mIsCentering) {
+                unit->FUN_00616b0c(where);
+                EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();
+                EEWorld::DAT_00918300.mCamera.FUN_0051ec85(where, false, true);
+                DAT_009428a8->FUN_00515611();
+                DAT_009128cb = false;
+            }
+            if (EEWorld::DAT_00918300.mField_b9e)
+                FUN_0053bb1d(player, unit->mUpgrade->FUN_006278dc((U32)-1));
+        }
+    }
 }
 
 void EEMSavedGroupSelect::ExportMessage(unsigned char **payload, U32 &size)
@@ -6553,6 +6954,17 @@ void EEMImproveUnit::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMImproveUnit::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+// As EEMRecordFrames: a recording has the camera's, too.
+void EEMZoomInfo::Execute()
+{
+    if (((DAT_0091984c->IsClient() == true
+          && static_cast<EEClient *>(DAT_0091984c)->GetRecordPlayback()->GetMode() == knerpmPlaying)
+         || (DAT_0091984c->IsServer() == true
+             && static_cast<EEServer *>(DAT_0091984c)->GetRecordPlayback()->GetMode() == knerpmPlaying))
+        && GetOriginatingSlot() == EEWorld::DAT_00918300.mPlayers[EEWorld::DAT_00918300.mOwnPlayer]->mUnknown464)
+        EEWorld::DAT_00918300.mCamera.FUN_0051f2f3(mZoom);
 }
 
 void EEMZoomInfo::ExportMessage(unsigned char **payload, U32 &size)

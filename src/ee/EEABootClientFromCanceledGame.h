@@ -7,7 +7,7 @@
 
 class EEABootClientFromCanceledGame : public EEAction {
 public:
-    EEABootClientFromCanceledGame(S32 string, bool field_10) { mField_10 = field_10; mString = string; }
+    EEABootClientFromCanceledGame(S32 string, bool field_10) { mString = string; mField_10 = field_10; }
 
     virtual void FUN_0040164c();
     virtual void FUN_0056278e() {}

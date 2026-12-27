@@ -122,6 +122,7 @@
 004b8b21	func	?ExportSize@EEMEndCinematic@@UAEKXZ	the instance that 004db201 calls
 004bd072	func	??0EEMSelectUnits@@QAE@ABVGERectangle@@KE@Z	the instance that 0040337d calls
 004c2500	func	?Construct@std@@YAXPAEABE@Z	the instance that 004c213a calls
+004c52ca	func	??0EEMUpdatePingStat@@QAE@EM@Z	the instance that 004c4c7c calls
 004cba83	func	??1?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE@XZ	the instance that 004cab2a calls
 004cd19e	func	?Grow@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@AAEXI@Z	the instance that 00519c8d calls
 004d3810	func	??0ModelPointsMap@EEGraphicObject@@QAE@XZ	the instance that 004d2f81 calls

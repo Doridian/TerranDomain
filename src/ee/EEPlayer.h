@@ -410,7 +410,7 @@ public:
     bool mUnknownb40;                                               // b40
     bool mUnknownb41;                                               // b41
     bool mUnknownb42;                                               // b42
-    bool mUnknownb43;                                               // b43
+    unsigned char mUnknownb43;                                      // b43
     bool mUnknownb44;                                               // b44
     bool mUnknownb45;                                               // b45
     bool mUnknownb46;                                               // b46

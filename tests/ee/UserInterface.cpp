@@ -379,7 +379,7 @@ static void WatchThread(Test &t)
     Replace(t, "FUN_005c2b74", PutLine);
     Watch(t, "EEUIFMainGame::FUN_0064e711", "p:v");
     Watch(0x67e7d2, "leave lobby", "_:v");
-    Watch(0x4afdbb, "client", ":h");
+    Watch(t, "EEClient::EEClient", ":h");
     Watch(t, "EEUIFMainGame::FUN_006504c2", ":v");
     Watch(t, "EEUIFMainGame::FUN_0064f67d", ":v");
     Watch(t, "EEUIFMainGame::FUN_0064f70d", ":v");

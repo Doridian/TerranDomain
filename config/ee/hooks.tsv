@@ -4001,10 +4001,29 @@
 004afca6	-	equiv	
 004afd04	-	match	
 004afd31	-	match	
+004afdbb	EEClient::EEClient	match	
+004afe36	EEClient::`scalar deleting dtor'	match	
+004afe52	EEClient::~EEClient	match	
+004afe78	-	match	
+004afeda	EEClient::IsSilenceExpected	match	
+004afee1	EEClient::OnConnect	match	
+004b0015	EEClient::OpenIncomingFile	match	
 004b029a	-	match	
+004b02fc	EEClient::DrawDebugInfo	match	
+004b056c	EEClient::IsMigrating	match	
+004b0573	EEClient::GetConnectArgument	match	
+004b0579	EEClient::GetUISlotNumber	match	
+004b0580	EEClient::HandleMessage	match	
+004b0aa3	EEClient::BeforeSending	match	
+004b0b74	EEClient::OnServerLost	match	
+004b0cbe	-	match	
+004b0fe7	-	match	
+004b100a	EEClient::OnStartGame	match	
+004b1168	EEClient::OnSilence	match	
 004b126d	-	match	
 004b129c	EEMCivUpgrades::GetCanSendWhilePaused	match	
 004b129f	-	match	
+004b12a2	-	equiv	
 004b18a8	-	match	
 004b18c5	-	match	
 004b1a29	-	match	
@@ -4072,6 +4091,8 @@
 004b4e9e	EEMCheatCode::ExportMessage	match	
 004b4f2f	EEMCheatCode::GetMessageLabel	match	
 004b4f35	EEMCheatCode::ImportMessage	match	
+004b4f9c	EEMCivTimerExpired::Execute	match	
+004b50b0	EEUIEProcessTimerExpired::ProcessEvent	match	
 004b50b8	EEMCivTimerExpired::ExportMessage	match	
 004b5134	EEMCivTimerExpired::GetMessageLabel	match	
 004b513a	EEMCivTimerExpired::ImportMessage	match	
@@ -4143,6 +4164,7 @@
 004b6f26	EEMAddRemoveResources::ExportSize	match	
 004b6f2a	EEMHackANewUnit::ExportMessage	match	
 004b6fcc	EEMHackANewUnit::ImportMessage	match	
+004b7044	EEMHackANewUnit::Execute	equiv	
 004b73c9	EEMHaltSelectedGroup::Execute	match	
 004b742c	EEMHaltSelectedGroup::ExportMessage	match	
 004b7497	EEMHaltSelectedGroup::GetMessageLabel	match	
@@ -4154,6 +4176,7 @@
 004b76e0	EEMImmediateCargoUnload::ExportMessage	match	
 004b7782	EEMImmediateCargoUnload::ImportMessage	match	
 004b77fa	EEMImmediateCargoUnload::Execute	match	
+004b78c7	EEMInGameChat::Execute	match	
 004b7ab1	EEMInGameChat::ExportMessage	match	
 004b7b36	EEMInGameChat::ExportSize	match	
 004b7b43	EEMInGameChat::GetMessageLabel	match	
@@ -4178,6 +4201,7 @@
 004b8180	EEMChangeSelectedUnitCollisionSphere::ExportSize	match	
 004b8184	EEMLoadMainScreen::ExportMessage	match	
 004b8200	EEMLoadMainScreen::ImportMessage	match	
+004b8250	EEMLoadMainScreen::Execute	match	
 004b8354	EEE3DMultiEffect::Slot4c	match	
 004b8358	EEMLoadMainScreenResponse::ExportMessage	match	
 004b83e5	EEMLoadMainScreenResponse::ImportMessage	match	
@@ -4187,6 +4211,7 @@
 004b8698	EEMLoadOrSaveGame::ImportMessage	match	
 004b8754	EEMLoadOrSaveGame::IsResponse	match	
 004b876d	EEMLoadOrSaveGame::Execute	match	
+004b890f	-	match	
 004b8b21	-	match	
 004b8b25	EEMLoadOrSaveGameResponse::ExportMessage	match	
 004b8ba3	EEMLoadOrSaveGameResponse::ImportMessage	match	
@@ -4212,6 +4237,7 @@
 004b992d	EEMMakeWorldVisible::ExportMessage	match	
 004b9998	EEMMakeWorldVisible::ImportMessage	match	
 004b99db	EEMMakeWorldVisible::Execute	match	
+004b9a20	EEMMigrationSlotInfo::Execute	match	
 004b9b47	EEMMigrationSlotInfo::ExportMessage	match	
 004b9bd4	EEMMigrationSlotInfo::ImportMessage	match	
 004b9c39	EEMNewEdictEnacted::ExportSize	match	
@@ -4241,6 +4267,7 @@
 004baebb	EEMPlayerSlotInfo::ExportSize	match	
 004baec8	EEMPlayerSlotInfo::ExportMessage	match	
 004baf84	EEMPlayerSlotInfo::ImportMessage	match	
+004bb007	EEMRecordFrames::Execute	match	
 004bb0b5	EEMRecordFrames::ExportMessage	match	
 004bb131	EEMRecordFrames::ImportMessage	match	
 004bb181	EEMRemoveUnitFromSelectedGroup::Execute	match	
@@ -4292,6 +4319,7 @@
 004bc564	EEMSavedGroupCreate::ExportMessage	match	
 004bc5e0	EEMSavedGroupCreate::GetMessageLabel	match	
 004bc5e6	EEMSavedGroupCreate::ImportMessage	match	
+004bc636	EEMSavedGroupSelect::Execute	match	
 004bc77b	EEMSavedGroupSelect::ExportMessage	match	
 004bc808	EEMSavedGroupSelect::GetMessageLabel	match	
 004bc80e	EEMSavedGroupSelect::ImportMessage	match	
@@ -4385,6 +4413,7 @@
 004bfc0d	EEMImproveUnit::Execute	match	
 004bfcec	EEMImproveUnit::ExportMessage	match	
 004bfd7d	EEMImproveUnit::ImportMessage	match	
+004bfde4	EEMZoomInfo::Execute	match	
 004bfe4c	EEMZoomInfo::ExportMessage	match	
 004bfeca	EEMZoomInfo::ImportMessage	match	
 004bff1a	EEMSetUnitBehavior::Execute	match	
@@ -4438,6 +4467,7 @@
 004c0912	EEMInGameChat::`scalar deleting dtor'	match	
 004c094c	EEMLoadMainScreen::EEMLoadMainScreen	match	
 004c0979	EEMLoadMainScreen::GetMessageLabel	match	
+004c097f	EEMLoadMainScreenResponse::EEMLoadMainScreenResponse	match	
 004c09b3	EEMLoadMainScreenResponse::GetMessageLabel	match	
 004c09b9	-	match	
 004c09fd	EEMLoadOrSaveGame::GetMessageLabel	match	
@@ -4537,12 +4567,50 @@
 004c24df	-	match	
 004c2500	-	match	
 004c2511	-	match	
+004c2536	EEServer::EEServer	match	
+004c2691	EEServer::`scalar deleting dtor'	match	
+004c26ad	EEServer::~EEServer	match	
+004c26ff	-	equiv	
 004c2fc1	-	match	
 004c2fdc	-	match	
+004c2ff7	EEServer::BootPlayer	match	
+004c3407	-	match	
+004c34ad	EEServer::DrawDebugInfo	match	
+004c36ce	-	match	
+004c36d9	EEServer::GetFirstFreePlayer	match	
+004c3703	EEServer::IsWaiting	match	
+004c3727	EEServer::IsLoading	match	
+004c372e	EEServer::GetPlayerName	match	
+004c379b	EEServer::GetPlayerSlot	match	
+004c37c4	-	match	
+004c37f7	-	match	
+004c3839	EEServer::HandleMessage	match	
+004c3b92	EEServer::AcceptInput	match	
+004c3d90	EEServer::BeforeInput	match	
+004c3e96	EEServer::IsPlayerThere	match	
+004c3eb3	EEServer::Unknown17	match	
+004c3f1a	-	equiv	
+004c4503	-	match	
+004c459a	-	match	
+004c45bd	EEServer::OnReconnectTimeout	match	
+004c470e	EEServer::OnLaggers	match	
+004c483a	-	match	
+004c4a5a	EEServer::OnXferStatus	match	
+004c4adb	-	match	
+004c4be4	-	match	
+004c4c7c	-	match	
 004c4e80	-	match	
 004c5046	-	match	
 004c50cd	-	match	
+004c5105	EEMGameRestarting::EEMGameRestarting	match	
+004c5129	EEMLagStatus::EEMLagStatus	match	
+004c515f	EEMNewEdictEnacted::EEMNewEdictEnacted	match	
 004c51b3	-	match	
+004c523d	-	match	
+004c528f	EEMStartLoadingResponse::EEMStartLoadingResponse	match	
+004c52ca	-	match	
+004c52fe	EEServer::Unknown18	match	
+004c5327	EEServer::Unknown20	match	
 004c532d	EEUIEMGPauseGame::`scalar deleting dtor'	match	
 004cb7f7	-	match	
 004cba83	-	match	

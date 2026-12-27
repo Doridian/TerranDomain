@@ -59,6 +59,7 @@ public:
     void FUN_00526b3a(const GEColor &color);                        // mColor, and mDarkColor from it
     U32 GetWaitingCount() const { return mWaiting.size(); }          // (our name)
     void FUN_0055f947();                                            // removes the units of mToDelete
+    unsigned char GetSlot() const { return mUnknown464; }           // (our name)
     RTSUnit *GetWaiting(U32 index) { return mWaiting[index]; }      // (our name)
     RTSUnit *FUN_0055fad7(U32 index);                               // one of mWaiting
     RTSUnit *FUN_0055fafb(U32 id);                                  // NULL without

@@ -174,6 +174,10 @@
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
 0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
+004b12a2	FUN_004b12a2	emulated	the queue's index and the effect's number have each other's place in the frame, and one jump goes the other way
+004b7044	EEMHackANewUnit::Execute	emulated	the corners' coordinates are kept in other places, so read in another order; registers
+004c26ff	EEServer::FUN_004c26ff	emulated	order of blocks: the original has the answer for one without a place, which ends the function, behind its return
+004c3f1a	EEServer::FUN_004c3f1a	emulated	order of blocks: whether the place is the host's, true and false are the other way round
 00533680	std::vector<EETeam, std::allocator<EETeam> >::Tidy	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
 0056b47b	EESETSEScenarioComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
 0056e14f	Class_0056e14f::Class_0056e14f	read	the order of the arguments of the slider, and a flag for its rectangle that nothing reads

@@ -97,6 +97,12 @@ public:
     void FUN_004f8d0b();
 
     U32 GetID() const { return mID; }               // (our name)
+    void SetForPlayer(U32 player)                   // (our name) only he sees it, and it isn't saved
+    {
+        mIsForPlayer = true;
+        mPlayer = player;
+        mIsSaved = false;
+    }
 
     static void FUN_004f83a7();                     // makes what the pictures are collected in
     static void FUN_004f8b26();                     // and deletes it

@@ -160,7 +160,11 @@ private:
     NELagLossSimulator *mLagLossSimulator;
     NERecordPlayback *mRecordPlayback;
     U32 mUnused;                            // our name: never set
-    U32 mCurrentPhysicsTick;
+
+protected:
+    U32 mCurrentPhysicsTick;                // ee's class adds to it
+
+private:
     U32 mCurrentCommunicationsTick;
     U32 mThrottleStart;                     // of the second that mThrottledInputs counts
     U32 mThrottledInputs;
