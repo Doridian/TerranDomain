@@ -153,6 +153,12 @@ It compares the starting values of variables too, where their address is known
 number of distinct functions: an inline one is compiled into every object that
 uses it.
 
+Where the numbers of a `switch` lead is only in its table, behind the code: with two `case`s
+swapped, the code is the same. So the tables are compared as well, and what leads elsewhere is
+`reloc`, or `cases` in an equivalent, where it is said only if both places are known to be others.
+(Before 2026-12-26 they weren't, and two switches were wrong: the kinds of controls in
+`UIControlsTable`, and what a condition of a scenario counts, `ee:005aacc4`.)
+
 ### Helpers without a name
 
 A function that calls a helper of ours, a functor, a comparator, a template's instance, matches

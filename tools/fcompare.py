@@ -45,7 +45,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demangle  # noqa: E402
@@ -472,6 +472,76 @@ def unnamed(n: str) -> bool:
     return bool(re.match(r"^(thunk_)?(DAT|FUN|LAB|switchD|caseD)_[0-9a-f]+$", n))
 
 
+def offsets(code: bytes) -> list[int]:
+    """Where each instruction starts."""
+    import capstone
+    return [i[0] for i in capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32).disasm_lite(code, 0)]
+
+
+def different_cases(a: list[tuple[bytes, str]], b: list[tuple[bytes, str]], at_a: list[int], at_b: list[int],
+                    ways: list[list[int | None]], theirs: list[list[int | None]],
+                    matcher: difflib.SequenceMatcher) -> list[tuple[int, int, int, int]]:
+    """(switch, number, where ours leads, where the original leads) for the numbers that lead to
+    other code. In functions that aren't the same, only where both places are known to be others:
+    the instruction there is the same as another one of the other side, what follows isn't alike,
+    and it isn't the same one of the switch's places, counted from the first."""
+    if len(ways) != len(theirs):
+        return []       # one of them has made a chain of comparisons of it
+    twin = {x + i: y + i for x, y, n in matcher.get_matching_blocks() for i in range(n)}
+    index_a, index_b = ({at: i for i, at in enumerate(ats)} for ats in (at_a, at_b))
+
+    def block(side: list[tuple[bytes, str]], i: int) -> list[str]:
+        out: list[str] = []
+        for _, text in side[i:i + 12]:
+            out.append(re.sub(r"\+[0-9a-f]+$", "", text) if text.startswith("j") else text)
+            if text.startswith(("jmp", "ret")):
+                break
+        return out
+
+    out: list[tuple[int, int, int, int]] = []
+    for k, (ours, original) in enumerate(zip(ways, theirs), 1):
+        order_a, order_b = (sorted({w for w in side if w is not None}) for side in (ours, original))
+        for n, (x, y) in enumerate(zip(ours, original)):
+            i, j = index_a.get(-1 if x is None else x), index_b.get(-1 if y is None else y)
+            if x is None or y is None or i is None or j is None:
+                continue
+            if a != b and len(order_a) == len(order_b) and order_a.index(x) == order_b.index(y):
+                continue
+            if i in twin and twin[i] != j and block(a, i) != block(b, j):
+                out.append((k, n, x, y))
+    return out
+
+
+def switches(code: bytes, base: int, table: Callable[[int, int], int | None],
+             read: Callable[[int, int], bytes]) -> list[list[int | None]]:
+    """For each switch with a table, where each number leads, as an offset in the function.
+    table(offset, value) is the place that an instruction's displacement means, and
+    read(place, n) what is there; a table's entry is a place as well, by table(-1, place)."""
+    import capstone
+    from capstone import x86
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.detail = True
+    before: list[Any] = []
+    out: list[list[int | None]] = []
+    for ins in md.disasm(code, base):
+        op = ins.operands[0] if ins.mnemonic == "jmp" and ins.operands else None
+        if op is not None and op.type == x86.X86_OP_MEM and op.mem.index and op.mem.scale == 4 and not op.mem.base:
+            most, small = None, None
+            for i, b in reversed(list(enumerate(before[-14:]))):
+                rest = before[-14:][i + 1:]
+                if small is None and b.mnemonic in ("mov", "movzx") and b.operands[1].type == x86.X86_OP_MEM \
+                        and b.operands[1].size == 1 and b.disp_size == 4:
+                    small = table(b.address - base + b.disp_offset, b.operands[1].mem.disp & 0xFFFFFFFF)
+                if b.mnemonic == "cmp" and b.operands[1].type == x86.X86_OP_IMM and rest and rest[0].mnemonic == "ja":
+                    most = b.operands[1].imm & 0xFFFFFFFF
+                    break
+            large = table(ins.address - base + ins.disp_offset, op.mem.disp & 0xFFFFFFFF)
+            if most is not None and most < 0x1000 and large is not None:
+                out.append([table(-1, large + 4 * (read(small + n, 1)[0] if small is not None else n)) for n in range(most + 1)])
+        before.append(ins)
+    return out
+
+
 def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False) -> tuple[str, list[str]]:
     """The verdict, and the lines that report it."""
     name, sec_i, start, end = fn
@@ -602,8 +672,26 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
             at = struct.unpack_from("<I", orig_code, off)[0]
             if want and IMAGE[0] <= at < IMAGE[1] and exe.read(at, len(want)) != want:
                 conflicts.add((f"constant at {at:08x} ({exe.read(at, len(want)).hex()})", want.hex()))
-    ratio = difflib.SequenceMatcher(None, [x for x, _ in a], [x for x, _ in b], autojunk=False).ratio()
-    status = ("match" if not conflicts else "reloc") if same_bytes else f"{ratio * 100:.0f}%"
+    matcher = difflib.SequenceMatcher(None, [x for x, _ in a], [x for x, _ in b], autojunk=False)
+    ratio = matcher.ratio()
+
+    def ours_table(off: int, val: int) -> int | None:
+        r = sec.relocs.get(start + off if off >= 0 else val)
+        if r is None or obj.symbols[r[0]].sec != sec_i:
+            return None
+        to = obj.symbols[r[0]].value + struct.unpack_from("<I", sec.data, start + off if off >= 0 else val)[0]
+        return to if off >= 0 else to - start
+
+    def orig_table(off: int, val: int) -> int | None:
+        return val if off >= 0 else struct.unpack("<I", exe.read(val, 4))[0] - addr
+
+    # where a switch's numbers lead is in its table, not in the code
+    ways = switches(ours_code, 0, ours_table, lambda at, n: sec.data[at:at + n])
+    theirs = switches(orig_code, addr, orig_table, exe.read)
+    if ways or theirs:
+        wrong = different_cases(a, b, offsets(ours_code), offsets(orig_code), ways, theirs, matcher)
+        conflicts |= {(f"case {n} of switch {k} goes to +{y:x}", f"to +{x:x}") for k, n, x, y in wrong}
+    status = ("match" if not conflicts else "reloc") if same_bytes else "cases" if conflicts else f"{ratio * 100:.0f}%"
     lines = [f"{status:>6}  {addr:08x}  {obj.title(name)}{note}"]
     if verbose and proposals:
         for y, x in sorted(proposals.items()):

@@ -297,28 +297,28 @@ U32 EESMCondition::FUN_005aacc4(U32 number, U32 quantity)
         case 20:
             result = player->mUnknowna44[quantity - 11];
             break;
-        case 21:
+        case 25:
             result = player->mUnknownab8[0][2];
             break;
-        case 22:
+        case 26:
             result = player->mUnknownab8[1][2];
             break;
-        case 23:
+        case 27:
             result = player->mUnknownab8[0][3];
             break;
-        case 24:
+        case 28:
             result = player->mUnknownab8[1][3];
             break;
-        case 25:
+        case 23:
             result = player->mUnknownab8[0][1];
             break;
-        case 26:
+        case 24:
             result = player->mUnknownab8[1][1];
             break;
-        case 27:
+        case 21:
             result = player->mUnknownab8[0][0];
             break;
-        case 28:
+        case 22:
             result = player->mUnknownab8[1][0];
             break;
         case 29:

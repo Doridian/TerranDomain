@@ -240,7 +240,7 @@ def cmd_place(args: argparse.Namespace) -> None:
                 if verdict == "match":
                     learner.matching(body, addr)
                     found.setdefault(addr, fn.end - fn.start)
-                elif addr in known and verdict != "reloc":
+                elif addr in known and verdict not in ("reloc", "cases"):
                     learner.equivalents.append((body, addr))
     names = {s.name: s.address for s in symbols.load()}
     names.update({n: names[to] for n, to in exe.folded.items() if to in names})
@@ -545,7 +545,7 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
             status, note = "fix", fixes[a].note
         elif fn["verdict"] == "match" and a not in known:
             status, note = "match", ""
-        elif a in known and fn["verdict"] != "reloc":
+        elif a in known and fn["verdict"] not in ("reloc", "cases"):
             status, note = "equiv", ""
         else:
             left.append(f"{a:08x} {fn['name']}: {fn['verdict']}, not a match")

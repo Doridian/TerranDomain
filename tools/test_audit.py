@@ -2,6 +2,7 @@
 """The self-test of tools/audit.py (make audit-check): no game files, a module and objects made here."""
 from __future__ import annotations
 
+import difflib
 import os
 import struct
 import sys
@@ -126,6 +127,22 @@ def main() -> int:
     # a name that is folded into another: a plain one is for all overloads, a mangled one for itself
     check("folded", [original.place(s) for s in ("?Same@Other@@QAEHXZ", "?Same@Other@@QAEHH@Z", "?Same@Third@@QAEHH@Z",
                                                  "?Same@Third@@QAEHXZ")], [0x401200, 0x401200, 0x401200, None])
+    # a switch: where its numbers lead is in the table alone (0 and 1 return 1 and 2, or the other way round)
+    code = b"\x83\xf8\x01\x77\x0d\xff\x24\x85" + struct.pack("<I", 0x401018) + ONE + ONE.replace(b"\1", b"\2")
+    ways = []
+    for first, second in ((0xC, 0x12), (0x12, 0xC)):
+        memory = code + struct.pack("<II", 0x401000 + first, 0x401000 + second)
+
+        def read(at: int, n: int, memory: bytes = memory) -> bytes:
+            return memory[at - 0x401000:at - 0x401000 + n]
+        ways.append(fcompare.switches(code, 0x401000, lambda off, val, read=read:
+                                      val if off >= 0 else struct.unpack("<I", read(val, 4))[0] - 0x401000, read))
+    check("a switch's ways", ways, [[[0xC, 0x12]], [[0x12, 0xC]]])
+    side = fcompare.disasm(code, 0x401000, lambda *_: None)
+    at = fcompare.offsets(code)
+    same = difflib.SequenceMatcher(None, [x for x, _ in side], [x for x, _ in side], autojunk=False)
+    check("the same cases", fcompare.different_cases(side, side, at, at, ways[0], ways[0], same), [])
+    check("other cases", fcompare.different_cases(side, side, at, at, ways[1], ways[0], same), [(1, 0, 0x12, 0xC), (1, 1, 0xC, 0x12)])
     print("audit: ok" if not bad else f"audit: {bad} wrong")
     return 1 if bad else 0
 
