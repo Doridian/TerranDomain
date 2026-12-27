@@ -21,6 +21,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:004d4435's callers in `EEMusicManager` | Whether a piece of music could be loaded isn't checked: one that is missing plays as silence until the next | code |
 | ee:0052aa81 (writes the settings) | The settings in percent (mouse, scrolling, volumes) are multiplied by 0.01 as they are read and by 100 as they are written, and then cut, not rounded: for 80 of the numbers from 1 to 100 one less is written, once: 15 becomes 14 and stays there | seen, with the mouse's; the numbers: computed |
 | ee:0052823c | Full screen only: the flag is set to 1 in the code, and no setting changes it | code |
+| lle:10057f9d (`SEConductor::EventHandler`) | Frees a DirectMusic message without looking whether it got one: `S_FALSE` counts as success, and the pointer isn't cleared before. Under Wine, which doesn't clear it either, the last message is freed twice and the game crashes a few pieces later ([RUNNING.md](RUNNING.md)). The hook has a `fix` | seen |
 | lle:1001ed7f (`FSArchive::ListFiles`) | Never goes on to the next file: an endless loop, also for `FSPath::ListFiles`, if an archive has a file in it | seen (`make difftest`) |
 | lle:10023edb (`FSPath::GetFileArchiveStatus`) | Always returns false, found or not | code |
 | lle:1002152b (`FSDebugFile::ReadText(unsigned char &)`) | Reads with `%u`, an `int`'s format, into a byte on the stack | code |

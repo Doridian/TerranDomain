@@ -459,6 +459,7 @@
 1009341a	func	jpeg_fdct_float	libjpeg 6b, jfdctflt.c: matches byte for byte (make libs-check)
 10096784	data	c_dfDIMouse	VC6's DINPUT.LIB: the mouse's format, 7 objects; ISInitialize gives it to SetDataFormat
 1009679c	data	c_dfDIKeyboard	VC6's DINPUT.LIB: the keyboard's format, 256 objects; ISInitialize gives it to SetDataFormat
+100967e4	data	IID_IDirectMusicSegmentState	DirectMusic's: the same 16 bytes, and SEConductor::EventHandler gives it to QueryInterface
 10096854	data	GUID_IDirectMusicStyle	DirectMusic's: the same 16 bytes; SEScore::CreateSecondaryScores gives it to GetParam
 10096904	data	GUID_SysKeyboard	DirectInput's: the same 16 bytes, and ISInitialize gives it to CreateDevice
 10096914	data	GUID_SysMouse	DirectInput's: the same 16 bytes, and ISInitialize gives it to CreateDevice

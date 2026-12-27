@@ -2547,7 +2547,7 @@
 10057d69	SECD::Stop	match	
 10057e33	SEConductor::SEConductor	match	
 10057f43	SEConductor::~SEConductor	match	
-10057f9d	SEConductor::EventHandler	match	
+10057f9d	SEConductor::EventHandler	fix	a notification that isn't there: Wine leaves the pointer to it alone, and the original frees the last one again
 1005817c	SEConductor::GetCurrentlyPlayingScore	match	
 1005822a	SEConductor::GetScore	match	
 10058285	SEConductor::GetScoreID	match	

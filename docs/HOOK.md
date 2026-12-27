@@ -28,6 +28,10 @@ it. After a merge conflict in it, take either side and run `make hook` again.
 | `equiv` | it doesn't, but ours does the same; `equiv.tsv` says why. One that a test showed to differ (`differs` there) stays the original's. `make hooks-check` fails if the two disagree |
 | `fix` | ours differs on purpose, to fix a bug the port has to fix too. Set by hand, with the reason in the note; `make hook` keeps it |
 
+The code of a `fix` is in the function, beside the original's, under
+`#if defined(PORT) || defined(TD_FIXES)`. A file that mentions `TD_FIXES` is compiled a
+second time for the hook, with it defined, so `make match` still compares the original's.
+
 A function that neither matches nor has a status is left the original's, and
 `make hook` says so. The rest of its file still works: ours call the
 original's.

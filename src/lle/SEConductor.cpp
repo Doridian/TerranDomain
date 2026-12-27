@@ -69,6 +69,11 @@ U32 SEConductor::EventHandler(void *argument)
             UMSetFloatingPointRoundingMode(0);
         switch (WaitForMultipleObjects(2, events, FALSE, 3600000)) {
         case WAIT_OBJECT_0: {
+#if defined(PORT) || defined(TD_FIXES)
+            // not the original's: with no message there, Wine leaves the pointer as it was,
+            // and the last message would be freed again (docs/BUGS.md)
+            message = 0;
+#endif
             if (SUCCEEDED(conductor->mPerformance->GetNotificationPMsg(&message)) && message != 0) {
                 S32 id;
                 U32 notification;

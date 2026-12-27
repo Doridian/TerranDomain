@@ -53,6 +53,7 @@ OUR_FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD"]
 LIBS = ["msvcrt.lib", "kernel32.lib", "user32.lib"]
 STATUS = ("match", "equiv", "fix")
 JUMP = 5            # jmp rel32
+FIXES = b"TD_FIXES"     # defined for the hook only, so make match compares the original's
 
 
 class HookError(Exception):
@@ -864,6 +865,11 @@ def cmd_build(args: argparse.Namespace) -> None:
                 raise HookError(f"config/{name}/ lists hooks or probes, but there is nothing in src/{name}/ or hook/{name}/")
             continue
         objs[name] = compile_sources(sources, [*match.FLAGS, *match.DEFINES.get(name, [])], ROOT / "build" / "obj" / name)
+        # a file with a fix in it: once more, with the fix, and that is what goes in
+        fixed = [p for p in sources if FIXES in p.read_bytes()]
+        again = {o.name: o for o in compile_sources(fixed, [*match.FLAGS, *match.DEFINES.get(name, []), "/D" + FIXES.decode()],
+                                                    OUT / "fixed" / name)}
+        objs[name] = [again.get(o.name, o) for o in objs[name]]
         probe_objs[name] = compile_sources(probes, match.FLAGS, OUT / "obj" / name)
     hook_objs = compile_sources(sorted(HOOK.glob("*.cpp")), OUR_FLAGS, OUT / "obj")
 

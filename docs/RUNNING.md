@@ -127,17 +127,20 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
 - **Window mode.** None that a setting can choose: the full-screen flag
   is set to 1 beside the settings (ee:0052823c), with no value read for it. In
   Wine's desktop that's a window of the desktop's size.
-- **Music.** After some five minutes of a skirmish the next piece starts, and then the
-  game can crash, the untouched original too (3 of 6 long runs, then 2 of 2 with the hook).
-  A trace of Wine 11.23's `dmime` shows why: its performance object loses more references
-  than it gets with each piece. Starting a piece adds three, freeing the messages takes up
-  to five away, so the count was 2 after the first piece and 0 as the second began. Wine deletes the object, and
-  `SEConductor::Play` (lle) calls it: a jump to anywhere, which is why the crashes looked
-  different each time. The game does what the API asks for: `EventHandler` frees each
-  message that it got, once. So it's Wine's fault, not the game's (from the trace;
-  Wine's source wasn't read, and the original wasn't traced). One more reference, held from
-  the start, should be a way round it (not tried); `Music Enabled` 0 is one, as the conductor is
-  off then. `run.py start --debug +dmime,+seh` shows it.
+- **Music.** The untouched original crashes under Wine after some minutes, as a later
+  piece of music starts: `SEConductor::EventHandler` (lle:10057f9d) frees a message that it
+  has freed already. It asks DirectMusic for a message, and frees what its pointer shows
+  unless the call failed or the pointer is 0. When there is no message, the call succeeds
+  all the same (`S_FALSE`), and Wine 11.23 leaves the pointer alone, so it's still the last
+  message. Freeing that takes one reference too many from the performance, Wine deletes the
+  performance, and `SEConductor::Play` calls it: a jump to anywhere, so the crashes looked
+  different each time.
+  The hook has a `fix` for it, which **isn't part of the original's code**: the pointer is 0
+  before each call. Seen with pieces shortened to 45 seconds and Wine's trace: without the
+  fix, two of two runs were lost after 3 and 4 pieces, 141 and 184 seconds in, with a message
+  freed twice; with it, two of two went through all their 600 seconds and 13 pieces, no
+  message freed twice, though the call came back empty 7 and 4 times.
+  For the untouched original, `Music Enabled` 0 is a way round it.
 - **Sound.** Without a sound device the game quits just after its first
   mode change ([BUGS.md](BUGS.md) says where). So by default it gets one that swallows
   everything: Wine's ALSA driver on a configuration with only the `null` device.
