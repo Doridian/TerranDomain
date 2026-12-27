@@ -456,9 +456,9 @@ static void EntersState(Test &t, const char *table, const char *model)
     Watch(t, "EEUCAirplane::FUN_005fe072", "u:v");
     Watch(t, "EEUCAirplane::FUN_005fe130", "u:v");
     Watch(0x4446a5, "random", ":f");
-    Watch(0x543b07, "leaves", "uu:v");
-    Watch(0x543f92, "airport", "u:u");
-    Watch(0x5428fb, "lands", "uui:r");
+    Watch(t, "EEAirTrafficControl::FUN_00543b07", "uu:v");
+    Watch(t, "EEAirTrafficControl::FUN_00543f92", "u:u");
+    Watch(t, "EEAirTrafficControl::FUN_005428fb", "uui:r");
     Watch(t, "FUN_0062ebee", "_uiif:u");
     Watch(t, "FUN_00633413", "_uULp:v");
     Watch(t, "FUN_00633541", "_uuff:f");
@@ -1097,7 +1097,7 @@ DIFFTEST(BuildingLets, "EEUCBuilding::FUN_0060147b")
     Watch(t, "EEComplexUnit::FUN_005efc7c", ":n");
     Watch(t, "EEComplexUnit::FUN_005efc8e", ":v");
     Watch(0x4d4ec4, "mount", "imL:v");
-    Watch(0x542b1e, "stays", "u:v");
+    Watch(t, "EEAirTrafficControl::FUN_00542b1e", "u:v");
     while (t.Case(5000)) {
         S32 i;
         MakeWorld(t);

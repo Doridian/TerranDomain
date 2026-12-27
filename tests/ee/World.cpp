@@ -93,8 +93,8 @@ DIFFTEST(WorldChecksum, "EEPhysics::FUN_00545ebf")
     sNumberVirtuals[8 / 4] = (void *)NumberSum;
     sNumberVirtuals[0x14 / 4] = (void *)NumberDump;
     sMapVirtuals[0x28 / 4] = (void *)NumberDump;
-    Replace(0x005432d3, (void *)NumberSum);
-    Replace(0x00542fdb, (void *)NumberDump);
+    Replace(t, "EEAirTrafficControl::FUN_005432d3", (void *)NumberSum);
+    Replace(t, "EEAirTrafficControl::DumpOOSInformation", (void *)NumberDump);
     Replace(t, "EECalamityManager::Instance", (void *)Calamities);
     Replace(t, "EEMap::FUN_00511de6", (void *)MapSum);
     Replace(t, "EEPathManager::FUN_004a1065", (void *)ClientDump);
