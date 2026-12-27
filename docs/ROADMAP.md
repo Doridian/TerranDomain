@@ -65,11 +65,9 @@ the RTS engine, the game.
 - [x] The plug-ins' own code: sound (`src/mss`), network (`src/tcp`) and the
       Direct3D 7 renderer (`src/dx7`). What `dx7tnl` adds is described in
       docs/ENGINE.md, not written.
-- [ ] `lle`: all but the lists, edit and combo boxes and a few other controls
-      (docs/ENGINE.md), `GEFontBitmap`, `GESurface`'s image files and some
-      small functions of the graphics (`GEMovie`, `GEInitialize`, the packing
-      of colours).
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 49 % by size on 2026-12-26.
+- [x] `lle`, its own code (docs/ENGINE.md); what is left there are its containers'
+      members, libraries and what the compiler makes.
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 52 % by size on 2026-12-26.
       - Done, or nearly: the rule tables, units with their goals, states,
         actions, orders and movement, players, the world, formations, ghosts,
         technologies, scenarios with their conditions and effects, the main
