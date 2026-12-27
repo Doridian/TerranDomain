@@ -15,7 +15,6 @@
 ??0?$vector@*@std@@QAE@ABV01@@Z	10013778	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	10013c50	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	10013f30	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	1001582e	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@UCorner@@V?$allocator@UCorner@@@std@@@std@@QAE@ABV?$allocator@UCorner@@@1@@Z	1002cca6	the original calls the default constructor, which has the same in it: an allocator is nothing
 ??0Entry@SEConductor@@QAE@ABU01@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
 ??0GETMMaterial@GETerrainMesh@@QAE@ABU01@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline

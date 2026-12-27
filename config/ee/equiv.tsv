@@ -368,6 +368,7 @@
 0055c631	EEPlayer::FUN_0055c631	emulated	inlining: the original calls vector_iterator's operator+ three times, ours has it inline, and with it other registers; same calls and tests in the same order. Run by the replays
 0055c802	EEPlayer::FUN_0055c802	read	inlining: the original calls the table's vector_iterator operator+ and one end(), ours has them inline; the block for an improvement that can't go on stands elsewhere. Run by the replays. In the emulator the same, but its inputs notice only 15 of 119 changes
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
+00560a0d	EESEIAImport::FUN_0040164c	emulated	the address of the file is in ecx and its stream in eax, not in esi; the text of an error is added up in ecx, not eax
 0059fc5d	EEScenarioManager::~EEScenarioManager	tested	ours calls the destructor of the camera's place, which does nothing
 0059feb8	EEScenarioManager::FUN_0059feb8	tested	the map's constructor and vector's operator[] are inline in other places
 005a00ed	EEScenarioManager::FUN_005a00ed	tested	which of vector's operator[] are inline; the same calls
@@ -536,7 +537,6 @@
 0061296a	EEAIContinentManager::FUN_0061296a	emulated	the first area is kept as 16 bits in the original, as 32 in ours; the comparison is of 16 bits in both
 00612c2f	EEUGHealUnit::FUN_00612c2f	emulated	the range is multiplied with two loads and fmulp where ours has one and fmul
 00612ef8	EEUGHealUnit::FUN_0060d7a5	emulated	two loads the other way round and their registers
-00613080	??0EEUGLoadContainer@@QAE@EPAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z	read	the vector's constructor without an allocator is one of its own there, ours has the parameter; two pushes earlier. In the emulator the same, but for the byte of the vector's allocator, which nobody sets
 006132b4	EEUGLoadContainer::FUN_006283f8	emulated	one of two copies of a tile is called (ee:0040d29d), ours are both inlined, and the registers follow; with that call written out it matches byte for byte
 006134ec	EEUGLoadContainer::FUN_0060aa2a	emulated	two terms of the sum the other way round
 00614203	EEUGLoadGarrison::FUN_00614203	tested	arguments go through a register or not, and the flag is cleared an instruction later
@@ -615,7 +615,6 @@
 004aa0af	EECCEarthquake::FUN_004aa0af	tested	the operands of two sums change places, and an angle's sign: a - (b - c) * a for (c - b) * a + a, which VC6 turns into a product
 004aa52e	EECCEarthquake::FUN_004aa52e	tested	a sum with a value on the FPU stack instead of memory
 004aa638	EECCEarthquake::Slot38	tested	registers and stack slots, and the order of some loads
-004ab020	EECCHurricane::Slot38	tested	two copies change places
 004ab328	EECCHurricane::Slot4c	tested	the order in which the constants and the arguments of a call are loaded
 004ac2d8	EECCTeleport::FUN_004ac2d8	tested	one of the points is made by a call of lle's constructor in the original and inline in ours
 004ad368	FUN_004ad368	tested	a vector's begin() that's a call in the original and inline in ours, registers and stack slots
@@ -748,6 +747,7 @@
 0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots
 0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
 0064c023	EEUIFileComboBox::FUN_0064c023	emulated	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
+0064c10e	EEUIFileComboBox::FUN_0064c10e	emulated	the original has the index in ebx and calls GetLineCount through the import table, ours has that in a register and the index on the stack
 0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions
 0059acd1	EESEUITerrainTypeLB::DrawPolygons	emulated	the screen's number has the loop counter's place on the stack
 0059b092	EESEUITerrainTypeLB::DrawTextA	emulated	registers: the original clears the high half of a line's offset and then adds only the low one, as a signed integer; ours says so with a cast, and has other registers for it
@@ -757,6 +757,7 @@
 0059c5bb	EEUIFSETerrain::FUN_0058bf37	emulated	the original calls GetCurrentSelection and vector's begin where ours has them inline
 0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	emulated	one store and an addition have changed places
 0059d5fb	UIListBox<EESEUITTData>::CopyData	emulated	one store of a zero is an instruction earlier
+0059f0a0	EESEEFindText::ProcessEvent	emulated	the original has the zero in edi and calls GetText through the import table, ours has it in a register
 005d2a97	FUN_005d2a97	tested	floats: the original keeps the top and the bottom on the x87 stack after they are stored, ours stores and pops them; and the operands of an index
 00646e90	UIListBox<EESEUITTData>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline (as in lle)
 00648ec1	UIListBox<EESEUITTData>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU (as in lle)

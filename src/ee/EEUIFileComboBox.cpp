@@ -1,5 +1,6 @@
 #include "EEUIFileComboBox.h"
 
+#include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FSPath.h"
 #include "../lle/GERectangle.h"
@@ -46,4 +47,21 @@ void EEUIFileComboBox::FUN_0064c023()
         AppendLine(line);
     }
     SetCurrentSelection(0);
+}
+
+S32 EEUIFileComboBox::FUN_0064c10e(const UWideString &name)
+{
+    S32 result = kErrorNotFound;
+    UWideString line;
+
+    for (U32 i = 0; i < GetListBox()->GetLineCount(); i++) {
+        line = GetListBox()->GetData(i);
+        if (line == name) {
+            result = keseOK;
+            SetCurrentSelection(i);
+            return result;
+        }
+    }
+    SetCurrentSelection(0);
+    return result;
 }

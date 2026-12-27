@@ -181,6 +181,7 @@ public:
     bool FUN_004ac74e(U32 x, U32 y) { return GetMap()->GetTile(x, y)->mHeight < 0.0f; }     // whether a tile is under water
     EEContagionManager *FUN_0052e5ed();
     // how the scenario has ended, 0 while it goes on (our name)
+    EEScenarioManager *GetScenarioManager() const { return mScenarioManager; }  // (our name)
     U32 GetResult() const { return mUnknownba0 ? 0 : mScenarioManager->mUnknown200; }
     void FUN_0052e2b7(unsigned char result, U32 player);        // a player is out of the game, or has won: 1
     void FUN_005248d4();

@@ -19,6 +19,7 @@ public:
     virtual ~EEUIFileComboBox();
 
     void FUN_0064c023();                        // reads the files' names again
+    S32 FUN_0064c10e(const UWideString &name);  // chooses the line, the first if there's none with that name
 
 private:
     FSPath *mPath;                              // e0 with a reference (these are our names)

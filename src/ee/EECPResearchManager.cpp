@@ -269,7 +269,7 @@ void EECPResearchManager::FUN_004860d6(U32 count)
     S32 cost;
     bool isAgain = false;
 
-    SPEND4(technologies), SPEND4(technologies), SPEND4(technologies), SPEND4(technologies), SPEND4(technologies);
+    technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size();
     for (S32 epoch = mEpoch; epoch >= 0; epoch--)
         mTechTree->FUN_005bbaf5(epoch, &technologies);
     for (i = 0, all = technologies.size(); i < all; i++) {

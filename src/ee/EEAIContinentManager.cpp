@@ -2062,12 +2062,12 @@ void EEAIContinentManager::FUN_0042809d(EEAIPathSector *sector)
     std::map<U16, EEAIPathSubSector *>::iterator at;
     std::vector<U2DPoint<S32> > tiles;
     std::vector<U16> ids;
-    ids.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
+    ids.size();
     ids.reserve(sector->mSubSectors.size());
     for (at = sector->mSubSectors.begin(); at != sector->mSubSectors.end(); ++at) {
         EEAIPathSubSector *subSector = (*at).second;
         for (S32 i = subSector->mNeighbours.size() - 1; i >= 0; i--)
-            subSector->mNeighbours[i]->FUN_0042eb94(subSector);
+            subSector->mNeighbours.begin()[i]->FUN_0042eb94(subSector);
         SetSubSector(subSector->mID, NULL);
         subSector->mTiles.BuildPointList(tiles, true);
         if (mTileSubSectors != NULL)
@@ -2079,6 +2079,7 @@ void EEAIContinentManager::FUN_0042809d(EEAIPathSector *sector)
     sector->FUN_0042e696();
     if (ids.size() > 0)
         mFreeSubSectorIDs.insert(mFreeSubSectorIDs.end(), ids.begin(), ids.end());
+    ids.size(), ids.size();
 }
 
 bool EEAIContinentManager::FUN_0042823e(EEAIArea *area)

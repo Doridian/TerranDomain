@@ -773,7 +773,8 @@ bool EECPBuildManager::FUN_00466abe(U2DPoint<S32> &place)
                 // with a farm on each side
                 result = FUN_004686e0(area, kFarm, *j, size * 3, false, true);
                 if (result) {
-                    tile.SetXY((*j).GetX() + size, (*j).GetY() + size);
+                    tile.SetXY((*j).GetX(), (*j).GetY());
+                    tile.SetXY(tile.GetX() + size, tile.GetY() + size);
                     result = FUN_004686e0(area, kGranary, tile, size, false, true);
                     if (result)
                         place = tile;
