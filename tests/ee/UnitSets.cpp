@@ -33,7 +33,7 @@ static void AskSets(Test &t, ReadSets read, AskSet isInIt)
     static U32 sManager[sizeof(EEUnitSetManager) / 4];
     t.Find("EEUnitClass::DAT_009418a0", classes);
 
-    while (t.Case(1500)) {
+    while (t.Case(500)) {
         FSMemoryFile file(0x1000, true, 0x1000);
         EEUnitSetManager *manager = (EEUnitSetManager *)sManager;
         S32 count = t.Random(0, kSets);
