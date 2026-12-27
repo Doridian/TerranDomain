@@ -878,8 +878,13 @@
 00588c49	func	??RTechObjectLess@@QBE_NABJ0@Z	the same for objects by name (our name)
 00588f55	func	??RTechNameLess@@QBE_NABJ0@Z	the same for names (our name)
 0058b784	func	?ProcessEvent@EEUIFSEESortUnitList@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIFSEESortUnitList (RTTI), in the slot of this function's in its base class
+0058ca05	func	?ProcessEvent@EEUIENewPlayer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIENewPlayer (RTTI), in the slot of this function's in its base class
+0058ca2a	func	?ProcessEvent@EEUIEReturnToHomeRotation@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIEReturnToHomeRotation (RTTI), in the slot of this function's in its base class
+0058ca8c	func	?ProcessEvent@EEUIESaveScenarioTriggersOnly@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIESaveScenarioTriggersOnly (RTTI), in the slot of this function's in its base class
+0058d34e	func	?ProcessEvent@EEUIELoadScenarioTriggersOnly@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIELoadScenarioTriggersOnly (RTTI), in the slot of this function's in its base class
 0058e26b	func	?Close@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058e30d	func	?CopyData@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+0058eb06	func	?ProcessEvent@EEUIEOpenCivBuilder@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIEOpenCivBuilder (RTTI), in the slot of this function's in its base class
 0058f0d0	func	?DrawBackground@EEUIFScenarioEditor@@MAEJABVGERectangle@@@Z	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058f182	func	?DrawPolygons@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058f363	func	?Open@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
@@ -961,6 +966,7 @@
 0059e3c5	func	??H?$vector_iterator@UDbWorldRow@@PBU1@ABU1@@std@@QBE?AV01@H@Z	EECPIntelligence.cpp's functions call this instance; the same code as std::vector_iterator<EECPThreat, const EECPThreat *, const EECPThreat &>::operator+, std::vector_iterator<EECPThreat, EECPThreat *, EECPThreat &>::operator+, std::vector_iterator<EESEUITTData, EESEUITTData *, EESEUITTData &>::operator+, std::vector_iterator<EESEUITTData, const EESEUITTData *, const EESEUITTData &>::operator+, std::vector_iterator<DbWorldRow, DbWorldRow *, DbWorldRow &>::operator+, which the linker folds
 0059f087	func	??0?$deque@UEEPaintBox@@V?$allocator@UEEPaintBox@@@std@@@std@@QAE@XZ	called for the member at c of the new EESEAPaintTerrain in 005955fe, and writes what an empty deque has; the same code as std::deque<EEComplexUnit *, std::allocator<EEComplexUnit *> >::deque, which the linker folds
 0059f0a0	func	?ProcessEvent@EESEEFindText@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEFindText (RTTI), in the slot of this function's in its base class
+0059f396	func	?ProcessEvent@EESEELoadScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEELoadScenario (RTTI), in the slot of this function's in its base class
 0059f4b8	func	?ProcessEvent@EESEESaveScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEESaveScenario (RTTI), in the slot of this function's in its base class
 0059f4ec	func	?ProcessEvent@EESEETestScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEETestScenario (RTTI), in the slot of this function's in its base class
 0059f550	func	?ProcessEvent@EESEEExitScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEExitScenario (RTTI), in the slot of this function's in its base class

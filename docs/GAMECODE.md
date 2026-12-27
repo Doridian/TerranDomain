@@ -526,8 +526,8 @@ and 0059a9c4-0059f722) and `Scenario Editor Actions` (005955c3-0059a9c4).
 (`EEUIFSEMap`), the elevation (`EEUIFSEElevation`), the terrain (`EEUIFSETerrain`), the units
 (`EESEUnit`), the players (`EESEPlayerScreen`), and the triggers (`EESETriggerScreen`), and there is one
 for the instructions (`EESEInstructions`). Those of the terrain, the elevation and the units each have a
-control that covers the view and takes the mouse. Written: the form, the buttons and the pages of the map, the
-elevation, the terrain and, but for its constructor, the units.
+control that covers the view and takes the mouse. Written: all of the pages but four of the triggers' five tabs,
+and the form but for its constructor and the buttons for files.
 
 **The map's page** shows the controls of one of three kinds of map: empty, random, or random with the number
 that is typed in (`EESEACreateRandomMap`; without one it shows the number it took). The empty one can have an
@@ -551,6 +551,35 @@ a ground loads it, in the thread below, and lets go of the last.
 
 A wall is two clicks, its ends; a gate goes onto a wall. Units that are aboard the selected one are in a list, with
 a button to take one out.
+
+**The players' page** (`EESEPlayerScreen`) has five tabs. Three show a row for each player (`Class_00569046`) and
+one above them for all, which a button copies to everybody: what he starts with and his epochs; his name,
+civilization, colour, and whether only the computer may play him; and what the computer does for him (`EEComputerPlayer`'s
+switches, and its share of citizens). The fourth has two lists of technologies, those he may have and those he
+may not (`EESEUITechListBox`), of one kind at a time and sorted by name or by epoch. The last is what the players
+are to each other (`Class_005672ac`), a triangle of buttons, and the options of the game. A new number of players is an
+action (`EESEAChangeWorldPlayerCount`). Technologies are only made anew when the page closes, for the players
+whose epochs or civilization changed.
+
+**The instructions' page** (`EESEInstructions`) has the scenario's texts, and the picture, film and sound that go
+with them. "Export" writes all texts of the scenario to a file `NAME.lcl` next to it, for somebody to translate them, and "Import" reads them
+back (`EESEIAExport`, `EESEIAImport`, `EEScenarioManager::FUN_005a21c8` and `FUN_005a3899`). It is plain
+text: `{Version_1}`, then each text after a line with its name in braces: `{2_History}`, `{7_Effect:NAME}`,
+`{3_Condition:NAME}`, `{1_Player Name:NAME}`. The number counts, the name is for the reader; when they don't fit
+together, the import says so and asks. The scenario keeps the file's name.
+
+**The triggers' page** (`EESETriggerScreen`) has a list, buttons for a new entry, a copy, deleting, moving up and
+down and sorting, a name and a description, and five tabs (`EESETSBaseObject` with 18 virtual functions:
+`EESETSTrigger`, `EESETSCondition`, `EESETSEffect`, `EESETSObject`, `EESETSArea`), one for each list of the scenario
+manager. What each list always has at its start isn't shown: the areas begin at 2. An area is a rectangle that is drawn on the ground
+from corner to corner, or the continent of a tile, or the towns on it (`EESETSArea`, the only one of
+the tabs that is written).
+
+**Triggers alone.** Two keys of the editor with Ctrl (`EEUIESaveScenarioTriggersOnly`, S, and
+`EEUIELoadScenarioTriggersOnly`, L) write the scenario manager to `ScenarioTriggers.scn` in the game's
+directory and read it, into any scenario. With it goes `ScenarioTriggers.txt`: every trigger as a sentence,
+all conditions, effects, objects and areas that nothing uses, and a warning about triggers that repeat and
+have costly effects.
 
 **What changes the world is an action** (`EESEA*`), posted to the interface's thread like the main
 game's: deleting, moving, placing and turning units, walls and gates, painting, a new map, saving.

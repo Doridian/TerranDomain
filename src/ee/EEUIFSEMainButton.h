@@ -19,6 +19,7 @@ public:
     virtual void Check();                       // to its page, by the user interface's thread
     virtual void UnCheck();
     void FUN_0059162b();                        // to its page
+    U32 GetPage() const { return mPage; }       // (our name)
 
 private:
     GEBitmap *mUncheckedBitmap;                 // 114 while it isn't (our name)

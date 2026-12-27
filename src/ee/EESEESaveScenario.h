@@ -7,6 +7,8 @@
 
 class EESEESaveScenario : public UIEvent {
 public:
+    virtual ~EESEESaveScenario() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 

@@ -48,6 +48,20 @@ struct EEEditorPage {
 
 ASSERT_SIZE(EEEditorPage, 0x20);
 
+// A button for the scenario's file, to try the scenario or to leave (our names)
+struct EEEditorButton {
+    U32 mID;                                    // 0
+    U32 mX;                                     // 4  on the screen
+    U32 mY;                                     // 8
+    U32 mTextureX;                              // c  its picture in the texture
+    U32 mTextureY;                              // 10
+    U32 mPressedTextureX;                       // 14
+    U32 mPressedTextureY;                       // 18
+    U32 mHelpID;                                // 1c a string's
+};
+
+ASSERT_SIZE(EEEditorButton, 0x20);
+
 class EEUIFScenarioEditor : public UIForm {
 public:
     // the pages (our names), DAT_008adfc0's
@@ -60,6 +74,17 @@ public:
         kPagePlayers = 5,
         kPageInstructions = 6,
         kPageCount = 7
+    };
+
+    // the buttons' IDs (our names)
+    enum {
+        kLoadButton = 10,
+        kSaveButton = 11,
+        kQuickLoadButton = 12,
+        kQuickSaveButton = 13,
+        kTestButton = 14,
+        kExitButton = 15,
+        kButtonCount = 6
     };
 
     EEUIFScenarioEditor(UIManager *manager);
@@ -107,6 +132,11 @@ public:
     EEUIFSEMainGroup *GetGroup() const { return mGroups[DAT_008adfc0[mPage].mGroup]; }      // (our name)
 
 private:
+    void FUN_0058eca2(U32 &index);              // adds the buttons for files, the test and the way out
+    void FUN_0058e400();                        // loads the backgrounds
+    void FUN_0058e79a(U32 &index);              // adds the pages' buttons, and the one for the player's own civilization
+    void FUN_0058e5ec(U32 &index);              // adds the brush's sizes, undo and redo, and the pages' groups
+    EEUIFSEMainGroup *FUN_0058eb4b(U32 group, U32 &index);     // makes one of mGroups
     void FUN_0058f912();                        // the interface alone is drawn,
     void FUN_0058f960();                        // or the world, too
 
@@ -129,7 +159,12 @@ public:
     UIFullBackground *mFullBackground;          // 248 for the pages without the world
     UIEvent *mUnknown24c;                       // 24c
     UIComboBox *mPlayers;                       // 250 the player whose units they are
-    UIButton *mUnknown254[6];                   // 254 the buttons for files, the test and the way out
+    UIButton *mLoadButton;                      // 254 these six (our names)
+    UIButton *mTestButton;                      // 258
+    UIButton *mSaveButton;                      // 25c
+    UIButton *mExitButton;                      // 260
+    UIButton *mQuickSaveButton;                 // 264
+    UIButton *mQuickLoadButton;                 // 268
     UIButton *mUnknown26c;                      // 26c
     UICheckBox *mUnknown270;                    // 270
     UITextLabel *mUnknown274;                   // 274 the help
@@ -155,6 +190,7 @@ public:
     bool mUnknown2b7;                           // 2b7 it's to be left as soon as it's open
 
     static const EEEditorPage DAT_008adfc0[kPageCount];
+    static const EEEditorButton DAT_008ae0a0[kButtonCount];
 };
 
 ASSERT_SIZE(EEUIFScenarioEditor, 0x2b8);

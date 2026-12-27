@@ -36,7 +36,7 @@ enum {
     kTerrainTypes = 0xcc,
     kTerrainWorld = 0xcd,
     kTerrainColorLabel = 0xce,
-    kTerrainColors = 0xcf
+    kTerrainColorList = 0xcf
 };
 
 // A line of the list of grounds (the fields' names are ours)

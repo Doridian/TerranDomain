@@ -747,6 +747,7 @@
 0058bcd0	EESEUnit::FUN_0058bcd0	emulated	the set of the walls is pushed before the flags are cleared, after in the original
 0058bd25	EESEUnit::FUN_0058bd25	emulated	the rectangle's numbers are stored in another order
 0058c025	EESEUnit::FUN_0058c025	emulated	the class in the list is read inline, with a call in the original
+0058ca8c	EEUIESaveScenarioTriggersOnly::ProcessEvent	emulated	the same instructions with other registers: the scenario manager is in another one, and in the loop over the areas, too
 00591225	EEUIFSEMainButton::EEUIFSEMainButton	emulated	32.0 is loaded once for the two divisions, for each in the original
 005916ad	UIRBMap::Check	emulated	two loads before the shared end of two cases, the other way round
 0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots

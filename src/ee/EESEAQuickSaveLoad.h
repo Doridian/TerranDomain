@@ -9,6 +9,8 @@ class EESEAQuickSaveLoad : public EEAQuickSaveLoad {
 public:
     EESEAQuickSaveLoad(const UString &extension) : EEAQuickSaveLoad(extension) {}
 
+    virtual ~EESEAQuickSaveLoad() {}
+
     virtual void FUN_0040164c();
 };
 

@@ -7,6 +7,8 @@
 
 class EESEEExitScenario : public UIEvent {
 public:
+    virtual ~EESEEExitScenario() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 

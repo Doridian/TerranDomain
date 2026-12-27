@@ -1357,9 +1357,9 @@ void EEUserInterface::FUN_00661d82()
     mThread->Post(kInterfaceUnknown432, NULL, NULL, true);
 }
 
-void EEUserInterface::FUN_00661d97(Class_0052198c *civilization, bool unknown)
+S32 EEUserInterface::FUN_00661d97(Class_0052198c *civilization, bool unknown)
 {
-    mThread->Post(kInterfaceCivilization, civilization, (void *)unknown, true);
+    return mThread->Post(kInterfaceCivilization, civilization, (void *)unknown, true);
 }
 
 S32 EEUserInterface::FUN_00661db4(UIForm *form)

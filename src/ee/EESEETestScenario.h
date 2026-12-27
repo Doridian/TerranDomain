@@ -7,6 +7,8 @@
 
 class EESEETestScenario : public UIEvent {
 public:
+    virtual ~EESEETestScenario() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 

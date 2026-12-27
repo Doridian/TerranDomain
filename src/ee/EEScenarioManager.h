@@ -153,7 +153,9 @@ public:
     void FUN_005a1ed2();                                        // a tick
     void FUN_005a45ca();                                        // the next line of the dialogue, or none
 
-    U32 GetAreaCount() const { return mAreas.size(); }                              // (our name)
+    U32 GetTriggerCount() const { return mTriggers.size(); }                        // these four (our names)
+    EESMTrigger *GetTriggerAt(U32 place) { return mTriggers[place]; }
+    U32 GetAreaCount() const { return mAreas.size(); }
     EESMArea *GetAreaAt(U32 place) { return mAreas[place]; }
     // the same without a look at the end (our names)
     EESMTrigger *GetTrigger(U32 place) const { return mTriggers[place]; }

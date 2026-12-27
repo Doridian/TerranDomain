@@ -197,14 +197,14 @@ void EEUIFSETRBPaintType::Check()
         mForm->GetControlById(kTerrainTypeLabel)->SetDisplayMode(kDisplayShown);
         mForm->GetControlById(kTerrainTypes)->SetDisplayMode(kDisplayShown);
         mForm->GetControlById(kTerrainColorLabel)->SetDisplayMode(kDisplayShown);
-        mForm->GetControlById(kTerrainColors)->SetDisplayMode(kDisplayShown);
+        mForm->GetControlById(kTerrainColorList)->SetDisplayMode(kDisplayShown);
         mForm->GetControlById(kTerrainPreview)->SetDisplayMode(kDisplayShown);
         break;
     case kTerrainBulldozer:
         mForm->GetControlById(kTerrainTypeLabel)->SetDisplayMode(kDisplayHidden);
         mForm->GetControlById(kTerrainTypes)->SetDisplayMode(kDisplayHidden);
         mForm->GetControlById(kTerrainColorLabel)->SetDisplayMode(kDisplayHidden);
-        mForm->GetControlById(kTerrainColors)->SetDisplayMode(kDisplayHidden);
+        mForm->GetControlById(kTerrainColorList)->SetDisplayMode(kDisplayHidden);
         mForm->GetControlById(kTerrainPreview)->SetDisplayMode(kDisplayHidden);
         break;
     }
@@ -219,7 +219,7 @@ EESEAPaint *EEUIFSETerrainPaint::FUN_0059428d()
         mPage->GetTerrains().size();
     if (((UIRadioButton *)mForm->GetControlById(kTerrainPaint))->GetIsChecked()) {
         EESEUITerrainTypeLB *types = (EESEUITerrainTypeLB *)mForm->GetControlById(kTerrainTypes);
-        EESEUITerrainColorLB *colorTypes = (EESEUITerrainColorLB *)mForm->GetControlById(kTerrainColors);
+        EESEUITerrainColorLB *colorTypes = (EESEUITerrainColorLB *)mForm->GetControlById(kTerrainColorList);
         if (types->GetCurrentSelection(terrain) == keseOK) {
             if (colorTypes->GetCurrentSelection(colors) != keseOK)
                 colors = mPage->GetTerrains()[terrain]->mField_88;
@@ -253,7 +253,7 @@ S32 EEUIETerrainColorChange::ProcessEvent(UIForm *form, UIEntity *entity)
 S32 EEUIETerrainTypeChange::ProcessEvent(UIForm *form, UIEntity *entity)
 {
     GERectangle whole;
-    UIControl *colors = form->GetControlById(kTerrainColors);
+    UIControl *colors = form->GetControlById(kTerrainColorList);
     UIBitmap *preview = (UIBitmap *)form->GetControlById(kTerrainPreview);
     EESEUITerrainTypeLB *types = (EESEUITerrainTypeLB *)entity;
     U32 index;
@@ -382,7 +382,7 @@ EEUIFSETerrain::EEUIFSETerrain(EEAScroll *scroll, Class_005900bb *brush, U32 &in
         for (S32 color = mColorSets[i]->mField_6c; color <= mColorSets[i]->mField_70; color++)
             colors[i].push_back(EETerrainColorTable::FUN_00513bc4(color)->GetColor());
     }
-    mTerrainColorType = new EESEUITerrainColorLB(kTerrainColors, colors,
+    mTerrainColorType = new EESEUITerrainColorLB(kTerrainColorList, colors,
                                                  GERectangle(location, mColorLabel->GetWidth(), 85.0f), form, index, 2);
     if (mTerrainColorType == NULL)
         ESVerify(EE_FILE, 897, "this->mTerrainColorType");

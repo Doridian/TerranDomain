@@ -128,7 +128,7 @@ public:
     void FUN_00661d17(const FSFileSpec &movie, UReferenceCounter *control);     // kInterfaceMovie
     void FUN_00661d61(UReferenceCounter *control);              // its movie ended
     void FUN_00661d82();                                        // kInterfaceUnknown432: nobody is speaking any more
-    void FUN_00661d97(Class_0052198c *civilization, bool);      // kInterfaceCivilization
+    S32 FUN_00661d97(Class_0052198c *civilization, bool);      // kInterfaceCivilization
     S32 FUN_00661db4(UIForm *form);                             // closes forms to this one, or one for NULL
     void FUN_00661dcd(UIForm *form);                            // kInterfacePushForm
     void FUN_00661de6(EEAQuickSaveLoad *action);                // kInterfaceQuickSaveLoad

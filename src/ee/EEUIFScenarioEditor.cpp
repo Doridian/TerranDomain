@@ -1,8 +1,12 @@
 #include "EEUIFScenarioEditor.h"
 
+#include "../lle/GERasterizer.h"
+#include "../lle/GEScreen.h"
 #include "../lle/GETextureManager.h"
 #include "../lle/GEWindow.h"
 #include "../lle/TMTimer.h"
+#include "../lle/UIButton.h"
+#include "../lle/UResourceFile.h"
 #include "../lle/UIEntityGroup.h"
 #include "../lle/UIFullBackground.h"
 #include "../lle/UITextLabel.h"
@@ -19,10 +23,25 @@
 #include "EERenderObject.h"
 #include "EEScenarioManager.h"
 #include "EESEAExitScenario.h"
+#include "EESEAQuickSaveLoad.h"
+#include "EESEEExitScenario.h"
+#include "EESEELoadScenario.h"
+#include "EESEEQuickLoad.h"
+#include "EESEEQuickSave.h"
+#include "EESEESaveScenario.h"
+#include "EESEETestScenario.h"
+#include "EESEInstructions.h"
 #include "EESELoadThread.h"
 #include "EESEPlayerScreen.h"
+#include "EESETriggerScreen.h"
 #include "EESEUnit.h"
+#include "EEUIEScenarioEditorEvents.h"
+#include "EEUIFSEElevation.h"
 #include "EEUIFSEMainButton.h"
+#include "EEUIFSEMap.h"
+#include "EEUIFSERedo.h"
+#include "EEUIFSETerrain.h"
+#include "EEUIFSEUndo.h"
 #include "EEUIManager.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
@@ -161,6 +180,223 @@ void EEUIFScenarioEditor::FUN_0058f34a(UIEvent *event)
 {
     mIsWaiting = true;
     mUnknown200->FUN_005630af(event);
+}
+
+void EEUIFScenarioEditor::FUN_0058e400()
+{
+    GETextureDescription description;
+    description.mPixelDepth = 16;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mHasAlpha = false;
+    description.mCreateMIPMaps = true;
+    mSelection.size(), mSelection.size();
+    GERasterizer *rasterizer = GERasterizer::GetActiveRasterizer();
+    GEScreen *screen = NULL;
+
+    for (U32 i = 0; i < rasterizer->GetScreenCount(); i++) {
+        if (rasterizer->GetIsScreenActivated(i)) {
+            mSelection.size();
+            screen = rasterizer->GetScreen(i);
+            break;
+        }
+    }
+    GETextureManager *manager = screen->GetTextureManager();
+    GETexture *texture = manager->LoadTexture("textures\\scenpart", description);
+    texture->SetFrame(0);
+    texture->SetStageAlphaMode(kStageTexture, kAllStages);
+    texture->SetStageColorMode(kStageTexture, kAllStages);
+    texture->SetStageMinFilterMode(kFilterPoint, kAllStages);
+    texture->SetStageMagFilterMode(kFilterPoint, kAllStages);
+    texture->SetStageMipFilterMode(kFilterPoint, kAllStages);
+    texture->SetStageMipMapBias(-1.0f, kAllStages);
+    texture->SetStageTextureAddressingMode(2, kAllStages);
+    mBackground = new GEBitmap;
+    mBackground->SetTexture(texture, DAT_00919428);
+    mBackgroundRectangle = GERectangle(0.0f, 438.0f, 799.0f, 599.0f);
+    mFullBackground = new UIFullBackground("textures\\Scenfull", 4, 3, this, 800, 600);
+}
+
+void EEUIFScenarioEditor::FUN_0058e79a(U32 &index)
+{
+    GERectangle place;
+    GERectangle part;
+    GEBitmap *normal;
+    GEBitmap *pressed;
+    UIEvent *event;
+
+    GERasterizer *rasterizer = GERasterizer::GetActiveRasterizer();
+    GEScreen *screen = NULL;
+
+    for (U32 at = 0; at < rasterizer->GetScreenCount(); at++) {
+        if (rasterizer->GetIsScreenActivated(at)) {
+            screen = rasterizer->GetScreen(at);
+            break;
+        }
+    }
+    mPageButtons = new EEUIFSEMainButton *[kPageCount];
+    for (U32 i = 0; i < kPageCount; i++) {
+        mPageButtons[i] = new EEUIFSEMainButton(
+            0xdc + i, DAT_008adfc0[i].mEntityGroup, mButtonTexture, GE2DPoint(DAT_008adfc0[i].mTextureX, DAT_008adfc0[i].mTextureY),
+            GE2DPoint(DAT_008adfc0[i].mPressedTextureX, DAT_008adfc0[i].mPressedTextureY),
+            GE2DPoint(DAT_008adfc0[i].mPlace * 44.0f, 567.0f), this, i, index, i == 0);
+        mPageButtons[i]->SetStringTableID(DAT_008adfc0[i].mStringID);
+        index++;
+        AddControl(mPageButtons[i], 0);
+    }
+    mEntityGroup = DAT_008adfc0[0].mEntityGroup;
+    mPage = mPageButtons[0]->GetPage();
+    normal = new GEBitmap;
+    pressed = new GEBitmap;
+    normal->SetTexture(mButtonTexture, GetManager()->GetScreen());
+    pressed->SetTexture(mButtonTexture, GetManager()->GetScreen());
+    part.SetTop(116.0f);
+    part.SetLeft(192.0f);
+    part.SetBottom(148.0f);
+    part.SetRight(224.0f);
+    float left = mPageButtons[kPageCount - 1]->GetRectangle().GetRight() + 12.0f;
+    place.SetTop(567.0f);
+    place.SetBottom(567.0f + 32.0f - 1.0f);
+    place.SetLeft(left);
+    place.SetRight(left + 32.0f - 1.0f);
+    normal->ComputeStretchedCoordsAndScale(place, place, part, GetManager()->GetScreen());
+    part.SetTop(116.0f);
+    part.SetLeft(224.0f);
+    part.SetBottom(148.0f);
+    part.SetRight(256.0f);
+    pressed->ComputeStretchedCoordsAndScale(place, place, part, GetManager()->GetScreen());
+    mUnknown26c = new UIButton(0x11, normal, NULL, pressed, place, this, index, 0);
+    normal->Dereference();
+    pressed->Dereference();
+    mUnknown26c->SetStringTableID(0x2159);
+    event = new EEUIEOpenCivBuilder;
+    mUnknown26c->SetTriggerEvent(kTriggerButtonUp, event);
+    event->Dereference();
+    AddControl(mUnknown26c, 0);
+    index++;
+}
+
+void EEUIFScenarioEditor::FUN_0058e5ec(U32 &index)
+{
+    UWideString text;
+    GE2DPoint location(5.0f, 448.0f);
+    GEText *label;
+
+    mBrush = new Class_005900bb(index, location, this, gFontArial10);
+    location.SetXY(5.0f, 550.0f);
+    mUndoButton = new EEUIFSEUndo(0, NULL, NULL, NULL, location, 65, 25, this, index);
+    index++;
+    gResource->GetString(0x501a, text);
+    mUndoButton->SetText(text, gFontArial10);
+    label = mUndoButton->GetGEText();
+    label->SetFgColor(GEColor(1.0f, 1.0f, 1.0f));
+    label->SetIsTransparent(true);
+    location.SetXY(75.0f, 550.0f);
+    mRedoButton = new EEUIFSERedo(1, NULL, NULL, NULL, location, 65, 25, this, index);
+    index++;
+    gResource->GetString(0x501b, text);
+    mRedoButton->SetText(text, gFontArial10);
+    label = mRedoButton->GetGEText();
+    label->SetFgColor(GEColor(1.0f, 1.0f, 1.0f));
+    label->SetIsTransparent(true);
+    mGroups.resize(kPageCount, NULL);
+    for (U32 i = 0; i < kPageCount; i++)
+        mGroups[DAT_008adfc0[i].mGroup] = FUN_0058eb4b(DAT_008adfc0[i].mGroup, index);
+}
+
+EEUIFSEMainGroup *EEUIFScenarioEditor::FUN_0058eb4b(U32 group, U32 &index)
+{
+    switch (group) {
+    case kPageMap:
+        return new EEUIFSEMap(index, this, gFontArial10);
+    case kPageElevation:
+        return new EEUIFSEElevation(mScroll, mBrush, index, this, gFontArial10);
+    case kPageTerrain:
+        return new EEUIFSETerrain(mScroll, mBrush, index, this, gFontArial10);
+    case kPageUnits:
+        return new EESEUnit(index, this, gFontArial14, mPlayers);
+    case kPageTriggers:
+        return new EESETriggerScreen(index, this, gFontArial14);
+    case kPagePlayers:
+        return new EESEPlayerScreen(index, this, gFontArial14, mPlayers);
+    case kPageInstructions:
+        return new EESEInstructions(index, this, gFontArial14);
+    }
+    return NULL;
+}
+
+void EEUIFScenarioEditor::FUN_0058eca2(U32 &index)
+{
+    GERectangle place;
+    GERectangle part;
+    U32 screen = GetManager()->GetScreen();
+    EESEAQuickSaveLoad *action = new EESEAQuickSaveLoad(DAT_00919718);
+
+    for (U32 i = 0; i < kButtonCount; i++) {
+        GEBitmap *normal = new GEBitmap;
+        GEBitmap *pressed = new GEBitmap;
+        UIButton *button;
+        UIEvent *event;
+
+        normal->SetTexture(mButtonTexture, screen);
+        pressed->SetTexture(mButtonTexture, screen);
+        place.SetLeft((float)DAT_008ae0a0[i].mX);
+        place.SetRight((float)(DAT_008ae0a0[i].mX + 31));
+        place.SetTop((float)DAT_008ae0a0[i].mY);
+        place.SetBottom((float)(DAT_008ae0a0[i].mY + 31));
+        part.SetLeft((float)DAT_008ae0a0[i].mTextureX);
+        part.SetRight((float)(DAT_008ae0a0[i].mTextureX + 32));
+        part.SetTop((float)DAT_008ae0a0[i].mTextureY);
+        part.SetBottom((float)(DAT_008ae0a0[i].mTextureY + 32));
+        normal->ComputeStretchedCoordsAndScale(place, place, part, screen);
+        part.SetLeft((float)DAT_008ae0a0[i].mPressedTextureX);
+        part.SetRight((float)(DAT_008ae0a0[i].mPressedTextureX + 32));
+        part.SetTop((float)DAT_008ae0a0[i].mPressedTextureY);
+        part.SetBottom((float)(DAT_008ae0a0[i].mPressedTextureY + 32));
+        pressed->ComputeStretchedCoordsAndScale(place, place, part, screen);
+        button = new UIButton(DAT_008ae0a0[i].mID, normal, NULL, pressed,
+                              GERectangle(GE2DPoint(place.GetLeft(), place.GetTop()), 32.0f, 32.0f), this, index, 0);
+        button->SetStringTableID(DAT_008ae0a0[i].mHelpID);
+        index++;
+        AddControl(button, 0);
+        switch (DAT_008ae0a0[i].mID) {
+        case kLoadButton:
+            event = new EESEELoadScenario;
+            mLoadButton = button;
+            break;
+        case kSaveButton:
+            event = new EESEESaveScenario;
+            mSaveButton = button;
+            break;
+        case kQuickLoadButton:
+            mQuickLoadButton = button;
+            event = new EESEEQuickLoad(*action);
+            break;
+        case kQuickSaveButton:
+            event = new EESEEQuickSave(*action);
+            mQuickSaveButton = button;
+            break;
+        case kTestButton:
+            event = new EESEETestScenario;
+            mTestButton = button;
+            break;
+        case kExitButton:
+            event = new EESEEExitScenario;
+            mExitButton = button;
+            break;
+        default:
+            event = NULL;
+            break;
+        }
+        button->SetTriggerEvent(kTriggerButtonUp, event);
+        event->Dereference();
+        normal->Dereference();
+        pressed->Dereference();
+    }
+    action->Dereference();
 }
 
 void EEUIFScenarioEditor::Open()
