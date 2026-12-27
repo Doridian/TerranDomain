@@ -1128,6 +1128,18 @@
 005d1ca0	func	?ProcessEvent@EEUIEPCEFormOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d1ef6	func	?ProcessEvent@EEUIEPCECustomCampaign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d1f6a	func	?ProcessEvent@EEUIEPCELearningCampaign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d29c0	func	?ProcessEvent@EEUIEPGSETabSummary@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d2c27	func	?ProcessEvent@EEUIEPGSETabTimeLine@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d2d10	func	?ProcessEvent@EEUIEPGSETabMilitary@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d2de7	func	?ProcessEvent@EEUIEPGSETabEconomy@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d2ebe	func	?ProcessEvent@EEUIEPGSETabEpoch@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d2f95	func	?ProcessEvent@EEUIEPGSETabSociety@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d306c	func	?ProcessEvent@EEUIEPGSETabMisc@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d3143	func	?ProcessEvent@EEUIEPGSEExit@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d3350	func	?ProcessEvent@EEUIEPGSEPlayerChecked@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d340e	func	?ProcessEvent@EEUIEPGSEPlayerUnChecked@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d4dd8	func	?ProcessEvent@EEUIEPGSEClose@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
+005d4ec1	func	?ProcessEvent@EEUIEPGSENextGraph@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d5f20	func	?ProcessEvent@EEUIESLEActivateForm@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d5f39	func	?ProcessEvent@EEUIESLEDeleteFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
@@ -1286,6 +1298,10 @@
 00659b6f	func	EEUIFMainGame::UpdateKeyboard	the class's vtable 00834974, slot 11 (virtuals.tsv)
 00659b97	func	EEUIFMainGame::UpdateMouse	the class's vtable 00834974, slot 12 (virtuals.tsv)
 0065be8f	func	?CreateUserDefinedBackground@EEUIManager@@UAEPAVUIBackground@@ABVUIBackgroundTable@@@Z	in the vtable of EEUIManager (RTTI), in the slot of this function's in UIManager
+0065eee5	func	EEUIPGSLineGraph::FUN_0065eee5	our name for its address: slot 47 of the class's vtable (RTTI)
+0065eff0	func	EEUIPGSLineGraph::FUN_0065eff0	our name for its address: slot 49 of the class's vtable (RTTI)
+0065f01b	func	EEUIPGSLineGraph::FUN_0065f01b	our name for its address: slot 50 of the class's vtable (RTTI)
+0065f036	func	EEUIPGSLineGraph::FUN_0065f036	our name for its address: slot 48 of the class's vtable (RTTI)
 00661e1e	func	?FUN_00661e1e@EEUserInterface@@QAEXXZ	the callback of the question whether to restart (005d0656) jumps there: posts 0x428, as its neighbours do other messages
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
 006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it

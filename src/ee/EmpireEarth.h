@@ -150,6 +150,7 @@ extern UWideString DAT_00913b48;        // the names of the campaigns' files, wi
 extern UWideString DAT_00913b30;        // the second,
 extern UWideString DAT_00913b18;        // the third,
 extern UWideString DAT_00913b00;        // the fourth,
+extern UWideString DAT_00913ae8;        // one that no button starts,
 extern UWideString DAT_00913ad0;        // and the learning campaign
 void FUN_00663432();                            // leaves the game, as a server or a client
 void FUN_00534f42();                            // finds the data archive of the campaign again

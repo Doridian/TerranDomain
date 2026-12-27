@@ -869,7 +869,8 @@ the executable, in `UI Events\`; `src/ee/` has a file for each form or group of 
 | settings (5) | `EEUIEGSE*`, and the camera's `EEUIEGrabScroll`, `EEUIEKeyboardScroll`, `EEUIEHotKeyZoom` | `EEUIEGameSettingsEvents.cpp` |
 | set-up of a skirmish or a game on the network (26) | `EEUIELE*` | `EEUIEGameSetupEvents.cpp` |
 | a campaign's scenarios (33), custom campaign (34) | `EEUIECSSE*`, `EEUIECCCE*` | not written |
-| diplomacy (27), chat (18) and its log (29), after the game (25), predefined civilization (35) | `EEUIEDS*`, `EEUIECE*`, `EEUIECLE*`, `EEUIEPGSE*`, `EEUIEPDCS*` | not written |
+| after the game (25) | `EEUIEPGSE*` | `EEUIEPostGameSummaryEvents.cpp`: the tabs, the graphs' switches, leaving. What fills it (`005d342a`, `005d3d70` to `005d4d29`) isn't |
+| diplomacy (27), chat (18) and its log (29), predefined civilization (35) | `EEUIEDS*`, `EEUIECE*`, `EEUIECLE*`, `EEUIEPDCS*` | not written |
 
 How the screens hang together:
 
@@ -902,6 +903,7 @@ How the screens hang together:
 | the introduction's picture (`EEUIBMapBackground`) | cut into textures of at most 256 when it is loaded and drawn as `UIBFull` does, over all of its rectangle, whatever the picture's shape |
 | settings (5) | the only menu where a size is chosen: `005c7296` makes the list of the card's modes, `005c76a2` stores the one chosen and sets the world's view to 0 to 1600 and 35 to 1085 of 1600x1200 units. In a window that is resized freely the list goes |
 | set-up of a game (26) | nothing in its events: they place nothing and ask for no size |
+| after the game (25) | the tabs (`005d2a97`): in some games the economy's is hidden, and the three others of its row get the left and right of those in the second row, as they are then |
 | main menu, single player, tools, save and load, options in a game, choice of a campaign | nothing in their events: they place nothing and ask for no size |
 
 ### What a port has to change

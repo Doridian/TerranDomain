@@ -1208,15 +1208,15 @@ static S32 FUN_005cb9af(EEPSaveGameHeader *header)
                 }
             }
         }
-        error = humans.size() == 0 ? keseOK : kErrorFailed;
-        if (error == keseOK) {
-            for (i = 0; i < kNumPlayerOptions; i++) {
-                DAT_0091984c->ProcessGuaranteedLocalUserInput(
-                    new EEMFullPlayerInformation(EEWorld::DAT_00918300.GetGameOptions().mPlayers[i]), kNESlotAll);
-                player = EEWorld::DAT_00918300.GetGameOptions().mPlayers[i];
-                host = EEWorld::DAT_00918300.GetGameOptions().mPlayers[0];
-                FUN_005cc14a(player, host, kAllPlayerOptions);
-            }
+    }
+    error = humans.size() == 0 ? keseOK : kErrorFailed;         // docs/BUGS.md
+    if (error == keseOK) {
+        for (i = 0; i < kNumPlayerOptions; i++) {
+            DAT_0091984c->ProcessGuaranteedLocalUserInput(
+                new EEMFullPlayerInformation(EEWorld::DAT_00918300.GetGameOptions().mPlayers[i]), kNESlotAll);
+            player = EEWorld::DAT_00918300.GetGameOptions().mPlayers[i];
+            host = EEWorld::DAT_00918300.GetGameOptions().mPlayers[0];
+            FUN_005cc14a(player, host, kAllPlayerOptions);
         }
     }
     return error;

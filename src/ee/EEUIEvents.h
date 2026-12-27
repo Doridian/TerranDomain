@@ -789,24 +789,24 @@ ASSERT_SIZE(EEUIEPGSEExit, 0xc);
 
 class EEUIEPGSEPlayerChecked : public UIEvent {
 public:
-    EEUIEPGSEPlayerChecked(U32 control) : mControl(control) {}
+    EEUIEPGSEPlayerChecked(U32 event) : mEvent(event) {}
     virtual ~EEUIEPGSEPlayerChecked() {}
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 
-    U32 mControl;       // c  the number that it was made by (our name)
+    U32 mEvent;         // c  its number in the database (our name)
 };
 
 ASSERT_SIZE(EEUIEPGSEPlayerChecked, 0x10);
 
 class EEUIEPGSEPlayerUnChecked : public UIEvent {
 public:
-    EEUIEPGSEPlayerUnChecked(U32 control) : mControl(control) {}
+    EEUIEPGSEPlayerUnChecked(U32 event) : mEvent(event) {}
     virtual ~EEUIEPGSEPlayerUnChecked() {}
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 
-    U32 mControl;       // c  (our name)
+    U32 mEvent;         // c  (our name)
 };
 
 ASSERT_SIZE(EEUIEPGSEPlayerUnChecked, 0x10);

@@ -221,6 +221,8 @@ which multiplayer between the original and a port would have to keep.
 | ee:005ca702, 005ca733 (the answer to whether that player goes) | The copy of the player's options is freed without its destructor, so its strings stay | code |
 | ee:005c9d54, 005cb5df (a saved game or a scenario for the set-up) | The file's object is never freed | code |
 | ee:005cf2e5 (`EEUIELEGameType`, the kind of game in the set-up) | A reference to the event that fills the list of files leaks each time it's opened | code |
+| ee:005d3143 (`EEUIEPGSEExit`, from the statistics to a campaign's scenarios) | The form takes references of its own to the two new events, and the first ones are never given back | code |
+| ee:005cb9af (players of a saved game or a scenario get their places in the set-up) | Works out an error if there is no human player, and then forgets it: the players are sent as if all had gone well | code |
 | ee:005c76a2 (the settings) | The box for antialiasing (105, hidden) is read when the form opens, but never when it's stored: the value is always written as off | code |
 | ee:0048bba8 (`EECPResourceManager`, finds a forage bush) | At the first bush on a tile it hasn't explored it stops looking, instead of trying the next area | code |
 | ee:0048c760 (`EECPResourceManager`, units become others) | For the new unit it asks whose the old one is, even when there's no old one | code |

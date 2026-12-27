@@ -417,7 +417,7 @@
 005c9d54	FUN_005c9d54	emulated	stack slots: the list of problems, the player and a loop's counter have other places; otherwise the same instructions
 005cafbd	FUN_005cafbd	emulated	stack slots: the events have form's place in ours, one of their own in the original; otherwise the same instructions
 005cb5df	FUN_005cb5df	emulated	inlining: the original calls vector's begin() for the selected line, ours has it inline; and registers: gameType is in one in the original, the file's ID in ours
-005cb9af	FUN_005cb9af	emulated	registers: the error is on the stack in the original, in edi in ours, and so other stack slots and the last loop's counter
+005cb9af	FUN_005cb9af	tested	a dead store: the original works out the first error as a number and keeps it, ours only tests it, as it's set again before it's read; registers: the error is on the stack in the original, in edi in ours, and so other stack slots
 005cd0f3	FUN_005cd0f3	emulated	inlining: the original has EEGameVariant::Get inline and calls vector's operator[], ours calls Get; and the operands of a difference are the other way round
 005cf682	EEUIELEGameVariant::ProcessEvent	emulated	registers: ours keeps 0 in esi for line and i, the original clears line on the stack with ebx; otherwise the same instructions
 005c76a2	FUN_005c76a2	emulated	inlining: GERasterizer::GetRasterizer is inline in the original with a call of the vector's operator[], and begin is a call; ours goes through GetRasterizers, for with a call of the import GetRasterizer (57 %) the emulator sees nothing behind it
@@ -744,6 +744,7 @@
 0059c5bb	EEUIFSETerrain::FUN_0058bf37	emulated	the original calls GetCurrentSelection and vector's begin where ours has them inline
 0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	emulated	one store and an addition have changed places
 0059d5fb	UIListBox<EESEUITTData>::CopyData	emulated	one store of a zero is an instruction earlier
+005d2a97	FUN_005d2a97	tested	floats: the original keeps the top and the bottom on the x87 stack after they are stored, ours stores and pops them; and the operands of an index
 00646e90	UIListBox<EESEUITTData>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline (as in lle)
 00648ec1	UIListBox<EESEUITTData>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU (as in lle)
 00649012	UIListBox<EESEUITTData>::MouseMove	emulated	the original takes the scroll bar into esi before it passes the point on, ours into ecx after (as in lle)
