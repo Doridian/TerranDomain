@@ -599,7 +599,7 @@ DIFFTEST(ClassGoesRound, "EEUnitClass::FUN_006225e7")
     Replace(0x62c7c8, CanStand);
     Replace(t, "FUN_00637c09", IsBlocked);
     Replace(0x63305a, TilesOf);
-    Replace(0x63379d, TilesBetween);
+    Replace(t, "FUN_0063379d", TilesBetween);
     Replace(t, "EEPathManager::FUN_004a1e11", FindPath);
     Replace(t, "EEPathManager::FUN_004a2034", NotePath);
     while (t.Case(60000)) {

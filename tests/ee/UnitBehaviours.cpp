@@ -1032,7 +1032,7 @@ DIFFTEST(NavalTransportLands, "EEUCNavalTransport::FUN_00608e52")
     void (EEUCNavalTransport::*land)(EEUnit *, const U2DPoint<S32> *, U2DPoint<S32> *, U2DPoint<S32> *, U2DPoint<S32> *);
     t.Function(land);
     sTest = &t;
-    Replace(0x63379d, WayTiles);
+    Replace(t, "FUN_0063379d", WayTiles);
     Watch(t, "FUN_00629759", "_pipbp:b");
     Watch(t, "EEUCTransport::FUN_00609869", "utttbT:v");
     Watch(t, "EEUCTransport::FUN_00609523", "uttT:v");

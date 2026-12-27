@@ -62,7 +62,7 @@ DIFFTEST(AnyWallBetween, "FUN_00637d65")
     bool (*isBetween)(S32, S32, S32, S32, EEUnit **, S32 *, S32 *);
     t.Function(isBetween);
     sTest = &t;
-    Replace(0x63379d, (void *)TilesBetween);
+    Replace(t, "FUN_0063379d", (void *)TilesBetween);
     Replace(t, "FUN_00637c09", (void *)IsWallHigher);
     while (t.Case(20000)) {
         EEUnit *between = NULL;
@@ -112,7 +112,7 @@ DIFFTEST(HighWallBetween, "FUN_00637f5a")
     t.Function(isBetween);
     sTest = &t;
     sUnitTable.Copy("EEComplexUnit::vftable", 60);
-    Replace(0x63379d, (void *)TilesBetween);
+    Replace(t, "FUN_0063379d", (void *)TilesBetween);
     Replace(t, "FUN_00637c09", (void *)IsWallHigher);
     Replace(t, "ModelPoint_004d4d8e::FUN_004d4ec4", (void *)PointOfUnit);
     Replace(t, "ModelPoint_004d4d8e::FUN_004d4f4b", (void *)PointOfTurret);

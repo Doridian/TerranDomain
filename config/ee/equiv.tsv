@@ -895,6 +895,7 @@
 00633413	FUN_00633413	emulated	a coordinate goes over the stack before it is converted in ours
 006335d6	FUN_006335d6	emulated	the operands of two multiplications are the other way round
 0063366b	FUN_0063366b	emulated	the operands of multiplications and an addition are the other way round, and a pointer is pushed from memory
+0063379d	FUN_0063379d	tested	how the tiles are made for each step: which is made in place, and which places are kept in registers
 00635288	FUN_00635288	emulated	order: the squares of the two differences are computed in the other order, their sum is the same
 00635629	FUN_00635629	emulated	order: two registers are saved after the types of a dynamic_cast are pushed
 00636262	FUN_00636262	emulated	registers and the locals' places; the search in the regions is inline in ours in part
