@@ -124,6 +124,8 @@ public:
     S32 mTrainedCount;                  // 13c  how many the buildings are training
     bool mIsActive;                     // 140  it has chosen the task
     unsigned char mUnknown141[3];
+
+    static const UString DAT_008cf6b0;            // the names of what it saves
 };
 
 ASSERT_SIZE(EECPUnitManager, 0x144);

@@ -477,6 +477,9 @@ public:
     bool mUnknownf03;                               // f03
     bool mUnknownf04;                               // f04 it was loaded: its resource areas are to be completed
     bool mHasAttacked;                              // f05
+
+    static const UString DAT_008cf598;            // the names of what it saves
+    static const UString DAT_008cf580;
 };
 
 ASSERT_SIZE(EEComputerPlayer, 0xf08);

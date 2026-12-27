@@ -39,7 +39,7 @@
 #include <math.h>
 
 // never used
-static const UString DAT_008cf698("EECPResourceManager-Data");
+const UString EECPResourceManager::DAT_008cf698("EECPResourceManager-Data");
 
 const U32 kGatherersEach = 22;          // the row of dbworld: how many may gather from one resource
 const S32 kBoatsMost = 8;

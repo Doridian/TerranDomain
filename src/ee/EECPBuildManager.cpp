@@ -38,7 +38,7 @@
 #include <algorithm>
 
 // never used
-static const UString DAT_008cf620("EECPBuildManager-Data");
+const UString EECPBuildManager::DAT_008cf620("EECPBuildManager-Data");
 
 const U32 kSetSettlements = 0x2b;       // sets of units, for FUN_006363cd
 const U32 kSetTownCenters = 0x23;

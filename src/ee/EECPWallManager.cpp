@@ -40,7 +40,7 @@
 #include <algorithm>
 
 // never used
-static const UString DAT_008cf6c8("EECPWallManager-Data");
+const UString EECPWallManager::DAT_008cf6c8("EECPWallManager-Data");
 
 // What was here before is gone (assertions, probably), but the compiler counted it when
 // it decided what to put in line.

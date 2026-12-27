@@ -2,6 +2,7 @@
 
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
+#include "../lle/GEPolygon.h"
 #include "../lle/TMTimer.h"
 #include "../lle/TSScheduler.h"
 #include "DbRowReader.h"

@@ -85,6 +85,8 @@ public:
     U32 mUnfinishedTime;                            // 140  when it looks for buildings that nobody works on
     U32 mBuildTime;                                 // 144  when it builds next
     bool mHasCoast;                                 // 148  mCoast is made
+
+    static const UString DAT_008cf620;            // the names of what it saves
 };
 
 ASSERT_SIZE(EECPBuildManager, 0x14c);

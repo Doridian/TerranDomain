@@ -37,8 +37,8 @@
 #include <algorithm>
 #include <math.h>
 
-static const UString DAT_008cf598("EEComputerPlayer-Data");
-static const UString DAT_008cf580("EEComputerPlayer-CPU Only Flag");
+const UString EEComputerPlayer::DAT_008cf598("EEComputerPlayer-Data");
+const UString EEComputerPlayer::DAT_008cf580("EEComputerPlayer-CPU Only Flag");
 
 // no code, but less is inlined after it, as if something had been here that is
 // compiled out (docs/DECOMPILING.md)

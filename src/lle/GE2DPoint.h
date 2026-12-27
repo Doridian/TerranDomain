@@ -24,7 +24,7 @@ public:
     // some of the game's files call lle's: they define this before they include it
     GE2DPoint(const GE2DPoint &other);
 #else
-    GE2DPoint(const GE2DPoint &other) { *this = other; }
+    GE2DPoint(const GE2DPoint &other) { mX = other.mX; mY = other.mY; }
 #endif
     ~GE2DPoint() {}
 

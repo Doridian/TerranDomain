@@ -97,6 +97,8 @@ public:
     bool mAdvances;                                 // 7a   it has chosen these tasks
     bool mBuilds;                                   // 7b
     bool mBuildsHouses;                        // 7c   it builds houses
+
+    static const UString DAT_008cf638;            // the names of what it saves
 };
 
 ASSERT_SIZE(EECPCivilizationManager, 0x80);

@@ -53,6 +53,8 @@ public:
     bool mIsFirst;                                  // 119  its player is the first computer player
     bool mIsActive;                                 // 11a  it has chosen the task
     unsigned char mUnknown11b;
+
+    static const UString DAT_008cf660;            // the names of what it saves
 };
 
 ASSERT_SIZE(EECPResearchManager, 0x11c);

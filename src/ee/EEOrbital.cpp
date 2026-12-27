@@ -10,8 +10,9 @@
 #define kRadiansPerDegree 0.017453292f              // (our names)
 #define kPi 3.1415927f
 
-UString EEOrbital::DAT_009416b8("orbital_cw_");
-UString EEOrbital::DAT_009416a8("orbital_ccw_");
+// what the names of such parts begin with; then comes the speed in degrees and a _
+static const UString DAT_009416b8("orbital_cw_");
+static const UString DAT_009416a8("orbital_ccw_");
 
 bool EEOrbital::FUN_005f8e3f(GEModel *model)
 {

@@ -84,6 +84,8 @@ public:
     U32 mAttempt;                                   // 80   which of gWallAttempts
     bool mIsAwaited;                                // 84   the parts of a wall that appear now are its newest wall's
     bool mIsPlanning;                               // 85
+
+    static const UString DAT_008cf6c8;            // the names of what it saves
 };
 
 ASSERT_SIZE(EECPWallManager, 0x88);

@@ -3,6 +3,7 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FileSystem.h"
+#include "../lle/GEPolygon.h"
 #include "../lle/SEConductor.h"
 #include "../lle/TMTimer.h"
 #include "DbRowReader.h"

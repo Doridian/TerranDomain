@@ -38,10 +38,6 @@ private:
     GEModel *mModel;
     float mSpeed;                                   // in radians
     float mAngle;                                   // from -pi to pi
-
-    // what the names of such parts begin with; then comes the speed in degrees and a _
-    static UString DAT_009416b8;
-    static UString DAT_009416a8;
 };
 
 ASSERT_SIZE(EEOrbital, 0x10);

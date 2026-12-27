@@ -30,7 +30,7 @@
 const S32 kTimeMachine = 14020;         // dbtechtree.id
 const S32 kEffectSettlement = 7;        // a kind of area effect
 
-static const UString DAT_008cf638("EECPCivilizationManager-Data");
+const UString EECPCivilizationManager::DAT_008cf638("EECPCivilizationManager-Data");
 
 // How much later the next epoch is for each that it is ahead of the people,
 // or sooner if it's behind them. It's never set, so 0 (docs/BUGS.md).

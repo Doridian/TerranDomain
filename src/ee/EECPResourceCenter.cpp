@@ -35,7 +35,7 @@ struct NearestTileSorter {
 };
 
 // never used
-static const UString DAT_008cf680("EECPResourceCenter-Data");
+const UString EECPResourceCenter::DAT_008cf680("EECPResourceCenter-Data");
 
 const S32 kLeastRadius = 5;             // of tiles, around the middle of an area, that are looked at
 

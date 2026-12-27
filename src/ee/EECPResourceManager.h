@@ -6,6 +6,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 
 #include <deque>
 #include <vector>
@@ -81,6 +82,8 @@ public:
     bool mHasStarted;                               // 187
     bool mIsActive;                     // 188  it has chosen the task
     unsigned char mUnknown189[3];
+
+    static const UString DAT_008cf698;            // the names of what it saves
 };
 
 ASSERT_SIZE(EECPResourceManager, 0x18c);

@@ -49,6 +49,8 @@ public:
     std::vector<EEUnit *> mResources;   // 4    with a reference to each
     EEComplexUnit *mDropOff;            // 14   the capitol, town centre or settlement there
     bool mIsOwn;                        // 18   the player may gather there. The constructor doesn't set it
+
+    static const UString DAT_008cf680;            // the names of what it saves
 };
 
 ASSERT_SIZE(EECPResourceCenter, 0x1c);

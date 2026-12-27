@@ -25,7 +25,6 @@
 const S32 kStringGate33c = 0x7c7c;              // (our names)
 const S32 kStringGateNot33c = 0x7c7d;
 const U32 kStringTransport = 0x7547;
-const U32 kPictureCount = 48;
 const S32 kMilliseconds = 1000;
 
 // The bars' colours
@@ -58,14 +57,7 @@ enum {
     kPicture1b0 = 46
 };
 
-struct Picture_00942eb8 {
-    GERectangle mRectangle;                     // on the texture
-    GEBitmap *mBitmap;
-};
-
-ASSERT_SIZE(Picture_00942eb8, 0x14);
-
-static Picture_00942eb8 DAT_00942eb8[kPictureCount];
+Picture_00942eb8 EEUIFMGStatusBox::DAT_00942eb8[kPictureCount];
 
 // Where each picture is
 struct PictureSource {

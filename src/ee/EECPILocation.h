@@ -51,8 +51,6 @@ public:
 
     EEAIPathSubSector *FUN_0044f641() const { return DAT_00917bc8.GetSubSectorAt(mTile); }
 
-    static UString DAT_008cf648;                        // its data's name
-
     U2DPoint<S32> mTile;                // 4
     U32 mArea;                          // c    the area's id
     S32 mKind;                          // 10   kAreaContinent and so on, or one of the above

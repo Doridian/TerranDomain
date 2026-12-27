@@ -27,7 +27,7 @@
 #include <algorithm>
 
 // never used
-static const UString DAT_008cf750("EEHerd-SaveLoadData");
+const UString EEHerd::DAT_008cf750("EEHerd-SaveLoadData");
 
 // no code, but less is inlined before it (docs/DECOMPILING.md)
 #define LESS_INLINING_2 mTiles.Size(), mTiles.Size()

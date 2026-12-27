@@ -6,6 +6,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/GERectangle.h"
 
 class EEComplexUnit;
 class EEUICPortrait;
@@ -13,6 +14,7 @@ class EEUIFMGAttribute;
 class EEUIFMGStatusBar;
 class EEUnit;
 class EEUnitClass;
+class GEBitmap;
 class UIControl;
 class UIForm;
 class UITextLabel;
@@ -39,6 +41,15 @@ enum EEStatusAttribute {
     kStatus13 = 13,
     kStatusCount = 14
 };
+
+const U32 kPictureCount = 48;                   // (our name)
+
+struct Picture_00942eb8 {
+    GERectangle mRectangle;                     // on the texture
+    GEBitmap *mBitmap;
+};
+
+ASSERT_SIZE(Picture_00942eb8, 0x14);
 
 class EEUIFMGStatusBox {
 public:
@@ -82,6 +93,8 @@ public:
     U32 mAttributeCount;                        // 9c  the name is the original's
     U32 mArmorAttributeCount;                   // a0  so is this: with those before them
     bool mUnknowna4;                            // a4
+
+    static Picture_00942eb8 DAT_00942eb8[kPictureCount];
 };
 
 ASSERT_SIZE(EEUIFMGStatusBox, 0xa8);

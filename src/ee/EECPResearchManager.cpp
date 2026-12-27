@@ -20,7 +20,7 @@
 #include <string.h>
 
 // never used
-static const UString DAT_008cf660("EECPResearchManager-Data");
+const UString EECPResearchManager::DAT_008cf660("EECPResearchManager-Data");
 
 const S32 kTechnologyLeftOut = 2027;            // of dbtechtree: it never researches this one
 const U32 kStateWaiting = 5000;                 // of a building's script: it has nothing to do

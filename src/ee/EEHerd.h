@@ -114,6 +114,8 @@ public:
     U16 mUnknownf6;                                             // f6  its number
     bool mHasYoung;                                             // f8  whether they breed
     bool mUnknownf9;                                            // f9  whether they move about
+
+    static const UString DAT_008cf750;            // the names of what it saves
 };
 
 ASSERT_SIZE(EEHerd, 0xfc);

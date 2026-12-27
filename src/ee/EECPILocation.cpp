@@ -15,7 +15,7 @@
 // Dead calls that use up the inliner's budget as the original's did (docs/DECOMPILING.md).
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
-UString EECPILocation::DAT_008cf648("EECPILocation-Data");
+static const UString DAT_008cf648("EECPILocation-Data");     // its data's name
 
 EECPILocation::EECPILocation(const U2DPoint<S32> &tile)
 {
