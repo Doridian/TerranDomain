@@ -846,6 +846,7 @@
 004ec812	EEE3DParticleEmitter::Slot4c	emulated	a register is cleared in the other branch, and the locals have one place less on the stack
 004f04b0	EEE3DSnow::Slot18	emulated	a constant is loaded before the compare
 004f4744	EEE3DVolcano::EEE3DVolcano(GE3DPoint, EEGraphicEffect *)	emulated	the order of three stores
+004f494b	EEE3DVolcano::FUN_004f494b	tested	the places on the stack, the order of loads, stores and products, and which of vector's begin() are inline
 004f6838	EEE3DVolcano::FUN_004f8512	emulated	the order of the loads and pushes for two calls
 00629111	EEFOLocationScreenEnsureContinentAndPathOverlay::FUN_00629111	emulated	order: the two results are the other way round, and so are the jumps to them
 00629829	FUN_00629829	emulated	the original walks with a pointer and an index, ours with an index alone

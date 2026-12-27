@@ -400,7 +400,9 @@ is seen of each:
 | plague, mech virus | `EEE3DDisease`, `EEE3DVirus` on each unit |
 | `EECCLeprosy` (the priests' 1016) | many `EEE3DLinearProjectile` |
 
-The volcano's model is made once (`004f494b`, not written by us) from the ground under it and a picture of heights. While it
+The volcano's model is made once (`004f494b`) from the six by six tiles of ground under it and a picture of 19 by 19 pixels: three
+points for each tile, and one. The picture's alpha is the height over the highest ground, its colour the
+mountain's in the middle; towards the edge the ground's own colour and height take over and the model fades out. While it
 grows, each point goes from its height on the ground to that of the mountain, and shakes the more the nearer it is to the middle and
 the less has grown. This is done **by the graphics thread** (`004f6838`), with random numbers of its own, so
 the simulation's aren't touched. All other random numbers of effects are the effects' own as well.
@@ -534,8 +536,8 @@ What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
 its choice of what is drawn with all the lists, screenshots, the
 render objects, loading of an `EEGraphicObject`, what is under the mouse, and of the effects the
-bases, all classes, `EEEDamagedEffect`, the marks for orders and `EEEffectManager`. Of the graphics
-thread's range only `004f494b` is left, 8 KB: it makes the volcano's model.
+bases, all classes, `EEEDamagedEffect`, the marks for orders and `EEEffectManager`. Nothing of the graphics
+thread's range is left.
 
 Not known: what reads the event that is set after each tick, whether a screenshot can be
 anything but a BMP (`00919467` is never seen set), and what `00919452` is for: it sends the

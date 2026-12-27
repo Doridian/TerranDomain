@@ -198,3 +198,6 @@ TREE_INSERT(RequestTree, RequestPair, insert)       // no test inserts a number 
 template class std::tree<U32, RequestPair, std::less<U32>, std::allocator<RequestPair> >;
 template class std::vector<EECPPersonnelRequest::Unit>;
 template class std::vector<EECPASTargetUnit *>;
+
+// the ground of one tile, for the volcano
+template class std::vector<std::vector<float> >;
