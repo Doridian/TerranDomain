@@ -476,7 +476,7 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 0082baf0	UMemoryPool<EEE3DParticle>	0	1	0	-	-	-	004ebcf8	-	004ec158	-	returns: 004ebcf8
 0082baf8	EEE3DParticle	0	22	-	0,2,4-6,9-14,16,19	EEEffect3D	0xb4	004eb061	004eb0ae	004ec084	-	size: new at 004ebebf
 0082bb54	EEE3DParticleEmitter	0	23	22	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0x94	004ec221,004ec2cc,004ec36d	004ec4d3	004ec2b0	GETransformation@0x30	size: new at 004fb38f
-0082bbb4	EEE3DPulseCannonBall	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0xc4	004ece70	004ed1eb	004ed182	GETransformation@0x30,GE3DLine@0x74	size: new at 004fb740
+0082bbb4	EEE3DPulseCannonBall	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0xc4	004ece70,004ed19e	004ed1eb	004ed182	GETransformation@0x30,GE3DLine@0x74	size: new at 004fb740
 0082bc30	EEE3DRain	0	31	26-30	0,6,9,11-12,14-16,19,25	EEE3DStorm	0xf0	004ed7de,004ed887	004ed8ea	004ed86b	-	size: new at 004fbd72
 0082bcb0	EEE3DShield	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xa4	004ef26f,004ef2cf	004ef2f2	004ef2b3	GETransformation@0x30	size: new at 004fb403
 0082bd0c	EEE3DSmokeGenerator	0	23	22	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0x7c	004ef9c8,004efa59,004efa93	-	004efa3d	GETransformation@0x30	size: new at 004fb273
@@ -486,7 +486,7 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 0082be74	EEE3DTeleport	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x8c	004f1e10	004f1fa4	004f1f61	GETransformation@0x30	size: new at 004fb322
 0082bed0	EEE3DTimeWarp	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x8c	004f233c	004f24d6	004f2493	GETransformation@0x30	size: new at 004fb41d
 0082bf2c	EEE3DTracerBeam	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0xac	004f27e3,004f2878	004f292f	004f285c	GETransformation@0x30	size: new at 004fb55b
-0082bf88	EEE3DTracers	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xb4	004f35a8	004f39e1	004f3978	GETransformation@0x30,GE3DLine@0x74	size: new at 004fb61a
+0082bf88	EEE3DTracers	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xb4	004f35a8,004f3994	004f39e1	004f3978	GETransformation@0x30,GE3DLine@0x74	size: new at 004fb61a
 0082bfe4	EEE3DVirus	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xc8	004f3de5,004f3e7d	004f3ed6	004f3e61	GETransformation@0x30	size: new at 004fb448
 0082c048	EEE3DVolcano	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0xc8	004f4744,004f489b	004f4905	004f487f	GETransformation@0x30	size: new at 004fb965
 0082c0ac	EEE3DWaterSplash	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0x80	004f7aa0,004f7b2b	004f7b44	004f7b0f	GETransformation@0x30	size: new at 004fb990

@@ -340,7 +340,7 @@ dbgfxeffects	0xac	0xac	f32	field_ac
 dbgfxeffects	0xb0	0xb0	f32	field_b0		
 dbgfxeffects	0xb4	0xb4	f32	field_b4		
 dbgfxeffects	0xb8	0xb8	f32	field_b8		
-dbgfxeffects	0xbc	0xbc	i32	field_bc		
+dbgfxeffects	0xbc	0xbc	f32	field_bc		ee:004de279, 004ef85d use it as a number with a fraction: a colour's red, an opacity
 dbgfxeffects	0xc0	0xc0	f32	field_c0		
 dbgfxeffects	0xc4	0xc4	f32	field_c4		
 dbgfxeffects	0xc8	0xc8	f32	field_c8		
