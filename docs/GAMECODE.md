@@ -1084,3 +1084,5 @@ Besides what DECOMPILING.md lists:
   `GE2DPoint(rectangle.GetLeft(), rectangle.GetTop())` (`0063e90f`).
 - **"Only registers differ" has to be shown.** `005c69b0` differed in two registers and one jump's target: the
   assignment behind the `if` was inside it in ours. `tools/emutest.py ADDRESS --search 30` says so in half a minute.
+  `005cb9af` was one more: an error that is worked out and then forgotten. The emulator can't get behind a
+  list that only `push_back` fills, since it doesn't run calls: look at its count of branches, and write a test.

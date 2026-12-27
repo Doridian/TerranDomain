@@ -1,3 +1,4 @@
+#define U2DPOINT_INLINE     // the point is made in place
 // EEUIPGSLineGraph: the graphs of the statistics after a game
 #include "EEUIPGSLineGraph.h"
 
@@ -18,11 +19,7 @@ void EEUIPGSLineGraph::FUN_0065eee5(const std::vector<U2DPoint<S32> > &points, U
     UGraphSeries series;
 
     for (U32 i = 0; i < points.size(); i++) {
-        U2DPoint<S32> point;
-
-        point.SetX(points[i].GetY());
-        point.SetY(points[i].GetX());
-        series.AddDataPoint(point);
+        series.AddDataPoint(U2DPoint<S32>(points[i].Y(), points[i].X()));
     }
     series.SetColor(color);
     mGraphs[graph].AddSeries(series);

@@ -31,7 +31,9 @@ public:
     T GetX() const { return mX; }
     T GetY() const { return mY; }
     T &X() { return mX; }                               // to change them
+    const T &X() const { return mX; }                   // or to pass them on
     T &Y() { return mY; }
+    const T &Y() const { return mY; }
     void SetXY(T x, T y) { mX = x; mY = y; }
     void SetX(const T &x) { mX = x; }
     void SetY(const T &y) { mY = y; }
