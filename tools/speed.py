@@ -69,8 +69,10 @@ def unchanged_hook() -> float:
 # name, limit in seconds, what it does, and what a slow one has meant
 STEPS: list[tuple[str, float, Callable[[], float], str]] = [
     ("Wine from nothing", 3, cold_wine, "Wine starts devices (serial ports) or a desktop: WINEDLLOVERRIDES in tools/vc6.sh"),
-    ("one file compiled and compared", 2, timed(*PY, "tools/match.py", "EETown"),
+    ("one file compiled and compared", 2, timed(*PY, "tools/match.py", "--again", "EETown"),
      "Wine is started anew for each compiler, or something reads all of the module"),
+    ("all of ee compared, nothing changed", 12, timed(*PY, "tools/match.py"),
+     "sources are compiled or objects compared again that are the same (tools/compiled.py, match.py's kept())"),
     ("the hook, nothing changed", 1, unchanged_hook,
      "it is linked although what it's made from is the same (build/hook/made.json)"),
     ("the hook, linked again", 6, timed(*PY, "tools/hook.py", "build", "--again"),

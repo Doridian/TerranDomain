@@ -3,6 +3,7 @@
 
   tools/match.py [NAME...]    the module's sources ($TD_MODULE), or only NAME.cpp's
   -v                          the comparer's differences
+  --again                     all of it compiled and compared, whatever is kept
 
 Fails unless every variable starts with the original's value, where its address
 is known, and every function matches byte for byte or is in
@@ -11,22 +12,34 @@ how sure that is and the reason. One listed there that matches after all fails
 too: take it out. What such functions call without a name in the original (functors,
 template instances) is compared, too: tools/audit.py.
 
+A source is compiled if it, what it includes or the compiler isn't what it was
+(tools/compiled.py). Its object is compared if the object, the names in config/ and
+build/map/, the original or the tools aren't; what was said is said again otherwise.
+
 An inline function is compiled into every object that uses it, so the counts
 are of distinct functions of the original: by address, a folded one is one.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import functools
+import hashlib
+import io
+import json
+import multiprocessing
 import os
 import re
-import subprocess
 import sys
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit  # noqa: E402
+import compiled  # noqa: E402
+import fcompare  # noqa: E402
 import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,23 +80,80 @@ def object_path(mod: modules.Module, cpp: Path) -> Path:
     return ROOT / "build" / "obj" / mod.name / f"{cpp.stem}.obj"
 
 
-def compile_source(mod: modules.Module, cpp: Path, out: Path) -> str | None:
-    """cpp compiled as the game was; the compiler's words if it fails."""
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.unlink(missing_ok=True)
-    # cpp may be in tests/, too
-    flags = ["/I" + os.path.relpath(ROOT / "src" / "dinkum", cpp.parent) if f.startswith("/I") else f for f in FLAGS]
+def flags(mod: modules.Module, cpp: Path) -> list[str]:
+    """The game's, for a source in src/ or tests/."""
+    out = ["/I" + os.path.relpath(ROOT / "src" / "dinkum", cpp.parent) if f.startswith("/I") else f for f in FLAGS]
     if (ROOT / "tests") in cpp.parents:
-        flags.append("/Zm300")      # more memory for its templates than it takes by itself
-    r = subprocess.run(["nice", "-n", "10", str(ROOT / "tools" / "vc6.sh"), *flags, *DEFINES.get(mod.name, []),
-                        f"/Fo{os.path.relpath(out, cpp.parent)}", cpp.name], cwd=cpp.parent, capture_output=True, text=True)
-    return r.stdout + r.stderr if r.returncode or not out.exists() else None
+        out.append("/Zm300")        # more memory for its templates than it takes by itself
+    return out + DEFINES.get(mod.name, [])
+
+
+def compile_source(mod: modules.Module, cpp: Path, out: Path, again: bool = False) -> str | None:
+    """cpp compiled as the game was, if out isn't that already; the compiler's words if it fails."""
+    good, words = compiled.source(cpp, out, flags(mod, cpp), again)
+    return None if good else words or f"{cpp.name}: no object"
+
+
+# --- comparing: a process for each object, with the original's tables from this one
+
+NOT_READ = ("equiv.tsv", "helpers.tsv", "hooks.tsv", "jumps.tsv", "probes.tsv")     # in config/<module>/, by the comparer
+
+
+def world(mod: modules.Module) -> str:
+    """What a comparison depends on besides the object: the original, the names, and the tools."""
+    h = hashlib.sha256()
+    for p in [mod.path, ROOT / "config" / "modules.tsv", *sorted((ROOT / "tools").glob("*.py")),
+              *sorted(p for p in mod.config.glob("*.tsv") if p.name not in NOT_READ),
+              *sorted((ROOT / "build" / "map" / mod.name).glob("*.tsv"))]:
+        h.update(f"{p.name}\0".encode() + p.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def compared(verbose: bool, job: tuple[Path, str]) -> tuple[str, str]:
+    """What the comparer says of an object, and what goes wrong; both kept, with what audit.py needs."""
+    obj, k = job
+    said = io.StringIO()
+    kept = obj.with_suffix(".said")
+    kept.unlink(missing_ok=True)
+    try:
+        with contextlib.redirect_stdout(said):
+            fcompare.whole(obj, audit.exe(), verbose, True)
+    except Exception:
+        return said.getvalue(), traceback.format_exc()
+    kept.write_text(json.dumps([k, hashlib.sha256(audit.facts_path(obj).read_bytes()).hexdigest(), said.getvalue()]))
+    return said.getvalue(), ""
+
+
+def kept(obj: Path, k: str) -> str | None:
+    """What the comparer said of the same object, with everything else the same."""
+    try:
+        was, facts, said = json.loads(obj.with_suffix(".said").read_text())
+        good = was == k and facts == hashlib.sha256(audit.facts_path(obj).read_bytes()).hexdigest()
+    except (FileNotFoundError, ValueError):
+        return None
+    return said if good else None
+
+
+def compare(mod: modules.Module, objs: list[Path], verbose: bool, again: bool) -> dict[Path, tuple[str, str]]:
+    if not mod.path.exists():
+        raise SystemExit("match: no original module ($TD_MODULE): run make import")
+    base = f"{world(mod)} {verbose}"
+    keys = {o: f"{base} {compiled.digest_now(o)}" for o in objs}
+    out = {o: (said, "") for o in objs if not again and (said := kept(o, keys[o])) is not None}
+    todo = [o for o in objs if o not in out]
+    if todo:
+        audit.exe()
+        # each in a new process: the tables learn an object's classes, and the next one's have to start without
+        with multiprocessing.get_context("fork").Pool(min(JOBS, len(todo)), maxtasksperchild=1) as pool:
+            out.update(zip(todo, pool.map(functools.partial(compared, verbose), [(o, keys[o]) for o in todo], chunksize=1)))
+    return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--again", action="store_true")
     args = ap.parse_args()
     mod = modules.current()
     src = ROOT / "src" / mod.name
@@ -94,29 +164,25 @@ def main() -> int:
     copies = 0
     bad = 0
 
-    def one(cpp: Path) -> tuple[str | None, subprocess.CompletedProcess[str] | None]:
-        out = object_path(mod, cpp)
-        error = compile_source(mod, cpp, out)
-        return error, None if error is not None else subprocess.run(
-            [sys.executable, "-I", str(ROOT / "tools" / "fcompare.py"), str(out), "--facts", *(["-v"] if args.verbose else [])],
-            capture_output=True, text=True)
-
     everything = sorted(src.glob("*.cpp"))
     sources = [cpp for cpp in everything if not args.names or cpp.stem in args.names]
-    pool = ThreadPoolExecutor(JOBS)
-    compared: list[Path] = []
-    for cpp, (error, r) in zip(sources, pool.map(one, sources)):
-        if r is None:
+    with ThreadPoolExecutor(JOBS) as pool:
+        errors = dict(zip(sources, pool.map(lambda cpp: compile_source(mod, cpp, object_path(mod, cpp), args.again), sources)))
+    said = compare(mod, [object_path(mod, cpp) for cpp in sources if errors[cpp] is None], args.verbose, args.again)
+    good: list[Path] = []
+    for cpp, error in errors.items():
+        if error is not None:
             print(error)
             print(f"match: {cpp.name} doesn't compile")
             bad += 1
             continue
-        if r.stderr.strip():
-            print(r.stderr)
+        text, failed = said[object_path(mod, cpp)]
+        if failed:
+            print(failed)
             bad += 1
         else:
-            compared.append(object_path(mod, cpp))
-        for line in r.stdout.splitlines():
+            good.append(object_path(mod, cpp))
+        for line in text.splitlines():
             m = re.match(r"^ *(match|reloc|cases|casts|data|\d+%)  ([0-9a-f]{8})  (.*)", line)
             if not m:
                 print(line)
@@ -140,7 +206,7 @@ def main() -> int:
         if addr not in matched:
             bad += 1
             print(f"{line}   <- should match")
-    wrong, helpers = audit.check(mod, compared, JOBS, len(compared) == len(everything), args.verbose)
+    wrong, helpers = audit.check(mod, good, JOBS, len(good) == len(everything), args.verbose)
     bad += len(wrong)
     for text in wrong:
         line, *listing = text.split("\n")

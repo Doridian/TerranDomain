@@ -641,5 +641,11 @@ What was slow before, so that it doesn't come back:
   through a list of all our functions for each symbol.
 - Tests that made a file for every case: files go through Wine's server. Ask one file more.
   Their files are in memory (`TD_TEMP`, set by `difftest.py`): on a busy disk one waited 20 seconds.
+- `make match` compiled every source and compared every object each time: 45 seconds, by six
+  agents, dozens of times a day. Now a source is compiled only if it, a file it includes, the
+  flags or VC6 have changed (`tools/compiled.py`), and once for all worktrees: the objects are
+  kept in `~/.cache/terrandomain`. An object is compared only if it, the names, the original or
+  the tools have changed. With nothing changed it takes 5 seconds, with a name changed 13, as the
+  original's tables are loaded once and not for each object. `AGAIN=1` does everything anew.
 - The test program compared names one by one, and a few tests made far more cases than
   they needed to notice a change (`--prove` tells).

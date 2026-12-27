@@ -784,6 +784,29 @@ def report(verdict: tuple[str, list[str]]) -> str:
     return verdict[0]
 
 
+def whole(path: Path, exe: Exe, verbose: bool, facts: bool) -> list[str]:
+    """Every function and variable of an object, printed; each one's verdict. exe learns the object's classes.
+    facts: what tools/audit.py needs is kept beside it."""
+    obj = Coff(path)
+    exe.learn(obj)
+    results: list[str] = []
+    placed: dict[Function, tuple[int, str]] = {}
+    for fn in obj.functions():
+        a = exe.place(fn[0])
+        if a is None:
+            print(f"     -            {plain(fn[0])} (not exported, not in config/symbols.tsv)")
+            continue
+        results.append(report(compare(obj, fn, exe, a, verbose)))
+        placed[fn] = a, results[-1]
+    if facts:
+        import audit
+        audit.save(path, audit.facts(obj, path, placed, exe.overrides.learned))
+    for line in compare_data(obj, exe):
+        print(line)
+        results.append("data")
+    return results
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("obj")
@@ -794,12 +817,12 @@ def main() -> int:
     args = ap.parse_args()
     if not EXE.exists():
         raise SystemExit("fcompare: no the original module ($TD_MODULE): run make import")
-    obj = Coff(args.obj)
     exe = Exe()
-    exe.learn(obj)
-    fns = obj.functions()
     results: list[str] = []
     if args.symbol:
+        obj = Coff(args.obj)
+        exe.learn(obj)
+        fns = obj.functions()
         fn = [f for f in fns if f[0] == args.symbol] or [f for f in fns if plain(f[0]) == args.symbol]
         if not fn:
             raise SystemExit(f"fcompare: no function {args.symbol} in {args.obj}: {[f[0] for f in fns]}")
@@ -808,20 +831,7 @@ def main() -> int:
             fn = [f for f in fn if f.name in exe.exact.get(addr, set())] or fn
         results += [report(compare(obj, f, exe, addr, args.verbose)) for f in fn]
     else:
-        placed: dict[Function, tuple[int, str]] = {}
-        for fn in fns:
-            a = exe.place(fn[0])
-            if a is None:
-                print(f"     -            {plain(fn[0])} (not exported, not in config/symbols.tsv)")
-                continue
-            results.append(report(compare(obj, fn, exe, a, args.verbose)))
-            placed[fn] = a, results[-1]
-        if args.facts:
-            import audit
-            audit.save(Path(args.obj), audit.facts(obj, Path(args.obj), placed, exe.overrides.learned))
-        for line in compare_data(obj, exe):
-            print(line)
-            results.append("data")
+        results = whole(Path(args.obj), exe, args.verbose, args.facts)
     return 0 if results and all(r == "match" for r in results) else 1
 
 

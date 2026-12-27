@@ -24,6 +24,7 @@ from __future__ import annotations
 import difflib
 import functools
 import json
+import multiprocessing
 import re
 import struct
 from collections import defaultdict
@@ -40,6 +41,9 @@ NOWHERE = 0         # a row's address for a helper that the original has only in
 ANYWHERE = -1       # and for a template whose instances differ all in the same way
 THUNK = 32          # the most bytes of a function that only hands its parameters on
 UNLIKE = 0.4        # how much of the only function it can be has to be like ours
+
+# forked, so that each has the tables that are loaded here
+Pool = functools.partial(ProcessPoolExecutor, mp_context=multiprocessing.get_context("fork"))
 
 
 class Ref(NamedTuple):
@@ -281,7 +285,7 @@ class Audit:
         return sorted(out.items(), key=lambda i: -len(i[1]))
 
     def run(self) -> list[Finding]:
-        with ProcessPoolExecutor(self.jobs) as pool:
+        with Pool(self.jobs) as pool:
             self.spread(pool)
             asked: set[tuple[str, int]] = set()
             by: dict[str, str] = {}

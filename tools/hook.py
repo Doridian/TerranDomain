@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import functools
 import hashlib
 import io
 import json
@@ -36,6 +37,7 @@ from pathlib import Path
 from typing import NamedTuple, TextIO, TypedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compiled  # noqa: E402
 import fcompare  # noqa: E402    ($TD_MODULE decides whose: only cmd_place uses that)
 import learn  # noqa: E402
 import match  # noqa: E402
@@ -162,26 +164,14 @@ def cmd_check(args: argparse.Namespace) -> None:
 
 # --- compiling ------------------------------------------------------------------
 
-def compile_sources(sources: list[Path], flags: list[str], outdir: Path) -> list[Path]:
-    """Each source to outdir/NAME.obj, unless the object is newer than it and every header."""
-    outdir.mkdir(parents=True, exist_ok=True)
-    # match.py too: the flags are in it. Dinkumware-style headers have no .h
-    headers = max((h.stat().st_mtime for d in (SRC, HOOK) for h in d.rglob("*") if h.suffix != ".cpp"
-                   and h.is_file()), default=0)
-    headers = max(headers, (ROOT / "tools" / "match.py").stat().st_mtime)
-
+def compile_sources(sources: list[Path], flags: Callable[[Path], list[str]], outdir: Path) -> list[Path]:
+    """Each source to outdir/NAME.obj, unless that is what it is (tools/compiled.py)."""
     def one(cpp: Path) -> Path:
         obj = outdir / f"{cpp.stem}.obj"
-        if obj.exists() and obj.stat().st_mtime > max(cpp.stat().st_mtime, headers):
-            return obj
-        obj.unlink(missing_ok=True)
-        r = subprocess.run(["nice", "-n", "10", str(VC6), *flags, f"/Fo{os.path.relpath(obj, cpp.parent)}", cpp.name],
-                           cwd=cpp.parent, capture_output=True, text=True)
-        out = "\n".join(l for l in r.stdout.replace("\r", "").splitlines() if l.strip() != cpp.name)
-        if out.strip():
-            print(out)
-        if r.returncode or not obj.exists():
-            obj.unlink(missing_ok=True)
+        good, words = compiled.source(cpp, obj, flags(cpp))
+        if words:
+            print(words)
+        if not good:
             raise HookError(f"{cpp.relative_to(ROOT)} doesn't compile")
         return obj
 
@@ -830,7 +820,7 @@ def made_from(objs: list[Path]) -> str:
     """What the DLL is made from, but hooks.tsv, which the build itself writes."""
     text = [p for p in [*(ROOT / "config").rglob("*.tsv"), *(ROOT / "tools").glob("*.*")]
             if p.name != "hooks.tsv" and p.is_file()]
-    h = hashlib.sha256("\n".join(stat(sorted(objs))).encode())
+    h = hashlib.sha256("\n".join(f"{p.relative_to(ROOT)} {compiled.digest_now(p)}" for p in sorted(objs)).encode())
     for info in modules.load().values():
         h.update("\n".join(stat([info.path])).encode())
     for p in sorted(text):
@@ -864,14 +854,14 @@ def cmd_build(args: argparse.Namespace) -> None:
             if load_table(name) or load_probes(name):
                 raise HookError(f"config/{name}/ lists hooks or probes, but there is nothing in src/{name}/ or hook/{name}/")
             continue
-        objs[name] = compile_sources(sources, [*match.FLAGS, *match.DEFINES.get(name, [])], ROOT / "build" / "obj" / name)
+        objs[name] = compile_sources(sources, functools.partial(match.flags, info), ROOT / "build" / "obj" / name)
         # a file with a fix in it: once more, with the fix, and that is what goes in
         fixed = [p for p in sources if FIXES in p.read_bytes()]
-        again = {o.name: o for o in compile_sources(fixed, [*match.FLAGS, *match.DEFINES.get(name, []), "/D" + FIXES.decode()],
-                                                    OUT / "fixed" / name)}
+        again = {o.name: o for o in compile_sources(
+            fixed, lambda cpp, mod=info: [*match.flags(mod, cpp), "/D" + FIXES.decode()], OUT / "fixed" / name)}
         objs[name] = [again.get(o.name, o) for o in objs[name]]
-        probe_objs[name] = compile_sources(probes, match.FLAGS, OUT / "obj" / name)
-    hook_objs = compile_sources(sorted(HOOK.glob("*.cpp")), OUR_FLAGS, OUT / "obj")
+        probe_objs[name] = compile_sources(probes, functools.partial(match.flags, info), OUT / "obj" / name)
+    hook_objs = compile_sources(sorted(HOOK.glob("*.cpp")), lambda _: OUR_FLAGS, OUT / "obj")
 
     stamp = OUT / "made.json"
     before = made_from([o for group in (*objs.values(), *probe_objs.values(), hook_objs) for o in group])

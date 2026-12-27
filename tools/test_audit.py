@@ -80,7 +80,7 @@ def main() -> int:
 
     original = Original()
     setattr(audit, "exe", lambda: original)
-    setattr(audit, "ProcessPoolExecutor", ThreadPoolExecutor)       # the other processes would look for the game
+    setattr(audit, "Pool", ThreadPoolExecutor)       # the other processes would look for the game
 
     with tempfile.TemporaryDirectory() as d:
         n = 0
