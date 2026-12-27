@@ -1446,7 +1446,8 @@ def judged(path: Path) -> dict[int, str]:
 
 
 def keys(known: Iterable[int]) -> dict[int, str]:
-    """What each result depends on: this program, and the object with our function (without its date)."""
+    """What each result depends on: this program, the object with our function (without its date), and where
+    the original has what the object names: a callee's new name in config/ can take a difference away."""
     assert WORLD is not None
     tools = b"".join((match.ROOT / "tools" / n).read_bytes() for n in ("jumps.py", "emutest.py"))
     objs = [match.object_path(emutest.MOD, cpp) for cpp in sorted((match.ROOT / "src" / emutest.MOD.name).glob("*.cpp"))]     # as World has them
@@ -1459,7 +1460,9 @@ def keys(known: Iterable[int]) -> dict[int, str]:
         k = WORLD.defined[name][0] if name in WORLD.defined else next(k for k, s in enumerate(WORLD.scopes) if f["symbol"].startswith(s))
         if k not in objects:
             data = objs[k].read_bytes()
-            objects[k] = hashlib.sha256(tools + data[:4] + data[8:]).hexdigest()
+            named = sorted({s.name for s in WORLD.coffs[k].symbols.values() if s.cls == 2})
+            places = json.dumps([(n, WORLD.module.place(n)) for n in named]).encode()
+            objects[k] = hashlib.sha256(tools + data[:4] + data[8:] + places).hexdigest()
         out[a] = objects[k]
     return out
 

@@ -30,6 +30,10 @@ typedef S32 Key1;
 typedef Key1 Value1;
 typedef std::tree<Key1, Value1, std::less<Key1>, std::allocator<Value1> > Tree1;
 
+typedef S32 Key2;
+typedef std::pair<const Key2, S32> Value2;
+typedef std::tree<Key2, Value2, std::less<Key2>, std::allocator<Value2> > Tree2;
+
 typedef S32 Key3;
 typedef std::pair<const Key3, EEAIChokePoint *> Value3;
 typedef std::tree<Key3, Value3, std::less<Key3>, std::allocator<Value3> > Tree3;
@@ -114,7 +118,11 @@ typedef unsigned char Key23;
 typedef std::pair<const Key23, unsigned char> Value23;
 typedef std::tree<Key23, Value23, std::less<Key23>, std::allocator<Value23> > Tree23;
 
-#define TREE_LIST "S32TreeInstances.inl"
 #include "TreeInstances.h"
+struct TreeInstances {
+#include "S32TreeInstances.inl"
+};
+#include "TreeInstances.h"
+#include "S32TreeInstances.inl"
 
 #endif

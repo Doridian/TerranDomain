@@ -209,7 +209,7 @@ pointer is folded with those for all others, and a row that names one leaves the
 original ("nobody has written this yet"). Name all of our instances in it, or none.
 
 `make instances` (after a whole `make match`; `WRITE=1` writes) names what is found this way, with all of our types,
-in `config/<module>/instances.tsv`, which every tool reads with `symbols.tsv`. Match again after it: a name can show that a
+in `config/<module>/instances/`, which every tool reads with `symbols.tsv`. Match again after it: a name can show that a
 caller has the wrong instance. `sort`'s parts for the docks called another comparator than ours, and
 nothing had said so. `GUESSED=1` adds what is paired by likeness
 only; a few of these are wrong, and the next `make match` says which. A new file that uses a vector of pointers has its

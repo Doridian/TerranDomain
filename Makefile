@@ -99,7 +99,7 @@ jumps-check:
 	$(PY) tools/jumps.py --check
 
 # after make match: names for the original's copies of the templates' instances and helpers that our functions call,
-# into config/<module>/instances.tsv (WRITE=1; GUESSED=1: also what is only paired by likeness)
+# into config/<module>/instances/ (WRITE=1; GUESSED=1: also what is only paired by likeness)
 instances:
 	$(PY) tools/instances.py $(if $(WRITE),--write) $(if $(GUESSED),--guessed)
 

@@ -2,6 +2,7 @@
 TREE_VOID(1, Tidy)
 TREE_FIND(1)
 TREE_INSERT(1, insert)
+TREE_VOID(2, Tidy)
 TREE_INSERT(3, InsertMulti)
 TREE_VOID(3, Tidy)
 TREE_VOID(4, Tidy)

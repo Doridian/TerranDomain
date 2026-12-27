@@ -76,7 +76,8 @@ HEADER = """\
 # make hook writes this file from what src/{mod}/ defines and make match finds. By hand:
 # only the status fix, and its note.
 # Columns: address	name	status	note
-# Names are for the reader: a container's leave out its allocator and std::less, and long ones end in dots.
+# name: - if symbols.tsv or instances/ have one for the address, or if it's in the name, FUN_ and the
+# address, which src/{mod}/ has once.
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
 """
@@ -114,18 +115,19 @@ def load_table(mod: str) -> list[Row]:
     return rows
 
 
-def brief(name: str) -> str:
-    """A container's name without its allocator and the usual comparison: the file has a limit (tools/guard.py)."""
-    last = ""
-    while last != name:         # from the innermost outwards
-        last = name
-        name = re.sub(r", std::(?:allocator|less)<(?:[^<>]|<(?:[^<>]|<(?:[^<>]|<[^<>]*>)*>)*>)*>(?= ?>)", "", name)
-        name = name.replace("> >", ">>")
-    return name if len(name) <= 100 else name[:97] + "..."
+def named(mod: str) -> set[int]:
+    """The addresses that the module's own tables have a name for."""
+    config = modules.CONFIG / mod
+    return {int(line[:8], 16) for path in (config / "symbols.tsv", *config.glob("instances/*.tsv")) if path.exists()
+            for line in path.read_text().splitlines() if re.match(r"[0-9a-f]{8}\t", line)}
 
 
 def save_table(mod: str, rows: list[Row]) -> None:
-    text = HEADER.format(mod=mod) + "".join(f"{r.address:08x}\t{brief(r.name)}\t{r.status}\t{r.note}\n" for r in rows)
+    """With the names that nothing else gives by the address: the file has a limit (tools/guard.py)."""
+    elsewhere = named(mod)
+    lines = [f"{r.address:08x}\t{'-' if r.address in elsewhere or f'{r.address:08x}' in r.name else r.name}\t"
+             f"{r.status}\t{r.note}\n" for r in rows]
+    text = HEADER.format(mod=mod) + "".join(lines)
     path = table_path(mod)
     if not path.exists() or path.read_text() != text:
         path.write_text(text)

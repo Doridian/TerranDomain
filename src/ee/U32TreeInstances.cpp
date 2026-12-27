@@ -132,7 +132,11 @@ typedef U32 Key26;
 typedef std::pair<const Key26, S32> Value26;
 typedef std::tree<Key26, Value26, std::less<Key26>, std::allocator<Value26> > Tree26;
 
-#define TREE_LIST "U32TreeInstances.inl"
 #include "TreeInstances.h"
+struct TreeInstances {
+#include "U32TreeInstances.inl"
+};
+#include "TreeInstances.h"
+#include "U32TreeInstances.inl"
 
 #endif

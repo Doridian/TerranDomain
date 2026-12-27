@@ -242,7 +242,7 @@ void EETechTree::FUN_005bbc04(S32 id, U32 object, S32 *costs)
     }
 }
 
-bool EETechTree::FUN_005bbd39(EETechTree *tree, U32 object, U32 &flags)
+bool EETechTree::FUN_005bbd39(EETechTree *tree, S32 object, U32 &flags)
 {
     bool result = true;
 

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""config/<module>/symbols.tsv, instances.tsv and regions.tsv: reading and checking them.
+"""config/<module>/symbols.tsv, instances/*.tsv and regions.tsv: reading and checking them.
 
-instances.tsv has the same columns as symbols.tsv, for the instances of the standard
+The files in instances/ (one for each container, as a file has a limit) have the same columns as symbols.tsv, for the instances of the standard
 library's templates and other helpers that were named all at once: their evidence is only
-who calls them. An address or a name is in one of the two.
+who calls them. An address or a name is in one file only.
 
   tools/symbols.py --check   all well-formed, sorted, no duplicate
                              address or name, every line with evidence
                              (CI runs it; no game needed)
-  tools/symbols.py --sort    sort the two in place (after a merge)
+  tools/symbols.py --sort    sort them in place (after a merge)
 """
 from __future__ import annotations
 
@@ -24,7 +24,10 @@ import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SYMBOLS = modules.current().config / "symbols.tsv"
-INSTANCES = modules.current().config / "instances.tsv"
+INSTANCES = modules.current().config / "instances"
+# which file there has an instance: by the template whose member it is, or that it's for
+CONTAINERS = {"vector": ("vector", "vector_iterator"), "tree": ("tree", "map", "set", "multimap", "multiset"),
+              "deque": ("deque",)}
 REGIONS = modules.current().config / "regions.tsv"
 KINDS = {"func", "data", "vtable"}
 NAME = re.compile(r"^[A-Za-z_?$@][A-Za-z0-9_?$@<>:~,*&=+!()\[\]\-|/ ]*$")
@@ -49,6 +52,19 @@ class Region(NamedTuple):
     line: int
 
 
+def container(name: str) -> str:
+    """The file in instances/ for a mangled name: that of the first container in it, or other."""
+    for template in re.findall(r"\?\$(\w+)@", name):
+        for file, templates in CONTAINERS.items():
+            if template in templates:
+                return file
+    return "other"
+
+
+def tables() -> list[Path]:
+    return [SYMBOLS, *sorted(INSTANCES.glob("*.tsv"))]
+
+
 def _rows(path: Path) -> Iterator[tuple[int, list[str]]]:
     if not path.exists():
         return
@@ -60,7 +76,7 @@ def _rows(path: Path) -> Iterator[tuple[int, list[str]]]:
 
 def load(errors: list[str] | None = None) -> list[Symbol]:
     out: list[Symbol] = []
-    for path in (SYMBOLS, INSTANCES):
+    for path in tables():
         for i, cols in _rows(path):
             if len(cols) != 4:
                 (errors if errors is not None else []).append(f"{path.name}:{i}: want 4 tab-separated columns")
@@ -140,7 +156,7 @@ def check(fatal: bool = False) -> bool:
 
 
 def sort() -> None:
-    for path in (SYMBOLS, INSTANCES):
+    for path in tables():
         if not path.exists():
             continue
         lines = path.read_text().splitlines()

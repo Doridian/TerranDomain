@@ -20,7 +20,8 @@ tools/run.py start --hook --calls build/calls.txt --trace build/tick.trace
 Write it in `src/<module>/`, and `make hook`. There is nothing to list:
 every function that matches goes in, and so does one that `equiv.tsv` has a
 reason for. `make hook` writes `config/<module>/hooks.tsv` from that; commit
-it. After a merge conflict in it, take either side and run `make hook` again.
+it. After a merge conflict in it, take either side and run `make hook` again. A `-` in place of a name
+says that `symbols.tsv` or `instances/` have it, or that it has the address in it (`grep FUN_<address> src`).
 
 | status | what |
 | --- | --- |

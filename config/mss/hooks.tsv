@@ -2,10 +2,11 @@
 # make hook writes this file from what src/mss/ defines and make match finds. By hand:
 # only the status fix, and its note.
 # Columns: address	name	status	note
-# Names are for the reader: a container's leave out its allocator and std::less, and long ones end in dots.
+# name: - if symbols.tsv or instances/ have one for the address, or if it's in the name, FUN_ and the
+# address, which src/mss/ has once.
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
-100011c8	DllMain	match	
+100011c8	-	match	
 100011ce	PIMGetName	match	
 100011d4	PIMGetType	match	
 100011da	PIMIsValid	match	
@@ -26,7 +27,7 @@
 1000158f	SPIMInitializeMixer	match	
 100015a0	SPIMIsChannelBusyPlaying	match	
 100015e5	SPIMLoadWaveData	equiv	
-100017e0	SampleData::`scalar deleting dtor'	match	
+100017e0	-	match	
 10001812	SPIMMixAhead	match	
 1000181b	SPIMPlayChannel	match	
 10001871	SPIMProcessMessage	match	

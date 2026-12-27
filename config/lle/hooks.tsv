@@ -2,7 +2,8 @@
 # make hook writes this file from what src/lle/ defines and make match finds. By hand:
 # only the status fix, and its note.
 # Columns: address	name	status	note
-# Names are for the reader: a container's leave out its allocator and std::less, and long ones end in dots.
+# name: - if symbols.tsv or instances/ have one for the address, or if it's in the name, FUN_ and the
+# address, which src/lle/ has once.
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
 10001000	UString::Equals	match	
@@ -30,7 +31,7 @@
 10001237	ESChecksum::ESChecksum	match	
 1000125e	ESChecksum::operator=	match	
 1000127f	ESChecksum::`default ctor closure'	match	
-10001287	ESChecksum::`vector deleting dtor'	match	
+10001287	-	match	
 100012fb	UWideString::Clear	match	
 10001309	UWideString::Equals	match	
 10001325	UWideString::Equals	match	
@@ -51,7 +52,7 @@
 1000156a	ESProfile::GetProfileHistory	match	
 10001570	ESCallerLog::ESCallerLog	match	
 100015c5	ESCallerLog::operator=	match	
-100015fe	ESCallerLog::`vector deleting dtor'	match	
+100015fe	-	match	
 10001659	FSBasicFile::~FSBasicFile	match	
 10001682	FSBasicFile::operator=	match	
 10001722	FSFileSpec::operator struct _iobuf *	match	
@@ -69,7 +70,7 @@
 10001805	TSLockable::WriteLock	match	
 1000180d	TSLockable::WriteUnlock	match	
 10001815	TSLockable::TSLockable	match	
-1000182a	TSLockable::`vector deleting dtor'	match	
+1000182a	-	match	
 10001891	TSThread::IsTerminated	match	
 100018a3	TSThread::LockMessageQueue	match	
 100018aa	TSThread::UnlockMessageQueue	match	
@@ -136,7 +137,7 @@
 100021cc	URandomIntegers::URandomIntegers	match	
 100021ea	U2DFractal::GetValue	match	
 100021fe	U2DFractal::U2DFractal	match	
-10002219	U2DFractal::`vector deleting dtor'	match	
+10002219	-	match	
 10002273	GE2DPoint::GE2DPoint	match	
 10002285	U2DSparseArrayPointContainerNode::U2DSparseArrayPointContainerNode	match	
 1000228f	U2DSparseArrayPointContainerNode::Add	match	
@@ -162,7 +163,7 @@
 10002436	U2DSparseArrayPointContainer::~U2DSparseArrayPointContainer	match	
 1000244e	GEFont::GetOSFont	match	
 10002452	U2DSparseArrayPointContainer::U2DSparseArrayPointContainer	match	
-1000247f	U2DSparseArrayPointContainer::`vector deleting dtor'	match	
+1000247f	-	match	
 10002502	UReferenceCounter::Reference	match	
 10002506	UReferenceCounter::Dereference	match	
 10002516	UReferenceCounter::UReferenceCounter	match	
@@ -198,7 +199,7 @@
 1000275a	URegistry::URegistry	match	
 10002763	URegistry::~URegistry	match	
 1000276a	URegistry::URegistry	match	
-10002775	URegistry::`vector deleting dtor'	match	
+10002775	-	match	
 100027c4	UResourceFile::GetLanguage	match	
 100027c9	UResourceFile::UResourceFile	match	
 100027ec	UResourceFile::operator=	match	
@@ -257,7 +258,7 @@
 1000305c	GETexture::SetIsPromoted	match	
 10003066	GETexture::GETexture	match	
 10003108	GETexture::operator=	match	
-1000319e	GETexture::`vector deleting dtor'	match	
+1000319e	-	match	
 100031f9	GE2DVertex::GE2DVertex	match	
 1000322d	GE2DVertex::GE2DVertex	match	
 10003274	GE2DVertex::operator=	match	
@@ -265,7 +266,7 @@
 100032ee	GE3DPlane::GE3DPlane	match	
 10003325	GE3DLine::GE3DLine	match	
 1000334b	GEVertexArray::GEVertexArray	match	
-10003356	GEVertexArray::`vector deleting dtor'	match	
+10003356	-	match	
 100033ad	GEBitmap::GetColorPerVertex	match	
 100033ec	GEBitmap::GetHeight	match	
 100033f3	GEBitmap::GetLocation	match	
@@ -331,7 +332,7 @@
 10003f8a	GEFont::SetFontBitmap	match	
 10003f97	GEFont::GEFont	match	
 10003fe8	GEFont::operator=	match	
-1000402d	GEFont::`vector deleting dtor'	match	
+1000402d	-	match	
 10004089	GELight::GELight	match	
 10004102	GELight::operator=	match	
 10004169	GELight::GetAttenuation2	match	
@@ -405,9 +406,9 @@
 100048ee	GEPolygon::GEPolygon	match	
 1000494b	GEPolygon::operator=	match	
 10004a11	GEPolygonArray::GEPolygonArray	match	
-10004a1c	GEPolygonArray::`vector deleting dtor'	match	
+10004a1c	-	match	
 10004a73	GEVector::GEVector	match	
-10004a84	ESProfile::~ESProfile	match	
+10004a84	-	match	
 10004a85	GETransformation::Apply	match	
 10004ab4	GETransformation::Apply	match	
 10004b0e	GETransformation::Apply	match	
@@ -478,7 +479,7 @@
 1000520d	GEModel::SetParentModel	match	
 1000521a	GEModel::GEModel	match	
 1000547d	GEModel::operator=	match	
-100056d1	GEModel::`vector deleting dtor'	match	
+100056d1	-	match	
 10005732	GELODPolygon::GetVertex	match	
 1000573c	GELODPolygon::HasVertex	match	
 10005758	GELODPolygon::GELODPolygon	match	
@@ -528,7 +529,7 @@
 10005c43	GEScreen::GetInstance	match	
 10005c49	GEScreen::SetInstance	match	
 10005c53	GEScreen::GEScreen	match	
-10005c6e	GEScreen::`vector deleting dtor'	match	
+10005c6e	-	match	
 10005cc0	GEViewport::DenormalizeOrthographicPoint	match	
 10005cd6	GEViewport::DenormalizePerspectivePoint	match	
 10005d0f	GEViewport::GetAspectRatioMultiplier	match	
@@ -661,7 +662,7 @@
 10007193	GERasterizer::AddToDrawnPolyCount	match	
 100071aa	GERasterizer::GERasterizer	match	
 10007235	GERasterizer::operator=	match	
-100072c8	GERasterizer::`vector deleting dtor'	match	
+100072c8	-	match	
 10007323	GERhombus::operator=	match	
 10007359	GERhombus::GetColorPerVertex	match	
 10007394	GERhombus::GetLocationPerVertex	match	
@@ -690,29 +691,29 @@
 1000792e	ISEntity::ISEntity	match	
 10007937	ISEntity::~ISEntity	match	
 1000793e	ISEntity::ISEntity	match	
-10007949	ISEntity::`vector deleting dtor'	match	
+10007949	-	match	
 10007998	ISDevice::GetCount	match	
 100079b0	ISDevice::ISDevice	match	
 100079d5	ISDevice::operator=	match	
-100079f4	ISDevice::`vector deleting dtor'	match	
+100079f4	-	match	
 10007a4e	ISKeyboard::ComputeModifierState	match	
 10007a9a	ISKeyboard::GetShouldUpdate	match	
 10007ab2	ISKeyboard::ISKeyboard	match	
 10007b41	ISKeyboard::operator=	match	
-10007bed	ISKeyboard::`vector deleting dtor'	match	
+10007bed	-	match	
 10007c4c	ISMouse::GetShouldUpdate	match	
 10007c88	ISMouse::SetUseBufferedMovement	match	
 10007c92	GEText::GetAlignment	match	
 10007c96	ISMouse::ISMouse	match	
 10007d1d	ISMouse::operator=	match	
-10007dbe	ISMouse::`vector deleting dtor'	match	
+10007dbe	-	match	
 10007e1a	ISKey::GetValue	match	
 10007e2c	ISKey::JustPressed	match	
 10007e3a	ISKey::JustUnpressed	match	
 10007e48	ISKey::JustPressedAmount	match	
 10007e7f	ISKey::JustUnpressedAmount	match	
 10007eb6	ISKey::ISKey	match	
-10007ef5	ISKey::`vector deleting dtor'	match	
+10007ef5	-	match	
 10007f4f	ISExtendedKey::GetNormalizedValue	match	
 10007f6b	ISExtendedKey::GetValue	match	
 10007f87	ISExtendedKey::JustDoublePressed	match	
@@ -722,7 +723,7 @@
 10008005	ISExtendedKey::JustUnpressedAmount	match	
 10008011	ISExtendedKey::ISExtendedKey	match	
 10008056	ISExtendedKey::operator=	match	
-1000808f	ISExtendedKey::`vector deleting dtor'	match	
+1000808f	-	match	
 100080ea	FSMemoryFile::GetFirstFile	match	
 100080f0	ISMouseAxis::GetNormalizedValue	match	
 100080fa	ISMouseAxis::GetValue	match	
@@ -731,7 +732,7 @@
 10008106	FSMemoryFile::GetFirstFile	match	
 1000810c	ISMouseAxis::ISMouseAxis	match	
 1000813f	ISMouseAxis::operator=	match	
-10008166	ISMouseAxis::`vector deleting dtor'	match	
+10008166	-	match	
 100081c1	ISKey::GetNormalizedValue	match	
 100081d0	ISMouseButton::GetValue	match	
 100081e0	ISKey::JustDoublePressed	match	
@@ -739,7 +740,7 @@
 10008216	ISMouseButton::JustUnpressedAmount	match	
 10008248	ISMouseButton::ISMouseButton	match	
 10008287	ISKey::operator=	match	
-100082ba	ISMouseButton::`vector deleting dtor'	match	
+100082ba	-	match	
 10008314	NEProtocol::EnumerateNetworkAdapters	match	
 1000831f	NEProtocol::GetClientAddress	match	
 10008334	NEProtocol::GetConfiguration	match	
@@ -1112,7 +1113,7 @@
 1000bc15	SESMInstanceNode::SESMInstanceNode	match	
 1000bc27	SESMInstanceNode::Dereference	match	
 1000bc37	SESMInstanceNode::DeleteThis	match	
-1000bc3c	SESMInstanceNode::`vector deleting dtor'	match	
+1000bc3c	-	match	
 1000bc97	SESoundManager::GetIsMuted	match	
 1000bc9e	SESoundManager::GetMasterVolume	match	
 1000bca7	SESoundManager::GetAvailableChannels	match	
@@ -1585,18 +1586,18 @@
 10015414	UIListBox<UWideString>::ProcessUp	match	
 10015471	UIListBox<UWideString>::TabbedFrom	match	
 10015499	UIListBox<UWideString>::CheckScrollBar	match	
-1001568f	GEPolygonGroup::GetPolygonCount	match	
+1001568f	-	match	
 10019b0d	UIListBox<UWideString>::InsertLine	match	
-1001a33c	UList<GELODVertex *>::Clear	match	
-1001a361	UList<GELODPolygon *>::Clear	match	
-1001a386	UList<GELODMetaVertex *>::Clear	match	
-1001b353	UList<GELODVertex *>::Remove	match	
-1001b38d	UList<GELODPolygon *>::Remove	match	
-1001b3c7	UList<GELODMetaVertex *>::Remove	match	
-1001b982	UMemoryPool<UListNode<GELODMetaVertex *>>::`scalar deleting dtor'	match	
-1001b9f1	UMemoryPool<UListNode<GELODPolygon *>>::`scalar deleting dtor'	match	
-1001ba38	UMemoryPool<UListNode<GELODVertex *>>::`scalar deleting dtor'	match	
-1001badc	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode>>::`scalar deleting dtor'	match	
+1001a33c	-	match	
+1001a361	-	match	
+1001a386	-	match	
+1001b353	-	match	
+1001b38d	-	match	
+1001b3c7	-	match	
+1001b982	UMemoryPool<UListNode<GELODMetaVertex *> >::`scalar deleting dtor'	match	
+1001b9f1	UMemoryPool<UListNode<GELODPolygon *> >::`scalar deleting dtor'	match	
+1001ba38	UMemoryPool<UListNode<GELODVertex *> >::`scalar deleting dtor'	match	
+1001badc	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode> >::`scalar deleting dtor'	match	
 1001bf13	ESBeginRecording	match	
 1001bfee	ESDebugOut	match	
 1001c03c	ESEndRecording	match	
@@ -1604,10 +1605,10 @@
 1001c098	ESInitialize	match	
 1001c0e3	ESQuietVerify	match	
 1001c10c	ESRecordNativeError	match	
-1001c11a	IsShown	equiv	
-1001c3c0	ShutdownErrorSystem	match	
+1001c11a	-	equiv	
+1001c3c0	-	match	
 1001c43e	ESVerify	match	
-1001c483	Abort	match	
+1001c483	-	match	
 1001c4e9	ESCallerLog::ESCallerLog	match	
 1001c53c	ESCallerLog::~ESCallerLog	match	
 1001c557	ESCallerLog::RecordCaller	match	
@@ -1914,7 +1915,7 @@
 100293cc	GEModel::OptimizeMemoryCoherency	equiv	
 10029b9b	GEModel::OptimizeVertexCaching	equiv	
 1002a974	GEModel::ConvertLegacyModel	equiv	
-1002c18b	UString::`vector deleting dtor'	match	
+1002c18b	-	match	
 1002c248	GEModel::LoadLegacyVersion	match	
 1002c365	GEModel::LoadLegacyCountsChunk	match	
 1002c634	GEModel::LoadLegacyFrameChunk	match	
@@ -1958,9 +1959,9 @@
 1002fdd2	GELODMetaVertex::ComputeMetaVertexAdjacencyInfo	match	
 1002fe60	GELODMetaVertex::GetIsOnBorder	match	
 1002feeb	GELODMetaVertex::GetMinEdgeToCollapse	match	
-1002ff58	UList<GELODPolygon *>::InsertFirst	match	
-1002ff8c	UList<GELODVertex *>::InsertFirst	match	
-1002ffc0	UList<GELODMetaVertex *>::InsertFirst	match	
+1002ff58	-	match	
+1002ff8c	-	match	
+1002ffc0	-	match	
 10030321	GEModel::Save	match	
 10030434	GEModel::SaveHeaderChunk	match	
 1003048a	GEModel::SaveCountsChunk	match	
@@ -2057,9 +2058,9 @@
 10035d26	GERasterizer::SetWaitForVSync	match	
 10035d3d	GERasterizer::SetZBuffer	match	
 10035d54	GERasterizer::SetZCompare	match	
-10035db7	GERasterizer::Screen::Screen	match	
-10035e73	GERFogAttributes::GERFogAttributes	match	
-10035e9c	GERasterizer::Screen::~Screen	match	
+10035db7	-	match	
+10035e73	-	match	
+10035e9c	-	match	
 10035ff4	GERectangle::And	match	
 1003606f	GERectangle::And	match	
 10036103	GERectangle::Load	match	
@@ -2092,18 +2093,18 @@
 100393c1	GETerrainMesh::CreateNewEdgeVertex	match	
 1003943a	GETerrainMesh::DefineNewEdgePolygon	match	
 100394a8	GETerrainMesh::GenerateBackEdgePolygons	match	
-10039743	IsBackEdgeInView	match	
-1003981c	IsLineInView	equiv	
+10039743	-	match	
+1003981c	-	equiv	
 10039900	GETerrainMesh::GenerateCornerBackLeftPolygons	match	
 10039d87	GETerrainMesh::GenerateCornerBackRightPolygons	match	
 1003a22a	GETerrainMesh::GenerateCornerFrontLeftPolygons	match	
 1003a6b0	GETerrainMesh::GenerateCornerFrontRightPolygons	match	
 1003ab3a	GETerrainMesh::GenerateFrontEdgePolygons	match	
-1003add5	IsFrontEdgeInView	match	
+1003add5	-	match	
 1003aeae	GETerrainMesh::GenerateLeftEdgePolygons	match	
-1003b138	IsLeftEdgeInView	match	
+1003b138	-	match	
 1003b210	GETerrainMesh::GenerateRightEdgePolygons	match	
-1003b4ab	IsRightEdgeInView	match	
+1003b4ab	-	match	
 1003b584	GETerrainMesh::GetMeshNormal	equiv	
 1003b6ac	GETerrainMesh::GetMeshZ	equiv	
 1003b79e	GETerrainMesh::GetClosestTile	match	
@@ -2125,44 +2126,44 @@
 1003cd4d	GETerrainMesh::UpdateVisibleTerrain	equiv	
 1003f4dd	GETerrainMesh::Load	equiv	
 1003f757	GETerrainMesh::Save	equiv	
-1003fab2	U2DConvexHull<float>::`scalar deleting dtor'	match	
-1003fd94	U2DPolygon<float>::U2DPolygon<float>	match	
-10040486	U2DPolygon<float>::VirtualAt12	match	
-100404a1	U2DPolygon<float>::GetProjectedPoint	match	
-10040588	U2DPolygon<float>::GetClosestPoint	equiv	
-10040b80	U2DPolygon<float>::GetClosestPoints	equiv	
-10040e14	U2DPolygon<float>::GetClosestVertex	match	
-10040ee4	U2DPolygon<float>::GetClosestVertexIndex	match	
-10040f6f	U2DPolygon<float>::Load	match	
-10040fd5	U2DPolygon<float>::Save	match	
-10041048	U2DPolygon<float>::Contains	match	
-10041246	U2DPolygon<float>::ComputeCenter	match	
-100412a0	U2DPolygon<float>::MakeConvex	match	
-100412e9	U2DConvexHull<float>::ComputeArea	match	
-100413ec	U2DConvexHull<float>::SetPoints	equiv	
-1004156e	U2DConvexHull<float>::GetTileRows	equiv	
-10041642	U2DConvexHull<float>::AddTileRows	match	
-10041861	U2DConvexHull<float>::Load	match	
-1004186d	U2DConvexHull<float>::Validate	equiv	
-1004196b	U2DConvexHull<float>::Save	match	
-10041977	U2DConvexHull<float>::Contains	match	
-10041acb	U2DPoint<float>::FUN_004120d7	match	
-10041af6	U2DPoint<float>::DistanceToSquared	match	
-10041c2b	U2DConvexHull<float>::Clear	match	
-10041c5b	U2DPolygon<float>::GetPointCount	match	
-10041cbe	U2DPoint<float>::GetSide	match	
-1004209c	U2DPoint<float>::Load	match	
-100420d0	U2DPoint<float>::Save	match	
-10042104	U2DRectangle<float>::Load	match	
-10042156	U2DRectangle<float>::Save	match	
-100421a8	U2DGrahamsAlgorithm<float>::Compute	match	
-100422cd	U2DPolygon<float>::SortPoints	match	
-10042491	U2DGrahamsAlgorithm<float>::IsBefore::IsBefore	match	
-10042881	U2DGrahamsAlgorithm<float>::MoveLowestToFront	match	
-100428f3	U2DGrahamsAlgorithm<float>::RemoveMarked	match	
-100429de	U2DGrahamsAlgorithm<float>::Scan	equiv	
-10043012	U2DPoint<float>::operator<	match	
-10043e98	U2DGrahamsAlgorithm<float>::IsBefore::IsNearer	match	
+1003fab2	-	match	
+1003fd94	-	match	
+10040486	-	match	
+100404a1	-	match	
+10040588	-	equiv	
+10040b80	-	equiv	
+10040e14	-	match	
+10040ee4	-	match	
+10040f6f	-	match	
+10040fd5	-	match	
+10041048	-	match	
+10041246	-	match	
+100412a0	-	match	
+100412e9	-	match	
+100413ec	-	equiv	
+1004156e	-	equiv	
+10041642	-	match	
+10041861	-	match	
+1004186d	-	equiv	
+1004196b	-	match	
+10041977	-	match	
+10041acb	-	match	
+10041af6	-	match	
+10041c2b	-	match	
+10041c5b	-	match	
+10041cbe	-	match	
+1004209c	-	match	
+100420d0	-	match	
+10042104	-	match	
+10042156	-	match	
+100421a8	-	match	
+100422cd	-	match	
+10042491	-	match	
+10042881	-	match	
+100428f3	-	match	
+100429de	-	equiv	
+10043012	-	match	
+10043e98	-	match	
 100446f4	GEText::ComputeTextExtent	match	
 100447ec	GETexture::GETexture	match	
 10044868	GETexture::GETexture	match	
@@ -2228,8 +2229,8 @@
 10047502	GETransformation::Verify	match	
 10047505	GETransformation::ZeroOrientation	match	
 10047546	GETransformation::ZeroOrientation	match	
-1004770e	GEVector::QuantizedVectorArray::QuantizedVectorArray	match	
-10047b01	GEVector::QuantizedVectorArray::~QuantizedVectorArray	match	
+1004770e	-	match	
+10047b01	-	match	
 10047b6c	GEVector::GetQuantizedVersion	match	
 100483cd	GE3DPoint::Load	match	
 10048410	GEVector::LoadQuantizedIndex	match	
@@ -2265,7 +2266,7 @@
 1004a569	GEUnpackAlpha	match	
 1004a60f	ISInitialize	equiv	
 1004a7f9	ISSetDoublePressTimeDelta	match	
-1004a803	ISShutdown	match	
+1004a803	-	match	
 1004a8c6	ISDevice::ISDevice	match	
 1004a8f9	ISDevice::~ISDevice	match	
 1004a907	ISDevice::GetDevice	match	
@@ -2388,31 +2389,31 @@
 1004ef71	NEMXferStatus::ExportMessage	match	
 1004f00f	NEMXferStatus::ImportMessage	match	
 1004f084	NEMAddPlayer::IsResponse	match	
-1004f0b5	NEMessageManager::NEMessageManager	match	
-1004f1a5	NEMessageManager::~NEMessageManager	match	
-1004f277	NEMessageManager::AbortXfer	match	
-1004f30b	NEMessageManager::QueueXfer	match	
-1004f3a9	NEMessageManager::GetSlowestPhysicsTickTime	match	
-1004f3ec	NEMessageManager::GetSlowestResponseTime	match	
-1004f42a	NEMessageManager::GetLowestCTProcessed	match	
-1004f46a	NEMessageManager::FindMessage	match	
-1004f4b1	NEMessageManager::GetSlowestResponder	match	
-1004f4f4	NEMessageManager::ProcessLocally	match	
-1004f609	NEMessageManager::LogResponse	match	
-1004f6a9	NEMessageManager::LogTimes	match	
-1004f786	NEMessageManager::CountUnanswered	match	
-1004f7e2	NEMessageManager::ProcessXfers	match	
-1004fd49	NEMessageManager::RegisterSlot	equiv	
-1004fe4d	NEMessageManager::Resend	match	
-1004feae	NEMessageManager::SendToAll	match	
-1004ff6b	NEMessageManager::SendTo	match	
-10050013	NEMessageManager::SendToAllAndWait	match	
-10050086	NEMessageManager::SetLowestCTs	match	
-100500be	NEMessageManager::Store	match	
-100501dd	NEMessageManager::UnregisterSlot	match	
-1005029e	NEMessageManager::GetFirstUnanswered	match	
-100502e9	NEMessageManager::GetNextUnanswered	match	
-10050924	NEXferFile::NEXferFile	match	
+1004f0b5	-	match	
+1004f1a5	-	match	
+1004f277	-	match	
+1004f30b	-	match	
+1004f3a9	-	match	
+1004f3ec	-	match	
+1004f42a	-	match	
+1004f46a	-	match	
+1004f4b1	-	match	
+1004f4f4	-	match	
+1004f609	-	match	
+1004f6a9	-	match	
+1004f786	-	match	
+1004f7e2	-	match	
+1004fd49	-	equiv	
+1004fe4d	-	match	
+1004feae	-	match	
+1004ff6b	-	match	
+10050013	-	match	
+10050086	-	match	
+100500be	-	match	
+100501dd	-	match	
+1005029e	-	match	
+100502e9	-	match	
+10050924	-	match	
 100509af	NEProtocol::NEProtocol	match	
 10050db6	NEProtocol::~NEProtocol	match	
 10050e33	NEProtocol::Accept	match	
@@ -2524,12 +2525,12 @@
 1005581d	NESynchronousServer::Main	match	
 10055d2e	NESynchronousServer::Send	equiv	
 10055f09	NESynchronousServer::Xfer	match	
-10056f43	NECDIServer::NECDIServer	match	
+10056f43	-	match	
 10057347	NETimestampedMessage::NETimestampedMessage	match	
 10057393	NETimestampedMessage::ExportMessage	match	
 10057430	NETimestampedMessage::ImportMessage	match	
 10057488	NEInitialize	match	
-1005752d	NEShutdown	match	
+1005752d	-	match	
 100575a8	PIMModule::PIMModule	match	
 100575c8	PIMModule::~PIMModule	match	
 100575d2	PIMModule::GetModule	match	
@@ -2577,7 +2578,7 @@
 10059d8f	SEScore::CreateSecondaryScores	equiv	
 10059e60	SEScore::GetRepeatCount	match	
 10059e7e	SEScore::SetRepeatCount	match	
-10059e8e	std::vector<SEScore * >::push_back	match	
+10059e8e	-	match	
 10059eff	SESMInstanceNode::SESMInstanceNode	match	
 10059f20	SESMInstanceNode::Clear	match	
 10059f4d	SESMInstanceNode::LastDereference	match	
@@ -2658,15 +2659,15 @@
 1005ccfa	SESoundManager::Unload	equiv	
 1005cff8	SESoundManager::UpdateOneShotSounds	match	
 1005d059	UMemoryPool<SESMInstanceNode>::UMemoryPool<SESMInstanceNode>	match	
-1005da2e	std::sort	match	
-1005de3f	SESMPriorityOrder::operator()	match	
-1005e288	UMemoryPool<SESMInstanceNode>::`scalar deleting dtor'	match	
+1005da2e	-	match	
+1005de3f	-	match	
+1005e288	-	match	
 1005e328	SEInitialize	match	
-1005e354	InitializeCDs	match	
-1005e59a	InitializeMixers	match	
-1005e631	SEShutdown	match	
+1005e354	-	match	
+1005e59a	-	match	
+1005e631	-	match	
 1005e6c4	TSInitialize	match	
-1005e73f	ShutdownThreads	match	
+1005e73f	-	match	
 1005e750	TMGetTime	match	
 1005e789	TMGetMicroTime	match	
 1005e7bb	TMGetTimeOfDay	match	
@@ -2760,7 +2761,7 @@
 1006039d	U2DSparseArrayPointContainer::Remove	match	
 10060419	U2DSparseArrayPointContainer::SetPoolSize	match	
 10060443	U2DSparseArrayPointContainer::operator[]	match	
-10060d33	UMemoryPool<UListNode<UListNode<U2DSparseArrayPointContainerNode>>>::`scalar deleting dtor'	match	
+10060d33	UMemoryPool<UListNode<UListNode<U2DSparseArrayPointContainerNode> > >::`scalar deleting dtor'	match	
 10060f5f	U2DSparseArrayPointContainerNode::operator==	match	
 100611cd	UDataCompression::UDataCompression	match	
 100611f7	UDataCompression::~UDataCompression	match	
@@ -2768,10 +2769,10 @@
 1006131d	UDataCompression::Decompress	match	
 100613a8	UDataCompression::GetDecompressedSize	match	
 100613e3	UDataCompression::GetIsCompressed	match	
-1006140c	ReadSource	match	
-10061461	WriteDestination	match	
-10061493	Encrypt	match	
-100614d0	Decrypt	match	
+1006140c	-	match	
+10061461	-	match	
+10061493	-	match	
+100614d0	-	match	
 1006151a	UEEncryptAuthorizationCode	match	
 100615e1	UEDecryptAuthorizationCode	match	
 1006165d	UEEncryptExpiration	match	
@@ -2782,7 +2783,7 @@
 10061ea3	UEDecryptUString	match	
 100620cf	UGraphSeries::UGraphSeries	match	
 1006210e	UGraphSeries::AddDataPoint	match	
-1006218c	UUGraphSeriesDataPointSorter::`scalar deleting dtor'	match	
+1006218c	-	match	
 100621a9	UGraphSeries::ClearAllDataPoints	match	
 100621c5	UGraphSeries::GetDataPoint	match	
 100621d2	UGraphSeries::RemoveDataPoint	match	
@@ -2792,14 +2793,14 @@
 10062353	UGraph::AddSeries	match	
 10062392	UGraph::ClearAllSeries	match	
 100623ae	UGraph::CombineGraph	match	
-100625e6	GetValueAt	match	
+100625e6	-	match	
 1006267e	UGraph::GetSeries	match	
 10062690	UGraph::PruneGraph	match	
 10062892	UGraph::RemoveSeries	match	
 100628c8	UGraph::SetIsSeriesEnabled	match	
 100628e0	UGraph::RecomputeMinMaxValues	match	
 10062930	UGraph::operator=	match	
-100632b7	UUGraphSeriesDataPointSorter::UUGraphSeriesDataPointSorter	match	
+100632b7	-	match	
 10063987	UIBackground::UIBackground	match	
 100639e2	UIBackground::~UIBackground	match	
 100639e9	UIBackground::Close	match	
@@ -2990,7 +2991,7 @@
 1006c7ee	UIEditBox::GetLocationFromIndex	match	
 1006c98a	UIEditBox::GetSelectedText	equiv	
 1006c9fb	UIEditBox::GetSelectedTextRectangle	match	
-1006cb19	_tcsnextc	match	
+1006cb19	-	match	
 1006cb3f	UIEditBox::GetText	match	
 1006cc71	UIEditBox::IncrementCaretPos	match	
 1006cdca	UIEditBox::Paste	match	
@@ -3305,7 +3306,7 @@
 1007b899	UITBTiledBackground::~UITBTiledBackground	match	
 1007b8a4	UITBTiledBackground::DrawBackground	match	
 1007b966	UITextLabel::UITextLabel	match	
-1007bc59	UWideString::`vector deleting dtor'	match	
+1007bc59	-	match	
 1007bcb3	UITextLabel::~UITextLabel	match	
 1007bd71	UITextLabel::AppendText	match	
 1007bd7f	UITextLabel::ChangeFont	match	
@@ -3372,8 +3373,8 @@
 1007f136	URegistry::GetRegistryValue	match	
 1007f252	URegistry::SetRegistryValue	match	
 1007f389	URegistry::SetRegistryValue	match	
-1007f49c	GetFirstLanguage	match	
-1007f4ab	GetFirstTable	match	
+1007f49c	-	match	
+1007f4ab	-	match	
 1007f4e3	UResourceFile::UResourceFile	match	
 1007f604	UResourceFile::UResourceFile	match	
 1007f61a	UResourceFile::~UResourceFile	match	
@@ -3381,7 +3382,7 @@
 1007f804	UICreateMultilineTextFromString	match	
 1007f894	UIGetStringCutOffIndex	match	
 1007fa35	UIInitialize	match	
-1007fa4d	UITerminate	match	
+1007fa4d	-	match	
 1007fa52	operator+	match	
 1007faa0	operator+	match	
 1007faf3	operator==	match	
@@ -3466,5 +3467,5 @@
 100813f6	UWideString::Load	match	
 100814b1	UWideString::Save	match	
 1008150c	UWideString::Tokenize	match	
-10084273	ShutdownPlugins	match	
-100883e6	ESDumpStack	match	
+10084273	-	match	
+100883e6	-	match	

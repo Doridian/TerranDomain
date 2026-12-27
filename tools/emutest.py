@@ -1829,6 +1829,10 @@ def work(a: int, job: Job) -> Answer:
             found = p.search(job.search, job.seed, start=job.inputs.get(a, []))
         else:       # and as the graphics thread has the FPU
             found = replay(p, job.inputs.get(a, []), 24) or replay(p, job.inputs.get(a, []), 53)
+        if not p.runs and not found:
+            why = "no run of the search came to anything" if job.search else \
+                f"no input is kept in tests/{MOD.name}/emulated/: --search SECONDS --keep finds some"
+            return Answer(a, False, f"NO PROOF  {a:08x}  {name}  ({why})", [])
         taken = [f"{len(p.covered & e)}/{len(e)}" for e in p.all_edges]
         ends = ", ".join(f"{n} {how}" for how, n in p.ends.most_common(3))
         out.append(f"{'DIFFER' if found else 'agree':>8}  {a:08x}  {name}  ({p.runs} runs: {ends}; branches {taken[0]}, ours {taken[1]})"

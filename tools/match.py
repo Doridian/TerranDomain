@@ -104,6 +104,7 @@ def world(mod: modules.Module) -> str:
     h = hashlib.sha256()
     for p in [mod.path, ROOT / "config" / "modules.tsv", *sorted((ROOT / "tools").glob("*.py")),
               *sorted(p for p in mod.config.glob("*.tsv") if p.name not in NOT_READ),
+              *sorted(mod.config.glob("instances/*.tsv")),
               *sorted((ROOT / "build" / "map" / mod.name).glob("*.tsv"))]:
         h.update(f"{p.name}\0".encode() + p.read_bytes() + b"\0")
     return h.hexdigest()

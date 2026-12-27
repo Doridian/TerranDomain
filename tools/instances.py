@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Names for the original's copies of our helpers, for config/<module>/instances.tsv (make instances).
+"""Names for the original's copies of our helpers, for config/<module>/instances/ (make instances).
 
   tools/instances.py            after a whole make match: what it would add
   tools/instances.py --write    adds it
@@ -13,7 +13,7 @@ Then make match again: a name lets more callers be told apart, and what they cal
 differs there now was paired wrongly (more often one of --guessed): take it out. A few rounds name them all.
 
 Left without a row are functions with more than MOST types (vector::begin), which every new file would have to
-add to, and those that the original has twice. A comment in instances.tsv that starts with an address keeps
+add to, and those that the original has twice. A comment there that starts with an address keeps
 that one without a row, for the reason it gives.
 """
 from __future__ import annotations
@@ -25,6 +25,7 @@ import re
 import struct
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit  # noqa: E402
@@ -87,8 +88,8 @@ def main() -> None:
     found.run()
     rows = {s.address: s for s in symbols.load()}
     taken = {s.name for s in rows.values()}
-    left = {int(a, 16) for a in re.findall(r"^# ([0-9a-f]{8}) ", symbols.INSTANCES.read_text(), re.M)} \
-        if symbols.INSTANCES.exists() else set()
+    left = {int(a, 16) for path in symbols.tables() if path != symbols.SYMBOLS
+            for a in re.findall(r"^# ([0-9a-f]{8}) ", path.read_text(), re.M)}
     at: dict[int, dict[str, tuple[bool, str]]] = defaultdict(dict)
     for name, callers in found.called.items():
         if not named(name) or name in taken or name in found.placed:
@@ -117,10 +118,14 @@ def main() -> None:
         print(new[-1])
     print(f"instances: {len(new)} new, {sum(map(len, more.values()))} types for {len(more)} others")
     if args.write and (new or more):
-        for path in (symbols.SYMBOLS, symbols.INSTANCES):
+        into: dict[Path, list[str]] = defaultdict(list)
+        for line in new:
+            into[symbols.INSTANCES / f"{symbols.container(line.split('\t')[2])}.tsv"].append(line)
+        symbols.INSTANCES.mkdir(exist_ok=True)
+        for path in {*symbols.tables(), *into}:
             lines = path.read_text().splitlines() if path.exists() else HEAD.splitlines()
             lines = [folded(line, more[path.name, i]) if (path.name, i) in more else line for i, line in enumerate(lines, 1)]
-            path.write_text("\n".join(lines + (new if path == symbols.INSTANCES else [])) + "\n")
+            path.write_text("\n".join(lines + into[path]) + "\n")
         symbols.sort()
         symbols.check(fatal=True)
 

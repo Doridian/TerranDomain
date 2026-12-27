@@ -1,6 +1,8 @@
 # Functions of src/ee/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv (make difftest MOD=ee), or emulated (make emutest MOD=ee)
+0040115e	`vector dtor iterator'	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
+00401282	RTSRegion<EEEffect *>::`vector deleting dtor'	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
 00401c47	EEACalamity::FUN_00401c47	emulated	stack slots: x, y and isOnMap have changed places; otherwise the same instructions
 00402091	EEAFindGames::FUN_0040164c	emulated	registers: ebx is cleared before the test for an empty list in the original, which compares with 0; ours clears it at the test and compares with it
 00402bb8	EEAJoinOrHostAGame::FUN_0040164c	emulated	registers: while it hosts, ours keeps 1 in edi and this on the stack, the original pushes 1 each time and keeps this; three stack slots changed places, and the store of the ping comes three moves later
@@ -178,6 +180,7 @@
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
 0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
+00533680	std::vector<EETeam, std::allocator<EETeam> >::Tidy	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
 0056b47b	EESETSEScenarioComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
 0056e14f	Class_0056e14f::Class_0056e14f	read	the order of the arguments of the slider, and a flag for its rectangle that nothing reads
 00574037	EESETSETCreateAIMilitaryGroup::FUN_0057e942	emulated	registers: another of the imported functions is kept in edi
@@ -950,3 +953,4 @@
 00520d2e	EECheatCodes::FUN_00520d2e	tested	33 %: registers: the original reads the flight time anew before it's set, and has the loop's condition at its start only
 0052bfa4	EEUnitSet::FUN_0052bfa4	tested	order of blocks: the original has the code for what's in the set in the middle, behind that for sets with families
 0052c0a3	EEUnitSetManager::FUN_0052c0a3	tested	registers and the frame; the original calls begin and operator[] of the vectors for the last three of the links, ours are in line
+0066fda2	std::vector<EETeam, std::allocator<EETeam> >::Buy	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared

@@ -242,7 +242,7 @@ public:
     void FUN_005bbc04(S32 id, U32 object, S32 *costs);
     // whether a unit is of an epoch the player starts with or later. flags, a bit for each kind of media: none
     // that belongs to an upgrade of an epoch before
-    static bool FUN_005bbd39(EETechTree *tree, U32 object, U32 &flags);
+    static bool FUN_005bbd39(EETechTree *tree, S32 object, U32 &flags);
     // whether a technology's effect on a unit's media counts: none after it is of an epoch before the start
     static bool FUN_005bc011(EETechTree *tree, S32 id, S32 object, S32 effectType);
     void FUN_005bc3b1(S32 id);                      // tells the player that he has it
