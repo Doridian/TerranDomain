@@ -356,6 +356,7 @@ The solid ones. "Lit" have the units' light, the others none (white, or the fog'
 | `EEE3DShield` | a unit's shield | with the unit; its texture moves up and down | lit, blended, z; `mField_c0` seen after a hit, then less down to `mField_bc` | time, or the unit |
 | `EEE3DSmokeGenerator` | - | - | nothing: starts another effect nearby every `mField_84` ms | time, or the unit |
 | `EEE3DTeleport`, `EEE3DTimeWarp` | a unit that goes or comes | down or up over it | **not seen: writes only the depth**, and so hides what is drawn after it | time |
+| `EEE3DTracerBeam` | beams | from the unit's weapon to the other or a place, found anew each tick | added or blended; a model stretched to the way and as wide as `mField_b4` to `mField_b8`, its texture runs along it | time, or with its unit |
 | `EEE3DTracers` | shots | a line, at the row's speed | added, in the player's colour or with a texture | at its end |
 | `EEE3DShells` | shells | the same | lit, blended, fades in the second half | at its end |
 | `EEE3DWaterSplash` | a fall into water | stays | lit, blended, *from* to *to*, fades in the last tenth | time |
@@ -468,7 +469,7 @@ What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
 its choice of what is drawn with all the lists, screenshots, the
 render objects, loading of an `EEGraphicObject`, what is under the mouse, and of the effects the
-bases, `EEEDamagedEffect`, the marks for orders, all flat effects, 21 classes of the solid ones and `EEEffectManager`
+bases, `EEEDamagedEffect`, the marks for orders, all flat effects, 22 classes of the solid ones and `EEEffectManager`
 but for what makes effects. The rest, in
 parts of about 40 KB, has been read only as far as this page says:
 
@@ -476,7 +477,7 @@ parts of about 40 KB, has been read only as far as this page says:
 | --- | --- | --- | --- |
 | 2 | `004fae07`-`004fbdba`, `004fbf64` | 6 | what makes effects in `EEEffectManager`, and its `Load`: after the effects, whose constructors they need |
 | 4 | `004e3ea0`-`004e8704` | 17 | `EEE3DEarthquake`, `EEE3DFarm`, `EEE3DHurricane` |
-| 5 | `004ea68d`-`004f35a8` | 20 | `EEE3DLinearProjectile`, `EEE3DParticle`, `EEE3DParticleEmitter`, `EEE3DRain`, `EEE3DSnow`, `EEE3DSnowFlake`, `EEE3DStorm`, `EEE3DTracerBeam` |
+| 5 | `004ea68d`-`004f27e3` | 17 | `EEE3DLinearProjectile`, `EEE3DParticle`, `EEE3DParticleEmitter`, `EEE3DRain`, `EEE3DSnow`, `EEE3DSnowFlake`, `EEE3DStorm` |
 | 6 | `004f4701`-`004f7a5d` | 13 | `EEE3DVolcano`. `004f494b` alone is 8 KB |
 
 Not known: what reads the event that is set after each tick, whether a screenshot can be
