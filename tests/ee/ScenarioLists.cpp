@@ -1,15 +1,18 @@
 // The lists of a scenario, as its editor changes them: sorted by name, copied, moved, with new ones; and
-// the list of the effects that wait.
+// the list of the effects that wait. And what the editor writes about them when it saves the triggers alone.
 #include "Watch.h"
 
 #define private public
 #define protected public
+#include "../../src/lle/FSFileSpec.h"
+#include "../../src/lle/FileSystem.h"
 #include "../../src/ee/EEScenarioManager.h"
 #include "../../src/ee/EESMArea.h"
 #include "../../src/ee/EESMCondition.h"
 #include "../../src/ee/EESMEffect.h"
 #include "../../src/ee/EESMObject.h"
 #include "../../src/ee/EESMTrigger.h"
+#include "../../src/ee/EEUIEScenarioEditorEvents.h"
 #undef protected
 #undef private
 
@@ -234,5 +237,101 @@ DIFFTEST(EffectWaits, "EEScenarioManager::FUN_0059fe52")
             t.Put(manager->mPending[i].mIsDone);
         }
         Drop(manager->mPending);
+    }
+}
+
+// one of a list's places, or one behind its end
+static U32 Place(Test &t, U32 count, bool isGood)
+{
+    return !isGood && t.OneIn(8) ? count + t.Random(0, 3) : t.Random(0, count - 1);
+}
+
+// what refers to what, few enough that some are used by nothing
+static void Connect(Test &t)
+{
+    EEScenarioManager *manager = sScenario;
+    U32 areas = manager->mAreas.size(), objects = manager->mObjects.size();
+    U32 i;
+    S32 left;
+
+    for (i = 0; i < manager->mTriggers.size(); i++) {
+        EESMTrigger *trigger = manager->mTriggers[i];
+
+        if (t.OneIn(3))
+            MakeName(t, trigger->mUnknown18);
+        trigger->mIsEnabled = RandomBool(t);
+        trigger->mRepeats = RandomBool(t);
+        trigger->mHoldSeconds = t.OneIn(2) ? 0 : t.Random(1, 90);
+        for (left = t.Random(0, 3); left > 0; left--) {
+            EESMTConditionWrapper *part = new EESMTConditionWrapper;
+            part->mIsNegated = RandomBool(t);
+            part->mCondition = Place(t, manager->mConditions.size(), false);
+            part->mConnective = t.Random(0, 2);
+            trigger->mConditions.push_back(part);
+        }
+        for (left = t.Random(0, 3); left > 0; left--) {
+            EESMTEffectWrapper *part = new EESMTEffectWrapper;
+            part->mDelay = t.OneIn(2) ? 0 : t.Random(1, 90);
+            // for one that repeats the function takes for granted that they are there
+            part->mEffect = Place(t, manager->mEffects.size(), trigger->mRepeats);
+            part->mConnective = t.Random(0, 2);
+            trigger->mEffects.push_back(part);
+        }
+    }
+    for (i = 0; i < manager->mEffects.size(); i++) {
+        EESMEffect *effect = manager->mEffects[i];
+        U32 *references[] = { &effect->mObject124, &effect->mObject130, &effect->mObjectiveList, &effect->mObject,
+                              &effect->mObject168, &effect->mObject17c };
+        U32 *places[] = { &effect->mArea120, &effect->mArea12c, &effect->mArea164, &effect->mArea178 };
+
+        effect->mKind = t.Random(0, 3);
+        effect->mObjectAction = t.Random(9, 12);
+        effect->mPlayerAction = t.Random(4, 6);
+        for (left = 0; left < 6; left++)
+            *references[left] = t.OneIn(8) ? Place(t, objects, true) : 0;
+        for (left = 0; left < 4; left++)
+            *places[left] = t.OneIn(6) ? Place(t, areas, true) : 0;
+        for (left = t.OneIn(4) ? t.Random(1, 3) : 0; left > 0; left--)
+            effect->mObjects.push_back(Place(t, objects, true));
+    }
+    for (i = 0; i < objects; i++) {
+        EESMObject *object = manager->mObjects[i];
+
+        object->mAmongObject = t.OneIn(6) ? Place(t, objects, true) : 0;
+        object->mNearObject = t.OneIn(6) ? Place(t, objects, true) : 0;
+        object->mArea = t.OneIn(6) ? Place(t, areas, true) : 0;
+    }
+}
+
+DIFFTEST(TriggersAsText, "EEUIESaveScenarioTriggersOnly::ProcessEvent")
+{
+    S32 (EEUIESaveScenarioTriggersOnly::*save)(UIForm *, UIEntity *);
+    static U32 event[4];
+    char directory[MAX_PATH], path[MAX_PATH + 24];
+    static char text[0x10000];
+
+    t.Function(save);
+    strcpy(directory, t.EmptyDirectory());
+    gStartupDirectory = UString(directory);
+    gStartupVolume = UString("");
+    sprintf(path, "%sScenarioTriggers.txt", directory);
+    void *writes = Watch("save", "iip:v");
+    while (t.Case(300)) {
+        FILE *file;
+
+        MakeLists(t);
+        for (S32 i = 0; i < 8; i++)
+            sTable.Set(i, writes);
+        Connect(t);
+        EEWorld::DAT_00918300.mScenarioManager = sScenario;
+        t.Put((((EEUIESaveScenarioTriggersOnly *)event)->*save)(NULL, NULL));
+        file = fopen(path, "rb");
+        t.Put(file != NULL);
+        if (file != NULL) {
+            t.Put(text, fread(text, 1, sizeof(text), file));
+            fclose(file);
+            remove(path);
+        }
+        PutLists(t);
     }
 }

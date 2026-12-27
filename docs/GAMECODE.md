@@ -629,8 +629,9 @@ a ground loads it, in the thread below, and lets go of the last.
 | comma, full stop; the arrow | turns the ghost and what is selected, by the button of the mouse to one side or the other |
 | Delete, Shift+Delete | deletes the first that is selected, or all |
 
-A wall is two clicks, its ends; a gate goes onto a wall. Units that are aboard the selected one are in a list, with
-a button to take one out.
+A wall is two clicks, its ends; a gate goes onto a wall, and the ghost turns green where it can. A unit that is put down on
+a building with room for it goes inside. What is aboard the selected one is in a list, with a button to take
+one out.
 
 **The players' page** (`EESEPlayerScreen`) has five tabs. Three show a row for each player (`Class_00569046`) and
 one above them for all, which a button copies to everybody: what he starts with and his epochs; his name,
@@ -681,7 +682,8 @@ have costly effects.
 game's: deleting, moving, placing and turning units, walls and gates, painting, a new map, saving.
 For each action there would be a way back, `FUN_0056278e`, and the queues of the last 100 actions,
 "undo" and "redo" are all there (`EEUserInterface`, 0066226d and 00661984). But in every action
-that function is empty: **the original's undo takes an action off the list and changes nothing.**
+that function is empty: **the original's undo takes an action off the list and changes nothing.** Nor can
+anybody use it: the buttons for both (`EEUIFSEUndo`, `EEUIFSERedo`) are made, but never added to the form.
 
 **Painting.** The control (`EEUIFSEPaint`) makes one action when the button goes down. Moving adds a
 box of tiles for each tile on the way, as large as the brush, and posts the action again; the action
