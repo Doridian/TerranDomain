@@ -23,6 +23,8 @@ public:
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
 
+    float GetAge() const { return mAge; }                           // (our name)
+
 protected:
     float mAge;                                     // 54 0 to 1, the share of its time
     GE3DPoint mPoint;                               // 58 where it is

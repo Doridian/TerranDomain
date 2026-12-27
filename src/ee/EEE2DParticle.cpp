@@ -145,8 +145,8 @@ S32 EEE2DParticle::Slot30()
         mRoll = FUN_004f8c9c() * kTwoPi;
     SetRadius(mEffect->GetField_7c());
 
-    float middle = mEffect->mField_b0;
-    float spread = mEffect->mField_b4;
+    float middle = mEffect->GetField_b0();
+    float spread = mEffect->GetField_b4();
 
     mBrightness = FUN_004f8c48(middle - spread, spread + middle);
     mBrightness = mBrightness > 0.0f ? mBrightness : 0.0f;
@@ -188,16 +188,16 @@ S32 EEE2DParticle::FUN_004dde48()
         GEVector normal;
         GEVector wind = EEWorld::DAT_00918300.mWind;
         float seconds = tick * 0.001f;
-        float friction = -mEffect->mField_d4;
-        float fall = -mEffect->mField_c8;
+        float friction = -mEffect->GetField_d4();
+        float fall = -mEffect->GetField_c8();
 
         mVelocity.SetX(mVelocity.GetX() + friction * mVelocity.GetX() * seconds);
         mVelocity.SetY(mVelocity.GetY() + friction * mVelocity.GetY() * seconds);
         mVelocity.SetZ(mVelocity.GetZ() + (fall + friction * mVelocity.GetZ()) * seconds);
-        location.SetX(mLocation.GetX() + (mVelocity.GetX() * seconds + wind.GetX() * mEffect->mField_cc * seconds));
-        location.SetY(mLocation.GetY() + (mVelocity.GetY() * seconds + wind.GetY() * mEffect->mField_cc * seconds));
-        location.SetZ(mLocation.GetZ() + (mVelocity.GetZ() * seconds + mEffect->mField_b8 * seconds
-                                          + wind.GetZ() * mEffect->mField_cc * seconds));
+        location.SetX(mLocation.GetX() + (mVelocity.GetX() * seconds + wind.GetX() * mEffect->GetField_cc() * seconds));
+        location.SetY(mLocation.GetY() + (mVelocity.GetY() * seconds + wind.GetY() * mEffect->GetField_cc() * seconds));
+        location.SetZ(mLocation.GetZ() + (mVelocity.GetZ() * seconds + mEffect->GetField_b8() * seconds
+                                          + wind.GetZ() * mEffect->GetField_cc() * seconds));
         if (mEffect->mField_dd) {
             GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
             U32 y = UMFloorUnsigned(location.GetY());
@@ -211,7 +211,7 @@ S32 EEE2DParticle::FUN_004dde48()
                     if (normal.DotProduct(mVelocity) < 0.0f) {
                         location.SetZ(ground);
 
-                        float bounce = (-1.0f - mEffect->mField_d0) * normal.DotProduct(mVelocity) / normal.GetMagnitudeSquared();
+                        float bounce = (-1.0f - mEffect->GetField_d0()) * normal.DotProduct(mVelocity) / normal.GetMagnitudeSquared();
 
                         mVelocity.SetX(mVelocity.GetX() + normal.GetX() * bounce);
                         mVelocity.SetY(mVelocity.GetY() + normal.GetY() * bounce);
@@ -287,15 +287,15 @@ S32 EEE2DParticle::Slot18()
     if (mEffect->mField_dc) {
         float alphaReference = mEffect->GetAlphaReference();
 
-        FUN_004f8e65(mDrawnLocation, GEColor(mEffect->mField_c0, mEffect->mField_c4, mEffect->mField_c8), mRoll,
+        FUN_004f8e65(mDrawnLocation, GEColor(mEffect->GetField_c0(), mEffect->GetField_c4(), mEffect->GetField_c8()), mRoll,
                      mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mAge,
-                     (1.0f - mAge) * mEffect->mField_ac, mBrightness, alphaReference);
+                     (1.0f - mAge) * mEffect->GetField_ac(), mBrightness, alphaReference);
     } else {
         float alphaReference = mEffect->GetAlphaReference();
 
-        FUN_004f931c(mDrawnLocation, GEColor(mEffect->mField_c0, mEffect->mField_c4, mEffect->mField_c8), mRoll,
+        FUN_004f931c(mDrawnLocation, GEColor(mEffect->GetField_c0(), mEffect->GetField_c4(), mEffect->GetField_c8()), mRoll,
                      mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mAge,
-                     (1.0f - mAge) * mEffect->mField_ac, mBrightness, alphaReference);
+                     (1.0f - mAge) * mEffect->GetField_ac(), mBrightness, alphaReference);
     }
     return keseOK;
 }

@@ -25,6 +25,8 @@ public:
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
 
+    float GetDrawnAge() const { return mDrawnAge; }                 // (our name)
+
 private:
     EEGraphicObject *mGraphic;                      // 54 referenced
     float mAge;                                     // 58 0 to 1, the share of its time

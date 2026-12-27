@@ -51,11 +51,11 @@ EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *unit, EEUnit *target, EEGra
             U32 turret;
 
             turn.MakeIdentity();
-            if (graphic->FUN_004d2979(points->GetPoint(weapon)->mModel, turret) == keseOK)
-                turn.SetOrientationYPR(complexUnit->mUnknown204[turret], 0.0f, 0.0f);
+            if (graphic->FUN_004d2979(points->GetPoint(weapon)->GetModel(), turret) == keseOK)
+                turn.SetOrientationYPR(complexUnit->GetTurretAngle(turret), 0.0f, 0.0f);
             points->GetPoint(weapon)->FUN_004d4f4b(frame, transformation, turn, start);
         } else {
-            points->GetPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
+            points->GetConstPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
         }
         points->FUN_004daa16(targetTransformation, targetScale);
     } else {
@@ -95,11 +95,11 @@ EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *unit, const GE3DPoint &targ
             U32 turret;
 
             turn.MakeIdentity();
-            if (graphic->FUN_004d2979(points->GetPoint(weapon)->mModel, turret) == keseOK)
-                turn.SetOrientationYPR(complexUnit->mUnknown204[turret], 0.0f, 0.0f);
+            if (graphic->FUN_004d2979(points->GetPoint(weapon)->GetModel(), turret) == keseOK)
+                turn.SetOrientationYPR(complexUnit->GetTurretAngle(turret), 0.0f, 0.0f);
             points->GetPoint(weapon)->FUN_004d4f4b(frame, transformation, turn, start);
         } else {
-            points->GetPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
+            points->GetConstPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
         }
     } else {
         transformation.Apply(unit->FUN_006178fb()->mAttackPoint, start);
@@ -245,6 +245,7 @@ S32 EEE2DLinearProjectile::Slot4c()
 {
     S32 result = keseOK;
     GE3DPoint location;
+    float time = mTime;
     U32 frame = mFrame;
     U32 frameTime = mGraphic->mField_84[0];
     U32 frameCount = mGraphic->mFrameCounts[0];
@@ -252,15 +253,16 @@ S32 EEE2DLinearProjectile::Slot4c()
     mProgress += gPhysicsThread->GetTickTime() * mSpeed;
     if (mProgress <= 1.0f) {
         U32 newFrame = frame;
-        float time = gPhysicsThread->GetTickTime() + mTime;
 
-        if (time >= frameTime) {
-            newFrame = URound(time / frameTime);
-            time -= newFrame * frameTime;
+        float newTime = gPhysicsThread->GetTickTime() + time;
+
+        if (newTime >= frameTime) {
+            newFrame = URound(newTime / frameTime);
+            newTime -= newFrame * frameTime;
             newFrame = (newFrame + frame) % frameCount;
         }
         mFrame = newFrame;
-        mTime = time;
+        mTime = newTime;
         mPath.GetPointAt(mProgress, location);
         FUN_004d8e4f(location);
     } else {

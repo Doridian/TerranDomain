@@ -26,21 +26,22 @@ UString EEE2DWinterBreath::DAT_008d2320("EEE2DWinterBreath-Data");
 EEE2DWinterBreath::EEE2DWinterBreath(EEUnit *unit, EEGraphicEffect *effect)
     : EEEffect2D(NULL, effect, DAT_008d2668, kEffectWinterBreath, false)
 {
+    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
     GE3DPoint location;
     GETransformation transformation = unit->GetComplexUnit()->mModel.GetLocation();
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
     GEVector direction;
-    ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(complexUnit->mAnimation, kEffectWinterBreath);
+    ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(complexUnit->GetAnimation(), kEffectWinterBreath);
     float scale = unit->GetComplexUnit()->mModel.GetScale();
     U32 frame = complexUnit->mModel.GetFrame();
 
     mDuration = effect->mField_8c;
-    mSpeed = effect->mField_ac;
-    mSlowDown = effect->mField_b0;
-    mBrightness = effect->mField_b4;
+    mSpeed = effect->GetField_ac();
+    mSlowDown = effect->GetField_b0();
+    mBrightness = effect->GetField_b4();
     if (points != NULL) {
         points->FUN_004daa16(transformation, scale);
-        points->mPoints[0]->FUN_004d4ec4(frame, transformation, location);
+        points->GetPoint(0)->FUN_004d4ec4(frame, transformation, location);
     } else {
         mBrightness = 0.0f;
         mSpeed = 0.0f;
@@ -114,7 +115,7 @@ S32 EEE2DWinterBreath::Slot18()
     float opacity = 1.0f - ((1.0f - mBrightness) + share * mBrightness);
     float second = mDrawnTime - every;
     float third = mDrawnTime - every * 2;
-    float behind = -mEffect->mField_80;
+    float behind = -mEffect->GetField_80();
     float alphaReference = mEffect->GetAlphaReference();
 
     FUN_004f931c(location, color, mRoll, size, opacity, 1.0f, alphaReference);
@@ -229,12 +230,12 @@ S32 EEE2DWinterBreath::Slot4c()
 {
     S32 result = keseOK;
     GEVector wind = EEWorld::DAT_00918300.mWind;
+    GE3DPoint location;
     float tick = gPhysicsThread->GetTickTime();
     float speed = tick * mSpeed * 0.001f;
 
     mTime += tick;
     if (mTime <= mDuration) {
-        GE3DPoint location;
         float left = 1.0f - mTime / mSlowDown;
 
         if (left < 0.0f)

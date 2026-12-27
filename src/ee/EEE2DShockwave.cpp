@@ -57,6 +57,7 @@ S32 EEE2DShockwave::FUN_004f8512(List *lists)
 
 S32 EEE2DShockwave::Slot30()
 {
+    mPictures.begin(), mPictures.begin(), mPictures.begin();
     GE3DPoint location;
 
     if (mUnit != NULL) {
@@ -65,7 +66,7 @@ S32 EEE2DShockwave::Slot30()
         transformation = mUnit->GetComplexUnit()->mModel.GetLocation();
 
         EEComplexUnit *unit = mUnit->GetComplexUnit();
-        ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(unit->mAnimation, 4);
+        ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(unit->GetAnimation(), 4);
         float scale = unit->mModel.GetScale();
         U32 frame = unit->mModel.GetFrame();
 
@@ -104,12 +105,11 @@ S32 EEE2DShockwave::Slot18()
 
     U32 fog = DAT_00919794->GetFog(screen);
 
-    float share = 1.0f - mDrawnAge;
+    float power = 1.0f - mDrawnAge;
 
-    share *= share;
-    share *= share;
-    if (!mEffect->mField_dc)
-        share = 1.0f - share;
+    power *= power;
+
+    float share = mEffect->mField_dc ? power * power : 1.0f - power * power;
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
     DAT_00919794->SetBlending(kBlendOne, kBlendOne, screen);
     DAT_00919794->SetShadingColorSource(kShadingColorMaterial, screen);
@@ -121,22 +121,26 @@ S32 EEE2DShockwave::Slot18()
 
     float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
 
-    transformation.SetOrientationYPR(EEWorld::DAT_00918300.mUnknownc4, 0.0f, 0.0f);
-    transformation.SetX(mLocation.GetX());
-    transformation.SetY(mLocation.GetY());
-    transformation.SetZ(mLocation.GetZ());
+    transformation.SetOrientationYPR(EEWorld::DAT_00918300.GetUnknownc4(), 0.0f, 0.0f);
+    const GE3DPoint &point = mLocation;
+
+    transformation.SetX(point.GetX());
+    transformation.SetY(point.GetY());
+    transformation.SetZ(point.GetZ());
     transformation.SetElement(3, 0, 0.0f);
     transformation.SetElement(3, 1, 0.0f);
     transformation.SetElement(3, 2, 0.0f);
     transformation.SetElement(3, 3, 1.0f);
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsScale(size);
-    FUN_0050fb71(mLocation, fog, left);
-    if (mDrawnAge >= 0.5f) {
-        left = (1.0f - mDrawnAge) * left;
-        left += left;
+    FUN_0050fb71(point, fog, left);
+    if (GetDrawnAge() < 0.5f) {
+        DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
+    } else {
+        float faded = (1.0f - mDrawnAge) * left * 2.0f;
+
+        DAT_00919794->SetAmbientColor(GEColor(faded, faded, faded), screen);
     }
-    DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
     model->PrepareTransforms();
 
     bool isOrthographic = DAT_00919461;
@@ -170,7 +174,7 @@ S32 EEE2DShockwave::Slot4c()
 {
     S32 result = keseOK;
 
-    mAge += gPhysicsThread->mUnknown8c * 1000.0f / mEffect->mField_8c;
+    mAge += gPhysicsThread->GetUnknown8c() * 1000.0f / mEffect->GetField_8c();
     if (mAge > 1.0f)
         result = kEffectIsOver;
     return result;

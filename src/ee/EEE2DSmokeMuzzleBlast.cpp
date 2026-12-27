@@ -46,11 +46,11 @@ EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, EEUnit *target, EEGra
         U32 turret;
 
         turn.MakeIdentity();
-        if (graphic->FUN_004d2979(points->GetPoint(weapon)->mModel, turret) == keseOK)
-            turn.SetOrientationYPR(complexUnit->mUnknown204[turret], 0.0f, 0.0f);
+        if (graphic->FUN_004d2979(points->GetPoint(weapon)->GetModel(), turret) == keseOK)
+            turn.SetOrientationYPR(complexUnit->GetTurretAngle(turret), 0.0f, 0.0f);
         points->GetPoint(weapon)->FUN_004d4f4b(frame, transformation, turn, start);
     } else {
-        points->GetPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
+        points->GetConstPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
     }
     points->FUN_004daa16(targetTransformation, targetScale);
     point = target->FUN_006178fb()->mAttackPoint;
@@ -87,11 +87,11 @@ EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, const GE3DPoint &targ
         U32 turret;
 
         turn.MakeIdentity();
-        if (graphic->FUN_004d2979(points->GetPoint(weapon)->mModel, turret) == keseOK)
-            turn.SetOrientationYPR(complexUnit->mUnknown204[turret], 0.0f, 0.0f);
+        if (graphic->FUN_004d2979(points->GetPoint(weapon)->GetModel(), turret) == keseOK)
+            turn.SetOrientationYPR(complexUnit->GetTurretAngle(turret), 0.0f, 0.0f);
         points->GetPoint(weapon)->FUN_004d4f4b(frame, transformation, turn, start);
     } else {
-        points->GetPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
+        points->GetConstPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
     }
     mDirection.SetX(target.GetX() - start.GetX());
     mDirection.SetY(target.GetY() - start.GetY());
@@ -136,15 +136,16 @@ S32 EEE2DSmokeMuzzleBlast::Slot18()
     GEColor color(1.0f, 1.0f, 1.0f);
     GE3DPoint location = mDrawnLocation;
     U32 duration = mEffect->mField_8c;
-    U32 every = mEffect->mField_84;
+    U32 every = mEffect->GetField_84();
     float share = mDrawnTime / duration;
     float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
     float secondSize = size * 0.75f;
     float thirdSize = size * 0.55f;
-    float opacity = 1.0f - ((1.0f - mEffect->mField_b4) + share * mEffect->mField_b4);
-    float second = mDrawnTime - every;
-    float third = mDrawnTime - every * 2;
-    float behind = -mEffect->mField_80;
+    float opacity = 1.0f - ((1.0f - mEffect->GetField_b4()) + share * mEffect->GetField_b4());
+    float delay = every;
+    float second = mDrawnTime - delay;
+    float third = mDrawnTime - (delay + delay);
+    float behind = -mEffect->GetField_80();
     float alphaReference = mEffect->GetAlphaReference();
 
     FUN_004f931c(location, color, mRoll, size, opacity, 1.0f, alphaReference);
@@ -197,14 +198,14 @@ S32 EEE2DSmokeMuzzleBlast::Slot4c()
 {
     S32 result = keseOK;
     GEVector wind = EEWorld::DAT_00918300.mWind;
-    float tick = gPhysicsThread->mUnknown8c * 1000.0f;
-    float speed = mEffect->mField_ac * gPhysicsThread->mUnknown8c;
+    GE3DPoint location;
+    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
+    float speed = mEffect->GetField_ac() * gPhysicsThread->GetUnknown8c();
     U32 duration = mEffect->mField_8c;
 
     mTime += tick;
     if (mTime <= duration) {
-        GE3DPoint location;
-        float left = 1.0f - mTime / mEffect->mField_b0;
+        float left = 1.0f - mTime / mEffect->GetField_b0();
 
         if (left < 0.0f)
             left = 0.0f;

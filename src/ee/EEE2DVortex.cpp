@@ -72,6 +72,7 @@ S32 EEE2DVortex::Slot30()
 
 S32 EEE2DVortex::Slot14()
 {
+    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin();
     std::vector<U32> unused;
     GETransformation transformation;
     GETransformation turn;
@@ -92,7 +93,8 @@ S32 EEE2DVortex::Slot14()
     EERenderObject::FUN_00504ba4();
     transformation.SetX(mDrawnLocation.GetX());
     transformation.SetY(mDrawnLocation.GetY());
-    transformation.SetZ(mDrawnLocation.GetZ() + 0.2f);
+    transformation.SetZ(mDrawnLocation.GetZ());
+    transformation.SetZ(transformation.GetZ() + 0.2f);
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsCurrentFrame(mDrawnFrame);
     model->SetGraphicsScale(size);
@@ -147,7 +149,7 @@ S32 EEE2DVortex::Slot4c()
     U32 duration = mEffect->mField_8c;
 
     mAge += gPhysicsThread->GetTickTime() / duration;
-    mBlink += gPhysicsThread->GetTickTime() * mEffect->mField_ac;
+    mBlink += gPhysicsThread->GetTickTime() * mEffect->GetField_ac();
     if (mBlink > 1.0f)
         mBlink -= 1.0f;
     if (mAge <= 1.0f) {

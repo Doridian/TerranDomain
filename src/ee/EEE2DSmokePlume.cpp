@@ -26,8 +26,8 @@ UString EEE2DSmokePlume::DAT_008d22c0("EEE2DSmokePlume-Data");
 EEE2DSmokePlume::EEE2DSmokePlume(const GE3DPoint &location, EEGraphicEffect *effect, U32 kind)
     : EEEffect2D(NULL, effect, DAT_008d2668, kind, false)
 {
-    float middle = mEffect->mField_ac;
-    float spread = mEffect->mField_b0;
+    float middle = mEffect->GetField_ac();
+    float spread = mEffect->GetField_b0();
 
     mPoint = location;
     mAge = 0.0f;
@@ -81,7 +81,7 @@ S32 EEE2DSmokePlume::Slot18()
 
     FUN_004f931c(mDrawnPoint, GEColor(1.0f, 1.0f, 1.0f), mRoll,
                  mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge,
-                 (1.0f - mDrawnAge) * mEffect->mField_80, mBrightness, alphaReference);
+                 (1.0f - mDrawnAge) * mEffect->GetField_80(), mBrightness, alphaReference);
     return keseOK;
 }
 
@@ -125,14 +125,14 @@ S32 EEE2DSmokePlume::Slot4c()
 {
     S32 result = keseOK;
     GEVector wind = EEWorld::DAT_00918300.mWind;
-    float tick = gPhysicsThread->mUnknown8c * 1000.0f;
+    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
     float push = tick * 0.25f;
 
     mAge += tick / (U32)mEffect->mField_8c;
     if (mAge <= 1.0f) {
         mPoint.SetX(mPoint.GetX() + wind.GetX() * mAge * push);
         mPoint.SetY(mPoint.GetY() + wind.GetY() * mAge * push);
-        mPoint.SetZ(mPoint.GetZ() + (wind.GetZ() * mAge * push + (1.0f - mAge) * mEffect->mField_b4 * tick));
+        mPoint.SetZ(mPoint.GetZ() + (wind.GetZ() * mAge * push + (1.0f - mAge) * mEffect->GetField_b4() * tick));
     } else {
         result = kEffectIsOver;
     }

@@ -23,6 +23,8 @@ struct ModelPoint_004d4d8e {
     void FUN_004d4f4b(U32 frame, const GETransformation &unit, const GETransformation &turret, GE3DPoint &location);
     void FUN_004d4ff2(U32 frame, const GETransformation &unit, const GETransformation &turret, GETransformation &result);
 
+    GEModel *GetModel() const { return mModel; }    // (our name)
+
     GEModel *mModel;                                // referenced
     U32 mPoint;
 };
@@ -53,6 +55,7 @@ public:
 
     U32 GetCount() const { return mPoints.size(); }                 // these two are our names
     ModelPoint_004d4d8e *GetPoint(U32 index) { return mPoints[index]; }
+    ModelPoint_004d4d8e *GetConstPoint(U32 index) const { return mPoints[index]; }     // the same, inline with other code (our name)
 
     std::vector<ModelPoint_004d4d8e *> mPoints;
 };

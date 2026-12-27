@@ -57,7 +57,7 @@ S32 EEE2DPulseWave::Slot30()
 
     S32 result = mGraphic->FUN_004d29bc();
 
-    mWidth = mEffect->mField_b4;
+    mWidth = mEffect->GetField_b4();
     return result;
 }
 
@@ -88,22 +88,27 @@ S32 EEE2DPulseWave::Slot18()
 
     float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnWidth;
 
-    transformation.SetOrientationYPR(EEWorld::DAT_00918300.mUnknownc4, 0.0f, 0.0f);
-    transformation.SetX(mLocation.GetX());
-    transformation.SetY(mLocation.GetY());
-    transformation.SetZ(mLocation.GetZ() + 0.2f);
+    transformation.SetOrientationYPR(EEWorld::DAT_00918300.GetUnknownc4(), 0.0f, 0.0f);
+    const GE3DPoint &point = mLocation;
+
+    transformation.SetX(point.GetX());
+    transformation.SetY(point.GetY());
+    transformation.SetZ(point.GetZ());
+    transformation.SetZ(transformation.GetZ() + 0.2f);
     transformation.SetElement(3, 0, 0.0f);
     transformation.SetElement(3, 1, 0.0f);
     transformation.SetElement(3, 2, 0.0f);
     transformation.SetElement(3, 3, 1.0f);
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsScale(size);
-    FUN_0050fb71(mLocation, fog, left);
-    if (mDrawnAge >= 0.9f) {
-        left = (1.0f - mDrawnAge) * left;
-        left += left;
+    FUN_0050fb71(point, fog, left);
+    if (mDrawnAge < 0.9f) {
+        DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
+    } else {
+        float faded = (1.0f - mDrawnAge) * left;
+
+        DAT_00919794->SetAmbientColor(GEColor(faded + faded, faded + faded, faded + faded), screen);
     }
-    DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
     model->PrepareTransforms();
 
     bool isOrthographic = DAT_00919461;
@@ -151,32 +156,35 @@ S32 EEE2DPulseWave::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 
 S32 EEE2DPulseWave::Slot4c()
 {
-    if (mUnit->mHitPoints <= 0)
-        return kEffectIsOver;
+    S32 result = keseOK;
 
-    U32 duration = mEffect->mField_8c;
+    if (mUnit->mHitPoints > 0) {
+        U32 duration = mEffect->GetField_8c();
 
-    mAge += gPhysicsThread->GetTickTime() / duration;
-    if (mAge > 1.0f)
-        return kEffectIsOver;
+        mAge += gPhysicsThread->GetTickTime() / duration;
+        if (mAge <= 1.0f) {
+            GE3DPoint location(mUnit->GetComplexUnit()->mModel.GetLocation());
 
-    GE3DPoint location(mUnit->GetComplexUnit()->mModel.GetLocation());
+            FUN_004d8e4f(location);
+            if (mIsShrinking) {
+                float width = mWidth - mEffect->GetField_ac();
 
-    mLocation = location;
-    FUN_004f984d(location);
-    if (mIsShrinking) {
-        float width = mWidth - mEffect->mField_ac;
+                mWidth = mEffect->GetField_b0() > width ? mEffect->GetField_b0() : width;
+                mIsShrinking = mWidth != mEffect->GetField_b0();
+            } else if (mHitPoints > mUnit->mHitPoints) {
+                mWidth = mEffect->GetField_b4();
+                mIsShrinking = true;
+            } else {
+                float width = mWidth + mEffect->GetField_ac();
 
-        mWidth = width > mEffect->mField_b0 ? width : mEffect->mField_b0;
-        mIsShrinking = mWidth != mEffect->mField_b0;
-    } else if (mUnit->mHitPoints < mHitPoints) {
-        mIsShrinking = true;
-        mWidth = mEffect->mField_b4;
+                mWidth = mEffect->GetField_b4() < width ? mEffect->GetField_b4() : width;
+            }
+            mHitPoints = mUnit->mHitPoints;
+        } else {
+            result = kEffectIsOver;
+        }
     } else {
-        float width = mEffect->mField_ac + mWidth;
-
-        mWidth = width < mEffect->mField_b4 ? width : mEffect->mField_b4;
+        result = kEffectIsOver;
     }
-    mHitPoints = mUnit->mHitPoints;
-    return keseOK;
+    return result;
 }

@@ -34,6 +34,7 @@ public:
     virtual void FUN_00531d18() = 0;
 
     float GetGameSpeed() const { return mGameSpeed; }
+    float GetUnknownc4() const { return mUnknownc4; }
     S32 FUN_0053b85e(RTSPlayer *player);                        // its number, or -1
     RTSUnit *FUN_0053b889(U32 id);                              // any player's unit, or NULL
     void FUN_0053b8ac();                                        // puts the waiting units into the list

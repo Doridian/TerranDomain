@@ -166,7 +166,7 @@ void EEE2DImpact::FUN_004da7b2()
 
     if (unit != NULL) {
         GETransformation transformation = unit->mModel.GetLocation();
-        ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(unit->mAnimation, kEffectImpact);
+        ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(unit->GetAnimation(), kEffectImpact);
         float scale = unit->mModel.GetScale();
         U32 frame = unit->mModel.GetFrame();
 
@@ -179,7 +179,7 @@ void EEE2DImpact::FUN_004da7b2()
                 if (point == points->GetCount())
                     point = points->GetCount() - 1;
                 points->FUN_004daa16(transformation, scale);
-                points->GetPoint(point)->FUN_004d4ec4(frame, transformation, mPoint);
+                points->GetConstPoint(point)->FUN_004d4ec4(frame, transformation, mPoint);
             }
         }
     }

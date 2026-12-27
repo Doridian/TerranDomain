@@ -82,9 +82,11 @@ S32 EEE2DWaterRipple::Slot30()
 S32 EEE2DWaterRipple::Slot14()
 {
     float alphaReference = mEffect->GetAlphaReference();
-    float opacity = 1.0f;
+    float opacity;
 
-    if (mDrawnAge >= 0.5f) {
+    if (mDrawnAge < 0.5f) {
+        opacity = 1.0f;
+    } else {
         opacity = 1.0f - mDrawnAge;
         opacity += opacity;
     }
@@ -92,7 +94,7 @@ S32 EEE2DWaterRipple::Slot14()
     GE3DPoint location(mTransformation);
 
     FUN_004f90d9(location, GEColor(1.0f, 1.0f, 1.0f), 0.0f,
-                 (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge + mEffect->GetField_78(), opacity, 1.0f,
+                 mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge, opacity, 1.0f,
                  alphaReference);
     return keseOK;
 }
@@ -123,15 +125,19 @@ S32 EEE2DWaterRipple::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 
 S32 EEE2DWaterRipple::Slot4c()
 {
-    mAge += gPhysicsThread->mUnknown8c * 1000.0f / mEffect->mField_8c;
+    S32 result = keseOK;
+
+    mAge += gPhysicsThread->GetUnknown8c() * 1000.0f / mEffect->GetField_8c();
     if (mAge <= 1.0f) {
         mTransformation.SetZ(0.0f);
 
         S32 y = UMFloor(mTransformation.GetY());
         S32 x = UMFloor(mTransformation.GetX());
 
-        if (EEWorld::DAT_00918300.FUN_004ac74e(x, y))
-            return keseOK;
+        if (!EEWorld::DAT_00918300.FUN_004ac74e(x, y))
+            result = kEffectIsOver;
+    } else {
+        result = kEffectIsOver;
     }
-    return kEffectIsOver;
+    return result;
 }

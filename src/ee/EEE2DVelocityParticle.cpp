@@ -66,7 +66,7 @@ S32 EEE2DVelocityParticle::Slot4c()
             left = 0.0f;
         mPoint.SetX(mPoint.GetX() + (wind.GetX() * push + mVelocity.GetX() * left));
         mPoint.SetY(mPoint.GetY() + (wind.GetY() * push + mVelocity.GetY() * left));
-        mPoint.SetZ(mPoint.GetZ() + (wind.GetZ() * push + mVelocity.GetZ() * left + mEffect->mField_b4 * (1.0f - mAge) * tick));
+        mPoint.SetZ(mPoint.GetZ() + (wind.GetZ() * push + mVelocity.GetZ() * left + (1.0f - mAge) * mEffect->GetField_b4() * tick));
         FUN_004d8e4f(mPoint);
     } else {
         result = kEffectIsOver;

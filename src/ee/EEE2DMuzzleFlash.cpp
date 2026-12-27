@@ -40,6 +40,7 @@ S32 EEE2DMuzzleFlash::FUN_004f8512(List *lists)
 
 S32 EEE2DMuzzleFlash::Slot30()
 {
+    mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin();
     GETransformation transformation = mUnit->GetComplexUnit()->mModel.GetLocation();
     EEGraphicObject *graphic = mUnit->FUN_006178fb();
     EEComplexUnit *complexUnit = mUnit->GetComplexUnit();
@@ -55,11 +56,11 @@ S32 EEE2DMuzzleFlash::Slot30()
         U32 turret;
 
         turn.MakeIdentity();
-        if (graphic->FUN_004d2979(points->GetPoint(weapon)->mModel, turret) == keseOK)
-            turn.SetOrientationYPR(complexUnit->mUnknown204[turret], 0.0f, 0.0f);
+        if (graphic->FUN_004d2979(points->GetPoint(weapon)->GetModel(), turret) == keseOK)
+            turn.SetOrientationYPR(complexUnit->GetTurretAngle(turret), 0.0f, 0.0f);
         points->GetPoint(weapon)->FUN_004d4f4b(frame, transformation, turn, mPoint);
     } else {
-        points->GetPoint(weapon)->FUN_004d4ec4(frame, transformation, mPoint);
+        points->GetConstPoint(weapon)->FUN_004d4ec4(frame, transformation, mPoint);
     }
     mGraphic = FUN_004f8ca7();
     mGraphic->FUN_004d29bc();
