@@ -148,6 +148,7 @@
 004d78e8	EEFLine::EEFLine	tested	registers: the count of a row is in ebx and the number left of the middle in ecx in the original, in edi and edx in ours; same stores in the same order
 004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
+004fcdf9	EEGraphicalGoalManager::FUN_004fcdf9	tested	inlining: operator[] of the queues is a call in the original, begin() + n in ours, and the rest of the registers follow; 0.25 is loaded once in the original
 004feec9	EEGraphics::FUN_00510144	tested	registers: `this` is in edi and Sleep in esi in the original, the other way round in ours; otherwise the same instructions
 004ff1c1	EEGraphics::FUN_004ff1c1	emulated	floating point registers: the original converts the map's width twice, ours keeps it from the first time; and other stack slots
 005008b8	EERenderObject::FUN_005008b8	tested	registers: whether it's food of nobody's is cleared first in ours, in an else in the original; and for a simple unit the class is read again and the first of two floats stored earlier
