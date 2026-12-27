@@ -343,6 +343,10 @@
 0040f5f5	EEGameVariant::~EEGameVariant	match	
 0040f5fc	EEGameVariant::Create	match	
 0040f7f4	EEGameVariant::DeleteAll	match	
+0040f8ad	EESETSETSetFavoriteUnit::FUN_0057e83f	equiv	
+0040f90a	EESETSETSetFavoriteUnit::FUN_0057e86d	match	
+0040f94d	EESETSETSetFavoriteUnit::FUN_0057e8a6	match	
+0040fa80	EESETSETSetFavoriteUnit::FUN_0057e942	match	
 004111f6	EEAIContinentManager::FUN_004111f6	match	
 00411220	EEAIArea::FUN_00411220	match	
 00411242	EEAIArea::FUN_00411242	match	
@@ -5503,8 +5507,24 @@
 00560179	EEACenterCamera::EEACenterCamera	match	
 0056019c	EESEEAreaCheck::ProcessEvent	match	
 005601c5	EESEECenterCameraOnArea::ProcessEvent	match	
+00560232	EESEEChangeConditionType::ProcessEvent	match	
+0056024c	EESEEConditionPlayerResource::ProcessEvent	match	
+005602c5	EESEEChangeEffectType::ProcessEvent	match	
+005602df	EESEEChangeEffectAction::ProcessEvent	match	
+005602f9	EESEETriggerOperator::ProcessEvent	match	
+0056031d	EESEETriggerConditionTimer::ProcessEvent	match	
+0056037b	EESEETriggerChangeIndex::ProcessEvent	match	
+005603eb	EESEETriggerRemove::ProcessEvent	match	
+0056040f	EESEESliderChange::ProcessEvent	match	
+00560464	EESEECheckDisplay::ProcessEvent	match	
 005604a1	EEUIFScenarioEditor::FUN_005604a1	match	
 005604ba	EEUIFScenarioEditor::FUN_005604ba	match	
+005604c4	EESETSTrigger::FUN_005604c4	match	
+005604db	EESETSTrigger::FUN_005604db	match	
+005604f2	EESETSTrigger::FUN_005604f2	match	
+00560509	EESETSTrigger::FUN_00560509	match	
+00560520	EESEEUseObjectArea::ProcessEvent	match	
+0056054d	FUN_0056054d	match	
 00560627	EESEIAExport::FUN_0040164c	match	
 005607b1	FUN_005607b1	match	
 00560805	EESEIAExport::`scalar deleting dtor'	match	
@@ -5612,6 +5632,8 @@
 0056a60b	Class_00569046::FUN_0056a60b	match	
 0056ab3f	Class_00569046::FUN_0056ab3f	match	
 0056b36e	EECivilizationManager::FUN_0056b36e	match	
+0056b3cf	EESETSEScenarioComboBox::ChangeSelection	match	
+0056b47b	EESETSEScenarioComboBox::MouseRButtonUp	equiv	
 0056b75e	EESETriggerScreen::EESETriggerScreen	match	
 0056c5ff	EESETSShowIDsCheckBox::`scalar deleting dtor'	match	
 0056c622	EESETriggerScreen::`scalar deleting dtor'	match	
@@ -5628,7 +5650,7 @@
 0056cb0e	EESETriggerScreen::FUN_0056cb0e	match	
 0056cc40	EESETriggerScreen::FUN_0056cc40	match	
 0056cc5a	EESETriggerScreen::FUN_0056cc5a	match	
-0056cc80	EESETriggerScreen::FUN_0056cc80	match	
+0056cc80	EESETSEffect::FUN_0056da41	match	
 0056cc99	EESETriggerScreen::FUN_0056cc99	match	
 0056cca4	EESETriggerScreen::FUN_0056cca4	match	
 0056cd87	EESETriggerScreen::FUN_0056cd87	match	
@@ -5684,15 +5706,339 @@
 0056e07a	EESEAPaintArea::EESEAPaintArea	match	
 0056e0f1	EESMArea::FUN_0056e0f1	match	
 0056e126	EESMArea::FUN_0056e126	match	
-0057316a	EESETriggerScreen::FUN_0057316a	match	
+0056e14f	Class_0056e14f::Class_0056e14f	equiv	
+0056e938	EESETSCComboBox::EESETSCComboBox	match	
+0056e9d2	Class_0056e14f::~Class_0056e14f	match	
+0056ea99	EESETSCondition::EESETSCondition	match	
+0056ee06	EESETSCondition::`scalar deleting dtor'	match	
+0056ee22	EESETSCondition::~EESETSCondition	match	
+0056eeb9	EESETSCondition::FUN_0056eeb9	match	
+0056ef18	EESETSCondition::FUN_0056d787	match	
+0056ef23	EESETSCondition::FUN_0056d87c	match	
+0056ef34	EESETSCondition::FUN_0056d88e	match	
+0056ef45	EESETSCondition::FUN_0056d8a0	match	
+0056ef56	EESETSCondition::FUN_0056d8d5	match	
+0056ef67	EESETSCondition::FUN_0056d8e7	match	
+0056eff6	EESETSCondition::FUN_0056d919	match	
+0056f0a6	EESETSCondition::FUN_0056da2f	match	
+0056f0b8	EESETSCondition::FUN_0056da41	match	
+0056f0d1	EESETSCondition::FUN_0056da64	match	
+0056f1a5	EESETSCondition::FUN_0056dbe0	match	
+0056f1b0	EESETSCondition::FUN_0056f1b0	match	
+0056f3ea	EESETSCondition::FUN_0056dc8d	match	
+0056f403	EESETSEScenarioComboBox::EESETSEScenarioComboBox	match	
+0056f48c	EESETSEScenarioComboBox::`scalar deleting dtor'	match	
+0056f4af	EESETriggerScreen::FUN_0056f4af	match	
+0056f4bc	EESEEChangeConditionType::`scalar deleting dtor'	match	
+0056f4e7	EESETSCTPlayerResource::EESETSCTPlayerResource	match	
+0056f518	EESEEConditionPlayerResource::`scalar deleting dtor'	match	
+0056f543	EESETSCTPlayerResource::`scalar deleting dtor'	match	
+0056f56f	EESETSCTPlayerResearch::`scalar deleting dtor'	match	
+0056f59a	EESETSConditionType::`scalar deleting dtor'	match	
+0056f5b7	EESETSCTAlwaysTrue::FUN_0056f6f5	match	
+0056f639	EESETSCTAlwaysTrue::FUN_0056f729	match	
+0056f6ba	EESETSCTChatMessage::FUN_0056f6ba	match	
+0056f6f5	EESETSCTChatMessage::FUN_0056f6f5	match	
+0056f711	EESETSCTChatMessage::FUN_0056f711	match	
+0056f729	EESETSCTChatMessage::FUN_0056f729	match	
+0056f836	EESETSCTDiplomacy::FUN_0056f6ba	match	
+0056f867	EESETSCTDiplomacy::FUN_0056f6f5	match	
+0056f8c4	EESETSCTDiplomacy::FUN_0056f711	match	
+0056f8f5	EESETSCTDiplomacy::FUN_0056f729	match	
+0056fbff	EESETSCTGame::FUN_0056f6ba	match	
+0056fc7f	EESETSCTGame::FUN_0056f6f5	match	
+0056fd50	EESETSCTGame::FUN_0056f711	match	
+0056fdc1	EESETSCTGame::FUN_0056f729	match	
+00570498	EESEESliderChange::EESEESliderChange	match	
+005704f8	EESEESliderChange::`scalar deleting dtor'	match	
+0057052c	EESEECheckDisplay::EESEECheckDisplay	match	
+00570564	EESEECheckDisplay::`scalar deleting dtor'	match	
+005705d9	EESETSCTPlayerResearch::FUN_0056f6ba	match	
+00570607	EESETSCTPlayerResearch::FUN_0056f6f5	match	
+00570637	EESETSCTPlayerResearch::FUN_0056f711	match	
+005706b5	EESETSCTPlayerResearch::FUN_0056f729	match	
+00570c66	ConditionTechLess::operator()	match	
+005710c1	EESETSCTPlayerResource::FUN_0056f6ba	match	
+00571127	EESETSCTPlayerResource::FUN_0056f6f5	match	
+005711aa	EESETSCTPlayerResource::FUN_0056f711	match	
+00571234	EESETSCTPlayerResource::FUN_0056f729	match	
+00571851	EESETSCTTriggerAttribute::FUN_0056f6ba	match	
+0057188b	EESETSCTTriggerAttribute::FUN_0056f6f5	match	
+005718c4	EESETSCTTriggerAttribute::FUN_0056f711	match	
+00571903	EESETSCTTriggerAttribute::FUN_0056f729	match	
+00571b93	Class_00571b93::Class_00571b93	match	
+00572846	EESETSEComboBox::EESETSEComboBox	match	
+005728be	EESETSEComboBox::ChangeSelection	match	
+005728e0	EESETSCComboBox::`scalar deleting dtor'	match	
+00572a2a	EESETSEffect::EESETSEffect	match	
+00572d89	EESETSEffect::`scalar deleting dtor'	match	
+00572da5	EESETSEffect::~EESETSEffect	match	
+00572e3c	EESETSEffect::FUN_00572e3c	match	
+00572e6a	EESETSEffect::FUN_00572e6a	match	
+00572ec1	EESETSEffect::FUN_0056d787	match	
+00572ecc	EESETSEffect::FUN_0056d87c	match	
+00572edd	EESETSEffect::FUN_0056d88e	match	
+00572eee	EESETSEffect::FUN_0056d8a0	match	
+00572f12	EESETSEffect::FUN_0056d8d5	match	
+00572f23	EESETSEffect::FUN_0056d8e7	match	
+00572f97	EESETSEffect::FUN_0056d919	match	
+00573044	EESETSEffect::FUN_0056da2f	match	
+00573056	EESETSEffect::FUN_0056da64	match	
+00573136	EESETSEffect::FUN_0056dbe0	match	
+00573141	EESETSEffect::FUN_0056f1b0	match	
+0057316a	EESETSEffect::FUN_0056dc8d	match	
 00573183	EEScenarioManager::FUN_00573183	match	
+005731b0	EESEEChangeEffectType::`scalar deleting dtor'	match	
+005731db	EESETSEffectType::`scalar deleting dtor'	match	
+005731f8	EESETSETAI::EESETSETAI	match	
+005732f9	EESETSETAI::`scalar deleting dtor'	match	
+00573315	EESETSETAI::~EESETSETAI	match	
+00573388	EESETSETAI::FUN_0057e83f	match	
+005733eb	EESETSETAI::FUN_0057e86d	match	
+00573435	EESETSETAI::FUN_0057e8a6	match	
+005734e3	EESETSETAI::FUN_0057e942	match	
+005736d9	EESETSETAI::FUN_0057ebe1	match	
+005737f8	EESEEChangeEffectAction::`scalar deleting dtor'	match	
+00573823	EESETSETSetAIAttribute::`scalar deleting dtor'	match	
+0057384e	EESETSETCreateAIMilitaryGroup::EESETSETCreateAIMilitaryGroup	match	
+00573884	EESETSETCreateAIMilitaryGroup::`scalar deleting dtor'	match	
+005738a0	EESETSETCreateAIMilitaryGroup::~EESETSETCreateAIMilitaryGroup	match	
+005738c1	EESETSETSetFavoriteUnit::EESETSETSetFavoriteUnit	match	
+00573906	EESETSETSetFavoriteUnit::`scalar deleting dtor'	match	
+00573922	EESETSETSetFavoriteUnit::~EESETSETSetFavoriteUnit	match	
+0057394b	EESETSETBuildObject::FUN_0057e86d	match	
+00573968	EESETSETBuildObject::FUN_0057e8a6	match	
+005739c3	EESETSETCAMGModifyObject::ProcessEvent	match	
+00573a09	EESETSETCreateAIMilitaryGroup::FUN_00573a09	match	
+00573b24	EESETSETCreateAIMilitaryGroup::FUN_0057e83f	match	
+00573bba	EESETSETCreateAIMilitaryGroup::FUN_0057e86d	match	
+00573c90	EESETSETCreateAIMilitaryGroup::FUN_0057e8a6	match	
+00573f1c	EESETSETCreateAIMilitaryGroup::FUN_00573f1c	match	
+00574037	EESETSETCreateAIMilitaryGroup::FUN_0057e942	equiv	
+00574627	EESETSETCAMGModifyObject::`scalar deleting dtor'	match	
+00574652	EESEEUseObjectArea::`scalar deleting dtor'	match	
+0057467d	EESETSETGame::EESETSETGame	match	
+00574795	EESETSETGame::`scalar deleting dtor'	match	
+005747b1	EESETSETGame::~EESETSETGame	match	
+00574824	EESETSETAI::FUN_0057e7e2	match	
+00574873	EESETSETGame::FUN_0057e83f	match	
+005748c8	EESETSETGame::FUN_0057e86d	match	
+005748ff	EESETSETGame::FUN_0057e8a6	match	
+00574963	EESETSETGame::FUN_0057e942	match	
+00574ac4	EESETSETGame::FUN_0057ebe1	match	
+00574be3	EESETSETGameCalamity::`scalar deleting dtor'	match	
+00574c0e	EESETSETGameGraphicEffect::`scalar deleting dtor'	match	
+00574c39	EESETSETGameAmbientWeather::FUN_0057e83f	match	
+00574c56	EESETSETGameAmbientWeather::FUN_0057e86d	match	
+00574c6a	EESETSETGameAmbientWeather::FUN_0057e8a6	match	
+00574c8a	EESETSETGameAmbientWeather::FUN_0057e942	match	
+00574d46	EESEEGCPlace::ProcessEvent	match	
+00574d95	FUN_00574d95	match	
+00574e5d	EESETSETGameCalamity::FUN_0057e8a6	match	
+00575011	EESEEGCPlace::`scalar deleting dtor'	match	
+0057503c	EESETSETGameCalamity::FUN_0057e942	match	
 00575324	EEGraphicObject::FUN_00575324	match	
+00575337	EESETSETGameCycleTime::FUN_0057e83f	match	
+0057535b	EESETSETGameCycleTime::FUN_0057e86d	match	
+0057538c	EESETSETGameCycleTime::FUN_0057e8a6	match	
+005753a6	EESETSETGameCycleTime::FUN_0057e942	match	
+00575509	EESETSETGameDayNight::FUN_0057e83f	match	
+00575526	EESETSETGameDayNight::FUN_0057e8a6	match	
+0057554c	EESETSETGameDayNight::FUN_0057e942	match	
+00575716	EESEEPlace::ProcessEvent	match	
+00575765	EESETSETGameCalamity::FUN_0057e83f	match	
+005757e3	EESETSETGameCalamity::FUN_0057e86d	match	
+0057584f	EESETSETGameGraphicEffect::FUN_0057e8a6	match	
+00575a7d	EESEEPlace::`scalar deleting dtor'	match	
+00575aa8	EESETSETGameGraphicEffect::FUN_0057e942	match	
+00575d89	EEGraphicEffect::FUN_00575d89	match	
+00575da1	EESETSETGameDayNight::FUN_0057e86d	match	
+00575df4	EESETSETGameStartCinematic::FUN_0057e8a6	match	
+00575e77	EESETSETGameStartCinematic::FUN_0057e942	match	
+00576049	EESETSETLogObject::FUN_0057e83f	match	
+00576081	EESETSETLogObject::FUN_0057e86d	match	
+005760b5	EESETSETLogObject::FUN_0057e8a6	match	
+005760f0	EESETSETLogObject::FUN_0057e942	match	
+0057628d	EESETSETBuildObject::FUN_0057e83f	match	
+005762a7	EESETSETMaintainObject::FUN_0057e8a6	match	
+00576302	EESETSETBuildObject::FUN_0057e942	match	
+0057641e	EESETSETMedia::EESETSETMedia	match	
+005764bb	EESETSETMedia::`scalar deleting dtor'	match	
+005764d7	EESETSETMedia::~EESETSETMedia	match	
+00576525	EESETSETMedia::FUN_0057e7e2	match	
+00576574	EESETSETMedia::FUN_0057e83f	match	
+005765c9	EESETSETMedia::FUN_0057e86d	match	
+00576600	EESETSETMedia::FUN_0057e8a6	match	
+00576664	EESETSETMedia::FUN_0057e942	match	
+005767c5	EESETSETMedia::FUN_0057ebe1	match	
+005768e4	EESEEClearAddLine::ProcessEvent	match	
+00576945	EESETSETMediaChangeText::FUN_0057e83f	match	
+005769b3	EESETSETMediaChangeText::FUN_0057e86d	match	
+00576a1f	EESETSETMediaChangeText::FUN_0057e8a6	match	
+00576abf	EESETSETMediaChangeText::FUN_0057e942	match	
+00576de5	EESEEClearAddLine::`scalar deleting dtor'	match	
+00576e10	EESETSETMediaPlayGraphic::FUN_0057e83f	match	
+00576e61	EESETSETMediaPlayGraphic::FUN_0057e86d	match	
+00576e7e	EESETSETMediaPlayGraphic::FUN_0057e8a6	match	
+00576e9e	EESETSETMediaPlayGraphic::FUN_0057e942	match	
+00576fc4	EESETSETMSDCameraScrollChange::ProcessEvent	match	
+00576fd4	EESETSETMediaSendDialog::FUN_0057e83f	match	
+00577092	EESETSETMediaSendDialog::FUN_0057e86d	match	
+0057712e	EESETSETMediaSendDialog::FUN_0057e8a6	match	
+00577233	EESETSETMediaSendDialog::FUN_0057e942	match	
+0057782a	EESETSETMSDCameraScrollChange::`scalar deleting dtor'	match	
+00577855	EESETSETMediaSendDialog::FUN_00577855	match	
+005778c7	EESETSETMediaSendMessage::FUN_0057e83f	match	
+0057792e	EESETSETMediaSendMessage::FUN_0057e86d	match	
+00577971	EESETSETMediaSendMessage::FUN_0057e8a6	match	
+005779eb	EESETSETMediaSendMessage::FUN_0057e942	match	
+00577c21	FUN_00577c21	match	
+00577d4d	EESEEUseAreaObject::ProcessEvent	match	
+00577d90	EESETSETMiniMapFlare::FUN_0057e83f	match	
+00577df4	EESETSETMiniMapFlare::FUN_0057e86d	match	
+00577e65	EESETSETMiniMapFlare::FUN_0057e8a6	match	
+00577fb7	EESEEUseAreaObject::`scalar deleting dtor'	match	
+00577fe2	EESETSETMiniMapFlare::FUN_0057e942	match	
+00578265	EESETSETModifyAIMilitaryTarget::FUN_0057e83f	match	
+005782ef	EESETSETModifyAIMilitaryTarget::FUN_0057e86d	match	
+00578379	EESETSETModifyAIMilitaryTarget::FUN_0057e8a6	match	
+005784f4	EESETSETModifyAIMilitaryTarget::FUN_0057e942	match	
+0057891c	EESETSETNoEffect::FUN_0057e86d	match	
+0057899e	EESETSETNoEffect::FUN_0057e942	match	
+00578a1f	EESETSETObject::EESETSETObject	match	
+00578bc7	EESETSETObject::`scalar deleting dtor'	match	
+00578be3	EESETSETObject::~EESETSETObject	match	
+00578c9e	EESETSETObject::FUN_0057e7e2	match	
+00578ced	EESETSETObject::FUN_0057e83f	match	
+00578d56	EESETSETObject::FUN_0057e86d	match	
+00578da0	EESETSETObject::FUN_0057e8a6	match	
+00578e13	EESETSETObject::FUN_0057e942	match	
+00579072	EESETSETObject::FUN_0057ebe1	equiv	
 00579460	EEScenarioManager::FUN_00579460	match	
+0057948d	EESETSETObjectToObject::`scalar deleting dtor'	match	
+005794b8	EESETSETObjectToArea::`scalar deleting dtor'	match	
+005794e3	EESETSETObjectToArea::FUN_0057e83f	match	
+00579519	EESETSETObjectToArea::FUN_0057e86d	match	
+0057955c	EESETSETObjectToArea::FUN_0057e8a6	match	
+00579640	EESETSETObjectToArea::FUN_0057e942	match	
+0057997f	EESETSETObjectToObject::FUN_0057e83f	match	
+005799b5	EESETSETObjectToObject::FUN_0057e86d	match	
+005799f8	EESETSETObjectToObject::FUN_0057e8a6	match	
+00579ad5	EESETSETObjectToObject::FUN_0057e942	match	
+00579e14	EESETSETPCameraFadeIn::FUN_0057e8a6	match	
+00579e6e	EESETSETPCameraFadeIn::FUN_0057e942	match	
+00579e87	EESETSETPlayer::EESETSETPlayer	match	
+00579ff8	EESETSETPlayer::`scalar deleting dtor'	match	
+0057a014	EESETSETPlayer::~EESETSETPlayer	match	
+0057a0c3	EESETSETPlayer::FUN_0057e7e2	match	
+0057a112	EESETSETPlayer::FUN_0057e83f	match	
+0057a175	EESETSETPlayer::FUN_0057e86d	match	
+0057a1bf	EESETSETPlayer::FUN_0057e8a6	match	
+0057a231	EESETSETPlayer::FUN_0057e942	match	
+0057a43f	EESETSETPlayer::FUN_0057ebe1	match	
+0057a756	EESETSETPlayerTechnology::`scalar deleting dtor'	match	
+0057a781	EESETSETPlayerCivPoint::FUN_0057e83f	match	
+0057a7a5	EESETSETPlayerCivPoint::FUN_0057e86d	match	
+0057a7c2	EESETSETPlayerCivPoint::FUN_0057e8a6	match	
+0057a82f	EESETSETPlayerCivPoint::FUN_0057e942	match	
+0057a910	EESETSETPlayerDiplomacy::FUN_0057e83f	match	
+0057a93a	EESETSETPlayerDiplomacy::FUN_0057e86d	match	
+0057a974	EESETSETPlayerDiplomacy::FUN_0057e8a6	match	
+0057aa4f	EESETSETPlayerDiplomacy::FUN_0057e942	match	
+0057ac85	EESETSETPlayerResource::FUN_0057e83f	match	
+0057acc9	EESETSETPlayerResource::FUN_0057e86d	match	
+0057ad03	EESETSETPlayerResource::FUN_0057e8a6	match	
+0057adde	EESETSETPlayerResource::FUN_0057e942	equiv	
+0057b181	EESETSETPlayerTechnology::FUN_0057e83f	match	
+0057b1b3	EESETSETPlayerTechnology::FUN_0057e86d	match	
+0057b1ea	EESETSETPlayerTechnology::FUN_0057e8a6	match	
+0057b30c	EESETSETPlayerTechnology::FUN_0057e942	match	
+0057b6ae	EESETSETPlayerVictory::FUN_0057e8a6	match	
+0057b708	EESEEFaceAreaObject::ProcessEvent	match	
+0057b74b	EESETSETPlayerView::FUN_0057e83f	match	
+0057b83f	EESETSETPlayerView::FUN_0057e86d	match	
+0057b9b5	EESETSETPlayerView::FUN_0057e8a6	match	
+0057bc8a	EESEEMoveAreaObject::`scalar deleting dtor'	match	
+0057bcb5	EESEEFaceAreaObject::`scalar deleting dtor'	match	
+0057bce0	EESETSETPlayerView::FUN_0057e942	match	
+0057c8cc	EESETSETSAAAttributeChange::ProcessEvent	match	
+0057c8e6	EESETSETSetAIAttribute::FUN_0057e83f	match	
+0057c97c	EESETSETSetAIAttribute::FUN_0057e86d	match	
+0057cb17	EESETSETSetAIAttribute::FUN_0057e8a6	match	
+0057cd2a	EESETSETSAAAttributeChange::`scalar deleting dtor'	match	
+0057cd55	EESETSETSetAIAttribute::FUN_0057e942	equiv	
+0057d409	EESETSETSetAIAttribute::FUN_0057d409	match	
+0057d81e	EESETSETSetObjectAttribute::FUN_0057e83f	match	
+0057d874	EESETSETSetObjectAttribute::FUN_0057e86d	match	
+0057d8b1	EESETSETSetObjectAttribute::FUN_0057e8a6	match	
+0057d97f	EESETSETSetObjectAttribute::FUN_0057e942	match	
+0057dbb5	EESETSETSetObjectClassAttribute::FUN_0057e83f	match	
+0057dc0e	EESETSETSetObjectClassAttribute::FUN_0057e8a6	match	
+0057dcbe	EESETSETSetObjectClassAttribute::FUN_0057e942	match	
+0057def4	EESETSETSetObjectName::FUN_0057e83f	match	
+0057df32	EESETSETSetObjectName::FUN_0057e86d	match	
+0057df4f	EESETSETSetObjectName::FUN_0057e8a6	match	
+0057df69	EESETSETSetObjectName::FUN_0057e942	match	
+0057e073	EESETSETSetObjectOwner::FUN_0057e83f	match	
+0057e08c	EESETSETSetObjectOwner::FUN_0057e86d	match	
+0057e0bd	EESETSETSetObjectOwner::FUN_0057e8a6	match	
+0057e117	EESETSETSetObjectOwner::FUN_0057e942	match	
+0057e26e	EESETSETSetObjectStance::EESETSETSetObjectStance	match	
+0057e29f	EESETSETSetObjectStance::`scalar deleting dtor'	match	
+0057e2bb	EESETSETSetObjectStance::~EESETSETSetObjectStance	match	
+0057e2d5	EESETSETSetObjectStance::FUN_0057e83f	match	
+0057e2ef	EESETSETSetObjectStance::FUN_0057e86d	match	
+0057e316	EESETSETSetObjectStance::FUN_0057e8a6	match	
+0057e371	EESETSETSetObjectStance::FUN_0057e942	match	
+0057e4f5	EESETSETToggleAI::FUN_0057e83f	match	
+0057e521	EESETSETToggleAI::FUN_0057e86d	match	
+0057e558	EESETSETToggleAI::FUN_0057e8a6	match	
+0057e5d6	EESETSETToggleAI::FUN_0057e942	match	
+0057e7e2	EESETSETTrigger::FUN_0057e7e2	match	
+0057e83f	EESETSETTrigger::FUN_0057e83f	match	
+0057e86d	EESETSETTrigger::FUN_0057e86d	match	
+0057e8a6	EESETSETTrigger::FUN_0057e8a6	match	
+0057e942	EESETSETTrigger::FUN_0057e942	match	
+0057ebe1	EESETSETTrigger::FUN_0057ebe1	match	
 0057ed54	EEScenarioManager::FUN_0057ed54	match	
 0058351a	EESEAMouseClick::`scalar deleting dtor'	match	
 0058353c	EESEALasso::EESEALasso	match	
 00583554	EESEALasso::`scalar deleting dtor'	match	
+00583705	EESETSTrigger::EESETSTrigger	match	
+005859ff	EESETSTriggerUIComboBox::EESETSTriggerUIComboBox	match	
+00585a7f	EESETSTriggerUIComboBox::MouseRButtonUp	equiv	
+00585d62	EESETSTriggerUIComboBox::`scalar deleting dtor'	match	
+00585d8c	EESETSTrigger::`scalar deleting dtor'	match	
+00585da8	EESETSTrigger::~EESETSTrigger	match	
+00585f9e	EESETSTrigger::FUN_0056d787	match	
+00585fa9	EESETSTrigger::FUN_0056d87c	match	
+00585fb8	EESETSTrigger::FUN_0056d88e	match	
+00585fc7	EESETSTrigger::FUN_0056d8a0	match	
+00585fe4	EESETSTrigger::FUN_00585fe4	match	
+0058602f	EESETSTrigger::FUN_0058602f	match	
+0058607a	EESETSTrigger::FUN_0056d8d5	match	
+00586097	EESETSTrigger::FUN_0056d8e7	match	
+005861df	EESETSTrigger::FUN_0056d919	equiv	
+00586437	EESETSTrigger::FUN_00586437	match	
+005864ef	EESETSTrigger::FUN_0056da2f	match	
+00586501	EESETSTrigger::FUN_0056da41	match	
+0058654f	EESETSTrigger::FUN_0056da64	match	
+00586a1a	EESETSTrigger::FUN_0056dbe0	match	
+00586a33	EESETSTrigger::FUN_00586a33	match	
+00586adf	EESETSTrigger::FUN_00586adf	match	
+00586b5e	EESETSTrigger::FUN_0056dc8d	match	
 00586bc9	EEAIContinentManager::FUN_00586bc9	match	
+00586bdc	EESEETriggerOperator::`scalar deleting dtor'	match	
+00586c07	EESEETriggerConditionTimer::`scalar deleting dtor'	match	
+00586c32	EESEETriggerChangeIndex::`scalar deleting dtor'	match	
+00586c5d	EESEETriggerRemove::`scalar deleting dtor'	match	
+00586c88	EESETSUICBPlayer::EESETSUICBPlayer	match	
+00586d00	EESETSUICBPlayer::`scalar deleting dtor'	match	
+00586d1c	EESETSUICBPlayer::~EESETSUICBPlayer	match	
+00586d28	EESETSUICBPlayer::FUN_00586d28	match	
+00586d87	EESETSUICBPlayer::FUN_00586d87	match	
+00586dde	EESETSUICBPlayer::FUN_00586dde	match	
+00586f57	EESETSUICBPlayer::ChangeSelection	match	
 00586f76	EESEUIBuildGate::FUN_0063fb12	match	
 00586f92	EESEUIBuildGate::FUN_0063fb2d	match	
 00586fcc	EESEUIBuildWall::FUN_0063fdb4	match	
