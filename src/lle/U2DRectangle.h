@@ -162,7 +162,7 @@ U2DPoint<T> U2DRectangle<T>::FUN_005dfafc(const U2DPoint<T> &point) const
     onLeft = point.FUN_005dffe3(corner, left);
     T distance = onLeft.DistanceToSquared(point);
     closest = point.FUN_005dffe3(corner, right);
-    if (closest.DistanceToSquared(point) > distance)
+    if (distance < closest.DistanceToSquared(point))
         closest = onLeft;
     return closest;
 }
@@ -172,13 +172,13 @@ U2DPoint<T> U2DRectangle<T>::FUN_005dfdd8(const U2DPoint<T> &point, U2DPoint<T> 
 {
     U2DPoint<T> corner = GetTopLeft();
     U2DPoint<T> closest = corner;
-    T distance = point.DistanceToSquared(corner);
-    T least = distance;
+    float distance = point.FUN_0041210d(corner);
+    float least = distance;
 
     left = GetBottomLeft();
     right = GetTopRight();
     corner = GetBottomLeft();
-    distance = point.DistanceToSquared(corner);
+    distance = point.FUN_0041210d(corner);
     if (distance < least) {
         closest = corner;
         least = distance;
@@ -186,7 +186,7 @@ U2DPoint<T> U2DRectangle<T>::FUN_005dfdd8(const U2DPoint<T> &point, U2DPoint<T> 
         right = GetTopLeft();
     }
     corner = GetTopRight();
-    distance = point.DistanceToSquared(corner);
+    distance = point.FUN_0041210d(corner);
     if (distance < least) {
         closest = corner;
         least = distance;
@@ -194,7 +194,7 @@ U2DPoint<T> U2DRectangle<T>::FUN_005dfdd8(const U2DPoint<T> &point, U2DPoint<T> 
         right = GetBottomRight();
     }
     corner = GetBottomRight();
-    distance = point.DistanceToSquared(corner);
+    distance = point.FUN_0041210d(corner);
     if (distance < least) {
         closest = corner;
         left = GetBottomLeft();

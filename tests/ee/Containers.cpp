@@ -25,8 +25,9 @@
 #include "../../src/ee/EEUserInterface.h"
 
 // the insert of a multimap's tree: one more of the same key comes after the others
-#define MULTIMAP_INSERT(Tree, Pair) \
-std::pair<Tree::iterator, bool> Tree::insert(const Pair &value) \
+#define MULTIMAP_INSERT(Tree, Pair) TREE_INSERT(Tree, Pair, InsertMulti)
+#define TREE_INSERT(Tree, Pair, Insert) \
+std::pair<Tree::iterator, bool> Tree::Insert(const Pair &value) \
 { \
     Node *parent = mHead; \
     Node *node = mHead->mParent; \
@@ -129,11 +130,14 @@ typedef std::tree<EEUnit *, EEUnit *, std::less<EEUnit *>, std::allocator<EEUnit
 template class std::tree<EEUnit *, EEUnit *, std::less<EEUnit *>, std::allocator<EEUnit *> >;
 template class std::map<S32, EEComplexUnit *>;
 template class std::map<U32, EEComplexUnit *>;
-template class std::map<U16, std::pair<EEAIPathSubSector *, EEAIPathSubSector *> >;
+typedef std::pair<const U16, SubSectorPair> BetweenPair;
+typedef std::tree<U16, BetweenPair, std::less<U16>, std::allocator<BetweenPair> > BetweenTree;
+MULTIMAP_INSERT(BetweenTree, BetweenPair)
+template class std::map<U16, SubSectorPair>;
 typedef std::pair<const float, std::pair<S32, S32> > PointsByDistance;
 typedef std::tree<float, PointsByDistance, std::less<float>, std::allocator<PointsByDistance> > PointsTree;
 // a multimap's: one more of the same key comes after the others
-std::pair<PointsTree::iterator, bool> PointsTree::insert(const PointsByDistance &value)
+std::pair<PointsTree::iterator, bool> PointsTree::InsertMulti(const PointsByDistance &value)
 {
     Node *parent = mHead;
     Node *node = mHead->mParent;
@@ -190,7 +194,7 @@ template class std::deque<EEUnreachedUnit>;
 // the units that a group of the computer player asked for, and what it attacks
 typedef std::pair<const U32, EECPPersonnelRequest *> RequestPair;
 typedef std::tree<U32, RequestPair, std::less<U32>, std::allocator<RequestPair> > RequestTree;
-MULTIMAP_INSERT(RequestTree, RequestPair)        // no test inserts a number twice
+TREE_INSERT(RequestTree, RequestPair, insert)       // no test inserts a number twice
 template class std::tree<U32, RequestPair, std::less<U32>, std::allocator<RequestPair> >;
 template class std::vector<EECPPersonnelRequest::Unit>;
 template class std::vector<EECPASTargetUnit *>;

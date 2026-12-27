@@ -9,8 +9,18 @@
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
 
+#include <map>
+
 class EECPAttackSubGroup;
 class EECPILocation;
+class EEComplexUnit;
+
+// Two units with how strong their player is where they are: the strongest
+// first. Of buildings of class type 19 the weakest; one of these and another
+// come before each other (docs/BUGS.md).
+struct Class_0042dc21 {
+    bool operator()(const std::pair<EEComplexUnit *, S32> &a, const std::pair<EEComplexUnit *, S32> &b) const;
+};
 
 class EEAIFOBestRegionToAttack {
 public:

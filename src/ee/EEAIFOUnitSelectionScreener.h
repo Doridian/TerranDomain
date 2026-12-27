@@ -20,6 +20,7 @@ public:
 class EEAIFOCurrentlyBuildableUnitScreener : public EEAIFOUnitSelectionScreener {
 public:
     EEAIFOCurrentlyBuildableUnitScreener(EEComputerPlayer *player) : mPlayer(player) {}     // ee:0047a54a
+    virtual ~EEAIFOCurrentlyBuildableUnitScreener() {}
     virtual bool FUN_0042d99d(EEUnitClass *unitClass) const;
 
     EEComputerPlayer *mPlayer;          // 4

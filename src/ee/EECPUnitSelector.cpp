@@ -8,6 +8,7 @@
 #include "EECPBuildManager.h"
 #include "EECPCivilizationManager.h"
 #include "EECPCombatManager.h"
+#include "EECPDefenseCommander.h"
 #include "EECPIntelligence.h"
 #include "EECPPersonnel.h"
 #include "EECPUMGatherUnitsScreenBase.h"

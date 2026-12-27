@@ -271,6 +271,17 @@ which multiplayer between the original and a port would have to keep.
 | the same | If it's to stop a victory by wonders (`mUnknown60`) and finds no wonder of that team, it goes on with a NULL and crashes. It isn't known whether that can happen | code |
 | ee:0047111d (a computer player answers a flare) | Counts who is on the way already, against a limit by difficulty, and then overwrites the answer. On a continent it also makes a new group every time, even if the caller doesn't want one (`canBeNew`), as soon as another group goes | code, `make difftest` |
 | ee:00453cf1 (`EECPAttackGroup`, a new soldier) | Sorts the subgroups within 18 tiles by distance, the farthest first, and takes the first: he goes to the farthest | code, `make difftest` |
+| ee:0047c94a (`EECPIntelligencePlayerFile`, joins armies) | To find the largest it compares the number of tiles of one with the power of the largest so far | code |
+| ee:0047cbcc (`EECPIntelligencePlayerFile`, a team's wonders) | Keeps the share of the time that is left until the team wins, and 0046f4ff, which looks for the player nearest to it, takes the largest: the one who is farthest from it | code |
+| ee:0047d258 (`EECPIntelligencePlayerFile`, his places to attack) | The order they're sorted by isn't one for two that are worth the same: each can come before the other | code |
+| ee:004759ce (`EECPDefenseCommander`, how safe a town is) | An army outside the town counts for its power times (1 + distance by reach): the farther away, the more. Its own counts for its power times distance by reach, so those next to the town count for nothing | code, `make emutest` |
+| ee:004759ce (the same) | For an army inside the town, the place that needs help is looked up from what was nearest to the army before it | code |
+| ee:004759ce (the same) | One `EECPThreat` serves for all places and isn't emptied: a new place begins with the attack and defence of the one before it | code |
+| ee:00474835 (`EECPDefenseCommander`, a group for a place) | Looks for a group as strong as what is lacking at the last place, not at all of them. The task it makes for the group is thrown away | code |
+| ee:00474e85 (`EECPDefenseCommander`, helps an ally) | Shuffles the players with a seed of a number from 0 to 1, rounded: there are only two orders | code |
+| ee:004769f7 (`EECPDefenseCommander`, work for idle groups) | The chance that a scenario's order to defend is taken is the larger of 0.9 and 0.05 for each + 0.5, not the smaller, so it can't be under 0.9. A group that is given to a town gets the role for it, and at the end the common one again | code |
+| ee:004761b8 (`EECPDefenseCommander`) | Reads the town it is given without looking whether there is one | code |
+| ee:0047b395 (`EECPExplorationManager`, its update) | Takes the unit of a request that is fulfilled without looking whether it still exists | code |
 | ee:0045462a (`EECPAttackGroup`, what ships guard) | The chance for a place that a scenario names is the *larger* of 0.9 and 0.5 + 0.05 for each, so never under 90 %. The smaller was probably meant | code, `make difftest` |
 | ee:0045720d (`EECPAttackGroup`, better units) | Looks for a class it has listed already in the wrong list, so one can be there several times | code |
 | ee:00455ecf, 00455d09 (`EECPAttackGroup`, where a group goes) | The functors that are to sort the enemy's places for this group say 0 for each, so only the order of the list counts, which knows nothing of where the group is | code, `make difftest` |

@@ -250,9 +250,8 @@ DIFFTEST(ArcCos, "UMArcCos")            // its name in config/; the mangled one 
   `tests/<module>/Containers.cpp`. What nobody has decompiled yet is listed in
   `build/difftest/<module>/missing.txt`, and a test that needs it stops there
   and says its name.
-- Containers of different kinds can be one tree to the linker, as `map<U32,
-  U32>` and `multimap<U32, U32>` are: `Containers.cpp` says how they're told
-  apart.
+- A `multimap` needs its tree's `InsertMulti`, which `Containers.cpp` has a
+  macro for.
 - A renderer that only keeps vertices and triangles is in `tests/lle/Model.cpp`,
   for what asks `GERasterizer::GetActiveRasterizer()`.
 - Our copy of something the original's side has to supply goes in

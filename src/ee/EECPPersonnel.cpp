@@ -1,7 +1,9 @@
-// EECPPersonnelRequest, the units that a group of the computer player has asked
-// for. Only what the groups call of it so far.
-#include "EEComplexUnit.h"
+// EECPPersonnelRequest and EECPPersonnel: the units that the computer player's
+// managers ask for and are given. ee:0048199a to 00483eb3; not all of it is here.
 #include "EECPPersonnel.h"
+
+#include "EEComplexUnit.h"
+#include "EEUnitClass.h"
 
 EEComplexUnit *EECPPersonnelRequest::FUN_00444760() const
 {
@@ -31,4 +33,22 @@ void EECPPersonnelRequest::FUN_00481857()
         mPersonnel->FUN_00483c59(units[i]);
         units[i]->FUN_004fcad3();
     }
+}
+
+S32 EECPPersonnelRequest::FUN_00481c10()
+{
+    S32 result = 0;
+
+    for (S32 i = mUnits.size() - 1; i >= 0; i--) {
+        EEUnitClass *unitClass;
+
+        if (mUnits[i].mUnit != NULL)
+            unitClass = mUnits[i].mUnit->mClass;
+        else
+            unitClass = EEUnitClass::DAT_009418a0[mUnits[i].mUnitClass];
+
+        if (unitClass != NULL)
+            result += unitClass->FUN_00605692();
+    }
+    return result;
 }

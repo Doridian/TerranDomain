@@ -457,7 +457,7 @@ DIFFTEST(ComputerShares, "EECPUnitSelector::FUN_00495033")
 
     t.Function(choose);
     ReplaceGame(t);
-    Replace(0x47d0e6, (void *)CountFamily);
+    ReplaceBoth(t, 0x47d0e6, "EECPIntelligencePlayerFile::FUN_0047d0e6", (void *)CountFamily);
     ReplaceBoth(t, 0x473ce2, "EECPCombatStrategy::FUN_00473ce2", (void *)Deal);
     ReplaceBoth(t, 0x425db0, "EEAIContinentManager::FUN_00425db0", (void *)NoSea);
     ReplaceBoth(t, 0x42c48a, "EEAIContinentManager::FUN_0042c48a", (void *)Sea);
@@ -623,7 +623,7 @@ DIFFTEST(ComputerDefendsWonder, "EECPCombatManager::FUN_0047283e")
     ReplaceBoth(t, 0x4738d6, "EECPAttackCommander::FUN_004738d6", (void *)GiveGroups);
     ReplaceBoth(t, 0x450f36, "EECPAttackCommander::FUN_00450f36", (void *)NewGroup);
     Replace(0x484eb3, (void *)Say);
-    Replace(0x47d99a, (void *)AnyEnemy);
+    ReplaceBoth(t, 0x47d99a, "EECPIntelligence::FUN_0047d99a", (void *)AnyEnemy);
     ReplaceBoth(t, 0x55701a, "EEPlayer::FUN_0055701a", (void *)TeamOf);
     ReplaceBoth(t, 0x5ecb95, "EEComplexUnit::FUN_005ecb95", (void *)NearTown);
     EEWorld::DAT_00918300.mTeams.clear();

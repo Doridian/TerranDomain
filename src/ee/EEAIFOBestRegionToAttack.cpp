@@ -1,5 +1,21 @@
 #include "EEAIFOBestRegionToAttack.h"
 
+#include "EEComplexUnit.h"
+#include "EEUnitClass.h"
+
+bool Class_0042dc21::operator()(const std::pair<EEComplexUnit *, S32> &a,
+                                const std::pair<EEComplexUnit *, S32> &b) const
+{
+    S32 type = a.first->mClass->mClassType;
+    S32 other = b.first->mClass->mClassType;
+    if (other != kClassBuilding19) {
+        if (type != kClassBuilding19 && !(a.second > b.second))
+            return false;
+    } else if (type == kClassBuilding19 && !(b.second > a.second))
+        return false;
+    return true;
+}
+
 EEAIFOBestRegionToAttack::EEAIFOBestRegionToAttack(EECPAttackSubGroup *group, const U2DPoint<S32> &from)
 {
     mGroup = group;

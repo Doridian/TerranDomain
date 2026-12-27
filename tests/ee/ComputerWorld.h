@@ -344,13 +344,13 @@ static void ReplaceGame(Test &t)
     sPartFunctions.Set(0xc8 / 4, (void *)PartCanGo);
     sPartFunctions.Set(0xd4 / 4, (void *)PartIsNow);
     sPartFunctions.Set(0x134 / 4, (void *)PartCanDoTask);
-    Replace(0x44471f, (void *)FileOf);
-    Replace(0x47d90b, (void *)CountedFileOf);
-    Replace(0x47cbcc, (void *)Count);
-    Replace(0x47d11c, (void *)TownBuildings);
-    Replace(0x47d258, (void *)Places);
+    ReplaceBoth(t, 0x44471f, "EECPIntelligence::FUN_0044471f", (void *)FileOf);
+    ReplaceBoth(t, 0x47d90b, "EECPIntelligence::FUN_0047d90b", (void *)CountedFileOf);
+    ReplaceBoth(t, 0x47cbcc, "EECPIntelligencePlayerFile::FUN_0047cbcc", (void *)Count);
+    ReplaceBoth(t, 0x47d11c, "EECPIntelligencePlayerFile::FUN_0047d11c", (void *)TownBuildings);
+    ReplaceBoth(t, 0x47d258, "EECPIntelligencePlayerFile::FUN_0047d258", (void *)Places);
     Replace(0x484eb3, (void *)Say);
-    Replace(0x47d99a, (void *)AnyEnemy);
+    ReplaceBoth(t, 0x47d99a, "EECPIntelligence::FUN_0047d99a", (void *)AnyEnemy);
 }
 
 #endif

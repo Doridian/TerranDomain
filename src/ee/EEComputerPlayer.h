@@ -47,6 +47,21 @@ enum EEComputerPlayerTask {
     kTaskGranaries = 9
 };
 
+// one of three numbers by a computer player's difficulty. The compiler inlines
+// no function with a switch, so the original must have it like this, too (our name)
+#define BY_DIFFICULTY(player, result, easy, medium, hard)                                                              \
+    switch ((player)->mDifficulty) {                                                                                   \
+    case kDifficultyEasy:                                                                                              \
+        result = (player)->easy;                                                                                       \
+        break;                                                                                                         \
+    case kDifficultyMedium:                                                                                            \
+        result = (player)->medium;                                                                                     \
+        break;                                                                                                         \
+    default:                                                                                                           \
+        result = (player)->hard;                                                                                       \
+        break;                                                                                                         \
+    }
+
 class EEComputerPlayer : public EEPlayer {
 public:
     EEComputerPlayer();

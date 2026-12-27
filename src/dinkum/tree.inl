@@ -123,6 +123,7 @@ public:
     iterator lower_bound(const K &key) const { return iterator(LowerBound(key)); }
     iterator upper_bound(const K &key) const { return iterator(UpperBound(key)); }
     pair<iterator, bool> insert(const V &value);
+    pair<iterator, bool> InsertMulti(const V &value);    // multimap's insert: a key can be there more than once
     iterator erase(iterator where);
     iterator erase(iterator first, iterator last);
     size_type erase(const K &key);

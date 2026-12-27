@@ -19,6 +19,7 @@
 
 #include <deque>
 #include <map>
+#include <algorithm>
 #include <vector>
 
 class EEAIGraphPathGoalModifierBase;
@@ -290,10 +291,10 @@ public:
     // the middle of some units
     virtual void FUN_0045c4fe(U2DPoint<S32> &tile, std::vector<EECPAttackSubGroupUnit *> &units);
     virtual S32 FUN_0045c92f();                                     // the sum of its units' mField_1ac
-    virtual float SlotA8();
+    virtual float SlotA8();                                         // how likely it gets a choke point to guard
     virtual float SlotAC();
-    virtual float SlotB0();
-    virtual float SlotB4();
+    virtual float SlotB0();                                         // how likely it guards on any continent
+    virtual float SlotB4();                                         // how likely it is given to a town
     virtual U16 FUN_0045c5f0();                                     // the continent that most of it is on
     virtual bool SlotBC();
     // whether all of its units have come to a stop
@@ -385,6 +386,8 @@ public:
     virtual bool FUN_0045f6f5(U32 time);                            // one with a target
     virtual void FUN_0045f70e(U32 time);                            // when it's to go on: mUnknown1b0
 
+    // whether mUnknown20 has it (our name)
+    bool HasUse(S32 use) const { return std::find(mUnknown20.begin(), mUnknown20.end(), use) != mUnknown20.end(); }
     U32 FUN_00409870() const { return mUnits.size(); }
     EEComplexUnit *FUN_00409883(U32 index);                         // one of its units, NULL if there's none
     S32 FUN_0045bc8c(EEComplexUnit *unit, std::vector<EECPAttackSubGroup *> &groups);   // adds itself if it has it
@@ -403,6 +406,7 @@ public:
     // (our names)
     S32 GetKind() const { return mKind; }
     S32 GetUnitCount() const { return mUnits.size(); }
+    S32 GetNumber() const { return mNumber; }
     EECPAttackSubGroupUnit *&GetUnit(U32 index) { return mUnits[index]; }
     EECPASTargetUnit *&GetTarget(U32 index) { return mTargets[index]; }
     EECPASTargetUnit *&GetLesserTarget(U32 index) { return mLesserTargets[index]; }
@@ -432,7 +436,7 @@ public:
     EEAutoPathRequest *mSearch;                     // 194  for a way (our name)
     S32 mReach;                                     // 198  how far around it looks for targets (our name)
     float mCaution;                              // 19c  how careful it is: 0.1 to 1 (our name)
-    U32 mNumber;                                    // 1a0  its own (our name)
+    S32 mNumber;                                    // 1a0  its own (our name)
     // times (our names)
     U32 mNextTargets;                               // 1a4
     U32 mNextUpdate;                                // 1a8

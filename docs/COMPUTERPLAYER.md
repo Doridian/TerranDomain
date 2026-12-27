@@ -11,9 +11,10 @@ Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
 `EECPCombatManager` there is all that begins an attack, answers a flare or makes a group for
 an epoch or a scenario; its groups too (`EECPAttackCommander`, `EECPAttackGroup`,
 `EECPAGOrder`) and what all subgroups that fight have in common (`EECPAttackSubGroup`), but not
-the five kinds of them (`EECPASG*`), the units in them (`EECPASGU*`), nor the commander for
-defence. The other managers have headers
-with only what these need.
+the five kinds of them (`EECPASG*`) nor the units in them (`EECPASGU*`). What it knows of the
+others (`EECPIntelligence`), its defence (`EECPDefenseCommander`, `EECPMilitaryAidPackage`)
+and its scouts (`EECPExplorationManager`) are there, too. The walls (`EECPWallManager`) aren't,
+and of its personnel (`EECPPersonnel`) and the rest there is only what these need.
 
 **(cheat)** in the text marks what a human couldn't know or do; the list is under Cheats.
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
@@ -464,10 +465,65 @@ what and when (0046f4ff, 00450f36), and what a subgroup is to do next (`EECPAtta
 **How many soldiers** (0047049e): the population limit times 1 less the citizens' share
 (55 %), less those it has. The limit is its own, above **(cheat)**.
 
-**Defence** (00476428, every 8 s): 45 % of its soldiers at most, spread over
-chokepoints, heights, towns and shores by weights. It measures the enemy armies within
-55, 30 or 55 tiles (easy, medium, hard; easy only for a human ally, else 15), and sends
-for help. It also helps allies.
+**What it knows of the others** (`EECPIntelligence`, a file for each player, 0047cbcc). Every
+30 s, and at once when an attack or a new group is planned, a file is made anew from the
+player's own list of units; sight isn't asked for **(cheat)**. It has
+
+- his *armies*: soldiers near each other, with their power, middle and range (0047c94a joins
+  those that touch);
+- how many units he has of each type and family, and which he has fewest of (0047f3f5), for
+  the choice of what beats them;
+- his strength: soldiers and citizens, weighed by row 12;
+- how many deposits he gathers from, and how far his team is with its wonders;
+- on demand, the *places to attack* (0047d258): his buildings, or his units if he has none, one
+  for each region of the influence table, with how much he has around it (two regions far), and
+  the worth of his main town on top if that's on another continent. The best defended comes first.
+
+**Defence** (`EECPDefenseCommander`, 00476428). It looks every 8 s if a computer player isn't
+to defend (row 94), else every 30 s, and first (5 + the player's number) s into the game.
+45 % of its soldiers at most (row 20) are for it.
+
+*How safe a town is* (004759ce). The enemies' armies are taken from the files **(cheat)**. Those
+inside the town's outline count twice, and those outside once or more, within 55, 30 or 55 tiles
+(easy, medium, hard; on easy 15 for a town that isn't a human's). The armies of the town's
+owner count against them, within 15 tiles. What it needs is what's left of the danger by all the power
+that its owner has, at most 1. The corner of the outline nearest to an army is a place that needs help.
+
+*Each town has a state* (`EECPMilitaryAidPackage`): at ease (looks again in 35 s), or defended
+(20 s) once it needs more than row 69 allows. Its groups are dealt out over the places in turn
+(00480eff), unless they fight or are more than 35 tiles away. It asks for a new group while it has fewer than
+places that need one, three at most, or, for a town of its own, twice as many while the attackers are
+stronger (0048098a), with minutes between by row 114 (115 in a deathmatch), or row 4 for an
+ally who is human. For a group it takes the idle one of land soldiers that is closest in strength, or the
+nearest (00474835).
+
+*A decision now and then* (00474cc8), first after a random time (row 89), then by difficulty
+(rows 88 and 116). If it has fewer soldiers for defence than it wants, a new group is made: with
+the chance of row 90 for the town that needs it most, or, with none in need, for the most valuable (in one
+of four cases any of the best three); otherwise it attacks an enemy at random (0047462a).
+
+*Groups without work* (004769f7), one after the other: a scenario's orders to defend come
+first; then, for the kinds that can go there, forests (80 %), another continent (45 %), hills (35 %), a choke point
+or a town by the chances that the kind of group has, and else the middle of the continent.
+All within 35 tiles of where it is.
+
+*Also*:
+- *An ally* who needs it more is helped, one at a time (00474e85).
+- *A deathmatch's beginning* (00474a6f): up to 20 soldiers of one random class at once, as many as are lacking.
+- *The last stand* (00475120): once it has attacked and has fewer buildings than row 120 says, all
+  its citizens attack an enemy at random.
+- *Ships* (004779fa): on a map with more than 50 tiles of water it keeps a number of them (rows 5
+  and 44), looked at every so many minutes (row 118). If its population has no room for them it
+  **kills citizens** of its own.
+
+**Scouts** (`EECPExplorationManager`, 0047b395, every 30 s). It wants a number on land, at sea
+and in the air (rows 8, 9 and 10); at sea only with water on the map and technology 2023, in the air with technology
+10008 and after its first attack. It makes the fastest class that can be made, isn't for a fight,
+takes one place in the population and isn't older than the epoch before its own (0042db66). Older scouts don't
+count, so new ones are made with the epochs. Where a scout goes is the unit's own work
+([UNITAI.md](UNITAI.md)).
+
+More of the defence, in `EECPCombatManager`:
 
 - *A wonder* of its own or an ally's (0047283e): 30 to 40, 20 to 30 or 10 to 15 % of its
   groups by difficulty, fewer the harder it is, if it has at least four; all of them if the
@@ -575,6 +631,9 @@ From the code. Playing would tell which matter.
   the orders of earlier epochs, and an order that can't be paid is tried again each time.
 - Without the building for a unit it spends on all the kinds that make it.
 - No wonders.
+- Its defence is drawn to armies that are far away: within its reach an army counts for more the farther it is
+  (004759ce, BUGS.md), and its own count for more against it, too.
+- Defenders are few and are asked for one group at a time, minutes apart. A town at ease isn't looked at for 35 s.
 - Prophets cast the best calamity of the moment, by themselves: nothing coordinates them
   with an attack.
 - Settings that do nothing: rows 16, 17, 43, 45, 74 to 76, 80 to 85, 113, and 27 (the
@@ -624,6 +683,7 @@ reactions, less looking ahead, instead of prices.
 | virtual +0x6c, +0x7c, +0x80, +0xb4, +0x54 of `EEComputerPlayer` | back to `EEPlayer`'s, and prices, limit, epochs are honest |
 | 0046f4ff, `EECPCombatManager` | whom it attacks and when: everything it knows of the enemies goes by here |
 | 00455ecf, 00455d09, 0045462a, `EECPAttackGroup` | where a group goes next |
+| 0047cbcc, `EECPIntelligencePlayerFile` | what it knows of a player. A file made only from what it may see makes its targets, counters and defence honest at once: all of them read only this |
 | 005bd685, 0043d330 | the epoch's half time and free upgrades |
 | virtual +0xa4 (0043dcbf), and the others of `EEComputerPlayer`'s own | events: an epoch reached, a change of stance (+0xa8) |
 | 0060fdca | where its citizens drop things off; to be left to ours |
@@ -638,7 +698,7 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 ## Open
 
 - Read only in part: the walls (from 00499e20, from the third epoch on), how groups
-  board transports, the use of aircraft, defence groups' places (004769f7), what the subgroups
+  board transports, the use of aircraft, what the subgroups
   of each kind have of their own, and the state machines of the units in them.
 - Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is
   always on.

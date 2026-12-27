@@ -22,6 +22,7 @@ class EEComputerPlayer;
 class EEPlayer;
 class EEUnit;
 class FSFile;
+struct EECPDefenseScreen;
 struct EEReplacedUnit;
 
 // (our names) which parts of its groups are to be found: those that are on
@@ -93,6 +94,7 @@ public:
     void FUN_004737e7(std::vector<EECPAttackSubGroup *> &groups, EECPCountScreen &screen);
     void FUN_0047384b(std::vector<EECPAttackSubGroup *> &groups, EECPGroupScreen &screen);
     void FUN_004738d6(std::vector<EECPAttackSubGroup *> &groups, EECPWonderScreen &screen);
+    void FUN_00478c09(std::vector<EECPAttackSubGroup *> &groups, EECPDefenseScreen &screen);
 
     // (our name)
     EECPAttackGroup *GetGroup(U32 group) { return group < mGroups.size() ? mGroups[group] : NULL; }

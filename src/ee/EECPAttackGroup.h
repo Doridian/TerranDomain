@@ -24,6 +24,7 @@ class EEUnit;
 class EEUnitClass;
 class FSFile;
 struct EECPCountScreen;
+struct EECPDefenseScreen;
 struct EECPGroupScreen;
 struct EECPWonderScreen;
 
@@ -78,6 +79,7 @@ public:
     void FUN_00473a06(std::vector<EECPAttackSubGroup *> &groups, EECPCountScreen &screen);
     void FUN_00473a8c(std::vector<EECPAttackSubGroup *> &groups, EECPGroupScreen &screen);
     void FUN_00473ad9(std::vector<EECPAttackSubGroup *> &groups, EECPWonderScreen &screen);
+    void FUN_004792ed(std::vector<EECPAttackSubGroup *> &groups, EECPDefenseScreen &screen);
 
     EEPlayer *FUN_00461319() const { return (EEPlayer *)EEWorld::DAT_00918300.mPlayers[mTask.GetPlayerNumber()]; }     // whom it attacks
 

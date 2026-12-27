@@ -5,6 +5,7 @@
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
 004014c3	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode> >::`scalar deleting dtor'	match	
+004014e5	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode> >::Clear	match	
 0040164c	EEAAddChatMessage::FUN_0040164c	match	
 00401743	EEABootClientFromCanceledGame::FUN_0040164c	match	
 004017be	EEABuild::~EEABuild	match	
@@ -119,6 +120,7 @@
 00409914	Class_00409914::FUN_00409914	match	
 00409931	Class_00409914::FUN_00409931	match	
 0040cebd	EECalamityManager::Instance	match	
+0040cfc7	FUN_0040cfc7	match	
 0040dcce	EEPlayer::FUN_0040dcce	match	
 0040dd2e	EEAIArea::FUN_0040dd2e	match	
 0040dd73	EEUnitSetManager::FUN_0040dd73	match	
@@ -183,6 +185,7 @@
 004116bc	EEAIArea::FUN_004116bc	match	
 0041181f	FUN_00488b73	equiv	
 004119bd	FUN_00488b73	equiv	
+004120ab	std::vector<U2DPoint<long>, std::allocator<U2DPoint<long> > >::push_back	match	
 004120d7	U2DPoint<long>::FUN_004120d7	match	
 0041210d	U2DPoint<long>::FUN_0041210d	match	
 00412187	U2DPolygon<long>::FUN_00412187	match	
@@ -283,6 +286,7 @@
 00416220	U2DPolygon<long>::MakeConvex	match	
 00416269	U2DConvexHull<long>::ComputeArea	equiv	
 0041636d	U2DConvexHull<long>::SetPoints	equiv	
+004164ef	U2DRectangle<long>::Extend	match	
 00416530	U2DConvexHull<long>::GetTileRows	equiv	
 0041660a	U2DConvexHull<long>::AddTileRows	match	
 0041682c	U2DConvexHull<long>::Load	match	
@@ -670,11 +674,16 @@
 0042d1ed	EEAIFOPAvailablePersonnelGatherer::FUN_0042d1ed	match	
 0042d24d	EEAIFOPAvailablePersonnelGatherer::FUN_0042d24d	match	
 0042d2ad	NewestEpochSorter::operator()	match	
+0042d32c	EECPDefenseScreen::FUN_0042d32c	match	
+0042d33c	EECPDefenseScreen::FUN_0042d33c	match	
+0042d421	EECPDefenseScreen::FUN_0042d421	equiv	
 0042d4a1	EEAIFOFavoriteUnitScreener::FUN_0042d99d	match	
 0042d629	EECPUSFavoriteUnitsScreen::FUN_0042d629	match	
 0042d732	EECPUSFavoriteUnitsScreen::FUN_0042d732	match	
 0042d833	EECPUSFavoriteUnitsScreen::FUN_0042d833	match	
 0042d99d	EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d	match	
+0042db66	EEAIFOAcceptableComputerPlayerExplorerUnitScreener::FUN_0042d99d	match	
+0042dc21	Class_0042dc21::operator()	match	
 0042dc67	EEAIFOBestRegionToAttack::EEAIFOBestRegionToAttack	match	
 0042dc90	EEAIFOBestInfluenceRegionToAttack::EEAIFOBestInfluenceRegionToAttack	match	
 0042dcac	EEAIFOBestInfluenceRegionToAirStrike::EEAIFOBestInfluenceRegionToAirStrike	match	
@@ -842,14 +851,17 @@
 00442246	EECPAGTask::FUN_00442246	match	
 00442267	EECPAGTask::`scalar deleting dtor'	match	
 00442283	EECPAGTask::~EECPAGTask	match	
+00444007	std::vector<EECPILocation, std::allocator<EECPILocation> >::push_back	match	
 004446d3	EEComplexUnit::FUN_004446d3	match	
 004446ef	EEInfluenceTable::FUN_004446ef	match	
+0044471f	EECPIntelligence::FUN_0044471f	match	
 00444760	EECPPersonnelRequest::FUN_00444760	match	
 00444767	EECPPersonnelRequest::FUN_00444767	match	
 004447a1	EECPAttackSubGroupUnit::FUN_004447a1	match	
 004447b7	EECPAttackSubGroup::FUN_004447b7	match	
 00444c0a	std::vector_iterator<U2DGrahamsAlgorithm<long>::IndexedPoint, U2DGrahamsAlgorithm<long>::IndexedPoint *, U2DGrahamsAlgorithm<long>::IndexedPoint &>::operator+	match	
 00444e8c	EEAEExtraDamageFunctor::Slot30	match	
+00445c59	std::vector<EEPlayer *, std::allocator<EEPlayer *> >::push_back	match	
 0044695d	EEAIGPGModifierLandWallAvoider::FUN_00414b89	match	
 0044a42c	EEAIGraphPathGoalModifierBase::`scalar deleting dtor'	match	
 0044e46e	RTSTile::FUN_0044e46e	match	
@@ -935,6 +947,7 @@
 00457597	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::resize	match	
 004575d5	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::pop_front	match	
 004578bc	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::Tidy	match	
+004578d5	std::vector<EECPILocation, std::allocator<EECPILocation> >::Tidy	match	
 0045906e	EECPILocation::~EECPILocation	match	
 00459075	EEAIFOContinentScreenBase::FUN_00459075	match	
 00459082	EEAIFOContinentScreenBase::FUN_00459082	match	
@@ -1182,7 +1195,7 @@
 0046b904	std::AdjustHeap	match	
 0046b975	std::PopHeap	match	
 0046b9cb	std::AdjustHeap	match	
-0046ba5f	std::PopHeap	equiv	
+0046ba5f	std::PopHeap	match	
 0046bad8	std::AdjustHeap	match	
 0046bb52	std::PopHeap	match	
 0046bbc2	std::AdjustHeap	match	
@@ -1293,11 +1306,163 @@
 00473ca7	EECPCombatStrategy::FUN_00473ca7	match	
 00473ce2	EECPCombatStrategy::FUN_00473ce2	match	
 00473e71	EECPCombatStrategy::FUN_00473e71	match	
-00474e82	EECalamityClass::Slot28	match	
+004741b1	EECPUGatherBuildingUnitsCount::FUN_0042dd0b	match	
+004741e7	EECPUGatherBuildingUnitsCount::FUN_0042dd24	match	
+00474228	EECPUGatherBuildingUnitsCount::FUN_0042dd36	match	
+0047426b	EECPUGatherCitizenUnits::FUN_0042dd24	match	
+004742a1	EECPUGatherCitizenUnits::FUN_0042dd36	match	
+004742f3	EECPUGatherNavalUnitsCount::FUN_0042dd0b	match	
+0047433a	EECPUGatherNavalUnitsCount::FUN_0042dd24	match	
+00474373	EECPUGatherNavalUnitsCount::FUN_0042dd36	match	
+004743c6	EEAIFOGatherAllDeathMatchDefenseBuildUpUnits::FUN_0042d99d	equiv	
+00474556	EECPDefenseCommander::EECPDefenseCommander	match	
+004745e6	EECPDefenseCommander::`scalar deleting dtor'	match	
+00474602	EECPDefenseCommander::~EECPDefenseCommander	match	
+0047462a	EECPDefenseCommander::FUN_0047462a	match	
+004746ad	EECPDefenseCommander::FUN_004746ad	match	
+004747c6	EECPDefenseCommander::FUN_004747c6	match	
+00474835	EECPDefenseCommander::FUN_00474835	equiv	
+00474a6f	EECPDefenseCommander::FUN_00474a6f	match	
+00474cc8	EECPDefenseCommander::FUN_00474cc8	match	
+00474e82	EECPDefenseCommander::FUN_00474e82	match	
+00474e85	EECPDefenseCommander::FUN_00474e85	equiv	
+00475120	EECPDefenseCommander::FUN_00475120	match	
+004751f1	EECPDefenseCommander::FUN_004751f1	equiv	
+00475270	EECPDefenseCommander::FUN_00475270	match	
+004753a9	EECPDefenseCommander::FUN_004753a9	equiv	
+004755df	EECPDefenseCommander::FUN_004755df	match	
+0047562c	EECPDefenseCommander::FUN_0047562c	equiv	
+00475908	EECPUGatherCitizenUnits::FUN_0042dd0b	match	
+0047590d	EECPUGatherCitizenUnits::`scalar deleting dtor'	match	
+00475938	EECPDefenseCommander::FUN_00475938	match	
+004759ce	EECPDefenseCommander::FUN_004759ce	equiv	
+00475fe1	EECPDefenseCommander::FUN_00475fe1	match	
+004761b8	EECPDefenseCommander::FUN_004761b8	equiv	
+00476428	EECPDefenseCommander::FUN_00476428	match	
+0047648f	EECPDefenseCommander::FUN_0047648f	match	
+004766d8	EECPDefenseCommander::FUN_004766d8	equiv	
+004769f7	EECPDefenseCommander::FUN_004769f7	equiv	
+004775f3	EECPDefenseCommander::FUN_004775f3	match	
+00477656	EECPDefenseCommander::FUN_00477656	match	
+004777ea	EECPDefenseCommander::FUN_004777ea	equiv	
+0047793a	EECPDefenseCommander::FUN_0047793a	match	
+004779fa	EECPDefenseCommander::FUN_004779fa	equiv	
+00477bdd	EEAIFOUnitsToKillForNavalMaintenance::EEAIFOUnitsToKillForNavalMaintenance	match	
+00477c0c	EEAIFOUnitsToKillForNavalMaintenance::FUN_0042cf5e	match	
+00477c5b	EEAIFOUnitsToKillForNavalMaintenance::FUN_0042cfb5	match	
 00477c76	EEAIFOUnitsToKillForMilitary::`scalar deleting dtor'	match	
+00478120	std::vector<EECPThreat, std::allocator<EECPThreat> >::push_back	match	
+0047814c	std::vector<EECPThreat, std::allocator<EECPThreat> >::erase	match	
+00478196	std::vector<std::pair<EEPlayer *, unsigned long>, std::allocator<std::pair<EEPlayer *, unsigned long> > >::push_back	match	
+004788db	std::vector_iterator<EECPThreat, EECPThreat *, EECPThreat &>::operator-	match	
+004788ef	std::sort	match	
+004789ac	FUN_004789ac	match	
+004789d3	std::sort	match	
+00478a8e	std::sort	match	
+00478b49	std::sort	match	
+00478c09	EECPAttackCommander::FUN_00478c09	match	
+00478c6e	EEPlayer::FUN_00478c6e	match	
+00478cf0	std::copy	match	
+00478d54	std::copy_backward	match	
+00478db4	std::pair<U2DPoint<long>, EECPThreat>::pair<U2DPoint<long>, EECPThreat>	match	
+00478dd7	std::InsertionSort	match	
+00478e00	std::Sort	match	
+00478ed3	std::InsertAllUnguarded	match	
+00478f36	std::InsertionSort	match	
+00478f5f	std::Sort	match	
+00479038	std::InsertAllUnguarded	match	
+00479077	std::InsertionSort	match	
+004790a0	std::Sort	match	
+00479179	std::InsertAllUnguarded	match	
+004791b8	std::InsertionSort	match	
+004791e1	std::Sort	match	
+004792b9	std::InsertAllUnguarded	match	
+004792ed	EECPAttackGroup::FUN_004792ed	match	
+0047933a	std::InsertionSort	match	
+004793cb	std::make_heap	match	
+00479405	std::sort_heap	match	
+00479446	std::Partition	match	
+00479544	std::InsertUnguarded	match	
+004795c4	std::InsertionSort	match	
+00479679	std::vector_iterator<EECPThreat, EECPThreat *, EECPThreat &>::operator++	match	
+0047967f	std::make_heap	match	
+004796bc	std::sort_heap	match	
+004796fb	std::Partition	match	
+004797f0	std::InsertUnguarded	match	
+0047981a	std::InsertionSort	match	
+004798d7	std::make_heap	match	
+00479914	std::sort_heap	match	
+00479953	std::Partition	match	
+00479a79	std::InsertUnguarded	match	
+00479aac	std::InsertionSort	match	
+00479b48	std::make_heap	match	
+00479b82	std::sort_heap	match	
+00479bc3	std::Partition	match	
+00479caf	std::InsertUnguarded	match	
+00479cdf	std::MakeHeap	match	
+00479d23	std::pop_heap	match	
+00479d4c	std::MakeHeap	match	
+00479da9	std::pop_heap	match	
+00479dd2	std::iter_swap	match	
+00479df7	std::MakeHeap	match	
+00479e54	std::pop_heap	match	
+00479e7d	std::MakeHeap	match	
+00479ec8	std::pop_heap	match	
+00479ef1	std::AdjustHeap	match	
+00479f56	std::PopHeap	match	
+00479fa9	std::AdjustHeap	match	
+0047a037	std::PopHeap	match	
+0047a0a5	std::IterSwap	match	
+0047a0cf	std::AdjustHeap	match	
+0047a16b	std::PopHeap	match	
+0047a1d9	std::AdjustHeap	match	
+0047a254	std::PopHeap	match	
+0047a2cb	std::PushHeap	match	
+0047a30a	std::PopHeap	match	
+0047a33e	std::PushHeap	match	
+0047a396	std::PopHeap	match	
+0047a3da	std::vector_iterator<EECPThreat, EECPThreat *, EECPThreat &>::operator-	match	
+0047a3eb	std::PushHeap	match	
+0047a44e	std::PopHeap	match	
+0047a492	std::PushHeap	match	
+0047a4dc	std::PopHeap	match	
+0047a531	EEAIContinentManager::FUN_0047a531	match	
+0047a54a	EEAIFOCurrentlyBuildableUnitScreener::EEAIFOCurrentlyBuildableUnitScreener	match	
 0047a55c	EECPUMGatherUnitsScreenBase::EECPUMGatherUnitsScreenBase	match	
+0047a584	EECPThreat::EECPThreat	match	
+0047a59d	EECPThreat::EECPThreat	match	
+0047a5d5	EECPThreat::operator=	match	
+0047a606	EECPMilitaryAidPackage::FUN_0047a606	match	
+0047a632	EECPMilitaryAidPackage::`scalar deleting dtor'	match	
+0047a65c	EECPDefenseCommander::FUN_0047a65c	match	
+0047a686	EECPDefenseCommander::FUN_0047a686	match	
+0047a6c9	std::vector<EETown *, std::allocator<EETown *> >::push_back	match	
+0047abb5	EECPExplorationManager::EECPExplorationManager	match	
+0047abf7	EECPExplorationManager::`scalar deleting dtor'	match	
+0047ac13	EECPExplorationManager::~EECPExplorationManager	match	
+0047ac74	EECPExplorationManager::FUN_0047ac74	equiv	
+0047af54	EECPExplorationManager::FUN_0047af54	match	
+0047afa9	EECPExplorationManager::FUN_0047afa9	match	
+0047b072	EECPExplorationManager::FUN_0047b072	equiv	
+0047b157	EECPExplorationManager::FUN_0047b157	match	
+0047b257	EECPExplorationManager::FUN_0047b257	match	
+0047b2f9	EECPExplorationManager::FUN_0047b2f9	match	
+0047b395	EECPExplorationManager::FUN_0047b395	equiv	
 0047bc46	FUN_0047bc46	equiv	
 0047bce4	FUN_0047bce4	equiv	
+0047bdb2	EECPIArmy::EECPIArmy	match	
+0047bdf0	EECPIArmy::FUN_0047bdf0	match	
+0047be74	EECPIArmy::FUN_0047be74	match	
+0047bee9	EECPIArmy::FUN_0047bee9	match	
+0047bf9a	U2DRectangle<long>::FUN_005dfafc	match	
+0047c047	U2DRectangle<long>::FUN_005dfdd8	match	
+0047c252	U2DPoint<long>::FUN_005dffe3	match	
+0047c360	U2DRectangle<long>::GetBottomLeft	match	
+0047c371	U2DRectangle<long>::GetTopRight	match	
+0047c383	U2DPoint<long>::FUN_005e04d1	equiv	
+0047c446	EECPIArmy::`scalar deleting dtor'	match	
+0047c468	U2DRectangle<long>::GetBottomRight	match	
+0047c479	U2DRectangle<long>::GetTopLeft	match	
 0047c4bd	EECPILocation::EECPILocation	match	
 0047c4e8	EECPILocation::EECPILocation	match	
 0047c502	EECPILocation::EECPILocation	match	
@@ -1312,9 +1477,145 @@
 0047c859	EECPILocation::FUN_0047c859	match	
 0047c879	EECPILocation::FUN_0047c879	match	
 0047c8b7	EECPILocation::operator=	match	
+0047c8de	EECPIntelligencePlayerFile::EECPIntelligencePlayerFile	match	
+0047c94a	EECPIntelligencePlayerFile::FUN_0047c94a	match	
+0047cbcc	EECPIntelligencePlayerFile::FUN_0047cbcc	match	
+0047d043	EEAIFOIntelligenceAIFamilyAndUnitTypeSorter::`scalar deleting dtor'	match	
+0047d060	EECPIntelligencePlayerFile::FUN_0047d060	match	
+0047d06b	EECPIntelligencePlayerFile::FUN_0047d06b	match	
 0047d0d9	EECPIntelligencePlayerFile::FUN_0047d0d9	match	
+0047d0e6	EECPIntelligencePlayerFile::FUN_0047d0e6	match	
+0047d11c	EECPIntelligencePlayerFile::FUN_0047d11c	match	
+0047d1c0	EECPIntelligencePlayerFile::FUN_0047d1c0	match	
+0047d258	EECPIntelligencePlayerFile::FUN_0047d258	match	
+0047d5c4	EECPIntelligencePlayerFile::FUN_0047d5c4	match	
+0047d675	EECPIntelligencePlayerFile::FUN_0047d675	match	
+0047d6d9	EECPIntelligencePlayerFile::FUN_0047d6d9	match	
+0047d7ed	EECPIntelligencePlayerFile::FUN_0047d7ed	match	
+0047d87b	EECPIntelligence::EECPIntelligence	match	
+0047d8a7	EECPIntelligence::`scalar deleting dtor'	match	
+0047d8c3	EECPIntelligence::~EECPIntelligence	match	
+0047d90b	EECPIntelligence::FUN_0047d90b	match	
+0047d99a	EECPIntelligence::FUN_0047d99a	match	
+0047da4c	std::vector<EECPIArmy *, std::allocator<EECPIArmy *> >::push_back	match	
+0047da78	std::vector<EECPIntelligencePlayerFile::ClassCount, std::allocator<EECPIntelligencePlayerFile::ClassCount> >::push_back	match	
+0047daa4	std::vector<EECPIntelligencePlayerFile::ClassCount, std::allocator<EECPIntelligencePlayerFile::ClassCount> >::clear	match	
+0047dadf	std::vector<EECPIntelligencePlayerFile::FamilyCount, std::allocator<EECPIntelligencePlayerFile::FamilyCount> >::push_back	match	
+0047db0b	std::vector<EECPIntelligencePlayerFile::FamilyCount, std::allocator<EECPIntelligencePlayerFile::FamilyCount> >::clear	match	
+0047db71	std::vector<std::pair<EEComplexUnit *, long>, std::allocator<std::pair<EEComplexUnit *, long> > >::push_back	match	
+0047dbf7	std::vector<EECPIntelligencePlayerFile::ClassCount, std::allocator<EECPIntelligencePlayerFile::ClassCount> >::erase	match	
+0047dc8b	std::vector<EECPIntelligencePlayerFile::FamilyCount, std::allocator<EECPIntelligencePlayerFile::FamilyCount> >::erase	match	
+0047e2f4	std::sort	match	
+0047e3b4	std::sort	match	
+0047e4ab	EEAIFOIntelligenceAIFamilyAndUnitTypeSorter::EEAIFOIntelligenceAIFamilyAndUnitTypeSorter	match	
+0047e4c0	std::vector_iterator<EECPIntelligencePlayerFile::ClassCount, EECPIntelligencePlayerFile::ClassCount *, EECPIntelligencePlayerFile::ClassCount &>::operator-	match	
+0047e4d1	std::sort	match	
+0047e58e	DeleteAll	match	
+0047e5be	EEPlayer::FUN_0047e5be	match	
+0047e608	std::sort	match	
+0047e6c8	std::unique	match	
+0047e734	std::sort	match	
+0047e7f4	std::copy	match	
+0047e81f	std::copy	match	
+0047e89d	std::copy_backward	match	
+0047e91a	std::copy_backward	match	
+0047e9b9	std::InsertionSort	match	
+0047e9e2	std::Sort	match	
+0047eaba	std::InsertAllUnguarded	match	
+0047eb03	std::InsertionSort	match	
+0047eb36	std::Sort	match	
+0047ec42	std::InsertAllUnguarded	match	
+0047ec9a	std::Sort	match	
+0047ed6d	std::InsertAllUnguarded	match	
+0047ed9e	std::InsertionSort	match	
+0047edc7	std::Sort	match	
+0047ee9f	std::InsertAllUnguarded	match	
+0047eed3	std::adjacent_find	match	
+0047ef0f	PlaceRegionEqual::operator()	equiv	
+0047ef66	std::unique_copy	match	
+0047efb5	std::InsertionSort	match	
+0047efde	std::Sort	match	
+0047f0b6	std::InsertAllUnguarded	match	
+0047f0ea	std::InsertionSort	match	
+0047f19d	std::make_heap	match	
+0047f1d7	std::sort_heap	match	
+0047f218	std::Partition	match	
+0047f2f6	std::InsertUnguarded	match	
+0047f325	std::InsertionSort	match	
+0047f3f5	EEAIFOIntelligenceAIFamilyAndUnitTypeSorter::operator()	match	
+0047f466	std::make_heap	match	
+0047f4ad	std::sort_heap	match	
+0047f4f9	std::Partition	match	
+0047f61e	std::InsertUnguarded	match	
+0047f6f7	std::make_heap	match	
+0047f731	std::sort_heap	match	
+0047f772	std::Partition	match	
+0047f870	std::InsertionSort	match	
+0047f922	PlaceRegionSorter::operator()	match	
+0047f980	std::make_heap	match	
+0047f9ba	std::sort_heap	match	
+0047f9fb	std::Partition	match	
+0047fb12	std::InsertUnguarded	match	
+0047fb4e	std::UniqueCopyBy	match	
+0047fb90	std::InsertionSort	match	
+0047fc42	std::make_heap	match	
+0047fc7c	std::sort_heap	match	
+0047fcbd	std::Partition	match	
+0047fdd4	std::InsertUnguarded	match	
+0047fe10	std::MakeHeap	match	
+0047fe74	std::pop_heap	match	
+0047fe9d	std::iter_swap	match	
+0047fec2	std::MakeHeap	match	
+0047ff38	std::pop_heap	match	
+0047ff6b	std::iter_swap	match	
+0047ff90	std::pop_heap	match	
+0047ffb9	std::MakeHeap	match	
+00480004	std::pop_heap	match	
+0048002d	std::UniqueCopyBy	match	
+00480070	std::MakeHeap	match	
+004800bb	std::pop_heap	match	
+004800e4	std::AdjustHeap	match	
+0048015f	std::PopHeap	match	
+004801d6	std::IterSwap	match	
+004801f7	std::AdjustHeap	match	
+004802ab	std::PopHeap	match	
+0048032d	std::IterSwap	match	
+0048035c	std::AdjustHeap	match	
+004803e4	std::PopHeap	match	
+0048043a	std::AdjustHeap	match	
+004804c2	std::PopHeap	match	
+00480518	std::PushHeap	match	
+00480563	std::PopHeap	match	
+004805ab	std::PushHeap	match	
+00480623	std::PopHeap	match	
+004806f2	std::PushHeap	match	
+00480752	std::PopHeap	match	
+0048078f	std::PushHeap	match	
+004807ef	std::PopHeap	match	
 0048082c	EEInfluenceTable::FUN_0048082c	match	
+00480865	EECPIntelligencePlayerFile::ClassCount::ClassCount	match	
+0048087e	EECPIntelligencePlayerFile::FamilyCount::FamilyCount	match	
+00480891	EECPIntelligencePlayerFile::`scalar deleting dtor'	match	
+004808d5	EECPMilitaryAidPackage::EECPMilitaryAidPackage	match	
+0048098a	EECPMilitaryAidPackage::FUN_0048098a	match	
+00480b4e	EECPMilitaryAidPackage::FUN_00480b4e	match	
+00480b56	EECPMilitaryAidPackage::FUN_00480b56	match	
+00480bcc	EECPMilitaryAidPackage::FUN_00480bcc	match	
+00480c4d	EECPMilitaryAidPackage::FUN_00480c4d	match	
+00480c7f	EECPMilitaryAidPackage::FUN_00480c7f	match	
+00480d08	EECPMilitaryAidPackage::FUN_00480d08	match	
+00480eff	EECPMilitaryAidPackage::FUN_00480eff	match	
+00481186	EECPMilitaryAidPackage::FUN_00481186	match	
+00481200	EECPMilitaryAidPackage::FUN_00481200	match	
+00481248	EECPMilitaryAidPackage::FUN_00481248	match	
+004812a5	EECPMilitaryAidPackage::FUN_004812a5	match	
+004813a6	EECPMilitaryAidPackage::FUN_004813a6	match	
+004813ae	EECPMilitaryAidPackage::FUN_004813ae	match	
+0048143e	EECPMilitaryAidPackage::FUN_0048143e	match	
+0048149d	EECPMilitaryAidPackage::FUN_0048149d	match	
+004814f3	EECPMilitaryAidPackage::FUN_004814f3	match	
 00481857	EECPPersonnelRequest::FUN_00481857	match	
+00481c10	EECPPersonnelRequest::FUN_00481c10	match	
 004841f6	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::clear	match	
 00485844	EECPResearchManager::EECPResearchManager	match	
 004858d9	EECPResearchManager::FUN_004858d9	equiv	
@@ -4035,7 +4336,8 @@
 0059db87	UIListBox<EESEUITTData>::ProcessHome	match	
 0059dbef	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::`scalar deleting dtor'	match	
 0059dc0b	UIListBox<EESEUITTData>::`scalar deleting dtor'	match	
-0059e1bc	std::vector<EESEUITTData, std::allocator<EESEUITTData> >::size	match	
+0059e1bc	std::vector<EECPThreat, std::allocator<EECPThreat> >::size	match	
+0059e3c5	std::vector_iterator<DbWorldRow, const DbWorldRow *, const DbWorldRow &>::operator+	match	
 0059f00e	EESEAPaintMoutains::EESEAPaintMoutains	match	
 0059f038	EESEAPaintMoutains::`scalar deleting dtor'	match	
 0059f087	std::deque<EEPaintBox, std::allocator<EEPaintBox> >::deque<EEPaintBox, std::allocator<EEPaintBox> >	match	
@@ -4181,7 +4483,7 @@
 005a78ea	std::BufferedMerge	match	
 005a7cf7	std::BufferedMerge	match	
 005a8051	std::InsertionSort	match	
-005a80fb	std::vector_iterator<EESMPendingEffect, EESMPendingEffect *, EESMPendingEffect &>::operator++	match	
+005a80fb	std::vector_iterator<EECPIntelligencePlayerFile::ClassCount, EECPIntelligencePlayerFile::ClassCount *, EECPIntelligencePlayerFile::ClassCount &>::operator++	match	
 005a8101	std::ChunkedMerge	match	
 005a8245	std::ChunkedMerge	match	
 005a82f2	std::copy	match	
@@ -4216,7 +4518,7 @@
 005a9c00	EEComplexDoppelganger::FUN_005a9c00	match	
 005a9cdb	EEScenarioManager::FUN_005a9cdb	match	
 005a9d1b	FUN_005a9d1b	match	
-005a9d66	std::vector_iterator<GE3DPoint, GE3DPoint *, GE3DPoint &>::operator+	match	
+005a9d66	std::vector_iterator<EECPIntelligencePlayerFile::ClassCount, EECPIntelligencePlayerFile::ClassCount *, EECPIntelligencePlayerFile::ClassCount &>::operator+	match	
 005a9d7b	EESMArea::EESMArea	match	
 005a9df8	EESMArea::~EESMArea	match	
 005a9e1d	EESMArea::FUN_005a9e1d	match	
@@ -4672,7 +4974,7 @@
 005e04bb	U2DRectangle<float>::GetTopRight	match	
 005e04d1	U2DPoint<float>::FUN_005e04d1	match	
 005e0641	EEAGSlower::operator()	match	
-005e0c51	U2DPoint<float>::FUN_005e0c51	equiv	
+005e0c51	U2DPoint<float>::FUN_004120d7	match	
 005e14bf	EEGroupPathRequest::FUN_005e14bf	match	
 005e1521	EEActiveGroup::FUN_005f62fd	match	
 005e152f	EEGoalQueueContainer::FUN_005e152f	match	

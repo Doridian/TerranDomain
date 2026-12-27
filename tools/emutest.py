@@ -1298,16 +1298,16 @@ class Pair:
         r.writes = self.collect()
         for a in self.mapped:
             uc.mem_unmap(a, 0x1000)
-        for a in r.writes:
-            dirty.add(a >> 12)
-        for e in r.events:
-            for a in e.writes:
-                dirty.add(a >> 12)
-        for p in dirty:
+        written = {a >> 12 for a in r.writes} | {a >> 12 for e in r.events for a in e.writes}
+        for p in dirty | written:
             if w.inside(p << 12):
                 uc.mem_write(p << 12, w.image[(p << 12) - MOD.base:][:0x1000])
             elif OURS <= p << 12 < w.next:
                 uc.mem_write(p << 12, w.ours_as_loaded[(p << 12) - OURS:][:0x1000])
+            else:
+                continue
+            if p in written:            # code may have run as it was
+                uc.ctl_remove_cache(p << 12, (p << 12) + 0x1000)
         return r
 
     def bases(self, eip: int) -> list[int]:

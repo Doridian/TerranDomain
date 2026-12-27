@@ -2,12 +2,14 @@
 
 #include "EEAIFOUnitSelectionScreener.h"
 #include "EECPCivilizationManager.h"
+#include "EECPExplorationManager.h"
 #include "EECPUMGatherUnitsScreenBase.h"
 #include "EECPUnitManager.h"
 #include "EEComputerPlayer.h"
 #include "EETechTree.h"
 #include "EEUnitClass.h"
 #include "EEUnitSet.h"
+#include "UnitAIWords.h"
 #include "UnitClassRows.h"
 #include "UnitFamilies.h"
 
@@ -224,5 +226,38 @@ bool EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) 
         }
     }
 done:
+    return result;
+}
+
+// Nothing for a fight, and nothing older than the epoch before the player's.
+bool EEAIFOAcceptableComputerPlayerExplorerUnitScreener::FUN_0042d99d(EEUnitClass *unitClass) const
+{
+    bool result = EEAIFOCurrentlyBuildableUnitScreener::FUN_0042d99d(unitClass);
+
+    if (result) {
+        if (unitClass->mClassType == kClassLandCitizen || unitClass->mClassType == kClassNavalCitizen
+            || unitClass->mEpoch < mPlayer->GetTechTree()->GetCurrentEpoch() - 1 || unitClass->FUN_00605692() > 1
+            || unitClass->FUN_00622017(kStateFindUnexploredArea) == NULL || unitClass->mUnknown61f
+            || unitClass->mField_3a0 != 0.0f || unitClass->mIsInSet81) {
+            result = false;
+        } else {
+            result = true;
+            switch ((U32)unitClass->mField_224) {
+            case kFamily1:
+            case kFamily3:
+            case kFamily10:
+            case kFamily13:
+            case 14:
+            case kFamily15:
+            case kFamily16:
+            case kFamily20:
+            case 25:
+            case 26:
+            case kFamilyHero:
+                result = false;
+                break;
+            }
+        }
+    }
     return result;
 }

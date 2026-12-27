@@ -49,4 +49,9 @@ public:
 
 ASSERT_SIZE(EETown, 0x9c);
 
+// (our name) whether a town is worth more than another; anything is more than none
+struct TownWorthMore {
+    bool operator()(EETown *a, EETown *b) const { return b == NULL || (a != NULL && a->mUnknown78 > b->mUnknown78); }
+};
+
 #endif

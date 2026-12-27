@@ -48,7 +48,6 @@ public:
     U2DPoint FUN_005dffe3(const U2DPoint &start, const U2DPoint &end) const;    // where the line between them is nearest
     // the same with the cosine of the angle at start known
     U2DPoint FUN_005e04d1(float cosine, const U2DPoint &start, const U2DPoint &end) const;
-    float FUN_005e0c51(const U2DPoint &other) const;    // the distance
 
     // the tiles on the way to another point; in ee only, ee:004ea51e (our name)
     void FUN_004ea51e(const U2DPoint &to, float width, std::vector<U2DPoint> &tiles) const;
@@ -129,14 +128,6 @@ T U2DPoint<T>::FUN_00489d4c(const U2DPoint &other) const
 }
 
 template <class T>
-float U2DPoint<T>::FUN_005e0c51(const U2DPoint &other) const
-{
-    T dy = mY - other.GetY();
-    T dx = mX - other.GetX();
-    return sqrt(dx * dx + dy * dy);
-}
-
-template <class T>
 U2DPoint<T> U2DPoint<T>::FUN_005e04d1(float cosine, const U2DPoint &start, const U2DPoint &end) const
 {
     U2DPoint result(*this);
@@ -144,13 +135,13 @@ U2DPoint<T> U2DPoint<T>::FUN_005e04d1(float cosine, const U2DPoint &start, const
     GEVector toPoint;
 
     if (!(start == end)) {
-        toPoint.SetX(GetX() - start.GetX());
-        toPoint.SetY(GetY() - start.GetY());
+        toPoint.SetX((float)GetX() - (float)start.GetX());
+        toPoint.SetY((float)GetY() - (float)start.GetY());
         toPoint.Normalize();
-        line.SetX(end.GetX() - start.GetX());
-        line.SetY(end.GetY() - start.GetY());
+        line.SetX((float)end.GetX() - (float)start.GetX());
+        line.SetY((float)end.GetY() - (float)start.GetY());
         line.Normalize();
-        float along = start.FUN_005e0c51(result) * cosine;
+        float along = start.FUN_004120d7(result) * cosine;
         result.SetX(line.GetX() * along + start.GetX());
         result.SetY(line.GetY() * along + start.GetY());
     }
@@ -160,25 +151,25 @@ U2DPoint<T> U2DPoint<T>::FUN_005e04d1(float cosine, const U2DPoint &start, const
 template <class T>
 U2DPoint<T> U2DPoint<T>::FUN_005dffe3(const U2DPoint &start, const U2DPoint &end) const
 {
+    GEVector line;
     U2DPoint result(*this);
     GEVector toPoint;
-    GEVector line;
 
     if (!(result == start) && !(result == end)) {
         if (start == end) {
             result = start;
         } else {
-            toPoint.SetX(mX - start.mX);
-            toPoint.SetY(mY - start.mY);
+            toPoint.SetX((float)mX - (float)start.mX);
+            toPoint.SetY((float)mY - (float)start.mY);
             toPoint.Normalize();
-            line.SetX(end.mX - start.mX);
-            line.SetY(end.mY - start.mY);
+            line.SetX((float)end.mX - (float)start.mX);
+            line.SetY((float)end.mY - (float)start.mY);
             line.Normalize();
             float cosine = line.DotProduct(toPoint);
             if (cosine >= 0.0f)
                 result = FUN_005e04d1(cosine, start, end);
             else
-                result = DistanceToSquared(start) < DistanceToSquared(end) ? start : end;
+                result = FUN_0041210d(start) < FUN_0041210d(end) ? start : end;
         }
     }
     return result;

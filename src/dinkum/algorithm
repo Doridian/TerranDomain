@@ -264,7 +264,7 @@ inline void PopHeap(It first, It last, It to, T value, Less less, Size *)
 template <class It, class Less, class T>
 inline void PopHeap(It first, It last, Less less, T *)
 {
-    PopHeap(first, last - 1, last - 1, *(last - 1), less, (ptrdiff_t *)0);
+    PopHeap(first, last - 1, last - 1, T(*(last - 1)), less, (ptrdiff_t *)0);
 }
 
 template <class It, class Less>
@@ -292,7 +292,7 @@ template <class It, class Less, class T>
 inline void InsertAllUnguarded(It first, It last, Less less, T *)
 {
     for (; first != last; ++first)
-        InsertUnguarded(first, *first, less);
+        InsertUnguarded(first, T(*first), less);
 }
 
 template <class It, class Less, class T>

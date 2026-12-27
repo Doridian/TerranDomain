@@ -7,6 +7,7 @@
 enum {
     kFamily1 = 1,
     kFamily3 = 3,                       // siege weapons
+    kFamily10 = 10,
     kFamily13 = 13,                     // against what flies
     kFamily15 = 15,                     // aircraft carriers
     kFamily16 = 16,

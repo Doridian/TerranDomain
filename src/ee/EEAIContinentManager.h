@@ -54,6 +54,7 @@ public:
         std::map<U32, EEAIArea *>::iterator area = mAreasByID.find(id);
         return area != mAreasByID.end() ? (*area).second : NULL;
     }
+    S32 FUN_0047a531() const { return mChokePoints.size(); }
     U32 GetNextID() { return ++mLastID; }                       // (our name)
     bool FUN_004264bc(S32 x, S32 y, U16 continent) const;             // whether a tile is beside a continent, or in it
     void FUN_0042559f(std::vector<U16> &continents, U16 continent) const; // those that one gets to from one

@@ -9,6 +9,8 @@
 #include "../lle/UReferenceCounter.h"
 #include "EEAIFOPAvailablePersonnelGatherer.h"
 
+#include "../lle/U2DPoint.h"
+
 #include <map>
 #include <set>
 #include <vector>
@@ -29,14 +31,14 @@ public:
         Unit &operator=(const Unit &other)
         {
             mUnit = other.mUnit;
-            mUnknown4 = other.mUnknown4;
+            mUnitClass = other.mUnitClass;
             mUnknown8 = other.mUnknown8;
             mUnknownc = other.mUnknownc;
             return *this;
         }
 
         EEComplexUnit *mUnit;               // NULL until it's there
-        U32 mUnknown4;                      // 4 its class?
+        U32 mUnitClass;                     // 4 (our name)
         U32 mUnknown8;
         bool mUnknownc;
     };
@@ -46,6 +48,7 @@ public:
     void FUN_0048199a();                    // has those trained that are missing
     void FUN_00482028();                    // the last unit isn't its any more
     void FUN_00481857();                    // its units are free
+    S32 FUN_00481c10();                     // the places in the population of all
     bool FUN_00444767() const;              // whether it has none any more
     EEComplexUnit *FUN_00444760() const;    // the last
 

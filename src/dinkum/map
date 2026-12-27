@@ -35,7 +35,7 @@ public:
     explicit multimap(const Compare &compare = Compare(), const Allocator &from = Allocator())
         : tree<K, value_type, Compare, Allocator>(compare, from) {}
 
-    iterator insert(const value_type &value) { return Base::insert(value).first; }
+    iterator insert(const value_type &value) { return Base::InsertMulti(value).first; }
 };
 
 }

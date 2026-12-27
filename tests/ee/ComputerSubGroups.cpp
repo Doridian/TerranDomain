@@ -514,7 +514,7 @@ DIFFTEST(ComputerPartTakesUnits, "EECPAttackSubGroup::FUN_0045bd56")
             EECPPersonnelRequest::Unit one;
 
             one.mUnit = t.OneIn(4) ? NULL : (EEComplexUnit *)sThings[i];
-            one.mUnknown4 = one.mUnknown8 = 0;
+            one.mUnitClass = one.mUnknown8 = 0;
             one.mUnknownc = false;
             sRequest->mUnits.push_back(one);
             sUpgrades[i]->mLineOfSight = (float)t.Random(0, 9);

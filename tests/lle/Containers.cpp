@@ -168,7 +168,7 @@ typedef PAIR(UString, TexturePointer) TexturePair;
 
 // the only tree of multimaps: one more of the same key comes after the others
 typedef std::tree<U32, ChecksumPair, std::less<U32>, std::allocator<ChecksumPair> > ChecksumTree;
-std::pair<ChecksumTree::iterator, bool> ChecksumTree::insert(const ChecksumPair &value)
+std::pair<ChecksumTree::iterator, bool> ChecksumTree::InsertMulti(const ChecksumPair &value)
 {
     Node *parent = mHead;
     Node *node = mHead->mParent;
@@ -183,18 +183,14 @@ std::pair<ChecksumTree::iterator, bool> ChecksumTree::insert(const ChecksumPair 
     return std::pair<iterator, bool>(iterator(added), true);
 }
 
-// NESynchronousServer has a map of numbers and the models' optimizers a
-// multimap, and both are the same tree to the linker. The map's operator[] adds
-// a 0, the multimap has a 0 only as its first
+// the models' optimizers have a multimap of the tree that NESynchronousServer has a map of
 typedef std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> > CountTree;
-std::pair<CountTree::iterator, bool> CountTree::insert(const CountPair &value)
+std::pair<CountTree::iterator, bool> CountTree::InsertMulti(const CountPair &value)
 {
     Node *parent = mHead;
     Node *node = mHead->mParent;
     bool isLeft = true;
     while (!node->mIsNil) {
-        if (value.second == 0 && value.first == node->mValue.first)
-            return std::pair<iterator, bool>(iterator(node), false);
         parent = node;
         isLeft = value.first < node->mValue.first;
         node = isLeft ? node->mLeft : node->mRight;
@@ -206,7 +202,7 @@ std::pair<CountTree::iterator, bool> CountTree::insert(const CountPair &value)
 
 // U2DPolygon's distances are a multimap, too
 typedef std::tree<float, DistancePair, std::less<float>, std::allocator<DistancePair> > DistanceTree;
-std::pair<DistanceTree::iterator, bool> DistanceTree::insert(const DistancePair &value)
+std::pair<DistanceTree::iterator, bool> DistanceTree::InsertMulti(const DistancePair &value)
 {
     Node *parent = mHead;
     Node *node = mHead->mParent;

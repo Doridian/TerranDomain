@@ -75,6 +75,24 @@
 0046d77d	EECPCivilizationManager::FUN_0046d77d	read	two temporaries have each other's places on the stack; otherwise the same instructions. In the emulator the same, but its inputs notice only 34 of 90 changes
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	emulated	one push and one load are an instruction earlier around the call of FUN_005531a8; otherwise the same instructions
 0046e0b9	EECPCivilizationManager::FUN_0046e0b9	emulated	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed
+0042d421	EECPDefenseScreen::FUN_0042d421	emulated	registers: the packages are in ebx and the count in edi in the original, the other way round in ours; otherwise the same instructions
+004743c6	EEAIFOGatherAllDeathMatchDefenseBuildUpUnits::FUN_0042d99d	emulated	the place of the block that returns false; otherwise the same instructions
+00474835	EECPDefenseCommander::FUN_00474835	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+00474e85	EECPDefenseCommander::FUN_00474e85	read	the original has URandom::Generate inline and calls URandom::NextInSeries, ours calls Generate, so the emulator can't compare them; which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+004751f1	EECPDefenseCommander::FUN_004751f1	emulated	the address of a vector's element is worked out and then read twice in the original, ours reads the element; otherwise the same instructions
+004753a9	EECPDefenseCommander::FUN_004753a9	emulated	which of the constants 1 and 2 is kept in a register; otherwise the same instructions
+0047562c	EECPDefenseCommander::FUN_0047562c	emulated	inlining: the original calls the constructor of the base of EECPUGatherCitizenUnits, ours that of the class, and with it other registers
+004759ce	EECPDefenseCommander::FUN_004759ce	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+004761b8	EECPDefenseCommander::FUN_004761b8	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+004766d8	EECPDefenseCommander::FUN_004766d8	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+004769f7	EECPDefenseCommander::FUN_004769f7	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+004777ea	EECPDefenseCommander::FUN_004777ea	emulated	stack slots: ours has four bytes more; otherwise the same instructions
+004779fa	EECPDefenseCommander::FUN_004779fa	emulated	the two numbers of ships are added before they are taken from those wanted, the original takes one after the other; stack slots
+0047ac74	EECPExplorationManager::FUN_0047ac74	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+0047b072	EECPExplorationManager::FUN_0047b072	emulated	the address of a vector's element is worked out before it's read in the original; otherwise the same instructions
+0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
+0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
 005b1826	EESMEffect::FUN_005b1826	read	which of two locals has which place on the stack. It comes and goes with what the headers declare: nothing in the function has changed
 0046e817	EECPCivilizationManager::FUN_0046e817	emulated	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
 0046fd28	EECPCombatManager::FUN_0046fd28	tested	registers: the original divides the unit's tile x first and keeps y in ebx, ours the other way around; the original copies the new pair once more; otherwise the same calls
@@ -315,7 +333,6 @@
 005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
 005dffe3	U2DPoint<float>::FUN_005dffe3	emulated	the two vectors are cleared in the other order, though they have the same places on the stack
 005d73f9	EEUIESIEOpen::ProcessEvent	emulated	strcmp's first argument is pushed from memory in the original, ours goes through eax; otherwise the same instructions
-005e0c51	U2DPoint<float>::FUN_005e0c51	emulated	the sum goes to sqrt before the two differences leave the FPU's stack, in the original after
 005e191d	EEComplexUnit::FUN_00628d9e	read	order of two loads: a queue's address is the vector's start plus the offset in one instruction in the original, two in ours (three places); the rest is the same. In the emulator the same in 1360 runs; what changes they notice isn't known, or there is nothing to change
 005e6024	EEComplexUnit::FUN_00628e89	tested	inlining: the original calls vector's and deque's begin() and operator+ and FUN_005e7c01 in more places, and with it another frame size; same calls, tests and stores in the same order
 005e9131	EEComplexUnit::FUN_005e9131	tested	stack slots: the result has a place of its own in the original, the parameter's in ours
@@ -490,7 +507,6 @@
 0046996e	FUN_00488b73	emulated	stack slots and registers, as for 00488b73 itself; the test is always true. Run by the replays
 0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	tested	inlining: the original has the corners of the rectangle inline, ours calls U2DPoint's constructor for them; the same regions
 0046aa9f	LeastServedSorter::operator()	tested	stack slots and the order in which the counters are set to 0
-0046ba5f	std::PopHeap	read	the last entry is read before the comparison is copied in the original, after it in ours. In the emulator the same, but for which of the two reads a bad pointer stops at
 0048ee84	EECPUnitManager::FUN_0048ee84	tested	registers and inlining: the original calls vector's operator[] where ours calls begin() and adds; same tests and other calls in the same order
 0048f18f	EECPUnitManager::FUN_0048f18f	tested	stack slots and registers; the same calls in the same order
 0048f3a6	EECPUnitManager::FUN_0048f3a6	tested	the original works out an address that it doesn't use

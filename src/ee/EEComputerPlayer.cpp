@@ -14,6 +14,7 @@
 #include "EECPBuildManager.h"
 #include "EECPCivilizationManager.h"
 #include "EECPCombatManager.h"
+#include "EECPDefenseCommander.h"
 #include "EECPDiplomacyManager.h"
 #include "EECPExplorationManager.h"
 #include "EECPPersonnel.h"

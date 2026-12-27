@@ -71,10 +71,9 @@ Ours use the original's functions, variables, vtables and imports by name.
    no table names are found. If one name of ours stands at two addresses this
    way, `make hook` says so, unless both have the same code and call the same
    functions: the linker kept two copies of some. Otherwise a name is wrong
-   somewhere, or stands for two things: `lle`'s `insert` of `map<U32, U32>` is
-   also `multimap`'s, which differs. There the one that our named functions call
-   goes first, `multimap`'s; `map`'s is only called by the original's own
-   `operator[]`. An equivalent that calls it directly would get the wrong one;
+   somewhere, or stands for two things, as the `insert` of `map<U32, U32>` and
+   of `multimap<U32, U32>` would: so `multimap`'s is `InsertMulti` in
+   `src/dinkum`;
 7. the same for a function of ours that is found by 6 and matches there;
 8. what an equivalent has in a run of instructions that is the same on both
    sides. It has to be confirmed.

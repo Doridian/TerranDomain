@@ -246,6 +246,24 @@ public:
     U32 FUN_00547df5() const { return mUnknown834.size(); }
     U32 FUN_0040dcce() const { return mTowns.size(); }
     EETown *GetTown(S32 i) { return mTowns[i]; }                    // (our name)
+    // adds its towns that pass a test
+    template <class Test>
+    void FUN_00478c6e(const Test &test, std::vector<EETown *> &towns) const
+    {
+        for (S32 i = mTowns.size() - 1; i >= 0; i--)
+            if (test(mTowns[i]))
+                towns.push_back(mTowns[i]);
+    }
+    template <class Better>
+    EETown *FUN_0047e5be(const Better &better) const                      // the best of its towns
+    {
+        EETown *best = NULL;
+
+        for (S32 i = mTowns.size() - 1; i >= 0; i--)
+            if (better(mTowns[i], best))
+                best = mTowns[i];
+        return best;
+    }
     void FUN_00555fbc(const U2DPoint<S32> &where);                  // the same
     void FUN_00555fda(FSFileSpec &file);                            // writes what of its classes is loaded
     void FUN_005564fb(EEComplexUnit *unit);                         // what its first wonder of a kind does

@@ -17,6 +17,7 @@ class EEAIFOPAvailablePersonnelGatherer;
 class EECPAttackCommander;
 class EECPAttackGroup;
 class EECPAttackSubGroup;
+class EECPDefenseCommander;
 class EECPUnitSelector;
 class EECPIntelligence;
 class EECPCombatStrategy;
@@ -30,43 +31,6 @@ class EEUnit;
 class EEUnitClass;
 class FSFile;
 struct EEReplacedUnit;
-
-// (our name) some of its units in one place
-class EECPDefenseGroup {
-public:
-    unsigned char mUnknown0[0x34];
-    U32 mUnknown34;                     // 34   a time
-};
-
-class EECPDefenseCommander {
-public:
-    EECPDefenseCommander(EEComputerPlayer *player);
-    virtual ~EECPDefenseCommander();
-
-    void FUN_00474a6f();                            // more of them, before a deathmatch starts
-    void FUN_00474e82(EEPlayer *player, bool isGone);
-    // a task for a part of a group: something to guard or to go to
-    void FUN_004769f7(EECPAttackSubGroup *group, EECPAGTask &task, bool isGuard);
-    // adds the units that can leave its groups
-    void FUN_00475938(const EECPUSGatherUnitsFromDefendingGroups &screener, std::vector<EEComplexUnit *> &units);
-    void FUN_00476428(U32 time);                    // its update
-    S32 FUN_0047648f(U32 major, U32 minor, FSFile &file);   // loads it
-    S32 FUN_004766d8(U32 major, U32 minor);                 // after loading everything
-    S32 FUN_00477656(U32 major, U32 minor, FSFile &file);   // saves it
-    void FUN_005248d4();                            // these do nothing
-    void FUN_006048ab(std::vector<EEReplacedUnit> &units);
-    void FUN_006048ab(EEComplexUnit *wonder);
-
-    std::map<U32, EECPDefenseGroup *> mGroups;      // 4
-    unsigned char mUnknown10[0x24];
-    EECPAttackCommander *mAttackCommander;          // 34
-    U32 mNextUpdate;                                // 38
-    U32 mUnknown3c;                                 // 3c   a time
-    unsigned char mUnknown40[8];
-    bool mIsActive;                     // 48   it has chosen the task
-};
-
-ASSERT_SIZE(EECPDefenseCommander, 0x4c);
 
 class EECPCombatManager {
 public:

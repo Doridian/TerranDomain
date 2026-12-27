@@ -9,6 +9,7 @@
 #define private public
 #include "../../src/ee/EEAIContinent.h"
 #include "../../src/ee/EEAIContinentManager.h"
+#include "../../src/ee/EECPDefenseCommander.h"
 #include "../../src/ee/EEComplexUnit.h"
 #include "../../src/ee/EEInfluenceTable.h"
 #include "../../src/ee/EETile.h"

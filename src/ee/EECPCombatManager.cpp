@@ -9,6 +9,7 @@
 #include "EECPBuildManager.h"
 #include "EECPCivilizationManager.h"
 #include "EECPCombatStrategy.h"
+#include "EECPDefenseCommander.h"
 #include "EECPILocation.h"
 #include "EECPIntelligence.h"
 #include "EECPPersonnel.h"
@@ -509,7 +510,7 @@ bool EECPCombatManager::FUN_0046ff24(EECPAttackSubGroup *group)
 
 void EECPCombatManager::FUN_0046ffb7(EEPlayer *player)
 {
-    std::map<U32, EECPDefenseGroup *>::iterator at;
+    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
 
     if (player != NULL && !player->mUnknown467 && !mPlayer->mUnknown467 && player != mPlayer
         && mPlayer->mIsEnemy[player->mPlayerNumber]) {
@@ -526,7 +527,7 @@ void EECPCombatManager::FUN_0046ffb7(EEPlayer *player)
             // its defence looks at everything again soon
             for (at = mDefenseCommander->mGroups.begin(); at != mDefenseCommander->mGroups.end(); ++at)
                 if ((*at).second != NULL)
-                    (*at).second->mUnknown34 /= 2;
+                    (*at).second->mNextGroup /= 2;
             mDefenseCommander->mUnknown3c /= 2;
         }
     }
@@ -534,7 +535,7 @@ void EECPCombatManager::FUN_0046ffb7(EEPlayer *player)
 
 void EECPCombatManager::FUN_004700e9(EEPlayer *player)
 {
-    std::map<U32, EECPDefenseGroup *>::iterator at;
+    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
 
     if (player != NULL && !player->mUnknown467) {
         EEComplexUnit *unit = FUN_00470ff5(player);
@@ -544,7 +545,7 @@ void EECPCombatManager::FUN_004700e9(EEPlayer *player)
             // its defence looks at everything again soon
             for (at = mDefenseCommander->mGroups.begin(); at != mDefenseCommander->mGroups.end(); ++at)
                 if ((*at).second != NULL)
-                    (*at).second->mUnknown34 /= 2;
+                    (*at).second->mNextGroup /= 2;
             mDefenseCommander->mUnknown3c /= 2;
         }
     }
@@ -1235,7 +1236,7 @@ S32 EECPCombatManager::FUN_00471980(U32 major, U32 minor)
                 mAttackCommander->FUN_0045129e(unit->mComplexUnit, groups);
                 if (groups.size() > 1) {
                     for (i = groups.size() - 1; i >= 0 && groups.size() > 1; i--)
-                        if (groups.begin()[i]->mGroup->mContinent == 0 || dynamic_cast<EECPASGLand *>(groups.begin()[i]) != NULL) {
+                        if (groups.begin()[i]->mGroup->mContinent == 0 || dynamic_cast<EECPASGTransport *>(groups.begin()[i]) != NULL) {
                             groups.begin()[i]->mGroup->FUN_004570e5(unit);
                             groups.erase(groups.begin() + i);
                         }
@@ -1246,7 +1247,7 @@ S32 EECPCombatManager::FUN_00471980(U32 major, U32 minor)
                         groups.pop_back();
                     }
                     if (groups.size() > 0
-                        && ((*groups.begin())->mGroup->mContinent == 0 || dynamic_cast<EECPASGLand *>(*groups.begin()) != NULL))
+                        && ((*groups.begin())->mGroup->mContinent == 0 || dynamic_cast<EECPASGTransport *>(*groups.begin()) != NULL))
                         mPersonnel->FUN_00483ccb(unit->mComplexUnit);
                 }
                 if (unit->mComplexUnit->mUnknown341)

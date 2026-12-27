@@ -12,6 +12,7 @@
 #include "EECPAttackSubGroupUnit.h"
 #include "EECPCivilizationManager.h"
 #include "EECPCombatStrategy.h"
+#include "EECPDefenseCommander.h"
 #include "EECPIntelligence.h"
 #include "EECPUnitManager.h"
 #include "EECPUnitRequirement.h"
