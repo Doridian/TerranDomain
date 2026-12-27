@@ -2884,6 +2884,7 @@
 004b4df4	EEMChat::ExportSize	match	
 004b4e01	EEMChat::GetMessageLabel	match	
 004b4e07	EEMChat::ImportMessage	match	
+004b4e6a	EEMCheatCode::Execute	match	
 004b4e9e	EEMCheatCode::ExportMessage	match	
 004b4f2f	EEMCheatCode::GetMessageLabel	match	
 004b4f35	EEMCheatCode::ImportMessage	match	
@@ -4059,6 +4060,7 @@
 004f487f	EEE3DVolcano::`scalar deleting dtor'	match	
 004f489b	EEE3DVolcano::EEE3DVolcano	match	
 004f4905	EEE3DVolcano::~EEE3DVolcano	match	
+004f494b	EEE3DVolcano::FUN_004f494b	equiv	
 004f6838	EEE3DVolcano::FUN_004f8512	equiv	
 004f6bd3	EEE3DVolcano::Slot30	match	
 004f6bf5	EEE3DVolcano::Slot10	match	
@@ -4245,8 +4247,8 @@
 00504daf	EERenderObject::FUN_00504daf	match	
 00504e21	EERenderObject::FUN_00504e21	match	
 005061eb	RTSRenderObject::`scalar deleting dtor'	match	
-00506249	Class_0051a4c5::FUN_00506249	match	
-00506262	Class_0051ae6a::FUN_00506262	match	
+00506249	EEAmbientWorldAnalyzer::FUN_00506249	match	
+00506262	EEAmbientSoundManager::FUN_00506262	match	
 0050627b	RenderLight::RenderLight	match	
 00506333	RenderLists::RenderLists	equiv	
 00506442	RenderUnit::RenderUnit	match	
@@ -4543,6 +4545,49 @@
 00519ff7	RTSTile::FUN_00519ff7	match	
 0051a037	RTSTile::FUN_0051a037	match	
 0051a04e	RTSTile::FUN_0051a04e	match	
+0051a2e7	EEAmbientSound::`scalar deleting dtor'	match	
+0051a303	EEAmbientSound::~EEAmbientSound	match	
+0051a316	EEAmbientSound::FUN_0051a316	match	
+0051a378	EEAmbientSound::FUN_0051a378	match	
+0051a3a8	EEAmbientSound::FUN_0051a3a8	match	
+0051a3d4	EEAmbientSound::FUN_0051a3d4	match	
+0051a40b	EEAmbientSound::FUN_0051a40b	match	
+0051a4b0	EEAmbientSound::FUN_0051a4b0	match	
+0051a4c5	EEAmbientWorldAnalyzer::FUN_0051a4c5	match	
+0051a5d5	EEAmbientWorldAnalyzer::FUN_0051a5d5	match	
+0051a5fd	EEAmbientWorldAnalyzer::FUN_0051a5fd	match	
+0051a61e	EEAmbientSoundManager::EEAmbientSoundManager	equiv	
+0051a67d	EEAmbientSoundManager::`scalar deleting dtor'	match	
+0051a699	EEAmbientSoundManager::~EEAmbientSoundManager	match	
+0051a6bf	EEAmbientSoundManager::FUN_0051a6bf	match	
+0051a74e	EEAmbientSoundManager::FUN_0051a74e	match	
+0051a7ea	EEAmbientSoundManager::FUN_0051a7ea	match	
+0051a96d	EEAmbientSoundManager::FUN_0051a96d	match	
+0051a9a3	EEAmbientSoundManager::FUN_0051a9a3	match	
+0051a9bd	EEAmbientSoundManager::FUN_0051a9bd	match	
+0051a9f0	EEAmbientSoundManager::FUN_0051a9f0	match	
+0051a9fe	EEAmbientSoundManager::FUN_0051a9fe	equiv	
+0051ac04	EEAmbientSoundManager::FUN_0051ac04	equiv	
+0051adc1	EEAmbientSoundManager::FUN_0051adc1	match	
+0051ae6a	EEAmbientSoundManager::FUN_0051ae6a	match	
+0051aef8	EEAmbientSoundManager::FUN_0051aef8	match	
+0051af34	EEAmbientSoundManager::FUN_0051af34	match	
+0051af3c	EEAmbientSoundManager::FUN_0051af3c	match	
+0051af47	EEAmbientSoundManager::FUN_0051af47	match	
+0051b597	EEAmbientSoundManager::FUN_0051b597	match	
+0051b856	EEAmbientSoundManager::FUN_0051b856	equiv	
+0051c04a	std::vector<EEAmbientSound, std::allocator<EEAmbientSound> >::resize	match	
+0051c066	std::vector<EEAmbientSound, std::allocator<EEAmbientSound> >::operator[]	match	
+0051c073	std::vector<EEAmbientSound, std::allocator<EEAmbientSound> >::clear	match	
+0051c20c	std::vector<EEAmbientSound, std::allocator<EEAmbientSound> >::Tidy	match	
+0051c245	std::vector_iterator<EEAmbientSound, EEAmbientSound *, EEAmbientSound &>::operator+	match	
+0051c707	EEAmbientSound::FUN_0051c707	match	
+0051c72b	EEAmbientSound::FUN_0051c72b	match	
+0051c753	EEAmbientSound::FUN_0051c753	match	
+0051c77f	EEAmbientSound::FUN_0051c77f	match	
+0051c7a0	EEAmbientWorldAnalyzer::`scalar deleting dtor'	match	
+0051c7bd	EEAmbientSoundManager::FUN_0051c7bd	match	
+0051c7c6	EEAmbientSoundManager::FUN_0051c7c6	match	
 0051ca95	EECameraControl::EECameraControl	match	
 0051cbe0	EECameraControl::`scalar deleting dtor'	match	
 0051cbfc	EECameraControl::~EECameraControl	match	
@@ -4587,6 +4632,28 @@
 0051f23f	EECameraControl::FUN_0051f23f	match	
 0051f2f3	EECameraControl::FUN_0051f2f3	match	
 0051f96f	FUN_0051f96f	match	
+0051f98b	EECheatCodes::EECheatCodes	match	
+0051f9ca	EECheatCodes::`scalar deleting dtor'	match	
+0051f9e6	EECheatCodes::~EECheatCodes	match	
+0051fa0c	EECheatCodes::FUN_0051fa0c	match	
+0051faaa	EECheatCodes::FUN_0051faaa	match	
+0051facd	EECheatCodes::FUN_0051facd	match	
+00520339	EECheatCodes::FUN_00520339	match	
+005205aa	EECheatCodes::FUN_005205aa	match	
+005208fc	EECheatCodes::FUN_005208fc	equiv	
+005209b6	EECheatCodes::FUN_005209b6	match	
+00520d0d	EECheatCodes::FUN_00520d0d	match	
+00520d2e	EECheatCodes::FUN_00520d2e	equiv	
+00520da6	EECheatCodes::FUN_00520da6	match	
+00520de3	EECheatCodes::FUN_00520de3	match	
+00520e33	EECheatCodes::FUN_00520e33	match	
+00520e8a	EECheatCodes::FUN_00520e8a	match	
+00520f3e	EECheatCodes::FUN_00520f3e	match	
+00520f75	EECheatCodes::FUN_00520f75	match	
+00520f98	EECheatCodes::FUN_00520f98	match	
+00520fca	EECheatCodes::FUN_00520fca	match	
+00520ffc	EECheatCodes::FUN_00520ffc	match	
+005217c1	EEMMakeWorldVisible::EEMMakeWorldVisible	match	
 00521b3b	Class_0052198c::FUN_00521b3b	match	
 00521b3f	Class_0052198c::FUN_00521b3f	match	
 00521f94	FUN_00521f94	match	
@@ -4687,6 +4754,29 @@
 0052a19a	Class_0052aa81::FUN_0052a19a	match	
 0052aa81	Class_0052aa81::FUN_0052aa81	match	
 0052b80c	Class_0052aa81::FUN_0052b80c	match	
+0052bc48	Class_0052aa81::FUN_0052bc48	match	
+0052bc6c	EETeam::FUN_0052bc6c	match	
+0052bca0	EETeam::FUN_0052bca0	match	
+0052bcfb	EETeam::FUN_0052bcfb	match	
+0052bd63	EETeam::FUN_0052bd63	match	
+0052bda2	EETeam::Load	match	
+0052be02	EETeam::Save	match	
+0052be5d	EETeam::FUN_0052be5d	match	
+0052be65	EEUnitSet::EEUnitSet	match	
+0052bead	EEUnitSet::`scalar deleting dtor'	match	
+0052bec9	EEUnitSet::~EEUnitSet	match	
+0052beed	EEUnitSet::FUN_0052beed	match	
+0052bf1a	EEUnitSet::FUN_0052bf1a	match	
+0052bf39	EEUnitSet::FUN_0052bf39	match	
+0052bf71	EEUnitSet::FUN_0052bf71	match	
+0052bfa4	EEUnitSet::FUN_0052bfa4	equiv	
+0052c046	EEUnitSetManager::~EEUnitSetManager	match	
+0052c087	EEUnitSetManager::`scalar deleting dtor'	match	
+0052c0a3	EEUnitSetManager::FUN_0052c0a3	equiv	
+0052c3a0	EEVCWonder::FUN_0052c3a0	match	
+0052c3f9	EEVCWonder::FUN_0052c3f9	match	
+0052c559	EEVCWonder::FUN_0052c559	match	
+0052c5cf	EEVCWonder::FUN_0052c5cf	match	
 0052c625	std::vector<U2DPoint<long>, std::allocator<U2DPoint<long> > >::Buy	match	
 0052cc65	EEVoting::EEVoting	match	
 0052cc7e	EEVoting::`scalar deleting dtor'	match	
@@ -4862,7 +4952,11 @@
 0053ba28	RTSWorld::FUN_0053ba28	match	
 0053ba3c	RTSWorld::FUN_0053ba3c	match	
 0053ba75	RTSDummyUnit::`scalar deleting dtor'	match	
+0053bb1d	FUN_0053bb1d	match	
+0053bb63	FUN_0053bb63	match	
 0053bd15	FUN_0053bd15	match	
+0053bfa4	FUN_0053bfa4	match	
+0053c193	FUN_0053c193	match	
 0053d016	EEPCalamityHelper::EEPCalamityHelper	match	
 0053d048	EEPCalamityHelper::`scalar deleting dtor'	match	
 0053d064	EEPCalamityHelper::~EEPCalamityHelper	match	
@@ -7940,6 +8034,7 @@
 0062e940	FUN_0062e940	match	
 0062ebd2	FUN_0062ebd2	match	
 0062ebee	FUN_0062ebee	equiv	
+0062ecd1	FUN_0062ecd1	match	
 0062f0e8	FUN_0062f0e8	match	
 0062f192	FUN_0062f192	equiv	
 0062f2e5	FUN_0062f2e5	match	
