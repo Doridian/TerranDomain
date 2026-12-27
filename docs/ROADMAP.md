@@ -67,19 +67,19 @@ the RTS engine, the game.
       docs/ENGINE.md, not written.
 - [x] `lle`, its own code (docs/ENGINE.md); what is left there are its containers'
       members, libraries and what the compiler makes.
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 75 % by size on 2026-12-27.
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 90 % by size on 2026-12-27.
       - Done, or nearly: the rule tables, units with their goals, states,
         actions, orders and movement, players, the world, formations, ghosts,
         technologies, scenarios with their conditions and effects, the main
         form with the units' panel and the small map, the drawing of terrain
-        and units.
-      - Being written: the computer player (`EEAI*`, `EECP*`, the largest part
-        left; docs/COMPUTERPLAYER.md), path finding (docs/PATHFINDING.md), the
-        scenario editor, effects.
-      - Begun at most: the menus' forms and events (`EEUIE*`, `EEUIC*`), the
-        lobby's side of WON (`EEWonNet`, `WONAPI`), the settings of a random
-        map, the civilization builder, the campaign editor, music, `WinMain`
-        and what starts the threads.
+        and units, effects, sound, the computer player
+        (docs/COMPUTERPLAYER.md), path finding (docs/PATHFINDING.md), random
+        maps (docs/RANDOMMAP.md), the menus' forms and controls, saving and
+        loading, the builders of civilizations and campaigns.
+      - Being written: what goes between the players (`EEServer`,
+        `EEMessage`; docs/NETWORK.md), the rest of the scenario editor, small
+        things in many files.
+      - Begun at most: the lobby's side of WON (`EEWonNet`, `WONAPI`).
 
 When it's complete, that state gets a tag: the original's code, as it was,
 bugs included. Everything after it may change the game.

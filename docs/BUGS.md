@@ -153,6 +153,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | dx7:10002d9f, 10002fc5, 1000316c (`Draw` of a bitmap, line, point) | For a texture with several images, change the texture coordinates of the thing itself, so the second time it's drawn from another place. The line only changes its first end's | code |
 | dx7:10003f5a (`Draw3DLine`), 100057fb (`DrawGridLines`), 10005d04, 10006137 | Leave their own view matrix behind and don't say so (`mHasViewportChanged`), as the terrain does: what is drawn next in 3D has it, until the mode or viewport changes | code |
 | dx7:1000a87c (`DX7Rasterizer::SetAlphaTestingCompareState`) | Compares the new value with whether alpha testing is on, not with the last compare state, so a change can be skipped | code |
+| dx7:1000a508 (`DX7Rasterizer::LockVB`) | Doesn't pass on that the lock of the vertex buffer failed, and nobody asks: without memory for it, the next triangle is written to address 0. Seen with the original alone, where the hidden display leaves it too little ([RUNNING.md](RUNNING.md)) | code, played |
 | lle:10045190 (`GETexture::Save`) | Returns what closing the file returned: an error in writing is lost if the function opened it | code |
 | lle:100625e6, in `UGraph::CombineGraph` | A series' value at an x between two of its points should be the earlier one's. It's found, then overwritten with the later one's | code |
 | lle:100318d4 (`GEModel::RemoveModelScale`) | Calls `GetNormal` where it should call `SetNormal`: the corrected normals are thrown away | code |
