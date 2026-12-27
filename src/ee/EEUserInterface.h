@@ -124,7 +124,7 @@ public:
     void FUN_00661c79();                                        // kInterfaceUnknown426
     void FUN_00661c8e();                                        // start loading
     void FUN_00661cb8(const FSFileSpec &file);                  // kInterfaceLoadGame
-    void FUN_00661cf8(UIEvent *event, UIEntity *entity);        // kInterfaceProcessEvent
+    S32 FUN_00661cf8(UIEvent *event, UIEntity *entity);         // kInterfaceProcessEvent
     void FUN_00661d17(const FSFileSpec &movie, UReferenceCounter *control);     // kInterfaceMovie
     void FUN_00661d61(UReferenceCounter *control);              // its movie ended
     void FUN_00661d82();                                        // kInterfaceUnknown432: nobody is speaking any more

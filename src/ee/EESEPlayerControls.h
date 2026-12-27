@@ -110,11 +110,13 @@ private:
 
 ASSERT_SIZE(EESEEChangeStartEpoch, 0x10);
 
-// The limit of the units is shown (nothing of its own)
+// The limit of all units is shown, and each player's part of it
 class EESEEGameUnitLimit : public UIESliderChange {
 public:
     EESEEGameUnitLimit(UITextLabel *label) : UIESliderChange(label, 1.0f, 0) {}
     virtual ~EESEEGameUnitLimit() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 
 ASSERT_SIZE(EESEEGameUnitLimit, 0x24);

@@ -13,10 +13,10 @@ public:
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 
-    void FUN_0056d361(const GERectangle &hidden, const GERectangle &shown)  // where the world is
+    void FUN_0056d361(const GERectangle &shown, const GERectangle &hidden)  // where the world is
     {
-        mUnknownc = hidden;
-        mUnknown1c = shown;
+        mUnknownc = shown;
+        mUnknown1c = hidden;
     }
 
 private:

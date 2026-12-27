@@ -1331,10 +1331,10 @@ void EEUserInterface::FUN_00661cb8(const FSFileSpec &file)
     mThread->Post(kInterfaceLoadGame, new FSFileSpec(file), NULL, true);
 }
 
-void EEUserInterface::FUN_00661cf8(UIEvent *event, UIEntity *entity)
+S32 EEUserInterface::FUN_00661cf8(UIEvent *event, UIEntity *entity)
 {
     event->Reference();
-    mThread->Post(kInterfaceProcessEvent, event, entity, true);
+    return mThread->Post(kInterfaceProcessEvent, event, entity, true);
 }
 
 void EEUserInterface::FUN_00661d17(const FSFileSpec &movie, UReferenceCounter *control)
