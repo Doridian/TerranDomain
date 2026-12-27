@@ -869,5 +869,5 @@
 0063665f	FUN_0063665f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours
 00636c96	FUN_00636c96	emulated	jumps: the end is there twice in ours
 00638c1b	FUN_00638c1b	emulated	the hit points stay on the FPU's stack once more, and a number goes over the stack once less
-0063aad2	FUN_0063aad2	emulated	inlining: the end of the vector is asked for by a call in the original
+0063aad2	FUN_0063aad2	tested	inlining: the end of the vector is asked for by a call in the original
 0063dad6	EEInfluenceTable::FUN_0063dad6	emulated	the corner is copied once more in the original, and the four divisions stand in another order

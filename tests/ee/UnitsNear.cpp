@@ -280,3 +280,30 @@ DIFFTEST(FarmOfGranary, "FUN_0062fc5f")
         t.Put(distance);
     }
 }
+
+// Units in the order of their numbers, each once: enough of them that the sort
+// divides, and with numbers that come more than once
+DIFFTEST(UnitsOnce,
+         "?FUN_0063aad2@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@std@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@2@UUnitIDMore@@UUnitIDEqual@@@Z")
+{
+    struct Nothing {};                                          // in place of the comparisons, which have no members
+    std::vector<EEComplexUnit *>::iterator (*order)(std::vector<EEComplexUnit *> &, Nothing, Nothing);
+    static Made<EEComplexUnit> sMany[80];
+    t.Function(order);
+    while (t.Case(3000)) {
+        std::vector<EEComplexUnit *> units;
+        Nothing nothing;
+        S32 count = t.Random(0, t.OneIn(3) ? 80 : 20);
+        S32 highest = t.OneIn(2) ? 10 : 1000;
+        S32 i;
+
+        for (i = 0; i < count; i++) {
+            sMany[i]->mUnitID = t.Random(0, highest);
+            units.push_back(sMany[i]);
+        }
+        S32 left = order(units, nothing, nothing) - units.begin();
+        t.Put(left);
+        for (i = 0; i < left; i++)
+            t.Put(units[i]->mUnitID);
+    }
+}
