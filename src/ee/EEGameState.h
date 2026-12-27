@@ -1,6 +1,5 @@
 // EEGameState: a game to start, new or loaded, before the world takes it over
-// (EEWorld::FUN_0052e7c8). How one is made from the options of a new game
-// (0052599b) isn't decompiled yet. Its options are EEGameOptions::DAT_00917590.
+// (EEWorld::FUN_0052e7c8). Its options are EEGameOptions::DAT_00917590.
 #ifndef EE_EEGAMESTATE_H
 #define EE_EEGAMESTATE_H
 
@@ -27,6 +26,9 @@ public:
     EEGameState();
     virtual ~EEGameState();
 
+    // makes the state of the game that these options are for: a new one, or one from
+    // a file (a saved game, a scenario, a campaign's scenario). False, with a text, if it can't
+    bool FUN_0052599b(const EEGameOptions &options, UWideString &error);
     void FUN_00525793();                        // lets go of all it has
     void FUN_005258aa();                        // empties it, but deletes nothing
     void FUN_00526a78();                        // forgets what the world has taken over

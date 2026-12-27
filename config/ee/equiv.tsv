@@ -735,6 +735,7 @@
 0045e6d1	EECPAttackSubGroup::FUN_0045e6d1	emulated	block order: where two of the states' blocks and the end are
 0045eae7	EECPAttackSubGroup::FUN_0045eae7	tested	the original gets each target's address before it reads it; registers
 00522a36	FUN_00522a36	emulated	registers: the two references that hostgame gets are made in the other order
+0052599b	EEGameState::FUN_0052599b	emulated	stack slots, and which of two equal calls of ESVerify the other jumps to; every jump, name and slot was compared in pairs. Two slots matter to the emulator: a colour past the end of the array of 16 writes elsewhere. With the array at the original's place it agreed on 4143 inputs, 177 of 208 branches; those kept are the ones without such a colour
 0053445a	FUN_0053445a	emulated	registers and stack slots: what was selected before is kept in the parameter's place in the original, in a register in ours, and the zeros are pushed from a register
 00534814	FUN_00534814	emulated	registers: esi and edi have changed places
 0053529d	FUN_0053529d	read	inlining: the original has GERasterizer::GetScreen, GetPrimarySurface and GetSecondarySurface inline in most places and calls lle's in two, ours calls lle's in more. With these getters forced as in the original, the emulator finds the same (51 of 93 changes noticed)

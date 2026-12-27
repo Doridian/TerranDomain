@@ -186,7 +186,7 @@ the part that was needed: who writes the class completes the header.
 | `EECalamity.h`, `EECalamityClass.h`, `EECC*.h`, `EECalamityManager.h`, `EEContagion*.h`, `EEPCalamityHelper.h` | calamities: below. Written |
 | `RTSWorld.h`, `EEWorld.h` | players, map, effects. One object, `EEWorld::DAT_00918300`. Written. 0052f853 sums up the game at its end: the score of each player, for economy, epoch, military and society. What a computer player has gathered is made up there, from 0.5 to 1.5 of the best person's, and so is how much it explored |
 | `RTSPhysics.h`, `EEPhysics.h` | the thread that plays the ticks ([SIMULATION.md](SIMULATION.md)). Written |
-| `EETeam.h`, `EEGameState.h` | players allied for good and what they win by; a game to start, new or loaded, before the world has it (`EEWorld::FUN_0052e7c8`) |
+| `EETeam.h`, `EEGameState.h` | players allied for good and what they win by; a game to start, new or loaded, before the world has it (below). Written |
 | `EEUnitAction.h`, `EEUnitTrigger.h`, `UnitAIWords.h` | what a unit does by itself: its script's states, their triggers, and the reader of the `.tai` files ([UNITAI.md](UNITAI.md)). Written |
 | `EEDoppelganger.h`, `EEComplexDoppelganger.h`, `EEDoppelgangerManager.h` | what players still see of units under the fog ([OBJECTS.md](OBJECTS.md), "Doppelgangers"). Written |
 | `EEGhostUnit.h` | the picture of a building that a player is placing. Written |
@@ -725,6 +725,37 @@ All numbers go through `FSFile`'s readers of a fixed width; no struct is copied.
 saved games, each with the original and with the hook: the results are the same byte for byte, but
 for the date and the time in the header. The original loads what ours saved and the other way round, and
 what they save then is the same again.
+
+### A new game's state
+
+`EEGameState::FUN_0052599b` makes the `EEGameState` that `EEWorld::FUN_0052e7c8` takes over, from the options.
+
+- **A new game** (`mGameType` 0, or 3 for the scenario editor's empty map): player 0 is the world, a human
+  called so. Then one for each used slot, in their order. Computer players and observers get the colours that
+  no human has, from the first on: the array of them has 16 places and nothing checks an index. An observer
+  has no team. Everybody gets the start's resources, 5 numbers, and the same points for a civilization
+  (row 76). Those of one team become allies, both ways.
+- **The speed** is one of four numbers of the world table: row 81's first and second, then row 82's. Any
+  other setting is the second.
+- **The map**: made here, too, and for a random map filled by `FUN_0066d402` with the seed of the interface's
+  thread. Of an "any" epoch (14) the same seed draws one, up to the last epoch.
+- **A file** (2, 4, or a scenario): found, checked by `FUN_0054139e`, read by `Class_0053db01`. A campaign's
+  scenario may be in the campaign's own archive, which joins the game's paths first; a saved game of a
+  campaign brings that archive back. In a scenario the names from the options go to the places that people
+  may have, and a computer player on such a place gets `mUnknownf03`.
+
+### Who may land and take off
+
+`EEAirTrafficControl` (00542786 to 005459ea), two for each player, one for each kind of airport. A plane asks
+its airport (`FUN_005428fb`), and waits in one of two queues there: `mLandings` or `mTakeoffs`.
+A tick, `FUN_0054401a`, gives all that want to land their leave; of those that take off, only the first
+has it, until he is in the air. Whoever is done or dead leaves the queue. Without room for one that lands,
+he goes to the nearest airport that has some, with a new request; and when an airport is
+lost, its planes ask the others, the nearest first (`FUN_005431ad`). Room is counted in weight:
+`mUnknown18` is what all airports take, `mUnknown1c` what all planes weigh.
+A saved game has the queues, with the units' ids, and the two sums; the airports find their units in
+`FUN_00543b3a`. The checksum
+adds both sums, the airports' ids, and each plane's id and request (`FUN_005432d3`).
 
 ## The actions (EEA*)
 
@@ -1346,3 +1377,13 @@ Besides what DECOMPILING.md lists:
   assignment behind the `if` was inside it in ours. `tools/emutest.py ADDRESS --search 30` says so in half a minute.
   `005cb9af` was one more: an error that is worked out and then forgotten. The emulator can't get behind a
   list that only `push_back` fills, since it doesn't run calls: look at its count of branches, and write a test.
+- **How much is inline, by hand**: `v[i]` and `v.begin()[i]` cost differently. A deque's `erase(at, at + 1)`
+  for `erase(at)`, `!(at == end)` for `at != end` and a `bool &` for a setter leave more inline before them;
+  `v.size();` at the end leaves less, and the number counts exactly (`EEAirTrafficControl`: 1, 4 and 10;
+  `0052599b`: about 70).
+- **Which import or argument gets `ebx`** goes by how often it's written in the source, not in the code: in
+  `0052599b` four lines stand in both branches of an `if`, and the compiler joins them. Written once, 40
+  registers differ. A setter in place of an assignment moved an `fstp`.
+- **An instruction before the end of a small callee**: `00526bae` looked like a getter of a row's address,
+  as its caller seemed to load a float from it. It has the `fld` itself, of another field, and the caller's
+  jump goes behind its own. Compare where jumps go, and read the callee.

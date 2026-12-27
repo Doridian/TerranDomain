@@ -29,6 +29,7 @@ enum {
     kGameTypeRandomMap = 0,
     kGameTypeScenario = 1,
     kGameTypeSavedGame = 2,
+    kGameTypeEditor = 3,            // an empty map, for the scenario editor
     kGameTypeCampaign = 4
 };
 

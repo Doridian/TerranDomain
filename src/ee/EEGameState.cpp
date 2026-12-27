@@ -1,11 +1,38 @@
 #include "EEGameState.h"
+#include "../lle/ErrorSystem.h"
+#include "../lle/FSArchive.h"
+#include "../lle/FSFileSpec.h"
+#include "../lle/FSPath.h"
+#include "../lle/FileSystem.h"
+#include "../lle/TSLocks.h"
+#include "../lle/URandom.h"
+#include "../lle/UResourceFile.h"
 
+#include "Class_00672a14.h"
+#include "Class_0053db01.h"
+#include "EEColorTable.h"
+#include "EEComplexUnit.h"
+#include "EEComputerPlayer.h"
 #include "EEEffectManager.h"
+#include "EEHumanPlayer.h"
 #include "EEMap.h"
 #include "EEPCalamityHelper.h"
+#include "EEPhysics.h"
 #include "EEPlayer.h"
+#include "EERandomMap.h"
 #include "EEScenarioManager.h"
+#include "EEStartingResources.h"
+#include "EETerrainTable.h"
+#include "EEUserInterface.h"
 #include "EEWorld.h"
+#include "EEWorldTable.h"
+#include "EmpireEarth.h"
+#include "SavedGames.h"
+
+const S32 kStringNoFile = 0x1bf0;               // keeCouldntOpenFile in the original
+const S32 kStringComputer = 0x7621;
+const S32 kStringLoading = 0x7654;
+const S32 kStringMakingMap = 0x7655;
 
 void EEGameState::FUN_00525793()
 {
@@ -64,6 +91,328 @@ void EEGameState::FUN_005258aa()
     mUnknown490.clear();
     ESChecksum checksum(false);
     mChecksum = checksum;
+}
+
+// Without code: they lower what the compiler puts inline before them to what it is in
+// the original, which had some seventy more getters or the like somewhere below
+#define LESS_INLINE_4 mPlayers.size(), mPlayers.size(), mPlayers.size(), mPlayers.size()
+#define LESS_INLINE_16 LESS_INLINE_4, LESS_INLINE_4, LESS_INLINE_4, LESS_INLINE_4
+#define LESS_INLINE_64 LESS_INLINE_16, LESS_INLINE_16, LESS_INLINE_16, LESS_INLINE_16
+
+bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
+{
+    std::vector<EEPlayer *> players;
+    URandomIntegers random;
+    Class_0053db01 loader(&DAT_00917588);
+    EEPlayerOptions player;
+    EEPlayerOptions other;
+    FSArchive archive;
+    UWideString archiveName;
+    UWideString campaignName;
+    UWideString computerName;
+    GE3DPoint location;
+    Class_00672a14 campaign;
+    FSFileSpec *file = new FSFileSpec;
+    FSFileSpec *archiveFile = NULL;
+    U32 ownPlace = 0;
+    bool isMade = true;
+    U32 i;
+    U32 j;
+
+    FUN_005258aa();
+    if (gPhysicsThread != NULL)
+        EEComplexUnit::FUN_005ea0d9(500, 40);
+    if (options.mGameType == kGameTypeRandomMap || options.mGameType == kGameTypeEditor) {
+        gUserInterfaceThread->FUN_006620a1(0.1f);
+        gUserInterfaceThread->FUN_0066214c(kStringMakingMap);
+
+        bool isTaken[kNumPlayerOptions];
+
+        for (i = 0; i < kNumPlayerOptions; i++)
+            isTaken[i] = false;
+        for (i = 0; i < kNumPlayerOptions; i++) {
+            player = options.mPlayers[i];
+            if (player.mType == kPlayerTypeHuman)
+                isTaken[player.mColor] = true;
+        }
+        SetPlayerCount(1);
+        EEPlayer *world = new EEHumanPlayer("World", 0);
+        SetPlayer(0, world);
+
+        U32 count = 1;
+        U32 color = 0;
+        for (i = 0; i < kNumPlayerOptions; i++) {
+            player = options.mPlayers[i];
+            if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeComputer
+                || player.mType == kPlayerTypeObserver) {
+                EEPlayer *made;
+
+                if (player.mType == kPlayerTypeComputer) {
+                    while (isTaken[color])
+                        color++;
+                    player.mColor = color++;
+                    gResource->GetString(kStringComputer, computerName);
+                    made = new EEComputerPlayer(computerName, count);
+                } else {
+                    if (player.mType == kPlayerTypeObserver) {
+                        while (isTaken[color])
+                            color++;
+                        player.mColor = color++;
+                    }
+                    made = new EEHumanPlayer(player.mName, count);
+                    if (player.mField_34)
+                        mOwnPlayer = count;
+                    if (player.mType == kPlayerTypeObserver) {
+                        made->mUnknown467 = true;
+                        made->mUnknown465 = true;
+                        player.mTeam = 0;
+                    }
+                }
+                made->FUN_00526b3a(EEColorTable::FUN_00526b85(player.mColor));
+                if (options.mGameType != kGameTypeEditor && !made->mUnknown467)
+                    made->FUN_0055b8cf(DAT_00917bb0.GetField_10(kPointsOfNewCivilization));
+                made->mUnknowna6c = player.mCivilization;
+                for (S32 resource = 0; resource < 5; resource++)
+                    made->mResources[resource + 2]
+                        = EEStartingResources::FUN_00526bc1(options.mStartingResources)->mResources[resource];
+                SetPlayerCount(count + 1);
+                SetPlayer(count, made);
+                count++;
+            }
+        }
+
+        // those of one team are allies
+        count = 1;
+        for (i = 0; i < kNumPlayerOptions; i++) {
+            player = options.mPlayers[i];
+            if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeComputer
+                || player.mType == kPlayerTypeObserver) {
+                if (player.mTeam > 0 && player.mType != kPlayerTypeObserver) {
+                    U32 otherNumber = 1;
+                    for (j = 0; j < kNumPlayerOptions; j++) {
+                        other = options.mPlayers[j];
+                        if (other.mType == kPlayerTypeHuman || other.mType == kPlayerTypeComputer
+                            || other.mType == kPlayerTypeObserver) {
+                            if (other.mType != kPlayerTypeObserver && j != i && other.mTeam == player.mTeam
+                                && GetPlayer(count) != GetPlayer(otherNumber))
+                                GetPlayer(count)->FUN_0055b8e1(GetPlayer(otherNumber), 0, NULL);
+                            otherNumber++;
+                        }
+                    }
+                }
+                count++;
+            }
+        }
+        for (i = 0; i < mPlayers.size(); i++) {
+            GetPlayer(i)->mUnknown9e0 = 0;
+            if (GetPlayer(i)->mAllies.size() > 0) {
+                for (j = 0; j < GetPlayer(i)->mAllies.size(); j++) {
+                    if (GetPlayer(i)->mAllies[j]->Slot74() == true) {
+                        GetPlayer(i)->mUnknown9e0 = 1;
+                        break;
+                    }
+                }
+            }
+        }
+
+        switch (options.mGameSpeed) {
+        case 0:
+            SetGameSpeed(DAT_00917bb0.GetField_0(81));
+            break;
+        case 1:
+            SetGameSpeed(DAT_00917bb0.GetField_4(81));
+            break;
+        case 2:
+            SetGameSpeed(DAT_00917bb0.GetField_0(82));
+            break;
+        case 3:
+            SetGameSpeed(DAT_00917bb0.GetField_4(82));
+            break;
+        default:
+            SetGameSpeed(DAT_00917bb0.GetField_4(81));
+            break;
+        }
+
+        S32 width;
+        S32 height;
+        options.FUN_00524e1f(width, height);
+        mMap = new EEMap(width, height, mPlayers.size(), EETerrainTable::DAT_008d1fd0);
+        float middle = (U32)(width + height) * 0.5f;
+        middle += 0.5f;
+        mCamera.SetX(middle);
+        mCamera.SetY(middle);
+        mCamera.SetZ(0.0f);
+        mScenarioManager = new EEScenarioManager;
+        mEffects = new EEEffectManager;
+        mCalamities = new EEPCalamityHelper;
+        mEnvironment = new EEEnvironmentManager;
+        for (i = 0; i < mPlayers.size(); i++) {
+            EEPlayer *made = mPlayers[i];
+            if (i == 0)
+                made->mUnknown464 = 0xff;
+            if (i == 1)
+                made->mUnknown464 = 0xfe;
+        }
+
+        if (options.mGameType == kGameTypeRandomMap) {
+            for (i = 0; i < mPlayers.size(); i++) {
+                if (!mPlayers[i]->mUnknown467) {
+                    players.push_back(mPlayers[i]);
+                    if (i == mOwnPlayer)
+                        ownPlace = players.size() - 1;
+                }
+            }
+            mSeed = gUserInterfaceThread->mSeed;
+            FUN_0066d402(options, players, ownPlace, options.mMapType, mSeed, mMap, location);
+            mCamera = location;
+        }
+        if (options.mGameType == kGameTypeEditor)
+            mUnknown4f0 = 3;
+        mOptions = options;
+        if (options.mStartingEpoch == 14) {
+            random.SetSeed(gUserInterfaceThread->mSeed);
+            mOptions.mStartingEpoch = random.Generate(0, options.mEndingEpoch);
+        }
+        if (options.mRevealMap)
+            mUnknown501 = true;
+        EEGameOptions::DAT_0091881c.mLock->WriteLock();
+        if (options.mGameType == kGameTypeEditor) {
+            EEGameOptions::DAT_0091881c.mGameType = kGameTypeScenario;
+            EEGameOptions::DAT_0091881c.SetMapType(UString("ScenDefault") + DAT_00919718);
+        }
+        EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    } else {
+        S32 result;
+
+        gUserInterfaceThread->FUN_006620a1(0.1f);
+        gUserInterfaceThread->FUN_0066214c(kStringLoading);
+        file->SetVolume(gStartupVolume);
+        if (options.mGameType == kGameTypeSavedGame) {
+            file->SetDirectory(gStartupDirectory + "data\\" + "Saved Games\\");
+            UString name(options.mMapType);
+            file->SetFile(name);
+        } else if (options.mGameType == kGameTypeCampaign) {
+            delete file;
+            file = NULL;
+            result = DAT_0091978c->FindFile(UString(options.mMapType), file);
+            if (result != keseOK) {
+                {
+                    UWideString directory("Campaigns\\");
+
+                    archiveName = directory + options.mField_380 + DAT_009196f8;
+                }
+                if (campaign.FUN_00672f9f(archiveName, error, false)) {
+                    delete archiveFile;
+                    archiveFile = NULL;
+                    result = DAT_0091978c->FindFile(UString(archiveName), archiveFile);
+                    if (result == keseOK) {
+                        archive.SetArchive(*archiveFile);
+                        DAT_0091978c->AddArchive(archive, true);
+                        FUN_00535c70();
+                        delete archiveFile;
+                        delete file;
+                        file = NULL;
+                        DAT_0091978c->FindFile(UString(options.mMapType), file);
+                    } else {
+                        gResource->GetString(kStringNoFile, error);
+                        sprintf(error, "%s\n\"%s\"", (const char *)error, (const char *)archiveName);
+                    }
+                } else {
+                    gResource->GetString(kStringNoFile, error);
+                    sprintf(error, "%s\n\"%s\"", (const char *)error, (const char *)archiveName);
+                }
+            }
+        } else {
+            file->SetDirectory(gStartupDirectory + "data\\" + "Scenarios\\");
+            UString name(options.mMapType);
+            file->SetFile(name);
+        }
+
+        isMade = false;
+        if ((file != NULL ? file->Open(1) : 9) == keseOK) {
+            if (FUN_0054139e(file, error)) {
+                if (loader.FUN_0053dee3(*file)) {
+                    isMade = true;
+                    if (options.mGameType == kGameTypeSavedGame) {
+                        if (mOptions.mField_380.GetLength() > 0 && mOptions.mField_3fc > 0) {
+                            {
+                                UWideString directory("Campaigns\\");
+
+                                archiveName = directory + mOptions.mField_380 + DAT_009196f8;
+                            }
+                            if (campaign.FUN_00672f9f(archiveName, error, false)) {
+                                delete file;
+                                file = NULL;
+                                result = DAT_0091978c->FindFile(UString(archiveName), file);
+                                if (result == keseOK) {
+                                    archive.SetArchive(*file);
+                                    DAT_0091978c->AddArchive(archive, true);
+                                    FUN_00535c70();
+                                } else {
+                                    isMade = false;
+                                    gResource->GetString(kStringNoFile, error);
+                                    sprintf(error, "%s\n\"%s\"", (const char *)error, (const char *)archiveName);
+                                }
+                            } else {
+                                gResource->GetString(kStringNoFile, error);
+                                sprintf(error, "%s\n\"%s\"", (const char *)error, (const char *)archiveName);
+                                isMade = false;
+                            }
+                        }
+                    } else if (options.mGameType == kGameTypeCampaign) {
+                        if (!options.FUN_00524e74(campaignName))
+                            campaignName = "";
+                        mOptions.mField_3fc = options.mField_3fc;
+                        mOptions.mField_380 = options.mField_380;
+                        mOptions.mField_394 = options.mField_394;
+                        mOptions.mField_3bc = campaignName;
+                        mOptions.mField_409 = true;
+                        mOptions.mDifficultyLevel = options.mDifficultyLevel;
+                    } else {
+                        mOptions.mField_409 = true;
+                        U32 number = 1;
+                        for (i = 0; i < kNumPlayerOptions; i++) {
+                            player = options.mPlayers[i];
+                            if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver) {
+                                // the next place that a person may have
+                                for (j = number - 1; j < kNumPlayerOptions; j++) {
+                                    if (j == 0 || !mOptions.mPlayers[j].mField_36)
+                                        break;
+                                }
+                                number = j + 1;
+                                if (!mPlayers[number]->Slot74()) {
+                                    mPlayers[number]->mName = player.mName;
+                                    mPlayers[number]->mComputerPlayer->mUnknownf03 = true;
+                                    other = mOptions.mPlayers[i];
+                                    other.mType = player.mType;
+                                    other.mName = player.mName;
+                                    mOptions.mPlayers[i] = other;
+                                } else {
+                                    mPlayers[number]->mName = player.mName;
+                                    other = mOptions.mPlayers[i];
+                                    other.mType = player.mType;
+                                    other.mName = player.mName;
+                                    mOptions.mPlayers[i] = other;
+                                }
+                                number++;
+                            }
+                        }
+                    }
+                } else if (gResource->GetString(0x1bf1, error) != keseOK)
+                    ESVerify("C:\\sssi development\\Empire Earth\\Empire Earth\\EEGameState.cpp", 721,
+                             "::gResource->GetString(keeslSaveGameInvalid, outErrorMessage) == keseOK");
+            }
+        } else if (gResource->GetString(kStringNoFile, error) != keseOK)
+            ESVerify("C:\\sssi development\\Empire Earth\\Empire Earth\\EEGameState.cpp", 727,
+                     "::gResource->GetString(keeCouldntOpenFile, outErrorMessage) == keseOK");
+    }
+    LESS_INLINE_64;
+    LESS_INLINE_4;
+    mPlayers.size();
+    mPlayers.size();
+    mPlayers.size();
+    delete file;
+    return isMade;
 }
 
 void EEGameState::FUN_00526a78()
