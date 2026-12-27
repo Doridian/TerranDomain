@@ -1368,7 +1368,7 @@
 00464207	EECPAttackSubGroupUnit::FUN_00464207	match	
 0046428a	EECPAttackSubGroupUnit::FUN_0046428a	match	
 0046438b	EECPAttackSubGroupUnit::FUN_0046438b	match	
-00464417	EESEInstructions::FUN_0058bd25	match	
+00464417	EECPAttackSubGroupUnit::FUN_00464417	match	
 0046441c	EECPAttackSubGroupUnit::FUN_0046441c	match	
 00464722	std::tree<unsigned short, unsigned short, std::less<unsigned short>, std::allocator<unsigned short> >::tree<unsigned short, unsigned short, std::less<unsigned short>, std::allocator<unsigned short> >	match	
 00464f6d	EEFleeFromLocationScreenBase::`scalar deleting dtor'	match	
@@ -5073,9 +5073,20 @@
 0058c937	EESEAPlaceUnit::`scalar deleting dtor'	match	
 0058c969	EESEAPlaceWall::EESEAPlaceWall	match	
 0058c999	EESEAPlaceWall::`scalar deleting dtor'	match	
+0058ca05	EEUIENewPlayer::ProcessEvent	match	
+0058ca2a	EEUIEReturnToHomeRotation::ProcessEvent	match	
+0058ca8c	EEUIESaveScenarioTriggersOnly::ProcessEvent	equiv	
+0058d34e	EEUIELoadScenarioTriggersOnly::ProcessEvent	match	
 0058e1e7	EEUIFScenarioEditor::FUN_0058e1e7	match	
 0058e26b	EEUIFScenarioEditor::Close	match	
 0058e30d	EEUIFScenarioEditor::CopyData	match	
+0058e400	EEUIFScenarioEditor::FUN_0058e400	match	
+0058e5ec	EEUIFScenarioEditor::FUN_0058e5ec	match	
+0058e79a	EEUIFScenarioEditor::FUN_0058e79a	match	
+0058eb06	EEUIEOpenCivBuilder::ProcessEvent	match	
+0058eb20	EEUIEOpenCivBuilder::`scalar deleting dtor'	match	
+0058eb4b	EEUIFScenarioEditor::FUN_0058eb4b	match	
+0058eca2	EEUIFScenarioEditor::FUN_0058eca2	match	
 0058f0d0	EEUIFScenarioEditor::DrawBackground	match	
 0058f182	EEUIFScenarioEditor::DrawPolygons	match	
 0058f188	EEUIFScenarioEditor::FUN_0058f188	match	
@@ -5102,12 +5113,17 @@
 0058fdf4	EEAQuickSaveLoad::EEAQuickSaveLoad	match	
 0058fe30	EEAQuickSaveLoad::`scalar deleting dtor'	match	
 0058fe4c	EEAQuickSaveLoad::~EEAQuickSaveLoad	match	
+0058fe88	EESEAQuickSaveLoad::`scalar deleting dtor'	match	
 0058feaa	EESEEHideUI::EESEEHideUI	match	
 0058fee6	EESEEHideUI::`scalar deleting dtor'	match	
 0058ff11	EESEEQuickLoad::EESEEQuickLoad	match	
 0058ff31	EESEEQuickLoad::`scalar deleting dtor'	match	
 0058ff65	EESEEQuickSave::EESEEQuickSave	match	
 0058ff85	EESEEQuickSave::`scalar deleting dtor'	match	
+0058ffb9	EESEELoadScenario::`scalar deleting dtor'	match	
+0058ffe4	EESEESaveScenario::`scalar deleting dtor'	match	
+0059000f	EESEETestScenario::`scalar deleting dtor'	match	
+0059003a	EESEEExitScenario::`scalar deleting dtor'	match	
 00590065	EEUIEMGDumpLoadedMedia::`scalar deleting dtor'	match	
 00590090	EEUIEMGToggleShowHiddenUnits::`scalar deleting dtor'	match	
 005900bb	Class_005900bb::Class_005900bb	match	
@@ -5352,6 +5368,7 @@
 0059f038	EESEAPaintMoutains::`scalar deleting dtor'	match	
 0059f087	std::deque<EEPaintBox, std::allocator<EEPaintBox> >::deque<EEPaintBox, std::allocator<EEPaintBox> >	match	
 0059f0a0	EESEEFindText::ProcessEvent	equiv	
+0059f396	EESEELoadScenario::ProcessEvent	match	
 0059f4b8	EESEESaveScenario::ProcessEvent	match	
 0059f4ec	EESEETestScenario::ProcessEvent	match	
 0059f520	FUN_0059f520	match	
