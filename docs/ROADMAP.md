@@ -69,7 +69,7 @@ the RTS engine, the game.
       (docs/ENGINE.md), `GEFontBitmap`, `GESurface`'s image files and some
       small functions of the graphics (`GEMovie`, `GEInitialize`, the packing
       of colours).
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 46 % by size on 2026-12-26.
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 49 % by size on 2026-12-26.
       - Done, or nearly: the rule tables, units with their goals, states,
         actions, orders and movement, players, the world, formations, ghosts,
         technologies, scenarios with their conditions and effects, the main
