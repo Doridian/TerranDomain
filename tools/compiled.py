@@ -32,22 +32,24 @@ KEPT_DAYS = 5           # what nobody has asked for in so long goes
 INCLUDE = re.compile(rb'^[ \t]*#[ \t]*include[ \t]*(?:"([^"\r\n]+)"|<([^>\r\n]+)>|(\S+))', re.M)
 
 
-@functools.cache
-def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
+# Below, paths are strings: hundreds of thousands are looked up, and a Path takes many times as long to compare
 
 @functools.cache
-def there(folder: Path, name: str) -> Path | None:
-    path = Path(os.path.normpath(folder / name))
-    return path if path.is_file() else None
+def digest(path: str) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 @functools.cache
-def includes(path: Path) -> list[tuple[bool, str]]:
+def there(folder: str, name: str) -> str | None:
+    path = os.path.normpath(os.path.join(folder, name))
+    return path if os.path.isfile(path) else None
+
+
+@functools.cache
+def includes(path: str) -> list[tuple[bool, str]]:
     """What a file includes: whether in quotes, and the name."""
     out: list[tuple[bool, str]] = []
-    for quoted, angled, other in INCLUDE.findall(path.read_bytes()):
+    for quoted, angled, other in INCLUDE.findall(Path(path).read_bytes()):
         if other:
             raise SystemExit(f"compiled: {path}: #include {other.decode()}: give the file's name, so that it's known")
         out.append((bool(quoted), (quoted or angled).decode().replace("\\", "/")))
@@ -55,13 +57,13 @@ def includes(path: Path) -> list[tuple[bool, str]]:
 
 
 @functools.cache
-def taken(path: Path, beside: tuple[Path, ...], paths: tuple[Path, ...]) -> tuple[list[Path], list[str]]:
+def taken(path: str, beside: tuple[str, ...], paths: tuple[str, ...]) -> tuple[list[str], list[str]]:
     """What a file includes of ours, and the names that are VC6's."""
-    ours: list[Path] = []
+    ours: list[str] = []
     theirs: list[str] = []
     for quoted, name in includes(path):
         # in quotes: beside the file, then beside those that include it, then as the others
-        found = next((f for d in ((path.parent, *beside, *paths) if quoted else paths) if (f := there(d, name))), None)
+        found = next((f for d in ((os.path.dirname(path), *beside, *paths) if quoted else paths) if (f := there(d, name))), None)
         if found is None:
             theirs.append(name)
         else:
@@ -69,10 +71,10 @@ def taken(path: Path, beside: tuple[Path, ...], paths: tuple[Path, ...]) -> tupl
     return ours, theirs
 
 
-def sources(cpp: Path, paths: tuple[Path, ...]) -> tuple[list[Path], list[str]]:
+def sources(cpp: str, paths: tuple[str, ...]) -> tuple[list[str], list[str]]:
     """cpp and all it includes of ours, in however many steps, and the names that are VC6's."""
     seen = {cpp}
-    beside = (cpp.parent,)
+    beside = (os.path.dirname(cpp),)
     theirs: set[str] = set()
     todo = [cpp]
     while todo:
@@ -82,13 +84,13 @@ def sources(cpp: Path, paths: tuple[Path, ...]) -> tuple[list[Path], list[str]]:
             if f not in seen:
                 seen.add(f)
                 todo.append(f)
-                if f.parent not in beside:
-                    beside += f.parent,
-    return sorted(seen, key=str), sorted(theirs)
+                if os.path.dirname(f) not in beside:
+                    beside += os.path.dirname(f),
+    return sorted(seen), sorted(theirs)
 
 
 @functools.cache
-def line(path: Path) -> str:
+def line(path: str) -> str:
     return f"{os.path.relpath(path, ROOT)} {digest(path)}"
 
 
@@ -108,8 +110,8 @@ def compiler() -> str:
 
 
 def key(cpp: Path, flags: list[str]) -> str:
-    paths = tuple(Path(os.path.normpath(cpp.parent / f[2:].replace("\\", "/"))) for f in flags if f.startswith("/I"))
-    ours, theirs = sources(cpp, paths)
+    paths = tuple(os.path.normpath(cpp.parent / f[2:].replace("\\", "/")) for f in flags if f.startswith("/I"))
+    ours, theirs = sources(str(cpp), paths)
     said = [compiler(), *flags, *map(line, ours), *theirs]
     return hashlib.sha256("\n".join(said).encode()).hexdigest()
 

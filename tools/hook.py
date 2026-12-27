@@ -21,6 +21,7 @@ that is loaded. place() finds a name's address; bind() applies it.
 from __future__ import annotations
 
 import argparse
+import bisect
 import contextlib
 import functools
 import hashlib
@@ -343,12 +344,18 @@ class Module:
         self.name = info.name
         self.objs = objs
         self.facts = facts(info.name, objs)
+        self.places: dict[str, int | None] = {}         # what place() has found: each is asked for in every object
 
     def inside(self, addr: int) -> bool:
         return self.info.base <= addr < self.info.end
 
     def place(self, symbol: str) -> int | None:
         """The original's address of a symbol of ours or one ours uses, or None."""
+        if symbol not in self.places:
+            self.places[symbol] = self.find(symbol)
+        return self.places[symbol]
+
+    def find(self, symbol: str) -> int | None:
         f = self.facts
         if symbol in f["exports"]:
             return f["exports"][symbol]
@@ -517,7 +524,7 @@ class NewObject:
             head += struct.pack("<8sIIIIIIHHI", name.encode(), 0, 0, size or len(data), 0 if size else raw,
                                 raw + len(data) if relocs else 0, 0, len(relocs), 0, chars)
             body += bytes(data) + b"".join(struct.pack("<IIH", o, index[n], DIR32) for o, n in relocs)
-        strings, syms = bytearray(4), b""
+        strings, syms = bytearray(4), bytearray()       # not bytes, which would be copied for each of 50,000
         for name, sec, value, typ in self.symbols:
             syms += struct.pack("<IIIhHBB", 0, len(strings), value, sec, typ, 2, 0)
             strings += name.encode("latin-1") + b"\0"
@@ -590,12 +597,13 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
     for a in hooked:
         end = min(a + sizes.get(a, 0), ends.get(a, mod.info.end))
         room += range(a + JUMP, end - JUMP + 1, JUMP)
+    room.sort()
     via: dict[int, int] = {}
     for a in sorted(hooked):
         size = min(sizes.get(a, 0), ends.get(a, mod.info.end) - a)
         if size >= JUMP:
             continue
-        near = [r for r in room if -128 <= r - (a + 2) <= 127] if size >= 2 else []
+        near = room[bisect.bisect_left(room, a + 2 - 128):bisect.bisect_right(room, a + 2 + 127)] if size >= 2 else []
         if near:
             via[a] = min(near, key=lambda r: abs(r - a))
             room.remove(via[a])
@@ -809,13 +817,14 @@ class Binder:
 
 def link(args: list[str | Path], tool: str = "link") -> None:
     rel = [os.path.relpath(a, OUT) if isinstance(a, Path) else a for a in args]
-    (OUT / "link.rsp").write_text("\n".join(f'"{a}"' if " " in a else a for a in rel) + "\n")
-    r = subprocess.run(["nice", "-n", "10", str(VC6), tool, "@link.rsp"], cwd=OUT, capture_output=True, text=True)
-    out = "\n".join(l for l in r.stdout.replace("\r", "").splitlines()
-                    if l.strip() and l not in rel and "Creating library" not in l
-                    and not (tool == "lib" and "LNK4078" in l))
-    if out:
-        print(out)
+    out = next(a[5:] for a in rel if a.startswith("/OUT:"))
+    (OUT / f"{out}.rsp").write_text("\n".join(f'"{a}"' if " " in a else a for a in rel) + "\n")
+    r = subprocess.run(["nice", "-n", "10", str(VC6), tool, f"@{out}.rsp"], cwd=OUT, capture_output=True, text=True)
+    said = "\n".join(l for l in r.stdout.replace("\r", "").splitlines()
+                     if l.strip() and l not in rel and "Creating library" not in l
+                     and not (tool == "lib" and "LNK4078" in l))
+    if said:
+        print(said)
     if r.returncode:
         raise HookError(f"{tool} failed")
 
@@ -898,6 +907,8 @@ def build(args: argparse.Namespace, pool: ThreadPoolExecutor, objs: dict[str, li
     mods = {name: f.result() for name, f in found.items()}
     load = OUT / "obj" / "load.obj"
     hook_objs = [o for o in hook_objs if o != load]
+    loader = pool.submit(link, ["/NOLOGO", "/MACHINE:I386", "/NODEFAULTLIB", "/ENTRY:start", "/SUBSYSTEM:WINDOWS",
+                                "/OUT:tdload.exe", load, *LIBS[1:]])
 
     b = Binder(mods)
     linked: list[Path] = []
@@ -970,8 +981,7 @@ def build(args: argparse.Namespace, pool: ThreadPoolExecutor, objs: dict[str, li
           "/IGNORE:4078",       # drop()ped sections beside kept ones of the same name
           "/SUBSYSTEM:WINDOWS", "/MAP:tdhook.map", "/OUT:tdhook.dll", *hook_objs, OUT / "obj" / "new.obj",
           OUT / "bound.lib", *LIBS])
-    link(["/NOLOGO", "/MACHINE:I386", "/NODEFAULTLIB", "/ENTRY:start", "/SUBSYSTEM:WINDOWS", "/OUT:tdload.exe",
-          load, *LIBS[1:]])
+    loader.result()
     print(f"hook: {total} functions ({', '.join(f'{m}: {r[7]}' for m, r in counts(records))}), {short} of them short,"
           f" {sum(r[9] for _, r in counts(records))} probes; build/hook/tdhook.dll, build/hook/tdload.exe")
 
