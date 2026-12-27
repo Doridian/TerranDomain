@@ -86,6 +86,7 @@ extern bool DAT_00919459;               // textures are filtered between their l
 extern bool DAT_00919453;               // the clouds are shown
 extern bool DAT_00919454;               // and shadows
 extern float DAT_009193a8;              // how fast the view scrolls (EEAScroll)
+extern bool DAT_0091945e;               // there is blood
 extern bool DAT_00919462;               // units have light and shade
 extern float DAT_009193b0;              // option: how loud the sounds are
 extern U32 DAT_009193c4;                // what the camera does, by the options (EECameraControl.h)

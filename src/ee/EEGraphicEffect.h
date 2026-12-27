@@ -6,11 +6,11 @@
 
 #include "../common/StaticAssert.h"
 #include "../lle/UReferenceCounter.h"
+#include "EEGraphicObject.h"
 
 #include <set>
 #include <vector>
 
-class EEGraphicObject;
 class FSFileSpec;
 struct DbGfxEffectRow;
 
@@ -46,6 +46,10 @@ public:
 
     float GetField_b0() const { return mField_b0; }
     float GetField_7c() const { return mField_7c; }
+    float GetField_78() const { return mField_78; }
+    // of its graphic, if it has one of its own (our names)
+    GETexture *GetTexture(U32 screen) const { return mGraphic != NULL ? mGraphic->mTextures[screen] : NULL; }
+    float GetAlphaReference() const { return mGraphic != NULL ? mGraphic->mField_2a0 : 0.0f; }
 
     EEGraphicObject *mGraphic;                      // NULL for one of the set
     Other mField_9c;

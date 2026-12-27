@@ -32,6 +32,8 @@ class GEVertexArray;
 
 const S32 kEffectNotSeen = 10;                      // what FUN_004f8512 gives for one that isn't to be drawn (our name)
 const S32 kEffectIsOver = 7;                        // Slot4c: EEEffectManager ends it (our name)
+#define kPi 3.1415927f                              // (our names)
+#define kTwoPi 6.2831855f
 const U32 kPicturesTogether = 512;                  // that are drawn at once
 
 class EEEffect : public UReferenceCounter {

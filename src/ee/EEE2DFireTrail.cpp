@@ -1,0 +1,119 @@
+#include "EEE2DFireTrail.h"
+
+#include "../lle/FSFile.h"
+#include "../lle/GEMaterial.h"
+#include "../lle/GERasterizer.h"
+#include "../lle/SESMInstanceNode.h"
+#include "../lle/SESoundManager.h"
+#include "../lle/UFloat.h"
+#include "EEComplexUnit.h"
+#include "EEGraphicEffect.h"
+#include "EEGraphicObject.h"
+#include "EEPhysics.h"
+#include "EERenderObject.h"
+#include "EESoundObject.h"
+#include "EEUnitClassUpgrade.h"
+#include "EEWorld.h"
+#include "EmpireEarth.h"
+#include "ModelPoints.h"
+
+UString EEE2DFireTrail::DAT_008d2118("EEE2DFireTrail-Data");
+
+EEE2DFireTrail::EEE2DFireTrail(EEUnit *unit, EEGraphicEffect *effect)
+    : EEEffect2D(unit, effect, DAT_008d2668, kEffectFireTrail, false), mGraphic(NULL), mAge(0.0f)
+{
+    mDrawnAge = 0.0f;
+    mRoll = FUN_004f8c9c() * kTwoPi;
+}
+
+EEE2DFireTrail::~EEE2DFireTrail()
+{
+    if (mGraphic != NULL)
+        mGraphic->FUN_004d343b();
+}
+
+S32 EEE2DFireTrail::FUN_004f8512(List *lists)
+{
+    S32 result = EEEffect2D::FUN_004f8512(lists);
+
+    if (result == keseOK) {
+        mDrawnAge = mAge;
+        mDrawnLocation = mLocation;
+
+        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+
+        lists[kEffectsWithWater][texture].push_back(this);
+    }
+    return result;
+}
+
+S32 EEE2DFireTrail::Slot30()
+{
+    GE3DPoint location;
+    EEComplexUnit *unit = mUnit->GetComplexUnit();
+
+    if (unit != NULL) {
+        location.SetX(unit->mModel.GetLocation().GetX());
+        location.SetY(unit->mModel.GetLocation().GetY());
+        location.SetZ(unit->mModel.GetLocation().GetZ());
+        FUN_004d8e4f(location);
+        SetRadius(mEffect->GetField_78());
+    }
+    mGraphic = FUN_004f8ca7();
+    return mGraphic->FUN_004d29bc();
+}
+
+S32 EEE2DFireTrail::Slot18()
+{
+    float alphaReference = mEffect->GetAlphaReference();
+
+    FUN_004f8e65(mDrawnLocation, GEColor(1.0f, 1.0f, 1.0f), mRoll,
+                 (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge + mEffect->GetField_78(), 1.0f - mDrawnAge,
+                 1.0f, alphaReference);
+    return keseOK;
+}
+
+S32 EEE2DFireTrail::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
+{
+    EEEffect2D::FUN_004f8d38(major, minor, file);
+    mGraphic = FUN_004f8ca7();
+    mGraphic->FUN_004d29bc();
+
+    S32 result = file->Read(mAge);
+
+    if (result == keseOK)
+        result = file->Read(mRoll);
+    return result;
+}
+
+S32 EEE2DFireTrail::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
+{
+    EEEffect2D::FUN_004f97bc(major, minor, file);
+
+    S32 result = file->Write(mAge);
+
+    if (result == keseOK)
+        result = file->Write(mRoll);
+    return result;
+}
+
+S32 EEE2DFireTrail::Slot4c()
+{
+    GEVector wind = EEWorld::DAT_00918300.mWind;
+    GE3DPoint location = mLocation;
+    float tick = gPhysicsThread->GetTickTime();
+    S32 result = keseOK;
+    U32 duration = mEffect->mField_8c;
+
+    mAge += tick / duration;
+    if (mAge <= 1.0f) {
+        location.SetX(location.GetX() + wind.GetX());
+        location.SetY(location.GetY() + wind.GetY());
+        location.SetZ(location.GetZ() + (wind.GetZ() + tick * 0.0002f));
+        FUN_004d8e4f(location);
+        SetRadius(((mEffect->GetField_7c() - mEffect->GetField_78()) * mAge + mEffect->GetField_78()) * 0.5f);
+    } else {
+        result = kEffectIsOver;
+    }
+    return result;
+}

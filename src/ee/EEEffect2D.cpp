@@ -237,9 +237,9 @@ S32 EEEffect2D::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
                     if (result == keseOK)
                         result = file->Read(picture.mFrame);
                     if (result == keseOK)
-                        result = file->Read(picture.mUnknown1c);
+                        result = file->Read(picture.mTime);
                     if (result == keseOK)
-                        result = file->Read(picture.mUnknown20);
+                        result = file->Read(picture.mIsOver);
                     if (result == keseOK) {
                         picture.mGraphic = FUN_004f8ca7();
                         result = picture.mGraphic->FUN_004d29bc();
@@ -272,9 +272,9 @@ S32 EEEffect2D::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
                     if (result == keseOK)
                         result = file->Write(mPictures[i].mFrame);
                     if (result == keseOK)
-                        result = file->Write(mPictures[i].mUnknown1c);
+                        result = file->Write(mPictures[i].mTime);
                     if (result == keseOK)
-                        result = file->Write(mPictures[i].mUnknown20);
+                        result = file->Write(mPictures[i].mIsOver);
                 }
             }
         }

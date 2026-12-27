@@ -51,14 +51,22 @@ public:
 
 ASSERT_SIZE(EESoundObject, 0x30);
 
+class EEGraphicObject;
 class EEPlayer;
 class GE3DPoint;
+class SESMInstanceNode;
 
 // plays it if the player is the one who plays here
 // how loud a sound at a place is for the camera, and where; the last one is for nothing
 void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, float *pan, float *pitch, float reach);
 
 U32 FUN_0053bb1d(EEPlayer *player, EESoundObject *sound);
+
+// the sound of a graphic at a place, if the frame that has just come (isNew) is one that begins a sound of its
+// animation: starts it, in place of the one that plays. Without a new frame it only follows the place. Gives the
+// sound that plays then, with a reference more
+SESMInstanceNode *FUN_0053bfa4(const GE3DPoint &location, EEGraphicObject *graphic, U32 animation, SESMInstanceNode *sound,
+                               U32 frame, bool isNew);
 
 // loads a sound from a file, and starts it; both -1 without. The name may have .wav or .mp3 at its end, or neither
 void FUN_00534d85(const UString &name, U32 flags, U32 *sample, U32 *instance, bool isOneShot);

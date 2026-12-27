@@ -17,25 +17,25 @@ const U32 kNotOnAPoint = 10000;                    // (our name)
 
 // a picture of an effect
 struct Picture_004fa864 {
-    Picture_004fa864() : mGraphic(NULL), mPoint(0), mFrame(0), mUnknown18(0), mUnknown1c(0.0f), mUnknown20(false) {}
+    Picture_004fa864() : mGraphic(NULL), mPoint(0), mFrame(0), mDrawnFrame(0), mTime(0.0f), mIsOver(false) {}
     Picture_004fa864(const GE3DPoint &location, EEGraphicObject *graphic, U32 point)
     {
         mLocation = location;
         mGraphic = graphic;
         mPoint = point;
         mFrame = mGraphic->mFirstFrames[0];
-        mUnknown1c = 0.0f;
-        mUnknown18 = 0;
-        mUnknown20 = false;
+        mTime = 0.0f;
+        mDrawnFrame = 0;
+        mIsOver = false;
     }
 
     GE3DPoint mLocation;
     EEGraphicObject *mGraphic;                  // c  referenced
     U32 mPoint;                                 // 10 of the unit's trails of damage, or kNotOnAPoint
-    U32 mFrame;                                 // 14
-    U32 mUnknown18;                             // 18
-    float mUnknown1c;                           // 1c
-    bool mUnknown20;                            // 20
+    U32 mFrame;                                 // 14 of its texture
+    U32 mDrawnFrame;                            // 18 the same as the last tick left it, for the graphics thread
+    float mTime;                                // 1c since that frame began, in ms
+    bool mIsOver;                               // 20
 };
 
 ASSERT_SIZE(Picture_004fa864, 0x24);
@@ -69,6 +69,8 @@ public:
         mLocation = location;
         FUN_004f984d(location);
     }
+
+    void SetRadius(float radius) { mRadius = radius; }                  // (our name)
 
 protected:
     // makes its pictures: one at each point of the unit's trail of damage that is the effect's kind, or one at the
