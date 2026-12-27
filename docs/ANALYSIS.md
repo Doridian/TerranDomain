@@ -25,6 +25,8 @@ which takes seconds to a minute.
 | `symbols.tsv` | our names: address, kind (`func`, `data`, `vtable`), name, evidence |
 | `instances/*.tsv` | the same for template instances and helpers, whose evidence is only who calls them (`make instances`) |
 | `classes.tsv`, `virtuals.tsv` | generated: the classes, and the virtual functions' names that follow from exports ([CLASSES.md](CLASSES.md)) |
+| `statics.tsv` | generated: what the compiler makes for variables with a constructor, where it's as in the original (`make statics`) |
+| `unwritten.tsv` | functions of the game's part of `.text` that nobody has to write: address, whose (`library`, `compiler`, `piece`), what |
 | `objects.tsv` | which source file each range of `.text` is from (docs/OBJECTS.md) |
 
 ## Naming things

@@ -172,6 +172,13 @@ def cmd_check(args: argparse.Namespace) -> None:
                 raise HookError(f"{mod}/hooks.tsv: {r.address:08x} {r.name} is {r.status}, "
                                 f"{'and' if r.address in known else 'but not'} in equiv.tsv (make hook)")
         total += len(rows)
+        unwritten = modules.CONFIG / mod / "unwritten.tsv"
+        lines = [x for x in unwritten.read_text().splitlines() if x[:1] != "#"] if unwritten.exists() else []
+        nobodys = [int(x.split("\t")[0], 16) for x in lines]
+        if nobodys != sorted(set(nobodys)):
+            raise HookError(f"{mod}/unwritten.tsv isn't sorted, or has an address twice")
+        for a in set(nobodys) & {r.address for r in rows}:
+            raise HookError(f"{mod}/unwritten.tsv: we have {a:08x} (hooks.tsv)")
     print(f"hooks: {total} functions, ok")
 
 

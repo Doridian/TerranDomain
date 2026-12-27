@@ -347,9 +347,9 @@ function that calls such code:
 - if it reads a table, it reads the original's: fill that one, too, or keep
   the case away from it.
 
-The world (`EEWorld::DAT_00918300`) is ours by now, but stays the original's for
-both sides (`ONE_FOR_BOTH` in `tools/difftest.py`): the tests fill it, and so
-much else reads it.
+The world (`EEWorld::DAT_00918300`) is ours by now, and so are the managers among
+`EmpireEarth.cpp`'s variables, but they stay the original's for both sides (`ONE_FOR_BOTH` in
+`tools/difftest.py`): the tests fill them, and so much else reads them.
 
 `lle` is the original DLL for both sides, shared.
 
@@ -550,6 +550,14 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
 - **A result that is stored after a `Read`** (`theCalamity = NULL` after the row) was assigned there,
   not where it was declared.
 - **A local without its constructor's call**: `GETransformation place(false);`.
+- **`return a || (b && c);`** makes its result in all of `eax` (`push 1`, `pop eax`), `if (...) return true; return false;`
+  in `al`. A `bool` that starts as false and is returned is `xor al, al` and `inc al` (`EEGameOptions::FUN_00524ebb`).
+- **A row of a table for each branch**: the same whole statement in each (`share = table[a][b]`), which the compiler
+  joins at the end; choosing the table by a pointer first is other code (`EEToHitTable::FUN_004d5f2c`).
+- **A sum that is written out each time** (`half + left + right`) is found and kept by the compiler; one that has
+  a name is kept elsewhere.
+- **A getter's result as a `const UString &` first** fixes what is loaded before the arguments
+  (`src/ee/ModelPoints.cpp`).
 - **An unsettled 99 %** with one load moved across a `test`: an iterator declared first and
   assigned after (`EEContagionHelper::FUN_004aef93`).
 
@@ -647,6 +655,40 @@ What the engine's geometry relies on, for a port that has to compute the same
   is right in other modes. Casts call `_ftol`, which cuts off.
 - **Comparisons** with thresholds (0.001) use the register's value, before it
   is rounded to a float.
+
+### Variables with a constructor
+
+VC6 writes small functions (`_$E12`) for each variable of a file and each
+static member that has a constructor or a destructor, and puts the address of
+the first in a table that the CRT goes through before `WinMain`. In the
+executable that's 1110 entries, `ee:0089e000` to `0089f15c`, and about four
+thousand functions. Nobody writes them and no hook replaces them: they're the
+original's if the variable is declared as it was. `make statics` compares
+them with the original's (`tools/statics.py`), and `config/ee/statics.tsv` has
+those that are the same.
+
+- **The table is in the order of linking**, object after object, and in each as
+  the source has them. It says which variables a file has, unused ones too, and
+  in what order: `EmpireEarth.cpp`'s are its globals'.
+- **The functions lie where the variable is defined**: between the file's
+  others. A run of them in front of a file's first function is where a file begins
+  (`config/ee/objects.tsv`).
+- **A class's static member has a flag** that says that it's destroyed, a
+  variable of the file has none. The flags are bits of a byte in the order of
+  definition, a new byte after eight or after any function between them: a
+  bit that's too high says that a member before it is missing.
+- **A template's static member** (`UList<T>::sPool`) is made by every object that
+  uses the template, with one function for those that follow each other.
+- **A constant with a constructor is kept though nobody uses it**, so a file has
+  those of its headers.
+
+### Leftovers
+
+What is in none of our sources and in no list of `config/` isn't always a
+function to write. `config/ee/unwritten.tsv` has the others, with the reason:
+instances of the library's templates that only others of these call, functions that
+the compiler makes (a thunk for a second base, a deleting destructor), and pieces of a
+`switch` that Ghidra took for functions.
 
 ## Keeping it fast
 
