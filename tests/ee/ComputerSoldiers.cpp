@@ -622,7 +622,7 @@ DIFFTEST(ComputerDefendsWonder, "EECPCombatManager::FUN_0047283e")
         sGroupFunctions.Give((EECPAttackSubGroup *)sGroups[i]);
     ReplaceBoth(t, 0x4738d6, "EECPAttackCommander::FUN_004738d6", (void *)GiveGroups);
     ReplaceBoth(t, 0x450f36, "EECPAttackCommander::FUN_00450f36", (void *)NewGroup);
-    Replace(0x484eb3, (void *)Say);
+    Replace(t, "EECPPlayerInteractionManager::FUN_00484eb3", (void *)Say);
     ReplaceBoth(t, 0x47d99a, "EECPIntelligence::FUN_0047d99a", (void *)AnyEnemy);
     ReplaceBoth(t, 0x55701a, "EEPlayer::FUN_0055701a", (void *)TeamOf);
     ReplaceBoth(t, 0x5ecb95, "EEComplexUnit::FUN_005ecb95", (void *)NearTown);

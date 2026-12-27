@@ -181,12 +181,12 @@ void EECPCombatManager::FUN_0046f3a6(U32 id, U32 areaId)
     mDefenseTasks.push_back(task);
 }
 
-bool EECPCombatManager::FUN_0046f4c1(EECPPersonnelRequest *request, EEComplexUnit *unit)
+bool EECPCombatManager::FUN_0046f4c1(EEComplexUnit *from, EEComplexUnit *unit)
 {
     bool isTaken = false;
 
     if (!unit->mClass->GetIsCitizen() && !unit->mClass->Slot54())
-        isTaken = mAttackCommander->FUN_00450dc2(request, unit);
+        isTaken = mAttackCommander->FUN_00450dc2(from, unit);
     return isTaken;
 }
 

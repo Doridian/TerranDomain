@@ -34,12 +34,12 @@ EECPAttackCommander::~EECPAttackCommander()
         delete mGroups[i];
 }
 
-bool EECPAttackCommander::FUN_00450dc2(EECPPersonnelRequest *request, EEComplexUnit *unit)
+bool EECPAttackCommander::FUN_00450dc2(EEComplexUnit *from, EEComplexUnit *unit)
 {
     bool isTaken = false;
 
     for (S32 i = mGroups.size() - 1; i >= 0; i--) {
-        isTaken = mGroups[i]->FUN_00453cf1(request, unit);
+        isTaken = mGroups[i]->FUN_00453cf1(from, unit);
         if (isTaken)
             break;
     }

@@ -73,7 +73,7 @@ EECPAttackGroup::~EECPAttackGroup()
     mSubGroups.clear();
 }
 
-bool EECPAttackGroup::FUN_00453cf1(EECPPersonnelRequest *request, EEComplexUnit *unit)
+bool EECPAttackGroup::FUN_00453cf1(EEComplexUnit *from, EEComplexUnit *unit)
 {
     mSubGroups.size(), mSubGroups.size(), mSubGroups.size();
     EEUnitClass *unitClass = unit->mClass;

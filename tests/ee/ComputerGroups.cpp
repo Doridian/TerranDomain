@@ -23,7 +23,7 @@ static EECPAttackGroup *MakeGroup(Test &t, Made<EECPAttackGroup> &made)
 
 DIFFTEST(ComputerNearGroup, "EECPAttackGroup::FUN_00453cf1")
 {
-    bool (EECPAttackGroup::*take)(EECPPersonnelRequest *, EEComplexUnit *);
+    bool (EECPAttackGroup::*take)(EEComplexUnit *, EEComplexUnit *);
     static Made<EECPAttackGroup> sGroup;
 
     t.Function(take);

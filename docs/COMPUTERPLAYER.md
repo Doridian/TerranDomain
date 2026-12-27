@@ -14,8 +14,8 @@ an epoch or a scenario; its groups too (`EECPAttackCommander`, `EECPAttackGroup`
 (`EECPASG*`: land, air, helicopters, sea, submarines, transports), and the units in them
 (`EECPASGU*`), but not a prophet's choice of a calamity, nor a hero's. What it knows of the
 others (`EECPIntelligence`), its defence (`EECPDefenseCommander`, `EECPMilitaryAidPackage`)
-and its scouts (`EECPExplorationManager`) are there, too. The walls (`EECPWallManager`) aren't,
-and of its personnel (`EECPPersonnel`) and the rest there is only what these need.
+and its scouts (`EECPExplorationManager`) are there, too, and so are its walls (`EECPWallManager`),
+its free units (`EECPPersonnel`) and what it says (`EECPPlayerInteractionManager`).
 
 **(cheat)** in the text marks what a human couldn't know or do; the list is under Cheats.
 Addresses are `ee`'s. **code**: read in the code. **seen**: watched in the running game
@@ -592,6 +592,40 @@ More of the defence, in `EECPCombatManager`:
   table, where its units are in danger. A warning with a place counts five. Past 20 it calls
   its own defence there, by the same way as an ally's flare, and forgets the count.
 
+**Free units** (`EECPPersonnel`). Whoever needs units (a subgroup, the scouts, transports for
+citizens) asks here with a request (`EECPPersonnelRequest`): one of each of some classes, or certain
+units, for a town or a continent. It's given what is free at once (0048260c), and the rest is trained. Every new
+unit, and every one that a group lets go, is offered to the open requests first, in their order, then to the
+army (00450e07), and waits otherwise. After 10 minutes a request gets no more: what is still in training for it is
+cancelled (0048199a), and it goes on with what it has. Every 30 s (0048294d):
+
+- *Room for soldiers* (00482e8a). With its population at the limit, no more than 5 transports and more
+  of them queued than it has citizens to spare: it **kills units of its own**, 5 citizens and the
+  surplus if there are more than 6 to choose from, or else as many soldiers as it's over the limit and 5 more.
+- *A transport that nobody asked for* with units in it (00483d97) puts them out at random: from the air on a
+  tile of any continent of land, from the water on the shore of a neighbouring one, up to 21 tiles tried.
+
+**Walls** (`EECPWallManager`, 00499e20), from the third epoch on, for its town centers and capitols against
+every enemy, the farthest enemy first in the list and so the nearest walled first; every 30 s one, if no other is being built.
+
+1. The way from the enemy's capitol to its own town is asked of the path finder (004982ac). If he has no
+   capitol, from his first unit. **(cheat)**
+2. Along part of this way, lines across it are tried (004985c9): 20, 30, then 40 tiles long, in the middle (45 to 55 % of
+   the way), then at 30 to 40 %, then at 15 to 25 %, nine attempts in all, one after the other. On a map without
+   sea, or with more than two computer players, the parts come in the other order. A line has to close the way from
+   side to side, keep a distance from its resource areas (0.75 of a drop-off's), and mustn't meet
+   another wall. If all nine fail, the best line found so far that isn't built yet is taken (00499577).
+3. The wall is ordered as an `EEMBuildWall`, executed on the spot, and the citizens who are to build it lose their other
+   orders (00497c3f). Without a citizen it tries again 5 s later.
+4. When the last part stands, a gate goes into its middle, as near as one fits (00498017, 00498431). Until then
+   its own units are shut out, too, and if a part is lost before, there's no gate until
+   the next wall. If the place of the gate still has a wall after all, the next wall waits 10 s at a time.
+
+**What it says** (`EECPPlayerInteractionManager`, 00484eb3): that it
+attacks or defends a wonder, comes to help by land, air or sea, can't come, attacks for an ally. Each message has ten
+variants in the string table. Which one follows from the time and its number (`+0xca0`), never the same twice in a row; the same
+message comes again after 5 s at the soonest.
+
 **Calamities.** Every prophet weighs each calamity it can cast with an analyzer for it
 (`EECPASGUProphetCalamityAnalyzer*`), casts the best, and changes its mind only for one
 2.59 times as good (0040c03c).
@@ -620,6 +654,7 @@ its own continent outside its first area). Areas for settlements come from that,
 | **safe building sites** | 004660b9 | Before it builds, or sends citizens to a bush or a deposit, it looks for armed units of others around the place in the game's own tables, on tiles it can't see too | code |
 | **the enemy's strength in a region** | 0045e25a, 0045f234 | Whether an attack on a place begins and goes on is asked of the table of influence, which counts all units and buildings, seen or not | code, `make difftest` |
 | **what the enemy sees** | 0045c48b | A subgroup can ask whether its enemy sees any of its units | code |
+| **the way to its walls** | 004982ac, 004983f5 | The way it closes with a wall begins at an enemy's capitol or, without one, at his first unit, seen or not | code |
 | **the coast known** | 00465e4f | The sites for docks are all tiles where the largest sea meets its continent, explored or not | code |
 | **the human's level** | 0046d436, 0042f7a5 | reads humans' epoch and population. It's as much against itself as for it | code |
 | **old units vanish** | 00482b10, from 0043d330 | At an epoch from the 10th on, its obsolete units of some types are killed (virtual +0x60, 005ed43f), which frees population. They have to be out of a human's sight; with several humans, out of one's is enough | code |
@@ -745,6 +780,8 @@ reactions, less looking ahead, instead of prices.
 | 0046f4ff, `EECPCombatManager` | whom it attacks and when: everything it knows of the enemies goes by here |
 | 00455ecf, 00455d09, 0045462a, `EECPAttackGroup` | where a group goes next |
 | 0047cbcc, `EECPIntelligencePlayerFile` | what it knows of a player. A file made only from what it may see makes its targets, counters and defence honest at once: all of them read only this |
+| 00483a4d, 00483c59, 00482f68, `EECPPersonnel` | where every new and every free soldier passes, and every request for one: one's own army can take them here, and leave the economy to the original |
+| 00499e20, `EECPWallManager` | walls and gates: a planner of ours needs only this call, and 00497c3f to build |
 | 005bd685, 0043d330 | the epoch's half time and free upgrades |
 | virtual +0xa4 (0043dcbf), and the others of `EEComputerPlayer`'s own | events: an epoch reached, a change of stance (+0xa8) |
 | 0060fdca | where its citizens drop things off; to be left to ours |
@@ -758,8 +795,7 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 
 ## Open
 
-- Read only in part: the walls (from 00499e20, from the third epoch on), and how prophets and
-  heroes choose (`EECPASGUProphet`, `EECPASGUHero`).
+- Read only in part: how prophets and heroes choose (`EECPASGUProphet`, `EECPASGUHero`).
 - Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is
   always on.
 - What the cheats seen only in the code do in a long game. The epochs, for one.

@@ -349,7 +349,7 @@ static void ReplaceGame(Test &t)
     ReplaceBoth(t, 0x47cbcc, "EECPIntelligencePlayerFile::FUN_0047cbcc", (void *)Count);
     ReplaceBoth(t, 0x47d11c, "EECPIntelligencePlayerFile::FUN_0047d11c", (void *)TownBuildings);
     ReplaceBoth(t, 0x47d258, "EECPIntelligencePlayerFile::FUN_0047d258", (void *)Places);
-    Replace(0x484eb3, (void *)Say);
+    Replace(t, "EECPPlayerInteractionManager::FUN_00484eb3", (void *)Say);
     ReplaceBoth(t, 0x47d99a, "EECPIntelligence::FUN_0047d99a", (void *)AnyEnemy);
 }
 

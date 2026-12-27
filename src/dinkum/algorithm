@@ -628,6 +628,19 @@ inline void rotate(It first, It middle, It last)
         Rotate(first, middle, last, IteratorCategory(first));
 }
 
+template <class It>
+inline void Reverse(It first, It last, random_access_iterator_tag)
+{
+    for (; first < last; ++first)
+        iter_swap(first, --last);
+}
+
+template <class It>
+inline void reverse(It first, It last)
+{
+    Reverse(first, last, IteratorCategory(first));
+}
+
 template <class T>
 inline void GiveBack(T *memory)
 {

@@ -105,6 +105,24 @@ public:
     EEComputerPlayer *mPlayer;          // 10
 };
 
+// Where those of a class are to be made that will be.
+class EECPUGatherUnitsOfTypeAndTownAndContinent : public EECPUMGatherUnitsScreenBase {
+public:
+    EECPUGatherUnitsOfTypeAndTownAndContinent()
+        : EECPUMGatherUnitsScreenBase(false, true, false), mContinent(0), mTown(0), mUnitClass(0)
+    {
+    }
+    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued);
+    virtual bool FUN_0042dd24(EEUnit *unit) { return false; }
+    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units) { return false; }
+
+    void FUN_00481b13();                // forgets what it found
+
+    U16 mContinent;                     // 10  the last ones' QueuedUnits_0049014f::mContinent
+    S32 mTown;                          // 14  and mTown
+    U32 mUnitClass;                     // 18
+};
+
 // Those of a class, or of a mField_224; 0 for any other.
 class EECPUGatherSpecialUnitsCount : public EECPUMGatherUnitsScreenBase {
 public:

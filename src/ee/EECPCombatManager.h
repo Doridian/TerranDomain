@@ -47,7 +47,7 @@ public:
 
     void FUN_0046f289(U32 unit, U32 area);                  // a scenario has it attack one of the two
     void FUN_0046f3a6(U32 unit, U32 area);                  // and defend
-    bool FUN_0046f4c1(EECPPersonnelRequest *request, EEComplexUnit *unit);  // whether a group takes a unit
+    bool FUN_0046f4c1(EEComplexUnit *from, EEComplexUnit *unit);  // whether a group takes a unit
     void FUN_0046f4ff(U32 time);                            // attacks somebody, when it's time
     void FUN_0046fcf9();
     void FUN_0046fd01(EEPlayer *player, bool isGone);     // a player is no more, or no enemy any more

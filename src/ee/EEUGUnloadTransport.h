@@ -46,6 +46,14 @@ public:
     bool FUN_00615c87();                        // whether it's near enough
     bool FUN_00615cbc();                        // whether it can unload there
     void FUN_00615cf5();                        // finds where to
+    void SetUnloadTile(const U2DPoint<S32> &tile)                   // (our name)
+    {
+        S32 y = tile.GetY();
+        S32 x = tile.GetX();
+
+        mUnloadTile.SetXY(x, y);
+        FUN_00615cf5();
+    }
     void FUN_00615f99(EEComplexUnit *transport);
     void FUN_006160b2();                        // unloads
 

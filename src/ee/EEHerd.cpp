@@ -1214,7 +1214,7 @@ U32 EEHerd::FUN_0049f83d(U32 time)
             }
             if (!isGoing) {
                 U2DPoint<S32> place;
-                EEAIContinent *outside = DAT_00917bc8.FUN_00426168(kContinentOutside, gPhysicsThread->mRandom);
+                EEAIArea *outside = DAT_00917bc8.FUN_00426168(kContinentOutside, gPhysicsThread->mRandom);
 
                 if (outside != NULL) {
                     U2DPoint<S32> tile = outside->FUN_004115b4();

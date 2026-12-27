@@ -219,7 +219,7 @@ void EECPResourceManager::FUN_0048a382(std::vector<EEComplexUnit *> &citizens, E
 
         classes.push_back(transportClass);
         request = combat->mPersonnel->FUN_00482f68(classes, others, 0);
-        if (request->mState == 1) {
+        if (request->mPresent == 1) {
             EEComplexUnit *transport = request->mUnits.back().mUnit;
 
             transport->SetUnknown324(kCarriesCitizens);

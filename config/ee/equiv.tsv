@@ -172,6 +172,23 @@
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
 0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
+0048166a	EECPPersonnelRequest::FUN_0048166a	emulated	ours computes the address of the taken mark in the unit's own register, the original in another
+0048199a	EECPPersonnelRequest::FUN_0048199a	emulated	the original calls the vectors' small functions that ours has inline, so the stack and the registers differ
+0048220e	EECPPersonnelRequest::FUN_0048220e	emulated	the address of an entry is added up in another order
+0048260c	EECPPersonnel::FUN_0048260c	emulated	the request stays in edi in the original, and one fetch of an entry shares its place on the stack with the others
+00482f68	EECPPersonnel::FUN_00482f68	emulated	the original has an iterator's sum inline that ours calls
+00483114	EECPPersonnel::FUN_00483114	emulated	the vectors' small functions are inline in other places than in the original
+0048379f	EECPPersonnel::FUN_0048379f	read	two moves have changed places, and nothing else (99 %). It needs whole maps of units: the emulator agrees, but notices only 16 of 49 changes
+00483d97	EECPPersonnel::FUN_00483d97	emulated	the original has the end of the way for ships after the return, ours before it, and other registers
+004974c6	TownLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
+004976b8	TileLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
+004978ee	EECPWallManager::FUN_004978ee	emulated	the original calls the parts of the last std::find, ours has them inline; ebx and edi have changed places
+00498017	EECPWallManager::FUN_00498017	emulated	one fetch from the sorted lines is inline in the original
+00498431	EECPWallManager::FUN_00498431	emulated	the original calls the begin of the tiles, ours has it inline
+004985c9	EECPWallManager::FUN_004985c9	emulated	the vectors' small functions are inline in other places, so the stack differs. Listing read, too: the emulator notices 92 of 194 changes
+004997ee	EECPWallManager::FUN_004997ee	emulated	this is in edi in the original, in esi in ours
+00499e20	EECPWallManager::FUN_00499e20	emulated	the vectors' small functions are inline in other places than in the original
+0049a2ac	std::vector<WallLine, std::allocator<WallLine> >::vector<WallLine, std::allocator<WallLine> >	emulated	the original calls Ucopy, ours has it inline. It comes and goes with what the headers declare: nothing in the function has changed
 005b1826	EESMEffect::FUN_005b1826	read	which of two locals has which place on the stack. It comes and goes with what the headers declare: nothing in the function has changed
 0046e817	EECPCivilizationManager::FUN_0046e817	emulated	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
 0046fd28	EECPCombatManager::FUN_0046fd28	tested	registers: the original divides the unit's tile x first and keeps y in ebx, ours the other way around; the original copies the new pair once more; otherwise the same calls

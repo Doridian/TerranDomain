@@ -40,7 +40,7 @@ public:
     U32 FUN_0040dd91() const { return mSubGroups.size(); }
     bool FUN_004518a2() const { return mIsDone || mSubGroups.empty(); }     // whether it can go
 
-    bool FUN_00453cf1(EECPPersonnelRequest *request, EEComplexUnit *unit);  // whether one of it that's near takes a unit
+    bool FUN_00453cf1(EEComplexUnit *from, EEComplexUnit *unit);  // whether one of it that's near takes a unit
     bool FUN_00453e10(EEComplexUnit *unit);                 // takes a unit to guard its continent
     void FUN_00454b90(EEPlayer *player, bool isGone);       // a player is no more, or no enemy any more
     EECPAttackSubGroup *FUN_00455834(EEComplexUnit *unit);  // the one that a unit is in, or NULL

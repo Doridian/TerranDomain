@@ -125,7 +125,7 @@ public:
     U16 FUN_0042609f(U32 x, U32 y) const;
     // any area of a type, on a continent (0: wherever)
     EEAIArea *FUN_004260bb(U32 type, URandom &random, U16 continent) const;
-    EEAIContinent *FUN_00426168(unsigned char kind, URandom &random);   // any continent of a kind; 0: of all
+    EEAIArea *FUN_00426168(unsigned char kind, URandom &random);   // any continent of a kind; 0: of all
     EEAIRectangleArea *FUN_00426254(const U2DPoint<S32> &tile) const; // that a tile is in, or NULL
     U16 FUN_004262b5(EEUnit *unit) const;                             // the number of the continent it's on
     bool FUN_004262ff(S32 x, S32 y, std::vector<U2DPoint<S32> > &tiles, U16 continent) const;  // 004264bc, with those tiles
@@ -206,6 +206,7 @@ public:
     EEAIForest *GetForest(U16 number) const { return mForests[number]; }           // (our names)
     EEAIPathArea *GetArea(U16 id) const { return mAreas[id]; }
     U32 GetForestCount() const { return mForests.size(); }
+    U32 FUN_00586bc9() const { return mContinents.size(); }
 
     bool FUN_0042823e(EEAIArea *area);                          // forgets an area: whether it was known
     void FUN_004285c6(EEUnit *unit);                            // a tree is gone

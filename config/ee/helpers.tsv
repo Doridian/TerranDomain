@@ -9,6 +9,7 @@
 ??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@std@@QAE@ABV01@@Z	0053a052	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	-	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
+??0EECPUGatherUnitsOfTypeAndTownAndContinent@@QAE@XZ	-	inline in the original's EECPPersonnelRequest::FUN_0048199a, which calls the base's constructor
 ??0EECPUnitRequirement@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
 ??0EEGraphicalGoal@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
 ??0EEMAttackGround@@QAE@MM@Z	-	inline in the original

@@ -458,7 +458,7 @@ EEAIArea *EEAIContinentManager::FUN_004260bb(U32 type, URandom &random, U16 cont
     return result;
 }
 
-EEAIContinent *EEAIContinentManager::FUN_00426168(unsigned char kind, URandom &random)
+EEAIArea *EEAIContinentManager::FUN_00426168(unsigned char kind, URandom &random)
 {
     std::vector<EEAIContinent *> continents;
     EEAIContinent *result = NULL;

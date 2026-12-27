@@ -683,6 +683,8 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
                     conflicts.add((y, x))
                     continue
                 if (x == y or same(x, exe.all_names(where[y]), where[y]) or (anonymous(x) and unnamed(y))
+                        # two instances of one code, of which the evidence says so
+                        or exe.folded_into(y) == x
                         # past the start of something nobody has placed yet
                         or re.search(r"\+[0-9a-f]+$", x)):
                     continue

@@ -1898,9 +1898,74 @@
 0048143e	EECPMilitaryAidPackage::FUN_0048143e	match	
 0048149d	EECPMilitaryAidPackage::FUN_0048149d	match	
 004814f3	EECPMilitaryAidPackage::FUN_004814f3	match	
+0048159d	EECPUGatherUnitsOfTypeAndTownAndContinent::FUN_0042dd0b	match	
+004815d4	EECPPersonnelRequest::EECPPersonnelRequest	match	
+0048162f	EECPPersonnelRequest::`scalar deleting dtor'	match	
+0048164b	EECPPersonnelRequest::~EECPPersonnelRequest	match	
+0048166a	EECPPersonnelRequest::FUN_0048166a	equiv	
 00481857	EECPPersonnelRequest::FUN_00481857	match	
+0048199a	EECPPersonnelRequest::FUN_0048199a	equiv	
+00481b13	EECPUGatherUnitsOfTypeAndTownAndContinent::FUN_00481b13	match	
+00481b26	EECPPersonnelRequest::FUN_00481b26	match	
+00481bc6	EECPPersonnelRequest::FUN_00481bc6	match	
 00481c10	EECPPersonnelRequest::FUN_00481c10	match	
+00481c6b	EECPPersonnelRequest::FUN_00481c6b	match	
+00481caa	EECPPersonnelRequest::FUN_00481caa	match	
+00481d95	EECPPersonnelRequest::FUN_00481d95	match	
+00482028	EECPPersonnelRequest::FUN_00482028	match	
+0048206e	EECPPersonnelRequest::FUN_0048206e	match	
+004820f0	EECPPersonnelRequest::FUN_004820f0	match	
+0048220e	EECPPersonnelRequest::FUN_0048220e	equiv	
+00482344	EECPPersonnelRequest::FUN_00482344	match	
+00482384	EECPPersonnel::EECPPersonnel	match	
+004823e1	EECPPersonnel::`scalar deleting dtor'	match	
+004823fd	EECPPersonnel::~EECPPersonnel	match	
+00482425	EECPPersonnel::FUN_00482425	match	
+00482520	EECPPersonnel::FUN_00482520	match	
+004825ba	EECPPersonnel::FUN_004825ba	match	
+004825c6	EECPPersonnel::FUN_004825c6	match	
+0048260c	EECPPersonnel::FUN_0048260c	equiv	
+00482908	EECPPersonnel::FUN_00482908	match	
+0048294d	EECPPersonnel::FUN_0048294d	match	
+00482a7a	EECPPersonnel::FUN_00482a7a	match	
+00482a90	EECPPersonnel::FUN_00482a90	match	
+00482aba	EECPPersonnel::FUN_00482aba	match	
+00482b10	EECPPersonnel::FUN_00482b10	match	
+00482d0a	EECPPersonnel::FUN_00482d0a	match	
+00482e8a	EECPPersonnel::FUN_00482e8a	match	
+00482f68	EECPPersonnel::FUN_00482f68	equiv	
+00483038	EECPPersonnel::FUN_00483038	match	
+00483114	EECPPersonnel::FUN_00483114	equiv	
+004836e8	EECPPersonnel::FUN_004836e8	match	
+0048375a	EECPPersonnel::FUN_0048375a	match	
+0048379f	EECPPersonnel::FUN_0048379f	equiv	
+00483a2b	EECPPersonnel::FUN_00483a2b	match	
+00483a4d	EECPPersonnel::FUN_00483a4d	match	
+00483ae4	EECPPersonnel::FUN_00483ae4	match	
+00483c59	EECPPersonnel::FUN_00483c59	match	
+00483ccb	EECPPersonnel::FUN_00483ccb	match	
+00483d97	EECPPersonnel::FUN_00483d97	equiv	
+004840fa	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::resize	match	
+00484135	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::push_back	match	
+00484161	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::pop_back	match	
+00484195	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::erase	match	
 004841f6	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::clear	match	
+00484320	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::resize	match	
+004843cb	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::insert	match	
+0048441b	std::vector<EECPPersonnelRequest::Unit, std::allocator<EECPPersonnelRequest::Unit> >::erase	match	
+00484509	std::tree<unsigned long, std::pair<const unsigned long, EEComplexUnit *>, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, EEComplexUnit *> > >::upper_bound	match	
+004848f8	FUN_0040cfc7	match	
+00484acd	FUN_0040cfc7	match	
+00484d4a	EECPPersonnelRequest::Unit::Unit	match	
+00484d5a	EECPPersonnelRequest::FUN_00484d5a	match	
+00484d94	EECPPersonnelRequest::FUN_00484d94	match	
+00484dbb	EECPPlayerInteractionManager::Said::Said	match	
+00484e25	EECPPlayerInteractionManager::EECPPlayerInteractionManager	match	
+00484e7c	EECPPlayerInteractionManager::`scalar deleting dtor'	match	
+00484e98	EECPPlayerInteractionManager::~EECPPlayerInteractionManager	match	
+00484eb3	EECPPlayerInteractionManager::FUN_00484eb3	match	
+00484fd8	EECPPlayerInteractionManager::FUN_00484fd8	match	
+00485049	std::map<long, EECPPlayerInteractionManager::Said, std::less<long>, std::allocator<std::pair<const long, EECPPlayerInteractionManager::Said> > >::operator[]	match	
 00485844	EECPResearchManager::EECPResearchManager	match	
 004858d9	EECPResearchManager::FUN_004858d9	equiv	
 00485c17	EECPResearchManager::FUN_00485c17	match	
@@ -2051,6 +2116,77 @@
 004973e4	EECPUSGatherUnitsFromDefendingGroups::`scalar deleting dtor'	match	
 00497401	EECPCombatStrategy::FUN_00497401	match	
 0049740f	EECPCombatStrategy::FUN_0049740f	match	
+004974c6	TownLineSorter::operator()	equiv	
+004976b8	TileLineSorter::operator()	equiv	
+00497804	EECPWallManager::EECPWallManager	match	
+004978a2	EECPWallManager::`scalar deleting dtor'	match	
+004978be	EECPWallManager::~EECPWallManager	match	
+004978ee	EECPWallManager::FUN_004978ee	equiv	
+00497b0a	EECPWallManager::FUN_00497b0a	match	
+00497c3f	EECPWallManager::FUN_00497c3f	match	
+00497dc7	EECPWallManager::FUN_00497dc7	match	
+00497f51	EECPWallManager::FUN_00497f51	match	
+00497fd2	EECPWallManager::FUN_00497fd2	match	
+00498017	EECPWallManager::FUN_00498017	equiv	
+004982ac	EECPWallManager::FUN_004982ac	match	
+004983f5	EECPWallManager::FUN_004983f5	match	
+00498431	EECPWallManager::FUN_00498431	equiv	
+004985c9	EECPWallManager::FUN_004985c9	equiv	
+0049916a	EECPWallManager::FUN_0049916a	match	
+00499178	EECPWallManager::FUN_00499178	match	
+004992da	EECPWallManager::FUN_004992da	match	
+004993da	EECPWallManager::FUN_004993da	match	
+00499577	EECPWallManager::FUN_00499577	match	
+004997ee	EECPWallManager::FUN_004997ee	equiv	
+004998a7	EECPWallManager::FUN_004998a7	match	
+00499a65	FUN_00499a65	match	
+00499a82	EECPWallManager::FUN_00499a82	match	
+00499c34	EECPWallManager::FUN_00499c34	match	
+00499c79	EECPWallManager::FUN_00499c79	match	
+00499e20	EECPWallManager::FUN_00499e20	equiv	
+0049a2ac	std::vector<WallLine, std::allocator<WallLine> >::vector<WallLine, std::allocator<WallLine> >	equiv	
+0049a5d0	std::vector<std::pair<EEComplexUnit *, EEPlayer *>, std::allocator<std::pair<EEComplexUnit *, EEPlayer *> > >::push_back	match	
+0049a5fc	std::vector<std::pair<EEComplexUnit *, EEPlayer *>, std::allocator<std::pair<EEComplexUnit *, EEPlayer *> > >::pop_back	match	
+0049a9bf	std::vector_iterator<EECPPersonnelRequest::Unit, EECPPersonnelRequest::Unit *, EECPPersonnelRequest::Unit &>::operator-	match	
+0049abf9	std::sort	match	
+0049acc2	std::sort	match	
+0049ae1c	std::Construct	match	
+0049b0ab	std::InsertAllUnguarded	match	
+0049b12a	std::InsertionSort	match	
+0049b157	std::Sort	match	
+0049b23c	std::InsertAllUnguarded	match	
+0049b27e	WallLine::WallLine	match	
+0049b29d	std::InsertionSort	match	
+0049b2d0	std::Sort	match	
+0049b3dd	std::InsertAllUnguarded	match	
+0049b7ef	std::InsertionSort	match	
+0049b8c1	std::vector_iterator<WallLine, WallLine *, WallLine &>::operator++	match	
+0049b8c7	std::make_heap	match	
+0049b904	std::sort_heap	match	
+0049b948	std::Partition	match	
+0049ba6e	std::InsertUnguarded	match	
+0049bac2	std::InsertionSort	match	
+0049bb9d	std::make_heap	match	
+0049bbe1	std::sort_heap	match	
+0049bc2e	std::Partition	match	
+0049bd54	std::InsertUnguarded	match	
+0049be4f	std::MakeHeap	match	
+0049beac	std::pop_heap	match	
+0049bed9	std::iter_swap	match	
+0049befe	std::MakeHeap	match	
+0049bf64	std::pop_heap	match	
+0049c05e	std::PopHeap	match	
+0049c0d6	std::AdjustHeap	match	
+0049c191	std::PopHeap	match	
+0049c202	std::IterSwap	match	
+0049c248	std::AdjustHeap	match	
+0049c30c	std::PopHeap	match	
+0049c40b	std::PopHeap	match	
+0049c45f	std::PushHeap	match	
+0049c4e1	std::PopHeap	match	
+0049c539	std::PushHeap	match	
+0049c5bb	std::PopHeap	match	
+0049c61c	EEAIBoundedPathGoalModifierBase::EEAIBoundedPathGoalModifierBase	match	
 0049c690	EEHerd::EEHerd	match	
 0049c720	EEHerd::`scalar deleting dtor'	match	
 0049c73c	EEHerd::EEHerd	equiv	
@@ -4983,6 +5119,7 @@
 0058351a	EESEAMouseClick::`scalar deleting dtor'	match	
 0058353c	EESEALasso::EESEALasso	match	
 00583554	EESEALasso::`scalar deleting dtor'	match	
+00586bc9	EEAIContinentManager::FUN_00586bc9	match	
 00586f76	EESEUIBuildGate::FUN_0063fb12	match	
 00586f92	EESEUIBuildGate::FUN_0063fb2d	match	
 00586fcc	EESEUIBuildWall::FUN_0063fdb4	match	
@@ -6624,7 +6761,7 @@
 00605643	EEUCLandPriest::FUN_0062113b	match	
 0060564f	EECalamityClass::Slot30	match	
 00605652	EEAIAStarMachine<EEAIAStarChokePointStorage, EEAIAStarChokePointGoal, EEMap>::FUN_004a4366	match	
-0060565f	EEUCTorpedo::FUN_00605e0c	match	
+0060565f	EECPUGatherUnitsOfTypeAndTownAndContinent::FUN_0042dd24	match	
 00605670	EEUCLandPriest::`scalar deleting dtor'	match	
 00605699	EEUCLandTransport::FUN_00608e30	equiv	
 006057cd	EEUCLandTransport::FUN_00609095	equiv	

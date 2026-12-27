@@ -1003,7 +1003,7 @@ bool EECPBuildManager::FUN_004679b2(U32 unitClass, S32 margin, U2DPoint<S32> &pl
     if (start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
         U16 area = DAT_00917bc8.FUN_00425f9f(start, 2);
 
-        if (mCivilization->mWalls->mUnknown44 != 0 && mCivilization->mWalls->mUnknown48 != 0) {
+        if (mCivilization->mWalls->mGate.GetX() != 0 && mCivilization->mWalls->mGate.GetY() != 0) {
             for (U32 distance = 1; distance < 200; distance++) {
                 FUN_00633338(start.GetX(), start.GetY(), distance, tiles);
                 U32 count = tiles.size();

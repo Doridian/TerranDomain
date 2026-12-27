@@ -122,6 +122,10 @@ public:
     iterator find(const K &key) const;
     iterator lower_bound(const K &key) const { return iterator(LowerBound(key)); }
     iterator upper_bound(const K &key) const { return iterator(UpperBound(key)); }
+    pair<iterator, iterator> equal_range(const K &key) const
+    {
+        return pair<iterator, iterator>(lower_bound(key), upper_bound(key));
+    }
     pair<iterator, bool> insert(const V &value);
     pair<iterator, bool> InsertMulti(const V &value);    // multimap's insert: a key can be there more than once
     iterator erase(iterator where);

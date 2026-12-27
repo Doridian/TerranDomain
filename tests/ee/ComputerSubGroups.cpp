@@ -467,9 +467,9 @@ DIFFTEST(ComputerPartEnds, "EECPAttackSubGroup::FUN_0045b4fb")
 
     t.Function(end);
     ReplaceForPart(t);
-    Replace(0x48199a, (void *)IsTrained);
+    Replace(t, "EECPPersonnelRequest::FUN_0048199a", (void *)IsTrained);
     ReplaceBoth(t, 0x481857, "EECPPersonnelRequest::FUN_00481857", (void *)LetsGo);
-    Replace(0x483a4d, (void *)IsFree);
+    Replace(t, "EECPPersonnel::FUN_00483a4d", (void *)IsFree);
     ReplaceBoth(t, 0x450e07, "EECPAttackCommander::FUN_00450e07", (void *)IsGuard);
     while (t.Case(1000)) {
         MakePart(t);
@@ -502,8 +502,8 @@ DIFFTEST(ComputerPartTakesUnits, "EECPAttackSubGroup::FUN_0045bd56")
     t.Function(take);
     ReplaceForPart(t);
     ReplaceBoth(t, 0x455331, "FUN_00455331", (void *)MakesMember);
-    Replace(0x482028, (void *)LosesLast);
-    Replace(0x482908, (void *)IsNoRequest);
+    Replace(t, "EECPPersonnelRequest::FUN_00482028", (void *)LosesLast);
+    Replace(t, "EECPPersonnel::FUN_00482908", (void *)IsNoRequest);
     ReplaceBoth(t, 0x47d0d9, "EECPIntelligencePlayerFile::FUN_0047d0d9", (void *)Reach);
     while (t.Case(500)) {
         MakePart(t);
@@ -514,8 +514,8 @@ DIFFTEST(ComputerPartTakesUnits, "EECPAttackSubGroup::FUN_0045bd56")
             EECPPersonnelRequest::Unit one;
 
             one.mUnit = t.OneIn(4) ? NULL : (EEComplexUnit *)sThings[i];
-            one.mUnitClass = one.mUnknown8 = 0;
-            one.mUnknownc = false;
+            one.mUnitClass = one.mUnitID = 0;
+            one.mIsCertain = false;
             sRequest->mUnits.push_back(one);
             sUpgrades[i]->mLineOfSight = (float)t.Random(0, 9);
         }
@@ -580,7 +580,7 @@ DIFFTEST(ComputerPartIsLoaded, "EECPAttackSubGroup::FUN_0045da13")
     ReplaceForPart(t);
     sMemberFunctions.Set(0x40 / 4, (void *)MemberIsLoaded);
     sTaskFunctions.Fill((void *)TaskIsLoaded);
-    Replace(0x482908, (void *)IsNoRequest);
+    Replace(t, "EECPPersonnel::FUN_00482908", (void *)IsNoRequest);
     ReplaceBoth(t, 0x4720bd, "EECPCombatManager::FUN_004720bd", (void *)IsFine);
     while (t.Case(1000)) {
         MakePart(t);

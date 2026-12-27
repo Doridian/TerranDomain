@@ -66,7 +66,7 @@ public:
     EECPAttackCommander(EEComputerPlayer *player, EECPPersonnel *personnel, EECPIntelligence *intelligence);
     virtual ~EECPAttackCommander();
 
-    bool FUN_00450dc2(EECPPersonnelRequest *request, EEComplexUnit *unit);  // whether a group takes a unit
+    bool FUN_00450dc2(EEComplexUnit *from, EEComplexUnit *unit);  // whether a group takes a unit
     bool FUN_00450e07(EEComplexUnit *unit);                         // has a unit guard the continent it's on
     // these make a new group, NULL if there's nobody for it: for a task,
     EECPAttackGroup *FUN_00450f36(const EECPAGTask &task, S32 kind);

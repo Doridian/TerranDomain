@@ -203,6 +203,9 @@ S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &u
 void FUN_0063665f(const std::vector<U2DPoint<S32> > &tiles, U32 set, std::vector<EEUnit *> &units);     // of a set, there
 S32 FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);      // adds a player's units that are in a set, how many
 void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);   // the tiles in a square around one
+// the tiles on the line from one to another, both included
+void FUN_0063580c(const U2DPoint<S32> &from, const U2DPoint<S32> &to, std::vector<U2DPoint<S32> > &tiles);
+S32 FUN_00636417(S32 x, S32 y, std::vector<EEUnit *> &units);           // what stands on a tile, how many
 void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where one can stand around it
 S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1
 // whether something is in the way to it: a unit, or NULL with the tile where the ground is
