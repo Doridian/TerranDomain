@@ -183,7 +183,7 @@ void EESMArea::FUN_005aa1e1(std::vector<U2DPoint<S32> > &tiles)
                 }
             }
             for (i = towns.size() - 1; i >= 0; i--) {
-                town = towns.begin()[i];
+                town = towns[i];
                 town->FUN_004115eb(mUnknown44);
             }
             if (mUnknown44.size() == 0)

@@ -5,7 +5,7 @@
 #ifndef PORT
 #define LLE_EXPORTS_NOTHING
 #define DINKUM_BODIES
-#define DINKUM_FILL_CALLED
+#define DINKUM_ASSIGN
 
 #include "../common/Types.h"
 #include "GEBoundingBox.h"
@@ -26,10 +26,20 @@ typedef std::vector<Item3> Vector3;
 typedef std::vector<GEBoundingBox> Item4;
 typedef std::vector<Item4> Vector4;
 
+typedef SplitVertex Item5;
+typedef std::vector<Item5> Vector5;
+
+typedef MaterialVertices Item6;
+typedef std::vector<Item6> Vector6;
+
 INSERT(1)
 INSERT(2)
 INSERT(3)
 INSERT(4)
+INSERT(5)
+INSERT(6)
+ASSIGN(1)
+ASSIGN(2)
 COPY(1)
 COPY(2)
 

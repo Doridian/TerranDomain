@@ -11,4 +11,6 @@
 static std::vector<S32> gLongs;
 static std::vector<UString> gStrings;
 
+#pragma inline_depth()          // for their members, which the compiler makes at the end
+
 #endif

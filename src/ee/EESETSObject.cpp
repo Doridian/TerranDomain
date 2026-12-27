@@ -319,7 +319,7 @@ EESETSObject::EESETSObject(GEFont *font, UIForm *form, U32 &index)
     location.SetXY(508.0f, 520.0f);
     mSelectedPlayers = new EESETSUICBPlayer(kTriggersObjectSelectedPlayers, kComboBoxLabel, std::vector<UWideString>(), gFontArial10,
                                         location, 150, 400, form, index, 0, 2);
-    names.back(), names.back(), names.back(), names.size(), names.size();
+    names.back(), names.back();
     ADD_LIST(mSelectedPlayers);
 
     FUN_00583475(true);

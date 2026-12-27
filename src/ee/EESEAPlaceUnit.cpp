@@ -84,7 +84,6 @@ void EESEAPlaceUnit::FUN_0040164c()
 bool EESEAPlaceUnit::FUN_0059972a(U32 player)
 {
     EEPlacedUnit placed;
-    SPEND96(EEWorld::DAT_00918300.mUnknown9c0);
     bool isPlaced = false;
 
     EEWorld::DAT_00918300.mUnknownb18->Enter();

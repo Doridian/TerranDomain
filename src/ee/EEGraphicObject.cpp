@@ -695,37 +695,6 @@ void EEGraphicObject::FUN_004d2f81(U32 animation, GEModel *model, const GETransf
         root = above;
         above = above->GetParentModel();
     }
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
-    mTurrets.size();
     for (i = 0; i < pointCount; i++) {
         if (root != mModels[0] || animation <= 0) {
             for (U32 trail = 0; trail < kDamageTrailCount; trail++) {

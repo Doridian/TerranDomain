@@ -68,7 +68,6 @@ void EECPAttackFormation::FUN_00451db0(EECPAttackFormationUnitAnalysis &analysis
     UnitsByClass::iterator rider;
     EECPAttackSubGroupUnit *unit;
 
-    SPEND4(mNodes), SPEND4(mNodes), SPEND4(mNodes), SPEND4(mNodes);
     for (U32 i = 0; i < mGroup->FUN_00409870(); i++) {
         unit = mGroup->FUN_004098ac(i);
         EEUnitClass *unitClass = unit->mUnit->mClass;
@@ -271,7 +270,6 @@ EECPAttackFormationNode *EECPAttackFormation::FUN_0045257a(UnitsByClass &units, 
         if (left.size() > 0) {
             S32 perCircle = left.size();
 
-            SPEND4(left), SPEND4(left);
             std::sort(left.begin(), left.end(), ByRangeAndHitPoints());
             while (!left.empty()) {
                 node = new EECPAttackFormationNode;

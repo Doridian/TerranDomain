@@ -8,16 +8,6 @@
 #include "../lle/UMemoryPool.h"
 #include "EEComplexUnit.h"
 
-// (our name) the items of a class: 008cf5b0 is EECPASTargetUnit's
-template <class T>
-class ItemPool {
-public:
-    static UMemoryPool<T> mItems;
-};
-
-template <class T>
-UMemoryPool<T> ItemPool<T>::mItems;
-
 class EECPASTargetUnit {
 public:
     EECPASTargetUnit() : mUnit(NULL), mUnitID(0), mUnknownc(0), mUnknown10(0) {}
@@ -51,6 +41,8 @@ public:
     U32 mUnitID;                        // 8
     S32 mUnknownc;                      // c    how many others are next to it
     S32 mUnknown10;                     // 10   how many can attack it
+
+    static UMemoryPool<EECPASTargetUnit> DAT_008cf5b0;
 };
 
 ASSERT_SIZE(EECPASTargetUnit, 0x14);

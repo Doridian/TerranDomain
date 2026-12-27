@@ -41,7 +41,7 @@ void FUN_00635463(const GE3DPoint &center, float radius, float from, float to, S
             lastY = y;
             FUN_0063379d(tileX, tileY, x, y, line, true, false);
             for (S32 j = 0; j < (S32)line.size(); j++)
-                tiles.push_back(line.begin()[j]);
+                tiles.push_back(line[j]);
         }
         from += step;
     }

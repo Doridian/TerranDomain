@@ -223,7 +223,6 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
             break;
         }
         case kHouse: {
-            SPEND4(tiles), SPEND4(tiles), SPEND4(tiles);
             // around the drop-off, for its morale
             U16 continent;
 
@@ -488,7 +487,6 @@ void EECPResourceCenter::FUN_0048844c(U2DPoint<S32> &tile)
     U2DRectangle<S32> bounds;
     bool isFound = false;
 
-    SPEND4(mResources), SPEND4(mResources);
 
     if (mResources.size() > 1) {
         at.SetXY(mResources[0]->GetTileX(), mResources[0]->GetTileY());

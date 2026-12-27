@@ -3,9 +3,7 @@
 # for anything), address (- if the original has it only inline, or not at
 # all; * for all instances), what differs.
 # Read the whole listing before adding one: a row is for good. Sorted.
-??0?$vector@*@std@@QAE@ABV01@@Z	*	the last of its copies (Copy) is a call in the original, inline in ours where Copy's body is seen
 ??0?$vector_iterator@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
-?Tidy@?$vector@*	*	in ConstructorInstances.cpp nothing is inline, so its Destroy is a call
 ?clear@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
 ?erase@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
 ?pop_back@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there

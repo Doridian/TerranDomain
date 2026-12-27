@@ -5,8 +5,6 @@
 #define LLE_EXPORTS_NOTHING
 #define DINKUM_BODIES
 #define DINKUM_ASSIGN
-#define DINKUM_FILL_CALLED
-#define DINKUM_DESTROYED_IN_PLACE
 
 #include "../common/Types.h"
 #include "ESChecksum.h"

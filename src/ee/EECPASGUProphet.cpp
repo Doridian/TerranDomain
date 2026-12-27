@@ -317,8 +317,8 @@ bool EECPASGUProphet::FUN_00463b0d(EECPASTargetUnit *target)
     bool isSo = false;
 
     for (S32 i = mAnalyzers.size() - 1; i >= 0 && !isSo; i--)
-        if (!mAnalyzers.begin()[i]->mUnknown35) {
-            EEUnitSet *set = mAnalyzers.begin()[i]->mSet;
+        if (!mAnalyzers[i]->mUnknown35) {
+            EEUnitSet *set = mAnalyzers[i]->mSet;
 
             if (set != NULL)
                 isSo = set->FUN_0052bfa4(target->mUnit->mClass->mIndex);

@@ -4,9 +4,7 @@
 #ifndef PORT
 #define DINKUM_BODIES
 #undef DINKUM_INLINE_DEEPER
-#undef DINKUM_COPY_CALLED
 #define DINKUM_MADE_IN_PLACE
-#define DINKUM_INSERT_SPENDS DINKUM_SPEND8, DINKUM_SPEND8, DINKUM_SPEND8, DINKUM_SPEND8, size(), size()     // bool needs more
 
 #include "VectorInstances.h"
 

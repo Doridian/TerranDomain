@@ -232,7 +232,6 @@ EEAIChokePoint *EEAIContinentManager::FUN_0040dd52(EEComplexUnit *unit) const
 void EEAIContinentManager::FUN_00425834(std::vector<EEAIChokePoint *> &chokePoints, U16 number, bool isCleared) const
 {
     const EEAIContinent *continent = FUN_0042c48a(number);
-    mChokePoints.size(), mChokePoints.size(), mChokePoints.size(), mChokePoints.size(), mChokePoints.size(), mChokePoints.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
     if (isCleared)
         chokePoints.clear();
     if (continent != NULL) {
@@ -465,12 +464,12 @@ EEAIArea *EEAIContinentManager::FUN_004260bb(U32 type, URandom &random, U16 cont
 
 EEAIArea *EEAIContinentManager::FUN_00426168(unsigned char kind, URandom &random)
 {
-    std::vector<EEAIContinent *> continents;
-    EEAIContinent *result = NULL;
+    std::vector<EEAIArea *> continents;
+    EEAIArea *result = NULL;
     for (S32 i = mContinents.size() - 1; i >= 0; i--)
         if (mContinents[i] != NULL
             && (kind == 0 && mContinents[i]->mKind != kContinentOutside || mContinents[i]->mKind == kind)) {
-            EEAIContinent *continent = mContinents[i];
+            EEAIArea *continent = mContinents[i];
             continents.push_back(continent);
         }
     if (continents.size() > 0)
@@ -504,7 +503,6 @@ U16 EEAIContinentManager::FUN_004262b5(EEUnit *unit) const
 bool EEAIContinentManager::FUN_004262ff(S32 x, S32 y, std::vector<U2DPoint<S32> > &tiles, U16 continent) const
 {
     std::vector<U2DPoint<S32> > around;
-    around.size(), around.size(), around.size(), around.size(), around.size(), around.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
     U16 own = FUN_00412f4c(x, y);
     bool result = false;
     tiles.clear();
@@ -1743,7 +1741,7 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
                             isJoined = area->mUnitID == FUN_00422a8b(tile);
                         // once a corner is cut off it stays false for the tiles that follow
                         if (isJoined) {
-                            if (tile.GetX() != around.begin()[i].first.GetX() && tile.GetY() != around[i].first.GetY()) {
+                            if (tile.GetX() != around[i].first.GetX() && tile.GetY() != around[i].first.GetY()) {
                                 switch (kind) {
                                 case kPathAreaCliff:
                                 case kPathAreaBuilding5:
@@ -1753,7 +1751,7 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
                                 case kPathAreaGate:
                                     break;
                                 default: {
-                                    S32 direction = FUN_0062f451(tile.GetX(), tile.GetY(), around.begin()[i].first.GetX(), around[i].first.GetY());
+                                    S32 direction = FUN_0062f451(tile.GetX(), tile.GetY(), around[i].first.GetX(), around[i].first.GetY());
                                     FUN_00632f42(tile, corner, FUN_00637ab9(direction, 1, true), 1);
                                     found = FUN_00425f16(corner);
                                     if (found != NULL && found->mKind == kind) {
@@ -1789,7 +1787,7 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
                     largest->mTiles.Insert(tile);
                     tiles.push_back(tile);
                     for (i = joined.size() - 1; i >= 0; i--) {
-                        if (joined.begin()[i].second != largest) {
+                        if (joined[i].second != largest) {
                             dropped.push_back((*(joined.begin() + i)).second);
                             (*(joined.begin() + i)).second->mTiles.BuildPointList(othersTiles, true);
                             tiles.insert(tiles.end(), othersTiles.begin(), othersTiles.end());
@@ -1844,7 +1842,7 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
                 if (number >= mAreas.size())
                     mAreas.push_back(made);
                 else
-                    mAreas.begin()[number] = made;
+                    mAreas[number] = made;
                 id = made->mID;
                 FUN_0042c464(made);
                 EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(tile.GetX(), tile.GetY());
@@ -1868,7 +1866,7 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
             }
             for (j = mSubSectors.size() - 1; j >= 0; j--)
                 if (mSubSectors[j] != NULL && (*(mSubSectors.begin() + j))->mArea == gone->mID)
-                    mSubSectors.begin()[j]->mArea = id;
+                    mSubSectors[j]->mArea = id;
             FUN_0042823e(gone);
             mAreas[gone->GetID()] = NULL;
             mFreeAreaIDs.push_back(gone->GetID());
@@ -1880,17 +1878,17 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
             if (continent != NULL)
                 continent->FUN_0042210b(area->mID);
             for (j = area->mSectors.size() - 1; j >= 0; j--) {
-                EEAIPathSector *sector = GetSector(area->mSectors.begin()[j]);
+                EEAIPathSector *sector = GetSector(area->mSectors[j]);
                 if (sector != NULL)
                     sector->FUN_0042e6d8(area->mID);
             }
             for (j = mSubSectors.size() - 1; j >= 0; j--) {
-                EEAIPathSubSector *other = mSubSectors.begin()[j];
+                EEAIPathSubSector *other = mSubSectors[j];
                 if (other != NULL && other->mArea == area->mID)
                     other->mArea = id;
             }
             FUN_0042823e(area);
-            mAreas.begin()[area->GetID()] = NULL;
+            mAreas[area->GetID()] = NULL;
             mFreeAreaIDs.push_back(area->GetID());
             delete area;
         }
@@ -1906,7 +1904,7 @@ void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
             if (end != sectors.end())
                 sectors.erase(end, sectors.end());
             for (j = sectors.size() - 1; j >= 0; j--) {
-                EEAIPathSector *other = GetSector(sectors.begin()[j]);
+                EEAIPathSector *other = GetSector(sectors[j]);
                 if (other != NULL) {
                     other->FUN_0042e5c1(id);
                     area->FUN_0042e3e6(other->mNumber);
@@ -2067,12 +2065,11 @@ void EEAIContinentManager::FUN_0042809d(EEAIPathSector *sector)
     std::map<U16, EEAIPathSubSector *>::iterator at;
     std::vector<U2DPoint<S32> > tiles;
     std::vector<U16> ids;
-    ids.size();
     ids.reserve(sector->mSubSectors.size());
     for (at = sector->mSubSectors.begin(); at != sector->mSubSectors.end(); ++at) {
         EEAIPathSubSector *subSector = (*at).second;
         for (S32 i = subSector->mNeighbours.size() - 1; i >= 0; i--)
-            subSector->mNeighbours.begin()[i]->FUN_0042eb94(subSector);
+            subSector->mNeighbours[i]->FUN_0042eb94(subSector);
         SetSubSector(subSector->mID, NULL);
         subSector->mTiles.BuildPointList(tiles, true);
         if (mTileSubSectors != NULL)
@@ -2084,7 +2081,6 @@ void EEAIContinentManager::FUN_0042809d(EEAIPathSector *sector)
     sector->FUN_0042e696();
     if (ids.size() > 0)
         mFreeSubSectorIDs.insert(mFreeSubSectorIDs.end(), ids.begin(), ids.end());
-    ids.size(), ids.size();
 }
 
 bool EEAIContinentManager::FUN_0042823e(EEAIArea *area)

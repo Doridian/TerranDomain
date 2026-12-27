@@ -226,7 +226,6 @@ void EESMEffect::FUN_005ab55d()
     if (EEWorld::DAT_00918300.mScenarioManager == NULL)
         return;
     EEWorld::DAT_00918300.mScenarioManager->FUN_005a23f6(mPlayers, &players, true);
-    SPEND20(units);
     for (S32 i = players.size() - 1; i >= 0; i--) {
         EEComputerPlayer *player = dynamic_cast<EEComputerPlayer *>(EEWorld::DAT_00918300.GetPlayer(players[i]));
         if (player == NULL)
@@ -889,7 +888,6 @@ void EESMEffect::FUN_005acd49()
         if (isNew == true && made.size() > 0)
             object->FUN_005b90a3(made);
     }
-    SPEND4(players);
 }
 
 void EESMEffect::FUN_005aee9a()
@@ -1582,7 +1580,6 @@ void EESMEffect::FUN_005b007c()
     }
     EEWorld::DAT_00918300.mCamera.FUN_0051ddd7(fromUnit, fromPlace, staysAtUnit, seconds, targetUnit, targetPlace,
                                                followsTarget, height, 0.0f, 0.0f);
-    SPEND4(units);
 }
 
 void EESMEffect::FUN_005b0581()

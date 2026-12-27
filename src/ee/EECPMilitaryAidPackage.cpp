@@ -115,7 +115,7 @@ U2DPoint<S32> EECPMilitaryAidPackage::FUN_00480b56()
 void EECPMilitaryAidPackage::FUN_00480bcc()
 {
     for (S32 i = mGroups.size() - 1; i >= 0; i--) {
-        EECPAttackSubGroup *group = mComputer->GetCombatManager()->mAttackCommander->FUN_004512f3(mGroups.begin()[i]);
+        EECPAttackSubGroup *group = mComputer->GetCombatManager()->mAttackCommander->FUN_004512f3(mGroups[i]);
 
         SPEND4(mGroups);
         SPEND4(mGroups);

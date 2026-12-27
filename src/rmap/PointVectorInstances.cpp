@@ -4,12 +4,8 @@
 // is inline.
 #ifndef PORT
 #define DINKUM_BODIES
-#define DINKUM_FILLS_CALLED
-#define DINKUM_DESTROYED_IN_PLACE
 #undef DINKUM_INLINE_DEEPER
-#undef DINKUM_COPY_CALLED
 #define DINKUM_MADE_IN_PLACE
-#define DINKUM_INSERT_SPENDS DINKUM_SPEND8, size(), size(), size(), size()
 
 #include "VectorInstances.h"
 

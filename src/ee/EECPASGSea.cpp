@@ -138,7 +138,6 @@ void EECPASGSea::Slot158(const U2DRectangle<S32> &area, bool isAll)
 {
     std::vector<EEComplexUnit *> units;
 
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
     if (FUN_00488b73(area, units, IsSeaTarget(this, mUnknown190, isAll, false, false, mUnknown1e1), true) != 0) {
         mTargets.reserve(units.size());
         for (S32 i = units.size() - 1; i >= 0; i--) {
@@ -233,7 +232,7 @@ bool EECPASGSea::FUN_0045c8ba(const EECPILocation &place)
     bool isSo = true;
 
     if (mUnits.size() > 0) {
-        U16 area = DAT_00917bc8.FUN_00425f9f(mUnits.begin()[0]->mUnit->GetTilePoint(), 1);
+        U16 area = DAT_00917bc8.FUN_00425f9f(mUnits[0]->mUnit->GetTilePoint(), 1);
 
         isSo = DAT_00917bc8.FUN_00425f9f(place.mTile, 1) == area;
     }
@@ -512,7 +511,6 @@ bool EECPASGSea::FUN_0045f4f5(U32 time)
     U2DRectangle<S32> area;
     bool goesOn = true;
 
-    mUnits.size();
     if (mNextGuard < time)
         switch (mTask.mUnknown28) {
         case kTaskGuardPlace:
@@ -646,11 +644,10 @@ void EECPASGSubmarine::Slot158(const U2DRectangle<S32> &area, bool isAll)
 {
     std::vector<EEComplexUnit *> units;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size();
     if (FUN_00488b73(area, units, IsSeaTarget(this, mUnknown190, isAll, true, mUnknown1e4, mUnknown1e1), true) != 0) {
         mTargets.reserve(units.size());
         for (S32 i = units.size() - 1; i >= 0; i--)
-            mTargets.push_back(EECPASTargetUnit::FUN_0045b4a7(units.begin()[i]));
+            mTargets.push_back(EECPASTargetUnit::FUN_0045b4a7(units[i]));
     }
 }
 

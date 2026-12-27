@@ -85,7 +85,6 @@ S32 EETile::FUN_00519ff7(FSFile *file, U32 playerCount)
     std::vector<EEDoppelganger *> saved;            // each is saved once, by its own tile
     U32 i;
     S32 result = RTSTile::FUN_00519ff7(file, playerCount);
-    mDoppelgangers.size();                          // without a use: so the compiler inlines what the original has inline
     if (result == keseOK) {
         for (i = 0; i < mDoppelgangers.size(); i++) {
             if (mDoppelgangers[i]->FUN_005f3b52() && (mDoppelgangers[i]->FUN_00406a72() == NULL || mDoppelgangers[i]->FUN_00406a72() == this))

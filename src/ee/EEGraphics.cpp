@@ -340,8 +340,6 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
         camera.Apply(down, place);
         ray = EEWorld::DAT_00918300.mUnknown5c;
         ray.SetStart(place);
-        SPEND20(EEWorld::DAT_00918300.mCamera.mWaypoints), SPEND20(EEWorld::DAT_00918300.mCamera.mWaypoints),
-            SPEND20(EEWorld::DAT_00918300.mCamera.mWaypoints);
         ray.SolveForZ(0.0f, at, place);
         EEWorld::DAT_00918300.mCamera.FUN_0051ec85(place, false, true);
         EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();

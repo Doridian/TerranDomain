@@ -11,16 +11,14 @@
 #include "stdexcept"
 #endif
 
-#define DINKUM_SPEND8 size(), size(), size(), size(), size(), size(), size(), size()
-#ifndef DINKUM_INSERT_SPENDS            // a file of instances can have its own
-#define DINKUM_INSERT_SPENDS DINKUM_SPEND8, DINKUM_SPEND8, DINKUM_SPEND8, size(), size()
-#endif
-
-#ifdef DINKUM_FILL_DEFINED
-struct FillInstances;
+#ifdef DINKUM_MADE_IN_PLACE     // two calls less for the plug-ins' compiler, as in operator[]
+#define DINKUM_ALL_OF(items) const_iterator(items.mFirst), const_iterator(items.mLast)
+#else
+#define DINKUM_ALL_OF(items) items.begin(), items.end()
 #endif
 
 namespace std {
+
 
 template <class In, class Out>
 Out copy(In first, In last, Out to);
@@ -34,7 +32,7 @@ public:
     vector_iterator() {}
     explicit vector_iterator(Pointer pointer) : current(pointer) {}
     vector_iterator(const vector_iterator<T, T *, T &> &other) : current(other.base()) {}
-#ifdef DINKUM_MADE_IN_PLACE
+#ifdef DINKUM_MADE_IN_PLACE // a class with one is constructed where it's passed (the plug-ins' compiler does so without)
     ~vector_iterator() {}
 #endif
 
@@ -46,7 +44,7 @@ public:
     vector_iterator &operator--() { --current; return *this; }
     vector_iterator operator--(int) { vector_iterator before = *this; --current; return before; }
     vector_iterator &operator+=(ptrdiff_t count) { current += count; return *this; }
-#ifdef DINKUM_INLINE_DEEPER
+#if defined(DINKUM_INLINE_DEEPER) || defined(DINKUM_ASSIGN)
     // a call less, see operator[] below
     vector_iterator operator+(ptrdiff_t count) const { return vector_iterator(current + count); }
 #else
@@ -102,51 +100,67 @@ inline random_access_iterator_tag IteratorCategory(const reverse_vector_iterator
     return random_access_iterator_tag();
 }
 
+// what holds the allocator
+template <class Allocator>
+class vector_base {
+protected:
+    vector_base(Allocator from = Allocator()) : mAllocator(from) {}
+
+    Allocator mAllocator;
+
+};
+
 template <class T, class Allocator = allocator<T> >
-class vector {
+class vector : public vector_base<Allocator> {
 public:
     typedef size_t size_type;
     typedef vector_iterator<T, T *, T &> iterator;
     typedef vector_iterator<T, const T *, const T &> const_iterator;
     typedef reverse_vector_iterator<iterator, T> reverse_iterator;
 
-#ifdef DINKUM_VECTOR_ONE_CONSTRUCTOR // a file of ours that has its budget of inline functions counted with it
-    explicit vector(const Allocator &from = Allocator()) : mAllocator(from) { Buy(0); }
-#else
-    vector() : mAllocator(Allocator()) { Buy(0); }
-    explicit vector(const Allocator &from) : mAllocator(from) { Buy(0); }
-#endif
-    explicit vector(size_type count) : mAllocator(Allocator())
+    vector() : vector_base<Allocator>() { Buy(0); }
+    explicit vector(const Allocator &from) : vector_base<Allocator>(from) { Buy(0); }
+    explicit vector(size_type count) : vector_base<Allocator>()
     {
         if (Buy(count))
             mLast = Fill(mFirst, count, T());
     }
-    vector(const vector &other) : mAllocator(other.mAllocator)
+    vector(const vector &other) : vector_base<Allocator>(other.mAllocator)
     {
-#if defined(LLE_BUILD) || defined(DINKUM_ASSIGN)        // not in ee: five of its functions need the other
-        if (Buy(other.size())) {
-#ifndef DINKUM_COPY_CALLED
-            // the inliner's budget: Copy is a call of its own in the original (see insert)
-            begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin();
-            begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin();
-#endif
-            mLast = Copy(other.begin(), other.end(), mFirst);
-        }
-#else
         if (Buy(other.size()))
             mLast = Copy(other.begin(), other.end(), mFirst);
-#endif
     }
     ~vector() { Tidy(); }
 
-#ifdef DINKUM_ASSIGN // see insert; only files that ask for these get them
+    // A function of its own in the original, as insert is. The order of its statements, and how the rest of this
+    // file is written, is known from the copies that ee has without global optimisation (ee:0053a5ce to 0053b3b4).
+#ifdef DINKUM_ASSIGN
     vector &operator=(const vector &other)
     {
-#include "assign.inl"
+        if (this == &other) {
+        } else if (other.size() == 0) {
+            Tidy();
+        } else if (other.size() <= size()) {
+            T *newLast = copy(DINKUM_ALL_OF(other), mFirst);
+            Destroy(newLast, mLast);
+            mLast = mFirst + other.size();
+        } else if (other.size() <= capacity()) {
+            const_iterator middle = other.begin() + size();
+            copy(other.begin(), middle, mFirst);
+            mLast = Copy(middle, other.end(), mLast);
+        } else {
+            Destroy(mFirst, mLast);
+            mAllocator.deallocate(mFirst, mEnd - mFirst);
+            if (Buy(other.size()))
+                mLast = Copy(DINKUM_ALL_OF(other), mFirst);
+        }
+        return *this;
     }
 #else
     vector &operator=(const vector &other);
 #endif
+
+    Allocator get_allocator() const { return mAllocator; }
 
     iterator begin() { return iterator(mFirst); }
     const_iterator begin() const { return const_iterator(mFirst); }
@@ -213,11 +227,14 @@ public:
         if (max_size() < count) {
             Xlen();
         } else if (capacity() < count) {
-            T *items = (T *)operator new(count * sizeof(T));
+            T *items = mAllocator.allocate(count, 0);
             Copy(begin(), end(), items);
+            if (0) {
+                mAllocator.deallocate(items, count);
+            }
             if (mFirst != 0) {
                 Destroy(mFirst, mLast);
-                operator delete(mFirst);
+                mAllocator.deallocate(mFirst, mEnd - mFirst);
             }
             mEnd = items + count;
             mLast = items + size();
@@ -236,33 +253,28 @@ public:
             room = max_size() - room / 2 < room ? 0 : room + room / 2;
             if (room < size() + count)
                 room = size() + count;
-            T *items = (T *)operator new(room * sizeof(T));
+            T *items = mAllocator.allocate(room, 0);
             T *to = Copy(begin(), where, items);
-#if defined(DINKUM_FILL_CALLED) && !defined(DINKUM_FILLS_CALLED) // for a T with a constructor: this one is inline, the next is called
-            for (size_type left = count; 0 < left; --left, ++to)
-                mAllocator.construct(to, copied);
-#else
             to = Fill(to, count, copied);
-#endif
             Copy(where, end(), to);
+            if (0) {
+                mAllocator.deallocate(items, room);
+            }
             if (mFirst != 0) {
-#ifdef DINKUM_DESTROYED_IN_PLACE
-                for (T *last = mLast, *item = mFirst; item != last; ++item)
-                    item->~T();
-#else
                 Destroy(mFirst, mLast);
-#endif
-                operator delete(mFirst);
+                mAllocator.deallocate(mFirst, mEnd - mFirst);
             }
             mEnd = items + room;
             mLast = items + size() + count;
             mFirst = items;
         } else if ((size_type)(end() - where) < count) {
             Copy(where, end(), where.base() + count);
-#ifdef DINKUM_BYTES                     // the budget again: for bytes the next is called
-            begin() + 1, begin() + 1;
-#endif
             Fill(mLast, count - (end() - where), copied);
+#ifndef DINKUM_LAST_NOT_CLEANED      // a file of ours for the one type that has less to count here
+            if (0) {
+                Destroy(where.base() + count, mLast + count);
+            }
+#endif
             mLast += count;
             fill(where, end() - count, copied);
         } else {
@@ -271,7 +283,6 @@ public:
             copy_backward(where, before - count, before);
             fill(where, where + count, copied);
         }
-        DINKUM_INSERT_SPENDS;                   // the inliner's budget, as the original has it
     }
 #else
     void reserve(size_type count);
@@ -300,9 +311,6 @@ public:
     void clear() { erase(begin(), end()); }
 
 private:
-#ifdef DINKUM_FILL_DEFINED
-    friend struct ::FillInstances;
-#endif
     template <class In>
     void Assign(In first, In last, random_access_iterator_tag)
     {
@@ -323,13 +331,16 @@ private:
             room = max_size() - room / 2 < room ? 0 : room + room / 2;
             if (room < size() + count)
                 room = size() + count;
-            T *items = (T *)operator new(room * sizeof(T));
+            T *items = mAllocator.allocate(room, 0);
             T *to = Copy(begin(), where, items);
             to = Copy(first, last, to);
             Copy(where, end(), to);
+            if (0) {
+                mAllocator.deallocate(items, room);
+            }
             if (mFirst != 0) {
                 Destroy(mFirst, mLast);
-                operator delete(mFirst);
+                mAllocator.deallocate(mFirst, mEnd - mFirst);
             }
             mEnd = items + room;
             mLast = items + size() + count;
@@ -338,6 +349,9 @@ private:
             Copy(where, end(), where.base() + count);
             It middle = first + (end() - where);
             Copy(middle, last, mLast);
+            if (0) {
+                Destroy(where.base() + count, mLast + count);
+            }
             mLast += count;
             copy(first, middle, where);
         } else if (0 < count) {
@@ -359,7 +373,7 @@ private:
         mEnd = 0;
         if (count == 0)
             return false;
-        mFirst = (T *)operator new(count * sizeof(T));
+        mFirst = mAllocator.allocate(count, 0);
         mLast = mFirst;
         mEnd = mFirst + count;
         return true;
@@ -368,7 +382,7 @@ private:
     {
         if (mFirst != 0) {
             Destroy(mFirst, mLast);
-            operator delete(mFirst);
+            mAllocator.deallocate(mFirst, mEnd - mFirst);
         }
         mFirst = 0;
         mLast = 0;
@@ -377,54 +391,35 @@ private:
     void Destroy(T *first, T *last)
     {
         for (; first != last; ++first)
-#ifdef DINKUM_DESTROY_CALLED        // a file of ours where the original calls it for what has vectors of its own
-            std::Destroy(first);
-#else
-            first->~T();
-#endif
+            mAllocator.destroy(first);
     }
-#if defined(DINKUM_FILL_CALLED) || defined(DINKUM_FILLS_CALLED) || defined(DINKUM_FILL_DEFINED)
-    T *Fill(T *to, size_type count, const T &value);
-#else
     T *Fill(T *to, size_type count, const T &value)
     {
-#ifdef DINKUM_BODIES
+        T *start = to;
         for (; 0 < count; --count, ++to)
-            mAllocator.construct(to, value);    // a call more, which the compiler counts
-#else
-        for (; 0 < count; --count, ++to)
-            Construct(to, value);
-#endif
+            mAllocator.construct(to, value);
+        if (0) {
+            Destroy(start, to);
+        }
         return to;
     }
-#endif
     template <class It>
-#ifdef DINKUM_COPY_CALLED               // its body is in another file, as Fill's
-    T *Copy(It first, It last, T *to);
-#else
     T *Copy(It first, It last, T *to)
     {
+        T *start = to;
         for (; first != last; ++to, ++first)
-            Construct(to, *first);
+            mAllocator.construct(to, *first);
+        if (0) {
+            Destroy(start, to);
+        }
         return to;
     }
-#endif
 
-    Allocator mAllocator;
+
     T *mFirst;
     T *mLast;
     T *mEnd;
 };
-
-#ifdef DINKUM_FILL_DEFINED    // in a file of its own: where VC6 has the body, it puts it inline
-template <class T, class Allocator>
-T *vector<T, Allocator>::Fill(T *to, size_type count, const T &value)
-{
-    for (; 0 < count; --count, ++to)
-        Construct(to, value);
-    return to;
-}
-#endif
 
 template <class In, class Out>
 inline Out copy(In first, In last, Out to)

@@ -1,4 +1,3 @@
-#define DINKUM_VECTOR_ONE_CONSTRUCTOR
 // This file has the points' constructor in line.
 #define U2DPOINT_INLINE
 
@@ -361,7 +360,6 @@ void EECPWallManager::FUN_00497fd2()
 
 void EECPWallManager::FUN_00498017(EEComplexUnit *building)
 {
-    mParts.size(), mParts.size();
     std::vector<U2DPoint<S32> > tiles;
     std::vector<U2DPoint<S32> > sorted;
     GE2DPoint point(0.0f, 0.0f);

@@ -63,6 +63,8 @@ const float kHalfTile = 0.5f;
 // (our name) a unit, or what it's in
 inline EEComplexUnit *GetOutermost(EEComplexUnit *unit) { return unit->mUnknown1d8 != NULL ? unit->mUnknown1d8 : unit; }
 
+UMemoryPool<EECPASTargetUnit> EECPASTargetUnit::DAT_008cf5b0;
+
 void EECPASTargetStats::FUN_00459373(EEComplexUnit *unit, bool)
 {
     EEUnitClass *unitClass = unit->mClass;
@@ -217,7 +219,7 @@ void EECPAttackSubGroup::FUN_00459980(std::vector<U32> &classes, std::vector<U32
 
 void EECPASTargetUnit::FUN_00459a53(U32 count, U32 maximumChunks)
 {
-    ItemPool<EECPASTargetUnit>::mItems.SetSize(count, maximumChunks, 1);
+    DAT_008cf5b0.SetSize(count, maximumChunks, 1);
 }
 
 void EECPAttackSubGroup::FUN_00459a68()
@@ -283,7 +285,6 @@ void EECPAttackSubGroup::FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUni
     EEUnitGoal *goal = NULL;
     U32 state;
 
-    SPEND4(mUnits), SPEND4(mUnits);
     if (target->mUnknown1d8 != NULL)
         target = target->mUnknown1d8;
 
@@ -318,7 +319,6 @@ void EECPAttackSubGroup::FUN_00459de3()
     U2DPoint<S32> there;
     bool isFound = false;
 
-    SPEND4(mUnits);
     FUN_0045a524(tile, true, false);
 
     EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(tile.GetX(), tile.GetY());
@@ -642,7 +642,6 @@ void EECPAttackSubGroup::FUN_0045ac36()
 {
     EETechTree *tree = mPlayer->mTechTree;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size();
     mUnknown1e0 = false;
     for (S32 i = mUnits.size() - 1; i >= 0 && !mUnknown1e0; i--) {
         EEComplexUnit *unit = mUnits[i]->mUnit;
@@ -680,7 +679,6 @@ bool EECPAttackSubGroup::FUN_0045ad9b()
     GE2DPoint place(0.0f, 0.0f);
     bool isDone = true;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits);
     if (mUnits.size() > 0) {
         FUN_0045a524(tile, true, false);
         place.SetX((float)tile.GetX());
@@ -845,7 +843,7 @@ bool EECPAttackSubGroup::FUN_0045b231(EECPAttackSubGroup *other, std::vector<EEC
 
 EECPASTargetUnit *EECPASTargetUnit::FUN_0045b4a7(EEComplexUnit *unit)
 {
-    EECPASTargetUnit *target = ItemPool<EECPASTargetUnit>::mItems.New();
+    EECPASTargetUnit *target = DAT_008cf5b0.New();
 
     target->FUN_0046134c(unit);
     target->mUnknown10 = 0;
@@ -856,13 +854,13 @@ EECPASTargetUnit *EECPASTargetUnit::FUN_0045b4a7(EEComplexUnit *unit)
 void EECPASTargetUnit::FUN_0045b4cb(EECPASTargetUnit *target)
 {
     target->FUN_00461333();
-    ItemPool<EECPASTargetUnit>::mItems.Delete(target);
+    DAT_008cf5b0.Delete(target);
 }
 
 void EECPASTargetUnit::FUN_0045b4e3()
 {
-    ItemPool<EECPASTargetUnit>::mItems.DumpStats(false);
-    ItemPool<EECPASTargetUnit>::mItems.Clear();
+    DAT_008cf5b0.DumpStats(false);
+    DAT_008cf5b0.Clear();
 }
 
 void EECPAttackSubGroup::FUN_0045b4fb()
@@ -930,7 +928,6 @@ float EECPAttackSubGroup::FUN_0045b7bc(EECPAttackSubGroup *other)
 
 S32 EECPAttackSubGroup::FUN_0045b826(SubGroupUnitsByArea &units, bool onlyOutside)
 {
-    SPEND4(mUnits);
     if (mUnits.size() > 1)
         for (S32 i = mUnits.size() - 1; i >= 0; i--)
             if (GetUnit(i)->mUnit->mUnknown1d8 == NULL || !onlyOutside) {
@@ -1121,7 +1118,6 @@ void EECPAttackSubGroup::FUN_0045bfc9(std::vector<EEComplexUnit *> &units)
     bool areFastest = gPhysicsThread->FUN_005531c2(0, 2) != 0;
     S32 i;
 
-    SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
     if ((U32)GetUnitCount() > 1) {
         if (mSplit == kSplitBySpeed) {
             float part;
@@ -1224,7 +1220,6 @@ U16 EECPAttackSubGroup::FUN_0045c5f0()
     std::map<U16, S32>::iterator at;
     U16 most = 0;
 
-    mUnits.size();
     for (S32 i = mUnits.size() - 1; i >= 0; i--) {
         U16 continent = DAT_00917bc8.FUN_004262b5(GetOutermost(mUnits[i]->mUnit));
 
@@ -2200,7 +2195,6 @@ bool EECPAttackSubGroup::FUN_0045e888(U32 condition, U32 time)
 
 void EECPAttackSubGroup::FUN_0045eae7()
 {
-    SPEND4(mUnits), SPEND4(mUnits);
     if (mTargets.size() > 0)
         for (U32 i = 0; i < mTargets.size() - 1; i++)
             for (U32 j = i + 1; j < mTargets.size(); j++)

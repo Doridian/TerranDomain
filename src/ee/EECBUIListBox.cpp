@@ -442,7 +442,7 @@ bool EECBUIListBox::GetToken(const UWideString &line, U32 index, UWideString &to
     bool isThere = false;
 
     if (line.Tokenize(DAT_00943418, tokens) && index < tokens.size()) {
-        token = tokens.begin()[index];
+        token = tokens[index];
         isThere = true;
     }
     return isThere;

@@ -48,18 +48,18 @@ void FUN_00635b6e(S32 x, S32 y, S32 size, S32 distance, bool isPastWalls, std::v
         all.insert(all.end(), sides.begin(), sides.end());
         all.insert(all.end(), corners.begin(), corners.end());
         if (all.size() == 12) {
-            tiles.push_back(all.begin()[4]);
-            tiles.push_back(all.begin()[6]);
-            tiles.push_back(all.begin()[10]);
-            tiles.push_back(all.begin()[1]);
-            tiles.push_back(all.begin()[3]);
-            tiles.push_back(all.begin()[11]);
-            tiles.push_back(all.begin()[7]);
-            tiles.push_back(all.begin()[5]);
-            tiles.push_back(all.begin()[9]);
-            tiles.push_back(all.begin()[2]);
-            tiles.push_back(all.begin()[0]);
-            tiles.push_back(all.begin()[8]);
+            tiles.push_back(all[4]);
+            tiles.push_back(all[6]);
+            tiles.push_back(all[10]);
+            tiles.push_back(all[1]);
+            tiles.push_back(all[3]);
+            tiles.push_back(all[11]);
+            tiles.push_back(all[7]);
+            tiles.push_back(all[5]);
+            tiles.push_back(all[9]);
+            tiles.push_back(all[2]);
+            tiles.push_back(all[0]);
+            tiles.push_back(all[8]);
         } else if (all.size() == 8) {
             all.push_back(U2DPoint<S32>(x, y));
             tiles.push_back(all[8]);
@@ -120,10 +120,10 @@ bool FUN_0062e201(const GE3DPoint &from, EEUnit *unit, EEUnitClass *unitClass, S
 
         U32 count = tiles.size();
         for (U32 i = 0; isSearching && i < count; i++) {
-            S32 tileX = tiles.begin()[i].GetX();
-            S32 tileY = tiles.begin()[i].GetY();
+            S32 tileX = tiles[i].GetX();
+            S32 tileY = tiles[i].GetY();
             RTSTile *tile = map->FUN_004039ac(tileX, tileY);
-            EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(tiles.begin()[i].GetX(), tiles.begin()[i].GetY());
+            EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(tiles[i].GetX(), tiles[i].GetY());
 
             if (tile == NULL || !unitClass->mCanEnter[tile->mTerrainType] || map->IsOnEdge(tileX, tileY) || home == NULL
                 || continent == NULL)

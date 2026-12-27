@@ -76,11 +76,10 @@ void EECPASGHelicopter::Slot158(const U2DRectangle<S32> &area, bool isAll)
 {
     std::vector<EEComplexUnit *> units;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
     if (FUN_00488b73(area, units, IsHelicopterTarget(this, mUnknown190, isAll, false), true) != 0) {
         mTargets.reserve(units.size());
         for (S32 i = units.size() - 1; i >= 0; i--)
-            mTargets.push_back(EECPASTargetUnit::FUN_0045b4a7(units.begin()[i]));
+            mTargets.push_back(EECPASTargetUnit::FUN_0045b4a7(units[i]));
     }
 }
 

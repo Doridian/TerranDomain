@@ -824,15 +824,14 @@ bool EECPBuildManager::FUN_00466c95(U32 unitClass, S32 size, U2DPoint<S32> &plac
         FUN_006363cd(kSetNavalYards, number, yards);
         buildings.insert(buildings.end(), docks.begin(), docks.end());
         buildings.insert(buildings.end(), yards.begin(), yards.end());
-        SPEND4(mCoast);
         for (U32 i = 0, count = mCoast.size(); i < count && !result; i++) {
             std::vector<EEUnit *>::iterator found =
                 std::find_if(buildings.begin(), buildings.end(), IsWithinDistance(mCoast[i], 75.0f));
 
             if (found == buildings.end()) {
-                result = FUN_004686e0(area, unitClass, mCoast.begin()[i], size, false, true);
-                if (result && units->FUN_0048f41c(mCoast.begin()[i], unitClass) != NULL)
-                    place = mCoast.begin()[i];
+                result = FUN_004686e0(area, unitClass, mCoast[i], size, false, true);
+                if (result && units->FUN_0048f41c(mCoast[i], unitClass) != NULL)
+                    place = mCoast[i];
             }
         }
     }

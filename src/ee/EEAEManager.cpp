@@ -118,7 +118,6 @@ void EEAEManager::FUN_006637b3(float reach, const GE2DPoint &at, U32 player, EEU
             }
         }
     }
-    units.size(), units.size(), units.size(), units.size();
 }
 
 void EEAEManager::FUN_0066393e()

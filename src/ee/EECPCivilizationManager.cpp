@@ -114,7 +114,6 @@ EECPCivilizationManager::EECPCivilizationManager(EEComputerPlayer *player)
     mMost[kCyberLaboratory] = mPlayer->GetCyberLaboratoriesMax();
     mMost[kGuardTower] = mPlayer->GetTowersMax();
     mMost[kTankFactory] = mPlayer->GetTankFactoriesMax();
-    SPEND4(mUnknown28);
     mMost[kAntiAirGun] = mPlayer->GetAntiAirMax();
 
     mHasStarted = false;
@@ -1227,8 +1226,6 @@ void EECPCivilizationManager::FUN_0046e817()
     std::vector<EEComplexUnit *> centers;
     EETechTree *tree = mPlayer->mTechTree;
     U2DPoint<S32> start = mBuild->mStart;
-    SPEND4(centers);
-    SPEND4(centers);
 
     if (start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
         EETechTreeNode *technology = tree->FUN_004019a1(EEUnitClass::GetTechOf(kCitizen));

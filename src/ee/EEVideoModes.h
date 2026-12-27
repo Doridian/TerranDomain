@@ -18,12 +18,9 @@ struct VideoModeEntry {
 
 ASSERT_SIZE(VideoModeEntry, 0x2c);
 
-// a class of its own, as its constructor is one
-class VideoModeList : public std::vector<VideoModeEntry> {};
-
 struct ScreenEntry {
     UWideString mName;
-    VideoModeList mModes;                       // 14
+    std::vector<VideoModeEntry> mModes;                       // 14
     U32 mIndex;                                 // 24
 };
 

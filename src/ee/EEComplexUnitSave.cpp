@@ -63,7 +63,6 @@ S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
     S32 i;
     S32 result;
     GETransformation location(false);
-    SPEND16(mUnknownb4);
 
     if (major == 0 && minor <= 200) {
         result = EEUnit::FUN_00628d9e(major, minor, file);
@@ -1900,7 +1899,6 @@ S32 EEComplexUnit::FUN_00628e89(U32 major, U32 minor)
     U32 j;
     S32 technology;
 
-    SPEND4(mUnknownb4), SPEND4(mUnknownb4);
     S32 result = EEUnit::FUN_00628e89(major, minor);
     if (result != keseOK)
         return result;

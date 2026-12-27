@@ -4,29 +4,16 @@
 # Read the whole listing before adding one: a row is for good. Sorted.
 ??0?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QAE@ABV01@@Z	005db21d	the insertion of the other list's (005db296, a loop) is a call in the original, inline in ours
 ??0?$tree_base@*@std@@IAE@*	-	inline in the original, or in its constructor of the tree
-??0?$vector@*@std@@QAE@ABV01@@Z	00429e69	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	00473ee9	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	004f7795	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	004fe670	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	0053cd94	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	005d5d5f	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	006712f9	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@QAE@ABV01@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053b31a)
 ??0?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@std@@QAE@ABV01@@Z	0053a052	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	-	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
 ??0EECPUGatherUnitsOfTypeAndTownAndContinent@@QAE@XZ	-	inline in the original's EECPPersonnelRequest::FUN_0048199a, which calls the base's constructor
 ??0EEMAttackGround@@QAE@MM@Z	-	inline in the original
-??0EEPlayer@@QAE@ABVUWideString@@K@Z	00553c81	the constructors of three trees and two vectors: the parts that are inline are others; the same members in the same order
-??0EEPlayer@@QAE@XZ	00553ee0	as with a name and a number
 ??0Farther_0060f5ea@@QAE@PAVEEComplexUnit@@ABV?$U2DPoint@J@@@Z	0061021b	the sector's number is loaded as 16 bits in the original, widened in ours; it is stored as 16 bits
-??0ScreenEntry@@QAE@ABU0@@Z	0053b2b6	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??1?$GEGridLine@J@@QAE@XZ	-	inline in the original, which calls the vector's Tidy
+??4?$vector@VEETeam@@V?$allocator@VEETeam@@@std@@@std@@QAEAAV01@ABV01@@Z	0053e53a	std::copy and the item's deleting destructor are inline in the original, calls in ours: the same steps
 ??4RasterizerEntry@@QAEAAU0@ABU0@@Z	0053a520	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-??4ScreenEntry@@QAEAAU0@ABU0@@Z	0053ac0a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-??A?$vector@GV?$allocator@G@std@@@std@@QAEAAGI@Z	00492969	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours; what was found there is the units' own operator[]
 ??A?$vector@PAVEECPAttackSubGroupUnit@@V?$allocator@PAVEECPAttackSubGroupUnit@@@std@@@std@@QAEAAPAVEECPAttackSubGroupUnit@@I@Z	-	inline in the original's EECPASGLand::FUN_00447dec, which calls begin() there
-??A?$vector@PAVEEPlayer@@V?$allocator@PAVEEPlayer@@@std@@@std@@QAEAAPAVEEPlayer@@I@Z	-	inline in the original's EECPASGAirTransport::FUN_0045b1dc, which calls begin() there
+??A?$vector@PAVGERasterizer@@V?$allocator@PAVGERasterizer@@@std@@@std@@QAEAAPAVGERasterizer@@I@Z	00492969	this copy of ours is compiled without global optimisation, the original's kept another object's: the same statements
 ??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	-	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
 ??H?$reverse_vector_iterator@V?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@std@@V?$U2DPoint@J@@@std@@QBE?AV01@H@Z	-	inline in the original's vector<U2DPoint<long>>::InsertRange
 ??H?$vector_iterator@PAVGERasterizer@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z	-	inline in the original, in the vector's operator[] (00492969)
@@ -37,7 +24,8 @@
 ?AssignRange@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@*	005db2bc	the insertion of the other list's (005db296, a loop) is a call in the original, inline in ours
 ?Buy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAE_NI@Z	0053aa4a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Buy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAE_NI@Z	0053b0f5	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Construct@std@@YAXPAUVideoModeEntry@@ABU2@@Z	0053b3b4	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Destroy@std@@YAXPAURasterizerEntry@@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Destroy@std@@YAXPAUScreenEntry@@@Z	0053abdc	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?FUN_005f284f@?$UMemoryPoolChunk@VEEComplexUnit@@@@QBEXAAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	005f284f	the second loop's operator[] calls the iterator's operator+ in the original, is inline in ours
 ?FUN_005f82b4@?$U2DRectangle@J@@QBE?AV?$U2DPoint@J@@ABV2@@Z	005f82b4	the corners' constructors, inline and called, and with them registers and stack slots; the same corners in the same order. The test of 005f70a3 runs it
 ?FUN_00625c84@?$RTSRegion@PAVEEComplexUnit@@@@QAEXABQAVEEComplexUnit@@@Z	00625c84	find is inline in the original, called in ours
@@ -49,8 +37,6 @@
 ?GetTriggerCount@EEScenarioManager@@QBEKXZ	004a670a	mTriggers.size() behind a name, so that the compiler calls size() in 0058ca8c as the original does; ours calls this one, which is the same
 ?HasUse@EECPAttackSubGroup@@QBE_NJ@Z	-	std::find is inline in the original's EECPDefenseCommander::FUN_004769f7, called in ours
 ?Insert@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@*	-	not called by the original's there: 005db296 calls it (004cc216). In that the value's constructor (Construct, 004ce5e8) is a call, inline in ours, and two registers changed places
-?InsertRange@?$vector@GV?$allocator@G@std@@@std@@AAEXV?$vector_iterator@GPAGAAG@2@V?$vector_iterator@GPBGABG@2@1Urandom_access_iterator_tag@2@@Z	0042afd4	two of its Copy are calls in the original, inline in ours
-?InsertRange@?$vector@KV?$allocator@K@std@@@std@@AAEXV?$vector_iterator@KPAKAAK@2@V?$vector_iterator@KPBKABK@2@1Urandom_access_iterator_tag@2@@Z	00420ce2	two of its Copy are calls in the original, inline in ours
 ?InsertRange@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@AAEXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@V?$reverse_vector_iterator@V?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@std@@V?$U2DPoint@J@@@2@1Urandom_access_iterator_tag@2@@Z	0063ac7c	the iterator's + is inline in the original, called in ours
 ?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@PAVEEComplexUnit@@UUnitIDMore@@@Z	0063ca52	the unit before is loaded and stepped to at the end of the loop in ours, at its start in the original
 ?IsWorthIt@IsLandTarget@@QBE_NPAVEEComplexUnit@@@Z	-	inline in the original's 00445c85
@@ -63,9 +49,7 @@
 ?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
 ?Tidy@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@AAEXXZ	005e14ba	the original's destructor jumps to it
 ?Tidy@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
-?Tidy@?$vector@UEEAirport@@V?$allocator@UEEAirport@@@std@@@std@@AAEXXZ	005448dd	the airport's destructor (its two deques') is a call in the original, inline in ours
 ?Tidy@?$vector@UEEReplacedUnit@@V?$allocator@UEEReplacedUnit@@@std@@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
-?Tidy@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@AAEXXZ	0051970d	the rectangle's destructor (its colours' delete[]) is a call in the original, inline in ours
 ?Tidy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAEXXZ	0053aaa9	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Tidy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAEXXZ	0053b154	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
@@ -75,10 +59,8 @@
 ?begin@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	00539f6d	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?clear@?$deque@*@std@@QAEXXZ	-	inline in the original
 ?copy@std@@YAPAURasterizerEntry@@V?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@1@0PAU2@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053a400)
+?copy@std@@YAPAVEETeam@@V?$vector_iterator@VEETeam@@PBV1@ABV1@@1@0PAV2@@Z	-	inline in the original's operator= of the vector (0053e53a), called in ours
 ?end@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	00539f94	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?erase@?$vector@UEEAirport@@V?$allocator@UEEAirport@@@std@@@std@@QAE?AV?$vector_iterator@UEEAirport@@PAU1@AAU1@@2@V32@0@Z	0054483c	the airport's destructor, as in Tidy
-?erase@?$vector@UEEAirport@@V?$allocator@UEEAirport@@@std@@@std@@QAE?AV?$vector_iterator@UEEAirport@@PAU1@AAU1@@2@V32@@Z	00544464	the airport's destructor, as in Tidy
-?erase@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAE?AV?$vector_iterator@URTSColoredRectangle@@PAU1@AAU1@@2@V32@0@Z	005196a3	the rectangle's destructor, as in Tidy
 ?erase@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@V32@0@Z	00539fbb	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?fill@std@@YAXViterator@?$deque@*	-	inline in the original's deque::insert (005df61b)
 ?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84

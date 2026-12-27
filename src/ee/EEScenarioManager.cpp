@@ -474,7 +474,6 @@ void EEScenarioManager::FUN_005a0ad5(U32 effect)
 void EEScenarioManager::FUN_005a0b2e(U32 object)
 {
     EESMObject *moved = mObjects[object];
-    mConditions.size(), mConditions.size();
 
     if (object > 0 && object != mObjects.size() - 1) {
         mObjects[object] = mObjects[object + 1];
@@ -612,7 +611,6 @@ EESMArea *EEScenarioManager::FUN_005a0ff9(U32 area)
     copy->mID = ++mLastAreaID;
     mLastAreaID++;
     mAreas.push_back(copy);
-    mAreas.size();
     return copy;
 }
 
@@ -765,7 +763,6 @@ void EEScenarioManager::FUN_005a18d0()
     EEWorld::DAT_00918300.mCamera.FUN_0051eaf7(mCamera.mOrientation, true);
     EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();
     EEWorld::DAT_00918300.mCamera.FUN_0051ee75(0.0f);
-    SPEND16(mPending);
 }
 
 void EEScenarioManager::FUN_005a1c33()
@@ -811,7 +808,7 @@ void EEScenarioManager::FUN_005a1cda()
     gUserInterfaceThread->FUN_00661d82();
     if (mDialog.size() > 0) {
         for (S32 j = mDialog.size() - 1; j >= 0; j--) {
-            if (!mDialog.begin()[j].mIsCinematic)
+            if (!mDialog[j].mIsCinematic)
                 mDialog.erase(mDialog.begin() + j);
         }
     }
@@ -868,7 +865,6 @@ void EEScenarioManager::FUN_005a1ed2()
         mUnknown238 = false;
         FUN_005a1c33();
     }
-    SPEND4(mPending);
 }
 
 // writes the texts of the scenario, for somebody to translate them (FUN_005a3899 reads them)
@@ -1287,7 +1283,6 @@ void EEScenarioManager::FUN_005a3246(std::vector<UWideString> &names)
     UWideString name;
     UString id;
     U32 count = mConditions.size();
-    mConditions.size(), mConditions.size(), mConditions.size();
 
     for (U32 i = 0; i < count; i++) {
         if (mShowsIDs)
@@ -1375,7 +1370,6 @@ void EEScenarioManager::FUN_005a3c8d(U32 effect)
 void EEScenarioManager::FUN_005a3cc1(U32 object)
 {
     EESMObject *moved = mObjects[object];
-    SPEND4(mConditions);
 
     if (object > 1) {
         mObjects[object] = mObjects[object - 1];
@@ -1611,7 +1605,6 @@ S32 EEScenarioManager::FUN_005a4845(std::vector<UString> &names, U32 version, st
             }
         }
     }
-    SPEND4(names);
     return result;
 }
 
@@ -2002,6 +1995,5 @@ S32 EEScenarioManager::FUN_005a506b(std::vector<UString> &names, U32 version, st
             mUnknown154.push_back(line);
         }
     }
-    SPEND4(names);
     return mUnknown154.size() > 0 ? 9 : keseOK;
 }

@@ -85,7 +85,6 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
 
     epochs.resize(kEpochCount);
     for (i = 0; i < kEpochCount; i++) {
-        SPEND16(epochs), SPEND16(epochs), SPEND16(epochs);
         gResource->GetString(kEpochStrings + i, epochs[i]);
     }
 

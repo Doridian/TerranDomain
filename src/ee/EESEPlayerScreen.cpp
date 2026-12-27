@@ -188,7 +188,6 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
     mStartEpochLabel->SetAlignment(1);
     mStartEpochLabel->SetBgOpacity(0.4f);
     label = mStartEpochLabel->GetGEText();
-    SPEND4(counts), SPEND4(counts), SPEND4(counts), SPEND4(counts);
     label->SetFgColor(TEXT_COLOR);
     label->SetIsTransparent(true);
     form->AddControl(mStartEpochLabel, kPlayersGroup);

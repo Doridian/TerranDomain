@@ -75,13 +75,13 @@ void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles)
     FUN_00631425(false, unit->mTileX - 1, unit->mTileY - 1, unit->mClass->mField_194 + 2, corners);
     around.insert(around.begin(), corners.begin(), corners.end());
     for (U32 i = 0; i < around.size(); i++) {
-        RTSTile *tile = map->FUN_004039ac(around.begin()[i].GetX(), around.begin()[i].GetY());
+        RTSTile *tile = map->FUN_004039ac(around[i].GetX(), around[i].GetY());
 
         if (tile == NULL)
             continue;
         RTSTUnitList *at = tile->mFirstUnit;
         if (at == NULL) {
-            tiles.push_back(around.begin()[i]);
+            tiles.push_back(around[i]);
         } else {
             bool isFree = true;
 
@@ -160,7 +160,7 @@ void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, c
     }
 
     for (U32 i = 0; i < tiles.size(); i++) {
-        RTSTile *place = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles.begin()[i].GetX(), tiles.begin()[i].GetY());
+        RTSTile *place = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[i].GetX(), tiles[i].GetY());
 
         for (RTSTUnitList *at = place->mFirstUnit; at != NULL; at = at->mNext) {
             EEUnit *other = (EEUnit *)at->mUnit;
@@ -287,11 +287,11 @@ float FUN_0062a199(EEUnit *unit, const GE3DPoint &location)
 
     FUN_0063305a(unit, tiles, 1.0f);
     for (i = 0; i < tiles.size(); i++) {
-        if (mesh.GetIsValidTile(tiles.begin()[i].GetX(), tiles.begin()[i].GetY())) {
-            float z = mesh.GetZ(tiles.begin()[i].GetX(), tiles.begin()[i].GetY());
+        if (mesh.GetIsValidTile(tiles[i].GetX(), tiles[i].GetY())) {
+            float z = mesh.GetZ(tiles[i].GetX(), tiles[i].GetY());
             if (!(highest > z))
                 highest = z;
-            z = mesh.GetZ(tiles.begin()[i].GetX(), tiles.begin()[i].GetY() + 1);
+            z = mesh.GetZ(tiles[i].GetX(), tiles[i].GetY() + 1);
             if (!(highest > z))
                 highest = z;
         } else {
@@ -300,11 +300,11 @@ float FUN_0062a199(EEUnit *unit, const GE3DPoint &location)
     }
     // of the last one the other two corners, too
     i--;
-    if (mesh.GetIsValidTile(tiles.begin()[i].GetX() + 1, tiles.begin()[i].GetY())) {
-        float z = mesh.GetZ(tiles.begin()[i].GetX() + 1, tiles.begin()[i].GetY());
+    if (mesh.GetIsValidTile(tiles[i].GetX() + 1, tiles[i].GetY())) {
+        float z = mesh.GetZ(tiles[i].GetX() + 1, tiles[i].GetY());
         if (!(highest > z))
             highest = z;
-        z = mesh.GetZ(tiles.begin()[i].GetX() + 1, tiles.begin()[i].GetY() + 1);
+        z = mesh.GetZ(tiles[i].GetX() + 1, tiles[i].GetY() + 1);
         if (!(highest > z))
             highest = z;
     } else {

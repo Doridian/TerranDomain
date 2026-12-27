@@ -455,12 +455,12 @@ bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool isExact)
                 FUN_00635629(unit, tiles);
                 if (isExact) {
                     for (U32 i = 0, count = tiles.size(); i < count && !result; i++) {
-                        RTSTile *tile = map->FUN_004039ac(tiles.begin()[i]);
+                        RTSTile *tile = map->FUN_004039ac(tiles[i]);
                         result = tile != NULL && tile->FUN_0044e46e(player);
                     }
                 } else {
                     for (U32 i = 0, count = tiles.size(); i < count && !result; i++) {
-                        RTSTile *tile = map->FUN_004039ac(tiles.begin()[i]);
+                        RTSTile *tile = map->FUN_004039ac(tiles[i]);
                         result = tile != NULL && tile->FUN_0040f478(player->mPlayerNumber) > 1;
                     }
                 }

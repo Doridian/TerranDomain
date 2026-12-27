@@ -56,7 +56,6 @@
 004256be	EEAIContinentManager::FUN_004256be	tested	inlining: U2DPoint's constructor is a call in the original, which keeps the addresses of the unit's tile for it; the result is in memory there, in a register in ours
 00425834	EEAIContinentManager::FUN_00425834	tested	registers: this and the continent for each other; two stack slots change places
 004258f9	EEAIContinentManager::FUN_004258f9	tested	stack slots
-00426168	EEAIContinentManager::FUN_00426168	tested	layout: the comparison with the kind is there twice in ours, for each way to it
 004262ff	EEAIContinentManager::FUN_004262ff	tested	inlining: of the seven reads of the list the sixth has begin() inline in the original, in ours the seventh
 00426577	EEAIContinentManager::FUN_00426577	tested	inlining: the original calls begin() and end() of the list of tiles beside cliffs, ours has them inline
 00426abd	EEAIContinentManager::FUN_00426abd	tested	inlining: which calls of the vectors' begin(), end() and the iterators' operator+ are inline, some hundred of them; registers and stack slots with it
@@ -174,6 +173,7 @@
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
 0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
+004993da	EECPWallManager::FUN_004993da	emulated	scheduling: the original stores the result between working out where the line is and reading its start, ours after both ends are copied
 004b12a2	FUN_004b12a2	emulated	the queue's index and the effect's number have each other's place in the frame, and one jump goes the other way
 004b7044	EEMHackANewUnit::Execute	emulated	the corners' coordinates are kept in other places, so read in another order; registers
 004c26ff	EEServer::FUN_004c26ff	emulated	order of blocks: the original has the answer for one without a place, which ends the function, behind its return
@@ -198,7 +198,6 @@
 00483114	EECPPersonnel::FUN_00483114	emulated	the vectors' small functions are inline in other places than in the original
 0048379f	EECPPersonnel::FUN_0048379f	tested	two moves have changed places, and nothing else (99 %). tools/jumps.py: the same at every jump, both ways
 00483d97	EECPPersonnel::FUN_00483d97	tested	the original has the end of the way for ships after the return, ours before it, and other registers
-004974c6	TownLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
 004976b8	TileLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
 004978ee	EECPWallManager::FUN_004978ee	emulated	the original calls the parts of the last std::find, ours has them inline; ebx and edi have changed places
 00498017	EECPWallManager::FUN_00498017	tested	one fetch from the sorted lines is inline in the original
@@ -271,7 +270,6 @@
 004beffb	EEMStartLoadingResponse::Execute	tested	the number of players is read through a copy of the server's pointer from the stack instead of the one in ebx; one more load, everything else is the same
 004bf2d7	EEMStopActiveGroup::Execute	emulated	the tests of the state are in another order: the original has one switch, ours an if for 1006 before it
 004bf756	EEMUnloadTransport::Execute	emulated	two registers change places
-004c213a	std::vector<unsigned char, std::allocator<unsigned char> >::insert	emulated	inlining: the second of its two fills calls Construct in the original, ours has it inline; registers with it
 004cf22e	EEAnimal::Create	tested	inlining: the last push_backs call the vector's operator[] in the original, ours has one of them inline, and with it another frame size
 004d070e	FUN_004d070e	tested	the square of row 48's c is read from memory twice in the original, once in ours
 004d1ad4	EEGraphicObject::FUN_004d1ad4	emulated	stack slots: the original has 4 bytes more for a vector that nothing reads
@@ -826,8 +824,6 @@
 0053529d	FUN_0053529d	read	inlining: the original has GERasterizer::GetScreen, GetPrimarySurface and GetSecondarySurface inline in most places and calls lle's in two, ours calls lle's in more. With these getters forced as in the original, the emulator finds the same (51 of 93 changes noticed). Run by the replays
 0053590d	FUN_0053590d	emulated	the message for a mode that is active already stands at the end in the original, first in ours, and one jump is the other way round
 00538cac	FUN_00538cac	emulated	registers: the timer is loaded for its destructor by way of another register
-00539790	USingleton<EECalamityManager>::Destroy	emulated	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It runs when the program ends; no recording runs it
-005397c8	std::vector<RasterizerEntry, std::allocator<RasterizerEntry> >::clear	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. Behind WinMain; no recording runs it. In the emulator the same, but its inputs notice only 0 of 0 changes
 0053a15d	UMemoryPool<UListNode<GELODVertex *> >::DumpStats	emulated	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
 0053a1e4	UMemoryPool<UListNode<GELODPolygon *> >::DumpStats	emulated	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
 0053a26b	UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats	emulated	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
@@ -859,6 +855,7 @@
 0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
 0064c10e	EEUIFileComboBox::FUN_0064c10e	emulated	the original has the index in ebx and calls GetLineCount through the import table, ours has that in a register and the index on the stack
 0066b921	EERandomMap::FUN_0066b921	tested	registers: the index of the area stays in memory in the original and in edi in ours, with it which of two is in edx where the last loop looks for the tile, and stack slots; otherwise the same instructions
+0066c616	EERandomMap::FUN_0066c616	tested	inlining: of the two calls of begin for the pair of players that are compared, the original has the second inline, ours the first
 0066cca2	EERandomMap::FUN_0066cca2	tested	common expressions: the original keeps y + 1 for the calls with the neighbours and works out y - 1 each time, ours the other way round; the rest is the same
 0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions
 0059acd1	EESEUITerrainTypeLB::DrawPolygons	emulated	the screen's number has the loop counter's place on the stack

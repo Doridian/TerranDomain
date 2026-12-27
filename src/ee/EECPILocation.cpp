@@ -168,8 +168,6 @@ void EECPILocation::FUN_0047c6cc()
             mArea = 0;
             player = EEWorld::DAT_00918300.GetPlayer(mPlayer);
             if (player != NULL) {
-                SPEND4(player->mTowns), SPEND4(player->mTowns), SPEND4(player->mTowns), SPEND4(player->mTowns);
-                SPEND4(player->mTowns), SPEND4(player->mTowns);
                 for (i = player->mTowns.size() - 1; i >= 0; i--)
                     if (player->GetTown(i)->mHull.FUN_0040dda4(tile)) {
                         mKind = kAreaTown;

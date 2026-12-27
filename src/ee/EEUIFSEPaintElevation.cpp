@@ -152,8 +152,6 @@ S32 EEUIFSEPaintElevation::MouseRButtonDown()
     RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_0051237d(GetMouseLocation(), point, false);
 
     if (tile != NULL) {
-        SPEND20(EEWorld::DAT_00918300.mUnknown9c0), SPEND4(EEWorld::DAT_00918300.mUnknown9c0),
-            SPEND4(EEWorld::DAT_00918300.mUnknown9c0), SPEND4(EEWorld::DAT_00918300.mUnknown9c0);
         CaptureMouse();
         gMouse->SetBounds(view);
         mScroll->mRectangle = GERectangle(view.GetLeft(), view.GetTop(), view.GetRight() - 1.0f,

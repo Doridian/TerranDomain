@@ -188,6 +188,7 @@ EEPlayer::EEPlayer(const UWideString &name, U32 number)
 
 EEPlayer::EEPlayer()
 {
+    mUnknown834.size(), mUnknown834.size();         // for the inliner: the base of the last map is made by a call
     mUnknown9d8 = NULL;
     mUnknown9dc = NULL;
     FUN_00557182();

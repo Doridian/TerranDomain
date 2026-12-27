@@ -124,9 +124,9 @@ S32 FUN_00631d51(std::vector<U2DPoint<S32> > &tiles, RTSPlayer *player, EEUnitCl
             FUN_00635753(from, over, player, unitClass->mIndex, after);
             walls.insert(walls.end(), after.rbegin(), after.rend());
         } else if (units.size() == 1) {
-            from = tiles[0];
+            from = tiles.begin()[0];
             over.SetX(units[0]->mTileX);
-            over.SetY(units[0]->mTileY);
+            over.SetY(units.begin()[0]->mTileY);
             FUN_00635753(from, over, player, unitClass->mIndex, walls);
             walls.push_back(over);
             walls.push_back(from);
@@ -291,15 +291,15 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
 
     pieces.resize(count, 0);
     for (i = 0; i < count; i++)
-        pieces.begin()[i] = 0;
+        pieces[i] = 0;
     for (i = 1; i < count; i++) {
-        S32 x = tiles.begin()[i].GetX();
-        S32 y = tiles.begin()[i].GetY();
-        S32 acrossX = tiles.begin()[i - 1].GetX() - x;
+        S32 x = tiles[i].GetX();
+        S32 y = tiles[i].GetY();
+        S32 acrossX = tiles[i - 1].GetX() - x;
         bool isXDown = acrossX >= 0;
         if (!isXDown)
             acrossX = -acrossX;
-        S32 acrossY = tiles.begin()[i - 1].GetY() - y;
+        S32 acrossY = tiles[i - 1].GetY() - y;
         bool isYDown = acrossY >= 0;
         if (!isYDown)
             acrossY = -acrossY;
@@ -313,29 +313,29 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
                 direction = kRowAlongY;
             } else if (lastHeight - height >= kLevel) {
                 if (lastSteepness == 2)
-                    pieces.begin()[i - 1] = isYDown ? 5 : 7;
+                    pieces[i - 1] = isYDown ? 5 : 7;
                 else
-                    pieces.begin()[i - 1] = 0;
+                    pieces[i - 1] = 0;
             } else if (height - lastHeight >= kLevel) {
                 if (lastSteepness == 2)
-                    pieces.begin()[i - 1] = isYDown ? 7 : 5;
+                    pieces[i - 1] = isYDown ? 7 : 5;
                 else
-                    pieces.begin()[i - 1] = 0;
+                    pieces[i - 1] = 0;
             } else if (lastSteepness == 2) {
                 if ((IsLevel(mesh, lastX, lastY, x, y) && IsLevel(mesh, lastX + 1, lastY, x + 1, y)
                      && IsLevel(mesh, lastX, lastY + 1, x, y + 1) && IsLevel(mesh, lastX + 1, lastY + 1, x + 1, y + 1))
                     || (steepness == 1
                         && (mesh.GetZ(lastX, lastY) > mesh.GetZ(lastX + 1, lastY)
                             || mesh.GetZ(lastX + 1, lastY) > mesh.GetZ(lastX, lastY))))
-                    pieces.begin()[i - 1] = 2;
+                    pieces[i - 1] = 2;
                 else if (mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY))
-                    pieces.begin()[i - 1] = 7;
+                    pieces[i - 1] = 7;
                 else
-                    pieces.begin()[i - 1] = 5;
+                    pieces[i - 1] = 5;
             } else if (lastSteepness == 1) {
-                pieces.begin()[i - 1] = 0;
+                pieces[i - 1] = 0;
             } else {
-                pieces.begin()[i - 1] = 2;
+                pieces[i - 1] = 2;
             }
         } else if (acrossY == 0) {
             if (acrossX == 1) {
@@ -343,14 +343,14 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
                     direction = kRowAlongX;
                 } else if (lastHeight - height >= kLevel) {
                     if (lastSteepness == 2)
-                        pieces.begin()[i - 1] = isXDown ? 8 : 6;
+                        pieces[i - 1] = isXDown ? 8 : 6;
                     else
-                        pieces.begin()[i - 1] = 0;
+                        pieces[i - 1] = 0;
                 } else if (height - lastHeight >= kLevel) {
                     if (lastSteepness == 2)
-                        pieces.begin()[i - 1] = isXDown ? 6 : 8;
+                        pieces[i - 1] = isXDown ? 6 : 8;
                     else
-                        pieces.begin()[i - 1] = 0;
+                        pieces[i - 1] = 0;
                 } else if (lastSteepness == 2) {
                     if ((IsLevel(mesh, lastX, lastY, x, y) && IsLevel(mesh, lastX + 1, lastY, x + 1, y)
                          && IsLevel(mesh, lastX, lastY + 1, x, y + 1)
@@ -358,15 +358,15 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
                         || (steepness == 1
                             && (mesh.GetZ(lastX, lastY) > mesh.GetZ(lastX, lastY + 1)
                                 || mesh.GetZ(lastX, lastY + 1) > mesh.GetZ(lastX, lastY))))
-                        pieces.begin()[i - 1] = 1;
+                        pieces[i - 1] = 1;
                     else if (mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY))
-                        pieces.begin()[i - 1] = 6;
+                        pieces[i - 1] = 6;
                     else
-                        pieces.begin()[i - 1] = 8;
+                        pieces[i - 1] = 8;
                 } else if (lastSteepness == 1) {
-                    pieces.begin()[i - 1] = 0;
+                    pieces[i - 1] = 0;
                 } else {
-                    pieces.begin()[i - 1] = 1;
+                    pieces[i - 1] = 1;
                 }
             }
         } else if (acrossX == 1 && acrossY == 1) {
@@ -378,9 +378,9 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
                     if (difference < 0.0f)
                         difference = -difference;
                     if (lastSteepness == 2)
-                        pieces.begin()[i - 1] = mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY) ? 12 : 10;
+                        pieces[i - 1] = mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY) ? 12 : 10;
                     else
-                        pieces.begin()[i - 1] = difference < kLevel ? 4 : 0;
+                        pieces[i - 1] = difference < kLevel ? 4 : 0;
                 }
             } else if (direction != kRowDiagonalDown) {
                 direction = kRowDiagonalDown;
@@ -389,9 +389,9 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
                 if (difference < 0.0f)
                     difference = -difference;
                 if (lastSteepness == 2)
-                    pieces.begin()[i - 1] = mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY) ? 9 : 11;
+                    pieces[i - 1] = mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY) ? 9 : 11;
                 else
-                    pieces.begin()[i - 1] = difference < kLevel ? 3 : 0;
+                    pieces[i - 1] = difference < kLevel ? 3 : 0;
             }
         }
         lastHeight = height;
@@ -504,8 +504,8 @@ void FUN_00629ddb(GE2DPoint start, GE2DPoint end, EEUnitClass *unitClass, EEPlay
     FUN_00631d51(tiles, player, unitClass, row);
     FUN_00636cdc(row, pieces, EEWorld::DAT_00918300.GetMap());
     for (U32 i = 0; i < row.size(); i++) {
-        S32 x = row.begin()[i].GetX();
-        S32 y = row.begin()[i].GetY();
+        S32 x = row[i].GetX();
+        S32 y = row[i].GetY();
 
         if ((!isPaid || player->FUN_0055574d(unitClass->mTech, 32, 1, 1, 3, 0))
             && FUN_00638d2a(player, unitClass->mIndex, x, y, isAnywhere, false)) {
@@ -515,7 +515,7 @@ void FUN_00629ddb(GE2DPoint start, GE2DPoint end, EEUnitClass *unitClass, EEPlay
             EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
             built.push_back(U2DPoint<S32>(x, y));
             S32 steepness = EEWorld::DAT_00918300.GetMap()->FUN_00517c10(x, y);
-            FUN_00638628(wall, pieces.begin()[i], steepness);
+            FUN_00638628(wall, pieces[i], steepness);
             if (isPaid) {
                 part->FUN_00616f30(1);
                 if (part->mTile->FUN_0040f478(player->mPlayerNumber) > 0

@@ -287,7 +287,7 @@ void EECPUnitSelector::FUN_00492bae(EECPUnitSelectionGroup *group, EECPUnitRequi
                         group->mStrategy->mLandCount = LessOne(group->mStrategy->mLandCount);
                     wanted->mLeft--;
                     strategy->FUN_00497401();
-                    group->mAvailableUnits.begin()[j]->FUN_004fcad3();
+                    group->mAvailableUnits[j]->FUN_004fcad3();
                     group->mAvailableUnits.erase(group->mAvailableUnits.begin() + j);
                 }
                 }
@@ -310,8 +310,6 @@ void EECPUnitSelector::FUN_00492faa(EECPUnitSelectionGroup *group)
     EETechTreeNode *node;
     S32 i;
 
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
     if (strategy->mUsesFavorites) {
         FUN_00494d39(group, air, naval, land);
         if (strategy->mAirCount > 0) {
@@ -620,12 +618,6 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
 void EECPUnitSelector::FUN_0049400d(EECPUnitSelectionGroup *group, EECPUnitRequirement *wanted)
 {
     EECPUGatherSpecialUnitsCount gather(group->mPlayer, 0, 0, true, true);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
     Classes::iterator at;
     U32 unitClass = 0;
     EECPCombatStrategy *strategy = group->mStrategy;
@@ -652,7 +644,7 @@ void EECPUnitSelector::FUN_0049400d(EECPUnitSelectionGroup *group, EECPUnitRequi
 
                         if (!isThere) {
                             for (i = group->mAvailableUnits.size() - 1; i >= 0 && count > 0; i--)
-                                if (group->mAvailableUnits.begin()[i]->mClass->mIndex == kPriest) {
+                                if (group->mAvailableUnits[i]->mClass->mIndex == kPriest) {
                                     group->mUnits.push_back(group->mAvailableUnits[i]->GetUnitID());
                                     strategy->mLandCount = LessOne(strategy->mLandCount);
                                     group->mAvailableUnits[i]->FUN_004fcad3();
@@ -778,18 +770,6 @@ void EECPUnitSelector::FUN_0049400d(EECPUnitSelectionGroup *group, EECPUnitRequi
                     if (count > 0) {
                         for (i = group->mAvailableUnits.size() - 1; i >= 0 && count > 0; i--)
                             if (group->mAvailableUnits[i]->mClass->mField_224 == kFamily15) {
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
-                                SPEND4(group->mUnits);
                                 group->mUnits.push_back(group->mAvailableUnits[i]->GetUnitID());
                                 strategy->mNavalCount = LessOne(strategy->mNavalCount);
                                 group->mAvailableUnits[i]->FUN_004fcad3();
@@ -952,21 +932,6 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
     float share = 0.0f;
     float enemyShare = 0.0f;
 
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
     // nobody asks for shares, so it always chooses them itself
     if (group->mStrategy->GetLandShare() + group->mStrategy->GetNavalShare() + group->mStrategy->GetAirShare()
         != 100.0f) {
@@ -1300,6 +1265,8 @@ void EECPUnitSelector::FUN_00495dbc(Classes &classes)
     EEUnitSet *keptSet = DAT_00917570.GetSet(kSetKept);
     Classes::iterator at;
     std::vector<U32> kept;
+    kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size();
+    kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size();
 
     for (at = classes.begin(); at != classes.end(); ++at) {
         std::vector<U32> *kind = (*at).second;
@@ -1318,7 +1285,7 @@ void EECPUnitSelector::FUN_00495dbc(Classes &classes)
                 epoch = its;
             }
             for (U32 i = count; i < kind->size(); i++)
-                if (ClassOf((*kind).begin()[i])->FUN_00404b37() || keptSet->FUN_0052bfa4((*kind)[i]))
+                if (ClassOf(kind->begin()[i])->FUN_00404b37() || keptSet->FUN_0052bfa4(kind->begin()[i]))
                     kept.push_back((*kind)[i]);
             if (count < kind->size())
                 kind->erase(kind->begin() + count, kind->end());

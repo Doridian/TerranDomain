@@ -408,9 +408,6 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
     }
     LESS_INLINE_64;
     LESS_INLINE_4;
-    mPlayers.size();
-    mPlayers.size();
-    mPlayers.size();
     delete file;
     return isMade;
 }

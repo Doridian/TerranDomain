@@ -247,7 +247,6 @@ void EECPUnitManager::FUN_0048f18f(EECPUMGatherUnitsScreenBase &gather)
     std::map<U32, std::deque<EEComplexUnit *> *>::iterator at;
     S32 i;
 
-    SPEND4(mToTrain[0]);
     if (gather.mHasUnits)
         for (at = mUnits.begin(); at != mUnits.end(); ++at) {
             std::deque<EEComplexUnit *> *units = (*at).second;
@@ -266,10 +265,6 @@ void EECPUnitManager::FUN_0048f18f(EECPUMGatherUnitsScreenBase &gather)
                 gather.FUN_0042dd0b(unitClass, &mToTrain[epoch][i]);
             }
 
-        SPEND4(mToTrain[0]);
-        SPEND4(mToTrain[0]);
-        SPEND4(mToTrain[0]);
-        SPEND4(mToTrain[0]);
         QueuedUnits_0049014f one(0, 0, 0, 0);
 
         for (EEUnit *unit = (EEUnit *)mPlayer->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext) {
@@ -530,7 +525,6 @@ void EECPUnitManager::FUN_0048fb70(U32 unitClass, U32 count, S32 town, U16 conti
             std::sort(buildings.begin(), buildings.end(), CheapestClassSorter(techTree));
             for (i = 0, queued = buildings.size(); i < queued; i++) {
                 building = buildings[i];
-                SPEND4(buildings);
                 EETechTreeNode *made = techTree->FUN_004019a1(EEUnitClass::GetTechOf(building));
 
                 if (made != NULL && made->FUN_005be746()) {

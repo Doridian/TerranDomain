@@ -2,6 +2,7 @@
 // they are made, and what lets go of each. URegisterShutdown keeps the latter in a
 // list that UShutdown works off from its end.
 #define GERECTANGLE_ASSIGN_IMPORTED
+#define DINKUM_ASSIGN
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1097,14 +1098,6 @@ static bool FUN_005392e9()
     return true;
 }
 
-// The last of the original's file, from WinMain on, isn't optimised, and what the
-// compiler makes from the templates comes after it
+// The last of the original's file, from WinMain on, isn't optimised, and what the compiler makes
+// from the templates comes at its end: it is as this is left (tools/match.py)
 #pragma optimize("g", off)
-template void USingleton<EECalamityManager>::Destroy();
-template void std::vector<RasterizerEntry>::clear();
-template void UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::DumpStats(bool);
-template void UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::DumpStats(bool);
-template void UMemoryPool<UListNode<GELODPolygon *> >::DumpStats(bool);
-template void UMemoryPool<UListNode<GELODVertex *> >::DumpStats(bool);
-template void UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats(bool);
-#pragma optimize("g", on)

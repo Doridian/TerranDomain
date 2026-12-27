@@ -44,8 +44,10 @@ inline void Destroy(T *at)
 template <class T>
 class allocator {
 public:
+    T *allocate(size_t count, const void *) { return (T *)operator new(count * sizeof(T)); }
     void deallocate(void *at, size_t) { operator delete(at); }
     void construct(T *at, const T &value) { Construct(at, value); }
+    void destroy(T *at) { Destroy(at); }
 };
 
 // how many there are, added to count

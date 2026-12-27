@@ -285,6 +285,47 @@ DIFFTEST(RandomMapStartUnits, "EERandomMap::FUN_0066b921")
     PointVector(players, (EEPlayer **)NULL, 0);
 }
 
+DIFFTEST(RandomMapTeams, "EERandomMap::FUN_0066c616")
+{
+    static Made<EEPlayer> room[kPlayerCount];
+    static EEPlayer *pointers[kPlayerCount];
+    void (EERandomMap::*collect)();
+    std::vector<EEPlayer *> players;
+    S32 i;
+    S32 j;
+
+    t.Function(collect);
+    for (i = 0; i < kPlayerCount; i++)
+        pointers[i] = room[i];
+    RandomMapSide side(t);
+    side.mRandomMap->mPlayers = &players;
+    std::vector<RandomMapTeam> &teams = side.mRandomMap->mMap.teams;    // each case starts with the last one's
+    while (t.Case(1000)) {
+        S32 friends = t.Random(0, 4);
+
+        PointVector(players, pointers, t.Random(1, kPlayerCount));
+        ((EEPlayer ***)&players)[3] = pointers + kPlayerCount;      // there's room for more
+        for (i = 0; i < kPlayerCount; i++) {
+            room[i]->mPlayerNumber = t.OneIn(4) ? t.Random(0, kPlayerCount - 1) : i;
+            for (j = 0; j < kPlayerCount; j++)
+                room[i]->mIsEnemy[j] = t.Random(0, 4) < friends ? 0 : t.Random(1, 2);
+        }
+        (side.mRandomMap->*collect)();
+        t.Put(teams.size());
+        for (i = 0; i < (S32)teams.size(); i++) {
+            t.Put(teams[i].players.size());
+            t.Put(teams[i].positions.size());
+            for (j = 0; j < (S32)teams[i].players.size(); j++)
+                t.Put(teams[i].players[j]);
+            for (j = 0; j < (S32)teams[i].positions.size(); j++) {
+                t.Put(teams[i].positions[j].GetX());
+                t.Put(teams[i].positions[j].GetY());
+            }
+        }
+    }
+    PointVector(players, (EEPlayer **)NULL, 0);
+}
+
 // The plug-ins of a directory, without their DLLs
 static S32 sPlugins;                    // how many there still are
 static UString *sPluginNames[3];

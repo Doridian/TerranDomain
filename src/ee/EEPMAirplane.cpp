@@ -409,7 +409,7 @@ bool EEPMAirplane::FUN_0054ba1e(EEComplexUnit *unit)
         unit->FUN_005ec49b(waypoint, distance);
         if (deck != NULL) {
             deck->FUN_004daa16(location, carrier->mUpgrade->GetField_e8());
-            ModelPoint_004d4d8e *point = deck->mPoints.begin()[2];
+            ModelPoint_004d4d8e *point = deck->mPoints[2];
             point->FUN_004d4ec4(carrier->mModel.GetFrame(), location, end);
         } else {
             end.SetX(location.GetX());

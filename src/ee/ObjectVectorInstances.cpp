@@ -1,15 +1,11 @@
 // The members of the library's vectors that are functions of their own in the
 // original, once for each type (docs/DECOMPILING.md, "The STL"): those of
-// objects: insert calls Fill for the second of its two and has the
-// destructor's call in place. Those of a type that the
-// linker folded with another's aren't here.
+// objects. Those of a type that the linker folded with another's aren't here.
 //
 // VC6 ignores `template void Vector::reserve(size_t);`, so pointers to the
 // members ask for them. Nothing uses the pointers.
 #ifndef PORT
 #define DINKUM_BODIES
-#define DINKUM_FILL_CALLED
-#define DINKUM_DESTROYED_IN_PLACE
 
 #include "../common/RandomMap.h"
 #include "../common/Types.h"
@@ -33,7 +29,6 @@
 #include "EEPathManager.h"
 #include "EESEAPlaceGate.h"
 #include "EESMDialogMessage.h"
-#include "EETeam.h"
 #include "EETechTree.h"
 #include "EEUICWonNetStatBox.h"
 #include "EEUIFSETerrain.h"
@@ -78,9 +73,6 @@ typedef std::vector<Item8> Vector8;
 
 typedef EESMDialogMessage Item9;
 typedef std::vector<Item9> Vector9;
-
-typedef EETeam Item10;
-typedef std::vector<Item10> Vector10;
 
 typedef EETechTreeNode Item11;
 typedef std::vector<Item11> Vector11;
@@ -192,7 +184,6 @@ INSERT(6)
 INSERT(7)
 INSERT(8)
 INSERT(9)
-INSERT(10)
 INSERT(11)
 INSERT(12)
 INSERT(13)
@@ -226,5 +217,7 @@ INSERT(40)
 INSERT(41)
 INSERT(42)
 INSERT(43)
+size_t (Vector2::*gSize2)() const = &Vector2::size;
+const Item22 &(Vector22::*gConstIndex22)(size_t) const = &Vector22::operator[];
 
 #endif

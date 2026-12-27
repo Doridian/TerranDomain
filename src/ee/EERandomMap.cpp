@@ -1,4 +1,3 @@
-#define DINKUM_DESTROY_CALLED
 #include "EERandomMap.h"
 
 #include "../common/RandomMapTiles.h"
@@ -181,7 +180,6 @@ bool FUN_0066b631(RandomMap &map, EEMap *gameMap)
 
 void EERandomMap::FUN_0066b921()
 {
-    SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas), SPEND4(mMap.areas);
     GE2DPoint from;
     GE2DPoint to;
     RandomMapUnitName name;
@@ -201,7 +199,7 @@ void EERandomMap::FUN_0066b921()
 
         float areaX = mMap.areas[i].position.GetX();
         float areaY = mMap.areas[i].position.GetY();
-        U32 player = mMap.areas.begin()[i].number;
+        U32 player = mMap.areas[i].number;
         U32 mostCitizens = mPlayers->begin()[player]->mUnknowna6c;
         U32 citizens = 0;
         for (j = 0; j < unitCount; j++) {
@@ -248,7 +246,7 @@ void EERandomMap::FUN_0066b921()
             }
             if (mGameMap->FUN_004039ac(UMFloor(x), UMFloor(y)) == NULL || mGameMap->IsOnEdge(UMFloor(x), UMFloor(y)))
                 continue;
-            EEUnit *unit = unitClass->FUN_0061e99b(mMap.startUnits.begin()[j].isWorlds ? mPlayers->begin()[0] : (*mPlayers)[player],
+            EEUnit *unit = unitClass->FUN_0061e99b(mMap.startUnits[j].isWorlds ? mPlayers->begin()[0] : (*mPlayers)[player],
                                                    x, y, mGameMap, start.angle);
             if (unit == NULL)
                 continue;
@@ -340,7 +338,6 @@ void EERandomMap::CreateRandomMap(U32 ownPlace, U32 generator, U32 seed, EEMap *
 
 void EERandomMap::FUN_0066c616()
 {
-    mMap.areas.size();
     std::vector<bool> isInTeam;
     std::vector<RandomMapTeam> &teams = mMap.teams;
     RandomMapTeam team;

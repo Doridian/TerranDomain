@@ -3,10 +3,7 @@
 // objects, where insert calls Fill and has the destructor's call in place.
 #ifndef PORT
 #define DINKUM_BODIES
-#define DINKUM_FILLS_CALLED
-#define DINKUM_DESTROYED_IN_PLACE
 #undef DINKUM_INLINE_DEEPER
-#undef DINKUM_COPY_CALLED
 #define DINKUM_MADE_IN_PLACE
 
 #include "VectorInstances.h"

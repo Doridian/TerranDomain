@@ -297,7 +297,7 @@ U32 EEAirTrafficControl::FUN_005432d3()
         }
         for (j = 0; j < mAirports[i].mTakeoffs.size(); j++) {
             U32 id = mAirports[i].mTakeoffs[j].mPlane->GetUnitID();
-            checksum += id + mAirports.begin()[i].mTakeoffs[j].mRequest;
+            checksum += id + mAirports[i].mTakeoffs[j].mRequest;
         }
     }
     return checksum;
@@ -650,8 +650,8 @@ bool EEAirTrafficControl::FUN_005440bd(Airport &airport, bool &isBusy)
                     FUN_005431ad(airport->mAirport, airports);
                     EEComplexUnit *other = NULL;
                     for (U32 i = 0; i < airports.size() && other == NULL; i++) {
-                        if (airports.begin()[i].mPlaces >= weight)
-                            other = airports.begin()[i].mAirport;
+                        if (airports[i].mPlaces >= weight)
+                            other = airports[i].mAirport;
                     }
                     if (other != NULL && FUN_005428fb(other, (*at).mPlane, 1) == 0) {
                         (*at).mPlane->FUN_005f0755(other);

@@ -117,13 +117,19 @@ differs from VC6's library, as the code shows it:
   with `DINKUM_BODIES`, which only the `*Instances.cpp` define: those ask for each type's members by pointers,
   as VC6 ignores `template void Tree::clear();`. `make instances` names what they call in turn. For a new type add
   its typedefs, and its lines to the list. A folded type isn't added.
-- `vector::insert` has more forms than one, a `*VectorInstances.cpp` for each: which of its calls are inline depends on
-  whether the type has a constructor and a destructor, and for bytes on `x + 1` costing nothing (`DINKUM_BYTES`).
-  `operator=` is `src/dinkum/assign.inl`, with `DINKUM_ASSIGN`.
+- **How `vector` was written is known**, not only what it does: `Empire Earth.cpp` ends with optimisation off, so the
+  copies of the templates that it made (`ee:0053a5ce` to `ee:0053b3b4`: `operator=`, the copy constructor, `Copy`,
+  `Tidy`, `Buy` of the lists of screens and video modes) show each statement, each call and each local's slot, and
+  `src/dinkum/vector` gives all of them byte for byte (`src/ee/EmpireEarthParts.cpp`). The allocator is in a base class
+  whose constructor takes it by value. Memory is freed through it, items are made and destroyed through it. After each
+  loop that makes items stands what cleans up when one throws, which is `if (0)` where exceptions are off; in optimised
+  code it leaves nothing, but the inliner counts it. Written so, `insert`, `reserve` and `operator=` of all types match
+  from one text (but `EETeam`'s: `TeamVectorInstances.cpp`), and functions that seemed to need `size()` for nothing or
+  `begin()[i]` match written plainly. So change `vector` only with these copies as the witness, and match all modules.
+  `deque` and `map` have no such copies; how `vector` does it is the best guess for them.
 - **A helper that the original calls and ours has inline** can often be made a call: calls of small inline functions
   whose results nobody uses (`begin(), begin();`) make no code but spend the inliner's budget. How many is found by
-  trying; a comment beside them says what for. Where the body must not be seen at all, it's in a file of its own
-  (`src/lle/FillInstances.cpp`).
+  trying; a comment beside them says what for.
 - **What a class exports shows in its instances**: `lle`'s have `LLE_EXPORTS_NOTHING`, as VC6 makes another deleting
   destructor (`??_E`, for arrays too) of exported classes with virtual ones.
 - **These bodies tell container types apart** that look alike at the caller: `setg` in a multimap's insert is
@@ -237,14 +243,11 @@ match (`DINKUM_MADE_IN_PLACE`). `tcp` and `mss` have it everywhere (`tools/match
 
 | file | for | with |
 | --- | --- | --- |
-| `VectorInstances.cpp` | types that are plain numbers | |
-| `ObjectVectorInstances.cpp` | types with a constructor or a destructor | `DINKUM_FILLS_CALLED`, `DINKUM_DESTROYED_IN_PLACE` |
-| `VectorAssigns.cpp` | `operator=` and the copy constructor | `DINKUM_ASSIGN`, `DINKUM_COPY_CALLED` |
-| `FillInstances.cpp` | `Fill`, which the others only declare | `DINKUM_FILL_DEFINED` |
+| `VectorInstances.cpp`, `ObjectVectorInstances.cpp` | types that are plain numbers, and the others | `DINKUM_BODIES` |
+| `VectorAssigns.cpp` | `operator=` and the copy constructor | `DINKUM_ASSIGN` |
 | `TreeInstances.cpp`, `PoolInstances.cpp` | `map` and `set`; the chunk allocators | |
 
-`DINKUM_INSERT_SPENDS` is what `insert` uses up of the inliner's budget, for files that need another
-amount. The originals have the same `push_back` several times for types of 4 bytes, not folded, so its
+The originals have the same `push_back` several times for types of 4 bytes, not folded, so its
 address tells `S32` from `U32` and `float`. A copy of the element made just for the call says it too: the
 vector is of another type than what is added.
 
@@ -578,8 +581,9 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
 - **A call of `operator+` in `v[i]`** where ours is inline: the budget again. `v.size(), v.size(), ...;`
   before the loop (a comma expression, about fifteen times in `EECCHurricane::Slot38`; ten did
   nothing). `v.begin()[i]` calls `begin()` where `v[i]` calls `operator+`.
-  Only how many there are counts, not where in the function: put them at its top and try the numbers. 0 to 60 were
-  needed in `EERandomMap`. The more a function has inline, the more its shape depends on them, so first the number,
+  Try it written plainly first, `v[i]`, `front()` and `empty()`: most that had these needed them because our `vector`
+  was wrong. Only how many there are counts, not where in the function: put them at its top and try the numbers. 0 to
+  60 were needed in `EERandomMap`. The more a function has inline, the more its shape depends on them, so first the number,
   then the text.
 - **Loops whose index is in another place each**: a variable for each loop, with names of their own, not one for all
   (`FUN_0066b631`, `EERandomMap::FUN_0066f59d`). An `operator[]` whose result nobody uses was a reference that nobody used.
@@ -637,6 +641,9 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   is made in a function that makes a lot. An empty call inside it
   (`src/dinkum/tree.inl`) gives that in 15 functions; in `lle` and `rmap`
   the original is as without it.
+- **A template's copy without optimisation**: it is made at the end of its source, as `#pragma optimize` is left there,
+  not as it is where the template is used. `ee`'s `Empire Earth.cpp` leaves it off. The linker keeps one object's copy,
+  so another object may have an optimised one that isn't in the original (`tools/match.py`, `ends_unoptimised`).
 - **`#pragma optimize("g", off)`**: `GEVector::GetQuantizedVersion`
   (`lle:10047b6c`) reads each variable from the stack and writes it back.
   Without global optimisation, the stack slots follow a hash of the

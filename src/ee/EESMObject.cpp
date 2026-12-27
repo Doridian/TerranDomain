@@ -1154,7 +1154,6 @@ S32 EESMObject::FUN_005b6fa0(U32 property, bool isInPercent, EEUnit *unit, S32, 
             break;
         }
     }
-    SPEND16(unit->GetClass()), SPEND16(unit->GetClass());
     return result;
 }
 

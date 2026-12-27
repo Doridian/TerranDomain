@@ -232,8 +232,6 @@ void EECPResourceManager::FUN_0048a382(std::vector<EEComplexUnit *> &citizens, E
     U32 transportClass = mCivilization->FUN_0046d0ef();
     bool isMissing = true;
 
-    SPEND4(classes);
-    SPEND4(classes);
     if (transportClass != 0) {
         std::deque<EEComplexUnit *> *transports = units->FUN_0048f8af(transportClass);
         EECPPersonnelRequest *request;
@@ -837,7 +835,7 @@ EEUnit *EECPResourceManager::FUN_0048bd93(EEUnit *dock)
     }
     if (result == NULL)
         for (i = 0, count = mFish.size(); i < count && result == NULL; i++) {
-            EEUnit *fish = mFish.begin()[i];
+            EEUnit *fish = mFish[i];
 
             if (fish->mResourceAmount > 0 && EEWorld::DAT_00918300.FUN_0052e5f7(fish) < most)
                 result = fish;
@@ -1187,7 +1185,7 @@ S32 EECPResourceManager::FUN_0048c977(U32 major, U32 minor)
 
     mCivilization->mUnits->FUN_0048f725(citizens);
     for (i = 0, count = citizens.size(); i < count; i++) {
-        EEComplexUnit *citizen = citizens.begin()[i];
+        EEComplexUnit *citizen = citizens[i];
         EEUnitGoal *goal = citizen->mUnknown1ec;
         EEUGGather *gather = dynamic_cast<EEUGGather *>(goal);
 
@@ -1214,7 +1212,7 @@ S32 EECPResourceManager::FUN_0048ca54(U32 major, U32 minor, FSFile &file)
         result = file.Write(count);
         if (result == keseOK)
             for (U32 j = 0; j < count && result == keseOK; j++)
-                result = file.Write(mStorages[i].begin()[j]);
+                result = file.Write(mStorages[i][j]);
     }
     if (result == keseOK)
         for (i = 0; i < kResourceCount && result == keseOK; i++)
@@ -1392,7 +1390,7 @@ bool EECPResourceManager::FUN_0048d0a2()
                     for (U32 j = 0; j < player->FUN_0046bf56(); j++) {
                         resources = player->FUN_0043142d(j)->mResources;
                         for (U32 k = 0, count = resources.size(); k < count; k++)
-                            if (resources[k]->mResource == i)
+                            if (resources.begin()[k]->mResource == i)
                                 deposits++;
                     }
                     if (wanted > deposits * most)

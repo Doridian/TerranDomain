@@ -294,7 +294,7 @@ void EETown::FUN_004a7054()
     }
     if (mPatrolGroup != NULL) {
         for (S32 i = 0; i < (S32)mHull.GetPointCount(); i++)
-            tiles.push_back(mHull.GetPoints().begin()[i]);
+            tiles.push_back(mHull.GetPoints()[i]);
         mPatrolGroup->FUN_00552c98(tiles, mPlayer->mPlayerNumber);
     }
 }

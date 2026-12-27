@@ -260,7 +260,6 @@ S32 EEUIETerrainTypeChange::ProcessEvent(UIForm *form, UIEntity *entity)
 
     if (types->GetCurrentSelection(index) == keseOK) {
         GEBitmap *bitmap = preview->GetBitmap();
-        SPEND4(types->GetDataArray()), SPEND4(types->GetDataArray()), SPEND4(types->GetDataArray());
         if (types->GetDataArray()[index].mTexture != NULL) {
             bitmap->SetTexture(types->GetDataArray()[index].mTexture, types->GetScreenIndex());
             U32 height = types->GetDataArray()[index].mTexture->GetSurface()->GetHeight();
@@ -501,8 +500,6 @@ void EEUIFSETerrain::FUN_0058bf37()
     }
     if (mTerrainType->GetCurrentSelection(i) == keseOK) {
         GEBitmap *bitmap = mPreview->GetBitmap();
-    SPEND4(mTerrainType->GetDataArray()), SPEND4(mTerrainType->GetDataArray()),
-        mTerrainType->GetDataArray().size(), mTerrainType->GetDataArray().size();
         if (mTerrainType->GetData(i).mTexture != NULL) {
             bitmap->SetTexture(mTerrainType->GetData(i).mTexture, mTerrainType->GetScreenIndex());
             U32 height = mTerrainType->GetDataArray()[i].mTexture->GetSurface()->GetHeight();

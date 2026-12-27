@@ -367,13 +367,6 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
 
                 for (i = 0; i < files.size(); i++) {
                     file = files[i];
-                    SPEND4(humans);
-                    SPEND4(humans);
-                    SPEND4(humans);
-                    SPEND4(humans);
-                    SPEND4(humans);
-                    SPEND4(humans);
-                    SPEND4(humans);
                     U32 hate = mPlayer->mUnknowna70[file->mPlayer->mPlayerNumber];
 
                     if (hate > 0 && (revenge == NULL || hate > mostHate)) {
@@ -465,18 +458,6 @@ void EECPCombatManager::FUN_0046fd28(EEComplexUnit *unit, bool isWarned)
         std::map<U2DPoint<S32>, S32>::iterator at = mUnsafe.find(region);
 
         if (at == mUnsafe.end()) {
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
-            SPEND4(mDefenseTasks);
             mUnsafe.insert(std::pair<const U2DPoint<S32>, S32>(region, count));
         } else {
             (*at).second += count;
@@ -555,13 +536,6 @@ void EECPCombatManager::FUN_00470151(std::vector<EEComplexUnit *> &units) { mAtt
 
 bool EECPCombatManager::FUN_00470160(EECPAGTask &task, bool isOnLand, bool isOnWater, U16 number)
 {
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
     std::vector<S32> tasks;
     EECPILocation location;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
@@ -574,7 +548,7 @@ bool EECPCombatManager::FUN_00470160(EECPAGTask &task, bool isOnLand, bool isOnW
             EEComplexUnit *target;
 
             if (mDefenseTasks[i].mLocation.mArea != 0)
-                area = DAT_00917bc8.FUN_004111f6(mDefenseTasks.begin()[i].mLocation.mArea);
+                area = DAT_00917bc8.FUN_004111f6(mDefenseTasks[i].mLocation.mArea);
             target = mDefenseTasks[i].mTarget;
             if (target != NULL && target->mHitPoints > 0) {
                 EEAIContinent *continent = DAT_00917bc8.FUN_0042c49a(target);
@@ -829,14 +803,14 @@ S32 EECPCombatManager::FUN_004708a1(U32 major, U32 minor, FSFile &file)
             mDefenseTasks.resize(count);
             for (i = count - 1; i >= 0; i--)
                 if (result == keseOK)
-                    result = mDefenseTasks.begin()[i].FUN_0044203e(major, minor, file);
+                    result = mDefenseTasks[i].FUN_0044203e(major, minor, file);
         }
         if (result == keseOK) {
             result = file.Read(count);
             mAttackTasks.resize(count);
             for (i = count - 1; i >= 0; i--)
                 if (result == keseOK)
-                    result = mAttackTasks.begin()[i].FUN_0044203e(major, minor, file);
+                    result = mAttackTasks[i].FUN_0044203e(major, minor, file);
         }
     } else if (major == 0 && minor < 0xe4) {
         result = mPersonnel->FUN_00482d0a(major, minor, file);
@@ -857,14 +831,14 @@ S32 EECPCombatManager::FUN_004708a1(U32 major, U32 minor, FSFile &file)
             mDefenseTasks.resize(count);
             for (i = count - 1; i >= 0; i--)
                 if (result == keseOK)
-                    result = mDefenseTasks.begin()[i].FUN_0044203e(major, minor, file);
+                    result = mDefenseTasks[i].FUN_0044203e(major, minor, file);
         }
         if (result == keseOK) {
             result = file.Read(count);
             mAttackTasks.resize(count);
             for (i = count - 1; i >= 0; i--)
                 if (result == keseOK)
-                    result = mAttackTasks.begin()[i].FUN_0044203e(major, minor, file);
+                    result = mAttackTasks[i].FUN_0044203e(major, minor, file);
         }
         if (result == keseOK)
             result = file.Read(mUnknown61);
@@ -873,7 +847,7 @@ S32 EECPCombatManager::FUN_004708a1(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             mWonderTimes.resize(count);
             for (i = 0; i < count && result == keseOK; i++)
-                result = file.Read(mWonderTimes.begin()[i]);
+                result = file.Read(mWonderTimes[i]);
         }
     } else {
         result = mPersonnel->FUN_00482d0a(major, minor, file);
@@ -894,14 +868,14 @@ S32 EECPCombatManager::FUN_004708a1(U32 major, U32 minor, FSFile &file)
             mDefenseTasks.resize(count);
             for (i = count - 1; i >= 0; i--)
                 if (result == keseOK)
-                    result = mDefenseTasks.begin()[i].FUN_0044203e(major, minor, file);
+                    result = mDefenseTasks[i].FUN_0044203e(major, minor, file);
         }
         if (result == keseOK) {
             result = file.Read(count);
             mAttackTasks.resize(count);
             for (i = count - 1; i >= 0; i--)
                 if (result == keseOK)
-                    result = mAttackTasks.begin()[i].FUN_0044203e(major, minor, file);
+                    result = mAttackTasks[i].FUN_0044203e(major, minor, file);
         }
         if (result == keseOK)
             result = file.Read(mUnknown61);
@@ -910,7 +884,7 @@ S32 EECPCombatManager::FUN_004708a1(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             mWonderTimes.resize(count);
             for (i = 0; i < count && result == keseOK; i++)
-                result = file.Read(mWonderTimes.begin()[i]);
+                result = file.Read(mWonderTimes[i]);
         }
         if (result == keseOK) {
             count = 0;
@@ -987,7 +961,6 @@ EEComplexUnit *EECPCombatManager::FUN_00470ff5(EEPlayer *player)
     EEInfluenceTable *influence = EEWorld::DAT_00918300.mInfluence;
     EEComplexUnit *nearest = NULL;
 
-    SPEND4(units);
     for (EEUnit *unit = (EEUnit *)player->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext) {
         if (unit->mComplexUnit != NULL && player->GetTechTree()->FUN_004019a1(unit->mClass->GetTech()) != NULL
             && player->GetTechTree()->FUN_004019a1(unit->mClass->GetTech())->mData->mKind != kTechWonder) {
@@ -1100,16 +1073,6 @@ void EECPCombatManager::FUN_0047111d(EEPlayer *from, const U2DPoint<S32> &where,
             }
         }
     }
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
-    SPEND4(nearest);
     if (!chosen.empty()) {
         if (EEWorld::DAT_00918300.GetOwnPlayer() == from && isAnswering)
             switch (chosen[0]->mKind) {
@@ -1192,7 +1155,7 @@ bool EECPCombatManager::FUN_004718ba(U32 area, bool withGroups)
     if (area != 0) {
         for (S32 i = mDefenseTasks.size() - 1; i >= 0 && !isFound; i--)
             if (mDefenseTasks[i].mLocation.mArea == area) {
-                task = mDefenseTasks.begin()[i];
+                task = mDefenseTasks[i];
                 mDefenseTasks.erase(mDefenseTasks.begin() + i);
                 isFound = true;
             }
@@ -1423,6 +1386,7 @@ void EECPCombatManager::FUN_00472120(U32 time)
     std::vector<EEComplexUnit *> wonders;
     EETeam *team = NULL;
     S32 i;
+    mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size();
 
     SPEND4(mWonderTimes);
     SPEND4(mWonderTimes);
@@ -1440,7 +1404,7 @@ void EECPCombatManager::FUN_00472120(U32 time)
         for (i = teams.size() - 1; i >= 0 && !mUnknown61; i--)
             if (EEWorld::DAT_00918300.GetTeam(teams[i]).mVictoryCondition != NULL
                 && EEWorld::DAT_00918300.GetTeam(teams[i]).mVictoryCondition->FUN_0052c3a0()) {
-                team = &EEWorld::DAT_00918300.GetTeam(teams[i]);
+                team = &EEWorld::DAT_00918300.GetTeam(teams.begin()[i]);
                 mUnknown61 = true;
             }
         if (mUnknown61) {
@@ -1458,7 +1422,7 @@ void EECPCombatManager::FUN_00472120(U32 time)
                                     wonders.push_back(unit->GetComplexUnit());
                             }
                 }
-                if (!wonders.empty()) {
+                if (wonders.size() != 0) {
                     FUN_004738af(wonders.begin(), wonders.end());
                     FUN_00472427(*wonders.begin());
                     mWonderTimes.pop_back();
@@ -1559,12 +1523,6 @@ void EECPCombatManager::FUN_0047283e(EEComplexUnit *wonder)
     EECPAGTask task;
     std::vector<EECPAttackSubGroup *> groups;
     std::vector<EECPAttackSubGroup *> chosen;
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
     EETeam &team = EEWorld::DAT_00918300.GetTeam(wonder->GetPlayer()->FUN_0055701a());
     S32 count = 0;
     S32 wonders = 0;
@@ -1582,8 +1540,6 @@ void EECPCombatManager::FUN_0047283e(EEComplexUnit *wonder)
 
     if (town != NULL)
         screen.mIsNearWater = town->mIsNearWater;
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
     mAttackCommander->FUN_004738d6(groups, screen);
 
     for (i = team.GetPlayerCount(); --i >= 0;)

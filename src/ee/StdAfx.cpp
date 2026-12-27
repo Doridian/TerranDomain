@@ -2,9 +2,9 @@
 // one, not seen). It has a copy of each constant with a constructor in the headers
 // that every file includes, and of the templates' static members there. No function,
 // and nothing uses the constants: whoever does has a copy of his own.
-#include "../lle/GELOD.h"
 #include "../lle/U2DSparseArray.h"
 #include "../lle/U2DSparseArrayPointContainerListHeader.h"
+#include "../lle/GELOD.h"
 #include "../lle/UString.h"
 
 static const UString DAT_008cf3b8("U2DPoint-X");

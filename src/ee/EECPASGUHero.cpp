@@ -59,7 +59,7 @@ bool EECPASGUHero::Slot74()
         std::vector<EECPASTargetUnit *> &targets = mGroup->mTargets;
 
         for (S32 i = targets.size() - 1; i >= 0; i--) {
-            EEComplexUnit *enemy = mGroup->mTargets.begin()[i]->mUnit;
+            EEComplexUnit *enemy = mGroup->mTargets[i]->mUnit;
             EEUnitClass *unitClass = mUnit->mClass;
             S32 ammoType = enemy->mClass->mAmmoType;
             S32 family = unitClass->mFamily;

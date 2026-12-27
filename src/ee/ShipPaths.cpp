@@ -74,7 +74,7 @@ void FUN_006291a0(EEUnit *unit, std::vector<GE3DPoint> *path, bool isSmoothed)
                         from.SetXY(lastX, lastY);
                         S32 between = tiles.size();
                         for (S32 j = 1; j < between && !isKept; j++) {
-                            here = tiles.begin()[j];
+                            here = tiles[j];
                             isKept = !FUN_0062c7c8(here, ship);
                             if (!isKept) {
                                 direction = FUN_0062f451(from.GetX(), from.GetY(), here.GetX(), here.GetY());

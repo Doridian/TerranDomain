@@ -61,7 +61,6 @@ S32 EEE2DExhaustTrail::Slot30()
 
 S32 EEE2DExhaustTrail::Slot14()
 {
-    mPictures.size(), mPictures.size();
     GETransformation turn;
     GETransformation transformation(false);
     GEModel *model = mModel;

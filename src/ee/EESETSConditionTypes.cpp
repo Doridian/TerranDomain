@@ -440,7 +440,6 @@ void EESETSCTPlayerResearch::FUN_0056f729(Class_0056e14f *controls)
     controls->mLists[0]->ChangeWidth(250);
     controls->mLists[0]->SetLocation(location);
     controls->mLists[0]->SetDisplayMode(kDisplayShown);
-    SCENARIO->mObjects.size();
 }
 
 void EESETSCTPlayerResource::FUN_0056f6ba(EESMCondition *condition, Class_0056e14f *controls)

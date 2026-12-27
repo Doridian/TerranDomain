@@ -15,11 +15,6 @@ inline void DropReference(UReferenceCounter *counter)
     counter->Dereference();
 }
 
-// It has a constructor of its own, without a parameter: ee:00570597. Our name.
-template <class T>
-class UReferenceVector : public std::vector<T> {
-};
-
 template <class T>
 class UReferenceContainer {
 public:
@@ -107,7 +102,7 @@ public:
         mItems.clear();
     }
 
-    UReferenceVector<T> mItems;
+    std::vector<T> mItems;
 };
 
 #endif

@@ -3,8 +3,6 @@
 #ifndef PORT
 #define DINKUM_BODIES
 #define DINKUM_ASSIGN
-#define DINKUM_FILL_CALLED
-#define DINKUM_DESTROYED_IN_PLACE
 
 #include "FSArchive.h"
 

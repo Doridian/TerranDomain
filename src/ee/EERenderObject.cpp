@@ -640,8 +640,6 @@ void EERenderObject::FUN_00501c29()
         std::vector<EEGhostUnit *> &ghosts = EEWorld::DAT_00918300.mUnknown9c0;
 
         // for the inliner's budget, which the original had spent by here
-        SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts), SPEND4(ghosts);
-        ghosts.size();
 
         for (i = 0; i < ghosts.size(); i++) {
             EEGhostUnit *ghost = ghosts[i];
@@ -1251,7 +1249,6 @@ void EERenderObject::FUN_00503b83()
     float units = 0.0f;
     U32 now = TMGetTime();
 
-    SPEND50(DAT_008d2a90), SPEND10(DAT_008d2a90), SPEND10(DAT_008d2a90), SPEND10(DAT_008d2a90), SPEND10(DAT_008d2a90);
     if (DAT_009128cc)
         return;
     if (now - DAT_009128f8 > 33) {

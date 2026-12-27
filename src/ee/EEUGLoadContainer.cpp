@@ -40,6 +40,7 @@ EEUGLoadContainer::EEUGLoadContainer(unsigned char kind, EEComplexUnit *containe
 {
     mContainer = container;
     mContainer->Reference();
+    units.size(), units.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
     std::vector<EEComplexUnit *>::iterator end;
     std::sort(units.begin(), units.end(), Before_00613d6c());
     end = std::unique(units.begin(), units.end());

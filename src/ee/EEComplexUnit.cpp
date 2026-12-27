@@ -159,7 +159,6 @@ bool EEComplexUnit::FUN_0044e4e0(EEComplexUnit *unit)
 {
     std::vector<EEComplexUnit *>::const_iterator end = mUnknown6c.end();
 
-    SPEND4(mUnknown6c), SPEND4(mUnknown6c), SPEND4(mUnknown6c), SPEND4(mUnknown6c), SPEND4(mUnknown6c), mUnknown6c.size(), mUnknown6c.size();
     return std::find<std::vector<EEComplexUnit *>::const_iterator>(mUnknown6c.begin(), mUnknown6c.end(), unit) != end;
 }
 
@@ -819,7 +818,6 @@ void EEComplexUnit::FUN_005ea17a(bool isOnTile)
 
 void EEComplexUnit::FUN_005ea210(S32 x, S32 y)
 {
-    SPEND64(mUnknown6c);
     bool isOwn;
     U32 i;
     S32 k;
@@ -937,7 +935,6 @@ void EEComplexUnit::FUN_005ea210(S32 x, S32 y)
 
 bool EEComplexUnit::FUN_0061648e()
 {
-    SPEND64(mBuildingQueue), SPEND64(mBuildingQueue);
     if (mUnknown346 && !IS_HIDDEN_HERE(this) && mTileX != kOffTheMap) {
         if (!EEWorld::DAT_00918300.mUnknownba0) {
             if (mUnknown44_4 == true) {
@@ -2191,7 +2188,6 @@ void EEComplexUnit::FUN_005edf00(U32)
 void EEComplexUnit::FUN_005edf6b(const std::vector<GE3DPoint> &path)
 {
     std::vector<GE3DPoint> points;
-    SPEND16(mGoalQueues), SPEND4(mGoalQueues), mGoalQueues.size(), mGoalQueues.size();
     std::deque<EEUnitGoal *> &goals = FUN_005f3473(0);
 
     EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(GetCurrentGoal());
@@ -2509,7 +2505,6 @@ bool EEComplexUnit::FUN_005eeeb8(EEComplexUnit *unit)
 {
     GETransformation location;
     GE3DPoint from;
-    SPEND16(mUnknown6c);
     EEUnitSet *set = DAT_00917570.GetSet(kUnitSet99);
     bool is = false;
     EEUCTransport *transport = NULL;
@@ -2566,7 +2561,6 @@ void EEComplexUnit::FUN_005ef0ad(EEComplexUnit *unit)
 
 void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
 {
-    SPEND16(mUnknown6c), SPEND16(mUnknown6c);
     bool isOwn;
     S32 k;
     S32 j;
@@ -2743,7 +2737,6 @@ static inline S32 FirstOf(std::vector<S32> &technologies)
 
 void EEComplexUnit::FUN_005ef9ff()
 {
-    SPEND4(mBuildingQueue), SPEND4(mBuildingQueue);
     float factor = 1.0f;
     do {
         EEPlayer *player = GetPlayer();
@@ -3143,7 +3136,6 @@ void EEComplexUnit::FUN_005f077c(S32 technology)
 
 bool EEComplexUnit::FUN_005f0844()
 {
-    SPEND16(mUnknown6c);
     bool is;
     EEUGLocation *goal = dynamic_cast<EEUGLocation *>(GetCurrentGoal());
     if (goal == NULL || !goal->mIsAutoWaypoint || GetGoalQueue(0).mGoals.size() <= 1
@@ -3312,7 +3304,6 @@ bool EEComplexUnit::FUN_005f0e42(S32 x, S32 y)
     S32 atX;
     EEUnit *between;
     bool is;
-    SPEND4(mGoalQueues);
     if (mClass->mField_3b0) {
         is = FUN_005ecc45(x, y);
     } else if (mClass->mField_dc != NULL

@@ -1,6 +1,5 @@
 // vector's operator=, a function of its own in the original, once for each type
-// (docs/DECOMPILING.md, "The STL"). It calls Copy (DINKUM_COPY_CALLED), whose body is in
-// VectorInstances.cpp: where VC6 has it, it puts it inline.
+// (docs/DECOMPILING.md, "The STL").
 #ifndef PORT
 #define DINKUM_ASSIGN
 #undef DINKUM_INLINE_DEEPER

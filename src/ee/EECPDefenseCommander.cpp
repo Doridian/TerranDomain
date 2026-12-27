@@ -1,4 +1,3 @@
-#define DINKUM_VECTOR_ONE_CONSTRUCTOR
 #define U2DPOINT_INLINE
 #include "EECPDefenseCommander.h"
 
@@ -317,11 +316,11 @@ EECPDefenseCommander::EECPDefenseCommander(EEComputerPlayer *player)
 
     mPlayer = player;
     mNextUpdate = (player->mPlayerNumber + 5) * 1000;
+    mUnknown3c = mNextUpdate + delay;
     mIsActive = false;
     mAttackCommander = NULL;
     mNextShips = 0;
     mNextCitizens = 0;
-    mUnknown3c = mNextUpdate + delay;
 }
 
 EECPDefenseCommander::~EECPDefenseCommander()
@@ -670,14 +669,8 @@ void EECPDefenseCommander::FUN_00475270(EEPlayer *player, S32 number, std::map<U
 
 bool EECPDefenseCommander::FUN_004753a9(EECPMilitaryAidPackage *package)
 {
-    SPEND4(package->mGroups);
-    SPEND4(package->mGroups);
     std::vector<U32> units;
-    SPEND4(package->mGroups);
-    SPEND4(package->mGroups);
     EECPCombatStrategy strategy;
-    SPEND4(package->mGroups);
-    SPEND4(package->mGroups);
     EECPUnitRequirement requirement;
     EECPAGTask task;
     EECPILocation place;
@@ -814,10 +807,6 @@ float EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DP
     S32 i;
     S32 j;
 
-    SPEND4(enemies);
-    SPEND4(enemies);
-    SPEND4(enemies);
-    SPEND4(enemies);
     switch (mPlayer->mDifficulty) {
     case kDifficultyEasy:
         if (player->Slot74() == true)
@@ -1527,12 +1516,6 @@ U32 EECPDefenseCommander::FUN_004779fa(U32 time)
 {
     if (mNextShips < time) {
         if ((S32)DAT_00917bc8.mWaterTileCount > kWaterTilesForShips) {
-            SPEND4(mPlayer->mTowns);
-            SPEND4(mPlayer->mTowns);
-            SPEND4(mPlayer->mTowns);
-            SPEND4(mPlayer->mTowns);
-            SPEND4(mPlayer->mTowns);
-            SPEND4(mPlayer->mTowns);
             EECPUGatherNavalUnitsCount counter(mPlayer, true, true);
 
             mPlayer->mCivilization->mUnits->FUN_0048f18f(counter);

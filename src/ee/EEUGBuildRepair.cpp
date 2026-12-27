@@ -645,12 +645,6 @@ bool EEUGBuildRepair::FUN_0060ced6()
             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[i].GetX(), tiles[i].GetY());
             FUN_00629759(mPlayer, mTargetType, tile, false, units);
             // without a use, as an assertion may leave them (EEUnit::FUN_006163f3)
-            units.size();
-            units.size();
-            units.size();
-            units.size();
-            units.size();
-            units.size();
             if (units.size() > 0 && !(units.size() == 1 && units[0] == mTargetUnit) &&
                 !(units.size() == 1 && units[0]->mClass->mIndex == kUnknown240 && mTargetType == kUnknown66))
                 result = false;
@@ -685,10 +679,6 @@ bool EEUGBuildRepair::FUN_0060d12a()
             parts.push_back(part);
     }
     // without a use, as an assertion may leave them (EEUnit::FUN_006163f3)
-    units.size();
-    units.size();
-    units.size();
-    units.size();
     U32 i = 0;
     if (units.size() > 0) {
         for (U32 count = units.size(); i < count && result; i++) {

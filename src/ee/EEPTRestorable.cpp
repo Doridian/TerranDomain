@@ -34,7 +34,6 @@ void FUN_00534b1f()
     FSPersistentList::Instance()->RegisterPersistent(new EEPChecksum(true));
     FSPersistentList::Instance()->RegisterPersistent(new EEPTGeneric<U32>(0, 2));
     FSPersistentList::Instance()->RegisterPersistent(new EEPTPRestorable<EEMap>(NULL, 4));
-    teams.size();                               // less is inline then, as in the original (docs/GAMECODE.md)
     FSPersistentList::Instance()->RegisterPersistent(new EEPTRestorable<GE3DPoint>(GE3DPoint(), 3));
     FSPersistentList::Instance()->RegisterPersistent(new EEPPlayerHelper);
     FSPersistentList::Instance()->RegisterPersistent(new EEPTPRestorable<EEScenarioManager>(NULL, 6));

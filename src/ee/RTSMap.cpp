@@ -355,8 +355,6 @@ void RTSMap::FUN_005182e2(S32 width, S32 height, U32 playerCount, bool withTiles
 
 void RTSMap::FUN_00518435()
 {
-    mColoredRectangles.size();                      // twice without a use, for less inlining
-    mColoredRectangles.size();
     for (S32 i = mColoredRectangles.size() - 1; i >= 0; i--) {
         S32 width = mColoredRectangles[i].mRight;
         width -= mColoredRectangles[i].mLeft;
@@ -642,8 +640,6 @@ void RTSMap::FUN_005191ec(const std::vector<U2DRectangle<S32> > &areas)
     U32 i;
     S32 step;
     FUN_00517f12();
-    areas.size();                                   // without a use, for less inlining
-    areas.size();
     for (U32 area = 0; area < count; area++) {
         S32 left = areas[area].GetLeft();
         S32 right = areas[area].GetRight();

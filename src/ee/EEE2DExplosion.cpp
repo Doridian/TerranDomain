@@ -135,7 +135,6 @@ S32 EEE2DExplosion::Slot4c()
 
 void EEE2DExplosion::FUN_004d93c0(U32 index)
 {
-    mPictures.size();
     GE3DPoint location = mLocation;
     float time = mPictures[index].mTime;
     U32 frame = mPictures[index].mFrame;

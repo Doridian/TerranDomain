@@ -5,7 +5,6 @@
 #define LLE_EXPORTS_NOTHING
 #define DINKUM_BODIES
 #define DINKUM_ASSIGN
-#define DINKUM_BYTES
 
 #include "../common/Types.h"
 

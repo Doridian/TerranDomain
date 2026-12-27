@@ -7,7 +7,6 @@
 #ifndef PORT
 #define DINKUM_BODIES
 #undef DINKUM_INLINE_DEEPER
-#undef DINKUM_COPY_CALLED
 #define DINKUM_MADE_IN_PLACE
 
 #include "../lle/GERasterizer.h"

@@ -245,7 +245,7 @@ void EECPASGAirTransport::FUN_00445a0f(EECPILocation &place)
     if (!others.empty()) {
         area.FUN_0041da0d(7, true);
         for (i = others.size() - 1; i >= 0; i--) {
-            EEComplexUnit *unit = others.begin()[i];
+            EEComplexUnit *unit = others[i];
             EEUGLocation *goal = new EEUGLocation((float)gPhysicsThread->FUN_005531c2(area.GetLeft(), area.GetRight()),
                                                   (float)gPhysicsThread->FUN_005531c2(area.GetTop(), area.GetBottom()), 0.0f, true,
                                                   true, false, 0.0f, false, 0);
@@ -262,7 +262,6 @@ U2DPoint<S32> EECPASGAirTransport::FUN_0045b1dc(bool isAnyAlly)
     std::vector<EEPlayer *> players;
     std::vector<EETown *> towns;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
     players.push_back(mUnknown190);
     if (isAnyAlly == true)
         for (S32 i = mUnknown190->mAllies.size() - 1; i >= 0; i--)
@@ -271,11 +270,11 @@ U2DPoint<S32> EECPASGAirTransport::FUN_0045b1dc(bool isAnyAlly)
                 players.push_back(mUnknown190->mAllies[i]);
     // meant to be any number, but it's 0 or 1: docs/BUGS.md
     FUN_0040cfc7(players, URound(gPhysicsThread->mRandom.Generate()));
-    towns = players.begin()[0]->mTowns;
+    towns = players[0]->mTowns;
     if (towns.size() != 0) {
         FUN_0040cfc7(towns, URound(gPhysicsThread->mRandom.Generate()));
-        if (towns.begin()[0] != NULL) {
-            U2DPoint<S32> at = towns.begin()[0]->FUN_004115b4();
+        if (towns[0] != NULL) {
+            U2DPoint<S32> at = towns[0]->FUN_004115b4();
 
             if (at.GetX() != 0 || at.GetY() != 0)
                 mUnknowne4.mTile = at;
@@ -621,7 +620,7 @@ void EECPASGSeaTransport::FUN_00445a0f(EECPILocation &place)
     if (!others.empty()) {
         area.FUN_0041da0d(7, true);
         for (i = others.size() - 1; i >= 0; i--) {
-            EEComplexUnit *unit = others.begin()[i];
+            EEComplexUnit *unit = others[i];
             EEUGLocation *goal = new EEUGLocation((float)gPhysicsThread->FUN_005531c2(area.GetLeft(), area.GetRight()),
                                                   (float)gPhysicsThread->FUN_005531c2(area.GetTop(), area.GetBottom()), 0.0f, true,
                                                   true, false, 0.0f, false, 0);
@@ -644,7 +643,7 @@ U2DPoint<S32> EECPASGSeaTransport::FUN_0045b1dc(bool isAnyAlly)
             GE3DPoint from(0.0f, 0.0f, 0.0f);
 
             FUN_0040cfc7(homes, URound(gPhysicsThread->mRandom.Generate()));
-            if (FUN_0062d91e(from, mUnits.begin()[0]->mUnit->mClass, homes.begin()[0], false, location))
+            if (FUN_0062d91e(from, mUnits[0]->mUnit->mClass, homes[0], false, location))
                 mUnknowne4.mTile = U2DPoint<S32>(UMFloor(location.GetX()), UMFloor(location.GetY()));
         }
     }
@@ -870,7 +869,6 @@ bool EECPASGSeaTransport::FUN_004500dc()
     U2DPoint<S32> tile;
     bool isStuck = false;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits);
     for (S32 i = mUnits.size() - 1; i >= 0 && !isStuck; i--) {
         EEComplexUnit *ship = mUnits[i]->mUnit;
 

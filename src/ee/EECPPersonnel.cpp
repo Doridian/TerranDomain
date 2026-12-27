@@ -70,7 +70,6 @@ bool EECPPersonnelRequest::FUN_00444767() const
 
 bool EECPPersonnelRequest::FUN_0048166a(EEComplexUnit *unit)
 {
-    mUnits.size();
     U32 unitClass = unit->mClass->mIndex;
     bool result = false;
     S32 i;
@@ -521,7 +520,7 @@ void EECPPersonnel::FUN_004825c6(U32 unitClass, S32 count)
 struct Unused_0048260c {
     Unused_0048260c() : mCount(0) {}
 
-    UReferenceVector<U32> mItems;
+    std::vector<U32> mItems;
     S32 mCount;
 };
 
@@ -533,7 +532,7 @@ void EECPPersonnel::FUN_0048260c(EECPPersonnelRequest *request)
     S32 town = request->FUN_00481c6b();
 
     for (S32 i = wanted.size() - 1; i >= 0; i--) {
-        bool isAny = wanted.begin()[i].mUnitClass != 0 && wanted.begin()[i].mUnitID == kAnyUnit;
+        bool isAny = wanted[i].mUnitClass != 0 && wanted[i].mUnitID == kAnyUnit;
         bool isLost = false;
         bool isTaken = false;
         bool isMissing = true;
@@ -885,7 +884,7 @@ void EECPPersonnel::FUN_00483114(std::vector<EEReplacedUnit> &units)
 
         if (classType != kClassLandCitizen && classType != kClassNavalCitizen && units[i].mTo->mPlayer == mPlayer
             && units[i].mFrom->mPlayer != units[i].mTo->mPlayer
-            && mPlayer->GetCombatManager()->FUN_00470823(units.begin()[i].mTo->GetClass())
+            && mPlayer->GetCombatManager()->FUN_00470823(units[i].mTo->GetClass())
             && !mPlayer->mCombatManager->FUN_0046f4c1(units[i].mFrom, units[i].mTo))
             FUN_00483c59(units[i].mTo);
     }
@@ -955,7 +954,6 @@ S32 EECPPersonnel::FUN_0048379f(U32 major, U32 minor)
                 if (same == wanted.end())
                     wanted.insert(std::pair<const U32, EEComplexUnit *>(units[k].mUnit->GetUnitID(), units[k].mUnit));
                 else {
-                    SPEND4(mUnits);
                     units.erase(units.begin() + k);
                     isChanged = true;
                 }

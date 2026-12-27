@@ -493,7 +493,6 @@ float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot24(EEComplexUnit *&own)
     BestUnits best;
     float result = 0.0f;
 
-    mProphet->mGroup->mTargets.size(), mProphet->mGroup->mTargets.size(), mProphet->mGroup->mTargets.size(), mProphet->mGroup->mTargets.size(), mProphet->mGroup->mTargets.size(), mProphet->mGroup->mTargets.size(), mProphet->mGroup->mTargets.size(), mProphet->mGroup->mTargets.size();
     mProphet->mGroup->mTargets.begin(), mProphet->mGroup->mTargets.begin(), mProphet->mGroup->mTargets.begin(), mProphet->mGroup->mTargets.begin(), mProphet->mGroup->mTargets.begin();
     own = NULL;
     if (mTarget != NULL) {

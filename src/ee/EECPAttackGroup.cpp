@@ -75,7 +75,6 @@ EECPAttackGroup::~EECPAttackGroup()
 
 bool EECPAttackGroup::FUN_00453cf1(EEComplexUnit *from, EEComplexUnit *unit)
 {
-    mSubGroups.size(), mSubGroups.size(), mSubGroups.size();
     EEUnitClass *unitClass = unit->mClass;
     // ee's mistake: the farthest of them comes first, and gets the unit
     typedef std::multimap<float, EECPAttackSubGroup *, std::greater<float> > Near;
@@ -323,30 +322,6 @@ void EECPAttackGroup::FUN_0045462a(EECPAttackSubGroup *group)
     bool isFound;
     S32 i;
 
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
-    SPEND4(units);
 
     task.mPlayer = mTask.mPlayer;
     group->FUN_0044e7cb(from);
@@ -502,6 +477,7 @@ void EECPAttackGroup::FUN_00454c70(const EECPUnitSelectionGroup &units, std::vec
     SPEND4(groups);
     SPEND4(groups);
     typedef std::pair<std::vector<U32>, std::vector<U32> > Units;    // classes, and units there are
+    units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size();
 
     std::map<S32, Units> kinds;
     std::map<S32, Units>::iterator at;
@@ -927,7 +903,7 @@ bool EECPAttackGroup::FUN_00455d09(EECPAttackSubGroup *group, const EECPILocatio
             }
         } else {
             isFound = true;
-            place = places.begin()[0];
+            place = places.front();
         }
     }
     return isFound;
@@ -1307,7 +1283,7 @@ bool EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075(
         return true;
     is = false;
 
-    EEAIContinent *const &water = DAT_00917bc8.mContinents.begin()[number];
+    EEAIContinent *const &water = DAT_00917bc8.mContinents[number];
 
     if (water != NULL && water->mKind == kContinentWater) {
         is = DAT_00917bc8.IsConnected(mFirst, continent);

@@ -46,8 +46,8 @@ import symbols  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD", "/GR", "/D_MBCS", r"/I..\dinkum"]     # docs/DECOMPILING.md
 JOBS = int(os.environ.get("TD_JOBS") or 2)          # compilers at a time
-DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER", "/DDINKUM_COPY_CALLED"], "dx7": ["/DDINKUM_INLINE_DEEPER", "/DDINKUM_COPY_CALLED"],
-           "dx7tnl": ["/DDINKUM_INLINE_DEEPER", "/DDINKUM_COPY_CALLED", "/DDX7_TNL"],
+DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"], "dx7": ["/DDINKUM_INLINE_DEEPER"],
+           "dx7tnl": ["/DDINKUM_INLINE_DEEPER", "/DDX7_TNL"],
            "tcp": ["/DDINKUM_MADE_IN_PLACE"], "mss": ["/DDINKUM_MADE_IN_PLACE"]}
 
 
@@ -153,6 +153,13 @@ def compare(mod: modules.Module, objs: list[Path], verbose: bool, again: bool) -
     return out
 
 
+def ends_unoptimised(cpp: Path) -> bool:
+    """Whether optimisation is off at a source's end, where the compiler makes what the file needs of templates.
+    Another object may have an optimised copy as well, and the linker takes one of the two."""
+    last = re.findall(r'^#pragma optimize\("\w*", (\w+)\)', cpp.read_text(), re.M)[-1:]
+    return last == ["off"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*")
@@ -169,6 +176,8 @@ def main() -> int:
     named: dict[int, list[str]] = {}
     for s in symbols.load():
         named.setdefault(s.address, []).extend([s.name, *fcompare.alike(s.evidence)])
+    dropped: list[tuple[int, str, bool]] = []
+    unoptimised_kept: set[int] = set()
     copies = 0
     bad = 0
 
@@ -190,6 +199,7 @@ def main() -> int:
             bad += 1
         else:
             good.append(object_path(mod, cpp))
+        unoptimised = ends_unoptimised(cpp)
         for line in text.splitlines():
             m = re.match(r"^ *(match|reloc|cases|casts|data|\d+%)  ([0-9a-f]{8})  (.*)", line)
             if not m:
@@ -198,6 +208,8 @@ def main() -> int:
             status, addr = m.group(1), int(m.group(2), 16)
             if status == "match" and (addr not in known or SOMETIMES in known[addr].reason):
                 matched.add(addr)
+                if unoptimised:
+                    unoptimised_kept.add(addr)
                 copies += 1
             elif status not in ("match", "reloc", "cases", "casts", "data") and addr in known:
                 equivalent.add(addr)
@@ -206,6 +218,8 @@ def main() -> int:
                 scalar[addr] = line
             elif status.endswith("%") and any(rows.find(n, addr) for n in named.get(addr, [])):
                 others.append((addr, line))
+            elif status.endswith("%"):
+                dropped.append((addr, line, unoptimised))
             else:
                 bad += 1
                 print(f"{line}   <- " + ("matches: take it out of equiv.tsv" if status == "match" else "should match"))
@@ -224,6 +238,11 @@ def main() -> int:
             print(f"{line}   <- should match, in one object at least")
         elif args.verbose:
             print(f"{line}   (matches in another object: helpers.tsv)")
+    # The linker takes one object's copy of a template: an unoptimised one, or one that isn't
+    for addr, line, unoptimised in dropped:
+        if addr not in (matched if unoptimised else unoptimised_kept):
+            bad += 1
+            print(f"{line}   <- should match")
     wrong, helpers = audit.check(mod, good, JOBS, len(good) == len(everything), args.verbose, rows)
     bad += len(wrong)
     for text in wrong:

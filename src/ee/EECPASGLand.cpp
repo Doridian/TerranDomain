@@ -143,27 +143,26 @@ bool EECPASGLand::FUN_00446d69()
     S32 count = 0;
     bool isDone = true;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits);
     if (mUnknown234.GetX() != 0 && mUnknown234.GetY() != 0) {
         isDone = mTargets.size() != 0;
         if (isDone) {
             for (S32 i = mTargets.size() - 1; i >= 0; i--)
-                if (mTargets.begin()[i]->mUnit->GetTilePoint().IsAt(mUnknown234))
-                    targets.push_back(mTargets.begin()[i]);
+                if (mTargets[i]->mUnit->GetTilePoint().IsAt(mUnknown234))
+                    targets.push_back(mTargets[i]);
                 else {
                     U16 wall = DAT_00917bc8.FUN_0042c557(mUnknown234.GetX(), mUnknown234.GetY());
 
-                    if (wall == DAT_00917bc8.FUN_0044650d(mTargets.begin()[i]->mUnit))
-                        targets.push_back(mTargets.begin()[i]);
+                    if (wall == DAT_00917bc8.FUN_0044650d(mTargets[i]->mUnit))
+                        targets.push_back(mTargets[i]);
                 }
             isDone = false;
             if (!targets.empty())
                 for (S32 i = mUnits.size() - 1; i >= 0 && !isDone; i--)
                     for (S32 j = targets.size() - 1; j >= 0; j--) {
-                        EECPASTargetUnit *target = targets.begin()[j];
+                        EECPASTargetUnit *target = targets[j];
 
-                        if (mUnits.begin()[i]->FUN_00463b0d(target)
-                            && !mUnits.begin()[i]->mUnit->FUN_005ec9bb(target->mUnit, true)) {
+                        if (mUnits[i]->FUN_00463b0d(target)
+                            && !mUnits[i]->mUnit->FUN_005ec9bb(target->mUnit, true)) {
                             isDone = true;
                             break;
                         }
@@ -297,7 +296,6 @@ EEAIContinent *EECPASGLand::FUN_00447227(U16 from, U16 to, U32)
 
 void EECPASGLand::FUN_0045ad2f()
 {
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits);
     mPassable.SetAll();
     for (S32 i = mUnits.size() - 1; i >= 0; i--) {
         mUnits[i]->mUnit->mClass->FUN_0061e60c(At(mUnits, i)->mUnit, mPassable);
@@ -561,7 +559,6 @@ bool EECPASGLand::FUN_00447dec(std::vector<EEComplexUnit *> &units)
     std::vector<EEComplexUnit *> outside;
     bool isAny = false;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size();
     units.clear();
     if (mTransport != NULL && FUN_0045b1f7() > 1) {
         EECPAttackSubGroup *transports = dynamic_cast<EECPAttackSubGroup *>(mTransport);
@@ -571,7 +568,7 @@ bool EECPASGLand::FUN_00447dec(std::vector<EEComplexUnit *> &units)
             EEUCTransport *transportClass = dynamic_cast<EEUCTransport *>(transport->mClass);
 
             for (S32 i = mUnits.size() - 1; i >= 0; i--)
-                if (!mUnits.begin()[i]->FUN_004447a1()) {
+                if (!mUnits[i]->FUN_004447a1()) {
                     EEComplexUnit *unit = At(mUnits, i)->mUnit;
 
                     if (unit->mUnknown1d8 == NULL
@@ -700,7 +697,6 @@ bool IsLandTarget::FUN_00445c85(EEComplexUnit *unit) const
 
 void EECPASGLand::Slot158(const U2DRectangle<S32> &area, bool isAll)
 {
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
     std::vector<EEComplexUnit *> units;
     U16 wall = mUnknown234.GetX() == 0 && mUnknown234.GetY() == 0
         ? 0 : DAT_00917bc8.FUN_0042c557(mUnknown234.GetX(), mUnknown234.GetY());
@@ -716,15 +712,15 @@ void EECPASGLand::Slot158(const U2DRectangle<S32> &area, bool isAll)
         mTargets.reserve(units.size());
         mLesserTargets.reserve(units.size());
         for (S32 i = units.size() - 1; i >= 0; i--) {
-            EECPASTargetUnit *target = EECPASTargetUnit::FUN_0045b4a7(units.begin()[i]);
-            EEUnitClass *unitClass = units.begin()[i]->mClass;
+            EECPASTargetUnit *target = EECPASTargetUnit::FUN_0045b4a7(units[i]);
+            EEUnitClass *unitClass = units[i]->mClass;
 
             if (unitClass->mIsInSet9 && !unitClass->mUnknown61e) {
                 mLesserTargets.push_back(target);
                 if (mState == kGroupState2002
                     && (mUnknown234.DistanceToSquared(target->mUnit->GetTilePoint()) <= kNearWall
                         || DAT_00917bc8.FUN_0044650d(target->mUnit) == wall)) {
-                    target = EECPASTargetUnit::FUN_0045b4a7(units.begin()[i]);
+                    target = EECPASTargetUnit::FUN_0045b4a7(units[i]);
                     mTargets.push_back(target);
                 }
             } else {
@@ -867,7 +863,7 @@ bool EECPASGLand::FUN_00448667()
 
             TransportLoad &load = loads.back();
 
-            load.mTransport = transports.begin()[i];
+            load.mTransport = transports[i];
             load.FUN_00448929();
             if (load.mTransport->mHitPoints > 0)
                 while (!units.empty()) {
@@ -899,7 +895,6 @@ bool EECPASGLand::FUN_00448943(EEAIContinent *from, EEAIContinent *to, const U2D
     std::vector<U16> areas;
     bool isDone = false;
 
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
     if (from != NULL && to != NULL) {
         U16 area = DAT_00917bc8.FUN_00425f9f(at, 1);
 
@@ -939,14 +934,13 @@ void EECPASGLand::FUN_00448b46(std::vector<EEComplexUnit *> &units)
 
 void EECPASGLand::FUN_00448b9a(std::vector<EEComplexUnit *> &units)
 {
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size();
     units.clear();
     if (mTransport != NULL) {
         EECPAttackSubGroup *transport = dynamic_cast<EECPAttackSubGroup *>(mTransport);
 
         for (S32 i = mUnits.size() - 1; i >= 0; i--)
-            if (!mUnits.begin()[i]->FUN_004447a1()) {
-                EEComplexUnit *unit = mUnits.begin()[i]->mUnit;
+            if (!mUnits[i]->FUN_004447a1()) {
+                EEComplexUnit *unit = mUnits[i]->mUnit;
                 EEAIContinent *continent;
 
                 if (unit->mUnknown1d8 == NULL) {
@@ -989,7 +983,6 @@ void EECPASGLand::FUN_00448cde(std::vector<EEComplexUnit *> &units)
     EECPAttackSubGroup *group = NULL;
     S32 i;
 
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
     units.clear();
     if (mTransport != NULL) {
         FUN_00448b46(outside);
@@ -1009,7 +1002,7 @@ void EECPASGLand::FUN_00448cde(std::vector<EEComplexUnit *> &units)
 
             TransportLoad &load = loads.back();
 
-            load.mTransport = transports.begin()[i];
+            load.mTransport = transports[i];
             load.FUN_00448929();
             if (load.mTransport->mHitPoints > 0)
                 while (!outside.empty()) {
@@ -1598,7 +1591,7 @@ bool EECPASGLand::FUN_0044a450(U32 time)
                                 DAT_00917bc8.GetSubSectorAt(request->mWay.back());
                                 isSo = false;
                                 for (S32 k = 0; k < (S32)request->mWay.size() && !isSo; k++) {
-                                    goal = DAT_00917bc8.GetSubSectorAt(request->mWay.begin()[k]);
+                                    goal = DAT_00917bc8.GetSubSectorAt(request->mWay[k]);
                                     isSo = FUN_00448564(goal);
                                     if (isSo)
                                         isSo = DAT_00917bc8.GetSubSectorAt(mUnknown234) == goal;
@@ -1610,7 +1603,7 @@ bool EECPASGLand::FUN_0044a450(U32 time)
                                                 if (FUN_00448564(At(between, j).first)) {
                                                     isSo = DAT_00917bc8.GetSubSectorAt(mUnknown234) == At(between, j).first;
                                                     if (isSo) {
-                                                        if (IsWayAround(mPassable, between.begin()[j].second))
+                                                        if (IsWayAround(mPassable, between[j].second))
                                                             isSo = false;
                                                         if (isSo)
                                                             continue;
@@ -1618,7 +1611,7 @@ bool EECPASGLand::FUN_0044a450(U32 time)
                                                 }
                                                 if (FUN_00448564(At(between, j).second)) {
                                                     isSo = DAT_00917bc8.GetSubSectorAt(mUnknown234) == At(between, j).second;
-                                                    if (isSo && IsWayAround(mPassable, between.begin()[j].first))
+                                                    if (isSo && IsWayAround(mPassable, between[j].first))
                                                         isSo = false;
                                                 }
                                             }
@@ -2090,7 +2083,6 @@ void EECPASGLand::Slot184()
     bool isAfterGate = false;
     S32 i;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
     mEmbark.SetXY(0, 0);
     mLand.SetXY(0, 0);
     mUnknown248 = false;
@@ -2429,7 +2421,6 @@ bool EECPASGLand::FUN_0044c9b2()
     EECPAttackSubGroup *transport = dynamic_cast<EECPAttackSubGroup *>(mTransport);
     bool isSo = false;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
     if (transport != NULL)
         for (S32 i = transport->FUN_00409870() - 1; i >= 0 && !isSo; i--) {
             EEComplexUnit *unit = transport->FUN_00409883(i);

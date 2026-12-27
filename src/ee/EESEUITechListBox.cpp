@@ -100,8 +100,6 @@ S32 EESEUITechListBox::CopyData()
     S32 result = UILBString::CopyData();
     U32 selected;
 
-    mTechnologies.size(), mTechnologies.size();
-    mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size();
     mUnknown14c.clear();
     if (result == 0) {
         U32 first;
@@ -123,7 +121,7 @@ S32 EESEUITechListBox::CopyData()
                         if (node->FUN_005bf080(mTechnologies[selected]))
                             mUnknown14c.push_back(i - first);
                     } else {
-                        if (techTree->FUN_004019a1(mTechnologies.begin()[selected])->FUN_005bf080(node->mData->mId))
+                        if (techTree->FUN_004019a1(mTechnologies[selected])->FUN_005bf080(node->mData->mId))
                             mUnknown14c.push_back(i - first);
                     }
                 }

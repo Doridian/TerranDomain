@@ -159,7 +159,6 @@ void EECCLeprosy::FUN_004ab91b(EECalamity *calamity)
     GE3DPoint location;
     GE2DPoint center;
 
-    units.size();
     location = calamity->mTargetLocation;
     FUN_004ab5df(calamity, tiles);
     center.SetX(location.GetX());

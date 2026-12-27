@@ -6,8 +6,6 @@
 // members ask for them. Nothing uses the pointers.
 #ifndef PORT
 #define DINKUM_BODIES
-#define DINKUM_FILLS_CALLED
-#define DINKUM_DESTROYED_IN_PLACE
 
 #include "TCPProtocol.h"
 

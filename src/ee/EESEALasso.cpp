@@ -18,7 +18,7 @@ void EESEALasso::FUN_005971b6(const GERectangle &rectangle, U32 family, bool uns
     std::vector<U32> unitIDs;
     EEUnitPicker::DAT_009125d8.FUN_0050f45a(rectangle, family, unitIDs);
     for (U32 i = 0; i < unitIDs.size(); i++) {
-        EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.GetUnit(unitIDs.begin()[i]);
+        EEUnit *unit = (EEUnit *)EEWorld::DAT_00918300.GetUnit(unitIDs[i]);
         if (unit != NULL) {
             if (!unit->mUnknown29 && !onlyUnselects)
                 gUIManager->GetScenarioEditor()->FUN_0058e1e7(unit);

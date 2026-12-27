@@ -2,6 +2,10 @@
 
 #include "../lle/ErrorSystem.h"
 #include "../lle/ESChecksum.h"
+// Nothing here uses these two, but the original has their lists' pools: this file is of another project
+// (RTS Engine), whose precompiled header has no object of its own in the game.
+#include "../lle/U2DSparseArrayPointContainerListHeader.h"
+#include "../lle/GELOD.h"
 #include "../lle/TSLocks.h"
 #include "../lle/TSScheduler.h"
 #include "../lle/UMath.h"

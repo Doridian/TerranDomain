@@ -1,13 +1,12 @@
 // The members of the library's vectors that are functions of their own in the
 // original, once for each type (docs/DECOMPILING.md, "The STL"): those of
-// the few objects whose destructors insert calls from a level deeper. Those of a type that the
+// a few more objects. Those of a type that the
 // linker folded with another's aren't here.
 //
 // VC6 ignores `template void Vector::reserve(size_t);`, so pointers to the
 // members ask for them. Nothing uses the pointers.
 #ifndef PORT
 #define DINKUM_BODIES
-#define DINKUM_FILL_CALLED
 
 #include "../common/RandomMap.h"
 #include "../common/Types.h"

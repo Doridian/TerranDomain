@@ -233,11 +233,10 @@ void EECPASGAir::Slot158(const U2DRectangle<S32> &area, bool isAll)
 {
     std::vector<EEComplexUnit *> units;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
     if (FUN_00488b73(area, units, IsAirTarget(this, mUnknown190, isAll), true) != 0) {
         mTargets.reserve(units.size());
         for (S32 i = units.size() - 1; i >= 0; i--)
-            mTargets.push_back(EECPASTargetUnit::FUN_0045b4a7(units.begin()[i]));
+            mTargets.push_back(EECPASTargetUnit::FUN_0045b4a7(units[i]));
     }
 }
 
@@ -303,7 +302,6 @@ S32 EECPASGAir::FUN_004429fa(const EECPILocation &place)
 {
     S32 count = FUN_00409870();
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
     for (U32 i = 0; i < FUN_00409870(); i++) {
         EEComplexUnit *unit = FUN_00409883(i);
         EEUnitClassUpgrade *upgrade = unit->mUpgrade;
@@ -528,7 +526,6 @@ void EECPASGAir::FUN_0045d53b(const EECPILocation &place)
     EECPILocation there(place);
     bool isForced = mTask.mUnknown30 && mTask.mUnknown2c != 3;
 
-    mUnits.size(), mUnits.size(), mUnits.size();
     if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) == NULL
         && EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) == NULL)
         there.FUN_0047c879();
@@ -619,7 +616,7 @@ void EECPASGAir::FUN_00443899(const std::vector<EECPILocation> &places, std::vec
     targets.clear();
     targets.reserve(places.size());
     for (S32 i = places.size() - 1; i >= 0; i--)
-        if (influence->FUN_004446ef(FUN_004447b7()->mPlayerNumber, places.begin()[i].mTile) != 0 && FUN_00443050(places[i]))
+        if (influence->FUN_004446ef(FUN_004447b7()->mPlayerNumber, places[i].mTile) != 0 && FUN_00443050(places[i]))
             targets.push_back(places[i]);
 }
 

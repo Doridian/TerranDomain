@@ -343,7 +343,6 @@ EEComplexUnit *EECPAttackSubGroupUnit::FUN_00461ec5(bool isAny)
     std::vector<U32> bits;
     EEComplexUnit *found = NULL;
 
-    SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), mUnknown14.size(), mUnknown14.size(), mUnknown14.size();
     if (mUnit->mUnknown250 != 0) {
         FUN_0062f971(mUnit->mUnknown250, bits);
         for (S32 i = mGroup->mTargets.size() - 1; i >= 0 && found == NULL; i--) {
@@ -352,7 +351,7 @@ EEComplexUnit *EECPAttackSubGroupUnit::FUN_00461ec5(bool isAny)
             if (DAT_00917548.FUN_00663cba(3, enemy->GetTileX(), enemy->GetTileY(), mUnit->GetPlayer()->GetPlayerNumber()))
                 continue;
             for (S32 j = bits.size() - 1; j >= 0; j--) {
-                if ((enemy->mUnknown250 & bits.begin()[j]) != 0 || !enemy->mClass->FUN_0061e45d(bits.begin()[j]))
+                if ((enemy->mUnknown250 & bits[j]) != 0 || !enemy->mClass->FUN_0061e45d(bits[j]))
                     continue;
                 if (!isAny) {
                     found = enemy;
@@ -625,7 +624,6 @@ void EECPAttackSubGroupUnit::FUN_00462981()
     float best = 0.0f;
     EEUnitGoal *goal;
 
-    SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), mUnknown14.size(), mUnknown14.size();
     if (mState == 901) {
         std::deque<EEComplexUnit *> *units = mGroup->mUnknown190->mCivilization->mUnits->FUN_0048f8af(39);
 
@@ -1024,7 +1022,7 @@ bool EECPAttackSubGroupUnit::FUN_00463b77()
         isSo = mUnit->mUnknown1dc != NULL;
         if (!isSo)
             for (S32 i = mGroup->mTargets.size() - 1; i >= 0 && !isSo; i--) {
-                EEUnitGoal *goal = mGroup->mTargets.begin()[i]->mUnit->mCurrentGoal;
+                EEUnitGoal *goal = mGroup->mTargets[i]->mUnit->mCurrentGoal;
 
                 if (goal != NULL && goal->mKind == kGoalAttackUnit)
                     isSo = ((EEUGAttackUnit *)goal)->GetTargetUnit() == mUnit;

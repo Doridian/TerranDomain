@@ -658,6 +658,7 @@
 00417679	-	match	
 00417724	-	match	
 004179c1	-	match	
+00417a0b	-	match	
 00417a32	-	match	
 00417aa4	-	match	
 00417ac6	-	match	
@@ -876,6 +877,7 @@
 0041de0e	-	match	
 0041e0e6	-	match	
 0041e111	-	match	
+0041e139	-	match	
 0041e29c	EEAIAStarPathGraphGoal::EEAIAStarPathGraphGoal	match	
 0041e2dd	EEAIAStarPathGraphGoal::`scalar deleting dtor'	match	
 0041e2f9	EEAIAStarPathGraphGoal::~EEAIAStarPathGraphGoal	match	
@@ -957,6 +959,7 @@
 00420c1c	EEAIAStarMachine<EEAIAStarChokePointStorage, EEAIAStarChokePointGoal, EEMap>::`scalar deleting dtor'	match	
 00420c38	-	match	
 00420c5f	EEAIAStarMachine<EEAIAStarChokePointStorage, EEAIAStarChokePointGoal, EEMap>::FUN_004a4fe1	match	
+00420ce2	-	match	
 00420f32	-	match	
 00420fa9	-	match	
 004212d5	-	match	
@@ -1061,7 +1064,7 @@
 0042602d	-	match	
 0042609f	-	match	
 004260bb	-	match	
-00426168	-	equiv	
+00426168	-	match	
 00426254	-	match	
 004262b5	-	match	
 004262ff	-	equiv	
@@ -1118,6 +1121,7 @@
 00429527	-	match	
 00429561	-	match	
 0042958a	-	match	
+00429848	-	match	
 0042987d	-	match	
 00429894	-	match	
 004298c4	-	match	
@@ -1138,6 +1142,7 @@
 00429de0	-	match	
 00429e19	-	match	
 00429e4a	-	match	
+00429e69	-	match	
 00429eb0	-	match	
 00429f27	-	match	
 0042a253	-	match	
@@ -1155,6 +1160,7 @@
 0042af30	-	match	
 0042af49	-	match	
 0042af85	-	match	
+0042afd4	-	match	
 0042b218	-	match	
 0042b4df	-	match	
 0042b5f3	-	match	
@@ -1489,6 +1495,7 @@
 004415bc	-	match	
 00441869	-	match	
 00441b17	-	match	
+00441b49	-	match	
 00441b7a	-	match	
 00441bb0	-	match	
 00441bce	-	match	
@@ -1553,6 +1560,7 @@
 0044409a	-	match	
 004440f4	-	match	
 0044415f	-	match	
+00444431	-	match	
 0044445c	-	equiv	
 004445fa	-	match	
 00444626	-	match	
@@ -1579,6 +1587,7 @@
 004448eb	-	match	
 00444956	-	match	
 00444c0a	-	match	
+00444c1c	-	match	
 00444c43	-	match	
 00444c70	-	match	
 00444c98	-	match	
@@ -1713,6 +1722,8 @@
 0044d259	-	match	
 0044d28b	-	match	
 0044d571	-	match	
+0044d80e	-	match	
+0044d835	-	match	
 0044d85c	-	equiv	
 0044d9fa	-	match	
 0044dae0	-	match	
@@ -1860,6 +1871,7 @@
 004518ef	-	match	
 00451949	-	match	
 00451c1b	-	match	
+00451c60	-	match	
 00451c8b	-	match	
 00451ca2	-	match	
 00451cbf	-	match	
@@ -1913,6 +1925,7 @@
 0045375e	EECPAttackFormationNode::`scalar deleting dtor'	match	
 0045377a	EECPAttackFormationNode::~EECPAttackFormationNode	match	
 0045379a	-	match	
+00453a9b	-	match	
 00453baf	-	match	
 00453c0d	EECPAttackGroup::EECPAttackGroup	match	
 00453c71	EECPAttackGroup::`scalar deleting dtor'	match	
@@ -2313,6 +2326,7 @@
 00468ed9	-	match	
 00468f33	-	match	
 00468f6d	-	match	
+00469224	-	match	
 00469251	-	match	
 0046928a	-	match	
 004692b1	-	match	
@@ -2528,6 +2542,7 @@
 00473372	-	match	
 004733d6	-	match	
 004736ac	-	match	
+00473749	-	match	
 00473774	-	match	
 004737e7	-	match	
 0047384b	-	match	
@@ -2554,6 +2569,8 @@
 00473ca7	-	match	
 00473ce2	-	match	
 00473e71	-	match	
+00473ee9	-	match	
+00473f33	-	match	
 004740a5	-	match	
 004740d1	-	match	
 004740e7	-	match	
@@ -2605,6 +2622,7 @@
 00477c0c	EEAIFOUnitsToKillForNavalMaintenance::FUN_0042cf5e	match	
 00477c5b	EEAIFOUnitsToKillForNavalMaintenance::FUN_0042cfb5	match	
 00477c76	EEAIFOUnitsToKillForMilitary::`scalar deleting dtor'	match	
+00477c93	-	match	
 00477da2	-	match	
 00477dc4	-	match	
 00477e1c	-	match	
@@ -2629,6 +2647,7 @@
 0047856c	-	match	
 0047859e	-	match	
 004785df	-	match	
+004788b0	-	match	
 004788db	-	match	
 004788ef	-	match	
 004789ac	-	match	
@@ -3379,7 +3398,7 @@
 00497401	-	match	
 0049740f	-	match	
 00497456	-	match	
-004974c6	-	equiv	
+004974c6	-	match	
 004976b8	-	equiv	
 00497804	EECPWallManager::EECPWallManager	match	
 004978a2	EECPWallManager::`scalar deleting dtor'	match	
@@ -3398,7 +3417,7 @@
 0049916a	-	match	
 00499178	-	match	
 004992da	-	match	
-004993da	-	match	
+004993da	-	equiv	
 00499577	-	match	
 004997ee	-	equiv	
 004998a2	-	match	
@@ -3409,13 +3428,16 @@
 00499c79	-	match	
 00499e20	-	equiv	
 0049a2ac	-	equiv	
+0049a2f3	-	match	
 0049a445	-	match	
 0049a471	-	match	
+0049a4ac	-	match	
 0049a5d0	-	match	
 0049a5fc	-	match	
 0049a630	-	match	
 0049a691	-	match	
 0049a6e1	-	match	
+0049a998	-	match	
 0049a9bf	-	match	
 0049a9d3	-	match	
 0049ab7f	-	match	
@@ -3687,6 +3709,7 @@
 004a49b4	-	match	
 004a49e6	-	match	
 004a4a18	-	match	
+004a4cd6	-	match	
 004a4d01	-	match	
 004a4d26	-	match	
 004a4d89	-	match	
@@ -4624,7 +4647,7 @@
 004c209f	-	match	
 004c20b6	-	match	
 004c210e	-	match	
-004c213a	-	equiv	
+004c213a	-	match	
 004c23a1	-	match	
 004c2446	-	match	
 004c2487	-	match	
@@ -5063,6 +5086,7 @@
 004dd399	EEE2DMarchingIcons::FUN_004f97bc	match	
 004dd406	EEE2DMarchingIcons::Slot4c	match	
 004dd4d0	-	match	
+004dd59b	-	match	
 004dd705	-	match	
 004dd727	-	match	
 004dd740	-	match	
@@ -5440,6 +5464,7 @@
 004ee87e	-	match	
 004ee8d8	-	match	
 004eeb8f	-	match	
+004eee46	-	match	
 004eee73	-	match	
 004eee9c	-	match	
 004eeec0	-	match	
@@ -5501,6 +5526,7 @@
 004f0c1c	-	match	
 004f0c76	-	match	
 004f0c8b	-	match	
+004f1227	-	match	
 004f127e	-	match	
 004f1295	-	match	
 004f12be	-	match	
@@ -5592,12 +5618,16 @@
 004f7199	-	match	
 004f744d	-	match	
 004f7701	-	match	
+004f776a	-	match	
+004f7795	-	match	
+004f77df	-	match	
 004f780a	-	match	
 004f7836	-	match	
 004f7862	-	match	
 004f7886	-	match	
 004f78a3	-	match	
 004f78cf	-	match	
+004f78f3	-	match	
 004f7aa0	-	match	
 004f7b0f	EEE3DWaterSplash::`scalar deleting dtor'	match	
 004f7b2b	-	match	
@@ -5668,6 +5698,7 @@
 004fa3ea	-	match	
 004fa444	-	match	
 004fa48e	-	match	
+004fa745	-	match	
 004fa772	-	match	
 004fa796	-	match	
 004fa7c8	-	match	
@@ -5737,6 +5768,7 @@
 004fdbd6	-	match	
 004fdc0b	-	match	
 004fdee5	-	match	
+004fdf1d	-	match	
 004fdf48	-	match	
 004fdf71	-	match	
 004fdf8e	-	match	
@@ -5752,6 +5784,7 @@
 004fe2d7	-	match	
 004fe46b	-	match	
 004fe4dc	-	match	
+004fe670	-	match	
 004fe6ba	-	match	
 004fe970	-	match	
 004fe9d0	-	match	
@@ -5856,6 +5889,8 @@
 00505bff	-	match	
 00505c43	-	match	
 00505c98	-	match	
+00505eab	-	match	
+00505ef2	-	match	
 00505f20	-	match	
 00505f58	-	match	
 00505f89	-	match	
@@ -5864,6 +5899,8 @@
 00506012	-	match	
 00506043	-	match	
 00506074	-	match	
+00506086	-	match	
+005061d8	-	match	
 005061eb	RTSRenderObject::`scalar deleting dtor'	match	
 00506208	-	match	
 00506227	-	match	
@@ -6167,7 +6204,10 @@
 00519136	-	match	
 005191ec	-	equiv	
 00519668	-	match	
+005196a3	-	match	
+0051970d	-	match	
 00519745	-	match	
+00519769	-	match	
 00519777	-	match	
 0051979c	-	match	
 005197dd	RTSMiniMap::RTSMiniMap	match	
@@ -6233,6 +6273,7 @@
 0051c245	-	match	
 0051c257	-	match	
 0051c52d	-	match	
+0051c5a8	-	match	
 0051c5d3	-	match	
 0051c5e7	-	match	
 0051c60b	-	match	
@@ -6299,6 +6340,7 @@
 0051f4fc	-	match	
 0051f7eb	-	match	
 0051f800	-	match	
+0051f867	-	match	
 0051f895	-	match	
 0051f8ac	-	match	
 0051f8d8	-	match	
@@ -6439,6 +6481,7 @@
 00526b85	-	match	
 00526bae	-	match	
 00526bc1	-	match	
+00526bcf	-	match	
 00526d39	-	match	
 00526d74	-	match	
 00526ddd	EETeam::~EETeam	match	
@@ -6603,6 +6646,7 @@
 00532ba5	-	match	
 00532be4	-	match	
 00532fd4	-	match	
+00533123	-	match	
 00533151	-	match	
 005331a9	-	match	
 0053320f	-	match	
@@ -6628,6 +6672,7 @@
 00533680	-	equiv	
 005336b8	-	match	
 00533991	-	match	
+005339ec	-	match	
 00533a17	-	match	
 00533a46	-	match	
 00533a89	-	match	
@@ -6678,8 +6723,8 @@
 00539156	-	match	
 00539185	-	match	
 005392e9	-	match	
-00539790	-	equiv	
-005397c8	-	equiv	
+00539790	-	match	
+005397c8	-	match	
 0053981b	EEPTGeneric<unsigned long>::CreateDefault	match	
 00539883	EEPTGeneric<unsigned long>::Load	match	
 005398c9	EEPTGeneric<unsigned long>::Save	match	
@@ -6713,7 +6758,22 @@
 0053a26b	-	equiv	
 0053a2f2	-	equiv	
 0053a379	-	equiv	
+0053a5ce	-	match	
+0053a9f2	-	match	
+0053aa19	-	match	
 0053ab29	EEToHitTable::`scalar deleting dtor'	match	
+0053ab46	-	match	
+0053ac0a	-	match	
+0053ac42	-	match	
+0053ac79	-	match	
+0053b09d	-	match	
+0053b0c4	-	match	
+0053b1e6	-	match	
+0053b27b	-	match	
+0053b2b6	-	match	
+0053b2f0	-	match	
+0053b31a	-	match	
+0053b3b4	-	match	
 0053b400	EEArtificialIntelligence::EEArtificialIntelligence	match	
 0053b42e	EEArtificialIntelligence::`scalar deleting dtor'	match	
 0053b453	EEAIUnitTargetingTable::`scalar deleting dtor'	match	
@@ -6757,6 +6817,10 @@
 0053cd1b	-	match	
 0053cd30	-	match	
 0053cd45	-	match	
+0053cd6d	-	match	
+0053cd94	-	match	
+0053cdde	-	match	
+0053ce09	-	match	
 0053ce5a	-	match	
 0053ce82	-	match	
 0053cebd	-	match	
@@ -6877,8 +6941,10 @@
 00541b92	-	match	
 00541c4f	-	match	
 00541cba	-	match	
+00541cf3	-	match	
 00541d24	-	match	
 00541d3b	-	match	
+00542013	-	match	
 00542061	-	match	
 0054208a	-	match	
 005420b4	-	match	
@@ -6896,6 +6962,7 @@
 005422e4	-	match	
 0054233e	-	match	
 005423a9	-	match	
+00542685	-	match	
 005426b6	-	match	
 005426db	-	match	
 005426f9	-	match	
@@ -6931,6 +6998,7 @@
 0054438f	-	match	
 005443b1	-	match	
 00544438	-	match	
+00544464	-	match	
 005444d7	-	match	
 00544512	-	match	
 0054453e	-	match	
@@ -6938,17 +7006,21 @@
 005446bf	-	match	
 005447bf	-	match	
 005447e5	-	match	
+0054483c	-	match	
 005448a6	-	match	
+005448dd	-	match	
 00544915	-	match	
 0054493e	-	match	
 00544c1d	-	match	
 00544c31	-	match	
+00544c94	-	match	
 00544cbf	-	match	
 00544d6a	-	match	
 00544d93	-	match	
 00544db7	-	match	
 00544de3	-	match	
 00544e00	-	match	
+00544e2c	-	match	
 00544e42	-	match	
 00544e72	-	match	
 00544e93	-	match	
@@ -7167,7 +7239,9 @@
 00553bd8	-	match	
 00553bfe	-	match	
 00553c60	-	match	
+00553c81	-	match	
 00553ec4	EEPlayer::`scalar deleting dtor'	match	
+00553ee0	-	match	
 00554101	EEPlayer::~EEPlayer	equiv	
 005544bb	-	match	
 005544d8	-	match	
@@ -8520,6 +8594,7 @@
 0059a18c	-	match	
 0059a1f0	-	match	
 0059a4c3	-	match	
+0059a4ee	-	match	
 0059a519	-	match	
 0059a542	-	match	
 0059a56e	-	match	
@@ -8599,11 +8674,14 @@
 0059dbc6	-	match	
 0059dbef	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::`scalar deleting dtor'	match	
 0059dc0b	UIListBox<EESEUITTData>::`scalar deleting dtor'	match	
+0059dc27	-	match	
 0059dd88	-	match	
 0059ddb4	-	match	
 0059de27	-	match	
 0059de62	-	match	
+0059e033	-	match	
 0059e1bc	-	match	
+0059e1d2	-	match	
 0059e1f4	-	match	
 0059e2b1	-	match	
 0059e2dd	-	match	
@@ -8614,6 +8692,7 @@
 0059e427	-	match	
 0059e47e	-	match	
 0059e765	-	match	
+0059e7cf	-	match	
 0059e7f6	-	match	
 0059e8b3	-	match	
 0059e8df	-	match	
@@ -8761,6 +8840,7 @@
 005a5742	-	match	
 005a5786	-	match	
 005a5a40	-	match	
+005a5a57	-	match	
 005a5a82	-	match	
 005a5a96	-	match	
 005a5ad3	-	match	
@@ -9159,6 +9239,7 @@
 005be578	-	match	
 005be5e3	-	match	
 005be640	-	match	
+005be65c	-	match	
 005be687	-	match	
 005be69b	-	match	
 005be6c7	-	match	
@@ -9486,6 +9567,7 @@
 005cfd8d	-	match	
 005cfdcf	-	match	
 005cfde3	-	match	
+005d00c7	-	match	
 005d00f2	-	match	
 005d011b	-	match	
 005d0147	-	match	
@@ -9599,6 +9681,7 @@
 005d5021	-	match	
 005d52fb	-	match	
 005d5365	-	match	
+005d539f	-	match	
 005d53ca	-	match	
 005d53de	-	match	
 005d53ed	-	match	
@@ -9621,6 +9704,7 @@
 005d5cde	EEUIEPDCSSelectCiv::`scalar deleting dtor'	match	
 005d5d09	EEUIEPDCSOk::`scalar deleting dtor'	match	
 005d5d34	EEUIEPDCSCancel::`scalar deleting dtor'	match	
+005d5d5f	-	match	
 005d5da5	-	match	
 005d5dbf	-	match	
 005d5dd9	-	match	
@@ -9910,6 +9994,7 @@
 005e7d78	-	match	
 005e8038	-	match	
 005e805c	-	match	
+005e806f	-	match	
 005e8096	-	match	
 005e80be	-	match	
 005e80f2	-	match	
@@ -10065,6 +10150,7 @@
 005f1f6a	-	match	
 005f1f96	-	match	
 005f20a4	-	match	
+005f20d0	-	match	
 005f20fb	-	match	
 005f2168	-	match	
 005f21f1	-	match	
@@ -10218,6 +10304,7 @@
 005f7c78	-	match	
 005f821c	-	match	
 005f8247	-	match	
+005f8289	-	match	
 005f83e5	-	match	
 005f8402	-	match	
 005f844d	-	match	
@@ -11559,6 +11646,7 @@
 0063db46	EEFOFindNewTargetNearOldTarget::FUN_00623410	match	
 0063db6e	-	match	
 0063db9a	-	match	
+0063de2b	-	match	
 0063de5a	-	match	
 0063de60	-	match	
 0063de94	-	equiv	
@@ -11724,6 +11812,7 @@
 00645f74	-	match	
 00645fde	-	match	
 00646293	-	match	
+006462c7	-	match	
 006462f2	-	match	
 0064631e	-	match	
 00646347	-	match	
@@ -11760,6 +11849,7 @@
 00647717	-	match	
 00647771	-	match	
 006477db	-	match	
+00647ac0	-	match	
 00647aeb	-	match	
 00647b02	-	match	
 00647b2b	-	match	
@@ -11802,6 +11892,7 @@
 00649406	-	match	
 0064943f	-	match	
 00649718	-	match	
+0064975e	-	match	
 00649789	-	match	
 0064979d	-	match	
 006497c6	-	match	
@@ -12694,7 +12785,7 @@
 0066b631	-	match	
 0066b921	-	equiv	
 0066c48f	-	match	
-0066c616	-	match	
+0066c616	-	equiv	
 0066c836	-	match	
 0066c8ea	-	match	
 0066cc8c	-	match	
@@ -12764,9 +12855,15 @@
 00670f5c	-	match	
 00670fc5	-	match	
 0067129e	-	match	
+006712ce	-	match	
+006712f9	-	match	
+0067133d	-	match	
 00671364	-	match	
+006713a6	-	match	
 006713e0	-	match	
+006713f7	-	match	
 00671422	-	match	
+0067146c	-	match	
 00671497	-	match	
 006714c0	-	match	
 0067157b	-	match	
@@ -12797,6 +12894,7 @@
 006719e9	-	match	
 00671a19	-	match	
 00671a35	-	match	
+00671df6	-	match	
 00671e0c	-	match	
 00671e35	-	match	
 00671f0e	-	match	

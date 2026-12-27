@@ -99,7 +99,7 @@ static void FUN_004ad368(EEUnitClass *unitClass, S32 x, S32 y)
         std::sort(tiles.begin(), tiles.end(), Nearer_004ae039(left + size - 1, top));
         U32 tileCount = tiles.size();
         for (U32 j = 0; j < tileCount; j++) {
-            RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles.begin()[j].GetX(), tiles.begin()[j].GetY());
+            RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[j].GetX(), tiles[j].GetY());
             if (tile != NULL && tile->mFirstUnit == NULL && FUN_0062c7c8(tiles[j], unit)) {
                 there = unit->GetLocation();
                 there.GetPosition(location);

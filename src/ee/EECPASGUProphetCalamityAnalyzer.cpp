@@ -63,7 +63,6 @@ U2DPoint<S32> FUN_00409065(std::vector<U2DPoint<S32> > &points, bool isOne)
     U2DPoint<S32> nearest(0, 0);
     S32 count = points.size();
 
-    SPEND4(points), SPEND4(points), points.size(), points.size(), points.size();
     if (points.size() > 0) {
         S32 i;
 
@@ -279,7 +278,6 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerVolcano::FUN_00409dac()
     std::vector<EECPASTargetUnit *> targets;
     EEComplexUnit *found = NULL;
 
-    targets.size();
     FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenOnlyBuildings(mProphet, this, true));
     if (targets.size() > 0)
         // the seed is only 0 or 1: docs/BUGS.md
@@ -515,14 +513,13 @@ float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186(float value)
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
-    SPEND4(targets), SPEND4(targets), SPEND4(targets), targets.size(), targets.size(), targets.size();
     for (S32 i = targets.size() - 1; i >= 0; i--) {
         targets[i];
         if (mSet->FUN_0052bfa4(targets[i]->mUnit->mClass->mIndex)) {
-            targets.begin()[i];
-            targets.begin()[i];
-            if (targets.begin()[i]->mUnknownc > 0) {
-                S32 more = most > targets.begin()[i]->mUnknownc ? most : targets.begin()[i]->mUnknownc;
+            targets[i];
+            targets[i];
+            if (targets[i]->mUnknownc > 0) {
+                S32 more = most > targets[i]->mUnknownc ? most : targets[i]->mUnknownc;
 
                 most = more;
             }

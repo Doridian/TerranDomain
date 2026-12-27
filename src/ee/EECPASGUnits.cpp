@@ -341,7 +341,7 @@ bool EECPASGUTransport::FUN_00463b77()
         isSo = mUnit->mUnknown1dc != NULL;
         if (!isSo)
             for (S32 i = mGroup->mTargets.size() - 1; i >= 0 && !isSo; i--) {
-                EEUnitGoal *goal = mGroup->mTargets.begin()[i]->mUnit->mCurrentGoal;
+                EEUnitGoal *goal = mGroup->mTargets[i]->mUnit->mCurrentGoal;
 
                 if (goal != NULL && goal->mKind == kGoalAttackUnit)
                     isSo = ((EEUGAttackUnit *)goal)->GetTargetUnit() == mUnit;

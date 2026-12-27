@@ -239,7 +239,6 @@ bool EESMCondition::FUN_005aa80b()
         break;
     }
     }
-    SPEND4(players), SPEND4(players), SPEND4(players), SPEND4(players);
     return result;
 }
 

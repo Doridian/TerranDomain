@@ -329,7 +329,6 @@ void EEAmbientSoundManager::FUN_0051a9fe(float time, S32 now)
 void EEAmbientSoundManager::FUN_0051ac04(float time, S32 now)
 {
     float part = (time * 2.0f - 0.9f) * 10.0f;
-    mSounds.size(), mSounds.size();         // for nothing, as in FUN_0051b597
     mSounds[kAmbientNight];                 // the original, too, looks it up and does nothing with it
     float target = EE_MIN(mSounds[kAmbientNight].GetMaximum(),
                           EE_MAX(mSounds[kAmbientNight].GetStart(), mSounds[kAmbientNight].GetMaximum() * part));
