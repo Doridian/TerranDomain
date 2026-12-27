@@ -115,7 +115,7 @@ def load(path: Path) -> Recording:
                     raise ValueError(f"unknown option {c[1]}")
                 options[c[1]] = c[2]
                 head.append(line)
-            elif c[0] in ("start", "seed", "ticks", "computers", "file", "campaign"):
+            elif c[0] in ("start", "seed", "ticks", "computers", "file", "campaign", "storm"):
                 fields[c[0]] = c[1]
                 head.append(line)
             else:

@@ -140,6 +140,23 @@ extern U32 DAT_009183cc;                // the players
 extern unsigned char *DAT_00918374[16];
 extern U32 DAT_00919b68;                // messages executed
 
+class EEEnvironmentManager {        // the weather
+public:
+    void FUN_005244a9(bool isOn);
+    U32 mUnknown00[3];
+    class EEEMStorm **mFirst;   // +0x0c: the storms, a vector
+    class EEEMStorm **mLast;
+    class EEEMStorm **mEnd;
+};
+
+class EEEMStorm {
+public:
+    EEEMStorm(S32 kind, EEEnvironmentManager *manager);
+    U32 mUnknown00[29];
+};
+
+extern EEEnvironmentManager *DAT_00918e28;      // the world's
+
 // --- the recording ---
 
 struct Order {
@@ -149,7 +166,7 @@ struct Order {
     unsigned char *bytes;
 };
 
-static bool g_on, g_live, g_take, g_draw, g_started;
+static bool g_on, g_storms, g_live, g_take, g_draw, g_started;
 static HANDLE g_hash = INVALID_HANDLE_VALUE, g_out = INVALID_HANDLE_VALUE, g_dump = INVALID_HANDLE_VALUE;
 static U32 g_seed, g_haveSeed, g_end, g_dumpFirst, g_dumpLast;
 static char *g_text;            // the recording's lines
@@ -261,6 +278,7 @@ static void load()
         }
         o.size = bytes - o.bytes;
     }
+    g_storms = field("storm") != NULL;
     p = field("seed");
     if (p) {
         g_seed = number(p, 10);
@@ -589,6 +607,28 @@ void EEPhysics::replay_statistics()
 
 // In place of the tick (slot +0x20). Replaying, as many as there is time for:
 // the world's lock is left now and then, for the threads that wait for it.
+// A line `storm TICK KIND` of the recording: the game itself never makes one any more (docs/BUGS.md)
+static void make_storms()
+{
+    DAT_00918e28->FUN_005244a9(true);           // off without the dialog of a game's settings, and after loading
+    for (const char *p = g_text; *p; p = next_line(p)) {
+        if (!begins(p, "storm"))
+            continue;
+        const char *q = p + 6;
+        EEEnvironmentManager *weather = DAT_00918e28;
+        if (number(q, 10) != g_ticks)
+            continue;
+        U32 count = weather->mFirst ? weather->mLast - weather->mFirst : 0;
+        EEEMStorm **storms = (EEEMStorm **)operator new(4 * (count + 1));
+        for (U32 i = 0; i < count; i++)
+            storms[i] = weather->mFirst[i];
+        storms[count] = new EEEMStorm(number(q, 10), weather);
+        operator delete(weather->mFirst);
+        weather->mFirst = storms;
+        weather->mLast = weather->mEnd = storms + count + 1;
+    }
+}
+
 void EEPhysics::replay_tick()
 {
     if (!on() || !mRunning) {
@@ -600,6 +640,8 @@ void EEPhysics::replay_tick()
         g_begun = start;
     do {
         U32 before = mTickNumber;
+        if (g_storms)
+            make_storms();
         FUN_00546c63();
         if (mTickNumber != before) {
             g_ticks++;

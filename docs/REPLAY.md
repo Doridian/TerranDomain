@@ -72,6 +72,7 @@ the repository. Lines, split by tabs:
 | `option` | one of the registry's `Game Options`, for a random map; what isn't given has the game's default |
 | `computers` | how many computer players on a random map |
 | `seed`, `ticks` | |
+| `storm` | the tick and the kind (1 rain, 2 snow, 3 hurricane, 4 blizzard) of a storm to put into the weather, and the weather on: the game never makes one by itself (BUGS.md), and only a saved game or scenario of somebody's would have one |
 | `order` | the tick it comes before, +0xd (`mForce`, which isn't in the message's bytes), the name, for reading, and the message as it goes over the wire, in hex |
 
 A new one: write the settings, then
@@ -94,6 +95,11 @@ KIND X Y PLAYER`, the developers' own order, makes any unit of `dbobjects` anywh
 buildings too, and `CheatCode 11 1` gives 100,000 of everything, so a few seconds of
 play have what would take an hour to build. To find a unit's id, `play --dump TICK-TICK:FILE`:
 a unit's line has its id, +0x1c and +0x20 its tile, +0x2c its kind; trees and mines are in the dump too, though they have no tick.
+
+`calamities` and `hurricanes` give computer players prophets, heroes and the last epochs' machines
+near their towns, and those cast them by themselves within a few thousand ticks: 20,000 ticks have
+earthquakes, fires, famine, plague, teleports and time warps, and burning buildings. What a computer
+player does isn't an order, so there is nothing to record but what it was given.
 
 `orders-land`, `orders-air`, `orders-magic` and `orders-sea` are made so: they give nearly every
 order there is for a selection, and each saves the game and loads it again a few times while

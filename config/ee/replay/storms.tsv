@@ -1,0 +1,19 @@
+# Storms, which the game never makes by itself: the harness puts one of each kind in, and a game is saved and loaded with them
+start	random
+option	Map Type	Small Islands
+option	Map Size	0
+option	Starting Epoch	9
+option	Starting Resources	2
+option	Reveal Map	1
+seed	740
+computers	2
+storm	100	1
+storm	300	2
+storm	3000	3
+storm	3100	4
+ticks	9000
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	1000	1	Load Or Save Game	0064fffe00000100000000000000000000000000050000007464730000
+order	1008	1	Load Or Save Game	0064fffe00010100000000000000000000000000050000007464730000
+order	3304	1	Load Or Save Game	0064fffe00000100000000000000000000000000050000007464740000
+order	3312	1	Load Or Save Game	0064fffe00010100000000000000000000000000050000007464740000
