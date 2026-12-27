@@ -9,7 +9,8 @@
                                   has as `read`), and says what differs
   --prove                         changes our machine code, one instruction at a
                                   time, and counts the changes that an input notices
-  --keep                          with --search: keeps the inputs that notice them
+  --keep                          with --search: keeps the inputs that notice them, and of
+                                  those that were kept before what is still needed
   --tidy                          only writes the kept inputs anew: each in its file, and none
                                   of functions that aren't `emulated` in equiv.tsv
   -v                              what differs with the input, what lives, and
@@ -1256,6 +1257,7 @@ class Pair:
                 for a in ats:
                     put(a, given["mem", a] & M32)
         args = [self.value_of(("arg", i)) for i in range(16)]
+        uc.mem_write(STACK, bytes(STACK_SIZE))          # not what the function before left there
         uc.mem_write(ENTRY, struct.pack("<17I", END, *args))
         self.mask[ENTRY - STACK:ENTRY - STACK + 68] = b"\1" * 68
         uc.mem_write(0, bytes(0x1000))
@@ -1696,7 +1698,7 @@ INPUTS_HEADER = """\
 """.format(MOD.name)
 
 
-def prove(p: Pair, bits: int) -> tuple[int, int, list[Input], list[str]]:
+def prove(p: Pair, bits: int, kept: list[Input]) -> tuple[int, int, list[Input], list[str]]:
     """Changes our code one instruction at a time and sees whether the inputs found notice:
     how many do, of how many, the inputs that it takes, and the changes that live."""
     w = p.w
@@ -1705,9 +1707,11 @@ def prove(p: Pair, bits: int) -> tuple[int, int, list[Input], list[str]]:
     start = w.loaded[o]
     relocated = {at - (p.entry - start) for at in w.coffs[o[0]].sections[o[1] - 1].relocs}
     code = bytes(w.uc.mem_read(p.entry, end - p.entry))
-    # the inputs that found something new first, then some of the others
+    # those that were kept before, so that none gets lost for a worse one; then the inputs that
+    # found something new, then some of the others
     rng = random.Random(1)
-    inputs = [(s, given) for s, given, _, new in p.corpus if new]
+    inputs = list(kept)
+    inputs += [(s, given) for s, given, _, new in p.corpus if new and (s, given) not in kept]
     others = [(s, given) for s, given, _, new in p.corpus if not new]
     inputs += rng.sample(others, min(len(others), 250))
     inputs += rng.sample(p.tried, min(len(p.tried), 150))
@@ -1723,6 +1727,11 @@ def prove(p: Pair, bits: int) -> tuple[int, int, list[Input], list[str]]:
             covered |= originals[n].edges | ours[n].edges
             needed.append(n)
     keep = needed + [n for n in keep if n not in needed]
+    # compare() is stricter than difference(): one that was kept and gets further stays all the same
+    for n in range(len(kept)):
+        if not originals[n].edges | ours[n].edges <= covered:
+            covered |= originals[n].edges | ours[n].edges
+            needed.append(n)
     changes = difftest.mutants(code, p.entry, relocated)
     for at, new, what in changes:
         old = bytes(w.uc.mem_read(at, len(new)))
@@ -1814,7 +1823,7 @@ def work(a: int, job: Job) -> Answer:
             return Answer(a, True, f"   agree  {a:08x}  {name}  (matches as the headers are now)", [])
         p = Pair(w, a)
         if job.search:
-            found = p.search(job.search, job.seed)
+            found = p.search(job.search, job.seed, start=job.inputs.get(a, []))
         else:       # and as the graphics thread has the FPU
             found = replay(p, job.inputs.get(a, []), 24) or replay(p, job.inputs.get(a, []), 53)
         taken = [f"{len(p.covered & e)}/{len(e)}" for e in p.all_edges]
@@ -1830,7 +1839,7 @@ def work(a: int, job: Job) -> Answer:
         if job.verbose and job.search:
             out.append("            not taken: " + " ".join(f"{j:08x}>{t:x}" for j, t in sorted(p.all_edges[0] - p.covered)[:60]))
         if (job.prove or job.keep) and not found:
-            caught, of, needed, lives = prove(p, 53)
+            caught, of, needed, lives = prove(p, 53, job.inputs.get(a, []))
             out.append(f"            {caught} of {of} changes caught, by {len(needed)} inputs")
             if job.verbose:
                 out += [f"                lives: {x}" for x in lives]
