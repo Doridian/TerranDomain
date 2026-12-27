@@ -357,6 +357,13 @@ which multiplayer between the original and a port would have to keep.
 | ee:0058d34e (`EEUIELoadScenarioTriggersOnly`) | Doesn't show the triggers that it has loaded: the page still has the old ones, and when it's left, what its boxes say is written over the first of the new ones | played, original and ours |
 | ee:005957f7 (a new map by an elevation map) | Never frees the heights it read. A file for the size with nothing but digits in its first 32 bytes is read past the end of the line's buffer | code |
 | ee:0059a706 (`EESEASaveScenario`) | Makes an event for the save dialog that it then forgets, and makes another | code |
+| ee:0062c963 | Aiming ahead at a target that moves: the heights are added in two places where they have to be multiplied, in the dot product of its way with the direction to the shooter and in the square of the length of that. Right on level ground; when the shooter stands higher or lower the shot goes elsewhere, and there may be a root of a negative number. Only for targets with more than one waypoint left | code |
+| ee:00630c57, 00631236 | The tiles around a building: for the third corner the tile that is tested is at `height + 1`, not at `y + height`. So a corner may be missing, or one off the map or behind a wall be among them | code |
+| ee:006311a8 | Which part of a wall a unit goes to: a gate that it may pass, found first, isn't remembered as found, so the next part always takes its place | code |
+| ee:00637b76 | An angle of more than a whole turn becomes `ceil(turns) - turns` of one: turned the other way | code |
+| ee:0062d5a4 | An angle beyond a half turn is brought back by a half turn, not a whole one. `atan2`'s results never are, so it does nothing | code |
+| ee:00629859 | Dealing out the parts of a wall never ends for a group without units. Nothing is known that asks for that | code |
+| ee:00633413 | Without a target given, uses the unit's goal unchecked | code |
 | lle:10038395 (`GESurface::SaveAsTGA`) | Width and height are the wrong way round in the file's header, so only square pictures come out right | code |
 | lle:10036a8f (`GESurface::SaveAsBMP`) | The file's size in its header is counted from the width in place of the height. Readers don't mind | code |
 | lle:100375ad, 100378d9 (`SaveAsJPG`, `SaveAsJPG2`), 10036d3d, 10036e18, 100370db (what reads one) | Keep libjpeg's `error_exit`, which ends the program: with a damaged JPEG, or when the surface can't be locked for writing | seen (`make difftest`) for the lock, code |

@@ -108,7 +108,7 @@ that isn't at a file's end or at static initialisers (the evidence column of
 | 005bf795–005db37c | `Empire Earth\UI Events\` | 111.0 | dir | 2 files, 1.4 |
 | 005db37c–00628a0f | `Empire Earth\Units\` | 309.6 | dir | 3 files, 49.1 |
 | 00628a0f–00628fd6 | `RTS Engine\Units\` | 1.4 | dir | 1 files, 1.4 |
-| 00628fd6–0064a394 | UI controls and events (EEUIB*, EEUIC*, EEUIEMG*) and EEHitPointUpgrader | 132.9 | group | 0 files, 0.0 |
+| 00628fd6–0064a394 | functions about units (`UnitFunctions.h`), EEHitPointUpgrader, UI controls and events (EEUIB*, EEUIC*, EEUIEMG*) | 132.9 | group | 0 files, 0.0 |
 | 0064a394–0064a6e3 | `Empire Earth\UI Events\` | 0.8 | dir | 1 files, 0.5 |
 | 0064a6e3–006634ff | `Empire Earth\User Interface Thread\` | 99.5 | dir | 7 files, 64.3 |
 | 006634ff–00665067 | area effects (EEAE*, EEAreaEffect) | 6.9 | group | 0 files, 0.0 |

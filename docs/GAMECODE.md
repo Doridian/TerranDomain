@@ -249,6 +249,63 @@ Then rename it in the header and everywhere, and say in the comment where
 the name is from. What a save writes, and in which order (`005e6c29`,
 [FORMATS.md](FORMATS.md)), gives types.
 
+### Searches over units
+
+`00628fd6` to `0063a412` is one file of free functions about units, about 140 of
+them, which everything else calls (`src/ee/UnitFunctions.h` lists them; what one
+of them is called in the original, only `EEUUGetIsUnitClassTargetable` tells).
+The library's sorts and trees for them follow, to `0063de5a`. They
+are the unit classes' tools: a class's script says what a unit is to do ("What a
+unit is to do", above), and these say to whom, where and whether.
+
+They look for units in four ways:
+
+| How | Who does it so |
+| --- | --- |
+| From one unit both ways along the list of all units, which is sorted from west to east (`RTSUnit::mLink`), until the difference in x alone is too much | whether an enemy is in sight (`0062f730`), who attacks this one or gathers from it (`0062fe01`), who waits for a resource (`00630e9c`) |
+| Through regions of 3 by 3 tiles, `EEMap::mUnitRegions` | all within a radius (`00635f39`, `00636262`), the search for a target |
+| Through the lists of the tiles themselves | what stands on some tiles (`0063646b`, `0063665f`), what is in the way of a building (`00629759`, `006297c1`) |
+| Through all of a player's units, or everybody's, with a functor (`EEUUUnitFunctor`, `00630944`, `00630913`) | the technologies that change the hit points of units that exist (`EEHitPointUpgrader`), and what `EEPlayer` does to all of its own |
+
+The other functors are what the caller of a search may say no with:
+`EEFOLocationScreenBase` to a tile (`00633277` tries so many at random),
+`EEFOFindNewTargetScreenBase` to a unit. Of the first there is one for a continent
+and an area for ways, of the second one for what is nearer than the old target
+and one for what is near it.
+
+What of it a player sees:
+
+- **Whom a unit attacks by itself.** `EEUnitClass::FUN_0061ac11` asks `0062ebd2`
+  for a target around the unit's tile, or `0062ebee` around the place that it
+  guards. Those that can't attack never look, and neither does one in whose
+  regions around it no other player has anything (`EEInfluenceTable`). The square
+  they look in is as large as the greater of the unit's range and its line of sight.
+  Which of those in it is taken, is decided in `0063969a` and `00639d7d`, not
+  written yet.
+- **What can be attacked at all**: `00631b64` says whether the player sees a
+  unit, by the tiles under it, any one of them for a building; one that hides is seen only by
+  who isn't its enemy. `EEUUGetIsUnitClassTargetable` rules out projectiles, and
+  seven classes by their numbers; `006319bc` leaves two more to buildings and the
+  computer player.
+- **Where a shot goes.** `0062c963` aims at where the target will be: the way
+  that it has left at its speed, against the projectile's. `0062cbb3` finds the
+  angle for a projectile that falls; there are two, and the higher is taken by
+  classes that shoot high (`mShootsHigh`), and by others only in one animation.
+- **What a citizen brings**: `0062f4d3`. Up to its limit, each unit in a settlement or
+  town centre adds a share to wood, stone, gold and iron that was
+  gathered less than about four and a half tiles away (the square is 20), and
+  those in a granary to the food of farms. What is over a settlement's limit counts
+  by the town centre's, and the rest by the capitol's.
+- **Whether a building may stand somewhere**: `0062e5d2` says of each unit there
+  that it's in nobody's way (0), will move (1) or is in the way (2), and
+  `0062e940` asks for every tile.
+- **Who builds a wall**: `00629859` gives the first of the group one end and the
+  last the other, and spreads the others between. Then the outer two go on inwards
+  and the others to and fro around their places, until every part has somebody.
+- **A unit that becomes another** (`0062f192`, for upgrades and those that change
+  sides) keeps its share of the hit points, at least 1, its orders and its place
+  in the saved groups.
+
 ### Area effects
 
 `EEAEManager` has the rows of `dbareaeffect` as `EEAreaEffectTemplate`s and makes an
@@ -1093,6 +1150,14 @@ Besides what DECOMPILING.md lists:
   from the stack: a named local, `U2DPoint<S32> tile(x, y); from = tile;`. An
   unnamed one is copied through the pointer that comes back.
 - **A local that doesn't move into a dead parameter's place** is an array.
+- **`for (U32 i = 0, count = v.size(); i < count && !isDone; i++)`** compares the
+  vector's first with 0 and leaves at once, `je out ... sar; je out`. With `count` in
+  a statement of its own there's a jump over a zero, and then a test.
+- **`push 1; pop eax` for true** is `return a && b;`, `mov al, 1` is
+  `if (a && b) return true; return false;`.
+- **`fld a; fimul b`** is a float from an inline getter times an integer: `GetA() * b`.
+  With the field itself, it's `fild b; fmul a`.
+- **A push from a register** where ours pushes from memory is an inline getter, too.
 - **`fld a; fcompp` instead of `fcomp a`**, or a value that is loaded before
   other arguments are pushed: an inline getter.
 - **`and al, 20h; cmp al, 20h`**: a bit-field compared with `== true`.
