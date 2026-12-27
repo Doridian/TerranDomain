@@ -103,7 +103,7 @@ void EEUGLoadContainer::FUN_006283f8(EEComplexUnit *unit, GE3DPoint &location)
         } else if (transport != NULL) {
             transport->FUN_0060a00f(unit, mContainer, middle, location);
         } else {
-            FUN_0062c315(unit, mContainer, true, 0, 0, tiles);
+            FUN_0062c315(unit, mContainer, 1, false, false, tiles);
             if (!FUN_0062c697(tiles, unit, mContainer, false, location))
                 location = middle;
         }

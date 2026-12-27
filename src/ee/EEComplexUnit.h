@@ -534,6 +534,11 @@ public:
     U32 FUN_0049290c() const { return mBuildingQueue.size(); }
     S32 GetQueued(U32 index) const { return mBuildingQueue[index]; }    // (our name)
     S32 GetUnknown25c() const { return mUnknown25c; }
+    void SetUnknown338(bool unknown338)                             // (our name)
+    {
+        if (mUnknown338 != unknown338)
+            mUnknown338 = unknown338;
+    }
     void SetUnknown341(bool unknown341)
     {
         if (mUnknown341 != unknown341)

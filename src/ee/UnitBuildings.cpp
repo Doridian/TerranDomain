@@ -194,7 +194,7 @@ bool FUN_0062e8d7(EEUnit *unit, U32 unitClass, S32 x, S32 y, S32 width, S32 heig
 
     for (S32 atX = x; atX < x + width && result; atX++) {
         for (S32 atY = y; atY < y + height && result; atY++)
-            result = FUN_00638d2a(unit != NULL ? unit->GetPlayer() : NULL, unitClass, atX, atY, NULL, isForGood);
+            result = FUN_00638d2a(unit != NULL ? unit->GetPlayer() : NULL, unitClass, atX, atY, false, isForGood);
     }
     return result;
 }
@@ -205,7 +205,7 @@ bool FUN_0062e940(EEPlayer *player, U32 unitClass, S32 x, S32 y, S32 width, S32 
 
     for (S32 atX = x; atX < x + width && result; atX++) {
         for (S32 atY = y; atY < y + height && result; atY++)
-            result = FUN_00638d2a(player, unitClass, atX, atY, NULL, isForGood);
+            result = FUN_00638d2a(player, unitClass, atX, atY, false, isForGood);
     }
     return result;
 }

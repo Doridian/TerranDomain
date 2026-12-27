@@ -68,7 +68,7 @@
 004120ab	func	?push_back@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAEXABV?$U2DPoint@J@@@Z	EECPIntelligence.cpp's functions call this instance
 004120d7	func	?FUN_004120d7@?$U2DPoint@J@@QBEMABV1@@Z	only its address; what 00415b36 of U2DPolygon<long> calls
 0041210d	func	?FUN_0041210d@?$U2DPoint@J@@QBEMABV1@@Z	only its address; what 00415b36 of U2DPolygon<long> calls
-00412137	func	?insert@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAE?AV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@V32@ABV?$U2DPoint@J@@@Z	the instance that 00630c57 calls
+00412137	func	?insert@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAE?AV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@V32@ABV?$U2DPoint@J@@@Z	the instance that 00630c57 calls; the same code as ?insert@?$vector@VGE2DPoint@@V?$allocator@VGE2DPoint@@@std@@@std@@QAE?AV?$vector_iterator@VGE2DPoint@@PAV1@AAV1@@2@V32@ABVGE2DPoint@@@Z, which the linker folds
 00412187	func	?FUN_00412187@?$U2DPolygon@J@@QBEKXZ	only its address; what is called on U2DPolygon<long>, whose vtable is in the RTTI; the same code as U2DPolygon<long>::GetPointCount, which the linker folds
 0041221f	func	EEAIAStarBoundedPathGoal::FUN_0041cbfb	the same as EEAIAStarPathfindingGoal's 0041cbfb, which the search calls by the kind of its goal
 0041224d	func	EEAIAStarBoundedPathGoal::FUN_0041d5dd	slot 1 of its second vtable 00825bf8, as 0041d5dd is of the base's 00826050
@@ -1460,9 +1460,14 @@
 00628828	func	??0EEUGUnloadTransport@@QAE@_N@Z	called for the kind by the factory 0062841c; stores the class's vtable (classes.tsv)
 006288a2	func	??0EEWheel@@QAE@PAVGEModel@@@Z	stores the class's vtable (classes.tsv), from a part of a model
 006288e7	func	??0EEWheel@@QAE@ABV0@@Z	stores the class's vtable (classes.tsv), from another
+00628fea	func	??RTileNearUnit@@QBE_NABV?$U2DPoint@J@@0@Z	compares two tiles for std::sort (0063b14a and on) by how far they are from the unit it holds (0060a845)
+00629038	func	??RPlaceNearUnit@@QBE_NABVGE2DPoint@@0@Z	the same with two points of floats (005ffec0), for the sort of 0063234d
+00629086	func	??RTileInArea@@QBE_NABV?$U2DPoint@J@@0@Z	compares two tiles for the std::stable_sort of 0063286b: whether only the first is in the path area it holds
+006290d7	func	??RTileNearTile@@QBE_NABV?$U2DPoint@J@@0@Z	compares two tiles for the std::sort of 0062c443 by their distance from the tile it holds (00409914)
 0062ea64	func	??0Class_0062ea64@@QAE@PAVEEComplexUnit@@JJM@Z	0062e99d makes one on the stack and searches with it; the class has no RTTI
 00631a09	func	?EEUUGetIsUnitClassTargetable@@YA_NPAVEEUnitClass@@@Z	the condition of the check 008b29b0 names it, which 0060b544 makes with it
 0063600b	func	??0IsNearPlace@@QAE@ABVGE3DPoint@@M@Z	our name for the test that 00635f39 makes for 0063a57f
+0063a1ac	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVEEFOFindNewTargetScreenBase@@_N@Z	the template of 00488b73 with a screen's virtual function for a test: 00630013 calls it
 0063a57f	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsNearPlace@@_N@Z	the template of 00488b73 with another test: 00635f39 calls it
 0063a71d	func	??RIsNearPlace@@QBE_NPAVEEComplexUnit@@@Z	the test, which 0063a57f calls
 0063b674	func	?sort@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@@Z	the instance that FUN_0063aad2 calls
@@ -1479,6 +1484,8 @@
 0063d913	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@PAPAVEEComplexUnit@@@Z	the instance that std::pop_heap calls
 0063d99a	func	?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UUnitIDMore@@@Z	the instance that std::AdjustHeap calls
 0063d9d9	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@00PAVEEComplexUnit@@UUnitIDMore@@PAH@Z	the instance that std::PopHeap calls
+0063db6e	func	?push_back@?$vector@VGE2DPoint@@V?$allocator@VGE2DPoint@@@std@@@std@@QAEXABVGE2DPoint@@@Z	0063234d calls this instance
+0063db9a	func	?insert@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAEXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@IABV?$U2DPoint@J@@@Z	00412137 calls this instance; the same code as ?insert@?$vector@VGE2DPoint@@V?$allocator@VGE2DPoint@@@std@@@std@@QAEXV?$vector_iterator@VGE2DPoint@@PAV1@AAV1@@2@IABVGE2DPoint@@@Z, which the linker folds
 0063eaa8	func	?DrawBackground@EEUIBGenericBackground@@UAEJABVGERectangle@@@Z	in the vtable of EEUIBGenericBackground (RTTI), in the slot of this function's in UIBackground
 0063efec	func	?Open@EEUIBGenericBackground@@UAEXXZ	in the vtable of EEUIBGenericBackground (RTTI), in the slot of this function's in UIBackground
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments

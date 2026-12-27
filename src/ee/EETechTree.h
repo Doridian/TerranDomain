@@ -281,6 +281,11 @@ public:
         S32 epoch = TechEpoch(id);
         return (U32)epoch < kEpochCount ? mEpochs[epoch].FUN_005bdfc1(id) : NULL;
     }
+    S32 GetKindOf(S32 id)                           // kTechWall and so on, -1 without (our name)
+    {
+        EETechTreeNode *node = FUN_004019a1(id);
+        return node != NULL ? node->mData->mKind : -1;
+    }
     EETechTreeEpoch *GetEpoch(S32 epoch)            // NULL without (our name)
     {
         return epoch >= 0 && epoch < kEpochCount ? &mEpochs[epoch] : NULL;

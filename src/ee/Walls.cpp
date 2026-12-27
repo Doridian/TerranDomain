@@ -1,0 +1,250 @@
+#define U2DPOINT_INLINE     // the inline constructor of U2DPoint
+// Walls (UnitFunctions.h): which parts stand in a row with one, and the tiles
+// of one that is planned from place to place.
+#include "UnitFunctions.h"
+#include "../lle/GEModel.h"
+#include "../lle/UMath.h"
+#include "EEComplexUnit.h"
+#include "EEMap.h"
+#include "EEPlayer.h"
+#include "EEUnitClass.h"
+#include "EEWorld.h"
+
+#include <vector>
+
+// What stands of a class and a player's on a tile; what isn't whole only counts
+// if it's in the ground's place
+EEUnit *FUN_006364f6(const U2DPoint<S32> &tile, RTSPlayer *player, U32 unitClass)
+{
+    EEUnit *unit = NULL;
+    bool isFound = false;
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+
+    if (map != NULL) {
+        RTSTile *there = map->GetTile(tile.GetX(), tile.GetY());
+
+        if (there != NULL) {
+            for (RTSTUnitList *at = there->mFirstUnit; at != NULL && !isFound; at = at->mNext) {
+                unit = (EEUnit *)at->mUnit;
+                if (unit != NULL && (unit->mHitPoints > 0 || unit->mClass->mUnknown619) && unit->mPlayer == player
+                    && unit->mClass->mIndex == unitClass)
+                    isFound = true;
+                else
+                    isFound = false;
+            }
+        }
+    }
+    return isFound ? unit : NULL;
+}
+
+// From one tile over the next goes on as long as there's one of the class
+void FUN_00635753(const U2DPoint<S32> &from, const U2DPoint<S32> &over, RTSPlayer *player, U32 unitClass,
+                  std::vector<U2DPoint<S32> > &walls)
+{
+    S32 dx = over.GetX() - from.GetX();
+    S32 dy = over.GetY() - from.GetY();
+    U2DPoint<S32> tile(over.GetX() + dx, over.GetY() + dy);
+
+    while (FUN_006364f6(tile, player, unitClass) != NULL) {
+        walls.insert(walls.begin(), tile);
+        tile.SetX(tile.GetX() + dx);
+        tile.SetY(tile.GetY() + dy);
+    }
+}
+
+S32 FUN_00636582(std::vector<U2DPoint<S32> > &tiles, RTSPlayer *player, U32 unitClass, std::vector<EEUnit *> &units)
+{
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
+    S32 count = 0;
+
+    if (map != NULL) {
+        for (U32 i = 0; i < tiles.size(); i++) {
+            RTSTile *tile = map->GetTile(tiles[i].GetX(), tiles[i].GetY());
+
+            if (tile != NULL) {
+                for (RTSTUnitList *at = tile->mFirstUnit; at != NULL; at = at->mNext) {
+                    EEUnit *unit = (EEUnit *)at->mUnit;
+
+                    if (unit != NULL && unit->mClass->mIndex == unitClass && unit->mPlayer == player) {
+                        units.push_back(unit);
+                        count++;
+                    }
+                }
+            }
+        }
+    }
+    return count;
+}
+
+// Of a tile alone the row is told by what stands beside it: by one or by two,
+// the way from each to the other. More are no row.
+S32 FUN_00631d51(std::vector<U2DPoint<S32> > &tiles, RTSPlayer *player, EEUnitClass *unitClass, std::vector<U2DPoint<S32> > &walls)
+{
+    std::vector<U2DPoint<S32> > sides;
+    std::vector<U2DPoint<S32> > corners;
+    std::vector<U2DPoint<S32> > after;
+    std::vector<EEUnit *> units;
+    U2DPoint<S32> from(0, 0);
+    U2DPoint<S32> over(0, 0);
+    S32 first;
+
+    if (tiles.size() >= 2) {
+        from = tiles[1];
+        over = tiles[0];
+        FUN_00635753(from, over, player, unitClass->mIndex, walls);
+        first = walls.size();
+        walls.insert(walls.end(), tiles.begin(), tiles.end());
+        from = tiles[tiles.size() - 2];
+        over = tiles[tiles.size() - 1];
+        FUN_00635753(from, over, player, unitClass->mIndex, after);
+        walls.insert(walls.end(), after.rbegin(), after.rend());
+    } else {
+        FUN_00630c3b(tiles[0].GetX(), tiles[0].GetY(), 1, sides);
+        FUN_00631425(false, tiles[0].GetX(), tiles[0].GetY(), 1, corners);
+        sides.insert(sides.begin(), corners.begin(), corners.end());
+        FUN_00636582(sides, player, unitClass->mIndex, units);
+        if (units.size() == 2) {
+            from = tiles[0];
+            over.SetX(units[0]->mTileX);
+            over.SetY(units[0]->mTileY);
+            FUN_00635753(from, over, player, unitClass->mIndex, walls);
+            walls.push_back(over);
+            walls.push_back(from);
+            S32 y = units[1]->mTileY;
+            walls.push_back(U2DPoint<S32>(units[1]->mTileX, y));
+            from = tiles[0];
+            over.SetX(units[1]->mTileX);
+            over.SetY(units[1]->mTileY);
+            FUN_00635753(from, over, player, unitClass->mIndex, after);
+            walls.insert(walls.end(), after.rbegin(), after.rend());
+        } else if (units.size() == 1) {
+            from = tiles[0];
+            over.SetX(units[0]->mTileX);
+            over.SetY(units[0]->mTileY);
+            FUN_00635753(from, over, player, unitClass->mIndex, walls);
+            walls.push_back(over);
+            walls.push_back(from);
+        } else {
+            walls.insert(walls.end(), tiles.begin(), tiles.end());
+        }
+        first = 0;
+    }
+    return first;
+}
+
+void FUN_006357bf(const GE2DPoint &from, const GE2DPoint &to, std::vector<U2DPoint<S32> > &tiles)
+{
+    U2DPoint<S32> first(from);
+    U2DPoint<S32> last(to);
+
+    FUN_0063580c(first, last, tiles);
+}
+
+void FUN_0063580c(const U2DPoint<S32> &from, const U2DPoint<S32> &to, std::vector<U2DPoint<S32> > &tiles)
+{
+    tiles.clear();
+    if (from.GetX() == to.GetX() && from.GetY() == to.GetY()) {
+        tiles.push_back(from);
+    } else {
+        FUN_0063379d(from.GetX(), from.GetY(), to.GetX(), to.GetY(), tiles, true, true);
+        FUN_0062f9e9(tiles);
+        FUN_00637a43(tiles);
+    }
+}
+
+// Takes out what only fills a corner on the way down to the right
+void FUN_0062f9e9(std::vector<U2DPoint<S32> > &tiles)
+{
+    S32 nextX = 0;
+    S32 nextY = 0;
+    U32 count = tiles.size();
+    S32 x = tiles[count - 1].GetX();
+    S32 y = tiles[count - 1].GetY();
+
+    if (count > 1) {
+        nextX = tiles[count - 2].GetX();
+        nextY = tiles[count - 2].GetY();
+    }
+    for (S32 i = count - 3; i >= 0; i--) {
+        if (i < (S32)count) {
+            S32 thatX = tiles[i].GetX();
+            S32 thatY = tiles[i].GetY();
+
+            if (x - thatX == 1 && y - thatY == 1) {
+                tiles.erase(tiles.begin() + i + 1);
+                count = tiles.size();
+            } else {
+                x = nextX;
+                y = nextY;
+            }
+            nextX = thatX;
+            nextY = thatY;
+        }
+    }
+}
+
+// Parts with three or more beside them get their post
+void FUN_0062e73b(std::vector<EEComplexUnit *> &walls, std::vector<U2DPoint<S32> > &tiles, EEPlayer *player, EEMap *map)
+{
+    for (U32 i = 0; i < walls.size(); i++) {
+        EEComplexUnit *wall = walls[i];
+        U32 wallX = wall->mTileX;
+        U32 wallY = wall->mTileY;
+        U32 count = 0;
+
+        for (U32 x = wallX - 1; x <= wallX + 1; x++) {
+            for (U32 y = wallY - 1; y <= wallY + 1; y++) {
+                if (x == wallX && y == wallY)
+                    continue;
+                RTSTile *tile = map->FUN_004039ac(x, y);
+
+                if (tile != NULL) {
+                    RTSTUnitList *at = tile->mFirstUnit;
+
+                    if (at != NULL) {
+                        EEUnit *unit = (EEUnit *)at->mUnit;     // the original only looks at the first
+
+                        for (; at != NULL; at = at->mNext)
+                            if (unit != NULL && unit->mPlayer == player && unit->mHitPoints > 0 && unit->mClass->mIsInSet9)
+                                count++;
+                    }
+                }
+            }
+        }
+        for (S32 j = tiles.size() - 1; j >= 0; j--) {
+            // unsigned, so only those to the right and above are near
+            float dx = (float)(tiles[j].GetX() - wallX);
+            float dy = (float)(tiles[j].GetY() - wallY);
+
+            if (UMAbs(dx) <= 1.0f && UMAbs(dy) <= 1.0f)
+                count++;
+        }
+        if (count >= 3) {
+            GETransformation location;
+
+            wall->FUN_005efd6d(11, -1, false);
+            location = wall->mModel.GetLocation();
+            location.SetOrientationYPR(0.0f, 0.0f, 0.0f);
+            wall->FUN_005f043b(location, true);
+        }
+    }
+}
+
+void FUN_00637a43(std::vector<U2DPoint<S32> > &tiles)
+{
+    S32 lastX = 1000;
+    S32 lastY = 1000;
+
+    for (U32 i = 0; i < tiles.size(); i++) {
+        S32 x = tiles[i].GetX();
+        S32 y = tiles[i].GetY();
+
+        if (lastX == x && lastY == y) {
+            tiles.erase(tiles.begin() + i);
+            i--;
+        } else {
+            lastX = x;
+            lastY = y;
+        }
+    }
+}

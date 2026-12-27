@@ -144,7 +144,7 @@ bool EEUGGather::FUN_0060fa29(EEComplexUnit *unit)
         U2DPoint<S32> tile;
         tile.SetXY(unit->mTileX, unit->mTileY);
         if (std::find(tiles.begin(), tiles.end(), tile) != tiles.end())
-            result = FUN_0062bfca(unit, unit->GetClass(), unit->mTileX, unit->mTileY, true, unit->mTileX, unit->mTileY, true,
+            result = FUN_0062bfca(unit, unit->GetClass(), unit->mTileX, unit->mTileY, 1, unit->mTileX, unit->mTileY, true,
                                   &location);
     }
     return result;
@@ -277,7 +277,7 @@ bool EEUGGather::FUN_0060fe7e(EEComplexUnit *unit)
         if (result == true) {
             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles.back());
             if (tile != NULL &&
-                FUN_0062bfca(unit, unit->GetClass(), tiles.back().GetX(), tiles.back().GetY(), true, tiles.back().GetX(),
+                FUN_0062bfca(unit, unit->GetClass(), tiles.back().GetX(), tiles.back().GetY(), 1, tiles.back().GetX(),
                              tiles.back().GetY(), true, &location)) {
                 mWaitingArea = location;
                 mWaitingArea.SetZ(tile->GetHeight());
@@ -293,7 +293,7 @@ bool EEUGGather::FUN_0060fe7e(EEComplexUnit *unit)
         for (U32 i = 0; i < others.size() && !result; i++) {
             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(others[i].GetX(), others[i].GetY());
             if (tile != NULL &&
-                FUN_0062bfca(unit, unit->GetClass(), others[i].GetX(), others[i].GetY(), true, others[i].GetX(),
+                FUN_0062bfca(unit, unit->GetClass(), others[i].GetX(), others[i].GetY(), 1, others[i].GetX(),
                              others[i].GetY(), true, &location)) {
                 mWaitingArea = location;
                 mWaitingArea.SetZ(tile->GetHeight());

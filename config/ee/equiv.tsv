@@ -620,6 +620,9 @@
 0062462b	EEUnitClass::FUN_0062462b	tested	registers
 00624df8	EEUnitClass::FUN_00624df8	tested	registers and stack slots, and vector's operator[] called where ours has it inline; every call, test and store is there in the same order
 00625a31	EEUnitClass::FUN_00625a31	tested	inlining: the original calls vector's begin() and operator+, and with it other registers
+00628fea	TileNearUnit::operator()	tested	compiled without optimising: the original has 64 bytes of locals more, which nothing uses
+00629038	PlaceNearUnit::operator()	tested	as 00628fea; ours has 005ffec0 inline
+006290d7	TileNearTile::operator()	tested	compiled without optimising: the original has 32 bytes of locals more, which nothing uses
 0062c8a6	FUN_0062c8a6	tested	inlining: the original calls the iterator's operator+ in the loop, ours reads the vector
 00465185	EECPBuildManager::FUN_00465185	tested	the product of the two reaches is fld, fld, fmulp in the original and fld, fmul with memory in ours; the rest is the same
 0046569c	EECPBuildManager::FUN_0046569c	emulated	scheduling: the push of the unit's class number and the load of the unit manager are the other way round before one call
@@ -860,20 +863,34 @@
 00629111	EEFOLocationScreenEnsureContinentAndPathOverlay::FUN_00629111	emulated	order: the two results are the other way round, and so are the jumps to them
 00629829	FUN_00629829	emulated	the original walks with a pointer and an index, ours with an index alone
 00629859	FUN_00629859	tested	registers: the count of units is in ebx in the original, in edi in ours; two of the vectors' accesses are inline in ours
+0062a886	FUN_0062a886	tested	the original has the code of every case for itself, ours puts those together that do the same
+0062bfca	FUN_0062bfca	tested	the size's limit is a register in the original; access to the units is inline in ours
+0062c443	FUN_0062c443	tested	which registers hold the square's corner and the vector
+0062c5c3	FUN_0062c5c3	emulated	the original calls the iterator's + for three of the five rows, ours is all inline
+0062c697	FUN_0062c697	tested	the original keeps the result in a register and loads the unit again; ours the other way round
+0062c7c8	FUN_0062c7c8	tested	the test for the map's edge (00492878) is inline in ours
 0062c963	FUN_0062c963	emulated	the locals have one place less on the stack, and the operands of additions and multiplications are the other way round
 0062cbb3	FUN_0062cbb3	emulated	the operands of a multiplication are the other way round, and what it multiplies is loaded in another order
+0062cd76	FUN_0062cd76	tested	which registers hold the unit and the target; the loop over the parts is turned round
+0062cf6a	FUN_0062cf6a	tested	the square of the reach is computed from one sum, and the two places from the unit's directly
 0062e5d2	FUN_0062e5d2	emulated	jumps: two of them go straight to where the original gets after asking again what it knows already
+0062e73b	FUN_0062e73b	tested	an access to the walls is a call in the original, inline in ours; its floats are loaded once
 0062ea64	Class_0062ea64::Class_0062ea64	tested	order: y is stored one instruction later
 0062ebee	FUN_0062ebee	emulated	the operands of a multiplication are the other way round, and the table of the influence is loaded an instruction later
+0062ef8a	FUN_0062ef8a	tested	only a register: the technology's number is loaded before it's pushed
 0062f192	FUN_0062f192	emulated	the order of two registers in an address
 0062f4d3	FUN_0062f4d3	emulated	EEGameVariant::Get is inline in the original; registers; what follows the sums of the two kinds of storage is once in the original, twice in ours
 0062fc5f	FUN_0062fc5f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours; a point is copied once less
+00630013	FUN_00630013	tested	the area's corners are computed in another order; the last access to the vector is a call
 00630a9e	FUN_00630a9e	emulated	registers: a class's upgrade is in ebx in the original, on the stack in ours
 00630c57	FUN_00630c57	emulated	order: a register is copied earlier, and the last column is counted from another register
 0063133a	FUN_0063133a	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours, and the number of units is in a register
 006311a8	FUN_006311a8	emulated	the next part is asked for with its address in a register in the original, by its value in ours
 00631444	FUN_00631444	emulated	order: a comparison stands before the branch it belongs to in the original, after it in ours
 00631b64	FUN_00631b64	emulated	jumps and registers: whether it is hidden is a value that is tested in the original, jumps in ours; same calls and tests in the same order
+0063234d	FUN_0063234d	tested	the library's calls are inline in ours, the sums in another order
+0063286b	FUN_0063286b	tested	one address is computed before the tests of the class in the original, and an empty vector is told by another instruction
+00632a8b	FUN_00632a8b	tested	the library's calls are inline in ours; the loops over a wall's parts load less
 00633338	FUN_00633338	tested	registers and the locals' places: the length of a side is computed twice in the original
 00633413	FUN_00633413	emulated	a coordinate goes over the stack before it is converted in ours
 006335d6	FUN_006335d6	emulated	the operands of two multiplications are the other way round
@@ -881,11 +898,19 @@
 00635288	FUN_00635288	emulated	order: the squares of the two differences are computed in the other order, their sum is the same
 00635629	FUN_00635629	emulated	order: two registers are saved after the types of a dynamic_cast are pushed
 00636262	FUN_00636262	emulated	registers and the locals' places; the search in the regions is inline in ours in part
+00636582	FUN_00636582	tested	two accesses to the tiles are calls in the original, inline in ours
 0063665f	FUN_0063665f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours
+006368f4	FUN_006368f4	tested	the corners of the regions' rectangle are made by calls in the original, inline in ours
 00636c96	FUN_00636c96	emulated	jumps: the end is there twice in ours
+006377b0	FUN_006377b0	tested	as 006368f4
+00637f5a	FUN_00637f5a	tested	an unused address, and one access to the weapon's points inline in ours
 00638c1b	FUN_00638c1b	emulated	the hit points stay on the FPU's stack once more, and a number goes over the stack once less
+00638d96	FUN_00638d96	tested	one block, for ground that isn't flat, stands before the next in the original, behind it in ours
+00638fb3	FUN_00638fb3	tested	as 00638d96; and the editor's page of units is asked for with a call
+006391b8	FUN_006391b8	tested	an access to a region's units has a call less in ours
 0063969a	FUN_0063969a	tested	inlining: the unit's region is made by a call, and the differences to it are kept in other places
 00639d7d	FUN_00639d7d	tested	inlining: the unit's region is made by a call, and the differences to it are kept in other places
+0063a1ac	FUN_00488b73	emulated	as 00488b73: the units are counted in another register
 0063aad2	FUN_0063aad2	tested	inlining: the end of the vector is asked for by a call in the original
 0063dad6	EEInfluenceTable::FUN_0063dad6	emulated	the corner is copied once more in the original, and the four divisions stand in another order
 0051a61e	EEAmbientSoundManager::EEAmbientSoundManager	tested	the order of three stores

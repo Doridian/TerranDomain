@@ -7,6 +7,8 @@
 #include "Watch.h"
 
 #include "../../src/ee/DbAIUnitTargeting.h"
+#include "../../src/ee/EEFOFindNewTarget.h"
+#include "../../src/ee/EETechTree.h"
 #include "../../src/ee/EEUGAttackUnit.h"
 #include "../../src/ee/RTSRegionTable.h"
 #include "../../src/ee/TargetSearch.h"
@@ -138,7 +140,7 @@ static void MakeSearch(Test &t)
     Replace(t, "FUN_00631b64", (void *)IsSeen);
     Replace(t, "FUN_0062d65d", (void *)CanConvert);
     Replace(t, "FUN_0062d696", (void *)HasWay);
-    Replace(0x637f5a, (void *)IsBetween);
+    Replace(t, "FUN_00637f5a", (void *)IsBetween);
     Replace(t, "EEComplexUnit::FUN_005e8651", (void *)CantReach);
     Replace(t, "EEComplexUnit::FUN_005ec9bb", (void *)WasOutOfReach);
     Replace(t, "Class_00917de0::FUN_004d5f2c", (void *)Damage);
@@ -340,5 +342,96 @@ DIFFTEST(TargetsByDistance, "FUN_00639d7d")
         t.Put((U32)units.size());
         PutSearch(t, search);
         search.mLarge.~vector();
+    }
+}
+
+static TechData_005bd8cf *sTechData[2];
+static Made<EETechTreeNode> sTechNodes[2];
+
+static EETechTreeNode *__fastcall Technology(EETechTree *, void *, S32 id)
+{
+    sTest->Put(id);
+    return id == 0 ? NULL : (EETechTreeNode *)sTechNodes[id - 1];
+}
+
+static void __cdecl TakeTarget(EEComplexUnit *unit, EEUGAttackUnit *goal, EEComplexUnit *target)
+{
+    NoteUnits("take", unit, target);
+    sTest->Put(goal == unit->mUnknown1ec);
+}
+
+static void MakeNewTargets(Test &t)
+{
+    MakeSearch(t);
+    Replace(t, "EETechTree::FUN_004019a1", (void *)Technology);
+    Replace(t, "FUN_0062cd12", (void *)TakeTarget);
+    for (S32 i = 0; i < 2; i++) {
+        sTechData[i] = new TechData_005bd8cf;
+        sTechNodes[i]->mData = sTechData[i];
+    }
+}
+
+static void PlaceTargets(Test &t, RTSRegion<EEComplexUnit *> *regions)
+{
+    PlaceUnits(t, regions);
+    sTechData[0]->mKind = kTechWall;
+    sTechData[1]->mKind = kTechUnitUpgrade;
+    for (S32 i = 0; i < kThings; i++) {
+        sClasses[i]->mTech = t.Random(0, 2);
+        new (&sClasses[i]->mName) UString("target");            // for the log
+        sPlayers[i / 2]->mTechTree = (EETechTree *)(EETechTreeNode *)sTechNodes[0];           // any will do
+        sAttacks[i].Clear();
+        *(void **)(EEUGAttackUnit *)sAttacks[i] = Original("EEUGAttackUnit::vftable");
+        sAttacks[i]->mTargetUnit = sThings[t.Random(0, kThings - 1)];
+        sThings[i]->mUnknown1ec = sAttacks[i];
+        ((U32 *)(EEComplexUnit *)sThings[i])[0xb0 / 4] = t.OneIn(2) ? 3 : 0;
+    }
+}
+
+DIFFTEST(NewTarget, "FUN_00630013")
+{
+    bool (*find)(EEFOFindNewTargetScreenBase &, EEUnitGoal *, EEComplexUnit *, const U2DPoint<S32> &, S32, bool, bool);
+    t.Function(find);
+    MakeNewTargets(t);
+    while (t.Case(10000)) {
+        RTSRegion<EEComplexUnit *> regions[kRegions];
+        void *screen[3];
+
+        PlaceTargets(t, regions);
+        screen[0] = Original("EEFOFindNewTargetNearOldTarget::vftable");
+        screen[1] = (EEComplexUnit *)sThings[t.Random(1, kThings - 1)];
+        *(float *)&screen[2] = t.OneIn(2) ? 200.0f : 25.0f;
+        t.Put(find(*(EEFOFindNewTargetScreenBase *)screen, (EEUGAttackUnit *)sAttacks[0], sThings[0], U2DPoint<S32>(t.Random(0, 8), t.Random(0, 8)),
+                   t.Random(1, 5), t.OneIn(2), t.OneIn(2)));
+    }
+}
+
+// Targets by themselves, walls of three to five parts and gates
+DIFFTEST(TargetGivenUp, "FUN_0062cd76")
+{
+    void (*giveUp)(EEComplexUnit *, EEComplexUnit *);
+    static Virtuals gateTable;
+    t.Function(giveUp);
+    MakeNewTargets(t);
+    gateTable.Copy("EEUCGate::vftable", 80);
+    gateTable.Set(22, (void *)IsPassable);
+    gateTable.Set(26, (void *)CanBeHurt);
+    while (t.Case(10000)) {
+        RTSRegion<EEComplexUnit *> regions[kRegions];
+        S32 count = t.OneIn(3) ? 0 : t.Random(3, 5);
+        S32 target = t.Random(1, 5);
+
+        PlaceTargets(t, regions);
+        for (S32 i = 0; i < count; i++) {
+            EEComplexUnit *part = sThings[(target + i) % 5 + 1];
+            part->mUnknown1cc = i == 0 ? NULL : (EEComplexUnit *)sThings[(target + i - 1) % 5 + 1];
+            part->mUnknown1d0 = i == count - 1 ? NULL : (EEComplexUnit *)sThings[(target + i + 1) % 5 + 1];
+        }
+        EEComplexUnit *unit = sThings[count == 0 ? target : (target + t.Random(0, count - 1)) % 5 + 1];
+        if (t.OneIn(2)) {
+            unit->mClass->mClassType = kClassGate;
+            gateTable.Give(unit->mClass);
+        }
+        giveUp(sThings[0], unit);
     }
 }

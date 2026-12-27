@@ -655,3 +655,42 @@ bool FUN_00637c09(S32 x, S32 y, float height, EEUnit **other, bool isRough)
     *other = found;
     return result;
 }
+
+S32 FUN_0063603b(const GE3DPoint &location, float radius, std::vector<EEComplexUnit *> &units)
+{
+    GE2DPoint middle(location.GetX(), location.GetY());
+    GE2DPoint place(0.0f, 0.0f);
+    std::vector<U2DPoint<S32> > tiles;
+    float furthest = radius * radius;
+
+    units.clear();
+    FUN_00635288(location, radius, tiles);
+    FUN_00635861(tiles, units);
+    for (std::vector<EEComplexUnit *>::iterator unit = units.begin(); unit != units.end();) {
+        EEUnit *that = *unit;
+
+        EEComplexUnit *complexUnit = that->mComplexUnit;
+
+        if (complexUnit == NULL) {
+            place.SetX(that->mTileX + 0.5f);
+            place.SetY(that->mTileY + 0.5f);
+        } else {
+            place.SetX(complexUnit->mModel.GetLocation().GetX());
+            place.SetY(complexUnit->mModel.GetLocation().GetY());
+        }
+        if (place.DistanceToSquared(middle) <= furthest)
+            ++unit;
+        else
+            unit = units.erase(unit);
+    }
+    return units.size();
+}
+
+S32 FUN_00636417(S32 x, S32 y, std::vector<EEUnit *> &units)
+{
+    std::vector<U2DPoint<S32> > tiles;
+
+    units.clear();
+    tiles.push_back(U2DPoint<S32>(x, y));
+    return FUN_0063646b(tiles, units);
+}

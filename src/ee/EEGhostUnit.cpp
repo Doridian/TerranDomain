@@ -89,7 +89,7 @@ void EEGhostUnit::FUN_005f3e48()
             else
                 mHeights[i - left][j - bottom] = 0.0f;
             if (i != left && j != bottom && i != right && j != top) {
-                bool isFree = tile != NULL ? FUN_00638d4f(mPlayer, unitClass, location, i, j, 0, 0) : false;
+                bool isFree = tile != NULL ? FUN_00638d4f(mPlayer, unitClass, location, i, j, false, false) : false;
                 mIsFree[i - left - 1][j - bottom - 1] = isFree;
                 if (!isFree)
                     canBeThere = false;
@@ -167,7 +167,7 @@ void EEGhostUnit::FUN_005f4189()
                 RTSTile *tile = map->GetTile(i, j);
                 bool isFree;
                 if (tile != NULL) {
-                    isFree = FUN_00638d4f(mPlayer, unitClass, location, i, j, 0, 0);
+                    isFree = FUN_00638d4f(mPlayer, unitClass, location, i, j, false, false);
                     if (tile->mTerrainType != kTerrain1 && tile->mTerrainType != kTerrain10)
                         mHeights[i - left][j - bottom] = map->mTerrainMesh.GetZ(i, j);
                     else

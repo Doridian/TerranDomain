@@ -974,7 +974,7 @@ void EEMBuildUnit::Execute()
             U32 unitClass = player->GetTechTree()->FUN_004019a1(mTechnology)->mData->mObject;
             if ((!player->GetTechTree()->FUN_004019a1(kTechnology1074)->FUN_005befcb(unitClass) || player->mUnknownb18 == 0)
                 && player->FUN_0055574d(mTechnology, 32, 1, 1, 3, 0)
-                && FUN_00638d2a(player, unitClass, (S32)mPoint.GetX(), (S32)mPoint.GetY(), NULL, true)) {
+                && FUN_00638d2a(player, unitClass, (S32)mPoint.GetX(), (S32)mPoint.GetY(), false, true)) {
                 EEUnit *building = FUN_0062ef8a(player, unitClass, (S32)mPoint.GetX(), (S32)mPoint.GetY());
                 if (unitClass == kUnitClass34 || unitClass == kUnitClass2ba) {
                     do {

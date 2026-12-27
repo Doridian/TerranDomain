@@ -22,6 +22,7 @@
 ??A?$vector@PAVEECPAttackSubGroupUnit@@V?$allocator@PAVEECPAttackSubGroupUnit@@@std@@@std@@QAEAAPAVEECPAttackSubGroupUnit@@I@Z	-	inline in the original's EECPASGLand::FUN_00447dec, which calls begin() there
 ??A?$vector@PAVEEPlayer@@V?$allocator@PAVEEPlayer@@@std@@@std@@QAEAAPAVEEPlayer@@I@Z	-	inline in the original's EECPASGAirTransport::FUN_0045b1dc, which calls begin() there
 ??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	-	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
+??H?$reverse_vector_iterator@V?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@std@@V?$U2DPoint@J@@@std@@QBE?AV01@H@Z	-	inline in the original's vector<U2DPoint<long>>::InsertRange
 ??H?$vector_iterator@PAVGERasterizer@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z	-	inline in the original, in the vector's operator[] (00492969)
 ??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	-	inline in the original
 ??RIsClusterOf@@QBE_NABU?$pair@V?$U2DRectangle@J@@K@std@@@Z	-	inline in the original's find_if (004694f3)
@@ -53,6 +54,7 @@
 ?HasUse@EECPAttackSubGroup@@QBE_NJ@Z	-	std::find is inline in the original's EECPDefenseCommander::FUN_004769f7, called in ours
 ?InsertRange@?$vector@GV?$allocator@G@std@@@std@@AAEXV?$vector_iterator@GPAGAAG@2@V?$vector_iterator@GPBGABG@2@1Urandom_access_iterator_tag@2@@Z	0042afd4	two of its Copy are calls in the original, inline in ours
 ?InsertRange@?$vector@KV?$allocator@K@std@@@std@@AAEXV?$vector_iterator@KPAKAAK@2@V?$vector_iterator@KPBKABK@2@1Urandom_access_iterator_tag@2@@Z	00420ce2	two of its Copy are calls in the original, inline in ours
+?InsertRange@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@AAEXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@V?$reverse_vector_iterator@V?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@std@@V?$U2DPoint@J@@@2@1Urandom_access_iterator_tag@2@@Z	0063ac7c	the iterator's + is inline in the original, called in ours
 ?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@PAVEEComplexUnit@@UUnitIDMore@@@Z	0063ca52	the unit before is loaded and stepped to at the end of the loop in ours, at its start in the original
 ?InsertUnguarded@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	00418be6	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?InsertionSort@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418944	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
@@ -89,6 +91,7 @@
 ?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84
 ?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours
 ?find_if@std@@YA?AV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@1@V21@0UIsClusterOf@@@Z	004694f3	the condition is inline in the original, called in ours
+?rbegin@?$vector@PAVEETown@@V?$allocator@PAVEETown@@@std@@@std@@QAE?AV?$reverse_vector_iterator@V?$vector_iterator@PAVEETown@@PAPAV1@AAPAV1@@std@@PAVEETown@@@2@XZ	-	inline in the original's EECPUnitSelector::FUN_00495033
 ?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
 ?size@?$vector@PAVRTSUnit@@V?$allocator@PAVRTSUnit@@@std@@@std@@QBEIXZ	00575324	the original calls a function of the vector's owner, which has size() inline
 ?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@@std@@@std@@QBEIXZ	-	inline in the original

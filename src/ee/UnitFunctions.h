@@ -165,14 +165,29 @@ bool FUN_00630a21(S32 kind, EEComplexUnit *unit, U2DRectangle<S32> &area);     /
 bool FUN_0062f730(EEComplexUnit *unit);                     // whether there's an enemy near that it sees
 void FUN_00629ce5(EEComplexUnit *farm, EEComplexUnit *unit);   // sends the unit to gather there, or to build it
 // the tiles around another unit, for FUN_0062c697
-void FUN_0062c315(EEComplexUnit *unit, EEUnit *other, bool, S32, S32, std::vector<U2DPoint<S32> > &tiles);
+void FUN_0062c315(EEComplexUnit *unit, EEUnit *other, S32 distance, bool isPastWalls, bool asClass, std::vector<U2DPoint<S32> > &tiles);
+// the same around so many tiles from x, y; other may be NULL. The nearest to
+// the unit come first, but x, y itself before all unless the other is large.
+void FUN_0062c344(EEComplexUnit *unit, EEUnit *other, S32 x, S32 y, S32 size, S32 distance, bool isPastWalls, bool asClass,
+                  std::vector<U2DPoint<S32> > &tiles);
+// the tiles so far around some, the nearest to a place first
+void FUN_0062c443(const GE3DPoint &from, S32 x, S32 y, S32 size, S32 distance, bool isPastWalls, std::vector<U2DPoint<S32> > &tiles);
+void FUN_00632a8b(EEComplexUnit *unit, EEComplexUnit *wall, std::vector<U2DPoint<S32> > &tiles);    // drops those behind a wall
+S32 FUN_00631d51(std::vector<U2DPoint<S32> > &tiles, RTSPlayer *player, EEUnitClass *unitClass, std::vector<U2DPoint<S32> > &walls);
+bool FUN_0063234d(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // a place beside one that moves
+bool FUN_00632cf4(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // where an aircraft goes at it from
+S32 FUN_0063603b(const GE3DPoint &location, float radius, std::vector<EEComplexUnit *> &units);    // those around it
 // the first of the tiles where the unit can stand to be at the other, and not
 // with the way to it blocked
 bool FUN_0062c697(std::vector<U2DPoint<S32> > &tiles, EEComplexUnit *unit, EEUnit *other, bool isBlockedOk,
                   GE3DPoint &location);
 // whether something is in the way between two tiles: a unit, or NULL, and the tile where
 bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, EEUnit **between, S32 *x, S32 *y);
-bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, bool, S32 toX, S32 toY, bool, GE3DPoint *location);  // whether the unit can stand there, and where
+// whether the unit can stand on a tile to be at the size tiles from x, y, and where on it
+bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, S32 size, S32 toX, S32 toY, bool,
+                  GE3DPoint *location);
+// where on a tile to try: from the first point so far on each time, so often
+void FUN_0062a886(float diameter, S32 size, S32 x, S32 y, bool, float &firstX, float &firstY, float &stepX, float &stepY, S32 &count);
 // a place next to a transport's landing for it to stand, and which way
 bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, bool, GETransformation &location);
 void FUN_00668465(const UString &name, EEPlayer *player);   // gives the player a civilization of the game's
@@ -193,7 +208,7 @@ bool FUN_006297c1(EEPlayer *player, U32 unitClass, RTSTile *tile, bool, std::vec
 unsigned char FUN_0062e5d2(EEUnit *unit, EEPlayer *player, U32 unitClass, bool);    // 2: it's in the way of it
 bool FUN_0062e940(EEPlayer *player, U32 unitClass, S32 x, S32 y, S32 width, S32 height, bool); // whether there's room for a building
 EEUnit *FUN_0063634a(const U2DPoint<S32> &tile, U32 unitClass);     // one of a class that stands on a tile, or NULL
-bool FUN_00638d2a(EEPlayer *player, U32 unitClass, S32 x, S32 y, std::vector<EEUnit *> *inTheWay, bool);   // whether it can be built there
+bool FUN_00638d2a(EEPlayer *player, U32 unitClass, S32 x, S32 y, bool isAnywhere, bool isForGood);   // whether it can be built there
 EEUnit *FUN_0062ef8a(EEPlayer *player, U32 unitClass, S32 x, S32 y);    // starts a building there, and pays for it
 void FUN_00629859(EEActiveGroup *group, std::vector<EEUnit *> &parts);     // deals out the parts of a wall to build
 // builds a wall from one point to another, and adds its parts
@@ -218,6 +233,14 @@ S32 FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);      // add
 void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);   // the tiles in a square around one
 // the tiles on the line from one to another, both included
 void FUN_0063580c(const U2DPoint<S32> &from, const U2DPoint<S32> &to, std::vector<U2DPoint<S32> > &tiles);
+void FUN_006357bf(const GE2DPoint &from, const GE2DPoint &to, std::vector<U2DPoint<S32> > &tiles);
+void FUN_0062f9e9(std::vector<U2DPoint<S32> > &tiles);      // without its corners' fillings
+void FUN_00637a43(std::vector<U2DPoint<S32> > &tiles);      // each once, if they follow each other
+void FUN_0062e73b(std::vector<EEComplexUnit *> &walls, std::vector<U2DPoint<S32> > &tiles, EEPlayer *player, EEMap *map);
+EEUnit *FUN_006364f6(const U2DPoint<S32> &tile, RTSPlayer *player, U32 unitClass);  // a wall's part on it, or NULL
+void FUN_00635753(const U2DPoint<S32> &from, const U2DPoint<S32> &over, RTSPlayer *player, U32 unitClass,
+                  std::vector<U2DPoint<S32> > &walls);      // the row's further parts, the last first
+S32 FUN_00636582(std::vector<U2DPoint<S32> > &tiles, RTSPlayer *player, U32 unitClass, std::vector<EEUnit *> &units);
 S32 FUN_00636417(S32 x, S32 y, std::vector<EEUnit *> &units);           // what stands on a tile, how many
 void FUN_00636734(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);    // where one can stand around it
 S32 FUN_00636c96(EEUnit *resource);                         // the index of EEUnitClassUpgrade::mTimes, or -1
@@ -256,10 +279,12 @@ void FUN_0063379d(S32 x, S32 y, S32 toX, S32 toY, std::vector<U2DPoint<S32> > &t
 bool FUN_0062d65d(EEComplexUnit *priest, EEComplexUnit *target);    // whether it can convert or heal it
 
 EEGraphicObject *FUN_0062c5c3(EEPlayer *player, EEUnitClass *unitClass);    // what's shown until its own is loaded
-bool FUN_00637c09(S32 x, S32 y, float, EEUnit **other, bool);       // whether nothing big is on a tile
+bool FUN_00637c09(S32 x, S32 y, float height, EEUnit **other, bool isRough);    // whether a wall on a tile is higher; isRough: any wall
 void FUN_0063305a(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles, float);     // the tiles it takes
+// another target near a tile for a unit whose old one won't do: the first that
+// passes the screen; false without one
 bool FUN_00630013(EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goal, EEComplexUnit *unit,
-                  const U2DPoint<S32> &tile, S32 distance, bool, bool);         // finds a new target
+                  const U2DPoint<S32> &tile, S32 distance, bool withWalls, bool evenIfMoved);
 bool FUN_0062c7c8(const U2DPoint<S32> &tile, EEComplexUnit *unit);  // whether the unit can stand there
 // ee:0062d528, in another file: the way from one place to another, as a yaw
 // a free place for a unit at the sides of a square: whether there is one
@@ -286,7 +311,6 @@ bool FUN_0063189c(EEComplexUnit *unit, EEUnit *target);     // of one whose proj
 bool FUN_00631935(EEComplexUnit *unit, EEUnit *target, float distance);     // and of a mField_3b0
 // the square of how far a target is, from the unit or from another place
 float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, float y = DAT_0082c730);
-bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, EEUnit **between, S32 *x, S32 *y);   // whether the ground's in the way
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
 EEUnit *FUN_0062e99d(EEComplexUnit *unit, const U2DRectangle<S32> &area, S32 x, S32 y, float factor);     // the same in an area
 void FUN_0063133a(EEComplexUnit *unit, std::vector<EEComplexUnit *> &units);    // the enemies it sees
@@ -298,7 +322,7 @@ void FUN_00602b38(const U2DPoint<S32> &middle, S32 direction, std::vector<U2DPoi
 void FUN_006383e9(EEGhostUnit *ghost, S32 piece, S32 steepness);        // the piece of a wall
 void FUN_00636c0e(const U2DPoint<S32> &granary, S32 index, U2DPoint<S32> &place);   // of a farm around it
 // whether a class's unit can be built on a tile, and a volcano
-bool FUN_00638d4f(EEPlayer *player, U32 unitClass, const GE3DPoint &location, S32 x, S32 y, S32, S32);
+bool FUN_00638d4f(EEPlayer *player, U32 unitClass, const GE3DPoint &location, S32 x, S32 y, bool isAnywhere, bool isForGood);
 bool FUN_0063932e(EEPlayer *player, U32 unitClass, RTSTile *tile);
 // the tile under the mouse, or the closest one: whether the mouse is on the map
 bool FUN_0066322b(const GE2DPoint &mouse, RTSTile *&tile, S32 &x, S32 &y, bool);

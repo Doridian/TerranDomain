@@ -237,6 +237,7 @@ public:
     EEUCUpgradeTable *GetUpgradeTable() const { return mUpgrade; }  // (our name)
     S32 GetNameString() const { return mNameString; }               // (our name)
     U32 GetIndex() const { return mIndex; }
+    S32 GetField_348() const { return mField_348; }                 // (our name)
     bool IsCarrier() const { return mIndex == 126 || mIndex == 127; }       // (our name)
     const float &GetMinRange() const { return mMinRange; }
     bool GetIsBelow() const                                         // whether its units are under water

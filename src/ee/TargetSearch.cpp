@@ -8,16 +8,20 @@
 #include "../lle/UMath.h"
 #include "DbFamily.h"
 #include "EEComplexUnit.h"
+#include "EEFOFindNewTarget.h"
 #include "EEMap.h"
 #include "EEPhysics.h"
 #include "EEPlayer.h"
 #include "EEShuffle.h"
+#include "EETechTree.h"
+#include "EEUCGate.h"
 #include "EEUGAttackUnit.h"
 #include "EEUnitClass.h"
 #include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 #include "RTSRegionTable.h"
 #include "UnitClassRows.h"
+#include "UnitsInArea.h"
 
 #include <algorithm>
 #include <map>
@@ -210,7 +214,7 @@ S32 FUN_0063969a(const U2DPoint<S32> &tile, const U2DRectangle<S32> &area, std::
     return units.size();
 }
 
-// For aircraft: those in the regions around the unit's own by how others they are, then the others
+// For aircraft: those in the regions around the unit's own by how far they are, then the others
 S32 FUN_00639d7d(const GE2DPoint &place, const U2DPoint<S32> &tile, const U2DRectangle<S32> &area,
                  std::vector<EEComplexUnit *> &units, Class_0062ea64 &search)
 {
@@ -273,4 +277,95 @@ S32 FUN_00639d7d(const GE2DPoint &place, const U2DPoint<S32> &tile, const U2DRec
         }
     }
     return units.size();
+}
+
+// the original's log, which does nothing in the game
+static void FUN_00496648(const char *format, UString name)
+{
+}
+
+// (our name)
+static inline bool IsSeenBy(EEUnit *unit, EEPlayer *player) { return FUN_00631b64(unit, player, true); }
+
+bool FUN_00630013(EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goal, EEComplexUnit *unit, const U2DPoint<S32> &tile,
+                  S32 distance, bool withWalls, bool evenIfMoved)
+{
+    EEUGAttackUnit *attack = (EEUGAttackUnit *)goal;
+    std::vector<EEComplexUnit *> units;
+    S32 x = tile.GetX();
+    S32 y = tile.GetY();
+    bool result = false;
+    U2DRectangle<S32> area(x - distance, y - distance, x + distance, y + distance);
+
+    FUN_00488b73(area, units, screen, true);
+    U32 count = units.size();
+    if (count > 0) {
+        EEPlayer *player = (EEPlayer *)unit->mPlayer;
+        S32 kind = -1;
+
+        for (U32 i = 0; i < count; i++) {
+            EEPlayer *owner = (EEPlayer *)units[i]->mPlayer;
+
+            if (!withWalls)
+                kind = owner->mTechTree->GetKindOf(units[i]->mClass->mTech);
+            units[i];
+            if (owner == player || !player->IsEnemy(owner) || units[i]->mUnknown33b)
+                continue;
+            if (owner->mPlayerNumber == 0 && !FUN_0062d611(unit, units[i]))
+                continue;
+            if (kind == kTechWall || !FUN_006319bc(unit, units[i]->mClass) || units[i]->FUN_005f3487()
+                || !IsSeenBy(units[i], unit->GetPlayer()) || units[i]->mClass->FUN_00602d37(units[i])
+                || !unit->FUN_004c02a3(units[i]->mClass))
+                continue;
+            if (unit->mUnknowna0.size() != 0 && unit->FUN_005ec9bb(units[i], evenIfMoved))
+                continue;
+            {
+                GE3DPoint from(attack->GetTargetUnit()->mComplexUnit->mModel.GetLocation().GetPosition());
+                GE3DPoint before(attack->GetTargetUnit()->mComplexUnit->mModel.GetLocation().GetPosition());
+                units[i];
+                GE3DPoint to(units[i]->mModel.GetLocation().GetPosition());
+                GE3DPoint after(units[i]->mModel.GetLocation().GetPosition());
+                units[i];
+                GE3DPoint own(unit->mModel.GetLocation().GetPosition());
+                GE3DPoint here(unit->mModel.GetLocation().GetPosition());
+            }
+            FUN_0062cd12(unit, attack, units[i]);
+            result = true;
+            break;
+        }
+    }
+    return result;
+}
+
+// What a unit can't reach it gives up. For a gate or a wall it takes another
+// part of it, and only then what's near.
+void FUN_0062cd76(EEComplexUnit *unit, EEComplexUnit *target)
+{
+    unit->FUN_005e8651(target);
+    if (!target->GetIsPart()) {
+        U2DPoint<S32> tile(target->mTileX, target->mTileY);
+        EEFOFindNewTargetNearOldTarget screen(target, 25.0f);
+
+        if (!FUN_00630013(screen, unit->GetUnknown1ec(), unit, tile, 2, true, false))
+            FUN_00496648(">>> SHAWN %d could not find a target.\n", target->FUN_005e7c22()->FUN_004973e0());
+    } else {
+        EEComplexUnit *part = target->GetFirstPart()->mUnknown1d0;
+
+        for (; part->mUnknown1d0 != NULL; part = part->mUnknown1d0)
+            if (!part->mClass->FUN_00602d37(part) && !unit->FUN_005ec9bb(part, false)) {
+                FUN_0062cd12(unit, dynamic_cast<EEUGAttackUnit *>(unit->GetUnknown1ec()), part);
+                return;
+            }
+        if (target->mClass->mClassType == kClassGate) {
+            EEComplexUnit *first = dynamic_cast<EEUCGate *>(target->GetClass())->FUN_006030ea(part->GetFirstPart());
+            EEComplexUnit *last = dynamic_cast<EEUCGate *>(target->GetClass())->FUN_0060310e(first->GetFirstPart());
+
+            part = unit->FUN_00406d5e(last) < unit->FUN_00406d5e(first) ? last : first;
+        }
+        U2DPoint<S32> tile(part->mTileX, part->mTileY);
+        EEFOFindNewTargetNearOldTarget screen(part, 25.0f);
+
+        if (!FUN_00630013(screen, unit->GetUnknown1ec(), unit, tile, 1, true, false))
+            FUN_00496648(">>> SHAWN %d could not find a target.\n", part->FUN_005e7c22()->FUN_004973e0());
+    }
 }

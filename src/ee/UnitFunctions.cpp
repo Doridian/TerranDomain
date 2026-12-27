@@ -17,7 +17,16 @@
 #include "EmpireEarth.h"
 #include "EEWorld.h"
 #include "EEMap.h"
+#include "EEUnitClassUpgrade.h"
+#include "UnitClassRows.h"
 #include "UnitsInArea.h"
+
+// the rows of dbobjects for what stands there until a building's own model is loaded (our names)
+const U32 kSiteMiddle = 306;
+const U32 kSiteLarge = 307;
+const U32 kSiteSmall = 310;
+const U32 kSiteLargest = 360;
+const U32 kSiteAirport = 717;
 
 const float kLeastReach = 0.1f;
 
@@ -256,4 +265,22 @@ void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, floa
         *pan = 0.0f;
         *loudness = 0.0f;
     }
+
+// By how much ground it takes; an airport has its own
+EEGraphicObject *FUN_0062c5c3(EEPlayer *player, EEUnitClass *unitClass)
+{
+    if (unitClass->mIndex != kAirport) {
+        switch (unitClass->mField_194) {
+        case 3:
+        case 4:
+            return player->mUpgrades[kSiteLarge]->mGraphic;
+        default:
+            return player->mUpgrades[kSiteLargest]->mGraphic;
+        case 2:
+            return player->mUpgrades[kSiteMiddle]->mGraphic;
+        case 1:
+            return player->mUpgrades[kSiteSmall]->mGraphic;
+        }
+    }
+    return player->mUpgrades[kSiteAirport]->mGraphic;
 }

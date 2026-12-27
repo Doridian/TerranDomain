@@ -482,7 +482,7 @@ bool EEUCTransport::FUN_0060a00f(EEComplexUnit *unit, EEComplexUnit *container, 
     bool result;
 
     if (container->mUpgrade->mSpeed <= 0.0f) {
-        FUN_0062c315(unit, container, true, 0, 0, tiles);
+        FUN_0062c315(unit, container, 1, false, false, tiles);
         result = FUN_0062c697(tiles, unit, container, false, location);
     } else {
         unit->FUN_00616b0c(from);

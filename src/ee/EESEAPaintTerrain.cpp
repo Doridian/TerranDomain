@@ -32,7 +32,7 @@ void EESEAPaintTerrain::FUN_00598b7a(S32 left, S32 right, S32 top, S32 bottom)
                     U32 object = terrain->mObjects.begin()[index];
                     EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[object];
                     EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(0);
-                    if (FUN_00638d2a(player, object, x, y, NULL, false))
+                    if (FUN_00638d2a(player, object, x, y, false, false))
                         unitClass->FUN_0061ed60(x, y, player->GetPlayerNumber(), false, NULL);
                 }
             }

@@ -18,7 +18,7 @@ class EEUnitClassUpgrade;
 // Which row of dbaiunittargeting weighs the targets (our names)
 enum TargetingRow {
     kTargetingAircraft = 0,
-    kTargetingShort = 1,                        // sees at least as others as it shoots
+    kTargetingShort = 1,                        // sees at least as far as it shoots
     kTargetingLong = 2                          // shoots further
 };
 
@@ -66,5 +66,8 @@ S32 FUN_0063969a(const U2DPoint<S32> &tile, const U2DRectangle<S32> &area, std::
                  Class_0062ea64 &search);
 S32 FUN_00639d7d(const GE2DPoint &place, const U2DPoint<S32> &tile, const U2DRectangle<S32> &area,
                  std::vector<EEComplexUnit *> &units, Class_0062ea64 &search);     // for aircraft
+
+// Gives a target up that the unit doesn't get to, for another one near it, if there is one
+void FUN_0062cd76(EEComplexUnit *unit, EEComplexUnit *target);
 
 #endif
