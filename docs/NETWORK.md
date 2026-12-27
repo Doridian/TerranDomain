@@ -119,7 +119,7 @@ missing or dead is checked unless the table says otherwise.
 | 0x58 | `HaltSelectedGroup` | P |  | The selected units stop |  |
 | 0x59 | `BuildWall` | P | 2 f32 start, 2 f32 end, s32 technology, s32 player | A player's selected citizens build a wall | The player, and that he is the sender |
 | 0x5a | `Chat` | L | u8 +0x24, text | A line in the lobby |  |
-| 0x5b | `FullPlayerInformation` | H | u32 player, u32 type, u32 +0x28, text name, f32 ping, u32 color, u32 team, u32 civilization, bool is ready, bool +0x40, bool +0x42 | Its `Execute` is empty; who reads it is open |  |
+| 0x5b | `FullPlayerInformation` | H | u32 player, u32 type, u32 +0x28, text name, f32 ping, u32 color, u32 team, u32 civilization, bool is ready, bool +0x40, bool +0x42 | No `Execute`: both ends read it before the game runs (below, "Joining") | The sender |
 | 0x5c | `KillUnit` | P | bool is whole group | Deletes the first selected unit, or all |  |
 | 0x5d | `StartLoading` | H | u8 num human players, u32 seed | The settings are final: sets the seed and the number of people | The sender |
 | 0x5e | `StartLoadingResponse` | L | u8 slot, u8 player, u8 +0x12 | The host counts them; with the last, `LoadMainScreen` | That the slot is the sender's |
@@ -133,7 +133,7 @@ missing or dead is checked unless the table says otherwise.
 | 0x66 | `SetRallyGoal` | P | 2 f32 point, u32 target ID, u32 unit ID, bool is queued | What the units a building makes will do |  |
 | 0x67 | `LoadTransport` | P | u32 unit ID, u32 passenger ID, bool +0x18 | The selected units, or one, go into a transport | That the passenger exists: a crash without |
 | 0x68 | `UnloadTransport` | P | s32 +0x10, s32 x, s32 y | The selected transports unload at a place |  |
-| 0x6a | `PlayerSlotInfo` | H | u8 +0x24, u8 +0x25, u8 +0x26, text name | Its `Execute` is empty; who reads it is open |  |
+| 0x6a | `PlayerSlotInfo` | H | u8 player, u8 slot, u8 is behind a firewall, text address | No `Execute`: both ends read it before the game runs. The address is for the case that the host is lost | The sender |
 | 0x6b | `HackANewUnit` | D | s32 object, 2 f32 point, u8 player | A unit out of nothing | Anything: any unit for any player, from anyone |
 | 0x6c | `IncrementEpic` | D |  | The sender's next epoch | Whether cheats are allowed |
 | 0x6d | `RecordFrames` | D | bool is recording | Writes pictures of the game | The sender |
@@ -218,6 +218,136 @@ game, 12 custom civilizations, 13 reveal the map, 14 lock teams, 15 lock speed,
 `StartLoadingResponse`; with the last answer the host sends all slots and
 `LoadMainScreen`. The answers to that, less the players who are gone, bring
 `StartGame` (ee:004beffb, 004b844a).
+
+## Joining and leaving, by the game's side
+
+*Seen*, too, in games between two copies on one machine, whose packets we decoded, once with the original
+alone and once with our code in both (`make hook`): joining, loading, the ticks, orders and chat. With the original also a client
+that stood still for 12 s, with ours the client that takes over when the host is gone, and plays on. All
+else in this section is read.
+
+`EEServer` (ee:004c20fa to 004c5357) and `EEClient` (004afd8f to 004b12a1). A
+tick of 0xff PTs is executed at once by `CommMain` (004c3f1a, 004b0cbe). All others go to
+the simulation's queue: a `PhysicsTick` with the PTs, then the inputs that are for
+everyone or for this machine. So before the game runs, the inputs are the lobby's.
+
+**Joining** (004c26ff), for the host's own player as for everyone. Asked in this order, and
+the first that fails answers a `ClientConnectionRequestResponse` with
+
+| error | what |
+| --- | --- |
+| 4 | another version |
+| 8 | another checksum of the executable |
+| 0x2751 | the game has started. The client doesn't know the number, and shows nothing |
+| 2 | the name is taken |
+| 3 | a saved game without an open place for that name; or no open place |
+
+Who may join gets 1 with his place (*UI slot*), 0 to 15, then `FullGameOptions`, a `FullPlayerInformation` for each
+of the 16 places, and 0: the client's form can be used. All others get his
+`FullPlayerInformation`. Then a saved game or a scenario is sent as a file, with its ID, so that a client
+that has it already answers "aborted" (`XferStatus`), and the host stops. A *place* belongs to the lobby, the *slot* is the
+connection's (`mSlotsByPlace`), and the *player* is a number in the world: three numbers for each.
+
+**The settings** are each machine's copy. Who changes one sends it to all, and applies it to his
+own copy at once: that's why both ends leave out what they sent themselves.
+
+**Ping**: until the game runs, the host turns half the way of `PlayerConnectionCheck` into bars and tells
+all: up to 50 ms 1.0, 150 0.8, 250 0.6, 500 0.4, 750 0.2, above 0.
+
+**Loading**: `StartLoading` (seed, number of people) -> each builds the world and answers
+`StartLoadingResponse` with slot, player and place -> with the last one the host has the slot of each player, tells everyone
+(`PlayerSlotInfo`, 004c483a), and sends `LoadMainScreen` -> each shows the game's form and answers
+-> `StartGame`. For a player who leaves meanwhile the host answers itself, with player 0xff,
+so that nobody waits for him.
+
+**Leaving**:
+
+- *in the lobby*: `ClientDisconnectionNotification`; the place is open again and all get its
+  `FullPlayerInformation`. The player himself gets 6, or 5 if the host threw him out. When the host
+  leaves, each of the others gets 7, and the game is over;
+- *in a game*: `RemovePlayerFromGameInProgress`, so a `RemovePlayer` to all. What becomes of
+  his units is the world's (00530bf8), the same on every machine.
+
+**Somebody is slow.** The host's `OnLaggers` sends `LagStatus`: in a game a bit for each player, and only if the bits have changed
+or the matter is serious. It doesn't stop anything itself: the ticks wait anyhow ("How the
+server waits"), and the engine throws out who doesn't come back.
+
+**The host is lost** (75 s of silence, `EEAServerMigration`, 0040164c). No votes and no questions: every machine works out the
+same new host, the first player left who isn't behind a firewall, or the first one if all are.
+
+1. All selections are emptied, and their serials start again.
+2. The new host makes an `EEServer` that goes on from its tick, and waits for the others. Those wait 7 s, then
+   connect to the address that `PlayerSlotInfo` gave for that player, and ask with
+   `ClientReconnectionRequest` (their tick, their number).
+3. When all are there or the 20 s are over (004c45bd), `MigrationSlotInfo` for each player says his new slot; 0xff:
+   he hasn't come, and is out of the game. Then `GameRestarting`, and the ticks go on.
+
+**Chat in a game** goes to everyone, and each machine decides whether to show it, by what the
+sender chose: all, allies, enemies, chosen ones. Anybody can read along.
+
+**A selection** changes twice: the predicted one at once on the player's machine, the real
+one as the message comes back. `BeforeSending` (client) and `BeforeInput` (host) give each such
+message the next serial, and an order the present one.
+
+**What our own network has to keep** for the simulation: the same inputs in the same order at the same
+tick everywhere, with the sender's slot; ticks of PTs that stand still while somebody is missing;
+the seed and the number of people before loading; a slot for each player and news of who is gone, both as inputs
+of a tick; and the checksum with its answer. All else above is replaceable.
+
+## The lobby
+
+`EEWonNet` (00919850, NULL without the lobby; ee:004c5358 to 004cb872) is the game's side of WON's. It's **read, not
+decompiled**, so this section is less sure than the rest. From 004cb873 to 004ce7c5 is what the compiler made
+of the library's templates (strings, trees, smart pointers) and of WON's; WON's own code is further
+on, from about 0067a684. In it are other parts of the game's side, `WONAPI::EELobby...`, a second lobby drawn by WON's toolkit, which `0067f2a5` asks for.
+
+**That second lobby is the one the game shows** (*seen*): "Multiplayer" in the menu opens it. Games on the local
+network and at an address go through it as well, and there `EEServer` comes late. The host's settings, the
+players' list and "ready" have a protocol of their own: TCP port 33336 on the host, messages with a u16 size, and
+UDP port 8585, where a host tells of its game and a searcher asks. Only as the game starts does the host make its `EEServer`
+on 33334, and the clients connect, with all places set already: that's what the calls of `0067f2a5(true)` in
+"Joining" are for. We haven't seen the older forms (`EEUIEGameSetupEvents`) in use. Ours replaces both.
+
+Calls go out as `WONAPI` operations with a time limit of 15 s, and come back through completions, objects with a member
+function, on the thread that pumps the library (`PumpThread`).
+
+| what | function | WON's part |
+| --- | --- | --- |
+| starts, reads the servers' addresses | 004c9e16 | `WONAPICore`, `ServerContext` |
+| which servers there are | 004c9883, answer 004c9ad9 | `GetMultiDirOp`: authentication, accounts, firewall, chat |
+| is there a new version | 004c794b, 004c6f63 | `GetVersionOp`; it reads the updater's settings |
+| am I behind a firewall | 004c7d29, answer 004c7e3e | `DetectFirewallOp`; sets `mUnknown186` |
+| news | 004c9612, answer 004c975d | `GetMOTDOp` |
+| account: make, change, read, password by mail | 004c7a9b, 004ca123, 004ca2e5, 004c676d | `CreateAccountOp`, `UpdateAccountOp`, `GetAccountOp`, `RequestPasswordEmailOp` |
+| log in | 004c91a3, answer 004c9414 | `GetCertOp`, with the CD key |
+| to a chat server | 004c60b0, answers 004c6439, 004caa3f | `SmartRoutingConnection` |
+| rooms and games there are | 004c65bb, answers 004c5d56, 004c5c38 | groups and data objects |
+| into a room | 004c881c, answer 004c8a90 | a group with flag 0x800; the others are games |
+| who is in it | 004c8f0a | members of a group |
+| talk; whisper, ignore | 004cab2a, incoming 004ca522 | |
+| host a game: name, password | 004c6e58, answers 004c6b0c, 004c6898 | a group, and a data object with the game's data |
+| join one: name, password | 004c8091, answers 004c82d8, 004c84a8 | the group, then its data object |
+| the game's data have changed | 004cb163 | replaces the data object |
+| leave the game, the room, all | 004c8c77, 004c8c14, 004c8bcb | |
+| back to the room after a game | 004c86a0 | joins the room's group again |
+
+**A game's data** (`Class_004c2fc1`, written by 004c7e69, read by 004c7f8d): u16 version, 1; text name; text
+address of the host, as its network plug-in gives it, so a private one behind a router; text password; u32 people in it; u32 places for people; u32 the host's number at WON; u32 flags,
+1 not started, 2 the host is behind a firewall; u16 the room. The password goes to everyone in the clear, and only WON's group asks for
+it: `EEServer` lets in whoever connects to the address.
+
+**Where a new lobby goes in.** The lobby only brings about a call: hosting ends in
+`EEAJoinOrHostAGame` with kind 4 (player's name, game's name), joining in kind 3 (player's name, address). From
+there on it's the same as on a local network. The rest of the game needs of `EEWonNet`:
+
+- `FUN_004c9df8` and `FUN_004cb163`: the game's data, and that they have changed (`EEServer`, `EEUIEGameSetupEvents`);
+- `FUN_004ca0f5` and `FUN_004c86a0`: the player isn't in the game any more, and goes back to the room;
+- `mUnknown186`: whether this machine is behind a firewall, which the host puts into the request to join, and which decides who can take over;
+- `FUN_0067d702`: this machine's address as others see it.
+
+A lobby of ours therefore needs a list of games with these data, a way to be told of changes, and an address (or a
+session's ID, for WebRTC) that `Connect` takes. Rooms, chat and accounts are the forms' business
+only (`EEUIEWonNet*`).
 
 ## Threads
 
