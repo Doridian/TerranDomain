@@ -35,6 +35,9 @@ public:
     static GETexture *DAT_00912d50;
     static GETexture *DAT_00912d54;
 
+    // where a point of the world is on the screen
+    static void FUN_0050dd81(const GE3DPoint &point, GE2DPoint &result);
+
 private:
     void FUN_00509d0b();                            // the circles of what flies
     void FUN_00509e00();                            // the rings of morale
@@ -51,8 +54,6 @@ private:
     void FUN_0050b9a4(RenderLists::UnitMap &units);
     void FUN_0050bc0b();                            // all bars
     void FUN_0050bd9d(RenderUnit *units, U32 count);    // the names
-    // where a point of the world is on the screen
-    static void FUN_0050dd81(const GE3DPoint &point, GE2DPoint &result);
 };
 
 ASSERT_SIZE(EEROUnits, 4);

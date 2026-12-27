@@ -125,6 +125,7 @@ extern GEFont *gFontArial10;
 extern GEFont *gFontArial12;
 extern GEFont *gFontArial14;
 extern GEFont *gFontTahoma9;
+extern GEFont *gFontTahoma10;
 extern GEFont *gFontTahoma12;
 extern GEFont *gFontTahoma16;
 extern U32 DAT_00919428;                       // the screen
