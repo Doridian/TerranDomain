@@ -12,8 +12,6 @@
 10009b41	EETreeClumps::IsAvailable	tested	as in EELandClumps::IsAvailable, twice
 100136a3	FUN_100136a3	tested	y is loaded into its register at another place
 100137d2	FUN_100137d2	tested	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers
-1000a301	FUN_1000a301	tested	the vtable's address is stored as a constant, the original keeps it in a register for both stores
-1000a367	??_GHMUFractal@@UAEPAXI@Z	read	the inline destructor stores the vtable from a constant without the original's extra instruction
 1000a38a	FUN_1000a38a	tested	the original has the tile's filter written out four times, ours is one function called four times
 1000afa8	FUN_1000afa8	tested	the least distance and the next point have each other's place on the stack
 1000b045	FUN_1000b045	tested	the FPU stack is cleaned up in a different order after the product

@@ -9,6 +9,7 @@
 class HMUFractal : public U2DFractal {
 public:
     HMUFractal(RandomMap &map) : U2DFractal(map.size), mMap(&map) {}
+    virtual ~HMUFractal() {}
 
 protected:
     virtual float GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32 x, U32 y);
