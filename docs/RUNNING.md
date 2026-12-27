@@ -152,6 +152,8 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
   system's libraries). On one walk through the menus into a scenario it was 8 of 8
   runs, 4 of them the original alone, all at the same place; with
   `LP_NUM_THREADS=1` none of 8. So play scenarios with that.
+  It isn't enough for the first scenario of the learning campaign: that ends the same way with 1,
+  with the original alone as with the hook (one run each).
 - **A Wine desktop.** Xvfb has no window manager, and DirectInput needs the
   game in the foreground; in `explorer /desktop=...` Wine sees to that.
 - **DEP.** No section of GOG's `Empire Earth.exe` is marked executable. It runs
