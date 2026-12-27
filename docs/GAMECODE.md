@@ -670,7 +670,7 @@ A unit has to pass all of these, where 0 always means that it isn't asked:
 | `mAmongObject` | it's one that another object finds, unless the two mean each other in a circle |
 | `mInArea`, `mIsNear` | 1 in the area, or near `mNearObject`; 2 not. Near (`mDistance`): 0 in sight, 1 in range, 2 adjacent |
 | `mUnknown78`, `mUnknown5c` | 1 in that state of its script, 2 not; 6001 to 6004 find dead units, too |
-| `mUnknown7c`, `mUnknown74`, `mUnknown60` | selected by, seen by these players: 1 yes, 2 no |
+| `mUnknown7c`, `mUnknown74`, `mUnknown60` | selected by, seen by these players: 1 yes, 2 no. The editor writes the players for the second into `mUnknown58`, which nothing asks ([BUGS.md](BUGS.md)) |
 | `mInRange`, `mProperty` | the property's value is between `mRangeFrom` and `mRangeTo`, perhaps in percent |
 
 More than `mCountTo` are cut down to that many at random; fewer than
@@ -780,7 +780,19 @@ the sounds and pictures that a scenario needs.
 They ask properties 0, 1, 7 to 9, 16, 17, 38, 49, 51 and 60, set 0, 2, 4, 5, 7
 and 17 of units, and 27, 29, 33, 36, 37 and 40 of classes. The orders are
 0 and 2, on objects and to areas. Winning, diplomacy, calamities,
-graphic effects and all other orders are only in the tests.
+graphic effects and all other orders were only in the tests, until `config/ee/replay/effects.tsv`: 308 effects
+of all kinds but the sound, and 8 triggers with conditions, put into a random map ([REPLAY.md](REPLAY.md), `triggers`).
+
+Made in the same way, by chance and in numbers, and loaded as saved games: 50 to 150 effects a game, of one kind or of all
+mixed, one a second, with the original and with ours. In all of some 100 games ours did the same after every
+tick, and where the original crashed, ours did in the same tick ([BUGS.md](BUGS.md): technologies, signals, a setting of 0,
+an attack without a target). What they saved at the end is the same, but for the ages of some graphic effects,
+which differ between two runs of the original, too. A trigger's condition or effect that isn't the last, with a connective of 0,
+makes the game crash while it loads.
+
+Effects of a trigger that isn't one of a cinematic (`EESMTrigger::mUnknown5b`) wait while there is one, and those of a
+cinematic that are still to come when it ends never happen (`FUN_005a18d0`). It ends when the picture has
+faded, and that takes frames that are drawn.
 
 ### The scenario editor
 
@@ -792,8 +804,7 @@ and 0059a9c4-0059f722) and `Scenario Editor Actions` (005955c3-0059a9c4).
 (`EEUIFSEMap`), the elevation (`EEUIFSEElevation`), the terrain (`EEUIFSETerrain`), the units
 (`EESEUnit`), the players (`EESEPlayerScreen`), and the triggers (`EESETriggerScreen`), and there is one
 for the instructions (`EESEInstructions`). Those of the terrain, the elevation and the units each have a
-control that covers the view and takes the mouse. Written: the form and all of the pages but the
-tab of the objects.
+control that covers the view and takes the mouse. All of it is written.
 
 **The map's page** shows the controls of one of three kinds of map: empty, random, or random with the number
 that is typed in (`EESEACreateRandomMap`; without one it shows the number it took). The empty one can have an
@@ -841,6 +852,25 @@ down and sorting, a name and a description, and five tabs (`EESETSBaseObject` wi
 manager. What each list always has at its start isn't shown: the areas begin at 2. An area is a rectangle that is drawn on the ground
 from corner to corner, or the continent of a tile, or the towns on it (`EESETSArea`).
 
+**The objects' tab** (`EESETSObject`) has two ways to say which units are meant, `EESMObject::mUnknown80`:
+
+- they are selected on the map, by clicks and rectangles as on the units' page (`EESEUICTriggerSelectUnits`), and
+  listed by name. The object keeps their ids, so it can't mean a unit that isn't there yet;
+- or they are described ("What an object finds"): how many, from and to, five digits each; whose; a type; a class; and
+  one of the other objects, among whose units they have to be. A box makes it look again each time it's asked.
+
+For both ways there are six more questions below: in an area, near another object, how much of a property it has, seen by
+players, in a state, selected by players. Each box has three states: not asked, yes, no. What a question is
+about is only there while it's asked.
+
+What it can't say, though the scenario could:
+
+- of the types, the epochs, families and `field_224` are all there (0 to 112), of the sets of `dbunitset` only those with
+  `mUnknown39`. An object with another set shows no type, and loses it when it's written back;
+- of the classes, those with `EEUnitClass::mField_318` that aren't of class type 9 or 12, by name;
+- 24 of the states (`EEUnitAction::DAT_00941858`);
+- of a property the numbers 0 to 74, also those without a value (62, 63, 73, 74).
+
 The tabs of the conditions and effects have all controls that any kind needs, once (`Class_0056e14f`, `Class_00571b93`), and
 a class for each kind (`EESETSConditionType`, `EESETSEffectType`), which puts those that it needs in their places, shows
 what a condition or an effect has, hides them and writes it back. A kind of effect has again a class for each action,
@@ -863,6 +893,13 @@ typed stays. A right click on a list of triggers, areas, objects, conditions or 
 directory and read it, into any scenario. With it goes `ScenarioTriggers.txt`: every trigger as a sentence,
 all conditions, effects, objects and areas that nothing uses, and a warning about triggers that repeat and
 have costly effects.
+
+**What limits the editor.** No list has an end that the code sets, only the memory and the scroll bar do. Names of what is
+in the lists take 28 characters, a chat line and a sound's file 255, a file's name on the instructions' page 256,
+a player's name 50. Numbers are typed without a sign and take 5 or 6 digits, so an effect can take
+away only by its own choice of how ("add, take away, set"), and a condition compares with nothing below 0. The
+rest is limited by what the lists show, in the tables above and here: what isn't offered can still
+be in a scenario, and the game does it.
 
 **What changes the world is an action** (`EESEA*`), posted to the interface's thread like the main
 game's: deleting, moving, placing and turning units, walls and gates, painting, a new map, saving.
