@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match difftest emutest libs-check dat-check typecheck audit-check objects objects-check sst-check cem-check scn-check tai-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match jumps jumps-check difftest emutest libs-check dat-check typecheck audit-check objects objects-check sst-check cem-check scn-check tai-check
 
 all: check
 
@@ -84,9 +84,18 @@ ssa-extract:
 
 # src/<module>/ compiled with the game's flags (docs/DECOMPILING.md), every function compared:
 # each matches, or is in config/<module>/equiv.tsv with the reason (SRC="UString" for some files); so do
-# the helpers they call that have no name, or they are in helpers.tsv
+# the helpers they call that have no name, or they are in helpers.tsv. For a whole module also hints which
+# equivalents ask something else than the original (tools/jumps.py), which don't make it fail
 match:
 	$(PY) tools/match.py $(SRC) $(if $(V),-v)
+	$(if $(SRC),,$(PY) tools/jumps.py --hints)
+
+# whether the equivalents go the original's way at every jump, on symbols (docs/DECOMPILING.md): NAME="0044b30d"
+# for some, V=1 for the questions; jumps-check turns the jumps of four functions round, to see that it notices
+jumps:
+	$(PY) tools/jumps.py $(NAME) $(if $(V),-v)
+jumps-check:
+	$(PY) tools/jumps.py --check
 
 # our functions run against the original's with the same inputs (tests/, docs/DECOMPILING.md); PROVE=1 changes
 # our code to see that the tests notice (NAME="UMArcCos" for some functions, V=1 to list what lives)

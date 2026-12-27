@@ -556,6 +556,7 @@ class Side:
             v = self.st()
             if m.startswith("fi"):
                 v = ("round", v) if not (isinstance(v, tuple) and v[0] == "int") else v[1]
+            assert o is not None
             if o.type == x86.X86_OP_MEM:
                 self.store(self.address(i, o), o.size, v)
             else:
@@ -579,8 +580,8 @@ class Side:
             if self.compared is None:
                 raise Unknown("a status word")
             self.regs["eax"] = ("status", *self.compared)
-        elif re.match(r"fi?(add|sub|mul|div)r?p?$", m):
-            whole, op, back, popped = re.match(r"f(i?)(add|sub|mul|div)(r?)(p?)$", m).groups()  # type: ignore[union-attr]
+        elif arithmetic := re.match(r"f(i?)(add|sub|mul|div)(r?)(p?)$", m):
+            whole, op, back, popped = arithmetic.groups()
             to = 0
             if o is None:
                 to, other = 1, self.st()
@@ -1166,7 +1167,7 @@ class Walk:
             s.regs["edx"] = ("cut high", v)
             key = ("nothing",)
         elif native in ("_CIsqrt", "_CIcos", "_CIsin", "_CIfabs"):
-            s.real_result(native)
+            real_result(s, native)
             key = ("nothing",)
         else:
             s.regs["eax"], s.regs["ecx"], s.regs["edx"] = this if native.startswith("??0") else result, ("lost", "ecx"), ("result high", key, n)
@@ -1264,7 +1265,7 @@ class Walk:
                     self.unknown.add(f"ours at {b.pc - self.p.entry:x}: {e} (from {before - self.p.entry:x})")
                     continue
             else:
-                y = ("not yet",)
+                y = ("not yet", 0, 0, 0, 0)
             asked = x if x[0] in ("ask", "switch") else y
             place = a.pc, b.pc, a.frames, b.frames, asked[0]
             key = *place, frozenset(known.facts.items())
@@ -1362,9 +1363,6 @@ def real_result(self: Side, native: str) -> None:
     if self.fpu:
         self.fpu.pop()
     self.fpu.append(({"_CIsqrt": "fsqrt", "_CIcos": "fcos", "_CIsin": "fsin", "_CIfabs": "fabs"}[native], v))
-
-
-Side.real_result = real_result  # type: ignore[attr-defined]
 
 
 WORLD: emutest.World | None = None
@@ -1486,10 +1484,11 @@ def hints(jobs: int) -> str:
     store.write_text(json.dumps(kept, indent=0, sort_keys=True))
     now = {a: Looked(*kept[f"{a:08x}"][1:]) for a in sorted(want) if f"{a:08x}" in kept}
     out = [f"{f.text}   <- a mistake? tools/jumps.py -v {a:08x}" for a, f in now.items() if f.how == "differ" and a not in fine]
+    new = len(out)
     out += [f"  jumps.tsv: {a:08x}: no difference (any more)" for a in fine if a not in now or now[a].how != "differ"]
     n = Counter(f.how for f in now.values())
     out.append(f"jumps: {emutest.MOD.name}: of {len(now)} equivalents {n['same']} go the original's way, {n['part']} as far as was looked, "
-               f"{n['differ']} seem to differ ({len(out)} of them not in jumps.tsv), {n['ERROR']} can't be loaded")
+               f"{n['differ']} seem to differ ({new} of them not in jumps.tsv), {n['ERROR']} can't be loaded")
     return "\n".join(out)
 
 

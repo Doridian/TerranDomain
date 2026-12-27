@@ -397,6 +397,39 @@ Most are an `if` or a loop that ends elsewhere, which in a listing is one jump's
 target. Any difference further up moves those offsets as well, so it's easy to take
 them for the same: follow each to where it lands.
 
+### The same questions
+
+A test and the emulator only see the branches that their inputs reach. A
+condition the wrong way round in EECPASGLand's 0044b30d got past the
+comparer (an equivalent differs anyway), the emulator and 14 recordings.
+`tools/jumps.py` (`make jumps`) looks for such mistakes without inputs: it
+walks the original and ours side by side with symbols for numbers ("the field
+at +8 of the second argument", "what the third call of X gave"). At each
+conditional jump that they don't know the answer to, both go on with the same
+one, yes and no in turn. They have to call the same functions with the same
+arguments, leave the same in memory, and return the same.
+
+It says for each equivalent:
+
+- `same`: every jump on both sides was seen both ways, and nothing differs.
+- `part`: nothing differs as far as it looked. It gives up on a loop after
+  some rounds and on a function after 4000 states, and says how many jumps it
+  hasn't seen both ways. That's less than proof: a mistake there isn't noticed.
+- `differ`: a hint, not a verdict. Two ways to compute a number look like two
+  numbers, and a function that's inline on one side only confuses it. `V=1`
+  shows the questions that led there. If it's none, the function gets a row
+  in `config/<module>/jumps.tsv` with the reason.
+
+`make match` of a whole module ends with what differs and isn't in that file.
+The results are kept in `build/jumps/`, so only equivalents in objects that
+have changed are walked again. `make jumps-check` turns every conditional jump
+of four functions round, one at a time, and fails if it notices fewer than it
+used to (74 of 82; the others are mostly tests whose answer changes nothing).
+
+It found three mistakes when it was written, all in functions that had been
+tested or emulated: 00615e6a and 005a00ed in `ee`, and
+GETerrainMesh::Save (1003f757) in `lle`.
+
 ### The maths tables
 
 `UMCos` and `UMArcCos` read tables of 16385 and 32769 floats (`lle:100d9130`,

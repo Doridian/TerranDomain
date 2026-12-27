@@ -10,7 +10,6 @@
 0047b395	EECPExplorationManager::FUN_0047b395	the number of land tiles is compared as signed in the original and as unsigned in ours; it's never negative. The player's plan for the sea is read before a call in the original, after it in ours
 004874f6	Class_0048737e::FUN_004874f6	a sort's exchange of two elements: which of the two is read first
 004aa0af	EECCEarthquake::FUN_004aa0af	a - (b - c) * a for (c - b) * a + a: the same but for the last bit's rounding (equiv.tsv)
-004fcdf9	EEGraphicalGoalManager::FUN_004fcdf9	a list's operator[] is a call in the original, begin() + n in ours
 005010a9	EERenderObject::FUN_005010a9	how often the lists of effects are walked: the original calls deque's operator== at the end of one, ours has it inline
 00502224	EERenderObject::FUN_00502224	the scale is stored before the hit points are asked for in the original, after it in ours; nothing reads it between
 0053529d	FUN_0053529d	GetScreen and GetPrimarySurface are inline in most places in the original, called in ours (equiv.tsv)
@@ -20,3 +19,4 @@
 005ab8be	EESMEffect::FUN_005ab8be	two of vector's functions to insert a range: for pointers in the original, for iterators in ours
 005b32cb	EESMEffect::FUN_005b32cb	the original has the constructor of a place inline (MakeIdentity), ours calls it
 005b65a5	EESMObject::FUN_005b65a5	the corner of the first tile is read from the list in the original, from the copy that was put in the list in ours
+005fbba0	EEUCAirplane::FUN_0061ad41	calls that are inline on one side (005fe9ae in ours, 005fe8e6 in one of three places in the original); the walk takes a field that is -10000.0f for one that may be 0 as well

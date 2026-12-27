@@ -6,6 +6,7 @@
 #include "../../src/ee/EECPAGOrder.h"
 #include "../../src/ee/EEUGLoadTransport.h"
 #include "../../src/ee/EEUGLocation.h"
+#include "../../src/ee/EEUnitClassUpgrade.h"
 
 // a group with some of the parts
 static EECPAttackGroup *MakeGroup(Test &t, Made<EECPAttackGroup> &made)
@@ -1372,3 +1373,238 @@ DIFFTEST(ComputerGoesAboard, "EECPASGLand::FUN_0044ac8e")
         ForgetTransports();
     }
 }
+
+// aircraft: how many can fly to a place from where they are at home
+static Made<EECPASGAir> sAirPart;
+static Made<EEUnitClassUpgrade> sFlights[kThings];
+
+static void MakeAircraft(Test &t)
+{
+    MakeSides(t);
+    sAirPart.Clear();
+    *(U32 **)(EECPASGAir *)sAirPart = sFlyingTable + 1;
+    for (S32 i = 0; i < kThings; i++) {
+        sUnitParts[i].Clear();
+        sUnitParts[i]->mUnit = sThings[i];
+        sUnitParts[i]->mKind = t.Random(0, 4);
+        sClasses[i]->mClassType = t.OneIn(5) ? kClassHelicopterTransport : 0;
+        sClasses[i]->mAmmoType = t.Random(0, 3);
+        sFlights[i].Clear();
+        sFlights[i]->mFlightTime = t.OneIn(5) ? 0 : t.Random(1, 20000);
+        sFlights[i]->mSpeed = t.OneIn(5) ? 0.0f : t.Random(1, 40) * 0.1f;
+        sThings[i]->mUpgrade = sFlights[i];
+        if (t.OneIn(8))
+            sThings[i]->mTileX = kOffTheMap;
+        sThings[i]->mUnknown1d8 = t.OneIn(2) ? NULL : (EEComplexUnit *)sThings[t.Random(0, kThings - 1)];
+        sThings[i]->mUnknown1d4 = t.OneIn(3) ? NULL : (EEComplexUnit *)sThings[t.Random(0, kThings - 1)];
+        if (!t.OneIn(4))
+            sAirPart->mUnits.push_back(sUnitParts[i]);
+    }
+}
+
+DIFFTEST(ComputerFliesThere, "EECPASGAir::FUN_004429fa")
+{
+    S32 (EECPASGAir::*count)(const EECPILocation &);
+
+    t.Function(count);
+    ReplaceGame(t);
+    TakeVirtuals(sFlyingTable, 0x826610);
+    while (t.Case(60000)) {
+        EECPILocation place;
+
+        MakeAircraft(t);
+        place.mTile.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        t.Put((sAirPart->*count)(place));
+        sAirPart->mUnits.clear();
+        ForgetSides();
+    }
+}
+
+DIFFTEST(ComputerPrefers, "EECPASGAir::Slot198")
+{
+    static float rows[64][4];
+    static float *families[64];
+    void (EECPASGAir::*prefer)();
+    float ***table;
+    S32 i;
+
+    t.Function(prefer);
+    ReplaceGame(t);
+    TakeVirtuals(sFlyingTable, 0x826610);
+    t.Find("DAT_008d200c", table);
+    *table = families;
+    for (i = 0; i < 64; i++)
+        families[i] = rows[i];
+    while (t.Case(60000)) {
+        MakeAircraft(t);
+        for (i = 0; i < 64 * 4; i++)
+            rows[0][i] = (float)t.Random(-1, 2);
+        for (i = 0; i < kThings; i++)
+            sUnitParts[i]->mUnknown14.push_back(EECPAttackSubGroupUnitPrejudice());
+        (sAirPart->*prefer)();
+        for (i = 0; i < kThings; i++) {
+            std::vector<EECPAttackSubGroupUnitPrejudice> &likes = sUnitParts[i]->mUnknown14;
+
+            t.Put((U32)likes.size());
+            for (U32 j = 0; j < likes.size(); j++)
+                Tell(likes[j].mUnknown4, likes[j].mUnknown8, likes[j].mUnknownc);
+            likes.clear();
+        }
+        t.Put(sPhysics->mRandom.Generate());
+        sAirPart->mUnits.clear();
+        ForgetSides();
+    }
+}
+
+// where transports at sea come from: beside a dock, if there is one
+static U32 __cdecl Docks(U32 set, U32 player, std::vector<EEUnit *> &units)
+{
+    Tell(80, set, player);
+    for (S32 i = Next(4); i > 0; i--)
+        units.push_back(sThings[Next(kThings)]);
+    return units.size();
+}
+static bool __cdecl BesideDock(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, bool isForced,
+                               GETransformation &location)
+{
+    float elements[4][4];
+
+    Tell(81, unitClass == sThings[0]->mClass, Number(at));
+    Tell(from.GetX() == 0.0f, from.GetY() == 0.0f, isForced);
+    memset(elements, 0, sizeof(elements));
+    elements[0][3] = Next(4000) * 0.01f - 5.0f;
+    elements[1][3] = Next(4000) * 0.01f - 5.0f;
+    location = GETransformation(elements);
+    return Next(3) != 0;
+}
+
+DIFFTEST(ComputerShipsStart, "EECPASGSeaTransport::FUN_0045b1dc")
+{
+    static U32 group[(sizeof(EECPASGSeaTransport) + 3) / 4];
+    U2DPoint<S32> (EECPAttackSubGroup::*find)(bool);
+    EECPAttackSubGroup *ships = (EECPAttackSubGroup *)group;
+
+    t.Function(find);
+    ReplaceGame(t);
+    TakeVirtuals(sFloatingTable, 0x8270f8);
+    ReplaceBoth(t, 0x6363cd, "FUN_006363cd", (void *)Docks);
+    ReplaceBoth(t, 0x62d91e, "FUN_0062d91e", (void *)BesideDock);
+    while (t.Case(60000)) {
+        MakeSides(t);
+        memset(group, 0, sizeof(group));
+        group[0] = (U32)(sFloatingTable + 1);
+        ships->mUnknown190 = sComputer;
+        ships->mUnknowne4.mTile.SetXY(t.Random(0, 30), t.Random(0, 30));
+        for (S32 i = t.Random(0, 2); i > 0; i--) {
+            sUnitParts[i - 1].Clear();
+            sUnitParts[i - 1]->mUnit = sThings[i - 1];
+            ships->mUnits.push_back(sUnitParts[i - 1]);
+        }
+
+        U2DPoint<S32> at = (ships->*find)(t.OneIn(2));
+
+        Tell(at.GetX(), at.GetY(), ships->mUnknowne4.mTile.GetX());
+        t.Put(sPhysics->mRandom.Generate());
+        t.Put(sState);
+        ships->mUnits.clear();
+        ForgetSides();
+    }
+}
+
+// what one of a group does next, by what it finds to be so
+static U32 sMemberTable[0x101];
+static bool __fastcall IsSo(EECPAttackSubGroupUnit *, void *, S32 condition, U32 time)
+{
+    Tell(82, condition, time);
+    return Next(2) != 0;
+}
+static void __fastcall DoesNext(EECPAttackSubGroupUnit *, void *, S32 state, U32 time) { Tell(83, state, time); }
+
+DIFFTEST(ComputerUnitDecides, "EECPAttackSubGroupUnit::FUN_004637de")
+{
+    static const S32 states[] = { 0, 105, 300, 301, 700, 800, 901, 905, 1, 106, 299, 302, 699, 801, 900, 904, 2000 };
+    void (EECPAttackSubGroupUnit::*decide)(U32);
+
+    t.Function(decide);
+    ReplaceGame(t);
+    TakeVirtuals(sMemberTable, 0x827844)[0x50 / 4] = (U32)IsSo;
+    sMemberTable[1 + 0x28 / 4] = (U32)DoesNext;
+    while (t.Case(60000)) {
+        MakeSides(t);
+        sUnitParts[0].Clear();
+        *(U32 **)(EECPAttackSubGroupUnit *)sUnitParts[0] = sMemberTable + 1;
+        sUnitParts[0]->mUnit = sThings[0];
+        sUnitParts[0]->mState = states[t.Random(0, sizeof(states) / sizeof(states[0]) - 1)];
+        sUnitParts[0]->mUnknown5c = t.Random(0, 6);
+        if (t.OneIn(6))
+            sThings[0]->mTileX = kOffTheMap;
+        (sUnitParts[0]->*decide)(t.Random(0, 100000));
+        Tell(sUnitParts[0]->mState, sUnitParts[0]->mNextUpdate, sState);
+        ForgetSides();
+    }
+}
+
+// whom a group sees in a rectangle: one template for each kind of group. The
+// test that it's given only answers, for those of others that live.
+static bool __fastcall IsWanted(const void *test, void *, EEComplexUnit *unit)
+{
+    Tell(84, ((S32 *)test)[3], Number(unit));
+    return Next(3) != 0;
+}
+// player: which word of the test is whose group it is
+static void FindsTargets(Test &t, U32 test, const char *name, S32 player)
+{
+    static Made<RTSRegionTable<EEComplexUnit *> > table;
+    S32 (*find)(const U2DRectangle<S32> &, std::vector<EEComplexUnit *> &, const S32 &, bool);
+    S32 i;
+
+    t.Function(find);
+    ReplaceGame(t);
+    ReplaceBoth(t, test, name, (void *)IsWanted);
+    while (t.Case(20000)) {
+        RTSRegion<EEComplexUnit *> regions[9];
+        std::vector<EEComplexUnit *> units;
+        U2DRectangle<S32> area;
+        S32 what[8];
+
+        MakeSides(t);
+        memset(what, 0, sizeof(what));
+        what[player] = (S32)(EEPlayer *)sSides[1];
+        table->mRegions = regions;
+        table->mTilesPerRegion = 3;
+        table->mTilesInRegion = 9;
+        table->mWidth = 3;
+        table->mHeight = 3;
+        sMap->mUnitRegions = table;
+        for (i = 0; i < kThings; i++) {
+            sThings[i]->mTileX = t.OneIn(9) ? kOffTheMap : t.Random(0, kSize - 1);
+            sThings[i]->mTileY = t.Random(0, kSize - 1);
+            sThings[i]->mPlayer = sSides[t.Random(1, 3)];
+            sThings[i]->mHitPoints = t.Random(-1, 5);
+            if (t.OneIn(3))                                     // one that is in two
+                regions[t.Random(0, 8)].mUnits.push_back(sThings[i]);
+            if (sThings[i]->mTileX != kOffTheMap)
+                regions[sThings[i]->mTileX / 3 * 3 + sThings[i]->mTileY / 3].mUnits.push_back(sThings[i]);
+        }
+        area.SetLeft(t.Random(-1, 5));
+        area.SetTop(t.Random(-1, 5));
+        area.SetRight(t.Random(3, kSize));
+        area.SetBottom(t.Random(3, kSize));
+        if (t.OneIn(2))
+            units.push_back(sThings[0]);
+        t.Put(find(area, units, what[0], t.OneIn(2)));
+        t.Put((U32)units.size());
+        for (i = 0; i < (S32)units.size(); i++)
+            t.Put(Number(units[i]));
+        ForgetSides();
+    }
+}
+
+#define FINDS_TARGETS(test, name, address, function, player) \
+    DIFFTEST(test, "?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABU" name "@@_N@Z") \
+    { \
+        FindsTargets(t, address, name "::" function, player); \
+    }
+
+FINDS_TARGETS(ComputerTargetsOnLand, "IsLandTarget", 0x445c85, "FUN_00445c85", 3)
+FINDS_TARGETS(ComputerTargetsAtSea, "IsSeaTarget", 0x446124, "FUN_00446124", 1)

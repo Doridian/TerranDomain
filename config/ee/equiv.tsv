@@ -75,13 +75,13 @@
 004426cc	EECPASGAir::FUN_0045bd56	emulated	registers, stack slots and the order of instructions; the same calls
 0044281d	EECPASGAir::Slot158	emulated	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 004428dd	EECPASGAir::FUN_0045c8ba	emulated	registers, stack slots and the order of instructions; the same calls
-004429fa	EECPASGAir::FUN_004429fa	read	registers, stack slots and the order of instructions; the same calls; agrees in the emulator, whose inputs notice only 12 of 33 changes
+004429fa	EECPASGAir::FUN_004429fa	tested	registers, stack slots and the order of instructions; the same calls
 00442dba	EECPASGAir::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
 004430b6	EECPASGAir::FUN_004430b6	emulated	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00443271	EECPASGAir::FUN_0045d53b	emulated	inlining: 1 small function is called in the original, inline in ours; registers, stack slots and the order of instructions
 0044355f	EECPASGAir::FUN_0045d55b	emulated	registers, stack slots and the order of instructions; the same calls
 00443899	EECPASGAir::FUN_00443899	emulated	registers, stack slots and the order of instructions; the same calls
-00443952	EECPASGAir::Slot198	read	registers, stack slots and the order of instructions; the same calls; agrees in the emulator, whose inputs notice only 24 of 68 changes
+00443952	EECPASGAir::Slot198	tested	registers, stack slots and the order of instructions; the same calls
 00443cd9	EECPASGAir::FUN_0045e888	emulated	stack slots only
 00443d6c	EECPASGAir::FUN_0045f4f5	emulated	registers, stack slots and the order of instructions; the same calls
 0044445c	FUN_00488b73	emulated	registers, stack slots and the order of instructions; the same calls
@@ -111,7 +111,7 @@
 00448cde	EECPASGLand::FUN_00448cde	tested	registers, stack slots and the order of instructions; the same calls
 00448f51	EECPASGLand::FUN_0045e6d1	emulated	registers, stack slots and the order of instructions; the same calls
 004491dd	EECPASGLand::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
-00449c96	EECPASGLand::FUN_00449c96	read	inlining: 2 small functions are called in the original, inline in ours; registers, stack slots and the order of instructions; agrees in the emulator, whose inputs notice only 78 of 198 changes
+00449c96	EECPASGLand::FUN_00449c96	tested	inlining: 2 small functions are called in the original, inline in ours; registers, stack slots and the order of instructions
 0044a450	EECPASGLand::FUN_0044a450	emulated	inlining: 2 small functions are called in the original, inline in ours; registers, stack slots and the order of instructions
 0044a9c5	EECPASGLand::FUN_0044a9c5	emulated	registers and stack slots; the same calls
 0044aa6b	EECPASGLand::FUN_0045cfea	emulated	registers, stack slots and the order of instructions; the same calls
@@ -125,15 +125,15 @@
 0044c324	EECPASGLand::FUN_0045dc5c	emulated	registers, stack slots and the order of instructions; the same calls
 0044c4e9	EECPASGLand::FUN_0045e25a	emulated	registers, stack slots and the order of instructions; the same calls
 0044c9b2	EECPASGLand::FUN_0044c9b2	emulated	registers, stack slots and the order of instructions; the same calls
-0044d85c	FUN_00488b73	read	registers, stack slots and the order of instructions; the same calls; agrees in the emulator, whose inputs notice only 25 of 59 changes
+0044d85c	FUN_00488b73	tested	registers, stack slots and the order of instructions; the same calls
 0044e878	EECPASGSea::FUN_0045bd56	emulated	inlining: 1 small function is called in the original, inline in ours; registers and stack slots
 0044e959	EECPASGSea::Slot158	emulated	registers, stack slots and the order of instructions; the same calls
 0044eade	EECPASGSea::FUN_0045c8ba	emulated	registers and stack slots; the same calls
 0044ed11	EECPASGSea::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
 0044f143	EECPASGSea::Slot178	emulated	registers and stack slots; the same calls
 0044f23e	EECPASGSea::FUN_0045f4f5	emulated	registers, stack slots and the order of instructions; the same calls
-0044f490	FUN_00488b73	read	registers, stack slots and the order of instructions; the same calls; agrees in the emulator, whose inputs notice only 20 of 59 changes
-0044f807	EECPASGSeaTransport::FUN_0045b1dc	read	registers and stack slots; the same calls; agrees in the emulator, whose inputs notice only 12 of 29 changes
+0044f490	FUN_00488b73	tested	registers, stack slots and the order of instructions; the same calls
+0044f807	EECPASGSeaTransport::FUN_0045b1dc	tested	registers and stack slots; the same calls
 0044fb92	EECPASGSeaTransport::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
 0044fedb	EECPASGSeaTransport::FUN_0045d347	emulated	registers, stack slots and the order of instructions; the same calls
 004500dc	EECPASGSeaTransport::FUN_004500dc	tested	inlining: 2 small functions are inline in the original, called in ours; registers, stack slots and the order of instructions
@@ -143,10 +143,10 @@
 00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit(EEComplexUnit *, EECPAttackSubGroup *)	tested	inlining: the original calls tree_base's constructor (00506766), the map's Init and the vector's Buy, ours has the first inline
 00461854	EECPAttackSubGroupUnit::FUN_00461854	emulated	stack slots: the value is kept in the parameter's in the original; registers, block order; FPU sums rounded at the same places
 00461ec5	EECPAttackSubGroupUnit::FUN_00461ec5	emulated	registers: the group's vector's place is got before the unit's
-004620df	EECPAttackSubGroupUnit::FUN_004620df	read	registers, stack slots and the order of instructions; the same calls; agrees in the emulator, whose inputs notice only 55 of 273 changes
-00462981	EECPAttackSubGroupUnit::FUN_00462981	read	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions; agrees in the emulator, whose inputs notice only 82 of 199 changes
+004620df	EECPAttackSubGroupUnit::FUN_004620df	tested	registers, stack slots and the order of instructions; the same calls
+00462981	EECPAttackSubGroupUnit::FUN_00462981	tested	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00463173	EECPAttackSubGroupUnit::FUN_00463173	emulated	registers, and the sum on the stack in ours
-004637de	EECPAttackSubGroupUnit::FUN_004637de	read	the original keeps the opposites of its conditions as bytes on the stack, ours the conditions; registers and block order; agrees in the emulator, whose inputs notice only 59 of 126 changes
+004637de	EECPAttackSubGroupUnit::FUN_004637de	tested	the original keeps the opposites of its conditions as bytes on the stack, ours the conditions; registers and block order
 00463beb	EECPAttackSubGroupUnit::FUN_00463beb	emulated	registers: isSo on the stack in the original, in bl in ours
 0046ca7e	EECPCivilizationManager::FUN_0046ca7e	emulated	the same blocks: ours has the one that trains citizens before the loop over the citizens, the original after it
 0046cd18	EECPCivilizationManager::FUN_0046cd18	emulated	the end of the deque of farms is added up the other way round; otherwise the same instructions

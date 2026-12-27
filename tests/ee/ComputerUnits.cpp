@@ -1,590 +1,460 @@
-// The computer player's unit manager: what it does with its buildings and what
-// it is to train. The rest of the game is replaced on both sides, and says what
-// it was asked.
-#include "SmallWorld.h"
+// One of a computer player's soldiers: whom it attacks and from where, how it
+// gets away; and whether a wall is in its group's way. What they ask is
+// replaced on both sides, and answers by chance.
+#include "ComputerWorld.h"
 
-#include "../../src/ee/EECPBuildManager.h"
-#include "../../src/ee/EECPCivilizationManager.h"
-#include "../../src/ee/EECPCombatManager.h"
-#include "../../src/ee/EECPPersonnel.h"
-#include "../../src/ee/EECPResourceManager.h"
-#include "../../src/ee/EECPUMGatherUnitsScreenBase.h"
-#include "../../src/ee/EECPUnitManager.h"
-#include "../../src/ee/EEComputerPlayer.h"
-#include "../../src/ee/EETechTree.h"
-#include "../../src/ee/EETown.h"
-#include "../../src/ee/EEUGGather.h"
-#include "../../src/ee/UnitClassRows.h"
-#include "Replace.h"
+#include "../../src/ee/EEAIGraphPathGoalModifiers.h"
+#include "../../src/ee/EEAIPathArea.h"
+#include "../../src/ee/EEAIPathSubSector.h"
+#include "../../src/ee/EEAutoPathRequest.h"
+#include "../../src/ee/EEFOLocationScreen.h"
+#include "../../src/ee/EEFleeFromLocationScreen.h"
+#include "../../src/ee/EESelectedGroup.h"
+#include "../../src/ee/EEUGLocation.h"
+#include "../../src/ee/EEUnitAction.h"
+#include "../../src/ee/UnitFunctions.h"
 
-typedef std::deque<EEComplexUnit *> Units;
-typedef std::deque<QueuedUnits_0049014f> Queued;
+const S32 kSubSectors = 6;
 
-const S32 kBoat = 109;
-const S32 kUnitCount = 14;
+static Made<EEAIPathSubSector> sSubSectors[kSubSectors];
+static Made<EECPAttackSubGroupUnit> sMember;
+static Made<EECPAttackSubGroup> sItsPart;
+static Made<EECPAttackGroup> sItsGroup;
+static Made<EECPASTargetUnit> sTargets[kThings];
+static Made<EESelectedGroup> sSelection;
+static Made<EEUnitAction> sActions[kThings];
+static Virtuals sMemberFunctions;
+static Virtuals sGroupFunctions;
+static Virtuals sUnitFunctions;
+static Virtuals sKindFunctions;
+static Virtuals sSelectionFunctions;
+static U32 sSalt;                   // for answers that don't change while a case runs
+static bool sHasHoles;              // some tiles are in no subsector
 
-// the classes that there are, their technologies' epochs, and where each is made
-static const struct Kind {
-    S32 mIndex;
-    S32 mType;
-    S32 mEpoch;
-    S32 mMadeAt[2];
-} sKinds[] = {
-    { kCitizen, 6, 0, { kTownCenter, kCapitol } },
-    { kFemaleCitizen, 6, 0, { kTownCenter, kCapitol } },
-    { kBoat, 22, 1, { kDock, kNavalYard } },
-    { kTransportBronze, 18, 1, { kDock, kNavalYard } },
-    { 5, 5, 0, { kBarracks, kArcheryRange } },
-    { 9, 5, 2, { kStable, kBarracks } },
-    { kBarracks, 2, 0, { kCitizen, kFemaleCitizen } },
-    { kArcheryRange, 2, 1, { kCitizen, kFemaleCitizen } },
-    { kStable, 2, 1, { kCitizen, kFemaleCitizen } },
-    { kDock, 21, 0, { kCitizen, kFemaleCitizen } },
-    { kNavalYard, 21, 2, { kCitizen, kFemaleCitizen } },
-    { kTownCenter, 2, 0, { kSettlement, kSettlement } },
-    { kFarm, 2, 0, { kCitizen, kFemaleCitizen } },
-    { kGuardTower, 2, 1, { kCitizen, kFemaleCitizen } }
-};
-const S32 kKindCount = sizeof(sKinds) / sizeof(sKinds[0]);
+static S32 SubSectorNumber(EEAIPathSubSector *subSector)
+{
+    return subSector == NULL ? -1 : (S32)((Made<EEAIPathSubSector> *)subSector - sSubSectors);
+}
+static EEAIPathSubSector *AnySubSector(U32 what)
+{
+    U32 number = (what * 5 + sSalt) % (kSubSectors + 1);
+    if (number == kSubSectors)
+        return sHasHoles ? NULL : (EEAIPathSubSector *)sSubSectors[0];
+    return sSubSectors[number];
+}
+static EEAIPathSubSector *__fastcall SubSectorAt(const EEAIContinentManager *, void *, U32 x, U32 y)
+{
+    Tell(1, x, y);
+    return AnySubSector(x * 3 + y);
+}
+static U16 __fastcall SubSectorOf(const EEAIContinentManager *, void *, EEUnit *unit)
+{
+    Tell(2, Number(unit), 0);
+    return (U16)((Number(unit) + sSalt) % 4);
+}
+static bool __fastcall DidNotGetTo(EEComplexUnit *unit, void *, EEUnit *other, bool evenIfMoved)
+{
+    Tell(3, Number(unit), Number(other));
+    sTest->Put(evenIfMoved);
+    return Next(6) == 0;
+}
+static float __fastcall Worth(EECPAttackSubGroupUnit *, void *, EECPASTargetUnit *target)
+{
+    Tell(4, Number(target->mUnit), 0);
+    return Next(5) * 14.0f;
+}
+static void __fastcall CanNotGetTo(EEComplexUnit *unit, void *, EEUnit *other) { Tell(5, Number(unit), Number(other)); }
+static float __fastcall HowFar(EEComplexUnit *unit, void *, EEComplexUnit *other)
+{
+    Tell(6, Number(unit), Number(other));
+    return Next(12) * 25.0f;
+}
+static bool Between(S32 what, EEUnit **between, S32 *x, S32 *y)
+{
+    S32 which = Next(kThings + 1);
 
-static Test *sTest;
-static Made<EECPCivilizationManager> sCivilization;
-static Made<EEComputerPlayer> sComputer;
-static Made<EECPBuildManager> sBuild;
-static Made<EECPCombatManager> sCombat;
-static Made<EEUnitClass> sKindClasses[kKindCount];
-static Made<EETechTreeNode> sKindNodes[kKindCount];
-static Made<TechData_005bd8cf> sKindData[kKindCount];
-static Made<EEComplexUnit> sUnits[kUnitCount];
-static Made<EETown> sTowns[3];
-static Made<EEAIContinent> sContinents[3];
-static Made<EETechTree> sTree;
-static void *sClassFunctions[80];
-static void *sNodeFunctions[8];
-static void *sPlayerFunctions[80];
-static S32 sLimit;
-static S32 sPopulation;
-static S32 sRiches;
+    Tell(what, *x, *y);
+    if (which < kThings)
+        *between = sThings[which];
+    *x = Next(9);
+    *y = Next(9);
+    return Next(3) != 0;
+}
+static bool __cdecl IsGroundBetween(EEComplexUnit *unit, EEUnit *target, EEUnit **between, S32 *x, S32 *y)
+{
+    Tell(7, Number(unit), Number(target));
+    return Between(8, between, x, y);
+}
+static bool __cdecl IsGroundBetweenTiles(S32 fromX, S32 fromY, S32 toX, S32 toY, EEUnit **between, S32 *x, S32 *y)
+{
+    Tell(9, fromX, fromY);
+    Tell(9, toX, toY);
+    return Between(10, between, x, y);
+}
+static bool __cdecl WhereFrom(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &from, bool isEnough, S32 limit)
+{
+    Tell(11, Number(unit), Number(target));
+    Tell(11, isEnough, limit);
+    from.SetXY(Next(3) == 0 ? 0 : Next(kSize), Next(3) == 0 ? 0 : Next(kSize));
+    return Next(5) != 0;
+}
+static bool __cdecl BesideWall(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &tile)
+{
+    Tell(12, Number(unit), Number(target));
+    tile.SetXY(Next(9), Next(9));
+    return Next(3) != 0;
+}
+static bool __fastcall IsPassableTo(EEAIPathSubSector *subSector, void *, EEAIPathSubSector *other, const Passable_0061e60c &passable)
+{
+    Tell(13, SubSectorNumber(subSector), SubSectorNumber(other));
+    sTest->Put(passable.mIsPassable, sizeof(passable.mIsPassable));
+    return Next(2) != 0;
+}
+static void __fastcall WhatItCanEnter(EEUnitClass *, void *, EEUnit *unit, Passable_0061e60c &passable)
+{
+    Tell(14, Number(unit), 0);
+    passable.mIsPassable[kPathAreaLand] = Next(2) != 0;
+}
+static bool __fastcall IsBuilding(EEUnitClass *unitClass) { return unitClass->mField_3ae; }
+static bool __fastcall IsStill(EECPAttackSubGroupUnit *) { Tell(15, 0, 0); return Next(3) == 0; }
+static void __fastcall ForgetsTarget(EECPAttackSubGroupUnit *) { Tell(16, 0, 0); }
+static bool __fastcall IsSelected(const EEGroup *, void *, EEComplexUnit *unit) { Tell(17, Number(unit), 0); return true; }
 
-static void No() {}
-
-static S32 KindOf(S32 technology) { return technology % 1000; }
-static bool __fastcall IsMadeHere(EEUnitClass *unitClass) { return unitClass->mIndex != kStable; }
-static bool __fastcall IsBuilding(EEUnitClass *unitClass)
+static void PrepareUnits(Test &t)
 {
-    return unitClass->mClassType == 2 || unitClass->mClassType == 21;
-}
-static S32 __fastcall Places(EEUnitClass *unitClass) { return 1 + unitClass->mIndex % 2; }
-static bool __fastcall CanBeMade(EETechTreeNode *node) { return node->mUnknown06; }
-static bool __fastcall IsObsolete(EETechTreeNode *node) { return node->mIsObsolete; }
-static S32 __fastcall Limit(EEPlayer *, void *, S32) { return sLimit; }
-static bool __fastcall CanPay(EEPlayer *, void *, EETechTreeNode *node, S32 unitClass, S32 count)
-{
-    sTest->Put(node->mData->mId);
-    sTest->Put(unitClass);
-    sTest->Put(count);
-    return count <= sRiches;
-}
-static S32 __fastcall Population(EEPlayer *, void *, bool isAll, bool) { return isAll ? sPopulation : sPopulation / 2; }
-
-static EETechTreeNode *__fastcall Technology(EETechTree *, void *, S32 id)
-{
-    if (id < 1000 || KindOf(id) >= kKindCount)
-        return NULL;
-    return sKindNodes[KindOf(id)];
-}
-static void Tell(S32 what, S32 first, S32 second)
-{
-    sTest->Put(what);
-    sTest->Put(first);
-    sTest->Put(second);
-}
-static S32 Number(void *unit) { return unit == NULL ? -1 : (S32)((Made<EEComplexUnit> *)unit - sUnits); }
-
-static void __fastcall Queue(EEComplexUnit *unit, void *, S32 technology, bool isFirst)
-{
-    Tell(1, Number(unit), technology * 2 + isFirst);
-    if (unit->mBuildingQueue.size() < 9)
-        unit->mBuildingQueue.push_back(technology);
-}
-static EETown *__fastcall TownOf(EEComplexUnit *unit)
-{
-    S32 town = Number(unit) % 4;
-
-    return town == 3 ? NULL : (EETown *)sTowns[town];
-}
-static U16 __fastcall AreaOf(EEAIContinentManager *, void *, EEUnit *unit) { return unit->mTileX / 5; }
-static EEAIContinent *__fastcall ContinentOf(EEAIContinentManager *, void *, EEUnit *unit)
-{
-    S32 continent = unit->mTileX / 5;
-
-    return continent == 3 ? NULL : (EEAIContinent *)sContinents[continent % 3];
-}
-static EEAIPathArea *__fastcall PathArea(EEAIContinentManager *, void *, const U2DPoint<S32> &tile)
-{
-    return (EEAIPathArea *)(tile.GetX() / 4 + 1);
-}
-static EEAIContinent *__fastcall ContinentAt(EEAIContinentManager *, void *, U32 x, U32)
-{
-    return sContinents[x % 3];
-}
-static void __fastcall Need(EECPResourceManager *, void *, EETechTreeNode *node, S32 count)
-{
-    Tell(2, node->mData->mId, count);
-}
-static void __fastcall Forgo(EECPResourceManager *, void *, EETechTreeNode *node, S32 count)
-{
-    Tell(3, node->mData->mId, count);
-}
-static void __fastcall Build(EECPBuildManager *, void *, U32 unitClass, bool isAgain, bool isFirst)
-{
-    Tell(4, unitClass, isAgain * 2 + isFirst);
-}
-static void __fastcall BuilderGone(EECPBuildManager *, void *, EEComplexUnit *unit) { Tell(5, Number(unit), 0); }
-static void __fastcall NotTrained(EECPPersonnel *, void *, U32 unitClass, S32 count) { Tell(6, unitClass, count); }
-static void __fastcall NextEpoch(EECPCivilizationManager *, void *, U32 time, bool isActual) { Tell(7, time, isActual); }
-static S32 __fastcall Transport(EECPCivilizationManager *) { return kTransportBronze; }
-static S32 __fastcall FishingBoat(EECPCivilizationManager *) { return kBoat; }
-static S32 __fastcall GuardTower(EECPCivilizationManager *) { return kGuardTower; }
-
-static void ReplaceBoth(Test &t, U32 address, const char *name, void *by)
-{
-    Replace(address, by);
-    Replace(t, name, by);
+    ReplaceGame(t);
+    sMemberFunctions.Fill((void *)No);
+    sMemberFunctions.Set(0x08 / 4, (void *)Worth);
+    sMemberFunctions.Set(0x58 / 4, (void *)IsStill);
+    sGroupFunctions.Fill((void *)No);
+    sUnitFunctions.Fill((void *)No);
+    sKindFunctions.Fill((void *)No);
+    sKindFunctions.Set(0x54 / 4, (void *)IsBuilding);
+    sKindFunctions.Set(0x28 / 4, (void *)WhatItCanEnter);
+    sSelectionFunctions.Fill((void *)IsSelected);
+    ReplaceBoth(t, 0x42c52f, "EEAIContinentManager::FUN_0042c52f", (void *)SubSectorAt);
+    ReplaceBoth(t, 0x44650d, "EEAIContinentManager::FUN_0044650d", (void *)SubSectorOf);
+    ReplaceBoth(t, 0x42eae8, "EEAIPathSubSector::FUN_0042eae8", (void *)IsPassableTo);
 }
 
-static void ReplaceGame(Test &t)
+// a unit in a group, with its targets
+static void MakeMember(Test &t)
 {
     S32 i;
 
-    sTest = &t;
-    // the other side has been here
-    for (i = 0; i < 3; i++)
-        sContinents[i].Clear();
-    for (i = 0; i < kKindCount; i++)
-        sKindData[i].Clear();
-    for (i = 0; i < kUnitCount; i++)
-        sUnits[i].Clear();
-    for (i = 0; i < 80; i++)
-        sClassFunctions[i] = sPlayerFunctions[i] = No;
-    sClassFunctions[0x48 / 4] = IsMadeHere;
-    sClassFunctions[0x54 / 4] = IsBuilding;
-    sClassFunctions[0x6c / 4] = Places;
-    sPlayerFunctions[0x7c / 4] = Limit;
-    sPlayerFunctions[0x80 / 4] = CanPay;
-    sNodeFunctions[1] = CanBeMade;
-    sNodeFunctions[2] = IsObsolete;
-    ReplaceBoth(t, 0x4019a1, "EETechTree::FUN_004019a1", Technology);
-    ReplaceBoth(t, 0x5e8908, "EEComplexUnit::FUN_005e8908", Queue);
-    ReplaceBoth(t, 0x5ecb95, "EEComplexUnit::FUN_005ecb95", TownOf);
-    ReplaceBoth(t, 0x41e111, "EEAIContinentManager::FUN_0041e111", AreaOf);
-    ReplaceBoth(t, 0x42c49a, "EEAIContinentManager::FUN_0042c49a", ContinentOf);
-    ReplaceBoth(t, 0x425f16, "EEAIContinentManager::FUN_00425f16", PathArea);
-    ReplaceBoth(t, 0x41c537, "EEAIContinentManager::FUN_0041c537", ContinentAt);
-    ReplaceBoth(t, 0x48b9e9, "EECPResourceManager::FUN_0048b9e9", Need);
-    ReplaceBoth(t, 0x48d050, "EECPResourceManager::FUN_0048d050", Forgo);
-    ReplaceBoth(t, 0x46802d, "EECPBuildManager::FUN_0046802d", Build);
-    ReplaceBoth(t, 0x46569c, "EECPBuildManager::FUN_0046569c", BuilderGone);
-    ReplaceBoth(t, 0x46de8c, "EECPCivilizationManager::SetNextEpochAdvanceTime", NextEpoch);
-    ReplaceBoth(t, 0x46d0ef, "EECPCivilizationManager::FUN_0046d0ef", Transport);
-    ReplaceBoth(t, 0x46d209, "EECPCivilizationManager::FUN_0046d209", FishingBoat);
-    ReplaceBoth(t, 0x46d2b1, "EECPCivilizationManager::FUN_0046d2b1", GuardTower);
-    ReplaceBoth(t, 0x556e11, "EEPlayer::FUN_00556e11", Population);
-}
+    MakeSides(t);
+    sSalt = t.Random(0, 1000);
+    sHasHoles = true;
+    for (i = 0; i < kSubSectors; i++) {
+        static const U32 sKinds[] = { kPathAreaLand, kPathAreaDeepWater, kPathAreaForest, kPathAreaBuilding, kPathAreaWall, kPathAreaGate };
 
-static S32 RandomKind(Test &t) { return t.Random(0, kKindCount - 1); }
-static S32 TechnologyOf(S32 kind) { return (sKinds[kind].mEpoch + 1) * 1000 + kind; }
-
-// the classes, the units and a manager that has them
-static EECPUnitManager *MakeManager(Test &t)
-{
-    EEUnitClass **classes;
-    S32 i;
-    S32 j;
-
-    MakeWorld(t);
-    t.Find("EEUnitClass::DAT_009418a0", classes);
-    sMap->mUnknown181730 = t.Random(0, 1);
-    sMap->mLeftEdge = t.Random(0, 6);
-    sMap->mRightEdge = 30;
-    sMap->mPlayableHeight = 17;
-    sTree.Clear();
-    sTree->mCurrentEpoch = t.Random(0, 3);
-    sTree->mEndEpoch = kEpochCount - 1;
-    sComputer.Clear();
-    *(void ***)(EEComputerPlayer *)sComputer = sPlayerFunctions;
-    sComputer->mTechTree = sTree;
-    sComputer->mCitizenShare = 0.45f;
-    sComputer->mCivilization = sCivilization;
-    sComputer->mCombatManager = sCombat;
-    sBuild.Clear();
-    sBuild->mStart.SetXY(kOffTheMap, kOffTheMap);
-    if (!t.OneIn(3))
-        sBuild->mStart.SetXY(t.Random(0, 14), t.Random(0, 14));
-    sCivilization.Clear();
-    sCivilization->mPlayer = sComputer;
-    sCivilization->mBuild = sBuild;
-    sLimit = t.Random(5, 60);
-    sPopulation = t.Random(0, 40);
-    sRiches = t.Random(0, 6);
-    for (i = 0; i < 3; i++) {
-        sTowns[i]->mNumber = i + 1;
-        sContinents[i]->mNumber = i + 1;
-        sContinents[i]->mShore.clear();
-        for (j = t.Random(0, 4); j > 0; j--)
-            sContinents[i]->mShore.push_back(U2DPoint<S32>(t.Random(0, 14), t.Random(0, 14)));
+        sSubSectors[i].Clear();
+        sSubSectors[i]->mKind = sKinds[t.Random(0, 5)];
+        sSubSectors[i]->mID = (U16)(20 + i);
+        sSubSectors[i]->mCenter.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        for (S32 j = 0; j < kSubSectors; j++)
+            if (!t.OneIn(3))
+                sSubSectors[i]->mNeighbours.push_back(sSubSectors[j]);
     }
-    for (i = 0; i < kKindCount; i++) {
-        const Kind &kind = sKinds[i];
+    sItsPart.Clear();
+    sGroupFunctions.Give((EECPAttackSubGroup *)sItsPart);
+    sItsPart->mGroup = sItsGroup;
+    sItsPart->mUnknown190 = sComputer;
+    sItsGroup->mCommander = sCommander;
+    sCommander->mUpdated = 0;
+    for (i = 0; i < kThings; i++) {
+        EEUnitClass *unitClass = sClasses[i];
 
-        sKindClasses[i].Clear();
-        *(void ***)(EEUnitClass *)sKindClasses[i] = sClassFunctions;
-        sKindClasses[i]->mIndex = kind.mIndex;
-        sKindClasses[i]->mClassType = kind.mType;
-        sKindClasses[i]->mTech = TechnologyOf(i);
-        sKindClasses[i]->mField_194 = t.Random(1, 3);
-        for (j = 0; j < kKindCount; j++)
-            if (sKinds[j].mMadeAt[0] == kind.mIndex || sKinds[j].mMadeAt[1] == kind.mIndex)
-                sKindClasses[i]->mBuildTechs[sKindClasses[i]->mBuildTechCount++] = TechnologyOf(j);
-        classes[kind.mIndex] = sKindClasses[i];
-        sKindNodes[i].Clear();
-        *(void ***)(EETechTreeNode *)sKindNodes[i] = sNodeFunctions;
-        sKindNodes[i]->mData = sKindData[i];
-        sKindNodes[i]->mUnknown06 = !t.OneIn(3);
-        sKindNodes[i]->mIsObsolete = t.OneIn(5);
-        sKindNodes[i]->mToEpoch = t.Random(0, 4);
-        sKindData[i]->mId = TechnologyOf(i);
-        sKindData[i]->mObject = t.OneIn(8) ? 0 : kind.mIndex;
-        sKindData[i]->mMakesObject = sKindData[i]->mObject != 0 && !t.OneIn(6);
-        for (j = 0; j < kCostCount; j++)
-            sKindData[i]->mCosts[j] = t.Random(0, 3) * 10;
-        sKindData[i]->mObjects.clear();
-        for (j = t.Random(0, 2); j < 2; j++)
-            if (EEUnitClass::DAT_009418a0 != NULL && kind.mMadeAt[j] != kSettlement && kind.mMadeAt[j] != kCapitol)
-                sKindData[i]->mObjects.push_back(kind.mMadeAt[j]);
-    }
-
-    EECPUnitManager *manager = new EECPUnitManager(sCivilization);
-
-    manager->mIsActive = t.OneIn(2);
-    manager->mTrainedCount = t.Random(0, 9);
-    manager->mToTrainCount = t.Random(0, 9);
-    for (i = 0; i < kUnitCount; i++) {
-        EEComplexUnit *unit = sUnits[i];
-        S32 kind = RandomKind(t);
-
-        sUnits[i].Clear();
-        ((U32 *)unit)[1] = 1000;        // references
-        unit->mClass = sKindClasses[kind];
-        unit->mComplexUnit = unit;
-        unit->mPlayer = sComputer;
-        unit->mHitPoints = t.OneIn(8) ? 0 : 5;
-        unit->mTileX = t.OneIn(20) ? kOffTheMap : t.Random(0, 14);
-        unit->mTileY = t.Random(0, 14);
-        unit->mUnknown340 = !t.OneIn(4);
-        unit->mUnknown33b = t.OneIn(9);
-        unit->mUnknown341 = t.OneIn(9);
-        unit->mUnknown25c = t.OneIn(2) ? kNoTechnology : t.OneIn(6) ? t.Random(0, 13) : TechnologyOf(RandomKind(t));
-        unit->mNext = i + 1 < kUnitCount ? (EEComplexUnit *)sUnits[i + 1] : NULL;
-        for (j = t.Random(0, 3); j > 0; j--)
-            unit->mBuildingQueue.push_back(TechnologyOf(RandomKind(t)));
-        if (t.OneIn(5)) {
-            EEUGGather *goal = new EEUGGather(false);
-
-            goal->mResourceTarget = t.OneIn(5) ? NULL : (EEUnit *)sUnits[t.Random(0, kUnitCount - 1)];
-            unit->mUnknown1ec = goal;
-        }
-        if (!t.OneIn(6)) {
-            Units *&units = manager->mUnits[sKinds[kind].mIndex];
-
-            if (units == NULL)
-                units = new Units;
-            units->push_back(unit);
+        sUnitFunctions.Give((EEComplexUnit *)sThings[i]);
+        sKindFunctions.Give(unitClass);
+        unitClass->mField_3ae = t.OneIn(2);
+        unitClass->mIsInSet9 = t.OneIn(3);
+        unitClass->mAttack = t.OneIn(3);
+        unitClass->mField_3b0 = t.OneIn(3);
+        unitClass->mField_224 = t.OneIn(3) ? 20 : 19;
+        unitClass->mMinRange = t.OneIn(2) ? 0.0f : 7.0f;
+        unitClass->mShootsHigh = t.OneIn(3);
+        sUpgrades[i]->mField_219 = t.OneIn(3);
+        sUpgrades[i]->mRange = (float)t.Random(0, 12);
+        sUpgrades[i]->mLineOfSight = (float)t.Random(0, 12);
+        sThings[i]->mVelocity = t.OneIn(2) ? 0.0f : 1.0f;
+        sThings[i]->mHitPoints = 5;
+        sThings[i]->mUnknown250 = t.OneIn(2);
+        sActions[i].Clear();
+        sActions[i]->mState = t.OneIn(2) ? kStateIdle : kStateIdle + 1;
+        sThings[i]->mAction = t.OneIn(9) ? NULL : (EEUnitAction *)sActions[i];
+        sTargets[i].Clear();
+        sTargets[i]->mUnit = sThings[i];
+        if (i > 0) {
+            if (t.OneIn(2))
+                sItsPart->mTargets.push_back(sTargets[i]);
+            if (t.OneIn(3))
+                sItsPart->mLesserTargets.push_back(sTargets[i]);
         }
     }
-    sComputer->mFirstUnit = sUnits[0];
-    for (i = t.Random(0, 8); i > 0; i--) {
-        S32 kind = RandomKind(t);
-        S32 count = t.Random(1, 5);
-
-        manager->mToTrain[sKinds[kind].mEpoch].push_back(
-            QueuedUnits_0049014f(sKinds[kind].mIndex, count, t.OneIn(2) ? 0 : t.Random(1, 3), t.Random(0, 3)));
-        manager->mCounts[sKinds[kind].mIndex] += count;
-    }
-    return manager;
+    sMember.Clear();
+    sMemberFunctions.Give((EECPAttackSubGroupUnit *)sMember);
+    sMember->mGroup = sItsPart;
+    sMember->mUnit = sThings[0];
+}
+static void ForgetMember()
+{
+    for (S32 i = 0; i < kSubSectors; i++)
+        sSubSectors[i]->mNeighbours.clear();
+    sItsPart->mTargets.clear();
+    sItsPart->mLesserTargets.clear();
+    ForgetSides();
 }
 
-static void PutManager(Test &t, EECPUnitManager *manager)
+DIFFTEST(ComputerUnitChooses, "EECPAttackSubGroupUnit::FUN_004620df")
 {
-    S32 i;
-    U32 j;
+    EECPASTargetUnit *(EECPAttackSubGroupUnit::*choose)(bool, U2DPoint<S32> &);
 
-    for (i = 0; i < kEpochCount; i++) {
-        t.Put((U32)manager->mToTrain[i].size());
-        for (j = 0; j < manager->mToTrain[i].size(); j++) {
-            QueuedUnits_0049014f &units = manager->mToTrain[i][j];
-
-            t.Put(units.mUnitClass);
-            t.Put(units.mCount);
-            t.Put(units.mTown);
-            t.Put((U32)units.mContinent);
-        }
-    }
-    for (std::map<U32, U32>::iterator at = manager->mCounts.begin(); at != manager->mCounts.end(); ++at) {
-        t.Put((*at).first);
-        t.Put((*at).second);
-    }
-    for (std::map<U32, Units *>::iterator of = manager->mUnits.begin(); of != manager->mUnits.end(); ++of) {
-        t.Put((*of).first);
-        for (j = 0; j < (*of).second->size(); j++)
-            t.Put(Number((*(*of).second)[j]));
-    }
-    t.Put(manager->mToTrainCount);
-    t.Put(manager->mTrainedCount);
-    t.Put(sBuild->mStart.GetX());
-    t.Put(sBuild->mStart.GetY());
-    t.Put(sCivilization->mIsAdvancing);
-    t.Put(sCivilization->mIsTimeNeeded);
-    for (i = 0; i < kUnitCount; i++) {
-        t.Put(((U32 *)(EEComplexUnit *)sUnits[i])[1]);
-        t.Put((U32)sUnits[i]->mBuildingQueue.size());
-        for (j = 0; j < sUnits[i]->mBuildingQueue.size(); j++)
-            t.Put(sUnits[i]->mBuildingQueue[j]);
-        sUnits[i]->mBuildingQueue.clear();
-    }
-    delete manager;
-}
-
-DIFFTEST(ComputerTrainsNow, "EECPUnitManager::FUN_0049014f")
-{
-    bool (EECPUnitManager::*train)(const QueuedUnits_0049014f &, S32 &);
-
-    t.Function(train);
-    ReplaceGame(t);
-    while (t.Case(6000)) {
-        EECPUnitManager *manager = MakeManager(t);
-        S32 trained = 77;
-        QueuedUnits_0049014f units(sKinds[RandomKind(t)].mIndex, t.Random(0, 7), t.OneIn(2) ? 0 : t.Random(1, 4),
-                                   t.Random(0, 3));
-
-        t.Put((manager->*train)(units, trained));
-        t.Put(trained);
-        PutManager(t, manager);
-    }
-}
-
-DIFFTEST(ComputerTrains, "EECPUnitManager::FUN_0048fb70")
-{
-    void (EECPUnitManager::*train)(U32, U32, S32, U16);
-
-    t.Function(train);
-    ReplaceGame(t);
-    while (t.Case(6000)) {
-        EECPUnitManager *manager = MakeManager(t);
-
-        (manager->*train)(sKinds[RandomKind(t)].mIndex, t.Random(1, 7), t.Random(0, 3), t.Random(0, 3));
-        PutManager(t, manager);
-    }
-}
-
-DIFFTEST(ComputerTrainsUpdate, "EECPUnitManager::FUN_00490ad6")
-{
-    void (EECPUnitManager::*update)(U32);
-
-    t.Function(update);
-    ReplaceGame(t);
-    while (t.Case(6000)) {
-        EECPUnitManager *manager = MakeManager(t);
-
-        (manager->*update)(1000);
-        PutManager(t, manager);
-    }
-}
-
-DIFFTEST(ComputerSharesQueues, "EECPUnitManager::FUN_0048ee84")
-{
-    void (EECPUnitManager::*share)(EEUnit *);
-
-    t.Function(share);
-    ReplaceGame(t);
-    while (t.Case(6000)) {
-        EECPUnitManager *manager = MakeManager(t);
-
-        (manager->*share)(sUnits[t.Random(0, kUnitCount - 1)]);
-        PutManager(t, manager);
-    }
-}
-
-DIFFTEST(ComputerHasUnit, "EECPUnitManager::FUN_004905df")
-{
-    void (EECPUnitManager::*add)(EEUnit *, bool);
-
-    t.Function(add);
-    ReplaceGame(t);
-    while (t.Case(6000)) {
-        EECPUnitManager *manager = MakeManager(t);
-
-        for (S32 i = 0; i < 4; i++) {
-            EEComplexUnit *unit = sUnits[t.Random(0, kUnitCount - 1)];
-
-            if (t.OneIn(9))
-                unit->mComplexUnit = NULL;
-            (manager->*add)(unit, false);
-        }
-        PutManager(t, manager);
-    }
-}
-
-DIFFTEST(ComputerLosesUnit, "EECPUnitManager::FUN_00490866")
-{
-    void (EECPUnitManager::*remove)(EEUnit *);
-
-    t.Function(remove);
-    ReplaceGame(t);
-    while (t.Case(6000)) {
-        EECPUnitManager *manager = MakeManager(t);
-        EEComplexUnit *unit = sUnits[t.Random(0, kUnitCount - 1)];
-
-        if (manager->mUnits.find(unit->mClass->mIndex) == manager->mUnits.end())
-            manager->mUnits[unit->mClass->mIndex] = new Units;
-        if (t.OneIn(9))
-            unit->mComplexUnit = NULL;
-        (manager->*remove)(unit);
-        PutManager(t, manager);
-    }
-}
-
-DIFFTEST(ComputerFindsCitizen, "EECPUnitManager::FUN_0048f463")
-{
-    EEComplexUnit *(EECPUnitManager::*find)(const U2DPoint<float> &, U32);
-    static const S32 sBuildings[] = { kDock, kNavalYard, kGuardTower, kFarm, kBarracks };
-
-    t.Function(find);
-    ReplaceGame(t);
+    t.Function(choose);
+    PrepareUnits(t);
+    ReplaceBoth(t, 0x5ec9bb, "EEComplexUnit::FUN_005ec9bb", (void *)DidNotGetTo);
+    ReplaceBoth(t, 0x5e8651, "EEComplexUnit::FUN_005e8651", (void *)CanNotGetTo);
+    ReplaceBoth(t, 0x406d5e, "EEComplexUnit::FUN_00406d5e", (void *)HowFar);
+    ReplaceBoth(t, 0x406d8f, "EECPAttackSubGroupUnit::FUN_00406d8f", (void *)ForgetsTarget);
+    ReplaceBoth(t, 0x637f5a, "FUN_00637f5a", (void *)IsGroundBetween);
+    ReplaceBoth(t, 0x637d65, "FUN_00637d65", (void *)IsGroundBetweenTiles);
+    ReplaceBoth(t, 0x62a522, "FUN_0062a522", (void *)WhereFrom);
+    ReplaceBoth(t, 0x62d696, "FUN_0062d696", (void *)BesideWall);
+    sSelectionFunctions.Give((EESelectedGroup *)sSelection);
     while (t.Case(10000)) {
-        EECPUnitManager *manager = MakeManager(t);
-        U2DPoint<float> point(t.RandomFloat(-0.5f, 14.5f), t.OneIn(3) ? (float)t.Random(0, 14) : t.RandomFloat(-0.5f, 14.5f));
+        U2DPoint<S32> from(3, 4);
 
-        t.Put(Number((manager->*find)(point, sBuildings[t.Random(0, 4)])));
-        PutManager(t, manager);
+        MakeMember(t);
+        sMember->mTarget = t.OneIn(2) ? NULL : (EEComplexUnit *)sThings[t.Random(1, kThings - 1)];
+        sComputer->mUnknown9dc = t.OneIn(2) ? NULL : (EEUnit *)sThings[t.Random(0, 1)];
+        sComputer->mPredictedSelection = t.OneIn(2) ? NULL : (EESelectedGroup *)sSelection;
+
+        EECPASTargetUnit *found = (sMember->*choose)(t.OneIn(5), from);
+
+        t.Put(found == NULL ? -1 : Number(found->mUnit));
+        Tell(from.GetX(), from.GetY(), sMember->mUnknown74);
+        Tell(sCommander->mUpdated, sState, 0);
+        ForgetMember();
     }
 }
 
-DIFFTEST(ComputerIdleCitizens, "EECPUnitManager::FUN_0048f3a6")
+// getting away
+static Made<EECPUnitManager> sUnitsOf;
+
+static EEAIContinent *__fastcall ContinentOf(const EEAIContinentManager *, void *, EEUnit *unit)
 {
-    void (EECPUnitManager::*find)(std::vector<EEComplexUnit *> &);
-
-    t.Function(find);
-    ReplaceGame(t);
-    while (t.Case(4000)) {
-        EECPUnitManager *manager = MakeManager(t);
-        std::vector<EEComplexUnit *> found;
-
-        found.push_back(sUnits[0]);
-        (manager->*find)(found);
-        for (U32 i = 0; i < found.size(); i++)
-            t.Put(Number(found[i]));
-        PutManager(t, manager);
-    }
+    Tell(20, Number(unit), 0);
+    return sContinents[(Number(unit) + sSalt) % 2];
 }
-
-// says what it's asked for
-class TellingGather : public EECPUMGatherUnitsScreenBase {
-public:
-    TellingGather(bool hasUnits, bool hasQueued, bool isEach)
-        : EECPUMGatherUnitsScreenBase(hasUnits, hasQueued, isEach)
-    {
-    }
-    virtual bool FUN_0042dd0b(EEUnitClass *unitClass, QueuedUnits_0049014f *queued)
-    {
-        Tell(8, unitClass->mIndex, queued->mUnitClass);
-        Tell(queued->mCount, queued->mTown, queued->mContinent);
-        return true;
-    }
-    virtual bool FUN_0042dd24(EEUnit *unit)
-    {
-        Tell(9, Number(unit), 0);
-        return true;
-    }
-    virtual bool FUN_0042dd36(EEUnitClass *unitClass, std::deque<EEComplexUnit *> *units)
-    {
-        Tell(10, unitClass->mIndex, units->size());
-        return true;
-    }
-};
-
-DIFFTEST(ComputerGathers, "EECPUnitManager::FUN_0048f18f")
+static U16 __fastcall ContinentNumberOf(const EEAIContinentManager *, void *, EEUnit *unit)
 {
-    void (EECPUnitManager::*ask)(EECPUMGatherUnitsScreenBase &);
-
-    t.Function(ask);
-    ReplaceGame(t);
-    while (t.Case(6000)) {
-        EECPUnitManager *manager = MakeManager(t);
-        TellingGather gather(t.OneIn(2), !t.OneIn(3), t.OneIn(2));
-
-        (manager->*ask)(gather);
-        PutManager(t, manager);
-    }
+    Tell(21, Number(unit), 0);
+    return (U16)(Number(unit) + 5);
 }
-
-DIFFTEST(ComputerForgetsOrders, "?erase@?$deque@UQueuedUnits_0049014f@@V?$allocator@UQueuedUnits_0049014f@@@std@@@std@@QAE?AViterator@12@V312@0@Z")
+static U16 __fastcall AreaAt(const EEAIContinentManager *, void *, const U2DPoint<S32> &tile, S32 which)
 {
-    Queued::iterator (Queued::*erase)(Queued::iterator, Queued::iterator);
-    Queued queue;
-
-    t.Function(erase);
-    while (t.Case(4000)) {
-        U32 i;
-
-        for (S32 more = t.Random(0, 40); more > 0; more--) {
-            QueuedUnits_0049014f units(t.Random(0, 99), t.Random(0, 9), t.Random(0, 9), t.Random(0, 9));
-
-            if (t.OneIn(2))
-                queue.push_back(units);
-            else
-                queue.push_front(units);
-        }
-        S32 from = t.Random(0, queue.size());
-        S32 to = t.OneIn(20) ? queue.size() : t.Random(from, queue.size());
-        Queued::iterator next = (queue.*erase)(queue.begin() + from, queue.begin() + to);
-
-        t.Put((S32)(next - queue.begin()));
-        t.Put((U32)queue.size());
-        for (i = 0; i < queue.size(); i++) {
-            t.Put(queue[i].mUnitClass);
-            t.Put(queue[i].mCount);
-            t.Put(queue[i].mTown);
-            t.Put((U32)queue[i].mContinent);
-        }
-    }
+    Tell(22, tile.GetX(), tile.GetY());
+    sTest->Put(which);
+    return (U16)(which * 10 + Next(3));
 }
-
-DIFFTEST(ComputerListsUnits, "?insert@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@QAEXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@2@Viterator@?$deque@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@2@1@Z")
+static bool __cdecl WhereEffectReaches(S32 kind, EEComplexUnit *unit, U2DRectangle<S32> &area)
 {
-    typedef std::vector<EEComplexUnit *> List;
-    void (List::*insert)(List::iterator, Units::iterator, Units::iterator);
+    Tell(23, kind, Number(unit));
+    area = Rectangle(1, 2, 3, 4);
+    return Next(4) != 0;
+}
+static bool __cdecl PlaceIn(const U2DRectangle<S32> &area, U2DPoint<S32> &tile, URandom &random, EEFOLocationScreenBase &screen,
+                            S32 tries)
+{
+    EEFOLocationScreenEnsureContinentAndPathOverlay &its = (EEFOLocationScreenEnsureContinentAndPathOverlay &)screen;
 
-    t.Function(insert);
-    while (t.Case(4000)) {
-        List list;
-        Units units;
-        S32 i;
+    Tell(24, area.GetLeft() + 10 * area.GetTop(), area.GetRight() + 10 * area.GetBottom());
+    Tell(tries, its.mContinent, its.mArea);
+    Tell(its.mUnknown8, its.mUnknown9, &random == &sPhysics->mRandom);
+    tile.SetXY(Next(9), Next(9));
+    return Next(4) != 0;
+}
+static bool __fastcall IsDangerous(EEComplexUnit *unit, void *, EEComplexUnit *other, U32 *flags)
+{
+    Tell(25, Number(unit), Number(other));
+    *flags = Next(2) * 4;
+    return Next(2) != 0;
+}
+static void PutPoint(const GE3DPoint &point)
+{
+    sTest->Put(point.GetX());
+    sTest->Put(point.GetY());
+    sTest->Put(point.GetZ());
+}
+static void __fastcall Middle(EEUnit *unit, void *, GE3DPoint &location)
+{
+    Tell(26, Number(unit), 0);
+    location = GE3DPoint(unit->mTileX + 0.5f, unit->mTileY + 0.5f, 1.0f);
+}
+static bool __fastcall PlaceAway(EEComplexUnit *unit, void *, const GE3DPoint &from, GE3DPoint &location, S32 tries,
+                                 float leastAngle, float mostAngle, float leastDistance, float mostDistance,
+                                 EEFleeFromLocationScreenBase &screen)
+{
+    EEFleeFromLocationScreenCheckPathAreaID &its = (EEFleeFromLocationScreenCheckPathAreaID &)screen;
 
-        for (i = t.Random(0, 9); i > 0; i--)
-            list.push_back(sUnits[t.Random(0, kUnitCount - 1)]);
+    Tell(27, Number(unit), tries);
+    PutPoint(from);
+    PutPoint(location);
+    sTest->Put(leastAngle);
+    sTest->Put(mostAngle);
+    sTest->Put(leastDistance);
+    sTest->Put(mostDistance);
+    Tell(its.mArea, its.mIsOnLand, 0);
+    location = GE3DPoint(Next(9) * 0.5f, Next(9) * 0.5f, 2.0f);
+    return Next(3) != 0;
+}
+static U2DPoint<S32> *__fastcall MiddleOfGroup(EECPAttackSubGroup *, void *, U2DPoint<S32> *tile, bool isNow)
+{
+    Tell(28, isNow, 0);
+    if (Next(6) == 0)
+        tile->SetXY(-1, 3);
+    else
+        tile->SetXY(Next(kSize), Next(kSize));
+    return tile;
+}
+static bool __fastcall GetsGoal(EECPAttackSubGroup *, void *, EEComplexUnit *unit, EEUnitGoal *goal, bool isBefore, U32 state)
+{
+    EEUGLocation *there = (EEUGLocation *)goal;
+
+    Tell(29, Number(unit), isBefore * 0x10000 + state);
+    PutPoint(there->mLocation);
+    sTest->Put(there->mIsForcedMove);
+    return Next(2) != 0;
+}
+static void __fastcall StandsStill(EEUnitClass *, void *, EEComplexUnit *unit) { Tell(30, Number(unit), 0); }
+
+DIFFTEST(ComputerUnitFlees, "EECPAttackSubGroupUnit::FUN_00462981")
+{
+    void (EECPAttackSubGroupUnit::*flee)();
+    std::deque<EEComplexUnit *> shelters;
+
+    t.Function(flee);
+    PrepareUnits(t);
+    sUnitFunctions.Set(0x5c / 4, (void *)Middle);
+    sKindFunctions.Set(0x40 / 4, (void *)StandsStill);
+    sGroupFunctions.Set(0x28 / 4, (void *)MiddleOfGroup);
+    sGroupFunctions.Set(0xe4 / 4, (void *)GetsGoal);
+    ReplaceBoth(t, 0x406d5e, "EEComplexUnit::FUN_00406d5e", (void *)HowFar);
+    ReplaceBoth(t, 0x42c49a, "EEAIContinentManager::FUN_0042c49a", (void *)ContinentOf);
+    ReplaceBoth(t, 0x41e111, "EEAIContinentManager::FUN_0041e111", (void *)ContinentNumberOf);
+    ReplaceBoth(t, 0x425f9f, "EEAIContinentManager::FUN_00425f9f", (void *)AreaAt);
+    ReplaceBoth(t, 0x630a21, "FUN_00630a21", (void *)WhereEffectReaches);
+    ReplaceBoth(t, 0x633277, "FUN_00633277", (void *)PlaceIn);
+    ReplaceBoth(t, 0x5e9131, "EEComplexUnit::FUN_005e9131", (void *)IsDangerous);
+    ReplaceBoth(t, 0x5ec141, "EEComplexUnit::FUN_005ec141", (void *)PlaceAway);
+    new (&sUnitsOf->mUnits) std::map<U32, std::deque<EEComplexUnit *> *>;
+    sCivilization->mUnits = sUnitsOf;
+    while (t.Case(10000)) {
+        MakeMember(t);
+        sMember->mState = t.OneIn(3) ? 300 : 901;
         if (t.OneIn(2))
-            list.reserve(t.Random(0, 30));
-        for (i = t.Random(0, 12); i > 0; i--)
-            if (t.OneIn(2))
-                units.push_back(sUnits[t.Random(0, kUnitCount - 1)]);
-            else
-                units.push_front(sUnits[t.Random(0, kUnitCount - 1)]);
-        S32 from = t.Random(0, units.size());
+            sThings[0]->mTileX = -t.Random(18, 24);             // far from its group
+        sUnitsOf->mUnits.clear();
+        if (!t.OneIn(5))
+            sUnitsOf->mUnits[t.OneIn(8) ? 38 : 39] = &shelters;
+        shelters.clear();
+        for (S32 i = t.Random(0, 3); i > 0; i--)
+            shelters.push_back(sThings[t.Random(1, kThings - 1)]);
+        (sMember->*flee)();
+        t.Put(sPhysics->mRandom.Generate());
+        t.Put(sState);
+        ForgetMember();
+    }
+}
 
-        (list.*insert)(list.begin() + t.Random(0, list.size()), units.begin() + from,
-                       units.begin() + t.Random(from, units.size()));
-        for (i = 0; i < (S32)list.size(); i++)
-            t.Put(Number(list[i]));
+// whether a wall is in the way of a group on land
+static Made<EECPASGLand> sLand;
+static Made<EEAutoPathRequest> sWayFound;
+static Virtuals sWayFunctions;
+
+static bool __fastcall IsWallAt(EECPASGLand *, void *, EEAIPathSubSector *subSector)
+{
+    Tell(40, SubSectorNumber(subSector), 0);
+    return Next(5) == 0;
+}
+static bool __fastcall IsAt(EECPAttackSubGroup *, void *, U2DPoint<S32> &tile, bool withLocked, bool isNow)
+{
+    Tell(41, withLocked, isNow);
+    tile.SetXY(Next(kSize), Next(kSize));
+    return true;
+}
+static bool __fastcall WhatIsBetween(EEAIPathSubSector *subSector, void *, U16 id, std::vector<SubSectorPair> &between)
+{
+    Tell(42, SubSectorNumber(subSector), id);
+    for (S32 i = Next(4); i > 0; i--) {
+        EEAIPathSubSector *first = sSubSectors[Next(kSubSectors)];
+
+        between.push_back(SubSectorPair(first, sSubSectors[Next(kSubSectors)]));
+    }
+    return false;
+}
+static EEAutoPathRequest *__fastcall AsksForWay(EECPAttackSubGroup *, void *, const U2DPoint<S32> &from, const U2DPoint<S32> &to,
+                                                S32 limit, EEAIGraphPathGoalModifierBase *modifier)
+{
+    EEAIGPGModifierLandWallAvoider *its = (EEAIGPGModifierLandWallAvoider *)modifier;
+
+    Tell(43, from.GetX(), from.GetY());
+    Tell(to.GetX(), to.GetY(), limit);
+    sTest->Put(&its->mFactors, sizeof(its->mFactors));
+    Tell(its->mPlayer, its->mEnemy, its->mIsAnyContinent);
+    if (Next(8) == 0)
+        return NULL;
+    sHasHoles = false;              // a way leads through none
+    sWayFound->mIsDone = Next(8) != 0;
+    for (S32 i = Next(5); i > 0; i--)
+        sWayFound->mWay.push_back(U2DPoint<S32>(Next(kSize), Next(kSize)));
+    return sWayFound;
+}
+
+DIFFTEST(ComputerWallInWay, "EECPASGLand::FUN_00449c96")
+{
+    bool (EECPASGLand::*isClear)();
+    S32 i;
+
+    t.Function(isClear);
+    PrepareUnits(t);
+    sGroupFunctions.Set(0x230 / 4, (void *)IsWallAt);
+    sGroupFunctions.Set(0x40 / 4, (void *)IsAt);
+    sGroupFunctions.Set(0x84 / 4, (void *)AsksForWay);
+    sWayFunctions.Fill((void *)No);
+    ReplaceBoth(t, 0x42e988, "EEAIPathSubSector::FUN_0042e988", (void *)WhatIsBetween);
+    ReplaceBoth(t, 0x448564, "EECPASGLand::FUN_00448564", (void *)IsWallAt);
+    while (t.Case(10000)) {
+        MakeMember(t);
+        for (i = 0; i < kSubSectors; i++)                       // no hole in the map, mostly
+            if (t.OneIn(4))
+                sSubSectors[i]->mNeighbours.clear();
+        sLand.Clear();
+        sGroupFunctions.Give((EECPASGLand *)sLand);
+        ((U32 *)(EECPASGLand *)sLand)[1] = 1000;                // references
+        sLand->mPlayer = sComputer;
+        sLand->mUnknown190 = sComputer;
+        sLand->mTask.mPlayer = t.OneIn(3) ? NULL : (EEPlayer *)sSides[2];
+        sComputer->mUnknown465 = t.OneIn(4);
+        for (i = 0; i < (S32)sizeof(sLand->mPassable.mIsPassable); i++)
+            sLand->mPassable.mIsPassable[i] = t.OneIn(2);
+        if (!t.OneIn(3))
+            sLand->mUnknown234.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        if (!t.OneIn(4)) {
+            EECPAttackSubGroup::WayPart part;
+
+            part.mTile.SetXY(t.Random(0, kSize + 1), t.Random(0, kSize - 1));
+            sLand->mWay.push_back(part);
+        }
+        sLand->mReach = t.OneIn(3) ? t.Random(18, 25) : t.Random(0, 3);
+        sLand->mBounds = Rectangle(t.Random(0, 4), t.Random(0, 4), t.Random(2, 8), t.Random(2, 8));
+        sWayFound.Clear();
+        sWayFunctions.Give((EEAutoPathRequest *)sWayFound);
+        ((U32 *)(EEAutoPathRequest *)sWayFound)[1] = 1000;
+        t.Put((sLand->*isClear)());
+        Tell(sLand->mUnknown234.GetX(), sLand->mUnknown234.GetY(), sState);
+        sLand->mWay.clear();
+        sWayFound->mWay.clear();
+        ForgetMember();
     }
 }
