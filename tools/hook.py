@@ -803,16 +803,17 @@ class Binder:
 
 # --- building ---------------------------------------------------------------------
 
-def link(args: list[str | Path]) -> None:
+def link(args: list[str | Path], tool: str = "link") -> None:
     rel = [os.path.relpath(a, OUT) if isinstance(a, Path) else a for a in args]
     (OUT / "link.rsp").write_text("\n".join(f'"{a}"' if " " in a else a for a in rel) + "\n")
-    r = subprocess.run(["nice", "-n", "10", str(VC6), "link", "@link.rsp"], cwd=OUT, capture_output=True, text=True)
+    r = subprocess.run(["nice", "-n", "10", str(VC6), tool, "@link.rsp"], cwd=OUT, capture_output=True, text=True)
     out = "\n".join(l for l in r.stdout.replace("\r", "").splitlines()
-                    if l.strip() and l not in rel and "Creating library" not in l)
+                    if l.strip() and l not in rel and "Creating library" not in l
+                    and not (tool == "lib" and "LNK4078" in l))
     if out:
         print(out)
     if r.returncode:
-        raise HookError("link failed")
+        raise HookError(f"{tool} failed")
 
 
 # --- when nothing has changed
@@ -952,10 +953,14 @@ def build(args: argparse.Namespace, pool: ThreadPoolExecutor, objs: dict[str, li
         for k in sorted(b.kept):
             print(f"hook: no original for {k}")
 
+    # In a library: the linker opens each object anew for all that it reads of it, 85,000 times in
+    # all, and each time asks Wine's server. A library stays open. All we need is named in the table
+    (OUT / "bound.lib").unlink(missing_ok=True)
+    link(["/NOLOGO", "/OUT:bound.lib", *linked], "lib")
     link(["/NOLOGO", "/MACHINE:I386", "/DLL", "/NODEFAULTLIB", "/ENTRY:DllMain", "/BASE:0x20000000", "/OPT:REF",
           "/IGNORE:4078",       # drop()ped sections beside kept ones of the same name
           "/SUBSYSTEM:WINDOWS", "/MAP:tdhook.map", "/OUT:tdhook.dll", *hook_objs, OUT / "obj" / "new.obj",
-          *linked, *LIBS])
+          OUT / "bound.lib", *LIBS])
     link(["/NOLOGO", "/MACHINE:I386", "/NODEFAULTLIB", "/ENTRY:start", "/SUBSYSTEM:WINDOWS", "/OUT:tdload.exe",
           load, *LIBS[1:]])
     print(f"hook: {total} functions ({', '.join(f'{m}: {r[7]}' for m, r in counts(records))}), {short} of them short,"
