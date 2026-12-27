@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import random
 import re
 import struct
 import sys
@@ -298,9 +299,14 @@ class Frame(NamedTuple):
     back: int
 
 
+# what it did, the last thing first: ("read", address, size), ("call", what, the how manyth of it, its name), ("way", jump, where to)
+Log = Any
+
+
 class Side:
     """One of the two functions on its way: where it is, and what everything is."""
-    __slots__ = ("w", "pair", "pc", "regs", "stack", "heap", "flags", "fpu", "frames", "count", "calls", "asked", "given", "compared", "loose", "sizes")
+    __slots__ = ("w", "pair", "pc", "regs", "stack", "heap", "flags", "fpu", "frames", "count", "calls", "asked", "given", "compared", "loose", "sizes",
+                 "log")
 
     def __init__(self, pair: emutest.Pair, pc: int) -> None:
         self.w, self.pair, self.pc = pair.w, pair, pc
@@ -318,10 +324,11 @@ class Side:
         self.asked: tuple[tuple[Atom, int], ...] = ()
         self.given: dict[int, Expr] = {}        # where a call was given the place of a local: what it is now
         self.sizes: dict[int, int] = {}         # and how big that is, or 0
+        self.log: Log = None
 
     def copy(self) -> Side:
         s = object.__new__(Side)
-        for n in ("w", "pair", "pc", "flags", "frames", "calls", "asked", "compared", "loose"):
+        for n in ("w", "pair", "pc", "flags", "frames", "calls", "asked", "compared", "loose", "log"):
             setattr(s, n, getattr(self, n))
         for n in ("regs", "stack", "heap", "count", "given", "sizes"):
             setattr(s, n, dict(getattr(self, n)))
@@ -342,7 +349,8 @@ class Side:
     def constant(self, a: int, n: int) -> int | None:
         """What is at a place that nobody writes to."""
         w = self.w
-        fixed = w.inside(a) and not w.is_data(a) and a not in w.slots or emutest.OURS <= a < w.next and a not in w.private
+        fixed = w.inside(a) and not w.is_data(a) and a not in w.slots or emutest.OURS <= a < w.next and a not in w.private \
+            or w.in_engine(a)
         return int.from_bytes(w.read(a, n), "little") if fixed else None
 
     def load(self, at: Expr, n: int, real: bool = False) -> Expr:
@@ -371,6 +379,7 @@ class Side:
         for wide in (4, 2):
             if wide > n and (at, wide) in self.heap:
                 return low(self.heap[at, wide], n)
+        self.log = self.log, ("read", at, n)
         return "M", at, n
 
     def returns_object(self, key: tuple) -> bool:
@@ -678,8 +687,8 @@ class Side:
                 v = 0
             elif isinstance(a, int) and isinstance(b, int):
                 v = a | b if m == "or" else a ^ b
-            elif m == "or" and M32 in (a, b):
-                v = M32
+            elif m == "or" and any(isinstance(x, int) and x | -1 << 8 * ops[0].size == -1 for x in (a, b)):
+                v = (1 << 8 * ops[0].size) - 1
             elif b == 0 or a == 0 or m == "or" and a == b:
                 v = a if b == 0 or a == b else b
             else:
@@ -976,7 +985,7 @@ class Known:
 
 
 class Difference(NamedTuple):
-    what: str           # calls, returns, memory, arguments, ends
+    what: str           # calls, returns, memory, arguments, contents (of a local that is passed on), ends
     original: str
     ours: str
     at: tuple[int, int]         # where the two are
@@ -985,11 +994,8 @@ class Difference(NamedTuple):
     last: tuple[Atom, bool] | None              # the last question both asked, and its answer
 
 
-CONTAINERS = {"vector": 16, "map": 16, "multimap": 16, "set": 16, "multiset": 16, "tree": 16, "list": 12, "deque": 20, "basic_string": 16}
-
-
 def extent(t: demangle.Type | None) -> int:
-    return CONTAINERS.get(t.name.last.text) or emutest.width(t) if isinstance(t, demangle.Tag) else emutest.width(t) if t is not None else 0
+    return emutest.CONTAINERS.get(t.name.last.text) or emutest.width(t) if isinstance(t, demangle.Tag) else emutest.width(t) if t is not None else 0
 
 
 @lru_cache(maxsize=None)
@@ -998,7 +1004,7 @@ def written(native: str) -> tuple[int, ...]:
     c = emutest.Callee(native)
     if c.func is None:
         return ()
-    own = 0 if c.func.this_const else emutest.SIZES.get(c.cls) or CONTAINERS.get(c.cls.partition("<")[0].removeprefix("std::"), 0)
+    own = 0 if c.func.this_const else emutest.SIZES.get(c.cls) or emutest.CONTAINERS.get(c.cls.partition("<")[0].removeprefix("std::"), 0)
     out = [own if c.has_this else 0]
     if isinstance(c.func.ret, demangle.Tag) and c.func.ret.key != "enum":
         out.append(extent(c.func.ret))          # where the caller wants it
@@ -1009,15 +1015,20 @@ def written(native: str) -> tuple[int, ...]:
 
 
 class Walk:
-    def __init__(self, pair: emutest.Pair) -> None:
+    def __init__(self, pair: emutest.Pair, states: int = STATES) -> None:
         self.p, self.w = pair, pair.w
+        self.most = states
+        self.any: random.Random | None = None           # to get to the ends of long ones as well: not one way after the other
+        self.ends: list[tuple[Log, Known]] = []         # each way through the original to its end
+        self.unfinished: list[tuple[Log, Known]] = []   # and those that were given up
         self.found: dict[tuple, Difference] = {}
         self.unknown: set[str] = set()
         self.states = 0
+        self.loose = 0          # how often it went on without looking at the numbers
         self.ways: set[tuple[int, int]] = set()         # each jump and where it went
         # small functions of the engine's that one side calls more often: inline in the other. What they do isn't known here
         x, y = pair.calls
-        self.here_and_there = {t for t in x.keys() | y.keys() if x[t] != y[t] and not self.w.inside(t)
+        self.here_and_there = {t for t in x.keys() | y.keys() if x[t] != y[t] and not self.w.inside(t) and t not in pair.stepped
                                and re.match(r"\?\?|\?(Get|Set|Is|Make|Copy|DistanceTo|Rotate|Translate)", self.w.name(t))}
 
     def unseen(self, first: int, end: int) -> list[int]:
@@ -1066,11 +1077,40 @@ class Walk:
             return self.w.inside(ca)
         if depth > 30 or isinstance(a, int) or isinstance(b, int) or a[0] != b[0] or len(a) != len(b):
             return False
-        if a[0] == "filled":        # what a call left in a local: where it is depends on the locals around it
-            return True
+        if a[0] == "filled":        # what a call left in a local: where it is depends on the locals around it,
+            sizes = [self.room(e[1]) for e in (a, b)]           # unless it's known how much of it is the call's
+            return a[1][2:] == b[1][2:] and a[2:] == b[2:] if all(sizes) else True
         if a[0] == "+":
             return len(a[2]) == len(b[2]) and a[1] == b[1] and all(x[1] == y[1] and self.equal(x[0], y[0], depth + 1) for x, y in zip(a[2], b[2]))
         return all(self.equal(x, y, depth + 1) if isinstance(x, tuple) and isinstance(y, tuple) else x == y for x, y in zip(a[1:], b[1:]))
+
+    def room(self, given: tuple) -> int:
+        """How much a call may have changed where this argument of it points; 0 if nobody knows."""
+        _, key, _, k = given
+        reach = written(self.w.name(key[1])) if key[0] == "to" else ()
+        return reach[k] if k < len(reach) else 0
+
+    def pointed_at(self, native: str, a: Side, b: Side, x: list[tuple[Expr, Expr]], known: Known) -> None:
+        """What is in the locals whose places a function is given that only reads them."""
+        c = emutest.Callee(native)
+        if c.func is None:
+            return
+        reads = [(emutest.SIZES.get(c.cls, 0) if c.func.this_const else 0, "the object")]
+        if isinstance(c.func.ret, demangle.Tag) and c.func.ret.key != "enum":
+            reads.append((0, ""))
+        for n, p in enumerate(c.func.params):
+            reads.append((emutest.width(p.to) if isinstance(p, demangle.Ptr) and p.to.const else 0, f"argument {n + 1}"))
+            reads += [(0, "")] * (max(emutest.width(p), 4) // 4 - 1)
+        for (size, what), (u, v) in zip(reads, x):
+            (cu, tu), (cv, tv) = lin(u), lin(v)
+            if tu != {SP: 1} or tv != {SP: 1}:
+                continue
+            for q in range(0, size, 4):
+                n = min(4, size - q)
+                i, j = known.settled(a.local(signed(cu) + q, n)), known.settled(b.local(signed(cv) + q, n))
+                if not self.equal(i, j) and (known.value(i) is None or known.value(i) != known.value(j)):
+                    self.differ("contents", f"{fcompare.plain(native)}: {what} has {self.show(i)} at +{q:x}", self.show(j), a, b, known)
+                    return
 
     def advance(self, s: Side, known: Known) -> tuple:
         """On to the next thing that isn't clear."""
@@ -1085,6 +1125,7 @@ class Walk:
                 if atom is None:
                     s.pc = to if yes else on
                     self.ways.add((before, s.pc))
+                    s.log = s.log, ("way", before, s.pc)
                     continue
                 if not any(a == atom for a, _ in s.asked):
                     s.asked += ((atom, before),)
@@ -1094,6 +1135,7 @@ class Walk:
                     return "ask", atom
                 s.pc = to if said == yes else on
                 self.ways.add((before, s.pc))
+                s.log = s.log, ("way", before, s.pc)
                 continue
             if r[0] == "switch":
                 e, table = r[1:]
@@ -1138,6 +1180,7 @@ class Walk:
         n = s.count[key] = s.count.get(key, 0) + 1
         result = ("result", key, n)
         native = self.w.name(at) if at is not None else ""
+        s.log = s.log, ("call", key, n, native)
         callee = emutest.Callee(native) if native.startswith(("??0", "??4")) else None
         size = emutest.SIZES.get(callee.cls, 0) if callee is not None else 0
         if size and lin(this)[1] == {SP: 1}:
@@ -1146,6 +1189,8 @@ class Walk:
                 for q in [q for q in d if first <= q < first + size]:
                     del d[q]
         reach = written(native) if at is not None else ()
+        if at is not None and not reach:
+            reach = (self.p.of_container(at),)
         for k, a in enumerate((this, *args)):
             c, terms = lin(a)
             if terms == {SP: 1}:
@@ -1212,6 +1257,7 @@ class Walk:
 
     def differ(self, what: str, x: str, y: str, a: Side, b: Side, known: Known) -> None:
         if what != "calls" and (a.loose or b.loose):
+            self.loose += 1
             return
         ours, theirs = {q for q, _ in b.asked}, {q for q, _ in a.asked}
         last = next(((q, known.facts[q]) for q, _ in reversed(a.asked) if q in ours and q in known.facts), None)
@@ -1247,8 +1293,8 @@ class Walk:
         todo = deque([(Side(self.p, self.p.address), Side(self.p, self.p.entry), Known())])
         seen: set[tuple] = set()
         visits: Counter[tuple] = Counter()
-        while todo and self.states < STATES:
-            a, b, known = todo.popleft()
+        while todo and self.states < self.most:
+            a, b, known = todo.popleft() if self.any is None or self.any.random() < 0.3 else todo.pop()
             self.states += 1
             try:
                 x = self.advance(a, known)
@@ -1266,12 +1312,14 @@ class Walk:
                 y = ("not yet", 0, 0, 0, 0)
             asked = x if x[0] in ("ask", "switch") else y
             place = a.pc, b.pc, a.frames, b.frames, asked[0]
-            key = *place, frozenset(known.facts.items())
+            # how much was called so far, too: a loop with a fixed number of rounds asks nothing new
+            key = *place, frozenset(known.facts.items()), sum(a.count.values()), sum(b.count.values())
             if key in seen:
                 continue
             seen.add(key)
             visits[place] += 1
-            if visits[place] > VISITS:
+            if visits[place] > (VISITS if self.any is None else self.most // 20):
+                self.unfinished.append((a.log, known))
                 continue
             if asked[0] == "ask":
                 self.fork(todo, a, b, known, asked[1])
@@ -1293,6 +1341,7 @@ class Walk:
                     continue
                 self.memory(a, b, known)
                 self.returned(a, b, known)
+                self.ends.append((a.log, known))
                 continue
             if self.quiet(a, x) | self.quiet(b, y):
                 todo.append((a, b, known))
@@ -1312,6 +1361,8 @@ class Walk:
                 self.fork(todo, *before, known, unsure)
                 continue
             self.memory(*before, known)
+            if ka[0] == "to":
+                self.pointed_at(self.w.name(ka[1]), *before, [(ta, tb), *pairs], known)
             for n, (u, v) in enumerate(pairs):
                 if not self.equal(u, v) and not self.equal(low(u), low(v)) and (known.value(u) is None or known.value(u) != known.value(v)):
                     self.differ("arguments", f"{self.called(ka)}'s argument {n + 1} is {self.show(u)}", self.show(v), a, b, known)
@@ -1319,8 +1370,10 @@ class Walk:
             if (ka[0] == "slot" or f is not None and f.has_this) and not self.equal(ta, tb):
                 self.differ("arguments", f"{self.called(ka)} is called for {self.show(ta)}", self.show(tb), a, b, known)
             if x[4] or y[4]:        # a jump to it at the end
+                self.ends.append((a.log, known))
                 continue
             todo.append((a, b, known))
+        self.unfinished += [(a.log, known) for a, _, known in todo]
 
     @staticmethod
     def fork(todo: deque[tuple[Side, Side, Known]], a: Side, b: Side, known: Known, q: Atom) -> None:
@@ -1385,10 +1438,19 @@ def look(a: int, known: dict[int, match.Equivalent], verbose: bool) -> Looked | 
         return Looked("ERROR", f"   ERROR  {a:08x}  {name}: {type(e).__name__}: {e}")
     walk = walked(p)
     p.close()
+    if walk.found:
+        # perhaps one of the engine's small functions is inline at one place here and at another there
+        p = emutest.Pair(WORLD, a, deep=True)
+        deeper = walked(p)
+        p.close()
+        if not deeper.found:
+            walk = deeper
     left = walk.unseen(a, a + (WORLD.exe.size(a) or 0)), walk.unseen(p.entry, WORLD.our_functions[p.entry][0])
-    how = "differ" if walk.found else "part" if any(left) else "same"
+    how = "differ" if walk.found else "part" if any(left) or walk.loose or walk.unknown else "same"
     kinds = ", ".join(f"{n} {what}" for what, n in Counter(d.what for d in walk.found.values()).items())
     some = f"; {len(left[0])} and {len(left[1])} jumps not both ways" if any(left) else ""
+    if walk.loose:
+        some += f"; {walk.loose} numbers unlike, but not to be compared"
     out = [f"{how:>8}  {a:08x}  {name}  ({walk.states} states, {time.time() - t:.1f} s{some}{'; ' + kinds if kinds else ''})"]
     if verbose:
         for what, first, at in zip(("the original's", "ours"), (a, p.entry), left):
@@ -1404,10 +1466,11 @@ def look(a: int, known: dict[int, match.Equivalent], verbose: bool) -> Looked | 
     return Looked(how, "\n".join(out))
 
 
-def walked(p: emutest.Pair, turned: int = 0) -> Walk:
+def walked(p: emutest.Pair, turned: int = 0, states: int = STATES, rng: random.Random | None = None) -> Walk:
     global TURNED
     TURNED = turned
-    walk = Walk(p)
+    walk = Walk(p, states)
+    walk.any = rng
     try:
         walk.run()
     except RecursionError as e:

@@ -6,7 +6,8 @@
                                   have to do the same with each
   --search SECONDS                looks for inputs instead: for that long, for each
                                   function (without addresses: each that equiv.tsv
-                                  has as `read`), and says what differs
+                                  has as `read`), and says what differs. It begins with
+                                  what tools/solve.py finds for each branch, and goes on from there
   --prove                         changes our machine code, one instruction at a
                                   time, and counts the changes that an input notices
   --keep                          with --search: keeps the inputs that notice them, and of
@@ -35,7 +36,7 @@ import sys
 import time
 import zlib
 from collections import Counter
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -65,6 +66,7 @@ STACK_SIZE = 0x40000
 ENTRY = STACK + 0x30000     # where esp is when a function starts
 HEAP = 0x30000000           # any pointer of the made-up world is in here
 NEW = 0x50000000            # what operator new gives
+ENGINE = 0x60000000         # lle, for the other modules
 IMPORTS = 0x7E000000        # what isn't in the module: 0x100 for each name
 END = 0x7D000000            # where a function returns to
 M32 = 0xFFFFFFFF
@@ -78,6 +80,7 @@ EAX, ECX, EDX, ESP, EIP = REGS["eax"], REGS["ecx"], REGS["edx"], REGS["esp"], ux
 SIZES = {m[1]: int(m[2], 0) for d in ("ee", "lle") for h in sorted((ROOT / "src" / d).glob("*.h"))
          for m in re.finditer(r"ASSERT_SIZE\((\w+), (\w+)\)", h.read_text())}
 SIZES |= {"U2DPoint<long>": 8, "U2DPoint<float>": 8, "U2DRectangle<long>": 16}
+CONTAINERS = {"vector": 16, "map": 16, "multimap": 16, "set": 16, "multiset": 16, "tree": 16, "list": 12, "deque": 20, "basic_string": 16}
 NATIVE = {
     "_ftol": "558bec83c4f49bd97dfe9b668b45fe80cc0c668945fcd96dfcdf7df4d96dfe8b45f48b55f8c9c3",
     "_EH_prolog": "6aff5064a100000000508b44240c64892500000000896c240c8d6c240c50c3",
@@ -131,6 +134,22 @@ class Body:
                 if o.type != x86.X86_OP_IMM or not self.addr <= o.imm < self.end:
                     return False
         return not self.sites and bool(self.ins) and self.ins[-1].mnemonic in ("ret", "jmp")
+
+    def reached(self, edges: Iterable[tuple[int, int]]) -> set[int]:
+        """The instructions that a run gets to at most, by the ways it took."""
+        out: set[int] = set()
+        for a in (self.addr, *(to for _, to in edges)):
+            while a not in out and (i := self.at.get(a)) is not None:
+                out.add(a)
+                if i.mnemonic == "jmp":
+                    if i.operands[0].type != x86.X86_OP_IMM:        # a switch: anywhere
+                        return set(self.at)
+                    a = i.operands[0].imm & M32
+                elif i.mnemonic == "ret" or i.mnemonic.startswith("j"):
+                    break
+                else:
+                    a += i.size
+        return out
 
     def rooms(self) -> list[int]:
         """Each push ecx at its start that stands for sub esp, 4: it makes room for a local."""
@@ -392,7 +411,15 @@ class World:
         self.mangled: dict[int, str] = {}
         self.dlls: dict[str | None, tuple[Any, dict[str, int]]] = {}
         self.folded: dict[int, int] = {}        # where lle has a function: its address here
+        self.engine: dict[int, int] = {}        # lle's functions as they are mapped here, and their sizes
+        self.engine_code = (0, 0)
+        self.engine_names: dict[int, str] = {}
+        self.engine_image = bytearray()
+        if MOD.name != "lle":
+            self.map_engine()
         self.load_original()
+        if MOD.name != "lle":
+            self.link_engine()
         self.uc.mem_map(OURS, 0x1000000)
         self.uc.mem_map(SCRATCH, 0x10000)
         self.uc.mem_map(STACK, STACK_SIZE)
@@ -447,11 +474,64 @@ class World:
         self.image = bytes(image)
         self.uc.mem_write(base, self.image)
 
+    def map_engine(self) -> None:
+        """The engine's DLL: a function that is inline on one side only and called there on the other is stepped into."""
+        pe, _ = self.exports_of(None)
+        lle = modules.load()["lle"]
+        size = (lle.end - lle.base + 0xFFF) & ~0xFFF
+        image = bytearray(size)
+        for s in pe.sections:
+            d = s.get_data()[:s.Misc_VirtualSize]
+            image[s.VirtualAddress:s.VirtualAddress + len(d)] = d
+            if s.Name.startswith(b".text"):
+                self.engine_code = ENGINE + s.VirtualAddress, ENGINE + s.VirtualAddress + s.Misc_VirtualSize
+        table = lle.map / "functions.tsv"
+        for line in table.read_text().splitlines()[1:] if table.exists() else []:
+            c = line.split("\t")
+            self.engine[int(c[0], 16) - lle.base + ENGINE] = int(c[1])
+        self.engine_image = image
+
+    def link_engine(self) -> None:
+        """Its addresses, and what it imports. A variable that the module imports as well is the same one."""
+        pe, exports = self.exports_of(None)
+        image, base = self.engine_image, modules.load()["lle"].base
+        shared = {exports[n] + base: a for n, a in self.fake.items() if n in exports and a >= IMPORTS}
+        d = pe.OPTIONAL_HEADER.DATA_DIRECTORY[5]
+        at, end = d.VirtualAddress, d.VirtualAddress + d.Size
+        while at < end:
+            page, size = struct.unpack_from("<II", image, at)
+            if not size:
+                break
+            for (e,) in struct.iter_unpack("<H", image[at + 8:at + size]):
+                if e >> 12 == 3:
+                    v = struct.unpack_from("<I", image, page + (e & 0xFFF))[0]
+                    struct.pack_into("<I", image, page + (e & 0xFFF), shared.get(v, v - base + ENGINE))
+            at += size
+        import pefile
+        pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+        for dll in pe.DIRECTORY_ENTRY_IMPORT:
+            for i in dll.imports:
+                name = i.name.decode() if i.name else f"{dll.dll.decode()}#{i.ordinal}"
+                slot = i.address - pe.OPTIONAL_HEADER.ImageBase
+                struct.pack_into("<I", image, slot, self.import_address(name))
+                self.slots[ENGINE + slot] = name
+        self.uc.mem_map(ENGINE, len(image))
+        self.uc.mem_write(ENGINE, bytes(image))
+
+    def in_engine(self, a: int) -> bool:
+        return self.engine_code[0] <= a < self.engine_code[1]
+
+    def size(self, a: int) -> int | None:
+        """A function's, of the module or of the engine."""
+        return self.engine.get(a) if self.in_engine(a) else self.exe.size(a)
+
     def import_address(self, name: str) -> int:
         if name not in self.fake:
             # functions of lle's with the same code are one there: the linker folded them
             exports = self.exports_of(None)[1] if name.startswith("?") and MOD.name != "lle" else {}
             a = IMPORTS + 0x100 * len(self.fake)
+            if name in exports and self.in_engine(ENGINE + exports[name]):
+                a = ENGINE + exports[name]
             self.fake[name] = a = self.folded.setdefault(exports[name], a) if name in exports else a
             if a not in self.fake_names or name in NATIVE:
                 self.fake_names[a] = name
@@ -485,7 +565,7 @@ class World:
     def through(self, a: int) -> int:
         """Behind a jmp [slot] or a jmp."""
         for _ in range(4):
-            b = self.read(a, 6) if self.inside(a) or OURS <= a < self.next else b""
+            b = self.read(a, 6) if self.inside(a) or OURS <= a < self.next or self.in_engine(a) else b""
             if b[:2] == b"\xff\x25":
                 t = self.imported_at(struct.unpack("<I", b[2:])[0])
                 if t is None:
@@ -502,6 +582,11 @@ class World:
             return self.fake_names[a]
         if a in self.our_functions:
             return self.our_functions[a][1]
+        if self.in_engine(a):
+            if not self.engine_names:
+                for n, rva in self.exports_of(None)[1].items():
+                    self.engine_names.setdefault(ENGINE + rva, n)
+            return self.engine_names.get(a) or f"lle:{a - ENGINE + modules.load()['lle'].base:08x}"
         return self.mangled.get(a) or self.exe.names.get(a) or f"{a:08x}"
 
     def pops(self, a: int) -> int | None:
@@ -525,7 +610,9 @@ class World:
             return int(m[1]) if m else self.declared_pops(n)
         if a in self.our_functions:
             return self.first_ret(self.read, a, self.our_functions[a][0] - a)
-        size = self.exe.size(a) or 0x4000
+        if not self.inside(a) and not self.in_engine(a):
+            return None             # what looked like a call, in a table for example
+        size = self.size(a) or 0x4000
         return self.first_ret(self.read, a, size)
 
     WINDOWS = {"timeGetTime": 0, "Sleep": 4, "PostQuitMessage": 4, "EnterCriticalSection": 4, "LeaveCriticalSection": 4,
@@ -647,7 +734,7 @@ class World:
             if a in self.our_functions:
                 end = self.our_functions[a][0]
             else:
-                end = a + (self.exe.size(a) or 0)
+                end = a + (self.size(a) or 0)
             self.bodies[a] = Body(self, a, end)
         return self.bodies[a]
 
@@ -660,6 +747,7 @@ class Result:
         self.how = ""
         self.value: object = None
         self.edges: set[tuple[int, int]] = set()        # a conditional jump and where it went
+        self.order: list[tuple[int, int]] = []
         self.ways: set[tuple] = set()                   # each with the two before it
         self.start: dict[int, int] = {}
         self.trace: list[tuple] = []        # reads and compares, in order
@@ -678,8 +766,9 @@ class Event:
 class Pair:
     """A function of the original's and ours of it."""
 
-    def __init__(self, world: World, address: int) -> None:
+    def __init__(self, world: World, address: int, deep: bool = False) -> None:
         self.w = world
+        self.deep = deep            # go into all of the engine's small functions, not only where one side does
         self.address = address
         world.notes = []
         self.entry, self.name = world.ours(address)
@@ -761,6 +850,7 @@ class Pair:
                    and (a[t] != b[t] and (w.exe.size(t) or 9999) < 0x200
                         or (w.exe.size(t) or 99) <= 0x40 and w.body(t).is_leaf()
                         or (w.exe.size(t) or 99) < 0x50 and re.search(r"@std@@|@V\?\$", w.name(t)) is not None)} - stepped
+            new |= {t for t in a.keys() | b.keys() if w.in_engine(t) and (a[t] != b[t] or self.deep) and (w.size(t) or 9999) < 0x100} - stepped
             if not new:
                 break
             stepped |= new
@@ -781,6 +871,7 @@ class Pair:
                         sizes[o.mem.disp] = max(sizes.get(o.mem.disp, 0), o.size)
             for site in body.sites:
                 self.locals.update({(site, d): n for d, n in sizes.items()})
+        self.contained: dict[int, int] | None = None
         self.fs = {a for a, i in self.ins.items() if "fs:" in i.op_str}
         self.jumps = {j.address: j for body in self.bodies.values() for j in body.jumps}
         self.rooms = [r for body in self.bodies.values() for r in body.rooms()]
@@ -792,6 +883,20 @@ class Pair:
         # the edges there are: each conditional jump's two ways
         self.all_edges = [{(j.address, t) for a in side for j in self.bodies[a].jumps
                            for t in (j.address + j.size, j.operands[0].imm & M32)} for side in self.sides]
+
+    def of_container(self, target: int) -> int:
+        """A function without a name that a container's member calls: how large the container is that both are of, most
+        likely. (push_back's insert is one for all pointers, and nobody gave it a name.) Also where the other side has
+        the member inline."""
+        if self.contained is None:
+            self.contained = {}
+            for a, body in self.bodies.items():
+                c = Callee(self.w.name(a))
+                if c.has_this and (size := CONTAINERS.get(c.cls.partition("<")[0].removeprefix("std::"))):
+                    for s in body.sites.values():
+                        if s.target is not None and Callee(self.w.name(s.target)).func is None:
+                            self.contained[s.target] = size
+        return self.contained.get(target, 0)
 
     # --- running
 
@@ -889,7 +994,8 @@ class Pair:
             if address == ENTRY:            # where it returns to
                 return
             key = self.origin.get(address, ("arg", (address - ENTRY) // 4 - 1))
-        elif OURS <= address < OURS + 0x1000000 or self.w.inside(address) and not self.w.is_data(address):
+        elif OURS <= address < OURS + 0x1000000 or ENGINE <= address < ENGINE + 0x1000000 \
+                or self.w.inside(address) and not self.w.is_data(address):
             if self.side == 0 and OURS <= address < OURS + 0x1000000:
                 self.astray(address)
             return          # a constant
@@ -948,6 +1054,7 @@ class Pair:
         if self.jumped is not None:
             way = self.jumped, address
             self.result.edges.add(way)
+            self.result.order.append(way)
             self.result.ways.add((*self.last_ways, way))
             self.last_ways = (*self.last_ways, way)[-2:]
             self.jumped = None
@@ -1032,6 +1139,9 @@ class Pair:
         if target is None:
             if site.mem is not None:
                 base, index, scale, disp = site.mem
+                if site.size in (3, 6) and OURS <= site.addr < w.next:      # as it is now: prove() may have changed it
+                    code = uc.mem_read(site.addr, site.size)
+                    disp = int.from_bytes(code[2:], "little", signed=True)
                 a = disp + (uc.reg_read(REGS[w.md.reg_name(base)]) if base else 0) \
                     + (uc.reg_read(REGS[w.md.reg_name(index)]) * scale if index else 0)
                 a &= M32
@@ -1141,9 +1251,14 @@ class Pair:
             e.this = self.look(ecx, None) if target is None else None
             if target is None and on_stack(ecx):
                 escapes.append((ecx, 0))
+            elif target is not None and on_stack(ecx) and (k := self.of_container(target)):
+                e.this = self.look(ecx, None)
+                escapes.append((ecx, k))
             for _ in range(n // 4):
                 v = word()
-                e.args.append(self.look(v, None, soft=True))
+                # nobody knows what it does with a local, or how large that is. What is there may be left over from something
+                # else, so it's compared only to see whether a change of ours is noticed (compare())
+                e.args.append(("local", self.bytes_at(v, 1)) if on_stack(v) else self.look(v, None, soft=True))
                 if on_stack(v):         # a number that the function reads by itself may be another after the call
                     escapes.append((v, self.locals.get((site.addr, v - ebp), 0) if self.number(("new", idx, v - ebp > 0)) & 1 else 0))
         e.writes = self.collect()
@@ -1316,6 +1431,8 @@ class Pair:
                 uc.mem_write(p << 12, w.image[(p << 12) - MOD.base:][:0x1000])
             elif OURS <= p << 12 < w.next:
                 uc.mem_write(p << 12, w.ours_as_loaded[(p << 12) - OURS:][:0x1000])
+            elif ENGINE <= p << 12 < ENGINE + len(w.engine_image):
+                uc.mem_write(p << 12, bytes(w.engine_image[(p << 12) - ENGINE:][:0x1000]))
             else:
                 continue
             if p in written:            # code may have run as it was
@@ -1358,6 +1475,8 @@ class Pair:
             return self.start.get(a, self.w.image[a - MOD.base])
         if OURS <= a < self.w.next:
             return -1               # a variable of ours that nobody has placed
+        if ENGINE <= a < ENGINE + len(self.w.engine_image):
+            return self.w.engine_image[a - ENGINE]
         if ("p", a >> 12) not in self.pages:
             self.pages["p", a >> 12] = self.page(a & ~0xFFF)
         return self.pages["p", a >> 12][a & 0xFFF]
@@ -1384,10 +1503,10 @@ class Pair:
         for key in given:
             if key[0] == "mem":
                 self.by_page.setdefault(key[1] >> 12, []).append(key[1])
-        return self.difference(a, b)
+        return self.difference(a, b, True)
 
-    def difference(self, a: Result, b: Result) -> str | None:
-        """What isn't the same on both sides, in words."""
+    def difference(self, a: Result, b: Result, strict: bool = False) -> str | None:
+        """What isn't the same on both sides, in words. Strict: also what may be nothing."""
         if a.lost:
             return None
         self.pages: dict = {}
@@ -1426,6 +1545,10 @@ class Pair:
                 return f"call {n}: {self.show(x)}: this {x.this}, ours {y.this}"
             for k, (p, q) in enumerate(zip(x.args, y.args)):
                 self.low_only = False
+                if p[0] == q[0] == "local":
+                    if strict and p != q:
+                        return f"call {n}: {self.show(x)}: argument {k}: what is in the local"
+                    continue
                 if not self.same(p, q):
                     return f"call {n}: {self.show(x)}: argument {k}: {fmt(p)}, ours {fmt(q)}"
                 if self.low_only:
@@ -1668,7 +1791,7 @@ def save_inputs(path: Path, inputs: dict[int, list[Input]]) -> None:
         path.unlink(missing_ok=True)
         return
     lines = [f"{a:08x}\t{seed}\t{spelled(given)}" for a, rows in sorted(inputs.items()) for seed, given in rows]
-    path.parent.mkdir(exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(INPUTS_HEADER + "".join(line.rstrip() + "\n" for line in lines))
 
 
@@ -1734,6 +1857,8 @@ def prove(p: Pair, bits: int, kept: list[Input]) -> tuple[int, int, list[Input],
         if not originals[n].edges | ours[n].edges <= covered:
             covered |= originals[n].edges | ours[n].edges
             needed.append(n)
+    body = p.bodies[p.entry]
+    reached = [body.reached(b.edges) for b in ours]
     changes = difftest.mutants(code, p.entry, relocated)
     for at, new, what in changes:
         old = bytes(w.uc.mem_read(at, len(new)))
@@ -1741,6 +1866,8 @@ def prove(p: Pair, bits: int, kept: list[Input]) -> tuple[int, int, list[Input],
         w.uc.ctl_remove_cache(at, at + len(new))
         lives = True
         for k, n in enumerate(keep):
+            if at not in reached[n] and at in body.at:
+                continue
             s, g = inputs[n]
             try:
                 b = p.run(1, s, g, bits)
@@ -1766,7 +1893,7 @@ def fmt(x: tuple) -> str:
         if x[0] == "p":
             s += f"={x[2][:24]!r}"
         return s
-    if x and x[0] == "stack":
+    if x and x[0] in ("stack", "local"):
         b = [q for q in x[1]]
         return "&" + "".join("??" if q is None else f"{q:02x}" for q in b[:16])
     return str(x)
@@ -1826,7 +1953,8 @@ def work(a: int, job: Job) -> Answer:
             return Answer(a, True, f"   agree  {a:08x}  {name}  (matches as the headers are now)", [])
         p = Pair(w, a)
         if job.search:
-            found = p.search(job.search, job.seed, start=job.inputs.get(a, []))
+            import solve        # it needs this module, by its name
+            found = p.search(job.search, job.seed, start=job.inputs.get(a, []) + solve.inputs(p, job.seed))
         else:       # and as the graphics thread has the FPU
             found = replay(p, job.inputs.get(a, []), 24) or replay(p, job.inputs.get(a, []), 53)
         if not p.runs and not found:

@@ -374,13 +374,18 @@ into the stack it was given. Compared are:
 A local that nobody has written is one: the function that was given its place fills it in,
 also where the compiler made room for it with `push ecx`.
 
-Where only one side has a function inline, the tool steps into it on the other. The same goes for three small
-functions of the engine that ee's code has inline at one place and imports at another. What the engine's
+Where only one side has a function inline, the tool steps into it on the other. The engine's DLL
+is in the emulator's memory, too, so this goes for its functions as well (`GE3DPoint`'s
+assignment, `UString`'s destructor), up to 0x100 bytes. What the engine's
 linker folded into one function is one here, whichever of its names our code imports. Our
 code uses the original's variables and functions, by the names that the hook uses.
 
 `make emutest MOD=ee SEARCH=30 NAME=005e191d V=1` looks for inputs for 30 seconds: it
-starts from random ones and changes the numbers that decide the branches not taken yet.
+starts from those that `tools/solve.py` works out and from random ones, and changes the
+numbers that decide the branches not taken yet. `solve.py` takes the questions that lead to
+each branch from the walk below ("The same questions") and looks for a memory that answers
+them so: of eight computer players' functions that random inputs hardly got into, it takes
+most of the branches in seconds.
 Whatever differs is printed with its input, and either ours is wrong or the tool has
 the world wrong: look at both functions there. `tools/emutest.py ADDRESS --search 30
 --keep` changes our code as `PROVE=1` does for a test, and keeps in
@@ -435,6 +440,8 @@ It says for each equivalent:
 - `part`: nothing differs as far as it looked. It gives up on a loop after
   some rounds and on a function after 4000 states, and says how many jumps it
   hasn't seen both ways. That's less than proof: a mistake there isn't noticed.
+  It's also `part` if one side calls a function that the other has inline and
+  that can't be stepped into: numbers aren't compared from there on.
 - `differ`: a hint, not a verdict. Two ways to compute a number look like two
   numbers, and a function that's inline on one side only confuses it. `V=1`
   shows the questions that led there. If it's none, the function gets a row
@@ -449,6 +456,13 @@ used to (74 of 82; the others are mostly tests whose answer changes nothing).
 It found three mistakes when it was written, all in functions that had been
 tested or emulated: 00615e6a and 005a00ed in `ee`, and
 GETerrainMesh::Save (1003f757) in `lle`.
+
+Until late December 2026 `same` was said too easily. The bar for hit points was drawn under
+the unit's picture (`ee:006526e7`), and the walk called it `same`: once an engine function was
+called on only one side, it had stopped comparing numbers, and it never looked at what is in a
+local that is passed by its place. Now it steps into the engine's small functions, compares
+the contents of what is passed as `const`, and goes on behind loops with a fixed number of
+rounds.
 
 ### The maths tables
 
