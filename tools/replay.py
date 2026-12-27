@@ -48,6 +48,7 @@ from typing import NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules  # noqa: E402
+import triggers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORDINGS = ROOT / "config" / "ee" / "replay"
@@ -91,6 +92,7 @@ class Recording(NamedTuple):
     options: dict[str, str]
     ticks: int
     orders: list[Order]
+    triggers: str               # the line that the game's side reads, or empty
 
 
 def load(path: Path) -> Recording:
@@ -98,6 +100,7 @@ def load(path: Path) -> Recording:
     options: dict[str, str] = {}
     fields: dict[str, str] = {}
     orders: list[Order] = []
+    effects: list[list[str]] = []
     for n, line in enumerate(path.read_text().splitlines(), 1):
         c = line.split("\t")
         try:
@@ -118,6 +121,11 @@ def load(path: Path) -> Recording:
             elif c[0] in ("start", "seed", "ticks", "computers", "file", "campaign", "storm"):
                 fields[c[0]] = c[1]
                 head.append(line)
+            elif c[0] in triggers.KINDS:
+                effects.append(c)
+                head.append(line)
+                if (c[0] == "triggers") != (len(effects) == 1):
+                    raise ValueError("triggers comes once, before what belongs to it")
             else:
                 raise ValueError(f"unknown line {c[0]}")
         except (ValueError, IndexError) as e:
@@ -127,7 +135,11 @@ def load(path: Path) -> Recording:
             or (start == "campaign") != ("campaign" in fields) \
             or not fields.get("seed", "").isdigit() or not fields.get("ticks", "").isdigit():
         raise ReplayError(f"{path}: wants start (random; scenario or saved, with file; campaign, with campaign and file), seed and ticks")
-    return Recording(path, head, start, options, int(fields["ticks"]), orders)
+    try:
+        packed = f"triggers\t{int(effects[0][1])}\t{triggers.pack(effects[1:]).hex()}" if effects else ""
+    except (ValueError, KeyError, IndexError) as e:
+        raise ReplayError(f"{path}: triggers: {e}")
+    return Recording(path, head, start, options, int(fields["ticks"]), orders, packed)
 
 
 def recordings(names: list[Path]) -> list[Recording]:
@@ -192,7 +204,12 @@ def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off:
     hashes.unlink(missing_ok=True)
     if calls:
         calls.unlink(missing_ok=True)
-    env = {"TD_REPLAY": winpath(rec.path), "TD_REPLAY_HASH": winpath(hashes),
+    path = rec.path
+    if rec.triggers:            # with the bytes of its triggers in place of the lines
+        path = hashes.with_suffix(".rec")
+        path.write_text("".join(l + "\n" for l in rec.path.read_text().splitlines() if l.split("\t")[0] not in triggers.KINDS)
+                        + rec.triggers + "\n")
+    env = {"TD_REPLAY": winpath(path), "TD_REPLAY_HASH": winpath(hashes),
            "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(live),
            "TD_REPLAY_DRAW": str(int(draw or live == 1)), "TD_REPLAY_COMMA": str(int(comma))}
     if orders:
@@ -372,6 +389,7 @@ class Kept:
     def path(self, rec: Recording, ticks: int) -> Path:
         h = self.common.copy()
         self.add(h, rec.path)
+        h.update(rec.triggers.encode())
         return self.dir / f"{rec.path.stem}-{ticks or rec.ticks}-{h.hexdigest()[:24]}.hash"
 
     def get(self, rec: Recording, ticks: int) -> Run | None:

@@ -73,6 +73,7 @@ the repository. Lines, split by tabs:
 | `computers` | how many computer players on a random map |
 | `seed`, `ticks` | |
 | `storm` | the tick and the kind (1 rain, 2 snow, 3 hurricane, 4 blizzard) of a storm to put into the weather, and the weather on: the game never makes one by itself (BUGS.md), and only a saved game or scenario of somebody's would have one |
+| `triggers` | the tick before which triggers are loaded, in place of the game's own, as the scenario editor's "triggers only" does; what they are is in the lines after it: `area`, `object`, `trigger`, and below a trigger its own `condition` and `effect` lines (the seconds first), with `FIELD=VALUE` for each field that isn't 0. The fields are `tools/scn.py`'s; one that refers to an area, an object or a trigger may have its name. `tools/triggers.py` makes a scenario's bytes of them |
 | `order` | the tick it comes before, +0xd (`mForce`, which isn't in the message's bytes), the name, for reading, and the message as it goes over the wire, in hex |
 
 A new one: write the settings, then

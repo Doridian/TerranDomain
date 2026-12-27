@@ -157,6 +157,20 @@ public:
 
 extern EEEnvironmentManager *DAT_00918e28;      // the world's
 
+class FSFile;
+
+class LLE_API FSMemoryFile {                    // lle's; it owns its data
+public:
+    FSMemoryFile(unsigned char *data, U32 size, U32 increment, bool doubles);
+    virtual ~FSMemoryFile();
+    U32 mUnknown04[0x100];                      // more than it needs
+};
+
+class EEScenarioManager {
+public:
+    S32 FUN_005a3dfa(U32 major, U32 minor, FSFile *file);       // loads triggers in place of its own
+};
+
 // --- the recording ---
 
 struct Order {
@@ -166,7 +180,7 @@ struct Order {
     unsigned char *bytes;
 };
 
-static bool g_on, g_storms, g_live, g_take, g_draw, g_started;
+static bool g_on, g_storms, g_triggers, g_live, g_take, g_draw, g_started;
 static HANDLE g_hash = INVALID_HANDLE_VALUE, g_out = INVALID_HANDLE_VALUE, g_dump = INVALID_HANDLE_VALUE;
 static U32 g_seed, g_haveSeed, g_end, g_dumpFirst, g_dumpLast;
 static char *g_text;            // the recording's lines
@@ -238,6 +252,19 @@ static const char *field(const char *word)
     return NULL;
 }
 
+// The bytes at p, in hex, to the end of the line; returns the end of them.
+static unsigned char *unhex(const char *p, unsigned char *bytes)
+{
+    while (*p == '\t' || *p == ' ')
+        p++;
+    for (; *p > ' '; p += 2) {
+        char pair[3] = { p[0], p[1], 0 };
+        const char *r = pair;
+        *bytes++ = (unsigned char)number(r, 16);
+    }
+    return bytes;
+}
+
 static void load()
 {
     char value[MAX_PATH + 40];
@@ -269,16 +296,11 @@ static void load()
         while (*q && *q != '\t' && *q != '\n')
             q++;
         o.bytes = bytes;
-        while (*q == '\t' || *q == ' ')
-            q++;
-        for (; *q > ' '; q += 2) {
-            char pair[3] = { q[0], q[1], 0 };
-            const char *r = pair;
-            *bytes++ = (unsigned char)number(r, 16);
-        }
+        bytes = unhex(q, bytes);
         o.size = bytes - o.bytes;
     }
     g_storms = field("storm") != NULL;
+    g_triggers = field("triggers") != NULL;
     p = field("seed");
     if (p) {
         g_seed = number(p, 10);
@@ -629,6 +651,21 @@ static void make_storms()
     }
 }
 
+// The line `triggers TICK BYTES` of the recording: a scenario's, for this game, as the editor's
+// "triggers only" loads them (0058d34e). tools/replay.py makes the bytes.
+static void load_triggers()
+{
+    const char *p = field("triggers");
+    if (number(p, 10) != g_ticks)
+        return;
+    g_triggers = false;
+    unsigned char *bytes = (unsigned char *)operator new(lstrlenA(p));
+    FSMemoryFile file(bytes, unhex(p, bytes) - bytes, 1000, true);
+    EEScenarioManager *manager = *(EEScenarioManager **)((char *)&DAT_00918300 + 0xb24);
+    if (manager->FUN_005a3dfa(0, 231, (FSFile *)&file))
+        finish("triggers");
+}
+
 void EEPhysics::replay_tick()
 {
     if (!on() || !mRunning) {
@@ -642,6 +679,8 @@ void EEPhysics::replay_tick()
         U32 before = mTickNumber;
         if (g_storms)
             make_storms();
+        if (g_triggers)
+            load_triggers();
         FUN_00546c63();
         if (mTickNumber != before) {
             g_ticks++;

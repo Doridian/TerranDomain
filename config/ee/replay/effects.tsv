@@ -1,0 +1,428 @@
+# What a scenario's triggers can do, some of each kind, made up by chance; then a cinematic, and a victory
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Epoch	10
+option	Starting Resources	2
+seed	502
+computers	2
+triggers	100
+area	camp	x=32	y=48	left=24	top=42	right=40	bottom=54	is_rect=1	is_point=1
+area	cap2	x=26	y=23	left=18	top=16	right=32	bottom=30	is_rect=1	is_point=1
+area	cap3	x=68	y=36	left=60	top=28	right=76	bottom=44	is_rect=1	is_point=1
+area	middle	x=43	y=36	left=36	top=30	right=50	bottom=42	is_rect=1	is_point=1
+area	continent	x=43	y=36	is_point=1	field_5c=1
+area	towns	x=26	y=23	is_point=1	field_5c=2
+object	inf	players=7	dbobject=31	field_81=1	field_58=7	field_60=7
+object	inf2	players=7	dbobject=31	field_81=1	field_58=7	field_60=7
+object	tank	players=7	dbobject=155	field_81=1	field_58=7	field_60=7
+object	truck	players=7	dbobject=204	field_81=1	field_58=7	field_60=7
+object	prophet	players=7	dbobject=216	field_81=1	field_58=7	field_60=7
+object	priest	players=7	dbobject=230	field_81=1	field_58=7	field_60=7
+object	fighter	players=7	dbobject=8	field_81=1	field_58=7	field_60=7
+object	fighter2	players=7	dbobject=217	field_81=1	field_58=7	field_60=7
+object	heli	players=7	dbobject=304	field_81=1	field_58=7	field_60=7
+object	bomber	players=7	dbobject=9	field_81=1	field_58=7	field_60=7
+object	u668	players=7	dbobject=668	field_81=1	field_58=7	field_60=7
+object	airport	players=7	dbobject=66	field_81=1	field_58=7	field_60=7
+object	b37	players=7	dbobject=37	field_81=1	field_58=7	field_60=7
+object	capitol	players=7	dbobject=41	field_81=1	field_58=7	field_60=7
+object	cit	players=7	dbobject=32	field_81=1	field_58=7	field_60=7
+object	citf	players=7	dbobject=480	field_81=1	field_58=7	field_60=7
+object	enemycap	players=8	dbobject=41	field_81=1	field_58=7	field_60=7
+object	enemycit	players=8	dbobject=32	field_81=1	field_58=7	field_60=7
+object	enemy3cit	players=9	dbobject=480	field_58=7	field_60=7
+object	trees	count_to=5	field_81=1	field_58=7	field_60=7
+object	all1	players=7	field_58=7	field_60=7
+object	all2	players=8	field_81=1	field_58=7	field_60=7
+object	typed	players=6	type=13	field_81=1	field_58=7	field_60=7
+object	typed2	players=3	type=17	field_81=1	field_58=7	field_60=7
+object	typed3	players=4	type=80	field_81=1	field_58=7	field_60=7
+object	among	players=7	dbobject=31	among_object=all1	field_81=1	field_58=7	field_60=7
+object	inarea	players=7	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	notinarea	players=8	field_81=1	in_area=2	area=cap2	field_58=7	field_60=7
+object	near	players=7	field_81=1	is_near=1	distance=1	near_object=capitol	field_58=7	field_60=7
+object	notnear	players=7	field_81=1	is_near=2	distance=6	near_object=tank	field_58=7	field_60=7
+object	range0	players=9	field_81=1	in_range=1	range_from=6	range_to=240	field_58=7	field_60=7	in_percent=1
+object	range1	players=8	field_81=1	in_range=2	property=17	range_from=53	range_to=212	field_58=7	field_60=7	in_percent=1
+object	range2	players=9	field_81=1	in_range=2	property=20	range_from=42	range_to=165	field_58=7	field_60=7
+object	doing	players=7	field_81=1	field_78=1	field_58=7	field_5c=1002	field_60=7
+object	by	players=7	field_81=1	field_74=1	field_58=8	field_60=8
+object	seen	players=7	field_81=1	field_7c=2	field_58=7	field_60=7
+object	new0	players=8	dbobject=37	count_from=1	count_to=1	in_area=1	is_near=1	area=cap2	distance=2	near_object=capitol	property=6	range_from=40	range_to=66	field_58=7	field_60=7
+object	new1	players=5	dbobject=204	count_from=1	count_to=1	field_81=1	in_area=1	in_range=1	area=camp	near_object=capitol	property=3	range_from=6	range_to=83	field_58=7	field_60=7
+object	new2	players=8	dbobject=9	count_from=1	count_to=3	in_area=1	area=camp	near_object=capitol	property=3	range_from=45	range_to=59	field_58=7	field_60=7	in_percent=1
+object	new3	players=5	dbobject=230	count_from=1	count_to=3	field_81=1	in_area=1	in_range=2	area=middle	distance=3	near_object=capitol	property=2	range_from=49	range_to=69	field_58=7	field_60=7
+object	new4	players=5	dbobject=31	count_from=1	count_to=3	in_area=1	in_range=1	area=camp	distance=4	near_object=capitol	range_from=14	range_to=86	field_58=7	field_60=7
+object	new5	players=7	dbobject=304	count_from=1	count_to=2	field_81=1	in_area=1	in_range=1	area=cap3	distance=4	near_object=capitol	property=6	range_from=47	range_to=66	field_58=7	field_60=7
+object	new6	players=7	dbobject=303	count_from=1	count_to=3	field_81=1	in_area=1	area=cap3	distance=3	near_object=capitol	property=2	range_from=29	range_to=55	field_58=7	field_60=7
+object	new7	players=8	dbobject=31	count_from=1	count_to=1	in_range=2	area=camp	distance=4	near_object=capitol	property=12	range_from=22	range_to=100	field_58=7	field_60=7
+object	new8	players=9	dbobject=267	count_from=1	count_to=1	field_81=1	in_area=1	is_near=1	in_range=1	area=cap2	near_object=capitol	property=11	range_from=19	range_to=67	field_58=7	field_60=7
+object	new9	players=5	dbobject=9	count_from=1	count_to=3	field_81=1	in_area=1	in_range=2	area=cap3	near_object=capitol	property=9	range_from=44	range_to=100	field_58=7	field_60=7
+object	new10	players=2	dbobject=304	count_from=1	count_to=3	field_81=1	in_area=1	in_range=2	area=cap3	distance=2	near_object=capitol	property=4	range_from=24	range_to=54	field_58=7	field_60=7	in_percent=1
+object	new11	players=7	dbobject=37	count_from=1	count_to=1	in_area=1	in_range=2	area=middle	distance=4	near_object=capitol	property=7	range_from=37	range_to=77	field_58=7	field_60=7
+object	newtype0	players=8	type=29	count_from=1	count_to=2	field_81=1	in_area=1	area=cap3	field_58=7	field_60=7
+object	newtype1	players=8	type=84	count_from=1	count_to=2	field_81=1	in_area=1	area=cap3	field_58=7	field_60=7
+object	newtype2	players=8	type=43	count_from=1	count_to=2	field_81=1	in_area=1	area=middle	field_58=7	field_60=7
+object	make0	players=7	dbobject=66	count_from=1	count_to=1	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make1	players=7	dbobject=37	count_from=1	count_to=1	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make2	players=7	dbobject=31	count_from=6	count_to=6	field_81=1	in_area=1	area=middle	field_58=7	field_60=7
+object	make3	players=7	dbobject=155	count_from=3	count_to=3	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make4	players=7	dbobject=204	count_from=2	count_to=2	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make5	players=7	dbobject=216	count_from=2	count_to=2	field_81=1	in_area=1	area=middle	field_58=7	field_60=7
+object	make6	players=7	dbobject=230	count_from=2	count_to=2	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make7	players=7	dbobject=8	count_from=2	count_to=2	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make8	players=7	dbobject=217	count_from=1	count_to=1	field_81=1	in_area=1	area=middle	field_58=7	field_60=7
+object	make9	players=7	dbobject=304	count_from=1	count_to=1	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make10	players=7	dbobject=9	count_from=1	count_to=1	field_81=1	in_area=1	area=camp	field_58=7	field_60=7
+object	make11	players=7	dbobject=668	count_from=1	count_to=1	field_81=1	in_area=1	area=middle	field_58=7	field_60=7
+object	foe0	players=8	dbobject=31	count_from=4	count_to=4	field_81=1	in_area=1	area=cap2	field_58=7	field_60=7
+object	foe1	players=8	dbobject=155	count_from=2	count_to=2	field_81=1	in_area=1	area=cap2	field_58=7	field_60=7
+object	foe2	players=8	dbobject=230	count_from=1	count_to=1	field_81=1	in_area=1	area=cap2	field_58=7	field_60=7
+object	foe3	players=8	dbobject=204	count_from=1	count_to=1	field_81=1	in_area=1	area=cap2	field_58=7	field_60=7
+object	third	players=9	dbobject=31	count_from=3	count_to=3	field_81=1	in_area=1	area=cap3	field_58=7	field_60=7
+trigger	all
+effect	1	kind=1	object=make0
+effect	1	kind=1	object=make1
+effect	1	kind=1	object=make2
+effect	1	kind=1	object=make3
+effect	1	kind=1	object=make4
+effect	1	kind=1	object=make5
+effect	1	kind=1	object=make6
+effect	1	kind=1	object=make7
+effect	1	kind=1	object=make8
+effect	1	kind=1	object=make9
+effect	1	kind=1	object=make10
+effect	1	kind=1	object=make11
+effect	1	kind=1	object=foe0
+effect	1	kind=1	object=foe1
+effect	1	kind=1	object=foe2
+effect	1	kind=1	object=foe3
+effect	1	kind=1	object=third
+effect	1	kind=1	object_action=5	object=typed2	field_160=4	area_164=continent	object_168=cit	field_193=1
+effect	15	kind=1	object_action=7	object=notnear	field_15c=5
+effect	16	kind=1	object_action=2	object=trees
+effect	17	field_8c=abc	kind=1	object_action=10	object=typed
+effect	17	kind=1	object_action=11	field_14c=90	object=range1	field_190=1
+effect	18	kind=1	object_action=8	field_148=20	field_108=1	object=range0
+effect	19	field_c8=21	players=9	field_e0=9	player_action=5	kind=2	tech=7	field_16c=3	field_170=1	field_174=8	area_178=continent	object_17c=fighter2	area_120=cap2	field_114=3	field_118=100	object_124=cit	field_189=1	field_18b=1
+effect	20	players=7	player_action=1	kind=2	area_178=cap3	object_17c=inf	field_18f=1	area_120=cap3	field_118=59	object_124=enemycap	field_18a=1	field_18b=1
+effect	21	text=hello	objective=go	field_d4=2	text_action=3	kind=4	objective_list=2	object=all2	clears_list=1
+effect	21	kind=5	field_134=19	world_action=1	field_188=1
+effect	22	kind=5	area_12c=cap3	object_130=heli	world_action=2
+effect	23	kind=5	field_128=163	area_12c=continent	object_130=u668	world_action=3
+effect	24	players=9	kind=6	computer_action=2	area_120=towns	objects=make2,fighter2	object_124=trees	field_18c=1	field_18a=1	field_18b=1
+effect	25	players=4	kind=6	computer_action=4	field_188=1	field_ec=6
+effect	25	players=2	kind=6	computer_action=5	field_e8=61	field_110=0.5	field_114=47	field_118=15
+effect	26	players=8	kind=6	object=230	computer_action=6	field_114=240	field_118=155
+effect	27	field_d8=7	kind=1	object_action=9	object=foe0
+effect	28	kind=1	object_action=4	object=prophet
+effect	29	kind=1	object=newtype0
+effect	29	kind=1	object_action=6	object=capitol	field_160=7	area_164=middle	object_168=tank	field_193=1
+effect	30	kind=1	object_action=7	object=tank	field_15c=7
+effect	31	kind=1	object_action=2	object=range1
+effect	32	field_8c=abc	kind=1	object_action=10	object=inf2
+effect	33	kind=1	object_action=11	field_14c=240	object=notinarea
+effect	33	kind=1	object_action=12	field_148=41	field_108=1	object=trees	field_190=1
+effect	34	field_c8=23	field_cc=2	players=5	field_e0=3	player_action=4	kind=2	tech=8080	field_16c=10	field_174=77	area_178=middle	object_17c=enemy3cit	field_191=1	area_120=cap3	field_114=2	field_118=82	object_124=airport	field_18a=1	field_18b=1
+effect	35	players=7	player_action=1	kind=2	area_178=middle	object_17c=enemy3cit	area_120=middle	field_114=4	field_118=56	object_124=enemycit	field_189=1	field_18a=1
+effect	36	text_seconds=5	text=hello	objective=go	field_d4=9	text_action=2	kind=4	objective_list=2	object=fighter2
+effect	37	kind=5	field_134=7	field_138=1	world_action=1	field_188=1
+effect	37	kind=5	field_128=31	area_12c=camp	object_130=b37	world_action=3
+effect	38	players=4	kind=6	computer_action=1	area_120=cap2	objects=inf	object_124=inarea	field_18c=1	field_18b=1
+effect	39	players=9	kind=6	computer_action=4
+effect	40	players=4	kind=6	computer_action=5	field_e8=2	field_110=0.5	field_114=5	field_118=24
+effect	41	players=8	kind=6	object=heli	computer_action=6	field_114=480	field_118=113
+effect	41	field_d8=8	kind=1	object_action=9	object=foe1
+effect	42	kind=1	object_action=3	object=prophet
+effect	43	kind=1	object=new1
+effect	44	kind=1	object_action=5	object=notnear	field_160=20	area_164=middle	object_168=truck
+effect	45	kind=1	object_action=7	object=all2	field_15c=1
+effect	45	kind=1	object_action=2	object=inf2
+effect	46	field_8c=abc	kind=1	object_action=10	object=by
+effect	47	kind=1	object_action=11	field_14c=286	object=enemy3cit	field_190=1
+effect	48	kind=1	object_action=8	field_148=27	field_108=2	field_14c=20	object=inarea	field_190=1
+effect	49	field_c8=26	players=8	field_e0=9	player_action=11	kind=2	tech=1084	field_16c=17	field_170=1	field_174=43	area_178=towns	object_17c=all1	field_18f=1	area_120=camp	field_114=5	field_118=38	object_124=near	field_18b=1
+effect	49	players=7	player_action=1	kind=2	area_178=middle	object_17c=truck	area_120=camp	field_114=1	field_118=23	object_124=trees	field_18a=1	field_18b=1
+effect	50	text_seconds=5	text=hello	objective=go	field_d4=2	text_action=2	kind=4	objective_list=1	object=typed3
+effect	51	kind=5	field_134=9	field_188=1
+effect	52	kind=5	field_128=22	area_12c=towns	object_130=tank	world_action=2	field_192=1
+effect	53	kind=5	field_128=200	area_12c=cap2	object_130=fighter2	world_action=3
+effect	53	players=8	kind=6	area_120=camp	objects=all2,newtype1	object_124=notnear	field_189=1	field_18c=1	field_18a=1
+effect	54	players=2	kind=6	computer_action=4	field_188=1	field_ec=2
+effect	55	players=9	kind=6	computer_action=5	field_e8=27	field_114=46	field_118=40
+effect	56	players=4	kind=6	object=range1	computer_action=6	field_114=267	field_118=204
+effect	57	field_d8=9	kind=1	object_action=9	object=foe1
+effect	57	kind=1	object_action=4	object=fighter
+effect	58	kind=1	object=new6
+effect	59	kind=1	object_action=5	object=b37	area_164=middle	object_168=typed2	field_190=1	field_193=1
+effect	60	kind=1	object_action=7	object=typed2	field_15c=6
+effect	61	kind=1	object_action=2	object=inf2
+effect	61	field_8c=abc	kind=1	object_action=10	object=inf2
+effect	62	kind=1	object_action=11	field_14c=283	object=typed	field_190=1
+effect	63	kind=1	object_action=8	field_148=28	field_14c=50	object=seen
+effect	64	field_c8=25	players=9	field_e0=8	player_action=4	kind=2	tech=13008	field_16c=14	field_174=10	area_178=middle	object_17c=inf	area_120=middle	field_114=3	field_118=67	object_124=range0	field_18a=1	field_18b=1
+effect	65	players=7	player_action=1	kind=2	area_178=cap3	object_17c=inf2	area_120=middle	field_114=1	object_124=inf2	field_18b=1
+effect	65	kind=3	trigger=3
+effect	66	text=hello	objective=go	field_d4=7	text_action=2	kind=4	objective_list=1	object=notnear	clears_list=1	field_114=2
+effect	67	kind=5	field_134=20	field_138=1	world_action=1
+effect	68	kind=5	field_128=20	area_12c=cap2	object_130=notnear	world_action=3
+effect	69	players=9	kind=6	computer_action=2	area_120=middle	objects=newtype2	object_124=priest	field_189=1
+effect	69	players=8	kind=6	computer_action=4	field_ec=2
+effect	70	players=8	kind=6	computer_action=5	field_e8=61	field_110=0.5	field_114=31	field_118=37
+effect	71	players=9	kind=6	object=668	computer_action=6	field_114=480	field_118=204
+effect	72	field_d8=7	kind=1	object_action=9	object=tank
+effect	73	kind=1	object_action=4	object=fighter
+effect	73	kind=1	object=new6
+effect	74	kind=1	object_action=5	object=enemy3cit	field_160=19	area_164=continent	object_168=typed	field_18d=1	field_193=1
+effect	75	kind=1	object_action=7	object=heli	field_15c=6
+effect	76	kind=1	object_action=1	object=typed2
+effect	77	field_8c=abc	kind=1	object_action=10	object=trees
+effect	77	kind=1	object_action=11	field_14c=279	object=u668	field_190=1
+effect	78	kind=1	object_action=8	field_148=18	field_14c=1	object=tank	field_190=1
+effect	79	field_c8=4	players=7	field_e0=9	player_action=9	kind=2	tech=1118	field_16c=19	field_170=2	field_174=8	area_178=continent	object_17c=fighter2	field_18f=1	area_120=cap3	field_114=3	field_118=97	object_124=enemycap	field_189=1	field_18a=1
+effect	80	players=7	player_action=1	kind=2	area_178=camp	object_17c=all1	field_18f=1	area_120=middle	field_118=1	object_124=fighter2	field_189=1
+effect	81	kind=3	trigger=2
+effect	81	text=hello	objective=go	field_d4=7	text_action=3	kind=4	objective_list=1	object=citf	clears_list=1
+effect	82	kind=5	field_134=19	field_138=1	world_action=1	field_188=1
+effect	83	kind=5	field_128=22	area_12c=middle	object_130=notinarea	world_action=2
+effect	84	kind=5	field_128=234	area_12c=towns	object_130=near	world_action=3	field_192=1
+effect	85	players=8	kind=6	computer_action=1	area_120=cap2	object_124=u668	field_18c=1
+effect	85	players=4	kind=6	computer_action=4	field_ec=3
+effect	86	players=2	kind=6	computer_action=5	field_e8=75	field_110=10	field_114=47	field_118=7
+effect	87	players=8	kind=6	object=480	computer_action=6	field_114=62	field_118=204
+effect	88	field_d8=8	kind=1	object_action=9	object=tank
+effect	89	kind=1	object_action=4	object=prophet
+effect	89	kind=1	object=newtype0
+effect	90	kind=1	object_action=5	object=typed	field_160=4	area_164=middle	object_168=prophet	field_18d=1	field_193=1
+effect	91	kind=1	object_action=7	object=bomber	field_15c=1
+effect	92	kind=1	object_action=1	object=typed2
+effect	93	field_8c=abc	kind=1	object_action=10	object=seen
+effect	93	kind=1	object_action=11	field_14c=309	object=fighter2
+effect	94	kind=1	object_action=12	field_148=17	field_108=1	object=trees	field_190=1
+effect	95	field_c8=30	players=7	field_e0=6	player_action=4	kind=2	tech=1438	field_16c=22	field_174=123	area_178=middle	object_17c=near	field_18f=1	field_191=1	area_120=cap3	field_114=1	field_118=54	object_124=range1
+effect	96	players=7	player_action=1	kind=2	area_178=middle	object_17c=enemycap	field_18f=1	area_120=continent	field_114=2	field_118=66	object_124=notnear
+effect	97	trigger_action=1	kind=3	trigger=2
+effect	97	text_seconds=1	text=hello	objective=go	field_d4=9	text_action=1	kind=4	object=fighter
+effect	98	kind=5	field_134=10	field_138=1	world_action=6
+effect	99	kind=5	field_128=244	area_12c=cap3	object_130=all1	world_action=3	field_192=1
+effect	100	players=6	kind=6	computer_action=1	area_120=cap2	objects=inf2	object_124=typed	field_18c=1
+effect	101	players=2	kind=6	computer_action=4	field_188=1
+effect	101	players=4	kind=6	computer_action=5	field_e8=86	field_110=10	field_114=13	field_118=50
+effect	102	players=6	kind=6	object=668	computer_action=6	field_114=42	field_118=480
+effect	103	field_d8=7	kind=1	object_action=9	object=truck
+effect	104	kind=1	object_action=4	object=tank
+effect	105	kind=1	object=new9
+effect	105	kind=1	object_action=5	object=typed2	field_160=11	area_164=middle	object_168=notinarea	field_18d=1	field_190=1
+effect	106	kind=1	object_action=7	object=b37	field_15c=10
+effect	107	kind=1	object_action=2	object=notnear
+effect	108	field_8c=abc	kind=1	object_action=10	object=citf
+effect	109	kind=1	object_action=11	field_14c=218	object=airport	field_190=1
+effect	109	kind=1	object_action=12	field_108=1	field_14c=1	object=b37
+effect	110	field_c8=9	field_cc=1	players=3	field_e0=9	player_action=11	kind=2	tech=9017	field_16c=21	field_170=1	field_174=163	area_178=middle	object_17c=prophet	field_18f=1	field_191=1	area_120=camp	field_114=5	field_118=11	object_124=fighter2	field_189=1	field_18a=1	field_18b=1
+effect	111	players=7	player_action=1	kind=2	area_178=camp	object_17c=heli	field_18f=1	area_120=cap3	field_114=5	field_118=34	object_124=inf	field_189=1	field_18b=1
+effect	112	trigger_action=2	kind=3	trigger=1
+effect	113	text_seconds=5	text=hello	objective=go	field_d4=6	text_action=2	kind=4	object=doing	clears_list=1	field_114=1
+effect	113	kind=5	field_134=23
+effect	114	kind=5	field_128=14	area_12c=middle	object_130=airport	world_action=2	field_192=1
+effect	115	kind=5	field_128=82	area_12c=cap3	object_130=typed2	world_action=3	field_192=1
+effect	116	players=8	kind=6	computer_action=2	area_120=towns	objects=make5,near,citf	object_124=airport	field_189=1	field_18a=1
+effect	117	players=9	kind=6	computer_action=4	field_ec=2
+effect	117	players=4	kind=6	computer_action=5	field_e8=101	field_114=37	field_118=59
+effect	118	players=9	kind=6	object=foe2	computer_action=6	field_114=34	field_118=230
+effect	119	field_d8=7	kind=1	object_action=9	object=priest
+effect	120	kind=1	object_action=3	object=foe0
+effect	121	kind=1	object=tank
+effect	121	kind=1	object_action=5	object=truck	field_160=1	area_164=middle	object_168=range1	field_18d=1	field_190=1	field_193=1
+effect	122	kind=1	object_action=7	object=range0	field_15c=6
+effect	123	kind=1	object_action=1	object=cit
+effect	124	field_8c=abc	kind=1	object_action=10	object=typed3
+effect	125	kind=1	object_action=11	field_14c=59	object=b37
+effect	125	kind=1	object_action=12	field_148=6	field_108=2	field_14c=1	object=inf	field_190=1
+effect	126	field_c8=31	players=3	field_e0=1	player_action=5	kind=2	tech=10029	field_16c=9	field_174=127	area_178=cap3	object_17c=enemycap	area_120=cap2	field_114=3	field_118=86	object_124=priest	field_18b=1
+effect	127	players=7	player_action=1	kind=2	area_178=middle	object_17c=range2	field_18f=1	area_120=cap2	field_114=5	field_118=54	object_124=tank
+effect	128	trigger_action=1	kind=3	trigger=2
+effect	129	text=hello	objective=go	field_d4=3	text_action=1	kind=4	objective_list=2	object=enemycap	clears_list=1
+effect	129	kind=5	field_134=10	field_138=1	world_action=1
+effect	130	kind=5	field_128=29	area_12c=cap3	object_130=fighter2	world_action=3	field_192=1
+effect	131	players=2	kind=6	computer_action=1	area_120=camp	objects=third,typed3	object_124=priest	field_18c=1	field_18b=1
+effect	132	players=8	kind=6	computer_action=4	field_188=1	field_ec=3
+effect	133	players=6	kind=6	computer_action=5	field_e8=80	field_110=33	field_114=27	field_118=55
+effect	133	players=2	kind=6	object=range0	computer_action=6	field_114=42	field_118=1
+effect	134	field_d8=8	kind=1	object_action=9	object=foe1
+effect	135	kind=1	object_action=4	object=inf
+effect	136	kind=1	object=newtype2
+effect	137	kind=1	object_action=5	object=doing	field_160=9	area_164=camp	object_168=capitol	field_18d=1	field_190=1	field_193=1
+effect	137	kind=1	object_action=7	object=priest	field_15c=5
+effect	138	kind=1	object_action=2	object=near
+effect	139	field_8c=abc	kind=1	object_action=10	object=truck
+effect	140	kind=1	object_action=11	field_14c=252	object=truck
+effect	141	kind=1	object_action=12	field_148=44	field_14c=1	object=fighter2	field_190=1
+effect	141	field_c8=29	field_cc=2	players=7	field_e0=1	player_action=1	kind=2	tech=10010	field_16c=1	field_170=1	field_174=127	area_178=continent	object_17c=priest	field_191=1	area_120=continent	field_114=6	field_118=37	object_124=notinarea	field_189=1	field_18b=1
+effect	142	players=7	player_action=1	kind=2	area_178=continent	object_17c=notnear	area_120=camp	field_118=33	object_124=citf	field_189=1	field_18a=1
+effect	143	trigger_action=3	kind=3	trigger=1
+effect	144	text_seconds=5	text=hello	objective=go	field_d4=9	text_action=3	kind=4	objective_list=2	object=near	field_114=3
+effect	145	kind=5	field_134=5	world_action=6
+effect	145	kind=5	field_128=13	area_12c=middle	object_130=heli	world_action=2	field_192=1
+effect	146	kind=5	field_128=116	area_12c=middle	object_130=truck	world_action=3	field_192=1
+effect	147	players=2	kind=6	computer_action=1	area_120=continent	objects=foe3	object_124=capitol
+effect	148	players=4	kind=6	computer_action=4	field_ec=1
+effect	149	players=6	kind=6	computer_action=5	field_e8=22	field_110=10	field_114=31	field_118=49
+effect	149	players=2	kind=6	object=668	computer_action=6	field_114=155	field_118=230
+effect	150	field_d8=8	kind=1	object_action=9	object=truck
+effect	151	kind=1	object_action=3	object=fighter
+effect	152	kind=1	object=new8
+effect	153	kind=1	object_action=6	object=range0	field_160=16	area_164=middle	object_168=notinarea	field_18d=1	field_190=1	field_193=1
+effect	153	kind=1	object_action=7	object=all1	field_15c=5
+effect	154	kind=1	object_action=2	object=enemy3cit
+effect	155	field_8c=abc	kind=1	object_action=10	object=all1
+effect	156	kind=1	object_action=11	field_14c=178	object=inarea
+effect	157	kind=1	object_action=12	field_148=6	field_108=2	object=bomber	field_190=1
+effect	157	field_c8=27	field_cc=1	players=1	field_e0=1	player_action=1	kind=2	tech=1200	field_16c=20	field_170=2	field_174=135	area_178=continent	object_17c=all1	field_18f=1	area_120=middle	field_114=4	field_118=78	object_124=heli	field_18b=1
+effect	158	players=7	player_action=1	kind=2	area_178=cap2	object_17c=tank	field_18f=1	area_120=continent	field_114=5	field_118=84	object_124=inf	field_189=1	field_18a=1	field_18b=1
+effect	159	kind=3	trigger=2
+effect	160	text=hello	objective=go	field_d4=7	text_action=3	kind=4	objective_list=2	object=by	clears_list=1	field_114=2
+effect	161	kind=5	field_134=16	field_188=1
+effect	161	kind=5	field_128=210	area_12c=cap2	object_130=notnear	world_action=3
+effect	162	players=2	kind=6	computer_action=2	area_120=continent	objects=new7,make10	object_124=u668	field_189=1	field_18b=1
+effect	163	players=4	kind=6	computer_action=4	field_188=1	field_ec=8
+effect	164	players=6	kind=6	computer_action=5	field_e8=67	field_110=33	field_114=25	field_118=34
+effect	165	players=6	kind=6	object=155	computer_action=6	field_114=155	field_118=173
+effect	165	field_d8=8	kind=1	object_action=9	object=tank
+effect	166	kind=1	object_action=3	object=foe1
+effect	167	kind=1	object=new7
+effect	168	kind=1	object_action=5	object=priest	field_160=22	area_164=cap3	object_168=range2	field_18d=1	field_190=1	field_193=1
+effect	169	kind=1	object_action=7	object=truck	field_15c=8
+effect	169	kind=1	object_action=2	object=typed2
+effect	170	field_8c=abc	kind=1	object_action=10	object=citf
+effect	171	kind=1	object_action=11	field_14c=53	object=enemycit	field_190=1
+effect	172	kind=1	object_action=8	field_148=5	field_14c=20	object=citf	field_190=1
+effect	173	field_c8=28	field_cc=1	players=7	field_e0=2	player_action=5	kind=2	tech=1200	field_16c=14	field_170=1	field_174=1	area_178=middle	object_17c=typed3	field_18f=1	area_120=camp	field_114=4	field_118=49	object_124=priest	field_18b=1
+effect	173	players=7	player_action=1	kind=2	area_178=cap3	object_17c=capitol	area_120=middle	field_114=1	field_118=59	object_124=enemycap	field_189=1	field_18b=1
+effect	174	trigger_action=2	kind=3	trigger=2
+effect	175	text_seconds=1	text=hello	objective=go	field_d4=3	text_action=1	kind=4	objective_list=1	object=prophet	field_114=1
+effect	176	kind=5	field_134=20	world_action=6
+effect	177	kind=5	field_128=16	area_12c=middle	object_130=seen	world_action=2	field_192=1
+effect	177	kind=5	field_128=163	area_12c=continent	object_130=bomber	world_action=3	field_192=1
+effect	178	players=6	kind=6	area_120=towns	objects=citf,enemycap	object_124=b37	field_18a=1	field_18b=1
+effect	179	players=6	kind=6	computer_action=4
+effect	180	players=4	kind=6	computer_action=5	field_e8=91	field_114=15	field_118=56
+effect	181	players=9	kind=6	object=new0	computer_action=6	field_114=173	field_118=155
+effect	181	field_d8=8	kind=1	object_action=9	object=priest
+effect	182	kind=1	object_action=3	object=tank
+effect	183	kind=1	object=new7
+effect	184	kind=1	object_action=5	object=capitol	field_160=2	area_164=continent	object_168=enemycit	field_190=1
+effect	185	kind=1	object_action=7	object=enemycap	field_15c=1
+effect	185	kind=1	object_action=1	object=priest
+effect	186	field_8c=abc	kind=1	object_action=10	object=typed
+effect	187	kind=1	object_action=11	field_14c=169	object=truck
+effect	188	kind=1	object_action=12	field_148=29	field_14c=100	object=tank	field_190=1
+effect	189	field_c8=23	field_cc=2	players=8	field_e0=8	player_action=1	kind=2	tech=10200	field_16c=26	field_170=2	field_174=143	area_178=towns	object_17c=enemy3cit	field_18f=1	field_191=1	area_120=cap3	field_114=2	field_118=90	object_124=range0
+effect	189	players=7	player_action=1	kind=2	area_178=towns	object_17c=b37	area_120=cap2	field_114=3	field_118=39	object_124=all2	field_18a=1
+effect	190	trigger_action=2	kind=3	trigger=1
+effect	191	text_seconds=1	text=hello	objective=go	field_d4=8	text_action=3	kind=4	object=among	clears_list=1
+effect	192	kind=5	field_134=18	field_138=1	world_action=1	field_188=1
+effect	193	kind=5	field_128=56	area_12c=cap2	object_130=fighter	world_action=3	field_192=1
+effect	193	players=8	kind=6	computer_action=2	area_120=camp	objects=foe2,typed,new11	object_124=by
+effect	194	players=8	kind=6	computer_action=4	field_188=1	field_ec=3
+effect	195	players=9	kind=6	computer_action=5	field_e8=109	field_110=10	field_114=54	field_118=13
+effect	196	players=4	kind=6	object=make10	computer_action=6	field_114=31	field_118=668
+effect	197	field_d8=8	kind=1	object_action=9	object=fighter
+effect	197	kind=1	object_action=3	object=bomber
+effect	198	kind=1	object=new10
+effect	199	kind=1	object_action=6	object=typed	field_160=23	area_164=camp	object_168=priest	field_18d=1	field_193=1
+effect	200	kind=1	object_action=7	object=inf2	field_15c=4
+effect	201	kind=1	object_action=1	object=prophet
+effect	201	field_8c=abc	kind=1	object_action=10	object=enemycap
+effect	202	kind=1	object_action=11	field_14c=195	object=range0
+effect	203	kind=1	object_action=12	field_148=21	field_14c=50	object=among	field_190=1
+effect	204	field_c8=35	players=9	field_e0=4	player_action=8	kind=2	tech=4024	field_16c=24	field_170=2	field_174=47	area_178=middle	object_17c=notinarea	field_18f=1	field_191=1	area_120=middle	field_114=5	field_118=21	object_124=range1	field_189=1
+effect	205	players=7	player_action=1	kind=2	area_178=cap3	object_17c=airport	area_120=camp	field_118=21	object_124=b37	field_189=1	field_18a=1
+effect	205	trigger_action=3	kind=3	trigger=2
+effect	206	text=hello	objective=go	field_d4=8	text_action=2	kind=4	objective_list=1	object=all1	clears_list=1	field_114=3
+effect	207	kind=5	field_134=1	world_action=1	field_188=1
+effect	208	kind=5	field_128=5	area_12c=cap3	object_130=enemycap	world_action=2	field_192=1
+effect	209	kind=5	field_128=189	area_12c=camp	object_130=range0	world_action=3	field_192=1
+effect	209	players=2	kind=6	computer_action=1	area_120=towns	objects=fighter2,make10	object_124=all1	field_18c=1
+effect	210	players=2	kind=6	computer_action=4	field_188=1	field_ec=7
+effect	211	players=4	kind=6	computer_action=5	field_e8=27	field_110=0.5	field_114=43	field_118=33
+effect	212	players=2	kind=6	object=155	computer_action=6	field_114=150	field_118=119
+effect	213	field_d8=8	kind=1	object_action=9	object=tank
+effect	213	kind=1	object_action=3	object=inf
+effect	214	kind=1	object=new7
+effect	215	kind=1	object_action=5	object=inf2	field_160=2	area_164=continent	object_168=near	field_18d=1	field_190=1
+effect	216	kind=1	object_action=7	object=fighter2	field_15c=4
+effect	217	kind=1	object_action=1	object=notnear
+effect	217	field_8c=abc	kind=1	object_action=10	object=typed2
+effect	218	kind=1	object_action=11	field_14c=126	object=truck	field_190=1
+effect	219	kind=1	object_action=12	field_148=41	field_14c=150	object=bomber	field_190=1
+effect	220	field_c8=6	field_cc=2	players=3	field_e0=8	player_action=9	kind=2	tech=11004	field_16c=7	field_170=2	field_174=153	area_178=continent	object_17c=truck	field_18f=1	field_191=1	area_120=middle	field_114=6	field_118=9	object_124=inarea	field_18a=1	field_18b=1
+effect	221	players=7	player_action=1	kind=2	area_178=middle	object_17c=range1	field_18f=1	area_120=cap3	field_114=2	field_118=100	object_124=inarea	field_18b=1
+effect	221	trigger_action=3	kind=3	trigger=2
+effect	222	text_seconds=1	text=hello	objective=go	field_d4=5	text_action=2	kind=4	object=range1	clears_list=1	field_114=2
+effect	223	kind=5	field_134=3	world_action=6	field_188=1
+effect	224	kind=5	field_128=69	area_12c=middle	object_130=trees	world_action=3
+effect	225	players=8	kind=6	computer_action=1	area_120=cap3	objects=newtype0,typed2,new5	object_124=seen	field_189=1	field_18a=1
+effect	225	players=2	kind=6	computer_action=4	field_188=1	field_ec=8
+effect	226	players=6	kind=6	computer_action=5	field_e8=12	field_110=2	field_118=51
+effect	227	players=9	kind=6	object=150	computer_action=6	field_114=204	field_118=9
+effect	228	field_d8=7	kind=1	object_action=9	object=foe0
+effect	229	kind=1	object_action=3	object=heli
+effect	229	kind=1	object=new0
+effect	230	players=9	kind=2
+effect	233	kind=3	trigger=film
+trigger	film	enabled=0	field_5b=1
+effect	0	kind=5	field_134=10	world_action=4
+effect	1	players=7	player_action=1	kind=2	area_178=camp	field_18f=1	field_114=4	object_124=make2	field_189=1
+effect	2	text_seconds=2	text=hello	field_d4=7	text_action=2	kind=4	object=make2
+effect	3	kind=1	object_action=6	object=make3	area_164=middle
+effect	4	kind=1	object_action=5	object=make4	object_168=foe0	field_18d=1
+effect	5	text=hello	field_d4=7	text_action=3	kind=4
+effect	6	players=7	player_action=11	kind=2	area_178=cap3	field_18f=1
+effect	12	kind=5	world_action=5
+trigger	x0	enabled=0
+effect	1	kind=5	world_action=1	field_138=1
+trigger	x1	enabled=0	repeats=1
+effect	1	kind=5	world_action=1	field_138=1
+trigger	x2	enabled=0
+effect	1	kind=5	world_action=1	field_138=1
+trigger	c0	hold_seconds=2
+condition	kind=3	object=heli	players=6	quantity=1	comparison=5	value=97	other_players=8	other_quantity=7	tech=7	trigger=1	is_enabled=1	with_other_players=1	time_to=87	time_from=20	hour=2	difficulty=2	relation=2
+condition	negated=1	kind=2	object=trees	players=8	quantity=11	comparison=5	value=84	other_players=7	other_quantity=17	tech=805	trigger=2	with_other_players=1	time_to=84	time_from=18	hour=17	test_difficulty=1	test_time=1	relation=1
+condition	negated=1	kind=6	object=range2	players=7	quantity=29	comparison=5	value=34	other_players=8	other_quantity=27	tech=541	trigger=2	is_enabled=1	is_fired=1	time_to=84	time_from=31	hour=16	test_difficulty=1	test_hour=1
+condition	kind=3	object=heli	players=7	quantity=4	comparison=5	value=85	other_players=6	tech=708	time_to=61	time_from=37	hour=15	difficulty=1
+effect	1	kind=2	player_action=4	players=7	field_c8=11	field_174=1
+trigger	c1	repeats=1
+condition	kind=1	object=priest	players=4	quantity=13	comparison=1	value=52	other_players=3	other_quantity=25	tech=84	trigger=1	with_other_players=1	time_to=86	time_from=18	hour=17	test_difficulty=1	test_time=1	difficulty=3	relation=2
+effect	1	kind=2	player_action=4	players=7	field_c8=12	field_174=1
+trigger	c2
+condition	negated=1	connective=2	kind=6	object=heli	players=9	quantity=25	comparison=1	value=41	other_players=4	other_quantity=1	tech=362	trigger=1	is_enabled=1	time_to=52	time_from=55	hour=10	test_difficulty=1	test_time=1	relation=2
+condition	kind=1	object=among	players=6	quantity=6	comparison=5	value=61	other_players=6	other_quantity=29	tech=189	is_enabled=1	time_to=40	time_from=39	hour=5	test_difficulty=1	test_time=1	test_hour=1	difficulty=1	relation=2
+effect	1	kind=2	player_action=4	players=7	field_c8=13	field_174=1
+trigger	c3	repeats=1	hold_seconds=2
+condition	negated=1	connective=2	kind=1	object=near	players=7	quantity=28	comparison=4	value=16	other_players=4	other_quantity=18	tech=484	time_to=69	time_from=28	hour=9	test_time=1	difficulty=2	relation=2
+condition	connective=2	kind=5	object=tank	players=3	value=35	other_players=7	other_quantity=18	tech=481	with_other_players=1	time_to=84	time_from=13	hour=1	test_difficulty=1	test_hour=1	difficulty=2	relation=2
+condition	negated=1	kind=3	object=notnear	players=2	quantity=19	comparison=5	other_players=3	other_quantity=15	tech=359	is_fired=1	with_other_players=1	time_to=32	time_from=41	hour=2	test_difficulty=1	test_hour=1	difficulty=2	relation=2
+condition	connective=2	kind=1	object=enemycit	players=4	quantity=1	value=82	other_players=6	other_quantity=11	tech=423	trigger=1	with_other_players=1	time_to=51	time_from=43	hour=10	test_difficulty=1	test_time=1	difficulty=3	relation=1
+effect	1	kind=2	player_action=4	players=7	field_c8=14	field_174=1
+trigger	c4
+condition	connective=2	kind=6	object=u668	players=6	quantity=22	value=41	other_players=9	other_quantity=3	tech=590	with_other_players=1	time_to=48	time_from=39	hour=22	test_difficulty=1	test_time=1	test_hour=1	difficulty=1	relation=2
+condition	kind=5	object=fighter	players=9	quantity=11	value=84	other_players=2	other_quantity=8	tech=217	trigger=3	is_fired=1	with_other_players=1	time_to=13	time_from=38	hour=17	test_difficulty=1	difficulty=2
+condition	connective=2	kind=6	object=tank	players=4	quantity=5	comparison=5	value=54	other_players=7	other_quantity=2	tech=104	trigger=2	is_enabled=1	with_other_players=1	time_to=82	time_from=34	hour=15	test_time=1	difficulty=3	relation=1
+condition	negated=1	connective=2	kind=2	object=doing	players=7	quantity=29	value=31	other_players=8	other_quantity=14	tech=539	trigger=2	is_enabled=1	time_to=19	time_from=27	hour=19	test_time=1	difficulty=3	relation=1
+effect	1	kind=2	player_action=4	players=7	field_c8=15	field_174=1
+trigger	c5	repeats=1
+condition	kind=6	object=heli	players=9	quantity=25	comparison=1	value=41	other_players=4	other_quantity=1	tech=362	trigger=1	is_enabled=1	time_to=52	time_from=55	hour=10	test_difficulty=1	test_time=1	relation=2
+condition	kind=3	object=heli	players=6	quantity=1	comparison=5	value=97	other_players=8	other_quantity=7	tech=7	trigger=1	is_enabled=1	with_other_players=1	time_to=87	time_from=20	hour=2	difficulty=2	relation=2
+condition	kind=5	object=fighter	players=9	quantity=11	value=84	other_players=2	other_quantity=8	tech=217	trigger=3	is_fired=1	with_other_players=1	time_to=13	time_from=38	hour=17	test_difficulty=1	difficulty=2
+condition	connective=2	kind=5	object=tank	players=3	value=35	other_players=7	other_quantity=18	tech=481	with_other_players=1	time_to=84	time_from=13	hour=1	test_difficulty=1	test_hour=1	difficulty=2	relation=2
+effect	1	kind=2	player_action=4	players=7	field_c8=16	field_174=1
+trigger	c6	hold_seconds=2
+condition	negated=1	connective=2	kind=2	object=seen	players=1	quantity=2	comparison=1	value=85	other_players=9	other_quantity=22	tech=863	time_to=35	time_from=7	hour=1	test_time=1
+condition	kind=6	object=tank	players=4	quantity=5	comparison=5	value=54	other_players=7	other_quantity=2	tech=104	trigger=2	is_enabled=1	with_other_players=1	time_to=82	time_from=34	hour=15	test_time=1	difficulty=3	relation=1
+effect	1	kind=2	player_action=4	players=7	field_c8=17	field_174=1
+trigger	c7	repeats=1
+condition	kind=3	object=heli	players=6	quantity=1	comparison=5	value=97	other_players=8	other_quantity=7	tech=7	trigger=1	is_enabled=1	with_other_players=1	time_to=87	time_from=20	hour=2	difficulty=2	relation=2
+condition	negated=1	kind=1	object=near	players=7	quantity=28	comparison=4	value=16	other_players=4	other_quantity=18	tech=484	time_to=69	time_from=28	hour=9	test_time=1	difficulty=2	relation=2
+effect	1	kind=2	player_action=4	players=7	field_c8=18	field_174=1
+ticks	4284
