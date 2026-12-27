@@ -276,6 +276,7 @@ each function. Those that got through and were looked at are mostly the equal
 case of a minimum, or code that never runs. The weakest is
 `ESCallerLog::Report` (6 of 12): it returns nothing, so only its use of the heap
 is compared.
+It refuses a test that fails without a change: that one would notice everything.
 
 What the tests found in functions that had been judged right:
 

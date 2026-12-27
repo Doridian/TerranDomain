@@ -1805,6 +1805,7 @@ class Answer(NamedTuple):
     agrees: bool
     text: str
     needed: list[Input]         # to notice the changes that any input notices
+    reach: float = 1.0          # the share of the original's branches that were taken
 
 
 WORLD: World | None = None      # made once, before the processes that share the work
@@ -1843,7 +1844,8 @@ def work(a: int, job: Job) -> Answer:
             out.append(f"            {caught} of {of} changes caught, by {len(needed)} inputs")
             if job.verbose:
                 out += [f"                lives: {x}" for x in lives]
-        return Answer(a, not found, "\n".join(out), needed)
+        edges = p.all_edges[0]
+        return Answer(a, not found, "\n".join(out), needed, len(p.covered & edges) / len(edges) if edges else 1.0)
     except (Exception, SystemExit) as e:
         return Answer(a, False, f"   ERROR  {a:08x}  {name}: {type(e).__name__}: {e}", [])
     finally:
@@ -1881,15 +1883,24 @@ def main() -> int:
     WORLD = World()
     job = Job(known, inputs, args.search, args.seed, args.prove, args.keep, args.most, args.verbose)
     agreeing = 0
+    thin: list[int] = []
     with ProcessPoolExecutor(args.jobs, mp_context=multiprocessing.get_context("fork")) as pool:
         for answer in as_completed([pool.submit(work, a, job) for a in which]):
-            a, agrees, text, needed = answer.result()
+            a, agrees, text, needed, reach = answer.result()
             print(text, flush=True)
             ok &= agrees
             agreeing += agrees
+            if reach < 0.5:
+                thin.append(a)
             if args.keep and needed:
                 keep(a, needed)
+            elif args.keep and agrees:
+                ok = False
+                print(f"            {a:08x}: no input was worth keeping, so there is no proof: write a test")
     if not args.addresses:
+        if thin:
+            print(f"emutest: {len(thin)} take less than half of their branches, which proves little (a test does more): "
+                  + " ".join(f"{a:08x}" for a in sorted(thin)))
         print(f"emutest: {MOD.name}: {agreeing} of {len(which)} functions agree")
     return 0 if ok else 1
 

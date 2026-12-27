@@ -413,12 +413,16 @@ def prove(names: list[str], table: list[Function], jobs: int, verbose: bool) -> 
     known = match.equivalents(MOD.config / "equiv.tsv")
     for name in names:
         f = find(table, name)
+        differs = f.original in known and known[f.original].sure == "differs"
+        if not differs and run_change(name)[0]:         # it would notice every change, and mean nothing
+            ok = False
+            print(f"   0 caught  {f.original:08x}  {name}  <- fails without a change: make it agree first", flush=True)
+            continue
         code, relocated = our_code(f)
         tried = mutants(code, f.ours, relocated)
         with ThreadPoolExecutor(jobs) as pool:
             answers = list(pool.map(lambda m: run_change(name, f"{m[0]:08x}", m[1].hex()), tried))
         # one that differs with 24 bits anyway has to with 53, too
-        differs = f.original in known and known[f.original].sure == "differs"
         results = [0 if r == 1 and differs and "with 53 bits" not in text else r for r, text in answers]
         n = Counter(results)
         lives = [m[2] for m, r in zip(tried, results) if r == 0]
