@@ -221,8 +221,8 @@ S32 FUN_00639d7d(const GE2DPoint &place, const U2DPoint<S32> &tile, const U2DRec
     std::vector<RTSRegion<EEComplexUnit *> *> others;
     U2DRectangle<S32> regions = EEWorld::DAT_00918300.GetMap()->mUnitRegions->FUN_00411b87(area);
     RTSRegionTable<EEComplexUnit *> *table = EEWorld::DAT_00918300.GetMap()->mUnitRegions;
-    std::map<float, EEComplexUnit *> close;
-    std::map<float, EEComplexUnit *>::iterator at;
+    std::multimap<float, EEComplexUnit *> close;
+    std::multimap<float, EEComplexUnit *>::iterator at;
     S32 lastX = regions.GetBottomRight().GetX();
     S32 lastY = regions.GetBottomRight().GetY();
     const U2DPoint<S32> &own = table->FUN_0046138c(tile);

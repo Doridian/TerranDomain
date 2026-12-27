@@ -72,7 +72,6 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:004e72bb (`EEE3DFarm`) | Asks for the number of the plants' points and drops the answer | code |
 | ee:005f0fe9 (in 005f0f7e), aoc:005ff2e8 | The check that should have idle units look around only every 350 ms is the wrong way round: `Idle` is evaluated while the 350 ms *haven't* passed. So it's evaluated every tick, and a unit whose evaluation pauses for longer than that stays blind in `Idle` until something else changes its state ([UNITAI.md](UNITAI.md)) | code |
 | ee:0063969a, 006399ca (a unit's search for a target) | Nothing keeps count of who shoots at what already, or of the hit points left: units beside each other choose alike and all fire at a target that one shot would finish ([GAMECODE.md](GAMECODE.md)) | code |
-| ee:00639d7d (the same for aircraft) | Sorts what it finds by distance in a map, so of two exactly as far away only the first is looked at | code |
 | ee:00630013 (a new target near the old one) | Computes how far each is and doesn't use it: it takes the first that will do, not the nearest | code |
 | ee:006399ca, in a goal to attack a unit | Reads the present target without looking whether there is one. Whether such a goal can be without is open | code |
 | ee:0062a199 (how high the ground under a ship is) | A tile outside the mesh sets the height to 0 and forgets the higher ones before it. Submarines at the map's edge then take their depth from that | code |

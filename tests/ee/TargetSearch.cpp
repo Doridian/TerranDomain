@@ -334,7 +334,7 @@ DIFFTEST(TargetsByDistance, "FUN_00639d7d")
         MakeArea(t, area);
         if (t.OneIn(8))
             units.push_back(sThings[0]);
-        if (t.OneIn(4))                                         // two on one place: only the first is kept
+        if (t.OneIn(4))                                         // two on one place: both are looked at
             const_cast<GETransformation &>(sThings[2]->GetLocation()) = sThings[1]->GetLocation();
         (((Any *)room)->*make)(sThings[0], sThings[0]->mTileX, sThings[0]->mTileY, 1.0f);
         t.Put(find(GE2DPoint(sThings[0]->GetX(), sThings[0]->GetY()), U2DPoint<S32>(sThings[0]->mTileX, sThings[0]->mTileY),
