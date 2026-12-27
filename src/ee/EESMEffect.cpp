@@ -2595,12 +2595,12 @@ void EESMEffect::FUN_005b1f5b()
 }
 
 // an airport or a carrier, or one less, for what flies
-#define IS_AIRCRAFT_BASE(unit)                                                                       \
-    ((unit)->GetClass()->mField_344 != 0                                                             \
+#define IS_AIRCRAFT_BASE(found, unit)                                                                \
+    ((found)->GetClass()->mField_344 != 0                                                            \
      && ((unit)->GetClass()->mIndex == kAirport || (unit)->GetClass()->mIndex == kAircraftCarrier1   \
          || (unit)->GetClass()->mIndex == kAircraftCarrier2))
-#define AIRCRAFT_BASE_GOES(unit)                                                                     \
-    if (IS_AIRCRAFT_BASE(unit))                                                                      \
+#define AIRCRAFT_BASE_GOES(found, unit)                                                              \
+    if (IS_AIRCRAFT_BASE(found, unit))                                                               \
         (unit)->GetPlayer()->GetAirTrafficControl((unit)->GetClass()->mField_344)->FUN_00543a92(unit)
 #define UPDATE_SELECTION(unit)                                                                       \
     if ((unit)->GetPlayer() == EEWorld::DAT_00918300.GetOwnPlayer()                                  \
@@ -2656,7 +2656,7 @@ void EESMEffect::FUN_005b32cb()
                         location = unit->mModel.GetLocation();
                         unit->FUN_004ac71b(U2DPoint<float>(location.GetX(), location.GetY()));
                     }
-                    AIRCRAFT_BASE_GOES(unit);
+                    AIRCRAFT_BASE_GOES(found, unit);
                     UPDATE_SELECTION(unit);
                     unit->FUN_005ef8a8();
                     EEWUnitsOffMapInfo *info = unit->GetPlayer()->FUN_005570af(unit);
@@ -2667,7 +2667,7 @@ void EESMEffect::FUN_005b32cb()
                     unit->mUnknown124 = GE3DPoint(location);
                     unit->FUN_004ac71b(U2DPoint<float>(location.GetX(), location.GetY()));
                 }
-                AIRCRAFT_BASE_GOES(unit);
+                AIRCRAFT_BASE_GOES(found, unit);
                 UPDATE_SELECTION(unit);
             } else if ((found->GetTileX() != kNoTile && found->GetTileY() != kNoTile)
                        || (found->GetClass()->mClassType == kClassAirplane && unit->GetUnknown1d8() != NULL)) {
@@ -2724,7 +2724,7 @@ void EESMEffect::FUN_005b32cb()
                             location.SetY(location.GetY() + size * 0.5f);
                             unit->mModel.SetLocation(location);
                         }
-                        if (IS_AIRCRAFT_BASE(unit))
+                        if (IS_AIRCRAFT_BASE(found, unit))
                             unit->GetPlayer()->GetAirTrafficControl(found->GetClass()->mField_344)->FUN_005428b2(unit);
                         if (found->GetClass()->mClassType == kClassAirplane
                             && (found->GetComplexUnit()->mFlightTime != 0

@@ -1085,7 +1085,7 @@ EETown *EEPlayer::FUN_005563f1(const U2DPoint<S32> &tile, bool inArea) const
     for (S32 i = FUN_0040dcce() - 1; i >= 0; i--) {
         EETown *town = mTowns[i];
 
-        if (town != NULL && (!inArea || town->mArea == (short)area)) {
+        if (town != NULL && (!inArea || town->mArea == area)) {
             nearest = town->FUN_00411423(tile);
 
             S32 distance = nearest.DistanceToSquared(tile);

@@ -159,9 +159,9 @@ void EEUGUnloadTransport::FUN_00628690(EEComplexUnit *unit)
     if (mUnloadTile.GetX() != kOffTheMap && mUnloadTile.GetY() != kOffTheMap && mTransport == unit &&
         mTransport->FUN_0042e347() > 0) {
         S32 type;
-        if (mTransport->GetPlayer()->Slot74() ||
-            (type = mTransport->GetPassenger(0)->mClass->mClassType) == kClassLandCitizen ||
-            type == kClassNavalCitizen) {
+        if (!mTransport->GetPlayer()->Slot74() &&
+            ((type = mTransport->GetPassenger(0)->mClass->mClassType) == kClassLandCitizen ||
+             type == kClassNavalCitizen)) {
             FUN_00615cf5();
             SetUnloadRange(mTransport->mClass->mField_3a8);
         }

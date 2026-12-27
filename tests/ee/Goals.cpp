@@ -916,8 +916,14 @@ DIFFTEST(UnloadStart, "EEUGUnloadTransport::FUN_00628690")
     t.Function(start);
     ReplaceOrders(t);
     Replace(t, "EEUGUnloadTransport::FUN_00615cf5", (void *)FindUnloadTile);
+    static void *person = Original("EEHumanPlayer::vftable");
     while (t.Case(10000)) {
         MakeUnits(t);
+        for (S32 i = 0; i < 3; i++)
+            if (t.OneIn(3))
+                *(void **)(EEPlayer *)sPlayers[i] = person;
+        for (S32 k = 0; k < kThings; k++)
+            sClasses[k]->mClassType = t.OneIn(3) ? kClassLandCitizen : t.OneIn(2) ? kClassNavalCitizen : 2;
         sGoal.Clear();
         sGoal->mTransport = sThings[t.OneIn(5) ? 1 : 0];
         sGoal->mUnloadTile.SetXY(t.OneIn(5) ? kOffTheMap : 3, t.OneIn(5) ? kOffTheMap : 4);

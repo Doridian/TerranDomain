@@ -454,7 +454,7 @@ public:
     // (our names)
     S32 GetKind() const { return mKind; }
     S32 GetUnitCount() const { return mUnits.size(); }
-    S32 GetNumber() const { return mNumber; }
+    U32 GetNumber() const { return mNumber; }
     EECPAttackSubGroupUnit *&GetUnit(U32 index) { return mUnits[index]; }
     EECPASTargetUnit *&GetTarget(U32 index) { return mTargets[index]; }
     EECPASTargetUnit *&GetLesserTarget(U32 index) { return mLesserTargets[index]; }
@@ -484,7 +484,7 @@ public:
     EEAutoPathRequest *mSearch;                     // 194  for a way (our name)
     S32 mReach;                                     // 198  how far around it looks for targets (our name)
     float mCaution;                              // 19c  how careful it is: 0.1 to 1 (our name)
-    S32 mNumber;                                    // 1a0  its own (our name)
+    U32 mNumber;                                    // 1a0  its own (our name)
     // times (our names)
     U32 mNextTargets;                               // 1a4
     U32 mNextUpdate;                                // 1a8

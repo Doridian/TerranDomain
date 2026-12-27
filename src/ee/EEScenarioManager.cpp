@@ -325,6 +325,7 @@ void EEScenarioManager::FUN_005a00ed()
     std::map<U32, U32> places;
     U32 i;
 
+    mPending.clear();
     std::stable_sort(mEffects.begin() + 1, mEffects.end(), EESMNameOrder());
     FIND_PLACES(places, before, mEffects, 1);
     FUN_005a2c1f(places);

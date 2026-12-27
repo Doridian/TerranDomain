@@ -101,6 +101,10 @@ static void MakeLists(Test &t)
         condition->mID = ++manager->mLastConditionID;
         manager->mConditions.push_back(condition);
     }
+    for (i = t.Random(0, 3); i > 0; i--) {
+        EESMPendingEffect pending = { i, t.Random(0, 99), false, false };
+        manager->mPending.push_back(pending);
+    }
     S32 count = Count(t) + 1;
     for (i = 0; i < count; i++) {
         EESMObject *object = new EESMObject;
@@ -142,6 +146,8 @@ static void PutLists(Test &t)
     t.Put(manager->mLastEffectID);
     t.Put(manager->mLastObjectID);
     t.Put(manager->mLastTriggerID);
+    t.Put(manager->mPending.size());
+    Drop(manager->mPending);
     PUT_AND_DROP(mAreas);
     PUT_AND_DROP(mConditions);
     PUT_AND_DROP(mEffects);
