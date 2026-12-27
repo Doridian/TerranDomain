@@ -155,6 +155,52 @@ first place, so that few cross. From near, the slowest unit first takes the free
 to it, then the next. Aircraft in an airport are handled before, without a place. When unloading, only
 those with passengers get the order to; the others just walk.
 
+## Formations
+
+Eight, by `EEFormationKind` (the factory is `004d7cfc`), chosen by the buttons 236 to 243 of the main form. All of it is
+written: `EEFormation.cpp`, `EEF*.cpp`, `EEUIEFormationChange.cpp`; `tests/ee/Formations.cpp` compares the places.
+
+| number | class | shape |
+| --- | --- | --- |
+| 0 | `EEFShortLine` | rows of 5 |
+| 1 | `EEFLongLine` | rows of 10 |
+| 2 | `EEFLooseLine` | rows of 5, twice as far apart |
+| 3 | `EEFStaggeredLine` | rows of 5, 1.5 as far apart, each second one 0.75 to the side |
+| 4 | `EEFDeepWedge` | a wedge of 45 degrees |
+| 5 | `EEFShallowWedge` | a wedge of 80 degrees |
+| 6, 7 | `EEFInwardCircle`, `EEFOutwardCircle` | one circle, everybody looks in or out |
+
+**The places** (virtual, `004d7235`) come from the number of units and the **largest** collision sphere among them: that is
+the unit of length, for all of them. So one ship or siege engine in a group moves everybody apart.
+
+- **Lines**: from the middle of a row to its sides (the middle first, then left and right in turns); rows go back from
+  the point that was clicked, and after each 5 rows one is left out. The stagger is in
+  the map's units, not in those of the largest unit, so large units hardly stand staggered.
+- **Wedges**: the point first, then one left and one right behind it, for 21 units; the next 21 make another wedge behind it.
+- **Circles**: as long as a line of all of them with the short line's distances, and at least 0.5 in radius. One unit alone
+  stands in the middle.
+
+**Which unit gets which place** doesn't belong to the formation: `005db641` does that when the order comes ("A walk goes to a place
+each", above), by the way there or by distance. Neither knows a unit's kind: archers stand in front as often as behind. `EEGroup` keeps the formation
+(`EEGroup::FUN_005f707b`), short lines at first, and gives it to the `EEActiveGroup` of each order. It is saved with the group.
+
+**A change** (`005c6146`) goes to the player's own copy of the selection at once, and to all by
+`EEMChangeFormation`, for the group saved under a number, too. It is for the next order, nobody moves by it. The button that
+opens the row takes the look of the chosen one.
+
+**On the way** there is no formation: each unit has its place at each corner of the group's way, and goes there alone
+(docs/PATHFINDING.md, "Groups"). Nobody waits, and a common speed is only set when the order has a facing.
+
+**What a better one could do**, with the places and the order of the units as the only two things to change:
+
+- places by each unit's own size, row by row
+- strong and short-ranged units in front, those that shoot behind, the weak and the healers inside: by the class's numbers, in
+  `005db641`'s sorting
+- places that aren't on the same area, or in a building, moved before they are given out (they aren't tested now)
+- waiting for the last at the corners of the way, and one speed for those who walk in formation
+
+In a game with others all of that has to be the same on every machine: it is the simulation's.
+
 ## Units, players and the world
 
 A class has a header, whether or not its code is written: all its fields with
@@ -1357,9 +1403,13 @@ the executable, in `UI Events\`; `src/ee/` has a file for each form or group of 
 | choice of a campaign (8) | `EEUIEPCE*` | `EEUIEPlayCampaignEvents.cpp` |
 | settings (5) | `EEUIEGSE*`, and the camera's `EEUIEGrabScroll`, `EEUIEKeyboardScroll`, `EEUIEHotKeyZoom` | `EEUIEGameSettingsEvents.cpp` |
 | set-up of a skirmish or a game on the network (26) | `EEUIELE*` | `EEUIEGameSetupEvents.cpp` |
-| a campaign's scenarios (33), custom campaign (34) | `EEUIECSSE*`, `EEUIECCCE*` | not written |
-| after the game (25) | `EEUIEPGSE*` | `EEUIEPostGameSummaryEvents.cpp`: the tabs, the graphs' switches, leaving. What fills it (`005d342a`, `005d3d70` to `005d4d29`) isn't |
-| diplomacy (27), chat (18) and its log (29), predefined civilization (35) | `EEUIEDS*`, `EEUIECE*`, `EEUIECLE*`, `EEUIEPDCS*` | not written |
+| a campaign's scenarios (33) | `EEUIECSSE*` | `EEUIECampaignScenariosEvents.cpp` |
+| custom campaign (34) | `EEUIECCCE*` | `EEUIECustomCampaignEvents.cpp` |
+| after the game (25) | `EEUIEPGSE*` | `EEUIEPostGameSummaryEvents.cpp` |
+| diplomacy and tribute (27) | `EEUIEDS*` | `EEUIEDiplomacyEvents.cpp` |
+| chat (18), its log (29) | `EEUIECE*`, `EEUIECLE*` | `EEUIEChatEvents.cpp`, `EEUIEChatLogEvents.cpp` |
+| predefined civilization (35) | `EEUIEPDCS*` | `EEUIEPredefinedCivEvents.cpp` |
+| the formations' buttons in the main form (11) | `EEUIEFormationChange` | `EEUIEFormationChange.cpp`, see "Formations" |
 
 How the screens hang together:
 
@@ -1379,6 +1429,27 @@ How the screens hang together:
   volume and the mouse change at once and are taken back by `EEUIEGSECancel`. In the menus OK only stores
   the screen's mode and renderer, for the next change of screen. In a game their lists are hidden, and OK has the graphics
   start again if they aren't what is running (`005c658c`).
+- **Diplomacy** (27). A row for each other player: 5 buttons for the resources that he is to get. A click adds 100, with
+  Shift 500, the right button takes as much away; at most 99999, and never more than there is. A part of it is lost on the way
+  (`EEPlayer::mUnknowna38`). The resources leave the player at once, by `EEMAddRemoveResources` with each click, and
+  come back with Cancel or Clear; OK sends `EEMPayTribute` for each row, `EEMSetDiplomaticStance` for each ally that
+  changed (not with locked teams), and `EEMSelectCustomPlayerForChat` for the check boxes of the chat.
+- **Chat** (18). To all, allies, enemies, or the players that diplomacy's check boxes choose; Tab goes to the next, Shift+Tab back.
+  A line that is a cheat code is executed (`EEMCheatCode`), and sent as chat, too. The log (29) keeps the last
+  40 lines, is saved with the game, and stops the game while it's open.
+- **A predefined civilization** (35) is chosen in the running game: the crown at the top opens the form, and it opens by
+  itself when the time for it is over. Each is a file: the list shows its improvements, OK sends them with `EEMCivUpgradesRequested`
+  to the server, or executes that at once in a game alone.
+- **After the game** (25). `EEWorld::mUnknownd8` has the players' results in the order of their score, from 1 on. `005d3d70`
+  makes a graph of each statistic (`EEUIPGSLineGraph`, by the numbers of `EEPlayerStatistics`), and graphs of one
+  point for each player in `EEPGSFormManager`: what was collected and spent, and the parts of the score. Then a function for each tab
+  fills a player's row (`005d459c` military, `005d46d2` economy, `005d47bb` epochs, `005d22ac` society, `005d4b02`
+  miscellaneous, `005d4c76` summary) by `005d23e7`, which makes the bars that aren't there (the database has only the first
+  player's), and gives the best a gold star: who has most, or for losses least.
+- **WON's part** of it is cut. When the players could win (`mUnknown35`) and there were two persons or more, the host's machine
+  (`mUnknown360` is the slot) read a server's address from a file whose name is encrypted, and sent it a report of the game and
+  one of each player. The report is there (`GameReport`),
+  `GameReport::Send` does nothing: a server of ours would be told there.
 - What a form remembers between its events is in a `UIFormManager` of its own, or in variables of the file.
 
 **What depends on a size**, beside what the section above says:

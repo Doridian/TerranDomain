@@ -198,6 +198,10 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,
 which multiplayer between the original and a port would have to keep.
+| ee:005c335a (custom campaigns), 005c388e | The first never frees the `FSPath` that it looks for files with; the second makes two events and never lets go of them: a leak each time | code |
+| ee:005c1f05 (a campaign's scenarios) | Leaves its `FSFileSpec` behind when a scenario's header can't be read | code |
+| ee:005c2b74 (the chat's log) | Drops the lines over 40 in a loop that compares with the number that is left, so with several too many only half of them go. They come one at a time, so it doesn't show | code |
+| ee:005c53a4, 005c5995 (diplomacy) | Read the own player's number before they ask whether there is one | code |
 | ee:004b4aa6 (`EEMChangeFormation`) | `ImportMessage` leaves out the last field, +0x14, that `ExportMessage` writes. Every machine then puts a byte of whatever was in the memory into the group's formation (+0x5c), each its own | code |
 | ee:004b1a29 | Executes orders by the selection of the sender, but the messages that name a unit or a player themselves don't check that it's his: `ResearchTechnology`, `ImproveUnit`, `ImmediateCargoUnload`, `ScrambleAircraft`, `BuildWall`, `BuildGate`, `CivUpgradesRequested` ([NETWORK.md](NETWORK.md)). For the port to check | code |
 | ee:004b3357 (`EEMAddRemoveResources`), 004ba6be (`EEMPayTribute`), `EEMHackANewUnit` | Give any player resources or units, whoever sends them. A tribute isn't taken from the sender: the dialog did that before, with the first of these. For the port to check | code |
