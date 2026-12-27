@@ -7,6 +7,8 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/UIComboBox.h"
+#include "../lle/UILBString.h"
+#include "EESEPlayerControls.h"
 #include "EEUIFSEMainGroup.h"
 #include "EEWorld.h"
 
@@ -57,6 +59,13 @@ private:
         bool mKeepsState;                       // with what he has
     };
 
+    U32 GetPlayerCount() const                  // FUN_005660de's (our name)
+    {
+        U32 selection;
+
+        mCount->GetListBox()->GetCurrentSelection(selection);
+        return selection + 2;
+    }
     void FUN_00563eb8(U32 &index, UIForm *form, GEFont *font);      // makes the controls of all pages but
     void FUN_0056575b(U32 &index, UIForm *form, GEFont *font);      // the technologies'
     void FUN_005665a4();                        // writes the players' settings

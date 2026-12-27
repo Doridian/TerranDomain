@@ -89,6 +89,8 @@ enum {
 // The technologies are shown with their epochs, or not
 class EESEEDisplayEpoch : public UIEvent {
 public:
+    virtual ~EESEEDisplayEpoch() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 
@@ -210,7 +212,7 @@ ASSERT_SIZE(EESEUIBDiplomacy, 0x108);
 
 class EESEAChangeWorldPlayerCount : public EEAction {
 public:
-    EESEAChangeWorldPlayerCount(U32 count) { mCount = count; }
+    EESEAChangeWorldPlayerCount(U32 count) : mCount(count) {}
 
     virtual void FUN_0040164c();
     virtual void FUN_0056278e() {}

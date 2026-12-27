@@ -19,6 +19,9 @@
 #include "EEUnitClass.h"
 #include "EmpireEarth.h"
 
+// The compiler inlines so much in a function, and no more: the original has something that is gone
+// but counts (docs/GAMECODE.md)
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
 std::vector<S32> EESEPlayerScreen::DAT_00919e28;
@@ -185,6 +188,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
     mStartEpochLabel->SetAlignment(1);
     mStartEpochLabel->SetBgOpacity(0.4f);
     label = mStartEpochLabel->GetGEText();
+    SPEND4(counts), SPEND4(counts), SPEND4(counts), SPEND4(counts);
     label->SetFgColor(TEXT_COLOR);
     label->SetIsTransparent(true);
     form->AddControl(mStartEpochLabel, kPlayersGroup);
@@ -324,7 +328,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5050, text);
     location.SetXY(358.0f, 50.0f);
-    mComputerLabels[4] = new UITextLabel(text, gFontArial10, kPlayersComputerLabelFirst + 4, GERectangle(location, 75, (float)gFontArial10->GetHeight()), form,
+    mComputerLabels[4] = new UITextLabel(text, gFontArial10, kPlayersComputerLabelFirst + 4, GERectangle(location, 75, (float)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[4]->SetAlignment(1);
     mComputerLabels[4]->SetBgOpacity(0.4f);
@@ -396,8 +400,8 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     counts.resize(15);
     gResource->GetString(0x5026, text);
-    for (i = 0; i < 15; i++)
-        sprintf(counts.begin()[i], "%d %s", i + 2, (const char *)text);
+    for (i = 2; i <= 16; i++)
+        sprintf(counts[i - 2], "%d %s", i, (const char *)text);
     location.SetXY(5.0f, 47.0f);
     mCount = new EESECBMaxPlayer(kPlayersCount, 1, counts, font, location, 125, font->GetHeight() * 16, form, index, 0, 2);
     label = mCount->GetGEText();
@@ -419,7 +423,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
     location.SetY(74.0f);
     mRows[0] = new Class_00569046(id, location.GetY(), font, index, 0, form, true);
     location.SetY(130.0f);
-    for (i = 1; i < 17; i++)
+    for (i = 1; i <= 16; i++)
         mRows[i] = new Class_00569046(id, (i - 1) * 26.0f + location.GetY(), font, index, i, form, false);
 
     location.SetXY(0.0f, 0.0f);
@@ -478,6 +482,7 @@ void EESEPlayerScreen::FUN_0056575b(U32 &index, UIForm *form, GEFont *font)
     mTechnologiesPlayerLabel->SetAlignment(0);
     mTechnologiesPlayerLabel->SetBgOpacity(0.4f);
     label = mTechnologiesPlayerLabel->GetGEText();
+    SPEND4(DAT_00919e28), SPEND4(DAT_00919e28), SPEND4(DAT_00919e28), SPEND4(DAT_00919e28);
     label->SetFgColor(TEXT_COLOR);
     label->SetIsTransparent(true);
     form->AddControl(mTechnologiesPlayerLabel, kPlayersTechnologiesGroup);
@@ -594,10 +599,7 @@ void EESEPlayerScreen::FUN_0056575b(U32 &index, UIForm *form, GEFont *font)
 
 U32 EESEPlayerScreen::FUN_005660de() const
 {
-    U32 selection;
-
-    mCount->GetListBox()->GetCurrentSelection(selection);
-    return selection + 2;
+    return GetPlayerCount();
 }
 
 void EESEPlayerScreen::FUN_005660fd()
@@ -633,7 +635,7 @@ void EESEPlayerScreen::FUN_005660fd()
         mCount->AppendLine(line);
     }
 
-    U32 count = FUN_005660de();
+    U32 count = GetPlayerCount();
 
     for (i = 0; i <= count; i++)
         mRows[i]->FUN_0056a380(kPlayersPageStart, i);
@@ -687,7 +689,7 @@ void EESEPlayerScreen::FUN_0056643d()
     U32 count;
     U32 i;
 
-    count = FUN_005660de() + 1;
+    count = GetPlayerCount() + 1;
     for (i = 1; i < count; i++)
         mRows[i]->FUN_0056a5b1(i);
     FUN_005665a4();
@@ -759,6 +761,7 @@ void EESEPlayerScreen::FUN_005665f7()
                 DAT_00919df0.push_back(ids[i]);
             }
         } else {
+            ids.size();
             DAT_00919df0.push_back(ids[i]);
         }
     }
@@ -767,7 +770,7 @@ void EESEPlayerScreen::FUN_005665f7()
 
 void EESEPlayerScreen::FUN_0056676c()
 {
-    EETechTree *techTree = FUN_005898b3()->mTechTree;
+    EETechTree *techTree = EEWorld::DAT_00918300.GetPlayer(mPlayers->GetSelection() + 1)->mTechTree;
     std::vector<S32> *ids;
     U32 count;
 
@@ -808,18 +811,18 @@ void EESEPlayerScreen::FUN_00566887(U32 page)
         return;
     mPage = page;
     switch (page) {
-    case kPlayersPageDiplomacy:
-        form->GetEntityGroup(kPlayersGroup)->Disable();
-        form->GetEntityGroup(kPlayersTechnologiesGroup)->Disable();
-        form->GetEntityGroup(kPlayersDiplomacyGroup)->Enable();
-        mPlayers->SetDisplayMode(kDisplayHidden);
-        break;
-
     case kPlayersPageTechnologies:
         form->GetEntityGroup(kPlayersGroup)->Disable();
         form->GetEntityGroup(kPlayersTechnologiesGroup)->Enable();
         form->GetEntityGroup(kPlayersDiplomacyGroup)->Disable();
         mPlayers->SetDisplayMode(kDisplayShown);
+        break;
+
+    case kPlayersPageDiplomacy:
+        form->GetEntityGroup(kPlayersGroup)->Disable();
+        form->GetEntityGroup(kPlayersTechnologiesGroup)->Disable();
+        form->GetEntityGroup(kPlayersDiplomacyGroup)->Enable();
+        mPlayers->SetDisplayMode(kDisplayHidden);
         break;
 
     case kPlayersPageComputer:
@@ -847,7 +850,7 @@ void EESEPlayerScreen::FUN_00566887(U32 page)
         mComputerLabels[6]->SetDisplayMode(kDisplayShown);
         mComputerLabels[7]->SetDisplayMode(kDisplayShown);
         mComputerLabels[8]->SetDisplayMode(kDisplayShown);
-        count = FUN_005660de();
+        count = GetPlayerCount();
         for (i = 0; i <= count; i++)
             mRows[i]->FUN_0056a380(kPlayersPageComputer, i);
         for (i = count + 1; i <= 16; i++)
@@ -879,7 +882,7 @@ void EESEPlayerScreen::FUN_00566887(U32 page)
         mComputerLabels[6]->SetDisplayMode(kDisplayHidden);
         mComputerLabels[7]->SetDisplayMode(kDisplayHidden);
         mComputerLabels[8]->SetDisplayMode(kDisplayHidden);
-        count = FUN_005660de();
+        count = GetPlayerCount();
         for (i = 0; i <= count; i++)
             mRows[i]->FUN_0056a380(kPlayersPagePlayers, i);
         for (i = count + 1; i <= 16; i++)
@@ -911,7 +914,7 @@ void EESEPlayerScreen::FUN_00566887(U32 page)
         mComputerLabels[6]->SetDisplayMode(kDisplayHidden);
         mComputerLabels[7]->SetDisplayMode(kDisplayHidden);
         mComputerLabels[8]->SetDisplayMode(kDisplayHidden);
-        count = FUN_005660de();
+        count = GetPlayerCount();
         for (i = 0; i <= count; i++)
             mRows[i]->FUN_0056a380(kPlayersPageStart, i);
         for (i = count + 1; i <= 16; i++)
