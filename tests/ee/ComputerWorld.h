@@ -30,6 +30,7 @@
 #include "../../src/ee/EETown.h"
 #include "../../src/ee/RTSRegionTable.h"
 #include "../../src/ee/UnitClassRows.h"
+#include "../../src/ee/UnitFamilies.h"
 #include "../../src/ee/UnitsInArea.h"
 #include "Replace.h"
 #include "Watch.h"

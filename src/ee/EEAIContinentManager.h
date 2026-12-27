@@ -111,6 +111,7 @@ public:
     bool FUN_00425601(const std::vector<U2DPoint<S32> > &tiles) const;    // whether one of them is in mUnknown1c
     bool FUN_0042566f(const std::vector<U2DPoint<S32> > &tiles) const;    // whether a ship gets from each to each
     EEAIChokePoint *FUN_004257c2(const U2DPoint<S32> &tile) const;    // that a tile is in, or NULL
+    EEAIChokePoint *FUN_0040dd52(EEComplexUnit *unit) const;        // that a unit is in
     void FUN_00425834(std::vector<EEAIChokePoint *> &chokePoints, U16 number, bool isCleared) const;  // a continent's; 0: all
     U2DPoint<S32> FUN_004258f9(const U2DPoint<S32> &tile) const;      // the land that's nearest to a tile
     void FUN_00425be4(U16 number, U2DPoint<S32> &center) const;       // the middle of a continent

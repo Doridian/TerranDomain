@@ -23,6 +23,7 @@ public:
     EECPASTargetUnit() : mUnit(NULL), mUnitID(0), mUnknownc(0), mUnknown10(0) {}
     virtual ~EECPASTargetUnit() { FUN_00461333(); }
     EEComplexUnit *GetUnit() const { return mUnit; }                // (our name)
+    S32 GetNeighbours() const { return mUnknownc; }                 // (our name)
 
     static EECPASTargetUnit *FUN_0045b4a7(EEComplexUnit *unit);     // makes one
     static void FUN_0045b4cb(EECPASTargetUnit *target);             // gives it back

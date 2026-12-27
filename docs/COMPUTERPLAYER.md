@@ -12,7 +12,7 @@ Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
 an epoch or a scenario; its groups too (`EECPAttackCommander`, `EECPAttackGroup`,
 `EECPAGOrder`), the subgroups that fight (`EECPAttackSubGroup`) with all their kinds
 (`EECPASG*`: land, air, helicopters, sea, submarines, transports), and the units in them
-(`EECPASGU*`), but not a prophet's choice of a calamity, nor a hero's. What it knows of the
+(`EECPASGU*`), a prophet's choice of a calamity and a hero's among it. What it knows of the
 others (`EECPIntelligence`), its defence (`EECPDefenseCommander`, `EECPMilitaryAidPackage`)
 and its scouts (`EECPExplorationManager`) are there, too, and so are its walls (`EECPWallManager`),
 its free units (`EECPPersonnel`) and what it says (`EECPPlayerInteractionManager`).
@@ -628,10 +628,92 @@ message comes again after 5 s at the soonest.
 
 **Calamities.** Every prophet weighs each calamity it can cast with an analyzer for it
 (`EECPASGUProphetCalamityAnalyzer*`), casts the best, and changes its mind only for one
-2.59 times as good (0040c03c).
+2.59 times as good (0040c03c). [Below](#prophets-and-heroes) is how.
 
 **Random draws** all come from the shared generator (`gPhysicsThread` `+0x18`): times,
 the shuffles, the kind of target, group sizes, favourite types.
+
+## Prophets and heroes
+
+Each is a unit of a group (`EECPASGUProphet`, `EECPASGUMechProphet` for the late epochs' and
+`EECPASGUHero`, which cast as prophets do), with an analyzer for each calamity among the
+technologies of its class (slot 0x88). All read in the code; no recording says how well
+they do.
+
+**When it thinks** (004637de of each): in state 300, attacking, and as it gets into it. An
+analyzer is asked if the prophet has the power for its calamity (00409d66), and if it's worth
+looking (slot 0x18):
+
+| calamities | worth looking when |
+| --- | --- |
+| fire, earthquake | the group has a building among its targets, and enough of them: 5, or as many as the group has units, or the prophet is hurt and attacked |
+| plague, famine | the same with a unit on foot or the like (`mTargetStats` +0xc) |
+| hurricane | the same with a ship |
+| volcano | enough targets; and more than 8, or a building, or it stands in a choke point, or the last target is in a town |
+| the four that lower morale (calamities 14, 20 to 22) | two targets, or as many as the group has units, or hurt and attacked |
+| time warp, teleport | three targets, or as many as the group has units |
+| shield | always |
+| inferno, nano virus, anti-matter storm | one target of their kind |
+
+**What it's worth** is a random number first, then factors for what it would hit. The seven
+older ones multiply, and have no least value; those of the late epochs begin with 0.35 of the
+random number, add to it, and forget it if it comes to less than a threshold.
+
+| | random | what counts | least |
+| --- | --- | --- | --- |
+| fire | 0.75 to 0.95 | 1 + 0.75 for each neighbour of the target with most of them | |
+| famine | 0.45 to 0.9 | 1 + 0.25 for each neighbour, 1 + 0.035 for each citizen | |
+| plague | 0.45 to 0.9 | 1 + 0.15 for each neighbour, 1 + 0.055 for each citizen | |
+| hurricane | 0.6 to 1 | 0.28 for each ship, plus the levels of all it can hit | |
+| earthquake | 0.35 to 0.7 | 1.45 with a wonder, 1.35 in the enemy's largest town | |
+| volcano | 0.45 to 0.95 | how keen the prophet is on attacking (+0x64) + 0.65, 1.75 in a choke point | |
+| morale | 0.45 to 1 | the best target's worth: level, ship building, whether the group fights its kind, whether another of the group aims at it, attack | 0.12 |
+| time warp | 0.45 to 1 | the same with other weights | 0.5 |
+| teleport | 0.65 to 1 | 0.35 of the enemy's worth and of its own unit's: made against that enemy 0.3, out of reach now, strong | 0.8 |
+| shield | 0.25 to 0.7 | an enemy that attacks one of the group; 0.5 for the one it attacks | 0.05 |
+| inferno | 0.35 to 0.9 | 1 + 0.15 for each neighbour, 1 + 0.025 for each citizen | 0.45 |
+| nano virus | 0.35 to 1 | 1 + 0.15 for each neighbour | 0.35 |
+| anti-matter storm | 0.25 to 0.7 | 0.05 for each aircraft, 0.1 for some kinds and 0.3 for others, plus levels | 0.5 |
+
+In a town of its own the value falls to 0.25 (volcano), 0.02 (plague) or 0.05 (fire, famine,
+earthquake, inferno, nano virus) of it, whoever is there: so it hardly defends a town with
+them. The others don't ask.
+
+**Where.** Hurricane, anti-matter storm and earthquake go for the target that's nearest to the
+middle of all they can hit (00409065); fire, plague, famine, inferno and nano virus for one of
+those with neighbours, meant to be the one with most of them ([BUGS.md](BUGS.md)); the earthquake for a wonder
+first; the volcano for a choke point, or any building. Whatever is chosen has to pass the
+game's own test for a cast (004a8952), so range and power are honest. If none does, the value
+is 0.
+
+**What it casts** is the best, with an order at once (0045cbea). While it's about to cast
+something else, that stays unless the best is worth more than 2.59 times as much. The random
+part is drawn anew each time, but doesn't reach that factor by itself. It gets stuck to a cast
+that isn't among its choices any more ([BUGS.md](BUGS.md)).
+
+**After a cast** it walks 4 to 12 tiles away (slot 0x80), 13 tries for a place on the same
+continent. It **gets away** (slot 0x74) when it has nothing to cast and an enemy that can hurt it is within
+six tiles: at once from one that it can't hurt; from others only with 40 % of its health or less, or with
+less than its caution allows, and if one that attacks it is made against it, or stronger.
+
+**Heroes** cast in the same way if they can, and fight like any soldier otherwise. They get
+away with less than a quarter of their health, from an enemy within seven tiles that can hurt
+them. Which hero is trained is chosen as for other units (0049400d); nothing keeps one with
+the units it would help, and nothing here knows what a hero does for those around it.
+
+**What they know.** Only the group's targets count, which it has from the same search as other
+soldiers, so prophets don't see farther than those. Beyond a player's view are: what the
+enemy's towns are worth, seen or not (the earthquake), the order an enemy unit has
+(the shield; getting away), and the exact upgrades of a target (attack, range, area).
+
+**What it doesn't weigh:** its own units in the way, apart from standing in a town; how much
+health the targets have; whether another prophet casts the same there; the way the targets go;
+the power it would need for something better soon.
+
+**Where a better choice plugs in:** slot 0x14 of an analyzer for how one calamity is judged,
+slot 0x0c for its target, and 0040c03c for the choice among them, which could go over all the group's
+prophets. `EECPASGUProphet::Slot84` makes the analyzers: other classes there replace all of
+it, and leave the order, the test for a cast and the group as they are.
 
 ## Cheats
 
@@ -731,7 +813,7 @@ From the code. Playing would tell which matter.
   (004759ce, BUGS.md), and its own count for more against it, too.
 - Defenders are few and are asked for one group at a time, minutes apart. A town at ease isn't looked at for 35 s.
 - Prophets cast the best calamity of the moment, by themselves: nothing coordinates them
-  with an attack.
+  with an attack, or with each other. Of crowded targets they take the least crowded.
 - Settings that do nothing: rows 16, 17, 43, 45, 74 to 76, 80 to 85, 113, and 27 (the
   chance of revenge). Rows 25 and 26 are read, but on the wrong scale, so they decide nothing
   either. The scenario effect writes them. Row 91 (computers against computers) is the 10 % above.
@@ -795,7 +877,6 @@ player, down to its prices, and rely on it. It has to stay, as it is, for them.
 
 ## Open
 
-- Read only in part: how prophets and heroes choose (`EECPASGUProphet`, `EECPASGUHero`).
 - Starting resources of kind 5 (009187fc; 4 is a deathmatch), with which every task is
   always on.
 - What the cheats seen only in the code do in a long game. The epochs, for one.

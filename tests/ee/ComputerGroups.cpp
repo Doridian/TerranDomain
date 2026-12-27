@@ -3,6 +3,8 @@
 // sides, and says what it was asked.
 #include "ComputerWorld.h"
 
+#include "../../src/ee/EEUGLoadTransport.h"
+
 // a group with some of the parts
 static EECPAttackGroup *MakeGroup(Test &t, Made<EECPAttackGroup> &made)
 {
@@ -765,6 +767,466 @@ DIFFTEST(ComputerAttacks, "EECPCombatManager::FUN_0046f4ff")
         (sCombat->*attack)(1234);
         t.Put(sCombat->mUnknown60);
         t.Put(sPhysics->mRandom.GetSeed());
+        ForgetSides();
+    }
+}
+
+// A group that is to be taken across, and the group that takes it: the first
+// three units are outside, the others are its transports.
+static U32 sTransportClass[0x101];
+static U32 sLoads[0x101];
+static U32 sGarrisons[0x101];
+static Made<EEUnitGoal> sGoals[2];
+static Made<EECPAttackSubGroupUnit> sUnitParts[kThings];
+static U32 sTransportGroup[(sizeof(EECPASGAirTransport) + 3) / 4];
+
+static void __fastcall ThoseOutside(EECPASGLand *, void *, std::vector<EEComplexUnit *> &units)
+{
+    for (S32 i = Next(7); i > 0; i--)
+        units.push_back(sThings[Next(3)]);
+}
+static S32 __fastcall HowManyCanGo(EECPAttackSubGroup *) { return sTest->OneIn(9) ? 0 : 2; }
+static void __fastcall LetIn(EEUnitClass *unitClass, void *, std::vector<EEComplexUnit *> *units, EEComplexUnit *container,
+                             std::vector<EEComplexUnit *> *others)
+{
+    Tell(35, unitClass == container->mClass, Number(container));
+    Tell(36, units->size(), others->size());
+    if (Next(3) == 0 && !units->empty()) {
+        others->push_back(units->back());
+        units->pop_back();
+    }
+}
+static EECPAttackSubGroup *TransportGroup() { return (EECPAttackSubGroup *)sTransportGroup; }
+static void PrepareTransports(Test &t)
+{
+    TakeVirtuals(sLandTable, 0x826ca8)[0x200 / 4] = (U32)ThoseOutside;
+    TakeVirtuals(sFlyingTable, 0x826818)[0x60 / 4] = (U32)HowManyCanGo;
+    TakeVirtuals(sCarrierTable, 0x826a18);
+    TakeVirtuals(sTransportClass, 0x83386c)[0xfc / 4] = (U32)LetIn;
+    TakeVirtuals(sLoads, 0x831dc0);
+    TakeVirtuals(sGarrisons, 0x831d20);
+}
+static void MakeTransports(Test &t)
+{
+    S32 i;
+
+    MakeSides(t);
+    memset(sTransportGroup, 0, sizeof(sTransportGroup));
+    sTransportGroup[0] = (U32)(sFlyingTable + 1);
+    sTransportGroup[sizeof(EECPAttackSubGroup) / 4] = (U32)(sCarrierTable + 1);
+    sGoals[0].Clear();
+    sGoals[1].Clear();
+    *(U32 **)(EEUnitGoal *)sGoals[0] = sLoads + 1;
+    *(U32 **)(EEUnitGoal *)sGoals[1] = sGarrisons + 1;
+    for (i = 0; i < kThings; i++) {
+        EEComplexUnit *unit = sThings[i];
+
+        *(U32 **)(EEUnitClass *)sClasses[i] = sTransportClass + 1;
+        sClasses[i]->mField_1ac = t.Random(1, 3);
+        sClasses[i]->mField_1b0 = t.Random(2, 9);
+        unit->mUnknown2a4 = t.Random(1, 9);
+        unit->mHitPoints = t.OneIn(6) ? 0 : t.Random(1, 9);
+        unit->mUnknown33e = !t.OneIn(3);
+        if (t.OneIn(4))
+            unit->mUnknown1d8 = sThings[5];
+        if (!t.OneIn(3))
+            unit->mUnknown1ec = sGoals[t.Random(0, 1)];
+        if (t.OneIn(3))
+            unit->mWaypoints.push_back(EEWaypoint());
+        sUnitParts[i].Clear();
+        sUnitParts[i]->mUnit = unit;
+    }
+    for (i = 2 + t.Random(1, 3); i > 2; i--)
+        TransportGroup()->mUnits.push_back(sUnitParts[i]);
+    sLandPart.Clear();
+    *(U32 **)(EECPASGLand *)sLandPart = sLandTable + 1;
+    sLandPart->mTransport = t.OneIn(20) ? NULL : (EECPASGTransport *)(sTransportGroup + sizeof(EECPAttackSubGroup) / 4);
+}
+static void ForgetTransports()
+{
+    TransportGroup()->mUnits.clear();
+    for (S32 i = 0; i < kThings; i++)
+        sThings[i]->mWaypoints.clear();
+    ForgetSides();
+}
+
+DIFFTEST(ComputerStandsIdle, "EECPASGLand::FUN_00448667")
+{
+    bool (EECPASGLand::*is)();
+
+    t.Function(is);
+    ReplaceGame(t);
+    PrepareTransports(t);
+    while (t.Case(60000)) {
+        MakeTransports(t);
+        t.Put((sLandPart->*is)());
+        t.Put(sState);
+        ForgetTransports();
+    }
+}
+
+DIFFTEST(ComputerNoRoomFor, "EECPASGLand::FUN_00448cde")
+{
+    void (EECPASGLand::*find)(std::vector<EEComplexUnit *> &);
+
+    t.Function(find);
+    ReplaceGame(t);
+    PrepareTransports(t);
+    while (t.Case(60000)) {
+        std::vector<EEComplexUnit *> units;
+
+        MakeTransports(t);
+        units.push_back(sThings[0]);
+        (sLandPart->*find)(units);
+        t.Put((U32)units.size());
+        for (U32 i = 0; i < units.size(); i++)
+            t.Put(Number(units[i]));
+        t.Put(sState);
+        ForgetTransports();
+    }
+}
+
+// where it meets transports by air
+static U32 sContinentTable[0x101];
+
+static bool __fastcall WhereItIs(EECPASGLand *, void *, U2DPoint<S32> &tile, bool a, bool b)
+{
+    Tell(37, a, b);
+    tile.SetXY(Next(kSize), Next(kSize));
+    return Next(12) != 0;
+}
+static U32 sGoodTiles;              // one in so many can be used
+static bool __fastcall CanBoardAt(EECPASGLand *, void *, const U2DPoint<S32> &tile)
+{
+    Tell(38, tile.GetX(), tile.GetY());
+    return Next(sGoodTiles) == 0;
+}
+static U2DPoint<S32> *__fastcall TileThere(EEAIArea *area, void *, U2DPoint<S32> *tile)
+{
+    Tell(39, area->mID, 0);
+    tile->SetXY((S32)Next(kSize + 2) - 1, Next(kSize));
+    return tile;
+}
+static U2DPoint<S32> *__fastcall NearestThere(EEAIArea *area, void *, U2DPoint<S32> *tile, const U2DPoint<S32> &from)
+{
+    Tell(40, area->mID, from.GetX() * 100 + from.GetY());
+    tile->SetXY(Next(kSize), Next(kSize));
+    return tile;
+}
+static EECPIntelligencePlayerFile *__fastcall EnemysFile(EECPAttackSubGroup *)
+{
+    return Next(9) == 0 ? NULL : (EECPIntelligencePlayerFile *)sFiles[2];
+}
+static void __fastcall EnemysTown(EECPIntelligencePlayerFile *, void *, U16 continent, std::vector<EEComplexUnit *> &units)
+{
+    Tell(41, continent, units.size());
+    for (S32 i = Next(kThings + 1); i > 0; i--)
+        units.push_back(sThings[Next(kThings)]);
+}
+static EEAIContinent *__fastcall AnyContinent(EEAIContinentManager *, void *, S32 kind, URandom &random)
+{
+    Tell(42, (unsigned char)kind, &random == &sPhysics->mRandom);
+    return Next(3) == 0 ? NULL : (EEAIContinent *)sContinents[1 + Next(kContinents - 1)];
+}
+static void PutPlace(const EECPILocation &place)
+{
+    Tell(place.mTile.GetX(), place.mTile.GetY(), place.mArea);
+    Tell(place.mKind, place.mPlayer, 0);
+}
+
+DIFFTEST(ComputerMeetsAircraft, "EECPASGLand::FUN_0044b30d")
+{
+    bool (EECPASGLand::*find)();
+    static Made<EECPAttackGroup> sGroup;
+    S32 i;
+
+    t.Function(find);
+    ReplaceGame(t);
+    PrepareTransports(t);
+    sLandTable[1 + 0x40 / 4] = (U32)WhereItIs;
+    sLandTable[1 + 0x238 / 4] = (U32)CanBoardAt;
+    TakeVirtuals(sContinentTable, 0x8261c0);
+    sContinentTable[1 + 0x14 / 4] = (U32)NearestThere;
+    sContinentTable[1 + 0x20 / 4] = (U32)TileThere;
+    ReplaceBoth(t, 0x44e55f, "EECPAttackSubGroup::FUN_0044e55f", (void *)EnemysFile);
+    ReplaceBoth(t, 0x47d1c0, "EECPIntelligencePlayerFile::FUN_0047d1c0", (void *)EnemysTown);
+    ReplaceBoth(t, 0x426168, "EEAIContinentManager::FUN_00426168", (void *)AnyContinent);
+    while (t.Case(80000)) {
+        MakeTransports(t);
+        sGoodTiles = t.OneIn(2) ? 3 : 60;
+        for (i = 1; i < kContinents; i++) {
+            *(U32 **)(EEAIContinent *)sContinents[i] = sContinentTable + 1;
+            for (S32 j = t.OneIn(3) ? 0 : t.Random(1, 25); j > 0; j--)
+                sContinents[i]->mShore.push_back(U2DPoint<S32>(t.Random(0, kSize - 1), t.Random(0, kSize - 1)));
+        }
+        for (i = 0; i < kThings; i++)
+            sClasses[i]->mIndex = t.OneIn(4) ? kUnitFarm : kUnitFarm + 1;
+        new (&sLandPart->mTask.mLocation) EECPILocation;
+        new (&sLandPart->mMeeting) EECPILocation;
+        new (&sLandPart->mUnknowne4) EECPILocation;
+        sLandPart->mTask.mUnknown30 = true;
+        sLandPart->mTask.mLocation.mTile.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        sLandPart->mMeeting.mTile.SetXY(t.Random(-1, kSize - 1), t.Random(0, kSize - 1));
+        sLandPart->mMeeting.mPlayer = 3;
+        sLandPart->mUnknowne4.mTile.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        sLandPart->mUnknowne4.mArea = 60;
+        t.Put((sLandPart->*find)());
+        PutPlace(sLandPart->mMeeting);
+        PutPlace(sLandPart->mTask.mLocation);
+        t.Put(sLandPart->mTask.mUnknown30);
+        t.Put(sPhysics->mRandom.GetSeed());
+        t.Put(sState);
+        for (i = 1; i < kContinents; i++)
+            sContinents[i]->mShore.clear();
+        ForgetTransports();
+    }
+}
+
+// how ships are split: those of the area with most of them, or the family 21, or half
+static S32 __fastcall ByArea(EECPAttackSubGroup *group, void *, SubGroupUnitsByArea &areas, bool onlyOutside)
+{
+    U32 count = Next(4);
+
+    Tell(43, onlyOutside, areas.size());
+    for (S32 i = 0; i < (S32)group->mUnits.size() && count > 0; i++) {
+        std::vector<EECPAttackSubGroupUnit *> *&there = areas[(U16)Next(count)];
+
+        if (there == NULL)
+            there = new std::vector<EECPAttackSubGroupUnit *>;
+        there->push_back(group->mUnits[i]);
+    }
+    return areas.size();
+}
+
+DIFFTEST(ComputerSplitsShips, "EECPASGSea::FUN_0045bfc9")
+{
+    void (EECPASGSea::*split)(std::vector<EEComplexUnit *> &);
+    static Made<EECPASGSea> sShips;
+
+    t.Function(split);
+    ReplaceGame(t);
+    TakeVirtuals(sSeaTable, 0x826f10)[0x78 / 4] = (U32)ByArea;
+    while (t.Case(40000)) {
+        std::vector<EEComplexUnit *> units;
+        S32 i;
+
+        MakeSides(t);
+        sShips.Clear();
+        *(U32 **)(EECPASGSea *)sShips = sSeaTable + 1;
+        for (i = 0; i < kThings; i++) {
+            sClasses[i]->mField_224 = t.OneIn(2) ? kFamily21 : t.Random(19, 23);
+            sUnitParts[i].Clear();
+            sUnitParts[i]->mUnit = sThings[i];
+        }
+        if (t.OneIn(4))
+            for (i = 0; i < kThings; i++)
+                sClasses[i]->mField_224 = 19 + t.OneIn(9);
+        for (i = t.Random(0, kThings); i > 0; i--)
+            sShips->mUnits.push_back(sUnitParts[i - 1]);
+        (sShips->*split)(units);
+        t.Put((U32)units.size());
+        for (i = 0; i < (S32)units.size(); i++)
+            t.Put(Number(units[i]));
+        sShips->mUnits.clear();
+        ForgetSides();
+    }
+}
+
+// what ways cost a group that goes over land
+static float Share(U32 count) { return Next(3) == 0 ? 1.0f : Next(count) / (float)count; }
+static float __fastcall TowersMatter(EECPAttackSubGroup *) { return Share(8); }
+static float __fastcall GunsMatter(EECPAttackSubGroup *) { return Share(9); }
+static Made<EEAIPathSubSector> sSubSectors[6];
+static EEAIPathSubSector *__fastcall SubSectorAt(EEAIContinentManager *, void *, U32 x, U32 y)
+{
+    Tell(44, x, y);
+    return Next(9) == 0 ? NULL : (EEAIPathSubSector *)sSubSectors[0];
+}
+
+DIFFTEST(ComputerWayCosts, "EECPASGLand::FUN_0045b045")
+{
+    void (EECPASGLand::*find)(const U2DPoint<S32> &, const U2DPoint<S32> &, float *);
+    static Made<EETechTree> sTree;
+    S32 i;
+
+    t.Function(find);
+    ReplaceGame(t);
+    TakeVirtuals(sLandTable, 0x826ca8);
+    sLandTable[1 + 0x58 / 4] = (U32)TowersMatter;
+    sLandTable[1 + 0x3c / 4] = (U32)GunsMatter;
+    ReplaceBoth(t, 0x42c52f, "EEAIContinentManager::FUN_0042c52f", (void *)SubSectorAt);
+    sTree.Clear();
+    for (i = 0; i < 6; i++)
+        sSubSectors[i].Clear();
+    while (t.Case(80000)) {
+        float costs[16];
+        U2DPoint<S32> from(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        U2DPoint<S32> to(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+
+        MakeSides(t);
+        sComputer->mTechTree = sTree;
+        sTree->mCurrentEpoch = t.OneIn(4) ? 0 : t.Random(9, 13);
+        sLandPart.Clear();
+        *(U32 **)(EECPASGLand *)sLandPart = sLandTable + 1;
+        sLandPart->mPlayer = sComputer;
+        sLandPart->mUnknown248 = t.OneIn(3);
+        sLandPart->mRole = t.Random(-1, 3);
+        sLandPart->mPassable.mIsPassable[kPathAreaDeepWater] = t.OneIn(4);
+        if (t.OneIn(3))
+            to = from;
+        for (i = 1; i < 6; i++) {
+            sSubSectors[i]->mKind = t.OneIn(3) ? kPathAreaWall : t.Random(0, 14);
+            if (!t.OneIn(3))
+                sSubSectors[0]->mNeighbours.push_back(t.OneIn(9) ? NULL : (EEAIPathSubSector *)sSubSectors[i]);
+        }
+
+        bool areInForests = t.OneIn(3);
+
+        for (i = t.Random(0, kThings) - 1; i >= 0; i--) {
+            sUnitParts[i].Clear();
+            sUnitParts[i]->mUnit = sThings[i];
+            sUnitParts[i]->mUnknown64 = t.OneIn(9) ? 0.0f : t.RandomFloat(0.0f, 1.0f);
+            sClasses[i]->mField_1e9 = t.OneIn(3);
+            sClasses[i]->mField_1ea = t.OneIn(3);
+            sClasses[i]->mField_3ac = areInForests || t.OneIn(2);
+            sLandPart->mUnits.push_back(sUnitParts[i]);
+        }
+        for (i = 0; i < 16; i++)
+            costs[i] = -5.0f;
+        (sLandPart->*find)(from, to, costs);
+        for (i = 0; i < 16; i++)
+            t.Put(costs[i]);
+        t.Put(sPhysics->mRandom.GetSeed());
+        sSubSectors[0]->mNeighbours.clear();
+        sLandPart->mUnits.clear();
+        ForgetSides();
+    }
+}
+
+// a shore of one of two continents
+static U16 __fastcall ShipAreaAt(EEAIContinentManager *, void *, const U2DPoint<S32> &tile, S32 which)
+{
+    Tell(45, tile.GetX() * 100 + tile.GetY(), which);
+    return (U16)(Next(2) == 0 ? 0 : Next(5));
+}
+static void SomeTiles(std::vector<U2DPoint<S32> > &tiles)
+{
+    for (S32 i = Next(3) == 0 ? 0 : Next(25); i > 0; i--)
+        tiles.push_back(U2DPoint<S32>(Next(kSize), Next(kSize)));
+}
+static void __fastcall ShoreOfArea(EEAIContinent *continent, void *, U16 area, std::vector<U2DPoint<S32> > &tiles)
+{
+    Tell(46, continent->mID, area);
+    SomeTiles(tiles);
+}
+static void __fastcall ShoreTo(EEAIContinent *continent, void *, U16 other, std::vector<U2DPoint<S32> > &tiles)
+{
+    Tell(47, continent->mID, other);
+    SomeTiles(tiles);
+}
+static void __fastcall ShoreOfAreas(EEAIContinent *continent, void *, std::vector<U16> &areas,
+                                    std::vector<U2DPoint<S32> > &tiles)
+{
+    Tell(48, continent->mID, areas.size());
+    for (U32 i = 0; i < areas.size(); i++)
+        sTest->Put(areas[i]);
+    SomeTiles(tiles);
+}
+
+DIFFTEST(ComputerFindsShore, "EECPASGLand::FUN_00448943")
+{
+    bool (EECPASGLand::*find)(EEAIContinent *, EEAIContinent *, const U2DPoint<S32> &, U2DPoint<S32> &);
+    S32 i;
+
+    t.Function(find);
+    ReplaceGame(t);
+    TakeVirtuals(sLandTable, 0x826ca8)[0x238 / 4] = (U32)CanBoardAt;
+    TakeVirtuals(sContinentTable, 0x8261c0);
+    sContinentTable[1 + 0x2c / 4] = (U32)ShoreTo;
+    sContinentTable[1 + 0x30 / 4] = (U32)ShoreOfArea;
+    sContinentTable[1 + 0x34 / 4] = (U32)ShoreOfAreas;
+    ReplaceBoth(t, 0x425f9f, "EEAIContinentManager::FUN_00425f9f", (void *)ShipAreaAt);
+    while (t.Case(60000)) {
+        EEAIContinent *ends[2];
+        U2DPoint<S32> at(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        U2DPoint<S32> found(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+
+        MakeSides(t);
+        sGoodTiles = t.OneIn(2) ? 3 : 40;
+        sLandPart.Clear();
+        *(U32 **)(EECPASGLand *)sLandPart = sLandTable + 1;
+        for (i = 1; i < 3; i++) {
+            *(U32 **)(EEAIContinent *)sContinents[i] = sContinentTable + 1;
+            for (S32 j = t.Random(0, 4); j > 0; j--)
+                sContinents[i]->mShipAreas.push_back((U16)t.Random(1, 6));
+        }
+        for (i = 0; i < 2; i++)
+            ends[i] = t.OneIn(12) ? NULL : (EEAIContinent *)sContinents[t.Random(1, 2)];
+        t.Put((sLandPart->*find)(ends[0], ends[1], at, found));
+        t.Put(found.GetX());
+        t.Put(found.GetY());
+        t.Put(sState);
+        for (i = 1; i < 3; i++)
+            sContinents[i]->mShipAreas.clear();
+        ForgetSides();
+    }
+}
+
+// whether one of its ships can't take in a unit that stands beside it
+static bool CanStand(const U2DPoint<S32> &tile, EEComplexUnit *unit)
+{
+    Tell(49, tile.GetX() * 100 + tile.GetY(), Number(unit));
+    return Next(4) == 0;
+}
+
+DIFFTEST(ComputerShipsStuck, "EECPASGSeaTransport::FUN_004500dc")
+{
+    bool (EECPAttackSubGroup::*is)();             // of the class that's first in it
+    static Made<EECPASGSeaTransport> sShips;
+    static Made<EEUGLoadTransport> sLoading[2];
+    S32 i;
+
+    t.Function(is);
+    ReplaceGame(t);
+    PrepareTransports(t);
+    Replace(0x62c7c8, (void *)CanStand);
+    TakeVirtuals(sFloatingTable, 0x8270f8);
+    while (t.Case(80000)) {
+        MakeSides(t);
+        sShips.Clear();
+        *(U32 **)(EECPASGSeaTransport *)sShips = sFloatingTable + 1;
+        for (i = 0; i < 2; i++) {
+            sLoading[i].Clear();
+            *(U32 **)(EEUGLoadTransport *)sLoading[i] = sLoads + 1;
+            sLoading[i]->mKind = t.OneIn(5) ? kGoalLoadTransport + 1 : kGoalLoadTransport;
+        }
+        for (i = 0; i < kThings; i++) {
+            EEComplexUnit *unit = sThings[i];
+
+            sUnitParts[i].Clear();
+            sUnitParts[i]->mUnit = unit;
+            sUnitParts[i]->mUnknown82 = t.OneIn(6);
+            unit->mTileX = t.OneIn(9) ? kOffTheMap : t.Random(2, 5);
+            unit->mTileY = t.Random(2, 5);
+            unit->mUnknown33b = t.OneIn(6);
+            unit->mHitPoints = t.OneIn(6) ? t.Random(-1, 0) : t.Random(1, 9);
+            if (t.OneIn(6))
+                unit->mWaypoints.push_back(EEWaypoint());
+            if (i < 2) {
+                if (!t.OneIn(6))
+                    unit->mUnknown1ec = sLoading[i];
+                if (!t.OneIn(4))
+                    sShips->mUnits.push_back(sUnitParts[i]);
+            } else if (!t.OneIn(4))
+                sLoading[t.Random(0, 1)]->mLoadableUnits.mItems.push_back(t.OneIn(9) ? NULL : unit);
+        }
+        t.Put((((EECPAttackSubGroup *)(EECPASGSeaTransport *)sShips)->*is)());
+        t.Put(sState);
+        for (i = 0; i < kThings; i++)
+            sThings[i]->mWaypoints.clear();
+        for (i = 0; i < 2; i++)
+            sLoading[i]->mLoadableUnits.mItems.clear();
+        sShips->mUnits.clear();
         ForgetSides();
     }
 }

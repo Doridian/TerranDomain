@@ -224,6 +224,11 @@ EEAIChokePoint *EEAIContinentManager::FUN_004257c2(const U2DPoint<S32> &tile) co
     return result;
 }
 
+EEAIChokePoint *EEAIContinentManager::FUN_0040dd52(EEComplexUnit *unit) const
+{
+    return FUN_004257c2(unit->GetTilePoint());
+}
+
 void EEAIContinentManager::FUN_00425834(std::vector<EEAIChokePoint *> &chokePoints, U16 number, bool isCleared) const
 {
     const EEAIContinent *continent = FUN_0042c48a(number);

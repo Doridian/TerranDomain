@@ -37,6 +37,8 @@ public:
     void FUN_0060e411(EEComplexUnit *unit);                         // casts it
     void FUN_0060e605(GE3DPoint &location);
     bool FUN_0060e793(EEComplexUnit *unit);
+    EEUnit *GetTargetUnit() const { return mTargetUnit; }           // (our names)
+    S32 GetCalamityType() const { return mCalamityType; }
 
     static const UString sDataStringID;
 

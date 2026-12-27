@@ -46,7 +46,7 @@ const float kCameShare = 0.7f;
 // (our names) the ways to find where to put ashore, from the air
 enum {
     kLandAtFarm = 0,                            // of the enemy
-    kLandAnywhere = 4                           // of a continent of water
+    kLandAnywhere = 4                           // of its continent, unless it is water
 };
 
 // calls that take from what the compiler inlines in the rest of a function
@@ -1904,7 +1904,7 @@ bool EECPASGLand::FUN_0044b30d()
                         }
                         break;
                     case kLandAnywhere:
-                        if (continent->mKind == kContinentWater)
+                        if (continent->mKind != kContinentWater)
                             for (i = 15; i >= 0; i--) {
                                 there = continent->FUN_004115b4();
                                 if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(there) != NULL && FUN_0044a9c5(there)) {

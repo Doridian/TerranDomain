@@ -1,7 +1,6 @@
 // EECPAttackSubGroupUnit: what a computer player's group knows of a unit of
 // it, a state machine that gives it its orders, and what each kind of unit has
-// of its own. The classes' names are the RTTI's. Of the base class and of the
-// prophets only what units and groups need of them is decompiled yet.
+// of its own. The classes' names are the RTTI's.
 #ifndef EE_EECPATTACKSUBGROUPUNIT_H
 #define EE_EECPATTACKSUBGROUPUNIT_H
 
@@ -82,6 +81,8 @@ public:
     virtual void FUN_00464417();
 
     EEComplexUnit *GetUnit() const { return mUnit; }        // (our name)
+    EECPAttackSubGroup *GetGroup() const { return mGroup; }         // (our name)
+    EEComplexUnit *FUN_0040986c() const;                    // the same, not inline
     float GetUnknown64() const { return mUnknown64; }
     float FUN_00464f8a(EECPASTargetUnit *target);   // how likely it is to hit it
     void FUN_00464072();                            // lets go of its group
@@ -210,23 +211,61 @@ public:
     virtual void FUN_004637de(U32 time);
 };
 
+class EECPASGUProphetCalamityAnalyzerBase;
+class EEUGCastCalamity;
+
+// Prophets: what they can cast is judged by an analyzer each.
 class EECPASGUProphet : public EECPAttackSubGroupUnit {
 public:
     EECPASGUProphet(EEComplexUnit *unit, EECPAttackSubGroup *group);
     EECPASGUProphet(EECPAttackSubGroup *group);
     virtual ~EECPASGUProphet();
-    virtual void Slot7c();
-    virtual void Slot80();              // its unit is done with an order
-    virtual void Slot84();
-    virtual void Slot88();
+    virtual bool FUN_0046286f();                    // casts the best calamity: whether it does
+    virtual void FUN_00462981();
+    virtual void FUN_00463688(S32 state, U32 time);
+    virtual bool FUN_00463b0d(EECPASTargetUnit *target);
+    virtual bool FUN_0046428a(S32 condition, U32 time);
+    virtual void FUN_004637de(U32 time);
+    virtual bool Slot74();                          // whether it had better get away
+    virtual bool Slot7c(EEUGCastCalamity *goal);    // whether what it's about to cast can be cast still
+    virtual void Slot80();                          // its unit is done with an order: goes away from there
+    // makes the analyzer for a calamity, or NULL
+    virtual EECPASGUProphetCalamityAnalyzerBase *Slot84(S32 technology, U32 calamity);
+    virtual void Slot88();                          // makes one for each it can cast
 
-    unsigned char mUnknown84[0x10];                 // 84
+    void FUN_0040bc0b();                            // deletes them
+
+    std::vector<EECPASGUProphetCalamityAnalyzerBase *> mAnalyzers;  // 84  (our name)
 };
 
 ASSERT_SIZE(EECPASGUProphet, 0x94);
 
-UNIT_OF_SUBGROUP(EECPASGUHero, EECPASGUProphet);
-UNIT_OF_SUBGROUP(EECPASGUMechProphet, EECPASGUProphet);
+// Heroes: prophets that fight as well.
+class EECPASGUHero : public EECPASGUProphet {
+public:
+    EECPASGUHero(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUHero(EECPAttackSubGroup *group);
+    virtual ~EECPASGUHero();
+    virtual bool FUN_0046286f();
+    virtual void FUN_00463688(S32 state, U32 time);
+    virtual bool FUN_00463b77();
+    virtual bool FUN_0046428a(S32 condition, U32 time);
+    virtual void FUN_004637de(U32 time);
+    virtual bool Slot74();
+};
+
+// The cybers with powers of the last epochs.
+class EECPASGUMechProphet : public EECPASGUProphet {
+public:
+    EECPASGUMechProphet(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUMechProphet(EECPAttackSubGroup *group);
+    virtual ~EECPASGUMechProphet();
+    virtual bool FUN_0046286f();
+    virtual void FUN_00463688(S32 state, U32 time);
+    virtual bool FUN_0046428a(S32 condition, U32 time);
+    virtual void FUN_004637de(U32 time);
+    virtual EECPASGUProphetCalamityAnalyzerBase *Slot84(S32 technology, U32 calamity);
+};
 
 // which of these is made for a unit; saved games have it (our names)
 enum {

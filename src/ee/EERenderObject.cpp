@@ -459,7 +459,7 @@ void EERenderObject::FUN_0050130d()
     DAT_008d2b90 += value * kWaveSpeed * 0.001f;
     if (DAT_008d2b90 >= 1.0f)
         DAT_008d2b90 -= 1.0f;
-    DAT_00912540.mUnknown80 = EEWorld::DAT_00918300.mEnvironment->mUnknown34;
+    DAT_00912540.mUnknown80 = EEWorld::DAT_00918300.mEnvironment->mCloudSpeed;
 
     float turns = value * 0.00005f;     // VC6 would make one factor of the two
 

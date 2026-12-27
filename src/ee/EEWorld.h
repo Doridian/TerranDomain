@@ -7,6 +7,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/FSPersistent.h"
+#include "../lle/GEColor.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UFloat.h"
 #include "EECameraControl.h"
@@ -28,6 +29,7 @@
 
 
 class EECalamity;
+class EEEMStorm;
 class EEGameVariant;
 class EEGhostUnit;
 class EEContagionManager;
@@ -67,17 +69,28 @@ public:
     void FUN_005248d4();                                        // does nothing
     void FUN_00547f25(U32 time)                                 // a tick
     {
-        if (mUnknown48 <= time && mUnknown58 == true)
+        if (mNextTime <= time && mIsOn == true)
             FUN_005241c8(time);
     }
 
-    unsigned char mUnknown8[0x2c];
-    float mUnknown34;                                           // 34 how fast the clouds go
-    unsigned char mUnknown38[0x10];
-    U32 mUnknown48;                                             // 48 when it's to change
-    unsigned char mUnknown4c[0xc];
-    bool mUnknown58;                                            // 58
-    unsigned char mUnknown59[3];
+    void FUN_00524509();                                        // ends all storms
+    void FUN_00524554(float timeOfDay, U32 time);               // a tick of the storms
+    void FUN_00524684(float timeOfDay, U32 time);               // and of the clouds
+
+    std::vector<EEEMStorm *> mStorms;                           // 8  (these are our names)
+    GEColor mColor;                                             // 18 set at the end of rain; nothing uses it
+    GEColor mUnknown24;                                         // 24
+    S32 mUnknown30;                                             // 30 2 becomes 0
+    float mCloudSpeed;                                          // 34 how fast the clouds go
+    float mWantedCloudSpeed;                                    // 38 it goes back to that, which never changes
+    float mCloudStep;                                           // 3c in so large steps
+    float mUnknown40;                                           // 40 0.25: 6 in the morning,
+    float mUnknown44;                                           // 44 0.75: and in the evening?
+    U32 mNextTime;                                              // 48 when it's to change
+    U32 mMostStorms;                                            // 4c
+    U32 mUnknown50;                                             // 50 saved and loaded, but never set
+    S32 mInterval;                                              // 54 milliseconds
+    bool mIsOn;                                                 // 58
 };
 
 ASSERT_SIZE(EEEnvironmentManager, 0x5c);

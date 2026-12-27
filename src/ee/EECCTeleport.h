@@ -23,6 +23,7 @@ public:
 
     void FUN_004ac2d8(EECalamity *calamity);                    // it's there; back where it was if it can't be
     void FUN_004ac57d(EECalamity *calamity);                    // it leaves the map
+    S32 GetDistance() const { return mDistance; }               // (our name)
 
     // what's drawn and heard, where it was and where it's then
     EEGraphicEffect *mBeginEffect;                              // 28

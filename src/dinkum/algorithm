@@ -84,6 +84,19 @@ void swap(T &left, T &right)
 }
 
 template <class It>
+inline void Reverse(It first, It last, random_access_iterator_tag)
+{
+    for (; first < last; ++first)
+        iter_swap(first, --last);
+}
+
+template <class It>
+inline void reverse(It first, It last)
+{
+    Reverse(first, last, IteratorCategory(first));
+}
+
+template <class It>
 inline It max_element(It first, It last)
 {
     It found = first;

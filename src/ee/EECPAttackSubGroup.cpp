@@ -60,9 +60,6 @@ const float kHalfTile = 0.5f;
 // calls that take from what the compiler inlines in the rest of a function
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
-// the middle of some points; or the one of them that's nearest to it
-U2DPoint<S32> FUN_00409065(std::vector<U2DPoint<S32> > &points, bool isOne);
-
 // (our name) a unit, or what it's in
 inline EEComplexUnit *GetOutermost(EEComplexUnit *unit) { return unit->mUnknown1d8 != NULL ? unit->mUnknown1d8 : unit; }
 

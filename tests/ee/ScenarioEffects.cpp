@@ -455,7 +455,7 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(t, "EEScenarioManager::FUN_005a1cda", ":v");
     Watch(t, "EEScenarioManager::FUN_005a18d0", ":v");
     Watch(t, "EEScenarioManager::FUN_005a437b", "pb:v");
-    Watch(0x005244a9, "environment", "b:v");
+    Watch(t, "EEEnvironmentManager::FUN_005244a9", "b:v");
     SetBy(sTreeTable, "EETechTree::FUN_005bc3de", Watch("obsolete", "i:v"));
     SetBy(sTreeTable, "EETechTree::FUN_005bc4b6", Watch("again", "i:v"));
     sCalamityTable.Fill(Watch("can be cast", "uliibu:r"));
