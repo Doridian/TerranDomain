@@ -3,6 +3,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEHerd.h"
 #include "../lle/UMath.h"
+#include "../lle/UString.h"
 #include "EEAIContinentManager.h"
 #include "EEAnimal.h"
 #include "EEAutoPathRequest.h"
@@ -24,6 +25,9 @@
 #include "UnitsInArea.h"
 
 #include <algorithm>
+
+// never used
+static const UString DAT_008cf750("EEHerd-SaveLoadData");
 
 // no code, but less is inlined before it (docs/DECOMPILING.md)
 #define LESS_INLINING_2 mTiles.Size(), mTiles.Size()

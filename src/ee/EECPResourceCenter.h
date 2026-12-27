@@ -1,9 +1,10 @@
-// Class_0048737e: a resource area of a computer player: some ore, stone and
-// trees close to each other, and where what's gathered there is brought. Its
-// own name isn't known: it has no virtual functions, and nothing says it.
+// EECPResourceCenter: a resource area of a computer player: some ore, stone and
+// trees close to each other, and where what's gathered there is brought. The name is
+// from the string that its file has, unused, as the other classes' files have theirs
+// ("EECPResourceManager-Data"): it has no virtual functions.
 // docs/COMPUTERPLAYER.md, "Economy".
-#ifndef EE_CLASS_0048737E_H
-#define EE_CLASS_0048737E_H
+#ifndef EE_EECPRESOURCECENTER_H
+#define EE_EECPRESOURCECENTER_H
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
@@ -15,10 +16,10 @@
 class EEComputerPlayer;
 class FSFile;
 
-class Class_0048737e {
+class EECPResourceCenter {
 public:
-    Class_0048737e(EEComputerPlayer *player, EEUnit *resource);     // with one resource, or none for NULL
-    ~Class_0048737e();
+    EECPResourceCenter(EEComputerPlayer *player, EEUnit *resource);     // with one resource, or none for NULL
+    ~EECPResourceCenter();
 
     void FUN_004873f0(EEUnit *resource);            // one more
     bool FUN_00487407(EEUnit *resource);            // whether it has it
@@ -50,6 +51,6 @@ public:
     bool mIsOwn;                        // 18   the player may gather there. The constructor doesn't set it
 };
 
-ASSERT_SIZE(Class_0048737e, 0x1c);
+ASSERT_SIZE(EECPResourceCenter, 0x1c);
 
 #endif

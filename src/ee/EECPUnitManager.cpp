@@ -6,6 +6,7 @@
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
 #include "../lle/UShutdown.h"
+#include "../lle/UString.h"
 #include "EEAIContinent.h"
 #include "EEAIContinentManager.h"
 #include "EEAIPathArea.h"
@@ -28,6 +29,9 @@
 #include "UnitClassRows.h"
 
 #include <algorithm>
+
+// never used
+static const UString DAT_008cf6b0("EECPUnitManager-Data");
 
 // no code, but less is inlined after it (docs/DECOMPILING.md)
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()

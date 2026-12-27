@@ -4,7 +4,7 @@ The opponent that builds, researches and attacks: how the original's works, how 
 cheats, where it's weak, and what one of ours needs. What a single unit does by itself
 is [UNITAI.md](UNITAI.md).
 
-Written so far: `EEComputerPlayer`, its resource areas (`Class_0048737e`),
+Written so far: `EEComputerPlayer`, its resource areas (`EECPResourceCenter`),
 `EECPCivilizationManager`, `EECPResourceManager`, `EECPBuildManager`, `EECPUnitManager`,
 `EECPResearchManager` and what chooses its soldiers (`EECPUnitSelector` with
 `EECPUnitSelectionGroup`, `EECPCombatStrategy` and `EECPUnitRequirement`), in `src/ee/`. Of

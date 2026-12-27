@@ -17,7 +17,7 @@
 #include <map>
 #include <vector>
 
-class Class_0048737e;
+class EECPResourceCenter;
 class EEAIFOUnitSelectionScreener;
 class EEAIFOUnitsToKillScoringBase;
 class EECPCivilizationManager;
@@ -132,8 +132,8 @@ public:
     void FUN_004312e3(std::vector<EEUnit *> &resources, U32 &fish);     // the resources on its land
     U32 FUN_0046bf56() const;                       // how many areas
     U32 GetAreaCount() const { return mAreas.size(); }      // (our name) the same, inline
-    Class_0048737e *FUN_0043142d(U32 index);        // and one of them
-    Class_0048737e *FUN_0043143d(EEUnit *unit);     // the area that it's in, or NULL
+    EECPResourceCenter *FUN_0043142d(U32 index);        // and one of them
+    EECPResourceCenter *FUN_0043143d(EEUnit *unit);     // the area that it's in, or NULL
     void FUN_00431533(EEPlayer *player);            // another player has a new epoch: its own may be sooner
     void FUN_0043d330(S32 epoch);                   // it has a new one
     void FUN_0043d3ab();                            // a name for it, and the civilization of that
@@ -237,7 +237,7 @@ public:
     S32 GetTankFactoriesMax() const { return mTankFactoriesMax; }
     S32 GetAntiAirMax() const { return mAntiAirMax; }
 
-    std::vector<Class_0048737e *> mAreas;           // b4c nearest first
+    std::vector<EECPResourceCenter *> mAreas;           // b4c nearest first
     std::vector<UWideString> mUnknownb5c;           // b5c nothing uses it
     std::vector<std::pair<U32, S32> > mFavorites;   // b6c unit classes and since which epoch
     std::vector<EEComplexUnit *> mToKill;           // b7c units to kill at the next update, with a reference

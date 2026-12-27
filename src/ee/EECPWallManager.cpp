@@ -7,6 +7,7 @@
 #include "../lle/FSFile.h"
 #include "../lle/U2DRectangle.h"
 #include "../lle/UMath.h"
+#include "../lle/UString.h"
 #include "EEAIContinent.h"
 #include "EEAIContinentManager.h"
 #include "EEAIForest.h"
@@ -30,13 +31,16 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "Class_0048737e.h"
+#include "EECPResourceCenter.h"
 #include "RTSTile.h"
 #include "TileTests.h"
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
 
 #include <algorithm>
+
+// never used
+static const UString DAT_008cf6c8("EECPWallManager-Data");
 
 // What was here before is gone (assertions, probably), but the compiler counted it when
 // it decided what to put in line.

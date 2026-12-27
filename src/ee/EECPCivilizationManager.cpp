@@ -3,7 +3,7 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
-#include "Class_0048737e.h"
+#include "EECPResourceCenter.h"
 #include "EECPUnitManager.h"
 #include "EEAIContinentManager.h"
 #include "EECPBuildManager.h"
@@ -415,7 +415,7 @@ void EECPCivilizationManager::FUN_0046d06b()
 
     if (!mBuild->FUN_00465640(kHouse)) {
         for (U32 i = 0; i < mPlayer->FUN_0046bf56(); i++) {
-            Class_0048737e *area = mPlayer->FUN_0043142d(i);
+            EECPResourceCenter *area = mPlayer->FUN_0043142d(i);
 
             if (area->mDropOff != NULL && area->FUN_004882ec() < 1.0f && area->FUN_004874f6(kHouse, place)) {
                 mBuild->FUN_00468189(kHouse, place.GetX(), place.GetY());
@@ -1175,7 +1175,7 @@ void EECPCivilizationManager::FUN_0046e51e()
         if (mSettlement == NULL && !mUnits->FUN_0048e9d8(kCitizen) && !mUnits->FUN_0048e9d8(kFemaleCitizen)) {
             if (map != NULL && map->GetIsIslands()) {
                 for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mSettlement == NULL; i++) {
-                    Class_0048737e *area = mPlayer->FUN_0043142d(i);
+                    EECPResourceCenter *area = mPlayer->FUN_0043142d(i);
 
                     building = area->mDropOff;
 
@@ -1194,7 +1194,7 @@ void EECPCivilizationManager::FUN_0046e51e()
                 }
             } else {
                 for (U32 i = 0; i < mPlayer->FUN_0046bf56() && mSettlement == NULL; i++) {
-                    Class_0048737e *area = mPlayer->FUN_0043142d(i);
+                    EECPResourceCenter *area = mPlayer->FUN_0043142d(i);
 
                     building = area->mDropOff;
 

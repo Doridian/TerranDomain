@@ -6,7 +6,7 @@
 #include "../lle/UMath.h"
 #include "../lle/UShutdown.h"
 #include "../lle/UString.h"
-#include "Class_0048737e.h"
+#include "EECPResourceCenter.h"
 #include "EEAEManager.h"
 #include "EEAIChokePoint.h"
 #include "EEAIContinent.h"
@@ -36,6 +36,9 @@
 #include "UnitsInArea.h"
 
 #include <algorithm>
+
+// never used
+static const UString DAT_008cf620("EECPBuildManager-Data");
 
 const U32 kSetSettlements = 0x2b;       // sets of units, for FUN_006363cd
 const U32 kSetTownCenters = 0x23;
@@ -139,7 +142,7 @@ struct IsClusterOf {
 // (our name) the areas where an effect of the player's reaches the fewest resources first
 struct LeastServedSorter {
     LeastServedSorter(S32 effect, U32 player) : mEffect(effect), mPlayer(player) {}
-    bool operator()(Class_0048737e *a, Class_0048737e *b) const         // ee:0046aa9f
+    bool operator()(EECPResourceCenter *a, EECPResourceCenter *b) const         // ee:0046aa9f
     {
         std::vector<EEUnit *> resources;
         U32 i;
@@ -701,11 +704,11 @@ bool EECPBuildManager::FUN_004665a0(U2DPoint<S32> &place)
 
 bool EECPBuildManager::FUN_004668cf(U32 unitClass, U2DPoint<S32> &place)
 {
-    std::vector<Class_0048737e *> areas;
+    std::vector<EECPResourceCenter *> areas;
     U2DPoint<S32> tile;
     S32 effect = 0;
     bool result = false;
-    Class_0048737e *area;
+    EECPResourceCenter *area;
     U32 i;
     U32 count;
 
@@ -762,7 +765,7 @@ bool EECPBuildManager::FUN_00466abe(U2DPoint<S32> &place)
     S32 size = EEUnitClass::DAT_009418a0[kGranary]->mField_194;
 
     for (U32 i = 0; i < mPlayer->FUN_0046bf56() && !result; i++) {
-        Class_0048737e *there = mPlayer->FUN_0043142d(i);
+        EECPResourceCenter *there = mPlayer->FUN_0043142d(i);
 
         there->FUN_0048844c(center);
         U16 area = DAT_00917bc8.FUN_00425f9f(center, 2);
@@ -792,7 +795,7 @@ bool EECPBuildManager::FUN_00466c20(U32 unitClass, U2DPoint<S32> &place)
     bool result = false;
 
     for (U32 i = 0; i < count; i++) {
-        Class_0048737e *area = mPlayer->FUN_0043142d(index);
+        EECPResourceCenter *area = mPlayer->FUN_0043142d(index);
 
         result = area != NULL && area->mIsOwn && area->FUN_004874f6(unitClass, place);
         index++;
@@ -901,7 +904,7 @@ bool EECPBuildManager::FUN_00466ed4(U32 unitClass, S32 size, U2DPoint<S32> &plac
         }
         if (!result) {
             for (i = 0; i < mPlayer->GetAreaCount() && !result; i++) {
-                Class_0048737e *area = mPlayer->FUN_0043142d(i);
+                EECPResourceCenter *area = mPlayer->FUN_0043142d(i);
 
                 if (area != NULL) {
                     result = area->FUN_004874f6(unitClass, tile);

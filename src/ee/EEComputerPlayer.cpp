@@ -5,7 +5,7 @@
 #include "../lle/UFloat.h"
 #include "CivilizationBuilder.h"
 #include "EEArtificialIntelligence.h"
-#include "Class_0048737e.h"
+#include "EECPResourceCenter.h"
 #include "EECPUnitManager.h"
 #include "DbCPBehavior.h"
 #include "EEAIContinentManager.h"
@@ -48,7 +48,7 @@ static const UString DAT_008cf580("EEComputerPlayer-CPU Only Flag");
 // The areas nearest to a place first (our names, these two)
 struct AreaSorter {
     AreaSorter(const U2DPoint<S32> &from) : mFrom(from) {}
-    bool operator()(Class_0048737e *a, Class_0048737e *b) const;
+    bool operator()(EECPResourceCenter *a, EECPResourceCenter *b) const;
 
     U2DPoint<S32> mFrom;
 };
@@ -122,7 +122,7 @@ void EEArtificialIntelligence::FUN_0042f395()
 }
 
 #pragma optimize("", off)
-bool AreaSorter::operator()(Class_0048737e *a, Class_0048737e *b) const
+bool AreaSorter::operator()(EECPResourceCenter *a, EECPResourceCenter *b) const
 {
     S32 distance;
     S32 thatDistance;
@@ -542,7 +542,7 @@ void EEComputerPlayer::FUN_004307a7()
     bool isIslands = map != NULL && map->GetIsIslands();
     U32 i;
     U32 count;
-    Class_0048737e *area;
+    EECPResourceCenter *area;
 
     start = mCivilization->mBuild->mStart;
     if (nature != NULL && start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
@@ -558,7 +558,7 @@ void EEComputerPlayer::FUN_004307a7()
                     isIn = true;
                 }
             if (!isIn) {
-                area = new Class_0048737e(this, resource);
+                area = new EECPResourceCenter(this, resource);
 
                 mAreas.push_back(area);
             }
@@ -579,7 +579,7 @@ void EEComputerPlayer::FUN_004307a7()
                         isIn = true;
                 }
                 if (!isIn) {
-                    area = new Class_0048737e(this, NULL);
+                    area = new EECPResourceCenter(this, NULL);
 
                     area->SetDropOff(capitol);
                     mAreas.insert(mAreas.begin(), area);
@@ -925,19 +925,19 @@ S32 EEComputerPlayer::FUN_004a0230(S32 object)
     return result;
 }
 
-Class_0048737e *EEComputerPlayer::FUN_0043142d(U32 index)
+EECPResourceCenter *EEComputerPlayer::FUN_0043142d(U32 index)
 {
     return mAreas[index];
 }
 
-Class_0048737e *EEComputerPlayer::FUN_0043143d(EEUnit *unit)
+EECPResourceCenter *EEComputerPlayer::FUN_0043143d(EEUnit *unit)
 {
     std::vector<EEUnit *> resources;
     std::vector<EEUnit *>::iterator at;
-    Class_0048737e *result = NULL;
+    EECPResourceCenter *result = NULL;
     SPEND4(mAreas);
     for (U32 i = 0, count = mAreas.size(); i < count; i++) {
-        Class_0048737e *area = mAreas[i];
+        EECPResourceCenter *area = mAreas[i];
 
         resources = area->mResources;
         at = std::find(resources.begin(), resources.end(), unit);
@@ -1256,7 +1256,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
     U32 count;
     float unusedFloat;
     U32 i;
-    Class_0048737e *item;               // an area
+    EECPResourceCenter *item;               // an area
 
     result = EEPlayer::FUN_0055fc01(major, minor, file);
     if (major == 0 && minor < 198) {
@@ -1279,7 +1279,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    item = new Class_0048737e(this, NULL);
+                    item = new EECPResourceCenter(this, NULL);
                     item->FUN_004887b3(major, minor, file);
                     mAreas.push_back(item);
                 }
@@ -1473,7 +1473,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    item = new Class_0048737e(this, NULL);
+                    item = new EECPResourceCenter(this, NULL);
                     item->FUN_004887b3(major, minor, file);
                     mAreas.push_back(item);
                 }
@@ -1677,7 +1677,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    item = new Class_0048737e(this, NULL);
+                    item = new EECPResourceCenter(this, NULL);
                     item->FUN_004887b3(major, minor, file);
                     mAreas.push_back(item);
                 }
@@ -1885,7 +1885,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    item = new Class_0048737e(this, NULL);
+                    item = new EECPResourceCenter(this, NULL);
                     item->FUN_004887b3(major, minor, file);
                     mAreas.push_back(item);
                 }
@@ -2098,7 +2098,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    item = new Class_0048737e(this, NULL);
+                    item = new EECPResourceCenter(this, NULL);
                     item->FUN_004887b3(major, minor, file);
                     mAreas.push_back(item);
                 }
@@ -2315,7 +2315,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    item = new Class_0048737e(this, NULL);
+                    item = new EECPResourceCenter(this, NULL);
                     item->FUN_004887b3(major, minor, file);
                     mAreas.push_back(item);
                 }
@@ -2533,7 +2533,7 @@ S32 EEComputerPlayer::FUN_0055fc01(U32 major, U32 minor, FSFile &file)
             result = file.Read(count);
             if (result == keseOK)
                 for (i = 0; i < count; i++) {
-                    item = new Class_0048737e(this, NULL);
+                    item = new EECPResourceCenter(this, NULL);
                     item->FUN_004887b3(major, minor, file);
                     mAreas.push_back(item);
                 }
@@ -3521,10 +3521,10 @@ void EEComputerPlayer::FUN_0043fb96()
 {
     std::vector<EEUnit *> resources;
     U2DPoint<S32> start;
-    Class_0048737e *area = NULL;
+    EECPResourceCenter *area = NULL;
     std::vector<EEUnit *>::iterator at;
-    std::vector<Class_0048737e *>::iterator place;
-    std::vector<Class_0048737e *>::iterator own;
+    std::vector<EECPResourceCenter *>::iterator place;
+    std::vector<EECPResourceCenter *>::iterator own;
     U32 fish;
     U32 count;
     U32 i;
@@ -3558,7 +3558,7 @@ void EEComputerPlayer::FUN_0043fb96()
             EEUnit *resource = resources.back();
 
             resources.pop_back();
-            area = new Class_0048737e(this, resource);
+            area = new EECPResourceCenter(this, resource);
             for (at = resources.begin(); at != resources.end();) {
                 isIn = false;
                 for (i = 0, count = mAreas.size(); i < count && !isIn; i++)

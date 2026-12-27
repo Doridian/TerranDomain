@@ -425,3 +425,63 @@ DIFFTEST(WorldStatistics, "EEWorld::FUN_0052f853")
         }
     }
 }
+
+// --- the units that have ticks -----------------------------------------------------
+
+static void TakeUnits(Test &t, std::deque<EEComplexUnit *> &units)
+{
+    S32 i;
+
+    units.clear();
+    for (i = t.Random(0, 3); i > 0; i--)            // so that it doesn't begin at its first place
+        units.push_back(sThings[t.Random(0, kThings - 1)]);
+    for (i = t.Random(1, kThings); i > 0; i--)
+        units.push_back(sThings[t.Random(0, kThings - 1)]);
+    for (i = t.Random(0, 3); i > 0 && !units.empty(); i--)
+        units.pop_front();
+}
+
+DIFFTEST(WorldUnitsWithTicks, "EEWorld::FUN_00530989")
+{
+    void (EEWorld::*collect)();
+    S32 i;
+
+    t.Function(collect);
+    while (t.Case(20000)) {
+        EEWorld &world = EEWorld::DAT_00918300;
+
+        MakeWorld(t);
+        world.mUnknownad0.clear();
+        for (i = 0; i < kThings; i++) {
+            ((U32 *)(EEComplexUnit *)sThings[i])[1] = 1000;         // references
+            sThings[i]->mUnitID = t.Random(1, 40);
+            sThings[i]->mLink = &sLinks[i];
+            sLinks[i].mNext = i + 1 < kThings ? (EEComplexUnit *)sThings[i + 1] : NULL;
+            sThings[i]->mTileX = t.OneIn(6) ? kOffTheMap : 3;
+            sThings[i]->mUnknown1cc = t.OneIn(6) ? (EEComplexUnit *)sThings[0] : NULL;
+            sClasses[i]->mIndex = t.OneIn(6) ? 223 : t.Random(222, 224);
+            sClasses[i]->mField_36c = t.OneIn(2);
+            if (t.OneIn(3))
+                world.mUnknownad0[t.Random(1, 40)] = sThings[i];
+        }
+        TakeUnits(t, world.mUnits);
+        TakeUnits(t, world.mUnknownaf0);
+        TakeUnits(t, world.mUnknownb04);
+        world.RTSWorld::mUnits.mFirst = t.OneIn(5) ? NULL : (EEComplexUnit *)sThings[t.Random(0, 2)];
+        (world.*collect)();
+        t.Put((U32)world.mUnknownaf0.size());
+        t.Put((U32)world.mUnknownb04.size());
+        t.Put((U32)world.mUnits.size());
+        for (i = 0; i < (S32)world.mUnits.size(); i++)
+            t.Put((S32)((Made<EEComplexUnit> *)world.mUnits[i] - sThings));
+        for (std::map<U32, EEComplexUnit *>::iterator at = world.mUnknownad0.begin(); at != world.mUnknownad0.end(); ++at) {
+            t.Put((*at).first);
+            t.Put((S32)((Made<EEComplexUnit> *)(*at).second - sThings));
+        }
+        for (i = 0; i < kThings; i++)
+            t.Put(((U32 *)(EEComplexUnit *)sThings[i])[1]);
+        world.mUnits.clear();
+        world.mUnknownad0.clear();
+        world.RTSWorld::mUnits.mFirst = NULL;
+    }
+}

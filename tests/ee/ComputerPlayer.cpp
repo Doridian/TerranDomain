@@ -2,7 +2,7 @@
 // What it asks the rest of the game is replaced on both sides.
 #include "SmallWorld.h"
 
-#include "../../src/ee/Class_0048737e.h"
+#include "../../src/ee/EECPResourceCenter.h"
 #include "../../src/ee/EECPBuildManager.h"
 #include "../../src/ee/EECPCivilizationManager.h"
 #include "../../src/ee/EEComputerPlayer.h"
@@ -172,14 +172,14 @@ static bool __fastcall IsServed(void *, void *, S32 effect, S32 x, S32 y, U32 pl
     return (x * 7 + y * 3 + effect + player) % 3 == 0;
 }
 
-DIFFTEST(LeastServed, "??RLeastServedSorter@@QBE_NPAVClass_0048737e@@0@Z")
+DIFFTEST(LeastServed, "??RLeastServedSorter@@QBE_NPAVEECPResourceCenter@@0@Z")
 {
     struct Sorter {
         S32 mEffect;
         U32 mPlayer;
     } sorter;
-    bool (Sorter::*isLess)(Class_0048737e *, Class_0048737e *);
-    static Made<Class_0048737e> areas[2];
+    bool (Sorter::*isLess)(EECPResourceCenter *, EECPResourceCenter *);
+    static Made<EECPResourceCenter> areas[2];
 
     areas[0].Clear();           // the other side has been here
     areas[1].Clear();

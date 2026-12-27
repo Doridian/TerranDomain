@@ -42,10 +42,10 @@
 0042d2d9	func	??0EECPDefenseScreen@@QAE@G_N0@Z	the instance that 00475fe1 calls
 0042e347	func	?GetObjectCount@EETerrainTable@@QBEKXZ	the instance that 0042ce13 calls; the same code as ?GetPassengerCount@EEComplexUnit@@QBEKXZ, which the linker folds
 0042f2cc	func	??RRandomIndex@@QAEJJ@Z	the instance that 0042f275 calls; the same code as ??RShuffleRandom@@QBEJJ@Z, ??RRandom_0042f2cc@@QAEJJ@Z, which the linker folds
-0042f4b0	func	??RAreaSorter@@QBE_NPAVClass_0048737e@@0@Z	the instance that 00440b05 calls
+0042f4b0	func	??RAreaSorter@@QBE_NPAVEECPResourceCenter@@0@Z	the instance that 00440b05 calls
 0044043f	func	?make_pair@std@@YA?AU?$pair@HH@1@ABH0@Z	the instance that 004321de calls
 00440539	func	?Construct@std@@YAXPAV?$U2DPoint@J@@ABV2@@Z	the instance that 0041dbdd calls; the same code as ?Construct@std@@YAXPAU?$pair@JM@1@ABU21@@Z, ?Construct@std@@YAXPAUEEPlayerStatisticValue@@ABU2@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKK@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKPAVEEComplexUnit@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJPAVEEAIChokePoint@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJPAVEEComplexUnit@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJPAVEEGroupPathRequest@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBGJ@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@QAVEEUnit@@K@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBMPAVEECPASTargetUnit@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBMPAVEECPAttackSubGroupUnit@@@1@ABU21@@Z, which the linker folds
-00441411	func	?SetDropOff@Class_0048737e@@QAEXPAVEEComplexUnit@@@Z	the instance that 004307a7 calls
+00441411	func	?SetDropOff@EECPResourceCenter@@QAEXPAVEEComplexUnit@@@Z	the instance that 004307a7 calls
 00441bfb	func	?Construct@std@@YAXPAVUString@@ABV2@@Z	the instance that 004415bc calls
 00444693	func	?Construct@std@@YAXPAVEECPILocation@@ABV2@@Z	the instance that 0044415f calls
 004446a5	func	?GetRandomPart@RTSPhysics@@QAEMXZ	the instance that 00443952 calls
@@ -74,8 +74,8 @@
 0047e9a3	func	??0?$U2DPoint@J@@QAE@ABJ0@Z	the instance that 00407ba7 calls; the same code as ??0?$U2DPoint@M@@QAE@ABM0@Z, ??0?$pair@HJ@std@@QAE@ABHABJ@Z, ??0?$pair@KH@std@@QAE@ABKABH@Z, ??0?$pair@PAVEEComplexUnit@@H@std@@QAE@ABQAVEEComplexUnit@@ABH@Z, ??0?$pair@JJ@std@@QAE@ABJ0@Z, ??0?$pair@KPAVEECPAttackSubGroupUnit@@@std@@QAE@ABKABQAVEECPAttackSubGroupUnit@@@Z, ??0?$pair@MPAVEECPAttackSubGroupUnit@@@std@@QAE@ABMABQAVEECPAttackSubGroupUnit@@@Z, ??0?$pair@PAVEEAIContinent@@PAVEETown@@@std@@QAE@ABQAVEEAIContinent@@ABQAVEETown@@@Z, ??0?$pair@JPAVEECPAttackSubGroup@@@std@@QAE@ABJABQAVEECPAttackSubGroup@@@Z, ??0?$pair@KPAV?$map@V?$U2DPoint@J@@KU?$less@V?$U2DPoint@J@@@std@@V?$allocator@U?$pair@$$CBV?$U2DPoint@J@@K@std@@@3@@std@@@std@@QAE@ABKABQAV?$map@V?$U2DPoint@J@@KU?$less@V?$U2DPoint@J@@@std@@V?$allocator@U?$pair@$$CBV?$U2DPoint@J@@K@std@@@3@@1@@Z, ??0?$pair@JPAVEETown@@@std@@QAE@ABJABQAVEETown@@@Z, which the linker folds
 00481552	func	??4EECPMilitaryAidPackage@@QAEAAV0@ABV0@@Z	the instance that 00474e85 calls
 004857e4	func	?Construct@std@@YAXPAU?$pair@$$CBJUSaid@EECPPlayerInteractionManager@@@1@ABU21@@Z	the instance that 00485528 calls
-0048737e	func	??0Class_0048737e@@QAE@PAVEEComputerPlayer@@PAVEEUnit@@@Z	the instance that 004307a7 calls
-004873b3	func	??1Class_0048737e@@QAE@XZ	the instance that 004402d4 calls
+0048737e	func	??0EECPResourceCenter@@QAE@PAVEEComputerPlayer@@PAVEEUnit@@@Z	the instance that 004307a7 calls
+004873b3	func	??1EECPResourceCenter@@QAE@XZ	the instance that 004402d4 calls
 00488d11	func	??RIsHouse@@QBE_NPAVEEUnit@@@Z	the instance that 00488b73 calls
 00488d8c	func	??RIsOnTiles@@QAE_NPAVEEUnit@@@Z	the instance that 00488d59 calls
 00489051	func	??RIsUnfinishedHouse@@QBE_NPAVEEComplexUnit@@@Z	the instance that 00488eb3 calls

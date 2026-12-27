@@ -90,7 +90,7 @@
 00444d9c	EECPASGSea::FUN_00459980	emulated	registers and stack slots; the same calls
 00444fbd	EECPASGAirTransport::FUN_0045b1dc	emulated	inlining: 7 small functions are inline in the original, called in ours; registers, stack slots and the order of instructions
 004455ef	EECPASGAirTransport::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
-00445a0f	EECPASGSeaTransport::FUN_00445a0f	emulated	registers, stack slots and the order of instructions; the same calls
+00445a0f	EECPASGSeaTransport::FUN_00445a0f	tested	registers, stack slots and the order of instructions; the same calls
 00445c85	IsLandTarget::FUN_00445c85	emulated	inlining: 2 small functions are called in the original, inline in ours; registers, stack slots and the order of instructions
 00446026	IsAirTarget::FUN_00446026	emulated	registers and stack slots; the same calls
 00446124	IsSeaTarget::FUN_00446124	emulated	inlining: 2 small functions are inline in the original, called in ours; registers, stack slots and the order of instructions
@@ -104,12 +104,12 @@
 00447342	EECPASGLand::FUN_0045b045	tested	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00447724	EECPASGLand::FUN_0045b231	emulated	registers and stack slots; the same calls
 00447b87	EECPASGLand::FUN_0045bd56	tested	inlining: 1 small function is called in the original, inline in ours; registers and stack slots
-00447dec	EECPASGLand::FUN_00447dec	emulated	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
+00447dec	EECPASGLand::FUN_00447dec	tested	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00448011	EECPASGLand::Slot158	emulated	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00448471	EECPASGLand::FUN_00448471	emulated	registers and stack slots; the same calls
 00448667	EECPASGLand::FUN_00448667	tested	inlining: 1 small function is called in the original, inline in ours; registers, stack slots and the order of instructions
 00448943	EECPASGLand::FUN_00448943	tested	inlining: 4 small functions are inline in the original, called in ours; registers, stack slots and the order of instructions
-00448b9a	EECPASGLand::FUN_00448b9a	emulated	inlining: 1 small function is called in the original, inline in ours; registers, stack slots and the order of instructions
+00448b9a	EECPASGLand::FUN_00448b9a	tested	inlining: 1 small function is called in the original, inline in ours; registers, stack slots and the order of instructions
 00448cde	EECPASGLand::FUN_00448cde	tested	registers, stack slots and the order of instructions; the same calls
 00448f51	EECPASGLand::FUN_0045e6d1	emulated	registers, stack slots and the order of instructions; the same calls
 004491dd	EECPASGLand::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
@@ -128,7 +128,7 @@
 0044c4e9	EECPASGLand::FUN_0045e25a	emulated	registers, stack slots and the order of instructions; the same calls
 0044c9b2	EECPASGLand::FUN_0044c9b2	emulated	registers, stack slots and the order of instructions; the same calls
 0044d85c	FUN_00488b73	tested	registers, stack slots and the order of instructions; the same calls
-0044e878	EECPASGSea::FUN_0045bd56	emulated	inlining: 1 small function is called in the original, inline in ours; registers and stack slots
+0044e878	EECPASGSea::FUN_0045bd56	tested	inlining: 1 small function is called in the original, inline in ours; registers and stack slots
 0044e959	EECPASGSea::Slot158	emulated	registers, stack slots and the order of instructions; the same calls
 0044eade	EECPASGSea::FUN_0045c8ba	emulated	registers and stack slots; the same calls
 0044ed11	EECPASGSea::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
@@ -164,18 +164,18 @@
 0046e0b9	EECPCivilizationManager::FUN_0046e0b9	emulated	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed
 0042d421	EECPDefenseScreen::FUN_0042d421	emulated	registers: the packages are in ebx and the count in edi in the original, the other way round in ours; otherwise the same instructions
 004743c6	EEAIFOGatherAllDeathMatchDefenseBuildUpUnits::FUN_0042d99d	emulated	the place of the block that returns false; otherwise the same instructions
-00474835	EECPDefenseCommander::FUN_00474835	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+00474835	EECPDefenseCommander::FUN_00474835	tested	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 00474e85	EECPDefenseCommander::FUN_00474e85	read	the original has URandom::Generate inline and calls URandom::NextInSeries, ours calls Generate, so the emulator can't compare them; which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order. Run by the replays
 004751f1	EECPDefenseCommander::FUN_004751f1	emulated	the address of a vector's element is worked out and then read twice in the original, ours reads the element; otherwise the same instructions
 004753a9	EECPDefenseCommander::FUN_004753a9	emulated	which of the constants 1 and 2 is kept in a register; otherwise the same instructions
-0047562c	EECPDefenseCommander::FUN_0047562c	emulated	inlining: the original calls the constructor of the base of EECPUGatherCitizenUnits, ours that of the class, and with it other registers
-004759ce	EECPDefenseCommander::FUN_004759ce	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+0047562c	EECPDefenseCommander::FUN_0047562c	tested	inlining: the original calls the constructor of the base of EECPUGatherCitizenUnits, ours that of the class, and with it other registers
+004759ce	EECPDefenseCommander::FUN_004759ce	tested	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 004761b8	EECPDefenseCommander::FUN_004761b8	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 004766d8	EECPDefenseCommander::FUN_004766d8	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 004769f7	EECPDefenseCommander::FUN_004769f7	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 004777ea	EECPDefenseCommander::FUN_004777ea	emulated	stack slots: ours has four bytes more; otherwise the same instructions
 004779fa	EECPDefenseCommander::FUN_004779fa	emulated	the two numbers of ships are added before they are taken from those wanted, the original takes one after the other; stack slots
-0047ac74	EECPExplorationManager::FUN_0047ac74	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+0047ac74	EECPExplorationManager::FUN_0047ac74	tested	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047b072	EECPExplorationManager::FUN_0047b072	emulated	the address of a vector's element is worked out before it's read in the original; otherwise the same instructions
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
@@ -195,14 +195,14 @@
 0048260c	EECPPersonnel::FUN_0048260c	emulated	the request stays in edi in the original, and one fetch of an entry shares its place on the stack with the others
 00482f68	EECPPersonnel::FUN_00482f68	emulated	the original has an iterator's sum inline that ours calls
 00483114	EECPPersonnel::FUN_00483114	emulated	the vectors' small functions are inline in other places than in the original
-0048379f	EECPPersonnel::FUN_0048379f	read	two moves have changed places, and nothing else (99 %). It needs whole maps of units: the emulator agrees, but notices only 16 of 49 changes. tools/jumps.py: the same at every jump, both ways. Run by the replays
-00483d97	EECPPersonnel::FUN_00483d97	emulated	the original has the end of the way for ships after the return, ours before it, and other registers
+0048379f	EECPPersonnel::FUN_0048379f	tested	two moves have changed places, and nothing else (99 %). tools/jumps.py: the same at every jump, both ways
+00483d97	EECPPersonnel::FUN_00483d97	tested	the original has the end of the way for ships after the return, ours before it, and other registers
 004974c6	TownLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
 004976b8	TileLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
 004978ee	EECPWallManager::FUN_004978ee	emulated	the original calls the parts of the last std::find, ours has them inline; ebx and edi have changed places
-00498017	EECPWallManager::FUN_00498017	emulated	one fetch from the sorted lines is inline in the original
+00498017	EECPWallManager::FUN_00498017	tested	one fetch from the sorted lines is inline in the original
 00498431	EECPWallManager::FUN_00498431	emulated	the original calls the begin of the tiles, ours has it inline
-004985c9	EECPWallManager::FUN_004985c9	emulated	the vectors' small functions are inline in other places, so the stack differs. Listing read, too: the emulator notices 92 of 194 changes
+004985c9	EECPWallManager::FUN_004985c9	tested	the vectors' small functions are inline in other places, so the stack differs. Listing read, too
 004997ee	EECPWallManager::FUN_004997ee	emulated	this is in edi in the original, in esi in ours
 00499e20	EECPWallManager::FUN_00499e20	emulated	the vectors' small functions are inline in other places than in the original
 0049a2ac	std::vector<WallLine, std::allocator<WallLine> >::vector<WallLine, std::allocator<WallLine> >	emulated	the original calls Ucopy, ours has it inline. It comes and goes with what the headers declare: nothing in the function has changed
@@ -218,8 +218,8 @@
 0047c6cc	EECPILocation::FUN_0047c6cc	tested	the place of blocks: the original has the end that all kinds share after the first of them, ours after the last; other registers with it
 004858d9	EECPResearchManager::FUN_004858d9	tested	stack slots: the original's has 4 bytes less, and the store of an iterator comes later; otherwise the same instructions
 004869b1	EECPResearchManager::FUN_004869b1	tested	the place of the block that returns false; otherwise the same instructions
-004874f6	Class_0048737e::FUN_004874f6	read	registers and stack slots, and which operand of three commutative operations is loaded first; same calls, tests and stores in the same order. Run by the replays. In the emulator the same, but its inputs notice only 137 of 382 changes
-0048844c	Class_0048737e::FUN_0048844c	emulated	two stack slots change places, those of the temporaries of the first two reads; otherwise the same instructions. Run by the replays
+004874f6	EECPResourceCenter::FUN_004874f6	read	registers and stack slots, and which operand of three commutative operations is loaded first; same calls, tests and stores in the same order. Run by the replays. In the emulator the same, but its inputs notice only 137 of 382 changes
+0048844c	EECPResourceCenter::FUN_0048844c	emulated	two stack slots change places, those of the temporaries of the first two reads; otherwise the same instructions. Run by the replays
 00488b73	FUN_00488b73<IsHouse>	emulated	stack slots: the region has the one before the corners' in the original, the one after them in ours; otherwise the same instructions. Run by the replays
 00488eb3	FUN_00488b73<IsUnfinishedHouse>	emulated	stack slots, as in 00488b73. Run by the replays
 0048a382	EECPResourceManager::FUN_0048a382	emulated	registers: the combat manager is in ebx and the transport on the stack in the original, the other way round in ours; the same calls. Run by the replays
@@ -334,7 +334,7 @@
 0052f29a	EEWorld::FUN_0052f29a	emulated	scheduling: the original pushes the constructor's arguments before it reads the player's address; same values and calls
 0052f327	EEWorld::FUN_0052f327	read	80 %: inlining: the original calls vector's size() and operator[] for the state's players in the first loop where ours has a part of them inline, and with it which of the stack's places the loops' indices have; same calls with the same arguments in the same order. Every game goes through it, so the replays would show a difference. In the emulator the same, but its inputs notice only 55 of 123 changes
 0052f853	EEWorld::FUN_0052f853	tested	the same calls in the same order; registers and stack slots, and a load of best's mIsEnemy that nothing uses, which only the original keeps
-00530989	EEWorld::FUN_00530989	emulated	scheduling around the deques' iterators
+00530989	EEWorld::FUN_00530989	tested	scheduling around the deques' iterators
 00530d4b	EEWorld::FUN_00530d4b	emulated	as 0052d3fe
 005313d6	EEWorld::FUN_005313d6	tested	66 %: inlining: the original calls vector's size() and operator[], ours has them inline, and with it registers; same calls in the same order
 0053153e	EEWorld::FUN_0053153e	emulated	the local that is never read is cleared with mov instead of and
@@ -411,7 +411,7 @@
 0055c802	EEPlayer::FUN_0055c802	read	inlining: the original calls the table's vector_iterator operator+ and one end(), ours has them inline; the block for an improvement that can't go on stands elsewhere. Run by the replays. In the emulator the same, but its inputs notice only 15 of 119 changes
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
 00560a0d	EESEIAImport::FUN_0040164c	emulated	the address of the file is in ecx and its stream in eax, not in esi; the text of an error is added up in ecx, not eax
-00563eb8	EESEPlayerScreen::FUN_00563eb8	emulated	an addition into the other register; otherwise the same instructions
+00563eb8	EESEPlayerScreen::FUN_00563eb8	read	two instructions: a sum of eax and ecx is made in eax, not ecx, and pushed from there; the call that follows clobbers both. All others are the same, in the same places
 00568279	Class_005672ac::FUN_00568279	emulated	ours steps through the buttons by an address, the original works out each index; registers and the places on the stack
 00569046	Class_00569046::Class_00569046	emulated	where the block for the world's row is, and one colour is assigned by the engine's operator instead of inline; otherwise the same instructions
 005874e6	EESEUITechListBox::CopyData	emulated	the list's address is read before the branch and shared, the original reads it in each; otherwise the same instructions
@@ -657,7 +657,7 @@
 00465185	EECPBuildManager::FUN_00465185	tested	the product of the two reaches is fld, fld, fmulp in the original and fld, fmul with memory in ours; the rest is the same
 0046569c	EECPBuildManager::FUN_0046569c	emulated	scheduling: the push of the unit's class number and the load of the unit manager are the other way round before one call
 00466235	EECPBuildManager::FUN_00466235	emulated	stack slots: -2 minus the airport's size is worked out in its slot in the original, in a register in ours; same jumps, calls and stores in the same order
-004665a0	EECPBuildManager::FUN_004665a0	emulated	inlining: the original calls std::pair's constructor (00469c2b) for a cluster, ours has it inline, and with it other registers and the loop over the buildings turned; same tests and calls in the same order
+004665a0	EECPBuildManager::FUN_004665a0	tested	inlining: the original calls std::pair's constructor (00469c2b) for a cluster, ours has it inline, and with it other registers and the loop over the buildings turned; same tests and calls in the same order
 00466c95	EECPBuildManager::FUN_00466c95	emulated	registers: the address of the coast's tile is added up as tiles plus offset in the original, offset plus tiles in ours
 00466ed4	EECPBuildManager::FUN_00466ed4	read	inlining in the last part: the original calls vector's begin() and operator+ for the corners of an area, ours has two of them inline; the block that erases a gate is elsewhere. The same 70 conditional jumps in the same order with the same targets. In the emulator the same in 1343 runs; what changes they notice isn't known, or there is nothing to change. Run by the replays
 0046802d	EECPBuildManager::FUN_0046802d	tested	inlining: the original calls std::pair's constructor (00469c0f), ours has it inline, and compares a copy of the queue's entry where ours compares the entry; same tests, calls and stores

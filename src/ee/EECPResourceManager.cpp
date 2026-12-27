@@ -5,7 +5,7 @@
 #include "../lle/FSFile.h"
 #include "../lle/UMath.h"
 #include "../lle/UString.h"
-#include "Class_0048737e.h"
+#include "EECPResourceCenter.h"
 #include "EEAIContinentManager.h"
 #include "EECPBuildManager.h"
 #include "EECPCivilizationManager.h"
@@ -37,6 +37,9 @@
 
 #include <algorithm>
 #include <math.h>
+
+// never used
+static const UString DAT_008cf698("EECPResourceManager-Data");
 
 const U32 kGatherersEach = 22;          // the row of dbworld: how many may gather from one resource
 const S32 kBoatsMost = 8;
@@ -580,7 +583,7 @@ bool EECPResourceManager::FUN_0048b367(EEComplexUnit *unit)
                         result = resource->GetClass()->mFamily != kFamilyAnimal;
                         if (result) {
                             if (resource->mResource != kWood && resource->GetClass()->mFamily != kFamilyAnimal) {
-                                Class_0048737e *area = player->FUN_0043143d(resource);
+                                EECPResourceCenter *area = player->FUN_0043143d(resource);
 
                                 if (area != NULL && area->FUN_004874f6(kSettlement, tile))
                                     result = tile.DistanceToSquared(resource->GetTilePoint()) <= most;
@@ -775,7 +778,7 @@ EEUnit *EECPResourceManager::FUN_0048bba8(bool hasDropOff, bool isNear, EEUnit *
         farthest = distance * distance * 9 * 4;
     if (!isNear || (start.GetX() != kOffTheMap && start.GetY() != kOffTheMap))
         for (U32 i = 0; i < player->FUN_0046bf56(); i++) {
-            Class_0048737e *area = player->FUN_0043142d(i);
+            EECPResourceCenter *area = player->FUN_0043142d(i);
             EEUnit *food = area->FUN_004886f2(kFood);
 
             if (food != NULL && food->GetClass()->mIndex == kForage) {
@@ -953,7 +956,7 @@ EEUnit *EECPResourceManager::FUN_0048c204(U32 resource, EEUnit *citizen, bool is
         U32 i = isFarthest ? count - 1 : 0;
 
         for (;;) {
-            Class_0048737e *area = player->FUN_0043142d(i);
+            EECPResourceCenter *area = player->FUN_0043142d(i);
 
             if (area != NULL && area->mIsOwn) {
                 EEUnit *found = area->FUN_004886f2(resource);

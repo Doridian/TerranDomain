@@ -1,9 +1,10 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
-#include "Class_0048737e.h"
+#include "EECPResourceCenter.h"
 
 #include "../lle/FSFile.h"
 #include "../lle/U2DRectangle.h"
 #include "../lle/UFloat.h"
+#include "../lle/UString.h"
 #include "EEAEManager.h"
 #include "EEAIContinentManager.h"
 #include "EEAEMoraleFromBuildings.h"
@@ -24,6 +25,9 @@
 #include "UnitsInArea.h"
 
 #include <algorithm>
+
+// never used
+static const UString DAT_008cf680("EECPResourceCenter-Data");
 
 const S32 kLeastRadius = 5;             // of tiles, around the middle of an area, that are looked at
 
@@ -103,7 +107,7 @@ bool EffectSorter::operator()(EEUnit *a, EEUnit *b) const                       
     return first < second;
 }
 
-Class_0048737e::Class_0048737e(EEComputerPlayer *player, EEUnit *resource)
+EECPResourceCenter::EECPResourceCenter(EEComputerPlayer *player, EEUnit *resource)
     : mDropOff(NULL)
 {
     mPlayer = player;
@@ -111,20 +115,20 @@ Class_0048737e::Class_0048737e(EEComputerPlayer *player, EEUnit *resource)
         FUN_004873f0(resource);
 }
 
-Class_0048737e::~Class_0048737e()
+EECPResourceCenter::~EECPResourceCenter()
 {
     for (U32 i = 0; i < mResources.size(); i++)
         mResources[i]->FUN_004fcad3();
     mResources.clear();
 }
 
-void Class_0048737e::FUN_004873f0(EEUnit *resource)
+void EECPResourceCenter::FUN_004873f0(EEUnit *resource)
 {
     resource->Reference();
     mResources.push_back(resource);
 }
 
-bool Class_0048737e::FUN_00487407(EEUnit *resource)
+bool EECPResourceCenter::FUN_00487407(EEUnit *resource)
 {
     bool result = false;
 
@@ -136,7 +140,7 @@ bool Class_0048737e::FUN_00487407(EEUnit *resource)
     return result;
 }
 
-void Class_0048737e::FUN_0048746d(EEUnit *building)
+void EECPResourceCenter::FUN_0048746d(EEUnit *building)
 {
     S32 most = mPlayer->mDropOffDistance * mPlayer->mDropOffDistance;
 
@@ -151,7 +155,7 @@ void Class_0048737e::FUN_0048746d(EEUnit *building)
             }
 }
 
-bool Class_0048737e::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
+bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
 {
     std::vector<EEComplexUnit *> houses;
     U2DRectangle<S32> area;
@@ -410,7 +414,7 @@ bool Class_0048737e::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
     return isFound;
 }
 
-S32 Class_0048737e::FUN_00488279(U32 unitClass)
+S32 EECPResourceCenter::FUN_00488279(U32 unitClass)
 {
     S32 least = 0;
     EEUnitClassUpgrade *upgrade = mPlayer->GetUpgrade(unitClass);
@@ -428,7 +432,7 @@ S32 Class_0048737e::FUN_00488279(U32 unitClass)
     return least;
 }
 
-float Class_0048737e::FUN_004882ec()
+float EECPResourceCenter::FUN_004882ec()
 {
     std::vector<EEComplexUnit *> houses;
     U2DRectangle<S32> area;
@@ -468,7 +472,7 @@ float Class_0048737e::FUN_004882ec()
     return share;
 }
 
-void Class_0048737e::FUN_0048844c(U2DPoint<S32> &tile)
+void EECPResourceCenter::FUN_0048844c(U2DPoint<S32> &tile)
 {
     std::vector<U2DPoint<S32> > tiles;
     U2DPoint<S32> at;
@@ -509,7 +513,7 @@ void Class_0048737e::FUN_0048844c(U2DPoint<S32> &tile)
         tile = tiles.front();
 }
 
-EEUnit *Class_0048737e::FUN_004886f2(U32 resource)
+EEUnit *EECPResourceCenter::FUN_004886f2(U32 resource)
 {
     EEUnit *result = NULL;
 
@@ -522,7 +526,7 @@ EEUnit *Class_0048737e::FUN_004886f2(U32 resource)
     return result;
 }
 
-bool Class_0048737e::FUN_0048872f(S32 x, S32 y, U32 unitClass, S32 effect)
+bool EECPResourceCenter::FUN_0048872f(S32 x, S32 y, U32 unitClass, S32 effect)
 {
     U32 player = mPlayer->mPlayerNumber;
     bool result = false;
@@ -538,7 +542,7 @@ bool Class_0048737e::FUN_0048872f(S32 x, S32 y, U32 unitClass, S32 effect)
     return result;
 }
 
-S32 Class_0048737e::FUN_004887b3(U32 major, U32 minor, FSFile &file)
+S32 EECPResourceCenter::FUN_004887b3(U32 major, U32 minor, FSFile &file)
 {
     U32 count;
     U32 id;
@@ -563,7 +567,7 @@ S32 Class_0048737e::FUN_004887b3(U32 major, U32 minor, FSFile &file)
     return result;
 }
 
-S32 Class_0048737e::FUN_0048884a(U32 major, U32 minor)
+S32 EECPResourceCenter::FUN_0048884a(U32 major, U32 minor)
 {
     std::vector<U32> ids;
     S32 result = keseOK;
@@ -590,7 +594,7 @@ S32 Class_0048737e::FUN_0048884a(U32 major, U32 minor)
     return result;
 }
 
-bool Class_0048737e::FUN_00488949(EEUnit *resource)
+bool EECPResourceCenter::FUN_00488949(EEUnit *resource)
 {
     U2DPoint<S32> middle;
     S32 distance = mPlayer->mDropOffDistance;
@@ -603,7 +607,7 @@ bool Class_0048737e::FUN_00488949(EEUnit *resource)
     return middle.DistanceToSquared(at) < distance * distance;
 }
 
-S32 Class_0048737e::FUN_00488993(U32 major, U32 minor, FSFile &file)
+S32 EECPResourceCenter::FUN_00488993(U32 major, U32 minor, FSFile &file)
 {
     U32 i = 0;
     U32 count = 0;
@@ -640,7 +644,7 @@ S32 Class_0048737e::FUN_00488993(U32 major, U32 minor, FSFile &file)
     return result;
 }
 
-void Class_0048737e::FUN_00488a50(bool isOwn, bool)
+void EECPResourceCenter::FUN_00488a50(bool isOwn, bool)
 {
     U2DPoint<S32> middle;
 
@@ -649,7 +653,7 @@ void Class_0048737e::FUN_00488a50(bool isOwn, bool)
         FUN_0048844c(middle);               // nothing uses it
 }
 
-void Class_0048737e::FUN_00488a74(EEUnit *building)
+void EECPResourceCenter::FUN_00488a74(EEUnit *building)
 {
     if (mDropOff == building) {
         mDropOff->FUN_004fcad3();
