@@ -140,7 +140,11 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
   fix, two of two runs were lost after 3 and 4 pieces, 141 and 184 seconds in, with a message
   freed twice; with it, three of three went through all their 600 seconds and 13 pieces, no
   message freed twice, though the call came back empty 7, 4 and 4 times.
-  For the untouched original, `Music Enabled` 0 is a way round it.
+  For the untouched original, `Music Enabled` 0 is a way round it, but not always: with a
+  campaign's second scenario, some three minutes in, 4 of 4 runs were lost, 2 of them with that
+  value (one had its stack in `SEConductor::Play` again; why there is music at all isn't known).
+  To compare with the original on longer ways, use the hook with only the fix:
+  `--hook --hooks-off '* !lle:10057f9d'`.
 - **Sound.** Without a sound device the game quits just after its first
   mode change ([BUGS.md](BUGS.md) says where). So by default it gets one that swallows
   everything: Wine's ALSA driver on a configuration with only the `null` device.

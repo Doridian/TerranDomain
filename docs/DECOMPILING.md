@@ -579,6 +579,10 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   does. It counts in the order of the source. VC6 may lay out a `switch`'s
   cases in another, so which of them has the calls tells how they were
   written (`EEMSetAirportCommand::Execute`, `ee:004bd8c9`).
+  In `ee` the constructor of the library's `tree_base` is a call where a map
+  is made in a function that makes a lot. An empty call inside it
+  (`src/dinkum/tree.inl`) gives that in 15 functions; in `lle` and `rmap`
+  the original is as without it.
 - **`#pragma optimize("g", off)`**: `GEVector::GetQuantizedVersion`
   (`lle:10047b6c`) reads each variable from the stack and writes it back.
   Without global optimisation, the stack slots follow a hash of the

@@ -891,6 +891,29 @@ Testing a scenario makes one first, and coming back loads it.
 
 `tests/ee/ScenarioEditor.cpp` compares the painting and the new map with the original's.
 
+### A campaign
+
+A campaign is an archive in `Campaigns\` (`Class_00672a14`): what the author wrote about it as tags, the scenarios, and
+`ScenarioList.txt` with their names in the order they are played ([FORMATS.md](FORMATS.md)).
+
+- **The editor** (`EECampaignEditorBehavior`, form 24, `EEUIECE*`) works on one `Class_00672a14`. Saving (`00673ec6`) copies the
+  scenarios to files with a prefix (`DAT_00913ab8`), and with them each picture and sound they use that is a file of the
+  player's; those from the game's archives aren't packed. It writes the list, packs all of it and deletes the copies.
+  A campaign can only be changed where all its scenarios are on the disk, too: the list of the archive is compared
+  with `Scenarios\`, and the editor warns once if a scenario isn't any more what was packed. With a password only the
+  author and the description are shown until it's typed; that is the editor's doing, anything else reads the archive.
+- **What a player has completed** (`Class_00675e7f`) is an archive for each campaign, in `Users\<player>\`. Its name has the
+  campaign's and the checksum of the campaign's archive, so a campaign that has been saved again begins from the start. It has
+  the number of completed scenarios, and for each its name, the points for the civilization that were left, and the player's
+  civilization at its end as a `.civ` file. The player is always `default`: nothing asks for another.
+- **From one to the next.** The options of the game have the campaign, the scenario and the checksum (`mField_380`, `mField_394`,
+  `mField_3fc`). When the own player has won, `EEPhysics::FUN_00545d2a` reads the file, adds the scenario (or replaces it) and writes it
+  again. After the statistics the list of scenarios opens (form 33): of a campaign the completed ones and the next, which is
+  chosen; of the learning campaign all. As the next one begins, `EEWorld::FUN_0052e7c8` looks up the scenario before it
+  (`00675f8a`) and gives the own player its civilization and points. Nothing else is carried over: no units, no
+  resources. A scenario that is played again gets what was so before it, not the latest.
+- **A campaign of the game's** has to have the checksum that `00675bfd` knows for its name; of others any will do.
+
 ### Saving and loading a game
 
 `EESaveLoad.cpp` (005401a5 to 005416ac; the original's directory is `Persistent`). A scenario is
@@ -1500,6 +1523,7 @@ the executable, in `UI Events\`; `src/ee/` has a file for each form or group of 
 | set-up of a skirmish or a game on the network (26) | `EEUIELE*` | `EEUIEGameSetupEvents.cpp` |
 | a campaign's scenarios (33) | `EEUIECSSE*` | `EEUIECampaignScenariosEvents.cpp` |
 | custom campaign (34) | `EEUIECCCE*` | `EEUIECustomCampaignEvents.cpp` |
+| campaign editor (24) | `EEUIECE*` without the chat's | `EEUIECampaignEditorEvents.cpp` |
 | after the game (25) | `EEUIEPGSE*` | `EEUIEPostGameSummaryEvents.cpp` |
 | diplomacy and tribute (27) | `EEUIEDS*` | `EEUIEDiplomacyEvents.cpp` |
 | chat (18), its log (29) | `EEUIECE*`, `EEUIECLE*` | `EEUIEChatEvents.cpp`, `EEUIEChatLogEvents.cpp` |

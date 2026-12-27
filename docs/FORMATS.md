@@ -53,7 +53,10 @@ sum of the bytes of its loose `.dat`, `.tai`, `.cem` and other files
 players' data agree.
 
 A campaign has `AuthorEmail`, `AuthorName`, `BackgroundImage`,
-`CampaignDescription`, `CampaignName` and `RequiredCivName`.
+`CampaignDescription`, `CampaignName`, `CampaignPassword` and
+`RequiredCivName` (ee:00672f9f, 00673ca2). The password is encrypted by the
+engine's `UEEncryptUString`; `RequiredCivName` is a space where any
+civilization will do.
 
 ### Compression
 
