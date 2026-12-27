@@ -56,6 +56,7 @@ public:
     {
         return FUN_005531c2(0, items.size() - 1);
     }
+    void FUN_0053a115();                            // kPhysicsQuit, and waits for the thread's end
     void FUN_00553663(float interval);              // how long a tick is, in seconds
 
     // (our name) has the thread do something

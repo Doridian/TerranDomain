@@ -10,6 +10,7 @@
 #include "EEUnitClass.h"
 
 class EEComplexUnit;
+class FSFile;
 
 // What of the things that sound a frame shows: how many of each kind (its class's name isn't
 // known)
@@ -38,6 +39,8 @@ public:
     {
         return mUnknown58 >= mUnknown5c && mUnknown64 == true && !mUnknown65;
     }
+    S32 FUN_0051a74e(FSFile &file);             // reads the ambient sounds
+    void FUN_0051af34();                        // and lets go of them
     void FUN_0051af3c();                        // from the start again
 
     // a frame shows a unit (our names)

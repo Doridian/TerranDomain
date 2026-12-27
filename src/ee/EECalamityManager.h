@@ -21,6 +21,12 @@ class USingleton {
 public:
     virtual ~USingleton() { sInstance = NULL; }
 
+    static void Destroy()                                       // (our name)
+    {
+        delete sInstance;
+        sInstance = NULL;
+    }
+
     static T *sInstance;                                        // (our name)
 };
 
@@ -33,6 +39,7 @@ public:
     static EECalamityManager *Instance();                       // the only one, made when it's first needed
 
     S32 FUN_004a8b09(FSFile &file);                             // loads the table
+    void FUN_004a9195(bool isNormal);                           // deletes the table
     void FUN_004a8aa4();                                        // ends them all
     void FUN_004a90dd(U32 major, U32 minor, std::vector<EECalamity *> *calamities);   // those of a loaded game
     void FUN_004a920d(float milliseconds);                      // a tick

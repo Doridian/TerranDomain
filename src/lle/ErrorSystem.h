@@ -16,6 +16,7 @@ enum {
     kErrorNative = 1,           // the system's, see ESGetNativeError
     kErrorNotRunning = 2,       // resuming what wasn't suspended, closing what wasn't open
     kErrorAlreadyDone = 2,      // it exists, is locked, was opened already
+    keseAlready = 2,            // (the same, by the name in a condition: ee:0053845b)
     kErrorNotFound = 3,
     kErrorNotOpen = 4,
     kErrorRunning = 5,          // a timer can't be changed while it runs

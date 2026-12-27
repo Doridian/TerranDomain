@@ -14,7 +14,7 @@ class UWideString;
 
 class EEUIManager : public UIManager {
 public:
-    EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 screen, U32);
+    EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 screen, const UString &);
     virtual ~EEUIManager();
     virtual UIBackground *CreateUserDefinedBackground(const UIBackgroundTable &table);
     virtual UIControl *CreateUserDefinedControl(UIControlsTable &table);

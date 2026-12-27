@@ -13,7 +13,7 @@ class FSFileSpec;
 
 const U32 kEffectCount = 2000;
 const U32 kEventCount = 1500;
-const U32 kNoEffect = 100000;
+const U32 kNoEventEffect = 100000;
 
 class EEPlayer;
 
@@ -22,14 +22,17 @@ public:
     EEEvent();
     virtual ~EEEvent();
 
-    static void Create(FSFileSpec &events, FSFileSpec &effects);
+    // Reads both files. The original has no return: what it returns is what the last
+    // Read did.
+    static S32 Create(FSFileSpec &events, FSFileSpec &effects);
+    static void FUN_005b9fe0();                     // deletes the effects and the events' lists
 
     static EEEvent *Get(S32 event)                  // NULL without; one too many pass
     {
         return event >= 0 && event <= (S32)kEventCount ? &DAT_0093b1b8[event] : NULL;
     }
     U32 GetEffectCount() const { return mEffectCount; }     // (our name)
-    U32 FUN_005bd4cb(U32 index) { return index < mEffectCount ? mEffects[index] : kNoEffect; }
+    U32 FUN_005bd4cb(U32 index) { return index < mEffectCount ? mEffects[index] : kNoEventEffect; }
 
 private:
     friend S32 FUN_005ba072(S32 event, U32 player, S32 technology, EEPlayer *who);

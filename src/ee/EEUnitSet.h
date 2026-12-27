@@ -8,6 +8,8 @@
 #include <set>
 #include <vector>
 
+class FSFile;
+
 class EEUnitSet {
 public:
     bool FUN_0052bfa4(S32 object);              // whether it is in it
@@ -32,6 +34,7 @@ public:
     {
         return set < FUN_0040dd91() ? mSets[set] : NULL;
     }
+    S32 FUN_0052c0a3(FSFile &file);             // reads the sets
     bool FUN_004a7618(S32 object, S32 set);     // whether it is in it
 
     unsigned char mUnknown0[4];

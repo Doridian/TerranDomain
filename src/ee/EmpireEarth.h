@@ -21,6 +21,7 @@ class EEUIManager;
 class ESChecksum;
 class EEMouse;
 class EEUserInterface;
+class FSFileSpec;
 class FSPath;
 class NESynchronousCommunications;
 class RTSMousePointer;
@@ -144,6 +145,38 @@ extern GEFont *gFontTahoma9;
 extern GEFont *gFontTahoma10;
 extern GEFont *gFontTahoma12;
 extern GEFont *gFontTahoma16;
+extern GEFont *DAT_009197dc;
+extern GEFont *DAT_009197e0;
+extern GEFont *DAT_009197e4;
+extern GEFont *DAT_009197e8;
+extern GEFont *DAT_009197ec;
+extern GEFont *DAT_009197f0;
+extern GEFont *gFontArial16;
+extern GEFont *gFontArial18;
+extern GEFont *gFontArial20;
+extern GEFont *gFontArial24;
+extern GEFont *gFontArial36;
+extern GEFont *gFontArial48;
+extern GEFont *gFontArial72;
+extern GEFont *gFontArial8;
+extern GEFont *gFontArial9;
+extern GEFont *gFontCourier10;
+extern GEFont *gFontCourier12;
+extern GEFont *gFontCourier14;
+extern GEFont *gFontCourier8;
+extern GEFont *gFontTahoma10;
+extern GEFont *gFontTahoma14;
+extern GEFont *gFontTahoma18;
+extern GEFont *gFontTahoma20;
+extern GEFont *gFontTahoma24;
+extern GEFont *gFontTahoma36;
+extern GEFont *gFontTahoma48;
+extern GEFont *gFontTahoma72;
+extern GEFont *gFontTahoma8;
+extern GEFont *gFontTimesNewRoman10;
+extern GEFont *gFontTimesNewRoman12;
+extern GEFont *gFontTimesNewRoman14;
+extern GEFont *gFontTimesNewRoman9;
 extern U32 DAT_00919428;                       // the screen
 extern bool DAT_00941444;                       // whether the building that the player is placing is shown
 extern EEUserInterface *gUserInterfaceThread;
@@ -185,6 +218,14 @@ void FUN_00536308();                            // and the last of it, after the
 void FUN_00538867();                            // plays the films
 bool FUN_0053883f();                            // whether this is the only one
 void FUN_00535fcc();                            // ends a game: each thread is stopped before what it uses is let go of
+void FUN_00534b1f();                            // registers what is saved with a game
+U32 FUN_00534814(FSFileSpec &directory, const UString &name, bool);    // files' checksum
+S32 FUN_004f43a5();                             // nothing: 0 (many functions of the original are folded into it)
+void FUN_004dda35(U32 itemsPerChunk, U32 maximumChunks);    // the sizes of two pools of the graphics thread
+void FUN_004eb0e0(U32 itemsPerChunk, U32 maximumChunks);
+void FUN_004ddd2a();                            // and frees them
+void FUN_004eb2fe();
+void FUN_005f88cf();                            // makes a table of distances
 void FUN_00535c70();                            // tells the managers where the files are
 
 #endif

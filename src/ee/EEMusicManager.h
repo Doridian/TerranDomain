@@ -5,8 +5,11 @@
 
 #include "../common/Types.h"
 
+class SEConductor;
+
 class EEMusicManager {
 public:
+    EEMusicManager(SEConductor *conductor, S32 inThreadPriority);
     virtual ~EEMusicManager();
 
     void FUN_0052721c();

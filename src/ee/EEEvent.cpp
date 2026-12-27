@@ -66,7 +66,7 @@ S32 FUN_005b9ee6(S32 base, S32 amount, DbEffectRow *effect)
     return result;
 }
 
-void EEEvent::Create(FSFileSpec &events, FSFileSpec &effects)
+S32 EEEvent::Create(FSFileSpec &events, FSFileSpec &effects)
 {
     U32 read = 0;
 
@@ -91,6 +91,9 @@ void EEEvent::Create(FSFileSpec &events, FSFileSpec &effects)
             DAT_0093b1b8[j].mEffects = NULL;
         }
     }
+#ifdef PORT
+    return keseOK;
+#endif
 }
 
 S32 FUN_005ba0d2(U32 index, U32 player, S32 technology, EEPlayer *who);

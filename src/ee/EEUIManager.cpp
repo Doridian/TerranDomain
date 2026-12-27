@@ -52,7 +52,7 @@ static UIEvent *FUN_0065bcbd(UIForm *, U32 id);
 static UIEvent *FUN_0065bdb8(UIForm *form, U32 id);
 static UIEvent *FUN_0065c5ee(UIForm *, U32 id);
 
-EEUIManager::EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 screen, U32)
+EEUIManager::EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 screen, const UString &)
     : UIManager(rasterizer, gSoundManager, numberOfSurfaces, DAT_00919434, gResource, screen)
 {
     UIEvent *event;

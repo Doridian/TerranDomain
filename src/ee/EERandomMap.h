@@ -36,6 +36,7 @@ public:
 
     S32 CreateRandomMap(U32 ownPlace, U32 generator, U32 seed, EEMap *map, GE3DPoint &location);
 
+    static S32 FUN_0066f8c3();                              // forgets the generators
     static S32 Initialize(const FSFileSpec &directory);     // looks for the plug-ins and the scripts
 
     RandomMap mMap;                             // 4   what the plug-in works on
