@@ -33,6 +33,7 @@
 ?AdjustHeap@std@@YAXViterator@?$deque@PAVUWideString@@V?$allocator@PAVUWideString@@@std@@@1@HHPAVUWideString@@UEENameLess@@@Z	004028dd	the order in which two iterators are made
 ?Buy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAE_NI@Z	0053aa4a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Buy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAE_NI@Z	0053b0f5	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Buy@?$vector@VEETeam@@V?$allocator@VEETeam@@@std@@@std@@AAE_NI@Z	0066fda2	ours is from EEPTRestorable.cpp, which ends without global optimisation as the original's "Empire Earth.cpp" does: the same statements. The linker kept another file's copy
 ?FUN_00411b87@?$RTSRegionTable@PAVEEComplexUnit@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	-	inline in the original
 ?FUN_00411b87@?$RTSRegionTable@U?$pair@KJ@std@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	00411b87	the four quotients go through a rectangle on the stack in ours
 ?FUN_004a578b@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAE_NXZ	004a578b	registers. The tests of the path manager run it
@@ -64,12 +65,14 @@
 ?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1fa9	the units are pushed from registers in the original, from memory in ours
 ?PushHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	004196af	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
+?Tidy@?$vector@KV?$allocator@K@std@@@std@@AAEXXZ	0061abec	ours is from EEPTRestorable.cpp, which ends without global optimisation as the original's "Empire Earth.cpp" does: the same statements. The linker kept another file's copy
 ?Tidy@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@AAEXXZ	005e14ba	the original's destructor jumps to it
 ?Tidy@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
 ?Tidy@?$vector@UEEReplacedUnit@@V?$allocator@UEEReplacedUnit@@@std@@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
 ?Tidy@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@AAEXXZ	0051970d	the rectangle's destructor (its colours' delete[]) is a call in the original, inline in ours
 ?Tidy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAEXXZ	0053aaa9	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Tidy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAEXXZ	0053b154	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Tidy@?$vector@VEETeam@@V?$allocator@VEETeam@@@std@@@std@@AAEXXZ	00533680	ours is from EEPTRestorable.cpp, which ends without global optimisation as the original's "Empire Earth.cpp" does: the same statements. The linker kept another file's copy
 ?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
 ?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original

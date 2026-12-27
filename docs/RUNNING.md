@@ -138,8 +138,8 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
   The hook has a `fix` for it, which **isn't part of the original's code**: the pointer is 0
   before each call. Seen with pieces shortened to 45 seconds and Wine's trace: without the
   fix, two of two runs were lost after 3 and 4 pieces, 141 and 184 seconds in, with a message
-  freed twice; with it, two of two went through all their 600 seconds and 13 pieces, no
-  message freed twice, though the call came back empty 7 and 4 times.
+  freed twice; with it, three of three went through all their 600 seconds and 13 pieces, no
+  message freed twice, though the call came back empty 7, 4 and 4 times.
   For the untouched original, `Music Enabled` 0 is a way round it.
 - **Sound.** Without a sound device the game quits just after its first
   mode change ([BUGS.md](BUGS.md) says where). So by default it gets one that swallows

@@ -7,7 +7,7 @@
 #include "../lle/UString.h"
 #include "EEAction.h"
 
-class Class_00525793;
+class EEGameState;
 
 class FSMemoryFile;
 
@@ -22,7 +22,7 @@ public:
     void FUN_0059554b(const UString &name);     // writes the file from memory to the disk
 
     UString mExtension;                         // c  (our name)
-    Class_00525793 *mUnknown1c;                 // 1c
+    EEGameState *mUnknown1c;                 // 1c
     char *mUnknown20;                           // 20
     FSMemoryFile *mFile;                        // 24 what was saved (our name)
     bool mUnknown28;                            // 28 loads; the graphics thread has stopped. Otherwise saves

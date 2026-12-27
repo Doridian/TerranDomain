@@ -30,7 +30,7 @@
 #include "EEWonNet.h"
 #include "Class_0051ae6a.h"
 #include "Class_0052198c.h"
-#include "Class_00525793.h"
+#include "EEGameState.h"
 #include "Class_0052aa81.h"
 #include "Class_005c2cc2.h"
 #include "EEABootClientFromCanceledGame.h"

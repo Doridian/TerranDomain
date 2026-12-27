@@ -8,6 +8,8 @@
 #include "../lle/GEColor.h"
 #include "../lle/UWideString.h"
 
+class FSFile;
+
 class Class_005c2cc2 {
 public:
     Class_005c2cc2();                           // 005c2cc2
@@ -22,5 +24,7 @@ public:
 ASSERT_SIZE(Class_005c2cc2, 0x3c);
 
 void FUN_005c2b74(const Class_005c2cc2 *line);  // keeps a copy: the last 40
+S32 FUN_005c2c10(U32 major, U32 minor, FSFile &file);   // loads them from a saved game
+S32 FUN_005c2ce9(U32 major, U32 minor, FSFile &file);   // saves them
 
 #endif

@@ -118,6 +118,8 @@ public:
         return mProtocol->XferReceive(size, data, received);
     }
 
+    friend class EEPMultiplayerHelper;           // ee's, which saves mCurrentPhysicsTick
+
 private:
     static void LagReceiveLossCallback(NEMessage *message, void *inThisPointer);
     static S32 LagSendLossCallback(NEMessage *message, void *inThisPointer);

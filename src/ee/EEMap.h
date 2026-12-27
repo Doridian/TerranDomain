@@ -33,6 +33,8 @@ ASSERT_SIZE(EEEffectsTable, 0x18);
 
 class EEMap : public RTSMap, public FSPersistent {
 public:
+    using RTSMap::GetChecksum;                          // both bases have it
+
     EEMap();
     EEMap(S32 width, S32 height, U32 playerCount, S32 terrain);
     virtual S32 Load(U32 major, U32 minor, FSFile *file);

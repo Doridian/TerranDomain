@@ -20,7 +20,7 @@
 #include "../../src/lle/UIEvent.h"
 #include "../../src/lle/UIForm.h"
 #include "../../src/lle/UMath.h"
-#include "../../src/ee/Class_00525793.h"
+#include "../../src/ee/EEGameState.h"
 #include "../../src/ee/Class_005c2cc2.h"
 #include "../../src/ee/EEABootClientFromCanceledGame.h"
 #include "../../src/ee/EEAQuickSaveLoad.h"

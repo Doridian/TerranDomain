@@ -42,7 +42,8 @@ public:
 protected:
     void AddChecksum(U32 checksum);
 
-private:
+    // private in the original's names or not, ee reads both
+protected:
     std::vector<ESChecksumEntry> mEntries;
     bool mIsVerbose;
 };
