@@ -15,10 +15,11 @@ public:
     virtual ~EEUIBColor() {}
 
     U32 GetColor() const { return mColor; }     // (our names)
-    void FUN_0063e222(U32 color);
+    void FUN_0063e222(S32 color);      // after the last comes the first
 
 protected:
     virtual S32 MouseLButtonUp();
+    virtual S32 MouseRButtonDown() { return UIButton::MouseLButtonDown(); }
     virtual S32 MouseRButtonUp();
 
 private:

@@ -228,8 +228,8 @@ DIFFTEST(Chat, "EEUIFMainGame::FUN_0064dd8d")
 
     t.Function(say);
     StartRounds(t);
-    Replace(0x006410d8, ShowLine);
-    Replace(0x00640eb8, TakeLine);
+    Replace(t, "EEUICChatLine::FUN_006410d8", ShowLine);
+    Replace(t, "EEUICChatLine::FUN_00640eb8", TakeLine);
     while (t.Case(5000)) {
         char letters[24];
         S32 shown = t.Random(0, 7);

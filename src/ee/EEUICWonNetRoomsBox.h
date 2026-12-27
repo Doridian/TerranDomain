@@ -1,5 +1,4 @@
-// EEUICWonNetRoomsBox: the list of the rooms of the lobby (from RTTI). It isn't
-// decompiled yet: this is only what EEAWonNet needs of it.
+// EEUICWonNetRoomsBox: the list of the rooms of the lobby (from RTTI). EEAWonNet fills it.
 #ifndef EE_EEUICWONNETROOMSBOX_H
 #define EE_EEUICWONNETROOMSBOX_H
 
@@ -7,6 +6,8 @@
 #include "../common/Types.h"
 #include "../lle/UIListBox.h"
 #include "../lle/UWideString.h"
+
+class GEText;
 
 // a room of the lobby
 class EEUICWNRBLine {
@@ -21,13 +22,16 @@ ASSERT_SIZE(EEUICWNRBLine, 0x30);
 
 class EEUICWonNetRoomsBox : public UIListBox<EEUICWNRBLine> {
 public:
+    EEUICWonNetRoomsBox(U32 id, GEFont *font, const GE2DPoint &location, U32 width, U32 height, UIForm *form,
+                        U32 index, U32 borderThickness);
     virtual ~EEUICWonNetRoomsBox();
 
     virtual S32 CopyData();
-    virtual S32 DrawPolygons();
     virtual S32 DrawText();
 
-    unsigned char mUnknown134[8];
+private:
+    GEText *mCopiedText;                    // 134 (these are our names)
+    GEText *mText;                          // 138
 };
 
 ASSERT_SIZE(EEUICWonNetRoomsBox, 0x13c);

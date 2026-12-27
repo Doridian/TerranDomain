@@ -75,6 +75,7 @@
 ?Tidy@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@AAEXXZ	0051970d	the rectangle's destructor (its colours' delete[]) is a call in the original, inline in ours
 ?Tidy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAEXXZ	0053aaa9	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Tidy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAEXXZ	0053b154	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Tidy@?$vector@VEEUICWNRBLine@@V?$allocator@VEEUICWNRBLine@@@std@@@std@@AAEXXZ	00647606	the line's destructor (its two texts') is a call in the original, inline in ours
 ?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
 ?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
@@ -87,6 +88,8 @@
 ?erase@?$vector@UEEAirport@@V?$allocator@UEEAirport@@@std@@@std@@QAE?AV?$vector_iterator@UEEAirport@@PAU1@AAU1@@2@V32@@Z	00544464	the airport's destructor, as in Tidy
 ?erase@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAE?AV?$vector_iterator@URTSColoredRectangle@@PAU1@AAU1@@2@V32@0@Z	005196a3	the rectangle's destructor, as in Tidy
 ?erase@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@V32@0@Z	00539fbb	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?erase@?$vector@VEEUICWNRBLine@@V?$allocator@VEEUICWNRBLine@@@std@@@std@@QAE?AV?$vector_iterator@VEEUICWNRBLine@@PAV1@AAV1@@2@V32@0@Z	00647771	the line's destructor, as in Tidy
+?erase@?$vector@VEEUICWNRBLine@@V?$allocator@VEEUICWNRBLine@@@std@@@std@@QAE?AV?$vector_iterator@VEEUICWNRBLine@@PAV1@AAV1@@2@V32@@Z	0064751e	the line's destructor, as in Tidy
 ?fill@std@@YAXViterator@?$deque@*	-	inline in the original's deque::insert (005df61b)
 ?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84
 ?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours

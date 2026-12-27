@@ -34,7 +34,7 @@ public:
 
     // message boxes, with GEText's alignment; the callback gets the argument when its button is pressed
     void FUN_0065c634(const UWideString &text, S32 alignment, void (*callback)(const char *), bool isPassword);    // what is typed
-    void FUN_0065c66d(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), U32 time);
+    void FUN_0065c66d(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), UIForm *form);
     void FUN_0065c6a9(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), bool isShown);
     void FUN_0065c6e5(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
     void FUN_0065c721(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
@@ -43,6 +43,7 @@ public:
     void FUN_00658758();
     void FUN_0065876d();
     EEUIFMainGame *GetUnknown12c() const { return mUnknown12c; }    // (our name)
+    bool GetUnknown13c() const { return mUnknown13c; }              // (our name)
 
     EEUIFMainGame *mUnknown12c;                 // 12c
     EEUIFScenarioEditor *mUnknown130;           // 130

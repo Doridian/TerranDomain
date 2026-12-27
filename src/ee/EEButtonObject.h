@@ -43,6 +43,8 @@ public:
     }
     S32 GetPlace() const { return mField_d8; }      // which button of the panel it's for (our name)
     GETexture *GetTexture() const { return mTexture; }      // while something references it (our name)
+    float GetLeft() const { return mLeft; }         // (our names)
+    float GetTop() const { return mTop; }
 
 private:
     S32 FUN_004cfe6b();                             // loads the texture

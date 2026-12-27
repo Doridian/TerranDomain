@@ -286,6 +286,10 @@ public:
     {
         return mQueuedImprovements.find(unitClass) != mQueuedImprovements.end() ? mQueuedImprovements.find(unitClass)->second.mUnknown4.front() : 16;
     }
+    float FUN_00642e87(U32 unitClass)                               // the time it has left, 0 without one
+    {
+        return mQueuedImprovements.find(unitClass) != mQueuedImprovements.end() ? mQueuedImprovements.find(unitClass)->second.mUnknown0 : 0.0f;
+    }
     void FUN_00557182();                                            // makes what it has
     void FUN_00558c93(U32 unitClass);                               // references a class's media
     void FUN_00558cb6(U32 unitClass, unsigned char which);

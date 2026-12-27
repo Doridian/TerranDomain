@@ -730,8 +730,20 @@
 00639d7d	FUN_00639d7d	tested	inlining: the unit's region is made by a call, and the differences to it are kept in other places
 0063a1ac	FUN_00488b73	emulated	as 00488b73: the units are counted in another register
 0063a57f	FUN_00488b73<IsNearPlace>	emulated	stack slots, as in 00488b73. Run by the test of 00635f39
+0063de94	FUN_0063de94	emulated	order of blocks: the end that both cases share stands behind the last one, in the original behind the first
+0063f85e	EEUIBSavedGroup::MouseLButtonUp	emulated	registers: this, the player and the message are in ebx, edi and esi, in the original in edi, esi and ebx
+00640ef1	EEUICChatLine::CopyData	tested	order of the loads of floats that are copied, and of a push; of the two sums at the end one takes the offset as signed and one as unsigned, in the original the other way round: the same below 2^31, and the offset is a line's height
 0064198c	EEUICCommandUnits::MouseMove	tested	a register is cleared one instruction earlier than in the original
+00641dfe	EEUICPing::EEUICPing	emulated	order: 0.0 is loaded before a comparison, in the original after it
+00641ef6	EEUICPing::DrawPolygons	emulated	registers: the counter, the piece and the screen are in edi, ebp and ebx, in the original in ebp, ebx and edi
+0064297d	EEUICPortrait::FUN_0064297d	emulated	inlining: the original calls GE2DPoint's constructor and the world table's operator[] in the first case, ours has them in line; GetField_10 and GetField_14 are called instead
 00643274	EEUICSelectUnits::DrawPolygons	tested	the last two points' constructor is inline in ours, and called in the original
+00643c7f	EEUICUnitIconBar::DrawPolygons	emulated	order of two instructions that set the counter and keep the address of GetScreenIndex; all else is the same
+00644844	EEUICUnitIconBar::FUN_00644844	emulated	inlining: the original calls size and begin of the vector of units in a carrier, ours are in line; the hit points are divided by a number that's converted first
+006457fc	UIListBox<EEUICWNGBLine>::CopyData	emulated	an addition is two instructions later
+0064655e	EEUICWonNetRoomsBox::DrawTextA	emulated	inlining: the original calls begin of the vector of lines for the first column
+00646b7b	UIListBox<EEUICWNRBLine>::CopyData	emulated	one store of a zero is an instruction earlier
+00648bac	UIListBox<EEUICWNSBStat>::CopyData	emulated	one store of a zero is an instruction earlier
 0064c023	EEUIFileComboBox::FUN_0064c023	tested	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
 0064c561	Class_0064c3a1::FUN_0064c561	tested	the order of the blocks: the own player comes after the others in ours; and the import is kept in a register
 0064dd8d	EEUIFMainGame::FUN_0064dd8d	tested	whether the last line is free is compared with true once more in the original
@@ -744,6 +756,7 @@
 00658c60	FUN_00658c60	tested	where a register is saved, and the order in which the points are cleared
 00659391	FUN_00659391	tested	the viewport's operator[] is called in the original, and inline in ours
 006594e7	FUN_006594e7	tested	the same, and where it returns
+0065bf72	EEUIManager::CreateUserDefinedControl	tested	one copy of a float (the place's top for the list of rooms) goes through the FPU instead of a register
 0065f6cd	EEUserInterface::FUN_0065f6cd	emulated	stack slots: the scenario's name and the unnamed strings for each other; otherwise the same instructions
 006603c4	EEUserInterface::FUN_006603c4	tested	registers: the original keeps the index of the messages in the stack and the precision in esi throughout, ours the index in esi; and which end of the loop has its test
 0066062b	EEUserInterface::FUN_0066062b	tested	registers: the original has a frame in ebp and keeps the two events in the stack, ours has no frame and keeps them in edi
@@ -751,6 +764,7 @@
 00660c45	EEUserInterface::FUN_00660c45	tested	which cases share their ends, registers for 0, and a call of the constructor of EEAction (005963a7) that ours has inline
 006622dd	FUN_006622dd	tested	where the part is that three cases share, and an address in ecx that ours computes in eax
 006629cb	EEUserInterface::FUN_006629cb	emulated	the arguments of SetText are pushed before its label is found in ours, after it in the original
+00662f64	FUN_00662f64	emulated	registers: the original keeps GetFormByID in esi and loads it again, ours keeps it; the addresses of the calls are in other registers
 006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
 00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
 00663f06	FUN_00488b73<IsAlive>	emulated	stack slots, as in 00488b73. Run by the replays

@@ -1284,7 +1284,7 @@ places on the keyboard (DirectInput's codes); the letters here are an American k
 | F2 | the perspective |
 | F3 | pause |
 | F4, shift+F4, ctrl+F4 | saves quickly, loads that, the form for both |
-| F5 | shows hidden units |
+| F5 | buildings transparent, or not |
 | F10 | the options, when it's let go |
 | F11 | the clock or the frames per second |
 | Ctrl+Alt+Z, Ctrl+Shift+Z | sends `EEMAttackPlayers`: a test's |
@@ -1318,6 +1318,22 @@ Number 11 of the forms is the game's own. Its controls, by their numbers in the 
 - An attribute and the bar for hit points are buttons, too (`EEUIBUpgrade`): a click improves the unit, with a price that
   goes up with its level (`006405bd` has the text).
 - Shift with a build button asks for five.
+
+**What a click on the others does.** All of it goes out as messages, so a click shows its effect at the tick it is
+given, as an order does.
+
+| control | left | right |
+| --- | --- | --- |
+| a saved group (`EEUIBSavedGroup`) | saves the selection if the number is free, else selects the group; twice, and the camera goes there; with shift, adds the selection to it | forgets the group |
+| the small pictures of the selected (`EEUICUnitIconBar`) | selects that unit; with ctrl all of its class; with shift each click adds one, and letting go of shift selects them | takes the unit out of the selection |
+| the same, for what a single selected unit carries | from a transport: unloads that one; from an airport or carrier: starts the plane, unless one of its family is on its way out already | from a transport: the same as left |
+| the portrait (`EEUICPortrait`) | ends what the building makes, or the improvement it works on | the same |
+
+The portrait shows a building's progress and what is waited for, and has the help text for it. It and the small pictures
+ask for the unit's state each time they are told to look, not when something changes.
+
+The rest of the main form's events are in `EEUIEMainGameEvents.cpp`, one class for a hot key or button. Those that change the
+game (speed, pause, killing, saving) send a message; those that change the view (clock, perspective, transparent buildings) don't.
 
 **The small map** (`EEUIMiniMap`). The left button moves the camera, for as long as it's held, or sends a flare in
 that mode; the right one gives the selected units an order there. A click in the border counts for the
@@ -1361,6 +1377,12 @@ one screen to another; none was found that changes the size in a running game. F
 | scrolling at the edges | `EEAScroll::mRectangle`, set when the main form is activated | set at each change |
 | the pointer's limits | `RTSMouse::mBounds`, by `0053a0ce` | the same |
 | a rectangle being drawn, an arrow | `EEUICSelectUnits`, `EEUICCommandUnits` keep pixels | to be ended |
+| all of the game's own controls | `EEUIManager::CreateUserDefinedControl` works out a rectangle from the database and the window's size once, when the form is made | those with parts of their own need them placed again: the next four rows, and `EEUIFMGStatusBar` above |
+| `EEUICPortrait`, `EEUIBSavedGroup` | the picture is fitted to the control's rectangle when the unit changes | to be fitted again, by the same call (`006428d7`, `0063fa2b`) |
+| `EEUICUnitIconBar` | the place of one picture and the step to the next come from the control's rectangle | to be worked out again |
+| `EEUICChatLine` | the name's width in the font decides where the text begins | again after the font has changed |
+| `EEUICPing` | five pieces of 10 by 10 pixels, 12 apart, from the control's corner, in the constructor | a scale. The database's right and bottom aren't looked at |
+| the lobby's lists (`EEUICWonNet*`) | columns at fixed pixels | nothing if our lobby is another; else a scale |
 | a miss with the mouse | 17 % of the width (`EEUnitPicker`) | of the height, so that a wide window doesn't make it coarser |
 
 **A way for the port** (a proposal, not tried). Keep the database's parts, but of a 4:3 rectangle in place of the window, as high as the window,
@@ -1375,6 +1397,18 @@ so nothing is stretched. Where it lies is one more thing for each control:
 everything from the database goes through them.
 The art is made for up to 1024x768 (menus) and 1600x1200 (the panels), so above that it's
 scaled up with a filter; `UIFontTable::CreateClosestFont` makes a font for a height in pixels already.
+
+**Where the pointer is caught or moved.** Nothing calls Windows' `ClipCursor` or `SetCursorPos`: DirectInput has the mouse
+to itself, and the pointer is only a number of the game's. These places set it or its limits:
+
+| where | what | in a window |
+| --- | --- | --- |
+| the start (`EmpireEarthParts.cpp`) | at 512, 384, whatever the size | goes |
+| `EEUIFMainGame::Open` | to the middle | goes |
+| `EEScenarioManager.cpp`, and `EEUserInterface.cpp` at three places (a change of the screen, the window's activation) | to the middle | goes |
+| `EmpireEarthParts.cpp`, `EmpireEarth.cpp`, `EEUIFMainGame.cpp`, `EEUIFScenarioEditor.cpp` | limits: the window | goes |
+| `EEUICSelectUnits::MouseLButtonDown` | limits: the view of the world, until the button is let go | the rectangle is cut instead, the pointer goes where it likes |
+| the editor's painting and choosing of areas (`EEUIFSEPaint.cpp`, `EEUIFSEPaintElevation.cpp`, `EESETSArea.cpp`) | the same | the same: what is outside isn't painted |
 
 **The mouse.** `RTSMouse::00510e5d` adds up DirectInput's steps in exclusive mode, and nothing but
 `mPosition` says where the pointer is. `WM_ACTIVATE` puts it in the middle. For a port:

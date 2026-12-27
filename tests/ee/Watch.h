@@ -5,6 +5,7 @@
 // What it's given and gives back is a string: a letter for each argument (not
 // for this), then after ':' one for the result.
 //   i a number   s a short one   b a bool   f a float   m where a GETransformation is   l where a GE3DPoint is   x a GE2DPoint
+//   q a GERectangle   c a GEColor
 //   t a U2DPoint<S32>   u one of the things   p a pointer that isn't written down
 //   L, T: the same as l and t, and it's set; B, F, U: a bool, a float or one of the things that is set
 //   results: v nothing   b a bool   r 0 to 3   f a float from -1 to 1   d one from 0 to 200
@@ -65,6 +66,12 @@ static void NoteArguments(const Watched &watched, U32 *arguments)
             break;
         case 'l':
             t.Put(pointer, sizeof(GE3DPoint));
+            break;
+        case 'q':
+            t.Put(pointer, sizeof(GERectangle));
+            break;
+        case 'c':
+            t.Put(pointer, sizeof(GEColor));
             break;
         case 'x':
         case 't':

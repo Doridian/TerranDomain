@@ -67,6 +67,8 @@ public:
     S32 GetClassReferenceCount() const { return mClassReferenceCount; }
     U32 GetReferenceCount() const { return mReferenceCount; }
     S32 GetLevel(S32 improvement) { return mImprovement.FUN_00626954(improvement); }    // (our name)
+    U32 GetImprovementCount() const { return mImprovement.GetTotal(); }                 // (our name)
+    EEButtonObject *GetButton() const { return mButton; }                               // (our name)
     float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
     float GetAreaEffect() const { return mAreaEffect; }
     float GetField_e8() const { return mField_e8; }

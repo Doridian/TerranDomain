@@ -2,25 +2,47 @@
 #include "EEUIManager.h"
 #include "EEUserInterface.h"
 #include "Class_0052aa81.h"
+#include "EECBUIListBox.h"
 #include "EEGameOptions.h"
 #include "EEGraphics.h"
 #include "EEMessages.h"
 #include "EEServer.h"
 #include "EEUIBGenericBackground.h"
+#include "EEUIBSavedGroup.h"
+#include "EEUICChatLine.h"
+#include "EEUICCommandUnits.h"
+#include "EEUICPing.h"
+#include "EEUICPortrait.h"
+#include "EEUICSelectUnits.h"
+#include "EEUICUnitIconBar.h"
+#include "EEUICWonNetGamesBox.h"
+#include "EEUICWonNetRoomsBox.h"
+#include "EEUICWonNetStatBox.h"
 #include "EEUIEMainGameEvents.h"
 #include "EEUIEvents.h"
 #include "EEUIFError.h"
+#include "EEUIFMGAttribute.h"
+#include "EEUIFMGErrorLog.h"
+#include "EEUIFMGStatusBar.h"
+#include "EEUIFMGStatusButton.h"
+#include "EEUIFMainGame.h"
 #include "EEUIFScenarioEditor.h"
+#include "EEUIMiniMap.h"
+#include "EEUIPGSLineGraph.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
+#include "../lle/GERasterizer.h"
+#include "../lle/GEWindow.h"
 #include "../lle/ISEntity.h"
 #include "../lle/ISKeyboard.h"
 #include "../lle/InputSystem.h"
 #include "../lle/TMTimer.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UIBackgroundTable.h"
+#include "../lle/UIControlsTable.h"
+#include "../lle/UIGraph.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UWideString.h"
 
@@ -855,6 +877,116 @@ UIForm *EEUIManager::CreateForm(const UIDbDataForms &data)
     return form;
 }
 
+// the types of the game's controls in the database (our names)
+enum {
+    kControlStatusButton = 1000,                // of the selected units' panel
+    kControlMiniMap = 1001,
+    kControlErrorLog = 1003,
+    kControlAttribute = 1005,
+    kControlUnitStatusBar = 1006,
+    kControlSelectUnits = 1007,                 // the world, for the left mouse button
+    kControlCommandUnits = 1008,                // the same, for the right one
+    kControlPortrait = 1009,
+    kControlChatLine = 1010,
+    kControlCivilizationList = 1011,
+    kControlWonNetStatBox = 1013,
+    kControlUnitIconBar = 1014,
+    kControlSavedGroup = 1015,
+    kControlLineGraph = 1016,
+    kControlPing = 1017,
+    kControlWonNetRoomsBox = 1018,
+    kControlWonNetGamesBox = 1019
+};
+
+UIControl *EEUIManager::CreateUserDefinedControl(UIControlsTable &table)
+{
+    std::vector<UWideString> strings;
+    GERectangle rectangle;
+    GERectangle screen;
+    UIForm *form = GetFormByID(table.GetFormID());
+    GEWindow *window = GetRasterizer()->GetWindow(GetScreen());
+    float excess = form->GetUseExclusiveCoords() ? 0.0f : 1.0f;     // the last pixel is in it, or isn't
+    UIControl *control;
+
+    screen.SetLeft(0.0f);
+    screen.SetTop(0.0f);
+    screen.SetRight(window->GetWidth() - excess);
+    screen.SetBottom(window->GetHeight() - excess);
+    table.GetLayout().CalculateRectangle(screen, rectangle, form->GetUseExclusiveCoords());
+    table.SetupStringArray(this, strings);
+    switch (table.GetControlType()) {
+    case kControlMiniMap:
+        control = new EEUIMiniMap(rectangle, form, table.GetFormIndex(), table.GetID(), 0);
+        break;
+    case kControlStatusButton:
+        control = new EEUIFMGStatusButton(this, rectangle, table);
+        break;
+    case kControlErrorLog:
+        control = new EEUIFMGErrorLog(rectangle, form, table.GetFont(), std::vector<UWideString>(), table.GetFormIndex(),
+                                      table.GetID());
+        break;
+    case kControlAttribute:
+        control = new EEUIFMGAttribute(table.GetFont(), form, rectangle, table.GetFormIndex(), table.GetID(),
+                                       table.GetTextForeground(), false, table.GetBorderThickness());
+        break;
+    case kControlUnitStatusBar:
+        control = new EEUIFMGStatusBar(table.GetFormID(), table.GetFormIndex(), table.GetLayout(), 800, 600, rectangle,
+                                       form, false, true);
+        break;
+    case kControlSelectUnits:
+        control = new EEUICSelectUnits(form, table.GetID(), table.GetFormIndex(), mUnknown12c->mClick,
+                                       mUnknown12c->mLasso);
+        break;
+    case kControlCommandUnits:
+        control = new EEUICCommandUnits(form, table.GetID(), table.GetFormIndex(), mUnknown12c->mClick);
+        break;
+    case kControlPortrait:
+        control = new EEUICPortrait(form, rectangle, table.GetID(), table.GetFormIndex(), false);
+        break;
+    case kControlChatLine:
+        control = new EEUICChatLine(rectangle, table, form);
+        break;
+    case kControlCivilizationList:
+        table.SetupFont(this, rectangle, true);
+        control = new EECBUIListBox(table, table.GetID(), strings, table.GetFont(), rectangle, form,
+                                    table.GetFormIndex(), table.GetBorderThickness(), table.GetStartChecked());
+        break;
+    case kControlWonNetRoomsBox:
+        control = new EEUICWonNetRoomsBox(table.GetID(), table.GetFont(), GE2DPoint(rectangle.GetLeft(), rectangle.GetTop()),
+                                          (U32)rectangle.GetWidth(), (U32)rectangle.GetHeight(), form,
+                                          table.GetFormIndex(), table.GetBorderThickness());
+        break;
+    case kControlWonNetGamesBox:
+        control = new EEUICWonNetGamesBox(table.GetID(), table.GetFont(), GE2DPoint(rectangle.GetTopLeft()),
+                                          (U32)rectangle.GetWidth(), (U32)rectangle.GetHeight(), form,
+                                          table.GetFormIndex(), table.GetBorderThickness());
+        break;
+    case kControlWonNetStatBox:
+        control = new EEUICWonNetStatBox(table.GetID(), table.GetFont(), GE2DPoint(rectangle.GetTopLeft()),
+                                         (U32)rectangle.GetWidth(), (U32)rectangle.GetHeight(), form,
+                                         table.GetFormIndex(), table.GetBorderThickness());
+        break;
+    case kControlSavedGroup:
+        control = new EEUIBSavedGroup(table, rectangle, form);
+        break;
+    case kControlUnitIconBar:
+        control = new EEUICUnitIconBar(table, rectangle, form);
+        break;
+    case kControlLineGraph:
+        control = new EEUIPGSLineGraph(table.GetID(), rectangle, form, table.GetFormIndex(), table.GetBorderThickness());
+        ((UIGraph *)control)->SetFont(table.GetFont());
+        ((UIGraph *)control)->SetFontColor(table.GetTextForeground());
+        break;
+    case kControlPing:
+        control = new EEUICPing(table.GetID(), GE2DPoint(rectangle.GetTopLeft()), form, table.GetFormIndex());
+        break;
+    default:
+        control = NULL;
+        break;
+    }
+    return control;
+}
+
 // WON's screens
 static UIEvent *FUN_0065c5ee(UIForm *, U32 id)
 {
@@ -915,11 +1047,11 @@ void EEUIManager::FUN_0065c634(const UWideString &text, S32 alignment, void (*ca
     form->FUN_0064afd6(text, alignment, callback, isPassword);
 }
 
-void EEUIManager::FUN_0065c66d(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), U32 time)
+void EEUIManager::FUN_0065c66d(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), UIForm *form)
 {
-    EEUIFError *form = new EEUIFError(this);
+    EEUIFError *error = new EEUIFError(this);
 
-    form->FUN_0064b13b(text, alignment, argument, callback, time);
+    error->FUN_0064b13b(text, alignment, argument, callback, form);
 }
 
 void EEUIManager::FUN_0065c6a9(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), bool isShown)

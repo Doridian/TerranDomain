@@ -620,6 +620,7 @@
 004a646e	func	EEAIAStarFastStorage::FUN_00420030	hides the base's 00420030, as 0041a092 does
 004a64ec	func	EEAIAStarBoundedPathGoal::FUN_004a64b5	does what EEAIAStarPathfindingGoal's 004a64b5 does, called by 004a59c4 in its place
 004a9034	func	?GetCalamityClassOffsetToSave@EECalamityManager@@QAE_NPAVEECalamityClass@@AAK@Z	the condition of the check at 0053d352 names it (EEPCalamityHelper.cpp line 345)
+004aef7f	func	?FUN_004aef7f@EESoundObject@@QAEXM@Z	what 0063df37 calls for a sound; the same code as ?FUN_004aef7f@EEContagionHelper@@QAEXPAVEEContagionFunctor@@@Z, which the linker folds
 004afb76	func	?FUN_004a8952@EELocationCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities at a place; calls 004a8952
 004afd04	func	?FUN_004a8a26@EEUnitCalamityClass@@UAEJABVGE3DPoint@@JJ_N@Z	slot 18 of the vtables of all classes of calamities on a unit
 004afd31	func	?FUN_004a8952@EEUnitCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities on a unit; calls 004a8952
@@ -1398,6 +1399,9 @@
 005d862d	func	?ProcessEvent@EEUIESPLELoadFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d88c0	func	?ProcessEvent@EEUIESPEMainMenu@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the virtual functions (RTTI) of this class and of EEUIEEEEMainMenu, EEUIEPDCSCancel and EEUIESPLECancel, which the linker folds; the same code as ?ProcessEvent@EEUIESPLECancel@@UAEJPAVUIForm@@PAVUIEntity@@@Z, ?ProcessEvent@EEUIEEEEMainMenu@@UAEJPAVUIForm@@PAVUIEntity@@@Z, which the linker folds
 005d88d5	func	?ProcessEvent@EEUIESPLEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d9389	func	??0EEMSavedGroupAddSelection@@QAE@E@Z	stores the class's vtable (classes.tsv), from the group
+005d93b6	func	??0EEMSavedGroupCreate@@QAE@E@Z	stores the class's vtable (classes.tsv), from the group
+005d93e3	func	??0EEMSavedGroupSelect@@QAE@E_N@Z	stores the class's vtable (classes.tsv), from the group and whether the view goes there
 005df3d5	func	?FUN_005df3d5@?$U2DPoint@J@@QBEMABV1@@Z	called by EEActiveGroup's FUN_005db641 with two points of longs
 005df4bd	func	?FUN_0040ddc6@?$U2DRectangle@M@@QBE_NABV?$U2DPoint@M@@@Z	ee:0040ddc6 for floats
 005dfafc	func	?FUN_005dfafc@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@ABV2@@Z	called by EEActiveGroup's FUN_005db641 on its rectangle of floats
@@ -1501,22 +1505,40 @@
 0063d9d9	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@00PAVEEComplexUnit@@UUnitIDMore@@PAH@Z	the instance that std::PopHeap calls
 0063db6e	func	?push_back@?$vector@VGE2DPoint@@V?$allocator@VGE2DPoint@@@std@@@std@@QAEXABVGE2DPoint@@@Z	0063234d calls this instance
 0063db9a	func	?insert@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAEXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@IABV?$U2DPoint@J@@@Z	00412137 calls this instance; the same code as ?insert@?$vector@VGE2DPoint@@V?$allocator@VGE2DPoint@@@std@@@std@@QAEXV?$vector_iterator@VGE2DPoint@@PAV1@AAV1@@2@IABVGE2DPoint@@@Z, which the linker folds
+0063e025	func	?ProcessEvent@EEDSUIAdjustCommandSoundOne@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustCommandSoundOne (vtable 00835178)
+0063e042	func	?ProcessEvent@EEDSUIAdjustCommandSoundTwo@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustCommandSoundTwo (vtable 00835164)
+0063e05f	func	?ProcessEvent@EEDSUIAdjustCreatedSound@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustCreatedSound (vtable 00835150)
+0063e07b	func	?ProcessEvent@EEDSUIAdjustDyingSound@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustDyingSound (vtable 0083513c)
+0063e098	func	?ProcessEvent@EEDSUIAdjustSelectedSoundOne@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustSelectedSoundOne (vtable 00835128)
+0063e0b5	func	?ProcessEvent@EEDSUIAdjustSelectedSoundTwo@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustSelectedSoundTwo (vtable 00835114)
+0063e0d2	func	?ProcessEvent@EEDSUIAdjustAttackSoundOne@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustAttackSoundOne (vtable 00835100)
+0063e0ef	func	?ProcessEvent@EEDSUIAdjustAttackSoundTwo@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustAttackSoundTwo (vtable 008350ec)
+0063e10c	func	?ProcessEvent@EEDSUIAdjustWalkSoundOne@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustWalkSoundOne (vtable 008350d8)
+0063e129	func	?ProcessEvent@EEDSUIAdjustWalkSoundTwo@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIAdjustWalkSoundTwo (vtable 008350c4)
+0063e146	func	?ProcessEvent@EEDSUIHideDebugSoundPanel@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of EEDSUIHideDebugSoundPanel (vtable 008350b0)
 0063eaa8	func	?DrawBackground@EEUIBGenericBackground@@UAEJABVGERectangle@@@Z	in the vtable of EEUIBGenericBackground (RTTI), in the slot of this function's in UIBackground
 0063efec	func	?Open@EEUIBGenericBackground@@UAEXXZ	in the vtable of EEUIBGenericBackground (RTTI), in the slot of this function's in UIBackground
+0063f050	func	?DrawBackground@EEUIBMapBackground@@UAEJABVGERectangle@@@Z	slot of the class's virtual functions (RTTI)
+0063f05d	func	?LoadBackground@EEUIBMapBackground@@UAEJXZ	slot of the class's virtual functions (RTTI)
+0063fae5	func	??0EEMSavedGroupClear@@QAE@E@Z	stores the class's vtable (classes.tsv), from the group
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 00645b13	func	?GetLineCount@?$UIListBox@VEEUICWNGBLine@@@@QBEKXZ	does what the export of lle for UIListBox<UWideString> does (lle:10014b0a), for the 32 bytes of this line; called by 00405de2 for the EEUICWonNetGamesBox of a dynamic_cast
 00649862	func	?ProcessEvent@EEUIEMGCancelUIMode@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+006498fc	func	?ProcessEvent@EEUIEMGDumpLoadedMedia@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its vtable
 006499d2	func	?ProcessEvent@EEUIEMGEndScenarioDialog@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 006499e0	func	?ProcessEvent@EEUIEMGDisplayStatistics@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649a05	func	?ProcessEvent@EEUIEMGDisplayCivBuilder@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649a13	func	?ProcessEvent@EEUIEMGDisplayChat@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649a41	func	?ProcessEvent@EEUIEMGDisplayDiplomacy@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+00649a6f	func	?ProcessEvent@EEUIEMGDisplayOptions@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its vtable
 00649ad5	func	?ProcessEvent@EEUIEMGOEGameBriefing@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649adf	func	?ProcessEvent@EEUIEMGEnterShiftMode@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649b18	func	?ProcessEvent@EEUIEMGExitShiftMode@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649b51	func	?ProcessEvent@EEUIEMGFlareMode@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649b8e	func	?ProcessEvent@EEUIEMGIncrementRallyTimer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649c0e	func	?ProcessEvent@EEUIEMGHotKeyStatusButton@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+00649c49	func	?ProcessEvent@EEUIEMGEnterScenarioEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its vtable
+00649d51	func	?ProcessEvent@EEUIEMGInGameLoadAndSave@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its vtable
 00649f9a	func	?ProcessEvent@EEUIEMGPauseGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649fee	func	?ProcessEvent@EEUIEMGCancelUpdateState@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 0064a050	func	?ProcessEvent@EEUIEMGToggleGameClock@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
@@ -1525,6 +1547,7 @@
 0064a102	func	?ProcessEvent@EEUIEMGToggleShowHiddenUnits@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 0064a1b3	func	?ProcessEvent@EEUIEMGFollowUnit@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 0064a20d	func	?ProcessEvent@EEUIEMGTogglePerspective@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+0064a2a3	func	?ProcessEvent@EEUIEMGChangeGameSpeed@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its vtable
 0064a394	func	?ProcessEvent@EEUIEMGUnitBehavior@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 0064a58d	func	?ProcessEvent@EEUIEMGShowPreviousMessages@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 0064c3a1	func	Class_0064c3a1::Class_0064c3a1	called for a member of EEUIFMainGame in its constructor (0064c8b0); the class has no name of its own

@@ -4504,6 +4504,7 @@
 004c532d	EEUIEMGPauseGame::`scalar deleting dtor'	match	
 004cb7f7	-	match	
 004cba83	-	match	
+004cbdca	UIListBox<EEUICWNRBLine>::GetNumLines	match	
 004cbde6	-	match	
 004cef72	-	match	
 004cf0a9	-	match	
@@ -7980,6 +7981,7 @@
 00593b92	-	match	
 00593c65	EEUIFSEMap::FUN_0058bf37	match	
 00593c72	-	match	
+00593c9e	-	match	
 00593cb6	EEUIFSEPaint::EEUIFSEPaint	match	
 00593d5e	EEUIFSEPaint::`scalar deleting dtor'	match	
 00593d7a	EEUIFSEPaint::~EEUIFSEPaint	match	
@@ -8191,17 +8193,17 @@
 0059cc34	-	match	
 0059ccc8	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::AppendLine	match	
 0059ccee	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::AppendStringArray	match	
-0059cd3a	UIListBox<EESEUITTData>::ChangeSelectionIndex	match	
-0059cdf2	UIListBox<EESEUITTData>::ClearSelection	match	
+0059cd3a	UIListBox<EEUICWNGBLine>::ChangeSelectionIndex	match	
+0059cdf2	UIListBox<EEUICWNGBLine>::ClearSelection	match	
 0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	equiv	
 0059d052	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::DeleteAllEntries	match	
 0059d083	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::DeleteLine	match	
-0059d111	UIListBox<EESEUITTData>::DrawTextA	match	
+0059d111	UIListBox<EEUICWNGBLine>::DrawTextA	match	
 0059d123	-	match	
-0059d159	UIListBox<EESEUITTData>::ButtonUp	match	
+0059d159	UIListBox<EEUICWNGBLine>::ButtonUp	match	
 0059d165	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::GetNumLines	match	
-0059d17e	UIListBox<EESEUITTData>::MouseLButtonDoublePressed	match	
-0059d24a	UIListBox<EESEUITTData>::TabbedFrom	match	
+0059d17e	UIListBox<EEUICWNGBLine>::MouseLButtonDoublePressed	match	
+0059d24a	UIListBox<EEUICWNGBLine>::TabbedFrom	match	
 0059d272	UIListBox<EESEUITTData>::UIListBox<EESEUITTData>	match	
 0059d4ec	UIListBox<EESEUITTData>::~UIListBox<EESEUITTData>	match	
 0059d580	UIListBox<EESEUITTData>::AppendLine	match	
@@ -8211,10 +8213,10 @@
 0059d89e	UIListBox<EESEUITTData>::DeleteLine	match	
 0059d92c	-	match	
 0059d969	UIListBox<EESEUITTData>::GetNumLines	match	
-0059d985	UIListBox<EESEUITTData>::MouseLButtonDown	match	
-0059da20	UIListBox<EESEUITTData>::MouseLButtonUp	match	
-0059db1d	UIListBox<EESEUITTData>::ProcessDown	match	
-0059db87	UIListBox<EESEUITTData>::ProcessHome	match	
+0059d985	UIListBox<EEUICWNGBLine>::MouseLButtonDown	match	
+0059da20	UIListBox<EEUICWNGBLine>::MouseLButtonUp	match	
+0059db1d	UIListBox<EEUICWNGBLine>::ProcessDown	match	
+0059db87	UIListBox<EEUICWNGBLine>::ProcessHome	match	
 0059dbc6	-	match	
 0059dbef	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::`scalar deleting dtor'	match	
 0059dc0b	UIListBox<EESEUITTData>::`scalar deleting dtor'	match	
@@ -9227,6 +9229,9 @@
 005d898a	EEUIESPLLoadScreen::EEUIESPLLoadScreen	match	
 005d89cc	EEUIESPLLoadScreen::`scalar deleting dtor'	match	
 005d89e8	EEUIESPLLoadScreen::~EEUIESPLLoadScreen	match	
+005d9389	-	match	
+005d93b6	-	match	
+005d93e3	-	match	
 005db33d	-	match	
 005db37c	EEActiveGroup::EEActiveGroup	match	
 005db3ed	EEActiveGroup::`scalar deleting dtor'	match	
@@ -11005,6 +11010,26 @@
 0063db6e	-	match	
 0063db9a	-	match	
 0063de5a	-	match	
+0063de60	-	match	
+0063de94	-	equiv	
+0063df37	-	match	
+0063e025	-	match	
+0063e042	-	match	
+0063e05f	-	match	
+0063e07b	-	match	
+0063e098	-	match	
+0063e0b5	-	match	
+0063e0d2	-	match	
+0063e0ef	-	match	
+0063e10c	-	match	
+0063e129	-	match	
+0063e146	-	match	
+0063e157	EEUIBColor::EEUIBColor	match	
+0063e1e6	EEUIBColor::MouseLButtonUp	match	
+0063e200	EEUIBColor::MouseRButtonDown	match	
+0063e206	EEUIBColor::MouseRButtonUp	match	
+0063e222	-	match	
+0063e265	EEUIBColor::`scalar deleting dtor'	match	
 0063e37c	EEUIBGenericBackground::EEUIBGenericBackground	match	
 0063e41b	EEUIBGenericBackground::`scalar deleting dtor'	match	
 0063e437	EEUIBGenericBackground::~EEUIBGenericBackground	match	
@@ -11016,6 +11041,19 @@
 0063ec01	-	match	
 0063edda	-	match	
 0063efec	-	match	
+0063f050	-	match	
+0063f05d	-	match	
+0063f5a1	EEUIBSavedGroup::EEUIBSavedGroup	match	
+0063f6ce	EEUIBSavedGroup::`scalar deleting dtor'	match	
+0063f6ea	EEUIBSavedGroup::~EEUIBSavedGroup	match	
+0063f74c	EEUIBSavedGroup::CopyData	match	
+0063f782	EEUIBSavedGroup::DrawPolygons	match	
+0063f7dd	EEUIBSavedGroup::MouseLButtonDoublePressed	match	
+0063f85e	EEUIBSavedGroup::MouseLButtonUp	equiv	
+0063f945	EEUIBSavedGroup::MouseRButtonUp	match	
+0063f9c6	-	match	
+0063fa2b	-	match	
+0063fae5	-	match	
 0063fb12	-	match	
 0063fb2d	-	match	
 0063fb40	-	match	
@@ -11044,6 +11082,14 @@
 00640ba2	EEAUpgradeImprovement::`scalar deleting dtor'	match	
 00640bd4	EEUIBUpgrade::MouseLButtonDown	match	
 00640bda	EEUIBUpgrade::`scalar deleting dtor'	match	
+00640c0b	EEUICChatLine::EEUICChatLine	match	
+00640e34	EEUICChatLine::`scalar deleting dtor'	match	
+00640e50	EEUICChatLine::~EEUICChatLine	match	
+00640eb8	-	match	
+00640ef1	EEUICChatLine::CopyData	equiv	
+006410d8	-	match	
+006411fe	EEUICChatLine::DrawPolygons	match	
+0064120f	EEUICChatLine::DrawTextA	match	
 00641264	EEUICCommandUnits::EEUICCommandUnits	match	
 00641338	EEUICCommandUnits::`scalar deleting dtor'	match	
 00641354	EEUICCommandUnits::~EEUICCommandUnits	match	
@@ -11055,7 +11101,26 @@
 0064198c	EEUICCommandUnits::MouseMove	equiv	
 00641b53	EEUICCommandUnits::MouseRButtonUp	match	
 00641c7f	-	match	
+00641dfe	EEUICPing::EEUICPing	equiv	
+00641ef6	EEUICPing::DrawPolygons	equiv	
+00641f37	-	match	
+00641f6c	EEUICChatLine::MouseMove	match	
+00641f71	EEUICPing::`scalar deleting dtor'	match	
+00641f8d	EEUICPing::~EEUICPing	match	
+00641fbb	EEUICPortrait::EEUICPortrait	match	
+00642201	EEUICPortrait::`scalar deleting dtor'	match	
+0064221d	EEUICPortrait::~EEUICPortrait	match	
+006422bb	-	match	
+00642326	EEUICPortrait::DrawPolygons	match	
+0064246f	EEUICPortrait::DrawTextA	match	
+00642496	EEUICPortrait::GetHelpString	match	
+00642657	EEUICPortrait::MouseLButtonDown	match	
+006428b2	EEUICPortrait::MouseMove	match	
+006428d2	EEUICPortrait::MouseRButtonDown	match	
+006428d7	-	match	
+0064297d	-	equiv	
 00642e3d	-	match	
+00642e87	-	match	
 00642f2e	EEUICSelectUnits::EEUICSelectUnits	match	
 006430bc	EEUICSelectUnits::`scalar deleting dtor'	match	
 006430d8	EEUICSelectUnits::~EEUICSelectUnits	match	
@@ -11065,30 +11130,109 @@
 0064366c	EEUICSelectUnits::MouseLButtonUp	match	
 0064378e	EEUICSelectUnits::MouseMove	match	
 00643852	-	match	
+006438cf	EEUICUnitIconBar::EEUICUnitIconBar	match	
+00643ac8	EEUICUnitIconBar::`scalar deleting dtor'	match	
+00643ae4	EEUICUnitIconBar::~EEUICUnitIconBar	match	
+00643ba8	EEUICUnitIconBar::CopyData	match	
+00643c7f	EEUICUnitIconBar::DrawPolygons	equiv	
+006442a4	-	match	
+00644332	-	match	
+00644393	-	match	
+006443eb	EEUICUnitIconBar::MouseLButtonUp	match	
+006446e0	EEUICUnitIconBar::MouseRButtonUp	match	
+006447d9	EEUICUnitIconBar::MouseMove	match	
+00644844	-	equiv	
+00644ad6	-	match	
+00644b02	EEMImmediateCargoUnload::EEMImmediateCargoUnload	match	
+00644b3d	EEMRemoveUnitFromSelectedGroup::EEMRemoveUnitFromSelectedGroup	match	
+00644b6a	EEMScrambleAircraft::EEMScrambleAircraft	match	
+00644ba5	-	match	
+00644c13	EEUICWonNetGamesBox::EEUICWonNetGamesBox	match	
+00644f63	EEUICWonNetGamesBox::`scalar deleting dtor'	match	
+00644f7f	EEUICWonNetGamesBox::~EEUICWonNetGamesBox	match	
+00644fd3	EEUICWonNetGamesBox::CopyData	match	
+00644ff5	EEUICWonNetGamesBox::DrawPolygons	match	
+00644ffa	EEUICWonNetGamesBox::DrawTextA	match	
+0064547c	UIListBox<EEUICWNGBLine>::UIListBox<EEUICWNGBLine>	match	
+006456f6	UIListBox<EEUICWNGBLine>::~UIListBox<EEUICWNGBLine>	match	
+0064578a	UIListBox<EEUICWNGBLine>::AppendLine	match	
+006457b0	UIListBox<EEUICWNGBLine>::AppendStringArray	match	
+006457fc	UIListBox<EEUICWNGBLine>::CopyData	equiv	
+00645a54	UIListBox<EEUICWNGBLine>::DeleteAllEntries	match	
+00645a85	UIListBox<EEUICWNGBLine>::DeleteLine	match	
 00645b13	-	match	
-00645b2c	UIListBox<EESEUITTData>::ProcessUp	match	
-00646e90	UIListBox<EESEUITTData>::DrawPolygons	equiv	
-006470ae	UIListBox<EESEUITTData>::MouseWheelTurned	match	
-006470cc	UIListBox<EESEUITTData>::UpdateKeyboard	match	
-006471cd	UIListBox<EESEUITTData>::ButtonDown	match	
-00647284	UIListBox<EESEUITTData>::ProcessEnd	match	
-00648ec1	UIListBox<EESEUITTData>::SetLocation	equiv	
-00649012	UIListBox<EESEUITTData>::MouseMove	equiv	
-006490e8	UIListBox<EESEUITTData>::TabbedTo	match	
+00645b2c	UIListBox<EEUICWNGBLine>::ProcessUp	match	
+00645b8a	UIListBox<EEUICWNGBLine>::`scalar deleting dtor'	match	
+00645e37	-	match	
+00645e70	-	match	
+00645f24	-	match	
+00645f74	-	match	
+0064631e	-	match	
+00646347	-	match	
+006463c6	EEUICWonNetRoomsBox::EEUICWonNetRoomsBox	match	
+006464ec	EEUICWonNetRoomsBox::`scalar deleting dtor'	match	
+00646508	EEUICWonNetRoomsBox::~EEUICWonNetRoomsBox	match	
+0064653c	EEUICWonNetRoomsBox::CopyData	match	
+0064655e	EEUICWonNetRoomsBox::DrawTextA	equiv	
+006467f2	UIListBox<EEUICWNRBLine>::UIListBox<EEUICWNRBLine>	match	
+00646a6c	UIListBox<EEUICWNRBLine>::~UIListBox<EEUICWNRBLine>	match	
+00646b00	UIListBox<EEUICWNRBLine>::AppendLine	match	
+00646b26	UIListBox<EEUICWNRBLine>::AppendStringArray	match	
+00646b7b	UIListBox<EEUICWNRBLine>::CopyData	equiv	
+00646dd1	UIListBox<EEUICWNRBLine>::DeleteAllEntries	match	
+00646e02	UIListBox<EEUICWNRBLine>::DeleteLine	match	
+00646e90	UIListBox<EEUICWNGBLine>::DrawPolygons	equiv	
+006470ae	UIListBox<EEUICWNGBLine>::MouseWheelTurned	match	
+006470cc	UIListBox<EEUICWNGBLine>::UpdateKeyboard	match	
+006471cd	UIListBox<EEUICWNGBLine>::ButtonDown	match	
+00647284	UIListBox<EEUICWNGBLine>::ProcessEnd	match	
+006472da	UIListBox<EEUICWNRBLine>::`scalar deleting dtor'	match	
+006475cc	-	match	
+00647653	-	match	
+00647717	-	match	
+00647c16	EEUICWonNetStatBox::EEUICWonNetStatBox	match	
+00647ccd	EEUICWonNetStatBox::`scalar deleting dtor'	match	
+00647ce9	EEUICWonNetStatBox::~EEUICWonNetStatBox	match	
+00647d17	EEUICWonNetStatBox::CopyData	match	
+00647d31	EEUICWonNetStatBox::DrawTextA	match	
+006485c0	-	match	
+0064866e	UIListBox<EEUICWNSBStat>::UIListBox<EEUICWNSBStat>	match	
+00648a9d	UIListBox<EEUICWNSBStat>::~UIListBox<EEUICWNSBStat>	match	
+00648b31	UIListBox<EEUICWNSBStat>::AppendLine	match	
+00648b57	UIListBox<EEUICWNSBStat>::AppendStringArray	match	
+00648bac	UIListBox<EEUICWNSBStat>::CopyData	equiv	
+00648e02	UIListBox<EEUICWNSBStat>::DeleteAllEntries	match	
+00648e33	UIListBox<EEUICWNSBStat>::DeleteLine	match	
+00648ec1	UIListBox<EEUICWNGBLine>::SetLocation	equiv	
+00648ff6	UIListBox<EEUICWNSBStat>::GetNumLines	match	
+00649012	UIListBox<EEUICWNGBLine>::MouseMove	equiv	
+006490e8	UIListBox<EEUICWNGBLine>::TabbedTo	match	
+006490f0	UIListBox<EEUICWNSBStat>::`scalar deleting dtor'	match	
 00649152	-	match	
 00649276	-	match	
+00649288	-	match	
+00649345	-	match	
+0064939c	-	match	
+00649406	-	match	
 00649789	-	match	
+0064979d	-	match	
+006497c6	-	match	
 00649862	-	match	
+006498fc	-	match	
 006499d2	-	match	
 006499e0	-	match	
 00649a05	-	match	
 00649a13	-	match	
 00649a41	-	match	
+00649a6f	-	match	
+00649ad5	-	match	
 00649adf	-	match	
 00649b18	-	match	
 00649b51	-	match	
 00649b8e	-	match	
 00649c0e	-	match	
+00649c49	-	match	
+00649d51	-	match	
 00649f9a	-	match	
 00649fee	-	match	
 0064a050	-	match	
@@ -11097,13 +11241,40 @@
 0064a102	-	match	
 0064a1b3	-	match	
 0064a20d	-	match	
+0064a2a3	-	match	
 0064a394	-	match	
 0064a58d	-	match	
 0064a5ac	EEMAttackPlayers::EEMAttackPlayers	match	
 0064a5e0	EEMEnterShiftMode::EEMEnterShiftMode	match	
 0064a60d	EEMExplore::EEMExplore	match	
+0064a631	EEMGameSpeed::EEMGameSpeed	match	
 0064a65e	EEMIncrementRallyTimer::EEMIncrementRallyTimer	match	
 0064a68b	EEMKillUnit::EEMKillUnit	match	
+0064a6b8	EEUIEMGOEOpenOptionsScreen::`scalar deleting dtor'	match	
+0064a841	EEUIFEBOK::EEUIFEBOK	match	
+0064a8bd	EEUIFEBOK::DrawPolygons	match	
+0064a937	EEUIFEBOK::`scalar deleting dtor'	match	
+0064a95a	EEUIFEBOK::ButtonUp	match	
+0064a975	EEUIFEBCancel::EEUIFEBCancel	match	
+0064a9f7	EEUIFEBCancel::DrawPolygons	match	
+0064aa71	EEUIFEBCancel::`scalar deleting dtor'	match	
+0064aa94	EEUIFEBCancel::ButtonUp	match	
+0064aab7	EEUIFError::EEUIFError	match	
+0064af57	EEUIFError::`scalar deleting dtor'	match	
+0064af73	EEUIFError::~EEUIFError	match	
+0064afd6	-	match	
+0064b13b	-	match	
+0064b244	-	match	
+0064b350	-	match	
+0064b4b5	-	match	
+0064b66b	EEUIFError::DrawBackground	match	
+0064b678	EEUIFError::Open	match	
+0064b708	EEUIFError::Close	match	
+0064b796	-	match	
+0064b8d4	-	match	
+0064ba58	-	match	
+0064bbdd	-	match	
+0064bda9	-	match	
 0064bf62	EEUIFileComboBox::EEUIFileComboBox	match	
 0064c023	-	equiv	
 0064c10e	-	equiv	
@@ -11212,6 +11383,9 @@
 0065111f	EEUIFMGAttribute::CopyData	match	
 00651190	EEUIFMGAttribute::DrawTextA	match	
 00651218	-	match	
+00651286	EEUIFMGErrorLog::EEUIFMGErrorLog	match	
+006512e0	EEUIFMGErrorLog::MouseLButtonDown	match	
+00651301	EEUIFMGErrorLog::`scalar deleting dtor'	match	
 00651324	EEUIFMGGChat::EEUIFMGGChat	match	
 0065133c	EEUIFMGGChat::`scalar deleting dtor'	match	
 00651358	EEUIFMGGChat::~EEUIFMGGChat	match	
@@ -11351,6 +11525,7 @@
 0065bcbd	-	match	
 0065bdb8	-	match	
 0065be8f	-	match	
+0065bf72	EEUIManager::CreateUserDefinedControl	equiv	
 0065c5b3	EEUIManager::CreateForm	match	
 0065c5ee	-	match	
 0065c618	-	match	
@@ -11480,7 +11655,7 @@
 0065e432	-	match	
 0065e56c	-	match	
 0065e5a6	EEUIMiniMap::DrawPolygons	match	
-0065e84a	EEUIMiniMap::MouseLButtonDown	match	
+0065e84a	EEUICUnitIconBar::MouseLButtonDown	match	
 0065e853	EEUIMiniMap::MouseRButtonDown	match	
 0065e980	EEUIMiniMap::MouseLButtonUp	equiv	
 0065eabd	EEUIMiniMap::MouseMove	match	
@@ -11598,6 +11773,7 @@
 00662de8	EEMLoadPercent::EEMLoadPercent	match	
 00662e1c	EEUIEPDCSFormOpen::`scalar deleting dtor'	match	
 00662e47	EEUIEPDCSFormClose::`scalar deleting dtor'	match	
+00662f64	-	equiv	
 006634ff	EEAECloaking::EEAECloaking	match	
 00663517	EEAECloaking::`scalar deleting dtor'	match	
 00663533	EEAECloaking::~EEAECloaking	match	
@@ -11734,6 +11910,7 @@
 0066f8d0	-	match	
 0066f8f6	-	match	
 0066f91c	-	match	
+0066f948	-	match	
 0066f964	-	match	
 0066f990	-	match	
 0066f9bc	-	match	

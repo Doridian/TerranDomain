@@ -79,6 +79,7 @@ extern EETechTree DAT_00917de8;        // nobody's: for looking technologies up
 extern EEDatabase DAT_009182e8;        // dbobjects, while the unit classes are made
 extern EEArtificialIntelligence *gArtificialIntelligence;
 extern Class_0052aa81 DAT_00918ea8;
+extern U32 DAT_00919420;               // which of the network adapters
 extern UString DAT_00919728;           // a saved game's extension
 extern EEUIManager *gUIManager;
 extern GEFont *gFontArial10;
@@ -110,6 +111,7 @@ extern bool DAT_00919462;               // units have light and shade
 extern float DAT_009193b0;              // option: how loud the sounds are
 extern U32 DAT_009193c4;                // what the camera does, by the options (EECameraControl.h)
 extern float DAT_009193c0;              // how far the fog begins before the end of the view
+extern U32 DAT_009193f4;                // the bits for a pixel of the interface's textures: 16 or 32
 extern U32 DAT_009193f8;                // the screen's height in pixels
 extern U32 DAT_009193fc;                // and its width
 extern bool DAT_00919461;               // the camera sees everything at one scale, not in perspective

@@ -1,5 +1,4 @@
-// EEUIBMapBackground: a scenario's or campaign's picture behind a form (from RTTI). It isn't decompiled yet: this is
-// what makes one.
+// EEUIBMapBackground: a scenario's or campaign's picture behind a form (from RTTI).
 #ifndef EE_EEUIBMAPBACKGROUND_H
 #define EE_EEUIBMAPBACKGROUND_H
 

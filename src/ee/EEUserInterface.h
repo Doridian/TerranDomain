@@ -118,7 +118,7 @@ public:
     void FUN_00661be9();                                        // kInterfaceLeaveGame
     void FUN_00661bfe(bool isCanceled);                         // kInterfaceLeaveLoading
     void FUN_00661c19();                                        // kInterfaceLeaveForMenu
-    void FUN_00661c2e(bool isNew);                              // kInterfaceEditor
+    S32 FUN_00661c2e(bool isNew);                               // kInterfaceEditor
     void FUN_00661c49();                                        // kInterfaceQuit
     void FUN_00661c5e(bool isPaused);
     void FUN_00661c79();                                        // kInterfaceUnknown426
@@ -222,5 +222,8 @@ public:
 ASSERT_SIZE(EEUserInterface, 0x60);
 
 LRESULT CALLBACK FUN_006622dd(HWND window, UINT message, WPARAM first, LPARAM second);     // the game's window's
+
+// shows the scenario's introduction in a game alone, if it has one
+void FUN_00662f64();
 
 #endif

@@ -234,6 +234,7 @@
 00570597	func	??0?$UReferenceVector@PAVEEAreaEffect@@@@QAE@XZ	the instance that 00448667 calls; the same code as ??0?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@QAE@XZ, ??0?$UReferenceVector@K@@QAE@XZ, ??0?$vector@PAUModelPoint_004d4d8e@@V?$allocator@PAUModelPoint_004d4d8e@@@std@@@std@@QAE@XZ, ??0?$vector@PAVEEUnit@@V?$allocator@PAVEEUnit@@@std@@@std@@QAE@XZ, ??0?$vector@PAVUIControl@@V?$allocator@PAVUIControl@@@std@@@std@@QAE@XZ, ??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ, which the linker folds
 005728fd	func	??1Class_00571b93@@QAE@XZ	the instance that 00572da5 calls
 00590605	func	?ProcessEvent@EEUIEElevationTool@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its class's vtable has it
+00593c9e	func	?GetCount@EETerrainTable@@SAKXZ	the instance that 0059198c calls
 00597fa5	func	??0EEMovedUnit@@QAE@ABU0@@Z	the instance that 00597cea calls
 0059809b	func	?Construct@std@@YAXPAUEEMovedUnit@@ABU2@@Z	the instance that 00597cea calls
 005994ca	func	?Construct@std@@YAXPAUEEPlacedGate@@ABU2@@Z	the instance that 004a4a18 calls; the same code as ?Construct@std@@YAXPAU?$pair@UUnitDestination_004a41ab@@K@1@ABU21@@Z, which the linker folds
@@ -242,7 +243,7 @@
 0059a5b7	func	?Construct@std@@YAXPAUEEPlacedWall@@ABU2@@Z	the instance that 0059a1f0 calls
 0059a5e7	func	??_GEECPThreat@@QAEPAXI@Z	the instance that 0041e139 calls; the same code as ??_GEEPlacedWall@@QAEPAXI@Z, which the linker folds
 0059d92c	func	?GetCurrentSelection@?$UIListBox@UEESEUITTData@@@@QBEJAAK@Z	the instance that 0059b234 calls
-0059de62	func	?CheckScrollBar@?$UIListBox@UEESEUITTData@@@@IAEXXZ	the instance that 0059c9ba calls; the same code as ?CheckScrollBar@?$UIListBox@V?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@@@IAEXXZ, which the linker folds
+0059de62	func	?CheckScrollBar@?$UIListBox@UEESEUITTData@@@@IAEXXZ	the instance that 0059c9ba calls; the same code as ?CheckScrollBar@?$UIListBox@V?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@@@IAEXXZ, ?CheckScrollBar@?$UIListBox@VEEUICWNGBLine@@@@IAEXXZ, ?CheckScrollBar@?$UIListBox@VEEUICWNRBLine@@@@IAEXXZ, ?CheckScrollBar@?$UIListBox@VEEUICWNSBStat@@@@IAEXXZ, which the linker folds
 0059ea09	func	?Construct@std@@YAXPAUEESEUITTData@@ABU2@@Z	the instance that 0059e47e calls
 0059ebf9	func	??REETerrainNameLess@@QBE_NPAVEETerrainTable@@0@Z	the instance that 0059eb5c calls
 0059efe5	func	??_GGEText@@QAEPAXI@Z	the instance that 0059c2a1 calls
@@ -302,7 +303,7 @@
 0063aa46	func	??RIsOneOf@@QBE_NABV?$U2DPoint@J@@@Z	the instance that 0063aa20 calls
 0063b103	func	??0?$BufferIterator@V?$U2DPoint@J@@@std@@QAE@H@Z	the instance that 0063b096 calls
 0063d293	func	??4?$BufferIterator@V?$U2DPoint@J@@@std@@QAEAAV01@ABV?$U2DPoint@J@@@Z	the instance that 0063cefe calls
-00649152	func	?DrawScrollBarText@?$UIListBox@UEESEUITTData@@@@IAEJXZ	the instance that 0059b092 calls; the same code as ?DrawScrollBarText@?$UIListBox@V?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@@@IAEJXZ, which the linker folds
+00649152	func	?DrawScrollBarText@?$UIListBox@UEESEUITTData@@@@IAEJXZ	the instance that 0059b092 calls; the same code as ?DrawScrollBarText@?$UIListBox@V?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNGBLine@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNRBLine@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNSBStat@@@@IAEJXZ, which the linker folds
 0064c54d	func	??1Class_0064c3a1@@QAE@XZ	the instance that 0064dbcc calls
 00650b3c	func	??0EEMHackANewUnit@@QAE@ABJABVGE2DPoint@@E@Z	the instance that 0064c561 calls
 00651420	func	?CameraKeyboard@@YA_NPAVEEUIFMainGame@@@Z	the instance that 005008b8 calls

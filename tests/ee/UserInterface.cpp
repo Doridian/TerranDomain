@@ -385,7 +385,7 @@ static void WatchThread(Test &t)
     Watch(t, "EEUIFMainGame::FUN_0064f70d", ":v");
     Watch(t, "EEUIFMainGame::FUN_0064fcfb", ":v");
     Watch(0x58f1e4, "tab", "ii:v");
-    Replace(0x63f9c6, SavedGroup);
+    Replace(t, "EEUIBSavedGroup::FUN_0063f9c6", SavedGroup);
     Watch(t, "FUN_005cd07d", "_ii:v");
     Watch(t, "FUN_005ce1ec", "_:v");
     Replace(t, "FUN_005ce384", XferProgress);

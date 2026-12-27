@@ -64,6 +64,11 @@ void EESoundObject::DeleteAll()
     DAT_008d1f78.resize(0);
 }
 
+void EESoundObject::FUN_004aef7f(float volume)
+{
+    mField_7c = volume;
+}
+
 void EESoundObject::FUN_004d4947(FSFileSpec &file)
 {
     fprintf(file, "\n\n**********Sound Object Table*********\n\n");

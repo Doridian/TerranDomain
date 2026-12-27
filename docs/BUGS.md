@@ -417,6 +417,11 @@ which multiplayer between the original and a port would have to keep.
 | ee:0051facd (the list of cheat codes) | Shows two codes twice: lines 3 and 4 have one new code less than there is room for, and what was there in the line before stays. Lines 5 and 6 empty it, so it was seen there | code |
 | ee:00520d2e (the cheat code that fills the tanks) | Sets a flag of an aircraft whose tank is empty (+0x335) only if it's set already, so it does nothing | code |
 | ee:0052bda2 (`EETeam::Load`) | Loses what went wrong with the list of players: only the result of the wonders' part is given | code |
+| ee:0063f05d (`EEUIBMapBackground::LoadBackground`) | Doesn't let go of the image when the file can't be read | code |
+| ee:00641dfe (`EEUICPing`'s constructor) | Asks which piece of the bar it is, to color it, and gives all of them the same green | code |
+| ee:0064a2a3 (`EEUIEMGChangeGameSpeed`) | At the highest or lowest speed it still sends the message for a new one, with the old speed | code |
+| ee:00647c16 (`EEUICWonNetStatBox`'s constructor) | Gives its own list, not constructed yet, to `UIListBox`'s constructor. The lobby is gone with its servers | code |
+| ee:00647d31 (`EEUICWonNetStatBox::DrawText`) | Divides by a player's number of games, also when it's 0 | code |
 
 ## Units that fire without a pause (open)
 

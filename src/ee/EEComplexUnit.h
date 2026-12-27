@@ -568,6 +568,7 @@ public:
     void FUN_005e974d();                                            // ends the effect mUnknown2c0
     U32 FUN_0042e347() const;                                       // how many units are in it
     EEComplexUnit *GetPassenger(U32 index) const { return mUnknown6c[index]; }
+    const std::vector<EEComplexUnit *> &GetCargo() const { return mUnknown6c; }                    // (our name)
     U32 GetPassengerCount() const { return mUnknown6c.size(); }    // (our name)
     EEUnitGoal *GetUnknown1ec() const { return mUnknown1ec; }
     void FUN_005e9770();                                            // it stops

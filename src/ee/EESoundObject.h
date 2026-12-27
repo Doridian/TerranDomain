@@ -27,6 +27,7 @@ public:
 
     float GetField_7c() const { return mField_7c; }
     U32 GetSound() const { return mSound; }
+    void FUN_004aef7f(float volume);                // sets mField_7c
     S32 FUN_004d49a6();                             // references it: the first loads it
     void FUN_004d4a51();                            // plays it once
     S32 FUN_004d4a69(float, float, float);

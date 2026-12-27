@@ -20,6 +20,12 @@ public:
     virtual void Open();                        // sets the frame's scale for the window
     virtual S32 DrawBackground(const GERectangle &rectangle);
 
+    void SetFrameScale(float width, float height)       // (our name)
+    {
+        mFrameWidthScale = width;
+        mFrameHeightScale = height;
+    }
+
 private:
     // each draws its part of the frame inside the rectangle
     void FUN_0063e443(const GERectangle &rectangle);        // small corners

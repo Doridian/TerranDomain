@@ -54,6 +54,7 @@
 #include "EEPSaveGameHeader.h"
 #include "EERenderObject.h"
 #include "EEROUserInterface.h"
+#include "EEScenarioManager.h"
 #include "EEServer.h"
 #include "EESMDialogMessage.h"
 #include "EETechTree.h"
@@ -64,6 +65,7 @@
 #include "EEUIEWNSSOpenScreen.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
+#include "EEUISCIFormManager.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
@@ -1298,9 +1300,9 @@ void EEUserInterface::FUN_00661c19()
     mThread->Post(kInterfaceLeaveForMenu, NULL, NULL, true);
 }
 
-void EEUserInterface::FUN_00661c2e(bool isTested)
+S32 EEUserInterface::FUN_00661c2e(bool isTested)
 {
-    mThread->Post(kInterfaceEditor, (void *)isTested, NULL, true);
+    return mThread->Post(kInterfaceEditor, (void *)isTested, NULL, true);
 }
 
 void EEUserInterface::FUN_00661c49()
@@ -1792,4 +1794,41 @@ void EEUserInterface::FUN_006629cb(S32 string)
         }
     }
     gUIManager->UnlockUIForCopyData();
+}
+
+// In a campaign the sound and the picture are the campaign's
+void FUN_00662f64()
+{
+    const U32 kFormScenarioIntro = 19;          // (our names)
+    const U32 kFormOptions = 28;
+    EESMMediaStrings media;
+    UIForm *introduction = gUIManager->GetFormByID(kFormScenarioIntro);
+
+    if (DAT_0091984c->IsServer() && DAT_0091984c->GetNumberOfCTsProcessedInPhysics() > 0
+        && !DAT_0091984c->GetIsMultiplayerSession() && introduction != NULL) {
+        EEUISCIFormManager *manager = EEUISCIFormManager::FUN_005d6904();
+
+        if (EEWorld::DAT_00918300.mScenarioManager != NULL) {
+            media = EEWorld::DAT_00918300.mScenarioManager->mMedia;
+            if (EEWorld::DAT_00918300.mOptions.mField_380.GetLength() > 0
+                && EEWorld::DAT_00918300.mOptions.mField_3fc > 0) {
+                media.mUnknown50 = DAT_00913ab8 + media.mUnknown50;
+                media.mPicture = DAT_00913ab8 + media.mPicture;
+            }
+            manager->mMedia = media;
+        }
+        if (manager->FUN_005d6cc1()) {
+            manager->mIsInGame = true;
+            manager->mIsLoadedDirectly = false;
+            dynamic_cast<EEServer *>(DAT_0091984c)->PauseGame();
+
+            UIForm *options = gUIManager->GetFormByID(kFormOptions);
+
+            if (gUIManager->GetCurrentForm() == options)
+                gUserInterfaceThread->FUN_00661e5d(gUIManager->GetFormByID(kFormScenarioIntro));
+            else
+                gUserInterfaceThread->FUN_00661dcd(gUIManager->GetFormByID(kFormScenarioIntro));
+            gUserInterfaceThread->FUN_00661c5e(true);
+        }
+    }
 }
