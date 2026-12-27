@@ -88,6 +88,8 @@ public:
         return count != mCounts.end() ? (*count).second : 0;
     }
 
+    bool FUN_004dd705(U32 unitClass) { return mCounts.find(unitClass) != mCounts.end(); }       // whether it has one
+
     std::map<S32, EEGroupPathRequest *> mRequests;              // 8   the searches it waits for, by their ids
     std::map<U32, U32> mCounts;                                 // 14  how many it has of a unit class
     std::vector<EEComplexUnit *> mUnits;                        // 20

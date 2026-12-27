@@ -640,6 +640,8 @@
 004d6b1b	func	EEUnitBehavior::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 004d6c31	func	EEWorldTable::EEWorldTable	stores the class's vtable 0082ab14 in a new object (classes.tsv)
 004d711a	func	??_GEEWorldTable@@UAEPAXI@Z	slot 0 of its vtable 0082ab14: the deleting destructor VC6 makes
+004d8391	func	??0EEE2DCircularMarchingIcons@@QAE@XZ	what 004fbf64 makes with the class's vtable, to be loaded
+004d83c1	func	??0EEE2DCircularMarchingIcons@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with it, at a unit
 004da371	func	??0EEE2DImpact@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with the class's vtable, at a unit
 004da3e3	func	??0EEE2DImpact@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with it, at a place
 004da447	func	??0EEE2DImpact@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
@@ -647,6 +649,9 @@
 004dbbc3	func	??0EEE2DLightning@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what 004fb842 makes with it, at a place
 004dc137	func	??0EEE2DLinearProjectile@@QAE@PAVEEUnit@@0PAVEEGraphicEffect@@@Z	what makes one with the class's vtable, from a unit to another
 004dc446	func	??0EEE2DLinearProjectile@@QAE@PAVEEUnit@@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what makes one with it, from a unit to a place
+004dccba	func	??0EEE2DMarchingIcons@@QAE@K@Z	the constructor under 004d8391
+004dcd34	func	??0EEE2DMarchingIcons@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	the constructor under 004d83c1
+004dd705	func	?FUN_004dd705@EEGroup@@QAE_NK@Z	004dd406 calls it with a player's selection and a unit class; 14 is the counts' map
 004dd740	func	??0EEE2DMuzzleFlash@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
 004dd77a	func	??0EEE2DMuzzleFlash@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004df320	func	??0EEE2DShockwave@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
@@ -655,6 +660,8 @@
 004dfb0d	func	??0EEE2DSmokeMuzzleBlast@@QAE@PAVEEUnit@@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what makes one with it, from a unit to a place
 004e0197	func	??0EEE2DSmokePlume@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with the class's vtable, at a place
 004e0282	func	??0EEE2DSmokePlume@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
+004e0564	func	??0EEE2DSquareMarchingIcons@@QAE@XZ	what 004fbf64 makes with the class's vtable, to be loaded
+004e0594	func	??0EEE2DSquareMarchingIcons@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with it, at a unit
 004e07ea	func	??0EEE2DVelocityParticle@@QAE@ABVGE3DLine@@PAVEEGraphicEffect@@@Z	what 004fbc68 makes with the class's vtable: a place and a velocity
 004e09e9	func	??0EEE2DVortex@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what 004fb842 makes with the class's vtable, at a place
 004e0a69	func	??0EEE2DVortex@@QAE@XZ	what 004fbf64 makes with it, to be loaded

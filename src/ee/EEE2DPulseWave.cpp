@@ -1,3 +1,4 @@
+#define GE3DPOINT_ASSIGN_IMPORTED
 #include "EEE2DPulseWave.h"
 
 #include "../lle/FSFile.h"
