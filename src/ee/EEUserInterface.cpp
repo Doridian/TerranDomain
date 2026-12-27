@@ -480,7 +480,7 @@ void EEUserInterface::FUN_0065ff88(FSFile *file)
         while (gPhysicsThread->mIsRunning)
             Sleep(1);
         delete DAT_0091984c;
-        DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetUnknown578(), 0, 0, true, true);
+        DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
         ((EEServer *)DAT_0091984c)->StartThreads();
         gUIManager->mUnknown13d = false;
         DAT_00917588.FUN_00525793();
@@ -1224,7 +1224,7 @@ void EEUserInterface::FUN_006619c9()
     while (gPhysicsThread->mIsRunning)
         Sleep(1);
     delete DAT_0091984c;
-    DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetUnknown578(), 0, 0, true, true);
+    DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
     ((EEServer *)DAT_0091984c)->StartThreads();
     FUN_0065fa2f(gUIManager->GetFormByID(0x17), false);
     EEWorld::DAT_00918300.mUnknownb97 = true;

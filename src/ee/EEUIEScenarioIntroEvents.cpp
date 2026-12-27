@@ -354,7 +354,7 @@ S32 EEUIESIEStart::ProcessEvent(UIForm *, UIEntity *)
             EEGameOptions::DAT_0091881c.mField_408 = false;
             EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
             delete DAT_0091984c;
-            DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetUnknown578(), 0, 0, true, true);
+            DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
             ((EEServer *)DAT_0091984c)->StartThreads();
             ((EEServer *)DAT_0091984c)->mNumStartLoadingResponses = 0;
             ((EEServer *)DAT_0091984c)->StopPing();

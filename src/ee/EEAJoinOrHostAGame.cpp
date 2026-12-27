@@ -105,9 +105,9 @@ void EEAJoinOrHostAGame::FUN_0040164c()
             DAT_0091984c = NULL;
             if (FUN_004031e8(mGame)) {
                 if (mKind == kHostFromLobby)
-                    DAT_0091984c = new EEServer(mGame, DAT_00918ea8.GetUnknown578(), 0, 0, false, false);
+                    DAT_0091984c = new EEServer(mGame, DAT_00918ea8.GetNetworkAdapter(), 0, 0, false, false);
                 else
-                    DAT_0091984c = new EEServer(mGame, DAT_00918ea8.GetUnknown578(), 0, 0, false, true);
+                    DAT_0091984c = new EEServer(mGame, DAT_00918ea8.GetNetworkAdapter(), 0, 0, false, true);
                 ((EEServer *)DAT_0091984c)->StartThreads();
                 if (!((EEServer *)DAT_0091984c)->GetGameWasPublished()) {
                     gResource->GetString(10010, text);

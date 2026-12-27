@@ -1,124 +1,138 @@
-// What the game keeps in the registry (its class's name isn't known). It isn't
-// decompiled yet: this is only what others need of it.
+// What the game keeps in the registry, under HKEY_CURRENT_USER: read at its start and
+// written at its end. The classes' names aren't known; the fields are named for their
+// values in the registry, those that have none for their place. (Until the others use them
+// from here, "EmpireEarth.h" has names for many of them too: they are at 00918ea8.)
 #ifndef EE_CLASS_0052AA81_H
 #define EE_CLASS_0052AA81_H
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/URegistry.h"
 #include "../lle/UString.h"
 #include "../lle/UWideString.h"
 #include "EEGameOptions.h"
 
-// The settings (the class's name isn't known, and the fields' names are ours, after those of the registry's values
-// that FUN_0052aa81 writes). Others have the same ones by their addresses (EmpireEarth.h, from DAT_009192b8 on)
-class Class_005c6a79 {
+// All settings, each with its default
+class Class_0052779d : public EEGameOptions {
 public:
-    EEGameOptions mGameOptions;                 // those of a random map, the last time
+    Class_0052779d();
+    ~Class_0052779d();
+
     UWideString mHostGameName;                  // 40c
-    UWideString mUnknown420;                    // 420
-    UWideString mUnknown434;                    // 434
-    UWideString mUnknown448;                    // 448 the last saved game
+    UWideString mLoadGameName;                  // 420 only read
+    UWideString mLastQuickSave;                 // 434
+    UWideString mLastAutoSave;                  // 448 the last saved game
     UWideString mPlayerName;                    // 45c
-    UWideString mUserID;                        // 470 in the lobby
-    UWideString mLobbyGameName;                 // 484
+    UWideString mSierraUserID;                  // 470
+    UWideString mSierraGameName;                // 484
     UString mRasterizerName;                    // 498
-    UString mUnknown4a8;                        // 4a8
-    UString mUnknown4b8;                        // 4b8
+    UString mInstalledFromVolume;               // 4a8 in capitals
+    UString mInstalledFromDirectory;            // 4b8 in capitals
     UString mLastGameFile;                      // 4c8
     UString mLastScenarioFile;                  // 4d8
-    UString mPassword;                          // 4e8
+    UString mWonNetPassword;                    // 4e8 encrypted in the registry
     float mMouseSensitivity;                    // 4f8
-    float mSideScrollSpeed;                     // 4fc how fast the mouse moves the camera, at the screen's edge
-    float mGrabScrollSpeed;                     // 500 and when it's held
+    float mSideScrollSpeed;                     // 4fc how fast the mouse moves the camera at the edges
+    float mGrabScrollSpeed;                     // 500
     float mSoundVolume;                         // 504
     float mMusicVolume;                         // 508
-    float mSoundChannels;                       // 50c how many of the sounds that can be there are, 0 to 1
-    U32 mUnknown510;                            // 510
-    U32 mUnknown514;                            // 514
-    U32 mUnknown518;                            // 518
+    float mMaxNumberOfSounds;                   // 50c of what the mixer can play
+    float mUnitScaleFactor;                     // 510
+    float mZoomLock;                            // 514
+    U32 mZoomStyle;                             // 518
     U32 mUnknown51c;                            // 51c
     U32 mUnknown520;                            // 520
     U32 mUnknown524;                            // 524
-    U32 mUnknown528;                            // 528
+    U32 mButtonMIPLevelsToDrop;                 // 528
     U32 mUnknown52c;                            // 52c
     U32 mUnknown530;                            // 530
     U32 mUnknown534;                            // 534
     U32 mUnknown538;                            // 538
     U32 mUnknown53c;                            // 53c
     U32 mUnknown540;                            // 540
-    U32 mUnknown544;                            // 544
+    U32 mComputerPlayerDifficultyLevel;         // 544 of a campaign or scenario
     U32 mGameBitDepth;                          // 548
     U32 mGameWindowHeight;                      // 54c
     U32 mGameWindowWidth;                       // 550
-    U32 mUnknown554;                            // 554
-    U32 mUnknown558;                            // 558
-    U32 mUnknown55c;                            // 55c
-    U32 mUnknown560;                            // 560
-    U32 mUnknown564;                            // 564
-    U32 mTextureDetail;                         // 568 how many levels of detail are left out
-    U32 mModelDetail;                           // 56c 0 low, 1, 2 high
-    U32 mEffectsDetail;                         // 570 the same
-    U32 mNetworkAdapter;                        // 574 0 for the system's choice, and then from 1 on
-    U32 mUnknown578;                            // 578
+    U32 mCTSendIntervalStepUp;                  // 554
+    U32 mCTSendIntervalStepDown;                // 558
+    U32 mMaxPTsPerSecond;                       // 55c
+    U32 mMinPTsPerSecond;                       // 560
+    U32 mMaxCTSendInterval;                     // 564
+    U32 mMIPLevelsToDrop;                       // 568
+    S32 mModelDetail;                           // 56c 0 to 2
+    S32 mEffectDetail;                          // 570 0 to 2
+    U32 mNetworkAdapter;                        // 574
+    U32 mPTRateTuningThreshold;                 // 578 percent
     U32 mScreenID;                              // 57c
-    U32 mUnknown580;                            // 580
-    U32 mUnknown584;                            // 584 0 or 1 with mTextureDetail
+    U32 mStartingKeyboardLayout;                // 580
+    U32 mTerrainMIPLevelsToDrop;                // 584
     U32 mTextureBitDepth;                       // 588
-    U32 mAutoSaveCount;                         // 58c how many games to save by itself
-    U32 mAutoSaveTime;                          // 590 and after how much time each, in milliseconds
-    U32 mUnknown594;                            // 594
+    U32 mNumberOfAutoSaves;                     // 58c
+    U32 mAutoSaveInMilliseconds;                // 590 of the time played
+    U32 mLastOpenPostGameStatsPage;             // 594
     U32 mUnknown598;                            // 598
     U32 mUnknown59c;                            // 59c
     bool mUnknown5a0;                           // 5a0
-    bool mAllowsZoom;                           // 5a1
+    bool mUnknown5a1;                           // 5a1
     bool mUnknown5a2;                           // 5a2
-    bool mUnknown5a3;                           // 5a3
+    bool mAnimationSmoothing;                   // 5a3
     bool mUnknown5a4;                           // 5a4
     bool mUnknown5a5;                           // 5a5
     bool mUnknown5a6;                           // 5a6
-    bool mHasClouds;                            // 5a7
-    bool mHasShadows;                           // 5a8
+    bool mDisplayClouds;                        // 5a7
+    bool mDisplayShadows;                       // 5a8
     bool mUnknown5a9;                           // 5a9
     bool mUnknown5aa;                           // 5aa
     bool mUnknown5ab;                           // 5ab
-    bool mUnknown5ac;                           // 5ac
-    bool mFiltersTextures;                      // 5ad between their levels
-    bool mUnknown5ae;                           // 5ae
+    bool mEnableAnimalHerds;                    // 5ac
+    bool mTrilinearFilter;                      // 5ad
+    bool mUnknown5ae;                           // 5ae full screen, always: nothing in the registry (ee:0052823c)
     bool mReverbEnabled;                        // 5af
-    bool mWaitsForVSync;                        // 5b0
+    bool mWaitForVSync;                         // 5b0
     bool mAmbientSounds;                        // 5b1
-    bool mShowsBlood;                           // 5b2
-    bool mPlaysMusic;                           // 5b3
-    bool mIsMouseRightHanded;                   // 5b4
+    bool mShowBlood;                            // 5b2 never with Korean strings or on a Korean Windows
+    bool mMusicEnabled;                         // 5b3
+    bool mRightHandMouseOrientation;            // 5b4
     bool mUnknown5b5;                           // 5b5
-    bool mLightsUnits;                          // 5b6
-    bool mUnknown5b7;                           // 5b7
-    bool mUnknown5b8;                           // 5b8
-    bool mHasWeather;                           // 5b9
-    bool mUnknown5ba;                           // 5ba
-    bool mUnknown5bb;                           // 5bb
-    bool mRedrawsInterface;                     // 5bc
-    bool mUnknown5bd;                           // 5bd
-    bool mUnknown5be;                           // 5be
+    bool mUnitLighting;                         // 5b6
+    bool mUseAreaEffectOverlays;                // 5b7
+    bool mUseCandidateWindow;                   // 5b8 the text is written with an input method (IME)
+    bool mUnknown5b9;                           // 5b9
+    bool mDebugOOSHandling;                     // 5ba
+    bool mTakeJPGScreenshots;                   // 5bb
+    bool mUnknown5bc;                           // 5bc the interface is drawn anew in each frame
+    bool mTakeEndGameScreenshots;               // 5bd
+    bool mShowAutoWaypoints;                    // 5be
+
+    static Class_0052779d DAT_009133e8;         // the defaults
 };
 
-ASSERT_SIZE(Class_005c6a79, 0x5c0);
+ASSERT_SIZE(Class_0052779d, 0x5c0);
 
 class Class_0052aa81 {
 public:
+    Class_0052aa81();
+    ~Class_0052aa81();
+
+    bool FUN_00527ac5();                        // may blood be shown?
+    void FUN_00527ae7();                        // makes the defaults of the language
+    S32 FUN_00527b5a();                         // reads it, and writes what isn't there
+    S32 FUN_0052a19a();                         // the same for "Game Options", the last game's
     S32 FUN_0052aa81();                         // writes it
+    S32 FUN_0052b80c();                         // and "Game Options"
+
     void FUN_0052bc48(const EEGameOptions &options);        // keeps those of a random map, for the next time
-    bool FUN_00527ac5();                        // whether blood may be chosen: not in Korea
 
-    const Class_005c6a79 &FUN_0049740f() const { return mSettings; }
-    float GetUnknown500() const { return mSettings.mSideScrollSpeed; }
-    float GetGrabScrollSpeed() const { return mSettings.mGrabScrollSpeed; }     // (our name)
-    U32 GetUnknown578() const { return mSettings.mNetworkAdapter; }
+    const Class_0052779d &FUN_0049740f() const { return mValues; }
+    float GetGrabScrollSpeed() const { return mValues.mGrabScrollSpeed; }
+    float GetSideScrollSpeed() const { return mValues.mSideScrollSpeed; }
+    U32 GetNetworkAdapter() const { return mValues.mNetworkAdapter; }
 
-    U32 mUnknown0;
-    Class_005c6a79 mSettings;                   // 4
+    URegistry mRegistry;
+    Class_0052779d mValues;
 };
 
-extern Class_005c6a79 DAT_009133e8;             // what they are at first
+ASSERT_SIZE(Class_0052aa81, 0x5c4);
 
 #endif

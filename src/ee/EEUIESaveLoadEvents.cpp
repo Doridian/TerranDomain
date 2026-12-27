@@ -407,7 +407,7 @@ S32 EEUIESPLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
                 delete file;
                 DAT_00917998 = false;
                 delete DAT_0091984c;
-                DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetUnknown578(), 0, 0, true, true);
+                DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
                 ((EEServer *)DAT_0091984c)->StartThreads();
                 ((EEServer *)DAT_0091984c)->mNumStartLoadingResponses = 0;
                 DAT_00917968 = 2;

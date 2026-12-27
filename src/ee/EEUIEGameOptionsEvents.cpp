@@ -26,7 +26,7 @@
 #define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 // The forms, their controls, and the texts (our names)
-const U32 kFormSettings = 5;
+const U32 kFormValues = 5;
 const U32 kFormScenarioIntro = 19;
 const U32 kFormLoadScenario = 20;
 const U32 kFormMessages = 29;
@@ -183,9 +183,9 @@ S32 EEUIEMGOEGameSettings::ProcessEvent(UIForm *form, UIEntity *)
 {
     UIEvent *event = new EEUIEGSEInGameOpen;
 
-    form->GetManager()->GetFormByID(kFormSettings)->SetFormOpenEvent(event);
+    form->GetManager()->GetFormByID(kFormValues)->SetFormOpenEvent(event);
     event->Dereference();
-    return gUserInterfaceThread->FUN_00661e5d(form->GetManager()->GetFormByID(kFormSettings));
+    return gUserInterfaceThread->FUN_00661e5d(form->GetManager()->GetFormByID(kFormValues));
 }
 
 static void FUN_005d0b4f(U32)

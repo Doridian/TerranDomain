@@ -103,7 +103,7 @@ void EEAServerMigration::FUN_0040164c()
                 delete DAT_0091984c;
                 DAT_0091984c = NULL;
             }
-            DAT_0091984c = new EEServer(UWideString("Migrated Server"), DAT_00918ea8.GetUnknown578(), currentCT,
+            DAT_0091984c = new EEServer(UWideString("Migrated Server"), DAT_00918ea8.GetNetworkAdapter(), currentCT,
                                         currentPhysicsTick, false, false);
             ((EEServer *)DAT_0091984c)->StartThreads();
             gPhysicsThread->FUN_00545c3d();

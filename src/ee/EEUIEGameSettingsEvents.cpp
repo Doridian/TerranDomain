@@ -115,13 +115,13 @@ static void FUN_005c74f4(UIForm *form, U32 quality);
 static S32 FUN_005c76a2(UIForm *form, U32 &mode);
 static void FUN_005c7bca(U32 form);
 static void FUN_005c7c40(UIForm *form);
-static void FUN_005c7e4a(UIForm *form, Class_005c6a79 settings);
-static void FUN_005c7eed(UIForm *form, Class_005c6a79 settings);
-static void FUN_005c8026(UIForm *form, Class_005c6a79 settings);
-static void FUN_005c8216(UIForm *form, Class_005c6a79 settings);
-static void FUN_005c82ac(UIForm *form, Class_005c6a79 settings);
-static void FUN_005c843e(UIForm *form, Class_005c6a79 settings);
-static void FUN_005c84cc(UIForm *form, Class_005c6a79 settings);
+static void FUN_005c7e4a(UIForm *form, Class_0052779d settings);
+static void FUN_005c7eed(UIForm *form, Class_0052779d settings);
+static void FUN_005c8026(UIForm *form, Class_0052779d settings);
+static void FUN_005c8216(UIForm *form, Class_0052779d settings);
+static void FUN_005c82ac(UIForm *form, Class_0052779d settings);
+static void FUN_005c843e(UIForm *form, Class_0052779d settings);
+static void FUN_005c84cc(UIForm *form, Class_0052779d settings);
 
 static UWideString DAT_009411b0;                // the form's music, while it's open in a game
 static bool DAT_009411c4;                       // the form was opened in a game
@@ -180,18 +180,18 @@ S32 EEUIEGSEAudioTab::ProcessEvent(UIForm *form, UIEntity *)
 
 S32 EEUIEGSECancel::ProcessEvent(UIForm *form, UIEntity *)
 {
-    float volume = DAT_00918ea8.mSettings.mMusicVolume;
+    float volume = DAT_00918ea8.mValues.mMusicVolume;
 
     DAT_00919844->SetVolume(volume);
     gUIManager->SetMusicVolume(volume);
-    gSoundManager->SetMasterVolume(DAT_00918ea8.mSettings.mSoundVolume);
-    DAT_00919844->SetReverb(DAT_00918ea8.mSettings.mReverbEnabled);
-    if (DAT_00918ea8.mSettings.mPlaysMusic)
+    gSoundManager->SetMasterVolume(DAT_00918ea8.mValues.mSoundVolume);
+    DAT_00919844->SetReverb(DAT_00918ea8.mValues.mReverbEnabled);
+    if (DAT_00918ea8.mValues.mMusicEnabled)
         FUN_005c725b();
     else
         FUN_005c7230();
-    gMouse->SetSensitivity(DAT_00918ea8.mSettings.mMouseSensitivity);
-    UIManager::SetMouseLeftHanded(!DAT_00918ea8.mSettings.mIsMouseRightHanded);
+    gMouse->SetSensitivity(DAT_00918ea8.mValues.mMouseSensitivity);
+    UIManager::SetMouseLeftHanded(!DAT_00918ea8.mValues.mRightHandMouseOrientation);
     gUserInterfaceThread->FUN_00661db4(NULL);
     form->SetMusicFileName(DAT_009411b0);
     return 0;
@@ -202,9 +202,9 @@ S32 EEUIEGSEInGameOk::ProcessEvent(UIForm *form, UIEntity *)
     std::vector<GEVideoMode> modes;
     UIComboBox *card = (UIComboBox *)form->GetControl(kVideoCard);
     UIListBoxUWideString *list = (UIListBoxUWideString *)form->GetControl(kRasterizer);
-    GEScreen *screen = DAT_00919794->GetScreen(DAT_00918ea8.mSettings.mScreenID);
+    GEScreen *screen = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID);
     U32 oldRasterizer = 0;
-    bool oldRedraws = DAT_00918ea8.mSettings.mRedrawsInterface;
+    bool oldRedraws = DAT_00918ea8.mValues.mUnknown5bc;
 
     for (U32 i = 0; i < GERasterizer::GetRasterizerCount(); i++) {
         if (GERasterizer::GetRasterizer(i) == DAT_00919794) {
@@ -213,7 +213,7 @@ S32 EEUIEGSEInGameOk::ProcessEvent(UIForm *form, UIEntity *)
         }
     }
 
-    U32 oldScreen = DAT_00918ea8.mSettings.mScreenID;
+    U32 oldScreen = DAT_00918ea8.mValues.mScreenID;
     U32 mode;
     S32 result = FUN_005c76a2(form, mode);
     U32 newRasterizer;
@@ -232,7 +232,7 @@ S32 EEUIEGSEInGameOk::ProcessEvent(UIForm *form, UIEntity *)
 
     if (oldRasterizer == newRasterizer && oldScreen == newScreen && current.mPixelDepth == chosen.mPixelDepth
         && current.mHeight == chosen.mHeight && current.mWidth == chosen.mWidth
-        && oldRedraws == DAT_00918ea8.mSettings.mRedrawsInterface)
+        && oldRedraws == DAT_00918ea8.mValues.mUnknown5bc)
         gUserInterfaceThread->FUN_00661db4(NULL);
     else
         gUserInterfaceThread->FUN_00661bce(false);
@@ -635,7 +635,7 @@ static S32 FUN_005c76a2(UIForm *form, U32 &mode)
     UISlider *autoSaveCount = (UISlider *)form->GetControl(kAutoSaveCount);
     U32 rasterizer = 0;
 
-    DAT_00918ea8.mSettings.mRedrawsInterface = false;
+    DAT_00918ea8.mValues.mUnknown5bc = false;
     if (list->GetCurrentSelection(rasterizer) == kErrorNotSupported)
         rasterizer = 0;
 
@@ -643,100 +643,100 @@ static S32 FUN_005c76a2(UIForm *form, U32 &mode)
 
     if (screen == -1)
         screen = 0;
-    DAT_00918ea8.mSettings.mNetworkAdapter = adapter->GetSelection();
-    if (DAT_00918ea8.mSettings.mRasterizerName != GERasterizer::GetRasterizers()[rasterizer]->GetName()
-        || DAT_00918ea8.mSettings.mScreenID != screen) {
+    DAT_00918ea8.mValues.mNetworkAdapter = adapter->GetSelection();
+    if (DAT_00918ea8.mValues.mRasterizerName != GERasterizer::GetRasterizers()[rasterizer]->GetName()
+        || DAT_00918ea8.mValues.mScreenID != screen) {
         gUserInterfaceThread->FUN_00661e76(rasterizer, screen);
         name = GERasterizer::GetRasterizers()[rasterizer]->GetName();
-        DAT_00918ea8.mSettings.mRasterizerName = name;
-        DAT_00918ea8.mSettings.mScreenID = screen;
+        DAT_00918ea8.mValues.mRasterizerName = name;
+        DAT_00918ea8.mValues.mScreenID = screen;
     }
     resolution->GetCurrentSelection(mode);
     FUN_005c7296(rasterizer, screen, modes);
 
     GEVideoMode chosen = modes[mode];
 
-    DAT_00918ea8.mSettings.mGameWindowWidth = chosen.mWidth;
-    DAT_00918ea8.mSettings.mGameWindowHeight = chosen.mHeight;
-    DAT_00918ea8.mSettings.mGameBitDepth = chosen.mPixelDepth;
-    DAT_00918ea8.mSettings.mTextureBitDepth = chosen.mPixelDepth;
+    DAT_00918ea8.mValues.mGameWindowWidth = chosen.mWidth;
+    DAT_00918ea8.mValues.mGameWindowHeight = chosen.mHeight;
+    DAT_00918ea8.mValues.mGameBitDepth = chosen.mPixelDepth;
+    DAT_00918ea8.mValues.mTextureBitDepth = chosen.mPixelDepth;
     view.SetLeft(DAT_00830acc);
     view.SetRight(DAT_00830ad0);
     view.SetTop(DAT_00830ad4);
     view.SetBottom(DAT_00830ad8);
     FUN_005351e8(view);
-    DAT_00918ea8.mSettings.mShowsBlood = blood->GetIsChecked();
-    DAT_00918ea8.mSettings.mAllowsZoom = true;
-    DAT_00918ea8.mSettings.mFiltersTextures = filter->GetIsChecked();
+    DAT_00918ea8.mValues.mShowBlood = blood->GetIsChecked();
+    DAT_00918ea8.mValues.mUnknown5a1 = true;
+    DAT_00918ea8.mValues.mTrilinearFilter = filter->GetIsChecked();
     if (filter->GetIsChecked())
         gTextureManager->UpdateMIPFilterMode(2);
     else
         gTextureManager->UpdateMIPFilterMode(1);
-    DAT_00918ea8.mSettings.mLightsUnits = lighting->GetIsChecked();
+    DAT_00918ea8.mValues.mUnitLighting = lighting->GetIsChecked();
     if (textures->GetIsChecked()) {
-        DAT_00918ea8.mSettings.mTextureDetail = 0;
-        DAT_00918ea8.mSettings.mUnknown584 = 0;
+        DAT_00918ea8.mValues.mMIPLevelsToDrop = 0;
+        DAT_00918ea8.mValues.mTerrainMIPLevelsToDrop = 0;
     } else {
-        DAT_00918ea8.mSettings.mTextureDetail = 1;
-        DAT_00918ea8.mSettings.mUnknown584 = 1;
+        DAT_00918ea8.mValues.mMIPLevelsToDrop = 1;
+        DAT_00918ea8.mValues.mTerrainMIPLevelsToDrop = 1;
     }
-    DAT_00918ea8.mSettings.mHasShadows = shadows->GetIsChecked();
-    DAT_00918ea8.mSettings.mHasClouds = clouds->GetIsChecked();
-    DAT_00918ea8.mSettings.mHasWeather = weather->GetIsChecked();
+    DAT_00918ea8.mValues.mDisplayShadows = shadows->GetIsChecked();
+    DAT_00918ea8.mValues.mDisplayClouds = clouds->GetIsChecked();
+    DAT_00918ea8.mValues.mUnknown5b9 = weather->GetIsChecked();
     if (modelsLow->GetIsChecked())
-        DAT_00918ea8.mSettings.mModelDetail = 0;
+        DAT_00918ea8.mValues.mModelDetail = 0;
     else if (modelsMedium->GetIsChecked())
-        DAT_00918ea8.mSettings.mModelDetail = 1;
+        DAT_00918ea8.mValues.mModelDetail = 1;
     else if (modelsHigh->GetIsChecked())
-        DAT_00918ea8.mSettings.mModelDetail = 2;
+        DAT_00918ea8.mValues.mModelDetail = 2;
     if (effectsLow->GetIsChecked())
-        DAT_00918ea8.mSettings.mEffectsDetail = 0;
+        DAT_00918ea8.mValues.mEffectDetail = 0;
     else if (effectsMedium->GetIsChecked())
-        DAT_00918ea8.mSettings.mEffectsDetail = 1;
+        DAT_00918ea8.mValues.mEffectDetail = 1;
     else if (effectsHigh->GetIsChecked())
-        DAT_00918ea8.mSettings.mEffectsDetail = 2;
-    DAT_00918ea8.mSettings.mAmbientSounds = ambient->GetIsChecked();
+        DAT_00918ea8.mValues.mEffectDetail = 2;
+    DAT_00918ea8.mValues.mAmbientSounds = ambient->GetIsChecked();
     DAT_009174e0.FUN_0051ae6a(ambient->GetIsChecked());
-    DAT_00918ea8.mSettings.mSoundVolume = gSoundManager->GetMasterVolume();
+    DAT_00918ea8.mValues.mSoundVolume = gSoundManager->GetMasterVolume();
     float part = channels->GetCurrentRangeValue() * 0.01f;
 
-    DAT_00918ea8.mSettings.mSoundChannels = part;
+    DAT_00918ea8.mValues.mMaxNumberOfSounds = part;
 
     U32 count = part * gSoundManager->GetMaxChannels();
 
     if (count < 8)
         count = 8;
     gSoundManager->SetMaxChannels(count);
-    DAT_00918ea8.mSettings.mPlaysMusic = !musicOff->GetIsChecked();
+    DAT_00918ea8.mValues.mMusicEnabled = !musicOff->GetIsChecked();
     if (musicHigh->GetIsChecked())
-        DAT_00918ea8.mSettings.mReverbEnabled = true;
+        DAT_00918ea8.mValues.mReverbEnabled = true;
     else if (musicLow->GetIsChecked())
-        DAT_00918ea8.mSettings.mReverbEnabled = false;
-    DAT_00918ea8.mSettings.mMusicVolume = DAT_00919844->GetVolume();
+        DAT_00918ea8.mValues.mReverbEnabled = false;
+    DAT_00918ea8.mValues.mMusicVolume = DAT_00919844->GetVolume();
 
     float speed = sensitivity->GetCurrentRangeValue() * 0.01f;
 
     if (speed < DAT_00830adc)
         speed = DAT_00830adc;
     gMouse->SetSensitivity(speed);
-    DAT_00918ea8.mSettings.mMouseSensitivity = speed;
-    DAT_00918ea8.mSettings.mSideScrollSpeed = sideScroll->GetCurrentRangeValue() * 0.01f;
-    DAT_00918ea8.mSettings.mGrabScrollSpeed = grabScroll->GetCurrentRangeValue() * 0.01f;
+    DAT_00918ea8.mValues.mMouseSensitivity = speed;
+    DAT_00918ea8.mValues.mSideScrollSpeed = sideScroll->GetCurrentRangeValue() * 0.01f;
+    DAT_00918ea8.mValues.mGrabScrollSpeed = grabScroll->GetCurrentRangeValue() * 0.01f;
 
     bool isRightHanded = rightHanded->GetIsChecked();
 
     UIManager::SetMouseLeftHanded(!isRightHanded);
-    DAT_00918ea8.mSettings.mIsMouseRightHanded = isRightHanded;
-    DAT_00918ea8.mSettings.mAutoSaveTime = autoSaveTime->GetCurrentRangeValue() * kMillisecondsInMinute;
-    DAT_00918ea8.mSettings.mAutoSaveCount = autoSaveCount->GetCurrentRangeValue();
-    DAT_00918ea8.mSettings.mWaitsForVSync = vsync->GetIsChecked();
+    DAT_00918ea8.mValues.mRightHandMouseOrientation = isRightHanded;
+    DAT_00918ea8.mValues.mAutoSaveInMilliseconds = autoSaveTime->GetCurrentRangeValue() * kMillisecondsInMinute;
+    DAT_00918ea8.mValues.mNumberOfAutoSaves = autoSaveCount->GetCurrentRangeValue();
+    DAT_00918ea8.mValues.mWaitForVSync = vsync->GetIsChecked();
     return DAT_00918ea8.FUN_0052aa81();
 }
 
 // yes, the settings are to be what they were at first
 static void FUN_005c7bca(U32 form)
 {
-    Class_005c6a79 settings = DAT_009133e8;
+    Class_0052779d settings = Class_0052779d::DAT_009133e8;
 
     FUN_005c7eed((UIForm *)form, settings);
     FUN_005c8026((UIForm *)form, settings);
@@ -775,20 +775,20 @@ static void FUN_005c7c40(UIForm *form)
 }
 
 // the first page
-static void FUN_005c7e4a(UIForm *form, Class_005c6a79 settings)
+static void FUN_005c7e4a(UIForm *form, Class_0052779d settings)
 {
     UICheckBox *blood = (UICheckBox *)form->GetControl(kBlood);
 
     FUN_005c843e(form, settings);
     FUN_005c8216(form, settings);
     FUN_005c82ac(form, settings);
-    blood->SetChecked(settings.mShowsBlood);
+    blood->SetChecked(settings.mShowBlood);
     blood->SetDisplayMode(DAT_00918ea8.FUN_00527ac5() ? kDisplayShown : kDisplayHidden);
     FUN_005c84cc(form, settings);
 }
 
 // the second
-static void FUN_005c7eed(UIForm *form, Class_005c6a79 settings)
+static void FUN_005c7eed(UIForm *form, Class_0052779d settings)
 {
     UISlider *musicVolume = (UISlider *)form->GetControl(kMusicVolume);
     UISlider *channels = (UISlider *)form->GetControl(kSoundChannels);
@@ -798,26 +798,26 @@ static void FUN_005c7eed(UIForm *form, Class_005c6a79 settings)
     UIRadioButton *musicLow = (UIRadioButton *)form->GetControl(kMusicLow);
     UIRadioButton *musicOff = (UIRadioButton *)form->GetControl(kMusicOff);
 
-    if (settings.mMusicVolume == DAT_009133e8.mMusicVolume) {
+    if (settings.mMusicVolume == Class_0052779d::DAT_009133e8.mMusicVolume) {
         DAT_00919844->SetVolume(settings.mMusicVolume);
         gUIManager->SetMusicVolume(settings.mMusicVolume);
     }
     musicVolume->SetCurrentRangeValue(DAT_00919844->GetVolume() * 100.0f);
-    if (settings.mSoundVolume == DAT_009133e8.mSoundVolume)
+    if (settings.mSoundVolume == Class_0052779d::DAT_009133e8.mSoundVolume)
         gSoundManager->SetMasterVolume(settings.mSoundVolume);
     soundVolume->SetCurrentRangeValue(gSoundManager->GetMasterVolume() * 100.0f);
-    channels->SetCurrentRangeValue(settings.mSoundChannels * 100.0f);
+    channels->SetCurrentRangeValue(settings.mMaxNumberOfSounds * 100.0f);
     if (settings.mReverbEnabled)
         musicHigh->Check();
     else
         musicLow->Check();
-    if (!settings.mPlaysMusic)
+    if (!settings.mMusicEnabled)
         musicOff->Check();
     ambient->SetChecked(settings.mAmbientSounds);
 }
 
 // and the third
-static void FUN_005c8026(UIForm *form, Class_005c6a79 settings)
+static void FUN_005c8026(UIForm *form, Class_0052779d settings)
 {
     UIComboBox *adapter = (UIComboBox *)form->GetControl(kNetworkAdapter);
     UISlider *sideScroll = (UISlider *)form->GetControl(kSideScroll);
@@ -849,21 +849,21 @@ static void FUN_005c8026(UIForm *form, Class_005c6a79 settings)
         selected = 0;
     adapter->SetCurrentSelection(selected);
 
-    bool isRightHanded = settings.mIsMouseRightHanded;
+    bool isRightHanded = settings.mRightHandMouseOrientation;
 
     UIManager::SetMouseLeftHanded(!isRightHanded);
     if (isRightHanded)
         rightHanded->Check();
     else
         leftHanded->Check();
-    autoSaveTime->SetCurrentRangeValue(settings.mAutoSaveTime / kMillisecondsInMinute);
-    autoSaveCount->SetCurrentRangeValue(settings.mAutoSaveCount);
-    ((UITextLabel *)form->GetControl(kAutoSaveTimeLabel))->SetText(settings.mAutoSaveTime / kMillisecondsInMinute);
-    ((UITextLabel *)form->GetControl(kAutoSaveCountLabel))->SetText(settings.mAutoSaveCount);
+    autoSaveTime->SetCurrentRangeValue(settings.mAutoSaveInMilliseconds / kMillisecondsInMinute);
+    autoSaveCount->SetCurrentRangeValue(settings.mNumberOfAutoSaves);
+    ((UITextLabel *)form->GetControl(kAutoSaveTimeLabel))->SetText(settings.mAutoSaveInMilliseconds / kMillisecondsInMinute);
+    ((UITextLabel *)form->GetControl(kAutoSaveCountLabel))->SetText(settings.mNumberOfAutoSaves);
 }
 
 // the screens of the renderer that is selected
-static void FUN_005c8216(UIForm *form, Class_005c6a79 settings)
+static void FUN_005c8216(UIForm *form, Class_0052779d settings)
 {
     UIComboBox *card = (UIComboBox *)form->GetControl(kVideoCard);
     UIListBoxUWideString *list = (UIListBoxUWideString *)form->GetControl(kRasterizer);
@@ -886,14 +886,14 @@ static void FUN_005c8216(UIForm *form, Class_005c6a79 settings)
 }
 
 // and that screen's modes
-static void FUN_005c82ac(UIForm *form, Class_005c6a79 settings)
+static void FUN_005c82ac(UIForm *form, Class_0052779d settings)
 {
     UWideString text;
     std::vector<GEVideoMode> modes;
     UIListBoxUWideString *list = (UIListBoxUWideString *)form->GetControl(kRasterizer);
     UIComboBox *card = (UIComboBox *)form->GetControl(kVideoCard);
     UIListBoxUWideString *resolution = (UIListBoxUWideString *)form->GetControl(kResolution);
-    Class_005c6a79 defaults = DAT_009133e8;
+    Class_0052779d defaults = Class_0052779d::DAT_009133e8;
     U32 selected = 0;
     bool isFound = false;
     U32 rasterizer;
@@ -935,7 +935,7 @@ static void FUN_005c82ac(UIForm *form, Class_005c6a79 settings)
 }
 
 // the renderers
-static void FUN_005c843e(UIForm *form, Class_005c6a79 settings)
+static void FUN_005c843e(UIForm *form, Class_0052779d settings)
 {
     UWideString name;
     UIListBoxUWideString *list = (UIListBoxUWideString *)form->GetControl(kRasterizer);
@@ -953,7 +953,7 @@ static void FUN_005c843e(UIForm *form, Class_005c6a79 settings)
 }
 
 // the rest of the first page
-static void FUN_005c84cc(UIForm *form, Class_005c6a79 settings)
+static void FUN_005c84cc(UIForm *form, Class_0052779d settings)
 {
     UICheckBox *filter = (UICheckBox *)form->GetControl(kFilter);
     UICheckBox *lighting = (UICheckBox *)form->GetControl(kLighting);
@@ -976,31 +976,31 @@ static void FUN_005c84cc(UIForm *form, Class_005c6a79 settings)
     UIRadioButton *effectsMedium = (UIRadioButton *)form->GetControl(kEffectsMedium);
     UIRadioButton *effectsLow = (UIRadioButton *)form->GetControl(kEffectsLow);
 
-    if (settings.mFiltersTextures)
+    if (settings.mTrilinearFilter)
         filter->SetChecked(true);
     else
         filter->SetChecked(false);
-    if (settings.mLightsUnits)
+    if (settings.mUnitLighting)
         lighting->SetChecked(true);
     else
         lighting->SetChecked(false);
-    if (settings.mTextureDetail == 0 && settings.mUnknown584 == 0)
+    if (settings.mMIPLevelsToDrop == 0 && settings.mTerrainMIPLevelsToDrop == 0)
         textures->SetChecked(true);
     else
         textures->SetChecked(false);
-    if (settings.mHasShadows)
+    if (settings.mDisplayShadows)
         shadows->SetChecked(true);
     else
         shadows->SetChecked(false);
-    if (settings.mHasClouds)
+    if (settings.mDisplayClouds)
         clouds->SetChecked(true);
     else
         clouds->SetChecked(false);
-    if (settings.mHasWeather)
+    if (settings.mUnknown5b9)
         weather->SetChecked(true);
     else
         weather->SetChecked(false);
-    if (settings.mRedrawsInterface)
+    if (settings.mUnknown5bc)
         antialias->SetChecked(true);
     else
         antialias->SetChecked(false);
@@ -1015,7 +1015,7 @@ static void FUN_005c84cc(UIForm *form, Class_005c6a79 settings)
         modelsHigh->Check();
         break;
     }
-    switch (settings.mEffectsDetail) {
+    switch (settings.mEffectDetail) {
     case 0:
         effectsLow->Check();
         break;
@@ -1026,7 +1026,7 @@ static void FUN_005c84cc(UIForm *form, Class_005c6a79 settings)
         effectsHigh->Check();
         break;
     }
-    vsync->SetChecked(settings.mWaitsForVSync);
+    vsync->SetChecked(settings.mWaitForVSync);
 
     U32 quality = FUN_005c7338(form);
 
@@ -1105,16 +1105,16 @@ S32 EEUIEKeyboardScroll::ProcessEvent(UIForm *, UIEntity *)
 
     switch (mDirection) {
     case 0:
-        y = (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f) * (DAT_00918ea8.mSettings.mGrabScrollSpeed + 0.5f) * 0.05f;
+        y = (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f) * (DAT_00918ea8.mValues.mGrabScrollSpeed + 0.5f) * 0.05f;
         break;
     case 1:
-        y = -((DAT_00918ea8.mSettings.mGrabScrollSpeed + 0.5f) * 0.05f) * (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f);
+        y = -((DAT_00918ea8.mValues.mGrabScrollSpeed + 0.5f) * 0.05f) * (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f);
         break;
     case 2:
-        x = -((DAT_00918ea8.mSettings.mGrabScrollSpeed + 0.5f) * 0.05f) * (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f);
+        x = -((DAT_00918ea8.mValues.mGrabScrollSpeed + 0.5f) * 0.05f) * (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f);
         break;
     case 3:
-        x = (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f) * (DAT_00918ea8.mSettings.mGrabScrollSpeed + 0.5f) * 0.05f;
+        x = (EEWorld::DAT_00918300.mCamera.mZoom + 0.5f) * (DAT_00918ea8.mValues.mGrabScrollSpeed + 0.5f) * 0.05f;
         break;
     }
     EEWorld::DAT_00918300.GetCamera().FUN_0051e2e6(x, y);
@@ -1127,7 +1127,7 @@ S32 EEUIEHotKeyZoom::ProcessEvent(UIForm *, UIEntity *)
     float angle = zoom * kUMHalfPi;
     float step = CLAMP(UMCos(kUMHalfPi - angle), 0.0f, 1.0f);
 
-    if (DAT_00918ea8.mSettings.mAllowsZoom) {
+    if (DAT_00918ea8.mValues.mUnknown5a1) {
         if (!EEWorld::DAT_00918300.mUnknownba0 && EEWorld::DAT_00918300.GetCamera().mMode == 3) {
             EEWorld::DAT_00918300.GetCamera().FUN_0051ee01(0);
             EEWorld::DAT_00918300.GetCamera().FUN_0051e790();
