@@ -33,8 +33,8 @@ EEPPlayerHelper::EEPPlayerHelper(const EEWorld &world) : FSPersistent(5)
             mPlayers.push_back(player);
     }
     mIsForLoading = false;
-    mIsLoaded = false;
     mLocalPlayerIndex = world.mOwnPlayer;
+    mIsLoaded = false;
     mCount = world.mUnknownb8c;
 }
 

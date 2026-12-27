@@ -47,11 +47,12 @@ EEPWorldHelper::EEPWorldHelper()
     mAreCheatCodesAllowed = true;
 }
 
-EEPWorldHelper::EEPWorldHelper(const EEWorld &world) : FSPersistent(7), mScenarioManager(NULL)
+EEPWorldHelper::EEPWorldHelper(const EEWorld &world) : FSPersistent(7)
 {
-    mTimeOfDay = world.mTimeOfDay;
-    mZoom = EEWorld::DAT_00918300.mCamera.mZoom;
-    mGameSpeed = world.mGameSpeed;
+    mScenarioManager = NULL;
+    mTimeOfDay = world.GetTimeOfDay();
+    mZoom = EEWorld::DAT_00918300.mCamera.GetZoom();
+    mGameSpeed = world.GetGameSpeed();
     mPopulationLimit = world.mUnknownd0;
     mWondersToWin = world.mUnknownb88;
     mWaterLevel = 0;

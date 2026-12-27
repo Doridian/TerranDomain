@@ -36,9 +36,9 @@ public:
     EESMMediaStrings mMedia;                    // 438 the scenario's texts
     UString mPlayers;                           // 4c4 the names of all but the first, with spaces between
     UString mDate;                              // 4d4 when it was saved: asctime's
-    U32 mPlayTime;                              // 4e4 what FUN_00540aca gets
+    U32 mPlayTime;                              // 4e4 nothing sets it: 0
     S32 mPlayerCount;                           // 4e8 with the world's own (these two: our names)
-    U32 mFileID;                                // 4ec for sending it to the others who play
+    U32 mFileID;                                // 4ec the time when it was saved, to tell it from another when it is sent to those who play
     std::vector<S32> mChunks;                   // 4f0 the tags of the parts that follow
 };
 

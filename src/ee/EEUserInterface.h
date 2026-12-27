@@ -154,6 +154,8 @@ public:
     void FUN_0066214c(S32 string);                              // kInterfaceLoadText
     void FUN_00662165();                                        // show the selected units anew
 
+    void FUN_006622b2();                                        // the graphics thread goes on
+
     // the Windows messages of the input method go here
     void FUN_006609f6(HWND window);                             // its candidates
     void FUN_00660a89(HWND window);                             // what is being written
@@ -167,8 +169,7 @@ private:
     void FUN_00660c45(U32 message, void *first, void *second);  // one of the thread's messages
     void FUN_00661889();                                        // the keys and the mouse
     S32 FUN_0065ff57();                                         // has the interface drawn
-    void FUN_00660819();                                        // the graphics thread stops,
-    void FUN_006622b2();                                        // and goes on
+    void FUN_00660819();                                        // the graphics thread stops
 
     void FUN_0065f21a(U32 rasterizer, U32 screen);              // another renderer
     void FUN_0065f314(U32 width, U32 height, bool isForced, bool);     // another resolution

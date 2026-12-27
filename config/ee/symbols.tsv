@@ -622,7 +622,7 @@
 004afd04	func	?FUN_004a8a26@EEUnitCalamityClass@@UAEJABVGE3DPoint@@JJ_N@Z	slot 18 of the vtables of all classes of calamities on a unit
 004afd31	func	?FUN_004a8952@EEUnitCalamityClass@@UAEJPAVEEComplexUnit@@AAVGE3DPoint@@JJ_NPAVEEUnit@@@Z	slot 3c of the vtables of all classes of calamities on a unit; calls 004a8952
 004b029a	func	??1EEPSaveGameHeader@@QAE@XZ	called for a local variable at the end of 0065ff88
-004b126d	func	EESMMediaStrings::~EESMMediaStrings	destroys the eight strings that 0053f819 makes
+004b126d	func	EESMMediaStrings::~EESMMediaStrings	destroys the strings that 0053f819 makes
 004b633e	func	??0EEMFullGameOptions@@QAE@ABVEEGameOptions@@@Z	stores the class's vtable (classes.tsv), from the options
 004be721	func	??RFarther_004be721@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMSmartFarmers::Execute calls
 004c041e	func	??0EEMSelectUnits@@QAE@PAE@Z	called for a new object of its derived classes in 004b1b31 with the payload; stores the class's vtable
@@ -978,8 +978,11 @@
 0053d0e4	func	??4EEPCalamityHelper@@QAEAAV0@ABV0@@Z	copies both members from another, beside the class's others; nothing calls it
 0053db01	func	Class_0053db01::Class_0053db01	takes the state that it fills; nothing names the class
 0053ee1d	func	??0EEPPlayerHelper@@QAE@XZ	sets the class's vtable, whose RTTI names it
-0053f819	func	EESMMediaStrings::EESMMediaStrings	makes the class's eight strings, inside EEPSaveGameHeader
+0053ee8a	func	??0EEPPlayerHelper@@QAE@ABVEEWorld@@@Z	sets the class's vtable, whose RTTI names it, and takes the world's players; 0054020b makes one to save
+0053f819	func	EESMMediaStrings::EESMMediaStrings	makes the class's strings, inside EEPSaveGameHeader
 0053fbf2	func	??0EEPWorldHelper@@QAE@XZ	sets the class's vtable, whose RTTI names it
+0053fc80	func	??0EEPWorldHelper@@QAE@ABVEEWorld@@@Z	sets the class's vtable, whose RTTI names it, and takes what the world has; 0054020b makes one to save
+0054222d	func	??4EESMMediaStrings@@QAEAAV0@ABV0@@Z	copies the class's seven strings
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
 00547e87	func	??0EEMLoadOrSaveGame@@QAE@ABVUWideString@@J_N1K1@Z	stores the class's vtable in a new object, and its fields from the arguments
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
@@ -1106,7 +1109,7 @@
 0059a519	func	?copy@std@@YA?AV?$vector_iterator@UEEPlacedWall@@PAU1@AAU1@@1@V21@00@Z	the instance that  calls
 0059a5c9	func	??0EEPlacedWall@@QAE@XZ	the instance that  calls
 0059e1bc	func	?size@?$vector@UEESEUITTData@@V?$allocator@UEESEUITTData@@@std@@@std@@QBEIXZ	what vector::size does, for 28 bytes: the lines of the terrain list; called by its members (0059e033); the same code as std::vector<EECPThreat, std::allocator<EECPThreat> >::size, which the linker folds
-0059e3c5	func	??H?$vector_iterator@UDbWorldRow@@PBU1@ABU1@@std@@QBE?AV01@H@Z	EECPIntelligence.cpp's functions call this instance; the same code as std::vector_iterator<EECPThreat, const EECPThreat *, const EECPThreat &>::operator+, std::vector_iterator<EECPThreat, EECPThreat *, EECPThreat &>::operator+, std::vector_iterator<EESEUITTData, EESEUITTData *, EESEUITTData &>::operator+, std::vector_iterator<EESEUITTData, const EESEUITTData *, const EESEUITTData &>::operator+, std::vector_iterator<DbWorldRow, DbWorldRow *, DbWorldRow &>::operator+, which the linker folds
+0059e3c5	func	??H?$vector_iterator@UDbWorldRow@@PBU1@ABU1@@std@@QBE?AV01@H@Z	EECPIntelligence.cpp's functions call this instance; the same code as std::vector_iterator<EECPThreat, const EECPThreat *, const EECPThreat &>::operator+, std::vector_iterator<EECPThreat, EECPThreat *, EECPThreat &>::operator+, std::vector_iterator<EESEUITTData, EESEUITTData *, EESEUITTData &>::operator+, std::vector_iterator<EESEUITTData, const EESEUITTData *, const EESEUITTData &>::operator+, std::vector_iterator<DbWorldRow, DbWorldRow *, DbWorldRow &>::operator+, std::vector_iterator<FSChunk, FSChunk *, FSChunk &>::operator+, which the linker folds
 0059f087	func	??0?$deque@UEEPaintBox@@V?$allocator@UEEPaintBox@@@std@@@std@@QAE@XZ	called for the member at c of the new EESEAPaintTerrain in 005955fe, and writes what an empty deque has; the same code as std::deque<EEComplexUnit *, std::allocator<EEComplexUnit *> >::deque, which the linker folds
 0059f0a0	func	?ProcessEvent@EESEEFindText@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEFindText (RTTI), in the slot of this function's in its base class
 0059f396	func	?ProcessEvent@EESEELoadScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEELoadScenario (RTTI), in the slot of this function's in its base class

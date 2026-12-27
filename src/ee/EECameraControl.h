@@ -69,6 +69,7 @@ public:
     void FUN_0051d50c(float progress, GEQuaternion &orientation);
     void FUN_0051d528(float progress, GETransformation &orientation);
     void FUN_0051d56a(float progress, GE3DPoint &place);
+    void GetPlace(GE3DPoint &place) { FUN_0051d56a(mProgress, place); }       // where it is now (our name)
     void FUN_0051d5af(const GE3DLine &way, GE3DPoint &place);       // the end of a way, on the map and its ground
     void FUN_0051d704(const GE3DLine &way, GE3DPoint &place);       // or where it leaves the map
     void FUN_0051d890(EEUnit *unit, GE3DPoint &place);              // a unit's middle
