@@ -147,7 +147,6 @@ void EEAIArea::FUN_004115eb(std::vector<U2DPoint<S32> > &tiles)
 {
     U2DConvexHull<S32>::Rows rows;
     U2DConvexHull<S32>::Rows::iterator row;
-    tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size(), tiles.size();
     mHull.GetTileRows(rows);
     for (row = rows.begin(); row != rows.end(); ++row) {
         S32 y = (*row).first;

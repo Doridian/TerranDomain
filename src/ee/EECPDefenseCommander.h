@@ -39,7 +39,7 @@ struct EECPDefenseScreen {
     }
     bool FUN_0042d32c(EECPAttackGroup *group);   // only those of groups that guard no continent
     bool FUN_0042d33c(EECPAttackSubGroup *group);
-    void FUN_0042d421(std::map<U32, EECPMilitaryAidPackage *> &packages);   // takes what they have
+    void FUN_0042d421(std::map<S32, EECPMilitaryAidPackage *> &packages);   // takes what they have
 
     std::set<U32> mTaken;                               // 0    the numbers of those that have a town
     std::vector<EECPMilitaryAidPackage *> mPackages;    // c    whose
@@ -119,7 +119,7 @@ public:
 
     void FUN_0047462a();                            // sends what defends nothing to attack somebody
     // finds a group for a town, with a package of its own if it has none; whether there was one
-    bool FUN_004746ad(EEPlayer *player, U32 number, bool isNew);
+    bool FUN_004746ad(EEPlayer *player, S32 number, bool isNew);
     void FUN_004747c6();                            // looks at all the players
     // gives a town one of some groups
     bool FUN_00474835(std::vector<EECPAttackSubGroup *> &groups, EECPMilitaryAidPackage *package);
@@ -157,14 +157,14 @@ public:
     void FUN_006048ab(EEComplexUnit *wonder);
 
     float FUN_0047a686(EETown *town, U32 &enemy);   // the same without the places
-    EECPMilitaryAidPackage *FUN_0047a65c(U32 number)        // a town's, or NULL
+    EECPMilitaryAidPackage *FUN_0047a65c(S32 number)        // a town's, or NULL
     {
-        std::map<U32, EECPMilitaryAidPackage *>::iterator at = mGroups.find(number);
+        std::map<S32, EECPMilitaryAidPackage *>::iterator at = mGroups.find(number);
 
         return at != mGroups.end() ? (*at).second : NULL;
     }
 
-    std::map<U32, EECPMilitaryAidPackage *> mGroups;    // 4    by the number of their town
+    std::map<S32, EECPMilitaryAidPackage *> mGroups;    // 4    by the number of their town
     std::vector<U32> mFreed;                            // 10   groups of packages that weren't saved (our name)
     std::vector<EECPMilitaryAidPackage *> mLoaded;      // 20   until everything is loaded (our name)
     EEComputerPlayer *mPlayer;                          // 30

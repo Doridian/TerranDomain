@@ -299,7 +299,6 @@ void EEScenarioManager::FUN_0059feb8()
     std::vector<EESMArea *> before(mAreas);
     std::map<U32, U32> places;
     U32 i;
-    SPEND4(mConditions);
 
     std::stable_sort(mAreas.begin() + 2, mAreas.end(), EESMNameOrder());
     FIND_PLACES(places, before, mAreas, 0);

@@ -161,6 +161,7 @@
 00505c43	func	??0RenderPlacedBuilding@@QAE@ABU0@@Z	the instance that 0050559a calls
 00505c98	func	??0RenderUnit@@QAE@ABU0@@Z	the instance that 00505c43 calls
 00506074	func	?Construct@std@@YAXPAURenderPlacedBuilding@@ABU2@@Z	the instance that 0050559a calls
+00506766	func	??0?$tree_base@U?$less@VUString@@@std@@V?$allocator@VUString@@@2@@std@@IAE@ABU?$less@VUString@@@1@V?$allocator@VUString@@@1@@Z	the instance that 004086c6 calls; the same code as ??0?$tree_base@U?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@IAE@ABU?$less@J@1@V?$allocator@U?$pair@$$CBJJ@std@@@1@@Z, ??0?$tree_base@U?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@IAE@ABU?$less@K@1@V?$allocator@U?$pair@$$CBKK@std@@@1@@Z, ??0?$tree_base@U?$less@G@std@@V?$allocator@U?$pair@$$CBGK@std@@@2@@std@@IAE@ABU?$less@G@1@V?$allocator@U?$pair@$$CBGK@std@@@1@@Z, ??0?$tree_base@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVEEAIArea@@@std@@@2@@std@@IAE@ABU?$less@K@1@V?$allocator@U?$pair@$$CBKPAVEEAIArea@@@std@@@1@@Z, ??0?$tree_base@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVEEGraphicObject@@@std@@@2@@std@@IAE@ABU?$less@K@1@V?$allocator@U?$pair@$$CBKPAVEEGraphicObject@@@std@@@1@@Z, ??0?$tree_base@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVEECPAttackSubGroupUnit@@@std@@@2@@std@@IAE@ABU?$less@K@1@V?$allocator@U?$pair@$$CBKPAVEECPAttackSubGroupUnit@@@std@@@1@@Z, ??0?$tree_base@U?$less@PAVGETexture@@@std@@V?$allocator@U?$pair@QAVGETexture@@PAURenderUnit@@@std@@@2@@std@@IAE@ABU?$less@PAVGETexture@@@1@V?$allocator@U?$pair@QAVGETexture@@PAURenderUnit@@@std@@@1@@Z, ??0?$tree_base@U?$less@PAVGETexture@@@std@@V?$allocator@U?$pair@QAVGETexture@@PAURenderSimpleObject@@@std@@@2@@std@@IAE@ABU?$less@PAVGETexture@@@1@V?$allocator@U?$pair@QAVGETexture@@PAURenderSimpleObject@@@std@@@1@@Z, ??0?$tree_base@U?$less@G@std@@V?$allocator@U?$pair@$$CBGV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@@std@@@2@@std@@IAE@ABU?$less@G@1@V?$allocator@U?$pair@$$CBGV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@@std@@@1@@Z, ??0?$tree_base@U?$less@J@std@@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@IAE@ABU?$less@J@1@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@1@@Z, ??0?$tree_base@U?$less@PAVEEAIPathArea@@@std@@V?$allocator@PAVEEAIPathArea@@@2@@std@@IAE@ABU?$less@PAVEEAIPathArea@@@1@V?$allocator@PAVEEAIPathArea@@@1@@Z, ??0?$tree_base@U?$less@VUWideString@@@std@@V?$allocator@U?$pair@$$CBVUWideString@@K@std@@@2@@std@@IAE@ABU?$less@VUWideString@@@1@V?$allocator@U?$pair@$$CBVUWideString@@K@std@@@1@@Z, which the linker folds
 0050677a	func	??_GRenderPlacedBuilding@@QAEPAXI@Z	the instance that 0050559a calls
 00509a37	func	??4RTSHighlight@@QAEAAU0@ABU0@@Z	the instance that 00509a0e calls
 00509a74	func	?GetMap@EEWorld@@QBEPAVEEMap@@XZ	the instance that 00508390 calls
@@ -268,6 +269,19 @@
 005be5e3	func	??0EETechTreeNode@@QAE@ABV0@@Z	the instance that 005be2cd calls
 005be734	func	?Construct@std@@YAXPAVEETechTreeNode@@ABV2@@Z	the instance that 005be2cd calls
 005be782	func	??0EETechTreeNode@@QAE@XZ	the instance that 005bd54e calls
+005bf7bf	func	?ProcessEvent@EEUIECEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bf93b	func	?ProcessEvent@EEUIECEAddScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bf99c	func	?ProcessEvent@EEUIECERemoveScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bf9fd	func	?ProcessEvent@EEUIECEMoveScenarioUp@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bfa61	func	?ProcessEvent@EEUIECEMoveScenarioDown@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bfac3	func	?ProcessEvent@EEUIECECampaignSave@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bfbf0	func	?ProcessEvent@EEUIECECampaignSelected@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bfed9	func	?ProcessEvent@EEUIECEPasswordEntered@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bff2a	func	?ProcessEvent@EEUIECECampaignDelete@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005bffc8	func	?ProcessEvent@EEUIECECampaignNew@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c005b	func	?ProcessEvent@EEUIECEMainScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c0103	func	?ProcessEvent@EEUIECEScenarioEditorOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c100c	func	?ProcessEvent@EEUIECSSEFormOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
 005c3306	func	??_GClass_005c2cc2@@QAEPAXI@Z	the instance that 005c3151 calls
 005d0190	func	?Construct@std@@YAXPAVEEPlayerOptions@@ABV2@@Z	the instance that 005cfde3 calls
 005dfdc3	func	?Construct@std@@YAXPAV?$U2DRectangle@J@@ABV2@@Z	the instance that 004f0c8b calls; the same code as ?Construct@std@@YAXPAU?$pair@$$CBKVGE3DPoint@@@1@ABU21@@Z, which the linker folds

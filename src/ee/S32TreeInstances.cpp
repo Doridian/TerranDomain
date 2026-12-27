@@ -13,6 +13,7 @@
 #include "EEAIPathArea.h"
 #include "EEAIPathSubSector.h"
 #include "EECPAttackSubGroupUnit.h"
+#include "EECPMilitaryAidPackage.h"
 #include "EECPPersonnel.h"
 #include "EECPPlayerInteractionManager.h"
 #include "EEComplexUnit.h"
@@ -117,6 +118,10 @@ typedef std::tree<Key22, Value22, std::less<Key22>, std::allocator<Value22> > Tr
 typedef unsigned char Key23;
 typedef std::pair<const Key23, unsigned char> Value23;
 typedef std::tree<Key23, Value23, std::less<Key23>, std::allocator<Value23> > Tree23;
+
+typedef S32 Key24;
+typedef std::pair<const Key24, EECPMilitaryAidPackage *> Value24;
+typedef std::tree<Key24, Value24, std::less<Key24>, std::allocator<Value24> > Tree24;
 
 #include "TreeInstances.h"
 struct TreeInstances {

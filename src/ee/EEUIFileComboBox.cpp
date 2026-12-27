@@ -36,7 +36,6 @@ void EEUIFileComboBox::FUN_0064c023()
     std::set<UString>::iterator it;
     UWideString line;
 
-    files.size(), files.size(), files.size(), files.size(), files.size(), files.size(), files.size(), files.size(), files.size(), files.size(), files.size(), files.size();
     DeleteAllEntries();
     gResource->GetString(0x4e29, line);
     AppendLine(line);

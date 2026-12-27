@@ -130,8 +130,7 @@ EEHerd::EEHerd(EEPlayer *player, S32 animal, U16 number)
     if (mHasYoung)
         mNextBirth = gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_7c(), mUnknowna4->GetField_80());
     mMostUnits = gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_70(), mUnknowna4->GetField_74());
-    LESS_INLINING_8;
-    LESS_INLINING_4;
+    mTiles.Size();
 }
 
 EEHerd::~EEHerd()

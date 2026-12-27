@@ -10,7 +10,6 @@
 #include "EEAIFOPAvailablePersonnelGatherer.h"
 #include "EECPAttackSubGroupUnit.h"
 #include "EECPIntelligence.h"
-#include "EECPMilitaryAidPackage.h"
 #include "EEComplexUnit.h"
 #include "EEEffect.h"
 #include "EEGraphicObject.h"
@@ -55,10 +54,6 @@ typedef std::tree<Key6, Value6, std::less<Key6>, std::allocator<Value6> > Tree6;
 typedef U32 Key7;
 typedef std::pair<const Key7, EECPIntelligencePlayerFile *> Value7;
 typedef std::tree<Key7, Value7, std::less<Key7>, std::allocator<Value7> > Tree7;
-
-typedef U32 Key8;
-typedef std::pair<const Key8, EECPMilitaryAidPackage *> Value8;
-typedef std::tree<Key8, Value8, std::less<Key8>, std::allocator<Value8> > Tree8;
 
 typedef U32 Key9;
 typedef std::pair<const Key9, EEComplexUnit *> Value9;

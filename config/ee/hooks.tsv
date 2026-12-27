@@ -11975,7 +11975,7 @@
 00665b2f	-	match	
 00665b56	EECBUIListBox::AppendStringArray	match	
 00665ba2	EECBUIListBox::ChangeSelectionIndex	equiv	
-00665c85	-	equiv	
+00665c85	-	match	
 00665e57	EECBUIListBox::CopyData	match	
 00665ea0	EECBUIListBox::DeleteLine	match	
 00665f0a	-	match	

@@ -103,7 +103,6 @@ void EECPASTargetStats::FUN_00459373(EEComplexUnit *unit, bool)
 
 EECPAttackSubGroup::EECPAttackSubGroup(EECPAttackGroup *group, S32 kind)
 {
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
     mNumber = group->mCommander->mPlayer->mCombatManager->TakeSubGroupNumber();
     mUnknown188 = NULL;
     mGroup = group;

@@ -12,7 +12,6 @@
 0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
 0040f8ad	EESETSETSetFavoriteUnit::FUN_0057e83f	emulated	only registers: eax and edx are swapped
 004112a0	EEAIArea::FUN_004112a0	tested	inlining: the original calls the constructor of U2DPoint from two coordinates for the first corner, ours has it inline; registers and stack slots with it
-004115eb	EEAIArea::FUN_004115eb	tested	inlining: the original has the map's constructor inline and calls what it calls (00506766, 0042ed95), ours calls the map's
 0041181f	FUN_00488b73(const U2DRectangle<long> &, std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> > &, const IsOnTiles &, bool)	tested	two stack slots change places, as in 00488b73
 004119bd	FUN_00488b73(const U2DRectangle<long> &, std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> > &, const IsInHull &, bool)	tested	as 0041181f
 004124e9	EEAIAStarBoundedPathGoal::FUN_0041ce5f	tested	the stack slots of x and y change places. Whole searches in random rectangles
@@ -32,7 +31,6 @@
 0041aa52	EEAIAStarGraphStorage::FUN_0041aa52	tested	registers; two stack slots change places
 0041aca8	EEAIAStarGraphStorage::FUN_0041aca8	tested	registers: the node and the place in the list for each other
 0041b627	EEAIAStarPathAreaGoal::FUN_0041b627	tested	block order: the one place that sets the result to false is in the case of land in the original, of cliffs in ours
-0041b8a6	EEAIAStarPathAreaGoal::FUN_0041b8a6	tested	inlining: the original has the set's constructor inline and calls what it calls (00506766, 0041c3cd), ours calls the set's
 0041b9c9	EEAIAStarPathAreaGoal::FUN_0041d4a0	tested	registers and block order: the building's id that a loop found stays in a register in the original, ours goes through the variable; where the result is set to false
 0041ce5f	EEAIAStarPathfindingGoal::FUN_0041ce5f	tested	fild and faddp, where ours has fiadd. Whole searches on random maps
 0041d920	Class_0041d812::FUN_0041d920	tested	the first of the two finds of a tile is by a call of operator[] in the original; stack slots
@@ -50,7 +48,6 @@
 00420a98	FUN_00420a98	tested	registers: the continent and the manager's address change places if the two kinds are compared as in the original; ours has a switch there
 00421946	EEAIContinent::FUN_00421946	tested	inlining: other calls of vector's members are inline in the eight looks at the neighbours; registers and stack slots with it
 0042217c	EEAIContinent::FUN_0042217c	tested	stack slots of the iterators
-00422b4d	EEAIContinentManager::EEAIContinentManager	tested	inlining: the original calls the constructor of tree_base (00506766) for the two maps, ours has it inline
 00422fa3	EEAIContinentManager::FUN_00422fa3	tested	registers: the tile and the continent change places
 00423255	EEAIContinentManager::FUN_00423255	tested	the original loads the subsector's area and doesn't use it
 004235f0	EEAIContinentManager::FUN_004235f0	tested	which stack slots the temporaries of the eight tiles beside a shore's are in
@@ -64,7 +61,6 @@
 00426577	EEAIContinentManager::FUN_00426577	tested	inlining: the original calls begin() and end() of the list of tiles beside cliffs, ours has them inline
 00426abd	EEAIContinentManager::FUN_00426abd	tested	inlining: which calls of the vectors' begin(), end() and the iterators' operator+ are inline, some hundred of them; registers and stack slots with it
 004278c3	EEAIContinentManager::FUN_004278c3	tested	inlining: the original calls the rectangle's operator= and the vector's operator[] where ours has them inline or the other way round, so slots differ throughout
-0042ca9d	EEAIForest::FUN_0042ca9d	tested	inlining: the original has the map's constructor inline and calls what it calls (00506766, 0041c366), ours calls the map's
 0042e9de	EEAIPathSubSector::FUN_0042e9de	tested	registers: the gate and the zero for each other
 0042f7a5	EEComputerPlayer::FUN_0042f7a5	emulated	registers: the player and the world are in esi and edi for each other, and the player's number goes through edx in the original, ecx in ours; otherwise the same instructions. Run by the replays
 0042f912	EEComputerPlayer::FUN_0042f912	emulated	registers and stack slots: a zero stays in edi through the first branch in the original, and the last two loops over a vector whose elements nothing uses call vector_iterator's operator+, which ours has inline; same tests, in the same order, and the same tasks. Run by the replays
@@ -144,9 +140,7 @@
 00450c2a	EECPASGTransport::FUN_00450c2a	emulated	registers and stack slots; the same calls
 00451db0	EECPAttackFormation::FUN_00451db0	emulated	stack slots: the unit and the iterator of the shooters for each other; with it a register for the index of two of the pairs
 0045227d	EECPAttackFormation::FUN_0045227d	emulated	the order of a push of 1 and the negation of the random number in the last call
-004524d5	EECPAttackFormation::FUN_004524d5	emulated	inlining: the original calls the constructor of tree_base (00506766) for the map, ours has it inline
 0045257a	EECPAttackFormation::FUN_0045257a	tested	inlining: the original calls size() for the test of the outer loop, ours has it inline; the largest size is stored again when it stays the same; registers with it; all units go in one circle, so the radius for a next one is never used
-004527fa	EECPAttackFormation::FUN_004527fa	emulated	inlining: the original calls the constructor of tree_base (00506766) for the map, ours has it inline
 00457d0a	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::insert	emulated	inlining: which two of the three loops over begin()[] call the iterator's operator+
 0045fb77	std::deque<EECPAttackSubGroup::WayPart, std::allocator<EECPAttackSubGroup::WayPart> >::insert	emulated	registers: the 0 of the iterator is kept in edx in the original, in eax in ours, and what is pushed for the copies with it
 00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit(EEComplexUnit *, EECPAttackSubGroup *)	tested	inlining: the original calls tree_base's constructor (00506766), the map's Init and the vector's Buy, ours has the first inline
@@ -234,7 +228,6 @@
 0049400d	EECPUnitSelector::FUN_0049400d	tested	which of the containers' functions are inline, and registers with that
 00495033	EECPUnitSelector::FUN_00495033	tested	the order of some loads, and one stack slot; otherwise the same calculations
 00496134	EECPUnitSelector::FUN_00496134	tested	one comparison has its two operands the other way around
-0049c73c	EEHerd::EEHerd	tested	inlining: the original calls tree_base's constructor (00506766) for the map of graphics, ours has it in the call of the tree's; everything after it is the same
 0049cc37	EEHerd::FUN_0049cc37	tested	inlining: the original calls vector's operator[] for the continent, ours has it inline and calls the iterator's operator+; the rest is the same
 0049de43	EEHerd::FUN_0049de43	tested	registers: the original keeps the addresses of the range's left and top over the calls for a random number, ours reads them after through this
 0049e022	EEHerd::FUN_0049e022	tested	inlining: the original has the iterator's operator+ inline where it reads the unit it returns, ours calls it; the rest is the same
@@ -294,7 +287,6 @@
 00502622	EERenderObject::FUN_00502622	emulated	scheduling: the original loads the player from the stack before it jumps on whether the editor is on, ours after; otherwise the same instructions. Run by every game that draws
 00503a7f	EERenderObject::FUN_00503a7f	tested	inlining: the original calls vector_iterator's operator+ for the screen's viewport, ours has it inline, and with it less stack. Run by every game that draws
 00503b83	EERenderObject::FUN_00503b83	emulated	registers: the original keeps the tile on the stack and the address of the units' entries in a register, ours the other way round; and two equal ends of branches are joined at another one. Run by every game that draws
-00506333	RenderLists::RenderLists	tested	inlining: the original calls the constructor of map's base for each of the six maps, ours has it inline; the same fields
 00508390	EEROTerrain::FUN_00508390	tested	registers: in the loop over the map's highlights the original keeps the world's address in edi and reads the opacity again; same calls in the same order. The test has no effects: their loop is the same instructions
 00508a49	EEROTerrain::FUN_00508a49	tested	floating point registers: the original stores the corners before it moves them, ours keeps them in registers, and the points' coordinates are pushed in another order; the numbers are whole, so nothing is rounded
 00509219	EEROTerrain::FUN_00509219	tested	floating point registers: the original stores the corners before it moves them, ours keeps them in registers; the numbers are whole, so nothing is rounded
@@ -416,9 +408,7 @@
 00569046	Class_00569046::Class_00569046	emulated	where the block for the world's row is, and one colour is assigned by the engine's operator instead of inline; otherwise the same instructions
 005874e6	EESEUITechListBox::CopyData	emulated	the list's address is read before the branch and shared, the original reads it in each; otherwise the same instructions
 0059fc5d	EEScenarioManager::~EEScenarioManager	tested	ours calls the destructor of the camera's place, which does nothing
-0059feb8	EEScenarioManager::FUN_0059feb8	tested	the map's constructor and vector's operator[] are inline in other places
 005a00ed	EEScenarioManager::FUN_005a00ed	tested	which of vector's operator[] are inline; the same calls
-005a046b	EEScenarioManager::FUN_005a046b	tested	the map's constructor is inline in ours, a call of 00506766 in the original
 005a0b2e	EEScenarioManager::FUN_005a0b2e	tested	which of vector's operator[] are inline where the conditions change places
 005a0ff9	EEScenarioManager::FUN_005a0ff9	tested	the order of a load and the increase of the last ID
 005a1505	EEScenarioManager::FUN_005a1505	tested	eax and ecx for each other around the number of objects
@@ -452,7 +442,6 @@
 005bdae1	EETechTreeEpoch::FUN_005bf168	tested	the node's address is computed before its mData is loaded, not after
 005be8b4	EETechTreeNode::FUN_005be8b4	tested	the amount is in ecx and mData in eax, the other way round in ours
 005bf6b3	EETechTreeNode::operator=	tested	assigning to itself leaves by the common end, in ours by a copy of it
-005c335a	EEUIECCCEFormOpen::ProcessEvent	tested	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
 005c3a3a	EEUIEDSOpen::ProcessEvent	tested	stack slots: compiled without optimization, the locals and temporaries have other places; otherwise the same 1481 instructions
 005c53a4	FUN_005c53a4	emulated	five addresses with their base and index for each other
 005d23e7	FUN_005d23e7	emulated	registers and stack slots: height is on the x87 stack in ours, in memory in the original; and the gold star's part is behind the end of the function in the original, in its place in ours
@@ -514,7 +503,6 @@
 005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
 005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order
 005f912f	EESavedGroup::FUN_005f912f	tested	registers: the index is in edi and the vtable in ebp in the original, the other way round in ours
-005f93f3	EESelectedGroup::FUN_005f93f3	tested	inlining: the original calls the constructor of tree_base (00506766), ours has it inline
 005fa7a5	EEUCAirAnimal::FUN_0061e737	emulated	a product: the original loads both factors, ours multiplies by the second from memory
 005fa9f2	EEUCAirAnimal::FUN_0061ad41	tested	order of blocks: the end that three states share is behind another of them; and how the angular velocity of a dying one is copied
 005fb688	EEUCAirplane::FUN_0061e737	emulated	a product: the original loads both factors, ours multiplies by the second from memory
@@ -744,7 +732,6 @@
 0064655e	EEUICWonNetRoomsBox::DrawTextA	emulated	inlining: the original calls begin of the vector of lines for the first column
 00646b7b	UIListBox<EEUICWNRBLine>::CopyData	emulated	one store of a zero is an instruction earlier
 00648bac	UIListBox<EEUICWNSBStat>::CopyData	emulated	one store of a zero is an instruction earlier
-0064c023	EEUIFileComboBox::FUN_0064c023	tested	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
 0064c561	Class_0064c3a1::FUN_0064c561	tested	the order of the blocks: the own player comes after the others in ours; and the import is kept in a register
 0064dd8d	EEUIFMainGame::FUN_0064dd8d	tested	whether the last line is free is compared with true once more in the original
 0064e197	EEUIFMainGame::CopyData	tested	a zero and the player are kept in registers in ours, two stack slots, and the order of two instructions; GetLine is inline
@@ -782,7 +769,7 @@
 00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original
 00450e07	EECPAttackCommander::FUN_00450e07	tested	registers
 004514de	EECPAttackCommander::FUN_004514de	tested	registers, and which of the container functions are inline
-00453cf1	EECPAttackGroup::FUN_00453cf1	tested	the tree's base constructor is a call in the original and inline in ours, and a stack slot with it
+00453cf1	EECPAttackGroup::FUN_00453cf1	tested	which of two equal values goes to a stack slot, and when
 0045462a	EECPAttackGroup::FUN_0045462a	tested	which of the container functions are inline, and registers
 00455251	EECPAttackGroup::FUN_00455251	tested	one small function is a call in the original and inline in ours, and the order of two loads
 00455ecf	EECPAttackGroup::FUN_00455ecf	tested	the loop's test is at its top in the original, at its end in ours
@@ -794,7 +781,7 @@
 0045656e	EECPAttackGroup::FUN_0045656e	tested	one stack slot less in ours, and with it the places of the others
 00456d09	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075	tested	registers, one of them saved in the original only
 00459373	EECPASTargetStats::FUN_00459373	emulated	block order: where mWonders is counted, before the jump behind the others in the original
-00459478	EECPAttackSubGroup::EECPAttackSubGroup	tested	inlining: the original calls tree_base's constructor for the first two maps and reads mUnknownb98 once; the order of three stores
+00459478	EECPAttackSubGroup::EECPAttackSubGroup	tested	the original tests a byte of the world (00918e98) a second time, though the first answer still holds; ours goes by the first
 00459980	EECPAttackSubGroup::FUN_00459980	emulated	registers: the way to mPersonnel in ecx in the original, in eax in ours
 00459add	EECPAttackSubGroup::FUN_00459add	emulated	the original has no frame pointer
 00459ca3	EECPAttackSubGroup::FUN_00459ca3	emulated	registers: the target in edi and the unit in esi in the original, the other way round in ours
@@ -979,9 +966,9 @@
 0066f59d	EERandomMap::FUN_0066f59d	tested	registers: the original has the mesh in edi for the call of SetZ, ours works out its place from the map again; otherwise the same instructions
 0066fda2	std::vector<EETeam, std::allocator<EETeam> >::Buy	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
 00665ba2	EECBUIListBox::ChangeSelectionIndex	emulated	layout: where the pushes of the two calls lie that select the line that was found; the same loops
-00665c85	EECBUIListBox::FUN_00665c85	emulated	the tree's base constructor is a call in the original and inline in ours, and the stack slots with it
 00665fc7	EECBUIListBox::FUN_00665fc7	emulated	registers: the strings' destructor is in ebx and their sum in edi in the original, the other way round in ours
 00669654	EECivilizationManager::FUN_00669654	emulated	how the numbers of the epochs' strings are addressed: their place is worked out for itself in the original
 00669b64	EECivilizationManager::FUN_00669b64	tested	registers: the kind stays on the stack in the original and has one of its own in ours, and the class with it over a call
 0066a00d	FUN_0066a00d	emulated	fld and faddp, where ours has fadd: the same sum, rounded once, when it is stored
 0066ad2f	EEUnitSetManager::FUN_0066ad2f	emulated	addressing: the original adds the index to the vector's start for the second access only
+00672f9f	Class_00672a14::FUN_00672f9f	emulated	registers: the original has the object in ebx and the destructor of UWideString in edi, and keeps neither 0 nor the empty text in a register; the calls, their order and what they get are the same

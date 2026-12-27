@@ -2,7 +2,7 @@
 # what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
 # for anything), address (- if the original has it only inline, or not at all), what differs.
 # Read the whole listing before adding one: a row is for good. Sorted.
-??0?$tree@*@std@@QAE@ABU?$less@*@1@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Init
+??0?$tree_base@*@std@@IAE@*	-	inline in the original, or in its constructor of the tree
 ??0?$vector@*@std@@QAE@ABV01@@Z	00429e69	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	00473ee9	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	004f7795	the last of its copies (Copy) is a call in the original, inline in ours

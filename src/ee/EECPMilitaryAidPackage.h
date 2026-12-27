@@ -83,7 +83,8 @@ public:
     U32 FUN_004814f3(EETown *town);
     bool FUN_0047a606() const;                      // whether it's of no use: the town is safe, or nobody is there
 
-    // these three (our names)
+    // these four (our names)
+    S32 GetTown() const { return mTown; }
     U32 GetGroup(S32 index) const { return mGroups[index]; }
     std::vector<U32>::const_iterator GetGroupsBegin() const { return mGroups.begin(); }
     std::vector<U32>::const_iterator GetGroupsEnd() const { return mGroups.end(); }

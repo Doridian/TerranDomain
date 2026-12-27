@@ -118,12 +118,12 @@ bool EECPDefenseScreen::FUN_0042d33c(EECPAttackSubGroup *group)
     return result;
 }
 
-void EECPDefenseScreen::FUN_0042d421(std::map<U32, EECPMilitaryAidPackage *> &packages)
+void EECPDefenseScreen::FUN_0042d421(std::map<S32, EECPMilitaryAidPackage *> &packages)
 {
     mPackages.clear();
     mTaken.clear();
 
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
     EECPMilitaryAidPackage *package;
 
     for (at = packages.begin(); at != packages.end(); ++at) {
@@ -350,7 +350,7 @@ void EECPDefenseCommander::FUN_0047462a()
     }
 }
 
-bool EECPDefenseCommander::FUN_004746ad(EEPlayer *player, U32 number, bool isNew)
+bool EECPDefenseCommander::FUN_004746ad(EEPlayer *player, S32 number, bool isNew)
 {
     bool result = false;
     EECPMilitaryAidPackage *package = NULL;
@@ -358,7 +358,7 @@ bool EECPDefenseCommander::FUN_004746ad(EEPlayer *player, U32 number, bool isNew
     EETown *town = player->FUN_0055706e(number);
 
     if (town != NULL) {
-        std::map<U32, EECPMilitaryAidPackage *>::iterator at = mGroups.find(number);
+        std::map<S32, EECPMilitaryAidPackage *>::iterator at = mGroups.find(number);
 
         if (at == mGroups.end()) {
             result = false;
@@ -574,15 +574,15 @@ void EECPDefenseCommander::FUN_00474e85()
     for (S32 i = allies.size() - 1; i >= 0; i--) {
         if (allies[i] != mPlayer) {
             EEPlayer *ally = allies[i];
-            U32 number = FUN_004761b8(ally, package, 0);
+            S32 number = FUN_004761b8(ally, package, 0);
             float need = package.mNeed;
-            std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+            std::map<S32, EECPMilitaryAidPackage *>::iterator at;
 
 
             if (number == 0)
                 for (S32 j = ally->mTowns.size() - 1; j >= 0; j--)
                     if (ally->mTowns[j] != NULL && ally->mTowns[j]->mTiles.Size() > 2) {
-                        at = mGroups.find(ally->mTowns[j]->mNumber);
+                        at = mGroups.find(ally->mTowns[j]->GetNumber());
                         if (at == mGroups.end()) {
                             number = ally->mTowns[j]->mNumber;
                             break;
@@ -637,10 +637,10 @@ void EECPDefenseCommander::FUN_00475120()
 
 void EECPDefenseCommander::FUN_004751f1()
 {
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
 
     for (S32 i = mPlayer->mTowns.size() - 1; i >= 0; i--) {
-        at = mGroups.find(mPlayer->mTowns[i]->mNumber);
+        at = mGroups.find(mPlayer->mTowns[i]->GetNumber());
 
         if (at == mGroups.end())
             FUN_004746ad(mPlayer, mPlayer->mTowns[i]->mNumber, false);
@@ -738,7 +738,7 @@ bool EECPDefenseCommander::FUN_004753a9(EECPMilitaryAidPackage *package)
 
 void EECPDefenseCommander::FUN_004755df()
 {
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
 
     for (at = mGroups.begin(); at != mGroups.end(); ++at) {
         (*at).second->FUN_00481248();
@@ -1018,7 +1018,7 @@ S32 EECPDefenseCommander::FUN_004761b8(EEPlayer *player, EECPMilitaryAidPackage 
     for (S32 i = towns.size() - 1; i >= 0; i--) {
         town = towns[i];
         if (town != NULL) {
-            std::map<U32, EECPMilitaryAidPackage *>::iterator at = mGroups.find(town->mNumber);
+            std::map<S32, EECPMilitaryAidPackage *>::iterator at = mGroups.find(town->GetNumber());
             if (at == mGroups.end()) {
                 {
                     std::map<U2DPoint<S32>, EECPThreat> threats;
@@ -1155,7 +1155,7 @@ S32 EECPDefenseCommander::FUN_0047648f(U32 major, U32 minor, FSFile &file)
 
 S32 EECPDefenseCommander::FUN_004766d8(U32 major, U32 minor)
 {
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
     std::vector<EECPMilitaryAidPackage *> done;
     S32 i;
     S32 j;
@@ -1163,7 +1163,7 @@ S32 EECPDefenseCommander::FUN_004766d8(U32 major, U32 minor)
     for (i = mLoaded.size() - 1; i >= 0; i--) {
         mLoaded[i]->FUN_00481200(major, minor);
         if (mLoaded[i]->mTown != 0) {
-            at = mGroups.find(mLoaded[i]->mTown);
+            at = mGroups.find(mLoaded[i]->GetTown());
             if (at == mGroups.end()) {
                 mGroups.insert(std::make_pair(mLoaded[i]->mTown, mLoaded[i]));
             } else {
@@ -1421,7 +1421,7 @@ void EECPDefenseCommander::FUN_004775f3(U32 time)
 
 S32 EECPDefenseCommander::FUN_00477656(U32 major, U32 minor, FSFile &file)
 {
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
     U32 count = 0;
     bool isUsed = true;
     U32 i;
@@ -1499,7 +1499,7 @@ bool EECPDefenseCommander::FUN_004777ea(EECPMilitaryAidPackage *package, bool is
 
 U32 EECPDefenseCommander::FUN_0047793a(U32 time)
 {
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
     U32 result = kPause;
 
     for (at = mGroups.begin(); at != mGroups.end();) {

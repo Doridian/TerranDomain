@@ -30,6 +30,7 @@ public:
     EEPPatrolGroup *GetPatrolGroup() const { return mPatrolGroup; }     // (our name)
 
     U16 GetArea() const { return mArea; }                       // (our name)
+    S32 GetNumber() const { return mNumber; }                   // (our name)
 
     EEPlayer *mPlayer;                                          // 68
     EEPPatrolGroup *mPatrolGroup;                               // 6c  the route that its units go

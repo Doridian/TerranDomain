@@ -510,7 +510,7 @@ bool EECPCombatManager::FUN_0046ff24(EECPAttackSubGroup *group)
 
 void EECPCombatManager::FUN_0046ffb7(EEPlayer *player)
 {
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
 
     if (player != NULL && !player->mUnknown467 && !mPlayer->mUnknown467 && player != mPlayer
         && mPlayer->mIsEnemy[player->mPlayerNumber]) {
@@ -535,7 +535,7 @@ void EECPCombatManager::FUN_0046ffb7(EEPlayer *player)
 
 void EECPCombatManager::FUN_004700e9(EEPlayer *player)
 {
-    std::map<U32, EECPMilitaryAidPackage *>::iterator at;
+    std::map<S32, EECPMilitaryAidPackage *>::iterator at;
 
     if (player != NULL && !player->mUnknown467) {
         EEComplexUnit *unit = FUN_00470ff5(player);

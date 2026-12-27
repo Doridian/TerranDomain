@@ -83,8 +83,6 @@ void EEAIForest::FUN_0042ca9d()
 {
     std::map<S32, S32> kinds;
     std::map<S32, S32>::iterator kind;
-    // no code, but less is inlined after it (docs/DECOMPILING.md)
-    kinds.size(), kinds.size(), kinds.size(), kinds.size(), kinds.size(), kinds.size(), kinds.size(), kinds.size();
     kinds.insert(std::pair<const S32, S32>(1, mTreeCounts[0]));
     kinds.insert(std::pair<const S32, S32>(2, mTreeCounts[1]));
     kinds.insert(std::pair<const S32, S32>(3, mTreeCounts[2]));

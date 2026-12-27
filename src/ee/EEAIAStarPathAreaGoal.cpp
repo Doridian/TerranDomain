@@ -160,7 +160,6 @@ bool EEAIAStarPathAreaGoal::FUN_0041b627(RTSTile *tile, EEMap *map, S32 x, S32 y
 
 void EEAIAStarPathAreaGoal::FUN_0041b8a6()
 {
-    mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
     std::set<EEAIPathArea *> areas;
     std::set<EEAIPathArea *>::iterator at;
     EEAIPathArea *area = NULL;

@@ -45,11 +45,17 @@ inline pair<A, B> make_pair(const A &a, const B &b)
 
 // The comparison and the allocator, as the library's own base passes them: one
 // by reference, the other by value. Its constructor is a function of its own
-// where little is inlined (lle:100446ce).
+// where little is inlined (lle:100446ce). In ee it is one more often: a call
+// that does nothing costs what is inlined, as it seems to (docs/DECOMPILING.md).
 template <class Compare, class Allocator>
 class tree_base {
 protected:
+#if defined(LLE_BUILD) || defined(DINKUM_INLINE_DEEPER) || defined(PORT)
     tree_base(const Compare &compare, Allocator from) : mCompare(compare), mAllocator(from) {}
+#else
+    void Nothing() {}
+    tree_base(const Compare &compare, Allocator from) : mCompare(compare), mAllocator(from) { Nothing(); }
+#endif
 
     Compare mCompare;
     Allocator mAllocator;
