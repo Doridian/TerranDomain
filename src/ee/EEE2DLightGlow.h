@@ -45,7 +45,8 @@ public:
     virtual S32 FUN_004db8e7();                     // moves the lights with the unit, and turns them on and off
 
 private:
-    static void FUN_004dadad();                     // makes the model
+    void FUN_004dadad();                            // makes the model
+    S32 FUN_004b8b21();                             // 9: nothing to draw
     static void FUN_004db772(bool);                 // and lets go of it
 
     Light_004db743 *mLights;                        // 54

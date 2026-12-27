@@ -210,17 +210,21 @@ GE3DPoint EEE2DWinterBreath::FUN_004e19f0(EEUnit *unit, U32 frame, const GETrans
 {
     GE3DPoint mouth(0.0f, 0.4f, 0.405f);
     GE3DPoint location;
-    U32 index = unit->mClass->mIndex;
 
-    if (index == 11) {
-        mouth.SetY(0.465f);
-        mouth.SetZ(0.385f);
-    } else if (index == 12) {
-        mouth.SetY(0.872f);
-        mouth.SetZ(0.465f);
-    } else if (index == 137 || index == 139) {
+    switch (unit->mClass->mIndex) {
+    case 137:
+    case 139:
         mouth.SetY(0.272f);
         mouth.SetZ(0.235f);
+        break;
+    case 12:
+        mouth.SetY(0.872f);
+        mouth.SetZ(0.465f);
+        break;
+    case 11:
+        mouth.SetY(0.465f);
+        mouth.SetZ(0.385f);
+        break;
     }
     transformation.Apply(mouth, location);
     return location;
