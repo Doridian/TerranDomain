@@ -1018,7 +1018,12 @@
 0056af05	func	?Tidy@?$tree@VUString@@V1@U?$less@VUString@@@std@@V?$allocator@VUString@@@3@@std@@AAEXXZ	the instance that 0064c023 calls, for its set of file names
 0056b75e	func	??0EESETriggerScreen@@QAE@AAKPAVUIForm@@PAVGEFont@@@Z	writes the vtable of EESETriggerScreen (RTTI)
 0056d39a	func	??0EESETSArea@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSArea (RTTI)
+0056e14f	func	??0Class_0056e14f@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	called by the constructor of EESETSCondition; the class has no name of its own
+0056e938	func	??0EESETSCComboBox@@QAE@KKABV?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@PAVGEFont@@ABVGE2DPoint@@KKPAVUIForm@@KKK@Z	stores EESETSCComboBox's vtable
+0056e9d2	func	??1Class_0056e14f@@QAE@XZ	called by the destructor of EESETSCondition, before it frees the object; the class has no name of its own
 0056ea99	func	??0EESETSCondition@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSCondition (RTTI)
+0056ee22	func	??1EESETSCondition@@UAE@XZ	its virtual one, 0056ee06, calls it
+00570c66	func	??RConditionTechLess@@QBE_NABJ0@Z	the comparison of the sort that 005706b5 calls: by the names of what the technologies make
 00572a2a	func	??0EESETSEffect@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSEffect (RTTI)
 00575324	func	?GetWaitingCount@RTSPlayer@@QBEKXZ	00629111 calls it for a player's waiting units
 0057ed81	func	??0EESETSObject@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSObject (RTTI)

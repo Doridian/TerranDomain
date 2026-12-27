@@ -6,6 +6,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/GERectangle.h"
+#include "../lle/UIEditBox.h"
 #include "EESETriggerControls.h"
 #include "EESETSBaseObject.h"
 #include "EEUIFSEMainGroup.h"
@@ -13,7 +14,6 @@
 class GEFont;
 class UIButton;
 class UICheckBox;
-class UIEditBox;
 class UIForm;
 class UILBString;
 class UIRadioButton;
@@ -54,6 +54,7 @@ public:
     EESETSBaseObject *GetTab(U32 tab) const { return mTabs[tab]; }
     UIEditBox *GetName() const { return mName; }
     UIEditBox *GetDescription() const { return mDescription; }
+    const char *FUN_0056f4af() const;           // what is written there
 
 private:
     EESETSBaseObject *FUN_0056c88c(U32 tab, GEFont *font, UIForm *form, U32 &index);        // makes one

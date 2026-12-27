@@ -170,6 +170,7 @@
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
 0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
+0056e14f	Class_0056e14f::Class_0056e14f	read	the order of the arguments of the slider, and a flag for its rectangle that nothing reads
 0048166a	EECPPersonnelRequest::FUN_0048166a	emulated	ours computes the address of the taken mark in the unit's own register, the original in another
 0048199a	EECPPersonnelRequest::FUN_0048199a	emulated	the original calls the vectors' small functions that ours has inline, so the stack and the registers differ
 0048220e	EECPPersonnelRequest::FUN_0048220e	emulated	the address of an entry is added up in another order

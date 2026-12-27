@@ -7,6 +7,13 @@
 #include "../common/Types.h"
 #include "../lle/UICheckBox.h"
 #include "../lle/UIEvent.h"
+#include "../lle/UWideString.h"
+
+#include <vector>
+
+class EESETSEScenarioComboBox;
+class UIControl;
+class UITextLabel;
 
 // their numbers in the form (our names)
 enum {
@@ -21,11 +28,29 @@ enum {
     kTriggersNameLabel = 0x7dc,
     kTriggersSort = 0x7dd,
     kTriggersShowIDs = 0x7de,
+    kTriggersObjectSelect = 0x834,              // the two ways that an object finds its units: by a list,
     kTriggersAreaKind = 0x898,
     kTriggersAreaCenter = 0x89a,
     kTriggersAreaLabel = 0x89b,
+    kTriggersConditionKindLabel = 0x8fc,
+    kTriggersConditionKind = 0x8fd,
+    kTriggersConditionLabelFirst = 0x906,       // five of them; the kinds of conditions share these
+    kTriggersConditionNumberFirst = 0x910,      // two
+    kTriggersConditionText = 0x915,
+    kTriggersConditionRadioFirst = 0x91a,       // two
+    kTriggersConditionCheckFirst = 0x924,       // three
+    kTriggersConditionPlayersFirst = 0x92e,     // two
+    kTriggersConditionListFirst = 0x933,        // three
+    kTriggersConditionReferenceFirst = 0x936,   // four
+    kTriggersConditionSlider = 0x942,
     kTriggersDescriptionLabel = 0x962,
-    kTriggersDescription = 0x963
+    kTriggersDescription = 0x963,
+    kTriggersHoldSeconds = 0x9cb,               // a trigger's: how long the conditions have to hold,
+    kTriggersFirstConditionsUp = 0x9dc,         // and which of its conditions and effects are shown
+    kTriggersFirstConditionsDown = 0x9dd,
+    kTriggersFirstEffectsUp = 0x9de,
+    kTriggersFirstEffectsDown = 0x9df,
+    kTriggersHoldLabel = 0x9e2
 };
 
 // The form's groups of controls (our names)
@@ -156,6 +181,64 @@ public:
 
 ASSERT_SIZE(EESEECenterCameraOnArea, 0xc);
 
+
+// Controls are only there while a box is checked
+class EESEECheckDisplay : public UIEvent {
+public:
+    EESEECheckDisplay() {}
+    virtual ~EESEECheckDisplay() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    void AddControl(UIControl *control) { mControls.push_back(control); }       // (our name)
+
+private:
+    std::vector<UIControl *> mControls;         // c  (our name)
+};
+
+ASSERT_SIZE(EESEECheckDisplay, 0x1c);
+
+// A label shows a slider's number
+class EESEESliderChange : public UIEvent {
+public:
+    EESEESliderChange(UITextLabel *label, UWideString format, float modifier, float offset)
+    {
+        mLabel = label;
+        mFormat = format;
+        mModifier = modifier;
+        mOffset = offset;
+    }
+    virtual ~EESEESliderChange() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+private:
+    // these are our names
+    UITextLabel *mLabel;                        // c
+    UWideString mFormat;                        // 10 sprintf's, for a double
+    float mModifier;                            // 24
+    float mOffset;                              // 28
+};
+
+ASSERT_SIZE(EESEESliderChange, 0x2c);
+
+// A list has the areas or the objects, by the button that was pressed
+class EESEEUseObjectArea : public UIEvent {
+public:
+    EESEEUseObjectArea(UITextLabel *label, EESETSEScenarioComboBox *list, UIControl *area)
+        : mLabel(label), mList(list), mArea(area) {}
+    virtual ~EESEEUseObjectArea() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+private:
+    // these are our names
+    UITextLabel *mLabel;                        // c
+    EESETSEScenarioComboBox *mList;             // 10
+    UIControl *mArea;                           // 14
+};
+
+ASSERT_SIZE(EESEEUseObjectArea, 0x18);
+
+// the names of the areas or the objects, and what they are
+void FUN_0056054d(EESETSEScenarioComboBox *list, UITextLabel *label, bool isArea);
 
 // Whether the names have their IDs with them
 class EESETSShowIDsCheckBox : public UICheckBox {
