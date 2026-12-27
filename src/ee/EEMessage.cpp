@@ -15,6 +15,7 @@
 #include "EESelectedGroup.h"
 #include "EECalamityManager.h"
 #include "EEClient.h"
+#include "EECheatCodes.h"
 #include "EEComplexUnit.h"
 #include "EEDataPreLoading.h"
 #include "EEDoppelganger.h"
@@ -1431,6 +1432,13 @@ void EEMChat::ImportMessage(unsigned char *inPayloadPointer)
 bool EEMChat::IsResponse(NEMessage *message)
 {
     return false;
+}
+
+void EEMCheatCode::Execute()
+{
+    EEPlayer *player = EEWorld::DAT_00918300.FUN_0052e6ef(GetOriginatingSlot());
+
+    gCheatCodes->FUN_00520339(mCheat, player->mPlayerNumber, mArgument);
 }
 
 void EEMCheatCode::ExportMessage(unsigned char **payload, U32 &size)

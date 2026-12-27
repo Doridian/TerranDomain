@@ -64,11 +64,12 @@ public:
     float GetUnknown8c() const { return mUnknown8c; }
     float GetUnknown94() const { return mUnknown94; }
 
+    void FUN_00545d2a(bool isWon);                  // the game is over
+
     static UString DAT_00919b58;                    // the thread's data's name
 
 private:
     void FUN_00545b79();                            // saves the game by itself
-    void FUN_00545d2a(bool isWon);                  // the game is over
     void FUN_00546f84(EEComplexUnit *unit, EEComplexUnit *other);   // tells who looks at the unit
     void FUN_00547025();                            // puts the new units in the places of the others
     void FUN_00547365();                            // tells the others the own losses
