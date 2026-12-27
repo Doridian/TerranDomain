@@ -529,7 +529,7 @@ DIFFTEST(GatherToResource, "EEUGGather::FUN_006106f9")
     ReplaceOrders(t);
     Replace(0x0063286b, IsReachable);
     Replace(t, "EEAIContinentManager::FUN_00425cc3", AreaOf);
-    Replace(0x004ea51e, Line);
+    Replace(t, "U2DPoint<long>::FUN_004ea51e", Line);
     Replace(t, "EEUnit::FUN_00616255", CanGather);
     Replace(t, "EEUCBasicCitizen::FUN_005ffe43", CanReach);
     ((EEAIForest ***)&DAT_00917bc8.mForests)[1] = areas;
