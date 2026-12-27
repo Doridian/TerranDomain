@@ -59,13 +59,12 @@ S32 FUN_00636125(const GE3DPoint &center, float radius, float from, float to, S3
 
 // whether a tile is one of some (our name)
 struct IsOneOf {
-    IsOneOf(const std::vector<U2DPoint<S32> > &tiles) : mTiles(tiles) {}
     bool operator()(const U2DPoint<S32> &tile) const
     {
-        return std::find(mTiles.begin(), mTiles.end(), tile) != mTiles.end();
+        return std::find(mTiles->begin(), mTiles->end(), tile) != mTiles->end();
     }
 
-    const std::vector<U2DPoint<S32> > &mTiles;
+    std::vector<U2DPoint<S32> > *mTiles;
 };
 
 // Goes around the building until there's a place, from the direction of from on
@@ -85,6 +84,7 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
     std::vector<EEUnit *>::iterator other;
     S32 round = 0;
     bool isFree = false;
+    IsOneOf isOwn;
 
     building->FUN_005ec443(middleX, middleY);
     center.SetXYZ(middleX, middleY, 0.0f);
@@ -120,7 +120,8 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
 
             FUN_0063379d(UMFloor(middleX), UMFloor(middleY), farX, farY, line, true, true);
             FUN_00635629(building, own);
-            line.erase(std::remove_if(line.begin(), line.end(), IsOneOf(own)), line.end());
+            isOwn.mTiles = &own;
+            line.erase(std::remove_if(line.begin(), line.end(), isOwn), line.end());
             if (there != water || water == 0 || !DAT_00917bc8.FUN_0042566f(line) || DAT_00917bc8.FUN_00425601(line))
                 continue;
 

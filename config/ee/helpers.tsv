@@ -99,3 +99,4 @@
 EEE3DVolcano|_$E*	-	what ends a static variable whose destructor is empty: a return (004f6bd2), which only atexit gets
 EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	-	inline in the original
 EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	-	inline in the original
+Walls|?IsLevel@@YA_NABVGETerrainMesh@@JJJJ@Z	-	inline in the original

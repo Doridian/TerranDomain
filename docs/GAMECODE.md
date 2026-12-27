@@ -280,8 +280,7 @@ What of it a player sees:
   guards. Those that can't attack never look, and neither does one in whose
   regions around it no other player has anything (`EEInfluenceTable`). The square
   they look in is as large as the greater of the unit's range and its line of sight.
-  Which of those in it is taken, is decided in `0063969a` and `00639d7d`, not
-  written yet.
+  Which of those in it is taken is the next section.
 - **What can be attacked at all**: `00631b64` says whether the player sees a
   unit, by the tiles under it, any one of them for a building; one that hides is seen only by
   who isn't its enemy. `EEUUGetIsUnitClassTargetable` rules out projectiles, and
@@ -302,9 +301,87 @@ What of it a player sees:
 - **Who builds a wall**: `00629859` gives the first of the group one end and the
   last the other, and spreads the others between. Then the outer two go on inwards
   and the others to and fro around their places, until every part has somebody.
-- **A unit that becomes another** (`0062f192`, for upgrades and those that change
-  sides) keeps its share of the hit points, at least 1, its orders and its place
+- **A unit that becomes another** (`0062f192`, for upgrades) keeps its share of the hit points, at least 1, its orders and its place
   in the saved groups.
+
+### How a unit finds, keeps and changes its target
+
+The same for the player's units and the computer's; what the computer's generals order comes on
+top of it. All of it is in `src/ee/TargetSearch.cpp`, `WhereToStand.cpp` and `LineOfFire.cpp`.
+
+**The search** (`0062e99d`, `0062ea64`). `0063969a` takes the 3 by 3 regions around the unit
+first and only goes to the ones further out if nothing there was good enough. The order of the
+regions is shuffled with the game's random numbers. For aircraft, `00639d7d` sorts all by
+distance first. `006399ca` then looks at each unit: it leaves out
+
+- its own, allies, the dead, nature's (but for `0062d611`) and walls;
+- what is further away than both its range and its line of sight, isn't seen, or hides;
+- those that it has lately found it can't reach (`005ec9bb`);
+- those that it would do no damage, that are inside its shortest range, or that have a wall
+  between (`00637f5a`), unless it shoots high;
+- those that no way leads to (`0062d696`; they are then marked as unreachable by `005e8651`).
+
+A unit that can't move and shoots as far as it sees only takes what is in reach.
+
+**The points.** The others get some by a row of `dbaiunittargeting`: row 0 is for aircraft, 1
+for what sees at least as far as it shoots, 2 for what shoots further than it sees.
+
+| Field of the row | For |
+| --- | --- |
+| +6c | the other attacks this very unit |
+| +74 | it's in range already |
+| +78 | it's slower than this one |
+| +7c | its attack is weaker |
+| +84 | a factor for the damage that this one's ammunition does to its class (`004d5f2c`) |
+| +88 | divided by the distance squared |
+| +8c | it doesn't move |
+| +80 | not points but a class: one of it is taken at once |
+| +9c | so many points are enough: the search ends |
+
+The first of several with the same points wins. What isn't asked: how many hit points the target
+has left, how many others shoot at it already, or whether it could be killed with one more shot.
+Nor does the search remember what the unit's neighbours chose.
+
+**Where it goes to fire** (`0062cf6a`): the tile from which the target is in range, for aircraft
+their own way (`00631935`, `00632cf4`). If there is none, `0062cd76` gives the target up: for a
+wall or gate it takes another part, for others what stands within two tiles of the old target (a
+square of 25 with `EEFOFindNewTargetNearOldTarget`; one tile for walls). `00630013` takes the
+**first** that will do. It computes how far each is, and doesn't use it.
+
+**Where a better choice would go in**, from the smallest change to the largest:
+
+1. the numbers of `dbaiunittargeting`, without any code: they decide between near and weak;
+2. the points in `006399ca`: hit points left and how many have it as their target already would
+   stop units from all shooting at one that is as good as dead. It is called for one unit at a
+   time, with all that it needs;
+3. `00630013`: the best instead of the first;
+4. `0062ebee`: how large the square is, and how often it is asked (docs/BUGS.md, `005f0fe9`:
+   idle units look round every tick, which costs time that a better search could have).
+
+Each changes the simulation, so every player of a network game needs the same, and the
+recordings of the original no longer fit (docs/REPLAY.md). The random numbers that `0063969a`
+takes for its order are the simulation's, too.
+
+**Ways.** `0062d696` searches one from tile to tile, in a rectangle around both, with at most 35
+steps; what it finds no way to in that is unreachable for a while. The computer's attacking
+groups (`EECPAttackSubGroupUnit`) first ask `0062a522`, which goes through the graph of the path
+finding, by at most 10 regions, or 25 to what is more than 64 away. For transports and gatherers
+`00635924` looks for a way in a rectangle around both ends, by half its longer side larger, and
+gives how far the ends are apart, not how long the way is. A ship's way is smoothed by
+`006291a0`: points in empty water are left out, at most three in a row.
+
+**Units that fire without a pause** (docs/BUGS.md): nothing in this file reads a time, a rate or
+a range from text. They are fields of the unit's upgrade and of rows of binary tables, and the
+comparisons have no unit that a setting of Windows could change.
+
+### Walls
+
+`00629ddb` builds one from one point to another: the tiles between (`006357bf`), with those that
+join walls that are there (`00631d51`), then for each a piece (`00636cdc`) by the direction to
+its neighbours and the slope: a post at corners, ends and steps. Parts that exist are turned to
+fit. `0062e73b` then gives posts to long rows. A player who runs out of money gets the first
+part of the wall. `0063379d` finds tiles between two for other uses, by the known drawing of
+lines from both ends.
 
 ### Area effects
 

@@ -825,7 +825,7 @@
 0062a199	FUN_0062a199	tested	inlining: the vector's begin and the iterator's operator[] are calls in the original where ours has them inline, and which registers hold the locals
 0062a476	FUN_0062a476	tested	the order of the last pop and the store
 0062a522	FUN_0062a522	tested	inlining: the vector's begin and the iterator's operator[] are calls in the original where ours has them inline, and which registers hold the locals
-0062a886	FUN_0062a886	tested	the original has the code of every case for itself, ours puts those together that do the same
+0062a886	FUN_0062a886	tested	which case the common end of the cases stands in, and one test the other way round
 0062bfca	FUN_0062bfca	tested	the size's limit is a register in the original; access to the units is inline in ours
 0062c443	FUN_0062c443	tested	which registers hold the square's corner and the vector
 0062c5c3	FUN_0062c5c3	emulated	the original calls the iterator's + for three of the five rows, ours is all inline
