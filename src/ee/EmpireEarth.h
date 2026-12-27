@@ -19,6 +19,7 @@ class EEMusicManager;
 class EETechTree;
 class EEUIManager;
 class ESChecksum;
+class GE3DPoint;
 class EEMouse;
 class EEUserInterface;
 class FSFileSpec;

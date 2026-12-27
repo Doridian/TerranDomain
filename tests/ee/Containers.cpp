@@ -201,3 +201,6 @@ template class std::vector<EECPASTargetUnit *>;
 
 // the ground of one tile, for the volcano
 template class std::vector<std::vector<float> >;
+
+// the sets of units, while they are read
+template class std::vector<SetLinks_0052c0a3>;

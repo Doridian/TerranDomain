@@ -70,7 +70,8 @@ public:
     bool FUN_0052bd63(U32 player, U32 other) const;             // whether both are in it
     U32 FUN_0052be5d();                                         // whether it has won: 1
 
-    U32 GetPlayer(U32 index) { return mPlayers[index]; }        // (our name)
+    U32 GetPlayer(U32 index) const { return mPlayers[index]; }        // (our name)
+    U32 FUN_0040dd91() const { return mPlayers.size(); }
     U32 GetPlayerCount() const { return mPlayers.size(); }      // (our name)
     bool FUN_004413d0(U32 player) const
     {

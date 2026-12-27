@@ -1012,3 +1012,10 @@ S32 Class_0052aa81::FUN_0052b80c()
     S32 result = mRegistry.CreateRegistryValue(kCurrentUser, UWideString(kGameKey), UWideString("Cheat Codes"), value);
     return result;
 }
+
+void Class_0052aa81::FUN_0052bc48(const EEGameOptions &options)
+{
+    if (options.mGameType == 0)
+        mValues.EEGameOptions::operator=(options);
+    FUN_0052aa81();
+}
