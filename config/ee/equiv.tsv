@@ -880,7 +880,7 @@
 0051a9fe	EEAmbientSoundManager::FUN_0051a9fe	tested	the places on the stack
 0051ac04	EEAmbientSoundManager::FUN_0051ac04	tested	the order of a few instructions, and which of vector's begin() are inline
 0051b856	EEAmbientSoundManager::FUN_0051b856	tested	a load is six instructions earlier
-005208fc	EECheatCodes::FUN_005208fc	emulated	91 %: the original has the loop's condition at its start only
-00520d2e	EECheatCodes::FUN_00520d2e	emulated	33 %: registers: the original reads the flight time anew before it's set, and has the loop's condition at its start only
+005208fc	EECheatCodes::FUN_005208fc	tested	91 %: the original has the loop's condition at its start only
+00520d2e	EECheatCodes::FUN_00520d2e	tested	33 %: registers: the original reads the flight time anew before it's set, and has the loop's condition at its start only
 0052bfa4	EEUnitSet::FUN_0052bfa4	tested	order of blocks: the original has the code for what's in the set in the middle, behind that for sets with families
 0052c0a3	EEUnitSetManager::FUN_0052c0a3	tested	registers and the frame; the original calls begin and operator[] of the vectors for the last three of the links, ours are in line
