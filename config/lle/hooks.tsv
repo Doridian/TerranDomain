@@ -2584,7 +2584,7 @@
 10059f4d	SESMInstanceNode::LastDereference	match	
 10059f7b	SESMInstanceNode::InitializeFromPool	match	
 10059f88	SESoundManager::SESoundManager	match	
-1005a1eb	SESoundManager::~SESoundManager	equiv	
+1005a1eb	SESoundManager::~SESoundManager	match	
 1005a47e	SESoundManager::AddInstanceToPausedQueue	match	
 1005a4d8	SESoundManager::AddNewSampleToPausedQueue	match	
 1005a647	SESoundManager::AddPrioritizedNodeToPausedQueue	match	
@@ -2626,7 +2626,7 @@
 1005b1b0	SESoundManager::GetVolume2	match	
 1005b1ee	SESoundManager::GetVolume2	match	
 1005b20c	SESoundManager::InitializeSoundsPool	match	
-1005b223	SESoundManager::Load	equiv	
+1005b223	SESoundManager::Load	match	
 1005b50b	SESoundManager::Play	match	
 1005b575	SESoundManager::PlayAndReturnReferencedNode	match	
 1005b713	SESoundManager::ReallyPlayIt	match	
@@ -2653,7 +2653,7 @@
 1005c95b	SESoundManager::SetVolume	match	
 1005c993	SESoundManager::SetVolume2	match	
 1005c9ec	SESoundManager::SetVolume2	match	
-1005ca1d	SESoundManager::Stop	equiv	
+1005ca1d	SESoundManager::Stop	match	
 1005cc5d	SESoundManager::Stop	match	
 1005cc9e	SESoundManager::StopAllOneShotSounds	match	
 1005ccfa	SESoundManager::Unload	equiv	
@@ -3192,7 +3192,7 @@
 100768d6	UILRTiledBackground::~UILRTiledBackground	match	
 100768e1	UILRTiledBackground::DrawBackground	match	
 100769a4	UIManager::UIManager	equiv	
-100774d8	UIManager::~UIManager	equiv	
+100774d8	UIManager::~UIManager	match	
 100776a5	UIManager::AddClippedForms	equiv	
 100778df	UIManager::AddToVisibleForms	equiv	
 10077a3f	UIManager::AddDirtyRectangle	equiv	

@@ -7,25 +7,22 @@
 0045082a	EECPASGSea::FUN_0045bfc9	the half of a count is tested against 0, 1 and 2 in the original's inline loops; ours calls the function that has the loop
 0045257a	EECPAttackFormation::FUN_0045257a	the original calls size() on the list of units on the stack, and so its contents count as unknown there; ours has it inline. The test (ComputerCircle) has every way through it
 00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit(EEComplexUnit *, EECPAttackSubGroup *)	a map's comparison, an empty object, is copied as one byte from a register that holds whatever it holds
-00474e85	EECPDefenseCommander::FUN_00474e85	the original has URandom::Generate inline, which calls NextInSeries; ours calls Generate
 004759ce	EECPDefenseCommander::FUN_004759ce	a count of 0: ours stores it by an and with the register that was just found to be 0, which the walk doesn't work out
 0047b395	EECPExplorationManager::FUN_0047b395	the number of land tiles is compared as signed in the original and as unsigned in ours; it's never negative. The player's plan for the sea is read before a call in the original, after it in ours
 004874f6	EECPResourceCenter::FUN_004874f6	a sort's exchange of two elements: which of the two is read first
 004aa0af	EECCEarthquake::FUN_004aa0af	a - (b - c) * a for (c - b) * a + a: the same but for the last bit's rounding (equiv.tsv)
+004d29bc	EEGraphicObject::FUN_004d29bc	whether a frame is an odd one from the first on: ours subtracts and masks bytes, the original whole numbers, which the walk takes for two questions
 004e5ce1	EEE3DFarm::FUN_004e5ce1	a product of three whole numbers, multiplied in another order
 004f04b0	EEE3DSnow::Slot18	the result of sqrt, which the walk loses in ours and so asks about twice under two names
-005010a9	EERenderObject::FUN_005010a9	how often the lists of effects are walked: the original calls deque's operator== at the end of one, ours has it inline
 00502224	EERenderObject::FUN_00502224	the scale is stored before the hit points are asked for in the original, after it in ours; nothing reads it between
 0053529d	FUN_0053529d	GetScreen and GetPrimarySurface are inline in most places in the original, called in ours (equiv.tsv)
 00559515	EEPlayer::FUN_00559515	the walk loses the count of the second list, which std::find's argument lies beside; the calls are in the same order
-0057cd55	EESETSETSetAIAttribute::FUN_0057e942	the constructor of the last slider's event is a call in the original, inline in ours
-0059474e	EEUIFSEPaintElevation::MouseRButtonDown	ours calls the empty destructor of the line that nothing uses (equiv.tsv)
 005a4aca	EEScenarioManager::Save	the number of start effects is counted in the register that has the result 0
 005ab8be	EESMEffect::FUN_005ab8be	two of vector's functions to insert a range: for pointers in the original, for iterators in ours
-005b32cb	EESMEffect::FUN_005b32cb	the original has the constructor of a place inline (MakeIdentity), ours calls it
 005d342a	EEUIEPGSEOpen::ProcessEvent	the results' way to WON's server, which ours leaves out on purpose (equiv.tsv); up to there and after it both do the same
 005ed8c3	EEComplexUnit::FUN_005ed8c3	whether it gathers, as a byte: a jump in the original, setcc in ours, whose answer the walk doesn't fill in
 005fbba0	EEUCAirplane::FUN_0061ad41	calls that are inline on one side (005fe9ae in ours, 005fe8e6 in one of three places in the original); the walk takes a field that is -10000.0f for one that may be 0 as well
 0062c7c8	FUN_0062c7c8	the other tile's answer, a bool: a jump to 1 or 0 in the original, returned as it is in ours
 0062d91e	FUN_0062d91e	(x / 2 + 1) / 2 in ours, x / 4 + 1 / 2 in the original: halving is exact, so the same number
+0063379d	FUN_0063379d	the tile of each step is made in other places and in another order; the same tiles (equiv.tsv)
 00635463	FUN_00635463	the comparators given to 006038ce are empty objects: the original and ours push whatever is in the argument's place, and nobody reads it

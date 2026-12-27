@@ -10235,7 +10235,7 @@
 00601f1f	EEUCFortress::FUN_0061b677	match	
 00601f59	EEUCFortress::FUN_00604e69	match	
 00601fc5	-	match	
-006022e3	-	equiv	
+006022e3	-	match	
 00602844	EEUCGate::FUN_0061eb9d	match	
 0060285c	EEUCGate::FUN_0061ed60	match	
 00602877	EEUCGate::FUN_00620a1c	match	
@@ -10947,7 +10947,7 @@
 00622017	-	match	
 00622050	-	match	
 006220e8	-	equiv	
-006222a8	-	equiv	
+006222a8	-	match	
 00622501	-	match	
 0062251a	-	match	
 00622544	-	match	
@@ -10978,7 +10978,7 @@
 00625bec	-	match	
 00625c20	-	match	
 00625cb7	-	match	
-00625d74	-	match	
+00625d74	-	equiv	
 00625da4	-	match	
 00625dcd	-	match	
 00625ea0	-	match	

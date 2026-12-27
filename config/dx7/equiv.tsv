@@ -1,24 +1,24 @@
 # Functions of src/dx7/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv
-10002d9f	Draw(GEBitmap *, U32)	read	the same loads and stores of the texture coordinates, an argument pushed before them instead of among them
-10002fc5	Draw(GELine *, U32, U32)	read	the index and the array's start of an address in the other order, as in Draw(GEPoint)
-1000316c	Draw(GEPoint *, U32, U32)	read	other registers, the same instructions
-100033c0	Draw(GEText *, GESurface *)	read	the order of two loads for a sum, other registers and stack slots
-100035ff	Draw(GEText *, const GERectangle &, GESurface *)	read	a local is cleared one push later, other registers
-10003f5a	Draw3DLine	read	the original stores a parameter onto itself; two locals have each other's stack slots
-10004dcc	Draw(GETerrainMesh &, U32, bool)	read	which of the vectors' operators are inlined; the sums for the four corners drawn without a map are taken in another order
-100057fb	DrawGridLines	read	the first end's height is found once in ours; the two tests of visibility are in the other order, and neither changes anything
-10005d04	DrawTerrainGrid	read	ours has the + 1 of a neighbouring point's index in the address, the original in a register
-10006137	DrawTerrainHighlight	read	as DrawTerrainGrid, for the tile's corners, and other registers
-10006a87	DrawWater	read	GetNumVisibleTileRows is called in the original and inlined in ours; nothing else differs
-10006d19	Light	read	which of the vectors' operators and constructors are inlined, and other registers; the same operations on the same fields, counted
-10007204	TransformToCamera	read	other registers and stack slots, two assignments of a point called instead of inlined; the same operations on the same fields, counted
-1000badd	ShowScene	read	the order of independent loads around two calls
-1000c195	DX7Screen::DX7Screen	read	a register instead of the constant 0
-1000c34a	~DX7Screen	read	this compiler copies the iterators it passes to erase
-1000c6f1	CreateSurface	read	the blocks for the back buffer's kinds of memory at other places
-1000cb74	EnumVideoModeCallback	read	the loop's end is compared as a signed address in ours and an unsigned one in the original: the same below 2 GB
-1000e22f	Copy16BitWithFilter	read	the original converts each channel to a float as it is read and ours when all are read; the same sums
+10002d9f	Draw(GEBitmap *, U32)	emulated	the same loads and stores of the texture coordinates, an argument pushed before them instead of among them
+10002fc5	Draw(GELine *, U32, U32)	emulated	the index and the array's start of an address in the other order, as in Draw(GEPoint)
+1000316c	Draw(GEPoint *, U32, U32)	emulated	other registers, the same instructions
+100033c0	Draw(GEText *, GESurface *)	read	the order of two loads for a sum, other registers and stack slots. In the emulator the same, but its inputs notice only 14 of 58 changes
+100035ff	Draw(GEText *, const GERectangle &, GESurface *)	read	a local is cleared one push later, other registers. In the emulator the same, but its inputs notice only 18 of 77 changes
+10003f5a	Draw3DLine	emulated	the original stores a parameter onto itself; two locals have each other's stack slots
+10004dcc	Draw(GETerrainMesh &, U32, bool)	read	which of the vectors' operators are inlined; the sums for the four corners drawn without a map are taken in another order; in the emulator the same calls, one sum for a corner, whose terms cancel, a rounding apart
+100057fb	DrawGridLines	emulated	the first end's height is found once in ours; the two tests of visibility are in the other order, and neither changes anything
+10005d04	DrawTerrainGrid	emulated	ours has the + 1 of a neighbouring point's index in the address, the original in a register
+10006137	DrawTerrainHighlight	read	as DrawTerrainGrid, for the tile's corners, and other registers. In the emulator the same, but its inputs notice only 69 of 213 changes
+10006a87	DrawWater	emulated	GetNumVisibleTileRows is called in the original and inlined in ours; nothing else differs
+10006d19	Light	emulated	which of the vectors' operators and constructors are inlined, and other registers; the same operations on the same fields, counted
+10007204	TransformToCamera	read	other registers and stack slots, two assignments of a point called instead of inlined; the same operations on the same fields, counted; in the emulator the same but for coordinates that are no numbers, or beyond 1e9
+1000badd	ShowScene	emulated	the order of independent loads around two calls
+1000c195	DX7Screen::DX7Screen	emulated	a register instead of the constant 0
+1000c34a	~DX7Screen	emulated	this compiler copies the iterators it passes to erase
+1000c6f1	CreateSurface	emulated	the blocks for the back buffer's kinds of memory at other places
+1000cb74	EnumVideoModeCallback	read	the loop's end is compared as a signed address in ours and an unsigned one in the original: the same below 2 GB. In the emulator the same, but its inputs notice only 1 of 23 changes
+1000e22f	Copy16BitWithFilter	read	the original converts each channel to a float as it is read and ours when all are read; the same sums; in the emulator the same but for weights beyond what a surface can give, where the sums overflow
 1000e6c0	Copy32BitWithFilter	read	as Copy16BitWithFilter
-1000eb50	DetachSurface	read	this compiler copies the iterators it passes to std::find and erase
+1000eb50	DetachSurface	emulated	this compiler copies the iterators it passes to std::find and erase
