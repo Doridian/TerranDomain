@@ -2500,14 +2500,22 @@
 004d17b3	EEGraphicObject::EEGraphicObject	match	
 004d1990	EEGraphicObject::`scalar deleting dtor'	match	
 004d19ac	EEGraphicObject::~EEGraphicObject	match	
+004d1ad4	EEGraphicObject::FUN_004d1ad4	equiv	
 004d1c66	EEGraphicObject::Create	match	
 004d1ec2	EEGraphicObject::DeleteAll	match	
 004d1f02	EEGraphicObject::FUN_004d1f02	match	
 004d1f6a	EEGraphicObject::FUN_004d1f6a	match	
 004d291f	EEGraphicObject::FUN_004d291f	match	
 004d2979	EEGraphicObject::FUN_004d2979	match	
+004d29bc	EEGraphicObject::FUN_004d29bc	equiv	
+004d2ed8	EEGraphicObject::FUN_004d2ed8	match	
+004d2f81	EEGraphicObject::FUN_004d2f81	equiv	
 004d33c5	EEGraphicObject::FUN_004d33c5	match	
 004d343b	EEGraphicObject::FUN_004d343b	match	
+004d386b	std::vector<Turret_004d3cca *, std::allocator<Turret_004d3cca *> >::push_back	match	
+004d3897	std::vector<EEOrbital *, std::allocator<EEOrbital *> >::push_back	match	
+004d38c3	std::vector<EEWheel *, std::allocator<EEWheel *> >::push_back	match	
+004d38ef	std::vector<PlayerColorMaterials_004d38ef *, std::allocator<PlayerColorMaterials_004d38ef *> >::push_back	match	
 004d3cad	EEOrbital::`scalar deleting dtor'	match	
 004d3e81	EEMusicObject::FUN_004d3e81	match	
 004d4022	EEMusicObject::EEMusicObject	match	
@@ -2608,13 +2616,107 @@
 004d7f8c	EEFWedge::EEFWedge	match	
 004d8079	EEFWedge::FUN_004d7235	equiv	
 004d84a2	EEAIAStarMachineBase::FUN_004a4380	match	
+004d84a5	EEEffect::FUN_004d84a5	match	
+004d84ab	EEEffect::FUN_004d84ab	match	
+004d8f29	EEEffect::`scalar deleting dtor'	match	
+004d8f45	EEEffect2D::FUN_004f9733	match	
+004d8f4a	EEEffect2D::`scalar deleting dtor'	match	
 004d95e3	EECalamity::FUN_004d95e3	match	
 004d9f94	EECalamity::FUN_004d9f94	match	
 004daa16	ModelPoints_00570597::FUN_004daa16	match	
 004dd727	EEWorld::FUN_004dd727	match	
 004f43a5	EEAEManager::Slot8	match	
+004f7e3a	EEEDamagedEffect::EEEDamagedEffect	match	
+004f7e80	EEEDamagedEffect::`scalar deleting dtor'	match	
+004f7e9c	EEEDamagedEffect::EEEDamagedEffect	match	
+004f7edb	EEEDamagedEffect::~EEEDamagedEffect	match	
+004f7efd	EEEDamagedEffect::FUN_004f8512	match	
+004f7f03	EEEDamagedEffect::FUN_004f8d38	match	
+004f7f9d	EEEDamagedEffect::FUN_004f97bc	match	
+004f8048	EEEDamagedEffect::Slot4c	match	
+004f8299	EEEffect::EEEffect	match	
+004f830b	EEEffect::~EEEffect	match	
+004f83a7	EEEffect::FUN_004f83a7	match	
+004f842f	EEEffect::FUN_004f842f	match	
+004f8464	EEEffect::FUN_004f8464	match	
+004f8512	EEEffect::FUN_004f8512	match	
+004f852a	EEEffect::FUN_004f852a	match	
+004f8827	EEEffect::FUN_004f8827	match	
+004f8b26	EEEffect::FUN_004f8b26	match	
+004f8b6c	EEEffect::FUN_004f8b6c	match	
+004f8bfb	EEEffect::FUN_004f8bfb	match	
+004f8c13	EEEffect::FUN_004f8c13	match	
+004f8c2b	EEEffect::FUN_004f8c2b	match	
+004f8c48	EEEffect::FUN_004f8c48	match	
+004f8c62	EEEffect::FUN_004f8c62	match	
+004f8c9c	EEEffect::FUN_004f8c9c	match	
+004f8ca7	EEEffect::FUN_004f8ca7	match	
+004f8cb7	EEEffect::FUN_004f8cb7	match	
+004f8cf8	EEEffect::FUN_004f8cf8	match	
+004f8d0b	EEEffect::FUN_004f8d0b	match	
+004f8d38	EEEffect::FUN_004f8d38	match	
+004f8dbc	EEEffect::FUN_004f8dbc	match	
+004f8dc6	EEEffect::FUN_004f8dc6	match	
+004f8dd9	EEEffect::FUN_004f8dd9	match	
+004f8e65	EEEffect::FUN_004f8e65	match	
+004f90d9	EEEffect::FUN_004f90d9	match	
+004f931c	EEEffect::FUN_004f931c	match	
+004f9569	EEEffect::FUN_004f9569	match	
+004f9658	EEEffect::FUN_004f9658	match	
+004f9716	EEEffect::FUN_004f9716	match	
+004f9733	EEEffect::FUN_004f9733	match	
+004f97bc	EEEffect::FUN_004f97bc	match	
+004f984d	EEEffect::FUN_004f984d	match	
+004f9927	EEEffect::FUN_004f9927	match	
+004f9a02	EEEffect::FUN_004f9a02	match	
+004f9a27	EEEffect::FUN_004f9a27	match	
+004f9a31	EEEffect::FUN_004f9a31	match	
+004f9aaa	EEEffect2D::~EEEffect2D	match	
+004f9b0d	EEEffect2D::FUN_004f8512	match	
+004f9dfe	EEEffect2D::FUN_004f9dfe	match	
+004fa08c	EEEffect2D::FUN_004f8b6c	match	
+004fa0e9	EEEffect2D::FUN_004fa0e9	match	
+004fa116	EEEffect2D::FUN_004fa116	match	
+004fa13b	EEEffect2D::FUN_004fa13b	match	
+004fa160	EEEffect2D::FUN_004f8d38	match	
+004fa265	EEEffect2D::FUN_004f97bc	match	
+004fa919	EEEffect3D::FUN_004f8512	match	
+004fabff	EEEffect3D::FUN_004f8b6c	match	
+004fac04	EEEffect3D::FUN_004fac04	match	
+004fac1c	EEEffect3D::FUN_004fac1c	match	
+004fac39	EEEffect3D::FUN_004fac39	match	
+004fac4c	EEEffect3D::FUN_004fac4c	match	
+004fac5f	EEEffect3D::FUN_004f8d38	match	
+004fac93	EEEffect3D::FUN_004f97bc	match	
+004fad0a	EEEffectManager::EEEffectManager	match	
+004fad67	EEEffectManager::`scalar deleting dtor'	match	
+004fad83	EEEffectManager::~EEEffectManager	match	
+004fadab	EEEffectManager::FUN_004fadab	match	
+004fbdba	EEEffectManager::FUN_004fbdba	match	
+004fbe3e	EEEffectManager::FUN_004fbe3e	match	
+004fbe75	EEEffectManager::FUN_004fbe75	match	
+004fbeb2	EEEffectManager::FUN_004fbeb2	match	
+004fbec4	EEEffectManager::RepairPointers	match	
+004fc7ce	EEEffectManager::FUN_004fc7ce	match	
+004fc803	EEEffectManager::Save	match	
+004fc92e	EEEffectManager::FUN_004fc92e	match	
+004fc94e	EEEffectManager::FUN_004fc94e	match	
+004fc9c7	EEEffectManager::FUN_004fc9c7	match	
 004fcad3	RTSUnit::FUN_004fcad3	match	
+004fcc13	EEGraphicalGoal::~EEGraphicalGoal	match	
+004fcc1a	EEGraphicalGoal::FUN_004fcc1a	match	
+004fcc29	EEGraphicalGoal::FUN_004fcc29	match	
+004fcccd	EEGraphicalGoalManager::EEGraphicalGoalManager	match	
+004fccfd	EEGraphicalGoalManager::`scalar deleting dtor'	match	
+004fcd19	EEGraphicalGoalManager::~EEGraphicalGoalManager	match	
+004fcd9c	EEGraphicalGoalManager::FUN_004fcd9c	match	
+004fcdf9	EEGraphicalGoalManager::FUN_004fcdf9	equiv	
+004fd659	EEGraphicalGoalManager::FUN_004fd659	match	
+004fd6c5	EEGraphicalGoalManager::FUN_004fd6c5	match	
 004fdff9	EEGoalQueueContainer::FUN_004fdff9	match	
+004fe020	EEGraphicalGoalManager::FUN_004fe020	match	
+004fe03c	EEGraphicalGoalManager::FUN_004fe03c	match	
+004febfc	EEGraphicalGoal::`scalar deleting dtor'	match	
 004fec6b	EEGraphics::EEGraphics	match	
 004fecf0	EEGraphics::`scalar deleting dtor'	match	
 004fed0c	EEGraphics::~EEGraphics	match	
@@ -2719,6 +2821,7 @@
 00509d0b	EEROUnits::FUN_00509d0b	match	
 00509e00	EEROUnits::FUN_00509e00	match	
 00509fdd	EEROUnits::FUN_00509fdd	match	
+0050a4a1	EEROUnits::FUN_0050a4a1	equiv	
 0050ac6d	EEROUnits::FUN_0050ac6d	match	
 0050ae59	EEROUnits::FUN_0050ae59	equiv	
 0050af9b	EEROUnits::FUN_0050af9b	match	
@@ -2728,6 +2831,8 @@
 0050b4ac	EEROUnits::FUN_0050b4ac	equiv	
 0050b9a4	EEROUnits::FUN_0050b9a4	equiv	
 0050bc0b	EEROUnits::FUN_0050bc0b	match	
+0050bd9d	EEROUnits::FUN_0050bd9d	equiv	
+0050c1a2	EEROUnits::FUN_0050c1a2	match	
 0050d90e	EEROUnits::FUN_00508390	match	
 0050dc3a	EEROUnits::FUN_0050dc3a	match	
 0050dcc0	EEROUnits::FUN_0050dcc0	match	
@@ -5435,7 +5540,7 @@
 00628d9e	RTSUnit::FUN_00628d9e	match	
 00628e06	RTSUnit::FUN_00628e06	match	
 00628e29	RTSUnit::FUN_00628e29	match	
-00628e89	EEUnitGoal::FUN_0060b3ee	match	
+00628e89	EEGraphicalGoalManager::FUN_00628e89	match	
 00628e8e	RTSUnit::FUN_00628e8e	match	
 00628f47	RTSUnit::FUN_00628f47	match	
 00628f9a	RTSUnit::FUN_00628f9a	match	

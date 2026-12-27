@@ -77,7 +77,7 @@ public:
     virtual void FUN_004f9927(const GETransformation &transformation);  // it's there now
     virtual void FUN_004f984d(const GE3DPoint &location);
     virtual S32 Slot4c() = 0;                       // what became of it in this tick; 7: it's over
-    virtual void FUN_004d84ab(U32, U32, U32, U32) {}
+    virtual void FUN_004d84ab(S32 left, S32 top, S32 right, S32 bottom) {}        // the ground there has changed
 
     // drops a reference; the last one gives it back to its pool
     void FUN_004fcad3()
