@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import fcompare
+import modules
 from fcompare import Coff, Exe, Function
 
 REL32, DIR32 = 0x14, 0x06
@@ -136,7 +137,11 @@ class Learner:
     # --- what an equivalent suggests
 
     def code(self, address: int) -> bytes:
-        return self.exe.read(address, self.exe.sizes[address])
+        size = self.exe.sizes.get(address)
+        if size is None:
+            raise SystemExit(f"learn: {address:08x} isn't in build/map/{modules.current().name}/functions.tsv, "
+                             f"which is older than config/: make analyze MOD={modules.current().name}")
+        return self.exe.read(address, size)
 
     def calls(self, address: int) -> list[int]:
         """What the original's function calls directly, in its order."""
