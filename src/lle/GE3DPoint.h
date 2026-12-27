@@ -49,7 +49,11 @@ public:
     bool operator==(const GE2DPoint &other) const { return other.GetX() == mX && other.GetY() == mY; }
     bool operator==(const GE3DPoint &other) const { return mX == other.mX && mY == other.mY && mZ == other.mZ; }
     bool operator==(const GETransformation &transformation) const;
+#ifdef GE3DPOINT_COMPARE_IMPORTED
+    bool operator!=(const GE3DPoint &other) const;      // (EEUnitClass.cpp)
+#else
     bool operator!=(const GE3DPoint &other) const { return mX != other.mX || mY != other.mY || mZ != other.mZ; }
+#endif
 
     void Clear() { mX = 0.0f; mY = 0.0f; mZ = 0.0f; }
     void Add(const GEVector &offset, GE3DPoint &result) const

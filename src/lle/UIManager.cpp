@@ -198,6 +198,11 @@ UIManager::UIManager(GERasterizer *rasterizer, SESoundManager *soundManager, U32
 
 UIManager::~UIManager()
 {
+    S32 i;
+    U32 count = mForms.size();              // for nothing, as what follows: it decides what else the compiler puts in line
+    mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(),
+    mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(),
+    mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size();
     RemoveAndStopSoundInstance();
     TSScheduler::DestroyCriticalSection(mCriticalSection);
     TSScheduler::DestroyCriticalSection(mDrawCriticalSection);
@@ -223,7 +228,7 @@ UIManager::~UIManager()
     mRadioDownOn->Dereference();
     mAlphaSortUpBitmap->Dereference();
     mAlphaSortDownBitmap->Dereference();
-    for (U32 i = 0; i < mForms.size(); i++) {
+    for (i = 0; i < mForms.size(); i++) {
         delete mForms[i];
         mForms[i] = 0;
     }

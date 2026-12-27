@@ -101,9 +101,10 @@ SESoundManager::SESoundManager(FSPath *inPath, SEMixer *inMixer, U32 inCategoryC
 
 SESoundManager::~SESoundManager()
 {
-    std::map<U32, SESMInstanceNode *>::iterator paused;
     U32 i;
+    std::map<U32, SESMInstanceNode *>::iterator paused;
 
+    mPausedInstances.size(), mPausedInstances.size();       // for nothing: it decides what else the compiler puts in line
     mScavengerThreadExitEvent->Set();
     mScavengerThreadFinishedEvent->Wait(INFINITE);
     TSScheduler::DestroyThread(mScavengerThread);
@@ -794,58 +795,65 @@ inline U32 AtMost(U32 value, U32 limit)
 U32 SESoundManager::Load(const UString &name, U32 category, U32 maxInstances)
 {
     SampleEntry entry;
+    std::vector<SESMInstanceNode *> *instances;
     UString filename(name);
+    FSFileSpec *file;
+    mSamples.size(), mSamples.size();       // for nothing, as in the destructor
+    file = 0;
     U32 result = -1;
-    FSFileSpec *file = 0;
     SESMInstanceNode *node;
 
     mLock->Enter();
-    if (category < mCategoryCount && maxInstances > 0 && mPath->FindFile(filename, file) == keseOK) {
-        std::vector<SESMInstanceNode *> *instances = 0;
-        for (result = 0; result < mSampleCount; result++) {
-            if (mSamples[result].mName == name) {
-                instances = mSamples[result].mInstances;
-                break;
-            }
-        }
-        if (instances == 0)
-            instances = new std::vector<SESMInstanceNode *>;
-        maxInstances = AtMost(maxInstances, mChannelCount);
-        if (instances->size() < maxInstances) {
-            for (U32 i = instances->size(); i < maxInstances; i++) {
-                node = GetNewSoundInstance();
-                node->mCategory = category;
-                node->mChannel = kSENoChannel;
-                node->mInstanceID = -1;
-                node->mSampleID = result;
-                node->mMaxInstances = maxInstances;
-                if (i != 0) {
-                    node->mSample = 0;
-                    mMixer->DuplicateSample(*(*instances)[0]->mSample, node->mSample);
-                } else {
-                    node->mSample = new SESample;
-                    node->mSample->LoadWaveData(file);
+    if (category < mCategoryCount) {
+        if (maxInstances > 0) {
+            if (mPath->FindFile(filename, file) == keseOK) {
+                instances = 0;
+                for (result = 0; result < mSampleCount; result++) {
+                    if (mSamples[result].mName == name) {
+                        instances = mSamples[result].mInstances;
+                        break;
+                    }
                 }
-                instances->push_back(node);
+                if (instances == 0)
+                    instances = new std::vector<SESMInstanceNode *>;
+                maxInstances = AtMost(maxInstances, mChannelCount);
+                if (instances->size() < maxInstances) {
+                    for (U32 i = instances->size(); i < maxInstances; i++) {
+                        node = GetNewSoundInstance();
+                        node->mCategory = category;
+                        node->mChannel = kSENoChannel;
+                        node->mInstanceID = -1;
+                        node->mSampleID = result;
+                        node->mMaxInstances = maxInstances;
+                        if (i != 0) {
+                            node->mSample = 0;
+                            mMixer->DuplicateSample(*(*instances)[0]->mSample, node->mSample);
+                        } else {
+                            node->mSample = new SESample;
+                            node->mSample->LoadWaveData(file);
+                        }
+                        instances->push_back(node);
+                    }
+                }
+                if (result == mSampleCount) {
+                    entry.mName = name;
+                    entry.mInstances = instances;
+                    entry.mLoadCount = 1;
+                    mSamples.push_back(entry);
+                } else {
+                    mSamples.begin()[result].mInstances = instances;
+                    mSamples[result].mLoadCount++;
+                }
+                mSampleCount = mSamples.size();
+                if (mCategories[category] == 0) {
+                    mCategories[category] = new Category;
+                    mCategories[category]->mMaxInstances = 0;
+                    mCategories[category]->mInstanceCount = 0;
+                    mCategories[category]->mPriority = -1;
+                }
+                delete file;
             }
         }
-        if (result == mSampleCount) {
-            entry.mName = name;
-            entry.mInstances = instances;
-            entry.mLoadCount = 1;
-            mSamples.push_back(entry);
-        } else {
-            mSamples[result].mInstances = instances;
-            mSamples[result].mLoadCount++;
-        }
-        mSampleCount = mSamples.size();
-        if (mCategories[category] == 0) {
-            mCategories[category] = new Category;
-            mCategories[category]->mMaxInstances = 0;
-            mCategories[category]->mInstanceCount = 0;
-            mCategories[category]->mPriority = -1;
-        }
-        delete file;
     }
     mLock->Leave();
     return result;
@@ -1455,6 +1463,7 @@ S32 SESoundManager::SetVolume2(SESMInstanceNode *instance, float volume)
 S32 SESoundManager::Stop(U32 instanceID, bool atEnd)
 {
     U32 index = 0;
+    mPausedInstances.size(), mPausedInstances.size(), mPausedInstances.size();      // for nothing, as in the destructor
     if (instanceID != -1) {
         mLock->Enter();
         SESMInstanceNode *node = GetPlayingInstance(instanceID, &index);

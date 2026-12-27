@@ -26,12 +26,9 @@
 10057ca3	SECD::SetVolume	read	which of the two blocks that load an error code (1 and 10) has the shared pop: one jump the other way round
 1005914f	SEConductor::UnloadScore	read	ours keeps the result in memory from the start, the original in edi, set to 3 where the loop ends without a match or the id is -1; the same instructions otherwise
 10059d8f	SEScore::CreateSecondaryScores	read	one instruction: the first result is compared with a register that holds 0 in the original (cmp eax,ebx), with itself in ours (test eax,eax)
-1005a1eb	SESoundManager::~SESoundManager	read	the same calls in the same order; the compiler inlined other members of the vector's iterator in the queue's loop
-1005b223	SESoundManager::Load	read	one [] of the samples' vector is inlined whole in the original, in ours its iterator's + is called; the rest is the same
 1005b92f	SESoundManager::ReplaceCategoryInstance	read	where the instance's own sample loops, ours sets the result to -1 and tests it, the original goes where that leads
 1005ba83	SESoundManager::Scavenger	read	the same calls in the same order; the compiler inlined other members of the vectors' iterators, so the temporaries are in other places
 1005c43c	SESoundManager::SetMaxChannels	read	the vector's [] in the loop that clears the channels is inlined whole in ours, in the original its iterator's + is called
-1005ca1d	SESoundManager::Stop	read	the same calls in the same order; two [] of the channels' vector call its begin in the original, ours inlines it
 1005ccfa	SESoundManager::Unload	read	the same calls in the same order; the compiler inlined other members of the vectors' iterators
 1005e7fa	TMInitialize	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): the counter's flag is always cleared, the code behind it is still there
 1005e868	TMPoll::TMPoll	tested	patched after compiling, ours does the same by a constant (docs/DECOMPILING.md): a jump past the performance counter's branch, and nops
@@ -101,7 +98,6 @@
 1007c1af	UITextLabel::CopyData	tested	the two registers of one address are swapped
 1007c4ec	UITextLabel::DrawTextA	tested	registers and stack places
 100769a4	UIManager::UIManager	read	registers and stack places; the original calls the deque of events' constructor, ours has it inline. Followed through all 21 pictures: each gets the same texture and coordinates
-100774d8	UIManager::~UIManager	read	the original has the vector's second operator[] inline, ours calls the iterator's operator+
 1007946c	UIRadioButton::UIRadioButton	read	the original calls GE2DPoint's constructor for the second corner, ours has it inline
 1001457f	UIListBox<UWideString>::CopyData	emulated	one store of a zero is an instruction earlier
 10014891	UIListBox<UWideString>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline
