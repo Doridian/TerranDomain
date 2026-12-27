@@ -230,6 +230,19 @@ above; 40 at most if the goal's kind can't be entered, and 3 for a computer
 player's citizen that asked the same within 4 s. So such a citizen gets a stump
 of a way, or none, whether or not one exists.
 
+The search itself (004a505e, `EEAIAStarGraphMachine`) goes as the tiles' does, with less around it:
+
+- A subsector's neighbours are looked at from the last to the first (004a5807), and the cheapest node is taken
+  from one list that is kept in order. One with the id -1 is never left.
+- A step to a node that is open or closed already counts only if it's cheaper (004a5fd0); a closed node is then
+  thrown away and a new one opened.
+- **No way, or the limit** (0041e318): the goal counts as reached in part (`mIsPartial`), and the way ends elsewhere
+  (004a5f68). Of the open nodes the one nearest to the goal is found, and of the closed ones, both by Manhattan
+  distance between squares. Of these two the one with the smaller *total* (cost so far and estimate) is taken, not the
+  nearer one (004a6380; the tiles' 004a6339 does the same). Without any node it's the start alone.
+- A search that isn't done when its turn is over keeps its lists and goes on in a later tick; 004a505e starts one
+  only if none is running.
+
 ### Who changes the costs
 
 A search of the graph can be given an object that decides its two questions in place of the goal: what a step costs
@@ -382,7 +395,8 @@ don't look at tiles.
   looks at the wrong tiles (BUGS.md), so only the four straight ones count.
 - **In a box** (004a189c, 004a1e11, 004a24e1): the same search, in one turn, with at most 200 nodes.
 - **None found, or the limit**: the visited node nearest to the goal, by
-  Manhattan distance, and the path to it (004a5d16, 004a60ca). The unit isn't
+  Manhattan distance, and the path to it (004a5d16, 004a60ca): the nearest open or the nearest
+  closed one, whichever has the smaller total (004a6339), so not always the nearest of all. The unit isn't
   told that its path is a partial one; it walks there, and asks again.
 
 **Seen**: a unit sent into a closed ring of houses walked to the ring, asked

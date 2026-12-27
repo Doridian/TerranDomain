@@ -47,6 +47,7 @@ public:
         return (UMAbs(from.GetX() - to.GetX()) + UMAbs(from.GetY() - to.GetY())) * 10;
     }
 
+    static S32 GetEstimate(S32 x, S32 y, S32 toX, S32 toY) { return (UMAbs(x - toX) + UMAbs(y - toY)) * 10; }     // (our name)
     bool IsTurnOver(S32 steps) const { return mStepsPerTurn != -1 && steps >= mStepsPerTurn; }      // (our name)
     bool IsOverLimit(S32 steps) const { return mLimit != -1 && steps >= mLimit; }                   // (our name)
 

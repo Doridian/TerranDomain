@@ -39,10 +39,6 @@
 ?CopyNodes@?$tree@KU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@AAEPAUNode@12@PAU312@0@Z	004fea4b	the pair's copy constructor is a call in the original, inline in ours
 ?FUN_00411b87@?$RTSRegionTable@PAVEEComplexUnit@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	-	inline in the original
 ?FUN_00411b87@?$RTSRegionTable@U?$pair@KJ@std@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	00411b87	the four quotients go through a rectangle on the stack in ours
-?FUN_004a578b@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAE_NXZ	004a578b	registers. The tests of the path manager run it
-?FUN_004a5807@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAEXXZ	004a5807	registers: the counter of the neighbours is on the stack in ours. The tests of the path manager run it
-?FUN_004a5f68@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAE_NXZ	004a5f68	registers. The tests of the path manager run it
-?FUN_004a5fd0@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAEXPAUEEAIAStarGraphNode@@PAVEEAIPathSubSector@@@Z	004a5fd0	the storage's lookups of a node among the open and the closed ones are calls in the original, inline in ours, and with it the registers. The tests of the path manager run it
 ?FUN_005f284f@?$UMemoryPoolChunk@VEEComplexUnit@@@@QBEXAAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	005f284f	the second loop's operator[] calls the iterator's operator+ in the original, is inline in ours
 ?FUN_005f82b4@?$U2DRectangle@J@@QBE?AV?$U2DPoint@J@@ABV2@@Z	005f82b4	the corners' constructors, inline and called, and with them registers and stack slots; the same corners in the same order. The test of 005f70a3 runs it
 ?FUN_00625c84@?$RTSRegion@PAVEEComplexUnit@@@@QAEXABQAVEEComplexUnit@@@Z	00625c84	find is inline in the original, called in ours

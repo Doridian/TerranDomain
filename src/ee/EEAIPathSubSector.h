@@ -39,6 +39,7 @@ public:
     }
     void AddNeighbour(EEAIPathSubSector *other) { mNeighbours.push_back(other); }       // (our name)
     U32 FUN_004a65a9() const { return mNeighbours.size(); }
+    EEAIPathSubSector *GetNeighbour(U32 i) const { return mNeighbours[i]; }             // (our name)
     void FUN_0042ec8b(const std::vector<U2DPoint<S32> > &tiles);    // these are its tiles
     U16 GetID() const { return mID; }           // (our name)
     void FUN_0042c2d5() { mCenter = mTiles.ComputeCenterPoint(true); }     // finds mCenter
