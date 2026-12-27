@@ -1215,8 +1215,10 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
                              && EEWorld::DAT_00918300.mOptions.mField_3fc > 0
                          ? (const char *)DAT_00913ab8
                          : "";
-            UString sounds("Sounds\\");
-            FUN_00534d85(sounds + folder + UString(mSound), 0x31, &sample, &instance, false);
+            {
+                UString sounds("Sounds\\");
+                FUN_00534d85(sounds + folder + UString(mSound), 0x31, &sample, &instance, false);
+            }
             if (instance != -1)
                 gSoundManager->RegisterOneShotSound(sample, instance);
             break;
