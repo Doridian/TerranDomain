@@ -15,7 +15,7 @@ class EEE2DVelocityParticle : public EEE2DSmokePlume {
 public:
     EEE2DVelocityParticle(const GE3DLine &path, EEGraphicEffect *effect);
     EEE2DVelocityParticle() : EEE2DSmokePlume(kEffectVelocityParticle) {}      // to be loaded
-    virtual ~EEE2DVelocityParticle();
+    virtual ~EEE2DVelocityParticle() {}
     virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();

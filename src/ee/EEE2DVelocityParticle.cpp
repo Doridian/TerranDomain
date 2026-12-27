@@ -28,10 +28,6 @@ EEE2DVelocityParticle::EEE2DVelocityParticle(const GE3DLine &path, EEGraphicEffe
     mVelocity = path.GetDirection();
 }
 
-EEE2DVelocityParticle::~EEE2DVelocityParticle()
-{
-}
-
 S32 EEE2DVelocityParticle::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
 {
     EEE2DSmokePlume::FUN_004f8d38(major, minor, file);

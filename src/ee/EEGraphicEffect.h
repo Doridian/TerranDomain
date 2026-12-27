@@ -59,7 +59,10 @@ public:
     float GetField_d0() const { return mField_d0; }
     float GetField_d4() const { return mField_d4; }
     float GetField_d8() const { return mField_d8; }
+    EEGraphicEffect *GetField_9c() const { return mField_9c.mEffect; }
+    EEGraphicEffect *GetField_a0() const { return mField_a0.mEffect; }
     U32 GetField_84() const { return mField_84; }
+    U32 GetField_88() const { return mField_88; }
     U32 GetField_8c() const { return mField_8c; }
     S32 GetField_90() const { return mField_90; }
     // of its graphic, if it has one of its own (our names)

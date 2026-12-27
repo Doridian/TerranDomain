@@ -12,7 +12,7 @@ class RTSTile;
 
 class EEEffect3D : public EEEffect {
 public:
-    EEEffect3D(EEUnit *unit, EEGraphicEffect *effect, U32 kind, bool keepsUnit) : EEEffect(unit, effect, kind, keepsUnit) {}
+    EEEffect3D(EEUnit *unit, EEGraphicEffect *effect, U32 kind, bool keepsUnit) : EEEffect(unit, effect, kind, keepsUnit), mRadius(0.0f) {}
     EEEffect3D(U32 kind) : EEEffect(kind, false) {}
     virtual ~EEEffect3D() {}
     virtual S32 FUN_004f8512(List *lists);          // whether the camera sees it

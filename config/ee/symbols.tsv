@@ -667,6 +667,22 @@
 004e0a69	func	??0EEE2DVortex@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004e0fdb	func	??0EEE2DWaterRipple@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what makes one with the class's vtable, at a place
 004e1081	func	??0EEE2DWaterRipple@@QAE@ABVGETransformation@@PAVEEGraphicEffect@@@Z	what makes one with it, at a transformation
+004e1bc7	func	??0EEE3DAdditivePass@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
+004e1c4b	func	??0EEE3DAdditivePass@@QAE@XZ	what 004fbf64 makes with it, to be loaded
+004e20d4	func	??0EEE3DBlastWave@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with the class's vtable, at a unit
+004e213e	func	??0EEE3DBlastWave@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with it, at a place
+004e30a3	func	??0EEE3DDamageSmoke@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
+004e30dd	func	??0EEE3DDamageSmoke@@QAE@XZ	what 004fbf64 makes with it, to be loaded
+004ea68d	func	??0EEE3DMultiEffect@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with the class's vtable, at a place
+004ea6e9	func	??0EEE3DMultiEffect@@QAE@ABVGE3DLine@@PAVEEGraphicEffect@@K@Z	what 004fbb82 makes with it: a place and a velocity
+004ea745	func	??0EEE3DMultiEffect@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with it, at a unit
+004ef26f	func	??0EEE3DShield@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
+004ef2cf	func	??0EEE3DShield@@QAE@XZ	what 004fbf64 makes with it, to be loaded
+004ef9c8	func	??0EEE3DSmokeGenerator@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with the class's vtable, at a place
+004efa59	func	??0EEE3DSmokeGenerator@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with it, at a unit
+004efa93	func	??0EEE3DSmokeGenerator@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
+004f7aa0	func	??0EEE3DWaterSplash@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what 004fb842 makes with the class's vtable, at a place
+004f7b2b	func	??0EEE3DWaterSplash@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004f7e3a	func	??0EEEDamagedEffect@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores its vtable 0082c108; new in EEEffectManager::FUN_004fae07
 004f7e9c	func	??0EEEDamagedEffect@@QAE@XZ	stores its vtable 0082c108; new in EEEffectManager::Load
 004fa160	func	?FUN_004f8d38@EEEffect2D@@UAEJKKPAVFSFile@@@Z	slot 14 of its vtable 0082ace8

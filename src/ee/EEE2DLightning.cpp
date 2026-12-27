@@ -97,6 +97,7 @@ S32 EEE2DLightning::Slot30()
 
 S32 EEE2DLightning::Slot18()
 {
+    mPictures.size(), mPictures.size();
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
     U32 screen = DAT_00919428;
     GEModel *model = mModel;
@@ -126,9 +127,7 @@ S32 EEE2DLightning::Slot18()
 
         FUN_0050fb71(point, fog, left);
         DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
-        transformation.SetX(point.GetX());
-        transformation.SetY(point.GetY());
-        transformation.SetZ(point.GetZ());
+        transformation.SetPosition(point);
         model->SetGraphicsPostModelTransform(transformation);
         model->SetGraphicsScale(size);
         model->PrepareTransforms();

@@ -19,6 +19,7 @@ class EEEffect;
 class EEGraphicEffect;
 class EEComplexUnit;
 class EEUnit;
+class GE3DLine;
 class GE3DPoint;
 class GETransformation;
 
@@ -45,7 +46,7 @@ public:
     S32 FUN_004fbd2a(const std::vector<U2DPoint<S32> > &tiles, EEGraphicEffect *effect, U32 *id);      // on some tiles
     S32 FUN_004fbb11(const GETransformation &location, EEGraphicEffect *effect, U32 *id);
     S32 FUN_004fbc68(const GE3DPoint &from, const GE3DPoint &to, EEGraphicEffect *effect, U32 *id);    // from place to place
-    S32 FUN_004fbb82(const std::vector<U2DPoint<S32> > &tiles, EEGraphicEffect *effect, U32 *id);
+    S32 FUN_004fbb82(const GE3DLine &line, EEGraphicEffect *effect, U32 *id);   // from a place, with a velocity
 
 private:
     void FUN_004fadab(EEEffect *effect, bool isNew);    // adds one, with a new number or its own

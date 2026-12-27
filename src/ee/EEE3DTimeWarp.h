@@ -1,0 +1,35 @@
+// EEE3DTimeWarp: as an EEE3DTeleport, for a unit that goes to another time. It starts two effects at the unit that move
+// along. "Empire Earth\\Graphics Thread\\".
+#ifndef EE_EEE3DTIMEWARP_H
+#define EE_EEE3DTIMEWARP_H
+
+#include "../common/StaticAssert.h"
+#include "../common/Types.h"
+#include "EEEffect3D.h"
+
+class EEE3DTimeWarp : public EEEffect3D {
+public:
+    EEE3DTimeWarp(EEUnit *unit, EEGraphicEffect *effect, U32 kind);
+    virtual ~EEE3DTimeWarp();
+    virtual S32 Slot08() { return keseOK; }
+    virtual S32 Slot10();
+    virtual S32 Slot14() { return keseOK; }
+    virtual S32 Slot18() { return keseOK; }
+    virtual S32 FUN_004f8512(List *lists);
+    virtual void Slot2c() {}
+    virtual S32 Slot30();
+    virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);
+    virtual S32 FUN_004f9733();
+    virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
+    virtual S32 Slot4c();
+
+private:
+    GE3DPoint mDrawnLocation;                       // 74 as the last tick left it, for the graphics thread
+    EEGraphicObject * mGraphic;                     // 80 referenced
+    float mTime;                                    // 84 since it began, in ms
+    float mDrawnTime;                               // 88
+};
+
+ASSERT_SIZE(EEE3DTimeWarp, 0x8c);
+
+#endif

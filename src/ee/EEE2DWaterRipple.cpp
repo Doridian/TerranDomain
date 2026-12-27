@@ -127,7 +127,9 @@ S32 EEE2DWaterRipple::Slot4c()
 {
     S32 result = keseOK;
 
-    mAge += gPhysicsThread->GetUnknown8c() * 1000.0f / mEffect->GetField_8c();
+    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
+
+    mAge += tick / mEffect->GetField_8c();
     if (mAge <= 1.0f) {
         mTransformation.SetZ(0.0f);
 
