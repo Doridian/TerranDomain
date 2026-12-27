@@ -111,7 +111,7 @@ is up. It splits it at every `-` and `/`, and each switch at every `"`:
 | `loadgame "name.ees"` | loads `Data/Saved Games/name.ees` and goes straight into it. Tried |
 | `hostgame "a" "b"` | hosts a multiplayer game with these two strings (ee:005227e4) |
 | `joinbyip "a" "b"` | joins one (ee:0052290d) |
-| `update_saved_games` | loads all saved games and scenarios, saves them again as `UPDATED` and their name, and ends the game; logs to `saved game conversion.log` (ee:005221dc). It deletes each old file even when that failed. Tried: the original converts a game; with the hook's DLL loaded it crashes as it loads one, also with all of our functions off (the heap is damaged by then; the cause isn't known) |
+| `update_saved_games` | loads all saved games and scenarios, saves them again as `UPDATED` and their name, and ends the game; logs to `saved game conversion.log` (ee:005221dc). It deletes each old file even when that failed. Tried: the original converts a game; with the hook's DLL loaded it crashes as it loads one, also with every one of our functions off, in all modules (it faults as it frees memory; the cause isn't known) |
 
 `hostgame` and `joinbyip` end at the lobby of the servers that are gone, in the original too (`hostgame` compared). Because of the splitting, a name can't
 contain `-` or `/`, and the quotes must arrive as they are: Wine escapes them in
