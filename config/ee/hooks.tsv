@@ -442,6 +442,39 @@
 0040f90a	EESETSETSetFavoriteUnit::FUN_0057e86d	match	
 0040f94d	EESETSETSetFavoriteUnit::FUN_0057e8a6	match	
 0040fa80	EESETSETSetFavoriteUnit::FUN_0057e942	match	
+0040ff2a	-	match	
+004101d9	EEUIEMSFormUpdate::ProcessPolledEvent	match	
+0041021a	EEUIEMSJoinGame::ProcessEvent	match	
+00410377	EEUIEMSHostGame::ProcessEvent	match	
+00410477	EEUIEMSJoinByIP::ProcessEvent	match	
+004105a0	EEUIEMSPlaySierra::ProcessEvent	match	
+00410707	-	match	
+0041076f	-	match	
+0041078b	-	match	
+004107aa	-	match	
+004108b1	-	match	
+00410914	EEUIEMSJoinGame::`scalar deleting dtor'	match	
+0041093f	EEUIEMSMainMenu::ProcessEvent	match	
+00410952	EEUIEMSShowIP::ProcessEvent	match	
+004109b3	EEUIEMSCreateAccount::ProcessEvent	match	
+00410a49	EEUIEWNCUAOpenScreen::`scalar deleting dtor'	match	
+00410a74	EEUIEMSCloseMultiplayerScreen::ProcessEvent	match	
+00410b98	EEUIEMSEmailMeMyPassword::ProcessEvent	match	
+00410be3	-	match	
+00410c0f	-	match	
+00410fe0	-	match	
+00410ffc	EEUIEMSStartGame::EEUIEMSStartGame	match	
+00411038	EEUIEMSStartGame::`scalar deleting dtor'	match	
+00411054	EEUIEMSStartGame::~EEUIEMSStartGame	match	
+0041107b	EEUIEMSFormUpdate::`scalar deleting dtor'	match	
+0041109e	EEUIEMSHostGame::`scalar deleting dtor'	match	
+004110c9	EEUIEMSJoinByIP::`scalar deleting dtor'	match	
+004110f4	EEUIEMSPlaySierra::`scalar deleting dtor'	match	
+0041111f	EEUIEMSMainMenu::`scalar deleting dtor'	match	
+0041114a	EEUIEMSShowIP::`scalar deleting dtor'	match	
+00411175	EEUIEMSCreateAccount::`scalar deleting dtor'	match	
+004111a0	EEUIEMSCloseMultiplayerScreen::`scalar deleting dtor'	match	
+004111cb	EEUIEMSEmailMeMyPassword::`scalar deleting dtor'	match	
 004111f6	-	match	
 00411220	-	match	
 00411242	-	match	
@@ -3610,15 +3643,20 @@
 004a533d	-	match	
 004a53b0	-	match	
 004a5428	-	match	
+004a578b	-	match	
+004a5807	-	match	
 004a5936	-	match	
 004a59c4	-	match	
 004a5d16	-	match	
 004a5e13	-	match	
 004a5ef5	-	match	
+004a5f68	-	match	
+004a5fd0	-	match	
 004a60ca	-	match	
 004a61de	-	match	
 004a62c3	-	match	
 004a6339	-	match	
+004a6380	-	match	
 004a63c7	-	match	
 004a6426	-	match	
 004a644b	-	match	
@@ -3629,6 +3667,8 @@
 004a6523	EEAIAStarGraphMachineBase::EEAIAStarGraphMachineBase	match	
 004a6553	-	match	
 004a6558	EEAIAStarGraphMachineBase::`scalar deleting dtor'	match	
+004a6575	-	match	
+004a658f	-	match	
 004a65a9	-	match	
 004a65bc	-	match	
 004a65e4	-	match	
@@ -8283,7 +8323,7 @@
 0059f00e	EESEAPaintMoutains::EESEAPaintMoutains	match	
 0059f038	EESEAPaintMoutains::`scalar deleting dtor'	match	
 0059f087	-	match	
-0059f0a0	-	equiv	
+0059f0a0	-	match	
 0059f272	-	match	
 0059f2b8	EESEEHideUI::ProcessEvent	match	
 0059f351	-	match	

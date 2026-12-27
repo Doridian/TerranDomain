@@ -2,12 +2,16 @@
 
 #include "../lle/UIEditBox.h"
 #include "../lle/UResourceFile.h"
+#include "EEWorld.h"
 #include "EmpireEarth.h"
 
 #include <mbctype.h>
 #include <mbstring.h>
 #include <stdlib.h>
 #include <string.h>
+
+// Less is inline in the original than in ours (docs/GAMECODE.md)
+#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
 
 S32 EESEEFindText::ProcessEvent(UIForm *, UIEntity *entity)
 {
@@ -20,11 +24,13 @@ S32 EESEEFindText::ProcessEvent(UIForm *, UIEntity *entity)
     text.CopyString(((UIEditBox *)entity)->GetText(0), 3);
     if (text == mark) {
         text = "";
-        const unsigned char *at = _mbsninc((const unsigned char *)((UIEditBox *)entity)->GetText(0), 3);
+        const unsigned char *at = (const unsigned char *)((UIEditBox *)entity)->GetText(0);
+        at = _mbsninc(at, 3);
+        LESS_INLINING; LESS_INLINING; LESS_INLINING;
         while (line < count) {
             if (_mbsnbcmp(at, (const unsigned char *)"", 1) != 0) {
                 if (_ismbcdigit((char)*at)) {
-                    char digit[4];
+                    char digit[3];
 
                     _mbsncpy((unsigned char *)digit, at, 1);
                     char *end = (char *)_mbsinc((unsigned char *)digit);
@@ -44,7 +50,7 @@ S32 EESEEFindText::ProcessEvent(UIForm *, UIEntity *entity)
                 line++;
                 if (line >= count)
                     break;
-                at = (const unsigned char *)((UIEditBox *)entity)->GetLine(line);
+                at = (const unsigned char *)((UIEditBox *)entity)->GetText(line);
             }
         }
         if (number.GetLength() > 0) {

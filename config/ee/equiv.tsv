@@ -875,7 +875,6 @@
 0059c5bb	EEUIFSETerrain::FUN_0058bf37	emulated	the original calls GetCurrentSelection and vector's begin where ours has them inline
 0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	emulated	one store and an addition have changed places
 0059d5fb	UIListBox<EESEUITTData>::CopyData	emulated	one store of a zero is an instruction earlier
-0059f0a0	EESEEFindText::ProcessEvent	emulated	the original has the zero in edi and calls GetText through the import table, ours has it in a register
 005d2a97	FUN_005d2a97	tested	floats: the original keeps the top and the bottom on the x87 stack after they are stored, ours stores and pops them; and the operands of an index
 00646e90	UIListBox<EESEUITTData>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline (as in lle)
 00648ec1	UIListBox<EESEUITTData>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU (as in lle)
