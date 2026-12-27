@@ -753,13 +753,18 @@
 004d711a	func	??_GEEWorldTable@@UAEPAXI@Z	slot 0 of its vtable 0082ab14: the deleting destructor VC6 makes
 004d8391	func	??0EEE2DCircularMarchingIcons@@QAE@XZ	what 004fbf64 makes with the class's vtable, to be loaded
 004d83c1	func	??0EEE2DCircularMarchingIcons@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with it, at a unit
+004d84f1	func	??0EEE2DExhaustTrail@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004d8557	func	??0EEE2DExhaustTrail@@QAE@XZ	what 004fbf64 makes with it, to load it
+004d8fa0	func	??0EEE2DExplosion@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004d8fe6	func	??0EEE2DExplosion@@QAE@XZ	what 004fbf64 makes with it, to load it
+004d966b	func	??0EEE2DFire@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004d96b1	func	??0EEE2DFire@@QAE@XZ	what 004fbf64 makes with it, to load it
+004d9ff9	func	??0EEE2DFireTrail@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004da066	func	??0EEE2DFireTrail@@QAE@XZ	what 004fbf64 makes with it, to load it
 004da371	func	??0EEE2DImpact@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with the class's vtable, at a unit
 004da3e3	func	??0EEE2DImpact@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with it, at a place
 004da447	func	??0EEE2DImpact@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
+004dacf2	func	??0EEE2DLightGlow@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@_N@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004dad49	func	??0EEE2DLightGlow@@QAE@XZ	what 004fbf64 makes with it, to load it
 004dbb79	func	??0EEE2DLightning@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
 004dbbc3	func	??0EEE2DLightning@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what 004fb842 makes with it, at a place
@@ -772,7 +777,9 @@
 004dd705	func	?FUN_004dd705@EEGroup@@QAE_NK@Z	004dd406 calls it with a player's selection and a unit class; 14 is the counts' map
 004dd740	func	??0EEE2DMuzzleFlash@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
 004dd77a	func	??0EEE2DMuzzleFlash@@QAE@XZ	what 004fbf64 makes with it, to be loaded
+004de914	func	??0EEE2DPlasmaPulse@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004de96d	func	??0EEE2DPlasmaPulse@@QAE@XZ	what 004fbf64 makes with it, to load it
+004dee34	func	??0EEE2DPulseWave@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004dee8d	func	??0EEE2DPulseWave@@QAE@XZ	what 004fbf64 makes with it, to load it
 004df320	func	??0EEE2DShockwave@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
 004df370	func	??0EEE2DShockwave@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what 004fb842 makes with it, at a place
@@ -790,6 +797,7 @@
 004e0fdb	func	??0EEE2DWaterRipple@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what makes one with the class's vtable, at a place
 004e105c	func	??0EEE2DWaterRipple@@QAE@XZ	what 004fbf64 makes with it, to load it
 004e1081	func	??0EEE2DWaterRipple@@QAE@ABVGETransformation@@PAVEEGraphicEffect@@@Z	what makes one with it, at a transformation
+004e13cc	func	??0EEE2DWinterBreath@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004e1626	func	??0EEE2DWinterBreath@@QAE@XZ	what 004fbf64 makes with it, to load it
 004e1bc7	func	??0EEE3DAdditivePass@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
 004e1c4b	func	??0EEE3DAdditivePass@@QAE@XZ	what 004fbf64 makes with it, to be loaded
@@ -814,6 +822,7 @@
 004e87c4	func	??0EEE3DIcon@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
 004e921c	func	??0EEE3DLinearProjectile@@QAE@ABVGE3DPoint@@0PAVEEGraphicEffect@@@Z	what 004fbd2a makes with the class's vtable, from a place to another
 004e938b	func	??0EEE3DLinearProjectile@@QAE@XZ	what 004fbf64 makes with it, to load it
+004e99e2	func	??0EEE3DMarchingLine@@QAE@ABVGE3DPoint@@0PAVEEGraphicEffect@@@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004e9ad9	func	??0EEE3DMarchingLine@@QAE@XZ	what 004fbf64 makes with it, to load it
 004ea51e	func	?FUN_004ea51e@?$U2DPoint@J@@QBEXABV1@MAAV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@@Z	called by 004e9d09 with a U2DPoint<S32> as this
 004ea68d	func	??0EEE3DMultiEffect@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with the class's vtable, at a place
@@ -841,7 +850,9 @@
 004f13e6	func	??0EEE3DSnowFlake@@QAE@ABVGE3DPoint@@MM@Z	what 004efdce makes with the class's vtable
 004f1499	func	??0EEE3DStorm@@QAE@KABV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@PAVEEGraphicEffect@@@Z	what the constructors of EEE3DRain and EEE3DSnow call
 004f1562	func	??0EEE3DStorm@@QAE@K@Z	the same, to load one
+004f1e10	func	??0EEE3DTeleport@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004f1f7d	func	??0EEE3DTeleport@@QAE@K@Z	what 004fbf64 makes with it, to load it
+004f233c	func	??0EEE3DTimeWarp@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	stores the class's vtable (classes.tsv); the class has a second constructor, without arguments
 004f24af	func	??0EEE3DTimeWarp@@QAE@K@Z	what 004fbf64 makes with it, to load it
 004f27e3	func	??0EEE3DTracerBeam@@QAE@PAVEEUnit@@0PAVEEGraphicEffect@@K@Z	what 004fb4df makes with the class's vtable, from unit to unit
 004f2878	func	??0EEE3DTracerBeam@@QAE@PAVEEUnit@@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb6d4 makes with it, to a place

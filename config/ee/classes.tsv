@@ -433,33 +433,33 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 0082abfc	EEFStaggeredLine	0	3	-	0	EEFLine	0x74	004d7f39	004d7f81	004d7f65	-	size: new at 004d7d60
 0082ac0c	EEFWedge	0	3	-	0,2	EEFormation	-	004d7f8c	-	004d7e79	-	-
 0082ac1c	EEE2DCircularMarchingIcons	0	26	-	21	EEE2DMarchingIcons	0xa0	004d8391,004d83c1	-	004d83a5	-	size: new at 004fb01c
-0082ac88	EEE2DExhaustTrail	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x60	004d84f1	004d8573	004d853b	-	size: new at 004faf4e
+0082ac88	EEE2DExhaustTrail	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x60	004d84f1,004d8557	004d8573	004d853b	-	size: new at 004faf4e
 0082ace8	EEEffect2D	0	21	-	0,9-10,14-16	EEEffect	-	004d8e6d,004d8ec1	004f9aaa	004d8f4a	-	returns: 004d8e6d
 0082ad40	EEEffect	0	21	1-20	0	UReferenceCounter	-	004f8299	004f830b	004d8f29	-	returns: 004f8299
-0082ad9c	EEE2DExplosion	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x58	004d8fa0	004d9006	004d8fca	-	size: new at 004fae53
-0082adf4	EEE2DFire	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x5c	004d966b	004d96d1	004d9695	-	size: new at 004fae73
-0082ae4c	EEE2DFireTrail	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x70	004d9ff9	004da091	004da04a	-	size: new at 004faf6e
+0082ad9c	EEE2DExplosion	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x58	004d8fa0,004d8fe6	004d9006	004d8fca	-	size: new at 004fae53
+0082adf4	EEE2DFire	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x5c	004d966b,004d96b1	004d96d1	004d9695	-	size: new at 004fae73
+0082ae4c	EEE2DFireTrail	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x70	004d9ff9,004da066	004da091	004da04a	-	size: new at 004faf6e
 0082aea8	EEE2DImpact	0	22	21	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x84	004da371,004da3e3,004da447	004da48c	004da3c7	-	size: new at 004faecc
-0082af04	EEE2DLightGlow	0	22	21	0,2,4-6,9,11-12,14-16,19	EEEffect2D	0x6c	004dacf2	004dad7d	004dad2d	-	size: new at 004fafc1
-0082af64	EEE2DLightning	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x68	004dbb79,004dbbc3	004dbc1a	004dbba7	-	size: new at 004fafe4
-0082afbc	EEE2DLinearProjectile	0	21	-	0,2,4-6,9,11-12,14-16,19	EEEffect2D	0x94	004dc137,004dc446	004dc6d1	004dc42a	GE3DLine@0x54	size: new at 004fb59d
+0082af04	EEE2DLightGlow	0	22	21	0,2,4-6,9,11-12,14-16,19	EEEffect2D	0x6c	004dacf2,004dad49	004dad7d	004dad2d	-	size: new at 004fafc1
+0082af64	EEE2DLightning	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x68	004dbb79,004dbbc3,004dbbfa	004dbc1a	004dbba7	-	size: new at 004fafe4
+0082afbc	EEE2DLinearProjectile	0	21	-	0,2,4-6,9,11-12,14-16,19	EEEffect2D	0x94	004dc137,004dc446,004dc69d	004dc6d1	004dc42a	GE3DLine@0x54	size: new at 004fb59d
 0082b014	EEE2DMarchingIcons	0	26	21-25	0,6,9,11-12,14-16,19	EEEffect2D	-	004dccba,004dcd34	004dce0d	004d83a5	-	returns: 004dcd34
 0082b088	EEE2DMuzzleFlash	0	22	-	0,6,9,12,14,16,19	EEE2DImpact	0x84	004dd740,004dd77a	004dd78e	004dd75e	-	size: new at 004faeab
 0082b0e4	UMemoryPool<EEE2DParticle>	0	1	0	-	-	-	004de44f	-	004de8af	-	returns: 004de44f
 0082b0ec	EEE2DParticle	0	21	-	0,2,4-6,9-14,16,19	EEEffect2D	0x8c	004dd9c8	004dda17	004de7db	-	size: new at 004de616
-0082b148	EEE2DPlasmaPulse	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x74	004de914	004de99c	004de951	-	size: new at 004fafa3
-0082b1a0	EEE2DPulseWave	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x70	004dee34	004deea9	004dee71	-	size: new at 004fb2de
-0082b1f8	EEE2DShockwave	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x60	004df320,004df370	004df3c9	004df354	-	size: new at 004faf30
-0082b254	EEE2DSmokeMuzzleBlast	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x7c	004df853,004dfb0d	004dfd33	004dfaf1	-	size: new at 004fb67a
+0082b148	EEE2DPlasmaPulse	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x74	004de914,004de96d	004de99c	004de951	-	size: new at 004fafa3
+0082b1a0	EEE2DPulseWave	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x70	004dee34,004dee8d	004deea9	004dee71	-	size: new at 004fb2de
+0082b1f8	EEE2DShockwave	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x60	004df320,004df370,004df3ad	004df3c9	004df354	-	size: new at 004faf30
+0082b254	EEE2DSmokeMuzzleBlast	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x7c	004df853,004dfb0d,004dfcf9	004dfd33	004dfaf1	-	size: new at 004fb67a
 0082b2b8	EEE2DSmokePlume	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x80	004e0197,004e0282	004e02c0	004e0266	-	size: new at 004fb8a1
 0082b310	EEE2DSquareMarchingIcons	0	26	-	0,21	EEE2DMarchingIcons	0xa0	004e0564,004e0594	004e05cf	004e0578	-	size: new at 004fb052
 0082b38c	EEE2DVelocityParticle	0	21	-	0,14,16,19	EEE2DSmokePlume	0x8c	004e07ea,004fcb06	-	004e0984	-	size: new at 004fbc23
 0082b3e4	EEE2DVortex	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0xb4	004e09e9,004e0a69	004e0ab7	004e0a4d	-	size: new at 004fbaa0
-0082b43c	EEE2DWaterRipple	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0xa0	004e0fdb,004e1081	004e10dd	004e1040	GETransformation@0x54	size: new at 004fb9d8
-0082b498	EEE2DWinterBreath	0	22	21	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x8c	004e13cc	004e1660	004e160a	-	size: new at 004fb645
+0082b43c	EEE2DWaterRipple	0	21	-	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0xa0	004e0fdb,004e105c,004e1081	004e10dd	004e1040	GETransformation@0x54	size: new at 004fb9d8
+0082b498	EEE2DWinterBreath	0	22	21	0,2,4-6,9,11-12,14,16,19	EEEffect2D	0x8c	004e13cc,004e1626	004e1660	004e160a	-	size: new at 004fb645
 0082b4fc	EEE3DAdditivePass	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0xcc	004e1bc7,004e1c4b	004e1c68	004e1c2f	GETransformation@0x30,GETransformation@0x74	size: new at 004fb120
 0082b558	EEEffect3D	0	22	21	0,9-10,14-16	EEEffect	-	004e2034	-	004e206f	GETransformation@0x30	unsure: 004efaab
-0082b5b4	EEE3DBlastWave	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0x84	004e20d4,004e213e	004e21df	004e2122	GETransformation@0x30	size: new at 004fb0b0
+0082b5b4	EEE3DBlastWave	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0x84	004e20d4,004e213e,004e21c7	004e21df	004e2122	GETransformation@0x30	size: new at 004fb0b0
 0082b614	EEE3DCommandConfirmation	0	21	-	0,2,4-6,9,11-12,14-16,19	EEEffect2D	0x8c	004e26be,004e2731	004e27c0	004e2715	-	size: new at 004fb3b3
 0082b670	EEE3DDamageSmoke	0	23	-	0,19	EEE3DSmokeGenerator	0x7c	004e30a3,004e30dd	004e30f1	004e30c1	-	size: new at 004fb240
 0082b6d0	EEE3DDestructionSmoke	0	23	-	12,14,16,22	EEE3DSmokeGenerator	0x80	004e33ca	-	004efa3d	-	size: new at 004fb1c2
@@ -470,12 +470,12 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 0082b8b0	EEE3DHurricane	0	23	22	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xc8	004e7cb5,004e7d4d	004e7da6	004e7d31	GETransformation@0x30	size: new at 004fb156
 0082b914	EEE3DIcon	0	23	22	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x10c	004e8704,004e87c4	004e8825	004e87a8	GETransformation@0x30,GETransformation@0xa4	size: new at 004fb073
 0082b974	EEE3DLinearProjectile	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xcc	004e921c,004e938b	004e93e5	004e936f	GETransformation@0x30,GE3DLine@0x94	size: new at 004fbcc1
-0082b9d4	EEE3DMarchingLine	0	24	22-23	0,4,6,8-12,14-19	EEEffect3D	0xd4	004e99e2	004e9b7c	004e99c6	GETransformation@0x30	size: new at 004fbca2
+0082b9d4	EEE3DMarchingLine	0	24	22-23	0,4,6,8-12,14-19	EEEffect3D	0xd4	004e99e2,004e9ad9	004e9b7c	004e99c6	GETransformation@0x30	size: new at 004fbca2
 0082ba38	EEE3DMultiEffect	0	22	-	0,9,11-12,19	EEEffect3D	0x74	004ea68d,004ea6e9,004ea745	-	004efa3d	GETransformation@0x30	size: new at 004fb364
 0082ba94	EEE3DNuclearExplosion	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x90	004ea7f0,004ea84b	004ea85f	004ea82f	GETransformation@0x30	size: new at 004fb1e3
 0082baf0	UMemoryPool<EEE3DParticle>	0	1	0	-	-	-	004ebcf8	-	004ec158	-	returns: 004ebcf8
 0082baf8	EEE3DParticle	0	22	-	0,2,4-6,9-14,16,19	EEEffect3D	0xb4	004eb061	004eb0ae	004ec084	-	size: new at 004ebebf
-0082bb54	EEE3DParticleEmitter	0	23	22	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0x94	004ec221,004ec2cc,004ec36d	004ec4d3	004ec2b0	GETransformation@0x30	size: new at 004fb38f
+0082bb54	EEE3DParticleEmitter	0	23	22	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0x94	004ec221,004ec2cc,004ec36d,004ec497	004ec4d3	004ec2b0	GETransformation@0x30	size: new at 004fb38f
 0082bbb4	EEE3DPulseCannonBall	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0xc4	004ece70,004ed19e	004ed1eb	004ed182	GETransformation@0x30,GE3DLine@0x74	size: new at 004fb740
 0082bc30	EEE3DRain	0	31	26-30	0,6,9,11-12,14-16,19,25	EEE3DStorm	0xf0	004ed7de,004ed887	004ed8ea	004ed86b	-	size: new at 004fbd72
 0082bcb0	EEE3DShield	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xa4	004ef26f,004ef2cf	004ef2f2	004ef2b3	GETransformation@0x30	size: new at 004fb403
@@ -483,9 +483,9 @@ vtable	class	offset	slots	new	overrides	bases	size	ctors	dtors	deleting	parts	ev
 0082bd8c	EEE3DSnow	0	28	26-27	0,6,9,11-12,14-16,19,25	EEE3DStorm	0xdc	004efc8c,004efd30	004efda6	004efd14	-	size: new at 004fbd55
 0082be00	EEE3DSnowFlake	0	1	0	-	-	-	004f11ed,004f13e6	-	-	-	returns: 004f11ed,004f13e6
 0082be08	EEE3DStorm	0	26	22-25	0,14-16	EEEffect3D	-	004f1499,004f1562	004f15e8	004f1546	GETransformation@0x30	-
-0082be74	EEE3DTeleport	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x8c	004f1e10	004f1fa4	004f1f61	GETransformation@0x30	size: new at 004fb322
-0082bed0	EEE3DTimeWarp	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x8c	004f233c	004f24d6	004f2493	GETransformation@0x30	size: new at 004fb41d
-0082bf2c	EEE3DTracerBeam	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0xac	004f27e3,004f2878	004f292f	004f285c	GETransformation@0x30	size: new at 004fb55b
+0082be74	EEE3DTeleport	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x8c	004f1e10,004f1f7d	004f1fa4	004f1f61	GETransformation@0x30	size: new at 004fb322
+0082bed0	EEE3DTimeWarp	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0x8c	004f233c,004f24af	004f24d6	004f2493	GETransformation@0x30	size: new at 004fb41d
+0082bf2c	EEE3DTracerBeam	0	22	-	0,2,4-6,8-9,11-12,14-16,19	EEEffect3D	0xac	004f27e3,004f2878,004f2906	004f292f	004f285c	GETransformation@0x30	size: new at 004fb55b
 0082bf88	EEE3DTracers	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xb4	004f35a8,004f3994	004f39e1	004f3978	GETransformation@0x30,GE3DLine@0x74	size: new at 004fb61a
 0082bfe4	EEE3DVirus	0	22	-	0,2,4-6,9,11-12,14,16,19	EEEffect3D	0xc8	004f3de5,004f3e7d	004f3ed6	004f3e61	GETransformation@0x30	size: new at 004fb448
 0082c048	EEE3DVolcano	0	22	-	0,2,4-6,9,11-12,14-16,19	EEEffect3D	0xc8	004f4744,004f489b	004f4905	004f487f	GETransformation@0x30	size: new at 004fb965
