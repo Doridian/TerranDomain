@@ -166,6 +166,9 @@ protected:
 #endif
 
 #ifndef PORT
+#ifndef LLE_BUILD
+extern                                          // it's lle's: no bodies of it in ee
+#endif
 template class LLE_API UIListBox<UWideString>;
 #endif
 

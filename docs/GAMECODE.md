@@ -526,8 +526,31 @@ and 0059a9c4-0059f722) and `Scenario Editor Actions` (005955c3-0059a9c4).
 (`EEUIFSEMap`), the elevation (`EEUIFSEElevation`), the terrain (`EEUIFSETerrain`), the units
 (`EESEUnit`), the players (`EESEPlayerScreen`), and the triggers (`EESETriggerScreen`), and there is one
 for the instructions (`EESEInstructions`). Those of the terrain, the elevation and the units each have a
-control that covers the view and takes the mouse. Written: the form, the buttons and the page for
-the elevation.
+control that covers the view and takes the mouse. Written: the form, the buttons and the pages of the map, the
+elevation, the terrain and, but for its constructor, the units.
+
+**The map's page** shows the controls of one of three kinds of map: empty, random, or random with the number
+that is typed in (`EESEACreateRandomMap`; without one it shows the number it took). The empty one can have an
+elevation map, a `.dat` in `Data\Scenarios\Elevation Maps`; the game comes with none.
+
+**The terrain's page** has two tools: one paints the ground that is chosen in the list and what grows on it,
+the other clears units away. A ground has a set of colours to go with it, which the second list changes. Choosing
+a ground loads it, in the thread below, and lets go of the last.
+
+**The units' page.** A click on a class loads it, and its ghost follows the mouse:
+
+| | |
+|---|---|
+| left button | puts the ghost down, and the next is there; without a ghost it selects |
+| drag, left | a rectangle: selects what is in it |
+| double click on a unit | picks it up; the next click puts it down |
+| right button | drops the ghost; on a unit, deletes it |
+| drag, right | turns what is selected towards the mouse |
+| comma, full stop; the arrow | turns the ghost and what is selected, by the button of the mouse to one side or the other |
+| Delete, Shift+Delete | deletes the first that is selected, or all |
+
+A wall is two clicks, its ends; a gate goes onto a wall. Units that are aboard the selected one are in a list, with
+a button to take one out.
 
 **What changes the world is an action** (`EESEA*`), posted to the interface's thread like the main
 game's: deleting, moving, placing and turning units, walls and gates, painting, a new map, saving.

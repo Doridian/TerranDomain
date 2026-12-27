@@ -614,6 +614,7 @@
 0059a4c3	func	??4EEPlacedWall@@QAEAAU0@ABU0@@Z	the instance that  calls
 0059a519	func	?copy@std@@YA?AV?$vector_iterator@UEEPlacedWall@@PAU1@AAU1@@1@V21@00@Z	the instance that  calls
 0059a5c9	func	??0EEPlacedWall@@QAE@XZ	the instance that  calls
+0059e1bc	func	?size@?$vector@UEESEUITTData@@V?$allocator@UEESEUITTData@@@std@@@std@@QBEIXZ	what vector::size does, for 28 bytes: the lines of the terrain list; called by its members (0059e033)
 0059f087	func	??0?$deque@UEEPaintBox@@V?$allocator@UEEPaintBox@@@std@@@std@@QAE@XZ	called for the member at c of the new EESEAPaintTerrain in 005955fe, and writes what an empty deque has; the same code as std::deque<EEComplexUnit *, std::allocator<EEComplexUnit *> >::deque, which the linker folds
 0059f4b8	func	?ProcessEvent@EESEESaveScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEESaveScenario (RTTI), in the slot of this function's in its base class
 0059f4ec	func	?ProcessEvent@EESEETestScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEETestScenario (RTTI), in the slot of this function's in its base class

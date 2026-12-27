@@ -83,8 +83,10 @@ NATIVE = {
     "memcpy": "56578b7c240c8b7424108b4c2414fcf3a48b44240c5f5ec3",
     "memset": "578b7c24088a44240c8b4c2410fcf3aa8b4424085fc3",
     # small ones of lle's that are inline in some functions and imported in others: a colour's
-    # assignment, and a rectangle of a point, a width and a height (src/lle/GEColor.h, GERectangle.h)
+    # assignment, a point of two numbers, and a rectangle of a point, a width and a height
+    # (src/lle/GEColor.h, GE2DPoint.h, GERectangle.h)
     "??4GEColor@@QAEAAV0@ABV0@@Z": "8b442404 8b10 8911 8b5004 895104 8b5008 895108 8bc1 c20400".replace(" ", ""),
+    "??0GE2DPoint@@QAE@MM@Z": "8b442404 8901 8b442408 894104 8bc1 c20800".replace(" ", ""),
     "??0GERectangle@@QAE@ABVGE2DPoint@@MM@Z": "8b442404 8b10 895104 8b5004 89510c d9442408 d9e8 dee9 d84104 d95908"
                                               "d944240c d9e8 dee9 d8410c d919 8bc1 c20c00".replace(" ", ""),
 }
@@ -363,6 +365,8 @@ class World:
         self.fake: dict[str, int] = {}
         self.fake_names: dict[int, str] = {}
         self.mangled: dict[int, str] = {}
+        self.dlls: dict[str | None, tuple[Any, dict[str, int]]] = {}
+        self.folded: dict[int, int] = {}        # where lle has a function: its address here
         self.load_original()
         self.uc.mem_map(OURS, 0x1000000)
         self.uc.mem_map(SCRATCH, 0x10000)
@@ -390,7 +394,6 @@ class World:
             if n.startswith("?"):
                 self.mangled.setdefault(a, n)
         self.popped: dict[int, int | None] = {}
-        self.dlls: dict[str | None, tuple[Any, dict[str, int]]] = {}
         self.ours_as_loaded = b""
         self.bodies: dict[int, Body] = {}
         self.callees: dict[str, Callee] = {}
@@ -421,10 +424,22 @@ class World:
 
     def import_address(self, name: str) -> int:
         if name not in self.fake:
+            # functions of lle's with the same code are one there: the linker folded them
+            exports = self.exports_of(None)[1] if name.startswith("?") and MOD.name != "lle" else {}
             a = IMPORTS + 0x100 * len(self.fake)
-            self.fake[name] = a
-            self.fake_names[a] = name
+            self.fake[name] = a = self.folded.setdefault(exports[name], a) if name in exports else a
+            self.fake_names.setdefault(a, name)
         return self.fake[name]
+
+    def exports_of(self, dll: str | None) -> tuple[Any, dict[str, int]]:
+        """A DLL (None: lle) and where its exports are."""
+        if dll not in self.dlls:
+            import pefile
+            path = MOD.path.parent / dll if dll else modules.load()["lle"].path
+            pe: Any = pefile.PE(str(path), fast_load=True)
+            pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
+            self.dlls[dll] = pe, {e.name.decode(): e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
+        return self.dlls[dll]
 
     def is_data(self, a: int) -> bool:
         return any(lo <= a < hi for lo, hi in self.data) and a not in self.slots
@@ -476,13 +491,7 @@ class World:
                 code = NATIVE[n]
                 return int(code[-4:-2], 16) if code[-6:-4] == "c2" else 0
             for dll in ("sxlrt233.dll", None):
-                if dll not in self.dlls:
-                    import pefile
-                    path = MOD.path.parent / dll if dll else modules.load()["lle"].path
-                    pe: Any = pefile.PE(str(path), fast_load=True)
-                    pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
-                    self.dlls[dll] = pe, {e.name.decode(): e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
-                pe, exports = self.dlls[dll]
+                pe, exports = self.exports_of(dll)
                 if n in exports:
                     rva = exports[n]
                     return self.first_ret(lambda at, k: pe.get_data(at, k), rva)

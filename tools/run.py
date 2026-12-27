@@ -99,7 +99,7 @@ class State(TypedDict, total=False):
     xvfb: int | None
     network: int        # the process that holds the private network
     game: int           # the game's Wine process
-    synced: list[int]   # the game's resolution when the cursor was last found
+    synced: list[int] | None    # the game's resolution when the cursor was last found
 
 
 # an ALSA with one device, which swallows everything
@@ -471,6 +471,8 @@ def cmd_drag(args: argparse.Namespace) -> None:
         time.sleep(0.05)
     time.sleep(0.2)
     xdotool("mouseup", args.button)
+    # with the left button the game keeps its cursor in the view and lets it lag behind (ee:00510e5d)
+    STATE.write_text(json.dumps({**load_state(), "synced": None}))
 
 
 def cmd_stop(args: argparse.Namespace) -> None:

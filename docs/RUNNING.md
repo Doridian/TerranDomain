@@ -59,12 +59,17 @@ To start in a saved game without the menus, see the switches below:
 **The cursor.** The game reads the mouse through DirectInput as motion. It
 moves its cursor by `motion * (width / 640 * sensitivity + 1/16) * 4 / least`,
 where `least` is the smallest motion it has seen so far, from 100 down
-(ee:00510e5d; the 640 is measured, the rest is the code). `run.py` sets the
-sensitivity that brings the factor nearest to 1, makes a 1-pixel motion first,
-and takes both the pointer and the cursor into a corner. From then on a pixel
-of the screenshot is a pixel for `move`. The game puts its cursor in the middle
-when a game starts or loads, so the first `move` or `click` after that needs
-`--sync`. Edge scrolling is set to its slowest, so that this hardly moves the
+(ee:00510e5d; `width` is that of the area the cursor may be in, 640 is measured,
+the rest is the code). `run.py` sets the sensitivity that makes the factor 1 at
+the scenario editor's 800x600 and 1.21 at 1024x768: with less than 1 the cursor
+wouldn't reach the edges, where Wine stops the pointer. It makes a 1-pixel
+motion first, takes both the pointer and the cursor into a corner, and allows
+for the factor. From then on a pixel of the screenshot is a pixel for `move`. It
+does that again when the resolution has changed. The game puts its cursor in the
+middle when a game starts or loads, so the first `move` or `click` after that
+needs `--sync`. `drag X Y X2 Y2` holds a button on the way. While the game draws
+a selection's rectangle, the cursor may only be in the view, so it's slower and
+stays behind; `run.py` finds it again before the next move. Edge scrolling is set to its slowest, so that this hardly moves the
 map; the arrow keys and the minimap still work.
 
 ## The registry
@@ -82,7 +87,7 @@ leaves the others as the game last saved them:
 | `Game Window Width`, `Game Window Height` | 1024, 768 | the menus' size, which is fixed (ee:00538b41). The default is 800x600 |
 | `Game Bit Depth`, `Texture Bit Depth` | 32 | default 16 |
 | `Wait for VSync` | 0 | |
-| `Mouse Sensitivity`, `Side Scroll Speed` | 12, 0 | see above; whole percents |
+| `Mouse Sensitivity`, `Side Scroll Speed` | 15, 0 | see above; whole percents |
 
 GOG's installer script sets the same key's install path, renderer, 32 bits,
 1920x1080, `Take JPG Screenshots` and `UseCandidateWindow`, plus keys the

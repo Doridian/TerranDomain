@@ -631,3 +631,14 @@
 0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
 0064c023	EEUIFileComboBox::FUN_0064c023	emulated	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
 0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions
+0059acd1	EESEUITerrainTypeLB::DrawPolygons	emulated	the screen's number has the loop counter's place on the stack
+0059b092	EESEUITerrainTypeLB::DrawTextA	emulated	registers: the original clears the high half of a line's offset and then adds only the low one, as a signed integer; ours says so with a cast, and has other registers for it
+0059b234	EEUIFSETerrainPaint::FUN_0059428d	emulated	the original reads the page's address twice, ours keeps where it is; two registers are swapped
+0059b350	EEUIETerrainColorChange::ProcessEvent	emulated	the original calls GetCurrentSelection, vector's begin and its iterator's +; ours has them inline
+0059b56b	EEUIETerrainTypeChange::ProcessEvent	emulated	the original calls GetCurrentSelection, ours has it inline
+0059c5bb	EEUIFSETerrain::FUN_0058bf37	emulated	the original calls GetCurrentSelection and vector's begin where ours has them inline
+0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	emulated	one store and an addition have changed places
+0059d5fb	UIListBox<EESEUITTData>::CopyData	emulated	one store of a zero is an instruction earlier
+00646e90	UIListBox<EESEUITTData>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline (as in lle)
+00648ec1	UIListBox<EESEUITTData>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU (as in lle)
+00649012	UIListBox<EESEUITTData>::MouseMove	emulated	the original takes the scroll bar into esi before it passes the point on, ours into ecx after (as in lle)

@@ -3700,6 +3700,12 @@
 00586f92	EESEUIBuildGate::FUN_0063fb2d	match	
 00586fcc	EESEUIBuildWall::FUN_0063fdb4	match	
 00586fe5	EESEUIBuildWall::FUN_0063fb2d	match	
+0058702b	EESEUICCommandUnits::EESEUICCommandUnits	match	
+00587076	EESEUICCommandUnits::`scalar deleting dtor'	match	
+00587092	EESEUICCommandUnits::~EESEUICCommandUnits	match	
+005870b0	EESEUICCommandUnits::MouseMove	match	
+005870e0	EESEUICCommandUnits::MouseRButtonUp	match	
+00587146	EESEUICCommandUnits::FUN_00641c7f	match	
 00589864	EEUIFScenarioEditor::FUN_00589864	match	
 005898c7	EEUIFSELBUnitList::EEUIFSELBUnitList	match	
 00589963	EEUIFSELBUnitList::`scalar deleting dtor'	match	
@@ -3976,6 +3982,60 @@
 0059a968	EESEATechTree::FUN_0040164c	match	
 0059a99d	EESEATestScenario::EESEATestScenario	match	
 0059a9b1	EESEATestScenario::FUN_0040164c	match	
+0059a9c4	EESEUITerrainColorLB::DrawPolygons	match	
+0059abe2	EESEUITerrainTypeLB::CopyData	match	
+0059acd1	EESEUITerrainTypeLB::DrawPolygons	equiv	
+0059b04f	EESEUITerrainTypeLB::FUN_0059b04f	match	
+0059b092	EESEUITerrainTypeLB::DrawTextA	equiv	
+0059b19b	EEUIFSETRBPaintType::Check	match	
+0059b234	EEUIFSETerrainPaint::FUN_0059428d	equiv	
+0059b350	EEUIETerrainColorChange::ProcessEvent	equiv	
+0059b56b	EEUIETerrainTypeChange::ProcessEvent	equiv	
+0059b710	EEUIFSETerrain::EEUIFSETerrain	match	
+0059c1b1	EESEUITerrainColorLB::CopyData	match	
+0059c1c2	EESEUITerrainColorLB::`scalar deleting dtor'	match	
+0059c1e4	EESEUITerrainTypeLB::EESEUITerrainTypeLB	match	
+0059c285	EESEUITerrainTypeLB::`scalar deleting dtor'	match	
+0059c2a1	EESEUITerrainTypeLB::~EESEUITerrainTypeLB	match	
+0059c31f	EEUIFSETRBPaintType::EEUIFSETRBPaintType	match	
+0059c3aa	EEUIFSETRBPaintType::`scalar deleting dtor'	match	
+0059c3cd	EEUIFSETerrainPaint::`scalar deleting dtor'	match	
+0059c3ef	EEUIETerrainColorChange::`scalar deleting dtor'	match	
+0059c41a	EEUIETerrainTypeChange::`scalar deleting dtor'	match	
+0059c445	EEUIFSETerrain::`scalar deleting dtor'	match	
+0059c47e	EEUIFSETerrain::~EEUIFSETerrain	match	
+0059c509	EEUIFSETerrain::FUN_0058bd25	match	
+0059c58d	EEUIFSETerrain::FUN_0058b9f4	match	
+0059c5bb	EEUIFSETerrain::FUN_0058bf37	equiv	
+0059c894	EEUIFSETerrain::FUN_0059c894	match	
+0059c905	EEUIFSETerrain::FUN_0058c4f1	match	
+0059ccc8	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::AppendLine	match	
+0059ccee	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::AppendStringArray	match	
+0059cd3a	UIListBox<EESEUITTData>::ChangeSelectionIndex	match	
+0059cdf2	UIListBox<EESEUITTData>::ClearSelection	match	
+0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	equiv	
+0059d052	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::DeleteAllEntries	match	
+0059d083	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::DeleteLine	match	
+0059d111	UIListBox<EESEUITTData>::DrawTextA	match	
+0059d159	UIListBox<EESEUITTData>::ButtonUp	match	
+0059d165	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::GetNumLines	match	
+0059d17e	UIListBox<EESEUITTData>::MouseLButtonDoublePressed	match	
+0059d24a	UIListBox<EESEUITTData>::TabbedFrom	match	
+0059d272	UIListBox<EESEUITTData>::UIListBox<EESEUITTData>	match	
+0059d4ec	UIListBox<EESEUITTData>::~UIListBox<EESEUITTData>	match	
+0059d580	UIListBox<EESEUITTData>::AppendLine	match	
+0059d5a6	UIListBox<EESEUITTData>::AppendStringArray	match	
+0059d5fb	UIListBox<EESEUITTData>::CopyData	equiv	
+0059d86d	UIListBox<EESEUITTData>::DeleteAllEntries	match	
+0059d89e	UIListBox<EESEUITTData>::DeleteLine	match	
+0059d969	UIListBox<EESEUITTData>::GetNumLines	match	
+0059d985	UIListBox<EESEUITTData>::MouseLButtonDown	match	
+0059da20	UIListBox<EESEUITTData>::MouseLButtonUp	match	
+0059db1d	UIListBox<EESEUITTData>::ProcessDown	match	
+0059db87	UIListBox<EESEUITTData>::ProcessHome	match	
+0059dbef	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::`scalar deleting dtor'	match	
+0059dc0b	UIListBox<EESEUITTData>::`scalar deleting dtor'	match	
+0059e1bc	std::vector<EESEUITTData, std::allocator<EESEUITTData> >::size	match	
 0059f00e	EESEAPaintMoutains::EESEAPaintMoutains	match	
 0059f038	EESEAPaintMoutains::`scalar deleting dtor'	match	
 0059f087	std::deque<EEPaintBox, std::allocator<EEPaintBox> >::deque<EEPaintBox, std::allocator<EEPaintBox> >	match	
@@ -5810,6 +5870,15 @@
 0064378e	EEUICSelectUnits::MouseMove	match	
 00643852	EEUICSelectUnits::FUN_00643852	match	
 00645b13	UIListBox<EEUICWNGBLine>::GetLineCount	match	
+00645b2c	UIListBox<EESEUITTData>::ProcessUp	match	
+00646e90	UIListBox<EESEUITTData>::DrawPolygons	equiv	
+006470ae	UIListBox<EESEUITTData>::MouseWheelTurned	match	
+006470cc	UIListBox<EESEUITTData>::UpdateKeyboard	match	
+006471cd	UIListBox<EESEUITTData>::ButtonDown	match	
+00647284	UIListBox<EESEUITTData>::ProcessEnd	match	
+00648ec1	UIListBox<EESEUITTData>::SetLocation	equiv	
+00649012	UIListBox<EESEUITTData>::MouseMove	equiv	
+006490e8	UIListBox<EESEUITTData>::TabbedTo	match	
 00649862	EEUIEMGCancelUIMode::ProcessEvent	match	
 006499d2	EEUIEMGEndScenarioDialog::ProcessEvent	match	
 006499e0	EEUIEMGDisplayStatistics::ProcessEvent	match	
