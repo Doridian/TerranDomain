@@ -523,6 +523,10 @@ static bool install()
 
 extern "C" BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID)
 {
+    // the game's end, which would be missing from the counts. A thread that ended while
+    // it wrote them keeps the lock: then these are left out
+    if (reason == DLL_PROCESS_DETACH && g_callsLock.OwningThread == NULL)
+        write_counts();
     if (reason != DLL_PROCESS_ATTACH)
         return TRUE;
     g_self = self;

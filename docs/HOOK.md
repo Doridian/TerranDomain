@@ -198,7 +198,7 @@ itself; the last before the end is the crash.
 ## Counting calls
 
 `--calls FILE` sends each jump through a stub that counts it, and writes the
-counts every two seconds: address, count, name. A function with 0 there hasn't
+counts every two seconds and as the game ends: address, count, name. A function with 0 there hasn't
 been tested by the run.
 
 ## The probe
