@@ -60,15 +60,22 @@ def timed(*command: str, module: str = "ee") -> Callable[[], float]:
     return step
 
 
+def unchanged_hook() -> float:
+    build = timed(*PY, "tools/hook.py", "build")
+    build()             # the step before this one has compiled a file anew
+    return build()
+
+
 # name, limit in seconds, what it does, and what a slow one has meant
 STEPS: list[tuple[str, float, Callable[[], float], str]] = [
     ("Wine from nothing", 3, cold_wine, "Wine starts devices (serial ports) or a desktop: WINEDLLOVERRIDES in tools/vc6.sh"),
     ("one file compiled and compared", 2, timed(*PY, "tools/match.py", "EETown"),
      "Wine is started anew for each compiler, or something reads all of the module"),
-    ("the hook, nothing changed", 4, timed(*PY, "tools/hook.py", "build"),
+    ("the hook, nothing changed", 1, unchanged_hook,
      "it is linked although what it's made from is the same (build/hook/made.json)"),
     ("the hook, linked again", 6, timed(*PY, "tools/hook.py", "build", "--again"),
-     "what is kept in build/facts isn't found again, or a step looks through a list for each symbol, or the linker gets objects and not a library"),
+     "what is kept in build/facts isn't found again, or a step looks through a list for each "
+     "symbol, or the linker gets objects and not a library"),
     ("one test of lle", 2, timed(*PY, "tools/difftest.py", "--keep", "UMArcCos", module="lle"),
      "the test program looks through all names, or loads more than it needs"),
     ("one recorded game", 25, timed(*PY, "tools/replay.py", "check", "--jobs", "1", "config/ee/replay/learning.tsv"),
