@@ -469,7 +469,7 @@ static void EntersState(Test &t, const char *table, const char *model)
         EEComplexUnit *unit = sThings[0];
         sControl.Clear();
         for (S32 a = t.Random(0, 3); a > 0; a--) {
-            EEAirport_005fe9ae airport;
+            EEAirport airport;
             memset(&airport, 0, sizeof(airport));
             airport.mAirport = sThings[t.Random(1, 5)];
             sControl->mAirports.push_back(airport);

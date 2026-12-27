@@ -124,6 +124,7 @@ public:
     float GetX() const { return mModel.GetLocation().GetX(); }
     U32 GetAnimation() const { return mAnimation; }
     float GetY() const { return mModel.GetLocation().GetY(); }
+    float GetZ() const { return mModel.GetLocation().GetZ(); }
     EEPPatrolGroup *GetPatrolGroup() const { return mUnknown1c4; }
     bool GetUnknown340() const { return mUnknown340; }
     bool GetUnknown338() const { return mUnknown338; }
@@ -497,6 +498,7 @@ public:
     bool GetIsPart() const { return mUnknown1cc != NULL || mUnknown1d0 != NULL; }      // of one (our name)
     EEComplexUnit *GetUnknown1cc() const { return mUnknown1cc; }    // (our name)
     EEComplexUnit *const &GetNextPart() const { return mUnknown1d0; }  // (our name)
+    void SetClearanceGranted(bool value) { if (mClearanceGranted != value) mClearanceGranted = value; }    // (our name)
     void SetUnknown334(bool value) { if (mUnknown334 != value) mUnknown334 = value; }         // (our name)
     EEUnitAction *GetAction() const { return mAction; }
 
@@ -560,6 +562,7 @@ public:
     void FUN_005e974d();                                            // ends the effect mUnknown2c0
     U32 FUN_0042e347() const;                                       // how many units are in it
     EEComplexUnit *GetPassenger(U32 index) const { return mUnknown6c[index]; }
+    U32 GetPassengerCount() const { return mUnknown6c.size(); }    // (our name)
     EEUnitGoal *GetUnknown1ec() const { return mUnknown1ec; }
     void FUN_005e9770();                                            // it stops
     static EEComplexUnit *FUN_005ea0af();                           // from the pool

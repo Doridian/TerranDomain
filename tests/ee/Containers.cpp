@@ -114,7 +114,7 @@ template class std::vector<EEInterfaceMessage>;
 template class std::vector<EEOrbital *>;
 template class std::vector<EEWheel *>;
 template class std::vector<GE3DPoint>;
-template class std::vector<EEAirport_005fe9ae>;
+template class std::vector<EEAirport>;
 template class std::vector<ModelPoint_004d4d8e *>;
 template class std::deque<EEUnitGoal *>;
 template class std::deque<EEWaypoint>;

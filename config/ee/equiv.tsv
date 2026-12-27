@@ -319,6 +319,11 @@
 005313d6	EEWorld::FUN_005313d6	tested	66 %: inlining: the original calls vector's size() and operator[], ours has them inline, and with it registers; same calls in the same order
 0053153e	EEWorld::FUN_0053153e	emulated	the local that is never read is cleared with mov instead of and
 00531913	EEWorld::FUN_00531913	emulated	inlining: other calls of vector's size() and begin() are inline than in the original, and with it registers; same tests in the same order
+005432d3	EEAirTrafficControl::FUN_005432d3	emulated	registers: the address of an airport's takeoffs is added up in one lea in ours, in an add and a lea in the original; everything else is the same
+00543472	EEAirTrafficControl::FUN_00543472	emulated	registers: this is in ebx in ours, in edx and on the stack in the original, which has the deque of the last iterator in ebx; stack slots with it
+0054356c	EEAirTrafficControl::FUN_0054356c	emulated	the order in which the sum's two parts are loaded: the original begins with the class's height, ours with the airport's
+00543b3a	EEAirTrafficControl::FUN_00543b3a	emulated	the order of one sum: size and offset of the landings, where the end is made; everything else is the same
+005440bd	EEAirTrafficControl::FUN_005440bd	emulated	the place of one mov: the two ways back to the loop's head share it behind the first in the original, behind the last in ours
 00545d2a	EEPhysics::FUN_00545d2a	emulated	the campaign's folder is read before the UWideString's own address in ours, after it in the original; two moves, everything else is the same
 00545ebf	EEPhysics::FUN_00545ebf	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the active groups in the dump, ours has them inline, and with it other registers and frame size; same calls and sums in the same order
 005462e4	EEPhysics::FUN_005462e4	emulated	one load of the hour comes an instruction earlier
