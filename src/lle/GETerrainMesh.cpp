@@ -2210,12 +2210,13 @@ S32 GETerrainMesh::Save(FSFile &file) const
         for (U32 j = 0; j < mTileRows[i].mLength; j++) {
             result = file.Write(mTileRows[i].mTiles[j].mTextureSetID);
             if (result != 0)
-                break;
+                goto points;
             result = file.Write(mTileRows[i].mTiles[j].mWaterInfo);
             if (result != 0)
-                break;
+                goto points;
         }
     }
+points:
     for (i = 0; i < mPointRowCount; i++) {
         for (U32 j = 0; j < mPointRows[i].mLength; j++) {
             result = file.Write(mPointRows[i].mPoints[j].mZ);

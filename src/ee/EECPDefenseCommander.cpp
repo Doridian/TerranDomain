@@ -726,7 +726,7 @@ bool EECPDefenseCommander::FUN_004753a9(EECPMilitaryAidPackage *package)
                         result = true;
                         for (S32 i = group->FUN_0040dd91() - 1; i >= 0; i--) {
                             group->mSubGroups[i]->mRole = 3;
-                            package->mGroups.push_back(group->mSubGroups[i]->mNumber);
+                            package->mGroups.push_back((S32)group->mSubGroups[i]->mNumber);
                         }
                     }
                 }

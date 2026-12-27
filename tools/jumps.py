@@ -3,8 +3,10 @@
 
   tools/jumps.py [ADDRESS...]     the module's equivalents ($TD_MODULE), or these
   -v                              every difference, with the questions that led there
-  --all                           also the functions that config/<module>/jumps.tsv has as looked at
-  --check                         the self-test
+  --hints                         as make match shows it: what isn't in config/<module>/jumps.tsv, which has the
+                                  differences that were looked at and are none; results are kept in build/jumps/
+  --prove [ADDRESS...]            each conditional jump of ours turned round: which of them it finds
+  --check                         the same for a few functions, where it has to find all (the self-test)
 
 Both functions are run side by side on symbols instead of numbers: "the field at +8 of the
 second argument", "what the third call of X gave". A conditional jump asks a question about them,
@@ -20,13 +22,15 @@ means that the two agree if one answer is turned round, and that has always been
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import multiprocessing
 import re
 import struct
 import sys
 import time
 from collections import Counter, deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache, partial
 from pathlib import Path
@@ -41,9 +45,11 @@ from capstone import x86  # noqa: E402
 
 M32 = 0xFFFFFFFF
 Expr = Any              # an int, or a tuple: ("+", constant, ((term, factor), ...)), ("M", address, size), ...
+# whose jumps --check turns round: 0044b30d had one so, which bytes, the emulator and 14 recordings let through
+CHECKED = {"ee": [0x0044b30d, 0x00615e6a, 0x005a00ed, 0x0045dc5c]}
 SP: Expr = ("SP",)
 STATES = 4000           # places looked at in one function
-VISITS = 12             # and how often one place, with other answers behind it
+VISITS = 40             # and how often one place, with other answers behind it
 JCC = {"je": "e", "jne": "ne", "jl": "l", "jge": "ge", "jle": "le", "jg": "g", "jb": "b", "jae": "ae", "jbe": "be",
        "ja": "a", "js": "s", "jns": "ns", "jp": "p", "jnp": "np", "jo": "o", "jno": "no"}
 LOW = {"al": "eax", "bl": "ebx", "cl": "ecx", "dl": "edx"}
@@ -207,7 +213,7 @@ Answer = tuple[Any, bool]       # an Atom, and whether it's meant so or denied; 
 
 
 def is_zero(e: Expr) -> Answer:
-    while True:
+    for _ in range(16):
         if isinstance(e, int):
             return None, e == 0
         if e[0] == "low" and e[1][0] == "bool":
@@ -295,7 +301,7 @@ class Frame(NamedTuple):
 
 class Side:
     """One of the two functions on its way: where it is, and what everything is."""
-    __slots__ = ("w", "pair", "pc", "regs", "stack", "heap", "flags", "fpu", "frames", "count", "calls", "asked", "given", "compared", "loose")
+    __slots__ = ("w", "pair", "pc", "regs", "stack", "heap", "flags", "fpu", "frames", "count", "calls", "asked", "given", "compared", "loose", "sizes")
 
     def __init__(self, pair: emutest.Pair, pc: int) -> None:
         self.w, self.pair, self.pc = pair.w, pair, pc
@@ -312,12 +318,13 @@ class Side:
         self.compared: tuple[Expr, Expr] | None = None      # by the FPU
         self.asked: tuple[tuple[Atom, int], ...] = ()
         self.given: dict[int, Expr] = {}        # where a call was given the place of a local: what it is now
+        self.sizes: dict[int, int] = {}         # and how big that is, or 0
 
     def copy(self) -> Side:
         s = object.__new__(Side)
         for n in ("w", "pair", "pc", "flags", "frames", "calls", "asked", "compared", "loose"):
             setattr(s, n, getattr(self, n))
-        for n in ("regs", "stack", "heap", "count", "given"):
+        for n in ("regs", "stack", "heap", "count", "given", "sizes"):
             setattr(s, n, dict(getattr(self, n)))
         s.fpu = list(self.fpu)
         return s
@@ -382,7 +389,9 @@ class Side:
         near = max((p for p in self.given if p <= at), default=None)
         if at > 0 and near != at:
             return "argument", at, n
-        return ("filled", self.given[near], at - near, n) if near is not None else ("unset",)
+        if near is None or 0 < self.sizes.get(near, 0) <= at - near:
+            return ("unset",)
+        return "filled", self.given[near], at - near, n
 
     def store(self, at: Expr, n: int, v: Expr) -> None:
         v = short(v)
@@ -741,7 +750,8 @@ class Side:
                     return "call", t[1], None, 0, True
                 return "call", None, t, 0, True
         elif m in JCC:
-            return "ask", self.question(JCC[m]), ops[0].imm & M32, nxt
+            q, to, on = self.question(JCC[m]), ops[0].imm & M32, nxt
+            return ("ask", q, on, to) if i.address == TURNED else ("ask", q, to, on)
         elif m == "call":
             s = self.pair.sites[i.address]
             t = self.get(i, ops[0]) if ops[0].type != x86.X86_OP_IMM else None
@@ -975,16 +985,45 @@ class Difference(NamedTuple):
     last: tuple[Atom, bool] | None              # the last question both asked, and its answer
 
 
+CONTAINERS = {"vector": 16, "map": 16, "multimap": 16, "set": 16, "multiset": 16, "tree": 16, "list": 12, "deque": 20, "basic_string": 16}
+
+
+def extent(t: demangle.Type | None) -> int:
+    return CONTAINERS.get(t.name.last.text) or emutest.width(t) if isinstance(t, demangle.Tag) else emutest.width(t) if t is not None else 0
+
+
+@lru_cache(maxsize=None)
+def written(native: str) -> tuple[int, ...]:
+    """How many bytes a function may change where its object and each of its arguments point."""
+    c = emutest.Callee(native)
+    if c.func is None:
+        return ()
+    own = 0 if c.func.this_const else emutest.SIZES.get(c.cls) or CONTAINERS.get(c.cls.partition("<")[0].removeprefix("std::"), 0)
+    out = [own if c.has_this else 0]
+    if isinstance(c.func.ret, demangle.Tag) and c.func.ret.key != "enum":
+        out.append(extent(c.func.ret))          # where the caller wants it
+    for p in c.func.params:
+        out.append(0 if not isinstance(p, demangle.Ptr) or p.to.const else extent(p.to))
+        out += [0] * (max(emutest.width(p), 4) // 4 - 1)
+    return tuple(out)
+
+
 class Walk:
     def __init__(self, pair: emutest.Pair) -> None:
         self.p, self.w = pair, pair.w
         self.found: dict[tuple, Difference] = {}
         self.unknown: set[str] = set()
         self.states = 0
+        self.ways: set[tuple[int, int]] = set()         # each jump and where it went
         # small functions of the engine's that one side calls more often: inline in the other. What they do isn't known here
         x, y = pair.calls
         self.here_and_there = {t for t in x.keys() | y.keys() if x[t] != y[t] and not self.w.inside(t)
                                and re.match(r"\?\?|\?(Get|Set|Is|Make|Copy|DistanceTo|Rotate|Translate)", self.w.name(t))}
+
+    def unseen(self, first: int, end: int) -> list[int]:
+        """The conditional jumps that went only one way, or none."""
+        went = Counter(at for at, _ in self.ways)
+        return [at for at in sorted(self.p.ins) if first <= at < end and self.p.ins[at].mnemonic in JCC and went[at] < 2]
 
     def callee(self, s: Side, at: int | None, t: Expr) -> tuple:
         if at is not None:
@@ -1045,6 +1084,7 @@ class Walk:
                 atom, yes = known.simpler(q)
                 if atom is None:
                     s.pc = to if yes else on
+                    self.ways.add((before, s.pc))
                     continue
                 if not any(a == atom for a, _ in s.asked):
                     s.asked += ((atom, before),)
@@ -1053,6 +1093,7 @@ class Walk:
                     s.pc = before
                     return "ask", atom
                 s.pc = to if said == yes else on
+                self.ways.add((before, s.pc))
                 continue
             if r[0] == "switch":
                 e, table = r[1:]
@@ -1104,11 +1145,17 @@ class Walk:
             for d in (s.stack, s.given):
                 for q in [q for q in d if first <= q < first + size]:
                     del d[q]
+        reach = written(native) if at is not None else ()
         for k, a in enumerate((this, *args)):
             c, terms = lin(a)
             if terms == {SP: 1}:
-                s.stack.pop(signed(c), None)
-                s.given[signed(c)] = (*result, k)
+                first = signed(c)
+                size = reach[k] if k < len(reach) else 0
+                for q in range(first, first + max(size, 1)):
+                    s.stack.pop(q, None)
+                    s.given.pop(q, None)
+                s.given[first] = (*result, k)
+                s.sizes[first] = size
         # an object that it returns is where the caller said, and a constructor returns its own
         if args and lin(args[0])[1] == {SP: 1}:
             s.count[result] = signed(lin(args[0])[0])
@@ -1218,13 +1265,13 @@ class Walk:
             else:
                 y = ("not yet",)
             asked = x if x[0] in ("ask", "switch") else y
-            mine, theirs = {q for q, _ in a.asked}, {q for q, _ in b.asked}
-            key = (a.pc, b.pc, a.frames, b.frames, asked[0], frozenset((q, known.facts.get(q)) for q in mine ^ theirs))
+            place = a.pc, b.pc, a.frames, b.frames, asked[0]
+            key = *place, frozenset(known.facts.items())
             if key in seen:
                 continue
             seen.add(key)
-            visits[key[:5]] += 1
-            if visits[key[:5]] > VISITS:
+            visits[place] += 1
+            if visits[place] > VISITS:
                 continue
             if asked[0] == "ask":
                 self.fork(todo, a, b, known, asked[1])
@@ -1320,29 +1367,36 @@ Side.real_result = real_result  # type: ignore[attr-defined]
 
 
 WORLD: emutest.World | None = None
+TURNED = 0              # a jump of ours that is the wrong way round, to see that it's found
 
 
-def look(a: int, known: dict[int, match.Equivalent], verbose: bool) -> str:
+class Looked(NamedTuple):
+    how: str            # same, differ, part (a loop, or too much for this) or ERROR
+    text: str
+
+
+def look(a: int, known: dict[int, match.Equivalent], verbose: bool) -> Looked | None:
     """One function, and what there is to say of it."""
     assert WORLD is not None
     name = known[a].name if a in known else "?"
     t = time.time()
     try:
         if WORLD.matches(a):
-            return ""
+            return None
         p = emutest.Pair(WORLD, a)
     except (Exception, SystemExit) as e:
-        return f"  ERROR  {a:08x}  {name}: {type(e).__name__}: {e}"
-    walk = Walk(p)
-    try:
-        walk.run()
-    except RecursionError as e:
-        walk.unknown.add(str(e))
+        return Looked("ERROR", f"   ERROR  {a:08x}  {name}: {type(e).__name__}: {e}")
+    walk = walked(p)
     p.close()
-    kinds = Counter(d.what for d in walk.found.values())
-    out = [f"{'differ' if walk.found else 'part' if walk.unknown or walk.states >= STATES else 'same':>8}  {a:08x}  {name}"
-           f"  ({walk.states} states, {time.time() - t:.1f} s; {dict(kinds)}; {len(walk.unknown)} unknown)"]
+    left = walk.unseen(a, a + (WORLD.exe.size(a) or 0)), walk.unseen(p.entry, WORLD.our_functions[p.entry][0])
+    how = "differ" if walk.found else "part" if any(left) else "same"
+    kinds = ", ".join(f"{n} {what}" for what, n in Counter(d.what for d in walk.found.values()).items())
+    some = f"; {len(left[0])} and {len(left[1])} jumps not both ways" if any(left) else ""
+    out = [f"{how:>8}  {a:08x}  {name}  ({walk.states} states, {time.time() - t:.1f} s{some}{'; ' + kinds if kinds else ''})"]
     if verbose:
+        for what, first, at in zip(("the original's", "ours"), (a, p.entry), left):
+            if at:
+                out.append(f"            not both ways: {what} at {', '.join(f'+{x - first:x}' for x in at[:20])}")
         out += [f"            unknown: {u}" for u in sorted(walk.unknown)[:5]]
         for d in sorted(walk.found.values(), key=lambda d: len(d.only) + len(d.only_ours))[:8]:
             out.append(f"            {d.what} at {d.at[0]:08x}/+{d.at[1] - p.entry:x}: the original: {d.original}; ours: {d.ours}")
@@ -1350,6 +1404,91 @@ def look(a: int, known: dict[int, match.Equivalent], verbose: bool) -> str:
             out += [f"                only ours asks at +{at - p.entry:x}: {walk.asks(q)}" for q, at in d.only_ours[-4:]]
             if d.last:
                 out.append(f"                after: {walk.asks(d.last[0])}: {'yes' if d.last[1] else 'no'}")
+    return Looked(how, "\n".join(out))
+
+
+def walked(p: emutest.Pair, turned: int = 0) -> Walk:
+    global TURNED
+    TURNED = turned
+    walk = Walk(p)
+    try:
+        walk.run()
+    except RecursionError as e:
+        walk.unknown.add(str(e))
+    return walk
+
+
+def prove(a: int) -> tuple[int, int, str]:
+    """Each conditional jump of ours turned round, one at a time: how many of them it finds, of how many."""
+    assert WORLD is not None
+    p = emutest.Pair(WORLD, a)
+    if walked(p).found:
+        p.close()
+        return 0, 0, f"          {a:08x}  differs as it is"
+    end = WORLD.our_functions[p.entry][0]
+    jumps = [at for at in sorted(p.ins) if p.entry <= at < end and p.ins[at].mnemonic in JCC]
+    missed = [at for at in jumps if not walked(p, at).found]
+    p.close()
+    return (len(jumps) - len(missed), len(jumps),
+            f"          {a:08x}  finds {len(jumps) - len(missed)} of {len(jumps)} jumps turned round"
+            + (f", not those at {', '.join(f'+{at - p.entry:x}' for at in missed)}" if missed else ""))
+
+
+# --- what has been looked at, and what is kept from one time to the next
+
+def judged(path: Path) -> dict[int, str]:
+    """config/<module>/jumps.tsv: the functions where it sees a difference that is none."""
+    out: dict[int, str] = {}
+    for i, line in enumerate(path.read_text().splitlines() if path.exists() else [], 1):
+        if line.strip() and not line.startswith("#"):
+            c = line.split("\t")
+            if len(c) != 3 or not c[2].strip():
+                raise SystemExit(f"jumps: {path.name}:{i}: want address, name, reason")
+            out[int(c[0], 16)] = c[2]
+    return out
+
+
+def keys(known: Iterable[int]) -> dict[int, str]:
+    """What each result depends on: this program, and the object with our function (without its date)."""
+    assert WORLD is not None
+    tools = b"".join((match.ROOT / "tools" / n).read_bytes() for n in ("jumps.py", "emutest.py"))
+    objs = [match.object_path(emutest.MOD, cpp) for cpp in sorted((match.ROOT / "src" / emutest.MOD.name).glob("*.cpp"))]     # as World has them
+    objects: dict[int, str] = {}
+    out: dict[int, str] = {}
+    for f in WORLD.module.facts["functions"]:
+        a, name = f["address"], f["symbol"].split("|")[-1]
+        if a not in known or f["verdict"] == "match":
+            continue
+        k = WORLD.defined[name][0] if name in WORLD.defined else next(k for k, s in enumerate(WORLD.scopes) if f["symbol"].startswith(s))
+        if k not in objects:
+            data = objs[k].read_bytes()
+            objects[k] = hashlib.sha256(tools + data[:4] + data[8:]).hexdigest()
+        out[a] = objects[k]
+    return out
+
+
+def hints(jobs: int) -> str:
+    """For make match: the equivalents that go another way than the original, but for those in jumps.tsv."""
+    global WORLD
+    WORLD = emutest.World()
+    known = match.equivalents(emutest.MOD.config / "equiv.tsv")
+    fine = judged(emutest.MOD.config / "jumps.tsv")
+    want = keys(known)
+    store = match.ROOT / "build" / "jumps" / f"{emutest.MOD.name}.json"
+    kept: dict[str, list[str]] = json.loads(store.read_text()) if store.exists() else {}
+    todo = [a for a in sorted(want) if kept.get(f"{a:08x}", [""])[0] != want[a]]
+    with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("fork")) as pool:
+        for a, found in zip(todo, pool.map(partial(look, known=known, verbose=False), todo)):
+            if found is not None:
+                kept[f"{a:08x}"] = [want[a], *found]
+    store.parent.mkdir(parents=True, exist_ok=True)
+    store.write_text(json.dumps(kept, indent=0, sort_keys=True))
+    now = {a: Looked(*kept[f"{a:08x}"][1:]) for a in sorted(want) if f"{a:08x}" in kept}
+    out = [f"{f.text}   <- a mistake? tools/jumps.py -v {a:08x}" for a, f in now.items() if f.how == "differ" and a not in fine]
+    out += [f"  jumps.tsv: {a:08x}: no difference (any more)" for a in fine if a not in now or now[a].how != "differ"]
+    n = Counter(f.how for f in now.values())
+    out.append(f"jumps: {emutest.MOD.name}: of {len(now)} equivalents {n['same']} go the original's way, {n['part']} as far as was looked, "
+               f"{n['differ']} seem to differ ({len(out)} of them not in jumps.tsv), {n['ERROR']} can't be loaded")
     return "\n".join(out)
 
 
@@ -1358,14 +1497,29 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("addresses", nargs="*")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--hints", action="store_true")
+    ap.add_argument("--prove", action="store_true")
+    ap.add_argument("--check", action="store_true")
     ap.add_argument("-j", "--jobs", type=int, default=match.JOBS)
     args = ap.parse_args()
+    if args.hints:
+        print(hints(args.jobs))
+        return 0
     known = match.equivalents(emutest.MOD.config / "equiv.tsv")
+    wanted = [int(x, 16) for x in args.addresses] or (CHECKED.get(emutest.MOD.name, []) if args.check else sorted(known))
     WORLD = emutest.World()
     with ProcessPoolExecutor(args.jobs, mp_context=multiprocessing.get_context("fork")) as pool:
-        for text in pool.map(partial(look, known=known, verbose=args.verbose), [int(x, 16) for x in args.addresses] or sorted(known)):
-            if text:
-                print(text, flush=True)
+        if args.prove or args.check:
+            results = []
+            for r in pool.map(prove, wanted):
+                results.append(r)
+                print(r[2], flush=True)
+            noticed, of = sum(r[0] for r in results), sum(r[1] for r in results)
+            print(f"jumps: {noticed} of {of} jumps turned round are found")
+            return 1 if args.check and (noticed < of or any(not r[1] for r in results)) else 0
+        for found in pool.map(partial(look, known=known, verbose=args.verbose), wanted):
+            if found is not None:
+                print(found.text, flush=True)
     return 0
 
 
