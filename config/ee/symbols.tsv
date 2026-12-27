@@ -671,12 +671,15 @@
 004e1c4b	func	??0EEE3DAdditivePass@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004e20d4	func	??0EEE3DBlastWave@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with the class's vtable, at a unit
 004e213e	func	??0EEE3DBlastWave@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with it, at a place
+004e26be	func	??0EEE3DCommandConfirmation@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@KK@Z	what 004fb6d4 makes with the class's vtable, without a place
+004e2731	func	??0EEE3DCommandConfirmation@@QAE@PAVEEUnit@@ABVGE3DPoint@@PAVEEGraphicEffect@@KK@Z	what 004fb6d4 makes with it, at a place
 004e30a3	func	??0EEE3DDamageSmoke@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
 004e30dd	func	??0EEE3DDamageSmoke@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004e79dc	func	??0EEE3DGoal@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@PBVGE3DPoint@@@Z	what 004fb842 makes with the class's vtable, at a place
 004e7a05	func	??0EEE3DGoal@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004e8704	func	??0EEE3DIcon@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@PBVGE3DPoint@@K@Z	what 004fae07 and 004fb842 make with the class's vtable, at a unit or a place
 004e87c4	func	??0EEE3DIcon@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
+004ea51e	func	?FUN_004ea51e@?$U2DPoint@J@@QBEXABV1@MAAV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@@Z	called by 004e9d09 with a U2DPoint<S32> as this
 004ea68d	func	??0EEE3DMultiEffect@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with the class's vtable, at a place
 004ea6e9	func	??0EEE3DMultiEffect@@QAE@ABVGE3DLine@@PAVEEGraphicEffect@@K@Z	what 004fbb82 makes with it: a place and a velocity
 004ea745	func	??0EEE3DMultiEffect@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with it, at a unit
