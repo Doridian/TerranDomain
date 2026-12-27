@@ -532,6 +532,11 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
 - **A call of `operator+` in `v[i]`** where ours is inline: the budget again. `v.size(), v.size(), ...;`
   before the loop (a comma expression, about fifteen times in `EECCHurricane::Slot38`; ten did
   nothing). `v.begin()[i]` calls `begin()` where `v[i]` calls `operator+`.
+  Only how many there are counts, not where in the function: put them at its top and try the numbers. 0 to 60 were
+  needed in `EERandomMap`. The more a function has inline, the more its shape depends on them, so first the number,
+  then the text.
+- **Loops whose index is in another place each**: a variable for each loop, with names of their own, not one for all
+  (`FUN_0066b631`, `EERandomMap::FUN_0066f59d`). An `operator[]` whose result nobody uses was a reference that nobody used.
 - **`mRows[25].field` is inline where a getter for it is not**: with the same code twice in a
   function (`EEPlayer::FUN_0055bcea`), the getter's extra level is what goes out of line.
 - **An import that isn't kept in a register** where it's called twice: it is inline in its class, and the budget

@@ -862,6 +862,94 @@ what they save then is the same again.
   campaign brings that archive back. In a scenario the names from the options go to the places that people
   may have, and a computer player on such a place gets `mUnknownf03`.
 
+### A random map
+
+`EERandomMap` (0066ad51 to 00672884) asks the plug-in for a map and puts it into the game's. The plug-in's half,
+with its scripts, is in [RANDOMMAP.md](RANDOMMAP.md); here is what the game does. Every player's machine makes the whole
+map itself from the options and the seed, so all of it has to come out the same everywhere.
+
+**Who asks**: `EEGameState::FUN_0052599b` for a new game, and the editor's `EESEACreateRandomMap` for the map's size and
+script chosen there. Both make an empty `EEMap` first and hand it to `FUN_0066d402`, with the players that take part (the
+world first, observers left out) and the seed of the interface's thread.
+
+**What the options decide**: the size (six, below), the script by its file's name, the players and which of them
+are allies, and the starting epoch. Everything else is the script's: land and water, heights, the number of trees and mines, the start
+units and walls. The amount of resources in the options is what the players own at the start and has
+nothing to do with the map. An "any" epoch (14) gets to the script as 14: which one it is, is drawn after the map.
+
+| size | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| playable width and height | 42 | 58 | 75 | 105 | 160 | 220 |
+| the generator's width | 84 | 116 | 150 | 210 | 320 | 440 |
+| its grids (the next power of 2) | 128 | 128 | 256 | 256 | 512 | 512 |
+
+**The order** (0066f4a6, then 0066b434, with the loading bar moved after each step):
+
+1. The names for the script (0066dc35): units, cliff terrains and textures, without their blanks. A unit's or terrain's number is its
+   row, so a changed table changes maps. The three generators get the seed (below).
+2. `SetRandomMapValues` reads the script. Then the grids are made (0066e07e) and the two rings that players and neutrals
+   are put in: a script's radii times (the map's size less the farthest start unit) / (2 * sqrt 2).
+3. Teams (0066c616): each player who isn't in one yet, with all later ones that he isn't an enemy of. Who is allied with whom among
+   those isn't looked at.
+4. The plug-in: positions, neutrals' positions, land, neutral land. The game lists the water's tiles for the fish
+   (0066b369). The plug-in: flat parts, heights, shallows.
+5. Heights: the script's filter, if it wants it (0066cc8c). Then 0066cca2: a corner that differs from its eight neighbours' mean by
+   more than `HeightMapSmoothness` gets the mean, the map's edge is lifted to sea level, and so are the corners under water of a tile that has
+   some above it. The result is written over what is read, so the order counts: by x, then y.
+   0066f59d puts them into the mesh: from 0 to 1 into the script's elevations, those from -0.25 to 0 become 0, all times
+   the map's greatest slope. A tile is as high as its lowest corner, and has water if that is under 0.
+6. **Is it valid?** (0066b631, below). If not, nothing that follows is done.
+7. The ground (`PaintTiles`): a fractal says which of the script's regions a tile is in, the region says the terrain, the terrain and
+   the height in steps (-10 to 20) the texture. First all land, then all water. Some textures have plants, which
+   stand on free tiles by a chance of the texture's.
+8. What start units, walls and cliffs will take is marked (0066e482). The plug-in: resources and herds on what is free,
+   then forests.
+9. Start units and walls (0066b921), then the resources' and trees' units (0066f0d5), each with its ground.
+
+**Randomness.** The seed goes into `URandom` (`random`, floats) and `URandomIntegers` (`randomIntegers`), and into the
+fractals. The game's own draws, in this order:
+
+- plants, tile by tile: a float for each free tile whose texture has any; if it's within the chance and the tile isn't at the edge, an
+  integer for which;
+- start units in a ring: per try a float for the angle and one for the distance, until a tile is free, up to `MaxLoopCount`
+  times. If none is, the unit is left out;
+- for each tree an integer for the kind, for each herd's animal an integer for the kind and a float for where it looks;
+- the next seed, an integer from 0 to 2,000,000.
+
+The edges between textures (`EEMap::FUN_00512fb0`) have a generator of their own, with the same seed. What a port has to keep
+beside the order are the roundings ([RANDOMMAP.md](RANDOMMAP.md)), as each float decides about a tile.
+
+**Valid** is a map where every player's start area is dry and all are at least 6 tiles apart. An invalid one is thrown
+away and made anew with the next seed, 11 times at most; the last is taken as it is. That has three faults ([BUGS.md](BUGS.md)):
+of the start area only the leftmost column is looked at; an invalid map has no textures, resources or units, so
+after eleven failures the game begins on a bare one; and nobody is told.
+
+**How fair is it?** All players get the same number of land tiles, flat tiles, forests and mines from the script, start
+at about the same distance from the middle, and have the same start units in the same places from their position. Not
+looked at: whether a place in the ring is nearer to an enemy than another, how far a mine or the water is, whether
+land is cut off, and whether all that the script wants found room. A resource that finds no right place in `MaxLoopCount`
+tries takes the best that came up, a start unit is left out. Allies get places side by side.
+
+**Limits.** 0066dc35 stops the game (`ESVerify`) for a playable height over 220. The ground's mesh takes any size, its rows are
+allocated, but a tile's texture is one byte. 0066e07e leaves the grids without a size from 1024 on. The number of players is what the slots
+allow; nothing here has a limit, but on a small map the rings get full and maps invalid.
+
+**Where new things would go in:**
+
+- *Another map with what there is*: a script (`.rmv`) in the scripts' directory. `Initialize` finds it at the start; it needs the
+  line that names its plug-in and one with its name's row in the string table (without that, the file's name is shown).
+- *Another way to make maps* (symmetric ones, for fairness, or by a player's drawing): a plug-in of the type `rmap` beside `Default`, with
+  the same eleven functions, or in the port just another set of the eleven pointers at `EERandomMap` +0x3d4.
+- *Better checks*: 0066b631, the one place that says no: add here how far enemies and resources are, or whether players can
+  reach each other. It changes which seed is taken, so all players need the same version.
+- *A new kind of ground, such as space*: a tile's kind is its texture's `mField_78`, a row of `dbterraintype`, except that a
+  tile under 0 becomes deep water (1) or shallows (10) whatever its texture (`EETile::FUN_0051a04e`). Who may enter which kind is
+  `EEUnitClass::mCanEnter`, which has 17 places and rows for 12, so there is room for five more; each needs a column in
+  `dbobjects`. The generator only knows land, water and cliffs: `OwnerGrid`'s 0 is water, and "water" is tested by the
+  height nearly everywhere (`GETerrainMesh::SetIsWater`, the ships' areas of the path finder, the mini map). So space on dry
+  heights is a new texture with a new kind, and a region of a script's terrain could paint it at once. Space *in place of* water, with
+  ships in it, would need its own mark on the tile and all those tests to ask for it.
+
 ### Who may land and take off
 
 `EEAirTrafficControl` (00542786 to 005459ea), two for each player, one for each kind of airport. A plane asks

@@ -2,8 +2,8 @@
 
 `Default.dll` (module `rmap`), the plug-in `Default` of type `rmap`: 86 KB of code
 behind eleven functions, `EERMPIM...`. How `ee` finds and loads a plug-in is
-in [ENGINE.md](ENGINE.md), what calls this one in `EERandomMap`
-([OBJECTS.md](OBJECTS.md)).
+in [ENGINE.md](ENGINE.md), what `ee` does before, between and after its steps
+in [GAMECODE.md](GAMECODE.md), "A random map".
 
 Everybody in a game makes the map themselves, from the same script, settings
 and seed. So a port has to draw the same random numbers in the same order and
