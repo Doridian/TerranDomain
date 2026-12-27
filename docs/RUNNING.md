@@ -111,9 +111,9 @@ is up. It splits it at every `-` and `/`, and each switch at every `"`:
 | `loadgame "name.ees"` | loads `Data/Saved Games/name.ees` and goes straight into it. Tried |
 | `hostgame "a" "b"` | hosts a multiplayer game with these two strings (ee:005227e4) |
 | `joinbyip "a" "b"` | joins one (ee:0052290d) |
-| `update_saved_games` | loads all saved games and scenarios, saves them again as `UPDATED` and their name, and ends the game; logs to `saved game conversion.log` (ee:005221dc). It deletes each old file even when that failed |
+| `update_saved_games` | loads all saved games and scenarios, saves them again as `UPDATED` and their name, and ends the game; logs to `saved game conversion.log` (ee:005221dc). It deletes each old file even when that failed. Tried: the original converts a game; with the hook's DLL loaded it crashes as it loads one, also with all of our functions off (the heap is damaged by then; the cause isn't known) |
 
-The last three are from the code only. Because of the splitting, a name can't
+`hostgame` and `joinbyip` end at the lobby of the servers that are gone, in the original too (`hostgame` compared). Because of the splitting, a name can't
 contain `-` or `/`, and the quotes must arrive as they are: Wine escapes them in
 an argument, so `run.py` starts the game from a batch file when there are
 switches. There is no switch for a window, a debug mode, a seed or a recording.
@@ -127,16 +127,17 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
 - **Window mode.** None that a setting can choose: the full-screen flag
   is set to 1 beside the settings (ee:0052823c), with no value read for it. In
   Wine's desktop that's a window of the desktop's size.
-- **Music.** After some five minutes of a skirmish the first piece starts, and then
-  the game can crash, in 3 of 6 long runs so far: once the untouched original, once with
-  the hook (docs/HOOK.md) and once with the hook but none of our functions, that time while
-  it waited in the civilization screen. The first two were in code that isn't the game's or
-  nowhere. Whether that's Wine's DirectMusic or the game isn't known. The game's own code
-  (`EEMusicManager`, `lle`'s `SEConductor`) shows no reason: for the first piece it only loads it, sets
-  repeats, intensity and reverb and plays it, and after that only the conductor's thread runs, which asks
-  DirectMusic for a transition. So Wine's DirectMusic is the likelier one, but nothing proves it. The first
-  piece comes after 10 minutes, or when the mood changes before that. Without music
-  (`Music Enabled` 0) the conductor is off, which is the way round the crash.
+- **Music.** After some five minutes of a skirmish the next piece starts, and then the
+  game can crash, the untouched original too (3 of 6 long runs, then 2 of 2 with the hook).
+  A trace of Wine 11.23's `dmime` shows why: its performance object loses more references
+  than it gets with each piece. Starting a piece adds three, freeing the messages takes up
+  to five away, so the count was 2 after the first piece and 0 as the second began. Wine deletes the object, and
+  `SEConductor::Play` (lle) calls it: a jump to anywhere, which is why the crashes looked
+  different each time. The game does what the API asks for: `EventHandler` frees each
+  message that it got, once. So it's Wine's fault, not the game's (from the trace;
+  Wine's source wasn't read, and the original wasn't traced). One more reference, held from
+  the start, should be a way round it (not tried); `Music Enabled` 0 is one, as the conductor is
+  off then. `run.py start --debug +dmime,+seh` shows it.
 - **Sound.** Without a sound device the game quits just after its first
   mode change ([BUGS.md](BUGS.md) says where). So by default it gets one that swallows
   everything: Wine's ALSA driver on a configuration with only the `null` device.
