@@ -972,6 +972,7 @@
 0053a26b	func	?DumpStats@?$UMemoryPool@U?$UListNode@PAVEEComplexUnit@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 00944f60; the type_info is its node's
 0053a2f2	func	?DumpStats@?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 00944fe0
 0053a379	func	?DumpStats@?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 00944fa0
+0053a5ce	func	??4?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@QAEAAV01@ABV01@@Z	Dinkumware's operator=, for elements of 0x28 bytes; 0053a520, RasterizerEntry's own operator= (which copies what comes before and after it), calls it for +0x14
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
 0053d0e4	func	??4EEPCalamityHelper@@QAEAAV0@ABV0@@Z	copies both members from another, beside the class's others; nothing calls it
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
