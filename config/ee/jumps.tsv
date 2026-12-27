@@ -25,3 +25,6 @@
 005b65a5	EESMObject::FUN_005b65a5	the corner of the first tile is read from the list in the original, from the copy that was put in the list in ours
 005ed8c3	EEComplexUnit::FUN_005ed8c3	whether it gathers, as a byte: a jump in the original, setcc in ours, whose answer the walk doesn't fill in
 005fbba0	EEUCAirplane::FUN_0061ad41	calls that are inline on one side (005fe9ae in ours, 005fe8e6 in one of three places in the original); the walk takes a field that is -10000.0f for one that may be 0 as well
+0062c7c8	FUN_0062c7c8	the other tile's answer, a bool: a jump to 1 or 0 in the original, returned as it is in ours
+0062d91e	FUN_0062d91e	(x / 2 + 1) / 2 in ours, x / 4 + 1 / 2 in the original: halving is exact, so the same number
+00635463	FUN_00635463	the comparators given to 006038ce are empty objects: the original and ours push whatever is in the argument's place, and nobody reads it
