@@ -191,12 +191,12 @@ bool EEUGLoadContainer::FUN_00613666(EEComplexUnit *unit)
     bool result = false;
     S32 x = 0;
     S32 y = 0;
-    float height;
+    EEUnit *between;
 
     if (mLoadableUnits.FUN_00664fda(unit, where) && unit != NULL && mContainer != NULL &&
         mContainer->FUN_00406d5e(unit) <= mMinimumLoadingDistanceSquared)
         result = !FUN_00637d65(unit->GetTileX(), unit->GetTileY(), mContainer->GetTileX(), mContainer->GetTileY(),
-                               &height, &x, &y);
+                               &between, &x, &y);
     return result;
 }
 

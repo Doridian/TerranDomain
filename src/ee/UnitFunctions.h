@@ -3,6 +3,7 @@
 #ifndef EE_UNITFUNCTIONS_H
 #define EE_UNITFUNCTIONS_H
 
+#include "../lle/U2DRectangle.h"
 #include "../common/Types.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/U2DPoint.h"
@@ -144,6 +145,10 @@ EEComplexUnit *FUN_006311a8(EEUnit *unit, EEComplexUnit *part);     // the neare
 void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // where to fire at it from, if it moves
 void FUN_0062cf6a(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location);    // the same if it doesn't
 bool FUN_0062d696(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &tile);
+// whether a unit gets to a target or near enough, and from where; it's 0, 0
+// where that isn't asked
+bool FUN_0062a522(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &from, bool isInReachEnough, S32 limit);
+bool FUN_00630a21(S32 kind, EEComplexUnit *unit, U2DRectangle<S32> &area);     // where a unit's effect of a kind reaches
 bool FUN_0062f730(EEComplexUnit *unit);                     // whether there's an enemy near that it sees
 void FUN_00629ce5(EEComplexUnit *farm, EEComplexUnit *unit);   // sends the unit to gather there, or to build it
 // the tiles around another unit, for FUN_0062c697
@@ -152,8 +157,8 @@ void FUN_0062c315(EEComplexUnit *unit, EEUnit *other, bool, S32, S32, std::vecto
 // with the way to it blocked
 bool FUN_0062c697(std::vector<U2DPoint<S32> > &tiles, EEComplexUnit *unit, EEUnit *other, bool isBlockedOk,
                   GE3DPoint &location);
-// whether something is in the way between two tiles, and the tile where
-bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);
+// whether something is in the way between two tiles: a unit, or NULL, and the tile where
+bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, EEUnit **between, S32 *x, S32 *y);
 bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, bool, S32 toX, S32 toY, bool, GE3DPoint *location);  // whether the unit can stand there, and where
 // a place next to a transport's landing for it to stand, and which way
 bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, bool, GETransformation &location);
@@ -263,8 +268,7 @@ bool FUN_0063189c(EEComplexUnit *unit, EEUnit *target);     // of one whose proj
 bool FUN_00631935(EEComplexUnit *unit, EEUnit *target, float distance);     // and of a mField_3b0
 // the square of how far a target is, from the unit or from another place
 float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, float y = DAT_0082c730);
-bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, float *height, S32 *x, S32 *y);   // whether the ground's in the way
-bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, S32 *, S32 *, S32 *);
+bool FUN_00637d65(S32 fromX, S32 fromY, S32 toX, S32 toY, EEUnit **between, S32 *x, S32 *y);   // whether the ground's in the way
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
 EEUnit *FUN_0062ebd2(EEComplexUnit *unit);                  // the target for it near its tile, or another tile
 EEUnit *FUN_0062ebee(EEComplexUnit *unit, S32 x, S32 y, float factor);  // factor: of its line of sight

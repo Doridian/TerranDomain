@@ -9,6 +9,7 @@
 #include "../../src/ee/EEAEManager.h"
 #include "../../src/ee/EEAirTrafficControl.h"
 #include "../../src/ee/EEAreaEffect.h"
+#include "../../src/ee/EEFleeFromLocationScreen.h"
 #include "../../src/ee/EETechTree.h"
 #include "../../src/ee/EEUCUpgradeTable.h"
 #include "../../src/ee/EEUnitAction.h"
@@ -314,7 +315,7 @@ static bool __fastcall Suits(void *, int, const GE3DPoint &place)
 DIFFTEST(UnitPlaceNear, "EEComplexUnit::FUN_005ec141")
 {
     static Virtuals sUnitTable;
-    bool (EEComplexUnit::*find)(const GE3DPoint &, GE3DPoint &, S32, float, float, float, float, EEPlaceTest &);
+    bool (EEComplexUnit::*find)(const GE3DPoint &, GE3DPoint &, S32, float, float, float, float, EEFleeFromLocationScreenBase &);
     void *table[2] = { NULL, (void *)Suits };
     void **place = table;
     t.Function(find);
@@ -331,7 +332,7 @@ DIFFTEST(UnitPlaceNear, "EEComplexUnit::FUN_005ec141")
         GE3DPoint from(t.RandomFloat(0.0f, 9.0f), t.RandomFloat(0.0f, 9.0f), 0.0f);
         GE3DPoint location(0.0f, 0.0f, 0.0f);
         t.Put((unit->*find)(from, location, t.Random(0, 6), t.RandomFloat(-3.0f, 0.0f), t.RandomFloat(0.0f, 3.0f),
-                            t.RandomFloat(0.0f, 4.0f), t.RandomFloat(4.0f, 9.0f), *(EEPlaceTest *)&place));
+                            t.RandomFloat(0.0f, 4.0f), t.RandomFloat(4.0f, 9.0f), *(EEFleeFromLocationScreenBase *)&place));
         t.Put(&location, 8);
     }
 }

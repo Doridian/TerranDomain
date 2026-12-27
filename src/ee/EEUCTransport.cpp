@@ -160,7 +160,7 @@ bool EEUCTransport::FUN_006090ed(EEComplexUnit *container, EEComplexUnit *unit)
     float distance = mField_3a4;
     U16 area = DAT_00917bc8.FUN_00412f4c(container->GetTileX(), container->GetTileY());
     U16 unitsArea = DAT_00917bc8.FUN_00412f4c(unit->GetTileX(), unit->GetTileY());
-    float height;
+    EEUnit *between;
     S32 x;
     S32 y;
     bool result = false;
@@ -197,7 +197,7 @@ bool EEUCTransport::FUN_006090ed(EEComplexUnit *container, EEComplexUnit *unit)
                     else if (container->FUN_00406d5e(unit) < distance) {
                         result = true;
                         if (FUN_00637d65(unit->GetTileX(), unit->GetTileY(), container->GetTileX(),
-                                         container->GetTileY(), &height, &x, &y))
+                                         container->GetTileY(), &between, &x, &y))
                             result = false;
                     }
                 }
@@ -277,10 +277,10 @@ void EEUCTransport::FUN_00609523(EEUnit *container, const U2DPoint<S32> &at, con
             if (tile != NULL && tile->mTerrainType != kTerrainWater && tile->mTerrainType != kTerrain9
                 && DAT_00917bc8.FUN_004264bc((*i).GetX(), (*i).GetY(), continent->GetNumber())
                 && !FUN_00629759(container->GetPlayer(), GetIndex(), tile, false, units)) {
-                float height;
+                EEUnit *between;
                 S32 x;
                 S32 y;
-                if (!FUN_00637d65(at.GetX(), at.GetY(), (*i).GetX(), (*i).GetY(), &height, &x, &y)) {
+                if (!FUN_00637d65(at.GetX(), at.GetY(), (*i).GetX(), (*i).GetY(), &between, &x, &y)) {
                     float distance = (*i).FUN_0041210d(toward);
                     if (distance <= nearest || nearest == 0.0f) {
                         nearest = distance;

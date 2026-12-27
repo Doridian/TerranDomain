@@ -1,7 +1,7 @@
 // EECPAttackSubGroup: soldiers of a computer player that go together: those of
 // a group that go the same way, on land, at sea or in the air. A state machine
 // with a task (EECPAGTask); what it knows of each unit is an
-// EECPAttackSubGroupUnit. The names are the RTTI's. Of the classes for land, air
+// EECPAttackSubGroupUnit. The names are the RTTI's. Of the classes for air
 // and sea it is only what others need.
 #ifndef EE_EECPATTACKSUBGROUP_H
 #define EE_EECPATTACKSUBGROUP_H
@@ -15,6 +15,8 @@
 #include "EECPILocation.h"
 #include "EEAutoPathRequest.h"
 #include "EECPASTargetUnit.h"
+#include "EEComplexUnit.h"
+#include "EEUnitClass.h"
 #include "Passable.h"
 
 #include <deque>
@@ -22,7 +24,9 @@
 #include <algorithm>
 #include <vector>
 
+class EEAIContinent;
 class EEAIGraphPathGoalModifierBase;
+class EEAIPathSubSector;
 class EECPAttackFormation;
 class EECPAttackGroup;
 class EECPAttackSubGroupUnit;
@@ -65,9 +69,13 @@ const U32 kGroupIdle = 0;                   // no task yet
 const U32 kGroupAsks = 1000;                // for its units
 const U32 kGroupGathers = 1001;
 const U32 kGroupLeaves = 1002;              // is given up
+const U32 kGroupState1004 = 1004;           // is to look for a way
+const U32 kGroupState1005 = 1005;
 const U32 kGroupSplits = 1006;
+const U32 kGroupState1007 = 1007;           // splits off those that the transport has no room for
 const U32 kGroupGoesAgain = 1022;           // to its task's place
 const U32 kGroupGoes = 2001;                // to mUnknowncc
+const U32 kGroupState2000 = 2000;
 const U32 kGroupState2002 = 2002;
 const U32 kGroupState2004 = 2004;
 const U32 kGroupState2006 = 2006;
@@ -80,11 +88,22 @@ const U32 kGroupState6000 = 6000;
 const U32 kGroupState6001 = 6001;
 const U32 kGroupGuards = 6002;
 const U32 kGroupState6003 = 6003;
+const U32 kGroupState6004 = 6004;
 const U32 kGroupState6005 = 6005;
 const U32 kGroupFollows = 6006;             // its target
 const U32 kGroupReturns = 6007;             // to where it gathered
 const U32 kGroupPatrols = 6008;             // to another tile of what it guards
+const U32 kGroupState2003 = 2003;
+const U32 kGroupState2005 = 2005;
+const U32 kGroupState2007 = 2007;
+const U32 kGroupState3003 = 3003;
+const U32 kGroupState8000 = 8000;
 const U32 kGroupState8001 = 8001;
+const U32 kGroupState8002 = 8002;
+const U32 kGroupState8003 = 8003;          // a transport comes to the shore
+const U32 kGroupState9001 = 9001;
+const U32 kGroupState9002 = 9002;
+const U32 kGroupState9003 = 9003;           // a ship that nobody can board there goes a few tiles away
 const U32 kGroupAttacks = 10000;            // goes to the place that it attacks
 const U32 kGroupState10001 = 10001;
 const U32 kGroupState10002 = 10002;
@@ -99,19 +118,47 @@ enum {
     kGroupIfGathered = 1001,
     kGroupIfTaskGoesOn = 1002,
     kGroupIfHome = 1003,                    // or without units
+    // these are those of groups on land
+    kGroupIfWayFound = 1004,                // or its search failed: its task ends
+    kGroupIfWayGoesOn = 1005,               // it has a next tile
+    kGroupIfStopped = 1006,
+    kGroupIfWallInWay = 1007,
     kGroupIfHasTargets = 1008,
     kGroupIfAnyUnit = 1013,
     kGroupIfAnyUnitToo = 1015,
     kGroupIfNotThere = 1018,                // not where its task is
+    kGroupIfWayDone = 1019,
     kGroupIfSplit = 1020,                   // it has its group split it
     kGroupIfNoneCame = 1021,                // it has asked for units, and none is there
     kGroupIfRetreats = 1023,
+    kGroupIf2000 = 2000,                    // these four only aircraft have, and nothing asks for them
+    kGroupIf2001 = 2001,
+    kGroupIf2002 = 2002,
+    kGroupIf2003 = 2003,
     kGroupIfTarget = 3003,                  // its task is to attack a unit, and there is one
     kGroupIfNever = 3004,
+    kGroupIf3005 = 3005,                    // never either
     kGroupIfGuards = 3007,
     kGroupIfReturns = 3009,                 // or without units
     kGroupIfTargetNear = 3010,
     kGroupIfAttackOver = 3011,
+    kGroupIfAllAboard = 4000,
+    kGroupIf4001 = 4001,                    // never
+    kGroupIfNoneAboard = 4002,
+    kGroupIfTakesGroup = 4003,              // these are a transport's: it has somebody to take
+    kGroupIfAnyAboard = 4004,
+    kGroupIfTransport = 4005,               // it has a transport, or one is on its way
+    kGroupIfRoom = 4007,                    // there's room for all of it
+    kGroupIfTransportCame = 4008,
+    kGroupIfBesideTransport = 4009,         // some stand idle beside it
+    kGroupIfMeetsElsewhere = 4010,
+    kGroupIfTransportIdle = 5001,           // with units in it
+    kGroupIfWallDone = 5002,
+    kGroupIfNowhere = 5003,                 // all are off the map
+    kGroupIfTransportTakesNone = 5004,
+    kGroupIfStuck = 5005,                   // a unit beside the ship can't get aboard
+    kGroupIfCame = 5006,                    // nearly all where they went
+    kGroupIfWallStill = 5007,               // its way still goes through mUnknown234
     kGroupIfDay = 10000,
     kGroupIfNotSeen = 10001,
     kGroupIfThere = 10004
@@ -213,7 +260,8 @@ enum {
     kSplitBySpeed = 4,
     kSplitByArea = 7,                   // those on another continent, or in another path area
     kSplitByDistance = 9,
-    kSplitNever = 10
+    kSplitNever = 10,
+    kSplitNotAboard = 11                // those that aren't in a transport
 };
 
 // (our name) some of its units by the number of a continent or a path area
@@ -280,10 +328,10 @@ public:
     virtual bool FUN_0045bbb7(bool isAlways);
     // starts to look for a way
     virtual EEAutoPathRequest *FUN_0045bc05(const U2DPoint<S32> &from, const U2DPoint<S32> &to, S32 limit, EEAIGraphPathGoalModifierBase *modifier);
-    // the tile where it gathers
-    virtual U2DPoint<S32> FUN_0045b1dc(EECPAttackSubGroup *other);
+    // the tile where it gathers; transports choose another one for it
+    virtual U2DPoint<S32> FUN_0045b1dc(bool isAnyAlly);
     virtual bool FUN_0045bc50(EEComplexUnit *unit);                 // whether a unit is one of it
-    virtual void FUN_0045be53(U32 time);                            // looks for targets
+    virtual void FUN_0045be53(bool isAll);                          // looks for targets: whether those of all its enemies
     // those that are to leave it
     virtual void FUN_0045bfc9(std::vector<EEComplexUnit *> &units);
     virtual bool FUN_0045c48b();                                    // whether its enemy sees none of it
@@ -350,7 +398,7 @@ public:
     virtual void FUN_0045bcea(EECPILocation &place);                // goes to a place in its formation
     virtual bool FUN_0045bd56();                                    // takes the units that it asked for
     // adds the targets that are in an area
-    virtual void Slot158(const U2DRectangle<S32> &area, U32 time) = 0;
+    virtual void Slot158(const U2DRectangle<S32> &area, bool isAll) = 0;
     virtual void FUN_0045e672(U32 time);                            // goes to guard
     virtual void FUN_0045cc81();                                    // has its group give it up
     // counts for each target how many others are next to it
@@ -360,7 +408,7 @@ public:
     virtual void FUN_0045d347();                                    // goes to mUnknowncc
     // drops the targets that none of its units can attack
     virtual bool FUN_0045d45c();
-    virtual void Slot178(U32 first, U32 second) = 0;
+    virtual void Slot178(const U2DPoint<S32> &from, const U2DPoint<S32> &to) = 0;
     virtual void FUN_0045d663();                                    // its search has found a way
     virtual void FUN_0045d7bb();                                    // counts everything anew
     virtual void Slot184();
@@ -464,54 +512,116 @@ ASSERT_SIZE(EECPAttackSubGroup, 0x1e4);
 
 // These are the names of their RTTI.
 
-// Those that go over land.
+// (our name) those of a group that go into one transport
+struct TransportLoad {
+    TransportLoad() : mTransport(NULL), mSize(0) {}
+
+    void FUN_00448929()                                         // mSize from what's in it already
+    {
+        if (mTransport != NULL)
+            mSize = mTransport->mClass->mField_1b0 - mTransport->mUnknown2a4;
+    }
+
+    std::vector<EEComplexUnit *> mUnits;            // 0    (our names)
+    EEComplexUnit *mTransport;                      // 10
+    S32 mSize;                                      // 14   the sum of their mField_1ac
+};
+
+ASSERT_SIZE(TransportLoad, 0x18);
+
+// Those that go over land, or on foot into transports.
 class EECPASGLand : public EECPAttackSubGroup {
 public:
+    // (our name) a place that it doesn't go to meet a transport for a while
+    struct BadPlace {
+        BadPlace() : mUntil(0) {}
+
+        bool operator==(const U2DPoint<S32> &tile) const { return mTile.GetX() == tile.GetX() && mTile.GetY() == tile.GetY(); }
+
+        U2DPoint<S32> mTile;
+        U32 mUntil;
+    };
+
     EECPASGLand(EECPAttackGroup *group, S32 kind);
     virtual ~EECPASGLand();
-    virtual void Slot158(const U2DRectangle<S32> &area, U32 time);
-    virtual void Slot178(U32 first, U32 second);
-    virtual void Slot1DC();
-    virtual void Slot1E0();
-    virtual void Slot1E4();
-    virtual void Slot1E8();
-    virtual void Slot1EC();
-    virtual void Slot1F0();
-    virtual void Slot1F4(S32 &air, S32 &sea, S32 &onlyAir);    // the room it needs in transports
-    virtual void Slot1F8();
-    virtual void Slot1FC();
-    virtual void Slot200();
-    virtual void Slot204();
-    virtual void Slot208();
-    virtual void Slot20C();
-    virtual void Slot210();
-    virtual void Slot214();
-    virtual void Slot218();
-    virtual void Slot21C();
-    virtual void Slot220();
-    virtual void Slot224();
-    virtual void Slot228();
-    virtual void Slot22C();
-    virtual void Slot230();
-    virtual void Slot234();
-    virtual void Slot238();
-    virtual void Slot23C();
-    virtual void Slot240();
-    virtual void Slot244();
-    virtual void Slot248();
+    virtual void FUN_00459b93(const EECPAGTask &task);
+    virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
+    virtual void FUN_0045a1b0();
+    virtual float FUN_0045abc1(EECPAttackSubGroup *other);
+    virtual void FUN_0045ad2f();
+    virtual void FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &to, float *costs);
+    virtual bool FUN_0045b231(EECPAttackSubGroup *other, std::vector<EEComplexUnit *> &units);
+    virtual void FUN_0045bfc9(std::vector<EEComplexUnit *> &units);
+    virtual float SlotA8();
+    virtual float SlotAC();
+    virtual float SlotB0();
+    virtual float SlotB4();
+    virtual bool FUN_0045c8ba(const EECPILocation &place);
+    virtual void FUN_0045e6d1(U32 state, U32 time);
+    virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);
+    virtual void FUN_0045d53b(const EECPILocation &place);
+    virtual S32 FUN_0045da13(U32 major, U32 minor);
+    virtual S32 FUN_0045dc5c(U32 major, U32 minor, FSFile &file);
+    virtual bool FUN_0045e888(U32 condition, U32 time);
+    virtual void Slot140();
+    virtual bool FUN_0045bd56();
+    virtual void Slot158(const U2DRectangle<S32> &area, bool isAll);
+    virtual void FUN_0045eb89(U32 time);
+    virtual void Slot178(const U2DPoint<S32> &from, const U2DPoint<S32> &to);
+    virtual void Slot184();
+    virtual bool FUN_0045e25a(U32 time);
+    virtual bool FUN_0045edf6(U32 time);
+    virtual void FUN_0044706e();                                    // forgets the bad places
+    virtual bool FUN_00447013();                                    // whether none of it still has to go aboard
+    virtual void FUN_00446d64();                                    // does without its transport
+    // whether it can go on; finds the wall or gate that's in its way: mUnknown234
+    virtual bool FUN_00449c96();
+    virtual S32 FUN_00447a2a();                                     // how many are aboard
+    virtual S32 FUN_00447a72();                                     // how many the transport can't take
+    virtual S32 Slot1F4(S32 &air, S32 &sea, S32 &onlyAir);          // the room it needs in transports; how many units
+    virtual float FUN_00447fdd();                                   // how far its transport is
+    virtual bool FUN_00448667();                                    // whether some that fit in stand idle beside it
+    virtual void FUN_00448b46(std::vector<EEComplexUnit *> &units); // adds those that are in nothing
+    virtual void FUN_00448b9a(std::vector<EEComplexUnit *> &units); // those that the transport can't take
+    virtual void FUN_00448cde(std::vector<EEComplexUnit *> &units); // those that there's no room for
+    virtual bool FUN_0044ac8e(std::vector<EEComplexUnit *> &transports);    // sends it aboard: whether any goes
+    virtual bool FUN_0044b30d();                                    // finds where to meet transports by air: whether it's another place
+    virtual bool Slot214() { return false; }
+    virtual bool FUN_0044b87d();                                    // the same for those by sea
+    virtual void FUN_0044c1dc();                                    // has the transport bring it across
+    virtual void FUN_0044c4ab(EECPASGTransport *transport);         // it gets one
+    virtual bool FUN_00447184();                                    // finds where to meet it, however it comes
+    // the land where it goes aboard
+    virtual EEAIContinent *FUN_00447227(U16 from, U16 to, U32 kind);
+    virtual bool FUN_00447dec(std::vector<EEComplexUnit *> &units);     // those that don't fit in the first transport
+    virtual bool FUN_00448564(EEAIPathSubSector *subSector);        // whether a wall or gate there is in its way
+    // where one of two continents has a shore that ships get to
+    virtual bool FUN_00448943(EEAIContinent *from, EEAIContinent *to, const U2DPoint<S32> &at, U2DPoint<S32> &found);
+    virtual bool FUN_0044a9c5(const U2DPoint<S32> &tile);           // whether it can go aboard there
+    virtual bool Slot23C() { return false; }
+    virtual bool Slot240() { return false; }
+    virtual bool FUN_0044b11b();                                    // has the ship come to the nearest shore
+    virtual bool FUN_0044c1ec(const U2DPoint<S32> &tile);           // asks for transports to go from there: whether it gets some
 
+    void FUN_00446bb6(const U2DPoint<S32> &tile);                   // it's a bad place for 30 s
+    bool FUN_00446d69();                                            // whether the wall in its way is done with
+    void FUN_00447079();                                            // lets go of its transport
+    void FUN_004470d5();                                            // forgets where they were to meet
+    bool FUN_00447118(const U2DPoint<S32> &tile);                   // whether it's a bad place still
+    bool FUN_00448471(EEAIPathSubSector *subSector);                // whether a place has to stay in its way
+    bool FUN_0044a450(U32 time);                                    // whether something on its way has to be gone through
+    bool FUN_0044c5c9();                                            // whether nearly all have come to where they went
+    bool FUN_0044c9b2();                                            // whether its transports stand idle with units in them
 
-    unsigned char mUnknown1e4[0x14];                // 1e4
-    U2DPoint<S32> mUnknown1f8;                      // 1f8  the tile of a location
-    unsigned char mUnknown200[0x10];                // 200
-    U2DPoint<S32> mWhere;                           // 210  the tile of another (our name)
-    unsigned char mUnknown218[0xc];                 // 218
+    std::vector<BadPlace> mBadPlaces;               // 1e4  (our name)
+    EECPILocation mUnknown1f4;                      // 1f4
+    EECPILocation mMeeting;                         // 20c  where it meets the transport (our name)
     U2DPoint<S32> mEmbark;                          // 224  where it goes aboard, and ashore (our names)
     U2DPoint<S32> mLand;                            // 22c
-    unsigned char mUnknown234[8];                   // 234
+    U2DPoint<S32> mUnknown234;                      // 234  the wall or gate that it goes through next
     EECPASGTransport *mTransport;                   // 23c  the group that takes it across, or NULL (our name)
-    S32 mUnknown240;                                // 240
-    unsigned char mUnknown244[4];                   // 244
+    S32 mUnknown240;                                // 240  1: it goes aboard, 2: it goes to meet the transport
+    U32 mUnknown244;                                // 244  when 0044a450 looks again
     bool mUnknown248;                               // 248  it gets no transport by air
 };
 
@@ -522,6 +632,17 @@ class EECPASGHelicopter : public EECPASGLand {
 public:
     EECPASGHelicopter(EECPAttackGroup *group, S32 kind);
     virtual ~EECPASGHelicopter();
+    virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
+    virtual void FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &to, float *costs);
+    virtual void FUN_0045bfc9(std::vector<EEComplexUnit *> &units);
+    virtual float SlotAC();
+    virtual float SlotB0() { return 1.0f; }
+    virtual bool FUN_0045c8ba(const EECPILocation &place) { return true; }
+    virtual bool FUN_0045bd56();
+    virtual void Slot158(const U2DRectangle<S32> &area, bool isAll);
+    virtual bool FUN_0045ccc3() { return false; }
+    virtual void Slot178(const U2DPoint<S32> &from, const U2DPoint<S32> &to);
+    virtual void Slot184() {}
 };
 
 // Aircraft.
@@ -529,17 +650,45 @@ class EECPASGAir : public EECPAttackSubGroup {
 public:
     EECPASGAir(EECPAttackGroup *group, S32 kind);
     virtual ~EECPASGAir();
-    virtual void Slot158(const U2DRectangle<S32> &area, U32 time);
-    virtual void Slot178(U32 first, U32 second);
-    virtual void Slot1DC();
-    virtual void Slot1E0();
-    virtual void Slot1E4();
-    // those it can fly to
-    virtual void Slot1E8(const std::vector<EECPILocation> &places, std::vector<EECPILocation> &targets);
-    virtual void Slot1EC();
-    virtual void Slot1F0();
-    virtual void Slot1F4();
-
+    virtual void FUN_00459980(std::vector<U32> &classes, std::vector<U32> &units, U16 area, S32 town);
+    virtual void FUN_00459b93(const EECPAGTask &task);
+    virtual void FUN_00459de3() {}
+    virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
+    virtual void FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &to, float *costs);
+    virtual void FUN_0045b4fb();
+    virtual float SlotA8();
+    virtual float SlotB0();
+    virtual float SlotB4();
+    virtual bool FUN_0045c8ba(const EECPILocation &place);
+    // it may be in its airport, too
+    virtual bool FUN_0045cbea(EEComplexUnit *unit, EEUnitGoal *goal, bool isBefore, U32 state);
+    virtual void FUN_0045e6d1(U32 state, U32 time);
+    virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);
+    virtual void FUN_0045d53b(const EECPILocation &place);
+    virtual void FUN_0045d55b(EECPAttackSubGroupUnit *unit, const EECPILocation &place, bool isForced);
+    virtual bool FUN_0045e325() { return false; }
+    virtual bool FUN_0045e888(U32 condition, U32 time);
+    virtual bool FUN_0045ad9b();
+    virtual bool FUN_0045bd56();
+    virtual void Slot158(const U2DRectangle<S32> &area, bool isAll);
+    virtual void FUN_0045cc81();
+    virtual void FUN_0045eb89(U32 time);
+    virtual bool FUN_0045ccc3() { return false; }
+    virtual void FUN_0045d347();
+    virtual void Slot178(const U2DPoint<S32> &from, const U2DPoint<S32> &to);
+    virtual void Slot198();                                         // what each of it likes to attack
+    virtual bool FUN_0045f234(U32 time);
+    virtual bool FUN_0045f4f5(U32 time);
+    virtual bool FUN_004422e8();                                    // whether one of it is on no tile
+    virtual S32 FUN_004429fa(const EECPILocation &place);           // how many can fly there from their airports
+    virtual bool FUN_00443050(const EECPILocation &place);          // whether any can
+    // those it can fly to, with something of whom it attacks
+    virtual void FUN_00443899(const std::vector<EECPILocation> &places, std::vector<EECPILocation> &targets);
+    virtual void FUN_004427cb(U32 time);                            // goes to where its task is
+    virtual void FUN_00442b2b();                                    // takes its new units, or sends all home
+    // who can attack what: whether anybody can anything. For all targets, not only until one is found; until the
+    // first unit for each; those that nobody can are dropped
+    virtual bool FUN_004430b6(bool withAll, bool isOneEach, bool isDropped);
 };
 
 ASSERT_SIZE(EECPASGAir, 0x1e4);
@@ -549,10 +698,30 @@ class EECPASGSea : public EECPAttackSubGroup {
 public:
     EECPASGSea(EECPAttackGroup *group, S32 kind);
     virtual ~EECPASGSea();
-    virtual void Slot158(const U2DRectangle<S32> &area, U32 time);
-    virtual void Slot178(U32 first, U32 second);
-    virtual void Slot1DC();
-    virtual void Slot1E0();
+    virtual void FUN_00459980(std::vector<U32> &classes, std::vector<U32> &units, U16 area, S32 town);
+    virtual void FUN_00459de3() {}
+    virtual bool FUN_0045a524(U2DPoint<S32> &tile, bool withLocked, bool isNow);
+    virtual S32 FUN_0045b1c9();                                     // the lesser ones, too
+    virtual void FUN_0045bfc9(std::vector<EEComplexUnit *> &units);
+    virtual bool FUN_0045c8ba(const EECPILocation &place);
+    virtual bool FUN_0045c821(const EECPILocation &place);
+    virtual void FUN_0045e6d1(U32 state, U32 time);
+    virtual bool FUN_0045eb9b(const EECPAGTask &task);
+    virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);
+    virtual void FUN_0045d53b(const EECPILocation &place);
+    virtual bool FUN_0045e325() { return false; }
+    virtual bool FUN_0045e888(U32 condition, U32 time);
+    virtual void FUN_0045bcea(EECPILocation &place);
+    virtual bool FUN_0045bd56();
+    virtual void Slot158(const U2DRectangle<S32> &area, bool isAll);
+    virtual void FUN_0045eb89(U32 time);
+    virtual bool FUN_0045ccc3();                                    // whether some of it are of the family 21, and others aren't
+    virtual void Slot178(const U2DPoint<S32> &from, const U2DPoint<S32> &to);
+    virtual bool FUN_0045f234(U32 time);
+    virtual bool FUN_0045f4f5(U32 time);
+    virtual bool FUN_0045f6f5(U32 time);
+    virtual S32 FUN_0044e836();                                     // how many are of the family 21
+    virtual bool FUN_0044eb3b(const EECPILocation &place);          // whether it's there, as the others have it
 };
 
 ASSERT_SIZE(EECPASGSea, 0x1e4);
@@ -562,29 +731,44 @@ class EECPASGSubmarine : public EECPASGSea {
 public:
     EECPASGSubmarine(EECPAttackGroup *group, S32 kind);
     virtual ~EECPASGSubmarine();
-    virtual void Slot1E4();
+    virtual void FUN_0045a1b0();
+    virtual void Slot158(const U2DRectangle<S32> &area, bool isAll);
+    virtual bool FUN_0045ccc3() { return false; }
+    virtual void FUN_0045d7bb();
+    virtual bool FUN_0045073e();                                    // finds out mUnknown1e4
 
-    U32 mUnknown1e4;                                // 1e4
+    bool mUnknown1e4;                               // 1e4  it attacks buildings, too
 };
 
 ASSERT_SIZE(EECPASGSubmarine, 0x1e8);
+
+// EECPASGTransport::mUnknownc (our names)
+enum {
+    kTransportNew = 0,
+    kTransportLoads = 1,
+    kTransportUnloads = 2
+};
 
 // What those that take others across have in common.
 class EECPASGTransport {
 public:
     EECPASGTransport();
     virtual ~EECPASGTransport();
-    virtual void TransportSlot4();
-    virtual void TransportSlot8();
-    virtual void TransportSlotC();
-    virtual void TransportSlot10();
-    virtual void TransportSlot14();
-    virtual void TransportSlot18();
-    virtual void TransportSlot1C();
-    virtual void TransportSlot20(EECPASGLand *group);       // whom it takes
-    virtual void TransportSlot24();
+    virtual S32 FUN_0044f7c4() = 0;                                 // how many are in them
+    virtual S32 FUN_00444f7c() = 0;                                 // how much room they have
+    virtual bool TransportSlotC() { return true; }
+    virtual S32 FUN_00450bf5(U32 major, U32 minor, FSFile &file);   // loads it
+    virtual void FUN_00445838() = 0;                                // has the rest come aboard
+    virtual S32 FUN_00450c2a(U32 major, U32 minor);                 // after loading everything
+    virtual S32 FUN_00450ca5(U32 major, U32 minor, FSFile &file);   // saves it
+    virtual void FUN_00450cea(EECPASGLand *group);                  // whom it takes
+    virtual void FUN_00445a0f(EECPILocation &place) = 0;            // puts them ashore there
 
-    unsigned char mUnknown4[0xc];                   // 4
+    void FUN_00450c80();                            // lets go of whom it takes
+
+    EECPASGLand *mUnknown4;                         // 4    whom it takes; it holds a reference
+    EECPAttackSubGroup *mUnknown8;                  // 8    itself
+    S32 mUnknownc;                                  // c    kTransportLoads and so on
 };
 
 ASSERT_SIZE(EECPASGTransport, 0x10);
@@ -593,7 +777,27 @@ class EECPASGAirTransport : public EECPASGAir, public EECPASGTransport {
 public:
     EECPASGAirTransport(EECPAttackGroup *group, S32 kind);
     virtual ~EECPASGAirTransport();
-    virtual void Slot1F8();
+    virtual void FUN_00459b93(const EECPAGTask &task);
+    virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
+    virtual void FUN_0045a1b0();
+    virtual float FUN_0045abc1(EECPAttackSubGroup *other);
+    virtual U2DPoint<S32> FUN_0045b1dc(bool isAnyAlly);
+    virtual void FUN_0045e6d1(U32 state, U32 time);
+    virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);
+    virtual S32 FUN_0045da13(U32 major, U32 minor);
+    virtual S32 FUN_0045dc5c(U32 major, U32 minor, FSFile &file);
+    virtual bool FUN_0045e888(U32 condition, U32 time);
+    virtual bool FUN_0045ef36(EEComplexUnit *unit);
+    virtual void FUN_0045cc81();
+    virtual void FUN_0045eb89(U32 time);
+    virtual void FUN_004427cb(U32 time);
+    virtual void FUN_00442b2b();
+    virtual void FUN_00445554();                                    // lets those that it takes come aboard
+
+    virtual S32 FUN_0044f7c4();
+    virtual S32 FUN_00444f7c();
+    virtual void FUN_00445838();
+    virtual void FUN_00445a0f(EECPILocation &place);
 };
 
 ASSERT_SIZE(EECPASGAirTransport, 0x1f4);
@@ -602,9 +806,36 @@ class EECPASGSeaTransport : public EECPASGSea, public EECPASGTransport {
 public:
     EECPASGSeaTransport(EECPAttackGroup *group, S32 kind);
     virtual ~EECPASGSeaTransport();
-    virtual void Slot1E4();
+    virtual void FUN_00459b93(const EECPAGTask &task);
+    virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
+    virtual void FUN_0045a1b0();
+    virtual float FUN_0045abc1(EECPAttackSubGroup *other);
+    virtual U2DPoint<S32> FUN_0045b1dc(bool isAnyAlly);
+    virtual void FUN_0045e6d1(U32 state, U32 time);
+    virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);
+    virtual void FUN_0045d55b(EECPAttackSubGroupUnit *unit, const EECPILocation &place, bool isForced);
+    virtual S32 FUN_0045da13(U32 major, U32 minor);
+    virtual S32 FUN_0045dc5c(U32 major, U32 minor, FSFile &file);
+    virtual bool FUN_0045e888(U32 condition, U32 time);
+    virtual bool FUN_0045ef36(EEComplexUnit *unit);
+    virtual void FUN_0045bcea(EECPILocation &place);
+    virtual void FUN_0045cc81();
+    virtual void FUN_0045eb89(U32 time);
+    virtual bool FUN_0045ccc3() { return false; }
+    virtual void FUN_0045d347();
+    virtual void FUN_00445554();                                    // lets those that it takes come aboard
+
+    virtual S32 FUN_0044f7c4();
+    virtual S32 FUN_00444f7c();
+    virtual void FUN_00445838();
+    virtual void FUN_00445a0f(EECPILocation &place);
+
+    void FUN_0044fe53();                            // goes to another tile within five
+    bool FUN_004500dc();                            // whether a unit beside one of it can't get aboard there
 };
 
 ASSERT_SIZE(EECPASGSeaTransport, 0x1f4);
+
+S32 FUN_0045049e(EEUnit *from, EEUnit *to);         // the direction from one to another, 0 to 7
 
 #endif

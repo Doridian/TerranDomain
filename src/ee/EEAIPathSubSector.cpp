@@ -7,6 +7,7 @@
 #include "EEUnitAction.h"
 #include "EEUnitClass.h"
 #include "EEWorld.h"
+#include "Passable.h"
 #include "RTSTile.h"
 #include "UnitAIWords.h"
 
@@ -172,4 +173,19 @@ bool EEAIPathSubSector::FUN_0042eb94(EEAIPathSubSector *other)
         mNeighbours.erase(found);
     }
     return result;
+}
+
+bool EEAIPathSubSector::FUN_0042eae8(EEAIPathSubSector *other, const Passable_0061e60c &passable)
+{
+    std::vector<SubSectorPair> between;
+    bool isFree = true;
+
+    if (other != NULL && FUN_0041e7c3(other) && other != this) {
+        other->FUN_0042e988(mID, between);
+        isFree = between.size() == 0;
+        for (S32 i = between.size() - 1; i >= 0 && !isFree; i--)
+            if (passable.mIsPassable[between[i].first->mKind] == true || passable.mIsPassable[between[i].second->mKind] == true)
+                isFree = true;
+    }
+    return isFree;
 }

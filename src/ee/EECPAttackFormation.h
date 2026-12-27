@@ -6,7 +6,10 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 
+#include <vector>
+
 class EECPAttackSubGroup;
+class EECPAttackSubGroupUnit;
 class EECPILocation;
 
 class EECPAttackFormation {
@@ -18,7 +21,9 @@ public:
     virtual void FUN_00452c88(const EECPILocation &place, float facing);    // sends its units there
     virtual void FUN_00452d16();
 
-    unsigned char mUnknown4[0x10];              // 4    a vector
+    U32 FUN_0040dd91() const { return mUnits.size(); }
+
+    std::vector<EECPAttackSubGroupUnit *> mUnits;   // 4    (our name)
     EECPAttackSubGroup *mGroup;                 // 14
     bool mUnknown18;                            // 18
 };

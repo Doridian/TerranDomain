@@ -189,6 +189,10 @@ missing `fldz` was a member that nobody set to 0. In doubt make the operands' or
 A plain name is for all overloads, and every one of them is compared there: if one fails, write
 the mangled name of the right one.
 
+Such a row takes the address away from what the tests learn by themselves. A `vector<T>::insert` for one kind of
+pointer is folded with those for all others, and a row that names one leaves the rest without an
+original ("nobody has written this yet"). Name all of our instances in it, or none.
+
 The plug-ins' `vector` members can't match: their compiler, 8799, makes an iterator right where
 it's passed, 8168 copies it there. `make audit-check` (part of `make typecheck`) is the self-test.
 

@@ -114,19 +114,64 @@
 00406aab	EEComplexDoppelganger::FUN_00406aab	match	
 00406aaf	EEComplexDoppelganger::FUN_00406aaf	match	
 00406ab8	EEComplexDoppelganger::FUN_00406ab8	match	
+00406abc	EECPASGUAirBomber::EECPASGUAirBomber	match	
+00406adf	EECPASGUAirBomber::`scalar deleting dtor'	match	
+00406afb	EECPASGUAirBomber::EECPASGUAirBomber	match	
+00406b1a	EECPASGUAirBomber::~EECPASGUAirBomber	match	
+00406b25	EECPASGUAirBomber::FUN_0046286f	match	
+00406bf9	EECPASGUAirBomber::FUN_004637de	match	
+00406d52	EECPASGUAirBomber::FUN_00463d1f	match	
 00406d8f	EECPAttackSubGroupUnit::FUN_00406d8f	match	
+00406da8	EECPASGUAircraftCarrier::EECPASGUAircraftCarrier	match	
+00406dcb	EECPASGUAircraftCarrier::`scalar deleting dtor'	match	
+00406de7	EECPASGUAircraftCarrier::EECPASGUAircraftCarrier	match	
+00406e06	EECPASGUAircraftCarrier::~EECPASGUAircraftCarrier	match	
+00406e11	EECPASGUAirFighter::EECPASGUAirFighter	match	
+00406e34	EECPASGUAirFighter::`scalar deleting dtor'	match	
+00406e50	EECPASGUAirFighter::EECPASGUAirFighter	match	
+00406e68	EECPASGUAirFighter::~EECPASGUAirFighter	match	
+00406e73	EECPASGUAirFighter::FUN_004637de	match	
+00406f92	EECPASGUHelicopter::EECPASGUHelicopter	match	
+00406fb5	EECPASGUHelicopter::`scalar deleting dtor'	match	
+00406fd1	EECPASGUHelicopter::EECPASGUHelicopter	match	
+00406ff0	EECPASGUHelicopter::~EECPASGUHelicopter	match	
+004071b1	EECPASGUMechPriest::EECPASGUMechPriest	match	
+004071d4	EECPASGUMechPriest::`scalar deleting dtor'	match	
+004071f0	EECPASGUMechPriest::EECPASGUMechPriest	match	
+0040720f	EECPASGUMechPriest::~EECPASGUMechPriest	match	
+00409835	EEUnitClass::FUN_00409835	match	
 00409870	EECPAttackSubGroup::FUN_00409870	match	
 004098ac	EECPAttackSubGroup::FUN_004098ac	match	
 00409914	Class_00409914::FUN_00409914	match	
 00409931	Class_00409914::FUN_00409931	match	
+00409a41	EECPASGUPriest::EECPASGUPriest	match	
+00409a64	EECPASGUPriest::`scalar deleting dtor'	match	
+00409a80	EECPASGUPriest::EECPASGUPriest	match	
+00409a9f	EECPASGUPriest::~EECPASGUPriest	match	
+00409aaa	EECPASGUPriest::FUN_004617c3	match	
+00409acd	EECPASGUPriest::FUN_004620df	match	
+00409afe	EECPASGUPriest::FUN_0046286f	match	
+00409b9b	EECPASGUPriest::FUN_00463b0d	match	
 0040cebd	EECalamityManager::Instance	match	
 0040cfc7	FUN_0040cfc7	match	
 0040dcce	EEPlayer::FUN_0040dcce	match	
 0040dd2e	EEAIArea::FUN_0040dd2e	match	
 0040dd73	EEUnitSetManager::FUN_0040dd73	match	
-0040dd91	EECPAttackGroup::FUN_0040dd91	match	
+0040dd91	EECPAttackFormation::FUN_0040dd91	match	
 0040dda4	U2DPolygon<long>::FUN_0040dda4	match	
 0040ddc6	U2DRectangle<long>::FUN_0040ddc6	match	
+0040ddec	EECPASGUSea::EECPASGUSea	match	
+0040de0f	EECPASGUSea::`scalar deleting dtor'	match	
+0040de2b	EECPASGUSea::EECPASGUSea	match	
+0040de4a	EECPASGUSea::~EECPASGUSea	match	
+0040de55	EECPASGUMechPriest::FUN_004637de	match	
+0040de61	EECPASGUTransport::EECPASGUTransport	match	
+0040de84	EECPASGUTransport::`scalar deleting dtor'	match	
+0040dea0	EECPASGUTransport::EECPASGUTransport	match	
+0040debf	EECPASGUTransport::~EECPASGUTransport	match	
+0040deca	EECPASGUTransport::FUN_00463688	match	
+0040deda	EECPASGUTransport::FUN_00463b77	match	
+0040df5c	EECPASGUTransport::FUN_0046428a	match	
 0040df6c	EEDoppelgangerManager::EEDoppelgangerManager	match	
 0040df89	EEDoppelgangerManager::`scalar deleting dtor'	match	
 0040dfa5	EEDoppelgangerManager::~EEDoppelgangerManager	match	
@@ -728,6 +773,7 @@
 0042e814	EEAIPathSubSector::FUN_0042e814	match	
 0042e988	EEAIPathSubSector::FUN_0042e988	match	
 0042e9de	EEAIPathSubSector::FUN_0042e9de	equiv	
+0042eae8	EEAIPathSubSector::FUN_0042eae8	match	
 0042eb94	EEAIPathSubSector::FUN_0042eb94	match	
 0042ec48	EEAIPathSubSector::FUN_0042ec48	match	
 0042ec8b	EEAIPathSubSector::FUN_0042ec8b	match	
@@ -851,29 +897,228 @@
 00442246	EECPAGTask::FUN_00442246	match	
 00442267	EECPAGTask::`scalar deleting dtor'	match	
 00442283	EECPAGTask::~EECPAGTask	match	
+004422a5	EECPASGAir::EECPASGAir	match	
+004422c1	EECPASGAir::`scalar deleting dtor'	match	
+004422dd	EECPASGAir::~EECPASGAir	match	
+004422e8	EECPASGAir::FUN_004422e8	match	
+00442368	EECPASGAir::FUN_00459b93	match	
+004423a0	EECPASGAir::FUN_00459ca3	equiv	
+00442628	EECPASGAir::FUN_0045ad9b	match	
+0044265a	EECPASGAir::FUN_0045b4fb	match	
+004426cc	EECPASGAir::FUN_0045bd56	equiv	
+004427cb	EECPASGAir::FUN_004427cb	match	
+0044281d	EECPASGAir::Slot158	equiv	
+004428dd	EECPASGAir::FUN_0045c8ba	equiv	
+004429fa	EECPASGAir::FUN_004429fa	equiv	
+00442ad8	EECPASGAir::FUN_0045cbea	match	
+00442b2b	EECPASGAir::FUN_00442b2b	match	
+00442c2a	EECPASGAir::FUN_0045cc81	match	
+00442cf5	EECPASGAir::FUN_0045e6d1	match	
+00442dba	EECPASGAir::FUN_0045eb89	equiv	
+00443050	EECPASGAir::FUN_00443050	match	
+00443064	EECPASGAir::FUN_0045cfea	match	
+0044308a	EECPASGAir::FUN_0045d347	match	
+004430b6	EECPASGAir::FUN_004430b6	equiv	
+00443271	EECPASGAir::FUN_0045d53b	equiv	
+0044355f	EECPASGAir::FUN_0045d55b	equiv	
+004437c4	EECPASGAir::Slot178	match	
+00443899	EECPASGAir::FUN_00443899	equiv	
+00443952	EECPASGAir::Slot198	equiv	
+00443cd9	EECPASGAir::FUN_0045e888	equiv	
+00443d3b	EECPASGAir::FUN_0045f234	match	
+00443d6c	EECPASGAir::FUN_0045f4f5	equiv	
 00444007	std::vector<EECPILocation, std::allocator<EECPILocation> >::push_back	match	
+0044445c	FUN_00488b73	equiv	
 004446d3	EEComplexUnit::FUN_004446d3	match	
 004446ef	EEInfluenceTable::FUN_004446ef	match	
 0044471f	EECPIntelligence::FUN_0044471f	match	
 00444760	EECPPersonnelRequest::FUN_00444760	match	
 00444767	EECPPersonnelRequest::FUN_00444767	match	
+00444784	EECPAttackSubGroupUnitPrejudice::`scalar deleting dtor'	match	
 004447a1	EECPAttackSubGroupUnit::FUN_004447a1	match	
 004447b7	EECPAttackSubGroup::FUN_004447b7	match	
+004447d4	EECPASGAir::SlotA8	match	
+004447e8	EECPASGAir::SlotB0	match	
+004447ef	EECPASGAir::SlotB4	match	
 00444c0a	std::vector_iterator<U2DGrahamsAlgorithm<long>::IndexedPoint, U2DGrahamsAlgorithm<long>::IndexedPoint *, U2DGrahamsAlgorithm<long>::IndexedPoint &>::operator+	match	
+00444d19	EECPASGAirTransport::EECPASGAirTransport	match	
+00444d57	EECPASGAirTransport::`scalar deleting dtor'	match	
+00444d73	EECPASGAirTransport::~EECPASGAirTransport	match	
+00444d9c	EECPASGAir::FUN_00459980	equiv	
+00444e54	EECPASGAirTransport::FUN_00459b93	match	
 00444e8c	EEAEExtraDamageFunctor::Slot30	match	
+00444e8f	EECPASGAirTransport::FUN_0045a1b0	match	
+00444ea6	EECPASGAirTransport::FUN_0045abc1	match	
+00444f6c	EECPASGAir::FUN_0045b045	match	
+00444f7c	EECPASGAirTransport::FUN_00444f7c	match	
+00444fbd	EECPASGAirTransport::FUN_0045b1dc	equiv	
+004451e5	EECPASGAirTransport::FUN_004427cb	match	
+0044525d	EECPASGAirTransport::FUN_00442b2b	match	
+00445363	EECPASGAirTransport::FUN_0045cc81	match	
+00445457	EECPASGAirTransport::FUN_0045e6d1	match	
+00445554	EECPASGAirTransport::FUN_00445554	match	
+004455ef	EECPASGAirTransport::FUN_0045eb89	equiv	
+00445807	EECPASGAirTransport::FUN_0045cfea	match	
+00445838	EECPASGAirTransport::FUN_00445838	match	
+004458ba	EECPASGAirTransport::FUN_0045da13	match	
+004458f1	EECPASGAirTransport::FUN_0045e888	match	
+00445a0f	EECPASGAirTransport::FUN_00445a0f	equiv	
 00445c59	std::vector<EEPlayer *, std::allocator<EEPlayer *> >::push_back	match	
+00445c85	IsLandTarget::FUN_00445c85	equiv	
+00446026	IsAirTarget::FUN_00446026	equiv	
+00446124	IsSeaTarget::FUN_00446124	equiv	
+004462ad	IsSeaTarget::FUN_004462ad	equiv	
+004463a6	IsHelicopterTarget::FUN_004463a6	equiv	
+0044650d	EEAIContinentManager::FUN_0044650d	match	
+00446535	EECPASGHelicopter::EECPASGHelicopter	match	
+00446551	EECPASGHelicopter::`scalar deleting dtor'	match	
+0044656d	EECPASGHelicopter::~EECPASGHelicopter	match	
+00446578	EECPASGHelicopter::FUN_00459ca3	match	
+0044658c	EECPASGHelicopter::FUN_0045bd56	match	
+004465a6	EECPASGHelicopter::FUN_0045bfc9	match	
+004465f4	EECPASGHelicopter::Slot158	equiv	
+004466bb	EECPASGHelicopter::Slot178	match	
+0044675e	FUN_00488b73	equiv	
+004468fc	EECPASGLand::SlotA8	match	
+00446910	EECPASGLand::SlotB4	match	
+00446924	EECPASGHelicopter::SlotAC	match	
 0044695d	EEAIGPGModifierLandWallAvoider::FUN_00414b89	match	
+00446ad5	EECPASGLand::EECPASGLand	match	
+00446b6c	EECPASGLand::`scalar deleting dtor'	match	
+00446b88	EECPASGLand::~EECPASGLand	match	
+00446bb6	EECPASGLand::FUN_00446bb6	match	
+00446c51	EECPASGLand::FUN_00459b93	match	
+00446c80	EECPASGLand::FUN_00459ca3	match	
+00446ca1	EECPASGLand::Slot140	match	
+00446d64	EECPASGLand::FUN_00446d64	match	
+00446d69	EECPASGLand::FUN_00446d69	equiv	
+00447013	EECPASGLand::FUN_00447013	match	
+0044705d	EECPASGLand::FUN_0045a1b0	match	
+0044706e	EECPASGLand::FUN_0044706e	match	
+00447079	EECPASGLand::FUN_00447079	match	
+004470d5	EECPASGLand::FUN_004470d5	match	
+00447118	EECPASGLand::FUN_00447118	match	
+00447184	EECPASGLand::FUN_00447184	match	
+004471d1	EECPASGLand::FUN_0045abc1	match	
+00447227	EECPASGLand::FUN_00447227	equiv	
+004472a9	EECPASGLand::FUN_0045ad2f	equiv	
+00447342	EECPASGLand::FUN_0045b045	equiv	
+00447724	EECPASGLand::FUN_0045b231	equiv	
+00447a2a	EECPASGLand::FUN_00447a2a	match	
+00447a72	EECPASGLand::FUN_00447a72	match	
+00447ab9	EECPASGLand::Slot1F4	match	
+00447b87	EECPASGLand::FUN_0045bd56	equiv	
+00447c73	EECPASGLand::FUN_0045bfc9	match	
+00447dec	EECPASGLand::FUN_00447dec	equiv	
+00447fdd	EECPASGLand::FUN_00447fdd	match	
+00448011	EECPASGLand::Slot158	equiv	
+004482be	EECPASGLand::FUN_0045c8ba	match	
+00448471	EECPASGLand::FUN_00448471	equiv	
+00448564	EECPASGLand::FUN_00448564	match	
+00448667	EECPASGLand::FUN_00448667	equiv	
+00448929	TransportLoad::FUN_00448929	match	
+00448943	EECPASGLand::FUN_00448943	equiv	
+00448b46	EECPASGLand::FUN_00448b46	match	
+00448b9a	EECPASGLand::FUN_00448b9a	equiv	
+00448cde	EECPASGLand::FUN_00448cde	equiv	
+00448f51	EECPASGLand::FUN_0045e6d1	equiv	
+004491dd	EECPASGLand::FUN_0045eb89	equiv	
+00449c96	EECPASGLand::FUN_00449c96	equiv	
 0044a42c	EEAIGraphPathGoalModifierBase::`scalar deleting dtor'	match	
+0044a450	EECPASGLand::FUN_0044a450	equiv	
+0044a9c5	EECPASGLand::FUN_0044a9c5	equiv	
+0044aa6b	EECPASGLand::FUN_0045cfea	equiv	
+0044ac8e	EECPASGLand::FUN_0044ac8e	equiv	
+0044b101	EECPASGLand::FUN_0045d53b	match	
+0044b11b	EECPASGLand::FUN_0044b11b	equiv	
+0044b30d	EECPASGLand::FUN_0044b30d	equiv	
+0044b87d	EECPASGLand::FUN_0044b87d	equiv	
+0044bc57	EECPASGLand::Slot178	equiv	
+0044bdbf	EECPASGLand::Slot184	equiv	
+0044c1dc	EECPASGLand::FUN_0044c1dc	match	
+0044c1ec	EECPASGLand::FUN_0044c1ec	match	
+0044c294	EECPASGLand::FUN_0045da13	equiv	
+0044c324	EECPASGLand::FUN_0045dc5c	equiv	
+0044c4ab	EECPASGLand::FUN_0044c4ab	match	
+0044c4e9	EECPASGLand::FUN_0045e25a	equiv	
+0044c5c9	EECPASGLand::FUN_0044c5c9	match	
+0044c6b7	EECPASGLand::FUN_0045edf6	match	
+0044c6db	EECPASGLand::FUN_0045e888	match	
+0044c9b2	EECPASGLand::FUN_0044c9b2	equiv	
+0044d85c	FUN_00488b73	equiv	
+0044dae0	FUN_0044dae0	match	
 0044e46e	RTSTile::FUN_0044e46e	match	
+0044e4e0	EEComplexUnit::FUN_0044e4e0	match	
 0044e535	EECPILocation::Clear	match	
 0044e547	EECPILocation::FUN_0044e547	match	
+0044e55f	EECPAttackSubGroup::FUN_0044e55f	match	
+0044e57e	EECPAttackSubGroup::FUN_0044e57e	match	
+0044e595	EECPASGLand::SlotAC	match	
+0044e5a9	EECPASGLand::SlotB0	match	
 0044e5dc	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::push_back	match	
+0044e774	EECPASGSea::EECPASGSea	match	
+0044e790	EECPASGSea::`scalar deleting dtor'	match	
+0044e7ac	EECPASGSea::~EECPASGSea	match	
+0044e7b7	EECPASGSea::FUN_0045a524	match	
+0044e80b	EECPASGSea::FUN_0045b1c9	match	
+0044e836	EECPASGSea::FUN_0044e836	match	
+0044e878	EECPASGSea::FUN_0045bd56	equiv	
+0044e959	EECPASGSea::Slot158	equiv	
+0044eade	EECPASGSea::FUN_0045c8ba	equiv	
+0044eb3b	EECPASGSea::FUN_0044eb3b	match	
+0044eb47	EECPASGSea::FUN_0045c821	match	
+0044ec06	EECPASGSea::FUN_0045e6d1	match	
+0044ed11	EECPASGSea::FUN_0045eb89	equiv	
+0044f0c2	EECPASGSea::FUN_0045ccc3	match	
+0044f0e8	EECPASGSea::FUN_0045eb9b	match	
+0044f123	EECPASGSea::FUN_0045cfea	match	
+0044f137	EECPASGSea::FUN_0045d53b	match	
+0044f143	EECPASGSea::Slot178	equiv	
+0044f201	EECPASGSea::FUN_0045e888	match	
+0044f23e	EECPASGSea::FUN_0045f4f5	equiv	
+0044f403	EECPASGSea::FUN_0045f6f5	match	
+0044f490	FUN_00488b73	equiv	
 0044f62e	EEAIContinentManager::FUN_0044f62e	match	
 0044f641	EECPILocation::FUN_0044f641	match	
+0044f741	EECPASGSeaTransport::EECPASGSeaTransport	match	
+0044f77f	EECPASGSeaTransport::`scalar deleting dtor'	match	
+0044f79b	EECPASGSeaTransport::~EECPASGSeaTransport	match	
+0044f7c4	EECPASGAirTransport::FUN_0044f7c4	match	
+0044f807	EECPASGSeaTransport::FUN_0045b1dc	equiv	
+0044f958	EECPASGSeaTransport::FUN_0045bcea	match	
+0044f9d8	EECPASGSeaTransport::FUN_0045cc81	match	
+0044fa00	EECPASGSeaTransport::FUN_0045e6d1	match	
+0044fb92	EECPASGSeaTransport::FUN_0045eb89	equiv	
+0044fe22	EECPASGSeaTransport::FUN_0045cfea	match	
+0044fe53	EECPASGSeaTransport::FUN_0044fe53	match	
+0044fedb	EECPASGSeaTransport::FUN_0045d347	equiv	
+0044ffee	EECPASGSeaTransport::FUN_0045d55b	match	
+004500ab	EECPASGAirTransport::FUN_0045dc5c	match	
+004500dc	EECPASGSeaTransport::FUN_004500dc	equiv	
+004502cd	EECPASGSeaTransport::FUN_0045e888	match	
+00450401	EECPASGAirTransport::FUN_0045ef36	match	
+0045049e	FUN_0045049e	match	
 004504c1	EECPASGStats::FUN_004504c1	match	
 004504fd	EECPASGStats::FUN_004504fd	match	
 00450554	EECPASGStats::FUN_00450554	match	
 004506cb	EECPASGStats::`scalar deleting dtor'	match	
+004506e8	EECPASGSubmarine::EECPASGSubmarine	match	
+0045070b	EECPASGSubmarine::`scalar deleting dtor'	match	
+00450727	EECPASGSubmarine::~EECPASGSubmarine	match	
+00450732	EECPASGSubmarine::FUN_0045a1b0	match	
+0045073e	EECPASGSubmarine::FUN_0045073e	match	
+004507aa	EECPASGSea::FUN_0045bcea	match	
+0045082a	EECPASGSea::FUN_0045bfc9	equiv	
+00450ad1	EECPASGSubmarine::Slot158	equiv	
+00450baa	EECPASGSubmarine::FUN_0045d7bb	match	
+00450bbe	EECPASGTransport::EECPASGTransport	match	
+00450bd2	EECPASGTransport::`scalar deleting dtor'	match	
+00450bee	EECPASGTransport::~EECPASGTransport	match	
+00450bf5	EECPASGTransport::FUN_00450bf5	match	
+00450c2a	EECPASGTransport::FUN_00450c2a	equiv	
+00450c80	EECPASGTransport::FUN_00450c80	match	
+00450ca5	EECPASGTransport::FUN_00450ca5	match	
+00450cea	EECPASGTransport::FUN_00450cea	match	
 00450d0b	EECPAttackCommander::EECPAttackCommander	match	
 00450d56	EECPAttackCommander::`scalar deleting dtor'	match	
 00450d72	EECPAttackCommander::~EECPAttackCommander	match	
@@ -1080,7 +1325,7 @@
 0046043c	std::sort	match	
 004605b6	RTSPhysics::FUN_004605b6	match	
 0046123f	EEComplexUnit::FUN_0046123f	match	
-0046125c	EEFOLocationScreenBase::FUN_0046125c	match	
+0046125c	EEFOLocationScreenEnsureContinentAndPathOverlay::FUN_0046125c	match	
 004612b1	EEFOLocationScreenEnsureContinentAndPathOverlay::`scalar deleting dtor'	match	
 004612ef	EECPPersonnel::FUN_004612ef	match	
 00461319	EECPAttackGroup::FUN_00461319	match	
@@ -1088,7 +1333,43 @@
 0046134c	EECPASTargetUnit::FUN_0046134c	match	
 0046136f	EECPAttackSubGroupUnit::FUN_0046136f	match	
 004613b2	UMemoryPool<EECPASTargetUnit>::`scalar deleting dtor'	match	
+00461518	EECPAttackSubGroupUnitPrejudice::FUN_00461518	match	
+00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit	equiv	
+00461657	EECPAttackSubGroupUnit::`scalar deleting dtor'	match	
+00461673	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit	match	
+00461712	EECPAttackSubGroupUnit::~EECPAttackSubGroupUnit	match	
+00461768	EECPAttackSubGroupUnit::FUN_00461768	match	
+004617c3	EECPAttackSubGroupUnit::FUN_004617c3	match	
+004617ec	EECPAttackSubGroupUnit::FUN_004617ec	match	
+00461827	EECPAttackSubGroupUnit::FUN_00461827	match	
+00461854	EECPAttackSubGroupUnit::FUN_00461854	equiv	
+00461ebc	EECPAttackSubGroupUnit::FUN_00461ebc	match	
+00461ec5	EECPAttackSubGroupUnit::FUN_00461ec5	equiv	
+004620df	EECPAttackSubGroupUnit::FUN_004620df	equiv	
+0046286f	EECPAttackSubGroupUnit::FUN_0046286f	match	
+00462981	EECPAttackSubGroupUnit::FUN_00462981	equiv	
+00463114	EEFleeFromLocationScreenCheckPathAreaID::FUN_00463114	match	
+00463173	EECPAttackSubGroupUnit::FUN_00463173	equiv	
+00463340	EECPAttackSubGroupUnit::FUN_00463340	match	
+00463688	EECPAttackSubGroupUnit::FUN_00463688	match	
+004637de	EECPAttackSubGroupUnit::FUN_004637de	equiv	
+00463b0d	EECPAttackSubGroupUnit::FUN_00463b0d	match	
+00463b77	EECPAttackSubGroupUnit::FUN_00463b77	match	
+00463beb	EECPAttackSubGroupUnit::FUN_00463beb	equiv	
+00463d1f	EECPAttackSubGroupUnit::FUN_00463d1f	match	
+00463d6d	EECPAttackSubGroupUnit::FUN_00463d6d	match	
+00463eac	EECPAttackSubGroupUnit::FUN_00463eac	match	
+00463fae	EECPAttackSubGroupUnit::FUN_00463fae	match	
 00464072	EEAIAStarPathGraphGoal::FUN_00464072	match	
+00464088	EECPAttackSubGroupUnit::FUN_00464088	match	
+00464207	EECPAttackSubGroupUnit::FUN_00464207	match	
+0046428a	EECPAttackSubGroupUnit::FUN_0046428a	match	
+0046438b	EECPAttackSubGroupUnit::FUN_0046438b	match	
+00464417	EECPAttackSubGroupUnit::FUN_00464417	match	
+0046441c	EECPAttackSubGroupUnit::FUN_0046441c	match	
+00464722	std::tree<unsigned short, unsigned short, std::less<unsigned short>, std::allocator<unsigned short> >::tree<unsigned short, unsigned short, std::less<unsigned short>, std::allocator<unsigned short> >	match	
+00464f6d	EEFleeFromLocationScreenBase::`scalar deleting dtor'	match	
+00464f8a	EECPAttackSubGroupUnit::FUN_00464f8a	match	
 00465008	TownContinentSorter::operator()	match	
 00465082	ChokePointSorter::operator()	match	
 004650f8	EECPBuildManager::EECPBuildManager	match	
@@ -1760,6 +2041,7 @@
 00496002	EECPUnitSelector::FUN_00496002	match	
 00496056	EECPUnitSelector::FUN_00496056	match	
 00496134	EECPUnitSelector::FUN_00496134	equiv	
+0049628c	std::tree<long, std::pair<const long, long>, std::less<long>, std::allocator<std::pair<const long, long> > >::tree<long, std::pair<const long, long>, std::less<long>, std::allocator<std::pair<const long, long> > >	match	
 00496648	FUN_00496648	match	
 00496748	EECPPersonnel::FUN_00496748	match	
 004973e0	EEUnitClass::FUN_004973e0	match	
@@ -2403,7 +2685,7 @@
 004b6e25	EEMGatherResource::ExportMessage	match	
 004b6eb4	EEMGatherResource::GetMessageLabel	match	
 004b6eba	EEMGatherResource::ImportMessage	match	
-004b6f21	EEMAddPatrolPoint::IsResponse	match	
+004b6f21	EECPASGUTransport::FUN_00463b0d	match	
 004b6f26	EEMAddRemoveResources::ExportSize	match	
 004b6f2a	EEMHackANewUnit::ExportMessage	match	
 004b6fcc	EEMHackANewUnit::ImportMessage	match	
@@ -3862,6 +4144,8 @@
 00521b3f	Class_0052198c::FUN_00521b3f	match	
 00522dfc	EEMStartLoading::EEMStartLoading	match	
 00522e30	EEUIEMSEMultiPlayer::`scalar deleting dtor'	match	
+00522f7d	EEAIGPGModifierStormRoutePlannerSnow::FUN_00414b89	match	
+00523007	EEAIGPGModifierStormRoutePlannerRain::FUN_00414b89	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	FUN_005248d4	match	
 005248d5	EEPlayerOptions::FUN_005248d5	match	
@@ -6257,7 +6541,7 @@
 006159ae	EEUGPatrol::FUN_0062871e	match	
 006159be	EEPPatrolGroup::FUN_006159be	match	
 006159d1	EEUGPatrol::FUN_004c2099	match	
-006159d7	EEUGCastCalamity::FUN_004c209f	match	
+006159d7	EEFOLocationScreenBase::FUN_00629111	match	
 00615a1f	EEUGUnloadTransport::EEUGUnloadTransport	equiv	
 00615a87	EEUGUnloadTransport::~EEUGUnloadTransport	match	
 00615aa4	EEUGUnloadTransport::FUN_006283f8	match	
@@ -7213,4 +7497,4 @@
 0066d5e9	FUN_0066d5e9	match	
 0066d650	FUN_0066d650	match	
 0066d65e	FUN_0066d65e	match	
-006751fd	EEUGExplore::FUN_004c209f	match	
+006751fd	EECPASGHelicopter::FUN_0045c8ba	match	

@@ -395,3 +395,72 @@ S32 EEAIGPGModifierAirplaneAttackSubGroupRoutePlanner::FUN_00414b89(EEAIAStarGra
         cost = 1;
     return cost;
 }
+
+S32 EEAIGPGModifierStormRoutePlannerRain::FUN_00414b89(EEAIAStarGraphNode *from, EEAIPathSubSector *to)
+{
+    S32 cost;
+
+    if (from->mSubSector->mSector != to->mSector)
+        cost = ARE_STRAIGHT(from->mSubSector->mSector, to->mSector) ? 10 : 14;
+    else
+        cost = 1;
+    switch ((S32)to->mKind) {
+    case kPathAreaDeepWater:
+        cost += 20;
+        break;
+    case kPathAreaCliff:
+        cost += 20;
+        break;
+    case kPathAreaShallow:
+        cost += 20;
+        break;
+    case kPathAreaOutside:
+        cost += 500;
+        break;
+    case kPathAreaShallowNegative:
+    case kPathAreaShallowPositive:
+    case kPathAreaDeepNegative:
+    case kPathAreaDeepPositive:
+        cost = 1;
+        break;
+    default:
+        cost += 100;
+    }
+    return cost;
+}
+
+S32 EEAIGPGModifierStormRoutePlannerSnow::FUN_00414b89(EEAIAStarGraphNode *from, EEAIPathSubSector *to)
+{
+    S32 cost;
+
+    if (from->mSubSector->mSector != to->mSector)
+        cost = ARE_STRAIGHT(from->mSubSector->mSector, to->mSector) ? 10 : 14;
+    else
+        cost = 1;
+    switch ((S32)to->mKind) {
+    case kPathAreaCliff:
+        cost = 1;
+        break;
+    case kPathAreaLand:
+        cost += 2;
+        if (DAT_00917bc8.FUN_00425d38(to->mCenter) != NULL)
+            cost = 1;
+        break;
+    case kPathAreaForest:
+    case kPathAreaShallow:
+        cost += 20;
+        break;
+    case kPathAreaOutside:
+        cost += 500;
+        break;
+    case kPathAreaWall:
+    case kPathAreaGate:
+        cost += 5;
+        if (DAT_00917bc8.FUN_00425d38(to->mCenter) != NULL)
+            cost = 1;
+        break;
+    default:
+        cost += 100;
+    }
+    return cost;
+}

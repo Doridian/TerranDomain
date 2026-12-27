@@ -122,4 +122,28 @@ public:
 
 ASSERT_SIZE(EEAIGPGModifierAirplaneAttackSubGroupRoutePlanner, 0x54);
 
+// What has a storm of the weather go where it suits it. The base's name is RTTI's.
+class EEAIGPGModifierStormRoutePlannerBase : public EEAIGraphPathGoalModifierBase {
+public:
+    virtual bool FUN_00414b8f(EEAIPathSubSector *subSector, EEAIPathSubSector *from) { return true; }
+};
+
+ASSERT_SIZE(EEAIGPGModifierStormRoutePlannerBase, 0xc);
+
+// Along coasts.
+class EEAIGPGModifierStormRoutePlannerRain : public EEAIGPGModifierStormRoutePlannerBase {
+public:
+    virtual S32 FUN_00414b89(EEAIAStarGraphNode *from, EEAIPathSubSector *to);
+};
+
+ASSERT_SIZE(EEAIGPGModifierStormRoutePlannerRain, 0xc);
+
+// Over hills and cliffs.
+class EEAIGPGModifierStormRoutePlannerSnow : public EEAIGPGModifierStormRoutePlannerBase {
+public:
+    virtual S32 FUN_00414b89(EEAIAStarGraphNode *from, EEAIPathSubSector *to);
+};
+
+ASSERT_SIZE(EEAIGPGModifierStormRoutePlannerSnow, 0xc);
+
 #endif

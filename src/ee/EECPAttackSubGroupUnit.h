@@ -1,8 +1,7 @@
 // EECPAttackSubGroupUnit: what a computer player's group knows of a unit of
 // it, a state machine that gives it its orders, and what each kind of unit has
-// of its own. They aren't decompiled yet: this is only what units and groups
-// need of them. The virtual functions' names are their places, the classes'
-// the RTTI's.
+// of its own. The classes' names are the RTTI's. Of the base class and of the
+// prophets only what units and groups need of them is decompiled yet.
 #ifndef EE_EECPATTACKSUBGROUPUNIT_H
 #define EE_EECPATTACKSUBGROUPUNIT_H
 
@@ -11,11 +10,36 @@
 #include "../lle/UReferenceCounter.h"
 #include "EECPILocation.h"
 #include "EEComplexUnit.h"
+#include <map>
 
 class EECPAttackSubGroup;
 class EECPASTargetUnit;
 class EEComplexUnit;
+class EEUnitClass;
 class FSFile;
+
+// what a unit of a group likes to attack
+class EECPAttackSubGroupUnitPrejudice {
+public:
+    EECPAttackSubGroupUnitPrejudice() : mUnknown4(0), mUnknown8(0), mUnknownc(0) {}
+    virtual ~EECPAttackSubGroupUnitPrejudice() {}
+    bool FUN_00461518(EEUnitClass *unitClass) const;    // whether it likes a class
+
+
+    S32 mUnknown4;                                  // 4    a unit's class
+    S32 mUnknown8;                                  // 8    or those with a mField_224
+    S32 mUnknownc;                                  // c    or a family
+};
+
+ASSERT_SIZE(EECPAttackSubGroupUnitPrejudice, 0x10);
+
+
+// (our name) what's in a map that nothing uses: only its size is known
+struct Unused_004644c9 {
+    S32 mUnknown0;
+    S32 mUnknown4;
+    S32 mUnknown8;
+};
 
 class EECPAttackSubGroupUnit : public UReferenceCounter {
 public:
@@ -28,7 +52,7 @@ public:
     // the best target, and where to attack it from
     virtual EECPASTargetUnit *FUN_004620df(bool isAny, U2DPoint<S32> &from);
     virtual bool FUN_0046286f();                                    // takes the best one: whether it has a target
-    virtual bool Slot18();
+    virtual S32 Slot18() { return 0; }
     virtual void FUN_00462981();                                    // gets away, or goes on
     virtual void FUN_00463340();                                    // chooses what it's like
     virtual S32 FUN_00463173(EECPASTargetUnit *target);             // what's in favour of a target
@@ -43,22 +67,24 @@ public:
     virtual S32 FUN_00463fae(U32 major, U32 minor);                 // after loading everything
     // saves it
     virtual S32 FUN_00464088(U32 major, U32 minor, FSFile &file);
-    virtual void Slot48();
+    virtual void Slot48() {}
     virtual bool FUN_00464207();                                    // whether its target is dead, or can't be seen
     virtual bool FUN_0046428a(S32 condition, U32 time);             // whether one of its states' conditions is so
     virtual bool FUN_0046438b(float distance);                      // whether the one it follows is farther away
-    virtual bool FUN_0046441c();                                    // whether it's done with its target
+    virtual bool FUN_0046441c();                                    // whether its target is still one, and it goes for it
     virtual float FUN_00461ebc(EECPASTargetUnit *target);           // 1
     virtual float FUN_00461768(EECPASTargetUnit *target);
     virtual float FUN_004617c3(EECPASTargetUnit *target);           // how hurt it is
     virtual float FUN_004617ec(EECPASTargetUnit *target);           // what it's worth
     virtual void FUN_004637de(U32 time);                            // its update
     virtual bool FUN_00463beb();                                    // whether an enemy's calamity can reach it
-    virtual bool Slot74();
+    virtual bool Slot74() { return false; }
     virtual void FUN_00464417();
 
     EEComplexUnit *GetUnit() const { return mUnit; }        // (our name)
     float GetUnknown64() const { return mUnknown64; }
+    float FUN_00464f8a(EECPASTargetUnit *target);   // how likely it is to hit it
+    void FUN_00464072();                            // lets go of its group
     // whether it can't be sent anywhere
     bool FUN_004447a1() const;
     void FUN_00406d8f();                            // it has no target any more
@@ -76,8 +102,8 @@ public:
         mUnit->Reference();
     }
 
-    unsigned char mUnknown8[0xc];                   // 8    a container
-    unsigned char mUnknown14[0x10];                 // 14   a vector of 16 bytes
+    std::map<U32, Unused_004644c9> mUnknown8;       // 8    nothing uses it
+    std::vector<EECPAttackSubGroupUnitPrejudice> mUnknown14;    // 14   what it likes to attack
     EECPILocation mUnknown24;                       // 24
     U2DPoint<S32> mUnknown3c;                       // 3c
     EEComplexUnit *mUnit;                           // 44   (our names)
@@ -86,7 +112,7 @@ public:
     EECPAttackSubGroupUnit *mUnknown50;             // 50   another one that it goes to
     S32 mKind;                                      // 54   kSubGroupUnitAny and so on
     S32 mState;                                     // 58   (our name)
-    S32 mUnknown5c;                                 // 5c   how its last look for a target went
+    S32 mUnknown5c;                                 // 5c   how its last look for a target went: 2, there's one; 1, none
     float mUnknown60;                               // 60   what it's like, 0 to 1 each
     float mUnknown64;                               // 64   those of 0.7 and more may be split off
     float mUnknown68;                               // 68
@@ -111,14 +137,78 @@ public: \
     virtual ~name(); \
 }
 
-UNIT_OF_SUBGROUP(EECPASGUAirBomber, EECPAttackSubGroupUnit);
-UNIT_OF_SUBGROUP(EECPASGUAircraftCarrier, EECPAttackSubGroupUnit);
-UNIT_OF_SUBGROUP(EECPASGUAirFighter, EECPAttackSubGroupUnit);
+class EECPASGUAirBomber : public EECPAttackSubGroupUnit {
+public:
+    EECPASGUAirBomber(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUAirBomber(EECPAttackSubGroup *group);
+    virtual ~EECPASGUAirBomber();
+    virtual bool FUN_0046286f();
+    virtual void FUN_00462981();
+    virtual bool FUN_00463d1f(EECPASTargetUnit *target);
+    virtual bool FUN_0046441c();
+    virtual void FUN_004637de(U32 time);
+};
+
+class EECPASGUAircraftCarrier : public EECPAttackSubGroupUnit {
+public:
+    EECPASGUAircraftCarrier(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUAircraftCarrier(EECPAttackSubGroup *group);
+    virtual ~EECPASGUAircraftCarrier();
+    virtual bool FUN_0046286f();
+};
+
+class EECPASGUAirFighter : public EECPAttackSubGroupUnit {
+public:
+    EECPASGUAirFighter(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUAirFighter(EECPAttackSubGroup *group);
+    virtual ~EECPASGUAirFighter();
+    virtual void FUN_00462981();
+    virtual bool FUN_00463d1f(EECPASTargetUnit *target);
+    virtual bool FUN_0046441c();
+    virtual void FUN_004637de(U32 time);
+};
+
 UNIT_OF_SUBGROUP(EECPASGUHelicopter, EECPAttackSubGroupUnit);
-UNIT_OF_SUBGROUP(EECPASGUTransport, EECPAttackSubGroupUnit);
-UNIT_OF_SUBGROUP(EECPASGUSea, EECPAttackSubGroupUnit);
-UNIT_OF_SUBGROUP(EECPASGUPriest, EECPAttackSubGroupUnit);
-UNIT_OF_SUBGROUP(EECPASGUMechPriest, EECPASGUPriest);
+
+class EECPASGUTransport : public EECPAttackSubGroupUnit {
+public:
+    EECPASGUTransport(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUTransport(EECPAttackSubGroup *group);
+    virtual ~EECPASGUTransport();
+    virtual bool FUN_0046286f();
+    virtual void FUN_00463688(S32 state, U32 time);
+    virtual bool FUN_00463b0d(EECPASTargetUnit *target);
+    virtual bool FUN_00463b77();
+    virtual bool FUN_0046428a(S32 condition, U32 time);
+    virtual void FUN_004637de(U32 time);
+};
+
+class EECPASGUSea : public EECPAttackSubGroupUnit {
+public:
+    EECPASGUSea(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUSea(EECPAttackSubGroup *group);
+    virtual ~EECPASGUSea();
+    virtual void FUN_004637de(U32 time);
+};
+
+class EECPASGUPriest : public EECPAttackSubGroupUnit {
+public:
+    EECPASGUPriest(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUPriest(EECPAttackSubGroup *group);
+    virtual ~EECPASGUPriest();
+    virtual EECPASTargetUnit *FUN_004620df(bool isAny, U2DPoint<S32> &from);
+    virtual bool FUN_0046286f();
+    virtual bool FUN_00463b0d(EECPASTargetUnit *target);
+    virtual float FUN_004617c3(EECPASTargetUnit *target);
+};
+
+class EECPASGUMechPriest : public EECPASGUPriest {
+public:
+    EECPASGUMechPriest(EEComplexUnit *unit, EECPAttackSubGroup *group);
+    EECPASGUMechPriest(EECPAttackSubGroup *group);
+    virtual ~EECPASGUMechPriest();
+    virtual void FUN_004637de(U32 time);
+};
 
 class EECPASGUProphet : public EECPAttackSubGroupUnit {
 public:

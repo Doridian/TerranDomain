@@ -169,11 +169,11 @@ DIFFTEST(ComputerNewGuard, "EECPAttackGroup::FUN_00453e10")
     ReplaceGame(t);
     ReplaceBoth(t, 0x425834, "EEAIContinentManager::FUN_00425834", (void *)ChokePoints);
     ReplaceBoth(t, 0x4115b4, "EEAIArea::FUN_004115b4", (void *)AnyTile);
-    Replace(0x446ad5, (void *)MadeLand);
-    Replace(0x44e774, (void *)MadeSea);
-    Replace(0x4422a5, (void *)MadeAir);
-    Replace(0x446535, (void *)MadeHelicopter);
-    Replace(0x4506e8, (void *)MadeSubmarine);
+    ReplaceBoth(t, 0x446ad5, "??0EECPASGLand@@QAE@PAVEECPAttackGroup@@J@Z", (void *)MadeLand);
+    ReplaceBoth(t, 0x44e774, "??0EECPASGSea@@QAE@PAVEECPAttackGroup@@J@Z", (void *)MadeSea);
+    ReplaceBoth(t, 0x4422a5, "??0EECPASGAir@@QAE@PAVEECPAttackGroup@@J@Z", (void *)MadeAir);
+    ReplaceBoth(t, 0x446535, "??0EECPASGHelicopter@@QAE@PAVEECPAttackGroup@@J@Z", (void *)MadeHelicopter);
+    ReplaceBoth(t, 0x4506e8, "??0EECPASGSubmarine@@QAE@PAVEECPAttackGroup@@J@Z", (void *)MadeSubmarine);
     sContinentFunctions.Set(0x20 / 4, (void *)AnyTile);
     sAreaFunctions.Fill((void *)No);
     sAreaFunctions.Set(0x14 / 4, (void *)NearestTile);
@@ -355,8 +355,8 @@ DIFFTEST(ComputerAsksForTransports, "EECPAttackGroup::FUN_0045656e")
     ReplaceBoth(t, 0x494f0d, "EECPUnitSelector::FUN_00494f0d", (void *)ChooseUnits);
     ReplaceBoth(t, 0x53b889, "RTSWorld::FUN_0053b889", (void *)UnitByNumber);
     ReplaceBoth(t, 0x425a1c, "EEAIContinentManager::FUN_00425a1c", (void *)WatersBetween);
-    Replace(0x444d19, (void *)MadeFlying);
-    Replace(0x44f741, (void *)MadeFloating);
+    ReplaceBoth(t, 0x444d19, "??0EECPASGAirTransport@@QAE@PAVEECPAttackGroup@@J@Z", (void *)MadeFlying);
+    ReplaceBoth(t, 0x44f741, "??0EECPASGSeaTransport@@QAE@PAVEECPAttackGroup@@J@Z", (void *)MadeFloating);
     TakeVirtuals(sLandTable, 0x826ca8)[0x1f4 / 4] = (U32)Room;
     TakeVirtuals(sSeaTable, 0x826f10);
     TakeVirtuals(sFlyingTable, 0x826818)[8 / 4] = (U32)AsksForUnits;
@@ -383,7 +383,7 @@ DIFFTEST(ComputerAsksForTransports, "EECPAttackGroup::FUN_0045656e")
             sThings[i]->mUnitID = 5000 + i;
         sLandPart.Clear();
         *(U32 **)(EECPASGLand *)sLandPart = t.OneIn(9) ? sSeaTable + 1 : sLandTable + 1;
-        sLandPart->mUnknown1f8.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
+        sLandPart->mUnknown1f4.mTile.SetXY(t.Random(0, kSize - 1), t.Random(0, kSize - 1));
         sLandPart->mEmbark.SetXY(t.Random(0, 1) * t.Random(0, kSize - 1), t.Random(0, 1) * t.Random(0, kSize - 1));
         sLandPart->mLand.SetXY(t.Random(0, 1) * t.Random(0, kSize - 1), t.Random(0, 1) * t.Random(0, kSize - 1));
         transport = (group->*ask)((EECPASGLand *)sLandPart);
@@ -443,9 +443,9 @@ struct MadeUnit {
         return made;
     }
 };
-#define MADE_UNIT(with, without) \
-    Replace(with, (void *)MadeUnit<with>::With); \
-    Replace(without, (void *)MadeUnit<without>::Without)
+#define MADE_UNIT(name, with, without) \
+    ReplaceBoth(t, with, "??0" name "@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z", (void *)MadeUnit<with>::With); \
+    ReplaceBoth(t, without, "??0" name "@@QAE@PAVEECPAttackSubGroup@@@Z", (void *)MadeUnit<without>::Without)
 
 DIFFTEST(ComputerUnitOfGroup, "FUN_00455442")
 {
@@ -453,18 +453,18 @@ DIFFTEST(ComputerUnitOfGroup, "FUN_00455442")
 
     t.Function(make);
     ReplaceGame(t);
-    MADE_UNIT(0x461551, 0x461673);
-    MADE_UNIT(0x406abc, 0x406afb);
-    MADE_UNIT(0x406da8, 0x406de7);
-    MADE_UNIT(0x406e11, 0x406e50);
-    MADE_UNIT(0x40de61, 0x40dea0);
-    MADE_UNIT(0x40ddec, 0x40de2b);
-    MADE_UNIT(0x409a41, 0x409a80);
-    MADE_UNIT(0x4071b1, 0x4071f0);
-    MADE_UNIT(0x40bb62, 0x40bbb5);
-    MADE_UNIT(0x406ffb, 0x40703a);
-    MADE_UNIT(0x408a8c, 0x408acb);
-    MADE_UNIT(0x406f92, 0x406fd1);
+    MADE_UNIT("EECPAttackSubGroupUnit", 0x461551, 0x461673);
+    MADE_UNIT("EECPASGUAirBomber", 0x406abc, 0x406afb);
+    MADE_UNIT("EECPASGUAircraftCarrier", 0x406da8, 0x406de7);
+    MADE_UNIT("EECPASGUAirFighter", 0x406e11, 0x406e50);
+    MADE_UNIT("EECPASGUTransport", 0x40de61, 0x40dea0);
+    MADE_UNIT("EECPASGUSea", 0x40ddec, 0x40de2b);
+    MADE_UNIT("EECPASGUPriest", 0x409a41, 0x409a80);
+    MADE_UNIT("EECPASGUMechPriest", 0x4071b1, 0x4071f0);
+    MADE_UNIT("EECPASGUProphet", 0x40bb62, 0x40bbb5);
+    MADE_UNIT("EECPASGUHero", 0x406ffb, 0x40703a);
+    MADE_UNIT("EECPASGUMechProphet", 0x408a8c, 0x408acb);
+    MADE_UNIT("EECPASGUHelicopter", 0x406f92, 0x406fd1);
     while (t.Case(500)) {
         MakeSides(t);
         void *made = make(t.OneIn(2) ? NULL : (EEComplexUnit *)sThings[1], sParts[2], t.Random(-1, 13));

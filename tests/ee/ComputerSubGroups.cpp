@@ -765,3 +765,40 @@ DIFFTEST(ComputerPartNew, "EECPAttackSubGroup::EECPAttackSubGroup")
         ForgetPart();
     }
 }
+
+static void __fastcall Likes(EECPAttackSubGroupUnit *member) { Tell(61, member->mUnknown7c, member->mKind); }
+
+// what the constructor sets, and how often it lets its unit look for something
+DIFFTEST(ComputerMemberNew, "??0EECPAttackSubGroupUnit@@QAE@PAVEEComplexUnit@@PAVEECPAttackSubGroup@@@Z")
+{
+    EECPAttackSubGroupUnit *(EECPAttackSubGroupUnit::*make)(EEComplexUnit *, EECPAttackSubGroup *);
+
+    t.Function(make);
+    ReplaceForPart(t);
+    ReplaceBoth(t, 0x463340, "EECPAttackSubGroupUnit::FUN_00463340", (void *)Likes);
+    while (t.Case(300)) {
+        MakePart(t);
+
+        EECPAttackSubGroupUnit *member = sMembers[1];
+        EEComplexUnit *unit = sThings[0];
+        static const S32 kKinds[4] = { 27, 20, 10, 3 };
+
+        sClasses[0]->mField_224 = kKinds[t.Random(0, 3)];
+        sClasses[0]->mField_370 = t.Random(0, 9);
+        sClasses[0]->mUnknown61f = t.OneIn(2);
+        sUpgrades[0]->mRange = t.OneIn(3) ? 3.0f : t.RandomFloat(0.0f, 9.0f);
+        ((U32 *)unit)[1] = 1000;                                        // references
+        ((U32 *)(EECPAttackSubGroup *)sOtherPart)[1] = 1000;
+        memset((void *)member, 0xcd, sizeof(EECPAttackSubGroupUnit));
+        (member->*make)(unit, t.OneIn(4) ? NULL : (EECPAttackSubGroup *)sOtherPart);
+        t.Put(((U32 *)member)[1]);
+        t.Put(((U32 *)unit)[1]);
+        t.Put(((U32 *)(EECPAttackSubGroup *)sOtherPart)[1]);
+        t.Put((U32)(member->mUnknown8.size() + member->mUnknown14.size()));
+        t.Put(&member->mUnknown3c, sizeof(member->mUnknown3c));
+        t.Put(member->mUnit == unit && member->mTarget == NULL);
+        t.Put(member->mGroup == NULL ? 0 : member->mGroup == sOtherPart ? 1 : 2);
+        t.Put(&member->mUnknown50, 0x83 - 0x50);
+        ForgetPart();
+    }
+}

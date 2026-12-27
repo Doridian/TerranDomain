@@ -20,7 +20,8 @@
 ??1?$GEGridLine@J@@QAE@XZ	-	inline in the original, which calls the vector's Tidy
 ??1EECameraWaypoint@@QAE@XZ	-	does nothing
 ??A?$vector@GV?$allocator@G@std@@@std@@QAEAAGI@Z	00492969	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours; what was found there is the units' own operator[]
-??A?$vector@KV?$allocator@K@std@@@std@@QBEABKI@Z	-	inline in the original's EECPDefenseCommander::FUN_004766d8, called in ours
+??A?$vector@PAVEECPAttackSubGroupUnit@@V?$allocator@PAVEECPAttackSubGroupUnit@@@std@@@std@@QAEAAPAVEECPAttackSubGroupUnit@@I@Z	-	inline in the original's EECPASGLand::FUN_00447dec, which calls begin() there
+??A?$vector@PAVEEPlayer@@V?$allocator@PAVEEPlayer@@@std@@@std@@QAEAAPAVEEPlayer@@I@Z	-	inline in the original's EECPASGAirTransport::FUN_0045b1dc, which calls begin() there
 ??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	-	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
 ??H?$vector_iterator@UEEAirport_005fe9ae@@PAU1@AAU1@@std@@QBE?AV01@H@Z	-	inline in the original
 ??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	-	inline in the original
@@ -51,6 +52,7 @@
 ?InsertRange@?$vector@KV?$allocator@K@std@@@std@@AAEXV?$vector_iterator@KPAKAAK@2@V?$vector_iterator@KPBKABK@2@1Urandom_access_iterator_tag@2@@Z	00420ce2	two of its Copy are calls in the original, inline in ours
 ?InsertUnguarded@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	00418be6	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?InsertionSort@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418944	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?IsWorthIt@IsLandTarget@@QBE_NPAVEEComplexUnit@@@Z	-	inline in the original's 00445c85
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UFarther_004be721@@PAPAVEEComplexUnit@@@Z	004c1ad2	the units are pushed from registers in the original, from memory in ours; the first turn of a loop is apart in ours
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UShortestQueueSorter@@PAPAVEEComplexUnit@@@Z	004921cc	registers: the lengths of two queues, and the first turn of two loops is apart in ours
 ?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418abf	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
@@ -66,6 +68,8 @@
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
 ?begin@?$vector@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@QAE?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@2@XZ	-	inline in the original, called in ours with find
 ?clear@?$deque@*@std@@QAEXXZ	-	inline in the original
+?copy@std@@YA?AViterator@?$deque@UWayPart@EECPAttackSubGroup@@V?$allocator@UWayPart@EECPAttackSubGroup@@@std@@@1@V231@00@Z	0044db4a	the assignment of a WayPart is a call in the original, inline in ours
+?copy_backward@std@@YA?AViterator@?$deque@UWayPart@EECPAttackSubGroup@@V?$allocator@UWayPart@EECPAttackSubGroup@@@std@@@1@V231@00@Z	0044db07	the assignment of a WayPart is a call in the original, inline in ours
 ?erase@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAE?AV?$vector_iterator@URTSColoredRectangle@@PAU1@AAU1@@2@V32@0@Z	005196a3	the rectangle's destructor, as in Tidy
 ?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84
 ?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours

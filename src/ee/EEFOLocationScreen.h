@@ -14,11 +14,8 @@
 class EEFOLocationScreenBase {
 public:
     virtual ~EEFOLocationScreenBase() {}
-    virtual bool FUN_00629111(const U2DPoint<S32> &tile) = 0;
-    virtual bool FUN_0046125c(const GE2DPoint &place)               // the same for the tile a place is in
-    {
-        return FUN_00629111(U2DPoint<S32>(UMFloor(place.GetX()), UMFloor(place.GetY())));
-    }
+    virtual bool FUN_00629111(const U2DPoint<S32> &tile) { return true; }
+    virtual bool FUN_0046125c(const GE2DPoint &place) { return true; }
 };
 
 class EEFOLocationScreenEnsureContinentAndPathOverlay : public EEFOLocationScreenBase {
@@ -26,6 +23,10 @@ public:
     EEFOLocationScreenEnsureContinentAndPathOverlay(U16 continent, bool isOnLand)
         : mContinent(continent), mArea(0), mUnknown8(true), mUnknown9(isOnLand) {}
     virtual bool FUN_00629111(const U2DPoint<S32> &tile);
+    virtual bool FUN_0046125c(const GE2DPoint &place)               // the same for the tile a place is in
+    {
+        return FUN_00629111(U2DPoint<S32>(UMFloor(place.GetX()), UMFloor(place.GetY())));
+    }
 
     U16 mContinent;                     // 4    0 for any
     U16 mArea;                          // 6    the same

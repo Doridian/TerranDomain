@@ -12,6 +12,7 @@
 #include <map>
 #include <vector>
 
+struct Passable_0061e60c;
 class EEAIPathSector;
 class EEAIPathSubSector;
 class EEComplexUnit;
@@ -48,6 +49,8 @@ public:
     EEComplexUnit *FUN_0042e814();                  // the building that it's under, for some kinds
     // what lies between it and a diagonal neighbour, by its id; always false
     bool FUN_0042e988(U16 id, std::vector<SubSectorPair> &between);
+    // whether nothing that can't be entered lies between it and a neighbour, or there's something that can
+    bool FUN_0042eae8(EEAIPathSubSector *other, const Passable_0061e60c &passable);
     bool FUN_0042e9de(U32 player);                  // whether a gate there lets a player through
 
     std::multimap<U16, SubSectorPair> mBetween;     // 4   by the diagonal neighbour

@@ -275,6 +275,13 @@ public:
     float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
     S32 GetClassType() const { return mClassType; }
     S32 GetFamily() const { return mFamily; }
+    S32 GetAmmoType() const { return mAmmoType; }                   // (our name)
+    bool FUN_00409835(U32 index) const                              // whether it's made against a class
+    {
+        S32 kind = DAT_009418a0[index]->mField_224;
+
+        return kind != 0 && (kind == mField_228 || kind == mField_22c || kind == mField_230);
+    }
     S32 GetEpoch() const { return mEpoch; }
     S32 GetField_224() const { return mField_224; }
     bool GetUnknown623() const { return mUnknown623; }

@@ -617,6 +617,18 @@ void EECPAttackSubGroup::FUN_0045aa2f()
     mStats.FUN_004504fd(mUnits);
 }
 
+EECPIntelligencePlayerFile *EECPAttackSubGroup::FUN_0044e55f() const
+{
+    EECPIntelligence *intelligence = mPlayer->mCombatManager->mIntelligence;
+
+    return intelligence->FUN_0044471f(FUN_004447b7());
+}
+
+bool EECPAttackSubGroup::FUN_0044e57e() const
+{
+    return mSearch == NULL || !mSearch->mIsDone;
+}
+
 float EECPAttackSubGroup::FUN_0045abc1(EECPAttackSubGroup *other)
 {
     S32 count = 0;
@@ -763,7 +775,7 @@ S32 EECPAttackSubGroup::FUN_0045b1c9()
     return mTargets.size();
 }
 
-U2DPoint<S32> EECPAttackSubGroup::FUN_0045b1dc(EECPAttackSubGroup *other)
+U2DPoint<S32> EECPAttackSubGroup::FUN_0045b1dc(bool isAnyAlly)
 {
     return mUnknowne4.mTile;
 }
@@ -1061,7 +1073,7 @@ bool EECPAttackSubGroup::FUN_0045bd56()
     return isDone;
 }
 
-void EECPAttackSubGroup::FUN_0045be53(U32 time)
+void EECPAttackSubGroup::FUN_0045be53(bool isAll)
 {
     U2DRectangle<S32> area;
     U2DPoint<S32> tile;
@@ -1072,7 +1084,7 @@ void EECPAttackSubGroup::FUN_0045be53(U32 time)
     if (FUN_0045a524(tile, true, false)) {
         area = mBounds;
         area.FUN_0041da0d(reach < kMostReach ? reach : kMostReach, true);
-        Slot158(area, time);
+        Slot158(area, isAll);
         if (mUnknown1e0)
             FUN_0045eae7();
         FUN_00459a68();

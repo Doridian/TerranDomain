@@ -156,6 +156,14 @@ EEComplexUnit::EEComplexUnit()
     SetReferenceCountToZeroWithoutDeleting();
 }
 
+bool EEComplexUnit::FUN_0044e4e0(EEComplexUnit *unit)
+{
+    std::vector<EEComplexUnit *>::const_iterator end = mUnknown6c.end();
+
+    SPEND4(mUnknown6c), SPEND4(mUnknown6c), SPEND4(mUnknown6c), SPEND4(mUnknown6c), SPEND4(mUnknown6c), mUnknown6c.size(), mUnknown6c.size();
+    return std::find<std::vector<EEComplexUnit *>::const_iterator>(mUnknown6c.begin(), mUnknown6c.end(), unit) != end;
+}
+
 EEComplexUnit::~EEComplexUnit()
 {
     EEComplexUnit::FUN_00628bc6();
@@ -1344,7 +1352,8 @@ EEUnit *EEComplexUnit::FUN_005ec0b8(S32 x, S32 y)
 }
 
 bool EEComplexUnit::FUN_005ec141(const GE3DPoint &from, GE3DPoint &location, S32 tries, float leastAngle,
-                                 float mostAngle, float leastDistance, float mostDistance, EEPlaceTest &test)
+                                 float mostAngle, float leastDistance, float mostDistance,
+                                 EEFleeFromLocationScreenBase &test)
 {
     bool is = false;
     GE3DPoint at;
@@ -1358,7 +1367,7 @@ bool EEComplexUnit::FUN_005ec141(const GE3DPoint &from, GE3DPoint &location, S32
         float y = at.GetY();
         place.SetX(x + at.GetX());
         place.SetY(UMSin(yaw) * distance + y);
-        if (test.Slot4(place)) {
+        if (test.FUN_00463114(place)) {
             location = place;
             is = true;
         }
@@ -3302,7 +3311,7 @@ bool EEComplexUnit::FUN_005f0e42(S32 x, S32 y)
     float angle;
     S32 atY;
     S32 atX;
-    float height;
+    EEUnit *between;
     bool is;
     SPEND4(mGoalQueues);
     if (mClass->mField_3b0) {
@@ -3316,7 +3325,7 @@ bool EEComplexUnit::FUN_005f0e42(S32 x, S32 y)
         FUN_00616b0c(from);
         is = FUN_0062cbb3(this, GetUpgrade(), from, to, angle);
         if (is && !mUpgrade->mField_219) {
-            is = !FUN_00637d65(GetTileX(), GetTileY(), x, y, &height, &atX, &atY);
+            is = !FUN_00637d65(GetTileX(), GetTileY(), x, y, &between, &atX, &atY);
         }
     } else {
         float range = mUpgrade->mRange;

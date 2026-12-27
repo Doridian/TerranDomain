@@ -257,7 +257,7 @@ The factors are 15 floats (`EERouteFactors`). The group gives them itself (its s
 which uses none of them for its costs, all are 1 (the gate's 0 for some groups).
 
 What it costs: 9 regions times the players for each node of the enemy avoidance, a copy of a small list for each node of the land attack,
-nothing worth counting for the others. The two for the ways of storms (`EEAIGPGModifierStormRoutePlannerRain`, `...Snow`) aren't written yet.
+nothing worth counting for the others. The two for the ways of storms (`EEAIGPGModifierStormRoutePlannerRain`, `...Snow`) lead rain along coasts, and snow over hills and cliffs.
 
 Where a better one plugs in: at 004a65bc and 004a65e4 for the costs, and in the groups for the choice of factors.
 A new search keeps the computer player's habits if it asks the same two questions of the same objects for each

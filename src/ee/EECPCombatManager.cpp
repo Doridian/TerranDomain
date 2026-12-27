@@ -495,14 +495,14 @@ bool EECPCombatManager::FUN_0046ff24(EECPAttackSubGroup *group)
 {
     EECPASGLand *land = dynamic_cast<EECPASGLand *>(group);
 
-    if (land != NULL && EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(land->mWhere) != NULL) {
+    if (land != NULL && EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(land->mMeeting.mTile) != NULL) {
         EECPASGTransport *transport = land->mTransport;
 
         if (dynamic_cast<EECPASGAirTransport *>(transport) != NULL) {
-            FUN_0047111d(mPlayer, land->mWhere, false, false, false, true, false);
-            FUN_0047111d(mPlayer, land->mWhere, false, false, false, false, true);
+            FUN_0047111d(mPlayer, land->mMeeting.mTile, false, false, false, true, false);
+            FUN_0047111d(mPlayer, land->mMeeting.mTile, false, false, false, false, true);
         } else {
-            FUN_0047111d(mPlayer, land->mWhere, false, false, false, true, true);
+            FUN_0047111d(mPlayer, land->mMeeting.mTile, false, false, false, true, true);
         }
     }
     return false;

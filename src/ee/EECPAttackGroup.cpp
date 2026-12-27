@@ -915,7 +915,7 @@ bool EECPAttackGroup::FUN_00455d09(EECPAttackSubGroup *group, const EECPILocatio
     FUN_0045590b(places);
     if (places.size() > 0) {
         if (air != NULL) {
-            air->Slot1E8(places, targets);
+            air->FUN_00443899(places, targets);
             for (S32 i = targets.size() - 1; i >= 0; i--) {
                 value = best.FUN_0042dd02(targets[i]);
 
@@ -1174,7 +1174,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
     units.mPlayer = mCommander->mPlayer;
     units.mEnemy = mTask.mPlayer;
     if (land != NULL) {
-        EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(land->mUnknown1f8.GetX(), land->mUnknown1f8.Y());
+        EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(land->mUnknown1f4.mTile.GetX(), land->mUnknown1f4.mTile.Y());
 
         land->Slot1F4(air, sea, onlyAir);
         if (mCommander->mPlayer->mTechTree->GetCurrentEpoch() >= kFlyingTransports && onlyAir > 0) {
@@ -1225,7 +1225,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                                 }
                             }
                             made->FUN_00459980(units.mClasses, onLand, 0, 0);
-                            transport->TransportSlot20(dynamic_cast<EECPASGLand *>(group));
+                            transport->FUN_00450cea(dynamic_cast<EECPASGLand *>(group));
                             mSubGroups.push_back(made);
                         } else {
                             land->mUnknown248 = true;
@@ -1288,7 +1288,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                             }
                         }
                         made->FUN_00459980(units.mClasses, onLand, water, 0);
-                        transport->TransportSlot20(dynamic_cast<EECPASGLand *>(group));
+                        transport->FUN_00450cea(dynamic_cast<EECPASGLand *>(group));
                         mSubGroups.push_back(made);
                     }
                 }

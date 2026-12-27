@@ -76,6 +76,11 @@ U16 EEAIContinentManager::FUN_0041e111(EEUnit *unit) const
     return IsOnMap(unit->mTileX, unit->mTileY) ? FUN_00412f4c(unit->mTileX, unit->mTileY) : (U16)0;
 }
 
+U16 EEAIContinentManager::FUN_0044650d(EEUnit *unit) const
+{
+    return IsOnMap(unit->mTileX, unit->mTileY) ? FUN_0042c557(unit->mTileX, unit->mTileY) : (U16)0;
+}
+
 U16 EEAIContinentManager::FUN_00412f4c(U32 x, U32 y) const
 {
     if (IsOnMap(x, y))

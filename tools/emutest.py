@@ -231,6 +231,8 @@ class Body:
                 return h + (i.operands[1].imm if m == "sub" else -i.operands[1].imm)
             return h
 
+        slots: dict[str, int] = {}      # what calls by a slot of a virtual table took so far
+
         def scan(n: int, h: int | None, at: dict[int, int], before: int | None = None) -> bool:
             fresh = 0           # what was pushed since the last call or jump: this call's arguments, most likely
             limit[0] -= 1
@@ -255,8 +257,13 @@ class Body:
                     pops = world.pops(s.target) if s.target is not None else None
                     if pops is None:
                         room = h - self.floor
-                        for take in dict.fromkeys((min(fresh, max(room, 0)), *range(max(room, 0), -1, -4))):
+                        # a call by the same slot takes as much, most likely: arguments pushed before a jump aren't fresh
+                        slot = i.op_str.partition("+")[2]
+                        same = [slots[slot]] if slots.get(slot, room + 4) <= room else []
+                        for take in dict.fromkeys((*same, min(fresh, max(room, 0)), *range(max(room, 0), -1, -4))):
                             unknown[i.address] = take
+                            if slot:
+                                slots[slot] = take
                             if scan(n + 1, h - take, at):
                                 return True
                         return False
@@ -302,6 +309,7 @@ class Body:
         for f in sorted(set(floors), reverse=True):
             self.floor = f
             unknown.clear()
+            slots.clear()
             limit[0] = 20000
             if scan(0, 0, {}):
                 break

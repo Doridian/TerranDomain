@@ -18,6 +18,7 @@
 #include "../lle/UList.h"
 #include "../lle/UMemoryPool.h"
 #include "DbFamily.h"
+#include "EEFleeFromLocationScreen.h"
 #include "EEGoalQueueContainer.h"
 #include "EEUnit.h"
 #include "EEUnitAction.h"
@@ -43,14 +44,6 @@ class EEUnitSet;
 class EEPPatrolGroup;
 class EETown;
 class SESMInstanceNode;
-
-// Whether a place will do. Its virtual functions' names are ours: the class
-// has no name in the game that we know.
-class EEPlaceTest {
-public:
-    virtual ~EEPlaceTest() {}
-    virtual bool Slot4(const GE3DPoint &location) = 0;
-};
 
 // A place on the way of a unit.
 struct EEWaypoint {
@@ -585,7 +578,7 @@ public:
     EEUnit *FUN_005ec0b8(S32 x, S32 y);                             // the waypoint shown for it on a tile, or NULL
     // a place that suits, on the side of from: angles in percent of a turn
     bool FUN_005ec141(const GE3DPoint &from, GE3DPoint &location, S32 tries, float leastAngle, float mostAngle,
-                      float leastDistance, float mostDistance, EEPlaceTest &test);
+                      float leastDistance, float mostDistance, EEFleeFromLocationScreenBase &test);
     void FUN_005ec237();                                            // it's in another place
     bool FUN_005ec271(S32 kind);                                    // whether an area effect of a kind affects it
     bool FUN_005ec289(S32 kind, EEGraphicEffect *&graphic);          // and what is shown at it
@@ -600,7 +593,7 @@ public:
     bool FUN_005ecad0(EEUnit *other);                               // whether there's a way to it
     U16 FUN_005ecb38();
     EETown *FUN_005ecb95();                                         // the town it's in, or the nearest one
-    bool FUN_0044e4e0(EEComplexUnit *unit) const;                   // whether the unit is one of mUnknown6c
+    bool FUN_0044e4e0(EEComplexUnit *unit);                   // whether the unit is one of mUnknown6c
     void SetUnknownb4(S32 index, EEComplexUnit *unit) { mUnknownb4[index] = unit; }
     U32 FUN_004446d3() const { return mGoalQueues.size(); }
     std::deque<EEUnitGoal *> &FUN_005f3473(U32 queue);              // the orders of a queue

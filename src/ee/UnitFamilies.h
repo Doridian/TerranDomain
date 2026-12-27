@@ -12,6 +12,7 @@ enum {
     kFamily15 = 15,                     // aircraft carriers
     kFamily16 = 16,
     kFamily20 = 20,
+    kFamily21 = 21,                     // ships
     kFamilyHero = 27,
     kFamily28 = 28,
     kFamily30 = 30

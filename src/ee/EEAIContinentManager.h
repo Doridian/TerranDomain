@@ -133,6 +133,7 @@ public:
     bool FUN_0042c4f6(S32 x, S32 y) const;                            // whether a tile is in mUnknown1c
     EEAIPathSector *FUN_0042c51f(U16 number) const;                   // by its number
     U16 FUN_0042c557(U32 x, U32 y) const;                             // the id of a tile's subsector, or 0
+    U16 FUN_0044650d(EEUnit *unit) const;                             // of the one that a unit is in
     void FUN_0042c59a(EEAIPathSector *sector);                  // one more square
     S32 FUN_00425632(U32 x, U32 y) const;                             // a tile's mUnknown14, 0 outside
     // the same, from the table while the areas are being looked for (our name)

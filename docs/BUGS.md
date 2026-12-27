@@ -290,6 +290,23 @@ which multiplayer between the original and a port would have to keep.
 | ee:0045462a (`EECPAttackGroup`, what ships guard) | The chance for a place that a scenario names is the *larger* of 0.9 and 0.5 + 0.05 for each, so never under 90 %. The smaller was probably meant | code, `make difftest` |
 | ee:0045720d (`EECPAttackGroup`, better units) | Looks for a class it has listed already in the wrong list, so one can be there several times | code |
 | ee:00455ecf, 00455d09 (`EECPAttackGroup`, where a group goes) | The functors that are to sort the enemy's places for this group say 0 for each, so only the order of the list counts, which knows nothing of where the group is | code, `make difftest` |
+| ee:00445c85 (`IsLandTarget`, which targets count) | A group that waits for its transport within ten tiles leaves out all enemies with more than 15 % of their health, so fresh ones shoot at it unanswered | code, emulator |
+| ee:0044b30d (`EECPASGLand`, a landing place) | One time in five it's at a farm of the enemy's; else 16 random tiles are tried, and if none will do, there's no landing | code, emulator |
+| ee:00449c96, 0044a450 (`EECPASGLand`, the costs of its ways) | When deep water can be passed the factor of gates is set (index 2), probably not the one that was meant. If the request can't be made the modifier is never freed | code, emulator |
+| ee:0044bdbf (`EECPASGLand`, a way in several parts) | The ways to choose from are shuffled where they seem meant to be sorted | code, emulator |
+| ee:00447342 (`EECPASGLand`, the costs of an attack) | The weight is divided twice by the same number | code, emulator |
+| ee:0044aa6b, 0044c324 (`EECPASGLand`, saved games) | An error before the list of bad places is lost: the result of its count replaces it | code, emulator |
+| ee:004491dd (`EECPASGLand`, state 2004) | Asks whether its task goes on (1002) and does nothing with the answer | code, emulator |
+| ee:004428dd (`EECPASGAir`, its way home) | Uses the place it's from without asking whether there is one, when it's in the air | code |
+| ee:00443271 (`EECPASGAir`, where to) | Tests the same place twice | code, emulator |
+| ee:0044ed11 (`EECPASGSea`, its states) | Nothing leads out of 2001, and a patrol (6008) goes to 0, not back to its guard, as on land | code, emulator |
+| ee:0040cfc7 (`EECPASGTransport`, a random order) | The number that begins the order is only ever 0 or 1, so there are two orders | code, emulator |
+| ee:0040deda (`EECPASGUTransport`) | Its share of health is a division of whole numbers: it counts as hurt as soon as a point is missing | code, emulator |
+| ee:00406e50 (`EECPASGUAirFighter`, from a saved game) | Forgets to set what kind it is | code |
+| ee:00463173 (a unit's choice of a target) | Asks how well it hits its own class, not the enemy's | code, emulator |
+| ee:00461854 (a target's worth) | How many attack it already is meant to be compared with the average, but the average is taken off and added again. At its end the distance is computed for nothing | code, emulator |
+| ee:00462981 (gets away from a calamity) | Looks for the nearest building of its type 39 (the university, as it seems), then asks how far the *last* in the list is, so with several it may stay | code, emulator |
+| ee:004620df (a unit's best target) | Asks the selected group whether the unit is in it, for nothing | code, emulator |
 | ee:00459de3 (`EECPAttackSubGroup`, leaves a lost fight for a town) | Goes through the allies to find the nearest town of any of them, but asks for its own player's nearest town each time (0055691a on `mPlayer`), so it never goes to an ally's | code, `make emutest` |
 | ee:0045bfc9 (`EECPAttackSubGroup`, splits by speed) | The part that is to go is `FUN_005531c2(3, 7) / 10`, a division of whole numbers, so always 0. Only the 65 % that take half instead split anything off | code, `make difftest` |
 | ee:0045a11d (`EECPAttackSubGroup`, the next place to guard) | Sets the place it finds, and always says that it found none. Its caller doesn't ask | code, `make emutest` |
