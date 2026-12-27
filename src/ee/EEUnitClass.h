@@ -128,7 +128,7 @@ public:
     virtual EEUnit *FUN_0061e7ba(EEPlayer *player, U32 x, U32 y, EEMap *map, float yaw); // makes a unit; map may be NULL
     virtual EEUnit *FUN_0061e99b(EEPlayer *player, float x, float y, EEMap *map, float yaw); // the same
     virtual void FUN_00620687(EEComplexUnit *unit);
-    virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add); // the tiles around it
+    virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, bool isPastWalls, bool add); // the tiles around it
     virtual bool Slot48();
     virtual bool Slot4c(EEUnit *unit);
     virtual void Slot50(EEUnit *unit);
@@ -262,6 +262,7 @@ public:
     float GetSpeed() const { return mSpeed; }
     S32 GetAttack() const { return mAttack; }                       // from here our names
     S32 GetReloadTime() const { return mReloadTime; }
+    float GetField_360() const { return mField_360; }
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetFlightTime() const { return mFlightTime; }
     U32 GetAmmunition() const { return mAmmunition; }          // (our name)

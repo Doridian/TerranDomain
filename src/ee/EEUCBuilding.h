@@ -17,7 +17,7 @@ public:
     virtual void FUN_00608392(GE3DPoint &point);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool isPreloading, EEUnit *after);
     virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool isPreloading, EEUnit *after);
-    virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add);
+    virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, bool isPastWalls, bool add);
     virtual bool Slot48();
     virtual bool Slot54();
     virtual bool FUN_0062646d();

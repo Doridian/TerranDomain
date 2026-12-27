@@ -14,7 +14,11 @@ class UString;
 class LLE_API GE2DPoint {
 public:
     GE2DPoint() { mX = 0.0f; mY = 0.0f; }
+#ifdef GE2DPOINT_XY_IMPORTED
+    GE2DPoint(float x, float y);                        // as below, for this one
+#else
     GE2DPoint(float x, float y) { mX = x; mY = y; }
+#endif
     GE2DPoint(S32 x, S32 y) { mX = (float)x; mY = (float)y; }
 #ifdef GE2DPOINT_COPY_IMPORTED
     // some of the game's files call lle's: they define this before they include it
@@ -36,6 +40,7 @@ public:
     void SetY(float y) { mY = y; }
     void SetY(S32 y) { mY = (float)y; }
     void SetXY(float x, float y) { mX = x; mY = y; }
+    void SetToMiddle(S32 x, S32 y) { mX = x + 0.5f; mY = y + 0.5f; }    // of a tile (our name)
     float GetX() const { return mX; }
     float GetY() const { return mY; }
 

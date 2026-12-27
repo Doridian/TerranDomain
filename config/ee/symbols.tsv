@@ -68,6 +68,7 @@
 004120ab	func	?push_back@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAEXABV?$U2DPoint@J@@@Z	EECPIntelligence.cpp's functions call this instance
 004120d7	func	?FUN_004120d7@?$U2DPoint@J@@QBEMABV1@@Z	only its address; what 00415b36 of U2DPolygon<long> calls
 0041210d	func	?FUN_0041210d@?$U2DPoint@J@@QBEMABV1@@Z	only its address; what 00415b36 of U2DPolygon<long> calls
+00412137	func	?insert@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAE?AV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@V32@ABV?$U2DPoint@J@@@Z	the instance that 00630c57 calls
 00412187	func	?FUN_00412187@?$U2DPolygon@J@@QBEKXZ	only its address; what is called on U2DPolygon<long>, whose vtable is in the RTTI; the same code as U2DPolygon<long>::GetPointCount, which the linker folds
 0041221f	func	EEAIAStarBoundedPathGoal::FUN_0041cbfb	the same as EEAIAStarPathfindingGoal's 0041cbfb, which the search calls by the kind of its goal
 0041224d	func	EEAIAStarBoundedPathGoal::FUN_0041d5dd	slot 1 of its second vtable 00825bf8, as 0041d5dd is of the base's 00826050
@@ -80,8 +81,10 @@
 004125dd	func	EEAIAStarBoundedPathGoal::FUN_0041cfff	the same code as EEAIAStarPathfindingGoal's 0041cfff
 00412948	func	EEAIAStarBoundedPathGoal::FUN_0041d3e5	slot 3 of its vtable 00825bd0, as 0041d3e5 is of EEAIAStarPathfindingGoal's
 004129d1	func	EEAIAStarBoundedPathGoal::FUN_0041d662	slot 3 of its second vtable 00825bf8, as 0041d662 is of the base's 00826050
+00412a18	func	?reserve@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAEXI@Z	the instance that 00633338 calls
 00412e78	func	?FUN_0041d3e5@EEAIAStarBoundedPathGoal@@WDA@AE_NXZ	the adjustor for slot 2 of its second vtable 00825bf8
 00412eb3	func	EEAIAStarBoundedPathGoal::FUN_0041d4a0	what EEAIAStarPathfindingGoal's 0041d4a0 does, in the bounds; called by 004a62c3 as that one by 004a5ef5
+00412f8f	func	?clear@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAEXXZ	the instance that 00633338 calls
 00413660	func	EEAIBoundedPathGoalModifierBase::EEAIBoundedPathGoalModifierBase	sets its vtable 00825c2c
 004136a1	func	EEAIBPGModifierSea::EEAIBPGModifierSea	sets its vtable 00825c40
 00413d6a	func	EEAIBPGModifierEnemyIsAttackableByUnit::EEAIBPGModifierEnemyIsAttackableByUnit	sets its vtable 00825c54
@@ -944,6 +947,7 @@
 0052771b	func	Class_0052779d::~Class_0052779d	destroys what 0052779d makes; its class has no RTTI
 00527a9b	func	Class_0052aa81::Class_0052aa81	the constructor of what is at 00918ea8 (00533c29); its class has no RTTI
 00527ab1	func	Class_0052aa81::~Class_0052aa81	its destructor (00533c3f)
+0052c625	func	?Buy@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@AAE_NI@Z	the instance that 0062fb49 calls; the same code as std::vector<std::pair<EEAIPathSubSector *, EEAIPathSubSector *>, std::allocator<std::pair<EEAIPathSubSector *, EEAIPathSubSector *> > >::Buy, std::vector<std::pair<long, long>, std::allocator<std::pair<long, long> > >::Buy, std::vector<EECPIntelligencePlayerFile::FamilyCount, std::allocator<EECPIntelligencePlayerFile::FamilyCount> >::Buy, std::vector<std::pair<EEComplexUnit *, long>, std::allocator<std::pair<EEComplexUnit *, long> > >::Buy, std::vector<std::pair<unsigned long, long>, std::allocator<std::pair<unsigned long, long> > >::Buy, std::vector<EEReplacedUnit, std::allocator<EEReplacedUnit> >::Buy, std::vector<EEPlayerStatisticValue, std::allocator<EEPlayerStatisticValue> >::Buy, std::vector<GE2DPoint, std::allocator<GE2DPoint> >::Buy, std::vector<EESMPreload, std::allocator<EESMPreload> >::Buy, std::vector<EETechTree::Class_0052c625, std::allocator<EETechTree::Class_0052c625> >::Buy, std::vector<std::pair<RTSUnit *, RTSUnit *>, std::allocator<std::pair<RTSUnit *, RTSUnit *> > >::Buy, which the linker folds
 005343b0	func	Class_005343b0::Class_005343b0	made in WinMain on its stack; nothing names the class
 005343ed	func	Class_005343b0::~Class_005343b0	called at WinMain's end for the same
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
@@ -990,6 +994,7 @@
 0056d39a	func	??0EESETSArea@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSArea (RTTI)
 0056ea99	func	??0EESETSCondition@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSCondition (RTTI)
 00572a2a	func	??0EESETSEffect@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSEffect (RTTI)
+00575324	func	?GetWaitingCount@RTSPlayer@@QBEKXZ	00629111 calls it for a player's waiting units
 0057ed81	func	??0EESETSObject@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSObject (RTTI)
 00583705	func	??0EESETSTrigger@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSTrigger (RTTI)
 0058855d	func	??RTechObjectEpochLess@@QBE_NABJ0@Z	the comparison of the insertion sort that EESEUITechListBox calls for objects by epoch (our name)
@@ -1150,7 +1155,7 @@
 005a847a	func	?lower_bound@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@0ABUEESMPendingEffect@@UEESMPendingOrder@@@Z	the instance that 005a506b calls
 005a84b2	func	?upper_bound@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@0ABUEESMPendingEffect@@UEESMPendingOrder@@@Z	the instance that 005a506b calls
 005a84ea	func	?BufferedRotate@std@@YA?AV?$vector_iterator@UEESMPendingEffect@@PAU1@AAU1@@1@V21@00HHAAV?$BufferIterator@UEESMPendingEffect@@@1@@Z	the instance that 005a506b calls
-005a873b	func	??E?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@std@@QAEAAV01@XZ	the instance that 005a8245 calls; the same code as std::vector_iterator<Class_0048737e *, Class_0048737e **, Class_0048737e *&>::operator++, std::vector_iterator<EEAIChokePoint *, EEAIChokePoint **, EEAIChokePoint *&>::operator++, std::vector_iterator<EEUnit *, EEUnit **, EEUnit *&>::operator++, std::vector_iterator<EETown *, EETown **, EETown *&>::operator++, which the linker folds
+005a873b	func	??E?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@std@@QAEAAV01@XZ	the instance that 005a8245 calls; the same code as std::vector_iterator<Class_0048737e *, Class_0048737e **, Class_0048737e *&>::operator++, std::vector_iterator<EEAIChokePoint *, EEAIChokePoint **, EEAIChokePoint *&>::operator++, std::vector_iterator<EEUnit *, EEUnit **, EEUnit *&>::operator++, std::vector_iterator<EETown *, EETown **, EETown *&>::operator++, std::vector_iterator<EEComplexUnit *, EEComplexUnit **, EEComplexUnit *&>::operator++, which the linker folds
 005a892a	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0UEESMNameOrder@@PAPAVEESMEffect@@@Z	the instance that 005a7165 calls
 005a89d6	func	?ChunkedMerge@std@@YAXV?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@0V?$BufferIterator@PAVEESMEffect@@@1@HHUEESMNameOrder@@@Z	the instance that 005a7165 calls
 005a8b12	func	?ChunkedMerge@std@@YAXPAPAVEESMEffect@@0V?$vector_iterator@PAVEESMEffect@@PAPAV1@AAPAV1@@1@HHUEESMNameOrder@@@Z	the instance that 005a7165 calls
@@ -1427,6 +1432,20 @@
 0063600b	func	??0IsNearPlace@@QAE@ABVGE3DPoint@@M@Z	our name for the test that 00635f39 makes for 0063a57f
 0063a57f	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsNearPlace@@_N@Z	the template of 00488b73 with another test: 00635f39 calls it
 0063a71d	func	??RIsNearPlace@@QBE_NPAVEEComplexUnit@@@Z	the test, which 0063a57f calls
+0063b674	func	?sort@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@@Z	the instance that FUN_0063aad2 calls
+0063b731	func	?unique@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UUnitIDEqual@@@Z	the instance that FUN_0063aad2 calls
+0063bfbd	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@@Z	the instance that std::sort calls
+0063bfe6	func	?Sort@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0HUUnitIDMore@@@Z	the instance that std::sort calls
+0063c0b9	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@PAPAVEEComplexUnit@@@Z	the instance that std::sort calls
+0063c848	func	?InsertionSort@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@PAPAVEEComplexUnit@@@Z	the instance that std::InsertionSort calls
+0063c8d9	func	?make_heap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@@Z	the instance that std::Sort calls
+0063c913	func	?sort_heap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@@Z	the instance that std::Sort calls
+0063d43f	func	?MakeHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@PAHPAPAVEEComplexUnit@@@Z	the instance that std::make_heap calls
+0063d483	func	?pop_heap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@@Z	the instance that std::sort_heap calls
+0063d8ae	func	?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UUnitIDMore@@@Z	the instance that std::MakeHeap calls
+0063d913	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@0UUnitIDMore@@PAPAVEEComplexUnit@@@Z	the instance that std::pop_heap calls
+0063d99a	func	?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UUnitIDMore@@@Z	the instance that std::AdjustHeap calls
+0063d9d9	func	?PopHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@00PAVEEComplexUnit@@UUnitIDMore@@PAH@Z	the instance that std::PopHeap calls
 0063eaa8	func	?DrawBackground@EEUIBGenericBackground@@UAEJABVGERectangle@@@Z	in the vtable of EEUIBGenericBackground (RTTI), in the slot of this function's in UIBackground
 0063efec	func	?Open@EEUIBGenericBackground@@UAEXXZ	in the vtable of EEUIBGenericBackground (RTTI), in the slot of this function's in UIBackground
 00644ba5	func	??0EEMSelectTheseUnits@@QAE@ABV?$vector@KV?$allocator@K@std@@@std@@@Z	stores the class's vtable in a new object, and its fields from the arguments

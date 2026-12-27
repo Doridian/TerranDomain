@@ -126,7 +126,6 @@ unsigned short EESelectedGroup::FUN_005f93f3()
     U32 count;
     U32 i;
 
-    counts.clear();
     for (i = 0, count = FUN_0055d82a(); i < count; i++) {
         unsigned short area = DAT_00917bc8.FUN_0041e111(FUN_0055d81b(i));
         counts[area] = counts[area] + 1;

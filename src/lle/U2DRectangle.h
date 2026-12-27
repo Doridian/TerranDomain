@@ -9,6 +9,7 @@ template <class T>
 class U2DRectangle {
 public:
     U2DRectangle() { mTop = 0; mLeft = 0; mBottom = 0; mRight = 0; }
+    U2DRectangle(T left, T top, T right, T bottom) { mBottom = bottom; mLeft = left; mRight = right; mTop = top; }
     ~U2DRectangle() {}
     U2DRectangle &operator=(const U2DRectangle &other)
     {

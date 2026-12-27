@@ -22,6 +22,7 @@ public:
     static EEGameVariant *Get(U32 index) { return DAT_008cf528[index]; }
     float FUN_0040f834(S32 unitClass) const;    // what a class's hit points are more by, 0 without
     float GetField_c0() const { return mField_c0; }
+    float GetField_bc() const { return mField_bc; }
     float GetField_c4() const { return mField_c4; }
     float GetField_d0() const { return mField_d0; }
     float GetField_d4() const { return mField_d4; }

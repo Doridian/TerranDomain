@@ -132,7 +132,7 @@ EEUnit *EEUCBasicCitizen::FUN_005fef27(EEComplexUnit *unit, EEUnit *from, EEUnit
     middle.SetY(y + from->mClass->mField_194 * 0.5f);
     for (S32 i = 0; i < range && nearest != 0; i++) {
         FUN_00630c3b(x, y, size, sides);
-        FUN_00631236(1, x, y, size, size, corners);
+        FUN_00631236(true, x, y, size, size, corners);
         size += 2;
         x--;
         y--;
@@ -304,7 +304,7 @@ void EEUCBasicCitizen::FUN_005ff7ef(EEComplexUnit *unit, S32 x, S32 y, S32 width
     RTSTile *at = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
     bool isInWater = at != NULL && (at->mTerrainType == 1 || at->mTerrainType == 10);
     if (unit->mCurrentGoal != NULL && unit->mCurrentGoal->mKind != kGoalGather && (isInWater || tiles.size() == 0)) {
-        FUN_00631236(0, x, y, width, height, tiles);
+        FUN_00631236(false, x, y, width, height, tiles);
         for (i = tiles.begin(); i != tiles.end();) {
             RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(i->GetX(), i->GetY());
             if (tile == NULL || citizen->FUN_005ffd43(tile)

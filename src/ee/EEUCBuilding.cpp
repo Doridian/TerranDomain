@@ -204,7 +204,7 @@ EEUnit *EEUCBuilding::FUN_00600f60(EEUnit *unit)
     return found;
 }
 
-void EEUCBuilding::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add)
+void EEUCBuilding::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, bool isPastWalls, bool add)
 {
     float left = 0.0f;
     float bottom = 0.0f;
@@ -247,9 +247,9 @@ void EEUCBuilding::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles
             bottom = (float)(y + size);
             break;
         }
-        FUN_00630c57(distance, UMFloor(left), UMFloor(top), UMFloor(right - left), -UMFloor(top - bottom), *tiles, add);
+        FUN_00630c57(isPastWalls, UMFloor(left), UMFloor(top), UMFloor(right - left), -UMFloor(top - bottom), *tiles, add);
     } else
-        EEUnitClass::FUN_00620a1c(unit, tiles, distance, add);
+        EEUnitClass::FUN_00620a1c(unit, tiles, isPastWalls, add);
 }
 
 void EEUCBuilding::FUN_0061ad41(EEComplexUnit *unit)

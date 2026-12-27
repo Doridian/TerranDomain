@@ -4,9 +4,7 @@
 #define EE_EEFOFINDNEWTARGET_H
 
 #include "../common/StaticAssert.h"
-
-class EEComplexUnit;
-class EEUnit;
+#include "EEComplexUnit.h"
 
 class EEFOFindNewTargetScreenBase {
 public:
@@ -29,5 +27,22 @@ private:
 };
 
 ASSERT_SIZE(EEFOFindNewTargetInMeleeRange, 0x10);
+
+// one that lives, not so far from the old one
+class EEFOFindNewTargetNearOldTarget : public EEFOFindNewTargetScreenBase {
+public:
+    EEFOFindNewTargetNearOldTarget(EEComplexUnit *target, float distance) { mTarget = target; mDistance = distance; }
+    virtual bool FUN_00623410(EEUnit *unit) { return FUN_00623410((EEComplexUnit *)unit); }
+    virtual bool FUN_00623410(EEComplexUnit *unit)
+    {
+        return unit->mHitPoints > 0 && unit->FUN_00406d5e(mTarget) < mDistance;
+    }
+
+private:
+    EEComplexUnit *mTarget;             // 4
+    float mDistance;                    // 8    squared
+};
+
+ASSERT_SIZE(EEFOFindNewTargetNearOldTarget, 0xc);
 
 #endif

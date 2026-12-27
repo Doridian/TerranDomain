@@ -95,7 +95,7 @@ static void FUN_004ad368(EEUnitClass *unitClass, S32 x, S32 y)
             }
         if (isMoved)
             continue;
-        FUN_00630de5(0, left, top, size, tiles, false);
+        FUN_00630de5(false, left, top, size, tiles, false);
         std::sort(tiles.begin(), tiles.end(), Nearer_004ae039(left + size - 1, top));
         U32 tileCount = tiles.size();
         for (U32 j = 0; j < tileCount; j++) {

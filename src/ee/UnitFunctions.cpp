@@ -68,9 +68,9 @@ float FUN_006309d0(EEComplexUnit *unit, EEComplexUnit *other)
     return location.DistanceToSquared(othersPlace.Get2DPoint());
 }
 
-void FUN_00630de5(S32 distance, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles, bool isAdding)
+void FUN_00630de5(bool isPastWalls, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles, bool isAdding)
 {
-    FUN_00630c57(distance, x, y, size, size, tiles, isAdding);
+    FUN_00630c57(isPastWalls, x, y, size, size, tiles, isAdding);
 }
 
 // Its radius to the front and back, and down to a tenth of that at its sides

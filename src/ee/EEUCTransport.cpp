@@ -171,7 +171,7 @@ bool EEUCTransport::FUN_006090ed(EEComplexUnit *container, EEComplexUnit *unit)
         if (SQUARE(FUN_00635924(unit, containerAt, kWay, false)) <= distance)
             result = true;
         else {
-            container->mClass->FUN_00620a1c(container, &tiles, 0, false);
+            container->mClass->FUN_00620a1c(container, &tiles, false, false);
             unitsAt = unit->GetTilePoint();
             std::vector<U2DPoint<S32> >::iterator i = tiles.begin();
             result = false;

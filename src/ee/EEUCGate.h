@@ -30,7 +30,7 @@ public:
     virtual void FUN_00601fc5(EEUnit *gate, EEUnit *unit);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool isPreloading, EEUnit *after);
     virtual EEUnit *FUN_0061eb9d(const GETransformation &transformation, U32 player, bool isPreloading, EEUnit *after);
-    virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add);
+    virtual void FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, bool isPastWalls, bool add);
     virtual bool FUN_00602d37(EEUnit *unit);
     virtual void FUN_0061ad41(EEComplexUnit *unit);
     virtual void FUN_0062113b(EEComplexUnit *unit);

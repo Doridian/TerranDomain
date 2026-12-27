@@ -166,7 +166,7 @@ EEUnit *EEUCGate::FUN_0061ed60(S32 x, S32 y, U32 player, bool isPreloading, EEUn
 }
 
 // The tiles around all its parts, but not where it stays open
-void EEUCGate::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool add)
+void EEUCGate::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, bool isPastWalls, bool add)
 {
     if (!add)
         tiles->clear();
@@ -175,7 +175,7 @@ void EEUCGate::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S3
         part = part->mUnknown1cc;
     for (; part != NULL; part = part->mUnknown1d0)
         if (!FUN_00602d37(part))
-            EEUnitClass::FUN_00620a1c(part, tiles, distance, true);
+            EEUnitClass::FUN_00620a1c(part, tiles, isPastWalls, true);
     FUN_00603883(*tiles, std::less<U2DPoint<S32> >(), EqualTo<U2DPoint<S32> >());
 }
 

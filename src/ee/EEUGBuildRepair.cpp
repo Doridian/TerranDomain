@@ -132,7 +132,7 @@ bool EEUGBuildRepair::FUN_0060bc54(EEComplexUnit *unit)
             target = FUN_006311a8(unit, target);
         result = FUN_00631537(unit, target);
         if (result && target->mClass->mIndex != kFarm) {
-            target->mClass->FUN_00620a1c(target, &tiles, 1, false);
+            target->mClass->FUN_00620a1c(target, &tiles, true, false);
             U32 count = tiles.size();
             for (U32 i = 0; i < count && !isOnTile; i++) {
                 if (tiles[i].IsAt(U2DPoint<S32>(unit->mTileX, unit->mTileY)))

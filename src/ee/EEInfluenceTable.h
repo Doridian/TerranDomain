@@ -27,6 +27,14 @@ public:
     S32 FUN_004a05e4(U32 player, const U2DPoint<S32> &region, bool withNature);
     S32 FUN_004a0651(U32 player, const U2DRectangle<S32> &regions, bool withNature);    // the same for some
 
+    S32 FUN_0063dad6(U32 player, const U2DRectangle<S32> &tiles)     // the same for tiles
+    {
+        S32 right = tiles.GetRight() / mTilesPerRegion;
+        S32 bottom = tiles.GetBottom() / mTilesPerRegion;
+        U2DPoint<S32> from = tiles.GetTopLeft();
+        U2DRectangle<S32> regions(from.GetX() / mTilesPerRegion, from.GetY() / mTilesPerRegion, right, bottom);
+        return FUN_004a03fa(player, regions);
+    }
     S32 FUN_00414bcb(U32 player, const U2DPoint<S32> &region)           // how strong a player is in one
     {
         RTSRegion<std::pair<U32, S32> > *found = FUN_00414c3e(region);

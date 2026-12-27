@@ -496,6 +496,7 @@ public:
     }
     bool GetIsPart() const { return mUnknown1cc != NULL || mUnknown1d0 != NULL; }      // of one (our name)
     EEComplexUnit *GetUnknown1cc() const { return mUnknown1cc; }    // (our name)
+    EEComplexUnit *const &GetNextPart() const { return mUnknown1d0; }  // (our name)
     void SetUnknown334(bool value) { if (mUnknown334 != value) mUnknown334 = value; }         // (our name)
     EEUnitAction *GetAction() const { return mAction; }
 

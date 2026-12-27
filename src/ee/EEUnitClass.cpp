@@ -1759,11 +1759,11 @@ void EEUnitClass::FUN_00620687(EEComplexUnit *unit)
         if (unit->GetPlayer()->GetPlayerNumber() != 0) {
             distance = URound(unit->mUpgrade->mLineOfSight * 1.5f);
             direction = FUN_0045049e(unit, attacker);
-            direction = FUN_00632ffc(direction, true);
+            direction = FUN_00632ffc(direction, 1);
         } else {
             distance = gPhysicsThread->FUN_005531c2(1, 2);
             direction = FUN_0045049e(unit, attacker);
-            direction = FUN_00632ffc(direction, false);
+            direction = FUN_00632ffc(direction, 0);
         }
         tries = 0;
         do {
@@ -1817,11 +1817,11 @@ void EEUnitClass::FUN_00620830(EEComplexUnit *unit)
     }
 }
 
-void EEUnitClass::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, S32 distance, bool isAdding)
+void EEUnitClass::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles, bool isPastWalls, bool isAdding)
 {
     if (!isAdding && tiles->size() > 0)
         tiles->clear();
-    FUN_00630de5(distance, unit->mTileX, unit->mTileY, mField_194, *tiles, isAdding);
+    FUN_00630de5(isPastWalls, unit->mTileX, unit->mTileY, mField_194, *tiles, isAdding);
 }
 
 bool EEUnitClass::FUN_00620a68(EEComplexUnit *unit, float distance, EEComplexUnit *&found)
@@ -1855,7 +1855,7 @@ EEAIContinent *EEUnitClass::FUN_00620b3a(EEUnit *unit, EEUnit *other)
 
     if (other != NULL)
         continent = DAT_00917bc8.FUN_0042c49a(other);
-    FUN_00620a1c(unit, &tiles, 1, false);
+    FUN_00620a1c(unit, &tiles, true, false);
     if (tiles.size() > 0) {
         for (S32 i = tiles.size() - 1; i >= 0 && !isFound; i--) {
             result = DAT_00917bc8.FUN_0041c537(tiles[i].GetX(), tiles[i].GetY());
@@ -2888,11 +2888,11 @@ void EEUnitClass::FUN_0062371e(EEComplexUnit *unit)
         if (unit->GetPlayer()->GetPlayerNumber() != 0) {
             distance = URound(unit->mUpgrade->mLineOfSight * 1.5f);
             direction = FUN_0045049e(unit, attacker);
-            direction = FUN_00632ffc(direction, true);
+            direction = FUN_00632ffc(direction, 1);
         } else {
             distance = gPhysicsThread->FUN_005531c2(1, 2);
             direction = FUN_0045049e(unit, attacker);
-            direction = FUN_00632ffc(direction, false);
+            direction = FUN_00632ffc(direction, 0);
         }
         tries = 0;
         do {

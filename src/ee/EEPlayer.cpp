@@ -3725,7 +3725,7 @@ void EEPlayer::FUN_0055b4ad(EEUnit *building)
             }
         if (isMoved)
             continue;
-        FUN_00630de5(0, left, top, size, tiles, false);
+        FUN_00630de5(false, left, top, size, tiles, false);
         std::sort(tiles.begin(), tiles.end(), Nearer_004ae039(right, top));
         U32 tileCount = tiles.size();
         for (U32 j = 0; j < tileCount; j++) {

@@ -81,11 +81,13 @@ public:
             + (mZ - other.mZ) * (mZ - other.mZ);
     }
     GE2DPoint Get2DPoint() const { return GE2DPoint(GetX(), GetY()); }
+    void AssignTo(GE2DPoint &point) const { point.mX = GetX(); point.mY = GetY(); }     // the same by its getters (our name)
     void Get2DPoint(GE2DPoint &point) const { point.mX = mX; point.mY = mY; }    // (our name)
 
     // adds the points every step on the way to end, then end itself
     void InterpolateTo(const GE3DPoint &end, float step, std::vector<GE3DPoint> &points) const;
 
+    void SetToMiddle(S32 x, S32 y) { mX = x + 0.5f; mY = y + 0.5f; }    // of a tile (our name)
     float GetX() const { return mX; }
     float GetY() const { return mY; }
     float GetZ() const { return mZ; }

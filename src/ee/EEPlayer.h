@@ -130,6 +130,7 @@ public:
     EEUnitClassUpgrade *GetUpgradeOf(EEUnitClass *unitClass) { return GetUpgrade(unitClass->GetIndex()); }  // (our name)
 
     EETechTree *GetTechTree() const { return mTechTree; }
+    void AddToStatistic(U32 statistic, U32 amount) { mStatistics.FUN_0055dbcf(statistic, amount); }     // (our name)
     void SetUnknowna38(float value) { mUnknowna38 = value; }        // (our name)
     U32 GetUnknownae8() const { return mUnknownae8; }
 

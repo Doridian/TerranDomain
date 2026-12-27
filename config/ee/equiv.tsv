@@ -481,7 +481,7 @@
 005f6ec9	EEGroup::FUN_005f6ec9	tested	stack slots: the original keeps the unit's class and an iterator in the parameter's place, ours in slots of their own
 005f70a3	EEGroup::FUN_005f70a3	tested	registers: the zero for the constructors and the index of the parts are in esi in the original, the zero in ebx in ours; same calls in the same order
 005f912f	EESavedGroup::FUN_005f912f	tested	registers: the index is in edi and the vtable in ebp in the original, the other way round in ours
-005f93f3	EESelectedGroup::FUN_005f93f3	tested	inlining: the original calls the map's constructor, ours has it inline
+005f93f3	EESelectedGroup::FUN_005f93f3	tested	inlining: the original calls the constructor of tree_base (00506766), ours has it inline
 005fa7a5	EEUCAirAnimal::FUN_0061e737	emulated	a product: the original loads both factors, ours multiplies by the second from memory
 005fa9f2	EEUCAirAnimal::FUN_0061ad41	tested	order of blocks: the end that three states share is behind another of them; and how the angular velocity of a dying one is copied
 005fb688	EEUCAirplane::FUN_0061e737	emulated	a product: the original loads both factors, ours multiplies by the second from memory
@@ -843,3 +843,31 @@
 004f04b0	EEE3DSnow::Slot18	emulated	a constant is loaded before the compare
 004f4744	EEE3DVolcano::EEE3DVolcano(GE3DPoint, EEGraphicEffect *)	emulated	the order of three stores
 004f6838	EEE3DVolcano::FUN_004f8512	emulated	the order of the loads and pushes for two calls
+00629111	EEFOLocationScreenEnsureContinentAndPathOverlay::FUN_00629111	emulated	order: the two results are the other way round, and so are the jumps to them
+00629829	FUN_00629829	emulated	the original walks with a pointer and an index, ours with an index alone
+00629859	FUN_00629859	emulated	registers: the count of units is in ebx in the original, in edi in ours; two of the vectors' accesses are inline in ours
+0062c963	FUN_0062c963	emulated	the locals have one place less on the stack, and the operands of additions and multiplications are the other way round
+0062cbb3	FUN_0062cbb3	emulated	the operands of a multiplication are the other way round, and what it multiplies is loaded in another order
+0062e5d2	FUN_0062e5d2	emulated	jumps: two of them go straight to where the original gets after asking again what it knows already
+0062ebee	FUN_0062ebee	emulated	the operands of a multiplication are the other way round, and the table of the influence is loaded an instruction later
+0062f192	FUN_0062f192	emulated	the order of two registers in an address
+0062f4d3	FUN_0062f4d3	emulated	EEGameVariant::Get is inline in the original; registers; what follows the sums of the two kinds of storage is once in the original, twice in ours
+0062fc5f	FUN_0062fc5f	emulated	inlining: the vector's operator[] is made of calls in the original, inline in ours; a point is copied once less
+00630a9e	FUN_00630a9e	emulated	registers: a class's upgrade is in ebx in the original, on the stack in ours
+00630c57	FUN_00630c57	emulated	order: a register is copied earlier, and the last column is counted from another register
+0063133a	FUN_0063133a	emulated	inlining: the vector's operator[] is made of calls in the original, inline in ours, and the number of units is in a register
+006311a8	FUN_006311a8	emulated	the next part is asked for with its address in a register in the original, by its value in ours
+00631444	FUN_00631444	emulated	order: a comparison stands before the branch it belongs to in the original, after it in ours
+00631b64	FUN_00631b64	emulated	jumps and registers: whether it is hidden is a value that is tested in the original, jumps in ours; same calls and tests in the same order
+00633338	FUN_00633338	emulated	registers and the locals' places: the length of a side is computed twice in the original
+00633413	FUN_00633413	emulated	a coordinate goes over the stack before it is converted in ours
+006335d6	FUN_006335d6	emulated	the operands of two multiplications are the other way round
+0063366b	FUN_0063366b	emulated	the operands of multiplications and an addition are the other way round, and a pointer is pushed from memory
+00635288	FUN_00635288	emulated	order: the squares of the two differences are computed in the other order, their sum is the same
+00635629	FUN_00635629	emulated	order: two registers are saved after the types of a dynamic_cast are pushed
+00636262	FUN_00636262	emulated	registers and the locals' places; the search in the regions is inline in ours in part
+0063665f	FUN_0063665f	emulated	inlining: the vector's operator[] is made of calls in the original, inline in ours
+00636c96	FUN_00636c96	emulated	jumps: the end is there twice in ours
+00638c1b	FUN_00638c1b	emulated	the hit points stay on the FPU's stack once more, and a number goes over the stack once less
+0063aad2	FUN_0063aad2	emulated	inlining: the end of the vector is asked for by a call in the original
+0063dad6	EEInfluenceTable::FUN_0063dad6	emulated	the corner is copied once more in the original, and the four divisions stand in another order

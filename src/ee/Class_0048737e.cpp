@@ -495,9 +495,9 @@ void Class_0048737e::FUN_0048844c(U2DPoint<S32> &tile)
         FUN_006355cc(center.GetX(), center.GetY(), radius, true, tiles);
         std::sort(tiles.begin(), tiles.end(), TileSorter(center));
     } else if (mResources.size() > 0)
-        FUN_00630de5(1, mResources[0]->GetTileX(), mResources[0]->GetTileY(), mResources[0]->GetClass()->GetField_194(), tiles, false);
+        FUN_00630de5(true, mResources[0]->GetTileX(), mResources[0]->GetTileY(), mResources[0]->GetClass()->GetField_194(), tiles, false);
     else if (mDropOff != NULL)
-        FUN_00630de5(1, mDropOff->mTileX, mDropOff->mTileY, mDropOff->mClass->mField_194, tiles, false);
+        FUN_00630de5(true, mDropOff->mTileX, mDropOff->mTileY, mDropOff->mClass->mField_194, tiles, false);
     for (std::vector<U2DPoint<S32> >::iterator place = tiles.begin(); place != tiles.end() && !isFound; ++place) {
         RTSTile *there = EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(*place);
 
