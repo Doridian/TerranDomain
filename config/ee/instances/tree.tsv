@@ -2,7 +2,7 @@
 # ours that matches the original's (or is its equivalent) calls them where that calls these.
 # Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
 # 005e14ba is ~vector, which the others call Tidy (0061abec) for: that is the same for all types
-004057c0	func	?insert@?$tree@EU?$pair@$$CBEE@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEE@std@@@2@@std@@QAE?AU?$pair@Viterator@?$tree@EU?$pair@$$CBEE@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEE@std@@@2@@std@@_N@2@ABU?$pair@$$CBEE@2@@Z	the instance that 0040529a calls
+004057c0	func	?insert@?$tree@EU?$pair@$$CBEE@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEE@std@@@2@@std@@QAE?AU?$pair@Viterator@?$tree@EU?$pair@$$CBEE@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEE@std@@@2@@std@@_N@2@ABU?$pair@$$CBEE@2@@Z	the instance that 0040529a calls; the same code as ?insert@?$tree@EU?$pair@$$CBE_N@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBE_N@std@@@2@@std@@QAE?AU?$pair@Viterator@?$tree@EU?$pair@$$CBE_N@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBE_N@std@@@2@@std@@_N@2@ABU?$pair@$$CBE_N@2@@Z, which the linker folds
 00405892	func	?TurnLeft@?$tree@GGU?$less@G@std@@V?$allocator@G@2@@std@@AAEXPAUNode@12@@Z	the instance that 00464bab calls; the same code as ?TurnLeft@?$tree@EU?$pair@$$CBEE@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEE@std@@@2@@std@@AAEXPAUNode@12@@Z, which the linker folds
 00408eb4	func	?erase@?$tree@MU?$pair@$$CBMPAVEECPASTargetUnit@@@std@@U?$greater@M@2@V?$allocator@U?$pair@$$CBMPAVEECPASTargetUnit@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z	the instance that 00408e5e calls
 00408f87	func	?erase@?$tree@MU?$pair@$$CBMPAVEEComplexUnit@@@std@@U?$greater@M@2@V?$allocator@U?$pair@$$CBMPAVEEComplexUnit@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z	the instance that 00408e89 calls
@@ -325,6 +325,7 @@
 0061a8a1	func	?InsertAt@?$tree@VUString@@U?$pair@$$CBVUString@@K@std@@U?$less@VUString@@@3@V?$allocator@U?$pair@$$CBVUString@@K@std@@@3@@std@@AAE?AViterator@12@_NPAUNode@12@ABU?$pair@$$CBVUString@@K@2@@Z	the instance that 004d3740 calls
 0061aa35	func	?LowerBound@?$tree@VUString@@U?$pair@$$CBVUString@@K@std@@U?$less@VUString@@@3@V?$allocator@U?$pair@$$CBVUString@@K@std@@@3@@std@@ABEPAUNode@12@ABVUString@@@Z	the instance that 0061a145 calls
 0061aa6b	func	?EraseNodes@?$tree@KU?$pair@$$CBKVUString@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKVUString@@@std@@@2@@std@@AAEXPAUNode@12@@Z	the instance that 0061a378 calls
+00666c19	func	??A?$map@VUWideString@@KU?$less@VUWideString@@@std@@V?$allocator@U?$pair@$$CBVUWideString@@K@std@@@3@@std@@QAEAAKABVUWideString@@@Z	the instance that 00665c85 calls
 0067d2cb	func	?TurnLeft@?$tree@MU?$pair@$$CBMVEECPILocation@@@std@@U?$greater@M@2@V?$allocator@U?$pair@$$CBMVEECPILocation@@@std@@@2@@std@@AAEXPAUNode@12@@Z	the instance that 00458302 calls
 0067d30d	func	?TurnRight@?$tree@MU?$pair@$$CBMVEECPILocation@@@std@@U?$greater@M@2@V?$allocator@U?$pair@$$CBMVEECPILocation@@@std@@@2@@std@@AAEXPAUNode@12@@Z	the instance that 00458302 calls
 0067d389	func	?Next@iterator@?$tree@MU?$pair@$$CBMVEECPILocation@@@std@@U?$greater@M@2@V?$allocator@U?$pair@$$CBMVEECPILocation@@@std@@@2@@std@@AAEXXZ	the instance that 00455ecf calls

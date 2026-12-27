@@ -9015,8 +9015,8 @@
 005c2394	EEUIBMapBackground::`scalar deleting dtor'	match	
 005c23b7	EEUIECEChangeSendMessageType::ProcessEvent	match	
 005c23eb	EEUIECEChangeUserChatType::ProcessEvent	match	
-005c2487	EEUIECECloseChat::ProcessEvent	match	
-005c2496	EEUIECEOpenChat::ProcessEvent	match	
+005c2487	-	match	
+005c2496	-	match	
 005c27f7	EEUIECEChatKeyboardFocus::ProcessEvent	match	
 005c2811	EEUIECEChatKeyboardFocus::`scalar deleting dtor'	match	
 005c283c	EEUIECEChangeSendMessageType::`scalar deleting dtor'	match	
@@ -9024,7 +9024,7 @@
 005c2880	EEUIECEEscape::`scalar deleting dtor'	match	
 005c28ab	EEUIECEChangeUserChatType::`scalar deleting dtor'	match	
 005c28d6	EEUIECESendMessage::ProcessEvent	match	
-005c29bf	EEUIECECancel::ProcessEvent	match	
+005c29bf	-	match	
 005c29fb	-	match	
 005c2a2f	-	match	
 005c2a78	-	match	
@@ -9040,10 +9040,15 @@
 005c2cc2	-	match	
 005c2ce9	-	match	
 005c2dd5	-	match	
-005c2e1a	EEUIECLEOpenChatLog::ProcessEvent	match	
+005c2e1a	-	match	
 005c30db	EEUIECLECloseChatLog::ProcessEvent	match	
-005c30f6	EEUIECLEMousePressed::ProcessEvent	match	
+005c30f6	-	match	
+005c3151	-	match	
+005c31a6	-	match	
+005c3232	-	match	
+005c324b	-	match	
 005c329a	-	match	
+005c32c8	-	match	
 005c3306	-	match	
 005c332f	EEUIECLECloseChatLog::`scalar deleting dtor'	match	
 005c335a	-	match	
@@ -9079,7 +9084,7 @@
 005c60ad	-	match	
 005c60e6	-	match	
 005c6105	-	match	
-005c6146	EEUIEFormationChange::ProcessEvent	match	
+005c6146	-	match	
 005c6482	-	match	
 005c64d1	-	match	
 005c658c	-	match	
@@ -9336,9 +9341,13 @@
 005d4d29	-	match	
 005d4dd8	-	match	
 005d4ec1	-	match	
+005d4f2b	-	match	
+005d52fb	-	match	
 005d53ca	-	match	
+005d5462	-	match	
+005d5498	-	match	
 005d54d2	-	match	
-005d54e7	EEUIEPDCSFormOpen::ProcessEvent	match	
+005d54e7	-	match	
 005d56da	EEUIEPDCSClearCivStats::ProcessEvent	match	
 005d571f	EEUIEPDCSSelectCiv::ProcessEvent	match	
 005d57ee	-	match	
@@ -9346,6 +9355,7 @@
 005d59dc	EEUIEPDCSLoadCiv::ProcessEvent	equiv	
 005d5ad2	EEUIEPDCSLoadCiv::`scalar deleting dtor'	match	
 005d5b00	EEUIEPDCSOk::ProcessEvent	equiv	
+005d5c48	-	match	
 005d5c7f	-	match	
 005d5cde	EEUIEPDCSSelectCiv::`scalar deleting dtor'	match	
 005d5d09	EEUIEPDCSOk::`scalar deleting dtor'	match	
@@ -11348,6 +11358,11 @@
 00645b13	-	match	
 00645b2c	UIListBox<EEUICWNGBLine>::ProcessUp	match	
 00645b8a	UIListBox<EEUICWNGBLine>::`scalar deleting dtor'	match	
+00645ba6	-	match	
+00645d3f	-	match	
+00645d5c	-	match	
+00645d88	-	match	
+00645dfc	-	match	
 00645e37	-	match	
 00645e70	-	match	
 00645f24	-	match	
@@ -11372,7 +11387,11 @@
 006471cd	UIListBox<EEUICWNGBLine>::ButtonDown	match	
 00647284	UIListBox<EEUICWNGBLine>::ProcessEnd	match	
 006472da	UIListBox<EEUICWNRBLine>::`scalar deleting dtor'	match	
+006474b2	-	match	
+006474f2	-	match	
+00647591	-	match	
 006475cc	-	match	
+0064763e	-	match	
 00647653	-	match	
 00647717	-	match	
 00647c16	EEUICWonNetStatBox::EEUICWonNetStatBox	match	
@@ -11393,7 +11412,12 @@
 00649012	UIListBox<EEUICWNGBLine>::MouseMove	equiv	
 006490e8	UIListBox<EEUICWNGBLine>::TabbedTo	match	
 006490f0	UIListBox<EEUICWNSBStat>::`scalar deleting dtor'	match	
+0064910c	-	match	
 00649152	-	match	
+00649168	-	match	
+0064919b	-	match	
+006491c7	-	match	
+0064923b	-	match	
 00649276	-	match	
 00649288	-	match	
 00649345	-	match	
@@ -12120,6 +12144,7 @@
 00666798	-	match	
 006667c8	-	match	
 00666850	-	match	
+00666886	-	match	
 006668ee	-	match	
 00666949	-	match	
 0066696d	-	match	
@@ -12131,6 +12156,11 @@
 00666bb5	-	match	
 00666bc1	-	match	
 00666bd1	EECBUIListBox::TabbedTo	match	
+00666c19	-	match	
+00666c54	-	match	
+00666cd6	-	match	
+00666d00	-	match	
+00666d3a	-	match	
 00666d5d	EECBUIListBox::GetTabable	match	
 00666d90	-	match	
 00666e29	-	match	
@@ -12224,7 +12254,33 @@
 0066a00d	-	equiv	
 0066a051	EECBProcessUpgrade::EECBProcessUpgrade	match	
 0066a078	EECBProcessUpgrade::operator()	match	
+0066a0db	-	match	
+0066a107	-	match	
+0066a142	-	match	
+0066a199	-	match	
+0066a498	-	match	
+0066a4ac	-	match	
+0066a58f	-	match	
+0066a5a0	-	match	
+0066a61f	-	match	
 0066a664	EECMPremadeCivSorter::EECMPremadeCivSorter	match	
+0066a66f	-	match	
+0066a6a1	-	match	
+0066a791	-	match	
+0066a7de	-	match	
+0066a8aa	-	match	
+0066a8b0	-	match	
+0066a8f6	-	match	
+0066a93b	-	match	
+0066aa36	-	match	
+0066aa5f	-	match	
+0066aacc	-	match	
+0066aafe	-	match	
+0066ab23	-	match	
+0066abba	-	match	
+0066ac4e	-	match	
+0066ac7b	-	match	
+0066accd	-	match	
 0066ad1d	EECMGetUpgrades::operator()	match	
 0066ad2f	-	equiv	
 0066ae3b	-	match	

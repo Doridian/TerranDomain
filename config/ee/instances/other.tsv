@@ -283,8 +283,17 @@
 005c005b	func	?ProcessEvent@EEUIECEMainScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
 005c0103	func	?ProcessEvent@EEUIECEScenarioEditorOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
 005c100c	func	?ProcessEvent@EEUIECSSEFormOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c2487	func	?ProcessEvent@EEUIECECloseChat@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c2496	func	?ProcessEvent@EEUIECEOpenChat@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c29bf	func	?ProcessEvent@EEUIECECancel@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c2e1a	func	?ProcessEvent@EEUIECLEOpenChatLog@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c30f6	func	?ProcessEvent@EEUIECLEMousePressed@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005c32c8	func	??0Class_005c2cc2@@QAE@ABV0@@Z	the instance that 005c31a6 calls
 005c3306	func	??_GClass_005c2cc2@@QAEPAXI@Z	the instance that 005c3151 calls
+005c6146	func	?ProcessEvent@EEUIEFormationChange@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
 005d0190	func	?Construct@std@@YAXPAVEEPlayerOptions@@ABV2@@Z	the instance that 005cfde3 calls
+005d5498	func	??4GameReportPlayer@@QAEAAU0@ABU0@@Z	the instance that 005d5419 calls
+005d54e7	func	?ProcessEvent@EEUIEPDCSFormOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
 005dfdc3	func	?Construct@std@@YAXPAV?$U2DRectangle@J@@ABV2@@Z	the instance that 004f0c8b calls; the same code as ?Construct@std@@YAXPAU?$pair@$$CBKVGE3DPoint@@@1@ABU21@@Z, which the linker folds
 005e7b7d	func	?Load@?$U2DPoint@M@@QAEJAAVFSFile@@@Z	the instance that 005e191d calls
 005e7bb1	func	?Save@?$U2DPoint@M@@QBEJAAVFSFile@@@Z	the instance that 005e6c29 calls
@@ -318,11 +327,15 @@
 0063aa46	func	??RIsOneOf@@QBE_NABV?$U2DPoint@J@@@Z	the instance that 0063aa20 calls
 0063b103	func	??0?$BufferIterator@V?$U2DPoint@J@@@std@@QAE@H@Z	the instance that 0063b096 calls
 0063d293	func	??4?$BufferIterator@V?$U2DPoint@J@@@std@@QAEAAV01@ABV?$U2DPoint@J@@@Z	the instance that 0063cefe calls
+00645ba6	func	??4EEUICWNGBLine@@QAEAAV0@ABV0@@Z	the instance that 006457fc calls
+0064910c	func	??4EEUICWNSBStat@@QAEAAV0@ABV0@@Z	the instance that 006488e8 calls
 00649152	func	?DrawScrollBarText@?$UIListBox@UEESEUITTData@@@@IAEJXZ	the instance that 0059b092 calls; the same code as ?DrawScrollBarText@?$UIListBox@V?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNGBLine@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNRBLine@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNSBStat@@@@IAEJXZ, which the linker folds
 0064c54d	func	??1Class_0064c3a1@@QAE@XZ	the instance that 0064dbcc calls
 00650b3c	func	??0EEMHackANewUnit@@QAE@ABJABVGE2DPoint@@E@Z	the instance that 0064c561 calls
 00651420	func	?CameraKeyboard@@YA_NPAVEEUIFMainGame@@@Z	the instance that 005008b8 calls
 00659c52	func	??0EEMSetAirportCommand@@QAE@JABVGE2DPoint@@K_N@Z	the instance that 006587bc calls
 00662dd4	func	?Construct@std@@YAXPAVGEColor@@ABV2@@Z	the instance that 00412b8a calls; the same code as ?Construct@std@@YAXPAUEESMPendingEffect@@ABU2@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKUUnits@EEAIFOPAvailablePersonnelGatherer@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJU?$pair@JJ@std@@@1@ABU21@@Z, which the linker folds
+00666886	func	?GetToken@EECBUIListBox@@SA_NABVUWideString@@KAAV2@@Z	the instance that 00665a2d calls
+00666d3a	func	??RIsAmong_00666c54@@QBE_NG@Z	the instance that 00666cd6 calls
 0067194f	func	?Destroy@std@@YAXPAURandomMapLandArea@@@Z	the instance that 0066fcfe calls
 00671965	func	?Destroy@std@@YAXPAURandomMapTeam@@@Z	the instance that 0066ff20 calls

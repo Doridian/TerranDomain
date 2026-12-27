@@ -67,7 +67,7 @@ public:
     TSCriticalSection *mSearchForSlotLock;
     TSCriticalSection *mFastSelectionLock;
     std::map<unsigned char, unsigned char> mSlotsByPlace;       // 214 the slot of who has a place in the lobby
-    std::map<unsigned char, unsigned char> mAreBehindFirewall;           // 220 by slot
+    std::map<unsigned char, bool> mAreBehindFirewall;                    // 220 by slot
     unsigned char mHasVoted[256];           // 22c by slot
     unsigned short mEdict;                  // 32c what is voted on, 0 for nothing
     unsigned short mVotesFor;               // 32e

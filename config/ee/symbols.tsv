@@ -672,7 +672,7 @@
 004c203d	func	??0EEUGAttackGround@@QAE@ABVGE3DPoint@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
 004c2fc1	func	??0Class_004c2fc1@@QAE@XZ	constructor of what 004c9df8 gives: three UWideStrings
 004c2fdc	func	??1Class_004c2fc1@@QAE@XZ	its destructor
-004c5046	func	?Init@?$tree@GGU?$less@G@std@@V?$allocator@G@2@@std@@AAEXXZ	what 00464722 calls; the same code as ?Init@?$tree@EU?$pair@$$CBEE@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEE@std@@@2@@std@@AAEXXZ, which the linker folds
+004c5046	func	?Init@?$tree@GGU?$less@G@std@@V?$allocator@G@2@@std@@AAEXXZ	what 00464722 calls; the same code as ?Init@?$tree@EU?$pair@$$CBEE@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEE@std@@@2@@std@@AAEXXZ, ?Init@?$tree@EU?$pair@$$CBE_N@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBE_N@std@@@2@@std@@AAEXXZ, which the linker folds
 004c51b3	func	??0EEMFullPlayerInformation@@QAE@ABVEEPlayerOptions@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 004c523d	func	??0EEMPlayerSlotInfo@@QAE@EEABVUWideString@@E@Z	stores the class's vtable in a new object, and its fields from the arguments
 004c5c38	func	EEWonNet::ListGamesCallback	its own message 008a5f04 begins with the name
@@ -1598,7 +1598,7 @@
 0066557f	func	EEUIECBShowLoadCivDialog::ProcessEvent	slot 1 of its vtable
 00665587	func	EEUIECBAcceptLoadCivilization::ProcessEvent	slot 1 of its vtable
 00665616	func	EEUIECBShowSaveCivDialog::ProcessEvent	slot 1 of its vtable
-0066561e	func	EEUIECBCancelChangeName::ProcessEvent	slot 1 of its vtable, EEUIECBCancelSaveCivDialog's and EEUIECBCancelLoadCivDialog's too
+0066561e	func	EEUIECBCancelChangeName::ProcessEvent	slot 1 of its vtable, EEUIECBCancelSaveCivDialog's and EEUIECBCancelLoadCivDialog's too; the same code as ?ProcessEvent@EEUIECBCancelSaveCivDialog@@UAEJPAVUIForm@@PAVUIEntity@@@Z, ?ProcessEvent@EEUIECBCancelLoadCivDialog@@UAEJPAVUIForm@@PAVUIEntity@@@Z, which the linker folds
 00665626	func	EEUIECBAcceptSaveCivilization::ProcessEvent	slot 1 of its vtable
 0066568d	func	EEUIECBSaveNameSelected::ProcessEvent	slot 1 of its vtable
 00665695	func	EEUIECBPurchasedUpgradeSelected::ProcessEvent	slot 1 of its vtable
