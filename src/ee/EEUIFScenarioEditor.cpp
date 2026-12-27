@@ -4,11 +4,17 @@
 #include "../lle/GEScreen.h"
 #include "../lle/GETextureManager.h"
 #include "../lle/GEWindow.h"
+#include "../lle/ISKeyboard.h"
+#include "../lle/InputSystem.h"
 #include "../lle/TMTimer.h"
+#include "../lle/FSFileSpec.h"
 #include "../lle/UIButton.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UIEntityGroup.h"
 #include "../lle/UIFullBackground.h"
+#include "../lle/UICheckBox.h"
+#include "../lle/UIComboBox.h"
+#include "../lle/UIHotKey.h"
 #include "../lle/UITextLabel.h"
 #include "Class_0051ae6a.h"
 #include "Class_005900bb.h"
@@ -20,11 +26,13 @@
 #include "EEMiniMap.h"
 #include "EEMouse.h"
 #include "EEMusicManager.h"
+#include "EEROTerrain.h"
 #include "EERenderObject.h"
 #include "EEScenarioManager.h"
 #include "EESEAExitScenario.h"
 #include "EESEAQuickSaveLoad.h"
 #include "EESEEExitScenario.h"
+#include "EESEEHideUI.h"
 #include "EESEELoadScenario.h"
 #include "EESEEQuickLoad.h"
 #include "EESEEQuickSave.h"
@@ -35,7 +43,9 @@
 #include "EESEPlayerScreen.h"
 #include "EESETriggerScreen.h"
 #include "EESEUnit.h"
+#include "EEUIEMainGameEvents.h"
 #include "EEUIEScenarioEditorEvents.h"
+#include "EEUIEvents.h"
 #include "EEUIFSEElevation.h"
 #include "EEUIFSEMainButton.h"
 #include "EEUIFSEMap.h"
@@ -45,6 +55,7 @@
 #include "EEUIManager.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
+#include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "EEUIMiniMap.h"
 
@@ -53,6 +64,155 @@
 // The compiler inlines so much in a function, and no more: the original has something that is gone
 // but counts
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+
+// Yellow (our name)
+#define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
+
+EEUIFScenarioEditor::EEUIFScenarioEditor(UIManager *manager) : UIForm(1000, 15, manager, (U32)-1, true)
+{
+    UWideString text;
+    UIHotKey hotKey;
+    GETextureDescription description;
+    GEText *label;
+    UIEvent *event;
+    U32 index;
+
+    description.mPixelDepth = DAT_00919434;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mHasAlpha = true;
+    description.mCreateMIPMaps = true;
+    index = 0;
+    SetRectangle(GERectangle(0.0f, 0.0f, 799.0f, 599.0f));
+    mButtonTexture = DAT_00919794->GetTextureManager(GetManager()->GetScreen())->LoadTexture("textures\\SE Buttons", description);
+    mButtonTexture->Reference();
+    mScroll = new EEAScroll;
+    mMiniMapPoll = new TMPoll(500, kTimeMilliseconds, false);
+    mMiniMapPoll->Start();
+    mIsPageOpen = false;
+    mUnknown2b1 = false;
+    mEntityGroup = 0;
+    mUnknown2b2 = false;
+    mUnknown200 = NULL;
+    FUN_0058e400();
+
+    mMiniMap = new EEUIMiniMap(GERectangle(GE2DPoint(662.0f, 454.0f), 134.0f, 134.0f), this, index, 8, 3);
+    index++;
+    AddControl(mMiniMap, 0);
+    mMiniMap->SetDisplayMode(kDisplayHidden);
+
+    mPlayers = new UIComboBox(0x149, 1, std::vector<UWideString>(), gFontArial14,
+                              GERectangle(GE2DPoint(0.0f, 0.0f), 140.0f, 20.0f), 400, this, index, 0, 2);
+    mPlayers->SetTextBoxBgOpacity(0.4f);
+    label = mPlayers->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    mPlayers->SetListBoxSelectedBgColor(GEColor(0.0f, 0.0f, 1.0f));
+    mPlayers->SetBgOpacity(1.0f);
+    AddControl(mPlayers, 0);
+    mPlayers->SetDisplayMode(kDisplayHidden);
+    index++;
+    mUnknown278 = new EEUIENewPlayer;
+    mPlayers->SetTriggerEvent(kTriggerSelectionChanged, mUnknown278);
+
+    mUnknown228 = new UITextLabel(UWideString(""), gFontArial10, 9,
+                                  GERectangle(GE2DPoint(500.0f, 0.0f), 300.0f, gFontArial10->GetHeight()), this, 0, index, 0);
+    mUnknown228->SetAlignment(2);
+    mUnknown228->SetBgOpacity(0.4f);
+    label = mUnknown228->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    AddControl(mUnknown228, 0);
+    index++;
+    mUnknown228->SetDisplayMode(kDisplayHidden);
+    mUnknown228->SetAlwaysDirty(true);
+    mUnknown228->SetFitRectToText(true);
+
+    mUnknown274 = new UITextLabel(UWideString(""), gFontArial12, 16, GERectangle(GE2DPoint(0.0f, 0.0f), 400.0f, 400.0f), this, 1,
+                                  index, 0);
+    mUnknown274->SetAlignment(0);
+    mUnknown274->SetBgOpacity(1.0f);
+    mUnknown274->SetBgColor(GEColor(1.0f, 1.0f, 1.0f));
+    SetUseToolTips(true);
+    SetHelpTextTimeDelay(600);
+    label = mUnknown274->GetGEText();
+    label->SetFgColor(GEColor(0.0f, 0.0f, 0.0f));
+    label->SetIsTransparent(true);
+    AddControl(mUnknown274, 0);
+    index++;
+    mUnknown274->SetDisplayMode(kDisplayHidden);
+    mUnknown274->SetAlwaysDirty(true);
+    mUnknown274->SetFitRectToText(true);
+
+    FUN_0058e5ec(index);
+    FUN_0058e79a(index);
+    FUN_0058eca2(index);
+
+    mUnknown270 = new UICheckBox(0x12, UWideString(""), gFontArial12, GERectangle(GE2DPoint(625.0f, 580.0f), 20.0f, 20.0f), this,
+                                 index, 0, false);
+    mUnknown270->SetStringTableID(0x215a);
+    mUnknown270->SetChecked(true);
+    event = new EESEEHideUI;
+    mUnknown270->SetTriggerEvent(kTriggerChecked, event);
+    mUnknown270->SetTriggerEvent(kTriggerUnchecked, event);
+    event->Dereference();
+    AddControl(mUnknown270, 0);
+    index++;
+    mUnknown270->SetDisplayMode(kDisplayHidden);
+
+    GetEntityGroup(0)->Enable();
+    mUnknown280 = new EEUIEWheelZoom;
+    SetMouseWheelMoveEvent(mUnknown280);
+    mUnknown284 = new EEUIEHotKeyZoom(0);
+    hotKey.SetKey(0x1b);                        // the brackets
+    hotKey.SetPressedEvent(mUnknown284);
+    AddHotKey(hotKey, 0);
+    mUnknown288 = new EEUIEHotKeyZoom(1);
+    hotKey.SetKey(0x1a);
+    hotKey.SetPressedEvent(mUnknown288);
+    AddHotKey(hotKey, 0);
+    mUnknown29c = new EEUIEDisableMouseMove;
+    mUnknown2a0 = new EEUIEEnableMouseMove;
+    mUnknown294 = new EEUIERevolveCamera;
+    mUnknown298 = new EEUIERotateCamera;
+    hotKey.SetKey(0x29);                        // the one below Escape
+    hotKey.SetJustPressedEvent(mUnknown29c);
+    hotKey.SetPressedEvent(mUnknown298);
+    hotKey.SetJustUnpressedEvent(mUnknown2a0);
+    AddHotKey(hotKey, 0);
+    event = new EEUIEReturnToHomeRotation;
+    hotKey.SetKey(0xc7);                        // Home
+    hotKey.SetJustPressedEvent(event);
+    hotKey.SetPressedEvent(NULL);
+    hotKey.SetJustUnpressedEvent(NULL);
+    AddHotKey(hotKey, 0);
+    event->Dereference();
+    AddHotKey(0x1f, ISKeyboard::kControlKey, UIHotKey::kNoKey, UIHotKey::kNoKey,    // S
+              NULL, NULL, new EEUIESaveScenarioTriggersOnly, NULL, 0, false);
+    AddHotKey(0x26, ISKeyboard::kControlKey, UIHotKey::kNoKey, UIHotKey::kNoKey,    // L
+              NULL, NULL, new EEUIELoadScenarioTriggersOnly, NULL, 0, false);
+    mUnknown24c = new EEUIEGrabScroll;
+    SetMouseMiddleButtonPressedEvent(mUnknown24c);
+    SetMouseMiddleButtonUnpressedEvent(mUnknown24c);
+    AddHotKey(0xf, UIHotKey::kNoKey, UIHotKey::kNoKey, UIHotKey::kNoKey,            // Tab
+              new EEUIEMGToggleShowHiddenUnits, NULL, NULL, NULL, 0, false);
+    AddHotKey(0x20, ISKeyboard::kControlKey, UIHotKey::kNoKey, UIHotKey::kNoKey,    // D
+              NULL, NULL, new EEUIEMGDumpLoadedMedia(false, false), NULL, 1, false);
+    AddHotKey(0x20, ISKeyboard::kControlKey, ISKeyboard::kShiftKey, UIHotKey::kNoKey,
+              NULL, NULL, new EEUIEMGDumpLoadedMedia(true, false), NULL, 1, false);
+    mIsBusy = false;
+    mIsWaiting = false;
+    mUnknown2b5 = false;
+    mCarrierCount = 0;
+    mUnknown2b7 = false;
+    mPageButtons[0]->Check();
+    mCivilization.FUN_00521ea7(DAT_00917bb0.GetField_10(kPointsOfNewCivilization));
+    gResource->GetString(0x4e29, text);
+    SetMusicFileName(text);
+}
 
 void EEUIFScenarioEditor::FUN_0056dfe4(const GERectangle &area)
 {
@@ -576,4 +736,122 @@ S32 EEUIFScenarioEditor::UpdateMouse()
         result = UIForm::UpdateMouse();
     }
     return result;
+}
+
+EEUIFScenarioEditor::~EEUIFScenarioEditor()
+{
+    mUnknown280->Dereference();
+    mUnknown294->Dereference();
+    mUnknown298->Dereference();
+    mUnknown2a0->Dereference();
+    mUnknown29c->Dereference();
+    mScroll->Dereference();
+    mUnknown278->Dereference();
+    mBackground->Dereference();
+    for (S32 i = 0; i < kPageCount; i++) {
+        delete mPageButtons[i];
+        delete mGroups[i];
+    }
+    mButtonTexture->Dereference();
+    delete[] mPageButtons;
+    delete mMiniMap;
+    delete mMiniMapPoll;
+    delete mUndoButton;
+    delete mRedoButton;
+    delete mBrush;
+    delete mFullBackground;
+    delete mUnknown228;
+    delete mLoadButton;
+    delete mTestButton;
+    delete mSaveButton;
+    delete mExitButton;
+    delete mQuickSaveButton;
+    delete mQuickLoadButton;
+    delete mUnknown26c;
+    delete mUnknown270;
+    delete mPlayers;
+    delete mUnknown274;
+    mUnknown284->Dereference();
+    mUnknown288->Dereference();
+    mUnknown24c->Dereference();
+}
+
+S32 EEUIFScenarioEditor::UpdateKeyboard()
+{
+    FSFileSpec unused;
+    UString unusedName;
+    ISEntity *key;
+    bool isDone = false;
+
+    if (!mIsWaiting) {
+        if (GetKeyboardCaptured() == NULL) {
+            gISKeyboard->GetEntity(0x27, key);      // the semicolon
+            if (key->JustPressed()) {
+                UIControl *button = GetControlById(kQuickSaveButton);
+                if (button != NULL)
+                    button->FireTriggerEvent(kTriggerButtonUp);
+                isDone = true;
+            }
+            gISKeyboard->GetEntity(0x35, key);      // the slash
+            if (key->JustPressed()) {
+                UIControl *button = GetControlById(kQuickLoadButton);
+                if (button != NULL)
+                    button->FireTriggerEvent(kTriggerButtonUp);
+                isDone = true;
+            }
+            gISKeyboard->GetEntity(0x14, key);      // T
+            if (key->JustPressed()) {
+                gISKeyboard->GetEntity(ISKeyboard::kShiftKey, key);
+                if (key->GetValue() != 0)
+                    ((EEROTerrain *)DAT_00943314)->FUN_005089c2(true);
+                else
+                    ((EEROTerrain *)DAT_00943314)->FUN_005089c2(false);
+                isDone = true;
+            }
+            if (mPlayers->GetDisplayMode() == kDisplayShown) {
+                EESEPlayerScreen *players = FUN_00589864();
+                ISEntity *alt;
+                U32 player = 0;
+
+                gISKeyboard->GetEntity(ISKeyboard::kAltKey, alt);
+                gISKeyboard->GetEntity(2, key);     // 1
+                if (key->JustPressed())
+                    player = 1;
+                gISKeyboard->GetEntity(3, key);
+                if (key->JustPressed())
+                    player = 2;
+                gISKeyboard->GetEntity(4, key);
+                if (key->JustPressed())
+                    player = 3;
+                gISKeyboard->GetEntity(5, key);
+                if (key->JustPressed())
+                    player = 4;
+                gISKeyboard->GetEntity(6, key);
+                if (key->JustPressed())
+                    player = 5;
+                gISKeyboard->GetEntity(7, key);
+                if (key->JustPressed())
+                    player = 6;
+                gISKeyboard->GetEntity(8, key);
+                if (key->JustPressed())
+                    player = 7;
+                gISKeyboard->GetEntity(9, key);
+                if (key->JustPressed())
+                    player = 8;
+                if (player > 0) {
+                    if (alt->GetValue() != 0)
+                        player += 8;
+                    if (player <= players->FUN_005660de())
+                        mPlayers->SetCurrentSelection(player - 1);
+                    isDone = true;
+                }
+            }
+        }
+        if (!isDone) {
+            if (GetKeyboardCaptured() == NULL)
+                mGroups[DAT_008adfc0[mPage].mGroup]->FUN_0058c780();
+            return UIForm::UpdateKeyboard();
+        }
+    }
+    return 0;
 }

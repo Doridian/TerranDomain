@@ -48,7 +48,7 @@
 ?GetRow@EECliffTerrainTable@@SAPAV1@K@Z	-	inline in the original
 ?GetSector@EEAIContinentManager@@QAEPAVEEAIPathSector@@G@Z	-	inline in the original
 ?GetSet@EEUnitSetManager@@QAEPAVEEUnitSet@@K@Z	-	inline in the original
-?GetTriggerCount@EEScenarioManager@@QBEKXZ	-	mTriggers.size() behind a name, so that the compiler calls size() in 0058ca8c as the original does; ours calls this one, which is the same
+?GetTriggerCount@EEScenarioManager@@QBEKXZ	004a670a	mTriggers.size() behind a name, so that the compiler calls size() in 0058ca8c as the original does; ours calls this one, which is the same
 ?HasUse@EECPAttackSubGroup@@QBE_NJ@Z	-	std::find is inline in the original's EECPDefenseCommander::FUN_004769f7, called in ours
 ?InsertRange@?$vector@GV?$allocator@G@std@@@std@@AAEXV?$vector_iterator@GPAGAAG@2@V?$vector_iterator@GPBGABG@2@1Urandom_access_iterator_tag@2@@Z	0042afd4	two of its Copy are calls in the original, inline in ours
 ?InsertRange@?$vector@KV?$allocator@K@std@@@std@@AAEXV?$vector_iterator@KPAKAAK@2@V?$vector_iterator@KPBKABK@2@1Urandom_access_iterator_tag@2@@Z	00420ce2	two of its Copy are calls in the original, inline in ours

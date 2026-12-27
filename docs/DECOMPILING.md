@@ -478,6 +478,11 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   nothing). `v.begin()[i]` calls `begin()` where `v[i]` calls `operator+`.
 - **`mRows[25].field` is inline where a getter for it is not**: with the same code twice in a
   function (`EEPlayer::FUN_0055bcea`), the getter's extra level is what goes out of line.
+- **An import that isn't kept in a register** where it's called twice: it is inline in its class, and the budget
+  refused it (`UIListBox::GetLineCount`). Declared only, it is loaded once (`UILISTBOX_COUNT_IMPORTED` where that's
+  what the original has).
+- **`size()` is a call while its neighbours are inline**: it's one level deeper, in a getter
+  (`EEScenarioManager::GetAreaCount`, for `EESETSArea::FUN_0056da64`).
 - **A result that is stored after a `Read`** (`theCalamity = NULL` after the row) was assigned there,
   not where it was declared.
 - **A local without its constructor's call**: `GETransformation place(false);`.

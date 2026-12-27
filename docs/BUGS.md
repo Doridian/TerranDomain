@@ -330,6 +330,9 @@ which multiplayer between the original and a port would have to keep.
 | ee:0045cfea (`EECPAttackSubGroup`, loads a saved game) | An error from loading one of its units is overwritten by the next result, so the game goes on loading | code, `make difftest` |
 | ee:00495033 (`EECPUnitSelector`, aircraft and ships), rows 111 and 112 | Two settings are swapped: the weight for ships (`mNavalUnitWeight`) moves the share of aircraft towards the enemy's, the one for aircraft (`mAirUnitWeight`) that of ships. The scenario editor's names for them say which is which | code |
 | ee:0056278e (what undoes an action), 0066226d | Empty in every action of the scenario editor, so "undo" takes the action off the list and changes nothing ([GAMECODE.md](GAMECODE.md)) | code |
+| ee:00560ec7 (`EESEInstructions`) | The label and the box of the history have the IDs of the hints' (0x456, 0x457), and those of the after math are made and never shown, so that text can only be written by importing it | code, played |
+| ee:005662ca (`EESEInstructions`) | Chooses the film in its list twice | code |
+| ee:0058ca8c (`EEUIESaveScenarioTriggersOnly`) | When it lists the objects that nothing uses, it also compares an object's number with the effect's `mObjectiveList`, which says which list of objectives is meant. So an object with a low number can pass for used | code |
 | ee:005957f7 (a new map by an elevation map) | Never frees the heights it read. A file for the size with nothing but digits in its first 32 bytes is read past the end of the line's buffer | code |
 | ee:0059a706 (`EESEASaveScenario`) | Makes an event for the save dialog that it then forgets, and makes another | code |
 | lle:10038395 (`GESurface::SaveAsTGA`) | Width and height are the wrong way round in the file's header, so only square pictures come out right | code |

@@ -29,6 +29,9 @@ public:
 ASSERT_SIZE(EEWorldTable, 0x14);
 
 extern EEWorldTable DAT_00917bb0;
+
+// Rows of it (our names)
+const U32 kPointsOfNewCivilization = 76;
 extern float DAT_00917a64;                      // field_0 of its row 42
 
 #endif

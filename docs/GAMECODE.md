@@ -526,8 +526,8 @@ and 0059a9c4-0059f722) and `Scenario Editor Actions` (005955c3-0059a9c4).
 (`EEUIFSEMap`), the elevation (`EEUIFSEElevation`), the terrain (`EEUIFSETerrain`), the units
 (`EESEUnit`), the players (`EESEPlayerScreen`), and the triggers (`EESETriggerScreen`), and there is one
 for the instructions (`EESEInstructions`). Those of the terrain, the elevation and the units each have a
-control that covers the view and takes the mouse. Written: all of the pages but four of the triggers' five tabs,
-and the form but for its constructor and the buttons for files.
+control that covers the view and takes the mouse. Written: the form and all of the pages but four of the
+triggers' five tabs.
 
 **The map's page** shows the controls of one of three kinds of map: empty, random, or random with the number
 that is typed in (`EESEACreateRandomMap`; without one it shows the number it took). The empty one can have an

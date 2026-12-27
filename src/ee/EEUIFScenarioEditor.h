@@ -182,7 +182,8 @@ public:
     U32 mPage;                                  // 2a8
     S32 mCarrierCount;                          // 2ac how many selected ones have units in them, or could
     bool mIsPageOpen;                           // 2b0
-    unsigned char mUnknown2b1[2];
+    bool mUnknown2b1;                           // 2b1
+    bool mUnknown2b2;                           // 2b2
     bool mIsBusy;                               // 2b3 while it opens or closes
     bool mIsWaiting;                            // 2b4 no input: the thread saves or loads
     bool mUnknown2b5;                           // 2b5 FUN_0058f883's

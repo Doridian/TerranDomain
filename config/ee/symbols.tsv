@@ -882,6 +882,8 @@
 0058ca2a	func	?ProcessEvent@EEUIEReturnToHomeRotation@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIEReturnToHomeRotation (RTTI), in the slot of this function's in its base class
 0058ca8c	func	?ProcessEvent@EEUIESaveScenarioTriggersOnly@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIESaveScenarioTriggersOnly (RTTI), in the slot of this function's in its base class
 0058d34e	func	?ProcessEvent@EEUIELoadScenarioTriggersOnly@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIELoadScenarioTriggersOnly (RTTI), in the slot of this function's in its base class
+0058d3e1	func	??0EEUIFScenarioEditor@@QAE@PAVUIManager@@@Z	called for a new object by the interface manager, for the scenario editor; stores its vtable
+0058dfd8	func	??1EEUIFScenarioEditor@@UAE@XZ	its destructor: stores its vtable, and lets go of all that the constructor made
 0058e26b	func	?Close@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058e30d	func	?CopyData@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058eb06	func	?ProcessEvent@EEUIEOpenCivBuilder@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIEOpenCivBuilder (RTTI), in the slot of this function's in its base class
@@ -1195,6 +1197,7 @@
 005d4dd8	func	?ProcessEvent@EEUIEPGSEClose@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
 005d4ec1	func	?ProcessEvent@EEUIEPGSENextGraph@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's vtable (RTTI); the slot's name: UIEvent
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d5dd9	func	?ProcessEvent@EEUIERevolveCamera@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIERevolveCamera (RTTI), in the slot of this function's in its base class
 005d5f20	func	?ProcessEvent@EEUIESLEActivateForm@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d5f39	func	?ProcessEvent@EEUIESLEDeleteFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d5f89	func	?ProcessEvent@EEUIESLELoadFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)

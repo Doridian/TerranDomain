@@ -748,6 +748,7 @@
 0058bd25	EESEUnit::FUN_0058bd25	emulated	the rectangle's numbers are stored in another order
 0058c025	EESEUnit::FUN_0058c025	emulated	the class in the list is read inline, with a call in the original
 0058ca8c	EEUIESaveScenarioTriggersOnly::ProcessEvent	emulated	the same instructions with other registers: the scenario manager is in another one, and in the loop over the areas, too
+0058f997	EEUIFScenarioEditor::UpdateKeyboard	emulated	registers: the original keeps the event of the buttons in one and the form on the stack, ours the form; otherwise the same instructions
 00591225	EEUIFSEMainButton::EEUIFSEMainButton	emulated	32.0 is loaded once for the two divisions, for each in the original
 005916ad	UIRBMap::Check	emulated	two loads before the shared end of two cases, the other way round
 0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots

@@ -5077,6 +5077,13 @@
 0058ca2a	EEUIEReturnToHomeRotation::ProcessEvent	match	
 0058ca8c	EEUIESaveScenarioTriggersOnly::ProcessEvent	equiv	
 0058d34e	EEUIELoadScenarioTriggersOnly::ProcessEvent	match	
+0058d3e1	EEUIFScenarioEditor::EEUIFScenarioEditor	match	
+0058df10	EEUIENewPlayer::`scalar deleting dtor'	match	
+0058df3b	EEUIEReturnToHomeRotation::`scalar deleting dtor'	match	
+0058df66	EEUIESaveScenarioTriggersOnly::`scalar deleting dtor'	match	
+0058df91	EEUIELoadScenarioTriggersOnly::`scalar deleting dtor'	match	
+0058dfbc	EEUIFScenarioEditor::`scalar deleting dtor'	match	
+0058dfd8	EEUIFScenarioEditor::~EEUIFScenarioEditor	match	
 0058e1e7	EEUIFScenarioEditor::FUN_0058e1e7	match	
 0058e26b	EEUIFScenarioEditor::Close	match	
 0058e30d	EEUIFScenarioEditor::CopyData	match	
@@ -5104,11 +5111,13 @@
 0058f8d8	EEUIFScenarioEditor::FUN_0058f8d8	match	
 0058f912	EEUIFScenarioEditor::FUN_0058f912	match	
 0058f960	EEUIFScenarioEditor::FUN_0058f960	match	
+0058f997	EEUIFScenarioEditor::UpdateKeyboard	equiv	
 0058fc52	EEUIFScenarioEditor::UpdateMouse	match	
 0058fc95	EEUIEWheelZoom::`scalar deleting dtor'	match	
 0058fcc0	EEUIEHotKeyZoom::`scalar deleting dtor'	match	
 0058fd48	EEUIEDisableMouseMove::`scalar deleting dtor'	match	
 0058fd73	EEUIEEnableMouseMove::`scalar deleting dtor'	match	
+0058fd9e	EEUIERevolveCamera::`scalar deleting dtor'	match	
 0058fdc9	EEUIERotateCamera::`scalar deleting dtor'	match	
 0058fdf4	EEAQuickSaveLoad::EEAQuickSaveLoad	match	
 0058fe30	EEAQuickSaveLoad::`scalar deleting dtor'	match	

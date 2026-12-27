@@ -342,6 +342,16 @@ public:
 
 ASSERT_SIZE(EEUIERotateCamera, 0xc);
 
+// and another way of turning it, for the scenario editor, which no key does
+class EEUIERevolveCamera : public UIEvent {
+public:
+    virtual ~EEUIERevolveCamera() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIERevolveCamera, 0xc);
+
 // the next plane of a kind, the nearest to the middle of the view
 class EEUIESelectClosestAircraft : public UIEvent {
 public:

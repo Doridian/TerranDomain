@@ -8,6 +8,8 @@
 // Another player is chosen, whose units the next ones will be
 class EEUIENewPlayer : public UIEvent {
 public:
+    virtual ~EEUIENewPlayer() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 
@@ -16,6 +18,8 @@ ASSERT_SIZE(EEUIENewPlayer, 0xc);
 // The camera is turned as it was at first
 class EEUIEReturnToHomeRotation : public UIEvent {
 public:
+    virtual ~EEUIEReturnToHomeRotation() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 
@@ -25,6 +29,8 @@ ASSERT_SIZE(EEUIEReturnToHomeRotation, 0xc);
 // which also lists what no trigger uses
 class EEUIESaveScenarioTriggersOnly : public UIEvent {
 public:
+    virtual ~EEUIESaveScenarioTriggersOnly() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 
@@ -33,6 +39,8 @@ ASSERT_SIZE(EEUIESaveScenarioTriggersOnly, 0xc);
 // They come back from there, into any scenario
 class EEUIELoadScenarioTriggersOnly : public UIEvent {
 public:
+    virtual ~EEUIELoadScenarioTriggersOnly() {}
+
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 };
 
