@@ -811,6 +811,8 @@
 0052198c	func	??0Class_0052198c@@QAE@XZ	called for a member of EEPlayer, at 468, in both of its constructors (00553c81, 00553ee0)
 00522f7d	func	?FUN_00414b89@EEAIGPGModifierStormRoutePlannerSnow@@UAEJPAUEEAIAStarGraphNode@@PAVEEAIPathSubSector@@@Z	EEAIGPGModifierStormRoutePlannerSnow's slot 1, in place of 00414b89
 00523007	func	?FUN_00414b89@EEAIGPGModifierStormRoutePlannerRain@@UAEJPAUEEAIAStarGraphNode@@PAVEEAIPathSubSector@@@Z	EEAIGPGModifierStormRoutePlannerRain's slot 1, in place of 00414b89
+0052478b	func	??0EEPlayerOptions@@QAE@XZ	EEGameOptions.cpp has it there (match); EEGameOptions' constructor calls it for each of the 16
+005247d4	func	??4EEPlayerOptions@@QAEAAV0@ABV0@@Z	EEGameOptions.cpp has it there (match): copies the 14 fields
 005248d4	func	??1EEUIFMGStatusBox@@QAE@XZ	called for the main group's status box before operator delete
 00524ac7	func	??0EEGameOptions@@QAE@ABV0@@Z	copies each member from another; EEUIFMainGame's and the messages' constructors call it for theirs
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
@@ -1031,8 +1033,45 @@
 005c60ad	func	?ProcessEvent@EEUIEEEEEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005c60e6	func	?ProcessEvent@EEUIEEEEScenarioEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005c6105	func	?ProcessEvent@EEUIEEEECivBuilder@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c92d0	func	?ProcessEvent@EEUIELECancelLoad@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c931a	func	?ProcessEvent@EEUIELELoadSavedGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c9383	func	?ProcessEvent@EEUIELEOpenLoadSavedGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c961c	func	?ProcessEvent@EEUIELELoadScenarioGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c9685	func	?ProcessEvent@EEUIELEOpenLoadScenarioGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c992b	func	?ProcessEvent@EEUIELEChangeCitizenBonus@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c9a0b	func	?ProcessEvent@EEUIELECancel@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c9ad2	func	?ProcessEvent@EEUIELEChat@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c9b91	func	?ProcessEvent@EEUIELEStart@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ca237	func	?ProcessEvent@EEUIELEIncChangeColor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ca33e	func	?ProcessEvent@EEUIELEDecChangeColor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ca44a	func	?ProcessEvent@EEUIELEChangeTeam@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ca51d	func	?ProcessEvent@EEUIELEChangePlayerType@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ca8bd	func	?ProcessEvent@EEUIELEChangeReady@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cac08	func	?ProcessEvent@EEUIELEChangeVictory@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ce4bd	func	?ProcessEvent@EEUIELEActivateMultiPlayerServer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ce67f	func	?ProcessEvent@EEUIELEChatKeyboardFocus@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ceb65	func	?ProcessEvent@EEUIELEActivateMultiPlayerClient@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cecd9	func	?ProcessEvent@EEUIELEActivateSinglePlayer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cee29	func	?ProcessEvent@EEUIELEGameRevealMap@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ceed9	func	?ProcessEvent@EEUIELEGameTeamIslands@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cef89	func	?ProcessEvent@EEUIELEGameRecordGames@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf039	func	?ProcessEvent@EEUIELEGameLockTeams@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf0e9	func	?ProcessEvent@EEUIELEGameCheatCodes@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf199	func	?ProcessEvent@EEUIELEGameLockSpeed@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf249	func	?ProcessEvent@EEUIELEGameMapSize@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf2e5	func	?ProcessEvent@EEUIELEGameType@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf53a	func	?ProcessEvent@EEUIELEGameSpeed@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf5d6	func	?ProcessEvent@EEUIELEGameDifficulty@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf682	func	?ProcessEvent@EEUIELEGameVariant@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf73f	func	?ProcessEvent@EEUIELEGameWondersForVictory@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf7db	func	?ProcessEvent@EEUIELEGameUnitLimit@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf8e8	func	?ProcessEvent@EEUIELEEpochEnd@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cf994	func	?ProcessEvent@EEUIELEGameEpochStart@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cfaad	func	?ProcessEvent@EEUIELEGameResources@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005cfb5b	func	?ProcessEvent@EEUIELEGameMapType@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
-005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d01f4	func	??0EEMGameOptions@@QAE@KKABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d024b	func	??0EEMPlayerInformation@@QAE@KKKM@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d0568	func	?ProcessEvent@EEUIEMGOEReturnToGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d0578	func	?ProcessEvent@EEUIEMGOEResign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d0602	func	?ProcessEvent@EEUIEMGOERestartGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)

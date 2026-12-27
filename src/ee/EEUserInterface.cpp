@@ -58,6 +58,7 @@
 #include "EESMDialogMessage.h"
 #include "EETechTree.h"
 #include "EEUIBSavedGroup.h"
+#include "EEUIEGameSetupEvents.h"
 #include "EEUIEPDCSFormClose.h"
 #include "EEUIEPDCSFormOpen.h"
 #include "EEUIEWNSSOpenScreen.h"
@@ -100,10 +101,6 @@ static bool DAT_0094332e;           // and Alt
 void FUN_004f8b26();                                                    // deletes three of the effects' arrays
 void FUN_00668d2d();                                                    // opens the form for the civilization's points
 void FUN_00668d7b(Class_0052198c *civilization, bool);                  // for another one
-void FUN_005cd07d(U32 player, U32 option);                              // these four are the form's before a game
-void FUN_005ce1ec();
-void FUN_005cacb8();
-void FUN_005ce384(const unsigned char &slot, const unsigned char &percent);
 
 EEUserInterface::EEUserInterface()
 {

@@ -5,13 +5,31 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UWideString.h"
+
+// What the lobby tells of the game here
+struct Class_004c2fc1 {
+    UWideString mUnknown0;
+    UWideString mUnknown14;
+    UWideString mUnknown28;
+    U32 mHumanCount;                            // 3c (this and the next: our names)
+    U32 mPlaceCount;                            // 40 for humans, with those that are open
+    U32 mUnknown44;
+    U32 mIsOpen : 1;                            // 48 (our name)
+    U32 mUnknown4c;
+};
+
+ASSERT_SIZE(Class_004c2fc1, 0x50);
 
 class EEWonNet {
 public:
     virtual ~EEWonNet();                        // 004c5924
 
     void FUN_004ca0f5();                        // lets go of the two sounds it plays
-    void FUN_004c86a0(S32);
+    bool FUN_004c86a0(S32);
+    void FUN_004c9df8(Class_004c2fc1 &game);    // gives what it tells
+    void FUN_004ca0fa();
+    void FUN_004cb163(const Class_004c2fc1 &game);      // tells something else
     void FUN_004ca0ff(U32);                     // these two for messages 433 and 434 of the window
     void FUN_004ca114();
 

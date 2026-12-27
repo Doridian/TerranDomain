@@ -298,6 +298,8 @@ public:
     bool mUnknownba2;                                   // ba2 the player has stopped the game: EEAUserPauseGame
     bool mUnknownba3;                                   // ba3
 
+    EEGameOptions &GetGameOptions() { return mUnknown51c; }     // (our name)
+
     static EEWorld DAT_00918300;
 };
 

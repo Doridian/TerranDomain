@@ -19,8 +19,17 @@ const U32 kNumPlayerOptions = 16;
 enum {
     kPlayerTypeComputer = 0,
     kPlayerTypeHuman = 1,
+    kPlayerTypeObserver = 2,        // a human who only watches
     kPlayerTypeOpen = 3,
     kPlayerTypeClosed = 4
+};
+
+// EEGameOptions::mGameType (our names)
+enum {
+    kGameTypeRandomMap = 0,
+    kGameTypeScenario = 1,
+    kGameTypeSavedGame = 2,
+    kGameTypeCampaign = 4
 };
 
 // The settings of the lobby, one at a time (EEMGameOptions)
@@ -108,7 +117,7 @@ public:
     UWideString mField_3bc;
     TSReadWriteLock *mLock;     // the original's name, in a condition that ESVerify gets
     U32 mGameSpeed;
-    U32 mGameType;              // 0 a random map, 1 a scenario, 2 a saved game, 4 a campaign's
+    U32 mGameType;
     U32 mMapSize;
     S32 mStartingEpoch;         // 14 for none
     S32 mEndingEpoch;

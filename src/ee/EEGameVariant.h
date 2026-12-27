@@ -26,6 +26,8 @@ public:
     float GetField_d0() const { return mField_d0; }
     float GetField_d4() const { return mField_d4; }
     float GetField_d8() const { return mField_d8; }
+    S32 GetField_cc() const { return mField_cc; }
+    bool GetField_10c() const { return mField_10c; }
     S32 GetField_dc() const { return mField_dc; }
     float GetField_e0() const { return mField_e0; }
     S32 GetField_c8() const { return mField_c8; }
@@ -61,9 +63,9 @@ private:
     S32 mField_b8;
     S32 mIndex;
     S32 mField_c8;
-    S32 mField_cc;
+    S32 mField_cc;                      // the string with its name
     S32 mField_dc;
-    bool mField_10c;
+    bool mField_10c;                    // whether it can be chosen
 
     static std::vector<EEGameVariant *> DAT_008cf528;
 };

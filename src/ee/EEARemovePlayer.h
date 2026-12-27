@@ -7,6 +7,12 @@
 
 class EEARemovePlayer : public EEAction {
 public:
+    EEARemovePlayer(unsigned char slot, bool wasBooted, bool unknowne)
+        : mWasBooted(wasBooted), mUnknowne(unknowne)
+    {
+        mSlot = slot;
+    }
+
     virtual void FUN_0040164c();
     virtual void FUN_0056278e() {}
 

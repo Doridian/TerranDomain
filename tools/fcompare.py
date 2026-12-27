@@ -637,9 +637,10 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         return known is not None and known not in (at, jump)
 
     def elsewhere_data(symbol: str, at: int | None) -> bool:
-        """Whether a variable of ours with an address name, or a field of it, isn't at at."""
+        """Whether a variable of ours with an address name, or a field of it, isn't at at.
+        What's before it (its array's index less a constant) is added as a negative one."""
         m = re.match(r"\??DAT_([0-9a-f]{8})(?:@.*?)?(?:\+([0-9a-f]+))?$", symbol)
-        return m is not None and at is not None and int(m[1], 16) + int(m[2] or "0", 16) != at
+        return m is not None and at is not None and (int(m[1], 16) + int(m[2] or "0", 16)) & 0xffffffff != at
 
     a = disasm(ours_code, 0, ours_name, lambda off: start + off in sec.relocs)
     # the compiler's padding to the next function isn't part of this one

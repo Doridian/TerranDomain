@@ -7,6 +7,8 @@
 #include "../lle/NESynchronousServer.h"
 #include "EEClient.h"
 
+class EEPlayerOptions;
+
 class EEServer : public NESynchronousServer {
 public:
     // the second is lle's last, which it doesn't use
@@ -39,6 +41,7 @@ public:
     unsigned char GetSelectionSerial(unsigned char player) const { return mSelectionSerials[player]; }
     void SetSelectionSerial(unsigned char player, unsigned char serial) { mSelectionSerials[player] = serial; }
 
+    void FUN_004c3407(const EEPlayerOptions &player);   // removes the one who had his place
     unsigned char FUN_004c37c4(unsigned char slot);     // the player that plays from there
     void FUN_004c483a();                                // tells all who has which slot
 

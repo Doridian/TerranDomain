@@ -29,7 +29,10 @@ public:
     U32 mMinor;                                 // 28
     EEGameOptions mOptions;                     // 2c
     EESMMediaStrings mMedia;                    // 438 the scenario's texts
-    unsigned char mUnknown4c4[0x3c];
+    unsigned char mUnknown4c4[0x24];
+    S32 mPlayerCount;                           // 4e8 with the world's own (these two: our names)
+    U32 mFileID;                                // 4ec for sending it to the others who play
+    unsigned char mUnknown4f0[0x10];
 };
 
 ASSERT_SIZE(EEPSaveGameHeader, 0x500);

@@ -6,6 +6,9 @@
 #include "../common/Types.h"
 #include "../lle/UString.h"
 
+#include <vector>
+
+class EEGameOptions;
 class FSFile;
 class FSFileSpec;
 class UWideString;
@@ -25,5 +28,9 @@ S32 FUN_00540997(FSFile &file, S32, bool, bool startsGraphics);
 S32 FUN_005408fc(const UString &name, const UString &directory, FSFileSpec *&file);
 // whether the file is a saved game with all it needs, otherwise error says why not
 bool FUN_0054139e(FSFile *file, UWideString &error);
+// whether the players of the next game fit those of the saved game or scenario, which had so many; if not,
+// problems gets a text for each reason
+bool FUN_00541004(const EEGameOptions &saved, const EEGameOptions &next, bool, std::vector<UWideString> &problems,
+                  U32 playerCount);
 
 #endif
