@@ -2,7 +2,6 @@
 # (docs/DECOMPILING.md, "The same questions"). Columns: address	name	what it is. Sorted.
 1001c11a	IsShown	a place on the stack: the line that strlen measures lies 4 bytes further on in the original
 1001c5c1	ESCallerLog::Report	the first map is made by a call in the original and inline in ours; the walk names what it points to by the call
-10054ab8	NESynchronousServer::SendCommunicationsTick	a byte or 0xff is 0xff: the walk doesn't work that out
 1005fa25	U2DSparseArrayPointContainerListHeader::GetArrayElement	a sum of 64 bits taken apart in the loop that ours has turned round
 100769a4	UIManager::UIManager	a vector's allocator, an empty object, is copied as one byte from the stack, which holds whatever it holds
 1007c4ec	UITextLabel::DrawTextA	a 0 on the stack, which the walk takes for overwritten by a call in the original

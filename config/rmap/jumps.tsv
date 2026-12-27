@@ -1,6 +1,5 @@
 # Equivalents (equiv.tsv) where tools/jumps.py sees a difference from the original, looked at and found to be none
 # (docs/DECOMPILING.md, "The same questions"). Columns: address	name	what it is. Sorted.
-1000a367	??_GHMUFractal@@UAEPAXI@Z	the original stores the vtable of the class before that of its base; ours only the latter
 1000b0fc	FUN_1000b0fc	URandom::Generate is inline in the original and calls NextInSeries; ours calls it
 1000dfb6	FUN_1000dfb6	the placement of the units is inline four times in the original, a function in ours; the walk ends at its limit of states
 1001568e	FUN_1001568e	URandom::Generate is inline in the original and calls NextInSeries; ours calls it
