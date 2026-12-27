@@ -420,6 +420,10 @@
 005cb9af	FUN_005cb9af	emulated	registers: the error is on the stack in the original, in edi in ours, and so other stack slots and the last loop's counter
 005cd0f3	FUN_005cd0f3	emulated	inlining: the original has EEGameVariant::Get inline and calls vector's operator[], ours calls Get; and the operands of a difference are the other way round
 005cf682	EEUIELEGameVariant::ProcessEvent	emulated	registers: ours keeps 0 in esi for line and i, the original clears line on the stack with ebx; otherwise the same instructions
+005c69b0	EEUIEGSERenderingSystemListBox::ProcessEvent	emulated	registers: the last selection's address is in ebx in the original, in edi in ours, and the form the other way round
+005c6fbd	EEUIEGSEVideoCardComboBox::ProcessEvent	emulated	registers: as 005c69b0
+005c76a2	FUN_005c76a2	emulated	inlining: GERasterizer::GetRasterizer is inline in the original, the vector's begin isn't; and so registers and stack slots
+005c8f00	EEUIEGrabScroll::ProcessEvent	emulated	stack slots: the temporaries for the speed and the zoom, the second time
 005e191d	EEComplexUnit::FUN_00628d9e	read	order of two loads: a queue's address is the vector's start plus the offset in one instruction in the original, two in ours (three places); the rest is the same. In the emulator the same in 1360 runs; what changes they notice isn't known, or there is nothing to change
 005e6024	EEComplexUnit::FUN_00628e89	tested	inlining: the original calls vector's and deque's begin() and operator+ and FUN_005e7c01 in more places, and with it another frame size; same calls, tests and stores in the same order
 005e9131	EEComplexUnit::FUN_005e9131	tested	stack slots: the result has a place of its own in the original, the parameter's in ours

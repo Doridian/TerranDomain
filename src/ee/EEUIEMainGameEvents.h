@@ -35,7 +35,7 @@ public:
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 
-    U32 mUnknownc;      // c
+    UIEvent *mUnknownc; // c the form's event for the mouse, meanwhile
     bool mUnknown10;    // 10
 };
 

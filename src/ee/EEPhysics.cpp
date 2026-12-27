@@ -75,13 +75,13 @@ void EEPhysics::FUN_00545b79()
 {
     UWideString name;
 
-    if (DAT_00918ea8.mUnknown590 > 0) {
+    if (DAT_00918ea8.mSettings.mAutoSaveCount > 0) {
         TMTime time;
 
         TMGetTimeOfDay(time);
         sprintf(name, "%s %4d.%02d.%02d - %02dh.%02dm.%02ds%s", "AutoSave", time.mYear, time.mMonth + 1, time.mDay,
                 time.mHour, time.mMinute, time.mSecond, (const char *)DAT_00919728);
-        DAT_00918ea8.mUnknown44c = name;
+        DAT_00918ea8.mSettings.mUnknown448 = name;
         DAT_00918ea8.FUN_0052aa81();
         ((EEServer *)DAT_0091984c)->SendToAllAndWait(
             new EEMLoadOrSaveGame(name, TMGetTime(), false, true,
@@ -558,9 +558,9 @@ void EEPhysics::FUN_00546c63()
                         FUN_00667a8a(true);
                 }
             }
-            if (DAT_0091984c->IsServer() == true && DAT_00918ea8.mUnknown594 > 0) {
+            if (DAT_0091984c->IsServer() == true && DAT_00918ea8.mSettings.mAutoSaveTime > 0) {
                 mUnknowncc += mIntervalMilliseconds;
-                if (mUnknowncc > DAT_00918ea8.mUnknown594 && !EEWorld::DAT_00918300.mUnknownba0
+                if (mUnknowncc > DAT_00918ea8.mSettings.mAutoSaveTime && !EEWorld::DAT_00918300.mUnknownba0
                     && !EEWorld::DAT_00918300.mScenarioManager->mUnknown237) {
                     mUnknowncc = 0;
                     gPhysicsThread->FUN_00547676();

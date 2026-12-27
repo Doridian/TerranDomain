@@ -821,6 +821,7 @@
 00524b41	func	??1EEGameOptions@@QAE@XZ	the destructor for it
 00524b8f	func	??4EEGameOptions@@QAEAAV0@ABV0@@Z	copies the class's fields (EEGameOptions.cpp has it, match)
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
+0052771b	func	??1Class_005c6a79@@QAE@XZ	destroys what 005c6a79 copies: the settings that FUN_0052aa81 writes to the registry
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
 0053d0e4	func	??4EEPCalamityHelper@@QAEAAV0@ABV0@@Z	copies both members from another, beside the class's others; nothing calls it
@@ -1038,6 +1039,28 @@
 005c60ad	func	?ProcessEvent@EEUIEEEEEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005c60e6	func	?ProcessEvent@EEUIEEEEScenarioEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005c6105	func	?ProcessEvent@EEUIEEEECivBuilder@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6482	func	?ProcessEvent@EEUIEGSEAudioTab@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c64d1	func	?ProcessEvent@EEUIEGSECancel@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c658c	func	?ProcessEvent@EEUIEGSEInGameOk@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c66f6	func	?ProcessEvent@EEUIEGSEInGameOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6813	func	?ProcessEvent@EEUIEGSEInterfaceTab@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6862	func	?ProcessEvent@EEUIEGSEMusicQualityRadio@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c68b7	func	?ProcessEvent@EEUIEGSEMusicVolumeSlider@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6919	func	?ProcessEvent@EEUIEGSEOutOfGameOk@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6943	func	?ProcessEvent@EEUIEGSEOutOfGameOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c69b0	func	?ProcessEvent@EEUIEGSERenderingSystemListBox@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6a79	func	??0Class_005c6a79@@QAE@ABV0@@Z	copies the settings, for those that take them by value (005c7eed)
+005c6ecb	func	?ProcessEvent@EEUIEGSERestoreDefault@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6f19	func	?ProcessEvent@EEUIEGSESoundVolumeSlider@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6f4b	func	?ProcessEvent@EEUIEGSETestSoundVolume@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6fbd	func	?ProcessEvent@EEUIEGSEVideoCardComboBox@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c7083	func	?ProcessEvent@EEUIEGSEVideoTab@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c70de	func	?ProcessEvent@EEUIEGSEGraphicsQuality@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c715f	func	?ProcessEvent@EEUIEGSEAdvancedGraphicsSettingsChanged@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c8ec0	func	??RGreaterVideoMode@@QBE_NABUGEVideoMode@@0@Z	what the sort of 005c7296 asks (our name)
+005c8f00	func	?ProcessEvent@EEUIEGrabScroll@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c9070	func	?ProcessEvent@EEUIEKeyboardScroll@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c913c	func	?ProcessEvent@EEUIEHotKeyZoom@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005c92d0	func	?ProcessEvent@EEUIELECancelLoad@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005c931a	func	?ProcessEvent@EEUIELELoadSavedGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005c9383	func	?ProcessEvent@EEUIELEOpenLoadSavedGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)

@@ -51,6 +51,8 @@ public:
         FUN_00510dad();
     }
 
+    void SetSensitivity(float sensitivity) { mUnknown88 = sensitivity; }        // (our name)
+
     GE2DPoint mPosition;                                    // 4
     GE2DPoint mDrawnPosition;                               // c
     GERectangle mBounds;                                    // 14

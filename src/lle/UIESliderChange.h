@@ -27,7 +27,8 @@ public:
     void SetOffset(S32 offset) { mOffset = offset; }
 
 private:
-    typedef std::map<float, UWideString> StringMap;
+    // a class of its own: its constructor is a function of its own in the game's code (our name)
+    class StringMap : public std::map<float, UWideString> {};
 
     StringMap mStrings;
     UITextLabel *mLabel;

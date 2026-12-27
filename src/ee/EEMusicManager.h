@@ -12,6 +12,7 @@ public:
     void FUN_0052721c();
     void FUN_0052723c(U32);                     // what to play next
     void FUN_005272b5();                        // starts it
+    void FUN_00527466();                        // stops it
     U32 GetMood() const { return mMood; }       // (our name)
 
     unsigned char mUnknown4[0x44];
