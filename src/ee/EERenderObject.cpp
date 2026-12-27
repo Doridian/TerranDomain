@@ -5,7 +5,7 @@
 #include "../lle/TMTimer.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UMath.h"
-#include "Class_0051ae6a.h"
+#include "EEAmbientSoundManager.h"
 #include "EEAreaEffect.h"
 #include "EEComplexUnit.h"
 #include "EEDoppelganger.h"

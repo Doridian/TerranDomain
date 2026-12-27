@@ -876,3 +876,7 @@
 00638c1b	FUN_00638c1b	emulated	the hit points stay on the FPU's stack once more, and a number goes over the stack once less
 0063aad2	FUN_0063aad2	tested	inlining: the end of the vector is asked for by a call in the original
 0063dad6	EEInfluenceTable::FUN_0063dad6	emulated	the corner is copied once more in the original, and the four divisions stand in another order
+0051a61e	EEAmbientSoundManager::EEAmbientSoundManager	tested	the order of three stores
+0051a9fe	EEAmbientSoundManager::FUN_0051a9fe	tested	the places on the stack
+0051ac04	EEAmbientSoundManager::FUN_0051ac04	tested	the order of a few instructions, and which of vector's begin() are inline
+0051b856	EEAmbientSoundManager::FUN_0051b856	tested	a load is six instructions earlier

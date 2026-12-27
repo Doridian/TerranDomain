@@ -942,6 +942,11 @@
 00519c6a	func	??0?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE@XZ	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
 00519c8d	func	?Insert@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@AAEXV?$list_iterator@URTSMiniMapBattle@@@2@ABURTSMiniMapBattle@@@Z	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
 00519ce5	func	?erase@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE?AV?$list_iterator@URTSMiniMapBattle@@@2@V32@0@Z	Dinkumware's list (its check says "list<T> too long", 004cd19e), for the pixels of the small map that flash: 2 bytes copied
+0051c04a	func	?resize@?$vector@VEEAmbientSound@@V?$allocator@VEEAmbientSound@@@std@@@std@@QAEXI@Z	what 0051a74e calls on EEAmbientSoundManager's sounds with their count
+0051c066	func	??A?$vector@VEEAmbientSound@@V?$allocator@VEEAmbientSound@@@std@@@std@@QAEAAVEEAmbientSound@@I@Z	an element of 0x4c bytes; 0051b597 and 0051b856 call it on the sounds
+0051c073	func	?clear@?$vector@VEEAmbientSound@@V?$allocator@VEEAmbientSound@@@std@@@std@@QAEXXZ	0051af34 is only this, on the sounds
+0051c20c	func	?Tidy@?$vector@VEEAmbientSound@@V?$allocator@VEEAmbientSound@@@std@@@std@@AAEXXZ	what the manager's destructor calls on the sounds
+0051c245	func	??H?$vector_iterator@VEEAmbientSound@@PAV1@AAV1@@std@@QBE?AV01@H@Z	adds a number times 0x4c; between begin() and the elements in all of the manager's functions
 0051d204	func	??4EECameraWaypoint@@QAEAAU0@ABU0@@Z	copies it
 0051dc7c	func	??0EECameraWaypoint@@QAE@XZ	makes a state of EECameraControl to go to, of a struct without RTTI; the name is ours
 00521704	func	?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@V?$deque@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@@std@@@3@@std@@AAEXXZ	what the initialiser of the maps at 008d2c78 (0050013f) calls

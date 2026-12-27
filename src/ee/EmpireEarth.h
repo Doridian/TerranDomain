@@ -88,7 +88,7 @@ extern bool DAT_0091986c;
 extern bool DAT_009128ca;               // the lists of what to draw are there (EERenderObject)
 extern bool DAT_009128cb;
 extern bool DAT_009128cc;
-extern bool DAT_0091945d;               // options: Class_0051ae6a's
+extern bool DAT_0091945d;               // options: EEAmbientSoundManager's
 extern bool DAT_0091945f;               // the music goes by how much fighting there is to see
 extern float DAT_009193b4;              // how loud the music is
 extern bool DAT_00919465;               // and the weather

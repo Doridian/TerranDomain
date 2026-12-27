@@ -16,7 +16,7 @@
 #include "../lle/UShutdown.h"
 #include "EEAIContinentManager.h"
 #include "EEWonNet.h"
-#include "Class_0051ae6a.h"
+#include "EEAmbientSoundManager.h"
 #include "Class_00675e7f.h"
 #include "EEArtificialIntelligence.h"
 #include "EEGhostUnit.h"

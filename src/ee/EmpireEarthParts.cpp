@@ -40,7 +40,7 @@
 #include "../lle/UResourceFile.h"
 #include "../lle/UShutdown.h"
 #include "../lle/UserInterface.h"
-#include "Class_0051ae6a.h"
+#include "EEAmbientSoundManager.h"
 #include "EECivilizationManager.h"
 #include "Class_0052aa81.h"
 #include "DbAIUnitTargeting.h"

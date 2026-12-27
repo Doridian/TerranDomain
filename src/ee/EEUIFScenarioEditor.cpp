@@ -16,7 +16,7 @@
 #include "../lle/UIComboBox.h"
 #include "../lle/UIHotKey.h"
 #include "../lle/UITextLabel.h"
-#include "Class_0051ae6a.h"
+#include "EEAmbientSoundManager.h"
 #include "Class_005900bb.h"
 #include "EEAScroll.h"
 #include "EECameraControl.h"

@@ -10,7 +10,7 @@
 #include "../lle/GETextureManager.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UMath.h"
-#include "Class_0051ae6a.h"
+#include "EEAmbientSoundManager.h"
 #include "EEMap.h"
 #include "EEPlayer.h"
 #include "EEUIFScenarioEditor.h"

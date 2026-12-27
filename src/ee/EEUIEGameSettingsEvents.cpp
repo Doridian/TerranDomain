@@ -22,7 +22,7 @@
 #include "../lle/UITextLabel.h"
 #include "../lle/UMath.h"
 #include "../lle/UResourceFile.h"
-#include "Class_0051ae6a.h"
+#include "EEAmbientSoundManager.h"
 #include "Class_0052aa81.h"
 #include "EECameraControl.h"
 #include "EEMouse.h"

@@ -28,7 +28,7 @@
 #include "../lle/UMath.h"
 #include "../lle/UResourceFile.h"
 #include "EEWonNet.h"
-#include "Class_0051ae6a.h"
+#include "EEAmbientSoundManager.h"
 #include "Class_0052198c.h"
 #include "EEGameState.h"
 #include "Class_0052aa81.h"
