@@ -14,7 +14,7 @@ public:
     EEUGAttackGround(bool unknown1c) : EEUnitGoal(kGoalAttackGround, unknown1c) {}
     EEUGAttackGround(const GE3DPoint &location, bool unknown1c) : EEUnitGoal(kGoalAttackGround, unknown1c)
     {
-        mLocation = location;
+        mLocation.Copy(location);
     }
     virtual void FUN_006283f8(EEComplexUnit *unit, GE3DPoint &location);
     virtual EEUnitGoal *FUN_0060a9cf();

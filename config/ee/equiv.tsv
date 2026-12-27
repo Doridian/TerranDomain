@@ -534,7 +534,6 @@
 00600a5c	EEUCBuilding::FUN_00600a5c	tested	inlining: which calls of vector's begin() and operator+ are inline differs, and stack slots
 00601041	EEUCBuilding::FUN_00620a1c	tested	stack slots of the four sides, and y is converted before x once
 0060147b	EEUCBuilding::FUN_0060147b	tested	registers and stack slots, and which ends of the loops over the orders are joined
-006022e3	FUN_006022e3	read	stack slots, and the original calls the copy of an iterator that ours has inline. In the emulator the same, but its inputs notice only 4 of 75 changes. Run by the replays
 00602d70	EEUCGate::FUN_00602d70	emulated	the two sides of a ?: change places
 00602ecd	EEUCGate::FUN_00602ecd	tested	inlining: the original has EEUnitSetManager's lookup of the set inline, ours calls it; and order of blocks
 00603069	FUN_00603069	tested	registers, and where the flag is set to false
@@ -624,7 +623,6 @@
 00621277	EEUnitClass::FUN_00621277	tested	inlining: the original calls FUN_005b9d91 for the first of the two points' addresses, ours has it inline; and stack slots
 0062188d	EEUnitClass::FUN_0062188d	read	inlining: from the 17th class on the original calls the constructor of the base (EEUCTransport, EEUCLand, EEUCBuilding, EEUCBasicPriest ...) that ours has inline, and with it other registers and no ebp frame; same calls, constants and stores in the same order (38 % the same bytes). No test: it needs all the tables; the game and the replays make every class with it. In the emulator the same, but its inputs notice only 48 of 119 changes
 006220e8	EEUnitClass::FUN_006220e8	emulated	inlining: the original calls FUN_0059e3c5 for the table's row, ours has it inline; and the order of two stores
-006222a8	EEUnitClass::FUN_006222a8	read	inlining: the original has the setter of the unit's mUnknown118 inline, ours calls it; and how -1 gets into a register. In the emulator the same up to GE3DPoint's operators, which ours has inline and the engine's DLL, not in the emulator, has there. Run by the replays
 006225e7	EEUnitClass::FUN_006225e7	tested	registers and stack slots; the original calls vector's begin() and deque's iterator in other places
 006233d2	EEFOFindNewTargetInMeleeRange::EEFOFindNewTargetInMeleeRange	tested	order of the members' stores and the default argument's load
 00623450	EEUnitClass::FUN_00623450	tested	inlining: the original calls vector's begin() and operator+ in other places

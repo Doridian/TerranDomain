@@ -1,3 +1,5 @@
+#define GE3DPOINT_ASSIGN_IMPORTED
+#define GE3DPOINT_COMPARE_IMPORTED
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUnitClass.h"
 
@@ -2493,20 +2495,22 @@ void EEUnitClass::FUN_006222a8(EEComplexUnit *unit)
         GEVector facing;
 
         const GETransformation &at = unit->mModel.GetLocation();
-        if (at.GetX() == to.GetX() && at.GetY() == to.GetY() && at.GetZ() == to.GetZ()) {
+        if (at.GetX() == to.GetX() && at.GetY() == to.GetY() && at.GetZ() == to.GetZ())
             DAT_00917d00.FUN_004a35aa(unit, true);
-        } else {
+        else {
             location.SetXYZ(at.GetX(), at.GetY(), 0.0f);
             if (unit->mUnknown214 == -10000.0f) {
                 unit->mModel.GetLocation().Apply(ahead, facing);
                 float yaw = UMArcTan2(-facing.GetX(), facing.GetY());
-                unit->SetUnknown118(location);
+                if (unit->mUnknown118 != location)
+                    unit->mUnknown118 = location;
                 unit->SetUnknown214(yaw);
             }
 
-            S32 priority = -1;
+            S32 none = -1;
             bool isAlone;
             EEUGLocation *move = goal->mKind == kGoalLocation ? (EEUGLocation *)goal : NULL;
+            S32 priority = none;
             if (move != NULL) {
                 isAlone = !move->mIsAutoWaypoint && !goal->mUnknown1d;
                 if (move->mGroupPathState == 1) {

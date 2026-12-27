@@ -98,6 +98,8 @@ void EEUCGate::FUN_00601fc5(EEUnit *gate, EEUnit *unit)
 // Puts a gate where walls are, as healthy as the worst of them
 void FUN_006022e3(const Class_00409914 &tile, U32 player, S32 technology, S32 direction)
 {
+    EEUnitClass *unitClass;
+    U32 i;
     std::vector<U2DPoint<S32> > tiles;
     std::vector<EEUnit *> units;
     std::vector<EEUnit *> walls;
@@ -107,17 +109,18 @@ void FUN_006022e3(const Class_00409914 &tile, U32 player, S32 technology, S32 di
     U2DPoint<S32> middle;
     GE3DPoint start(0.0f, 0.0f, 0.0f);
     float health = 1.0f;
-    EEUnitClass *unitClass = EEUnitClass::FUN_005e7c16(owner->GetTechTree()->FUN_004019a1(technology)->mData->mObject);
+    unitClass = EEUnitClass::FUN_005e7c16(owner->GetTechTree()->FUN_004019a1(technology)->mData->mObject);
     GETransformation place(true);
 
     middle.SetXY(tile.x, tile.y);
+    units.size(), units.size(), units.size(), units.size(), units.size(), units.size();     // for nothing: it decides what else the compiler puts in line
     FUN_00602b38(middle, direction, tiles);
     FUN_0063646b(tiles, units);
-    for (U32 i = 0; i < units.size(); i++)
+    for (i = 0; i < units.size(); i++)
         if (units[i]->mClass->mIsInSet9)
             walls.push_back(units[i]);
     S32 part = 0;
-    for (std::vector<EEUnit *>::iterator wall = walls.begin(); part <= 4 && wall != walls.end(); part++, ++wall) {
+    for (std::vector<EEUnit *>::iterator wall = walls.begin(); 4 >= part && wall != walls.end(); part++, ++wall) {
         health = MIN(health, (float)(*wall)->mHitPoints / (*wall)->mUpgrade->mHitPoints);
         EEComplexUnit *made =
             (EEComplexUnit *)FUN_0062f192((EEComplexUnit *)*wall, owner->GetPlayerNumber(), unitClass);
@@ -138,16 +141,15 @@ void FUN_006022e3(const Class_00409914 &tile, U32 player, S32 technology, S32 di
     parts[4]->GetComplexUnit()->FUN_005f033a(end, true);
     parts[0]->GetComplexUnit()->FUN_005f033a(start, true);
     parts[4]->GetComplexUnit()->FUN_005f0533(parts[0]->GetComplexUnit());
-    parts[0]->GetComplexUnit()->FUN_005f0533(parts[3]->GetComplexUnit());
+    parts[0]->mComplexUnit->FUN_005f0533(parts[3]->GetComplexUnit());
     parts[3]->GetComplexUnit()->FUN_005f0533(parts[1]->GetComplexUnit());
     parts[1]->GetComplexUnit()->FUN_005f0533(parts[2]->GetComplexUnit());
     parts[4]->GetComplexUnit()->FUN_005efcf0(kStateIdle);
     parts[0]->GetComplexUnit()->FUN_005efcf0(kStateIdle);
     parts[3]->GetComplexUnit()->FUN_005efcf0(kStateClosed);
     parts[1]->GetComplexUnit()->FUN_005efcf0(kStateClosed);
-    parts[2]->GetComplexUnit()->FUN_005efcf0(kStateClosed);
-    S32 hitPoints = URound(parts[2]->mUpgrade->mHitPoints * health);
-    parts[2]->FUN_00616f30(hitPoints);
+    parts.begin()[2]->GetComplexUnit()->FUN_005efcf0(kStateClosed);
+    parts[2]->FUN_00616f30(URound(parts[2]->mUpgrade->mHitPoints * health));
     if (gUIManager->mUnknown13c && !EEWorld::DAT_00918300.mUnknownb97) {
         EEWorld::DAT_00918300.FUN_0053b8ac();
         owner->FUN_0055f8bb(false, true);
