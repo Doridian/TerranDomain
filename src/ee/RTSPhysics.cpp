@@ -16,7 +16,7 @@
 
 #define RTS_FILE "C:\\sssi development\\RTS Engine\\Physics\\RTSPhysics.cpp"
 
-UString RTSPhysics::DAT_00919c08("RTSPhysics Data");
+static UString DAT_00919c08("RTSPhysics Data");    // the thread's data's name
 
 RTSPhysics::RTSPhysics(RTSGraphics *graphics, TMTimer *timer, U32 ticksPerSecond, S32 inThreadPriority)
 {

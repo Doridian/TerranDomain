@@ -29,6 +29,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DParticleEmitter::DAT_008d24f0("EEE3DParticleEmitter");
+
 EEE3DParticleEmitter::EEE3DParticleEmitter(const GE3DPoint &location, EEGraphicEffect *effect, U32 kind)
     : EEEffect3D(NULL, effect, kind, false)
 {

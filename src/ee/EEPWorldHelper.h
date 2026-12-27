@@ -5,6 +5,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/FSPersistent.h"
+#include "../lle/UString.h"
 #include "EETeam.h"
 
 #include <vector>
@@ -38,6 +39,22 @@ public:
     bool mAreImprovementsAllowed;                               // 38
     bool mAreTeamsLocked;                                       // 39
     bool mAreCheatCodesAllowed;                                 // 3a
+
+    // the names of what is saved
+    static UString DAT_00919ad8;
+    static UString DAT_00919ac0;
+    static UString DAT_00919ab0;
+    static UString DAT_00919aa0;
+    static UString DAT_00919a90;
+    static UString DAT_00919a80;
+    static UString DAT_00919a70;
+    static UString DAT_00919a60;
+    static UString DAT_00919a50;
+    static UString DAT_00919a38;
+    static UString DAT_00919a28;
+    static UString DAT_00919a18;
+    static UString DAT_00919a08;
+    static UString DAT_009199f8;
 };
 
 ASSERT_SIZE(EEPWorldHelper, 0x3c);

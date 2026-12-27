@@ -13,6 +13,7 @@
 #include <map>
 #include <vector>
 
+class EEEvent;
 class EEOrbital;
 class EESoundObject;
 class EEWheel;
@@ -148,8 +149,8 @@ private:
     void FUN_004d2f81(U32 animation, GEModel *model, const GETransformation &parent);   // finds points and materials
 
     static std::vector<EEGraphicObject *> DAT_008d1d68;
-    static Class_004cfb95 DAT_008d1d50;
-    // four that something else makes and deletes: 005b9fe0
+    // four that nothing makes any more; EEEvent::FUN_005b9fe0 still deletes them
+    friend class EEEvent;
     static EEGraphicObject *DAT_008d1d54;
     static EEGraphicObject *DAT_008d1d58;
     static EEGraphicObject *DAT_008d1d5c;

@@ -24,6 +24,11 @@
 
 #define OOS "OUT OF SYNCH DUMP:  "
 
+UString EEContagionHelper::DAT_008cf930("ContagionHelperNumUnits-StringID");
+UString EEContagionHelper::DAT_008cf918("ContagionHelperUnitID-StringID");
+UString EEContagionHelper::DAT_008cf908("ContagionHelperHelperID-StringID");
+UString EEContagionHelper::DAT_008cf8f8("ContagionHelperLastSpreadTimeID-StringID");
+
 EEContagionHelper::EEContagionHelper()
 {
     mCalamity = NULL;
@@ -306,9 +311,9 @@ void EEContagionHelper::FUN_004af208(float milliseconds)
 }
 
 // What a text file would call them; nothing shows them
-static UString DAT_008cf968("NumHelpers-StringID");
-static UString DAT_008cf950("CalamityHelperOffset-StringID");
-static UString DAT_008cf940("HelperFunctorID-StringID");
+UString EEContagionManager::DAT_008cf968("NumHelpers-StringID");
+UString EEContagionManager::DAT_008cf950("CalamityHelperOffset-StringID");
+UString EEContagionManager::DAT_008cf940("HelperFunctorID-StringID");
 
 EEContagionManager::EEContagionManager()
 {

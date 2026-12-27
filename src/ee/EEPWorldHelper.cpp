@@ -11,20 +11,20 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
-static UString DAT_00919ad8("EEWorldHelper-The Scenario Manager");
-static UString DAT_00919ac0("EEPWorldHelper-The Teams");
-static UString DAT_00919ab0("EEPWorldHelper-The Number Of Wonders To Win");
-static UString DAT_00919aa0("EEPWorldHelper-The Time Of Day");
-static UString DAT_00919a90("EEPWorldHelper-The Water Level");
-static UString DAT_00919a80("EEPWorldHelper-The Zoom");
-static UString DAT_00919a70("EEPWorldHelper-The Population Limit");
-static UString DAT_00919a60("EEPWorldHelper-The Game Speed");
-static UString DAT_00919a50("EEPWorldHelper-The Victory Enabled");
-static UString DAT_00919a38("EEPWorldHelper-The Unit Improvements Allowed");
-static UString DAT_00919a28("EEPWorldHelper-The Teams Locked");
-static UString DAT_00919a18("EEPWorldHelper-The Cheat Codes Allowed");
-static UString DAT_00919a08("EEPWorldHelper-TownID Counter");
-static UString DAT_009199f8("EEPWorldHelper-HerdID Counter");
+UString EEPWorldHelper::DAT_00919ad8("EEWorldHelper-The Scenario Manager");
+UString EEPWorldHelper::DAT_00919ac0("EEPWorldHelper-The Teams");
+UString EEPWorldHelper::DAT_00919ab0("EEPWorldHelper-The Number Of Wonders To Win");
+UString EEPWorldHelper::DAT_00919aa0("EEPWorldHelper-The Time Of Day");
+UString EEPWorldHelper::DAT_00919a90("EEPWorldHelper-The Water Level");
+UString EEPWorldHelper::DAT_00919a80("EEPWorldHelper-The Zoom");
+UString EEPWorldHelper::DAT_00919a70("EEPWorldHelper-The Population Limit");
+UString EEPWorldHelper::DAT_00919a60("EEPWorldHelper-The Game Speed");
+UString EEPWorldHelper::DAT_00919a50("EEPWorldHelper-The Victory Enabled");
+UString EEPWorldHelper::DAT_00919a38("EEPWorldHelper-The Unit Improvements Allowed");
+UString EEPWorldHelper::DAT_00919a28("EEPWorldHelper-The Teams Locked");
+UString EEPWorldHelper::DAT_00919a18("EEPWorldHelper-The Cheat Codes Allowed");
+UString EEPWorldHelper::DAT_00919a08("EEPWorldHelper-TownID Counter");
+UString EEPWorldHelper::DAT_009199f8("EEPWorldHelper-HerdID Counter");
 
 S32 FUN_0053ff94(U32 major, U32 minor, FSFile *file, std::vector<EETeam> &teams);
 S32 FUN_0053ffe5(U32 major, U32 minor, FSFile *file, const std::vector<EETeam> &teams);

@@ -19,7 +19,11 @@
 #include "EECPILocation.h"
 #include "EECPUnitRequirement.h"
 #include "EECPWallManager.h"
+#include "EEAirTrafficControl.h"
+#include "EEAmbientSoundManager.h"
 #include "EECameraControl.h"
+#include "EEE3DRain.h"
+#include "EEE3DSnow.h"
 #include "EEEffect2D.h"
 #include "EEFormation.h"
 #include "EEGameOptions.h"
@@ -33,6 +37,9 @@
 #include "EEUIFSETerrain.h"
 #include "EEVideoModes.h"
 #include "EEWorld.h"
+#include "../lle/ESChecksum.h"
+#include "../lle/FSChunk.h"
+#include "../lle/FSFileSpec.h"
 #include "../lle/GEColor.h"
 #include "../lle/U2DPoint.h"
 #include "../lle/U2DRectangle.h"
@@ -138,6 +145,30 @@ typedef std::vector<Item31> Vector31;
 typedef std::pair<UnitDestination_004a41ab, U32> Item32;
 typedef std::vector<Item32> Vector32;
 
+typedef EEE3DRain::Drop Item33;
+typedef std::vector<Item33> Vector33;
+
+typedef EEE3DRain::DrawnDrop Item34;
+typedef std::vector<Item34> Vector34;
+
+typedef EEE3DSnow::DrawnFlake Item35;
+typedef std::vector<Item35> Vector35;
+
+typedef EEAmbientSound Item36;
+typedef std::vector<Item36> Vector36;
+
+typedef ESChecksumEntry Item37;
+typedef std::vector<Item37> Vector37;
+
+typedef FSFileSpec Item38;
+typedef std::vector<Item38> Vector38;
+
+typedef FSChunk Item39;
+typedef std::vector<Item39> Vector39;
+
+typedef EEAirport Item40;
+typedef std::vector<Item40> Vector40;
+
 #define INSERT(N) void (Vector##N::*gInsertObject##N)(Vector##N::iterator, size_t, const Item##N &) = &Vector##N::insert;
 #define RESERVE(N) void (Vector##N::*gReserve##N)(size_t) = &Vector##N::reserve;
 INSERT(1)
@@ -172,5 +203,13 @@ INSERT(29)
 INSERT(30)
 INSERT(31)
 INSERT(32)
+INSERT(33)
+INSERT(34)
+INSERT(35)
+INSERT(36)
+INSERT(37)
+INSERT(38)
+INSERT(39)
+INSERT(40)
 
 #endif

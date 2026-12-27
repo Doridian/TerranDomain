@@ -7,6 +7,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/GE3DPoint.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 const U32 kEffectTracerBeam = 64;                   // the mKind of these (our name)
@@ -48,6 +49,9 @@ private:
     float mWidth;                                   // a0 grows to the effect's mField_b8, then is its mField_b4 again
     float mDrawnWidth;                              // a4
     bool mAges;                                     // a8 whether it ends by its time
+
+    // the name of its data, used by none
+    static UString DAT_008d2570;
 };
 
 ASSERT_SIZE(EEE3DTracerBeam, 0xac);

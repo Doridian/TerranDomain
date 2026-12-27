@@ -1,5 +1,7 @@
 #include "U2DSparseArray.h"
 
+#include "U2DSparseArrayPointContainerListHeader.h"
+
 typedef UListNode<U2DSparseArrayPointContainerNode> ListNode;
 
 // The list's own pool is UList<U2DSparseArrayPointContainerNode>::sPool:

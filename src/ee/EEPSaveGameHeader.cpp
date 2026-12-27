@@ -4,11 +4,11 @@
 #include "../lle/FSFile.h"
 #include "../lle/FSMemoryFile.h"
 
-static UString DAT_009199e8("EEPSaveGameHeader-MajorVersion");
-static UString DAT_009199d0("EEPSaveGameHeader-MinorVersion");
-static UString DAT_009199c0("EEPSaveGameHeader-NumChunks");
-static UString DAT_009199b0("EEPSaveGameHeader-ChunkID");
-static UString DAT_009199a0("EEPSaveGameHeader-CompressionType");
+UString EEPSaveGameHeader::DAT_009199e8("EEPSaveGameHeader-MajorVersion");
+UString EEPSaveGameHeader::DAT_009199d0("EEPSaveGameHeader-MinorVersion");
+UString EEPSaveGameHeader::DAT_009199c0("EEPSaveGameHeader-NumChunks");
+UString EEPSaveGameHeader::DAT_009199b0("EEPSaveGameHeader-ChunkID");
+UString EEPSaveGameHeader::DAT_009199a0("EEPSaveGameHeader-CompressionType");
 
 EEPSaveGameHeader::EEPSaveGameHeader()
 {

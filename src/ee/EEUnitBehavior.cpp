@@ -4,6 +4,8 @@
 #include "../lle/FSFileSpec.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
+#include "EEComplexUnit.h"
+#include "EEUnitClass.h"
 
 std::vector<EEUnitBehavior *> EEUnitBehavior::DAT_008d2040;
 
@@ -60,4 +62,9 @@ void EEUnitBehavior::DeleteAll()
         DAT_008d2040[i] = NULL;
     }
     DAT_008d2040.clear();
+}
+
+bool EEUnitBehavior::FUN_004d6b5b(EEComplexUnit *unit)
+{
+return (mField_6c || (unit->mClass->mField_3b0 && mField_71) || (!unit->mClass->mField_3b0 && mField_72)) ? 1 : 0;
 }

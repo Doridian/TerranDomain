@@ -136,6 +136,11 @@ public:
 
     static const float DAT_0082c5f0;    // how much of mMaximumSlope a flat tile may have
     static float DAT_009130e4;          // the mMaximumSlope of the map
+
+    // the names of what is saved
+    static UString DAT_00913098;
+    static UString DAT_00913080;
+    static UString DAT_00913070;
 };
 
 ASSERT_SIZE(RTSMap, 0x181708);

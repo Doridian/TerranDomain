@@ -216,14 +216,14 @@ DIFFTEST(FrameSetUp, "EERenderObject::FUN_0050130d")
 
     t.Function(setUp);
     t.Find("EERenderObject::DAT_00912540", light);
-    t.Find("EERenderObject::DAT_008d2a70", direction);
-    t.Find("EERenderObject::DAT_008d2aa0", sides);
+    t.Find("DAT_008d2a70", direction);
+    t.Find("DAT_008d2aa0", sides);
     t.Find("EERenderObject::DAT_008d2ac4", forUnits);
     t.Find("EERenderObject::DAT_008d2b08", forTerrain);
     t.Find("EERenderObject::DAT_008d2b4c", suns);
     t.Find("EERenderObject::DAT_008d2b90", waves);
-    t.Find("EERenderObject::DAT_008d2b98", ambient);
-    t.Find("EERenderObject::DAT_008d2ba8", colors);
+    t.Find("DAT_008d2b98", ambient);
+    t.Find("DAT_008d2ba8", colors);
     t.Find("EERenderObject::DAT_008a7f68", brightness);
     t.Find("EERenderObject::DAT_008a7f6c", oldBrightness);
     t.Find("EERenderObject::DAT_009128d4", goesOut);

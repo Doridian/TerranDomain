@@ -159,10 +159,7 @@ public:
     U16 FUN_0041e111(EEUnit *unit) const;                             // the number of the continent it's on, or 0
     EEAIPathArea *FUN_00425f16(const U2DPoint<S32> &tile) const;     // the area that a tile is in
     EEAIPathSubSector *FUN_0042c52f(U32 x, U32 y) const;              // the subsector that a tile is in
-    EEAIPathArea *FUN_00492948(EEUnit *unit) const                    // that a unit is in
-    {
-        return FUN_00425f16(U2DPoint<S32>(unit->mTileX, unit->mTileY));
-    }
+    EEAIPathArea *FUN_00492948(EEUnit *unit) const;                   // that a unit is in
     U16 FUN_005f84d8(const U2DPoint<S32> &tile) const     // the id of the tile's area, or 0
     {
         EEAIPathArea *area = FUN_00425f16(tile);
@@ -170,6 +167,7 @@ public:
             return area->mID;
         return 0;
     }
+
 
     EEAIPathSector *FUN_00425fd4(const U2DPoint<S32> &tile) const;    // the square that a tile is in, or NULL
     EEAIPathSector *FUN_004612ce(EEUnit *unit);                 // that a unit is in

@@ -15,7 +15,7 @@ const float kPanelTop = 0.71666664f;
 const float kMiddleRight = 0.8275f;
 
 bool EEROUserInterface::DAT_00912ff0;
-GEViewport EEROUserInterface::DAT_00912d68;
+static GEViewport DAT_00912d68;    // all of the screen
 
 EEROUserInterface::EEROUserInterface(UIManager *manager)
 {

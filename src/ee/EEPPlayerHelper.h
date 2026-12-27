@@ -5,6 +5,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/FSPersistent.h"
+#include "../lle/UString.h"
 
 #include <vector>
 
@@ -37,6 +38,12 @@ public:
     U32 mCount;                                                 // 1c 3; EEWorld::mUnknownb8c, those above are the scenario's?
     bool mIsForLoading;                                         // 20
     bool mIsLoaded;                                             // 21
+
+    // the names of what is saved
+    static UString DAT_00919990;
+    static UString DAT_00919978;
+    static UString DAT_00919968;
+    static UString DAT_00919958;
 };
 
 ASSERT_SIZE(EEPPlayerHelper, 0x24);

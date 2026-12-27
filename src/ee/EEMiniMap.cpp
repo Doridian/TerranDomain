@@ -33,8 +33,8 @@ const S32 kNoMark = 68;                 // EEUnitClass::mField_334 of what the s
 static const float sLowestCamera = 5.0f;
 static const float sLongestFront = 32.0f;
 
-GEVector EEMiniMap::DAT_00913020(0.0f, 0.0f, 0.0f);
-GEColor EEMiniMap::DAT_00913010(0.10274510f, 0.13254902f, 0.18823530f);
+GEVector DAT_00913020(0.0f, 0.0f, 0.0f);
+static GEColor DAT_00913010(0.10274510f, 0.13254902f, 0.18823530f);    // the light everywhere
 
 EEMiniMap::EEMiniMap(GEScreen *screen, EEMap *map, EEPlayer *player) : RTSMiniMap(player, screen)
 {

@@ -20,14 +20,16 @@ extern U32 DAT_008d2018;            // the columns
 
 class EEUnitClass;
 
-// Ask for it here, not by the tables. Its class has no name that we know.
-class Class_00917de0 {
+// Ask for it here, not by the tables. Its name is from the RTTI (0082c920).
+class EEToHitTable {
 public:
+    virtual ~EEToHitTable() {}
+
     // how much of its damage a family does to a unit class, between two players
     float FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32 otherPlayer);
 };
 
-extern Class_00917de0 DAT_00917de0;
+extern EEToHitTable DAT_00917de0;
 
 S32 FUN_004d5ff9(FSFileSpec &file);     // loads it
 void FUN_004d6699();                    // and lets go of it

@@ -12,9 +12,9 @@
 
 #include <math.h>
 
-static UString DAT_00913098("RTSMap-MapWidth");
-static UString DAT_00913080("RTSMap-MapHeight");
-static UString DAT_00913070("RTSMap-VertexColorIndex");
+UString RTSMap::DAT_00913098("RTSMap-MapWidth");
+UString RTSMap::DAT_00913080("RTSMap-MapHeight");
+UString RTSMap::DAT_00913070("RTSMap-VertexColorIndex");
 
 const float RTSMap::DAT_0082c5f0 = 0.7f;
 float RTSMap::DAT_009130e4;

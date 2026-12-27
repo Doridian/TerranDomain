@@ -610,3 +610,32 @@ void FUN_005baf8f(DbEffectRow *effect, S32 index, EEPlayer *player, EEUnitClass 
             upgrade->mTimes[index] = (S32)effect->set;
     }
 }
+
+void EEEvent::FUN_005b9fe0()
+{
+    EEGraphicObject *first = EEGraphicObject::DAT_008d1d54;
+    EEGraphicObject *second = EEGraphicObject::DAT_008d1d58;
+    EEGraphicObject *third = EEGraphicObject::DAT_008d1d5c;
+    EEGraphicObject *fourth = EEGraphicObject::DAT_008d1d60;
+
+    if (fourth != NULL) {
+        fourth->FUN_004d343b();
+        if (fourth->mIndex == -1)
+            delete fourth;
+    }
+    if (third != NULL) {
+        third->FUN_004d343b();
+        if (third->mIndex == -1)
+            delete third;
+    }
+    if (second != NULL) {
+        second->FUN_004d343b();
+        if (second->mIndex == -1)
+            delete second;
+    }
+    if (first != NULL) {
+        first->FUN_004d343b();
+        if (first->mIndex == -1)
+            delete first;
+    }
+}

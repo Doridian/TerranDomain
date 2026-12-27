@@ -47,7 +47,6 @@ public:
     volatile bool mIsLoading;                       // another thread is at it
 
     static std::vector<EESoundObject *> DAT_008d1f78;
-    static Class_004cfb95 DAT_008d1f70;
 };
 
 ASSERT_SIZE(EESoundObject, 0x30);

@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 const U32 kEffectNuclearExplosion = 40;             // the mKind of these (our name)
@@ -35,6 +36,9 @@ private:
     float mDrawnAge;                                // 84
     float mStep;                                    // 88 how far the texture has moved since it was last drawn
     float mDrawnStep;                               // 8c
+
+    // the name of its data, used by none
+    static UString DAT_008d2488;
 };
 
 ASSERT_SIZE(EEE3DNuclearExplosion, 0x90);

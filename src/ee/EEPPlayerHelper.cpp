@@ -13,10 +13,10 @@
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Persistent\\EEPPlayerHelper.cpp", line, #condition)
 
-static UString DAT_00919990("EEPPlayerHelper-PlayerCount");
-static UString DAT_00919978("EEPPlayerHelper-PlayerNum");
-static UString DAT_00919968("EEPPlayerHelper-PlayerCode");
-static UString DAT_00919958("EEPPlayerHelper-ScenarioPlayerIndex");
+UString EEPPlayerHelper::DAT_00919990("EEPPlayerHelper-PlayerCount");
+UString EEPPlayerHelper::DAT_00919978("EEPPlayerHelper-PlayerNum");
+UString EEPPlayerHelper::DAT_00919968("EEPPlayerHelper-PlayerCode");
+UString EEPPlayerHelper::DAT_00919958("EEPPlayerHelper-ScenarioPlayerIndex");
 
 EEPPlayerHelper::EEPPlayerHelper()
     : FSPersistent(5), mLocalPlayerIndex(0), mIsLoaded(false)

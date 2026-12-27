@@ -308,7 +308,7 @@ DIFFTEST(SimpleObject, "EERenderObject::FUN_00501dff")
 
     t.Function(make);
     t.Find("EERenderObject::DAT_008d2cb8", lists);
-    t.Find("EERenderObject::DAT_008d2a90", chosen);
+    t.Find("DAT_008d2a90", chosen);
     t.Find("EERenderObject::DAT_009128e8", sway);
     SetUpLists(t);
     while (t.Case(20000)) {

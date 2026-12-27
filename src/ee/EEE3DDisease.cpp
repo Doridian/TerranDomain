@@ -25,6 +25,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DDisease::DAT_008d23e0("EEE3DDisease-Data");
+
 EEE3DDisease::EEE3DDisease(EEUnit *unit, EEGraphicEffect *effect) : EEEffect3D(unit, effect, kEffectDisease, false)
 {
     mGraphic = NULL;

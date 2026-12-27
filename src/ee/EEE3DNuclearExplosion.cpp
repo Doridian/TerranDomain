@@ -25,6 +25,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DNuclearExplosion::DAT_008d2488("EEE3DNuclearExplosion-Data");
+
 EEE3DNuclearExplosion::EEE3DNuclearExplosion(EEUnit *unit, EEGraphicEffect *effect) : EEEffect3D(unit, effect, kEffectNuclearExplosion, false)
 {
     mGraphic = NULL;
@@ -151,8 +153,8 @@ S32 EEE3DNuclearExplosion::Slot18()
     DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
     DAT_00919794->SetBlending(kBlendOne, kBlendOne, screen);
     DAT_00919794->SetShadingColorSource(kShadingColorMaterial, screen);
-    EERenderObject::DAT_008d2768.SetDepthRange(0.0f, 0.0f);
-    DAT_00919794->SetViewport(EERenderObject::DAT_008d2768, screen);
+    DAT_008d2768.SetDepthRange(0.0f, 0.0f);
+    DAT_00919794->SetViewport(DAT_008d2768, screen);
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
     DAT_00919794->SetZCompare(kCompareLess, screen);
     square->GetMaterial(0)->SetColor(GEColor(1.0f, 1.0f, 1.0f));
@@ -169,8 +171,8 @@ S32 EEE3DNuclearExplosion::Slot18()
     S32 result = DAT_00919794->Draw(square, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);
-    EERenderObject::DAT_008d2768.SetDepthRange(0.0f, 1.0f);
-    DAT_00919794->SetViewport(EERenderObject::DAT_008d2768, screen);
+    DAT_008d2768.SetDepthRange(0.0f, 1.0f);
+    DAT_00919794->SetViewport(DAT_008d2768, screen);
     DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
     DAT_00919794->SetZCompare(kCompareLessEqual, screen);
     return result;

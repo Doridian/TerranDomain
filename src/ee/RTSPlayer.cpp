@@ -300,3 +300,11 @@ S32 RTSPlayer::FUN_0055fe79(U32 major, U32 minor, FSFile &file)
 void RTSPlayer::FUN_005592bf()
 {
 }
+
+void RTSPlayer::FUN_00526b3a(const GEColor &color)
+{
+    mColor = color;
+    mDarkColor.SetRed(color.GetRed() * 0.6f);
+    mDarkColor.SetGreen(color.GetGreen() * 0.6f);
+    mDarkColor.SetBlue(color.GetBlue() * 0.6f);
+}

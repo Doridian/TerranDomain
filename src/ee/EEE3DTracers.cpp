@@ -25,6 +25,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DTracers::DAT_008d2588("EEE3DTracers-Data");
+
 EEE3DTracers::EEE3DTracers(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect, U32 kind)
     : EEEffect3D(NULL, effect, kind, false), mColor(1.0f, 1.0f, 1.0f)
 {

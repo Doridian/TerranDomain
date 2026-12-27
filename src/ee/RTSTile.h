@@ -6,6 +6,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
+#include "../lle/UString.h"
 #include "RTSPlayer.h"
 #include "RTSUnit.h"
 
@@ -88,6 +89,11 @@ public:
     U32 *mSeenBy;
     float mHeight;                              // 10 the lowest corner's. Water stands at 0
     signed char mUnknown14;                     // 14  below 0 on water, above on land?
+
+    // names of what is saved, used by none
+    static UString DAT_009130d0;
+    static UString DAT_009130b8;
+    static UString DAT_009130a8;
 };
 
 ASSERT_SIZE(RTSTile, 0x18);

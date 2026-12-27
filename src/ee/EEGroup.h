@@ -8,6 +8,7 @@
 #include "../lle/UReferenceCounter.h"
 #include "Passable.h"
 #include "../lle/U2DRectangle.h"
+#include "../lle/UString.h"
 
 #include <map>
 #include <vector>
@@ -96,6 +97,10 @@ public:
     EEPlayer *mPlayer;                                          // 30
     EEFormation *mFormation;                                    // 34
     U32 mUnknown38;                                             // 38  all its classes' mUnknown4dc
+
+    // names of what is saved, used by none
+    static UString DAT_00941478;
+    static UString DAT_00941460;
 };
 
 ASSERT_SIZE(EEGroup, 0x3c);

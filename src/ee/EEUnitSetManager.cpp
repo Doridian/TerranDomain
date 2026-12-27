@@ -125,3 +125,8 @@ S32 EEUnitSetManager::FUN_0052c0a3(FSFile &file)
     }
     return result;
 }
+
+bool EEUnitSetManager::FUN_004a7618(S32 object, S32 set)
+{
+    return mSets[set] != NULL ? mSets[set]->FUN_0052bfa4(object) : false;
+}

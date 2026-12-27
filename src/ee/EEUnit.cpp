@@ -34,6 +34,9 @@
 #include <string.h>
 #include <vector>
 
+UString EEUnit::DAT_00941828("EEUnit-HitPoints");
+UString EEUnit::DAT_00941810("EEUnit-Data");
+
 EEUnit::EEUnit()
 {
     FUN_00628cdd();
@@ -720,4 +723,12 @@ void EEComplexUnit::FUN_00617917(EEComplexUnit *unit)
         mUnknown1dc = unit;
         unit->Reference();
     }
+}
+
+float EEUnit::FUN_00545a2a(EEUnit *other)
+{
+    S32 y = mTileY - other->mTileY;
+    S32 x = mTileX - other->mTileX;
+
+    return x * x + y * y;
 }

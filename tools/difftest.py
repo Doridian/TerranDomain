@@ -54,8 +54,13 @@ DINKUM = "LIBRARY sxlrt233.dll\nEXPORTS\n ?gPointerToAssertFunction@std@@3P6AXPB
 RESULTS = {0: "agree", 1: "DIFFER", 2: "can't run", 4: "CRASH", 5: "too long"}
 TIMEOUT = 300
 # Ours defines them, but both sides use the original's: large objects that the tests fill, and
-# that what nobody has written yet reads as well
-ONE_FOR_BOTH = {"ee": ["?DAT_00918300@EEWorld@@2V1@A"]}
+# that the original's functions read as well: the world and the managers of EmpireEarth.cpp
+ONE_FOR_BOTH = {"ee": ["?DAT_00918300@EEWorld@@2V1@A"] + [f"?DAT_{name}@@A" for name in (
+    "00913b60@@3VEEDoppelgangerManager", "00913bd8@@3VEECivilizationManager", "009174e0@@3VEEAmbientSoundManager",
+    "00917548@@3VEEAEManager", "00917570@@3VEEUnitSetManager", "00917588@@3VEEGameState",
+    "00917bb0@@3VEEWorldTable", "00917bc8@@3VEEAIContinentManager", "00917d00@@3VEEPathManager",
+    "00917de0@@3VEEToHitTable", "00917de8@@3VEETechTree", "009182e8@@3VEEDatabase",
+    "00918ea8@@3VClass_0052aa81", "00919470@@3VGEViewport")]}
 
 
 class Function(NamedTuple):

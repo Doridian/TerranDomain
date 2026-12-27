@@ -35,10 +35,10 @@ const float kCloudSize = 4000.0f;                   // of the texture
 const float kHighlightOpacity = 0.5f;
 const U32 kGridSizes = 16;
 
-GEColor EEROTerrain::DAT_00912c48(1.0f, 1.0f, 1.0f);
-GETextureCoordinate EEROTerrain::DAT_00912c40(0.0f, 0.0f);
-GEColor EEROTerrain::DAT_00912910[kSkyRingCount][kTimesOfDay];
-std::vector<GEGridLine<S32> > EEROTerrain::DAT_00912900;
+static GEColor DAT_00912c48(1.0f, 1.0f, 1.0f);    // a highlight's: white
+static GETextureCoordinate DAT_00912c40(0.0f, 0.0f);    // not used
+GEColor DAT_00912910[kSkyRingCount][kTimesOfDay];
+std::vector<GEGridLine<S32> > DAT_00912900;
 GETexture *gAreaEffectTexture;
 GETexture *gCircleAreaEffectTexture;
 GEModel *EEROTerrain::DAT_00912c5c;

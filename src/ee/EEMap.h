@@ -96,10 +96,8 @@ public:
     void FUN_0051357b(U32 left, U32 right, U32 bottom, U32 top);
     void FUN_00513923(S32 cliffTerrain);                // another kind of cliffs, everywhere
 
-    bool FUN_00492878(S32 x, S32 y) const                       // whether a tile is on the edge of it
-    {
-        return x + y == mLeftEdge || y - x == mPlayableHeight || x + y == mRightEdge || x - y == mPlayableHeight;
-    }
+    bool FUN_00492878(S32 x, S32 y) const;                      // whether a tile is on the edge of it
+    bool FUN_00492878(const U2DPoint<S32> &tile) const { return FUN_00492878(tile.GetX(), tile.GetY()); }   // our name for the inline one
     bool FUN_0063a412(const U2DPoint<S32> &tile) const          // the same
     {
         S32 y = tile.GetY();

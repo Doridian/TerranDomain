@@ -376,7 +376,7 @@ DIFFTEST(CommandDrag, "EEUICCommandUnits::MouseMove")
     t.Function(move);
     sTest = &t;
     GEViewport *seen;
-    t.Find("EERenderObject::DAT_008d2768", seen);
+    t.Find("DAT_008d2768", seen);
     DAT_009197a4 = sWindow;
     *seen = GEViewport();
     while (t.Case(10000)) {

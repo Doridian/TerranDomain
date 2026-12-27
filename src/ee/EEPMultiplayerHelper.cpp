@@ -7,14 +7,14 @@
 #include "EEPhysics.h"
 #include "EmpireEarth.h"
 
-static UString DAT_00919948("EEPMultiplayerHelper-NemmMessageNumber");
-static UString DAT_00919930("EEPMultiplayerHelper-NescCt");
-static UString DAT_00919920("EEPMultiplayerHelper-NescPt");
-static UString DAT_00919910("EEPMultiplayerHelper-NescommCt");
-static UString DAT_00919900("EEPMultiplayerHelper-NescommLastTickRecvd");
-static UString DAT_009198f0("EEPMultiplayerHelper-sNessLastCt");
-static UString DAT_009198e0("EEPMultiplayerHelper-NessCt");
-static UString DAT_009198d0("EEPMultiplayerHelper-NessPt");
+UString EEPMultiplayerHelper::DAT_00919948("EEPMultiplayerHelper-NemmMessageNumber");
+UString EEPMultiplayerHelper::DAT_00919930("EEPMultiplayerHelper-NescCt");
+UString EEPMultiplayerHelper::DAT_00919920("EEPMultiplayerHelper-NescPt");
+UString EEPMultiplayerHelper::DAT_00919910("EEPMultiplayerHelper-NescommCt");
+UString EEPMultiplayerHelper::DAT_00919900("EEPMultiplayerHelper-NescommLastTickRecvd");
+UString EEPMultiplayerHelper::DAT_009198f0("EEPMultiplayerHelper-sNessLastCt");
+UString EEPMultiplayerHelper::DAT_009198e0("EEPMultiplayerHelper-NessCt");
+UString EEPMultiplayerHelper::DAT_009198d0("EEPMultiplayerHelper-NessPt");
 
 EEPMultiplayerHelper::EEPMultiplayerHelper() : FSPersistent(8)
 {

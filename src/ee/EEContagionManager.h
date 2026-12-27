@@ -6,6 +6,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/FSRestorable.h"
+#include "../lle/UString.h"
 
 #include <stdio.h>
 
@@ -48,6 +49,12 @@ public:
     float mTimeSinceLastSpread;                                 // 20 since the last time was due
     float mTimeSinceSpread;                                     // 24 since it really was, a tick later at most
     std::vector<U32> mUnitIDs;                                  // 28 of a loaded game, until the units are there
+
+    // names of what is saved, used by none
+    static UString DAT_008cf930;
+    static UString DAT_008cf918;
+    static UString DAT_008cf908;
+    static UString DAT_008cf8f8;
 };
 
 ASSERT_SIZE(EEContagionHelper, 0x38);
@@ -75,6 +82,11 @@ public:
     std::vector<EEContagionHelper *> mHelpers;                  // 4
     S32 mLastNumber;                                            // 14
     std::vector<U32> mCalamityOffsets;                          // 18 of a loaded game's helpers
+
+    // the names of what is saved
+    static UString DAT_008cf968;
+    static UString DAT_008cf950;
+    static UString DAT_008cf940;
 };
 
 ASSERT_SIZE(EEContagionManager, 0x28);

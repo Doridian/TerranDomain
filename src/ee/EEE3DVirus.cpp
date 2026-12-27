@@ -25,6 +25,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DVirus::DAT_008d25a0("EEE3DVirus-Data");
+
 EEE3DVirus::EEE3DVirus(EEUnit *unit, EEGraphicEffect *effect) : EEEffect3D(unit, effect, kEffectVirus, false)
 {
     mSound = NULL;

@@ -40,6 +40,13 @@ public:
     S32 mPlayerCount;                           // 4e8 with the world's own (these two: our names)
     U32 mFileID;                                // 4ec the time when it was saved, to tell it from another when it is sent to those who play
     std::vector<S32> mChunks;                   // 4f0 the tags of the parts that follow
+
+    // the names of what is saved
+    static UString DAT_009199e8;
+    static UString DAT_009199d0;
+    static UString DAT_009199c0;
+    static UString DAT_009199b0;
+    static UString DAT_009199a0;
 };
 
 ASSERT_SIZE(EEPSaveGameHeader, 0x500);

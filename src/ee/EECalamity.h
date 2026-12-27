@@ -94,6 +94,29 @@ public:
     bool mInitialized;                                  // 8e
     bool mHasTargetLocation;                            // 8f
     bool mHasTargetUnit;                                // 90
+
+    // the names of what is saved
+    static UString DAT_008cf8c0;
+    static UString DAT_008cf8a8;
+    static UString DAT_008cf898;
+    static UString DAT_008cf888;
+    static UString DAT_008cf878;
+    static UString DAT_008cf868;
+    static UString DAT_008cf858;
+    static UString DAT_008cf848;
+    static UString DAT_008cf838;
+    static UString DAT_008cf820;
+    static UString DAT_008cf810;
+    static UString DAT_008cf800;
+    static UString DAT_008cf7f0;
+    static UString DAT_008cf7e0;
+    static UString DAT_008cf7d0;
+    static UString DAT_008cf7c0;
+    static UString DAT_008cf7b0;
+    static UString DAT_008cf798;
+    static UString DAT_008cf788;
+    static UString DAT_008cf778;
+    static UString DAT_008cf768;
 };
 
 ASSERT_SIZE(EECalamity, 0x94);

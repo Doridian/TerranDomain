@@ -22,6 +22,8 @@
 
 #include <vector>
 
+UString EEE3DTracerBeam::DAT_008d2570("EEE3DTracerBeam-Data");
+
 EEE3DTracerBeam::EEE3DTracerBeam(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect, U32 kind)
     : EEEffect3D(unit, effect, kind, false)
 {

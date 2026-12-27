@@ -439,7 +439,7 @@ void EEUnitPicker::FUN_0050f5ef()
 void EEUnitPicker::FUN_0050f663()
 {
     FUN_0050f5ef();
-    mViewport = EERenderObject::DAT_008d2768;
+    mViewport = DAT_008d2768;
     mIsOrthographic = DAT_00919461;
     mTransparency = DAT_00919448;
 }

@@ -46,6 +46,24 @@
 #include "EEUIMiniMap.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
+#include "DbAIUnitTargeting.h"
+#include "DbCPBehavior.h"
+#include "DbFamily.h"
+#include "EEAEManager.h"
+#include "EEAIContinentManager.h"
+#include "EECivilizationManager.h"
+#include "EEDatabase.h"
+#include "EEDoppelgangerManager.h"
+#include "EEEvent.h"
+#include "EEPathManager.h"
+#include "EERandomMapTable.h"
+#include "EESoundObject.h"
+#include "EETechTree.h"
+#include "EETerrainColorTable.h"
+#include "EETerrainTable.h"
+#include "EETerrainTypeTable.h"
+#include "EEUnitSet.h"
+#include "EEWorldTable.h"
 #include "RTSMousePointer.h"
 
 #define VERIFY(line, condition) \
@@ -72,6 +90,57 @@ extern BITMAP DAT_009139c8;                     // and what it's like
 extern volatile bool DAT_00919874;              // the window was drawn
 
 extern bool DAT_009432a4;                       // EEUIFMGStatusBox has its pictures
+
+// The game's variables, those that are made by a constructor in the original's order.
+// DAT_00919760 is before the first: its text is encrypted and stays in the player's copy.
+UWideString DAT_00919748;
+static UString DAT_00919738("Empire Earth.exe");            // used by none
+UString DAT_00919728(".ees");
+UString DAT_00919718(".scn");
+UString DAT_00919708(".ssa");
+UString DAT_009196f8(".ssa");
+GEViewport DAT_00919470;
+Class_0052aa81 DAT_00918ea8;
+// EEWorld::DAT_00918300 comes here: a variable of this file in the original
+static EEEvent DAT_009182f0;                                // the tables, used by none
+EEDatabase DAT_009182e8;
+EETechTree DAT_00917de8;
+EEToHitTable DAT_00917de0;
+static EEAIUnitTargetingTable DAT_00917ddc;
+EEPathManager DAT_00917d00;
+EEAIContinentManager DAT_00917bc8;
+EEWorldTable DAT_00917bb0;
+static EETerrainTable DAT_00917b20;
+static EETerrainColorTable DAT_00917b10;
+static EETerrainTypeTable DAT_00917af0;
+static EERandomMapTable DAT_00917a90;
+EEGameState DAT_00917588;
+static EEComputerPlayerBehaviorTable DAT_00917584;
+EEUnitSetManager DAT_00917570;
+EEAEManager DAT_00917548;
+EEAmbientSoundManager DAT_009174e0;
+EECivilizationManager DAT_00913bd8;
+EEDoppelgangerManager DAT_00913b60;
+UWideString DAT_00913b48("EETheGreeks");
+UWideString DAT_00913b30("EETheBritish");
+UWideString DAT_00913b18("EETheGermans");
+UWideString DAT_00913b00("EETheFuture");
+UWideString DAT_00913ae8("EEDemo");
+UWideString DAT_00913ad0("EELearningCampaign");
+UWideString DAT_00913ab8("een1ve1s_");
+UString DAT_00913aa8("Physics");                            // the threads' names
+UString DAT_00913a98("Graphics");
+UString DAT_00913a88("DataPreLd");
+UString DAT_00913a78("MousePtr");
+UString DAT_00913a68("ScenEdit");
+UString DAT_00913a58("UserIntfc");
+static UString DAT_00913a48("CommSend");                    // these are used by none
+static UString DAT_00913a38("CommRecv");
+static UString DAT_00913a28("CommMain");
+static UString DAT_00913a18("CommLagLoss");
+static UString DAT_00913a08("CommRecPlay");
+static UString DAT_009139f8("SoundScavngr");
+static UString DAT_009139e8("CDAudio");
 
 // makes the window that is shown while the game loads
 Class_005343b0::Class_005343b0(HINSTANCE__ *instance)

@@ -18,7 +18,6 @@ public:
     UIManager *mManager;                            // 4
 
     static bool DAT_00912ff0;                       // something is selected: the panel for it is shown
-    static GEViewport DAT_00912d68;                 // all of the screen
 };
 
 ASSERT_SIZE(EEROUserInterface, 8);

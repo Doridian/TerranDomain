@@ -30,6 +30,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DHurricane::DAT_008d2458("EEE3DHurricane-Data");
+
 EEE3DHurricane::EEE3DHurricane(EEUnit *unit, EEGraphicEffect *effect) : EEEffect3D(unit, effect, kEffectHurricane, false)
 {
     mGraphic = NULL;

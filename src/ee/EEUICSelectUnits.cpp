@@ -113,7 +113,7 @@ S32 EEUICSelectUnits::MouseLButtonDoublePressed()
     S32 error;
 
     if (unit != NULL && unit->mHitPoints > 0 && unit->GetPlayer() == EEWorld::DAT_00918300.GetOwnPlayer()) {
-        mLasso->FUN_0040337d(EERenderObject::DAT_008d2768.GetViewRectangle(), flags, unit->mClass->mIndex, unit->mUnitID);
+        mLasso->FUN_0040337d(DAT_008d2768.GetViewRectangle(), flags, unit->mClass->mIndex, unit->mUnitID);
         gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
         SetDisplayMode(kDisplayHidden);
         ReleaseCapturedMouse();

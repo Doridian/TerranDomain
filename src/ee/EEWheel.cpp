@@ -8,7 +8,7 @@
 #include "EmpireEarth.h"
 #include "EEPhysics.h"
 
-const UString EEWheel::sWheel("wheel");
+static const UString sWheel("wheel");
 
 EEWheel::EEWheel(GEModel *model)
 {

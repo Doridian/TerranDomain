@@ -61,8 +61,6 @@ public:
     virtual S32 Slot18();
 
 private:
-    static GEColor DAT_008d2140;                    // white
-    static GEColor DAT_008d2150;                    // red
 };
 
 ASSERT_SIZE(EEE2DImpactBlood, 0x84);

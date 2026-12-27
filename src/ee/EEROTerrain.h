@@ -40,13 +40,13 @@ public:
 
     U32 mGridSize;                                  // 4 0 without a grid, up to 15: all look the same
 
-    static std::vector<GEGridLine<S32> > DAT_00912900;   // the edges of areas in this frame
-    static GEColor DAT_00912910[kSkyRingCount][kTimesOfDay];
-    static GETextureCoordinate DAT_00912c40;        // not used
-    static GEColor DAT_00912c48;                    // a highlight's: white
     static GEModel *DAT_00912c5c;                   // the sky
     static GEModel *DAT_00912c60;                   // the clouds
 };
+
+// variables of EEROTerrain.cpp
+extern GEColor DAT_00912910[kSkyRingCount][kTimesOfDay];
+extern std::vector<GEGridLine<S32> > DAT_00912900;    // the edges of areas in this frame
 
 ASSERT_SIZE(EEROTerrain, 8);
 

@@ -45,7 +45,7 @@
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Physics Thread\\EEPhysics.cpp", line, #condition)
 
-UString EEPhysics::DAT_00919b58("EEPhysics Data");
+static UString DAT_00919b58("EEPhysics Data");    // the thread's data's name
 
 static U32 DAT_00919b68;            // how many messages of players were executed
 static U32 DAT_00919b6c;            // the last checksum
@@ -922,3 +922,5 @@ void EEPhysics::FUN_00547b6b()
     EEWorld::DAT_00918300.mWind = wind;
     EEWorld::DAT_00918300.mEnvironment->FUN_00547f25(mTime);
 }
+
+UString DAT_00919b48("default");

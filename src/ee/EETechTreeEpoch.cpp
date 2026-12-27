@@ -12,7 +12,7 @@
 #include "EETechTreeUpgrades.h"
 #include "EEWorld.h"
 
-static const UString DAT_00941018("EETechTreeEpoch-EpochsCurrentSOL");      // not used either
+const UString EETechTreeEpoch::DAT_00941018("EETechTreeEpoch-EpochsCurrentSOL");      // not used either
 
 EETechTreeEpoch::EETechTreeEpoch()
     : mField_fc(0), mField_100(0), mCurrentSOL(0), mField_f8(0), mUnknown50(false)

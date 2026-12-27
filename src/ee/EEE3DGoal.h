@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "EEE3DIcon.h"
 
 const U32 kEffectGoal = 60;                         // the mKind of these (our name)
@@ -21,6 +22,9 @@ public:
 
 private:
     U32 mTime;                                      // 10c that is left, in ms; 0 without
+
+    // the name of its data, used by none
+    static UString DAT_008d2440;
 };
 
 ASSERT_SIZE(EEE3DGoal, 0x110);

@@ -11,6 +11,12 @@ class FSFileSpec;
 
 const U32 kCPBehaviorCount = 129;
 
+// The table's class, of which there is one that nobody uses (vtable 0082c930).
+class EEComputerPlayerBehaviorTable {
+public:
+    virtual ~EEComputerPlayerBehaviorTable() {}
+};
+
 S32 FUN_004d070e(FSFileSpec &file);             // reads the table
 
 extern DbCPBehaviorRow DAT_008cfa80[kCPBehaviorCount];      // by the rows' index

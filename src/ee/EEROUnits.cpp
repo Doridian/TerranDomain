@@ -25,7 +25,6 @@
 // Those that are macros are immediates in the original's code or worked out by the compiler.
 const U32 kUnitWaypoint = 260;                      // the index in dbobjects
 #define kQuarterPi 0.7853982f
-const float kDarkestBar = 0.9f;
 const float kFogDepth = 500.0f;                     // of a unit's tint, which is made with fog
 #define kLeastAlphaTestingRefValue 0.03f
 const float kSolidOpacity = 0.6f;                   // from there on it hides what's behind
@@ -50,7 +49,7 @@ GEColor DAT_00912cd0(1.0f, 0.375f, 0.0f);
 GEColor DAT_00912cb8(0.0f, 1.0f, 0.0f);
 GEColor DAT_00912ca8(1.0f, 0.0f, 0.0f);
 GEColor DAT_00912c98(1.0f, 1.0f, 0.0f);
-GEColor DAT_00912c88(kDarkestBar, kDarkestBar, kDarkestBar);
+GEColor DAT_00912c88(0.9f, 0.9f, 0.9f);
 GEColor DAT_00912c78(0.0f, 0.0f, 0.7f);
 GEColor DAT_00912c68(1.0f, 1.0f, 1.0f);
 

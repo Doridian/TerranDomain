@@ -7,6 +7,7 @@
 #include "../common/Types.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/GERectangle.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 #include <vector>
@@ -46,6 +47,9 @@ private:
     S32 mUntilShake;                                // c0 the time since the last one, in ms
     bool mIsGrown;                                  // c4
     bool mIsDrawnGrown;                             // c5 the model doesn't change any more
+
+    // the name of its data, used by none
+    static UString DAT_008d25c8;
 };
 
 ASSERT_SIZE(EEE3DVolcano, 0xc8);

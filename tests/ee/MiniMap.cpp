@@ -79,7 +79,7 @@ DIFFTEST(MiniMapGround, "EEMiniMap::FUN_00514c21")
     GEVector *light;
     t.Function(color);
     t.Find("EEMiniMap::FUN_00514536", show);
-    t.Find("EEMiniMap::DAT_00913020", light);
+    t.Find("DAT_00913020", light);
     MapSide world(t);
     MiniMapSide side;
     while (t.Case(60)) {

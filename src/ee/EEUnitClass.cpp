@@ -3825,3 +3825,18 @@ void EEUnitClass::FUN_00625b47(EEComplexUnit *unit)
 }
 
 const float kNear = 0.01f;
+
+float EEUnitClass::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
+{
+    return point.GetZ();
+}
+
+bool EEUnitClass::FUN_00605664()
+{
+    return !mIsInSet8a;
+}
+
+S32 EEUnitClass::FUN_00605692()
+{
+    return mField_1ac;
+}

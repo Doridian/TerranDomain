@@ -12,7 +12,7 @@
 std::vector<EEMusicObject *> EEMusicObject::DAT_008d1e78[kMusicKindCount];
 std::vector<EEMusicObject *> EEMusicObject::DAT_008d1d90[kMusicKindCount];
 URandomIntegers EEMusicObject::DAT_008d1d80;
-Class_004cfb95 EEMusicObject::DAT_008d1d78;
+static Class_004cfb95 DAT_008d1d78;
 
 S32 EEMusicObject::FUN_004d3e81(DbMusicRow &row)
 {

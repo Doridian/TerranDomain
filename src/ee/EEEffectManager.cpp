@@ -56,7 +56,7 @@
 #include "EEComplexUnit.h"
 #include "EEUnit.h"
 
-UString EEEffectManager::DAT_008d26a8("EEEffectManager Data");
+UString EEEffectManager::DAT_008d26a8("EEEffectManager-Data");
 U32 EEEffectManager::DAT_008d26b8;
 
 EEEffectManager::EEEffectManager()

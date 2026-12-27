@@ -15,14 +15,14 @@
 #include <algorithm>
 
 // The names of a tree's fields in a save by names. Nothing uses them.
-static const UString DAT_00941000("EETechTree-NumEpochs");
-static const UString DAT_00940fe8("EETechTree-NumTechIDs");
-static const UString DAT_00940fd8("EETechTree-TechNodeID");
-static const UString DAT_00940fc8("EETechTree-NodeIsResearched");
-static const UString DAT_00940fb8("EETechTree-NodeIsObsolete");
-static const UString DAT_00940fa8("EETechTree-CurrentEpoch");
-static const UString DAT_00940f98("EETechTree-StartEpoch");
-static const UString DAT_00940f88("EETechTree-EndEpoch");
+const UString EETechTree::DAT_00941000("EETechTree-NumEpochs");
+const UString EETechTree::DAT_00940fe8("EETechTree-NumTechIDs");
+const UString EETechTree::DAT_00940fd8("EETechTree-TechNodeID");
+const UString EETechTree::DAT_00940fc8("EETechTree-NodeIsResearched");
+const UString EETechTree::DAT_00940fb8("EETechTree-NodeIsObsolete");
+const UString EETechTree::DAT_00940fa8("EETechTree-CurrentEpoch");
+const UString EETechTree::DAT_00940f98("EETechTree-StartEpoch");
+const UString EETechTree::DAT_00940f88("EETechTree-EndEpoch");
 
 static std::map<S32, Upgrades_005bca73> DAT_00940f78;
 

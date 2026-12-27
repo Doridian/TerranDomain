@@ -6,6 +6,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 #include <vector>
@@ -50,6 +51,9 @@ private:
     S32 mOrbitalCount;                              // bc
     EEGraphicObject *mGraphic;                      // c0 referenced
     SESMInstanceNode *mSound;                       // c4 referenced
+
+    // the name of its data, used by none
+    static UString DAT_008d2458;
 };
 
 ASSERT_SIZE(EEE3DHurricane, 0xc8);

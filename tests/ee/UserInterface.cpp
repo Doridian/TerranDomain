@@ -372,7 +372,7 @@ static void WatchThread(Test &t)
     Replace(t, "EEGraphics::FUN_004ffd79", Screenshot);
     Watch(t, "EERenderObject::FUN_00504e21", "_:v");
     Watch(t, "EERenderObject::FUN_00504daf", "_:v");
-    Watch(0x4cee7a, "load", "bb:v");
+    Watch(t, "EEDataPreLoading::FUN_004cee7a", "bb:v");
     Watch(0x5248d4, "nothing", ":v");
     Watch(t, "EEUIFMainGame::FUN_0064df36", "b:v");
     Watch(t, "EEUIFMainGame::FUN_0064e6ea", "lppii:v");
@@ -508,7 +508,7 @@ DIFFTEST(CivilizationForm, "EEUserInterface::FUN_0066062b")
     WatchManager();
     Watch(t, "EEUserInterface::FUN_00660819", ":v");
     Watch(t, "EEUserInterface::FUN_006622b2", ":v");
-    Watch(0x524ebb, "points", ":b");
+    Watch(t, "EEGameOptions::FUN_00524ebb", ":b");
     Watch(t, "FUN_00667a8a", "_b:v");
     Watch(t, "FUN_00668d2d", "_:v");
     Watch(t, "FUN_00668d7b", "_ib:v");

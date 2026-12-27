@@ -51,7 +51,6 @@ private:
     static std::vector<EEMusicObject *> DAT_008d1e78[kMusicKindCount];
     static std::vector<EEMusicObject *> DAT_008d1d90[kMusicKindCount];     // those still to come this time round
     static URandomIntegers DAT_008d1d80;
-    static Class_004cfb95 DAT_008d1d78;
 };
 
 ASSERT_SIZE(EEMusicObject, 0x44);

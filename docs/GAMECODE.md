@@ -19,9 +19,12 @@ tables came first; the rest should follow the same pattern.
   initialisers in front of its functions. The path is known for
   `EETerrainColorTable.cpp` and, from asserts, `EEDatabase.h`. The tech tree
   is `Tech Tree\EETechTree.cpp`, and events lie at `005b9d91`.
-- **No sign of a precompiled header** in what is generated: the files match
-  with only the headers they need. Static objects of a header (`<iostream>`)
-  would show as initialisers in every file.
+- **One precompiled header**, `StdAfx.cpp` here (its name is a guess: it is
+  what VC6's wizards call it). The first object in `.text`, `ee:00401000` to
+  `004013c6`, has nothing but the initialisers of what its headers define: a
+  dozen `UString`s that nothing uses, and the pools of `UList`. An object that
+  was made with a precompiled header doesn't have those again. For the rest it
+  makes no difference: the files match with only the headers they need.
 - **Names.** Classes have theirs from RTTI. One without RTTI is
   `Class_<its constructor>`, or named for its table where it's a table's
   (`DbFamily`). Functions are `FUN_<address>` and static members

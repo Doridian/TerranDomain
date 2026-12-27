@@ -6,15 +6,19 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/GEModel.h"
 #include "../lle/GETransformation.h"
 
 #include <vector>
 
 class GE3DPoint;
-class GEModel;
 
 struct ModelPoint_004d4d8e {
-    ModelPoint_004d4d8e(GEModel *model, U32 point);
+    ModelPoint_004d4d8e(GEModel *model, U32 point) : mModel(model)
+    {
+        mModel->Reference();
+        mPoint = point;
+    }
 
     void FUN_004d4d8e(U32 frame, GE3DPoint &location);          // where it is in a frame
     // the same after a turret's own turn, and in the world

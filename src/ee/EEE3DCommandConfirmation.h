@@ -39,13 +39,6 @@ public:
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
 
-    static const GEColor DAT_008d2360;              // the color of each kind: purple,
-    static const GEColor DAT_008d2370;              // blue, used by none,
-    static const GEColor DAT_008d2380;              // yellow,
-    static const GEColor DAT_008d2390;              // red,
-    static const GEColor DAT_008d23a0;              // orange,
-    static const GEColor DAT_008d23b0;              // and green
-
     static const float DAT_00827588;                // how much larger it is than its unit
 
 private:

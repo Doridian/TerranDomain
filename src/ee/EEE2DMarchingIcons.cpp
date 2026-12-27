@@ -28,6 +28,12 @@
 #include "EmpireEarth.h"
 #include "ModelPoints.h"
 
+UString EEE2DMarchingIcons::DAT_008d21f8("MarchingIconsUnitIDStringID");
+UString EEE2DMarchingIcons::DAT_008d21e0("MarchingIconsAngularOffsetStringID");
+UString EEE2DMarchingIcons::DAT_008d21d0("MarchingIconsRotationSpeedStringID");
+UString EEE2DMarchingIcons::DAT_008d21c0("MarchingIconsIconCountStringID");
+UString EEE2DMarchingIcons::DAT_008d21b0("MarchingIconsAreaEffectTypeStringID");
+
 EEE2DMarchingIcons::EEE2DMarchingIcons(U32 kind) : EEEffect2D(DAT_008d2668, kind, false)
 {
     mCount = 0;

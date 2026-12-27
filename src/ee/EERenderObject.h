@@ -257,19 +257,12 @@ public:
     static RenderLists DAT_008d2cb8;
     static EEEffect::List DAT_008d2c78[kEffectListCount];
     static RenderLight DAT_00912540;
-    static GEViewport DAT_008d2768;                 // what this frame shows
-    static GELight DAT_008d29f8;                    // the sun
     static U32 DAT_008d29f0;                        // its index in the renderer
-    static GEVector DAT_008d2a70;                   // where its light goes
-    static GEColor DAT_008d2a80;                    // the fog's
 
-    static GEVector DAT_008d2aa0[3];                // the sides whose light all units have
     static float DAT_008d2ac4[kTimesOfDay];         // by the time of day: the ambient light's intensity for units,
     static float DAT_008d2b08[kTimesOfDay];         // for the terrain,
     static float DAT_008d2b4c[kTimesOfDay];         // the sun's
     static float DAT_008d2b90;                      // how far the waves on the shore are, 0 to 1
-    static GEColor DAT_008d2b98;                    // the ambient light's
-    static GEColor DAT_008d2ba8[kTimesOfDay];       // the sun's
 
     static float DAT_008a7f68;                      // how bright it is, from 0 to 1,
     static float DAT_008a7f6c;                      // how bright when the fade began,
@@ -285,7 +278,6 @@ public:
     static bool DAT_009128c8;                       // the lists are made
     static GEBitmap *DAT_009128c4;
     static float DAT_009128c0;                      // 1 less the opacity of a cloaked unit that one sees through
-    static std::vector<U32> DAT_008d2a90;           // the units in the rectangle that is being drawn
     static RenderUnit *DAT_009128a4;                // the unit under the mouse, if it's another player's,
     static UWideString DAT_00912890;                // and that player's name
     static U32 DAT_009128d0;                        // what a selected unit's circle shows: kCircleSize
@@ -295,6 +287,15 @@ public:
     static U32 DAT_009128f8;                        // when the trees moved
     static U32 DAT_009128e8;                        // how far the trees sway, in degrees
 };
+
+// variables of EERenderObject.cpp
+extern GEViewport DAT_008d2768;    // what this frame shows
+extern GEVector DAT_008d2a70;    // where its light goes
+extern GEColor DAT_008d2a80;    // the fog's
+extern GEVector DAT_008d2aa0[3];    // the sides whose light all units have
+extern GEColor DAT_008d2b98;    // the ambient light's
+extern GEColor DAT_008d2ba8[kTimesOfDay];    // the sun's
+extern std::vector<U32> DAT_008d2a90;    // the units in the rectangle that is being drawn
 
 ASSERT_SIZE(EERenderObject, 4);
 

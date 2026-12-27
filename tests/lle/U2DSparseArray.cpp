@@ -2,6 +2,7 @@
 
 #define private public
 #include "../../src/lle/U2DSparseArray.h"
+#include "../../src/lle/U2DSparseArrayPointContainerListHeader.h"
 
 typedef U2DPoint<S32> Point;
 typedef U2DSparseArrayPointContainer Array;

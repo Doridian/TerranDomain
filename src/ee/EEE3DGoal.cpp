@@ -12,6 +12,8 @@
 #include "EEUIManager.h"
 #include "EmpireEarth.h"
 
+UString EEE3DGoal::DAT_008d2440("EEE3DGoal-Data");
+
 EEE3DGoal::EEE3DGoal(EEUnit *unit, EEGraphicEffect *effect, const GE3DPoint *location)
     : EEE3DIcon(unit, effect, location, kEffectGoal)
 {

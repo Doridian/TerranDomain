@@ -59,3 +59,8 @@ U32 EEColorTable::FUN_004d063f(const GEColor &color)
     }
     return found;
 }
+
+const GEColor &EEColorTable::FUN_00526b85(U32 index)
+{
+    return index < DAT_008cfa70.size() ? DAT_008cfa70[index]->mColor04 : DAT_008cfa60;
+}

@@ -169,8 +169,6 @@ private:
     volatile bool mIsLoading;                   // 161  another thread is at it
     volatile bool mIsClassLoading;              // 162
 
-    static Class_004cfb95 DAT_009424b4;
-    static Class_004cfb95 DAT_009424b0;
 };
 
 ASSERT_SIZE(EEUnitClassUpgrade, 0x164);

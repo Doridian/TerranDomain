@@ -13,27 +13,27 @@
 #include "EmpireEarth.h"
 
 // What a text file would call them; nothing shows them
-static UString DAT_008cf8c0("EffectGenerationStringID");
-static UString DAT_008cf8a8("TargetUnitStringID");
-static UString DAT_008cf898("ClassEnumStringID");
-static UString DAT_008cf888("EpicenterFactorStringID");
-static UString DAT_008cf878("FloatPlaceHolder1StringID");
-static UString DAT_008cf868("FloatPlaceHolder2StringID");
-static UString DAT_008cf858("HeightStringID");
-static UString DAT_008cf848("IntPlaceHolder1StringID");
-static UString DAT_008cf838("IntPlaceHolder2StringID");
-static UString DAT_008cf820("TimeAliveStringID");
-static UString DAT_008cf810("OriginatingUnitIDStringID");
-static UString DAT_008cf800("PlayerNumberStringID");
-static UString DAT_008cf7f0("DiscreteUpdateTimeStringID");
-static UString DAT_008cf7e0("TimeElapsedSinceLastUpdateStringID");
-static UString DAT_008cf7d0("BoolPlaceHolder1StringID");
-static UString DAT_008cf7c0("BoolPlaceHolder2StringID");
-static UString DAT_008cf7b0("InitializedStringID");
-static UString DAT_008cf798("HasTargetLocationStringID");
-static UString DAT_008cf788("HasTargetUnitStringID");
-static UString DAT_008cf778("TilePlaceHolder1StringID");
-static UString DAT_008cf768("EffectHandleStringID");
+UString EECalamity::DAT_008cf8c0("EffectGenerationStringID");
+UString EECalamity::DAT_008cf8a8("TargetUnitStringID");
+UString EECalamity::DAT_008cf898("ClassEnumStringID");
+UString EECalamity::DAT_008cf888("EpicenterFactorStringID");
+UString EECalamity::DAT_008cf878("FloatPlaceHolder1StringID");
+UString EECalamity::DAT_008cf868("FloatPlaceHolder2StringID");
+UString EECalamity::DAT_008cf858("HeightStringID");
+UString EECalamity::DAT_008cf848("IntPlaceHolder1StringID");
+UString EECalamity::DAT_008cf838("IntPlaceHolder2StringID");
+UString EECalamity::DAT_008cf820("TimeAliveStringID");
+UString EECalamity::DAT_008cf810("OriginatingUnitIDStringID");
+UString EECalamity::DAT_008cf800("PlayerNumberStringID");
+UString EECalamity::DAT_008cf7f0("DiscreteUpdateTimeStringID");
+UString EECalamity::DAT_008cf7e0("TimeElapsedSinceLastUpdateStringID");
+UString EECalamity::DAT_008cf7d0("BoolPlaceHolder1StringID");
+UString EECalamity::DAT_008cf7c0("BoolPlaceHolder2StringID");
+UString EECalamity::DAT_008cf7b0("InitializedStringID");
+UString EECalamity::DAT_008cf798("HasTargetLocationStringID");
+UString EECalamity::DAT_008cf788("HasTargetUnitStringID");
+UString EECalamity::DAT_008cf778("TilePlaceHolder1StringID");
+UString EECalamity::DAT_008cf768("EffectHandleStringID");
 
 #define OOS "OUT OF SYNCH DUMP:  "
 

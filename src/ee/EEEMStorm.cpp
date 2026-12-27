@@ -24,6 +24,9 @@
 
 #include <algorithm>
 
+UString EEEMStorm::DAT_00913380("Storm-Data");
+UString EEEnvironmentManager::DAT_00913368("Environment-Data");
+
 static GEColor DAT_00913358(1.0f, 1.0f, 1.0f);
 static GEColor DAT_00913348(0.679f, 0.726f, 0.8f);
 static GEColor DAT_00913338(0.273f, 0.343f, 0.457f);

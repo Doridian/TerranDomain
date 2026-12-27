@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 const U32 kEffectAdditivePass = 39;                 // the mKind of these (our name)
@@ -34,6 +35,9 @@ private:
     float mScale;                                   // c0
     EEGraphicObject * mGraphic;                     // c4 referenced: the texture
     EEGraphicObject * mUnitGraphic;                 // c8 referenced: the models
+
+    // the name of its data, used by none
+    static UString DAT_008d2338;
 };
 
 ASSERT_SIZE(EEE3DAdditivePass, 0xcc);

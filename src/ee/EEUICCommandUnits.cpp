@@ -117,8 +117,8 @@ S32 EEUICCommandUnits::DrawPolygons()
 
     if (mIsArrowDrawn) {
         // over all else
-        EERenderObject::DAT_008d2768.SetDepthRange(0.0f, 0.0f);
-        DAT_00919794->SetViewport(EERenderObject::DAT_008d2768, screen);
+        DAT_008d2768.SetDepthRange(0.0f, 0.0f);
+        DAT_00919794->SetViewport(DAT_008d2768, screen);
         DAT_00919794->SetZBuffer(2, screen);
         DAT_00919794->SetZCompare(1, screen);
         DAT_00919794->SetAmbientColor(white, screen);
@@ -131,7 +131,7 @@ S32 EEUICCommandUnits::DrawPolygons()
         mArrow->SetGraphicsPostModelTransform(place);
         mArrow->PrepareTransforms();
         DAT_00919794->Draw(mArrow, screen, 1.0f, DAT_00919461);
-        EERenderObject::DAT_008d2768.SetDepthRange(0.0f, 1.0f);
+        DAT_008d2768.SetDepthRange(0.0f, 1.0f);
         DAT_00919794->SetViewport(viewport, screen);
         DAT_00919794->SetZBuffer(zBuffer, screen);
         DAT_00919794->SetZCompare(zCompare, screen);
@@ -181,22 +181,22 @@ S32 EEUICCommandUnits::MouseMove(const GE2DPoint &location)
     float way;
     float farEnough = DAT_009197a4->GetWidth() * kFarEnough;
     float distance = location.DistanceToSquared(mStart);
-    float scale = 1.0f / EERenderObject::DAT_008d2768.GetHalfWidth();
+    float scale = 1.0f / DAT_008d2768.GetHalfWidth();
 
-    front.SetX((location.GetX() - EERenderObject::DAT_008d2768.GetXCenter()) * scale);
-    front.SetY(-((location.GetY() - EERenderObject::DAT_008d2768.GetYCenter()) * scale));
+    front.SetX((location.GetX() - DAT_008d2768.GetXCenter()) * scale);
+    front.SetY(-((location.GetY() - DAT_008d2768.GetYCenter()) * scale));
     front.SetZ(0.0f);
     rear.SetX(front.GetX());
     rear.SetY(front.GetY());
     rear.SetZ(1.0f);
     if (!DAT_00919461) {
-        EERenderObject::DAT_008d2768.DenormalizePerspectivePoint(
-            front, EERenderObject::DAT_008d2768.GetFrontClippingDistance(), start);
-        EERenderObject::DAT_008d2768.DenormalizePerspectivePoint(
-            rear, EERenderObject::DAT_008d2768.GetRearClippingDistance(), end);
+        DAT_008d2768.DenormalizePerspectivePoint(
+            front, DAT_008d2768.GetFrontClippingDistance(), start);
+        DAT_008d2768.DenormalizePerspectivePoint(
+            rear, DAT_008d2768.GetRearClippingDistance(), end);
     } else {
-        EERenderObject::DAT_008d2768.DenormalizeOrthographicPoint(front, start);
-        EERenderObject::DAT_008d2768.DenormalizeOrthographicPoint(rear, end);
+        DAT_008d2768.DenormalizeOrthographicPoint(front, start);
+        DAT_008d2768.DenormalizeOrthographicPoint(rear, end);
     }
     line.Define(start, end);
     line.SolveForZ(mPlace.GetZ(), way, place);

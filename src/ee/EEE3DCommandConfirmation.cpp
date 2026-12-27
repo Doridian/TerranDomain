@@ -23,12 +23,13 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
-const GEColor EEE3DCommandConfirmation::DAT_008d23b0(0.37f, 1.0f, 0.37f);
-const GEColor EEE3DCommandConfirmation::DAT_008d23a0(0.94f, 0.61f, 0.26f);
-const GEColor EEE3DCommandConfirmation::DAT_008d2390(1.0f, 0.15f, 0.15f);
-const GEColor EEE3DCommandConfirmation::DAT_008d2380(1.0f, 1.0f, 0.1f);
-const GEColor EEE3DCommandConfirmation::DAT_008d2370(0.05f, 0.05f, 1.0f);
-const GEColor EEE3DCommandConfirmation::DAT_008d2360(1.0f, 0.5f, 1.0f);
+// the color of each kind
+static const GEColor DAT_008d23b0(0.37f, 1.0f, 0.37f);  // green
+static const GEColor DAT_008d23a0(0.94f, 0.61f, 0.26f); // orange
+static const GEColor DAT_008d2390(1.0f, 0.15f, 0.15f);  // red
+static const GEColor DAT_008d2380(1.0f, 1.0f, 0.1f);    // yellow
+static const GEColor DAT_008d2370(0.05f, 0.05f, 1.0f);  // blue, used by none
+static const GEColor DAT_008d2360(1.0f, 0.5f, 1.0f);    // purple
 
 EEE3DCommandConfirmation::EEE3DCommandConfirmation(EEUnit *unit, EEGraphicEffect *effect, U32 queue, U32 kind)
     : EEEffect2D(unit, effect, DAT_008d2664, kind, false)

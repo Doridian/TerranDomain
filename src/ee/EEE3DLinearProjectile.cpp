@@ -31,6 +31,8 @@
 
 #define kTwoPi 6.2831855f
 
+UString EEE3DLinearProjectile::DAT_008d2470("EEE3DLinearProjectile-Data");
+
 EEE3DLinearProjectile::EEE3DLinearProjectile(const GE3DPoint &start, const GE3DPoint &end, EEGraphicEffect *effect)
     : EEEffect3D(NULL, effect, kEffectSolidProjectile, false)
 {

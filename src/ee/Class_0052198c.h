@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "../lle/UWideString.h"
 
 #include <vector>
@@ -51,6 +52,14 @@ public:
     U32 mAllPoints;                             // 38
     bool mUnknown3c;                            // 3c  no scenario has given it points
     bool mIsUnchosen;                           // 3d  nobody has given it a name or bonuses
+
+    // names of what is saved, used by none
+    static UString DAT_009132e8;
+    static UString DAT_009132d0;
+    static UString DAT_009132c0;
+    static UString DAT_009132b0;
+    static UString DAT_009132a0;
+    static UString DAT_00913290;
 };
 
 ASSERT_SIZE(Class_0052198c, 0x40);

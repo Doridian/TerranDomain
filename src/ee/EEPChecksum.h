@@ -17,6 +17,11 @@ public:
     virtual S32 Save(U32 major, U32 minor, FSFile *file);
     virtual ~EEPChecksum() {}
     virtual FSPersistent *CreateDefault() const;
+
+    // the names of what is saved
+    static UString DAT_009198b8;
+    static UString DAT_009198a0;
+    static UString DAT_00919890;
 };
 
 ASSERT_SIZE(EEPChecksum, 0x20);

@@ -25,7 +25,7 @@
 static const float kFadeSeconds = 3.0f;         // from silence to all of it (our names)
 static const float kFadeStep = 0.1f;            // seconds
 
-UString EEMusicManager::DAT_009133c8("MusicManager");
+static UString DAT_009133c8("MusicManager");    // the thread's name
 float EEMusicManager::DAT_009133dc = 1.0f / kFadeSeconds;
 U32 EEMusicManager::DAT_009133d8 = (U32)(kFadeStep * 1000.0f);
 

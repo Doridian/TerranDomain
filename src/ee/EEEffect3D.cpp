@@ -11,7 +11,7 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
-UString EEEffect3D::DAT_008d2690("EEEffect3D Data");
+UString EEEffect3D::DAT_008d2690("EEEffect3D-Data");
 
 S32 EEEffect3D::FUN_004f8512(List *lists)
 {

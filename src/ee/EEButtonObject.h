@@ -31,8 +31,8 @@ public:
     }
 
     S32 FUN_004cfdcd();                             // references it: the first loads the texture
-    void FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle, U32);
-    void FUN_004d016b(GEBitmap *bitmap, const GERectangle *rectangle, U32);
+    void FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle, U32 screen);
+    void FUN_004d016b(GEBitmap *bitmap, const GERectangle *rectangle, U32 screen);
     S32 FUN_004d031c();                             // drops a reference
 
     // the hot key that dbbuttons has for it, or NULL: that is what its ui_location is
@@ -62,7 +62,6 @@ private:
     volatile bool mIsLoading;                       // another thread is at it
 
     static std::vector<EEButtonObject *> DAT_008cfa50;
-    static Class_004cfb95 DAT_008cfa48;
 };
 
 ASSERT_SIZE(EEButtonObject, 0x3c);

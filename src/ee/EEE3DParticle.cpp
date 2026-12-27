@@ -32,6 +32,7 @@
 
 #define kTwoPi 6.2831855f
 
+UString EEE3DParticle::DAT_008d24d8("EEE3DParticle-Data");
 UMemoryPool<EEE3DParticle> EEE3DParticle::DAT_008d2498;
 
 EEE3DParticle::EEE3DParticle(U32 kind) : EEEffect3D(kind)

@@ -143,7 +143,7 @@ static void MakeSearch(Test &t)
     Replace(t, "FUN_00637f5a", (void *)IsBetween);
     Replace(t, "EEComplexUnit::FUN_005e8651", (void *)CantReach);
     Replace(t, "EEComplexUnit::FUN_005ec9bb", (void *)WasOutOfReach);
-    Replace(t, "Class_00917de0::FUN_004d5f2c", (void *)Damage);
+    Replace(t, "EEToHitTable::FUN_004d5f2c", (void *)Damage);
     sUnitTable.Copy("EEComplexUnit::vftable", 64);
     sUnitTable.Set(22, (void *)IsUnitGone);
     sClassTable.Copy("EEUnitClass::vftable", 80);

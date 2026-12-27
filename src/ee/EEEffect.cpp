@@ -395,7 +395,7 @@ float EEEffect::FUN_004f8dd9(const GE3DPoint &point, U32 fog)
     if (fog == 1) {
         DAT_00919794->GetFogAttributes(attributes, DAT_00919428);
 
-        const GETransformation &camera = EERenderObject::DAT_008d2768.GetCameraInverse();
+        const GETransformation &camera = DAT_008d2768.GetCameraInverse();
         // the way in front of the camera
         float distance = point.GetX() * camera.GetElement(1, 0) + point.GetY() * camera.GetElement(1, 1)
             + point.GetZ() * camera.GetElement(1, 2) + camera.GetElement(1, 3);
@@ -732,7 +732,7 @@ void FUN_0050fb71(const GE3DPoint &point, U32 fog, float &left)
         DAT_00919794->GetFogAttributes(attributes, screen);
         DAT_00919794->SetFog(0, screen);
 
-        const GETransformation &camera = EERenderObject::DAT_008d2768.GetCameraInverse();
+        const GETransformation &camera = DAT_008d2768.GetCameraInverse();
         // the way in front of the camera
         float distance = point.GetX() * camera.GetElement(1, 0) + point.GetY() * camera.GetElement(1, 1)
             + point.GetZ() * camera.GetElement(1, 2) + camera.GetElement(1, 3);

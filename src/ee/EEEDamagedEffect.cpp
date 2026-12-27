@@ -10,6 +10,8 @@
 #include "EEWorld.h"
 #include "ModelPoints.h"
 
+UString EEEDamagedEffect::DAT_008d25f8("EEEDamagedEffect-Data");
+
 EEEDamagedEffect::EEEDamagedEffect(EEUnit *unit, EEGraphicEffect *effect)
     : EEEffect2D(unit, effect, DAT_008d2668, kEffectDamaged, false)
 {

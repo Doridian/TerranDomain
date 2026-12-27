@@ -8,7 +8,7 @@
 #include "EmpireEarth.h"
 
 std::vector<EESoundObject *> EESoundObject::DAT_008d1f78;
-Class_004cfb95 EESoundObject::DAT_008d1f70;
+static Class_004cfb95 DAT_008d1f70;
 
 EESoundObject::EESoundObject()
     : mField_7c(0.0f)

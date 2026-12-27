@@ -17,7 +17,7 @@ static void PutCamera(Test &t)
     float away = t.OneIn(3) ? 25.0f : 0.0f;              // where it fades ahead
     camera.SetPosition(t.RandomFloat(-5.0f - away, 14.0f + away), t.RandomFloat(-5.0f - away, 14.0f + away),
                        t.RandomFloat(0.0f, 20.0f));
-    t.Find("EERenderObject::DAT_008d2768", viewports[0]);
+    t.Find("DAT_008d2768", viewports[0]);
     t.Find("DAT_00919470", viewports[1]);
     for (S32 i = 0; i < 2; i++) {
         viewports[i]->SetViewRectangle(GERectangle(0.0f, 0.0f, 480.0f, 640.0f));

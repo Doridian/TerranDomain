@@ -5,6 +5,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "EEE3DSmokeGenerator.h"
 
 const U32 kEffectDestructionSmoke = 30;             // the mKind of these (our name)
@@ -20,6 +21,9 @@ public:
 
 private:
     float mReach;                                  // 7c half of the building's width? within which they start (our name)
+
+    // the name of its data, used by none
+    static UString DAT_008d23c8;
 };
 
 ASSERT_SIZE(EEE3DDestructionSmoke, 0x80);

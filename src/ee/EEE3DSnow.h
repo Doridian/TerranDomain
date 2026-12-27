@@ -27,6 +27,13 @@ ASSERT_SIZE(EEE3DSnowFlake, 0x24);
 
 class EEE3DSnow : public EEE3DStorm {
 public:
+    struct DrawnFlake {                             // (the name is ours)
+        DrawnFlake(const GE3DPoint &location, float turn) : mLocation(location), mTurn(turn) {}
+
+        GE3DPoint mLocation;
+        float mTurn;
+    };
+
     EEE3DSnow(const std::vector<U2DPoint<S32> > &tiles, EEGraphicEffect *effect);
     EEE3DSnow();
     virtual ~EEE3DSnow() {}
@@ -43,13 +50,6 @@ public:
     virtual S32 FUN_004f082e();                     // the flakes' tick
 
 private:
-    struct DrawnFlake {                             // (the name is ours)
-        DrawnFlake(const GE3DPoint &location, float turn) : mLocation(location), mTurn(turn) {}
-
-        GE3DPoint mLocation;
-        float mTurn;
-    };
-
     std::vector<DrawnFlake> mDrawnFlakes;           // b0 as the last tick left them, for the graphics thread
     std::vector<EEE3DSnowFlake> mFlakes;            // c0
     U32 mMadeCount;                                 // d0 how many flakes there have been

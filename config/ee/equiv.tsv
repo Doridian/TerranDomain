@@ -570,6 +570,7 @@
 0060d759	EEUGBuildRepair::FUN_0060b931	tested	registers: the NULL is in eax in the original, in edx in ours
 0060d7a5	EEUGBuildRepair::FUN_0060d7a5	emulated	stack slots, and the order of the factors of the time that's left: the work's time first in the original, the part that's missing first in ours
 0060ea58	EEUGCastCalamity::FUN_0062871e	emulated	register choice: two variables are in each other's register
+0060eda9	EEUGExplore::FUN_0060eda9	emulated	stack slots of two locals, and whether a tile's area is the unit's: the original makes it a bool and tests that, ours jumps
 0060f76d	EEUGGather::FUN_006283f8	emulated	the end of the buildings tried is read before the result of find in ours, after it in the original; everything else is the same
 0060fe7e	EEUGGather::FUN_0060fe7e	tested	inlining: in the second loop the original calls vector's begin() for the tile's coordinates four times out of six, ours has all inline, and with it other stack slots; same calls and tests in the same order
 0061029e	EEUGGather::FUN_0061029e	emulated	the time is read from memory after the kind of resource is compared in the original, before it in ours
@@ -644,7 +645,7 @@
 0062c443	FUN_0062c443	tested	which registers hold the square's corner and the vector
 0062c5c3	FUN_0062c5c3	emulated	the original calls the iterator's + for three of the five rows, ours is all inline
 0062c697	FUN_0062c697	tested	the original keeps the result in a register and loads the unit again; ours the other way round
-0062c7c8	FUN_0062c7c8	tested	the test for the map's edge (00492878) is inline in ours
+0062c7c8	FUN_0062c7c8	tested	registers: the tile is in one and the result on the stack in the original, the other way round in ours
 0062c8a6	FUN_0062c8a6	tested	inlining: the original calls the iterator's operator+ in the loop, ours reads the vector
 00465185	EECPBuildManager::FUN_00465185	tested	the product of the two reaches is fld, fld, fmulp in the original and fld, fmul with memory in ours; the rest is the same
 0046569c	EECPBuildManager::FUN_0046569c	emulated	scheduling: the push of the unit's class number and the load of the unit manager are the other way round before one call
@@ -659,7 +660,7 @@
 0048ee84	EECPUnitManager::FUN_0048ee84	tested	registers and inlining: the original calls vector's operator[] where ours calls begin() and adds; same tests and other calls in the same order
 0048f18f	EECPUnitManager::FUN_0048f18f	tested	stack slots and registers; the same calls in the same order
 0048f3a6	EECPUnitManager::FUN_0048f3a6	tested	the original works out an address that it doesn't use
-0048f463	EECPUnitManager::FUN_0048f463	tested	inlining: the original calls the test for the map's edge (00492878), the one for a unit's area (00492948) and U2DPoint's constructor, ours has them inline; other registers and stack slots with it
+0048f463	EECPUnitManager::FUN_0048f463	tested	stack slots and registers: the first tile and the list of citizens lie elsewhere
 0048fb70	EECPUnitManager::FUN_0048fb70	tested	stack slots: two of the arguments' places are used the other way round for the counters
 0049014f	EECPUnitManager::FUN_0049014f	tested	inlining: the original calls begin(), operator== and the map's operator[] and destructor in places where ours has them inline, and the other way round; stack slots and registers with it
 004905df	EECPUnitManager::FUN_004905df	tested	scheduling and registers where the two tiles are copied; the rest is the same

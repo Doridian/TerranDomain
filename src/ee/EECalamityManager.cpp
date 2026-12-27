@@ -41,6 +41,18 @@ static S32 FUN_004a92a4(std::vector<EECalamity *> &items)
     return count;
 }
 
+// The same for the classes
+static S32 FUN_004a940a(std::vector<EECalamityClass *> &items)
+{
+    S32 count = 0;
+    for (std::vector<EECalamityClass *>::iterator item = items.begin(); item != items.end(); ++item) {
+        delete *item;
+        count++;
+    }
+    items.clear();
+    return count;
+}
+
 EECalamityManager *EECalamityManager::Instance()
 {
     if (sInstance == NULL)
@@ -321,4 +333,13 @@ void EECalamityManager::FUN_004a91da(EEPlayer *player, const U32 &calamity)
         if (calamityClass != NULL)
             calamityClass->Slot34(player);
     }
+}
+
+void EECalamityManager::FUN_004a9195(bool isNormal)
+{
+    S32 theNumCalamityClasses = mClasses.size();
+
+    FUN_004a8aa4();
+    S32 theNumCalamityClassesDeleted = FUN_004a940a(mClasses);
+    EE_VERIFY(602, theNumCalamityClassesDeleted == theNumCalamityClasses);
 }

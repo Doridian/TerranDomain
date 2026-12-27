@@ -69,14 +69,14 @@ static GETexture **sEdgeTexture;
 
 static void FindGame(Test &t)
 {
-    t.Find("EERenderObject::DAT_008d2768", sViewport);
+    t.Find("DAT_008d2768", sViewport);
     t.Find("EERenderObject::DAT_008d2c78", sEffects);
     t.Find("EERenderObject::DAT_00912540", sLight);
     t.Find("EERenderObject::DAT_009128b0", sLines);
     t.Find("EERenderObject::DAT_008d2b90", sWave);
-    t.Find("EERenderObject::DAT_008d2a80", sHorizon);
-    t.Find("EEROTerrain::DAT_00912900", sEdges);
-    t.Find("EEROTerrain::DAT_00912910", sSkyColors);
+    t.Find("DAT_008d2a80", sHorizon);
+    t.Find("DAT_00912900", sEdges);
+    t.Find("DAT_00912910", sSkyColors);
     t.Find("EEROTerrain::DAT_00912c5c", sSky);
     t.Find("EEROTerrain::DAT_00912c60", sClouds);
     t.Find("gAreaEffectTexture", sEdgeTexture);

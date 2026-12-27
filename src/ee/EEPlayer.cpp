@@ -63,6 +63,23 @@ extern U32 DAT_0082c910;
 static const float DAT_0082d128 = 10000.0f;
 static const float DAT_0082d12c = 0.4f;
 
+UString EEPlayer::DAT_00919d18("EEPlayer-ClassObjectType");
+UString EEPlayer::DAT_00919d00("EEPlayer-UnitIsComplex");
+UString EEPlayer::DAT_00919cf0("EEPlayer-NumResources");
+UString EEPlayer::DAT_00919ce0("EEPlayer-Resource");
+UString EEPlayer::DAT_00919cd0("EEPlayer-PopLimit");
+UString EEPlayer::DAT_00919cc0("EEPlayer-PatrolGroups");
+UString EEPlayer::DAT_00919cb0("EEPlayer-HaveTechTree");
+UString EEPlayer::DAT_00919ca0("EEPlayer-DiplomaticStance");
+UString EEPlayer::DAT_00919c90("EEPlayer-Statistics");
+UString EEPlayer::DAT_00919c78("EEPlayer-PopulationCount");
+UString EEPlayer::DAT_00919c68("EEPlayer-EndOfGameCount");
+UString EEPlayer::DAT_00919c58("EEPlayer-ObserverMode");
+UString EEPlayer::DAT_00919c48("EEPlayer-Generic");
+UString EEPlayer::DAT_00919c38("EEPlayer-SharedLOSFlag");
+UString EEPlayer::DAT_00919c28("EEPlayer-SendChatMessage");
+UString EEPlayer::DAT_00919c18("EEPlayer-SendChatMessageType");
+
 // (our names)
 struct Dereferencer {
     void operator()(UReferenceCounter *item) const { item->Dereference(); }

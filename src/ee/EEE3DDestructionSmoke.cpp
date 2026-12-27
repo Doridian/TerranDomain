@@ -25,6 +25,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DDestructionSmoke::DAT_008d23c8("EEE3DDestructionSmoke");
+
 EEE3DDestructionSmoke::EEE3DDestructionSmoke(EEUnit *unit, EEGraphicEffect *effect)
     : EEE3DSmokeGenerator(unit->GetComplexUnit()->mModel.GetLocation().GetPosition(), effect, kEffectDestructionSmoke)
 {

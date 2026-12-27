@@ -417,6 +417,24 @@ public:
     bool mUnknownb47;                                               // b47
     bool mUnknownb48;                                               // b48
     bool mUnknownb49;                                               // b49
+
+    // names of what is saved, used by none
+    static UString DAT_00919d18;
+    static UString DAT_00919d00;
+    static UString DAT_00919cf0;
+    static UString DAT_00919ce0;
+    static UString DAT_00919cd0;
+    static UString DAT_00919cc0;
+    static UString DAT_00919cb0;
+    static UString DAT_00919ca0;
+    static UString DAT_00919c90;
+    static UString DAT_00919c78;
+    static UString DAT_00919c68;
+    static UString DAT_00919c58;
+    static UString DAT_00919c48;
+    static UString DAT_00919c38;
+    static UString DAT_00919c28;
+    static UString DAT_00919c18;
 };
 
 ASSERT_SIZE(EEPlayer, 0xb4c);

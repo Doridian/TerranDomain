@@ -23,6 +23,12 @@ struct AIUnitTargeting_008cfa28 {
     S32 mField_9c;
 };
 
+// The table's class, of which there is one that nobody uses (vtable 0082c928).
+class EEAIUnitTargetingTable {
+public:
+    virtual ~EEAIUnitTargetingTable() {}
+};
+
 S32 FUN_004cef72(FSFileSpec &file);             // reads the table
 void FUN_004cf0a9();                            // frees it
 

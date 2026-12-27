@@ -209,7 +209,7 @@ static void ReplaceOthers(Test &t)
     sGoalVirtuals[0x28 / 4] = (U32)GoalPlace;
     Replace(*(U32 *)0x0082327c, MeshHeight);    // the imported GETerrainMesh::GetMeshZ
     Replace(t, "EEMap::FUN_004c0201", GroundBelow);
-    Replace(0x004d5f2c, FamilyDamage);
+    Replace(t, "EEToHitTable::FUN_004d5f2c", FamilyDamage);
     Replace(t, "EEMap::FUN_0051200b", MiddleOfTile);
     Replace(t, "EEEffectManager::FUN_004fae07", NoteEffect);
     Replace(t, "EEEffectManager::FUN_004fb842", NoteEffectAt);

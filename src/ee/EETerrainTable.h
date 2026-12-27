@@ -77,7 +77,6 @@ public:
     S32 GetNameString() const { return mNameString; }
 
     static std::vector<EETerrainTable *> DAT_008d1fd8;
-    static Class_004cfb95 DAT_008d1fb8;
     static S32 DAT_008d1fd0;                        // the index of the first with a name; -1 without
 };
 

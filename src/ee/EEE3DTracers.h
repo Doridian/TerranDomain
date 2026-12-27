@@ -8,6 +8,7 @@
 #include "../common/Types.h"
 #include "../lle/GE3DLine.h"
 #include "../lle/GEColor.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 const U32 kEffectTracers = 33;                      // the mKind of these (our name)
@@ -40,6 +41,9 @@ protected:
     float mProgress;                                // a8 0 to 1, on its way
     float mDrawnProgress;                           // ac
     float mSpeed;                                   // b0
+
+    // the name of its data, used by none
+    static UString DAT_008d2588;
 };
 
 ASSERT_SIZE(EEE3DTracers, 0xb4);

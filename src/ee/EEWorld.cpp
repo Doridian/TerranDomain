@@ -1927,3 +1927,5 @@ void EEWorld::FUN_00531d18()
 {
     gPhysicsThread->FUN_005476c1();
 }
+
+UString DAT_009139a8("default");

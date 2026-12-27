@@ -108,6 +108,10 @@ typedef float Key20;
 typedef std::pair<const Key20, UWideString> Value20;
 typedef std::tree<Key20, Value20, std::less<Key20>, std::allocator<Value20> > Tree20;
 
+typedef UWideString Key21;
+typedef std::pair<const Key21, U32> Value21;
+typedef std::tree<Key21, Value21, std::less<Key21>, std::allocator<Value21> > Tree21;
+
 #include "TreeInstances.h"
 struct TreeInstances {
 #include "ObjectTreeInstances.inl"

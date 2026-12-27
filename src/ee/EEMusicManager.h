@@ -47,7 +47,6 @@ private:
     void FUN_005274a4();                        // the next piece
     void FUN_005276c5(U32 milliseconds);        // so much time has gone by
 
-
     URandomIntegers mRandom;                    // 4
     SEConductor *mConductor;                    // 14 (this and the rest: our names)
     TSThread *mThread;                          // 18
@@ -66,7 +65,6 @@ private:
     volatile U32 mUntilNext;                        // 4c milliseconds until the next piece
     U32 mNextMood;                              // 50
 
-    static UString DAT_009133c8;                // the thread's name
     static float DAT_009133dc;                  // how much louder in a second
     static U32 DAT_009133d8;                    // and how long a step takes, in milliseconds
 };

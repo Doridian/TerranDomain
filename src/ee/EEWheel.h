@@ -21,8 +21,6 @@ public:
     static bool FUN_0062890f(GEModel *model);       // whether a part of a model is a wheel, by its name
     void FUN_00628935(EEComplexUnit *unit);         // turns it as far as the unit has gone
 
-    static const UString sWheel;
-
     GEModel *mModel;                    // 4
     float mRadius;                      // 8
     float mAngle;                       // c

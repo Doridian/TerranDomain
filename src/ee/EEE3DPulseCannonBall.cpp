@@ -25,6 +25,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DPulseCannonBall::DAT_008d2508("EEE3DPulseCannonBall-Data");
+
 EEE3DPulseCannonBall::EEE3DPulseCannonBall(EEUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect, U32 kind, S32)
     : EEEffect3D(unit, effect, kind, false)
 {

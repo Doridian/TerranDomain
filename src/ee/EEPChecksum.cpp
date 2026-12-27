@@ -4,9 +4,9 @@
 #include "../lle/FSFile.h"
 
 // Labels for a file that's text; nothing uses them any more, nor those of the other parts
-static UString DAT_009198b8("EEPChecksum-NumChecksums");
-static UString DAT_009198a0("EEPChecksum-Checksum");
-static UString DAT_00919890("EEPChecksum-VerboseMode");
+UString EEPChecksum::DAT_009198b8("EEPChecksum-NumChecksums");
+UString EEPChecksum::DAT_009198a0("EEPChecksum-Checksum");
+UString EEPChecksum::DAT_00919890("EEPChecksum-VerboseMode");
 
 EEPChecksum::EEPChecksum(bool verbose) : ESChecksum(verbose), FSPersistent(1)
 {

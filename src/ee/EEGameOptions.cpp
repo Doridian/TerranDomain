@@ -6,6 +6,7 @@
 #include "../lle/TSScheduler.h"
 #include "EEGameVariant.h"
 #include "EEStartingResources.h"
+#include "EEUIManager.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "RandomMapFiles.h"
@@ -16,7 +17,7 @@
 
 const S32 kEpochCount = 14;
 
-EEPlayerOptions EEGameOptions::DAT_00913390;
+static EEPlayerOptions DAT_00913390;    // the defaults
 
 EEPlayerOptions::EEPlayerOptions()
 {
@@ -465,5 +466,14 @@ S32 EEGameOptions::FUN_00525538(FSFile &file) const
         result = file.Write(mField_409);
     if (result == keseOK)
         result = mField_3bc.Save(file);
+    return result;
+}
+
+bool EEGameOptions::FUN_00524ebb() const
+{
+    bool result = false;
+
+    if (!gUIManager->mUnknown13c && !mField_409)
+        result = true;
     return result;
 }

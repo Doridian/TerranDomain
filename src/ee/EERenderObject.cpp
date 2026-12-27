@@ -57,27 +57,40 @@ const float kTopPart = 0.5f;                        // of the view: what is high
 const float kOpaque = 1.0f;
 const float kCloakedOpacity = 0.6f;                 // of an enemy that one sees through
 
+std::vector<RenderLine> EERenderObject::DAT_009128b0;
+UWideString EERenderObject::DAT_00912890;
+
 // (our name)
 inline bool IsVisible(const GEPhysicalModel &model, const GEViewport &viewport, bool isOrthographic)
 {
     return model.Intersects(viewport, isOrthographic);
 }
 
-RenderLists EERenderObject::DAT_008d2cb8;
-EEEffect::List EERenderObject::DAT_008d2c78[kEffectListCount];
+EEUnitPicker EEUnitPicker::DAT_009125d8(1536);      // as many units
 RenderLight EERenderObject::DAT_00912540;
-GEViewport EERenderObject::DAT_008d2768;
-GELight EERenderObject::DAT_008d29f8;
+RenderLists EERenderObject::DAT_008d2cb8;
+
+// (our name)
+inline void PlaceAt(GETransformation &place, S32 x, S32 y, float half)
+{
+    place.SetX(x + half);
+    place.SetY(y + half);
+}
+
+EEEffect::List EERenderObject::DAT_008d2c78[kEffectListCount];
+GEColor DAT_008d2ba8[kTimesOfDay];
+GEColor DAT_008d2b98;
+GEVector DAT_008d2aa0[3];
+std::vector<U32> DAT_008d2a90;
+GEColor DAT_008d2a80;
+GEVector DAT_008d2a70;
+static GELight DAT_008d29f8;    // the sun
+GEViewport DAT_008d2768;
 U32 EERenderObject::DAT_008d29f0;
-GEVector EERenderObject::DAT_008d2a70;
-GEColor EERenderObject::DAT_008d2a80;
-GEVector EERenderObject::DAT_008d2aa0[3];
 float EERenderObject::DAT_008d2ac4[kTimesOfDay];
 float EERenderObject::DAT_008d2b08[kTimesOfDay];
 float EERenderObject::DAT_008d2b4c[kTimesOfDay];
 float EERenderObject::DAT_008d2b90;
-GEColor EERenderObject::DAT_008d2b98;
-GEColor EERenderObject::DAT_008d2ba8[kTimesOfDay];
 float EERenderObject::DAT_008a7f68 = 1.0f;
 float EERenderObject::DAT_008a7f6c = 1.0f;
 U32 EERenderObject::DAT_009128d4;
@@ -92,15 +105,12 @@ bool EERenderObject::DAT_009128ec;
 bool EERenderObject::DAT_009128c8;
 GEBitmap *EERenderObject::DAT_009128c4;
 float EERenderObject::DAT_009128c0 = kOpaque - kCloakedOpacity;
-std::vector<U32> EERenderObject::DAT_008d2a90;
 RenderUnit *EERenderObject::DAT_009128a4;
-UWideString EERenderObject::DAT_00912890;
 U32 EERenderObject::DAT_009128d0;
 U32 EERenderObject::DAT_009128e8;
 U32 EERenderObject::DAT_009128f0;
 U32 EERenderObject::DAT_009128f4;
 U32 EERenderObject::DAT_009128f8;
-std::vector<RenderLine> EERenderObject::DAT_009128b0;
 
 EERenderObject::EERenderObject()
 {
@@ -1472,13 +1482,6 @@ void EERenderObject::FUN_0050448b(U32 milliseconds)
         DAT_009128d8 = FLT_MAX;
     else
         DAT_009128d8 = 1.0f / milliseconds;
-}
-
-// (our name)
-inline void PlaceAt(GETransformation &place, S32 x, S32 y, float half)
-{
-    place.SetX(x + half);
-    place.SetY(y + half);
 }
 
 bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)

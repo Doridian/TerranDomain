@@ -672,3 +672,13 @@ void FUN_005f5224(const GE2DPoint &mouse, S32 &direction)
     }
     EEWorld::DAT_00918300.mUnknownb18->Leave();
 }
+
+EEGraphicObject *EEGhostUnit::FUN_00506208() const
+{
+    return mPlayer->mUpgrades[mClass->GetIndex()]->mGraphic;
+}
+
+float EEGhostUnit::FUN_00506227() const
+{
+    return mPlayer->mUpgrades[mClass->GetIndex()]->mField_e8;
+}

@@ -11,7 +11,7 @@
 #include "EmpireEarth.h"
 #include "EEPhysics.h"
 
-static const UString DAT_00919d30("EEPlayerStatistics-");
+const UString EEPlayerStatistics::DAT_00919d30("EEPlayerStatistics-");
 
 EEPlayerStatisticValue &EEPlayerStatisticValue::operator=(const EEPlayerStatisticValue &other)
 {
@@ -247,4 +247,43 @@ void EEPlayerStatistics::FUN_0055e022()
             mStatistics[12] = kept;
         }
     }
+}
+
+void Class_00532ba5::FUN_0055e1a4()
+{
+    mUnknown318 = GEColor(1.0f, 1.0f, 1.0f);
+    mUnknown361 = false;
+    mUnknown362 = false;
+    mUnknown304 = "";
+    mUnknown364 = "";
+    mUnknown360 = -1;
+    mUnknown324 = 0;
+    mUnknown34c = 0;
+    mUnknown350 = 0;
+    mUnknown354 = 0;
+    mUnknown358 = 0;
+    mUnknown35c = 0;
+    mUnknown32c = 0;
+    mUnknown328 = 0;
+    for (U32 i = 0; i < 7; i++)
+        mUnknown330[i] = 0;
+    mStatistics.FUN_0055dde0();
+}
+
+void Class_00532be4::FUN_0055e261()
+{
+    mUnknown24 = 0;
+    mUnknown28 = 0;
+    mUnknown30 = 0;
+    mUnknown2c = 0;
+    mUnknown35 = false;
+    mUnknown34 = false;
+    mUnknown36 = false;
+    mUnknown37 = false;
+    mUnknown10.Clear();
+    mUnknown0.clear();
+}
+
+Class_00532be4::~Class_00532be4()
+{
 }

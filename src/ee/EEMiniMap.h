@@ -91,9 +91,10 @@ public:
     bool mUnknown12185;                                                     // 12185 whether it shows the event
 
 private:
-    static GEColor DAT_00913010;                                            // the light everywhere
-    static GEVector DAT_00913020;                                           // where the light is
 };
+
+// variables of EEMiniMap.cpp
+extern GEVector DAT_00913020;    // where the light is
 
 ASSERT_SIZE(EEMiniMap, 0x12188);
 

@@ -7,6 +7,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/GEColor.h"
+#include "../lle/UString.h"
 #include "EEEffect2D.h"
 
 const U32 kEffectSquareMarchingIcons = 15;          // the mKind of these (our names). Both kinds that are to
@@ -53,6 +54,13 @@ protected:
     U32 mCount;                                     // 94
     U32 mUnknown98;                                 // 98 0
     bool mIsShown;                                  // 9c
+
+    // names of what is saved, used by none
+    static UString DAT_008d21f8;
+    static UString DAT_008d21e0;
+    static UString DAT_008d21d0;
+    static UString DAT_008d21c0;
+    static UString DAT_008d21b0;
 };
 
 ASSERT_SIZE(EEE2DMarchingIcons, 0xa0);

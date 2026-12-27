@@ -7,6 +7,13 @@
 #include "EEGameOptions.h"
 #include "EEPlayer.h"
 
+UString Class_0052198c::DAT_009132e8("EECivilization-NumPurchasedUpgrades");
+UString Class_0052198c::DAT_009132d0("EECivilization-PurchasedUpgrade");
+UString Class_0052198c::DAT_009132c0("EECivilization-AvailablePoints");
+UString Class_0052198c::DAT_009132b0("EECivilization-MaxPoints");
+UString Class_0052198c::DAT_009132a0("EECivilization-CivBuilderLastVisited");
+UString Class_0052198c::DAT_00913290("EECivilization-IsDefaultCiv");
+
 Class_0052198c::Class_0052198c()
 {
     mName = "";

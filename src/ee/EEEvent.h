@@ -25,7 +25,7 @@ public:
     // Reads both files. The original has no return: what it returns is what the last
     // Read did.
     static S32 Create(FSFileSpec &events, FSFileSpec &effects);
-    static void FUN_005b9fe0();                     // deletes the effects and the events' lists
+    static void FUN_005b9fe0();                     // lets go of four graphics that there aren't
 
     static EEEvent *Get(S32 event)                  // NULL without; one too many pass
     {

@@ -9,6 +9,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/U2DPoint.h"
+#include "../lle/UString.h"
 #include "RTSUnit.h"
 
 #include <stdio.h>
@@ -111,6 +112,10 @@ public:
         };
         unsigned char mFlags;
     };
+
+    // names of what is saved, used by none
+    static UString DAT_00941828;
+    static UString DAT_00941810;
 };
 
 ASSERT_SIZE(EEUnit, 0x48);

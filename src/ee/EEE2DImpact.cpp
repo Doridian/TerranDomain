@@ -18,8 +18,8 @@
 #include "ModelPoints.h"
 
 UString EEE2DImpact::DAT_008d2130("EEE2DImpact-Data");
-GEColor EEE2DImpactBlood::DAT_008d2150(0.8f, 0.0f, 0.0f);
-GEColor EEE2DImpactBlood::DAT_008d2140(1.0f, 1.0f, 1.0f);
+static GEColor DAT_008d2150(0.8f, 0.0f, 0.0f);    // red
+static GEColor DAT_008d2140(1.0f, 1.0f, 1.0f);    // white
 
 EEE2DImpact::EEE2DImpact(EEUnit *unit, EEGraphicEffect *effect, U32 kind)
     : EEEffect2D(unit, effect, DAT_008d2668, kind, false), mAge(0.0f), mGraphic(NULL), mSound(NULL)

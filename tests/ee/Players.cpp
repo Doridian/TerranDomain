@@ -748,7 +748,7 @@ DIFFTEST(MessageCivUpgradesPurchased, "EEMCivUpgradesPurchased::Execute")
     void (EEMCivUpgradesPurchased::*execute)();
     t.Function(execute);
     sTest = &t;
-    Replace(0x00524ebb, IsOnce);
+    Replace(t, "EEGameOptions::FUN_00524ebb", IsOnce);
     Replace(t, "Class_0052198c::FUN_00521eb4", NoteName);
     Replace(t, "Class_0052198c::FUN_00521c9c", NoteCivilization);
     while (t.Case(2000)) {

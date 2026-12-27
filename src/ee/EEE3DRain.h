@@ -15,6 +15,24 @@ const U32 kEffectRain = 42;                         // the mKind of these (our n
 
 class EEE3DRain : public EEE3DStorm {
 public:
+    struct Drop {                                   // (the names are ours)
+        Drop(const GE3DPoint &location, float ground, float turn, bool isOnWater)
+            : mLocation(location), mGround(ground), mTurn(turn), mIsOnWater(isOnWater) {}
+
+        GE3DPoint mLocation;
+        float mGround;                              // where it ends
+        float mTurn;                                // in radians, but it isn't used
+        bool mIsOnWater;
+    };
+    struct DrawnDrop {
+        DrawnDrop(const GE3DPoint &location, float turn, bool isOnWater)
+            : mLocation(location), mTurn(turn), mIsOnWater(isOnWater) {}
+
+        GE3DPoint mLocation;
+        float mTurn;
+        bool mIsOnWater;
+    };
+
     EEE3DRain(const std::vector<U2DPoint<S32> > &tiles, EEGraphicEffect *effect);
     EEE3DRain();
     virtual ~EEE3DRain();
@@ -34,24 +52,6 @@ public:
     virtual S32 FUN_004ee541();                     // the sounds' tick
 
 private:
-    struct Drop {                                   // (the names are ours)
-        Drop(const GE3DPoint &location, float ground, float turn, bool isOnWater)
-            : mLocation(location), mGround(ground), mTurn(turn), mIsOnWater(isOnWater) {}
-
-        GE3DPoint mLocation;
-        float mGround;                              // where it ends
-        float mTurn;                                // in radians, but it isn't used
-        bool mIsOnWater;
-    };
-    struct DrawnDrop {
-        DrawnDrop(const GE3DPoint &location, float turn, bool isOnWater)
-            : mLocation(location), mTurn(turn), mIsOnWater(isOnWater) {}
-
-        GE3DPoint mLocation;
-        float mTurn;
-        bool mIsOnWater;
-    };
-
     void FUN_004eefea();                            // stops the rain's sound
     void FUN_004ef00f();                            // and the thunder's
     void FUN_004ef034();                            // lets go of the one

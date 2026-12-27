@@ -9,10 +9,10 @@
 
 class EETerrainColorTable {
 public:
-    EETerrainColorTable() {}
+    EETerrainColorTable();
     virtual ~EETerrainColorTable() {}
 
-    static S32 Create();                            // from the terrains' textures
+    static S32 Create();                            // from a picture's 16 by 16 pixels
     static void DeleteAll();
     static U32 FUN_00513bac() { return DAT_008d1fa8.size(); }
     static EETerrainColorTable *FUN_00513bc4(U32 index)

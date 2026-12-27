@@ -2,12 +2,18 @@
 
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
+#include "../lle/GEBitmap.h"
+#include "../lle/GERasterizer.h"
+#include "../lle/GERectangle.h"
+#include "../lle/GESurface.h"
 #include "../lle/GETexture.h"
+#include "../lle/GETextureManager.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
+#include "EmpireEarth.h"
 
 std::vector<EEButtonObject *> EEButtonObject::DAT_008cfa50;
-Class_004cfb95 EEButtonObject::DAT_008cfa48;
+static Class_004cfb95 DAT_008cfa48;
 
 EEButtonObject::EEButtonObject()
     : mTexture(NULL), mLeft(0.0f), mTop(0.0f), mReferenceCount(0)
@@ -96,6 +102,107 @@ S32 EEButtonObject::FUN_004cfdcd()
     return result;
 }
 
+S32 EEButtonObject::FUN_004cfe6b()
+{
+    GETextureDescription description;
+    S32 result = keseOK;
+
+    description.mPixelDepth = DAT_00919434;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mHasAlpha = true;
+    description.mCreateMIPMaps = false;
+    if (DAT_00919794->GetPrimarySurface(DAT_00919428)->GetWidth() > 800)
+        description.mMipLevelsToDrop = 0;
+    else
+        description.mMipLevelsToDrop = 1;
+    description.mHasAlpha = mIndex < 50;
+    mTexture = gTextureManager->LoadTexture(mFile, description);
+    if (mTexture != NULL) {
+        mTexture->Reference();
+        mTexture->SetStageMinFilterMode(kFilterPoint, kAllStages);
+        mTexture->SetStageMagFilterMode(kFilterPoint, kAllStages);
+        mTexture->SetStageMipFilterMode(kFilterPoint, kAllStages);
+        mTexture->SetStageMipMapBias(0.0f, kAllStages);
+        mLeft = (float)(mField_d4 * 41) / (float)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
+        mTop = (float)(mField_d0 * 41) / (float)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
+    } else {
+        result = kErrorNotFound;
+    }
+    return result;
+}
+
+void EEButtonObject::FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle, U32 screen)
+{
+    GETextureCoordinate leftTop;
+    GETextureCoordinate rightTop;
+    GETextureCoordinate leftBottom;
+    GETextureCoordinate rightBottom;
+    float width = (float)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
+    float height = (float)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
+    float right;
+    float bottom;
+
+    if (mTexture != NULL) {
+        bitmap->SetTexture(mTexture, screen);
+        if (width >= 256.0f) {
+            right = 40.0f / width;
+            bottom = 40.0f / height;
+        } else {
+            right = (float)(mTexture->GetWidth() - 1) / (float)mTexture->GetWidth();
+            bottom = (float)(mTexture->GetHeight() - 1) / (float)mTexture->GetHeight();
+        }
+        float half = 1.0f / (float)mTexture->GetWidth();
+
+        leftTop.SetU(half + mLeft);
+        leftTop.SetV(half + mTop);
+        rightBottom.SetU(half + mLeft + right);
+        rightBottom.SetV(half + mTop + bottom);
+        rightTop.SetU(rightBottom.GetU());
+        rightTop.SetV(leftTop.GetV());
+        leftBottom.SetU(leftTop.GetU());
+        leftBottom.SetV(rightBottom.GetV());
+        bitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
+        bitmap->SetXYScale((rectangle->GetWidth() + 1.0f) / (float)mTexture->GetWidth(),
+                           (rectangle->GetHeight() + 1.0f) / (float)mTexture->GetHeight());
+    }
+}
+
+void EEButtonObject::FUN_004d016b(GEBitmap *bitmap, const GERectangle *rectangle, U32 screen)
+{
+    GETextureCoordinate leftTop;
+    GETextureCoordinate rightTop;
+    GETextureCoordinate leftBottom;
+    GETextureCoordinate rightBottom;
+    float width = (float)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
+    float height = (float)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
+    float right;
+    float bottom;
+
+    bitmap->SetTexture(mTexture, screen);
+    if (width >= 256.0f) {
+        right = 40.0f / width;
+        bottom = 40.0f / height;
+    } else {
+        right = (float)(mTexture->GetWidth() - 1) / (float)mTexture->GetWidth();
+        bottom = (float)(mTexture->GetHeight() - 1) / (float)mTexture->GetHeight();
+    }
+    leftTop.SetU(mLeft);
+    leftTop.SetV(mTop);
+    rightBottom.SetU(right + mLeft);
+    rightBottom.SetV(bottom + mTop);
+    rightTop.SetU(rightBottom.GetU());
+    rightTop.SetV(leftTop.GetV());
+    leftBottom.SetU(leftTop.GetU());
+    leftBottom.SetV(rightBottom.GetV());
+    bitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
+    bitmap->SetXYScale((rectangle->GetWidth() + 1.0f) / (float)mTexture->GetWidth(),
+                       (rectangle->GetHeight() + 1.0f) / (float)mTexture->GetHeight());
+}
+
 S32 EEButtonObject::FUN_004d031c()
 {
     while (mIsLoading == true)
@@ -110,4 +217,37 @@ S32 EEButtonObject::FUN_004d031c()
     }
     DAT_008cfa48.Leave();
     return keseOK;
+}
+
+S32 EEButtonObject::FUN_004d036e()
+{
+    GETextureDescription description;
+
+    description.mPixelDepth = 16;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mHasAlpha = true;
+    description.mCreateMIPMaps = true;
+    S32 result = keseOK;
+
+    DAT_008cfa48.Enter();
+    description.mPixelDepth = DAT_00919434;
+    description.mCreateMIPMaps = false;
+    if (DAT_00919794->GetPrimarySurface(DAT_00919428)->GetWidth() > 800)
+        description.mMipLevelsToDrop = 0;
+    else
+        description.mMipLevelsToDrop = 0;
+    for (U32 i = 0; i < DAT_008cfa50.size() && result == keseOK; i++) {
+        EEButtonObject *button = DAT_008cfa50[i];
+
+        if (button != NULL && button->mReferenceCount > 0) {
+            description.mHasAlpha = button->mIndex < 50;
+            result = gTextureManager->ReloadTexture(button->mFile, description);
+        }
+    }
+    DAT_008cfa48.Leave();
+    return result;
 }

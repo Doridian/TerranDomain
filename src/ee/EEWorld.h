@@ -91,6 +91,8 @@ public:
     U32 mUnknown50;                                             // 50 saved and loaded, but never set
     S32 mInterval;                                              // 54 milliseconds
     bool mIsOn;                                                 // 58
+
+    static UString DAT_00913368;                    // the name of its data, used by none
 };
 
 ASSERT_SIZE(EEEnvironmentManager, 0x5c);

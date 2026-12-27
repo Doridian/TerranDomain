@@ -27,7 +27,7 @@
 #define kPerScreenWidth (1.0f / 800.0f)
 #define kPerScreenHeight (1.0f / 600.0f)
 
-static GERectangle DAT_009432d0;                        // where the map is on its picture: what can be clicked
+GERectangle EEUIMiniMap::DAT_009432d0;                        // where the map is on its picture: what can be clicked
 static GEColor DAT_009432c0(1.0f, 0.0f, 0.0f);
 static GEColor DAT_009432b0(1.0f, 1.0f, 1.0f);
 

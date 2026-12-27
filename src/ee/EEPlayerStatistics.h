@@ -4,6 +4,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "../lle/UWideString.h"
 
 #include <vector>
@@ -80,6 +81,9 @@ public:
     UWideString mName;                          // 4  the player's
     EEPlayerStatistic mStatistics[kStatisticCount];         // 18
     U32 mUnknown300;                            // 300
+
+    // the name of what is saved
+    static const UString DAT_00919d30;
 };
 
 ASSERT_SIZE(EEPlayerStatistics, 0x304);

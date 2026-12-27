@@ -434,7 +434,7 @@ DIFFTEST(PanelsDepth, "EEROUserInterface::FUN_005067d4")
     bool *isPanelShown;
     static Made<EEROUserInterface> object;
     t.Function(clear);
-    t.Find("EERenderObject::DAT_008d2768", viewport);
+    t.Find("DAT_008d2768", viewport);
     t.Find("EEROUserInterface::DAT_00912ff0", isPanelShown);
     SetUp(t);
     while (t.Case(10000)) {

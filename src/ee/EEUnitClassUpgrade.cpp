@@ -15,8 +15,8 @@
 static U32 DAT_009424b8;               // which of the two is next: one after the other, whoever asks
 static U32 DAT_009424bc;
 
-Class_004cfb95 EEUnitClassUpgrade::DAT_009424b4;
-Class_004cfb95 EEUnitClassUpgrade::DAT_009424b0;
+static Class_004cfb95 DAT_009424b4;
+static Class_004cfb95 DAT_009424b0;
 
 EEUnitClassUpgrade::EEUnitClassUpgrade(EEUnitClass *unitClass)
 {

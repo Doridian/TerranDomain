@@ -1003,7 +1003,7 @@ void RTSPhysics::FUN_0053a115()
 
 void EEDataPreLoading::FUN_0053a139()
 {
-    mThread->Post(0x401, NULL, NULL, true);
+    mThread->Post(kPreLoadQuit, NULL, NULL, true);
     mThreadDone->Wait(INFINITE);
 }
 

@@ -4,6 +4,9 @@
 #include "../lle/FSFileSpec.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
+#include "EEPlayer.h"
+#include "EEUnitClass.h"
+#include "EEWorld.h"
 
 float **DAT_008d200c;
 float **DAT_008d2008;
@@ -144,4 +147,43 @@ void FUN_004d6699()
     DAT_008d2010 = NULL;
     DAT_008d2018 = 0;
     DAT_008d2014 = 0;
+}
+
+static const float kNoShare = 0.0f;
+
+float EEToHitTable::FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32 otherPlayer)
+{
+    S32 targetFamily = target->mFamily;
+    float share = 0.0f;
+
+    if (target->FUN_00605664()) {
+        EEPlayer *first = EEWorld::DAT_00918300.GetPlayer(player);
+        EEPlayer *second = EEWorld::DAT_00918300.GetPlayer(otherPlayer);
+
+        if (first == NULL || second == NULL)
+            return kNoShare;
+        S32 difficulty = EEWorld::DAT_00918300.mOptions.mDifficultyLevel;
+        bool isPerson = first->Slot74() && player != 0;
+        bool isOtherPerson = second->Slot74() && otherPlayer != 0;
+
+        if (difficulty == 1) {
+            share = DAT_008d200c[targetFamily][family];
+        } else if (!isPerson && !isOtherPerson) {
+            share = DAT_008d200c[targetFamily][family];
+        } else if (isPerson && !isOtherPerson) {
+            // people do more damage to the computer in an easy game, and less in a hard one
+            if (difficulty == 0)
+                share = DAT_008d2010[targetFamily][family];
+            else
+                share = DAT_008d2008[targetFamily][family];
+        } else if (!isPerson && isOtherPerson) {
+            if (difficulty == 0)
+                share = DAT_008d2008[targetFamily][family];
+            else
+                share = DAT_008d2010[targetFamily][family];
+        } else {
+            share = DAT_008d200c[targetFamily][family];
+        }
+    }
+    return share;
 }

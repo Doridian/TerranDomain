@@ -7,6 +7,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/GEVector.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 class GE3DLine;
@@ -44,6 +45,9 @@ private:
     float mTime;                                    // 88 since it began, in ms
     float mUntilNext;                               // 8c until it throws again
     bool mIsNew;                                    // 90 its sound has not begun
+
+    // the name of its data, used by none
+    static UString DAT_008d24f0;
 };
 
 ASSERT_SIZE(EEE3DParticleEmitter, 0x94);

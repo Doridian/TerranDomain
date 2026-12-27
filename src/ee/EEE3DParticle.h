@@ -55,6 +55,7 @@ private:
     float mDuration;                                // ac in ms
     bool mHasMoved;                                 // b0 mTransformation isn't at mDrawnLocation yet
 
+    static UString DAT_008d24d8;                    // used by none
     static UMemoryPool<EEE3DParticle> DAT_008d2498;
 };
 

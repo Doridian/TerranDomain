@@ -1096,7 +1096,7 @@ DIFFTEST(BuildingLets, "EEUCBuilding::FUN_0060147b")
     Watch(t, "EEComplexUnit::FUN_005f0755", "u:v");
     Watch(t, "EEComplexUnit::FUN_005efc7c", ":n");
     Watch(t, "EEComplexUnit::FUN_005efc8e", ":v");
-    Watch(0x4d4ec4, "mount", "imL:v");
+    Watch(t, "ModelPoint_004d4d8e::FUN_004d4ec4", "imL:v");
     Watch(t, "EEAirTrafficControl::FUN_00542b1e", "u:v");
     while (t.Case(5000)) {
         S32 i;

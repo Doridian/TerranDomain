@@ -53,6 +53,9 @@ private:
     static GEBitmap *DAT_009432e0;              // the ground
     static GEBitmap *DAT_009432e4;              // the units and the fog, half as large
     static GEBitmap *DAT_009432e8;              // the flare
+
+    // the name of what is saved
+    static GERectangle DAT_009432d0;
 };
 
 ASSERT_SIZE(EEUIMiniMap, 0xe4);

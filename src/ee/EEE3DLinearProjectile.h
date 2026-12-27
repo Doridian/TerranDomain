@@ -7,6 +7,7 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/GE3DLine.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 #include <vector>
@@ -41,6 +42,9 @@ private:
     float mDrawnProgress;                           // c0
     float mSpeed;                                   // c4 in shares of the way for each ms
     S32 mOrbitalCount;                              // c8
+
+    // the name of its data, used by none
+    static UString DAT_008d2470;
 };
 
 ASSERT_SIZE(EEE3DLinearProjectile, 0xcc);

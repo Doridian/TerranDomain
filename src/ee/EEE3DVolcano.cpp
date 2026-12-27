@@ -33,6 +33,8 @@ static inline float Clamp(float value) { return value >= 1.0f ? 1.0f : value <= 
 
 const S32 kStepsPerTile = 3;                        // a tile of the ground is nine squares of the model
 
+UString EEE3DVolcano::DAT_008d25c8("EEE3DVolcano-Data");
+
 EEE3DVolcano::EEE3DVolcano(GE3DPoint location, EEGraphicEffect *effect) : EEEffect3D(NULL, effect, kEffectVolcano, false)
 {
     mArea = GERectangle(location.GetX() - 3.0f, location.GetY() + 3.0f, location.GetX() + 3.0f, location.GetY() - 3.0f);
@@ -441,8 +443,8 @@ S32 EEE3DVolcano::Slot10()
         DAT_00919794->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
     else
         DAT_00919794->SetAlphaTestingRefValue(0.0f, screen);
-    EERenderObject::DAT_008d2768.SetDepthRange(0.0f, 1.0f);
-    DAT_00919794->SetViewport(EERenderObject::DAT_008d2768, screen);
+    DAT_008d2768.SetDepthRange(0.0f, 1.0f);
+    DAT_00919794->SetViewport(DAT_008d2768, screen);
     DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetShadingColorSource(kShadingColorVertex, screen);
@@ -451,8 +453,8 @@ S32 EEE3DVolcano::Slot10()
     bool isOrthographic = DAT_00919461;
     S32 result = DAT_00919794->Draw(mModel, screen, 1.0f, isOrthographic);
 
-    EERenderObject::DAT_008d2768.SetDepthRange(0.0f, 0.0f);
-    DAT_00919794->SetViewport(EERenderObject::DAT_008d2768, screen);
+    DAT_008d2768.SetDepthRange(0.0f, 0.0f);
+    DAT_00919794->SetViewport(DAT_008d2768, screen);
     DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
     return result;
 }

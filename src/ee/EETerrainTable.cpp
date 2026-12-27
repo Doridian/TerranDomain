@@ -4,18 +4,23 @@
 #include "../lle/FSFileSpec.h"
 #include "../lle/GETerrainMesh.h"
 #include "../lle/GETexture.h"
+#include "../lle/GETextureManager.h"
 #include "../lle/GETextureSet.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
 #include "EEButtonObject.h"
+#include "EECliffTerrainTable.h"
 #include "EEUnitClass.h"
+#include "EmpireEarth.h"
 
 #include <string.h>
 #include <windows.h>
 
 std::vector<EETerrainTable *> EETerrainTable::DAT_008d1fd8;
-Class_004cfb95 EETerrainTable::DAT_008d1fb8;
+std::vector<EECliffTerrainTable *> EECliffTerrainTable::DAT_008d1fc0;
+static Class_004cfb95 DAT_008d1fb8;
 S32 EETerrainTable::DAT_008d1fd0;
+U32 EECliffTerrainTable::DAT_008d1fe8;
 
 EETerrainTable::EETerrainTable()
 {
@@ -149,6 +154,34 @@ void EETerrainTable::FUN_004d579a(GETerrainMesh &mesh)
     DAT_008d1fb8.Leave();
 }
 
+GETexture *EETerrainTable::FUN_004d586f(UString &name)
+{
+    GETextureDescription description;
+
+    description.mPixelDepth = DAT_00919434;
+    description.mMipLevelsToDrop = DAT_00919430;
+    description.mHasAlpha = mField_85;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mCreateMIPMaps = true;
+    GETexture *texture = gTextureManager->LoadTexture(name, description);
+    texture->Reference();
+    texture->SetFrame(0);
+    texture->SetStageAlphaMode(kStageModulate, kAllStages);
+    texture->SetStageColorMode(kStageModulate, kAllStages);
+    texture->SetStageMinFilterMode(kFilterLinear, kAllStages);
+    texture->SetStageMagFilterMode(kFilterLinear, kAllStages);
+    texture->SetStageMipMapBias(-1.0f, kAllStages);
+    texture->SetStageTextureAddressingMode(kAddressingClamp, kAllStages);
+    if (DAT_00919459)
+        texture->SetStageMipFilterMode(kFilterBest, kAllStages);
+    else
+        texture->SetStageMipFilterMode(kFilterLinear, kAllStages);
+    return texture;
+}
+
 void EETerrainTable::FUN_004d5934()
 {
     UString name;
@@ -235,4 +268,53 @@ void EETerrainTable::FUN_004d5b81()
             }
         }
     }
+}
+
+EECliffTerrainTable::EECliffTerrainTable()
+    : mField_6c(0), mField_70(0), mField_74(0), mField_78(false)
+{
+}
+
+S32 EECliffTerrainTable::Create(FSFileSpec &file)
+{
+    U32 count = 0;
+    U32 read = 0;
+    S32 result;
+
+    file.Open(kfsaRead);
+    bool found = false;
+    result = file.Read(count);
+    if (result == keseOK) {
+        DAT_008d1fc0.resize(count);
+        for (U32 i = 0; i < count; i++) {
+            DbCliffTerrainRow row;
+            EECliffTerrainTable *table;
+            result = DbReadRow(file, row, read);
+            if (row.index >= 0) {
+                table = new EECliffTerrainTable;
+                table->mName = row.name;
+                table->mField_6c = row.field_6c;
+                table->mField_70 = row.field_70;
+                table->mField_78 = row.field_78;
+                table->mField_74 = row.field_74;
+                if (!found) {
+                    DAT_008d1fe8 = i;
+                    found = true;
+                }
+            } else {
+                table = NULL;
+            }
+            DAT_008d1fc0[i] = table;
+        }
+    }
+    file.Close();
+    return result;
+}
+
+S32 EECliffTerrainTable::DeleteAll()
+{
+    for (U32 i = 0; i < DAT_008d1fc0.size(); i++)
+        delete DAT_008d1fc0[i];
+    DAT_008d1fc0.clear();
+    return keseOK;
 }

@@ -1,5 +1,6 @@
 #include "EEAmbientSoundManager.h"
 
+#include "../lle/ESCallerLog.h"
 #include "../lle/FSFile.h"
 #include "../lle/TMTimer.h"
 #include "DbRows.h"
@@ -20,6 +21,10 @@ enum { kUnitGoat = 326, kUnitEagle = 327 };
 const S32 kFamilyBomber = 20;
 
 const S32 kSearch = 12000;                          // how long after its time a dog's bark is given up, in ms
+
+// used by none
+static ESCallerLog DAT_00913180("UMCos EE-Level", true, 500000);
+static ESCallerLog DAT_00913150("UMSin EE-Level", true, 500000);
 
 EEAmbientSound::EEAmbientSound()
     : mSoundObject(NULL), mField_6c(0), mInstance(NULL), mChance(1.0f), mVolume(0.0f), mTarget(0.0f), mMaximum(0.0f),

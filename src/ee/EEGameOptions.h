@@ -100,7 +100,7 @@ public:
 
     void FUN_00524e1f(S32 &width, S32 &height) const;       // the map's, in tiles
     bool FUN_00524e74(UWideString &name) const;             // the campaign's? empty without one
-    bool FUN_00524ebb() const;                             // needs UIManager: not written yet
+    bool FUN_00524ebb() const;                              // not if what is loaded is for the editor
     void FUN_00524ed6();                                    // a scenario's defaults
     S32 FUN_0052501a(U32 major, U32 minor, FSFile &file);   // loads them
     void FUN_00525521();
@@ -141,7 +141,6 @@ public:
     bool mField_408;
     bool mField_409;
 
-    static EEPlayerOptions DAT_00913390;    // the defaults
     static EEGameOptions DAT_00917590;      // of the game that starts
     static EEGameOptions DAT_0091881c;      // the next game's
     static EEGameOptions DAT_00918eac;      // the last one's here, from the registry

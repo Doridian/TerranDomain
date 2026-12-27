@@ -6,6 +6,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "../lle/U2DPoint.h"
 #include "../lle/U2DRectangle.h"
 #include "../lle/UWideString.h"
@@ -85,6 +86,7 @@ public:
     bool mIsHeavy;                                  // 70
 
     static const U32 DAT_0082c75c;                  // no effect: 0
+    static UString DAT_00913380;                    // the name of its data, used by none
 };
 
 ASSERT_SIZE(EEEMStorm, 0x74);

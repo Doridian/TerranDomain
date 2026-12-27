@@ -38,7 +38,7 @@ const char kEffectPointNames[kDamageTrailCount][64] = {
 };
 
 std::vector<EEGraphicObject *> EEGraphicObject::DAT_008d1d68;
-Class_004cfb95 EEGraphicObject::DAT_008d1d50;
+static Class_004cfb95 DAT_008d1d50;
 EEGraphicObject *EEGraphicObject::DAT_008d1d54;
 EEGraphicObject *EEGraphicObject::DAT_008d1d58;
 EEGraphicObject *EEGraphicObject::DAT_008d1d5c;
@@ -878,4 +878,14 @@ S32 EEGraphicObject::FUN_004d343b()
     }
     DAT_008d1d50.Leave();
     return keseOK;
+}
+
+GEModel *EEGraphicObject::FUN_0062636d(U32 index) const
+{
+    return mTurrets[index]->mModel;
+}
+
+const GETransformation &EEGraphicObject::FUN_0062637f(U32 index) const
+{
+    return mTurrets[index]->mTransformation;
 }

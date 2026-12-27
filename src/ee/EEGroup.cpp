@@ -13,6 +13,9 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 
+UString EEGroup::DAT_00941478("EEGroup-NumSelectedUnitsStringID");
+UString EEGroup::DAT_00941460("EEGroup-UnitIDStringID");
+
 EEGroup::EEGroup(EEPlayer *player)
 {
     mPlayer = player;

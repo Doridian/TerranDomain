@@ -4,6 +4,10 @@
 #include "../lle/FSFile.h"
 #include "EEPlayer.h"
 
+UString RTSTile::DAT_009130d0("RTSTile-Elevation");
+UString RTSTile::DAT_009130b8("RTSTile-ModelIndex");
+UString RTSTile::DAT_009130a8("RTSTile-TerrainIndex");
+
 RTSTile::RTSTile(float height)
     : mHeight(height)
 {

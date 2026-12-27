@@ -133,7 +133,6 @@ public:
         return index < mData->mObjects.size() ? mData->mObjects[index] : mData->mField_104;
     }
 
-
     // the hot key that dbtechtree has for it, or NULL
     UIHotKey *FUN_00652668() const
     {
@@ -204,6 +203,9 @@ private:
     S32 mCurrentSOL;                                // "EpochsCurrentSOL": technologies with field_b5 researched in the last
     S32 mField_f8;
     bool mUnknown50;                                // mCurrentSOL counts
+
+    // the name of what is saved
+    static const UString DAT_00941018;
 };
 
 ASSERT_SIZE(EETechTreeEpoch, 0x54);
@@ -329,6 +331,16 @@ private:
     S32 mUnknown4f4;
     S32 mUnknown4f8;                                // the string of the epoch's name
     bool mUnknown4fc;
+
+    // the names of what is saved
+    static const UString DAT_00941000;
+    static const UString DAT_00940fe8;
+    static const UString DAT_00940fd8;
+    static const UString DAT_00940fc8;
+    static const UString DAT_00940fb8;
+    static const UString DAT_00940fa8;
+    static const UString DAT_00940f98;
+    static const UString DAT_00940f88;
 };
 
 ASSERT_SIZE(EETechTree, 0x500);

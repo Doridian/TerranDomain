@@ -76,8 +76,6 @@ public:
 
     static U32 Main(void *inThisPointer);
 
-    static UString DAT_00919c08;                    // the thread's data's name
-
     std::deque<NEMessage *> mServerMessageQueue;    // 4
     URandom mRandom;                                // 18
     U32 mUnknown28;                                 // 28

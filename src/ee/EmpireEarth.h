@@ -47,6 +47,7 @@ class UWideString;
 extern EEPhysics *gPhysicsThread;
 extern UString DAT_00913a68;            // of the scenario editor's
 extern UString DAT_00913aa8;            // its name
+extern UString DAT_00913a88;            // the name of the thread that loads ahead
 extern EEDataPreLoading *gDataPreLoadingThread;
 extern UString DAT_00913a98;            // the graphics thread's name
 extern UString DAT_00913a78;            // and the mouse pointer's
@@ -125,6 +126,7 @@ extern U32 DAT_00919868;                // the checksum of the executable, for t
 extern EEGraphics *gGraphicsThread;
 extern EEMusicManager *gMusicManager;
 extern GEViewport DAT_00919470;                // what the camera sees of the world
+extern S32 DAT_00919430;                       // how many of their largest levels are left out: 0 or 1
 extern U32 DAT_00919434;                       // how many bits textures have for a pixel
 extern GETextureManager *gTextureManager;
 extern GEModelManager *gModelManager;
@@ -208,6 +210,7 @@ extern UWideString DAT_00913b18;        // the third,
 extern UWideString DAT_00913b00;        // the fourth,
 extern UWideString DAT_00913ae8;        // one that no button starts,
 extern UWideString DAT_00913ad0;        // and the learning campaign
+void FUN_00534d67();                            // loads what the graphics need in a game
 void FUN_00663432();                            // leaves the game, as a server or a client
 void FUN_00534f42();                            // finds the data archive of the campaign again
 // logs a text, and with a checksum whether the world has the same

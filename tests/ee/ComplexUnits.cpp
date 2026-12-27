@@ -974,7 +974,7 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
     Replace(t, "EEPlayer::FUN_0055495e", NotePlayer);
     Replace(t, "EEPlayer::FUN_00554e1c", NotePlayer);
     Replace(t, "EEPlayer::FUN_0055542d", NoteTechnology);
-    Replace(0x004ceea3, NoteMedia);
+    Replace(t, "EEDataPreLoading::FUN_004ceea3", NoteMedia);
     while (t.Case(40000)) {
         S32 i;
         MakeWorld(t);

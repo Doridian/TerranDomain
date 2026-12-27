@@ -72,7 +72,7 @@ DIFFTEST(BlastHurts, "EEUnitClass::FUN_0061dae6")
     ReplaceBoth(t, 0x631a09, "EEUUGetIsUnitClassTargetable", (void *)IsTargetable);
     ReplaceBoth(t, 0x5ec289, "EEComplexUnit::FUN_005ec289", (void *)IsAffected);
     ReplaceBoth(t, 0x4fae07, "EEEffectManager::FUN_004fae07", (void *)StartEffect);
-    ReplaceBoth(t, 0x4d5f2c, "Class_00917de0::FUN_004d5f2c", (void *)Share);
+    ReplaceBoth(t, 0x4d5f2c, "EEToHitTable::FUN_004d5f2c", (void *)Share);
     ReplaceBoth(t, 0x61e500, "EEUnitClass::FUN_0061e500", (void *)HeightFactor);
     t.Find("DAT_008d2050", hits);
     EEWorld::DAT_00918300.mEffects = sEffects;

@@ -15,7 +15,7 @@
 
 #include <math.h>
 
-UString EEEffect2D::DAT_008d2678("EEEffect2D Data");
+UString EEEffect2D::DAT_008d2678("EEEffect2D-Data");
 
 EEEffect2D::~EEEffect2D()
 {

@@ -124,11 +124,11 @@ void FUN_0053c193(const GE3DPoint &location, GE3DPoint &result, float &depth)
     GE3DPoint onScreen(0.0f, 0.0f, 0.0f);
     float distance;
 
-    EERenderObject::DAT_008d2768.GetCameraInverse().Apply(location, inCamera);
+    DAT_008d2768.GetCameraInverse().Apply(location, inCamera);
     if (!DAT_00919461)
-        EERenderObject::DAT_008d2768.NormalizePerspectiveCameraPoint(inCamera, onScreen, distance);
+        DAT_008d2768.NormalizePerspectiveCameraPoint(inCamera, onScreen, distance);
     else
-        EERenderObject::DAT_008d2768.NormalizeOrthographicCameraPoint(inCamera, onScreen, distance);
+        DAT_008d2768.NormalizeOrthographicCameraPoint(inCamera, onScreen, distance);
 
     float scale = distance == 0.0f ? 1.0f : 1.0f / distance;
 

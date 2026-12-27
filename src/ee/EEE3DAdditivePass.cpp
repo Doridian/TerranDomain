@@ -25,6 +25,8 @@
 #include "ModelPoints.h"
 #include "UnitAIWords.h"
 
+UString EEE3DAdditivePass::DAT_008d2338("EEE3DAdditivePass-Data");
+
 EEE3DAdditivePass::EEE3DAdditivePass(EEUnit *unit, EEGraphicEffect *effect)
     : EEEffect3D(unit, effect, kEffectAdditivePass, false)
 {

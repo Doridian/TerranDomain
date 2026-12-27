@@ -30,8 +30,8 @@
 
 #include <float.h>
 
-std::vector<std::pair<float, float> > EEE3DFarm::DAT_008d2408;
 UString EEE3DFarm::DAT_008d2420("EEE3DFarm-Data");
+std::vector<std::pair<float, float> > EEE3DFarm::DAT_008d2408;
 bool EEE3DFarm::DAT_008d2430 = false;
 
 EEE3DFarm::EEE3DFarm(EEUnit *unit, EEGraphicEffect *effect) : EEEffect3D(unit, effect, kEffectFarm, false)

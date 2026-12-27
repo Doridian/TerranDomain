@@ -7,6 +7,7 @@
 #include "../common/Types.h"
 #include "../lle/GE3DLine.h"
 #include "../lle/GEColor.h"
+#include "../lle/UString.h"
 #include "EEEffect3D.h"
 
 const U32 kEffectPulseCannonBall = 67;              // the mKind of these (our name)
@@ -41,6 +42,9 @@ private:
     float mProgress;                                // b8 0 to 1 on its way, to 1.5 as it bursts
     float mDrawnProgress;                           // bc
     float mSpeed;                                   // c0
+
+    // the name of its data, used by none
+    static UString DAT_008d2508;
 };
 
 ASSERT_SIZE(EEE3DPulseCannonBall, 0xc4);

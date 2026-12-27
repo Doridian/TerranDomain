@@ -6,6 +6,7 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UString.h"
 #include "EEEffect2D.h"
 
 #include <vector>
@@ -33,6 +34,9 @@ public:
 private:
     std::vector<U32> mEffects;                      // 54 the numbers of those of its effect's mField_9c
     std::vector<U32> mOtherEffects;                 // 64 and mField_a0, if it has that
+
+    // the name of its data, used by none
+    static UString DAT_008d25f8;
 };
 
 ASSERT_SIZE(EEEDamagedEffect, 0x74);

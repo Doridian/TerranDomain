@@ -696,7 +696,7 @@ DIFFTEST(ClassHits, "EEUnitClass::FUN_0061f6a4")
     sTest = &t;
     Replace(*(U32 *)0x8243e8, DoesHit);         // the imported GEPhysicalModel::Intersects
     Replace(t, "EEUUGetIsUnitClassTargetable", IsTargetable);
-    Replace(0x4a7618, IsInThatSet);
+    Replace(t, "EEUnitSetManager::FUN_004a7618", IsInThatSet);
     while (t.Case(40000)) {
         S32 i;
         MakeWorld(t);
@@ -792,7 +792,7 @@ DIFFTEST(ClassHelps, "EEUnitClass::FUN_00623450")
     Replace(t, "EEUnitClass::FUN_00622017", ActionOf);
     Replace(t, "FUN_00631b64", OneOf3);
     Replace(t, "FUN_00635f39", (void *)FindNear);
-    Replace(0x4d6b5b, Mostly);
+    Replace(t, "EEUnitBehavior::FUN_004d6b5b", Mostly);
     Replace(t, "EEComplexUnit::FUN_004c02a3", Mostly);
     Replace(t, "FUN_0062d696", HasPlace);
     while (t.Case(40000)) {

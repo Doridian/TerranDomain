@@ -965,3 +965,14 @@ bool CheapestClassSorter::operator()(U32 a, U32 b) const
     }
     return first < second;
 }
+
+// Two inline functions of headers, which nobody has inline: with the first file that calls them
+bool EEMap::FUN_00492878(S32 x, S32 y) const
+{
+    return x + y == mLeftEdge || y - x == mPlayableHeight || x + y == mRightEdge || x - y == mPlayableHeight;
+}
+
+EEAIPathArea *EEAIContinentManager::FUN_00492948(EEUnit *unit) const
+{
+    return FUN_00425f16(U2DPoint<S32>(unit->mTileX, unit->mTileY));
+}
