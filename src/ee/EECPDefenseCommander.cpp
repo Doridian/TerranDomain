@@ -475,7 +475,7 @@ bool EECPDefenseCommander::FUN_00474835(std::vector<EECPAttackSubGroup *> &group
                     task.mUnknown30 = true;
                 }
                 best->mRole = 3;
-                package->mGroups.push_back(best->mNumber);
+                package->mGroups.push_back(best->GetNumber());
             }
         }
     }
@@ -1372,7 +1372,7 @@ bool EECPDefenseCommander::FUN_004769f7(EECPAttackSubGroup *group, EECPAGTask &t
                         EECPMilitaryAidPackage *its = FUN_0047a65c(town->mNumber);
 
                         if (its != NULL)
-                            its->mGroups.push_back(group->mNumber);
+                            its->mGroups.push_back(group->GetNumber());
                         group->mRole = 3;
                         place.mArea = town->mID;
                         place.mKind = kAreaTown;
