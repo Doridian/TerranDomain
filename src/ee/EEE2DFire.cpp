@@ -36,6 +36,7 @@ S32 EEE2DFire::FUN_004f8512(List *lists)
     float most = mEffect->GetField_b0();
     U32 count = mPictures.size();
     S32 result = EEEffect2D::FUN_004f8512(lists);
+    GETexture *texture;
 
     if (result == keseOK) {
         for (U32 i = 0; i < count; i++)
@@ -49,7 +50,7 @@ S32 EEE2DFire::FUN_004f8512(List *lists)
             mLastShown = URound(mPictures.size() * share) < (S32)mPictures.size() - 1 ? URound(mPictures.size() * share)
                                                                                        : (S32)mPictures.size() - 1;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        texture = mEffect->GetTexture(DAT_00919428);
 
         lists[kEffectsWithWater][texture].push_back(this);
         } else {
@@ -71,8 +72,10 @@ S32 EEE2DFire::Slot30()
 
     for (U32 i = 0; i < count; i++) {
         mPictures[i].mLocation.SetZ(mPictures[i].mLocation.GetZ() + above);
-        mPictures[i].mFrame = mPictures[i].mGraphic->mFirstFrames[0]
-            + FUN_004f8c62(0, mPictures[i].mGraphic->mFrameCounts[0] - 1);
+        U32 firstFrame = mPictures[i].mGraphic->mFirstFrames[0];
+        U32 frameCount = mPictures[i].mGraphic->mFrameCounts[0];
+
+        mPictures[i].mFrame = FUN_004f8c62(0, frameCount - 1) + firstFrame;
     }
     FUN_004d8e4f(location);
     SetRadius(radius);
@@ -81,7 +84,7 @@ S32 EEE2DFire::Slot30()
 
 S32 EEE2DFire::Slot18()
 {
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
+    mEffect->GetField_7c();
     GETransformation transformation;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
@@ -100,7 +103,9 @@ S32 EEE2DFire::Slot18()
 
     U32 fog = DAT_00919794->GetFog(screen);
 
-    transformation.SetOrientationYPR(EEWorld::DAT_00918300.mUnknownc4, 0.0f, 0.0f);
+    float yaw = EEWorld::DAT_00918300.mUnknownc4;
+
+    transformation.SetOrientationYPR(yaw, 0.0f, 0.0f);
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
     DAT_00919794->SetBlending(kBlendOne, kBlendOne, screen);
     DAT_00919794->SetShadingColorSource(kShadingColorMaterial, screen);
@@ -158,6 +163,7 @@ S32 EEE2DFire::Slot4c()
 
 void EEE2DFire::FUN_004d9c6a(U32 index)
 {
+    mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin();
     GE3DPoint point;
     GE3DPoint location = mLocation;
     EEComplexUnit *unit = mUnit->GetComplexUnit();
@@ -181,9 +187,9 @@ void EEE2DFire::FUN_004d9c6a(U32 index)
             U32 unitFrame = unit->mModel.GetFrame();
 
             point = model->GetTagPoint(mPictures[index].mPoint, unitFrame);
-            unit->mModel.GetLocation().Apply(point, mPictures[index].mLocation);
-            mPictures[index].mLocation.SetZ(mPictures[index].mLocation.GetZ() + above);
         }
+        unit->mModel.GetLocation().Apply(point, mPictures[index].mLocation);
+        mPictures[index].mLocation.SetZ(mPictures[index].mLocation.GetZ() + above);
     }
     time += gPhysicsThread->GetTickTime();
     if (time >= frameTime) {
@@ -194,7 +200,9 @@ void EEE2DFire::FUN_004d9c6a(U32 index)
     mPictures[index].mFrame = newFrame;
     mPictures[index].mTime = time;
     if (isFirst) {
-        FUN_004d9607(FUN_0053bfa4(location, mPictures[0].mGraphic, 0, mSound, newFrame, isAtStart || newFrame != frame));
+        bool isNew = isAtStart || newFrame != frame;
+
+        FUN_004d9607(FUN_0053bfa4(location, mPictures[0].mGraphic, 0, mSound, newFrame, isNew));
         if (mSound != NULL)
             mSound->Dereference();
     }

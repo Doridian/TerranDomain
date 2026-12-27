@@ -68,9 +68,11 @@ S32 EEE2DImpact::Slot30()
 
     S32 result = mGraphic->FUN_004d29bc();
 
+    U32 firstFrame = mGraphic->mFirstFrames[0];
+
     mTime = 0.0f;
     mDrawnFrame = 0;
-    mFrame = mGraphic->mFirstFrames[0];
+    mFrame = firstFrame;
     FUN_004d8e4f(mPoint);
     SetRadius(mEffect->GetField_7c());
     return result;
@@ -78,7 +80,6 @@ S32 EEE2DImpact::Slot30()
 
 S32 EEE2DImpact::Slot18()
 {
-    mPictures.size(), mPictures.size();
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
@@ -104,11 +105,14 @@ S32 EEE2DImpact::Slot18()
 
     texture->SetFrame(mDrawnFrame);
     material->SetTexture(texture, screen);
-    FUN_0050fb71(mDrawnPoint, fog, left);
+
+    const GE3DPoint &point = mDrawnPoint;
+
+    FUN_0050fb71(point, fog, left);
     DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
-    transformation.SetX(mDrawnPoint.GetX());
-    transformation.SetY(mDrawnPoint.GetY());
-    transformation.SetZ(mDrawnPoint.GetZ());
+    transformation.SetX(point.GetX());
+    transformation.SetY(point.GetY());
+    transformation.SetZ(point.GetZ());
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsScale(size);
     model->PrepareTransforms();
@@ -192,6 +196,7 @@ S32 EEE2DImpact::Slot4c()
     U32 firstFrame = mGraphic->mFirstFrames[0];
     U32 newFrame = frame;
     bool isAtStart;
+    bool isNew;
 
     if (frame == firstFrame && time == 0.0f)
         isAtStart = true;
@@ -199,19 +204,28 @@ S32 EEE2DImpact::Slot4c()
         isAtStart = false;
     time += gPhysicsThread->GetTickTime();
     if (mEffect->mField_dd) {
-        if (mUnit->mHitPoints <= 0)
-            return kEffectIsOver;
-        mAge += gPhysicsThread->mUnknown8c * 1000.0f / (U32)mEffect->mField_8c;
-        if (mAge > 1.0f)
-            return kEffectIsOver;
+        if (mUnit->mHitPoints <= 0) {
+            result = kEffectIsOver;
+            goto done;
+        }
+        float seconds = gPhysicsThread->mUnknown8c;
+            U32 duration = mEffect->mField_8c;
+
+            mAge += seconds * 1000.0f / duration;
+        if (mAge > 1.0f) {
+            result = kEffectIsOver;
+            goto done;
+        }
     }
     if (time >= frameTime) {
         newFrame = URound(time / frameTime);
         time -= newFrame * frameTime;
         newFrame += frame;
         if (newFrame > lastFrame) {
-            if (!mEffect->mField_dc)
-                return kEffectIsOver;
+            if (!mEffect->mField_dc) {
+                result = kEffectIsOver;
+                goto done;
+            }
             newFrame = firstFrame;
             if (mEffect->mField_dd)
                 FUN_004da7b2();
@@ -219,9 +233,13 @@ S32 EEE2DImpact::Slot4c()
     }
     mFrame = newFrame;
     mTime = time;
-    FUN_004daab8(FUN_0053bfa4(location, mGraphic, 0, mSound, newFrame, isAtStart || newFrame != frame));
+
+    isNew = isAtStart || newFrame != frame;
+
+    FUN_004daab8(FUN_0053bfa4(location, mGraphic, 0, mSound, newFrame, isNew));
     if (mSound != NULL)
         mSound->Dereference();
+done:
     return result;
 }
 
@@ -252,6 +270,8 @@ void EEE2DImpact::FUN_004daa69()
 
 S32 EEE2DImpactBlood::Slot18()
 {
+    S32 result = keseOK;
+
     if (DAT_0091945e) {
         GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
         GEModel *model = mModel;
@@ -284,8 +304,8 @@ S32 EEE2DImpactBlood::Slot18()
 
         bool isOrthographic = DAT_00919461;
 
-        DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
+        result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
         model->GetMaterial(0)->SetColor(DAT_008d2140);
     }
-    return keseOK;
+    return result;
 }

@@ -53,9 +53,11 @@ S32 EEE2DFireTrail::Slot30()
     EEComplexUnit *unit = mUnit->GetComplexUnit();
 
     if (unit != NULL) {
-        location.SetX(unit->mModel.GetLocation().GetX());
-        location.SetY(unit->mModel.GetLocation().GetY());
-        location.SetZ(unit->mModel.GetLocation().GetZ());
+        const GEPhysicalModel &model = unit->mModel;
+
+        location.SetX(model.GetLocation().GetX());
+        location.SetY(model.GetLocation().GetY());
+        location.SetZ(model.GetLocation().GetZ());
         FUN_004d8e4f(location);
         SetRadius(mEffect->GetField_78());
     }
@@ -68,7 +70,7 @@ S32 EEE2DFireTrail::Slot18()
     float alphaReference = mEffect->GetAlphaReference();
 
     FUN_004f8e65(mDrawnLocation, GEColor(1.0f, 1.0f, 1.0f), mRoll,
-                 (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge + mEffect->GetField_78(), 1.0f - mDrawnAge,
+                 mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge, 1.0f - mDrawnAge,
                  1.0f, alphaReference);
     return keseOK;
 }
@@ -99,8 +101,8 @@ S32 EEE2DFireTrail::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 
 S32 EEE2DFireTrail::Slot4c()
 {
-    GEVector wind = EEWorld::DAT_00918300.mWind;
     GE3DPoint location = mLocation;
+    GEVector wind = EEWorld::DAT_00918300.mWind;
     float tick = gPhysicsThread->GetTickTime();
     S32 result = keseOK;
     U32 duration = mEffect->mField_8c;
