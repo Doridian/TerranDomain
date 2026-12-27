@@ -565,9 +565,7 @@ front (`DISCL_FOREGROUND`), and one that's missing is an error of `ISInitialize`
   disk isn't heard. With a thread of the library's own that isn't needed.
 
 There is **no 3D sound** in the interface. `ee:0062ecd1` computes volume and
-pan from where the place is on the screen: silent if the player can't
-see the tile, quieter the farther it's outside the picture and the farther
-the camera is up; pitch is always 1. `ee:0053bfa4` sets them again for sounds that go on
+pan from where the place is on the screen ([GAMECODE.md](GAMECODE.md), "From a place to a volume"); pitch is always 1. `ee:0053bfa4` sets them again for sounds that go on
 (`SetSoundParameters`).
 
 The rules of `SESoundManager`:

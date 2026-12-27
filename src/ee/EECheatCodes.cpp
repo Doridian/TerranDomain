@@ -62,7 +62,7 @@ EECheatCodes::~EECheatCodes()
     mCodes.clear();
 }
 
-void EECheatCodes::FUN_0051fa0c(const UWideString &code, U32 cheat, bool isForMultiplayer)
+void EECheatCodes::FUN_0051fa0c(const UWideString &code, U32 cheat, bool isForOneOnly)
 {
     std::pair<UWideString, U32> entry;
     UWideString lower;
@@ -72,7 +72,7 @@ void EECheatCodes::FUN_0051fa0c(const UWideString &code, U32 cheat, bool isForMu
     entry.first = lower;
     entry.second = cheat;
     mCodes.insert(entry);
-    mIsForMultiplayer.insert(std::pair<const U32, bool>(cheat, isForMultiplayer));
+    mIsForOneOnly.insert(std::pair<const U32, bool>(cheat, isForOneOnly));
 }
 
 void EECheatCodes::FUN_0051faaa(S32 resource, U32 player, S32 amount)
@@ -333,9 +333,9 @@ U32 EECheatCodes::FUN_005209b6(const UWideString &code)
     U32 cheat = found != mCodes.end() ? (*found).second : (U32)kCheatNone;
 
     if (cheat != kCheatNone) {
-        std::map<U32, bool>::iterator allowed = mIsForMultiplayer.find(cheat);
+        std::map<U32, bool>::iterator isForOne = mIsForOneOnly.find(cheat);
 
-        if ((allowed == mIsForMultiplayer.end() || (*allowed).second) && DAT_0091984c->GetIsMultiplayerSession())
+        if ((isForOne == mIsForOneOnly.end() || (*isForOne).second) && DAT_0091984c->GetIsMultiplayerSession())
             cheat = kCheatNone;
     }
     return cheat;

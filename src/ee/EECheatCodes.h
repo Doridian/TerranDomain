@@ -45,7 +45,7 @@ public:
     EECheatCodes();                             // makes the codes
     virtual ~EECheatCodes();
 
-    void FUN_0051fa0c(const UWideString &code, U32 cheat, bool isForMultiplayer);
+    void FUN_0051fa0c(const UWideString &code, U32 cheat, bool isForOneOnly);
     void FUN_0051faaa(S32 resource, U32 player, S32 amount);        // gives him that much
     void FUN_0051facd();                                            // shows the codes
     void FUN_00520339(U32 cheat, U32 player, S32 argument);         // does it
@@ -68,7 +68,7 @@ public:
     void FUN_00520ffc(S32 resource, U32 player);
 
     std::map<UWideString, U32> mCodes;          // 4    in small letters
-    std::map<U32, bool> mIsForMultiplayer;      // 10   by the cheat
+    std::map<U32, bool> mIsForOneOnly;      // 10   by the cheat: not with several players
 };
 
 ASSERT_SIZE(EECheatCodes, 0x1c);

@@ -385,6 +385,8 @@ which multiplayer between the original and a port would have to keep.
 | lle:100765c9 (`UILineGraph::DrawSeries`) | Looks whether a line is within the graph with top and bottom the wrong way round, and does nothing with the answer: lines aren't cut off at the edge | code |
 | lle:10068776, 10068a09, 1006972f (`UIControlsTable`: `CreateButton`, `CreateCheckBox`, `CreateRadioButton`) | The sound for the button's way down is given to `SetButtonUpSound`, too, in place of the one for the way up | code |
 | lle:10069c63 (`UIControlsTable::CreateTextLabel`) | A help label's text is set to the number of the string, not the string | code |
+| ee:0051facd (the list of cheat codes) | Shows two codes twice: lines 3 and 4 have one new code less than there is room for, and what was there in the line before stays. Lines 5 and 6 empty it, so it was seen there | code |
+| ee:0052bda2 (`EETeam::Load`) | Loses what went wrong with the list of players: only the result of the wonders' part is given | code |
 
 ## Units that fire without a pause (open)
 

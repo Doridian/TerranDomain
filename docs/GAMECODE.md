@@ -116,7 +116,7 @@ They need classes that nobody has decompiled:
 | what | where |
 | --- | --- |
 | loading the media | graphics `004d29bc`, `004d1ad4`, `004d2ed8`, `004d2f81`, `004d33c5`; terrain `004d579a`, `004d586f`, `004d5a54`, `004d5acb`; terrain colours `004d50bb`; buttons `004cfe6b`, `004cff8b`, `004d016b`, `004d036e`; model points `004d3c73`, `004d4d8e` |
-| tables of managers | civilizations `00669292`, unit sets `0052c0a3`, ambient sounds `0051a74e` |
+| tables of managers | civilizations `00669292` |
 | rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c` |
 
 ## The messages
@@ -379,6 +379,29 @@ several kinds wait for as long as their first graphic effect is (`mField_8c`), a
 height is that of its effect (`mField_7c`).
 
 `tests/ee/AreaEffects.cpp` and `tests/ee/Calamities.cpp` run them.
+
+### Sets of units
+
+`dbunitset` names sets of classes, which the computer player, the technologies and the scenarios ask about by
+number (`EEUnitSetManager`, `src/ee/EEUnitSetManager.cpp`; `FUN_0052bfa4` answers). A row lists families
+or classes, and may name a second set that it takes in and a third that it leaves out:
+
+- without families, the classes listed are in it;
+- with families, all classes of those are, and the classes listed are the exceptions;
+- with neither, every class is;
+- what the second set has is in it, too, and what the third has isn't, whatever else is true.
+
+A class that doesn't exist is only in a set that lists nothing, or by way of the second. `tests/ee/UnitSets.cpp` reads
+made-up tables and asks for each class.
+
+### Teams and wonders
+
+An `EETeam` is the players who are allied for good, and has one way to win, `EEVCWonder`. The team needs so many
+wonders together (`EEWorld::mUnknownb88`), and then holds them for a time, in seconds, that row 34 of `dbworld`
+has. The clock is that of the youngest of the wonders that count: they are sorted by age, and only the first ones,
+as many as are needed, count (`FUN_0052c3f9`). So one that is lost starts the time anew if there isn't another that is old
+enough. The player who gets the credit owns the last of those. `EEUIFMainGame` shows the time, and the computer player
+looks at it, too.
 
 ## Scenarios
 
@@ -1214,6 +1237,91 @@ written yet: the forms that "The menus" says so of.
 `EEUIManager` turns the numbers of the interface's database into events: one
 function for each group of forms takes a control's number and makes the event
 (`src/ee/EEUIManager.cpp`, the classes in `src/ee/EEUIEvents.h`).
+
+## Sound
+
+Who decides what is heard, from the game down to the loudspeaker:
+
+1. **The game** asks `SESoundManager` to play a sample, once or as a loop, with a volume, a side (pan) and a pitch. The
+   rows of `dbsounds` are `EESoundObject`s: a file, how loud it is and whether it's a loop. Whoever wants one has it by
+   number, and references it, so that it's loaded.
+2. **`SESoundManager`** of the engine hands out the channels, and
+3. **the plug-in** plays them with Miles.
+
+What the last two do, and what a port has to put in Miles' place, is in [ENGINE.md](ENGINE.md), "Sounds" under "What a port
+replaces". All of the plug-in's own code is written (`src/mss`); what is left of it are members of its two `vector`s and the
+constants of the engine's headers.
+
+### From a place to a volume
+
+There is no 3D sound. `FUN_0062ecd1` works out what is heard from a place, each time a sound starts, and in each frame for
+one that goes on:
+
+- **Nothing** if no unit of the player sees the tile now.
+- **The side** comes from where the place is across the picture, from -1 to 1 at its edges. Up to a quarter of the way
+  it stays in the middle; from there it goes evenly to one side.
+- **The volume** is full in the picture, and falls to nothing within a quarter of half the picture's width outside of it, to
+  the sides as well as above and below. Within 5 tiles of the camera it isn't lowered for that.
+- **The distance**: full up to 27 from the camera, then less, and nothing from 35. Behind the camera it fades within 4.
+- The least of these counts, times the sound's own volume. The pitch is always 1.
+
+The picture's own measures are in it, so a wider picture or a camera that goes farther out hears other things than the
+original's: a port with either has to give it fixed numbers, or the sounds end at 35 while the units are still seen.
+
+### Who plays what
+
+| what | who | how |
+| --- | --- | --- |
+| a unit's animations | `FUN_0053bfa4`, for the units and the effects | A graphic has up to two sounds for each animation, and the frame each starts at. When that frame comes, the sound starts in place of the one before. A loop that plays already only gets its new volume and side, as all do in the frames between |
+| effects | `EEEffect`'s classes, by the same function, or `EESoundObject::FUN_004d4a51` | |
+| what only the player hears | `FUN_0053bb1d` | in the middle, at the sound's own volume, if he is the one it's about: a building that's ready, a technology |
+| the interface | the forms' events | as that |
+| speech, a trigger's or a scenario's sounds | `FUN_00534d85` | loads a file by its name, with `.wav` or `.mp3` put behind it if it has neither, and has it unloaded when it has ended |
+| the landscape | `EEAmbientSoundManager` | below |
+
+While a game is saved or loaded, both master volumes are 0 (`EESaveLoad.cpp`), with a wait of 642 ms first.
+
+### The landscape
+
+`dbambientsounds` has 23 sounds of the landscape. As the frame is drawn, `EEAmbientWorldAnalyzer` counts what is in the
+picture: citizens, those who attack, farms, goats, eagles, trees and of which kind their forest is, water, and enemy planes over
+the player's own towns. In every tenth frame `EEAmbientSoundManager` makes targets of the counts (`FUN_0051adc1`): how loud each loop
+should become. The volumes go there by a factor in each frame, so nothing starts or ends at once. A few aren't loops: the
+rooster, owl, crow, wolf, hawk, dog and goat sound now and then, at a random volume, side and pitch, each with an interval
+and a chance of its own. Day and night count, too: the night's sounds begin at 0.5 of the day, the rooster at 0.955.
+
+`tests/ee/AmbientSounds.cpp` runs the choices with a sound engine that only takes notes. That none of this is in the simulation
+means that a port may change all of it.
+
+## Cheat codes
+
+`EECheatCodes` (`src/ee/EECheatCodes.cpp`) keeps two maps: from the code, in small letters, to a number, and from that to
+whether it's only for a game without other people. The codes are texts of `Language.dll` (0x779e to 0x77ce), not in the code, and
+so not here. What a player writes to the others goes through `FUN_00520a17` first, if the game's options allow cheats. It
+takes a number off the end of the text and looks for the rest. What is found is sent as `EEMCheatCode`, a message as an
+order is, so that every machine does the same in the same tick. `FUN_00520339` does it:
+
+| number | what it does |
+| --- | --- |
+| 1 | all units of the player with the number behind the code die. With 10 added to it, all but those that are selected. Not with several people |
+| 2, 26 | the game is won, lost. Winning isn't for several people; losing is |
+| 3 | the whole map is explored |
+| 4 | the whole map is seen; again, and it isn't any more |
+| 5 to 9 | 1000 gold, food, wood, stone, iron |
+| 11 | 100000 of each |
+| 12 | goes to the epoch with the number behind the code. Never back |
+| 13 | building, repairing, making and improving units take a second at most; again, and it's off |
+| 14 to 18 | all gold, wood, food, stone, iron is gone |
+| 20 | all of all |
+| 21 | 11, 3, 4, 13 and 22 together |
+| 22 | every class of unit is improved as far as it goes |
+| 23 | shows the codes |
+| 24 | full power for the units that have it |
+| 25 | all units are whole |
+| 27 | full tanks for the aircraft |
+
+10 and 19 are missing. `FUN_00520a17` isn't written: it knows two commands besides, which move the camera to a tile and to a unit, and
+their words are in its code.
 
 ## What has made it match
 
