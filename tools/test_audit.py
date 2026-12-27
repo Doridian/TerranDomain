@@ -146,6 +146,11 @@ def main() -> int:
     same = difflib.SequenceMatcher(None, [x for x, _ in side], [x for x, _ in side], autojunk=False)
     check("the same cases", fcompare.different_cases(side, side, at, at, ways[0], ways[0], same), [])
     check("other cases", fcompare.different_cases(side, side, at, at, ways[1], ways[0], same), [(1, 0, 0x12, 0xC), (1, 1, 0xC, 0x12)])
+    # a function that is only jumped to, counted as a part of the one that jumps, with another one in between
+    for code, size in ((b"\x90\xeb\x0e", 3), (b"\x90\x90\x90", 0x20)):
+        original.code.update({0x401600: code, 0x401603: b"\xc3", 0x401611: ONE})
+        original.sizes.update({0x401600: 0x20, 0x401603: 1})
+        check("a function's size before a tail", original.size(0x401600), size)
     # a dynamic_cast: only the names in the type descriptors tell the classes apart
     with tempfile.TemporaryDirectory() as d:
         push = b"\x68\0\0\0\0\xc3"

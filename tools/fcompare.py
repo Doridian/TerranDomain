@@ -328,6 +328,7 @@ class Exe:
             size += self.sizes[addr + size]
         if self.sizes.get(addr + size) and self.jumps_to(addr, size):
             size += self.sizes[addr + size]
+        size = self.before_tail(addr, size)
         end = addr + size
         after = next(iter(self.starts(end, end + 0x10000)), end)
         for m in re.finditer(rb"\xff\x24[\x85\x8d\x95\x9d\xad\xb5\xbd](.{4})", self.read(addr, size), re.S):
@@ -338,6 +339,14 @@ class Exe:
             if end < table < addr + 0x10000 and addr < struct.unpack("<I", self.read(table, 4))[0] < table \
                     and all(self.names[a].startswith("FUN_") for a in self.starts(addr + 1, table)):
                 return table - addr
+        return size
+
+    def before_tail(self, addr: int, size: int) -> int:
+        """Ghidra counts a function that nobody calls, only jumps to, as a part of the one
+        that jumps there, wherever it is: without it, if the jump is right before the next."""
+        later = next(iter(self.starts(addr + 1, addr + size)), addr + size) - addr
+        if later < size and disasm(self.read(addr, later), addr, lambda *_: None)[-1][1].startswith("jmp"):
+            return later
         return size
 
     def jumps_to(self, addr: int, size: int) -> bool:
