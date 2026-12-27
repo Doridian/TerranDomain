@@ -45,8 +45,10 @@ public:
         UWideString firstName;
         UWideString secondName;
 
-        gResource->GetString(DAT_00917de8.FUN_004019a1(first)->mData->mNameString, firstName);
-        gResource->GetString(DAT_00917de8.FUN_004019a1(second)->mData->mNameString, secondName);
+        const TechData_005bd8cf *firstData = DAT_00917de8.FUN_004019a1(first)->mData;
+        gResource->GetString(firstData->mNameString, firstName);
+        const TechData_005bd8cf *secondData = DAT_00917de8.FUN_004019a1(second)->mData;
+        gResource->GetString(secondData->mNameString, secondName);
         return TechEpoch(first) < TechEpoch(second) || TechEpoch(first) == TechEpoch(second) && firstName < secondName;
     }
 };
@@ -71,8 +73,10 @@ public:
         UWideString firstName;
         UWideString secondName;
 
-        gResource->GetString(DAT_00917de8.FUN_004019a1(first)->mData->mNameString, firstName);
-        gResource->GetString(DAT_00917de8.FUN_004019a1(second)->mData->mNameString, secondName);
+        const TechData_005bd8cf *firstData = DAT_00917de8.FUN_004019a1(first)->mData;
+        gResource->GetString(firstData->mNameString, firstName);
+        const TechData_005bd8cf *secondData = DAT_00917de8.FUN_004019a1(second)->mData;
+        gResource->GetString(secondData->mNameString, secondName);
         return firstName < secondName;
     }
 };

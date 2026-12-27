@@ -28,7 +28,7 @@ GEBitmap *EESEUIBDiplomacy::DAT_00919e48[2];
 
 S32 EESEEDisplayEpoch::ProcessEvent(UIForm *form, UIEntity *entity)
 {
-    gUIManager->GetScenarioEditor()->FUN_00589864()->FUN_00566d62();
+    ((EEUIFScenarioEditor *)form)->FUN_00589864()->FUN_00566d62();
     return 0;
 }
 
@@ -318,18 +318,21 @@ S32 EESEEChangeStartEpoch::ProcessEvent(UIForm *form, UIEntity *entity)
 {
     UWideString text;
     std::vector<UWideString> epochs;
-    S32 start = ((UIComboBox *)entity)->GetSelection();
+    U32 start;
+    U32 end;
 
-    if (start != -1 && mEndEpoch->GetSelection() != -1) {
-        U32 end = mEndEpoch->GetSelection() + kEpochCount - mEndEpoch->GetListBox()->GetLineCount();
-
+    if (((UIComboBox *)entity)->GetCurrentSelection(start) == 0 && mEndEpoch->GetCurrentSelection(end) == 0) {
+        end += kEpochCount - mEndEpoch->GetListBox()->GetLineCount();
         for (U32 i = start; i < kEpochCount; i++) {
             gResource->GetString(0x75c1 + i, text);
             epochs.push_back(text);
         }
         mEndEpoch->DeleteAllEntries();
         mEndEpoch->AppendStringArray(epochs);
-        mEndEpoch->SetCurrentSelection(end >= start ? end - start : 0);
+        if (start <= end)
+            mEndEpoch->SetCurrentSelection(end - start);
+        else
+            mEndEpoch->SetCurrentSelection(0);
     }
     return 0;
 }

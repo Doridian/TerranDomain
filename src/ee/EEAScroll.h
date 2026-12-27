@@ -19,6 +19,8 @@ public:
 
     bool FUN_004051a0(const GE2DPoint &mouse);      // whether it's at an edge; then posts this
 
+    void SetRectangle(const GERectangle &rectangle) { mRectangle = rectangle; }        // (our name)
+
     GERectangle mRectangle;         // c  the screen without its edges (our name)
     TMPoll mPoll;                   // 20 every 25 ms
     U32 mCount;                     // 40 1 when there's something to move

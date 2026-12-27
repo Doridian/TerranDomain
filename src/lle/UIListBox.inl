@@ -256,12 +256,6 @@ U32 UIListBox<T>::GetDisplayLine() const
 }
 
 template <class T>
-U32 UIListBox<T>::GetLineCount() const
-{
-    return mLines.size();
-}
-
-template <class T>
 U32 UIListBox<T>::GetNumLines() const
 {
     return mLines.size();

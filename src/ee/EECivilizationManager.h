@@ -21,7 +21,7 @@ public:
     // these are our names
     U32 FUN_0056b36e() const;                           // how many
     U32 GetCount() const { return mCivilizations.size(); }          // the same
-    const DbPremadeCivRow &GetCivilization(U32 index) const { return mCivilizations[index]; }
+    DbPremadeCivRow &GetCivilization(U32 index) { return mCivilizations[index]; }
     const std::vector<DbPremadeCivRow> &GetCivilizations() const { return mCivilizations; }
 
     U32 mUnknown4[0xe38];                               // 4

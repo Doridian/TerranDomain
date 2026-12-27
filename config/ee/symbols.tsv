@@ -843,6 +843,18 @@
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
 00547e87	func	??0EEMLoadOrSaveGame@@QAE@ABVUWideString@@J_N1K1@Z	stores the class's vtable in a new object, and its fields from the arguments
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
+0055ff5a	func	?ProcessEvent@EESEEShowTab@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEShowTab (RTTI), in the slot of this function's in its base class
+0055ff7b	func	?ProcessEvent@EESEESelectEntry@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEESelectEntry (RTTI), in the slot of this function's in its base class
+0055ff92	func	?ProcessEvent@EESEENewEntry@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEENewEntry (RTTI), in the slot of this function's in its base class
+0055ffa9	func	?ProcessEvent@EESEEDuplicateEntry@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEDuplicateEntry (RTTI), in the slot of this function's in its base class
+0055ffc0	func	?ProcessEvent@EESEEDeleteEntry@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEDeleteEntry (RTTI), in the slot of this function's in its base class
+0055ffd7	func	?ProcessEvent@EESEEIncPriority@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEIncPriority (RTTI), in the slot of this function's in its base class
+0055ffee	func	?ProcessEvent@EESEEDecPriority@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEDecPriority (RTTI), in the slot of this function's in its base class
+00560005	func	?ProcessEvent@EESEEAlphaSort@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEAlphaSort (RTTI), in the slot of this function's in its base class
+0056001c	func	?ProcessEvent@EESEEShowDebugIDs@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEShowDebugIDs (RTTI), in the slot of this function's in its base class
+00560045	func	?ProcessEvent@EESEESelectName@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEESelectName (RTTI), in the slot of this function's in its base class
+0056019c	func	?ProcessEvent@EESEEAreaCheck@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEAreaCheck (RTTI), in the slot of this function's in its base class
+005601c5	func	?ProcessEvent@EESEECenterCameraOnArea@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEECenterCameraOnArea (RTTI), in the slot of this function's in its base class
 00560838	func	?ProcessEvent@EESEIEExport@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEIEExport (RTTI), in the slot of this function's in its base class
 00560d00	func	?ProcessEvent@EESEIEImport@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEIEImport (RTTI), in the slot of this function's in its base class
 005627ed	func	??0EESELoadThread@@QAE@PAVEEUIFScenarioEditor@@J@Z	its checks name the file and the members; called for a new object by the form of the scenario editor
@@ -852,6 +864,12 @@
 00569046	func	??0Class_00569046@@QAE@AAKMPAVGEFont@@0KPAVUIForm@@_N@Z	called for a new object by 00563eb8, a function of EESEPlayerScreen's, for each player and the world; the class has no name of its own
 0056a048	func	??1Class_00569046@@QAE@XZ	called by the destructor of EESEPlayerScreen, before it frees the object; the class has no name of its own
 0056af05	func	?Tidy@?$tree@VUString@@V1@U?$less@VUString@@@std@@V?$allocator@VUString@@@3@@std@@AAEXXZ	the instance that 0064c023 calls, for its set of file names
+0056b75e	func	??0EESETriggerScreen@@QAE@AAKPAVUIForm@@PAVGEFont@@@Z	writes the vtable of EESETriggerScreen (RTTI)
+0056d39a	func	??0EESETSArea@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSArea (RTTI)
+0056ea99	func	??0EESETSCondition@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSCondition (RTTI)
+00572a2a	func	??0EESETSEffect@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSEffect (RTTI)
+0057ed81	func	??0EESETSObject@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSObject (RTTI)
+00583705	func	??0EESETSTrigger@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSTrigger (RTTI)
 0058b784	func	?ProcessEvent@EEUIFSEESortUnitList@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIFSEESortUnitList (RTTI), in the slot of this function's in its base class
 0058e26b	func	?Close@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058e30d	func	?CopyData@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class

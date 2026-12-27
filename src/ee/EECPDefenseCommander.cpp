@@ -1,3 +1,4 @@
+#define DINKUM_VECTOR_ONE_CONSTRUCTOR
 #define U2DPOINT_INLINE
 #include "EECPDefenseCommander.h"
 

@@ -369,6 +369,11 @@
 0055c802	EEPlayer::FUN_0055c802	read	inlining: the original calls the table's vector_iterator operator+ and one end(), ours has them inline; the block for an improvement that can't go on stands elsewhere. Run by the replays. In the emulator the same, but its inputs notice only 15 of 119 changes
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
 00560a0d	EESEIAImport::FUN_0040164c	emulated	the address of the file is in ecx and its stream in eax, not in esi; the text of an error is added up in ecx, not eax
+00563eb8	EESEPlayerScreen::FUN_00563eb8	emulated	an addition into the other register; otherwise the same instructions
+005672ac	Class_005672ac::Class_005672ac	emulated	the original has the constructor of UIESliderChange inline once more, ours calls it; otherwise the same instructions
+00568279	Class_005672ac::FUN_00568279	emulated	ours steps through the buttons by an address, the original works out each index; registers and the places on the stack
+00569046	Class_00569046::Class_00569046	emulated	where the block for the world's row is, and one colour is assigned by the engine's operator instead of inline; otherwise the same instructions
+005874e6	EESEUITechListBox::CopyData	emulated	the list's address is read before the branch and shared, the original reads it in each; otherwise the same instructions
 0059fc5d	EEScenarioManager::~EEScenarioManager	tested	ours calls the destructor of the camera's place, which does nothing
 0059feb8	EEScenarioManager::FUN_0059feb8	tested	the map's constructor and vector's operator[] are inline in other places
 005a00ed	EEScenarioManager::FUN_005a00ed	tested	which of vector's operator[] are inline; the same calls

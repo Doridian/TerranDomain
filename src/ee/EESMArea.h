@@ -30,6 +30,13 @@ public:
     bool FUN_005aa1aa() const;                                      // off the map
     bool FUN_005aa1bf() const;                                      // anywhere
     void FUN_005aa1e1(std::vector<U2DPoint<S32> > &tiles);          // all its tiles, at most 3 seconds old
+    void FUN_0056e0f1(const GERectangle &rectangle)                 // sets mRectangle
+    {
+        mIsRectangle = true;
+        mRectangle = rectangle;
+        mUnknown44.clear();
+        mUnknown54.X() = kNoTile;
+    }
     void FUN_0056e126(const U2DPoint<S32> &tile)                    // sets mPoint
     {
         mIsPoint = true;

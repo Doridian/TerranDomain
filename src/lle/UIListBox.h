@@ -86,7 +86,7 @@ public:
     const std::vector<T> &GetDataArray() const { return mLines; }
     U32 GetDisplayLine() const;                     // the first that is shown
     bool GetHasSelection() const { return mHasSelection; }
-    U32 GetLineCount() const;
+    U32 GetLineCount() const { return mLines.size(); }
     T &GetLine(U32 index) { return mLines[index]; }        // to change it (our name)
     U32 GetNumberLinesDisplayed() const { return mNumberLinesDisplayed; }
     const UIScrollBar *GetScrollBar() const { return mScrollBar; }

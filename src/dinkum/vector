@@ -79,8 +79,12 @@ public:
     typedef vector_iterator<T, const T *, const T &> const_iterator;
     typedef reverse_vector_iterator<iterator, T> reverse_iterator;
 
+#ifdef DINKUM_VECTOR_ONE_CONSTRUCTOR // a file of ours that has its budget of inline functions counted with it
+    explicit vector(const Allocator &from = Allocator()) : mAllocator(from) { Buy(0); }
+#else
     vector() : mAllocator(Allocator()) { Buy(0); }
     explicit vector(const Allocator &from) : mAllocator(from) { Buy(0); }
+#endif
     explicit vector(size_type count) : mAllocator(Allocator())
     {
         if (Buy(count))

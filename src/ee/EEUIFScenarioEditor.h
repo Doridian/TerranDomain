@@ -18,6 +18,7 @@ class EEAQuickSaveLoad;
 class EEAScroll;
 class EESELoadThread;
 class EESEPlayerScreen;
+class EESETriggerScreen;
 class EESEUnit;
 class EEUIFSEMainButton;
 class EEUnit;
@@ -96,7 +97,9 @@ public:
     U32 FUN_005604a1() const { return mSelection.size(); }
     EESELoadThread *GetUnknown200() const { return mUnknown200; }       // (our name)
     EESEUnit *FUN_00405a81() const { return (EESEUnit *)mGroups[kPageUnits]; }
+    EESETriggerScreen *FUN_005604ba() const { return (EESETriggerScreen *)mGroups[kPageTriggers]; }
     EESEPlayerScreen *FUN_00589864() const { return (EESEPlayerScreen *)mGroups[kPagePlayers]; }
+    EESETriggerScreen *GetTriggerScreen() { return (EESETriggerScreen *)mGroups[kPageTriggers]; }         // the same (our name)
     EESEPlayerScreen *GetPlayerScreen() { return (EESEPlayerScreen *)mGroups[kPagePlayers]; }      // the same (our name)
     Class_005900bb *GetBrush() const { return mBrush; }                 // (our name)
     UIComboBox *GetPlayers() const { return mPlayers; }                 // these two (our names)
