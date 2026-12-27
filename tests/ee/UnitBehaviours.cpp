@@ -684,7 +684,7 @@ DIFFTEST(PriestHasConverted, "EEUCBasicPriest::FUN_006000c6")
     Watch(t, "EEComplexUnit::FUN_005e9641", ":v");
     Watch(t, "EEUCBasicPriest::FUN_005ffeea", "u:r");
     Watch(t, "EEUCBasicPriest::FUN_00600381", "uuB:b");
-    Watch(0x638670, "converts", "_uib:w");
+    Watch(t, "FUN_00638670", "_uib:w");
     Replace(t, "FUN_00635f39", (void *)SomeUnits);
     WatchSounds();
     while (t.Case(20000)) {

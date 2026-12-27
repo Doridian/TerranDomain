@@ -548,6 +548,7 @@ public:
     {
         return std::find(mBuildingQueue.begin(), mBuildingQueue.end(), technology) != mBuildingQueue.end();
     }
+    void ClearBuildingQueue() { mBuildingQueue.clear(); }           // (our name)
     void FUN_0049291f() { mBuildingQueue.erase(mBuildingQueue.begin()); }   // forgets the first
     void FUN_005e8908(S32 technology, bool isFirst);                // into mBuildingQueue, and pays
     void FUN_005e8a3b(EEComplexUnit *building);                     // is to build this first

@@ -6,10 +6,14 @@
 #include "../lle/GETerrainMesh.h"
 #include "../lle/UMath.h"
 #include "EEComplexUnit.h"
+#include "EEDoppelgangerManager.h"
 #include "EEGhostUnit.h"
 #include "EEMap.h"
 #include "EEPlayer.h"
+#include "EETechTree.h"
+#include "EETile.h"
 #include "EEUnitClass.h"
+#include "EEUnitClassUpgrade.h"
 #include "EEWorld.h"
 
 #include <vector>
@@ -482,4 +486,63 @@ void FUN_00629d75(std::vector<U2DPoint<S32> > &tiles, S32 technology, U32 number
     FUN_0062f9e9(tiles);
     FUN_00636cdc(tiles, pieces, EEWorld::DAT_00918300.GetMap());
     FUN_005f4a1c(tiles, pieces, technology, player, 0.0f);
+}
+
+// The parts that there are already become the pieces that the row needs, and get
+// posts with the new ones. What the player can't pay for is left out.
+void FUN_00629ddb(GE2DPoint start, GE2DPoint end, EEUnitClass *unitClass, EEPlayer *player, bool isPaid, bool isAnywhere,
+                  std::vector<EEUnit *> &parts)
+{
+    std::vector<U2DPoint<S32> > row;
+    std::vector<U2DPoint<S32> > tiles;
+    std::vector<S32> pieces;
+    std::vector<EEComplexUnit *> old;
+    std::vector<U2DPoint<S32> > built;
+    std::vector<EEUnit *> unused;
+
+    FUN_006357bf(start, end, tiles);
+    FUN_00631d51(tiles, player, unitClass, row);
+    FUN_00636cdc(row, pieces, EEWorld::DAT_00918300.GetMap());
+    for (U32 i = 0; i < row.size(); i++) {
+        S32 x = row.begin()[i].GetX();
+        S32 y = row.begin()[i].GetY();
+
+        if ((!isPaid || player->FUN_0055574d(unitClass->mTech, 32, 1, 1, 3, 0))
+            && FUN_00638d2a(player, unitClass->mIndex, x, y, isAnywhere, false)) {
+            EEUnit *part = unitClass->FUN_0061ed60(x, y, player->mPlayerNumber, isPaid, NULL);
+            EEComplexUnit *wall = part->mComplexUnit;
+
+            EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
+            built.push_back(U2DPoint<S32>(x, y));
+            S32 steepness = EEWorld::DAT_00918300.GetMap()->FUN_00517c10(x, y);
+            FUN_00638628(wall, pieces.begin()[i], steepness);
+            if (isPaid) {
+                part->FUN_00616f30(1);
+                if (part->mTile->FUN_0040f478(player->mPlayerNumber) > 0
+                    && part->mTile->FUN_0040f478(player->mPlayerNumber) <= 1)
+                    DAT_00913b60.FUN_0040e70f(part);
+                player->FUN_0055be2c(player->mTechTree->FUN_004019a1(unitClass->mTech), 32, 1.0f);
+                if (wall->mClass->mIsInSet9 && !wall->mClass->mUnknown61e)
+                    wall->GetPlayer()->FUN_005553f2(wall);
+            } else {
+                part->FUN_00616f30(part->mUpgrade->mHitPoints);
+                wall->FUN_005eff65(true, false, true);
+            }
+            wall->SetUnknown338(true);
+            parts.push_back(part);
+        } else if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y) != NULL) {
+            S32 steepness = EEWorld::DAT_00918300.GetMap()->FUN_00517c10(x, y);
+            EEUnit *part = FUN_006364f6(row[i], player, unitClass->mIndex);
+
+            if (part != NULL) {
+                EEComplexUnit *wall = part->mComplexUnit;
+
+                FUN_00638628(wall, pieces[i], steepness);
+                if (part->mHitPoints > 0 && part->GetPlayer() == player && part->mClass->mIsInSet9
+                    && part->mClass->mClassType != kClassGate && wall != NULL && wall->mAnimation != 11)
+                    old.push_back(wall);
+            }
+        }
+    }
+    FUN_0062e73b(old, built, player, EEWorld::DAT_00918300.GetMap());
 }

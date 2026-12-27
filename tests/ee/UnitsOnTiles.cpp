@@ -8,7 +8,13 @@
 
 #include "../../src/ee/EEAIPathSubSector.h"
 #include "../../src/ee/EEAutoPathRequest.h"
+#include "../../src/ee/EEDoppelgangerManager.h"
+#include "../../src/ee/EEEffectManager.h"
+#include "../../src/ee/EEGraphicEffect.h"
 #include "../../src/ee/EEPathManager.h"
+#include "../../src/ee/EEPlayerStatistics.h"
+#include "../../src/ee/EESavedGroup.h"
+#include "../../src/ee/EETechTree.h"
 #include "../../src/ee/Passable.h"
 #include "../../src/ee/UnitFunctions.h"
 #include "../../src/lle/GETerrainMesh.h"
@@ -349,5 +355,131 @@ DIFFTEST(WallPiece, "FUN_0063842b")
         t.Put(turn(location, which % 16 - 1, which));
         t.Put(&location, sizeof(location));
         which++;
+    }
+}
+
+// ---- a unit changes its player ----
+
+static Virtuals sGroupTable;
+static Made<EESavedGroup> sGroups[kSavedGroupCount];
+static Made<EEGraphicEffect> sEffects[2];
+
+static S32 WhichGroup(void *group)
+{
+    return (S32)((char *)group - (char *)(EESavedGroup *)sGroups[0]) / (S32)sizeof(sGroups[0]);
+}
+
+static U32 __fastcall IsIn(EESavedGroup *group, int, EEComplexUnit *unit)
+{
+    sTest->Put(WhichGroup(group));
+    PutThing(*sTest, unit);
+    return sTest->OneIn(4) ? 0xcdcdcd01 : 0xcdcdcd00;
+}
+
+static void __fastcall LeaveGroup(EESavedGroup *group, int, EEComplexUnit *unit)
+{
+    sTest->Put("leaves");
+    sTest->Put(WhichGroup(group));
+    PutThing(*sTest, unit);
+}
+
+static EEUnit *__cdecl AnotherOne(EEUnit *unit, U32 player, EEUnitClass *unitClass)
+{
+    PutThing(*sTest, unit);
+    sTest->Put(player);
+    sTest->Put(unitClass == NULL);
+    return (EEComplexUnit *)sThings[1];
+}
+
+static void __fastcall Count(EEPlayerStatistics *statistics, int, U32 which, U32 amount)
+{
+    S32 i;
+    for (i = 0; i < 3 && statistics != &sPlayers[i]->mStatistics; i++)
+        ;
+    sTest->Put(i);
+    sTest->Put(which);
+    sTest->Put(amount);
+}
+
+static void __fastcall Uncount(EEPlayerStatistics *statistics, int, U32 which, U32 amount)
+{
+    sTest->Put("less");
+    Count(statistics, 0, which, amount);
+}
+
+static S32 __fastcall ShowEffect(void *, int, EEUnit *unit, EEGraphicEffect *effect, U32 *id, bool keeps, U32 weapon, U32 queue)
+{
+    PutThing(*sTest, unit);
+    sTest->Put(effect == sEffects[1]);
+    sTest->Put(id == NULL && !keeps && weapon == 0 && queue == 0);
+    return 0;
+}
+
+DIFFTEST(AnotherPlayers, "FUN_00638670")
+{
+    EEComplexUnit *(*change)(EEUnit *, U32, bool);
+    static Doing sDoing[kThings];
+    S32 i;
+    t.Function(change);
+    MakeTables(t);
+    sUnitTable.Set(24, Watch("goes", "@bbb:v"));
+    sClassTable.Copy("EEUnitClass::vftable", 60);
+    sClassTable.Set(8, Watch("follows", "uu:v"));
+    sClassTable.Set(21, Watch("is complex", ":b"));
+    sClassTable.Set(29, Watch("enters", "u:v"));
+    sGroupTable.Copy("EESavedGroup::vftable", 30);
+    sGroupTable.Set(3, (void *)IsIn);
+    sGroupTable.Set(10, (void *)LeaveGroup);
+    Replace(t, "FUN_0062f2e5", (void *)AnotherOne);
+    Watch(t, "EEPlayer::FUN_00559e80", "u:v");
+    Watch(t, "EEPlayer::FUN_00558cb6", "ib:v");
+    Watch(t, "EEPlayer::FUN_0055c0a2", "i:v");
+    Watch(t, "EEComplexUnit::FUN_005efcf0", "@i:v");
+    Watch(t, "EEComplexUnit::FUN_005efd6d", "@iib:v");
+    Watch(t, "EEComplexUnit::FUN_005e9664", "@i:v");
+    Watch(t, "EEComplexUnit::FUN_005e95d2", "@:v");
+    Watch(t, "EEComplexUnit::FUN_005f077c", "@i:v");
+    Watch(t, "EEPhysics::FUN_0054770c", "uu:v");
+    Watch(t, "EEPlayerStatistics::FUN_0055dd66", "_u:r");
+    Replace(t, "EEPlayerStatistics::FUN_0055dbcf", (void *)Count);
+    Replace(t, "EEPlayerStatistics::FUN_0055db8e", (void *)Uncount);
+    Replace(t, "EEEffectManager::FUN_004fae07", (void *)ShowEffect);
+    while (t.Case(30000)) {
+        Place(t);
+        for (i = 0; i < kSavedGroupCount; i++) {
+            sGroupTable.Give((EESavedGroup *)sGroups[i]);
+            for (S32 j = 0; j < 3; j++)
+                sPlayers[j]->mSavedGroups[i] = sGroups[i];
+        }
+        for (i = 0; i < 2; i++) {
+            sClassTable.Give((EEUnitClass *)sClasses[i]);
+            sClasses[i]->mClassType = t.Random(1, 30);
+            if (t.OneIn(2))
+                sClasses[i]->mClassType = t.OneIn(2) ? kClassGate : kClassAirplane;
+            sClasses[i]->mIndex = t.OneIn(3) ? 0xdf : 7;
+            sClasses[i]->mIsInSet9 = t.OneIn(2);
+            sClasses[i]->mUnknown61e = t.OneIn(2);
+            sEffects[i]->mField_b0 = 0.5f;
+            sClasses[i]->mField_250 = t.OneIn(4) ? NULL : (EEGraphicEffect *)sEffects[i];
+            sUpgrades[i]->mHitPoints = t.Random(1, 4);
+            sThings[i]->mHitPoints = t.Random(1, 4);
+            sThings[i]->mComplexUnit = sThings[i];
+            sThings[i]->mUnknown1cc = t.OneIn(3) ? (EEComplexUnit *)sThings[2] : NULL;
+            sThings[i]->mAnimation = t.Random(0, 20);
+            sThings[i]->mUnknown27c = t.Random(0, 2);
+            sDoing[i].mState = t.Random(1, 100);
+            *(Doing **)&sThings[i]->mAction = t.OneIn(5) ? NULL : &sDoing[i];
+        }
+        if (t.OneIn(12))
+            sThings[1]->mComplexUnit = NULL;
+        // without one what's shown would be looked for in no unit, as in the original
+        if (sThings[1]->mComplexUnit == NULL)
+            sClasses[0]->mField_250 = NULL;
+        std::vector<S32> *queue = new (&sThings[1]->mBuildingQueue) std::vector<S32>;
+        for (i = t.Random(0, 2); i > 0; i--)
+            queue->push_back(i);
+        PutThing(t, change(sThings[0], t.Random(0, 2), t.OneIn(2)));
+        t.Put((U32)queue->size());
+        t.Put(sThings[1]->mUnknown27c);
     }
 }

@@ -315,3 +315,78 @@ bool FUN_00630e07(EEComplexUnit *unit, EEUnit *target)
         return true;
     return false;
 }
+
+// The new unit is one like it; the old one goes. isCounted is for the statistics.
+EEComplexUnit *FUN_00638670(EEUnit *unit, U32 number, bool isCounted)
+{
+    EEPlayer *player = (EEPlayer *)EEWorld::DAT_00918300.mPlayers[number];
+    float hitPoints = (float)unit->mHitPoints;
+    EEUnitClass *oldClass = unit->mClass;
+    float most = (float)unit->mUpgrade->mHitPoints;
+    float health = hitPoints / most;
+    EEComplexUnit *old = NULL;
+
+    unit->GetPlayer()->FUN_00559e80(unit->mComplexUnit);
+    for (S32 i = 0; i < kSavedGroupCount; i++) {
+        if (unit->GetPlayer()->mSavedGroups[i]->FUN_005f6507(unit->GetComplexUnit()))
+            unit->GetPlayer()->mSavedGroups[i]->FUN_005f6e9e(unit->mComplexUnit);
+    }
+    player->FUN_00558cb6(unit->mClass->mIndex, 0x7f);
+    EEUnit *made = FUN_0062f2e5(unit, number, NULL);
+    player->FUN_0055c0a2(unit->mClass->mIndex);
+
+    EEComplexUnit *other = made->mComplexUnit;
+    if (other != NULL) {
+        if (other->mClass->Slot54() && other->mUnknown340) {
+            if (!other->mClass->mIsInSet9 || other->mClass->mUnknown61e)
+                other->FUN_005efcf0(kStateIdle);
+            if (other->FUN_0049290c() > 0)
+                other->ClearBuildingQueue();
+            if (oldClass->mIsInSet9 && oldClass->mClassType != kClassGate)
+                other->FUN_005efd6d(unit->mComplexUnit->mAnimation, -1, false);
+            else if (oldClass->mClassType == kClassGate)
+                other->FUN_005efcf0(unit->mComplexUnit->GetState());
+        } else if (oldClass->mClassType == kClassAirplane) {
+            other->FUN_005efcf0(kStateCircle);
+        } else {
+            other->FUN_005efcf0(kStateIdle);
+        }
+        old = unit->mComplexUnit;
+        gPhysicsThread->FUN_0054770c(old, other);
+        if (old->mUnknown1cc == NULL)
+            unit->mClass->FUN_00601fc5(unit, other);
+        other->FUN_005e9664(0);
+        other->ClearBuildingQueue();
+        other->FUN_005e95d2();
+        other->FUN_005f077c(100000);
+        other->SetUnknown27c(0);
+        if (!other->mClass->mIsInSet9)
+            oldClass->FUN_0061ad41(other);
+    }
+    unit->FUN_00616c31(false, false, true);
+
+    if (isCounted) {
+        player->mStatistics.FUN_0055dbcf(5, 1);
+        U32 kind = EEPlayerStatistics::FUN_0055dd66(unit);
+        if (kind != 0) {
+            unit->GetPlayer()->mStatistics.FUN_0055db8e(kind, 1);
+            player->mStatistics.FUN_0055dbcf(kind, 1);
+        }
+        if (unit->mClass->mIndex != kUnitPathPoint) {
+            S32 type = unit->mClass->mClassType;
+            if (type == kClassBuilding || type == kClassBuilding19 || type == kClassGate || type == kClassMiningBuilding
+                || type == kClassFortress)
+                unit->GetPlayer()->mStatistics.FUN_0055dbcf(1, 1);
+            else
+                unit->GetPlayer()->mStatistics.FUN_0055dbcf(4, 1);
+        }
+    }
+
+    // what shows that it's damaged goes on
+    EEGraphicEffect *effect = unit->mClass->mField_250;
+    EEGraphicEffect *otherEffect;
+    if (effect != NULL && (otherEffect = other->mClass->mField_250) != NULL && old != NULL && old->mUnknown340
+        && effect->mField_b0 > health)
+        EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(other, otherEffect, 0, 0, 0, 0);
+    return other;
+}

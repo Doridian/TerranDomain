@@ -5,6 +5,8 @@
 #include "SmallWorld.h"
 #include "Watch.h"
 
+#include "../../src/ee/EEDoppelgangerManager.h"
+#include "../../src/ee/EETechTree.h"
 #include "../../src/ee/UnitFunctions.h"
 #include "../../src/lle/GETerrainMesh.h"
 
@@ -133,5 +135,116 @@ DIFFTEST(PiecesOfRow, "FUN_00636cdc")
         t.Put((U32)pieces.size());
         for (U32 j = 0; j < pieces.size(); j++)
             t.Put(pieces[j]);
+    }
+}
+
+// ---- a wall from one point to another ----
+
+static void __cdecl TilesOfLine(const GE2DPoint &from, const GE2DPoint &to, std::vector<U2DPoint<S32> > &tiles)
+{
+    sTest->Put(&from, 8);
+    sTest->Put(&to, 8);
+    tiles.push_back(U2DPoint<S32>(1, 2));
+}
+
+static S32 __cdecl WithOthers(std::vector<U2DPoint<S32> > &tiles, RTSPlayer *player, EEUnitClass *unitClass,
+                              std::vector<U2DPoint<S32> > &walls)
+{
+    sTest->Put((U32)tiles.size());
+    sTest->Put(player->mPlayerNumber);
+    sTest->Put(unitClass->mIndex);
+    for (S32 i = sTest->Random(0, 5); i > 0; i--)
+        walls.push_back(U2DPoint<S32>(sTest->Random(0, 9), sTest->Random(0, 9)));
+    return 0;
+}
+
+static void __cdecl SomePieces(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, EEMap *map)
+{
+    sTest->Put(map == (EEMap *)sMap);
+    for (U32 i = 0; i < tiles.size(); i++)
+        pieces.push_back(sTest->Random(0, 12));
+}
+
+static EEUnit *__fastcall MakePart(EEUnitClass *unitClass, int, S32 x, S32 y, U32 player, bool isPreloading, EEUnit *after)
+{
+    EEComplexUnit *part = sThings[sTest->Random(0, kThings - 1)];
+    sTest->Put(unitClass->mIndex);
+    sTest->Put(x);
+    sTest->Put(y);
+    sTest->Put(player);
+    sTest->Put(isPreloading);
+    PutThing(*sTest, after);
+    return part;
+}
+
+static EETechTreeNode *__fastcall TechnologyOf(EETechTree *, int, S32 id)
+{
+    sTest->Put(id);
+    return NULL;
+}
+
+static void __cdecl PutPosts(std::vector<EEComplexUnit *> &walls, std::vector<U2DPoint<S32> > &tiles, EEPlayer *player, EEMap *map)
+{
+    U32 i;
+    sTest->Put((U32)walls.size());
+    for (i = 0; i < walls.size(); i++)
+        PutThing(*sTest, walls[i]);
+    for (i = 0; i < tiles.size(); i++)
+        sTest->Put(&tiles[i], 8);
+    sTest->Put(player->mPlayerNumber);
+    sTest->Put(map == (EEMap *)sMap);
+}
+
+DIFFTEST(WallBuilt, "FUN_00629ddb")
+{
+    void (*build)(GE2DPoint, GE2DPoint, EEUnitClass *, EEPlayer *, bool, bool, std::vector<EEUnit *> &);
+    static Virtuals sClassTable;
+    static Virtuals sPlayerTable;
+    t.Function(build);
+    sTest = &t;
+    sClassTable.Copy("EEUnitClass::vftable", 60);
+    sClassTable.Set(12, (void *)MakePart);
+    sPlayerTable.Copy("EEPlayer::vftable", 60);
+    sPlayerTable.Set(21, Watch("can pay", "iiibip:b"));
+    sPlayerTable.Set(45, Watch("pays", "pif:v"));
+    Replace(t, "FUN_006357bf", (void *)TilesOfLine);
+    Replace(t, "FUN_00631d51", (void *)WithOthers);
+    Replace(t, "FUN_00636cdc", (void *)SomePieces);
+    Replace(t, "EEMap::FUN_00517c10", Watch("steep", "ii:r"));
+    Watch(t, "FUN_00638d2a", "_piiibb:b");
+    Watch(t, "FUN_00638628", "_uii:v");
+    Watch(t, "FUN_006364f6", "_tpi:u");
+    Replace(t, "EEUnit::FUN_00616f30", Watch("points", "@i:v"));
+    Watch(t, "EEComplexUnit::FUN_005eff65", "@bbb:v");
+    Watch(t, "EEDoppelgangerManager::FUN_0040e70f", "u:v");
+    Watch(t, "EEPlayer::FUN_005553f2", "u:v");
+    Replace(t, "EETechTree::FUN_004019a1", (void *)TechnologyOf);
+    Replace(t, "FUN_0062e73b", (void *)PutPosts);
+    while (t.Case(20000)) {
+        std::vector<EEUnit *> parts;
+        S32 player = t.Random(0, 2);
+        S32 i;
+
+        MakeWorld(t);
+        sPlayerTable.Give((EEPlayer *)sPlayers[player]);
+        for (i = 0; i < kThings; i++) {
+            sClassTable.Give((EEUnitClass *)sClasses[i]);
+            sClasses[i]->mIsInSet9 = !t.OneIn(4);
+            sClasses[i]->mUnknown61e = t.OneIn(3);
+            sClasses[i]->mClassType = t.OneIn(3) ? kClassGate : kClassBuilding;
+            sClasses[i]->mTech = 50 + i;
+            sThings[i]->mComplexUnit = sThings[i];
+            sThings[i]->mUnknown338 = t.OneIn(2);
+            sThings[i]->mAnimation = t.OneIn(3) ? 11 : 9;
+            sThings[i]->mPlayer = sPlayers[t.OneIn(3) ? t.Random(0, 2) : player];
+            sThings[i]->mTile = sTiles[i];
+            sTiles[i]->mSeenBy[player / 2] = t.Random(0, 2) << player % 2 * 16;
+        }
+        build(GE2DPoint(t.RandomFloat(0.0f, 9.0f), 1.0f), GE2DPoint(2.0f, t.RandomFloat(0.0f, 9.0f)), sClasses[0],
+              sPlayers[player], t.OneIn(2), t.OneIn(2), parts);
+        for (U32 j = 0; j < parts.size(); j++)
+            PutThing(t, parts[j]);
+        for (i = 0; i < kThings; i++)
+            t.Put(sThings[i]->mUnknown338);
     }
 }
