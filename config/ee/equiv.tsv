@@ -863,6 +863,7 @@
 0062c963	FUN_0062c963	emulated	the locals have one place less on the stack, and the operands of additions and multiplications are the other way round
 0062cbb3	FUN_0062cbb3	emulated	the operands of a multiplication are the other way round, and what it multiplies is loaded in another order
 0062e5d2	FUN_0062e5d2	emulated	jumps: two of them go straight to where the original gets after asking again what it knows already
+0062ea64	Class_0062ea64::Class_0062ea64	tested	order: y is stored one instruction later
 0062ebee	FUN_0062ebee	emulated	the operands of a multiplication are the other way round, and the table of the influence is loaded an instruction later
 0062f192	FUN_0062f192	emulated	the order of two registers in an address
 0062f4d3	FUN_0062f4d3	emulated	EEGameVariant::Get is inline in the original; registers; what follows the sums of the two kinds of storage is once in the original, twice in ours
@@ -883,6 +884,8 @@
 0063665f	FUN_0063665f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours
 00636c96	FUN_00636c96	emulated	jumps: the end is there twice in ours
 00638c1b	FUN_00638c1b	emulated	the hit points stay on the FPU's stack once more, and a number goes over the stack once less
+0063969a	FUN_0063969a	tested	inlining: the unit's region is made by a call, and the differences to it are kept in other places
+00639d7d	FUN_00639d7d	tested	inlining: the unit's region is made by a call, and the differences to it are kept in other places
 0063aad2	FUN_0063aad2	tested	inlining: the end of the vector is asked for by a call in the original
 0063dad6	EEInfluenceTable::FUN_0063dad6	emulated	the corner is copied once more in the original, and the four divisions stand in another order
 0051a61e	EEAmbientSoundManager::EEAmbientSoundManager	tested	the order of three stores
