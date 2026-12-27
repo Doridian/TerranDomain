@@ -2,28 +2,6 @@
 # what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
 # for anything), address (- if the original has it only inline, or not at all), what differs.
 # Read the whole listing before adding one: a row is for good. Sorted.
-??0?$vector@*@std@@QAE@ABV01@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
-??0?$vector@*@std@@QAE@ABV01@@Z	10012639	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10012a27	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10012a6e	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10012b20	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10012d87	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10012e02	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10012feb	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	100132b1	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10013498	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10013778	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10013c50	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	10013f30	the last of its copies (Copy) is a call in the original, inline in ours
-??0?$vector@*@std@@QAE@ABV01@@Z	1001582e	the last of its copies (Copy) is a call in the original, inline in ours
-??0Entry@SEConductor@@QAE@ABU01@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
-??0GETMMaterial@GETerrainMesh@@QAE@ABU01@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
-?AdjustHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@M@@UIsBefore@4@@Z	100441b6	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
-?Construct@std@@YAXPAUSampleEntry@SESoundManager@@ABU23@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
-?InsertBefore@?$UList@VU2DSparseArrayPointContainerNode@@@@QAEXPAU?$UListNode@VU2DSparseArrayPointContainerNode@@@@ABVU2DSparseArrayPointContainerNode@@@Z	10060938	the original fills the new node twice with the same
-?InsertUnguarded@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@UIsBefore@4@@Z	100439d7	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
-?InsertionSort@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@M@@PAUIndexedPoint@4@@Z	1004372f	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
-?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@M@@PAUIndexedPoint@4@@Z	100438b0	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
-?PushHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@M@@UIsBefore@4@@Z	10044502	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@M@@PAUIndexedPoint@4@@Z	100438b0	the copy of the middle point calls the base's copy constructor in the original, in ours it is inline; the same comparisons and moves
 ?UComputeCenterPoint@@YA?AV?$U2DPoint@J@@ABV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@_N@Z	100609ab	stack slots; both parts of a point are loaded before the sums in ours, one after the other in the original, which adds them up in the same order; back() is a call in the original, inline in ours
 ?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@@std@@@std@@QBEIXZ	-	inline in the original

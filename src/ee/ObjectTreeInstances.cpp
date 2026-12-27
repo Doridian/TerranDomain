@@ -112,11 +112,11 @@ typedef UWideString Key21;
 typedef std::pair<const Key21, U32> Value21;
 typedef std::tree<Key21, Value21, std::less<Key21>, std::allocator<Value21> > Tree21;
 
-#include "TreeInstances.h"
+#include "../dinkum/TreeInstances.h"
 struct TreeInstances {
 #include "ObjectTreeInstances.inl"
 };
-#include "TreeInstances.h"
+#include "../dinkum/TreeInstances.h"
 #include "ObjectTreeInstances.inl"
 
 #endif

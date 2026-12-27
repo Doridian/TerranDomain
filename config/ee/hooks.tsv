@@ -689,8 +689,10 @@
 004188a8	-	match	
 004188e9	-	match	
 0041890e	-	match	
+00418944	-	match	
 00418a26	-	match	
 00418a6b	-	match	
+00418be6	-	match	
 00418c3a	-	match	
 00418cfa	-	match	
 00418d34	-	match	
@@ -701,6 +703,7 @@
 00418f45	-	match	
 00418f6a	-	match	
 00418fc4	-	match	
+00419015	-	match	
 0041904a	-	match	
 004190b9	-	match	
 00419126	-	match	
@@ -712,12 +715,14 @@
 004192f5	-	match	
 00419316	-	match	
 0041934f	-	match	
+00419380	-	match	
 0041944b	-	match	
 004194c5	-	match	
 0041950b	-	match	
 0041959a	-	match	
 00419607	-	match	
 00419668	-	match	
+004196af	-	match	
 00419731	-	match	
 00419799	-	match	
 004197f3	-	match	
@@ -5692,11 +5697,13 @@
 004fe970	-	match	
 004fe9d0	-	match	
 004fea0a	-	match	
+004fea4b	-	match	
 004feace	-	match	
 004feb06	-	match	
 004feb32	-	match	
 004feb44	-	match	
 004feb61	-	match	
+004feb96	-	match	
 004febb3	-	match	
 004febc5	-	match	
 004febfc	EEGraphicalGoal::`scalar deleting dtor'	match	

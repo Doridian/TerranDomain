@@ -99,6 +99,7 @@ private:
     friend class SESMInstanceNode;
     friend class SESMPriorityOrder;
 
+public:         // for the library's instances (*Instances.cpp)
     // the structures' names are ours
     struct OneShotSound {
         SESample *mSample;
@@ -110,6 +111,8 @@ private:
         std::vector<SESMInstanceNode *> *mInstances;    // 0 once it's unloaded
         U32 mLoadCount;
     };
+
+private:
     struct Category {
         float mPercentage;
         U32 mMaxInstances;

@@ -31,12 +31,10 @@
 ??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	-	inline in the original
 ??RIsClusterOf@@QBE_NABU?$pair@V?$U2DRectangle@J@@K@std@@@Z	-	inline in the original's find_if (004694f3)
 ?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1e2a	the units are pushed from registers in the original, from memory in ours
-?AdjustHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	00419380	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?AdjustHeap@std@@YAXViterator@?$deque@PAVUWideString@@V?$allocator@PAVUWideString@@@std@@@1@HHPAVUWideString@@UEENameLess@@@Z	004028dd	the order in which two iterators are made
 ?Buy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAE_NI@Z	0053aa4a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Buy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAE_NI@Z	0053b0f5	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Construct@std@@YAXPAUVideoModeEntry@@ABU2@@Z	0053b3b4	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?CopyNodes@?$tree@KU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@AAEPAUNode@12@PAU312@0@Z	004fea4b	the pair's copy constructor is a call in the original, inline in ours
 ?FUN_00411b87@?$RTSRegionTable@PAVEEComplexUnit@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	-	inline in the original
 ?FUN_00411b87@?$RTSRegionTable@U?$pair@KJ@std@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	00411b87	the four quotients go through a rectangle on the stack in ours
 ?FUN_005f284f@?$UMemoryPoolChunk@VEEComplexUnit@@@@QBEXAAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	005f284f	the second loop's operator[] calls the iterator's operator+ in the original, is inline in ours
@@ -53,8 +51,6 @@
 ?InsertRange@?$vector@KV?$allocator@K@std@@@std@@AAEXV?$vector_iterator@KPAKAAK@2@V?$vector_iterator@KPBKABK@2@1Urandom_access_iterator_tag@2@@Z	00420ce2	two of its Copy are calls in the original, inline in ours
 ?InsertRange@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@AAEXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@V?$reverse_vector_iterator@V?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@std@@V?$U2DPoint@J@@@2@1Urandom_access_iterator_tag@2@@Z	0063ac7c	the iterator's + is inline in the original, called in ours
 ?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@PAVEEComplexUnit@@UUnitIDMore@@@Z	0063ca52	the unit before is loaded and stepped to at the end of the loop in ours, at its start in the original
-?InsertUnguarded@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	00418be6	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
-?InsertionSort@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418944	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?IsWorthIt@IsLandTarget@@QBE_NPAVEEComplexUnit@@@Z	-	inline in the original's 00445c85
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UFarther_004be721@@PAPAVEEComplexUnit@@@Z	004c1ad2	the units are pushed from registers in the original, from memory in ours; the first turn of a loop is apart in ours
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UShortestQueueSorter@@PAPAVEEComplexUnit@@@Z	004921cc	registers: the lengths of two queues, and the first turn of two loops is apart in ours
@@ -62,7 +58,6 @@
 ?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418abf	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?Previous@iterator@?$tree@PAVEEUnit@@U?$pair@QAVEEUnit@@K@std@@U?$less@PAVEEUnit@@@3@V?$allocator@U?$pair@QAVEEUnit@@K@std@@@3@@std@@AAEXXZ	00533168	one jump goes by way of a second test of the same flags in the original, straight on in ours
 ?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1fa9	the units are pushed from registers in the original, from memory in ours
-?PushHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	004196af	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
 ?Tidy@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@AAEXXZ	005e14ba	the original's destructor jumps to it
 ?Tidy@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads

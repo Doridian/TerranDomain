@@ -7,36 +7,11 @@
 
 #include "ErrorSystem.h"
 #include "FSFileSpec.h"
+#include "GEModelLegacy.h"
 #include "GEModelVersion.h"
 #include "GERasterizer.h"
 
 static const UString sPlayerColorGroup("player color");
-
-// What ConvertLegacyModel works with; all names are ours
-struct NewVertex {              // one more for a vertex that has other texture coordinates in some triangles
-    GETextureCoordinate mCoordinate;
-    U32 mVertex;                // the old one
-};
-
-struct Corner {
-    U32 mPolygon;
-    U32 mCorner;
-};
-
-struct SplitVertex : public NewVertex {
-    std::vector<Corner> mCorners;               // that have its coordinates
-};
-
-struct NewMaterial {
-    UString mName;
-    UString mTextureFilename;
-    std::vector<U32> mPolygons;
-    U32 mTextureIndex;
-};
-
-struct Triangle {
-    U32 mVertices[3];
-};
 
 S32 GEModel::LoadLegacyVersion(FSFileSpec &file, FrameMap &sharedFrames)
 {
@@ -392,7 +367,7 @@ S32 GEModel::ConvertLegacyModel()
     GETextureCoordinate coordinate;
     std::vector<NewVertex> newVertices;
     std::vector<NewMaterial> materials;
-    std::vector<std::vector<U32> > materialVertices;
+    std::vector<MaterialVertices> materialVertices;
     Corner corner;
     FrameMap::iterator shared;
     U32 frame;
@@ -575,12 +550,12 @@ S32 GEModel::ConvertLegacyModel()
                 if (vertex == triangles[materials[i].mPolygons[j]].mVertices[0]
                     || vertex == triangles[materials[i].mPolygons[j]].mVertices[1]
                     || vertex == triangles[materials[i].mPolygons[j]].mVertices[2]) {
-                    materialVertices[i].push_back(vertex);
+                    materialVertices[i].mVertices.push_back(vertex);
                     break;
                 }
     mVertexCount = 0;
     for (i = 0; i < materialVertices.size(); i++)
-        mVertexCount += materialVertices[i].size();
+        mVertexCount += materialVertices[i].mVertices.size();
     GEVertexArray **vertexArrays = new GEVertexArray *[mFrameCount];
     for (frame = 0; frame < mFrameCount; frame++) {
         shared = mSharedFrames.find(frame);
@@ -588,10 +563,10 @@ S32 GEModel::ConvertLegacyModel()
             next = 0;
             vertexArrays[frame] = rasterizer->CreateVertexArray(kVertexArrayStandard, mVertexCount);
             for (i = 0; i < materialVertices.size(); i++)
-                for (j = 0; j < materialVertices[i].size(); j++) {
-                    mVertexArrays[frame]->GetPoint(point, materialVertices[i][j]);
-                    mVertexArrays[frame]->GetNormal(normal, materialVertices[i][j]);
-                    mVertexArrays[frame]->GetTextureCoordinate(coordinate, materialVertices[i][j]);
+                for (j = 0; j < materialVertices[i].mVertices.size(); j++) {
+                    mVertexArrays[frame]->GetPoint(point, materialVertices[i].mVertices[j]);
+                    mVertexArrays[frame]->GetNormal(normal, materialVertices[i].mVertices[j]);
+                    mVertexArrays[frame]->GetTextureCoordinate(coordinate, materialVertices[i].mVertices[j]);
                     vertexArrays[frame]->SetPoint(point, next);
                     vertexArrays[frame]->SetNormal(normal, next);
                     vertexArrays[frame]->SetTextureCoordinate(coordinate, next);
@@ -615,13 +590,13 @@ S32 GEModel::ConvertLegacyModel()
     }
     U32 start = 0;
     for (i = 0; i < materialVertices.size(); i++) {
-        for (j = 0; j < materialVertices[i].size(); j++)
+        for (j = 0; j < materialVertices[i].mVertices.size(); j++)
             for (k = 0; k < materials[i].mPolygons.size(); k++) {
-                if (triangles[start + k].mVertices[0] == materialVertices[i][j])
+                if (triangles[start + k].mVertices[0] == materialVertices[i].mVertices[j])
                     mPolygonArrays[0]->SetVertexIndex1(start + k, j);
-                else if (triangles[start + k].mVertices[1] == materialVertices[i][j])
+                else if (triangles[start + k].mVertices[1] == materialVertices[i].mVertices[j])
                     mPolygonArrays[0]->SetVertexIndex2(start + k, j);
-                else if (triangles[start + k].mVertices[2] == materialVertices[i][j])
+                else if (triangles[start + k].mVertices[2] == materialVertices[i].mVertices[j])
                     mPolygonArrays[0]->SetVertexIndex3(start + k, j);
             }
         start += materials[i].mPolygons.size();
@@ -646,9 +621,9 @@ S32 GEModel::ConvertLegacyModel()
         mMaterials[i]->SetPolygonStartingIndex(polygonStart, 0);
         mMaterials[i]->SetPolygonRangeLength(materials[i].mPolygons.size(), 0);
         mMaterials[i]->SetVertexStartingIndex(vertexStart);
-        mMaterials[i]->SetVertexRangeLength(materialVertices[i].size());
+        mMaterials[i]->SetVertexRangeLength(materialVertices[i].mVertices.size());
         polygonStart += materials[i].mPolygons.size();
-        vertexStart += materialVertices[i].size();
+        vertexStart += materialVertices[i].mVertices.size();
     }
 
     // the materials' lists of triangles are left

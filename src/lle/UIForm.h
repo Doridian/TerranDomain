@@ -237,6 +237,7 @@ private:
     void SetMouseOverControl(UIControl *control);
     void UpdateHelpText(bool hasMoved);
 
+public:         // for the library's instances (*Instances.cpp)
     // a rectangle to be drawn, once on each surface
     struct DirtyRectangle {
         DirtyRectangle() { mDrawCount = 0; }
@@ -251,6 +252,8 @@ private:
         GERectangle mRectangle;
         U32 mDrawCount;
     };
+
+private:
 
     bool mHasToolTipShadow;
     std::vector<UIEventData> mEvents;                       // the database's, made when it opens

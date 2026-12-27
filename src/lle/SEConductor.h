@@ -88,6 +88,7 @@ private:
     friend class SEMixer;
     friend class SEScore;
 
+public:         // for the library's instances (*Instances.cpp)
     // a score that's loaded, or will be once the conductor is on
     struct Entry {
         UWideString mName;
@@ -95,6 +96,8 @@ private:
         S32 mID;
         U32 mLoadCount;
     };
+
+private:
 
     SEConductor();
     virtual ~SEConductor();

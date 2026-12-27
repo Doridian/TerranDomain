@@ -13,8 +13,14 @@
 
 #define DINKUM_SPEND8 size(), size(), size(), size(), size(), size(), size(), size()
 
+#ifdef DINKUM_FILL_DEFINED
+struct FillInstances;
+#endif
+
 namespace std {
 
+template <class In, class Out>
+Out copy(In first, In last, Out to);
 
 // what all others derive from, empty
 struct iterator_base {};
@@ -111,12 +117,28 @@ public:
     }
     vector(const vector &other) : mAllocator(other.mAllocator)
     {
+#if defined(LLE_BUILD) || defined(DINKUM_ASSIGN)        // not in ee: five of its functions need the other
+        if (Buy(other.size())) {
+            // the inliner's budget: Copy is a call of its own in the original (see insert)
+            begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin();
+            begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin();
+            mLast = Copy(other.begin(), other.end(), mFirst);
+        }
+#else
         if (Buy(other.size()))
             mLast = Copy(other.begin(), other.end(), mFirst);
+#endif
     }
     ~vector() { Tidy(); }
 
+#ifdef DINKUM_ASSIGN // see insert; only files that ask for these get them
+    vector &operator=(const vector &other)
+    {
+#include "assign.inl"
+    }
+#else
     vector &operator=(const vector &other);
+#endif
 
     iterator begin() { return iterator(mFirst); }
     const_iterator begin() const { return const_iterator(mFirst); }
@@ -225,6 +247,9 @@ public:
             mFirst = items;
         } else if ((size_type)(end() - where) < count) {
             Copy(where, end(), where.base() + count);
+#ifdef DINKUM_BYTES                     // the budget again: for bytes the next is called
+            begin() + 1, begin() + 1;
+#endif
             Fill(mLast, count - (end() - where), copied);
             mLast += count;
             fill(where, end() - count, copied);
@@ -263,6 +288,9 @@ public:
     void clear() { erase(begin(), end()); }
 
 private:
+#ifdef DINKUM_FILL_DEFINED
+    friend struct ::FillInstances;
+#endif
     template <class In>
     void Assign(In first, In last, random_access_iterator_tag)
     {
@@ -343,7 +371,7 @@ private:
             first->~T();
 #endif
     }
-#ifdef DINKUM_FILL_CALLED
+#if defined(DINKUM_FILL_CALLED) || defined(DINKUM_FILL_DEFINED)
     T *Fill(T *to, size_type count, const T &value);
 #else
     T *Fill(T *to, size_type count, const T &value)
@@ -371,6 +399,16 @@ private:
     T *mLast;
     T *mEnd;
 };
+
+#ifdef DINKUM_FILL_DEFINED    // in a file of its own: where VC6 has the body, it puts it inline
+template <class T, class Allocator>
+T *vector<T, Allocator>::Fill(T *to, size_type count, const T &value)
+{
+    for (; 0 < count; --count, ++to)
+        Construct(to, value);
+    return to;
+}
+#endif
 
 template <class In, class Out>
 inline Out copy(In first, In last, Out to)

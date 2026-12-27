@@ -343,6 +343,7 @@ UIControl *UIControlsTable::CreateFileComboBox(UIManager *manager, const GERecta
 {
     UIFileComboBox *comboBox = 0;
     std::vector<UWideString> strings;
+    GERectangle textBox;               // CreateComboBox has a use for one
     UIForm *form = manager->GetFormByID(mFormID);
 
     SetupStringArray(manager, strings);

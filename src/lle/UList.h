@@ -113,6 +113,9 @@ void UList<T>::InsertBefore(Node *node, const T &data)
     added->mData = data;
     added->mPrevious = 0;
     added->mNext = 0;
+    added->mData = data;            // the same again
+    added->mPrevious = 0;
+    added->mNext = 0;
     if (node != 0) {
         if (node->mPrevious != 0) {
             added->mPrevious = node->mPrevious;
@@ -121,7 +124,7 @@ void UList<T>::InsertBefore(Node *node, const T &data)
             added->mPrevious->mNext = added;
         } else {
             added->mNext = mFirst;
-            mFirst->mPrevious = added;
+            node->mPrevious = added;
             mFirst = added;
         }
     } else {

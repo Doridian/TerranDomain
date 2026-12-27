@@ -1,0 +1,116 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+100011a8	func	??_I@YGXPAXIHP6EX0@Z@Z	the instance that 1002c1e6 calls
+100011ee	func	??0?$pair@$$CBVUString@@K@std@@QAE@ABU01@@Z	the instance that 100177ab calls; the same code as ??0?$pair@$$CBVUString@@PAVGEModel@@@std@@QAE@ABU01@@Z, ??0?$pair@$$CBVUString@@PAVGETexture@@@std@@QAE@ABU01@@Z, which the linker folds
+10001b1e	func	??0?$U2DPoint@M@@QAE@ABV0@@Z	the instance that 10014891 calls; the same code as ??0?$U2DPoint@J@@QAE@ABV0@@Z, ??4?$U2DPoint@M@@QAEAAV0@ABV0@@Z, which the linker folds
+10001c97	func	??0IsBefore@?$U2DGrahamsAlgorithm@M@@QAE@ABU01@@Z	the instance that 10013035 calls
+10003c74	func	?Extend@?$U2DRectangle@M@@QAEXABV?$U2DPoint@M@@@Z	the instance that 100413ec calls
+100049ef	func	??_H@YGXPAXIHP6EX0@Z@Z	the instance that 1002c365 calls
+10006d40	func	??4GETMPolygon@GETerrainMesh@@QAEAAU01@ABU01@@Z	the instance that 100069aa calls
+10006d8e	func	??4GETMRenderVertex@GETerrainMesh@@QAEAAU01@ABU01@@Z	the instance that 100069aa calls
+1000b264	func	??0NECDIServer@@QAE@ABU0@@Z	the instance that 1000a881 calls
+1000b2da	func	??4NECDIServer@@QAEAAU0@ABU0@@Z	the instance that 1000ad62 calls
+1000f025	func	??_GGEText@@QAEPAXI@Z	the instance that 1000ef13 calls
+100163f2	func	??1GETMMaterial@GETerrainMesh@@QAE@XZ	the instance that 100163ba calls
+10016843	func	?_Raise@exception@std@@QBEXXZ	the instance that 100166af calls
+10016866	func	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	the instance that 100166af calls
+100168ca	func	??1logic_error@std@@UAE@XZ	the instance that 100166af calls
+10019dba	func	?Construct@std@@YAXPAU?$pair@$$CBEE@1@ABU21@@Z	the instance that 100166af calls
+10019e66	func	?Construct@std@@YAXPAU?$pair@$$CBMVUWideString@@@1@ABU21@@Z	the instance that 10017361 calls
+10019ecc	func	?Construct@std@@YAXPAVUString@@ABV2@@Z	the instance that 10018c95 calls
+10019ede	func	?Construct@std@@YAXPAVUWideString@@ABV2@@Z	the instance that 1001950c calls
+10019ef0	func	??4Character@GEFontBitmap@@QAEAAU01@ABU01@@Z	the instance that 10012b6a calls
+10019f39	func	??4GETMMaterial@GETerrainMesh@@QAEAAU01@ABU01@@Z	the instance that 10012e4c calls
+10019f70	func	??4Entry@SEConductor@@QAEAAU01@ABU01@@Z	the instance that 100134df calls
+10019f97	func	??4SampleEntry@SESoundManager@@QAEAAU01@ABU01@@Z	the instance that 100137c2 calls
+10019fb8	func	??4DirtyRectangle@UIForm@@QAEAAU01@ABU01@@Z	the instance that 10019a9e calls
+10019fdd	func	??_GGETMMaterial@GETerrainMesh@@QAEPAXI@Z	the instance that 10012e4c calls
+1001a015	func	??_GEntry@SEConductor@@QAEPAXI@Z	the instance that 100134df calls
+1001a031	func	??_GESChecksumEntry@@QAEPAXI@Z	the instance that 100127ab calls; the same code as ??_GSampleEntry@SESoundManager@@QAEPAXI@Z, which the linker folds
+1001a04d	func	??0?$pair@$$CBMVUWideString@@@std@@QAE@ABU01@@Z	the instance that 100191f6 calls
+1001a06a	func	??0?$pair@$$CBVUString@@UArchivedFile@FSArchive@@@std@@QAE@ABU01@@Z	the instance that 10017891 calls
+1001a08a	func	??0?$pair@$$CBVUWideString@@V1@@std@@QAE@ABU01@@Z	the instance that 10017914 calls
+1001a317	func	?Clear@?$UList@VU2DSparseArrayPointContainerNode@@@@QAEXXZ	the instance that 10002402 calls
+1001ade6	func	?Construct@std@@YAXPAUSampleEntry@SESoundManager@@ABU23@@Z	the instance that 10019a4a calls
+1001ae0b	func	??0GETMMaterial@GETerrainMesh@@QAE@ABU01@@Z	the instance that 100199c2 calls
+1001ae42	func	??0Entry@SEConductor@@QAE@ABU01@@Z	the instance that 10019a1e calls
+1001b319	func	?Remove@?$UList@VU2DSparseArrayPointContainerNode@@@@QAEXPAU?$UListNode@VU2DSparseArrayPointContainerNode@@@@@Z	the instance that 1001a317 calls
+1001b70a	func	?Delete@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAEXPAU?$UListNode@VU2DSparseArrayPointContainerNode@@@@@Z	the instance that 1001b319 calls
+1001b764	func	?Delete@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAEXPAU?$UListNode@PAVGELODVertex@@@@@Z	the instance that 1001b353 calls; the same code as ?Delete@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAEXPAU?$UListNode@PAVGELODPolygon@@@@@Z, ?Delete@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAEXPAU?$UListNode@PAVGELODMetaVertex@@@@@Z, which the linker folds
+1001b9a4	func	??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODVertex@@@@@@QAEPAXI@Z	the instance that 1001ba5a calls; the same code as ??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODPolygon@@@@@@QAEPAXI@Z, ??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODMetaVertex@@@@@@QAEPAXI@Z, which the linker folds
+1001ba5a	func	?Clear@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAE_NXZ	the instance that 1001b95d calls; the same code as ?Clear@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAE_NXZ, ?Clear@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE_NXZ, which the linker folds
+1001bafe	func	?Clear@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NXZ	the instance that 1001bab7 calls; the same code as ?Clear@?$UMemoryPool@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QAE_NXZ, which the linker folds
+1001ceea	func	?Construct@std@@YAXPAU?$pair@$$CBKVUString@@@1@ABU21@@Z	the instance that 1001cd15 calls
+1001ddd8	func	?Destroy@std@@YAXPAU?$pair@$$CBVUWideString@@UESProfileHistory@@@1@@Z	the instance that 1001d8f0 calls
+10020be2	func	?Construct@std@@YAXPAU?$pair@$$CBVUString@@UArchivedFile@FSArchive@@@1@ABU21@@Z	the instance that 1001f9fb calls
+10020c04	func	?Construct@std@@YAXPAU?$pair@$$CBVUWideString@@V1@@1@ABU21@@Z	the instance that 1001fb8f calls
+10020c29	func	?Destroy@std@@YAXPAU?$pair@$$CBVUWideString@@V1@@1@@Z	the instance that 10020772 calls
+10024e71	func	?Construct@std@@YAXPAVFSArchive@@ABV2@@Z	the instance that 10024503 calls
+10024e83	func	?Construct@std@@YAXPAVFSFileSpec@@ABV2@@Z	the instance that 100248c8 calls
+1002524b	func	?Construct@std@@YAXPAUCorner@@ABU2@@Z	the instance that 1002a490 calls; the same code as ?Construct@std@@YAXPAV?$U2DPoint@J@@ABV2@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKPAVUIEvent@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJPAVFSPersistent@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBEPAUNEPlayerTiming@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBEPAV?$deque@PAUNEXferFile@@V?$allocator@PAUNEXferFile@@@std@@@std@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKK@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKE@1@ABU21@@Z, which the linker folds
+1002804b	func	??0Character@GEFontBitmap@@QAE@XZ	the instance that 1002724e calls
+10028541	func	?Construct@std@@YAXPAUCharacter@GEFontBitmap@@ABU23@@Z	the instance that 1002813b calls
+10029b3f	func	??_EGEVector@@QAEPAXI@Z	the instance that 100293cc calls; the same code as ??_EGE3DPoint@@QAEPAXI@Z, ??_EGEBoundingBox@@QAEPAXI@Z, ??_E?$UListNode@VU2DSparseArrayPointContainerNode@@@@QAEPAXI@Z, ??_E?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAEPAXI@Z, ??_EVertex@@QAEPAXI@Z, which the linker folds
+10029b71	func	??0Vertex@@QAE@XZ	the instance that 100293cc calls
+1002c149	func	??0NewMaterial@@QAE@XZ	the instance that 1002a974 calls
+1002c16f	func	??1NewMaterial@@QAE@XZ	the instance that 1002a974 calls
+1002c1e6	func	??_ELegacyPolygon@GEModel@@QAEPAXI@Z	the instance that 1002a974 calls
+1002d6c5	func	??1SplitVertex@@QAE@XZ	the instance that 1002d3e2 calls
+1002df0d	func	??0NewMaterial@@QAE@ABU0@@Z	the instance that 1002d982 calls
+1002e1b9	func	?Construct@std@@YAXPAUSplitVertex@@ABU2@@Z	the instance that 1002d3e2 calls
+1002e1dd	func	?Construct@std@@YAXPAUNewMaterial@@ABU2@@Z	the instance that 1002d982 calls
+1002e1ef	func	??4SplitVertex@@QAEAAU0@ABU0@@Z	the instance that 1002dfda calls
+1002e218	func	??4NewMaterial@@QAEAAU0@ABU0@@Z	the instance that 1002e170 calls
+1002e24b	func	??_GNewMaterial@@QAEPAXI@Z	the instance that 1002d982 calls
+1002f591	func	??_E?$UList@PAVGELODMetaVertex@@@@QAEPAXI@Z	the instance that 1002ece3 calls
+1002fff4	func	?New@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAEPAU?$UListNode@PAVGELODVertex@@@@XZ	the instance that 1002ff58 calls; the same code as ?New@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAEPAU?$UListNode@PAVGELODPolygon@@@@XZ, ?New@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAEPAU?$UListNode@PAVGELODMetaVertex@@@@XZ, which the linker folds
+100300dd	func	?Grow@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@AAE_NXZ	the instance that 1002fff4 calls; the same code as ?Grow@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@AAE_NXZ, ?Grow@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@AAE_NXZ, which the linker folds
+10030150	func	??0?$UMemoryPoolChunk@U?$UListNode@PAVGELODVertex@@@@@@QAE@K@Z	the instance that 100300dd calls; the same code as ??0?$UMemoryPoolChunk@U?$UListNode@PAVGELODPolygon@@@@@@QAE@K@Z, ??0?$UMemoryPoolChunk@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE@K@Z, which the linker folds
+100301bc	func	?SetSize@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAE_NKKK@Z	the instance that 100300dd calls; the same code as ?SetSize@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAE_NKKK@Z, ?SetSize@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE_NKKK@Z, which the linker folds
+10034898	func	?Construct@std@@YAXPAVGEBoundingBox@@ABV2@@Z	the instance that 10034340 calls
+10034a48	func	??_GGE3DPoint@@QAEPAXI@Z	the instance that 10012b6a calls; the same code as ??_GGERectangle@@QAEPAXI@Z, ??_GCharacter@GEFontBitmap@@QAEPAXI@Z, ??_GGEBoundingBox@@QAEPAXI@Z, which the linker folds
+100366e9	func	?Construct@std@@YAXPAVGERectangle@@ABV2@@Z	the instance that 10036399 calls; the same code as ?Construct@std@@YAXPAUNEPendingMessage@@ABU2@@Z, which the linker folds
+10038bd0	func	??0GETMRenderVertex@GETerrainMesh@@QAE@XZ	the instance that 100389b7 calls
+10038dbe	func	??_EGETMTileRow@GETerrainMesh@@QAEPAXI@Z	the instance that 10038bf0 calls; the same code as ??_EGETMPointRow@GETerrainMesh@@QAEPAXI@Z, which the linker folds
+10041a79	func	??0GETMMaterial@GETerrainMesh@@QAE@XZ	the instance that 1003c5a0 calls
+10041ab5	func	??0?$pair@JJ@std@@QAE@ABJ0@Z	the instance that 10040b80 calls
+1004243f	func	?Construct@std@@YAXPAVGE3DPoint@@ABV2@@Z	the instance that 1002a624 calls; the same code as ?Construct@std@@YAXPAUOneShotSound@SESoundManager@@ABU23@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJU?$pair@JJ@std@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBMU?$pair@JJ@std@@@1@ABU21@@Z, which the linker folds
+10042453	func	??0?$pair@MU?$pair@JJ@std@@@std@@QAE@ABMABU?$pair@JJ@1@@Z	the instance that 10040b80 calls
+10042fef	func	?Construct@std@@YAXPAUIndexedPoint@?$U2DGrahamsAlgorithm@M@@ABU23@@Z	the instance that 1004255f calls
+10043300	func	??0IndexedPoint@?$U2DGrahamsAlgorithm@M@@QAE@ABU01@@Z	the instance that 100432ae calls
+100442fb	func	?swap@std@@YAXAAUIndexedPoint@?$U2DGrahamsAlgorithm@M@@0@Z	the instance that 10042881 calls; the same code as ?IterSwap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@0PAUIndexedPoint@?$U2DGrahamsAlgorithm@M@@@Z, which the linker folds
+100446e2	func	?Construct@std@@YAXPAUGETMMaterial@GETerrainMesh@@ABU23@@Z	the instance that 1003fdd1 calls
+10046068	func	?Construct@std@@YAXPAVESChecksumEntry@@ABV2@@Z	the instance that 1001c891 calls; the same code as ?Construct@std@@YAXPAU?$pair@$$CBVUString@@PAVGEModel@@@1@ABU21@@Z, which the linker folds
+10046675	func	?Construct@std@@YAXPAUMaterialVertices@@ABU2@@Z	the instance that 1002dc5b calls; the same code as ?Construct@std@@YAXPAV?$vector@KV?$allocator@K@std@@@1@ABV21@@Z, which the linker folds
+10049ce3	func	?Construct@std@@YAXPAVGE3DPlane@@ABV2@@Z	the instance that 100498e9 calls
+1004a290	func	?DeleteWrappers@@YAXXZ	the instance that 1004a2cc calls
+1004a506	func	?GEShutdown@@YAX_N@Z	the instance that the original's data points to
+100511df	func	??_EParameter@NEProtocolConfiguration@@QAEPAXI@Z	the instance that 100513bc calls
+10051a12	func	??0Parameter@NEProtocolConfiguration@@QAE@XZ	the instance that 10051187 calls
+10056a19	func	??0?$pair@KE@std@@QAE@ABKABE@Z	the instance that 10054154 calls
+10057324	func	?Construct@std@@YAXPAEABE@Z	the instance that 10057077 calls
+10059725	func	?Construct@std@@YAXPAUEntry@SEConductor@@ABU23@@Z	the instance that 1005939e calls
+1005d7dc	func	?Delete@?$UMemoryPool@VSESMInstanceNode@@@@QAEXPAVSESMInstanceNode@@@Z	the instance that 10059f4d calls
+1005d83f	func	?New@?$UMemoryPool@VSESMInstanceNode@@@@QAEPAVSESMInstanceNode@@XZ	the instance that 1005ac03 calls
+1005d921	func	?SetSize@?$UMemoryPool@VSESMInstanceNode@@@@QAE_NKKK@Z	the instance that 1005b20c calls
+1005db74	func	??0?$UMemoryPoolChunk@VSESMInstanceNode@@@@QAE@K@Z	the instance that 1005d921 calls
+1005dbf4	func	?Grow@?$UMemoryPool@VSESMInstanceNode@@@@AAE_NXZ	the instance that 1005d83f calls
+1005e2aa	func	?Clear@?$UMemoryPool@VSESMInstanceNode@@@@QAE_NXZ	the instance that 10059eda calls
+1005e30e	func	??1?$UMemoryPoolChunk@VSESMInstanceNode@@@@QAE@XZ	the instance that 1005e2aa calls
+100605bf	func	?DistanceToSquared@?$U2DPoint@J@@QBEJABV1@@Z	the instance that 100600ed calls
+100608de	func	?InsertAfter@?$UList@VU2DSparseArrayPointContainerNode@@@@QAEXPAU?$UListNode@VU2DSparseArrayPointContainerNode@@@@ABVU2DSparseArrayPointContainerNode@@@Z	the instance that 1005fb44 calls
+10060b4e	func	?DumpStats@?$UMemoryPool@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QAEX_N@Z	the instance that 1005fe8f calls
+10060bae	func	?SetSize@?$UMemoryPool@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QAE_NKKK@Z	the instance that 10060419 calls
+10060d8f	func	??0?$UMemoryPoolChunk@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QAE@K@Z	the instance that 10060bae calls
+10060e11	func	??1?$UMemoryPoolChunk@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	the instance that 1001bafe calls; the same code as ??1?$UMemoryPoolChunk@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QAE@XZ, which the linker folds
+10060e2c	func	??0?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	the instance that 10060d8f calls
+10060e42	func	?New@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAEPAU?$UListNode@VU2DSparseArrayPointContainerNode@@@@XZ	the instance that 100608de calls
+10060f2a	func	?GetUsedCount@?$UMemoryPool@VSESMInstanceNode@@@@QBEKXZ	the instance that 1001ba5a calls; the same code as ?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QBEKXZ, which the linker folds
+10060f5f	func	??8?$U2DPoint@J@@QBE_NABV0@@Z	the instance that 100609ab calls
+10060f7b	func	?Grow@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@AAE_NXZ	the instance that 10060e42 calls
+10060fee	func	??0?$UMemoryPoolChunk@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@K@Z	the instance that 10060f7b calls
+10061068	func	?SetSize@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NKKK@Z	the instance that 10060f7b calls
+10063975	func	?Construct@std@@YAXPAVUGraphSeries@@ABV2@@Z	the instance that 10062df8 calls
+10063f0d	func	?Construct@std@@YAXPAKABK@Z	the instance that 1005d1b6 calls
+10073433	func	??RUIHotKeySorter@@QAE_NABQAVUIHotKey@@0@Z	the instance that 10073382 calls

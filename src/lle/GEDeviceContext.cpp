@@ -2,6 +2,9 @@
 
 #include "../common/Platform.h"
 
+std::map<HWND__ *, GEDeviceContext::GEDCCriticalSection> GEDeviceContext::sHDC;
+GEDeviceContext::GEDCCriticalSection GEDeviceContext::sLock;
+
 HDC__ *GEDeviceContext::GetDeviceContext(HWND__ *window)
 {
     return GetDC(window);

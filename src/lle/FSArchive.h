@@ -45,12 +45,15 @@ public:
     S32 SetTag(const UWideString &name, const UWideString &value);      // an empty value removes it
 
 private:
+public:         // for the library's instances (*Instances.cpp)
     // The FAT's entry behind the name, as it is in the file.
     struct ArchivedFile {
         S32 mStart;
         S32 mEnd;               // its last byte; mStart if it's empty
         S32 mLength;
     };
+
+private:
 
     typedef std::map<UString, ArchivedFile> FAT;
     typedef std::map<UWideString, UWideString> Tags;

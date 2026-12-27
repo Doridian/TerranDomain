@@ -7,6 +7,9 @@
 #include "algorithm"
 #include "memory.inl"
 #include "vector"
+#ifdef DINKUM_ASSIGN
+#include "stdexcept"
+#endif
 
 namespace std {
 
@@ -69,9 +72,34 @@ public:
 
     deque()
         : mAllocator(Allocator()), mMap(0), mMapSize(0), mOffset(0), mSize(0) {}
+#ifdef DINKUM_ASSIGN // as vector's
+    deque(const deque &other) : mAllocator(other.mAllocator), mMap(0), mMapSize(0), mOffset(0), mSize(0)
+    {
+        insert(begin(), other.begin(), other.end());
+    }
+#else
     deque(const deque &other);
+#endif
     ~deque() { Tidy(); }
+#ifdef DINKUM_ASSIGN
+    deque &operator=(const deque &other)
+    {
+        if (this == &other) {
+        } else if (other.size() == 0) {
+            clear();
+        } else if (other.size() <= size()) {
+            iterator last = copy(other.begin(), other.end(), begin());
+            erase(last, end());
+        } else {
+            iterator middle = other.begin() + size();
+            copy(other.begin(), middle, begin());
+            insert(end(), middle, other.end());
+        }
+        return *this;
+    }
+#else
     deque &operator=(const deque &other);
+#endif
 
     iterator begin() const { return iterator(mOffset, this); }
     iterator end() const { return iterator(mOffset + mSize, this); }
@@ -181,7 +209,11 @@ private:
     void Insert(iterator where, iterator first, iterator last, IteratorTag);
     void Free();
     void GrowMap(size_type blocks);
+#ifdef DINKUM_ASSIGN
+    void Xlen() const { length_error("deque<T> too long")._Raise(); }
+#else
     void Xlen() const;                          // throws: too long
+#endif
     static size_type max_size()
     {
         size_type count = (size_type)-1 / sizeof(T);
@@ -312,7 +344,8 @@ void deque<T, Allocator>::Insert(iterator where, iterator first, iterator last, 
         } else {
             for (i = 0; i < count; ++i)
                 push_back(begin()[before + after - count + i]);
-            iterator from = begin() + before;
+            iterator from = begin();
+            from += before;
             copy_backward(from, from + after - count, from + after);
             copy(first, last, from);
         }

@@ -29,7 +29,6 @@
 004fa745	library	std::vector::Fill: what our function that calls it has there
 004fdf1d	library	std::vector::Fill: what our function that calls it has there
 004fe670	library	std::vector::constructor: what our function that calls it has there
-004fea4b	library	std::tree::CopyNodes: what our function that calls it has there
 00504fdc	library	std::tree::Tidy: another type's is the same code
 005050f7	library	std::tree::Tidy: another type's is the same code
 0050527b	library	std::vector::Tidy: another type's is the same code

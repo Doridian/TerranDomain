@@ -112,8 +112,10 @@
 004188a8	func	?MakeHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@0PAHPAK@Z	the instance that 0041814d calls
 004188e9	func	?pop_heap@std@@YAXV?$vector_iterator@KPAKAAK@1@0@Z	the instance that 00418184 calls
 0041890e	func	?copy@std@@YA?AV?$vector_iterator@UUnit@EECPPersonnelRequest@@PAU12@AAU12@@1@V21@00@Z	the instance that 004183e4 calls; the same code as ?copy@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@00@Z, which the linker folds
+00418944	func	?InsertionSort@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	the instance that 00418448 calls
 00418a26	func	?make_heap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@@Z	the instance that 0041847c calls
 00418a6b	func	?sort_heap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@@Z	the instance that 0041847c calls
+00418be6	func	?InsertUnguarded@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	the instance that 0041859d calls
 00418c3a	func	?InsertionSort@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UIsLower@?$U2DPolygon@J@@PAV?$U2DPoint@J@@@Z	the instance that 0041860e calls
 00418cfa	func	?make_heap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UIsLower@?$U2DPolygon@J@@@Z	the instance that 00418637 calls
 00418d34	func	?sort_heap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UIsLower@?$U2DPolygon@J@@@Z	the instance that 00418637 calls
@@ -134,11 +136,13 @@
 004192f5	func	?IterSwap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0PAV?$U2DPoint@J@@@Z	the instance that 00418f45 calls
 00419316	func	?PushHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@HHK@Z	the instance that 00418f6a calls
 0041934f	func	?PopHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@00KPAH@Z	the instance that 00418fc4 calls
+00419380	func	?AdjustHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	the instance that 004190b9 calls
 0041944b	func	?PopHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	the instance that 00419126 calls
 0041950b	func	?AdjustHeap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@HHV?$U2DPoint@J@@UIsLower@?$U2DPolygon@J@@@Z	the instance that 0041917f calls
 0041959a	func	?PopHeap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@0UIsLower@?$U2DPolygon@J@@PAV?$U2DPoint@J@@@Z	the instance that 004191d8 calls
 00419607	func	?PushHeap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@HHV?$U2DPoint@J@@@Z	the instance that 00419201 calls; the same code as ?PushHeap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@HHV?$U2DPoint@J@@U?$less@V?$U2DPoint@J@@@1@@Z, which the linker folds
 00419668	func	?PopHeap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@00V?$U2DPoint@J@@PAH@Z	the instance that 0041928a calls
+004196af	func	?PushHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	the instance that 00419380 calls
 00419731	func	?PopHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@00UIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@PAH@Z	the instance that 0041944b calls
 00419799	func	?PushHeap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@HHV?$U2DPoint@J@@UIsLower@?$U2DPolygon@J@@@Z	the instance that 0041950b calls
 004197f3	func	?PopHeap@std@@YAXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@1@00V?$U2DPoint@J@@UIsLower@?$U2DPolygon@J@@PAH@Z	the instance that 0041959a calls
@@ -843,6 +847,7 @@
 004fdf8e	func	?copy_backward@std@@YA?AV?$vector_iterator@VEEGraphicalGoal@@PAV1@AAV1@@1@V21@00@Z	the instance that 004fdc0b calls
 004feb06	func	?Copy@?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@AAEPAVEEGraphicalGoal@@V?$vector_iterator@VEEGraphicalGoal@@PAV1@AAV1@@2@0PAV3@@Z	the instance that 004fdc0b calls
 004feb44	func	?Construct@std@@YAXPAU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@1@ABU21@@Z	the instance that 004fe4dc calls
+004feb96	func	??0?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@QAE@ABU01@@Z	the instance that 004fea4b calls
 00504eaa	func	?push_back@?$vector@URenderPlacedBuilding@@V?$allocator@URenderPlacedBuilding@@@std@@@std@@QAEXABURenderPlacedBuilding@@@Z	the instance that 00501c29 calls
 00504ed6	func	?pop_back@?$vector@URenderPlacedBuilding@@V?$allocator@URenderPlacedBuilding@@@std@@@std@@QAEXXZ	the instance that 00500db2 calls
 00504f0a	func	?push_back@?$vector@PAURenderUnit@@V?$allocator@PAURenderUnit@@@std@@@std@@QAEXABQAURenderUnit@@@Z	the instance that 00502622 calls

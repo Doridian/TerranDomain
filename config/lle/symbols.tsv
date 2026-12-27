@@ -2,21 +2,34 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+10001159	func	??_EFSFile@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 10001287	func	??_EESChecksum@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 100015fe	func	??_EESCallerLog@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+100016c7	func	??_EFSBasicFile@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 1000182a	func	??_ETSLockable@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002219	func	??_EU2DFractal@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1000247f	func	??_EU2DSparseArrayPointContainer@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002775	func	??_EURegistry@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
-10002ea3	func	??_EUReferenceCounter@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10002809	func	??_EUResourceFile@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10002893	func	??_EUDataCompression@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100029dd	func	??_EFSMemoryFile@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10002ae1	func	??_EFSArchive@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10002bc8	func	??_EFSChunk@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10002caf	func	??_EFSDebugFile@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10002d73	func	??_EFSPersistent@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10002e24	func	??_EFSPersistentList@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10002ea3	func	??_EUReferenceCounter@@MAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes; the same code as ??_EGESurface@@MAEPAXI@Z, ??_EGEMovie@@MAEPAXI@Z, which the linker folds
 1000319e	func	??_EGETexture@@MAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10003356	func	??_EGEVertexArray@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10003934	func	??_EGEBitmap@@EAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10003eef	func	??_EGEFontBitmap@@MAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 1000402d	func	??_EGEFont@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
-1000477d	func	??_EGEMaterial@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+1000477d	func	??_EGEMaterial@@MAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 10004a1c	func	??_EGEPolygonArray@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
-10004a84	func	ESProfile::~ESProfile	exported; the same code as GETerrainMesh::GETMRenderVertex::~GETMRenderVertex, GEFontBitmap::Character::~Character, which the linker folds
+10004a84	func	ESProfile::~ESProfile	exported; the same code as GETerrainMesh::GETMRenderVertex::~GETMRenderVertex, GEFontBitmap::Character::~Character, ??1LegacyPolygon@GEModel@@QAE@XZ, ??1?$U2DPoint@J@@QAE@XZ, which the linker folds
 100056d1	func	??_EGEModel@@MAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10005c6e	func	??_EGEScreen@@MAEPAXI@Z	slot 19 of its vtable: the deleting destructor VC6 makes
+10006cdf	func	??_EGETerrainMesh@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 100072c8	func	??_EGERasterizer@@MAEPAXI@Z	slot 69 of its vtable: the deleting destructor VC6 makes
 10007949	func	??_EISEntity@@MAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
 100079f4	func	??_EISDevice@@MAEPAXI@Z	slot 7 of its vtable: the deleting destructor VC6 makes
@@ -26,24 +39,89 @@
 1000808f	func	??_EISExtendedKey@@EAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
 10008166	func	??_EISMouseAxis@@EAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
 100082ba	func	??_EISMouseButton@@EAEPAXI@Z	slot 14 of its vtable: the deleting destructor VC6 makes
-1000b4ce	func	??_ESEConductor@@QAEPAXI@Z	among the exported class's inline members: its size and destructor; the deleting destructor VC6 makes
+1000864e	func	??_ENEMAddPlayer@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000888b	func	??_ENEMClientConnectionRequest@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10008a1e	func	??_ENEMClientConnectionRequestResponse@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10008d2b	func	??_ENEMClientReconnectionRequestResponse@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10008dea	func	??_ENEMessage@@MAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes; the same code as ??_ENEMAddPlayerResponse@@UAEPAXI@Z, ??_ENEMClientRequestPause@@UAEPAXI@Z, ??_ENEMServerIsAlive@@UAEPAXI@Z, ??_ENEMStopGame@@UAEPAXI@Z, ??_ENEMStopGameResponse@@UAEPAXI@Z, ??_EUIEvent@@UAEPAXI@Z, which the linker folds
+10008f2c	func	??_ENEMPlayerInput@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000908b	func	??_ENEMCommunicationsTick@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100091bc	func	??_ENEMCommunicationsTickResponse@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10009536	func	??_ENEMClientDisconnectionNotification@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes; the same code as ??_ENEMClientDisconnectionNotificationResponse@@UAEPAXI@Z, ??_ENEMPauseGameResponse@@UAEPAXI@Z, ??_ENEMPlayerConnectionCheck@@UAEPAXI@Z, ??_ENEMPlayerConnectionCheckResponse@@UAEPAXI@Z, ??_ENEMRemovePlayer@@UAEPAXI@Z, ??_ENEMStartGame@@UAEPAXI@Z, ??_ENEMStartGameResponse@@UAEPAXI@Z, ??_ENEMUnPauseGameResponse@@UAEPAXI@Z, which the linker folds
+10009b18	func	??_ENEMClientReconnectionRequest@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes; the same code as ??_ENEMPauseGame@@UAEPAXI@Z, ??_ENEMPhysicsTick@@UAEPAXI@Z, ??_ENEMUnPauseGame@@UAEPAXI@Z, ??_ENEMWorldDatabaseChecksum@@UAEPAXI@Z, ??_ENEMWorldDatabaseChecksumResponse@@UAEPAXI@Z, ??_ENEMXferStatus@@UAEPAXI@Z, which the linker folds
+10009cb0	func	??_ENEMXferMessage@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000a187	func	??_ENESynchronousCommunications@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000a5f5	func	??_ENESynchronousClient@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000b203	func	??_ENESynchronousServer@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000b4ce	func	??_ESEConductor@@EAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 1000bc3c	func	??_ESESMInstanceNode@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
-1000bf4c	func	??_ESEScore@@QAEPAXI@Z	among the exported class's inline members: its size and destructor; the deleting destructor VC6 makes
-1001568f	func	?GetEntityCount@UIEntityGroup@@QAEKXZ	its export; the same code as std::vector<UIBackgroundTable *, std::allocator<UIBackgroundTable *> >::size, which the linker folds
+1000bf4c	func	??_ESEScore@@EAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000bfe4	func	??_EUIEntity@@MAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000c550	func	??_EUIControl@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000c677	func	??_EUIBitmap@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000c7ed	func	??_EUIFormManager@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000d0ac	func	??_EUIForm@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000d4c0	func	??_EUIButton@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000d7c5	func	??_EUISlider@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000d922	func	??_EUIScrollButton@@EAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000daaa	func	??_EUIScrollBar@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000df75	func	??_EUITextLabel@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000e0bc	func	??_EUICheckBox@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000e1cc	func	??_EUITriStateCheckBox@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000ea6c	func	??_EUIEditBox@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000ee3f	func	??_E?$UIListBox@VUWideString@@@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000efc4	func	??_EUILBString@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000f2f4	func	??_EUIComboBox@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000f5c7	func	??_EUIHotKey@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000fd8e	func	??_EUIManager@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000fe37	func	??_EUIMovie@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1000ffec	func	??_EUIRadioButton@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10010262	func	??_EUIStatusBar@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10010347	func	??_EUIFullBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100103c3	func	??_EUIEMouseWheelScroll@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100105b8	func	??_EUIBackgroundTable@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100106c0	func	??_EUIBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10010e76	func	??_EUIControlsTable@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10010f45	func	??_EUIFontTable@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011075	func	??_EUIFileListBox@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011154	func	??_EUIFileComboBox@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011319	func	??_EUIESliderChange@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011585	func	??_EUITLScrolling@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1001170e	func	??_EUITextureBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1001180d	func	??_EUIBFull@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1001188f	func	??_EUIBitmapBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011926	func	??_EUITiledBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100119a2	func	??_EUITBTiledBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011a1e	func	??_EUILRTiledBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011ab2	func	??_EUIStretchedTiledBackground@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10011c51	func	??_EUIBlinkingButton@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1001226a	func	??_EUIGraph@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100122f5	func	??_EUILineGraph@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10012380	func	??_EUIDualButton@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10012537	func	??_EUIIMECandidate@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+100125de	func	??_EUIEPolledEvent@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+1001568f	func	?GetEntityCount@UIEntityGroup@@QAEKXZ	its export; the same code as std::vector<UIBackgroundTable *, std::allocator<UIBackgroundTable *> >::size, ?size@?$vector@PAUGETMPolygon@GETerrainMesh@@V?$allocator@PAUGETMPolygon@GETerrainMesh@@@std@@@std@@QBEIXZ, ?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ, which the linker folds
 1001a33c	func	?Clear@?$UList@PAVGELODVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a361	func	?Clear@?$UList@PAVGELODPolygon@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001a386	func	?Clear@?$UList@PAVGELODMetaVertex@@@@QAEXXZ	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001b353	func	?Remove@?$UList@PAVGELODVertex@@@@QAEXPAU?$UListNode@PAVGELODVertex@@@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001b38d	func	?Remove@?$UList@PAVGELODPolygon@@@@QAEXPAU?$UListNode@PAVGELODPolygon@@@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1001b3c7	func	?Remove@?$UList@PAVGELODMetaVertex@@@@QAEXPAU?$UListNode@PAVGELODMetaVertex@@@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+1001bb62	func	??0?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	its vtable (100963f8), whose class the RTTI names
+1001bb9c	func	??0?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAE@XZ	its vtable, whose class the RTTI names
+1001bbd6	func	??0?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAE@XZ	its vtable, whose class the RTTI names
+1001bc10	func	??0?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE@XZ	its vtable, whose class the RTTI names
 1001c11a	func	IsShown	our name: whether ESDebugOut shows a text; it reads Filter.txt the first time
 1001c3c0	func	ShutdownErrorSystem	our name: what ESInitialize registers with URegisterShutdown
 1001c483	func	Abort	our name: where ESVerify ends; only a jump to the import abort
+10021e92	func	??_EFSFileSpec@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
+10023961	func	??_EFSPath@@MAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 1002a226	func	?Tidy@?$tree@KU?$pair@$$CBKK@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAEXXZ	the library's: what ComputeInitialTriOrdering, OptimizeMemoryCoherency and OptimizeVertexCaching end their multimap with. LogChecksumResponse ends its map with 100561df, the same code down to the erasing that calls itself: VC6's trees of a map and a multimap are two types, ours one
 1002c18b	func	??_EUString@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1002ff58	func	?InsertFirst@?$UList@PAVGELODPolygon@@@@QAEXABQAVGELODPolygon@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1002ff8c	func	?InsertFirst@?$UList@PAVGELODVertex@@@@QAEXABQAVGELODVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
 1002ffc0	func	?InsertFirst@?$UList@PAVGELODMetaVertex@@@@QAEXABQAVGELODMetaVertex@@@Z	our name for the member (UList is in the exports): what the GELOD classes do with their lists
+100339b5	func	?MakeBox@@YAXABVGE3DPoint@@00AAVGEBoundingBox@@@Z	our name: what GEPhysicalModel::Intersects (10033297) makes the box around a triangle with
 10035db7	func	??0Screen@GERasterizer@@QAE@PAVGEScreen@@@Z	our name: a screen's states, made in AddValidScreen
 10035e73	func	??0GERFogAttributes@@QAE@XZ	the class is exported by GetFogAttributes' argument; what is set are its fields
 10035e9c	func	??1Screen@GERasterizer@@QAE@XZ	our name: a screen's states, deleted in Deactivate
@@ -77,7 +155,7 @@
 10041af6	func	?DistanceToSquared@?$U2DPoint@M@@QBEMABV1@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it; the same code as U2DPoint<float>::FUN_0041210d, which the linker folds
 10041c2b	func	?Clear@?$U2DConvexHull@M@@QAEXXZ	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
 10041c5b	func	?GetPointCount@?$U2DPolygon@M@@QBEKXZ	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
-10041c99	func	??_E?$U2DGrahamsAlgorithm@M@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
+10041c99	func	??_G?$U2DGrahamsAlgorithm@M@@UAEPAXI@Z	in its vtable (classes.tsv): the deleting destructor VC6 makes
 10041cbe	func	?GetSide@?$U2DPoint@M@@QBEJABV1@0@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
 1004209c	func	?Load@?$U2DPoint@M@@QAEJAAVFSFile@@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
 100420d0	func	?Save@?$U2DPoint@M@@QBEJAAVFSFile@@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
@@ -90,6 +168,7 @@
 100428f3	func	?RemoveMarked@?$U2DGrahamsAlgorithm@M@@AAEXXZ	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 100429de	func	?Scan@?$U2DGrahamsAlgorithm@M@@AAEXAAV?$vector@V?$U2DPoint@M@@V?$allocator@V?$U2DPoint@M@@@std@@@std@@@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 10043012	func	??M?$U2DPoint@M@@QBE_NABV0@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+10043e4a	func	??RIsBefore@?$U2DGrahamsAlgorithm@M@@QBE_NABUIndexedPoint@1@0@Z	our name for the member: called by the sort of U2DGrahamsAlgorithm<float>, whose class the RTTI names
 10043e98	func	?IsNearer@IsBefore@?$U2DGrahamsAlgorithm@M@@QBE_NABUIndexedPoint@2@0@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
 10047b01	func	??1QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
@@ -119,7 +198,7 @@
 1005029e	func	?GetFirstUnanswered@NEMessageManager@@QAEEK@Z	our name: the first slot that hasn't answered a message
 100502e9	func	?GetNextUnanswered@NEMessageManager@@QAEEEK@Z	our name: the slot after one that hasn't answered a message
 10050924	func	??0NEXferFile@@QAE@ABVFSFileSpec@@E_N@Z	our name: a file on its way to a player, FSFileSpec and what NEMessageManager keeps with it
-10056870	func	?Init@?$tree@PAVUReferenceCounter@@U?$pair@QAVUReferenceCounter@@PAV?$map@PBDKU?$less@PBD@std@@V?$allocator@U?$pair@QBDK@std@@@2@@std@@@std@@U?$less@PAVUReferenceCounter@@@3@V?$allocator@U?$pair@QAVUReferenceCounter@@PAV?$map@PBDKU?$less@PBD@std@@V?$allocator@U?$pair@QBDK@std@@@2@@std@@@std@@@3@@std@@AAEXXZ	the library's: what Reference's new maps come to (10056354, the constructor, calls it); a node of 0x18 bytes; the others are what callers that match call there, and the maps of Reference and LogChecksumResponse, by 10056354 and 1005610f; the same code as ?Init@?$tree@EU?$pair@$$CBEPAUNEPlayerTiming@@@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEPAUNEPlayerTiming@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@EU?$pair@$$CBEPAV?$deque@PAUNEXferFile@@V?$allocator@PAUNEXferFile@@@std@@@std@@@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEPAV?$deque@PAUNEXferFile@@V?$allocator@PAUNEXferFile@@@std@@@std@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@JU?$pair@$$CBJPAVFSPersistent@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVFSPersistent@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKE@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKE@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKPAVSESMInstanceNode@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVSESMInstanceNode@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKPAVUIEvent@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVUIEvent@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@K@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@K@std@@@3@@std@@AAEXXZ, ?Init@?$tree@PBDU?$pair@QBDK@std@@U?$less@PBD@2@V?$allocator@U?$pair@QBDK@std@@@2@@std@@AAEXXZ, which the linker folds
+10056870	func	?Init@?$tree@PAVUReferenceCounter@@U?$pair@QAVUReferenceCounter@@PAV?$map@PBDKU?$less@PBD@std@@V?$allocator@U?$pair@QBDK@std@@@2@@std@@@std@@U?$less@PAVUReferenceCounter@@@3@V?$allocator@U?$pair@QAVUReferenceCounter@@PAV?$map@PBDKU?$less@PBD@std@@V?$allocator@U?$pair@QBDK@std@@@2@@std@@@std@@@3@@std@@AAEXXZ	the library's: what Reference's new maps come to (10056354, the constructor, calls it); a node of 0x18 bytes; the others are what callers that match call there, and the maps of Reference and LogChecksumResponse, by 10056354 and 1005610f; the same code as ?Init@?$tree@EU?$pair@$$CBEPAUNEPlayerTiming@@@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEPAUNEPlayerTiming@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@EU?$pair@$$CBEPAV?$deque@PAUNEXferFile@@V?$allocator@PAUNEXferFile@@@std@@@std@@@std@@U?$less@E@2@V?$allocator@U?$pair@$$CBEPAV?$deque@PAUNEXferFile@@V?$allocator@PAUNEXferFile@@@std@@@std@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@JU?$pair@$$CBJPAVFSPersistent@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVFSPersistent@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKE@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKE@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKPAVSESMInstanceNode@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVSESMInstanceNode@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKPAVUIEvent@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVUIEvent@@@std@@@2@@std@@AAEXXZ, ?Init@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@K@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@K@std@@@3@@std@@AAEXXZ, ?Init@?$tree@PBDU?$pair@QBDK@std@@U?$less@PBD@2@V?$allocator@U?$pair@QBDK@std@@@2@@std@@AAEXXZ, ?Init@?$tree@KU?$pair@$$CBKK@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAEXXZ, which the linker folds
 10056f43	func	??0NECDIServer@@QAE@XZ	code: the class is our name; what the constructor of NESynchronousServer calls for the member at +0x30
 1005752d	func	?NEShutdown@@YAX_N@Z	code: NEInitialize registers it with URegisterShutdown; our name
 10059e8e	func	?push_back@?$vector@PAVSEScore@@V?$allocator@PAVSEScore@@@std@@@std@@QAEXABQAVSEScore@@@Z	the library's: SEScore::CreateSecondaryScores calls it for each segment
@@ -131,6 +210,9 @@
 1005e59a	func	InitializeMixers	our name: SEInitialize's end; it makes a SEMixer of each ' snd' plug-in
 1005e631	func	SEShutdown	our name: what SEInitialize registers with URegisterShutdown
 1005e73f	func	ShutdownThreads	our name: what TSInitialize registers with URegisterShutdown
+1005e85f	func	?TMShutdown@@YAX_N@Z	code: TMInitialize registers it with URegisterShutdown; our name
+10060938	func	?InsertBefore@?$UList@VU2DSparseArrayPointContainerNode@@@@QAEXPAU?$UListNode@VU2DSparseArrayPointContainerNode@@@@ABVU2DSparseArrayPointContainerNode@@@Z	our name for the member: takes its node from the pool of UListNode<U2DSparseArrayPointContainerNode>, whose class the RTTI names
+10060d55	func	??0?$UMemoryPool@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QAE@XZ	its vtable, whose class the RTTI names
 1006140c	func	ReadSource	our name: the callback that Compress and Decompress give to implode and explode to read with
 10061461	func	WriteDestination	our name: the callback that Compress and Decompress give to implode and explode to write with
 10061493	func	Encrypt	our name: rotates and XORs a value and writes it as hexadecimal digits
@@ -470,9 +552,19 @@
 10097058	data	extend_test	libjpeg 6b, jdhuff.c: what decode_mcu refers to
 10097098	data	extend_offset	libjpeg 6b, jdhuff.c: what decode_mcu refers to
 10097218	data	base_dither_matrix	libjpeg 6b, jquant1.c: what make_odither_array refers to
+100d4000	data	__xc_a	where the constructors of variables begin: _CRT_INIT (10081832) gives it to _initterm
+100d4148	data	__xc_z	where they end, the other argument
 100d9130	data	sCosines	our name: the table UMCos reads its result from (UMCos matches with it): cosines of 0 to pi in 16384 steps
 100e9134	data	sArcCosines	our name: the table UMArcCos reads its result from: arc cosines of 0 to 1 in 32768 steps
+1010afa0	data	sFilters	our name: ShutdownErrorSystem (1001c3c0) empties it, IsShown (1001c11a) goes through it
+10128b78	data	sWrappers	our name: DeleteWrappers (1004a290) deletes what is in it
 10128b94	data	sDirectInput	our name: where ISInitialize has DirectInputCreate put its interface
 10129084	data	sIsInitialized@PIMModule	our name: set by PIMInitialize, nothing reads it
 1012910c	data	gFirstCDVolume	our name: InitializeCDs keeps the first drive's volume in it, SEShutdown sets it again
 10129124	data	sIsInitialized@TMTimer	our name: set by TMInitialize, nothing reads it
+101293b8	data	sFunctions	our name: URegisterShutdown (10080622) adds to it, UShutdown (10080634) calls what is in it
+101293e0	data	?sPool@?$UList@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@2V?$UMemoryPool@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@A	our name for the member: 10060ce7 calls its constructor, whose class the RTTI names
+10129420	data	?sPool@?$UList@PAVGELODMetaVertex@@@@2V?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@A	our name for the member: 1001b936 calls its constructor, whose class the RTTI names
+10129460	data	?sPool@?$UList@PAVGELODPolygon@@@@2V?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@A	our name for the member: 1001b90f calls its constructor, whose class the RTTI names
+101294a0	data	?sPool@?$UList@PAVGELODVertex@@@@2V?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@A	our name for the member: 1001b8e8 calls its constructor, whose class the RTTI names
+101294e0	data	?sPool@?$UList@VU2DSparseArrayPointContainerNode@@@@2V?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@A	our name for the member: 1001b8c1 calls its constructor, whose class the RTTI names

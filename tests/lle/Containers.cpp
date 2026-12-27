@@ -1,10 +1,12 @@
 // The containers that lle's sources use, with the members src/dinkum only
-// declares, so that the test program links.
+// declares, so that the test program links. src/lle/*Instances.cpp have many of
+// them: the linker takes those, as they come first.
 #include "../difftest/Dinkum.inl"
 
 #include "../../src/lle/ESChecksum.h"
 #include "../../src/lle/ESProfile.h"
 #include "../../src/lle/FSPersistent.h"
+#include "../../src/lle/GEDeviceContext.h"
 #include "../../src/lle/GEFontBitmap.h"
 #include "../../src/lle/GELOD.h"
 #include "../../src/lle/GEModelManager.h"
@@ -79,7 +81,6 @@ template class std::vector<GELODVertex *>;
 template class std::vector<GEPolygon *>;
 template class std::vector<GERasterizer::Screen *>;
 template class std::vector<GERectangle>;
-template class std::vector<GETerrainMesh::GETMMaterial>;
 template class std::vector<GETerrainMesh::GETMPolygon *>;
 template class std::vector<GETerrainMesh::GETMRenderVertex *>;
 template class std::vector<GETerrainMesh::TileRow>;
@@ -100,7 +101,6 @@ template class std::vector<U2DGrahamsAlgorithm<float>::IndexedPoint>;
 template class std::vector<U2DPoint<float> >;
 template class std::vector<U2DPoint<S32> >;
 template class std::vector<U32>;
-template class std::vector<std::vector<U32> >;
 template class std::vector<U2DSparseArrayPointContainerListHeader *>;
 template class std::vector<UGraphSeries>;
 template class std::vector<GEFont *>;
@@ -122,10 +122,7 @@ template class std::vector<UWideString>;
 template class std::vector<unsigned char>;
 template class std::vector<void (*)(bool)>;
 
-// VC6 doesn't instantiate a nested class's member that's defined outside
-#define TREE(K, V) \
-    template class std::tree<K, V, std::less<K>, std::allocator<V> >; \
-    void std::tree<K, V, std::less<K>, std::allocator<V> >::iterator::Next() { mNode = std::TreeNext(mNode); }
+#define TREE(K, V) template class std::tree<K, V, std::less<K>, std::allocator<V> >;
 #define PAIR(K, T) std::pair<const K, T>
 typedef const char *Text;
 typedef Counter *CounterPointer;
@@ -165,57 +162,8 @@ typedef PAIR(S32, Range) RowPair;
 typedef PAIR(TexturePointer, U32) TextureIndexPair;
 typedef PAIR(UString, ModelPointer) ModelPair;
 typedef PAIR(UString, TexturePointer) TexturePair;
-
-// the only tree of multimaps: one more of the same key comes after the others
-typedef std::tree<U32, ChecksumPair, std::less<U32>, std::allocator<ChecksumPair> > ChecksumTree;
-std::pair<ChecksumTree::iterator, bool> ChecksumTree::InsertMulti(const ChecksumPair &value)
-{
-    Node *parent = mHead;
-    Node *node = mHead->mParent;
-    bool isLeft = true;
-    while (!node->mIsNil) {
-        parent = node;
-        isLeft = value.first < node->mValue.first;
-        node = isLeft ? node->mLeft : node->mRight;
-    }
-    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
-    ++mSize;
-    return std::pair<iterator, bool>(iterator(added), true);
-}
-
-// the models' optimizers have a multimap of the tree that NESynchronousServer has a map of
-typedef std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> > CountTree;
-std::pair<CountTree::iterator, bool> CountTree::InsertMulti(const CountPair &value)
-{
-    Node *parent = mHead;
-    Node *node = mHead->mParent;
-    bool isLeft = true;
-    while (!node->mIsNil) {
-        parent = node;
-        isLeft = value.first < node->mValue.first;
-        node = isLeft ? node->mLeft : node->mRight;
-    }
-    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
-    ++mSize;
-    return std::pair<iterator, bool>(iterator(added), true);
-}
-
-// U2DPolygon's distances are a multimap, too
-typedef std::tree<float, DistancePair, std::less<float>, std::allocator<DistancePair> > DistanceTree;
-std::pair<DistanceTree::iterator, bool> DistanceTree::InsertMulti(const DistancePair &value)
-{
-    Node *parent = mHead;
-    Node *node = mHead->mParent;
-    bool isLeft = true;
-    while (!node->mIsNil) {
-        parent = node;
-        isLeft = value.first < node->mValue.first;
-        node = isLeft ? node->mLeft : node->mRight;
-    }
-    Node *added = std::TreeAdd(mHead, parent, isLeft, value);
-    ++mSize;
-    return std::pair<iterator, bool>(iterator(added), true);
-}
+typedef HWND__ *WindowPointer;
+typedef PAIR(WindowPointer, GEDeviceContext::GEDCCriticalSection) ContextPair;
 
 TREE(CounterPointer, ObjectPair)
 TREE(float, DistancePair)
@@ -243,6 +191,7 @@ TREE(U32, ChecksumPair)
 TREE(U32, CountPair)
 TREE(U32, EventPair)
 TREE(float, SliderTextPair)
+TREE(WindowPointer, ContextPair)
 
 typedef std::vector<Slot>::iterator SlotIterator;
 template void std::sort(SlotIterator, SlotIterator, NESlotComesFirst);

@@ -43,6 +43,13 @@ inline pair<A, B> make_pair(const A &a, const B &b)
     return pair<A, B>(a, b);
 }
 
+inline void SwapColors(bool &left, bool &right)         // our name
+{
+    bool isBlack = left;
+    left = right;
+    right = isBlack;
+}
+
 // The comparison and the allocator, as the library's own base passes them: one
 // by reference, the other by value. Its constructor is a function of its own
 // where little is inlined (lle:100446ce). In ee it is one more often: a call
@@ -179,7 +186,19 @@ public:
     tree(const Compare &compare, const Allocator &from) : Base(compare, from) { Init(); }
     tree(const tree &other) : Base(other.key_comp(), other.get_allocator()) { Init(); Copy(other); }
     ~tree() { Tidy(); }
+#ifdef DINKUM_BODIES // as vector's
+    tree &operator=(const tree &other)
+    {
+        if (this != &other) {
+            erase(begin(), end());
+            mCompare = other.mCompare;
+            Copy(other);
+        }
+        return *this;
+    }
+#else
     tree &operator=(const tree &other);
+#endif
 
     Allocator get_allocator() const { return mAllocator; }
     Compare key_comp() const { return mCompare; }
@@ -255,9 +274,7 @@ public:
             else
                 Right(Parent(erased)) = by;
             Parent(by) = Parent(erased);
-            bool isBlack = IsBlack(by);
-            IsBlack(by) = IsBlack(erased);
-            IsBlack(erased) = isBlack;
+            SwapColors(IsBlack(by), IsBlack(erased));
         }
         if (IsBlack(erased) == true) {
             for (; child != Root() && IsBlack(child) == true; parent = Parent(child)) {
@@ -482,6 +499,7 @@ private:
         Node *first = mHead;
         if (!IsNil(from)) {
             Node *node = BuyNode(parent, IsBlack(from));
+            begin(), begin(), begin(), begin();         // the inliner's budget: the pair's constructor is a call
             mAllocator.construct(&Value(node), Value(from));
             Left(node) = mHead;
             Right(node) = mHead;

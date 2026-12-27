@@ -178,11 +178,14 @@ private:
     void RemoveClippedForms(U32 index);
     void ResetClippedForms();
 
+public:         // for the library's instances (*Instances.cpp)
     struct TriggeredEvent {
         UIEvent *mEvent;                                    // with a reference
         UIForm *mForm;
         UIEntity *mEntity;
     };
+
+private:
 
     TSCriticalSection *mCriticalSection;                    // the original's name
     TSCriticalSection *mDrawCriticalSection;                // the original's name

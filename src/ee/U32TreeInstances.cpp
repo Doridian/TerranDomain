@@ -131,11 +131,11 @@ typedef U32 Key27;
 typedef std::pair<const Key27, bool> Value27;
 typedef std::tree<Key27, Value27, std::less<Key27>, std::allocator<Value27> > Tree27;
 
-#include "TreeInstances.h"
+#include "../dinkum/TreeInstances.h"
 struct TreeInstances {
 #include "U32TreeInstances.inl"
 };
-#include "TreeInstances.h"
+#include "../dinkum/TreeInstances.h"
 #include "U32TreeInstances.inl"
 
 #endif

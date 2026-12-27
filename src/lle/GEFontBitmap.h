@@ -32,6 +32,7 @@ private:
     GETexture *CreateNewFontTexture(GEScreen *screen);
     S32 CreateSurfaceAlpha(GESurface *surface);
 
+public:         // for the library's instances (*Instances.cpp)
     struct Character {
         GETextureCoordinate mTopLeftCorner;
         GETextureCoordinate mBottomRightCorner;
@@ -40,6 +41,8 @@ private:
         float mXScale;
         float mYScale;
     };
+
+private:
 
     std::vector<Character> mCharacters;
     GEBitmap *mBitmap;                      // what they're drawn with

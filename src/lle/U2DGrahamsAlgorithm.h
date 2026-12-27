@@ -14,7 +14,7 @@ public:
     // hull may be points itself. Of less than three points it's not touched
     void Compute(const std::vector<U2DPoint<T> > &points, std::vector<U2DPoint<T> > &hull);
 
-private:
+public:         // for the library's instances (*Instances.cpp)
     struct IndexedPoint {
         IndexedPoint() : mIndex(-1), mIsRemoved(false) {}
 
@@ -23,6 +23,8 @@ private:
         mutable bool mIsRemoved;                // another one is as far around, and further out
     };
 
+private:
+
     // counterclockwise around the first point, and the nearer first of two in
     // the same direction, which it marks
     struct IsBefore {
@@ -30,7 +32,9 @@ private:
 
         bool operator()(const IndexedPoint &point, const IndexedPoint &other) const
         {
-            S32 side = other.mPoint.GetSide(mFirst, point.mPoint);
+            T side = (T)other.mPoint.GetSide(mFirst, point.mPoint);
+            // the inliner's budget: a call of its own in the original
+            mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX();
             if (side > 0)
                 return true;
             if (side < 0)
