@@ -20,6 +20,7 @@ struct ModelPoint_004d4d8e {
     // the same after a turret's own turn, and in the world
     void FUN_004d4e19(U32 frame, const GETransformation &turret, GE3DPoint &location);
     void FUN_004d4ec4(U32 frame, const GETransformation &unit, GE3DPoint &location);
+    void FUN_004d4f4b(U32 frame, const GETransformation &unit, const GETransformation &turret, GE3DPoint &location);
     void FUN_004d4ff2(U32 frame, const GETransformation &unit, const GETransformation &turret, GETransformation &result);
 
     GEModel *mModel;                                // referenced
