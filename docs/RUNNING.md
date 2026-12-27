@@ -111,7 +111,7 @@ is up. It splits it at every `-` and `/`, and each switch at every `"`:
 | `loadgame "name.ees"` | loads `Data/Saved Games/name.ees` and goes straight into it. Tried |
 | `hostgame "a" "b"` | hosts a multiplayer game with these two strings (ee:005227e4) |
 | `joinbyip "a" "b"` | joins one (ee:0052290d) |
-| `update_saved_games` | loads all saved games and scenarios, saves them again as `UPDATED` and their name, and ends the game; logs to `saved game conversion.log` (ee:005221dc). It deletes each old file even when that failed. Tried: the original converts a game; with the hook's DLL loaded it crashes as it loads one, also with every one of our functions off, in all modules (it faults as it frees memory; the cause isn't known) |
+| `update_saved_games` | loads all saved games and scenarios, saves them again as `UPDATED` and their name, and ends the game; logs to `saved game conversion.log` (ee:005221dc). It deletes each old file even when that failed. Tried: the original converts a game, and so does the hook. It's a good check of loading and saving: the two results differ only in the date and time. For the hook it needs the `fix` in `FUN_00540bed` ([BUGS.md](BUGS.md)): without it the game reads memory that is empty on its own, but isn't with the hook's DLL loaded, and crashes, also with none of our functions on |
 
 `hostgame` and `joinbyip` end at the lobby of the servers that are gone, in the original too (`hostgame` compared). Because of the splitting, a name can't
 contain `-` or `/`, and the quotes must arrive as they are: Wine escapes them in
@@ -200,7 +200,7 @@ With `--debug err+all` a crash is reported there too; Wine's crash dialog is off
   physics and the interface thread's objects. So a skirmish has one of 32768
   seeds, and nothing outside sets it, but this one value is the place to fix it.
   The multiplayer staging does the same (ee:0067e1d6). `loadgame` sends the time
-  itself (ee:00521f94); whether the saved state then replaces it is open.
+  itself (ee:00521f94), but the saved game's own seed replaces it (`EEWorld::FUN_0052e7c8`).
 - **`NERecordPlayback`** (lle) sits between the network and the game's message
   handling, in the client (+0xb4) and the server (+0x16c), both reachable through
   the exported `GetRecordPlayback`. Its modes are 1 pass, 2 record and 3 playback

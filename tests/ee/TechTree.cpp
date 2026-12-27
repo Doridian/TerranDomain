@@ -96,6 +96,13 @@ private:
     EETechTree *mTree;
 };
 
+// Its entries, which only itself and its heirs may read
+class ReadableChecksum : public ESChecksum {
+public:
+    ReadableChecksum(bool isVerbose) : ESChecksum(isVerbose) {}
+    using ESChecksum::mEntries;
+};
+
 DIFFTEST(TechTreeChecksum, "EETechTree::FUN_005bbb15")
 {
     void (EETechTree::*add)(ESChecksum &);
@@ -103,7 +110,7 @@ DIFFTEST(TechTreeChecksum, "EETechTree::FUN_005bbb15")
     Tree made(t);
     while (t.Case(200)) {
         EETechTree *tree = made.Make(t);
-        ESChecksum checksum(RandomBool(t));
+        ReadableChecksum checksum(RandomBool(t));
         (tree->*add)(checksum);
         t.Put(checksum.GetTotalChecksum());
         t.Put(checksum.mEntries.size());

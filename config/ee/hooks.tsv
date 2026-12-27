@@ -1736,7 +1736,7 @@
 00474835	EECPDefenseCommander::FUN_00474835	equiv	
 00474a6f	EECPDefenseCommander::FUN_00474a6f	match	
 00474cc8	EECPDefenseCommander::FUN_00474cc8	match	
-00474e82	EECPDefenseCommander::FUN_00474e82	match	
+00474e82	EEGameState::FUN_00474e82	match	
 00474e85	EECPDefenseCommander::FUN_00474e85	equiv	
 00475120	EECPDefenseCommander::FUN_00475120	match	
 004751f1	EECPDefenseCommander::FUN_004751f1	equiv	
@@ -2817,6 +2817,8 @@
 004afca6	EEUnitCalamityClass::FUN_004afca6	equiv	
 004afd04	EEUnitCalamityClass::FUN_004a8a26	match	
 004afd31	EEUnitCalamityClass::FUN_004a8952	match	
+004b029a	EEPSaveGameHeader::~EEPSaveGameHeader	match	
+004b126d	EESMMediaStrings::~EESMMediaStrings	match	
 004b129c	EEMStartLoading::GetCanSendWhilePaused	match	
 004b129f	EEAIAStarGoalBase<EEAIAStarBoundedStorage, EEMap>::FUN_004b129f	match	
 004b18a8	EEMessage::FUN_004b18a8	match	
@@ -4760,6 +4762,7 @@
 005346e4	FUN_005346e4	match	
 00534814	FUN_00534814	equiv	
 00534a18	FUN_00534a18	match	
+00534b1f	FUN_00534b1f	match	
 00534d27	FUN_00534d27	match	
 00534d67	FUN_00534d67	match	
 00534d85	FUN_00534d85	match	
@@ -4799,6 +4802,30 @@
 005392e9	FUN_005392e9	match	
 00539790	USingleton<EECalamityManager>::Destroy	equiv	
 005397c8	std::vector<RasterizerEntry, std::allocator<RasterizerEntry> >::clear	equiv	
+0053981b	EEPTGeneric<unsigned long>::CreateDefault	match	
+00539883	EEPTGeneric<unsigned long>::Load	match	
+005398c9	EEPTGeneric<unsigned long>::Save	match	
+00539912	EEPTPRestorable<EEMap>::CreateDefault	match	
+005399a8	EEPTPRestorable<EEMap>::GetChecksum	match	
+005399c6	EEPTRestorable<GE3DPoint>::EEPTRestorable<GE3DPoint>	match	
+00539a49	EEPTRestorable<GE3DPoint>::CreateDefault	match	
+00539ab4	EEPTGeneric<unsigned long>::GetChecksum	match	
+00539abf	EEPTRestorable<GE3DPoint>::Load	match	
+00539ae4	EEPTRestorable<GE3DPoint>::Save	match	
+00539b09	EEPTPRestorable<EEScenarioManager>::CreateDefault	match	
+00539b9f	EEPTPRestorable<EEEffectManager>::CreateDefault	match	
+00539c32	EEPTPRestorable<EEEnvironmentManager>::CreateDefault	match	
+00539cc5	EEPTPRestorable<EEMap>::Load	match	
+00539cf5	EEPTPRestorable<EEMap>::Save	match	
+00539d25	EEPTGeneric<unsigned long>::`scalar deleting dtor'	match	
+00539d51	EEPTPRestorable<EEMap>::`scalar deleting dtor'	match	
+00539d7c	EEPTPRestorable<EEMap>::~EEPTPRestorable<EEMap>	match	
+00539dd8	EEPTPRestorable<EEScenarioManager>::`scalar deleting dtor'	match	
+00539e03	EEPTPRestorable<EEScenarioManager>::~EEPTPRestorable<EEScenarioManager>	match	
+00539e5f	EEPTPRestorable<EEEffectManager>::`scalar deleting dtor'	match	
+00539e8a	EEPTPRestorable<EEEffectManager>::~EEPTPRestorable<EEEffectManager>	match	
+00539ee6	EEPTPRestorable<EEEnvironmentManager>::`scalar deleting dtor'	match	
+00539f11	EEPTPRestorable<EEEnvironmentManager>::~EEPTPRestorable<EEEnvironmentManager>	match	
 0053a0ce	RTSMouse::FUN_0053a0ce	match	
 0053a0f1	RTSMousePointer::FUN_0053a0f1	match	
 0053a115	RTSPhysics::FUN_0053a115	match	
@@ -4839,6 +4866,84 @@
 0053d1b0	EEPCalamityHelper::Load	match	
 0053d255	EEPCalamityHelper::RepairPointers	match	
 0053d352	EEPCalamityHelper::Save	equiv	
+0053d527	EEPChecksum::EEPChecksum	match	
+0053d55e	EEPChecksum::CreateDefault	match	
+0053d581	EEPChecksum::GetChecksum	match	
+0053d5bd	EEPChecksum::Load	match	
+0053d67e	EEPChecksum::Save	match	
+0053dab8	EEPChecksum::`scalar deleting dtor'	match	
+0053dad4	EEPChecksum::~EEPChecksum	match	
+0053db01	Class_0053db01::Class_0053db01	match	
+0053db0c	FUN_0053db0c	match	
+0053db96	FUN_0053db96	match	
+0053db9c	Class_0053db01::FUN_0053db9c	match	
+0053dee3	Class_0053db01::FUN_0053dee3	match	
+0053dfe7	Class_0053db01::FUN_0053dfe7	match	
+0053e117	FUN_0053e117	match	
+0053e25d	Class_0053db01::FUN_0053e25d	match	
+0053e2a3	Class_0053db01::FUN_0053e2a3	match	
+0053e4a4	EEGameState::FUN_0053e4a4	match	
+0053e4e0	EEGameState::FUN_0053e4e0	match	
+0053e4fe	EEGameState::FUN_0053e4fe	match	
+0053e51c	EEGameState::FUN_0053e51c	match	
+0053e931	EEPMultiplayerHelper::EEPMultiplayerHelper	match	
+0053e941	EEPMultiplayerHelper::`scalar deleting dtor'	match	
+0053e95d	EEPMultiplayerHelper::~EEPMultiplayerHelper	match	
+0053e96b	EEPMultiplayerHelper::CreateDefault	match	
+0053e982	EEPMultiplayerHelper::Load	match	
+0053ead5	EEPMultiplayerHelper::Save	match	
+0053ee1d	EEPPlayerHelper::EEPPlayerHelper	match	
+0053ee64	EEPPlayerHelper::`scalar deleting dtor'	match	
+0053ee8a	EEPPlayerHelper::EEPPlayerHelper	match	
+0053ef13	EEPPlayerHelper::CreateDefault	match	
+0053ef2a	EEPPlayerHelper::GetChecksum	match	
+0053ef87	EEPPlayerHelper::FUN_0053ef87	match	
+0053efa4	EEPPlayerHelper::FUN_0053efa4	match	
+0053efc5	EEPPlayerHelper::Load	match	
+0053f10d	EEPPlayerHelper::FUN_0053f10d	match	
+0053f16d	EEPPlayerHelper::FUN_0053f16d	match	
+0053f1b4	EEPPlayerHelper::Save	match	
+0053f3d8	EEPSaveGameHeader::EEPSaveGameHeader	match	
+0053f477	EEPSaveGameHeader::Load	match	
+0053f496	EEPSaveGameHeader::FUN_0053f496	match	
+0053f4ec	EEPSaveGameHeader::FUN_0053f4ec	match	
+0053f60a	EEPSaveGameHeader::FUN_0053f60a	match	
+0053f67e	EEPSaveGameHeader::Save	match	
+0053f69d	EEPSaveGameHeader::FUN_0053f69d	match	
+0053f6e6	EEPSaveGameHeader::FUN_0053f6e6	match	
+0053f819	EESMMediaStrings::EESMMediaStrings	match	
+0053fbf2	EEPWorldHelper::EEPWorldHelper	match	
+0053fc5a	EEPWorldHelper::`scalar deleting dtor'	match	
+0053fc80	EEPWorldHelper::EEPWorldHelper	match	
+0053fd3b	EEPWorldHelper::CreateDefault	match	
+0053fd52	EEPWorldHelper::Load	match	
+0053fe1f	EEPWorldHelper::FUN_0053fe1f	match	
+0053feb8	EEPWorldHelper::Save	match	
+0053ff94	FUN_0053ff94	match	
+0053ffe5	FUN_0053ffe5	match	
+005401a5	FUN_005401a5	match	
+0054020b	FUN_0054020b	match	
+005404a1	FUN_005404a1	match	
+0054062b	FUN_0054062b	match	
+0054075f	FUN_0054075f	match	
+0054086a	FUN_0054086a	match	
+005408fc	FUN_005408fc	match	
+00540939	FUN_00540939	match	
+00540997	FUN_00540997	match	
+00540a15	FUN_00540a15	match	
+00540aca	FUN_00540aca	match	
+00540b4a	FUN_00540b4a	match	
+00540bed	FUN_00540bed	fix	no map to give its colours back when there is none yet, as in update_saved_games
+00540cab	FUN_00540cab	match	
+00540d3b	FUN_00540d3b	match	
+00540da3	FUN_00540da3	match	
+00540f55	FUN_00540f55	match	
+00540f79	FUN_00540f79	match	
+00541004	FUN_00541004	match	
+0054139e	FUN_0054139e	match	
+005414d4	FUN_005414d4	match	
+005416ac	FUN_005416ac	match	
+0054222d	EESMMediaStrings::operator=	match	
 00545ab4	EEPhysics::EEPhysics	match	
 00545b2e	EEPhysics::`scalar deleting dtor'	match	
 00545b4a	EEPhysics::~EEPhysics	match	

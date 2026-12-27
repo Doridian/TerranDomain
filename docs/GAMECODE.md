@@ -667,6 +667,65 @@ Testing a scenario makes one first, and coming back loads it.
 
 `tests/ee/ScenarioEditor.cpp` compares the painting and the new map with the original's.
 
+### Saving and loading a game
+
+`EESaveLoad.cpp` (005401a5 to 005416ac; the original's directory is `Persistent`). A scenario is
+saved and loaded by the same code. [FORMATS.md](FORMATS.md) has the file, part by part.
+
+**Saving**, `FUN_00540aca`:
+
+1. The file is deleted and made anew, before anything is written. If the saving fails, the old one is gone.
+2. The music and the sounds go silent, and the thread sleeps for 642 ms (`FUN_00540bed`).
+3. `FUN_0054020b` makes an object for each part, `FUN_005404a1` fills the header.
+4. The header is written, then each part: it writes itself into an `FSChunk`, which is compressed
+   and written. All of it goes to an `FSMemoryFile` first, and to the disk in one piece.
+
+| part, in the file's order | tag | what it takes from the running game |
+| --- | --- | --- |
+| `EEPChecksum` | 1 | one checksum of the world and the seed, not verbose |
+| `EEPTGeneric<unsigned long>` | 2 | the seed, from the interface's thread |
+| `EEPTPRestorable<EEMap>` | 4 | the map |
+| `EEPTRestorable<GE3DPoint>` | 3 | where the camera is |
+| `EEPTPRestorable<EEScenarioManager>` | 6 | the triggers |
+| `EEPTPRestorable<EEEffectManager>` | 10 | the effects |
+| `EEPTPRestorable<EEEnvironmentManager>` | 12 | the weather |
+| `EEPPlayerHelper` | 5 | how many players there are, how many of them play, who plays here; then each: 0 for a human, 1 for a computer's, 3 for one who is both, which loading refuses, and what he has (`FUN_0055fdc0`) |
+| `EEPWorldHelper` | 7 | the teams; wonders to win; time of day; water level (always 0); zoom; unit limit; speed; four switches; the last town and herd; the last lines of the chat; the main form's part |
+| `EEPMultiplayerHelper` | 8 | the physics thread's ticks, then eight numbers of the network's |
+| `EEPCalamityHelper` | 11 | the calamities |
+
+**Loading**, `FUN_00540a15` and `FUN_00540997`: the file is looked at twice.
+
+1. `FUN_0054139e` reads the header, then only the sizes of the parts. It wants a version that isn't
+   newer than its own (0.231; the header refuses one before 0.197), no tag 0, and each of 1 to 7, 10 and
+   11 exactly once. 8 and 12 may be missing.
+2. `Class_0053db01` reads all of it again into `DAT_00917588`, an `EEGameState`. Nothing of the running
+   game is touched so far. `FSPersistentList` makes the object for each part by its tag:
+   `FUN_00534b1f` registers one of each class at the start. The parts may come in any order.
+3. Only then the running game goes (`EEWorld::FUN_0052d64b`), and `EEWorld::FUN_0052e7c8` takes over what
+   was loaded.
+
+Pointers between objects are ids in the file. What has some is in `mUnknown4b0`, and gets
+`RepairPointers` once all of it is there.
+
+What a port has to keep to load the original's files:
+
+- the header's order, the parts' tags, their versions and what each writes. `EEPWorldHelper::Load` doesn't
+  look at a single result, so a part that is too short passes with whatever the members had;
+- the old versions' branches: they are in each class's `Load`, by the file's minor version. The
+  original's scenarios need some of them;
+- the players' and settings' order in the options, as `EEGameOptions::FUN_0052501a` reads it;
+- PKWARE's compression, for reading. A part may be uncompressed, too (`FSChunk`'s rule);
+- text as single bytes in the player's code page: a `UWideString` is written as a multibyte string.
+
+All numbers go through `FSFile`'s readers of a fixed width; no struct is copied. The one exception,
+`EEPTGeneric`, reads its number as raw bytes, and reads it with a fixed-width reader under `PORT`.
+
+**How it was checked.** The switch `update_saved_games` loads each saved game and saves it again. Three
+saved games, each with the original and with the hook: the results are the same byte for byte, but
+for the date and the time in the header. The original loads what ours saved and the other way round, and
+what they save then is the same again.
+
 ## The actions (EEA*)
 
 An `EEAction` is work for the thread of the user interface, that any thread may
