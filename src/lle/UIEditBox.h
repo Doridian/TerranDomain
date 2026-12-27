@@ -75,6 +75,7 @@ public:
     GEText *GetGEText() const { return mText; }
     bool GetIsPasswordBox() const { return mIsPasswordBox; }
     bool GetIsTextSelected() const { return mIsTextSelected; }
+    const char *GetLine(U32 line) const { return mLines[line]; }    // (our name) GetText, where the game has it inline
     U32 GetLineCount() const { return mLines.size(); }
     const UWideString *GetLines() const { return &mLines[0]; }      // (our name)
     void GetSelectedText(UWideString &text) const;

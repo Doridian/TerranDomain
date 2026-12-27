@@ -3127,6 +3127,7 @@
 0051f96f	FUN_0051f96f	match	
 00521b3b	Class_0052198c::FUN_00521b3b	match	
 00521b3f	Class_0052198c::FUN_00521b3f	match	
+00522dfc	EEMStartLoading::EEMStartLoading	match	
 00522e30	EEUIEMSEMultiPlayer::`scalar deleting dtor'	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	FUN_005248d4	match	
@@ -3734,6 +3735,7 @@
 0058ff31	EESEEQuickLoad::`scalar deleting dtor'	match	
 0058ff65	EESEEQuickSave::EESEEQuickSave	match	
 0058ff85	EESEEQuickSave::`scalar deleting dtor'	match	
+00590065	EEUIEMGDumpLoadedMedia::`scalar deleting dtor'	match	
 00590090	EEUIEMGToggleShowHiddenUnits::`scalar deleting dtor'	match	
 005900bb	Class_005900bb::Class_005900bb	match	
 005904f0	Class_005900bb::~Class_005900bb	match	
@@ -4355,12 +4357,133 @@
 005bf53b	EETechTreeNode::FUN_005bf53b	match	
 005bf592	EETechTreeNode::FUN_005bf592	match	
 005bf6b3	EETechTreeNode::operator=	equiv	
+005c22a0	EEUISCIFormManager::FUN_005c22a0	match	
+005c2394	EEUIBMapBackground::`scalar deleting dtor'	match	
 005c329a	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::iterator::operator*	match	
 005c332f	EEUIECLECloseChatLog::`scalar deleting dtor'	match	
+005c3963	EEUIECSSEFormOpen::`scalar deleting dtor'	match	
+005c398e	EEUIECSSEFormClose::`scalar deleting dtor'	match	
+005c6074	EEUIEEEESubMenuOpen::ProcessEvent	match	
+005c60ad	EEUIEEEEEditor::ProcessEvent	match	
+005c60e6	EEUIEEEEScenarioEditor::ProcessEvent	match	
+005c6105	EEUIEEEECivBuilder::ProcessEvent	match	
 005c8e95	EEUIEGSEVideoTab::`scalar deleting dtor'	match	
+005d0568	EEUIEMGOEReturnToGame::ProcessEvent	match	
+005d0578	EEUIEMGOEResign::ProcessEvent	match	
+005d05cc	FUN_005d05cc	match	
+005d0602	EEUIEMGOERestartGame::ProcessEvent	match	
+005d0656	FUN_005d0656	match	
+005d0661	EEUIEMGOEReturnToEditor::ProcessEvent	match	
+005d06b5	FUN_005d06b5	match	
+005d0715	EEUIEMGOELoadSavedGame::ProcessEvent	match	
+005d07b3	EEUIEMGOESaveGame::ProcessEvent	match	
+005d0890	EEUIEMGOEPauseGame::ProcessEvent	match	
+005d0918	EEUIEMGOEPreviousMessages::ProcessEvent	match	
+005d0937	EEUIEMGOELoadScenario::ProcessEvent	match	
+005d0a97	EEUIEMGOEGameSettings::ProcessEvent	match	
+005d0afb	EEUIEMGOEExitGame::ProcessEvent	match	
+005d0b4f	FUN_005d0b4f	match	
+005d0bbf	EEUIEMGOEOpenOptionsScreen::ProcessEvent	match	
+005d102e	EEUIEMGOEReturnToGame::`scalar deleting dtor'	match	
+005d1059	EEUIEMGOEResign::`scalar deleting dtor'	match	
+005d1084	EEUIEMGOERestartGame::`scalar deleting dtor'	match	
+005d10af	EEUIEMGOEReturnToEditor::`scalar deleting dtor'	match	
+005d10da	EEUIEMGOELoadSavedGame::`scalar deleting dtor'	match	
+005d1105	EEUIEMGOESaveGame::`scalar deleting dtor'	match	
+005d1130	EEUIEMGOEPauseGame::`scalar deleting dtor'	match	
+005d115b	EEUIEMGOEPreviousMessages::`scalar deleting dtor'	match	
+005d1186	EEUIEMGOELoadScenario::`scalar deleting dtor'	match	
+005d11b1	EEUIEMGOEGameBriefing::`scalar deleting dtor'	match	
+005d11dc	EEUIEMGOECloseOptions::`scalar deleting dtor'	match	
+005d1207	EEUIEMGOEGameSettings::`scalar deleting dtor'	match	
+005d1232	EEUIEMGOEExitGame::`scalar deleting dtor'	match	
+005d125d	EEMResign::EEMResign	match	
+005d1281	EEUIEGSEInGameOpen::`scalar deleting dtor'	match	
+005d1567	EEUIEMSEGameSettings::ProcessEvent	match	
+005d15cc	EEUIEMSEExitGame::ProcessEvent	match	
+005d15dc	EEUIEMSESinglePlayer::ProcessEvent	match	
+005d1653	EEUIEMSEMultiPlayer::ProcessEvent	match	
+005d16d3	EEUIEMSEOpen::ProcessEvent	match	
+005d17e2	EEUIESPEOpen::`scalar deleting dtor'	match	
+005d180d	EEUIEGSEOutOfGameOpen::`scalar deleting dtor'	match	
+005d1838	EEUIEMSOpenMultiplayerScreen::`scalar deleting dtor'	match	
+005d1a73	EEUIEPCEBackToSinglePlayer::ProcessEvent	match	
+005d1a8d	EEUIEPCECampaign1::ProcessEvent	match	
+005d1aab	FUN_005d1aab	match	
+005d1bc2	EEUIEPCECampaign2::ProcessEvent	match	
+005d1be0	EEUIEPCECampaign3::ProcessEvent	match	
+005d1bfe	EEUIEPCECampaign4::ProcessEvent	match	
+005d1c1c	EEUIEPCEMouseOver::ProcessEvent	match	
+005d1ca0	EEUIEPCEFormOpen::ProcessEvent	match	
+005d1e10	FUN_005d1e10	match	
+005d1ef6	EEUIEPCECustomCampaign::ProcessEvent	match	
+005d1f6a	EEUIEPCELearningCampaign::ProcessEvent	match	
+005d1f99	EEUIEPCEMouseOver::`scalar deleting dtor'	match	
+005d1fc4	EEUIECCCEFormOpen::`scalar deleting dtor'	match	
+005d1fef	EEUIECCCEFormClose::`scalar deleting dtor'	match	
+005d5f20	EEUIESLEActivateForm::ProcessEvent	match	
+005d5f2c	FUN_005d5f2c	match	
+005d5f39	EEUIESLEDeleteFile::ProcessEvent	match	
+005d5f89	EEUIESLELoadFile::ProcessEvent	match	
+005d6083	FUN_005d6083	match	
+005d60a4	FUN_005d60a4	match	
+005d60ae	FUN_005d60ae	match	
+005d60cd	EEUIESLESaveFile::ProcessEvent	match	
+005d6427	EEUIESLLoadScreen::ProcessEvent	match	
+005d663f	EEUIESLSaveScreen::ProcessEvent	match	
+005d6810	EEUIESLDisplayNewFile::ProcessEvent	match	
+005d6860	EEUISCIFormManager::FUN_005d6860	match	
+005d6899	EEUISCIFormManager::FUN_005d6899	match	
+005d6904	EEUISCIFormManager::FUN_005d6904	match	
+005d6963	EEUISCIFormManager::FUN_005d6963	match	
+005d6978	EEUISCIFormManager::FUN_005d6978	match	
+005d6a51	EEUISCIFormManager::FUN_005d6a51	match	
+005d6ad8	EEUISCIFormManager::FUN_005d6ad8	match	
+005d6b70	EEUISCIFormManager::FUN_005d6b70	match	
+005d6bf7	EEUISCIFormManager::FUN_005d6bf7	match	
+005d6c0c	EEUISCIFormManager::FUN_005d6c0c	match	
+005d6c21	EEUISCIFormManager::FUN_005d6c21	match	
+005d6c49	EEUISCIFormManager::FUN_005d6c49	match	
+005d6c71	EEUISCIFormManager::FUN_005d6c71	match	
+005d6c99	EEUISCIFormManager::FUN_005d6c99	match	
+005d6cc1	EEUISCIFormManager::FUN_005d6cc1	match	
+005d6cfe	EEUISCIFormManager::FUN_005d6cfe	match	
+005d6d55	EEUIESIEBack::ProcessEvent	match	
+005d6dd5	EEUIESIEBriefing::ProcessEvent	match	
+005d6efe	EEUIESIEClose::ProcessEvent	match	
+005d6f7e	EEUIESIEHints::ProcessEvent	match	
+005d704e	EEUIESIEHistory::ProcessEvent	match	
+005d7129	EEUIESIEMap::ProcessEvent	match	
+005d717b	EEUIESIEMovie::ProcessEvent	match	
+005d7226	EEUIESIESoundOver::ProcessEvent	match	
+005d73f9	EEUIESIEOpen::ProcessEvent	equiv	
+005d77db	EEUIESIEStart::ProcessEvent	match	
+005d7a5f	EEUISCIFormManager::`scalar deleting dtor'	match	
 005d7a90	EEUIESIEBriefing::`scalar deleting dtor'	match	
 005d7abb	EEUIESIEMovie::`scalar deleting dtor'	match	
+005d7ae6	EEUIESIESoundOver::`scalar deleting dtor'	match	
 005d7b11	EEUIESIEStart::`scalar deleting dtor'	match	
+005d7bce	EEUIESCLLoadScreen::ProcessEvent	match	
+005d7d4a	EEUIESCLELoadFile::ProcessEvent	match	
+005d7f52	EEUIESCLECancel::ProcessEvent	match	
+005d7f7a	EEUIESCLEOpen::ProcessEvent	match	
+005d802f	EEUIESCLLoadScreen::EEUIESCLLoadScreen	match	
+005d8071	EEUIESCLLoadScreen::`scalar deleting dtor'	match	
+005d808d	EEUIESCLLoadScreen::~EEUIESCLLoadScreen	match	
+005d80b8	EEUIESPEOpen::ProcessEvent	match	
+005d80d5	EEUIESPECampaign::ProcessEvent	match	
+005d812b	EEUIESPECivCampaign::ProcessEvent	match	
+005d8156	EEUIESPELoadGame::ProcessEvent	match	
+005d817a	EEUIESPERandomMap::ProcessEvent	match	
+005d8446	EEUIEPCEFormOpen::`scalar deleting dtor'	match	
+005d8471	EEUIELEActivateSinglePlayer::`scalar deleting dtor'	match	
+005d849c	EEUIESPLLoadScreen::ProcessEvent	match	
+005d862d	EEUIESPLELoadFile::ProcessEvent	match	
+005d88c0	EEUIESPEMainMenu::ProcessEvent	match	
+005d88d5	EEUIESPLEOpen::ProcessEvent	match	
+005d898a	EEUIESPLLoadScreen::EEUIESPLLoadScreen	match	
+005d89cc	EEUIESPLLoadScreen::`scalar deleting dtor'	match	
+005d89e8	EEUIESPLLoadScreen::~EEUIESPLLoadScreen	match	
 005db33d	EEAGIncreasingVelocityUnitSorter::FUN_005db33d	match	
 005db37c	EEActiveGroup::EEActiveGroup	match	
 005db3ed	EEActiveGroup::`scalar deleting dtor'	match	
@@ -5882,6 +6005,7 @@
 0065c6a9	EEUIManager::FUN_0065c6a9	match	
 0065c6e5	EEUIManager::FUN_0065c6e5	match	
 0065c721	EEUIManager::FUN_0065c721	match	
+0065c75d	EEUIManager::FUN_0065c75d	equiv	
 0065c99d	EEUIManager::UpdateKeyboard	match	
 0065ca9f	EEUIManager::UpdateMouse	match	
 0065caf9	EEUIELoadUnit::ProcessEvent	match	
@@ -6028,7 +6152,7 @@
 0065fd21	EEUserInterface::FUN_0065fd21	match	
 0065ff35	EEUserInterface::FUN_0065ff35	match	
 0065ff57	EEUserInterface::FUN_0065ff57	match	
-0065ff88	EEUserInterface::FUN_0065ff88	equiv	
+0065ff88	EEUserInterface::FUN_0065ff88	match	
 006601d9	EEUserInterface::FUN_006601d9	match	
 00660248	EEUserInterface::FUN_00660248	match	
 00660399	EEUIEWNSSOpenScreen::`scalar deleting dtor'	match	
@@ -6049,7 +6173,7 @@
 00661946	EEUserInterface::FUN_00661946	match	
 00661976	EEUserInterface::FUN_00661976	match	
 00661984	EEUserInterface::FUN_00661984	match	
-006619c9	EEUserInterface::FUN_006619c9	equiv	
+006619c9	EEUserInterface::FUN_006619c9	match	
 00661aef	EEUserInterface::FUN_00661aef	match	
 00661b04	EEUserInterface::FUN_00661b04	match	
 00661b3f	EEUserInterface::FUN_00661b3f	match	
@@ -6076,6 +6200,7 @@
 00661dcd	EEUserInterface::FUN_00661dcd	match	
 00661de6	EEUserInterface::FUN_00661de6	match	
 00661e03	EEUserInterface::FUN_00661e03	match	
+00661e1e	EEUserInterface::FUN_00661e1e	match	
 00661e33	EEUserInterface::FUN_00661e33	match	
 00661e48	EEUserInterface::FUN_00661e48	match	
 00661e5d	EEUserInterface::FUN_00661e5d	match	

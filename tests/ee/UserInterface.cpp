@@ -746,7 +746,7 @@ DIFFTEST(Window, "FUN_006622dd")
         gSoundManager = t.OneIn(5) ? NULL : (SESoundManager *)sSounds;
         DAT_00919844 = t.OneIn(5) ? NULL : (SEConductor *)sMusic;
         sMusic->mVolume = t.RandomFloat(0.0f, 1.0f);
-        DAT_00919850 = t.OneIn(5) ? NULL : (Class_004ca0f5 *)(void *)RandomObject();
+        DAT_00919850 = t.OneIn(5) ? NULL : (EEWonNet *)(void *)RandomObject();
         switch (message) {
         case WM_KEYDOWN:
         case WM_KEYUP:

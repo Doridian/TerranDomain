@@ -434,8 +434,8 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(t, "EEPPlayerEventList::FUN_0055eda6", "tipib:v");
     Replace(t, "FUN_00534d85", (void *)PlaysFile);
     Replace(*(U32 *)0x00823718, Watch("registers", "ii:r"));    // the imported SESoundManager::RegisterOneShotSound
-    Watch(0x005d6904, "form", "_:g");
-    Watch(0x005d6cfe, "form shows", "b:v");
+    Watch(t, "EEUISCIFormManager::FUN_005d6904", "_:g");
+    Watch(t, "EEUISCIFormManager::FUN_005d6cfe", "b:v");
     Replace(t, "EEScenarioManager::FUN_0059fdf2", (void *)Says);
     Watch(t, "EEUIManager::FUN_0065c6a9", "piipb:v");
     Watch(t, "EEUserInterface::FUN_00661e91", "pppii:r");

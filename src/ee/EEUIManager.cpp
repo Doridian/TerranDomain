@@ -1,20 +1,36 @@
 // EEUIManager: makes the forms of the game, and the events that the interface's database names by a number
 #include "EEUIManager.h"
 #include "EEUserInterface.h"
+#include "Class_0052aa81.h"
+#include "EEGameOptions.h"
 #include "EEGraphics.h"
+#include "EEMessages.h"
+#include "EEServer.h"
 #include "EEUIEMainGameEvents.h"
 #include "EEUIEvents.h"
 #include "EEUIFError.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEWorld.h"
+#include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
 #include "../lle/ISEntity.h"
 #include "../lle/ISKeyboard.h"
 #include "../lle/InputSystem.h"
+#include "../lle/TMTimer.h"
+#include "../lle/TSLocks.h"
+#include "../lle/UResourceFile.h"
 #include "../lle/UWideString.h"
 
 #include <windows.h>
+
+// Less is inline in the original than in ours (docs/GAMECODE.md)
+#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
+#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
+
+const U32 kWorldEditorCivilization = 48;        // the row with every player's in the scenario editor (these three: our names)
+const S32 kStringEditorPlayer = 0x5048;
+const S32 kStringEditorComputer = 0x7621;
 
 static UIEvent *FUN_00659f31(UIForm *, U32 id);
 static UIEvent *FUN_0065a1a5(UIManager *, U32 id);
@@ -890,6 +906,52 @@ void EEUIManager::FUN_0065c721(const UWideString &text, S32 alignment, U32 argum
     EEUIFError *form = new EEUIFError(this);
 
     form->FUN_0064b4b5(text, alignment, argument, callback, other);
+}
+
+void EEUIManager::FUN_0065c75d()
+{
+    UWideString ownName;
+    UWideString name;
+    EEPlayerOptions own;
+    EEPlayerOptions computer;
+
+    EEGameOptions::DAT_0091881c.mLock->WriteLock();
+    mUnknown13c = true;
+    DAT_00917998 = false;
+    delete DAT_0091984c;
+    DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetUnknown578(), 0, 0, true, true);
+    ((EEServer *)DAT_0091984c)->StartThreads();
+    ((EEServer *)DAT_0091984c)->mNumStartLoadingResponses = 0;
+    EEGameOptions::DAT_0091881c.mMapSize = 1;
+    EEGameOptions::DAT_0091881c.mGameType = 3;
+    EEGameOptions::DAT_0091881c.mStartingEpoch = 0;
+    EEGameOptions::DAT_0091881c.mGameVariant = 0;
+    gResource->GetString(kStringEditorPlayer, ownName);
+    own.mColor = 0;
+    own.mField_34 = true;
+    own.mName = ownName;
+    own.mPlayer = 0;
+    own.mIsReady = true;
+    own.mType = kPlayerTypeHuman;
+    own.mCivilization = DAT_00917bb0.GetField_10(kWorldEditorCivilization);
+    EEGameOptions::DAT_0091881c.mPlayers[0] = own;
+    LESS_INLINING_4;
+    gResource->GetString(kStringEditorComputer, name);
+    computer.mField_34 = false;
+    computer.mName = name;
+    computer.mType = kPlayerTypeComputer;
+    computer.mIsReady = true;
+    EEPlayerOptions *player = &EEGameOptions::DAT_0091881c.mPlayers[1];
+    for (U32 i = 1; i < kNumPlayerOptions; i++, player++) {
+        computer.mPlayer = i;
+        computer.mColor = i;
+        computer.mCivilization = DAT_00917bb0.GetField_10(kWorldEditorCivilization);
+        *player = computer;
+    }
+    ((EEServer *)DAT_0091984c)->StopPing();
+    ((EEServer *)DAT_0091984c)->mLoadingState = 1;
+    DAT_0091984c->ProcessLocalUserInput(new EEMStartLoading(1, TMGetTime()), kNESlotAll);
+    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
 }
 
 S32 EEUIManager::UpdateKeyboard()

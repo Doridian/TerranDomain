@@ -7,6 +7,8 @@
 #include "../lle/UString.h"
 
 class FSFile;
+class FSFileSpec;
+class UWideString;
 
 // saves the game under this name. 0 if that worked, otherwise DAT_00919ae8 says why
 S32 FUN_00540aca(const UString &name, U32 time, bool unknown, UString text);
@@ -19,5 +21,9 @@ UString FUN_005401a5(const UString &name, bool isWhole);
 S32 FUN_0054086a(const UString &name, U32 time, FSFile *game, FSFile *header);
 // loads the game from this file
 S32 FUN_00540997(FSFile &file, S32, bool, bool startsGraphics);
+// finds a file of this directory in the game's path; the caller deletes it
+S32 FUN_005408fc(const UString &name, const UString &directory, FSFileSpec *&file);
+// whether the file is a saved game with all it needs, otherwise error says why not
+bool FUN_0054139e(FSFile *file, UWideString &error);
 
 #endif

@@ -15,7 +15,7 @@
 #include "../lle/UResourceFile.h"
 #include "../lle/UShutdown.h"
 #include "EEAIContinentManager.h"
-#include "Class_004ca0f5.h"
+#include "EEWonNet.h"
 #include "Class_0051ae6a.h"
 #include "Class_00675e7f.h"
 #include "EEArtificialIntelligence.h"

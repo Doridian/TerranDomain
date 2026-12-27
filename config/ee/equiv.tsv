@@ -314,6 +314,7 @@
 005de859	EEActiveGroup::FUN_005de859	emulated	the constant 0.5 is loaded once for two additions in the original, twice in ours
 005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
 005dffe3	U2DPoint<float>::FUN_005dffe3	emulated	the two vectors are cleared in the other order, though they have the same places on the stack
+005d73f9	EEUIESIEOpen::ProcessEvent	emulated	strcmp's first argument is pushed from memory in the original, ours goes through eax; otherwise the same instructions
 005e0c51	U2DPoint<float>::FUN_005e0c51	emulated	the sum goes to sqrt before the two differences leave the FPU's stack, in the original after
 005e191d	EEComplexUnit::FUN_00628d9e	read	order of two loads: a queue's address is the vector's start plus the offset in one instruction in the original, two in ours (three places); the rest is the same. In the emulator the same in 1360 runs; what changes they notice isn't known, or there is nothing to change
 005e6024	EEComplexUnit::FUN_00628e89	tested	inlining: the original calls vector's and deque's begin() and operator+ and FUN_005e7c01 in more places, and with it another frame size; same calls, tests and stores in the same order
@@ -537,12 +538,10 @@
 00659391	FUN_00659391	tested	the viewport's operator[] is called in the original, and inline in ours
 006594e7	FUN_006594e7	tested	the same, and where it returns
 0065f6cd	EEUserInterface::FUN_0065f6cd	emulated	stack slots: the scenario's name and the unnamed strings for each other; otherwise the same instructions
-0065ff88	EEUserInterface::FUN_0065ff88	emulated	stack slots: the text and the unnamed strings for each other, and the number for EEServer is loaded earlier in the original; otherwise the same instructions
 006603c4	EEUserInterface::FUN_006603c4	tested	registers: the original keeps the index of the messages in the stack and the precision in esi throughout, ours the index in esi; and which end of the loop has its test
 0066062b	EEUserInterface::FUN_0066062b	tested	registers: the original has a frame in ebp and keeps the two events in the stack, ours has no frame and keeps them in edi
 006608d7	EEUserInterface::FUN_006608d7	tested	ebp and ebx for each other
 00660c45	EEUserInterface::FUN_00660c45	tested	which cases share their ends, registers for 0, and a call of the constructor of EEAction (005963a7) that ours has inline
-006619c9	EEUserInterface::FUN_006619c9	emulated	the number for EEServer is loaded three instructions earlier in the original
 006622dd	FUN_006622dd	tested	where the part is that three cases share, and an address in ecx that ours computes in eax
 006629cb	EEUserInterface::FUN_006629cb	emulated	the arguments of SetText are pushed before its label is found in ours, after it in the original
 006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
@@ -612,6 +611,7 @@
 00655830	EEUIFMGStatusBox::FUN_00655830	read	the order of the tests alone: which of three textures a picture is on is a switch with the ranges 24-27, 28-37 and 42-47, whose middle the original tests first, with the rest of the tests behind the function's end; ours tests them one after the other. Not tested: it loads the textures through the renderer; each game runs it at the start, and all pictures were right
 0065df8a	EEUIMiniMap::CopyData	tested	the order of two loads: the screen's number is loaded one instruction earlier in ours, before the flare's height is asked for
 0065e980	EEUIMiniMap::MouseLButtonUp	tested	EEMSendFlare's constructor is inline in ours, called in the original (00659ca2); the message is made from the same tile
+0065c75d	EEUIManager::FUN_0065c75d	emulated	inlining: the original calls FUN_0059e3c5 for the table's row in the loop, too, ours has it inline there; and stack slots
 005ab55d	EESMEffect::FUN_005ab55d	tested	other parts of vector are inline, and so other stack slots; which branch comes first
 005ab8be	EESMEffect::FUN_005ab8be	tested	other parts of vector and of the lists' getters are inline, and so other registers and stack slots; which branch comes first
 005ac03f	EESMEffect::FUN_005ac03f	tested	other parts of vector are inline, and so other stack slots; the end of the two ways is one in ours

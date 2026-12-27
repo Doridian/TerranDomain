@@ -8,7 +8,7 @@
 #include "../lle/UIForm.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UString.h"
-#include "Class_004ca0f5.h"
+#include "EEWonNet.h"
 #include "Class_0052aa81.h"
 #include "EEClient.h"
 #include "EEGameOptions.h"
@@ -33,7 +33,7 @@ EEAJoinOrHostAGame::~EEAJoinOrHostAGame() {}
 
 // Whether it can be a player's or a game's name: it has only the characters that
 // are allowed, no space at an end and no two in a row
-static bool FUN_004031e8(const UWideString &name)
+bool FUN_004031e8(const UWideString &name)
 {
     bool isValid = true;
     U32 length = name.GetLength();

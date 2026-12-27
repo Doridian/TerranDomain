@@ -2,7 +2,7 @@
 
 #include "../lle/UResourceFile.h"
 #include "../lle/UWideString.h"
-#include "Class_004ca0f5.h"
+#include "EEWonNet.h"
 #include "EEUIManager.h"
 #include "EmpireEarth.h"
 

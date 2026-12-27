@@ -30,6 +30,7 @@ public:
     EEUIFScenarioEditor *GetScenarioEditor() const { return mUnknown130; }  // NULL if it isn't open (our name)
 
     void FUN_0065c618();                        // the scenario editor's form goes
+    void FUN_0065c75d();                        // a game for the scenario editor begins
 
     // message boxes, with GEText's alignment; the callback gets the argument when its button is pressed
     void FUN_0065c634(const UWideString &text, S32 alignment, void (*callback)(const char *), bool isPassword);    // what is typed

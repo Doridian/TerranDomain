@@ -731,9 +731,70 @@
 005c2a2f	func	??0EEMInGameChat@@QAE@ABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005c2cc2	func	??0Class_005c2cc2@@QAE@XZ	called for the lines of chat in 00660c45 and 00661e91; the class has no name of its own
 005c329a	func	??Diterator@?$deque@VEECPAGOrder@@V?$allocator@VEECPAGOrder@@@std@@@std@@QBEAAVEECPAGOrder@@XZ	the instance that 00455251 calls
+005c6074	func	?ProcessEvent@EEUIEEEESubMenuOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c60ad	func	?ProcessEvent@EEUIEEEEEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c60e6	func	?ProcessEvent@EEUIEEEEScenarioEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005c6105	func	?ProcessEvent@EEUIEEEECivBuilder@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d01a2	func	??0EEMChat@@QAE@ABEABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 005d01f4	func	??0EEMGameOptions@@QAE@JJABVUWideString@@@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d0568	func	?ProcessEvent@EEUIEMGOEReturnToGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0578	func	?ProcessEvent@EEUIEMGOEResign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0602	func	?ProcessEvent@EEUIEMGOERestartGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0661	func	?ProcessEvent@EEUIEMGOEReturnToEditor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0715	func	?ProcessEvent@EEUIEMGOELoadSavedGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d07b3	func	?ProcessEvent@EEUIEMGOESaveGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0890	func	?ProcessEvent@EEUIEMGOEPauseGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0918	func	?ProcessEvent@EEUIEMGOEPreviousMessages@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0937	func	?ProcessEvent@EEUIEMGOELoadScenario@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0a97	func	?ProcessEvent@EEUIEMGOEGameSettings@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0afb	func	?ProcessEvent@EEUIEMGOEExitGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d0bbf	func	?ProcessEvent@EEUIEMGOEOpenOptionsScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d12ac	func	?ProcessEvent@EEUIESSEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1567	func	?ProcessEvent@EEUIEMSEGameSettings@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d15cc	func	?ProcessEvent@EEUIEMSEExitGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d15dc	func	?ProcessEvent@EEUIEMSESinglePlayer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1653	func	?ProcessEvent@EEUIEMSEMultiPlayer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d16d3	func	?ProcessEvent@EEUIEMSEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1a73	func	?ProcessEvent@EEUIEPCEBackToSinglePlayer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1a8d	func	?ProcessEvent@EEUIEPCECampaign1@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1bc2	func	?ProcessEvent@EEUIEPCECampaign2@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1be0	func	?ProcessEvent@EEUIEPCECampaign3@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1bfe	func	?ProcessEvent@EEUIEPCECampaign4@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1c1c	func	?ProcessEvent@EEUIEPCEMouseOver@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1ca0	func	?ProcessEvent@EEUIEPCEFormOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1ef6	func	?ProcessEvent@EEUIEPCECustomCampaign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d1f6a	func	?ProcessEvent@EEUIEPCELearningCampaign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005d5c7f	func	??0EEMCivUpgrades@@QAE@EABEABV?$vector@GV?$allocator@G@std@@@std@@ABVUWideString@@J@Z	stores the class's vtable in a new object, and its fields from the arguments
+005d5f20	func	?ProcessEvent@EEUIESLEActivateForm@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d5f39	func	?ProcessEvent@EEUIESLEDeleteFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d5f89	func	?ProcessEvent@EEUIESLELoadFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d60cd	func	?ProcessEvent@EEUIESLESaveFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d6427	func	?ProcessEvent@EEUIESLLoadScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d663f	func	?ProcessEvent@EEUIESLSaveScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d6810	func	?ProcessEvent@EEUIESLDisplayNewFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d6d55	func	?ProcessEvent@EEUIESIEBack@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d6dd5	func	?ProcessEvent@EEUIESIEBriefing@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d6efe	func	?ProcessEvent@EEUIESIEClose@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d6f7e	func	?ProcessEvent@EEUIESIEHints@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d704e	func	?ProcessEvent@EEUIESIEHistory@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d7129	func	?ProcessEvent@EEUIESIEMap@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d717b	func	?ProcessEvent@EEUIESIEMovie@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d7226	func	?ProcessEvent@EEUIESIESoundOver@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d73f9	func	?ProcessEvent@EEUIESIEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d77db	func	?ProcessEvent@EEUIESIEStart@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d7bce	func	?ProcessEvent@EEUIESCLLoadScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d7d4a	func	?ProcessEvent@EEUIESCLELoadFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d7f52	func	?ProcessEvent@EEUIESCLECancel@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d7f7a	func	?ProcessEvent@EEUIESCLEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d80b8	func	?ProcessEvent@EEUIESPEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d80d5	func	?ProcessEvent@EEUIESPECampaign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d812b	func	?ProcessEvent@EEUIESPECivCampaign@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d8156	func	?ProcessEvent@EEUIESPELoadGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d817a	func	?ProcessEvent@EEUIESPERandomMap@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d849c	func	?ProcessEvent@EEUIESPLLoadScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d862d	func	?ProcessEvent@EEUIESPLELoadFile@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005d88c0	func	?ProcessEvent@EEUIESPEMainMenu@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the virtual functions (RTTI) of this class and of EEUIEEEEMainMenu, EEUIEPDCSCancel and EEUIESPLECancel, which the linker folds
+005d88d5	func	?ProcessEvent@EEUIESPLEOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005df3d5	func	?FUN_005df3d5@?$U2DPoint@J@@QBEMABV1@@Z	called by EEActiveGroup's FUN_005db641 with two points of longs
 005df4bd	func	?FUN_0040ddc6@?$U2DRectangle@M@@QBE_NABV?$U2DPoint@M@@@Z	ee:0040ddc6 for floats
 005dfafc	func	?FUN_005dfafc@?$U2DRectangle@M@@QBE?AV?$U2DPoint@M@@ABV2@@Z	called by EEActiveGroup's FUN_005db641 on its rectangle of floats
@@ -822,6 +883,7 @@
 00649a05	func	?ProcessEvent@EEUIEMGDisplayCivBuilder@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649a13	func	?ProcessEvent@EEUIEMGDisplayChat@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649a41	func	?ProcessEvent@EEUIEMGDisplayDiplomacy@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+00649ad5	func	?ProcessEvent@EEUIEMGOEGameBriefing@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649adf	func	?ProcessEvent@EEUIEMGEnterShiftMode@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649b18	func	?ProcessEvent@EEUIEMGExitShiftMode@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 00649b51	func	?ProcessEvent@EEUIEMGFlareMode@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
@@ -857,6 +919,7 @@
 006541e2	func	??0EEUIFMGStatusBox@@QAE@PAVUIForm@@@Z	called for a new object by the constructor of EEUIFMGMainGroup, with the form; the class's name is that of its file, which its checks name
 00659b6f	func	EEUIFMainGame::UpdateKeyboard	the class's vtable 00834974, slot 11 (virtuals.tsv)
 00659b97	func	EEUIFMainGame::UpdateMouse	the class's vtable 00834974, slot 12 (virtuals.tsv)
+00661e1e	func	?FUN_00661e1e@EEUserInterface@@QAEXXZ	the callback of the question whether to restart (005d0656) jumps there: posts 0x428, as its neighbours do other messages
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
 006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
 006645b5	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInCircle@@_N@Z	the template of 00488b73 with another test: 00664214 calls it

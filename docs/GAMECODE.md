@@ -830,6 +830,48 @@ scaled up with a filter; `UIFontTable::CreateClosestFont` makes a font for a hei
 - scrolling at the edges needs the pointer kept inside, an option for full screen; else
   the small map and the keys remain
 
+### The menus
+
+Everything outside the main game's form is a form of the database, too. A control's events are rows there, and
+`EEUIManager` makes an object for each (`EEUIE*`, one class for one event). The events of one form lie together in
+the executable, in `UI Events\`; `src/ee/` has a file for each form or group of forms:
+
+| forms (their number in the database) | events | file |
+| --- | --- | --- |
+| main menu (12), tools (9), single player (6) | `EEUIEMSE*`, `EEUIEEEE*`, `EEUIESPE*` | `EEUIEMenuEvents.cpp` |
+| save and load in a game or the editor (3, 4), load a game (13), scenarios (20) | `EEUIESL*`, `EEUIESPL*`, `EEUIESCL*` | `EEUIESaveLoadEvents.cpp` |
+| introduction of a scenario (19) | `EEUIESIE*`, `EEUISCIFormManager` | `EEUIEScenarioIntroEvents.cpp` |
+| options in a game (28) | `EEUIEMGOE*` | `EEUIEGameOptionsEvents.cpp` |
+| choice of a campaign (8) | `EEUIEPCE*` | `EEUIEPlayCampaignEvents.cpp` |
+| settings (5) | `EEUIEGSE*` | not written |
+| set-up of a skirmish or a game on the network (26) | `EEUIELE*` | not written |
+| a campaign's scenarios (33), custom campaign (34) | `EEUIECSSE*`, `EEUIECCCE*` | not written |
+| diplomacy (27), chat (18) and its log (29), after the game (25), predefined civilization (35) | `EEUIEDS*`, `EEUIECE*`, `EEUIECLE*`, `EEUIEPGSE*`, `EEUIEPDCS*` | not written |
+
+How the screens hang together:
+
+- Events run in the interface's thread. What opens or closes a form usually does it through a message to the same
+  thread (`FUN_00661e5d` swaps, `FUN_00661dcd` pushes, `FUN_00661db4` pops), so it happens in another turn of the loop.
+- **A skirmish** starts as a game on the network does: `EEUIESPERandomMap` fills `EEGameOptions`, makes an `EEServer` that
+  isn't a session for others, and has the player join it by a message.
+- **Loading** a game does the same with `EEMStartLoading` straight away. In a game with others, saving is a message to all
+  (`EEMLoadOrSaveGame`), and each saves for himself.
+- **A scenario** goes through its introduction: `EEUISCIFormManager` keeps the texts, picture, film and sounds from the
+  file's header, and `EEUIESIEStart` begins the game when they are done, or at once if there are none.
+- What a form remembers between its events is in a `UIFormManager` of its own, or in variables of the file.
+
+**What depends on a size**, beside what the section above says:
+
+| screen | what |
+| --- | --- |
+| all 38 forms | 20 are the whole window by distances of 0 from its edges, 18 by parts of it (5 of them the whole, too); none has a size in pixels |
+| choose campaign (10), campaign (14), civilization builder (7), loading (23) | the 13 controls with sides in pixels from the middle or an edge; forms 10 and 14 are of an older design. They stay as large while the rest grows |
+| messages and questions (`EEUIFError`) | it has no controls in the database. When it opens (`0064b678`) it takes the window's size, as parts of 1024 and 768, for the frame's scale, and places its text and buttons by it (`0064b796` and others). To be done again when the size changes |
+| frames (`EEUIBGenericBackground`) | corners and edges are 7 pixels wide times two scales, the window by the size the form was designed for, taken when it opens (`0063efec`). Again at each change, and one scale for both ways |
+| the introduction's picture (`EEUIBMapBackground`) | cut into textures of at most 256 when it is loaded and drawn as `UIBFull` does, over all of its rectangle, whatever the picture's shape |
+| settings (5) | the only menu where a size is chosen (`005c76a2`). Its list of modes goes in a window that is resized freely |
+| main menu, single player, tools, save and load, options in a game, choice of a campaign | nothing in their events: they place nothing and ask for no size |
+
 ### What a port has to change
 
 - **Resolution and wide screens**: "Layout, and a window of any size", above.
@@ -850,8 +892,7 @@ scaled up with a filter; `UIFontTable::CreateClosestFont` makes a font for a hei
 `tests/ee/UserInterface.cpp` runs the loop, the messages, the window's and the
 queue against the original's, `tests/ee/MainForm.cpp` the modes and pointers
 that don't match, `tests/ee/MainFormRounds.cpp` what the form does in each round. `tests/ee/SmallMap.cpp` and `tests/ee/UnitPanel.cpp` have the small map and the panel for the units. Not
-written yet: the other forms, and the events' `ProcessEvent` but for the main game's
-(`src/ee/EEUIEMainGameEvents.cpp`).
+written yet: the forms that "The menus" says so of.
 
 `EEUIManager` turns the numbers of the interface's database into events: one
 function for each group of forms takes a control's number and makes the event

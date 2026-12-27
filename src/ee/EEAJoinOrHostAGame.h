@@ -30,4 +30,6 @@ public:
 
 ASSERT_SIZE(EEAJoinOrHostAGame, 0x38);
 
+bool FUN_004031e8(const UWideString &name);     // whether it can be a player's or a game's name
+
 #endif

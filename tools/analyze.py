@@ -167,7 +167,8 @@ def apply_symbols(prog: Program, types: signatures.Applier) -> int:
                 continue
             if demangle.is_mangled(s.name):
                 types.named(f, s.name)
-                f.getSymbol().setSource(SourceType.USER_DEFINED)
+                if f.getSymbol().getSource() != SourceType.DEFAULT:  # FUN_ and its own address is Ghidra's name again
+                    f.getSymbol().setSource(SourceType.USER_DEFINED)
                 n += 1
                 continue
             f.setParentNamespace(prog.getGlobalNamespace())  # the name has its class; apply_classes may have set one

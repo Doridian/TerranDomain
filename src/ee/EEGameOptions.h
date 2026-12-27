@@ -95,6 +95,11 @@ public:
     S32 FUN_0052501a(U32 major, U32 minor, FSFile &file);   // loads them
     void FUN_00525521();
     S32 FUN_00525538(FSFile &file) const;                   // saves them
+    void SetMapType(const char *type)                       // (our name)
+    {
+        UWideString wide(type);
+        mMapType = wide;
+    }
 
     EEPlayerOptions mPlayers[kNumPlayerOptions];
     UWideString mField_380;     // a campaign's archive

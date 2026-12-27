@@ -5,7 +5,7 @@
 
 #include "../common/Types.h"
 
-class Class_004ca0f5;
+class EEWonNet;
 class Class_0052aa81;
 class Class_0052d9c0;
 class EEArtificialIntelligence;
@@ -47,7 +47,7 @@ extern UString DAT_00913a78;            // and the mouse pointer's
 extern RTSMousePointer *gMousePointerThread;
 extern SEConductor *DAT_00919844;
 extern SESoundManager *gSoundManager;
-extern Class_004ca0f5 *DAT_00919850;
+extern EEWonNet *DAT_00919850;
 extern Class_0052d9c0 *DAT_00943518;
 extern U32 DAT_008abc84;                // all units / DAT_008abc80, rounded up: how much more they push
 extern bool DAT_009128c9;               // the game is over
@@ -108,9 +108,14 @@ extern GETextureManager *gTextureManager;
 extern GEModelManager *gModelManager;
 extern GERasterizer *DAT_00919794;
 extern GEWindow *DAT_009197a4;                 // the game's window
-extern U32 DAT_00919420;                       // EEServer's constructor gets it
 extern bool DAT_00919464;                      // the text is written with an input method (IME)
+extern UString DAT_009196f8;                   // a campaign's extension
 extern UString DAT_00919718;                   // a scenario's extension
+extern UString DAT_00919374;                   // the last game that was saved or loaded, without its extension
+extern UString DAT_00919384;                   // and the last scenario
+extern UWideString DAT_00919748;               // set at the program's start; the loading form can show it
+extern bool DAT_00917998;                      // the menu for games with others was chosen, not one of the others
+extern U32 DAT_00917968;                       // 2 as a saved game is loaded; nothing reads it
 extern UString DAT_00919394;                   // the password for the search in the lobby
 extern UString DAT_008cf538;                   // and what is searched for
 extern bool DAT_008b0fa8;                      // set as a game starts
@@ -139,6 +144,12 @@ void FUN_00535c52();                            // lets go of what the graphics 
 void FUN_005351e8(const GERectangle &rectangle);    // where the world is shown, on a screen of 1600 by 1200 units
 void FUN_00499a65();                            // clears 9 of 12 bytes at 008cf6d8
 // plays the sound in a file with a name, .wav or .mp3; instance is -1 if there's none
+extern UWideString DAT_00913b48;        // the names of the campaigns' files, without the extension: the first,
+extern UWideString DAT_00913b30;        // the second,
+extern UWideString DAT_00913b18;        // the third,
+extern UWideString DAT_00913b00;        // the fourth,
+extern UWideString DAT_00913ad0;        // and the learning campaign
+void FUN_00663432();                            // leaves the game, as a server or a client
 void FUN_00534f42();                            // finds the data archive of the campaign again
 // logs a text, and with a checksum whether the world has the same
 void FUN_0053bb63(const UString &text, bool locksWorld, const ESChecksum *checksum);

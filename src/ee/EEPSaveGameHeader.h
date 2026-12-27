@@ -7,6 +7,8 @@
 #include "../common/Types.h"
 #include "../lle/FSRestorable.h"
 #include "../lle/UString.h"
+#include "EEGameOptions.h"
+#include "EESMMediaStrings.h"
 
 class EEPSaveGameHeader : public FSRestorable {
 public:
@@ -25,7 +27,9 @@ public:
 
     U32 mMajor;                                 // 24 the version of what comes after
     U32 mMinor;                                 // 28
-    unsigned char mUnknown2c[0x4d4];
+    EEGameOptions mOptions;                     // 2c
+    EESMMediaStrings mMedia;                    // 438 the scenario's texts
+    unsigned char mUnknown4c4[0x3c];
 };
 
 ASSERT_SIZE(EEPSaveGameHeader, 0x500);

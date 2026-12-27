@@ -78,7 +78,8 @@
 0061c2b6	00626676	part	C:\sssi development\Empire Earth\Units\EEUnitClass.cpp	its path (lines 4730-4733); start: static initialisers from 0061c2b6; but 0061b677 before them is its class's too; end: next is 00626676 (ctor:EEUnitClassImprovement), and it uses 00626670 just before
 00628a0f	00628fd6	dir	C:\sssi development\RTS Engine\Units\	RTSUnit.cpp and the static initialisers after it
 00628a0f	00628fa8	file	C:\sssi development\RTS Engine\Units\RTSUnit.cpp	its path (lines 62-119); start: static initialisers from 00628a0f; end: next is 00628fa8 (static initialisers)
-00628fd6	0064a394	group	UI controls and events (EEUIB*, EEUIC*, EEUIEMG*) and EEHitPointUpgrader	classes; ends where EEUIEMainGameEvents.cpp's path is first used, which may start earlier; no path
+00628fd6	0063de5a	group	unit functors (EEFO*), EEHitPointUpgrader and instances of sorts and maps for them	classes; no path
+0063de5a	0064a394	group	UI controls and events (EEDSUI*, EEUIB*, EEUIC*, EEUIEMG*)	classes; ends where EEUIEMainGameEvents.cpp's path is first used, which may start earlier; no path
 0064a394	0064a6e3	dir	C:\sssi development\Empire Earth\UI Events\	EEUIEMainGameEvents.cpp: the directory a second time; ends at static initialisers
 0064a394	0064a58d	part	C:\sssi development\Empire Earth\UI Events\EEUIEMainGameEvents.cpp	its path (line 1994); start: no class has its name, so classes next to it may be its own; 0064a394 follows 0064a2a3 (slot:EEUIEMGChangeGameSpeed); end: next is 0064a6e3 (static initialisers) after 8 functions of unknown file
 0064a6e3	006634ff	dir	C:\sssi development\Empire Earth\User Interface Thread\	its files' paths, in link order; from static initialisers to EEUserInterface.cpp and helpers

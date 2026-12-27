@@ -129,10 +129,11 @@ public:
     void FUN_00661d61(UReferenceCounter *control);              // its movie ended
     void FUN_00661d82();                                        // kInterfaceUnknown432: nobody is speaking any more
     void FUN_00661d97(Class_0052198c *civilization, bool);      // kInterfaceCivilization
-    void FUN_00661db4(UIForm *form);                            // closes forms to this one, or one for NULL
+    S32 FUN_00661db4(UIForm *form);                             // closes forms to this one, or one for NULL
     void FUN_00661dcd(UIForm *form);                            // kInterfacePushForm
     void FUN_00661de6(EEAQuickSaveLoad *action);                // kInterfaceQuickSaveLoad
     void FUN_00661e03(UIForm *form, EEFormCallback *callback);  // kInterfaceDeleteForm
+    void FUN_00661e1e();                                        // kInterfaceRestartGame
     void FUN_00661e33();                                        // kInterfaceStartGame
     S32 FUN_00661e48();                                         // kInterfaceOwnCivilization
     S32 FUN_00661e5d(UIForm *form);                             // kInterfaceSwapForm

@@ -207,6 +207,10 @@ which multiplayer between the original and a port would have to keep.
 | ee:00430ed6 (`EEComputerPlayer`, the path area around a unit) | If no tile around the unit is in an area, reads the end of an empty map | code |
 | ee:00488a50 (a resource area) | Computes the area's middle and doesn't use it | code |
 | ee:0048d0a2 (`EECPResourceManager`, shares out the gatherers) | The number of deposits isn't set back between stone, gold and iron, so the limit for gold counts the stone too, and that for iron all three | code |
+| ee:005d8267 and after (`EEUIESPERandomMap`) | Of the 14 players that a skirmish begins without, the *place* is set to 4, the number for a closed type, and the type stays `open`, as the constructor sets it | code |
+| ee:005d73f9 (`EEUIESIEOpen`) | Two references leak: the event for the introduction when it has nothing to show, and the one that starts the game instead. | code |
+| ee:005d1ef6 (`EEUIEPCECustomCampaign`) | Keeps a reference to both events that it gives the form, so each visit leaks two | code |
+| ee:005d862d (`EEUIESPLELoadFile`) | A saved game that is found but can't be opened: nothing happens, no message, and the file's object is never freed. Nor is it when the game doesn't fit, but then there is a message | code |
 | ee:0048bba8 (`EECPResourceManager`, finds a forage bush) | At the first bush on a tile it hasn't explored it stops looking, instead of trying the next area | code |
 | ee:0048c760 (`EECPResourceManager`, units become others) | For the new unit it asks whose the old one is, even when there's no old one | code |
 | ee:0046580a (`EECPBuildManager`, starts a building) | If the farm it is to work on is gone, it queues the farm again and still sends the citizen, with an order that has no building | code |

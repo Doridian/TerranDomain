@@ -27,7 +27,7 @@
 #include "../lle/UITextLabel.h"
 #include "../lle/UMath.h"
 #include "../lle/UResourceFile.h"
-#include "Class_004ca0f5.h"
+#include "EEWonNet.h"
 #include "Class_0051ae6a.h"
 #include "Class_0052198c.h"
 #include "Class_00525793.h"
@@ -483,7 +483,7 @@ void EEUserInterface::FUN_0065ff88(FSFile *file)
         while (gPhysicsThread->mIsRunning)
             Sleep(1);
         delete DAT_0091984c;
-        DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00919420, 0, 0, true, true);
+        DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetUnknown578(), 0, 0, true, true);
         ((EEServer *)DAT_0091984c)->StartThreads();
         gUIManager->mUnknown13d = false;
         DAT_00917588.FUN_00525793();
@@ -500,7 +500,7 @@ void EEUserInterface::FUN_0065ff88(FSFile *file)
         // 1 a scenario, 2 a saved game
         U32 length = file->GetFile().GetLength();
         EEGameOptions::DAT_0091881c.mGameType = file->GetFile().Find(DAT_00919718) < length ? 1 : 2;
-        EEGameOptions::DAT_0091881c.mMapType = UWideString(file->GetFile());
+        EEGameOptions::DAT_0091881c.SetMapType(file->GetFile());
         EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
         gDataPreLoadingThread->FUN_004cee7a(true, true);
         FUN_006622b2();
@@ -1227,7 +1227,7 @@ void EEUserInterface::FUN_006619c9()
     while (gPhysicsThread->mIsRunning)
         Sleep(1);
     delete DAT_0091984c;
-    DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00919420, 0, 0, true, true);
+    DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetUnknown578(), 0, 0, true, true);
     ((EEServer *)DAT_0091984c)->StartThreads();
     FUN_0065fa2f(gUIManager->GetFormByID(0x17), false);
     EEWorld::DAT_00918300.mUnknownb97 = true;
@@ -1365,9 +1365,9 @@ void EEUserInterface::FUN_00661d97(Class_0052198c *civilization, bool unknown)
     mThread->Post(kInterfaceCivilization, civilization, (void *)unknown, true);
 }
 
-void EEUserInterface::FUN_00661db4(UIForm *form)
+S32 EEUserInterface::FUN_00661db4(UIForm *form)
 {
-    mThread->Post(kInterfacePopForm, form, NULL, true);
+    return mThread->Post(kInterfacePopForm, form, NULL, true);
 }
 
 void EEUserInterface::FUN_00661dcd(UIForm *form)
@@ -1384,6 +1384,11 @@ void EEUserInterface::FUN_00661de6(EEAQuickSaveLoad *action)
 void EEUserInterface::FUN_00661e03(UIForm *form, EEFormCallback *callback)
 {
     mThread->Post(kInterfaceDeleteForm, form, callback, true);
+}
+
+void EEUserInterface::FUN_00661e1e()
+{
+    mThread->Post(kInterfaceRestartGame, NULL, NULL, true);
 }
 
 void EEUserInterface::FUN_00661e33()

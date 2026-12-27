@@ -1,5 +1,5 @@
 // The events of the forms' and their controls' that the interface's database names by a number:
-// EEUIManager makes them (EEUIManagerEvents.cpp). All from RTTI. Most aren't decompiled yet: this is what makes one.
+// EEUIManager makes them (EEUIManager.cpp). All from RTTI. Most aren't decompiled yet: this is what makes one.
 // Those of a game itself are in EEUIEMainGameEvents.h.
 #ifndef EE_EEUIEVENTS_H
 #define EE_EEUIEVENTS_H
@@ -1169,5 +1169,288 @@ public:
 };
 
 ASSERT_SIZE(EEDSUIHideDebugSoundPanel, 0xc);
+
+// the form that the list of scenarios goes back to, NULL for the one below it; set by those who open it
+extern UIForm *DAT_00941394;
+
+// --- opened by the menus --------------------------------------------------------------
+
+class EEUIEGSEOutOfGameOpen : public UIEvent {
+public:
+    virtual ~EEUIEGSEOutOfGameOpen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEGSEOutOfGameOpen, 0xc);
+
+class EEUIESPEOpen : public UIEvent {
+public:
+    virtual ~EEUIESPEOpen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIESPEOpen, 0xc);
+
+class EEUIEMSOpenMultiplayerScreen : public UIEvent {
+public:
+    virtual ~EEUIEMSOpenMultiplayerScreen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMSOpenMultiplayerScreen, 0xc);
+
+class EEUIESIESoundOver : public UIEvent {          // the introduction's film has ended
+public:
+    virtual ~EEUIESIESoundOver() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIESIESoundOver, 0xc);
+
+class EEUIEPCEFormOpen : public UIEvent {
+public:
+    virtual ~EEUIEPCEFormOpen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEPCEFormOpen, 0xc);
+
+class EEUIELEActivateSinglePlayer : public UIEvent {
+public:
+    virtual ~EEUIELEActivateSinglePlayer() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIELEActivateSinglePlayer, 0xc);
+
+class EEUIESCLLoadScreen : public UIEvent {            // fills the list of scenarios
+public:
+    EEUIESCLLoadScreen(const UString &extension, const UString &directory)
+        : mExtension(extension), mDirectory(directory) {}
+    virtual ~EEUIESCLLoadScreen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    UString mExtension;     // c  (these two: our names)
+    UString mDirectory;     // 1c
+};
+
+ASSERT_SIZE(EEUIESCLLoadScreen, 0x2c);
+
+class EEUIESPLLoadScreen : public UIEvent {            // fills the list of saved games
+public:
+    EEUIESPLLoadScreen(const UString &extension, const UString &directory)
+        : mExtension(extension), mDirectory(directory) {}
+    virtual ~EEUIESPLLoadScreen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    UString mExtension;     // c  (these two: our names)
+    UString mDirectory;     // 1c
+};
+
+ASSERT_SIZE(EEUIESPLLoadScreen, 0x2c);
+
+class EEUIEMGDumpLoadedMedia : public UIEvent {     // the developers'
+public:
+    EEUIEMGDumpLoadedMedia(bool unknownc, bool unknownd) : mUnknownc(unknownc), mUnknownd(unknownd) {}
+    virtual ~EEUIEMGDumpLoadedMedia() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    bool mUnknownc;         // c
+    bool mUnknownd;         // d
+};
+
+ASSERT_SIZE(EEUIEMGDumpLoadedMedia, 0x10);
+
+class EEUIEMGOEOpenOptionsScreen : public UIEvent {            // the options in a game
+public:
+    virtual ~EEUIEMGOEOpenOptionsScreen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEOpenOptionsScreen, 0xc);
+
+class EEUIEMGOECloseOptions : public UIEvent {
+public:
+    virtual ~EEUIEMGOECloseOptions() {}
+
+    virtual S32 ProcessEvent(UIForm *, UIEntity *) { return 0; }
+};
+
+ASSERT_SIZE(EEUIEMGOECloseOptions, 0xc);
+
+class EEUIEMGOEReturnToGame : public UIEvent {
+public:
+    virtual ~EEUIEMGOEReturnToGame() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEReturnToGame, 0xc);
+
+class EEUIEMGOEResign : public UIEvent {
+public:
+    virtual ~EEUIEMGOEResign() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEResign, 0xc);
+
+class EEUIEMGOEPauseGame : public UIEvent {
+public:
+    virtual ~EEUIEMGOEPauseGame() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEPauseGame, 0xc);
+
+class EEUIEMGOEPreviousMessages : public UIEvent {
+public:
+    virtual ~EEUIEMGOEPreviousMessages() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEPreviousMessages, 0xc);
+
+class EEUIEMGOEGameBriefing : public UIEvent {
+public:
+    virtual ~EEUIEMGOEGameBriefing() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEGameBriefing, 0xc);
+
+class EEUIEMGOEGameSettings : public UIEvent {
+public:
+    virtual ~EEUIEMGOEGameSettings() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEGameSettings, 0xc);
+
+class EEUIEMGOESaveGame : public UIEvent {
+public:
+    virtual ~EEUIEMGOESaveGame() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOESaveGame, 0xc);
+
+class EEUIEMGOELoadSavedGame : public UIEvent {
+public:
+    virtual ~EEUIEMGOELoadSavedGame() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOELoadSavedGame, 0xc);
+
+class EEUIEMGOELoadScenario : public UIEvent {
+public:
+    EEUIEMGOELoadScenario() : mIsAgain(false) {}
+    virtual ~EEUIEMGOELoadScenario() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    bool mIsAgain;          // c  it's the second time, in another turn of the interface's loop (our name)
+};
+
+ASSERT_SIZE(EEUIEMGOELoadScenario, 0x10);
+
+class EEUIEMGOERestartGame : public UIEvent {
+public:
+    virtual ~EEUIEMGOERestartGame() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOERestartGame, 0xc);
+
+class EEUIEMGOEReturnToEditor : public UIEvent {
+public:
+    virtual ~EEUIEMGOEReturnToEditor() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEReturnToEditor, 0xc);
+
+class EEUIEMGOEExitGame : public UIEvent {
+public:
+    virtual ~EEUIEMGOEExitGame() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEMGOEExitGame, 0xc);
+
+class EEUIEGSEInGameOpen : public UIEvent {
+public:
+    virtual ~EEUIEGSEInGameOpen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEGSEInGameOpen, 0xc);
+
+class EEUIEPCEMouseOver : public UIEvent {            // which campaign it is
+public:
+    virtual ~EEUIEPCEMouseOver() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEPCEMouseOver, 0xc);
+
+class EEUIECSSEFormOpen : public UIEvent {
+public:
+    virtual ~EEUIECSSEFormOpen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECSSEFormOpen, 0xc);
+
+class EEUIECSSEFormClose : public UIEvent {
+public:
+    virtual ~EEUIECSSEFormClose() {}
+
+    virtual S32 ProcessEvent(UIForm *, UIEntity *) { return 0; }
+};
+
+ASSERT_SIZE(EEUIECSSEFormClose, 0xc);
+
+class EEUIECCCEFormOpen : public UIEvent {
+public:
+    virtual ~EEUIECCCEFormOpen() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECCCEFormOpen, 0xc);
+
+class EEUIECCCEFormClose : public UIEvent {
+public:
+    virtual ~EEUIECCCEFormClose() {}
+
+    virtual S32 ProcessEvent(UIForm *, UIEntity *) { return 0; }
+};
+
+ASSERT_SIZE(EEUIECCCEFormClose, 0xc);
 
 #endif
