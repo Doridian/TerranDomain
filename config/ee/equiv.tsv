@@ -6,6 +6,13 @@
 00402bb8	EEAJoinOrHostAGame::FUN_0040164c	emulated	registers: while it hosts, ours keeps 1 in edi and this on the stack, the original pushes 1 each time and keeps this; three stack slots changed places, and the store of the ping comes three moves later
 00403cf1	EEAMouseClick::FUN_00403cf1	emulated	inlining: the original calls vector's operator[] for the first three of the four reads of a tile's doppelgangers, ours has them inline; with 16 unused getters more only one of these is left, the place of the block that calls FUN_00403ade (the same four times), one load of mIndex, and stack slots
 00405de2	EEAWonNet::FUN_0040164c	emulated	inlining: the original calls the iterator's operator+ where it reads the selected game, ours has it inline; with four more inline calls behind it only two stores of 0 differ (and with 0, or from a register)
+00407810	EECPASGUProphetCalamityAnalyzerTeleport::Slot14	emulated	the two parts of a sum are loaded the other way round
+004086c6	EECPASGUProphetCalamityAnalyzerShieldBattery::Slot24	emulated	inlining: the constructor of the map, and which of the group's units
+004087ef	EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14	emulated	the two parts of a sum are loaded the other way round
+00409065	FUN_00409065	tested	registers; the comparison of two tiles is inlined in ours
+00409e5f	EECPASGUProphetCalamityAnalyzerBase::FUN_00409e5f	emulated	registers: how the place in the vector is computed
+0040b186	EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186	emulated	a stack slot for an iterator
+0040c03c	EECPASGUProphet::FUN_0046286f	tested	inlining: the constructor of a pair
 0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
 0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
 0040f8ad	EESETSETSetFavoriteUnit::FUN_0057e83f	emulated	only registers: eax and edx are swapped
@@ -63,7 +70,9 @@
 00426abd	EEAIContinentManager::FUN_00426abd	tested	inlining: which calls of the vectors' begin(), end() and the iterators' operator+ are inline, some hundred of them; registers and stack slots with it
 004278c3	EEAIContinentManager::FUN_004278c3	tested	inlining: the original calls the rectangle's operator= and the vector's operator[] where ours has them inline or the other way round, so slots differ throughout
 0042ca9d	EEAIForest::FUN_0042ca9d	tested	inlining: the original has the map's constructor inline and calls what it calls (00506766, 0041c366), ours calls the map's
+0042d421	EECPDefenseScreen::FUN_0042d421	emulated	registers: the packages are in ebx and the count in edi in the original, the other way round in ours; otherwise the same instructions
 0042e9de	EEAIPathSubSector::FUN_0042e9de	tested	registers: the gate and the zero for each other
+0042f51a	NearestGateSorter::operator()	tested	stack slots, compiled without optimisation: the original has the result in the uppermost, ours in the lowest
 0042f7a5	EEComputerPlayer::FUN_0042f7a5	emulated	registers: the player and the world are in esi and edi for each other, and the player's number goes through edx in the original, ecx in ours; otherwise the same instructions. Run by the replays
 0042f912	EEComputerPlayer::FUN_0042f912	emulated	registers and stack slots: a zero stays in edi through the first branch in the original, and the last two loops over a vector whose elements nothing uses call vector_iterator's operator+, which ours has inline; same tests, in the same order, and the same tasks. Run by the replays
 00430b98	EEComputerPlayer::FUN_00430b98	emulated	inlining: the original calls vector_iterator's operator+ for the last of the three reads of mAreas[i], ours has it inline, and with it another frame size; otherwise the same instructions. Run by the replays
@@ -140,6 +149,48 @@
 0045082a	EECPASGSea::FUN_0045bfc9	tested	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00450ad1	EECPASGSubmarine::Slot158	emulated	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00450c2a	EECPASGTransport::FUN_00450c2a	emulated	registers and stack slots; the same calls
+00450e07	EECPAttackCommander::FUN_00450e07	tested	registers
+004514de	EECPAttackCommander::FUN_004514de	tested	registers, and which of the container functions are inline
+00453cf1	EECPAttackGroup::FUN_00453cf1	tested	the tree's base constructor is a call in the original and inline in ours, and a stack slot with it
+00453e10	EECPAttackGroup::FUN_00453e10	tested	which of the container functions are inline, registers and stack slots
+0045462a	EECPAttackGroup::FUN_0045462a	tested	which of the container functions are inline, and registers
+00455251	EECPAttackGroup::FUN_00455251	tested	one small function is a call in the original and inline in ours, and the order of two loads
+00455442	FUN_00455442	tested	where the blocks of the default case are; otherwise the same instructions
+00455ecf	EECPAttackGroup::FUN_00455ecf	tested	the loop's test is at its top in the original, at its end in ours
+0045656e	EECPAttackGroup::FUN_0045656e	tested	one stack slot less in ours, and with it the places of the others
+00456d09	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075	tested	registers, one of them saved in the original only
+00459373	EECPASTargetStats::FUN_00459373	emulated	block order: where mWonders is counted, before the jump behind the others in the original
+00459478	EECPAttackSubGroup::EECPAttackSubGroup	tested	inlining: the original calls tree_base's constructor for the first two maps and reads mUnknownb98 once; the order of three stores
+00459980	EECPAttackSubGroup::FUN_00459980	emulated	registers: the way to mPersonnel in ecx in the original, in eax in ours
+00459add	EECPAttackSubGroup::FUN_00459add	emulated	the original has no frame pointer
+00459ca3	EECPAttackSubGroup::FUN_00459ca3	emulated	registers: the target in edi and the unit in esi in the original, the other way round in ours
+00459de3	EECPAttackSubGroup::FUN_00459de3	emulated	stack slots, and vector's begin inline or a call
+0045a11d	EECPAttackSubGroup::FUN_0045a11d	emulated	registers: the map is read before the point is stored in ours
+0045a524	EECPAttackSubGroup::FUN_0045a524	tested	the original keeps the tile in a register and the found units' loop counters elsewhere; stack slots and the order of stores of the same point
+0045ac36	EECPAttackSubGroup::FUN_0045ac36	emulated	registers: the unit in ecx in the original, in edx in ours
+0045ad9b	EECPAttackSubGroup::FUN_0045ad9b	tested	the order in which the two parts of the place become numbers, without an effect of its own
+0045af8c	EECPAttackSubGroup::FUN_0045af8c	emulated	the original stores the product and loads it again, which is the same float
+0045b231	EECPAttackSubGroup::FUN_0045b231	tested	registers: which one holds 0
+0045b4fb	EECPAttackSubGroup::FUN_0045b4fb	tested	the call of a vector's operator[] whose result nobody uses is before or after a push
+0045b826	EECPAttackSubGroup::FUN_0045b826	tested	registers and block order: which of the two units is pushed first in the listing
+0045b9bd	EECPAttackSubGroup::FUN_0045b9bd	tested	inlining: which of the reads of mUnits call the iterator's operator+ and which begin; block order
+0045bd56	EECPAttackSubGroup::FUN_0045bd56	tested	registers: the sight in ecx or edx
+0045bfc9	EECPAttackSubGroup::FUN_0045bfc9	tested	stack slots, and vector's begin inline or a call
+0045c44b	EECPAttackSubGroup::FUN_0045c44b	emulated	the original gets each unit's address before it reads it
+0045c5f0	EECPAttackSubGroup::FUN_0045c5f0	tested	stack slots, and in which register the best continent is kept
+0045c8ba	EECPAttackSubGroup::FUN_0045c8ba	emulated	the original stores begin() of its units and doesn't use it
+0045ca47	EECPAttackSubGroup::FUN_0045ca47	tested	the original has the map's end inline, ours calls it
+0045ccc3	EECPAttackSubGroup::FUN_0045ccc3	tested	stack slots and registers: the way it's split is in edi in the original; vector's size inline or a call
+0045cfea	EECPAttackSubGroup::FUN_0045cfea	tested	registers: how the new unit's place in the vector is computed
+0045d347	EECPAttackSubGroup::FUN_0045d347	emulated	stack slots, and the order in which the parts of a point are stored
+0045d663	EECPAttackSubGroup::FUN_0045d663	emulated	registers: the counter in ebx in the original, on the stack in ours
+0045da13	EECPAttackSubGroup::FUN_0045da13	tested	registers: the way to mPersonnel in ecx in the original, in eax in ours
+0045dc5c	EECPAttackSubGroup::FUN_0045dc5c	tested	stack slots of two numbers, and one goes through a register
+0045df96	EECPAttackSubGroup::FUN_0045df96	emulated	the constant 0.5 is loaded once in the original, with the graphics thread's 24 bits the same sum
+0045e0ff	EECPAttackSubGroup::FUN_0045e0ff	tested	registers: the way in edi and the offset in esi in the original, the other way round in ours
+0045e325	EECPAttackSubGroup::FUN_0045e325	emulated	stack slots, and vector's size inline or a call
+0045e6d1	EECPAttackSubGroup::FUN_0045e6d1	emulated	block order: where two of the states' blocks and the end are
+0045eae7	EECPAttackSubGroup::FUN_0045eae7	tested	the original gets each target's address before it reads it; registers
 00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit(EEComplexUnit *, EECPAttackSubGroup *)	tested	inlining: the original calls tree_base's constructor (00506766), the map's Init and the vector's Buy, ours has the first inline
 00461854	EECPAttackSubGroupUnit::FUN_00461854	emulated	stack slots: the value is kept in the parameter's in the original; registers, block order; FPU sums rounded at the same places
 00461ec5	EECPAttackSubGroupUnit::FUN_00461ec5	emulated	registers: the group's vector's place is got before the unit's
@@ -148,12 +199,28 @@
 00463173	EECPAttackSubGroupUnit::FUN_00463173	emulated	registers, and the sum on the stack in ours
 004637de	EECPAttackSubGroupUnit::FUN_004637de	tested	the original keeps the opposites of its conditions as bytes on the stack, ours the conditions; registers and block order
 00463beb	EECPAttackSubGroupUnit::FUN_00463beb	emulated	registers: isSo on the stack in the original, in bl in ours
+00465185	EECPBuildManager::FUN_00465185	tested	the product of the two reaches is fld, fld, fmulp in the original and fld, fmul with memory in ours; the rest is the same
+0046569c	EECPBuildManager::FUN_0046569c	emulated	scheduling: the push of the unit's class number and the load of the unit manager are the other way round before one call
+00466235	EECPBuildManager::FUN_00466235	emulated	stack slots: -2 minus the airport's size is worked out in its slot in the original, in a register in ours; same jumps, calls and stores in the same order
+004665a0	EECPBuildManager::FUN_004665a0	emulated	inlining: the original calls std::pair's constructor (00469c2b) for a cluster, ours has it inline, and with it other registers and the loop over the buildings turned; same tests and calls in the same order
+00466c95	EECPBuildManager::FUN_00466c95	emulated	registers: the address of the coast's tile is added up as tiles plus offset in the original, offset plus tiles in ours
+00466ed4	EECPBuildManager::FUN_00466ed4	read	inlining in the last part: the original calls vector's begin() and operator+ for the corners of an area, ours has two of them inline; the block that erases a gate is elsewhere. The same 70 conditional jumps in the same order with the same targets. In the emulator the same in 1343 runs; what changes they notice isn't known, or there is nothing to change. Run by the replays
+0046802d	EECPBuildManager::FUN_0046802d	tested	inlining: the original calls std::pair's constructor (00469c0f), ours has it inline, and compares a copy of the queue's entry where ours compares the entry; same tests, calls and stores
+0046996e	FUN_00488b73	emulated	stack slots and registers, as for 00488b73 itself; the test is always true. Run by the replays
+0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	tested	inlining: the original has the corners of the rectangle inline, ours calls U2DPoint's constructor for them; the same regions
+0046aa9f	LeastServedSorter::operator()	tested	stack slots and the order in which the counters are set to 0
 0046ca7e	EECPCivilizationManager::FUN_0046ca7e	emulated	the same blocks: ours has the one that trains citizens before the loop over the citizens, the original after it
 0046cd18	EECPCivilizationManager::FUN_0046cd18	emulated	the end of the deque of farms is added up the other way round; otherwise the same instructions
 0046d77d	EECPCivilizationManager::FUN_0046d77d	read	two temporaries have each other's places on the stack; otherwise the same instructions. In the emulator the same, but its inputs notice only 34 of 90 changes. Run by the replays
 0046de8c	EECPCivilizationManager::SetNextEpochAdvanceTime	emulated	one push and one load are an instruction earlier around the call of FUN_005531a8; otherwise the same instructions
 0046e0b9	EECPCivilizationManager::FUN_0046e0b9	emulated	the order of two loads (esi, edi) after a call. It comes and goes with what the headers declare: nothing in the function has changed
-0042d421	EECPDefenseScreen::FUN_0042d421	emulated	registers: the packages are in ebx and the count in edi in the original, the other way round in ours; otherwise the same instructions
+0046e817	EECPCivilizationManager::FUN_0046e817	emulated	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
+0046f4ff	EECPCombatManager::FUN_0046f4ff	tested	which of the container functions are inline, registers and stack slots
+0046fd28	EECPCombatManager::FUN_0046fd28	tested	registers: the original divides the unit's tile x first and keeps y in ebx, ours the other way around; the original copies the new pair once more; otherwise the same calls
+00470160	EECPCombatManager::FUN_00470160	tested	which of the container functions are inline, registers and stack slots
+0047049e	EECPCombatManager::FUN_0047049e	tested	stack slots: two of them have changed places; otherwise the same instructions
+0047111d	EECPCombatManager::FUN_0047111d	tested	which of the container functions are inline, registers and stack slots
+0047283e	EECPCombatManager::FUN_0047283e	tested	one call: the original asks the container how many wonders there are, ours has that inline and asks the vector in it
 004743c6	EEAIFOGatherAllDeathMatchDefenseBuildUpUnits::FUN_0042d99d	emulated	the place of the block that returns false; otherwise the same instructions
 00474835	EECPDefenseCommander::FUN_00474835	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 00474e85	EECPDefenseCommander::FUN_00474e85	read	the original has URandom::Generate inline and calls URandom::NextInSeries, ours calls Generate, so the emulator can't compare them; which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order. Run by the replays
@@ -169,16 +236,11 @@
 0047ac74	EECPExplorationManager::FUN_0047ac74	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047b072	EECPExplorationManager::FUN_0047b072	emulated	the address of a vector's element is worked out before it's read in the original; otherwise the same instructions
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
+0047bc46	FUN_0047bc46	emulated	two stack slots change places. Run by the replays
+0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte. In the emulator the same, but its inputs notice only 6 of 13 changes. tools/jumps.py: the same at every jump, both ways. Run by the replays
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
+0047c6cc	EECPILocation::FUN_0047c6cc	tested	the place of blocks: the original has the end that all kinds share after the first of them, ours after the last; other registers with it
 0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
-0056b47b	EESETSEScenarioComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
-0056e14f	Class_0056e14f::Class_0056e14f	read	the order of the arguments of the slider, and a flag for its rectangle that nothing reads
-00574037	EESETSETCreateAIMilitaryGroup::FUN_0057e942	emulated	registers: another of the imported functions is kept in edi
-00579072	EESETSETObject::FUN_0057ebe1	emulated	the places of the strings on the stack
-0057adde	EESETSETPlayerResource::FUN_0057e942	emulated	registers: the last of the controls is loaded into ecx, not esi
-0057cd55	EESETSETSetAIAttribute::FUN_0057e942	read	inlining: the event of the last slider is made by the engine's constructor (lle), ours has the same constructor inline; up to there, 47 calls, the emulator finds both the same (it can't step into the engine's)
-00585a7f	EESETSTriggerUIComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
-005861df	EESETSTrigger::FUN_0056d919	emulated	inlining: the page is fetched by a call; two registers swapped
 0048166a	EECPPersonnelRequest::FUN_0048166a	emulated	ours computes the address of the taken mark in the unit's own register, the original in another
 0048199a	EECPPersonnelRequest::FUN_0048199a	emulated	the original calls the vectors' small functions that ours has inline, so the stack and the registers differ
 0048220e	EECPPersonnelRequest::FUN_0048220e	emulated	the address of an entry is added up in another order
@@ -187,25 +249,6 @@
 00483114	EECPPersonnel::FUN_00483114	emulated	the vectors' small functions are inline in other places than in the original
 0048379f	EECPPersonnel::FUN_0048379f	read	two moves have changed places, and nothing else (99 %). It needs whole maps of units: the emulator agrees, but notices only 16 of 49 changes. tools/jumps.py: the same at every jump, both ways. Run by the replays
 00483d97	EECPPersonnel::FUN_00483d97	emulated	the original has the end of the way for ships after the return, ours before it, and other registers
-004974c6	TownLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
-004976b8	TileLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
-004978ee	EECPWallManager::FUN_004978ee	emulated	the original calls the parts of the last std::find, ours has them inline; ebx and edi have changed places
-00498017	EECPWallManager::FUN_00498017	emulated	one fetch from the sorted lines is inline in the original
-00498431	EECPWallManager::FUN_00498431	emulated	the original calls the begin of the tiles, ours has it inline
-004985c9	EECPWallManager::FUN_004985c9	emulated	the vectors' small functions are inline in other places, so the stack differs. Listing read, too: the emulator notices 92 of 194 changes
-004997ee	EECPWallManager::FUN_004997ee	emulated	this is in edi in the original, in esi in ours
-00499e20	EECPWallManager::FUN_00499e20	emulated	the vectors' small functions are inline in other places than in the original
-0049a2ac	std::vector<WallLine, std::allocator<WallLine> >::vector<WallLine, std::allocator<WallLine> >	emulated	the original calls Ucopy, ours has it inline. It comes and goes with what the headers declare: nothing in the function has changed
-0058ca8c	EEUIESaveScenarioTriggersOnly::ProcessEvent	tested	the same instructions with other registers: the scenario manager is in another one, and in the loop over the areas, too
-0058f997	EEUIFScenarioEditor::UpdateKeyboard	tested	registers: the original keeps the event of the buttons in one and the form on the stack, ours the form; otherwise the same instructions
-005b1826	EESMEffect::FUN_005b1826	read	which of two locals has which place on the stack. It comes and goes with what the headers declare: nothing in the function has changed. Run by the replays
-0046e817	EECPCivilizationManager::FUN_0046e817	emulated	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
-0046fd28	EECPCombatManager::FUN_0046fd28	tested	registers: the original divides the unit's tile x first and keeps y in ebx, ours the other way around; the original copies the new pair once more; otherwise the same calls
-0047049e	EECPCombatManager::FUN_0047049e	tested	stack slots: two of them have changed places; otherwise the same instructions
-0047283e	EECPCombatManager::FUN_0047283e	tested	one call: the original asks the container how many wonders there are, ours has that inline and asks the vector in it
-0047bc46	FUN_0047bc46	emulated	two stack slots change places. Run by the replays
-0047bce4	FUN_0047bce4	read	registers: the file is in edi and the iterator in ebx in the original, the other way round in ours, and the values read have their own slots instead of the parameters'. Queued improvements in a game saved on the same tick are the same as the original's, byte for byte. In the emulator the same, but its inputs notice only 6 of 13 changes. tools/jumps.py: the same at every jump, both ways. Run by the replays
-0047c6cc	EECPILocation::FUN_0047c6cc	tested	the place of blocks: the original has the end that all kinds share after the first of them, ours after the last; other registers with it
 004858d9	EECPResearchManager::FUN_004858d9	tested	stack slots: the original's has 4 bytes less, and the store of an iterator comes later; otherwise the same instructions
 004869b1	EECPResearchManager::FUN_004869b1	tested	the place of the block that returns false; otherwise the same instructions
 004874f6	Class_0048737e::FUN_004874f6	read	registers and stack slots, and which operand of three commutative operations is loaded first; same calls, tests and stores in the same order. Run by the replays. In the emulator the same, but its inputs notice only 137 of 382 changes
@@ -219,11 +262,29 @@
 0048bba8	EECPResourceManager::FUN_0048bba8	read	EEWorldTable::GetField_10 is inline in the original and a call in ours; which registers. Run by the replays. In the emulator the same, but its inputs notice only 29 of 66 changes
 0048c760	EECPResourceManager::FUN_0048c760	read	registers: the iterator is in ebx and the new unit in edi in the original, the other way round in ours. Run by the replays. In the emulator the same, but its inputs notice only 12 of 34 changes. tools/jumps.py: the same at every jump, both ways
 0048d263	EECPResourceManager::FUN_0048d263	emulated	the stack slot of what erase() returns: a local's in the original, the argument's in ours. Run by the replays
+0048ee84	EECPUnitManager::FUN_0048ee84	tested	registers and inlining: the original calls vector's operator[] where ours calls begin() and adds; same tests and other calls in the same order
+0048f18f	EECPUnitManager::FUN_0048f18f	tested	stack slots and registers; the same calls in the same order
+0048f3a6	EECPUnitManager::FUN_0048f3a6	tested	the original works out an address that it doesn't use
+0048f463	EECPUnitManager::FUN_0048f463	tested	inlining: the original calls the test for the map's edge (00492878), the one for a unit's area (00492948) and U2DPoint's constructor, ours has them inline; other registers and stack slots with it
+0048fb70	EECPUnitManager::FUN_0048fb70	tested	stack slots: two of the arguments' places are used the other way round for the counters
+0049014f	EECPUnitManager::FUN_0049014f	tested	inlining: the original calls begin(), operator== and the map's operator[] and destructor in places where ours has them inline, and the other way round; stack slots and registers with it
+004905df	EECPUnitManager::FUN_004905df	tested	scheduling and registers where the two tiles are copied; the rest is the same
+00490866	EECPUnitManager::FUN_00490866	tested	order of blocks: what follows an epoch comes before what follows a technology in ours; the original calls vector's begin(), ours has it inline
+00490ad6	EECPUnitManager::FUN_00490ad6	tested	registers, and the block that erases an order stands once in ours, at another place
 00492faa	EECPUnitSelector::FUN_00492faa	tested	the original keeps in al whether there is a class, and tests that; the last loop's operator[] is inline in the original, a call in ours
 0049352a	EECPUnitSelector::FUN_0049352a	tested	which of the containers' functions are inline, and registers with that
 0049400d	EECPUnitSelector::FUN_0049400d	tested	which of the containers' functions are inline, and registers with that
 00495033	EECPUnitSelector::FUN_00495033	tested	the order of some loads, and one stack slot; otherwise the same calculations
 00496134	EECPUnitSelector::FUN_00496134	tested	one comparison has its two operands the other way around
+004974c6	TownLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
+004976b8	TileLineSorter::operator()	emulated	not optimised, as in the original: the compiler's own temporaries have other places on the stack
+004978ee	EECPWallManager::FUN_004978ee	emulated	the original calls the parts of the last std::find, ours has them inline; ebx and edi have changed places
+00498017	EECPWallManager::FUN_00498017	emulated	one fetch from the sorted lines is inline in the original
+00498431	EECPWallManager::FUN_00498431	emulated	the original calls the begin of the tiles, ours has it inline
+004985c9	EECPWallManager::FUN_004985c9	emulated	the vectors' small functions are inline in other places, so the stack differs. Listing read, too: the emulator notices 92 of 194 changes
+004997ee	EECPWallManager::FUN_004997ee	emulated	this is in edi in the original, in esi in ours
+00499e20	EECPWallManager::FUN_00499e20	emulated	the vectors' small functions are inline in other places than in the original
+0049a2ac	std::vector<WallLine, std::allocator<WallLine> >::vector<WallLine, std::allocator<WallLine> >	emulated	the original calls Ucopy, ours has it inline. It comes and goes with what the headers declare: nothing in the function has changed
 0049c73c	EEHerd::EEHerd	tested	inlining: the original calls tree_base's constructor (00506766) for the map of graphics, ours has it in the call of the tree's; everything after it is the same
 0049cc37	EEHerd::FUN_0049cc37	tested	inlining: the original calls vector's operator[] for the continent, ours has it inline and calls the iterator's operator+; the rest is the same
 0049de43	EEHerd::FUN_0049de43	tested	registers: the original keeps the addresses of the range's left and top over the calls for a random number, ours reads them after through this
@@ -248,6 +309,23 @@
 004a32c0	EEPathManager::FUN_004a32c0	tested	registers
 004a3a54	EEPathManager::FUN_004a3a54	tested	inlining of vector's and map's members; registers and stack slots
 004a660c	EEPathManagerNode::EEPathManagerNode	tested	the zero of mUnknown24 is stored at another point
+004a7d2d	EECalamity::FUN_004a7d2d	tested	the two registers of an address change places
+004a85fb	FUN_004a85fb	tested	a stack slot of its own instead of the parameter's, as in 0047bc46
+004a8699	FUN_004a8699	tested	registers and stack slots, as in 0047bce4
+004a8874	EECalamityClass::FUN_004a8874	tested	the volume that is within 0 and 1 is copied through a register, not the FPU
+004a9492	FUN_004a9492	tested	eax and ecx for each other
+004a9db7	EECCAreaEffect::FUN_004a9db7	tested	a vector's begin() that's a call in the original and inline in ours, and other registers for it
+004aa0af	EECCEarthquake::FUN_004aa0af	tested	the operands of two sums change places, and an angle's sign: a - (b - c) * a for (c - b) * a + a, which VC6 turns into a product
+004aa52e	EECCEarthquake::FUN_004aa52e	tested	a sum with a value on the FPU stack instead of memory
+004aa638	EECCEarthquake::Slot38	tested	registers and stack slots, and the order of some loads
+004ab328	EECCHurricane::Slot4c	tested	the order in which the constants and the arguments of a call are loaded
+004ac2d8	EECCTeleport::FUN_004ac2d8	tested	one of the points is made by a call of lle's constructor in the original and inline in ours
+004ad368	FUN_004ad368	tested	a vector's begin() that's a call in the original and inline in ours, registers and stack slots
+004adb20	EECCVolcano::FUN_004adb20	tested	registers, and the operands of a product change places
+004adeea	EECCVolcano::Slot4c	tested	one store to the stack is an instruction earlier
+004aeba5	EEContagionHelper::FUN_004aeba5	tested	a stack slot: the last value has the place of the unit's y in the original
+004af749	EEContagionManager::Save	tested	registers: this is in edi and the file in ebx, the other way round in ours
+004afca6	EEUnitCalamityClass::FUN_004afca6	tested	two stores change places
 004b4af6	EEMChangeSelectedUnitCollisionSphere::Execute	tested	the same instructions, with esi and edi for each other
 004b538b	EEMCivUpgradesPurchased::Execute	tested	registers: the player's number is in ebx in the original, on the stack in ours, which keeps the address of mUnknown468 in ebx
 004b633e	EEMFullGameOptions::EEMFullGameOptions	tested	NEMessage's constructor is a call in the original, inlined in ours
@@ -271,6 +349,58 @@
 004d78e8	EEFLine::EEFLine	tested	registers: the count of a row is in ebx and the number left of the middle in ecx in the original, in edi and edx in ours; same stores in the same order
 004d79d9	EEFLine::FUN_004d7235	tested	registers and the order of a few loads: the column is in memory in the original and in a register in ours; same sums and calls
 004d8079	EEFWedge::FUN_004d7235	tested	the order of one lea and one fmul; the rest is the same
+004d8678	EEE2DExhaustTrail::Slot14	emulated	inlining: the original calls vector's begin() in the loop over the pictures, ours has it inline, and with it which registers
+004d93c0	EEE2DExplosion::FUN_004d93c0	emulated	inlining: the original calls vector's begin() before one of the pictures, ours reads it there
+004da278	EEE2DFireTrail::Slot4c	emulated	a sum's two operands have changed places
+004db2df	EEE2DLightGlow::Slot30	emulated	which of the stack's places the locals have
+004db854	EEE2DLightGlow::Slot4c	emulated	which registers the edges of the view are in, and when they are loaded
+004db8e7	EEE2DLightGlow::FUN_004db8e7	emulated	an argument is pushed two stores earlier
+004dbd79	EEE2DLightning::Slot18	emulated	which of the stack's places a local has
+004dc137	EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *, EEUnit *, EEGraphicEffect *)	emulated	which of the stack's places the locals have, and the order of stores to them
+004dc446	EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *, const GE3DPoint &, EEGraphicEffect *)	emulated	which of the stack's places the locals have, and the order of stores to them
+004dca77	EEE2DLinearProjectile::Slot4c	emulated	the original keeps the progress in the FPU over the test, ours loads it when it needs it
+004ddd5e	EEE2DParticle::Slot30	emulated	the order of loads
+004dde48	EEE2DParticle::FUN_004dde48	emulated	which register the picture's end is in
+004def54	EEE2DPulseWave::Slot18	emulated	which of the stack's places a local has
+004df572	EEE2DShockwave::Slot18	emulated	which of the stack's places a local has, and the order of two loads
+004df853	EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *, EEUnit *, EEGraphicEffect *)	emulated	which of the stack's places the points have
+004e0053	EEE2DSmokeMuzzleBlast::Slot4c	emulated	the duration is loaded one instruction earlier
+004e0197	EEE2DSmokePlume::EEE2DSmokePlume(const GE3DPoint &, EEGraphicEffect *, unsigned long)	emulated	the order of two stores
+004e088e	EEE2DVelocityParticle::Slot4c	emulated	the order of two loads
+004e0bb3	EEE2DVortex::Slot14	emulated	which register the screen is in, and that the original keeps the address of GETransformation's operator= in one
+004e167e	EEE2DWinterBreath::Slot18	emulated	which of the stack's places a local has
+004e228b	EEE3DBlastWave::Slot18	emulated	the original keeps the size in the FPU, ours in a local
+004e27e2	EEE3DCommandConfirmation::FUN_004f8512	emulated	which registers the lists and the result are in
+004e2855	EEE3DCommandConfirmation::Slot30	emulated	inlining of the goals' deque, and the branches that set the same colour are joined in other places
+004e2b9c	EEE3DCommandConfirmation::Slot10	emulated	the order of two loads
+004e2e1e	EEE3DCommandConfirmation::Slot4c	emulated	which registers and places the frame and the result are in, and the order of a sum
+004e33ca	EEE3DDestructionSmoke::EEE3DDestructionSmoke	emulated	which registers, and the order of stores
+004e3423	EEE3DDestructionSmoke::Slot30	emulated	the order of the loads from the effect, and which of the stack's places the locals have
+004e4f4a	EEE3DFarm::FUN_004e4f4a	emulated	the order of the stores and other registers
+004e5ce1	EEE3DFarm::FUN_004e5ce1	emulated	the order of the stores and other registers
+004e6926	EEE3DFarm::FUN_004e6926	tested	floating point registers: the original writes the tile's x to a float and reads it back, ours keeps it; a tile's number is exact in a float on any map, so nothing is rounded
+004e7a4d	EEE3DGoal::Slot0c	emulated	the order of pushes and stores
+004e8c55	EEE3DIcon::Slot18	emulated	which register the screen is in, and the order of loads
+004e8f7d	EEE3DIcon::Slot4c	emulated	the original keeps the size's step in a local, ours in the FPU
+004e9d09	EEE3DMarchingLine::FUN_004e9d09	emulated	which of the stack's places the effect has when it is passed on
+004ea51e	U2DPoint<long>::FUN_004ea51e	emulated	the original calls vector's size(), ours has it inline, and which registers
+004ea90a	EEE3DNuclearExplosion::Slot30	emulated	the order of loads and stores
+004ea9e7	EEE3DNuclearExplosion::Slot18	emulated	the order of loads
+004eb498	EEE3DParticle::FUN_004eb498	emulated	one compare comes later among the loads
+004ec812	EEE3DParticleEmitter::Slot4c	emulated	a register is cleared in the other branch, and the locals have one place less on the stack
+004ece70	EEE3DPulseCannonBall::EEE3DPulseCannonBall(EEUnit *, const GE3DPoint &, EEGraphicEffect *, unsigned long, long)	emulated	which of the stack's places the locals have, and the order of stores
+004ed340	EEE3DPulseCannonBall::Slot18	emulated	the order of three loads
+004ef512	EEE3DShield::Slot14	emulated	which of the stack's places the locals have
+004ef85d	EEE3DShield::Slot4c	emulated	a difference is taken with the operands on the FPU's stack
+004f04b0	EEE3DSnow::Slot18	emulated	a constant is loaded before the compare
+004f295f	EEE3DTracerBeam::FUN_004f295f	emulated	the order of the loads for a call
+004f35a8	EEE3DTracers::EEE3DTracers(EEUnit *, EEUnit *, EEGraphicEffect *, unsigned long)	emulated	the locals have one place more on the stack
+004f3a86	EEE3DTracers::Slot18	emulated	the original reads the location through a pointer, ours from the object
+004f40e0	EEE3DVirus::Slot14	emulated	the locals have one place less on the stack
+004f4744	EEE3DVolcano::EEE3DVolcano(GE3DPoint, EEGraphicEffect *)	emulated	the order of three stores
+004f494b	EEE3DVolcano::FUN_004f494b	tested	the places on the stack, the order of loads, stores and products, and which of vector's begin() are inline
+004f6838	EEE3DVolcano::FUN_004f8512	emulated	the order of the loads and pushes for two calls
+004f7db8	EEE3DWaterSplash::Slot4c	emulated	the order of a load
 004fcdf9	EEGraphicalGoalManager::FUN_004fcdf9	tested	inlining: operator[] of the queues is a call in the original, begin() + n in ours, and the rest of the registers follow; 0.25 is loaded once in the original
 004feec9	EEGraphics::FUN_00510144	tested	registers: `this` is in edi and Sleep in esi in the original, the other way round in ours; otherwise the same instructions
 004ff1c1	EEGraphics::FUN_004ff1c1	emulated	floating point registers: the original converts the map's width twice, ours keeps it from the first time; and other stack slots
@@ -314,8 +444,18 @@
 00518435	RTSMap::FUN_00518435	tested	two registers swapped, the rectangle's and the row's (88 %)
 00518cb8	RTSMap::FUN_00518cb8	tested	the last loops' columns are counted in another register, with a copy less (85 %)
 005191ec	RTSMap::FUN_005191ec	tested	stack slots of the two points and the counters, and one begin() that the original calls and ours has inline (78 %)
+0051a61e	EEAmbientSoundManager::EEAmbientSoundManager	tested	the order of three stores
+0051a9fe	EEAmbientSoundManager::FUN_0051a9fe	tested	the places on the stack
+0051ac04	EEAmbientSoundManager::FUN_0051ac04	tested	the order of a few instructions, and which of vector's begin() are inline
+0051b856	EEAmbientSoundManager::FUN_0051b856	tested	a load is six instructions earlier
 0051d2f2	EECameraControl::FUN_0051d2f2	tested	the three sums of the last move have their operands the other way round
 0051ddd7	EECameraControl::FUN_0051ddd7	tested	the offset is moved to another FPU register before it is stored
+005208fc	EECheatCodes::FUN_005208fc	tested	91 %: the original has the loop's condition at its start only
+00520d2e	EECheatCodes::FUN_00520d2e	tested	33 %: registers: the original reads the flight time anew before it's set, and has the loop's condition at its start only
+00522a36	FUN_00522a36	emulated	registers: the two references that hostgame gets are made in the other order
+0052599b	EEGameState::FUN_0052599b	emulated	stack slots, and which of two equal calls of ESVerify the other jumps to; every jump, name and slot was compared in pairs. Two slots matter to the emulator: a colour past the end of the array of 16 writes elsewhere. With the array at the original's place it agreed on 4143 inputs, 177 of 208 branches; those kept are the ones without such a colour
+0052bfa4	EEUnitSet::FUN_0052bfa4	tested	order of blocks: the original has the code for what's in the set in the middle, behind that for sets with families
+0052c0a3	EEUnitSetManager::FUN_0052c0a3	tested	registers and the frame; the original calls begin and operator[] of the vectors for the last three of the links, ours are in line
 0052d3fe	EEWorld::FUN_0052d3fe	emulated	the loops' two pointers are advanced in the other order, ebx loaded after them
 0052d64b	EEWorld::FUN_0053b7ab	emulated	operand order: a deque's end is the start plus the count in the original and the count plus the start in ours; all else is the same
 0052e329	EEWorld::FUN_0052e329	emulated	inlining: ours has one of the reads of a player's upgrades a level further inline; same reads, calls and order
@@ -328,6 +468,20 @@
 005313d6	EEWorld::FUN_005313d6	tested	66 %: inlining: the original calls vector's size() and operator[], ours has them inline, and with it registers; same calls in the same order
 0053153e	EEWorld::FUN_0053153e	emulated	the local that is never read is cleared with mov instead of and
 00531913	EEWorld::FUN_00531913	emulated	inlining: other calls of vector's size() and begin() are inline than in the original, and with it registers; same tests in the same order
+0053445a	FUN_0053445a	emulated	registers and stack slots: what was selected before is kept in the parameter's place in the original, in a register in ours, and the zeros are pushed from a register
+00534814	FUN_00534814	emulated	registers: esi and edi have changed places
+0053529d	FUN_0053529d	read	inlining: the original has GERasterizer::GetScreen, GetPrimarySurface and GetSecondarySurface inline in most places and calls lle's in two, ours calls lle's in more. With these getters forced as in the original, the emulator finds the same (51 of 93 changes noticed). Run by the replays
+0053590d	FUN_0053590d	emulated	the message for a mode that is active already stands at the end in the original, first in ours, and one jump is the other way round
+00538cac	FUN_00538cac	emulated	registers: the timer is loaded for its destructor by way of another register
+00539790	USingleton<EECalamityManager>::Destroy	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It runs when the program ends; no recording runs it
+005397c8	std::vector<RasterizerEntry, std::allocator<RasterizerEntry> >::clear	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. Behind WinMain; no recording runs it
+0053a15d	UMemoryPool<UListNode<GELODVertex *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
+0053a1e4	UMemoryPool<UListNode<GELODPolygon *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
+0053a26b	UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
+0053a2f2	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
+0053a379	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
+0053c193	FUN_0053c193	tested	which values stay on the floating point stack, and which locals registers
+0053d352	EEPCalamityHelper::Save	tested	a loop whose test is at its start in the original and at its end in ours
 005432d3	EEAirTrafficControl::FUN_005432d3	emulated	registers: the address of an airport's takeoffs is added up in one lea in ours, in an add and a lea in the original; everything else is the same
 00543472	EEAirTrafficControl::FUN_00543472	emulated	registers: this is in ebx in ours, in edx and on the stack in the original, which has the deque of the last iterator in ebx; stack slots with it
 0054356c	EEAirTrafficControl::FUN_0054356c	emulated	the order in which the sum's two parts are loaded: the original begins with the class's height, ours with the airport's
@@ -391,7 +545,9 @@
 0055a912	EEPlayer::FUN_0055a912	tested	inlining: the original calls begin() and operator+ for the upgrades and an empty getter (00672f8e), ours has them inline
 0055aaa8	EEPlayer::FUN_0055fdc0	read	registers: `this` and the file are in edi and esi in the original, the other way round in ours, some loops count by address there, and two calls of UReferenceContainer's count are inline in ours; same writes and tests in the same order. The players in 16 games saved on the same tick are the same as the original's, byte for byte. In the emulator the same, but its inputs notice only 66 of 253 changes. Run by the replays
 0055b25c	EEPlayer::FUN_0055b25c	tested	the flag and the bool that's written are in locals in the original, in the parameters' slots in ours
+0055b4ad	EEPlayer::FUN_0055b4ad	tested	stack slots; edi and ebx for each other in ours; which of the calls of vector::begin are inline
 0055b8e1	EEPlayer::FUN_0055b8e1	tested	inlining: the original calls vector_iterator's operator+, ours has it inline
+0055bcea	EEPlayer::FUN_0055bcea	tested	the part that both results share is at the first in the original and at the second in ours
 0055bf4a	EEPlayer::FUN_0055bf4a	emulated	two stack slots (the improvement's share and the cost) change places, and with them the load and the store of the first. Run by the replays
 0055c0e0	EEPlayer::FUN_0055c0e0	tested	inlining: the original calls vector's operator[] for the upgrade, ours has it inline; the points are read into a local before the conversion
 0055c397	EEPlayer::FUN_0055c397	emulated	the class's number is pushed from memory, the original loads it first. Run by the replays
@@ -403,7 +559,40 @@
 00563eb8	EESEPlayerScreen::FUN_00563eb8	emulated	an addition into the other register; otherwise the same instructions
 00568279	Class_005672ac::FUN_00568279	emulated	ours steps through the buttons by an address, the original works out each index; registers and the places on the stack
 00569046	Class_00569046::Class_00569046	emulated	where the block for the world's row is, and one colour is assigned by the engine's operator instead of inline; otherwise the same instructions
+0056b47b	EESETSEScenarioComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
+0056e14f	Class_0056e14f::Class_0056e14f	read	the order of the arguments of the slider, and a flag for its rectangle that nothing reads
+00574037	EESETSETCreateAIMilitaryGroup::FUN_0057e942	emulated	registers: another of the imported functions is kept in edi
+00579072	EESETSETObject::FUN_0057ebe1	emulated	the places of the strings on the stack
+0057adde	EESETSETPlayerResource::FUN_0057e942	emulated	registers: the last of the controls is loaded into ecx, not esi
+0057cd55	EESETSETSetAIAttribute::FUN_0057e942	read	inlining: the event of the last slider is made by the engine's constructor (lle), ours has the same constructor inline; up to there, 47 calls, the emulator finds both the same (it can't step into the engine's)
+00585a7f	EESETSTriggerUIComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
+005861df	EESETSTrigger::FUN_0056d919	emulated	inlining: the page is fetched by a call; two registers swapped
 005874e6	EESEUITechListBox::CopyData	emulated	the list's address is read before the branch and shared, the original reads it in each; otherwise the same instructions
+0058b7e2	EESEUnit::~EESEUnit	emulated	the address of the rhombus is taken two instructions earlier
+0058bcd0	EESEUnit::FUN_0058bcd0	emulated	the set of the walls is pushed before the flags are cleared, after in the original
+0058bd25	EESEUnit::FUN_0058bd25	emulated	the rectangle's numbers are stored in another order
+0058c025	EESEUnit::FUN_0058c025	emulated	the class in the list is read inline, with a call in the original
+0058ca8c	EEUIESaveScenarioTriggersOnly::ProcessEvent	tested	the same instructions with other registers: the scenario manager is in another one, and in the loop over the areas, too
+0058f997	EEUIFScenarioEditor::UpdateKeyboard	tested	registers: the original keeps the event of the buttons in one and the form on the stack, ours the form; otherwise the same instructions
+00591225	EEUIFSEMainButton::EEUIFSEMainButton	emulated	32.0 is loaded once for the two divisions, for each in the original
+005916ad	UIRBMap::Check	emulated	two loads before the shared end of two cases, the other way round
+0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots
+0059400b	EEUIFSEPaint::MouseMove	tested	the first element of the way is got by a call of vector_iterator's operator+ in the original, and in ours inline
+0059474e	EEUIFSEPaintElevation::MouseRButtonDown	tested	ours calls the empty destructor of the line that nothing uses
+00594c3f	Class_00594c3f::Class_00594c3f	emulated	the width as an integer has a place of its own on the stack, and the last pointers are read in another order
+005955fe	EESEACreateBlankMap::FUN_0040164c	tested	the original has the world's address in a register for a call near the end
+005957f7	EESEACreateBlankMap::FUN_005957f7	tested	another variable is in a register while the boxes are read, and so other stack slots
+00599458	std::copy(std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>)   (equivalent, read: equiv.tsv)	read	comes and goes with what the headers declare: EEGroup.cpp's instance matches; in EEHerd.cpp, where GE3DPoint's operator= is lle's, the slot's own assignment is inline and calls that. The same 20 bytes are copied, in the same order. tools/jumps.py: the same at every jump, both ways. Run by the replays
+0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
+0059acd1	EESEUITerrainTypeLB::DrawPolygons	emulated	the screen's number has the loop counter's place on the stack
+0059b092	EESEUITerrainTypeLB::DrawTextA	emulated	registers: the original clears the high half of a line's offset and then adds only the low one, as a signed integer; ours says so with a cast, and has other registers for it
+0059b234	EEUIFSETerrainPaint::FUN_0059428d	emulated	the original reads the page's address twice, ours keeps where it is; two registers are swapped
+0059b350	EEUIETerrainColorChange::ProcessEvent	emulated	the original calls GetCurrentSelection, vector's begin and its iterator's +; ours has them inline
+0059b56b	EEUIETerrainTypeChange::ProcessEvent	emulated	the original calls GetCurrentSelection, ours has it inline
+0059c5bb	EEUIFSETerrain::FUN_0058bf37	emulated	the original calls GetCurrentSelection and vector's begin where ours has them inline
+0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	emulated	one store and an addition have changed places
+0059d5fb	UIListBox<EESEUITTData>::CopyData	emulated	one store of a zero is an instruction earlier
+0059f0a0	EESEEFindText::ProcessEvent	emulated	the original has the zero in edi and calls GetText through the import table, ours has it in a register
 0059fc5d	EEScenarioManager::~EEScenarioManager	tested	ours calls the destructor of the camera's place, which does nothing
 0059feb8	EEScenarioManager::FUN_0059feb8	tested	the map's constructor and vector's operator[] are inline in other places
 005a00ed	EEScenarioManager::FUN_005a00ed	tested	which of vector's operator[] are inline; the same calls
@@ -425,8 +614,12 @@
 005a506b	EEScenarioManager::FUN_005a506b	tested	vector's operator[] and push_back inline in ours where the original calls them, and the other way round
 005aa1e1	EESMArea::FUN_005aa1e1	tested	a push of ebx two instructions earlier
 005aa80b	EESMCondition::FUN_005aa80b	tested	other registers where a technology is looked at
+005ab55d	EESMEffect::FUN_005ab55d	tested	other parts of vector are inline, and so other stack slots; which branch comes first
+005ab8be	EESMEffect::FUN_005ab8be	tested	other parts of vector and of the lists' getters are inline, and so other registers and stack slots; which branch comes first
+005ac03f	EESMEffect::FUN_005ac03f	tested	other parts of vector are inline, and so other stack slots; the end of the two ways is one in ours
 005ad29b	EESMEffect::FUN_005ad29b	tested	other parts of vector are inline, and so other registers and stack slots; the same calls, numbers and fields in the same order
 005b007c	EESMEffect::FUN_005b007c	tested	other parts of vector are inline, and so other registers and stack slots; the same calls, numbers and fields in the same order
+005b1826	EESMEffect::FUN_005b1826	read	which of two locals has which place on the stack. It comes and goes with what the headers declare: nothing in the function has changed. Run by the replays
 005b1b4c	EESMEffect::FUN_005b1b4c	tested	other parts of vector are inline, and so other registers and stack slots
 005b1f5b	EESMEffect::FUN_005b1f5b	tested	other parts of vector are inline, and so other registers and stack slots; the same calls, numbers and fields in the same order
 005b32cb	EESMEffect::FUN_005b32cb	tested	other parts of vector are inline, and so other registers and stack slots; the same calls, numbers and fields in the same order
@@ -441,13 +634,8 @@
 005bdae1	EETechTreeEpoch::FUN_005bf168	tested	the node's address is computed before its mData is loaded, not after
 005be8b4	EETechTreeNode::FUN_005be8b4	tested	the amount is in ecx and mData in eax, the other way round in ours
 005bf6b3	EETechTreeNode::operator=	tested	assigning to itself leaves by the common end, in ours by a copy of it
-005db641	EEActiveGroup::FUN_005db641	tested	register allocation in a function of 6 KB: the calls and their order are the same, the order for a unit stays in edi where the original keeps it on the stack too, and with that most places on the stack differ
-005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
-005dd463	EEActiveGroup::FUN_005dd463	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the second queue of an order to explore, heal or patrol, and the getter of who is healed, ours has some of them inline
-005de859	EEActiveGroup::FUN_005de859	emulated	the constant 0.5 is loaded once for two additions in the original, twice in ours
-005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
-005dffe3	U2DPoint<float>::FUN_005dffe3	emulated	the two vectors are cleared in the other order, though they have the same places on the stack
-005d73f9	EEUIESIEOpen::ProcessEvent	emulated	strcmp's first argument is pushed from memory in the original, ours goes through eax; otherwise the same instructions
+005c76a2	FUN_005c76a2	emulated	inlining: GERasterizer::GetRasterizer is inline in the original with a call of the vector's operator[], and begin is a call; ours goes through GetRasterizers, for with a call of the import GetRasterizer (57 %) the emulator sees nothing behind it
+005c8f00	EEUIEGrabScroll::ProcessEvent	emulated	stack slots: the temporaries for the speed and the zoom, the second time
 005c9383	EEUIELEOpenLoadSavedGame::ProcessEvent	emulated	stack slots: the three events share the path's place in the original, form's in ours; otherwise the same instructions
 005c9685	EEUIELEOpenLoadScenarioGame::ProcessEvent	emulated	stack slots: the three events share the path's place in the original, form's in ours; otherwise the same instructions
 005c9d54	FUN_005c9d54	emulated	stack slots: the list of problems, the player and a loop's counter have other places; otherwise the same instructions. With a colour over 15, which no player has, both write past the 16 colours and hit other variables: all that a search finds differing
@@ -456,8 +644,14 @@
 005cb9af	FUN_005cb9af	tested	a dead store: the original works out the first error as a number and keeps it, ours only tests it, as it's set again before it's read; registers: the error is on the stack in the original, in edi in ours, and so other stack slots
 005cd0f3	FUN_005cd0f3	emulated	inlining: the original has EEGameVariant::Get inline and calls vector's operator[], ours calls Get; and the operands of a difference are the other way round
 005cf682	EEUIELEGameVariant::ProcessEvent	emulated	registers: ours keeps 0 in esi for line and i, the original clears line on the stack with ebx; otherwise the same instructions
-005c76a2	FUN_005c76a2	emulated	inlining: GERasterizer::GetRasterizer is inline in the original with a call of the vector's operator[], and begin is a call; ours goes through GetRasterizers, for with a call of the import GetRasterizer (57 %) the emulator sees nothing behind it
-005c8f00	EEUIEGrabScroll::ProcessEvent	emulated	stack slots: the temporaries for the speed and the zoom, the second time
+005d2a97	FUN_005d2a97	tested	floats: the original keeps the top and the bottom on the x87 stack after they are stored, ours stores and pops them; and the operands of an index
+005d73f9	EEUIESIEOpen::ProcessEvent	emulated	strcmp's first argument is pushed from memory in the original, ours goes through eax; otherwise the same instructions
+005db641	EEActiveGroup::FUN_005db641	tested	register allocation in a function of 6 KB: the calls and their order are the same, the order for a unit stays in edi where the original keeps it on the stack too, and with that most places on the stack differ
+005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
+005dd463	EEActiveGroup::FUN_005dd463	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the second queue of an order to explore, heal or patrol, and the getter of who is healed, ours has some of them inline
+005de859	EEActiveGroup::FUN_005de859	emulated	the constant 0.5 is loaded once for two additions in the original, twice in ours
+005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
+005dffe3	U2DPoint<float>::FUN_005dffe3	emulated	the two vectors are cleared in the other order, though they have the same places on the stack
 005e191d	EEComplexUnit::FUN_00628d9e	read	order of two loads: a queue's address is the vector's start plus the offset in one instruction in the original, two in ours (three places); the rest is the same. In the emulator the same in 1360 runs; what changes they notice isn't known, or there is nothing to change. Run by the replays
 005e6024	EEComplexUnit::FUN_00628e89	tested	inlining: the original calls vector's and deque's begin() and operator+ and FUN_005e7c01 in more places, and with it another frame size; same calls, tests and stores in the same order
 005e9131	EEComplexUnit::FUN_005e9131	tested	stack slots: the result has a place of its own in the original, the parameter's in ours
@@ -623,243 +817,6 @@
 00628fea	TileNearUnit::operator()	tested	compiled without optimising: the original has 64 bytes of locals more, which nothing uses
 00629038	PlaceNearUnit::operator()	tested	as 00628fea; ours has 005ffec0 inline
 006290d7	TileNearTile::operator()	tested	compiled without optimising: the original has 32 bytes of locals more, which nothing uses
-0062c8a6	FUN_0062c8a6	tested	inlining: the original calls the iterator's operator+ in the loop, ours reads the vector
-00465185	EECPBuildManager::FUN_00465185	tested	the product of the two reaches is fld, fld, fmulp in the original and fld, fmul with memory in ours; the rest is the same
-0046569c	EECPBuildManager::FUN_0046569c	emulated	scheduling: the push of the unit's class number and the load of the unit manager are the other way round before one call
-00466235	EECPBuildManager::FUN_00466235	emulated	stack slots: -2 minus the airport's size is worked out in its slot in the original, in a register in ours; same jumps, calls and stores in the same order
-004665a0	EECPBuildManager::FUN_004665a0	emulated	inlining: the original calls std::pair's constructor (00469c2b) for a cluster, ours has it inline, and with it other registers and the loop over the buildings turned; same tests and calls in the same order
-00466c95	EECPBuildManager::FUN_00466c95	emulated	registers: the address of the coast's tile is added up as tiles plus offset in the original, offset plus tiles in ours
-00466ed4	EECPBuildManager::FUN_00466ed4	read	inlining in the last part: the original calls vector's begin() and operator+ for the corners of an area, ours has two of them inline; the block that erases a gate is elsewhere. The same 70 conditional jumps in the same order with the same targets. In the emulator the same in 1343 runs; what changes they notice isn't known, or there is nothing to change. Run by the replays
-0046802d	EECPBuildManager::FUN_0046802d	tested	inlining: the original calls std::pair's constructor (00469c0f), ours has it inline, and compares a copy of the queue's entry where ours compares the entry; same tests, calls and stores
-0046996e	FUN_00488b73	emulated	stack slots and registers, as for 00488b73 itself; the test is always true. Run by the replays
-0046a644	RTSRegionTable<EEComplexUnit *>::FUN_0046a644	tested	inlining: the original has the corners of the rectangle inline, ours calls U2DPoint's constructor for them; the same regions
-0046aa9f	LeastServedSorter::operator()	tested	stack slots and the order in which the counters are set to 0
-0048ee84	EECPUnitManager::FUN_0048ee84	tested	registers and inlining: the original calls vector's operator[] where ours calls begin() and adds; same tests and other calls in the same order
-0048f18f	EECPUnitManager::FUN_0048f18f	tested	stack slots and registers; the same calls in the same order
-0048f3a6	EECPUnitManager::FUN_0048f3a6	tested	the original works out an address that it doesn't use
-0048f463	EECPUnitManager::FUN_0048f463	tested	inlining: the original calls the test for the map's edge (00492878), the one for a unit's area (00492948) and U2DPoint's constructor, ours has them inline; other registers and stack slots with it
-0048fb70	EECPUnitManager::FUN_0048fb70	tested	stack slots: two of the arguments' places are used the other way round for the counters
-0049014f	EECPUnitManager::FUN_0049014f	tested	inlining: the original calls begin(), operator== and the map's operator[] and destructor in places where ours has them inline, and the other way round; stack slots and registers with it
-004905df	EECPUnitManager::FUN_004905df	tested	scheduling and registers where the two tiles are copied; the rest is the same
-00490866	EECPUnitManager::FUN_00490866	tested	order of blocks: what follows an epoch comes before what follows a technology in ours; the original calls vector's begin(), ours has it inline
-00490ad6	EECPUnitManager::FUN_00490ad6	tested	registers, and the block that erases an order stands once in ours, at another place
-0042f51a	NearestGateSorter::operator()	tested	stack slots, compiled without optimisation: the original has the result in the uppermost, ours in the lowest
-004a7d2d	EECalamity::FUN_004a7d2d	tested	the two registers of an address change places
-004a85fb	FUN_004a85fb	tested	a stack slot of its own instead of the parameter's, as in 0047bc46
-004a8699	FUN_004a8699	tested	registers and stack slots, as in 0047bce4
-004a8874	EECalamityClass::FUN_004a8874	tested	the volume that is within 0 and 1 is copied through a register, not the FPU
-004a9492	FUN_004a9492	tested	eax and ecx for each other
-004a9db7	EECCAreaEffect::FUN_004a9db7	tested	a vector's begin() that's a call in the original and inline in ours, and other registers for it
-004aa0af	EECCEarthquake::FUN_004aa0af	tested	the operands of two sums change places, and an angle's sign: a - (b - c) * a for (c - b) * a + a, which VC6 turns into a product
-004aa52e	EECCEarthquake::FUN_004aa52e	tested	a sum with a value on the FPU stack instead of memory
-004aa638	EECCEarthquake::Slot38	tested	registers and stack slots, and the order of some loads
-004ab328	EECCHurricane::Slot4c	tested	the order in which the constants and the arguments of a call are loaded
-004ac2d8	EECCTeleport::FUN_004ac2d8	tested	one of the points is made by a call of lle's constructor in the original and inline in ours
-004ad368	FUN_004ad368	tested	a vector's begin() that's a call in the original and inline in ours, registers and stack slots
-004adb20	EECCVolcano::FUN_004adb20	tested	registers, and the operands of a product change places
-004adeea	EECCVolcano::Slot4c	tested	one store to the stack is an instruction earlier
-004aeba5	EEContagionHelper::FUN_004aeba5	tested	a stack slot: the last value has the place of the unit's y in the original
-004af749	EEContagionManager::Save	tested	registers: this is in edi and the file in ebx, the other way round in ours
-004afca6	EEUnitCalamityClass::FUN_004afca6	tested	two stores change places
-0053d352	EEPCalamityHelper::Save	tested	a loop whose test is at its start in the original and at its end in ours
-0055b4ad	EEPlayer::FUN_0055b4ad	tested	stack slots; edi and ebx for each other in ours; which of the calls of vector::begin are inline
-0055bcea	EEPlayer::FUN_0055bcea	tested	the part that both results share is at the first in the original and at the second in ours
-006309d0	FUN_006309d0	tested	order of the stores: the original copies one of the four coordinates through eax, ours through the FPU
-0063a57f	FUN_00488b73<IsNearPlace>	emulated	stack slots, as in 00488b73. Run by the test of 00635f39
-0064198c	EEUICCommandUnits::MouseMove	tested	a register is cleared one instruction earlier than in the original
-00643274	EEUICSelectUnits::DrawPolygons	tested	the last two points' constructor is inline in ours, and called in the original
-0064c023	EEUIFileComboBox::FUN_0064c023	tested	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
-0064c561	Class_0064c3a1::FUN_0064c561	tested	the order of the blocks: the own player comes after the others in ours; and the import is kept in a register
-0064dd8d	EEUIFMainGame::FUN_0064dd8d	tested	whether the last line is free is compared with true once more in the original
-0064e197	EEUIFMainGame::CopyData	tested	a zero and the player are kept in registers in ours, two stack slots, and the order of two instructions; GetLine is inline
-0064fd4e	EEUIFMainGame::FUN_0064fd4e	tested	stack slots, where the counter is kept, and which of the vectors' functions are inline
-0064ee0f	FUN_0064ee0f	tested	registers, the order of a product's factors, and 0.5 is loaded once for two sums in the original
-0064f232	EEUIFMainGame::FUN_0064f232	tested	the order of the blocks: the loop's condition is at its end in ours, and at its start in the original
-006587bc	FUN_006587bc	tested	the order of the blocks: where it returns
-00658a41	FUN_00658a41	tested	registers and stack slots, and the message's constructor is inline in the original
-00658c60	FUN_00658c60	tested	where a register is saved, and the order in which the points are cleared
-00659391	FUN_00659391	tested	the viewport's operator[] is called in the original, and inline in ours
-006594e7	FUN_006594e7	tested	the same, and where it returns
-0065f6cd	EEUserInterface::FUN_0065f6cd	emulated	stack slots: the scenario's name and the unnamed strings for each other; otherwise the same instructions
-006603c4	EEUserInterface::FUN_006603c4	tested	registers: the original keeps the index of the messages in the stack and the precision in esi throughout, ours the index in esi; and which end of the loop has its test
-0066062b	EEUserInterface::FUN_0066062b	tested	registers: the original has a frame in ebp and keeps the two events in the stack, ours has no frame and keeps them in edi
-006608d7	EEUserInterface::FUN_006608d7	tested	ebp and ebx for each other
-00660c45	EEUserInterface::FUN_00660c45	tested	which cases share their ends, registers for 0, and a call of the constructor of EEAction (005963a7) that ours has inline
-006622dd	FUN_006622dd	tested	where the part is that three cases share, and an address in ecx that ours computes in eax
-006629cb	EEUserInterface::FUN_006629cb	emulated	the arguments of SetText are pushed before its label is found in ours, after it in the original
-006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
-00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
-00663f06	FUN_00488b73<IsAlive>	emulated	stack slots, as in 00488b73. Run by the replays
-00664214	EEAEMoraleFromBuildings::Slot44	emulated	two fields of a HousesInCircle are stored in the other order; otherwise the same instructions
-00659cdd	EEUIManager::EEUIManager	read	UIEvent's constructor is inline in the original for the event it makes. tools/jumps.py: the same at every jump, both ways. Run by the replays
-00659f31	FUN_00659f31	tested	for which of the events UIEvent's constructor is inline
-0065a1a5	FUN_0065a1a5	tested	the same
-0065a46d	FUN_0065a46d	tested	a constant is loaded into its register two instructions later in ours
-0065ac0d	FUN_0065ac0d	tested	for which of the events UIEvent's constructor is inline
-0065af3a	FUN_0065af3a	tested	the same, and the last one's own constructor isn't
-006643a1	FUN_00488b73<HousesInSquare>	emulated	stack slots, as in 00488b73. Run by the replays
-0066457a	HousesInSquare::FUN_0066457a	tested	one lea is three instructions earlier
-006645b5	FUN_00488b73<HousesInCircle>	emulated	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has
-006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	tested	the kind is stored before the vtable in ours, after it in the original
-00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original
-00450e07	EECPAttackCommander::FUN_00450e07	tested	registers
-004514de	EECPAttackCommander::FUN_004514de	tested	registers, and which of the container functions are inline
-00453cf1	EECPAttackGroup::FUN_00453cf1	tested	the tree's base constructor is a call in the original and inline in ours, and a stack slot with it
-0045462a	EECPAttackGroup::FUN_0045462a	tested	which of the container functions are inline, and registers
-00455251	EECPAttackGroup::FUN_00455251	tested	one small function is a call in the original and inline in ours, and the order of two loads
-00455ecf	EECPAttackGroup::FUN_00455ecf	tested	the loop's test is at its top in the original, at its end in ours
-0046f4ff	EECPCombatManager::FUN_0046f4ff	tested	which of the container functions are inline, registers and stack slots
-00470160	EECPCombatManager::FUN_00470160	tested	which of the container functions are inline, registers and stack slots
-0047111d	EECPCombatManager::FUN_0047111d	tested	which of the container functions are inline, registers and stack slots
-00453e10	EECPAttackGroup::FUN_00453e10	tested	which of the container functions are inline, registers and stack slots
-00455442	FUN_00455442	tested	where the blocks of the default case are; otherwise the same instructions
-0045656e	EECPAttackGroup::FUN_0045656e	tested	one stack slot less in ours, and with it the places of the others
-00456d09	EEAIFOContinentScreenContinentsShareAdjacentOceanContinentID::FUN_00459075	tested	registers, one of them saved in the original only
-00459373	EECPASTargetStats::FUN_00459373	emulated	block order: where mWonders is counted, before the jump behind the others in the original
-00459478	EECPAttackSubGroup::EECPAttackSubGroup	tested	inlining: the original calls tree_base's constructor for the first two maps and reads mUnknownb98 once; the order of three stores
-00459980	EECPAttackSubGroup::FUN_00459980	emulated	registers: the way to mPersonnel in ecx in the original, in eax in ours
-00459add	EECPAttackSubGroup::FUN_00459add	emulated	the original has no frame pointer
-00459ca3	EECPAttackSubGroup::FUN_00459ca3	emulated	registers: the target in edi and the unit in esi in the original, the other way round in ours
-00459de3	EECPAttackSubGroup::FUN_00459de3	emulated	stack slots, and vector's begin inline or a call
-0045a11d	EECPAttackSubGroup::FUN_0045a11d	emulated	registers: the map is read before the point is stored in ours
-0045a524	EECPAttackSubGroup::FUN_0045a524	tested	the original keeps the tile in a register and the found units' loop counters elsewhere; stack slots and the order of stores of the same point
-0045ac36	EECPAttackSubGroup::FUN_0045ac36	emulated	registers: the unit in ecx in the original, in edx in ours
-0045ad9b	EECPAttackSubGroup::FUN_0045ad9b	tested	the order in which the two parts of the place become numbers, without an effect of its own
-0045af8c	EECPAttackSubGroup::FUN_0045af8c	emulated	the original stores the product and loads it again, which is the same float
-0045b231	EECPAttackSubGroup::FUN_0045b231	tested	registers: which one holds 0
-0045b4fb	EECPAttackSubGroup::FUN_0045b4fb	tested	the call of a vector's operator[] whose result nobody uses is before or after a push
-0045b826	EECPAttackSubGroup::FUN_0045b826	tested	registers and block order: which of the two units is pushed first in the listing
-0045b9bd	EECPAttackSubGroup::FUN_0045b9bd	tested	inlining: which of the reads of mUnits call the iterator's operator+ and which begin; block order
-0045bd56	EECPAttackSubGroup::FUN_0045bd56	tested	registers: the sight in ecx or edx
-0045bfc9	EECPAttackSubGroup::FUN_0045bfc9	tested	stack slots, and vector's begin inline or a call
-0045c44b	EECPAttackSubGroup::FUN_0045c44b	emulated	the original gets each unit's address before it reads it
-0045c5f0	EECPAttackSubGroup::FUN_0045c5f0	tested	stack slots, and in which register the best continent is kept
-0045c8ba	EECPAttackSubGroup::FUN_0045c8ba	emulated	the original stores begin() of its units and doesn't use it
-0045ca47	EECPAttackSubGroup::FUN_0045ca47	tested	the original has the map's end inline, ours calls it
-0045ccc3	EECPAttackSubGroup::FUN_0045ccc3	tested	stack slots and registers: the way it's split is in edi in the original; vector's size inline or a call
-0045cfea	EECPAttackSubGroup::FUN_0045cfea	tested	registers: how the new unit's place in the vector is computed
-0045d347	EECPAttackSubGroup::FUN_0045d347	emulated	stack slots, and the order in which the parts of a point are stored
-0045d663	EECPAttackSubGroup::FUN_0045d663	emulated	registers: the counter in ebx in the original, on the stack in ours
-0045da13	EECPAttackSubGroup::FUN_0045da13	tested	registers: the way to mPersonnel in ecx in the original, in eax in ours
-0045dc5c	EECPAttackSubGroup::FUN_0045dc5c	tested	stack slots of two numbers, and one goes through a register
-0045df96	EECPAttackSubGroup::FUN_0045df96	emulated	the constant 0.5 is loaded once in the original, with the graphics thread's 24 bits the same sum
-0045e0ff	EECPAttackSubGroup::FUN_0045e0ff	tested	registers: the way in edi and the offset in esi in the original, the other way round in ours
-0045e325	EECPAttackSubGroup::FUN_0045e325	emulated	stack slots, and vector's size inline or a call
-0045e6d1	EECPAttackSubGroup::FUN_0045e6d1	emulated	block order: where two of the states' blocks and the end are
-0045eae7	EECPAttackSubGroup::FUN_0045eae7	tested	the original gets each target's address before it reads it; registers
-00522a36	FUN_00522a36	emulated	registers: the two references that hostgame gets are made in the other order
-0052599b	EEGameState::FUN_0052599b	emulated	stack slots, and which of two equal calls of ESVerify the other jumps to; every jump, name and slot was compared in pairs. Two slots matter to the emulator: a colour past the end of the array of 16 writes elsewhere. With the array at the original's place it agreed on 4143 inputs, 177 of 208 branches; those kept are the ones without such a colour
-0053445a	FUN_0053445a	emulated	registers and stack slots: what was selected before is kept in the parameter's place in the original, in a register in ours, and the zeros are pushed from a register
-00534814	FUN_00534814	emulated	registers: esi and edi have changed places
-0053529d	FUN_0053529d	read	inlining: the original has GERasterizer::GetScreen, GetPrimarySurface and GetSecondarySurface inline in most places and calls lle's in two, ours calls lle's in more. With these getters forced as in the original, the emulator finds the same (51 of 93 changes noticed). Run by the replays
-0053590d	FUN_0053590d	emulated	the message for a mode that is active already stands at the end in the original, first in ours, and one jump is the other way round
-00538cac	FUN_00538cac	emulated	registers: the timer is loaded for its destructor by way of another register
-00539790	USingleton<EECalamityManager>::Destroy	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It runs when the program ends; no recording runs it
-005397c8	std::vector<RasterizerEntry, std::allocator<RasterizerEntry> >::clear	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. Behind WinMain; no recording runs it
-0053a15d	UMemoryPool<UListNode<GELODVertex *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
-0053a1e4	UMemoryPool<UListNode<GELODPolygon *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
-0053a26b	UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
-0053a2f2	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
-0053a379	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
-006522c6	EEUIFMGMainGroup::FUN_006522c6	tested	registers: the order that is compared with 2, 50 and 12 is in ecx, in ours in eax
-00657ba4	EEUIFMGStatusButton::GetHelpString	read	registers: the original has this in edi and the imports of UResourceFile::GetString and UWideString in ebx and edi, ours the other way round; no other instruction differs. Not tested: it needs the technologies, the calamities and the hot keys; each game with the mouse over a button runs it. tools/jumps.py: the same at every jump, both ways. A button's help; no recording runs it
-006405bd	EEUIBUpgrade::GetHelpString	tested	registers: the original has this in esi and the unit in edi, ours the other way round; no other instruction differs
-006526e7	EEUIFMGStatusBar::EEUIFMGStatusBar	read	the original calls GE2DPoint(float, float) for the place that it gives EEUIBUpgrade, ours stores both; and it has the code for the left side of the bar in both branches, ours once behind them, as the original leaves the size on the FPU stack in the second. Not tested: it makes the library's controls and pictures; each game runs it twice at the start. tools/jumps.py: the same at every jump, both ways. Run by the replays
-00655830	EEUIFMGStatusBox::FUN_00655830	read	the order of the tests alone: which of three textures a picture is on is a switch with the ranges 24-27, 28-37 and 42-47, whose middle the original tests first, with the rest of the tests behind the function's end; ours tests them one after the other. Not tested: it loads the textures through the renderer; each game runs it at the start, and all pictures were right. Run by the replays
-0065df8a	EEUIMiniMap::CopyData	tested	the order of two loads: the screen's number is loaded one instruction earlier in ours, before the flare's height is asked for
-0065e980	EEUIMiniMap::MouseLButtonUp	tested	EEMSendFlare's constructor is inline in ours, called in the original (00659ca2); the message is made from the same tile
-0065c75d	EEUIManager::FUN_0065c75d	emulated	inlining: the original calls FUN_0059e3c5 for the table's row in the loop, too, ours has it inline there; and stack slots
-005ab55d	EESMEffect::FUN_005ab55d	tested	other parts of vector are inline, and so other stack slots; which branch comes first
-005ab8be	EESMEffect::FUN_005ab8be	tested	other parts of vector and of the lists' getters are inline, and so other registers and stack slots; which branch comes first
-005ac03f	EESMEffect::FUN_005ac03f	tested	other parts of vector are inline, and so other stack slots; the end of the two ways is one in ours
-0059400b	EEUIFSEPaint::MouseMove	tested	the first element of the way is got by a call of vector_iterator's operator+ in the original, and in ours inline
-0059474e	EEUIFSEPaintElevation::MouseRButtonDown	tested	ours calls the empty destructor of the line that nothing uses
-00594c3f	Class_00594c3f::Class_00594c3f	emulated	the width as an integer has a place of its own on the stack, and the last pointers are read in another order
-005957f7	EESEACreateBlankMap::FUN_005957f7	tested	another variable is in a register while the boxes are read, and so other stack slots
-005955fe	EESEACreateBlankMap::FUN_0040164c	tested	the original has the world's address in a register for a call near the end
-00599458	std::copy(std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>)   (equivalent, read: equiv.tsv)	read	comes and goes with what the headers declare: EEGroup.cpp's instance matches; in EEHerd.cpp, where GE3DPoint's operator= is lle's, the slot's own assignment is inline and calls that. The same 20 bytes are copied, in the same order. tools/jumps.py: the same at every jump, both ways. Run by the replays
-0058b7e2	EESEUnit::~EESEUnit	emulated	the address of the rhombus is taken two instructions earlier
-0058bcd0	EESEUnit::FUN_0058bcd0	emulated	the set of the walls is pushed before the flags are cleared, after in the original
-0058bd25	EESEUnit::FUN_0058bd25	emulated	the rectangle's numbers are stored in another order
-0058c025	EESEUnit::FUN_0058c025	emulated	the class in the list is read inline, with a call in the original
-00591225	EEUIFSEMainButton::EEUIFSEMainButton	emulated	32.0 is loaded once for the two divisions, for each in the original
-005916ad	UIRBMap::Check	emulated	two loads before the shared end of two cases, the other way round
-0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots
-0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
-0064c10e	EEUIFileComboBox::FUN_0064c10e	emulated	the original has the index in ebx and calls GetLineCount through the import table, ours has that in a register and the index on the stack
-0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions
-0059acd1	EESEUITerrainTypeLB::DrawPolygons	emulated	the screen's number has the loop counter's place on the stack
-0059b092	EESEUITerrainTypeLB::DrawTextA	emulated	registers: the original clears the high half of a line's offset and then adds only the low one, as a signed integer; ours says so with a cast, and has other registers for it
-0059b234	EEUIFSETerrainPaint::FUN_0059428d	emulated	the original reads the page's address twice, ours keeps where it is; two registers are swapped
-0059b350	EEUIETerrainColorChange::ProcessEvent	emulated	the original calls GetCurrentSelection, vector's begin and its iterator's +; ours has them inline
-0059b56b	EEUIETerrainTypeChange::ProcessEvent	emulated	the original calls GetCurrentSelection, ours has it inline
-0059c5bb	EEUIFSETerrain::FUN_0058bf37	emulated	the original calls GetCurrentSelection and vector's begin where ours has them inline
-0059cdfa	UIListBox<std::vector<GEColor, std::allocator<GEColor> > >::CopyData	emulated	one store and an addition have changed places
-0059d5fb	UIListBox<EESEUITTData>::CopyData	emulated	one store of a zero is an instruction earlier
-0059f0a0	EESEEFindText::ProcessEvent	emulated	the original has the zero in edi and calls GetText through the import table, ours has it in a register
-005d2a97	FUN_005d2a97	tested	floats: the original keeps the top and the bottom on the x87 stack after they are stored, ours stores and pops them; and the operands of an index
-00646e90	UIListBox<EESEUITTData>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline (as in lle)
-00648ec1	UIListBox<EESEUITTData>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU (as in lle)
-00649012	UIListBox<EESEUITTData>::MouseMove	emulated	the original takes the scroll bar into esi before it passes the point on, ours into ecx after (as in lle)
-004d8678	EEE2DExhaustTrail::Slot14	emulated	inlining: the original calls vector's begin() in the loop over the pictures, ours has it inline, and with it which registers
-004d93c0	EEE2DExplosion::FUN_004d93c0	emulated	inlining: the original calls vector's begin() before one of the pictures, ours reads it there
-004da278	EEE2DFireTrail::Slot4c	emulated	a sum's two operands have changed places
-004db2df	EEE2DLightGlow::Slot30	emulated	which of the stack's places the locals have
-004db854	EEE2DLightGlow::Slot4c	emulated	which registers the edges of the view are in, and when they are loaded
-004db8e7	EEE2DLightGlow::FUN_004db8e7	emulated	an argument is pushed two stores earlier
-004dbd79	EEE2DLightning::Slot18	emulated	which of the stack's places a local has
-004dc137	EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *, EEUnit *, EEGraphicEffect *)	emulated	which of the stack's places the locals have, and the order of stores to them
-004dc446	EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *, const GE3DPoint &, EEGraphicEffect *)	emulated	which of the stack's places the locals have, and the order of stores to them
-004dca77	EEE2DLinearProjectile::Slot4c	emulated	the original keeps the progress in the FPU over the test, ours loads it when it needs it
-004ddd5e	EEE2DParticle::Slot30	emulated	the order of loads
-004dde48	EEE2DParticle::FUN_004dde48	emulated	which register the picture's end is in
-004def54	EEE2DPulseWave::Slot18	emulated	which of the stack's places a local has
-004df572	EEE2DShockwave::Slot18	emulated	which of the stack's places a local has, and the order of two loads
-004df853	EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *, EEUnit *, EEGraphicEffect *)	emulated	which of the stack's places the points have
-004e0053	EEE2DSmokeMuzzleBlast::Slot4c	emulated	the duration is loaded one instruction earlier
-004e0197	EEE2DSmokePlume::EEE2DSmokePlume(const GE3DPoint &, EEGraphicEffect *, unsigned long)	emulated	the order of two stores
-004e088e	EEE2DVelocityParticle::Slot4c	emulated	the order of two loads
-004e0bb3	EEE2DVortex::Slot14	emulated	which register the screen is in, and that the original keeps the address of GETransformation's operator= in one
-004e167e	EEE2DWinterBreath::Slot18	emulated	which of the stack's places a local has
-004e228b	EEE3DBlastWave::Slot18	emulated	the original keeps the size in the FPU, ours in a local
-004e27e2	EEE3DCommandConfirmation::FUN_004f8512	emulated	which registers the lists and the result are in
-004e2855	EEE3DCommandConfirmation::Slot30	emulated	inlining of the goals' deque, and the branches that set the same colour are joined in other places
-004e2b9c	EEE3DCommandConfirmation::Slot10	emulated	the order of two loads
-004e2e1e	EEE3DCommandConfirmation::Slot4c	emulated	which registers and places the frame and the result are in, and the order of a sum
-004e33ca	EEE3DDestructionSmoke::EEE3DDestructionSmoke	emulated	which registers, and the order of stores
-004e3423	EEE3DDestructionSmoke::Slot30	emulated	the order of the loads from the effect, and which of the stack's places the locals have
-004e7a4d	EEE3DGoal::Slot0c	emulated	the order of pushes and stores
-004e8c55	EEE3DIcon::Slot18	emulated	which register the screen is in, and the order of loads
-004e8f7d	EEE3DIcon::Slot4c	emulated	the original keeps the size's step in a local, ours in the FPU
-004e9d09	EEE3DMarchingLine::FUN_004e9d09	emulated	which of the stack's places the effect has when it is passed on
-004ea51e	U2DPoint<long>::FUN_004ea51e	emulated	the original calls vector's size(), ours has it inline, and which registers
-004ea90a	EEE3DNuclearExplosion::Slot30	emulated	the order of loads and stores
-004ea9e7	EEE3DNuclearExplosion::Slot18	emulated	the order of loads
-004ece70	EEE3DPulseCannonBall::EEE3DPulseCannonBall(EEUnit *, const GE3DPoint &, EEGraphicEffect *, unsigned long, long)	emulated	which of the stack's places the locals have, and the order of stores
-004ed340	EEE3DPulseCannonBall::Slot18	emulated	the order of three loads
-004ef512	EEE3DShield::Slot14	emulated	which of the stack's places the locals have
-004ef85d	EEE3DShield::Slot4c	emulated	a difference is taken with the operands on the FPU's stack
-004f295f	EEE3DTracerBeam::FUN_004f295f	emulated	the order of the loads for a call
-004f35a8	EEE3DTracers::EEE3DTracers(EEUnit *, EEUnit *, EEGraphicEffect *, unsigned long)	emulated	the locals have one place more on the stack
-004f3a86	EEE3DTracers::Slot18	emulated	the original reads the location through a pointer, ours from the object
-004f40e0	EEE3DVirus::Slot14	emulated	the locals have one place less on the stack
-004f7db8	EEE3DWaterSplash::Slot4c	emulated	the order of a load
-00407810	EECPASGUProphetCalamityAnalyzerTeleport::Slot14	emulated	the two parts of a sum are loaded the other way round
-004086c6	EECPASGUProphetCalamityAnalyzerShieldBattery::Slot24	emulated	inlining: the constructor of the map, and which of the group's units
-004087ef	EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14	emulated	the two parts of a sum are loaded the other way round
-00409065	FUN_00409065	tested	registers; the comparison of two tiles is inlined in ours
-00409e5f	EECPASGUProphetCalamityAnalyzerBase::FUN_00409e5f	emulated	registers: how the place in the vector is computed
-0040b186	EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186	emulated	a stack slot for an iterator
-0040c03c	EECPASGUProphet::FUN_0046286f	tested	inlining: the constructor of a pair
-004e4f4a	EEE3DFarm::FUN_004e4f4a	emulated	the order of the stores and other registers
-004e5ce1	EEE3DFarm::FUN_004e5ce1	emulated	the order of the stores and other registers
-004e6926	EEE3DFarm::FUN_004e6926	tested	floating point registers: the original writes the tile's x to a float and reads it back, ours keeps it; a tile's number is exact in a float on any map, so nothing is rounded
-004eb498	EEE3DParticle::FUN_004eb498	emulated	one compare comes later among the loads
-004ec812	EEE3DParticleEmitter::Slot4c	emulated	a register is cleared in the other branch, and the locals have one place less on the stack
-004f04b0	EEE3DSnow::Slot18	emulated	a constant is loaded before the compare
-004f4744	EEE3DVolcano::EEE3DVolcano(GE3DPoint, EEGraphicEffect *)	emulated	the order of three stores
-004f494b	EEE3DVolcano::FUN_004f494b	tested	the places on the stack, the order of loads, stores and products, and which of vector's begin() are inline
-004f6838	EEE3DVolcano::FUN_004f8512	emulated	the order of the loads and pushes for two calls
 00629111	EEFOLocationScreenEnsureContinentAndPathOverlay::FUN_00629111	emulated	order: the two results are the other way round, and so are the jumps to them
 00629829	FUN_00629829	emulated	the original walks with a pointer and an index, ours with an index alone
 00629859	FUN_00629859	tested	registers: the count of units is in ebx in the original, in edi in ours; two of the vectors' accesses are inline in ours
@@ -869,23 +826,28 @@
 0062c5c3	FUN_0062c5c3	emulated	the original calls the iterator's + for three of the five rows, ours is all inline
 0062c697	FUN_0062c697	tested	the original keeps the result in a register and loads the unit again; ours the other way round
 0062c7c8	FUN_0062c7c8	tested	the test for the map's edge (00492878) is inline in ours
+0062c8a6	FUN_0062c8a6	tested	inlining: the original calls the iterator's operator+ in the loop, ours reads the vector
 0062c963	FUN_0062c963	emulated	the locals have one place less on the stack, and the operands of additions and multiplications are the other way round
 0062cbb3	FUN_0062cbb3	emulated	the operands of a multiplication are the other way round, and what it multiplies is loaded in another order
 0062cd76	FUN_0062cd76	tested	which registers hold the unit and the target; the loop over the parts is turned round
 0062cf6a	FUN_0062cf6a	tested	the square of the reach is computed from one sum, and the two places from the unit's directly
+0062d22b	FUN_0062d22b	tested	which values stay on the floating point stack, and which locals registers
+0062d91e	FUN_0062d91e	tested	which values stay on the floating point stack, and which locals registers
 0062e5d2	FUN_0062e5d2	emulated	jumps: two of them go straight to where the original gets after asking again what it knows already
 0062e73b	FUN_0062e73b	tested	an access to the walls is a call in the original, inline in ours; its floats are loaded once
 0062ea64	Class_0062ea64::Class_0062ea64	tested	order: y is stored one instruction later
 0062ebee	FUN_0062ebee	emulated	the operands of a multiplication are the other way round, and the table of the influence is loaded an instruction later
+0062ecd1	FUN_0062ecd1	tested	which values stay on the floating point stack, and which locals registers
 0062ef8a	FUN_0062ef8a	tested	only a register: the technology's number is loaded before it's pushed
 0062f192	FUN_0062f192	emulated	the order of two registers in an address
 0062f4d3	FUN_0062f4d3	emulated	EEGameVariant::Get is inline in the original; registers; what follows the sums of the two kinds of storage is once in the original, twice in ours
 0062fc5f	FUN_0062fc5f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours; a point is copied once less
 00630013	FUN_00630013	tested	the area's corners are computed in another order; the last access to the vector is a call
+006309d0	FUN_006309d0	tested	order of the stores: the original copies one of the four coordinates through eax, ours through the FPU
 00630a9e	FUN_00630a9e	emulated	registers: a class's upgrade is in ebx in the original, on the stack in ours
 00630c57	FUN_00630c57	emulated	order: a register is copied earlier, and the last column is counted from another register
-0063133a	FUN_0063133a	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours, and the number of units is in a register
 006311a8	FUN_006311a8	emulated	the next part is asked for with its address in a register in the original, by its value in ours
+0063133a	FUN_0063133a	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours, and the number of units is in a register
 00631444	FUN_00631444	emulated	order: a comparison stands before the branch it belongs to in the original, after it in ours
 00631b64	FUN_00631b64	emulated	jumps and registers: whether it is hidden is a value that is tested in the original, jumps in ours; same calls and tests in the same order
 0063234d	FUN_0063234d	tested	the library's calls are inline in ours, the sums in another order
@@ -897,6 +859,7 @@
 0063366b	FUN_0063366b	emulated	the operands of multiplications and an addition are the other way round, and a pointer is pushed from memory
 0063379d	FUN_0063379d	tested	how the tiles are made for each step: which is made in place, and which places are kept in registers
 00635288	FUN_00635288	emulated	order: the squares of the two differences are computed in the other order, their sum is the same
+00635463	FUN_00635463	tested	which values stay on the floating point stack, and which locals registers
 00635629	FUN_00635629	emulated	order: two registers are saved after the types of a dynamic_cast are pushed
 00636262	FUN_00636262	emulated	registers and the locals' places; the search in the regions is inline in ours in part
 00636582	FUN_00636582	tested	two accesses to the tiles are calls in the original, inline in ours
@@ -912,13 +875,55 @@
 0063969a	FUN_0063969a	tested	inlining: the unit's region is made by a call, and the differences to it are kept in other places
 00639d7d	FUN_00639d7d	tested	inlining: the unit's region is made by a call, and the differences to it are kept in other places
 0063a1ac	FUN_00488b73	emulated	as 00488b73: the units are counted in another register
+0063a57f	FUN_00488b73<IsNearPlace>	emulated	stack slots, as in 00488b73. Run by the test of 00635f39
 0063aad2	FUN_0063aad2	tested	inlining: the end of the vector is asked for by a call in the original
 0063dad6	EEInfluenceTable::FUN_0063dad6	emulated	the corner is copied once more in the original, and the four divisions stand in another order
-0051a61e	EEAmbientSoundManager::EEAmbientSoundManager	tested	the order of three stores
-0051a9fe	EEAmbientSoundManager::FUN_0051a9fe	tested	the places on the stack
-0051ac04	EEAmbientSoundManager::FUN_0051ac04	tested	the order of a few instructions, and which of vector's begin() are inline
-0051b856	EEAmbientSoundManager::FUN_0051b856	tested	a load is six instructions earlier
-005208fc	EECheatCodes::FUN_005208fc	tested	91 %: the original has the loop's condition at its start only
-00520d2e	EECheatCodes::FUN_00520d2e	tested	33 %: registers: the original reads the flight time anew before it's set, and has the loop's condition at its start only
-0052bfa4	EEUnitSet::FUN_0052bfa4	tested	order of blocks: the original has the code for what's in the set in the middle, behind that for sets with families
-0052c0a3	EEUnitSetManager::FUN_0052c0a3	tested	registers and the frame; the original calls begin and operator[] of the vectors for the last three of the links, ours are in line
+006405bd	EEUIBUpgrade::GetHelpString	tested	registers: the original has this in esi and the unit in edi, ours the other way round; no other instruction differs
+0064198c	EEUICCommandUnits::MouseMove	tested	a register is cleared one instruction earlier than in the original
+00643274	EEUICSelectUnits::DrawPolygons	tested	the last two points' constructor is inline in ours, and called in the original
+00646e90	UIListBox<EESEUITTData>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline (as in lle)
+00648ec1	UIListBox<EESEUITTData>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU (as in lle)
+00649012	UIListBox<EESEUITTData>::MouseMove	emulated	the original takes the scroll bar into esi before it passes the point on, ours into ecx after (as in lle)
+0064c023	EEUIFileComboBox::FUN_0064c023	tested	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
+0064c10e	EEUIFileComboBox::FUN_0064c10e	emulated	the original has the index in ebx and calls GetLineCount through the import table, ours has that in a register and the index on the stack
+0064c561	Class_0064c3a1::FUN_0064c561	tested	the order of the blocks: the own player comes after the others in ours; and the import is kept in a register
+0064dd8d	EEUIFMainGame::FUN_0064dd8d	tested	whether the last line is free is compared with true once more in the original
+0064e197	EEUIFMainGame::CopyData	tested	a zero and the player are kept in registers in ours, two stack slots, and the order of two instructions; GetLine is inline
+0064ee0f	FUN_0064ee0f	tested	registers, the order of a product's factors, and 0.5 is loaded once for two sums in the original
+0064f232	EEUIFMainGame::FUN_0064f232	tested	the order of the blocks: the loop's condition is at its end in ours, and at its start in the original
+0064fd4e	EEUIFMainGame::FUN_0064fd4e	tested	stack slots, where the counter is kept, and which of the vectors' functions are inline
+006522c6	EEUIFMGMainGroup::FUN_006522c6	tested	registers: the order that is compared with 2, 50 and 12 is in ecx, in ours in eax
+006526e7	EEUIFMGStatusBar::EEUIFMGStatusBar	read	the original calls GE2DPoint(float, float) for the place that it gives EEUIBUpgrade, ours stores both; and it has the code for the left side of the bar in both branches, ours once behind them, as the original leaves the size on the FPU stack in the second. Not tested: it makes the library's controls and pictures; each game runs it twice at the start. tools/jumps.py: the same at every jump, both ways. Run by the replays
+00655830	EEUIFMGStatusBox::FUN_00655830	read	the order of the tests alone: which of three textures a picture is on is a switch with the ranges 24-27, 28-37 and 42-47, whose middle the original tests first, with the rest of the tests behind the function's end; ours tests them one after the other. Not tested: it loads the textures through the renderer; each game runs it at the start, and all pictures were right. Run by the replays
+00657ba4	EEUIFMGStatusButton::GetHelpString	read	registers: the original has this in edi and the imports of UResourceFile::GetString and UWideString in ebx and edi, ours the other way round; no other instruction differs. Not tested: it needs the technologies, the calamities and the hot keys; each game with the mouse over a button runs it. tools/jumps.py: the same at every jump, both ways. A button's help; no recording runs it
+006587bc	FUN_006587bc	tested	the order of the blocks: where it returns
+00658a41	FUN_00658a41	tested	registers and stack slots, and the message's constructor is inline in the original
+00658c60	FUN_00658c60	tested	where a register is saved, and the order in which the points are cleared
+00659391	FUN_00659391	tested	the viewport's operator[] is called in the original, and inline in ours
+006594e7	FUN_006594e7	tested	the same, and where it returns
+00659cdd	EEUIManager::EEUIManager	read	UIEvent's constructor is inline in the original for the event it makes. tools/jumps.py: the same at every jump, both ways. Run by the replays
+00659f31	FUN_00659f31	tested	for which of the events UIEvent's constructor is inline
+0065a1a5	FUN_0065a1a5	tested	the same
+0065a46d	FUN_0065a46d	tested	a constant is loaded into its register two instructions later in ours
+0065ac0d	FUN_0065ac0d	tested	for which of the events UIEvent's constructor is inline
+0065af3a	FUN_0065af3a	tested	the same, and the last one's own constructor isn't
+0065c75d	EEUIManager::FUN_0065c75d	emulated	inlining: the original calls FUN_0059e3c5 for the table's row in the loop, too, ours has it inline there; and stack slots
+0065df8a	EEUIMiniMap::CopyData	tested	the order of two loads: the screen's number is loaded one instruction earlier in ours, before the flare's height is asked for
+0065e980	EEUIMiniMap::MouseLButtonUp	tested	EEMSendFlare's constructor is inline in ours, called in the original (00659ca2); the message is made from the same tile
+0065f6cd	EEUserInterface::FUN_0065f6cd	emulated	stack slots: the scenario's name and the unnamed strings for each other; otherwise the same instructions
+006603c4	EEUserInterface::FUN_006603c4	tested	registers: the original keeps the index of the messages in the stack and the precision in esi throughout, ours the index in esi; and which end of the loop has its test
+0066062b	EEUserInterface::FUN_0066062b	tested	registers: the original has a frame in ebp and keeps the two events in the stack, ours has no frame and keeps them in edi
+006608d7	EEUserInterface::FUN_006608d7	tested	ebp and ebx for each other
+00660c45	EEUserInterface::FUN_00660c45	tested	which cases share their ends, registers for 0, and a call of the constructor of EEAction (005963a7) that ours has inline
+006622dd	FUN_006622dd	tested	where the part is that three cases share, and an address in ecx that ours computes in eax
+006629cb	EEUserInterface::FUN_006629cb	emulated	the arguments of SetText are pushed before its label is found in ours, after it in the original
+006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
+00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
+00663f06	FUN_00488b73<IsAlive>	emulated	stack slots, as in 00488b73. Run by the replays
+00664214	EEAEMoraleFromBuildings::Slot44	emulated	two fields of a HousesInCircle are stored in the other order; otherwise the same instructions
+006643a1	FUN_00488b73<HousesInSquare>	emulated	stack slots, as in 00488b73. Run by the replays
+0066457a	HousesInSquare::FUN_0066457a	tested	one lea is three instructions earlier
+006645b5	FUN_00488b73<HousesInCircle>	emulated	stack slots, as in 00488b73, which the replays run. This one is for a shape that no row of the game's has
+006649b7	EEAreaEffectTemplate::EEAreaEffectTemplate	tested	the kind is stored before the vtable in ours, after it in the original
+00664e0b	EEUnitAreaEffectList::FUN_00664e0b	tested	registers, and the strength of the new effect goes through a stack slot in the original
+0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions

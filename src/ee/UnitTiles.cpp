@@ -22,6 +22,7 @@
 #include "EEWorld.h"
 #include "RTSPhysics.h"
 #include "UnitClassRows.h"
+#include "UnitsByNumber.h"
 #include "UnitsInArea.h"
 
 #include <float.h>
@@ -30,26 +31,6 @@
 #define FAR_SIDE(at, tile) ((tile) + 0.5f < (at) ? (float)((tile) + 1) : (float)(tile))
 #define SQUARE(value) ((value) * (value))
 
-
-// By their number, the last first (our name)
-struct UnitIDMore {
-    bool operator()(EEComplexUnit *a, EEComplexUnit *b) const { return a->mUnitID > b->mUnitID; }
-};
-
-// FUN_00603883 once more; the names are of this instance
-template <class T, class Less, class Equal>
-typename std::vector<T>::iterator FUN_0063aad2(std::vector<T> &all, Less less, Equal equal)
-{
-    std::sort(all.begin(), all.end(), less);
-    return std::unique(all.begin(), all.end(), equal);
-}
-
-template <class T, class Less, class Equal>
-void FUN_0063964f(std::vector<T> &all, Less less, Equal equal)
-{
-    typename std::vector<T>::iterator end = FUN_0063aad2(all, less, equal);
-    all.erase(end, all.end());
-}
 
 // Which way from one unit's tile to another's
 float FUN_0062d5a4(EEUnit *from, EEUnit *to)

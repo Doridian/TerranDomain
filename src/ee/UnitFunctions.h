@@ -222,6 +222,11 @@ void FUN_006355cc(S32 x, S32 y, S32 distance, bool isWhole, std::vector<U2DPoint
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
 S32 FUN_00635861(const std::vector<U2DPoint<S32> > &tiles, std::vector<EEComplexUnit *> &units);   // those on some tiles
+// the same of a sector of a circle, as its count + 1 lines meet them
+S32 FUN_00636125(const GE3DPoint &center, float radius, float from, float to, S32 count,
+                 std::vector<EEComplexUnit *> &units);
+void FUN_00635463(const GE3DPoint &center, float radius, float from, float to, S32 count,
+                  std::vector<U2DPoint<S32> > &tiles);      // its tiles
 S32 FUN_0063617e(const GERectangle &area, std::vector<EEComplexUnit *> &units);          // the same of an area
 S32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEComplexUnit *> &units);      // in place of those it has
 bool FUN_0062a829(EEUnit *, EEComplexUnit *unit);               // whether it's one that can walk away
@@ -269,6 +274,7 @@ void FUN_00633413(EEComplexUnit *unit, EEUnit *&target, GE3DPoint &location, EEU
 void FUN_006335d6(EEComplexUnit *unit, const GE3DPoint &target, GE3DPoint &location);   // nine tenths of its range from it
 void FUN_0063366b(EEComplexUnit *unit, GE3DPoint &location);                // the same for a calamity
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
+void FUN_0053c193(const GE3DPoint &location, GE3DPoint &screen, float &ahead);     // where on the view it is, -1 to 1
 void FUN_0062ecd1(float volume, const GE3DPoint &location, float *result, float *pan, float *pitch, float);    // a sound as it's heard
 EEComplexUnit *FUN_0062fe01(EEUnit *unit);                                  // the nearest that attacks it
 bool FUN_0062e1cf(const GE3DPoint &from, EEUnitClass *unitClass, S32 x, S32 y, S32 size, S32 distance, bool, bool,
