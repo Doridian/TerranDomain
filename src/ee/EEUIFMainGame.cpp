@@ -20,6 +20,7 @@
 #include "EEMouse.h"
 #include "EEPlayer.h"
 #include "EESelectedGroup.h"
+#include "EEServer.h"
 #include "EESoundObject.h"
 #include "EETechTree.h"
 #include "EEUCBasicPriest.h"
@@ -514,7 +515,7 @@ void EEUIFMainGame::Activate()
                                          (float)DAT_009197a4->GetHeight() - 1.0f));
     UIForm::Activate();
     if (!EEWorld::DAT_00918300.mUnknownba2 && DAT_0091984c->GetIsGamePaused() == true && DAT_0091984c->IsServer() == true) {
-        dynamic_cast<NESynchronousServer *>(DAT_0091984c)->UnpauseGame();
+        dynamic_cast<EEServer *>(DAT_0091984c)->UnpauseGame();
         gUserInterfaceThread->FUN_00661c5e(false);
     }
     mUnknown5de = false;

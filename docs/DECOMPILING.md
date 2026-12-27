@@ -159,6 +159,11 @@ swapped, the code is the same. So the tables are compared as well, and what lead
 (Before 2026-12-26 they weren't, and two switches were wrong: the kinds of controls in
 `UIControlsTable`, and what a condition of a scenario counts, `ee:005aacc4`.)
 
+A `dynamic_cast` is given two type descriptors, of the class it's from and the one it's to. The original's
+have no name of their own, but the class's is in them (`.?AVEEUnit@@`), and that is compared with ours:
+`reloc` in a match, `casts` in an equivalent (there, only which classes occur). `differs: the original's
+cast has X, ours Y` with `V=1`. If it's the class it's from, the pointer had another type before the cast.
+
 ### Helpers without a name
 
 A function that calls a helper of ours, a functor, a comparator, a template's instance, matches

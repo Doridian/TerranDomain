@@ -872,7 +872,7 @@ S32 EECPCivilizationManager::FUN_0046db0e(U32 major, U32 minor)
 
         mSettlement = NULL;
         if (id != kNoUnit) {
-            EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889(id));
+            EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>((EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(id));
 
             if (unit != NULL) {
                 mSettlement = unit;
@@ -882,7 +882,7 @@ S32 EECPCivilizationManager::FUN_0046db0e(U32 major, U32 minor)
         id = (U32)mTownCenter;
         mTownCenter = NULL;
         if (id != kNoUnit) {
-            EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889(id));
+            EEComplexUnit *unit = dynamic_cast<EEComplexUnit *>((EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(id));
 
             if (unit != NULL) {
                 mTownCenter = unit;

@@ -29,6 +29,8 @@ Then:
              in the original, or a constant (a string, a float) has another
              value: check it
   NN%        the instructions' similarity (difflib), for a near miss
+  cases      a near miss in which a switch's number leads to other code
+  casts      one in which a dynamic_cast is to another class, or from another, by the RTTI's names
   data       not a function: a variable that starts with another value
 """
 from __future__ import annotations
@@ -514,6 +516,22 @@ def different_cases(a: list[tuple[bytes, str]], b: list[tuple[bytes, str]], at_a
     return out
 
 
+def described(symbol: str) -> str | None:
+    """The class's name as its RTTI has it (.?AVEEUnit@@), if symbol is the type descriptor of one."""
+    m = re.fullmatch(r"\?\?_R0(\?A.*)@8", symbol)
+    return "." + m[1] if m else None
+
+
+def different_types(ours: list[str], original: list[str], same_bytes: bool) -> list[tuple[str, str]]:
+    """(original's, ours) for the type descriptors that differ: a dynamic_cast is given two, of the class it
+    makes and of the one it has. In functions that aren't the same, only which there are, not how often:
+    the compiler joins equal ends of blocks."""
+    if same_bytes:
+        return [(y, x) for x, y in zip(ours, original) if x != y]
+    more, less = sorted({*ours} - {*original}), sorted({*original} - {*ours})
+    return [(" ".join(less) or "no such", " ".join(more) or "none")] if more or less else []
+
+
 def switches(code: bytes, base: int, table: Callable[[int, int], int | None],
              read: Callable[[int, int], bytes]) -> list[list[int | None]]:
     """For each switch with a table, where each number leads, as an offset in the function.
@@ -599,6 +617,7 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
     orig_code = exe.read(addr, size)
 
     where: dict[str, int] = {}      # a name in the original's text: its address
+    casts: list[str] = []           # its type descriptors, by the names in them
 
     def orig_name(off: int, val: int, branch: bool) -> str | None:
         if not branch and start + off not in sec.relocs and ours_code[off:off + 4] == orig_code[off:off + 4]:
@@ -606,6 +625,8 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
         if branch or IMAGE[0] <= val < IMAGE[1]:
             n = exe.name(val)
             where[n] = val
+            if not branch and exe.read(val + 8, 3) == b".?A":
+                casts.append(exe.read(val + 8, 512).split(b"\0")[0].decode("latin-1"))
             return n
         return None
 
@@ -694,7 +715,15 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
     if ways or theirs:
         wrong = different_cases(a, b, offsets(ours_code), offsets(orig_code), ways, theirs, matcher)
         conflicts |= {(f"case {n} of switch {k} goes to +{y:x}", f"to +{x:x}") for k, n, x, y in wrong}
-    status = ("match" if not conflicts else "reloc") if same_bytes else "cases" if conflicts else f"{ratio * 100:.0f}%"
+    wrong_cases = bool(conflicts)
+    # which class a dynamic_cast is to: the descriptors have no name in the original's side, but one in them
+    described_here = [described(obj.symbols[r[0]].name) for off, r in sorted(sec.relocs.items()) if start <= off < end]
+    conflicts |= {(f"cast has {y}", x) for y, x in
+                  different_types([d for d in described_here if d], casts, same_bytes)}
+    if same_bytes:
+        status = "reloc" if conflicts else "match"
+    else:
+        status = "cases" if wrong_cases else "casts" if conflicts else f"{ratio * 100:.0f}%"
     lines = [f"{status:>6}  {addr:08x}  {obj.title(name)}{note}"]
     if verbose and proposals:
         for y, x in sorted(proposals.items()):
@@ -713,8 +742,7 @@ def compare(obj: Coff, fn: Function, exe: Exe, addr: int, verbose: bool = False)
 def only_names(verdict: tuple[str, list[str]]) -> bool:
     """Whether a "reloc" of compare(verbose=True) is the same code whose calls go to other names."""
     differs = [l for l in verdict[1] if l.startswith("        differs: ")]
-    return verdict[0] == "reloc" and all("'s constant at" not in l and not re.search(r"(?:'s |ours )\??DAT_", l)
-                                         for l in differs)
+    return verdict[0] == "reloc" and all(not re.search(r"'s (?:constant at|cast has) |(?:'s |ours )\??DAT_", l) for l in differs)
 
 
 def compare_data(obj: Coff, exe: Exe) -> list[str]:

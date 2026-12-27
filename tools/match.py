@@ -117,7 +117,7 @@ def main() -> int:
         else:
             compared.append(object_path(mod, cpp))
         for line in r.stdout.splitlines():
-            m = re.match(r"^ *(match|reloc|cases|data|\d+%)  ([0-9a-f]{8})  (.*)", line)
+            m = re.match(r"^ *(match|reloc|cases|casts|data|\d+%)  ([0-9a-f]{8})  (.*)", line)
             if not m:
                 print(line)
                 continue
@@ -125,7 +125,7 @@ def main() -> int:
             if status == "match" and (addr not in known or SOMETIMES in known[addr].reason):
                 matched.add(addr)
                 copies += 1
-            elif status not in ("match", "reloc", "cases", "data") and addr in known:
+            elif status not in ("match", "reloc", "cases", "casts", "data") and addr in known:
                 equivalent.add(addr)
                 print(f"{line}   (equivalent, {known[addr].sure}: equiv.tsv)")
             elif status.endswith("%") and m.group(3).endswith("`scalar deleting dtor'"):

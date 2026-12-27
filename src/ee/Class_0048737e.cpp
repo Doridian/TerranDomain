@@ -580,7 +580,7 @@ S32 Class_0048737e::FUN_0048884a(U32 major, U32 minor)
                 FUN_004873f0(unit);
         }
     if ((U32)mDropOff != kNoUnit) {
-        mDropOff = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889((U32)mDropOff));
+        mDropOff = dynamic_cast<EEComplexUnit *>((EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mDropOff));
         if (mDropOff != NULL)
             mDropOff->Reference();
         else

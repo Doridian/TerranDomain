@@ -236,7 +236,7 @@ bool EEHerd::FUN_0049cc37()
     }
     if (mTarget != NULL && mTarget->mTileX != kOffTheMap && mTarget->GetWaypointCount() > 1 && mTarget->mHitPoints > 0) {
         result = true;
-        EEFCircle *circle = dynamic_cast<EEFCircle *>(EEFormation::FUN_004d7cfc(kFormationInwardCircle));
+        EEFInwardCircle *circle = dynamic_cast<EEFInwardCircle *>(EEFormation::FUN_004d7cfc(kFormationInwardCircle));
 
         units = mUnits;
         mTarget->FUN_00616b0c(middle);
@@ -282,7 +282,7 @@ bool EEHerd::FUN_0049cfbb(const U2DPoint<S32> &tile, U32 distance)
 {
     std::vector<EEComplexUnit *> units;
     std::vector<EEFormationSlot> slots;
-    EEFCircle *circle = dynamic_cast<EEFCircle *>(EEFormation::FUN_004d7cfc(kFormationInwardCircle));
+    EEFInwardCircle *circle = dynamic_cast<EEFInwardCircle *>(EEFormation::FUN_004d7cfc(kFormationInwardCircle));
     GE3DPoint middle;
     bool result = false;
 
@@ -849,7 +849,7 @@ S32 EEHerd::FUN_0049e6df(U32 major, U32 minor)
         if ((U32)mUnits[i] != kNoUnit) {
             U32 id = (U32)mUnits[i];
 
-            mUnits[i] = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889(id));
+            mUnits[i] = dynamic_cast<EEComplexUnit *>((EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(id));
             if (mUnits[i] != NULL) {
                 mUnits[i]->Reference();
                 mUnits[i]->SetHerd(this);
@@ -863,7 +863,7 @@ S32 EEHerd::FUN_0049e6df(U32 major, U32 minor)
     if (mUnits.size() > 0 && (mUnknowna4 == NULL || (*mUnits.begin())->mClass->mAnimal != mUnknowna4->mIndex))
         mUnknowna4 = EEAnimal::FUN_004a00a2((*mUnits.begin())->mClass->mAnimal);
     if ((U32)mLeader != kNoUnit) {
-        mLeader = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889((U32)mLeader));
+        mLeader = dynamic_cast<EEComplexUnit *>((EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mLeader));
         if (mLeader != NULL)
             mLeader->Reference();
     } else {
@@ -879,7 +879,7 @@ S32 EEHerd::FUN_0049e6df(U32 major, U32 minor)
             FUN_0049d43e();
     }
     if ((U32)mTarget != kNoUnit) {
-        mTarget = dynamic_cast<EEComplexUnit *>(EEWorld::DAT_00918300.FUN_0053b889((U32)mTarget));
+        mTarget = dynamic_cast<EEComplexUnit *>((EEUnit *)EEWorld::DAT_00918300.FUN_0053b889((U32)mTarget));
         if (mTarget != NULL)
             mTarget->Reference();
     } else {
@@ -906,7 +906,7 @@ bool EEHerd::FUN_0049eb14(U32 time)
 
     if (parent != NULL) {
         EEUnitClass *unitClass = mUnknowna4->FUN_004cfac7();
-        RTSUnit *made = unitClass->FUN_0061ed60(parent->GetTileX(), parent->GetTileY(), parent->GetPlayer()->GetPlayerNumber(),
+        EEUnit *made = unitClass->FUN_0061ed60(parent->GetTileX(), parent->GetTileY(), parent->GetPlayer()->GetPlayerNumber(),
                                                 false, NULL);
         EEComplexUnit *young = dynamic_cast<EEComplexUnit *>(made);
 
@@ -1044,7 +1044,7 @@ void EEHerd::FUN_0049f0c3(EEComplexUnit *prey)
 {
     std::vector<EEComplexUnit *> units;
     std::vector<EEFormationSlot> slots;
-    EEFCircle *circle = dynamic_cast<EEFCircle *>(EEFormation::FUN_004d7cfc(kFormationInwardCircle));
+    EEFInwardCircle *circle = dynamic_cast<EEFInwardCircle *>(EEFormation::FUN_004d7cfc(kFormationInwardCircle));
     GE3DPoint middle(0.0f, 0.0f, 0.0f);
     GE3DPoint place(0.0f, 0.0f, 0.0f);
 
