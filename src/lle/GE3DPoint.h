@@ -11,7 +11,11 @@ class GETransformation;
 class LLE_API GE3DPoint {
 public:
     GE3DPoint() { mX = 0.0f; mY = 0.0f; mZ = 0.0f; }
+#ifdef GE3DPOINT_XYZ_IMPORTED
+    GE3DPoint(float x, float y, float z);                // as below, for this one
+#else
     GE3DPoint(float x, float y, float z) { mX = x; mY = y; mZ = z; }
+#endif
     GE3DPoint(const GETransformation &transformation);      // its position
     ~GE3DPoint() {}
 

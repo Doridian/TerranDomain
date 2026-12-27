@@ -1,3 +1,5 @@
+#define GE3DPOINT_XYZ_IMPORTED
+
 #include "EEE3DTracerBeam.h"
 
 #include "../lle/FSFile.h"
@@ -164,7 +166,7 @@ S32 EEE3DTracerBeam::Slot30()
 
 S32 EEE3DTracerBeam::Slot18()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
     std::vector<float> lengths;
     std::vector<float> widths;
     std::vector<float> columns;
@@ -198,7 +200,11 @@ S32 EEE3DTracerBeam::Slot18()
     EERenderObject::FUN_0050496b();
     model->SetTexture(mGraphic->mTextures[0], screen);
     if (isAdded)
-        FUN_0050fb71(GE3DPoint(transformation.GetX(), transformation.GetY(), transformation.GetZ()), fog, left);
+    {
+        GE3DPoint place(transformation.GetX(), transformation.GetY(), transformation.GetZ());
+
+        FUN_0050fb71(place, fog, left);
+    }
     scaling.SetScale(size, size, size);
     transformation.Apply(scaling, scaled);
     model->SetGraphicsPostModelTransform(scaled);

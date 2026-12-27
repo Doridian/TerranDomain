@@ -658,3 +658,46 @@
 00646e90	UIListBox<EESEUITTData>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline (as in lle)
 00648ec1	UIListBox<EESEUITTData>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU (as in lle)
 00649012	UIListBox<EESEUITTData>::MouseMove	emulated	the original takes the scroll bar into esi before it passes the point on, ours into ecx after (as in lle)
+004d8678	EEE2DExhaustTrail::Slot14	emulated	inlining: the original calls vector's begin() in the loop over the pictures, ours has it inline, and with it which registers
+004d93c0	EEE2DExplosion::FUN_004d93c0	emulated	inlining: the original calls vector's begin() before one of the pictures, ours reads it there
+004da278	EEE2DFireTrail::Slot4c	emulated	a sum's two operands have changed places
+004db2df	EEE2DLightGlow::Slot30	emulated	which of the stack's places the locals have
+004db854	EEE2DLightGlow::Slot4c	emulated	which registers the edges of the view are in, and when they are loaded
+004db8e7	EEE2DLightGlow::FUN_004db8e7	emulated	an argument is pushed two stores earlier
+004dbd79	EEE2DLightning::Slot18	emulated	which of the stack's places a local has
+004dc137	EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *, EEUnit *, EEGraphicEffect *)	emulated	which of the stack's places the locals have, and the order of stores to them
+004dc446	EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *, const GE3DPoint &, EEGraphicEffect *)	emulated	which of the stack's places the locals have, and the order of stores to them
+004dca77	EEE2DLinearProjectile::Slot4c	emulated	the original keeps the progress in the FPU over the test, ours loads it when it needs it
+004ddd5e	EEE2DParticle::Slot30	emulated	the order of loads
+004dde48	EEE2DParticle::FUN_004dde48	emulated	which register the picture's end is in
+004def54	EEE2DPulseWave::Slot18	emulated	which of the stack's places a local has
+004df572	EEE2DShockwave::Slot18	emulated	which of the stack's places a local has, and the order of two loads
+004df853	EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *, EEUnit *, EEGraphicEffect *)	emulated	which of the stack's places the points have
+004e0053	EEE2DSmokeMuzzleBlast::Slot4c	emulated	the duration is loaded one instruction earlier
+004e0197	EEE2DSmokePlume::EEE2DSmokePlume(const GE3DPoint &, EEGraphicEffect *, unsigned long)	emulated	the order of two stores
+004e088e	EEE2DVelocityParticle::Slot4c	emulated	the order of two loads
+004e0bb3	EEE2DVortex::Slot14	emulated	which register the screen is in, and that the original keeps the address of GETransformation's operator= in one
+004e167e	EEE2DWinterBreath::Slot18	emulated	which of the stack's places a local has
+004e228b	EEE3DBlastWave::Slot18	emulated	the original keeps the size in the FPU, ours in a local
+004e27e2	EEE3DCommandConfirmation::FUN_004f8512	emulated	which registers the lists and the result are in
+004e2855	EEE3DCommandConfirmation::Slot30	emulated	inlining of the goals' deque, and the branches that set the same colour are joined in other places
+004e2b9c	EEE3DCommandConfirmation::Slot10	emulated	the order of two loads
+004e2e1e	EEE3DCommandConfirmation::Slot4c	emulated	which registers and places the frame and the result are in, and the order of a sum
+004e33ca	EEE3DDestructionSmoke::EEE3DDestructionSmoke	emulated	which registers, and the order of stores
+004e3423	EEE3DDestructionSmoke::Slot30	emulated	the order of the loads from the effect, and which of the stack's places the locals have
+004e7a4d	EEE3DGoal::Slot0c	emulated	the order of pushes and stores
+004e8c55	EEE3DIcon::Slot18	emulated	which register the screen is in, and the order of loads
+004e8f7d	EEE3DIcon::Slot4c	emulated	the original keeps the size's step in a local, ours in the FPU
+004e9d09	EEE3DMarchingLine::FUN_004e9d09	emulated	which of the stack's places the effect has when it is passed on
+004ea51e	U2DPoint<long>::FUN_004ea51e	emulated	the original calls vector's size(), ours has it inline, and which registers
+004ea90a	EEE3DNuclearExplosion::Slot30	emulated	the order of loads and stores
+004ea9e7	EEE3DNuclearExplosion::Slot18	emulated	the order of loads
+004ece70	EEE3DPulseCannonBall::EEE3DPulseCannonBall(EEUnit *, const GE3DPoint &, EEGraphicEffect *, unsigned long, long)	emulated	which of the stack's places the locals have, and the order of stores
+004ed340	EEE3DPulseCannonBall::Slot18	emulated	the order of three loads
+004ef512	EEE3DShield::Slot14	emulated	which of the stack's places the locals have
+004ef85d	EEE3DShield::Slot4c	emulated	a difference is taken with the operands on the FPU's stack
+004f295f	EEE3DTracerBeam::FUN_004f295f	emulated	the order of the loads for a call
+004f35a8	EEE3DTracers::EEE3DTracers(EEUnit *, EEUnit *, EEGraphicEffect *, unsigned long)	emulated	the locals have one place more on the stack
+004f3a86	EEE3DTracers::Slot18	emulated	the original reads the location through a pointer, ours from the object
+004f40e0	EEE3DVirus::Slot14	emulated	the locals have one place less on the stack
+004f7db8	EEE3DWaterSplash::Slot4c	emulated	the order of a load

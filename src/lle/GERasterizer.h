@@ -277,7 +277,11 @@ public:
     float GetDrawnPolyAreaPerSecond(U32 screen) const { return mScreens[screen]->mDrawnPolyAreaPerSecond; }
     float GetDrawnPolysPerFrame(U32 screen) const { return mScreens[screen]->mDrawnPolysPerFrame; }
     float GetDrawnPolysPerSecond(U32 screen) const { return mScreens[screen]->mDrawnPolysPerSecond; }
+#ifdef GERASTERIZER_GETFOG_IMPORTED
+    U32 GetFog(U32 screen) const;                       // some of the game's files call lle's
+#else
     U32 GetFog(U32 screen) const { return mScreens[screen]->mFog; }
+#endif
     void GetFogAttributes(GERFogAttributes &attributes, U32 screen) const
     {
         attributes.mType = mScreens[screen]->mFogAttributes.mType;

@@ -1,3 +1,5 @@
+#define GERASTERIZER_GETFOG_IMPORTED
+
 #include "EEE2DFire.h"
 
 #include "../lle/FSFile.h"
@@ -84,6 +86,7 @@ S32 EEE2DFire::Slot30()
 
 S32 EEE2DFire::Slot18()
 {
+    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
     mEffect->GetField_7c();
     GETransformation transformation;
     GEModel *model = mModel;
@@ -94,12 +97,10 @@ S32 EEE2DFire::Slot18()
     U32 screen = DAT_00919428;
     float left;
 
-    GERasterizer *rasterizer = DAT_00919794;
-
     if (mEffect->mGraphic != NULL)
-        rasterizer->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
+        DAT_00919794->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
     else
-        rasterizer->SetAlphaTestingRefValue(0.0f, screen);
+        DAT_00919794->SetAlphaTestingRefValue(0.0f, screen);
 
     U32 fog = DAT_00919794->GetFog(screen);
 
@@ -113,7 +114,9 @@ S32 EEE2DFire::Slot18()
     for (U32 i = 0; i < count && result == keseOK; i++) {
         GETexture *texture = mPictures[i].mGraphic->mTextures[0];
 
-        texture->SetFrame(mPictures[i].mDrawnFrame);
+        U32 frame = mPictures[i].mDrawnFrame;
+
+        texture->SetFrame(frame);
         material->SetTexture(texture, screen);
         FUN_0050fb71(mPictures[i].mLocation, fog, left);
         DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
