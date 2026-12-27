@@ -6,6 +6,7 @@
 #include "EEGraphics.h"
 #include "EEMessages.h"
 #include "EEServer.h"
+#include "EEUIBGenericBackground.h"
 #include "EEUIEMainGameEvents.h"
 #include "EEUIEvents.h"
 #include "EEUIFError.h"
@@ -19,6 +20,7 @@
 #include "../lle/InputSystem.h"
 #include "../lle/TMTimer.h"
 #include "../lle/TSLocks.h"
+#include "../lle/UIBackgroundTable.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UWideString.h"
 
@@ -28,6 +30,7 @@
 #define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
 #define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
+const U32 kBackgroundGeneric = 101;             // the type of a background that is the game's own (our name)
 const U32 kWorldEditorCivilization = 48;        // the row with every player's in the scenario editor (these three: our names)
 const S32 kStringEditorPlayer = 0x5048;
 const S32 kStringEditorComputer = 0x7621;
@@ -863,6 +866,38 @@ static UIEvent *FUN_0065c5ee(UIForm *, U32 id)
         break;
     }
     return event;
+}
+
+UIBackground *EEUIManager::CreateUserDefinedBackground(const UIBackgroundTable &table)
+{
+    UIBackground *background = NULL;
+    GETextureDescription description;
+
+    description.mPixelDepth = GetUITextureBitDepth();
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mCreateMIPMaps = true;
+    description.mHasAlpha = table.GetHasAlpha();
+    if (table.GetBackgroundType() == kBackgroundGeneric) {
+        UIForm *form = GetFormByID(table.GetFormID());
+
+        if (form != NULL) {
+            bool hasFrame = table.GetAttribute1();
+            bool hasLargeCorners = table.GetAttribute2();
+            bool hasSideKnobs = table.GetAttribute3();
+
+            background = new EEUIBGenericBackground(
+                table.GetBackgroundID(), table.GetTextureFile(), description, table.GetLayout(), form,
+                table.GetDrawPriority(), table.GetColor(), table.GetVisible(), table.GetOpacity(), 1.0f, 1.0f,
+                (hasSideKnobs == true ? kBackgroundHasSideKnobs : 0)
+                    | (hasLargeCorners == true ? kBackgroundHasLargeCorners : 0)
+                    | (hasFrame == true ? kBackgroundHasFrame : 0));
+        }
+    }
+    return background;
 }
 
 void EEUIManager::FUN_0065c618()

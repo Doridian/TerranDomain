@@ -1283,6 +1283,7 @@
 006541e2	func	??0EEUIFMGStatusBox@@QAE@PAVUIForm@@@Z	called for a new object by the constructor of EEUIFMGMainGroup, with the form; the class's name is that of its file, which its checks name
 00659b6f	func	EEUIFMainGame::UpdateKeyboard	the class's vtable 00834974, slot 11 (virtuals.tsv)
 00659b97	func	EEUIFMainGame::UpdateMouse	the class's vtable 00834974, slot 12 (virtuals.tsv)
+0065be8f	func	?CreateUserDefinedBackground@EEUIManager@@UAEPAVUIBackground@@ABVUIBackgroundTable@@@Z	in the vtable of EEUIManager (RTTI), in the slot of this function's in UIManager
 00661e1e	func	?FUN_00661e1e@EEUserInterface@@QAEXXZ	the callback of the question whether to restart (005d0656) jumps there: posts 0x428, as its neighbours do other messages
 00663f06	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsAlive@@_N@Z	the template of 00488b73 with another test: 006637b3 calls it
 006643a1	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInSquare@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
