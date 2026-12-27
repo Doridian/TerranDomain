@@ -27,7 +27,7 @@ public:
     ~SESoundManager();
 
     static void CleanupMemoryPoolAndDestroyCriticalSections();
-    static void DumpMemoryPoolInfo() {}
+    static void DumpMemoryPoolInfo();           // nothing in a release
     static void InitializeSoundsPool(U32 itemsPerChunk, U32 maximumChunks, U32 chunks);
 
     U32 GetAvailableChannels() const { return mChannelCount; }

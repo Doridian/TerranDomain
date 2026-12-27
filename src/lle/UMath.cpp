@@ -141,3 +141,7 @@ float UMTan(float angle)
         return FLT_MAX;
     return -FLT_MAX;
 }
+
+void UMFastMath::BuildSqrtTable()
+{
+}

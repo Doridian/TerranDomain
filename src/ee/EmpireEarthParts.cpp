@@ -1,6 +1,7 @@
 // "Empire Earth.cpp", the second half: the parts of the game in the order in which
 // they are made, and what lets go of each. URegisterShutdown keeps the latter in a
 // list that UShutdown works off from its end.
+#define GERECTANGLE_ASSIGN_IMPORTED
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -107,6 +108,15 @@
 #define VERIFY(line, condition) \
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Empire Earth\\Empire Earth.cpp", line, #condition)
+
+// The inliner's budget counts these, and they make no code: the original has less
+// inline than ours without them
+#define LESS_INLINING_5 \
+    DAT_00918ea8.GetScreenID(); \
+    DAT_00918ea8.GetScreenID(); \
+    DAT_00918ea8.GetScreenID(); \
+    DAT_00918ea8.GetScreenID(); \
+    DAT_00918ea8.GetScreenID()
 
 // what the libraries and the drivers may have left the FPU in
 #define RESET_FPU() \
@@ -422,7 +432,7 @@ static void FUN_005371bf()
     FUN_005f88cf();
     gMouse = new EEMouse;
     VERIFY(1351, gMouse != NULL);
-    theResult = gMouse->FUN_00510abc(DAT_00919794->GetScreen(DAT_00919428));
+    theResult = gMouse->FUN_00510abc(DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID()));
     VERIFY(1355, theResult == keseOK);
     gMouse->SetBounds(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
     gMouse->SetPosition(GE2DPoint(512.0f, 384.0f));
@@ -430,7 +440,7 @@ static void FUN_005371bf()
     gMouse->mPointer = 0;
     EEUnitClass::FUN_0062188d();
     EETechTree::FUN_005bb475();
-    gUIManager = new EEUIManager(DAT_00919794, DAT_00918ea8.mValues.mUnknown524 + 1, DAT_00919428, UString("db\\"));
+    gUIManager = new EEUIManager(DAT_00919794, DAT_00918ea8.GetBackBufferCount() + 1, DAT_00918ea8.GetScreenID(), "db\\");
     VERIFY(1379, gUIManager != NULL);
     UIManager::SetMouseLeftHanded(DAT_00918ea8.mValues.mRightHandMouseOrientation == false);
     UIControl::SetBorderColors(GEColor(89 / 256.0f, 101 / 256.0f, 100 / 256.0f), GEColor(177 / 256.0f, 195 / 256.0f, 194 / 256.0f));
@@ -457,7 +467,7 @@ static void FUN_00537467()
     VERIFY(1425, gModelManager != NULL);
     FUN_0053590d(640, 480, DAT_00918ea8.mValues.mGameBitDepth, true);
     DAT_009197a4->Resize(640, 480);
-    theResult = DAT_00919794->ActivateScreen(DAT_00919428, gTextureManager, DAT_009197a4, DAT_00918ea8.mValues.mUnknown524, false,
+    theResult = DAT_00919794->ActivateScreen(DAT_00918ea8.GetScreenID(), gTextureManager, DAT_009197a4, DAT_00918ea8.GetBackBufferCount(), false,
                                              kPixelFormatShallowestZ);
     VERIFY(1435, theResult == keseOK);
     world.SetLeft(kWorldLeft);
@@ -465,25 +475,25 @@ static void FUN_00537467()
     world.SetTop(kWorldTop);
     world.SetBottom(kWorldBottom);
     FUN_005351e8(world);
-    DAT_00919794->SetFog(0, DAT_00919428);
-    DAT_00919794->SetFogColor(GEColor(0.0f, 0.0f, 0.0f), DAT_00919428);
-    DAT_00919794->SetFogType(0, DAT_00919428);
-    DAT_00919794->SetAmbientColor(GEColor(1.0f, 1.0f, 1.0f), DAT_00919428);
-    DAT_00919794->SetAmbientIntensity(0.0f, DAT_00919428);
-    DAT_00919794->SetColorKeying(1, DAT_00919428);
+    DAT_00919794->SetFog(0, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetFogColor(GEColor(0.0f, 0.0f, 0.0f), DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetFogType(0, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetAmbientColor(GEColor(1.0f, 1.0f, 1.0f), DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetAmbientIntensity(0.0f, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetColorKeying(1, DAT_00918ea8.mValues.mScreenID);
     DAT_00919794->SetCulling(kCullClockwise);
-    DAT_00919794->SetLighting(1, DAT_00919428);
-    DAT_00919794->SetProjectionMode(kProjectionPerspective, DAT_00919428);
-    DAT_00919794->SetShading(kShadingGouraud, DAT_00919428);
-    DAT_00919794->SetSpecular(0, DAT_00919428);
-    DAT_00919794->SetZBuffer(0, DAT_00919428);
-    DAT_00919794->SetZCompare(kCompareLessEqual, DAT_00919428);
-    DAT_00919794->SetDithering(1, DAT_00919428);
-    DAT_00919794->SetAntiAliasing(DAT_00919468 ? 1 : 0, DAT_00919428);
-    DAT_00919794->SetAlphaTesting(1, DAT_00919428);
-    DAT_00919794->SetAlphaTestingCompareState(kCompareGreater, DAT_00919428);
-    DAT_00919794->SetAlphaTestingRefValue(0.0f, DAT_00919428);
-    DAT_00919794->SetWaitForVSync(DAT_00918ea8.mValues.mWaitForVSync, DAT_00919428);
+    DAT_00919794->SetLighting(1, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetProjectionMode(kProjectionPerspective, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetShading(kShadingGouraud, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetSpecular(0, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetZBuffer(0, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetZCompare(kCompareLessEqual, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetDithering(1, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetAntiAliasing(DAT_00918ea8.mValues.mUnknown5bc ? 1 : 0, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetAlphaTesting(1, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetAlphaTestingCompareState(kCompareGreater, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetAlphaTestingRefValue(0.0f, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetWaitForVSync(DAT_00918ea8.mValues.mWaitForVSync, DAT_00918ea8.mValues.mScreenID);
     DAT_00919794->SetWaterRippleEffect(kWaterRipple1, kWaterRipple2, kWaterRipple3);
     DAT_00943314 = new EEROTerrain;
     DAT_00943310 = new EEROGroundShadows;
@@ -624,7 +634,7 @@ static void FUN_00537fe5()
     directory.SetDirectory(gStartupDirectory + "Data\\Models\\");
     sum += FUN_00534814(directory, "*.cem", false);
     for (U32 i = 0; i < DAT_0091978c->GetArchiveCount(); i++) {
-        if (DAT_0091978c->GetArchive(i).GetTag("Timestamp", timestamp) == keseOK) {
+        if (DAT_0091978c->GetArchive(i).GetTag(UWideString("Timestamp"), timestamp) == keseOK) {
             sscanf(timestamp, "%d", &time);
             sum += time;
         }
@@ -654,15 +664,18 @@ static void FUN_00538360()
     VERIFY(1989, theResult == keseOK);
     theResult = DAT_00919844->SetChannelGroupCount(8);
     VERIFY(1992, theResult == keseOK);
-    if (DAT_0091945f) {
+    if (DAT_00918ea8.mValues.mMusicEnabled) {
         theResult = DAT_00919844->SetConductorState(kSEConductorOn);
         VERIFY(1997, theResult == keseOK || theResult == keseAlready);
     } else {
         theResult = DAT_00919844->SetConductorState(kSEConductorOff);
         VERIFY(2002, theResult == keseOK);
     }
-    DAT_00919844->SetReverb(DAT_00918ea8.mValues.mUnknown5ab ? 1 : 0);
-    DAT_00919844->SetVolume(DAT_009193b4);
+    if (DAT_00918ea8.mValues.mReverbEnabled)
+        DAT_00919844->SetReverb(1);
+    else
+        DAT_00919844->SetReverb(0);
+    DAT_00919844->SetVolume(DAT_00918ea8.mValues.mMusicVolume);
     DAT_00919844->SetIntensity(0, false);
     directory.SetVolume(gStartupVolume);
     directory.SetDirectory(gStartupDirectory + "Data\\Music\\");
@@ -676,10 +689,9 @@ static void FUN_00538360()
     VERIFY(2028, theResult == keseOK);
     gSoundManager = new SESoundManager(DAT_0091978c, (SEMixer *)DAT_00919844, 50, 0);
     VERIFY(2032, gSoundManager);
-    float part = DAT_00918ea8.mValues.mMaxNumberOfSounds;
-    U32 channels = URound(gSoundManager->GetMaxChannels() * part);
+    U32 channels = URound(gSoundManager->GetMaxChannels() * DAT_00918ea8.GetMaxNumberOfSounds());
     gSoundManager->SetMaxChannels(channels < 8 ? 8 : channels);
-    gSoundManager->SetMasterVolume(DAT_009193b0);
+    gSoundManager->SetMasterVolume(DAT_00918ea8.mValues.mSoundVolume);
     gSoundManager->SetCategoryPriority(49, 0);
     gSoundManager->SetCategoryPercentage(49, 1.0f);
     SECD::SetNotificationRecipient(DAT_009197a4);
@@ -695,7 +707,7 @@ static void FUN_005386dd()
     VERIFY(2078, gMusicManager != NULL);
     gMousePointerThread = new RTSMousePointer(gMouse, DAT_009197a4, 0);
     VERIFY(2082, gMousePointerThread != NULL);
-    gGraphicsThread = new EEGraphics(DAT_00919794, DAT_00919428, gMouse, gUIManager, 0);
+    gGraphicsThread = new EEGraphics(DAT_00919794, DAT_00918ea8.GetScreenID(), gMouse, gUIManager, 0);
     VERIFY(2090, gGraphicsThread != NULL);
     gDataPreLoadingThread = new EEDataPreLoading(0);
     VERIFY(2094, gDataPreLoadingThread != NULL);
@@ -708,7 +720,9 @@ static void FUN_005386dd()
 bool FUN_0053883f()
 {
     DAT_00919860 = CreateMutex(NULL, FALSE, "StainlessSteelStudiosPresentsEmpireEarth");
-    return DAT_00919860 != NULL && GetLastError() == ERROR_SUCCESS;
+    if (DAT_00919860 != NULL && GetLastError() == ERROR_SUCCESS)
+        return true;
+    return false;
 }
 
 // Escape, space or the first mouse button end a film
@@ -725,7 +739,7 @@ void FUN_00538867()
     S32 priority = TSScheduler::GetCurrentThread()->GetPriority();
     TSScheduler::GetCurrentThread()->SetPriority(0);
     SetFocus(DAT_009197a4->GetOSRepresentation());
-    DAT_00919794->SetWaitForVSync(true, DAT_00919428);
+    DAT_00919794->SetWaitForVSync(true, DAT_00918ea8.mValues.mScreenID);
     gISMouse->Resume();
     gISKeyboard->Resume();
     movies.push_back("Movies\\Sierra.bik");
@@ -733,16 +747,16 @@ void FUN_00538867()
     movies.push_back("Movies\\Empire Earth.bik");
     for (std::vector<UString>::iterator at = movies.begin(); at != movies.end(); ++at) {
         if (DAT_0091978c->FindFile(*at, file) == keseOK) {
-            GEMovie *movie = DAT_00919794->CreateMovie(*file, DAT_00919428, screen, false);
+            GEMovie *movie = DAT_00919794->CreateMovie(*file, DAT_00918ea8.GetScreenID(), screen, false);
             if (movie != NULL) {
                 S32 result;
                 do {
                     gUserInterfaceThread->mThread->Receive(message, first, second);
                     result = movie->RenderFrame();
                     if (result == keseOK)
-                        result = DAT_00919794->ShowScene(DAT_00919428);
+                        result = DAT_00919794->ShowScene(DAT_00918ea8.GetScreenID());
                     if (result != keseOK && result != 7)
-                        DAT_00919794->GetScreen(DAT_00919428)->RestoreAllSurfaces();
+                        DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->RestoreAllSurfaces();
                     gISMouse->Refresh();
                     gISKeyboard->Refresh();
                     gISKeyboard->GetEntity(DIK_ESCAPE, button);
@@ -756,20 +770,21 @@ void FUN_00538867()
                         result = 7;
                     Sleep(1);
                 } while (result != 7);
-                DAT_00919794->Clear(GEColor(0.0f, 0.0f, 0.0f), screen, DAT_00919428);
-                DAT_00919794->ShowScene(DAT_00919428);
+                DAT_00919794->Clear(GEColor(0.0f, 0.0f, 0.0f), screen, DAT_00918ea8.mValues.mScreenID);
+                DAT_00919794->ShowScene(DAT_00918ea8.mValues.mScreenID);
                 movie->Stop();
                 movie->Dereference();
             }
             delete file;
         }
     }
-    DAT_00919794->Clear(GEColor(0.0f, 0.0f, 0.0f), screen, DAT_00919428);
-    DAT_00919794->ShowScene(DAT_00919428);
+    DAT_00919794->Clear(GEColor(0.0f, 0.0f, 0.0f), screen, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->ShowScene(DAT_00918ea8.mValues.mScreenID);
+    LESS_INLINING_5;
     FUN_0053529d(1024, 768, false);
     gISMouse->Suspend();
     gISKeyboard->Suspend();
-    DAT_00919794->SetWaitForVSync(DAT_00918ea8.mValues.mWaitForVSync, DAT_00919428);
+    DAT_00919794->SetWaitForVSync(DAT_00918ea8.mValues.mWaitForVSync, DAT_00918ea8.mValues.mScreenID);
     TSScheduler::GetCurrentThread()->SetPriority(priority);
 }
 
@@ -848,8 +863,8 @@ static void FUN_00538d76(bool)
 {
     gModelManager->RemoveAllModels();
     gTextureManager->RemoveAllTextures();
-    DAT_00919794->GetScreen(DAT_00919428)->SetMode(DAT_009139e0);
-    DAT_00919794->GetScreen(DAT_00919428)->Release(DAT_009197a4);
+    DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->SetMode(DAT_009139e0);
+    DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->Release(DAT_009197a4);
     gFontTimesNewRoman9->Dereference();
     gFontTimesNewRoman10->Dereference();
     gFontTimesNewRoman12->Dereference();
@@ -995,47 +1010,58 @@ void EEDataPreLoading::FUN_0053a139()
 // the renderer, the screen and the window
 static bool FUN_005392e9()
 {
-    FSFileSpec directory;
     GE2DPoint position;
+    FSFileSpec directory;
+    GERectangle desktop;
     WNDCLASSEX windowClass;
     S32 theResult;
-    U32 i;
 
     directory.SetDirectory(gStartupDirectory);
     theResult = GEInitialize(directory, DAT_0091985c);
     VERIFY(3393, theResult == keseOK);
     FUN_0053bd15();
+    LESS_INLINING_5;
+    LESS_INLINING_5;
+    U32 i;
+    UString &name = DAT_00918ea8.mValues.mRasterizerName;
     for (i = 0; i < GERasterizer::GetRasterizerCount(); i++) {
         DAT_00919794 = GERasterizer::GetRasterizer(i);
-        if (DAT_00919794->GetName() == DAT_00918ea8.mValues.mRasterizerName)
+        if (DAT_00919794->GetName() == name)
             break;
     }
     if (i < GERasterizer::GetRasterizerCount()) {
         DAT_00919794 = GERasterizer::GetRasterizer(i);
     } else {
         DAT_00919794 = GERasterizer::GetRasterizer(0);
-        DAT_00918ea8.mValues.mRasterizerName = DAT_00919794->GetName();
+        name = DAT_00919794->GetName();
     }
+    LESS_INLINING_5;
+    LESS_INLINING_5;
     theResult = DAT_00919794->Activate();
     VERIFY(3426, theResult == keseOK);
-    if (DAT_00919428 >= DAT_00919794->GetScreenCount())
-        DAT_00919428 = 0;
-    DAT_00919794->SetScreenID(DAT_00919428);
-    if ((DAT_00918ea8.mValues.mGameBitDepth != 32 && DAT_00918ea8.mValues.mGameBitDepth != 16) ||
-        (DAT_00918ea8.mValues.mGameBitDepth == 32 && !DAT_00919794->GetScreen(DAT_00919428)->Get32BitDeviceSupport()))
+    if (DAT_00918ea8.GetScreenID() >= DAT_00919794->GetScreenCount())
+        DAT_00918ea8.mValues.mScreenID = 0;
+    DAT_00919794->SetScreenID(DAT_00918ea8.mValues.mScreenID);
+    if (DAT_00918ea8.GetGameBitDepth() != 32 && DAT_00918ea8.GetGameBitDepth() != 16)
         DAT_00918ea8.mValues.mGameBitDepth = 16;
-    if ((DAT_00919434 != 32 && DAT_00919434 != 16) ||
-        (DAT_00919434 == 32 && !DAT_00919794->GetScreen(DAT_00919428)->Get32BitTextureSupport()))
-        DAT_00919434 = 16;
-    GEScreen *screen = DAT_00919794->GetScreen(DAT_00919428);
-    for (i = 0; i < screen->GetModeCount(); i++) {
-        if (screen->GetMode(i).mWidth == DAT_009193fc && screen->GetMode(i).mHeight == DAT_009193f8 &&
-            screen->GetMode(i).mPixelDepth == DAT_00918ea8.mValues.mGameBitDepth)
+    else if (DAT_00918ea8.GetGameBitDepth() == 32 && !DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->Get32BitDeviceSupport())
+        DAT_00918ea8.mValues.mGameBitDepth = 16;
+    if (DAT_00918ea8.GetTextureBitDepth() != 32 && DAT_00918ea8.GetTextureBitDepth() != 16)
+        DAT_00918ea8.mValues.mTextureBitDepth = 16;
+    else if (DAT_00918ea8.GetTextureBitDepth() == 32 && !DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->Get32BitTextureSupport())
+        DAT_00918ea8.mValues.mTextureBitDepth = 16;
+    LESS_INLINING_5;
+    LESS_INLINING_5;
+    U32 mode = 0;
+    GEScreen *screen = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID());
+    for (; mode < screen->GetModeCount(); mode++) {
+        if (screen->GetMode(mode).mWidth == DAT_00918ea8.GetGameWindowWidth() && screen->GetMode(mode).mHeight == DAT_00918ea8.GetGameWindowHeight() &&
+            screen->GetMode(mode).mPixelDepth == DAT_00918ea8.GetGameBitDepth())
             break;
     }
-    if (i >= screen->GetModeCount()) {
-        DAT_009193fc = 800;
-        DAT_009193f8 = 600;
+    if (mode >= screen->GetModeCount()) {
+        DAT_00918ea8.mValues.mGameWindowWidth = 800;
+        DAT_00918ea8.mValues.mGameWindowHeight = 600;
         DAT_00918ea8.mValues.mGameBitDepth = 16;
         DAT_00918ea8.FUN_0052aa81();
     }
@@ -1053,18 +1079,32 @@ static bool FUN_005392e9()
     windowClass.lpszClassName = "SSSI Empire Earth";
     windowClass.hIconSm = NULL;
     RegisterClassEx(&windowClass);
-    GERectangle desktop = DAT_00919794->GetScreen(DAT_00919428)->GetDesktopRectangle();
-    position = desktop.GetTopLeft();
-    if (DAT_00918ea8.mValues.mIsFullScreen)
-        theResult = DAT_00919794->GetScreen(DAT_00919428)->CreateAWindow(
+    desktop.Copy(DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->GetDesktopRectangle());
+    position.SetXY(desktop.GetLeft(), desktop.GetTop());
+    if (DAT_00918ea8.GetIsFullScreen())
+        theResult = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->CreateAWindow(
             position, (U32)desktop.GetWidth(), (U32)desktop.GetHeight(), UString("SSSI Empire Earth"),
             UString("Empire Earth"), DAT_009197a4, kWindowPlain, NULL);
     else
-        theResult = DAT_00919794->GetScreen(DAT_00919428)->CreateAWindow(
+        theResult = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->CreateAWindow(
             position, 640, 480, UString("SSSI Empire Earth"), UString("Empire Earth"), DAT_009197a4, kWindowFramed, NULL);
     VERIFY(3547, theResult == keseOK);
-    theResult = DAT_00919794->GetScreen(DAT_00919428)->Capture(DAT_009197a4, DAT_00918ea8.mValues.mIsFullScreen);
+    theResult = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->Capture(DAT_009197a4, DAT_00918ea8.GetIsFullScreen());
     VERIFY(3551, theResult == keseOK);
-    DAT_009139e0 = DAT_00919794->GetScreen(DAT_00919428)->GetCurrentModeIndex();
+    LESS_INLINING_5;
+    LESS_INLINING_5;
+    DAT_009139e0 = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->GetCurrentModeIndex();
     return true;
 }
+
+// The last of the original's file, from WinMain on, isn't optimised, and what the
+// compiler makes from the templates comes after it
+#pragma optimize("g", off)
+template void USingleton<EECalamityManager>::Destroy();
+template void std::vector<RasterizerEntry>::clear();
+template void UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::DumpStats(bool);
+template void UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::DumpStats(bool);
+template void UMemoryPool<UListNode<GELODPolygon *> >::DumpStats(bool);
+template void UMemoryPool<UListNode<GELODVertex *> >::DumpStats(bool);
+template void UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats(bool);
+#pragma optimize("g", on)

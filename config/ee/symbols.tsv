@@ -643,6 +643,7 @@
 004d4bc3	func	EEStartingResources::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
 004d4ca4	func	EEStartingResources::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 004d50a3	func	EETerrainColorTable::EETerrainColorTable	stores the class's vtable 0082aad8 in a new object (classes.tsv)
+004d50bb	func	EETerrainColorTable::Create	fills the vector that EETerrainColorTable::DeleteAll empties, with new objects of that vtable
 004d52de	func	EETerrainColorTable::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 004d531e	func	??_GEETerrainColorTable@@UAEPAXI@Z	slot 0 of its vtable 0082aad8: the deleting destructor VC6 makes
 004d5417	func	EETerrainTable::EETerrainTable	stores the class's vtable 0082aae4 in a new object (classes.tsv)
@@ -824,7 +825,19 @@
 0052771b	func	Class_0052779d::~Class_0052779d	destroys what 0052779d makes; its class has no RTTI
 00527a9b	func	Class_0052aa81::Class_0052aa81	the constructor of what is at 00918ea8 (00533c29); its class has no RTTI
 00527ab1	func	Class_0052aa81::~Class_0052aa81	its destructor (00533c3f)
+005343b0	func	Class_005343b0::Class_005343b0	made in WinMain on its stack; nothing names the class
+005343ed	func	Class_005343b0::~Class_005343b0	called at WinMain's end for the same
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
+0053909f	func	??_GGEWindow@@QAEPAXI@Z	deletes: calls the destructor imported from lle
+005390bc	func	??_GGETextureManager@@QAEPAXI@Z	deletes: calls the destructor imported from lle
+005390d9	func	??_GGEModelManager@@QAEPAXI@Z	deletes: calls the destructor imported from lle
+00539790	func	?Destroy@?$USingleton@VEECalamityManager@@@@SAXXZ	deletes 008cf8d0, the singleton that 0040cebd makes; the name is ours
+005397c8	func	?clear@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAEXXZ	Dinkumware's clear: erase of begin and end; called for 00919880
+0053a15d	func	?DumpStats@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 009450a0
+0053a1e4	func	?DumpStats@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 00945060
+0053a26b	func	?DumpStats@?$UMemoryPool@U?$UListNode@PAVEEComplexUnit@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 00944f60; the type_info is its node's
+0053a2f2	func	?DumpStats@?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 00944fe0
+0053a379	func	?DumpStats@?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@QAEX_N@Z	what the code does is lle's pool; called by 005390f6 for the pool at 00944fa0
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
 0053d0e4	func	??4EEPCalamityHelper@@QAEAAV0@ABV0@@Z	copies both members from another, beside the class's others; nothing calls it
 00542fdb	func	EEAirTrafficControl::DumpOOSInformation	its own message 008ab574 begins with the name
@@ -2279,5 +2292,8 @@
 00942528	data	RTSUnit::sUnitIDStringID	made from the string "RTSUnit-UnitID", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00943520	data	EERandomMap::sRandomMapGenerators	the conditions at 008b9504 and 008b9544 name it
 00943538	data	EERandomMap::DAT_00943538	our name for its address
+00944f60	data	?sPool@?$UList@PAVEEComplexUnit@@@@2V?$UMemoryPool@U?$UListNode@PAVEEComplexUnit@@@@@@A	0053a26b is called for it
 00944fa0	data	?sPool@?$UList@UMMMapUnit@EEMiniMap@@@@2V?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@A	the vtable its constructor sets, by RTTI
 00944fe0	data	?sPool@?$UList@UMMPlayerUnit@EEMiniMap@@@@2V?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@A	the vtable its constructor sets, by RTTI
+00945060	data	?sPool@?$UList@PAVGELODPolygon@@@@2V?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@A	0053a1e4 is called for it
+009450a0	data	?sPool@?$UList@PAVGELODVertex@@@@2V?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@A	0053a15d is called for it

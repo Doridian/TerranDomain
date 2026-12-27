@@ -224,6 +224,10 @@ isInserted:
     mPausedInstanceMap[instance->mInstanceID] = instance;
 }
 
+void SESoundManager::DumpMemoryPoolInfo()
+{
+}
+
 void SESoundManager::CleanupMemoryPoolAndDestroyCriticalSections()
 {
     if (sSoundNodePoolLock != 0) {

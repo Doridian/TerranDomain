@@ -210,7 +210,7 @@ void FUN_005346e4(U32 playerNumber, bool alliesToo)
 
 // The checksum of the files that a pattern stands for in a directory: all their
 // bytes, or only what the system says of them.
-S32 FUN_00534814(FSFileSpec &directory, const UString &pattern, bool isQuick)
+U32 FUN_00534814(FSFileSpec &directory, const UString &pattern, bool isQuick)
 {
     FSFileSpec file;
     UString exception;
@@ -343,10 +343,10 @@ void FUN_005351e8(const GERectangle &rectangle)
     GERectangle view;
 
     if (!DAT_0091986c) {
-        float width = (float)DAT_009193fc;
+        float width = (float)DAT_00918ea8.mValues.mGameWindowWidth;
         view.SetLeft(rectangle.GetLeft() * kPerWidth * width);
         view.SetRight(rectangle.GetRight() * kPerWidth * width);
-        float height = (float)DAT_009193f8;
+        float height = (float)DAT_00918ea8.mValues.mGameWindowHeight;
         view.SetTop(rectangle.GetTop() * kPerHeight * height);
         view.SetBottom(rectangle.GetBottom() * kPerHeight * height);
         view.RoundToNearest();
@@ -370,7 +370,7 @@ void RTSMousePointer::FUN_0053a0f1()
 void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
 {
     GERectangle world;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GE2DPoint origin = DAT_009197a4->GetClientOrigin();
     GE2DPoint end(origin.GetX() + DAT_009197a4->GetWidth(), origin.GetY() + DAT_009197a4->GetHeight());
     bool hadPointer = false;
@@ -423,7 +423,7 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
     DAT_00919794->SetZBuffer(0, screen);
     DAT_00919794->SetZCompare(kCompareLessEqual, screen);
     DAT_00919794->SetDithering(1, screen);
-    DAT_00919794->SetAntiAliasing(DAT_00919468 ? 1 : 0, screen);
+    DAT_00919794->SetAntiAliasing(DAT_00918ea8.mValues.mUnknown5bc ? 1 : 0, screen);
     DAT_00919794->SetAlphaTesting(1, screen);
     DAT_00919794->SetAlphaTestingCompareState(kCompareGreater, screen);
     DAT_00919794->SetAlphaTestingRefValue(0.0f, screen);
@@ -450,7 +450,7 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
         VERIFY(3118, gMousePointerThread != NULL);
     }
     if (gMousePointerThread != NULL)
-        gMousePointerThread->mThread->Post(kMousePointerSetSurface, DAT_00919794->GetPrimarySurface(DAT_00919428), NULL, true);
+        gMousePointerThread->mThread->Post(kMousePointerSetSurface, DAT_00919794->GetPrimarySurface(DAT_00918ea8.mValues.mScreenID), NULL, true);
     UMSetFloatingPointPrecision(precision);
     if (UMGetFloatingPointRoundingMode() != 0)
         UMSetFloatingPointRoundingMode(0);
@@ -460,11 +460,11 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
 // refresh rate above 60 Hz, or just the first
 void FUN_0053590d(U32 width, U32 height, U32 depth, bool wantsRate)
 {
-    U32 theModeCount = DAT_00919794->GetScreen(DAT_00919428)->GetModeCount();
+    U32 theModeCount = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->GetModeCount();
     U32 rate = 0;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 theMode;
-    GEVideoMode mode = DAT_00919794->GetScreen(DAT_00919428)->GetCurrentMode();
+    GEVideoMode mode = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->GetCurrentMode();
 
     if (mode.mWidth != width || mode.mHeight != height || mode.mPixelDepth != depth) {
         if (wantsRate) {

@@ -128,6 +128,16 @@ public:
     float GetGrabScrollSpeed() const { return mValues.mGrabScrollSpeed; }
     float GetSideScrollSpeed() const { return mValues.mSideScrollSpeed; }
     U32 GetNetworkAdapter() const { return mValues.mNetworkAdapter; }
+    // (the getters' names are ours)
+    U32 GetGameBitDepth() const { return mValues.mGameBitDepth; }
+    U32 GetTextureBitDepth() const { return mValues.mTextureBitDepth; }
+    U32 GetGameWindowWidth() const { return mValues.mGameWindowWidth; }
+    U32 GetGameWindowHeight() const { return mValues.mGameWindowHeight; }
+    bool GetIsFullScreen() const { return mValues.mIsFullScreen; }
+    float GetMusicVolume() const { return mValues.mMusicVolume; }
+    U32 GetScreenID() const { return mValues.mScreenID; }
+    U32 GetBackBufferCount() const { return mValues.mUnknown524; }              // (our name)
+    float GetMaxNumberOfSounds() const { return mValues.mMaxNumberOfSounds; }
 
     URegistry mRegistry;
     Class_0052779d mValues;

@@ -28,6 +28,13 @@ public:
     S32 FUN_004d4435();                             // references the score: the first loads it
     S32 FUN_004d44f9();                             // drops a reference
 
+    // (the getters' names are ours)
+    S32 GetScore() const { return mScore; }
+    float GetInGain() const { return mField_a0; }
+    float GetHighFrequencyRatio() const { return mField_a4; }
+    float GetMix() const { return mField_a8; }
+    float GetTime() const { return mField_ac; }
+
 private:
     static S32 FUN_004d3e81(DbMusicRow &row);       // a row from Data\Music\New Music.txt instead of the table
 
