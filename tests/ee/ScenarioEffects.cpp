@@ -428,7 +428,7 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(t, "EEMiniMap::FUN_005150f2", ":v");
     Watch(t, "Class_0052198c::FUN_00521b3f", "i:v");
     Watch(0x00667a8a, "button", "_b:v");
-    Watch(0x0062f0e8, "makes", "_ppi:v");
+    Watch(t, "FUN_0062f0e8", "_ppi:v");
     Watch(t, "EESoundObject::FUN_004d4a51", ":v");
     Replace(t, "EESoundObject::FUN_00405a58", (void *)SoundOf);
     Watch(t, "EEPPlayerEventList::FUN_0055eda6", "tipib:v");
@@ -889,7 +889,7 @@ DIFFTEST(OrderOnObject, "EESMEffect::FUN_005b1f5b")
     Watch(t, "EEGroup::FUN_005f65b7", "i:u");
     Watch(t, "EEGoalQueueContainer::FUN_005f5b43", "i:v");
     Watch(0x0053bb1d, "sound", "_pp:v");
-    Watch(0x00630e07, "can heal", "_uu:b");
+    Watch(t, "FUN_00630e07", "_uu:b");
     Replace(t, "??0EEUGLoadGarrison@@QAE@PAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z", (void *)MakesGarrison);
     Replace(t, "??0EEUGLoadTransport@@QAE@PAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z", (void *)MakesLoad);
     Replace(t, "EEUGLoadContainer::FUN_00613277", (void *)LoadsMore);

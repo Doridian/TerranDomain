@@ -459,9 +459,9 @@ static void EntersState(Test &t, const char *table, const char *model)
     Watch(0x543b07, "leaves", "uu:v");
     Watch(0x543f92, "airport", "u:u");
     Watch(0x5428fb, "lands", "uui:r");
-    Watch(0x62ebee, "target", "_uiif:u");
-    Watch(0x633413, "aims", "_uULp:v");
-    Watch(0x633541, "distance", "_uuff:f");
+    Watch(t, "FUN_0062ebee", "_uiif:u");
+    Watch(t, "FUN_00633413", "_uULp:v");
+    Watch(t, "FUN_00633541", "_uuff:f");
     Replace((U32)GetProcAddress(GetModuleHandle("Low-Level Engine.dll"), "?Play@SESoundManager@@QAEKKMMM_NPAD@Z"),
             Watch("play", "ifffbp:r"));
     while (t.Case(100000)) {
@@ -723,7 +723,7 @@ DIFFTEST(CitizenStorage, "EEUCBasicCitizen::FUN_005ff597")
     t.Function(find);
     sTest = &t;
     sGoalVirtuals.Copy("EEUGGather::vftable", 40);
-    Replace(0x62fb49, Granaries);
+    Replace(t, "FUN_0062fb49", Granaries);
     Watch(0x404aee, "stores", ":b");
     Watch(t, "EEComplexUnit::FUN_005e911a", "pi:b");
     Watch(t, "EEComplexUnit::FUN_00489d06", "u:d");
@@ -902,7 +902,7 @@ DIFFTEST(BuildingTiles, "EEUCBuilding::FUN_00620a1c")
     sTest = &t;
     Watch(t, "EEUCBuilding::FUN_00600e64", "ii:r");
     Watch(t, "EEUnitClass::FUN_00620a1c", "upib:v");
-    Watch(0x630c57, "around", "_iiiiipb:v");
+    Watch(t, "FUN_00630c57", "_iiiiipb:v");
     while (t.Case(20000)) {
         MakeWorld(t);
         std::vector<U2DPoint<S32> > tiles;
@@ -1033,7 +1033,7 @@ DIFFTEST(NavalTransportLands, "EEUCNavalTransport::FUN_00608e52")
     t.Function(land);
     sTest = &t;
     Replace(0x63379d, WayTiles);
-    Watch(0x629759, "in the way", "_pipbp:b");
+    Watch(t, "FUN_00629759", "_pipbp:b");
     Watch(t, "EEUCTransport::FUN_00609869", "utttbT:v");
     Watch(t, "EEUCTransport::FUN_00609523", "uttT:v");
     Watch(t, "EEUCTransport::FUN_006092f3", "uuttt:b");

@@ -149,7 +149,6 @@ DIFFTEST(AntiaircraftReaches, "EECPBuildManager::FUN_00465185")
     sTest = &t;
     Replace(0x46d1dd, AntiaircraftGun);
     Replace(t, "EECPCivilizationManager::FUN_0046d1dd", AntiaircraftGun);
-    Replace(0x6363cd, FindUnits);
     Replace(t, "FUN_006363cd", FindUnits);
     sComputer.Clear();          // the other side has been here
     sManager->mPlayer = sComputer;

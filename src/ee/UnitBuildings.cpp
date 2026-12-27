@@ -115,9 +115,9 @@ void FUN_00629859(EEActiveGroup *group, std::vector<EEUnit *> &parts)
             else if (i == unitCount - 1)
                 part = old - 1;
             else if (partCounts[i] % 2 == 0)
-                part = old - partCounts[i];
-            else
                 part = partCounts[i] + old;
+            else
+                part = old - partCounts[i];
             if (part < 0)
                 part += partCount;
             if (part >= partCount)

@@ -164,10 +164,10 @@ static void ReplaceOrders(Test &t)
     Replace(t, "EEComplexUnit::FUN_005f05bd", GiveGoal);
     Replace(t, "EEComplexUnit::FUN_005efcf0", SetState);
     Replace(t, "EEUCBasicCitizen::FUN_0061ad41", StartState);     // slot 74 of a citizen
-    Replace(0x00636262, UnitsAround);
+    Replace(t, "FUN_00636262", UnitsAround);
     Replace(t, "EEComplexUnit::FUN_005e911a", CanBring);
     Replace(t, "EEWorld::FUN_0052e5f7", CountGatherers);
-    Replace(0x0062f4d3, Bring);
+    Replace(t, "FUN_0062f4d3", Bring);
     Replace(t, "EETechTreeEpoch::FUN_005bdfc1", NoNode);
     Replace(t, "EEComplexUnit::FUN_005f007a", LookAt);
 }
@@ -372,8 +372,8 @@ DIFFTEST(GatherRoom, "EEUGGather::FUN_00610e56")
     static DbWorldRow sRows[30];
     t.Function(hasRoom);
     ReplaceOrders(t);
-    Replace(0x00630c3b, Sides);
-    Replace(0x00631425, Corners);
+    Replace(t, "FUN_00630c3b", Sides);
+    Replace(t, "FUN_00631425", Corners);
     Replace(t, "EEComplexUnit::FUN_006167c7", CanStandWith);      // through the units' original table
     while (t.Case(10000)) {
         MakeGather(t);
@@ -660,7 +660,7 @@ DIFFTEST(GatherTick, "EEUGGather::FUN_0060d7a5")
     Replace(t, "EEUnit::FUN_0061624b", Get);
     Replace(t, "EEUnit::FUN_00617841", Turn);
     Replace(t, "EEComplexUnit::FUN_005f0224", LookAt);
-    Replace(0x00636c96, KindOf);
+    Replace(t, "FUN_00636c96", KindOf);
     U32 *table;
     t.Find("EEGameVariant::DAT_008cf528", table);
     table[1] = (U32)variants;

@@ -184,7 +184,7 @@ DIFFTEST(ClassFarms, "EEUnitClass::FUN_0061efd9")
     void (EEUnitClass::*make)(EEUnit *, EEPlayer *);
     t.Function(make);
     sTest = &t;
-    Replace(0x62e940, IsFree);
+    Replace(t, "FUN_0062e940", IsFree);
     EEUnitClass **classes;
     t.Find("EEUnitClass::DAT_009418a0", classes);
     sClassVirtuals[0x30 / 4] = (U32)MakeFarm;
@@ -424,7 +424,7 @@ DIFFTEST(ClassCloaks, "EEUnitClass::FUN_006240d8")
     t.Function(cloak);
     sTest = &t;
     Replace(t, "FUN_00635f39", (void *)FindNear);
-    Replace(0x631a70, IsHiddenFrom);
+    Replace(t, "FUN_00631a70", IsHiddenFrom);
     Replace(t, "EEComplexUnit::FUN_005ec271", HasEffect);
     Replace(t, "EEUnitAreaEffectList::FUN_00664ea1", ApplyEffect);
     Replace(t, "EEMiniMap::FUN_00515d68", NoteMoved);
@@ -595,9 +595,9 @@ DIFFTEST(ClassGoesRound, "EEUnitClass::FUN_006225e7")
     Replace(t, "EEComplexUnit::FUN_0054a55b", NoteVelocity);
     Replace(t, "EEComplexUnit::FUN_0060a86b", HowFarSquared);
     Replace(0x630013, NearerTarget);
-    Replace(0x633541, HowFar);
+    Replace(t, "FUN_00633541", HowFar);
     Replace(0x62c7c8, CanStand);
-    Replace(0x637c09, IsBlocked);
+    Replace(t, "FUN_00637c09", IsBlocked);
     Replace(0x63305a, TilesOf);
     Replace(0x63379d, TilesBetween);
     Replace(t, "EEPathManager::FUN_004a1e11", FindPath);
@@ -695,7 +695,7 @@ DIFFTEST(ClassHits, "EEUnitClass::FUN_0061f6a4")
     t.Function(find);
     sTest = &t;
     Replace(*(U32 *)0x8243e8, DoesHit);         // the imported GEPhysicalModel::Intersects
-    Replace(0x631a09, IsTargetable);
+    Replace(t, "EEUUGetIsUnitClassTargetable", IsTargetable);
     Replace(0x4a7618, IsInThatSet);
     while (t.Case(40000)) {
         S32 i;
@@ -790,11 +790,11 @@ DIFFTEST(ClassHelps, "EEUnitClass::FUN_00623450")
     Replace(t, "EEComplexUnit::FUN_005e8651", NoteCall);
     Replace(t, "EEComplexUnit::FUN_005ec9bb", Rarely);
     Replace(t, "EEUnitClass::FUN_00622017", ActionOf);
-    Replace(0x631b64, OneOf3);
+    Replace(t, "FUN_00631b64", OneOf3);
     Replace(t, "FUN_00635f39", (void *)FindNear);
     Replace(0x4d6b5b, Mostly);
     Replace(t, "EEComplexUnit::FUN_004c02a3", Mostly);
-    Replace(0x62d696, HasPlace);
+    Replace(t, "FUN_0062d696", HasPlace);
     while (t.Case(40000)) {
         S32 i;
         MakeWorld(t);

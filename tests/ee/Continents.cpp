@@ -209,7 +209,7 @@ DIFFTEST(AnyContinent, "EEAIContinentManager::FUN_00426168")
     EEAIContinent *(EEAIContinentManager::*find)(unsigned char, URandom &);
     t.Function(find);
     SetUp(t);
-    Replace(0x0063323f, (void *)AnyNumber);
+    Replace(t, "FUN_0063323f", (void *)AnyNumber);
     while (t.Case(50000)) {
         MakeContinents(t);
         t.Put(NumberOf((DAT_00917bc8.*find)((unsigned char)t.Random(0, 4), sPhysics->mRandom)));
