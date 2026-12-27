@@ -156,7 +156,7 @@
 00501c29	EERenderObject::FUN_00501c29	tested	inlining: the original has the colour's operator= inline where ours calls the low-level engine's; and size() once more, for its value to be thrown away
 00501dff	EERenderObject::FUN_00501dff	tested	inlining: the original calls GETransformation::SetPosition, ours has it inline, and with it other registers and a smaller frame
 00502224	EERenderObject::FUN_00502224	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the player's upgrade, ours has them inline, and with it other registers and a smaller frame; two floats are copied through the FPU in the original
-00502622	EERenderObject::FUN_00502622	read	scheduling: the original loads the player from the stack before it jumps on whether the editor is on, ours after; otherwise the same instructions. Run by every game that draws
+00502622	EERenderObject::FUN_00502622	emulated	scheduling: the original loads the player from the stack before it jumps on whether the editor is on, ours after; otherwise the same instructions. Run by every game that draws
 00503b83	EERenderObject::FUN_00503b83	read	registers: the original keeps the tile on the stack and the address of the units' entries in a register, ours the other way round; and two equal ends of branches are joined at another one. Run by every game that draws
 00503a7f	EERenderObject::FUN_00503a7f	tested	inlining: the original calls vector_iterator's operator+ for the screen's viewport, ours has it inline, and with it less stack. Run by every game that draws
 00506333	RenderLists::RenderLists	tested	inlining: the original calls the constructor of map's base for each of the six maps, ours has it inline; the same fields

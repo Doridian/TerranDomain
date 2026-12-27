@@ -198,8 +198,7 @@ It moves by real time, whatever thread calls it, so a port can call it once a fr
 ## What a new renderer has to reproduce
 
 The order of a frame matters, as most of it is blended or drawn without the z-buffer. All of
-this is decompiled but three functions of `EEROUnits`, which have only been read: the building
-being placed (`0050a4a1`), the names (`0050bd9d`) and how the textures and bars are made (`0050c1a2`).
+this is decompiled, but for the effects themselves (below, "What is left").
 
 **Making the lists**, once per tick (`009128cc`), however many frames are drawn from it:
 
@@ -266,6 +265,12 @@ both axes. They are drawn like the sky but always in perspective, even when the 
 the radius for units, without the 0.3 for trees and aircraft. The ring of morale
 is eight triangles, as many in green as the effect is strong, the others light blue.
 
+**A building being placed** (`0050a4a1`) is the building, see-through, on a grid of its tiles: dotted
+lines over the ground, whose dots move with the water's waves. Around the tiles that can't be built on
+are lines in another colour, only where such a tile meets one that is free. Both are in
+front of everything (a depth range of 0 to 0), at the heights that the pass over the tiles copied.
+If the place is no good, the model is red: by fog, as a tint is.
+
 **Status bars** (`0050bc0b`, `00509fdd`) are in pixels: 24/1024 of the window's width (24 at least) and
 2/768 of its height (2 at least), the rows 5/768 apart. The place is the graphic's own point over the
 unit, on the screen, rounded down to a whole pixel. A bar goes from its colour to bright grey at three
@@ -273,8 +278,32 @@ quarters of its length, and back; the lost part is a second such bar in the othe
 green over red, one row for each unit in a transport; power is blue over white. They are shown for
 what is selected and what is under the mouse.
 
-**Names** (`0050bd9d`, read) are Tahoma 9, 12 from 1280 pixels of width on and 16 from 1600 on, and are
+**Names** (`0050bd9d`) are Tahoma 9, 12 from 1280 pixels of width on and 16 from 1600 on, and are
 cut off where the interface begins.
+
+**Effects** (`EEEffect`, `EEEffect2D`, `EEEffect3D`) aren't among the lists: `EEEffectManager` has them all,
+runs each once per tick (`004fc94e`), and each says whether the camera sees it (its virtual `004f8512`).
+
+- A *flat* effect is a number of pictures, each a square with a place, a size, a turn, a colour, an
+  opacity and a frame. All frames of all flat effects are on one texture (`004f83a7`). Where they are comes from the model of its unit: one at each point of the model
+  that is named for that kind of effect, or one at the unit.
+- The pictures go into two batches of up to 512 (`004f9569`, `004f9658`), drawn when a batch is full and
+  after each list. One adds to the picture (one, one), without fog: each colour is made darker by the
+  share of the fog at its depth instead. The other is blended by its alpha, with fog. At the end of a list the blended
+  ones come first. Both test the depth and don't write it, show both sides, take the
+  points' colours as they are, and the alpha test's reference is the lowest of the pictures in them.
+- A *solid* effect has a matrix, and a model of its own class's.
+- An effect belongs to a tile, and is seen when the player sees that. One that is on his side only
+  (`mIsForPlayer`), such as his marks, no other player sees.
+- A damaged unit (`EEEDamagedEffect`, `004f8048`) has the more fires the less is left of it, up to one for each
+  point of its model that is named for them. They are effects of their own.
+- The marks for orders (`EEGraphicalGoal`) are effects, too: a line from each place to the next, and a flag of
+  one of five kinds at the place, 0.02 over the ground. They are found anew each tick from
+  the orders of what the player has selected (`004fcdf9`), with those that haven't come back from
+  the server yet.
+
+Shaders can replace all of it but the numbers: a port can draw both batches in one, with
+premultiplied alpha, sorted by distance, and needn't stop at 512.
 
 **Under the mouse** (`EEUnitPicker`, `0050ec37`). A new renderer needs the same answer, or orders go
 to other units. The picker has its own copy of the units that were listed, with their models:
@@ -360,18 +389,30 @@ What follows from it:
 - **New models.** An entry refers to an `EEGraphicObject` and a `GEModel`; the
   maps by texture assume one texture for each model's material.
 
+- **A window of any size.** Nothing keeps the size but `009193fc` and `009193f8`, and what is made from them
+  once: the surfaces, the bars (`0050c1a2`), the fonts of the names (three steps, at 1280 and 1600), the
+  interface's layout and the picker's 17 %. The camera takes its rectangle each frame. So
+  a change of the window has to make those again, between two frames, and with the graphics thread's
+  lock held. Sizes in pixels should go by the window's height alone. The menus stay
+  1024x768, scaled.
+- **A browser** has no thread that may block on another: a frame there is a tick if it's time,
+  then the drawing, in one callback. The copies in the lists make that possible, as drawing never
+  waits for the world. WebGL 2 has all that is listed above, but no fixed pipeline: fog, alpha test, the
+  player's colour and the tint are a shader's work, for desktops too, so one renderer will do.
+  Reading back (screenshots, the picture of the map) has to go through a target of its own.
+
 ## What is left
 
 What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`,
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
-its choice of what is drawn with all the lists, screenshots, and the
-render objects, but for three functions of `EEROUnits`, and what is under the mouse. The rest, in
+its choice of what is drawn with all the lists, screenshots, the
+render objects, loading of an `EEGraphicObject`, what is under the mouse, and of the effects the
+bases, `EEEDamagedEffect`, the marks for orders and `EEEffectManager` but for what makes effects. The rest, in
 parts of about 40 KB, has been read only as far as this page says:
 
 | Part | Range | KB | What |
 | --- | --- | --- | --- |
-| 1 | `0050a4a1`, `0050bd9d`, `0050c1a2`, `004d29bc`-`004d3715` | 13 | of `EEROUnits` the building being placed, the names, and the making of textures and models (6 KB), and loading of an `EEGraphicObject`'s models. The place to mix two ticks for smoother movement is `00502622` |
-| 2 | `004f7e3a`-`004fec18` | 25 | the effects' bases, `EEEffectManager`, `EEGraphicalGoal*`. Before the effects themselves |
+| 2 | `004fae07`-`004fbdba`, `004fbf64` | 6 | what makes effects in `EEEffectManager`, and its `Load`: after the effects, whose constructors they need |
 | 3 | `004d8391`-`004e1bc7` | 38 | the flat effects |
 | 4 | `004e1bc7`-`004ec4f0` | 45 | the solid ones, first half |
 | 5 | `004ec4f0`-`004f7e3a` | 46 | second half. `004f494b` alone is 8 KB |
