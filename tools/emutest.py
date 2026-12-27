@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Our equivalents run against the original's functions in an emulator (make emutest).
 
-  tools/emutest.py [ADDRESS...]   the inputs kept in tests/<module>/emulated.tsv
+  tools/emutest.py [ADDRESS...]   the inputs kept in tests/<module>/emulated/
                                   ($TD_MODULE), all or for these functions: both
                                   have to do the same with each
   --search SECONDS                looks for inputs instead: for that long, for each
@@ -10,6 +10,8 @@
   --prove                         changes our machine code, one instruction at a
                                   time, and counts the changes that an input notices
   --keep                          with --search: keeps the inputs that notice them
+  --tidy                          only writes the kept inputs anew: each in its file, and none
+                                  of functions that aren't `emulated` in equiv.tsv
   -v                              what differs with the input, what lives, and
                                   which branches were never taken
 
@@ -1596,14 +1598,20 @@ def spelled(given: dict) -> str:
     return " ".join(":".join([k[0], *(f"{n:x}" for n in k[1:])]) + f"={v:x}" for k, v in given.items())
 
 
-def inputs_path() -> Path:
+def inputs_path(address: int) -> Path:
+    """A file for each 64 KB of the module, so that none gets too large and two people's rarely conflict."""
+    return ROOT / "tests" / MOD.name / "emulated" / f"{address >> 16:04x}.tsv"
+
+
+def old_inputs_path() -> Path:
+    """All in one, as it was until 2026-12-26: a branch from before has rows there (--tidy)."""
     return ROOT / "tests" / MOD.name / "emulated.tsv"
 
 
-def load_inputs() -> dict[int, list[Input]]:
+def read_inputs(path: Path) -> dict[int, list[Input]]:
     out: dict[int, list[Input]] = {}
-    if inputs_path().exists():
-        for line in inputs_path().read_text().splitlines():
+    if path.exists():
+        for line in path.read_text().splitlines():
             if line and not line.startswith("#"):
                 address, seed, *given = line.split("\t")
                 keys: dict[tuple, int] = {}
@@ -1615,14 +1623,44 @@ def load_inputs() -> dict[int, list[Input]]:
     return out
 
 
-def save_inputs(inputs: dict[int, list[Input]]) -> None:
+def load_inputs() -> dict[int, list[Input]]:
+    out: dict[int, list[Input]] = {}
+    for path in [*sorted(inputs_path(0).parent.glob("*.tsv")), old_inputs_path()]:
+        out |= read_inputs(path)
+    return out
+
+
+def save_inputs(path: Path, inputs: dict[int, list[Input]]) -> None:
+    if not inputs:
+        path.unlink(missing_ok=True)
+        return
     lines = [f"{a:08x}\t{seed}\t{spelled(given)}" for a, rows in sorted(inputs.items()) for seed, given in rows]
-    inputs_path().write_text(INPUTS_HEADER + "".join(line.rstrip() + "\n" for line in lines))
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(INPUTS_HEADER + "".join(line.rstrip() + "\n" for line in lines))
+
+
+def keep(address: int, rows: list[Input]) -> None:
+    """Into its file, as that is now: another run may have written there meanwhile."""
+    path = inputs_path(address)
+    save_inputs(path, read_inputs(path) | {address: rows})
+
+
+def tidy(known: dict[int, match.Equivalent]) -> None:
+    """The rows of `emulated` functions, each in its file; the old file goes."""
+    files: dict[Path, dict[int, list[Input]]] = {p: {} for p in inputs_path(0).parent.glob("*.tsv")}
+    for a, rows in load_inputs().items():
+        if a in known and known[a].sure == "emulated":
+            files.setdefault(inputs_path(a), {})[a] = rows
+        else:
+            print(f"emutest: {a:08x} isn't `emulated` in equiv.tsv: its inputs go")
+    for path, inputs in files.items():
+        save_inputs(path, inputs)
+    old_inputs_path().unlink(missing_ok=True)
 
 
 INPUTS_HEADER = """\
-# What tools/emutest.py runs the `emulated` functions of config/{0}/equiv.tsv on. It writes this
-# file itself (--search SECONDS --keep).
+# What tools/emutest.py runs the `emulated` functions of config/{0}/equiv.tsv on. It writes these
+# files itself (--search SECONDS --keep).
 # Columns: address	seed	what isn't as the seed has it
 # mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
 # it leaves where it was given a place on the stack
@@ -1782,12 +1820,16 @@ def main() -> int:
     ap.add_argument("--search", type=float, default=0, metavar="SECONDS")
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--prove", action="store_true")
+    ap.add_argument("--tidy", action="store_true")
     ap.add_argument("--seed", type=int, default=1, help="of the search: another finds other inputs")
     ap.add_argument("--most", type=int, default=6, help="of the differences, to say")
-    ap.add_argument("-j", "--jobs", type=int, default=2)
+    ap.add_argument("-j", "--jobs", type=int, default=min(match.JOBS, 8))
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     known = match.equivalents(MOD.config / "equiv.tsv")
+    if args.tidy:
+        tidy(known)
+        return 0
     inputs = load_inputs()
     which = [int(a, 16) for a in args.addresses] or \
         ([a for a, e in known.items() if e.sure == "read"] if args.search else sorted(inputs))
@@ -1797,7 +1839,7 @@ def main() -> int:
             sure = known[a].sure if a in known else "not"
             if (sure == "emulated") != (a in inputs):
                 ok = False
-                print(f"emutest: {a:08x} is `{sure}` in equiv.tsv, but emulated.tsv has {len(inputs.get(a, ()))} inputs for it")
+                print(f"emutest: {a:08x} is `{sure}` in equiv.tsv, but tests/{MOD.name}/emulated/ has {len(inputs.get(a, ()))} inputs for it")
     WORLD = World()
     job = Job(known, inputs, args.search, args.seed, args.prove, args.keep, args.most, args.verbose)
     agreeing = 0
@@ -1808,8 +1850,7 @@ def main() -> int:
             ok &= agrees
             agreeing += agrees
             if args.keep and needed:
-                inputs[a] = needed
-                save_inputs(inputs)
+                keep(a, needed)
     if not args.addresses:
         print(f"emutest: {MOD.name}: {agreeing} of {len(which)} functions agree")
     return 0 if ok else 1

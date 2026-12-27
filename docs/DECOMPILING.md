@@ -346,7 +346,7 @@ starts from random ones and changes the numbers that decide the branches not tak
 Whatever differs is printed with its input, and either ours is wrong or the tool has
 the world wrong: look at both functions there. `tools/emutest.py ADDRESS --search 30
 --keep` changes our code as `PROVE=1` does for a test, and keeps in
-`tests/ee/emulated.tsv` the inputs it takes to notice all that any input noticed. Those
+`tests/ee/emulated/` the inputs it takes to notice all that any input noticed. Those
 are what `make emutest` runs, and the function is `emulated` in `equiv.tsv`.
 
 What it can't say: whether both are right about what a called function changes in

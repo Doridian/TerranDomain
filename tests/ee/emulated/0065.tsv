@@ -1,0 +1,18 @@
+# What tools/emutest.py runs the `emulated` functions of config/ee/equiv.tsv on. It writes these
+# files itself (--search SECONDS --keep).
+# Columns: address	seed	what isn't as the seed has it
+# mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
+# it leaves where it was given a place on the stack
+0065c75d	288545018	mem:50000000=3c25c000 mem:91984c=50000000 ret:5=0 mem:917bb8=449e630b
+0065c75d	288545018	mem:50000000=3c25c000 mem:91984c=0 ret:5=428fa1b2 ret:9=338cd000 mem:917998=db8ae006 mem:917bb8=3644a400 mem:919420=0 mem:918bec=50000004
+0065c75d	1510501534	mem:91984c=50000000 mem:3936e100=39482100 mem:50000000=3f7bc000 ret:9=47679bc2 mem:917998=b399b901
+0065c75d	1422802691
+0065c75d	1510501534	mem:91984c=3d9d3100 mem:50000000=31c4f100 mem:50000335=fb4dba00 mem:917bb8=405a6e3b ret:1e=1 ret:5=4fffffff
+0065f6cd	288545018	mem:9197a0=3c25c000 mem:9183cc=5 mem:918a4c=2 mem:919774=3ffe5000 mem:918e28=0 mem:919788=4 mem:9193fc=bf9f10dd ret:26=0 mem:9183b8=f81c1e75 mem:918374=f1de8c5d ret:1d=0 mem:918384=3328c000
+0065f6cd	288545018	mem:9197a0=3c25c000 mem:9183cc=5 mem:918a4c=2 mem:919774=3ffe5000 mem:918e28=0 mem:919788=4 mem:9193fc=bf9f10dd ret:26=0 mem:9183b8=f81c1e75 mem:918374=f1de8c5d ret:1d=0 mem:918384=3328c000 mem:9183bc=7 mem:918378=3be1d000 ret:10=3f0a9400 mem:3be1d9b4=32914100 mem:32914100=3c460100
+0065f6cd	288545018	mem:9197a0=3c25c000 mem:9183cc=5 mem:918a4c=2 mem:919774=3ffe5000 mem:918e28=0 mem:919788=4 mem:9193fc=bf9f10dd ret:26=0 mem:9183b8=f81c1e75 mem:918374=0 ret:1d=0 mem:918384=3328c000
+0065f6cd	288545018	mem:9197a0=3c25c000 ret:15=1010101 mem:9183a0=3bfb8000 mem:9183cc=1c mem:91839c=31d0f000 mem:918388=38418000 mem:38418000=327c3000
+0065f6cd	288545018	mem:9197a0=3c25c000 mem:9183cc=10 mem:9186f0=1010101 mem:9187ec=0
+0065f6cd	288545018	mem:9197a0=3c25c000 ret:15=1010101 mem:3c25c130=0 mem:9183cc=11
+0065f6cd	288545018	mem:9197a0=3c25c000 mem:9183cc=0 mem:918a4c=2
+0065f6cd	261700922	mem:919774=30486000

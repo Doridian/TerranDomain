@@ -1,0 +1,7 @@
+# What tools/emutest.py runs the `emulated` functions of config/ee/equiv.tsv on. It writes these
+# files itself (--search SECONDS --keep).
+# Columns: address	seed	what isn't as the seed has it
+# mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
+# it leaves where it was given a place on the stack
+0047bc46	1864183514	arg:0=31cb9000 arg:1=3d08a000 out:2:0=3b
+0047bc46	288545018	mem:32b1f400=3c25c000

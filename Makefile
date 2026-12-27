@@ -94,7 +94,7 @@ difftest:
 	$(PY) tools/difftest.py $(NAME) $(if $(PROVE),--prove) $(if $(V),-v)
 
 # our equivalents run against the original's in an emulator, on memory that is made up (docs/DECOMPILING.md):
-# the inputs in tests/<module>/emulated.tsv, or SEARCH=30 seconds for new ones; PROVE, NAME (addresses), V as above
+# the inputs in tests/<module>/emulated/, or SEARCH=30 seconds for new ones; PROVE, NAME (addresses), V as above
 emutest:
 	$(PY) tools/emutest.py $(NAME) $(if $(SEARCH),--search $(SEARCH)) $(if $(PROVE),--prove) $(if $(V),-v)
 
