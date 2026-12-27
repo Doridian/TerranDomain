@@ -66,6 +66,7 @@ class DX7_API DX7Rasterizer : public GERasterizer {
     };
 
     ASSERT_SIZE(Device, 0x74);
+    friend struct DeviceVectorInstances;                // ours, in the file of that name
 
 public:
     DX7Rasterizer(const UString &name);

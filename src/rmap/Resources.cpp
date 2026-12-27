@@ -6,7 +6,7 @@
 #include "Rounding.h"
 #include "Tiles.h"
 
-static std::vector<U32> gNeutralOrder;  // indices of areas
+static std::vector<S32> gNeutralOrder;  // indices of areas
 static U32 gNeutral;                    // the next in it, goes on past its end
 
 bool FUN_10013fbd(const RandomMap &map, U32 x, U32 y)
@@ -534,10 +534,10 @@ void FUN_1001568e(RandomMap &map, PlacedPoints &placed)
 
 void FUN_10015a2c(RandomMap &map)
 {
-    std::vector<U32> inner;
-    std::vector<U32> outer;
+    std::vector<S32> inner;
+    std::vector<S32> outer;
     U32 count = map.areas.size();
-    U32 i;
+    S32 i;
     U32 next;
     bool isOuterNext;
 

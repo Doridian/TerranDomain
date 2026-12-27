@@ -1,0 +1,34 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+100012c6	func	?Clear@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE_NXZ	of the functions that nothing had named, ours fits here only; the same code as ?Clear@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAE_NXZ, ?Clear@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAE_NXZ, which the linker folds
+10001323	func	??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODVertex@@@@@@QAEPAXI@Z	of the functions that nothing had named, ours fits here only; the same code as ??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODPolygon@@@@@@QAEPAXI@Z, ??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODMetaVertex@@@@@@QAEPAXI@Z, which the linker folds
+10001392	func	?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QBEKXZ	of the functions that nothing had named, ours fits here only; the same code as ?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QBEKXZ, which the linker folds
+10001455	func	?Clear@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NXZ	of the functions that nothing had named, ours fits here only
+100014b9	func	??1?$UMemoryPoolChunk@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+100014d4	func	??_E?$UListNode@VU2DSparseArrayPointContainerNode@@@@QAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10001506	func	??0?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+10001540	func	??0?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+1000157a	func	??0?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+100015b4	func	??0?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+10001784	func	??_EDX7StdColorVertexArray@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10001858	func	??_EDX7Rasterizer@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10001a39	func	??_EDX7Screen@@EAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10001bd7	func	??_EDX7Surface@@MAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10002399	func	??_EDX7Movie@@EAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10002ade	func	??_EDX7PolygonArray@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10003ac0	func	??_EDX7StandardVertexArray@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10004a8e	func	?what@exception@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+10004a92	func	?_Raise@exception@std@@QBEXXZ	of the functions that nothing had named, ours fits here only
+10004ab5	func	??_Gexception@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10004ad2	func	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	of the functions that nothing had named, ours fits here only
+10004b19	func	?what@logic_error@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+10004b26	func	??_Glogic_error@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only; the same code as ??_Glength_error@std@@UAEPAXI@Z, which the linker folds
+10004b54	func	?_Doraise@logic_error@std@@MBEXXZ	of the functions that nothing had named, ours fits here only
+10004bff	func	?Construct@std@@YAXPAUTransformStack@GERasterizer@@ABU23@@Z	of the functions that nothing had named, ours fits here only
+10008969	func	??1?$pair@VGEColor@@VGEVector@@@std@@QAE@XZ	of the functions that nothing had named, ours fits here only; the same code as ?_Doraise@exception@std@@MBEXXZ, which the linker folds
+10008a25	func	?Construct@std@@YAXPAU?$pair@VGEColor@@VGEVector@@@1@ABU21@@Z	of the functions that nothing had named, ours fits here only
+10008a4f	func	??4?$pair@VGEColor@@VGEVector@@@std@@QAEAAU01@ABU01@@Z	of the functions that nothing had named, ours fits here only
+1000bf85	func	?Construct@std@@YAXPAPAVDX7Screen@@ABQAV2@@Z	of the functions that nothing had named, ours fits here only; the same code as ?Construct@std@@YAXPAPAVGESurface@@ABQAV2@@Z, which the linker folds
+1000c32d	func	??_GUString@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+1000d7b7	func	?Construct@std@@YAXPAUGEVideoMode@@ABU2@@Z	of the functions that nothing had named, ours fits here only

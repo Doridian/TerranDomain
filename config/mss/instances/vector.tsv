@@ -1,0 +1,18 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+10001b8f	func	?clear@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@QAEXXZ	the instance that 10001466 calls
+10001bb3	func	?begin@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@QAE?AV?$vector_iterator@UChannel@@PAU1@AAU1@@2@XZ	the instance that 10001b8f calls
+10001bbf	func	?resize@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@QAEXIUChannel@@@Z	the instance that 1000135e calls
+10001c49	func	?end@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@QAE?AV?$vector_iterator@UChannel@@PAU1@AAU1@@2@XZ	the instance that 10001bbf calls
+10001c55	func	?erase@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@QAE?AV?$vector_iterator@UChannel@@PAU1@AAU1@@2@V32@0@Z	the instance that 10001b8f calls
+10001c8e	func	?Buy@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@AAE_NI@Z	of the functions that nothing had named, ours fits here only
+10001cec	func	??H?$vector_iterator@UChannel@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 10001bbf calls
+10001cfe	func	?insert@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@QAEXV?$vector_iterator@UChannel@@PAU1@AAU1@@2@IABUChannel@@@Z	the instance that 10001bbf calls
+10001f57	func	??0?$vector_iterator@UChannel@@PAU1@AAU1@@std@@QAE@ABV01@@Z	the instance that 10001c55 calls
+10001f64	func	?Xlen@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@ABEXXZ	the instance that 10001cfe calls
+100020a5	func	??G?$vector_iterator@UChannel@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 10001cfe calls
+100020b9	func	?copy@std@@YAPAUChannel@@V?$vector_iterator@UChannel@@PAU1@AAU1@@1@0PAU2@@Z	the instance that 10001c55 calls
+100020de	func	?Copy@?$vector@UChannel@@V?$allocator@UChannel@@@std@@@std@@AAEPAUChannel@@V?$vector_iterator@UChannel@@PAU1@AAU1@@2@0PAU3@@Z	the instance that 10001cfe calls
+10002109	func	?fill@std@@YAXV?$vector_iterator@UChannel@@PAU1@AAU1@@1@0ABUChannel@@@Z	the instance that 10001cfe calls
+1000212b	func	?copy_backward@std@@YA?AV?$vector_iterator@UChannel@@PAU1@AAU1@@1@V21@00@Z	the instance that 10001cfe calls

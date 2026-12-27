@@ -266,6 +266,12 @@ def names_in(text: str) -> list[str]:
     return out
 
 
+def alike(evidence: str) -> list[str]:
+    """The other names of a function's code, by symbols.tsv."""
+    m = re.search(r"the same code as (.+), which the linker folds", evidence)
+    return names_in(m[1]) if m else []
+
+
 class Exe:
     def __init__(self) -> None:
         import pefile
@@ -291,8 +297,7 @@ class Exe:
                 self.names[int(c[0], 16)] = f"{overrides.spelled(c[1])}::vftable"
         for s in symbols.load():
             self.names[s.address] = self.given[s.address] = s.name
-            if m := re.search(r"the same code as (.+), which the linker folds", s.evidence):
-                self.folded.update((n, s.name) for n in names_in(m.group(1)))
+            self.folded.update((n, s.name) for n in alike(s.evidence))
         img = exports.Image(modules.current())
         # the exports by their full (mangled) names, overloads apart. Folding
         # gives one address many: each names it as well as the others

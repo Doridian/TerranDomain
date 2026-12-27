@@ -5,6 +5,13 @@
 #include "../common/RandomMap.h"
 #include "Points.h"
 
+// where a member of a team is on the ring
+struct RingPosition {
+    float distance;
+    float angle;
+    U32 member;
+};
+
 S32 FUN_10002173(RandomMap &map, float riverWidth);     // GenerateNeutralPositions
 S32 FUN_10002438(RandomMap &map);                       // GeneratePlayerPositions
 // Shares the points out to the teams, so that the members are near each other.

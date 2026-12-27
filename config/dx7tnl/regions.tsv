@@ -1,4 +1,38 @@
 # DX7HRTnLDisplay.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	1000f5b9	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10001000	1000115e	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000115e	100011bb	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+100011bb	100012a4	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100012a4	100012c6	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+100012c6	100012eb	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100012eb	10001335	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10001335	1000135a	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000135a	1000140e	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+1000140e	10001433	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10001433	100015ee	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+100015ee	1000174c	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000174c	10001ca3	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10001ca3	10001d05	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10001d05	100020ea	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+100020ea	100022a0	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100022a0	10002ab2	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10002ab2	10002b0a	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10002b0a	10002cb1	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10002cb1	10002e0f	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10002e0f	10003957	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10003957	10003b0d	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10003b0d	10004ca9	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10004ca9	10004e5f	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10004e5f	10008b14	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+10008b14	10008cca	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10008cca	1000bf9d	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+1000bf9d	1000c19c	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000c19c	1000d852	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+1000d852	1000d8aa	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000d8aa	1000de04	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+1000de04	1000df62	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000df62	1000eecb	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+1000eecb	1000f081	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000f081	1000f561	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+1000f561	1000f5b9	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
 1000f5b9	1000f84c	crt	MSVCRT.LIB's objects and the import thunks, the same as dx7's from 1000ee9e on

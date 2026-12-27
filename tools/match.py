@@ -41,12 +41,14 @@ import audit  # noqa: E402
 import compiled  # noqa: E402
 import fcompare  # noqa: E402
 import modules  # noqa: E402
+import symbols  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD", "/GR", "/D_MBCS", r"/I..\dinkum"]     # docs/DECOMPILING.md
 JOBS = int(os.environ.get("TD_JOBS") or 2)          # compilers at a time
-DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"], "dx7": ["/DDINKUM_INLINE_DEEPER"],
-           "dx7tnl": ["/DDINKUM_INLINE_DEEPER", "/DDX7_TNL"]}
+DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER", "/DDINKUM_COPY_CALLED"], "dx7": ["/DDINKUM_INLINE_DEEPER", "/DDINKUM_COPY_CALLED"],
+           "dx7tnl": ["/DDINKUM_INLINE_DEEPER", "/DDINKUM_COPY_CALLED", "/DDX7_TNL"],
+           "tcp": ["/DDINKUM_MADE_IN_PLACE"], "mss": ["/DDINKUM_MADE_IN_PLACE"]}
 
 
 # how sure an equivalent is: only by reading the two; or both were run with the
@@ -162,6 +164,11 @@ def main() -> int:
     matched: set[int] = set()
     equivalent: set[int] = set()
     scalar: dict[int, str] = {}
+    others: list[tuple[int, str]] = []          # copies that don't match
+    rows = audit.Table(audit.table(mod.config / "helpers.tsv"))
+    named: dict[int, list[str]] = {}
+    for s in symbols.load():
+        named.setdefault(s.address, []).extend([s.name, *fcompare.alike(s.evidence)])
     copies = 0
     bad = 0
 
@@ -197,6 +204,8 @@ def main() -> int:
                 print(f"{line}   (equivalent, {known[addr].sure}: equiv.tsv)")
             elif status.endswith("%") and m.group(3).endswith("`scalar deleting dtor'"):
                 scalar[addr] = line
+            elif status.endswith("%") and any(rows.find(n, addr) for n in named.get(addr, [])):
+                others.append((addr, line))
             else:
                 bad += 1
                 print(f"{line}   <- " + ("matches: take it out of equiv.tsv" if status == "match" else "should match"))
@@ -207,7 +216,15 @@ def main() -> int:
         if addr not in matched:
             bad += 1
             print(f"{line}   <- should match")
-    wrong, helpers = audit.check(mod, good, JOBS, len(good) == len(everything), args.verbose)
+    # The library's templates are in every object that uses them, and what is inline in them depends
+    # on the object (another's budget): with a row in helpers.tsv it's enough that one of them matches.
+    for addr, line in others:
+        if addr not in matched:
+            bad += 1
+            print(f"{line}   <- should match, in one object at least")
+        elif args.verbose:
+            print(f"{line}   (matches in another object: helpers.tsv)")
+    wrong, helpers = audit.check(mod, good, JOBS, len(good) == len(everything), args.verbose, rows)
     bad += len(wrong)
     for text in wrong:
         line, *listing = text.split("\n")

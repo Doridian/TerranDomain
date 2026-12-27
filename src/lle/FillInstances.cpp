@@ -24,18 +24,9 @@
 #include "UString.h"
 #include "UWideString.h"
 
-#include <vector>
+#include <FillInstances.h>
 
-// VC6 ignores `template T *std::vector<T>::Fill(T *, size_t, const T &);`, so pointers ask for them. Nothing
-// uses the pointers.
-struct FillInstances {
-    template <class T>
-    struct Of {
-        typedef T *(std::vector<T>::*Member)(T *, size_t, const T &);
-        static Member Get() { return &std::vector<T>::Fill; }
-    };
-};
-
+// nothing uses the pointers
 FillInstances::Of<ESChecksumEntry>::Member gFill1 = FillInstances::Of<ESChecksumEntry>::Get();
 FillInstances::Of<GEFontBitmap::Character>::Member gFill2 = FillInstances::Of<GEFontBitmap::Character>::Get();
 FillInstances::Of<GE3DPoint>::Member gFill3 = FillInstances::Of<GE3DPoint>::Get();

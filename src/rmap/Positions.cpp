@@ -8,13 +8,6 @@
 
 static const float kPushStep = 1.0f;
 
-// where a member of a team is on the ring
-struct RingPosition {
-    float distance;
-    float angle;
-    U32 member;
-};
-
 S32 FUN_10002173(RandomMap &map, float)
 {
     PointList fixed;

@@ -41,3 +41,33 @@
 10001ab1	SPIMSetVolume	match	
 10001b04	SPIMStopAllChannels	match	
 10001b3e	SPIMStopChannel	match	
+10001b8f	-	match	
+10001bb3	-	match	
+10001bbf	-	match	
+10001c49	-	match	
+10001c55	-	match	
+10001c8e	-	match	
+10001cec	-	match	
+10001cfe	-	match	
+10001f57	-	match	
+10001f64	-	match	
+10001fd5	std::exception::what	match	
+10001fd9	-	match	
+10001ffc	std::exception::_Doraise	match	
+10001ffd	std::exception::`scalar deleting dtor'	match	
+1000201a	-	match	
+10002061	std::logic_error::what	match	
+1000206e	std::logic_error::_Doraise	match	
+10002077	std::logic_error::`scalar deleting dtor'	match	
+100020a5	-	match	
+100020b9	-	match	
+100020de	-	match	
+10002109	-	match	
+1000212b	-	match	
+10002156	-	match	
+100021c3	-	match	
+100021e5	-	match	
+10002249	-	match	
+10002264	-	match	
+10002296	-	match	
+100022cb	-	match	

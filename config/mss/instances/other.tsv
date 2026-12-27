@@ -1,0 +1,12 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+10001fd9	func	?_Raise@exception@std@@QBEXXZ	the instance that 10001f64 calls
+1000201a	func	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	the instance that 10001f64 calls
+10002156	func	?Construct@std@@YAXPAUChannel@@ABU2@@Z	the instance that 10001cfe calls
+100021c3	func	??_G?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+100021e5	func	?Clear@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NXZ	the instance that 100021c3 calls
+10002249	func	??1?$UMemoryPoolChunk@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	the instance that 100021e5 calls
+10002264	func	??_E?$UListNode@VU2DSparseArrayPointContainerNode@@@@QAEPAXI@Z	the instance that 10002249 calls
+10002296	func	?GetUsedCount@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QBEKXZ	the instance that 100021e5 calls
+100022cb	func	??0?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only

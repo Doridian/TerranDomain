@@ -1,4 +1,30 @@
 # Default.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	10015ece	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10001000	1000115e	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000115e	10006c69	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10006c69	10006cbf	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10006cbf	10006e01	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10006e01	10006f91	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10006f91	100070fe	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+100070fe	10007272	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10007272	1000862b	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+1000862b	1000879f	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000879f	10008996	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10008996	10008b0a	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10008b0a	10008de6	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10008de6	10008f5a	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10008f5a	10009836	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10009836	100099aa	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100099aa	10009fad	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10009fad	1000a121	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000a121	1000abde	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+1000abde	1000ad52	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000ad52	1000b672	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+1000b672	1000b94e	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+1000b94e	10013340	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10013340	100134b4	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100134b4	10013a67	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10013a67	10013c13	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10013c13	10015eb8	game	the generator's own code in 13 objects (docs/RANDOMMAP.md), the library's templates it uses among it
+10015eb8	10015ece	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
 10015ece	10016118	crt	MSVCRT.LIB's objects (the conversion of a float to an integer, onexit, atexit, crtdll.obj with the entry point) and the import thunks

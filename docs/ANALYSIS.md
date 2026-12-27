@@ -21,7 +21,7 @@ which takes seconds to a minute.
 
 | file | what |
 | --- | --- |
-| `regions.tsv` | `.text` cut by what made it, each range with its evidence |
+| `regions.tsv` | `.text` cut by what made it, each range with its evidence; `init` is what VC6 makes for static objects (in the plug-ins; in `ee` and `lle` it's still counted with the game's) |
 | `symbols.tsv` | our names: address, kind (`func`, `data`, `vtable`), name, evidence |
 | `instances/*.tsv` | the same for template instances and helpers, whose evidence is only who calls them (`make instances`) |
 | `classes.tsv`, `virtuals.tsv` | generated: the classes, and the virtual functions' names that follow from exports ([CLASSES.md](CLASSES.md)) |

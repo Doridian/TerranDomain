@@ -1,0 +1,40 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+10002407	func	??0RandomMapLandArea@@QAE@XZ	of the functions that nothing had named, ours fits here only
+1000311a	func	??0ShallowsLine@@QAE@XZ	of the functions that nothing had named, ours fits here only
+10005344	func	??1RandomMapLandArea@@QAE@XZ	of the functions that nothing had named, ours fits here only
+10006092	func	??0RandomMapLandArea@@QAE@ABU0@@Z	of the functions that nothing had named, ours fits here only
+100060e9	func	??0ShallowsLine@@QAE@ABU0@@Z	of the functions that nothing had named, ours fits here only
+1000617e	func	?what@exception@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+10006182	func	?_Raise@exception@std@@QBEXXZ	of the functions that nothing had named, ours fits here only
+100061a5	func	??_Gexception@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+100061c2	func	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	of the functions that nothing had named, ours fits here only
+10006209	func	?what@logic_error@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+10006216	func	??_Glogic_error@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only; the same code as ??_Glength_error@std@@UAEPAXI@Z, ??_Gout_of_range@std@@UAEPAXI@Z, which the linker folds
+1000691b	func	?Construct@std@@YAXPAJABJ@Z	of the functions that nothing had named, ours fits here only; the same code as ?Construct@std@@YAXPAMABM@Z, ?Construct@std@@YAXPAKABK@Z, ?Construct@std@@YAXPAPAVEEFlatClumps@@ABQAV2@@Z, ?Construct@std@@YAXPAPAVEELandClumps@@ABQAV2@@Z, which the linker folds
+1000692c	func	?Construct@std@@YAXPA_NAB_N@Z	of the functions that nothing had named, ours fits here only
+1000693d	func	??4ShallowsCandidate@@QAEAAU0@ABU0@@Z	the instance that 100063cc calls; the same code as ??0ShallowsCandidate@@QAE@ABU0@@Z, which the linker folds
+10006962	func	??4RandomMapLandArea@@QAEAAU0@ABU0@@Z	of the functions that nothing had named, ours fits here only
+10006c39	func	??_GGE2DPoint@@QAEPAXI@Z	of the functions that nothing had named, ours fits here only; the same code as ??_GRandomMapClump@@QAEPAXI@Z, which the linker folds
+10006c50	func	??4RandomMapClump@@QAEAAU0@ABU0@@Z	of the functions that nothing had named, ours fits here only
+10006ce1	func	?Clear@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NXZ	the instance that 10006cbf calls
+10006d45	func	??1?$UMemoryPoolChunk@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	the instance that 10006ce1 calls
+10006d60	func	??_E?$UListNode@VU2DSparseArrayPointContainerNode@@@@QAEPAXI@Z	the instance that 10006d45 calls
+10006d92	func	?GetUsedCount@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QBEKXZ	the instance that 10006ce1 calls
+10006dc7	func	??0?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+10008614	func	?Construct@std@@YAXPAURandomMapHerdPlacement@@ABU2@@Z	of the functions that nothing had named, ours fits here only; the same code as ?Construct@std@@YAXPAUTilePosition@@ABU2@@Z, which the linker folds
+10009f8a	func	?Construct@std@@YAXPAURandomMapResource@@ABU2@@Z	of the functions that nothing had named, ours fits here only; the same code as ?Construct@std@@YAXPAUShallowsLine@@ABU2@@Z, which the linker folds
+10010a08	func	??1logic_error@std@@UAE@XZ	of the functions that nothing had named, ours fits here only
+100114a3	func	?_Doraise@logic_error@std@@MBEXXZ	of the functions that nothing had named, ours fits here only
+10012eaa	func	??1ShallowsLine@@QAE@XZ	of the functions that nothing had named, ours fits here only; the same code as ?_Doraise@exception@std@@MBEXXZ, which the linker folds
+10012f21	func	?Construct@std@@YAXPAU?$pair@$$CBVUString@@J@1@ABU21@@Z	of the functions that nothing had named, ours fits here only
+10013243	func	?Construct@std@@YAXPAU?$pair@$$CBVUString@@URandomMapKeyword@@@1@ABU21@@Z	of the functions that nothing had named, ours fits here only
+10013269	func	?Construct@std@@YAXPAU?$pair@$$CBVUString@@V1@@1@ABU21@@Z	of the functions that nothing had named, ours fits here only
+10013290	func	?Destroy@std@@YAXPAU?$pair@$$CBVUString@@V1@@1@@Z	of the functions that nothing had named, ours fits here only
+100132a8	func	?Construct@std@@YAXPAURandomMapUnit@@ABU2@@Z	of the functions that nothing had named, ours fits here only
+100132be	func	?Construct@std@@YAXPAURandomMapTerrain@@ABU2@@Z	of the functions that nothing had named, ours fits here only
+100132d4	func	?Construct@std@@YAXPAURandomMapForest@@ABU2@@Z	the instance that 10012d96 calls
+100132f9	func	?Construct@std@@YAXPAURandomMapWall@@ABU2@@Z	of the functions that nothing had named, ours fits here only; the same code as ?Construct@std@@YAXPAURandomMapHerd@@ABU2@@Z, which the linker folds
+1001330f	func	?Construct@std@@YAXPAURandomMapTerrainRegion@@ABU2@@Z	of the functions that nothing had named, ours fits here only; the same code as ?Construct@std@@YAXPAURandomMapRingResource@@ABU2@@Z, ?Construct@std@@YAXPAURingPosition@@ABU2@@Z, which the linker folds
+10013323	func	??_GUString@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only

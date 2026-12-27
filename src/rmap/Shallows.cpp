@@ -1,11 +1,8 @@
+#define DINKUM_MADE_IN_PLACE        // as in the files of instances: FUN_10002c87 is closer with it
 #include "Shallows.h"
 
 #include "Rounding.h"
 #include "../lle/GETransformation.h"
-
-struct ShallowsCandidate : public ShallowsLine {
-    float distance;             // squared
-};
 
 S32 FUN_10002c87(RandomMap &map)
 {
@@ -20,20 +17,20 @@ S32 FUN_10002c87(RandomMap &map)
     if (map.generateShallows && (S32)map.maxShallowConnectionsPerPlayer > 0) {
         // a tile of each area
         for (i = 0; i < count; i++)
-            if (map.areas[i].tiles.size() != 0)
-                left.push_back(map.areas[i].tiles[map.randomIntegers.Generate(0, map.areas[i].tiles.size() - 1)]);
+            if (map.areas[i].tiles.size() > 0) {
+                S32 tile = map.randomIntegers.Generate(0, map.areas[i].tiles.size() - 1);
+                left.push_back(map.areas[i].tiles[tile]);
+            }
         // starts with one of the two that are the farthest from each other
-        count = left.size();
-        for (i = 0; i != count - 1; i++) {
-            for (U32 j = i + 1; j < count; j++) {
+        U32 leftCount = left.size();
+        for (i = 0; i < leftCount - 1; i++) {
+            for (U32 j = i + 1; j < leftCount; j++) {
                 float distance = left[i].DistanceToSquared(left[j]);
                 if (distance > greatest) {
                     greatest = distance;
                     first = i;
                 }
             }
-            if (i + 1 >= count - 1)
-                break;
         }
         connected.push_back(left[first]);
         left.erase(left.begin() + first);

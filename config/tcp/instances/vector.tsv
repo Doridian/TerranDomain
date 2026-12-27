@@ -1,0 +1,48 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+100033bb	func	?push_back@?$vector@PAUsockaddr_in@@V?$allocator@PAUsockaddr_in@@@std@@@std@@QAEXABQAUsockaddr_in@@@Z	NPIMReceiveFrom's first push_back, of the client's address (100028aa)
+100033db	func	?push_back@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@QAEXABQAUConnection@@@Z	NPIMReceiveFrom's second push_back, of NULL for the client's files (100028d8)
+100033fb	func	?clear@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@QAEXXZ	the instance that 10002954 calls
+1000341f	func	?resize@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAEXI@Z	of the functions that nothing had named, ours fits here only
+1000343b	func	?push_back@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAEXABUDetectedGame@@@Z	of the functions that nothing had named, ours fits here only
+1000345b	func	?clear@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAEXXZ	the instance that 1000298f calls
+1000347f	func	?push_back@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAEXABVUWideString@@@Z	the instance that 10001ce0 calls
+1000349f	func	?clear@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAEXXZ	the instance that 10001ce0 calls
+100034c3	func	?insert@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@QAE?AV?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@2@V32@ABQAUConnection@@@Z	the instance that 100033bb calls; the same code as ?insert@?$vector@PAUsockaddr_in@@V?$allocator@PAUsockaddr_in@@@std@@@std@@QAE?AV?$vector_iterator@PAUsockaddr_in@@PAPAU1@AAPAU1@@2@V32@ABQAUsockaddr_in@@@Z, which the linker folds
+10003513	func	?end@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAE?AV?$vector_iterator@VUWideString@@PAV1@AAV1@@2@XZ	the instance that 10002ec6 calls; the same code as ?end@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAE?AV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@2@XZ, ?end@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@QAE?AV?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@2@XZ, ?end@?$vector@PAUsockaddr_in@@V?$allocator@PAUsockaddr_in@@@std@@@std@@QAE?AV?$vector_iterator@PAUsockaddr_in@@PAPAU1@AAPAU1@@2@XZ, which the linker folds
+1000351f	func	?erase@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@QAE?AV?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@2@V32@0@Z	the instance that 100033fb calls
+10003558	func	?Buy@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@AAE_NI@Z	the instance that 1000222d calls; the same code as ?Buy@?$vector@PAUsockaddr_in@@V?$allocator@PAUsockaddr_in@@@std@@@std@@AAE_NI@Z, which the linker folds
+10003591	func	?Tidy@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@AAEXXZ	the instance that 10001621 calls; the same code as ?Tidy@?$vector@PAUsockaddr_in@@V?$allocator@PAUsockaddr_in@@@std@@@std@@AAEXXZ, which the linker folds
+100035b6	func	?resize@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAEXIUDetectedGame@@@Z	the instance that 1000341f calls
+10003653	func	?insert@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAE?AV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@2@V32@ABUDetectedGame@@@Z	the instance that 1000343b calls
+100036aa	func	?erase@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAE?AV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@2@V32@0@Z	the instance that 1000345b calls
+10003708	func	?Buy@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@AAE_NI@Z	of the functions that nothing had named, ours fits here only
+1000373f	func	?Tidy@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@AAEXXZ	of the functions that nothing had named, ours fits here only
+10003777	func	??H?$vector_iterator@UDetectedGame@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 100035b6 calls
+10003789	func	?insert@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAE?AV?$vector_iterator@VUWideString@@PAV1@AAV1@@2@V32@ABVUWideString@@@Z	the instance that 1000347f calls
+100037e3	func	?erase@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAE?AV?$vector_iterator@VUWideString@@PAV1@AAV1@@2@V32@0@Z	the instance that 1000349f calls
+10003a8e	func	?begin@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAE?AV?$vector_iterator@VUWideString@@PAV1@AAV1@@2@XZ	the instance that 10002ec6 calls; the same code as ?begin@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@QAE?AV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@2@XZ, ?begin@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@QAE?AV?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@2@XZ, which the linker folds
+10003a9a	func	??H?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@std@@QBE?AV01@H@Z	the instance that 10003842 calls
+10003aac	func	??0?$vector_iterator@VUWideString@@PAV1@AAV1@@std@@QAE@ABV01@@Z	the instance that 100034c3 calls; the same code as ??0?$vector_iterator@UDetectedGame@@PAU1@AAU1@@std@@QAE@ABV01@@Z, ??0?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@std@@QAE@ABV01@@Z, ??0?$vector_iterator@PAUsockaddr_in@@PAPAU1@AAPAU1@@std@@QAE@ABV01@@Z, which the linker folds
+10003d3d	func	?insert@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAEXV?$vector_iterator@VUWideString@@PAV1@AAV1@@2@IABVUWideString@@@Z	the instance that 10003789 calls
+10003fc7	func	??H?$vector_iterator@VUWideString@@PAV1@AAV1@@std@@QBE?AV01@H@Z	the instance that 10003d3d calls
+100040f6	func	??G?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@std@@QBE?AV01@H@Z	the instance that 10003842 calls
+1000410a	func	?Fill@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@AAEPAUDetectedGame@@PAU3@IABU3@@Z	the instance that 10003ab9 calls
+10004135	func	??G?$vector_iterator@UDetectedGame@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 10003ab9 calls
+10004149	func	?Fill@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@AAEPAVUWideString@@PAV3@IABV3@@Z	the instance that 10003d3d calls
+10004197	func	?Xlen@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@ABEXXZ	the instance that 10003842 calls; the same code as ?Xlen@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@ABEXXZ, ?Xlen@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@ABEXXZ, which the linker folds
+10004208	func	??G?$vector_iterator@VUWideString@@PAV1@AAV1@@std@@QBE?AV01@H@Z	the instance that 10003d3d calls
+1000421f	func	?copy@std@@YA?AV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@1@V21@00@Z	of the functions that nothing had named, ours fits here only
+10004248	func	?copy@std@@YAPAPAUConnection@@V?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@1@0PAPAU2@@Z	the instance that 1000351f calls
+10004268	func	?copy@std@@YAPAUDetectedGame@@V?$vector_iterator@UDetectedGame@@PAU1@AAU1@@1@0PAU2@@Z	the instance that 100036aa calls
+1000428c	func	?copy@std@@YAPAVUWideString@@V?$vector_iterator@VUWideString@@PAV1@AAV1@@1@0PAV2@@Z	the instance that 100037e3 calls
+100042b1	func	?fill@std@@YAXV?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@1@0ABQAUConnection@@@Z	the instance that 10003842 calls
+100042c9	func	?Copy@?$vector@PAUConnection@@V?$allocator@PAUConnection@@@std@@@std@@AAEPAPAUConnection@@V?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@2@0PAPAU3@@Z	the instance that 10003842 calls
+100042f1	func	?copy_backward@std@@YA?AV?$vector_iterator@PAUConnection@@PAPAU1@AAPAU1@@1@V21@00@Z	the instance that 10003842 calls
+10004316	func	?Copy@?$vector@UDetectedGame@@V?$allocator@UDetectedGame@@@std@@@std@@AAEPAUDetectedGame@@V?$vector_iterator@UDetectedGame@@PAU1@AAU1@@2@0PAU3@@Z	the instance that 10003ab9 calls
+10004342	func	?fill@std@@YAXV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@1@0ABUDetectedGame@@@Z	the instance that 10003ab9 calls
+1000435f	func	?copy_backward@std@@YA?AV?$vector_iterator@UDetectedGame@@PAU1@AAU1@@1@V21@00@Z	the instance that 10003ab9 calls
+1000438b	func	?Copy@?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@AAEPAVUWideString@@V?$vector_iterator@VUWideString@@PAV1@AAV1@@2@0PAV3@@Z	the instance that 10003d3d calls
+100043c1	func	?fill@std@@YAXV?$vector_iterator@VUWideString@@PAV1@AAV1@@1@0ABVUWideString@@@Z	the instance that 10003d3d calls
+100043df	func	?copy_backward@std@@YA?AV?$vector_iterator@VUWideString@@PAV1@AAV1@@1@V21@00@Z	the instance that 10003d3d calls

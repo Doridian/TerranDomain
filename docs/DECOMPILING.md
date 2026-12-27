@@ -225,8 +225,30 @@ nothing had said so. `GUESSED=1` adds what is paired by likeness
 only; a few of these are wrong, and the next `make match` says which. A new file that uses a vector of pointers has its
 types added to the rows that are there.
 
-The plug-ins' `vector` members can't match: their compiler, 8799, makes an iterator right where
-it's passed, 8168 copies it there. `make audit-check` (part of `make typecheck`) is the self-test.
+A member that comes out differently from file to file matches if one object has it right and
+`helpers.tsv` has a row for the others ("should match, in one object at least").
+
+**The plug-ins' containers.** Their compiler, 8799, makes an iterator right where it's passed, 8168 makes
+it elsewhere and copies it there, unless its class has a destructor of the user's. So an empty one in
+`vector_iterator`, and a copy constructor in `pair` for one that is returned, make the plug-ins' instances
+match (`DINKUM_MADE_IN_PLACE`). `tcp` and `mss` have it everywhere (`tools/match.py`, `DEFINES`). In
+`rmap` and the renderers only the `*Instances.cpp` do, as the other functions there are written for
+`DINKUM_INLINE_DEEPER` and are worse with it. For a type of their own the files are:
+
+| file | for | with |
+| --- | --- | --- |
+| `VectorInstances.cpp` | types that are plain numbers | |
+| `ObjectVectorInstances.cpp` | types with a constructor or a destructor | `DINKUM_FILLS_CALLED`, `DINKUM_DESTROYED_IN_PLACE` |
+| `VectorAssigns.cpp` | `operator=` and the copy constructor | `DINKUM_ASSIGN`, `DINKUM_COPY_CALLED` |
+| `FillInstances.cpp` | `Fill`, which the others only declare | `DINKUM_FILL_DEFINED` |
+| `TreeInstances.cpp`, `PoolInstances.cpp` | `map` and `set`; the chunk allocators | |
+
+`DINKUM_INSERT_SPENDS` is what `insert` uses up of the inliner's budget, for files that need another
+amount. The originals have the same `push_back` several times for types of 4 bytes, not folded, so its
+address tells `S32` from `U32` and `float`. A copy of the element made just for the call says it too: the
+vector is of another type than what is added.
+
+`make audit-check` (part of `make typecheck`) is the self-test.
 
 ## Testing equivalents
 

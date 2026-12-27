@@ -5,14 +5,14 @@
 1000115e	func	GetInfoOfMonitor	dx7:1000115e's, the same code
 10001188	func	FindMonitorFunctions	dx7:10001188's, the same code
 10001d05	func	DllMain	dx7:10001c95's, the same code
-10008650	func	??G?$vector_iterator@PAUGETMPolygon@GETerrainMesh@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	dx7:1000bf2c's, the same code
+10008650	func	??G?$vector_iterator@PAUGETMPolygon@GETerrainMesh@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	dx7:1000bf2c's, the same code; the same code as ??G?$vector_iterator@PAVDX7Screen@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z, ??G?$vector_iterator@PAVGESurface@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z, which the linker folds
 10008784	func	?insert@?$vector@U?$pair@VGEColor@@VGEVector@@@std@@V?$allocator@U?$pair@VGEColor@@VGEVector@@@std@@@2@@std@@QAEXV?$vector_iterator@U?$pair@VGEColor@@VGEVector@@@std@@PAU12@AAU12@@2@IABU?$pair@VGEColor@@VGEVector@@@2@@Z	dx7:100086dd's, the same code
 10008cca	func	FindHardwareDevice	dx7:10008c30's, the same code
 10008d0d	func	AddFoundScreen	dx7:10008c73's, the same code
 10008f04	func	AddFoundScreenOfMonitor	dx7:10008e6a's, the same code
-1000d11d	func	??H?$vector_iterator@PAUDevice@DX7Rasterizer@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	dx7:1000d166's, the same code
+1000d11d	func	??H?$vector_iterator@PAUDevice@DX7Rasterizer@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	dx7:1000d166's, the same code; the same code as ??H?$vector_iterator@PAVDX7Screen@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z, ??H?$vector_iterator@PAVGESurface@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z, which the linker folds
 1000d1d9	func	?insert@?$vector@UGEVideoMode@@V?$allocator@UGEVideoMode@@@std@@@std@@QAEXV?$vector_iterator@UGEVideoMode@@PAU1@AAU1@@2@IABUGEVideoMode@@@Z	dx7:1000d41e's, the same code
-1000d478	func	?insert@?$vector@PAVDX7Screen@@V?$allocator@PAVDX7Screen@@@std@@@std@@QAEXV?$vector_iterator@PAVDX7Screen@@PAPAV1@AAPAV1@@2@IABQAVDX7Screen@@@Z	dx7:1000d1d2's, the same code
+1000d478	func	?insert@?$vector@PAVDX7Screen@@V?$allocator@PAVDX7Screen@@@std@@@std@@QAEXV?$vector_iterator@PAVDX7Screen@@PAPAV1@AAPAV1@@2@IABQAVDX7Screen@@@Z	dx7:1000d1d2's, the same code; the same code as ?insert@?$vector@PAUDevice@DX7Rasterizer@@V?$allocator@PAUDevice@DX7Rasterizer@@@std@@@std@@QAEXV?$vector_iterator@PAUDevice@DX7Rasterizer@@PAPAU12@AAPAU12@@2@IABQAUDevice@DX7Rasterizer@@@Z, ?insert@?$vector@PAVGESurface@@V?$allocator@PAVGESurface@@@std@@@std@@QAEXV?$vector_iterator@PAVGESurface@@PAPAV1@AAPAV1@@2@IABQAVGESurface@@@Z, which the linker folds
 1000f081	func	FindTnLDevice	our name: EnumDevices's callback in GetIsScreenValid, as dx7's FindHardwareDevice, for D3DDEVCAPS_HWTRANSFORMANDLIGHT too
 1000f5b9	func	__ftol	dx7:1000ee9e's, the same code
 1000f610	func	??_V@YAXPAX@Z	dx7:1000ef00's, the same code

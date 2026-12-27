@@ -166,7 +166,7 @@ void FUN_1000dfb6(RandomMap &map, const UString &line);
 S32 FUN_1000fb67(RandomMap &map, const UString &text);  // a condition
 
 // The arguments' values. A value is an integer or float, as type says.
-void FUN_1000b94e(RandomMap &map, const UString &text, std::vector<S32> &values);
+void FUN_1000b94e(RandomMap &map, const UString &text, std::vector<U32> &values);
 void FUN_1000c15f(RandomMap &map, const UString &text, std::vector<float> &values);
 void FUN_1000baed(const UString &text, S32 type, void *value, U32 size);        // a number
 void FUN_1000bbce(RandomMap &map, const UString &text, S32 type, void *value, U32 size);    // a function

@@ -1,0 +1,20 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+10003fdc	func	??0DetectedGame@@QAE@ABU0@@Z	the instance that 10003ab9 calls
+10004026	func	?what@exception@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+1000402a	func	?_Raise@exception@std@@QBEXXZ	the instance that 10004197 calls
+1000404d	func	?_Doraise@exception@std@@MBEXXZ	of the functions that nothing had named, ours fits here only
+1000404e	func	??_Gexception@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+1000406b	func	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	the instance that 10004197 calls
+100040b2	func	?what@logic_error@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+100040bf	func	?_Doraise@logic_error@std@@MBEXXZ	of the functions that nothing had named, ours fits here only
+100040c8	func	??_Glogic_error@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only; the same code as ??_Glength_error@std@@UAEPAXI@Z, which the linker folds
+1000440c	func	?Construct@std@@YAXPAPAUConnection@@ABQAU2@@Z	the instance that 10003842 calls
+1000441d	func	??4DetectedGame@@QAEAAU0@ABU0@@Z	the instance that 1000421f calls
+100044bd	func	??_G?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+100044df	func	?Clear@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NXZ	the instance that 10004498 calls
+10004543	func	??1?$UMemoryPoolChunk@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	the instance that 100044df calls
+1000455e	func	??_E?$UListNode@VU2DSparseArrayPointContainerNode@@@@QAEPAXI@Z	the instance that 10004543 calls
+10004590	func	?GetUsedCount@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QBEKXZ	the instance that 100044df calls
+100045c5	func	??0?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only

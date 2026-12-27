@@ -1,0 +1,4 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+100086a5	func	?Next@iterator@?$tree@PAVGETexture@@U?$pair@QAVGETexture@@K@std@@U?$less@PAVGETexture@@@3@V?$allocator@U?$pair@QAVGETexture@@K@std@@@3@@std@@AAEXXZ	of the functions that nothing had named, ours fits here only

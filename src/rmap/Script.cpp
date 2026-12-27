@@ -25,7 +25,7 @@ static KeywordTable gKeywords;
 static MacroTable gMacros;
 static FunctionTable gFunctions;
 static bool gIsPrintingErrors;          // never set, and neither are the next two
-static void (*gUserKeyword)(RandomMap &map, U32 id, U32 arguments, std::vector<S32> &integers,
+static void (*gUserKeyword)(RandomMap &map, U32 id, U32 arguments, std::vector<U32> &integers,
                             std::vector<float> &floats);
 static void (*gUserFunction)(RandomMap &map, U32 id, Words &words, S32 type, void *value, U32 size);
 
@@ -36,13 +36,13 @@ static void PrintError(const char *message, const UString &text)
 }
 
 // The arguments' values: what is in parentheses is the function in front's.
-void FUN_1000b94e(RandomMap &map, const UString &text, std::vector<S32> &values)
+void FUN_1000b94e(RandomMap &map, const UString &text, std::vector<U32> &values)
 {
     Words tokens;
     Words words;
     UString separators(" \t,");
     UString brackets("()");
-    S32 value = 0xbaadf00d;
+    U32 value = 0xbaadf00d;
 
     values.clear();
     text.NestedTokenize(separators, brackets, tokens);
@@ -103,7 +103,7 @@ S32 FUN_1000bb9a(const UString &name, UString &value)
 void FUN_1000bbce(RandomMap &map, const UString &text, S32 type, void *value, U32 size)
 {
     std::vector<float> floats;
-    std::vector<S32> integers;
+    std::vector<U32> integers;
     Words tokens;
     Words words;
     UString separators(" \t(),");
@@ -556,7 +556,7 @@ static void PlaceUnit(RandomMap &map, const std::vector<float> &floats, bool isW
 void FUN_1000dfb6(RandomMap &map, const UString &line)
 {
     std::vector<float> floats;
-    std::vector<S32> integers;
+    std::vector<U32> integers;
     Words tokens;
     Words words;
     UString separators(" \t\n,");

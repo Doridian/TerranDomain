@@ -1,5 +1,8 @@
 # Miles Sound System Mixer.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	10002321	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/mss/)
-10002321	10002500	crt	MSVCRT.LIB's objects (atonexit.obj, crtdll.obj with the entry point) and its import thunks
+10001000	100011c8	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100011c8	1000216d	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/mss/)
+1000216d	100021c3	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100021c3	10002305	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/mss/)
+10002305	10002500	crt	MSVCRT.LIB's objects (delete[], aligned to 16 bytes and with a frame as in tcp, atonexit.obj, crtdll.obj with the entry point) and its import thunks
 10002500	10002526	miles	MSS32.LIB's: the call that has AIL_shutdown run at the program's end, a jump, and the import thunk

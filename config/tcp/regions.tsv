@@ -1,4 +1,9 @@
 # TCP Protocol.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	100045ff	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/tcp/)
+10001000	10001231	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+10001231	10001e62	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/tcp/)
+10001e62	10001e6d	init	the destructor of a function's static UWideString (10007410), which the function (10001e5a) gives to atexit
+10001e6d	10004467	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/tcp/)
+10004467	100044bd	init	static objects' constructors, destructors and calls of atexit, which VC6 makes (_$E): reached only from the table that the CRT's _initterm runs
+100044bd	100045ff	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/tcp/)
 100045ff	10004878	crt	MSVCRT.LIB's objects (the conversion of a float to an integer, onexit, atexit, crtdll.obj with the entry point, new[] and delete[]) and the import thunks, IPHLPAPI.LIB's one last

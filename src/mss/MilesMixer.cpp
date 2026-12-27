@@ -1,5 +1,6 @@
 // The sound plug-in: SEMixer's functions done with the Miles Sound System. The
 // file's name and those of the statics are ours.
+#define DINKUM_BODIES           // the vector's members are all in this file
 #include "Miles.h"
 
 #include "../common/StaticAssert.h"
@@ -148,7 +149,7 @@ S32 SPIMCreateChannels(U32 count, SEChannelDescription *)
         sChannels.resize(count);
         for (U32 i = 0; i < count; i++) {
             sChannels[i].mSample = 0;
-            std::vector<Channel>::iterator channel = sChannels.begin() + i;
+            const std::vector<Channel>::iterator &channel = sChannels.begin() + i;
             channel->mHandle = AIL_allocate_sample_handle(sDriver);
         }
         return keseOK;

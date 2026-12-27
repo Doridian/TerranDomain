@@ -5,6 +5,7 @@
 #include <winsock2.h>
 
 #include "IpHelper.h"
+#include "TCPProtocol.h"
 
 #include "../common/StaticAssert.h"
 #include "../lle/ErrorSystem.h"
@@ -56,15 +57,6 @@ struct FoundDatagram {
 ASSERT_SIZE(SearchDatagram, 0x43);
 ASSERT_SIZE(FoundDatagram, 0x88);
 
-// NEConnection's data
-struct Connection {
-    SOCKET mSocket;
-    sockaddr_in mAddress;               // where datagrams go
-    U32 mProtocol;
-};
-
-ASSERT_SIZE(Connection, 0x18);
-
 // NEServer's data
 struct Server {
     Server() {}
@@ -90,22 +82,6 @@ struct Server {
 };
 
 ASSERT_SIZE(Server, 0x58);
-
-struct DetectedGame {
-    DetectedGame() : mAddress((U32)64), mService((U32)64), mName((U32)64)
-    {
-        memset(&mStreamAddress, 0, sizeof(mStreamAddress));
-        memset(&mDatagramAddress, 0, sizeof(mDatagramAddress));
-    }
-
-    sockaddr_in mStreamAddress;         // never filled in
-    sockaddr_in mDatagramAddress;
-    UString mAddress;
-    UString mService;
-    UWideString mName;
-};
-
-ASSERT_SIZE(DetectedGame, 0x54);
 
 // RC4's
 struct CipherState {

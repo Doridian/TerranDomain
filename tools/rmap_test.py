@@ -72,7 +72,10 @@ def main() -> int:
     (OUT / "engine.def").write_text(f'LIBRARY "{ENGINE}"\nEXPORTS\n' + "".join(f"    {n}\n" for n in names))
     vc6("lib", "/nologo", "/machine:ix86", "/def:engine.def", "/out:engine.lib")
     flags = [f for f in match.FLAGS if not f.startswith("/I")] + match.DEFINES.get("rmap", [])
-    sources = [f"..\\..\\src\\rmap\\{p.name}" for p in sorted((ROOT / "src" / "rmap").glob("*.cpp"))]
+    flags.remove("/DDINKUM_COPY_CALLED")
+    # the containers' members are library_bodies.h's here, so not the files of instances
+    sources = [f"..\\..\\src\\rmap\\{p.name}" for p in sorted((ROOT / "src" / "rmap").glob("*.cpp"))
+               if not re.search(r"Instances|Assigns", p.stem)]
     build = [f for f in flags if f != "/c"] + [r"/I..\..\src\dinkum", r"/FI..\..\tests\rmap\library_bodies.h"]
     vc6(*build, "/LD", *sources, "engine.lib", "/Feours.dll")
     vc6(*build, r"..\..\tests\rmap\compare.cpp", "engine.lib", "user32.lib", "/Fecompare.exe")

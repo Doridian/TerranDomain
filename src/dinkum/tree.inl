@@ -26,6 +26,9 @@ struct pair {
     pair(const A &a, const B &b) : first(a), second(b) {}
     template <class C, class D>
     pair(const pair<C, D> &other) : first(other.first), second(other.second) {}
+#ifdef DINKUM_MADE_IN_PLACE // a class with this one is constructed where a function returns it
+    pair(const pair &other) : first(other.first), second(other.second) {}
+#endif
 
     A first;
     B second;
@@ -395,7 +398,8 @@ public:
             --before;
         if (mCompare(Key(before.mNode), KeyOf(value)))
             return pair<iterator, bool>(InsertAt(isLeft, parent, value), true);
-        return pair<iterator, bool>(before, false);
+        else
+            return pair<iterator, bool>(before, false);
     }
 
     pair<iterator, bool> InsertMulti(const V &value)

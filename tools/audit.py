@@ -354,10 +354,9 @@ class Audit:
         return sorted(out)
 
 
-def check(mod: modules.Module, objs: list[Path], jobs: int, whole: bool, verbose: bool = False) -> tuple[list[str], str]:
+def check(mod: modules.Module, objs: list[Path], jobs: int, whole: bool, verbose: bool, rows: Table) -> tuple[list[str], str]:
     """What is wrong with the helpers of these objects, and how many were compared; whole: they're all of the module's;
-    verbose: with the listings."""
-    rows = Table(table(mod.config / "helpers.tsv"))
+    verbose: with the listings; rows: helpers.tsv, some of which may have been used."""
     audit = Audit(mod, objs, jobs)
     wrong: list[str] = []
     listed = 0

@@ -12,6 +12,9 @@
 #endif
 
 #define DINKUM_SPEND8 size(), size(), size(), size(), size(), size(), size(), size()
+#ifndef DINKUM_INSERT_SPENDS            // a file of instances can have its own
+#define DINKUM_INSERT_SPENDS DINKUM_SPEND8, DINKUM_SPEND8, DINKUM_SPEND8, size(), size()
+#endif
 
 #ifdef DINKUM_FILL_DEFINED
 struct FillInstances;
@@ -31,6 +34,9 @@ public:
     vector_iterator() {}
     explicit vector_iterator(Pointer pointer) : current(pointer) {}
     vector_iterator(const vector_iterator<T, T *, T &> &other) : current(other.base()) {}
+#ifdef DINKUM_MADE_IN_PLACE
+    ~vector_iterator() {}
+#endif
 
     Pointer base() const { return current; }
     Reference operator*() const { return *current; }
@@ -119,9 +125,11 @@ public:
     {
 #if defined(LLE_BUILD) || defined(DINKUM_ASSIGN)        // not in ee: five of its functions need the other
         if (Buy(other.size())) {
+#ifndef DINKUM_COPY_CALLED
             // the inliner's budget: Copy is a call of its own in the original (see insert)
             begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin();
             begin(), begin(), begin(), begin(), begin(), begin(), begin(), begin();
+#endif
             mLast = Copy(other.begin(), other.end(), mFirst);
         }
 #else
@@ -187,7 +195,11 @@ public:
 
     iterator insert(iterator where, const T &value)
     {
+#ifdef DINKUM_MADE_IN_PLACE // an iterator made within ?: would have a flag that says so, for its destructor
+        size_type offset = size() == 0 ? 0 : where.base() - mFirst;
+#else
         size_type offset = size() == 0 ? 0 : where - begin();
+#endif
         insert(where, (size_type)1, value);
         return begin() + offset;
     }
@@ -226,7 +238,7 @@ public:
                 room = size() + count;
             T *items = (T *)operator new(room * sizeof(T));
             T *to = Copy(begin(), where, items);
-#ifdef DINKUM_FILL_CALLED // for a T with a constructor: this one is inline, the next is called
+#if defined(DINKUM_FILL_CALLED) && !defined(DINKUM_FILLS_CALLED) // for a T with a constructor: this one is inline, the next is called
             for (size_type left = count; 0 < left; --left, ++to)
                 mAllocator.construct(to, copied);
 #else
@@ -259,7 +271,7 @@ public:
             copy_backward(where, before - count, before);
             fill(where, where + count, copied);
         }
-        DINKUM_SPEND8, DINKUM_SPEND8, DINKUM_SPEND8, size(), size();         // the inliner's budget, as the original has it
+        DINKUM_INSERT_SPENDS;                   // the inliner's budget, as the original has it
     }
 #else
     void reserve(size_type count);
@@ -371,7 +383,7 @@ private:
             first->~T();
 #endif
     }
-#if defined(DINKUM_FILL_CALLED) || defined(DINKUM_FILL_DEFINED)
+#if defined(DINKUM_FILL_CALLED) || defined(DINKUM_FILLS_CALLED) || defined(DINKUM_FILL_DEFINED)
     T *Fill(T *to, size_type count, const T &value);
 #else
     T *Fill(T *to, size_type count, const T &value)
@@ -387,12 +399,16 @@ private:
     }
 #endif
     template <class It>
+#ifdef DINKUM_COPY_CALLED               // its body is in another file, as Fill's
+    T *Copy(It first, It last, T *to);
+#else
     T *Copy(It first, It last, T *to)
     {
         for (; first != last; ++to, ++first)
             Construct(to, *first);
         return to;
     }
+#endif
 
     Allocator mAllocator;
     T *mFirst;

@@ -10,6 +10,10 @@ the call graph doesn't show.
 WON's region is counted, not checked: the game's lobby code includes WON's
 headers, and of an inline function both have the linker keeps the first copy,
 which is the game's. So WON's code calls those in the game region.
+
+"init" is no library: what VC6 makes for static objects (_$E in our objects), which
+runs from the CRT's table. It calls the game's constructors, and nothing of the
+game's calls it.
 """
 from __future__ import annotations
 
@@ -61,7 +65,7 @@ def main() -> int:
                 continue
             e = f.getEntryPoint().getOffset()
             reg = symbols.region_of(regions, e)
-            if reg in ("game", ""):
+            if reg == "init":
                 continue
             for ins in lst.getInstructions(f.getBody(), True):
                 for r in ins.getReferencesFrom():
@@ -69,7 +73,13 @@ def main() -> int:
                     if not (rt.isCall() or rt.isJump()):
                         continue
                     t = r.getToAddress().getOffset()
-                    if t in allowed or symbols.region_of(regions, t) != "game":
+                    to = symbols.region_of(regions, t)
+                    if reg in ("game", ""):
+                        if to == "init" and symbols.region_of(regions, ins.getAddress().getOffset()) != "init":
+                            print(f"regions: {e:08x} ({reg}) calls {t:08x} (init)", file=sys.stderr)
+                            bad += 1
+                        continue
+                    if t in allowed or to != "game":
                         continue
                     if reg in SHARED:
                         shared += 1
@@ -78,7 +88,7 @@ def main() -> int:
                         bad += 1
     if shared:
         print(f"regions: {shared} calls to inline functions shared with {', '.join(sorted(SHARED))}")
-    print("regions: ok" if not bad else f"regions: {bad} calls from a library into the game")
+    print("regions: ok" if not bad else f"regions: {bad} calls that contradict regions.tsv")
     return 1 if bad else 0
 
 

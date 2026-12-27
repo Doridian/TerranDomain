@@ -1,0 +1,35 @@
+# Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
+# ours that matches the original's (or is its equivalent) calls them where that calls these.
+# Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
+1000130d	func	??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODVertex@@@@@@QAEPAXI@Z	the instance that 1000137c calls; the same code as ??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODPolygon@@@@@@QAEPAXI@Z, ??_G?$UMemoryPoolChunk@U?$UListNode@PAVGELODMetaVertex@@@@@@QAEPAXI@Z, which the linker folds
+1000137c	func	?Clear@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAE_NXZ	the instance that 1000127f calls; the same code as ?Clear@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAE_NXZ, ?Clear@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE_NXZ, which the linker folds
+100013d9	func	?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QBEKXZ	the instance that 1000137c calls; the same code as ?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QBEKXZ, ?GetUsedCount@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QBEKXZ, which the linker folds
+10001455	func	?Clear@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NXZ	the instance that 10001433 calls
+100014b9	func	??1?$UMemoryPoolChunk@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	the instance that 10001455 calls
+100014d4	func	??_E?$UListNode@VU2DSparseArrayPointContainerNode@@@@QAEPAXI@Z	the instance that 100014b9 calls
+10001506	func	??0?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+10001540	func	??0?$UMemoryPool@U?$UListNode@PAVGELODVertex@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+1000157a	func	??0?$UMemoryPool@U?$UListNode@PAVGELODPolygon@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+100015b4	func	??0?$UMemoryPool@U?$UListNode@PAVGELODMetaVertex@@@@@@QAE@XZ	of the functions that nothing had named, ours fits here only
+1000176f	func	??_EDX7StdColorVertexArray@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10001843	func	??_EDX7Rasterizer@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+100018c8	func	??_EDX7TnLRasterizer@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10001aa9	func	??_EDX7Screen@@EAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10001c47	func	??_EDX7Surface@@MAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10002409	func	??_EDX7Movie@@EAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10002b4e	func	??_EDX7PolygonArray@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10003b45	func	??_EDX7StandardVertexArray@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10004b20	func	?what@exception@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+10004b24	func	?_Raise@exception@std@@QBEXXZ	the instance that 1000d6db calls
+10004b47	func	??1?$pair@VGEColor@@VGEVector@@@std@@QAE@XZ	the instance that 10008784 calls
+10004b48	func	??_Gexception@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+10004b65	func	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	the instance that 1000d6db calls
+10004bac	func	?what@logic_error@std@@UBEPBDXZ	of the functions that nothing had named, ours fits here only
+10004bb9	func	?_Doraise@logic_error@std@@MBEXXZ	of the functions that nothing had named, ours fits here only
+10004bc2	func	??_Glogic_error@std@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only; the same code as ??_Glength_error@std@@UAEPAXI@Z, which the linker folds
+10004c92	func	?Construct@std@@YAXPAUTransformStack@GERasterizer@@ABU23@@Z	the instance that 10004888 calls
+10008abf	func	?Construct@std@@YAXPAU?$pair@VGEColor@@VGEVector@@@1@ABU21@@Z	the instance that 10008a10 calls
+10008ae9	func	??4?$pair@VGEColor@@VGEVector@@@std@@QAEAAU01@ABU01@@Z	the instance that 10008a76 calls
+1000bf8c	func	?Construct@std@@YAXPAPAVGESurface@@ABQAV2@@Z	the instance that 1000d478 calls; the same code as ?Construct@std@@YAXPAPAVDX7Screen@@ABQAV2@@Z, which the linker folds
+1000c334	func	??_GUString@@UAEPAXI@Z	of the functions that nothing had named, ours fits here only
+1000d83c	func	?Construct@std@@YAXPAUGEVideoMode@@ABU2@@Z	the instance that 1000d1d9 calls

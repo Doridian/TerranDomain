@@ -10,6 +10,10 @@ struct ShallowsLine {
     GE2DPoint to;
 };
 
+struct ShallowsCandidate : public ShallowsLine {
+    float distance;             // squared
+};
+
 typedef std::vector<ShallowsLine> ShallowsLines;
 
 S32 FUN_10002c87(RandomMap &map);                       // GenerateShallows

@@ -1,7 +1,7 @@
 // DX7PolygonArray: triangles as Direct3D takes them.
-#include "DX7PolygonArray.h"
+#include <vector>       // the array forms of new and delete; before the class, whose destructor for arrays uses it
 
-#include <vector>       // the array forms of new and delete
+#include "DX7PolygonArray.h"
 
 DX7PolygonArray::DX7PolygonArray(U32 size)
 {

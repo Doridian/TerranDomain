@@ -1,0 +1,12 @@
+# What tools/emutest.py runs the `emulated` functions of config/mss/equiv.tsv on. It writes these
+# files itself (--search SECONDS --keep).
+# Columns: address	seed	what isn't as the seed has it
+# mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
+# it leaves where it was given a place on the stack
+100015e5	907669550	arg:0=358b0000 mem:358b0000=3b899000 out:b:14=b ret:12=36a9f000 arg:1=359e5100 mem:10005304=ffffffff ret:14=7 mem:100052b8=0 ret:0=36682000 ret:a=4cb99a3d ret:6=3c80d88b mem:1000530c=fffffffb ret:7=fffffffc ret:8=3
+100015e5	288545018	mem:10005304=386173ff ret:2=311ad400 ret:0=3bbf7100 arg:0=3f810000 mem:3bbf7100=39df7100 ret:5=0 mem:3f810000=3441a000 arg:1=4 ret:c=0
+100015e5	907669550	arg:0=358b0000 mem:358b0000=3b899000 out:b:14=36912000 ret:12=36a9f000 arg:1=359e5100 mem:10005304=ffffffff
+100015e5	907669550	arg:0=358b0000 mem:358b0000=3b899000 out:b:14=b ret:12=36a9f000 arg:1=359e5100 mem:10005304=ffffffff ret:14=7 mem:100052b8=0 ret:0=36682000 ret:a=4cb99a3d
+100015e5	907669550	arg:0=358b0000 mem:358b0000=33072000 out:b:14=36912000 ret:12=36a9f000 arg:1=359e5100 mem:10005304=ffffffff mem:358b0004=33072010 mem:358b0008=33072010 ret:16=340f7100 ret:f=37dbb000 ret:10=1 ret:13=0 ret:11=1
+100015e5	907669550	arg:0=358b0000 mem:358b0000=36912001 out:b:14=36912000 ret:12=36a9f000 arg:1=359e5100 mem:10005304=ffffffff ret:16=37db0000 ret:e=0 ret:14=0 mem:10005308=0
+100015e5	288545018	mem:10005304=4 ret:2=0 ret:0=3bbf7100 arg:0=3f810000 mem:3bbf7100=39df7100 ret:5=3c2ee100 mem:3f810000=3441a000 arg:1=38938100 ret:c=0 ret:6=3e69e100
