@@ -19,6 +19,10 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 
+// Less is inline in the original than in ours (docs/GAMECODE.md)
+#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
+#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
+
 // The forms and their controls, and the texts (our names)
 const U32 kFormGameSettings = 5;
 const U32 kFormSinglePlayer = 6;
@@ -155,7 +159,7 @@ S32 EEUIEEEECivBuilder::ProcessEvent(UIForm *, UIEntity *)
 
 S32 EEUIESPEOpen::ProcessEvent(UIForm *form, UIEntity *)
 {
-    ((UIEditBox *)form->GetControl(kSinglePlayerName))->SetText(DAT_00919308);
+    ((UIEditBox *)form->GetControl(kSinglePlayerName))->SetText(DAT_00918ea8.GetPlayerName());
     return 0;
 }
 
@@ -193,12 +197,12 @@ S32 EEUIESPERandomMap::ProcessEvent(UIForm *form, UIEntity *)
     UIManager *manager = form->GetManager();
 
     EEGameOptions::DAT_0091881c.mLock->WriteLock();
-    EEGameOptions::DAT_0091881c = EEGameOptions::DAT_00918eac;
+    EEGameOptions::DAT_0091881c = DAT_00918ea8.FUN_0049740f();
     name = ((UIEditBox *)form->GetControl(kSinglePlayerName))->GetText(0);
     if (name.GetLength() == 0)
         gResource->GetString(kStringDefaultName, name);
     else
-        DAT_00919308 = name;
+        DAT_00918ea8.SetPlayerName(name);
     if (FUN_004031e8(name)) {
         own.mColor = 0;
         own.mField_34 = true;
@@ -233,6 +237,7 @@ S32 EEUIESPERandomMap::ProcessEvent(UIForm *form, UIEntity *)
         DAT_0091984c->ProcessLocalUserInput(
             new NEMClientConnectionRequest(own.mName, DAT_00913260, DAT_00919868, false), kNESlotAll);
     } else {
+        LESS_INLINING_4; LESS_INLINING_4;
         gResource->GetString(kStringInvalidName, name);
         gUIManager->FUN_0065c6a9(name, 1, 0, NULL, true);
         EEGameOptions::DAT_0091881c.mLock->WriteUnlock();

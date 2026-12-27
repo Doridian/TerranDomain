@@ -23,8 +23,13 @@ ASSERT_SIZE(Class_004c2fc1, 0x50);
 
 class EEWonNet {
 public:
+    EEWonNet();                                 // 004c55df
     virtual ~EEWonNet();                        // 004c5924
 
+    bool FUN_00410707();                        // whether there is a CD key (EEUIEMultiplayerEvents.cpp)
+    void FUN_004c676d(const UWideString &name);         // has the password of an account sent by mail
+    void FUN_004c91a3(const char *name, const char *password);      // signs in
+    void FUN_004c9e16();                        // makes sure that the game is the newest, before signing in
     void FUN_004ca0f5();                        // lets go of the two sounds it plays
     bool FUN_004c86a0(S32);
     void FUN_004c9df8(Class_004c2fc1 &game);    // gives what it tells

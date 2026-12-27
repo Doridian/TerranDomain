@@ -1,0 +1,7 @@
+// <string> for those that name std::string: it's with what the containers throw (stdexcept).
+#ifndef DINKUM_STRING
+#define DINKUM_STRING
+
+#include "stdexcept"
+
+#endif

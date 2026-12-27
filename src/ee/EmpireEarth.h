@@ -140,8 +140,8 @@ extern UString DAT_00919384;                   // and the last scenario
 extern UWideString DAT_00919748;               // set at the program's start; the loading form can show it
 extern bool DAT_00917998;                      // the menu for games with others was chosen, not one of the others
 extern U32 DAT_00917968;                       // 2 as a saved game is loaded; nothing reads it
-extern UString DAT_00919394;                   // the password for the search in the lobby
-extern UString DAT_008cf538;                   // and what is searched for
+extern UString DAT_00919394;                   // the password of the account in the lobby, if it's kept
+extern UString DAT_008cf538;                   // and what was typed last
 extern bool DAT_008b0fa8;                      // set as a game starts
 extern UString DAT_00913a58;                   // the name of the interface's thread
 extern GEFont *gFontArial10;

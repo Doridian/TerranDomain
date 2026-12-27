@@ -64,6 +64,10 @@
 0040f5f5	func	EEGameVariant::~EEGameVariant	stores the class's vtable 00825ac0, called by its deleting destructor 0040f5d9
 0040f5fc	func	EEGameVariant::Create	the code of lle's exported UIBackgroundTable::Create (lle:10063cf0) for this table: open, count, resize, a row and an object each, close
 0040f7f4	func	EEGameVariant::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
+0040ff2a	func	?ProcessEvent@EEUIEMSStartGame@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIEMSStartGame (RTTI), in the slot of this function's in its base class; the analysis never got there
+0041076f	func	WONAPI::CDKey::~CDKey	tidies the string and lets go of the pointer that 0068ab90 makes, for the two locals of 00410707 and 004107aa
+0041078b	func	WONAPI::RefCount::FUN_0041078b	counts +4 down and deletes itself through slot 0 at 0; 004c5924 calls it for the AsyncOps of EEWonNet, which are WONAPI::RefCount's (RTTI)
+00410c0f	func	?ProcessEvent@EEUIEMSOpenMultiplayerScreen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIEMSOpenMultiplayerScreen (RTTI), in the slot of this function's in its base class
 0041181f	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsOnTiles@@_N@Z	the template of 00488b73 with another test: 00411396 calls it
 004119bd	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsInHull@@_N@Z	the template of 00488b73 with another test: 004113bc calls it
 004120ab	func	?push_back@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QAEXABV?$U2DPoint@J@@@Z	EECPIntelligence.cpp's functions call this instance
@@ -2182,6 +2186,7 @@
 0068443e	func	ImmGetContext	the linker's thunk: jmp [008230ac], the import of imm32.dll
 00684444	func	ImmGetCompositionStringA	the linker's thunk: jmp [008230b0], the import of imm32.dll
 0068444a	func	ImmSetOpenStatus	the linker's thunk: jmp [008230b4], the import of imm32.dll
+0068ab90	func	WONAPI::CDKey::CDKey	stores the vtable of WONAPI::CDKey (RTTI) in a local of 00410707 and 004107aa
 007e9370	func	png_get_valid	libpng 1.0.12, pngget.c: matches byte for byte (make libs-check)
 007e9390	func	png_get_rowbytes	libpng 1.0.12, pngget.c: matches byte for byte (make libs-check)
 007e93b0	func	png_get_IHDR	libpng 1.0.12, pngget.c: matches byte for byte (make libs-check)

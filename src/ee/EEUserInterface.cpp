@@ -530,11 +530,11 @@ void EEUserInterface::FUN_00660248()
         gUIManager->GetFormByID(0x26)->SetFormOpenEvent(event);
         event->Dereference();
         if (((UICheckBox *)form->GetControl(0x1c))->GetIsChecked() == true)
-            DAT_00919394 = UString(((UIEditBox *)form->GetControl(0x16))->GetText(0));
+            DAT_00918ea8.SetWonNetPassword(UString(((UIEditBox *)form->GetControl(0x16))->GetText(0)));
         else
-            DAT_00919394 = UString("");
+            DAT_00918ea8.SetWonNetPassword(UString(""));
         DAT_00918ea8.FUN_0052aa81();
-        DAT_008cf538 = UString(((UIEditBox *)form->GetControl(0x16))->GetLines()[0]);
+        DAT_008cf538 = UString(((UIEditBox *)form->GetControl(0x16))->GetText(0));
         gUIManager->PopTo(gUIManager->GetFormByID(0x1e));
         gUIManager->Push(gUIManager->GetFormByID(0x26));
     }

@@ -87,7 +87,7 @@ public:
         last = mCaretIndex;
     }
     S32 GetStartingDisplayIndex() const { return mStartingDisplayIndex; }
-    const char *GetText(U32 line) const;
+    const char *GetText(U32 line) const { return mLines[line]; }    // the game mostly calls its import
     S32 GetTextAsInt(U32 line) const { return atoi(mLines[line]); }
     void Paste();
     void SelectText();                              // all of it

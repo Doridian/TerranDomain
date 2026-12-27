@@ -21,7 +21,17 @@ public:
     basic_string(const basic_string &other) : mAllocator(other.mAllocator) { _Tidy(false); assign(other, 0, npos); }
     ~basic_string() { _Tidy(true); }
 
-    __declspec(dllimport) basic_string &assign(const C *from, size_type count);
+    // inline in the library's class, too (see _Tidy)
+    __declspec(dllimport) basic_string &assign(const C *from, size_type count)
+    {
+        if (_Inside(from))
+            return assign(*this, from - c_str(), count);
+        if (_Grow(count, true)) {
+            memcpy(mText, from, count);
+            _Eos(count);
+        }
+        return *this;
+    }
     __declspec(dllimport) basic_string &assign(const basic_string &other, size_type first, size_type count);
 
     const C *c_str() const { return mText == 0 ? _Nullstr() : mText; }
@@ -29,6 +39,9 @@ public:
     static __declspec(dllimport) const size_type npos;
 
 private:
+    __declspec(dllimport) void _Eos(size_type size);                // it's as long as that
+    __declspec(dllimport) bool _Grow(size_type size, bool trims);   // has room for that; false if there's nothing to copy
+    __declspec(dllimport) bool _Inside(const C *from);
     static __declspec(dllimport) const C *_Nullstr() { static const C _C = C(0); return &_C; }
     // inline in the library's class, too, and always too much for the compiler:
     // it calls the runtime's, but doesn't keep its address in a register

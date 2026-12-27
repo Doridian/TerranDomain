@@ -138,6 +138,14 @@ public:
     U32 GetScreenID() const { return mValues.mScreenID; }
     U32 GetBackBufferCount() const { return mValues.mUnknown524; }              // (our name)
     float GetMaxNumberOfSounds() const { return mValues.mMaxNumberOfSounds; }
+    const UWideString &GetPlayerName() const { return mValues.mPlayerName; }
+    const UWideString &GetHostGameName() const { return mValues.mHostGameName; }
+    const UWideString &GetSierraUserID() const { return mValues.mSierraUserID; }
+    const UString &GetWonNetPassword() const { return mValues.mWonNetPassword; }
+    void SetPlayerName(const UWideString &name) { mValues.mPlayerName = name; }
+    void SetHostGameName(const UWideString &name) { mValues.mHostGameName = name; }
+    void SetSierraUserID(const UWideString &name) { mValues.mSierraUserID = name; }
+    void SetWonNetPassword(const UString &password) { mValues.mWonNetPassword = password; }
 
     URegistry mRegistry;
     Class_0052779d mValues;

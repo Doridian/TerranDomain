@@ -940,12 +940,6 @@ void UIEditBox::GetSelectedTextRectangle(U32 line, U32 first, U32 last, GERectan
     rectangle.And(mTextRectangle);
 }
 
-// Out of the header: the game calls it by its import
-const char *UIEditBox::GetText(U32 line) const
-{
-    return mLines[line];
-}
-
 void UIEditBox::GetText(U32 firstLine, U32 lastLine, U32 firstIndex, U32 lastIndex, UWideString &text) const
 {
     UWideString last;

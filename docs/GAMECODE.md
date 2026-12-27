@@ -216,7 +216,7 @@ the part that was needed: who writes the class completes the header.
 | `EEUnitClass.h`, `EEUC*.h` | what `dbobjects` says of a kind of unit, and a subclass with the behaviour of each class type. `EEUnit::mClass` |
 | `EEUnitClassUpgrade.h`, `EEUnitClassImprovement.h` | the same numbers as one player has them, with upgrades. `EEUnit::mUpgrade`. Written |
 | `RTSPlayer.h`, `EEPlayer.h`, `EEHumanPlayer.h` | a player: the engine's part, the game's, and one that a person plays. Written |
-| `EEComputerPlayer.h`, `Class_0048737e.h`, `EECPCivilizationManager.h`, `EECPResourceManager.h`, `EECPBuildManager.h`, `EECPUnitManager.h`, `EECPUMGatherUnitsScreenBase.h` | a computer player, its resource areas and the managers of its towns, of what it gathers, builds and trains, and the ways to count its units ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `EECPUnitManager.h`, the units, are parts |
+| `EEComputerPlayer.h`, `EECPResourceCenter.h`, `EECPCivilizationManager.h`, `EECPResourceManager.h`, `EECPBuildManager.h`, `EECPUnitManager.h`, `EECPUMGatherUnitsScreenBase.h` | a computer player, its resource areas and the managers of its towns, of what it gathers, builds and trains, and the ways to count its units ([COMPUTERPLAYER.md](COMPUTERPLAYER.md)). Written; the other `EECP*.h` and `EECPUnitManager.h`, the units, are parts |
 | `UnitClassRows.h` | the rows of `dbobjects` that the code knows by number |
 | `EEPlayerStatistics.h`, `EEPPlayerEventList.h` | what a player has done, for the charts, and what happened to him, for the small map. Written |
 | `EEGroup.h`, `EESelectedGroup.h`, `EESavedGroup.h`, `EEActiveGroup.h` | groups of units: what a player has selected, what he saved under a number, and those with an order. Written |
@@ -1495,6 +1495,7 @@ the executable, in `UI Events\`; `src/ee/` has a file for each form or group of 
 | introduction of a scenario (19) | `EEUIESIE*`, `EEUISCIFormManager` | `EEUIEScenarioIntroEvents.cpp` |
 | options in a game (28) | `EEUIEMGOE*` | `EEUIEGameOptionsEvents.cpp` |
 | choice of a campaign (8) | `EEUIEPCE*` | `EEUIEPlayCampaignEvents.cpp` |
+| multiplayer (30) | `EEUIEMS*` but for the main menu's `EEUIEMSE*` | `EEUIEMultiplayerEvents.cpp` |
 | settings (5) | `EEUIEGSE*`, and the camera's `EEUIEGrabScroll`, `EEUIEKeyboardScroll`, `EEUIEHotKeyZoom` | `EEUIEGameSettingsEvents.cpp` |
 | set-up of a skirmish or a game on the network (26) | `EEUIELE*` | `EEUIEGameSetupEvents.cpp` |
 | a campaign's scenarios (33) | `EEUIECSSE*` | `EEUIECampaignScenariosEvents.cpp` |
