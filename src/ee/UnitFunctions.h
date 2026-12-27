@@ -112,7 +112,13 @@ EEComplexUnit *FUN_00638670(EEUnit *unit, U32 player, bool);        // makes a u
 void FUN_006368f4(EEUnit *building);                                        // onto the tiles it takes
 void FUN_00636b26(EEUnit *building);
 void FUN_006377b0(EEUnit *building);                                        // and off them
-void FUN_0063797d(EEUnit *building);
+void FUN_0063797d(EEUnit *building);                        // off its tiles
+float FUN_0062a199(EEUnit *unit, const GE3DPoint &location);    // the highest ground around it
+// which pieces of a wall go on the tiles of a row
+void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, EEMap *map);
+// how one is shown: its animation, and the location is turned
+S32 FUN_0063842b(GETransformation &location, S32 piece, S32 steepness);
+void FUN_00638628(EEComplexUnit *wall, S32 piece, S32 steepness);   // makes a wall that piece
 float FUN_0062d563(const U2DPoint<S32> &from, const U2DPoint<S32> &to);     // the way from one tile to another, as a yaw
 // what holds some units: which 1 those that can't enter tiles of type 1, 2 those that can, else all; the first one always
 void FUN_0062c8a6(std::vector<EEComplexUnit *> &units, GERectangle &bounds, S32 which);
@@ -302,7 +308,6 @@ float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
 // the tile so many tiles away: 0 to 7 are south-west, west, north-west, north, south, south-east, east, north-east
 void FUN_00632e7c(S32 x, S32 y, S32 *otherX, S32 *otherY, S32 direction, S32 distance);
-void FUN_0063305a(EEComplexUnit *unit, std::vector<U2DPoint<S32> > &tiles, float more);     // the tiles it stands on
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
 float FUN_00637b76(float yaw, float least, float most);     // turned by a random part of a turn, in percent
 void FUN_005f8554(float x, float y, float radius, EEPlayer *player);    // the player sees a circle

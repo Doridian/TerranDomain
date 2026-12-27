@@ -6,6 +6,7 @@
 #include "Watch.h"
 
 #include "../../src/ee/UnitFunctions.h"
+#include "../../src/lle/GETerrainMesh.h"
 
 static void PlaceWalls(Test &t)
 {
@@ -79,5 +80,58 @@ DIFFTEST(WallPosts, "FUN_0062e73b")
         for (i = t.Random(0, 6); i > 0; i--)
             tiles.push_back(U2DPoint<S32>(t.Random(2, 7), t.Random(2, 7)));
         post(walls, tiles, sPlayers[2], sMap);
+    }
+}
+
+static U32 sSteepness[kSize * kSize];
+
+static S32 __fastcall HowSteep(EEMap *, int, U32 x, U32 y)
+{
+    return sSteepness[y * kSize + x];
+}
+
+DIFFTEST(PiecesOfRow, "FUN_00636cdc")
+{
+    void (*choose)(std::vector<U2DPoint<S32> > &, std::vector<S32> &, EEMap *);
+    t.Function(choose);
+    MakeWorld(t);
+    GETerrainMesh &mesh = *new (&sMap->GetTerrainMesh()) GETerrainMesh;
+    mesh.CreateFlatMesh(6, 6);
+    Replace(t, "EEMap::FUN_00517c10", (void *)HowSteep);
+    while (t.Case(40000)) {
+        std::vector<U2DPoint<S32> > tiles;
+        std::vector<S32> pieces;
+        float step = t.OneIn(2) ? 0.1f : 0.41f;
+        S32 x, y, dx = 0, dy = 0;
+
+        for (y = 0; y < 13; y++)
+            for (x = 0; x < 13; x++)
+                if (mesh.GetIsValidPoint(x, y))
+                    mesh.SetZ(x, y, step * t.Random(0, 2));
+        for (y = 0; y < kSize * kSize; y++) {
+            sTiles[y]->mHeight = step * t.Random(0, 2);
+            sSteepness[y] = t.OneIn(2) ? 2 : t.Random(0, 3);
+        }
+        do {
+            x = t.Random(0, kSize - 1);
+            y = t.Random(0, kSize - 1);
+        } while (!mesh.GetIsValidTile(x, y));
+        for (S32 i = t.Random(0, 9); i > 0; i--) {
+            tiles.push_back(U2DPoint<S32>(x, y));
+            if (t.OneIn(4) || i == 1 || dx == 0 && dy == 0) {
+                dx = t.Random(-1, 1);
+                dy = t.Random(-1, 1);
+            }
+            // the mesh has the shape of a rhombus
+            if (x + dx < 0 || y + dy < 0 || x + dx >= kSize || y + dy >= kSize || !mesh.GetIsValidTile(x + dx, y + dy))
+                dx = dy = 0;
+            x += dx;
+            y += dy;
+        }
+        pieces.resize(t.Random(0, 3), 7);
+        choose(tiles, pieces, (EEMap *)sMap);
+        t.Put((U32)pieces.size());
+        for (U32 j = 0; j < pieces.size(); j++)
+            t.Put(pieces[j]);
     }
 }

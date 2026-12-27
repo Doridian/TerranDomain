@@ -820,6 +820,9 @@
 00629111	EEFOLocationScreenEnsureContinentAndPathOverlay::FUN_00629111	emulated	order: the two results are the other way round, and so are the jumps to them
 00629829	FUN_00629829	emulated	the original walks with a pointer and an index, ours with an index alone
 00629859	FUN_00629859	tested	registers: the count of units is in ebx in the original, in edi in ours; two of the vectors' accesses are inline in ours
+0062a199	FUN_0062a199	tested	inlining: the vector's begin and the iterator's operator[] are calls in the original where ours has them inline, and which registers hold the locals
+0062a476	FUN_0062a476	tested	the order of the last pop and the store
+0062a522	FUN_0062a522	tested	inlining: the vector's begin and the iterator's operator[] are calls in the original where ours has them inline, and which registers hold the locals
 0062a886	FUN_0062a886	tested	the original has the code of every case for itself, ours puts those together that do the same
 0062bfca	FUN_0062bfca	tested	the size's limit is a register in the original; access to the units is inline in ours
 0062c443	FUN_0062c443	tested	which registers hold the square's corner and the vector
@@ -855,6 +858,7 @@
 0063234d	FUN_0063234d	tested	the library's calls are inline in ours, the sums in another order
 0063286b	FUN_0063286b	tested	one address is computed before the tests of the class in the original, and an empty vector is told by another instruction
 00632a8b	FUN_00632a8b	tested	the library's calls are inline in ours; the loops over a wall's parts load less
+0063305a	FUN_0063305a	tested	the order of two instructions: the length is copied before the vector's x is multiplied by it, ours loads x first
 00633338	FUN_00633338	tested	registers and the locals' places: the length of a side is computed twice in the original
 00633413	FUN_00633413	emulated	a coordinate goes over the stack before it is converted in ours
 006335d6	FUN_006335d6	emulated	the operands of two multiplications are the other way round
@@ -863,15 +867,20 @@
 00635288	FUN_00635288	emulated	order: the squares of the two differences are computed in the other order, their sum is the same
 00635463	FUN_00635463	tested	which values stay on the floating point stack, and which locals registers
 00635629	FUN_00635629	emulated	order: two registers are saved after the types of a dynamic_cast are pushed
+00635924	FUN_00635924	tested	the larger side is compared by jumps the other way, and the margin is in another register
 00635aed	FUN_00635aed	tested	which locals registers hold, and the tile's address: made once from its index in the original
 00635b6e	FUN_00635b6e	tested	inlining: the vector's begin and operator[] are calls in the original where they're inline in ours
 00636262	FUN_00636262	emulated	registers and the locals' places; the search in the regions is inline in ours in part
 00636582	FUN_00636582	tested	two accesses to the tiles are calls in the original, inline in ours
 0063665f	FUN_0063665f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours
+00636734	FUN_00636734	tested	inlining: the vector's begin and the iterator's operator[] are calls in the original where ours has them inline, and which registers hold the locals
 006368f4	FUN_006368f4	tested	the corners of the regions' rectangle are made by calls in the original, inline in ours
 00636c96	FUN_00636c96	emulated	jumps: the end is there twice in ours
+00636cdc	FUN_00636cdc	tested	the vectors' begin and operator[] are calls in the original in other places than in ours, and the equal ends of the branches are shared differently
 006377b0	FUN_006377b0	tested	as 006368f4
 00637f5a	FUN_00637f5a	tested	an unused address, and one access to the weapon's points inline in ours
+0063842b	FUN_0063842b	tested	which of the equal ends of the cases are shared
+0063892e	FUN_0063892e	tested	inlining: the vector's begin and the iterator's operator[] are calls in the original where ours has them inline, and which registers hold the locals
 00638c1b	FUN_00638c1b	emulated	the hit points stay on the FPU's stack once more, and a number goes over the stack once less
 00638d96	FUN_00638d96	tested	one block, for ground that isn't flat, stands before the next in the original, behind it in ours
 00638fb3	FUN_00638fb3	tested	as 00638d96; and the editor's page of units is asked for with a call

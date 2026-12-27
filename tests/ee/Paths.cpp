@@ -394,7 +394,7 @@ DIFFTEST(BlockShip, "Class_0041d812::FUN_0041d920")
     bool (Class_0041d812::*block)(EEComplexUnit *);
     t.Function(block);
     sRun = &t;
-    Replace(0x0063305a, PlaceShip);
+    Replace(t, "FUN_0063305a", PlaceShip);
     while (t.Case(20000)) {
         MakeShips(t);
         std::vector<U2DPoint<S32> > known;

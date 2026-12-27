@@ -3,8 +3,10 @@
 // of one that is planned from place to place.
 #include "UnitFunctions.h"
 #include "../lle/GEModel.h"
+#include "../lle/GETerrainMesh.h"
 #include "../lle/UMath.h"
 #include "EEComplexUnit.h"
+#include "EEGhostUnit.h"
 #include "EEMap.h"
 #include "EEPlayer.h"
 #include "EEUnitClass.h"
@@ -247,4 +249,237 @@ void FUN_00637a43(std::vector<U2DPoint<S32> > &tiles)
             lastY = y;
         }
     }
+}
+
+// The directions of a row (our names)
+enum {
+    kRowDiagonalDown = 1,       // x and y go different ways
+    kRowAlongY,
+    kRowDiagonalUp,
+    kRowAlongX
+};
+
+const float kLevel = 0.4f;                              // heights nearer than this are the same (our name)
+
+// Whether two tiles' corners are as high as each other's
+static inline bool IsLevel(const GETerrainMesh &mesh, S32 x, S32 y, S32 x2, S32 y2)
+{
+    float difference = mesh.GetZ(x, y) - mesh.GetZ(x2, y2);
+
+    if (difference < 0.0f)
+        difference = -difference;
+    return difference < kLevel;
+}
+
+// A tile's piece depends on the direction to the next one, which must be that to
+// the last one, too, and on the ground: where it's steep (two corners much higher
+// than the lowest), the pieces are those that go up or down. The first tile gets
+// none by that, and neither do corners and the last: 0, a post.
+void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, EEMap *map)
+{
+    float lastHeight = 0.0f;
+    S32 lastSteepness = 0;
+    U32 count = tiles.size();
+    S32 direction = 0;
+    S32 lastY = 0;
+    S32 lastX = 0;
+    U32 i;
+
+    pieces.resize(count, 0);
+    for (i = 0; i < count; i++)
+        pieces.begin()[i] = 0;
+    for (i = 1; i < count; i++) {
+        S32 x = tiles.begin()[i].GetX();
+        S32 y = tiles.begin()[i].GetY();
+        S32 acrossX = tiles.begin()[i - 1].GetX() - x;
+        bool isXDown = acrossX >= 0;
+        if (!isXDown)
+            acrossX = -acrossX;
+        S32 acrossY = tiles.begin()[i - 1].GetY() - y;
+        bool isYDown = acrossY >= 0;
+        if (!isYDown)
+            acrossY = -acrossY;
+        RTSTile *tile = map->FUN_004039ac(x, y);
+        S32 steepness = map->FUN_00517c10(x, y);
+        float height = tile->mHeight;
+        const GETerrainMesh &mesh = map->GetTerrainMesh();
+
+        if (acrossX == 0 && acrossY == 1) {
+            if (direction != kRowAlongY) {
+                direction = kRowAlongY;
+            } else if (lastHeight - height >= kLevel) {
+                if (lastSteepness == 2)
+                    pieces.begin()[i - 1] = isYDown ? 5 : 7;
+                else
+                    pieces.begin()[i - 1] = 0;
+            } else if (height - lastHeight >= kLevel) {
+                if (lastSteepness == 2)
+                    pieces.begin()[i - 1] = isYDown ? 7 : 5;
+                else
+                    pieces.begin()[i - 1] = 0;
+            } else if (lastSteepness == 2) {
+                if ((IsLevel(mesh, lastX, lastY, x, y) && IsLevel(mesh, lastX + 1, lastY, x + 1, y)
+                     && IsLevel(mesh, lastX, lastY + 1, x, y + 1) && IsLevel(mesh, lastX + 1, lastY + 1, x + 1, y + 1))
+                    || (steepness == 1
+                        && (mesh.GetZ(lastX, lastY) > mesh.GetZ(lastX + 1, lastY)
+                            || mesh.GetZ(lastX + 1, lastY) > mesh.GetZ(lastX, lastY))))
+                    pieces.begin()[i - 1] = 2;
+                else if (mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY))
+                    pieces.begin()[i - 1] = 7;
+                else
+                    pieces.begin()[i - 1] = 5;
+            } else if (lastSteepness == 1) {
+                pieces.begin()[i - 1] = 0;
+            } else {
+                pieces.begin()[i - 1] = 2;
+            }
+        } else if (acrossY == 0) {
+            if (acrossX == 1) {
+                if (direction != kRowAlongX) {
+                    direction = kRowAlongX;
+                } else if (lastHeight - height >= kLevel) {
+                    if (lastSteepness == 2)
+                        pieces.begin()[i - 1] = isXDown ? 8 : 6;
+                    else
+                        pieces.begin()[i - 1] = 0;
+                } else if (height - lastHeight >= kLevel) {
+                    if (lastSteepness == 2)
+                        pieces.begin()[i - 1] = isXDown ? 6 : 8;
+                    else
+                        pieces.begin()[i - 1] = 0;
+                } else if (lastSteepness == 2) {
+                    if ((IsLevel(mesh, lastX, lastY, x, y) && IsLevel(mesh, lastX + 1, lastY, x + 1, y)
+                         && IsLevel(mesh, lastX, lastY + 1, x, y + 1)
+                         && IsLevel(mesh, lastX + 1, lastY + 1, x + 1, y + 1))
+                        || (steepness == 1
+                            && (mesh.GetZ(lastX, lastY) > mesh.GetZ(lastX, lastY + 1)
+                                || mesh.GetZ(lastX, lastY + 1) > mesh.GetZ(lastX, lastY))))
+                        pieces.begin()[i - 1] = 1;
+                    else if (mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY))
+                        pieces.begin()[i - 1] = 6;
+                    else
+                        pieces.begin()[i - 1] = 8;
+                } else if (lastSteepness == 1) {
+                    pieces.begin()[i - 1] = 0;
+                } else {
+                    pieces.begin()[i - 1] = 1;
+                }
+            }
+        } else if (acrossX == 1 && acrossY == 1) {
+            if (isYDown == isXDown) {
+                if (direction != kRowDiagonalUp) {
+                    direction = kRowDiagonalUp;
+                } else {
+                    float difference = lastHeight - height;
+                    if (difference < 0.0f)
+                        difference = -difference;
+                    if (lastSteepness == 2)
+                        pieces.begin()[i - 1] = mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY) ? 12 : 10;
+                    else
+                        pieces.begin()[i - 1] = difference < kLevel ? 4 : 0;
+                }
+            } else if (direction != kRowDiagonalDown) {
+                direction = kRowDiagonalDown;
+            } else {
+                float difference = lastHeight - height;
+                if (difference < 0.0f)
+                    difference = -difference;
+                if (lastSteepness == 2)
+                    pieces.begin()[i - 1] = mesh.GetZ(lastX + 1, lastY + 1) < mesh.GetZ(lastX, lastY) ? 9 : 11;
+                else
+                    pieces.begin()[i - 1] = difference < kLevel ? 3 : 0;
+            }
+        }
+        lastHeight = height;
+        lastSteepness = steepness;
+        lastY = y;
+        lastX = x;
+    }
+}
+
+// The steepness, 0 to 12 as FUN_00517c10 has it, is for nothing
+S32 FUN_0063842b(GETransformation &location, S32 piece, S32)
+{
+    S32 animation;
+
+    switch (piece) {
+    case 1:
+        animation = 9;
+        location.SetOrientationYPR(kUMHalfPi, 0.0f, 0.0f);
+        break;
+    case 2:
+        animation = 9;
+        break;
+    case 3:
+        animation = 10;
+        location.SetOrientationYPR(0.7853982f, 0.0f, 0.0f);
+        break;
+    case 4:
+        animation = 10;
+        location.SetOrientationYPR(2.3561945f, 0.0f, 0.0f);
+        break;
+    case 5:
+        animation = 6;
+        break;
+    case 6:
+        animation = 6;
+        location.SetOrientationYPR(kUMHalfPi, 0.0f, 0.0f);
+        break;
+    case 7:
+        animation = 6;
+        location.SetOrientationYPR(3.1415927f, 0.0f, 0.0f);
+        break;
+    case 8:
+        animation = 6;
+        location.SetOrientationYPR(4.712389f, 0.0f, 0.0f);
+        break;
+    case 9:
+        animation = 3;
+        location.SetOrientationYPR(3.926991f, 0.0f, 0.0f);
+        break;
+    case 10:
+        animation = 3;
+        location.SetOrientationYPR(5.4977875f, 0.0f, 0.0f);
+        break;
+    case 11:
+        animation = 3;
+        location.SetOrientationYPR(0.7853982f, 0.0f, 0.0f);
+        break;
+    case 12:
+        animation = 3;
+        location.SetOrientationYPR(2.3561945f, 0.0f, 0.0f);
+        break;
+    case 0:
+    default:
+        animation = 11;
+    }
+    return animation;
+}
+
+void FUN_006383e9(EEGhostUnit *ghost, S32 piece, S32 steepness)
+{
+    GETransformation location(ghost->mLocation);
+
+    ghost->FUN_005f4db7(FUN_0063842b(location, piece, steepness));
+    ghost->mLocation = location;
+}
+
+void FUN_00638628(EEComplexUnit *wall, S32 piece, S32 steepness)
+{
+    GETransformation location(wall->mModel.GetLocation());
+
+    S32 animation = FUN_0063842b(location, piece, steepness);
+    wall->FUN_005efd6d(animation, -1, false);
+    wall->FUN_005f043b(location, true);
+}
+
+void FUN_00629d75(std::vector<U2DPoint<S32> > &tiles, S32 technology, U32 number)
+{
+    EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
+    std::vector<S32> pieces;
+
+    FUN_00637a43(tiles);
+    FUN_0062f9e9(tiles);
+    FUN_00636cdc(tiles, pieces, EEWorld::DAT_00918300.GetMap());
+    FUN_005f4a1c(tiles, pieces, technology, player, 0.0f);
 }

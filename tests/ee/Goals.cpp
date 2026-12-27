@@ -459,7 +459,7 @@ DIFFTEST(GatherWaitingArea, "EEUGGather::FUN_0060fe7e")
 {
     bool (EEUGGather::*find)(EEComplexUnit *);
     t.Function(find);
-    Replace(0x00636734, TilesAround);
+    Replace(t, "FUN_00636734", TilesAround);
     Replace(t, "EEAIContinentManager::FUN_0042c52f", SectorOf);
     Replace(t, "EEAIContinentManager::FUN_00425fd4", RegionOf);
     Replace(t, "EEAIPathSubSector::FUN_0041e7c3", IsNeighbour);
@@ -737,7 +737,7 @@ DIFFTEST(GatherTriggers, "EEUGGather::FUN_0062871e")
     Replace(0x00637f5a, IsWallBetween);
     Replace(t, "EEAIContinentManager::FUN_00412f4c", AreaNumber);
     Replace(t, "EEUCBasicCitizen::FUN_005ffe43", CanReach);
-    Replace(0x00635924, PathCost);
+    Replace(t, "FUN_00635924", PathCost);
     while (t.Case(20000)) {
         MakeGather(t);
         if (t.OneIn(5))

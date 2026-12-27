@@ -935,7 +935,7 @@ DIFFTEST(TransportGetsOut, "EEUCTransport::FUN_006092f3")
     Watch(t, "EEMap::FUN_0051200b", "iiL:v");
     Watch(t, "EEComplexUnit::FUN_005f033a", "lb:v");
     Watch(t, "EEComplexUnit::FUN_0060a86b", "l:d");
-    Watch(0x635924, "way", "_utib:f");
+    Watch(t, "FUN_00635924", "_utib:f");
     while (t.Case(50000)) {
         MakePlaces(t);
         U2DPoint<S32> places[3];
