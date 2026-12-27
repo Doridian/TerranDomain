@@ -244,7 +244,7 @@ public:
     // that belongs to an upgrade of an epoch before
     static bool FUN_005bbd39(EETechTree *tree, U32 object, U32 &flags);
     // whether a technology's effect on a unit's media counts: none after it is of an epoch before the start
-    static bool FUN_005bc011(EETechTree *tree, S32 id, U32 object, S32 effectType);
+    static bool FUN_005bc011(EETechTree *tree, S32 id, S32 object, S32 effectType);
     void FUN_005bc3b1(S32 id);                      // tells the player that he has it
     void FUN_005bc417();                            // makes obsolete what is, of all epochs so far
     void FUN_005bc47d(S32 id);                      // notes it for 005bb8c5: obsolete

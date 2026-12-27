@@ -20,13 +20,10 @@
 // so have a name in config/ee/symbols.tsv for one at most
 #define MEMBER(tree, name, address) \
     void tree::name() { ((void(__fastcall *)(void *))address)(this); }
-typedef std::tree<UString, std::pair<const UString, U32>, std::less<UString>,
-    std::allocator<std::pair<const UString, U32> > > ByName;
 typedef std::tree<U32, std::pair<const U32, UString>, std::less<U32>,
     std::allocator<std::pair<const U32, UString> > > ByNumber;
 typedef std::tree<UString, std::pair<const UString, EEUnitActionMap *>, std::less<UString>,
     std::allocator<std::pair<const UString, EEUnitActionMap *> > > Scripts;
-MEMBER(ByName, Init, 0x0061aaa6)
 MEMBER(ByNumber, Init, 0x0061aaa6)
 MEMBER(Scripts, Init, 0x0061aaa6)
 

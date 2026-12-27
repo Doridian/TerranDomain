@@ -1,5 +1,6 @@
 // The containers of ee's sources whose members src/dinkum only declares, where
 // nothing says where the original's are (make difftest names them).
+// What src/ee/*Instances.cpp have isn't made here again: their own functions are linked in.
 #include "../difftest/Dinkum.inl"
 
 #include "../../src/common/Types.h"
@@ -52,48 +53,40 @@ typedef std::pair<const unsigned char, unsigned char> SlotPair;
 typedef std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::allocator<SlotPair> > SlotTree;
 template class std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::allocator<SlotPair> >;
 // VC6 doesn't instantiate a nested class's member that's defined outside
-void TileTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 void SlotTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const U32, U32> CountPair;
 typedef std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> > CountTree;
 template class std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> >;
-void CountTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const unsigned short, U32> AreaPair;
 typedef std::tree<unsigned short, AreaPair, std::less<unsigned short>, std::allocator<AreaPair> > AreaTree;
 template class std::tree<unsigned short, AreaPair, std::less<unsigned short>, std::allocator<AreaPair> >;
-void AreaTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const U32, GE3DPoint> LocationPair;
 typedef std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> > LocationTree;
 template class std::tree<U32, LocationPair, std::less<U32>, std::allocator<LocationPair> >;
-void LocationTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 // what upgrades each unit
-typedef std::pair<const U32, Upgrades_005bca73> UpgradesPair;
-typedef std::tree<U32, UpgradesPair, std::less<U32>, std::allocator<UpgradesPair> > UpgradesTree;
-template class std::tree<U32, UpgradesPair, std::less<U32>, std::allocator<UpgradesPair> >;
+typedef std::pair<const S32, Upgrades_005bca73> UpgradesPair;
+typedef std::tree<S32, UpgradesPair, std::less<S32>, std::allocator<UpgradesPair> > UpgradesTree;
+template class std::tree<S32, UpgradesPair, std::less<S32>, std::allocator<UpgradesPair> >;
 void UpgradesTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 typedef std::pair<const U2DPoint<S32>, U32> PlaceCountPair;
 typedef std::tree<U2DPoint<S32>, PlaceCountPair, std::less<U2DPoint<S32> >, std::allocator<PlaceCountPair> > PlaceCountTree;
 template class std::tree<U2DPoint<S32>, PlaceCountPair, std::less<U2DPoint<S32> >, std::allocator<PlaceCountPair> >;
-void PlaceCountTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const U32, EEPathManager::DestinationCounts *> UnitCountsPair;
 typedef std::tree<U32, UnitCountsPair, std::less<U32>, std::allocator<UnitCountsPair> > UnitCountsTree;
 template class std::tree<U32, UnitCountsPair, std::less<U32>, std::allocator<UnitCountsPair> >;
-void UnitCountsTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const U32, EEAIArea *> AreaByIDPair;
 typedef std::tree<U32, AreaByIDPair, std::less<U32>, std::allocator<AreaByIDPair> > AreaByIDTree;
 template class std::tree<U32, AreaByIDPair, std::less<U32>, std::allocator<AreaByIDPair> >;
-void AreaByIDTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const U16, std::vector<U2DPoint<S32> > > ChangedTilesPair;
 typedef std::tree<U16, ChangedTilesPair, std::less<U16>, std::allocator<ChangedTilesPair> > ChangedTilesTree;
 template class std::tree<U16, ChangedTilesPair, std::less<U16>, std::allocator<ChangedTilesPair> >;
-void ChangedTilesTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 // the rows of a hull
 typedef std::pair<const S32, std::pair<S32, S32> > RowPair;
@@ -132,7 +125,6 @@ template class std::map<S32, EEComplexUnit *>;
 template class std::map<U32, EEComplexUnit *>;
 typedef std::pair<const U16, SubSectorPair> BetweenPair;
 typedef std::tree<U16, BetweenPair, std::less<U16>, std::allocator<BetweenPair> > BetweenTree;
-MULTIMAP_INSERT(BetweenTree, BetweenPair)
 template class std::map<U16, SubSectorPair>;
 typedef std::pair<const float, std::pair<S32, S32> > PointsByDistance;
 typedef std::tree<float, PointsByDistance, std::less<float>, std::allocator<PointsByDistance> > PointsTree;
@@ -158,7 +150,6 @@ typedef std::pair<GETexture *const, RenderSimpleObject *> SimpleObjectPair;
 typedef std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> > SimpleObjectTree;
 MULTIMAP_INSERT(SimpleObjectTree, SimpleObjectPair)
 template class std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> >;
-void SimpleObjectTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<RenderSimpleObject *>;
 template class std::vector<RenderPlacedBuilding>;
 
@@ -175,16 +166,12 @@ template class std::tree<S32, AnsweringPartPair, std::less<S32>, std::allocator<
 void AnsweringPartTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 typedef std::pair<const float, EECPILocation> PlacePair;
 typedef std::tree<float, PlacePair, std::greater<float>, std::allocator<PlacePair> > PlaceTree;
-MULTIMAP_INSERT(PlaceTree, PlacePair)
 template class std::tree<float, PlacePair, std::greater<float>, std::allocator<PlacePair> >;
-void PlaceTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<EECPILocation>;
 template class std::vector<EECPIntelligencePlayerFile *>;
 typedef std::pair<const S32, EEAIChokePoint *> NearChokePointPair;
 typedef std::tree<S32, NearChokePointPair, std::less<S32>, std::allocator<NearChokePointPair> > NearChokePointTree;
-MULTIMAP_INSERT(NearChokePointTree, NearChokePointPair)
 template class std::tree<S32, NearChokePointPair, std::less<S32>, std::allocator<NearChokePointPair> >;
-void NearChokePointTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<EETown *>;
 template class std::vector<EEAIChokePoint *>;
 template class std::vector<EEAIRectangleArea *>;

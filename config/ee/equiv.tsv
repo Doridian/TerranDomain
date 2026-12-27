@@ -143,7 +143,7 @@
 00451db0	EECPAttackFormation::FUN_00451db0	emulated	stack slots: the unit and the iterator of the shooters for each other; with it a register for the index of two of the pairs
 0045227d	EECPAttackFormation::FUN_0045227d	emulated	the order of a push of 1 and the negation of the random number in the last call
 004524d5	EECPAttackFormation::FUN_004524d5	emulated	inlining: the original calls the constructor of tree_base (00506766) for the map, ours has it inline
-0045257a	EECPAttackFormation::FUN_0045257a	emulated	inlining: the original calls size() for the test of the outer loop, ours has it inline; the largest size is stored again when it stays the same; registers with it
+0045257a	EECPAttackFormation::FUN_0045257a	tested	inlining: the original calls size() for the test of the outer loop, ours has it inline; the largest size is stored again when it stays the same; registers with it; all units go in one circle, so the radius for a next one is never used
 004527fa	EECPAttackFormation::FUN_004527fa	emulated	inlining: the original calls the constructor of tree_base (00506766) for the map, ours has it inline
 00457d0a	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::insert	emulated	inlining: which two of the three loops over begin()[] call the iterator's operator+
 0045fb77	std::deque<EECPAttackSubGroup::WayPart, std::allocator<EECPAttackSubGroup::WayPart> >::insert	emulated	registers: the 0 of the iterator is kept in edx in the original, in eax in ours, and what is pushed for the copies with it
@@ -268,6 +268,7 @@
 004beffb	EEMStartLoadingResponse::Execute	tested	the number of players is read through a copy of the server's pointer from the stack instead of the one in ebx; one more load, everything else is the same
 004bf2d7	EEMStopActiveGroup::Execute	emulated	the tests of the state are in another order: the original has one switch, ours an if for 1006 before it
 004bf756	EEMUnloadTransport::Execute	emulated	two registers change places
+004c213a	std::vector<unsigned char, std::allocator<unsigned char> >::insert	emulated	inlining: the second of its two fills calls Construct in the original, ours has it inline; registers with it
 004cf22e	EEAnimal::Create	tested	inlining: the last push_backs call the vector's operator[] in the original, ours has one of them inline, and with it another frame size
 004d070e	FUN_004d070e	tested	the square of row 48's c is read from memory twice in the original, once in ours
 004d1ad4	EEGraphicObject::FUN_004d1ad4	emulated	stack slots: the original has 4 bytes more for a vector that nothing reads

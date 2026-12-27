@@ -373,6 +373,14 @@ a subgroup for each kind of unit in each path area. What a soldier and a subgrou
 - *Better units* (0045720d): on medium and hard it orders upgrades of the classes that a
   group has, and pays them.
 
+**How a subgroup stands** (`EECPAttackFormation`, 00451d3c to 00453c0d). Its units are sorted (00451db0), in
+this order: *protected* ones (priests, prophets, heroes, and the hurt among the quarter that is nearest to
+breaking), *fast* ones, *shooters* (range over 1), those of family 6 among them for themselves, and the rest.
+They always stand in circles that face outwards, all around the same place (00452361): the protected, the
+shooters, then all others; with half a chance they are half circles. The circles were meant to lie in one
+another, but don't ([BUGS.md](BUGS.md)). Three arrangements in lines and wedges (004520b2, 0045218f,
+0045227d) are written and never used. At sea each unit gets a number from 0 to 3 by its place (`+0x2dc`).
+
 **When a group fights, and when it stops.** All kinds of subgroups are written, and which state
 follows which is compared with the original's in an emulator (`make emutest`).
 

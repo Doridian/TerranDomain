@@ -24,7 +24,7 @@ static const UString DAT_00940fa8("EETechTree-CurrentEpoch");
 static const UString DAT_00940f98("EETechTree-StartEpoch");
 static const UString DAT_00940f88("EETechTree-EndEpoch");
 
-static std::map<U32, Upgrades_005bca73> DAT_00940f78;
+static std::map<S32, Upgrades_005bca73> DAT_00940f78;
 
 bool EETechTree::GetTechIDState(S32 id, bool &isResearched, bool &isObsolete, bool &isObsoleteInEditor)
 {
@@ -279,7 +279,7 @@ bool EETechTree::FUN_005bbd39(EETechTree *tree, U32 object, U32 &flags)
     return result;
 }
 
-bool EETechTree::FUN_005bc011(EETechTree *tree, S32 id, U32 object, S32 effectType)
+bool EETechTree::FUN_005bc011(EETechTree *tree, S32 id, S32 object, S32 effectType)
 {
     std::vector<S32> *technologies = NULL;
     bool result = true;

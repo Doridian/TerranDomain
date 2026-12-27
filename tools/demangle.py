@@ -380,7 +380,11 @@ class Parser:
         c = self.take()
         if c in "01234":
             t = self.type()
-            const, vol = CV[self.take()]
+            if (cv := self.take()) in "QRST":   # a pointer to a member: its class again
+                const, vol = CV["ABCD"["QRST".index(cv)]]
+                self.qualified()
+            else:
+                const, vol = CV[cv]
             if isinstance(t, Ptr):      # the letter repeats the pointee's
                 t = replace(t, to=replace(t.to, const=t.to.const or const, volatile=t.to.volatile or vol))
             else:

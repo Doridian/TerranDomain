@@ -109,6 +109,16 @@ differs from VC6's library, as the code shows it:
 - How many of a container's functions are inlined depends on how much the
   function already has. Where the original calls a constructor or an
   `operator[]` that ours has inline, nothing helped: `equiv.tsv`.
+- **Members that are functions of their own** (`vector::insert` and `reserve`, all of `map` and `set` that changes
+  or searches) are only declared for most files, as the bodies would count for the inliner. Their bodies are there
+  with `DINKUM_BODIES`, which only `src/ee/*Instances.cpp` define: those ask for each type's members by pointers,
+  as VC6 ignores `template void Tree::clear();`. `make instances` names what they call in turn. For a new type add
+  its typedefs, and its lines to the list. A folded type isn't added.
+- `vector::insert` has three forms, one for each `*VectorInstances.cpp`: which of its calls are inline depends on
+  whether the type has a constructor and a destructor.
+- **These bodies tell container types apart** that look alike at the caller: `setg` in a multimap's insert is
+  `std::greater`, `setl` or `setb` the key's sign, and `EraseNodes` calls itself, so the linker folds neither it nor
+  what calls it. Maps of two types that share a destructor are therefore one type.
 
 ## The libraries
 

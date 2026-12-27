@@ -76,6 +76,7 @@ HEADER = """\
 # make hook writes this file from what src/{mod}/ defines and make match finds. By hand:
 # only the status fix, and its note.
 # Columns: address	name	status	note
+# Names are for the reader: a container's leave out its allocator and std::less, and long ones end in dots.
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
 """
@@ -113,8 +114,18 @@ def load_table(mod: str) -> list[Row]:
     return rows
 
 
+def brief(name: str) -> str:
+    """A container's name without its allocator and the usual comparison: the file has a limit (tools/guard.py)."""
+    last = ""
+    while last != name:         # from the innermost outwards
+        last = name
+        name = re.sub(r", std::(?:allocator|less)<(?:[^<>]|<(?:[^<>]|<(?:[^<>]|<[^<>]*>)*>)*>)*>(?= ?>)", "", name)
+        name = name.replace("> >", ">>")
+    return name if len(name) <= 100 else name[:97] + "..."
+
+
 def save_table(mod: str, rows: list[Row]) -> None:
-    text = HEADER.format(mod=mod) + "".join(f"{r.address:08x}\t{r.name}\t{r.status}\t{r.note}\n" for r in rows)
+    text = HEADER.format(mod=mod) + "".join(f"{r.address:08x}\t{brief(r.name)}\t{r.status}\t{r.note}\n" for r in rows)
     path = table_path(mod)
     if not path.exists() or path.read_text() != text:
         path.write_text(text)

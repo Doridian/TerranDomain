@@ -21,6 +21,12 @@ class FSFile;
 class EECPAttackSubGroupUnitPrejudice {
 public:
     EECPAttackSubGroupUnitPrejudice() : mUnknown4(0), mUnknown8(0), mUnknownc(0) {}
+    EECPAttackSubGroupUnitPrejudice(const EECPAttackSubGroupUnitPrejudice &other)
+    {
+        mUnknown4 = other.mUnknown4;
+        mUnknown8 = other.mUnknown8;
+        mUnknownc = other.mUnknownc;
+    }
     virtual ~EECPAttackSubGroupUnitPrejudice() {}
     bool FUN_00461518(EEUnitClass *unitClass) const;    // whether it likes a class
 

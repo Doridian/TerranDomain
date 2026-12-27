@@ -983,7 +983,7 @@ void EECPCombatManager::FUN_00470e16(S32 epoch)
 
 EEComplexUnit *EECPCombatManager::FUN_00470ff5(EEPlayer *player)
 {
-    std::multimap<S32, EEComplexUnit *> units;
+    std::multimap<S32, EEComplexUnit *, std::greater<S32> > units;
     EEInfluenceTable *influence = EEWorld::DAT_00918300.mInfluence;
     EEComplexUnit *nearest = NULL;
 

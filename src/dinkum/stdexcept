@@ -1,0 +1,110 @@
+// A stand-in for what Dinkumware's containers throw (see vector): a string, the
+// exceptions, and how they are raised. Only what the containers use of them.
+#ifndef DINKUM_STDEXCEPT
+#define DINKUM_STDEXCEPT
+
+#include "memory.inl"
+#include <string.h>
+
+namespace std {
+
+template <class C>
+struct char_traits;
+
+// Its members are the runtime's, sxlrt233.dll.
+template <class C, class Traits, class Allocator>
+class basic_string {
+public:
+    typedef size_t size_type;
+
+    basic_string(const C *from, const Allocator &memory = Allocator()) : mAllocator(memory) { _Tidy(false); assign(from, strlen(from)); }
+    basic_string(const basic_string &other) : mAllocator(other.mAllocator) { _Tidy(false); assign(other, 0, npos); }
+    ~basic_string() { _Tidy(true); }
+
+    __declspec(dllimport) basic_string &assign(const C *from, size_type count);
+    __declspec(dllimport) basic_string &assign(const basic_string &other, size_type first, size_type count);
+
+    const C *c_str() const { return mText == 0 ? _Nullstr() : mText; }
+
+    static __declspec(dllimport) const size_type npos;
+
+private:
+    static __declspec(dllimport) const C *_Nullstr() { static const C _C = C(0); return &_C; }
+    // inline in the library's class, too, and always too much for the compiler:
+    // it calls the runtime's, but doesn't keep its address in a register
+    __declspec(dllimport) void _Tidy(bool isBuilt = false)
+    {
+        if (isBuilt && mText != 0) {
+            unsigned char &users = ((unsigned char *)mText)[-1];
+
+            if (users == 0 || users == 0xff)
+                mAllocator.deallocate(mText - 1, mRoom + 2);
+            else
+                --users;
+        }
+        mText = 0;
+        mSize = 0;
+        mRoom = 0;
+    }
+
+    Allocator mAllocator;
+    C *mText;
+    size_type mSize;
+    size_type mRoom;
+};
+
+typedef basic_string<char, char_traits<char>, allocator<char> > string;
+
+class exception;
+extern __declspec(dllimport) void (*_Raise_handler)(const exception &);
+__declspec(dllimport) void _Throw(const exception &raised);
+
+class exception {
+public:
+    exception(const char *what = "") : mWhat(what) {}
+    virtual ~exception() {}
+    virtual const char *what() const { return mWhat; }
+
+    void _Raise() const
+    {
+        if (_Raise_handler != 0)
+            (*_Raise_handler)(*this);
+        _Doraise();
+        _Throw(*this);
+    }
+
+protected:
+    virtual void _Doraise() const {}
+
+private:
+    const char *mWhat;
+};
+
+class logic_error : public exception {
+public:
+    explicit logic_error(const string &message) : mMessage(message) {}
+    virtual ~logic_error() {}
+    virtual const char *what() const { return mMessage.c_str(); }
+
+protected:
+    virtual void _Doraise() const { _Throw(*this); }
+
+private:
+    string mMessage;
+};
+
+class length_error : public logic_error {
+public:
+    explicit length_error(const string &message) : logic_error(message) {}
+    virtual ~length_error() {}
+};
+
+class out_of_range : public logic_error {
+public:
+    explicit out_of_range(const string &message) : logic_error(message) {}
+    virtual ~out_of_range() {}
+};
+
+}
+
+#endif

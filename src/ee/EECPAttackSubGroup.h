@@ -536,6 +536,11 @@ public:
     // (our name) a place that it doesn't go to meet a transport for a while
     struct BadPlace {
         BadPlace() : mUntil(0) {}
+        BadPlace(const BadPlace &other)
+        {
+            mTile = other.mTile;
+            mUntil = other.mUntil;
+        }
 
         bool operator==(const U2DPoint<S32> &tile) const { return mTile.GetX() == tile.GetX() && mTile.GetY() == tile.GetY(); }
 

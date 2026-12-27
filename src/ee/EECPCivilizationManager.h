@@ -69,9 +69,9 @@ public:
     void SetPerUnits(S32 building, S32 number) { mPerUnits[building] = number; }
 
     // These by the kind of building: its class, or the first of its epochs'.
-    std::map<S32, S32> mUnitCounts;                 // 4    how many units it has that count for it
-    std::map<S32, S32> mMost;                       // 10   it wants at most as many, 0 for no limit
-    std::map<S32, S32> mPerUnits;                   // 1c   and one for so many units
+    std::map<U32, S32> mUnitCounts;                 // 4    how many units it has that count for it
+    std::map<U32, S32> mMost;                       // 10   it wants at most as many, 0 for no limit
+    std::map<U32, S32> mPerUnits;                   // 1c   and one for so many units
     std::vector<EEComplexUnit *> mUnknown28;        // 28   buildings not to be repaired; it's always empty
     EECPResourceManager *mResources;                // 38
     EECPBuildManager *mBuild;                       // 3c

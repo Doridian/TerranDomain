@@ -156,7 +156,7 @@ bool EECPCivilizationManager::FUN_0046c777(U32 unitClass, S32 change)
     EETechTreeNode *technology = tree->FUN_004019a1(EEUnitClass::GetTechOf(unitClass));
 
     if (technology != NULL) {
-        S32 maker;
+        U32 maker;
         EEUnitClass *unit = EEUnitClass::DAT_009418a0[unitClass];
 
         if (!unit->Slot54()) {
@@ -182,7 +182,7 @@ bool EECPCivilizationManager::FUN_0046c777(U32 unitClass, S32 change)
                     EETechTreeNode *node = tree->FUN_004019a1(EEUnitClass::GetTechOf(maker));
 
                     if (node != NULL && node->mData->mMakesObject && building != NULL && building->Slot54()) {
-                        std::map<S32, S32>::iterator at = mUnitCounts.find(maker);
+                        std::map<U32, S32>::iterator at = mUnitCounts.find(maker);
 
                         if (at != mUnitCounts.end()) {
                             (*at).second += change;
@@ -297,7 +297,7 @@ void EECPCivilizationManager::FUN_0046ca7e(EEComplexUnit *building)
 void EECPCivilizationManager::FUN_0046cd18()
 {
     std::deque<EEComplexUnit *>::iterator farm;
-    std::map<S32, S32>::iterator at;
+    std::map<U32, S32>::iterator at;
     U32 count = 0;
     U32 unfinished = 0;
     EETechTree *tree = mPlayer->mTechTree;

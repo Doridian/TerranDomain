@@ -23,9 +23,16 @@ public:
     {
     }
     EECPUnitRequirement(const EECPUnitRequirement &other)
-        : mUnknown4(other.mUnknown4), mUnknown8(other.mUnknown8), mUnitClass(other.mUnitClass), mClassType(other.mClassType),
-          mUnknown1c(other.mUnknown1c), mKind(other.mKind), mLeft(other.mLeft), mCount(other.mCount), mFamily(other.mFamily)
     {
+        mUnknown4 = other.mUnknown4;
+        mUnknown8 = other.mUnknown8;
+        mUnitClass = other.mUnitClass;
+        mClassType = other.mClassType;
+        mUnknown1c = other.mUnknown1c;
+        mKind = other.mKind;
+        mLeft = other.mLeft;
+        mCount = other.mCount;
+        mFamily = other.mFamily;
     }
     virtual ~EECPUnitRequirement() {}
     EECPUnitRequirement &operator=(const EECPUnitRequirement &other)

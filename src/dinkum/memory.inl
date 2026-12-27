@@ -25,6 +25,7 @@ namespace std {
 extern __declspec(dllimport) void (*gPointerToAssertFunction)(const char *, unsigned long, const char *);
 
 struct forward_iterator_tag {};
+struct bidirectional_iterator_tag {};
 struct random_access_iterator_tag {};
 
 template <class T, class U>
@@ -33,9 +34,18 @@ inline void Construct(T *at, const U &value)
     new ((void *)at) T(value);
 }
 
+template <class T>
+inline void Destroy(T *at)
+{
+    at->~T();
+}
+
 // empty, but a container has it as its first member, a byte
 template <class T>
 class allocator {
+public:
+    void deallocate(void *at, size_t) { operator delete(at); }
+    void construct(T *at, const T &value) { Construct(at, value); }
 };
 
 // how many there are, added to count
@@ -43,6 +53,13 @@ template <class It, class Size>
 inline void Distance(It first, It last, Size &count, random_access_iterator_tag)
 {
     count += last - first;
+}
+
+template <class It, class Size>
+inline void Distance(It first, It last, Size &count, bidirectional_iterator_tag)
+{
+    for (; first != last; ++first)
+        ++count;
 }
 
 template <class It, class Size>

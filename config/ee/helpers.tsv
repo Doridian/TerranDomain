@@ -5,8 +5,11 @@
 ??0?$tree@*@std@@QAE@ABU?$less@*@1@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Init
 ??0?$vector@*@std@@QAE@ABV01@@Z	00429e69	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	00473ee9	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	004f7795	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	004fe670	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	0053cd94	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@QAE@ABV01@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053b31a)
 ??0?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@std@@QAE@ABV01@@Z	0053a052	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	-	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
 ??0EECPUGatherUnitsOfTypeAndTownAndContinent@@QAE@XZ	-	inline in the original's EECPPersonnelRequest::FUN_0048199a, which calls the base's constructor
@@ -16,8 +19,11 @@
 ??0EEPlayer@@QAE@ABVUWideString@@K@Z	00553c81	the constructors of three trees and two vectors: the parts that are inline are others; the same members in the same order
 ??0EEPlayer@@QAE@XZ	00553ee0	as with a name and a number
 ??0Farther_0060f5ea@@QAE@PAVEEComplexUnit@@ABV?$U2DPoint@J@@@Z	0061021b	the sector's number is loaded as 16 bits in the original, widened in ours; it is stored as 16 bits
+??0ScreenEntry@@QAE@ABU0@@Z	0053b2b6	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??1?$GEGridLine@J@@QAE@XZ	-	inline in the original, which calls the vector's Tidy
 ??1EECameraWaypoint@@QAE@XZ	-	does nothing
+??4RasterizerEntry@@QAEAAU0@ABU0@@Z	0053a520	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+??4ScreenEntry@@QAEAAU0@ABU0@@Z	0053ac0a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??A?$vector@GV?$allocator@G@std@@@std@@QAEAAGI@Z	00492969	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours; what was found there is the units' own operator[]
 ??A?$vector@PAVEECPAttackSubGroupUnit@@V?$allocator@PAVEECPAttackSubGroupUnit@@@std@@@std@@QAEAAPAVEECPAttackSubGroupUnit@@I@Z	-	inline in the original's EECPASGLand::FUN_00447dec, which calls begin() there
 ??A?$vector@PAVEEPlayer@@V?$allocator@PAVEEPlayer@@@std@@@std@@QAEAAPAVEEPlayer@@I@Z	-	inline in the original's EECPASGAirTransport::FUN_0045b1dc, which calls begin() there
@@ -32,6 +38,8 @@
 ?Buy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAE_NI@Z	0053aa4a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Buy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAE_NI@Z	0053b0f5	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Buy@?$vector@VEETeam@@V?$allocator@VEETeam@@@std@@@std@@AAE_NI@Z	0066fda2	ours is from EEPTRestorable.cpp, which ends without global optimisation as the original's "Empire Earth.cpp" does: the same statements. The linker kept another file's copy
+?Construct@std@@YAXPAUVideoModeEntry@@ABU2@@Z	0053b3b4	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?CopyNodes@?$tree@KU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@AAEPAUNode@12@PAU312@0@Z	004fea4b	the pair's copy constructor is a call in the original, inline in ours
 ?FUN_00411b87@?$RTSRegionTable@PAVEEComplexUnit@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	-	inline in the original
 ?FUN_00411b87@?$RTSRegionTable@U?$pair@KJ@std@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	00411b87	the four quotients go through a rectangle on the stack in ours
 ?FUN_004a578b@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAE_NXZ	004a578b	registers. The tests of the path manager run it
@@ -61,6 +69,7 @@
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UShortestQueueSorter@@PAPAVEEComplexUnit@@@Z	004921cc	registers: the lengths of two queues, and the first turn of two loops is apart in ours
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UUnitIDMore@@PAPAVEEComplexUnit@@@Z	0063c954	registers, and the first turn of a loop is apart in ours; the same comparisons and swaps in the same order
 ?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418abf	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?Previous@iterator@?$tree@PAVEEUnit@@U?$pair@QAVEEUnit@@K@std@@U?$less@PAVEEUnit@@@3@V?$allocator@U?$pair@QAVEEUnit@@K@std@@@3@@std@@AAEXXZ	00533168	one jump goes by way of a second test of the same flags in the original, straight on in ours
 ?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1fa9	the units are pushed from registers in the original, from memory in ours
 ?PushHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	004196af	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
@@ -76,7 +85,7 @@
 ?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
 ?begin@?$vector@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@QAE?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@2@XZ	-	inline in the original, called in ours with find
-?begin@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 00539f6d)
+?begin@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	00539f6d	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?clear@?$deque@*@std@@QAEXXZ	-	inline in the original
 ?copy@std@@YAPAURasterizerEntry@@V?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@1@0PAU2@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053a400)
 ?end@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	00539f94	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements

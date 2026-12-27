@@ -647,12 +647,6 @@ inline void GiveBack(T *memory)
     operator delete(memory);
 }
 
-template <class T>
-inline void Destroy(T *made)
-{
-    made->~T();
-}
-
 // Writes into raw memory, as much of it as there was to be had. Copies write into the first one's.
 template <class T>
 class BufferIterator {

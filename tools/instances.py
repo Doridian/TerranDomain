@@ -19,8 +19,10 @@ that one without a row, for the reason it gives.
 from __future__ import annotations
 
 import argparse
+import bisect
 import os
 import re
+import struct
 import sys
 from collections import defaultdict
 
@@ -32,13 +34,31 @@ import modules  # noqa: E402
 import symbols  # noqa: E402
 
 MOST = 12           # types in one function
-LONGEST = 90        # characters of a caller's name in the evidence
 
 HEAD = """\
 # Instances of the standard library's templates, and other helpers, whose evidence is only that a function of
 # ours that matches the original's (or is its equivalent) calls them where that calls these.
 # Columns as in symbols.tsv, with which these are read (tools/symbols.py): address	kind	name	evidence
 """
+
+
+def first_callers() -> dict[int, int]:
+    """The first of the original's functions that calls each: what our function calls may be inline there, or
+    called by one of its helpers."""
+    exe = fcompare.Exe()
+    starts = sorted(exe.sizes)
+    low, high = starts[0], starts[-1] + exe.sizes[starts[-1]]
+    code = exe.read(low, high - low)
+    found: dict[int, int] = {}
+    for m in re.finditer(rb"[\xe8\xe9]", code):
+        if m.start() + 5 > len(code):
+            break
+        target = low + m.end() + 4 + struct.unpack_from("<i", code, m.end())[0]
+        if target in exe.sizes and target not in found:
+            i = bisect.bisect_right(starts, low + m.start()) - 1
+            if low + m.start() < starts[i] + exe.sizes[starts[i]]:
+                found[target] = starts[i]
+    return found
 
 
 def named(name: str) -> bool:
@@ -79,6 +99,7 @@ def main() -> None:
             left.update(places)
         elif places and (args.guessed or (name, places[0]) not in found.guessed):
             at[places[0]][name] = (name, places[0]) in found.guessed, callers[places[0]]
+    calls = first_callers()
     new: list[str] = []
     more: dict[tuple[str, int], list[str]] = {}         # by the file and its line
     for a, names in sorted((a, names) for a, names in at.items() if a not in left):
@@ -90,9 +111,8 @@ def main() -> None:
             print(f"instances: {a:08x} is {len(names)} types' {next(iter(names))}: not named")
             continue
         first, *others = sorted(names, key=lambda n: (names[n][0], len(n)))
-        by = fcompare.plain(names[first][1])
-        by = by if len(by) <= LONGEST else re.sub(r"<.*", "", by)
-        line = f"{a:08x}\tfunc\t{first}\tthe instance that {by} calls"
+        by = f"{calls[a]:08x} calls" if a in calls else "the original's data points to"
+        line = f"{a:08x}\tfunc\t{first}\tthe instance that {by}"
         new.append(folded(line, others) if others else line)
         print(new[-1])
     print(f"instances: {len(new)} new, {sum(map(len, more.values()))} types for {len(more)} others")

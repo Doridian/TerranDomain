@@ -2,6 +2,7 @@
 # make hook writes this file from what src/dx7/ defines and make match finds. By hand:
 # only the status fix, and its note.
 # Columns: address	name	status	note
+# Names are for the reader: a container's leave out its allocator and std::less, and long ones end in dots.
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
 1000115e	GetInfoOfMonitor	match	
@@ -177,7 +178,7 @@
 1000badd	DX7Rasterizer::ShowScene	equiv	
 1000bd24	DX7Rasterizer::UpdateLight	match	
 1000bdea	DX7Rasterizer::UnlockVB	match	
-1000bf2c	std::vector_iterator<GETerrainMesh::GETMPolygon *, GETerrainMesh::GETMPolygon **, GETerrainMesh::GETMPolygon *&>::operator-	match	
+1000bf2c	std::vector_iterator<GETerrainMesh::GETMPolygon *, GETerrainMesh::GETMPolygon **, GETerrainMesh::...	match	
 1000c195	DX7Screen::DX7Screen	equiv	
 1000c34a	DX7Screen::~DX7Screen	equiv	
 1000c3c6	DX7Screen::Capture	equiv	
@@ -191,7 +192,7 @@
 1000cd4b	DX7Screen::SetMode	match	
 1000cdb4	DX7Screen::Test32BitSupport	match	
 1000d09d	DX7Screen::TestWindowProc	match	
-1000d166	std::vector_iterator<DX7Rasterizer::Device *, DX7Rasterizer::Device **, DX7Rasterizer::Device *&>::operator+	match	
+1000d166	std::vector_iterator<DX7Rasterizer::Device *, DX7Rasterizer::Device **, DX7Rasterizer::Device *&>...	match	
 1000d825	DX7StandardVertexArray::DX7StandardVertexArray	match	
 1000d852	DX7StandardVertexArray::~DX7StandardVertexArray	match	
 1000d86e	DX7StandardVertexArray::CopyFrom	match	

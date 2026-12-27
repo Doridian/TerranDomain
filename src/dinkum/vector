@@ -7,6 +7,11 @@
 #define DINKUM_VECTOR
 
 #include "memory.inl"
+#ifdef DINKUM_BODIES
+#include "stdexcept"
+#endif
+
+#define DINKUM_SPEND8 size(), size(), size(), size(), size(), size(), size(), size()
 
 namespace std {
 
@@ -141,7 +146,6 @@ public:
 #endif
     const T &back() const { return *(end() - 1); }
 
-    void reserve(size_type count);
     void resize(size_type count) { resize(count, T()); }
     void resize(size_type count, T value)
     {
@@ -165,7 +169,78 @@ public:
         insert(where, (size_type)1, value);
         return begin() + offset;
     }
+
+    // Functions of their own in the original, once for each type. Only the file
+    // that makes these instances (ee's VectorInstances.cpp) has the bodies: elsewhere
+    // the compiler would count them where the inlining is tuned without.
+#ifdef DINKUM_BODIES
+    void reserve(size_type count)
+    {
+        if (max_size() < count) {
+            Xlen();
+        } else if (capacity() < count) {
+            T *items = (T *)operator new(count * sizeof(T));
+            Copy(begin(), end(), items);
+            if (mFirst != 0) {
+                Destroy(mFirst, mLast);
+                operator delete(mFirst);
+            }
+            mEnd = items + count;
+            mLast = items + size();
+            mFirst = items;
+        }
+    }
+
+    void insert(iterator where, size_type count, const T &value)
+    {
+        T copied = value;
+        size_type room = capacity();
+        if (count == 0) {
+        } else if (max_size() - size() < count) {
+            Xlen();
+        } else if (room < size() + count) {
+            room = max_size() - room / 2 < room ? 0 : room + room / 2;
+            if (room < size() + count)
+                room = size() + count;
+            T *items = (T *)operator new(room * sizeof(T));
+            T *to = Copy(begin(), where, items);
+#ifdef DINKUM_FILL_CALLED // for a T with a constructor: this one is inline, the next is called
+            for (size_type left = count; 0 < left; --left, ++to)
+                mAllocator.construct(to, copied);
+#else
+            to = Fill(to, count, copied);
+#endif
+            Copy(where, end(), to);
+            if (mFirst != 0) {
+#ifdef DINKUM_DESTROYED_IN_PLACE
+                for (T *last = mLast, *item = mFirst; item != last; ++item)
+                    item->~T();
+#else
+                Destroy(mFirst, mLast);
+#endif
+                operator delete(mFirst);
+            }
+            mEnd = items + room;
+            mLast = items + size() + count;
+            mFirst = items;
+        } else if ((size_type)(end() - where) < count) {
+            Copy(where, end(), where.base() + count);
+            Fill(mLast, count - (end() - where), copied);
+            mLast += count;
+            fill(where, end() - count, copied);
+        } else {
+            iterator before = end();
+            mLast = Copy(before - count, before, mLast);
+            copy_backward(where, before - count, before);
+            fill(where, where + count, copied);
+        }
+        DINKUM_SPEND8, DINKUM_SPEND8, DINKUM_SPEND8, size(), size();         // the inliner's budget, as the original has it
+    }
+#else
+    void reserve(size_type count);
     void insert(iterator where, size_type count, const T &value);
+#endif
+
     template <class It>
     void insert(iterator where, It first, It last) { InsertRange(where, first, last, IteratorCategory(first)); }
 
@@ -232,7 +307,11 @@ private:
             copy(first, last, where);
         }
     }
+#ifdef DINKUM_BODIES
+    void Xlen() const { length_error("vector<T> too long")._Raise(); }
+#else
     void Xlen() const;                          // throws: too long
+#endif
     bool Buy(size_type count)
     {
         mFirst = 0;
@@ -260,12 +339,21 @@ private:
         for (; first != last; ++first)
             first->~T();
     }
+#ifdef DINKUM_FILL_CALLED
+    T *Fill(T *to, size_type count, const T &value);
+#else
     T *Fill(T *to, size_type count, const T &value)
     {
+#ifdef DINKUM_BODIES
+        for (; 0 < count; --count, ++to)
+            mAllocator.construct(to, value);    // a call more, which the compiler counts
+#else
         for (; 0 < count; --count, ++to)
             Construct(to, value);
+#endif
         return to;
     }
+#endif
     template <class It>
     T *Copy(It first, It last, T *to)
     {

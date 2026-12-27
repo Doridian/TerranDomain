@@ -337,7 +337,7 @@ public:
     std::vector<EETown *> mTowns;                                   // 7cc
     std::vector<EEHerd *> mHerds;                                   // 7dc
     std::vector<EEUnit *> mUnknown7ec;                              // 7ec units to delete
-    std::map<S32, S32> mUnknown7fc;                                 // 7fc how many wonders of a kind
+    std::map<U32, U32> mUnknown7fc;                                 // 7fc how many wonders of a kind
     std::map<S32, EETown *> mUnknown808;                            // 808 its towns by their numbers
     std::vector<UString> mUnknown814;                               // 814 what was wrong with the units
     std::vector<EEPlayer *> mUnknown824;                            // 824 who sees what it sees

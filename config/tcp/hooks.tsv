@@ -2,6 +2,7 @@
 # make hook writes this file from what src/tcp/ defines and make match finds. By hand:
 # only the status fix, and its note.
 # Columns: address	name	status	note
+# Names are for the reader: a container's leave out its allocator and std::less, and long ones end in dots.
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
 10001231	DllMain	match	
