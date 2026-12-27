@@ -304,6 +304,65 @@ runs each once per tick (`004fc94e`), and each says whether the camera sees it (
   the orders of what the player has selected (`004fcdf9`), with those that haven't come back from
   the server yet.
 
+### Each kind of effect
+
+Which class an effect is comes from its row in the database (`EEGraphicEffect`), as do its texture or model and its
+numbers. In the tables *from* and *to* are the row's two sizes (`mField_78`, `mField_7c`), *time* its duration
+(`mField_8c`, in ms), *age* the share of that which is over. "Added" is one, one, with the fog's
+share taken off the colour; "blended" is by alpha, with fog. All of them test the depth, and only those marked
+z write it. What an effect does is done once per tick, in the game's time; the graphics thread draws what
+the last tick left (each class's `mDrawn...`), so nothing moves between two ticks, but for the particles.
+A new renderer can interpolate all of them the way it does the units.
+
+The flat ones:
+
+| Class | Made for | Moves | Looks | Ends |
+| --- | --- | --- | --- | --- |
+| `EEE2DExhaustTrail` | exhaust | stays; its pictures turn once a second, all the same way | blended, grows through its frames | after the last frame |
+| `EEE2DExplosion` | explosions | stays | added, size *to* | after the last frame |
+| `EEE2DFire` | damage | with the unit, at its points; the more pictures the less is left of it | added, size *to*, frames in a loop | repaired above `mField_b0`, or gone |
+| `EEE2DFireTrail` | burning things that fly | with the wind (a whole step each tick, whatever the tick's length), up 0.0002 a ms | added, *from* to *to*, darker with age | time |
+| `EEE2DImpact`, `EEE2DMuzzleFlash` | hits; shots, at the weapon | stays | added, size *to* | after the last frame, or, if it is to repeat, with the unit or the time |
+| `EEE2DImpactBlood` | hits on men | stays | the same, blended | the same |
+| `EEE2DLightGlow` | lamps | at the model's points; each has a colour, a delay, a period and how long it's on in its name | added | with the unit |
+| `EEE2DLightning` | lightning | stays | added; only the first and third frame are seen | after the last frame |
+| `EEE2DLinearProjectile` | shots | a line, at the row's speed | added | at its end |
+| `EEE2DParticle` | smoke, dust, splinters | thrown, falls, is slowed, goes with the wind, may jump off the ground | added or blended | time |
+| `EEE2DPlasmaPulse` | glow | with the unit | added, size *to*, frames in a loop | with the unit |
+| `EEE2DPulseWave` | a ring around a unit | with the unit; wider by `mField_ac` a tick up to `mField_b4`, once hurt back to `mField_b0` | added, on the ground | time, or the unit |
+| `EEE2DShockwave` | a ring | stays; 1 - (1 - age)^4 of the way from *from* to *to*, or (1 - age)^4 | added, fades in its second half | time |
+| `EEE2DSmokeMuzzleBlast` | guns | the way it was fired, slowing down | blended; three clouds, each `mField_84` ms after the last, 0.7 and 0.55 of the size and turned by 60 degrees | time |
+| `EEE2DSmokePlume`, `EEE2DVelocityParticle` | smoke | rises, with the wind the more the older; the second is thrown, too | blended, *from* to *to*, fades | time |
+| `EEE2DVortex` | - | with the unit; a model whose parts turn | blended, z, blinks | time |
+| `EEE2DWaterRipple` | rings on water | stays, at height 0 | blended, on the ground, *from* to *to*, fades in its second half | time, or at once on land |
+| `EEE2DWinterBreath` | breath in winter | from the mouth, slowing down, with the wind | blended, up to three clouds as above | time |
+| `EEE2DCircularMarchingIcons`, `EEE2DSquareMarchingIcons` | a selected unit's area effect | around it, along the edge of the area, on the ground | opaque (one, zero), with the alpha test | when it isn't selected |
+
+The solid ones. "Lit" have the units' light, the others none (white, or the fog's share):
+
+| Class | Made for | Moves | Looks | Ends |
+| --- | --- | --- | --- | --- |
+| `EEE3DAdditivePass` | a unit that shines | is the unit: its model in its frame, drawn again | added, with the effect's texture | with the unit |
+| `EEE3DBlastWave` | blasts | stays, or at the unit's weapon | added, grows, fades | time, or never |
+| `EEE3DCommandConfirmation` | an order | stays, flat on the ground | blended, no fog; shrinks from *from* to *to* (times 1.25 of the unit's own size) as a cosine; red, yellow, orange, green or purple, by the order | time |
+| `EEE3DDamageSmoke` | damage | - | nothing: starts another effect at the unit's points, every `mField_84` to `mField_88` ms | above `mField_b0` of the hit points, or dead |
+| `EEE3DDestructionSmoke` | a building that falls | - | nothing: throws many of another effect outwards | at once |
+| `EEE3DDisease`, `EEE3DVirus` | a unit with one | with the unit; parts turn; the second's texture moves | lit, blended, z; fades in the last tenth | time, or the unit |
+| `EEE3DIcon`, `EEE3DGoal` | objectives | over the unit or place; parts turn; larger and smaller by turns by `mField_c4` a tick | blended, z, or added; the second with the time left as text | time, or never if that's 0 |
+| `EEE3DMarchingLine` | objectives | a line of one pixel from place to place | blended, no fog, from all to 0.3 | time |
+| `EEE3DMultiEffect` | - | - | nothing: starts two others | at once |
+| `EEE3DNuclearExplosion` | the bomb | two halves of a mushroom that turn their textures and grow | lit, blended, z; before that a square that's added as a flash | `mField_ac` ms |
+| `EEE3DPulseCannonBall` | a shot | a line, then stays for half its time | added, two models; 1 and 1.25 times the size by turns, at the end 2, 4, 8, 16 and 32 times | 1.5 of its way |
+| `EEE3DShield` | a unit's shield | with the unit; its texture moves up and down | lit, blended, z; `mField_c0` seen after a hit, then less down to `mField_bc` | time, or the unit |
+| `EEE3DSmokeGenerator` | - | - | nothing: starts another effect nearby every `mField_84` ms | time, or the unit |
+| `EEE3DTeleport`, `EEE3DTimeWarp` | a unit that goes or comes | down or up over it | **not seen: writes only the depth**, and so hides what is drawn after it | time |
+| `EEE3DTracers` | shots | a line, at the row's speed | added, in the player's colour or with a texture | at its end |
+| `EEE3DShells` | shells | the same | lit, blended, fades in the second half | at its end |
+| `EEE3DWaterSplash` | a fall into water | stays | lit, blended, *from* to *to*, fades in the last tenth | time |
+
+`EEE3DTeleport` and `EEE3DTimeWarp` work only because units are drawn after the effects of the second list. A renderer
+that sorts by itself has to do it another way: a plane that cuts the unit's model off gives the same picture.
+
 Shaders can replace all of it but the numbers: a port can draw both batches in one, with
 premultiplied alpha, sorted by distance, and needn't stop at 512.
 
@@ -409,15 +468,16 @@ What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
 its choice of what is drawn with all the lists, screenshots, the
 render objects, loading of an `EEGraphicObject`, what is under the mouse, and of the effects the
-bases, `EEEDamagedEffect`, the marks for orders and `EEEffectManager` but for what makes effects. The rest, in
+bases, `EEEDamagedEffect`, the marks for orders, all flat effects, 21 classes of the solid ones and `EEEffectManager`
+but for what makes effects. The rest, in
 parts of about 40 KB, has been read only as far as this page says:
 
 | Part | Range | KB | What |
 | --- | --- | --- | --- |
 | 2 | `004fae07`-`004fbdba`, `004fbf64` | 6 | what makes effects in `EEEffectManager`, and its `Load`: after the effects, whose constructors they need |
-| 3 | `004d8391`-`004e1bc7` | 38 | the flat effects |
-| 4 | `004e1bc7`-`004ec4f0` | 45 | the solid ones, first half |
-| 5 | `004ec4f0`-`004f7e3a` | 46 | second half. `004f494b` alone is 8 KB |
+| 4 | `004e3ea0`-`004e8704` | 17 | `EEE3DEarthquake`, `EEE3DFarm`, `EEE3DHurricane` |
+| 5 | `004ea68d`-`004f35a8` | 20 | `EEE3DLinearProjectile`, `EEE3DParticle`, `EEE3DParticleEmitter`, `EEE3DRain`, `EEE3DSnow`, `EEE3DSnowFlake`, `EEE3DStorm`, `EEE3DTracerBeam` |
+| 6 | `004f4701`-`004f7a5d` | 13 | `EEE3DVolcano`. `004f494b` alone is 8 KB |
 
 Not known: what reads the event that is set after each tick, whether a screenshot can be
 anything but a BMP (`00919467` is never seen set), and what `00919452` is for: it sends the

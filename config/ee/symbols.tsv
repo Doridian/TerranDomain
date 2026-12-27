@@ -675,6 +675,8 @@
 004e2731	func	??0EEE3DCommandConfirmation@@QAE@PAVEEUnit@@ABVGE3DPoint@@PAVEEGraphicEffect@@KK@Z	what 004fb6d4 makes with it, at a place
 004e30a3	func	??0EEE3DDamageSmoke@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
 004e30dd	func	??0EEE3DDamageSmoke@@QAE@XZ	what 004fbf64 makes with it, to be loaded
+004e35f9	func	??0EEE3DDisease@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
+004e3691	func	??0EEE3DDisease@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004e79dc	func	??0EEE3DGoal@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@PBVGE3DPoint@@@Z	what 004fb842 makes with the class's vtable, at a place
 004e7a05	func	??0EEE3DGoal@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004e8704	func	??0EEE3DIcon@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@PBVGE3DPoint@@K@Z	what 004fae07 and 004fb842 make with the class's vtable, at a unit or a place
@@ -683,6 +685,8 @@
 004ea68d	func	??0EEE3DMultiEffect@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@K@Z	what 004fb842 makes with the class's vtable, at a place
 004ea6e9	func	??0EEE3DMultiEffect@@QAE@ABVGE3DLine@@PAVEEGraphicEffect@@K@Z	what 004fbb82 makes with it: a place and a velocity
 004ea745	func	??0EEE3DMultiEffect@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@K@Z	what 004fae07 makes with it, at a unit
+004ea7f0	func	??0EEE3DNuclearExplosion@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
+004ea84b	func	??0EEE3DNuclearExplosion@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004ece70	func	??0EEE3DPulseCannonBall@@QAE@PAVEEUnit@@ABVGE3DPoint@@PAVEEGraphicEffect@@KJ@Z	what 004fb6d4 makes with the class's vtable, from a unit to a place
 004ed19e	func	??0EEE3DPulseCannonBall@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
 004ef26f	func	??0EEE3DShield@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
@@ -692,6 +696,8 @@
 004efa93	func	??0EEE3DSmokeGenerator@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
 004f35a8	func	??0EEE3DTracers@@QAE@PAVEEUnit@@0PAVEEGraphicEffect@@K@Z	what 004fb4df makes with the class's vtable, from unit to unit
 004f3994	func	??0EEE3DTracers@@QAE@K@Z	what 004fbf64 makes with it, to be loaded
+004f3de5	func	??0EEE3DVirus@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	what 004fae07 makes with the class's vtable, at a unit
+004f3e7d	func	??0EEE3DVirus@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004f7aa0	func	??0EEE3DWaterSplash@@QAE@ABVGE3DPoint@@PAVEEGraphicEffect@@@Z	what 004fb842 makes with the class's vtable, at a place
 004f7b2b	func	??0EEE3DWaterSplash@@QAE@XZ	what 004fbf64 makes with it, to be loaded
 004f7e3a	func	??0EEEDamagedEffect@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores its vtable 0082c108; new in EEEffectManager::FUN_004fae07
