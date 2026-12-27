@@ -1,0 +1,19 @@
+# What tools/emutest.py runs the `emulated` functions of config/ee/equiv.tsv on. It writes these
+# files itself (--search SECONDS --keep).
+# Columns: address	seed	what isn't as the seed has it
+# mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
+# it leaves where it was given a place on the stack
+00672f9f	288545018	arg:0=314b1000 out:7:0=3b354100 ret:b=0 ret:13=0 ret:11=0 ret:12=0 ret:1c=0 out:1f:c=fffffffb ret:1b=30ecf000 ret:d=4 out:2:14=0 ret:8=50000000 ret:15=3c27d000 arg:2=ffffffff ret:20=0 ret:e=4c1ba4d5 ret:16=8 ret:25=0 out:1a:0=3c88d100
+00672f9f	288545018	arg:0=314b1000 out:7:0=3b354100 ret:b=0 ret:13=0 ret:11=0 ret:12=0 ret:1c=0 out:1f:c=fffffffb ret:1b=30ecf000 ret:d=4 out:2:14=0 ret:8=1 ret:15=3c27d000 arg:2=ffffffff ret:20=0 ret:e=4c1ba4d5 ret:16=8 ret:25=0
+00672f9f	288545018	arg:0=39a6f000 out:7:0=370f2400 ret:b=0 ret:13=0 ret:11=0 ret:12=0 ret:1c=0 out:1f:c=33f93000 ret:f=48ac698f ret:14=391d13ff ret:22=0 ret:25=0 out:1c:0=0 mem:39a6f004=4 ret:2c=0
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=0 ret:11=0 ret:12=0 ret:1c=0 out:1f:c=fffffffb ret:1b=43cf641c ret:d=4 out:2:14=0 ret:8=0 ret:15=3c27d000 arg:2=ffffffff
+00672f9f	288545018	arg:0=32723100 out:7:0=0 ret:b=0 ret:13=0 ret:11=0 ret:12=0 ret:1c=0 out:1f:c=fffffffb ret:1b=43cf641c ret:d=4 out:2:14=0 ret:8=50000000 ret:15=75e14664 arg:2=ffffffff out:1a:0=0 mem:91978c=4ffffffc mem:32723104=3e8cc000 mem:32d72000=3534e100
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=0 ret:11=0 ret:12=0
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=38617400 ret:11=0 ret:12=0
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=38617400 ret:11=0
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=38617400
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=38617400 ret:10=3c14f000
+00672f9f	288545018
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=38617400 ret:7=1
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=0 ret:11=0 ret:12=0 ret:1c=0 out:1f:c=4 ret:1b=43cf641c ret:d=4 out:2:14=0 ret:8=50000000 ret:15=3c27d000 arg:2=ffffffff ret:20=0
+00672f9f	288545018	arg:0=32723100 out:7:0=370f2400 ret:b=0 ret:13=0 ret:11=0 ret:12=0 ret:1c=0 out:1f:c=33f93000 ret:f=48ac698f ret:14=391d13ff ret:22=0 mem:34e51400=3bc12100 out:23:c=4 out:1c:0=31446000 out:1c:4=31446000 out:1c:8=31446000 mem:31446000=38c54000 out:2:14=34aeb000

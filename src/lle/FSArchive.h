@@ -29,11 +29,15 @@ public:
 
     S32 ExtractAll(const FSFileSpec &directory);
     S32 FindFile(const UString &name, FSMemoryFile *&file);     // the caller deletes it
+#ifdef FSARCHIVE_FINDFILE_IMPORTED      // for a file of ee's that calls lle's
+    S32 FindFile(const UWideString &name, FSMemoryFile *&file);
+#else
     S32 FindFile(const UWideString &name, FSMemoryFile *&file)
     {
         UString copy(name);
         return FindFile(copy, file);
     }
+#endif
     const FSFileSpec &GetArchiveFile() const { return mArchiveFile; }
     S32 GetTag(const UWideString &name, UWideString &value) const;
     S32 ListFiles(const UString &pattern, std::set<UString> &files, bool clear);

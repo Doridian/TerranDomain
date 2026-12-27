@@ -342,10 +342,10 @@ S32 EEUIESIEStart::ProcessEvent(UIForm *, UIEntity *)
 
                 EEGameOptions::DAT_0091881c.mGameType = 4;
                 EEGameOptions::DAT_0091881c.mDifficultyLevel = campaign->mDifficultyLevel;
-                EEGameOptions::DAT_0091881c.mField_380 = campaign->mUnknownc8;
-                EEGameOptions::DAT_0091881c.mField_3fc = campaign->mUnknown108;
-                EEGameOptions::DAT_0091881c.mField_394 = campaign->mUnknowndc;
-                EEGameOptions::DAT_0091881c.mField_3bc = campaign->mUnknownf0;
+                EEGameOptions::DAT_0091881c.mField_380 = campaign->mCampaignName;
+                EEGameOptions::DAT_0091881c.mField_3fc = campaign->mChecksum;
+                EEGameOptions::DAT_0091881c.mField_394 = campaign->mScenarioName;
+                EEGameOptions::DAT_0091881c.mField_3bc = campaign->mRequiredCivilization;
             } else {
                 EEGameOptions::DAT_0091881c.mGameType = 1;
                 DAT_00919384 = file.GetFile().GetIndexedSubstring(0, file.GetFile().GetLength() - 5);

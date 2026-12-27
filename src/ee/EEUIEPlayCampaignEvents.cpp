@@ -20,10 +20,10 @@ const U32 kCampaign2Button = 4;
 const U32 kCampaign3Button = 5;
 const U32 kCampaign4Button = 6;
 const S32 kStringNoCampaign = 0x1bd4;
-const S32 kStringNoDisc = 0x7c62;
+const S32 kStringPleaseWait = 0x7c62;
 
 // what the campaigns' archives say of them; the sixth isn't used
-static UWideString DAT_00941318;                // the first four are the form's buttons: their titles
+static UWideString DAT_00941318;                // the first four are the form's buttons: their descriptions
 static UWideString DAT_00941300;
 static UWideString DAT_009412e8;
 static UWideString DAT_009412d0;
@@ -36,8 +36,9 @@ static UWideString DAT_00941240;
 static UWideString DAT_00941228;
 static UWideString DAT_00941210;
 
-static void FUN_005d1aab(const UWideString &name, const UWideString &title, const UWideString &description, bool isLearning);
-static void FUN_005d1e10(const UWideString &name, UWideString &title, UWideString &description);
+static void FUN_005d1aab(const UWideString &name, const UWideString &description,
+                         const UWideString &civilization, bool isLearning);
+static void FUN_005d1e10(const UWideString &name, UWideString &description, UWideString &civilization);
 
 S32 EEUIEPCEBackToSinglePlayer::ProcessEvent(UIForm *form, UIEntity *)
 {
@@ -52,16 +53,17 @@ S32 EEUIEPCECampaign1::ProcessEvent(UIForm *, UIEntity *)
     return 0;
 }
 
-static void FUN_005d1aab(const UWideString &name, const UWideString &title, const UWideString &description, bool isLearning)
+static void FUN_005d1aab(const UWideString &name, const UWideString &description,
+                         const UWideString &civilization, bool isLearning)
 {
     UWideString text;
     UIForm *form = gUIManager->GetFormByID(kFormCampaignScenarios);
     EECampaignFormManager *manager = EECampaignFormManager::FUN_00675bb3();
 
-    manager->mUnknownc8 = name;
-    manager->mTitle = title;
-    manager->mUnknown10c = isLearning;
-    manager->mUnknownf0 = description;
+    manager->mCampaignName = name;
+    manager->mDescription = description;
+    manager->mIsLearning = isLearning;
+    manager->mRequiredCivilization = civilization;
 
     UIEvent *event = new EEUIECSSEFormOpen;
     form->SetFormOpenEvent(event);
@@ -69,7 +71,7 @@ static void FUN_005d1aab(const UWideString &name, const UWideString &title, cons
     event = new EEUIECSSEFormClose;
     form->SetFormCloseEvent(event);
     event->Dereference();
-    if (gResource->GetString(kStringNoDisc, text) == keseOK) {
+    if (gResource->GetString(kStringPleaseWait, text) == keseOK) {
         gUIManager->FUN_0065c6a9(text, 1, 0, NULL, false);
         gUserInterfaceThread->FUN_00661e5d(form);
     } else
@@ -96,28 +98,28 @@ S32 EEUIEPCECampaign4::ProcessEvent(UIForm *, UIEntity *)
 
 S32 EEUIEPCEMouseOver::ProcessEvent(UIForm *, UIEntity *entity)
 {
-    UWideString title;
+    UWideString description;
     UITextLabel *label = (UITextLabel *)gUIManager->GetFormByID(kFormPlayCampaign)->GetControl(kDescriptionLabel);
 
     switch (((UIControl *)entity)->GetIndex()) {
     case kCampaign1Button:
-        title = DAT_00941318;
+        description = DAT_00941318;
         break;
 
     case kCampaign2Button:
-        title = DAT_00941300;
+        description = DAT_00941300;
         break;
 
     case kCampaign3Button:
-        title = DAT_009412e8;
+        description = DAT_009412e8;
         break;
 
     case kCampaign4Button:
-        title = DAT_009412d0;
+        description = DAT_009412d0;
         break;
     }
     label->DeleteArray();
-    label->AppendText(title);
+    label->AppendText(description);
     return 0;
 }
 
@@ -146,7 +148,7 @@ S32 EEUIEPCEFormOpen::ProcessEvent(UIForm *, UIEntity *)
 }
 
 // Reads the campaign's archive
-static void FUN_005d1e10(const UWideString &name, UWideString &title, UWideString &description)
+static void FUN_005d1e10(const UWideString &name, UWideString &description, UWideString &civilization)
 {
     UWideString file;
     UWideString unused;
@@ -160,10 +162,10 @@ static void FUN_005d1e10(const UWideString &name, UWideString &title, UWideStrin
         file = directory + name + DAT_009196f8;
     }
     if (campaign->FUN_00672f9f(file, unknown, false)) {
-        title = campaign->FUN_00672f86();
-        description = campaign->FUN_00672f98();
+        description = campaign->FUN_00672f86();
+        civilization = campaign->FUN_00672f98();
     } else
-        gResource->GetString(kStringNoCampaign, title);
+        gResource->GetString(kStringNoCampaign, description);
 }
 
 S32 EEUIEPCECustomCampaign::ProcessEvent(UIForm *, UIEntity *)

@@ -504,21 +504,21 @@ S32 EEUIEPGSEExit::ProcessEvent(UIForm *, UIEntity *)
             file = directory + name + DAT_009196f8;
         }
         if (campaign->FUN_00672f9f(file, unknown, false)) {
-            manager->mUnknownc8 = name;
-            manager->mUnknownf0 = campaign->FUN_00672f98();
-            manager->mTitle = campaign->FUN_00672f86();
+            manager->mCampaignName = name;
+            manager->mRequiredCivilization = campaign->FUN_00672f98();
+            manager->mDescription = campaign->FUN_00672f86();
             if (_mbsicmp((const unsigned char *)(const char *)name, (const unsigned char *)(const char *)DAT_00913ae8) != 0
                 && _mbsicmp((const unsigned char *)(const char *)name, (const unsigned char *)(const char *)DAT_00913ad0) != 0)
-                manager->mUnknown10c = false;
+                manager->mIsLearning = false;
             else
-                manager->mUnknown10c = true;
+                manager->mIsLearning = true;
             campaigns->SetFormOpenEvent(new EEUIECSSEFormOpen);         // docs/BUGS.md
             campaigns->SetFormCloseEvent(new EEUIECSSEFormClose);
             gUserInterfaceThread->FUN_00661e5d(campaigns);
         } else {
-            SetText(manager->mUnknownc8, "");
-            SetText(manager->mUnknownf0, "");
-            SetText(manager->mTitle, "");
+            SetText(manager->mCampaignName, "");
+            SetText(manager->mRequiredCivilization, "");
+            SetText(manager->mDescription, "");
             gUserInterfaceThread->FUN_00661db4(NULL);
         }
     } else

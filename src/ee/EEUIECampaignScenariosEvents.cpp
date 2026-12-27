@@ -1,14 +1,18 @@
-// The events of the form that a campaign's scenario is chosen in (EEUIECSSE*). The original has them in "UI Events\",
-// but the file's name isn't known.
+// The events of the form that a campaign's scenario is chosen in (EEUIECSSE*). The original has them in "UI Events\", but
+// the file's name isn't known.
+#define FSARCHIVE_FINDFILE_IMPORTED
 #include "../lle/ErrorSystem.h"
+#include "../lle/FileSystem.h"
 #include "../lle/FSArchive.h"
 #include "../lle/FSPath.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UIComboBox.h"
 #include "../lle/UIForm.h"
-#include "../lle/UIListBox.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
+
+#include <algorithm>
+
 #include "Class_0052aa81.h"
 #include "Class_00675e7f.h"
 #include "EECampaignFormManager.h"
@@ -20,37 +24,38 @@
 #include "EEUIManager.h"
 #include "EEUISCIFormManager.h"
 #include "EEUserInterface.h"
-#include "EEWorld.h"
 #include "EmpireEarth.h"
 
-#include <algorithm>
-#include <vector>
-
-// The forms, their controls, and the texts (our names)
+// The forms, the controls and the picture behind them, and the texts (our names)
 const U32 kFormScenarioIntro = 19;
 const U32 kFormCampaignScenarios = 33;
 const U32 kScenarioList = 2;
 const U32 kDescriptionLabel = 4;
 const U32 kDifficultyLabel = 5;
-const U32 kDifficultyList = 6;
+const U32 kDifficultyBox = 6;
 const U32 kStartButton = 7;
 const U32 kBackButton = 8;
-const U32 kCampaignList = 9;
+const U32 kCampaignList = 9;                        // nothing fills it
 const U32 kProgressLabel = 10;
 const U32 kPictureBackground = (U32)-2;
 const S32 kStringNoDescription = 0x1bd4;
-const S32 kStringNoScenario = 0x1bf0;
+const S32 kStringNoOpen = 0x1bf0;
+const S32 kStringEasy = 0x763d;
+const S32 kStringMedium = 0x7628;
+const S32 kStringHard = 0x763e;
 const S32 kStringProgress = 0x7c3d;
-const S32 kStringFinished = 0x7c3e;
-const S32 kStringIsFinished = 0x7c3f;           // behind the name of a scenario that is
+const S32 kStringAllCompleted = 0x7c3e;
+const S32 kStringCompleted = 0x7c3f;
 
-static const S32 DAT_008308a0[] = { 0x763d, 0x7628, 0x763e };   // the levels of difficulty
+const U32 kAnyChecksum = 1;                         // FUN_00675bfd: not a campaign of the game's
 
-static UString DAT_00941118("default");         // the player whose scenarios are finished
+static const S32 DAT_008308a0[] = {kStringEasy, kStringMedium, kStringHard};
 
-static void FUN_005c11b7(U32 number, bool isOpening);
-static void FUN_005c1a28(UWideString &text);
-static void FUN_005c1a82(std::vector<UWideString> &finished);
+static UString DAT_00941118("default");              // the player whose completed scenarios are read
+
+static void FUN_005c11b7(U32 checksum, bool isFirst);
+static void FUN_005c1a28(UWideString &suffix);
+static void FUN_005c1a82(std::vector<UWideString> &completed);
 static void FUN_005c1bcd();
 
 static void FUN_004cb7f7(U32)
@@ -61,45 +66,46 @@ static void FUN_004cb7f7(U32)
 S32 EEUIECSSEFormOpen::ProcessEvent(UIForm *form, UIEntity *)
 {
     UIForm *scenarios = form->GetManager()->GetFormByID(kFormCampaignScenarios);
-    U32 number = EECampaignFormManager::FUN_00675bfd(EECampaignFormManager::FUN_00675bb3()->mUnknownc8);
+    EECampaignFormManager *manager = EECampaignFormManager::FUN_00675bb3();
+    U32 checksum = EECampaignFormManager::FUN_00675bfd(manager->mCampaignName);
+    UIEvent *event;
 
-    scenarios->GetControl(kDifficultyList)->SetDisplayMode(kDisplayShown);
+    scenarios->GetControl(kDifficultyBox)->SetDisplayMode(kDisplayShown);
     scenarios->GetControl(kDifficultyLabel)->SetDisplayMode(kDisplayShown);
-
-    UIEvent *event = new EEUIECSSESelectCampaign;
+    event = new EEUIECSSESelectCampaign;
     scenarios->GetControl(kCampaignList)->SetTriggerEvent(kTriggerSelectionChanged, event);
     event->Dereference();
     event = new EEUIECSSESelectScenario;
     scenarios->GetControl(kScenarioList)->SetTriggerEvent(kTriggerSelectionChanged, event);
     event->Dereference();
     event = new EEUIECSSESelectDifficultyLevel;
-    scenarios->GetControl(kDifficultyList)->SetTriggerEvent(kTriggerSelectionChanged, event);
+    scenarios->GetControl(kDifficultyBox)->SetTriggerEvent(kTriggerSelectionChanged, event);
     event->Dereference();
     event = new EEUIECSSEStartScenario;
-    scenarios->GetControl(kStartButton)->SetTriggerEvent(kTriggerButtonUp, event);
+    scenarios->GetControl(kStartButton)->SetTriggerEvent(kTriggerLineUp, event);
     event->Dereference();
     event = new EEUIECSSEBack;
-    scenarios->GetControl(kBackButton)->SetTriggerEvent(kTriggerButtonUp, event);
+    scenarios->GetControl(kBackButton)->SetTriggerEvent(kTriggerLineUp, event);
     event->Dereference();
-    FUN_005c11b7(number, true);
+    FUN_005c11b7(checksum, true);
     return 0;
 }
 
-// Fills the form for the campaign that is chosen: its picture, and of its scenarios those that are finished and the next
-// one, of the learning campaign all. number: the archive's has to be that; 1: any's
-static void FUN_005c11b7(U32 number, bool isOpening)
+// Reads the campaign and shows its scenarios: of a campaign that isn't the learning one those that are completed, and the
+// next. checksum: what the archive's has to be, kAnyChecksum, or 0 to leave out the check.
+static void FUN_005c11b7(U32 checksum, bool isFirst)
 {
     Class_00675e7f progress;
-    std::vector<UWideString> finished;
-    std::vector<UWideString> all;
+    std::vector<UWideString> completed;
+    std::vector<UWideString> scenarios;
     FSArchive archive;
     UWideString suffix;
-    UWideString file;
+    UWideString path;
     UWideString picture;
+    UWideString progressText;
     UWideString text;
-    UWideString format;
     UWideString error;
-    UString pictureFile;
+    UString pictureName;
     GERectangle textureRectangle;
     GETextureDescription description;
 
@@ -113,157 +119,140 @@ static void FUN_005c11b7(U32 number, bool isOpening)
     description.mCreateMIPMaps = true;
 
     UILayoutUtility layout;
-    FSFileSpec *archiveFile = NULL;
-    FSFileSpec *found = NULL;
+    FSFileSpec *file = NULL;
+    FSFileSpec *pictureFile = NULL;
     bool isRight = true;
     UIForm *form = gUIManager->GetFormByID(kFormCampaignScenarios);
     EECampaignFormManager *manager = EECampaignFormManager::FUN_00675bb3();
-    UITextLabel *progressLabel = (UITextLabel *)form->GetControl(kProgressLabel);
     Class_00672a14 *campaign = &manager->mCampaign;
+    UITextLabel *progressLabel = (UITextLabel *)form->GetControl(kProgressLabel);
     U32 i;
 
     FUN_00534f42();
 
     UIListBox<UWideString> *list = (UIListBox<UWideString> *)form->GetControl(kScenarioList);
-
     list->DeleteAllEntries();
 
-    UIComboBox *difficulty = (UIComboBox *)form->GetControl(kDifficultyList);
-
+    UIComboBox *difficulty = (UIComboBox *)form->GetControl(kDifficultyBox);
     difficulty->DeleteAllEntries();
-    for (i = 0; i < 3; i++) {
-        gResource->GetString(DAT_008308a0[i], format);
-        difficulty->AppendLine(format);
+    for (i = 0; i < sizeof(DAT_008308a0) / sizeof(DAT_008308a0[0]); i++) {
+        gResource->GetString(DAT_008308a0[i], text);
+        difficulty->AppendLine(text);
     }
 
     UIBackground *background = form->GetBackgroundByID(kPictureBackground);
-
     if (background != NULL)
         form->RemoveBackground(background);
-    {
-        UWideString directory("Campaigns\\");
-
-        file = directory + manager->mUnknownc8 + DAT_009196f8;
-    }
-    if (campaign->FUN_00672f9f(file, error, false)) {
-        if (number != 0) {
+    path = "Campaigns\\" + manager->mCampaignName + (const char *)DAT_009196f8;
+    if (campaign->FUN_00672f9f(path, error, false)) {
+        if (checksum != 0) {
             manager->FUN_00675ca2();
-            if (number != 1 && number != manager->mUnknown108)
+            if (checksum != kAnyChecksum && checksum != manager->mChecksum)
                 isRight = false;
         }
 
-        S32 result = DAT_0091978c->FindFile(UString(file), archiveFile);
+        S32 status = DAT_0091978c->FindFile(UString(path), file);
 
-        if (result == keseOK && isRight) {
-            archive.SetArchive(*archiveFile);
+        if (status == keseOK && isRight) {
+            archive.SetArchive(*file);
             DAT_0091978c->AddArchive(archive, true);
             FUN_00535c70();
-            if (isOpening) {
+            if (isFirst) {
                 picture = campaign->FUN_00672f82();
-                {
-                    UWideString directory("Scenarios\\");
-
-                    pictureFile = UString(directory + DAT_00913ab8 + picture);
-                }
-                if (DAT_0091978c->FindFile(pictureFile, found) == keseOK) {
+                pictureName = UString("Scenarios\\" + DAT_00913ab8 + picture);
+                if (DAT_0091978c->FindFile(pictureName, pictureFile) == keseOK) {
                     form->LockDrawBackground();
-
-                    UIBackground *map = new EEUIBMapBackground(kPictureBackground, pictureFile, description,
-                                                               textureRectangle, layout, form, 2, 0, 0, true);
-
-                    map->Open();
+                    background = new EEUIBMapBackground(kPictureBackground, pictureName, description, textureRectangle,
+                                                        layout, form, 2, 0, 0, true);
+                    background->Open();
                     form->UnlockDrawBackground();
-                    delete found;
+                    delete pictureFile;
                 }
             }
-            all = campaign->FUN_00672f8e();
-            finished.clear();
+            scenarios = campaign->FUN_00672f8e();
+            completed.clear();
             manager->FUN_00675ca2();
-            result = progress.FUN_0067650f(UWideString(DAT_00941118), manager->mUnknownc8, manager->GetUnknown108(), false);
-            if (result == keseOK)
-                progress.FUN_00675f19(finished);
+            status = progress.FUN_0067650f(UWideString(DAT_00941118), manager->mCampaignName, manager->GetChecksum(), false);
+            if (status == keseOK)
+                progress.FUN_00675f19(completed);
             FUN_005c1a28(suffix);
-            if (!manager->mUnknown10c) {
-                for (i = 0; i <= finished.size(); i++) {
-                    if (i < all.size()) {
-                        if (i < finished.size()) {
-                            std::vector<UWideString>::iterator at;
+            if (!manager->mIsLearning) {
+                for (i = 0; i <= completed.size(); i++) {
+                    if (i < scenarios.size()) {
+                        if (i < completed.size()) {
+                            std::vector<UWideString>::iterator known;
 
-                            at = std::find(all.begin(), all.end(), finished[i]);
-                            if (at != all.end())
-                                list->AppendLine(all[i] + suffix);
+                            known = std::find(scenarios.begin(), scenarios.end(), completed[i]);
+                            if (known != scenarios.end())
+                                list->AppendLine(scenarios[i] + suffix);
                         } else {
-                            list->AppendLine(all[i]);
+                            list->AppendLine(scenarios[i]);
                             break;
                         }
                     }
                 }
-                if (finished.size() != 0) {
-                    if (finished.size() == all.size())
-                        gResource->GetString(kStringFinished, text);
+                if (completed.size() != 0) {
+                    if (completed.size() == scenarios.size())
+                        gResource->GetString(kStringAllCompleted, progressText);
                     else {
-                        gResource->GetString(kStringProgress, format);
-                        sprintf(text, format, finished.size(), all.size());
+                        gResource->GetString(kStringProgress, text);
+                        sprintf(progressText, text, completed.size(), scenarios.size());
                     }
                     progressLabel->SetDisplayMode(kDisplayShown);
                     progressLabel->DeleteArray();
-                    progressLabel->AppendText(text);
+                    progressLabel->AppendText(progressText);
                 } else
                     progressLabel->SetDisplayMode(kDisplayHidden);
             } else {
-                for (i = 0; i < all.size(); i++) {
-                    std::vector<UWideString>::iterator at = std::find(finished.begin(), finished.end(), all[i]);
-
-                    if (at == finished.end())
-                        list->AppendLine(all[i]);
+                for (i = 0; i < scenarios.size(); i++) {
+                    std::vector<UWideString>::iterator known = std::find(completed.begin(), completed.end(), scenarios[i]);
+                    if (known == completed.end())
+                        list->AppendLine(scenarios[i]);
                     else
-                        list->AppendLine(all[i] + suffix);
+                        list->AppendLine(scenarios[i] + suffix);
                 }
                 progressLabel->SetDisplayMode(kDisplayHidden);
             }
-            FUN_005c1a82(finished);
+            FUN_005c1a82(completed);
             FUN_005c1bcd();
         } else {
-            gResource->GetString(kStringNoScenario, error);
-            error = error + "\n\"" + file + "\"";
+            gResource->GetString(kStringNoOpen, error);
+            error = error + "\n\"" + path + "\"";
             gUIManager->FUN_0065c6a9(error, 1, 0, FUN_004cb7f7, true);
         }
-        delete archiveFile;
+        delete file;
     } else {
-        error = error + "\n\"" + file + "\"";
+        error = error + "\n\"" + path + "\"";
         gUIManager->FUN_0065c6a9(error, 1, 0, FUN_004cb7f7, true);
     }
 }
 
-static void FUN_005c1a28(UWideString &text)
+// what stands behind the name of a scenario that is completed
+static void FUN_005c1a28(UWideString &suffix)
 {
-    gResource->GetString(kStringIsFinished, text);
-
-    UWideString space(" ");
-
-    text = space + text;
+    gResource->GetString(kStringCompleted, suffix);
+    suffix = " " + suffix;
 }
 
-// Chooses the first scenario that isn't finished, or the last one
-static void FUN_005c1a82(std::vector<UWideString> &finished)
+// selects the last scenario, or the learning campaign's first that isn't completed
+static void FUN_005c1a82(std::vector<UWideString> &completed)
 {
-    UWideString line;
+    UWideString name;
     UWideString suffix;
     UIForm *form = gUIManager->GetFormByID(kFormCampaignScenarios);
     EECampaignFormManager *manager = EECampaignFormManager::FUN_00675bb3();
     UIListBox<UWideString> *list = (UIListBox<UWideString> *)form->GetControl(kScenarioList);
     U32 count = list->GetLineCount();
 
-    if (manager->mUnknown10c) {
+    if (manager->mIsLearning) {
         FUN_005c1a28(suffix);
         for (U32 i = 0; i < list->GetLineCount(); i++) {
             count = i + 1;
-            line = list->GetDataArray()[i];
-            line = line.GetIndexedSubstring(0, line.Find(suffix) - 1);
+            name = *(list->GetDataArray().begin() + i);
+            name = name.GetIndexedSubstring(0, name.Find(suffix) - 1);
 
-            std::vector<UWideString>::iterator at = std::find(finished.begin(), finished.end(), line);
-
-            if (at == finished.end())
+            std::vector<UWideString>::iterator known = std::find(completed.begin(), completed.end(), name);
+            if (known == completed.end())
                 break;
         }
     }
@@ -272,7 +261,7 @@ static void FUN_005c1a82(std::vector<UWideString> &finished)
 
 static void FUN_005c1bcd()
 {
-    ((UIComboBox *)gUIManager->GetFormByID(kFormCampaignScenarios)->GetControl(kDifficultyList))
+    ((UIComboBox *)gUIManager->GetFormByID(kFormCampaignScenarios)->GetControl(kDifficultyBox))
         ->SetCurrentSelection(DAT_009193f0);
 }
 
@@ -282,11 +271,11 @@ S32 EEUIECSSESelectCampaign::ProcessEvent(UIForm *form, UIEntity *)
     U32 index = 0;
     UIForm *scenarios = form->GetManager()->GetFormByID(kFormCampaignScenarios);
     EECampaignFormManager *manager = EECampaignFormManager::FUN_00675bb3();
-    UIListBox<UWideString> *list = (UIListBox<UWideString> *)scenarios->GetControl(kCampaignList);
+    UIListBox<UWideString> *campaigns = (UIListBox<UWideString> *)scenarios->GetControl(kCampaignList);
 
-    list->GetCurrentSelection(index);
-    name = list->GetData(index);
-    manager->mUnknownc8 = name;
+    campaigns->GetCurrentSelection(index);
+    name = campaigns->GetData(index);
+    manager->mCampaignName = name;
     FUN_005c11b7(0, false);
     return 0;
 }
@@ -310,26 +299,20 @@ S32 EEUIECSSESelectScenario::ProcessEvent(UIForm *form, UIEntity *)
         name = list->GetData(index);
         name = name.GetIndexedSubstring(0, name.Find(suffix) - 1);
 
-        S32 result;
+        S32 status = DAT_0091978c->FindFile(
+            UString("Scenarios\\" + DAT_00913ab8 + name + (const char *)DAT_00919718), file);
 
-        {
-            UWideString directory("Scenarios\\");
+        if (status == keseOK && header.FUN_0053f60a(file) == keseOK) {
+            media = header.mMedia;
+            description = manager->mDescription;
+            if (description.GetLength() == 0)
+                gResource->GetString(kStringNoDescription, description);
 
-            result = DAT_0091978c->FindFile(UString(directory + DAT_00913ab8 + name + DAT_00919718), file);
-        }
-        if (result == keseOK) {
-            if (header.FUN_0053f60a(file) == keseOK) {
-                media = header.mMedia;
-                description = manager->mTitle;
-                if (description.GetLength() == 0)
-                    gResource->GetString(kStringNoDescription, description);
+            UITextLabel *label = (UITextLabel *)scenarios->GetControl(kDescriptionLabel);
 
-                UITextLabel *label = (UITextLabel *)scenarios->GetControl(kDescriptionLabel);
-
-                label->DeleteArray();
-                label->AppendText(description);
-                manager->mUnknowndc = name;
-            }
+            label->DeleteArray();
+            label->AppendText(description);
+            manager->mScenarioName = name;
         }
     }
     delete file;
@@ -340,12 +323,13 @@ S32 EEUIECSSESelectDifficultyLevel::ProcessEvent(UIForm *, UIEntity *)
 {
     UIForm *form = gUIManager->GetFormByID(kFormCampaignScenarios);
     EECampaignFormManager *manager = EECampaignFormManager::FUN_00675bb3();
-    U32 difficulty = ((UIComboBox *)form->GetControl(kDifficultyList))->GetSelection();
+    U32 level = ((UIComboBox *)form->GetControl(kDifficultyBox))->GetSelection();
 
-    manager->mDifficultyLevel = difficulty;
-    EEGameOptions::DAT_00918eac.mDifficultyLevel = DAT_009193f0 = difficulty;
+    manager->mDifficultyLevel = level;
+    DAT_009193f0 = level;
+    EEGameOptions::DAT_00918eac.mDifficultyLevel = level;
     EEGameOptions::DAT_0091881c.mLock->WriteLock();
-    EEGameOptions::DAT_0091881c.mDifficultyLevel = difficulty;
+    EEGameOptions::DAT_0091881c.mDifficultyLevel = level;
     EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
     DAT_00918ea8.FUN_0052bc48(EEGameOptions::DAT_0091881c);
     return 0;
@@ -372,14 +356,10 @@ S32 EEUIECSSEStartScenario::ProcessEvent(UIForm *form, UIEntity *)
         name = list->GetData(index);
         name = name.GetIndexedSubstring(0, name.Find(suffix) - 1);
 
-        S32 result;
+        S32 status = DAT_0091978c->FindFile(
+            UString("Scenarios\\" + DAT_00913ab8 + name + (const char *)DAT_00919718), file);
 
-        {
-            UWideString directory("Scenarios\\");
-
-            result = DAT_0091978c->FindFile(UString(directory + DAT_00913ab8 + name + DAT_00919718), file);
-        }
-        if (result == keseOK) {
+        if (status == keseOK) {
             if (header.FUN_0053f60a(file) == keseOK) {
                 media = header.mMedia;
                 media.mUnknown50 = DAT_00913ab8 + media.mUnknown50;
@@ -390,12 +370,12 @@ S32 EEUIECSSEStartScenario::ProcessEvent(UIForm *form, UIEntity *)
                 introductionManager->mIsCampaign = true;
                 gUserInterfaceThread->FUN_00661e5d(introduction);
             } else {
-                gResource->GetString(kStringNoScenario, error);
+                gResource->GetString(kStringNoOpen, error);
                 error = error + "\n\"" + name + "\"";
                 gUIManager->FUN_0065c6a9(error, 1, 0, FUN_004cb7f7, true);
             }
         } else {
-            gResource->GetString(kStringNoScenario, error);
+            gResource->GetString(kStringNoOpen, error);
             error = error + "\n\"" + name + "\"";
             gUIManager->FUN_0065c6a9(error, 1, 0, FUN_004cb7f7, true);
         }
@@ -408,3 +388,4 @@ S32 EEUIECSSEBack::ProcessEvent(UIForm *, UIEntity *)
     gUserInterfaceThread->FUN_00661db4(NULL);
     return 0;
 }
+

@@ -1,5 +1,4 @@
-// EECampaignFormManager: what the form that a campaign's scenario is chosen in knows (from RTTI). It isn't decompiled
-// yet: this is only what starting one needs of it.
+// EECampaignFormManager: what the form that a campaign's scenario is chosen in knows (from RTTI).
 #ifndef EE_EECAMPAIGNFORMMANAGER_H
 #define EE_EECAMPAIGNFORMMANAGER_H
 
@@ -15,24 +14,24 @@ public:
     virtual ~EECampaignFormManager();                       // 00675b71
 
     static EECampaignFormManager *FUN_00675bb3();           // the form's, made when it's first needed
-    static U32 FUN_00675bfd(const UWideString &name);       // which scenario of a campaign of the game is chosen first
+    static U32 FUN_00675bfd(const UWideString &campaign);   // the checksum that a campaign of the game's has to have, or 0
+    void FUN_00675ca2();                                    // the archive's checksum
 
-    void FUN_00675ca2();                                    // the number of the campaign's archive, mUnknown108
+    // our names
+    U32 GetChecksum() const { return mChecksum; }
+    const UWideString &GetCampaignName() const { return mCampaignName; }
+    void SetCampaignName(const UWideString &name) { mCampaignName = name; }
+    void SetDescription(const UWideString &description) { mDescription = description; }
+    void SetRequiredCivilization(const UWideString &civilization) { mRequiredCivilization = civilization; }
 
-    Class_00672a14 *GetCampaign() { return &mCampaign; }
-    void SetTitle(const UWideString &title) { mTitle = title; }
-    void SetUnknownc8(const UWideString &name) { mUnknownc8 = name; }
-    void SetUnknownf0(const UWideString &description) { mUnknownf0 = description; }
-    U32 GetUnknown108() const { return mUnknown108; }
-
-    Class_00672a14 mCampaign;                               // 4  the one whose archive was read last (our name)
-    UWideString mTitle;                                     // b4 (our name)
-    UWideString mUnknownc8;                                 // c8 for the next game's options: these four
-    UWideString mUnknowndc;                                 // dc
-    UWideString mUnknownf0;                                 // f0
-    U32 mDifficultyLevel;                                   // 104 (our name)
-    U32 mUnknown108;                                        // 108 the archive's number, to tell it from another with its name; 0 without one
-    bool mUnknown10c;                                       // 10c
+    Class_00672a14 mCampaign;                               // 4  the one whose archive was read last
+    UWideString mDescription;                               // b4
+    UWideString mCampaignName;                              // c8 its archive's, without the extension. For the next
+    UWideString mScenarioName;                              // dc     game's options: these four
+    UWideString mRequiredCivilization;                      // f0
+    U32 mDifficultyLevel;                                   // 104
+    U32 mChecksum;                                          // 108
+    bool mIsLearning;                                       // 10c the learning campaign
 };
 
 ASSERT_SIZE(EECampaignFormManager, 0x110);

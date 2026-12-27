@@ -225,5 +225,6 @@ LRESULT CALLBACK FUN_006622dd(HWND window, UINT message, WPARAM first, LPARAM se
 
 // shows the scenario's introduction in a game alone, if it has one
 void FUN_00662f64();
+void FUN_00662f26(const UWideString &text, UWideString &result);    // a text, or the one that a number in it stands for
 
 #endif
