@@ -6,6 +6,7 @@
 
 #include "../../src/ee/EEFOFindNewTarget.h"
 #include "../../src/ee/RTSRegionTable.h"
+#include "../../src/ee/UnitClassRows.h"
 #include "../../src/ee/UnitFunctions.h"
 #include "../../src/lle/GERectangle.h"
 
@@ -164,4 +165,118 @@ DIFFTEST(UnitsInHull,
          "?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABUIsInHull@@_N@Z")
 {
     UnitsOfArea(t);
+}
+
+static void PutTiles(Test &t, const std::vector<U2DPoint<S32> > &tiles)
+{
+    t.Put((U32)tiles.size());
+    for (U32 i = 0; i < tiles.size(); i++)
+        t.Put(&tiles.begin()[i], 8);
+}
+
+DIFFTEST(EnemiesInSight, "FUN_0063133a")
+{
+    void (*find)(EEComplexUnit *, std::vector<EEComplexUnit *> &);
+    t.Function(find);
+    while (t.Case(3000)) {
+        RTSRegion<EEComplexUnit *> regions[kRegions];
+        std::vector<EEComplexUnit *> units;
+
+        PlaceUnits(t, regions);
+        if (t.OneIn(2))
+            units.push_back(sThings[0]);
+        for (S32 i = 0; i < kThings; i++) {
+            sUpgrades[i]->mRange = t.RandomFloat(0.0f, 8.0f);
+            sUpgrades[i]->mLineOfSight = t.RandomFloat(0.0f, 8.0f);
+        }
+        find(sThings[t.Random(0, kThings - 1)], units);
+        t.Put((U32)units.size());
+        for (U32 j = 0; j < units.size(); j++)
+            t.Put(UnitIndex(units[j]));
+    }
+}
+
+DIFFTEST(TilesOfSquare, "FUN_00633338")
+{
+    void (*find)(S32, S32, S32, std::vector<U2DPoint<S32> > &);
+    t.Function(find);
+    while (t.Case(1000)) {
+        std::vector<U2DPoint<S32> > tiles;
+
+        if (t.OneIn(2))
+            tiles.push_back(U2DPoint<S32>(1, 2));
+        find(t.Random(-3, 9), t.Random(-3, 9), t.Random(1, 5), tiles);
+        PutTiles(t, tiles);
+    }
+}
+
+DIFFTEST(UnitsOfClassOnTiles, "FUN_0063665f")
+{
+    S32 (*find)(const std::vector<U2DPoint<S32> > &, U32, std::vector<EEUnit *> &);
+    t.Function(find);
+    while (t.Case(3000)) {
+        std::vector<U2DPoint<S32> > tiles;
+        std::vector<EEUnit *> units;
+        S32 i;
+
+        MakeWorld(t);
+        for (i = 0; i < kThings; i++) {
+            RTSTile *tile = sTilePointers[t.Random(0, 12)];
+            sNodes[i].mUnit = t.OneIn(6) ? NULL : (EEComplexUnit *)sThings[i];
+            sNodes[i].mNext = tile->mFirstUnit;
+            tile->mFirstUnit = &sNodes[i];
+        }
+        for (i = t.Random(0, 12); i > 0; i--)
+            tiles.push_back(U2DPoint<S32>(t.Random(-1, kSize), t.OneIn(4) ? t.Random(-1, kSize) : t.Random(0, 1)));
+        if (t.OneIn(10))
+            EEWorld::DAT_00918300.mMap = NULL;
+        t.Put(find(tiles, t.OneIn(2) ? 42 : 7, units));
+        t.Put((U32)units.size());
+        for (U32 j = 0; j < units.size(); j++)
+            t.Put(UnitIndex((EEComplexUnit *)units[j]));
+    }
+}
+
+static S32 __cdecl FindOnTiles(const std::vector<U2DPoint<S32> > &tiles, std::vector<EEUnit *> &units)
+{
+    PutTiles(*sTest, tiles);
+    for (S32 i = sTest->Random(0, 2); i > 0; i--)
+        units.push_back(sThings[sTest->Random(0, kThings - 1)]);
+    return units.size();
+}
+
+static U32 __fastcall CountGatherers(EEWorld *, int, EEUnit *resource)
+{
+    sTest->Put(UnitIndex((EEComplexUnit *)resource));
+    return sTest->Random(0, 2);
+}
+
+DIFFTEST(FarmOfGranary, "FUN_0062fc5f")
+{
+    EEComplexUnit *(*find)(EEComplexUnit *, bool, S32 *);
+    EEUnitClass **classes;
+    static Made<EEUnitClass> sGranary;
+    t.Function(find);
+    t.Find("EEUnitClass::DAT_009418a0", classes);
+    classes[kGranary] = sGranary;
+    sTest = &t;
+    Replace(t, "FUN_0063646b", (void *)FindOnTiles);
+    Replace(t, "EEWorld::FUN_0052e5f7", (void *)CountGatherers);
+    while (t.Case(5000)) {
+        S32 distance = t.Random(0, 9);
+
+        MakeWorld(t);
+        sGranary->mField_194 = t.Random(1, 4);
+        for (S32 i = 0; i < kThings; i++) {
+            sThings[i]->mTileX = t.Random(0, kSize - 1);
+            sThings[i]->mTileY = t.Random(0, kSize - 1);
+            sThings[i]->mLink = t.OneIn(6) ? NULL : (RTSUnitLink *)&sNodes[i];
+            sThings[i]->mComplexUnit = sThings[i];
+            sThings[i]->mUnknown274 = t.OneIn(2) ? NULL : 1;
+            sThings[i]->mPlayer = sPlayers[t.OneIn(4)];
+            sClasses[i]->mIndex = t.OneIn(4) ? 7 : 42;
+        }
+        t.Put(UnitIndex(find(sThings[0], RandomBool(t), &distance)));
+        t.Put(distance);
+    }
 }

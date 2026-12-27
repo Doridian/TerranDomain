@@ -16,6 +16,7 @@
 #include "../../src/ee/EESelectedGroup.h"
 #include "../../src/ee/EEUnitClass.h"
 #include "../../src/ee/EEUnitClassUpgrade.h"
+#include "../../src/ee/EEUnitGoal.h"
 #include "../../src/ee/EEWorld.h"
 #include "../../src/ee/EEWorldTable.h"
 
@@ -411,5 +412,66 @@ DIFFTEST(KilledUnitPays, "FUN_004b7e84")
         sClasses[1]->mIndex = kIndices[t.Random(0, 2)];
         sClasses[1]->mUnknown4dc = !t.OneIn(5);
         t.Put(pays(unit));
+    }
+}
+
+// --- who builds which part of a wall
+
+static void __fastcall BuildsPart(EEComplexUnit *unit, int, EEComplexUnit *part)
+{
+    sTest->Put(IndexOf(unit));
+    sTest->Put((U32)part);              // no pointer: parts are numbers here
+}
+
+static void __fastcall GoesOn(EEComplexUnit *unit, int, U32 queue)
+{
+    sTest->Put(IndexOf(unit));
+    sTest->Put(queue);
+}
+
+static void __fastcall GetsState(EEComplexUnit *unit, int, S32 state)
+{
+    sTest->Put(IndexOf(unit));
+    sTest->Put(state);
+}
+
+static void __fastcall EntersState(EEUnitClass *unitClass, int, EEComplexUnit *unit)
+{
+    sTest->Put(IndexOf(unit));
+    sTest->Put(unitClass == unit->mClass);
+}
+
+DIFFTEST(WallParts, "FUN_00629859")
+{
+    void (*dealOut)(EEActiveGroup *, std::vector<EEUnit *> &);
+    static void *sTable[64];
+    static unsigned char sGoals[2][64];         // only their kinds are read
+    void (*function)();
+    t.Function(dealOut);
+    t.Find("EEComplexUnit::FUN_005e8b19", function);
+    Replace((U32)function, (void *)BuildsPart);
+    t.Find("EEComplexUnit::FUN_005eae25", function);
+    Replace((U32)function, (void *)GoesOn);
+    t.Find("EEComplexUnit::FUN_005efcf0", function);
+    Replace((U32)function, (void *)GetsState);
+    sTable[0x74 / 4] = (void *)EntersState;
+    ((EEUnitGoal *)sGoals[0])->mKind = kGoalBuildRepair;
+    ((EEUnitGoal *)sGoals[1])->mKind = kGoalGather;
+    while (t.Case(3000)) {
+        MakeThings(t);
+        ActiveGroup group(t);
+        std::vector<EEUnit *> parts;
+        S32 i;
+        for (i = 0; i < kThings; i++) {
+            *(void ***)(EEUnitClass *)sClasses[i] = sTable;
+            sThings[i]->mCurrentGoal = t.OneIn(3) ? NULL : (EEUnitGoal *)sGoals[t.Random(0, 1)];
+        }
+        for (i = t.Random(1, kThings) - 1; i >= 0; i--)
+            group->mUnits.push_back(sThings[i]);
+        S32 count = t.OneIn(4) ? t.Random(1, 3) : t.Random(1, 40);
+        for (i = 0; i < count; i++)
+            parts.push_back((EEUnit *)(100 + i));
+        dealOut(group.operator->(), parts);
+        group.Destroy(t);
     }
 }
