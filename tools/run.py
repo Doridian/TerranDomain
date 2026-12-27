@@ -90,7 +90,8 @@ WIDTH, HEIGHT = 1024, 768
 SENSITIVITY = 15
 KEY = r"Software\SSSI\Empire Earth"
 # by keycode: by name, xdotool holds Alt with them, and then Wine sometimes keeps the key from DirectInput
-FUNCTION_KEYS = {**{f"F{n}": str(66 + n) for n in range(1, 11)}, "F11": "95", "F12": "96"}
+KEYCODES = {**{f"F{n}": str(66 + n) for n in range(1, 11)}, "F11": "95", "F12": "96",
+            "KP_Add": "86", "KP_Subtract": "82", "KP_Multiply": "63", "KP_Divide": "106"}
 
 
 class State(TypedDict, total=False):
@@ -540,7 +541,7 @@ def main() -> None:
     sub.add_parser("stop")
     args = ap.parse_args()
     if args.cmd == "key":
-        xdotool("key", "--delay", "100", *(FUNCTION_KEYS.get(k, k) for k in args.keys))
+        xdotool("key", "--delay", "100", *("+".join(KEYCODES.get(k, k) for k in keys.split("+")) for keys in args.keys))
     elif args.cmd == "type":
         xdotool("type", "--delay", "120", args.text)
     else:

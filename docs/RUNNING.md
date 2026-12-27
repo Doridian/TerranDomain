@@ -51,7 +51,8 @@ are `--button 3`. In the save screen, click the name field before typing.
 **Function keys go by keycode.** By name (`F10`), xdotool presses Alt with them, by Xvfb's
 keyboard map, and Wine then sometimes doesn't hand the key to DirectInput: 22 to 24 of 30
 presses arrived, with the original and the hook alike, and all 30 by keycode. `run.py key F10`
-sends the keycode.
+sends the keycode. The same with others (`shift+F4`), and with the keypad's + - * and /: with Alt held the
+game never took + and - for its speed's keys.
 
 To start in a saved game without the menus, see the switches below:
 `tools/run.py start 'loadgame "name.ees"'`.
