@@ -859,8 +859,11 @@
 00560d00	func	?ProcessEvent@EESEIEImport@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEIEImport (RTTI), in the slot of this function's in its base class
 005627ed	func	??0EESELoadThread@@QAE@PAVEEUIFScenarioEditor@@J@Z	its checks name the file and the members; called for a new object by the form of the scenario editor
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+005632fb	func	?ProcessEvent@EESEEDisplayEpoch@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEDisplayEpoch (RTTI), in the slot of this function's in its base class
+00566d7d	func	?FUN_0040164c@EESEAChangeWorldPlayerCount@@UAEXXZ	in the vtable of EESEAChangeWorldPlayerCount (RTTI), in the slot of this function's in its base class
 005672ac	func	??0Class_005672ac@@QAE@AAK0PAVUIForm@@@Z	called for a new object by 00563eb8, a function of EESEPlayerScreen's, for the page; the class has no name of its own
 0056814a	func	??1Class_005672ac@@QAE@XZ	called by the destructor of EESEPlayerScreen, before it frees the object; the class has no name of its own
+00568f75	func	?ProcessEvent@EESEEChangeStartEpoch@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEChangeStartEpoch (RTTI), in the slot of this function's in its base class
 00569046	func	??0Class_00569046@@QAE@AAKMPAVGEFont@@0KPAVUIForm@@_N@Z	called for a new object by 00563eb8, a function of EESEPlayerScreen's, for each player and the world; the class has no name of its own
 0056a048	func	??1Class_00569046@@QAE@XZ	called by the destructor of EESEPlayerScreen, before it frees the object; the class has no name of its own
 0056af05	func	?Tidy@?$tree@VUString@@V1@U?$less@VUString@@@std@@V?$allocator@VUString@@@3@@std@@AAEXXZ	the instance that 0064c023 calls, for its set of file names
@@ -870,6 +873,10 @@
 00572a2a	func	??0EESETSEffect@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSEffect (RTTI)
 0057ed81	func	??0EESETSObject@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSObject (RTTI)
 00583705	func	??0EESETSTrigger@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSTrigger (RTTI)
+0058855d	func	??RTechObjectEpochLess@@QBE_NABJ0@Z	the comparison of the insertion sort that EESEUITechListBox calls for objects by epoch (our name)
+005888e0	func	??RTechNameEpochLess@@QBE_NABJ0@Z	the same for names by epoch (our name)
+00588c49	func	??RTechObjectLess@@QBE_NABJ0@Z	the same for objects by name (our name)
+00588f55	func	??RTechNameLess@@QBE_NABJ0@Z	the same for names (our name)
 0058b784	func	?ProcessEvent@EEUIFSEESortUnitList@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIFSEESortUnitList (RTTI), in the slot of this function's in its base class
 0058e26b	func	?Close@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058e30d	func	?CopyData@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class

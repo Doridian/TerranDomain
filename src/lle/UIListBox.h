@@ -86,7 +86,12 @@ public:
     const std::vector<T> &GetDataArray() const { return mLines; }
     U32 GetDisplayLine() const;                     // the first that is shown
     bool GetHasSelection() const { return mHasSelection; }
+#ifdef UILISTBOX_COUNT_IMPORTED
+    // as GE3DPOINT_ASSIGN_IMPORTED (GE3DPoint.h)
+    U32 GetLineCount() const;
+#else
     U32 GetLineCount() const { return mLines.size(); }
+#endif
     T &GetLine(U32 index) { return mLines[index]; }        // to change it (our name)
     U32 GetNumberLinesDisplayed() const { return mNumberLinesDisplayed; }
     const UIScrollBar *GetScrollBar() const { return mScrollBar; }

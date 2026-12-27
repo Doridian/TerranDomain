@@ -370,7 +370,7 @@
 0055cc03	EEPlayer::FUN_0055cc03	tested	inlining: the original calls vector_iterator's operator+, ours has it inline, and with it the unit in ebp and no frame
 00560a0d	EESEIAImport::FUN_0040164c	emulated	the address of the file is in ecx and its stream in eax, not in esi; the text of an error is added up in ecx, not eax
 00563eb8	EESEPlayerScreen::FUN_00563eb8	emulated	an addition into the other register; otherwise the same instructions
-005672ac	Class_005672ac::Class_005672ac	emulated	the original has the constructor of UIESliderChange inline once more, ours calls it; otherwise the same instructions
+005672ac	Class_005672ac::Class_005672ac	read	the original has the constructor of UIESliderChange inline once more, ours calls it, which the emulator takes for another call; otherwise the same instructions
 00568279	Class_005672ac::FUN_00568279	emulated	ours steps through the buttons by an address, the original works out each index; registers and the places on the stack
 00569046	Class_00569046::Class_00569046	emulated	where the block for the world's row is, and one colour is assigned by the engine's operator instead of inline; otherwise the same instructions
 005874e6	EESEUITechListBox::CopyData	emulated	the list's address is read before the branch and shared, the original reads it in each; otherwise the same instructions
@@ -747,7 +747,6 @@
 0058bcd0	EESEUnit::FUN_0058bcd0	emulated	the set of the walls is pushed before the flags are cleared, after in the original
 0058bd25	EESEUnit::FUN_0058bd25	emulated	the rectangle's numbers are stored in another order
 0058c025	EESEUnit::FUN_0058c025	emulated	the class in the list is read inline, with a call in the original
-0058c1df	EESEUnit::FUN_0058c1df	emulated	the import that counts the lines is kept in a register
 00591225	EEUIFSEMainButton::EEUIFSEMainButton	emulated	32.0 is loaded once for the two divisions, for each in the original
 005916ad	UIRBMap::Check	emulated	two loads before the shared end of two cases, the other way round
 0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots

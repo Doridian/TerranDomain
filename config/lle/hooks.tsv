@@ -1553,7 +1553,7 @@
 10014aa1	UIListBox<UWideString>::DrawTextA	match	
 10014ab3	UIListBox<UWideString>::GetCurrentSelection	match	
 10014af0	UIListBox<UWideString>::GetDisplayLine	match	
-10014b0a	UIListBox<UWideString>::GetNumLines	match	
+10014b0a	UIListBox<UWideString>::GetLineCount	match	
 10014b26	UIListBox<UWideString>::GetScrollBarCaptured	match	
 10014b2d	UIListBox<UWideString>::GetData	match	
 10014b40	UISlider::GetThumbRectangle	match	

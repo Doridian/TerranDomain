@@ -1368,7 +1368,7 @@
 00464207	EECPAttackSubGroupUnit::FUN_00464207	match	
 0046428a	EECPAttackSubGroupUnit::FUN_0046428a	match	
 0046438b	EECPAttackSubGroupUnit::FUN_0046438b	match	
-00464417	EECPAttackSubGroupUnit::FUN_00464417	match	
+00464417	EESEInstructions::FUN_0058bd25	match	
 0046441c	EECPAttackSubGroupUnit::FUN_0046441c	match	
 00464722	std::tree<unsigned short, unsigned short, std::less<unsigned short>, std::allocator<unsigned short> >::tree<unsigned short, unsigned short, std::less<unsigned short>, std::allocator<unsigned short> >	match	
 00464f6d	EEFleeFromLocationScreenBase::`scalar deleting dtor'	match	
@@ -2407,7 +2407,7 @@
 004aaf26	EECCHurricane::Slot28	match	
 004aaf7c	EECCHurricane::Slot2c	match	
 004aafdd	EECCHurricane::Slot34	match	
-004ab020	EECCHurricane::Slot38	equiv	
+004ab020	EECCHurricane::Slot38	match	
 004ab328	EECCHurricane::Slot4c	equiv	
 004ab42a	EECCLeprosy::EECCLeprosy	match	
 004ab454	EECCLeprosy::`scalar deleting dtor'	match	
@@ -4781,9 +4781,40 @@
 0055fd9b	RTSPlayer::FUN_0055fd9b	match	
 0055fdc0	RTSPlayer::FUN_0055fdc0	match	
 0055fe79	RTSPlayer::FUN_0055fe79	match	
+0055ff5a	EESEEShowTab::ProcessEvent	match	
+0055ff7b	EESEESelectEntry::ProcessEvent	match	
+0055ff92	EESEENewEntry::ProcessEvent	match	
+0055ffa9	EESEEDuplicateEntry::ProcessEvent	match	
+0055ffc0	EESEEDeleteEntry::ProcessEvent	match	
+0055ffd7	EESEEIncPriority::ProcessEvent	match	
+0055ffee	EESEEDecPriority::ProcessEvent	match	
+00560005	EESEEAlphaSort::ProcessEvent	match	
+0056001c	EESEEShowDebugIDs::ProcessEvent	match	
+00560045	EESEESelectName::ProcessEvent	match	
+00560179	EEACenterCamera::EEACenterCamera	match	
+0056019c	EESEEAreaCheck::ProcessEvent	match	
+005601c5	EESEECenterCameraOnArea::ProcessEvent	match	
 005604a1	EEUIFScenarioEditor::FUN_005604a1	match	
+005604ba	EEUIFScenarioEditor::FUN_005604ba	match	
+00560627	EESEIAExport::FUN_0040164c	match	
+005607b1	FUN_005607b1	match	
+00560805	EESEIAExport::`scalar deleting dtor'	match	
+00560838	EESEIEExport::ProcessEvent	match	
+00560a0d	EESEIAImport::FUN_0040164c	equiv	
+00560c6a	FUN_00560c6a	match	
+00560ccd	EESEIAImport::`scalar deleting dtor'	match	
+00560d00	EESEIEImport::ProcessEvent	match	
+00560ec7	EESEInstructions::EESEInstructions	match	
+00562211	EESEIEExport::`scalar deleting dtor'	match	
+0056223c	EESEIEImport::`scalar deleting dtor'	match	
+00562267	EESEInstructions::`scalar deleting dtor'	match	
+005622bd	EESEInstructions::~EESEInstructions	match	
+005623ab	EESEInstructions::FUN_005662ca	match	
+0056262a	EESEInstructions::FUN_0058bf37	match	
+00562653	EESEInstructions::FUN_0056643d	match	
 0056278e	EEAIAStarMachineBase::FUN_004a431b	match	
 0056278f	EEUIFSEMainGroup::`scalar deleting dtor'	match	
+005627ac	EESEEFindText::`scalar deleting dtor'	match	
 005627ed	EESELoadThread::EESELoadThread	match	
 005628ee	EESEAChangeLoadText::EESEAChangeLoadText	match	
 00562915	EESEAChangeLoadText::FUN_0040164c	match	
@@ -4806,15 +4837,152 @@
 00563155	EESELoadThread::FUN_00563155	match	
 0056316a	EESELoadThread::FUN_0056316a	match	
 00563183	EESELoadThread::FUN_00563183	match	
+005632fb	EESEEDisplayEpoch::ProcessEvent	match	
+00563312	EESEPSSetPlayers::EESEPSSetPlayers	match	
+005633b3	EESEPSSetPlayers::`scalar deleting dtor'	match	
+005633d6	EESEPSSetPlayers::ButtonUp	match	
+0056346c	EESEBSelect::EESEBSelect	match	
+0056352c	EESEBSelect::`scalar deleting dtor'	match	
+0056354f	EESEBSelect::ButtonDown	match	
+005635d6	EESEBSelect::ButtonUp	match	
+00563603	EESEBSelect::FUN_00563603	match	
+00563728	EESETab::EESETab	match	
+00563855	EESETab::`scalar deleting dtor'	match	
+00563878	EESETab::Check	match	
+005638e0	EESERBUnitTypes::EESERBUnitTypes	match	
+0056395d	EESERBUnitTypes::`scalar deleting dtor'	match	
+00563980	EESERBUnitTypes::Check	match	
+0056399f	EESECBMaxPlayer::ChangeSelection	match	
+005639db	EESEPlayerScreen::EESEPlayerScreen	match	
+00563a6b	EESEPlayerScreen::`scalar deleting dtor'	match	
+00563a87	EESEPlayerScreen::~EESEPlayerScreen	match	
+00563d1b	EESEPlayerScreen::FUN_00563d1b	match	
+00563e6b	EESEPlayerScreen::FUN_0058bd25	match	
+00563eb8	EESEPlayerScreen::FUN_00563eb8	equiv	
+005656c0	EESECBMaxPlayer::EESECBMaxPlayer	match	
+00565738	EESECBMaxPlayer::`scalar deleting dtor'	match	
+0056575b	EESEPlayerScreen::FUN_0056575b	match	
+005660b3	EESEEDisplayEpoch::`scalar deleting dtor'	match	
+005660de	EESEPlayerScreen::FUN_005660de	match	
+005660fd	EESEPlayerScreen::FUN_005660fd	match	
+005662ca	EESEPlayerScreen::FUN_005662ca	match	
+00566307	EESEPlayerScreen::FUN_0058bf37	match	
+00566417	EESEPlayerScreen::FUN_00566417	match	
+0056643d	EESEPlayerScreen::FUN_0056643d	match	
+00566571	EESEPlayerScreen::FUN_00566571	match	
+005665a4	EESEPlayerScreen::FUN_005665a4	match	
+005665f7	EESEPlayerScreen::FUN_005665f7	match	
+0056676c	EESEPlayerScreen::FUN_0056676c	match	
+00566887	EESEPlayerScreen::FUN_00566887	match	
+00566d62	EESEPlayerScreen::FUN_00566d62	match	
+00566d7d	EESEAChangeWorldPlayerCount::FUN_0040164c	match	
+00566ee0	EESEUIBDiplomacy::EESEUIBDiplomacy	match	
+00566f4b	EESEUIBDiplomacy::`scalar deleting dtor'	match	
+00566f6e	EESEUIBDiplomacy::FUN_00566f6e	match	
+005671e0	EESEUIBDiplomacy::FUN_005671e0	match	
+00567211	EESEUIBDiplomacy::FUN_00567211	match	
+00567277	EESEUIBDiplomacy::ButtonUp	match	
+005672ac	Class_005672ac::Class_005672ac	equiv	
+0056814a	Class_005672ac::~Class_005672ac	match	
+00568279	Class_005672ac::FUN_00568279	equiv	
+0056835a	Class_005672ac::FUN_0056835a	match	
+0056842d	Class_005672ac::FUN_0056842d	match	
+005685a3	Class_005672ac::FUN_005685a3	match	
+005688b9	Class_005672ac::FUN_005688b9	match	
+00568acc	Class_005672ac::FUN_00568acc	match	
+00568afd	EESEEGameUnitLimit::`scalar deleting dtor'	match	
+00568b19	EESEEGameUnitLimit::~EESEEGameUnitLimit	match	
+00568f75	EESEEChangeStartEpoch::ProcessEvent	match	
+00569046	Class_00569046::Class_00569046	equiv	
+0056a01d	EESEEChangeStartEpoch::`scalar deleting dtor'	match	
+0056a048	Class_00569046::~Class_00569046	match	
+0056a144	Class_00569046::FUN_0056a144	match	
+0056a380	Class_00569046::FUN_0056a380	match	
+0056a4db	Class_00569046::FUN_0056a4db	match	
+0056a5b1	Class_00569046::FUN_0056a5b1	match	
+0056a60b	Class_00569046::FUN_0056a60b	match	
+0056ab3f	Class_00569046::FUN_0056ab3f	match	
+0056b36e	EECivilizationManager::FUN_0056b36e	match	
+0056b75e	EESETriggerScreen::EESETriggerScreen	match	
+0056c5ff	EESETSShowIDsCheckBox::`scalar deleting dtor'	match	
+0056c622	EESETriggerScreen::`scalar deleting dtor'	match	
+0056c63e	EESETriggerScreen::~EESETriggerScreen	match	
+0056c6fe	EESETriggerScreen::FUN_0056c6fe	match	
+0056c754	EESETriggerScreen::FUN_0056c754	match	
+0056c7d7	EESETriggerScreen::FUN_0058bd25	match	
+0056c880	EESETriggerScreen::FUN_0058b9f4	match	
+0056c88c	EESETriggerScreen::FUN_0056c88c	match	
+0056c955	EESETriggerScreen::FUN_0056c955	match	
+0056c9c2	EESETriggerScreen::FUN_0056c9c2	match	
+0056ca40	EESETriggerScreen::FUN_0058be5d	match	
+0056cab8	EESETriggerScreen::FUN_0056cab8	match	
+0056cb0e	EESETriggerScreen::FUN_0056cb0e	match	
+0056cc40	EESETriggerScreen::FUN_0056cc40	match	
+0056cc5a	EESETriggerScreen::FUN_0056cc5a	match	
+0056cc80	EESETriggerScreen::FUN_0056cc80	match	
+0056cc99	EESETriggerScreen::FUN_0056cc99	match	
+0056cca4	EESETriggerScreen::FUN_0056cca4	match	
+0056cd87	EESETriggerScreen::FUN_0056cd87	match	
+0056cdea	EESETriggerScreen::FUN_0056cdea	match	
+0056ce32	EESETriggerScreen::FUN_005662ca	match	
+0056ce37	EESETriggerScreen::FUN_0056ce37	match	
+0056ce77	EESETriggerScreen::FUN_0058bf37	match	
+0056cfd5	EESETriggerScreen::FUN_0056cfd5	match	
+0056d046	EESETriggerScreen::FUN_0056d046	match	
+0056d0d7	EESETriggerScreen::FUN_0056d0d7	match	
+0056d0fd	EESETriggerScreen::FUN_0056d0fd	match	
+0056d108	EESETriggerScreen::FUN_0056643d	match	
+0056d10d	EESETriggerScreen::FUN_0058c780	match	
+0056d120	EESETriggerScreen::FUN_0058c4f1	match	
+0056d139	EESETriggerScreen::FUN_0056d139	match	
 0056d186	EEScenarioManager::FUN_0056d186	match	
+0056d1b3	EESEEShowTab::`scalar deleting dtor'	match	
+0056d1de	EESEESelectEntry::`scalar deleting dtor'	match	
+0056d209	EESEENewEntry::`scalar deleting dtor'	match	
+0056d234	EESEEDuplicateEntry::`scalar deleting dtor'	match	
+0056d25f	EESEEDeleteEntry::`scalar deleting dtor'	match	
+0056d28a	EESEEIncPriority::`scalar deleting dtor'	match	
+0056d2b5	EESEEDecPriority::`scalar deleting dtor'	match	
+0056d2e0	EESEEAlphaSort::`scalar deleting dtor'	match	
+0056d30b	EESEEShowDebugIDs::`scalar deleting dtor'	match	
+0056d336	EESEESelectName::`scalar deleting dtor'	match	
+0056d361	EESEEHideUI::FUN_0056d361	match	
+0056d39a	EESETSArea::EESETSArea	match	
+0056d726	EESETSArea::`scalar deleting dtor'	match	
+0056d742	EESETSArea::~EESETSArea	match	
+0056d787	EESETSArea::FUN_0056d787	match	
+0056d792	EESETSArea::FUN_0056d792	match	
+0056d87c	EESETSArea::FUN_0056d87c	match	
+0056d88e	EESETSArea::FUN_0056d88e	match	
+0056d8a0	EESETSArea::FUN_0056d8a0	match	
+0056d8c4	EESETSArea::FUN_0056d8c4	match	
+0056d8d5	EESETSArea::FUN_0056d8d5	match	
+0056d8e7	EESETSArea::FUN_0056d8e7	match	
+0056d919	EESETSArea::FUN_0056d919	match	
+0056d9f3	EESETSArea::FUN_0056d9f3	match	
+0056da2f	EESETSArea::FUN_0056da2f	match	
+0056da41	EESETSArea::FUN_0056da41	match	
+0056da64	EESETSArea::FUN_0056da64	match	
+0056dbe0	EESETSArea::FUN_0056dbe0	match	
+0056dbeb	EESETSArea::FUN_0056dbeb	match	
+0056dc8d	EESETSArea::FUN_0056dc8d	match	
+0056dccf	EESETSArea::FUN_0056dccf	match	
 0056dfb7	EEScenarioManager::FUN_0056dfb7	match	
 0056dfe4	EEUIFScenarioEditor::FUN_0056dfe4	match	
+0056e007	EESETSBaseObject::`scalar deleting dtor'	match	
+0056e024	EESEEAreaCheck::`scalar deleting dtor'	match	
+0056e04f	EESEECenterCameraOnArea::`scalar deleting dtor'	match	
 0056e07a	EESEAPaintArea::EESEAPaintArea	match	
+0056e0f1	EESMArea::FUN_0056e0f1	match	
 0056e126	EESMArea::FUN_0056e126	match	
+0057316a	EESETriggerScreen::FUN_0057316a	match	
 00573183	EEScenarioManager::FUN_00573183	match	
 00575324	EEGraphicObject::FUN_00575324	match	
 00579460	EEScenarioManager::FUN_00579460	match	
 0057ed54	EEScenarioManager::FUN_0057ed54	match	
+0058351a	EESEAMouseClick::`scalar deleting dtor'	match	
+0058353c	EESEALasso::EESEALasso	match	
+00583554	EESEALasso::`scalar deleting dtor'	match	
 00586f76	EESEUIBuildGate::FUN_0063fb12	match	
 00586f92	EESEUIBuildGate::FUN_0063fb2d	match	
 00586fcc	EESEUIBuildWall::FUN_0063fdb4	match	
@@ -4825,7 +4993,21 @@
 005870b0	EESEUICCommandUnits::MouseMove	match	
 005870e0	EESEUICCommandUnits::MouseRButtonUp	match	
 00587146	EESEUICCommandUnits::FUN_00641c7f	match	
+00587415	EESEUITechListBox::EESEUITechListBox	match	
+005874d3	EESEUITechListBox::FUN_005874d3	match	
+005874e6	EESEUITechListBox::CopyData	equiv	
+00587645	EESEUITechListBox::FUN_00587645	match	
+0058765f	EESEUITechListBox::DrawPolygons	match	
+00587781	EESEUITechListBox::FUN_00587781	match	
+00587a5f	EESEUITechListBox::FUN_00587a5f	match	
+0058855d	TechObjectEpochLess::operator()	match	
+005888e0	TechNameEpochLess::operator()	match	
+00588c49	TechObjectLess::operator()	match	
+00588f55	TechNameLess::operator()	match	
 00589864	EEUIFScenarioEditor::FUN_00589864	match	
+0058986e	EESEUITechListBox::`scalar deleting dtor'	match	
+0058988a	EESEUITechListBox::~EESEUITechListBox	match	
+005898b3	EESEPlayerScreen::FUN_005898b3	match	
 005898c7	EEUIFSELBUnitList::EEUIFSELBUnitList	match	
 00589963	EEUIFSELBUnitList::`scalar deleting dtor'	match	
 00589993	EEUIFSELBUnitList::ButtonUp	match	
@@ -4857,6 +5039,9 @@
 0058a650	EEUIFSEBRemoveCargo::ButtonUp	match	
 0058a672	EEUIFSEBRemoveCargo::EEUIFSEBRemoveCargo	match	
 0058a6eb	EEUIFSEBRemoveCargo::`scalar deleting dtor'	match	
+0058a70e	EESEUnit::EESEUnit	match	
+0058b784	EEUIFSEESortUnitList::ProcessEvent	match	
+0058b79b	EEUIFSEESortUnitList::`scalar deleting dtor'	match	
 0058b7c6	EESEUnit::`scalar deleting dtor'	match	
 0058b7e2	EESEUnit::~EESEUnit	equiv	
 0058b97f	EESEUnit::FUN_0058b97f	match	
@@ -4875,13 +5060,19 @@
 0058bf31	EESEUnit::FUN_0058bf31	match	
 0058bf37	EESEUnit::FUN_0058bf37	match	
 0058c025	EESEUnit::FUN_0058c025	equiv	
-0058c1df	EESEUnit::FUN_0058c1df	equiv	
+0058c1df	EESEUnit::FUN_0058c1df	match	
 0058c2f5	EESEUnit::FUN_0058c2f5	match	
 0058c4f1	EESEUnit::FUN_0058c4f1	match	
 0058c780	EESEUnit::FUN_0058c780	match	
 0058c831	EEUIBuildWall::EEUIBuildWall	match	
-0058c86b	EEUIBuildWall::`scalar deleting dtor'	match	
-0058c888	EEUIBuildGate::`scalar deleting dtor'	match	
+0058c86b	EESEUIBuildWall::`scalar deleting dtor'	match	
+0058c888	EESEUIBuildGate::`scalar deleting dtor'	match	
+0058c8a5	EESEAPlaceGate::EESEAPlaceGate	match	
+0058c8d5	EESEAPlaceGate::`scalar deleting dtor'	match	
+0058c907	EESEAPlaceUnit::EESEAPlaceUnit	match	
+0058c937	EESEAPlaceUnit::`scalar deleting dtor'	match	
+0058c969	EESEAPlaceWall::EESEAPlaceWall	match	
+0058c999	EESEAPlaceWall::`scalar deleting dtor'	match	
 0058e1e7	EEUIFScenarioEditor::FUN_0058e1e7	match	
 0058e26b	EEUIFScenarioEditor::Close	match	
 0058e30d	EEUIFScenarioEditor::CopyData	match	
@@ -4982,6 +5173,7 @@
 00594be5	EEUIFSEUndo::`scalar deleting dtor'	match	
 00594c16	EEUIFSERedo::ButtonUp	match	
 00594c34	EEAUndo::FUN_0040164c	match	
+00594c3f	Class_00594c3f::Class_00594c3f	equiv	
 00595247	Class_00594c3f::~Class_00594c3f	match	
 005952c4	Class_00594c3f::FUN_005952c4	match	
 005952d3	EEAQuickSaveLoad::FUN_0040164c	match	
@@ -5159,6 +5351,7 @@
 0059f00e	EESEAPaintMoutains::EESEAPaintMoutains	match	
 0059f038	EESEAPaintMoutains::`scalar deleting dtor'	match	
 0059f087	std::deque<EEPaintBox, std::allocator<EEPaintBox> >::deque<EEPaintBox, std::allocator<EEPaintBox> >	match	
+0059f0a0	EESEEFindText::ProcessEvent	equiv	
 0059f4b8	EESEESaveScenario::ProcessEvent	match	
 0059f4ec	EESEETestScenario::ProcessEvent	match	
 0059f520	FUN_0059f520	match	
@@ -6695,7 +6888,7 @@
 00612fc9	EEUGHealUnit::FUN_004c2099	match	
 00612fcf	EEUGLoadContainer::EEUGLoadContainer	match	
 00613064	EEUGLoadContainer::`scalar deleting dtor'	match	
-00613080	EEUGLoadContainer::EEUGLoadContainer	equiv	
+00613080	EEUGLoadContainer::EEUGLoadContainer	match	
 00613181	EEUGLoadContainer::EEUGLoadContainer	match	
 006131e9	EEUGLoadContainer::~EEUGLoadContainer	match	
 0061321d	EEUGLoadContainer::FUN_0061321d	match	
@@ -7195,6 +7388,7 @@
 0064a68b	EEMKillUnit::EEMKillUnit	match	
 0064bf62	EEUIFileComboBox::EEUIFileComboBox	match	
 0064c023	EEUIFileComboBox::FUN_0064c023	equiv	
+0064c10e	EEUIFileComboBox::FUN_0064c10e	equiv	
 0064c1a0	EEUIFileComboBox::`scalar deleting dtor'	match	
 0064c1bc	EEUIFileComboBox::~EEUIFileComboBox	match	
 0064c3a1	Class_0064c3a1::Class_0064c3a1	match	

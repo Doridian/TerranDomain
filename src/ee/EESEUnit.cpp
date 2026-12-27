@@ -623,7 +623,7 @@ void EESEUnit::FUN_0058c1df()
     EEUIFScenarioEditor *editor = (EEUIFScenarioEditor *)mCargoList->GetForm();
     U32 selected;
 
-    SPEND16(editor->mSelection);
+    SPEND4(editor->mSelection), SPEND4(editor->mSelection);
     if (mCargoList->GetCurrentSelection(selected) != 0)
         selected = 0;
     mCargoList->RemoveAll();

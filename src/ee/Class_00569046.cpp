@@ -1,3 +1,4 @@
+#define UILISTBOX_COUNT_IMPORTED
 #include "Class_00569046.h"
 
 #include "../lle/FSFileSpec.h"
