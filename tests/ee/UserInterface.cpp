@@ -386,10 +386,10 @@ static void WatchThread(Test &t)
     Watch(t, "EEUIFMainGame::FUN_0064fcfb", ":v");
     Watch(0x58f1e4, "tab", "ii:v");
     Replace(0x63f9c6, SavedGroup);
-    Watch(0x5cd07d, "option", "_ii:v");
-    Watch(0x5ce1ec, "options", "_:v");
-    Replace(0x5ce384, XferProgress);
-    Watch(0x5cacb8, "438", "_:v");
+    Watch(t, "FUN_005cd07d", "_ii:v");
+    Watch(t, "FUN_005ce1ec", "_:v");
+    Replace(t, "FUN_005ce384", XferProgress);
+    Watch(t, "FUN_005cacb8", "_:v");
     sVirtuals.Fill(Watch("delete", "i:v"));
     sVirtuals.Set(1, Watch("event", "pp:v"));
     sSession.Fill(Watch("delete session", "i:v"));

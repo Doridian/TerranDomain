@@ -414,7 +414,7 @@
 005d73f9	EEUIESIEOpen::ProcessEvent	emulated	strcmp's first argument is pushed from memory in the original, ours goes through eax; otherwise the same instructions
 005c9383	EEUIELEOpenLoadSavedGame::ProcessEvent	emulated	stack slots: the three events share the path's place in the original, form's in ours; otherwise the same instructions
 005c9685	EEUIELEOpenLoadScenarioGame::ProcessEvent	emulated	stack slots: the three events share the path's place in the original, form's in ours; otherwise the same instructions
-005c9d54	FUN_005c9d54	emulated	stack slots: the list of problems, the player and a loop's counter have other places; otherwise the same instructions
+005c9d54	FUN_005c9d54	emulated	stack slots: the list of problems, the player and a loop's counter have other places; otherwise the same instructions. With a colour over 15, which no player has, both write past the 16 colours and hit other variables: all that a search finds differing
 005cafbd	FUN_005cafbd	emulated	stack slots: the events have form's place in ours, one of their own in the original; otherwise the same instructions
 005cb5df	FUN_005cb5df	emulated	inlining: the original calls vector's begin() for the selected line, ours has it inline; and registers: gameType is in one in the original, the file's ID in ours
 005cb9af	FUN_005cb9af	tested	a dead store: the original works out the first error as a number and keeps it, ours only tests it, as it's set again before it's read; registers: the error is on the stack in the original, in edi in ours, and so other stack slots
