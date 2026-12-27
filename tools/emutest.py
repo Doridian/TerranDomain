@@ -428,7 +428,8 @@ class World:
             exports = self.exports_of(None)[1] if name.startswith("?") and MOD.name != "lle" else {}
             a = IMPORTS + 0x100 * len(self.fake)
             self.fake[name] = a = self.folded.setdefault(exports[name], a) if name in exports else a
-            self.fake_names.setdefault(a, name)
+            if a not in self.fake_names or name in NATIVE:
+                self.fake_names[a] = name
         return self.fake[name]
 
     def exports_of(self, dll: str | None) -> tuple[Any, dict[str, int]]:
