@@ -196,7 +196,8 @@ def build() -> bool:
     objects: list[Path] = []
     # ours first: the linker takes the first copy of an inline function
     jobs = [(cpp, match.object_path(MOD, cpp), shared) for cpp in sorted((src / MOD.name).glob("*.cpp"))]
-    headers = shared + [p for p in (tests / "difftest").iterdir() if p.suffix != ".cpp"]
+    headers = shared + [p for d in (tests / "difftest", tests / MOD.name) for p in d.iterdir()
+                        if p.is_file() and p.suffix != ".cpp"]
     jobs += [(cpp, BUILD / f"{cpp.stem}.obj", headers)
              for d in (tests / "difftest", tests / MOD.name) for cpp in sorted(d.glob("*.cpp"))]
 
