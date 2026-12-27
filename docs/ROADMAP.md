@@ -63,8 +63,8 @@ the RTS engine, the game.
 - [x] The random map generator, `Default.dll` (docs/RANDOMMAP.md): makes the
       original's maps, tile by tile.
 - [x] The plug-ins' own code: sound (`src/mss`), network (`src/tcp`) and the
-      Direct3D 7 renderer (`src/dx7`). What `dx7tnl` adds is described in
-      docs/ENGINE.md, not written.
+      two Direct3D 7 renderers (`src/dx7`, and `src/dx7tnl` for the one class
+      that `dx7tnl` adds to it).
 - [x] `lle`, its own code (docs/ENGINE.md); what is left there are its containers'
       members, libraries and what the compiler makes.
 - [ ] `ee`, the game itself (docs/GAMECODE.md): 90 % by size on 2026-12-27.

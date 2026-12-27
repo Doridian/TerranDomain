@@ -692,27 +692,31 @@ S32 DX7Rasterizer::DrawTerrainMaterial(GEViewport *, std::vector<GETerrainMesh::
 
 S32 DX7Rasterizer::DrawWater(GETerrainMesh &mesh, U32 screen, bool orthographic)
 {
+    // for what the original has inline after it (docs/DECOMPILING.md)
+    mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(),
+        mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(),
+        mDevices.size(), mDevices.size();
     D3DMATRIX matrix;
     GETransformation transform;
     S32 result = keseOK;
     if (mesh.GetNumVisibleTileRows() != 0) {
-        GEViewport *viewport = mScreens[screen];
+        GEViewport *viewport = AT(mScreens, screen);
         ConvertToD3DMatrix(transform, matrix);
-        mDevices[screen]->mDevice->SetTransform(D3DTRANSFORMSTATE_WORLD, &matrix);
+        AT(mDevices, screen)->mDevice->SetTransform(D3DTRANSFORMSTATE_WORLD, &matrix);
         transform.SetElement(1, 1, 0.0f);
         transform.SetElement(1, 2, 1.0f);
         transform.SetElement(2, 1, 1.0f);
         transform.SetElement(2, 2, 0.0f);
         ConvertToD3DMatrix(transform, matrix);
-        result = mDevices[screen]->mDevice->SetTransform(D3DTRANSFORMSTATE_VIEW, &matrix);
+        result = AT(mDevices, screen)->mDevice->SetTransform(D3DTRANSFORMSTATE_VIEW, &matrix);
         if (!orthographic)
             ConvertToD3DMatrix(viewport->GetPerspectiveProjection(), matrix);
         else
             ConvertToD3DMatrix(viewport->GetOrthographicProjection(), matrix);
-        mDevices[screen]->mDevice->SetTransform(D3DTRANSFORMSTATE_PROJECTION, &matrix);
+        AT(mDevices, screen)->mDevice->SetTransform(D3DTRANSFORMSTATE_PROJECTION, &matrix);
         U32 count = mesh.GetWaterMaterialList().size();
         for (U32 i = 0; i < count; i++) {
-            mScreens[screen]->mScenePolyCount += (U32)mesh.GetWaterMaterialList()[i].mInsidePolygons.back();
+            AT(mScreens, screen)->mScenePolyCount += (U32)AT(mesh.GetWaterMaterialList(), i).mInsidePolygons.back();
             mScreens[screen]->mScenePolyCount += (U32)mesh.GetWaterMaterialList()[i].mClippedPolygons.back();
             SetTexture(mesh.GetWaterMaterialList()[i].mTexture, screen);
             mDevices[screen]->mDevice->SetRenderState(D3DRENDERSTATE_CLIPPING, FALSE);
@@ -720,7 +724,7 @@ S32 DX7Rasterizer::DrawWater(GETerrainMesh &mesh, U32 screen, bool orthographic)
             mDevices[screen]->mDevice->SetRenderState(D3DRENDERSTATE_CLIPPING, TRUE);
             result = DrawTerrainMaterial(viewport, mesh.GetWaterMaterialList()[i].mClippedPolygons, screen);
         }
-        mDevices[screen]->mHasViewportChanged = true;
+        AT(mDevices, screen)->mHasViewportChanged = true;
     }
     return result;
 }

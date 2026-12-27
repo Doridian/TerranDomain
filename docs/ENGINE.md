@@ -372,6 +372,28 @@ of `GESurface.h`, or DXT1.
 profiling asks), texture changes, all per screen, added up in the drawing
 functions and divided every 12 frames in `ShowScene`.
 
+**What is only there for the cards of 2001**, and a renderer for Vulkan or WebGPU
+doesn't need:
+
+- the buffer of 2442 vertices with its rest given up when it's full, and what
+  follows from it: lines left out of the grid, highlights drawn in parts;
+- one texture at a time and one stage: the states change with each material, and
+  nothing asks for more;
+- `Test32BitSupport`, the two cards without dirty rectangles and the one that can't
+  modulate alpha: the answers are yes;
+- clipping switched on and off, and the terrain's triangles sorted into those
+  inside and those at the edge;
+- the terrain moved and lit on the processor, and the points kept from one
+  picture to the next if the camera stood still;
+- 16 bits for colours and textures, the choice among depth formats, and the
+  capture of a screen in a certain order.
+
+What does have to stay, because the game sees it: the states are kept per screen
+and read back through the interface, `Lock` on surfaces (texts are written into
+them, textures and pictures loaded), lost surfaces answered with the same errors
+or never lost, triangles counted, and the order of drawing: but for the
+terrain's two lists, what is drawn is drawn at once and in the order of the calls.
+
 <a id="dx7tnl"></a>
 ### dx7tnl: the other renderer
 
@@ -384,11 +406,12 @@ another order, and these, all of the class `DX7TnLRasterizer` that derives from
 | function | how it differs from `DX7Rasterizer`'s |
 | --- | --- |
 | `GetIsScreenValid` (`dx7tnl:1000f4b7`) | the same, with a callback (1000f081) that wants a device with `D3DDEVCAPS_HWTRANSFORMANDLIGHT` as well as `HWRASTERIZATION` |
-| `ActivateTheScreen` (1000f0ea) | makes the device from `IID_IDirect3DTnLHalDevice`, not `IID_IDirect3DHALDevice`. It doesn't look at the card: alpha can always be modulated, dirty rectangles are always supported. The same render states and starting values otherwise |
+| `ActivateTheScreen` (1000f0ea) | makes the device from `IID_IDirect3DTnLHalDevice`, not `IID_IDirect3DHALDevice`. It doesn't look at the card: alpha can always be modulated, and whether dirty rectangles are supported is never set, so it's whatever was in the memory (docs/BUGS.md). The same render states and starting values otherwise |
 | `CreateVertexBuffers` (1000f438) | without `D3DVBCAPS_SYSTEMMEMORY`: the driver chooses the memory. The same format and size |
 | constructor, copy, destructors (1000f0c7, 1000189e, 100018b6, 1000f0df, 100018c8) | only call `DX7Rasterizer`'s |
 
-`RPIMGetRasterizer` returns one of these. So everything drawn, the terrain
+`RPIMGetRasterizer` returns one of these. Our `dx7tnl` is made the same way: `src/dx7` compiled with
+`DX7_TNL` defined, and `src/dx7tnl` for that class. So everything drawn, the terrain
 moved and lit on the processor included, is `dx7`'s, and the table in "Drawing
 the same picture" holds for both. In a skirmish loaded from the same saved
 game, their pictures (1024x768) differ in under 0.1% of the pixels.
@@ -402,7 +425,7 @@ what they do is under Terrain.
 
 `GETerrainMesh` (`src/lle/GETerrainMesh.h`) is the ground and the water in one
 object of 1.5 MB, most of it the triangles and vertices of what's in view. A
-game has one. The renderer's side is read in `dx7`, not decompiled.
+game has one. The renderer's side is `src/dx7/DX7DrawTerrain.cpp`.
 
 ### The map
 

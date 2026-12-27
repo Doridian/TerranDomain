@@ -109,6 +109,7 @@ S32 DX7Screen::Capture(const GEWindow *window, bool isExclusive)
                 if (error == DD_OK) {
                     mIsFullScreen = true;
                     sFirstCaptureWasAttachedToDesktop = true;
+                    sScreensCaptured++;
                 } else {
                     ESRecordNativeError(error);
                     result = kErrorNative;
@@ -120,6 +121,7 @@ S32 DX7Screen::Capture(const GEWindow *window, bool isExclusive)
                 if (error == DD_OK) {
                     mIsFullScreen = true;
                     sFirstCaptureWasAttachedToDesktop = false;
+                    sScreensCaptured++;
                 } else {
                     ESRecordNativeError(error);
                     result = kErrorNative;
@@ -130,9 +132,10 @@ S32 DX7Screen::Capture(const GEWindow *window, bool isExclusive)
             error = mDirectDraw->SetCooperativeLevel(window->GetOSRepresentation(),
                                                      DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_SETFOCUSWINDOW |
                                                          DDSCL_CREATEDEVICEWINDOW | DDSCL_MULTITHREADED);
-            if (error == DD_OK)
+            if (error == DD_OK) {
                 mIsFullScreen = true;
-            else {
+                sScreensCaptured++;
+            } else {
                 ESRecordNativeError(error);
                 result = kErrorNative;
                 mIsFullScreen = false;
@@ -144,9 +147,10 @@ S32 DX7Screen::Capture(const GEWindow *window, bool isExclusive)
             mIsFullScreen = false;
             error = mDirectDraw->SetCooperativeLevel(window->GetOSRepresentation(),
                                                      DDSCL_NORMAL | DDSCL_MULTITHREADED);
-            if (error == DD_OK)
+            if (error == DD_OK) {
                 sFirstCaptureWasAttachedToDesktop = GetAttachedToDesktop();
-            else {
+                sScreensCaptured++;
+            } else {
                 ESRecordNativeError(error);
                 result = kErrorNative;
             }
@@ -154,15 +158,15 @@ S32 DX7Screen::Capture(const GEWindow *window, bool isExclusive)
             mIsFullScreen = false;
             error = mDirectDraw->SetCooperativeLevel(window->GetOSRepresentation(),
                                                      DDSCL_NORMAL | DDSCL_MULTITHREADED);
-            if (error != DD_OK) {
+            if (error == DD_OK)
+                sScreensCaptured++;
+            else {
                 ESRecordNativeError(error);
                 result = kErrorNative;
             }
         } else
             result = kErrorNotSupported;
     }
-    if (result == keseOK)
-        sScreensCaptured++;
     return result;
 }
 
@@ -376,7 +380,7 @@ BOOL CALLBACK DX7Screen::EnumVideoModeCallback(DDSURFACEDESC2 *description, void
     mode.mRefreshRate = description->dwRefreshRate;
     mode.mPixelDepth = description->ddpfPixelFormat.dwRGBBitCount;
     mode.mPixelFormat = kPixelFormatUnknown;
-    for (U32 i = 0; i <= kPixelFormatZ16; i++) {
+    for (U32 i = 0; i < sizeof(sPixelFormats) / sizeof(sPixelFormats[0]); i++) {
         if (sPixelFormats[i].bitCount == description->ddpfPixelFormat.dwRGBBitCount &&
             sPixelFormats[i].redMask == description->ddpfPixelFormat.dwRBitMask &&
             sPixelFormats[i].greenMask == description->ddpfPixelFormat.dwGBitMask &&
@@ -404,8 +408,7 @@ const GERectangle &DX7Screen::GetDesktopRectangle()
     case kOSWindows2000:
         info.cbSize = sizeof(info);
         if (GetInfoOfMonitor(mMonitor, &info)) {
-            GERectangle rectangle(info.rcMonitor);
-            mDesktopRectangle = rectangle;
+            mDesktopRectangle = info.rcMonitor;
         } else {
             mDesktopRectangle.SetTop(0.0f);
             mDesktopRectangle.SetLeft(0.0f);

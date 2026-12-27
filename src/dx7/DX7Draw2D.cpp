@@ -2,6 +2,7 @@
 // pixel of the view.
 #include "DX7Rasterizer.h"
 
+#include "DX7Inlining.h"
 #include "DX7Rounding.h"
 #include "DX7StdColorVertexArray.h"
 #include "Direct3D7.h"
@@ -19,7 +20,7 @@
 #include <string.h>
 
 // so that Direct3D's rounding gives the pixel that's meant
-#define LINE_OFFSET 0.001f
+static const float LINE_OFFSET = 0.001f;
 
 // Our name
 #define COLORREF_OF(color) RGB((color).GetRed() * 255.0f, (color).GetGreen() * 255.0f, (color).GetBlue() * 255.0f)

@@ -249,8 +249,8 @@ S32 DX7Rasterizer::ActivateScreen(U32 screen, GETextureManager *manager, GEWindo
                                   bool hasZBuffer, U32 zBufferFormat)
 {
     GESurfaceDescription description;
-    bool ownsSecondary = false;
     GESurface *primary = NULL;
+    bool ownsSecondary = false;
     GESurface *secondary = NULL;
     GESurface *zBuffer = NULL;
     S32 result;
@@ -259,29 +259,29 @@ S32 DX7Rasterizer::ActivateScreen(U32 screen, GETextureManager *manager, GEWindo
     GEVideoMode mode = theScreen->GetCurrentMode();
     if (theScreen->GetIsFullScreen()) {
         description.mWidth = mode.mWidth;
-        description.mHeight = mode.mHeight;
         description.mType = backBufferCount > 0 ? kSurfacePrimaryFlipping : kSurfacePrimary;
+        description.mHeight = mode.mHeight;
         description.mPixelFormat = mode.mPixelFormat;
         description.mPixelDepth = mode.mPixelDepth;
         description.mVolatility = 0;
         description.mBackBufferCount = backBufferCount;
         description.mMipLevelCount = 0;
-        description.mIs3DRenderable = true;
         description.mIsTransparencyEnabled = false;
+        description.mIs3DRenderable = true;
         result = theScreen->CreateSurface(description, &primary);
         if (backBufferCount > 0)
             secondary = primary->GetAttachedSurface(0);
         if (hasZBuffer) {
             description.mWidth = mode.mWidth;
-            description.mHeight = mode.mHeight;
             description.mType = kSurfaceDepth;
+            description.mHeight = mode.mHeight;
             description.mPixelFormat = zBufferFormat;
-            description.mPixelDepth = zBufferFormat == kPixelFormatZ32 ? 32 : 16;
             description.mVolatility = 0;
             description.mBackBufferCount = 0;
             description.mMipLevelCount = 0;
-            description.mIs3DRenderable = true;
             description.mIsTransparencyEnabled = false;
+            description.mPixelDepth = zBufferFormat == kPixelFormatZ32 ? 32 : 16;
+            description.mIs3DRenderable = true;
             theScreen->CreateSurface(description, &zBuffer);
             if (secondary != NULL)
                 result = secondary->AttachSurface(zBuffer);
@@ -291,15 +291,15 @@ S32 DX7Rasterizer::ActivateScreen(U32 screen, GETextureManager *manager, GEWindo
         }
     } else {
         description.mWidth = mode.mWidth;
-        description.mHeight = mode.mHeight;
         description.mType = kSurfacePrimary;
+        description.mHeight = mode.mHeight;
         description.mPixelFormat = mode.mPixelFormat;
         description.mPixelDepth = mode.mPixelDepth;
         description.mVolatility = 0;
         description.mBackBufferCount = 0;
         description.mMipLevelCount = 0;
-        description.mIs3DRenderable = true;
         description.mIsTransparencyEnabled = false;
+        description.mIs3DRenderable = true;
         result = theScreen->CreateSurface(description, &primary);
         if (backBufferCount == 1) {
             description.mWidth = window->GetWidth();
@@ -310,37 +310,37 @@ S32 DX7Rasterizer::ActivateScreen(U32 screen, GETextureManager *manager, GEWindo
             description.mVolatility = 0;
             description.mBackBufferCount = 0;
             description.mMipLevelCount = 0;
-            description.mIs3DRenderable = true;
             description.mIsTransparencyEnabled = false;
+            description.mIs3DRenderable = true;
             result = theScreen->CreateSurface(description, &secondary);
             ownsSecondary = true;
         }
         if (hasZBuffer) {
             if (secondary != NULL) {
                 description.mWidth = window->GetWidth();
-                description.mHeight = window->GetHeight();
                 description.mType = kSurfaceDepth;
+                description.mHeight = window->GetHeight();
                 description.mPixelFormat = zBufferFormat;
-                description.mPixelDepth = zBufferFormat == kPixelFormatZ32 ? 32 : 16;
                 description.mVolatility = 0;
                 description.mBackBufferCount = 0;
                 description.mMipLevelCount = 0;
-                description.mIs3DRenderable = true;
                 description.mIsTransparencyEnabled = false;
+                description.mPixelDepth = zBufferFormat == kPixelFormatZ32 ? 32 : 16;
+                description.mIs3DRenderable = true;
                 theScreen->CreateSurface(description, &zBuffer);
                 result = secondary->AttachSurface(zBuffer);
                 zBuffer->Dereference();
             } else {
                 description.mWidth = mode.mWidth;
-                description.mHeight = mode.mHeight;
                 description.mType = kSurfaceDepth;
+                description.mHeight = mode.mHeight;
                 description.mPixelFormat = zBufferFormat;
-                description.mPixelDepth = zBufferFormat == kPixelFormatZ32 ? 32 : 16;
                 description.mVolatility = 0;
                 description.mBackBufferCount = 0;
                 description.mMipLevelCount = 0;
-                description.mIs3DRenderable = true;
                 description.mIsTransparencyEnabled = false;
+                description.mPixelDepth = zBufferFormat == kPixelFormatZ32 ? 32 : 16;
+                description.mIs3DRenderable = true;
                 theScreen->CreateSurface(description, &zBuffer);
                 result = primary->AttachSurface(zBuffer);
                 zBuffer->Dereference();
@@ -831,19 +831,20 @@ S32 DX7Rasterizer::RemoveLight(U32 index, U32 screen)
 
 S32 DX7Rasterizer::Set2DMode(U32 screen)
 {
+    mDevices.size(), mDevices.size(), mDevices.size();
     GETransformation transform;
     D3DMATRIX matrix;
-    if (mDevices[screen]->mIsIn3DMode || mDevices[screen]->mHasViewportChanged) {
-        mDevices[screen]->mDevice->SetRenderState(D3DRENDERSTATE_CLIPPING, TRUE);
+    if (AT(mDevices, screen)->mIsIn3DMode || AT(mDevices, screen)->mHasViewportChanged) {
+        AT(mDevices, screen)->mDevice->SetRenderState(D3DRENDERSTATE_CLIPPING, TRUE);
         ConvertToD3DMatrix(transform, matrix);
-        mDevices[screen]->mDevice->SetTransform(D3DTRANSFORMSTATE_WORLD, &matrix);
-        mDevices[screen]->mDevice->SetTransform(D3DTRANSFORMSTATE_VIEW, &matrix);
+        AT(mDevices, screen)->mDevice->SetTransform(D3DTRANSFORMSTATE_WORLD, &matrix);
+        AT(mDevices, screen)->mDevice->SetTransform(D3DTRANSFORMSTATE_VIEW, &matrix);
         transform.SetElement(0, 0, 2.0f / AT(mDevices, screen)->mViewport.dwWidth);
         transform.SetElement(0, 3, -1.0f);
-        transform.SetElement(1, 1, -2.0f / mDevices[screen]->mViewport.dwHeight);
+        transform.SetElement(1, 1, -2.0f / AT(mDevices, screen)->mViewport.dwHeight);
         transform.SetElement(1, 3, 1.0f);
         ConvertToD3DMatrix(transform, matrix);
-        mDevices[screen]->mDevice->SetTransform(D3DTRANSFORMSTATE_PROJECTION, &matrix);
+        AT(mDevices, screen)->mDevice->SetTransform(D3DTRANSFORMSTATE_PROJECTION, &matrix);
         mDevices[screen]->mIsIn3DMode = false;
         mDevices[screen]->mHasViewportChanged = false;
     }
@@ -852,6 +853,7 @@ S32 DX7Rasterizer::Set2DMode(U32 screen)
 
 S32 DX7Rasterizer::Set3DMode(U32 screen)
 {
+    mDevices.size(), mDevices.size();
     GETransformation swap;                          // Direct3D's y is up
     GETransformation view(false);
     D3DMATRIX matrix;
@@ -869,7 +871,7 @@ S32 DX7Rasterizer::Set3DMode(U32 screen)
             ConvertToD3DMatrix(mScreens[screen]->GetOrthographicProjection(), matrix);
         mDevices[screen]->mDevice->SetTransform(D3DTRANSFORMSTATE_PROJECTION, &matrix);
         mDevices[screen]->mIsIn3DMode = true;
-        AT(mDevices, screen)->mHasViewportChanged = false;
+        mDevices[screen]->mHasViewportChanged = false;
     }
     return keseOK;
 }
@@ -968,11 +970,13 @@ void DX7Rasterizer::SetAntiAliasing(U32 state, U32 screen)
 
 void DX7Rasterizer::SetBlending(U32 source, U32 destination, U32 screen)
 {
-    bool isBlending = false;
     U32 factor = 0;
+    bool isBlending;
     if (source == mScreens[screen]->mBlendingSource && destination == mScreens[screen]->mBlendingDestination)
         return;
-    if (source != kBlendOne || destination != kBlendZero)
+    if (source == kBlendOne && destination == kBlendZero)
+        isBlending = false;
+    else
         isBlending = true;
     if (mDevices[screen]->mIsBlending != isBlending) {
         mDevices[screen]->mDevice->SetRenderState(D3DRENDERSTATE_ALPHABLENDENABLE, isBlending);
@@ -1292,9 +1296,9 @@ void DX7Rasterizer::SetTexture(GETexture *texture, U32 screen)
 {
     U32 colorArgument1 = 0;
     U32 colorArgument2 = 0;
+    U32 colorOperation = 0;
     U32 alphaArgument1 = 0;
     U32 alphaArgument2 = 0;
-    U32 colorOperation = 0;
     U32 alphaOperation = 0;
     U32 addressing = 0;
     U32 minFilter = 0;
@@ -1345,7 +1349,7 @@ void DX7Rasterizer::SetTexture(GETexture *texture, U32 screen)
                 break;
             }
             AT(mDevices, screen)->mDevice->SetTextureStageState(0, D3DTSS_COLOROP, colorOperation);
-            mDevices[screen]->mStage.mColorMode = stage->mColorMode;
+            AT(mDevices, screen)->mStage.mColorMode = stage->mColorMode;
             if (colorArgument1 != old.mColorArgument1) {
                 mDevices[screen]->mDevice->SetTextureStageState(0, D3DTSS_COLORARG1, colorArgument1);
                 mDevices[screen]->mStage.mColorArgument1 = colorArgument1;

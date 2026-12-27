@@ -26,11 +26,13 @@ void DX7StdColorVertexArray::CopyFrom(const GEVertexArray &other)
     memcpy(mVertices, from.mVertices, count * sizeof(*mVertices));
 }
 
+static const float COLOR_SCALE = 1.0f / 255.0f;
+
 void DX7StdColorVertexArray::GetColor(GEColor &color, U32 index) const
 {
-    color.SetRed(((mVertices[index].color >> 16) & 0xff) * (1.0f / 255.0f));
-    color.SetGreen(((mVertices[index].color >> 8) & 0xff) * (1.0f / 255.0f));
-    color.SetBlue((mVertices[index].color & 0xff) * (1.0f / 255.0f));
+    color.SetRed(((mVertices[index].color >> 16) & 0xff) * COLOR_SCALE);
+    color.SetGreen(((mVertices[index].color >> 8) & 0xff) * COLOR_SCALE);
+    color.SetBlue((mVertices[index].color & 0xff) * COLOR_SCALE);
 }
 
 void DX7StdColorVertexArray::GetNormal(GEVector &normal, U32 index) const
