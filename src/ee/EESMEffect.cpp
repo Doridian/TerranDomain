@@ -2604,7 +2604,7 @@ void EESMEffect::FUN_005b1f5b()
          || (unit)->GetClass()->mIndex == kAircraftCarrier2))
 #define AIRCRAFT_BASE_GOES(found, unit)                                                              \
     if (IS_AIRCRAFT_BASE(found, unit))                                                               \
-        (unit)->GetPlayer()->GetAirTrafficControl((unit)->GetClass()->mField_344)->FUN_00543a92(unit)
+        (unit)->GetPlayer()->GetAirTrafficControl((found)->GetClass()->mField_344)->FUN_00543a92(unit)
 #define UPDATE_SELECTION(unit)                                                                       \
     if ((unit)->GetPlayer() == EEWorld::DAT_00918300.GetOwnPlayer()                                  \
         && (unit)->GetPlayer()->mSelection->FUN_005f6507(unit))                                      \
