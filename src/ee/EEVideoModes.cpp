@@ -1,3 +1,4 @@
+#define DINKUM_VECTOR_ONE_CONSTRUCTOR
 // The list of renderers, screens and video modes that the game could use
 #include "../lle/GERasterizer.h"
 #include "EEVideoModes.h"
