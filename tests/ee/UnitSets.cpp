@@ -23,15 +23,14 @@ static S32 SetIndex(EEUnitSetManager *manager, EEUnitSet *set)
     return set == NULL ? -1 : -2;
 }
 
-DIFFTEST(UnitSets, "EEUnitSetManager::FUN_0052c0a3", "EEUnitSet::FUN_0052bfa4", "EEUnitSet::FUN_0052bf1a")
+typedef S32 (EEUnitSetManager::*ReadSets)(FSFile &);
+typedef bool (EEUnitSet::*AskSet)(U32);
+
+static void AskSets(Test &t, ReadSets read, AskSet isInIt)
 {
-    S32 (EEUnitSetManager::*read)(FSFile &);
-    bool (EEUnitSet::*isInIt)(U32);
     EEUnitClass **classes;
     static U32 sClasses[kClasses][sizeof(EEUnitClass) / 4 + 1];
     static U32 sManager[sizeof(EEUnitSetManager) / 4];
-    t.Function(read);
-    t.Find("EEUnitSet::FUN_0052bfa4", isInIt);
     t.Find("EEUnitClass::DAT_009418a0", classes);
 
     while (t.Case(1500)) {
@@ -98,4 +97,22 @@ DIFFTEST(UnitSets, "EEUnitSetManager::FUN_0052c0a3", "EEUnitSet::FUN_0052bfa4", 
     }
     for (U32 i = 0; i < kClasses; i++)
         classes[i] = NULL;
+}
+
+DIFFTEST(UnitSets, "EEUnitSetManager::FUN_0052c0a3")
+{
+    ReadSets read;
+    AskSet isInIt;
+    t.Function(read);
+    t.Find("EEUnitSet::FUN_0052bfa4", isInIt);
+    AskSets(t, read, isInIt);
+}
+
+DIFFTEST(InUnitSet, "EEUnitSet::FUN_0052bfa4", "EEUnitSet::FUN_0052bf1a")
+{
+    ReadSets read;
+    AskSet isInIt;
+    t.Function(isInIt);
+    t.Find("EEUnitSetManager::FUN_0052c0a3", read);
+    AskSets(t, read, isInIt);
 }

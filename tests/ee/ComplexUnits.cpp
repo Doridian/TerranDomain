@@ -788,7 +788,7 @@ DIFFTEST(ComplexUnitOneGetsOut, "EEComplexUnit::FUN_005eeeb8")
     sTest = &t;
     Replace(t, "EEUCFortress::FUN_00601e40", MayEnter);
     Replace(t, "EEUCHelicopterTransport::FUN_00601e40", MayEnter);
-    Replace(0x0052bfa4, IsInSet);
+    Replace(t, "EEUnitSet::FUN_0052bfa4", IsInSet);
     Replace(0x0062e201, FindFreePlace);
     Replace(t, "EEComplexUnit::FUN_005eed30", NoteGetsOut);
     Replace(t, "EEComplexUnit::FUN_005ee9e3", NoteGone);

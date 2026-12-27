@@ -888,7 +888,7 @@ DIFFTEST(OrderOnObject, "EESMEffect::FUN_005b1f5b")
     WatchOrders(t);
     Watch(t, "EEGroup::FUN_005f65b7", "i:u");
     Watch(t, "EEGoalQueueContainer::FUN_005f5b43", "i:v");
-    Watch(0x0053bb1d, "sound", "_pp:v");
+    Watch(t, "FUN_0053bb1d", "_pp:v");
     Watch(t, "FUN_00630e07", "_uu:b");
     Replace(t, "??0EEUGLoadGarrison@@QAE@PAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z", (void *)MakesGarrison);
     Replace(t, "??0EEUGLoadTransport@@QAE@PAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z", (void *)MakesLoad);

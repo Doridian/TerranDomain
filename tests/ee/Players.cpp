@@ -825,7 +825,7 @@ DIFFTEST(PlayerSpeaks, "EEPlayer::FUN_00558f45")
     EEWorldTable *world;
     t.Function(speak);
     sTest = &t;
-    Replace(0x0053bb1d, NoteEvent);
+    Replace(t, "FUN_0053bb1d", NoteEvent);
     Replace(t, "EEUnitClassUpgrade::FUN_006278b7", SoundOf);
     while (t.Case(1000)) {
         MakeUpgraded(t);

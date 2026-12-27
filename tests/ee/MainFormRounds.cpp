@@ -499,7 +499,7 @@ DIFFTEST(Numbers, "EEUIFMainGame::FUN_0064fd4e")
     Watch(t, "EEUIFMainGame::FUN_0065029e", ":v");
     Watch(0x005c2c07, "messages", "_:r");
     Replace(t, "EEPhysics::FUN_005462e4", Clock);
-    Replace(0x0052c3f9, WonderOwner);
+    Replace(t, "EEVCWonder::FUN_0052c3f9", WonderOwner);
     while (t.Case(5000)) {
         MakeRounds(t);
         for (i = 0; i < kManyPlayers; i++) {

@@ -170,7 +170,7 @@ DIFFTEST(TechCost, "EETechTreeNode::FUN_005be8b4")
     t.Function(cost);
     sTest = &t;
     Tree made(t);
-    Replace(0x0052bfa4, IsInSet);
+    Replace(t, "EEUnitSet::FUN_0052bfa4", IsInSet);
     t.Find("EEGameVariant::DAT_008cf528", table);
     t.Find("DAT_00917bb0", world);
     t.Find("DAT_00917570", sets);

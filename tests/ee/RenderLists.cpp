@@ -100,7 +100,7 @@ static void SetUpLists(Test &t)
     Replace(LowLevel("?SetModel@GEPhysicalModel@@QAEXPAVGEModel@@@Z"), KeepModel);
     Replace(LowLevel("??1GEPhysicalModel@@QAE@XZ"), ForgetModel);
     Replace(t, "EEUnitPicker::FUN_0050f6e2", NotePick);
-    Replace(0x0051a5d5, NoteSound);
+    Replace(t, "EEAmbientWorldAnalyzer::FUN_0051a5d5", NoteSound);
     Replace(t, "EEGraphicObject::FUN_004d29bc", NoteLoad);
     sUnitVirtuals[0x40 / 4] = (U32)Yes0;
     sUnitVirtuals[0x54 / 4] = (U32)GraphicOf;

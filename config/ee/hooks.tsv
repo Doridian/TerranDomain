@@ -3479,7 +3479,6 @@
 004d84a2	EEAIAStarMachineBase::FUN_004a4380	match	
 004d84a5	EEEffect::FUN_004d84a5	match	
 004d84ab	EEEffect::FUN_004d84ab	match	
-004d84f1	EEE2DExhaustTrail::EEE2DExhaustTrail	match	
 004d853b	EEE2DExhaustTrail::`scalar deleting dtor'	match	
 004d8557	EEE2DExhaustTrail::EEE2DExhaustTrail	match	
 004d8573	EEE2DExhaustTrail::~EEE2DExhaustTrail	match	
@@ -3494,7 +3493,6 @@
 004d8f29	EEEffect::`scalar deleting dtor'	match	
 004d8f45	EEEffect2D::FUN_004f9733	match	
 004d8f4a	EEEffect2D::`scalar deleting dtor'	match	
-004d8fa0	EEE2DExplosion::EEE2DExplosion	match	
 004d8fca	EEE2DExplosion::`scalar deleting dtor'	match	
 004d8fe6	EEE2DExplosion::EEE2DExplosion	match	
 004d9006	EEE2DExplosion::~EEE2DExplosion	match	
@@ -3507,7 +3505,6 @@
 004d93c0	EEE2DExplosion::FUN_004d93c0	equiv	
 004d95e3	EECalamity::FUN_004d95e3	match	
 004d9607	EEE2DExplosion::FUN_004d9607	match	
-004d966b	EEE2DFire::EEE2DFire	match	
 004d9695	EEE2DFire::`scalar deleting dtor'	match	
 004d96b1	EEE2DFire::EEE2DFire	match	
 004d96d1	EEE2DFire::~EEE2DFire	match	
@@ -3519,7 +3516,6 @@
 004d9bbf	EEE2DFire::Slot4c	match	
 004d9c6a	EEE2DFire::FUN_004d9c6a	match	
 004d9f94	EECalamity::FUN_004d9f94	match	
-004d9ff9	EEE2DFireTrail::EEE2DFireTrail	match	
 004da04a	EEE2DFireTrail::`scalar deleting dtor'	match	
 004da066	EEE2DFireTrail::EEE2DFireTrail	match	
 004da091	EEE2DFireTrail::~EEE2DFireTrail	match	
@@ -3546,7 +3542,6 @@
 004daa8e	EEE2DImpact::FUN_004daa8e	match	
 004daab8	EEE2DImpact::FUN_004daab8	match	
 004dab41	EEE2DImpactBlood::Slot18	match	
-004dacf2	EEE2DLightGlow::EEE2DLightGlow	match	
 004dad2d	EEE2DLightGlow::`scalar deleting dtor'	match	
 004dad49	EEE2DLightGlow::EEE2DLightGlow	match	
 004dad7d	EEE2DLightGlow::~EEE2DLightGlow	match	
@@ -3632,7 +3627,6 @@
 004de40e	EEE2DParticle::Slot4c	match	
 004de44f	UMemoryPool<EEE2DParticle>::UMemoryPool<EEE2DParticle>	match	
 004de8af	UMemoryPool<EEE2DParticle>::`scalar deleting dtor'	match	
-004de914	EEE2DPlasmaPulse::EEE2DPlasmaPulse	match	
 004de951	EEE2DPlasmaPulse::`scalar deleting dtor'	match	
 004de96d	EEE2DPlasmaPulse::EEE2DPlasmaPulse	match	
 004de99c	EEE2DPlasmaPulse::~EEE2DPlasmaPulse	match	
@@ -3644,7 +3638,6 @@
 004ded8a	EEE2DPlasmaPulse::FUN_004ded8a	match	
 004dedac	EEE2DPlasmaPulse::FUN_004dedac	match	
 004dedd0	EEE2DPlasmaPulse::FUN_004dedd0	match	
-004dee34	EEE2DPulseWave::EEE2DPulseWave	match	
 004dee71	EEE2DPulseWave::`scalar deleting dtor'	match	
 004dee8d	EEE2DPulseWave::EEE2DPulseWave	match	
 004deea9	EEE2DPulseWave::~EEE2DPulseWave	match	
@@ -3718,7 +3711,6 @@
 004e126f	EEE2DWaterRipple::FUN_004f8d38	match	
 004e12ba	EEE2DWaterRipple::FUN_004f97bc	match	
 004e12f1	EEE2DWaterRipple::Slot4c	match	
-004e13cc	EEE2DWinterBreath::EEE2DWinterBreath	match	
 004e160a	EEE2DWinterBreath::`scalar deleting dtor'	match	
 004e1626	EEE2DWinterBreath::EEE2DWinterBreath	match	
 004e1660	EEE2DWinterBreath::~EEE2DWinterBreath	match	
@@ -3858,7 +3850,6 @@
 004e98b3	EEE3DLinearProjectile::FUN_004f97bc	match	
 004e98ff	EEE3DLinearProjectile::Slot4c	match	
 004e99c6	EEE3DMarchingLine::`scalar deleting dtor'	match	
-004e99e2	EEE3DMarchingLine::EEE3DMarchingLine	match	
 004e9ad9	EEE3DMarchingLine::EEE3DMarchingLine	match	
 004e9b7c	EEE3DMarchingLine::~EEE3DMarchingLine	match	
 004e9bd9	EEE3DMarchingLine::FUN_004f8512	match	
@@ -4004,7 +3995,6 @@
 004f1b27	EEE3DStorm::FUN_004f8d38	match	
 004f1c10	EEE3DBlastWave::FUN_004f9733	match	
 004f1c15	EEE3DStorm::FUN_004f97bc	match	
-004f1e10	EEE3DTeleport::EEE3DTeleport	match	
 004f1f61	EEE3DTeleport::`scalar deleting dtor'	match	
 004f1f7d	EEE3DTeleport::EEE3DTeleport	match	
 004f1fa4	EEE3DTeleport::~EEE3DTeleport	match	
@@ -4014,7 +4004,6 @@
 004f20af	EEE3DTeleport::Slot10	match	
 004f2251	EEE3DTeleport::FUN_004f97bc	match	
 004f227e	EEE3DTeleport::Slot4c	match	
-004f233c	EEE3DTimeWarp::EEE3DTimeWarp	match	
 004f2493	EEE3DTimeWarp::`scalar deleting dtor'	match	
 004f24af	EEE3DTimeWarp::EEE3DTimeWarp	match	
 004f24d6	EEE3DTimeWarp::~EEE3DTimeWarp	match	
