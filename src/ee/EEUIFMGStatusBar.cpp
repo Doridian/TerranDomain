@@ -42,7 +42,7 @@ EEUIFMGStatusBar::EEUIFMGStatusBar(U32 id, U32 index, const UILayoutUtility &, U
         inset = height * 0.46f;
         size = rectangle.GetWidth() < height ? rectangle.GetWidth() : height;
         size = size - (GetBorderThickness() * 2.0f + 0.125f);
-        left = rectangle.GetLeft() + GetBorderThickness();
+        left = rectangle.GetLeft() + size;
     }
     pictureLeft = rectangle.GetLeft() + GetBorderThickness();
     place.SetLeft(pictureLeft);
