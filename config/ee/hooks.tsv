@@ -2954,7 +2954,7 @@
 004b6e25	EEMGatherResource::ExportMessage	match	
 004b6eb4	EEMGatherResource::GetMessageLabel	match	
 004b6eba	EEMGatherResource::ImportMessage	match	
-004b6f21	EECPASGUTransport::FUN_00463b0d	match	
+004b6f21	EEAirTrafficControl::FUN_004b6f21	match	
 004b6f26	EEMAddRemoveResources::ExportSize	match	
 004b6f2a	EEMHackANewUnit::ExportMessage	match	
 004b6fcc	EEMHackANewUnit::ImportMessage	match	
@@ -4652,6 +4652,14 @@
 00525538	EEGameOptions::FUN_00525538	match	
 00525763	EEGameVariant::FUN_00525763	match	
 0052577b	EEStartingResources::FUN_0052577b	match	
+00525793	EEGameState::FUN_00525793	match	
+0052586e	EEGameState::FUN_0052586e	match	
+005258aa	EEGameState::FUN_005258aa	match	
+0052599b	EEGameState::FUN_0052599b	equiv	
+00526a36	Class_00672a14::~Class_00672a14	match	
+00526a78	EEGameState::FUN_00526a78	match	
+00526aaa	EEGameState::FUN_00526aaa	match	
+00526ae1	EEGameState::FUN_00526ae1	match	
 00526bc1	EEStartingResources::FUN_00526bc1	match	
 00526ddd	EETeam::~EETeam	match	
 00526e9c	EEMusicManager::EEMusicManager	match	
@@ -4944,6 +4952,34 @@
 005414d4	FUN_005414d4	match	
 005416ac	FUN_005416ac	match	
 0054222d	EESMMediaStrings::operator=	match	
+00542786	EEAirTrafficControl::EEAirTrafficControl	match	
+005427c1	EEAirTrafficControl::`scalar deleting dtor'	match	
+005427dd	EEAirTrafficControl::~EEAirTrafficControl	match	
+005428b2	EEAirTrafficControl::FUN_005428b2	match	
+005428fb	EEAirTrafficControl::FUN_005428fb	match	
+005429be	EEAirTrafficControl::FUN_005429be	match	
+00542b1e	EEAirTrafficControl::FUN_00542b1e	match	
+00542bc2	EEAirTrafficControl::FUN_00542bc2	match	
+00542d4e	EEAirTrafficControl::FUN_00542d4e	match	
+00542eb1	EEAirTrafficControl::FUN_00542eb1	match	
+00542fdb	EEAirTrafficControl::DumpOOSInformation	match	
+005431ad	EEAirTrafficControl::FUN_005431ad	match	
+005432d3	EEAirTrafficControl::FUN_005432d3	equiv	
+00543450	EEAirTrafficControl::FUN_00543450	match	
+00543472	EEAirTrafficControl::FUN_00543472	equiv	
+0054352e	EEAirTrafficControl::FUN_0054352e	match	
+0054356c	EEAirTrafficControl::FUN_0054356c	equiv	
+005435df	EEAirTrafficControl::FUN_005435df	match	
+00543710	EEAirTrafficControl::FUN_00543710	match	
+00543884	EEAirTrafficControl::FUN_00543884	match	
+00543a92	EEAirTrafficControl::FUN_00543a92	match	
+00543b07	EEAirTrafficControl::FUN_00543b07	match	
+00543b3a	EEAirTrafficControl::FUN_00543b3a	equiv	
+00543cf3	EEAirTrafficControl::FUN_00543cf3	match	
+00543f92	EEAirTrafficControl::FUN_00543f92	match	
+0054401a	EEAirTrafficControl::FUN_0054401a	match	
+005440bd	EEAirTrafficControl::FUN_005440bd	equiv	
+005442cd	EEAirTrafficControl::FUN_005442cd	match	
 00545ab4	EEPhysics::EEPhysics	match	
 00545b2e	EEPhysics::`scalar deleting dtor'	match	
 00545b4a	EEPhysics::~EEPhysics	match	
@@ -6135,7 +6171,7 @@
 005a9c00	EEComplexDoppelganger::FUN_005a9c00	match	
 005a9cdb	EEScenarioManager::FUN_005a9cdb	match	
 005a9d1b	FUN_005a9d1b	match	
-005a9d66	std::vector_iterator<EECPIntelligencePlayerFile::ClassCount, EECPIntelligencePlayerFile::ClassCount *, EECPIntelligencePlayerFile::ClassCount &>::operator+	match	
+005a9d66	std::vector_iterator<EENearAirport, EENearAirport *, EENearAirport &>::operator+	match	
 005a9d7b	EESMArea::EESMArea	match	
 005a9df8	EESMArea::~EESMArea	match	
 005a9e1d	EESMArea::FUN_005a9e1d	match	

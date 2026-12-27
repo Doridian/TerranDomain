@@ -85,10 +85,8 @@
 00443d6c	EECPASGAir::FUN_0045f4f5	emulated	registers, stack slots and the order of instructions; the same calls
 0044445c	FUN_00488b73	emulated	registers, stack slots and the order of instructions; the same calls
 00444d9c	EECPASGSea::FUN_00459980	emulated	registers and stack slots; the same calls
-00444d9c	EECPASGSea::FUN_00459980	emulated	registers and stack slots; the same calls
 00444fbd	EECPASGAirTransport::FUN_0045b1dc	emulated	inlining: 7 small functions are inline in the original, called in ours; registers, stack slots and the order of instructions
 004455ef	EECPASGAirTransport::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
-00445a0f	EECPASGSeaTransport::FUN_00445a0f	emulated	registers, stack slots and the order of instructions; the same calls
 00445a0f	EECPASGSeaTransport::FUN_00445a0f	emulated	registers, stack slots and the order of instructions; the same calls
 00445c85	IsLandTarget::FUN_00445c85	emulated	inlining: 2 small functions are called in the original, inline in ours; registers, stack slots and the order of instructions
 00446026	IsAirTarget::FUN_00446026	emulated	registers and stack slots; the same calls
