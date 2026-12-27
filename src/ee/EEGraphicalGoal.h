@@ -57,6 +57,9 @@ public:
 
 private:
     Players mGoals;                                 // 4
+
+    static const float DAT_0082c238;                // how far the flags of one place are from each other
+    static const float DAT_0082c23c;                // and how high above the ground
 };
 
 ASSERT_SIZE(EEGraphicalGoalManager, 0x10);

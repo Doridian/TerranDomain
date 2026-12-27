@@ -444,6 +444,8 @@
 004d6b1b	func	EEUnitBehavior::DeleteAll	the same code as lle's exported UIBackgroundTable::DeleteAll (lle:10063ecd) for this table
 004d6c31	func	EEWorldTable::EEWorldTable	stores the class's vtable 0082ab14 in a new object (classes.tsv)
 004d711a	func	??_GEEWorldTable@@UAEPAXI@Z	slot 0 of its vtable 0082ab14: the deleting destructor VC6 makes
+004f7e3a	func	??0EEEDamagedEffect@@QAE@PAVEEUnit@@PAVEEGraphicEffect@@@Z	stores its vtable 0082c108; new in EEEffectManager::FUN_004fae07
+004f7e9c	func	??0EEEDamagedEffect@@QAE@XZ	stores its vtable 0082c108; new in EEEffectManager::Load
 004fa160	func	?FUN_004f8d38@EEEffect2D@@UAEJKKPAVFSFile@@@Z	slot 14 of its vtable 0082ace8
 004fa265	func	?FUN_004f97bc@EEEffect2D@@UAEJKKPAVFSFile@@@Z	slot 16 of its vtable 0082ace8
 00500e1e	func	??4RenderPlacedBuilding@@QAEAAU0@ABU0@@Z	copies one of 0x420 bytes, after 00500e88 for what it is derived from; the name is ours

@@ -21,7 +21,11 @@ public:
     GE3DPoint &operator+=(const GE3DPoint &other);
 #else
     GE3DPoint &operator=(const GE3DPoint &other) { mX = other.mX; mY = other.mY; mZ = other.mZ; return *this; }
+#ifdef GE3DPOINT_ADD_IMPORTED
+    GE3DPoint &operator+=(const GE3DPoint &other);      // and some only this one
+#else
     GE3DPoint &operator+=(const GE3DPoint &other) { mX += other.mX; mY += other.mY; mZ += other.mZ; return *this; }
+#endif
 #endif
     GE3DPoint &operator+=(const GEVector &offset)
     {

@@ -8,7 +8,9 @@
 ??0?$vector@*@std@@QAE@ABV01@@Z	004fe670	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Buy
+??0?$vector@PAUModelPoint_004d4d8e@@V?$allocator@PAUModelPoint_004d4d8e@@@std@@@std@@QAE@ABV?$allocator@PAUModelPoint_004d4d8e@@@1@@Z	004d3810	inline in the original, which calls Buy; what is at this address is another class's, a tree's
 ??0EECPUnitRequirement@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
+??0EEGraphicalGoal@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
 ??0EEMAttackGround@@QAE@MM@Z	-	inline in the original
 ??0EEPlayer@@QAE@ABVUWideString@@K@Z	00553c81	the constructors of three trees and two vectors: the parts that are inline are others; the same members in the same order
 ??0EEPlayer@@QAE@XZ	00553ee0	as with a name and a number
@@ -58,8 +60,10 @@
 ?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
 ?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
+?begin@?$vector@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@QAE?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@2@XZ	-	inline in the original, called in ours with find
 ?clear@?$deque@*@std@@QAEXXZ	-	inline in the original
 ?erase@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAE?AV?$vector_iterator@URTSColoredRectangle@@PAU1@AAU1@@2@V32@0@Z	005196a3	the rectangle's destructor, as in Tidy
+?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84
 ?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours
 ?find_if@std@@YA?AV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@1@V21@0UIsClusterOf@@@Z	004694f3	the condition is inline in the original, called in ours
 ?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
