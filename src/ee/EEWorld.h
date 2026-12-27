@@ -129,11 +129,14 @@ public:
     ~Class_00532be4();
 
     void FUN_0055e261();                                        // clears it
+    // (the getters' names are ours)
+    const Class_00532ba5 &GetPlayer(U32 number) const { return mUnknown0[number]; }
+    const Class_00532ba5 &GetOwnPlayer() const { return mUnknown0[mUnknown28]; }
 
     std::vector<Class_00532ba5> mUnknown0;                      // 0
     UWideString mUnknown10;                                     // 10
     U32 mUnknown24;                                             // 24
-    U32 mUnknown28;                                             // 28
+    U32 mUnknown28;                                             // 28 which of them the player here is
     U32 mUnknown2c;                                             // 2c
     U32 mUnknown30;                                             // 30
     bool mUnknown34;                                            // 34
@@ -187,6 +190,8 @@ public:
     EECameraControl &GetCamera() { return mCamera; }        // (our name)
     void FUN_0052d64b();                                        // lets go of a game
     EEUnit *GetUnit(U32 id) { return (EEUnit *)FUN_0053b889(id); }
+    bool GetLockTeams() const { return mUnknownb9f; }                                     // (our name)
+    U32 GetPlayerCount() const { return mPlayerCount; }                      // (our name)
     EEPlayer *GetPlayer(U32 number) const { return (EEPlayer *)mPlayers[number]; }
     EETeam &GetTeam(U32 team) { return mTeams[team]; }         // (our name)
     EEPlayer *GetOwnPlayer() const { return GetPlayer(mOwnPlayer); }

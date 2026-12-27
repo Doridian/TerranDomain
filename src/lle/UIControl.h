@@ -253,6 +253,7 @@ protected:
     static ISEntity *sInsertKey;
 
 private:
+    friend class EEUIECEOpenChat;               // ee's: its text has the keyboard at once
     friend class UIComboBox;
     friend class UIForm;
 

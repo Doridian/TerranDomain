@@ -131,7 +131,8 @@ public:
 
     EETechTree *GetTechTree() const { return mTechTree; }
     void AddToStatistic(U32 statistic, U32 amount) { mStatistics.FUN_0055dbcf(statistic, amount); }     // (our name)
-    void SetUnknowna38(float value) { mUnknowna38 = value; }        // (our name)
+    float GetUnknowna38() const { return mUnknowna38; }             // our names
+    void SetUnknowna38(float value) { mUnknowna38 = value; }
     U32 GetUnknownae8() const { return mUnknownae8; }
 
 
@@ -323,6 +324,9 @@ public:
     S32 FUN_0055aaa8(U32 major, U32 minor, FSFile &file);           // saves all but what is the computer's
     S32 FUN_005575f3(U32 major, U32 minor, FSFile &file);           // and loads it
     U32 GetIsEnemy(U32 player) const { return mIsEnemy[player]; }   // (our name)
+    U32 GetUnknowna30() const { return mUnknowna30; }               // our names
+    S32 GetResource(U32 resource) const { return mResources[resource]; }
+    bool GetUnknownb2c(U32 player) const { return mUnknownb2c[player]; }
     S32 GetPopulationBonus() const { return mUnknownb1c; }          // our names: EEWorld::FUN_0052d3fe
     void SetPopulationBonus(S32 bonus) { mUnknownb1c = bonus; }
     void FUN_0055c618();                                            // selects nothing
@@ -374,7 +378,7 @@ public:
     U32 mUnknowna2c;                                                // a2c a unit class
     U32 mUnknowna30;                                                // a30
     float mUnknowna34;                                              // a34 1
-    float mUnknowna38;                                              // a38
+    float mUnknowna38;                                              // a38 what a tribute costs, a part of it: 0.2 at first
     float mUnknowna3c;                                              // a3c
     float mUnknowna40;                                              // a40
     U32 mUnknowna44[10];                                            // a44

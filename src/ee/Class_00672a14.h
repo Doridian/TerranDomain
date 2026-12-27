@@ -12,6 +12,8 @@ class Class_00672a14 {
 public:
     Class_00672a14();
 
+    const UWideString &FUN_00672f82() const;        // its picture's name
+    const std::vector<UWideString> &FUN_00672f8e() const;   // its scenarios
     const UWideString &FUN_00672f86() const;        // its title
     const UWideString &FUN_00672f98() const;        // what it says about itself
     bool FUN_00672f9f(const UWideString &file, UWideString &unknown, bool);  // reads the archive

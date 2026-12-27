@@ -1,4 +1,4 @@
-// EEPGSFormManager: what the form of the statistics after a game knows (from RTTI). Nothing is known to read it.
+// EEPGSFormManager: what the form of the statistics after a game knows (from RTTI).
 #ifndef EE_EEPGSFORMMANAGER_H
 #define EE_EEPGSFORMMANAGER_H
 
@@ -11,19 +11,20 @@ public:
     EEPGSFormManager();
     virtual ~EEPGSFormManager();
 
-private:
-    UGraph mGraph4;               // 4
-    UGraph mGraph60;              // 60
-    UGraph mGraphbc;              // bc
-    UGraph mGraph118;             // 118
-    UGraph mGraph174;             // 174
-    UGraph mGraph1d0;             // 1d0
-    UGraph mGraph22c;             // 22c
-    UGraph mGraph288;             // 288
-    UGraph mGraph2e4;             // 2e4
-    U32 mUnknown340[2];         // 340
-    S32 mUnknown348;            // 348
-    U32 mUnknown34c;            // 34c
+    // Graphs of one point for each player, for the tables (the names are ours)
+    UGraph mResourcePoints;         // 4 the score for resources
+    UGraph mCollected;              // 60 all resources, tributes received included
+    UGraph mSpent;                  // bc and what of them was used
+    UGraph mEpochPoints;            // 118
+    UGraph mFightingPoints;         // 174
+    UGraph mUnknown1d0;             // 1d0
+    UGraph mEfficiency;             // 22c by statistics 20 and 21, for the time
+    UGraph mSocietyPoints;          // 288
+    UGraph mPoints;                 // 2e4 the whole score
+    U32 mFirstEpoch;                // 340 the lowest that a player began in
+    U32 mLastEpoch;                 // 344 the highest that one reached
+    S32 mUnknown348;                // 348
+    U32 mUnknown34c;                // 34c
 };
 
 ASSERT_SIZE(EEPGSFormManager, 0x350);

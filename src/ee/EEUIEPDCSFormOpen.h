@@ -1,5 +1,4 @@
-// EEUIEPDCSFormOpen: the form for the civilization's points opens (from RTTI). It isn't decompiled yet:
-// this is only what makes one.
+// EEUIEPDCSFormOpen: the form for the civilization's points opens (from RTTI).
 #ifndef EE_EEUIEPDCSFORMOPEN_H
 #define EE_EEUIEPDCSFORMOPEN_H
 

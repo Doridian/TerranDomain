@@ -48,6 +48,8 @@ public:
     virtual S32 FUN_0055b25c(RTSUnit *unit, U32 major, U32 minor, FSFile &file) = 0;    // saves one
 
     U32 GetPlayerNumber() const { return mPlayerNumber; }
+    unsigned char GetUnknown464() const { return mUnknown464; }     // our names
+    bool GetUnknown467() const { return mUnknown467; }
     void AddWaiting(RTSUnit *unit)                                  // (our name)
     {
         mWaiting.push_back(unit);

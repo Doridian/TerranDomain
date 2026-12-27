@@ -4502,6 +4502,7 @@
 004c50cd	-	match	
 004c51b3	-	match	
 004c532d	EEUIEMGPauseGame::`scalar deleting dtor'	match	
+004cb7f7	-	match	
 004cba83	-	match	
 004cbde6	-	match	
 004cef72	-	match	
@@ -8808,17 +8809,90 @@
 005bf592	-	match	
 005bf6b3	-	equiv	
 005bf781	-	match	
+005c100c	EEUIECSSEFormOpen::ProcessEvent	match	
+005c11b7	-	match	
+005c1a28	-	match	
+005c1a82	-	match	
+005c1bcd	-	match	
+005c1bf1	EEUIECSSESelectCampaign::ProcessEvent	match	
+005c1c78	EEUIECSSESelectScenario::ProcessEvent	match	
+005c1e9b	EEUIECSSESelectDifficultyLevel::ProcessEvent	match	
+005c1f05	EEUIECSSEStartScenario::ProcessEvent	match	
+005c225c	EEUIECSSEBack::ProcessEvent	match	
 005c22a0	-	match	
+005c22bd	EEUIECSSESelectCampaign::`scalar deleting dtor'	match	
+005c22e8	EEUIECSSESelectScenario::`scalar deleting dtor'	match	
+005c2313	EEUIECSSESelectDifficultyLevel::`scalar deleting dtor'	match	
+005c233e	EEUIECSSEStartScenario::`scalar deleting dtor'	match	
+005c2369	EEUIECSSEBack::`scalar deleting dtor'	match	
 005c2394	EEUIBMapBackground::`scalar deleting dtor'	match	
+005c23b7	EEUIECEChangeSendMessageType::ProcessEvent	match	
+005c23eb	EEUIECEChangeUserChatType::ProcessEvent	match	
+005c2487	EEUIECECloseChat::ProcessEvent	match	
+005c2496	EEUIECEOpenChat::ProcessEvent	match	
+005c27f7	EEUIECEChatKeyboardFocus::ProcessEvent	match	
+005c2811	EEUIECEChatKeyboardFocus::`scalar deleting dtor'	match	
+005c283c	EEUIECEChangeSendMessageType::`scalar deleting dtor'	match	
+005c2867	EEUIECEEscape::ProcessEvent	match	
+005c2880	EEUIECEEscape::`scalar deleting dtor'	match	
+005c28ab	EEUIECEChangeUserChatType::`scalar deleting dtor'	match	
+005c28d6	EEUIECESendMessage::ProcessEvent	match	
+005c29bf	EEUIECECancel::ProcessEvent	match	
+005c29fb	-	match	
+005c2a2f	-	match	
+005c2a78	-	match	
+005c2aa5	EEUIECESendMessage::`scalar deleting dtor'	match	
+005c2b1e	EEUIECLEFormManager::EEUIECLEFormManager	match	
+005c2b3e	EEUIECLEFormManager::`scalar deleting dtor'	match	
+005c2b5a	EEUIECLEFormManager::~EEUIECLEFormManager	match	
+005c2b74	-	match	
+005c2bb3	-	match	
+005c2bfa	-	match	
+005c2c07	-	match	
+005c2c10	-	match	
+005c2cc2	-	match	
+005c2ce9	-	match	
+005c2dd5	-	match	
+005c2e1a	EEUIECLEOpenChatLog::ProcessEvent	match	
+005c30db	EEUIECLECloseChatLog::ProcessEvent	match	
+005c30f6	EEUIECLEMousePressed::ProcessEvent	match	
 005c329a	-	match	
 005c3306	-	match	
 005c332f	EEUIECLECloseChatLog::`scalar deleting dtor'	match	
+005c335a	-	equiv	
+005c36b4	EEUIECCCESelectCampaign::ProcessEvent	match	
+005c388e	EEUIECCCEOk::ProcessEvent	match	
 005c3963	EEUIECSSEFormOpen::`scalar deleting dtor'	match	
 005c398e	EEUIECSSEFormClose::`scalar deleting dtor'	match	
+005c39b9	EEUIECCCESelectCampaign::`scalar deleting dtor'	match	
+005c39e4	EEUIECCCEOk::`scalar deleting dtor'	match	
+005c3a0f	EEUIECCCECancel::`scalar deleting dtor'	match	
+005c3a3a	-	equiv	
+005c52e3	-	match	
+005c5369	-	match	
+005c53a4	-	equiv	
+005c5672	-	match	
+005c5737	EEUIEDSTributeLClick::ProcessEvent	match	
+005c5879	EEUIEDSTributeRClick::ProcessEvent	match	
+005c5995	EEUIEDSOKButton::ProcessEvent	match	
+005c5ca8	EEUIEDSClearTribute::ProcessEvent	match	
+005c5dfa	EEUIEDSCancel::ProcessEvent	match	
+005c5e25	-	match	
+005c5e67	-	match	
+005c5eb5	-	match	
+005c5ee9	-	match	
+005c5f1d	EEUIEDSAlliedCheckBox::`scalar deleting dtor'	match	
+005c5f48	EEUIEDSCustomChatCheckBox::`scalar deleting dtor'	match	
+005c5f73	EEUIEDSTributeLClick::`scalar deleting dtor'	match	
+005c5f9e	EEUIEDSTributeRClick::`scalar deleting dtor'	match	
+005c5fc9	EEUIEDSOKButton::`scalar deleting dtor'	match	
+005c5ff4	EEUIEDSClearTribute::`scalar deleting dtor'	match	
+005c601f	EEUIEDSCancel::`scalar deleting dtor'	match	
 005c6074	-	match	
 005c60ad	-	match	
 005c60e6	-	match	
 005c6105	-	match	
+005c6146	EEUIEFormationChange::ProcessEvent	match	
 005c6482	-	match	
 005c64d1	-	match	
 005c658c	-	match	
@@ -9046,6 +9120,8 @@
 005d1f99	EEUIEPCEMouseOver::`scalar deleting dtor'	match	
 005d1fc4	EEUIECCCEFormOpen::`scalar deleting dtor'	match	
 005d1fef	EEUIECCCEFormClose::`scalar deleting dtor'	match	
+005d22ac	-	match	
+005d23e7	-	equiv	
 005d29c0	-	match	
 005d2a97	-	equiv	
 005d2bf2	-	match	
@@ -9059,13 +9135,34 @@
 005d3350	-	match	
 005d336c	-	match	
 005d340e	-	match	
+005d342a	-	equiv	
 005d3b95	EEPGSFormManager::EEPGSFormManager	match	
 005d3c01	EEPGSFormManager::`scalar deleting dtor'	match	
 005d3c1d	EEPGSFormManager::~EEPGSFormManager	match	
+005d3c95	-	match	
+005d3d70	-	match	
+005d459c	-	match	
+005d46d2	-	match	
+005d47bb	-	match	
+005d4b02	-	match	
+005d4c76	-	match	
+005d4d29	-	match	
 005d4dd8	-	match	
 005d4ec1	-	match	
 005d53ca	-	match	
 005d54d2	-	match	
+005d54e7	EEUIEPDCSFormOpen::ProcessEvent	match	
+005d56da	EEUIEPDCSClearCivStats::ProcessEvent	match	
+005d571f	EEUIEPDCSSelectCiv::ProcessEvent	match	
+005d57ee	-	match	
+005d59ad	EEUIEPDCSLoadCiv::EEUIEPDCSLoadCiv	match	
+005d59dc	EEUIEPDCSLoadCiv::ProcessEvent	equiv	
+005d5ad2	EEUIEPDCSLoadCiv::`scalar deleting dtor'	match	
+005d5b00	EEUIEPDCSOk::ProcessEvent	equiv	
+005d5c7f	-	match	
+005d5cde	EEUIEPDCSSelectCiv::`scalar deleting dtor'	match	
+005d5d09	EEUIEPDCSOk::`scalar deleting dtor'	match	
+005d5d34	EEUIEPDCSCancel::`scalar deleting dtor'	match	
 005d5f20	-	match	
 005d5f2c	-	match	
 005d5f39	-	match	
@@ -11243,7 +11340,7 @@
 0065a9e6	-	match	
 0065abe0	-	match	
 0065ac0d	-	equiv	
-0065af15	EEDSUIAdjustCommandSoundOne::`scalar deleting dtor'	match	
+0065af15	EEUIEPDCSClearCivStats::`scalar deleting dtor'	match	
 0065af3a	-	equiv	
 0065b496	-	match	
 0065b684	-	match	

@@ -288,7 +288,7 @@ ASSERT_SIZE(EEMCastCalamity, 0x24);
 class EEMChangeFormation : public EEMessage {
 public:
     EEMChangeFormation(S32 formation, bool unknown14)
-        : EEMessage(kEEMChangeFormation), mFormation(formation), mField_14(unknown14) {}
+        : EEMessage(kEEMChangeFormation), mFormation(formation) { mField_14 = unknown14; }
     EEMChangeFormation(unsigned char *payload) { ImportMessage(payload); }
 
     virtual void ExportMessage(unsigned char **payload, U32 &size);

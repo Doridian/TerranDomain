@@ -497,7 +497,7 @@ DIFFTEST(Numbers, "EEUIFMainGame::FUN_0064fd4e")
     Watch(t, "EEPlayer::FUN_00556e11", "bb:r");
     Watch(t, "EEUIFMainGame::FUN_0064eb02", "b:v");
     Watch(t, "EEUIFMainGame::FUN_0065029e", ":v");
-    Watch(0x005c2c07, "messages", "_:r");
+    Watch(t, "FUN_005c2c07", "_:r");
     Replace(t, "EEPhysics::FUN_005462e4", Clock);
     Replace(t, "EEVCWonder::FUN_0052c3f9", WonderOwner);
     while (t.Case(5000)) {

@@ -9,19 +9,17 @@
 ??0?$vector@*@std@@QAE@ABV01@@Z	004fe670	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	0053cd94	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	005d5d5f	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@QAE@ABV01@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053b31a)
 ??0?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@std@@QAE@ABV01@@Z	0053a052	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	-	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
 ??0EECPUGatherUnitsOfTypeAndTownAndContinent@@QAE@XZ	-	inline in the original's EECPPersonnelRequest::FUN_0048199a, which calls the base's constructor
-??0EECPUnitRequirement@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
-??0EEGraphicalGoal@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
 ??0EEMAttackGround@@QAE@MM@Z	-	inline in the original
 ??0EEPlayer@@QAE@ABVUWideString@@K@Z	00553c81	the constructors of three trees and two vectors: the parts that are inline are others; the same members in the same order
 ??0EEPlayer@@QAE@XZ	00553ee0	as with a name and a number
 ??0Farther_0060f5ea@@QAE@PAVEEComplexUnit@@ABV?$U2DPoint@J@@@Z	0061021b	the sector's number is loaded as 16 bits in the original, widened in ours; it is stored as 16 bits
 ??0ScreenEntry@@QAE@ABU0@@Z	0053b2b6	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??1?$GEGridLine@J@@QAE@XZ	-	inline in the original, which calls the vector's Tidy
-??1EECameraWaypoint@@QAE@XZ	-	does nothing
 ??4RasterizerEntry@@QAEAAU0@ABU0@@Z	0053a520	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??4ScreenEntry@@QAEAAU0@ABU0@@Z	0053ac0a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??A?$vector@GV?$allocator@G@std@@@std@@QAEAAGI@Z	00492969	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours; what was found there is the units' own operator[]
@@ -37,7 +35,6 @@
 ?AdjustHeap@std@@YAXViterator@?$deque@PAVUWideString@@V?$allocator@PAVUWideString@@@std@@@1@HHPAVUWideString@@UEENameLess@@@Z	004028dd	the order in which two iterators are made
 ?Buy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAE_NI@Z	0053aa4a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Buy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAE_NI@Z	0053b0f5	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Buy@?$vector@VEETeam@@V?$allocator@VEETeam@@@std@@@std@@AAE_NI@Z	0066fda2	ours is from EEPTRestorable.cpp, which ends without global optimisation as the original's "Empire Earth.cpp" does: the same statements. The linker kept another file's copy
 ?Construct@std@@YAXPAUVideoModeEntry@@ABU2@@Z	0053b3b4	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?CopyNodes@?$tree@KU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@AAEPAUNode@12@PAU312@0@Z	004fea4b	the pair's copy constructor is a call in the original, inline in ours
 ?FUN_00411b87@?$RTSRegionTable@PAVEEComplexUnit@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	-	inline in the original
@@ -52,8 +49,6 @@
 ?FUN_00625c84@?$RTSRegion@PAVEEEffect@@@@QAEXABQAVEEEffect@@@Z	00625c84	find is inline in the original, called in ours
 ?Get@EECliffTerrainTable@@SAPAV1@K@Z	-	inline in the original
 ?GetContinent@EEAIContinentManager@@QAEPAVEEAIContinent@@G@Z	-	inline in the original
-?GetCount@EETerrainTable@@SAKXZ	00513c0a	the same function for another table's rows (EETerrainTable's is inline there in the original)
-?GetRow@EECliffTerrainTable@@SAPAV1@K@Z	-	inline in the original
 ?GetSector@EEAIContinentManager@@QAEPAVEEAIPathSector@@G@Z	-	inline in the original
 ?GetSet@EEUnitSetManager@@QAEPAVEEUnitSet@@K@Z	-	inline in the original
 ?GetTriggerCount@EEScenarioManager@@QBEKXZ	004a670a	mTriggers.size() behind a name, so that the compiler calls size() in 0058ca8c as the original does; ours calls this one, which is the same
@@ -80,7 +75,6 @@
 ?Tidy@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@AAEXXZ	0051970d	the rectangle's destructor (its colours' delete[]) is a call in the original, inline in ours
 ?Tidy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAEXXZ	0053aaa9	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Tidy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAEXXZ	0053b154	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Tidy@?$vector@VEETeam@@V?$allocator@VEETeam@@@std@@@std@@AAEXXZ	00533680	ours is from EEPTRestorable.cpp, which ends without global optimisation as the original's "Empire Earth.cpp" does: the same statements. The linker kept another file's copy
 ?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
 ?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original

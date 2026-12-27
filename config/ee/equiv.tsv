@@ -452,6 +452,13 @@
 005bdae1	EETechTreeEpoch::FUN_005bf168	tested	the node's address is computed before its mData is loaded, not after
 005be8b4	EETechTreeNode::FUN_005be8b4	tested	the amount is in ecx and mData in eax, the other way round in ours
 005bf6b3	EETechTreeNode::operator=	tested	assigning to itself leaves by the common end, in ours by a copy of it
+005c335a	EEUIECCCEFormOpen::ProcessEvent	tested	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
+005c3a3a	EEUIEDSOpen::ProcessEvent	tested	stack slots: compiled without optimization, the locals and temporaries have other places; otherwise the same 1481 instructions
+005c53a4	FUN_005c53a4	emulated	five addresses with their base and index for each other
+005d23e7	FUN_005d23e7	emulated	registers and stack slots: height is on the x87 stack in ours, in memory in the original; and the gold star's part is behind the end of the function in the original, in its place in ours
+005d342a	EEUIEPGSEOpen::ProcessEvent	read	what sends the results to WON's server isn't there: it's GameReport::Send (docs/GAMECODE.md). With it go three locals, and other registers hold form and player; what is before and after it is the same, instruction by instruction
+005d59dc	EEUIEPDCSLoadCiv::ProcessEvent	emulated	the part for a file that can't be read is behind the end of the function in the original, in its place in ours; and registers: civs and label for each other
+005d5b00	EEUIEPDCSOk::ProcessEvent	emulated	one comparison with a register that holds 0 in the original, a test of the register with itself in ours
 005db641	EEActiveGroup::FUN_005db641	tested	register allocation in a function of 6 KB: the calls and their order are the same, the order for a unit stays in edi where the original keeps it on the stack too, and with that most places on the stack differ
 005dce49	EEActiveGroup::FUN_005dce49	tested	inlining: the original calls vector's begin() for the row of the table; and the operands of two products are the other way round
 005dd463	EEActiveGroup::FUN_005dd463	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the second queue of an order to explore, heal or patrol, and the getter of who is healed, ours has some of them inline

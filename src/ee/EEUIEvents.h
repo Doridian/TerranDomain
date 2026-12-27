@@ -244,6 +244,57 @@ public:
 
 ASSERT_SIZE(EEUIECECancel, 0xc);
 
+class EEUIECEChangeSendMessageType : public UIEvent {
+public:
+    EEUIECEChangeSendMessageType(S32 chatType) { mChatType = chatType; }
+    virtual ~EEUIECEChangeSendMessageType() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    S32 mChatType;                              // c who gets it, EEPlayer's mUnknown9e0
+};
+
+ASSERT_SIZE(EEUIECEChangeSendMessageType, 0x10);
+
+class EEUIECEChangeUserChatType : public UIEvent {
+public:
+    EEUIECEChangeUserChatType(bool isBackwards) { mIsBackwards = isBackwards; }
+    virtual ~EEUIECEChangeUserChatType() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    bool mIsBackwards;                          // c
+};
+
+ASSERT_SIZE(EEUIECEChangeUserChatType, 0x10);
+
+class EEUIECEChatKeyboardFocus : public UIEvent {
+public:
+    virtual ~EEUIECEChatKeyboardFocus() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECEChatKeyboardFocus, 0xc);
+
+class EEUIECEEscape : public UIEvent {
+public:
+    virtual ~EEUIECEEscape() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECEEscape, 0xc);
+
+class EEUIECESendMessage : public UIEvent {
+public:
+    virtual ~EEUIECESendMessage() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECESendMessage, 0xc);
+
 class EEUIECEOpen : public UIEvent {
 public:
     virtual ~EEUIECEOpen() {}
@@ -830,6 +881,114 @@ public:
 };
 
 ASSERT_SIZE(EEUIEDSOpen, 0xc);
+
+class EEUIEDSCustomChatCheckBox : public UIEvent {
+public:
+    virtual ~EEUIEDSCustomChatCheckBox() {}
+
+    virtual S32 ProcessEvent(UIForm *, UIEntity *) { return 0; }
+};
+
+ASSERT_SIZE(EEUIEDSCustomChatCheckBox, 0xc);
+
+class EEUIEDSAlliedCheckBox : public UIEvent {
+public:
+    virtual ~EEUIEDSAlliedCheckBox() {}
+
+    virtual S32 ProcessEvent(UIForm *, UIEntity *) { return 0; }
+};
+
+ASSERT_SIZE(EEUIEDSAlliedCheckBox, 0xc);
+
+class EEUIEDSTributeLClick : public UIEvent {
+public:
+    virtual ~EEUIEDSTributeLClick() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEDSTributeLClick, 0xc);
+
+class EEUIEDSTributeRClick : public UIEvent {
+public:
+    virtual ~EEUIEDSTributeRClick() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEDSTributeRClick, 0xc);
+
+class EEUIEDSOKButton : public UIEvent {
+public:
+    virtual ~EEUIEDSOKButton() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEDSOKButton, 0xc);
+
+class EEUIEDSClearTribute : public UIEvent {
+public:
+    virtual ~EEUIEDSClearTribute() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEDSClearTribute, 0xc);
+
+class EEUIEDSCancel : public UIEvent {
+public:
+    virtual ~EEUIEDSCancel() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEDSCancel, 0xc);
+
+// --- the predefined civilizations ----------------------------------------------------
+
+class EEUIEPDCSCancel : public UIEvent {
+public:
+    virtual ~EEUIEPDCSCancel() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEPDCSCancel, 0xc);
+
+class EEUIEPDCSOk : public UIEvent {
+public:
+    virtual ~EEUIEPDCSOk() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEPDCSOk, 0xc);
+
+class EEUIEPDCSSelectCiv : public UIEvent {
+public:
+    virtual ~EEUIEPDCSSelectCiv() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEPDCSSelectCiv, 0xc);
+
+class EEUIEPDCSClearCivStats : public UIEvent {
+public:
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIEPDCSClearCivStats, 0xc);
+
+class EEUIEPDCSLoadCiv : public UIEvent {
+public:
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+
+    UString mFile;                              // c
+};
+
+ASSERT_SIZE(EEUIEPDCSLoadCiv, 0x1c);
 
 // --- saving and loading --------------------------------------------------------------
 
@@ -1435,6 +1594,51 @@ public:
 
 ASSERT_SIZE(EEUIECSSEFormClose, 0xc);
 
+class EEUIECSSESelectCampaign : public UIEvent {
+public:
+    virtual ~EEUIECSSESelectCampaign() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECSSESelectCampaign, 0xc);
+
+class EEUIECSSESelectScenario : public UIEvent {
+public:
+    virtual ~EEUIECSSESelectScenario() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECSSESelectScenario, 0xc);
+
+class EEUIECSSESelectDifficultyLevel : public UIEvent {
+public:
+    virtual ~EEUIECSSESelectDifficultyLevel() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECSSESelectDifficultyLevel, 0xc);
+
+class EEUIECSSEStartScenario : public UIEvent {
+public:
+    virtual ~EEUIECSSEStartScenario() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECSSEStartScenario, 0xc);
+
+class EEUIECSSEBack : public UIEvent {
+public:
+    virtual ~EEUIECSSEBack() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECSSEBack, 0xc);
+
 class EEUIECCCEFormOpen : public UIEvent {
 public:
     virtual ~EEUIECCCEFormOpen() {}
@@ -1452,5 +1656,32 @@ public:
 };
 
 ASSERT_SIZE(EEUIECCCEFormClose, 0xc);
+
+class EEUIECCCESelectCampaign : public UIEvent {
+public:
+    virtual ~EEUIECCCESelectCampaign() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECCCESelectCampaign, 0xc);
+
+class EEUIECCCEOk : public UIEvent {
+public:
+    virtual ~EEUIECCCEOk() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECCCEOk, 0xc);
+
+class EEUIECCCECancel : public UIEvent {
+public:
+    virtual ~EEUIECCCECancel() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EEUIECCCECancel, 0xc);
 
 #endif

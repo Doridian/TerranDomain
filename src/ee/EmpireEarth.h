@@ -95,6 +95,7 @@ extern float DAT_009193b4;              // how loud the music is
 extern bool DAT_00919465;               // and the weather
 extern bool DAT_00919467;               // screenshots are JPEGs, otherwise BMPs
 extern bool DAT_00919468;               // the interface is drawn anew in each frame, whatever the renderer can
+extern bool DAT_00919469;               // the statistics after a game have a picture of the day behind them
 extern U32 DAT_00919448;                // the option for what's transparent
 extern bool DAT_00919452;               // the camera goes and sees farther
 extern U32 DAT_00919414;                // how many levels of detail of the textures are left out

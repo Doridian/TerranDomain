@@ -23,6 +23,7 @@
 005a4aca	EEScenarioManager::Save	the number of start effects is counted in the register that has the result 0
 005ab8be	EESMEffect::FUN_005ab8be	two of vector's functions to insert a range: for pointers in the original, for iterators in ours
 005b32cb	EESMEffect::FUN_005b32cb	the original has the constructor of a place inline (MakeIdentity), ours calls it
+005d342a	EEUIEPGSEOpen::ProcessEvent	the results' way to WON's server, which ours leaves out on purpose (equiv.tsv); up to there and after it both do the same
 005ed8c3	EEComplexUnit::FUN_005ed8c3	whether it gathers, as a byte: a jump in the original, setcc in ours, whose answer the walk doesn't fill in
 005fbba0	EEUCAirplane::FUN_0061ad41	calls that are inline on one side (005fe9ae in ours, 005fe8e6 in one of three places in the original); the walk takes a field that is -10000.0f for one that may be 0 as well
 0062c7c8	FUN_0062c7c8	the other tile's answer, a bool: a jump to 1 or 0 in the original, returned as it is in ours

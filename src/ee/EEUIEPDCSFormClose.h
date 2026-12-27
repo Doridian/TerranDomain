@@ -1,5 +1,4 @@
-// EEUIEPDCSFormClose: the form for the civilization's points closes (from RTTI). It isn't decompiled yet:
-// this is only what makes one.
+// EEUIEPDCSFormClose: the form for the civilization's points closes (from RTTI).
 #ifndef EE_EEUIEPDCSFORMCLOSE_H
 #define EE_EEUIEPDCSFORMCLOSE_H
 
@@ -10,7 +9,7 @@ class EEUIEPDCSFormClose : public UIEvent {
 public:
     virtual ~EEUIEPDCSFormClose() {}
 
-    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+    virtual S32 ProcessEvent(UIForm *, UIEntity *) { return 0; }
 };
 
 ASSERT_SIZE(EEUIEPDCSFormClose, 0xc);
