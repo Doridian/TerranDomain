@@ -537,7 +537,6 @@
 00602d70	EEUCGate::FUN_00602d70	emulated	the two sides of a ?: change places
 00602ecd	EEUCGate::FUN_00602ecd	tested	inlining: the original has EEUnitSetManager's lookup of the set inline, ours calls it; and order of blocks
 00603069	FUN_00603069	tested	registers, and where the flag is set to false
-006038ce	FUN_006038ce	read	registers of the iterator that is returned. tools/jumps.py: the same at every jump, both ways. Run by the replays. In the emulator the same, but its inputs notice only 0 of 0 changes
 006040f1	EEMap::FUN_006040f1	tested	registers and order of blocks: the original reads the four corners through other addresses
 0060427f	EEMap::FUN_0060427f	tested	registers and order of blocks, as 006040f1
 00605699	EEUCLandTransport::FUN_00608e30	emulated	one register

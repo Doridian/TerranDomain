@@ -2213,3 +2213,8 @@ EEAIPathSubSector *EEAIContinentManager::FUN_0044f62e(const U2DPoint<S32> &tile)
 {
     return FUN_0042c52f(tile.GetX(), tile.GetY());
 }
+
+EEAIPathSector *EEAIContinentManager::FUN_004612ce(EEUnit *unit)
+{
+    return FUN_00425fd4(U2DPoint<S32>(unit->mTileX, unit->mTileY));
+}

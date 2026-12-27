@@ -2461,3 +2461,14 @@ float EECPASGLand::SlotB4()
 {
     return mUnknown190 != NULL ? mUnknown190->mUnknownc28 : 0.0f;
 }
+
+void Passable_0061e60c::FUN_0044e4ba(const Passable_0061e60c &other)
+{
+    for (S32 i = kPassableCount - 1; i >= 0; i--)
+        mIsPassable[i] = mIsPassable[i] && other.mIsPassable[i];
+}
+
+#ifndef PORT
+// Asks for the copy that the original calls where ours has it inline. Nothing uses the pointer.
+bool (IsLandTarget::*gIsLandTarget)(EEComplexUnit *) const = &IsLandTarget::operator();
+#endif

@@ -148,3 +148,8 @@ float EECPASGHelicopter::SlotAC()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardHighGroundShare * 1.15f : 0.0f;    // more than those on land
 }
+
+#ifndef PORT
+// Asks for the copy that the original calls where ours has it inline. Nothing uses the pointer.
+bool (IsHelicopterTarget::*gIsHelicopterTarget)(EEComplexUnit *) const = &IsHelicopterTarget::operator();
+#endif

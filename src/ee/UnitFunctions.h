@@ -140,7 +140,10 @@ template <class T, class Less, class Equal>
 typename std::vector<T>::iterator FUN_006038ce(std::vector<T> &all, Less less, Equal equal)
 {
     std::sort(all.begin(), all.end(), less);
-    return std::unique(all.begin(), all.end(), equal);
+
+    typename std::vector<T>::iterator end;
+    end = std::unique(all.begin(), all.end(), equal);
+    return end;
 }
 
 template <class T, class Less, class Equal>

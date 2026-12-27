@@ -23,9 +23,7 @@ struct IsInHull {
     IsInHull(EEAIArea *area) : mArea(area) {}
     bool operator()(EEComplexUnit *unit) const
     {
-        U2DPoint<S32> tile(unit->mTileX, unit->mTileY);
-
-        return mArea->mHull.FUN_0040dda4(tile);
+        return mArea->GetIsInHull(unit->GetTilePoint());
     }
 
     EEAIArea *mArea;
@@ -174,3 +172,8 @@ bool EEAIArea::FUN_004116bc(const U2DPoint<S32> &tile)
     }
     return result;
 }
+
+#ifndef PORT
+// Asks for the copy that the original calls where ours has it inline. Nothing uses the pointer.
+bool (IsInHull::*gIsInHull)(EEComplexUnit *) const = &IsInHull::operator();
+#endif

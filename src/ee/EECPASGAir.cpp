@@ -749,3 +749,15 @@ float EECPASGAir::SlotB4()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardTownShare : 0.0f;
 }
+
+float EEComplexUnit::FUN_004446ae(S32 x, S32 y)
+{
+    float distanceX = mModel.GetLocation().GetX() - x;
+    float distanceY = mModel.GetLocation().GetY() - y;
+    return distanceX * distanceX + distanceY * distanceY;
+}
+
+#ifndef PORT
+// Asks for the copy that the original calls where ours has it inline. Nothing uses the pointer.
+bool (IsAirTarget::*gIsAirTarget)(EEComplexUnit *) const = &IsAirTarget::operator();
+#endif

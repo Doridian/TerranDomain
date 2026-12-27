@@ -26,6 +26,14 @@
 
 #include <algorithm>
 
+// (our name) the tiles nearest to one first
+struct NearestTileSorter {
+    NearestTileSorter(const U2DPoint<S32> &from) : mFrom(from) {}
+    bool operator()(const U2DPoint<S32> &a, const U2DPoint<S32> &b) const;     // ee:00487344
+
+    U2DPoint<S32> mFrom;
+};
+
 // never used
 static const UString DAT_008cf680("EECPResourceCenter-Data");
 
@@ -189,7 +197,7 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
                     FUN_00633338(resource->mTileX, resource->mTileY, d, tiles);
                     center.SetX(mDropOff->mClass->mField_194 / 2 + mDropOff->mTileX);
                     center.SetY(mDropOff->mClass->mField_194 / 2 + mDropOff->mTileY);
-                    std::sort(tiles.begin(), tiles.end(), TileSorter(center));
+                    std::sort(tiles.begin(), tiles.end(), NearestTileSorter(center));
                     for (std::vector<U2DPoint<S32> >::iterator place = tiles.begin() + (tiles.size() > kTilesTried ? kTilesTried : 0);
                          place != tiles.end() && !isFound; ++place)
                         if (!build->FUN_00465508((*place).GetX(), (*place).GetY(), apart)) {
@@ -497,7 +505,7 @@ void EECPResourceCenter::FUN_0048844c(U2DPoint<S32> &tile)
         if (radius < kLeastRadius)
             radius = kLeastRadius;
         FUN_006355cc(center.GetX(), center.GetY(), radius, true, tiles);
-        std::sort(tiles.begin(), tiles.end(), TileSorter(center));
+        std::sort(tiles.begin(), tiles.end(), NearestTileSorter(center));
     } else if (mResources.size() > 0)
         FUN_00630de5(true, mResources[0]->GetTileX(), mResources[0]->GetTileY(), mResources[0]->GetClass()->GetField_194(), tiles, false);
     else if (mDropOff != NULL)
@@ -659,4 +667,31 @@ void EECPResourceCenter::FUN_00488a74(EEUnit *building)
         mDropOff->FUN_004fcad3();
         mDropOff = NULL;
     }
+}
+
+// Compiled without optimisation, as the others
+#pragma optimize("", off)
+bool NearestTileSorter::operator()(const U2DPoint<S32> &a, const U2DPoint<S32> &b) const
+{
+    S32 distance = a.DistanceToSquared(mFrom);
+    S32 thatDistance = b.DistanceToSquared(mFrom);
+    bool result = distance < thatDistance;
+
+    return result;
+}
+#pragma optimize("", on)
+
+float EEComplexUnit::FUN_00489d06(EEUnit *other)
+{
+    float y;
+    float x;
+
+    if (other->mComplexUnit != NULL) {
+        y = mModel.GetLocation().GetY() - other->mComplexUnit->mModel.GetLocation().GetY();
+        x = mModel.GetLocation().GetX() - other->mComplexUnit->mModel.GetLocation().GetX();
+    } else {
+        y = mModel.GetLocation().GetY() - other->mTileY;
+        x = mModel.GetLocation().GetX() - other->mTileX;
+    }
+    return x * x + y * y;
 }

@@ -645,3 +645,8 @@ bool EEUCGate::FUN_00414c14(EEComplexUnit *unit)
 
     return next != NULL && next->mUnknown1d0 == NULL && unit->mUnknown1cc != NULL;
 }
+
+bool EEUCGate::FUN_00414bea(EEComplexUnit *unit)
+{
+    return (unit->mUnknown1d0 == NULL && unit->mUnknown1cc != NULL) || FUN_00414c14(unit);
+}

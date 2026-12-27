@@ -1467,3 +1467,7 @@ U32 EEComputerPlayer::FUN_0046bf56() const
 {
     return mAreas.size();
 }
+
+EECPBuildManager::~EECPBuildManager()
+{
+}

@@ -532,3 +532,8 @@ bool EEAIFOIntelligenceAIFamilyAndUnitTypeSorter::operator()(const EECPIntellige
     }
     return result;
 }
+
+EECPIntelligencePlayerFile::~EECPIntelligencePlayerFile()
+{
+    FUN_0047d060();
+}

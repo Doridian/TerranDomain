@@ -1086,3 +1086,8 @@ void EECPWallManager::FUN_00499e20(U32 time)
         }
     }
 }
+
+#ifndef PORT
+// Asks for the copy that the original calls where ours has it inline. Nothing uses the pointer.
+void (EECPWallManager::*gWallManagerReset)() = &EECPWallManager::FUN_004998a2;
+#endif

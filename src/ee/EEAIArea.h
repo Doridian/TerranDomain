@@ -46,6 +46,7 @@ public:
     void FUN_004115eb(std::vector<U2DPoint<S32> > &tiles);          // the tiles its hull's edge goes through
     // whether a tile is in it
     bool FUN_0040dd2e(const U2DPoint<S32> &tile);
+    bool GetIsInHull(const U2DPoint<S32> &tile) const { return mHull.FUN_0040dda4(tile); }      // (our name)
 
     U2DSparseArrayPointContainer mTiles;                        // 4
     U2DConvexHull<S32> mHull;                                   // 20

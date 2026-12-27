@@ -687,7 +687,6 @@ public:
     void FUN_005f1463(EEGraphicObject *from, EEGraphicObject *to);  // another graphic
     void FUN_005f16fd(S32 technology, S32 other);                   // a technology it makes has become another
     void FUN_005f17af();                                            // makes its area effects anew
-    float FUN_004446ae(S32 x, S32 y) const;                         // the square of how far a tile is
     void FUN_005f007a(EEUnit *unit);                                // mUnknown1f8
     void FUN_005f0224(EEUnit *unit);                                // mUnknown1f4
     void FUN_005f043b(const GETransformation &location, bool isInWorld);   // puts it there

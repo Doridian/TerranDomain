@@ -2537,3 +2537,13 @@ EECPAttackSubGroup::WayPart &EECPAttackSubGroup::WayPart::operator=(const WayPar
     mKind = other.mKind;
     return *this;
 }
+
+void EECPAttackSubGroup::FUN_0044e7cb(EECPILocation &place)
+{
+    U2DPoint<S32> tile;
+    bool isSomewhere = FUN_0045a524(tile, true, false);
+
+    place.Clear();
+    if (isSomewhere)
+        place.mTile = tile;
+}

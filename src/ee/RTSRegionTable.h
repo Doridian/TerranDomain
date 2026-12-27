@@ -73,13 +73,7 @@ public:
     // the regions that a rectangle of tiles touches
     U2DRectangle<S32> FUN_00411b87(const U2DRectangle<S32> &tiles) const
     {
-        U2DRectangle<S32> regions;
-
-        regions.SetLeft(tiles.GetLeft() / mTilesPerRegion);
-        regions.SetBottom(tiles.GetBottom() / mTilesPerRegion);
-        regions.SetRight(tiles.GetRight() / mTilesPerRegion);
-        regions.SetTop(tiles.GetTop() / mTilesPerRegion);
-        return regions;
+        return U2DRectangle<S32>(FUN_0046138c(tiles.GetTopLeft()), FUN_0046138c(tiles.GetBottomRight()));
     }
 
     // the regions of a rectangle of tiles themselves

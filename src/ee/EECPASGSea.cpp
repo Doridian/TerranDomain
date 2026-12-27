@@ -659,3 +659,8 @@ void EECPASGSubmarine::FUN_0045d7bb()
     EECPAttackSubGroup::FUN_0045d7bb();
     FUN_0045073e();
 }
+
+#ifndef PORT
+// Asks for the copy that the original calls where ours has it inline. Nothing uses the pointer.
+bool (IsSeaTarget::*gIsSeaTarget)(EEComplexUnit *) const = &IsSeaTarget::operator();
+#endif
