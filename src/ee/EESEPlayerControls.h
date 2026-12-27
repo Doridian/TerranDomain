@@ -97,7 +97,8 @@ ASSERT_SIZE(EESEEDisplayEpoch, 0xc);
 // The end's list has only the epochs from the start's on
 class EESEEChangeStartEpoch : public UIEvent {
 public:
-    EESEEChangeStartEpoch(UIComboBox *endEpoch) { mEndEpoch = endEpoch; }
+    EESEEChangeStartEpoch(UIComboBox *endEpoch) : mEndEpoch(endEpoch) {}
+    virtual ~EESEEChangeStartEpoch() {}
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 

@@ -1,4 +1,3 @@
-#define DINKUM_VECTOR_DEFAULT
 #include "UIFileComboBox.h"
 
 #include "ErrorSystem.h"

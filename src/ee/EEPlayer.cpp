@@ -2269,7 +2269,7 @@ void EEPlayer::FUN_0055bbe0(U32 unitClass)
     mUnknowna2c = unitClass;
 }
 
-void EEPlayer::FUN_0055bbed(bool isSharing, bool)
+void EEPlayer::FUN_0055bbed(bool isSharing, RTSMap *)
 {
     if (mUnknownb3f != isSharing) {
         EEUnit *unit;

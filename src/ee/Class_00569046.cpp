@@ -10,6 +10,7 @@
 #include "../lle/UIESliderChange.h"
 #include "../lle/UIForm.h"
 #include "../lle/UILBString.h"
+#include "../lle/UIManager.h"
 #include "../lle/UISlider.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
@@ -28,10 +29,11 @@
 
 #include <set>
 
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
 const U32 kEpochStrings = 0x75c1;               // the names of the epochs
-const U32 kEpochCount = 14;
 
 Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 player, UIForm *form, bool isWorld)
 {
@@ -45,11 +47,11 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
 
     location.SetY(y);
     if (!isWorld) {
-        if (player == 1) {
-            gResource->GetString(0x5048, name);
-        } else {
+        if (player != 1) {
             gResource->GetString(0x502b, string);
             sprintf(name, "%s %d", (const char *)string, player);
+        } else {
+            gResource->GetString(0x5048, name);
         }
         location.SetX(5.0f);
         mLabel = new UITextLabel(name, font, 0x13d, GERectangle(location, 100, 24), form, kLabelSingleLine, index, 0);
@@ -60,6 +62,7 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
         text->SetIsTransparent(true);
         form->AddControl(mLabel, kPlayersGroup);
         index++;
+        id++;
     } else {
         mLabel = NULL;
     }
@@ -74,8 +77,8 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
         text->SetFgColor(TEXT_COLOR);
         text->SetIsTransparent(true);
         form->AddControl(mResources[i], kPlayersGroup);
-        id++;
         index++;
+        id++;
     }
 
     epochs.resize(kEpochCount);
@@ -90,10 +93,10 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
     text->SetFgColor(TEXT_COLOR);
     text->SetIsTransparent(true);
     mEndEpoch->SetListBoxSelectedBgColor(GEColor(0.0f, 0.0f, 1.0f));
-    mEndEpoch->SetCurrentSelection(isWorld ? kEpochCount - 1 : 0);
+    mEndEpoch->SetCurrentSelection(isWorld == true ? kEpochCount - 1 : 0);
     form->AddControl(mEndEpoch, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(440.0f);
     mStartEpoch = new UIComboBox(id, 1, epochs, font, GERectangle(location, 175, 20), 400, form, index, 0, 2);
@@ -108,8 +111,8 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
     mStartEpoch->SetTriggerEvent(kTriggerSelectionChanged, event);
     event->Dereference();
     form->AddControl(mStartEpoch, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(325.0f);
     mCivilization = new UIComboBox(id, 1, std::vector<UWideString>(), font, GERectangle(location, 175, 20), 400, form, index, 0, 2);
@@ -120,8 +123,8 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
     text->SetIsTransparent(true);
     mCivilization->SetListBoxSelectedBgColor(GEColor(0.0f, 0.0f, 1.0f));
     form->AddControl(mCivilization, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     if (!isWorld) {
         location.SetX(145.0f);
@@ -131,26 +134,26 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
         text->SetIsTransparent(true);
         mName->SetBgOpacity(0.5f);
         form->AddControl(mName, kPlayersGroup);
-        id++;
         index++;
+        id++;
 
         location.SetX(110.0f);
         mColor = new EEUIBColor(player, id, location, form, index);
         form->AddControl(mColor, kPlayersGroup);
-        id++;
         index++;
+        id++;
 
         location.SetX(519.0f);
         mComputerOnly = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
         form->AddControl(mComputerOnly, kPlayersGroup);
-        id++;
         index++;
+        id++;
 
         location.SetX(574.0f);
         mSharesSight = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
         form->AddControl(mSharesSight, kPlayersGroup);
-        id++;
         index++;
+        id++;
     } else {
         mName = NULL;
         mColor = NULL;
@@ -161,70 +164,69 @@ Class_00569046::Class_00569046(U32 &id, float y, GEFont *font, U32 &index, U32 p
     location.SetX(182.0f);
     mPlays = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mPlays, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(232.0f);
     mPaysOnePercent = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mPaysOnePercent, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(282.0f);
     mAttacks = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mAttacks, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(332.0f);
     mDefends = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mDefends, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(382.0f);
     mBuildsAndRepairs = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mBuildsAndRepairs, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(432.0f);
     mExplores = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mExplores, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(482.0f);
     mIgnoresHumansLevel = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mIgnoresHumansLevel, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(532.0f);
     mGathers = new UICheckBox(id, UWideString(""), font, GERectangle(location, 20, 20), form, index, 0, false);
     form->AddControl(mGathers, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(570.0f);
     mCitizenShare = new UISlider(id, GERectangle(location, 116, 20), kSliderHorizontal, form, index, 2);
-    mCitizenShare->SetPageSize(1);
     mCitizenShare->SetRange(0, 100);
-    mCitizenShare->SetCurrentRangeValue(0);
+    mCitizenShare->SetPageSize(1);
     form->AddControl(mCitizenShare, kPlayersGroup);
-    id++;
     index++;
+    id++;
 
     location.SetX(mCitizenShare->GetRectangle().GetRight() + 5.0f);
-    mCitizenShareLabel = new UITextLabel(UWideString("0"), font, id, GERectangle(location, 50, font->GetHeight()), form,
+    mCitizenShareLabel = new UITextLabel(UWideString(""), font, id, GERectangle(location, 50, 20), form,
         kLabelSingleLine, index, 0);
-    mCitizenShareLabel->SetBgOpacity(0.5f);
     text = mCitizenShareLabel->GetGEText();
     text->SetFgColor(TEXT_COLOR);
     text->SetIsTransparent(true);
+    mCitizenShareLabel->SetBgOpacity(0.5f);
     form->AddControl(mCitizenShareLabel, kPlayersGroup);
-    id++;
     index++;
+    id++;
     event = new UIESliderChange(mCitizenShareLabel, 1.0f, 0);
     mCitizenShare->SetTriggerEvent(kTriggerRangeChanged, event);
     event->Dereference();
@@ -257,30 +259,34 @@ Class_00569046::~Class_00569046()
 
 void Class_00569046::FUN_0056a144(const Class_00569046 *other)
 {
-    S32 selection;
-    S32 end;
-
     if (other->mColor != NULL && mColor != NULL && mColor->GetDisplayMode() == kDisplayShown)
         mColor->FUN_0063e222(other->mColor->GetColor());
-    S32 start = mStartEpoch->GetSelection();
-    selection = other->mStartEpoch->GetSelection();
-    if (selection != -1 && mStartEpoch->GetDisplayMode() == kDisplayShown)
+    U32 start;
+    U32 selection;
+    U32 end;
+
+    mStartEpoch->GetCurrentSelection(start);
+    if (other->mStartEpoch->GetCurrentSelection(selection) == 0 && mStartEpoch->GetDisplayMode() == kDisplayShown)
         mStartEpoch->SetCurrentSelection(selection);
-    end = other->mEndEpoch->GetSelection();
-    if (end != -1 && mEndEpoch->GetDisplayMode() == kDisplayShown)
+    if (other->mEndEpoch->GetCurrentSelection(end) == 0 && mEndEpoch->GetDisplayMode() == kDisplayShown)
         mEndEpoch->SetCurrentSelection(end - start + selection);
-    selection = other->mCivilization->GetSelection();
-    if (selection != -1 && mCivilization->GetDisplayMode() == kDisplayShown)
-        mCivilization->SetCurrentSelection(selection);
-    if (other->mName != NULL && mName != NULL)
-        mName->SetText(UWideString(other->mName->GetText(0)));
+    if (other->mCivilization->GetCurrentSelection(end) == 0 && mCivilization->GetDisplayMode() == kDisplayShown)
+        mCivilization->SetCurrentSelection(end);
+    if (other->mName != NULL && mName != NULL) {
+        UWideString text(other->mName->GetText(0));
+
+        mName->SetText(text);
+    }
     if (other->mComputerOnly != NULL && mComputerOnly != NULL && mComputerOnly->GetDisplayMode() == kDisplayShown)
         mComputerOnly->SetChecked(other->mComputerOnly->GetIsChecked());
     if (other->mSharesSight != NULL && mSharesSight != NULL && mSharesSight->GetDisplayMode() == kDisplayShown)
         mSharesSight->SetChecked(other->mSharesSight->GetIsChecked());
     for (U32 i = 0; i < 5; i++) {
-        if (mResources[i]->GetDisplayMode() == kDisplayShown)
-            mResources[i]->SetText(UWideString(other->mResources[i]->GetText(0)));
+        if (mResources[i]->GetDisplayMode() == kDisplayShown) {
+            UWideString text(other->mResources[i]->GetText(0));
+
+            mResources[i]->SetText(text);
+        }
     }
     if (mPlays->GetDisplayMode() == kDisplayShown)
         mPlays->SetChecked(other->mPlays->GetIsChecked());
@@ -391,13 +397,13 @@ void Class_00569046::FUN_0056a4db()
 
 void Class_00569046::FUN_0056a5b1(U32 player)
 {
+    EEPlayer *shown = EEWorld::DAT_00918300.GetPlayer(player);
     S32 start = mStartEpoch->GetSelection();
-    S32 end = mEndEpoch->GetSelection();
-    EETechTree *techTree = EEWorld::DAT_00918300.GetPlayer(player)->mTechTree;
+    S32 end = mEndEpoch->GetSelection() + start;
 
-    if (start != techTree->GetCurrentEpoch())
-        mStartEpoch->GetForm()->GetManager()->GetScenarioEditor()->GetPlayerScreen()->FUN_00566417(player, true);
-    techTree->FUN_005bc8f6(start, start + end);
+    if (start != shown->mTechTree->GetCurrentEpoch())
+        ((EEUIFScenarioEditor *)mColor->GetForm())->FUN_00589864()->FUN_00566417(player, true);
+    shown->mTechTree->FUN_005bc8f6(start, end);
 }
 
 void Class_00569046::FUN_0056a60b(U32 player)
@@ -412,22 +418,23 @@ void Class_00569046::FUN_0056a60b(U32 player)
     UWideString text;
     U32 i;
 
+    SPEND16(epochs), SPEND16(epochs), SPEND16(epochs), SPEND16(epochs), SPEND16(epochs), SPEND4(epochs), SPEND4(epochs), SPEND4(epochs);
     mCivilization->DeleteAllEntries();
     gResource->GetString(0x32c9, string);
     mCivilization->AppendLine(string);
-    for (i = 0; i < DAT_00913bd8.GetCount(); i++) {
-        DbPremadeCivRow row = DAT_00913bd8.mCivilizations[i];
+    for (i = 0; i < DAT_00913bd8.FUN_0056b36e(); i++) {
+        DbPremadeCivRow row = DAT_00913bd8.GetCivilization(i);
 
         gResource->GetString(row.nameString, string);
         mCivilization->AppendLine(string);
     }
-    DAT_00919790->ListFiles("*" + DAT_00919e50, files);
+    DAT_00919790->ListFiles(UString("*") + DAT_00919e50, files);
     for (file = files.begin(); file != files.end(); ++file)
         mCivilization->AppendLine(UWideString((*file).GetIndexedSubstring(0, (*file).GetLength() - 5)));
     mCivilization->SetCurrentSelection(0);
     if (player > 0) {
         for (i = 0; i < 5; i++) {
-            sprintf(text, "%d", shown->mResources[i + 2]);
+            sprintf(text, "%u", shown->mResources[i + 2]);
             mResources[i]->SetText(text);
         }
         options = EEWorld::DAT_00918300.mOptions.mPlayers[player - 1];
@@ -441,30 +448,35 @@ void Class_00569046::FUN_0056a60b(U32 player)
         }
         mEndEpoch->DeleteAllEntries();
         mEndEpoch->AppendStringArray(epochs);
-        mEndEpoch->SetCurrentSelection(shown->mTechTree->GetCurrentEpoch() <= shown->mTechTree->GetEndEpoch()
-            ? shown->mTechTree->GetEndEpoch() - shown->mTechTree->GetCurrentEpoch() : 0);
+        if (shown->mTechTree->GetCurrentEpoch() <= shown->mTechTree->GetEndEpoch())
+            mEndEpoch->SetCurrentSelection(shown->mTechTree->GetEndEpoch() - shown->mTechTree->GetCurrentEpoch());
+        else
+            mEndEpoch->SetCurrentSelection(0);
         mName->SetText(shown->mName);
         if (shown->mUnknown7ac.GetLength() > 0) {
-            for (i = 0; i < DAT_00913bd8.GetCount(); i++) {
-                DbPremadeCivRow row = DAT_00913bd8.mCivilizations.begin()[i];
+            SPEND16(epochs);
+            for (i = 0; i < DAT_00913bd8.FUN_0056b36e(); i++) {
+                DbPremadeCivRow row = DAT_00913bd8.mCivilizations[i];
 
                 if (UString(row.name) == shown->mUnknown7ac)
                     break;
             }
-            if (i != DAT_00913bd8.GetCount()) {
+            if (i != DAT_00913bd8.FUN_0056b36e()) {
                 mCivilization->SetCurrentSelection(i + 1);
             } else {
-                for (; i < mCivilization->GetListBox()->GetLineCount(); i++) {
-                    string = *mCivilization->GetListBox()->GetLines().begin()[i];
-                    if (string == (const char *)shown->mUnknown7ac)
+                for (;; i++) {
+                    if (i < mCivilization->GetListBox()->GetLineCount()) {
+                        string = mCivilization->GetListBox()->GetDataArray().begin()[i];
+                        if (string == (const char *)shown->mUnknown7ac) {
+                            mCivilization->SetCurrentSelection(i);
+                            break;
+                        }
+                    } else {
+                        mCivilization->SetCurrentSelection(0);
+                        gResource->GetString(0x7700, string);
+                        const_cast<UITextLabel *>(mCivilization->GetTextLabel())->SetText(string);
                         break;
-                }
-                if (i < mCivilization->GetListBox()->GetLineCount()) {
-                    mCivilization->SetCurrentSelection(i);
-                } else {
-                    mCivilization->SetCurrentSelection(0);
-                    gResource->GetString(0x7700, string);
-                    mCivilization->GetTextLabel()->SetText(string, true);
+                    }
                 }
             }
         } else {
@@ -493,34 +505,43 @@ void Class_00569046::FUN_0056ab3f(U32 player)
     EEPlayer *shown = EEWorld::DAT_00918300.GetPlayer(player);
     bool isChanged = false;
 
+    SPEND16(DAT_00913bd8.mCivilizations), SPEND4(DAT_00913bd8.mCivilizations), SPEND4(DAT_00913bd8.mCivilizations);
+
     for (U32 i = 0; i < 5; i++)
         shown->mResources[i + 2] = mResources[i]->GetTextAsInt(0);
-    if (shown->GetColor() != FUN_00526b85(mColor->GetColor()))
-        mColor->GetForm()->GetManager()->GetScenarioEditor()->GetPlayerScreen()->SetHasNewColor();
-    shown->FUN_00526b3a(FUN_00526b85(mColor->GetColor()));
+    if (shown->mColor != EEColorTable::FUN_00526b85(mColor->GetColor()))
+        ((EEUIFScenarioEditor *)mColor->GetForm())->GetPlayerScreen()->SetHasNewColor();
+    shown->FUN_00526b3a(EEColorTable::FUN_00526b85(mColor->GetColor()));
     if (player > 0)
         options = EEWorld::DAT_00918300.mOptions.mPlayers[player - 1];
     options.mColor = mColor->GetColor();
     options.mField_36 = mComputerOnly->GetIsChecked();
     if (player > 0)
         EEWorld::DAT_00918300.mOptions.mPlayers[player - 1] = options;
-    shown->mName = UWideString(mName->GetLine(0));
+    {
+        UWideString text(mName->GetLine(0));
+
+        shown->mName = text;
+    }
     shown->FUN_0055bbed(mSharesSight->GetIsChecked(), EEWorld::DAT_00918300.mMap);
 
+    SPEND16(DAT_00913bd8.mCivilizations), SPEND16(DAT_00913bd8.mCivilizations), SPEND16(DAT_00913bd8.mCivilizations);
     U32 selection = mCivilization->GetSelection();
 
     gResource->GetString(0x7700, none);
-    if (selection > 0 && selection <= DAT_00913bd8.mCivilizations.size()) {
-        DbPremadeCivRow row = DAT_00913bd8.mCivilizations[selection - 1];
+    if (selection > 0 && selection <= DAT_00913bd8.GetCount()) {
+        DbPremadeCivRow row = DAT_00913bd8.GetCivilization(selection - 1);
 
         civilization = row.name;
     } else {
-        civilization = UString(mCivilization->GetListBox()->GetLines()[selection]);
+        civilization = UString(mCivilization->GetListBox()->GetData(selection));
     }
     if (selection == 0) {
-        if (shown->mUnknown7ac.GetLength() > 0 && mCivilization->GetTextLabel()->GetLines()[0] != none) {
-            shown->mUnknown468.mUnknown0.clear();
-            shown->mUnknown468.mUnknown34 = shown->mUnknown468.mUnknown38;
+        if (shown->mUnknown7ac.GetLength() > 0 && mCivilization->GetTextLabel()->GetText(0) != none) {
+            Class_0052198c &bonuses = shown->mUnknown468;
+
+            bonuses.mUnknown0.clear();
+            bonuses.mUnknown34 = bonuses.mUnknown38;
             isChanged = true;
             shown->mUnknown7ac = UString("");
         }
@@ -541,5 +562,11 @@ void Class_00569046::FUN_0056ab3f(U32 player)
         shown->mComputerPlayer->FUN_0043f42e(mCitizenShare->GetCurrentRangeValue() * 0.01f);
     }
     if (isChanged == true)
-        mGathers->GetForm()->GetManager()->GetScenarioEditor()->GetPlayerScreen()->FUN_00566417(shown->mNumber, false);
+        ((EEUIFScenarioEditor *)mGathers->GetForm())->FUN_00589864()->FUN_00566417(shown->GetPlayerNumber(), false);
+}
+
+// inline in the original, but it calls it
+U32 EECivilizationManager::FUN_0056b36e() const
+{
+    return mCivilizations.size();
 }

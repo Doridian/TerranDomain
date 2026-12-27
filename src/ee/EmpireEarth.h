@@ -129,6 +129,8 @@ extern GEWindow *DAT_009197a4;                 // the game's window
 extern bool DAT_00919464;                      // the text is written with an input method (IME)
 extern UString DAT_009196f8;                   // a campaign's extension
 extern UString DAT_00919718;                   // a scenario's extension
+extern FSPath *DAT_00919790;                   // where the players' civilizations are
+extern UString DAT_00919e50;                   // and their extension
 extern UString DAT_00919374;                   // the last game that was saved or loaded, without its extension
 extern UString DAT_00919384;                   // and the last scenario
 extern UWideString DAT_00919748;               // set at the program's start; the loading form can show it

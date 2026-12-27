@@ -297,7 +297,7 @@ public:
     void FUN_0055b8cf(S32 value);
     // what another is to it; its units and what it sees only change with a map
     void FUN_0055b8e1(EEPlayer *player, U32 isEnemy, RTSMap *map);
-    void FUN_0055bbed(bool isSharing, bool);                        // whether its allies see what it sees
+    void FUN_0055bbed(bool isSharing, RTSMap *);                        // whether its allies see what it sees
     void FUN_0055bcea(U32 state);                                   // mUnknowna30, and tells the others
     void FUN_0055bc4e();                                            // the terrain shows what it sees
     void FUN_0055c02a(EEComplexUnit *unit);
