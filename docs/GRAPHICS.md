@@ -285,13 +285,15 @@ cut off where the interface begins.
 runs each once per tick (`004fc94e`), and each says whether the camera sees it (its virtual `004f8512`).
 
 - A *flat* effect is a number of pictures, each a square with a place, a size, a turn, a colour, an
-  opacity and a frame. All frames of all flat effects are on one texture (`004f83a7`). Where they are comes from the model of its unit: one at each point of the model
-  that is named for that kind of effect, or one at the unit.
-- The pictures go into two batches of up to 512 (`004f9569`, `004f9658`), drawn when a batch is full and
-  after each list. One adds to the picture (one, one), without fog: each colour is made darker by the
-  share of the fog at its depth instead. The other is blended by its alpha, with fog. At the end of a list the blended
-  ones come first. Both test the depth and don't write it, show both sides, take the
-  points' colours as they are, and the alpha test's reference is the lowest of the pictures in them.
+  opacity and a frame. All frames of all flat effects are on one texture (`004f842f`). Where they
+  are comes from the model of its unit: one at each point of the model that is named for that kind
+  of effect, or one at the unit.
+- The pictures go into two batches of up to 512 (`004f9569`, `004f9658`), drawn when a batch is full
+  and after each list. One adds to the picture (one, one), without fog: each colour is made darker
+  by the share of the fog at its depth instead. The other is blended by its alpha, with fog. At the
+  end of a list the blended ones come first. Both test the depth and don't write it, show both
+  sides, take the points' colours as they are, and the alpha test's reference is the lowest of the
+  pictures in them.
 - A *solid* effect has a matrix, and a model of its own class's.
 - An effect belongs to a tile, and is seen when the player sees that. One that is on his side only
   (`mIsForPlayer`), such as his marks, no other player sees.
