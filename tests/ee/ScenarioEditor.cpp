@@ -1,5 +1,6 @@
 // The scenario editor: the control that paints the ground, with stand-ins for the ground itself, the
-// action and the brush that write down what they're told; and a new map, by an elevation map or flat.
+// action and the brush that write down what they're told; a new map, by an elevation map or flat; the
+// form's keys; and the list of the files.
 #include "../difftest/Difftest.h"
 
 #include "Watch.h"
@@ -7,7 +8,11 @@
 
 #define private public
 #define protected public
+#include "../../src/lle/FSPath.h"
 #include "../../src/lle/FileSystem.h"
+#include "../../src/lle/ISEntity.h"
+#include "../../src/lle/ISKeyboard.h"
+#include "../../src/lle/InputSystem.h"
 #include "../../src/lle/UIComboBox.h"
 #include "../../src/ee/Class_005900bb.h"
 #include "../../src/ee/EEAScroll.h"
@@ -17,9 +22,12 @@
 #include "../../src/ee/EEMiniMap.h"
 #include "../../src/ee/EEMouse.h"
 #include "../../src/ee/EERenderObject.h"
+#include "../../src/ee/EEROTerrain.h"
 #include "../../src/ee/EESEACreateBlankMap.h"
 #include "../../src/ee/EESEAPaint.h"
 #include "../../src/ee/EESEAPaintTerrain.h"
+#include "../../src/ee/EESEPlayerScreen.h"
+#include "../../src/ee/EEUIFileComboBox.h"
 #include "../../src/ee/EEUIFScenarioEditor.h"
 #include "../../src/ee/EEUIFSEPaintElevation.h"
 #include "../../src/ee/EEUIManager.h"
@@ -366,5 +374,169 @@ DIFFTEST(EditorBlankMapDone, "EESEACreateBlankMap::FUN_0040164c")
         action->mTerrain = t.Random(0, kTerrains - 1);
         (*terrains)[action->mTerrain]->mField_a4 = t.Random(-1, 2);
         (action->*make)();
+    }
+}
+
+// The form's keys. Few are down at a time, and asking for one is written down with its code
+const S32 kKeys = 256;
+
+static U32 sKeyEntities[kKeys];             // no more than their virtual functions
+static bool sKeysPressed[kKeys];
+static bool sKeysHeld[kKeys];
+
+static S32 __fastcall EntityOfKey(void *, void *, U32 key, void *&entity)
+{
+    sTest->Put(key);
+    entity = &sKeyEntities[key % kKeys];
+    return 0;
+}
+
+static bool __fastcall KeyJustPressed(U32 *entity, void *)
+{
+    sTest->Put("pressed");
+    sTest->Put((S32)(entity - sKeyEntities));
+    return sKeysPressed[entity - sKeyEntities];
+}
+
+static S32 __fastcall KeyValue(U32 *entity, void *)
+{
+    sTest->Put("value");
+    sTest->Put((S32)(entity - sKeyEntities));
+    return sKeysHeld[entity - sKeyEntities] ? sTest->Random(1, 200) : 0;
+}
+
+static U32 sFormButton;
+
+static UIControl *__fastcall ButtonOfForm(UIForm *, void *, U32 id)
+{
+    sTest->Put(id);
+    return sTest->OneIn(4) ? NULL : (UIControl *)&sFormButton;
+}
+
+static U32 sFormGroups[EEUIFScenarioEditor::kPageCount];
+
+static void __fastcall KeysOfGroup(U32 *group, void *)
+{
+    sTest->Put("the group's keys");
+    sTest->Put((S32)(group - sFormGroups));
+}
+
+static UIComboBox *sPlayersBox;
+
+static void __fastcall ChoosePlayer(UIComboBox *box, void *, U32 index)
+{
+    sTest->Put(box == sPlayersBox);
+    sTest->Put(index);
+}
+
+static U32 __fastcall CountPlayers(U32 *group, void *)
+{
+    sTest->Put("players");
+    sTest->Put((S32)(group - sFormGroups));
+    return sTest->Random(0, 16);
+}
+
+DIFFTEST(EditorKeys, "EEUIFScenarioEditor::UpdateKeyboard")
+{
+    static const S32 kUsed[] = { 0x27, 0x35, 0x14, 2, 3, 4, 5, 6, 7, 8, 9 };
+    static Made<EEUIFScenarioEditor> form;
+    static Made<UIComboBox> players;
+    static Made<ISKeyboard> keyboard;
+    static U32 ground;
+    static Virtuals entity, keys, group, others;
+    std::vector<EEUIFSEMainGroup *> all;
+    S32 (EEUIFScenarioEditor::*update)();
+    S32 i;
+
+    sTest = &t;
+    t.Function(update);
+    entity.Fill(Watch("another of a key", ":v"));
+    entity.Set(3, KeyValue);
+    entity.Set(7, KeyJustPressed);
+    for (i = 0; i < kKeys; i++)
+        entity.Give(&sKeyEntities[i]);
+    keys.Fill(EntityOfKey);
+    keys.Give((U32 *)(ISKeyboard *)keyboard);
+    gISKeyboard = keyboard;
+    group.Fill(Watch("a group's", ":v"));
+    group.Set(0x28 / 4, KeysOfGroup);
+    for (i = 0; i < EEUIFScenarioEditor::kPageCount; i++) {
+        group.Give(&sFormGroups[i]);
+        all.push_back((EEUIFSEMainGroup *)&sFormGroups[i]);
+    }
+    new (&form->mGroups) std::vector<EEUIFSEMainGroup *>(all);
+    form->mPlayers = players;
+    DAT_00943314 = (RTSRenderObject *)&ground;
+    WatchEngine("?GetControlById@UIForm@@QAEPAVUIControl@@K@Z", ButtonOfForm);
+    WatchEngine("?FireTriggerEvent@UIControl@@QAEXK@Z", Watch("fire", "i:v"));
+    sPlayersBox = players;
+    WatchEngine("?SetCurrentSelection@UIComboBox@@QAEXK@Z", ChoosePlayer);
+    WatchEngine("?UpdateKeyboard@UIForm@@UAEJXZ", Watch("the form's own", ":r"));
+    Watch(t, "EEROTerrain::FUN_005089c2", "b:v");
+    Replace(t, "EESEPlayerScreen::FUN_005660de", CountPlayers);
+    while (t.Case(3000)) {
+        memset(sKeysPressed, 0, sizeof(sKeysPressed));
+        for (i = t.Random(0, 2); i > 0; i--)
+            sKeysPressed[kUsed[t.Random(0, sizeof(kUsed) / sizeof(kUsed[0]) - 1)]] = true;
+        for (i = 0; i < kKeys; i++)
+            sKeysHeld[i] = t.OneIn(2);
+        form->mIsWaiting = t.OneIn(10);
+        form->mKeyboardCaptured = t.OneIn(5) ? (UIControl *)&sFormButton : NULL;
+        form->mPage = t.Random(0, EEUIFScenarioEditor::kPageCount - 1);
+        players->mDisplayMode = t.OneIn(4) ? kDisplayHidden : kDisplayShown;
+        t.Put((U32)form->mPage);
+        t.Put((form->*update)());
+    }
+}
+
+// the names of a directory's files, each without its ending
+static S32 __fastcall TextOfLanguage(void *, void *, S32 id, UWideString &text)
+{
+    sTest->Put(id);
+    text = "none of them";
+    return 0;
+}
+
+static void __fastcall NoteLine(void *, void *, UWideString &line)
+{
+    sTest->Put("line");
+    sTest->Put(line.GetLength());
+    sTest->Put((const char *)line);
+}
+
+DIFFTEST(EditorFileList, "EEUIFileComboBox::FUN_0064c023")
+{
+    static Made<EEUIFileComboBox> box;
+    static U32 strings;
+    void (EEUIFileComboBox::*fill)();
+    char directory[MAX_PATH];
+    S32 i;
+
+    sTest = &t;
+    t.Function(fill);
+    strcpy(directory, t.EmptyDirectory());
+    new (&box->mPattern) UString("*.scn");
+    box->mPath = new FSPath;
+    box->mPath->AddDirectory(FSFileSpec(UString(directory)), true);
+    gResource = (UResourceFile *)&strings;
+    WatchEngine("?DeleteAllEntries@UIComboBox@@QAEXXZ", Watch("empty", ":v"));
+    WatchEngine("?AppendLine@UIComboBox@@QAEXAAVUWideString@@@Z", NoteLine);
+    WatchEngine("?GetString@UResourceFile@@QAEJJAAVUWideString@@@Z", TextOfLanguage);
+    WatchEngine("?SetCurrentSelection@UIComboBox@@QAEXK@Z", Watch("choose", "i:v"));
+    // the first finds none, and each other one or two more
+    while (t.Case(12)) {
+        (box->*fill)();
+        for (i = t.Random(1, 2); i > 0; i--) {
+            char path[MAX_PATH + 24];
+            char *end = path + sprintf(path, "%s", directory);
+            S32 length = t.Random(1, 15);
+            FILE *file;
+
+            while (length-- > 0)
+                *end++ = (char)t.Random('a', 'e');
+            strcpy(end, t.OneIn(4) ? ".sav" : ".scn");
+            file = fopen(path, "wb");
+            fclose(file);
+        }
     }
 }

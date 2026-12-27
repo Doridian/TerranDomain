@@ -196,6 +196,7 @@
 004997ee	EECPWallManager::FUN_004997ee	emulated	this is in edi in the original, in esi in ours
 00499e20	EECPWallManager::FUN_00499e20	emulated	the vectors' small functions are inline in other places than in the original
 0049a2ac	std::vector<WallLine, std::allocator<WallLine> >::vector<WallLine, std::allocator<WallLine> >	emulated	the original calls Ucopy, ours has it inline. It comes and goes with what the headers declare: nothing in the function has changed
+0058f997	EEUIFScenarioEditor::UpdateKeyboard	tested	registers: the original keeps the event of the buttons in one and the form on the stack, ours the form; otherwise the same instructions
 005b1826	EESMEffect::FUN_005b1826	read	which of two locals has which place on the stack. It comes and goes with what the headers declare: nothing in the function has changed
 0046e817	EECPCivilizationManager::FUN_0046e817	emulated	four bytes more of stack, and the temporaries elsewhere in it; otherwise the same instructions
 0046fd28	EECPCombatManager::FUN_0046fd28	tested	registers: the original divides the unit's tile x first and keeps y in ebx, ours the other way around; the original copies the new pair once more; otherwise the same calls
@@ -663,6 +664,7 @@
 0063a57f	FUN_00488b73<IsNearPlace>	emulated	stack slots, as in 00488b73. Run by the test of 00635f39
 0064198c	EEUICCommandUnits::MouseMove	tested	a register is cleared one instruction earlier than in the original
 00643274	EEUICSelectUnits::DrawPolygons	tested	the last two points' constructor is inline in ours, and called in the original
+0064c023	EEUIFileComboBox::FUN_0064c023	tested	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
 0064c561	Class_0064c3a1::FUN_0064c561	tested	the order of the blocks: the own player comes after the others in ours; and the import is kept in a register
 0064dd8d	EEUIFMainGame::FUN_0064dd8d	tested	whether the last line is free is compared with true once more in the original
 0064e197	EEUIFMainGame::CopyData	tested	a zero and the player are kept in registers in ours, two stack slots, and the order of two instructions; GetLine is inline
@@ -777,12 +779,10 @@
 0058bd25	EESEUnit::FUN_0058bd25	emulated	the rectangle's numbers are stored in another order
 0058c025	EESEUnit::FUN_0058c025	emulated	the class in the list is read inline, with a call in the original
 0058ca8c	EEUIESaveScenarioTriggersOnly::ProcessEvent	emulated	the same instructions with other registers: the scenario manager is in another one, and in the loop over the areas, too
-0058f997	EEUIFScenarioEditor::UpdateKeyboard	read	registers: the original keeps the event of the buttons in one and the form on the stack, ours the form; otherwise the same instructions. The emulator cannot compare it: the keyboard's GetEntity leaves the entity on the stack unset there. Played: 18535 calls, the keys do the same
 00591225	EEUIFSEMainButton::EEUIFSEMainButton	emulated	32.0 is loaded once for the two divisions, for each in the original
 005916ad	UIRBMap::Check	emulated	two loads before the shared end of two cases, the other way round
 0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots
 0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
-0064c023	EEUIFileComboBox::FUN_0064c023	emulated	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
 0064c10e	EEUIFileComboBox::FUN_0064c10e	emulated	the original has the index in ebx and calls GetLineCount through the import table, ours has that in a register and the index on the stack
 0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions
 0059acd1	EESEUITerrainTypeLB::DrawPolygons	emulated	the screen's number has the loop counter's place on the stack
