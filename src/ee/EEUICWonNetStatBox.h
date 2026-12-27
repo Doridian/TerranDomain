@@ -34,7 +34,8 @@ public:
 
     virtual S32 CopyData();
     virtual S32 DrawText();
-    virtual void FUN_006485c0();                // fills it with a made-up player, for a test: nothing calls it
+    // fills it with a made-up player, for a test. The form calls it as it opens (EEUIEWNSOpen)
+    virtual void FUN_006485c0();
 
 private:
     GEText *mText;                              // 134 (our name)

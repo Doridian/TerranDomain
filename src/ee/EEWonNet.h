@@ -5,7 +5,15 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "../lle/UIListBox.h"
 #include "../lle/UWideString.h"
+#include "EEUICWonNetGamesBox.h"
+#include "EEUICWonNetRoomsBox.h"
+#include "WONAPI.h"
+
+#include <list>
+
+class UITextLabel;
 
 // What the lobby tells of a game: 004c7e69 writes it, 004c7f8d reads it (docs/NETWORK.md). Our names, by what 004c6b0c
 // puts in
@@ -43,9 +51,35 @@ public:
     void FUN_004ca114();
     void FUN_005248d4();                        // does nothing
 
-    unsigned char mUnknown4[0x182];
+    // what the forms of the lobby call (EEUIEWonNetEvents.cpp)
+    void FUN_004c5b24();                        // the form of the rooms opens
+    void FUN_004c60b0(const std::wstring &name, WONAPI::Class_006aca30 address);        // connects to a server
+    void FUN_004c6e58(const char *name, const char *password);      // makes a game; NULL: without a password
+    // makes an account
+    void FUN_004c7a9b(const UWideString &name, const UWideString &password, const UWideString &unknown20,
+                      const UWideString &mail, bool unknown30);
+    void FUN_004c8091(const char *name, const char *password);      // joins a game
+    void FUN_004c881c(const char *name, const char *password);      // goes to a room
+    void FUN_004c8ccf();                        // shows the games
+    void FUN_004c8f0a(UIListBox<UWideString> *list);                // asks who is there, for the list
+    void FUN_004ca123(const UWideString &password, const UWideString &mail, bool unknown1c);    // changes the account
+    void FUN_004ca2e5();                        // the form for that opens
+    void FUN_004cab2a(const UWideString &text); // says something
+    void FUN_004cb21a(EEUICWonNetRoomsBox *rooms, UITextLabel *label, UITextLabel *players);    // shows the rooms
+
+    unsigned char mUnknown4[0x24];
+    WONAPI::AuthContext *GetAuthContext() const { return mAuthContext; }    // (our name)
+    WONAPI::AuthContext *mAuthContext;          // 28 who is signed in
+    std::list<WONAPI::SmartPtr<WONAPI::DirEntity> > mServers;       // 2c to choose from (our name)
+    unsigned char mUnknown38[0x3c];
+    std::wstring mUnknown74;                    // 74 the room's name
+    unsigned char mUnknown84[0xfc];
+    U16 mUnknown180;                            // 180 the room, or ffff
+    unsigned char mUnknown182[4];
     bool mUnknown186;                           // 186 this machine is behind a firewall, for the host
-    unsigned char mUnknown187[9];
+    unsigned char mUnknown187[5];
+    bool mUnknown18c;                           // 18c the rooms have changed
+    unsigned char mUnknown18d[3];
 };
 
 ASSERT_SIZE(EEWonNet, 0x190);

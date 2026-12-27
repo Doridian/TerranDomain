@@ -17,9 +17,12 @@ class basic_string {
 public:
     typedef size_t size_type;
 
+    explicit basic_string(const Allocator &memory = Allocator()) : mAllocator(memory) { _Tidy(false); }
     basic_string(const C *from, const Allocator &memory = Allocator()) : mAllocator(memory) { _Tidy(false); assign(from, strlen(from)); }
     basic_string(const basic_string &other) : mAllocator(other.mAllocator) { _Tidy(false); assign(other, 0, npos); }
     ~basic_string() { _Tidy(true); }
+
+    basic_string &operator=(const basic_string &other) { return assign(other, 0, npos); }
 
     // inline in the library's class, too (see _Tidy)
     __declspec(dllimport) basic_string &assign(const C *from, size_type count)
@@ -35,6 +38,8 @@ public:
     __declspec(dllimport) basic_string &assign(const basic_string &other, size_type first, size_type count);
 
     const C *c_str() const { return mText == 0 ? _Nullstr() : mText; }
+
+    size_type size() const { return mSize; }
 
     static __declspec(dllimport) const size_type npos;
 
@@ -67,6 +72,7 @@ private:
 };
 
 typedef basic_string<char, char_traits<char>, allocator<char> > string;
+typedef basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> > wstring;
 
 class exception;
 extern __declspec(dllimport) void (*_Raise_handler)(const exception &);

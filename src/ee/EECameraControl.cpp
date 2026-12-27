@@ -420,7 +420,7 @@ void EECameraControl::FUN_0051db3b()
     }
 }
 
-void EECameraControl::FUN_0051db63(const GE2DPoint &angles)
+void EECameraControl::FUN_0051db63(const GE3DPoint &angles)
 {
     GETransformation yaw;
     GETransformation pitch;
@@ -444,7 +444,7 @@ void EECameraControl::FUN_0051db63(const GE2DPoint &angles)
     }
 }
 
-void EECameraControl::FUN_0051dcbe(const GE2DPoint &angles)
+void EECameraControl::FUN_0051dcbe(const GE3DPoint &angles)
 {
     GETransformation yaw;
     GETransformation pitch;

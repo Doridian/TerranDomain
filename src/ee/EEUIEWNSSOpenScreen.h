@@ -1,5 +1,4 @@
-// EEUIEWNSSOpenScreen: the form of WON's search opens (from RTTI). It isn't decompiled yet:
-// this is only what makes one.
+// EEUIEWNSSOpenScreen: the form of WON's search opens (from RTTI). Its code is in EEUIEWonNetEvents.cpp.
 #ifndef EE_EEUIEWNSSOPENSCREEN_H
 #define EE_EEUIEWNSSOPENSCREEN_H
 

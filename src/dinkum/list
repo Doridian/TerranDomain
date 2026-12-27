@@ -33,6 +33,28 @@ public:
     list_node<T> *mNode;
 };
 
+template <class T>
+class list_const_iterator {
+public:
+    list_const_iterator() : mNode(0) {}
+    list_const_iterator(const list_node<T> *node) : mNode(node) {}
+    list_const_iterator(const list_iterator<T> &other) : mNode(other.mNode) {}
+    const T &operator*() const { return mNode->mValue; }
+    const T *operator->() const { return &**this; }
+    list_const_iterator &operator++() { mNode = mNode->mNext; return *this; }
+    list_const_iterator operator++(int) { list_const_iterator before = *this; ++*this; return before; }
+    bool operator==(const list_const_iterator &other) const { return mNode == other.mNode; }
+    bool operator!=(const list_const_iterator &other) const { return !(*this == other); }
+
+    const list_node<T> *mNode;
+};
+
+template <class T>
+inline bidirectional_iterator_tag IteratorCategory(const list_const_iterator<T> &)
+{
+    return bidirectional_iterator_tag();
+}
+
 template <class T, class Allocator = allocator<T> >
 class list {
     typedef list_node<T> Node;
@@ -40,8 +62,13 @@ class list {
 public:
     typedef size_t size_type;
     typedef list_iterator<T> iterator;
+    typedef list_const_iterator<T> const_iterator;
 
     list() : mAllocator(Allocator()), mHead(NewNode()), mSize(0) {}
+    list(const list &other) : mAllocator(other.mAllocator), mHead(NewNode()), mSize(0)
+    {
+        insert(begin(), other.begin(), other.end());
+    }
     ~list()
     {
         erase(begin(), end());
@@ -50,11 +77,47 @@ public:
         mSize = 0;
     }
 
+    list &operator=(const list &other)
+    {
+        if (this != &other)
+            assign(other.begin(), other.end());
+        return *this;
+    }
+
     iterator begin() { return iterator(mHead == 0 ? 0 : mHead->mNext); }
+    const_iterator begin() const { return const_iterator(mHead == 0 ? 0 : mHead->mNext); }
     iterator end() { return iterator(mHead); }
+    const_iterator end() const { return const_iterator(mHead); }
     size_type size() const { return mSize; }
     bool empty() const { return size() == 0; }
     T &front() { return *begin(); }
+    iterator insert(iterator where, const T &value)
+    {
+        Insert(where, value);
+        return --where;
+    }
+    template <class It>
+    void insert(iterator where, It first, It last)
+    {
+        InsertRange(where, first, last, IteratorCategory(first));
+    }
+    template <class It>
+    void InsertRange(iterator where, It first, It last, bidirectional_iterator_tag)
+    {
+        for (; first != last; ++first)
+            insert(where, *first);
+    }
+    template <class It>
+    void assign(It first, It last)
+    {
+        AssignRange(first, last, IteratorCategory(first));
+    }
+    template <class It>
+    void AssignRange(It first, It last, bidirectional_iterator_tag)
+    {
+        erase(begin(), end());
+        insert(begin(), first, last);
+    }
     void push_back(const T &value) { Insert(end(), value); }
     void push_front(const T &value) { Insert(begin(), value); }
     iterator erase(iterator where)
@@ -64,12 +127,17 @@ public:
         where.mNode = node->mNext;
         node->mPrevious->mNext = node->mNext;
         node->mNext->mPrevious = node->mPrevious;
+        Destroy(&node->mValue);
         operator delete(node);
         --mSize;
         return where;
     }
-    // out of line in the original
-    iterator erase(iterator first, iterator last);
+    iterator erase(iterator first, iterator last)
+    {
+        while (first != last)
+            erase(first++);
+        return first;
+    }
     void clear() { erase(begin(), end()); }
 
 private:
@@ -94,17 +162,9 @@ void list<T, Allocator>::Insert(list_iterator<T> where, const T &value)
     Node *next = where.mNode;
     Node *node = NewNode(next, next->mPrevious);
     Grow(1);
-    new ((void *)&node->mValue) T(value);
+    mAllocator.construct(&node->mValue, value);
     next->mPrevious = node;
     node->mPrevious->mNext = node;
-}
-
-template <class T, class Allocator>
-list_iterator<T> list<T, Allocator>::erase(list_iterator<T> first, list_iterator<T> last)
-{
-    while (first != last)
-        erase(first++);
-    return first;
 }
 
 }

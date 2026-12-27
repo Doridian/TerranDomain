@@ -21,7 +21,7 @@
 00409914	func	?DistanceToSquared@?$U2DPoint@J@@QBEJABV1@@Z	the instance that 0040721a calls
 00409931	func	??8?$U2DPoint@J@@QBE_NABV0@@Z	the instance that 00409065 calls
 0040ce59	func	?FindCalamityClass@EECalamityManager@@QAE_NKAAPAVEECalamityClass@@@Z	the instance that 00409c85 calls
-0040d29d	func	??0TileSorter@@QAE@ABU0@@Z	the instance that 00407ba7 calls; the same code as ??0?$U2DPoint@J@@QAE@ABV0@@Z, ??0?$U2DPoint@M@@QAE@ABV0@@Z, ??0TileLineSorter@@QAE@ABU0@@Z, ??4?$U2DPoint@J@@QAEAAV0@ABV0@@Z, ??0ChokePointSorter@@QAE@ABU0@@Z, ??0NearestGateSorter@@QAE@ABU0@@Z, ??0TownContinentSorter@@QAE@ABU0@@Z, ??0?$pair@KJ@std@@QAE@ABU?$pair@HH@1@@Z, ??4?$U2DPoint@M@@QAEAAV0@ABV0@@Z, ??0?$SplashSorter@VEECPASGUMechProphet@@@@QAE@ABV0@@Z, ??0NearestTargetSorter@@QAE@ABV0@@Z, ??0?$SplashSorter@VEECPASGUProphet@@@@QAE@ABV0@@Z, ??0NearestAreaSorter@@QAE@ABU0@@Z, ??0NearestResourceSorter@@QAE@ABU0@@Z, ??0NearestUnitSorter@@QAE@ABU0@@Z, ??0AreaSorter@@QAE@ABU0@@Z, ??0UnitSorter@@QAE@ABU0@@Z, ??0Nearer_004c16c5@@QAE@ABU0@@Z, ??0Nearer_00608d31@@QAE@ABU0@@Z, ??0Farther_0060ba70@@QAE@ABU0@@Z, ??0Nearer_0060f67c@@QAE@ABV?$U2DPoint@J@@@Z, ??0Farther_0044d9fa@@QAE@ABU0@@Z, ??0Nearer_0060f67c@@QAE@ABU0@@Z, ??0Farther_004be721@@QAE@ABU0@@Z, ??0Nearer_004ae039@@QAE@ABU0@@Z, ??0NearestDockSorter@@QAE@ABU0@@Z, ??0TileNearTile@@QAE@ABU0@@Z, which the linker folds
+0040d29d	func	??0TileSorter@@QAE@ABU0@@Z	the instance that 00407ba7 calls; the same code as ??0?$U2DPoint@J@@QAE@ABV0@@Z, ??0?$U2DPoint@M@@QAE@ABV0@@Z, ??0TileLineSorter@@QAE@ABU0@@Z, ??4?$U2DPoint@J@@QAEAAV0@ABV0@@Z, ??0ChokePointSorter@@QAE@ABU0@@Z, ??0NearestGateSorter@@QAE@ABU0@@Z, ??0TownContinentSorter@@QAE@ABU0@@Z, ??0?$pair@KJ@std@@QAE@ABU?$pair@HH@1@@Z, ??4?$U2DPoint@M@@QAEAAV0@ABV0@@Z, ??0?$SplashSorter@VEECPASGUMechProphet@@@@QAE@ABV0@@Z, ??0NearestTargetSorter@@QAE@ABV0@@Z, ??0?$SplashSorter@VEECPASGUProphet@@@@QAE@ABV0@@Z, ??0NearestAreaSorter@@QAE@ABU0@@Z, ??0NearestResourceSorter@@QAE@ABU0@@Z, ??0NearestUnitSorter@@QAE@ABU0@@Z, ??0AreaSorter@@QAE@ABU0@@Z, ??0UnitSorter@@QAE@ABU0@@Z, ??0Nearer_004c16c5@@QAE@ABU0@@Z, ??0Nearer_00608d31@@QAE@ABU0@@Z, ??0Farther_0060ba70@@QAE@ABU0@@Z, ??0Nearer_0060f67c@@QAE@ABV?$U2DPoint@J@@@Z, ??0Farther_0044d9fa@@QAE@ABU0@@Z, ??0Nearer_0060f67c@@QAE@ABU0@@Z, ??0Farther_004be721@@QAE@ABU0@@Z, ??0Nearer_004ae039@@QAE@ABU0@@Z, ??0NearestDockSorter@@QAE@ABU0@@Z, ??0TileNearTile@@QAE@ABU0@@Z, ??0NearestTileSorter@@QAE@ABU0@@Z, which the linker folds
 0040dd91	func	?GetPlayerCount@EETeam@@QBEKXZ	the instance that 0040dd73 calls
 0040f508	func	?Clear@?$UMemoryPool@VEEDoppelganger@@@@QAE_NXZ	the instance that 0040dfa5 calls; the same code as ?Clear@?$UMemoryPool@VEEComplexDoppelganger@@@@QAE_NXZ, which the linker folds
 0040f56c	func	??1?$UMemoryPoolChunk@VEEDoppelganger@@@@QAE@XZ	the instance that 0040f508 calls; the same code as ??1?$UMemoryPoolChunk@VEEComplexDoppelganger@@@@QAE@XZ, which the linker folds
@@ -126,7 +126,11 @@
 004c2500	func	?Construct@std@@YAXPAEABE@Z	the instance that 004c213a calls
 004c52ca	func	??0EEMUpdatePingStat@@QAE@EM@Z	the instance that 004c4c7c calls
 004cba83	func	??1?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE@XZ	the instance that 004cab2a calls
+004cbab6	func	??1?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QAE@XZ	the instance that 004c5924 calls
+004cc26a	func	?NewNode@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@AAEPAU?$list_node@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@2@PAU32@0@Z	the instance that 004c55df calls
 004cd19e	func	?Grow@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@AAEXI@Z	the instance that 00519c8d calls
+004cd229	func	?erase@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QAE?AV?$list_iterator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@2@V32@@Z	the instance that 004cbab6 calls
+004ce6c7	func	?Destroy@std@@YAXPAV?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@Z	the instance that 004cd229 calls
 004d3810	func	??0ModelPointsMap@EEGraphicObject@@QAE@XZ	the instance that 004d2f81 calls
 004d3c2b	func	?Construct@std@@YAXPAU?$pair@$$CBVUString@@K@1@ABU21@@Z	the instance that 0053d764 calls; the same code as ?Construct@std@@YAXPAVESChecksumEntry@@ABV2@@Z, which the linker folds
 004d3cca	func	??0Turret_004d3cca@@QAE@ABVGE3DPoint@@ABVGETransformation@@PAVGEModel@@@Z	the instance that 004d1ad4 calls
@@ -322,6 +326,9 @@
 005d29a3	func	??_GUIStatusBar@@UAEPAXI@Z	the class's vtable (RTTI) or the destructor that it calls, lle's export, says whose it is
 005d5498	func	??4GameReportPlayer@@QAEAAU0@ABU0@@Z	the instance that 005d5419 calls
 005d54e7	func	?ProcessEvent@EEUIEPDCSFormOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
+005db267	func	??D?$list_iterator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@QBEAAV?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@XZ	the instance that 005daef1 calls
+005db26d	func	?begin@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QBE?AV?$list_const_iterator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@2@XZ	the instance that 005daf9d calls
+005db281	func	?assign@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QAEXV?$list_const_iterator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@2@0@Z	the instance that 005daf9d calls
 005dfdc3	func	?Construct@std@@YAXPAV?$U2DRectangle@J@@ABV2@@Z	the instance that 004f0c8b calls; the same code as ?Construct@std@@YAXPAU?$pair@$$CBKVGE3DPoint@@@1@ABU21@@Z, ?Construct@std@@YAXPAUDrawnFlake@EEE3DSnow@@ABU23@@Z, which the linker folds
 005e7b7d	func	?Load@?$U2DPoint@M@@QAEJAAVFSFile@@@Z	the instance that 005e191d calls
 005e7bb1	func	?Save@?$U2DPoint@M@@QBEJAAVFSFile@@@Z	the instance that 005e6c29 calls

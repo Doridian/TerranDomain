@@ -21,16 +21,26 @@ public:
             delete this;
     }
 
+    void Reference() { InterlockedIncrement(&mCount); }         // (our name)
+
     S32 mCount;                                 // 4 (our name)
 };
 
 template <class T> class SmartPtr {
 public:
+    SmartPtr(const SmartPtr &other)
+    {
+        mPointer = other.mPointer;
+        if (mPointer != NULL)
+            mPointer->Reference();
+    }
     ~SmartPtr()
     {
         if (mPointer != NULL)
             mPointer->FUN_0041078b();
     }
+
+    T *operator->() const { return mPointer; }
 
     T *mPointer;                                // 0 (our name)
 };

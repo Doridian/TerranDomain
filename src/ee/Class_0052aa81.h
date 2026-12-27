@@ -141,6 +141,7 @@ public:
     const UWideString &GetPlayerName() const { return mValues.mPlayerName; }
     const UWideString &GetHostGameName() const { return mValues.mHostGameName; }
     const UWideString &GetSierraUserID() const { return mValues.mSierraUserID; }
+    const UWideString &GetSierraGameName() const { return mValues.mSierraGameName; }
     const UString &GetWonNetPassword() const { return mValues.mWonNetPassword; }
     void SetPlayerName(const UWideString &name) { mValues.mPlayerName = name; }
     void SetHostGameName(const UWideString &name) { mValues.mHostGameName = name; }

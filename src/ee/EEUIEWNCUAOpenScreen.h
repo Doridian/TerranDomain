@@ -1,5 +1,4 @@
-// EEUIEWNCUAOpenScreen: the form for a new account of WON's opens (from RTTI). It isn't decompiled yet:
-// this is only what makes one.
+// EEUIEWNCUAOpenScreen: the form for a new account of WON's opens (from RTTI). Its code is in EEUIEWonNetEvents.cpp.
 #ifndef EE_EEUIEWNCUAOPENSCREEN_H
 #define EE_EEUIEWNCUAOPENSCREEN_H
 

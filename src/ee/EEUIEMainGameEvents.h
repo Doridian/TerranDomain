@@ -1,6 +1,6 @@
 // What the keys and the mouse do in a game: the events that the main form ties to them (docs/GAMECODE.md
-// "Hot keys"). From RTTI; "UI Events\EEUIEMainGameEvents.cpp" has the EEUIEMG*. Most aren't decompiled
-// yet: this is what makes one.
+// "Hot keys"). From RTTI; "UI Events\EEUIEMainGameEvents.cpp" has the EEUIEMG*. The code of the
+// EEUIEHK* and of the camera's is in EEUIEHotKeyEvents.cpp and EEUIECameraEvents.cpp.
 #ifndef EE_EEUIEMAINGAMEEVENTS_H
 #define EE_EEUIEMAINGAMEEVENTS_H
 
@@ -89,7 +89,7 @@ ASSERT_SIZE(EEUIEHKPlayerEvent, 0xc);
 class EEUIEHKSelectGroup : public UIEvent {
 public:
     EEUIEHKSelectGroup(U32 group, bool unknown10);
-    virtual ~EEUIEHKSelectGroup() {}
+    virtual ~EEUIEHKSelectGroup();
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 
@@ -102,15 +102,15 @@ ASSERT_SIZE(EEUIEHKSelectGroup, 0x14);
 // the next unit of a class, or with some others all of a kind; with shift it is added
 class EEUIEHKUnitSelection : public UIEvent {
 public:
-    EEUIEHKUnitSelection(U32 unitClass, bool isPlane, bool isIdle)
-        : mUnitClass(unitClass), mUnknown10(isPlane), mUnknown11(isIdle) {}
+    EEUIEHKUnitSelection(U32 unitClass, bool isCitizen, bool isIdle)
+        : mUnitClass(unitClass), mUnknown10(isCitizen), mUnknown11(isIdle) {}
     virtual ~EEUIEHKUnitSelection() {}
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 
     U32 mUnitClass;     // c  the row of dbobjects
-    bool mUnknown10;    // 10
-    bool mUnknown11;    // 11
+    bool mUnknown10;    // 10 citizens that have nothing to do
+    bool mUnknown11;    // 11 other units that have nothing to do
 };
 
 ASSERT_SIZE(EEUIEHKUnitSelection, 0x14);

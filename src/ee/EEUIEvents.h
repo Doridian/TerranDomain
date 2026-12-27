@@ -1,5 +1,5 @@
 // The events of the forms' and their controls' that the interface's database names by a number:
-// EEUIManager makes them (EEUIManager.cpp). All from RTTI. Most aren't decompiled yet: this is what makes one.
+// EEUIManager makes them (EEUIManager.cpp). All from RTTI. Their code is in several files, WON's in EEUIEWonNetEvents.cpp.
 // Those of a game itself are in EEUIEMainGameEvents.h.
 #ifndef EE_EEUIEVENTS_H
 #define EE_EEUIEVENTS_H

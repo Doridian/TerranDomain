@@ -758,6 +758,7 @@
 006622dd	FUN_006622dd	tested	where the part is that three cases share, and an address in ecx that ours computes in eax
 006629cb	EEUserInterface::FUN_006629cb	emulated	the arguments of SetText are pushed before its label is found in ours, after it in the original
 00662f64	FUN_00662f64	emulated	registers: the original keeps GetFormByID in esi and loads it again, ours keeps it; the addresses of the calls are in other registers
+00663432	FUN_00663432	emulated	the number of the player goes to DrawDebugInfo, which takes a byte, as the whole word in the original and as the byte alone in ours; otherwise the same instructions
 006637b3	EEAEManager::FUN_006637b3	tested	stack slots, and an iterator's operator+ that's a call in the original and inline in ours
 00663bc8	EEAEManager::FUN_00663bc8	tested	the same instructions, with ebx and edi for each other
 00663f06	FUN_00488b73<IsAlive>	emulated	stack slots, as in 00488b73. Run by the replays

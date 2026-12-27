@@ -76,8 +76,8 @@ public:
     void FUN_0051d95f(EEUnit *unit, GETransformation &orientation); // as a unit looks
     static float FUN_0051da2d(float zoom, U32 mode);                // the pitch
     void FUN_0051db3b();                        // starts on the way
-    void FUN_0051db63(const GE2DPoint &angles); // turns around the place, by yaw and pitch
-    void FUN_0051dcbe(const GE2DPoint &angles); // turns itself, the same way round
+    void FUN_0051db63(const GE3DPoint &angles); // turns around the place, by yaw and pitch
+    void FUN_0051dcbe(const GE3DPoint &angles); // turns itself, the same way round
     // goes to a unit or a place (at) and looks at another (target): x is -10000 for none. It takes
     // so many seconds, 0 for none; and zoom below -1 is for the one that is
     void FUN_0051ddd7(EEUnit *unit, GE3DPoint at, bool staysAtUnit, float seconds, EEUnit *targetUnit,

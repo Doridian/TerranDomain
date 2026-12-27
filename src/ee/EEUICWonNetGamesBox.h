@@ -34,6 +34,19 @@ public:
     virtual S32 DrawPolygons();
     virtual S32 DrawText();
 
+    UWideString FUN_005d9a5a(U32 index)         // a game's name, or an empty text
+    {
+        return index < mLines.size() ? mLines[index].mName : UWideString("");
+    }
+    bool FUN_005d9abe(U32 index)                // its mUnknown1c: it has a password
+    {
+        return index < mLines.size() ? mLines[index].mUnknown1c : false;
+    }
+    bool FUN_005d9aef(U32 index)                // its mUnknown1e: nobody can join it
+    {
+        return index < mLines.size() ? mLines[index].mUnknown1e : false;
+    }
+
 private:
     // the marks for the line's three, and how wide each is (the names are ours)
     UWideString mMark1c;                    // 134

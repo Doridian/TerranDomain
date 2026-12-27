@@ -10,6 +10,7 @@
 #include "../lle/InputSystem.h"
 #include "../lle/ISKeyboard.h"
 #include "../lle/ISMouse.h"
+#include "../lle/NEMessages.h"
 #include "../lle/SECD.h"
 #include "../lle/SEConductor.h"
 #include "../lle/SESoundManager.h"
@@ -38,11 +39,16 @@
 #include "EEAction.h"
 #include "EEAIContinentManager.h"
 #include "EEAQuickSaveLoad.h"
+#include "EEARemovePlayer.h"
 #include "EEArtificialIntelligence.h"
 #include "EEClient.h"
+#include "EEComplexUnit.h"
 #include "EEComputerPlayer.h"
 #include "EEDataPreLoading.h"
+#include "EEEffect.h"
+#include "EEEffectManager.h"
 #include "EEGameOptions.h"
+#include "EEGraphicEffect.h"
 #include "EEGraphics.h"
 #include "EEMap.h"
 #include "EEMessages.h"
@@ -56,6 +62,7 @@
 #include "EERenderObject.h"
 #include "EEROUserInterface.h"
 #include "EEScenarioManager.h"
+#include "EESelectedGroup.h"
 #include "EEServer.h"
 #include "EESMDialogMessage.h"
 #include "EETechTree.h"
@@ -64,6 +71,7 @@
 #include "EEUIEPDCSFormClose.h"
 #include "EEUIEPDCSFormOpen.h"
 #include "EEUIEWNSSOpenScreen.h"
+#include "EEUIFMainGame.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUIManager.h"
 #include "EEUISCIFormManager.h"
@@ -73,6 +81,7 @@
 #include "LobbyWindow.h"
 #include "RTSMousePointer.h"
 #include "SavedGames.h"
+#include "UnitFunctions.h"
 
 #include <imm.h>
 #include <locale.h>
@@ -1795,6 +1804,16 @@ void EEUserInterface::FUN_006629cb(S32 string)
     gUIManager->UnlockUIForCopyData();
 }
 
+static bool FUN_0066338a(const UWideString &text, U32 *string);
+
+void FUN_00662f26(const UWideString &text, UWideString &result)
+{
+    U32 string = 0;
+
+    if (!FUN_0066338a(text, &string) || gResource->GetString(string, result) != 0)
+        result = text;
+}
+
 // In a campaign the sound and the picture are the campaign's
 void FUN_00662f64()
 {
@@ -1828,6 +1847,137 @@ void FUN_00662f64()
             else
                 gUserInterfaceThread->FUN_00661dcd(gUIManager->GetFormByID(kFormScenarioIntro));
             gUserInterfaceThread->FUN_00661c5e(true);
+        }
+    }
+}
+
+void FUN_00663100(const GE2DPoint &mouse, EEUnit *unit)
+{
+    GE3DPoint place;
+    RTSTile *tile;
+
+    FUN_0066326e(mouse, tile, place, true);
+    FUN_00663138(place, unit);
+}
+
+void FUN_00663138(const GE3DPoint &place, EEUnit *unit)
+{
+    const U32 kEffectPlace = 0xd1;              // (our names)
+    const U32 kEffectUnit = 0xd3;
+    GE3DPoint location = place;
+    EEGraphicEffect *effect;
+    U32 id;
+
+    if (unit == NULL) {
+        effect = EEGraphicEffect::FUN_00404c83(kEffectPlace);
+        location.SetZ(EEWorld::DAT_00918300.GetMap()->GetMeshZ(place.GetX(), place.GetY()));
+    } else {
+        effect = EEGraphicEffect::FUN_00404c83(kEffectUnit);
+        if (unit->mLink != NULL)
+            unit->mComplexUnit->FUN_00616b0c(location);
+        else
+            unit->FUN_00616b0c(location);
+    }
+    EEWorld::DAT_00918300.GetEffects()->FUN_004fb6d4(unit, location, effect, &id, 0);
+
+    EEEffect *made = EEWorld::DAT_00918300.GetEffects()->FUN_004fbe3e(id);
+    U32 player = EEWorld::DAT_00918300.GetOwnPlayer()->mPlayerNumber;
+
+    made->mIsSaved = false;
+    made->mIsForPlayer = true;
+    made->mPlayer = player;
+}
+
+bool FUN_006631f5(EEComplexUnit *&unit)
+{
+    EEGroup *selected = EEWorld::DAT_00918300.GetOwnPlayer()->mPredictedSelection;
+    bool result = false;
+
+    if (selected->FUN_0055d82a() != 0) {
+        unit = selected->FUN_0055d81b(0);
+        result = true;
+    }
+    return result;
+}
+
+bool FUN_0066322b(const GE2DPoint &mouse, RTSTile *&tile, S32 &x, S32 &y, bool waterToo)
+{
+    tile = EEWorld::DAT_00918300.GetMap()->FUN_00512344(mouse, (U32 &)x, (U32 &)y, waterToo);
+    if (tile != NULL)
+        return true;
+    tile = EEWorld::DAT_00918300.GetMap()->FUN_00511f4d(mouse, x, y);
+    return false;
+}
+
+bool FUN_0066326e(const GE2DPoint &mouse, RTSTile *&tile, GE3DPoint &location, bool waterToo)
+{
+    S32 x;
+    S32 y;
+
+    tile = EEWorld::DAT_00918300.GetMap()->FUN_0051237d(mouse, location, waterToo);
+    if (tile != NULL)
+        return true;
+    tile = EEWorld::DAT_00918300.GetMap()->FUN_00511f4d(mouse, x, y);
+    location.SetX(x + 0.5f);
+    location.SetY(y + 0.5f);
+    location.SetZ(EEWorld::DAT_00918300.GetMap()->GetMeshZ(location.GetX(), location.GetY()));
+    return false;
+}
+
+// Without the interface it's as wide as the keys say
+void FUN_006632e9()
+{
+    U32 keys = gISKeyboard->GetModifierState();
+    bool isInGame = false;
+
+    if (dynamic_cast<EEUIFMainGame *>(gUIManager->GetCurrentForm()) != NULL
+        || dynamic_cast<EEUIFScenarioEditor *>(gUIManager->GetCurrentForm()) != NULL)
+        isInGame = true;
+    if (keys == kISAlt && isInGame)
+        gUserInterfaceThread->FUN_00661b04(4096, false, false);
+    else if (keys == kISControl && isInGame)
+        gUserInterfaceThread->FUN_00661b04(1024, false, false);
+    else if (keys == kISShift && isInGame)
+        gUserInterfaceThread->FUN_00661b04(-1, false, false);
+    else
+        gUserInterfaceThread->FUN_00661b04(-1, true, false);
+}
+
+// The text is a number between two "::", of a string of the game's. False if it isn't
+static bool FUN_0066338a(const UWideString &text, U32 *string)
+{
+    std::vector<UWideString> parts;
+    UWideString number;
+    bool isNumber = false;
+    bool hasParts = text.Tokenize("::", parts);
+
+    if (hasParts && parts.size() == 2) {
+        number = parts[0];
+        if (sscanf(number, "%u", string) == 1)
+            isNumber = true;
+    }
+    return isNumber;
+}
+
+void FUN_00663432()
+{
+    if (DAT_0091984c->IsClient() == true) {
+        EEClient *client = (EEClient *)DAT_0091984c;
+
+        if (client->GetConnection() != NULL) {
+            if (client->mUnknownf8)
+                client->DrawDebugInfo((unsigned char)EEWorld::DAT_00918300.mOwnPlayer, 0, false, true);
+            else
+                DAT_0091984c->ProcessLocalUserInput(new NEMClientDisconnectionNotification(true), kNESlotAll);
+        }
+    } else {
+        unsigned char state = ((EEServer *)DAT_0091984c)->GetGameState();
+
+        if (state == kGameWaiting || state == kGameRunning || state == kGamePaused) {
+            EEAction *action = new EEARemovePlayer(kNESlotServer, false, true);
+
+            gUserInterfaceThread->FUN_0066192f(action);
+            action->Dereference();
         }
     }
 }
