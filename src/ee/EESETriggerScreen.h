@@ -7,6 +7,7 @@
 #include "../common/Types.h"
 #include "../lle/GERectangle.h"
 #include "../lle/UIEditBox.h"
+#include "../lle/UIRadioButton.h"
 #include "EESETriggerControls.h"
 #include "EESETSBaseObject.h"
 #include "EEUIFSEMainGroup.h"
@@ -16,7 +17,6 @@ class UIButton;
 class UICheckBox;
 class UIForm;
 class UILBString;
-class UIRadioButton;
 class UITextLabel;
 
 class EESETriggerScreen : public EEUIFSEMainGroup {
@@ -54,6 +54,16 @@ public:
     EESETSBaseObject *GetTab(U32 tab) const { return mTabs[tab]; }
     UIEditBox *GetName() const { return mName; }
     UIEditBox *GetDescription() const { return mDescription; }
+    __forceinline void PressTab(U32 tab)                      // its button, without the event of that
+    {
+        UIEvent *event = mTabButtons[tab]->GetTriggerEvent(kTriggerChecked);
+
+        if (event != NULL)
+            event->Reference();
+        mTabButtons[tab]->SetTriggerEvent(kTriggerChecked, NULL);
+        mTabButtons[tab]->Check();
+        mTabButtons[tab]->SetTriggerEvent(kTriggerChecked, event);
+    }
     const char *FUN_0056f4af() const;           // what is written there
 
 private:

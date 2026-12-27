@@ -149,13 +149,3 @@ Class_0056e14f::~Class_0056e14f()
         delete mPlayers[i];
     delete mSlider;
 }
-
-EESETSEScenarioComboBox::EESETSEScenarioComboBox(U32 tab, U32 kind, U32 id, U32 textBoxType, std::vector<UWideString> lines,
-                                                 GEFont *font, const GE2DPoint &location, float width, U32 listHeight,
-                                                 UIForm *form, U32 index, U32 maxCharacters, U32 borderThickness)
-    : UIComboBox(id, textBoxType, lines, font, GERectangle(location, width, 20.0f), listHeight, form, index, maxCharacters,
-                 borderThickness)
-{
-    mKind = kind;
-    mTab = tab;
-}

@@ -83,6 +83,10 @@ public:
     S32 mClassEnum;                                             // 8
     U32 mUnitStatus;                                            // c  the bits of mUnknown250 of a unit that has it
     S32 mField_e0;                                              // 10 these are as in the row
+    // these are our names
+    S32 GetNameString() const { return mNameString; }
+    S32 GetIndex() const { return mIndex; }
+
     S32 mNameString;                                            // 14
     S32 mIndex;                                                 // 18 its row
     S32 mRange;                                                 // 1c how far, in tiles

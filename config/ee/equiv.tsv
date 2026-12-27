@@ -8,6 +8,7 @@
 00405de2	EEAWonNet::FUN_0040164c	emulated	inlining: the original calls the iterator's operator+ where it reads the selected game, ours has it inline; with four more inline calls behind it only two stores of 0 differ (and with 0, or from a register)
 0040e41e	EEDoppelgangerManager::FUN_0040e41e	tested	inlining: the original calls RTSTile::FUN_0040f478, ours has it inline and with it other registers; declared without its body, ours matches byte for byte
 0040e85e	EEDoppelgangerManager::FUN_0040e85e	tested	the tile a remembered unit stands on: the original has one test for x and y, ours one for each; everything else is the same
+0040f8ad	EESETSETSetFavoriteUnit::FUN_0057e83f	emulated	only registers: eax and edx are swapped
 004112a0	EEAIArea::FUN_004112a0	tested	inlining: the original calls the constructor of U2DPoint from two coordinates for the first corner, ours has it inline; registers and stack slots with it
 004115eb	EEAIArea::FUN_004115eb	tested	inlining: the original has the map's constructor inline and calls what it calls (00506766, 0042ed95), ours calls the map's
 0041181f	FUN_00488b73(const U2DRectangle<long> &, std::vector<EEComplexUnit *, std::allocator<EEComplexUnit *> > &, const IsOnTiles &, bool)	tested	two stack slots change places, as in 00488b73
@@ -170,7 +171,14 @@
 0047b395	EECPExplorationManager::FUN_0047b395	emulated	which of the container functions are inline, and with it registers and stack slots; same calls and tests in the same order
 0047c383	U2DPoint<long>::FUN_005e04d1	emulated	a register is copied an instruction later
 0047ef0f	PlaceRegionEqual::operator()	emulated	reads both of the first's tiles before it divides either, ours in turn, and has other registers
+0056b47b	EESETSEScenarioComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
 0056e14f	Class_0056e14f::Class_0056e14f	read	the order of the arguments of the slider, and a flag for its rectangle that nothing reads
+00574037	EESETSETCreateAIMilitaryGroup::FUN_0057e942	emulated	registers: another of the imported functions is kept in edi
+00579072	EESETSETObject::FUN_0057ebe1	emulated	the places of the strings on the stack
+0057adde	EESETSETPlayerResource::FUN_0057e942	emulated	registers: the last of the controls is loaded into ecx, not esi
+0057cd55	EESETSETSetAIAttribute::FUN_0057e942	read	inlining: the event of the last slider is made by the engine's constructor (lle), ours has the same constructor inline; up to there, 47 calls, the emulator finds both the same (it can't step into the engine's)
+00585a7f	EESETSTriggerUIComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
+005861df	EESETSTrigger::FUN_0056d919	emulated	inlining: the page is fetched by a call; two registers swapped
 0048166a	EECPPersonnelRequest::FUN_0048166a	emulated	ours computes the address of the taken mark in the unit's own register, the original in another
 0048199a	EECPPersonnelRequest::FUN_0048199a	emulated	the original calls the vectors' small functions that ours has inline, so the stack and the registers differ
 0048220e	EECPPersonnelRequest::FUN_0048220e	emulated	the address of an entry is added up in another order

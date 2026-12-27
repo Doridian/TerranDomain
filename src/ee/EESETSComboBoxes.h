@@ -62,6 +62,23 @@ public:
 
 ASSERT_SIZE(EESETSEScenarioComboBox, 0xe8);
 
+// A condition or an effect of a trigger: the right button goes to it
+class EESETSTriggerUIComboBox : public UIComboBox {
+public:
+    EESETSTriggerUIComboBox(U32 kind, U32 id, U32 textBoxType, std::vector<UWideString> lines, GEFont *font,
+                            const GE2DPoint &location, float width, U32 listHeight, UIForm *form, U32 index,
+                            U32 maxCharacters, U32 borderThickness);
+    virtual ~EESETSTriggerUIComboBox() { mKind = 0; }
+
+protected:
+    virtual S32 MouseRButtonUp();
+
+private:
+    U32 mKind;                                  // e0 as EESETSEScenarioComboBox's (our name)
+};
+
+ASSERT_SIZE(EESETSTriggerUIComboBox, 0xe4);
+
 // The numbers of the players in a condition and so on (our names). From the seventh on they count the
 // players
 enum {

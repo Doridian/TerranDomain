@@ -307,6 +307,7 @@ public:
     {
         return index > 0 && index < (S32)kUnitClassCount ? DAT_009418a0[index] : NULL;
     }
+    static std::vector<U32> GetAll() { return DAT_00941890; }      // sorted by name (our name)
     static bool GetExists(U32 index) { return index < kUnitClassCount && DAT_009418a0[index] != NULL; }
     void FUN_00623cc5();                                        // lets go of what it has loaded
     bool FUN_00620ff4(S32 index) const;                         // whether it does for another: a citizen, a farmer

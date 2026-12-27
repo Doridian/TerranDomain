@@ -43,14 +43,49 @@ enum {
     kTriggersConditionListFirst = 0x933,        // three
     kTriggersConditionReferenceFirst = 0x936,   // four
     kTriggersConditionSlider = 0x942,
+    kTriggersEffectKindLabel = 0x960,
+    kTriggersEffectKind = 0x961,
     kTriggersDescriptionLabel = 0x962,
     kTriggersDescription = 0x963,
-    kTriggersHoldSeconds = 0x9cb,               // a trigger's: how long the conditions have to hold,
-    kTriggersFirstConditionsUp = 0x9dc,         // and which of its conditions and effects are shown
+    kTriggersEffectLabelFirst = 0x96a,          // thirteen of them; the kinds of effects share these
+    kTriggersEffectNumberFirst = 0x979,         // two
+    kTriggersEffectTextFirst = 0x97e,           // two
+    kTriggersEffectLine = 0x983,
+    kTriggersEffectRadioFirst = 0x988,          // six
+    kTriggersEffectPlayersFirst = 0x992,        // three
+    kTriggersEffectActionFirst = 0x997,         // four
+    kTriggersEffectListFirst = 0x99b,           // two
+    kTriggersEffectReferenceFirst = 0x99d,      // four
+    kTriggersEffectSliderFirst = 0x9a6,         // four
+    kTriggersEffectName = 0x9ab,
+    kTriggersEffectCheckFirst = 0x9b5,          // two
+    kTriggersEffectStringsFirst = 0x9bf,        // two
+    // a trigger's: two of its conditions and two of its effects are shown at a time
+    kTriggersIfLabel = 0x9c4,
+    kTriggersThenLabel = 0x9c5,
+    kTriggersStatementLabel = 0x9c6,
+    kTriggersDelayLabelFirst = 0x9c7,
+    kTriggersNotLabelFirst = 0x9c9,
+    kTriggersHoldLabel = 0x9cb,
+    kTriggersNotFirst = 0x9cc,
+    kTriggersConditionFirst = 0x9ce,
+    kTriggersConditionConnectiveFirst = 0x9d0,  // what is between it and the next
+    kTriggersDelayFirst = 0x9d2,
+    kTriggersEffectFirst = 0x9d4,
+    kTriggersEffectConnectiveFirst = 0x9d6,
+    kTriggersRemoveConditionFirst = 0x9d8,
+    kTriggersRemoveEffectFirst = 0x9da,
+    kTriggersFirstConditionsUp = 0x9dc,         // to those before and after
     kTriggersFirstConditionsDown = 0x9dd,
     kTriggersFirstEffectsUp = 0x9de,
     kTriggersFirstEffectsDown = 0x9df,
-    kTriggersHoldLabel = 0x9e2
+    kTriggersIsEnabled = 0x9e0,
+    kTriggersHolds = 0x9e1,                     // whether the conditions have to hold for some time,
+    kTriggersHoldSeconds = 0x9e2,               // and how long
+    kTriggersRepeats = 0x9e3,
+    kTriggersConditionPlaceFirst = 0x9e4,       // their numbers
+    kTriggersEffectPlaceFirst = 0x9e6,
+    kTriggersInCinematic = 0x9e8
 };
 
 // The form's groups of controls (our names)
@@ -197,6 +232,42 @@ private:
 
 ASSERT_SIZE(EESEECheckDisplay, 0x1c);
 
+// What is between a trigger's conditions or effects was chosen
+class EESEETriggerOperator : public UIEvent {
+public:
+    virtual ~EESEETriggerOperator() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EESEETriggerOperator, 0xc);
+
+// Whether a trigger's conditions have to hold for some time
+class EESEETriggerConditionTimer : public UIEvent {
+public:
+    virtual ~EESEETriggerConditionTimer() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EESEETriggerConditionTimer, 0xc);
+
+// Others of a trigger's conditions or effects are shown
+class EESEETriggerChangeIndex : public UIEvent {
+public:
+    virtual ~EESEETriggerChangeIndex() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EESEETriggerChangeIndex, 0xc);
+
+// One of them is removed
+class EESEETriggerRemove : public UIEvent {
+public:
+    virtual ~EESEETriggerRemove() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EESEETriggerRemove, 0xc);
+
 // A label shows a slider's number
 class EESEESliderChange : public UIEvent {
 public:
@@ -250,5 +321,23 @@ public:
 };
 
 ASSERT_SIZE(EESETSShowIDsCheckBox, 0x10c);
+
+// Another kind of effect was chosen,
+class EESEEChangeEffectType : public UIEvent {
+public:
+    virtual ~EESEEChangeEffectType() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EESEEChangeEffectType, 0xc);
+
+// and what it does
+class EESEEChangeEffectAction : public UIEvent {
+public:
+    virtual ~EESEEChangeEffectAction() {}
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
+ASSERT_SIZE(EESEEChangeEffectAction, 0xc);
 
 #endif

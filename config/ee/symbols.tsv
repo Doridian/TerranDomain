@@ -1024,6 +1024,7 @@
 0056ea99	func	??0EESETSCondition@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSCondition (RTTI)
 0056ee22	func	??1EESETSCondition@@UAE@XZ	its virtual one, 0056ee06, calls it
 00570c66	func	??RConditionTechLess@@QBE_NABJ0@Z	the comparison of the sort that 005706b5 calls: by the names of what the technologies make
+00571b93	func	??0Class_00571b93@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	called by the constructor of EESETSEffect; the class has no name of its own
 00572a2a	func	??0EESETSEffect@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSEffect (RTTI)
 00575324	func	?GetWaitingCount@RTSPlayer@@QBEKXZ	00629111 calls it for a player's waiting units
 0057ed81	func	??0EESETSObject@@QAE@PAVGEFont@@PAVUIForm@@AAK@Z	writes the vtable of EESETSObject (RTTI)

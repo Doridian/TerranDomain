@@ -65,6 +65,10 @@ public:
     void FUN_005b9cbc(U32 place, U32 connective);
     void FUN_005b9d2a(const std::vector<EESMTEffectWrapper *> &effects);
 
+    // how many it has
+    U32 FUN_004a65a9() const { return mConditions.size(); }
+    U32 FUN_00586bc9() const { return mEffects.size(); }
+
     UWideString mName;                          // 4
     UWideString mUnknown18;                     // 18
     std::vector<EESMTConditionWrapper *> mConditions;   // 2c

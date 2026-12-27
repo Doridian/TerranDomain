@@ -606,8 +606,8 @@ and 0059a9c4-0059f722) and `Scenario Editor Actions` (005955c3-0059a9c4).
 (`EEUIFSEMap`), the elevation (`EEUIFSEElevation`), the terrain (`EEUIFSETerrain`), the units
 (`EESEUnit`), the players (`EESEPlayerScreen`), and the triggers (`EESETriggerScreen`), and there is one
 for the instructions (`EESEInstructions`). Those of the terrain, the elevation and the units each have a
-control that covers the view and takes the mouse. Written: the form and all of the pages but four of the
-triggers' five tabs.
+control that covers the view and takes the mouse. Written: the form and all of the pages but the
+tab of the objects.
 
 **The map's page** shows the controls of one of three kinds of map: empty, random, or random with the number
 that is typed in (`EESEACreateRandomMap`; without one it shows the number it took). The empty one can have an
@@ -652,8 +652,24 @@ together, the import says so and asks. The scenario keeps the file's name.
 down and sorting, a name and a description, and five tabs (`EESETSBaseObject` with 18 virtual functions:
 `EESETSTrigger`, `EESETSCondition`, `EESETSEffect`, `EESETSObject`, `EESETSArea`), one for each list of the scenario
 manager. What each list always has at its start isn't shown: the areas begin at 2. An area is a rectangle that is drawn on the ground
-from corner to corner, or the continent of a tile, or the towns on it (`EESETSArea`, the only one of
-the tabs that is written).
+from corner to corner, or the continent of a tile, or the towns on it (`EESETSArea`).
+
+The tabs of the conditions and effects have all controls that any kind needs, once (`Class_0056e14f`, `Class_00571b93`), and
+a class for each kind (`EESETSConditionType`, `EESETSEffectType`), which puts those that it needs in their places, shows
+what a condition or an effect has, hides them and writes it back. A kind of effect has again a class for each action,
+in the order of its number ("What an effect does"); three more only show the player or the object. A name that starts with
+`<` is made by the editor, from the action and what is chosen, and is made anew with each change; a name that was
+typed stays. A right click on a list of triggers, areas, objects, conditions or effects goes to that entry.
+
+| action | what can be chosen beside the player or object |
+| --- | --- |
+| object: attribute, class's attribute | `mUnknown148`: 0 to 19 of a unit, 20 to 41 of the class; how, and the amount, perhaps in percent |
+| object: on an object, on an area | an order, or a calamity |
+| player: technology | those of `TechData_005bd8cf::mField_f4`, and the epochs. The condition leaves out those that make something, the effect has them |
+| player: view | from and to an area or an object, how many seconds, how high; `mUnknown18a` and `mUnknown18b` are two boxes |
+| world: graphic effect | those with `EEGraphicEffect::mField_de` |
+| computer: settings | the rows of `DbCPBehaviorRow` with `inEditor`, each with up to three numbers and what they may be |
+| computer: favourites | one class for the air, one for the land, one for the water, of those with `EEUnitClass::mField_318` |
 
 **Triggers alone.** Two keys of the editor with Ctrl (`EEUIESaveScenarioTriggersOnly`, S, and
 `EEUIELoadScenarioTriggersOnly`, L) write the scenario manager to `ScenarioTriggers.scn` in the game's
