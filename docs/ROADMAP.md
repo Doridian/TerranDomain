@@ -67,7 +67,9 @@ the RTS engine, the game.
       that `dx7tnl` adds to it).
 - [x] `lle`, its own code (docs/ENGINE.md); what is left there are its containers'
       members, libraries and what the compiler makes.
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 90 % by size on 2026-12-27.
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 93 % by size on 2026-12-27,
+      counting what the compiler makes for our variables (`config/ee/statics.tsv`), but not
+      what nobody has to write (`config/ee/unwritten.tsv`).
       - Done, or nearly: the rule tables, units with their goals, states,
         actions, orders and movement, players, the world, formations, ghosts,
         technologies, scenarios with their conditions and effects, the main
@@ -75,10 +77,11 @@ the RTS engine, the game.
         and units, effects, sound, the computer player
         (docs/COMPUTERPLAYER.md), path finding (docs/PATHFINDING.md), random
         maps (docs/RANDOMMAP.md), the menus' forms and controls, saving and
-        loading, the builders of civilizations and campaigns.
-      - Being written: what goes between the players (`EEServer`,
-        `EEMessage`; docs/NETWORK.md), the rest of the scenario editor, small
-        things in many files.
+        loading, the builders of civilizations and campaigns, what goes
+        between the players (`EEClient`, `EEServer`, `EEMessage`;
+        docs/NETWORK.md).
+      - Being written: the rest of the scenario editor, small things in many
+        files.
       - Begun at most: the lobby's side of WON (`EEWonNet`, `WONAPI`).
 
 When it's complete, that state gets a tag: the original's code, as it was,
