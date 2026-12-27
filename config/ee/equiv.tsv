@@ -833,6 +833,7 @@
 0062cf6a	FUN_0062cf6a	tested	the square of the reach is computed from one sum, and the two places from the unit's directly
 0062d22b	FUN_0062d22b	tested	which values stay on the floating point stack, and which locals registers
 0062d91e	FUN_0062d91e	tested	which values stay on the floating point stack, and which locals registers
+0062e201	FUN_0062e201	tested	inlining: the vector's begin and operator[] are calls in the original where they're inline in ours
 0062e5d2	FUN_0062e5d2	emulated	jumps: two of them go straight to where the original gets after asking again what it knows already
 0062e73b	FUN_0062e73b	tested	an access to the walls is a call in the original, inline in ours; its floats are loaded once
 0062ea64	Class_0062ea64::Class_0062ea64	tested	order: y is stored one instruction later
@@ -843,6 +844,7 @@
 0062f4d3	FUN_0062f4d3	emulated	EEGameVariant::Get is inline in the original; registers; what follows the sums of the two kinds of storage is once in the original, twice in ours
 0062fc5f	FUN_0062fc5f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours; a point is copied once less
 00630013	FUN_00630013	tested	the area's corners are computed in another order; the last access to the vector is a call
+00630466	FUN_00630466	tested	inlining: the vector's begin and operator[] are calls in the original where they're inline in ours
 006309d0	FUN_006309d0	tested	order of the stores: the original copies one of the four coordinates through eax, ours through the FPU
 00630a9e	FUN_00630a9e	emulated	registers: a class's upgrade is in ebx in the original, on the stack in ours
 00630c57	FUN_00630c57	emulated	order: a register is copied earlier, and the last column is counted from another register
@@ -861,6 +863,8 @@
 00635288	FUN_00635288	emulated	order: the squares of the two differences are computed in the other order, their sum is the same
 00635463	FUN_00635463	tested	which values stay on the floating point stack, and which locals registers
 00635629	FUN_00635629	emulated	order: two registers are saved after the types of a dynamic_cast are pushed
+00635aed	FUN_00635aed	tested	which locals registers hold, and the tile's address: made once from its index in the original
+00635b6e	FUN_00635b6e	tested	inlining: the vector's begin and operator[] are calls in the original where they're inline in ours
 00636262	FUN_00636262	emulated	registers and the locals' places; the search in the regions is inline in ours in part
 00636582	FUN_00636582	tested	two accesses to the tiles are calls in the original, inline in ours
 0063665f	FUN_0063665f	tested	inlining: the vector's operator[] is made of calls in the original, inline in ours

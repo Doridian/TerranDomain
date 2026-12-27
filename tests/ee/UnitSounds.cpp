@@ -14,7 +14,9 @@ static void PutCamera(Test &t)
     GEViewport *viewports[2];
 
     camera.SetOrientationYPR(t.RandomFloat(-3.0f, 3.0f), t.RandomFloat(-1.5f, 0.5f), 0.0f);
-    camera.SetPosition(t.RandomFloat(-5.0f, 14.0f), t.RandomFloat(-5.0f, 14.0f), t.RandomFloat(0.0f, 20.0f));
+    float away = t.OneIn(3) ? 25.0f : 0.0f;              // where it fades ahead
+    camera.SetPosition(t.RandomFloat(-5.0f - away, 14.0f + away), t.RandomFloat(-5.0f - away, 14.0f + away),
+                       t.RandomFloat(0.0f, 20.0f));
     t.Find("EERenderObject::DAT_008d2768", viewports[0]);
     t.Find("DAT_00919470", viewports[1]);
     for (S32 i = 0; i < 2; i++) {

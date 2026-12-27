@@ -543,3 +543,143 @@ DIFFTEST(OrderTilesByTile, "TileNearTile::operator()")
         t.Put((((AnyOrder *)&tile)->*before)(a, a));
     }
 }
+
+DIFFTEST(TilesOnMap, "FUN_00635aed")
+{
+    void (*clean)(Tiles &);
+    t.Function(clean);
+    MakeTables(t);
+    while (t.Case(10000)) {
+        Tiles tiles;
+
+        PlaceUnits(t);
+        for (S32 i = t.Random(0, 9); i > 0; i--)
+            tiles.push_back(U2DPoint<S32>(t.Random(-2, 10), t.Random(-2, 10)));
+        clean(tiles);
+        PutTiles(t, tiles);
+    }
+    PutBack();
+}
+
+DIFFTEST(TilesSoFar, "FUN_00635b6e")
+{
+    void (*around)(S32, S32, S32, S32, bool, Tiles &);
+    t.Function(around);
+    MakeTables(t);
+    while (t.Case(10000)) {
+        Tiles tiles;
+
+        PlaceUnits(t);
+        AddTiles(tiles, 0, 2);
+        around(t.Random(0, 8), t.Random(0, 8), t.Random(1, 3), t.Random(-1, 3), t.OneIn(2), tiles);
+        PutTiles(t, tiles);
+    }
+    PutBack();
+}
+
+static void __cdecl SquareSoFar(S32 x, S32 y, S32 size, S32 distance, bool isPastWalls, Tiles &tiles)
+{
+    SquareAround(GE3DPoint(0.0f, 0.0f, 0.0f), x, y, size, distance, isPastWalls, tiles);
+}
+
+static double __cdecl NearestOf(EEUnit *unit, S32 x, S32 y, S32 *nearestX, S32 *nearestY)
+{
+    PutThing(*sTest, unit);
+    sTest->Put(x);
+    sTest->Put(y);
+    *nearestX = sTest->Random(0, 8);
+    *nearestY = sTest->Random(0, 8);
+    return 1.0;
+}
+
+static void __fastcall GroundAt(void *, int, const GE3DPoint &point, GE3DPoint &ground)
+{
+    PutLocation(*sTest, const_cast<GE3DPoint &>(point));
+    ground.SetXYZ(point.GetX(), point.GetY(), 2.5f);
+}
+
+typedef bool PlaceAt(const GE3DPoint &, EEUnit *, EEUnitClass *, S32, S32, S32, S32, bool, bool, bool, bool,
+                     GETransformation &, EEUnit *);
+typedef bool PlaceOf(const GE3DPoint &, EEUnitClass *, S32, S32, S32, S32, bool, bool, bool, GETransformation &, EEUnit *);
+
+static void PlaceAround(Test &t, PlaceAt *place, PlaceOf *placeOf)
+{
+    MakeTables(t);
+    Replace(t, "FUN_0062c443", (void *)SquareAround);
+    Replace(t, "FUN_00635b6e", (void *)SquareSoFar);
+    Replace(t, "FUN_006310b7", (void *)NearestOf);
+    Replace(t, "FUN_0062bfca", (void *)IsFree);
+    Replace(t, "EEMap::FUN_004c0201", (void *)GroundAt);
+    Watch(t, "FUN_00637d65", "_iiiippp:b");
+    Watch(t, "EEMap::FUN_0051216a", "m:f");
+    Watch(t, "EEMap::FUN_00512257", "m:f");
+    while (t.Case(20000)) {
+        GE3DPoint from(t.RandomFloat(0.0f, 9.0f), t.RandomFloat(0.0f, 9.0f), t.RandomFloat(0.0f, 2.0f));
+        GETransformation location;
+
+        PlaceUnits(t);
+        location.MakeIdentity();
+        for (S32 i = 0; i < 2; i++) {
+            sClasses[i]->mField_1c8 = t.OneIn(2);
+            sClasses[i]->mField_1c9 = t.OneIn(2);
+        }
+        EEUnit *unit = sThings[0];
+        EEUnit *other = t.OneIn(2) ? NULL : (EEUnit *)sThings[2];
+        EEUnitClass *unitClass = t.OneIn(2) && place != NULL ? NULL : (EEUnitClass *)sClasses[1];
+        S32 x = t.Random(0, 8);
+        S32 y = t.Random(0, 8);
+        S32 size = t.Random(1, 4);
+        S32 distance = t.Random(-1, 4);
+        bool isPastWalls = t.OneIn(2);
+        bool isInside = t.OneIn(2);
+        bool isNearest = t.OneIn(2);
+        bool overWater = t.OneIn(2);
+        if (place != NULL)
+            t.Put(place(from, unit, unitClass, x, y, size, distance, isPastWalls, isInside, isNearest, overWater, location,
+                        other));
+        else
+            t.Put(placeOf(from, unitClass, x, y, size, distance, isPastWalls, isNearest, overWater, location, other));
+        t.Put(&location, sizeof(location));
+    }
+    PutBack();
+}
+
+DIFFTEST(PlaceAtSquare, "FUN_0062e201")
+{
+    PlaceAt *place;
+    t.Function(place);
+    PlaceAround(t, place, NULL);
+}
+
+DIFFTEST(PlaceAtSquareForClass, "FUN_0062e1cf")
+{
+    PlaceOf *place;
+    t.Function(place);
+    PlaceAround(t, NULL, place);
+}
+
+static void __cdecl EnemiesOf(EEComplexUnit *unit, std::vector<EEComplexUnit *> &units)
+{
+    PutThing(*sTest, unit);
+    for (S32 i = sTest->Random(0, kThings - 1); i > 0; i--)
+        units.push_back(sThings[i]);
+}
+
+DIFFTEST(PlaceToFleeTo, "FUN_00630466")
+{
+    bool (*flee)(EEComplexUnit *, GE2DPoint &);
+    t.Function(flee);
+    MakeTables(t);
+    Replace(t, "FUN_0063133a", (void *)EnemiesOf);
+    while (t.Case(40000)) {
+        GE2DPoint location(-1.0f, -1.0f);
+
+        PlaceUnits(t);
+        sUpgrades[0]->mLineOfSight = t.OneIn(5) ? 0.0f : t.RandomFloat(0.0f, 6.0f);
+        if (t.OneIn(4))
+            const_cast<GETransformation &>(sThings[2]->GetLocation()) = sThings[1]->GetLocation();
+        t.Put(flee(sThings[0], location));
+        t.Put(&location, 8);
+    }
+    PutBack();
+}

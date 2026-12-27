@@ -171,6 +171,8 @@ void FUN_0062c315(EEComplexUnit *unit, EEUnit *other, S32 distance, bool isPastW
 void FUN_0062c344(EEComplexUnit *unit, EEUnit *other, S32 x, S32 y, S32 size, S32 distance, bool isPastWalls, bool asClass,
                   std::vector<U2DPoint<S32> > &tiles);
 // the tiles so far around some, the nearest to a place first
+void FUN_00635aed(std::vector<U2DPoint<S32> > &tiles);
+void FUN_00635b6e(S32 x, S32 y, S32 size, S32 distance, bool isPastWalls, std::vector<U2DPoint<S32> > &tiles);  // the tiles so far around a square
 void FUN_0062c443(const GE3DPoint &from, S32 x, S32 y, S32 size, S32 distance, bool isPastWalls, std::vector<U2DPoint<S32> > &tiles);
 void FUN_00632a8b(EEComplexUnit *unit, EEComplexUnit *wall, std::vector<U2DPoint<S32> > &tiles);    // drops those behind a wall
 S32 FUN_00631d51(std::vector<U2DPoint<S32> > &tiles, RTSPlayer *player, EEUnitClass *unitClass, std::vector<U2DPoint<S32> > &walls);

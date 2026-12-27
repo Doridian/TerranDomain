@@ -100,6 +100,12 @@ public:
     {
         return x + y == mLeftEdge || y - x == mPlayableHeight || x + y == mRightEdge || x - y == mPlayableHeight;
     }
+    bool FUN_0063a412(const U2DPoint<S32> &tile) const          // the same
+    {
+        S32 y = tile.GetY();
+        S32 x = tile.GetX();
+        return x + y == mLeftEdge || y - x == mPlayableHeight || x + y == mRightEdge || x - y == mPlayableHeight;
+    }
     bool GetIsIslands() const { return (mUnknown181730 & 1) == 1; }     // these two (our names)
     bool GetIsWithoutSea() const { return (mUnknown181730 & 2) == 2; }
 
