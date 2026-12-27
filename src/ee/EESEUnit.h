@@ -6,8 +6,10 @@
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/GE2DPoint.h"
+#include "../lle/GE3DPoint.h"
 #include "../lle/GERectangle.h"
 #include "../lle/GERhombus.h"
+#include "../lle/UIEvent.h"
 #include "EEUIBuildGate.h"
 #include "EEUIFSEMainGroup.h"
 
@@ -25,9 +27,10 @@ class EEUIFSELBCargoList;
 class EEUIFSELBUnitList;
 class EEUnit;
 class GEBitmap;
+class GEFont;
 class UIButton;
 class UIComboBox;
-class UIEvent;
+class UIForm;
 class UIRadioButton;
 class UITextLabel;
 
@@ -44,6 +47,29 @@ public:
     virtual void FUN_0063fb12(const GE2DPoint &point, S32 direction);
 };
 
+// The controls' numbers in the form (our names)
+enum {
+    kUnitWorld = 0x3e8,
+    kUnitPlayer = 0x3ea,
+    kUnitSortLabel = 0x3ed,
+    kUnitSortFirst = 0x3ee,                     // three of them
+    kUnitList = 0x3f1,
+    kUnitCargoLabel = 0x3f3,
+    kUnitRemoveCargo = 0x3f4,
+    kUnitRotation = 0x3f5,
+    kUnitSelectUnits = 0x3f6,
+    kUnitCommandUnits = 0x3f7,
+    kUnitInfoFirst = 0x41a
+};
+
+// The list of the classes is made anew: another owner, order or kind is chosen (from RTTI)
+class EEUIFSEESortUnitList : public UIEvent {
+public:
+    virtual ~EEUIFSEESortUnitList() {}
+
+    virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
+};
+
 class EESEUnit : public EEUIFSEMainGroup {
 public:
     // whose units they are: GetUnknown130 (our names)
@@ -53,6 +79,8 @@ public:
         kOwnerNone = 2
     };
 
+    // index counts the controls on
+    EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players);
     virtual ~EESEUnit();
     virtual void FUN_0058b9f4();
     virtual void FUN_0058bd25();
@@ -83,7 +111,9 @@ public:
     EESEUIBuildWall mWall;                      // 1c
     EESEUIBuildGate mGate;                      // 3c
     GERectangle mListRectangle;                 // 5c
-    unsigned char mUnknown6c[0x1c];
+    GE3DPoint mUnknown6c;                       // no function reads these three
+    GE2DPoint mUnknown78;
+    GE2DPoint mUnknown80;
     GEBitmap *mListBackground;                  // 88
     EEUIFSELBUnitList *mUnitList;               // 8c
     UIButton *mUnitTypes[6];                    // 90 EEUIFSEBUnitType

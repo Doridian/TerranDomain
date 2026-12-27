@@ -9,11 +9,12 @@
 class GEBitmap;
 class GEText;
 class UIBitmap;
+class UILayoutUtility;
 class UIStatusBar;
 
 class EEUIFMGStatusBar : public EEUIBUpgrade {
 public:
-    EEUIFMGStatusBar(U32 id, U32 index, U32, U32, U32, const GERectangle &rectangle, UIForm *form, bool isEditor,
+    EEUIFMGStatusBar(U32 id, U32 index, const UILayoutUtility &layout, U32 width, U32 height, const GERectangle &rectangle, UIForm *form, bool isEditor,
         bool canImprove);
     virtual ~EEUIFMGStatusBar();
 

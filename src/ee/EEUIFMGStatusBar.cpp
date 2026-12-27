@@ -17,7 +17,7 @@
     if ((font) != NULL && (font)->GetFontBitmap() == NULL && !form->GetUseGDIForText()) \
         (new GEFontBitmap(form->GetManager()->GetRasterizer(), font, form->GetManager()->GetScreen()))->Dereference()
 
-EEUIFMGStatusBar::EEUIFMGStatusBar(U32 id, U32 index, U32, U32, U32, const GERectangle &rectangle, UIForm *form,
+EEUIFMGStatusBar::EEUIFMGStatusBar(U32 id, U32 index, const UILayoutUtility &, U32, U32, const GERectangle &rectangle, UIForm *form,
     bool isEditor, bool canImprove)
     : EEUIBUpgrade(id, rectangle.GetTopLeft(), rectangle.GetWidth(), rectangle.GetHeight(), form, index, isEditor,
         isEditor == true ? 1 : 0),

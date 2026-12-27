@@ -848,6 +848,7 @@
 005627ed	func	??0EESELoadThread@@QAE@PAVEEUIFScenarioEditor@@J@Z	its checks name the file and the members; called for a new object by the form of the scenario editor
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
 0056af05	func	?Tidy@?$tree@VUString@@V1@U?$less@VUString@@@std@@V?$allocator@VUString@@@3@@std@@AAEXXZ	the instance that 0064c023 calls, for its set of file names
+0058b784	func	?ProcessEvent@EEUIFSEESortUnitList@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EEUIFSEESortUnitList (RTTI), in the slot of this function's in its base class
 0058e26b	func	?Close@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058e30d	func	?CopyData@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058f0d0	func	?DrawBackground@EEUIFScenarioEditor@@MAEJABVGERectangle@@@Z	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class

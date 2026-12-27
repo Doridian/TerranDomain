@@ -734,6 +734,7 @@
 005ac03f	EESMEffect::FUN_005ac03f	tested	other parts of vector are inline, and so other stack slots; the end of the two ways is one in ours
 0059400b	EEUIFSEPaint::MouseMove	tested	the first element of the way is got by a call of vector_iterator's operator+ in the original, and in ours inline
 0059474e	EEUIFSEPaintElevation::MouseRButtonDown	tested	ours calls the empty destructor of the line that nothing uses
+00594c3f	Class_00594c3f::Class_00594c3f	emulated	the width as an integer has a place of its own on the stack, and the last pointers are read in another order
 005957f7	EESEACreateBlankMap::FUN_005957f7	tested	another variable is in a register while the boxes are read, and so other stack slots
 005955fe	EESEACreateBlankMap::FUN_0040164c	tested	the original has the world's address in a register for a call near the end
 00599458	std::copy(std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>)   (equivalent, read: equiv.tsv)	read	comes and goes with what the headers declare: EEGroup.cpp's instance matches; in EEHerd.cpp, where GE3DPoint's operator= is lle's, the slot's own assignment is inline and calls that. The same 20 bytes are copied, in the same order

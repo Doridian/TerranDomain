@@ -7,6 +7,8 @@
 
 class EESEAMouseClick : public EEAMouseClick {
 public:
+    virtual ~EESEAMouseClick() {}
+
     virtual void FUN_0040164c();
     virtual void FUN_00403cf1(float x, float y, bool isOnMap, U32 flags, bool shouldFace, float yaw,
                               bool useGroupMovement);   // the right button: the unit there isn't selected any more

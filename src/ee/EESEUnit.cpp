@@ -2,6 +2,12 @@
 #define U2DPOINT_INLINE
 #include "EESEUnit.h"
 
+#include "../lle/GEBitmap.h"
+#include "../lle/GEFont.h"
+#include "../lle/GESurface.h"
+#include "../lle/GEText.h"
+#include "../lle/GETexture.h"
+#include "../lle/GETextureManager.h"
 #include "../lle/ISEntity.h"
 #include "../lle/ISKeyboard.h"
 #include "../lle/InputSystem.h"
@@ -10,6 +16,7 @@
 #include "../lle/UIEvent.h"
 #include "../lle/UIManager.h"
 #include "../lle/UITextLabel.h"
+#include "../lle/UResourceFile.h"
 #include "Class_00594c3f.h"
 #include "EEComplexUnit.h"
 #include "EEGhostUnit.h"
@@ -25,6 +32,7 @@
 #include "EESEAPlaceUnit.h"
 #include "EESEAPlaceWall.h"
 #include "EESELoadThread.h"
+#include "EESEUICCommandUnits.h"
 #include "EESEUnitControls.h"
 #include "EETechTree.h"
 #include "EEUCGate.h"
@@ -43,6 +51,8 @@
 // but counts (docs/GAMECODE.md)
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 #define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
+
+#define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
 const S32 kUnitSet27 = 27;              // field_224: heroes and the like go with those of kClassLandMilitaryHero
 
@@ -71,6 +81,265 @@ void EESEUIBuildWall::FUN_0063fb2d()
     gUIManager->GetScenarioEditor()->FUN_00405a81()->FUN_0058b9d7();
     S32 technology = mTechnology;
     player->FUN_0055c0a2(player->GetTechTree()->FUN_004019a1(technology)->GetMadeObject());
+}
+
+// The pictures of a kind of units (our names)
+#define TYPE_WIDTH 35.0f
+#define TYPE_HEIGHT 25.0f
+
+struct UnitTypePicture {
+    S32 mType;
+    float mNormalX;
+    float mNormalY;
+    float mPressedX;
+    float mPressedY;
+    U32 mHelp;                          // the text's number
+};
+
+static UnitTypePicture DAT_008add50[6] = {
+    { 0, 0.0f, 146.0f, 37.0f, 146.0f, 8501 },
+    { 1, 74.0f, 146.0f, 111.0f, 146.0f, 8505 },
+    { 2, 148.0f, 146.0f, 185.0f, 146.0f, 8502 },
+    { 3, 0.0f, 171.0f, 37.0f, 171.0f, 8504 },
+    { 4, 74.0f, 171.0f, 111.0f, 171.0f, 8503 },
+    { 5, 148.0f, 171.0f, 185.0f, 171.0f, 8500 }
+};
+
+EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
+    : mIsPlacing(false)
+{
+    GETextureDescription description;
+    description.mPixelDepth = DAT_00919434;
+    description.mMipLevelsToDrop = 0;
+    description.mVolatility = 1;
+    description.mFrameFormat = 0;
+    description.mIs3DRenderable = false;
+    description.mIsTransparencyEnabled = false;
+    description.mHasAlpha = true;
+    description.mCreateMIPMaps = true;
+
+    GETexture *buttons = ((EEUIFScenarioEditor *)form)->mButtonTexture;
+    GETextureCoordinate leftTop;
+    GETextureCoordinate rightBottom;
+    GE2DPoint location;
+    UWideString text;
+    GEText *label;
+    GETexture *texture;
+    U32 i;
+    U32 id;
+
+    U32 size = buttons->GetSurface()->GetWidth();
+    mSortEvent = new EEUIFSEESortUnitList;
+    mPlayers = players;
+    mRhombus.SetColor(GEColor(0.0f, 0.0f, 0.0f));
+
+    gResource->GetString(0x503c, text);
+    location.SetXY(260.0f, 445.0f);
+    mCargoLabel = new UITextLabel(text, font, kUnitCargoLabel, GERectangle(location, 225.0f, (float)font->GetHeight()), form,
+        kLabelSingleLine, index, 0);
+    mCargoLabel->SetAlignment(0);
+    mCargoLabel->SetBgOpacity(0.4f);
+    label = mCargoLabel->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    form->AddControl(mCargoLabel, 6);
+    index++;
+
+    gResource->GetString(0x5049, text);
+    location.SetXY(0.0f, 30.0f);
+    mWorldButton = new UIRadioButton(kUnitWorld, text, font, GERectangle(location, 140.0f, (float)font->GetHeight()), form, index, 0,
+        false, false, false);
+    mWorldButton->SetBgOpacity(0.4f);
+    label = mWorldButton->GetTextLabel()->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    form->AddControl(mWorldButton, 6);
+    index++;
+    mWorldButton->SetTriggerEvent(kTriggerChecked, mSortEvent);
+
+    gResource->GetString(0x5026, text);
+    location.SetY(mWorldButton->GetRectangle().GetBottom() + 2.0f);
+    mPlayerButton = new UIRadioButton(kUnitPlayer, text, font, GERectangle(location, 140.0f, (float)font->GetHeight()), form, index, 0,
+        false, true, false);
+    mPlayerButton->SetBgOpacity(0.4f);
+    label = mPlayerButton->GetTextLabel()->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    form->AddControl(mPlayerButton, 6);
+    index++;
+    mPlayerButton->SetTriggerEvent(kTriggerChecked, mSortEvent);
+
+    gResource->GetString(0x503d, text);
+    location.SetXY(145.0f, 30.0f);
+    mSortLabel = new UITextLabel(text, font, kUnitSortLabel, GERectangle(location, 67.0f, (float)font->GetHeight()), form,
+        kLabelSingleLine, index, 0);
+    mSortLabel->SetBgOpacity(0.4f);
+    mSortLabel->SetAlignment(0);
+    label = mSortLabel->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    form->AddControl(mSortLabel, 6);
+    index++;
+
+    location.SetY(0.0f);
+    for (i = 0; i < 6; i++)
+        mUnitTypes[i] = NULL;
+    float xScale = TYPE_WIDTH / size;
+    float yScale = TYPE_HEIGHT / size;
+    for (i = 0; i < 6; i++) {
+        location.SetX((float)(i * 35));
+        S32 type = DAT_008add50[i].mType;
+        GEBitmap *normal = new GEBitmap;
+        GEBitmap *pressed = new GEBitmap;
+
+        normal->SetTexture(buttons, form->GetManager()->GetScreen());
+        pressed->SetTexture(buttons, form->GetManager()->GetScreen());
+        leftTop.SetU(DAT_008add50[i].mNormalX / size);
+        leftTop.SetV(DAT_008add50[i].mNormalY / size);
+        rightBottom.SetU((DAT_008add50[i].mNormalX + TYPE_WIDTH) / size);
+        rightBottom.SetV((DAT_008add50[i].mNormalY + TYPE_HEIGHT) / size);
+        normal->SetTextureCoordinates(leftTop, GETextureCoordinate(rightBottom.GetU(), leftTop.GetV()),
+                                      GETextureCoordinate(leftTop.GetU(), rightBottom.GetV()), rightBottom);
+        leftTop.SetU(DAT_008add50[i].mPressedX / size);
+        leftTop.SetV(DAT_008add50[i].mPressedY / size);
+        rightBottom.SetU((DAT_008add50[i].mPressedX + TYPE_WIDTH) / size);
+        rightBottom.SetV((DAT_008add50[i].mPressedY + TYPE_HEIGHT) / size);
+        pressed->SetTextureCoordinates(leftTop, GETextureCoordinate(rightBottom.GetU(), leftTop.GetV()),
+                                       GETextureCoordinate(leftTop.GetU(), rightBottom.GetV()), rightBottom);
+        normal->SetScale(xScale, yScale);
+        pressed->SetScale(xScale, yScale);
+        mTypeBitmaps[type * 2] = normal;
+        mTypeBitmaps[type * 2 + 1] = pressed;
+        mUnitTypes[type] = new EEUIFSEBUnitType(kUnitTypeFirst + type, normal, NULL, pressed, location, 35, 25, form,
+            index, 0, type == 0);
+        mUnitTypes[type]->SetTriggerEvent(kTriggerButtonUp, mSortEvent);
+        mUnitTypes[type]->SetStringTableID(DAT_008add50[i].mHelp);
+        form->AddControl(mUnitTypes[type], 6);
+        index++;
+    }
+
+    location.SetXY(0.0f, 125.0f);
+    mUnitList = new EEUIFSELBUnitList(kUnitList, std::vector<UWideString>(), gFontArial10, false, location, 212, 313,
+        form, index, 3);
+    mUnitList->SetBgOpacity(0.4f);
+    mUnitList->SetScrollBarBgOpacity(0.4f);
+    label = mUnitList->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    mUnitList->GetSelectedBackground()->SetColor(GEColor(0.0f, 0.0f, 1.0f));
+    form->AddControl(mUnitList, 6);
+    index++;
+
+    gResource->GetString(0x5038, text);
+    location.SetX(145.0f);
+    location.SetY(mSortLabel->GetRectangle().GetBottom() + 2.0f);
+    mSortButtons[0] = new UIRadioButton(kUnitSortFirst, text, font, GERectangle(location, 67.0f, (float)font->GetHeight()), form, index, 0,
+        false, true, false);
+    mSortButtons[0]->GetTextLabel()->SetBgOpacity(0.4f);
+    label = mSortButtons[0]->GetTextLabel()->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    form->AddControl(mSortButtons[0], 6);
+    index++;
+    mSortButtons[0]->SetTriggerEvent(kTriggerChecked, mSortEvent);
+
+    gResource->GetString(0x5039, text);
+    location.SetX(145.0f);
+    location.SetY(mSortButtons[0]->GetRectangle().GetBottom() + 2.0f);
+    mSortButtons[1] = new UIRadioButton(kUnitSortFirst + 1, text, font, GERectangle(location, 67.0f, (float)font->GetHeight()), form, index, 0,
+        false, false, false);
+    mSortButtons[1]->GetTextLabel()->SetBgOpacity(0.4f);
+    label = mSortButtons[1]->GetTextLabel()->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    form->AddControl(mSortButtons[1], 6);
+    index++;
+    mSortButtons[1]->SetTriggerEvent(kTriggerChecked, mSortEvent);
+
+    gResource->GetString(0x503a, text);
+    location.SetX(145.0f);
+    location.SetY(mSortButtons[1]->GetRectangle().GetBottom() + 2.0f);
+    mSortButtons[2] = new UIRadioButton(kUnitSortFirst + 2, text, font, GERectangle(location, 67.0f, (float)font->GetHeight()), form, index, 0,
+        false, false, false);
+    mSortButtons[2]->GetTextLabel()->SetBgOpacity(0.4f);
+    label = mSortButtons[2]->GetTextLabel()->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    form->AddControl(mSortButtons[2], 6);
+    index++;
+    mSortButtons[2]->SetTriggerEvent(kTriggerChecked, mSortEvent);
+
+    location.SetXY(260.0f, 465.0f);
+    mCargoList = new EEUIFSELBCargoList(kUnitCargoList, std::vector<UWideString>(), font, false, location, 225, 99,
+        form, index, 3);
+    mCargoList->SetBgOpacity(0.4f);
+    label = mCargoList->GetGEText();
+    label->SetFgColor(TEXT_COLOR);
+    label->SetIsTransparent(true);
+    mCargoList->GetSelectedBackground()->SetColor(GEColor(0.0f, 0.0f, 1.0f));
+    form->AddControl(mCargoList, 6);
+    index++;
+
+    gResource->GetString(0x503b, text);
+    location.SetXY(mCargoList->GetRectangle().GetRight() + 2.0f, 539.0f);
+    mRemoveCargo = new EEUIFSEBRemoveCargo(kUnitRemoveCargo, NULL, NULL, NULL, location, 100, 25, form, index, 2);
+    mRemoveCargo->SetText(text, font);
+    mRemoveCargo->SetBgOpacity(1.0f);
+    label = mRemoveCargo->GetGEText();
+    label->SetFgColor(GEColor(1.0f, 1.0f, 1.0f));
+    label->SetIsTransparent(true);
+    form->AddControl(mRemoveCargo, 6);
+    index++;
+
+    location.SetXY(500.0f, 465.0f);
+    mRotation = new EEUIFSEBRotation(kUnitRotation, NULL, NULL, NULL, location, 50, 50, form, index, 0);
+    mRotation->SetStringTableID(0x2144);
+    form->AddControl(mRotation, 6);
+    index++;
+
+    mClick = new EESEAMouseClick;
+    mLasso = new EESEALasso;
+    mPlaceUnit = new EESEAPlaceUnit;
+    mPlaceGate = new EESEAPlaceGate;
+    mPlaceWall = new EESEAPlaceWall;
+    mMoveUnit = new EESEAMoveUnit;
+    mSelectUnits = new EEUICSelectUnits(form, kUnitSelectUnits, index, mClick, mLasso);
+    form->AddControl(mSelectUnits, 0);
+    index++;
+    mCommandUnits = new EESEUICCommandUnits(form, kUnitCommandUnits, index, mClick);
+    form->AddControl(mCommandUnits, 0);
+    index++;
+
+    description.mHasAlpha = false;
+    texture = gTextureManager->LoadTexture("textures\\scenunit", description);
+    texture->SetFrame(0);
+    texture->SetStageAlphaMode(kStageTexture, kAllStages);
+    texture->SetStageColorMode(kStageTexture, kAllStages);
+    texture->SetStageMinFilterMode(0, kAllStages);
+    texture->SetStageMagFilterMode(0, kAllStages);
+    texture->SetStageMipFilterMode(0, kAllStages);
+    texture->SetStageMipMapBias(-1.0f, kAllStages);
+    texture->SetStageTextureAddressingMode(2, kAllStages);
+    mListBackground = new GEBitmap;
+    mListBackground->SetTexture(texture, DAT_00919428);
+
+    mUnitUnderMouse = -1;
+    mIsPlacingWall = false;
+    mIsPlacing = false;
+    mIsPlacingGate = false;
+    mIsMovingGate = false;
+    mShownOwner = kOwnerNone;
+    mShownSorting = 3;
+    mShownType = 6;
+    FUN_0058bdeb(false);
+    id = kUnitInfoFirst;
+    mUnitInfo = new Class_00594c3f(id, index, form);
+}
+
+S32 EEUIFSEESortUnitList::ProcessEvent(UIForm *form, UIEntity *)
+{
+    ((EEUIFScenarioEditor *)form)->FUN_00405a81()->FUN_0058c2f5();
+    return 0;
 }
 
 EESEUnit::~EESEUnit()

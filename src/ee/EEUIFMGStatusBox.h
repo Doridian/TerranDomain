@@ -19,6 +19,7 @@ class UITextLabel;
 class UWideString;
 
 enum { kMaxAttributes = 9 };            // "keeuifmgsbMaxAttributes"
+enum { kFirstColumnSize = 5 };          // so many of them are below the picture, the others beside (our name)
 
 // The attributes, by their places in EEUIFMGStatusBox::mPlaces (our names)
 enum EEStatusAttribute {
@@ -60,6 +61,12 @@ public:
     {
         mAttributes[index] = (EEUIFMGAttribute *)attribute;
         mLabels[index] = (UITextLabel *)label;
+    }
+
+    void SetSecondAttribute(U32 index, UIControl *attribute, UIControl *label)  // of the second column (our name)
+    {
+        mAttributes[kFirstColumnSize + index] = (EEUIFMGAttribute *)attribute;
+        mLabels[kFirstColumnSize + index] = (UITextLabel *)label;
     }
 
     S32 mPlaces[kStatusCount];                  // 0  which of mAttributes each is, or -1
