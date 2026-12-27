@@ -14,7 +14,7 @@
 1000402d	func	??_EGEFont@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 1000477d	func	??_EGEMaterial@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10004a1c	func	??_EGEPolygonArray@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
-10004a84	func	ESProfile::~ESProfile	exported; the same code as GETerrainMesh::GETMRenderVertex::~GETMRenderVertex, which the linker folds
+10004a84	func	ESProfile::~ESProfile	exported; the same code as GETerrainMesh::GETMRenderVertex::~GETMRenderVertex, GEFontBitmap::Character::~Character, which the linker folds
 100056d1	func	??_EGEModel@@MAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10005c6e	func	??_EGEScreen@@MAEPAXI@Z	slot 19 of its vtable: the deleting destructor VC6 makes
 100072c8	func	??_EGERasterizer@@MAEPAXI@Z	slot 69 of its vtable: the deleting destructor VC6 makes
@@ -162,7 +162,7 @@
 10082a30	func	implode	PKWARE's Data Compression Library: what UDataCompression::Compress calls, reporting "PKWARE implode() error!"
 10083510	func	explode	PKWARE's Data Compression Library: what UDataCompression::Decompress calls
 10083b96	func	jpeg_CreateDecompress	libjpeg 6b, jdapimin.c: matches byte for byte (make libs-check)
-10083c56	func	jpeg_destroy_decompress	libjpeg 6b, jdapimin.c: matches byte for byte (make libs-check)
+10083c56	func	jpeg_destroy_decompress	libjpeg 6b, jdapimin.c: matches byte for byte (make libs-check); the same code as jpeg_destroy_compress, which the linker folds
 10083c61	func	jpeg_read_header	libjpeg 6b, jdapimin.c: matches byte for byte (make libs-check)
 10083cc3	func	jpeg_consume_input	libjpeg 6b, jdapimin.c: matches byte for byte (make libs-check)
 10083d5f	func	default_decompress_parms	libjpeg 6b, jdapimin.c: matches byte for byte (make libs-check)

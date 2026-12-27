@@ -253,6 +253,7 @@ protected:
     static ISEntity *sInsertKey;
 
 private:
+    friend class UIComboBox;
     friend class UIForm;
 
     typedef std::map<U32, UIEvent *> TriggerEventMap;

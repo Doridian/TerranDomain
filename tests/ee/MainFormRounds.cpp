@@ -186,7 +186,7 @@ DIFFTEST(MakesUnits, "Class_0064c3a1::FUN_0064c561")
         classes[2] = classes[3] = (U32)(sClassNumbers + 4);
         sMaker->mForm = sForm;
         sMaker->mState = t.OneIn(5) ? t.Random(0, 2) : 1;
-        CONTROL(UIComboBox, 99)->mListBox = CONTROL(UIListBoxUWideString, 5);
+        CONTROL(UIComboBox, 99)->mListBox = (UILBString *)CONTROL(UIListBoxUWideString, 5);
         sKeyValues[0] = t.OneIn(3);
         sKeyValues[1] = !t.OneIn(4);
         sChoice = sResults[t.Random(0, 3)];

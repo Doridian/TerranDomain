@@ -119,6 +119,24 @@
 1006c98a	UIEditBox::GetSelectedText	emulated	the registers: the caret's line has eax in the original, edx in ours, and with them the order of the three cases' blocks
 1006cf81	UIEditBox::MouseMove	emulated	how often the timer has run stays on the stack in the original, ours has it in ecx
 1006d246	UIEditBox::ProcessEnterKey	emulated	the vector's operator[] is inline in the original where ours calls the iterator's operator+
-1006d3e7	UIEditBox::ProcessControlInput	read	the vector's last operator[] calls the iterator's operator+ in the original, inline in ours. The emulator takes the key's place on the stack for written, as ours makes it with push ecx; with that left out it agreed on all 42 branches, and in the game both did the same with Ctrl+A, copy, paste, Home and End
+1006d3e7	UIEditBox::ProcessControlInput	emulated	the vector's last operator[] calls the iterator's operator+ in the original, inline in ours
 1006de69	UIEditBox::SetLocation	emulated	the left edge is loaded, and stored, one instruction later
 1006e0d2	UIEditBox::UpdateKeyboard	emulated	a comparison with a register that holds zero in place of a test of itself
+10066090	UIComboBox::AddString	emulated	a register is saved a few instructions later
+10066975	UIComboBox::OpenListBox	emulated	the vector's size() is a call in the original, inline in ours, and the border's thickness is loaded earlier
+10068525	UIControlsTable::Create	emulated	registers: the original keeps the new table where ours has the zero
+10069eea	UIControlsTable::SetupFont	emulated	the original has the height in memory, and the designed size's part where the switch jumps to
+1007464a	UIGraph::DrawGridText	emulated	the graph's top edge through a register with its address
+100749fa	UIGraph::DrawPolygons	emulated	a line's offset is in another place on the stack
+100765c9	UILineGraph::DrawSeries	emulated	registers and the order in which the points' coordinates are converted
+10079d86	UIScalableButton::DrawPolygons	emulated	the first GE2DPoint is made by calls in the original, inline in ours, and 1 is loaded each time
+1007b57a	UIStatusBar::SetLocation	emulated	the first GE2DPoint is made by calls in the original, inline in ours
+1007d2fe	UITLScrolling::CopyData	emulated	registers: the line's number and its place on the screen the other way round
+1007d5e3	UITLScrolling::DrawTextA	emulated	the result is set two instructions later
+1007d80f	UITLScrolling::ScrollText	emulated	the delay goes to its register later
+100279de	GEFontBitmap::Draw	emulated	the last assignment of a GE2DPoint is a call in the original, inline in ours
+10027c12	GEFontBitmap::Draw(GEText *, const GERectangle &, GERasterizer *, U32)	emulated	registers and stack slots, and which GE2DPoint is assigned by a call
+10036a8f	GESurface::SaveAsBMP	tested	registers: the width, the height and the row take turns in ebx, in ours the length of a row too
+100370db	GESurface::LoadJPG2	tested	stack slots and registers
+100378d9	GESurface::SaveAsJPG2	tested	stack slots of the loops' counters
+10037f54	GESurface::LoadTGA	tested	stack slots of the loops' counters and a row's length

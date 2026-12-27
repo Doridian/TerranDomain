@@ -27,7 +27,7 @@ struct UIIMECandidateList {
 
 class LLE_API UIIMECandidate {
 public:
-    UIIMECandidate(UIManager *manager, float widthFactor, float heightFactor, GEFont *font);
+    UIIMECandidate(UIManager *manager, float heightFactor, float widthFactor, GEFont *font);
     virtual ~UIIMECandidate();
 
     virtual S32 CopyData();
@@ -41,7 +41,7 @@ public:
     const std::vector<UWideString> &GetIMECandidateStrings() const { return mStrings; }
     GEText *GetIMECandidateTextObject() const { return mText; }
     const GERectangle &GetIMECopyCandidateRectangle() const { return mCopiedRectangle; }
-    void OpenCandidateWindow(const GERectangle &control, const GERectangle &screen);
+    void OpenCandidateWindow(const GERectangle &screen, const GERectangle &control);
     void SetCandidateList(const UIIMECandidateList &candidates, float left);
 
 private:
@@ -54,10 +54,10 @@ private:
     UIManager *mManager;
     GEText *mText;
     GEText *mCopiedText;
+    float mHeightFactor;            // of the screen
     float mWidthFactor;
-    float mHeightFactor;
-    U32 mSelected;
-    U32 mCopiedSelected;
+    S32 mSelected;                  // of those that are shown
+    S32 mCopiedSelected;
 };
 
 ASSERT_SIZE(UIIMECandidate, 0x90);

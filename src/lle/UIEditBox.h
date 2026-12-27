@@ -32,6 +32,8 @@ public:
     virtual bool GetIMEEnabled() const { return mIsIMEOpen; }
 
 protected:
+    friend class UIComboBox;
+
     virtual S32 MouseLButtonDown();
     virtual S32 MouseLButtonUp();
     virtual S32 MouseLButtonDoublePressed();

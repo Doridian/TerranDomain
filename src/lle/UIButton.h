@@ -36,6 +36,8 @@ public:
     virtual S32 DrawText();
 
 protected:
+    friend class UIComboBox;
+
     virtual S32 MouseLButtonDown();
     virtual S32 MouseLButtonUp();
     virtual S32 MouseMove(const GE2DPoint &location);

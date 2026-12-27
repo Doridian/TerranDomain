@@ -1,5 +1,6 @@
 #include "GETexture.h"
 
+#include "ErrorSystem.h"
 #include "FSMemoryFile.h"
 #include "GERasterizer.h"
 #include "GETextureManager.h"
@@ -116,6 +117,12 @@ U32 GETexture::GetAllocatedSize()
     if (mFrameFormat == kFramesAsTextures)
         size *= mFrameCount;
     return size;
+}
+
+// the renderer throws textures out by itself
+S32 GETexture::Demote()
+{
+    return keseOK;
 }
 
 S32 GETexture::Lock(unsigned char *&memory, U32 &bytesPerRow)

@@ -261,7 +261,7 @@ DIFFTEST(EditorBlankMap, "EESEACreateBlankMap::FUN_005957f7")
     S32 i;
 
     sMaps = (UIComboBox *)combo;
-    sMaps->mListBox = (UIListBox<UWideString> *)list;
+    sMaps->mListBox = (UILBString *)list;
     new (names) std::vector<UWideString>;
     for (i = 0; i < kElevationMaps; i++) {
         sprintf(directory, "map%d", i);

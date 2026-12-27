@@ -1,5 +1,4 @@
-// UIStatusBar: a bar that shows how far something is (lle's exports). Its functions aren't decompiled yet; what they
-// do with the fields is from their code.
+// UIStatusBar: a bar that shows how far something is (lle's exports).
 #ifndef LLE_UISTATUSBAR_H
 #define LLE_UISTATUSBAR_H
 
@@ -38,7 +37,7 @@ public:
     GEText *GetGEText() { return mText; }
     S32 GetMaxRange() const { return mMaxRange; }
     S32 GetMinRange() const { return mMinRange; }
-    U32 GetRange() const { return mMaxRange - mMinRange; }
+    U32 GetRange() const { return mMaxRange - mMinRange + 1; }
     void SetCurrentRangeValue(S32 value);
     void SetFocusedTextColor(const GEColor &color) { mFocusedTextColor = color; }
     void SetRange(U32 least, U32 most);

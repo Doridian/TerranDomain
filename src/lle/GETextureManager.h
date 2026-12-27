@@ -63,4 +63,11 @@ private:
 
 ASSERT_SIZE(GETextureManager, 0x1c);
 
+inline S32 GETexture::Promote()
+{
+    if (GetIsPromoted())
+        return 0;
+    return mManager->PromoteTexture(mFrameTexture);
+}
+
 #endif

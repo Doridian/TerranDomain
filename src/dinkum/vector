@@ -79,7 +79,12 @@ public:
     typedef vector_iterator<T, const T *, const T &> const_iterator;
     typedef reverse_vector_iterator<iterator, T> reverse_iterator;
 
+#ifdef DINKUM_VECTOR_DEFAULT        // a file of lle's where the default constructor is one of its own
+    vector() : mAllocator(Allocator()) { Buy(0); }
+    explicit vector(const Allocator &from) : mAllocator(from) { Buy(0); }
+#else
     explicit vector(const Allocator &from = Allocator()) : mAllocator(from) { Buy(0); }
+#endif
     explicit vector(size_type count) : mAllocator(Allocator())
     {
         if (Buy(count))

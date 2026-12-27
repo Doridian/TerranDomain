@@ -347,6 +347,7 @@ protected:
 
     friend class GETexture;
     friend LLE_API S32 GEInitialize(FSFileSpec &directory, HINSTANCE__ *const instance);
+    friend void GEShutdown(bool isNormal);
 
     GEColor mAmbientColor;
     GEColor mComputedAmbientColor;  // times the intensity

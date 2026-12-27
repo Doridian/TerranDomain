@@ -1,5 +1,5 @@
-// GEFontBitmap: a font's characters on textures (lle's exports). Its functions
-// aren't decompiled yet, so there's only what others need of it.
+// GEFontBitmap: a font's characters on textures (lle's exports), to draw a text as polygons. Only the
+// characters of one byte: a text of the multibyte code pages needs GDI.
 #ifndef LLE_GEFONTBITMAP_H
 #define LLE_GEFONTBITMAP_H
 
@@ -43,7 +43,7 @@ private:
 
     std::vector<Character> mCharacters;
     GEBitmap *mBitmap;                      // what they're drawn with
-    U32 mFieldAt1c;                         // not read yet
+    U32 mFieldAt1c;                         // not set nor read
     U32 mFirstCharacter;
 };
 

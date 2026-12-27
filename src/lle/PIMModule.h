@@ -1,5 +1,5 @@
 // PIMModule: a plug-in, a DLL that exports PIMGetName, PIMGetType and
-// PIMIsValid (lle's exports). The network's and the sound's are found so.
+// PIMIsValid (lle's exports). The renderers, the network's and the sound's are found so.
 #ifndef LLE_PIMMODULE_H
 #define LLE_PIMMODULE_H
 
@@ -13,6 +13,7 @@ class UString;
 // What PIMGetType returns.
 enum {
     kPluginNetwork = 'ntwk',
+    kPluginRasterizer = 'rast',
     kPluginSound = ' snd'
 };
 

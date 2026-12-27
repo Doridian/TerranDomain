@@ -23,9 +23,11 @@ class UWideString;
 // what GetControlType gives, the database's numbers; the names are ours. From
 // kDbUserDefined on, UIManager::CreateUserDefinedControl makes them.
 enum {
+    kDbBitmap = 0,
     kDbButton = 1,
-    kDbComboBox = 3,
-    kDbComboBoxEditable = 4,
+    kDbCheckBox = 2,
+    kDbComboBoxEditable = 3,
+    kDbComboBox = 4,
     kDbEditBoxNumber = 5,           // the constructor's two flags in four ways
     kDbEditBoxNumber2 = 6,
     kDbEditBox = 7,
@@ -34,6 +36,7 @@ enum {
     kDbListBox2 = 10,
     kDbRadioButton = 11,
     kDbRadioButton2 = 12,
+    kDbStatusBar = 13,
     kDbScrollBarHorizontal = 14,
     kDbTextLabel = 15,
     kDbTextLabel2 = 16,
@@ -42,12 +45,16 @@ enum {
     kDbScrollBarVertical = 19,
     kDbNumberLabel = 20,            // the string's number is the text
     kDbNumberLabel2 = 21,
+    kDbFileListBox = 22,
     kDbHelpLabel = 24,              // the form's, for the help texts
     kDbHelpLabelMultiLine = 25,
+    kDbScrollingLabel = 26,
     kDbBlinkingButton = 27,
     kDbScalableButton = 28,
+    kDbMovie = 29,
     kDbLineGraph = 30,
     kDbDualButton = 31,
+    kDbFileComboBox = 32,
     kDbUserDefined = 1000
 };
 
@@ -90,16 +97,16 @@ struct UIDbControl {
     U32 mTextForegroundBlue;
     U32 mTextAlignment;
     S32 mNormalLeft;                // in the texture's pixels
-    S32 mNormalTop;
     S32 mNormalRight;
+    S32 mNormalTop;
     S32 mNormalBottom;
     S32 mPressedLeft;
-    S32 mPressedTop;
     S32 mPressedRight;
+    S32 mPressedTop;
     S32 mPressedBottom;
     S32 mFocusedLeft;
-    S32 mFocusedTop;
     S32 mFocusedRight;
+    S32 mFocusedTop;
     S32 mFocusedBottom;
     S32 mMaxChars;
     U32 mSelectedListBoxRed;

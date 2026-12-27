@@ -108,6 +108,7 @@ protected:
 private:
     friend class UIForm;
     friend class UICheckBox;
+    friend class UIComboBox;
     friend class UIRadioButton;
     friend class UITriStateCheckBox;
     friend class UIESliderChange;

@@ -283,6 +283,18 @@ which multiplayer between the original and a port would have to keep.
 | ee:0056278e (what undoes an action), 0066226d | Empty in every action of the scenario editor, so "undo" takes the action off the list and changes nothing ([GAMECODE.md](GAMECODE.md)) | code |
 | ee:005957f7 (a new map by an elevation map) | Never frees the heights it read. A file for the size with nothing but digits in its first 32 bytes is read past the end of the line's buffer | code |
 | ee:0059a706 (`EESEASaveScenario`) | Makes an event for the save dialog that it then forgets, and makes another | code |
+| lle:10038395 (`GESurface::SaveAsTGA`) | Width and height are the wrong way round in the file's header, so only square pictures come out right | code |
+| lle:10036a8f (`GESurface::SaveAsBMP`) | The file's size in its header is counted from the width in place of the height. Readers don't mind | code |
+| lle:100375ad, 100378d9 (`SaveAsJPG`, `SaveAsJPG2`), 10036d3d, 10036e18, 100370db (what reads one) | Keep libjpeg's `error_exit`, which ends the program: with a damaged JPEG, or when the surface can't be locked for writing | seen (`make difftest`) for the lock, code |
+| lle:10037f54 (`GESurface::LoadTGA`), 10036e18, 100370db (`LoadJPG`, `LoadJPG2`) | A picture is written to the surface by the file's size, not the surface's: one that is larger goes past its end. For the port to check | code |
+| lle:100279de, 10027c12 (`GEFontBitmap::Draw`) | A text drawn as polygons takes each character's first byte as an index, signed: bytes from 0x80 on are looked up before the table's start. The forms of the database use GDI, so it isn't seen | code |
+| lle:1006e769 (`UIFileComboBox`'s constructor) | Ignores the number of lines it's given | code |
+| lle:1006e9a2, 1006ee99 (`DeleteSelectedFile` of `UIFileComboBox` and `UIFileListBox`) | With several extensions, each is added to the name that already has the one before, so only the first one's file is deleted. An extension is taken to be 4 characters long | code |
+| lle:1007464a (`UIGraph::DrawGridText`) | The numbers along x are written by `FormatYValues`, those along y by `FormatXValues` | code |
+| lle:10073e32 (`UIGraph`'s constructor) | Its timer of 2 seconds is never started | code |
+| lle:100765c9 (`UILineGraph::DrawSeries`) | Looks whether a line is within the graph with top and bottom the wrong way round, and does nothing with the answer: lines aren't cut off at the edge | code |
+| lle:10068776, 10068a09, 1006972f (`UIControlsTable`: `CreateButton`, `CreateCheckBox`, `CreateRadioButton`) | The sound for the button's way down is given to `SetButtonUpSound`, too, in place of the one for the way up | code |
+| lle:10069c63 (`UIControlsTable::CreateTextLabel`) | A help label's text is set to the number of the string, not the string | code |
 
 ## Units that fire without a pause (open)
 

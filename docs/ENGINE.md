@@ -611,12 +611,9 @@ conductor can be off (`SetConductorState`), which is a setting of the game's.
 
 ## The user interface
 
-Decompiled (`src/lle/UI*`): events, hot keys, `UIForm`, `UIManager`, the
-backgrounds, `UIControl`, buttons (check boxes, radio, dual and blinking ones),
-labels, sliders, scroll bars, pictures, movies, lists (`UIListBox`, `UILBString`),
-the edit box, and the tables of fonts and backgrounds. Not yet: the table of
-controls, combo boxes, the status bar, graphs, the input method's window and
-scrolling labels.
+All of it is decompiled (`src/lle/UI*`): events, hot keys, `UIForm`, `UIManager`, the
+backgrounds, `UIControl` and every control, the tables of fonts, backgrounds and controls,
+and the input method's window.
 
 ### Where forms come from, and their layout
 
@@ -659,6 +656,20 @@ graphics thread draws from those: all visible forms' `DrawPolygons` within the
 scene, then `DrawText`. A control that's `SetDirty` is drawn as often as there
 are back buffers, and a form keeps a list of dirty rectangles with such a count.
 A port that draws everything in each frame needs neither the counts nor the lists.
+
+### Pictures and fonts
+
+`GESurface` reads and writes the pictures: TGA of 24 or 32 bits without compression, from any corner,
+JPEG, and "JPG2", which is two JPEGs in one file, the colours and then the alpha as grey, after two
+numbers that say where the second begins and ends. BMP is only written. Reading converts
+to the surface's format with `GEPackColor` for 16 bits, and to A8R8G8B8 for any of 32. A file's
+functions work on one that is open already, within an archive too: `FSFileSpec::FOpen`
+gives libjpeg its `FILE`. A port decodes to 32 bits in memory and needs none of the formats but one.
+
+`GEFontBitmap` draws a font's characters with GDI on textures of 256x256 (A4R4G4B4, the green as
+alpha), as many as it takes, from the font's first to its last character but one, by single bytes. It's
+only for texts drawn as polygons, so for none of the database's forms, and not for a text of the code pages with
+two bytes a character. A port's font renderer replaces it whole.
 
 ### Text
 
@@ -721,6 +732,34 @@ Input and text:
   clipboard, comes from the page's own events instead: `AddIMEResult`, `AddChar`,
   `Copy` and `Paste` are where to put it in.
 
+### The other controls, and what they take for granted about the size
+
+`UIControlsTable` is a row of the database's controls. `Create` makes the control as its form
+opens, `RelayoutControl` gives one that exists its rectangle and font again for another size. `SetupFont`
+is where fonts follow the window, for the rows with `mScalesFont`: texts of several lines, lists, combo and edit boxes take
+the font's size times the window's height by the form's `mDesignedHeight`, all others the height of
+the control without its borders.
+
+- **Combo boxes.** The database's rectangle holds the line and the open list. `Create` cuts it into the line, 20
+  pixels high or with `mScalesFont` the font's height and two borders (always 20 in a
+  `UIFileComboBox`), and what's left for the list. `RelayoutControl` doesn't: it sets the control's whole
+  rectangle, and the line, button and list within stay where they were.
+- The list opens below the line, or above it if it doesn't fit and there is more room there, cut
+  to the room in the window (`GEWindow::GetHeight`). A size that changes has to close it first.
+- **`UIStatusBar`** keeps the rectangle of its bar and of its text apart from its own.
+- **`UITLScrolling`** breaks its text into lines by its width and scrolls by whole pixels with a
+  timer, at so many lines a second: a new width needs the text again, as in an edit box.
+- **`UIScalableButton`** stretches the middle of a picture between its two ends, whose width stays in
+  the texture's pixels: any width, but a higher one looks squeezed.
+- **`UIGraph`, `UILineGraph`** work out all places from their rectangle at each `CopyData`, so they follow it,
+  with margins in pixels.
+- **`UIIMECandidate`** takes two factors of the window as it opens, at the control that has the keyboard.
+
+So a window of any size needs these from the menus: `RelayoutAllForms` with the lists closed; the
+parts of combo boxes, status bars, lists and edit boxes placed again; new line breaks for labels, edit boxes and
+scrolling texts; and the constant 20s scaled. With one factor for all of the UI (above) and a virtual
+height that never changes, only the width is left of that.
+
 ## An order for decompiling
 
 Leaves first, by the calls between classes' exported functions. Except where
@@ -741,6 +780,10 @@ noted, each step only calls earlier ones.
 | 11 | `SE` | 31k |
 | 12 | `NE`: messages (20k, much alike), protocol, record and playback, client, server | 54k |
 | 13 | `UI`: tables and backgrounds first; the other controls, `UIForm` and `UIManager` call each other (127k) | 134k |
+
+All of it is written but for what `tools/match.py` never compares: the containers' members that no code of ours
+makes, the initialisers of static variables (`$E...`; the ranges at `lle:10010000` to `10028000`, `10040000`, `10054000` and
+`10060000` hold only those two and inline destructors), and libraries.
 
 Steps 7, 11 and 12 only need 1 to 5, and 9 and 10 don't need each other, so
 several can go in parallel. The renderers can follow step 8, `tcp` and `mss`
