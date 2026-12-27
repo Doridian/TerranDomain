@@ -38,6 +38,8 @@ public:
     static EEE2DParticle *FUN_004ddbde(const GE3DPoint &location, EEGraphicEffect *effect);
     static EEE2DParticle *FUN_004ddc61(const GE3DLine &path, EEGraphicEffect *effect);
 
+    float GetBrightness() const { return mBrightness; }             // (our name)
+
 private:
     void FUN_004dddfa();                            // clears it
     S32 FUN_004dde48();                             // moves it on to now

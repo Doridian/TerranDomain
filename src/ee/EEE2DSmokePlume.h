@@ -25,6 +25,8 @@ public:
 
     float GetAge() const { return mAge; }                           // (our name)
 
+    float GetBrightness() const { return mBrightness; }             // (our name)
+
 protected:
     float mAge;                                     // 54 0 to 1, the share of its time
     GE3DPoint mPoint;                               // 58 where it is

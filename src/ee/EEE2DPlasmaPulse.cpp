@@ -144,6 +144,7 @@ S32 EEE2DPlasmaPulse::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 S32 EEE2DPlasmaPulse::Slot4c()
 {
     S32 result = keseOK;
+    GE3DPoint location;
     float time = mTime;
     U32 frameTime = mGraphic->mField_84[0];
     U32 frameCount = mGraphic->mFrameCounts[0];
@@ -156,8 +157,9 @@ S32 EEE2DPlasmaPulse::Slot4c()
         isAtStart = true;
     else
         isAtStart = false;
-    if (mUnit->mHitPoints != 0) {
-        GE3DPoint location;
+    if (mUnit->mHitPoints == 0) {
+        result = kEffectIsOver;
+    } else {
         const GEPhysicalModel &model = mUnit->GetComplexUnit()->mModel;
 
         location.SetX(model.GetLocation().GetX());
@@ -178,8 +180,6 @@ S32 EEE2DPlasmaPulse::Slot4c()
         FUN_004dedd0(FUN_0053bfa4(location, mGraphic, 0, mSound, newFrame, isNew));
         if (mSound != NULL)
             mSound->Dereference();
-    } else {
-        result = kEffectIsOver;
     }
     return result;
 }

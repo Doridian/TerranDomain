@@ -35,7 +35,8 @@ EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *unit, EEUnit *target, EEGra
     EEGraphicObject *graphic = unit->FUN_006178fb();
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
     U32 animation = complexUnit->mAnimation;
-    ModelPoints_00570597 *points = unit->FUN_006178fb()->mWeaponMounts[animation];
+    EEGraphicObject *mounts = unit->FUN_006178fb();
+    ModelPoints_00570597 *points = mounts->mWeaponMounts[complexUnit->mAnimation];
     float scale = unit->GetComplexUnit()->mModel.GetScale();
     float targetScale = target->GetComplexUnit()->mModel.GetScale();
     U32 frame = complexUnit->mModel.GetFrame();
@@ -59,14 +60,17 @@ EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *unit, EEUnit *target, EEGra
         }
         points->FUN_004daa16(targetTransformation, targetScale);
     } else {
-        transformation.Apply(unit->FUN_006178fb()->mAttackPoint, start);
+        const GE3DPoint &middle = unit->FUN_006178fb()->mAttackPoint;
+
+        transformation.Apply(middle, start);
     }
     point = target->FUN_006178fb()->mAttackPoint;
     targetTransformation.Apply(point, end);
     direction.SetX(end.GetX() - start.GetX());
     direction.SetY(end.GetY() - start.GetY());
     direction.SetZ(end.GetZ() - start.GetZ());
-    mPath.Define(start, direction);
+    mPath.SetStart(start);
+    mPath.SetDirection(direction);
     direction.Normalize();
     FUN_004d8e4f(start);
 }
@@ -80,7 +84,8 @@ EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *unit, const GE3DPoint &targ
     EEGraphicObject *graphic = unit->FUN_006178fb();
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
     U32 animation = complexUnit->mAnimation;
-    ModelPoints_00570597 *points = unit->FUN_006178fb()->mWeaponMounts[animation];
+    EEGraphicObject *mounts = unit->FUN_006178fb();
+    ModelPoints_00570597 *points = mounts->mWeaponMounts[animation];
     float scale = unit->GetComplexUnit()->mModel.GetScale();
     U32 frame = complexUnit->mModel.GetFrame();
     U32 weapon = complexUnit->mUnknown2e8;
@@ -102,12 +107,15 @@ EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *unit, const GE3DPoint &targ
             points->GetConstPoint(weapon)->FUN_004d4ec4(frame, transformation, start);
         }
     } else {
-        transformation.Apply(unit->FUN_006178fb()->mAttackPoint, start);
+        const GE3DPoint &middle = unit->FUN_006178fb()->mAttackPoint;
+
+        transformation.Apply(middle, start);
     }
     direction.SetX(target.GetX() - start.GetX());
     direction.SetY(target.GetY() - start.GetY());
     direction.SetZ(target.GetZ() - start.GetZ());
-    mPath.Define(start, direction);
+    mPath.SetStart(start);
+    mPath.SetDirection(direction);
     direction.Normalize();
     FUN_004d8e4f(start);
 }

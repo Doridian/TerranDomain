@@ -26,6 +26,7 @@ UString EEE2DSmokeMuzzleBlast::DAT_008d22a8("EEE2DSmokeMuzzleBlast-Data");
 EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect)
     : EEEffect2D(NULL, effect, DAT_008d2668, kEffectSmokeMuzzleBlast, false)
 {
+    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin();
     GE3DPoint start;
     GE3DPoint end;
     GE3DPoint point;

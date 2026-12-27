@@ -62,6 +62,7 @@ public:
     float GetTickTime() const { return mTickTime; }     // (our name)
     float GetUnknown88() const { return mUnknown88; }
     float GetUnknown8c() const { return mUnknown8c; }
+    float GetUnknown94() const { return mUnknown94; }
 
     static UString DAT_00919b58;                    // the thread's data's name
 

@@ -51,6 +51,7 @@ public:
     float GetField_ac() const { return mField_ac; }
     float GetField_b4() const { return mField_b4; }
     float GetField_b8() const { return mField_b8; }
+    float GetField_bc() const { return mField_bc; }
     float GetField_c0() const { return mField_c0; }
     float GetField_c4() const { return mField_c4; }
     float GetField_c8() const { return mField_c8; }
@@ -76,7 +77,7 @@ public:
     float mField_b0;
     float mField_b4;
     float mField_b8;
-    S32 mField_bc;
+    float mField_bc;
     float mField_c0;
     float mField_c4;
     float mField_c8;

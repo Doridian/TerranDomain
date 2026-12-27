@@ -61,7 +61,6 @@ EEE2DParticle *EEE2DParticle::FUN_004ddab2(EEUnit *unit, EEGraphicEffect *effect
 {
     GE3DPoint location;
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
-    GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
     EEE2DParticle *particle = DAT_008d2208.New();
 
     if (particle->GetReferenceCount() == 0)
@@ -69,24 +68,26 @@ EEE2DParticle *EEE2DParticle::FUN_004ddab2(EEUnit *unit, EEGraphicEffect *effect
     particle->FUN_004fa0e9(unit, effect, DAT_008d2668, false);
     particle->FUN_004dddfa();
     if (complexUnit != NULL) {
-        location.SetX(complexUnit->mModel.GetLocation().GetX());
-        location.SetY(complexUnit->mModel.GetLocation().GetY());
-        location.SetZ(complexUnit->mModel.GetLocation().GetZ());
+        const GEPhysicalModel &model = complexUnit->mModel;
+
+        location.SetX(model.GetLocation().GetX());
+        location.SetY(model.GetLocation().GetY());
+        location.SetZ(model.GetLocation().GetZ());
     } else {
-        U32 y = unit->GetTileY();
-        U32 x = unit->GetTileX();
+        S32 x = unit->GetTileX();
+        S32 y = unit->GetTileY();
 
         location.SetX(unit->mClass->mField_194 * 0.5f + unit->GetTileX());
         location.SetY(unit->mClass->mField_194 * 0.5f + unit->GetTileY());
-        if (mesh.GetIsValidPoint(x, y))
-            location.SetZ(mesh.GetMeshZ(location.GetX(), location.GetY()));
+        if (EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetIsValidTile(unit->GetTileX(), unit->GetTileY()))
+            location.SetZ(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetMeshZ(location.GetX(), location.GetY()));
         else
             location.SetZ(0.0f);
     }
     particle->FUN_004d8e4f(location);
     particle->mDrawnLocation = location;
-    particle->mLastTime = gPhysicsThread->mUnknown94;
-    particle->mDuration = (U32)effect->mField_8c;
+    particle->mLastTime = gPhysicsThread->GetUnknown94();
+    particle->mDuration = effect->GetField_8c();
     return particle;
 }
 
@@ -100,8 +101,8 @@ EEE2DParticle *EEE2DParticle::FUN_004ddbde(const GE3DPoint &location, EEGraphicE
     particle->FUN_004dddfa();
     particle->FUN_004d8e4f(location);
     particle->mDrawnLocation = location;
-    particle->mLastTime = gPhysicsThread->mUnknown94;
-    particle->mDuration = (U32)effect->mField_8c;
+    particle->mLastTime = gPhysicsThread->GetUnknown94();
+    particle->mDuration = effect->GetField_8c();
     return particle;
 }
 
@@ -116,8 +117,8 @@ EEE2DParticle *EEE2DParticle::FUN_004ddc61(const GE3DLine &path, EEGraphicEffect
     particle->FUN_004d8e4f(path.GetStart());
     particle->mDrawnLocation = path.GetStart();
     particle->mVelocity = path.GetDirection();
-    particle->mLastTime = gPhysicsThread->mUnknown94;
-    particle->mDuration = (U32)effect->mField_8c;
+    particle->mLastTime = gPhysicsThread->GetUnknown94();
+    particle->mDuration = effect->GetField_8c();
     return particle;
 }
 
@@ -138,19 +139,17 @@ void EEE2DParticle::FUN_004f8b6c()
 
 S32 EEE2DParticle::Slot30()
 {
+    U32 fixed = mEffect->GetField_90();
+
     mTime = 0.0f;
-    if (mEffect->mField_90 != 0)
-        mRoll = 0.0f;
-    else
-        mRoll = FUN_004f8c9c() * kTwoPi;
+    mRoll = fixed == 0 ? FUN_004f8c9c() * kTwoPi : 0.0f;
     SetRadius(mEffect->GetField_7c());
 
-    float middle = mEffect->GetField_b0();
-    float spread = mEffect->GetField_b4();
+    float lowest = mEffect->GetField_b0() - mEffect->GetField_b4();
 
-    mBrightness = FUN_004f8c48(middle - spread, spread + middle);
+    mBrightness = FUN_004f8c9c() * (mEffect->GetField_b0() + mEffect->GetField_b4() - lowest) + lowest;
     mBrightness = mBrightness > 0.0f ? mBrightness : 0.0f;
-    mBrightness = mBrightness < 1.0f ? mBrightness : 1.0f;
+    mBrightness = GetBrightness() < 1.0f ? GetBrightness() : 1.0f;
     mGraphic = FUN_004f8ca7();
     return mGraphic->FUN_004d29bc();
 }
@@ -172,63 +171,75 @@ void EEE2DParticle::FUN_004dddfa()
 S32 EEE2DParticle::FUN_004dde48()
 {
     S32 result = keseOK;
-    float tick = gPhysicsThread->mUnknown94 - mLastTime;
+    float now = gPhysicsThread->GetUnknown94();
+    float tick = now - mLastTime;
 
-    if (tick >= -0.0001f && tick <= 0.0001f)
-        return keseOK;
-    if (gPhysicsThread->mUnknowne6)
-        return keseOK;
-    mLastTime = gPhysicsThread->mUnknown94;
+    if ((tick < -0.0001f || tick > 0.0001f) && !gPhysicsThread->mUnknowne6) {
+        mLastTime = now;
+        mTime += tick;
 
-    U32 duration = mEffect->mField_8c;
+        U32 duration = mEffect->GetField_8c();
 
-    mTime += tick;
-    if (mTime <= duration) {
-        GE3DPoint location;
-        GEVector normal;
-        GEVector wind = EEWorld::DAT_00918300.mWind;
-        float seconds = tick * 0.001f;
-        float friction = -mEffect->GetField_d4();
-        float fall = -mEffect->GetField_c8();
+        if (mTime <= duration) {
+            GEVector force(0.0f, 0.0f, -mEffect->GetField_c8());
+            GEVector wind = EEWorld::DAT_00918300.mWind;
+            GE3DPoint location = mLocation;
+            GEVector normal;
+            float seconds = tick * 0.001f;
+            float friction = -mEffect->GetField_d4();
+            GEVector slow;
 
-        mVelocity.SetX(mVelocity.GetX() + friction * mVelocity.GetX() * seconds);
-        mVelocity.SetY(mVelocity.GetY() + friction * mVelocity.GetY() * seconds);
-        mVelocity.SetZ(mVelocity.GetZ() + (fall + friction * mVelocity.GetZ()) * seconds);
-        location.SetX(mLocation.GetX() + (mVelocity.GetX() * seconds + wind.GetX() * mEffect->GetField_cc() * seconds));
-        location.SetY(mLocation.GetY() + (mVelocity.GetY() * seconds + wind.GetY() * mEffect->GetField_cc() * seconds));
-        location.SetZ(mLocation.GetZ() + (mVelocity.GetZ() * seconds + mEffect->GetField_b8() * seconds
-                                          + wind.GetZ() * mEffect->GetField_cc() * seconds));
-        if (mEffect->mField_dd) {
-            GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
-            U32 y = UMFloorUnsigned(location.GetY());
-            U32 x = UMFloorUnsigned(location.GetX());
+            mVelocity.Scale(friction, slow);
 
-            if (mesh.GetIsValidPoint(x, y)) {
-                float ground = mesh.GetMeshZ(location.GetX(), location.GetY());
+            force += slow;
+            mVelocity.SetX(force.GetX() * seconds + mVelocity.GetX());
+            mVelocity.SetY(force.GetY() * seconds + mVelocity.GetY());
+            mVelocity.SetZ(force.GetZ() * seconds + mVelocity.GetZ());
 
-                if (location.GetZ() <= ground) {
-                    mesh.GetMeshNormal(location.GetX(), location.GetY(), normal);
-                    if (normal.DotProduct(mVelocity) < 0.0f) {
-                        location.SetZ(ground);
+            float moveX = mVelocity.GetX() * seconds;
+            float driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
+            float moveY = mVelocity.GetY() * seconds;
+            float driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
+            float moveZ = mVelocity.GetZ() * seconds;
+            float driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
+            float rise = mEffect->GetField_b8() * seconds;
 
-                        float bounce = (-1.0f - mEffect->GetField_d0()) * normal.DotProduct(mVelocity) / normal.GetMagnitudeSquared();
+            location.SetX(driftX + moveX + location.GetX());
+            location.SetY(driftY + moveY + location.GetY());
+            location.SetZ(driftZ + rise + moveZ + location.GetZ());
+            if (mEffect->mField_dd) {
+                GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
+                U32 y = UMFloorUnsigned(location.GetY());
+                U32 x = UMFloorUnsigned(location.GetX());
 
-                        mVelocity.SetX(mVelocity.GetX() + normal.GetX() * bounce);
-                        mVelocity.SetY(mVelocity.GetY() + normal.GetY() * bounce);
-                        mVelocity.SetZ(mVelocity.GetZ() + normal.GetZ() * bounce);
+                if (mesh.GetIsValidTile(x, y)) {
+                    float ground = mesh.GetMeshZ(location.GetX(), location.GetY());
+
+                    if (location.GetZ() <= ground) {
+                        mesh.GetMeshNormal(location.GetX(), location.GetY(), normal);
+                        if (normal.DotProduct(mVelocity) < 0.0f) {
+                            location.SetZ(ground);
+
+                            float bounce = normal.DotProduct(mVelocity) * (-1.0f - mEffect->GetField_d0())
+                                           / normal.DotProduct(normal);
+
+                            mVelocity.SetX(normal.GetX() * bounce + mVelocity.GetX());
+                            mVelocity.SetY(normal.GetY() * bounce + mVelocity.GetY());
+                            mVelocity.SetZ(normal.GetZ() * bounce + mVelocity.GetZ());
+                        }
                     }
+                } else {
+                    result = kEffectIsOver;
                 }
-            } else {
-                result = kEffectIsOver;
             }
+            if (result == keseOK) {
+                mAge = mTime / mEffect->GetField_8c();
+                mDrawnLocation = location;
+                mHasMoved = true;
+            }
+        } else {
+            result = kEffectIsOver;
         }
-        if (result == keseOK) {
-            mAge = mTime / (U32)mEffect->mField_8c;
-            mDrawnLocation = location;
-            mHasMoved = true;
-        }
-    } else {
-        result = kEffectIsOver;
     }
     return result;
 }
@@ -247,7 +258,7 @@ S32 EEE2DParticle::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
     EEEffect2D::FUN_004f8d38(major, minor, file);
     mGraphic = FUN_004f8ca7();
     mGraphic->FUN_004d29bc();
-    if (major == 0 && minor < 0xda) {
+    if (major <= 0 && minor <= 0xd9) {
         result = mVelocity.Load(*file);
         if (result != keseOK)
             return result;
@@ -261,6 +272,9 @@ S32 EEE2DParticle::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
         if (result != keseOK)
             return result;
         mLastTime = 0.0f;
+        mDrawnLocation = mLocation;
+        mDuration = mEffect->GetField_8c();
+        mHasMoved = false;
     } else {
         result = mVelocity.Load(*file);
         if (result != keseOK)
@@ -275,25 +289,25 @@ S32 EEE2DParticle::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
         if (result != keseOK)
             return result;
         result = file->Read(mLastTime);
+        mDrawnLocation = mLocation;
+        mDuration = mEffect->GetField_8c();
+        mHasMoved = false;
     }
-    mDrawnLocation = mLocation;
-    mDuration = (U32)mEffect->mField_8c;
-    mHasMoved = false;
     return result;
 }
 
 S32 EEE2DParticle::Slot18()
 {
-    if (mEffect->mField_dc) {
+    if (!mEffect->mField_dc) {
         float alphaReference = mEffect->GetAlphaReference();
 
-        FUN_004f8e65(mDrawnLocation, GEColor(mEffect->GetField_c0(), mEffect->GetField_c4(), mEffect->GetField_c8()), mRoll,
+        FUN_004f931c(mDrawnLocation, GEColor(mEffect->GetField_bc(), mEffect->GetField_c0(), mEffect->GetField_c4()), mRoll,
                      mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mAge,
                      (1.0f - mAge) * mEffect->GetField_ac(), mBrightness, alphaReference);
     } else {
         float alphaReference = mEffect->GetAlphaReference();
 
-        FUN_004f931c(mDrawnLocation, GEColor(mEffect->GetField_c0(), mEffect->GetField_c4(), mEffect->GetField_c8()), mRoll,
+        FUN_004f8e65(mDrawnLocation, GEColor(mEffect->GetField_bc(), mEffect->GetField_c0(), mEffect->GetField_c4()), mRoll,
                      mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mAge,
                      (1.0f - mAge) * mEffect->GetField_ac(), mBrightness, alphaReference);
     }
@@ -324,11 +338,12 @@ S32 EEE2DParticle::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 
 S32 EEE2DParticle::Slot4c()
 {
-    if (gPhysicsThread->mUnknown94 - mLastTime + mTime > mDuration)
-        return kEffectIsOver;
-    if (mHasMoved) {
-        mHasMoved = false;
-        FUN_004d8e4f(mDrawnLocation);
+    if (gPhysicsThread->GetUnknown94() - mLastTime + mTime <= mDuration) {
+        if (mHasMoved) {
+            mHasMoved = false;
+            FUN_004d8e4f(mDrawnLocation);
+        }
+        return keseOK;
     }
-    return keseOK;
+    return kEffectIsOver;
 }

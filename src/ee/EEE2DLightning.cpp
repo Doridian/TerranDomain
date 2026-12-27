@@ -100,7 +100,6 @@ S32 EEE2DLightning::Slot18()
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
     U32 screen = DAT_00919428;
     GEModel *model = mModel;
-    GEMaterial *material = model->GetMaterial(0);
     float size = mEffect->GetField_7c();
     S32 result = keseOK;
     float left;
@@ -121,7 +120,7 @@ S32 EEE2DLightning::Slot18()
 
         GETexture *texture = mGraphic->mTextures[0];
 
-        material->SetTexture(texture, screen);
+        model->GetMaterial(0)->SetTexture(texture, screen);
 
         const GE3DPoint &point = mLocation;
 

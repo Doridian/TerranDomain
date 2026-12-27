@@ -26,17 +26,18 @@ UString EEE2DSmokePlume::DAT_008d22c0("EEE2DSmokePlume-Data");
 EEE2DSmokePlume::EEE2DSmokePlume(const GE3DPoint &location, EEGraphicEffect *effect, U32 kind)
     : EEEffect2D(NULL, effect, DAT_008d2668, kind, false)
 {
-    float middle = mEffect->GetField_ac();
-    float spread = mEffect->GetField_b0();
+    float lowest = mEffect->GetField_ac() - mEffect->GetField_b0();
+    float highest = mEffect->GetField_ac() + mEffect->GetField_b0();
 
     mPoint = location;
     mAge = 0.0f;
     mGraphic = NULL;
     mDrawnAge = 0.0f;
     mRoll = FUN_004f8c9c() * kTwoPi;
-    mBrightness = FUN_004f8c48(middle - spread, spread + middle);
-    mBrightness = mBrightness > 0.0f ? mBrightness : 0.0f;
-    mBrightness = mBrightness < 1.0f ? mBrightness : 1.0f;
+    
+    mBrightness = FUN_004f8c9c() * (highest - lowest) + lowest;
+    mBrightness = GetBrightness() > 0.0f ? GetBrightness() : 0.0f;
+    mBrightness = GetBrightness() < 1.0f ? GetBrightness() : 1.0f;
 }
 
 EEE2DSmokePlume::EEE2DSmokePlume(U32 kind) : EEEffect2D(DAT_008d2668, kind, false)

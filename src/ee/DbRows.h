@@ -432,7 +432,7 @@ struct DbGfxEffectRow {
     float field_b0;
     float field_b4;
     float field_b8;
-    S32 field_bc;
+    float field_bc;
     float field_c0;
     float field_c4;
     float field_c8;
