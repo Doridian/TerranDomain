@@ -3696,7 +3696,64 @@
 00575324	EEGraphicObject::FUN_00575324	match	
 00579460	EEScenarioManager::FUN_00579460	match	
 0057ed54	EEScenarioManager::FUN_0057ed54	match	
+00586f76	EESEUIBuildGate::FUN_0063fb12	match	
+00586f92	EESEUIBuildGate::FUN_0063fb2d	match	
+00586fcc	EESEUIBuildWall::FUN_0063fdb4	match	
+00586fe5	EESEUIBuildWall::FUN_0063fb2d	match	
 00589864	EEUIFScenarioEditor::FUN_00589864	match	
+005898c7	EEUIFSELBUnitList::EEUIFSELBUnitList	match	
+00589963	EEUIFSELBUnitList::`scalar deleting dtor'	match	
+00589993	EEUIFSELBUnitList::ButtonUp	match	
+005899bc	EEUIFSELBUnitList::FUN_005899bc	match	
+00589b13	EEUIFSELBUnitList::FUN_00589b13	match	
+00589b52	FUN_00589b52	match	
+00589b8e	FUN_00589b8e	match	
+00589c0f	FUN_00589c0f	match	
+00589c4b	EEUIFSELBUnitList::UpdateKeyboard	match	
+00589c83	EEUIFSELBCargoList::EEUIFSELBCargoList	match	
+00589d0e	EEUIFSELBCargoList::`scalar deleting dtor'	match	
+00589d3e	EEUIFSELBCargoList::FUN_00589d3e	match	
+00589e29	EEUIFSELBCargoList::FUN_00589e29	match	
+00589e7b	EEUIFSEBUnitType::EEUIFSEBUnitType	match	
+00589f55	EEUIFSEBUnitType::`scalar deleting dtor'	match	
+00589f78	EEUIFSEBUnitType::Check	match	
+00589fdd	EEUIFSEBRotation::EEUIFSEBRotation	match	
+0058a280	EEUIFSEBRotation::MouseRButtonUp	match	
+0058a286	EEUIFSEBRotation::`scalar deleting dtor'	match	
+0058a2a2	EEUIFSEBRotation::~EEUIFSEBRotation	match	
+0058a2e5	EEUIFSEBRotation::ButtonUp	match	
+0058a38a	EEUIFSEBRotation::MouseLButtonDown	match	
+0058a39a	EEUIFSEBRotation::MouseRButtonDown	match	
+0058a3a7	EEUIFSEBRotation::FUN_0058a3a7	match	
+0058a406	EEUIFSEBRotation::FUN_0058a406	match	
+0058a434	EEUIFSEBRotation::FUN_0058a434	match	
+0058a4f8	EEUIFSEBRotation::UpdateKeyboard	match	
+0058a5b5	EEUIFSEBRotation::FUN_0058a5b5	match	
+0058a650	EEUIFSEBRemoveCargo::ButtonUp	match	
+0058a672	EEUIFSEBRemoveCargo::EEUIFSEBRemoveCargo	match	
+0058a6eb	EEUIFSEBRemoveCargo::`scalar deleting dtor'	match	
+0058b7c6	EESEUnit::`scalar deleting dtor'	match	
+0058b7e2	EESEUnit::~EESEUnit	equiv	
+0058b97f	EESEUnit::FUN_0058b97f	match	
+0058b9d7	EESEUnit::FUN_0058b9d7	match	
+0058b9f4	EESEUnit::FUN_0058b9f4	match	
+0058bc86	EESEUnit::FUN_0058bc86	match	
+0058bcd0	EESEUnit::FUN_0058bcd0	equiv	
+0058bd07	EESEUnit::FUN_0058bd07	match	
+0058bd25	EESEUnit::FUN_0058bd25	equiv	
+0058bdeb	EESEUnit::FUN_0058bdeb	match	
+0058be4b	EESEUnit::FUN_0058be4b	match	
+0058be5d	EESEUnit::FUN_0058be5d	match	
+0058becb	EESEUnit::FUN_0058becb	match	
+0058bef0	EESEUnit::FUN_0058bef0	match	
+0058befb	EESEUnit::FUN_0058befb	match	
+0058bf31	EESEUnit::FUN_0058bf31	match	
+0058bf37	EESEUnit::FUN_0058bf37	match	
+0058c025	EESEUnit::FUN_0058c025	equiv	
+0058c1df	EESEUnit::FUN_0058c1df	equiv	
+0058c2f5	EESEUnit::FUN_0058c2f5	match	
+0058c4f1	EESEUnit::FUN_0058c4f1	match	
+0058c780	EESEUnit::FUN_0058c780	match	
 0058c831	EEUIBuildWall::EEUIBuildWall	match	
 0058c86b	EEUIBuildWall::`scalar deleting dtor'	match	
 0058c888	EEUIBuildGate::`scalar deleting dtor'	match	
@@ -3751,11 +3808,25 @@
 0059119b	EEUIFSEESElevation::`scalar deleting dtor'	match	
 005911b7	EEUIFSEESElevation::~EEUIFSEESElevation	match	
 005911dd	EEUIFSEESElevation::ChangeRange	match	
+00591225	EEUIFSEMainButton::EEUIFSEMainButton	equiv	
 00591586	EEUIFSEMainButton::`scalar deleting dtor'	match	
 005915a2	EEUIFSEMainButton::~EEUIFSEMainButton	match	
 005915cd	EEUIFSEMainButton::Check	match	
 0059162b	EEUIFSEMainButton::FUN_0059162b	match	
 00591670	EEUIFSEMainButton::UnCheck	match	
+00591697	UIBMap::ButtonUp	match	
+005916ad	UIRBMap::Check	equiv	
+00591811	UIRBMap::FUN_00591811	match	
+0059196c	EEUIFSEEMapType::ProcessEvent	match	
+0059198c	EEUIFSEMap::EEUIFSEMap	equiv	
+00593840	UIBMap::`scalar deleting dtor'	match	
+00593863	UIRBMap::`scalar deleting dtor'	match	
+00593886	EEUIFSEEMapType::`scalar deleting dtor'	match	
+005938b1	EEUIFSEMap::`scalar deleting dtor'	match	
+005938cd	EEUIFSEMap::~EEUIFSEMap	match	
+00593a23	EEUIFSEMap::FUN_00593a23	match	
+00593b92	EEUIFSEMap::FUN_00593b92	match	
+00593c65	EEUIFSEMap::FUN_0058bf37	match	
 00593cb6	EEUIFSEPaint::EEUIFSEPaint	match	
 00593d5e	EEUIFSEPaint::`scalar deleting dtor'	match	
 00593d7a	EEUIFSEPaint::~EEUIFSEPaint	match	
@@ -3786,6 +3857,8 @@
 00594be5	EEUIFSEUndo::`scalar deleting dtor'	match	
 00594c16	EEUIFSERedo::ButtonUp	match	
 00594c34	EEAUndo::FUN_0040164c	match	
+00595247	Class_00594c3f::~Class_00594c3f	match	
+005952c4	Class_00594c3f::FUN_005952c4	match	
 005952d3	EEAQuickSaveLoad::FUN_0040164c	match	
 0059554b	EEAQuickSaveLoad::FUN_0059554b	match	
 005955c3	EESEACreateBlankMap::EESEACreateBlankMap	match	
@@ -3793,6 +3866,8 @@
 005957f7	EESEACreateBlankMap::FUN_005957f7	equiv	
 005963a7	EEAction::EEAction	match	
 005963c0	EESEAPaintTerrain::`scalar deleting dtor'	match	
+005963f2	EESEACreateRandomMap::EESEACreateRandomMap	match	
+00596426	EESEACreateRandomMap::FUN_0040164c	match	
 00596889	EESEADeleteUnit::EESEADeleteUnit	match	
 005968c5	EESEADeleteUnit::EESEADeleteUnit	match	
 00596913	EESEADeleteUnit::FUN_00596913	match	
@@ -3870,6 +3945,7 @@
 005994dc	EEPlacedGate::EEPlacedGate	match	
 005994ef	EESEAPlaceUnit::FUN_0040164c	match	
 005996f8	EEPlacedUnit::operator=	match	
+0059972a	EESEAPlaceUnit::FUN_0059972a	equiv	
 005999a6	std::vector<EEPlacedUnit, std::allocator<EEPlacedUnit> >::back	match	
 005999d9	std::vector<EEPlacedUnit, std::allocator<EEPlacedUnit> >::pop_back	match	
 00599a48	std::vector<EEPlacedUnit, std::allocator<EEPlacedUnit> >::size	match	
@@ -5760,6 +5836,10 @@
 0064a60d	EEMExplore::EEMExplore	match	
 0064a65e	EEMIncrementRallyTimer::EEMIncrementRallyTimer	match	
 0064a68b	EEMKillUnit::EEMKillUnit	match	
+0064bf62	EEUIFileComboBox::EEUIFileComboBox	match	
+0064c023	EEUIFileComboBox::FUN_0064c023	equiv	
+0064c1a0	EEUIFileComboBox::`scalar deleting dtor'	match	
+0064c1bc	EEUIFileComboBox::~EEUIFileComboBox	match	
 0064c3a1	Class_0064c3a1::Class_0064c3a1	match	
 0064c561	Class_0064c3a1::FUN_0064c561	equiv	
 0064c6e0	Class_0064c3a1::FUN_0064c6e0	match	
@@ -6324,4 +6404,10 @@
 00664f83	EEUnitAreaEffectList::FUN_00664f83	match	
 00664fac	UReferenceContainer<EEAreaEffect *>::FUN_0055ceef	match	
 0066502d	UReferenceContainer<EEAreaEffect *>::FUN_0055d34b	match	
+0066d402	FUN_0066d402	equiv	
+0066d5bc	FUN_0066d5bc	match	
+0066d5d7	FUN_0066d5d7	match	
+0066d5e9	FUN_0066d5e9	match	
+0066d650	FUN_0066d650	match	
+0066d65e	FUN_0066d65e	match	
 006751fd	EEUGExplore::FUN_004c209f	match	
