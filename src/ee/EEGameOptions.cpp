@@ -148,7 +148,7 @@ EEGameOptions::~EEGameOptions()
 
 EEGameOptions &EEGameOptions::operator=(const EEGameOptions &other)
 {
-    S32 map;
+    U32 map;
     if (other.mGameType < 5)
         mGameType = other.mGameType;
     else

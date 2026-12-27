@@ -71,6 +71,8 @@ public:
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 
+    void SetName(const UWideString &name) { mName = name; }         // (our name)
+
     UWideString mName;                  // c who says it (our name)
 };
 
@@ -78,7 +80,7 @@ ASSERT_SIZE(EEUIELEChat, 0x20);
 
 class EEUIELEIncChangeColor : public UIEvent {
 public:
-    EEUIELEIncChangeColor(U32 color) : mColor(color) {}
+    EEUIELEIncChangeColor(U32 color) { mColor = color; }
     virtual ~EEUIELEIncChangeColor() {}
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
@@ -92,7 +94,7 @@ ASSERT_SIZE(EEUIELEIncChangeColor, 0x10);
 
 class EEUIELEDecChangeColor : public UIEvent {
 public:
-    EEUIELEDecChangeColor(U32 color) : mColor(color) {}
+    EEUIELEDecChangeColor(U32 color) { mColor = color; }
     virtual ~EEUIELEDecChangeColor() {}
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);

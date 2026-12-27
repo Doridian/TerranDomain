@@ -110,6 +110,8 @@ public:
         mMapType = wide;
     }
 
+    void SetPlayer(U32 slot, const EEPlayerOptions &player) { mPlayers[slot] = player; }       // (our name)
+
     EEPlayerOptions mPlayers[kNumPlayerOptions];
     UWideString mField_380;     // a campaign's archive
     UWideString mField_394;

@@ -77,7 +77,7 @@ const UWideString &FUN_0066d650(U32 index)
     return EERandomMap::sRandomMapGenerators[index].mFile;
 }
 
-S32 FUN_0066d65e(const UWideString &name, S32 &index)
+S32 FUN_0066d65e(const UWideString &name, U32 &index)
 {
     S32 result = kErrorNotFound;
     for (U32 i = 0; i < EERandomMap::sRandomMapGenerators.size(); i++)

@@ -758,7 +758,7 @@ static void FUN_005ca702(U32 player)
 
     ((UIComboBox *)gUIManager->GetFormByID(kFormGameSetup)->GetControl(kPlayerType + kept->mPlayer))
         ->SetCurrentSelection(0);
-    delete kept;
+    delete (void *)kept;                    // docs/BUGS.md: its strings stay
 }
 
 static void FUN_005ca733(U32 object)
@@ -769,7 +769,7 @@ static void FUN_005ca733(U32 object)
     EEPlayerOptions player(*(EEPlayerOptions *)object);
     Class_004c2fc1 game;
 
-    delete (EEPlayerOptions *)object;
+    delete (void *)object;                  // docs/BUGS.md: its strings stay
     EEWorld::DAT_00918300.GetGameOptions().mLock->WriteLock();
     player.mIsReady = false;
     player.mCivilization = DAT_00917bb0.GetField_10(kRowCitizenBonus);
@@ -787,6 +787,7 @@ static void FUN_005ca733(U32 object)
         DAT_00919850->FUN_004cb163(game);
     EEWorld::DAT_00918300.GetGameOptions().mPlayers[player.mPlayer] = player;
     EEWorld::DAT_00918300.GetGameOptions().mLock->WriteUnlock();
+    LESS_INLINING; LESS_INLINING;
 }
 
 // The host is ready for the computer's players, too
@@ -838,7 +839,10 @@ S32 EEUIELEChangeReady::ProcessEvent(UIForm *form, UIEntity *entity)
             other = EEWorld::DAT_00918300.GetGameOptions().mPlayers[0];
             FUN_005cc14a(player, other, kAllPlayerOptions);
         }
-        form->GetControl(kCancel)->SetDisplayMode(box->GetIsChecked() != true);
+        if (box->GetIsChecked() == true)
+            form->GetControl(kCancel)->SetDisplayMode(kDisplayHidden);
+        else
+            form->GetControl(kCancel)->SetDisplayMode(kDisplayShown);
     }
     EEWorld::DAT_00918300.GetGameOptions().mLock->WriteUnlock();
     return 0;
@@ -1092,6 +1096,7 @@ static S32 FUN_005cb5df(const UString &directory, const UString &extension, UStr
         gUIManager->GetFormByID(kFormLoad)->GetManager()->Pop();
         FUN_005ce239();
     }
+    LESS_INLINING_4;
     return error;
 }
 
@@ -1151,7 +1156,7 @@ static S32 FUN_005cb9af(EEPSaveGameHeader *header)
                 places.back().mColor = saved.mColor;
                 places.back().mTeam = saved.mTeam;
                 places.back().mField_36 = saved.mField_36;
-                EEWorld::DAT_00918300.GetGameOptions().mPlayers[places.back().mPlayer] = places.back();
+                EEWorld::DAT_00918300.GetGameOptions().SetPlayer(places.back().mPlayer, places.back());
                 places.pop_back();
             next:;
             }
@@ -1161,9 +1166,9 @@ static S32 FUN_005cb9af(EEPSaveGameHeader *header)
             humans.back().mColor = saved.mColor;
             humans.back().mTeam = saved.mTeam;
             humans.back().mField_36 = saved.mField_36;
-            EEWorld::DAT_00918300.GetGameOptions().mPlayers[humans.back().mPlayer] = humans.back();
+            EEWorld::DAT_00918300.GetGameOptions().SetPlayer(humans.back().mPlayer, humans.back());
             humans.pop_back();
-            for (i = 1; i < kNumPlayerOptions; i++) {
+            for (i = 1; i < (S32)kNumPlayerOptions; i++) {
                 if (i < header->mPlayerCount - 1) {
                     saved = header->mOptions.mPlayers[i];
                     if (saved.mField_36 == true) {
@@ -1174,14 +1179,14 @@ static S32 FUN_005cb9af(EEPSaveGameHeader *header)
                         places.back().mColor = saved.mColor;
                         places.back().mTeam = saved.mTeam;
                         places.back().mField_36 = saved.mField_36;
-                        EEWorld::DAT_00918300.GetGameOptions().mPlayers[places.back().mPlayer] = places.back();
+                        EEWorld::DAT_00918300.GetGameOptions().SetPlayer(places.back().mPlayer, places.back());
                         places.pop_back();
                     } else if (humans.size() > 0) {
                         humans.back().mCivilization = saved.mCivilization;
                         humans.back().mColor = saved.mColor;
                         humans.back().mTeam = saved.mTeam;
                         humans.back().mField_36 = saved.mField_36;
-                        EEWorld::DAT_00918300.GetGameOptions().mPlayers[humans.back().mPlayer] = humans.back();
+                        EEWorld::DAT_00918300.GetGameOptions().SetPlayer(humans.back().mPlayer, humans.back());
                         humans.pop_back();
                     } else {
                         places.back().mType = kPlayerTypeOpen;
@@ -1191,14 +1196,14 @@ static S32 FUN_005cb9af(EEPSaveGameHeader *header)
                         places.back().mColor = saved.mColor;
                         places.back().mTeam = saved.mTeam;
                         places.back().mField_36 = saved.mField_36;
-                        EEWorld::DAT_00918300.GetGameOptions().mPlayers[places.back().mPlayer] = places.back();
+                        EEWorld::DAT_00918300.GetGameOptions().SetPlayer(places.back().mPlayer, places.back());
                         places.pop_back();
                     }
                 } else {
                     places.back().mType = kPlayerTypeClosed;
                     places.back().mField_4 = kPlayerTypeClosed;
                     places.back().mField_36 = false;
-                    EEWorld::DAT_00918300.GetGameOptions().mPlayers[places.back().mPlayer] = places.back();
+                    EEWorld::DAT_00918300.GetGameOptions().SetPlayer(places.back().mPlayer, places.back());
                     places.pop_back();
                 }
             }
@@ -1248,117 +1253,117 @@ static void FUN_005cc14a(EEPlayerOptions &player, EEPlayerOptions &host, U32 opt
     UWideString text;
     UIForm *form = gUIManager->GetFormByID(kFormGameSetup);
 
-    if (form->GetManager()->IsFormVisible(form) != true)
-        return;
-    if (player.mField_34 == true && EEWorld::DAT_00918300.GetGameOptions().mField_408 == true)
-        ((EEUIELEChat *)form->GetControl(kChatLine)->GetTriggerEvent(kTriggerEnter))->mName = player.mName;
-    if (option == kPlayerOptionType || option == kAllPlayerOptions) {
-        if (DAT_0091984c->IsServer() == true)
-            FUN_005ccee2(player, host);
-        else
-            FUN_005cc757(player, host);
-        FUN_005ccca7(player, host);
-    }
-    if (option == kPlayerOptionIsReady || option == kAllPlayerOptions) {
-        if (player.mField_34 == true) {
-            if (EEWorld::DAT_00918300.GetGameOptions().mField_408 == true) {
-                form->GetControl(kReady + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
-                form->GetControl(kReadyMark + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+    if (form->GetManager()->IsFormVisible(form) == true) {
+        if (player.mField_34 == true && EEWorld::DAT_00918300.GetGameOptions().mField_408 == true)
+            ((EEUIELEChat *)form->GetControl(kChatLine)->GetTriggerEvent(kTriggerEnter))->SetName(player.mName);
+        if (option == kPlayerOptionType || option == kAllPlayerOptions) {
+            if (DAT_0091984c->IsServer() == true)
+                FUN_005ccee2(player, host);
+            else
+                FUN_005cc757(player, host);
+            FUN_005ccca7(player, host);
+        }
+        if (option == kPlayerOptionIsReady || option == kAllPlayerOptions) {
+            if (player.mField_34 == true) {
+                if (EEWorld::DAT_00918300.GetGameOptions().mField_408 == true) {
+                    form->GetControl(kReady + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                    form->GetControl(kReadyMark + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                } else {
+                    form->GetControl(kReady + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                    form->GetControl(kReadyMark + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                }
+            } else if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver) {
+                form->GetControl(kReady + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                form->GetControl(kReadyMark + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
             } else {
                 form->GetControl(kReady + player.mPlayer)->SetDisplayMode(kDisplayHidden);
                 form->GetControl(kReadyMark + player.mPlayer)->SetDisplayMode(kDisplayHidden);
             }
-        } else if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver) {
-            form->GetControl(kReady + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kReadyMark + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
-        } else {
-            form->GetControl(kReady + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kReadyMark + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+            ((UICheckBox *)form->GetControl(kReady + player.mPlayer))->SetChecked(player.mIsReady);
+            ((UIBitmap *)form->GetControl(kReadyMark + player.mPlayer))
+                ->SetBitmap(player.mIsReady == true ? gUIManager->GetCheckDownOn() : gUIManager->GetCheckDownOff());
         }
-        ((UICheckBox *)form->GetControl(kReady + player.mPlayer))->SetChecked(player.mIsReady);
-        ((UIBitmap *)form->GetControl(kReadyMark + player.mPlayer))
-            ->SetBitmap(player.mIsReady == true ? gUIManager->GetCheckOn() : gUIManager->GetCheckOff());
-    }
-    if (option == kPlayerOptionColor || option == kAllPlayerOptions) {
-        if (player.mType == kPlayerTypeHuman) {
-            if (player.mField_34 == true && !player.mIsReady
-                && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap) {
-                form->GetControl(kColor + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
-                form->GetControl(kColorText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+        if (option == kPlayerOptionColor || option == kAllPlayerOptions) {
+            if (player.mType == kPlayerTypeHuman) {
+                if (player.mField_34 == true && !player.mIsReady
+                    && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap) {
+                    form->GetControl(kColor + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                    form->GetControl(kColorText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                } else {
+                    form->GetControl(kColor + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                    form->GetControl(kColorText + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                }
             } else {
                 form->GetControl(kColor + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-                form->GetControl(kColorText + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                form->GetControl(kColorText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
             }
-        } else {
-            form->GetControl(kColor + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kColorText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kColor + player.mPlayer)->SetBgOpacity(1.0f);
+            form->GetControl(kColor + player.mPlayer)->SetBgColor(EEColorTable::FUN_00526b85(player.mColor));
+            if (form->GetControl(kColor + player.mPlayer)->GetTriggerEvent(kTriggerRightButtonUp) != NULL) {
+                ((EEUIELEDecChangeColor *)form->GetControl(kColor + player.mPlayer)->GetTriggerEvent(kTriggerRightButtonUp))
+                    ->SetColor(player.mColor);
+                ((EEUIELEIncChangeColor *)form->GetControl(kColor + player.mPlayer)->GetTriggerEvent(kTriggerButtonUp))
+                    ->SetColor(player.mColor);
+            }
+            form->GetControl(kColorText + player.mPlayer)->SetBgOpacity(1.0f);
+            form->GetControl(kColorText + player.mPlayer)->SetBgColor(EEColorTable::FUN_00526b85(player.mColor));
         }
-        form->GetControl(kColor + player.mPlayer)->SetBgOpacity(1.0f);
-        form->GetControl(kColor + player.mPlayer)->SetBgColor(EEColorTable::FUN_00526b85(player.mColor));
-        if (form->GetControl(kColor + player.mPlayer)->GetTriggerEvent(kTriggerRightButtonUp) != NULL) {
-            ((EEUIELEDecChangeColor *)form->GetControl(kColor + player.mPlayer)->GetTriggerEvent(kTriggerRightButtonUp))
-                ->mColor = player.mColor;
-            ((EEUIELEIncChangeColor *)form->GetControl(kColor + player.mPlayer)->GetTriggerEvent(kTriggerButtonUp))
-                ->mColor = player.mColor;
-        }
-        form->GetControl(kColorText + player.mPlayer)->SetBgOpacity(1.0f);
-        form->GetControl(kColorText + player.mPlayer)->SetBgColor(EEColorTable::FUN_00526b85(player.mColor));
-    }
-    if (option == kPlayerOptionTeam || option == kAllPlayerOptions) {
-        if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeComputer
-            || (player.mType == kPlayerTypeOpen && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeScenario
-                && host.mIsReady == true)) {
-            if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap && !player.mIsReady
-                && (player.mField_34 == true || (DAT_0091984c->IsServer() && player.mType == kPlayerTypeComputer))) {
-                form->GetControl(kTeam + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
-                form->GetControl(kTeamText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+        if (option == kPlayerOptionTeam || option == kAllPlayerOptions) {
+            if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeComputer
+                || (player.mType == kPlayerTypeOpen && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeScenario
+                    && host.mIsReady == true)) {
+                if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap && !player.mIsReady
+                    && (player.mField_34 == true || (DAT_0091984c->IsServer() && player.mType == kPlayerTypeComputer))) {
+                    form->GetControl(kTeam + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                    form->GetControl(kTeamText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                } else {
+                    form->GetControl(kTeam + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                    form->GetControl(kTeamText + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                }
             } else {
                 form->GetControl(kTeam + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-                form->GetControl(kTeamText + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                form->GetControl(kTeamText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
             }
-        } else {
-            form->GetControl(kTeam + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kTeamText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+            if (player.mTeam == 0)
+                text = "-";
+            else
+                sprintf(text, "%d", player.mTeam);
+
+            U32 index;
+
+            if (((UIComboBox *)form->GetControl(kTeam + player.mPlayer))->GetCurrentSelection(index) != keseOK
+                || index != EEWorld::DAT_00918300.GetGameOptions().mPlayers[player.mPlayer].mTeam)
+                ((UIComboBox *)form->GetControl(kTeam + player.mPlayer))
+                    ->SetCurrentSelection(EEWorld::DAT_00918300.GetGameOptions().mPlayers[player.mPlayer].mTeam);
+            ((UITextLabel *)form->GetControl(kTeamText + player.mPlayer))->SetText(text);
         }
-        if (player.mTeam == 0)
-            text = "-";
-        else
-            sprintf(text, "%d", player.mTeam);
-
-        U32 index;
-
-        if (((UIComboBox *)form->GetControl(kTeam + player.mPlayer))->GetCurrentSelection(index) != keseOK
-            || index != EEWorld::DAT_00918300.GetGameOptions().mPlayers[player.mPlayer].mTeam)
-            ((UIComboBox *)form->GetControl(kTeam + player.mPlayer))
-                ->SetCurrentSelection(EEWorld::DAT_00918300.GetGameOptions().mPlayers[player.mPlayer].mTeam);
-        ((UITextLabel *)form->GetControl(kTeamText + player.mPlayer))->SetText(text);
-    }
-    if (option == kPlayerOptionCivilization || option == kAllPlayerOptions) {
-        if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeComputer
-            || (player.mType == kPlayerTypeOpen && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeScenario
-                && host.mIsReady == true)) {
-            if (DAT_0091984c->IsServer() == true && !host.mIsReady
-                && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap) {
-                form->GetControl(kCitizenBonus + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
-                form->GetControl(kCitizenBonusText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+        if (option == kPlayerOptionCivilization || option == kAllPlayerOptions) {
+            if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeComputer
+                || (player.mType == kPlayerTypeOpen && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeScenario
+                    && host.mIsReady == true)) {
+                if (DAT_0091984c->IsServer() == true && !host.mIsReady
+                    && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap) {
+                    form->GetControl(kCitizenBonus + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                    form->GetControl(kCitizenBonusText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                } else {
+                    form->GetControl(kCitizenBonus + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+                    form->GetControl(kCitizenBonusText + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                }
             } else {
                 form->GetControl(kCitizenBonus + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-                form->GetControl(kCitizenBonusText + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+                form->GetControl(kCitizenBonusText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
             }
-        } else {
-            form->GetControl(kCitizenBonus + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kCitizenBonusText + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+            ((UIComboBox *)form->GetControl(kCitizenBonus + player.mPlayer))->SetCurrentSelection(player.mCivilization - 1);
+            sprintf(text, "%d", player.mCivilization);
+            ((UITextLabel *)form->GetControl(kCitizenBonusText + player.mPlayer))->SetText(text);
         }
-        ((UIComboBox *)form->GetControl(kCitizenBonus + player.mPlayer))->SetCurrentSelection(player.mCivilization - 1);
-        sprintf(text, "%d", player.mCivilization);
-        ((UITextLabel *)form->GetControl(kCitizenBonusText + player.mPlayer))->SetText(text);
-    }
-    if (option == kPlayerOptionPing || option == kAllPlayerOptions) {
-        if ((player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver) && player.mPlayer != 0)
-            form->GetControl(kPing + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
-        else
-            form->GetControl(kPing + player.mPlayer)->SetDisplayMode(kDisplayHidden);
-        ((EEUICPing *)form->GetControl(kPing + player.mPlayer))->FUN_00641f37(player.mPing);
+        if (option == kPlayerOptionPing || option == kAllPlayerOptions) {
+            if ((player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver) && player.mPlayer != 0)
+                form->GetControl(kPing + player.mPlayer)->SetDisplayMode(player.mPlayer < kNumPlayersShown);
+            else
+                form->GetControl(kPing + player.mPlayer)->SetDisplayMode(kDisplayHidden);
+            ((EEUICPing *)form->GetControl(kPing + player.mPlayer))->FUN_00641f37(player.mPing);
+        }
     }
 }
 
@@ -1380,15 +1385,12 @@ static void FUN_005cc757(EEPlayerOptions &player, EEPlayerOptions &host)
             && host.mIsReady == true)) {
         gResource->GetString(kStringComputer, text);
         ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->SetText(text);
-    } else if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver)
+    } else if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver
+               || (player.mType == kPlayerTypeOpen && EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeSavedGame))
         ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->SetText(player.mName);
     else if (player.mType == kPlayerTypeOpen) {
-        if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeSavedGame)
-            ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->SetText(player.mName);
-        else {
-            gResource->GetString(kStringOpen, text);
-            ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->SetText(text);
-        }
+        gResource->GetString(kStringOpen, text);
+        ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->SetText(text);
     } else {
         gResource->GetString(kStringClosed, text);
         ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->SetText(text);
@@ -1396,10 +1398,12 @@ static void FUN_005cc757(EEPlayerOptions &player, EEPlayerOptions &host)
     if (player.mType == kPlayerTypeComputer)
         FUN_005ccabc(player.mPlayer, kNotShown, kAsText, kNotShown, kAsText);
     else if (player.mType == kPlayerTypeHuman) {
-        if (player.mField_34 == true)
-            FUN_005ccabc(player.mPlayer, kAsControl, kAsControl, kAsControl,
-                         EEWorld::DAT_00918300.GetGameOptions().mField_408 ? kAsText : kAsControl);
-        else
+        if (player.mField_34 == true) {
+            if (EEWorld::DAT_00918300.GetGameOptions().mField_408)
+                FUN_005ccabc(player.mPlayer, kAsControl, kAsControl, kAsControl, kAsText);
+            else
+                FUN_005ccabc(player.mPlayer, kAsControl, kAsControl, kAsControl, kAsControl);
+        } else
             FUN_005ccabc(player.mPlayer, kAsText, kAsText, kAsText, kAsText);
     } else if (player.mType == kPlayerTypeObserver) {
         if (player.mField_34 == true)
@@ -1515,7 +1519,7 @@ static void FUN_005ccabc(U32 player, U32 ready, U32 team, U32 color, U32 citizen
         form->GetControl(kReady + player)->SetDisplayMode(ready == kAsControl);
     } else {
         form->GetControl(kReadyMark + player)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kReady + player)->SetDisplayMode(ready == kAsControl);
+        form->GetControl(kReady + player)->SetDisplayMode(kDisplayHidden);
     }
     if (team < kNotShown) {
         form->GetControl(kTeamText + player)->SetDisplayMode(team == kAsText);
@@ -1537,14 +1541,14 @@ static void FUN_005ccabc(U32 player, U32 ready, U32 team, U32 color, U32 citizen
         form->GetControl(kColor + player)->SetDisplayMode(color == kAsControl);
     } else {
         form->GetControl(kColorText + player)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kColor + player)->SetDisplayMode(color == kAsControl);
+        form->GetControl(kColor + player)->SetDisplayMode(kDisplayHidden);
     }
     if (citizenBonus < kNotShown) {
         form->GetControl(kCitizenBonusText + player)->SetDisplayMode(citizenBonus == kAsText);
         form->GetControl(kCitizenBonus + player)->SetDisplayMode(citizenBonus == kAsControl);
     } else {
         form->GetControl(kCitizenBonusText + player)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kCitizenBonus + player)->SetDisplayMode(citizenBonus == kAsControl);
+        form->GetControl(kCitizenBonus + player)->SetDisplayMode(kDisplayHidden);
     }
 }
 
@@ -1573,14 +1577,14 @@ static void FUN_005ccca7(EEPlayerOptions &player, EEPlayerOptions &host)
         else
             ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->GetGEText()->SetFgColor(GEColor(1.0f, 1.0f, 0.0f));
     } else {
-        if (player.mType == kPlayerTypeObserver) {
-            ((UIComboBox *)form->GetControl(kPlayerType + player.mPlayer))->GetTextLabel()->GetGEText()
-                ->SetFgColor(GEColor(0.0f, 1.0f, 0.0f));
-            ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->GetGEText()->SetFgColor(GEColor(0.0f, 1.0f, 0.0f));
-        } else {
+        if (player.mType != kPlayerTypeObserver) {
             ((UIComboBox *)form->GetControl(kPlayerType + player.mPlayer))->GetTextLabel()->GetGEText()
                 ->SetFgColor(GEColor(1.0f, 1.0f, 1.0f));
             ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->GetGEText()->SetFgColor(GEColor(1.0f, 1.0f, 1.0f));
+        } else {
+            ((UIComboBox *)form->GetControl(kPlayerType + player.mPlayer))->GetTextLabel()->GetGEText()
+                ->SetFgColor(GEColor(0.0f, 1.0f, 0.0f));
+            ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->GetGEText()->SetFgColor(GEColor(0.0f, 1.0f, 0.0f));
         }
         form->GetControl(kPlayerType + player.mPlayer)->SetDirty(true);
     }
@@ -1625,24 +1629,26 @@ static void FUN_005ccee2(EEPlayerOptions &player, EEPlayerOptions &host)
         ((UITextLabel *)form->GetControl(kPlayerName + player.mPlayer))->SetText(text);
     }
     if (player.mType == kPlayerTypeComputer) {
-        if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeScenario)
-            FUN_005ccabc(player.mPlayer, kNotShown, kAsText, kNotShown, kAsText);
-        else
+        if (EEWorld::DAT_00918300.GetGameOptions().mGameType != kGameTypeScenario)
             FUN_005ccabc(player.mPlayer, kNotShown, kAsControl, kNotShown, kAsControl);
+        else
+            FUN_005ccabc(player.mPlayer, kNotShown, kAsText, kNotShown, kAsText);
     } else if (player.mType == kPlayerTypeHuman) {
-        if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeScenario)
+        if (EEWorld::DAT_00918300.GetGameOptions().mGameType != kGameTypeScenario) {
+            if (player.mField_34 == true)
+                FUN_005ccabc(player.mPlayer, kAsControl, kAsControl, kAsControl, kAsControl);
+            else
+                FUN_005ccabc(player.mPlayer, kAsText, kAsText, kAsText, kAsText);
+        } else
             FUN_005ccabc(player.mPlayer, kNotShown, kAsText, kNotShown, kAsText);
-        else if (player.mField_34 == true)
-            FUN_005ccabc(player.mPlayer, kAsControl, kAsControl, kAsControl, kAsControl);
-        else
-            FUN_005ccabc(player.mPlayer, kAsText, kAsText, kAsText, kAsText);
     } else if (player.mType == kPlayerTypeObserver) {
-        if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeScenario)
+        if (EEWorld::DAT_00918300.GetGameOptions().mGameType != kGameTypeScenario) {
+            if (player.mField_34 == true)
+                FUN_005ccabc(player.mPlayer, kAsControl, kNotShown, kNotShown, kNotShown);
+            else
+                FUN_005ccabc(player.mPlayer, kAsText, kNotShown, kNotShown, kNotShown);
+        } else
             FUN_005ccabc(player.mPlayer, kNotShown, kAsText, kNotShown, kAsText);
-        else if (player.mField_34 == true)
-            FUN_005ccabc(player.mPlayer, kAsControl, kNotShown, kNotShown, kNotShown);
-        else
-            FUN_005ccabc(player.mPlayer, kAsText, kNotShown, kNotShown, kNotShown);
     } else
         FUN_005ccabc(player.mPlayer, kNotShown, kNotShown, kNotShown, kNotShown);
 }
@@ -1670,311 +1676,325 @@ static void FUN_005cd0f3(const EEGameOptions &options, const EEPlayerOptions &ho
     U32 index;
     U32 line;
 
-    if (form != gUIManager->GetCurrentForm())
-        return;
-    switch (options.mGameType) {
-    case kGameTypeRandomMap:
-        line = 0;
-        break;
-    case kGameTypeScenario:
-        line = 2;
-        break;
-    case kGameTypeSavedGame:
-        line = 1;
-        break;
-    default:
-        line = 0;
-        break;
-    }
-    if (isServer
-        && (((UIComboBox *)form->GetControl(kGameType))->GetCurrentSelection(index) != keseOK || index != line))
-        ((UIComboBox *)form->GetControl(kGameType))->SetCurrentSelection(line);
-    switch (options.mGameType) {
-    case kGameTypeRandomMap:
-        gResource->GetString(DAT_008afd6c[0], text);
-        break;
-    case kGameTypeScenario:
-        gResource->GetString(DAT_008afd6c[2], text);
-        break;
-    case kGameTypeSavedGame:
-        gResource->GetString(DAT_008afd6c[1], text);
-        break;
-    }
-    ((UITextLabel *)form->GetControl(kGameTypeText))->SetText(text);
-    if (isServer && !isReady && EEWorld::DAT_00918300.GetGameOptions().mField_408 == true) {
-        form->GetControl(kGameType)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kGameTypeText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kGameType)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kGameTypeText)->SetDisplayMode(kDisplayShown);
-    }
-
-    ((UIComboBox *)form->GetControl(kMapSize))->SetCurrentSelection(options.mMapSize);
-    ((UIComboBox *)form->GetControl(kMapSize))->GetCurrentSelection(index);
-    gResource->GetString(kStringMapSizes + index, text);
-    ((UITextLabel *)form->GetControl(kMapSizeText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap) {
-        form->GetControl(kMapSizeLabel)->SetDisplayMode(kDisplayShown);
-        if (isServer && !isReady) {
-            form->GetControl(kMapSize)->SetDisplayMode(kDisplayShown);
-            form->GetControl(kMapSizeText)->SetDisplayMode(kDisplayHidden);
+    if (form == gUIManager->GetCurrentForm()) {
+        switch (options.mGameType) {
+        case kGameTypeRandomMap:
+            line = 0;
+            break;
+        case kGameTypeScenario:
+            line = 2;
+            break;
+        case kGameTypeSavedGame:
+            line = 1;
+            break;
+        default:
+            line = 0;
+            break;
+        }
+        if (isServer
+            && (((UIComboBox *)form->GetControl(kGameType))->GetCurrentSelection(index) != keseOK || index != line))
+            ((UIComboBox *)form->GetControl(kGameType))->SetCurrentSelection(line);
+        switch (options.mGameType) {
+        case kGameTypeRandomMap:
+            gResource->GetString(DAT_008afd6c[0], text);
+            break;
+        case kGameTypeScenario:
+            gResource->GetString(DAT_008afd6c[2], text);
+            break;
+        case kGameTypeSavedGame:
+            gResource->GetString(DAT_008afd6c[1], text);
+            break;
+        }
+        ((UITextLabel *)form->GetControl(kGameTypeText))->SetText(text);
+        if (isServer && !isReady && EEWorld::DAT_00918300.GetGameOptions().mField_408 == true) {
+            form->GetControl(kGameType)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kGameTypeText)->SetDisplayMode(kDisplayHidden);
         } else {
+            form->GetControl(kGameType)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kGameTypeText)->SetDisplayMode(kDisplayShown);
+        }
+
+        ((UIComboBox *)form->GetControl(kMapSize))->SetCurrentSelection(options.mMapSize);
+        ((UIComboBox *)form->GetControl(kMapSize))->GetCurrentSelection(index);
+        gResource->GetString(kStringMapSizes + index, text);
+        ((UITextLabel *)form->GetControl(kMapSizeText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap) {
+            form->GetControl(kMapSizeLabel)->SetDisplayMode(kDisplayShown);
+            if (isServer && !isReady) {
+                form->GetControl(kMapSize)->SetDisplayMode(kDisplayShown);
+                form->GetControl(kMapSizeText)->SetDisplayMode(kDisplayHidden);
+            } else {
+                form->GetControl(kMapSize)->SetDisplayMode(kDisplayHidden);
+                form->GetControl(kMapSizeText)->SetDisplayMode(kDisplayShown);
+            }
+        } else {
+            form->GetControl(kMapSizeLabel)->SetDisplayMode(kDisplayHidden);
             form->GetControl(kMapSize)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kMapSizeText)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kMapSizeText)->SetDisplayMode(kDisplayHidden);
         }
-    } else {
-        form->GetControl(kMapSizeLabel)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kMapSize)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kMapSizeText)->SetDisplayMode(kDisplayHidden);
-    }
 
-    S32 file;
-
-    if (FUN_0066d65e(options.mMapType, file) != keseOK)
-        file = 0;
-    if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap)
-        ((UIComboBox *)form->GetControl(kMapType))->SetCurrentSelection(file);
-    text = FUN_0066d5e9(options.mMapType);
-    ((UITextLabel *)form->GetControl(kMapTypeText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap) {
-        form->GetControl(kMapTypeLabel)->SetDisplayMode(kDisplayShown);
-        if (isServer && !isReady) {
-            form->GetControl(kMapType)->SetDisplayMode(kDisplayShown);
-            form->GetControl(kMapTypeText)->SetDisplayMode(kDisplayHidden);
+        if (FUN_0066d65e(options.mMapType, index) != keseOK)
+            index = 0;
+        if (EEWorld::DAT_00918300.GetGameOptions().mGameType == kGameTypeRandomMap)
+            ((UIComboBox *)form->GetControl(kMapType))->SetCurrentSelection(index);
+        text = FUN_0066d5e9(options.mMapType);
+        ((UITextLabel *)form->GetControl(kMapTypeText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap) {
+            form->GetControl(kMapTypeLabel)->SetDisplayMode(kDisplayShown);
+            if (isServer && !isReady) {
+                form->GetControl(kMapType)->SetDisplayMode(kDisplayShown);
+                form->GetControl(kMapTypeText)->SetDisplayMode(kDisplayHidden);
+            } else {
+                form->GetControl(kMapType)->SetDisplayMode(kDisplayHidden);
+                form->GetControl(kMapTypeText)->SetDisplayMode(kDisplayShown);
+            }
         } else {
+            form->GetControl(kMapTypeLabel)->SetDisplayMode(kDisplayHidden);
             form->GetControl(kMapType)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kMapTypeText)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kMapTypeText)->SetDisplayMode(kDisplayHidden);
         }
-    } else {
-        form->GetControl(kMapTypeLabel)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kMapType)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kMapTypeText)->SetDisplayMode(kDisplayHidden);
-    }
 
-    if (options.mGameType != kGameTypeRandomMap) {
-        ((UITextLabel *)form->GetControl(kMapName))->SetText(EEWorld::DAT_00918300.GetGameOptions().mMapType);
-        form->GetControl(kMapName)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kMapNameLabel)->SetDisplayMode(kDisplayShown);
-    } else {
-        form->GetControl(kMapName)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kMapNameLabel)->SetDisplayMode(kDisplayHidden);
-    }
-
-    ((UIComboBox *)form->GetControl(kResources))->SetCurrentSelection(options.mStartingResources);
-    gResource->GetString(EEStartingResources::FUN_00526bc1(options.mStartingResources)->mNameString, text);
-    ((UITextLabel *)form->GetControl(kResourcesText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kResources)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kResourcesText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kResources)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kResourcesText)->SetDisplayMode(kDisplayShown);
-    }
-
-    gResource->GetString(kStringEpochs + options.mStartingEpoch, text);
-    ((UITextLabel *)form->GetControl(kEpochStartText))->SetText(text);
-    if (((UIComboBox *)form->GetControl(kEpochStart))->GetCurrentSelection(index) != keseOK)
-        ((UIComboBox *)form->GetControl(kEpochStart))->SetCurrentSelection(options.mStartingEpoch);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kEpochStart)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kEpochStartText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kEpochStart)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kEpochStartText)->SetDisplayMode(kDisplayShown);
-    }
-
-    gResource->GetString(kStringEpochs + options.mEndingEpoch, text);
-    ((UITextLabel *)form->GetControl(kEpochEndText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kEpochEnd)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kEpochEndText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kEpochEnd)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kEpochEndText)->SetDisplayMode(kDisplayShown);
-    }
-
-    ((UIComboBox *)form->GetControl(kUnitLimit))
-        ->SetCurrentSelection((options.mGameUnitLimit - DAT_00917bb0.GetField_10(kRowUnitLimit)) / kUnitLimitStep);
-    sprintf(text, "%d", options.mGameUnitLimit);
-    ((UITextLabel *)form->GetControl(kUnitLimitText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kUnitLimit)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kUnitLimitText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kUnitLimit)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kUnitLimitText)->SetDisplayMode(kDisplayShown);
-    }
-
-    ((UIComboBox *)form->GetControl(kWonders))->SetCurrentSelection(options.mWondersForVictory);
-    if (options.mWondersForVictory != 0)
-        sprintf(text, "%d", options.mWondersForVictory);
-    else
-        gResource->GetString(kStringNoWonders, text);
-    ((UITextLabel *)form->GetControl(kWondersText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kWonders)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kWondersText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kWonders)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kWondersText)->SetDisplayMode(kDisplayShown);
-    }
-
-    line = 0;
-    if (EEGameVariant::Get(options.mGameVariant)->GetField_10c() == true) {
-        for (index = 0; index < options.mGameVariant; index++) {
-            if (EEGameVariant::Get(index)->GetField_10c() == true)
-                line++;
+        if (options.mGameType == kGameTypeRandomMap) {
+            form->GetControl(kMapName)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kMapNameLabel)->SetDisplayMode(kDisplayHidden);
+        } else {
+            ((UITextLabel *)form->GetControl(kMapName))->SetText(EEWorld::DAT_00918300.GetGameOptions().mMapType);
+            form->GetControl(kMapName)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kMapNameLabel)->SetDisplayMode(kDisplayShown);
         }
-    }
-    ((UIComboBox *)form->GetControl(kVariant))->SetCurrentSelection(line);
-    gResource->GetString(EEGameVariant::Get(options.mGameVariant)->GetField_cc(), text);
-    ((UITextLabel *)form->GetControl(kVariantText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kVariant)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kVariantText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kVariant)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kVariantText)->SetDisplayMode(kDisplayShown);
-    }
 
-    ((UIComboBox *)form->GetControl(kDifficulty))->SetCurrentSelection(options.mDifficultyLevel);
-    gResource->GetString(DAT_008afd3c[options.mDifficultyLevel], text);
-    ((UITextLabel *)form->GetControl(kDifficultyText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kDifficulty)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kDifficultyText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kDifficulty)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kDifficultyText)->SetDisplayMode(kDisplayShown);
-    }
-
-    ((UIComboBox *)form->GetControl(kSpeed))->SetCurrentSelection(options.mGameSpeed);
-    gResource->GetString(DAT_008afd5c[options.mGameSpeed], text);
-    ((UITextLabel *)form->GetControl(kSpeedText))->SetText(text);
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kSpeed)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kSpeedText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kSpeed)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kSpeedText)->SetDisplayMode(kDisplayShown);
-    }
-
-    if (options.mRecordGame != ((UICheckBox *)form->GetControl(kRecordGame))->GetIsChecked())
-        ((UICheckBox *)form->GetControl(kRecordGame))->SetChecked(options.mRecordGame);
-    ((UIBitmap *)form->GetControl(kRecordGameMark))
-        ->SetBitmap(options.mRecordGame == true ? gUIManager->GetCheckOn() : gUIManager->GetCheckOff());
-    if (((UICheckBox *)form->GetControl(kRecordGame))->GetTextLabel() != NULL)
-        ((UITextLabel *)form->GetControl(kRecordGameText))
-            ->SetText(((UICheckBox *)form->GetControl(kRecordGame))->GetTextLabel()->GetText(0));
-    else
-        ((UITextLabel *)form->GetControl(kRecordGameText))->SetText("");
-    form->GetControl(kRecordGame)->SetDisplayMode(kDisplayHidden);
-    form->GetControl(kRecordGameMark)->SetDisplayMode(kDisplayHidden);
-    form->GetControl(kRecordGameText)->SetDisplayMode(kDisplayHidden);
-
-    if (options.mAllowCustomCivs != ((UICheckBox *)form->GetControl(kCustomCivs))->GetIsChecked())
-        ((UICheckBox *)form->GetControl(kCustomCivs))->SetChecked(options.mAllowCustomCivs);
-    ((UIBitmap *)form->GetControl(kCustomCivsMark))
-        ->SetBitmap(options.mAllowCustomCivs == true ? gUIManager->GetCheckOn() : gUIManager->GetCheckOff());
-    if (((UICheckBox *)form->GetControl(kCustomCivs))->GetTextLabel() != NULL)
-        ((UITextLabel *)form->GetControl(kCustomCivsText))
-            ->SetText(((UICheckBox *)form->GetControl(kCustomCivs))->GetTextLabel()->GetText(0));
-    else
-        ((UITextLabel *)form->GetControl(kCustomCivsText))->SetText("");
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kCustomCivs)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kCustomCivsMark)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kCustomCivsText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kCustomCivs)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kCustomCivsMark)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kCustomCivsText)->SetDisplayMode(kDisplayShown);
-    }
-
-    if (options.mRevealMap != ((UICheckBox *)form->GetControl(kRevealMap))->GetIsChecked())
-        ((UICheckBox *)form->GetControl(kRevealMap))->SetChecked(options.mRevealMap);
-    ((UIBitmap *)form->GetControl(kRevealMapMark))
-        ->SetBitmap(options.mRevealMap == true ? gUIManager->GetCheckOn() : gUIManager->GetCheckOff());
-    if (((UICheckBox *)form->GetControl(kRevealMap))->GetTextLabel() != NULL)
-        ((UITextLabel *)form->GetControl(kRevealMapText))
-            ->SetText(((UICheckBox *)form->GetControl(kRevealMap))->GetTextLabel()->GetText(0));
-    else
-        ((UITextLabel *)form->GetControl(kRevealMapText))->SetText("");
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kRevealMap)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kRevealMapMark)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kRevealMapText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kRevealMap)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kRevealMapMark)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kRevealMapText)->SetDisplayMode(kDisplayShown);
-    }
-
-    if (options.mLockTeams != ((UICheckBox *)form->GetControl(kLockTeams))->GetIsChecked())
-        ((UICheckBox *)form->GetControl(kLockTeams))->SetChecked(options.mLockTeams);
-    ((UIBitmap *)form->GetControl(kLockTeamsMark))
-        ->SetBitmap(options.mLockTeams == true ? gUIManager->GetCheckOn() : gUIManager->GetCheckOff());
-    if (((UICheckBox *)form->GetControl(kLockTeams))->GetTextLabel() != NULL)
-        ((UITextLabel *)form->GetControl(kLockTeamsText))
-            ->SetText(((UICheckBox *)form->GetControl(kLockTeams))->GetTextLabel()->GetText(0));
-    else
-        ((UITextLabel *)form->GetControl(kLockTeamsText))->SetText("");
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kLockTeams)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kLockTeamsMark)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kLockTeamsText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kLockTeams)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kLockTeamsMark)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kLockTeamsText)->SetDisplayMode(kDisplayShown);
-    }
-
-    if (options.mLockSpeed != ((UICheckBox *)form->GetControl(kLockSpeed))->GetIsChecked())
-        ((UICheckBox *)form->GetControl(kLockSpeed))->SetChecked(options.mLockSpeed);
-    ((UIBitmap *)form->GetControl(kLockSpeedMark))
-        ->SetBitmap(options.mLockSpeed == true ? gUIManager->GetCheckOn() : gUIManager->GetCheckOff());
-    if (((UICheckBox *)form->GetControl(kLockSpeed))->GetTextLabel() != NULL)
-        ((UITextLabel *)form->GetControl(kLockSpeedText))
-            ->SetText(((UICheckBox *)form->GetControl(kLockSpeed))->GetTextLabel()->GetText(0));
-    else
-        ((UITextLabel *)form->GetControl(kLockSpeedText))->SetText("");
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        form->GetControl(kLockSpeed)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kLockSpeedMark)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kLockSpeedText)->SetDisplayMode(kDisplayHidden);
-    } else {
-        form->GetControl(kLockSpeed)->SetDisplayMode(kDisplayHidden);
-        form->GetControl(kLockSpeedMark)->SetDisplayMode(kDisplayShown);
-        form->GetControl(kLockSpeedText)->SetDisplayMode(kDisplayShown);
-    }
-
-    if (options.mCheatCodes != ((UICheckBox *)form->GetControl(kCheatCodes))->GetIsChecked())
-        ((UICheckBox *)form->GetControl(kCheatCodes))->SetChecked(options.mCheatCodes);
-    ((UIBitmap *)form->GetControl(kCheatCodesMark))
-        ->SetBitmap(options.mCheatCodes == true ? gUIManager->GetCheckOn() : gUIManager->GetCheckOff());
-    if (((UICheckBox *)form->GetControl(kCheatCodes))->GetTextLabel() != NULL)
-        ((UITextLabel *)form->GetControl(kCheatCodesText))
-            ->SetText(((UICheckBox *)form->GetControl(kCheatCodes))->GetTextLabel()->GetText(0));
-    else
-        ((UITextLabel *)form->GetControl(kCheatCodesText))->SetText("");
-    if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
-        if (!options.mField_408) {
-            form->GetControl(kCheatCodes)->SetDisplayMode(kDisplayShown);
-            form->GetControl(kCheatCodesMark)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kCheatCodesText)->SetDisplayMode(kDisplayHidden);
+        ((UIComboBox *)form->GetControl(kResources))->SetCurrentSelection(options.mStartingResources);
+        gResource->GetString(EEStartingResources::FUN_00526bc1(options.mStartingResources)->mNameString, text);
+        ((UITextLabel *)form->GetControl(kResourcesText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kResources)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kResourcesText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kResources)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kResourcesText)->SetDisplayMode(kDisplayShown);
         }
-    } else {
-        if (!options.mField_408) {
-            form->GetControl(kCheatCodes)->SetDisplayMode(kDisplayHidden);
-            form->GetControl(kCheatCodesMark)->SetDisplayMode(kDisplayShown);
-            form->GetControl(kCheatCodesText)->SetDisplayMode(kDisplayShown);
-        }
-    }
 
-    ((UICheckBox *)form->GetControl(kVictory))->SetChecked(true);
-    form->GetControl(kVictory)->SetDisplayMode(kDisplayHidden);
-    form->GetControl(kVictoryMark)->SetDisplayMode(kDisplayHidden);
-    form->GetControl(kVictoryText)->SetDisplayMode(kDisplayHidden);
+        gResource->GetString(kStringEpochs + options.mStartingEpoch, text);
+        ((UITextLabel *)form->GetControl(kEpochStartText))->SetText(text);
+        if (((UIComboBox *)form->GetControl(kEpochStart))->GetCurrentSelection(index) != keseOK)
+            ((UIComboBox *)form->GetControl(kEpochStart))->SetCurrentSelection(options.mStartingEpoch);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kEpochStart)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kEpochStartText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kEpochStart)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kEpochStartText)->SetDisplayMode(kDisplayShown);
+        }
+
+        gResource->GetString(kStringEpochs + options.mEndingEpoch, text);
+        ((UITextLabel *)form->GetControl(kEpochEndText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kEpochEnd)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kEpochEndText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kEpochEnd)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kEpochEndText)->SetDisplayMode(kDisplayShown);
+        }
+
+        U32 limit = options.mGameUnitLimit;
+        U32 step = (limit - DAT_00917bb0.GetField_10(kRowUnitLimit)) / kUnitLimitStep;
+
+        ((UIComboBox *)form->GetControl(kUnitLimit))->SetCurrentSelection(step);
+        sprintf(text, "%d", options.mGameUnitLimit);
+        ((UITextLabel *)form->GetControl(kUnitLimitText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kUnitLimit)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kUnitLimitText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kUnitLimit)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kUnitLimitText)->SetDisplayMode(kDisplayShown);
+        }
+
+        ((UIComboBox *)form->GetControl(kWonders))->SetCurrentSelection(options.mWondersForVictory);
+        if (options.mWondersForVictory > 0)
+            sprintf(text, "%d", options.mWondersForVictory);
+        else
+            gResource->GetString(kStringNoWonders, text);
+        ((UITextLabel *)form->GetControl(kWondersText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kWonders)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kWondersText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kWonders)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kWondersText)->SetDisplayMode(kDisplayShown);
+        }
+
+        U32 place = 0;
+
+        if (EEGameVariant::Get(options.mGameVariant)->GetField_10c() == true) {
+            for (index = 0; index < options.mGameVariant; index++) {
+                if (EEGameVariant::Get(index)->GetField_10c() == true)
+                    place++;
+            }
+        }
+        ((UIComboBox *)form->GetControl(kVariant))->SetCurrentSelection(place);
+        gResource->GetString(EEGameVariant::Get(options.mGameVariant)->GetField_cc(), text);
+        ((UITextLabel *)form->GetControl(kVariantText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kVariant)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kVariantText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kVariant)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kVariantText)->SetDisplayMode(kDisplayShown);
+        }
+
+        ((UIComboBox *)form->GetControl(kDifficulty))->SetCurrentSelection(options.mDifficultyLevel);
+        gResource->GetString(DAT_008afd3c[options.mDifficultyLevel], text);
+        ((UITextLabel *)form->GetControl(kDifficultyText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kDifficulty)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kDifficultyText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kDifficulty)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kDifficultyText)->SetDisplayMode(kDisplayShown);
+        }
+
+        ((UIComboBox *)form->GetControl(kSpeed))->SetCurrentSelection(options.mGameSpeed);
+        gResource->GetString(DAT_008afd5c[options.mGameSpeed], text);
+        ((UITextLabel *)form->GetControl(kSpeedText))->SetText(text);
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kSpeed)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kSpeedText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kSpeed)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kSpeedText)->SetDisplayMode(kDisplayShown);
+        }
+
+        if (options.mRecordGame != ((UICheckBox *)form->GetControl(kRecordGame))->GetIsChecked())
+            ((UICheckBox *)form->GetControl(kRecordGame))->SetChecked(options.mRecordGame);
+        if (options.mRecordGame == true)
+            ((UIBitmap *)form->GetControl(kRecordGameMark))->SetBitmap(gUIManager->GetCheckDownOn());
+        else
+            ((UIBitmap *)form->GetControl(kRecordGameMark))->SetBitmap(gUIManager->GetCheckDownOff());
+        if (((UICheckBox *)form->GetControl(kRecordGame))->GetTextLabel() != NULL)
+            ((UITextLabel *)form->GetControl(kRecordGameText))
+                ->SetText(((UICheckBox *)form->GetControl(kRecordGame))->GetTextLabel()->GetText(0));
+        else
+            ((UITextLabel *)form->GetControl(kRecordGameText))->SetText("");
+        form->GetControl(kRecordGame)->SetDisplayMode(kDisplayHidden);
+        form->GetControl(kRecordGameMark)->SetDisplayMode(kDisplayHidden);
+        form->GetControl(kRecordGameText)->SetDisplayMode(kDisplayHidden);
+
+        if (options.mAllowCustomCivs != ((UICheckBox *)form->GetControl(kCustomCivs))->GetIsChecked())
+            ((UICheckBox *)form->GetControl(kCustomCivs))->SetChecked(options.mAllowCustomCivs);
+        if (options.mAllowCustomCivs == true)
+            ((UIBitmap *)form->GetControl(kCustomCivsMark))->SetBitmap(gUIManager->GetCheckDownOn());
+        else
+            ((UIBitmap *)form->GetControl(kCustomCivsMark))->SetBitmap(gUIManager->GetCheckDownOff());
+        if (((UICheckBox *)form->GetControl(kCustomCivs))->GetTextLabel() != NULL)
+            ((UITextLabel *)form->GetControl(kCustomCivsText))
+                ->SetText(((UICheckBox *)form->GetControl(kCustomCivs))->GetTextLabel()->GetText(0));
+        else
+            ((UITextLabel *)form->GetControl(kCustomCivsText))->SetText("");
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kCustomCivs)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kCustomCivsMark)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kCustomCivsText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kCustomCivs)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kCustomCivsMark)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kCustomCivsText)->SetDisplayMode(kDisplayShown);
+        }
+
+        if (options.mRevealMap != ((UICheckBox *)form->GetControl(kRevealMap))->GetIsChecked())
+            ((UICheckBox *)form->GetControl(kRevealMap))->SetChecked(options.mRevealMap);
+        if (options.mRevealMap == true)
+            ((UIBitmap *)form->GetControl(kRevealMapMark))->SetBitmap(gUIManager->GetCheckDownOn());
+        else
+            ((UIBitmap *)form->GetControl(kRevealMapMark))->SetBitmap(gUIManager->GetCheckDownOff());
+        if (((UICheckBox *)form->GetControl(kRevealMap))->GetTextLabel() != NULL)
+            ((UITextLabel *)form->GetControl(kRevealMapText))
+                ->SetText(((UICheckBox *)form->GetControl(kRevealMap))->GetTextLabel()->GetText(0));
+        else
+            ((UITextLabel *)form->GetControl(kRevealMapText))->SetText("");
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kRevealMap)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kRevealMapMark)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kRevealMapText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kRevealMap)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kRevealMapMark)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kRevealMapText)->SetDisplayMode(kDisplayShown);
+        }
+
+        if (options.mLockTeams != ((UICheckBox *)form->GetControl(kLockTeams))->GetIsChecked())
+            ((UICheckBox *)form->GetControl(kLockTeams))->SetChecked(options.mLockTeams);
+        if (options.mLockTeams == true)
+            ((UIBitmap *)form->GetControl(kLockTeamsMark))->SetBitmap(gUIManager->GetCheckDownOn());
+        else
+            ((UIBitmap *)form->GetControl(kLockTeamsMark))->SetBitmap(gUIManager->GetCheckDownOff());
+        if (((UICheckBox *)form->GetControl(kLockTeams))->GetTextLabel() != NULL)
+            ((UITextLabel *)form->GetControl(kLockTeamsText))
+                ->SetText(((UICheckBox *)form->GetControl(kLockTeams))->GetTextLabel()->GetText(0));
+        else
+            ((UITextLabel *)form->GetControl(kLockTeamsText))->SetText("");
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kLockTeams)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kLockTeamsMark)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kLockTeamsText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kLockTeams)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kLockTeamsMark)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kLockTeamsText)->SetDisplayMode(kDisplayShown);
+        }
+
+        if (options.mLockSpeed != ((UICheckBox *)form->GetControl(kLockSpeed))->GetIsChecked())
+            ((UICheckBox *)form->GetControl(kLockSpeed))->SetChecked(options.mLockSpeed);
+        if (options.mLockSpeed == true)
+            ((UIBitmap *)form->GetControl(kLockSpeedMark))->SetBitmap(gUIManager->GetCheckDownOn());
+        else
+            ((UIBitmap *)form->GetControl(kLockSpeedMark))->SetBitmap(gUIManager->GetCheckDownOff());
+        if (((UICheckBox *)form->GetControl(kLockSpeed))->GetTextLabel() != NULL)
+            ((UITextLabel *)form->GetControl(kLockSpeedText))
+                ->SetText(((UICheckBox *)form->GetControl(kLockSpeed))->GetTextLabel()->GetText(0));
+        else
+            ((UITextLabel *)form->GetControl(kLockSpeedText))->SetText("");
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            form->GetControl(kLockSpeed)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kLockSpeedMark)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kLockSpeedText)->SetDisplayMode(kDisplayHidden);
+        } else {
+            form->GetControl(kLockSpeed)->SetDisplayMode(kDisplayHidden);
+            form->GetControl(kLockSpeedMark)->SetDisplayMode(kDisplayShown);
+            form->GetControl(kLockSpeedText)->SetDisplayMode(kDisplayShown);
+        }
+
+        if (options.mCheatCodes != ((UICheckBox *)form->GetControl(kCheatCodes))->GetIsChecked())
+            ((UICheckBox *)form->GetControl(kCheatCodes))->SetChecked(options.mCheatCodes);
+        if (options.mCheatCodes == true)
+            ((UIBitmap *)form->GetControl(kCheatCodesMark))->SetBitmap(gUIManager->GetCheckDownOn());
+        else
+            ((UIBitmap *)form->GetControl(kCheatCodesMark))->SetBitmap(gUIManager->GetCheckDownOff());
+        if (((UICheckBox *)form->GetControl(kCheatCodes))->GetTextLabel() != NULL)
+            ((UITextLabel *)form->GetControl(kCheatCodesText))
+                ->SetText(((UICheckBox *)form->GetControl(kCheatCodes))->GetTextLabel()->GetText(0));
+        else
+            ((UITextLabel *)form->GetControl(kCheatCodesText))->SetText("");
+        if (options.mGameType == kGameTypeRandomMap && isServer && !isReady) {
+            if (!options.mField_408) {
+                form->GetControl(kCheatCodes)->SetDisplayMode(kDisplayShown);
+                form->GetControl(kCheatCodesMark)->SetDisplayMode(kDisplayHidden);
+                form->GetControl(kCheatCodesText)->SetDisplayMode(kDisplayHidden);
+            }
+        } else {
+            if (!options.mField_408) {
+                form->GetControl(kCheatCodes)->SetDisplayMode(kDisplayHidden);
+                form->GetControl(kCheatCodesMark)->SetDisplayMode(kDisplayShown);
+                form->GetControl(kCheatCodesText)->SetDisplayMode(kDisplayShown);
+            }
+        }
+
+        ((UICheckBox *)form->GetControl(kVictory))->SetChecked(true);
+        form->GetControl(kVictory)->SetDisplayMode(kDisplayHidden);
+        form->GetControl(kVictoryMark)->SetDisplayMode(kDisplayHidden);
+        form->GetControl(kVictoryText)->SetDisplayMode(kDisplayHidden);
+    }
+    LESS_INLINING_4;
 }
 
 void FUN_005ce1ec()
@@ -2035,7 +2055,7 @@ void FUN_005ce384(const unsigned char &slot, const unsigned char &percent)
     UIForm *form = gUIManager->GetFormByID(kFormGameSetup);
     UWideString text;
 
-    if (gUIManager->IsFormVisible(form)) {
+    if (gUIManager->IsFormVisible(form) == true) {
         if (slot > 0 && slot < kNumPlayerOptions) {
             if (percent == 100 || percent == 0) {
                 form->GetControl(kFileProgress + slot)->SetDisplayMode(kDisplayHidden);
@@ -2126,8 +2146,8 @@ static void FUN_005ce77d(UIForm *form)
             ((UIComboBox *)form->GetControl(kTeam + i))->AppendLine(text);
         }
     }
-    for (i = 0; i < kNumMapSizes; i++) {
-        gResource->GetString(kStringMapSizes + i, text);
+    for (i = kStringMapSizes; i <= kStringMapSizes + kNumMapSizes - 1; i++) {
+        gResource->GetString(i, text);
         ((UIComboBox *)form->GetControl(kMapSize))->AppendLine(text);
     }
 
@@ -2136,10 +2156,12 @@ static void FUN_005ce77d(UIForm *form)
     for (i = 0; i < count; i++)
         ((UIComboBox *)form->GetControl(kMapType))->AppendLine(UWideString((const char *)FUN_0066d5d7(i)));
     for (i = 0; i < EEStartingResources::FUN_0052577b(); i++) {
-        gResource->GetString(EEStartingResources::FUN_00526bc1(i)->mNameString, text);
+        U32 name = EEStartingResources::FUN_00526bc1(i)->mNameString;
+
+        gResource->GetString(name, text);
         ((UIComboBox *)form->GetControl(kResources))->AppendLine(text);
     }
-    for (i = 0; i < kNumEpochs + 1; i++) {
+    for (i = 0; i <= kNumEpochs; i++) {
         gResource->GetString(kStringEpochs + i, text);
         ((UIComboBox *)form->GetControl(kEpochStart))->AppendLine(text);
     }
@@ -2153,7 +2175,7 @@ static void FUN_005ce77d(UIForm *form)
     }
     gResource->GetString(kStringNoWonders, text);
     ((UIComboBox *)form->GetControl(kWonders))->AppendLine(text);
-    for (i = 1; i <= DAT_00917bb0.GetField_14(kRowWonders); i++) {
+    for (i = 1; i <= DAT_00917bb0.GetField_10(kRowWonders); i++) {
         sprintf(text, "%d", i);
         ((UIComboBox *)form->GetControl(kWonders))->AppendLine(text);
     }
@@ -2177,7 +2199,9 @@ static void FUN_005ce77d(UIForm *form)
         gResource->GetString(DAT_008afd6c[i], text);
         ((UIComboBox *)form->GetControl(kGameType))->AppendLine(text);
     }
-    memset(DAT_009411c8, 0, sizeof DAT_009411c8);
+    for (i = 0; i < kNumPlayerOptions; i++)
+        DAT_009411c8[i] = 0;
+    LESS_INLINING; LESS_INLINING;
 }
 
 S32 EEUIELEActivateMultiPlayerClient::ProcessEvent(UIForm *form, UIEntity *)
@@ -2366,7 +2390,8 @@ S32 EEUIELEGameType::ProcessEvent(UIForm *form, UIEntity *entity)
 
     if (list->GetCurrentSelection(index) == keseOK) {
         EEWorld::DAT_00918300.GetGameOptions().mLock->WriteLock();
-        if (index == 0) {
+        switch (index) {
+        case 0:
             if (EEWorld::DAT_00918300.GetGameOptions().mGameType != kGameTypeRandomMap) {
                 NEMessage *message = new EEMGameOptions(kGameOptionGameType, kGameTypeRandomMap, UWideString(""));
 
@@ -2381,17 +2406,8 @@ S32 EEUIELEGameType::ProcessEvent(UIForm *form, UIEntity *entity)
                     FUN_005cc14a(player, host, kAllPlayerOptions);
                 }
             }
-        } else if (index == 1) {
-            UIEvent *event = new EEUIELEOpenLoadSavedGame;
-
-            form->GetManager()->GetFormByID(kFormLoad)->SetFormOpenEvent(event);
-            form->GetManager()->Push(form->GetManager()->GetFormByID(kFormLoad));
-
-            U32 type = EEWorld::DAT_00918300.GetGameOptions().mGameType;
-
-            ((EEUIELECancelLoad *)form->GetManager()->GetCurrentForm()->GetControl(kLoadCancel)
-                 ->GetTriggerEvent(kTriggerButtonUp))->mGameType = type;
-        } else if (index == 2) {
+            break;
+        case 2: {
             UIEvent *event = new EEUIELEOpenLoadScenarioGame;
 
             form->GetManager()->GetFormByID(kFormLoad)->SetFormOpenEvent(event);
@@ -2401,6 +2417,20 @@ S32 EEUIELEGameType::ProcessEvent(UIForm *form, UIEntity *entity)
 
             ((EEUIELECancelLoad *)form->GetManager()->GetCurrentForm()->GetControl(kLoadCancel)
                  ->GetTriggerEvent(kTriggerButtonUp))->mGameType = type;
+            break;
+        }
+        case 1: {
+            UIEvent *event = new EEUIELEOpenLoadSavedGame;
+
+            form->GetManager()->GetFormByID(kFormLoad)->SetFormOpenEvent(event);
+            form->GetManager()->Push(form->GetManager()->GetFormByID(kFormLoad));
+
+            U32 type = EEWorld::DAT_00918300.GetGameOptions().mGameType;
+
+            ((EEUIELECancelLoad *)form->GetManager()->GetCurrentForm()->GetControl(kLoadCancel)
+                 ->GetTriggerEvent(kTriggerButtonUp))->mGameType = type;
+            break;
+        }
         }
         EEWorld::DAT_00918300.GetGameOptions().mLock->WriteUnlock();
     }

@@ -412,6 +412,14 @@
 005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
 005dffe3	U2DPoint<float>::FUN_005dffe3	emulated	the two vectors are cleared in the other order, though they have the same places on the stack
 005d73f9	EEUIESIEOpen::ProcessEvent	emulated	strcmp's first argument is pushed from memory in the original, ours goes through eax; otherwise the same instructions
+005c9383	EEUIELEOpenLoadSavedGame::ProcessEvent	emulated	stack slots: the three events share the path's place in the original, form's in ours; otherwise the same instructions
+005c9685	EEUIELEOpenLoadScenarioGame::ProcessEvent	emulated	stack slots: the three events share the path's place in the original, form's in ours; otherwise the same instructions
+005c9d54	FUN_005c9d54	emulated	stack slots: the list of problems, the player and a loop's counter have other places; otherwise the same instructions
+005cafbd	FUN_005cafbd	emulated	stack slots: the events have form's place in ours, one of their own in the original; otherwise the same instructions
+005cb5df	FUN_005cb5df	emulated	inlining: the original calls vector's begin() for the selected line, ours has it inline; and registers: gameType is in one in the original, the file's ID in ours
+005cb9af	FUN_005cb9af	emulated	registers: the error is on the stack in the original, in edi in ours, and so other stack slots and the last loop's counter
+005cd0f3	FUN_005cd0f3	emulated	inlining: the original has EEGameVariant::Get inline and calls vector's operator[], ours calls Get; and the operands of a difference are the other way round
+005cf682	EEUIELEGameVariant::ProcessEvent	emulated	registers: ours keeps 0 in esi for line and i, the original clears line on the stack with ebx; otherwise the same instructions
 005e191d	EEComplexUnit::FUN_00628d9e	read	order of two loads: a queue's address is the vector's start plus the offset in one instruction in the original, two in ours (three places); the rest is the same. In the emulator the same in 1360 runs; what changes they notice isn't known, or there is nothing to change
 005e6024	EEComplexUnit::FUN_00628e89	tested	inlining: the original calls vector's and deque's begin() and operator+ and FUN_005e7c01 in more places, and with it another frame size; same calls, tests and stores in the same order
 005e9131	EEComplexUnit::FUN_005e9131	tested	stack slots: the result has a place of its own in the original, the parameter's in ours

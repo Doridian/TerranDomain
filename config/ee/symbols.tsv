@@ -574,6 +574,8 @@
 004c1027	func	??0EEMSetUnitBehavior@@QAE@PAE@Z	called for the class's type in 004b1b31 with the payload; stores its vtable
 004c16c5	func	??RNearer_004c16c5@@QBE_NPAVEEComplexUnit@@0@Z	the comparison that the sort in EEMBuildUnit::Execute calls
 004c203d	func	??0EEUGAttackGround@@QAE@ABVGE3DPoint@@_N@Z	with what it is for; stores the class's vtable (classes.tsv)
+004c2fc1	func	??0Class_004c2fc1@@QAE@XZ	constructor of what 004c9df8 gives: three UWideStrings
+004c2fdc	func	??1Class_004c2fc1@@QAE@XZ	its destructor
 004c5046	func	?Init@?$tree@GGU?$less@G@std@@V?$allocator@G@2@@std@@AAEXXZ	what 00464722 calls
 004c51b3	func	??0EEMFullPlayerInformation@@QAE@ABVEEPlayerOptions@@@Z	stores the class's vtable in a new object, and its fields from the arguments
 004c523d	func	??0EEMPlayerSlotInfo@@QAE@EEABVUWideString@@E@Z	stores the class's vtable in a new object, and its fields from the arguments
@@ -814,7 +816,10 @@
 0052478b	func	??0EEPlayerOptions@@QAE@XZ	EEGameOptions.cpp has it there (match); EEGameOptions' constructor calls it for each of the 16
 005247d4	func	??4EEPlayerOptions@@QAEAAV0@ABV0@@Z	EEGameOptions.cpp has it there (match): copies the 14 fields
 005248d4	func	??1EEUIFMGStatusBox@@QAE@XZ	called for the main group's status box before operator delete
+00524987	func	??0EEGameOptions@@QAE@XZ	constructs 16 EEPlayerOptions and the strings behind them
 00524ac7	func	??0EEGameOptions@@QAE@ABV0@@Z	copies each member from another; EEUIFMainGame's and the messages' constructors call it for theirs
+00524b41	func	??1EEGameOptions@@QAE@XZ	the destructor for it
+00524b8f	func	??4EEGameOptions@@QAEAAV0@ABV0@@Z	copies the class's fields (EEGameOptions.cpp has it, match)
 005270bf	func	EEMusicManager::MusicManagerMain	passed to TSScheduler::CreateThread in 00526e9c, whose check at 00526ff5 names it
 00535ca7	func	WinMain	what WinMainCRTStartup calls with GetModuleHandleA(0), 0, the command line and the show flag
 0053ba92	func	_ftol	what libpng's and libjpeg's conversions of floats call, __ftol in our build of them: ee's own, in place of the CRT's import
@@ -1046,6 +1051,7 @@
 005ca33e	func	?ProcessEvent@EEUIELEDecChangeColor@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005ca44a	func	?ProcessEvent@EEUIELEChangeTeam@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005ca51d	func	?ProcessEvent@EEUIELEChangePlayerType@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
+005ca861	func	??0EEPlayerOptions@@QAE@ABV0@@Z	copies the 14 fields of EEPlayerOptions, the name by its copy constructor
 005ca8bd	func	?ProcessEvent@EEUIELEChangeReady@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005cac08	func	?ProcessEvent@EEUIELEChangeVictory@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
 005ce4bd	func	?ProcessEvent@EEUIELEActivateMultiPlayerServer@@UAEJPAVUIForm@@PAVUIEntity@@@Z	slot 1 of the class's virtual functions (RTTI)
