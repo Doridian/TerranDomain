@@ -57,7 +57,7 @@ EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, EEUnit *target, EEGra
     point = target->FUN_006178fb()->mAttackPoint;
     targetTransformation.Apply(point, end);
     if (unit->mClass->mShootsHigh || (unit->mUpgrade->mField_219 && unit->GetComplexUnit()->mUnknown342))
-        end.SetZ(end.GetZ() + 2.0f);
+        end.SetZ(end.GetZ() + 15.0f);
     mDirection.SetX(end.GetX() - start.GetX());
     mDirection.SetY(end.GetY() - start.GetY());
     mDirection.SetZ(end.GetZ() - start.GetZ());
@@ -140,12 +140,12 @@ S32 EEE2DSmokeMuzzleBlast::Slot18()
     U32 every = mEffect->GetField_84();
     float share = mDrawnTime / duration;
     float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
-    float secondSize = size * 0.75f;
+    float secondSize = size * 0.7f;
     float thirdSize = size * 0.55f;
-    float opacity = 1.0f - ((1.0f - mEffect->GetField_b4()) + share * mEffect->GetField_b4());
     float delay = every;
     float second = mDrawnTime - delay;
     float third = mDrawnTime - (delay + delay);
+    float opacity = 1.0f - ((1.0f - mEffect->GetField_b4()) + share * mEffect->GetField_b4());
     float behind = -mEffect->GetField_80();
     float alphaReference = mEffect->GetAlphaReference();
 
