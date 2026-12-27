@@ -1,6 +1,6 @@
 // EEGameState: a game to start, new or loaded, before the world takes it over
-// (EEWorld::FUN_0052e7c8). It isn't decompiled yet: this is only what others
-// need of it. Its options are EEGameOptions::DAT_00917590.
+// (EEWorld::FUN_0052e7c8). How one is made from the options of a new game
+// (0052599b) isn't decompiled yet. Its options are EEGameOptions::DAT_00917590.
 #ifndef EE_EEGAMESTATE_H
 #define EE_EEGAMESTATE_H
 
@@ -29,7 +29,7 @@ public:
 
     void FUN_00525793();                        // lets go of all it has
     void FUN_005258aa();                        // empties it, but deletes nothing
-    void FUN_00526a78();                        // deletes mUnknown490's
+    void FUN_00526a78();                        // forgets what the world has taken over
     void FUN_00474e82(U32 major, U32 minor);    // after loading: empty
     void FUN_0052586e();                        // RepairPointers of mUnknown4b0's
     EEPlayer *GetPlayer(U32 number) { return mPlayers[number]; }     // (our names)

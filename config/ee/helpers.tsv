@@ -23,7 +23,6 @@
 ??A?$vector@PAVEEPlayer@@V?$allocator@PAVEEPlayer@@@std@@@std@@QAEAAPAVEEPlayer@@I@Z	-	inline in the original's EECPASGAirTransport::FUN_0045b1dc, which calls begin() there
 ??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	-	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
 ??H?$vector_iterator@PAVGERasterizer@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z	-	inline in the original, in the vector's operator[] (00492969)
-??H?$vector_iterator@UEEAirport@@PAU1@AAU1@@std@@QBE?AV01@H@Z	-	inline in the original
 ??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	-	inline in the original
 ??RIsClusterOf@@QBE_NABU?$pair@V?$U2DRectangle@J@@K@std@@@Z	-	inline in the original's find_if (004694f3)
 ??RNearestUnitSorter@@QBE_NPAVEEUnit@@0@Z	0042f51a	temporaries; the square of the distance is asked of the unit's place in ours, of the other place in the original, which is the same number
@@ -65,7 +64,6 @@
 ?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1fa9	the units are pushed from registers in the original, from memory in ours
 ?PushHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	004196af	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
-?Tidy@?$vector@KV?$allocator@K@std@@@std@@AAEXXZ	0061abec	ours is from EEPTRestorable.cpp, which ends without global optimisation as the original's "Empire Earth.cpp" does: the same statements. The linker kept another file's copy
 ?Tidy@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@AAEXXZ	005e14ba	the original's destructor jumps to it
 ?Tidy@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
 ?Tidy@?$vector@UEEAirport@@V?$allocator@UEEAirport@@@std@@@std@@AAEXXZ	005448dd	the airport's destructor (its two deques') is a call in the original, inline in ours
