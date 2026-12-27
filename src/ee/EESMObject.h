@@ -35,6 +35,8 @@ public:
     U32 GetDbObject() const { return mDbObject; }
     U32 GetCountFrom() const { return mCountFrom; }
     U32 GetCountTo() const { return mCountTo; }
+    U32 GetArea() const { return mArea; }
+    U32 GetNearObject() const { return mNearObject; }
     U32 GetAmongObject() const { return mAmongObject; }
     U32 GetInArea() const { return mInArea; }
     U32 GetIsNear() const { return mIsNear; }

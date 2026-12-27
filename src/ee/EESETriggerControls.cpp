@@ -5,6 +5,7 @@
 #include "../lle/UIForm.h"
 #include "../lle/UISlider.h"
 #include "../lle/UITextLabel.h"
+#include "../lle/UITriStateCheckBox.h"
 #include "../lle/UResourceFile.h"
 #include "EEACenterCamera.h"
 #include "EEScenarioManager.h"
@@ -13,14 +14,19 @@
 #include "EESETSComboBoxes.h"
 #include "EESETSCondition.h"
 #include "EESETSEffect.h"
+#include "EESETSObject.h"
 #include "EESETSTrigger.h"
 #include "EEUIFScenarioEditor.h"
+#include "EEUIManager.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
 #include <stdio.h>
 
 #define SCREEN(form) ((EEUIFScenarioEditor *)(form))->FUN_005604ba()
+// the same
+#define INLINE_SCREEN(form)                                                                                           \
+    ((EESETriggerScreen *)((EEUIFScenarioEditor *)(form))->mGroups[EEUIFScenarioEditor::kPageTriggers])
 
 S32 EESEEShowTab::ProcessEvent(UIForm *form, UIEntity *entity)
 {
@@ -82,6 +88,44 @@ S32 EESEEShowDebugIDs::ProcessEvent(UIForm *form, UIEntity *)
 S32 EESEESelectName::ProcessEvent(UIForm *form, UIEntity *)
 {
     SCREEN(form)->FUN_0056cfd5();
+    return 0;
+}
+
+S32 EESEEObjectDetail::ProcessEvent(UIForm *form, UIEntity *entity)
+{
+    U32 id = ((UIControl *)entity)->GetID();
+
+    ((EESETSObject *)SCREEN(form)->GetTab(kTriggersTabObjects))->FUN_00583475(id == kTriggersObjectSelect);
+    if (!((EESETSObject *)SCREEN(form)->GetTab(kTriggersTabObjects))->FUN_0058223d()) {
+        gUIManager->GetScenarioEditor()->FUN_0058f623();
+        ((EESETSObject *)INLINE_SCREEN(form)->GetTab(kTriggersTabObjects))->FUN_00581950();
+        ((EEUIFScenarioEditor *)form)->FUN_0058f623();
+        ((EESETSObject *)INLINE_SCREEN(form)->GetTab(kTriggersTabObjects))->ClearUnits();
+    }
+    ((EESETSObject *)INLINE_SCREEN(form)->GetTab(kTriggersTabObjects))->FUN_0058281d();
+    return 0;
+}
+
+S32 EESEEObjectCheck::ProcessEvent(UIForm *form, UIEntity *entity)
+{
+    ((EESETSObject *)INLINE_SCREEN(form)->GetTab(kTriggersTabObjects))->FUN_00582c2a((UITriStateCheckBox *)entity);
+    return 0;
+}
+
+S32 EESEEObjectUnitSelect::ProcessEvent(UIForm *form, UIEntity *entity)
+{
+    U32 index;
+
+    if (((UILBString *)entity)->GetCurrentSelection(index) == 0) {
+        EEUIFScenarioEditor *editor = (EEUIFScenarioEditor *)form;
+
+        if (index < editor->FUN_005604a1()) {
+            EEACenterCamera *center = new EEACenterCamera;
+
+            center->FUN_00401fa1(editor->GetSelected(index));
+            center->Dereference();
+        }
+    }
     return 0;
 }
 

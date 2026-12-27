@@ -30,6 +30,7 @@ public:
     void FUN_0052bf71();                        // empties it
     bool FUN_0052bfa4(U32 unitClass);           // whether a class is in it. Everything is in one without a list
     bool FUN_0042e394() const { return mFamilies.size() == 0 && mClasses.size() == 0; }     // whether it's empty
+    const char *GetName() const { return mName; }        // (our name)
 
     std::set<U32> mFamilies;                    // 4    (our names)
     std::set<U32> mClasses;                     // 10

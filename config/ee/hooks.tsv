@@ -7390,6 +7390,9 @@
 00560005	-	match	
 0056001c	-	match	
 00560045	-	match	
+0056005c	-	equiv	
+005600f7	-	match	
+00560115	-	match	
 00560179	EEACenterCamera::EEACenterCamera	match	
 0056019c	-	match	
 005601c5	-	match	
@@ -7625,6 +7628,7 @@
 0056e126	-	match	
 0056e14f	-	equiv	
 0056e938	-	match	
+0056e9b0	EESETSCComboBox::ChangeSelection	match	
 0056e9d2	-	match	
 0056ea99	-	match	
 0056ee06	EESETSCondition::`scalar deleting dtor'	match	
@@ -7936,12 +7940,63 @@
 0057e942	-	match	
 0057ebe1	-	match	
 0057ed54	-	match	
+0057ed81	-	match	
+00581523	EESETSOUnitList::ChangeSelectionIndex	match	
+00581547	EESETSOUnitList::`scalar deleting dtor'	match	
+0058156a	EESETSAMouseClick::FUN_0040164c	match	
+0058158b	EESETSALasso::FUN_0040164c	match	
+005815ac	EESETSAComboBox::EESETSAComboBox	match	
+00581624	EESETSAComboBox::ChangeSelection	match	
+00581646	EESETSAEditBox::ProcessEnterKey	match	
 00581684	-	match	
+005816a1	EESETSObject::`scalar deleting dtor'	match	
+005816bd	EESETSObject::~EESETSObject	match	
+005818fe	EESETSObject::FUN_0056d787	match	
+00581909	EESETSObject::FUN_0056d87c	match	
+0058191a	EESETSObject::FUN_0056d88e	match	
+0058192b	EESETSObject::FUN_0056d8a0	match	
+00581950	-	match	
+00581960	EESETSObject::FUN_0056d8c4	match	
+0058196e	-	match	
+00581a9c	EESETSObject::FUN_0056d8d5	match	
+00581aad	EESETSObject::FUN_0056d8e7	match	
+00581e3b	EESETSObject::FUN_0056d919	match	
+0058222b	EESETSObject::FUN_0056da2f	match	
+0058223d	-	match	
+00582247	EESETSObject::FUN_0056da41	match	
+005822ec	EESETSObject::FUN_0056da64	equiv	
+00582812	EESETSObject::FUN_0056dbe0	match	
+0058281d	-	equiv	
+00582c2a	-	match	
+00582ce9	EESETSObject::FUN_0056dc8d	match	
+00582d09	EESETSObject::FUN_0056dccf	match	
 00582d5e	-	match	
 00582d98	-	match	
-0058351a	EESEAMouseClick::`scalar deleting dtor'	match	
+00582dc1	-	match	
+00582e7e	-	match	
+00582ea7	-	match	
+00582f7a	-	match	
+00582fab	-	match	
+00583056	-	match	
+005830ea	-	match	
+00583124	-	match	
+00583165	-	match	
+00583276	-	match	
+005832a6	-	match	
+005832ea	-	match	
+00583313	-	match	
+00583380	-	match	
+005833d3	-	match	
+00583424	-	match	
+00583475	-	match	
+00583487	EESEEObjectDetail::`scalar deleting dtor'	match	
+005834b2	EESEEObjectCheck::`scalar deleting dtor'	match	
+005834dd	EESEEObjectUnitSelect::`scalar deleting dtor'	match	
+00583508	EESEAMouseClick::EESEAMouseClick	match	
+0058351a	EESETSAMouseClick::`scalar deleting dtor'	match	
 0058353c	EESEALasso::EESEALasso	match	
-00583554	EESEALasso::`scalar deleting dtor'	match	
+00583554	EESETSALasso::`scalar deleting dtor'	match	
+00583576	-	match	
 005836ef	-	match	
 00583705	-	match	
 005859ff	EESETSTriggerUIComboBox::EESETSTriggerUIComboBox	match	
@@ -7988,6 +8043,13 @@
 005870b0	EESEUICCommandUnits::MouseMove	match	
 005870e0	EESEUICCommandUnits::MouseRButtonUp	match	
 00587146	EESEUICCommandUnits::FUN_00641c7f	match	
+0058715d	EESEUICTriggerSelectUnits::EESEUICTriggerSelectUnits	match	
+0058718b	EESEUICTriggerSelectUnits::`scalar deleting dtor'	match	
+005871a7	EESEUICTriggerSelectUnits::~EESEUICTriggerSelectUnits	match	
+005871b2	EESEUICTriggerSelectUnits::MouseLButtonDoublePressed	match	
+0058725b	EESEUICTriggerSelectUnits::MouseLButtonUp	match	
+005873ee	EESEUICTriggerSelectUnits::MouseRButtonDown	match	
+005873fa	EESEUICTriggerSelectUnits::MouseRButtonUp	match	
 00587415	EESEUITechListBox::EESEUITechListBox	match	
 005874d3	-	match	
 005874e6	EESEUITechListBox::CopyData	equiv	
@@ -8171,6 +8233,9 @@
 0058fc52	-	match	
 0058fc95	EEUIEWheelZoom::`scalar deleting dtor'	match	
 0058fcc0	EEUIEHotKeyZoom::`scalar deleting dtor'	match	
+0058fceb	-	match	
+0058fd06	EEUIEGrabScroll::`scalar deleting dtor'	match	
+0058fd22	-	match	
 0058fd48	EEUIEDisableMouseMove::`scalar deleting dtor'	match	
 0058fd73	EEUIEEnableMouseMove::`scalar deleting dtor'	match	
 0058fd9e	EEUIERevolveCamera::`scalar deleting dtor'	match	

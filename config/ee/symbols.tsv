@@ -1017,6 +1017,9 @@
 00560005	func	?ProcessEvent@EESEEAlphaSort@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEAlphaSort (RTTI), in the slot of this function's in its base class
 0056001c	func	?ProcessEvent@EESEEShowDebugIDs@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEShowDebugIDs (RTTI), in the slot of this function's in its base class
 00560045	func	?ProcessEvent@EESEESelectName@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEESelectName (RTTI), in the slot of this function's in its base class
+0056005c	func	EESEEObjectDetail::ProcessEvent	slot 1 of its vtable
+005600f7	func	EESEEObjectCheck::ProcessEvent	slot 1 of its vtable
+00560115	func	EESEEObjectUnitSelect::ProcessEvent	slot 1 of its vtable
 0056019c	func	?ProcessEvent@EESEEAreaCheck@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEEAreaCheck (RTTI), in the slot of this function's in its base class
 005601c5	func	?ProcessEvent@EESEECenterCameraOnArea@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEECenterCameraOnArea (RTTI), in the slot of this function's in its base class
 00560838	func	?ProcessEvent@EESEIEExport@@UAEJPAVUIForm@@PAVUIEntity@@@Z	in the vtable of EESEIEExport (RTTI), in the slot of this function's in its base class
@@ -1062,6 +1065,8 @@
 0058f182	func	?DrawPolygons@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058f363	func	?Open@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058fc52	func	?UpdateMouse@EEUIFScenarioEditor@@UAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
+0058fceb	func	??0EEUIEGrabScroll@@QAE@XZ	sets its vtable; called by the constructors of EEUIFScenarioEditor and EEUIFMainGame, which keep the event
+0058fd22	func	??1EEUIEGrabScroll@@UAE@XZ	called by the deleting destructor in the vtable of EEUIEGrabScroll (RTTI)
 005900bb	func	??0Class_005900bb@@QAE@AAKABVGE2DPoint@@PAVUIForm@@PAVGEFont@@@Z	called for a new object in 0058e5ec, for the scenario editor's form; the class has no name of its own
 005904f0	func	??1Class_005900bb@@QAE@XZ	called by the destructor of EEUIFScenarioEditor, before it frees the object; the class has no name of its own
 00594c3f	func	??0Class_00594c3f@@QAE@AAK0PAVUIForm@@@Z	called for a new object by the constructor of EESEUnit, for the page; the class has no name of its own

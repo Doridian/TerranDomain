@@ -43,6 +43,9 @@ public:
     UString mName;
     U32 mState;
 
+    static std::map<UString, U32> DAT_00941868;                     // the states by their names
+    static std::map<U32, UString> DAT_00941858;                     // and their names
+
 private:
     static void FUN_00618e11(const char *name, U32 state);
     static void FUN_00619030();                                     // registers every state
@@ -50,8 +53,6 @@ private:
     static void FUN_00619b9d(const UString &script, EEUnitActionMap *&actions);     // reads a file
 
     static std::map<UString, EEUnitActionMap *> DAT_00941878;       // the scripts read
-    static std::map<UString, U32> DAT_00941868;                     // the states by their names
-    static std::map<U32, UString> DAT_00941858;                     // and their names
 };
 
 ASSERT_SIZE(EEUnitAction, 0x28);

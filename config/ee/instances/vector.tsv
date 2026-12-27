@@ -1088,6 +1088,22 @@
 00570fe9	func	?PopHeap@std@@YAXV?$vector_iterator@JPAJAAJ@1@0VConditionTechLess@@PAJ@Z	the instance that 00570f53 calls
 0057103c	func	?PushHeap@std@@YAXV?$vector_iterator@JPAJAAJ@1@HHJVConditionTechLess@@@Z	the instance that 00570f7c calls
 0057108d	func	?PopHeap@std@@YAXV?$vector_iterator@JPAJAAJ@1@00JVConditionTechLess@@PAH@Z	the instance that 00570fe9 calls
+00582dc1	func	?sort@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@@Z	the instance that 00581aad calls
+00582e7e	func	?InsertionSort@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@@Z	the instance that 00582dc1 calls
+00582ea7	func	?Sort@std@@YAXV?$vector_iterator@KPAKAAK@1@0HUClassNameOrder@@@Z	the instance that 00582dc1 calls
+00582f7a	func	?InsertAllUnguarded@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@PAK@Z	the instance that 00582dc1 calls
+00582fab	func	?InsertionSort@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@PAK@Z	the instance that 00582e7e calls
+005830ea	func	?make_heap@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@@Z	the instance that 00582ea7 calls
+00583124	func	?sort_heap@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@@Z	the instance that 00582ea7 calls
+00583165	func	?Partition@std@@YA?AV?$vector_iterator@KPAKAAK@1@V21@0UClassNameOrder@@PAK@Z	the instance that 00582ea7 calls
+00583276	func	?InsertUnguarded@std@@YAXV?$vector_iterator@KPAKAAK@1@KUClassNameOrder@@@Z	the instance that 00582f7a calls
+005832a6	func	?MakeHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@PAHPAK@Z	the instance that 005830ea calls
+005832ea	func	?pop_heap@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@@Z	the instance that 00583124 calls
+00583313	func	?AdjustHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@HHKUClassNameOrder@@@Z	the instance that 005832a6 calls
+00583380	func	?PopHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@0UClassNameOrder@@PAK@Z	the instance that 005832ea calls
+005833d3	func	?PushHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@HHKUClassNameOrder@@@Z	the instance that 00583313 calls
+00583424	func	?PopHeap@std@@YAXV?$vector_iterator@KPAKAAK@1@00KUClassNameOrder@@PAH@Z	the instance that 00583380 calls
+00583576	func	??1?$vector@VUWideString@@V?$allocator@VUWideString@@@std@@@std@@QAE@XZ	the instance that 0057ed81 calls: a jump to _Tidy
 005836ef	func	?size@?$vector@UEEFormationSlot@@V?$allocator@UEEFormationSlot@@@std@@@std@@QBEIXZ	the instance that 00526bcf calls
 00587d0a	func	?sort@std@@YAXV?$vector_iterator@JPAJAAJ@1@0VTechObjectEpochLess@@@Z	the instance that 00587a5f calls
 00587dc7	func	?sort@std@@YAXV?$vector_iterator@JPAJAAJ@1@0VTechNameEpochLess@@@Z	the instance that 00587a5f calls

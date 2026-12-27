@@ -30,8 +30,16 @@ ASSERT_SIZE(EEUIEEnableMouseMove, 0xc);
 // the camera moves with the mouse while its middle button is held
 class EEUIEGrabScroll : public UIEvent {
 public:
-    EEUIEGrabScroll();
-    virtual ~EEUIEGrabScroll() {}
+    EEUIEGrabScroll()
+    {
+        mUnknownc = NULL;
+        mUnknown10 = false;
+    }
+    virtual ~EEUIEGrabScroll()
+    {
+        if (mUnknownc != NULL)
+            mUnknownc->Dereference();
+    }
 
     virtual S32 ProcessEvent(UIForm *form, UIEntity *entity);
 

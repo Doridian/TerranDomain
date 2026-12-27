@@ -579,7 +579,7 @@ void EESETriggerScreen::FUN_0056643d()
 void EESETriggerScreen::FUN_0058c780()
 {
     if (mTabs[mTab]->mHasSelection)
-        mTabs[mTab]->FUN_00582d09();
+        mTabs[mTab]->FUN_0056278e();
 }
 
 void EESETriggerScreen::FUN_0058c4f1(const GE2DPoint &mouse)

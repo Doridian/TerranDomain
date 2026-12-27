@@ -56,10 +56,24 @@ public:
 
 ASSERT_SIZE(EEUICSelectUnits, 0xd4);
 
-// The same in the scenario editor, for a trigger's units
+// The same in the scenario editor, for a trigger's units: with the right button they are no longer selected
 class EESEUICTriggerSelectUnits : public EEUICSelectUnits {
 public:
-    unsigned char mUnknownd4[4];
+    EESEUICTriggerSelectUnits(UIForm *form, U32 id, U32 index, EEAMouseClick *click, EEALasso *lasso);
+    virtual ~EESEUICTriggerSelectUnits();
+
+protected:
+    virtual S32 MouseLButtonUp();
+
+public:
+    virtual S32 MouseLButtonDoublePressed();
+
+protected:
+    virtual S32 MouseRButtonDown();
+    virtual S32 MouseRButtonUp();
+
+private:
+    bool mIsRightButton;            // d4  (our name)
 };
 
 ASSERT_SIZE(EESEUICTriggerSelectUnits, 0xd8);

@@ -179,12 +179,15 @@
 004c26ff	EEServer::FUN_004c26ff	emulated	order of blocks: the original has the answer for one without a place, which ends the function, behind its return
 004c3f1a	EEServer::FUN_004c3f1a	emulated	order of blocks: whether the place is the host's, true and false are the other way round
 00533680	std::vector<EETeam, std::allocator<EETeam> >::Tidy	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
+0056005c	EESEEObjectDetail::ProcessEvent	emulated	registers: two of the ways to the screen go through esi and edi, which are no longer needed, ours through eax
 0056b47b	EESETSEScenarioComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
 0056e14f	Class_0056e14f::Class_0056e14f	read	the order of the arguments of the slider, and a flag for its rectangle that nothing reads
 00574037	EESETSETCreateAIMilitaryGroup::FUN_0057e942	emulated	registers: another of the imported functions is kept in edi
 00579072	EESETSETObject::FUN_0057ebe1	emulated	the places of the strings on the stack
 0057adde	EESETSETPlayerResource::FUN_0057e942	emulated	registers: the last of the controls is loaded into ecx, not esi
 0057cd55	EESETSETSetAIAttribute::FUN_0057e942	read	inlining: the event of the last slider is made by the engine's constructor (lle), ours has the same constructor inline; up to there, 47 calls, the emulator finds both the same (it can't step into the engine's)
+005822ec	EESETSObject::FUN_0056da64	emulated	registers: where it looks for the state's line, the string's place is added up in ecx instead of eax
+0058281d	EESETSObject::FUN_0058281d	emulated	registers: the pointers to UWideString's operator= and destructor are in edi and ebx, in the original the other way round
 00585a7f	EESETSTriggerUIComboBox::MouseRButtonUp	emulated	inlining: the page is fetched by a call; registers and stack slots
 005861df	EESETSTrigger::FUN_0056d919	emulated	inlining: the page is fetched by a call; two registers swapped
 0048166a	EECPPersonnelRequest::FUN_0048166a	emulated	ours computes the address of the taken mark in the unit's own register, the original in another

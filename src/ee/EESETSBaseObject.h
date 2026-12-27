@@ -15,7 +15,7 @@ class GE2DPoint;
 // Those that do nothing here have the names of the areas', or of the first that does something
 class EESETSBaseObject {
 public:
-    EESETSBaseObject() { mSelection = 0; mHasSelection = false; }
+    EESETSBaseObject() : mSelection(0), mHasSelection(false) {}
     virtual ~EESETSBaseObject() {}
     virtual void FUN_0056d787() = 0;            // sorts them by their names
     virtual void FUN_0056d792() {}              // before each frame
@@ -31,7 +31,7 @@ public:
     virtual void FUN_0056d88e() = 0;            // it changes places with the one before
     virtual void FUN_0056dbe0() = 0;            // makes a new one
     virtual void FUN_0056dc8d() = 0;            // shows the controls
-    virtual void FUN_00582d09() {}              // the keys
+    virtual void FUN_0056278e() {}              // the keys
     virtual void FUN_0056dccf(const GE2DPoint &) {}     // the mouse, when no control has it
     virtual void FUN_0056f1b0() {}              // others have changed
 

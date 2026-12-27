@@ -9,7 +9,11 @@
 #include "../lle/UISlider.h"
 #include "../lle/UITextLabel.h"
 #include "EESETriggerControls.h"
+#include "EESETriggerScreen.h"
+#include "EESETSBaseObject.h"
 #include "EESETSComboBoxes.h"
+#include "EEUIFScenarioEditor.h"
+#include "EEUIManager.h"
 #include "EmpireEarth.h"
 
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
@@ -126,6 +130,12 @@ EESETSCComboBox::EESETSCComboBox(U32 id, U32 textBoxType, const std::vector<UWid
     : UIComboBox(id, textBoxType, lines, font, GERectangle(location, width, 20), listHeight, form, index, maxCharacters,
                  borderThickness)
 {
+}
+
+void EESETSCComboBox::ChangeSelection()
+{
+    UIComboBox::ChangeSelection();
+    gUIManager->GetScenarioEditor()->FUN_005604ba()->mTabs[kTriggersTabConditions]->FUN_0056f1b0();
 }
 
 Class_0056e14f::~Class_0056e14f()

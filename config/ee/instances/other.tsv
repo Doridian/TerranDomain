@@ -258,6 +258,7 @@
 00570597	func	??0?$UReferenceVector@PAVEEAreaEffect@@@@QAE@XZ	the instance that 00448667 calls; the same code as ??0?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@QAE@XZ, ??0?$UReferenceVector@K@@QAE@XZ, ??0?$vector@PAUModelPoint_004d4d8e@@V?$allocator@PAUModelPoint_004d4d8e@@@std@@@std@@QAE@XZ, ??0?$vector@PAVEEUnit@@V?$allocator@PAVEEUnit@@@std@@@std@@QAE@XZ, ??0?$vector@PAVUIControl@@V?$allocator@PAVUIControl@@@std@@@std@@QAE@XZ, ??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ, which the linker folds
 005728fd	func	??1Class_00571b93@@QAE@XZ	the instance that 00572da5 calls
 00581684	func	??_GUIEditBox@@UAEPAXI@Z	the class's vtable (RTTI) or the destructor that it calls, lle's export, says whose it is
+00583056	func	??RClassNameOrder@@QBE_NABK0@Z	the instance that 00582fab calls
 00590605	func	?ProcessEvent@EEUIEElevationTool@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its class's vtable has it
 00593c9e	func	?GetCount@EETerrainTable@@SAKXZ	the instance that 0059198c calls
 0059552e	func	??_GFSMemoryFile@@UAEPAXI@Z	the class's vtable (RTTI) or the destructor that it calls, lle's export, says whose it is
