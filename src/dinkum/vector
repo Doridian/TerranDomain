@@ -337,7 +337,11 @@ private:
     void Destroy(T *first, T *last)
     {
         for (; first != last; ++first)
+#ifdef DINKUM_DESTROY_CALLED        // a file of ours where the original calls it for what has vectors of its own
+            std::Destroy(first);
+#else
             first->~T();
+#endif
     }
 #ifdef DINKUM_FILL_CALLED
     T *Fill(T *to, size_type count, const T &value);

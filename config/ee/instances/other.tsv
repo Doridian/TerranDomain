@@ -231,7 +231,7 @@
 0056278e	func	??1EEWaypoint@@QAE@XZ	the instance that 0049a6e1 calls; the same code as ??1?$U2DPoint@J@@QAE@XZ, ??1?$pair@KV?$U2DPoint@J@@@std@@QAE@XZ, ??1EECameraWaypoint@@QAE@XZ, ??1WallLine@@QAE@XZ, which the linker folds
 00568aba	func	?GetField_14@EEWorldTable@@QBEJK@Z	the instance that 005672ac calls
 00568b45	func	??0StringMap@UIESliderChange@@QAE@XZ	the instance that 005672ac calls
-00570597	func	??0?$UReferenceVector@PAVEEAreaEffect@@@@QAE@XZ	the instance that 00448667 calls; the same code as ??0?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@QAE@XZ, ??0?$UReferenceVector@K@@QAE@XZ, ??0?$vector@PAUModelPoint_004d4d8e@@V?$allocator@PAUModelPoint_004d4d8e@@@std@@@std@@QAE@XZ, ??0?$vector@PAVEEUnit@@V?$allocator@PAVEEUnit@@@std@@@std@@QAE@XZ, ??0?$vector@PAVUIControl@@V?$allocator@PAVUIControl@@@std@@@std@@QAE@XZ, which the linker folds
+00570597	func	??0?$UReferenceVector@PAVEEAreaEffect@@@@QAE@XZ	the instance that 00448667 calls; the same code as ??0?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@QAE@XZ, ??0?$UReferenceVector@K@@QAE@XZ, ??0?$vector@PAUModelPoint_004d4d8e@@V?$allocator@PAUModelPoint_004d4d8e@@@std@@@std@@QAE@XZ, ??0?$vector@PAVEEUnit@@V?$allocator@PAVEEUnit@@@std@@@std@@QAE@XZ, ??0?$vector@PAVUIControl@@V?$allocator@PAVUIControl@@@std@@@std@@QAE@XZ, ??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ, which the linker folds
 005728fd	func	??1Class_00571b93@@QAE@XZ	the instance that 00572da5 calls
 00590605	func	?ProcessEvent@EEUIEElevationTool@@UAEJPAVUIForm@@PAVUIEntity@@@Z	its class's vtable has it
 00597fa5	func	??0EEMovedUnit@@QAE@ABU0@@Z	the instance that 00597cea calls
@@ -308,3 +308,5 @@
 00651420	func	?CameraKeyboard@@YA_NPAVEEUIFMainGame@@@Z	the instance that 005008b8 calls
 00659c52	func	??0EEMSetAirportCommand@@QAE@JABVGE2DPoint@@K_N@Z	the instance that 006587bc calls
 00662dd4	func	?Construct@std@@YAXPAVGEColor@@ABV2@@Z	the instance that 00412b8a calls; the same code as ?Construct@std@@YAXPAUEESMPendingEffect@@ABU2@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKUUnits@EEAIFOPAvailablePersonnelGatherer@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJU?$pair@JJ@std@@@1@ABU21@@Z, which the linker folds
+0067194f	func	?Destroy@std@@YAXPAURandomMapLandArea@@@Z	the instance that 0066fcfe calls
+00671965	func	?Destroy@std@@YAXPAURandomMapTeam@@@Z	the instance that 0066ff20 calls

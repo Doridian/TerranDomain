@@ -844,6 +844,8 @@
 0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots
 0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
 0064c10e	EEUIFileComboBox::FUN_0064c10e	emulated	the original has the index in ebx and calls GetLineCount through the import table, ours has that in a register and the index on the stack
+0066b921	EERandomMap::FUN_0066b921	tested	registers: the index of the area stays in memory in the original and in edi in ours, with it which of two is in edx where the last loop looks for the tile, and stack slots; otherwise the same instructions
+0066cca2	EERandomMap::FUN_0066cca2	tested	common expressions: the original keeps y + 1 for the calls with the neighbours and works out y - 1 each time, ours the other way round; the rest is the same
 0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions
 0059acd1	EESEUITerrainTypeLB::DrawPolygons	emulated	the screen's number has the loop counter's place on the stack
 0059b092	EESEUITerrainTypeLB::DrawTextA	emulated	registers: the original clears the high half of a line's offset and then adds only the low one, as a signed integer; ours says so with a cast, and has other registers for it
@@ -953,4 +955,6 @@
 00520d2e	EECheatCodes::FUN_00520d2e	tested	33 %: registers: the original reads the flight time anew before it's set, and has the loop's condition at its start only
 0052bfa4	EEUnitSet::FUN_0052bfa4	tested	order of blocks: the original has the code for what's in the set in the middle, behind that for sets with families
 0052c0a3	EEUnitSetManager::FUN_0052c0a3	tested	registers and the frame; the original calls begin and operator[] of the vectors for the last three of the links, ours are in line
+0066d6ac	EERandomMap::Initialize	tested	stack slots: the file, the generator and the three strings that the lines are split by have changed places; otherwise the same instructions
+0066f59d	EERandomMap::FUN_0066f59d	tested	registers: the original has the mesh in edi for the call of SetZ, ours works out its place from the map again; otherwise the same instructions
 0066fda2	std::vector<EETeam, std::allocator<EETeam> >::Buy	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
