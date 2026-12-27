@@ -356,6 +356,8 @@ class Module:
             return int(m.group(1), 16) if m else None
         if symbol.startswith(("??_C@", "??_R", "__imp_", "__real@")):
             return None
+        # VC6's guard of a function's static variables: symbols.tsv has it without its number, which any header changes
+        symbol = re.sub(r"^_?\?\$S\d+@", "?$S@", symbol)
         plain = fcompare.plain(symbol)
         for name in (symbol, plain):        # symbols.tsv may have the mangled one, for an overload
             if name in f["names"]:

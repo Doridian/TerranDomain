@@ -1762,7 +1762,7 @@
 008cf348	data	inflate_mask	zlib 1.1.3, infblock.c: what inflate_blocks refers to
 008d2758	data	?sLastTime@?1??FUN_00503a7f@EERenderObject@@QAEXXZ@4KA	the time of the last frame, static in 00503a7f; the name is ours
 008d2760	data	?sLastTime@?1??FUN_0050130d@EERenderObject@@QAEXXZ@4KA	the time of the last frame, static in 0050130d; the name is ours
-008d2764	data	?$S238@?1??FUN_0050130d@EERenderObject@@QAEXXZ@4EA	bit 0: that 008d2760 is set (0050138e): the guard VC6 makes for it, whose number changes with the headers
+008d2764	data	?$S@?1??FUN_0050130d@EERenderObject@@QAEXXZ@4EA	bit 0: that 008d2760 is set (0050138e): the guard VC6 makes for it, without its number, which changes with the headers
 00912c54	data	gAreaEffectTexture	checked by name at 0050824f (EEROTerrain.cpp:465)
 00912c58	data	gCircleAreaEffectTexture	checked by name at 0050832b (EEROTerrain.cpp:488)
 00912c64	data	sCloudTexture	checked by name at 0050745d (EEROTerrain.cpp:223)
