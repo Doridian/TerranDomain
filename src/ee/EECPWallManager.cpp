@@ -1,3 +1,4 @@
+#define DINKUM_VECTOR_ONE_CONSTRUCTOR
 // This file has the points' constructor in line.
 #define U2DPOINT_INLINE
 
