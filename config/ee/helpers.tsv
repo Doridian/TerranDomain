@@ -72,3 +72,5 @@
 ?size@?$vector@VEECPAGTask@@V?$allocator@VEECPAGTask@@@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
 EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	-	inline in the original
 EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	-	inline in the original
+??0?$vector@*@std@@QAE@ABV?$allocator@*@1@@Z	005627d7	the original's takes no allocator: the byte it stores is as unset as the one that ours copies
+?size@?$vector@PAVEETerrainTable@@V?$allocator@PAVEETerrainTable@@@std@@@std@@QBEIXZ	00593c9e	the original calls EETerrainTable::GetCount, which has size() inline

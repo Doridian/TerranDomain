@@ -1,8 +1,56 @@
 #include "EEUIFSEMainButton.h"
 
+#include "../lle/GEBitmap.h"
+#include "../lle/GERectangle.h"
+#include "../lle/GETexture.h"
+#include "../lle/UWideString.h"
+#include "EERenderObject.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUserInterface.h"
 #include "EmpireEarth.h"
+
+EEUIFSEMainButton::EEUIFSEMainButton(U32 id, unsigned char entityGroup, GETexture *texture, const GE2DPoint &picture,
+                                     const GE2DPoint &pressedPicture, const GE2DPoint &location, UIForm *form, U32 page,
+                                     U32 index, bool isChecked)
+    : UIRadioButton(id, UWideString(""), gFontArial10, GERectangle(location, 32.0f, 32.0f), form, index, 0, false,
+                    isChecked, false)
+{
+    GETextureCoordinate leftTop;
+    GETextureCoordinate rightTop;
+    GETextureCoordinate leftBottom;
+    GETextureCoordinate rightBottom;
+
+    mUncheckedBitmap = new GEBitmap;
+    mPage = page;
+    mUncheckedBitmap->SetTexture(texture, DAT_00919428);
+    leftTop.SetU(picture.GetX() / texture->GetWidth());
+    leftTop.SetV(picture.GetY() / texture->GetHeight());
+    rightBottom.SetU((picture.GetX() + 32.0f) / texture->GetWidth());
+    rightBottom.SetV((picture.GetY() + 32.0f) / texture->GetHeight());
+    rightTop.SetU(rightBottom.GetU());
+    rightTop.SetV(leftTop.GetV());
+    leftBottom.SetU(leftTop.GetU());
+    leftBottom.SetV(rightBottom.GetV());
+    mUncheckedBitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
+    mUncheckedBitmap->SetScale(32.0f / texture->GetWidth(), 32.0f / texture->GetHeight());
+    mPressedBitmap = new GEBitmap;
+    mPressedBitmap->SetTexture(texture, DAT_00919428);
+    leftTop.SetU(pressedPicture.GetX() / texture->GetWidth());
+    leftTop.SetV(pressedPicture.GetY() / texture->GetHeight());
+    rightBottom.SetU((pressedPicture.GetX() + 32.0f) / texture->GetWidth());
+    rightBottom.SetV((pressedPicture.GetY() + 32.0f) / texture->GetHeight());
+    rightTop.SetU(rightBottom.GetU());
+    rightTop.SetV(leftTop.GetV());
+    leftBottom.SetU(leftTop.GetU());
+    leftBottom.SetV(rightBottom.GetV());
+    mPressedBitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
+    mPressedBitmap->SetScale(32.0f / texture->GetWidth(), 32.0f / texture->GetHeight());
+    SetNormalBitmap(mUncheckedBitmap);
+    SetPressedBitmap(mPressedBitmap);
+    SetBitmapDrawOffset(GE2DPoint(0.0f, 0.0f));
+    mEditor = (EEUIFScenarioEditor *)form;
+    mEntityGroup = entityGroup;
+}
 
 EEUIFSEMainButton::~EEUIFSEMainButton()
 {

@@ -82,6 +82,11 @@ NATIVE = {
     # edi, esi kept; the loops as rep movsb, rep stosb
     "memcpy": "56578b7c240c8b7424108b4c2414fcf3a48b44240c5f5ec3",
     "memset": "578b7c24088a44240c8b4c2410fcf3aa8b4424085fc3",
+    # small ones of lle's that are inline in some functions and imported in others: a colour's
+    # assignment, and a rectangle of a point, a width and a height (src/lle/GEColor.h, GERectangle.h)
+    "??4GEColor@@QAEAAV0@ABV0@@Z": "8b442404 8b10 8911 8b5004 895104 8b5008 895108 8bc1 c20400".replace(" ", ""),
+    "??0GERectangle@@QAE@ABVGE2DPoint@@MM@Z": "8b442404 8b10 895104 8b5004 89510c d9442408 d9e8 dee9 d84104 d95908"
+                                              "d944240c d9e8 dee9 d8410c d919 8bc1 c20c00".replace(" ", ""),
 }
 STOPS = {"_CxxThrowException", "_purecall", "exit", "abort"}
 
@@ -468,7 +473,8 @@ class World:
         if a in self.fake_names:
             n = self.fake_names[a]
             if n in NATIVE:
-                return 0
+                code = NATIVE[n]
+                return int(code[-4:-2], 16) if code[-6:-4] == "c2" else 0
             for dll in ("sxlrt233.dll", None):
                 if dll not in self.dlls:
                     import pefile
@@ -1073,8 +1079,10 @@ class Pair:
                     for _ in range(max(rest, 0) // 4):
                         e.args.append(self.look(word(), None, soft=True))
                     break
-                for _ in range((k + 3) // 4):
+                for j in range((k + 3) // 4):
                     v = word()
+                    if j == 0 and isinstance(p, demangle.Tag) and element(p):
+                        continue        # a vector by value begins with its allocator, a byte nobody sets
                     e.args.append(self.look(v, p if k <= 4 else None))
                     if on_stack(v) and isinstance(p, demangle.Ptr):
                         escapes.append((v, 0 if p.to.const else width(p.to)))

@@ -6,9 +6,14 @@
 #include "../lle/UIRadioButton.h"
 
 class EEUIFScenarioEditor;
+class GETexture;
 
 class EEUIFSEMainButton : public UIRadioButton {
 public:
+    // the pictures' places in the texture, in pixels
+    EEUIFSEMainButton(U32 id, unsigned char entityGroup, GETexture *texture, const GE2DPoint &picture,
+                      const GE2DPoint &pressedPicture, const GE2DPoint &location, UIForm *form, U32 page, U32 index,
+                      bool isChecked);
     virtual ~EEUIFSEMainButton();
 
     virtual void Check();                       // to its page, by the user interface's thread
@@ -16,7 +21,6 @@ public:
     void FUN_0059162b();                        // to its page
 
 private:
-
     GEBitmap *mUncheckedBitmap;                 // 114 while it isn't (our name)
     GEBitmap *mPressedBitmap;                   // 118 while its page is open (our name)
     EEUIFScenarioEditor *mEditor;               // 11c (our name)

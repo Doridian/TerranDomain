@@ -620,3 +620,14 @@
 005957f7	EESEACreateBlankMap::FUN_005957f7	tested	another variable is in a register while the boxes are read, and so other stack slots
 005955fe	EESEACreateBlankMap::FUN_0040164c	tested	the original has the world's address in a register for a call near the end
 00599458	std::copy(std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>, std::vector_iterator<EEFormationSlot, EEFormationSlot *, EEFormationSlot &>)   (equivalent, read: equiv.tsv)	read	comes and goes with what the headers declare: EEGroup.cpp's instance matches; in EEHerd.cpp, where GE3DPoint's operator= is lle's, the slot's own assignment is inline and calls that. The same 20 bytes are copied, in the same order
+0058b7e2	EESEUnit::~EESEUnit	emulated	the address of the rhombus is taken two instructions earlier
+0058bcd0	EESEUnit::FUN_0058bcd0	emulated	the set of the walls is pushed before the flags are cleared, after in the original
+0058bd25	EESEUnit::FUN_0058bd25	emulated	the rectangle's numbers are stored in another order
+0058c025	EESEUnit::FUN_0058c025	emulated	the class in the list is read inline, with a call in the original
+0058c1df	EESEUnit::FUN_0058c1df	emulated	the import that counts the lines is kept in a register
+00591225	EEUIFSEMainButton::EEUIFSEMainButton	emulated	32.0 is loaded once for the two divisions, for each in the original
+005916ad	UIRBMap::Check	emulated	two loads before the shared end of two cases, the other way round
+0059198c	EEUIFSEMap::EEUIFSEMap	emulated	inlining: the original calls lle's constructor for the radio buttons' rectangles and FUN_00593c9e for the count of terrains, ours has them inline; and stack slots
+0059972a	EESEAPlaceUnit::FUN_0059972a	emulated	inlining: the original calls FUN_00405a81 for the editor's page, ours has half of it inline; and stack slots
+0064c023	EEUIFileComboBox::FUN_0064c023	emulated	inlining: the original calls the constructor of tree_base (00506766) for the set, ours has it inline
+0066d402	FUN_0066d402	emulated	registers: the script's index stays in edi in the original, in memory in ours, so that GetModule goes to edi and not ebx; otherwise the same instructions

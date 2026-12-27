@@ -5,15 +5,18 @@
 
 #include "GERhombus.h"
 #include "UIControl.h"
+#include "UIEditBox.h"
 #include "UIListBox.h"
+#include "UITextLabel.h"
 #include "UWideString.h"
 
 class UIButton;
-class UIEditBox;
-class UITextLabel;
 
 class LLE_API UIComboBox : public UIControl {
 public:
+    // with a label or an edit box (mTextBoxType), and the list as high as said, at most
+    UIComboBox(U32 id, U32 textBoxType, std::vector<UWideString> lines, GEFont *font, const GERectangle &rectangle,
+               U32 listHeight, UIForm *form, U32 index, U32 maxCharacters, U32 borderThickness);
     virtual ~UIComboBox();
 
     virtual S32 CopyData();
@@ -57,6 +60,13 @@ public:
         return mCurrentSelection == -1 ? 9 : 0;
     }
     UIListBoxUWideString *GetListBox() const { return mListBox; }       // the original's gives a const one
+    GEText *GetGEText() const
+    {
+        if (mTextLabel != 0)
+            return mTextLabel->GetGEText();
+        return mEditBox->GetGEText();
+    }
+    const UITextLabel *GetTextLabel() const { return mTextLabel; }
     bool GetIsListBoxOpen() const { return mIsListBoxOpen; }
     U32 GetSelection() const { return mCurrentSelection; }              // (our name)
     void AppendLine(UWideString &line);
@@ -65,6 +75,13 @@ public:
     void DeleteLine(U32 index);
     void InsertLine(const UWideString &line, U32 index);
     void SetCurrentSelection(U32 index);
+    void SetListBoxAlwaysDirty(bool isAlwaysDirty) { mIsListBoxAlwaysDirty = isAlwaysDirty; }
+    void SetListBoxSelectedBgColor(const GEColor &color)
+    {
+        mListBox->GetSelectedBackground()->SetColor(color);
+        mBackground.SetColor(color);
+    }
+    void SetTextBoxBgOpacity(float opacity) { mTextBox->SetBgOpacity(opacity); }
 
 private:
     // the fields' names are ours

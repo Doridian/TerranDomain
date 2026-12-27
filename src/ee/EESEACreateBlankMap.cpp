@@ -18,6 +18,7 @@
 #include "EESEAPaintTerrain.h"
 #include "EETerrainTable.h"
 #include "EEUIFScenarioEditor.h"
+#include "EEUIFSEMap.h"
 #include "EEUIManager.h"
 #include "EEUserInterface.h"
 #include "EEWorld.h"
@@ -30,15 +31,7 @@
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Scenario Editor Actions\\EESEACreateBlankMap.cpp"
 #define SQRT_2 1.4142135f
 
-// the controls of the page for a new map, and the ground below water (our names)
-enum {
-    kMapElevationMap = 0x75,
-    kMapGreatestHeight = 0x78,                  // the greatest number of the elevation map
-    kMapHeight = 0x79,                          // and how high that is
-    kMapDepth = 0x7c,
-    kMapGreatestDepth = 0x7d,
-    kTerrainShallows = 0x1f
-};
+const U32 kTerrainShallows = 0x1f;              // the ground below water (our name)
 
 EESEACreateBlankMap::EESEACreateBlankMap(U32 width, U32 height, U32 terrain)
     : mWidth(width), mHeight(height)
@@ -128,10 +121,10 @@ void EESEACreateBlankMap::FUN_005957f7()
                     if (read == size) {
                         hasElevations = true;
                         mHeight = mWidth * rows / columns;
-                        greatestDepth = ((UIEditBox *)editor->GetControlById(kMapGreatestDepth))->GetTextAsInt(0);
-                        depth = ((UIEditBox *)editor->GetControlById(kMapDepth))->GetTextAsInt(0);
-                        height = ((UIEditBox *)editor->GetControlById(kMapHeight))->GetTextAsInt(0);
-                        greatestHeight = ((UIEditBox *)editor->GetControlById(kMapGreatestHeight))->GetTextAsInt(0);
+                        greatestDepth = ((UIEditBox *)editor->GetControlById(kMapWaterCutoff))->GetTextAsInt(0);
+                        depth = ((UIEditBox *)editor->GetControlById(kMapWaterDepth))->GetTextAsInt(0);
+                        height = ((UIEditBox *)editor->GetControlById(kMapLandHeight))->GetTextAsInt(0);
+                        greatestHeight = ((UIEditBox *)editor->GetControlById(kMapLandCutoff))->GetTextAsInt(0);
                     }
                 }
                 sizeFile.Close();

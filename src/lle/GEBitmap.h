@@ -127,6 +127,12 @@ public:
         mYScale = mXScale = scale;
         ComputeRotation();
     }
+    void SetScale(float xScale, float yScale)
+    {
+        mXScale = xScale;
+        mYScale = yScale;
+        ComputeRotation();
+    }
     void SetTexture(GETexture *texture, U32 screen);    // takes a reference of its own; its size is ours
     void SetTextureCoordinates(GETextureCoordinate &leftTop, GETextureCoordinate &rightTop,
                                GETextureCoordinate &leftBottom, GETextureCoordinate &rightBottom)

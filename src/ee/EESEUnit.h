@@ -75,11 +75,9 @@ public:
     void FUN_0058c1df();                        // the units in the selected ones
     void FUN_0058c2f5();                        // fills the list of classes
 
-    static U32 FUN_0058bf31() { return DAT_00919e68; }
+    U32 FUN_0058bf31() const;                   // the type that is chosen: DAT_00919e68
 
     EEUICSelectUnits *GetSelectUnits() const { return mSelectUnits; }       // (our name)
-    // whom new units belong to (our name)
-    U32 GetPlayer() const;
 
     GERhombus mRhombus;                         // 4
     EESEUIBuildWall mWall;                      // 1c

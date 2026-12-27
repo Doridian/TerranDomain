@@ -448,6 +448,8 @@
 004f7e9c	func	??0EEEDamagedEffect@@QAE@XZ	stores its vtable 0082c108; new in EEEffectManager::Load
 004fa160	func	?FUN_004f8d38@EEEffect2D@@UAEJKKPAVFSFile@@@Z	slot 14 of its vtable 0082ace8
 004fa265	func	?FUN_004f97bc@EEEffect2D@@UAEJKKPAVFSFile@@@Z	slot 16 of its vtable 0082ace8
+004fdbd6	func	?Init@?$tree@VUString@@V1@U?$less@VUString@@@std@@V?$allocator@VUString@@@3@@std@@AAEXXZ	the instance that 0064c023 calls, for its set of file names; the linker folds it with others of nodes as large; the same code as std::tree<unsigned long, std::pair<const unsigned long, GE3DPoint>, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, GE3DPoint> > >::Init, which the linker folds
+004fdee5	func	?Next@iterator@?$tree@VUString@@V1@U?$less@VUString@@@std@@V?$allocator@VUString@@@3@@std@@AAEXXZ	the instance that 0064c023 calls, for its set of file names; the same code as std::tree<unsigned long, std::pair<const unsigned long, GE3DPoint>, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, GE3DPoint> > >::iterator::Next, which the linker folds
 004fe140	func	?insert@?$tree@KU?$pair@$$CBKV?$map@KV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$map@KV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$tree@KU?$pair@$$CBKV?$map@KV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$map@KV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKV?$map@KV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@@2@@Z	the instance that EEGraphicalGoalManager's functions call
 004fe1f6	func	?Tidy@?$tree@KU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@AAEXXZ	the instance that EEGraphicalGoalManager's functions call
 004fe221	func	?insert@?$tree@KU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$tree@KU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKV?$vector@VEEGraphicalGoal@@V?$allocator@VEEGraphicalGoal@@@std@@@std@@@2@@Z	the instance that EEGraphicalGoalManager's functions call
@@ -532,6 +534,7 @@
 005532fb	func	RTSPhysics::Main	passed to TSScheduler::CreateThread in 00552f30, whose check at 0055308d names it
 005627ed	func	??0EESELoadThread@@QAE@PAVEEUIFScenarioEditor@@J@Z	its checks name the file and the members; called for a new object by the form of the scenario editor
 00562e76	func	EESELoadThread::Main	passed to TSScheduler::CreateThread in 005627ed, whose check at 0056288d names it
+0056af05	func	?Tidy@?$tree@VUString@@V1@U?$less@VUString@@@std@@V?$allocator@VUString@@@3@@std@@AAEXXZ	the instance that 0064c023 calls, for its set of file names
 0058e26b	func	?Close@EEUIFScenarioEditor@@MAEXXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058e30d	func	?CopyData@EEUIFScenarioEditor@@MAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 0058f0d0	func	?DrawBackground@EEUIFScenarioEditor@@MAEJABVGERectangle@@@Z	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
@@ -540,6 +543,8 @@
 0058fc52	func	?UpdateMouse@EEUIFScenarioEditor@@UAEJXZ	in the vtable of EEUIFScenarioEditor (RTTI), in the slot of this function's in its base class
 005900bb	func	??0Class_005900bb@@QAE@AAKABVGE2DPoint@@PAVUIForm@@PAVGEFont@@@Z	called for a new object in 0058e5ec, for the scenario editor's form; the class has no name of its own
 005904f0	func	??1Class_005900bb@@QAE@XZ	called by the destructor of EEUIFScenarioEditor, before it frees the object; the class has no name of its own
+00594c3f	func	??0Class_00594c3f@@QAE@AAK0PAVUIForm@@@Z	called for a new object by the constructor of EESEUnit, for the page; the class has no name of its own
+00595247	func	??1Class_00594c3f@@QAE@XZ	called by the destructor of EESEUnit, before it frees the object; the class has no name of its own
 00596889	func	??0EESEADeleteUnit@@QAE@K_N@Z	called for a new object, whose vtable is EESEADeleteUnit's (RTTI)
 005968c5	func	??0EESEADeleteUnit@@QAE@K@Z	called for a new object, whose vtable is EESEADeleteUnit's (RTTI)
 00596bbe	func	?sort@std@@YAXV?$vector_iterator@PAVEEUnit@@PAPAV1@AAPAV1@@1@0UPathPointsFirst@@@Z	the instance EESEADeleteUnit uses
@@ -596,6 +601,7 @@
 00599a48	func	?size@?$vector@UEEPlacedUnit@@V?$allocator@UEEPlacedUnit@@@std@@@std@@QBEIXZ	the instance of the editor's actions
 00599ab8	func	?erase@?$vector@UEEPlacedUnit@@V?$allocator@UEEPlacedUnit@@@std@@@std@@QAE?AV?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@2@V32@@Z	the instance that 0059972a calls
 00599b5d	func	??G?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 0059972a calls
+00599b74	func	?insert@?$vector@UEEPlacedUnit@@V?$allocator@UEEPlacedUnit@@@std@@@std@@QAEXV?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@2@IABUEEPlacedUnit@@@Z	the instance that 00599a5e calls, the insert of one that 005999ad, the push_back of 0059972a, calls
 00599e3e	func	??H?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@std@@QBE?AV01@H@Z	the instance that 0059972a calls
 00599e85	func	?copy@std@@YA?AV?$vector_iterator@UEEPlacedUnit@@PAU1@AAU1@@1@V21@00@Z	the instance that 0059972a calls
 00599f59	func	??0EEPlacedUnit@@QAE@XZ	the instance of the editor's actions
@@ -1888,5 +1894,7 @@
 00942500	data	RTSUnit::sTileYStringID	made from the string "RTSUnit-TileY", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00942510	data	RTSUnit::sTileXStringID	made from the string "RTSUnit-TileX", as lle names its own (GE2DPoint::sPointCoordXStringID)
 00942528	data	RTSUnit::sUnitIDStringID	made from the string "RTSUnit-UnitID", as lle names its own (GE2DPoint::sPointCoordXStringID)
+00943520	data	EERandomMap::sRandomMapGenerators	the conditions at 008b9504 and 008b9544 name it
+00943538	data	EERandomMap::DAT_00943538	our name for its address
 00944fa0	data	?sPool@?$UList@UMMMapUnit@EEMiniMap@@@@2V?$UMemoryPool@U?$UListNode@UMMMapUnit@EEMiniMap@@@@@@A	the vtable its constructor sets, by RTTI
 00944fe0	data	?sPool@?$UList@UMMPlayerUnit@EEMiniMap@@@@2V?$UMemoryPool@U?$UListNode@UMMPlayerUnit@EEMiniMap@@@@@@A	the vtable its constructor sets, by RTTI
