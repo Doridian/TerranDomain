@@ -208,7 +208,7 @@ def main() -> int:
     import modules
     mod = modules.current()
     wrong = 0
-    chosen = sorted((ROOT / "src" / mod.name).glob("*.cpp"))[::20]
+    chosen = mod.sources[::20]
     with tempfile.TemporaryDirectory(dir=ROOT / "build") as d:
         for cpp in chosen:
             flags = match.flags(mod, cpp)

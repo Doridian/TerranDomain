@@ -45,7 +45,8 @@ import modules  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = ["/nologo", "/c", "/W3", "/O1", "/G6", "/MD", "/GR", "/D_MBCS", r"/I..\dinkum"]     # docs/DECOMPILING.md
 JOBS = int(os.environ.get("TD_JOBS") or 2)          # compilers at a time
-DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"], "dx7": ["/DDINKUM_INLINE_DEEPER"]}
+DEFINES = {"lle": ["/DLLE_BUILD"], "rmap": ["/DDINKUM_INLINE_DEEPER"], "dx7": ["/DDINKUM_INLINE_DEEPER"],
+           "dx7tnl": ["/DDINKUM_INLINE_DEEPER", "/DDX7_TNL"]}
 
 
 # how sure an equivalent is: only by reading the two; or both were run with the
@@ -157,7 +158,6 @@ def main() -> int:
     ap.add_argument("--again", action="store_true")
     args = ap.parse_args()
     mod = modules.current()
-    src = ROOT / "src" / mod.name
     known = equivalents(mod.config / "equiv.tsv")
     matched: set[int] = set()
     equivalent: set[int] = set()
@@ -165,7 +165,7 @@ def main() -> int:
     copies = 0
     bad = 0
 
-    everything = sorted(src.glob("*.cpp"))
+    everything = mod.sources
     sources = [cpp for cpp in everything if not args.names or cpp.stem in args.names]
     with ThreadPoolExecutor(JOBS) as pool:
         errors = dict(zip(sources, pool.map(lambda cpp: compile_source(mod, cpp, object_path(mod, cpp), args.again), sources)))

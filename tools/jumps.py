@@ -1450,7 +1450,7 @@ def keys(known: Iterable[int]) -> dict[int, str]:
     the original has what the object names: a callee's new name in config/ can take a difference away."""
     assert WORLD is not None
     tools = b"".join((match.ROOT / "tools" / n).read_bytes() for n in ("jumps.py", "emutest.py"))
-    objs = [match.object_path(emutest.MOD, cpp) for cpp in sorted((match.ROOT / "src" / emutest.MOD.name).glob("*.cpp"))]     # as World has them
+    objs = [match.object_path(emutest.MOD, cpp) for cpp in emutest.MOD.sources]     # as World has them
     objects: dict[int, str] = {}
     out: dict[int, str] = {}
     for f in WORLD.module.facts["functions"]:

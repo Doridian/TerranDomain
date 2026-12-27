@@ -19,6 +19,7 @@ class Module(NamedTuple):
     base: int
     text: tuple[int, int]
     end: int
+    folders: tuple[str, ...]
     what: str
 
     @property
@@ -38,6 +39,11 @@ class Module(NamedTuple):
         return ROOT / "build" / "map" / self.name
 
     @property
+    def sources(self) -> list[Path]:
+        """The .cpp files it's compiled from: its own, and those it shares with another module (dx7tnl has all of dx7's)."""
+        return sorted((cpp for d in self.folders for cpp in (ROOT / "src" / d).glob("*.cpp")), key=lambda cpp: cpp.name)
+
+    @property
     def program(self) -> str:
         """The program's path in the Ghidra project."""
         return "/" + Path(self.file).name
@@ -48,8 +54,8 @@ def load() -> dict[str, Module]:
     for line in (CONFIG / "modules.tsv").read_text().splitlines():
         if not line.strip() or line.startswith("#"):
             continue
-        name, file, base, lo, hi, end, what = line.split("\t")
-        out[name] = Module(name, file, int(base, 16), (int(lo, 16), int(hi, 16)), int(end, 16), what)
+        name, file, base, lo, hi, end, folders, what = line.split("\t")
+        out[name] = Module(name, file, int(base, 16), (int(lo, 16), int(hi, 16)), int(end, 16), tuple(folders.split()), what)
     return out
 
 

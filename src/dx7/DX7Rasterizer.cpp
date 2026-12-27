@@ -23,10 +23,6 @@
 #include <string.h>
 
 #define SOURCE "C:\\SSSI Development\\Low-Level Engine\\Graphics Engine\\DX7 Display Plug-ins\\Common\\DX7Rasterizer.cpp"
-// what no state is, so that setting one always sets the device's
-#define NO_STATE 0xfffffff0
-#define NO_MODE 4
-#define NO_FILTER 3
 #define STATISTICS_FRAMES 12
 
 // items[index], where the plug-in's compiler inlines a call more than ours
@@ -36,15 +32,17 @@
 static DX7Rasterizer *sEnumeratingRasterizer;      // whose screens are found now
 S32 DX7Rasterizer::sLights[MAX_LIGHTS];
 
+// Without optimization, a hash of the locals' names decides their places on the
+// stack (docs/DECOMPILING.md): the names here are chosen for that.
 #pragma optimize("", off)
 
 HRESULT CALLBACK FindHardwareDevice(char *, char *, D3DDEVICEDESC7 *description, void *parameter)
 {
-    bool *isFound = (bool *)parameter;
+    bool *found = (bool *)parameter;
     HRESULT result = D3DENUMRET_OK;
     bool isHardware = (description->dwDevCaps & D3DDEVCAPS_HWRASTERIZATION) == D3DDEVCAPS_HWRASTERIZATION;
     if (isHardware) {
-        *isFound = true;
+        *found = true;
         result = D3DENUMRET_CANCEL;
     }
     return result;
@@ -54,31 +52,31 @@ BOOL CALLBACK AddFoundScreen(GUID *guid, char *description, char *, void *parame
 {
     U32 *count = (U32 *)parameter;
     bool sharesPrimary = guid == NULL;
-    bool isAttachedToDesktop = guid == NULL;
-    IDirectDraw7 *directDraw;
-    DDCAPS7 caps;
-    HRESULT error;
+    IDirectDraw7 *theDirectDraw;
+    bool isAttached = guid == NULL;
+    DDCAPS7 theCaps;
+    HRESULT ddError;
+    DX7Screen *screen;
     *count = *count + 1;
-    error = DirectDrawCreateEx(guid, (void **)&directDraw, IID_IDirectDraw7, NULL);
-    if (error == DD_OK) {
-        caps.dwSize = sizeof(caps);
-        error = directDraw->GetCaps(&caps, NULL);
-        if (error == DD_OK) {
-            if ((caps.dwCaps & DDCAPS_3D) == DDCAPS_3D) {
-                DX7Screen *screen = new DX7Screen(NULL, directDraw, description, sharesPrimary,
-                                                  isAttachedToDesktop);
+    ddError = DirectDrawCreateEx(guid, (void **)&theDirectDraw, IID_IDirectDraw7, NULL);
+    if (ddError == DD_OK) {
+        theCaps.dwSize = sizeof(theCaps);
+        ddError = theDirectDraw->GetCaps(&theCaps, NULL);
+        if (ddError == DD_OK) {
+            if ((theCaps.dwCaps & DDCAPS_3D) == DDCAPS_3D) {
+                screen = new DX7Screen(NULL, theDirectDraw, description, sharesPrimary, isAttached);
                 if (!sEnumeratingRasterizer->GetIsScreenValid(screen))  // sic (docs/BUGS.md)
                     sEnumeratingRasterizer->AddValidScreen(screen);
                 else
                     delete screen;
             } else
-                directDraw->Release();
+                theDirectDraw->Release();
         } else {
-            ESRecordNativeError(error);
-            directDraw->Release();
+            ESRecordNativeError(ddError);
+            theDirectDraw->Release();
         }
     } else
-        ESRecordNativeError(error);
+        ESRecordNativeError(ddError);
     return DDENUMRET_OK;
 }
 
@@ -87,37 +85,37 @@ BOOL CALLBACK AddFoundScreenOfMonitor(GUID *guid, char *description, char *, voi
 {
     U32 *count = (U32 *)parameter;
     bool sharesPrimary = (guid == NULL && monitor == NULL) || monitor != NULL;
-    bool isAttachedToDesktop;
+    IDirectDraw7 *theDirectDraw;
+    bool isAttached;
+    DDCAPS7 theCaps;
     MonitorInfo info;
-    IDirectDraw7 *directDraw;
-    DDCAPS7 caps;
-    HRESULT error;
+    HRESULT ddError;
+    DX7Screen *screen;
     info.cbSize = sizeof(info);
     if (GetInfoOfMonitor(monitor, &info))
-        isAttachedToDesktop = (info.dwFlags & MONITORINFOF_PRIMARY) == MONITORINFOF_PRIMARY;
+        isAttached = (info.dwFlags & MONITORINFOF_PRIMARY) == MONITORINFOF_PRIMARY;
     else
-        isAttachedToDesktop = guid == NULL;
+        isAttached = guid == NULL;
     *count = *count + 1;
-    error = DirectDrawCreateEx(guid, (void **)&directDraw, IID_IDirectDraw7, NULL);
-    if (error == DD_OK) {
-        caps.dwSize = sizeof(caps);
-        error = directDraw->GetCaps(&caps, NULL);
-        if (error == DD_OK) {
-            if ((caps.dwCaps & DDCAPS_3D) == DDCAPS_3D) {
-                DX7Screen *screen = new DX7Screen(NULL, directDraw, description, sharesPrimary,
-                                                  isAttachedToDesktop);
+    ddError = DirectDrawCreateEx(guid, (void **)&theDirectDraw, IID_IDirectDraw7, NULL);
+    if (ddError == DD_OK) {
+        theCaps.dwSize = sizeof(theCaps);
+        ddError = theDirectDraw->GetCaps(&theCaps, NULL);
+        if (ddError == DD_OK) {
+            if ((theCaps.dwCaps & DDCAPS_3D) == DDCAPS_3D) {
+                screen = new DX7Screen(NULL, theDirectDraw, description, sharesPrimary, isAttached);
                 if (sEnumeratingRasterizer->GetIsScreenValid(screen))
                     sEnumeratingRasterizer->AddValidScreen(screen);
                 else
                     delete screen;
             } else
-                directDraw->Release();
+                theDirectDraw->Release();
         } else {
-            ESRecordNativeError(error);
-            directDraw->Release();
+            ESRecordNativeError(ddError);
+            theDirectDraw->Release();
         }
     } else
-        ESRecordNativeError(error);
+        ESRecordNativeError(ddError);
     return DDENUMRET_OK;
 }
 
@@ -743,26 +741,25 @@ bool DX7Rasterizer::GetDirtyRectangleSupport(U32 screen)
 
 bool DX7Rasterizer::GetIsScreenValid(DX7Screen *screen)
 {
-    S32 result = kErrorFailed;
+    S32 returned = kErrorFailed;
     IDirect3D7 *direct3D = NULL;
     bool isFound = false;
-    IDirectDraw7 *directDraw = *screen;
-    HRESULT error = directDraw->QueryInterface(IID_IDirect3D7, (void **)&direct3D);
-    if (error == DD_OK) {
-        error = direct3D->EnumDevices(FindHardwareDevice, &isFound);
-        if (error == DD_OK) {
+    HRESULT theError = ((IDirectDraw7 *)*screen)->QueryInterface(IID_IDirect3D7, (void **)&direct3D);
+    if (theError == DD_OK) {
+        theError = direct3D->EnumDevices(FindHardwareDevice, &isFound);
+        if (theError == DD_OK) {
             if (isFound)
-                result = keseOK;
+                returned = keseOK;
         } else {
-            result = kErrorNative;
-            ESRecordNativeError(error);
+            returned = kErrorNative;
+            ESRecordNativeError(theError);
         }
         direct3D->Release();
     } else {
-        result = kErrorNative;
-        ESRecordNativeError(error);
+        returned = kErrorNative;
+        ESRecordNativeError(theError);
     }
-    return result == keseOK;
+    return returned == keseOK;
 }
 
 #pragma optimize("", on)

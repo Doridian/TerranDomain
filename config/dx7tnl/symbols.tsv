@@ -2,3 +2,26 @@
 # Columns: address	kind	name	evidence
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
+1000115e	func	GetInfoOfMonitor	dx7:1000115e's, the same code
+10001188	func	FindMonitorFunctions	dx7:10001188's, the same code
+10001d05	func	DllMain	dx7:10001c95's, the same code
+10008650	func	??G?$vector_iterator@PAUGETMPolygon@GETerrainMesh@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	dx7:1000bf2c's, the same code
+10008784	func	?insert@?$vector@U?$pair@VGEColor@@VGEVector@@@std@@V?$allocator@U?$pair@VGEColor@@VGEVector@@@std@@@2@@std@@QAEXV?$vector_iterator@U?$pair@VGEColor@@VGEVector@@@std@@PAU12@AAU12@@2@IABU?$pair@VGEColor@@VGEVector@@@2@@Z	dx7:100086dd's, the same code
+10008cca	func	FindHardwareDevice	dx7:10008c30's, the same code
+10008d0d	func	AddFoundScreen	dx7:10008c73's, the same code
+10008f04	func	AddFoundScreenOfMonitor	dx7:10008e6a's, the same code
+1000d11d	func	??H?$vector_iterator@PAUDevice@DX7Rasterizer@@PAPAU12@AAPAU12@@std@@QBE?AV01@H@Z	dx7:1000d166's, the same code
+1000d1d9	func	?insert@?$vector@UGEVideoMode@@V?$allocator@UGEVideoMode@@@std@@@std@@QAEXV?$vector_iterator@UGEVideoMode@@PAU1@AAU1@@2@IABUGEVideoMode@@@Z	dx7:1000d41e's, the same code
+1000d478	func	?insert@?$vector@PAVDX7Screen@@V?$allocator@PAVDX7Screen@@@std@@@std@@QAEXV?$vector_iterator@PAVDX7Screen@@PAPAV1@AAPAV1@@2@IABQAVDX7Screen@@@Z	dx7:1000d1d2's, the same code
+1000f081	func	FindTnLDevice	our name: EnumDevices's callback in GetIsScreenValid, as dx7's FindHardwareDevice, for D3DDEVCAPS_HWTRANSFORMANDLIGHT too
+1000f5b9	func	__ftol	dx7:1000ee9e's, the same code
+1000f610	func	??_V@YAXPAX@Z	dx7:1000ef00's, the same code
+1000f630	func	??_U@YAPAXI@Z	dx7:1000ef20's, the same code
+10017310	data	sType	dx7:100162f0's, in the same place of the same code
+10017314	data	sRasterizer	dx7:100162f4's, in the same place of the same code
+100179a8	data	sGetMonitorInfo	dx7:10016968's, in the same place of the same code
+100179d8	data	sDX7Rasterizer	dx7:10016998's, in the same place of the same code
+10017a88	data	sName	dx7:10016a48's, in the same place of the same code
+10017ca8	data	sWaterPhase	dx7:10016c68's, in the same place of the same code
+10017d28	data	sEnumeratingRasterizer	dx7:10016ce8's, in the same place of the same code
+10017d2c	data	?sLights@DX7Rasterizer@@1PAJA	dx7:10016cec's, in the same place of the same code

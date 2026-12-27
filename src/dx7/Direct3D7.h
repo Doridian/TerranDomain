@@ -97,6 +97,7 @@ typedef BOOL(WINAPI *LPDDENUMMODESCALLBACK2)(_DDSURFACEDESC2 *, void *);  // HRE
 extern const GUID IID_IDirectDraw7;
 extern const GUID IID_IDirect3D7;
 extern const GUID IID_IDirect3DHALDevice;
+extern const GUID IID_IDirect3DTnLHalDevice;
 
 struct IDirectDraw7 : public IUnknown {
     virtual HRESULT WINAPI Compact() = 0;
@@ -245,6 +246,7 @@ struct D3DDEVICEDESC7 {
 
 ASSERT_SIZE(D3DDEVICEDESC7, 0xec);
 
+#define D3DDEVCAPS_HWTRANSFORMANDLIGHT 0x00010000
 #define D3DDEVCAPS_HWRASTERIZATION 0x00080000
 
 #define D3DFVF_XYZ 0x002
@@ -362,8 +364,10 @@ HRESULT WINAPI DirectDrawCreateEx(GUID *, void **, const GUID &, IUnknown *);
 typedef BOOL(WINAPI *LPDDENUMCALLBACKEXA)(GUID *, char *, char *, void *, HMONITOR__ *);
 HRESULT WINAPI DirectDrawEnumerateExA(LPDDENUMCALLBACKEXA, void *, DWORD);
 }
+#ifndef DDENUM_ATTACHEDSECONDARYDEVICES     // VC6's <ddraw.h> has them already
 #define DDENUM_ATTACHEDSECONDARYDEVICES 0x00000001
 #define DDENUM_DETACHEDSECONDARYDEVICES 0x00000002
 #define DDENUM_NONDISPLAYDEVICES 0x00000004
+#endif
 
 #endif

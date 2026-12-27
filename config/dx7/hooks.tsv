@@ -109,9 +109,9 @@
 10006a87	DX7Rasterizer::DrawWater	equiv	
 10006d19	DX7Rasterizer::Light	equiv	
 10007204	DX7Rasterizer::TransformToCamera	equiv	
-10008c30	-	equiv	
-10008c73	-	equiv	
-10008e6a	-	equiv	
+10008c30	-	match	
+10008c73	-	match	
+10008e6a	-	match	
 100090b3	DX7Rasterizer::DX7Rasterizer	match	
 100090e5	DX7Rasterizer::~DX7Rasterizer	match	
 10009100	DX7Rasterizer::ActivateRasterizer	match	
@@ -139,7 +139,7 @@
 1000a39a	DX7Rasterizer::GetCanModulateTextureAlpha	match	
 1000a3aa	DX7Rasterizer::GetCaps	match	
 1000a3af	DX7Rasterizer::GetDirtyRectangleSupport	match	
-1000a3bf	DX7Rasterizer::GetIsScreenValid	equiv	
+1000a3bf	DX7Rasterizer::GetIsScreenValid	match	
 1000a469	DX7Rasterizer::GetTotalVideoMemory	match	
 1000a499	DX7Rasterizer::GetVideoMemory	match	
 1000a508	DX7Rasterizer::LockVB	match	

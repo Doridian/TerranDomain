@@ -48,7 +48,6 @@ import symbols  # noqa: E402
 from learn import DIR32, REL32, static_scope  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "src"
 HOOK = ROOT / "hook"
 OUT = ROOT / "build" / "hook"
 VC6 = ROOT / "tools" / "vc6.sh"
@@ -870,7 +869,7 @@ def cmd_build(args: argparse.Namespace) -> None:
     objs: dict[str, list[Path]] = {}
     probe_objs: dict[str, list[Path]] = {}
     for name, info in modules.load().items():
-        sources = sorted((SRC / name).glob("*.cpp"))
+        sources = info.sources
         probes = sorted((HOOK / name).glob("*.cpp"))
         if not sources and not probes:
             if load_table(name) or load_probes(name):

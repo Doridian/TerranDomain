@@ -375,7 +375,7 @@ class World:
     def __init__(self) -> None:
         self.md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
         self.md.detail = True
-        objs = [match.object_path(MOD, cpp) for cpp in sorted((ROOT / "src" / MOD.name).glob("*.cpp"))]
+        objs = [match.object_path(MOD, cpp) for cpp in MOD.sources]
         self.module = hook.Module(MOD, objs)
         self.exe = fcompare.Exe()
         self.coffs = [fcompare.Coff(p) for p in objs]

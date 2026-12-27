@@ -80,7 +80,7 @@ def main() -> None:
     ap.add_argument("--guessed", action="store_true")
     args = ap.parse_args()
     mod = modules.current()
-    sources = sorted((match.ROOT / "src" / mod.name).glob("*.cpp"))
+    sources = mod.sources
     objects = [match.object_path(mod, cpp) for cpp in sources]
     if missing := [cpp.name for cpp, o in zip(sources, objects) if not audit.facts_path(o).exists()]:
         sys.exit(f"instances: make match first ({', '.join(missing[:5])} isn't compared)")

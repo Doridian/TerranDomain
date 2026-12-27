@@ -14,6 +14,10 @@ class GEMaterial;
 #define MAX_LIGHTS 8
 // what the vertex buffer holds
 #define VERTEX_BUFFER_SIZE 2442
+// what no state is, so that setting one always sets the device's
+#define NO_STATE 0xfffffff0
+#define NO_MODE 4
+#define NO_FILTER 3
 
 class DX7_API DX7Rasterizer : public GERasterizer {
     // What a screen has. The name is ours, as are the names of its fields.

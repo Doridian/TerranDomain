@@ -39,6 +39,9 @@ ALLOWED: dict[str, set[int]] = {
     "dx7": {
         0x10001C95,     # DllMain
     },
+    "dx7tnl": {
+        0x10001D05,     # DllMain
+    },
     "mss": {
         0x100011C8,     # DllMain
     },

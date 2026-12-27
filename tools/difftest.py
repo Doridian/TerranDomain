@@ -165,7 +165,7 @@ def build() -> bool:
     tests = ROOT / "tests"
     objects: list[Path] = []
     # ours first: the linker takes the first copy of an inline function
-    jobs = [(cpp, match.object_path(MOD, cpp)) for cpp in sorted((src / MOD.name).glob("*.cpp"))]
+    jobs = [(cpp, match.object_path(MOD, cpp)) for cpp in MOD.sources]
     jobs += [(cpp, BUILD / f"{cpp.stem}.obj")
              for d in (tests / "difftest", tests / MOD.name) for cpp in sorted(d.glob("*.cpp"))]
 
@@ -182,7 +182,7 @@ def build() -> bool:
     vc6 = str(ROOT / "tools" / "vc6.sh")
     names = undefined(objects)
     libraries = imports(names)
-    places = originals(names, [match.object_path(MOD, cpp) for cpp in sorted((src / MOD.name).glob("*.cpp"))]) \
+    places = originals(names, [match.object_path(MOD, cpp) for cpp in MOD.sources]) \
         if IS_PROGRAM else {}
 
     def link(missing: list[str]) -> subprocess.CompletedProcess[str]:

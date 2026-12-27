@@ -1,3 +1,4 @@
 # DX7HRTnLDisplay.dll's .text, cut by what made it: one line per range, [start, end).
 # Columns: start	end	region	evidence
-10001000	1000f84c	game	not cut yet: all of .text until the libraries in it are found
+10001000	1000f5b9	game	the plug-in's code, /O1, and what the engine's headers and the library's templates put in it (src/dx7/, src/dx7tnl/)
+1000f5b9	1000f84c	crt	MSVCRT.LIB's objects and the import thunks, the same as dx7's from 1000ee9e on

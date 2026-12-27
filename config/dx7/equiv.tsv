@@ -14,11 +14,7 @@
 10006a87	DrawWater	read	which of the vectors' operators are inlined; ours counts down
 10006d19	Light	read	which of the vectors' operators and constructors are inlined, and other registers; the same operations on the same fields, counted
 10007204	TransformToCamera	read	other registers and stack slots, two assignments of a point called instead of inlined; the same operations on the same fields, counted
-10008c30	FindHardwareDevice	read	not optimized: two locals have each other's stack slots
-10008c73	AddFoundScreen	read	likewise: other stack slots only
-10008e6a	AddFoundScreenOfMonitor	read	likewise: other stack slots only
 100093dc	ActivateScreen	read	the order of the stores into the surfaces' descriptions
-1000a3bf	GetIsScreenValid	read	not optimized: the original reads a local it never set into another that is set next; other stack slots
 1000a5f6	Set2DMode	read	which of the vectors' operators are inlined
 1000a728	Set3DMode	read	which of the vectors' operators are inlined
 1000aafa	SetBlending	read	a comparison with 0 instead of with a register that holds it

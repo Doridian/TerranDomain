@@ -1,7 +1,16 @@
-// The Direct3D 7 plug-in ("DX7HRDisplay.dll"): what it exports besides its
-// classes (PIMModule.h), its one renderer, and the monitors' functions that
-// Windows 95 doesn't have.
+// The Direct3D 7 plug-ins: what one exports besides its classes (PIMModule.h),
+// its one renderer, and the monitors' functions that Windows 95 doesn't have.
+// "DX7HRDisplay.dll" and, with DX7_TNL, "DX7HRTnLDisplay.dll" (src/dx7tnl/):
+// all that differs between them is here and in the second one's class.
+#ifdef DX7_TNL
+#include "../dx7tnl/DX7TnLRasterizer.h"
+#define RASTERIZER DX7TnLRasterizer
+#define RASTERIZER_NAME "Direct3D Hardware TnL"
+#else
 #include "DX7Rasterizer.h"
+#define RASTERIZER DX7Rasterizer
+#define RASTERIZER_NAME "Direct3D"
+#endif
 #include "MonitorInfo.h"
 
 #include "../lle/ErrorSystem.h"
@@ -19,10 +28,10 @@ const GUID IID_IDirectDraw7 = {0x15e65ec0, 0x3b9c, 0x11d2, {0xb9, 0x2f, 0x00, 0x
 
 static GetMonitorInfoFunction sGetMonitorInfo;
 
-static UString sName("Direct3D");
-static DX7Rasterizer sDX7Rasterizer(sName);
+static UString sName(RASTERIZER_NAME);
+static RASTERIZER sDX7Rasterizer(sName);
 static U32 sType = 'rast';
-static DX7Rasterizer *sRasterizer = &sDX7Rasterizer;
+static RASTERIZER *sRasterizer = &sDX7Rasterizer;
 
 #pragma optimize("", off)
 
