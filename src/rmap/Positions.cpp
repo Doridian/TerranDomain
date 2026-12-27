@@ -266,10 +266,10 @@ void FUN_10003ae0(RandomMap &map)
     S32 border = map.minimumStartPositionToMapEdge + map.waterBorder;
     // the greater side of what the players start with
     S32 start;
-    if (Abs(map.startMaxX - map.startMinX) > Abs(map.startMinY - map.startMaxY))
-        start = URound(Abs(map.startMaxX - map.startMinX));
+    if (Abs(map.start.GetRight() - map.start.GetLeft()) > Abs(map.start.GetBottom() - map.start.GetTop()))
+        start = URound(Abs(map.start.GetRight() - map.start.GetLeft()));
     else
-        start = URound(Abs(map.startMinY - map.startMaxY));
+        start = URound(Abs(map.start.GetBottom() - map.start.GetTop()));
 
     for (U32 i = 0; i < map.areas.size(); i++) {
         if (map.areas[i].isPlaced)

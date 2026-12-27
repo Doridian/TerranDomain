@@ -105,8 +105,7 @@ static RandomMap *MakeMap(U32 seed)
     map.playerCount = players;
     map.numInnerNeutrals = inner;
     map.numOuterNeutrals = outer;
-    map.startMinX = map.startMinY = -2.0f;
-    map.startMaxX = map.startMaxY = 2.0f;
+    map.start = GERectangle(-2.0f, 2.0f, 2.0f, -2.0f);
 
     map.riverWidth = seed % 2 ? 4 : 0;
     map.teamGrowth = seed % 3 == 1;
@@ -201,7 +200,7 @@ static RandomMap *MakeScriptMap(U32 seed, const char *directory)
             unit.size = 1 + map.units.size() % 3;
             map.units.push_back(unit);
         } else {
-            RandomMapName texture;
+            RandomMapTextureName texture;
             texture.name = line + 2;
             texture.id = map.textureNames.size() + 1;
             map.textureNames.push_back(texture);
@@ -283,7 +282,7 @@ static void Compare(RandomMap &a, RandomMap &b)
 {
     U32 i;
 
-    for (i = (char *)&a.startMinY - (char *)&a; i < sizeof a; i += sizeof(U32))
+    for (i = (char *)&a.start - (char *)&a; i < sizeof a; i += sizeof(U32))
         if (memcmp((char *)&a + i, (char *)&b + i, sizeof(U32)) != 0)
             Differ("the field at", i, 0);
     CompareList("an available animal", a.availableAnimals, b.availableAnimals, sizeof(S32));

@@ -268,10 +268,10 @@ S32 FUN_1000c268(RandomMap &map, const UString &name)
         else if (toY > maxX)
             maxX = toY;
     }
-    map.startMaxY = maxY;
-    map.startMinX = minX;
-    map.startMinY = minY;
-    map.startMaxX = maxX;
+    map.start.SetTop(maxY);
+    map.start.SetLeft(minX);
+    map.start.SetBottom(minY);
+    map.start.SetRight(maxX);
 
     // from the forests' ids to their indices
     for (std::vector<S32>::iterator forest = map.availableForests.begin(); forest != map.availableForests.end();) {

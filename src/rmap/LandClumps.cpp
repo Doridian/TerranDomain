@@ -24,10 +24,10 @@ bool EELandClumps::StartClump(const GE2DPoint &center)
     bool isStarted = EEClumps::StartClump(center);
 
     if (isStarted && mCurrent == 0 && !mIsNeutral) {
-        S32 fromX = Floor(center.GetX() + map->startMinX);
-        S32 fromY = Floor(center.GetY() + map->startMinY);
-        S32 toX = Floor(center.GetX() + map->startMaxX) + 1;
-        S32 toY = Floor(center.GetY() + map->startMaxY) + 1;
+        S32 fromX = Floor(center.GetX() + map->start.GetLeft());
+        S32 fromY = Floor(center.GetY() + map->start.GetBottom());
+        S32 toX = Floor(center.GetX() + map->start.GetRight()) + 1;
+        S32 toY = Floor(center.GetY() + map->start.GetTop()) + 1;
         for (S32 x = fromX; x <= toX; x++)
             for (S32 y = fromY; y <= toY; y++)
                 if (FUN_10002139(map->valid, x, y) && IsFree(x, y))

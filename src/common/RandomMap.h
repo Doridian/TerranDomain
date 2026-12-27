@@ -12,6 +12,7 @@
 #include "Types.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GE2DPoint.h"
+#include "../lle/GERectangle.h"
 #include "../lle/URandom.h"
 #include "../lle/UString.h"
 
@@ -68,12 +69,34 @@ struct RandomMapUnitName {      // for the names in a script
     S32 size;                   // in tiles, at least 1
 };
 
-struct RandomMapName {
+// (two structs, though they're alike: the game has a push_back for each)
+struct RandomMapTerrainName {
+    UString name;
+    S32 id;
+};
+
+struct RandomMapTextureName {
     UString name;
     S32 id;
 };
 
 struct RandomMapTeam {
+    RandomMapTeam() {}
+    RandomMapTeam(const RandomMapTeam &other)
+    {
+        for (U32 i = 0; i < other.players.size(); i++) {
+            players.push_back(other.players[i]);
+            positions.push_back(other.positions[i]);
+        }
+    }
+
+    void Clear() { players.clear(); positions.clear(); }    // (these two are our names)
+    void Add(S32 player)
+    {
+        players.size();                         // (nothing, but the inliner counts it)
+        players.push_back(player);
+        positions.push_back(GE2DPoint(0.0f, 0.0f));
+    }
     U32 GetSize() const { return players.size(); }
 
     std::vector<S32> players;           // from 1 on
@@ -172,8 +195,8 @@ struct RandomMap {
     std::vector<RandomMapTeam> teams;                   // 110
     std::vector<RandomMapResource> resources;           // 120
     std::vector<GE2DPoint> water;                       // 130 its tiles, where fish may be: the game's
-    std::vector<RandomMapName> terrainNames;            // 140
-    std::vector<RandomMapName> textureNames;            // 150
+    std::vector<RandomMapTerrainName> terrainNames;     // 140
+    std::vector<RandomMapTextureName> textureNames;     // 150
     std::vector<RandomMapUnit> startUnits;              // 160
     std::vector<RandomMapWall> walls;                   // 170
     std::vector<RandomMapTerrain> terrains;             // 180
@@ -186,10 +209,7 @@ struct RandomMap {
     std::vector<S32> randomHerdSet;                     // 1f0 ids of herds
     std::vector<RandomMapHerdPlacement> herdPlacements; // 200
     std::vector<RandomMapRingResource> ringResources;   // 210
-    float startMinY;                                    // 220 of the start units and walls
-    float startMinX;
-    float startMaxX;
-    float startMaxY;
+    GERectangle start;                                  // 220 of the start units and walls
     RandomMapRing playerRing;                           // 230 and the outer neutrals'
     RandomMapRing neutralRing;                          // 240 the inner neutrals'
     S32 mapSize;                                        // 250 0 (tiny) to 5 (gigantic)
