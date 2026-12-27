@@ -1,0 +1,22 @@
+# Equivalents (equiv.tsv) where tools/jumps.py sees a difference from the original, looked at and found to be none
+# (docs/DECOMPILING.md, "The same questions"). Columns: address	name	what it is. Sorted.
+00415b36	U2DPolygon<long>::GetClosestPoints	aliasing: the original reads the polygon through this after the calls that sort, ours what lies behind the map it has kept on the stack
+004256be	EEAIContinentManager::FUN_004256be	the original calls 0042c49a, which calls 00412f4c for the continent's kind; ours calls that itself
+00444fbd	EECPASGAirTransport::FUN_0045b1dc	the last test, x and y both 0: the original keeps y in a register, ours reads it again; the walk forgets that it's known to be 0
+00449c96	EECPASGLand::FUN_00449c96	a bool that's made a number and tested: neg, sbb, inc in the original, sete in ours
+0045082a	EECPASGSea::FUN_0045bfc9	the half of a count is tested against 0, 1 and 2 in the original's inline loops; ours calls the function that has the loop
+00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit(EEComplexUnit *, EECPAttackSubGroup *)	a map's comparison, an empty object, is copied as one byte from a register that holds whatever it holds
+00474e85	EECPDefenseCommander::FUN_00474e85	the original has URandom::Generate inline, which calls NextInSeries; ours calls Generate
+0047b395	EECPExplorationManager::FUN_0047b395	the number of land tiles is compared as signed in the original and as unsigned in ours; it's never negative. The player's plan for the sea is read before a call in the original, after it in ours
+004874f6	Class_0048737e::FUN_004874f6	a sort's exchange of two elements: which of the two is read first
+004aa0af	EECCEarthquake::FUN_004aa0af	a - (b - c) * a for (c - b) * a + a: the same but for the last bit's rounding (equiv.tsv)
+004fcdf9	EEGraphicalGoalManager::FUN_004fcdf9	a list's operator[] is a call in the original, begin() + n in ours
+005010a9	EERenderObject::FUN_005010a9	how often the lists of effects are walked: the original calls deque's operator== at the end of one, ours has it inline
+00502224	EERenderObject::FUN_00502224	the scale is stored before the hit points are asked for in the original, after it in ours; nothing reads it between
+0053529d	FUN_0053529d	GetScreen and GetPrimarySurface are inline in most places in the original, called in ours (equiv.tsv)
+00559515	EEPlayer::FUN_00559515	the walk loses the count of the second list, which std::find's argument lies beside; the calls are in the same order
+0059474e	EEUIFSEPaintElevation::MouseRButtonDown	ours calls the empty destructor of the line that nothing uses (equiv.tsv)
+005a4aca	EEScenarioManager::Save	the number of start effects is counted in the register that has the result 0
+005ab8be	EESMEffect::FUN_005ab8be	two of vector's functions to insert a range: for pointers in the original, for iterators in ours
+005b32cb	EESMEffect::FUN_005b32cb	the original has the constructor of a place inline (MakeIdentity), ours calls it
+005b65a5	EESMObject::FUN_005b65a5	the corner of the first tile is read from the list in the original, from the copy that was put in the list in ours

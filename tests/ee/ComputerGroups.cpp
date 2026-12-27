@@ -3,7 +3,9 @@
 // sides, and says what it was asked.
 #include "ComputerWorld.h"
 
+#include "../../src/ee/EECPAGOrder.h"
 #include "../../src/ee/EEUGLoadTransport.h"
+#include "../../src/ee/EEUGLocation.h"
 
 // a group with some of the parts
 static EECPAttackGroup *MakeGroup(Test &t, Made<EECPAttackGroup> &made)
@@ -1228,5 +1230,145 @@ DIFFTEST(ComputerShipsStuck, "EECPASGSeaTransport::FUN_004500dc")
             sLoading[i]->mLoadableUnits.mItems.clear();
         sShips->mUnits.clear();
         ForgetSides();
+    }
+}
+
+// those of a group that stand in different areas are to go apart
+static Made<EECPAttackGroup> sOrdersOf;
+static void PutOrders(Test &t)
+{
+    std::deque<EECPAGOrder> &orders = sOrdersOf->mOrders;
+
+    t.Put((U32)orders.size());
+    for (U32 i = 0; i < orders.size(); i++) {
+        Tell(orders[i].mKind, orders[i].mUnknown30, orders[i].mIsSet);
+        t.Put(orders[i].mSubGroup == sLandPart);
+        t.Put(orders[i].mState);
+    }
+    orders.clear();
+}
+static bool __fastcall TakesNewUnits(EECPAttackSubGroup *)
+{
+    Tell(70, 0, 0);
+    return Next(4) != 0;
+}
+static void __fastcall IsCountedAnew(EECPAttackSubGroup *group) { Tell(71, group->mUnits.size(), 0); }
+
+DIFFTEST(ComputerGoesApart, "EECPASGLand::FUN_0045bd56")
+{
+    bool (EECPASGLand::*take)();
+    S32 i;
+
+    t.Function(take);
+    ReplaceGame(t);
+    TakeVirtuals(sLandTable, 0x826ca8)[0x74 / 4] = (U32)ByArea;
+    sLandTable[1 + 0x180 / 4] = (U32)IsCountedAnew;
+    ReplaceBoth(t, 0x45bd56, "EECPAttackSubGroup::FUN_0045bd56", (void *)TakesNewUnits);
+    sOrdersOf.Clear();
+    while (t.Case(20000)) {
+        MakeSides(t);
+        sLandPart.Clear();
+        *(U32 **)(EECPASGLand *)sLandPart = sLandTable + 1;
+        ((U32 *)(EECPASGLand *)sLandPart)[1] = 1000;           // references
+        sLandPart->mGroup = sOrdersOf;
+        for (i = t.Random(0, 4); i > 0; i--) {
+            sUnitParts[i].Clear();
+            sUnitParts[i]->mUnit = sThings[i];
+            sLandPart->mUnits.push_back(sUnitParts[i]);
+        }
+        t.Put((sLandPart->*take)());
+        PutOrders(t);
+        t.Put(sState);
+        sLandPart->mUnits.clear();
+        ForgetSides();
+    }
+}
+
+// units go aboard: who with whom, and what the others do
+static void __fastcall GoAboard(EEUnitClass *unitClass, void *, std::vector<EEComplexUnit *> *units, EEComplexUnit *container,
+                                std::vector<EEComplexUnit *> *others)
+{
+    Tell(72, unitClass == container->mClass, Number(container));
+    for (U32 i = 0; i < units->size(); i++)
+        sTest->Put(Number((*units)[i]));
+    for (S32 j = Next(3); j > 0 && !units->empty(); j--) {
+        others->push_back(units->back());
+        units->pop_back();
+    }
+}
+static bool __fastcall GetsGoal(EECPAttackSubGroup *, void *, EEComplexUnit *unit, EEUnitGoal *goal, bool isBefore, U32 state)
+{
+    Tell(73, Number(unit), isBefore * 0x10000 + state);
+    sTest->Put(goal->mKind);
+    if (goal->mKind == kGoalLocation) {
+        EEUGLocation *there = (EEUGLocation *)goal;
+
+        sTest->Put(there->mLocation.GetX());
+        sTest->Put(there->mLocation.GetY());
+        sTest->Put(there->mIsForcedMove);
+    }
+    return Next(4) != 0;
+}
+static Made<EEUGLoadTransport> sAboard;
+static EEUnitGoal *__fastcall AnotherOf(EEUnitGoal *goal)
+{
+    Tell(74, goal == sAboard, 0);
+    return sAboard;
+}
+static void *__fastcall IsNoGoal(EEUnitGoal *goal, void *, U32 how)
+{
+    Tell(75, goal->mKind, how);
+    return goal;
+}
+static EEUGLoadTransport *__fastcall NewLoad(EEUGLoadTransport *goal, void *, EEComplexUnit *transport,
+                                             std::vector<EEComplexUnit *> &units, bool isForced)
+{
+    Tell(76, Number(transport), isForced);
+    for (U32 i = 0; i < units.size(); i++)
+        sTest->Put(Number(units[i]));
+    *(U32 **)goal = sLoads + 1;
+    goal->mKind = kGoalLoadTransport;
+    goal->mLoadableUnitRendezvousTile.SetXY(Next(kSize), Next(kSize));
+    return goal;
+}
+
+DIFFTEST(ComputerGoesAboard, "EECPASGLand::FUN_0044ac8e")
+{
+    bool (EECPASGLand::*load)(std::vector<EEComplexUnit *> &);
+    S32 i;
+
+    t.Function(load);
+    ReplaceGame(t);
+    PrepareTransports(t);
+    TakeVirtuals(sLandTable, 0x826ca8)[0xe4 / 4] = (U32)GetsGoal;
+    TakeVirtuals(sTransportClass, 0x83386c)[0xfc / 4] = (U32)GoAboard;
+    TakeVirtuals(sLoads, 0x831dc0)[0] = (U32)IsNoGoal;
+    sLoads[1 + 0x10 / 4] = (U32)AnotherOf;
+    ReplaceBoth(t, 0x61487f, "??0EEUGLoadTransport@@QAE@PAVEEComplexUnit@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@_N@Z",
+                (void *)NewLoad);
+    sOrdersOf.Clear();
+    while (t.Case(60000)) {
+        std::vector<EEComplexUnit *> transports;
+
+        MakeTransports(t);
+        sAboard.Clear();
+        *(U32 **)(EEUGLoadTransport *)sAboard = sLoads + 1;
+        sAboard->mKind = kGoalLoadTransport;
+        ((U32 *)(EECPASGLand *)sLandPart)[1] = 1000;           // references
+        sLandPart->mGroup = sOrdersOf;
+        for (i = 0; i < kThings; i++) {
+            sUnitParts[i]->mUnknown82 = t.OneIn(6);
+            sThings[i]->mTileX = t.OneIn(8) ? kOffTheMap : t.Random(0, kSize - 1);
+            if (i > 1 && !t.OneIn(4))
+                sLandPart->mUnits.push_back(sUnitParts[i]);
+        }
+        for (i = t.OneIn(9) ? 0 : t.Random(1, 3); i > 0; i--)
+            transports.push_back(sThings[t.Random(0, 1)]);
+        t.Put((sLandPart->*load)(transports));
+        t.Put(sLandPart->mUnknown240);
+        PutOrders(t);
+        t.Put(sState);
+        sLandPart->mUnits.clear();
+        ForgetTransports();
     }
 }

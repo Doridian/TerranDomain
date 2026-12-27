@@ -6,7 +6,7 @@
   --hints                         as make match shows it: what isn't in config/<module>/jumps.tsv, which has the
                                   differences that were looked at and are none; results are kept in build/jumps/
   --prove [ADDRESS...]            each conditional jump of ours turned round: which of them it finds
-  --check                         the same for a few functions, where it has to find all (the self-test)
+  --check                         the same for a few functions, where it has to find so many (the self-test)
 
 Both functions are run side by side on symbols instead of numbers: "the field at +8 of the
 second argument", "what the third call of X gave". A conditional jump asks a question about them,
@@ -46,7 +46,8 @@ from capstone import x86  # noqa: E402
 M32 = 0xFFFFFFFF
 Expr = Any              # an int, or a tuple: ("+", constant, ((term, factor), ...)), ("M", address, size), ...
 # whose jumps --check turns round: 0044b30d had one so, which bytes, the emulator and 14 recordings let through
-CHECKED = {"ee": [0x0044b30d, 0x00615e6a, 0x005a00ed, 0x0045dc5c]}
+# (how many it has to find at least: some turned round change nothing)
+CHECKED = {"ee": {0x0044b30d: 28, 0x00615e6a: 7, 0x005a00ed: 5, 0x0045dc5c: 34}}
 SP: Expr = ("SP",)
 STATES = 4000           # places looked at in one function
 VISITS = 40             # and how often one place, with other answers behind it
@@ -1506,7 +1507,7 @@ def main() -> int:
         print(hints(args.jobs))
         return 0
     known = match.equivalents(emutest.MOD.config / "equiv.tsv")
-    wanted = [int(x, 16) for x in args.addresses] or (CHECKED.get(emutest.MOD.name, []) if args.check else sorted(known))
+    wanted = [int(x, 16) for x in args.addresses] or sorted(CHECKED.get(emutest.MOD.name, {}) if args.check else known)
     WORLD = emutest.World()
     with ProcessPoolExecutor(args.jobs, mp_context=multiprocessing.get_context("fork")) as pool:
         if args.prove or args.check:
@@ -1516,7 +1517,8 @@ def main() -> int:
                 print(r[2], flush=True)
             noticed, of = sum(r[0] for r in results), sum(r[1] for r in results)
             print(f"jumps: {noticed} of {of} jumps turned round are found")
-            return 1 if args.check and (noticed < of or any(not r[1] for r in results)) else 0
+            least = CHECKED.get(emutest.MOD.name, {}) if args.check else {}
+            return 1 if any(r[0] < least.get(a, 0) for a, r in zip(wanted, results)) else 0
         for found in pool.map(partial(look, known=known, verbose=args.verbose), wanted):
             if found is not None:
                 print(found.text, flush=True)
