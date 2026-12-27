@@ -97,7 +97,10 @@ public:
     EESELoadThread *GetUnknown200() const { return mUnknown200; }       // (our name)
     EESEUnit *FUN_00405a81() const { return (EESEUnit *)mGroups[kPageUnits]; }
     EESEPlayerScreen *FUN_00589864() const { return (EESEPlayerScreen *)mGroups[kPagePlayers]; }
+    EESEPlayerScreen *GetPlayerScreen() { return (EESEPlayerScreen *)mGroups[kPagePlayers]; }      // the same (our name)
     Class_005900bb *GetBrush() const { return mBrush; }                 // (our name)
+    UIComboBox *GetPlayers() const { return mPlayers; }                 // these two (our names)
+    GETexture *GetButtonTexture() const { return mButtonTexture; }
     EEUIFSEMainGroup *GetGroup() const { return mGroups[DAT_008adfc0[mPage].mGroup]; }      // (our name)
 
 private:

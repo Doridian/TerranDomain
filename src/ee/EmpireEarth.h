@@ -141,6 +141,7 @@ extern UString DAT_00913a58;                   // the name of the interface's th
 extern GEFont *gFontArial10;
 extern GEFont *gFontArial12;
 extern GEFont *gFontArial14;
+extern GEFont *gFontArial18;
 extern GEFont *gFontTahoma9;
 extern GEFont *gFontTahoma10;
 extern GEFont *gFontTahoma12;
