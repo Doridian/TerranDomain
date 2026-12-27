@@ -979,3 +979,10 @@
 0066d6ac	EERandomMap::Initialize	tested	stack slots: the file, the generator and the three strings that the lines are split by have changed places; otherwise the same instructions
 0066f59d	EERandomMap::FUN_0066f59d	tested	registers: the original has the mesh in edi for the call of SetZ, ours works out its place from the map again; otherwise the same instructions
 0066fda2	std::vector<EETeam, std::allocator<EETeam> >::Buy	emulated	the one that ours has comes from a source without global optimisation, the original's from one with it. It comes and goes with what the headers declare: which object's copy is compared
+00665ba2	EECBUIListBox::ChangeSelectionIndex	emulated	layout: where the pushes of the two calls lie that select the line that was found; the same loops
+00665c85	EECBUIListBox::FUN_00665c85	emulated	the tree's base constructor is a call in the original and inline in ours, and the stack slots with it
+00665fc7	EECBUIListBox::FUN_00665fc7	emulated	registers: the strings' destructor is in ebx and their sum in edi in the original, the other way round in ours
+00669654	EECivilizationManager::FUN_00669654	emulated	how the numbers of the epochs' strings are addressed: their place is worked out for itself in the original
+00669b64	EECivilizationManager::FUN_00669b64	tested	registers: the kind stays on the stack in the original and has one of its own in ours, and the class with it over a call
+0066a00d	FUN_0066a00d	emulated	fld and faddp, where ours has fadd: the same sum, rounded once, when it is stored
+0066ad2f	EEUnitSetManager::FUN_0066ad2f	emulated	addressing: the original adds the index to the vector's start for the second access only

@@ -195,8 +195,8 @@ void DbCivilizationRow::Read(DbRowReader &from)
     from.Get(index);
     from.Get(name);
     from.Get(nameString);
-    from.Get(field_70);
-    from.Get(field_74);
+    from.Get(costIncrease);
+    from.Get(unitSet);
     from.Get(bonuses);
 }
 

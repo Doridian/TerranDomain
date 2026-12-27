@@ -15,6 +15,7 @@
 #include "../lle/UISlider.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
+#include "CivilizationBuilder.h"
 #include "EECivilizationManager.h"
 #include "EEColorTable.h"
 #include "EEComputerPlayer.h"
@@ -543,8 +544,8 @@ void Class_00569046::FUN_0056ab3f(U32 player)
         if (shown->mUnknown7ac.GetLength() > 0 && mCivilization->GetTextLabel()->GetText(0) != none) {
             Class_0052198c &bonuses = shown->mUnknown468;
 
-            bonuses.mUnknown0.clear();
-            bonuses.mUnknown34 = bonuses.mUnknown38;
+            bonuses.mBonuses.clear();
+            bonuses.mPoints = bonuses.mAllPoints;
             isChanged = true;
             shown->mUnknown7ac = UString("");
         }

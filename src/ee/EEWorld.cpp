@@ -22,7 +22,7 @@
 #include "EEGhostUnit.h"
 #include "EEGraphics.h"
 #include "EEMusicManager.h"
-#include "Class_0052d9c0.h"
+#include "EECBEditableCivilization.h"
 #include "EEAEManager.h"
 #include "EEButtonObject.h"
 #include "EECalamityManager.h"

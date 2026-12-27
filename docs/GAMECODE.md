@@ -116,7 +116,6 @@ They need classes that nobody has decompiled:
 | what | where |
 | --- | --- |
 | loading the media | graphics `004d29bc`, `004d1ad4`, `004d2ed8`, `004d2f81`, `004d33c5`; terrain `004d579a`, `004d586f`, `004d5a54`, `004d5acb`; terrain colours `004d50bb`; buttons `004cfe6b`, `004cff8b`, `004d016b`, `004d036e`; model points `004d3c73`, `004d4d8e` |
-| tables of managers | civilizations `00669292` |
 | rules on units and players | unit behaviour `004d6b5b`, family lookup `004d5f2c` |
 
 ## The messages
@@ -525,6 +524,67 @@ has. The clock is that of the youngest of the wonders that count: they are sorte
 as many as are needed, count (`FUN_0052c3f9`). So one that is lost starts the time anew if there isn't another that is old
 enough. The player who gets the credit owns the last of those. `EEUIFMainGame` shows the time, and the computer player
 looks at it, too.
+
+### Civilizations
+
+A player's civilization (`Class_0052198c`, in `EEPlayer::mUnknown468`) is a name, a list of **bonuses** and points: those
+left and those in all. `EECivilizationManager` (`DAT_00913bd8`) has what there is to buy, from two tables:
+
+- `dbcivilization`: a row for each category (27 in the file, room for 35): its set of unit classes (`dbunitset`), what each
+  bonus that one has of it already adds to the price of the next, and for 37 kinds of bonus the amount and the price.
+- `dbpremadecivs`: the game's own civilizations: name, checksum, strings. What they consist of is in their `.civ` files.
+
+A bonus is one number, `category * 64 + kind` (`00669a55`). It costs `price * 100 + increase * n` points, rounded, with n bonuses
+of its category bought before it (`005219e8`): the order within a category doesn't matter for the sum. Giving one back in the form
+brings what the last of its category cost (`0066529f`). How many points there are is an option of the scenario or a number of `dbworld`.
+
+Giving one to a player (`00669ade`) changes his upgrade (`EEUnitClassUpgrade`) of each class of the category's set, by
+`00669b64`. Shares are of the class's value in `dbobjects`, not of what the player has by then, so bonuses and upgrades add up.
+x is the amount:
+
+| kind | what |
+| --- | --- |
+| 1 | attack: + x of it, at least 1; nothing for who has none |
+| 2 | hit points (`00638c1b`) |
+| 3 | reload time: - x of it |
+| 4 | each of the six armours: + x of it, rounded, at least 1, so also where there was none |
+| 5 | range and line of sight: + x of each, at least 1. The class's units are taken off the map's sight before and put back after |
+| 6, 8 | speed, area effect: + x of it |
+| 7, 18 | flight time, rate of repair: + x of it, rounded, at least 1 |
+| 9 | `mTimes[5]` and `[4]`: - x of each; not for fishing boats (`kClassNavalCitizen`) |
+| 10, 11, 12, 13, 14 | `mTimes[0]`, `[2]`, `[6]`, `[1]`, `[3]`: - x |
+| 17 | `mTimes[4]`, for fishing boats only |
+| 15, 23 | `mUnknown94`, and the factor of the cost (`mUnknown90`): times 1 - x, so two of them multiply |
+| 16, 20 | the player's `mUnknowna34` times x; his `mUnknowna3c` + x |
+| 19 | `mUnknown84`: + x of the class's `mUnknown428`, at least 1; then what a wonder reaches is worked out anew |
+| 21 | the player's limit of population: + x of what it is |
+| 22, 24 to 37 | nothing |
+
+Kinds 16, 20 and 21 are the player's, but are given once for each class of the set. After loading, the population's wait until the
+player is whole (`00521d1a`, `00521da5`).
+
+**The form** (`CivilizationBuilder.cpp`, `CivilizationForms.cpp`, `EEUIECivilizationBuilderEvents.cpp`) works on an
+`EECBEditableCivilization`, which keeps what is new until the player accepts; in the menu on an `EECBCivilizationCreator`,
+which writes files only. Its lists are `EECBUIListBox`es, whose lines are strings with the numbers in them.
+
+**Who checks what.** Accepting sends `EEMCivUpgradesRequested` to the host, he looks at it (`00668783`) and sends
+`EEMCivUpgradesPurchased` to all, and each machine buys the bonuses one by one (`00521c9c`). By reading, nothing of it tried in a game with others:
+
+| what | custom civilizations allowed | not allowed |
+| --- | --- | --- |
+| that the player is the sender | no | no |
+| name and checksum (`0066987e`) | no | yes, but the checksum is the sum of the name's letters, the number of bonuses and the bonuses: many other lists have the same |
+| the price, by the host (`00521a57`) | each bonus for itself against all the points, not the sum | no |
+| the price, by every machine (`00521c4b`) | yes: at the first that can't be paid it stops, and the player has those before it | no: the points left can wrap below 0 |
+| a bonus twice | no: it is paid twice and counts twice | no |
+| that category and kind exist | no: a category that doesn't exist gives nothing and has a price from whatever follows the table | no |
+
+So with them allowed nobody gets more than his points buy, but he can have one bonus many times, which the form
+doesn't offer. **Without them one can cheat**: a changed game sends the name of one of the game's civilizations with
+any bonuses that have its sum. A port should compare the list itself, take the sender's number, and refuse what comes twice.
+
+A `.civ` file is read by `006685be`. The form (`0066838a`) buys what is in it, without what can't be paid; `00668465`, for the
+players of a scenario and the computer's, takes any and sets the points to what it costs.
 
 ## Scenarios
 
@@ -1442,6 +1502,7 @@ the executable, in `UI Events\`; `src/ee/` has a file for each form or group of 
 | after the game (25) | `EEUIEPGSE*` | `EEUIEPostGameSummaryEvents.cpp` |
 | diplomacy and tribute (27) | `EEUIEDS*` | `EEUIEDiplomacyEvents.cpp` |
 | chat (18), its log (29) | `EEUIECE*`, `EEUIECLE*` | `EEUIEChatEvents.cpp`, `EEUIEChatLogEvents.cpp` |
+| civilization builder (7), its name and files (15, 16, 17) | names in `symbols.tsv` | `EEUIECivilizationBuilderEvents.cpp`: see "Civilizations" |
 | predefined civilization (35) | `EEUIEPDCS*` | `EEUIEPredefinedCivEvents.cpp` |
 | the formations' buttons in the main form (11) | `EEUIEFormationChange` | `EEUIEFormationChange.cpp`, see "Formations" |
 
@@ -1783,3 +1844,9 @@ Besides what DECOMPILING.md lists:
 - **An instruction before the end of a small callee**: `00526bae` looked like a getter of a row's address,
   as its caller seemed to load a float from it. It has the `fld` itself, of another field, and the caller's
   jump goes behind its own. Compare where jumps go, and read the callee.
+- **A result in a variable that is returned after the block it's from** (`result = F(); } return result;`) gives `call; ret`; straight, the
+  compiler jumps to the last call. A function that is only jumped to is counted by Ghidra as a part of the one that jumps; `fcompare` ends it at the jump.
+- **`UIControl *control = form->GetControlById(id)`** in a local of its own, before the `dynamic_cast` of it.
+- **`list->GetDataArray()[i]`** and `list->GetLine(i)` aren't the same code, nor are `begin()[i]` and `[i]`.
+- **A `const_iterator`** gives a loop that isn't turned round, with its test at the top, and other registers.
+- **Locals at the function's start** have places of their own on the stack; those of a block share the parameters'.

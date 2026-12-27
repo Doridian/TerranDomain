@@ -194,6 +194,13 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | lle:1006db34 (`UIEditBox::ScrollRight`) | Works with the caret's line, then puts the caret into line 0. No effect with a single line | code |
 | `UIEditBox::ProcessShiftInput` (lle) | Shift+Delete deletes the character before the caret, like Backspace | code |
 | lle:1006f1ec (`UIFontTable::DeleteAll`) | Lets go of the fonts but keeps the pointers. No effect at the program's end | code |
+| ee:00667ef7 (saves a civilization) | Asks whether to overwrite, or says that the name is the game's, in a box that only opens and returns, and gives it the address of a local variable or a parameter for later. ee:00668089, the answer, reads it when the function is long gone: whatever is on the stack then says whether the forms are closed | code |
+| ee:006685be (reads a `.civ` file) | Reads the name into 512 bytes on the stack with the length that the file says, and doesn't look at whether that worked: a file can overwrite the stack. **For the port to check**: such files are passed around | code |
+| ee:00668783 (the host, a player's civilization) | Believes the player's number in the message; compares each bonus with all the points, not the sum; without custom civilizations only a sum of name and bonuses is compared, so other bonuses pass ([GAMECODE.md](GAMECODE.md), "Civilizations") | code |
+| ee:005219f8 (what a bonus costs) | Asks the options of the *next* game (`EEGameOptions::DAT_0091881c`) whether custom civilizations are allowed; its caller 00668783 asks the running one's | code |
+| ee:0066952c, 00669ade (a bonus' category) | Look into the table without asking whether the category exists: up to 1023, of 35. What is behind it is still the program's memory, so the price is wrong and nothing crashes | code |
+| ee:00668465 (a civilization's file for a player of a scenario) | Works out whether it is one of the game's, unchanged, and forgets it | code |
+| ee:0066696d (fills the list of the bonuses to buy) | Takes out the bought ones by `remove_if` without `erase`: as many of the last bonuses are in it twice | code |
 
 Not bugs, but limits to lift: the menus are 1024x768 whatever the
 resolution (ee:00538b41); the maths tables are rounded to six decimals,

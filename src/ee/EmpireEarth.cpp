@@ -23,6 +23,7 @@
 #include "../lle/UMath.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UShutdown.h"
+#include "CivilizationBuilder.h"
 #include "EEAmbientSoundManager.h"
 #include "EEGameState.h"
 #include "Class_005343b0.h"

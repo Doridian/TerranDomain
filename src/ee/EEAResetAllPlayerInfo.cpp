@@ -1,5 +1,6 @@
 #include "EEAResetAllPlayerInfo.h"
 
+#include "CivilizationBuilder.h"
 #include "EEPlayer.h"
 #include "EETechTree.h"
 #include "EESELoadThread.h"
@@ -7,7 +8,10 @@
 #include "EEUIManager.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "UnitFunctions.h"
+
+EEAResetAllPlayerInfo::~EEAResetAllPlayerInfo()
+{
+}
 
 void EEAResetAllPlayerInfo::FUN_0040164c()
 {

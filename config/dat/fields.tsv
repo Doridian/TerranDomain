@@ -189,9 +189,9 @@ dbcivilization	0x0	0x0	i32	value		the row's id in the database it came from, wit
 dbcivilization	0x4	0x4	i32	index		its position in the table, which is what other tables refer to; anything else in a deleted or unused row
 dbcivilization	0x8	0x8	char[100]	name		the converter's log prints it
 dbcivilization	0x6c	0x6c	i32	name_string	language	by its values, all strings of Language.dll
-dbcivilization	0x70	0x70	i32	field_70		ee:66994b returns it
-dbcivilization	0x74	0x74	i32	field_74		ee:66952c returns it
-dbcivilization	0x78	0x78	f32[74]	bonuses		37 pairs, asked for by number from 1: ee:66998e
+dbcivilization	0x70	0x70	i32	cost_increase		how much more each bonus of the category costs that is bought after another: ee:66952c, ee:5219e8
+dbcivilization	0x74	0x74	i32	unit_set	dbunitset.index	the classes that a bonus of the category is for: ee:669ade passes it to ee:66ad2f
+dbcivilization	0x78	0x78	f32[74]	bonuses		37 pairs, asked for by number from 1 (ee:66998e): how much it is, 0 for one that isn't offered, and its cost in hundreds of points (ee:521acb)
 dbcivilization	-	0x1a0	f32[46]	power_bonuses		23 pairs, one for each dbcivpowers: aoc:681514
 dbcivpowers	-	0x0	char[100]	name		the converter's log prints it
 dbcivpowers	-	0x64	i32	value		the row's id in the database it came from, with gaps; the converter's log prints dbobjects' as value

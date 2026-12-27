@@ -198,7 +198,6 @@ bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, S32
 void FUN_0062a886(float diameter, S32 size, S32 x, S32 y, bool, float &firstX, float &firstY, float &stepX, float &stepY, S32 &count);
 // a place next to a transport's landing for it to stand, and which way
 bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, bool, GETransformation &location);
-void FUN_00668465(const UString &name, EEPlayer *player);   // gives the player a civilization of the game's
 void FUN_0062f0e8(EEPlayer *player, EEUnitClass *from, S32 technology);   // who makes a class queues another technology
 EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass); // makes it another class's
 void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage);    // brings what it carries

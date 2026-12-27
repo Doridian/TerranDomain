@@ -178,7 +178,7 @@
 0052779d	func	??0Class_0052779d@@QAE@XZ	the instance that 005276ea calls
 0052bda2	func	?Load@EETeam@@UAEJKKPAVFSFile@@@Z	the instance that the original's data points to
 0052be02	func	?Save@EETeam@@UAEJKKPAVFSFile@@@Z	the instance that the original's data points to
-0052d9c0	func	??_GClass_0052d9c0@@QAEPAXI@Z	the instance that 0052d64b calls
+0052d9c0	func	??_GEECBEditableCivilization@@QAEPAXI@Z	the instance that 0052d64b calls
 0053209d	func	??0Class_00532ba5@@QAE@ABV0@@Z	the instance that 0052f853 calls
 00532180	func	??0EEPlayerStatistics@@QAE@ABV0@@Z	the instance that 0053209d calls
 00532b84	func	??0EEPlayerStatistic@@QAE@ABU0@@Z	the instance that 0052f853 calls

@@ -735,8 +735,8 @@ three actions on computer players.
 `civilizations\*.civ`, 21 and 23, is a name, a u32 length without the usual
 terminating zero and the bytes; then a u32 count and that many u32, 11 to 19
 of them: the bonuses the civilization has bought. The same ids are in the
-players' `civ`. Below 1766 they fall into groups of 64; the table they belong
-to hasn't been found.
+players' `civ`. An id is the row of `dbcivilization` times 64 and the kind of
+the bonus, from 1 ([GAMECODE.md](GAMECODE.md), "Civilizations").
 
 `campaigns\*.txt`, 5 and 4, has the file names of the campaign's scenarios
 in the order they are played, as strings to the end of the file (the name

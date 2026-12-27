@@ -1,4 +1,5 @@
 #define U2DPOINT_INLINE
+#include "CivilizationBuilder.h"
 #include "EEMessages.h"
 
 #include "../lle/ErrorSystem.h"

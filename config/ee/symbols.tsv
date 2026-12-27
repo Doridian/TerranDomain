@@ -3,6 +3,7 @@
 # kind: func, data or vtable (Class::vftable). Names need evidence (CLAUDE.md, "Don't
 # guess names"). Exported names aren't listed: the module's export table has them.
 004014e5	func	?Clear@?$UMemoryPool@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@QAE_NXZ	EECPIntelligence.cpp's functions call this instance
+00404dd2	func	EEAResetAllPlayerInfo::~EEAResetAllPlayerInfo	called by its deleting destructor, slot 0 of its vtable 00825074
 00405aa7	func	??0EEAWonNet@@QAE@JPAV?$UIListBox@VUWideString@@@@ABVUWideString@@_N@Z	called for a new object in 004c8fbb, with a kind, a list, a text and a flag; stores its vtable (classes.tsv)
 00405bb0	func	??0EEAWonNet@@QAE@JABVUWideString@@JJ_N11@Z	called for a new object in 004c8ccf, with a kind, a text, two numbers and three flags; stores its vtable (classes.tsv)
 00405cbb	func	??0EEAWonNet@@QAE@JPAVUITextLabel@@ABVUWideString@@1_N@Z	called for a new object in 004ca522, with a kind, a label, two texts and a flag; stores its vtable (classes.tsv)
@@ -1581,6 +1582,22 @@
 006645b5	func	?FUN_00488b73@@YAJABV?$U2DRectangle@J@@AAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@ABVHousesInCircle@@_N@Z	the template of 00488b73 with another test: 00664214 calls it
 00664fac	func	?FUN_0055ceef@?$UReferenceContainer@PAVEEAreaEffect@@@@QAE_NABQAVEEAreaEffect@@@Z	the instance that ee:00664e0b calls; 0055ceef is the units'
 0066502d	func	?FUN_0055d34b@?$UReferenceContainer@PAVEEAreaEffect@@@@QAE_NAAV?$vector_iterator@PAVEEAreaEffect@@PAPAV1@AAPAV1@@std@@@Z	the instance that ee:00664fac calls; 0055d34b is the units'
+00665510	func	EEUIECBShowChangeNameDialog::ProcessEvent	slot 1 of its vtable
+00665518	func	EEUIECBAcceptChangeName::ProcessEvent	slot 1 of its vtable
+0066557f	func	EEUIECBShowLoadCivDialog::ProcessEvent	slot 1 of its vtable
+00665587	func	EEUIECBAcceptLoadCivilization::ProcessEvent	slot 1 of its vtable
+00665616	func	EEUIECBShowSaveCivDialog::ProcessEvent	slot 1 of its vtable
+0066561e	func	EEUIECBCancelChangeName::ProcessEvent	slot 1 of its vtable, EEUIECBCancelSaveCivDialog's and EEUIECBCancelLoadCivDialog's too
+00665626	func	EEUIECBAcceptSaveCivilization::ProcessEvent	slot 1 of its vtable
+0066568d	func	EEUIECBSaveNameSelected::ProcessEvent	slot 1 of its vtable
+00665695	func	EEUIECBPurchasedUpgradeSelected::ProcessEvent	slot 1 of its vtable
+006656b3	func	EEUIECBPotentialUpgradeSelected::ProcessEvent	slot 1 of its vtable
+006656c0	func	EEUIECBUpgradePurchaseAttempt::ProcessEvent	slot 1 of its vtable
+006656d4	func	EEUIECBUpgradeReturned::ProcessEvent	slot 1 of its vtable
+006656e6	func	EEUIECBCancelChanges::ProcessEvent	slot 1 of its vtable
+006656f1	func	EEUIECBAcceptChanges::ProcessEvent	slot 1 of its vtable
+00665734	func	EEUIECBDisplayDeleteCivDialog::ProcessEvent	slot 1 of its vtable
+0066a00d	func	?FUN_0066a00d@@YAXPAVEEUnitClassUpgrade@@JM@Z	gives a class more of one armour; Ghidra counts it to 00669b64, which alone calls it
 0066ae3b	func	EERandomMap::EERandomMap	its own message 008b92c4 begins with the name
 0066b035	func	??0RandomMap@@QAE@XZ	the instance that EERandomMap::EERandomMap calls
 0066b253	func	??1RandomMap@@QAE@XZ	the instance that EERandomMap::~EERandomMap calls

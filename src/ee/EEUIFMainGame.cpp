@@ -10,6 +10,7 @@
 #include "../lle/UIEntityGroup.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
+#include "CivilizationBuilder.h"
 #include "EEABuild.h"
 #include "EEACalamity.h"
 #include "EECalamityClass.h"

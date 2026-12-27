@@ -27,6 +27,7 @@
 #include "../lle/UITextLabel.h"
 #include "../lle/UMath.h"
 #include "../lle/UResourceFile.h"
+#include "CivilizationBuilder.h"
 #include "EEWonNet.h"
 #include "EEAmbientSoundManager.h"
 #include "Class_0052198c.h"
@@ -101,8 +102,6 @@ static bool DAT_0094332e;           // and Alt
 
 // functions of the interface that belong to other files
 void FUN_004f8b26();                                                    // deletes three of the effects' arrays
-void FUN_00668d2d();                                                    // opens the form for the civilization's points
-void FUN_00668d7b(Class_0052198c *civilization, bool);                  // for another one
 
 EEUserInterface::EEUserInterface()
 {

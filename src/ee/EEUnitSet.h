@@ -68,6 +68,7 @@ public:
         return set < FUN_0040dd91() ? mSets[set] : NULL;
     }
     S32 FUN_0052c0a3(FSFile &file);             // reads the sets
+    bool FUN_0066ad2f(U32 set, EEUnitSetFunctor *functor);  // for each class in it
     bool FUN_004a7618(S32 object, S32 set);     // whether it is in it
 
     std::vector<EEUnitSet *> mSets;             // 4

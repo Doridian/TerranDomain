@@ -10,7 +10,7 @@ struct HINSTANCE__;
 
 class EEWonNet;
 class Class_0052aa81;
-class Class_0052d9c0;
+class EECBEditableCivilization;
 class EEArtificialIntelligence;
 class EEDatabase;
 class EEDataPreLoading;
@@ -54,7 +54,7 @@ extern RTSMousePointer *gMousePointerThread;
 extern SEConductor *DAT_00919844;
 extern SESoundManager *gSoundManager;
 extern EEWonNet *DAT_00919850;
-extern Class_0052d9c0 *DAT_00943518;
+extern EECBEditableCivilization *DAT_00943518;
 extern U32 DAT_008abc84;                // all units / DAT_008abc80, rounded up: how much more they push
 extern bool DAT_009128c9;               // the game is over
 extern UString DAT_00919b48;            // whose campaigns are played: "default"
@@ -217,7 +217,6 @@ void FUN_00535c1f();                            // stops the music and the sound
 void FUN_00534d27();                            // makes sTimer
 void FUN_005346e4(U32 player, bool alliesToo);  // the computer's players attack him
 
-UString FUN_00667d5a(bool isWhole);             // the directory of the user's games: with "Users\\default\\" before it, if whole
 void FUN_0053590d(U32 width, U32 height, U32 depth, bool);  // the video mode
 bool FUN_00522c91(const char *commandLine);     // takes the command line to pieces
 bool FUN_00522a36(const char *commandLine);     // and does what it says, once the game is there

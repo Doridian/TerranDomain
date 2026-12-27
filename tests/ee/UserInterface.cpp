@@ -509,9 +509,9 @@ DIFFTEST(CivilizationForm, "EEUserInterface::FUN_0066062b")
     Watch(t, "EEUserInterface::FUN_00660819", ":v");
     Watch(t, "EEUserInterface::FUN_006622b2", ":v");
     Watch(0x524ebb, "points", ":b");
-    Watch(0x667a8a, "blink", "_b:v");
-    Watch(0x668d2d, "own", "_:v");
-    Watch(0x668d7b, "other", "_ib:v");
+    Watch(t, "FUN_00667a8a", "_b:v");
+    Watch(t, "FUN_00668d2d", "_:v");
+    Watch(t, "FUN_00668d7b", "_ib:v");
     while (t.Case(5000)) {
         S32 i;
 

@@ -12,6 +12,7 @@
 #include "../lle/UResourceFile.h"
 #include "../lle/TMTimer.h"
 #include "../lle/UShutdown.h"
+#include "CivilizationBuilder.h"
 #include "EEAIContinentManager.h"
 #include "EEActiveGroup.h"
 #include "EEAirTrafficControl.h"
@@ -50,7 +51,6 @@
 #include <stdio.h>
 #include <typeinfo>
 
-S32 FUN_00667a8a(bool isBlinking);          // the button of the civilization's powers
 
 #define VERIFY(line, condition) \
     if (!(condition)) \

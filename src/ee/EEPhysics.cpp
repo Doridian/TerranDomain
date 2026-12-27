@@ -16,6 +16,7 @@
 #include "../lle/UIBlinkingButton.h"
 #include "../lle/UMath.h"
 #include "../lle/UWideString.h"
+#include "CivilizationBuilder.h"
 #include "Class_0052aa81.h"
 #include "Class_00675e7f.h"
 #include "EEActiveGroup.h"

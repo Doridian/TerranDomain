@@ -144,8 +144,8 @@ S32 EEUIEEEEScenarioEditor::ProcessEvent(UIForm *form, UIEntity *)
 
 S32 EEUIEEEECivBuilder::ProcessEvent(UIForm *, UIEntity *)
 {
-    DAT_00941140.mUnknown0.clear();
-    DAT_00941140.mUnknown34 = DAT_00941140.mUnknown38;
+    DAT_00941140.mBonuses.clear();
+    DAT_00941140.mPoints = DAT_00941140.mAllPoints;
     DAT_00941140.FUN_00521ea7(DAT_00917bb0.GetField_10(kPointsOfNewCivilization));
     gUserInterfaceThread->FUN_00661d97(&DAT_00941140, false);
     return 0;

@@ -5,6 +5,7 @@
 #include "../lle/UIHotKey.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
+#include "CivilizationBuilder.h"
 #include "EECBUIListBox.h"
 #include "EECivilizationManager.h"
 #include "EEClient.h"
@@ -16,8 +17,7 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
-// The form, its controls, and the texts (our names)
-const U32 kFormPredefinedCivs = 35;
+// The form's controls, and the texts (our names)
 const U32 kCancelButton = 0;
 const U32 kOkButton = 1;
 const U32 kCivList = 3;
@@ -60,14 +60,14 @@ S32 EEUIEPDCSFormOpen::ProcessEvent(UIForm *form, UIEntity *)
     civs->SetTriggerEvent(kTriggerLineDown, event);
     event->Dereference();
 
-    civs->SetUnknown157(false);
+    civs->SetIsSorted(false);
     civs->SetAutoSelect(false);
-    civs->SetColor(GEColor(0.0f, 0.0f, 0.39f));
+    civs->SetCategoryColor(GEColor(0.0f, 0.0f, 0.39f));
     upgrades->SetAutoSelect(false);
-    upgrades->SetUnknown156(false);
-    upgrades->SetUnknown154(false);
-    upgrades->SetUnknown157(true);
-    upgrades->SetColor(GEColor(0.18f, 0.18f, 0.28f));
+    upgrades->SetShowsCosts(false);
+    upgrades->SetCanSelect(false);
+    upgrades->SetIsSorted(true);
+    upgrades->SetCategoryColor(GEColor(0.18f, 0.18f, 0.28f));
     DAT_00913bd8.FUN_00669654(civs);
     form->SetTabStop(kCivList);
     if (civs->GetHasSelection() == true)
@@ -80,7 +80,7 @@ S32 EEUIEPDCSFormOpen::ProcessEvent(UIForm *form, UIEntity *)
 S32 EEUIEPDCSClearCivStats::ProcessEvent(UIForm *, UIEntity *)
 {
     U32 index;
-    UIForm *form = gUIManager->GetFormByID(kFormPredefinedCivs);
+    UIForm *form = gUIManager->GetFormByID(kFormPredefinedCivilizations);
     EECBUIListBox *upgrades = (EECBUIListBox *)form->GetControl(kUpgradeList);
     EECBUIListBox *civs = (EECBUIListBox *)form->GetControl(kCivList);
 
@@ -99,14 +99,14 @@ static S32 FUN_005d57ee(UWideString &file)
     UWideString line;
     UWideString unused;
     UWideString found("");
-    UIForm *form = gUIManager->GetFormByID(kFormPredefinedCivs);
+    UIForm *form = gUIManager->GetFormByID(kFormPredefinedCivilizations);
     EECBUIListBox *list = (EECBUIListBox *)form->GetControl(kCivList);
     U32 index;
     S32 result = 3;
 
     if (list->GetCurrentSelection(index) == 0) {
         line = list->GetData(index);
-        line.Tokenize(DAT_00943418, words);
+        line.Tokenize(EECBUIListBox::DAT_00943418, words);
         if (words.size() > 2) {
             name = words[1];
             DAT_00913bd8.FUN_006695b2(civs);
@@ -154,7 +154,7 @@ S32 EEUIEPDCSLoadCiv::ProcessEvent(UIForm *, UIEntity *)
     UWideString text;
     UWideString name;
     std::vector<unsigned short> bought;
-    UIForm *form = gUIManager->GetFormByID(kFormPredefinedCivs);
+    UIForm *form = gUIManager->GetFormByID(kFormPredefinedCivilizations);
     EECBUIListBox *civs = (EECBUIListBox *)form->GetControl(kCivList);
     EECBUIListBox *upgrades = (EECBUIListBox *)form->GetControl(kUpgradeList);
     UITextLabel *label = (UITextLabel *)form->GetControl(kStateLabel);

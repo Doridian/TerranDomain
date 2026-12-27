@@ -16,28 +16,41 @@ class Class_0052198c {
 public:
     Class_0052198c();
 
-    S32 FUN_00521b50(U32 major, U32 minor, FSFile &file);       // loads it
-    S32 FUN_00521df2(FSFile &file);             // saves it
-    void FUN_00521d1a(EEPlayer *player, U32 major, U32 minor);      // after loading everything
-    void FUN_00521b3f(U32 points);              // more of them, given by a scenario
-    void FUN_00521ea7(S32 value);
-    void FUN_00521c9c(const std::vector<unsigned short> &bought, U32 player, bool);
-    void FUN_00521eb4(const UWideString &name);
-    const std::vector<unsigned short> &FUN_00672f8e() const { return mUnknown0; }
-    bool FUN_00521b09() const { return mUnknown3c; }
+    U32 FUN_005219e8(S32 cost, S32 costIncrease, U32 count);        // what the next bonus of a category costs
+    bool FUN_005219f8(unsigned short bonus, U32 *cost, const std::vector<unsigned short> *bought);  // whether it can be paid
+    bool FUN_00521a57(const std::vector<unsigned short> &bonuses);  // whether each of them can be
+    U32 FUN_00521acb(unsigned short bonus);     // what it costs as the first of its category
+    bool FUN_00521b09() const;
+    S32 FUN_00521b0d(unsigned short bonus);     // what each one of its category before it adds
+    U32 FUN_00521b1e(unsigned short bonus, const std::vector<unsigned short> *bought);  // how many those are, NULL for its own
     bool FUN_00521b3b() const;
-    S32 FUN_00521da5(EEPlayer *player, U32 major, U32 minor);   // gives the player what it has bought
+    void FUN_00521b3f(U32 points);              // more of them, given by a scenario
+    S32 FUN_00521b50(U32 major, U32 minor, FSFile &file);       // loads it
+    bool FUN_00521c4b(unsigned short bonus, U32 player, bool isBought); // buys one, or only gives the player what it does
+    void FUN_00521c9c(const std::vector<unsigned short> &bonuses, U32 player, bool isBought);
     void FUN_00521cd2();
-    UWideString GetName() const { return mName; }   // (our name)
-    U32 FUN_004aab0a() const { return mUnknown34; }
+    S32 FUN_00521d1a(EEPlayer *player, U32 major, U32 minor);   // after loading everything
+    S32 FUN_00521da5(EEPlayer *player, U32 major, U32 minor);   // gives the player what was left for later
+    S32 FUN_00521df2(FSFile &file);             // saves it
+    void FUN_00521e9d(U32 points);              // those that are left
+    void FUN_00521ea7(U32 points);              // both
+    void FUN_00521eb4(const UWideString &name);
 
-    std::vector<unsigned short> mUnknown0;      // 0   what it has bought
-    std::vector<unsigned short> mUnknown10;     // 10
+    // the same code as other getters, which the linker folds
+    const std::vector<unsigned short> &FUN_00672f8e() const;
+    U32 FUN_004aab0a() const;                   // mPoints
+    U32 FUN_004a9a9e() const;                   // mAllPoints
+
+    UWideString GetName() const { return mName; }   // (our name)
+
+    // the fields' names are ours
+    std::vector<unsigned short> mBonuses;       // 0   what it has bought (EECivilizationManager::FUN_00669a55)
+    std::vector<unsigned short> mLater;         // 10  what has to wait until the player is loaded: the population's
     UWideString mName;                          // 20
-    U32 mUnknown34;                             // 34
-    U32 mUnknown38;                             // 38
-    bool mUnknown3c;                            // 3c
-    bool mUnknown3d;                            // 3d
+    U32 mPoints;                                // 34  that are left
+    U32 mAllPoints;                             // 38
+    bool mUnknown3c;                            // 3c  no scenario has given it points
+    bool mIsUnchosen;                           // 3d  nobody has given it a name or bonuses
 };
 
 ASSERT_SIZE(Class_0052198c, 0x40);

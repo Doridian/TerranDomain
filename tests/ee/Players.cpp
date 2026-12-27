@@ -534,7 +534,7 @@ DIFFTEST(PlayerNewNumbers, "EEPlayer::FUN_0055a912")
     Replace(t, "EEUnitClassUpgrade::FUN_00627942", NewNumbers);
     Replace(t, "EEUnit::FUN_00616f30", SetHitPoints);
     Replace(t, "EEComplexUnit::FUN_005f17af", NewAreaEffects);
-    Replace(0x00521c9c, NoteCivilization);
+    Replace(t, "Class_0052198c::FUN_00521c9c", NoteCivilization);
     while (t.Case(5000)) {
         S32 i;
         MakeUpgraded(t);
@@ -749,8 +749,8 @@ DIFFTEST(MessageCivUpgradesPurchased, "EEMCivUpgradesPurchased::Execute")
     t.Function(execute);
     sTest = &t;
     Replace(0x00524ebb, IsOnce);
-    Replace(0x00521eb4, NoteName);
-    Replace(0x00521c9c, NoteCivilization);
+    Replace(t, "Class_0052198c::FUN_00521eb4", NoteName);
+    Replace(t, "Class_0052198c::FUN_00521c9c", NoteCivilization);
     while (t.Case(2000)) {
         char name[20];
         std::vector<U16> bought;

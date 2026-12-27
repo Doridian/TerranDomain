@@ -5,6 +5,7 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/SESoundManager.h"
+#include "CivilizationBuilder.h"
 #include "DeleteAll.h"
 #include "EEAIContinent.h"
 #include "EEAIContinentManager.h"

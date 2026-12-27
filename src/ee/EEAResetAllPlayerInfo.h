@@ -10,7 +10,7 @@
 class EEAResetAllPlayerInfo : public EEAction {
 public:
     EEAResetAllPlayerInfo(std::vector<U32> players) : mPlayers(players) {}
-    virtual ~EEAResetAllPlayerInfo() {}
+    virtual ~EEAResetAllPlayerInfo();
 
     virtual void FUN_0040164c();
     virtual void FUN_0056278e() {}

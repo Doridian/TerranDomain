@@ -228,8 +228,8 @@ struct DbCivilizationRow {
     S32 index;
     char name[100];
     S32 nameString;                     // a string of Language.dll
-    S32 field_70;
-    S32 field_74;
+    S32 costIncrease;
+    S32 unitSet;                        // dbunitset.index
     float bonuses[74];
 
 #ifdef PORT

@@ -3,6 +3,7 @@
 
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
+#include "CivilizationBuilder.h"
 #include "EEArtificialIntelligence.h"
 #include "Class_0048737e.h"
 #include "EECPUnitManager.h"

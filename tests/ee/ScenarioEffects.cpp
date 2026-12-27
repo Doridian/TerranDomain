@@ -427,7 +427,7 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Watch(t, "EEScenarioManager::FUN_0059fe04", "p:v");
     Watch(t, "EEMiniMap::FUN_005150f2", ":v");
     Watch(t, "Class_0052198c::FUN_00521b3f", "i:v");
-    Watch(0x00667a8a, "button", "_b:v");
+    Watch(t, "FUN_00667a8a", "_b:v");
     Watch(t, "FUN_0062f0e8", "_ppi:v");
     Watch(t, "EESoundObject::FUN_004d4a51", ":v");
     Replace(t, "EESoundObject::FUN_00405a58", (void *)SoundOf);
