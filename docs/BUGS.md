@@ -216,6 +216,12 @@ which multiplayer between the original and a port would have to keep.
 | ee:005d73f9 (`EEUIESIEOpen`) | Two references leak: the event for the introduction when it has nothing to show, and the one that starts the game instead. | code |
 | ee:005d1ef6 (`EEUIEPCECustomCampaign`) | Keeps a reference to both events that it gives the form, so each visit leaks two | code |
 | ee:005d862d (`EEUIESPLELoadFile`) | A saved game that is found but can't be opened: nothing happens, no message, and the file's object is never freed. Nor is it when the game doesn't fit, but then there is a message | code |
+| ee:005d0937 (`EEUIEMGOELoadScenario`, the list of scenarios from a game's menu) | Notes that the scenario is to be loaded like a saved game, and leaving the list again doesn't take it back (005d7f52). The next scenario of a campaign, or of the learning campaign, then can't start: "not valid" (string 7153). It's right again after that | seen with the original alone: a skirmish, the list opened and left, the game ended, the learning campaign's first scenario |
+| ee:005ca51d (`EEUIELEChangePlayerType`, set-up of a game on the network) | When the host gives a player's place another use, the line is counted down for a list without the player, but looked up in the one with him: "open" leaves the place a human's, "computer" makes it open, "closed" a computer's | code |
+| ee:005ca702, 005ca733 (the answer to whether that player goes) | The copy of the player's options is freed without its destructor, so its strings stay | code |
+| ee:005c9d54, 005cb5df (a saved game or a scenario for the set-up) | The file's object is never freed | code |
+| ee:005cf2e5 (`EEUIELEGameType`, the kind of game in the set-up) | A reference to the event that fills the list of files leaks each time it's opened | code |
+| ee:005c76a2 (the settings) | The box for antialiasing (105, hidden) is read when the form opens, but never when it's stored: the value is always written as off | code |
 | ee:0048bba8 (`EECPResourceManager`, finds a forage bush) | At the first bush on a tile it hasn't explored it stops looking, instead of trying the next area | code |
 | ee:0048c760 (`EECPResourceManager`, units become others) | For the new unit it asks whose the old one is, even when there's no old one | code |
 | ee:0046580a (`EECPBuildManager`, starts a building) | If the farm it is to work on is gone, it queues the farm again and still sends the citizen, with an order that has no building | code |

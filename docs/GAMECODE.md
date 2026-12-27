@@ -866,8 +866,8 @@ the executable, in `UI Events\`; `src/ee/` has a file for each form or group of 
 | introduction of a scenario (19) | `EEUIESIE*`, `EEUISCIFormManager` | `EEUIEScenarioIntroEvents.cpp` |
 | options in a game (28) | `EEUIEMGOE*` | `EEUIEGameOptionsEvents.cpp` |
 | choice of a campaign (8) | `EEUIEPCE*` | `EEUIEPlayCampaignEvents.cpp` |
-| settings (5) | `EEUIEGSE*` | not written |
-| set-up of a skirmish or a game on the network (26) | `EEUIELE*` | not written |
+| settings (5) | `EEUIEGSE*`, and the camera's `EEUIEGrabScroll`, `EEUIEKeyboardScroll`, `EEUIEHotKeyZoom` | `EEUIEGameSettingsEvents.cpp` |
+| set-up of a skirmish or a game on the network (26) | `EEUIELE*` | `EEUIEGameSetupEvents.cpp` |
 | a campaign's scenarios (33), custom campaign (34) | `EEUIECSSE*`, `EEUIECCCE*` | not written |
 | diplomacy (27), chat (18) and its log (29), after the game (25), predefined civilization (35) | `EEUIEDS*`, `EEUIECE*`, `EEUIECLE*`, `EEUIEPGSE*`, `EEUIEPDCS*` | not written |
 
@@ -881,6 +881,14 @@ How the screens hang together:
   (`EEMLoadOrSaveGame`), and each saves for himself.
 - **A scenario** goes through its introduction: `EEUISCIFormManager` keeps the texts, picture, film and sounds from the
   file's header, and `EEUIESIEStart` begins the game when they are done, or at once if there are none.
+- **The set-up** keeps nothing of its own: a list's event sends a message with the option (`EEMGameOptions`,
+  `EEMPlayerInformation`), also to a server on the same machine, and when it comes back `005cd0f3` and `005cc14a` show the options
+  and the players again. The form has rows for 8 players; the options have 16.
+- **The settings** are one object (`Class_005c6a79`, in `DAT_00918ea8`), a value of the registry for each field. `005c7eed` shows
+  one, `005c76a2` takes the form's into it and writes the registry. The defaults are a second (`DAT_009133e8`). The music, the
+  volume and the mouse change at once and are taken back by `EEUIEGSECancel`. In the menus OK only stores
+  the screen's mode and renderer, for the next change of screen. In a game their lists are hidden, and OK has the graphics
+  start again if they aren't what is running (`005c658c`).
 - What a form remembers between its events is in a `UIFormManager` of its own, or in variables of the file.
 
 **What depends on a size**, beside what the section above says:
@@ -890,9 +898,10 @@ How the screens hang together:
 | all 38 forms | 20 are the whole window by distances of 0 from its edges, 18 by parts of it (5 of them the whole, too); none has a size in pixels |
 | choose campaign (10), campaign (14), civilization builder (7), loading (23) | the 13 controls with sides in pixels from the middle or an edge; forms 10 and 14 are of an older design. They stay as large while the rest grows |
 | messages and questions (`EEUIFError`) | it has no controls in the database. When it opens (`0064b678`) it takes the window's size, as parts of 1024 and 768, for the frame's scale, and places its text and buttons by it (`0064b796` and others). To be done again when the size changes |
-| frames (`EEUIBGenericBackground`) | corners and edges are 7 pixels wide times two scales, the window by the size the form was designed for, taken when it opens (`0063efec`). Again at each change, and one scale for both ways |
+| frames (`EEUIBGenericBackground`) | everything is in pixels times two scales, the window by the size the form was designed for, taken when it opens (`Open`): lines and small corners 7, large corners 28 by 38, the knobs at the sides 18 by 20. Only the 18 pixels that the area is narrower by at a side with a knob (`DrawBackground`) aren't scaled, so on a large window it reaches out behind the line. The scales again at each change, and one for both ways |
 | the introduction's picture (`EEUIBMapBackground`) | cut into textures of at most 256 when it is loaded and drawn as `UIBFull` does, over all of its rectangle, whatever the picture's shape |
-| settings (5) | the only menu where a size is chosen (`005c76a2`). Its list of modes goes in a window that is resized freely |
+| settings (5) | the only menu where a size is chosen: `005c7296` makes the list of the card's modes, `005c76a2` stores the one chosen and sets the world's view to 0 to 1600 and 35 to 1085 of 1600x1200 units. In a window that is resized freely the list goes |
+| set-up of a game (26) | nothing in its events: they place nothing and ask for no size |
 | main menu, single player, tools, save and load, options in a game, choice of a campaign | nothing in their events: they place nothing and ask for no size |
 
 ### What a port has to change
@@ -1060,3 +1069,16 @@ Besides what DECOMPILING.md lists:
 - **An equivalent's `switch` with fewer cases** looks like other registers: `EESMEffect::FUN_005b1f5b` had an
   `if`/`else` where unknown orders do nothing. A test by what it calls (`Watch.h`) found that, a building's
   parts in 005b32cb, and calls in another order; campaigns had run without a difference.
+- **`lea eax, [eax + DAT - x]`** for `array[index - kFirst]`: the array is a member and is reached through an
+  inline function of the object it's in. Straight, it's a `sub`.
+- **`if (list->Get(i) == keseOK) {...}` around everything** where a decompiler shows an early `return`: the
+  end is shared.
+- **Scratch and saved registers of a form's controls** go by the order of their declarations: the loads come in
+  that order, and `esi`, `edi`, `ebx` go to the ones used most, among equals to the first.
+- **`push [x]; jmp; push [y]` before one call** is an `if` with two calls. A `?:` has the values in a register.
+- **`mov ecx, obj` one instruction off** among floats: the terms' order. `a.SetTop(top + (bottom - y))` and
+  `a.SetTop(bottom - y + top)` compute the same with the same instructions, in another order (`0063edda`).
+- **A point that is copied by a call in one place and straight in another**: `rectangle.GetTopLeft()` and
+  `GE2DPoint(rectangle.GetLeft(), rectangle.GetTop())` (`0063e90f`).
+- **"Only registers differ" has to be shown.** `005c69b0` differed in two registers and one jump's target: the
+  assignment behind the `if` was inside it in ours. `tools/emutest.py ADDRESS --search 30` says so in half a minute.

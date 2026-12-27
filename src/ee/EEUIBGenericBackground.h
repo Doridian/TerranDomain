@@ -17,6 +17,7 @@ public:
                            bool isVisible, float opacity, float frameWidthScale, float frameHeightScale, U32 parts);
     virtual ~EEUIBGenericBackground();
 
+    virtual void Open();                        // sets the frame's scale for the window
     virtual S32 DrawBackground(const GERectangle &rectangle);
 
 private:
@@ -34,7 +35,7 @@ private:
 
     // the names are ours
     float mOpacity;                             // 7c
-    float mFrameWidthScale;                     // 80 of the frame's pixels: 1
+    float mFrameWidthScale;                     // 80 the window's size by the one that the form was made for
     float mFrameHeightScale;                    // 84
     GEColor mColor;                             // 88
     U32 mParts;                                 // 94

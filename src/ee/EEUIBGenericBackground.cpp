@@ -1,11 +1,13 @@
 #define GE2DPOINT_COPY_IMPORTED     // the DLL's copy constructor of GE2DPoint
-// EEUIBGenericBackground: draws a coloured area and its frame. The frame's sizes are in pixels, whatever the
-// screen's size (docs/GAMECODE.md).
+// EEUIBGenericBackground: draws a coloured area and its frame. The frame's scale is set for the window's size when
+// it opens (docs/GAMECODE.md).
 #include "EEUIBGenericBackground.h"
+#include "EmpireEarth.h"
 
 #include "../lle/GEBitmap.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GERhombus.h"
+#include "../lle/GEWindow.h"
 #include "../lle/UIForm.h"
 #include "../lle/UIManager.h"
 
@@ -262,4 +264,11 @@ void EEUIBGenericBackground::FUN_0063edda(GEBitmap *bitmap, const GERectangle &t
     }
     bitmap->SetLocation(part.GetTopLeft());
     mForm->GetManager()->GetRasterizer()->Draw(bitmap, screen);
+}
+
+void EEUIBGenericBackground::Open()
+{
+    UIBackground::Open();
+    mFrameWidthScale = (float)DAT_009197a4->GetWidth() / mForm->GetDesignedWidth();
+    mFrameHeightScale = (float)DAT_009197a4->GetHeight() / mForm->GetDesignedHeight();
 }
