@@ -336,6 +336,9 @@ into the stack it was given. Compared are:
 - all that is written outside the stack, at each call and at the end;
 - the result, the FPU's stack, and whether it crashes.
 
+A local that nobody has written is one: the function that was given its place fills it in,
+also where the compiler made room for it with `push ecx`.
+
 Where only one side has a function inline, the tool steps into it on the other. The same goes for three small
 functions of the engine that ee's code has inline at one place and imports at another. What the engine's
 linker folded into one function is one here, whichever of its names our code imports. Our

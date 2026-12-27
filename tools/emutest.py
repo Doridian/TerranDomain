@@ -129,6 +129,18 @@ class Body:
                     return False
         return not self.sites and bool(self.ins) and self.ins[-1].mnemonic in ("ret", "jmp")
 
+    def rooms(self) -> list[int]:
+        """Each push ecx at its start that stands for sub esp, 4: it makes room for a local."""
+        out = []
+        for i in self.ins:
+            text = f"{i.mnemonic} {i.op_str}"
+            if text == "push ecx":
+                out.append(i.address)
+            elif out or text not in ("push ebp", "mov ebp, esp") and not (
+                    i.mnemonic in ("mov", "call") and i.op_str.startswith(("eax, 0x", "0x")) and i.address < self.addr + 10):
+                break
+        return out
+
     def __init__(self, world: World, addr: int, end: int) -> None:
         self.addr, self.end = addr, end
         code = world.read(addr, end - addr)
@@ -760,6 +772,7 @@ class Pair:
                 self.locals.update({(site, d): n for d, n in sizes.items()})
         self.fs = {a for a, i in self.ins.items() if "fs:" in i.op_str}
         self.jumps = {j.address: j for body in self.bodies.values() for j in body.jumps}
+        self.rooms = [r for body in self.bodies.values() for r in body.rooms()]
         self.after_jump: dict[int, list[int]] = {}
         # of the original's alone: the inputs mustn't change with ours
         self.constants = sorted(c for c in w.body(self.address).constants if c not in (0, 1))
@@ -779,6 +792,8 @@ class Pair:
             self.hooks.append(uc.hook_add(unicorn.UC_HOOK_CODE, self.on_compare, begin=c, end=c))
         for j in self.jumps:
             self.hooks.append(uc.hook_add(unicorn.UC_HOOK_CODE, self.on_jump, begin=j, end=j))
+        for r in self.rooms:
+            self.hooks.append(uc.hook_add(unicorn.UC_HOOK_CODE, self.on_room, begin=r, end=r))
         self.hooks.append(uc.hook_add(unicorn.UC_HOOK_BLOCK, self.on_block))
         self.hooks.append(uc.hook_add(unicorn.UC_HOOK_MEM_READ, self.on_read))
         self.hooks.append(uc.hook_add(unicorn.UC_HOOK_MEM_WRITE, self.on_write))
@@ -895,6 +910,9 @@ class Pair:
         self.w.uc.mem_write(STACK + n, bytes([v]))
         self.mask[n] = 1
 
+    def on_room(self, uc, address, size, data) -> None:
+        self.room = uc.reg_read(ESP) - 4
+
     def on_write(self, uc, access, address, size, value, data) -> None:
         if address < 0x1000:
             eip = uc.reg_read(EIP)
@@ -904,7 +922,9 @@ class Pair:
             return
         if STACK <= address < STACK + STACK_SIZE:
             o = address - STACK
-            self.mask[o:o + size] = b"\1" * size
+            # push ecx makes room for a local, too: that isn't written
+            self.mask[o:o + size] = (b"\0" if address == self.room else b"\1") * size
+            self.room = None
             if self.origin:
                 self.origin.pop(address, None)
             return
@@ -1204,6 +1224,7 @@ class Pair:
         self.uninitialised = 0
         self.blocks = 0
         self.jumped: int | None = None
+        self.room: int | None = None            # where a push ecx is about to make room
         self.last_ways: tuple = ()
         self.go = 0
         self.at_call = 0
