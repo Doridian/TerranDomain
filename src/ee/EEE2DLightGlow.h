@@ -30,6 +30,7 @@ ASSERT_SIZE(Light_004db743, 0x34);
 class EEE2DLightGlow : public EEEffect2D {
 public:
     EEE2DLightGlow(EEUnit *unit, EEGraphicEffect *effect, bool keepsUnit);
+    EEE2DLightGlow();                               // to be loaded
     virtual ~EEE2DLightGlow();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

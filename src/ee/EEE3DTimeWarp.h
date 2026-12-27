@@ -7,9 +7,12 @@
 #include "../common/Types.h"
 #include "EEEffect3D.h"
 
+const U32 kEffectTimeWarp = 68;                     // the mKind of these (our name)
+
 class EEE3DTimeWarp : public EEEffect3D {
 public:
     EEE3DTimeWarp(EEUnit *unit, EEGraphicEffect *effect, U32 kind);
+    EEE3DTimeWarp(U32 kind);                        // to be loaded
     virtual ~EEE3DTimeWarp();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10();

@@ -12,6 +12,7 @@ const U32 kEffectDestructionSmoke = 30;             // the mKind of these (our n
 class EEE3DDestructionSmoke : public EEE3DSmokeGenerator {
 public:
     EEE3DDestructionSmoke(EEUnit *unit, EEGraphicEffect *effect);
+    EEE3DDestructionSmoke() : EEE3DSmokeGenerator(kEffectDestructionSmoke) {}      // to be loaded
     virtual S32 Slot30();
     virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);

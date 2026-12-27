@@ -43,6 +43,10 @@ EEE2DWaterRipple::EEE2DWaterRipple(const GETransformation &transformation, EEGra
     mDrawnAge = 0.0f;
 }
 
+EEE2DWaterRipple::EEE2DWaterRipple() : EEEffect2D(DAT_008d2664, kEffectWaterRipple, false)
+{
+}
+
 EEE2DWaterRipple::~EEE2DWaterRipple()
 {
     if (mGraphic != NULL)

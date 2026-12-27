@@ -23,6 +23,11 @@ EEE2DExplosion::EEE2DExplosion(EEUnit *unit, EEGraphicEffect *effect)
     mSound = NULL;
 }
 
+EEE2DExplosion::EEE2DExplosion() : EEEffect2D(DAT_008d2668, kEffectExplosion, false)
+{
+    mSound = NULL;
+}
+
 EEE2DExplosion::~EEE2DExplosion()
 {
     FUN_004d9f94();

@@ -14,6 +14,7 @@ const U32 kEffectExplosion = 4;                     // the mKind of these (our n
 class EEE2DExplosion : public EEEffect2D {
 public:
     EEE2DExplosion(EEUnit *unit, EEGraphicEffect *effect);
+    EEE2DExplosion();                               // to be loaded
     virtual ~EEE2DExplosion();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

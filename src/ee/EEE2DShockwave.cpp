@@ -35,6 +35,10 @@ EEE2DShockwave::EEE2DShockwave(const GE3DPoint &location, EEGraphicEffect *effec
     FUN_004d8e4f(location);
 }
 
+EEE2DShockwave::EEE2DShockwave() : EEEffect2D(DAT_008d2664, kEffectShockwave, false)
+{
+}
+
 EEE2DShockwave::~EEE2DShockwave()
 {
     if (mGraphic != NULL)

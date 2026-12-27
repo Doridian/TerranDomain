@@ -40,6 +40,14 @@ EEE2DLightGlow::EEE2DLightGlow(EEUnit *unit, EEGraphicEffect *effect, bool keeps
     mIsOutOfView = false;
 }
 
+EEE2DLightGlow::EEE2DLightGlow() : EEEffect2D(DAT_008d2668, kEffectLightGlow, false)
+{
+    mGraphic = NULL;
+    mLights = NULL;
+    if (DAT_008d2178 == NULL)
+        FUN_004dadad();
+}
+
 EEE2DLightGlow::~EEE2DLightGlow()
 {
     if (mGraphic != NULL)

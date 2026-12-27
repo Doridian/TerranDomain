@@ -20,6 +20,8 @@ enum EConfirmation {
     kConfirmationUnit = 4                           // at its unit: red for an enemy, yellow for others
 };
 
+const U32 kEffectCommandConfirmation = 65;          // the mKind of these (our name)
+
 class EEE3DCommandConfirmation : public EEEffect2D {
 public:
     EEE3DCommandConfirmation(EEUnit *unit, EEGraphicEffect *effect, U32 queue, U32 kind);

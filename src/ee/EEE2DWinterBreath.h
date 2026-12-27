@@ -12,6 +12,7 @@ const U32 kEffectWinterBreath = 22;                 // the mKind of these (our n
 class EEE2DWinterBreath : public EEEffect2D {
 public:
     EEE2DWinterBreath(EEUnit *unit, EEGraphicEffect *effect);
+    EEE2DWinterBreath();                            // to be loaded
     virtual ~EEE2DWinterBreath();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

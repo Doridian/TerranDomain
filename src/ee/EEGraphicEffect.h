@@ -65,6 +65,11 @@ public:
     U32 GetField_88() const { return mField_88; }
     U32 GetField_8c() const { return mField_8c; }
     S32 GetField_90() const { return mField_90; }
+    U32 GetField_6c() const { return mField_6c; }
+    U32 GetField_e4() const { return mField_e4; }
+    S32 GetField_94() const { return mField_94; }
+    U32 GetField_98() const { return mField_98; }
+    U32 GetField_70() const { return mField_70; }
     // of its graphic, if it has one of its own (our names)
     GETexture *GetTexture(U32 screen) const { return mGraphic != NULL ? mGraphic->mTextures[screen] : NULL; }
     float GetAlphaReference() const { return mGraphic != NULL ? mGraphic->mField_2a0 : 0.0f; }

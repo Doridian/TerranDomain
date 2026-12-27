@@ -448,10 +448,10 @@ DIFFTEST(EffectDone, "EESMEffect::FUN_005ad29b")
     Replace(t, "EEGraphicEffect::FUN_00404c83", (void *)GraphicOf);
     Watch(t, "EEGraphicEffect::FUN_004d15a2", "b:v");
     Watch(t, "EEGraphicEffect::FUN_004d164b", ":v");
-    Watch(0x004fae07, "at a unit", "upiiii:v");
-    Watch(0x004fb4df, "to a unit", "uupp:v");
-    Watch(0x004fb842, "at a place", "lpp:v");
-    Replace(0x004fbd2a, (void *)OnTiles);
+    Watch(t, "EEEffectManager::FUN_004fae07", "upiiii:v");
+    Watch(t, "EEEffectManager::FUN_004fb4df", "uupp:v");
+    Watch(t, "EEEffectManager::FUN_004fb842", "lpp:v");
+    Replace(t, "EEEffectManager::FUN_004fbd2a", (void *)OnTiles);
     Watch(t, "EEScenarioManager::FUN_005a1cda", ":v");
     Watch(t, "EEScenarioManager::FUN_005a18d0", ":v");
     Watch(t, "EEScenarioManager::FUN_005a437b", "pb:v");

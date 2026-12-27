@@ -49,6 +49,10 @@ EEE3DTracerBeam::EEE3DTracerBeam(EEUnit *unit, const GE3DPoint &target, EEGraphi
     FUN_004f295f();
 }
 
+EEE3DTracerBeam::EEE3DTracerBeam(U32 kind) : EEEffect3D(kind)
+{
+}
+
 EEE3DTracerBeam::~EEE3DTracerBeam()
 {
     if (mGraphic != NULL)

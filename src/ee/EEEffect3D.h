@@ -28,6 +28,9 @@ public:
         FUN_004f9927(transformation);
     }
 
+    float GetRadius() const { return mRadius; }                         // (our names)
+    void SetRadius(float radius) { mRadius = radius; }
+
 protected:
     void FUN_004fac1c(EEUnit *unit, EEGraphicEffect *effect);
     void FUN_004fac39();

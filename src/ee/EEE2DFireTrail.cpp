@@ -26,6 +26,10 @@ EEE2DFireTrail::EEE2DFireTrail(EEUnit *unit, EEGraphicEffect *effect)
     mRoll = FUN_004f8c9c() * kTwoPi;
 }
 
+EEE2DFireTrail::EEE2DFireTrail() : EEEffect2D(DAT_008d2668, kEffectFireTrail, false)
+{
+}
+
 EEE2DFireTrail::~EEE2DFireTrail()
 {
     if (mGraphic != NULL)

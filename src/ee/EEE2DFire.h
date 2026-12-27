@@ -15,6 +15,7 @@ const U32 kEffectFire = 5;                          // the mKind of these (our n
 class EEE2DFire : public EEEffect2D {
 public:
     EEE2DFire(EEUnit *unit, EEGraphicEffect *effect);
+    EEE2DFire();                                    // to be loaded
     virtual ~EEE2DFire();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

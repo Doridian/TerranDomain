@@ -84,11 +84,11 @@
 00443cd9	EECPASGAir::FUN_0045e888	emulated	stack slots only
 00443d6c	EECPASGAir::FUN_0045f4f5	emulated	registers, stack slots and the order of instructions; the same calls
 0044445c	FUN_00488b73	emulated	registers, stack slots and the order of instructions; the same calls
-00444d9c	EECPASGAir::FUN_00459980	emulated	registers and stack slots; the same calls
+00444d9c	EECPASGSea::FUN_00459980	emulated	registers and stack slots; the same calls
 00444d9c	EECPASGSea::FUN_00459980	emulated	registers and stack slots; the same calls
 00444fbd	EECPASGAirTransport::FUN_0045b1dc	emulated	inlining: 7 small functions are inline in the original, called in ours; registers, stack slots and the order of instructions
 004455ef	EECPASGAirTransport::FUN_0045eb89	emulated	registers, stack slots and the order of instructions; the same calls
-00445a0f	EECPASGAirTransport::FUN_00445a0f	emulated	registers, stack slots and the order of instructions; the same calls
+00445a0f	EECPASGSeaTransport::FUN_00445a0f	emulated	registers, stack slots and the order of instructions; the same calls
 00445a0f	EECPASGSeaTransport::FUN_00445a0f	emulated	registers, stack slots and the order of instructions; the same calls
 00445c85	IsLandTarget::FUN_00445c85	emulated	inlining: 2 small functions are called in the original, inline in ours; registers, stack slots and the order of instructions
 00446026	IsAirTarget::FUN_00446026	emulated	registers and stack slots; the same calls
@@ -835,3 +835,11 @@
 00409e5f	EECPASGUProphetCalamityAnalyzerBase::FUN_00409e5f	emulated	registers: how the place in the vector is computed
 0040b186	EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186	emulated	a stack slot for an iterator
 0040c03c	EECPASGUProphet::FUN_0046286f	tested	inlining: the constructor of a pair
+004e4f4a	EEE3DFarm::FUN_004e4f4a	emulated	the order of the stores and other registers
+004e5ce1	EEE3DFarm::FUN_004e5ce1	emulated	the order of the stores and other registers
+004e6926	EEE3DFarm::FUN_004e6926	tested	floating point registers: the original writes the tile's x to a float and reads it back, ours keeps it; a tile's number is exact in a float on any map, so nothing is rounded
+004eb498	EEE3DParticle::FUN_004eb498	emulated	one compare comes later among the loads
+004ec812	EEE3DParticleEmitter::Slot4c	emulated	a register is cleared in the other branch, and the locals have one place less on the stack
+004f04b0	EEE3DSnow::Slot18	emulated	a constant is loaded before the compare
+004f4744	EEE3DVolcano::EEE3DVolcano(GE3DPoint, EEGraphicEffect *)	emulated	the order of three stores
+004f6838	EEE3DVolcano::FUN_004f8512	emulated	the order of the loads and pushes for two calls

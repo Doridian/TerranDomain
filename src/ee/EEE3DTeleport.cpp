@@ -56,6 +56,10 @@ EEE3DTeleport::EEE3DTeleport(EEUnit *unit, EEGraphicEffect *effect, U32 kind) : 
     EEWorld::DAT_00918300.GetEffects()->FUN_004fbb82(line, mEffect->GetField_a0(), NULL);
 }
 
+EEE3DTeleport::EEE3DTeleport(U32 kind) : EEEffect3D(kind)
+{
+}
+
 EEE3DTeleport::~EEE3DTeleport()
 {
     if (mGraphic != NULL) {

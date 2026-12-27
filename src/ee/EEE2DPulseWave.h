@@ -13,6 +13,7 @@ const U32 kEffectPulseWave = 47;                    // the mKind of these (our n
 class EEE2DPulseWave : public EEEffect2D {
 public:
     EEE2DPulseWave(EEUnit *unit, EEGraphicEffect *effect);
+    EEE2DPulseWave();                               // to be loaded
     virtual ~EEE2DPulseWave();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

@@ -21,6 +21,10 @@ EEE2DExhaustTrail::EEE2DExhaustTrail(EEUnit *unit, EEGraphicEffect *effect)
     mTurnsLeft = FUN_004f8c9c() < 0.5f;
 }
 
+EEE2DExhaustTrail::EEE2DExhaustTrail() : EEEffect2D(DAT_008d2668, kEffectExhaustTrail, false)
+{
+}
+
 EEE2DExhaustTrail::~EEE2DExhaustTrail()
 {
 }

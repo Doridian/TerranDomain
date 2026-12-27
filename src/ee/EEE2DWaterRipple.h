@@ -14,6 +14,7 @@ class EEE2DWaterRipple : public EEEffect2D {
 public:
     EEE2DWaterRipple(const GE3DPoint &location, EEGraphicEffect *effect);
     EEE2DWaterRipple(const GETransformation &transformation, EEGraphicEffect *effect);
+    EEE2DWaterRipple();                             // to be loaded
     virtual ~EEE2DWaterRipple();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

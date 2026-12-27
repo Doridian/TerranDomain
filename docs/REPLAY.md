@@ -107,6 +107,10 @@ those orders are under way. Mind:
 - One machine isn't enough to see that a recording always goes the same: that height was the same in every run
   here, and another on a second machine.
 
+`orders-fire` is for the effects: a fight, and buildings that burn and fall. Mind when a recording is watched in real
+time: a click selects or deselects, which is an order like any other. While the orders by hand still come,
+it spoils their count, and they're refused.
+
 ### Saving and loading
 
 `Load or Save` can be an order too: the harness saves between that tick and the

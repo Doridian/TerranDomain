@@ -12,6 +12,8 @@
 
 const U32 kEffectDamaged = 62;                      // the mKind of these (our name)
 
+const U32 kEffectDamagedEffect = 62;                // the mKind of these (our name)
+
 class EEEDamagedEffect : public EEEffect2D {
 public:
     EEEDamagedEffect(EEUnit *unit, EEGraphicEffect *effect);

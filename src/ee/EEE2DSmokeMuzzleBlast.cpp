@@ -105,6 +105,10 @@ EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, const GE3DPoint &targ
     mRoll = FUN_004f8c9c() * kTwoPi;
 }
 
+EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast() : EEEffect2D(DAT_008d2668, kEffectSmokeMuzzleBlast, false)
+{
+}
+
 EEE2DSmokeMuzzleBlast::~EEE2DSmokeMuzzleBlast()
 {
     if (mGraphic != NULL)

@@ -118,6 +118,11 @@ EEGraphicalGoalManager::~EEGraphicalGoalManager()
     mGoals.clear();
 }
 
+S32 EEGraphicalGoalManager::FUN_004e2e19(U32 major, U32 minor, FSFile *file)
+{
+    return keseOK;
+}
+
 S32 EEGraphicalGoalManager::FUN_00628e89(U32 major, U32 minor)
 {
     return keseOK;

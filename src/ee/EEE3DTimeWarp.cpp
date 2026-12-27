@@ -56,6 +56,10 @@ EEE3DTimeWarp::EEE3DTimeWarp(EEUnit *unit, EEGraphicEffect *effect, U32 kind) : 
     EEWorld::DAT_00918300.GetEffects()->FUN_004fbb82(line, mEffect->GetField_a0(), NULL);
 }
 
+EEE3DTimeWarp::EEE3DTimeWarp(U32 kind) : EEEffect3D(kind)
+{
+}
+
 EEE3DTimeWarp::~EEE3DTimeWarp()
 {
     if (mGraphic != NULL) {

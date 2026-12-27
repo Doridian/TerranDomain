@@ -14,6 +14,7 @@ class EEE2DLinearProjectile : public EEEffect2D {
 public:
     EEE2DLinearProjectile(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect);
     EEE2DLinearProjectile(EEUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect);
+    EEE2DLinearProjectile();                        // to be loaded
     virtual ~EEE2DLinearProjectile();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

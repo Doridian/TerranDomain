@@ -17,6 +17,7 @@ enum {
     kGoalKindCount = 6
 };
 
+class FSFile;
 class EEGraphicalGoal {
 public:
     EEGraphicalGoal(U32 kind, U32 player);
@@ -46,6 +47,7 @@ public:
     EEGraphicalGoalManager();
     virtual ~EEGraphicalGoalManager();
 
+    S32 FUN_004e2e19(U32 major, U32 minor, FSFile *file);   // to load them: there is nothing to load
     S32 FUN_00628e89(U32 major, U32 minor);       // after loading everything
     void FUN_004fcd9c(U32 player, U32 index, U32 kind);     // makes one of a kind, if there aren't more than index
     void FUN_004fcdf9(U32 player);                  // those of the units he has selected

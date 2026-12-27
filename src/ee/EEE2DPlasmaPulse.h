@@ -13,6 +13,7 @@ const U32 kEffectPlasmaPulse = 10;                  // the mKind of these (our n
 class EEE2DPlasmaPulse : public EEEffect2D {
 public:
     EEE2DPlasmaPulse(EEUnit *unit, EEGraphicEffect *effect);
+    EEE2DPlasmaPulse();                             // to be loaded
     virtual ~EEE2DPlasmaPulse();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

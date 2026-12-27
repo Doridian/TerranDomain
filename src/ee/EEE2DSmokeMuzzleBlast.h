@@ -13,6 +13,7 @@ class EEE2DSmokeMuzzleBlast : public EEEffect2D {
 public:
     EEE2DSmokeMuzzleBlast(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect);
     EEE2DSmokeMuzzleBlast(EEUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect);
+    EEE2DSmokeMuzzleBlast();                        // to be loaded
     virtual ~EEE2DSmokeMuzzleBlast();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

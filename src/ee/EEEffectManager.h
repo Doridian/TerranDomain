@@ -1,6 +1,6 @@
 // EEEffectManager: the effects there are: projectiles, smoke, fire. Each has a
-// number, which stays good when it ends. What starts them, and Load, isn't
-// decompiled yet: they need the classes of all effects.
+// number, which stays good when it ends. What starts them asks the effect's row
+// (its mField_6c) which class to make.
 // "Empire Earth\\Graphics Thread\\EEEffectManager.cpp".
 #ifndef EE_EEEFFECTMANAGER_H
 #define EE_EEEFFECTMANAGER_H
@@ -39,9 +39,9 @@ public:
     void FUN_004fc9c7(S32 left, S32 top, S32 right, S32 bottom);    // the ground there has changed, for each of them
     EEEffect *FUN_004fbe3e(U32 effect);                 // by its id, or NULL
     S32 FUN_004fbeb2(U32 effect);                       // ends one, in the next tick
-    S32 FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, U32 *id, S32, S32, S32);     // starts one at a unit
+    S32 FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, U32 *id, bool keepsUnit, U32 weapon, U32 queue);     // starts one at a unit
     S32 FUN_004fb4df(EEComplexUnit *unit, EEUnit *target, EEGraphicEffect *effect, U32 *id);    // from one to another
-    S32 FUN_004fb6d4(EEUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect, U32 *id, S32);  // to a place
+    S32 FUN_004fb6d4(EEUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect, U32 *id, U32 queue);  // to a place
     S32 FUN_004fb842(const GE3DPoint &location, EEGraphicEffect *effect, U32 *id);              // at a place
     S32 FUN_004fbd2a(const std::vector<U2DPoint<S32> > &tiles, EEGraphicEffect *effect, U32 *id);      // on some tiles
     S32 FUN_004fbb11(const GETransformation &location, EEGraphicEffect *effect, U32 *id);

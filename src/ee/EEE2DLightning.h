@@ -15,6 +15,7 @@ class EEE2DLightning : public EEEffect2D {
 public:
     EEE2DLightning(EEUnit *unit, EEGraphicEffect *effect);
     EEE2DLightning(const GE3DPoint &location, EEGraphicEffect *effect);
+    EEE2DLightning();                               // to be loaded
     virtual ~EEE2DLightning();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

@@ -27,6 +27,11 @@ EEE2DFire::EEE2DFire(EEUnit *unit, EEGraphicEffect *effect)
     mSound = NULL;
 }
 
+EEE2DFire::EEE2DFire() : EEEffect2D(DAT_008d2668, kEffectFire, false)
+{
+    mSound = NULL;
+}
+
 EEE2DFire::~EEE2DFire()
 {
     FUN_004d9f94();

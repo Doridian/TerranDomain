@@ -13,6 +13,7 @@ class EEE2DShockwave : public EEEffect2D {
 public:
     EEE2DShockwave(EEUnit *unit, EEGraphicEffect *effect);
     EEE2DShockwave(const GE3DPoint &location, EEGraphicEffect *effect);
+    EEE2DShockwave();                               // to be loaded
     virtual ~EEE2DShockwave();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

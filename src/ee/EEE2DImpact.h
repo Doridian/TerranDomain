@@ -57,6 +57,7 @@ public:
     EEE2DImpactBlood(EEUnit *unit, EEGraphicEffect *effect) : EEE2DImpact(unit, effect, kEffectImpactBlood) {}
     EEE2DImpactBlood(const GE3DPoint &location, EEGraphicEffect *effect) : EEE2DImpact(location, effect, kEffectImpactBlood) {}
     EEE2DImpactBlood() : EEE2DImpact(kEffectImpactBlood) {}
+    virtual ~EEE2DImpactBlood() {}
     virtual S32 Slot18();
 
 private:

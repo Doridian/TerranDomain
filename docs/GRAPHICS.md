@@ -18,7 +18,7 @@ trees and the fades go by the clock.
 | `004d8391`-`004e1bc7` | the flat effects, `EEE2D*`, 22 classes on `EEEffect2D` |
 | `004e1bc7`-`004f7e3a` | the solid ones, `EEE3D*`, on `EEEffect3D`; `004f7e3a` `EEEDamagedEffect` |
 | `004f8270`-`004fad0a` | their bases: `EEEffect` (21 slots, the renderer's states), `EEEffect2D`, `EEEffect3D` |
-| `004fad0a`-`004fcb50` | `EEEffectManager`: makes effects (`004fae07`, `004fb4df`, `004fb6d4`, `004fb842`), has them go on at each tick (`004fc94e`) |
+| `004fad0a`-`004fcb50` | `EEEffectManager`: makes effects (`004fae07` for a unit, `004fb4df` for a line, `004fb6d4` and `004fb842` for a place, among eight), loads them (`004fbf64`), has them go on at each tick (`004fc94e`) |
 | `004fcb50`-`004fec18` | `EEGraphicalGoal`, `EEGraphicalGoalManager` (`+0x24` of the effects' manager) |
 | `004fec18`-`004ffe5b` | `EEGraphics`, the thread's class |
 | `004ffe9d`-`004fff53` | `EEMouse` |
@@ -348,18 +348,83 @@ The solid ones. "Lit" have the units' light, the others none (white, or the fog'
 | `EEE3DDamageSmoke` | damage | - | nothing: starts another effect at the unit's points, every `mField_84` to `mField_88` ms | above `mField_b0` of the hit points, or dead |
 | `EEE3DDestructionSmoke` | a building that falls | - | nothing: throws many of another effect outwards | at once |
 | `EEE3DDisease`, `EEE3DVirus` | a unit with one | with the unit; parts turn; the second's texture moves | lit, blended, z; fades in the last tenth | time, or the unit |
+| `EEE3DEarthquake` | the calamity | a crack along a line, five points wide and a row for each tile, laid on the ground anew each time; opens in the row's duration, stays 15 s, closes as slowly | blended, with the shadows | when it's closed |
+| `EEE3DFarm` | a farm's field | the ground of the field and rows of plants, whose tops go round in a circle of 64 steps, every second one the other way | blended, with the shadows, as remembered in the fog of war | with the farm, and with what the player remembers of it |
+| `EEE3DHurricane` | hurricanes, and the anti matter storm | with its unit; parts turn; grows from 0.1 to 1 in 1.8 s and shrinks again; starts another effect at its points every `mField_90` +- half of `mField_94` ms | lit, blended, both sides | when its unit is dead and it has shrunk |
 | `EEE3DIcon`, `EEE3DGoal` | objectives | over the unit or place; parts turn; larger and smaller by turns by `mField_c4` a tick | blended, z, or added; the second with the time left as text | time, or never if that's 0 |
+| `EEE3DLinearProjectile` | things that fly | a line, in the row's duration +- an eighth; parts turn | blended, fades in the last fifth | at its end |
 | `EEE3DMarchingLine` | objectives | a line of one pixel from place to place | blended, no fog, from all to 0.3 | time |
 | `EEE3DMultiEffect` | - | - | nothing: starts two others | at once |
 | `EEE3DNuclearExplosion` | the bomb | two halves of a mushroom that turn their textures and grow | lit, blended, z; before that a square that's added as a flash | `mField_ac` ms |
+| `EEE3DParticle` | splinters | thrown, falls, is slowed, goes with the wind, may jump off the ground, as `EEE2DParticle`; turned at random, once | blended or added, *from* to *to*, fades; colour and a random brightness from the row | time |
+| `EEE3DParticleEmitter` | what burns, smokes or bursts | at a unit's point or weapon, or thrown itself | nothing: throws `mField_98` of another effect every `mField_90` +- half of `mField_94` ms, in a direction and at a speed with a spread | time, or the unit |
 | `EEE3DPulseCannonBall` | a shot | a line, then stays for half its time | added, two models; 1 and 1.25 times the size by turns, at the end 2, 4, 8, 16 and 32 times | 1.5 of its way |
+| `EEE3DRain`, `EEE3DSnow` (`EEE3DStorm`) | weather, below | over a list of tiles | blended, with the water | time; snow when the last flake is down, too |
 | `EEE3DShield` | a unit's shield | with the unit; its texture moves up and down | lit, blended, z; `mField_c0` seen after a hit, then less down to `mField_bc` | time, or the unit |
 | `EEE3DSmokeGenerator` | - | - | nothing: starts another effect nearby every `mField_84` ms | time, or the unit |
 | `EEE3DTeleport`, `EEE3DTimeWarp` | a unit that goes or comes | down or up over it | **not seen: writes only the depth**, and so hides what is drawn after it | time |
 | `EEE3DTracerBeam` | beams | from the unit's weapon to the other or a place, found anew each tick | added or blended; a model stretched to the way and as wide as `mField_b4` to `mField_b8`, its texture runs along it | time, or with its unit |
 | `EEE3DTracers` | shots | a line, at the row's speed | added, in the player's colour or with a texture | at its end |
 | `EEE3DShells` | shells | the same | lit, blended, fades in the second half | at its end |
+| `EEE3DVolcano` | the calamity, below | grows out of the ground, 6 by 6 tiles | with the ground | time, then sinks |
 | `EEE3DWaterSplash` | a fall into water | stays | lit, blended, *from* to *to*, fades in the last tenth | time |
+
+#### Weather
+
+`EEE3DRain` and `EEE3DSnow` are one effect for a whole storm: a list of tiles, and drops that belong to it and
+are no effects themselves. The row gives the speed (`mField_ac`, negative), the height they start
+at (`mField_b0`), how many there are for each tile and second (`mField_b4`) and how long it lasts (`mField_8c`).
+
+- Each tick makes as many new ones as are missing, **at most 65**, and none above 1,400. So a large storm is thinner
+  than its row says, and how thick depends on the ticks a second. Each starts over a random tile of the list and
+  falls straight down, a flake with a slight sway; there is no wind. The first 6.5 s of rain have 0.4 of the density, the first half second of snow 0.2.
+- A drop is one triangle, a flake a square that turns. Both only turn to the camera's yaw. Each is **one call of the
+  renderer**. Flakes less than 1 from the camera are fainter.
+- Drops that fall on water start a ring there, one in sixteen (the effect's number, 13, is in the code).
+- Rain has a sound, by its distance, and thunder every 5 to 14 s, one of two sounds. Nothing is seen of the lightning.
+- A saved game has only the number of drops. They are made again, at random heights.
+
+Neither the game nor a player starts a storm in 2.0: what is left of that in the world's weather takes a random number and
+makes nothing. Storms come only out of saved games and scenarios, so none has been seen here: these two are checked by their code alone.
+
+#### Calamities
+
+A calamity (`EECC*`, [GAMECODE.md](GAMECODE.md)) does the damage and starts the effects; those only look. What
+is seen of each:
+
+| Calamity | What draws it |
+| --- | --- |
+| earthquake | several `EEE3DEarthquake`, one for each crack |
+| volcano | `EEE3DVolcano`, the mountain; its smoke, fire and what it throws are `EEE3DParticleEmitter`, `EEE3DSmokeGenerator`, `EEE3DParticle`, `EEE2DParticle`, `EEE2DSmokePlume` and `EEE3DAdditivePass` |
+| hurricane, anti matter storm | a unit that moves, with an `EEE3DHurricane` |
+| plague, mech virus | `EEE3DDisease`, `EEE3DVirus` on each unit |
+| `EECCLeprosy` (the priests' 1016) | many `EEE3DLinearProjectile` |
+
+The volcano's model is made once (`004f494b`, not written by us) from the ground under it and a picture of heights. While it
+grows, each point goes from its height on the ground to that of the mountain, and shakes the more the nearer it is to the middle and
+the less has grown. This is done **by the graphics thread** (`004f6838`), with random numbers of its own, so
+the simulation's aren't touched. All other random numbers of effects are the effects' own as well.
+
+A burning building is no effect of its own kind either: `EEEDamagedEffect` starts an emitter for each point it burns
+at, and the flames and the smoke are `EEE2DParticle` and `EEE2DSmokePlume`. As it falls, `EEE3DDestructionSmoke` throws the dust.
+
+#### For a remaster
+
+What to replace, by what it's worth:
+
+- **Particles** (`EEE2DParticle`, `EEE2DSmokePlume`, `EEE3DParticle`) are most of what is seen in a fight, tens of
+  thousands of steps in the 100 seconds of `orders-fire`. The emitters' numbers are data and can stay; the particles can live on the
+  graphics card alone, since nothing of the simulation asks for them. Then they can also be soft where they
+  meet the ground, have light, and move between ticks.
+- **Weather** can be drawn around the camera, in one call, with the storm's tiles as a mask. The limits of 65 and 1,400
+  should go; the row's density is then what it says.
+- **Cracks, fields, rings and marks** on the ground are models laid on it by hand. Decals do that better, and don't
+  need the 0.01 that keeps them over the ground.
+- **The volcano** can be a displacement of the ground, by a shader with the share grown as its input.
+- **Fire and explosions** are pictures in a row, without light on what is around them. The effect's row says enough to
+  put a light there.
+- An effect's row names its texture or model, so new ones need no code. What is made in code has names of
+  its own: `raindrop` and `snowflake` in `textures`, and the models of particles, cracks and fields.
 
 `EEE3DTeleport` and `EEE3DTimeWarp` work only because units are drawn after the effects of the second list. A renderer
 that sorts by itself has to do it another way: a plane that cuts the unit's model off gives the same picture.
@@ -469,16 +534,8 @@ What is written: the threads (`EEGraphics`, `RTSGraphics`, `EEMouse`, `RTSMouse`
 `RTSMousePointer`), the camera, the frame's set-up, light and states in `EERenderObject`,
 its choice of what is drawn with all the lists, screenshots, the
 render objects, loading of an `EEGraphicObject`, what is under the mouse, and of the effects the
-bases, `EEEDamagedEffect`, the marks for orders, all flat effects, 22 classes of the solid ones and `EEEffectManager`
-but for what makes effects. The rest, in
-parts of about 40 KB, has been read only as far as this page says:
-
-| Part | Range | KB | What |
-| --- | --- | --- | --- |
-| 2 | `004fae07`-`004fbdba`, `004fbf64` | 6 | what makes effects in `EEEffectManager`, and its `Load`: after the effects, whose constructors they need |
-| 4 | `004e3ea0`-`004e8704` | 17 | `EEE3DEarthquake`, `EEE3DFarm`, `EEE3DHurricane` |
-| 5 | `004ea68d`-`004f27e3` | 17 | `EEE3DLinearProjectile`, `EEE3DParticle`, `EEE3DParticleEmitter`, `EEE3DRain`, `EEE3DSnow`, `EEE3DSnowFlake`, `EEE3DStorm` |
-| 6 | `004f4701`-`004f7a5d` | 13 | `EEE3DVolcano`. `004f494b` alone is 8 KB |
+bases, all classes, `EEEDamagedEffect`, the marks for orders and `EEEffectManager`. Of the graphics
+thread's range only `004f494b` is left, 8 KB: it makes the volcano's model.
 
 Not known: what reads the event that is set after each tick, whether a screenshot can be
 anything but a BMP (`00919467` is never seen set), and what `00919452` is for: it sends the

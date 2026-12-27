@@ -8,9 +8,12 @@
 #include "../common/Types.h"
 #include "EEEffect3D.h"
 
+const U32 kEffectTeleport = 63;                     // the mKind of these (our name)
+
 class EEE3DTeleport : public EEEffect3D {
 public:
     EEE3DTeleport(EEUnit *unit, EEGraphicEffect *effect, U32 kind);
+    EEE3DTeleport(U32 kind);                        // to be loaded
     virtual ~EEE3DTeleport();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10();

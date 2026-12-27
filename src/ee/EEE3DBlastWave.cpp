@@ -51,6 +51,10 @@ EEE3DBlastWave::EEE3DBlastWave(const GE3DPoint &location, EEGraphicEffect *effec
     SetTransformation(transformation);
 }
 
+EEE3DBlastWave::EEE3DBlastWave(U32 kind) : EEEffect3D(kind)
+{
+}
+
 EEE3DBlastWave::~EEE3DBlastWave()
 {
     if (mGraphic != NULL)

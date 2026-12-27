@@ -211,8 +211,8 @@ static void ReplaceOthers(Test &t)
     Replace(t, "EEMap::FUN_004c0201", GroundBelow);
     Replace(0x004d5f2c, FamilyDamage);
     Replace(t, "EEMap::FUN_0051200b", MiddleOfTile);
-    Replace(0x004fae07, NoteEffect);
-    Replace(0x004fb842, NoteEffectAt);
+    Replace(t, "EEEffectManager::FUN_004fae07", NoteEffect);
+    Replace(t, "EEEffectManager::FUN_004fb842", NoteEffectAt);
     Replace(0x0062c7c8, MayStand);
     Replace(0x0063854f, PutInAir);
     Replace(t, "EEComplexUnit::FUN_005e9664", NoteNumber);

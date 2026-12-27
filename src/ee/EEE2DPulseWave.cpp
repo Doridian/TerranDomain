@@ -30,6 +30,10 @@ EEE2DPulseWave::EEE2DPulseWave(EEUnit *unit, EEGraphicEffect *effect)
     mWidth = 0.0f;
 }
 
+EEE2DPulseWave::EEE2DPulseWave() : EEEffect2D(DAT_008d2664, kEffectPulseWave, false)
+{
+}
+
 EEE2DPulseWave::~EEE2DPulseWave()
 {
     if (mGraphic != NULL)

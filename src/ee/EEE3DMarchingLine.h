@@ -16,6 +16,7 @@ const U32 kEffectMarchingLine = 45;                 // the mKind of these (our n
 class EEE3DMarchingLine : public EEEffect3D {
 public:
     EEE3DMarchingLine(const GE3DPoint &from, const GE3DPoint &to, EEGraphicEffect *effect);
+    EEE3DMarchingLine();                            // to be loaded
     virtual ~EEE3DMarchingLine();
     virtual S32 Slot10();
     virtual S32 Slot18() { return keseOK; }

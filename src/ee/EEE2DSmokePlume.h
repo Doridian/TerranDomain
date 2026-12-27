@@ -7,6 +7,8 @@
 #include "../common/Types.h"
 #include "EEEffect2D.h"
 
+const U32 kEffectSmokePlume = 11;                   // the mKind of these (our name)
+
 class EEE2DSmokePlume : public EEEffect2D {
 public:
     EEE2DSmokePlume(const GE3DPoint &location, EEGraphicEffect *effect, U32 kind);

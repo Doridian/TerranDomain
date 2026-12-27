@@ -122,6 +122,17 @@ EEE2DParticle *EEE2DParticle::FUN_004ddc61(const GE3DLine &path, EEGraphicEffect
     return particle;
 }
 
+EEE2DParticle *EEE2DParticle::FUN_004ddcf6()
+{
+    EEE2DParticle *particle = DAT_008d2208.New();
+
+    if (particle->GetReferenceCount() == 0)
+        particle->SetReferenceCountToOne();
+    particle->FUN_004fa116(DAT_008d2668, false);
+    particle->FUN_004dddfa();
+    return particle;
+}
+
 void EEE2DParticle::FUN_004ddd2a()
 {
     DAT_008d2208.DumpStats(false);

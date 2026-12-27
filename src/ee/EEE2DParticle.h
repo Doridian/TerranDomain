@@ -37,6 +37,7 @@ public:
     static EEE2DParticle *FUN_004ddab2(EEUnit *unit, EEGraphicEffect *effect);
     static EEE2DParticle *FUN_004ddbde(const GE3DPoint &location, EEGraphicEffect *effect);
     static EEE2DParticle *FUN_004ddc61(const GE3DLine &path, EEGraphicEffect *effect);
+    static EEE2DParticle *FUN_004ddcf6();           // one to be loaded
 
     float GetBrightness() const { return mBrightness; }             // (our name)
 

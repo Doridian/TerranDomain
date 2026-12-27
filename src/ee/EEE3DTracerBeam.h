@@ -15,6 +15,7 @@ class EEE3DTracerBeam : public EEEffect3D {
 public:
     EEE3DTracerBeam(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect, U32 kind);
     EEE3DTracerBeam(EEUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect, U32 kind);
+    EEE3DTracerBeam(U32 kind);                      // to be loaded
     virtual ~EEE3DTracerBeam();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

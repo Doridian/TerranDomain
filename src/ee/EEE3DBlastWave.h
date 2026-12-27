@@ -13,6 +13,7 @@ class EEE3DBlastWave : public EEEffect3D {
 public:
     EEE3DBlastWave(EEUnit *unit, EEGraphicEffect *effect, U32 kind);
     EEE3DBlastWave(const GE3DPoint &location, EEGraphicEffect *effect, U32 kind);
+    EEE3DBlastWave(U32 kind);                       // to be loaded
     virtual ~EEE3DBlastWave();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

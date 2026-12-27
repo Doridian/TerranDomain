@@ -28,6 +28,13 @@ EEE3DMarchingLine::EEE3DMarchingLine(const GE3DPoint &from, const GE3DPoint &to,
     mToUnit = NULL;
 }
 
+EEE3DMarchingLine::EEE3DMarchingLine() : EEEffect3D(kEffectMarchingLine)
+{
+    mFromUnit = NULL;
+    mToUnit = NULL;
+    FUN_004e9cd9();
+}
+
 EEE3DMarchingLine::~EEE3DMarchingLine()
 {
     FUN_004ea048();

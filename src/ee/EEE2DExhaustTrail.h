@@ -12,6 +12,7 @@ const U32 kEffectExhaustTrail = 3;                  // the mKind of these (our n
 class EEE2DExhaustTrail : public EEEffect2D {
 public:
     EEE2DExhaustTrail(EEUnit *unit, EEGraphicEffect *effect);
+    EEE2DExhaustTrail();                            // to be loaded
     virtual ~EEE2DExhaustTrail();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }

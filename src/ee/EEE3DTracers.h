@@ -48,6 +48,7 @@ class EEE3DShells : public EEE3DTracers {
 public:
     EEE3DShells(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect) : EEE3DTracers(unit, target, effect, kEffectShells) {}
     EEE3DShells() : EEE3DTracers(kEffectShells) {}
+    virtual ~EEE3DShells() {}
     virtual S32 Slot14();
 };
 

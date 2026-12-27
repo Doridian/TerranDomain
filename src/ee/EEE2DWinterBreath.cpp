@@ -75,6 +75,10 @@ EEE2DWinterBreath::EEE2DWinterBreath(EEUnit *unit, EEGraphicEffect *effect)
     mRoll = FUN_004f8c9c() * kTwoPi;
 }
 
+EEE2DWinterBreath::EEE2DWinterBreath() : EEEffect2D(DAT_008d2668, kEffectWinterBreath, false)
+{
+}
+
 EEE2DWinterBreath::~EEE2DWinterBreath()
 {
     if (mGraphic != NULL)

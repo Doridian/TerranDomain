@@ -76,8 +76,8 @@ DIFFTEST(GoalMarks, "EEGraphicalGoalManager::FUN_004fcdf9")
 
     t.Function(show);
     sNotes = &t;
-    Replace(0x004fb842, NoteAtPlace);
-    Replace(0x004fbc68, NoteBetween);
+    Replace(t, "EEEffectManager::FUN_004fb842", NoteAtPlace);
+    Replace(t, "EEEffectManager::FUN_004fbc68", NoteBetween);
     Replace(t, "EEGraphicEffect::FUN_00404c83", NoteRow);
     Replace(t, "EEEffectManager::FUN_004fbe3e", FindEffect);
     Replace(t, "EEEffectManager::FUN_004fbeb2", NoteEnd);

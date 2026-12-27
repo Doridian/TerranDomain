@@ -120,6 +120,10 @@ EEE2DLinearProjectile::EEE2DLinearProjectile(EEUnit *unit, const GE3DPoint &targ
     FUN_004d8e4f(start);
 }
 
+EEE2DLinearProjectile::EEE2DLinearProjectile() : EEEffect2D(DAT_008d2668, kEffectLinearProjectile, false)
+{
+}
+
 EEE2DLinearProjectile::~EEE2DLinearProjectile()
 {
     if (mGraphic != NULL)

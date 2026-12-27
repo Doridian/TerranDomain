@@ -34,6 +34,11 @@ EEE2DLightning::EEE2DLightning(const GE3DPoint &location, EEGraphicEffect *effec
     FUN_004d8e4f(location);
 }
 
+EEE2DLightning::EEE2DLightning() : EEEffect2D(DAT_008d2668, kEffectLightning, false)
+{
+    mSound = NULL;
+}
+
 EEE2DLightning::~EEE2DLightning()
 {
     FUN_004dc08d();

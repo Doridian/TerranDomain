@@ -28,6 +28,11 @@ EEE2DPlasmaPulse::EEE2DPlasmaPulse(EEUnit *unit, EEGraphicEffect *effect)
 {
 }
 
+EEE2DPlasmaPulse::EEE2DPlasmaPulse() : EEEffect2D(DAT_008d2668, kEffectPlasmaPulse, false)
+{
+    mSound = NULL;
+}
+
 EEE2DPlasmaPulse::~EEE2DPlasmaPulse()
 {
     FUN_004ded8a();

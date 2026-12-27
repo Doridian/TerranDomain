@@ -87,5 +87,6 @@
 ?size@?$vector@PAVRTSUnit@@V?$allocator@PAVRTSUnit@@@std@@@std@@QBEIXZ	00575324	the original calls a function of the vector's owner, which has size() inline
 ?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@@std@@@std@@QBEIXZ	-	inline in the original
 ?size@?$vector@VEECPAGTask@@V?$allocator@VEECPAGTask@@@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
+EEE3DVolcano|_$E*	-	what ends a static variable whose destructor is empty: a return (004f6bd2), which only atexit gets
 EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	-	inline in the original
 EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	-	inline in the original

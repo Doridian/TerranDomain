@@ -13,6 +13,7 @@ const U32 kEffectFireTrail = 14;                    // the mKind of these (our n
 class EEE2DFireTrail : public EEEffect2D {
 public:
     EEE2DFireTrail(EEUnit *unit, EEGraphicEffect *effect);
+    EEE2DFireTrail();                               // to be loaded
     virtual ~EEE2DFireTrail();
     virtual S32 Slot08() { return keseOK; }
     virtual S32 Slot10() { return keseOK; }
