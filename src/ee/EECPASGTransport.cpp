@@ -662,7 +662,7 @@ void EECPASGSeaTransport::FUN_0045bcea(EECPILocation &place)
     mFormation->FUN_0045206d();
     mFormation->mUnknown18 = false;
     for (S32 i = mFormation->FUN_0040dd91() - 1; i >= 0; i--)
-        mFormation->mUnits[i]->mUnknown6c = 2.0f;
+        mFormation->mNodes[i]->mUnknown6c = 2.0f;
     mFormation->FUN_00452c88(place, facing);
 }
 

@@ -64,6 +64,15 @@ struct NearestAreaSorter {
     U2DPoint<S32> mFrom;
 };
 
+// (our name) the docks, buildings and fish nearest to a tile first
+struct NearestDockSorter {
+    NearestDockSorter(const U2DPoint<S32> &from) : mFrom(from) {}
+    NearestDockSorter(S32 y, S32 x) { mFrom.SetXY(x, y); }
+    bool operator()(EEUnit *a, EEUnit *b) const;    // ee:0042f51a, as UnitSorter's
+
+    U2DPoint<S32> mFrom;
+};
+
 // (our name) the units nearest to a tile first
 struct NearestResourceSorter {
     NearestResourceSorter(U2DPoint<S32> from) : mFrom(from) {}
@@ -107,6 +116,15 @@ bool NearestResourceSorter::operator()(EEUnit *a, EEUnit *b)
     bool result = distance < thatDistance;
 
     return result;
+}
+bool NearestDockSorter::operator()(EEUnit *a, EEUnit *b) const
+{
+    U2DPoint<S32> first(a->mTileX, a->mTileY);
+    S32 distance = mFrom.DistanceToSquared(first);
+    U2DPoint<S32> second(b->mTileX, b->mTileY);
+    S32 thatDistance = mFrom.DistanceToSquared(second);
+
+    return distance < thatDistance;
 }
 #pragma optimize("", on)
 
@@ -801,7 +819,7 @@ EEUnit *EECPResourceManager::FUN_0048bd93(EEUnit *dock)
     U32 i;
     U32 count;
 
-    std::sort(mFish.begin(), mFish.end(), NearestUnitSorter(y, x));
+    std::sort(mFish.begin(), mFish.end(), NearestDockSorter(y, x));
     FUN_006363cd(kSetDocks, mCivilization->mPlayer->mPlayerNumber, docks);
     for (i = 0, count = mFish.size(); i < count && result == NULL; i++) {
         EEUnit *fish = mFish[i];
@@ -995,7 +1013,7 @@ EEComplexUnit *EECPResourceManager::FUN_0048c424(EEUnit *unit)
 
     FUN_006363cd(kSetDocks, mCivilization->mPlayer->mPlayerNumber, docks);
     if (docks.size() > 0) {
-        std::sort(docks.begin(), docks.end(), NearestUnitSorter(unit->FUN_00409823()));
+        std::sort(docks.begin(), docks.end(), NearestDockSorter(unit->FUN_00409823()));
         result = docks.front()->GetComplexUnit();
     }
     return result;
@@ -1011,7 +1029,7 @@ EEComplexUnit *EECPResourceManager::FUN_0048c4d0(EEUnit *unit)
     FUN_006363cd(kSetTownCenters, player, buildings);
     FUN_006363cd(kSetCapitols, player, buildings);
     if (buildings.size() > 0) {
-        std::sort(buildings.begin(), buildings.end(), NearestUnitSorter(unit->FUN_00409823()));
+        std::sort(buildings.begin(), buildings.end(), NearestDockSorter(unit->FUN_00409823()));
         result = buildings.front()->GetComplexUnit();
     }
     return result;

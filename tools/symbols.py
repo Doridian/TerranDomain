@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""config/<module>/symbols.tsv and regions.tsv: reading and checking them.
+"""config/<module>/symbols.tsv, instances.tsv and regions.tsv: reading and checking them.
 
-  tools/symbols.py --check   both well-formed, sorted, no duplicate
+instances.tsv has the same columns as symbols.tsv, for the instances of the standard
+library's templates and other helpers that were named all at once: their evidence is only
+who calls them. An address or a name is in one of the two.
+
+  tools/symbols.py --check   all well-formed, sorted, no duplicate
                              address or name, every line with evidence
                              (CI runs it; no game needed)
-  tools/symbols.py --sort    sort symbols.tsv in place (after a merge)
+  tools/symbols.py --sort    sort the two in place (after a merge)
 """
 from __future__ import annotations
 
@@ -20,6 +24,7 @@ import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SYMBOLS = modules.current().config / "symbols.tsv"
+INSTANCES = modules.current().config / "instances.tsv"
 REGIONS = modules.current().config / "regions.tsv"
 KINDS = {"func", "data", "vtable"}
 NAME = re.compile(r"^[A-Za-z_?$@][A-Za-z0-9_?$@<>:~,*&=+!()\[\]\-|/ ]*$")
@@ -33,6 +38,7 @@ class Symbol(NamedTuple):
     name: str
     evidence: str
     line: int
+    file: str = "symbols.tsv"
 
 
 class Region(NamedTuple):
@@ -54,16 +60,17 @@ def _rows(path: Path) -> Iterator[tuple[int, list[str]]]:
 
 def load(errors: list[str] | None = None) -> list[Symbol]:
     out: list[Symbol] = []
-    for i, cols in _rows(SYMBOLS):
-        if len(cols) != 4:
-            (errors if errors is not None else []).append(f"symbols.tsv:{i}: want 4 tab-separated columns")
-            continue
-        try:
-            a = int(cols[0], 16)
-        except ValueError:
-            (errors if errors is not None else []).append(f"symbols.tsv:{i}: bad address {cols[0]!r}")
-            continue
-        out.append(Symbol(a, cols[1], cols[2], cols[3], i))
+    for path in (SYMBOLS, INSTANCES):
+        for i, cols in _rows(path):
+            if len(cols) != 4:
+                (errors if errors is not None else []).append(f"{path.name}:{i}: want 4 tab-separated columns")
+                continue
+            try:
+                a = int(cols[0], 16)
+            except ValueError:
+                (errors if errors is not None else []).append(f"{path.name}:{i}: bad address {cols[0]!r}")
+                continue
+            out.append(Symbol(a, cols[1], cols[2], cols[3], i, path.name))
     return out
 
 
@@ -87,11 +94,14 @@ def region_of(regions: list[Region], addr: int) -> str:
 def check(fatal: bool = False) -> bool:
     err: list[str] = []
     syms = load(err)
-    seen_a: dict[int, int] = {}
-    seen_n: dict[str, int] = {}
+    seen_a: dict[int, str] = {}
+    seen_n: dict[str, str] = {}
     prev = -1
+    file = ""
     for s in syms:
-        where = f"symbols.tsv:{s.line}"
+        where = f"{s.file}:{s.line}"
+        if s.file != file:
+            file, prev = s.file, -1
         if s.kind not in KINDS:
             err.append(f"{where}: kind {s.kind!r} not one of {sorted(KINDS)}")
         if not NAME.match(s.name):
@@ -107,11 +117,11 @@ def check(fatal: bool = False) -> bool:
         if not lo <= s.address < hi:
             err.append(f"{where}: {s.address:08x} outside {'.text' if s.kind == 'func' else 'the image'}")
         if s.address in seen_a:
-            err.append(f"{where}: {s.address:08x} also on line {seen_a[s.address]}")
+            err.append(f"{where}: {s.address:08x} also at {seen_a[s.address]}")
         if s.name in seen_n:
-            err.append(f"{where}: {s.name} also on line {seen_n[s.name]}")
-        seen_a[s.address] = s.line
-        seen_n[s.name] = s.line
+            err.append(f"{where}: {s.name} also at {seen_n[s.name]}")
+        seen_a[s.address] = where
+        seen_n[s.name] = where
     regs = load_regions(err)
     if regs:
         if regs[0].start != TEXT[0] or regs[-1].end != TEXT[1]:
@@ -130,11 +140,14 @@ def check(fatal: bool = False) -> bool:
 
 
 def sort() -> None:
-    lines = SYMBOLS.read_text().splitlines()
-    head = [l for l in lines if l.startswith("#") or not l.strip()]
-    body = [l for l in lines if l.strip() and not l.startswith("#")]
-    body.sort(key=lambda l: int(l.split("\t")[0], 16))
-    SYMBOLS.write_text("\n".join(head + body) + "\n")
+    for path in (SYMBOLS, INSTANCES):
+        if not path.exists():
+            continue
+        lines = path.read_text().splitlines()
+        head = [l for l in lines if l.startswith("#") or not l.strip()]
+        body = [l for l in lines if l.strip() and not l.startswith("#")]
+        body.sort(key=lambda l: int(l.split("\t")[0], 16))
+        path.write_text("\n".join(head + body) + "\n")
 
 
 if __name__ == "__main__":

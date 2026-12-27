@@ -30,7 +30,7 @@ template <class T, class Allocator = allocator<T> >
 class deque {
 public:
     typedef size_t size_type;
-    enum { kPerBlock = 4096 / sizeof(T), kMapStep = 1 };
+    enum { kPerBlock = 4096 / sizeof(T), kMapStep = 1, kLeastBlocks = 8 };
 
     class iterator : public DequeIteratorOf<T> {
     public:
@@ -51,6 +51,7 @@ public:
         iterator operator+(ptrdiff_t count) const { iterator moved = *this; return moved += count; }
         iterator &operator-=(ptrdiff_t count) { mOffset -= count; return *this; }
         iterator operator-(ptrdiff_t count) const { iterator moved = *this; return moved -= count; }
+        T &operator[](ptrdiff_t count) const { return *(*this + count); }
         ptrdiff_t operator-(const iterator &other) const { return (ptrdiff_t)(mOffset - other.mOffset); }
         bool operator<(const iterator &other) const { return (ptrdiff_t)mOffset < (ptrdiff_t)other.mOffset; }
         bool operator<=(const iterator &other) const { return !(other < *this); }
@@ -131,10 +132,11 @@ public:
         }
     }
 
-    // out of line in the original, defined where they're needed
+    // out of line in the original, too: see below
     void resize(size_type size) { resize(size, T()); }
     void resize(size_type size, T value);
     iterator insert(iterator where, const T &value);
+    void insert(iterator where, size_type count, const T &value);
     void insert(iterator where, iterator first, iterator last) { Insert(where, first, last, IteratorTag()); }
     iterator erase(iterator where) { return erase(where, where + 1); }
     iterator erase(iterator first, iterator last)
@@ -158,6 +160,18 @@ private:
     struct IteratorTag {};
 
     static void Destroy(T *value) { value->~T(); }
+    static T **NewMap(size_type count) { return (T **)operator new(count * sizeof(T *)); }
+    static T **CopyMap(T **first, T **last, T **to)
+    {
+        for (; first != last; ++to, ++first)
+            *to = *first;
+        return to;
+    }
+    static void ClearMap(T **first, size_type count)
+    {
+        for (; 0 < count; --count, ++first)
+            *first = 0;
+    }
     void Tidy()
     {
         while (!empty())
@@ -167,6 +181,13 @@ private:
     void Insert(iterator where, iterator first, iterator last, IteratorTag);
     void Free();
     void GrowMap(size_type blocks);
+    void Xlen() const;                          // throws: too long
+    static size_type max_size()
+    {
+        size_type count = (size_type)-1 / sizeof(T);
+
+        return 0 < count ? count : 1;
+    }
 
     Allocator mAllocator;
     T **mMap;
@@ -174,6 +195,167 @@ private:
     size_type mOffset;
     size_type mSize;
 };
+
+template <class T, class Allocator>
+void deque<T, Allocator>::resize(size_type size, T value)
+{
+    if (this->size() < size)
+        insert(end(), size - this->size(), value);
+    else if (size < this->size())
+        erase(begin() + size, end());
+}
+
+template <class T, class Allocator>
+deque<T, Allocator>::iterator deque<T, Allocator>::insert(iterator where, const T &value)
+{
+    if (where == begin()) {
+        push_front(value);
+        return begin();
+    } else if (where == end()) {
+        push_back(value);
+        return end() - 1;
+    } else {
+        iterator at;
+        size_type before = where - begin();
+        T copied = value;
+        if (before < size() / 2) {
+            push_front(front());
+            at = begin() + before;
+            copy(begin() + 2, at + 1, begin() + 1);
+        } else {
+            push_back(back());
+            at = begin() + before;
+            copy_backward(at, end() - 2, end() - 1);
+        }
+        *at = copied;
+        return at;
+    }
+}
+
+// The shorter side is moved. What sticks out over the old begin or end is pushed there
+template <class T, class Allocator>
+void deque<T, Allocator>::insert(iterator where, size_type count, const T &value)
+{
+    size_type i;
+    size_type before = where - begin();
+    size_type after = mSize - before;
+    iterator at;
+
+    if (before < after) {
+        if (before < count) {
+            for (i = count - before; 0 < i; --i)
+                push_front(value);
+            for (i = before; 0 < i; --i)
+                push_front(begin()[count - 1]);
+            at = begin() + count;
+            fill(at, at + before, value);
+        } else {
+            for (i = count; 0 < i; --i)
+                push_front(begin()[count - 1]);
+            at = begin() + count;
+            T copied = value;
+            copy(at + count, at + before, at);
+            fill(begin() + before, at + before, copied);
+        }
+    } else {
+        if (after < count) {
+            for (i = count - after; 0 < i; --i)
+                push_back(value);
+            for (i = 0; i < after; ++i)
+                push_back(begin()[before + i]);
+            at = begin() + before;
+            fill(at, at + after, value);
+        } else {
+            for (i = 0; i < count; ++i)
+                push_back(begin()[before + after - count + i]);
+            at = begin() + before;
+            T copied = value;
+            copy_backward(at, at + after - count, at + after);
+            fill(at, at + count, copied);
+        }
+    }
+}
+
+template <class T, class Allocator>
+void deque<T, Allocator>::Insert(iterator where, iterator first, iterator last, IteratorTag)
+{
+    size_type i;
+    size_type before = where - begin();
+    size_type after = mSize - before;
+    size_type count = last - first;
+
+    if (before < after) {
+        if (before < count) {
+            iterator middle = first + (count - before);
+            iterator next = middle;
+            while (first != next)
+                push_front(*--next);
+            for (i = before; 0 < i; --i)
+                push_front(begin()[count - 1]);
+            copy(middle, last, begin() + count);
+        } else {
+            for (i = count; 0 < i; --i)
+                push_front(begin()[count - 1]);
+            iterator from = begin() + count;
+            copy(from + count, from + before, from);
+            copy(first, last, begin() + before);
+        }
+    } else {
+        if (after < count) {
+            iterator middle = first + after;
+            iterator next = middle;
+            for (; next != last; ++next)
+                push_back(*next);
+            for (i = 0; i < after; ++i)
+                push_back(begin()[before + i]);
+            copy(first, middle, begin() + before);
+        } else {
+            for (i = 0; i < count; ++i)
+                push_back(begin()[before + after - count + i]);
+            iterator from = begin() + before;
+            copy_backward(from, from + after - count, from + after);
+            copy(first, last, from);
+        }
+    }
+}
+
+template <class T, class Allocator>
+void deque<T, Allocator>::Free()
+{
+    for (size_type i = mMapSize; 0 < i;)
+        operator delete(mMap[--i]);
+    operator delete(mMap);
+    mMapSize = 0;
+    mMap = 0;
+}
+
+// More pointers after those that are in use. The old map isn't freed
+template <class T, class Allocator>
+void deque<T, Allocator>::GrowMap(size_type blocks)
+{
+    if (max_size() / kPerBlock - mMapSize < blocks)
+        Xlen();
+    size_type more = mMapSize / 2;
+    if (more < kLeastBlocks)
+        more = kLeastBlocks;
+    if (blocks < more && mMapSize <= max_size() / kPerBlock - more)
+        blocks = more;
+    size_type first = mOffset / kPerBlock;
+    T **map = NewMap(mMapSize + blocks);
+    T **next = map + first;
+    next = CopyMap(mMap + first, mMap + mMapSize, next);
+    if (first <= blocks) {
+        next = CopyMap(mMap, mMap + first, next);
+        ClearMap(next, blocks - first);
+        ClearMap(map, first);
+    } else {
+        CopyMap(mMap, mMap + blocks, next);
+        next = CopyMap(mMap + blocks, mMap + first, map);
+        ClearMap(next, blocks);
+    }
+    mMap = map;
+    mMapSize += blocks;
+}
 
 }
 

@@ -24,6 +24,11 @@ static bool DAT_009416c8;               // whether an effect's reach is shown
 const float kHurt = 0.1f;               // a share of the hit points
 const U32 kUnitClass66 = 66;            // the wonder whose reach isn't shown
 
+bool EESGUnitSorter::operator()(EEComplexUnit *const &left, EEComplexUnit *const &right) const
+{
+    return FUN_005f91bc(left, right);
+}
+
 bool EESGUnitSorter::FUN_005f91bc(EEComplexUnit *const &left, EEComplexUnit *const &right) const
 {
     EEUnitClass *leftClass = left->mClass;

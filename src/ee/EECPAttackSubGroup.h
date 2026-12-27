@@ -272,6 +272,7 @@ public:
     // (our name) a part of its way: a subsector
     struct WayPart {
         WayPart() : mKind(0) {}
+        WayPart &operator=(const WayPart &other);
 
         U2DPoint<S32> mTile;            // its middle
         S32 mKind;

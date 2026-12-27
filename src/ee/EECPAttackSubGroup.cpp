@@ -2531,3 +2531,10 @@ void EECPAttackSubGroup::FUN_0045f70e(U32 time)
 {
     mUnknown1b0 = gPhysicsThread->FUN_005531c2(3000, 22000) + time;
 }
+
+EECPAttackSubGroup::WayPart &EECPAttackSubGroup::WayPart::operator=(const WayPart &other)
+{
+    mTile = other.mTile;
+    mKind = other.mKind;
+    return *this;
+}

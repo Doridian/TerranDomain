@@ -198,6 +198,13 @@ Such a row takes the address away from what the tests learn by themselves. A `ve
 pointer is folded with those for all others, and a row that names one leaves the rest without an
 original ("nobody has written this yet"). Name all of our instances in it, or none.
 
+`make instances` (after a whole `make match`; `WRITE=1` writes) names what is found this way, with all of our types,
+in `config/<module>/instances.tsv`, which every tool reads with `symbols.tsv`. Match again after it: a name can show that a
+caller has the wrong instance. `sort`'s parts for the docks called another comparator than ours, and
+nothing had said so. `GUESSED=1` adds what is paired by likeness
+only; a few of these are wrong, and the next `make match` says which. A new file that uses a vector of pointers has its
+types added to the rows that are there.
+
 The plug-ins' `vector` members can't match: their compiler, 8799, makes an iterator right where
 it's passed, 8168 copies it there. `make audit-check` (part of `make typecheck`) is the self-test.
 

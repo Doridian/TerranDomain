@@ -51,6 +51,13 @@ inline void Distance(It first, It last, Size &count)
     Distance(first, last, count, IteratorCategory(first));
 }
 
+template <class It, class T>
+inline void fill(It first, It last, const T &value)
+{
+    for (; first != last; ++first)
+        *first = value;
+}
+
 template <class In, class Out>
 inline Out copy_backward(In first, In last, Out to)
 {

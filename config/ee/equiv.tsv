@@ -140,6 +140,13 @@
 0045082a	EECPASGSea::FUN_0045bfc9	tested	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00450ad1	EECPASGSubmarine::Slot158	emulated	inlining: 1 small function is inline in the original, called in ours; registers, stack slots and the order of instructions
 00450c2a	EECPASGTransport::FUN_00450c2a	emulated	registers and stack slots; the same calls
+00451db0	EECPAttackFormation::FUN_00451db0	emulated	stack slots: the unit and the iterator of the shooters for each other; with it a register for the index of two of the pairs
+0045227d	EECPAttackFormation::FUN_0045227d	emulated	the order of a push of 1 and the negation of the random number in the last call
+004524d5	EECPAttackFormation::FUN_004524d5	emulated	inlining: the original calls the constructor of tree_base (00506766) for the map, ours has it inline
+0045257a	EECPAttackFormation::FUN_0045257a	emulated	inlining: the original calls size() for the test of the outer loop, ours has it inline; the largest size is stored again when it stays the same; registers with it
+004527fa	EECPAttackFormation::FUN_004527fa	emulated	inlining: the original calls the constructor of tree_base (00506766) for the map, ours has it inline
+00457d0a	std::deque<EECPAGOrder, std::allocator<EECPAGOrder> >::insert	emulated	inlining: which two of the three loops over begin()[] call the iterator's operator+
+0045fb77	std::deque<EECPAttackSubGroup::WayPart, std::allocator<EECPAttackSubGroup::WayPart> >::insert	emulated	registers: the 0 of the iterator is kept in edx in the original, in eax in ours, and what is pushed for the copies with it
 00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit(EEComplexUnit *, EECPAttackSubGroup *)	tested	inlining: the original calls tree_base's constructor (00506766), the map's Init and the vector's Buy, ours has the first inline
 00461854	EECPAttackSubGroupUnit::FUN_00461854	emulated	stack slots: the value is kept in the parameter's in the original; registers, block order; FPU sums rounded at the same places
 00461ec5	EECPAttackSubGroupUnit::FUN_00461ec5	emulated	registers: the group's vector's place is got before the unit's
@@ -446,6 +453,7 @@
 005dd463	EEActiveGroup::FUN_005dd463	tested	inlining: the original calls vector's begin() and vector_iterator's operator+ for the second queue of an order to explore, heal or patrol, and the getter of who is healed, ours has some of them inline
 005de859	EEActiveGroup::FUN_005de859	emulated	the constant 0.5 is loaded once for two additions in the original, twice in ours
 005df185	EEActiveGroup::FUN_005df185	tested	stack slots: the two copies of the radius are in each other's place
+005df61b	std::deque<unsigned long, std::allocator<unsigned long> >::insert	emulated	inlining: the last of the four fills is inline in the original, called in ours; registers with it
 005dffe3	U2DPoint<float>::FUN_005dffe3	emulated	the two vectors are cleared in the other order, though they have the same places on the stack
 005d73f9	EEUIESIEOpen::ProcessEvent	emulated	strcmp's first argument is pushed from memory in the original, ours goes through eax; otherwise the same instructions
 005c9383	EEUIELEOpenLoadSavedGame::ProcessEvent	emulated	stack slots: the three events share the path's place in the original, form's in ours; otherwise the same instructions

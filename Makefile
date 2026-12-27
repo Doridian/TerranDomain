@@ -6,7 +6,7 @@ MOD ?= ee
 export TD_MODULE := $(MOD)
 MODULES := ee lle dx7 dx7tnl rmap tcp mss
 
-.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match jumps jumps-check difftest emutest libs-check dat-check typecheck audit-check objects objects-check sst-check cem-check scn-check tai-check
+.PHONY: all setup import check guard selftest analyze analyze-all map regions-check symbols-check export-names exports compare classes classes-check ssa-check ssa-extract match instances jumps jumps-check difftest emutest libs-check dat-check typecheck audit-check objects objects-check sst-check cem-check scn-check tai-check
 
 all: check
 
@@ -97,6 +97,11 @@ jumps:
 	$(PY) tools/jumps.py $(NAME) $(if $(V),-v)
 jumps-check:
 	$(PY) tools/jumps.py --check
+
+# after make match: names for the original's copies of the templates' instances and helpers that our functions call,
+# into config/<module>/instances.tsv (WRITE=1; GUESSED=1: also what is only paired by likeness)
+instances:
+	$(PY) tools/instances.py $(if $(WRITE),--write) $(if $(GUESSED),--guessed)
 
 # our functions run against the original's with the same inputs (tests/, docs/DECOMPILING.md); PROVE=1 changes
 # our code to see that the tests notice (NAME="UMArcCos" for some functions, V=1 to list what lives)

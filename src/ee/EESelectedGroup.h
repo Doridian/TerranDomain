@@ -11,7 +11,7 @@ class EESGUnitSorter {
 public:
     virtual ~EESGUnitSorter() {}
 
-    bool operator()(EEComplexUnit *const &left, EEComplexUnit *const &right) const { return FUN_005f91bc(left, right); }
+    bool operator()(EEComplexUnit *const &left, EEComplexUnit *const &right) const;
     bool FUN_005f91bc(EEComplexUnit *const &left, EEComplexUnit *const &right) const;
 };
 

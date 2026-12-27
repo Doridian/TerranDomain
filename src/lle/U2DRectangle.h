@@ -36,6 +36,8 @@ public:
     void SetBottom(T bottom) { mBottom = bottom; }
     void SetTopLeft(const U2DPoint<T> &point) { mTop = point.GetY(); mLeft = point.GetX(); }
     void SetBottomRight(const U2DPoint<T> &point) { mBottom = point.GetY(); mRight = point.GetX(); }
+    void SetTopLeft(T top, T left) { mTop = top; mLeft = left; }
+    void SetBottomRight(T bottom, T right) { mBottom = bottom; mRight = right; }
     void Clear() { mTop = 0; mLeft = 0; mBottom = 0; mRight = 0; }
     void Extend(const U2DPoint<T> &point);
 

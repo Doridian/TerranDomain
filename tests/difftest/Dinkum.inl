@@ -538,16 +538,6 @@ tree<K, V, Compare, Allocator>::iterator tree<K, V, Compare, Allocator>::erase(i
 // --- deque
 
 template <class T, class Allocator>
-void deque<T, Allocator>::Free()
-{
-    for (size_type i = 0; i < mMapSize; i++)
-        operator delete(mMap[i]);
-    operator delete(mMap);
-    mMap = 0;
-    mMapSize = 0;
-}
-
-template <class T, class Allocator>
 deque<T, Allocator>::deque(const deque<T, Allocator> &other)
     : mAllocator(other.mAllocator), mMap(0), mMapSize(0), mOffset(0), mSize(0)
 {
@@ -565,28 +555,6 @@ deque<T, Allocator> &deque<T, Allocator>::operator=(const deque<T, Allocator> &o
             push_back(*at);
     }
     return *this;
-}
-
-// room for more blocks: those from the first one on move behind the others
-template <class T, class Allocator>
-void deque<T, Allocator>::GrowMap(size_type blocks)
-{
-    size_type first = mOffset / kPerBlock;
-    if (blocks < mMapSize / 2 && mMapSize < 0x10000000)
-        blocks = mMapSize / 2;
-    if (mMapSize == 0 && blocks < 8)
-        blocks = 8;
-    T **map = (T **)operator new((mMapSize + blocks) * sizeof(T *));
-    size_type i;
-    for (i = 0; i < mMapSize + blocks; i++)
-        map[i] = 0;
-    for (i = first; i < mMapSize; i++)
-        map[i] = mMap[i];
-    for (i = 0; i < first; i++)
-        map[(mMapSize + i) % (mMapSize + blocks)] = mMap[i];
-    operator delete(mMap);
-    mMap = map;
-    mMapSize += blocks;
 }
 
 #undef KEY
