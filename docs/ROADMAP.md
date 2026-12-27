@@ -67,7 +67,7 @@ the RTS engine, the game.
       docs/ENGINE.md, not written.
 - [x] `lle`, its own code (docs/ENGINE.md); what is left there are its containers'
       members, libraries and what the compiler makes.
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 52 % by size on 2026-12-26.
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 57 % by size on 2026-12-26.
       - Done, or nearly: the rule tables, units with their goals, states,
         actions, orders and movement, players, the world, formations, ghosts,
         technologies, scenarios with their conditions and effects, the main
