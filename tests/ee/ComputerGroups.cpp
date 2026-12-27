@@ -1192,7 +1192,7 @@ DIFFTEST(ComputerShipsStuck, "EECPASGSeaTransport::FUN_004500dc")
     t.Function(is);
     ReplaceGame(t);
     PrepareTransports(t);
-    Replace(0x62c7c8, (void *)CanStand);
+    Replace(t, "FUN_0062c7c8", (void *)CanStand);
     TakeVirtuals(sFloatingTable, 0x8270f8);
     while (t.Case(80000)) {
         MakeSides(t);

@@ -265,6 +265,7 @@ void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, floa
         *pan = 0.0f;
         *loudness = 0.0f;
     }
+}
 
 // By how much ground it takes; an airport has its own
 EEGraphicObject *FUN_0062c5c3(EEPlayer *player, EEUnitClass *unitClass)

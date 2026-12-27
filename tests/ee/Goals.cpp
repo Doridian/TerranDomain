@@ -464,7 +464,7 @@ DIFFTEST(GatherWaitingArea, "EEUGGather::FUN_0060fe7e")
     Replace(t, "EEAIContinentManager::FUN_00425fd4", RegionOf);
     Replace(t, "EEAIPathSubSector::FUN_0041e7c3", IsNeighbour);
     Replace(t, "EEUnitClass::FUN_0061e60c", WhereItCanGo);
-    Replace(0x0062bfca, CanStand);
+    Replace(t, "FUN_0062bfca", CanStand);
     while (t.Case(10000)) {
         MakeGather(t);
         S32 i;
@@ -527,7 +527,7 @@ DIFFTEST(GatherToResource, "EEUGGather::FUN_006106f9")
     static EEAIForest *areas[3];
     t.Function(go);
     ReplaceOrders(t);
-    Replace(0x0063286b, IsReachable);
+    Replace(t, "FUN_0063286b", IsReachable);
     Replace(t, "EEAIContinentManager::FUN_00425cc3", AreaOf);
     Replace(t, "U2DPoint<long>::FUN_004ea51e", Line);
     Replace(t, "EEUnit::FUN_00616255", CanGather);
@@ -734,7 +734,7 @@ DIFFTEST(GatherTriggers, "EEUGGather::FUN_0062871e")
         Replace(t, sAsks[i], YesOrNo);
     Replace(t, "EEUGGather::FUN_00610e56", HasRoom);
     Replace(t, "EEUnitGoal::FUN_0062871e", HasRoom);
-    Replace(0x00637f5a, IsWallBetween);
+    Replace(t, "FUN_00637f5a", IsWallBetween);
     Replace(t, "EEAIContinentManager::FUN_00412f4c", AreaNumber);
     Replace(t, "EEUCBasicCitizen::FUN_005ffe43", CanReach);
     Replace(t, "FUN_00635924", PathCost);

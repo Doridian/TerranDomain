@@ -213,7 +213,7 @@ static void ReplaceOthers(Test &t)
     Replace(t, "EEMap::FUN_0051200b", MiddleOfTile);
     Replace(t, "EEEffectManager::FUN_004fae07", NoteEffect);
     Replace(t, "EEEffectManager::FUN_004fb842", NoteEffectAt);
-    Replace(0x0062c7c8, MayStand);
+    Replace(t, "FUN_0062c7c8", MayStand);
     Replace(t, "FUN_0063854f", PutInAir);
     Replace(t, "EEComplexUnit::FUN_005e9664", NoteNumber);
     Replace(t, "EEComplexUnit::FUN_005efcf0", NoteNumber);

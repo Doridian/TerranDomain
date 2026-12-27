@@ -594,9 +594,9 @@ DIFFTEST(ClassGoesRound, "EEUnitClass::FUN_006225e7")
     Replace(t, "EEComplexUnit::FUN_005efcf0", NoteState);
     Replace(t, "EEComplexUnit::FUN_0054a55b", NoteVelocity);
     Replace(t, "EEComplexUnit::FUN_0060a86b", HowFarSquared);
-    Replace(0x630013, NearerTarget);
+    Replace(t, "FUN_00630013", NearerTarget);
     Replace(t, "FUN_00633541", HowFar);
-    Replace(0x62c7c8, CanStand);
+    Replace(t, "FUN_0062c7c8", CanStand);
     Replace(t, "FUN_00637c09", IsBlocked);
     Replace(t, "FUN_0063305a", TilesOf);
     Replace(t, "FUN_0063379d", TilesBetween);

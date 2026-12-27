@@ -480,7 +480,6 @@
 0053a26b	UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
 0053a2f2	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
 0053a379	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements. tools/jumps.py: the same at every jump, both ways. It writes a pool's numbers to a log; no recording runs it
-0053c193	FUN_0053c193	tested	which values stay on the floating point stack, and which locals registers
 0053d352	EEPCalamityHelper::Save	tested	a loop whose test is at its start in the original and at its end in ours
 005432d3	EEAirTrafficControl::FUN_005432d3	emulated	registers: the address of an airport's takeoffs is added up in one lea in ours, in an add and a lea in the original; everything else is the same
 00543472	EEAirTrafficControl::FUN_00543472	emulated	registers: this is in ebx in ours, in edx and on the stack in the original, which has the deque of the last iterator in ebx; stack slots with it
@@ -843,7 +842,6 @@
 0062e73b	FUN_0062e73b	tested	an access to the walls is a call in the original, inline in ours; its floats are loaded once
 0062ea64	Class_0062ea64::Class_0062ea64	tested	order: y is stored one instruction later
 0062ebee	FUN_0062ebee	emulated	the operands of a multiplication are the other way round, and the table of the influence is loaded an instruction later
-0062ecd1	FUN_0062ecd1	tested	which values stay on the floating point stack, and which locals registers
 0062ef8a	FUN_0062ef8a	tested	only a register: the technology's number is loaded before it's pushed
 0062f192	FUN_0062f192	emulated	the order of two registers in an address
 0062f4d3	FUN_0062f4d3	emulated	EEGameVariant::Get is inline in the original; registers; what follows the sums of the two kinds of storage is once in the original, twice in ours

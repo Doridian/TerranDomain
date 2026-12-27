@@ -610,7 +610,7 @@ DIFFTEST(ComplexUnitMakesWay, "EEComplexUnit::FUN_005ed8c3")
     Replace(t, "EEComplexUnit::FUN_005efcf0", NoteState);
     Replace(t, "EEUGGather::FUN_0060fe7e", FindsPlace);
     Replace(t, "EEUnitClass::FUN_0061ad41", NoteClassState);
-    Replace(0x0062c7c8, CanStandOn);
+    Replace(t, "FUN_0062c7c8", CanStandOn);
     while (t.Case(20000)) {
         MakeWorld(t);
         EEComplexUnit *unit = MakeUnit(t);
@@ -657,7 +657,7 @@ DIFFTEST(ComplexUnitAttacker, "EEComplexUnit::FUN_005f1214")
     t.Function(attacker);
     sTest = &t;
     Replace(t, "EEComplexUnit::FUN_005f0ce8", IsInRange);
-    Replace(0x00637f5a, IsWallBetween);
+    Replace(t, "FUN_00637f5a", IsWallBetween);
     while (t.Case(20000)) {
         MakeWorld(t);
         MakeOthers();
