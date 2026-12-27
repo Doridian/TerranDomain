@@ -622,6 +622,113 @@ scenario editor's.
 
 None of them times attacks or reads numbers from text.
 
+## The start, and what runs beside it
+
+`src/ee/EmpireEarth.cpp`, `EmpireEarthParts.cpp` (one file in the original, whose
+name an assert gives), `CommandLine.cpp`, `Class_0052aa81.cpp` (the settings),
+`EEMusicManager.cpp` and `EEVideoModes.cpp`. From `WinMain` on, the original's file is
+compiled without global optimisation, the copies of templates included that it makes.
+
+### From WinMain to the menu
+
+All on the main thread, unless it says otherwise:
+
+1. The object of the loading window, the mutex that keeps a second copy away, a hook
+   on the thread's window messages that swallows `WM_SETCURSOR`, COM, and the FPU at 53 bits.
+2. The command line is taken to pieces (`00522c91`), and nothing is done with them.
+3. `lle`: errors, files, the recording. `Language.dll`. The settings (`00534a18`),
+   the paths and archives (`00534f42`).
+4. A thread of its own shows the loading window. The start waits for the window by asking
+   every millisecond.
+5. `005360ca` makes the parts in this order: plug-ins, scheduler, timer, window,
+   graphics, input, sound, network and the checksum, the tables of the database, the
+   interface, `EEUserInterface`. After each it sets the FPU's precision and rounding again,
+   as drivers change them.
+6. With the network, `00537fe5` makes the checksum that the players of a game compare: of
+   the DLLs, of the loose `dat`, `tai` and `cem` files, and of the archives' time stamps.
+   Its last 13 bits end the version's number.
+7. The loading window's thread ends (waited for without a limit), and the films play,
+   `00538867`. Escape, space or a mouse button ends one.
+8. `005386dd` starts the threads (below), `00522a36` does what the command line says,
+   or shows the menu, and the main loop runs (`006603c4`, "From the mouse to an order").
+
+The command line's switches are in [RUNNING.md](RUNNING.md). `loadgame` (`00521f94`) hosts the
+saved game as if it was a new one. The two for games with others make the client and press
+the menu's button for them, then post an `EEAJoinOrHostAGame`.
+
+All of it runs through the hook, `WinMain` too: the DLL is there before the executable's first
+instruction. Only the constructors of globals don't (`HOOK.md`). Nothing here touches what
+SecuROM left in the executable.
+
+### The threads, and who waits for whom
+
+| thread | made by | what it waits for |
+| --- | --- | --- |
+| main | Windows | messages; every wait below, unless it says otherwise |
+| loading window | `WinMain` | its messages, until the start posts its end |
+| music | `005386dd`, first | five events (end, pause, new mood, start, stop) or its next piece: 10 minutes at first, then 5 to 7 minutes at random |
+| mouse pointer | `005386dd` | `GRAPHICS.md` |
+| graphics | `005386dd` | `GRAPHICS.md` |
+| preloading | `005386dd` | nothing: it asks for work every millisecond |
+| physics | `005386dd`, last | `SIMULATION.md` |
+| network's | `lle` | `NETWORK.md` |
+
+- **Making one**: each constructor waits, without a limit, for an event that its thread
+  sets as it begins.
+- **After the main loop** (`00535fcc`): the main thread has the graphics pause and the physics
+  stop, and asks for both in a loop with `Sleep`; then it takes the world's lock for
+  writing and empties the world.
+- **The end of the program** (`00539185`): stops the physics, deletes the
+  communications, hides the pointer and pauses the graphics, each by asking in a loop. Then it tells each
+  thread to end and waits for it: physics, preloading, graphics, pointer, then
+  the music, then the interface goes. The music's thread may be fading out then, for up to 3 seconds,
+  and the main thread waits for that.
+- **Between them** there are the world's lock (one writes, many read) and the
+  options' lock (`EEGameOptions::mLock`). The physics write and the graphics read.
+- **Priorities**: all at normal, 0, as far as the start gives them.
+
+**The music** (`EEMusicManager`) knows four things: which pieces there are (`dbmusic`), how
+heated it is, the volume, and the time of the next piece. It fades on its own thread, in
+steps of 100 ms. The mood rises at once and falls only after 5 seconds.
+
+### What a port has to do about it
+
+- **Windows' part** (hook, mutex, COM, the window's class, `Language.dll`) isn't needed with
+  SDL3. The pointer is hidden with SDL's call, the texts come from the resource file's
+  own reader.
+- **The FPU's settings** have no counterpart in SSE. What the 53 and 24 bits mean for the same
+  game on two machines is in [SIMULATION.md](SIMULATION.md).
+- **The order at the start and end stays.** The tables need the archives, the interface needs
+  graphics and tables, and the physics need all of it.
+- **A thread that is asked every millisecond** becomes a condition variable: loading window,
+  pause of the graphics, stop of the physics, preloading.
+- **The loading window** needs no thread: SDL wants windows and events on the main thread. The
+  start draws one frame of it between two parts.
+- **In a browser** the main thread may not block: no wait without a limit, no loop with
+  `Sleep`, no film that plays to its end in one call. So the start becomes a list of steps,
+  one for each part, of which every turn of the browser does some; the end of a
+  game and of the program likewise, as "asked to stop", "has stopped", "gone". The films are a
+  state of the main loop. Physics and graphics could be called from the same turn, physics
+  first: they already hand over through one lock and know no other order.
+- **The music's fades** become a volume that the mixer moves, not a loop on a thread. Then ending
+  the program needn't wait for one.
+- **The settings** are written by one place only, to a file. In our code, `Class_0052aa81`
+  holds them as fields, but many files still use the same memory as globals
+  (`DAT_009193xx` and `DAT_009194xx` in `EmpireEarth.h`). A port has to join them first.
+
+**The user's locale mustn't matter.** On the way to the menu the original reads no decimals:
+the settings are whole numbers and strings (volumes are percents), and
+the archives' stamps and the numbers among the language's strings are whole. The locale is set by the interface
+(`00660446`). [BUGS.md](BUGS.md) has every place that reads a decimal from text, and what that did
+to random maps. A port therefore:
+
+- never calls `setlocale`, nor any function that looks at the locale for data. SDL and other
+  libraries may call it, so what reads or writes a decimal must be our own code, or
+  `std::from_chars` and `std::to_chars`;
+- formats numbers and dates for the player in one place that nothing reads back from;
+- runs the tests of the readers once with a locale that has a comma, and compares the state of
+  a recorded game (`make replay`) under it.
+
 ## From the mouse to an order
 
 The user interface is the game's first thread, `EEUserInterface`

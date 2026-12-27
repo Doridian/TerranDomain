@@ -10,6 +10,7 @@
 ??0?$vector@*@std@@QAE@ABV?$allocator@*@1@@Z	-	inline in the original, which calls Buy
 ??0?$vector@*@std@@QAE@ABV?$allocator@*@1@@Z	005627d7	the original's takes no allocator: the byte it stores is as unset as the one that ours copies
 ??0?$vector@PAUModelPoint_004d4d8e@@V?$allocator@PAUModelPoint_004d4d8e@@@std@@@std@@QAE@ABV?$allocator@PAUModelPoint_004d4d8e@@@1@@Z	004d3810	inline in the original, which calls Buy; what is at this address is another class's, a tree's
+??0?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@std@@QAE@ABV01@@Z	0053a052	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	-	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
 ??0EECPUnitRequirement@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
 ??0EEGraphicalGoal@@QAE@ABV0@@Z	-	the original calls it from the vector's Copy, ours from the vector's constructor that has Copy inline
@@ -32,12 +33,8 @@
 ?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1e2a	the units are pushed from registers in the original, from memory in ours
 ?AdjustHeap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@HHUIndexedPoint@?$U2DGrahamsAlgorithm@J@@UIsBefore@4@@Z	00419380	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
 ?AdjustHeap@std@@YAXViterator@?$deque@PAVUWideString@@V?$allocator@PAVUWideString@@@std@@@1@HHPAVUWideString@@UEENameLess@@@Z	004028dd	the order in which two iterators are made
-?Destroy@?$USingleton@VEECalamityManager@@@@SAXXZ	00539790	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?DumpStats@?$UMemoryPool@*@@QAEX_N@Z	0053a15d	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?DumpStats@?$UMemoryPool@*@@QAEX_N@Z	0053a1e4	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?DumpStats@?$UMemoryPool@*@@QAEX_N@Z	0053a26b	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?DumpStats@?$UMemoryPool@*@@QAEX_N@Z	0053a2f2	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?DumpStats@?$UMemoryPool@*@@QAEX_N@Z	0053a379	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Buy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAE_NI@Z	0053aa4a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Buy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAE_NI@Z	0053b0f5	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?FUN_00411b87@?$RTSRegionTable@PAVEEComplexUnit@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	-	inline in the original
 ?FUN_00411b87@?$RTSRegionTable@U?$pair@KJ@std@@@@QBE?AV?$U2DRectangle@J@@ABV2@@Z	00411b87	the four quotients go through a rectangle on the stack in ours
 ?FUN_004a578b@?$EEAIAStarGraphMachine@VEEAIAStarGraphStorage@@VEEAIAStarPathGraphGoal@@VEEAIPathSubSector@@@@IAE_NXZ	004a578b	registers. The tests of the path manager run it
@@ -70,15 +67,20 @@
 ?Tidy@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
 ?Tidy@?$vector@UEEReplacedUnit@@V?$allocator@UEEReplacedUnit@@@std@@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
 ?Tidy@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@AAEXXZ	0051970d	the rectangle's destructor (its colours' delete[]) is a call in the original, inline in ours
+?Tidy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAEXXZ	0053aaa9	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+?Tidy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAEXXZ	0053b154	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
 ?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
 ?begin@?$vector@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@QAE?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@2@XZ	-	inline in the original, called in ours with find
+?begin@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 00539f6d)
 ?clear@?$deque@*@std@@QAEXXZ	-	inline in the original
-?clear@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAEXXZ	005397c8	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?copy@std@@YA?AViterator@?$deque@UWayPart@EECPAttackSubGroup@@V?$allocator@UWayPart@EECPAttackSubGroup@@@std@@@1@V231@00@Z	0044db4a	the assignment of a WayPart is a call in the original, inline in ours
+?copy@std@@YAPAURasterizerEntry@@V?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@1@0PAU2@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053a400)
 ?copy_backward@std@@YA?AViterator@?$deque@UWayPart@EECPAttackSubGroup@@V?$allocator@UWayPart@EECPAttackSubGroup@@@std@@@1@V231@00@Z	0044db07	the assignment of a WayPart is a call in the original, inline in ours
+?end@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	00539f94	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?erase@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAE?AV?$vector_iterator@URTSColoredRectangle@@PAU1@AAU1@@2@V32@0@Z	005196a3	the rectangle's destructor, as in Tidy
+?erase@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@V32@0@Z	00539fbb	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84
 ?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours
 ?find_if@std@@YA?AV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@1@V21@0UIsClusterOf@@@Z	004694f3	the condition is inline in the original, called in ours

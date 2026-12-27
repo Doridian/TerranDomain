@@ -237,7 +237,7 @@ DIFFTEST(FrameSetUp, "EERenderObject::FUN_0050130d")
     t.Find("EERenderObject::DAT_009128ec", clearsAgain);
     sRun = &t;
     Replace(t, "EERenderObject::FUN_005049d6", NoteTerrain);
-    Replace(0x005351e8, NoteView);
+    Replace(t, "FUN_005351e8", NoteView);
     Replace(t, "EEUIFMainGame::FUN_0064ea61", NoteShow);
     Replace(t, "EEUIFMainGame::FUN_0064fc73", NoteHide);
     sRasterizerVirtuals[0x18 / 4] = (U32)NoteClear;

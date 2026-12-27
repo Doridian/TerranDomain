@@ -4,6 +4,9 @@
 # Columns: address	name	status	note
 # status: match (byte for byte), equiv (equiv.tsv has the reason) or fix (deliberately
 # not the original: a bug in it, which the port fixes too; the note says which).
+004013c6	UMemoryPool<UListNode<GELODMetaVertex *> >::`scalar deleting dtor'	match	
+00401435	UMemoryPool<UListNode<GELODPolygon *> >::`scalar deleting dtor'	match	
+0040147c	UMemoryPool<UListNode<GELODVertex *> >::`scalar deleting dtor'	match	
 004014c3	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode> >::`scalar deleting dtor'	match	
 004014e5	UMemoryPool<UListNode<U2DSparseArrayPointContainerNode> >::Clear	match	
 0040164c	EEAAddChatMessage::FUN_0040164c	match	
@@ -2550,7 +2553,7 @@
 004afca6	EEUnitCalamityClass::FUN_004afca6	equiv	
 004afd04	EEUnitCalamityClass::FUN_004a8a26	match	
 004afd31	EEUnitCalamityClass::FUN_004a8952	match	
-004b129c	EEAECalamityImmunity::Slot20	match	
+004b129c	EEMStartLoading::GetCanSendWhilePaused	match	
 004b129f	EEAIAStarGoalBase<EEAIAStarBoundedStorage, EEMap>::FUN_004b129f	match	
 004b18a8	EEMessage::FUN_004b18a8	match	
 004b18c5	EEMessage::FUN_004b18c5	match	
@@ -2944,7 +2947,7 @@
 004c04bb	EEMAddRemoveResources::GetMessageLabel	match	
 004c04c1	EEMAddUnitToSelectedGroup::EEMAddUnitToSelectedGroup	match	
 004c04f4	EEMAttackGround::GetMessageLabel	match	
-004c04fa	EEMBuildUnit::`scalar deleting dtor'	match	
+004c04fa	EEMStartLoading::`scalar deleting dtor'	match	
 004c0525	EEMAttackPlayers::GetMessageLabel	match	
 004c052b	EEMBuildGate::EEMBuildGate	match	
 004c0568	EEMBuildUnit::EEMBuildUnit	match	
@@ -3034,9 +3037,6 @@
 004c208f	EEUnitGoal::FUN_004c208f	match	
 004c2099	EEUGAttackGround::FUN_004c2099	match	
 004c209f	EEUGAttackGround::FUN_004c209f	match	
-004c2fc1	Class_004c2fc1::Class_004c2fc1	match	
-004c2fdc	Class_004c2fc1::~Class_004c2fc1	match	
-004c51b3	EEMFullPlayerInformation::EEMFullPlayerInformation	match	
 004c532d	EEUIEMGPauseGame::`scalar deleting dtor'	match	
 004cef72	FUN_004cef72	match	
 004cf0a9	FUN_004cf0a9	match	
@@ -4145,19 +4145,22 @@
 0051f96f	FUN_0051f96f	match	
 00521b3b	Class_0052198c::FUN_00521b3b	match	
 00521b3f	Class_0052198c::FUN_00521b3f	match	
+00521f94	FUN_00521f94	match	
+00522177	FUN_00522177	match	
+005221dc	FUN_005221dc	match	
+00522774	FUN_00522774	match	
+005227e4	FUN_005227e4	match	
+0052290d	FUN_0052290d	match	
+00522a36	FUN_00522a36	equiv	
+00522c91	FUN_00522c91	match	
 00522dfc	EEMStartLoading::EEMStartLoading	match	
 00522e30	EEUIEMSEMultiPlayer::`scalar deleting dtor'	match	
 00522f7d	EEAIGPGModifierStormRoutePlannerSnow::FUN_00414b89	match	
 00523007	EEAIGPGModifierStormRoutePlannerRain::FUN_00414b89	match	
-0052478b	EEPlayerOptions::EEPlayerOptions	match	
-005247d4	EEPlayerOptions::operator=	match	
 00524830	EEPlayerOptions::FUN_00524830	match	
 005248d4	FUN_005248d4	match	
 005248d5	EEPlayerOptions::FUN_005248d5	match	
-00524987	EEGameOptions::EEGameOptions	match	
 00524ac7	EEGameOptions::EEGameOptions	match	
-00524b41	EEGameOptions::~EEGameOptions	match	
-00524b8f	EEGameOptions::operator=	match	
 00524e1f	EEGameOptions::FUN_00524e1f	match	
 00524e74	EEGameOptions::FUN_00524e74	match	
 00524ed6	EEGameOptions::FUN_00524ed6	match	
@@ -4168,7 +4171,31 @@
 0052577b	EEStartingResources::FUN_0052577b	match	
 00526bc1	EEStartingResources::FUN_00526bc1	match	
 00526ddd	EETeam::~EETeam	match	
-0052771b	Class_005c6a79::~Class_005c6a79	match	
+00526e9c	EEMusicManager::EEMusicManager	match	
+0052704d	EEMusicManager::`scalar deleting dtor'	match	
+00527069	EEMusicManager::~EEMusicManager	match	
+005270bf	EEMusicManager::MusicManagerMain	match	
+0052721c	EEMusicManager::FUN_0052721c	match	
+00527225	EEMusicManager::FUN_00527225	match	
+0052723c	EEMusicManager::FUN_0052723c	match	
+0052726c	EEMusicManager::FUN_0052726c	match	
+005272b5	EEMusicManager::FUN_005272b5	match	
+005272be	EEMusicManager::FUN_005272be	match	
+005273fd	EEMusicManager::FUN_005273fd	match	
+00527466	EEMusicManager::FUN_00527466	match	
+0052746f	EEMusicManager::FUN_0052746f	match	
+005274a4	EEMusicManager::FUN_005274a4	match	
+0052765e	EEMusicManager::FUN_0052765e	match	
+005276c5	EEMusicManager::FUN_005276c5	match	
+0052771b	Class_0052779d::~Class_0052779d	match	
+00527a9b	Class_0052aa81::Class_0052aa81	match	
+00527ab1	Class_0052aa81::~Class_0052aa81	match	
+00527ac5	Class_0052aa81::FUN_00527ac5	match	
+00527ae7	Class_0052aa81::FUN_00527ae7	match	
+00527b5a	Class_0052aa81::FUN_00527b5a	match	
+0052a19a	Class_0052aa81::FUN_0052a19a	match	
+0052aa81	Class_0052aa81::FUN_0052aa81	match	
+0052b80c	Class_0052aa81::FUN_0052b80c	match	
 0052cc65	EEVoting::EEVoting	match	
 0052cc7e	EEVoting::`scalar deleting dtor'	match	
 0052cc9a	EEVoting::~EEVoting	match	
@@ -4242,8 +4269,65 @@
 005334fa	EEGameState::FUN_005334fa	match	
 00533513	EEGameState::FUN_00533513	match	
 00533575	EEVCWonder::`scalar deleting dtor'	match	
+005343b0	Class_005343b0::Class_005343b0	match	
+005343ed	Class_005343b0::~Class_005343b0	match	
+005343f8	Class_005343b0::FUN_005343f8	match	
+00534433	Class_005343b0::FUN_00534433	match	
+0053445a	FUN_0053445a	equiv	
+005344fb	Class_005343b0::FUN_005344fb	match	
+005346e4	FUN_005346e4	match	
+00534814	FUN_00534814	equiv	
+00534a18	FUN_00534a18	match	
+00534d27	FUN_00534d27	match	
+00534d67	FUN_00534d67	match	
 00534d85	FUN_00534d85	match	
+00534f42	FUN_00534f42	match	
+005351e8	FUN_005351e8	match	
+0053529d	FUN_0053529d	equiv	
+0053590d	FUN_0053590d	equiv	
+00535c1f	FUN_00535c1f	match	
+00535c52	FUN_00535c52	match	
+00535c70	FUN_00535c70	match	
+00535ca7	WinMain	match	
+00535fcc	FUN_00535fcc	match	
+00536099	FUN_00536099	match	
+005360ca	FUN_005360ca	match	
+00536308	FUN_00536308	match	
+00536364	FUN_00536364	match	
+005371bf	FUN_005371bf	match	
+00537467	FUN_00537467	match	
+00537f95	FUN_00537f95	match	
+00537fe5	FUN_00537fe5	match	
+00538360	FUN_00538360	match	
+005386dd	FUN_005386dd	match	
+0053883f	FUN_0053883f	match	
+00538867	FUN_00538867	match	
+00538b98	FUN_00538b98	match	
+00538bb4	FUN_00538bb4	match	
+00538cac	FUN_00538cac	equiv	
+00538d76	FUN_00538d76	match	
+0053909f	GEWindow::`scalar deleting dtor'	match	
+005390bc	GETextureManager::`scalar deleting dtor'	match	
+005390d9	GEModelManager::`scalar deleting dtor'	match	
+005390f6	FUN_005390f6	match	
+00539141	FUN_00539141	match	
+00539155	FUN_00539155	match	
+00539156	FUN_00539156	match	
+00539185	FUN_00539185	match	
+005392e9	FUN_005392e9	match	
+00539790	USingleton<EECalamityManager>::Destroy	equiv	
+005397c8	std::vector<RasterizerEntry, std::allocator<RasterizerEntry> >::clear	equiv	
 0053a0ce	RTSMouse::FUN_0053a0ce	match	
+0053a0f1	RTSMousePointer::FUN_0053a0f1	match	
+0053a115	RTSPhysics::FUN_0053a115	match	
+0053a139	EEDataPreLoading::FUN_0053a139	match	
+0053a15d	UMemoryPool<UListNode<GELODVertex *> >::DumpStats	equiv	
+0053a1e4	UMemoryPool<UListNode<GELODPolygon *> >::DumpStats	equiv	
+0053a26b	UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats	equiv	
+0053a2f2	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::DumpStats	equiv	
+0053a379	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::DumpStats	equiv	
+0053b400	EEArtificialIntelligence::EEArtificialIntelligence	match	
+0053b42e	EEArtificialIntelligence::`scalar deleting dtor'	match	
 0053b5bd	UMemoryPool<UListNode<EEComplexUnit *> >::`scalar deleting dtor'	match	
 0053b637	RTSWorld::RTSWorld	match	
 0053b6d4	RTSWorld::`scalar deleting dtor'	match	
@@ -4261,6 +4345,7 @@
 0053ba28	RTSWorld::FUN_0053ba28	match	
 0053ba3c	RTSWorld::FUN_0053ba3c	match	
 0053ba75	RTSDummyUnit::`scalar deleting dtor'	match	
+0053bd15	FUN_0053bd15	match	
 0053d016	EEPCalamityHelper::EEPCalamityHelper	match	
 0053d048	EEPCalamityHelper::`scalar deleting dtor'	match	
 0053d064	EEPCalamityHelper::~EEPCalamityHelper	match	
@@ -5530,146 +5615,7 @@
 005c60ad	EEUIEEEEEditor::ProcessEvent	match	
 005c60e6	EEUIEEEEScenarioEditor::ProcessEvent	match	
 005c6105	EEUIEEEECivBuilder::ProcessEvent	match	
-005c6482	EEUIEGSEAudioTab::ProcessEvent	match	
-005c64d1	EEUIEGSECancel::ProcessEvent	match	
-005c658c	EEUIEGSEInGameOk::ProcessEvent	match	
-005c66f6	EEUIEGSEInGameOpen::ProcessEvent	match	
-005c6813	EEUIEGSEInterfaceTab::ProcessEvent	match	
-005c6862	EEUIEGSEMusicQualityRadio::ProcessEvent	match	
-005c68b7	EEUIEGSEMusicVolumeSlider::ProcessEvent	match	
-005c6919	EEUIEGSEOutOfGameOk::ProcessEvent	match	
-005c6943	EEUIEGSEOutOfGameOpen::ProcessEvent	match	
-005c69b0	EEUIEGSERenderingSystemListBox::ProcessEvent	match	
-005c6a79	Class_005c6a79::Class_005c6a79	match	
-005c6ecb	EEUIEGSERestoreDefault::ProcessEvent	match	
-005c6f19	EEUIEGSESoundVolumeSlider::ProcessEvent	match	
-005c6f4b	EEUIEGSETestSoundVolume::ProcessEvent	match	
-005c6fbd	EEUIEGSEVideoCardComboBox::ProcessEvent	match	
-005c7083	EEUIEGSEVideoTab::ProcessEvent	match	
-005c70de	EEUIEGSEGraphicsQuality::ProcessEvent	match	
-005c715f	EEUIEGSEAdvancedGraphicsSettingsChanged::ProcessEvent	match	
-005c7230	FUN_005c7230	match	
-005c725b	FUN_005c725b	match	
-005c7296	FUN_005c7296	match	
-005c7338	FUN_005c7338	match	
-005c74f4	FUN_005c74f4	match	
-005c76a2	FUN_005c76a2	equiv	
-005c7bca	FUN_005c7bca	match	
-005c7c40	FUN_005c7c40	match	
-005c7e4a	FUN_005c7e4a	match	
-005c7eed	FUN_005c7eed	match	
-005c8026	FUN_005c8026	match	
-005c8216	FUN_005c8216	match	
-005c82ac	FUN_005c82ac	match	
-005c843e	FUN_005c843e	match	
-005c84cc	FUN_005c84cc	match	
-005c8e3f	EEUIEGSEInGameOk::`scalar deleting dtor'	match	
-005c8e6a	EEUIEGSEOutOfGameOk::`scalar deleting dtor'	match	
 005c8e95	EEUIEGSEVideoTab::`scalar deleting dtor'	match	
-005c8ec0	GreaterVideoMode::operator()	match	
-005c8f00	EEUIEGrabScroll::ProcessEvent	equiv	
-005c9070	EEUIEKeyboardScroll::ProcessEvent	match	
-005c913c	EEUIEHotKeyZoom::ProcessEvent	match	
-005c9268	FUN_005c9268	match	
-005c92d0	EEUIELECancelLoad::ProcessEvent	match	
-005c931a	EEUIELELoadSavedGame::ProcessEvent	match	
-005c9383	EEUIELEOpenLoadSavedGame::ProcessEvent	equiv	
-005c95c6	EEUIELECancelLoad::`scalar deleting dtor'	match	
-005c95f1	EEUIELELoadSavedGame::`scalar deleting dtor'	match	
-005c961c	EEUIELELoadScenarioGame::ProcessEvent	match	
-005c9685	EEUIELEOpenLoadScenarioGame::ProcessEvent	equiv	
-005c9900	EEUIELELoadScenarioGame::`scalar deleting dtor'	match	
-005c992b	EEUIELEChangeCitizenBonus::ProcessEvent	match	
-005c9a0b	EEUIELECancel::ProcessEvent	match	
-005c9ad2	EEUIELEChat::ProcessEvent	match	
-005c9b91	EEUIELEStart::ProcessEvent	match	
-005c9d54	FUN_005c9d54	equiv	
-005ca237	EEUIELEIncChangeColor::ProcessEvent	match	
-005ca33e	EEUIELEDecChangeColor::ProcessEvent	match	
-005ca44a	EEUIELEChangeTeam::ProcessEvent	match	
-005ca51d	EEUIELEChangePlayerType::ProcessEvent	match	
-005ca702	FUN_005ca702	match	
-005ca733	FUN_005ca733	match	
-005ca861	EEPlayerOptions::EEPlayerOptions	match	
-005ca8bd	EEUIELEChangeReady::ProcessEvent	match	
-005cabb0	FUN_005cabb0	match	
-005cac08	EEUIELEChangeVictory::ProcessEvent	match	
-005cacb8	FUN_005cacb8	match	
-005cad73	FUN_005cad73	match	
-005caee6	EEUIELEIncChangeColor::`scalar deleting dtor'	match	
-005caf11	EEUIELEDecChangeColor::`scalar deleting dtor'	match	
-005caf3c	EEUIELEChangeTeam::`scalar deleting dtor'	match	
-005caf67	EEUIELEChangePlayerType::`scalar deleting dtor'	match	
-005caf92	EEUIELEChangeReady::`scalar deleting dtor'	match	
-005cafbd	FUN_005cafbd	equiv	
-005cb079	EEUIELEChangeCitizenBonus::`scalar deleting dtor'	match	
-005cb0a4	FUN_005cb0a4	match	
-005cb5b4	EEUIELEChangeVictory::`scalar deleting dtor'	match	
-005cb5df	FUN_005cb5df	equiv	
-005cb9af	FUN_005cb9af	equiv	
-005cc073	FUN_005cc073	match	
-005cc14a	FUN_005cc14a	match	
-005cc757	FUN_005cc757	match	
-005cc8a5	FUN_005cc8a5	match	
-005cca06	FUN_005cca06	match	
-005ccabc	FUN_005ccabc	match	
-005ccca7	FUN_005ccca7	match	
-005ccee2	FUN_005ccee2	match	
-005cd07d	FUN_005cd07d	match	
-005cd0f3	FUN_005cd0f3	equiv	
-005ce1ec	FUN_005ce1ec	match	
-005ce239	FUN_005ce239	match	
-005ce2c4	FUN_005ce2c4	match	
-005ce384	FUN_005ce384	match	
-005ce4bd	EEUIELEActivateMultiPlayerServer::ProcessEvent	match	
-005ce67f	EEUIELEChatKeyboardFocus::ProcessEvent	match	
-005ce699	EEUIELEChatKeyboardFocus::`scalar deleting dtor'	match	
-005ce6c4	EEUIELECancel::`scalar deleting dtor'	match	
-005ce6ef	EEUIELEChat::EEUIELEChat	match	
-005ce71e	EEUIELEChat::`scalar deleting dtor'	match	
-005ce752	EEUIELEStart::`scalar deleting dtor'	match	
-005ce77d	FUN_005ce77d	match	
-005ceb65	EEUIELEActivateMultiPlayerClient::ProcessEvent	match	
-005cecd9	EEUIELEActivateSinglePlayer::ProcessEvent	match	
-005cee29	EEUIELEGameRevealMap::ProcessEvent	match	
-005ceed9	EEUIELEGameTeamIslands::ProcessEvent	match	
-005cef89	EEUIELEGameRecordGames::ProcessEvent	match	
-005cf039	EEUIELEGameLockTeams::ProcessEvent	match	
-005cf0e9	EEUIELEGameCheatCodes::ProcessEvent	match	
-005cf199	EEUIELEGameLockSpeed::ProcessEvent	match	
-005cf249	EEUIELEGameMapSize::ProcessEvent	match	
-005cf2e5	EEUIELEGameType::ProcessEvent	match	
-005cf4e4	EEUIELEOpenLoadSavedGame::`scalar deleting dtor'	match	
-005cf50f	EEUIELEOpenLoadScenarioGame::`scalar deleting dtor'	match	
-005cf53a	EEUIELEGameSpeed::ProcessEvent	match	
-005cf5d6	EEUIELEGameDifficulty::ProcessEvent	match	
-005cf682	EEUIELEGameVariant::ProcessEvent	equiv	
-005cf73f	EEUIELEGameWondersForVictory::ProcessEvent	match	
-005cf7db	EEUIELEGameUnitLimit::ProcessEvent	match	
-005cf8e8	EEUIELEEpochEnd::ProcessEvent	match	
-005cf994	EEUIELEGameEpochStart::ProcessEvent	match	
-005cfaad	EEUIELEGameResources::ProcessEvent	match	
-005cfb5b	EEUIELEGameMapType::ProcessEvent	match	
-005d01a2	EEMChat::EEMChat	match	
-005d01f4	EEMGameOptions::EEMGameOptions	match	
-005d024b	EEMPlayerInformation::EEMPlayerInformation	match	
-005d028d	EEUIELEGameType::`scalar deleting dtor'	match	
-005d02b8	EEUIELEGameMapSize::`scalar deleting dtor'	match	
-005d02e3	EEUIELEGameMapType::`scalar deleting dtor'	match	
-005d030e	EEUIELEGameResources::`scalar deleting dtor'	match	
-005d0339	EEUIELEGameEpochStart::`scalar deleting dtor'	match	
-005d0364	EEUIELEEpochEnd::`scalar deleting dtor'	match	
-005d038f	EEUIELEGameUnitLimit::`scalar deleting dtor'	match	
-005d03ba	EEUIELEGameWondersForVictory::`scalar deleting dtor'	match	
-005d03e5	EEUIELEGameVariant::`scalar deleting dtor'	match	
-005d0410	EEUIELEGameDifficulty::`scalar deleting dtor'	match	
-005d043b	EEUIELEGameSpeed::`scalar deleting dtor'	match	
-005d0466	EEUIELEGameRecordGames::`scalar deleting dtor'	match	
-005d0491	EEUIELEGameTeamIslands::`scalar deleting dtor'	match	
-005d04bc	EEUIELEGameRevealMap::`scalar deleting dtor'	match	
-005d04e7	EEUIELEGameLockTeams::`scalar deleting dtor'	match	
-005d0512	EEUIELEGameLockSpeed::`scalar deleting dtor'	match	
-005d053d	EEUIELEGameCheatCodes::`scalar deleting dtor'	match	
 005d0568	EEUIEMGOEReturnToGame::ProcessEvent	match	
 005d0578	EEUIEMGOEResign::ProcessEvent	match	
 005d05cc	FUN_005d05cc	match	
@@ -5723,24 +5669,6 @@
 005d1f99	EEUIEPCEMouseOver::`scalar deleting dtor'	match	
 005d1fc4	EEUIECCCEFormOpen::`scalar deleting dtor'	match	
 005d1fef	EEUIECCCEFormClose::`scalar deleting dtor'	match	
-005d29c0	EEUIEPGSETabSummary::ProcessEvent	match	
-005d2a97	FUN_005d2a97	equiv	
-005d2bf2	FUN_005d2bf2	match	
-005d2c27	EEUIEPGSETabTimeLine::ProcessEvent	match	
-005d2d10	EEUIEPGSETabMilitary::ProcessEvent	match	
-005d2de7	EEUIEPGSETabEconomy::ProcessEvent	match	
-005d2ebe	EEUIEPGSETabEpoch::ProcessEvent	match	
-005d2f95	EEUIEPGSETabSociety::ProcessEvent	match	
-005d306c	EEUIEPGSETabMisc::ProcessEvent	match	
-005d3143	EEUIEPGSEExit::ProcessEvent	match	
-005d3350	EEUIEPGSEPlayerChecked::ProcessEvent	match	
-005d336c	FUN_005d336c	match	
-005d340e	EEUIEPGSEPlayerUnChecked::ProcessEvent	match	
-005d3b95	EEPGSFormManager::EEPGSFormManager	match	
-005d3c01	EEPGSFormManager::`scalar deleting dtor'	match	
-005d3c1d	EEPGSFormManager::~EEPGSFormManager	match	
-005d4dd8	EEUIEPGSEClose::ProcessEvent	match	
-005d4ec1	EEUIEPGSENextGraph::ProcessEvent	match	
 005d5f20	EEUIESLEActivateForm::ProcessEvent	match	
 005d5f2c	FUN_005d5f2c	match	
 005d5f39	EEUIESLEDeleteFile::ProcessEvent	match	
@@ -7004,17 +6932,6 @@
 00637ab9	FUN_00637ab9	match	
 0063a57f	FUN_00488b73	equiv	
 0063a71d	IsNearPlace::operator()	match	
-0063e37c	EEUIBGenericBackground::EEUIBGenericBackground	match	
-0063e41b	EEUIBGenericBackground::`scalar deleting dtor'	match	
-0063e437	EEUIBGenericBackground::~EEUIBGenericBackground	match	
-0063e443	EEUIBGenericBackground::FUN_0063e443	match	
-0063e5d4	EEUIBGenericBackground::FUN_0063e5d4	match	
-0063e77c	EEUIBGenericBackground::FUN_0063e77c	match	
-0063e90f	EEUIBGenericBackground::FUN_0063e90f	match	
-0063eaa8	EEUIBGenericBackground::DrawBackground	match	
-0063ec01	EEUIBGenericBackground::FUN_0063ec01	match	
-0063edda	EEUIBGenericBackground::FUN_0063edda	match	
-0063efec	EEUIBGenericBackground::Open	match	
 0063fb12	EEUIBuildGate::FUN_0063fb12	match	
 0063fb2d	EEUIBuildGate::FUN_0063fb2d	match	
 0063fb40	EEUIBuildGate::FUN_0063fb40	match	
@@ -7341,7 +7258,6 @@
 0065bbe6	FUN_0065bbe6	match	
 0065bcbd	FUN_0065bcbd	match	
 0065bdb8	FUN_0065bdb8	match	
-0065be8f	EEUIManager::CreateUserDefinedBackground	match	
 0065c5b3	EEUIManager::CreateForm	match	
 0065c5ee	FUN_0065c5ee	match	
 0065c618	EEUIManager::FUN_0065c618	match	
@@ -7479,17 +7395,6 @@
 0065ec44	EEUIMiniMap::FUN_0065ec44	match	
 0065ee2e	EEAMiniMap::EEAMiniMap	match	
 0065ee50	EEUIMiniMap::MouseRButtonUp	match	
-0065ee58	EEUIPGSLineGraph::EEUIPGSLineGraph	match	
-0065ee9b	EEUIPGSLineGraph::`scalar deleting dtor'	match	
-0065eeb7	EEUIPGSLineGraph::~EEUIPGSLineGraph	match	
-0065eee5	EEUIPGSLineGraph::FUN_0065eee5	match	
-0065ef6a	EEUIPGSLineGraph::DrawPolygons	match	
-0065ef70	EEUIPGSLineGraph::DrawSeries	match	
-0065ef7d	EEUIPGSLineGraph::FormatXValues	match	
-0065efa2	EEUIPGSLineGraph::FormatYValues	match	
-0065eff0	EEUIPGSLineGraph::FUN_0065eff0	match	
-0065f01b	EEUIPGSLineGraph::FUN_0065f01b	match	
-0065f036	EEUIPGSLineGraph::FUN_0065f036	match	
 0065f047	EEUserInterface::EEUserInterface	match	
 0065f13a	EEUserInterface::`scalar deleting dtor'	match	
 0065f156	EEUserInterface::~EEUserInterface	match	

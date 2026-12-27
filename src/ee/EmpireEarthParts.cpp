@@ -641,8 +641,8 @@ static void FUN_00537fe5()
     }
     TMGetTime();
     DAT_00919868 = sum;
-    DAT_00913260 = version.GetIndexedSubstring(version.Find("."), version.GetLength() - 1);
-    sprintf(number, "%04d", DAT_00919868 & 0x1fff);
+    DAT_00913260 = version.GetIndexedSubstring(version.Find("v"), version.GetLength() - 1);
+    sprintf(number, ".%04d", DAT_00919868 & 0x1fff);
     DAT_00913260 += number;
 }
 
@@ -1063,8 +1063,8 @@ static bool FUN_005392e9()
         DAT_00918ea8.mValues.mGameWindowWidth = 800;
         DAT_00918ea8.mValues.mGameWindowHeight = 600;
         DAT_00918ea8.mValues.mGameBitDepth = 16;
-        DAT_00918ea8.FUN_0052aa81();
     }
+    DAT_00918ea8.FUN_0052aa81();
     EEEffect::FUN_004f83a7();
     windowClass.cbSize = sizeof(windowClass);
     windowClass.style = CS_HREDRAW | CS_VREDRAW;

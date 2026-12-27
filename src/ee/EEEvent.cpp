@@ -66,6 +66,10 @@ S32 FUN_005b9ee6(S32 base, S32 amount, DbEffectRow *effect)
     return result;
 }
 
+// The original returns nothing, though the start checks the result
+#ifndef PORT
+#pragma warning(disable: 4716)
+#endif
 S32 EEEvent::Create(FSFileSpec &events, FSFileSpec &effects)
 {
     U32 read = 0;

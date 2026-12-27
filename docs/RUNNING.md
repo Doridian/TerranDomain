@@ -111,7 +111,7 @@ is up. It splits it at every `-` and `/`, and each switch at every `"`:
 | `loadgame "name.ees"` | loads `Data/Saved Games/name.ees` and goes straight into it. Tried |
 | `hostgame "a" "b"` | hosts a multiplayer game with these two strings (ee:005227e4) |
 | `joinbyip "a" "b"` | joins one (ee:0052290d) |
-| `update_saved_games` | converts the saved games, logging to `saved game conversion.log` (ee:005221dc) |
+| `update_saved_games` | loads all saved games and scenarios, saves them again as `UPDATED` and their name, and ends the game; logs to `saved game conversion.log` (ee:005221dc). It deletes each old file even when that failed |
 
 The last three are from the code only. Because of the splitting, a name can't
 contain `-` or `/`, and the quotes must arrive as they are: Wine escapes them in
@@ -131,7 +131,12 @@ switches. There is no switch for a window, a debug mode, a seed or a recording.
   the game can crash, in 3 of 6 long runs so far: once the untouched original, once with
   the hook (docs/HOOK.md) and once with the hook but none of our functions, that time while
   it waited in the civilization screen. The first two were in code that isn't the game's or
-  nowhere. Whether that's Wine's DirectMusic or the game isn't known.
+  nowhere. Whether that's Wine's DirectMusic or the game isn't known. The game's own code
+  (`EEMusicManager`, `lle`'s `SEConductor`) shows no reason: for the first piece it only loads it, sets
+  repeats, intensity and reverb and plays it, and after that only the conductor's thread runs, which asks
+  DirectMusic for a transition. So Wine's DirectMusic is the likelier one, but nothing proves it. The first
+  piece comes after 10 minutes, or when the mood changes before that. Without music
+  (`Music Enabled` 0) the conductor is off, which is the way round the crash.
 - **Sound.** Without a sound device the game quits just after its first
   mode change ([BUGS.md](BUGS.md) says where). So by default it gets one that swallows
   everything: Wine's ALSA driver on a configuration with only the `null` device.

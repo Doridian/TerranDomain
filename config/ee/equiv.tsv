@@ -709,6 +709,19 @@
 0045e325	EECPAttackSubGroup::FUN_0045e325	emulated	stack slots, and vector's size inline or a call
 0045e6d1	EECPAttackSubGroup::FUN_0045e6d1	emulated	block order: where two of the states' blocks and the end are
 0045eae7	EECPAttackSubGroup::FUN_0045eae7	tested	the original gets each target's address before it reads it; registers
+00522a36	FUN_00522a36	emulated	registers: the two references that hostgame gets are made in the other order
+0053445a	FUN_0053445a	emulated	registers and stack slots: what was selected before is kept in the parameter's place in the original, in a register in ours, and the zeros are pushed from a register
+00534814	FUN_00534814	emulated	registers: esi and edi have changed places
+0053529d	FUN_0053529d	read	inlining: the original has GERasterizer::GetScreen, GetPrimarySurface and GetSecondarySurface inline in most places and calls lle's in two, ours calls lle's in more. With these getters forced as in the original, the emulator finds the same (51 of 93 changes noticed)
+0053590d	FUN_0053590d	emulated	the message for a mode that is active already stands at the end in the original, first in ours, and one jump is the other way round
+00538cac	FUN_00538cac	emulated	registers: the timer is loaded for its destructor by way of another register
+00539790	USingleton<EECalamityManager>::Destroy	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+005397c8	std::vector<RasterizerEntry, std::allocator<RasterizerEntry> >::clear	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+0053a15d	UMemoryPool<UListNode<GELODVertex *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+0053a1e4	UMemoryPool<UListNode<GELODPolygon *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+0053a26b	UMemoryPool<UListNode<EEComplexUnit *> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+0053a2f2	UMemoryPool<UListNode<EEMiniMap::MMPlayerUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
+0053a379	UMemoryPool<UListNode<EEMiniMap::MMMapUnit> >::DumpStats	read	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 006522c6	EEUIFMGMainGroup::FUN_006522c6	tested	registers: the order that is compared with 2, 50 and 12 is in ecx, in ours in eax
 00657ba4	EEUIFMGStatusButton::GetHelpString	read	registers: the original has this in edi and the imports of UResourceFile::GetString and UWideString in ebx and edi, ours the other way round; no other instruction differs. Not tested: it needs the technologies, the calamities and the hot keys; each game with the mouse over a button runs it
 006405bd	EEUIBUpgrade::GetHelpString	tested	registers: the original has this in esi and the unit in edi, ours the other way round; no other instruction differs

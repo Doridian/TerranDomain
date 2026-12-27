@@ -201,6 +201,10 @@ void FUN_005346e4(U32 playerNumber, bool alliesToo)
         }
         for (S32 j = enemies.size() - 1; j >= 0; j--)
             enemies[j]->mCombatManager->FUN_0046ffb7(player);
+        // Without code: they use up what the compiler has for inline functions, as
+        // something did in the original (the vector's operator[] above)
+        DAT_00918ea8.GetScreenID();
+        DAT_00918ea8.GetScreenID();
         if (alliesToo) {
             for (S32 k = friends.size() - 1; k >= 0; k--)
                 friends[k]->mCombatManager->FUN_004700e9(player);
@@ -370,7 +374,7 @@ void RTSMousePointer::FUN_0053a0f1()
 void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
 {
     GERectangle world;
-    U32 screen = DAT_00918ea8.mValues.mScreenID;
+    U32 screen = DAT_00918ea8.GetScreenID();
     GE2DPoint origin = DAT_009197a4->GetClientOrigin();
     GE2DPoint end(origin.GetX() + DAT_009197a4->GetWidth(), origin.GetY() + DAT_009197a4->GetHeight());
     bool hadPointer = false;
@@ -450,7 +454,7 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
         VERIFY(3118, gMousePointerThread != NULL);
     }
     if (gMousePointerThread != NULL)
-        gMousePointerThread->mThread->Post(kMousePointerSetSurface, DAT_00919794->GetPrimarySurface(DAT_00918ea8.mValues.mScreenID), NULL, true);
+        gMousePointerThread->mThread->Post(kMousePointerSetSurface, DAT_00919794->GetPrimarySurface(DAT_00918ea8.GetScreenID()), NULL, true);
     UMSetFloatingPointPrecision(precision);
     if (UMGetFloatingPointRoundingMode() != 0)
         UMSetFloatingPointRoundingMode(0);
@@ -461,10 +465,10 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
 void FUN_0053590d(U32 width, U32 height, U32 depth, bool wantsRate)
 {
     U32 theModeCount = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->GetModeCount();
-    U32 rate = 0;
     U32 screen = DAT_00918ea8.mValues.mScreenID;
+    U32 rate = 0;
     U32 theMode;
-    GEVideoMode mode = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->GetCurrentMode();
+    GEVideoMode mode = DAT_00919794->GetScreen(screen)->GetCurrentMode();
 
     if (mode.mWidth != width || mode.mHeight != height || mode.mPixelDepth != depth) {
         if (wantsRate) {

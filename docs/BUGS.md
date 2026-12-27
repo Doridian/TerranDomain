@@ -12,6 +12,14 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:004d4647 | `dbrandommap` is loaded wrongly: the header's value 10 is taken for the number of rows. The table seems unused ([FORMATS.md](FORMATS.md)) | code |
 | lle:10053460 (`NESynchronousServer`'s constructor), 10051d37 | A game crashes as it starts, single player too, when its port (UDP 33334) is taken, by a second copy of the game for one: the server then has no `NERecordPlayback`, and `ProcessLocalUserInput` uses it unchecked | seen |
 | lle:1005e59a (`InitializeMixers`), ee:005383da | The game quits when there is no sound device ([RUNNING.md](RUNNING.md)). The plug-in's `PIMIsValid` (`mss:100011da`) says no when Miles can't open a device, `InitializeMixers` deletes the mixer, `SEInitialize` returns `kErrorNotFound`, and the start-up (ee:00538360) has that in an `ESVerify`. All code after it uses the mixer without asking, so a fix is a mixer that plays nothing, not a skipped check | seen; the way there: code |
+| ee:005221dc (the switch `update_saved_games`) | Deletes each saved game and scenario after converting it, whether that worked or not: what can't be loaded is lost | code |
+| ee:00522a36 (the command line) | `-` and `/` start a new switch inside quotation marks, too: `loadgame` can't load a file with one in its name | code |
+| ee:0052823c and what reads the settings after it (`Class_0052aa81`) | Three settings go wrong: when `Last Scenario File` is missing, the last saved game's name is written as its default; when the two for MIP levels to drop (buttons, terrain) are missing, 0 or 1 is written in place of the number; `Victory Allowed` is read and never used | code |
+| ee:005b9fe0 (`EEEvent::Create`) | Ends without a result, and the start checks one. What is in the register happens to pass | code |
+| ee:00534814 | Frees with `delete` what it got from `new[]`. Harmless with Microsoft's library | code |
+| ee:0053bd15 | Activates each renderer in turn, asks each screen for its modes and makes a list of them, which nobody reads. It costs time at the start | code |
+| ee:004d4435's callers in `EEMusicManager` | Whether a piece of music could be loaded isn't checked: one that is missing plays as silence until the next | code |
+| ee:0052aa81 (writes the settings) | The settings in percent (mouse, scrolling, volumes) are multiplied by 0.01 as they are read and by 100 as they are written, and then cut, not rounded: for 80 of the numbers from 1 to 100 one less is written, once: 15 becomes 14 and stays there | seen, with the mouse's; the numbers: computed |
 | ee:0052823c | Full screen only: the flag is set to 1 in the code, and no setting changes it | code |
 | lle:1001ed7f (`FSArchive::ListFiles`) | Never goes on to the next file: an endless loop, also for `FSPath::ListFiles`, if an archive has a file in it | seen (`make difftest`) |
 | lle:10023edb (`FSPath::GetFileArchiveStatus`) | Always returns false, found or not | code |
