@@ -1,0 +1,88 @@
+# Functions of the game's part of .text that nobody has to write (docs/DECOMPILING.md, "Leftovers"), as they'd
+# come by themselves with what calls them, or aren't functions. Those of variables with a constructor that ours
+# are the same as are in statics.tsv.
+# Columns: address	whose	what. library: an instance of a template of the C++ library, or the CRT's;
+# compiler: made for a class or a variable. Sorted.
+10001c1e	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-X, which nothing uses
+10001c28	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-X, which nothing uses
+10001c38	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-X, which nothing uses
+10001c44	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-X, which nothing uses
+10001c4e	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-Y, which nothing uses
+10001c58	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-Y, which nothing uses
+10001c68	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-Y, which nothing uses
+10001c74	compiler	what makes and destroys a variable (_$E...): the string U2DPoint-Y, which nothing uses
+10001fdc	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Left, which nothing uses
+10001fe6	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Left, which nothing uses
+10001ff6	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Left, which nothing uses
+10002002	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Left, which nothing uses
+1000200c	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Top, which nothing uses
+10002016	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Top, which nothing uses
+10002026	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Top, which nothing uses
+10002032	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Top, which nothing uses
+1000203c	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Right, which nothing uses
+10002046	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Right, which nothing uses
+10002056	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Right, which nothing uses
+10002062	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Right, which nothing uses
+1000206c	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Bottom, which nothing uses
+10002076	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Bottom, which nothing uses
+10002086	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Bottom, which nothing uses
+10002092	compiler	what makes and destroys a variable (_$E...): the string U2DRectangle-Bottom, which nothing uses
+1000209c	compiler	what makes and destroys a variable (_$E...): the string U2DPolygon-PointCount, which nothing uses
+100020a6	compiler	what makes and destroys a variable (_$E...): the string U2DPolygon-PointCount, which nothing uses
+100020b6	compiler	what makes and destroys a variable (_$E...): the string U2DPolygon-PointCount, which nothing uses
+100020c2	compiler	what makes and destroys a variable (_$E...): the string U2DPolygon-PointCount, which nothing uses
+1000f64d	compiler	an exported class's inline member, which every module makes for itself
+10012a27	library	std::vector::constructor: the same code for more than 12 types, one name says too little
+10014bbe	compiler	an exported class's inline member, which every module makes for itself
+10014bcd	compiler	an exported class's inline member, which every module makes for itself
+100160ee	library	std::vector_iterator::constructor: the same code for more than 12 types, one name says too little
+10016c47	library	std::vector::Tidy: the same code for more than 12 types, one name says too little
+10016fae	library	std::vector::Buy: the same code for more than 12 types, one name says too little
+1001c749	library	std::tree_base::constructor and what the tree's adds: what our function that calls it has there
+10027249	compiler	an exported class's inline member, which every module makes for itself
+1002ff14	library	std::vector::erase: the same code for more than 12 types, one name says too little
+100302c9	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+100302f1	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+100302fd	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+10030309	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+10030315	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+10035d97	library	std::vector::end: the same code for more than 12 types, one name says too little
+10035ee4	library	std::vector::begin: the same code for more than 12 types, one name says too little
+10041dda	library	std::vector::constructor: what our function that calls it has there
+100438b0	library	std::Partition: what our function that calls it has there
+100446ce	library	std::tree_base::constructor: what our function that calls it has there
+1004a5dd	library	std::copy: the same code for more than 12 types, one name says too little
+1004a5fd	library	std::vector_iterator::operator+: the same code for more than 12 types, one name says too little
+1004c9bc	compiler	what makes and destroys a variable (_$E...): an ESCallerLog that nothing uses
+1004c9c6	compiler	what makes and destroys a variable (_$E...): an ESCallerLog that nothing uses
+1004ca04	compiler	what makes and destroys a variable (_$E...): an ESCallerLog that nothing uses
+1004ca0e	compiler	what makes and destroys a variable (_$E...): an ESCallerLog that nothing uses
+1004ca18	compiler	what makes and destroys a variable (_$E...): an ESCallerLog that nothing uses
+1004ca56	compiler	what makes and destroys a variable (_$E...): an ESCallerLog that nothing uses
+100561df	library	std::tree::Tidy: a map's of what the multimaps have one for (instances/tree.tsv)
+10056375	library	std::tree::erase: a map's of what the multimaps have one for (instances/tree.tsv)
+1005683e	library	std::tree::EraseNodes: a map's of what the multimaps have one for (instances/tree.tsv)
+10057e0f	library	std::copy: the same code for more than 12 types, one name says too little
+1005e25d	library	std::tree::destructor: what our function that calls it has there
+100605dc	library	std::vector::Xlen: the same code for more than 12 types, one name says too little
+10060b47	library	std::vector::back: what our function that calls it has there
+10061175	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+1006119d	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+100611a9	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+100611b5	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+100611c1	compiler	the same as 1001b899 and its (statics.tsv): another object with the pools of the lists
+1006207c	library	ftol, the CRT's
+1006f349	compiler	what makes and destroys a variable (_$E...): a string that nothing uses
+1006f353	compiler	what makes and destroys a variable (_$E...): a string that nothing uses
+1006f363	compiler	what makes and destroys a variable (_$E...): a string that nothing uses
+1006f36f	compiler	what makes and destroys a variable (_$E...): a string that nothing uses
+10072f9c	library	std::vector::insert: the same code for more than 12 types, one name says too little
+10079294	compiler	what makes and destroys a variable (_$E...): what destroys the static one of UIManager::UpdateTranslatedKey
+100793ab	library	std::deque::constructor: what our function that calls it has there
+1007f680	compiler	what makes and destroys a variable (_$E...): a UIBackgroundTable
+1007f68a	compiler	what makes and destroys a variable (_$E...): a UIBackgroundTable
+1007f694	compiler	what makes and destroys a variable (_$E...): a UIBackgroundTable
+1007f6a0	compiler	what makes and destroys a variable (_$E...): a UIBackgroundTable
+100806bf	library	std::vector::erase: the same code for more than 12 types, one name says too little
+10081630	library	operator delete[], the C++ library's
+10081650	library	operator new[], the C++ library's

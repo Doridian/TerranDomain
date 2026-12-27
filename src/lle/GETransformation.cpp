@@ -4,7 +4,7 @@
 #include "FSFile.h"
 #include "UString.h"
 
-const UString GETransformation::sTransformationStringID("GETransformation");
+const UString GETransformation::sTransformationStringID("GETransformation-TransformationData");
 
 GETransformation::GETransformation()
 {

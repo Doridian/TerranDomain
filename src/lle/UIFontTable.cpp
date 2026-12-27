@@ -11,8 +11,8 @@
 
 #include <windows.h>
 
-std::vector<GEFont *> UIFontTable::sFont;
 std::vector<UIFontTable *> UIFontTable::sFontTable;
+std::vector<GEFont *> UIFontTable::sFont;
 
 // a record of the table; the fields' names are ours
 struct UIDbFont {

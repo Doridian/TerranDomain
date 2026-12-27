@@ -2,6 +2,7 @@
 // made the models. The game never calls it.
 #include <vector>       // first: it declares the operators new[] and delete[] that lle has
 
+#include "U2DSparseArrayPointContainerListHeader.h"     // for its lists' pool, which this object makes, too
 #include "GEModel.h"
 
 #include "GELOD.h"

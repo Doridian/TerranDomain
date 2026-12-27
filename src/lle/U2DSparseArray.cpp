@@ -1,6 +1,7 @@
 #include "U2DSparseArray.h"
 
 #include "U2DSparseArrayPointContainerListHeader.h"
+#include "GELOD.h"              // for its lists' pools, which this object makes, too
 
 typedef UListNode<U2DSparseArrayPointContainerNode> ListNode;
 

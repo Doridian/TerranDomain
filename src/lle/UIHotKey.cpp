@@ -9,8 +9,8 @@
 
 #include <algorithm>
 
-std::vector<UIHotKey *> UIHotKey::sHotKey;
 TMPoll UIHotKey::sPressedPoll(50);
+std::vector<UIHotKey *> UIHotKey::sHotKey;
 U32 UIHotKey::sPressedPollAmount;
 
 // a record of the table; the fields' names are ours

@@ -802,9 +802,11 @@ noted, each step only calls earlier ones.
 | 12 | `NE`: messages (20k, much alike), protocol, record and playback, client, server | 54k |
 | 13 | `UI`: tables and backgrounds first; the other controls, `UIForm` and `UIManager` call each other (127k) | 134k |
 
-All of it is written but for what `tools/match.py` never compares: the containers' members that no code of ours
-makes, the initialisers of static variables (`$E...`; the ranges at `lle:10010000` to `10028000`, `10040000`, `10054000` and
-`10060000` hold only those two and inline destructors), and libraries.
+All of it is written, and the containers' members, too (`src/lle/*Instances.cpp`). What of `lle` has no function of
+ours that takes its place is either in `config/lle/statics.tsv` (281 functions that VC6 makes for variables, where ours are
+the same) or in `config/lle/unwritten.tsv` with its reason (83, 2.3 KB): variables that nothing uses, members of
+`vector` that the linker folded for more than 12 types, and the few that ours have inline. One more is written, but ours
+is only compared as a helper: `100609ab`, `UComputeCenterPoint`.
 
 Steps 7, 11 and 12 only need 1 to 5, and 9 and 10 don't need each other, so
 several can go in parallel. The renderers can follow step 8, `tcp` and `mss`

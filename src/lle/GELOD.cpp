@@ -1,3 +1,4 @@
+#include "U2DSparseArrayPointContainerListHeader.h"     // for its lists' pool, which this object makes, too
 #include "GELOD.h"
 
 #include <float.h>

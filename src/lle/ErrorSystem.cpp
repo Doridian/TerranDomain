@@ -17,8 +17,22 @@ enum FilterMode {
     kShowAllButFiltered
 };
 
-static FSFileSpec sLogFile;
 static std::vector<UString *> sFilters;
+static FSFileSpec sLogFile;
+
+// The one made here isn't used
+struct ErrorSystemLock {        // our name
+    ErrorSystemLock()
+    {
+        ES_VERIFY_AT(ES_SOURCE("Error System\\Error System.cpp"), 56,
+                     TSScheduler::CreateCriticalSection(this->mLock) == keseOK);
+    }
+    ~ErrorSystemLock() { TSScheduler::DestroyCriticalSection(mLock); }
+
+    TSCriticalSection *mLock;
+};
+static ErrorSystemLock sLock;
+
 static FilterMode sFilterMode = kShowAllButFiltered;
 static TSCriticalSection *sCriticalSection;
 static FILE *sLog;

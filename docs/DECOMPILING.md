@@ -114,11 +114,18 @@ differs from VC6's library, as the code shows it:
   `operator[]` that ours has inline, nothing helped: `equiv.tsv`.
 - **Members that are functions of their own** (`vector::insert` and `reserve`, all of `map` and `set` that changes
   or searches) are only declared for most files, as the bodies would count for the inliner. Their bodies are there
-  with `DINKUM_BODIES`, which only `src/ee/*Instances.cpp` define: those ask for each type's members by pointers,
+  with `DINKUM_BODIES`, which only the `*Instances.cpp` define: those ask for each type's members by pointers,
   as VC6 ignores `template void Tree::clear();`. `make instances` names what they call in turn. For a new type add
   its typedefs, and its lines to the list. A folded type isn't added.
-- `vector::insert` has three forms, one for each `*VectorInstances.cpp`: which of its calls are inline depends on
-  whether the type has a constructor and a destructor.
+- `vector::insert` has more forms than one, a `*VectorInstances.cpp` for each: which of its calls are inline depends on
+  whether the type has a constructor and a destructor, and for bytes on `x + 1` costing nothing (`DINKUM_BYTES`).
+  `operator=` is `src/dinkum/assign.inl`, with `DINKUM_ASSIGN`.
+- **A helper that the original calls and ours has inline** can often be made a call: calls of small inline functions
+  whose results nobody uses (`begin(), begin();`) make no code but spend the inliner's budget. How many is found by
+  trying; a comment beside them says what for. Where the body must not be seen at all, it's in a file of its own
+  (`src/lle/FillInstances.cpp`).
+- **What a class exports shows in its instances**: `lle`'s have `LLE_EXPORTS_NOTHING`, as VC6 makes another deleting
+  destructor (`??_E`, for arrays too) of exported classes with virtual ones.
 - **These bodies tell container types apart** that look alike at the caller: `setg` in a multimap's insert is
   `std::greater`, `setl` or `setb` the key's sign, and `EraseNodes` calls itself, so the linker folds neither it nor
   what calls it. Maps of two types that share a destructor are therefore one type.
@@ -699,7 +706,7 @@ those that are the same.
 ### Leftovers
 
 What is in none of our sources and in no list of `config/` isn't always a
-function to write. `config/ee/unwritten.tsv` has the others, with the reason:
+function to write. `config/<module>/unwritten.tsv` has the others, with the reason:
 instances of the library's templates that only others of these call, functions that
 the compiler makes (a thunk for a second base, a deleting destructor), and pieces of a
 `switch` that Ghidra took for functions.
