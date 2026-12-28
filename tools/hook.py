@@ -232,22 +232,30 @@ def cmd_place(args: argparse.Namespace) -> None:
     exe.pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     functions: list[Placed] = []
     found: dict[int, int] = {}          # the size of what matches, for the functions that Ghidra hasn't found
-    learner = learn.Learner(exe)
+    learner = learn.Learner(exe, match.JOBS)
     known = equivalents(args.module)
     for path in args.objects:
         exe.learn(fcompare.Coff(path))
-    for path in args.objects:
+
+    def compared(path: Path) -> list[tuple[int, str]]:
+        """Where each function of an object is in the original, and the verdict; (0, "") for the others."""
+        obj, out = fcompare.Coff(path), []
+        for fn in obj.functions():
+            addr = exe.exported.get(fn.name) or exe.exported.get(fcompare.plain(fn.name)) or exe.place(fn.name)
+            out.append((0, "") if addr is None else (addr, fcompare.compare(obj, fn, exe, addr)[0]))
+        return out
+
+    for path, verdicts in zip(args.objects, learn.forked(compared, args.objects, match.JOBS)):
         obj = fcompare.Coff(path)
         learner.add_object(obj, path)
-        for fn in obj.functions():
+        for fn, (addr, verdict) in zip(obj.functions(), verdicts):
             plain = fcompare.plain(fn.name)
-            addr = exe.exported.get(fn.name) or exe.exported.get(plain) or exe.place(fn.name)
-            if addr is not None:
-                verdict = fcompare.compare(obj, fn, exe, addr)[0]
+            if addr:
                 static = obj.is_static(fn)
                 functions.append(Placed(symbol=static_scope(path) * static + fn.name, name=plain, address=addr, verdict=verdict))
                 body = learn.Body(obj, fn, static_scope(path))
                 learner.known[functions[-1]["symbol"]] = addr
+                learner.verdicts.setdefault((functions[-1]["symbol"], addr), verdict)       # bodies has the first, too
                 if verdict == "match":
                     learner.matching(body, addr)
                     found.setdefault(addr, fn.end - fn.start)

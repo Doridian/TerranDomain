@@ -66,6 +66,11 @@ def unchanged_hook() -> float:
     return build()
 
 
+def places_anew() -> float:
+    objects = [str(p) for p in sorted((ROOT / "build" / "obj" / "lle").glob("*.obj"))]
+    return timed(*PY, "tools/hook.py", "place", "lle", *objects, module="lle")()
+
+
 # name, limit in seconds, what it does, and what a slow one has meant
 STEPS: list[tuple[str, float, Callable[[], float], str]] = [
     ("Wine from nothing", 3, cold_wine, "Wine starts devices (serial ports) or a desktop: WINEDLLOVERRIDES in tools/vc6.sh"),
@@ -78,6 +83,8 @@ STEPS: list[tuple[str, float, Callable[[], float], str]] = [
     ("the hook, linked again", 6, timed(*PY, "tools/hook.py", "build", "--again"),
      "what is kept in build/facts isn't found again, or a step looks through a list for each "
      "symbol, or the linker gets objects and not a library"),
+    ("where lle's functions are, from nothing", 40, places_anew,
+     "tools/learn.py goes through all names or all equivalents for each name, or compares again what hook.py has compared"),
     ("one test of lle", 2, timed(*PY, "tools/difftest.py", "--keep", "UMArcCos", module="lle"),
      "the test program looks through all names, or loads more than it needs"),
     ("every source read by clang, nothing changed", 2, timed(*PY, "tools/portcheck.py"),
