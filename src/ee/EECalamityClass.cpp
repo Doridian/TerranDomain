@@ -138,7 +138,7 @@ EECalamity *EEUnitCalamityClass::FUN_004afca6(EEUnit *target, EEComplexUnit *ori
 {
     EECalamity *calamity = new EECalamity(this, originatingUnit);
     calamity->FUN_004a8577((EEComplexUnit *)target);
-    calamity->mTargetLocation = GE3DPoint((float)target->mTileX, (float)target->mTileY, 0.0f);
+    calamity->mTargetLocation = GE3DPoint((float)target->mTileX, (float)target->GetTileY(), 0.0f);
     Slot24(calamity);
     return calamity;
 }
@@ -191,8 +191,8 @@ void EECalamityClass::FUN_00474e82(EECalamity *calamity, float milliseconds)
 
 EEUnit *FUN_004a9492(EECalamity *calamity, U32 unitClass, const GETransformation &location, S32 player)
 {
-    U32 owner = calamity->mPlayerNumber;
     EEUnit *unit = NULL;
+    U32 owner = calamity->mPlayerNumber;
     if (player != -1)
         owner = player;
     EEUnitClass *unitClassOf = EEUnitClass::FUN_005e7c16(unitClass);

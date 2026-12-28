@@ -121,13 +121,13 @@ S32 EEE3DPulseCannonBall::Slot30()
 S32 EEE3DPulseCannonBall::Slot18()
 {
     EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
-    GETransformation transformation(mTransformation);
-    GETransformation otherTransformation(transformation);
+    GETransformation transformation = mTransformation;
+    GETransformation otherTransformation = transformation;
     U32 screen = DAT_00919428;
     GEModel *model = mGraphic->mModel;
     GEModel *other = mGraphic->mModels[1];
-    GEMaterial *otherMaterial = other->GetMaterial(0);
     GEMaterial *material = model->GetMaterial(0);
+    GEMaterial *otherMaterial = other->GetMaterial(0);
     float size = mEffect->GetField_7c();
     float left;
     GERasterizer *rasterizer = DAT_00919794;

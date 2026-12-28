@@ -209,8 +209,8 @@ void EEUCAirplane::FUN_005fb8e7(const GE3DPoint &from, EEComplexUnit *unit)
     EEUGAttackUnit *attack = dynamic_cast<EEUGAttackUnit *>(goal);
     EEUGExplore *explore = dynamic_cast<EEUGExplore *>(goal);
     EEUGPatrol *patrol = dynamic_cast<EEUGPatrol *>(goal);
-    EEUGAttackGround *attackGround = dynamic_cast<EEUGAttackGround *>(goal);
     EEUnit *target;
+    EEUGAttackGround *attackGround = dynamic_cast<EEUGAttackGround *>(goal);
 
     if (location != NULL) {
         place.SetX(location->mLocation.GetX());
@@ -242,7 +242,7 @@ void EEUCAirplane::FUN_005fb8e7(const GE3DPoint &from, EEComplexUnit *unit)
             place.SetY(targetComplex->GetY());
         } else {
             place.SetX(target->mTileX + target->mClass->mField_194 * 0.5f);
-            place.SetY(target->mTileY + target->mClass->mField_194 * 0.5f);
+            place.SetY(target->GetTileY() + target->mClass->GetField_194() * 0.5f);
         }
     }
     place.SetZ(mField_1d4);

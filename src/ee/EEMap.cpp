@@ -18,8 +18,12 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "../common/NoItems.h"
 
 #include <string.h>
+
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const float EEMap::DAT_0082c550 = 0.40824828f;
 
@@ -772,6 +776,7 @@ void EEMap::FUN_0051371f()
     GETerrainMesh &mesh = mTerrainMesh;
     U32 water = 0;
     U32 id;
+    SPEND4(kNoItems), SPEND4(kNoItems);
     for (U32 i = 0; i < EETerrainTable::GetCount(); i++) {
         EETerrainTable *terrain = EETerrainTable::FUN_004d5d21(i);
         GETextureSet *textures = NULL;

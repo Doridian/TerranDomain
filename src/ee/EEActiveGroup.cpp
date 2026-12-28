@@ -27,9 +27,13 @@
 #include "UnitFunctions.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"
+#include "../common/NoItems.h"
 
 #include <algorithm>
 #include <float.h>
+
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const U32 kUnitClass42 = 0x42;              // moves without a speed of its own
 const U32 kUnitClass5a = 0x5a;
@@ -528,6 +532,7 @@ void EEActiveGroup::FUN_005db641()
 
 void EEActiveGroup::FUN_005dce49()
 {
+    SPEND4(kNoItems);
     mUnknownb0 = DAT_00917bb0.GetField_0(49);
     mSpeed.mAverage = 0.0f;
     mSpeed.mHighest = 0.0f;
@@ -1143,27 +1148,27 @@ void EEActiveGroup::FUN_005de807()
 void EEActiveGroup::FUN_005de859(EEComplexUnit *target)
 {
     EEActiveGroup *others = NULL;
-    EEActiveGroup *attackers = NULL;
     EEComplexUnit *unit = NULL;
+    EEActiveGroup *attackers = NULL;
     U32 i = 0;
 
     while (i < FUN_0055d82a()) {
         unit = FUN_0055d81b(i);
-        if (unit->mUnknown335 && unit->mHitPoints > 0 && unit->mClass->GetIsCitizen()) {
-            i++;
-        } else {
+        if (!(unit->mUnknown335 && unit->mHitPoints > 0 && unit->mClass->GetIsCitizen())) {
             FUN_005f6e9e(unit);
-            if (unit->mHitPoints > 0 && unit->mUpgrade->mSpeed > 0.0f) {
-                if (target->mClass->mFamily == 17 && unit->FUN_004c02a3(target->mClass)) {
-                    if (attackers == NULL)
-                        attackers = new EEActiveGroup(mPlayer);
-                    attackers->FUN_005f62fd(unit);
-                } else {
-                    if (others == NULL)
-                        others = new EEActiveGroup(mPlayer);
-                    others->FUN_005f62fd(unit);
-                }
+            if (!(unit->mHitPoints > 0 && unit->mUpgrade->mSpeed > 0.0f))
+                continue;
+            if (!(target->mClass->mFamily == 17 && unit->FUN_004c02a3(target->mClass))) {
+                if (others == NULL)
+                    others = new EEActiveGroup(mPlayer);
+                others->FUN_005f62fd(unit);
+            } else {
+                if (attackers == NULL)
+                    attackers = new EEActiveGroup(mPlayer);
+                attackers->FUN_005f62fd(unit);
             }
+        } else {
+            i++;
         }
     }
     if (others != NULL) {
@@ -1172,7 +1177,7 @@ void EEActiveGroup::FUN_005de859(EEComplexUnit *target)
         way.SetX(target->GetTileX() + 0.5f - others->FUN_004039d7()->GetX());
         way.SetY(target->GetTileY() + 0.5f - others->FUN_004039d7()->GetY());
         float yaw = UMArcTan2(-way.GetX(), way.GetY());
-        others->FUN_005dd436(new EEUGLocation(GE2DPoint(target->mTileX + 0.5f, target->mTileY + 0.5f), true, true, true,
+        others->FUN_005dd436(new EEUGLocation(GE2DPoint(target->mTileX + 0.5f, 0.5f + target->GetTileY()), true, true, true,
                                               yaw, false, 0),
                               mUnknownb5);
         others->mUnknown6c = 8000;
@@ -1340,7 +1345,7 @@ bool EEActiveGroup::FUN_005df185(const GE3DPoint &location)
         if (unit != NULL) {
             EEUnitClass *unitClass = ((EEComplexUnit *)unit)->mClass;
             if (location.DistanceToSquared(i->second)
-                < (float)(unitClass->GetInnerCollisionSphere() * 0.5f) * (float)(unitClass->GetInnerCollisionSphere() * 0.5f))
+                < (float)(((EEComplexUnit *)unit)->FUN_005e7c22()->GetInnerCollisionSphere() * 0.5f) * (float)(unitClass->GetInnerCollisionSphere() * 0.5f))
                 isTaken = true;
         }
     }

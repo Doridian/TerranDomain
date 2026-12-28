@@ -228,8 +228,7 @@ bool EECCHurricane::Slot4c(EEComplexUnit *unit, S32 x, S32 y)
     else {
         result = EEWorld::DAT_00918300.GetMap()->FUN_0051871b(x, y, mEdgeDistance);
         if (result) {
-            EEUnitClass *unitClass = EEUnitClass::FUN_005e7c16(mUnitClass);
-            float radius = unitClass->mInnerCollisionSphere * 1.5f;
+            float radius = 1.5f * EEUnitClass::FUN_005e7c16(mUnitClass)->GetInnerCollisionSphere();
             GE3DPoint location(x + 0.5f, y + 0.5f, 0.0f);
             FUN_00635f39(location, radius, units);
             // none where there is another

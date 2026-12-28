@@ -81,7 +81,8 @@ void EEAIAStarPathGraphGoal::FUN_0041e48d(std::vector<U2DPoint<S32> > &places, s
 {
     U2DPoint<S32> place;
     S32 id = 0;
-    bool isMore = mStorage->FUN_0041a3a5(place, id);
+    const bool &theIsMore = mStorage->FUN_0041a3a5(place, id);
+    bool isMore = theIsMore;
     if (isMore) {
         if (places.empty() || !place.IsAt(places.back()))
             places.push_back(place);
@@ -90,11 +91,11 @@ void EEAIAStarPathGraphGoal::FUN_0041e48d(std::vector<U2DPoint<S32> > &places, s
             place.SetXY(0, 0);
             id = 0;
             isMore = mStorage->FUN_0041a49c(place, id);
-            if (isMore == true) {
-                if (places.empty() || !place.IsAt(places.back()))
-                    places.push_back(place);
-                way.push_back(id);
-            }
+            if (isMore != true)
+                continue;
+            if (places.empty() || !place.IsAt(places.back()))
+                places.push_back(place);
+            way.push_back(id);
         } while (isMore);
     }
 }

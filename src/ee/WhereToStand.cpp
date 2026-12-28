@@ -173,7 +173,7 @@ bool FUN_0062c697(std::vector<U2DPoint<S32> > &tiles, EEComplexUnit *unit, EEUni
     S32 y;
 
     if (other->mLink != NULL)
-        land = other->mClass->FUN_00620b3a(other->GetComplexUnit(), unit->GetComplexUnit());
+        land = other->GetClass()->FUN_00620b3a(other->GetComplexUnit(), unit->GetComplexUnit());
     for (std::vector<U2DPoint<S32> >::iterator tile = tiles.begin(); tile != tiles.end() && !result; ++tile) {
         if (unit->mComplexUnit == NULL || FUN_0062c7c8(*tile, unit->mComplexUnit))
             result = true;
@@ -183,7 +183,7 @@ bool FUN_0062c697(std::vector<U2DPoint<S32> > &tiles, EEComplexUnit *unit, EEUni
         result = result
             && (continent == NULL || land == NULL || land == continent
                 || ((unit->mClass->mTerrain & kUnitOnWater) && DAT_00917bc8.IsConnected(continent->mNumber, land->mNumber)))
-            && FUN_0062bfca(unit->GetComplexUnit(), NULL, other->mTileX, other->mTileY, other->GetClass()->GetField_194(), (*tile).GetX(),
+            && FUN_0062bfca(unit->GetComplexUnit(), NULL, other->GetTileX(), other->mTileY, other->GetClass()->GetField_194(), (*tile).GetX(),
                             (*tile).GetY(), false, &location)
             && (isBlockedOk
                 || !FUN_00637d65((*tile).GetX(), (*tile).GetY(), other->GetTileX(), other->GetTileY(), &between, &x, &y));

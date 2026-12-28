@@ -18,6 +18,10 @@
 #include "EmpireEarth.h"
 #include "LobbyWindow.h"
 #include "RTSRenderObject.h"
+#include "../common/NoItems.h"
+
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 #define RTS_FILE "C:\\sssi development\\RTS Engine\\Graphics\\RTSGraphics.cpp"
 
@@ -210,6 +214,7 @@ void RTSGraphics::FUN_0051015d(bool drawsMouse, bool showsScene)
     S32 result;
     GE2DPoint origin;
 
+    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
     if (mMovie != NULL && ((mMovie->GetIsReady() && mMovie->GetIsPlaying()) || mMovie->GetJustStarted())) {
         mIsMovieShown = true;
         result = mMovie->RenderFrame();

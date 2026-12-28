@@ -174,20 +174,22 @@ void EEGraphicObject::DeleteAll()
 
 void EEGraphicObject::FUN_004d1ad4(GEModel *model, const GETransformation &parent)
 {
+    Turret_004d3cca *turret;
+    EEWheel *wheel;
     GE3DPoint origin;
     GE3DPoint location;
     GEVector forward(0.0f, 1.0f, 0.0f);             // nothing uses what becomes of it
     GEVector direction;
 
     if (model != NULL) {
-        GETransformation place(false);
+        GETransformation place = false;
 
         parent.Apply(model->GetInternalTransform(0), place);
         place.Apply(forward, direction);
         if (model->GetName().Equals(kTurretName, strlen(kTurretName))) {
             place.Apply(origin, location);
 
-            Turret_004d3cca *turret = new Turret_004d3cca(location, place, model);
+            turret = new Turret_004d3cca(location, place, model);
 
             mTurrets.push_back(turret);
         } else if (EEOrbital::FUN_005f8e3f(model)) {
@@ -195,7 +197,7 @@ void EEGraphicObject::FUN_004d1ad4(GEModel *model, const GETransformation &paren
 
             mOrbitals.push_back(orbital);
         } else if (EEWheel::FUN_0062890f(model)) {
-            EEWheel *wheel = new EEWheel(model);
+            wheel = new EEWheel(model);
 
             mWheels.push_back(wheel);
         }

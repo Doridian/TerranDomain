@@ -107,7 +107,7 @@ S32 EEE2DFireTrail::Slot4c()
 {
     GE3DPoint location = mLocation;
     GEVector wind = EEWorld::DAT_00918300.mWind;
-    float tick = gPhysicsThread->GetTickTime();
+    const float &tick = gPhysicsThread->GetTickTime();
     S32 result = keseOK;
     U32 duration = mEffect->mField_8c;
 

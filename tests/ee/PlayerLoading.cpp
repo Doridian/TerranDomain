@@ -152,3 +152,21 @@ DIFFTEST(PlayerLoads, "EEPlayer::FUN_0055fc01")
         player->mUnknown7ac.~UString();
     }
 }
+
+// a list of numbers, which goes behind what is there already
+DIFFTEST(SavedList, "FUN_0047bc46")
+{
+    S32 (*load)(FSFile &, std::vector<U32> &, UString);
+
+    t.Function(load);
+    while (t.Case(1000)) {
+        ScriptedFile file(t, t.OneIn(3) ? t.Random(0, 12) : 2000, t.OneIn(3) ? t.Random(1, 12) : 0);
+        std::vector<U32> items;
+
+        items.resize(t.Random(0, 3), 1234);
+        file.SetMost(t.OneIn(20) ? 0 : 20);
+        t.Put(load(file, items, UString("List")));
+        t.Put(file.GetCount());
+        PutAll(t, items);
+    }
+}

@@ -145,16 +145,14 @@ void EEUGLoadContainer::DumpOOSInformation(FILE *file)
 
 S32 EEUGLoadContainer::FUN_0060aa2a()
 {
-    float value;
-    S32 sum;
 
-    value = mActualDestination.GetX();
-    sum = *(S32 *)&value;
+    float value = mActualDestination.GetX();
+    S32 sum = *(S32 *)&value;
     value = mActualDestination.GetY();
     sum += *(S32 *)&value;
     value = mActualDestination.GetZ();
     sum += mLoadableUnits.FUN_0040dd91() + *(S32 *)&value;
-    S32 other = (mContainer != NULL ? mContainer->mUnitID : 0) + mContainerRendezvousTile.GetX() +
+    S32 other = (mContainer != NULL ? mContainer->GetUnitID() : 0) + mContainerRendezvousTile.GetX() +
                 mContainerRendezvousTile.GetY() + mLoadableUnitRendezvousTile.GetX() +
                 mLoadableUnitRendezvousTile.GetY();
     value = mMinimumLoadingDistanceSquared;

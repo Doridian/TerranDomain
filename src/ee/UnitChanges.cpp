@@ -109,7 +109,7 @@ void FUN_0062f0e8(EEPlayer *player, EEUnitClass *from, S32 technology)
 EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass)
 {
     EEComplexUnit *other = FUN_0062f2e5(unit, player, unitClass)->mComplexUnit;
-    float share = (float)unit->mHitPoints / unit->mUpgrade->mHitPoints;
+    const float &share = (float)unit->mHitPoints / unit->mUpgrade->mHitPoints;
 
     other->FUN_00616f30(AT_LEAST_ONE(URound(other->mUpgrade->mHitPoints * share)));
     EEComplexUnit *old = unit->mComplexUnit;
@@ -119,12 +119,12 @@ EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass)
     if (old->mPlayer == other->mPlayer) {
         for (S32 i = 0; i < kSavedGroupCount; i++) {
             EESavedGroup *group = other->GetPlayer()->mSavedGroups[i];
-            if (group != NULL) {
-                for (U32 j = 0; j < group->FUN_0055d82a(); j++) {
-                    if (group->FUN_0055d81b(j) == old) {
-                        group->FUN_005f62fd(other);
-                        break;
-                    }
+            if (group == NULL)
+                continue;
+            for (U32 j = 0; j < group->FUN_0055d82a(); j++) {
+                if (group->FUN_0055d81b(j) == old) {
+                    group->FUN_005f62fd(other);
+                    break;
                 }
             }
         }

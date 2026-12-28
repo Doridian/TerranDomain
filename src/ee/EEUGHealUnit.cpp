@@ -213,10 +213,10 @@ void EEUGHealUnit::FUN_0060d7a5(EEComplexUnit *unit)
         (unit->mPlayer == mHealee->mPlayer || mHealee->GetPlayer()->mIsEnemy[unit->mPlayer->mPlayerNumber] == 0)) {
         mElapsedTime += elapsed;
         if (mElapsedTime > 1000) {
-            S32 healing = unit->mUpgrade->mHealingPoints;
-            S32 hitPoints = mHealee->mHitPoints;
-            S32 full = mHealee->mUpgrade->mHitPoints;
-            mHealee->FUN_00616f30(healing + hitPoints < full ? healing + hitPoints : full);
+            S32 healing(unit->mUpgrade->mHealingPoints);
+            mHealee->FUN_00616f30(healing + mHealee->GetHitPoints() < mHealee->mUpgrade->mHitPoints
+                                      ? healing + mHealee->mHitPoints
+                                      : mHealee->mUpgrade->GetHitPoints());
             mElapsedTime -= 1000;
         }
     }

@@ -138,8 +138,11 @@ EEUnit *FUN_0062ef8a(EEPlayer *player, U32 unitClass, S32 x, S32 y)
         while ((part = part->mUnknown1d0) != NULL)
             part->FUN_00616f30(1);
     }
-    S32 id = what->mTech;
-    EETechTreeNode *technology = player->mTechTree->FUN_004019a1(id);
+    S32 theId = what->mTech;
+    S32 id = theId;
+    EETechTreeNode *theTechnology = player->GetTechTree()->FUN_004019a1(id);
+    EETechTreeNode *aTechnology = theTechnology;
+    EETechTreeNode *technology = aTechnology;
     if (building->mClass->mIndex != kFarm) {
         player->FUN_0055be2c(technology, 32, 1.0f);
         if (building->mLink != NULL)

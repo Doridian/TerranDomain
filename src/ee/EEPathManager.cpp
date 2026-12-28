@@ -475,8 +475,9 @@ bool EEPathManager::FUN_004a189c(EEComplexUnit *unit, EEMap *map, const U2DPoint
                                  const U2DRectangle<S32> &bounds, std::vector<U2DPoint<S32> > &way, U32 id, S32 limit,
                                  EEAIBoundedPathGoalModifierBase *modifier, std::vector<U2DPoint<S32> > *tiles)
 {
+    U2DPoint<S32> theStart = from;
+    U2DPoint<S32> start = theStart;
     U2DRectangle<S32> area = bounds;
-    U2DPoint<S32> start = from;
     U2DPoint<S32> end = to;
     S32 steps = limit;
 
@@ -515,7 +516,7 @@ bool EEPathManager::FUN_004a189c(EEComplexUnit *unit, EEMap *map, const U2DPoint
         area.SetTop(from.GetY() - steps - 1 > 0 ? from.GetY() - steps - 1 : 0);
         area.SetLeft(from.GetX() - steps - 1 > 0 ? from.GetX() - steps - 1 : 0);
         S32 last = map->GetSize() - 1;
-        area.SetRight(from.GetX() + steps + 1 < last ? from.GetX() + steps + 1 : last);
+        area.SetRight(from.GetX() + steps + 1 < last ? from.GetX() + steps + 1 : (map->mSize - 1));
         area.SetBottom(from.GetY() + steps + 1 < last ? from.GetY() + steps + 1 : last);
     }
     mBoundedMachine->GetGoal().mBounds = area;
@@ -534,10 +535,10 @@ void EEPathManager::FUN_004a1aff(EEComplexUnit *unit, const U2DPoint<S32> &from,
                                  bool isInOneTurn, S32 limit, bool withGraph, EEAIGraphPathGoalModifierBase *modifier)
 {
     U2DPoint<S32> next;
-    EEMap *map = EEWorld::DAT_00918300.GetMap();
     U2DPoint<S32> end = to;
     U2DPoint<S32> start = from;
     bool isRunning = false;
+    EEMap *map = EEWorld::DAT_00918300.GetMap();
     bool isAlone = true;                            // the graph gave no places on the way
 
     if (from.GetX() == -10000 || from.GetY() == -10000)
@@ -668,6 +669,7 @@ void EEPathManager::FUN_004a2034(std::vector<GE3DPoint> &way, const std::deque<E
     std::vector<GE3DPoint> rest;
     bool isFound = false;
 
+    way.size(), way.size();
     rest.reserve(way.size() > waypoints.size() ? way.size() : waypoints.size());
     for (S32 i = waypoints.size() - 1; i >= 0 && !isFound; i--) {
         S32 y = UMFloor(waypoints[i].mLocation.GetY());
@@ -842,8 +844,11 @@ bool EEPathManager::FUN_004a2a4c(EEPathManagerNode *node)
     U2DPoint<S32> to;
     bool result = FUN_004a26e3(unit, node->GetRequest(), (GraphMachine *)node->GetGraphMachine());
     if (unit != NULL) {
-        from.SetX(node->GetUnit()->mTileX);
-        from.SetY(node->GetUnit()->mTileY);
+        const S32 &tileX = node->mUnit->GetTileX();
+        U32 tileY = node->mUnit->GetTileY();
+        from.SetX(tileX);
+        U32 theTileY = tileY;
+        from.SetY(theTileY);
         EEUGLocation *location = dynamic_cast<EEUGLocation *>(unit->GetCurrentGoal());
         if (location != NULL && location->mIsAutoWaypoint && unit->mTile != NULL) {
             to.SetXY(UMFloor(location->mLocation.GetX()), UMFloor(location->mLocation.GetY()));

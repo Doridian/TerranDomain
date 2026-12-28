@@ -60,20 +60,22 @@ void EEUGLoadGarrison::FUN_006141b6()
 void EEUGLoadGarrison::FUN_00614203()
 {
     S32 tech = mContainer->mClass->mField_340;
-    EEPlayer *player = mContainer->GetPlayer();
     mIsValid = false;
-    EETechTreeNode *node = player->mTechTree->FUN_004019a1(tech);
+    EEPlayer *player = mContainer->GetPlayer();
+    EETechTreeNode *node = player->GetTechTree()->FUN_004019a1(tech);
     if (node != NULL) {
         EEEvent *event = EEEvent::Get(node->GetEvent());
         U32 effect = event->FUN_005bd4cb(0);
         mGarrisonUpgrade = (effect < kEffectCount ? &DAT_00919e70[effect] : NULL)->newObject;
         EEUnitClass *upgrade = EEUnitClass::DAT_009418a0[mGarrisonUpgrade];
         if (upgrade != NULL) {
-            EETechTreeNode *upgradeNode = player->mTechTree->FUN_004019a1(upgrade->mTech);
-            if (upgradeNode != NULL && upgradeNode->FUN_005be746()) {
-                mGarrisonCost = mContainer->mClass->mField_338;
-                mIsValid = true;
-            }
+            S32 theTech = upgrade->mTech;
+            EETechTreeNode *upgradeNode = player->GetTechTree()->FUN_004019a1(theTech);
+            if (upgradeNode != NULL)
+                if (upgradeNode->FUN_005be746()) {
+                    mGarrisonCost = mContainer->mClass->mField_338;
+                    mIsValid = true;
+                }
         }
     } else if (mContainer->mClass->mIndex == 41 || mContainer->mClass->mIndex == 698) {
         mGarrisonUpgrade = 0;

@@ -138,9 +138,11 @@ void EEAIContinent::FUN_0042210b(U16 area)
 
 void EEAIContinent::FUN_0042217c(bool isUnique)
 {
+    std::vector<U2DPoint<S32> >::iterator theEnd;
     std::sort(mShore.begin(), mShore.end());
     if (isUnique) {
-        std::vector<U2DPoint<S32> >::iterator end = std::unique(mShore.begin(), mShore.end());
+        theEnd = std::unique(mShore.begin(), mShore.end());
+        std::vector<U2DPoint<S32> >::iterator &end = theEnd;
         if (end != mShore.end())
             mShore.erase(end, mShore.end());
     }

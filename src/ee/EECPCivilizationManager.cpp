@@ -300,8 +300,8 @@ void EECPCivilizationManager::FUN_0046cd18()
     U32 count = 0;
     U32 unfinished = 0;
     EETechTree *tree = mPlayer->mTechTree;
-    EEMap *map = EEWorld::DAT_00918300.GetMap();
-    bool isWithoutSea = map != NULL && map->GetIsWithoutSea();
+    U32 theIsWithoutSea = EEWorld::DAT_00918300.GetMap()->GetIsWithoutSea();
+    bool isWithoutSea = EEWorld::DAT_00918300.GetMap() != NULL && theIsWithoutSea;
 
     if (mPlayer->mBuildsAndRepairs && mBuilds) {
         for (at = mUnitCounts.begin(); at != mUnitCounts.end(); ++at) {
@@ -394,12 +394,12 @@ void EECPCivilizationManager::FUN_0046cd18()
                 }
                 if (toBuild > 0 && !mBuild->FUN_00465640(unitClass)) {
                     // the farms come with a granary
-                    if (unitClass == kFarm && unfinished == 0) {
+                    if (!(unitClass == kFarm && unfinished == 0)) {
+                        for (S32 i = 0; i < toBuild; i++)
+                            mBuild->FUN_0046802d(unitClass, true, false);
+                    } else {
                         if (!mBuild->FUN_00465640(kGranary))
                             mBuild->FUN_0046802d(kGranary, true, false);
-                    } else {
-                        for (U32 i = 0; i < toBuild; i++)
-                            mBuild->FUN_0046802d(unitClass, true, false);
                     }
                 }
             }

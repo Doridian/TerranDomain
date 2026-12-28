@@ -3,9 +3,13 @@
 #include "DbCPBehavior.h"
 #include "EESETSEffectMacros.h"
 #include "EEUnitClass.h"
+#include "../common/NoItems.h"
 
 #include <algorithm>
 #include <stdio.h>
+
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 EESETSETAI::EESETSETAI()
 {
@@ -624,6 +628,7 @@ void EESETSETSetAIAttribute::FUN_0057e942(Class_00571b93 *controls)
     UIEvent *event;
     U32 i;
 
+    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
     location.SetXY(405.0f, 473.0f);
     rectangle = PLACE(location, 200.0f);
     gResource->GetString(0x7695, text);
@@ -684,9 +689,6 @@ void EESETSETSetAIAttribute::FUN_0057e942(Class_00571b93 *controls)
     PUT_SLIDER(controls->mSliders[2], controls->mLabels[12]);
     location.SetX(controls->mSliders[2]->GetRectangle().GetRight() + 1.0f);
     PUT_NUMBER(controls->mLabels[12], 49.0f);
-    SPEND4(SCENARIO->mObjects), SPEND4(SCENARIO->mObjects), SPEND4(SCENARIO->mObjects),
-        SPEND4(SCENARIO->mObjects), SPEND4(SCENARIO->mObjects), SPEND4(SCENARIO->mObjects),
-        SPEND4(SCENARIO->mObjects), SCENARIO->mObjects.size();
 }
 
 void EESETSETSetAIAttribute::FUN_0057d409(U32 line, Class_00571b93 *controls)

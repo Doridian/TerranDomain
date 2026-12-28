@@ -5,6 +5,7 @@
 #include "EEPhysics.h"
 #include "EmpireEarth.h"
 #include "UnitsInArea.h"
+#include "../common/NoItems.h"
 
 extern EEInfluenceTable *DAT_00918e20;
 
@@ -65,6 +66,7 @@ void EEAIArea::FUN_00411242(const std::vector<U2DPoint<S32> > &tiles)
 
 void EEAIArea::FUN_004112a0(EEInfluenceTable *table)
 {
+    kNoItems.size(), kNoItems.size();
     if (table != NULL) {
         mRegions.SetTopLeft(table->GetRegion(mHull.GetBounds().GetTopLeft().GetX(), mHull.GetBounds().GetTopLeft().GetY()));
         mRegions.SetBottomRight(table->GetRegion(mHull.GetBounds().GetBottomRight().GetX(), mHull.GetBounds().GetBottomRight().GetY()));

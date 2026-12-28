@@ -81,7 +81,7 @@ void EEAIAStarStorage::FUN_0041f876(EEAIAStarNode *node)
             return;
         }
     }
-    S32 hash = GetHash(node->mX, node->mY);
+    const S32 &hash = GetHash(node->mX, node->mY);
     EEAIAStarNode *first = mOpenByHash[hash];
     if (first != NULL)
         first->mPrevious = node;
@@ -133,9 +133,10 @@ bool EEAIAStarStorage::FUN_0041f9f2(S32 &x, S32 &y)
             result = FUN_0041fa8b(x, y);
         } else {
             x = mGoalNode->mX;
-            y = mGoalNode->mY;
-            mWayNode = NULL;
+            U32 theY = mGoalNode->mY;
+            y = theY;
             result = true;
+            mWayNode = NULL;
         }
     }
     return result;
@@ -353,18 +354,18 @@ EEAIAStarNode *EEAIAStarStorage::FUN_0041fe7e(const U2DPoint<S32> &goal)
     EEAIAStarNode *node;
 
     for (node = mCheapest; node != NULL; node = node->mNext) {
-        S32 distance = GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY());
+        const S32 &distance = GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY());
         if (least == -1 || distance < least) {
             closest = node;
             least = distance;
         }
     }
     for (node = mOpen; node != NULL; node = node->mNext) {
-        S32 distance = GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY());
-        if (least == -1 || distance < least) {
-            closest = node;
-            least = distance;
-        }
+        S32 distance(GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY()));
+        if (!(least == -1 || distance < least))
+            continue;
+        closest = node;
+        least = distance;
     }
     for (S32 i = mHashSize - 1; i >= 0; i--) {
         for (node = mOpenByHash[i]; node != NULL; node = node->mNext) {
@@ -512,19 +513,21 @@ void EEAIAStarStorage::FUN_00414cae(S32 width, S32 height)
         delete[] mStates;
         mStates = new unsigned char[mWidth * mHeight];
     }
-    if (mHasLookedAt && lookedAt.GetLeft() <= lookedAt.GetRight() && lookedAt.GetTop() <= lookedAt.GetBottom()) {
+    if (!(mHasLookedAt && lookedAt.GetLeft() <= lookedAt.GetRight() && lookedAt.GetTop() <= lookedAt.GetBottom())) {
+        memset(mStates, 0, mWidth * mHeight);
+    } else {
         S32 top = 0;
         if (lookedAt.GetTop() - 2 >= 0)
             top = lookedAt.GetTop() - 2;
+        U32 theLeft = lookedAt.GetLeft();
+        S32 lookedLeft = theLeft;
         S32 left = 0;
-        if (lookedAt.GetLeft() - 2 >= 0)
+        if (lookedLeft - 2 >= 0)
             left = lookedAt.GetLeft() - 2;
         S32 right = mWidth - 1 < lookedAt.GetRight() + 2 ? mWidth - 1 : lookedAt.GetRight() + 2;
         S32 bottom = mHeight - 1 < lookedAt.GetBottom() + 2 ? mHeight - 1 : lookedAt.GetBottom() + 2;
         S32 first = mWidth * left + top;
         memset(mStates + first, 0, mWidth * right - first + bottom);
-    } else {
-        memset(mStates, 0, mWidth * mHeight);
     }
     mHasLookedAt = false;
     mLookedAt.Clear();

@@ -111,16 +111,17 @@ bool FUN_0062cbb3(EEComplexUnit *unit, EEUnitClassUpgrade *upgrade, const GE3DPo
 {
     EEUnitClass *unitClass = unit->mClass;
     float distance = UMFastMath::Sqrt(SQUARE(from.GetX() - to.GetX()) + SQUARE(from.GetY() - to.GetY()));
-    float square = distance * distance;
-    float fall = GetFall(upgrade->GetUnknownc0(), upgrade->mUnitClass->mField_dc->mAcceleration, square);
+    float fall = GetFall(upgrade->GetUnknownc0(), upgrade->mUnitClass->mField_dc->GetAcceleration(), (distance * distance));
+    float theFall = fall;
     float result;
     bool isInReach;
-    float under = square - 4.0f * (fall - (to.GetZ() - from.GetZ())) * fall;
+    float under = (distance * distance) - 4.0f * (theFall - (to.GetZ() - from.GetZ())) * theFall;
 
     if (under >= 0.0f) {
         float root = sqrt(under);
-        float low = UMArcTan((root - distance) / (2.0f * fall));
-        float high = UMArcTan((-distance - root) / (2.0f * fall));
+        float low(UMArcTan((root - distance) / (theFall * 2.0f)));
+        float high;
+        high = UMArcTan((-distance - root) / (2.0f * theFall));
         if (low > high) {
             float swap = low;
             low = high;
@@ -756,9 +757,10 @@ EEUnit *FUN_0062ebee(EEComplexUnit *unit, S32 x, S32 y, float factor)
 {
     U2DRectangle<S32> area;
     EEUnit *result = NULL;
-    EEInfluenceTable *influence = EEWorld::DAT_00918300.GetInfluence();
-    float range = unit->mUpgrade->mRange * factor;
+    float theRange = unit->mUpgrade->mRange;
+    float range = theRange * factor;
     float sight = unit->mUpgrade->mLineOfSight;
+    EEInfluenceTable *influence = EEWorld::DAT_00918300.GetInfluence();
     U32 player = unit->mPlayer->mPlayerNumber;
     S32 distance = range > sight ? UMCeil(range) : UMCeil(sight);
 

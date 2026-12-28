@@ -68,7 +68,7 @@ S32 EEE2DPulseWave::Slot30()
 
 S32 EEE2DPulseWave::Slot18()
 {
-    GETransformation transformation(false);
+    GETransformation transformation = false;
     U32 screen = DAT_00919428;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
@@ -91,7 +91,8 @@ S32 EEE2DPulseWave::Slot18()
 
     material->SetTexture(texture, screen);
 
-    float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnWidth;
+    float count = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnWidth;
+    float size = count;
 
     transformation.SetOrientationYPR(EEWorld::DAT_00918300.GetUnknownc4(), 0.0f, 0.0f);
     const GE3DPoint &point = mLocation;

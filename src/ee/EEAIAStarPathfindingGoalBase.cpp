@@ -145,7 +145,7 @@ bool Class_0041d812::FUN_0041d920(EEComplexUnit *unit)
         || unit->mUnknown320 > gPhysicsThread->mTime) {
         FUN_0063305a(unit, tiles, !mUnknown31 ? 1.0f : 2.0f);
         for (S32 i = tiles.size() - 1; i >= 0; i--) {
-            if (!mGoal.IsAt(tiles[i]) && mKnown.find(tiles[i]) == mKnown.end())
+            if (!mGoal.IsAt(tiles[i]) && mKnown.find(tiles.begin()[i]) == mKnown.end())
                 mTiles.push_back(tiles[i]);
         }
     }

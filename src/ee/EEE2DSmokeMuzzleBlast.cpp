@@ -206,9 +206,9 @@ S32 EEE2DSmokeMuzzleBlast::Slot4c()
     GE3DPoint location;
     float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
     float speed = mEffect->GetField_ac() * gPhysicsThread->GetUnknown8c();
+    mTime += tick;
     U32 duration = mEffect->mField_8c;
 
-    mTime += tick;
     if (mTime <= duration) {
         float left = 1.0f - mTime / mEffect->GetField_b0();
 

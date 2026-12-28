@@ -218,13 +218,15 @@ void EEComputerPlayer::FUN_0042f7a5()
 void EEComputerPlayer::FUN_0042f912(U32 time)
 {
     std::vector<S32> tasks;
+    SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks),
+        SPEND4(tasks), tasks.size();
     std::vector<S32> later;             // these in any order
     U32 untilAttack = 0;
     U32 untilAdvance = 0;
     U32 attackMargin = mUnknowne24 * 1000;
     U32 advanceMargin = mUnknowne28 * 1000;
-    U32 most = mPrioritiesMore + 1;
     U32 count;
+    S32 most = 1 + mPrioritiesMore;
     U32 i;
 
     if (mUnknowned8 > time)
@@ -241,9 +243,8 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
     mExploration->mIsActive = false;
     mCombatManager->mIsActive = false;
     if (FUN_00431156()) {
-        S32 task;
 
-        task = kTaskAdvance;
+        S32 task = kTaskAdvance;
         tasks.push_back(task);
         task = kTaskGather;
         tasks.push_back(task);
@@ -345,7 +346,7 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
             std::vector<S32>::iterator first = later.begin();
             std::vector<S32>::iterator last = later.end();
 
-            FUN_00440311(first, last);
+            FUN_00440311(later.begin(), later.end());
             tasks.insert(tasks.end(), later.begin(), later.end());
             for (i = 0; i < tasks.size(); i++)
                 tasks[i];
@@ -356,7 +357,7 @@ void EEComputerPlayer::FUN_0042f912(U32 time)
 
     for (i = 0, count = tasks.size(); i < count && i < most; i++) {
         tasks[i];
-        switch (tasks[i]) {
+        switch (tasks.begin()[i]) {
         case kTaskAdvance:
             mCivilization->mAdvances = true;
             break;

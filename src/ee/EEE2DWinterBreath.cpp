@@ -111,8 +111,8 @@ S32 EEE2DWinterBreath::Slot18()
     GEColor color(1.0f, 1.0f, 1.0f);
     GE3DPoint location = mDrawnLocation;
     U32 duration = mDuration;
-    U32 every = mEffect->mField_84;
     float share = mDrawnTime / duration;
+    U32 every = mEffect->mField_84;
     float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
     float secondSize = size * 0.95f;
     float thirdSize = size * 0.85f;

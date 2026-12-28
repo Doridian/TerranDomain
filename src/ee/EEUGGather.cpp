@@ -30,6 +30,9 @@
 
 #include <algorithm>
 
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+
 const UString EEUGGather::sDataStringID("EEUGGather-Data");
 
 // dbobjects.index of some
@@ -555,6 +558,7 @@ void EEUGGather::FUN_00610a3d(EEComplexUnit *unit)
     std::vector<EEComplexUnit *> units;
     std::vector<EEComplexUnit *> unused2;
 
+    SPEND4(units), units.size(), units.size();
     unit->SetPhysicsAction(0);
     if (mResourceTarget == NULL || mResourceTarget->mClass->mIndex != kFarm) {
         center.SetX(unit->mTileX);

@@ -145,31 +145,32 @@ void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x,
 void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, const U2DPoint<S32> &tile, bool isAll)
 {
     std::vector<U2DPoint<S32> > tiles;
+    U32 i;
 
     if (building != NULL) {
         FUN_00635629(building, tiles);
     } else {
-        S32 size = unitClass->mField_194;
-        float half = size * 0.5f;
-        S32 left = tile.GetX() - UMFloorUnsigned(half);
-        S32 bottom = tile.GetY() - UMFloorUnsigned(half);
+        S32 field_194 = unitClass->mField_194;
+        S32 size = field_194;
+        S32 left = tile.GetX() - UMFloorUnsigned(size * 0.5f);
+        S32 bottom = tile.GetY() - UMFloorUnsigned(size * 0.5f);
 
         for (S32 x = left; x < left + size; x++)
             for (S32 y = bottom; y < bottom + size; y++)
                 tiles.push_back(U2DPoint<S32>(x, y));
     }
 
-    for (U32 i = 0; i < tiles.size(); i++) {
-        RTSTile *place = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[i].GetX(), tiles[i].GetY());
+    for (i = 0; i < tiles.size(); ++i) {
 
-        for (RTSTUnitList *at = place->mFirstUnit; at != NULL; at = at->mNext) {
+        for (RTSTUnitList *at = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tiles[i].GetX(), tiles[i].GetY())->mFirstUnit;
+             at != NULL; at = at->mNext) {
             EEUnit *other = (EEUnit *)at->mUnit;
             if (other == NULL)
                 continue;
-            EEComplexUnit *unit = other->mComplexUnit;
+            EEComplexUnit *unit = other->GetComplexUnit();
             if (unit == NULL || unit->FUN_005f3487())
                 continue;
-            if ((unit->mClass->mFamily != kFamily17 || unit->mUpgrade->mAttack != 0.0f) && !isAll
+            if ((unit->GetClass()->mFamily != kFamily17 || unit->mUpgrade->GetAttack() != 0.0f) && !isAll
                 && ((other->GetPlayer() != player && ((EEPlayer *)player)->IsEnemy(other->GetPlayer()))
                     || (unit->GetState() != kStateIdle && unit->GetState() != kStateWaitForOpenPosition
                         && unit->GetState() != kStateGatherResource)))

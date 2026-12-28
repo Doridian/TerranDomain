@@ -19,6 +19,10 @@
 #include "EEPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
+#include "../common/NoItems.h"
+
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 #define kPi 3.1415927f
 
@@ -288,6 +292,7 @@ void EEPMSubmergedNaval::FUN_0054de35(EEComplexUnit *unit)
     float yawVelocity;
     float yaw;
 
+    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
     FUN_00548920(unit, yawVelocity, yaw);
     angularVelocity.SetYaw(yawVelocity);
     unit->SetAngularVelocity(angularVelocity);

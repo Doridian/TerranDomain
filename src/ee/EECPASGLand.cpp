@@ -311,13 +311,14 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
     U16 fromContinent = DAT_00917bc8.GetContinentAt(from);
     U16 toContinent = DAT_00917bc8.GetContinentAt(to);
     float weight = 0.0f;
+    S32 inForests = 0;
     S32 flown = 0;
     S32 shipped = 0;
-    S32 inForests = 0;
     bool isWall = false;
-    bool isWater = false;
-    bool isBoth = false;
+    bool theIsWater = false;
+    bool isWater = theIsWater;
     S32 i;
+    bool isBoth = false;
 
     for (i = 0; i < kWayCosts; i++)
         costs[i] = 1.0f;
@@ -357,7 +358,7 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
             inForests++;
         weight += At(mUnits, i)->mUnknown64 * 1.23f;
     }
-    if (fromContinent != toContinent) {
+    if (toContinent != fromContinent) {
         costs[1] = 0.02f;
         if (mPlayer->mTechTree->GetCurrentEpoch() >= (S32)kFlyingTransports && flown != 0)
             costs[5] = 0.0f;
@@ -847,16 +848,20 @@ bool EECPASGLand::FUN_00448667()
     if (mTransport != NULL) {
         FUN_00448b46(units);
         if (units.size() > 0) {
-            EECPAttackSubGroup *group = dynamic_cast<EECPAttackSubGroup *>(mTransport);
+            EECPAttackSubGroup *theGroup = dynamic_cast<EECPAttackSubGroup *>(mTransport);
+            EECPAttackSubGroup *aGroup = theGroup;
 
-            if (group != NULL && group->FUN_0045b1f7() > 0) {
-                for (i = 0; i < (S32)group->FUN_00409870(); i++)
-                    transports.push_back(group->FUN_00409883(i));
+            EECPAttackSubGroup *group;
+            group = aGroup;
+            if (group != NULL)
+                if (group->FUN_0045b1f7() > 0) {
+                    for (i = 0; i < (S32)group->FUN_00409870(); i++)
+                        transports.push_back(group->FUN_00409883(i));
 
-                EEComplexUnit *transport = transports.back();
+                    EEComplexUnit *transport = transports.back();
 
-                dynamic_cast<EEUCTransport *>(transport->GetClass())->FUN_0060a1fe(&units, transport, &others);
-            }
+                    dynamic_cast<EEUCTransport *>(transport->GetClass())->FUN_0060a1fe(&units, transport, &others);
+                }
         }
         for (i = transports.size() - 1; i >= 0; i--) {
             loads.push_back(TransportLoad());
@@ -868,11 +873,11 @@ bool EECPASGLand::FUN_00448667()
             if (load.mTransport->mHitPoints > 0)
                 while (!units.empty()) {
                     if (units.back()->mUnknown1d8 == NULL) {
-                        if (units.back()->mClass->mField_1ac + load.mSize > load.mTransport->mClass->mField_1b0)
+                        if (load.mSize + units.back()->GetClass()->mField_1ac > load.mTransport->mClass->mField_1b0)
                             break;
                         if (load.mTransport->GetWaypointCount() == 0 && load.mTransport->mUnknown33e
                             && units.back()->GetWaypointCount() == 0 && units.back()->mUnknown33e
-                            && dynamic_cast<EEUGLoadTransport *>(units.back()->mUnknown1ec) == NULL) {
+                            && dynamic_cast<EEUGLoadTransport *>(units.back()->GetUnknown1ec()) == NULL) {
                             isAny = true;
                             i = -1;
                             break;
@@ -882,7 +887,7 @@ bool EECPASGLand::FUN_00448667()
                     }
                     units.pop_back();
                 }
-            if (units.empty())
+            if (units.size() == 0)
                 break;
         }
     }
@@ -1055,7 +1060,7 @@ void EECPASGLand::FUN_0045e6d1(U32 state, U32 time)
     case kGroupState2003:
         mUnknown234.SetXY(0, 0);
         mUnknowncc.Clear();
-        if (mWay.size() > 0) {
+        if (mWay.size() != 0) {
             mUnknowncc.mTile = mWay.front().mTile;
             mWay.pop_front();
         }

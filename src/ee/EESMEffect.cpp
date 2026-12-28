@@ -2191,9 +2191,14 @@ void EESMEffect::FUN_005b1b4c()
     std::vector<U32> players;
     std::vector<EESMPlayersClass> classes;
     EESMPlayersClass unitClass;
-    U32 i;
     EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FUN_00579460(mObject);
 
+    U32 i;
+    players.size(), players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
+        players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
+        players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
+        players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
+        players.size(), players.size();
     if (object != NULL && mUnknown154 == -1 && mUnknown150 == 0) {
         if (mUnknown148 < kFirstClassProperty) {
             object->FUN_005b5cae(false);
@@ -2218,7 +2223,7 @@ void EESMEffect::FUN_005b1b4c()
                     S32 index = object->FUN_005b636a();
                     if (index >= 0) {
                         unitClass.mUnitClass = index;
-                        unitClass.mPlayer = players[i];
+                        unitClass.mPlayer = players.begin()[i];
                         if (std::find(classes.begin(), classes.end(), unitClass) == classes.end())
                             classes.push_back(unitClass);
                     }

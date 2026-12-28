@@ -375,8 +375,10 @@ EEAIAStarGraphNode *EEAIAStarGraphStorage::FUN_0041a7ac(const U2DPoint<S32> &goa
 EEAIAStarGraphNode *EEAIAStarGraphStorage::FUN_0041a8be(const U2DPoint<S32> &goal)
 {
     EEAIAStarGraphNode *closest = NULL;
-    S32 least = -1;
     EEAIAStarGraphNode *node;
+    S32 i;
+    S32 theLeast = -1;
+    S32 least = theLeast;
 
     for (node = mCheapest; node != NULL; node = node->mNext) {
         S32 distance = GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY());
@@ -386,13 +388,13 @@ EEAIAStarGraphNode *EEAIAStarGraphStorage::FUN_0041a8be(const U2DPoint<S32> &goa
         }
     }
     for (node = mOpen; node != NULL; node = node->mNext) {
-        S32 distance = GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY());
+        const S32 &distance = GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY());
         if (least == -1 || distance < least) {
             closest = node;
             least = distance;
         }
     }
-    for (S32 i = mHashSize - 1; i >= 0; i--) {
+    for (i = mHashSize - 1; i >= 0; i--) {
         for (node = mOpenByHash[i]; node != NULL; node = node->mNext) {
             S32 distance = GetDistance(node->mX, node->mY, goal.GetX(), goal.GetY());
             if (least == -1 || distance < least) {

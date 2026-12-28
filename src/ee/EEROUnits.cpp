@@ -1296,8 +1296,8 @@ void EEROUnits::FUN_0050dcc0()
 void EEROUnits::FUN_0050dd81(const GE3DPoint &point, GE2DPoint &result)
 {
     GE3DPoint seen;
-    GE3DPoint normalized;
     float w;
+    GE3DPoint normalized;
 
     DAT_008d2768.GetCameraInverse().Apply(point, seen);
     if (!DAT_00919461)
@@ -1306,6 +1306,7 @@ void EEROUnits::FUN_0050dd81(const GE3DPoint &point, GE2DPoint &result)
         DAT_008d2768.NormalizeOrthographicCameraPoint(seen, normalized, w);
     if (w < 0.0f)
         w = -w;
+    S32 value = 0;
     if (w != 0.0f)
         w = 1.0f / w;
     else

@@ -39,13 +39,13 @@ S32 EEE3DGoal::Slot0c()
     GE3DPoint location;
     GE2DPoint place;
     GERectangle view;
-    GEText text(gFontTahoma10);
+    GEText text = gFontTahoma10;
     UWideString time;
     GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
 
     if (mTime > 0) {
-        U32 minutes;
         U32 seconds;
+        U32 minutes;
 
         gPhysicsThread->FUN_00546433(minutes, seconds, mTime);
         view = viewport.GetViewRectangle();
@@ -55,7 +55,8 @@ S32 EEE3DGoal::Slot0c()
         sprintf(time, "%d:%.2d", minutes, seconds);
         text.SetText(time);
         location = mLocation;
-        location.SetZ(location.GetZ() + 1.2f);
+        const float &z = location.GetZ();
+        location.SetZ(1.2f + z);
         EEROUnits::FUN_0050dd81(location, place);
         text.SetLocation(place);
         if (!DAT_0091986c)

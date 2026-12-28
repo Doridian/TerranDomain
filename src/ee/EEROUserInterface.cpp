@@ -8,6 +8,10 @@
 #include "EEUIManager.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "../common/NoItems.h"
+
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // The parts of the screen that the main form covers
 const float kPanelWidth = 0.17f;
@@ -66,6 +70,7 @@ void EEROUserInterface::FUN_00508390()
     U32 fog = DAT_00919794->GetFog(DAT_00919428);
     float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(DAT_00919428);
 
+    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
     DAT_00919794->SetFog(0, DAT_00919428);
     DAT_00919794->SetShadingColorSource(1, DAT_00919428);
     DAT_00919794->SetLighting(0, DAT_00919428);

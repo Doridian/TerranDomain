@@ -86,11 +86,15 @@
 #include "Passable.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
+#include "../common/NoItems.h"
 
 #include <algorithm>
 #include <float.h>
 #include <stdlib.h>
 #include <string.h>
+
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 #define VERIFY_AT(line, condition) \
     if (!(condition)) \
@@ -791,6 +795,7 @@ void EEUnitClass::FUN_0061de61(EEComplexUnit *unit, EEUnit *target)
     EEComplexUnit *other = NULL;
     EEGraphicEffect *value = NULL;
 
+    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
     if (target != NULL)
         other = target->mComplexUnit;
     if (unit->mClass->mIndex == 367 && other != NULL && other->FUN_005ec289(3, value)) {
@@ -986,6 +991,8 @@ void EEUnitClass::FUN_0061e60c(EEUnit *, Passable_0061e60c &passable)
 {
     EEUnitSet *set = DAT_00917570.GetSet(98);
 
+    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), kNoItems.size(),
+        kNoItems.size();
     memset(passable.mIsPassable, false, sizeof passable.mIsPassable);
     if (!(mTerrain & kUnitInAir)) {
         passable.mIsPassable[1] = mCanEnter[0];
@@ -1121,13 +1128,13 @@ EEUnit *EEUnitClass::FUN_0061e99b(EEPlayer *player, float x, float y, EEMap *map
 
 EEUnit *EEUnitClass::FUN_0061eb9d(const GETransformation &transformation, U32 playerNumber, bool isPreloading, EEUnit *after)
 {
-    GETransformation location(transformation);
+    GETransformation location = transformation;
     float z = 0.0f;
     EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(playerNumber);
     EEComplexUnit *complexUnit = NULL;
     EEUnit *unit;
-    S32 x;
     S32 y;
+    S32 x;
 
     if (!Slot54() && !DAT_0091986c)
         player->FUN_0055cd08(mIndex);
@@ -1140,8 +1147,8 @@ EEUnit *EEUnitClass::FUN_0061eb9d(const GETransformation &transformation, U32 pl
         location.SetZ(z);
         complexUnit = EEComplexUnit::FUN_005ea105(this, location, player, queues);
         FUN_0062113b(complexUnit);
-        complexUnit->FUN_005248d4();
         unit = complexUnit;
+        complexUnit->FUN_005248d4();
     } else {
         x = UMFloor(location.GetX());
         y = UMFloor(location.GetY());
@@ -1270,11 +1277,11 @@ void EEUnitClass::FUN_0061f0de(EEComplexUnit *unit, EEPlayer *player, bool isPre
     EEUnitClass *part = DAT_009418a0[kUnitAirportPart];
     EEComplexUnit *first;
     EEComplexUnit *second;
-    EEComplexUnit *third;
     U32 direction = unit->mUnknown26c;
-    S32 size = mField_194;
-    S32 x = unit->mTileX;
+    EEComplexUnit *third;
     S32 y = unit->mTileY;
+    S32 x = unit->mTileX;
+    S32 size = mField_194;
     U32 number = player->GetPlayerNumber();
 
     switch (direction) {
@@ -1324,9 +1331,9 @@ void EEUnitClass::FUN_0061f2c1(EEComplexUnit *unit)
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     S32 size = unit->mClass->mField_194;
-    S32 x = unit->mTileX;
-    S32 y = unit->mTileY;
     S32 length = size * 4;
+    S32 y = unit->mTileY;
+    S32 x = unit->mTileX;
     S32 i;
     S32 j;
 
@@ -1335,12 +1342,11 @@ void EEUnitClass::FUN_0061f2c1(EEComplexUnit *unit)
     RTSTile *tile = map->GetTile(x, y);
     if (tile != NULL) {
         float height = tile->GetHeight();
-        S32 last = y + size;
-        for (j = y; j <= last; j++) {
-            for (i = x; i <= x + length; i++)
+        for (j = y; j <= y + size; j++) {
+            for (i = x; i <= length + x; i++)
                 map->mTerrainMesh.SetZ(i, j, height);
         }
-        for (j = y; j < last; j++) {
+        for (j = y; j < y + size; j++) {
             for (i = x; i < x + length; i++)
                 map->GetTile(i, j)->mHeight = height;
         }
@@ -1351,9 +1357,10 @@ void EEUnitClass::FUN_0061f3b6(EEComplexUnit *unit)
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     S32 size = unit->mClass->mField_194;
-    S32 x = unit->mTileX;
     S32 y = unit->mTileY;
     S32 length = size * 4;
+    S32 theX = unit->mTileX;
+    S32 x = theX;
     S32 i;
     S32 j;
 
@@ -1362,12 +1369,11 @@ void EEUnitClass::FUN_0061f3b6(EEComplexUnit *unit)
     RTSTile *tile = map->GetTile(x, y);
     if (tile != NULL) {
         float height = tile->GetHeight();
-        S32 last = y + length;
-        for (j = y; j <= last; j++) {
+        for (j = y; j <= y + length; j++) {
             for (i = x; i <= x + size; i++)
                 map->mTerrainMesh.SetZ(i, j, height);
         }
-        for (j = y; j < last; j++) {
+        for (j = y; j < length + y; j++) {
             for (i = x; i < x + size; i++)
                 map->GetTile(i, j)->mHeight = height;
         }
@@ -2836,8 +2842,10 @@ void EEUnitClass::FUN_00623450(EEComplexUnit *unit)
     GE3DPoint location;
     std::vector<EEComplexUnit *> units;
     U2DPoint<S32> tile;
-    EEComplexUnit *attacker = unit->mUnknown1dc;
     EEUnitGoal *goal;
+    EEComplexUnit *attacker = unit->mUnknown1dc;
+
+    SPEND4(units), SPEND4(units), SPEND4(units), SPEND4(units), units.size(), units.size();
 
     if (FUN_00631b64(attacker, unit->GetPlayer(), true) || unit->mUpgrade->GetSpeed() == 0.0f)
         goal = new EEUGAttackUnit(unit, attacker, false);
@@ -2862,7 +2870,7 @@ void EEUnitClass::FUN_00623450(EEComplexUnit *unit)
                         && ((EEUGAttackUnit *)other->mCurrentGoal)->mTargetUnit->mUpgrade->mAttack == 0.0f)) {
                 if (FUN_0062d696(other, attacker, tile)) {
                     EEUnitGoal *copy = goal->FUN_0060a9cf();
-                    if (other->mClass->FUN_00622017(copy->FUN_004c2099()) != NULL) {
+                    if (other->GetClass()->FUN_00622017(copy->FUN_004c2099()) != NULL) {
                         other->FUN_005f05bd(copy, true, 0);
                         other->FUN_005efcf0(copy->FUN_004c2099());
                         other->mClass->FUN_0061ad41(other);

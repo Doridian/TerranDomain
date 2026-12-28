@@ -225,8 +225,11 @@ void EEScenarioManager::FUN_0059f9a8()
 
 EEScenarioManager::~EEScenarioManager()
 {
-    for (U32 i = 0; i < mPreloads.size(); i++) {
-        EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(mPreloads[i].mPlayer);
+    SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads),
+        SPEND4(mPreloads), mPreloads.size();
+    for (U32 i = 0; i < mPreloads.size(); ++i) {
+        EEPlayer *thePlayer = EEWorld::DAT_00918300.GetPlayer(mPreloads[i].mPlayer);
+        EEPlayer *player = thePlayer;
         player->GetUpgrade(mPreloads[i].mUnitClass)->FUN_00628285(player);
         mPreloads[i];
     }
@@ -321,9 +324,10 @@ void EEScenarioManager::FUN_0059ff9d()
 void EEScenarioManager::FUN_005a00ed()
 {
     std::vector<EESMEffect *> before(mEffects);
+    S32 i;
     std::map<U32, U32> places;
-    U32 i;
 
+    mEffects.size(), mEffects.size();
     mPending.clear();
     std::stable_sort(mEffects.begin() + 1, mEffects.end(), EESMNameOrder());
     FIND_PLACES(places, before, mEffects, 1);

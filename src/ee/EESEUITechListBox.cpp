@@ -96,10 +96,12 @@ void EESEUITechListBox::FUN_005874d3(S32 id)
 
 S32 EESEUITechListBox::CopyData()
 {
-    EETechTree *techTree = gUIManager->GetScenarioEditor()->FUN_00589864()->FUN_005898b3()->mTechTree;
-    S32 result = UILBString::CopyData();
+    EETechTree *theTechTree = gUIManager->GetScenarioEditor()->FUN_00589864()->FUN_005898b3()->mTechTree;
+    EETechTree *techTree = theTechTree;
     U32 selected;
+    S32 result = UILBString::CopyData();
 
+    mTechnologies.size(), mTechnologies.size();
     mUnknown14c.clear();
     if (result == 0) {
         U32 first;
@@ -121,7 +123,8 @@ S32 EESEUITechListBox::CopyData()
                         if (node->FUN_005bf080(mTechnologies[selected]))
                             mUnknown14c.push_back(i - first);
                     } else {
-                        if (techTree->FUN_004019a1(mTechnologies[selected])->FUN_005bf080(node->mData->mId))
+                        U32 id = node->mData->mId;
+                        if (techTree->FUN_004019a1(mTechnologies.begin()[selected])->FUN_005bf080(id))
                             mUnknown14c.push_back(i - first);
                     }
                 }

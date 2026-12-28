@@ -407,7 +407,7 @@
 0040e5f4	-	match	
 0040e70f	-	match	
 0040e842	-	match	
-0040e85e	-	equiv	
+0040e85e	-	match	
 0040e926	-	match	
 0040ea69	-	match	
 0040ebdc	-	match	
@@ -479,7 +479,7 @@
 004111f6	-	match	
 00411220	-	match	
 00411242	-	match	
-004112a0	-	equiv	
+004112a0	-	match	
 0041135b	-	match	
 00411396	-	match	
 004113bc	-	match	
@@ -775,7 +775,7 @@
 0041a661	-	match	
 0041a6ba	-	match	
 0041a7ac	-	match	
-0041a8be	-	equiv	
+0041a8be	-	match	
 0041aa52	-	equiv	
 0041abf2	-	match	
 0041ac43	-	match	
@@ -866,7 +866,7 @@
 0041d73a	-	match	
 0041d812	-	match	
 0041d8a7	-	match	
-0041d920	-	equiv	
+0041d920	-	match	
 0041da0d	-	match	
 0041da40	-	match	
 0041da6b	-	match	
@@ -884,7 +884,7 @@
 0041e318	-	match	
 0041e3c0	-	match	
 0041e421	-	equiv	
-0041e48d	-	equiv	
+0041e48d	-	match	
 0041e568	-	match	
 0041e584	-	match	
 0041e5b6	-	match	
@@ -920,21 +920,21 @@
 0041f7e0	EEAIAStarStorage::~EEAIAStarStorage	match	
 0041f80b	-	match	
 0041f863	-	match	
-0041f876	-	equiv	
+0041f876	-	match	
 0041f91a	-	match	
 0041f92c	-	match	
 0041f981	-	match	
-0041f9f2	-	equiv	
+0041f9f2	-	match	
 0041fa30	-	match	
 0041fa8b	-	match	
 0041fac6	-	match	
 0041fbef	-	match	
 0041fc4e	-	match	
 0041fd53	-	equiv	
-0041fe7e	-	equiv	
+0041fe7e	-	match	
 00420030	-	equiv	
 004201e8	-	match	
-00420259	EEAIAStarStorage::FUN_00414cae	equiv	
+00420259	EEAIAStarStorage::FUN_00414cae	match	
 0042034e	-	match	
 00420385	-	equiv	
 004203df	-	match	
@@ -980,7 +980,7 @@
 00421946	-	equiv	
 004220cb	-	match	
 0042210b	-	match	
-0042217c	-	equiv	
+0042217c	-	match	
 00422227	-	match	
 0042226c	-	match	
 0042227e	-	match	
@@ -1358,7 +1358,7 @@
 0042f699	EEComputerPlayer::~EEComputerPlayer	match	
 0042f783	-	match	
 0042f7a5	-	equiv	
-0042f912	-	equiv	
+0042f912	-	match	
 004301cd	EEComputerPlayer::FUN_005553de	match	
 00430205	-	match	
 004302e9	EEComputerPlayer::FUN_0055574d	match	
@@ -1656,7 +1656,7 @@
 004471d1	EECPASGLand::FUN_0045abc1	match	
 00447227	-	equiv	
 004472a9	EECPASGLand::FUN_0045ad2f	equiv	
-00447342	EECPASGLand::FUN_0045b045	equiv	
+00447342	EECPASGLand::FUN_0045b045	match	
 00447724	EECPASGLand::FUN_0045b231	equiv	
 00447a2a	-	match	
 00447a72	-	match	
@@ -1669,13 +1669,13 @@
 004482be	EECPASGLand::FUN_0045c8ba	match	
 00448471	-	equiv	
 00448564	-	match	
-00448667	-	equiv	
+00448667	-	match	
 00448929	-	match	
 00448943	-	equiv	
 00448b46	-	match	
 00448b9a	-	equiv	
 00448cde	-	equiv	
-00448f51	EECPASGLand::FUN_0045e6d1	equiv	
+00448f51	EECPASGLand::FUN_0045e6d1	match	
 004491dd	EECPASGLand::FUN_0045eb89	equiv	
 00449c96	-	equiv	
 0044a42c	EEAIGraphPathGoalModifierBase::`scalar deleting dtor'	match	
@@ -1800,7 +1800,7 @@
 0044f77f	EECPASGSeaTransport::`scalar deleting dtor'	match	
 0044f79b	EECPASGSeaTransport::~EECPASGSeaTransport	match	
 0044f7c4	-	match	
-0044f807	EECPASGSeaTransport::FUN_0045b1dc	equiv	
+0044f807	EECPASGSeaTransport::FUN_0045b1dc	match	
 0044f958	EECPASGSeaTransport::FUN_0045bcea	match	
 0044f9d8	EECPASGSeaTransport::FUN_0045cc81	match	
 0044fa00	EECPASGSeaTransport::FUN_0045e6d1	match	
@@ -2095,7 +2095,7 @@
 0045c44b	-	equiv	
 0045c48b	-	match	
 0045c4fe	-	match	
-0045c5f0	-	equiv	
+0045c5f0	-	match	
 0045c702	-	match	
 0045c762	-	match	
 0045c815	-	match	
@@ -2435,7 +2435,7 @@
 0046c777	-	match	
 0046c966	-	match	
 0046ca7e	-	equiv	
-0046cd18	-	equiv	
+0046cd18	-	match	
 0046d06b	-	match	
 0046d0ef	-	match	
 0046d1dd	-	match	
@@ -3183,7 +3183,7 @@
 0048ce8f	-	match	
 0048d050	-	match	
 0048d0a2	-	match	
-0048d263	-	equiv	
+0048d263	-	match	
 0048d440	-	match	
 0048d4e9	-	match	
 0048d5cd	-	match	
@@ -3617,16 +3617,16 @@
 004a15e7	-	match	
 004a164f	-	match	
 004a1681	-	match	
-004a189c	-	equiv	
-004a1aff	-	equiv	
+004a189c	-	match	
+004a1aff	-	match	
 004a1db8	-	match	
 004a1e11	-	equiv	
-004a2034	-	equiv	
+004a2034	-	match	
 004a2214	-	match	
 004a239f	-	match	
 004a24e1	-	equiv	
 004a26e3	-	equiv	
-004a2a4c	-	equiv	
+004a2a4c	-	match	
 004a2b29	-	equiv	
 004a3136	-	equiv	
 004a327e	-	match	
@@ -3800,7 +3800,7 @@
 004a7c57	EECalamity::`scalar deleting dtor'	match	
 004a7c73	-	match	
 004a7cde	EECalamity::~EECalamity	match	
-004a7d2d	-	equiv	
+004a7d2d	-	match	
 004a7dd3	-	match	
 004a7f6b	-	match	
 004a8017	-	match	
@@ -3859,7 +3859,7 @@
 004a940a	-	match	
 004a943a	-	match	
 004a946e	USingleton<EECalamityManager>::`scalar deleting dtor'	match	
-004a9492	-	equiv	
+004a9492	-	match	
 004a94c6	EECCAEExtraDamage::EECCAEExtraDamage	match	
 004a94e3	EECCAEExtraDamage::`scalar deleting dtor'	match	
 004a94ff	EECCAEExtraDamage::~EECCAEExtraDamage	match	
@@ -3925,7 +3925,7 @@
 004aaf7c	EECCHurricane::Slot2c	match	
 004aafdd	EECCHurricane::Slot34	match	
 004ab020	EECCHurricane::Slot38	match	
-004ab328	EECCHurricane::Slot4c	equiv	
+004ab328	EECCHurricane::Slot4c	match	
 004ab42a	EECCLeprosy::EECCLeprosy	match	
 004ab454	EECCLeprosy::`scalar deleting dtor'	match	
 004ab470	EECCLeprosy::~EECCLeprosy	match	
@@ -4009,7 +4009,7 @@
 004add98	EECCVolcano::Slot34	match	
 004adde3	EECCVolcano::Slot30	match	
 004ade18	EECCVolcano::Slot38	match	
-004adeea	EECCVolcano::Slot4c	equiv	
+004adeea	EECCVolcano::Slot4c	match	
 004ae039	-	match	
 004ae11f	-	match	
 004ae152	-	match	
@@ -4086,7 +4086,7 @@
 004afc1a	EEPlagueFunctor::Slot18	match	
 004afc20	EEPlagueFunctor::Slot30	match	
 004afc69	EEPlagueFunctor::Slot28	match	
-004afca6	-	equiv	
+004afca6	-	match	
 004afd04	-	match	
 004afd31	-	match	
 004afdbb	EEClient::EEClient	match	
@@ -4465,7 +4465,7 @@
 004be655	EEMSetWaterLevel::ExportMessage	match	
 004be6d1	EEMSetWaterLevel::ImportMessage	match	
 004be721	-	match	
-004be8b4	EEMSmartFarmers::Execute	equiv	
+004be8b4	EEMSmartFarmers::Execute	match	
 004bec67	EEMSmartFarmers::ExportMessage	match	
 004becf6	EEMSmartFarmers::GetMessageLabel	match	
 004becfc	EEMSmartFarmers::ImportMessage	match	
@@ -4783,7 +4783,7 @@
 004d17b3	-	match	
 004d1990	-	match	
 004d19ac	-	match	
-004d1ad4	-	equiv	
+004d1ad4	-	match	
 004d1c66	-	match	
 004d1ec2	-	match	
 004d1f02	-	match	
@@ -5013,7 +5013,7 @@
 004da184	EEE2DFireTrail::Slot18	match	
 004da1fd	EEE2DFireTrail::FUN_004f8d38	match	
 004da243	EEE2DFireTrail::FUN_004f97bc	match	
-004da278	EEE2DFireTrail::Slot4c	equiv	
+004da278	EEE2DFireTrail::Slot4c	match	
 004da371	-	match	
 004da3c7	EEE2DImpact::`scalar deleting dtor'	match	
 004da3e3	-	match	
@@ -5052,7 +5052,7 @@
 004dbbfa	-	match	
 004dbc1a	EEE2DLightning::~EEE2DLightning	match	
 004dbc3d	EEE2DLightning::Slot30	match	
-004dbd79	EEE2DLightning::Slot18	equiv	
+004dbd79	EEE2DLightning::Slot18	match	
 004dbf02	EEE2DLightning::FUN_004f8d38	match	
 004dbf4c	EEE2DLightning::FUN_004f97bc	match	
 004dbf84	EEE2DLightning::Slot4c	match	
@@ -5069,7 +5069,7 @@
 004dc7e0	EEE2DLinearProjectile::FUN_004f8d38	match	
 004dc86d	EEE2DLinearProjectile::Slot18	match	
 004dc9f8	EEE2DLinearProjectile::FUN_004f97bc	match	
-004dca77	EEE2DLinearProjectile::Slot4c	equiv	
+004dca77	EEE2DLinearProjectile::Slot4c	match	
 004dccba	-	match	
 004dcd34	-	match	
 004dce0d	EEE2DMarchingIcons::~EEE2DMarchingIcons	match	
@@ -5111,7 +5111,7 @@
 004ddd42	EEE2DParticle::FUN_004f8b6c	match	
 004ddd5e	EEE2DParticle::Slot30	equiv	
 004dddfa	-	match	
-004dde48	-	equiv	
+004dde48	-	match	
 004de133	EEE2DParticle::FUN_004d84a5	match	
 004de14c	EEE2DParticle::FUN_004f8d38	match	
 004de279	EEE2DParticle::Slot18	match	
@@ -5144,7 +5144,7 @@
 004deea9	EEE2DPulseWave::~EEE2DPulseWave	match	
 004deec7	EEE2DPulseWave::FUN_004f8512	match	
 004def2e	EEE2DPulseWave::Slot30	match	
-004def54	EEE2DPulseWave::Slot18	equiv	
+004def54	EEE2DPulseWave::Slot18	match	
 004df12e	EEE2DPulseWave::FUN_004f8d38	match	
 004df192	EEE2DPulseWave::FUN_004f97bc	match	
 004df1e8	EEE2DPulseWave::Slot4c	match	
@@ -5169,7 +5169,7 @@
 004dfdd8	EEE2DSmokeMuzzleBlast::Slot18	match	
 004dffbc	EEE2DSmokeMuzzleBlast::FUN_004f8d38	match	
 004e0010	EEE2DSmokeMuzzleBlast::FUN_004f97bc	match	
-004e0053	EEE2DSmokeMuzzleBlast::Slot4c	equiv	
+004e0053	EEE2DSmokeMuzzleBlast::Slot4c	match	
 004e0197	-	equiv	
 004e0266	EEE2DSmokePlume::`scalar deleting dtor'	match	
 004e0282	-	match	
@@ -5189,7 +5189,7 @@
 004e07ea	-	match	
 004e083e	EEE2DVelocityParticle::FUN_004f8d38	match	
 004e0866	EEE2DVelocityParticle::FUN_004f97bc	match	
-004e088e	EEE2DVelocityParticle::Slot4c	equiv	
+004e088e	EEE2DVelocityParticle::Slot4c	match	
 004e0984	EEE2DVelocityParticle::`scalar deleting dtor'	match	
 004e09e9	-	match	
 004e0a4d	EEE2DVortex::`scalar deleting dtor'	match	
@@ -5197,7 +5197,7 @@
 004e0ab7	EEE2DVortex::~EEE2DVortex	match	
 004e0ae8	EEE2DVortex::FUN_004f8512	match	
 004e0b79	EEE2DVortex::Slot30	match	
-004e0bb3	EEE2DVortex::Slot14	equiv	
+004e0bb3	EEE2DVortex::Slot14	match	
 004e0dba	EEE2DVortex::FUN_004f8d38	match	
 004e0e86	EEE2DVortex::FUN_004f97bc	match	
 004e0ec1	EEE2DVortex::Slot4c	match	
@@ -5216,7 +5216,7 @@
 004e160a	EEE2DWinterBreath::`scalar deleting dtor'	match	
 004e1626	-	match	
 004e1660	EEE2DWinterBreath::~EEE2DWinterBreath	match	
-004e167e	EEE2DWinterBreath::Slot18	equiv	
+004e167e	EEE2DWinterBreath::Slot18	match	
 004e186e	EEE2DWinterBreath::FUN_004f8d38	match	
 004e1936	EEE2DWinterBreath::FUN_004f97bc	match	
 004e19f0	-	match	
@@ -5312,7 +5312,7 @@
 004e79dc	-	match	
 004e7a05	-	match	
 004e7a20	EEE3DGoal::FUN_004f8d38	match	
-004e7a4d	EEE3DGoal::Slot0c	equiv	
+004e7a4d	EEE3DGoal::Slot0c	match	
 004e7c42	EEE3DGoal::FUN_004f97bc	match	
 004e7cb5	-	match	
 004e7d31	EEE3DHurricane::`scalar deleting dtor'	match	
@@ -5436,7 +5436,7 @@
 004ed212	EEE3DPulseCannonBall::FUN_004f8512	match	
 004ed2a8	EEE3DPulseCannonBall::Slot30	match	
 004ed2bf	EEE3DPulseCannonBall::FUN_004f8d38	match	
-004ed340	EEE3DPulseCannonBall::Slot18	equiv	
+004ed340	EEE3DPulseCannonBall::Slot18	match	
 004ed558	EEE3DPulseCannonBall::FUN_004f97bc	match	
 004ed5c5	EEE3DBlastWave::FUN_004f9a02	match	
 004ed5d5	EEE3DPulseCannonBall::Slot4c	match	
@@ -5489,7 +5489,7 @@
 004ef319	-	match	
 004ef414	EEE3DShield::FUN_004f8512	match	
 004ef4a5	EEE3DShield::Slot30	match	
-004ef512	EEE3DShield::Slot14	equiv	
+004ef512	EEE3DShield::Slot14	match	
 004ef755	EEE3DShield::FUN_004f8d38	match	
 004ef7e9	EEE3DShield::FUN_004f97bc	match	
 004ef85d	EEE3DShield::Slot4c	equiv	
@@ -5592,7 +5592,7 @@
 004f3ed6	EEE3DVirus::~EEE3DVirus	match	
 004f3f3a	EEE3DVirus::FUN_004f8512	match	
 004f400e	EEE3DVirus::Slot30	match	
-004f40e0	EEE3DVirus::Slot14	equiv	
+004f40e0	EEE3DVirus::Slot14	match	
 004f43a5	EEAEManager::Slot8	match	
 004f43a8	EEE3DVirus::FUN_004f8d38	match	
 004f449b	EEE3DVirus::FUN_004f97bc	match	
@@ -5846,7 +5846,7 @@
 00502224	-	equiv	
 00502622	-	equiv	
 005035ad	-	match	
-00503a7f	-	equiv	
+00503a7f	-	match	
 00503b83	-	equiv	
 005042fe	-	match	
 00504442	-	match	
@@ -5971,13 +5971,13 @@
 0050d90e	EEROUnits::FUN_00508390	match	
 0050dc3a	-	match	
 0050dcc0	-	match	
-0050dd81	-	equiv	
+0050dd81	-	match	
 0050de78	EEROUserInterface::EEROUserInterface	match	
 0050de93	EEROUserInterface::`scalar deleting dtor'	match	
 0050deaf	EEROUserInterface::~EEROUserInterface	match	
 0050deba	EEROUserInterface::FUN_00506fb9	match	
 0050df0d	EEROUserInterface::FUN_005067d4	equiv	
-0050e012	EEROUserInterface::FUN_00508390	equiv	
+0050e012	EEROUserInterface::FUN_00508390	match	
 0050e1a4	EEROUserInterface::FUN_0050dc3a	match	
 0050e1ad	EEROWater::EEROWater	match	
 0050e1bf	EEROWater::`scalar deleting dtor'	match	
@@ -6016,7 +6016,7 @@
 0050ff12	-	match	
 0050ff22	-	match	
 00510144	-	match	
-0051015d	-	equiv	
+0051015d	-	match	
 0051033c	-	match	
 00510363	-	match	
 0051039e	-	match	
@@ -6081,7 +6081,7 @@
 00512dfb	-	match	
 00512fb0	-	equiv	
 0051357b	-	equiv	
-0051371f	-	equiv	
+0051371f	-	match	
 005138c9	EEMap::Save	match	
 00513923	-	match	
 00513941	-	match	
@@ -7107,7 +7107,7 @@
 00548a3c	-	equiv	
 00549179	-	equiv	
 005498c4	-	match	
-00549a08	-	equiv	
+00549a08	-	match	
 00549e61	-	match	
 00549f82	-	match	
 00549ff3	-	match	
@@ -7130,7 +7130,7 @@
 0054aa2b	EEPMAirplane::FUN_0054d7ae	equiv	
 0054ae53	EEPMAirplane::FUN_0054da82	equiv	
 0054b132	EEPMAirplane::FUN_005484d9	match	
-0054b25a	-	equiv	
+0054b25a	-	match	
 0054b3df	EEPMAirplane::FUN_00548645	match	
 0054b4ea	-	match	
 0054b540	EEPMAirplane::FUN_0054ddff	equiv	
@@ -7176,7 +7176,7 @@
 005501e0	EEPMNaval::FUN_0054e0f1	match	
 00550300	EEPMNaval::FUN_00549ff3	equiv	
 00550695	EEPMProjectile::FUN_0054d7ae	match	
-005508bc	EEPMProjectile::FUN_0054ddff	equiv	
+005508bc	EEPMProjectile::FUN_0054ddff	match	
 00550ab2	EEPMSeaAnimal::FUN_0054d7ae	match	
 00550dea	EEPMSeaAnimal::FUN_0054da82	match	
 00550df6	EEPMSeaAnimal::FUN_00549a08	match	
@@ -7198,7 +7198,7 @@
 005515ac	EEPMSubmergedNaval::FUN_0054da82	match	
 005517f3	EEPMSubmergedNaval::FUN_00549a08	match	
 00551af6	EEPMSubmergedNaval::FUN_0054ddff	match	
-00551cee	EEPMSubmergedNaval::FUN_0054de35	equiv	
+00551cee	EEPMSubmergedNaval::FUN_0054de35	match	
 00551ec9	EEPMSubmergedNaval::FUN_0054e0f1	match	
 00551fdc	EEPMSubmergedNaval::FUN_005498c4	equiv	
 005521a8	EEPMSubmergedNaval::FUN_00549ff3	equiv	
@@ -7250,14 +7250,14 @@
 005545e3	-	match	
 00554640	-	match	
 005546f5	-	match	
-0055473f	-	equiv	
+0055473f	-	match	
 0055480e	-	equiv	
 00554887	-	match	
 00554932	-	match	
 0055495e	-	match	
 005549d1	EEPlayer::FUN_0055f8fb	equiv	
 00554b86	-	match	
-00554bfd	-	equiv	
+00554bfd	-	match	
 00554e1c	-	match	
 00554e85	-	match	
 00554f11	-	equiv	
@@ -7265,10 +7265,10 @@
 005553f2	-	match	
 0055542d	-	match	
 005554fb	-	match	
-00555575	-	equiv	
+00555575	-	match	
 00555710	-	match	
 0055574d	-	equiv	
-00555954	-	equiv	
+00555954	-	match	
 00555a06	-	match	
 00555a56	-	match	
 00555a9d	-	match	
@@ -7331,7 +7331,7 @@
 00558cb6	-	match	
 00558cdd	-	match	
 00558f13	-	match	
-00558f45	-	equiv	
+00558f45	-	match	
 00558fa5	-	match	
 00559117	-	match	
 00559153	-	match	
@@ -7341,7 +7341,7 @@
 005592bf	-	match	
 0055940d	-	match	
 00559472	-	match	
-00559515	-	equiv	
+00559515	-	match	
 005596d5	-	match	
 00559850	-	match	
 005598b4	-	match	
@@ -7358,16 +7358,16 @@
 0055a569	-	match	
 0055a5cc	-	equiv	
 0055a736	-	match	
-0055a781	-	equiv	
+0055a781	-	match	
 0055a912	-	equiv	
 0055aaa8	EEPlayer::FUN_0055fdc0	equiv	
-0055b25c	-	equiv	
+0055b25c	-	match	
 0055b2e2	-	match	
 0055b3fb	-	match	
 0055b4ad	-	equiv	
 0055b8bb	-	match	
 0055b8cf	-	match	
-0055b8e1	-	equiv	
+0055b8e1	-	match	
 0055bb7c	-	match	
 0055bb9f	-	match	
 0055bbe0	-	match	
@@ -7389,11 +7389,11 @@
 0055c567	-	equiv	
 0055c5bb	-	match	
 0055c618	-	match	
-0055c631	-	equiv	
+0055c631	-	match	
 0055c7c0	-	match	
 0055c802	-	equiv	
 0055cba4	-	match	
-0055cc03	-	equiv	
+0055cc03	-	match	
 0055cd08	-	match	
 0055cd84	-	match	
 0055ce00	-	match	
@@ -8045,7 +8045,7 @@
 0057c97c	EESETSETSetAIAttribute::FUN_0057e86d	match	
 0057cb17	EESETSETSetAIAttribute::FUN_0057e8a6	match	
 0057cd2a	EESETSETSAAAttributeChange::`scalar deleting dtor'	match	
-0057cd55	EESETSETSetAIAttribute::FUN_0057e942	equiv	
+0057cd55	EESETSETSetAIAttribute::FUN_0057e942	match	
 0057d409	-	match	
 0057d81e	EESETSETSetObjectAttribute::FUN_0057e83f	match	
 0057d874	EESETSETSetObjectAttribute::FUN_0057e86d	match	
@@ -8193,7 +8193,7 @@
 005873fa	EESEUICTriggerSelectUnits::MouseRButtonUp	match	
 00587415	EESEUITechListBox::EESEUITechListBox	match	
 005874d3	-	match	
-005874e6	EESEUITechListBox::CopyData	equiv	
+005874e6	EESEUITechListBox::CopyData	match	
 00587645	-	match	
 0058765f	EESEUITechListBox::DrawPolygons	match	
 00587781	-	match	
@@ -8306,7 +8306,7 @@
 0058b9d7	-	match	
 0058b9f4	-	match	
 0058bc86	-	match	
-0058bcd0	-	equiv	
+0058bcd0	-	match	
 0058bd07	-	match	
 0058bd25	-	equiv	
 0058bdeb	-	match	
@@ -8412,7 +8412,7 @@
 0059119b	EEUIFSEESElevation::`scalar deleting dtor'	match	
 005911b7	EEUIFSEESElevation::~EEUIFSEESElevation	match	
 005911dd	EEUIFSEESElevation::ChangeRange	match	
-00591225	EEUIFSEMainButton::EEUIFSEMainButton	equiv	
+00591225	EEUIFSEMainButton::EEUIFSEMainButton	match	
 00591586	EEUIFSEMainButton::`scalar deleting dtor'	match	
 005915a2	EEUIFSEMainButton::~EEUIFSEMainButton	match	
 005915cd	EEUIFSEMainButton::Check	match	
@@ -8745,13 +8745,13 @@
 0059f887	EEScenarioManager::EEScenarioManager	match	
 0059f98c	EEScenarioManager::`scalar deleting dtor'	match	
 0059f9a8	-	match	
-0059fc5d	EEScenarioManager::~EEScenarioManager	equiv	
+0059fc5d	EEScenarioManager::~EEScenarioManager	match	
 0059fdf2	-	match	
 0059fe04	-	match	
 0059fe52	-	match	
 0059feb8	-	match	
 0059ff9d	-	match	
-005a00ed	-	equiv	
+005a00ed	-	match	
 005a0213	-	match	
 005a046b	-	match	
 005a0543	-	match	
@@ -9007,7 +9007,7 @@
 005b152a	-	match	
 005b16ef	-	match	
 005b1826	-	equiv	
-005b1b4c	-	equiv	
+005b1b4c	-	match	
 005b1f5b	-	equiv	
 005b32cb	-	equiv	
 005b411b	-	match	
@@ -9857,7 +9857,7 @@
 005db4ae	-	match	
 005db4b8	-	match	
 005db641	-	equiv	
-005dce49	-	equiv	
+005dce49	-	match	
 005dd18b	-	match	
 005dd25f	EEAGIncreasingVelocityUnitSorter::`scalar deleting dtor'	match	
 005dd27c	-	match	
@@ -9878,12 +9878,12 @@
 005de545	-	match	
 005de7cb	-	match	
 005de807	-	match	
-005de859	-	equiv	
+005de859	-	match	
 005deb70	-	match	
 005dee09	-	match	
 005dee6a	-	match	
 005df0fc	EEActiveGroup::FUN_005f6e9e	match	
-005df185	-	equiv	
+005df185	-	match	
 005df23d	-	match	
 005df33d	-	match	
 005df36c	EEActiveGroup::FUN_005f912f	match	
@@ -10290,7 +10290,7 @@
 005f6dfc	-	match	
 005f6e52	-	match	
 005f6e9e	-	match	
-005f6ec9	-	equiv	
+005f6ec9	-	match	
 005f6f62	-	match	
 005f6fea	-	match	
 005f707b	-	match	
@@ -10384,7 +10384,7 @@
 005fb29a	-	match	
 005fb3b7	EEUCAirplane::FUN_00605655	match	
 005fb688	EEUCAirplane::FUN_0061e737	equiv	
-005fb8e7	-	equiv	
+005fb8e7	-	match	
 005fbac2	-	match	
 005fbb59	-	match	
 005fbba0	EEUCAirplane::FUN_0061ad41	equiv	
@@ -10488,7 +10488,7 @@
 00602d37	-	match	
 00602d70	-	equiv	
 00602ecd	-	equiv	
-00603069	-	equiv	
+00603069	-	match	
 006030ea	-	match	
 006030fc	-	match	
 0060310e	-	match	
@@ -10735,16 +10735,16 @@
 0060ca61	EEUGBuildRepair::FUN_006285c3	match	
 0060cace	-	match	
 0060cb04	-	match	
-0060cc3a	EEUGBuildRepair::FUN_0060b3ee	equiv	
+0060cc3a	EEUGBuildRepair::FUN_0060b3ee	match	
 0060cd3b	EEUGBuildRepair::FUN_00628690	match	
 0060cd59	EEUGBuildRepair::FUN_006286af	match	
 0060cdcf	-	match	
-0060ced6	-	equiv	
+0060ced6	-	match	
 0060d12a	-	equiv	
-0060d36c	-	equiv	
+0060d36c	-	match	
 0060d4d0	-	match	
 0060d4fd	EEUGBuildRepair::FUN_0062871e	equiv	
-0060d759	EEUGBuildRepair::FUN_0060b931	equiv	
+0060d759	EEUGBuildRepair::FUN_0060b931	match	
 0060d7a5	-	equiv	
 0060dab4	-	match	
 0060db17	-	match	
@@ -10831,7 +10831,7 @@
 006105ab	EEUGGather::FUN_0060ab08	match	
 00610679	EEUGGather::FUN_006285c3	match	
 006106f9	-	equiv	
-00610a3d	-	equiv	
+00610a3d	-	match	
 00610bb6	-	equiv	
 00610d72	-	match	
 00610e1a	-	match	
@@ -10900,7 +10900,7 @@
 00612d8d	EEUGHealUnit::FUN_006286af	match	
 00612de9	-	match	
 00612e0e	EEUGHealUnit::FUN_0062871e	match	
-00612ef8	EEUGHealUnit::FUN_0060d7a5	equiv	
+00612ef8	EEUGHealUnit::FUN_0060d7a5	match	
 00612f97	EEUGHealUnit::FUN_0060b931	match	
 00612fac	EEUGHealUnit::FUN_004c209f	match	
 00612fc9	EEUGHealUnit::FUN_004c2099	match	
@@ -10916,7 +10916,7 @@
 006132b4	EEUGLoadContainer::FUN_006283f8	equiv	
 00613419	-	match	
 0061342e	-	match	
-006134ec	EEUGLoadContainer::FUN_0060aa2a	equiv	
+006134ec	EEUGLoadContainer::FUN_0060aa2a	match	
 00613567	EEUGLoadContainer::FUN_0060aaa1	match	
 00613666	-	match	
 006136e4	EEUGLoadContainer::FUN_0060aaf0	match	
@@ -10946,7 +10946,7 @@
 00614163	EEUGLoadGarrison::~EEUGLoadGarrison	match	
 0061416e	-	match	
 006141b6	-	match	
-00614203	-	equiv	
+00614203	-	match	
 006142e8	EEUGLoadGarrison::FUN_0060a9cf	match	
 00614334	-	match	
 0061437c	EEUGLoadGarrison::FUN_0060aa2a	match	
@@ -10970,7 +10970,7 @@
 0061487f	-	match	
 006148af	-	match	
 006148c9	EEUGLoadTransport::~EEUGLoadTransport	match	
-006148d4	EEUGLoadTransport::FUN_0061416e	equiv	
+006148d4	EEUGLoadTransport::FUN_0061416e	match	
 00614939	EEUGLoadTransport::FUN_006141b6	match	
 0061499b	EEUGLoadTransport::FUN_0060a9cf	match	
 006149db	-	match	
@@ -11035,7 +11035,7 @@
 00615d56	EEUGUnloadTransport::FUN_0060ab08	match	
 00615d7a	EEUGUnloadTransport::FUN_006285c3	match	
 00615e03	EEUGUnloadTransport::FUN_0060b3ee	match	
-00615e6a	EEUGUnloadTransport::FUN_00628690	equiv	
+00615e6a	EEUGUnloadTransport::FUN_00628690	match	
 00615f10	EEUGUnloadTransport::FUN_006286af	match	
 00615f99	-	equiv	
 00615fc4	EEUGUnloadTransport::FUN_0062871e	match	
@@ -11138,21 +11138,21 @@
 0061d72c	-	match	
 0061d80b	-	match	
 0061dae6	-	equiv	
-0061de61	-	equiv	
+0061de61	-	match	
 0061e11c	-	equiv	
 0061e3e7	-	match	
 0061e45d	-	match	
 0061e500	-	equiv	
-0061e60c	-	equiv	
+0061e60c	-	match	
 0061e737	-	match	
 0061e7ba	-	match	
 0061e99b	-	match	
-0061eb9d	-	equiv	
+0061eb9d	-	match	
 0061ed60	-	equiv	
 0061efd9	-	equiv	
-0061f0de	-	equiv	
-0061f2c1	-	equiv	
-0061f3b6	-	equiv	
+0061f0de	-	match	
+0061f2c1	-	match	
+0061f3b6	-	match	
 0061f4a4	-	equiv	
 0061f59a	-	equiv	
 0061f68f	-	match	
@@ -11196,7 +11196,7 @@
 006225e7	-	equiv	
 006233d2	EEFOFindNewTargetInMeleeRange::EEFOFindNewTargetInMeleeRange	equiv	
 00623410	-	match	
-00623450	-	equiv	
+00623450	-	match	
 0062371e	-	match	
 006238f3	-	equiv	
 00623a53	-	equiv	
@@ -11366,11 +11366,11 @@
 0062c443	-	equiv	
 0062c5c3	-	equiv	
 0062c665	-	match	
-0062c697	-	equiv	
+0062c697	-	match	
 0062c7c8	-	equiv	
 0062c8a6	-	equiv	
 0062c963	-	equiv	
-0062cbb3	-	equiv	
+0062cbb3	-	match	
 0062cd12	-	match	
 0062cd76	-	equiv	
 0062cf6a	-	equiv	
@@ -11392,11 +11392,11 @@
 0062e99d	-	match	
 0062ea64	-	equiv	
 0062ebd2	-	match	
-0062ebee	-	equiv	
+0062ebee	-	match	
 0062ecd1	-	match	
-0062ef8a	-	equiv	
+0062ef8a	-	match	
 0062f0e8	-	match	
-0062f192	-	equiv	
+0062f192	-	match	
 0062f2e5	-	match	
 0062f363	-	match	
 0062f451	-	match	
@@ -11506,7 +11506,7 @@
 0063854f	-	match	
 00638628	-	match	
 00638670	-	equiv	
-0063892e	-	equiv	
+0063892e	-	match	
 00638b72	-	match	
 00638bee	-	match	
 00638c1b	-	equiv	
@@ -11687,7 +11687,7 @@
 0063f74c	EEUIBSavedGroup::CopyData	match	
 0063f782	EEUIBSavedGroup::DrawPolygons	match	
 0063f7dd	EEUIBSavedGroup::MouseLButtonDoublePressed	match	
-0063f85e	EEUIBSavedGroup::MouseLButtonUp	equiv	
+0063f85e	EEUIBSavedGroup::MouseLButtonUp	match	
 0063f945	EEUIBSavedGroup::MouseRButtonUp	match	
 0063f9c6	-	match	
 0063fa2b	-	match	
@@ -11772,7 +11772,7 @@
 00643ac8	EEUICUnitIconBar::`scalar deleting dtor'	match	
 00643ae4	EEUICUnitIconBar::~EEUICUnitIconBar	match	
 00643ba8	EEUICUnitIconBar::CopyData	match	
-00643c7f	EEUICUnitIconBar::DrawPolygons	equiv	
+00643c7f	EEUICUnitIconBar::DrawPolygons	match	
 006442a4	-	match	
 00644332	-	match	
 00644393	-	match	
@@ -12532,7 +12532,7 @@
 00664214	EEAEMoraleFromBuildings::Slot44	equiv	
 006643a1	-	equiv	
 0066453f	-	match	
-0066457a	-	equiv	
+0066457a	-	match	
 006645b5	-	equiv	
 00664753	-	match	
 0066478e	-	match	

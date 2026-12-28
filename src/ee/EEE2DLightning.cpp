@@ -104,8 +104,8 @@ S32 EEE2DLightning::Slot18()
 {
     mPictures.size(), mPictures.size();
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
-    U32 screen = DAT_00919428;
     GEModel *model = mModel;
+    U32 screen = DAT_00919428;
     float size = mEffect->GetField_7c();
     S32 result = keseOK;
     float left;

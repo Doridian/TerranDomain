@@ -28,6 +28,7 @@
 #include "EEUnitPicker.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "../common/NoItems.h"
 
 #include <algorithm>
 #include <float.h>
@@ -1212,6 +1213,7 @@ void EERenderObject::FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *obje
 
 void EERenderObject::FUN_00503a7f()
 {
+    SPEND4(kNoItems), SPEND4(kNoItems);
     static U32 sLastTime = TMGetTime();
     GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
     EEMap *map = EEWorld::DAT_00918300.GetMap();

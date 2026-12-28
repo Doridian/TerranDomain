@@ -100,9 +100,11 @@ S32 EEUIBSavedGroup::MouseLButtonDoublePressed()
 
 S32 EEUIBSavedGroup::MouseLButtonUp()
 {
+    NEMessage *theMessage = NULL;
+    NEMessage *message = theMessage;
     EEPlayer *player = EEWorld::DAT_00918300.GetOwnPlayer();
-    unsigned char group = GetIndex() - kSavedGroupButtons;
-    NEMessage *message = NULL;
+    const unsigned char &theGroup = GetIndex() - kSavedGroupButtons;
+    unsigned char group = theGroup;
 
     if (player != NULL) {
         if (ShiftKeyPressed()) {

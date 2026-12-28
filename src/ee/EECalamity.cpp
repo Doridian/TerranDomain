@@ -71,6 +71,7 @@ EECalamity::~EECalamity()
 
 void EECalamity::FUN_004a7d2d()
 {
+    S32 i;
     mEpicenterFactor = 1.0f;
     mClass = NULL;
     mHasTargetLocation = false;
@@ -83,8 +84,8 @@ void EECalamity::FUN_004a7d2d()
         mOriginatingUnit->FUN_004fcad3();
         mOriginatingUnit = NULL;
     }
-    for (S32 i = 0; i < 6; i++)
-        mEffectGeneration[i] = 0;
+    for (i = 0; i < 6; i++)
+        *(mEffectGeneration.begin() + i) = 0;
     FUN_004a8735();
     FUN_004d95e3();
     mTimeAlive = 0.0f;

@@ -46,11 +46,14 @@
 #include "RTSPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
+#include "../common/NoItems.h"
 
 #include <algorithm>
 #include <stdio.h>
 #include <typeinfo>
 
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 #define VERIFY(line, condition) \
     if (!(condition)) \
@@ -336,7 +339,7 @@ void EEPlayer::FUN_0055473f(EEUnitClass *unitClass, S32 improvement, float share
             EEUCUpgradeTable *table = unitClass->mUpgrade;
 
             if (table != NULL) {
-                float cost = FUN_00556b41(unitClass->mIndex, improvement) * table->GetCost(improvement);
+                float cost = FUN_00556b41(unitClass->GetIndex(), improvement) * table->GetCost(improvement);
 
                 for (U32 i = kFood; i < kCostCount; i++) {
                     S32 amount = (S32)(node->FUN_005be8b4(i, 0, 1.0f) * cost + 0.0001f);
@@ -467,15 +470,17 @@ bool EEPlayer::FUN_00554bfd(EEComplexUnit *unit)
     S32 animal = unit->mClass->mAnimal;
     bool result = false;
 
+    SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), mHerds.size(),
+        mHerds.size(), mHerds.size();
     if (EEHerd::FUN_0049e237(unit)) {
         EEHerd *herd;
         S32 i;
 
         result = true;
         for (i = mHerds.size() - 1; i >= 0; i--) {
-            if (mHerds[i]->FUN_0049efdb(unit))
-                herds.push_back(mHerds[i]);
-            if (mHerds[i]->FUN_004a00b0(unit))
+            if (mHerds.begin()[i]->FUN_0049efdb(unit))
+                herds.push_back(mHerds.begin()[i]);
+            if (mHerds.begin()[i]->FUN_004a00b0(unit))
                 goto done;
         }
         if (herds.size() == 0) {
@@ -497,7 +502,7 @@ bool EEPlayer::FUN_00554bfd(EEComplexUnit *unit)
                 for (i = herds.size() - 1; i >= 0; i--) {
                     EEComplexUnit *other = unit->mUnknown1e4;
 
-                    if (herds[i]->FUN_004a00b0(other)) {
+                    if (herds.begin()[i]->FUN_004a00b0(other)) {
                         index = i;
                         break;
                     }
@@ -686,6 +691,7 @@ bool EEPlayer::FUN_00555575(U32 unitClass, S32 improvement, UWideString *text)
     EEUnitClass *theClass = EEUnitClass::DAT_009418a0[unitClass];
     S32 technology = theClass != NULL ? theClass->mTech : kNoTechnology;
 
+    SPEND4(kNoItems), kNoItems.size();
     if (theClass != NULL && technology != kNoTechnology) {
         EEUCUpgradeTable *table = theClass->mUpgrade;
         EEUnitClassUpgrade *upgrade = mUpgrades[unitClass];
@@ -798,13 +804,13 @@ bool EEPlayer::FUN_00555954(U32 unitClass, S32 improvement, S32)
         EEUnitClassImprovement &its = upgrade->GetImprovement();
 
         if (table->GetStep(improvement) > 0.0f
-            && its.FUN_006266b5(upgrade->mUnitClass, improvement) == true) {
+            && upgrade->GetImprovement().FUN_006266b5(upgrade->mUnitClass, improvement) == true) {
             U32 most = DAT_00917bb0.GetField_10(47);
 
-            if (its.FUN_00626f9a(improvement) + total <= most) {
+            if (upgrade->GetImprovement().FUN_00626f9a(improvement) + total <= most) {
                 S32 highest = table->mField_d8;
 
-                if (its.FUN_00626954(improvement) <= highest)
+                if (upgrade->GetImprovement().FUN_00626954(improvement) <= highest)
                     result = true;
             }
         }
@@ -1727,7 +1733,7 @@ void EEPlayer::FUN_00558f45(EEUnit *unit)
     } else
         mUnknownae4 = changed;
     mUnknownae0 = TMGetTime();
-    FUN_0053bb1d(this, unit->mUpgrade->FUN_006278b7((U32)-1));
+    FUN_0053bb1d(this, unit->GetUpgrade()->FUN_006278b7((U32)-1));
 }
 
 void EEPlayer::FUN_00558fa5(std::vector<EEReplacedUnit> &units)
@@ -1869,11 +1875,12 @@ void EEPlayer::FUN_00559472(EEPlayer *player)
 
 void EEPlayer::FUN_00559515()
 {
+    EEGroup *group;
     U32 count = mUnknown834.size();
     U32 i;
 
     for (i = 0; i < count; i++) {
-        EEGroup *group = mUnknown834[i];
+        group = mUnknown834[i];
 
         if (group->FUN_0055d82a() == 0 && std::find(mUnknown854.begin(), mUnknown854.end(), group) == mUnknown854.end())
             ((EEActiveGroup *)group)->FUN_005dd2aa();
@@ -2200,8 +2207,10 @@ void EEPlayer::FUN_0055b8cf(S32 value)
 void EEPlayer::FUN_0055b8e1(EEPlayer *player, U32 isEnemy, RTSMap *map)
 {
     EEPlayer *own = EEWorld::DAT_00918300.GetOwnPlayer();
-    U32 *was = &mIsEnemy[player->mPlayerNumber];
     EEUnit *unit;
+    U32 *was = &mIsEnemy[player->mPlayerNumber];
+    SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8),
+        SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8);
     U32 i;
 
     if (*was != isEnemy) {
@@ -2233,7 +2242,7 @@ void EEPlayer::FUN_0055b8e1(EEPlayer *player, U32 isEnemy, RTSMap *map)
                     AddAlly(player);
             } else if (*was == 0) {
                 for (i = 0; i < mUnknown8e8.size(); i++)
-                    if (mUnknown8e8[i] == 5)
+                    if (mUnknown8e8.begin()[i] == 5)
                         player->FUN_005545e3(this);
                 if (player->mIsEnemy[mPlayerNumber] == 0) {
                     for (unit = (EEUnit *)mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
@@ -2654,6 +2663,7 @@ void EEPlayer::FUN_0055cba4(EEPlayer *player)
 
 void EEPlayer::FUN_0055cc03()
 {
+    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
     mUnknownb24 = 0;
     mUnknownb28 = 0;
     for (EEUnit *other = (EEUnit *)mFirstUnit; other != NULL; other = (EEUnit *)other->mNext) {
@@ -3362,7 +3372,7 @@ void EEPlayer::FUN_0055a781(bool unknown1)
         mTechTree->FUN_005bc173(true, !unknown1);
     }
     for (i = 0; i < objects.size(); i++)
-        FUN_0055c0a2(objects[i]);
+        FUN_0055c0a2(objects.begin()[i]);
 }
 
 void EEPlayer::FUN_0055a912()
@@ -3600,9 +3610,9 @@ done:
 S32 EEPlayer::FUN_0055b25c(RTSUnit *saved, U32 major, U32 minor, FSFile &file)
 {
     EEUnit *unit = (EEUnit *)saved;
+    bool isThere = true;
     EEUnitClass *unitClass = unit->mClass;
     EEComplexUnit *complexUnit = unit->mComplexUnit;
-    bool isThere = true;
     bool isComplex;
     U32 index = unitClass->GetIndex();
     S32 result = file.Write(index);
@@ -3630,30 +3640,32 @@ void EEPlayer::FUN_0055c567(EEComplexUnit *unit)
 
 void EEPlayer::FUN_0055c631()
 {
-    for (S32 i = mUnknown894.size() - 1; i >= 0; i--)
+    S32 i;
+    mUnknown894.size(), mUnknown894.size();
+    for (i = mUnknown894.size() - 1; i >= 0; i--)
         if (!mUnknown894[i]->mUnknown33b) {
             EETown *town = mUnknown894[i]->FUN_005ecb95();
 
-            if (town != NULL && town->GetPatrolGroup() != NULL) {
-                EEComplexUnit *point = town->GetPatrolGroup()->FUN_005526e3(mUnknown894[i]->mTileX, mUnknown894[i]->mTileY);
+            if (!(town != NULL && town->GetPatrolGroup() != NULL))
+                continue;
+            EEComplexUnit *point = town->GetPatrolGroup()->FUN_005526e3(mUnknown894[i]->GetTileX(), mUnknown894[i]->GetTileY());
 
-                if (point != NULL) {
-                    EEPPatrolGroup *patrol = point->mUnknown1c4;
+            if (point != NULL) {
+                EEPPatrolGroup *patrol = point->mUnknown1c4;
 
-                    if (patrol != NULL) {
-                        EEActiveGroup *group = new EEActiveGroup(this);
+                if (patrol != NULL) {
+                    EEActiveGroup *group = new EEActiveGroup(this);
 
-                        group->FUN_005f62fd(mUnknown894[i]);
-                        AddActiveGroup(group);
-                        group->FUN_005dee09();
+                    group->FUN_005f62fd(mUnknown894[i]);
+                    AddActiveGroup(group);
+                    group->FUN_005dee09();
 
-                        EEUGPatrol *goal = new EEUGPatrol(patrol, point, true);
+                    EEUGPatrol *goal = new EEUGPatrol(patrol, point, true);
 
-                        group->FUN_004c00c2();
-                        group->FUN_005dd436(goal, false);
-                        group->mUnknown6c = 8013;
-                        group->FUN_005dd463();
-                    }
+                    group->FUN_004c00c2();
+                    group->FUN_005dd436(goal, false);
+                    group->mUnknown6c = 8013;
+                    group->FUN_005dd463();
                 }
             }
         }

@@ -65,7 +65,7 @@ void EEPMProjectile::FUN_0054d7ae(EEComplexUnit *unit)
 // It sinks in water, to the ground
 void EEPMProjectile::FUN_0054ddff(EEComplexUnit *unit)
 {
-    GETransformation location(unit->GetLocation());
+    GETransformation location = unit->GetLocation();
     GE3DPoint position(location.GetX(), location.GetY(), location.GetZ());
     GE3DPoint ground;
     GEVector ahead(0.0f, 1.0f, 0.0f);
@@ -95,7 +95,8 @@ void EEPMProjectile::FUN_0054ddff(EEComplexUnit *unit)
             location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
             direction.SetZ(direction.GetZ() - time * gravity * 0.2f);
             direction.Normalize();
-            float newPitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+            const float &theNewPitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+            float newPitch = theNewPitch;
             float turn = newPitch - pitch;
             newPitch = pitch + turn;
             location.SetOrientationYPR(yaw, newPitch, 0.0f);

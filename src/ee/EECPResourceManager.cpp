@@ -1413,10 +1413,11 @@ bool EECPResourceManager::FUN_0048d0a2()
 
 void EECPResourceManager::FUN_0048d263(U32 time)
 {
+    U32 i;
     EEComputerPlayer *player = mCivilization->mPlayer;
 
     if (!mHasStarted) {
-        for (U32 i = 0; i < kUnitClassCount; i++) {
+        for (i = 0; i < kUnitClassCount; i++) {
             EEUnitClass *unitClass = EEUnitClass::DAT_009418a0[i];
 
             if (unitClass != NULL
@@ -1443,8 +1444,8 @@ void EECPResourceManager::FUN_0048d263(U32 time)
             mGatherTime = time + 10000;
         }
         if (!player->mUnknown465 && player->mExplores && time >= mCleanTime) {
-            std::vector<EEComplexUnit *>::iterator animal;
             std::vector<EEUnit *>::iterator at;
+            std::vector<EEComplexUnit *>::iterator animal;
 
             for (U32 i = kFood; i < kResourceCount; i++)
                 mUnknown180[i] = false;

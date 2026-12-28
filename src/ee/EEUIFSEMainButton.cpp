@@ -25,14 +25,15 @@ EEUIFSEMainButton::EEUIFSEMainButton(U32 id, unsigned char entityGroup, GETextur
     mUncheckedBitmap->SetTexture(texture, DAT_00919428);
     leftTop.SetU(picture.GetX() / texture->GetWidth());
     leftTop.SetV(picture.GetY() / texture->GetHeight());
-    rightBottom.SetU((picture.GetX() + 32.0f) / texture->GetWidth());
-    rightBottom.SetV((picture.GetY() + 32.0f) / texture->GetHeight());
+    rightBottom.SetU((32.0f + picture.GetX()) / texture->GetWidth());
+    const float &theValue = 32.0f;
+    rightBottom.SetV((32.0f + picture.GetY()) / texture->GetHeight());
     rightTop.SetU(rightBottom.GetU());
     rightTop.SetV(leftTop.GetV());
     leftBottom.SetU(leftTop.GetU());
     leftBottom.SetV(rightBottom.GetV());
     mUncheckedBitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
-    mUncheckedBitmap->SetScale(32.0f / texture->GetWidth(), 32.0f / texture->GetHeight());
+    mUncheckedBitmap->SetScale(32.0f / texture->GetWidth(), theValue / texture->GetHeight());
     mPressedBitmap = new GEBitmap;
     mPressedBitmap->SetTexture(texture, DAT_00919428);
     leftTop.SetU(pressedPicture.GetX() / texture->GetWidth());
@@ -44,7 +45,8 @@ EEUIFSEMainButton::EEUIFSEMainButton(U32 id, unsigned char entityGroup, GETextur
     leftBottom.SetU(leftTop.GetU());
     leftBottom.SetV(rightBottom.GetV());
     mPressedBitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
-    mPressedBitmap->SetScale(32.0f / texture->GetWidth(), 32.0f / texture->GetHeight());
+    const float &value = 32.0f;
+    mPressedBitmap->SetScale(32.0f / texture->GetWidth(), value / texture->GetHeight());
     SetNormalBitmap(mUncheckedBitmap);
     SetPressedBitmap(mPressedBitmap);
     SetBitmapDrawOffset(GE2DPoint(0.0f, 0.0f));

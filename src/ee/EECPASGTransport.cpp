@@ -643,7 +643,7 @@ U2DPoint<S32> EECPASGSeaTransport::FUN_0045b1dc(bool isAnyAlly)
             GE3DPoint from(0.0f, 0.0f, 0.0f);
 
             FUN_0040cfc7(homes, URound(gPhysicsThread->mRandom.Generate()));
-            if (FUN_0062d91e(from, mUnits[0]->mUnit->mClass, homes[0], false, location))
+            if (FUN_0062d91e(from, mUnits.begin()[0]->mUnit->GetClass(), homes.begin()[0], false, location))
                 mUnknowne4.mTile = U2DPoint<S32>(UMFloor(location.GetX()), UMFloor(location.GetY()));
         }
     }

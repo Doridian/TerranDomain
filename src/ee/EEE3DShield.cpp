@@ -104,14 +104,15 @@ S32 EEE3DShield::Slot30()
 
 S32 EEE3DShield::Slot14()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    float row;
+    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
     std::vector<float> rows;
     GETransformation transformation;
     GETextureCoordinate coordinate;
-    U32 screen = DAT_00919428;
     GEModel *model = mGraphic->mModel;
     float size = mEffect->GetField_7c();
     GERasterizer *rasterizer = DAT_00919794;
+    U32 screen = DAT_00919428;
 
     if (mEffect->mGraphic != NULL)
         rasterizer->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
@@ -131,7 +132,7 @@ S32 EEE3DShield::Slot14()
     for (i = 0; i < model->GetVertexArray(0)->GetSize(); i++) {
         model->GetVertexArray(0)->GetTextureCoordinate(coordinate, i);
 
-        float row = coordinate.GetV();
+        row = coordinate.GetV();
 
         rows.push_back(row);
         row += mDrawnOffset;

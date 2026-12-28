@@ -322,10 +322,11 @@ def find(table: list[Function], name: str) -> Function:
 
 # --- proving ----------------------------------------------------------------------
 
-def mutants(code: bytes, address: int, relocated: set[int]) -> list[tuple[int, bytes, str]]:
+def mutants(code: bytes, address: int, relocated: set[int], frame: bool = False) -> list[tuple[int, bytes, str]]:
     """Changes of one instruction each that leave the others in place: a branch
     turned round or off by one, a constant or an offset off by one, a sum for a
-    difference: (address, the new bytes, what). Not the stack's size."""
+    difference: (address, the new bytes, what). Not the stack's size, and which
+    arguments and locals it takes only (frame) if there's nothing else."""
     import capstone
     from capstone import x86
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
@@ -365,10 +366,10 @@ def mutants(code: bytes, address: int, relocated: set[int]) -> list[tuple[int, b
                 add(ins, b[:o] + bytes([(b[o] + 1) & 0xFF]) + b[o + 1:])
         if ins.disp_size and ins.disp_offset and at + ins.disp_offset not in relocated:
             memory = [o.mem for o in ins.operands if o.type == x86.X86_OP_MEM]
-            if memory and memory[0].base not in (x86.X86_REG_EBP, x86.X86_REG_ESP):
+            if memory and (frame or memory[0].base not in (x86.X86_REG_EBP, x86.X86_REG_ESP)):
                 o = ins.disp_offset
                 add(ins, b[:o] + bytes([(b[o] + 4) & 0xFF]) + b[o + 1:])
-    return out
+    return out if out or frame else mutants(code, address, relocated, True)
 
 
 def our_code(f: Function) -> tuple[bytes, set[int]]:

@@ -257,10 +257,11 @@ S32 EEE2DLinearProjectile::Slot4c()
 {
     S32 result = keseOK;
     GE3DPoint location;
-    float time = mTime;
-    U32 frame = mFrame;
+    S32 frame = mFrame;
     U32 frameTime = mGraphic->mField_84[0];
     U32 frameCount = mGraphic->mFrameCounts[0];
+    float &theTime = mTime;
+    float time = theTime;
 
     mProgress += gPhysicsThread->GetTickTime() * mSpeed;
     if (mProgress <= 1.0f) {

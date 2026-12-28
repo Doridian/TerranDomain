@@ -100,6 +100,7 @@ S32 EEUICUnitIconBar::CopyData()
 
 S32 EEUICUnitIconBar::DrawPolygons()
 {
+    U32 i;
     GERectangle picturePlace;
     GERectangle lostPlace;
     GERectangle leftPlace;
@@ -108,7 +109,8 @@ S32 EEUICUnitIconBar::DrawPolygons()
     GERhombus rhombus;
     GELine line;
     S32 result = UIControl::DrawPolygons();
-    float margin = mCopiedDrawRectangle.GetHeight() * kMargin;
+    float theMargin = mCopiedDrawRectangle.GetHeight() * kMargin;
+    float margin = theMargin;
     float step = mDrawnPlace.GetWidth() * mDrawnStep;
 
     location.SetX(mCopiedDrawRectangle.GetLeft());
@@ -131,7 +133,7 @@ S32 EEUICUnitIconBar::DrawPolygons()
     lostPlace.SetBottom(lostPlace.GetTop() + margin);
     leftPlace.SetTop(location.GetY() + mCopiedDrawRectangle.GetHeight() * kHitPointsTop);
     leftPlace.SetBottom(leftPlace.GetTop() + margin);
-    for (U32 i = 0; i < mDrawnButtons.size() && i < kMostPictures; i++) {
+    for (i = 0; i < mDrawnButtons.size() && i < kMostPictures; ++i) {
         blackPlace.SetLeft(location.GetX());
         blackPlace.SetRight(blackPlace.GetLeft() + mDrawnPlace.GetWidth());
         leftPlace.SetLeft(mDrawnPlace.GetWidth() * 0.1f + location.GetX());
@@ -161,12 +163,11 @@ S32 EEUICUnitIconBar::DrawPolygons()
         std::vector<U32>::iterator chosen = std::find(mDrawnChosen.begin(), mDrawnChosen.end(), i);
 
         if (chosen != mDrawnChosen.end()) {
-            U32 screen;
 
             line.SetStartPoint(location);
             line.SetEndPoint(GE2DPoint(mDrawnPlace.GetWidth() + location.GetX(), location.GetY()));
             line.SetColor(GEColor(1.0f, 0.0f, 0.0f));
-            screen = GetScreenIndex();
+            U32 screen = GetScreenIndex();
             DAT_00919794->Draw(&line, 1, screen);
             line.SetEndPoint(GE2DPoint(location.GetX(), location.GetY() + mDrawnPlace.GetHeight()));
             screen = GetScreenIndex();

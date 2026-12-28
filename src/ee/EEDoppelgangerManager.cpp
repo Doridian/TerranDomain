@@ -303,10 +303,8 @@ void EEDoppelgangerManager::FUN_0040e85e(RTSTile *tile, S32 x, S32 y, EEPlayer *
         EEComplexDoppelganger *complex = doppelganger->FUN_00406a7a();
         if (doppelganger->mPlayer == player) {
             bool isAirport = doppelganger->mUnit->GetClass()->GetIndex() == kUnitAirport;
-            S32 tileX;
-            S32 tileY;
-            tileX = complex == NULL ? x : complex->GetTileX();
-            tileY = complex == NULL ? y : complex->GetTileY();
+            S32 tileX = complex == NULL ? x : complex->mTileX;
+            U32 tileY = complex == NULL ? y : complex->GetTileY();
             if (isOwn)
                 DAT_009428a8->FUN_00514305(doppelganger, tileX, tileY, isAirport);
             FUN_0040ea69(doppelganger, tileX, tileY, isAirport);

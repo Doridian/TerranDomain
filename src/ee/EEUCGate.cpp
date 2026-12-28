@@ -394,8 +394,8 @@ bool EEUCGate::FUN_00602ecd(EEComplexUnit *unit)
 bool FUN_00603069(const U2DPoint<S32> &tile, U32 &direction)
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
-    RTSTile *there = map->GetTile(tile.GetX(), tile.GetY());
     bool isFound = false;
+    RTSTile *there = map->GetTile(tile.GetX(), tile.GetY());
 
     if (there != NULL)
         for (RTSTileUnit *i = there->mFirstUnit; i != NULL && !isFound; i = i->mNext) {

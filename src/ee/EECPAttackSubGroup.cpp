@@ -1217,10 +1217,12 @@ void EECPAttackSubGroup::FUN_0045c4fe(U2DPoint<S32> &tile, std::vector<EECPAttac
 U16 EECPAttackSubGroup::FUN_0045c5f0()
 {
     std::map<U16, S32> counts;
+    S32 i;
     std::map<U16, S32>::iterator at;
     U16 most = 0;
 
-    for (S32 i = mUnits.size() - 1; i >= 0; i--) {
+    mUnits.size();
+    for (i = mUnits.size() - 1; i >= 0; i--) {
         U16 continent = DAT_00917bc8.FUN_004262b5(GetOutermost(mUnits[i]->mUnit));
 
         if (continent != 0) {
@@ -1234,7 +1236,8 @@ U16 EECPAttackSubGroup::FUN_0045c5f0()
     if (counts.size() > 0) {
         at = counts.begin();
 
-        std::pair<U16, S32> best = *at;
+        std::pair<U16, S32> theBest = *at;
+        std::pair<U16, S32> best = theBest;
 
         for (++at; at != counts.end(); ++at)
             if ((*at).second > best.second)

@@ -299,10 +299,10 @@ S32 EECCVolcano::Slot38(EECalamity *calamity, float milliseconds)
 bool EECCVolcano::Slot4c(EEComplexUnit *unit, S32 x, S32 y)
 {
     std::vector<EEComplexUnit *> units;
+    bool result = true;
     S32 size = EEUnitClass::FUN_005e7c16(mUnitClass)->mField_194;
     S32 left = x - size / 2;
     S32 bottom = y - size / 2;
-    bool result = true;
     EEPlayer *player = unit != NULL ? unit->GetPlayer() : EEWorld::DAT_00918300.GetPlayer(0);
 
     for (S32 i = left; i < left + size && result; i++)

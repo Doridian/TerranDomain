@@ -776,7 +776,7 @@ void EEPhysicsModel::FUN_00549a08(EEComplexUnit *unit)
                     isStanding = true;
                 }
             }
-            unit->mCollisionResolutionCount += gPhysicsThread->mTickTime;
+            unit->mCollisionResolutionCount += gPhysicsThread->GetTickTime();
             unit->FUN_005ee7d7(unit->GetLocation().GetPosition());
             unit->FUN_005f043b(unit->GetLocation(), true);
         } else {

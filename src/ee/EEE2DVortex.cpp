@@ -72,20 +72,20 @@ S32 EEE2DVortex::Slot30()
 
 S32 EEE2DVortex::Slot14()
 {
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin();
+    S32 i;
+    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
     std::vector<U32> unused;
     GETransformation transformation;
     GETransformation turn;
     GEModel *model = mGraphic->mModel;
-    U32 screen = DAT_00919428;
     float size = mEffect->GetField_7c();
-    S32 result = keseOK;
-    GERasterizer *rasterizer = DAT_00919794;
+    U32 screen = DAT_00919428;
+    S32 result(keseOK);
 
     if (mEffect->mGraphic != NULL)
-        rasterizer->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
+        DAT_00919794->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
     else
-        rasterizer->SetAlphaTestingRefValue(0.0f, screen);
+        DAT_00919794->SetAlphaTestingRefValue(0.0f, screen);
 
     DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
@@ -98,8 +98,8 @@ S32 EEE2DVortex::Slot14()
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsCurrentFrame(mDrawnFrame);
     model->SetGraphicsScale(size);
-    for (S32 i = 0; i < mOrbitalCount; i++) {
-        turn.SetOrientationYPR(mDrawnAngles[i], 0.0f, 0.0f);
+    for (i = 0; i < mOrbitalCount; i++) {
+        turn.SetOrientationYPR(mDrawnAngles.begin()[i], 0.0f, 0.0f);
         mOrbitals[i]->GetModel()->SetGraphicsPreModelTransform(turn);
     }
     model->PrepareTransforms();

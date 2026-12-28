@@ -6336,7 +6336,9 @@ void EEMSmartFarmers::Execute()
             for (S32 i = 0; i < count; i++) {
                 EEComplexUnit *unit = group->FUN_0055d81b(i);
                 EEUGGather *gather = dynamic_cast<EEUGGather *>(unit->GetUnknown1ec());
-                if (gather != NULL && gather->mResourceTarget != NULL && gather->mResourceTarget->mClass->mIndex == kUnitClass2a) {
+                if (!(gather != NULL && gather->mResourceTarget != NULL && gather->mResourceTarget->mClass->mIndex == kUnitClass2a)) {
+                    farm = NULL;
+                } else {
                     farm = gather->mResourceTarget->mComplexUnit;
                     granaries.clear();
                     if (FUN_0062fb49(farm, granaries)) {
@@ -6349,8 +6351,6 @@ void EEMSmartFarmers::Execute()
                     } else {
                         farm = NULL;
                     }
-                } else {
-                    farm = NULL;
                 }
                 if (farm == NULL && farms.size() > 0) {
                     std::sort(farms.begin(), farms.end(), Farther_004be721(unit->FUN_00409823()));

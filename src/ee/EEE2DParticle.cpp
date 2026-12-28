@@ -195,12 +195,12 @@ S32 EEE2DParticle::FUN_004dde48()
             GEVector force(0.0f, 0.0f, -mEffect->GetField_c8());
             GEVector wind = EEWorld::DAT_00918300.mWind;
             GE3DPoint location = mLocation;
-            GEVector normal;
-            float seconds = tick * 0.001f;
-            float friction = -mEffect->GetField_d4();
             GEVector slow;
+            GEVector normal;
+            float theSeconds = tick * 0.001f;
+            float &seconds = theSeconds;
 
-            mVelocity.Scale(friction, slow);
+            mVelocity.Scale(-mEffect->GetField_d4(), slow);
 
             force += slow;
             mVelocity.SetX(force.GetX() * seconds + mVelocity.GetX());
@@ -220,10 +220,11 @@ S32 EEE2DParticle::FUN_004dde48()
             location.SetZ(driftZ + rise + moveZ + location.GetZ());
             if (mEffect->mField_dd) {
                 GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
-                U32 y = UMFloorUnsigned(location.GetY());
-                U32 x = UMFloorUnsigned(location.GetX());
+                U32 y(UMFloorUnsigned(location.GetY()));
 
-                if (mesh.GetIsValidTile(x, y)) {
+                if (!mesh.GetIsValidTile(UMFloorUnsigned(location.GetX()), y)) {
+                    result = kEffectIsOver;
+                } else {
                     float ground = mesh.GetMeshZ(location.GetX(), location.GetY());
 
                     if (location.GetZ() <= ground) {
@@ -239,8 +240,6 @@ S32 EEE2DParticle::FUN_004dde48()
                             mVelocity.SetZ(normal.GetZ() * bounce + mVelocity.GetZ());
                         }
                     }
-                } else {
-                    result = kEffectIsOver;
                 }
             }
             if (result == keseOK) {

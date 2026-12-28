@@ -460,7 +460,8 @@ void EESEUnit::FUN_0058bcd0()
     mIsPlacingGate = false;
     mIsPlacing = false;
     mIsMovingGate = false;
-    FUN_00603135(EEWorld::DAT_00918300.GetPlayer(mGate.mPlayer), mGate.mUnitSet);
+    U32 &unitSet = mGate.mUnitSet;
+    FUN_00603135(EEWorld::DAT_00918300.GetPlayer(mGate.mPlayer), unitSet);
 }
 
 void EESEUnit::FUN_0058bd07()

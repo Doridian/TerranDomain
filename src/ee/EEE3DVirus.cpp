@@ -112,6 +112,7 @@ S32 EEE3DVirus::Slot30()
 
 S32 EEE3DVirus::Slot14()
 {
+    float column;
     std::vector<float> columns;
     GETransformation transformation;
     GETransformation orbital;
@@ -137,7 +138,7 @@ S32 EEE3DVirus::Slot14()
     for (j = 0; j < model->GetVertexArray(0)->GetSize(); j++) {
         model->GetVertexArray(0)->GetTextureCoordinate(coordinate, j);
 
-        float column = coordinate.GetU();
+        column = coordinate.GetU();
 
         columns.push_back(column);
         column += mDrawnOffset;

@@ -32,6 +32,9 @@
 
 #include <algorithm>
 
+// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
+#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+
 const UString EEUGBuildRepair::sDataStringID("EEUGBuildRepair-Data");
 
 // dbobjects.index of some
@@ -546,8 +549,8 @@ void EEUGBuildRepair::FUN_0060cb04(EEComplexUnit *unit)
 
 S32 EEUGBuildRepair::FUN_0060b3ee(U32 major, U32 minor)
 {
-    GE3DPoint location;
     S32 result = 3;
+    GE3DPoint location;
 
     if ((S32)mTargetUnit != -1) {
         mTargetUnit = EEWorld::DAT_00918300.GetUnit((U32)mTargetUnit);
@@ -563,9 +566,8 @@ S32 EEUGBuildRepair::FUN_0060b3ee(U32 major, U32 minor)
             if (mTargetUnit->mComplexUnit != NULL) {
                 mTargetUnit->mComplexUnit->FUN_00616b0c(location);
             } else {
-                float half = 0.5f;
-                location.SetX(mTargetUnit->mTileX + half);
-                location.SetY(mTargetUnit->mTileY + half);
+                location.SetX(0.5f + mTargetUnit->mTileX);
+                location.SetY(mTargetUnit->GetTileY() + 0.5f);
             }
             FUN_0060e268(GE2DPoint(location.GetX(), location.GetY()));
         }
@@ -631,6 +633,7 @@ bool EEUGBuildRepair::FUN_0060ced6()
     std::vector<EEUnit *> parts;
     bool result = true;
 
+    SPEND4(tiles);
     if (mTargetType != kFarm) {
         if (mTargetUnit->mClass->mClassType == kClassGate) {
             EEComplexUnit *part = mTargetUnit->mComplexUnit;
@@ -651,10 +654,10 @@ bool EEUGBuildRepair::FUN_0060ced6()
             else
                 result = !FUN_006297c1(mPlayer, mTargetType, tile, false, units);
             // the gate's own parts don't matter
-            if (!result && parts.size() > 0) {
-                for (U32 j = 0; j < units.size() && !result; j++)
-                    result = std::find(parts.begin(), parts.end(), units[j]) != parts.end();
-            }
+            if (!(!result && parts.size() > 0))
+                continue;
+            for (U32 j = 0; j < units.size() && !result; j++)
+                result = std::find(parts.begin(), parts.end(), units.begin()[j]) != parts.end();
         }
     }
     return result;
@@ -720,7 +723,7 @@ void EEUGBuildRepair::FUN_0060d36c(EEComplexUnit *unit)
                 unit->mClass->FUN_0061ad41(unit);
             }
         } else if (mTargetUnit->mClass->FUN_00404aee() && target != NULL) {
-            if (unit->mResourceAmount > 0 && target->FUN_005e911a(unit, unit->mResource))
+            if (unit->mResourceAmount > 0 && target->FUN_005e911a(unit, unit->GetResource()))
                 FUN_0062f4d3(unit, target);
             if (mUnknown1c)
                 FUN_0060c634(unit, target);
@@ -816,11 +819,11 @@ void EEUGBuildRepair::FUN_0060b931(EEComplexUnit *unit, EEComplexUnit *other, EE
     if (mTargetUnit != NULL && mTargetUnit->mComplexUnit != NULL && mTargetUnit->mComplexUnit == unit) {
         mTargetUnit->mComplexUnit->FUN_004fcad3();
         EEUnit *target;
-        if (other->GetPlayer() != mPlayer && mPlayer->mIsEnemy[other->GetPlayer()->mPlayerNumber] != 0) {
-            target = NULL;
-        } else {
-            other->Reference();
+        if (!(other->GetPlayer() != mPlayer && mPlayer->mIsEnemy[other->GetPlayer()->mPlayerNumber] != 0)) {
             target = other;
+            other->Reference();
+        } else {
+            target = NULL;
         }
         mTargetUnit = target;
     }

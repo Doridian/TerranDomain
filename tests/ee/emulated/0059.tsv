@@ -3,7 +3,6 @@
 # Columns: address	seed	what isn't as the seed has it
 # mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
 # it leaves where it was given a place on the stack
-00591225	288545018	arg:5=38298000 arg:3=3c25c000 mem:36d95138=3c795100
 005916ad	288545018	mem:30000000=38298000
 005916ad	288545018	mem:30000000=38298000 mem:30000080=6f
 005916ad	288545018	mem:30000000=38298000 ret:1=6f mem:30000080=6e

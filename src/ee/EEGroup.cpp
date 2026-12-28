@@ -344,8 +344,9 @@ void EEGroup::FUN_005f6e9e(EEComplexUnit *unit)
 
 void EEGroup::FUN_005f6ec9(S32 index)
 {
-    U32 unitClass = EEGroup::FUN_0055d81b(index)->mClass->mIndex;
-    std::map<U32, U32>::iterator count = mCounts.find(unitClass);
+    S32 unitClass = EEGroup::FUN_0055d81b(index)->mClass->mIndex;
+    std::map<U32, U32>::iterator count;
+    count = mCounts.find(unitClass);
 
     mUnits[index]->FUN_004fcad3();
     mUnits.erase(mUnits.begin() + index);

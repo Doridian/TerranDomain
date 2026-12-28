@@ -225,9 +225,9 @@ void EEPMAirplane::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, cons
 
 void EEPMAirplane::FUN_0054b25a(EEComplexUnit *unit)
 {
-    GETransformation location(unit->mUnknown1d4->GetLocation());
-    EEComplexUnit *carrier = unit->mUnknown1d4;
+    GETransformation location = unit->mUnknown1d4->GetLocation();
     GE3DPoint position;
+    EEComplexUnit *carrier = unit->mUnknown1d4;
     GE3DPoint waypoint;
     GE3DPoint start;
     float distance;
