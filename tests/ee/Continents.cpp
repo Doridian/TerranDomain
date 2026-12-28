@@ -352,7 +352,7 @@ DIFFTEST(GateLetsThrough, "EEAIPathSubSector::FUN_0042e9de")
     t.Function(open);
     sTest = &t;
     sGate.Copy("EEUCGate::vftable", 60);
-    Watch(0x00414bea, "never opens", "u:b");
+    Watch(t, "EEUCGate::FUN_00414bea", "u:b");
     EEAIPathSubSector *subSector = new EEAIPathSubSector;
     ReplacePoints();
     while (t.Case(50000)) {

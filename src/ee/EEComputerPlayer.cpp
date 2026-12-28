@@ -3610,15 +3610,6 @@ void EEComputerPlayer::FUN_0043ff5f(EEComplexUnit *unit)
     mCombatManager->FUN_00472bc1(unit);
 }
 
-EECPDiplomacyManager::EECPDiplomacyManager(EEComputerPlayer *player)
-{
-    mPlayer = player;
-}
-
-EECPDiplomacyManager::~EECPDiplomacyManager()
-{
-}
-
 void EEComputerPlayer::FUN_004a0236(S32 value)
 {
     if (value != mUnknowna28)
