@@ -9,7 +9,7 @@
     ((HKEY)root == HKEY_CLASSES_ROOT || (HKEY)root == HKEY_CURRENT_CONFIG || (HKEY)root == HKEY_LOCAL_MACHINE \
      || (HKEY)root == HKEY_USERS || (HKEY)root == HKEY_DYN_DATA || (HKEY)root == HKEY_CURRENT_USER)
 
-S32 URegistry::CreateRegistryKey(S32 root, UWideString &key)
+S32 URegistry::CreateRegistryKey(S32 root, UNCHANGED UWideString &key)
 {
     HKEY rootKey;
     HKEY newKey;
@@ -37,7 +37,7 @@ S32 URegistry::CreateRegistryKey(S32 root, UWideString &key)
     return result;
 }
 
-S32 URegistry::DeleteRegistryKey(S32 root, UWideString &key)
+S32 URegistry::DeleteRegistryKey(S32 root, UNCHANGED UWideString &key)
 {
     HKEY rootKey;
     S32 result = kErrorNotFound;
@@ -60,7 +60,7 @@ S32 URegistry::DeleteRegistryKey(S32 root, UWideString &key)
     return result;
 }
 
-S32 URegistry::DeleteRegistryValue(S32 root, UWideString &key, UWideString &name)
+S32 URegistry::DeleteRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name)
 {
     S32 result = kErrorNotFound;
     if (IS_ROOT(root)) {
@@ -91,7 +91,7 @@ S32 URegistry::DeleteRegistryValue(S32 root, UWideString &key, UWideString &name
     return result;
 }
 
-S32 URegistry::CreateRegistryValue(S32 root, UWideString &key, UWideString &name, UWideString &value)
+S32 URegistry::CreateRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, UNCHANGED UWideString &value)
 {
     char data[1024];
     S32 result = kErrorNotFound;
@@ -124,7 +124,7 @@ S32 URegistry::CreateRegistryValue(S32 root, UWideString &key, UWideString &name
     return result;
 }
 
-S32 URegistry::CreateRegistryValue(S32 root, UWideString &key, UWideString &name, S32 &value)
+S32 URegistry::CreateRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, S32 &value)
 {
     S32 data = value;
     S32 result = kErrorNotFound;
@@ -156,7 +156,7 @@ S32 URegistry::CreateRegistryValue(S32 root, UWideString &key, UWideString &name
     return result;
 }
 
-S32 URegistry::GetRegistryValue(S32 root, UWideString &key, UWideString &name, S32 &value)
+S32 URegistry::GetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, S32 &value)
 {
     S32 result = kErrorNotFound;
     DWORD type = REG_DWORD;
@@ -191,7 +191,7 @@ S32 URegistry::GetRegistryValue(S32 root, UWideString &key, UWideString &name, S
     return result;
 }
 
-S32 URegistry::GetRegistryValue(S32 root, UWideString &key, UWideString &name, UWideString &value)
+S32 URegistry::GetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, UWideString &value)
 {
     char data[500];
     S32 result = kErrorNotFound;
@@ -226,7 +226,7 @@ S32 URegistry::GetRegistryValue(S32 root, UWideString &key, UWideString &name, U
     return result;
 }
 
-S32 URegistry::SetRegistryValue(S32 root, UWideString &key, UWideString &name, UWideString &value)
+S32 URegistry::SetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, UNCHANGED UWideString &value)
 {
     char data[1024];
     S32 result = kErrorNotFound;
@@ -262,7 +262,7 @@ S32 URegistry::SetRegistryValue(S32 root, UWideString &key, UWideString &name, U
     return result;
 }
 
-S32 URegistry::SetRegistryValue(S32 root, UWideString &key, UWideString &name, S32 value)
+S32 URegistry::SetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, S32 value)
 {
     S32 result = kErrorNotFound;
     DWORD type = REG_DWORD;

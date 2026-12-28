@@ -8,9 +8,7 @@
 
 #include <typeinfo>
 #include <vector>
-#ifndef PORT
 #include <windows.h>
-#endif
 
 template <class T>
 class UMemoryPoolChunk {

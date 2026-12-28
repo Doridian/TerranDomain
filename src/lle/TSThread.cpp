@@ -53,7 +53,7 @@ S32 TSThread::GetPriority()
     return result;
 }
 
-unsigned long __stdcall TSThread::POSIXThreadMain(void *thread)
+U32 __stdcall TSThread::POSIXThreadMain(void *thread)
 {
     U32 result;
     S32 initialized = CoInitialize(0);
@@ -128,7 +128,7 @@ S32 TSThread::Resume()
     return result;
 }
 
-void TSThread::SetName(UString &name)
+void TSThread::SetName(UNCHANGED UString &name)
 {
     SetThreadName(mID, name);
     mName = name;
@@ -185,7 +185,7 @@ S32 TSThread::Terminate()
     return kErrorNative;
 }
 
-unsigned long __stdcall TSThread::WIN32ThreadMain(void *thread)
+U32 __stdcall TSThread::WIN32ThreadMain(void *thread)
 {
     U32 result;
     S32 initialized = CoInitialize(0);

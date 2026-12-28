@@ -10,7 +10,8 @@
 template <class T>
 class U2DConvexHull : public U2DPolygon<T> {
 public:
-    typedef std::map<S32, std::pair<S32, S32> > Rows;   // y: the first and the last x
+    typedef std::map<S32, std::pair<S32, S32> > Rows;
+    typedef typename Rows::value_type Row;   // y: the first and the last x
 
     U2DConvexHull() {}
 
@@ -33,13 +34,13 @@ template <class T>
 float U2DConvexHull<T>::ComputeArea()
 {
     mArea = 0;
-    if (mPoints.size() >= 3) {
-        U2DPoint<float> first = U2DToFloat(*mPoints.begin());
-        for (S32 i = mPoints.size() - 1; i >= 2; i--)
-            mArea += ((mPoints[i].GetX() - first.GetX()) * (mPoints[i - 1].GetY() - first.GetY()) -
-                      (mPoints[i - 1].GetX() - first.GetX()) * (mPoints[i].GetY() - first.GetY())) * 0.5f;
+    if (this->mPoints.size() >= 3) {
+        U2DPoint<float> first = U2DToFloat(*this->mPoints.begin());
+        for (S32 i = this->mPoints.size() - 1; i >= 2; i--)
+            mArea += ((this->mPoints[i].GetX() - first.GetX()) * (this->mPoints[i - 1].GetY() - first.GetY()) -
+                      (this->mPoints[i - 1].GetX() - first.GetX()) * (this->mPoints[i].GetY() - first.GetY())) * 0.5f;
     } else {
-        mArea = mPoints.size();
+        mArea = this->mPoints.size();
     }
     return mArea;
 }
@@ -48,15 +49,15 @@ template <class T>
 void U2DConvexHull<T>::SetPoints(const std::vector<U2DPoint<T> > &points, bool isValid)
 {
     Clear();
-    mPoints.resize(points.size());
+    this->mPoints.resize(points.size());
     if (points.size() > 0) {
-        mBounds.SetTopLeft(points.back());
-        mBounds.SetBottomRight(points.back());
-        mPoints[mPoints.size() - 1] = points[mPoints.size() - 1];
+        this->mBounds.SetTopLeft(points.back());
+        this->mBounds.SetBottomRight(points.back());
+        this->mPoints[this->mPoints.size() - 1] = points[this->mPoints.size() - 1];
     }
     for (S32 i = points.size() - 2; i >= 0; i--) {
-        mPoints[i] = points[i];
-        mBounds.Extend(mPoints[i]);
+        this->mPoints[i] = points[i];
+        this->mBounds.Extend(this->mPoints[i]);
     }
     Validate(isValid);
     ComputeArea();
@@ -77,10 +78,10 @@ S32 U2DConvexHull<T>::Save(FSFile &file) const
 template <class T>
 bool U2DConvexHull<T>::Contains(const U2DPoint<T> &point) const
 {
-    S32 count = mPoints.size();
+    S32 count = this->mPoints.size();
     bool result = count != 0;
     for (S32 i = 0; result && i < count; i++)
-        result = point.GetSide(mPoints[i], mPoints[(i + count - 1) % count]) <= 0;
+        result = point.GetSide(this->mPoints[i], this->mPoints[(i + count - 1) % count]) <= 0;
     return result;
 }
 
@@ -88,10 +89,10 @@ template <class T>
 void U2DConvexHull<T>::GetTileRows(Rows &rows) const
 {
     GE3DLine line;
-    U32 count = GetPointCount();
+    U32 count = this->GetPointCount();
     for (U32 i = 0; i < count; i++) {
-        U2DPoint<T> start(mPoints[i]);
-        U2DPoint<T> end(mPoints[(i + 1) % count]);
+        U2DPoint<T> start(this->mPoints[i]);
+        U2DPoint<T> end(this->mPoints[(i + 1) % count]);
         line.SetStart(GE3DPoint(start.GetX(), start.GetY(), 0.0f));
         line.SetDirection(GEVector(end.GetX() - start.GetX(), end.GetY() - start.GetY(), 0.0f));
         AddTileRows(line, rows);
@@ -144,12 +145,12 @@ void U2DConvexHull<T>::AddTileRows(const GE3DLine &line, Rows &rows) const
         S32 up = UMAbs(y - startY);
         if (across > width || up > height)
             break;
-        Rows::iterator row = rows.find(y);
+        typename Rows::iterator row = rows.find(y);
         if (row != rows.end()) {
             (*row).second.first = (*row).second.first < x ? (*row).second.first : x;
             (*row).second.second = (*row).second.second > x ? (*row).second.second : x;
         } else {
-            rows.insert(Rows::value_type(y, std::pair<S32, S32>(x, x)));
+            rows.insert(Row(y, std::pair<S32, S32>(x, x)));
         }
         edge.SetStart(GE3DPoint(x + edgeOffset, (float)y, 0.0f));
         if (line.IntersectsIn2D(edge, at, edgeAt) && edgeAt >= -0.00001f && edgeAt <= 1.0001f)
@@ -165,25 +166,25 @@ void U2DConvexHull<T>::Validate(bool isValid)
     U2DGrahamsAlgorithm<T> algorithm;
     TMGetTime();                                        // for measurements that aren't there any more
     if (!isValid) {
-        std::sort(mPoints.begin(), mPoints.end());
-        std::vector<U2DPoint<T> >::iterator last = std::unique(mPoints.begin(), mPoints.end());
-        if (last != mPoints.end())
-            mPoints.erase(last, mPoints.end());
+        std::sort(this->mPoints.begin(), this->mPoints.end());
+        typename std::vector<U2DPoint<T> >::iterator last = std::unique(this->mPoints.begin(), this->mPoints.end());
+        if (last != this->mPoints.end())
+            this->mPoints.erase(last, this->mPoints.end());
     }
-    if (mPoints.size() >= 3) {
-        algorithm.Compute(mPoints, mPoints);
+    if (this->mPoints.size() >= 3) {
+        algorithm.Compute(this->mPoints, this->mPoints);
         TMGetTime();
     }
-    ComputeCenter();
+    this->ComputeCenter();
 }
 
 template <class T>
 void U2DConvexHull<T>::Clear()
 {
-    mBounds.Clear();
-    mPoints.clear();
+    this->mBounds.Clear();
+    this->mPoints.clear();
     mArea = 0;
-    mCenter.SetXY(0, 0);
+    this->mCenter.SetXY(0, 0);
 }
 
 #endif

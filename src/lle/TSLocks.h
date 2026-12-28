@@ -6,9 +6,7 @@
 #include "../common/StaticAssert.h"
 #include "LLEApi.h"
 
-#ifndef PORT
 #include <windows.h>
-#endif
 
 class LLE_API TSCriticalSection {
 public:
@@ -61,7 +59,7 @@ private:
     TSCriticalSection *mWriter;
     TSEvent *mNoReaders;
     TSEvent *mCanRead;
-    long mReadLockCount;
+    S32 mReadLockCount;
 };
 
 ASSERT_SIZE(TSCriticalSection, 0x20);

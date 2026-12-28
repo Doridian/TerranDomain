@@ -442,8 +442,8 @@ void UIManager::CreateBackgrounds()
     }
 }
 
-void UIManager::CreateBitmap(GEBitmap *bitmap, GETextureCoordinate &leftTop, GETextureCoordinate &rightTop,
-                             GETextureCoordinate &leftBottom, GETextureCoordinate &rightBottom)
+void UIManager::CreateBitmap(GEBitmap *bitmap, UNCHANGED GETextureCoordinate &leftTop, UNCHANGED GETextureCoordinate &rightTop,
+                             UNCHANGED GETextureCoordinate &leftBottom, UNCHANGED GETextureCoordinate &rightBottom)
 {
     bitmap->SetOpacity(1.0f);
     bitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);

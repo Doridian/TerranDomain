@@ -19,7 +19,7 @@ public:
     virtual ~EEAIAStarMachine() {}
     virtual void FUN_004a431b()
     {
-        FUN_0041f91a();
+        this->FUN_0041f91a();
         mIsRunning = false;
         mGoal.FUN_0041cbfb();
     }
@@ -40,7 +40,7 @@ public:
     TMap *GetMap() const { return mMap; }                                   // (our name)
     TGoal &GetGoal() { return mGoal; }                                      // (our name)
     // for searches one after the other in the same storage, whose tiles stay as they are (our name)
-    void SetSize(S32 width, S32 height) { FUN_0041fbef(width, height); }
+    void SetSize(S32 width, S32 height) { this->FUN_0041fbef(width, height); }
 
 protected:
     bool FUN_004a53b0();                                                    // opens the first node
@@ -64,7 +64,7 @@ void EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a4fe1()
         mWidth = mMap->GetWidth();
         mHeight = mMap->GetHeight();
         mSteps = 0;
-        FUN_0041fbef(mMap->GetWidth(), mMap->GetHeight());
+        this->FUN_0041fbef(mMap->GetWidth(), mMap->GetHeight());
         mGoal.FUN_004152ea(mMap, this, this);
         mGoal.FUN_0041d3e5();
         FUN_004a53b0();
@@ -79,11 +79,11 @@ bool EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a53b0()
 {
     bool result = FUN_004a5ef5(mGoal.mStart.GetX(), mGoal.mStart.GetY());
     mTarget = mGoal.mGoal;
-    mCurrent = FUN_0041fa30(mGoal.mStart.GetX(), mGoal.mStart.GetY());
-    mCurrent->mCost = 0;
-    mCurrent->mEstimate = mGoal.FUN_004a648d(mGoal.mStart, mTarget);
-    mCurrent->mTotal = mCurrent->mEstimate + mCurrent->mCost;
-    TStorage::FUN_0041f876(mCurrent);
+    this->mCurrent = this->FUN_0041fa30(mGoal.mStart.GetX(), mGoal.mStart.GetY());
+    this->mCurrent->mCost = 0;
+    this->mCurrent->mEstimate = mGoal.FUN_004a648d(mGoal.mStart, mTarget);
+    this->mCurrent->mTotal = this->mCurrent->mEstimate + this->mCurrent->mCost;
+    TStorage::FUN_0041f876(this->mCurrent);
     return result;
 }
 
@@ -93,19 +93,19 @@ void EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5428()
     mStepsThisTurn = 0;
     mTurns++;
     mSteps++;
-    mCurrent = TStorage::FUN_00420030();
-    while (!mGoal.FUN_0041cca8(mCurrent)) {
-        S32 x = mCurrent->mX;
-        S32 y = mCurrent->mY;
+    this->mCurrent = TStorage::FUN_00420030();
+    while (!mGoal.FUN_0041cca8(this->mCurrent)) {
+        S32 x = this->mCurrent->mX;
+        S32 y = this->mCurrent->mY;
         S32 left = x - 1;
         S32 up = y - 1;
         S32 right = x + 1;
         S32 down = y + 1;
         S32 parentX;
         S32 parentY;
-        if (mCurrent->mParent != NULL) {
-            parentX = mCurrent->mParent->mX;
-            parentY = mCurrent->mParent->mY;
+        if (this->mCurrent->mParent != NULL) {
+            parentX = this->mCurrent->mParent->mX;
+            parentY = this->mCurrent->mParent->mY;
         } else {
             parentX = 0;
             parentY = 0;
@@ -116,48 +116,48 @@ void EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5428()
         bool isRightFree = FUN_004a5ef5(right, y);
         bool isDownFree = FUN_004a5ef5(x, down);
         if (isUpFree && (parentX != x || parentY != up))
-            FUN_004a5e13(mCurrent, x, up);
+            FUN_004a5e13(this->mCurrent, x, up);
         if (isLeftFree && (parentX != left || parentY != y))
-            FUN_004a5e13(mCurrent, left, y);
+            FUN_004a5e13(this->mCurrent, left, y);
         if (isRightFree && (parentX != right || parentY != y))
-            FUN_004a5e13(mCurrent, right, y);
+            FUN_004a5e13(this->mCurrent, right, y);
         if (isDownFree && (parentX != x || parentY != down))
-            FUN_004a5e13(mCurrent, x, down);
+            FUN_004a5e13(this->mCurrent, x, down);
 
         if (mNoCorners) {
             if ((isLeftFree || isUpFree) && (parentX != left || parentY != up) && FUN_004a5ef5(left, up))
-                FUN_004a5e13(mCurrent, left, up);
+                FUN_004a5e13(this->mCurrent, left, up);
             if ((isUpFree || isRightFree) && (parentX != right || parentY != up) && FUN_004a5ef5(right, up))
-                FUN_004a5e13(mCurrent, right, up);
+                FUN_004a5e13(this->mCurrent, right, up);
             if ((isRightFree || isDownFree) && (parentX != right || parentY != down) && FUN_004a5ef5(right, down))
-                FUN_004a5e13(mCurrent, right, down);
+                FUN_004a5e13(this->mCurrent, right, down);
             if ((isDownFree || isLeftFree) && (parentX != left || parentY != down) && FUN_004a5ef5(left, down))
-                FUN_004a5e13(mCurrent, left, down);
+                FUN_004a5e13(this->mCurrent, left, down);
         } else {
             if (FUN_004a5ef5(left, up) && (parentX != left || parentY != up))
-                FUN_004a5e13(mCurrent, left, up);
+                FUN_004a5e13(this->mCurrent, left, up);
             if (FUN_004a5ef5(right, up) && (parentX != right || parentY != up))
-                FUN_004a5e13(mCurrent, right, up);
+                FUN_004a5e13(this->mCurrent, right, up);
             if (FUN_004a5ef5(right, down) && (parentX != right || parentY != down))
-                FUN_004a5e13(mCurrent, right, down);
+                FUN_004a5e13(this->mCurrent, right, down);
             if (FUN_004a5ef5(left, down) && (parentX != left || parentY != down))
-                FUN_004a5e13(mCurrent, left, down);
+                FUN_004a5e13(this->mCurrent, left, down);
         }
 
-        TStorage::FUN_0041f80b(mCurrent);
+        TStorage::FUN_0041f80b(this->mCurrent);
         if (!mGoal.IsTurnOver(mStepsThisTurn)) {
             if (mGoal.IsOverLimit(mSteps)) {
-                mCurrent = NULL;
+                this->mCurrent = NULL;
                 break;
             }
         } else {
-            mCurrent = NULL;
+            this->mCurrent = NULL;
             mIsRunning = true;
             goto turnIsOver;
         }
         mStepsThisTurn++;
         mSteps++;
-        mCurrent = TStorage::FUN_00420030();
+        this->mCurrent = TStorage::FUN_00420030();
     }
     mIsRunning = false;
 
@@ -165,15 +165,15 @@ turnIsOver:
     if (!mIsRunning)
         mGoal.FUN_0041cc0f(this);
     if (mGoal.mIsPartial) {
-        if (mCurrent != NULL) {
-            TStorage::FUN_0041f80b(mCurrent);
-            mCurrent = NULL;
+        if (this->mCurrent != NULL) {
+            TStorage::FUN_0041f80b(this->mCurrent);
+            this->mCurrent = NULL;
         }
         FUN_004a5d16();
-    } else if (!mIsRunning && mCurrent != NULL) {
-        mGoalNode = mCurrent;
+    } else if (!mIsRunning && this->mCurrent != NULL) {
+        this->mGoalNode = this->mCurrent;
     } else {
-        mCurrent = NULL;
+        this->mCurrent = NULL;
     }
 }
 
@@ -183,20 +183,20 @@ bool EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5d16()
     const bool &evenIfNot = mGoal.mUnknown2a;
     bool isDone = evenIfNot;
 
-    mGoalNode = NULL;
+    this->mGoalNode = NULL;
     if (evenIfNot) {
         EEAIAStarNode *node = FUN_004a6339();
         if (node != NULL) {
-            mGoalNode = node;
-            mCurrent = node;
+            this->mGoalNode = node;
+            this->mCurrent = node;
             mTarget.SetX(node->mX);
                 mTarget.SetY(node->mY);
         } else {
-            mCurrent = FUN_0041fa30(mGoal.mStart.GetX(), mGoal.mStart.GetY());
-            mCurrent->mCost = 0;
-            mCurrent->mEstimate = 1;
-            mCurrent->mTotal = 1;
-            mGoalNode = mCurrent;
+            this->mCurrent = this->FUN_0041fa30(mGoal.mStart.GetX(), mGoal.mStart.GetY());
+            this->mCurrent->mCost = 0;
+            this->mCurrent->mEstimate = 1;
+            this->mCurrent->mTotal = 1;
+            this->mGoalNode = this->mCurrent;
         }
         mIsRunning = false;
         isDone = true;
@@ -206,21 +206,21 @@ bool EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5d16()
         if (node != NULL) {
             isDone = mGoal.FUN_0041d4a0(node->mX, node->mY, true);
             if (isDone) {
-                mGoalNode = node;
-                mCurrent = node;
+                this->mGoalNode = node;
+                this->mCurrent = node;
                 mTarget.SetX(node->mX);
                 mTarget.SetY(node->mY);
                 mIsRunning = false;
             } else {
-                FUN_0041f863(node);
+                this->FUN_0041f863(node);
             }
         } else {
-            mCurrent = FUN_0041fa30(mGoal.mStart.GetX(), mGoal.mStart.GetY());
-            mCurrent->mCost = 0;
-            mCurrent->mEstimate = 1;
-            mCurrent->mTotal = 1;
+            this->mCurrent = this->FUN_0041fa30(mGoal.mStart.GetX(), mGoal.mStart.GetY());
+            this->mCurrent->mCost = 0;
+            this->mCurrent->mEstimate = 1;
+            this->mCurrent->mTotal = 1;
             mIsRunning = false;
-            mGoalNode = mCurrent;
+            this->mGoalNode = this->mCurrent;
             isDone = true;
         }
     }
@@ -240,10 +240,10 @@ void EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5e13(EEAIAStarNode *from, 
         if (TGoal::kIsUniform || closed->mCost <= cost)
             return;
         TStorage::FUN_004201e8(closed);
-        FUN_0041f863(closed);
+        this->FUN_0041f863(closed);
     }
     if (open == NULL) {
-        EEAIAStarNode *node = FUN_0041fa30(x, y);
+        EEAIAStarNode *node = this->FUN_0041fa30(x, y);
         node->mParent = from;
         node->mCost = cost;
         node->mEstimate = mGoal.GetEstimate(node->mX, node->mY, mTarget.GetX(), mTarget.GetY());
@@ -254,7 +254,7 @@ void EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5e13(EEAIAStarNode *from, 
         open->mCost = cost;
         if (open->mTotal != open->mEstimate + cost) {
             open->mTotal = open->mEstimate + cost;
-            FUN_0041fc4e(open);
+            this->FUN_0041fc4e(open);
         }
     }
 }
@@ -265,7 +265,7 @@ bool EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5ef5(U32 x, U32 y)
     bool result = false;
 
     if (x < mWidth && y < mHeight) {
-        unsigned char *state = GetState(x, y);
+        unsigned char *state = this->GetState(x, y);
         if ((*state & kTilePassable) == 0 && (*state & kTileBlocked) == 0) {
             result = mGoal.FUN_0041d4a0(x, y, false);
             if (!result)
@@ -275,7 +275,7 @@ bool EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5ef5(U32 x, U32 y)
         } else {
             result = (*state & kTilePassable) != 0;
         }
-        FUN_004203df(x, y);
+        this->FUN_004203df(x, y);
     }
     return result;
 }
@@ -283,8 +283,8 @@ bool EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a5ef5(U32 x, U32 y)
 template <class TStorage, class TGoal, class TMap>
 EEAIAStarNode *EEAIAStarMachine<TStorage, TGoal, TMap>::FUN_004a6339()
 {
-    EEAIAStarNode *open = FUN_0041fe7e(mTarget);
-    EEAIAStarNode *closed = FUN_0041fd53(mTarget);
+    EEAIAStarNode *open = this->FUN_0041fe7e(mTarget);
+    EEAIAStarNode *closed = this->FUN_0041fd53(mTarget);
 
     if (open != NULL) {
         if (closed != NULL) {

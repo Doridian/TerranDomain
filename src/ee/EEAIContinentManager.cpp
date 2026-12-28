@@ -52,7 +52,7 @@ template <class T>
 S32 DeleteAll(std::vector<T> &list)
 {
     S32 count = 0;
-    for (std::vector<T>::iterator at = list.begin(); at != list.end(); ++at) {
+    for (typename std::vector<T>::iterator at = list.begin(); at != list.end(); ++at) {
         delete *at;
         count++;
     }

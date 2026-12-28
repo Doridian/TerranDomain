@@ -43,7 +43,7 @@ bool EEAIForest::FUN_0042c935(const U2DPoint<S32> &tile, S32 distance, S32 count
             }
             if (!isFound)
                 at = tile;
-            EEComplexUnit *eagle = EEUnitClass::DAT_009418a0[kEagle]->FUN_0061ed60(at.GetX(), at.GetY(), 0, false, false)->GetComplexUnit();
+            EEComplexUnit *eagle = EEUnitClass::DAT_009418a0[kEagle]->FUN_0061ed60(at.GetX(), at.GetY(), 0, false, NULL)->GetComplexUnit();
             if (eagle->mUnknown344 != true)
                 eagle->mUnknown344 = true;
         }

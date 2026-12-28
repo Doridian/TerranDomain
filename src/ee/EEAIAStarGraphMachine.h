@@ -18,7 +18,7 @@ public:
     virtual ~EEAIAStarGraphMachine() {}
     virtual void FUN_004a441d()
     {
-        FUN_0041a36e();
+        this->FUN_0041a36e();
         mGoal.FUN_0041e791();
     }
     virtual S32 FUN_004a445c() { return mGoal.mLimit; }
@@ -62,7 +62,7 @@ void EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a505e()
     if (!mIsRunning) {
         mTurns = 0;
         mSteps = 0;
-        FUN_0041a661(EEAIAStarGraphMachineBase::mCount);
+        this->FUN_0041a661(EEAIAStarGraphMachineBase::mCount);
         mGoal.FUN_0041e7e6(this, this);
         mGoal.FUN_0041e68c();
         FUN_004a578b();
@@ -77,11 +77,11 @@ bool EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a578b()
 {
     mTarget = mGoal.mGoal;
     mTargetID = mGoal.mGoalSubSector->mID;
-    mCurrent = FUN_0041a3fd(mGoal.mStart.GetX(), mGoal.mStart.GetY(), mGoal.mStartSubSector, mGoal.mStartSubSector->GetID());
-    mCurrent->mCost = 0;
-    mCurrent->mEstimate = mGoal.FUN_004a648d(mGoal.mStart, mTarget);
-    mCurrent->mTotal = mCurrent->mEstimate + mCurrent->mCost;
-    FUN_0041a2d7(mCurrent);
+    this->mCurrent = this->FUN_0041a3fd(mGoal.mStart.GetX(), mGoal.mStart.GetY(), mGoal.mStartSubSector, mGoal.mStartSubSector->GetID());
+    this->mCurrent->mCost = 0;
+    this->mCurrent->mEstimate = mGoal.FUN_004a648d(mGoal.mStart, mTarget);
+    this->mCurrent->mTotal = this->mCurrent->mEstimate + this->mCurrent->mCost;
+    this->FUN_0041a2d7(this->mCurrent);
     return true;
 }
 
@@ -91,29 +91,29 @@ void EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a5807()
     mStepsThisTurn = 0;
     mTurns++;
     mSteps++;
-    mCurrent = FUN_0041aa52();
-    while (!mGoal.FUN_0041e3c0(mCurrent)) {
-        TNode *at = mCurrent->mSubSector;
+    this->mCurrent = this->FUN_0041aa52();
+    while (!mGoal.FUN_0041e3c0(this->mCurrent)) {
+        TNode *at = this->mCurrent->mSubSector;
         if (at->FUN_004a65a9() > 0) {
             for (S32 i = at->mNeighbours.size() - 1; i >= 0; i--) {
                 if (CanStep(at->GetNeighbour(i), at))
-                    FUN_004a5fd0(mCurrent, at->GetNeighbour(i));
+                    FUN_004a5fd0(this->mCurrent, at->GetNeighbour(i));
             }
         }
-        FUN_0041a28c(mCurrent);
+        this->FUN_0041a28c(this->mCurrent);
         if (!mGoal.IsTurnOver(mStepsThisTurn)) {
             if (mGoal.IsOverLimit(mSteps)) {
-                mCurrent = NULL;
+                this->mCurrent = NULL;
                 break;
             }
         } else {
-            mCurrent = NULL;
+            this->mCurrent = NULL;
             mIsRunning = true;
             goto turnIsOver;
         }
         mStepsThisTurn++;
         mSteps++;
-        mCurrent = FUN_0041aa52();
+        this->mCurrent = this->FUN_0041aa52();
     }
     mIsRunning = false;
 
@@ -121,38 +121,38 @@ turnIsOver:
     if (!mIsRunning)
         mGoal.FUN_0041e318(this);
     if (mGoal.mIsPartial) {
-        if (mCurrent != NULL) {
-            FUN_0041a28c(mCurrent);
-            mCurrent = NULL;
+        if (this->mCurrent != NULL) {
+            this->FUN_0041a28c(this->mCurrent);
+            this->mCurrent = NULL;
         }
         FUN_004a5f68();
-    } else if (!mIsRunning && mCurrent != NULL) {
-        mGoalNode = mCurrent;
+    } else if (!mIsRunning && this->mCurrent != NULL) {
+        this->mGoalNode = this->mCurrent;
     } else {
-        mCurrent = NULL;
+        this->mCurrent = NULL;
     }
 }
 
 template <class TStorage, class TGoal, class TNode>
 bool EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a5f68()
 {
-    mGoalNode = NULL;
+    this->mGoalNode = NULL;
     EEAIAStarGraphNode *node = FUN_004a6380();
     if (node != NULL) {
         mTarget.SetX(node->mX);
         mTarget.SetY(node->mY);
-        mGoalNode = node;
-        mCurrent = node;
+        this->mGoalNode = node;
+        this->mCurrent = node;
         mTargetID = node->mID;
     } else {
         TNode *start = mGoal.mStartSubSector;
         S32 y = mGoal.mStart.GetY();
         S32 x = mGoal.mStart.GetX();
-        mCurrent = FUN_0041a3fd(x, y, start, -1);
-        mCurrent->mCost = 0;
-        mCurrent->mEstimate = 1;
-        mCurrent->mTotal = 1;
-        mGoalNode = mCurrent;
+        this->mCurrent = this->FUN_0041a3fd(x, y, start, -1);
+        this->mCurrent->mCost = 0;
+        this->mCurrent->mEstimate = 1;
+        this->mCurrent->mTotal = 1;
+        this->mGoalNode = this->mCurrent;
     }
     mIsRunning = false;
     return true;
@@ -165,30 +165,30 @@ void EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a5fd0(EEAIAStarGraphN
     SPEND_16(to->mNeighbours), SPEND_16(to->mNeighbours);
     S32 id = to->mID;
     U32 cost = from->mCost + mGoal.FUN_004a65bc(from, to);
-    EEAIAStarGraphNode *open = FUN_004a6575(id);
-    EEAIAStarGraphNode *closed = FUN_004a658f(id);
+    EEAIAStarGraphNode *open = this->FUN_004a6575(id);
+    EEAIAStarGraphNode *closed = this->FUN_004a658f(id);
 
     if (open != NULL && open->mCost <= cost)
         return;
     if (closed != NULL) {
         if (closed->mCost <= cost)
             return;
-        FUN_0041abf2(closed);
-        FUN_0041a2b8(closed);
+        this->FUN_0041abf2(closed);
+        this->FUN_0041a2b8(closed);
     }
     if (open == NULL) {
-        EEAIAStarGraphNode *node = FUN_0041a3fd(place.GetX(), place.GetY(), to, id);
+        EEAIAStarGraphNode *node = this->FUN_0041a3fd(place.GetX(), place.GetY(), to, id);
         node->mParent = from;
         node->mCost = cost;
         node->mEstimate = mGoal.GetEstimate(node->mX, node->mY, mTarget.GetX(), mTarget.GetY());
         node->mTotal = node->mEstimate + cost;
-        FUN_0041a2d7(node);
+        this->FUN_0041a2d7(node);
     } else {
         open->mParent = from;
         open->mCost = cost;
         if (open->mTotal != open->mEstimate + cost) {
             open->mTotal = open->mEstimate + cost;
-            FUN_0041a6ba(open);
+            this->FUN_0041a6ba(open);
         }
     }
 }
@@ -196,14 +196,14 @@ void EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a5fd0(EEAIAStarGraphN
 template <class TStorage, class TGoal, class TNode>
 EEAIAStarGraphNode *EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a6380()
 {
-    EEAIAStarGraphNode *open = FUN_0041a8be(mTarget);
-    EEAIAStarGraphNode *closed = FUN_0041a7ac(mTarget);
+    EEAIAStarGraphNode *open = this->FUN_0041a8be(mTarget);
+    EEAIAStarGraphNode *closed = this->FUN_0041a7ac(mTarget);
     if (open != NULL) {
         if (closed != NULL) {
             if (open->mTotal <= closed->mTotal) {
-                FUN_0041a28c(closed);
+                this->FUN_0041a28c(closed);
             } else {
-                FUN_0041a2d7(open);
+                this->FUN_0041a2d7(open);
                 open = closed;
             }
         }

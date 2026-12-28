@@ -1493,7 +1493,8 @@ void EEWorld::FUN_00530989()
     RTSUnit *unit = DAT_00918300.RTSWorld::mUnits.mFirst;
     std::map<U32, EEComplexUnit *>::iterator known;
 
-    for (std::deque<EEComplexUnit *>::iterator each = mUnknownaf0.begin(); each != mUnknownaf0.end(); each++)
+    std::deque<EEComplexUnit *>::iterator each = mUnknownaf0.begin();
+    for (; each != mUnknownaf0.end(); each++)
         (*each)->FUN_004fcad3();
     for (each = mUnknownb04.begin(); each != mUnknownb04.end(); each++)
         (*each)->FUN_004fcad3();

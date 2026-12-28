@@ -5,7 +5,6 @@
 #ifndef LLE_DIRECTMUSIC_H
 #define LLE_DIRECTMUSIC_H
 
-#ifndef PORT
 #include <windows.h>
 #include <mmsystem.h>
 #include <objbase.h>
@@ -381,7 +380,5 @@ DECLARE_INTERFACE_(IDirectMusicPerformance, IUnknown)
                             MUSIC_TIME *time) PURE;
 };
 #undef INTERFACE
-
-#endif
 
 #endif

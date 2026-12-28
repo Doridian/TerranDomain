@@ -363,7 +363,7 @@ void EEComplexUnit::FUN_005e8bac(const GE3DPoint &location, bool evenOffTheMap)
     if (isGood) {
         if (DAT_00941440 && EEUnitClass::DAT_009418a0[kUnitWaypoint] != NULL) {
             EEUnit *shown = EEUnitClass::DAT_009418a0[kUnitWaypoint]->FUN_0061ed60(x, y, mPlayer->GetPlayerNumber(),
-                                                                                   false, false);
+                                                                                   false, NULL);
             shown->FUN_00616f30(mUnitID);
         }
         if (count > 0) {

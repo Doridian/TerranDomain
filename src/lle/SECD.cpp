@@ -93,7 +93,7 @@ float SECD::GetVolume()
     return volume;
 }
 
-void SECD::Notify(unsigned int result, long device)
+void SECD::Notify(unsigned int result, S32 device)
 {
     for (U32 i = 0; i < sCDs.size(); i++) {
         if (sCDs[i]->mDevice == device) {

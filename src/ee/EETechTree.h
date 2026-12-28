@@ -223,7 +223,7 @@ public:
     T mPlayer;                                      // its number
 };
 
-class EETechTree : public RTSTechTree<long> {
+class EETechTree : public RTSTechTree<S32> {
 public:
     struct Class_0052c625 {
         S32 mEpoch;                                 // (our name)

@@ -151,7 +151,8 @@ S32 EEE3DVolcano::FUN_004f494b()
     mHeights.resize(vertexCount);
     colors.resize(vertexCount);
     tileColors.resize(kStepsPerTile + 1);
-    for (U32 i = 0; i <= kStepsPerTile; i++)
+    U32 i = 0;
+    for (; i <= kStepsPerTile; i++)
         tileColors[i].resize(kStepsPerTile + 1);
     tileHeights.resize(kStepsPerTile + 1);
     for (i = 0; i <= kStepsPerTile; i++)
@@ -183,7 +184,8 @@ S32 EEE3DVolcano::FUN_004f494b()
     U32 *pixels = (U32 *)surface->GetMemoryAddress();
     S32 pixelsPerRow = surface->GetBytesPerRow() / sizeof(U32);
 
-    for (S32 x = 0; x < kPicturePixels; x++) {
+    S32 x = 0;
+    for (; x < kPicturePixels; x++) {
         for (S32 y = 0; y < kPicturePixels; y++) {
             U32 pixel = pixels[y * pixelsPerRow + x];
 
@@ -265,7 +267,8 @@ S32 EEE3DVolcano::FUN_004f494b()
             bottomRight.SetGreen(bottomRight.GetGreen() * bottomRightLight.GetGreen() * 0.65f + 0.35f);
             bottomRight.SetBlue(bottomRight.GetBlue() * bottomRightLight.GetBlue() * 0.65f + 0.35f);
 
-            for (S32 j = 0; j <= kStepsPerTile; j++) {
+            S32 j = 0;
+            for (; j <= kStepsPerTile; j++) {
                 float down = j * (1.0f / kStepsPerTile);
                 float up = 1.0f - down;
                 GEColor left(bottomLeft.GetRed() * down + topLeft.GetRed() * up,

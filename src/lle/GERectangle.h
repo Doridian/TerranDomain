@@ -148,7 +148,6 @@ private:
 
 ASSERT_SIZE(GERectangle, 16);
 
-#ifndef PORT
 #include <windows.h>
 
 inline GERectangle::GERectangle(const tagRECT &rectangle)
@@ -158,6 +157,5 @@ inline GERectangle::GERectangle(const tagRECT &rectangle)
     mBottom = (float)rectangle.bottom;
     mRight = (float)rectangle.right;
 }
-#endif
 
 #endif

@@ -7,9 +7,7 @@
 #include "FSFileSpec.h"
 #include "GEWindow.h"
 
-#ifndef PORT
 #include <mmsystem.h>
-#endif
 
 #include <vector>
 
@@ -41,7 +39,7 @@ public:
     static S32 GetCD(U32 index, SECD *&cd);
     // the window that gets MM_MCINOTIFY, and passes its parameters on
     static void SetNotificationRecipient(GEWindow *window) { sWindow = window->GetOSRepresentation(); }
-    static void Notify(unsigned int result, long device);
+    static void Notify(unsigned int result, S32 device);
 
     bool GetHasVolumeControl() { return mVolume.mType != kSECDNoVolume; }
     U32 GetTrackCount();        // 0 while it's busy, too

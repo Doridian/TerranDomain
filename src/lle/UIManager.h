@@ -172,8 +172,8 @@ protected:
 private:
     void AddClippedForms(U32 index);
     U32 AddToVisibleForms(UIForm *form);
-    void CreateBitmap(GEBitmap *bitmap, GETextureCoordinate &leftTop, GETextureCoordinate &rightTop,
-                      GETextureCoordinate &leftBottom, GETextureCoordinate &rightBottom);
+    void CreateBitmap(GEBitmap *bitmap, UNCHANGED GETextureCoordinate &leftTop, UNCHANGED GETextureCoordinate &rightTop,
+                      UNCHANGED GETextureCoordinate &leftBottom, UNCHANGED GETextureCoordinate &rightBottom);
     void LoadTexture(const UString &name, GETexture *&texture);
     void RemoveClippedForms(U32 index);
     void ResetClippedForms();

@@ -1,0 +1,15 @@
+# The compiler's flags for src/ in the native build, one a line (docs/PORT.md). tools/portcheck.py
+# reads them, and the build will.
+-std=c++17
+# declarations with __declspec, and what else src/ has of Microsoft's dialect
+-fms-extensions
+-DPORT
+# text is multibyte, as the original's
+-D_MBCS
+# What VC6 guaranteed the original's code and these compilers don't: a type's memory read as
+# another's, integers that wrap, a test for a null `this` or reference
+-fno-strict-aliasing
+-fwrapv
+-fno-delete-null-pointer-checks
+# a product and a sum are rounded each
+-ffp-contract=off

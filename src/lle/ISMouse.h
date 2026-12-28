@@ -95,7 +95,7 @@ public:
 private:
     friend class ISMouse;
 
-    ISMouseAxis(const UWideString &name, long *value, long &granularity);
+    ISMouseAxis(const UWideString &name, S32 *value, S32 &granularity);
     virtual ~ISMouseAxis();
 
 protected:
@@ -103,8 +103,8 @@ protected:
 
 private:
     UWideString mName;
-    long *mValue;               // in the mouse
-    long mGranularity;          // the smallest change: 120 for a notch of the wheel
+    S32 *mValue;                // in the mouse
+    S32 mGranularity;           // the smallest change: 120 for a notch of the wheel
 };
 
 class LLE_API ISMouseButton : public ISEntity {

@@ -15,7 +15,7 @@ S32 FUN_0047bce4(FSFile &file, std::vector<T> &items, UString name)
     UString sizeName = name + "-Size";
     UString elementName = name + "-Element";
     U32 count = items.size();
-    std::vector<T>::iterator at;
+    typename std::vector<T>::iterator at;
     S32 result = file.Write(count);
 
     for (at = items.begin(); at != items.end() && result == keseOK; ++at)

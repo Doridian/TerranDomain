@@ -67,7 +67,7 @@ public:
     UIComboBox(U32 id, U32 textBoxType, std::vector<UWideString> lines, GEFont *font, const GERectangle &rectangle,
                U32 maxListHeight, UIForm *form, U32 index, U32 maxCharacters, U32 borderThickness);
 
-    void AppendLine(UWideString &line);
+    void AppendLine(UNCHANGED UWideString &line);
     void AppendStringArray(std::vector<UWideString> &lines);
     void ChangeWidth(U32 width);
     void DeleteAllEntries();

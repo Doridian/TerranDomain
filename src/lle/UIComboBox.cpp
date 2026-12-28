@@ -116,7 +116,7 @@ S32 UIComboBox::AddString()
     return result;
 }
 
-void UIComboBox::AppendLine(UWideString &line)
+void UIComboBox::AppendLine(UNCHANGED UWideString &line)
 {
     SetDirty(true);
     mListBox->AppendLine(line);

@@ -28,7 +28,7 @@ public:
     // kErrorNotFound when there is none
     S32 Receive(U32 &message, void *&first, void *&second);
     S32 Resume();
-    void SetName(UString &name);
+    void SetName(UNCHANGED UString &name);
     S32 SetPriority(S32 priority);
     S32 Suspend();
     S32 Terminate();
@@ -42,8 +42,8 @@ private:
     ~TSThread();
 
     S32 StartThread(U32 stackSize);
-    static unsigned long __stdcall POSIXThreadMain(void *thread);
-    static unsigned long __stdcall WIN32ThreadMain(void *thread);
+    static U32 __stdcall POSIXThreadMain(void *thread);
+    static U32 __stdcall WIN32ThreadMain(void *thread);
 
     TSCriticalSection *mMessageLock;
     std::deque<U32> mMessages;

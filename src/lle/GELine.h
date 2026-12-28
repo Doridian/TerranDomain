@@ -10,7 +10,7 @@ class GETexture;
 class LLE_API GELine {
 public:
     GELine();
-    GELine(GE2DPoint &start, GE2DPoint &end, GEColor &startColor, GEColor &endColor, float opacity);
+    GELine(UNCHANGED GE2DPoint &start, UNCHANGED GE2DPoint &end, UNCHANGED GEColor &startColor, UNCHANGED GEColor &endColor, float opacity);
     ~GELine();
 
     void GetColorPerVertex(GEColor &start, GEColor &end) const
@@ -55,7 +55,7 @@ public:
         mVertexArray->SetColor(start, 0);
         mVertexArray->SetColor(end, 1);
     }
-    void SetEndPoint(GE2DPoint &end)
+    void SetEndPoint(UNCHANGED GE2DPoint &end)
     {
         GE3DPoint point;
         point.SetX(end.GetX());
@@ -72,7 +72,7 @@ public:
         mVertexArray->SetOpacity(start, 0);
         mVertexArray->SetOpacity(end, 1);
     }
-    void SetStartPoint(GE2DPoint &start)
+    void SetStartPoint(UNCHANGED GE2DPoint &start)
     {
         GE3DPoint point;
         point.SetX(start.GetX());
@@ -80,7 +80,7 @@ public:
         mVertexArray->SetPoint(point, 0);
     }
     void SetTexture(GETexture *texture, U32 screen);    // takes a reference of its own
-    void SetTextureCoordinates(GETextureCoordinate &start, GETextureCoordinate &end)
+    void SetTextureCoordinates(UNCHANGED GETextureCoordinate &start, UNCHANGED GETextureCoordinate &end)
     {
         mVertexArray->SetTextureCoordinate(start, 0);
         mVertexArray->SetTextureCoordinate(end, 1);

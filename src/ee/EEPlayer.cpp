@@ -90,7 +90,7 @@ U32 DeleteAll(T &items)
 {
     U32 count = 0;
 
-    for (T::iterator item = items.begin(); item != items.end(); ++item) {
+    for (typename T::iterator item = items.begin(); item != items.end(); ++item) {
         delete *item;
         count++;
     }

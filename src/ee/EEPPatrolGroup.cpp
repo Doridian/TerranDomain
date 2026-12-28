@@ -131,7 +131,7 @@ void EEPPatrolGroup::FUN_005528d3(const GE2DPoint &point, U32 player, EEComplexU
 
 void EEPPatrolGroup::FUN_00552947(const GE3DPoint &point, U32 player, EEComplexUnit *after)
 {
-    EEComplexUnit *flag = EEUnitClass::DAT_009418a0[223]->FUN_0061ed60((S32)point.GetX(), (S32)point.GetY(), player, false, false)->GetComplexUnit();
+    EEComplexUnit *flag = EEUnitClass::DAT_009418a0[223]->FUN_0061ed60((S32)point.GetX(), (S32)point.GetY(), player, false, NULL)->GetComplexUnit();
 
     std::vector<EEComplexUnit *>::iterator it;
 

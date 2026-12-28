@@ -87,7 +87,7 @@ S32 EECalamityClass::FUN_004a8922(EEUnit *target, S32 x, S32 y, bool isCasting)
     return FUN_004a8952(NULL, location, x, y, isCasting, target);
 }
 
-S32 EECalamityClass::FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool isCasting,
+S32 EECalamityClass::FUN_004a8952(EEComplexUnit *unit, UNCHANGED GE3DPoint &location, S32 x, S32 y, bool isCasting,
                                   EEUnit *target)
 {
     S32 player = 0;
@@ -124,7 +124,7 @@ EECalamity *EELocationCalamityClass::FUN_004afb29(const GE3DPoint &location, EEC
     return calamity;
 }
 
-S32 EELocationCalamityClass::FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool isCasting,
+S32 EELocationCalamityClass::FUN_004a8952(EEComplexUnit *unit, UNCHANGED GE3DPoint &location, S32 x, S32 y, bool isCasting,
                                           EEUnit *target)
 {
     S32 result = EECalamityClass::FUN_004a8952(unit, location, x, y, isCasting, target);
@@ -155,7 +155,7 @@ S32 EEUnitCalamityClass::FUN_004a8a26(const GE3DPoint &, S32, S32, bool)
     return result;
 }
 
-S32 EEUnitCalamityClass::FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool isCasting,
+S32 EEUnitCalamityClass::FUN_004a8952(EEComplexUnit *unit, UNCHANGED GE3DPoint &location, S32 x, S32 y, bool isCasting,
                                       EEUnit *target)
 {
     S32 id = -1;
@@ -197,6 +197,6 @@ EEUnit *FUN_004a9492(EECalamity *calamity, U32 unitClass, const GETransformation
         owner = player;
     EEUnitClass *unitClassOf = EEUnitClass::FUN_005e7c16(unitClass);
     if (unitClassOf != NULL)
-        unit = unitClassOf->FUN_0061eb9d(location, owner, false, false);
+        unit = unitClassOf->FUN_0061eb9d(location, owner, false, NULL);
     return unit;
 }

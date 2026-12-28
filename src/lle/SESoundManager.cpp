@@ -1,6 +1,4 @@
-#ifndef PORT
 #include <windows.h>        // renames CreateEvent, as in the original
-#endif
 
 #include "SESoundManager.h"
 

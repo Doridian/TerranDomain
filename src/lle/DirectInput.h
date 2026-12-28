@@ -3,11 +3,9 @@
 #ifndef LLE_DIRECTINPUT_H
 #define LLE_DIRECTINPUT_H
 
-#ifndef PORT
 #include <windows.h>
 
 #define DIRECTINPUT_VERSION 0x0700
 #include <dinput.h>
-#endif
 
 #endif

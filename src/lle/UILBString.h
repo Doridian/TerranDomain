@@ -8,7 +8,7 @@
 
 class LLE_API UILBString : public UIListBox<UWideString> {
 public:
-    UILBString(U32 id, std::vector<UWideString> &lines, GEFont *font, bool autoSelect, const GERectangle &rectangle,
+    UILBString(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect, const GERectangle &rectangle,
                UIForm *form, U32 index, U32 borderThickness)
         : UIListBox<UWideString>(id, lines, font->GetHeight() + 1, autoSelect, rectangle, form, index, borderThickness)
     {

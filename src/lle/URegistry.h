@@ -12,16 +12,16 @@ public:
     URegistry() {}
     virtual ~URegistry() {}
 
-    S32 CreateRegistryKey(S32 root, UWideString &key);
-    S32 CreateRegistryValue(S32 root, UWideString &key, UWideString &name, UWideString &value);
-    S32 CreateRegistryValue(S32 root, UWideString &key, UWideString &name, S32 &value);
-    S32 DeleteRegistryKey(S32 root, UWideString &key);
-    S32 DeleteRegistryValue(S32 root, UWideString &key, UWideString &name);
-    S32 GetRegistryValue(S32 root, UWideString &key, UWideString &name, S32 &value);
-    S32 GetRegistryValue(S32 root, UWideString &key, UWideString &name, UWideString &value);
+    S32 CreateRegistryKey(S32 root, UNCHANGED UWideString &key);
+    S32 CreateRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, UNCHANGED UWideString &value);
+    S32 CreateRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, S32 &value);
+    S32 DeleteRegistryKey(S32 root, UNCHANGED UWideString &key);
+    S32 DeleteRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name);
+    S32 GetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, S32 &value);
+    S32 GetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, UWideString &value);
     // the value has to be there
-    S32 SetRegistryValue(S32 root, UWideString &key, UWideString &name, UWideString &value);
-    S32 SetRegistryValue(S32 root, UWideString &key, UWideString &name, S32 value);
+    S32 SetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, UNCHANGED UWideString &value);
+    S32 SetRegistryValue(S32 root, UNCHANGED UWideString &key, UNCHANGED UWideString &name, S32 value);
 };
 
 #endif

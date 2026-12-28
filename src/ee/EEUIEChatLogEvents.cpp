@@ -20,7 +20,7 @@ const S32 kStringNoLines = 0x7bdb;
 
 const U32 kKeptLines = 40;                      // (our name)
 
-static UString DAT_00941128 = UWideString("EEUIECLESaveLoadChatLog::");         // nothing uses it
+static UString DAT_00941128(UWideString("EEUIECLESaveLoadChatLog::"));         // nothing uses it
 
 EEUIECLEFormManager::EEUIECLEFormManager() {}
 

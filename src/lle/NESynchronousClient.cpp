@@ -106,7 +106,7 @@ S32 NESynchronousClient::Connect(const UString &address, const UString &service,
 S32 NESynchronousClient::ConnectForXfer()
 {
     if (mConnection != NULL)
-        mProtocol->ConnectForXfer(mConnection, kProtocolStream, mXferIncomingAvailableEvent, mXferConnection);
+        mProtocol->ConnectForXfer((const NEConnection *&)mConnection, kProtocolStream, mXferIncomingAvailableEvent, mXferConnection);
     return kErrorNotOpen;
 }
 

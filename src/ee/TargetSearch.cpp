@@ -287,7 +287,7 @@ static void FUN_00496648(const char *format, UString name)
 // (our name)
 static inline bool IsSeenBy(EEUnit *unit, EEPlayer *player) { return FUN_00631b64(unit, player, true); }
 
-bool FUN_00630013(EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goal, EEComplexUnit *unit, const U2DPoint<S32> &tile,
+bool FUN_00630013(UNCHANGED EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goal, EEComplexUnit *unit, const U2DPoint<S32> &tile,
                   S32 distance, bool withWalls, bool evenIfMoved)
 {
     EEUGAttackUnit *attack = (EEUGAttackUnit *)goal;

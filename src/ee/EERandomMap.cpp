@@ -532,7 +532,8 @@ S32 FUN_0066d402(const EEGameOptions &options, const std::vector<EEPlayer *> &pl
     S32 result;
 
     options.FUN_00524e1f(width, height);
-    for (U32 i = 0; theGeneratorIndex = i, i < EERandomMap::sRandomMapGenerators.size(); i++)
+    U32 i = 0;
+    for (; theGeneratorIndex = i, i < EERandomMap::sRandomMapGenerators.size(); i++)
         if (EERandomMap::sRandomMapGenerators[i].mFile.EqualsIgnoreCase(script))
             break;
     if (!(theGeneratorIndex < EERandomMap::sRandomMapGenerators.size()))
@@ -571,7 +572,8 @@ const UWideString &FUN_0066d5d7(U32 index)
 
 const UWideString &FUN_0066d5e9(const UWideString &file)
 {
-    for (U32 i = 0; i < EERandomMap::sRandomMapGenerators.size(); i++)
+    U32 i = 0;
+    for (; i < EERandomMap::sRandomMapGenerators.size(); i++)
         if (file == EERandomMap::sRandomMapGenerators[i].mFile)
             break;
     if (i < EERandomMap::sRandomMapGenerators.size())

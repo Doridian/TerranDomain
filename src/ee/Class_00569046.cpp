@@ -413,7 +413,7 @@ void Class_00569046::FUN_0056a5b1(U32 player)
 void Class_00569046::FUN_0056a60b(U32 player)
 {
     std::set<UString> files;
-    std::set<UString>::iterator file = NULL;
+    std::set<UString>::iterator file;
     FSFileSpec spec;
     EEPlayerOptions options;
     UWideString string;

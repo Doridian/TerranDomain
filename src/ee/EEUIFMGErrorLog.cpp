@@ -2,7 +2,7 @@
 #include "EEUIFMGErrorLog.h"
 
 EEUIFMGErrorLog::EEUIFMGErrorLog(const GERectangle &rectangle, UIForm *form, GEFont *font,
-                                 std::vector<UWideString> &lines, U32 index, U32 id)
+                                 UNCHANGED std::vector<UWideString> &lines, U32 index, U32 id)
     : UILBString(id, lines, font, false, rectangle, form, index, 0)
 {
     GEText *text = mText;

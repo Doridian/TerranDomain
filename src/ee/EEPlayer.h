@@ -363,7 +363,7 @@ public:
     std::vector<S32> mUnknown8e8;                                   // 8e8 the kinds of its wonders
     UReferenceContainer<EEComplexUnit *> mUnknown8f8;               // 8f8
     std::vector<U32> mUnknown90c;                                   // 90c the ids of the last, loaded
-    std::map<U32, EEQueuedImprovement> mQueuedImprovements;         // 91c by the unit class
+    mutable std::map<U32, EEQueuedImprovement> mQueuedImprovements; // 91c by the unit class
     EEPPlayerEventList mEvents;                                     // 928
     EESavedGroup *mSavedGroups[kSavedGroupCount];                   // 964
     EEComputerPlayer *mComputerPlayer;                              // 9b4 itself, or NULL

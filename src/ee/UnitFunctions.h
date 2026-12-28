@@ -53,7 +53,7 @@ struct ShuffleRandom {
 
 // ee:0042f21c for tiles: shuffles them. The iterators are the caller's own.
 template <class Iterator>
-void FUN_0042f21c(Iterator &first, Iterator &last)
+void FUN_0042f21c(UNCHANGED Iterator &first, UNCHANGED Iterator &last)
 {
     ShuffleRandom random;
     std::random_shuffle(first, last, random);
@@ -62,7 +62,7 @@ void FUN_0042f21c(Iterator &first, Iterator &last)
 // ee:00440311: the same for numbers. It has a name of its own because the hook
 // finds the original's by the name alone, and the two have elements of different sizes.
 template <class Iterator>
-void FUN_00440311(Iterator &first, Iterator &last)
+void FUN_00440311(UNCHANGED Iterator &first, UNCHANGED Iterator &last)
 {
     ShuffleRandom random;
     std::random_shuffle(first, last, random);
@@ -70,7 +70,7 @@ void FUN_00440311(Iterator &first, Iterator &last)
 
 // ee:004738af: the same for units, as above.
 template <class Iterator>
-void FUN_004738af(Iterator &first, Iterator &last)
+void FUN_004738af(UNCHANGED Iterator &first, UNCHANGED Iterator &last)
 {
     ShuffleRandom random;
     std::random_shuffle(first, last, random);
@@ -78,7 +78,7 @@ void FUN_004738af(Iterator &first, Iterator &last)
 
 // ee:00486c58: and for S32
 template <class Iterator>
-void FUN_00486c58(Iterator &first, Iterator &last)
+void FUN_00486c58(UNCHANGED Iterator &first, UNCHANGED Iterator &last)
 {
     ShuffleRandom random;
     std::random_shuffle(first, last, random);
@@ -296,7 +296,7 @@ bool FUN_00637c09(S32 x, S32 y, float height, EEUnit **other, bool isRough);    
 void FUN_0063305a(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles, float);     // the tiles it takes
 // another target near a tile for a unit whose old one won't do: the first that
 // passes the screen; false without one
-bool FUN_00630013(EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goal, EEComplexUnit *unit,
+bool FUN_00630013(UNCHANGED EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goal, EEComplexUnit *unit,
                   const U2DPoint<S32> &tile, S32 distance, bool withWalls, bool evenIfMoved);
 bool FUN_0062c7c8(const U2DPoint<S32> &tile, EEComplexUnit *unit);  // whether the unit can stand there
 // ee:0062d528, in another file: the way from one place to another, as a yaw

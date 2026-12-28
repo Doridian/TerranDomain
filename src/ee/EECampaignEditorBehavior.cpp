@@ -62,7 +62,8 @@ bool EECampaignEditorBehavior::FUN_00674319(const UWideString &scenario, S32 pla
     bool result = false;
 
     scenarios = mCampaign.FUN_00672f8e();
-    for (std::vector<UWideString>::iterator at = scenarios.begin(); at != scenarios.end() && !isFound; ++at, place++) {
+    std::vector<UWideString>::iterator at = scenarios.begin();
+    for (; at != scenarios.end() && !isFound; ++at, place++) {
         if (*at == scenario)
             isFound = true;
     }

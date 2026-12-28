@@ -27,6 +27,7 @@
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Calamities\\EECalamityManager.cpp", line, #condition)
 
+template <>
 EECalamityManager *USingleton<EECalamityManager>::sInstance;
 
 // Deletes what a list points to and empties it: how many there were

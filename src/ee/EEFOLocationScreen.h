@@ -35,7 +35,7 @@ public:
 };
 
 // one of them in a rectangle, that a screen lets through, of so many tries; whether there is one
-bool FUN_00633277(const U2DRectangle<S32> &area, U2DPoint<S32> &tile, URandom &random, EEFOLocationScreenBase &screen,
+bool FUN_00633277(const U2DRectangle<S32> &area, U2DPoint<S32> &tile, URandom &random, UNCHANGED EEFOLocationScreenBase &screen,
                   S32 tries);
 
 #endif

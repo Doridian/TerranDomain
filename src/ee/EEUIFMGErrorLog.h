@@ -8,7 +8,7 @@
 
 class EEUIFMGErrorLog : public UILBString {
 public:
-    EEUIFMGErrorLog(const GERectangle &rectangle, UIForm *form, GEFont *font, std::vector<UWideString> &lines,
+    EEUIFMGErrorLog(const GERectangle &rectangle, UIForm *form, GEFont *font, UNCHANGED std::vector<UWideString> &lines,
                     U32 index, U32 id);
     virtual ~EEUIFMGErrorLog() {}
 

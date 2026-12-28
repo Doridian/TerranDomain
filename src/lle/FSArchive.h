@@ -79,7 +79,7 @@ private:
 
     FSFileSpec mArchiveFile;
     FAT mFAT;
-    Tags mTags;
+    mutable Tags mTags;
     HANDLE mMapping;            // of the whole file, while it's open
     const char *mView;
 };

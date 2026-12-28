@@ -33,7 +33,11 @@ ASSERT_SIZE(EEEffectsTable, 0x18);
 
 class EEMap : public RTSMap, public FSPersistent {
 public:
+#ifdef PORT
+    virtual void GetChecksum(ESChecksum &checksum) const { RTSMap::GetChecksum(checksum); }    // both bases have it
+#else
     using RTSMap::GetChecksum;                          // both bases have it
+#endif
 
     EEMap();
     EEMap(S32 width, S32 height, U32 playerCount, S32 terrain);

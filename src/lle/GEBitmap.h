@@ -134,8 +134,8 @@ public:
         ComputeRotation();
     }
     void SetTexture(GETexture *texture, U32 screen);    // takes a reference of its own; its size is ours
-    void SetTextureCoordinates(GETextureCoordinate &leftTop, GETextureCoordinate &rightTop,
-                               GETextureCoordinate &leftBottom, GETextureCoordinate &rightBottom)
+    void SetTextureCoordinates(UNCHANGED GETextureCoordinate &leftTop, UNCHANGED GETextureCoordinate &rightTop,
+                               UNCHANGED GETextureCoordinate &leftBottom, UNCHANGED GETextureCoordinate &rightBottom)
     {
         mVertexArray->SetTextureCoordinate(leftTop, 0);
         mVertexArray->SetTextureCoordinate(rightTop, 1);

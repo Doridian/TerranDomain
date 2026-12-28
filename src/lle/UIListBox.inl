@@ -12,7 +12,7 @@ enum {
 };
 
 template <class T>
-UIListBox<T>::UIListBox(U32 id, std::vector<T> &lines, U32 lineHeight, bool autoSelect, const GERectangle &rectangle,
+UIListBox<T>::UIListBox(U32 id, UNCHANGED std::vector<T> &lines, U32 lineHeight, bool autoSelect, const GERectangle &rectangle,
                         UIForm *form, U32 index, U32 borderThickness)
     : UIControl(kControlListBox, id, rectangle, form, index, borderThickness), mFocusedRectColor(1.0f, 1.0f, 0.0f),
       mCopiedFocusedRectColor(1.0f, 1.0f, 0.0f), mAutoSelect(autoSelect)

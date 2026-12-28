@@ -217,7 +217,7 @@ public:
     std::vector<EEAIPathSubSector *> &GetSubSectors() { return mSubSectors; }   // (our name)
     bool FUN_004278c3();                                        // changes the graph; false when it can't now
 
-    std::map<U32, EEAIArea *> mAreasByID;                       // 4   all of them, by their mID (our name)
+    mutable std::map<U32, EEAIArea *> mAreasByID;               // 4   all of them, by their mID (our name)
     std::map<U16, std::vector<U2DPoint<S32> > > mChangedTiles;  // 10  by the number of their sector (our name)
     std::vector<U2DPoint<S32> > mUnknown1c;                     // 1c  in order
     std::vector<U2DPoint<S32> > mUnknown2c;                     // 2c

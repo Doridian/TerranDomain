@@ -23,6 +23,8 @@ struct GEVideoMode {
 
 ASSERT_SIZE(GEVideoMode, 0x14);
 
+LLE_API S32 GEInitialize(FSFileSpec &directory, HINSTANCE__ *const instance);
+
 class LLE_API GEScreen {
 public:
     // takes the whole screen for a window, or shares it; one of them has to
@@ -30,7 +32,7 @@ public:
     virtual S32 Capture(const GEWindow *window, bool isExclusive) = 0;
     // what the description leaves open is filled in
     virtual S32 CreateSurface(GESurfaceDescription &description, GESurface **surface) = 0;
-    virtual S32 CreateAWindow(const GE2DPoint &position, U32 width, U32 height, UString &className, UString &title,
+    virtual S32 CreateAWindow(const GE2DPoint &position, U32 width, U32 height, UNCHANGED UString &className, UNCHANGED UString &title,
                               GEWindow *&window, U32 type, GEWindow *parent) = 0;
     virtual bool Get32BitDeviceSupport() = 0;
     virtual bool Get32BitTextureSupport() = 0;

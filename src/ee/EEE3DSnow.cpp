@@ -324,7 +324,8 @@ S32 EEE3DSnow::Slot30()
     S32 sumY = 0;
 
     FUN_004f1aff();
-    for (std::vector<U2DPoint<S32> >::iterator i = mTiles.begin(); i != mTiles.end(); ++i) {
+    std::vector<U2DPoint<S32> >::iterator i = mTiles.begin();
+    for (; i != mTiles.end(); ++i) {
         sumX += (*i).GetX();
         sumY += (*i).GetY();
     }

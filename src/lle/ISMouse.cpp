@@ -27,17 +27,17 @@ ISMouse::ISMouse(IDirectInputDeviceA *device, HWND window, const UString &name) 
     if (mDevice->GetObjectInfo(&info, DIMOFS_X, DIPH_BYOFFSET) != DIERR_OBJECTNOTFOUND) {
         granularity.diph.dwObj = DIMOFS_X;
         mDevice->GetProperty(DIPROP_GRANULARITY, &granularity.diph);
-        mEntities[0] = new ISMouseAxis("X Axis", &mCurrentStatusData.lX, (long &)granularity.dwData);
+        mEntities[0] = new ISMouseAxis("X Axis", &mCurrentStatusData.lX, (S32 &)granularity.dwData);
     }
     if (mDevice->GetObjectInfo(&info, DIMOFS_Y, DIPH_BYOFFSET) != DIERR_OBJECTNOTFOUND) {
         granularity.diph.dwObj = DIMOFS_Y;
         mDevice->GetProperty(DIPROP_GRANULARITY, &granularity.diph);
-        mEntities[1] = new ISMouseAxis("Y Axis", &mCurrentStatusData.lY, (long &)granularity.dwData);
+        mEntities[1] = new ISMouseAxis("Y Axis", &mCurrentStatusData.lY, (S32 &)granularity.dwData);
     }
     if (mDevice->GetObjectInfo(&info, DIMOFS_Z, DIPH_BYOFFSET) != DIERR_OBJECTNOTFOUND) {
         granularity.diph.dwObj = DIMOFS_Z;
         mDevice->GetProperty(DIPROP_GRANULARITY, &granularity.diph);
-        mEntities[2] = new ISMouseAxis("Z Axis", &mCurrentStatusData.lZ, (long &)granularity.dwData);
+        mEntities[2] = new ISMouseAxis("Z Axis", &mCurrentStatusData.lZ, (S32 &)granularity.dwData);
     }
     if (mDevice->GetObjectInfo(&info, DIMOFS_BUTTON0, DIPH_BYOFFSET) != DIERR_OBJECTNOTFOUND)
         mEntities[kAxisCount] = new ISMouseButton(this, 0, "Left button");

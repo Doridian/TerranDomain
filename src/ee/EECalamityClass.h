@@ -68,7 +68,7 @@ public:
     virtual void Slot34(EEPlayer *player) {}                    // lets go of the media
     virtual S32 Slot38(EECalamity *calamity, float milliseconds) = 0;   // a tick
     // why it can't be cast, 0 if it can: 1 not at all, 2 for an effect against it
-    virtual S32 FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool isCasting, EEUnit *target);
+    virtual S32 FUN_004a8952(EEComplexUnit *unit, UNCHANGED GE3DPoint &location, S32 x, S32 y, bool isCasting, EEUnit *target);
     virtual S32 FUN_004a8922(EEUnit *target, S32 x, S32 y, bool isCasting);     // the same without who casts it
 
     // the time it has been there; what it does to those it has caught has a tick, too
@@ -110,7 +110,7 @@ public:
 class EELocationCalamityClass : public EECalamityClass {
 public:
     virtual S32 Slot14() { return kCalamityOnTile; }
-    virtual S32 FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool isCasting, EEUnit *target);
+    virtual S32 FUN_004a8952(EEComplexUnit *unit, UNCHANGED GE3DPoint &location, S32 x, S32 y, bool isCasting, EEUnit *target);
     virtual bool Slot4c(EEComplexUnit *unit, S32 x, S32 y) = 0; // whether it can be there
 
     void FUN_004ab59a(EECalamity *calamity, GE3DPoint &location);   // where who casts it is, or it without
@@ -123,7 +123,7 @@ class EEUnitCalamityClass : public EECalamityClass {
 public:
     virtual S32 Slot14() { return kCalamityOnUnit; }
     virtual S32 FUN_004a8a26(const GE3DPoint &location, S32 x, S32 y, bool isOnMap);
-    virtual S32 FUN_004a8952(EEComplexUnit *unit, GE3DPoint &location, S32 x, S32 y, bool isCasting, EEUnit *target);
+    virtual S32 FUN_004a8952(EEComplexUnit *unit, UNCHANGED GE3DPoint &location, S32 x, S32 y, bool isCasting, EEUnit *target);
     virtual bool Slot4c(EEComplexUnit *unit, EEUnit *target) = 0;   // whether it can have it
 
     EECalamity *FUN_004afca6(EEUnit *target, EEComplexUnit *originatingUnit);               // a new one

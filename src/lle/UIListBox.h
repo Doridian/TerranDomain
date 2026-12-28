@@ -74,7 +74,7 @@ protected:
 public:
     typedef std::vector<T>::iterator Iterator;
 
-    UIListBox(U32 id, std::vector<T> &lines, U32 lineHeight, bool autoSelect, const GERectangle &rectangle,
+    UIListBox(U32 id, UNCHANGED std::vector<T> &lines, U32 lineHeight, bool autoSelect, const GERectangle &rectangle,
               UIForm *form, U32 index, U32 borderThickness);
 
     Iterator Begin() { return mLines.begin(); }
@@ -98,7 +98,7 @@ public:
     bool GetScrollBarCaptured() const { return mScrollBarCaptured; }
     GERhombus *GetSelectedBackground() const { return mSelectedBackground; }
     // from this index on, where the sorter has it
-    template <class Less> void InsertLine(const T &line, U32 index, Less &less)
+    template <class Less> void InsertLine(const T &line, U32 index, UNCHANGED Less &less)
     {
         Iterator at = mLines.begin() + index;
         U32 inserted;

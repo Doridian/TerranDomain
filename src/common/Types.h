@@ -13,4 +13,12 @@ typedef long S32;
 #endif
 typedef unsigned short U16;
 
+// Before a parameter that the function only reads, where the original's name has no const and
+// callers pass temporaries: VC6 binds these to any reference, other compilers don't.
+#ifdef PORT
+#define UNCHANGED const
+#else
+#define UNCHANGED
+#endif
+
 #endif

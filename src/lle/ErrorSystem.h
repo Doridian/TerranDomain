@@ -5,9 +5,7 @@
 
 #include "LLEApi.h"
 
-#ifndef PORT
 #include <windows.h>
-#endif
 
 // What functions return as S32. keseOK is the original's name (in the
 // conditions ESVerify gets); the others' names are ours.
@@ -41,9 +39,7 @@ enum {
 
 class FSFileSpec;
 
-#ifndef PORT
 LLE_API void ESInitialize(HINSTANCE instance);
-#endif
 // errors go to a file in the given one's directory. They don't in this build:
 // it only opens and closes the file
 LLE_API S32 ESBeginRecording(FSFileSpec &file);

@@ -19,6 +19,9 @@
 
 #include <algorithm>
 
+template <>
+void U2DPoint<S32>::FUN_004ea51e(const U2DPoint<S32> &to, float width, std::vector<U2DPoint<S32> > &tiles) const;
+
 EEE3DMarchingLine::EEE3DMarchingLine(const GE3DPoint &from, const GE3DPoint &to, EEGraphicEffect *effect)
     : EEEffect3D(NULL, effect, kEffectMarchingLine, false)
 {

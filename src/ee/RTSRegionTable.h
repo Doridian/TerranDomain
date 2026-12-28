@@ -22,7 +22,7 @@ public:
     T &FUN_00492969(S32 index);
     void FUN_00625c84(const T &unit)            // takes one out
     {
-        std::vector<T>::iterator found = std::find(mUnits.begin(), mUnits.end(), unit);
+        typename std::vector<T>::iterator found = std::find(mUnits.begin(), mUnits.end(), unit);
         if (found != mUnits.end())
             mUnits.erase(found);
     }
@@ -124,7 +124,7 @@ public:
     {
         FUN_00469d54(tiles, units);
         std::sort(units.begin(), units.end(), isLess);
-        std::vector<T>::iterator end = std::unique(units.begin(), units.end());
+        typename std::vector<T>::iterator end = std::unique(units.begin(), units.end());
 
         if (end != units.end())
             units.erase(end, units.end());

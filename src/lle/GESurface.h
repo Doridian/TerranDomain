@@ -74,10 +74,10 @@ class LLE_API GESurface : public UReferenceCounter {
 public:
     virtual S32 AttachSurface(GESurface *surface) = 0;
     // VC6 lays overloads out last to first: the one with a rectangle is slot 2
-    virtual S32 Clear(GEColor &color, float opacity) = 0;
-    virtual S32 Clear(GERectangle &rectangle, GEColor &color, float opacity) = 0;
+    virtual S32 Clear(UNCHANGED GEColor &color, float opacity) = 0;
+    virtual S32 Clear(UNCHANGED GERectangle &rectangle, UNCHANGED GEColor &color, float opacity) = 0;
     // from this one to the other
-    virtual S32 CopyTo(GESurface *to, GERectangle &from, GERectangle &where, bool isTransparent) = 0;
+    virtual S32 CopyTo(GESurface *to, UNCHANGED GERectangle &from, UNCHANGED GERectangle &where, bool isTransparent) = 0;
     virtual S32 CopyWithFilter(GESurface *to, GERectangle &from, GERectangle &where) = 0;
     virtual S32 DetachSurface(U32 index) = 0;
     virtual S32 Flip(bool waitForVSync) = 0;

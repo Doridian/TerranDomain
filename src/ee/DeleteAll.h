@@ -9,7 +9,7 @@ U32 DeleteAll(List &things)
 {
     U32 count = 0;
 
-    for (List::iterator at = things.begin(); at != things.end(); ++at) {
+    for (typename List::iterator at = things.begin(); at != things.end(); ++at) {
         delete *at;
         count++;
     }

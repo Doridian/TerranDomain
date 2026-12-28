@@ -312,7 +312,7 @@ S32 FUN_0063323f(S32 first, S32 last, URandom &random)
     return result;
 }
 
-bool FUN_00633277(const U2DRectangle<S32> &area, U2DPoint<S32> &tile, URandom &random, EEFOLocationScreenBase &screen,
+bool FUN_00633277(const U2DRectangle<S32> &area, U2DPoint<S32> &tile, URandom &random, UNCHANGED EEFOLocationScreenBase &screen,
                   S32 tries)
 {
     bool result = false;
@@ -323,7 +323,7 @@ bool FUN_00633277(const U2DRectangle<S32> &area, U2DPoint<S32> &tile, URandom &r
         S32 y = FUN_0063323f(area.GetTop(), area.GetBottom(), random);
         S32 x = FUN_0063323f(area.GetLeft(), area.GetRight(), random);
         found.SetXY(x, y);
-        result = screen.FUN_00629111(found);
+        result = const_cast<EEFOLocationScreenBase &>(screen).FUN_00629111(found);
     }
     if (result)
         tile = found;

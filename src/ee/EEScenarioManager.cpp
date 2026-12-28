@@ -87,7 +87,7 @@ S32 LoadAll(U32 major, U32 minor, FSFile *file, std::vector<T> &things)
     S32 result = file->Read(count);
 
     things.resize(count);
-    for (std::vector<T>::iterator at = things.begin(); at != things.end() && result == keseOK; ++at)
+    for (typename std::vector<T>::iterator at = things.begin(); at != things.end() && result == keseOK; ++at)
         result = (*at).Load(major, minor, file);
     return result;
 }
@@ -98,7 +98,7 @@ S32 SaveAll(U32 major, U32 minor, FSFile *file, std::vector<T> &things)
     U32 count = things.size();
     S32 result = file->Write(count);
 
-    for (std::vector<T>::iterator at = things.begin(); at != things.end() && result == keseOK; ++at)
+    for (typename std::vector<T>::iterator at = things.begin(); at != things.end() && result == keseOK; ++at)
         result = (*at).Save(major, minor, file);
     return result;
 }

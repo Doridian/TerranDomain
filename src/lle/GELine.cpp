@@ -27,7 +27,7 @@ GELine::GELine()
     mVertexArray->SetTextureCoordinate(GETextureCoordinate(1.0f, 1.0f), 1);
 }
 
-GELine::GELine(GE2DPoint &start, GE2DPoint &end, GEColor &startColor, GEColor &endColor, float opacity)
+GELine::GELine(UNCHANGED GE2DPoint &start, UNCHANGED GE2DPoint &end, UNCHANGED GEColor &startColor, UNCHANGED GEColor &endColor, float opacity)
 {
     GE3DPoint startPoint;
     GE3DPoint endPoint;

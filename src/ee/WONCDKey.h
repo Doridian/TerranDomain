@@ -21,7 +21,7 @@ public:
             delete this;
     }
 
-    long mCount;                                // 4 (our name)
+    S32 mCount;                                 // 4 (our name)
 };
 
 template <class T> class SmartPtr {
