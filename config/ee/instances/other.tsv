@@ -32,7 +32,7 @@
 00417258	func	?Save@?$U2DRectangle@J@@QBEJAAVFSFile@@@Z	the instance that 00415f76 calls
 004173db	func	?SortPoints@?$U2DPolygon@J@@IAEXABUIsLower@1@@Z	the instance that 00416220 calls
 00417aa4	func	??M?$U2DPoint@J@@QBE_NABV0@@Z	the instance that 00417a32 calls
-00418311	func	?Construct@std@@YAXPAUUnit@EECPPersonnelRequest@@ABU23@@Z	the instance that 00417724 calls
+00418311	func	?Construct@std@@YAXPAUUnit@EECPPersonnelRequest@@ABU23@@Z	the instance that 00417724 calls; the same code as ?Construct@std@@YAXPAUIndexedPoint@?$U2DGrahamsAlgorithm@J@@ABU23@@Z, which the linker folds
 004185ef	func	??0IndexedPoint@?$U2DGrahamsAlgorithm@J@@QAE@ABU01@@Z	the instance that 0041859d calls
 004194c5	func	?swap@std@@YAXAAUIndexedPoint@?$U2DGrahamsAlgorithm@J@@0@Z	the instance that 00417a32 calls; the same code as ?IterSwap@std@@YAXV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@0PAUIndexedPoint@?$U2DGrahamsAlgorithm@J@@@Z, which the linker folds
 0041b167	func	??_EHillTile@@QAEPAXI@Z	the instance that 00401549 calls; the same code as ??_EContinentTile@@QAEPAXI@Z, ??_ELight_004db743@@QAEPAXI@Z, ??_E?$UListNode@VU2DSparseArrayPointContainerNode@@@@QAEPAXI@Z, which the linker folds
@@ -128,6 +128,7 @@
 004cba83	func	??1?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@QAE@XZ	the instance that 004cab2a calls
 004cbab6	func	??1?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QAE@XZ	the instance that 004c5924 calls
 004cc26a	func	?NewNode@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@AAEPAU?$list_node@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@2@PAU32@0@Z	the instance that 004c55df calls
+004cc6a1	func	??0EEUICWNRBLine@@QAE@ABV0@@Z	the instance that 004cbcae calls
 004cd19e	func	?Grow@?$list@URTSMiniMapBattle@@V?$allocator@URTSMiniMapBattle@@@std@@@std@@AAEXI@Z	the instance that 00519c8d calls
 004cd229	func	?erase@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QAE?AV?$list_iterator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@2@V32@@Z	the instance that 004cbab6 calls
 004ce6c7	func	?Destroy@std@@YAXPAV?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@Z	the instance that 004cd229 calls
@@ -324,6 +325,8 @@
 005c6146	func	?ProcessEvent@EEUIEFormationChange@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
 005d0190	func	?Construct@std@@YAXPAVEEPlayerOptions@@ABV2@@Z	the instance that 005cfde3 calls
 005d29a3	func	??_GUIStatusBar@@UAEPAXI@Z	the class's vtable (RTTI) or the destructor that it calls, lle's export, says whose it is
+005d5365	func	??0GameReportPlayer@@QAE@ABU0@@Z	the instance that 005d5021 calls
+005d5486	func	?Construct@std@@YAXPAUGameReportPlayer@@ABU2@@Z	the instance that 005d5021 calls
 005d5498	func	??4GameReportPlayer@@QAEAAU0@ABU0@@Z	the instance that 005d5419 calls
 005d54e7	func	?ProcessEvent@EEUIEPDCSFormOpen@@UAEJPAVUIForm@@PAVUIEntity@@@Z	the instance that the original's data points to
 005db267	func	??D?$list_iterator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@QBEAAV?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@XZ	the instance that 005daef1 calls
@@ -364,8 +367,17 @@
 0063b103	func	??0?$BufferIterator@V?$U2DPoint@J@@@std@@QAE@H@Z	the instance that 0063b096 calls
 0063d293	func	??4?$BufferIterator@V?$U2DPoint@J@@@std@@QAEAAV01@ABV?$U2DPoint@J@@@Z	the instance that 0063cefe calls
 00645ba6	func	??4EEUICWNGBLine@@QAEAAV0@ABV0@@Z	the instance that 006457fc calls
+00646293	func	??0EEUICWNGBLine@@QAE@ABV0@@Z	the instance that 00645fde calls
+006463b4	func	?Construct@std@@YAXPAVEEUICWNGBLine@@ABV2@@Z	the instance that 00645fde calls
+006472f6	func	??4EEUICWNRBLine@@QAEAAV0@ABV0@@Z	the instance that 00646b7b calls
+00647bc4	func	?Destroy@std@@YAXPAVEEUICWNRBLine@@@Z	the instance that 0064751e calls
+00647bdc	func	?Construct@std@@YAXPAVEEUICWNRBLine@@ABV2@@Z	the instance that 006477db calls
+00647bee	func	??_GEEUICWNRBLine@@QAEPAXI@Z	the instance that 00647325 calls
 0064910c	func	??4EEUICWNSBStat@@QAEAAV0@ABV0@@Z	the instance that 006488e8 calls
 00649152	func	?DrawScrollBarText@?$UIListBox@UEESEUITTData@@@@IAEJXZ	the instance that 0059b092 calls; the same code as ?DrawScrollBarText@?$UIListBox@V?$vector@VGEColor@@V?$allocator@VGEColor@@@std@@@std@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNGBLine@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNRBLine@@@@IAEJXZ, ?DrawScrollBarText@?$UIListBox@VEEUICWNSBStat@@@@IAEJXZ, which the linker folds
+00649718	func	??0EEUICWNSBStat@@QAE@ABV0@@Z	the instance that 00648a71 calls
+00649833	func	?Construct@std@@YAXPAVEEUICWNSBStat@@ABV2@@Z	the instance that 0064943f calls
+00649845	func	??_GEEUICWNGBLine@@QAEPAXI@Z	the instance that 0059e033 calls; the same code as ??_GGameReportPlayer@@QAEPAXI@Z, which the linker folds
 0064c54d	func	??1Class_0064c3a1@@QAE@XZ	the instance that 0064dbcc calls
 00650b3c	func	??0EEMHackANewUnit@@QAE@ABJABVGE2DPoint@@E@Z	the instance that 0064c561 calls
 00651420	func	?CameraKeyboard@@YA_NPAVEEUIFMainGame@@@Z	the instance that 005008b8 calls
@@ -374,5 +386,9 @@
 00662dd4	func	?Construct@std@@YAXPAVGEColor@@ABV2@@Z	the instance that 00412b8a calls; the same code as ?Construct@std@@YAXPAUEESMPendingEffect@@ABU2@@Z, ?Construct@std@@YAXPAU?$pair@$$CBKUUnits@EEAIFOPAvailablePersonnelGatherer@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBGU?$pair@PAVEEAIPathSubSector@@PAV1@@std@@@1@ABU21@@Z, ?Construct@std@@YAXPAU?$pair@$$CBJU?$pair@JJ@std@@@1@ABU21@@Z, which the linker folds
 00666886	func	?GetToken@EECBUIListBox@@SA_NABVUWideString@@KAAV2@@Z	the instance that 00665a2d calls
 00666d3a	func	??RIsAmong_00666c54@@QBE_NG@Z	the instance that 00666cd6 calls
+0066a64e	func	?Construct@std@@YAXPAUDbPremadeCivRow@@ABU2@@Z	the instance that 0066a1dd calls
 0067194f	func	?Destroy@std@@YAXPAURandomMapLandArea@@@Z	the instance that 0066fcfe calls
 00671965	func	?Destroy@std@@YAXPAURandomMapTeam@@@Z	the instance that 0066ff20 calls
+0067198d	func	?Construct@std@@YAXPAURandomMapUnitName@@ABU2@@Z	the instance that 00670687 calls
+006719d7	func	?Construct@std@@YAXPAUEERandomMapGenerator@@ABU2@@Z	the instance that 00670fc5 calls
+00671a35	func	??_GEERandomMapGenerator@@QAEPAXI@Z	the instance that 00670fc5 calls

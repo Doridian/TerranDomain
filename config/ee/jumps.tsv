@@ -9,7 +9,6 @@
 00461551	EECPAttackSubGroupUnit::EECPAttackSubGroupUnit(EEComplexUnit *, EECPAttackSubGroup *)	a map's comparison, an empty object, is copied as one byte from a register that holds whatever it holds
 004759ce	EECPDefenseCommander::FUN_004759ce	a count of 0: ours stores it by an and with the register that was just found to be 0, which the walk doesn't work out
 0047b395	EECPExplorationManager::FUN_0047b395	the number of land tiles is compared as signed in the original and as unsigned in ours; it's never negative. The player's plan for the sea is read before a call in the original, after it in ours
-004874f6	EECPResourceCenter::FUN_004874f6	a sort's exchange of two elements: which of the two is read first
 004aa0af	EECCEarthquake::FUN_004aa0af	a - (b - c) * a for (c - b) * a + a: the same but for the last bit's rounding (equiv.tsv)
 004d29bc	EEGraphicObject::FUN_004d29bc	whether a frame is an odd one from the first on: ours subtracts and masks bytes, the original whole numbers, which the walk takes for two questions
 004e5ce1	EEE3DFarm::FUN_004e5ce1	a product of three whole numbers, multiplied in another order

@@ -9,6 +9,112 @@
 0040cb91	library	std::vector::insert: what our function that calls it has there
 0040ce27	library	std::tree::EraseNodes: another type's is the same code
 0040fecc	library	std::vector::push_back: another type's is the same code
+00411719	library	std::tree::Tidy: another type's is the same code
+00411744	library	std::tree::erase: another type's is the same code
+004117b5	library	std::tree::EraseNodes: another type's is the same code
+00411b5b	library	std::vector::push_back: another type's is the same code
+00412e70	compiler	EEAIAStarBoundedPathGoal's second vtable (at 00825bf8): sets this and jumps to its deleting destructor
+00416a68	library	std::tree::Tidy: another type's is the same code
+00416c12	library	std::tree::insert: for the map by floats that 00415b36 (U2DPolygon::GetClosestPoints) has; ours has it inline
+00416c74	library	std::tree::erase: another type's is the same code
+00416ce5	library	std::vector::constructor: another type's is the same code
+0041713d	library	std::tree::EraseNodes: another type's is the same code
+00417a0b	library	std::vector::Fill: what our function that calls it has there
+00418abf	library	std::Partition: ours differs as helpers.tsv says
+0041c2ca	library	std::tree::Tidy: another type's is the same code
+0041c2f5	library	std::tree::erase: another type's is the same code
+0041c39b	library	std::tree::EraseNodes: another type's is the same code
+0041d490	compiler	EEAIAStarPathfindingGoal's second vtable (at 0082601c): sets this and jumps to its deleting destructor
+0041db2b	library	std::tree::find: another type's is the same code
+0041dda3	library	std::tree::LowerBound: the part that 0041db2b calls; another type's is the same code
+0041e290	library	std::vector::end: another type's is the same code
+0041e72b	library	std::vector::push_back: another type's is the same code
+00420ce2	library	std::vector::InsertRange: ours differs as helpers.tsv says
+004214a6	compiler	EEAIAStarMachine of EEAIAStarChokePointStorage's second vtable (at 00826164): sets this and jumps to its deleting destructor
+00429848	library	std::vector::Fill: what our function that calls it has there
+00429e69	library	std::vector::constructor: ours differs as helpers.tsv says
+0042afd4	library	std::vector::InsertRange: ours differs as helpers.tsv says
+0042c274	compiler	EEAIAStarMachine of EEAIAStarHillStorage's second vtable (at 008262ac): sets this and jumps to its deleting destructor
+0042c27c	compiler	EEAIAStarMachine of EEAIAStarPathAreaStorage's second vtable (at 00826308): sets this and jumps to its deleting destructor
+0042c284	compiler	EEAIAStarMachine of EEAIAStarContinentStorage's second vtable (at 00826250): sets this and jumps to its deleting destructor
+0042c28c	compiler	EEAIAStarMachine of EEAIAStarPathSectorStorage's second vtable (at 00826364): sets this and jumps to its deleting destructor
+0042c605	library	std::tree::insert: for the multimap of 00423255: it calls InsertMulti (0042c6e1)
+0043ff71	library	std::vector::push_back: another type's is the same code
+0044041c	library	std::find: another type's is the same code
+00441b49	library	std::vector::Fill: what our function that calls it has there
+00444431	library	std::vector::Fill: what our function that calls it has there
+00444889	library	std::vector_iterator::operator+: another type's is the same code
+00444c1c	library	std::vector::Fill: what our function that calls it has there
+00445c43	compiler	EECPASGAirTransport's second vtable (at 00826a18): sets this and jumps to its deleting destructor
+00445c4e	compiler	EECPASGAirTransport's second vtable (at 00826a28): sets this and jumps to 00445807
+0044d80e	library	std::vector::Fill: what our function that calls it has there
+0044d835	library	std::vector::Fill: what our function that calls it has there
+00450472	compiler	EECPASGSeaTransport's second vtable (at 008272e4): sets this and jumps to its deleting destructor
+0045047d	compiler	EECPASGSeaTransport's second vtable (at 008272f4): sets this and jumps to 0044fe22
+00450488	compiler	EECPASGAirTransport and EECPASGSeaTransport's second vtable (at 00826a30): sets this and jumps to 004458ba
+00450493	compiler	EECPASGAirTransport and EECPASGSeaTransport's second vtable (at 00826a34): sets this and jumps to 004500ab
+00451c60	library	std::vector::Fill: what our function that calls it has there
+00452d56	library	std::tree::clear: another type's is the same code
+00453681	library	std::tree::TurnLeft: another type's is the same code
+0045762a	library	std::tree::Tidy: another type's is the same code
+00457655	library	std::tree::Tidy: another type's is the same code
+0045790e	library	std::tree::erase: another type's is the same code
+0045797f	library	std::tree::erase: another type's is the same code
+00457f81	library	std::tree::EraseNodes: another type's is the same code
+00457fb3	library	std::tree::EraseNodes: another type's is the same code
+00458937	compiler	the copy of the template FUN_004738af (UnitFunctions.h) that 00453e10 calls; that one's is the same code
+0045fa4d	library	std::tree::erase: another type's is the same code
+0045fb18	library	std::vector::Tidy: another type's is the same code
+0045fde8	library	std::tree::EraseNodes: another type's is the same code
+0046145b	compiler	the destructor at the exit of the static map that 0046142f makes, which registers it
+004614ac	compiler	the destructor at the exit of the static map that 00461480 makes, which registers it
+004614fd	compiler	the destructor at the exit of the static map that 004614d1 makes, which registers it
+00464640	library	std::tree::erase: another type's is the same code
+00464b3e	library	std::tree::EraseNodes: another type's is the same code
+00469224	library	std::vector::Fill: what our function that calls it has there
+004694f3	library	std::find_if: what our function that calls it has there
+00469c2b	library	std::pair::constructor: of a rectangle and a number, for 004665a0; ours has it inline
+00472d82	library	std::tree::find: another type's is the same code
+00472e7f	library	std::vector::push_back: another type's is the same code
+00472eab	library	std::tree::Tidy: another type's is the same code
+00473301	library	std::tree::erase: another type's is the same code
+004733a4	library	std::tree::LowerBound: the part that 00472d82 calls; another type's is the same code
+00473717	library	std::tree::EraseNodes: another type's is the same code
+00473749	library	std::vector::Fill: what our function that calls it has there
+00473ee9	library	std::vector::constructor: ours differs as helpers.tsv says
+00477df0	library	std::vector::push_back: another type's is the same code
+004788b0	library	std::vector::Fill: what our function that calls it has there
+0047a6f5	library	std::map::constructor: for the two of 004761b8; another type's is the same code
+0047bc1a	library	std::vector::push_back: another type's is the same code
+0047bda4	compiler	EEAIFOUnitSelectionScreener's destructor, which only sets the vtable; ours has it inline everywhere (EEAIFOUnitSelectionScreener.h)
+0047bdab	library	std::vector::back: ours differs as helpers.tsv says
+00484231	library	std::tree::Tidy: another type's is the same code
+004842af	library	std::tree::erase: another type's is the same code
+00484498	library	std::tree::erase: another type's is the same code
+0048458e	library	std::tree::EraseNodes: another type's is the same code
+0048486b	library	std::tree::EraseNodes: another type's is the same code
+00491382	library	std::sort: for the sort of 0048f463; another type's is the same code
+0049160d	library	std::InsertionSort: for the sort of 0048f463; another type's is the same code
+00491640	library	std::Sort: for the sort of 0048f463; another type's is the same code
+00491cc3	library	std::make_heap: for the sort of 0048f463; another type's is the same code
+00491d07	library	std::sort_heap: for the sort of 0048f463; another type's is the same code
+00491e6d	piece	the rest of CheapestClassSorter::operator() (00491e5a)
+004921cc	library	std::Partition: for the sort of 0048f463: what our function that calls it has there
+00492340	library	std::MakeHeap: for the sort of 0048f463; another type's is the same code
+0049239d	library	std::pop_heap: for the sort of 0048f463; another type's is the same code
+00492524	library	std::PopHeap: for the sort of 0048f463; another type's is the same code
+00492727	library	std::PopHeap: for the sort of 0048f463; another type's is the same code
+00492969	library	std::vector::operator[]: another type's is the same code
+0049a998	library	std::vector::Fill: what our function that calls it has there
+0049aa99	library	std::sort: for the sort of 00498017; another type's is the same code
+0049af9e	library	std::Sort: for the sort of 00498017; another type's is the same code
+0049b75e	library	std::make_heap: for the sort of 00498017; another type's is the same code
+0049b7a2	library	std::sort_heap: for the sort of 00498017; another type's is the same code
+0049be1c	library	std::pop_heap: for the sort of 00498017; another type's is the same code
+004a4cd6	library	std::vector::Fill: what our function that calls it has there
+004a640e	compiler	EEAIAStarMachine of EEAIAStarStorage's second vtable (at 00827cac): sets this and jumps to its deleting destructor
+004a6416	compiler	EEAIAStarMachine of EEAIAStarBoundedStorage's second vtable (at 00827d54): sets this and jumps to its deleting destructor
+004a641e	compiler	EEAIAStarGraphMachine of EEAIAStarGraphStorage's second vtable (at 00827cf8): sets this and jumps to its deleting destructor
 004d0945	library	std::vector::resize: another type's is the same code
 004d4d10	library	std::vector::Buy: another type's is the same code
 004d8db3	library	std::deque::constructor: what our function that calls it has there
@@ -112,6 +218,11 @@
 005bcd50	library	std::tree::erase: another type's is the same code
 005be65c	library	std::vector::Fill: what our function that calls it has there
 005d00c7	library	std::vector::Fill: what our function that calls it has there
+005d539f	library	std::vector::Fill: for 005d5021, the insertion of a GameReportPlayer
+005d5d5f	library	std::vector::constructor: ours differs as helpers.tsv says
+005db21d	library	std::list::constructor: ours differs as helpers.tsv says
+005db296	library	std::list::insert: of a range, which ours has inline (helpers.tsv)
+005db2bc	library	std::list::AssignRange: ours differs as helpers.tsv says
 005e14ba	library	std::vector::destructor: what our function that calls it has there
 005e806f	library	std::vector::Fill: what our function that calls it has there
 005f20d0	library	std::vector::Fill: what our function that calls it has there
@@ -143,3 +254,20 @@
 00603bee	library	std::unique_copy: another type's is the same code
 00603eaa	library	std::UniqueCopyBy: another type's is the same code
 0061abec	library	std::vector::Tidy: another type's is the same code
+006462c7	library	std::vector::Fill: for 00645fde, the insertion of an EEUICWNGBLine
+00647ac0	library	std::vector::Fill: for 006477db, the insertion of an EEUICWNRBLine
+0064975e	library	std::vector::Fill: for 0064943f, the insertion of an EEUICWNSBStat
+00670970	library	std::vector::insert: for the vector of RandomMapTeam: what our function that calls it has there
+00670c2a	compiler	RandomMapTeam's destructor, called for 00670970; ours has none of its own
+006712ce	library	std::vector::Fill: for 0067036a, the insertion of a vector
+006712f9	library	std::vector::constructor: ours differs as helpers.tsv says
+0067133d	library	std::vector::Fill: for 00670687, the insertion of a RandomMapUnitName
+0067137b	library	std::vector::Fill: for 00670970, the insertion of a RandomMapTeam
+006713a6	library	std::vector::Fill: for the vector of ESChecksumEntry of 0053d764
+006713f7	library	std::vector::Fill: for 00670ca8, the insertion of a vector
+0067146c	library	std::vector::Fill: for 00670fc5, the insertion of an EERandomMapGenerator
+00671722	library	std::vector::Copy: for 00670970, the insertion of a RandomMapTeam
+0067174e	library	std::fill: for 00670970, the insertion of a RandomMapTeam
+00671785	library	std::copy_backward: for 00670970, the insertion of a RandomMapTeam
+006719b3	library	std::Construct: for 00670970, the insertion of a RandomMapTeam
+0067251a	compiler	RandomMapTeam's copy constructor, called for 00670970; ours (common/RandomMap.h) is inline

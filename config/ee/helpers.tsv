@@ -11,6 +11,7 @@
 ??0?$vector@*@std@@QAE@ABV01@@Z	00505eab	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	0053cd94	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@*@std@@QAE@ABV01@@Z	005d5d5f	the last of its copies (Copy) is a call in the original, inline in ours
+??0?$vector@*@std@@QAE@ABV01@@Z	006712f9	the last of its copies (Copy) is a call in the original, inline in ours
 ??0?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@QAE@ABV01@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053b31a)
 ??0?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@std@@QAE@ABV01@@Z	0053a052	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	-	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
@@ -56,7 +57,7 @@
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UFarther_004be721@@PAPAVEEComplexUnit@@@Z	004c1ad2	the units are pushed from registers in the original, from memory in ours; the first turn of a loop is apart in ours
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UShortestQueueSorter@@PAPAVEEComplexUnit@@@Z	004921cc	registers: the lengths of two queues, and the first turn of two loops is apart in ours
 ?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UUnitIDMore@@PAPAVEEComplexUnit@@@Z	0063c954	registers, and the first turn of a loop is apart in ours; the same comparisons and swaps in the same order
-?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418abf	the condition is a call in the original, two levels of it are inline in ours; the same comparisons and moves
+?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418abf	the copy of the middle point calls the base's copy constructor in the original, in ours it is inline
 ?Previous@iterator@?$tree@PAVEEUnit@@U?$pair@QAVEEUnit@@K@std@@U?$less@PAVEEUnit@@@3@V?$allocator@U?$pair@QAVEEUnit@@K@std@@@3@@std@@AAEXXZ	00533168	one jump goes by way of a second test of the same flags in the original, straight on in ours
 ?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1fa9	the units are pushed from registers in the original, from memory in ours
 ?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
@@ -67,7 +68,6 @@
 ?Tidy@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@AAEXXZ	0051970d	the rectangle's destructor (its colours' delete[]) is a call in the original, inline in ours
 ?Tidy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAEXXZ	0053aaa9	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
 ?Tidy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAEXXZ	0053b154	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Tidy@?$vector@VEEUICWNRBLine@@V?$allocator@VEEUICWNRBLine@@@std@@@std@@AAEXXZ	00647606	the line's destructor (its two texts') is a call in the original, inline in ours
 ?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
 ?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
 ?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
@@ -80,17 +80,13 @@
 ?erase@?$vector@UEEAirport@@V?$allocator@UEEAirport@@@std@@@std@@QAE?AV?$vector_iterator@UEEAirport@@PAU1@AAU1@@2@V32@@Z	00544464	the airport's destructor, as in Tidy
 ?erase@?$vector@URTSColoredRectangle@@V?$allocator@URTSColoredRectangle@@@std@@@std@@QAE?AV?$vector_iterator@URTSColoredRectangle@@PAU1@AAU1@@2@V32@0@Z	005196a3	the rectangle's destructor, as in Tidy
 ?erase@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@V32@0@Z	00539fbb	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?erase@?$vector@VEEUICWNRBLine@@V?$allocator@VEEUICWNRBLine@@@std@@@std@@QAE?AV?$vector_iterator@VEEUICWNRBLine@@PAV1@AAV1@@2@V32@0@Z	00647771	the line's destructor, as in Tidy
-?erase@?$vector@VEEUICWNRBLine@@V?$allocator@VEEUICWNRBLine@@@std@@@std@@QAE?AV?$vector_iterator@VEEUICWNRBLine@@PAV1@AAV1@@2@V32@@Z	0064751e	the line's destructor, as in Tidy
 ?fill@std@@YAXViterator@?$deque@*	-	inline in the original's deque::insert (005df61b)
 ?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84
 ?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours
 ?find_if@std@@YA?AV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@1@V21@0UIsClusterOf@@@Z	004694f3	the condition is inline in the original, called in ours
 ?rbegin@?$vector@PAVEETown@@V?$allocator@PAVEETown@@@std@@@std@@QAE?AV?$reverse_vector_iterator@V?$vector_iterator@PAVEETown@@PAPAV1@AAPAV1@@std@@PAVEETown@@@2@XZ	-	inline in the original's EECPUnitSelector::FUN_00495033
-?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
 ?size@?$vector@PAVRTSUnit@@V?$allocator@PAVRTSUnit@@@std@@@std@@QBEIXZ	00575324	the original calls a function of the vector's owner, which has size() inline
 ?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@@std@@@std@@QBEIXZ	-	inline in the original
-?size@?$vector@VEECPAGTask@@V?$allocator@VEECPAGTask@@@std@@@std@@QBEIXZ	-	inline in the original's EECPAttackGroup::FUN_0045462a, called in ours
 EEE3DVolcano|_$E*	-	what ends a static variable whose destructor is empty: a return (004f6bd2), which only atexit gets
 EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	-	inline in the original
 EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	-	inline in the original

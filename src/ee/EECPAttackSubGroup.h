@@ -800,6 +800,7 @@ public:
     virtual void FUN_00442b2b();
     virtual void FUN_00445554();                                    // lets those that it takes come aboard
 
+    virtual void FUN_00450cea(EECPASGLand *group) { EECPASGTransport::FUN_00450cea(group); }       // 004458e5
     virtual S32 FUN_0044f7c4();
     virtual S32 FUN_00444f7c();
     virtual void FUN_00445838();
@@ -831,6 +832,7 @@ public:
     virtual void FUN_0045d347();
     virtual void FUN_00445554();                                    // lets those that it takes come aboard
 
+    virtual void FUN_00450cea(EECPASGLand *group) { EECPASGTransport::FUN_00450cea(group); }       // 004458e5
     virtual S32 FUN_0044f7c4();
     virtual S32 FUN_00444f7c();
     virtual void FUN_00445838();

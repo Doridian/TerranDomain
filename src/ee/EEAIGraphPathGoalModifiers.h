@@ -10,7 +10,10 @@ class EECPAttackSubGroup;
 
 // How much of each cost counts: 1 all of it, 0 nothing (our names)
 struct EERouteFactors {
-    EERouteFactors(float factor)
+    EERouteFactors(float factor) { FUN_0044e4aa(factor); }
+
+    // all the same
+    void FUN_0044e4aa(float factor)
     {
         for (S32 i = 0; i < 15; i++)
             (&mForest)[i] = factor;

@@ -42,6 +42,8 @@ public:
 
     std::vector<U2DPoint<S32> > mShore;         // 68  its tiles beside another continent (our name)
     std::vector<U32> mChokePoints;              // 78  these are numbers in EEAIContinentManager's lists, in order (our names)
+    U32 GetHillCount() const { return mHills.size(); }                   // (our name) ee:0047a519
+
     std::vector<U16> mForests;                  // 88
     std::vector<U16> mAreas;                    // 98
     std::vector<U16> mHills;                    // a8

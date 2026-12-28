@@ -1478,8 +1478,7 @@ bool EECPASGLand::FUN_00449c96()
             EEAIGPGModifierLandWallAvoider *modifier;
             EEAutoPathRequest *request;
 
-            for (S32 i = 0; i < 15; i++)
-                (&factors.mForest)[i] = 1.0f;
+            factors.FUN_0044e4aa(1.0f);
             if (mPassable.mIsPassable[kPathAreaDeepWater] == true)
                 factors.mGate = 0.0f;
             modifier = new EEAIGPGModifierLandWallAvoider(this, 0, 0, false, factors);
@@ -1589,8 +1588,7 @@ bool EECPASGLand::FUN_0044a450(U32 time)
                         EEAIGPGModifierLandWallAvoider *modifier;
                         EEAutoPathRequest *request;
 
-                        for (S32 k = 0; k < 15; k++)
-                            (&factors.mForest)[k] = 1.0f;
+                        factors.FUN_0044e4aa(1.0f);
                         if (mPassable.mIsPassable[kPathAreaDeepWater] == true)
                             factors.mGate = 0.0f;
                         modifier = new EEAIGPGModifierLandWallAvoider(this, 0, 0, false, factors);

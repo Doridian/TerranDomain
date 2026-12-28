@@ -1297,7 +1297,7 @@ bool EECPDefenseCommander::FUN_004769f7(EECPAttackSubGroup *group, EECPAGTask &t
         if (!task.mUnknown30 && gPhysicsThread->FUN_004446a5() < 0.35f) {
             EEAIContinent *continent = DAT_00917bc8.mContinents[number];
 
-            if (continent != NULL && continent->mHills.size() > 0) {
+            if (continent != NULL && continent->GetHillCount() > 0) {
                 hillNumbers = continent->mHills;
                 for (i = hillNumbers.size() - 1; i >= 0; i--) {
                     EEAIHill *hill = DAT_00917bc8.mHills[hillNumbers[i]];

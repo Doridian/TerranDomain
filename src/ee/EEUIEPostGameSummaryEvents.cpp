@@ -31,6 +31,7 @@
 #include "EEWonNet.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "GameReport.h"
 
 #include <mbstring.h>
 
@@ -82,21 +83,7 @@ const U32 kBackgroundPicture = (U32)-2;
 const U32 kBackgroundVictory = 135;
 const U32 kBackgroundDefeat = 142;
 
-// What WON's server was told of a game (the names are ours)
-struct GameReportPlayer {
-    GameReportPlayer() {}
-
-    UWideString mName;
-    U32 mGame;                                  // 14 as in the report
-    U32 mUnitsLost;                             // 18
-    U32 mUnitsKilled;                           // 1c
-    U32 mResult;                                // 20 Class_00532ba5's mUnknown324
-    bool mIsPerson;                             // 24
-    U32 mUnknown28;                             // 28
-};
-
-ASSERT_SIZE(GameReportPlayer, 0x2c);
-
+// What WON's server was told of a game (our name)
 struct GameReport {
     // This is where the original read a server's address from a file, and sent it the report and each player's part. That
     // was WON's, which is gone: a server of ours would be told here

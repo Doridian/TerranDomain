@@ -2218,3 +2218,8 @@ EEAIPathSector *EEAIContinentManager::FUN_004612ce(EEUnit *unit)
 {
     return FUN_00425fd4(U2DPoint<S32>(unit->mTileX, unit->mTileY));
 }
+
+#ifndef PORT
+// Asks for the copy that the original calls where ours has it inline. Nothing uses the pointer.
+EEAIPathArea *(EEAIContinentManager::*gGetArea)(U16) const = &EEAIContinentManager::GetArea;
+#endif

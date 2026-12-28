@@ -81,6 +81,9 @@ typedef std::vector<Item17> Vector17;
 typedef std::pair<U2DPoint<S32>, EEAIPathArea *> Item18;
 typedef std::vector<Item18> Vector18;
 
+typedef DbPremadeCivRow Item19;
+typedef std::vector<Item19> Vector19;
+
 #define INSERT(N) void (Vector##N::*gInsertPlain##N)(Vector##N::iterator, size_t, const Item##N &) = &Vector##N::insert;
 #define RESERVE(N) void (Vector##N::*gReserve##N)(size_t) = &Vector##N::reserve;
 INSERT(1)
@@ -103,5 +106,6 @@ INSERT(16)
 INSERT(17)
 RESERVE(17)
 RESERVE(18)
+INSERT(19)
 
 #endif

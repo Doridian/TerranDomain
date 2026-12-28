@@ -11,6 +11,7 @@
 #define DINKUM_FILL_CALLED
 #define DINKUM_DESTROYED_IN_PLACE
 
+#include "../common/RandomMap.h"
 #include "../common/Types.h"
 #include "EEAIPathArea.h"
 #include "EECPAGTask.h"
@@ -34,6 +35,7 @@
 #include "EESMDialogMessage.h"
 #include "EETeam.h"
 #include "EETechTree.h"
+#include "EEUICWonNetStatBox.h"
 #include "EEUIFSETerrain.h"
 #include "EEVideoModes.h"
 #include "EEWorld.h"
@@ -41,6 +43,7 @@
 #include "../lle/FSChunk.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GEColor.h"
+#include "../lle/U2DGrahamsAlgorithm.h"
 #include "../lle/U2DPoint.h"
 #include "../lle/U2DRectangle.h"
 #include "../lle/UString.h"
@@ -169,6 +172,15 @@ typedef std::vector<Item39> Vector39;
 typedef EEAirport Item40;
 typedef std::vector<Item40> Vector40;
 
+typedef RandomMapUnitName Item41;
+typedef std::vector<Item41> Vector41;
+
+typedef EEUICWNSBStat Item42;
+typedef std::vector<Item42> Vector42;
+
+typedef U2DGrahamsAlgorithm<S32>::IndexedPoint Item43;
+typedef std::vector<Item43> Vector43;
+
 #define INSERT(N) void (Vector##N::*gInsertObject##N)(Vector##N::iterator, size_t, const Item##N &) = &Vector##N::insert;
 #define RESERVE(N) void (Vector##N::*gReserve##N)(size_t) = &Vector##N::reserve;
 INSERT(1)
@@ -211,5 +223,8 @@ INSERT(37)
 INSERT(38)
 INSERT(39)
 INSERT(40)
+INSERT(41)
+INSERT(42)
+INSERT(43)
 
 #endif

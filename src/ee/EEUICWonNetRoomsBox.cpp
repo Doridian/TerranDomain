@@ -1,4 +1,5 @@
 // EEUICWonNetRoomsBox: the list of the rooms of the lobby.
+#define DINKUM_DESTROY_CALLED
 #include "EEUICWonNetRoomsBox.h"
 
 #include "../lle/GEFont.h"
