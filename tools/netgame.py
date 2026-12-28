@@ -3,7 +3,7 @@
 functions and without, compared tick for tick.
 
   netgame.py play REC [--copies WORDS] [--ticks N] [--hooks-off NAMES] [--calls FILE] [--dump FIRST-LAST]
-                  [--end-host TICK] [--orders]
+                  [--end-host TICK] [--orders] [--fills A/B] [--set N]
                     a recording's game (its settings and seed; its orders are left out), played by a
                     human for each copy, who does nothing, and the recording's computer players. The first
                     copy hosts it. Every copy hashes its state after every tick, as in a replay.
@@ -17,6 +17,8 @@ functions and without, compared tick for tick.
                     has every copy do it (its file is in the copy's own Data/Saved Games)
                     --dump: every field hashed after these ticks, in build/netgame/N.dump; of more than a hundred
                     the last ones only, and that's done by itself for a recording with orders at random
+                    --fills: tools/memory.py's, a copy each in turn: what is read without having been set differs then for sure
+                    --set: one of several games at once, 1 to 9, in build/netgame-N. stop and clean take it, too
   netgame.py stop   every copy of ours and its network; clean: and their prefixes and copies
 
 Each copy has a network namespace of its own, joined to the others' by a bridge that leads nowhere else.
@@ -39,12 +41,21 @@ from typing import TextIO
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import replay  # noqa: E402
 
+# --set 2 to 9 has others: use_set()
 OUT = replay.ROOT / "build" / "netgame"
 NETWORK = OUT / "network.json"          # the processes that hold the namespaces: pid, identity()
 LOCK = OUT / "lock"
 NAME = replay.NAME.replace("replay-", "net-")
 START = 240         # seconds until the first tick
 STALL = 100         # without a new one: longer than the 75 s after which a lost host is noticed
+
+
+def use_set(number: int) -> None:
+    global OUT, NETWORK, LOCK, NAME
+    if number:
+        OUT = replay.ROOT / "build" / f"netgame-{number}"
+        NETWORK, LOCK = OUT / "network.json", OUT / "lock"
+        NAME = replay.NAME.replace("replay-", "net-") + f"{number}-"
 
 
 # --- the network -------------------------------------------------------------------
@@ -150,7 +161,7 @@ class Lines:
 
 def play(rec: replay.Recording, copies: list[str], ticks: int, hooks_off: str = "", calls: Path | None = None,
          dump: str = "", end_host: int = 0,
-         orders: bool = False) -> tuple[int, str]:
+         orders: bool = False, fills: str = "") -> tuple[int, str]:
     """The ticks that were the same in all, and what ended it: ticks, over; or what went wrong."""
     OUT.mkdir(parents=True, exist_ok=True)
     stop()
@@ -166,6 +177,8 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, hooks_off: str = 
                 env["TD_REPLAY_JOIN"] = f"{i} {address(0)}"
             else:
                 env |= {"TD_REPLAY_HOST": str(len(copies)), "TD_REPLAY_ORDERS": str(int(orders))}
+            if fills:
+                env["TD_HOOK_FILL"] = fills.split("/")[i % len(fills.split("/"))]
             if dump:
                 env["TD_REPLAY_DUMP"] = f"{dump}:{replay.winpath(OUT / f'{i + 1}.dump')}"
             args = ["start", "--hook", "--no-wait", "--hooks-off", "*" if copies[i] == "original" else hooks_off]
@@ -278,13 +291,16 @@ def cmd_play(args: argparse.Namespace) -> None:
     began = time.time()
     # with orders at random another game goes another way: every tick, of which the hook keeps the last
     dump = args.dump or (f"1-{ticks}" if rec.random else "")
-    same, end = play(rec, copies, ticks, args.hooks_off, args.calls, dump, args.end_host, args.orders)
+    same, end = play(rec, copies, ticks, args.hooks_off, args.calls, dump, args.end_host, args.orders, args.fills)
     good = end in ("ticks", "over")
     print(f"{rec.path.stem}: {' '.join(copies)}: {same} ticks the same, {end} ({time.time() - began:.0f} s)", flush=True)
+    for i in range(1, 0 if args.end_host else len(copies)):
+        if "Migration Slot Info" in (OUT / f"{i + 1}.orders").read_text(errors="replace"):
+            print(f"  copy {i + 1} was thrown out by the host and played on alone: docs/BUGS.md, lle:10054652", flush=True)
     if end.startswith("differs") and dump:
         differences(len(copies), same + 1)
     elif end.startswith("differs"):
-        again, what = play(rec, copies, same + 1, args.hooks_off, dump=f"{same + 1}-{same + 1}")
+        again, what = play(rec, copies, same + 1, args.hooks_off, dump=f"{same + 1}-{same + 1}", fills=args.fills)
         if (again, what) == (same, end):
             differences(len(copies), same + 1)
         else:
@@ -294,7 +310,7 @@ def cmd_play(args: argparse.Namespace) -> None:
 
 
 def instances() -> list[str]:
-    return [p.name.removeprefix("run-") for p in (replay.ROOT / "build").glob(f"run-{NAME}*")]
+    return [p.name.removeprefix("run-") for p in (replay.ROOT / "build").glob(f"run-{NAME}[1-9]")]
 
 
 def stop() -> None:
@@ -352,10 +368,15 @@ def main() -> None:
     s.add_argument("--dump", default="", metavar="FIRST-LAST")
     s.add_argument("--end-host", type=int, default=0, metavar="TICK")
     s.add_argument("--orders", action="store_true")
+    s.add_argument("--fills", default="", metavar="A/B")
     s.set_defaults(run=cmd_play)
-    sub.add_parser("stop").set_defaults(run=cmd_stop)
-    sub.add_parser("clean").set_defaults(run=cmd_clean)
+    others = (sub.add_parser("stop"), sub.add_parser("clean"))
+    for x, what in zip(others, (cmd_stop, cmd_clean)):
+        x.set_defaults(run=what)
+    for x in (s, *others):
+        x.add_argument("--set", type=int, default=0, metavar="N", choices=range(1, 10))
     args = ap.parse_args()
+    use_set(args.set)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))     # play's finally ends the copies
     try:
         args.run(args)
