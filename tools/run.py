@@ -13,7 +13,7 @@
   run.py start [--visible] [--movies] [--sound] [--tnl] [--gog-ddraw]
                [--debug CHANNELS] [--timeout S]
                [--hook [--hooks-off NAMES] [--calls FILE] [--trace FILE]]
-               [--option NAME=VALUE]... [--no-wait] [SWITCH...]
+               [--option NAME=VALUE]... [--setting NAME=NUMBER]... [--no-wait] [SWITCH...]
                                 setup, then the game in a Wine desktop on a fresh
                                 Xvfb display (--visible: on $DISPLAY instead);
                                 returns once its main menu, or a loaded game, is
@@ -30,7 +30,8 @@
                                 of ours; --trace: the probes' output
                                 --option: a value of the registry's Game Options, a
                                 number or a text ('Map Size=2'), for the next random
-                                map; --no-wait: return once it's launched
+                                map; --setting: a number beside them (docs/RUNNING.md,
+                                "The registry"); --no-wait: return once it's launched
   run.py shot [FILE]            a screenshot (default build/run/shot.png, or the
                                 instance's run directory)
   run.py key KEY...             keys, by X keysym names (Return, Escape, s, ...)
@@ -143,6 +144,9 @@ def private_network() -> tuple[list[str], int]:
     wineserver's, which the first of them starts, and it can't control a process
     of another user namespace. Never Xvfb: from in there it can't see which
     displays are taken, and puts its socket in the place of the desktop's."""
+    given = os.environ.get("TD_NETWORK")
+    if given:       # tools/netgame.py's, for this instance among others; it ends it
+        return ["nsenter", "-t", given, "-U", "-n", "-u", "--preserve-credentials"], 0
     need("unshare", "nsenter", "ip", "sleep")
     holder = subprocess.Popen(["unshare", "--map-current-user", "--net", "--keep-caps", "sh", "-c",
                                "ip link set lo up && echo up && exec sleep infinity >&-"],
@@ -162,7 +166,7 @@ def need(*tools: str) -> None:
 
 
 def registry(sound: bool = False, rasterizer: str = "Direct3D", options: dict[str, str] | None = None,
-             play: bool = False) -> str:
+             play: bool = False, settings: dict[str, str] | None = None) -> str:
     """REGEDIT4 text for the values we set. The game creates every value it
     misses with its default (ee:00527b5a), so these are only ours. A player's
     (play) stay as the game last saved them."""
@@ -179,6 +183,7 @@ def registry(sound: bool = False, rasterizer: str = "Direct3D", options: dict[st
         ours |= {"Wait for VSync": dword(0), "Mouse Sensitivity": dword(SENSITIVITY), "Side Scroll Speed": dword(0)}
     elif played_before():
         ours = {}
+    ours |= {k: dword(int(v)) for k, v in (settings or {}).items()}
     keys: list[tuple[str, dict[str, str]]] = [
         (f"HKEY_CURRENT_USER\\{KEY}",
          {"Installed From Volume": f'"{volume}:"',
@@ -233,7 +238,8 @@ def cmd_setup(args: argparse.Namespace, display: str | None = None, network: lis
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     reg = RUN / "td.reg"
     reg.write_text(registry(args.sound, "Direct3D Hardware TnL" if args.tnl else "Direct3D",
-                            dict(o.split("=", 1) for o in args.option), PLAY), newline="")
+                            dict(o.split("=", 1) for o in args.option), PLAY,
+                            dict(o.split("=", 1) for o in args.setting)), newline="")
     regedit = "C:\\windows\\syswow64\\regedit.exe"
     if not (PREFIX / "drive_c" / "windows" / "syswow64").exists():
         regedit = "regedit"   # a 32-bit prefix
@@ -496,14 +502,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("setup")
-    s.set_defaults(movies=False, sound=False, tnl=False, option=[])
+    s.set_defaults(movies=False, sound=False, tnl=False, option=[], setting=[])
     s = sub.add_parser("play")
     s.add_argument("--original", action="store_true")
     s.add_argument("--size", metavar="WxH")
     s.add_argument("--movies", action="store_true")
     s.add_argument("--silent", action="store_true")
     s.add_argument("--tnl", action="store_true")
-    s.set_defaults(gog_ddraw=False, debug=None, timeout=60, hooks_off="", calls=None, trace=None, option=[], switches=[])
+    s.set_defaults(gog_ddraw=False, debug=None, timeout=60, hooks_off="", calls=None, trace=None, option=[], setting=[], switches=[])
     s = sub.add_parser("start")
     s.add_argument("--visible", action="store_true")
     s.add_argument("--movies", action="store_true")
@@ -517,6 +523,7 @@ def main() -> None:
     s.add_argument("--calls", metavar="FILE")
     s.add_argument("--trace", metavar="FILE")
     s.add_argument("--option", metavar="NAME=VALUE", action="append", default=[])
+    s.add_argument("--setting", metavar="NAME=NUMBER", action="append", default=[])
     s.add_argument("--no-wait", action="store_true")
     s.set_defaults(size=None)
     s.add_argument("switches", nargs="*")

@@ -8,6 +8,8 @@ make replay                                  # every recording; says who's to bl
 make replay REC=config/ee/replay/greeks.tsv JOBS=2
 tools/replay.py play REC --ticks 500 --dump 498-500:build/replay/x.dump
 tools/replay.py bisect REC                   # only the search
+make replay-random N=1-20                    # games made up from their numbers, with orders at random
+make netgame COPIES="ours original"          # a network game of several copies on this machine
 tools/replay.py stop                         # every game of ours; clean: their prefixes and copies too
 ```
 
@@ -72,6 +74,7 @@ the repository. Lines, split by tabs:
 | `option` | one of the registry's `Game Options`, for a random map; what isn't given has the game's default |
 | `computers` | how many computer players on a random map |
 | `seed`, `ticks` | |
+| `random` | a seed, a number of ticks and types of message in hex: orders at random after so many ticks, but none of these types |
 | `storm` | the tick and the kind (1 rain, 2 snow, 3 hurricane, 4 blizzard) of a storm to put into the weather, and the weather on: the game never makes one by itself (BUGS.md), and only a saved game or scenario of somebody's would have one |
 | `triggers` | the tick before which triggers are loaded, in place of the game's own, as the scenario editor's "triggers only" does; what they are is in the lines after it: `area`, `object`, `trigger`, and below a trigger its own `condition` and `effect` lines (the seconds first), with `FIELD=VALUE` for each field that isn't 0. The fields are `tools/scn.py`'s; one that refers to an area, an object or a trigger may have its name. `tools/triggers.py` makes a scenario's bytes of them |
 | `order` | the tick it comes before, +0xd (`mForce`, which isn't in the message's bytes), the name, for reading, and the message as it goes over the wire, in hex |
@@ -129,6 +132,59 @@ section once unpacked (docs/FORMATS.md): all the same but the date, the clock's
 times and the server's figures (`multiplayer`, a slot's in `world`), and the
 terrain's colours, which differ between two runs of the original too. The game's own
 autosaves are off: another thread orders them, on any tick.
+
+## At random
+
+`tools/replay.py random 1-20` makes games up, each from its number: the kind of map, its size, the epochs,
+the other settings, one to seven computer players, and orders for the person, every 24 ticks if not said
+otherwise (`--every`). It leaves the recordings in `build/replay/random/`, where `play`, `bisect` and `netgame.py` can take them.
+
+`hook/ee/orders.cpp` makes the orders, out of the world as it is: a selection of the
+player's units, then one to three things its first unit may do: go somewhere, attack, gather, build and
+find out what its technologies allow, load and unload, cast, form up, be deleted. Now and then
+there are 5,000 of a resource, or a unit out of nothing. So both runs give the same orders as long as their worlds are the same.
+
+Such orders crash the original, too (BUGS.md). When both crash on the same tick with the same
+state before, that counts as the same. The address is in the instance's `hook.log`; the orders until then
+are in the file of `TD_REPLAY_OUT`. What nobody can order with the interface is left out: shots in flight,
+units made in this very tick, technologies without a button.
+
+## Several copies
+
+`tools/netgame.py play REC` plays a recording's map and settings as a network game: two copies
+or more (`--copies "ours original original"`), a human player for each, and the recording's computer
+players. The first copy hosts. The recording's own orders are left out, but a `random` line has every copy
+give orders for its player, through the server like the interface's. In a network game every copy
+computes everything, so all must have the same state after each tick, and here the tool compares it live, by the same hashes.
+At a difference it names the tick and the parts. It then plays the game again with a dump of that tick
+to name the fields. With a `random` line that is no use, as orders arrive on other ticks each time, and the next game
+goes another way; there the last 500 to 1,000 ticks are dumped as it goes. `build/netgame/N.orders` has the orders as each copy executed them.
+
+Every copy has a network namespace of its own, joined by a bridge in one more, which leads nowhere: no root, nothing of the system's
+network is touched, and no packet gets out. `stop` ends everything, also what a killed run has left; `play` does so
+at its end, whatever that was, and before it begins.
+
+`--end-host TICK` kills the first copy there. The others notice after 75 s of silence, find their new
+host, and have to go on alike. `--orders` has the host's player give the recording's orders after all, one to
+save the game for one. Loading isn't done with other people in the game, only from the lobby, which the tool doesn't do yet.
+
+In the hook (`TD_REPLAY_HOST`, `TD_REPLAY_JOIN`) the copies go into the game as the lobby's buttons do, with
+the players set up beforehand, and the host starts once everybody is ready. Two things are ours, or a game would take
+as long as a real one: each communications tick has 8 ticks of 40 ms, whatever the server made
+of it, and the server sends the next one after 8 ms, not 350, unless somebody is behind. About 800
+ticks a second come out, for two copies and three computer players. People and computer players are eight at most.
+
+What came of both, in December 2026: some 200 made-up games on one machine and 160 between copies, of up to 20,000
+ticks, on every kind of map and from every epoch, and no mistake of ours found. Four games did differ. In one
+the original differs from itself (next paragraph). Three between copies, before a tick could no longer arrive while the lengths were set, weren't
+explained one by one: that race or the same mistake of the original's. None of the 90 since has differed. About half the games with all kinds
+of orders end in one of the original's crashes. Without formations, saved groups and rally points (`--without 0x78,0x84,0x66`)
+most last the 20,000 ticks.
+
+The original can differ from itself: ee:0061d80b, which levels the ground under a new building, reads behind the end of the map's
+rows ([BUGS.md](BUGS.md)), and what is there depends on the process, down to the length of a file name in its environment. So before
+`check` blames us, it starts the original just as ours was, with the same names. If that does what ours did, it says so and counts
+the recording as the same. A bisect of such a difference finds nothing, or thousands of functions.
 
 ## What differed between two runs
 

@@ -10,6 +10,10 @@ without, compared tick for tick.
                     by all that they depend on, and are made again if ours differ, or with --fresh.
                     Where they differ, says the first tick, which part of the
                     state, and, with --bisect, the function to blame
+  replay.py random FIRST[-LAST] [--ticks N] [--every N] [--without TYPES] [check's options]
+                    check on games made up from their numbers: a map, settings and computer players, and
+                    orders at random every so many ticks (0: none), but none of these types (0x5c ...).
+                    To crash where the original does is the same. They're left in build/replay/random/
   replay.py bisect REC [--jobs N] [--ticks N] [--off NAMES]
                     the same search by itself; --off: known to be broken, off throughout
   replay.py play REC [--ticks N] [--hooks-off NAMES] [--hash FILE] [--calls FILE]
@@ -36,6 +40,7 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import shutil
 import signal
 import subprocess
@@ -93,6 +98,7 @@ class Recording(NamedTuple):
     ticks: int
     orders: list[Order]
     triggers: str               # the line that the game's side reads, or empty
+    random: bool                # the hook makes orders up, too, which may crash the original
 
 
 def load(path: Path) -> Recording:
@@ -118,7 +124,7 @@ def load(path: Path) -> Recording:
                     raise ValueError(f"unknown option {c[1]}")
                 options[c[1]] = c[2]
                 head.append(line)
-            elif c[0] in ("start", "seed", "ticks", "computers", "file", "campaign", "storm"):
+            elif c[0] in ("start", "seed", "ticks", "computers", "file", "campaign", "storm", "random"):
                 fields[c[0]] = c[1]
                 head.append(line)
             elif c[0] in triggers.KINDS:
@@ -139,7 +145,7 @@ def load(path: Path) -> Recording:
         packed = f"triggers\t{int(effects[0][1])}\t{triggers.pack(effects[1:]).hex()}" if effects else ""
     except (ValueError, KeyError, IndexError) as e:
         raise ReplayError(f"{path}: triggers: {e}")
-    return Recording(path, head, start, options, int(fields["ticks"]), orders, packed)
+    return Recording(path, head, start, options, int(fields["ticks"]), orders, packed, "random" in fields)
 
 
 def recordings(names: list[Path]) -> list[Recording]:
@@ -422,6 +428,18 @@ class Kept:
             new.replace(to)
 
 
+def as_ours(rec: Recording, pool: Pool, ticks: int, ours: Run) -> bool:
+    """Whether the original does what ours did if it's started the same way, to the names of the
+    files: some of its mistakes read memory that isn't theirs, and what is there depends on that."""
+    kept = ours.hashes.with_suffix(".kept")
+    shutil.copy(ours.hashes, kept)
+    calls = OUT / f"{rec.path.stem}.calls"
+    again = pool.submit(rec, ours.hashes, ticks=ticks, hooks_off="*", calls=calls).result()
+    same = compare(again, ours._replace(hashes=kept)) is None
+    kept.replace(ours.hashes)
+    return same
+
+
 def blame(rec: Recording, pool: Pool, ticks: int, off: str = "") -> None:
     calls = OUT / f"{rec.path.stem}.calls"
     ours = pool.submit(rec, OUT / f"{rec.path.stem}.ours.hash", ticks=ticks, hooks_off=off, calls=calls)
@@ -470,12 +488,16 @@ def cmd_check(args: argparse.Namespace) -> None:
             d = compare(ours, original)
         if b is not None:
             kept.put(rec, args.ticks, original)
-        if not original.fine:
+        if not original.fine and not rec.random:
             d = d or Difference(original.ticks, f"the original {original.end}")
         counts = called(OUT / f"{rec.path.stem}.calls")
         for k, v in counts.items():
             total[k] = total.get(k, 0) + v
         ran = sum(1 for v in counts.values() if v)
+        if d and as_ours(rec, pool, args.ticks, ours):
+            print(f"{rec.path.stem}: the original differs from itself after tick {d.tick}: {d.what}. "
+                  "Started as ours was, it's the same as ours", flush=True)
+            d = None
         if d:
             bad.append(rec)
             for run in (ours, original):        # what comes next plays it again, over these
@@ -494,6 +516,33 @@ def cmd_check(args: argparse.Namespace) -> None:
             blame(rec, pool, args.ticks)
     if bad:
         raise SystemExit(1)
+
+
+def made_up(number: int, ticks: int, every: int, without: str) -> Path:
+    """A recording of settings by its number, with orders at random."""
+    r = random.Random(number)
+    maps = ["Continental", "Highlands", "Large Islands", "Mediterranean", "Plains", "Small Islands", "Tournament Islands"]
+    start = r.randrange(14)
+    options = {"Map Type": maps[number % len(maps)], "Map Size": r.choice([0, 0, 1, 1, 2, 3]), "Starting Epoch": start,
+               "Ending Epoch": r.choice([13, 13, r.randint(start, 13)]), "Starting Resources": r.randrange(4),
+               "Game Variant": r.randrange(3), "Difficulty Level": r.randrange(3), "Game Speed": r.randrange(4),
+               "Game Unit Limit": r.choice([200, 500, 1200]), "Reveal Map": r.randrange(2),
+               "Wonders For Victory": r.choice([0, 3, 6])}
+    lines = ["start\trandom", *(f"option\t{k}\t{v}" for k, v in options.items()), f"seed\t{number * 7919 + 13}",
+             f"computers\t{r.randint(1, 7)}", f"ticks\t{ticks}"]
+    if every:
+        lines.append(f"random\t{number} {every} {without}".rstrip())
+    out = OUT / "random" / f"r{number}.tsv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n")
+    return out
+
+
+def cmd_random(args: argparse.Namespace) -> None:
+    first, _, last = args.numbers.partition("-")
+    without = " ".join(f"{int(t, 16):x}" for t in args.without.replace(",", " ").split())
+    args.recordings = [made_up(n, args.ticks, args.every, without) for n in range(int(first), int(last or first) + 1)]
+    cmd_check(args)
 
 
 def cmd_bisect(args: argparse.Namespace) -> None:
@@ -550,22 +599,36 @@ def cmd_stop(args: argparse.Namespace) -> None:
 
 def cmd_clean(args: argparse.Namespace) -> None:
     cmd_stop(args)
-    home = Path(os.environ.get("TD_WINEPREFIX") or Path.home() / ".local" / "share" / "terrandomain" / "wine-game")
-    for i in instances():
+    remove(instances())
+
+
+def prefix(instance: str) -> str:
+    """run.py's Wine prefix for it."""
+    home = os.environ.get("TD_WINEPREFIX") or Path.home() / ".local" / "share" / "terrandomain" / "wine-game"
+    return f"{home}-{instance}"
+
+
+def remove(names: list[str]) -> None:
+    """Instances' copies and prefixes."""
+    for i in names:
         shutil.rmtree(ROOT / "build" / f"run-{i}", ignore_errors=True)
-        shutil.rmtree(f"{home}-{i}", ignore_errors=True)
+        shutil.rmtree(prefix(i), ignore_errors=True)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("check")
-    s.add_argument("recordings", nargs="*", type=Path)
-    s.add_argument("--jobs", type=int, default=JOBS)
-    s.add_argument("--ticks", type=int, default=0)
-    s.add_argument("--fresh", action="store_true")
-    s.add_argument("--bisect", action="store_true")
-    s.set_defaults(run=cmd_check)
+    check, made = sub.add_parser("check"), sub.add_parser("random")
+    check.add_argument("recordings", nargs="*", type=Path)
+    made.add_argument("numbers", metavar="FIRST[-LAST]")
+    made.add_argument("--every", type=int, default=24)
+    made.add_argument("--without", default="", metavar="TYPES")
+    for s, ticks, what in ((check, 0, cmd_check), (made, 20000, cmd_random)):
+        s.add_argument("--jobs", type=int, default=JOBS)
+        s.add_argument("--ticks", type=int, default=ticks)
+        s.add_argument("--fresh", action="store_true")
+        s.add_argument("--bisect", action="store_true")
+        s.set_defaults(run=what)
     s = sub.add_parser("bisect")
     s.add_argument("recording", type=Path)
     s.add_argument("--jobs", type=int, default=JOBS)

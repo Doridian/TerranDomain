@@ -32,6 +32,7 @@ within one prefix the game refuses a second copy of itself (a named mutex,
 ee:0053883f).
 Each has a private network with only a loopback device (`unshare`, `nsenter`, `ip`), as two
 games would want the same port and the second crash ([BUGS.md](BUGS.md)).
+Copies that are to play together: [REPLAY.md](REPLAY.md), "Several copies".
 
 ## A skirmish, scripted
 

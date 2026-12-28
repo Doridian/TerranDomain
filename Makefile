@@ -178,6 +178,17 @@ replay: hook
 portcheck:
 	$(PY) tools/portcheck.py $(NAME) $(if $(V),-v) $(if $(WARNINGS),--warnings) $(if $(SURVEY),--survey) $(if $(LINK),--link)
 
+# the same with games made up from their numbers, with orders at random (N=1-20; TICKS=n, 20000 if not given)
+.PHONY: replay-random
+replay-random: hook
+	$(PY) tools/replay.py random $(or $(N),1-20) $(if $(TICKS),--ticks $(TICKS)) $(if $(JOBS),--jobs $(JOBS))
+
+# a network game of two copies on this machine, ours and the original, compared the same way (docs/REPLAY.md,
+# "Several copies"): COPIES="ours original ours", REC=file, TICKS=n
+.PHONY: netgame
+netgame: hook
+	$(PY) tools/netgame.py play $(or $(REC),config/ee/replay/modern.tsv) $(if $(COPIES),--copies "$(COPIES)") $(if $(TICKS),--ticks $(TICKS))
+
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck: audit-check
 	.env/bin/ty check

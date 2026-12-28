@@ -7,12 +7,18 @@
 //   TD_REPLAY_OUT    the orders as they were executed, to make a recording of
 //   TD_REPLAY_LIVE   1: orders from the interface count too, and time is real
 //   TD_REPLAY_TICKS  end the process after this many ticks
-//   TD_REPLAY_DUMP   FIRST-LAST:FILE, the fields hashed, a line an object, for these ticks
+//   TD_REPLAY_DUMP   FIRST-LAST:FILE, the fields hashed, a line an object, for these ticks; of more than a
+//                    hundred the last ones only
 //   TD_REPLAY_DRAW   1: draw frames while replaying (slower)
+// and tools/netgame.py, for a game of several copies (docs/REPLAY.md, "Several copies"):
+//   TD_REPLAY_HOST   this many people play: host it, and start when all are there
+//   TD_REPLAY_ORDERS 1: and its player gives the recording's orders, too
+//   TD_REPLAY_JOIN   NUMBER ADDRESS: join the one there, as the player of this number, from 1
 // The offsets are docs/SIMULATION.md's.
 
 #include <windows.h>
 #include "../hook.h"
+#include "replay.h"
 #include "../../src/lle/LLEApi.h"
 
 LLE_API U32 TMGetTime();
@@ -87,8 +93,28 @@ public:
 
 class EEConnection {    // EEServer: 0091984c
 public:
-    U32 mUnknown00[4];
+    virtual void Delete(int);
+    virtual void s1();
+    virtual void s2();
+    virtual bool IsClient();
+    virtual bool IsServer();    // so may be who joined, once the host is gone
+
+    U32 mUnknown04[3];
     U32 mExecuted;      // +0x10: communications ticks executed
+    U32 mUnknown14[(0x190 - 0x14) / 4];     // from here on only a server's
+    U32 mSent;          // +0x190
+    U32 mUnknown194;
+    U32 mSendInterval;  // +0x198, ms
+    U32 mUnknown19c[8];
+    U32 mSlowCount;     // +0x1bc: how often a machine was too slow
+    U32 mUnknown1c0[5];
+    U32 mTuningState;   // +0x1d4: 0 and 1 while nobody is late
+};
+
+class __declspec(dllimport) NESynchronousServer {
+public:
+    void SetSendInterval(U32 ms);
+    U32 SendToAllAndWait(NEMessage *message, U32 waitTime, U32 retries);
 };
 
 class EEPhysics {
@@ -181,8 +207,16 @@ struct Order {
 };
 
 static bool g_on, g_storms, g_triggers, g_live, g_take, g_draw, g_started;
+static U32 g_people;            // a game of several copies: hosted here, for this many
+static U32 g_number;            // or joined, as this one
+static bool g_ordersToo;        // the host's player gives the recording's orders
+static char g_address[64];
+static bool g_ended;            // and over, for this copy
+static U32 g_randomSeed, g_randomEvery;     // `random SEED EVERY`: orders at random after so many ticks
+static bool g_randomWithout[256];           // and the types that aren't among them
 static HANDLE g_hash = INVALID_HANDLE_VALUE, g_out = INVALID_HANDLE_VALUE, g_dump = INVALID_HANDLE_VALUE;
 static U32 g_seed, g_haveSeed, g_end, g_dumpFirst, g_dumpLast;
+static char g_dumpName[MAX_PATH];
 static char *g_text;            // the recording's lines
 static Order *g_orders;
 static U32 g_orderCount, g_next;
@@ -191,6 +225,11 @@ static U32 g_ticks;             // ticks simulated
 static U32 g_begun;             // when the first one was, TMGetTime's ms
 static char g_buffer[0x10000];  // the hashes not written yet
 static U32 g_used;
+
+static HANDLE create(const char *name)
+{
+    return CreateFileA(name, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+}
 
 static void put(HANDLE file, const char *text, U32 size)
 {
@@ -306,6 +345,13 @@ static void load()
         g_seed = number(p, 10);
         g_haveSeed = 1;
     }
+    p = field("random");
+    if (p) {
+        g_randomSeed = number(p, 10);
+        g_randomEvery = number(p, 10);
+        while (*p == '\t' || *p == ' ')
+            g_randomWithout[number(p, 16) & 0xff] = true;
+    }
     g_hash = output("TD_REPLAY_HASH");
     g_out = output("TD_REPLAY_OUT");
     if (GetEnvironmentVariableA("TD_REPLAY_TICKS", value, sizeof value)) {
@@ -316,13 +362,26 @@ static void load()
         p = value;
         g_dumpFirst = number(p, 10);
         g_dumpLast = number(++p, 10);
-        g_dump = CreateFileA(p + 1, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+        lstrcpynA(g_dumpName, p + 1, sizeof g_dumpName);
+        g_dump = create(g_dumpName);
     }
     g_live = GetEnvironmentVariableA("TD_REPLAY_LIVE", value, sizeof value) && value[0] == '1';
     g_take = g_live || value[0] == '2';
     g_draw = GetEnvironmentVariableA("TD_REPLAY_DRAW", value, sizeof value) && value[0] == '1';
+    if (GetEnvironmentVariableA("TD_REPLAY_HOST", value, sizeof value)) {
+        p = value;
+        g_people = number(p, 10);
+        g_ordersToo = GetEnvironmentVariableA("TD_REPLAY_ORDERS", value, sizeof value) && value[0] == '1';
+    }
+    if (GetEnvironmentVariableA("TD_REPLAY_JOIN", value, sizeof value)) {
+        p = value;
+        g_number = number(p, 10);
+        lstrcpynA(g_address, p + 1, sizeof g_address);
+    }
     g_on = true;
 }
+
+static bool together() { return g_people || g_number; }
 
 static bool on()
 {
@@ -339,7 +398,10 @@ static void finish(const char *why)
     char line[64];
     wsprintfA(line, "end\t%lu\t%s\t%lu\n", g_ticks, why, TMGetTime() - g_begun);
     say(line);
-    hook_finish();
+    if (together())         // the others may need this one for their last ticks: netgame.py ends it
+        g_ended = true;
+    else
+        hook_finish();
 }
 
 // --- hashing ---
@@ -356,6 +418,21 @@ static inline U32 at(const unsigned char *p, U32 offset) { return *(const U32 *)
 static U32 id_of(const unsigned char *unit) { return (U32)unit > 0xffff ? at(unit, 0x24) : (U32)unit; }
 
 static bool dumping() { return g_dump != INVALID_HANDLE_VALUE && g_ticks >= g_dumpFirst && g_ticks <= g_dumpLast; }
+
+static bool is_long() { return g_dumpLast - g_dumpFirst > 100; }    // without the raw objects
+
+// Of a long dump the last 500 to 1,000 ticks are kept, in the file and in the one before it, NAME.old
+static void next_dump()
+{
+    char old[MAX_PATH + 4];
+    if (!dumping() || !is_long() || g_ticks % 500)
+        return;
+    wsprintfA(old, "%s.old", g_dumpName);
+    CloseHandle(g_dump);
+    DeleteFileA(old);
+    MoveFileA(g_dumpName, old);
+    g_dump = create(g_dumpName);
+}
 
 class Object : public Hash {    // an object's fields: hashed, and dumped if asked
 public:
@@ -403,7 +480,7 @@ char Object::sLine[0x8000];
 // The whole object, for a dump: pointers and all, to look at.
 static void dump_raw(const char *kind, const unsigned char *p, U32 size)
 {
-    if (!dumping())
+    if (!dumping() || is_long())
         return;
     Object raw(kind, at(p, kind[0] == 'u' ? 0x24 : 0x45c));
     raw.range(p, 0, size - 4);
@@ -516,7 +593,7 @@ static void hash_tick(EEPhysics *physics)
         say("");
     CopyMemory(g_buffer + g_used, line, n);
     g_used += n;
-    if (g_ticks % 64 == 0)
+    if (g_ticks % 64 == 0 || g_randomEvery)     // such a game may crash
         say("");
 }
 
@@ -553,12 +630,94 @@ extern U32 DAT_0091943c;                // the time between autosaves
 // engine (pausing). Then one of ours goes in, always of TICKS_PER_CT ticks at
 // 25 a second, or as many as there are to the recording's next order, with the
 // orders that are due.
+// In a game of several copies the server's ticks count, with their orders. Only
+// how long they are is ours: the same on every machine, whatever the server made of its speed.
+static void set_lengths(EEPhysics *physics)
+{
+    for (U32 i = 0; i < physics->mQueue.mCount; i++) {
+        QueueElement e;
+        e.at = physics->mQueue.mFirst + i;
+        e.queue = &physics->mQueue;
+        PhysicsTick *t = (PhysicsTick *)*e.FUN_005f1bc6();
+        if (t->mType == PHYSICS_TICK && t->mTicks) {
+            t->mTicks = (unsigned char)TICKS_PER_CT;
+            t->mTicksPerSecond = (unsigned char)TICKS_PER_SECOND;
+        }
+    }
+}
+
+// The orders that the next call of 005470b0 will execute: as far as a tick in which time passes
+static void export_next(EEPhysics *physics)
+{
+    U32 left = 0;
+    bool isLast = false;
+    for (U32 i = 0; i < physics->mQueue.mCount; i++) {
+        QueueElement e;
+        e.at = physics->mQueue.mFirst + i;
+        e.queue = &physics->mQueue;
+        NEMessage *m = *e.FUN_005f1bc6();
+        if (left) {
+            left--;
+            if (m->mType >= GAME_MESSAGES)
+                export_order(m);
+        } else if (isLast || m->mType != PHYSICS_TICK) {
+            break;
+        } else {
+            left = ((PhysicsTick *)m)->mMessages;
+            isLast = ((PhysicsTick *)m)->mTicks != 0;
+        }
+    }
+}
+
+// The host sends the next tick at once if the simulation keeps up, and not after 350 ms. While
+// somebody's answer is late, the server's own waiting stays.
+static void set_pace()
+{
+    const U32 FAST = 8, SLOW = 1000, AHEAD = 6;     // ms, ms, communications ticks
+    EEConnection *server = DAT_0091984c;
+    if (!together() || !server || !server->IsServer() || server->mTuningState > 1)
+        return;
+    server->mSlowCount = 0;
+    U32 interval = g_ended || server->mSent - server->mExecuted > AHEAD ? SLOW : FAST;
+    if (server->mSendInterval != interval)
+        ((NESynchronousServer *)server)->SetSendInterval(interval);
+}
+
+static bool random_is_due()
+{
+    static U32 last;
+    if (!g_randomEvery || g_ticks < 100 || g_ticks - last < g_randomEvery)
+        return false;
+    last = g_ticks;
+    return true;
+}
+
+static U32 random_messages(NEMessage **out, U32 room)
+{
+    static RandomOrder orders[16];
+    U32 made = random_orders(g_randomSeed, g_randomWithout, together(), orders, min(room, 16));
+    for (U32 i = 0; i < made; i++)
+        out[i] = NEMessage::ConvertMemoryToMessage(orders[i].bytes);
+    return made;
+}
+
 void EEPhysics::replay_take()
 {
     static NEMessage *due[1024];
     U32 count = 0, taken = 0, i;
     if (!on()) {
         FUN_005470b0();
+        return;
+    }
+    if (together()) {
+        DAT_0091943c = 0;
+        // one that came in between would keep the server's length
+        ((TSCriticalSection *)mQueueLock)->Enter();
+        set_lengths(this);
+        if (!mTicksLeft)
+            export_next(this);
+        FUN_005470b0();
+        ((TSCriticalSection *)mQueueLock)->Leave();
         return;
     }
     // An order to save waits for the server's pause between two communications
@@ -591,6 +750,11 @@ void EEPhysics::replay_take()
             continue;
         m->mForce = g_orders[g_next].force;
         due[count++] = m;
+    }
+    if (random_is_due()) {
+        U32 made = random_messages(due + count, 1024 - count);
+        while (made--)
+            due[count++]->mForce = true;
     }
     if (g_next < g_orderCount && g_orders[g_next].tick - g_ticks < ticks)
         ticks = g_orders[g_next].tick - g_ticks;
@@ -666,12 +830,18 @@ static void load_triggers()
         finish("triggers");
 }
 
+static void send_random();
+static void send_recorded();
+
 void EEPhysics::replay_tick()
 {
     if (!on() || !mRunning) {
         FUN_00546c63();
         return;
     }
+    set_pace();
+    if (g_ended)
+        return;
     U32 start = TMGetTime(), turns = 0;       // when taking the game's own orders, not too far ahead of them
     if (!g_begun)
         g_begun = start;
@@ -684,12 +854,23 @@ void EEPhysics::replay_tick()
         FUN_00546c63();
         if (mTickNumber != before) {
             g_ticks++;
+            next_dump();
             hash_tick(this);
             if (g_end && g_ticks >= g_end)
                 finish("ticks");
+            if (together() && !g_ended && random_is_due())
+                send_random();
+            if (g_people && g_ordersToo && !g_ended)
+                send_recorded();
+        } else if (together()) {
+            say("");            // for who watches; and the next tick comes over the network
+            Sleep(1);
         }
-        if (mOver)
+        if (mOver && !g_ended)
             finish("over");
+        set_pace();
+        if (g_ended)
+            return;
     } while (!g_live && mRunning && TMGetTime() - start < 100 && !(g_take && ++turns >= 20));
 }
 
@@ -757,15 +938,16 @@ class Slot {            // a player in the settings, 0x38 bytes
 public:
     void FUN_0052478b();        // the defaults
     U32 mType;                  // 0 computer, 1 this machine's, 3 open, 4 closed
-    U32 mUnknown04[6];
-    U32 mTeam;                  // +0x1c, from its use
+    U32 mUnknown04;
+    UWideString mName;          // +0x08
+    float mPing;
     U32 mIndex;                 // +0x20
     U32 mColor;                 // +0x24
-    U32 mUnknown28;
-    U32 mCivilization;          // +0x2c, from its use
+    U32 mTeam;
+    U32 mCivilization;          // +0x2c
     U32 mUnknown30;
     bool mLocal;                // +0x34
-    bool mUnknown35;
+    bool mReady;
     bool mUnknown36;
 };
 
@@ -783,7 +965,7 @@ public:
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual long SendAnywhere(NEMessage *, unsigned char);
+    virtual long SendAnywhere(NEMessage *, unsigned char);      // guaranteed
     virtual long ProcessLocalUserInput(NEMessage *, unsigned char);
     virtual void s7();
     virtual void s8();
@@ -807,11 +989,86 @@ extern UIManager *gUIManager;
 extern unsigned char DAT_00918eac[];    // the settings of the last game, from the registry
 extern U32 DAT_00918bf4;                // the settings' kind of game: 0 random map, 1 scenario, 2 saved, 4 a campaign's
 extern bool DAT_00918c24;
+extern UWideString DAT_00919308;        // the player's name, for games without WON's lobby
+extern unsigned char DAT_00918c20[];    // the settings' cheat codes
 extern bool DAT_00917998;
 extern U32 DAT_00919420;
 extern U32 DAT_008a55f0[16];            // colours by slot
 extern U32 DAT_00917968;
 unsigned char FUN_00522a36(const char *);
+
+// The recording's, by the host. To save or load, everybody has to be asked, and waited for
+static void send_recorded()
+{
+    const unsigned char LOAD_OR_SAVE = 0x64;
+    for (; g_next < g_orderCount && g_orders[g_next].tick <= g_ticks; g_next++) {
+        NEMessage *m = NEMessage::ConvertMemoryToMessage(g_orders[g_next].bytes);
+        if (m && m->mType == LOAD_OR_SAVE)
+            ((NESynchronousServer *)DAT_0091984c)->SendToAllAndWait(m, 15000, 12);
+        else if (m)
+            ((EEServer *)DAT_0091984c)->SendAnywhere(m, 0xff);
+    }
+}
+
+// This machine's player, as the interface sends his orders. Of a client's only ten a second pass, by the clock
+static void send_random()
+{
+    const U32 THROTTLED_INPUTS = 0xc8;          // NESynchronousClient's count
+    NEMessage *orders[16];
+    U32 made = random_messages(orders, 16);
+    for (U32 i = 0; i < made; i++) {
+        if (DAT_0091984c->IsClient())
+            *(U32 *)((char *)DAT_0091984c + THROTTLED_INPUTS) = 0;
+        ((EEServer *)DAT_0091984c)->SendAnywhere(orders[i], 0xff);
+    }
+}
+
+class EEAJoinOrHostAGame {
+public:
+    EEAJoinOrHostAGame *FUN_00402b1e(S32 kind, const UWideString &player, const UWideString &game);
+    void FUN_00402bb8();        // does it
+    U32 mUnknown00[14];
+};
+
+void FUN_0067e1d6();            // the lobby's: starts the game with who is there
+
+// This machine's name, as the host's list has it: P1 is the host
+static UWideString player_name(U32 place)
+{
+    char name[8];
+    wsprintfA(name, "P%lu", place + 1);
+    return UWideString(name);
+}
+
+static DWORD WINAPI start_when_all_are_there(void *)
+{
+    Settings *settings = (Settings *)DAT_0091881c;
+    for (U32 i = 0; i < g_people; Sleep(100))
+        while (i < g_people && settings->mSlots[i].mReady)
+            i++;
+    Sleep(500);
+    FUN_0067e1d6();
+    return 0;
+}
+
+// As the game's own lobby does it once all is agreed on: the host has the list
+// of players already, and who connects gets the place with his name.
+static void play_together()
+{
+    const S32 JOIN = 3, HOST = 4;
+    DAT_00919308 = player_name(g_people ? 0 : g_number);        // the world knows this machine's player by it
+    EEAJoinOrHostAGame *action = (EEAJoinOrHostAGame *)operator new(sizeof(EEAJoinOrHostAGame));
+    action->FUN_00402b1e(g_people ? HOST : JOIN, player_name(g_people ? 0 : g_number),
+                         UWideString(g_people ? "TerranDomain" : g_address));
+    action->FUN_00402bb8();
+    gUIManager->mUnknown13c = false;
+    if (!g_people)
+        return;
+    if (!DAT_0091984c || !((bool *)DAT_0091984c)[0x201])
+        finish("no server");
+    DAT_00918c20[0] = DAT_00918eac[0x404];      // cheat codes, which it has turned off
+    CloseHandle(CreateThread(NULL, 0, start_when_all_are_there, NULL, 0, NULL));
+}
 
 static void word(char *out, U32 size, const char *line)
 {
@@ -836,20 +1093,30 @@ unsigned char replay_start(const char *command)
     U32 kind = name[0] == 'r' ? 0 : name[0] == 'c' ? 4 : name[1] == 'c' ? 1 : 2;       // random, campaign, scenario, saved
     Settings *settings = (Settings *)DAT_0091881c;
     if (!kind) {
-        settings->FUN_00524b8f(DAT_00918eac);
-        U32 computers = 1;
+        if (together())             // these are what the game copies then
+            settings = (Settings *)DAT_00918eac;
+        else
+            settings->FUN_00524b8f(DAT_00918eac);
+        U32 computers = 1, people = max(g_people, 1);
         p = field("computers");
         if (p)
             computers = number(p, 10);
         for (U32 i = 0; i < 16; i++) {
             Slot &s = settings->mSlots[i];
-            s.mType = i == 0 ? 1 : i <= computers ? 0 : 4;
+            s.mType = i < people ? 1 : i < people + computers ? 0 : 4;
+            if (i < people && together())
+                s.mName = player_name(i);
             s.mIndex = i;
             s.mColor = DAT_008a55f0[i];
             s.mCivilization = 5;
             s.mLocal = i == 0;
-            s.mUnknown35 = 0;
+            s.mReady = 0;
             s.mUnknown36 = 1;
+        }
+        if (together()) {
+            play_together();
+            gUIManager->Push(gUIManager->GetFormByID(0xc));
+            return 1;
         }
     } else {
         settings->FUN_00524ed6();
