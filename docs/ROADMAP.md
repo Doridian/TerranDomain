@@ -66,7 +66,7 @@ the RTS engine, the game.
       two Direct3D 7 renderers (`src/dx7`, and `src/dx7tnl` for the one class
       that `dx7tnl` adds to it).
 - [x] `lle` (docs/ENGINE.md), its containers' members included.
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 97 % by size on 2026-12-27,
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 99 % by size on 2026-12-27,
       counting what the compiler makes for our variables (`config/ee/statics.tsv`), but not
       what nobody has to write (`config/ee/unwritten.tsv`) nor what is left out.
       - Done, or nearly: the rule tables, units with their goals, states,
@@ -79,8 +79,7 @@ the RTS engine, the game.
         loading, the builders of civilizations and campaigns, what goes
         between the players (`EEClient`, `EEServer`, `EEMessage`;
         docs/NETWORK.md).
-      - Being written: the rest of the scenario editor, small things in many
-        files.
+      - Being written: small things in many files.
       - Left out on purpose: WON's lobby (`EEWonNet`, `WONAPI`;
         `config/ee/leftout.tsv`). Its servers are gone, so nobody can run it,
         and a lobby of ours takes its place (phase 6). What it did, and what the
@@ -91,6 +90,9 @@ When all but that lobby is complete, the state gets a tag: the original's
 code, as it was, bugs included. Everything after it may change the game.
 
 ## Phase 4 and 5: the platform layer and the native port
+
+What is in the way, in which order it's built and what each step is tested
+with is in docs/PORT.md.
 
 SDL3, one modern renderer in place of the two DirectDraw ones, sound, and
 video, then the 64-bit build. Fixes for the original's bugs and limits

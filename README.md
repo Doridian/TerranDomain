@@ -9,12 +9,12 @@ multiplayer in place of the WON servers, and the old bugs fixed.
 None of the game's code or data is in this repository, and none ever will
 be: the port reads the player's own install.
 
-Status: decompiling. Most of the developers' code is written again in
-C++ (98 % by size, 2026-12-27): 97 % of the game itself, and all of its
-engine and plug-ins. That doesn't count the online lobby, which is left out
-on purpose, as its servers are gone. There is no native port yet, but the
-original game already plays with our code in the place of its own functions,
-under Wine on Linux. docs/ROADMAP.md has the plan.
+Status: decompiling, and nearly done. 99 % of the developers' code (by size,
+2026-12-27) is written again in C++: the game, its engine and its plug-ins.
+That doesn't count the online lobby, which is left out on purpose, as its
+servers are gone. There is no native port yet, but the original game already
+plays with our code in the place of its own functions, under Wine on Linux.
+docs/ROADMAP.md has the plan, and docs/PORT.md the way to the port.
 
 ## Playing it
 
