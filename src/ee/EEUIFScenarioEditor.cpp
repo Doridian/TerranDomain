@@ -17,6 +17,7 @@
 #include "../lle/UIComboBox.h"
 #include "../lle/UIHotKey.h"
 #include "../lle/UITextLabel.h"
+#include "Class_0052aa81.h"
 #include "EEAmbientSoundManager.h"
 #include "Class_005900bb.h"
 #include "EEAScroll.h"
@@ -62,6 +63,25 @@
 
 #include <algorithm>
 
+const EEEditorPage EEUIFScenarioEditor::DAT_008adfc0[kPageCount] = {
+    { kPageMap, 0, 8506, 0.0f, 50.0f, 32.0f, 50.0f, 1, false, false },
+    { kPageElevation, 1, 8507, 128.0f, 50.0f, 160.0f, 50.0f, 2, false, true },
+    { kPageTerrain, 2, 8508, 64.0f, 50.0f, 96.0f, 50.0f, 3, false, true },
+    { kPageUnits, 3, 8509, 0.0f, 82.0f, 32.0f, 82.0f, 6, false, false },
+    { kPageTriggers, 4, 8510, 192.0f, 50.0f, 224.0f, 50.0f, 14, false, false },
+    { kPagePlayers, 5, 7009, 64.0f, 82.0f, 96.0f, 82.0f, 4, true, false },
+    { kPageInstructions, 6, 8515, 128.0f, 82.0f, 160.0f, 82.0f, 7, true, false },
+};
+
+const EEEditorButton EEUIFScenarioEditor::DAT_008ae0a0[kButtonCount] = {
+    { kQuickLoadButton, 415, 567, 128, 114, 160, 114, 8512 },
+    { kQuickSaveButton, 450, 567, 0, 196, 32, 196, 8513 },
+    { kSaveButton, 485, 567, 64, 114, 96, 114, 7001 },
+    { kLoadButton, 520, 567, 0, 114, 32, 114, 7000 },
+    { kTestButton, 555, 567, 64, 196, 96, 196, 8514 },
+    { kExitButton, 590, 567, 128, 196, 160, 196, 8511 },
+};
+
 // Yellow (our name)
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
@@ -74,7 +94,7 @@ EEUIFScenarioEditor::EEUIFScenarioEditor(UIManager *manager) : UIForm(1000, 15, 
     UIEvent *event;
     U32 index;
 
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mMipLevelsToDrop = 0;
     description.mVolatility = 1;
     description.mFrameFormat = 0;
@@ -234,7 +254,7 @@ void EEUIFScenarioEditor::Close()
 {
     DAT_0091986c = false;
     EECameraControl &camera = EEWorld::DAT_00918300.mCamera;
-    camera.FUN_0051ee01(DAT_009193c4);
+    camera.FUN_0051ee01(DAT_00918ea8.mValues.mZoomStyle);
     camera.FUN_0051ee1d();
     mFullBackground->UnloadBackground();
     gGraphicsThread->FUN_005103c5();
@@ -372,7 +392,7 @@ void EEUIFScenarioEditor::FUN_0058e400()
     texture->SetStageMipMapBias(-1.0f, kAllStages);
     texture->SetStageTextureAddressingMode(2, kAllStages);
     mBackground = new GEBitmap;
-    mBackground->SetTexture(texture, DAT_00919428);
+    mBackground->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
     mBackgroundRectangle = GERectangle(0.0f, 438.0f, 799.0f, 599.0f);
     mFullBackground = new UIFullBackground("textures\\Scenfull", 4, 3, this, 800, 600);
 }
@@ -560,7 +580,7 @@ void EEUIFScenarioEditor::Open()
 {
     GETransformation orientation;
     GETextureDescription description;
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mMipLevelsToDrop = 0;
     description.mVolatility = 1;
     description.mFrameFormat = 0;
@@ -574,7 +594,7 @@ void EEUIFScenarioEditor::Open()
     EECameraControl &camera = EEWorld::DAT_00918300.mCamera;
     camera.FUN_0051ee01(kCameraKeepsOrientation);
     EEWorld::DAT_00918300.FUN_00530bcd();
-    DAT_008b0fa8 = false;
+    EEComplexUnit::DAT_008b0fa8 = false;
     orientation.SetOrientationYPR(0.785398185f, -0.610865235f, 0.0f);
     camera.FUN_0051eaf7(orientation, false);
     camera.FUN_0051ee1d();
@@ -851,4 +871,8 @@ S32 EEUIFScenarioEditor::UpdateKeyboard()
         }
     }
     return 0;
+}
+
+void EEUIFScenarioEditor::FUN_005248d4()
+{
 }

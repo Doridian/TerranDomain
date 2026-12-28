@@ -28,7 +28,7 @@
         ESVerify("C:\\sssi development\\Empire Earth\\Calamities\\EECalamityManager.cpp", line, #condition)
 
 template <>
-EECalamityManager *USingleton<EECalamityManager>::sInstance;
+EECalamityManager *USingleton<EECalamityManager>::sInstance = NULL;
 
 // Deletes what a list points to and empties it: how many there were
 static S32 FUN_004a92a4(std::vector<EECalamity *> &items)

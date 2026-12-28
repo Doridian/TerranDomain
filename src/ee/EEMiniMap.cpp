@@ -10,6 +10,7 @@
 #include "../lle/TSScheduler.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEColorTable.h"
 #include "EEComplexUnit.h"
 #include "EEDoppelganger.h"
@@ -30,6 +31,7 @@ const S32 kNoMark = 68;                 // EEUnitClass::mField_334 of what the s
 static const float sLowestCamera = 5.0f;
 static const float sLongestFront = 32.0f;
 
+EEMiniMap *DAT_009428a8;
 GEVector DAT_00913020(0.0f, 0.0f, 0.0f);
 static GEColor DAT_00913010(0.10274510f, 0.13254902f, 0.18823530f);    // the light everywhere
 
@@ -635,7 +637,7 @@ void FUN_00515921(const GEViewport &viewport, const GE2DPoint &screen, float z, 
     rear.SetX(front.GetX());
     rear.SetY(front.GetY());
     rear.SetZ(1.0f);
-    if (!DAT_00919461) {
+    if (!DAT_00918ea8.mValues.mUnknown5b5) {
         viewport.DenormalizePerspectivePoint(front, viewport.GetFrontClippingDistance(), start);
         viewport.DenormalizePerspectivePoint(rear, viewport.GetRearClippingDistance(), end);
     } else {

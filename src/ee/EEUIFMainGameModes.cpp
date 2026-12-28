@@ -1,5 +1,6 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 // What the main form's modes do with the mouse and the keyboard (EEUIFMainGame.h)
+#include "Class_0052aa81.h"
 #include "EEUIFMainGame.h"
 
 #include "../common/Spend.h"
@@ -299,7 +300,7 @@ S32 FUN_00658ee3(const GE2DPoint &mouse, EEUIFMainGame *form)
 
 S32 FUN_00658fc2(const GE2DPoint &mouse, EEUIFMainGame *form)
 {
-    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
+    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID);
     EEComplexUnit *selected = NULL;
     RTSTile *tile;
     S32 x;
@@ -338,7 +339,7 @@ S32 FUN_00658fc2(const GE2DPoint &mouse, EEUIFMainGame *form)
 
 S32 FUN_006591fc(const GE2DPoint &mouse, EEUIFMainGame *form)
 {
-    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
+    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID);
     EEComplexUnit *selected = NULL;
     RTSTile *tile;
     S32 x;
@@ -369,7 +370,7 @@ S32 FUN_006591fc(const GE2DPoint &mouse, EEUIFMainGame *form)
 
 S32 FUN_00659391(const GE2DPoint &mouse, EEUIFMainGame *form)
 {
-    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
+    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID);
     EEComplexUnit *selected = NULL;
 
     form->mUnknown5de = true;
@@ -406,7 +407,7 @@ S32 FUN_00659391(const GE2DPoint &mouse, EEUIFMainGame *form)
 S32 FUN_006594e7(const GE2DPoint &mouse, EEUIFMainGame *form)
 {
     EEComplexUnit *selected = NULL;
-    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
+    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID);
 
     form->mUnknown5de = true;
     if (!form->GetIsMouseCaptured()) {

@@ -99,15 +99,18 @@ static const float DAT_00835994 = 1600.0f;
 static const float DAT_00835998 = 35.0f;
 static const float DAT_0083599c = 1085.0f;
 
+RTSRenderObject *DAT_00943304;
+RTSRenderObject *DAT_00943308;
+RTSRenderObject *DAT_0094330c;
+RTSRenderObject *DAT_00943310;
+RTSRenderObject *DAT_00943314;
+RTSRenderObject *DAT_00943318;
 static S32 DAT_00943320;            // the size of the next
 static char *DAT_00943324;          // what the input method answers
 static U32 DAT_00943328;            // the last percent of loading that was posted
 static bool DAT_0094332c;           // the window is minimised: there is no sound
 static bool DAT_0094332d;           // Ctrl is down
 static bool DAT_0094332e;           // and Alt
-
-// functions of the interface that belong to other files
-void FUN_004f8b26();                                                    // deletes three of the effects' arrays
 
 EEUserInterface::EEUserInterface()
 {
@@ -148,7 +151,7 @@ void EEUserInterface::FUN_0065f21a(U32 rasterizer, U32 screen)
         Sleep(1);
     for (i = 0; i < DAT_00919794->GetScreenCount(); i++)
         DAT_00919794->GetScreen(i)->Release(DAT_009197a4);
-    FUN_004f8b26();
+    EEEffect::FUN_004f8b26();
     theResult = DAT_00919794->Deactivate();
     VERIFY(0xfb, theResult == keseOK);
     DAT_00919794 = GERasterizer::GetRasterizer(rasterizer);
@@ -242,17 +245,17 @@ void EEUserInterface::FUN_0065f4c6()
     }
     if (EEWorld::DAT_00918300.mEnvironment != NULL)
         EEWorld::DAT_00918300.mEnvironment->FUN_005248d4();
-    DAT_008b0fa8 = true;
+    EEComplexUnit::DAT_008b0fa8 = true;
     EEWorld::DAT_00918300.FUN_0052d9e8();
     EEWorld::DAT_00918300.mLock->WriteUnlock();
-    FUN_0065f314(DAT_009193fc, DAT_009193f8, true, true);
+    FUN_0065f314(DAT_00918ea8.mValues.mGameWindowWidth, DAT_00918ea8.mValues.mGameWindowHeight, true, true);
     gUIManager->SwapForm(gUIManager->mUnknown12c);
     EEWorld::DAT_00918300.mLock->WriteLock();
     DAT_009428a8->FUN_005150f2();
     DAT_009428a8->FUN_00515611();
     EEWorld::DAT_00918300.mLock->WriteUnlock();
     FUN_005351e8(view);
-    DAT_009174e0.FUN_0051ae6a(DAT_0091945d);
+    DAT_009174e0.FUN_0051ae6a(DAT_00918ea8.mValues.mAmbientSounds);
     DAT_009174e0.FUN_0051af3c();
     FUN_006622b2();
     gPhysicsThread->mThread->Post(kPhysicsStart, NULL, NULL, true);
@@ -261,7 +264,7 @@ void EEUserInterface::FUN_0065f4c6()
 
 void EEUserInterface::FUN_0065f6ad()
 {
-    if (DAT_00919464 == true)
+    if (DAT_00918ea8.mValues.mUseCandidateWindow == true)
         gUIManager->CloseIMECandidateWindow();
 }
 
@@ -296,7 +299,7 @@ void EEUserInterface::FUN_0065f6cd()
         gUIManager->FUN_0065c6a9(DAT_00919ae8, 1, 0, NULL, true);
     EEWorld::DAT_00918300.mOptions.mGameType = 1;
     EEWorld::DAT_00918300.mOptions.mMapType = UWideString(name);
-    EEWorld::DAT_00918300.FUN_005311f1(EEWorld::DAT_00918300.mUnknownb8c);
+    EEWorld::DAT_00918300.FUN_0053ba28(EEWorld::DAT_00918300.mUnknownb8c);
     gArtificialIntelligence->FUN_0042f30a();
     if (EEWorld::DAT_00918300.GetPlayer(0) != NULL) {
         EEWorld::DAT_00918300.GetPlayer(0)->FUN_00556d0d();
@@ -320,17 +323,17 @@ void EEUserInterface::FUN_0065f6cd()
     }
     if (EEWorld::DAT_00918300.mEnvironment != NULL)
         EEWorld::DAT_00918300.mEnvironment->FUN_005248d4();
-    DAT_008b0fa8 = true;
+    EEComplexUnit::DAT_008b0fa8 = true;
     EEWorld::DAT_00918300.FUN_0052d9e8();
     EEWorld::DAT_00918300.mLock->WriteUnlock();
-    FUN_0065f314(DAT_009193fc, DAT_009193f8, false, true);
+    FUN_0065f314(DAT_00918ea8.mValues.mGameWindowWidth, DAT_00918ea8.mValues.mGameWindowHeight, false, true);
     EEWorld::DAT_00918300.mLock->WriteLock();
     gUIManager->SwapForm(gUIManager->mUnknown12c);
     FUN_005351e8(view);
     DAT_009428a8->FUN_005150f2();
     DAT_009428a8->FUN_00515611();
     EEWorld::DAT_00918300.mLock->WriteUnlock();
-    DAT_009174e0.FUN_0051ae6a(DAT_0091945d);
+    DAT_009174e0.FUN_0051ae6a(DAT_00918ea8.mValues.mAmbientSounds);
     DAT_009174e0.FUN_0051af3c();
     FUN_006622b2();
     gPhysicsThread->mThread->Post(kPhysicsStart, NULL, NULL, true);
@@ -499,13 +502,13 @@ void EEUserInterface::FUN_0065ff88(FSFile *file)
         ((EEServer *)DAT_0091984c)->SetGameState(2);
         DAT_0091984c->SetNumHumanPlayers(1);
         DAT_0091984c->SetIsMultiplayerSession(false);
-        EEGameOptions::DAT_0091881c.mLock->WriteLock();
-        EEGameOptions::DAT_0091881c.FUN_00524ed6();
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+        EEWorld::DAT_00918300.mUnknown51c.FUN_00524ed6();
         // 1 a scenario, 2 a saved game
         U32 length = file->GetFile().GetLength();
-        EEGameOptions::DAT_0091881c.mGameType = file->GetFile().Find(DAT_00919718) < length ? 1 : 2;
-        EEGameOptions::DAT_0091881c.SetMapType(file->GetFile());
-        EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+        EEWorld::DAT_00918300.mUnknown51c.mGameType = file->GetFile().Find(DAT_00919718) < length ? 1 : 2;
+        EEWorld::DAT_00918300.mUnknown51c.SetMapType(file->GetFile());
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
         gDataPreLoadingThread->FUN_004cee7a(true, true);
         FUN_006622b2();
     } else {
@@ -564,7 +567,7 @@ S32 EEUserInterface::FUN_006603c4(const UString &)
     setlocale(LC_NUMERIC, "English");
     setlocale(LC_ALL, NULL);
     if (FUN_0065ff57() == keseOK) {
-        GESurface *surface = DAT_00919794->GetPrimarySurface(DAT_00919428);
+        GESurface *surface = DAT_00919794->GetPrimarySurface(DAT_00918ea8.mValues.mScreenID);
         gMousePointerThread->mThread->Post(kMousePointerSetSurface, surface, NULL, true);
         gMousePointerThread->mThread->Post(kMousePointerShow, NULL, NULL, true);
         gGraphicsThread->FUN_005104c8(false);
@@ -709,7 +712,7 @@ void EEUserInterface::FUN_006608d7()
 
 void EEUserInterface::FUN_006609f6(HWND window)
 {
-    if (DAT_00919464 == true) {
+    if (DAT_00918ea8.mValues.mUseCandidateWindow == true) {
         HIMC context = ImmGetContext(window);
         if (context != NULL) {
             S32 size = ImmGetCandidateList(context, 0, NULL, 0);
@@ -773,7 +776,7 @@ void EEUserInterface::FUN_00660c45(U32 message, void *first, void *second)
     switch (message) {
     case kInterfaceStartLoading: {
         FUN_00660819();
-        FUN_0065f314(DAT_009193fc, DAT_009193f8, true, true);
+        FUN_0065f314(DAT_00918ea8.mValues.mGameWindowWidth, DAT_00918ea8.mValues.mGameWindowHeight, true, true);
         UIForm *form = gUIManager->GetCurrentForm();
         if (form == gUIManager->GetFormByID(0x1a) || form == gUIManager->GetFormByID(0xd)
             || form == gUIManager->GetFormByID(0x13))
@@ -1002,7 +1005,7 @@ void EEUserInterface::FUN_00660c45(U32 message, void *first, void *second)
 
     case kInterfaceBackToGame:
         FUN_00660819();
-        FUN_0065f314(DAT_009193fc, DAT_009193f8, true, true);
+        FUN_0065f314(DAT_00918ea8.mValues.mGameWindowWidth, DAT_00918ea8.mValues.mGameWindowHeight, true, true);
         EEWorld::DAT_00918300.mLock->ReadLock();
         gUIManager->Pop();
         EEWorld::DAT_00918300.mLock->ReadUnlock();
@@ -1199,7 +1202,7 @@ void EEUserInterface::FUN_0066192f(EEAction *action)
 
 void EEUserInterface::FUN_00661946()
 {
-    if (DAT_00919464 == true) {
+    if (DAT_00918ea8.mValues.mUseCandidateWindow == true) {
         if (gUIManager->GetCandidateWindow() == NULL)
             gUIManager->CreateIMECandidateWindow(gFontArial14);
         gUIManager->OpenIMECandidateWindow();

@@ -29,6 +29,8 @@ private:
 ASSERT_SIZE(RasterizerWrapper, 0xc);
 
 // Names of ours, but for GEInitialize.
+HINSTANCE__ *GEScreen::sInstance;
+
 void DeleteWrappers();
 void GEShutdown(bool isNormal);
 

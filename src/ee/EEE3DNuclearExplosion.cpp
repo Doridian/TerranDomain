@@ -9,6 +9,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -54,7 +55,7 @@ S32 EEE3DNuclearExplosion::FUN_004f8512(List *lists)
         mDrawnStep = mStep;
         mStep = 0.0f;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -90,7 +91,7 @@ S32 EEE3DNuclearExplosion::Slot18()
     GETextureCoordinate coordinate;
     GE3DPoint location;
     GEModel *square = DAT_008d2668;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *inner = mGraphic->mModels[11];
     GEModel *outer = mGraphic->mModels[9];
     float size = mEffect->GetField_78();
@@ -143,9 +144,9 @@ S32 EEE3DNuclearExplosion::Slot18()
         outer->GetVertexArray(0)->SetTextureCoordinate(coordinate, i);
     }
     inner->PrepareTransforms();
-    DAT_00919794->Draw(inner, screen, 1.0f, DAT_00919461);
+    DAT_00919794->Draw(inner, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
     outer->PrepareTransforms();
-    DAT_00919794->Draw(outer, screen, 1.0f, DAT_00919461);
+    DAT_00919794->Draw(outer, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
 
     EERenderObject::FUN_0050496b();
     FUN_0050fb71(location, fog, left);
@@ -167,7 +168,7 @@ S32 EEE3DNuclearExplosion::Slot18()
     square->GetMaterial(0)->SetTexture(mGraphic->mTextures[0], screen);
     square->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(square, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);

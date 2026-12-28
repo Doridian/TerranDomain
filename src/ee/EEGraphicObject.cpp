@@ -7,6 +7,7 @@
 #include "../lle/GEModelManager.h"
 #include "../lle/GETexture.h"
 #include "../lle/GETextureManager.h"
+#include "Class_0052aa81.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
 #include "EEOrbital.h"
@@ -526,7 +527,7 @@ S32 EEGraphicObject::FUN_004d29bc()
     otherDescription.mMipLevelsToDrop = 0;
     otherDescription.mIs3DRenderable = false;
     otherDescription.mIsTransparencyEnabled = false;
-    otherDescription.mPixelDepth = DAT_00919434;
+    otherDescription.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     otherDescription.mVolatility = 1;
     otherDescription.mFrameFormat = 0;
     otherDescription.mHasAlpha = true;
@@ -534,7 +535,7 @@ S32 EEGraphicObject::FUN_004d29bc()
     description.mMipLevelsToDrop = 0;
     description.mIs3DRenderable = false;
     description.mIsTransparencyEnabled = false;
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mVolatility = 1;
     description.mFrameFormat = 0;
     description.mHasAlpha = mField_2b0;
@@ -600,7 +601,7 @@ S32 EEGraphicObject::FUN_004d29bc()
                 result = 9;
         }
         description.mCreateMIPMaps = mField_2c8;
-        description.mMipLevelsToDrop = mField_2c0 + DAT_00919414;
+        description.mMipLevelsToDrop = mField_2c0 + DAT_00918ea8.mValues.mMIPLevelsToDrop;
         if (description.mMipLevelsToDrop >= mField_2c4)
             description.mMipLevelsToDrop = mField_2c4;
         otherDescription.mMipLevelsToDrop = 0;
@@ -669,7 +670,7 @@ void EEGraphicObject::FUN_004d2ed8(const UString &file, GETexture *&texture, con
             texture->SetStageMagFilterMode(kFilterLinear, kAllStages);
             texture->SetStageMipMapBias(mField_2bc, kAllStages);
             texture->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
-            if (DAT_00919459)
+            if (DAT_00918ea8.mValues.mTrilinearFilter)
                 texture->SetStageMipFilterMode(kFilterBest, kAllStages);
             else
                 texture->SetStageMipFilterMode(kFilterLinear, kAllStages);

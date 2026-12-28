@@ -17,7 +17,6 @@
 #include "RTSTile.h"
 #include "../common/Spend.h"
 
-extern EEInfluenceTable *DAT_00918e20;          // EEWorld's
 
 // the kinds that are water, for ships
 #define IS_WATER(kind) (kind == 2 || (kind > 6 && kind <= 11))
@@ -37,7 +36,7 @@ EEAIGPGModiferUseInfluenceCostsBase::EEAIGPGModiferUseInfluenceCostsBase(S32 pla
 
 U32 EEAIGPGModiferUseInfluenceCostsBase::FUN_0041404d(EEAIAStarGraphNode *from, EEAIPathSubSector *to, bool isAll)
 {
-    EEInfluenceTable *influence = DAT_00918e20;
+    EEInfluenceTable *influence = EEWorld::DAT_00918300.mInfluence;
     U2DPoint<S32> region(to->mCenter.GetX() / influence->mTilesPerRegion, to->mCenter.GetY() / influence->mTilesPerRegion);
     return 1 + (isAll ? influence->FUN_004a05e4(mPlayer, region, true) : influence->FUN_00414bcb(mEnemy, region));
 }
@@ -49,7 +48,7 @@ EEAIGPModifierEnemyAvoidance::EEAIGPModifierEnemyAvoidance(U32 player) : EEAIGPG
 S32 EEAIGPModifierEnemyAvoidance::FUN_00414b89(EEAIAStarGraphNode *from, EEAIPathSubSector *to)
 {
     S32 cost;
-    EEInfluenceTable *influence = DAT_00918e20;
+    EEInfluenceTable *influence = EEWorld::DAT_00918300.mInfluence;
     U2DRectangle<S32> regions;
     SPEND(30, to->mNeighbours.size());
     U2DPoint<S32> region(to->mCenter.GetX() / influence->mTilesPerRegion, to->mCenter.GetY() / influence->mTilesPerRegion);

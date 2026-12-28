@@ -5,10 +5,10 @@
 #include "ChokePoints.h"
 #include "EEAIContinentManager.h"
 #include "EEInfluenceTable.h"
+#include "EEWorld.h"
 
 #include <algorithm>
 
-extern EEInfluenceTable *DAT_00918e20;
 
 EEAIAStarChokePointGoal::EEAIAStarChokePointGoal()
     : mWidth(0), mHeight(0), mCount(0), mNumber(1)
@@ -47,7 +47,7 @@ void EEAIAStarChokePointGoal::FUN_00414f0c()
     chokePoint->mNumber = mNumber;
     chokePoint->mType = kAreaChokePoint;
     chokePoint->FUN_00411242(mTiles);
-    chokePoint->FUN_004112a0(DAT_00918e20);
+    chokePoint->FUN_004112a0(EEWorld::DAT_00918300.mInfluence);
     std::sort(mOwners.begin(), mOwners.end());
     std::vector<U32>::iterator last = std::unique(mOwners.begin(), mOwners.end());
     if (last != mOwners.end())

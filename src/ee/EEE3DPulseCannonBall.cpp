@@ -10,6 +10,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -106,7 +107,7 @@ S32 EEE3DPulseCannonBall::FUN_004f8512(List *lists)
         mDrawnOtherSize = mOtherSize;
         mTransformation.GetPosition(mDrawnLocation);
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -121,10 +122,10 @@ S32 EEE3DPulseCannonBall::Slot30()
 
 S32 EEE3DPulseCannonBall::Slot18()
 {
-    SPEND(12, EEGraphicEffect::DAT_008d1d40.size());
+    SPEND(13, EEGraphicEffect::DAT_008d1d40.size());
     GETransformation transformation = mTransformation;
     GETransformation otherTransformation = transformation;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = mGraphic->mModel;
     GEModel *other = mGraphic->mModels[1];
     GEMaterial *material = model->GetMaterial(0);
@@ -152,14 +153,14 @@ S32 EEE3DPulseCannonBall::Slot18()
     model->SetGraphicsScale(size * mDrawnSize);
     DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
     model->PrepareTransforms();
-    DAT_00919794->Draw(model, screen, 1.0f, DAT_00919461);
+    DAT_00919794->Draw(model, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
     otherTransformation.SetPosition(mDrawnLocation);
     other->SetGraphicsPostModelTransform(otherTransformation);
     other->SetGraphicsScale(size * mDrawnOtherSize);
     otherMaterial->SetTexture(mGraphic->mTextures[0], screen);
     other->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(other, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);

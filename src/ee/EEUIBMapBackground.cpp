@@ -9,6 +9,7 @@
 #include "../lle/GEScreen.h"
 #include "../lle/GESurface.h"
 #include "../lle/GETextureManager.h"
+#include "Class_0052aa81.h"
 #include "EEUIManager.h"
 #include "EmpireEarth.h"
 #include "SavedGames.h"
@@ -102,7 +103,7 @@ S32 EEUIBMapBackground::LoadBackground()
             pieceDescription.mHeight = kPieceSize;
             SetNumberColumnsAndRows(columns, rows);
             textureDescription.mIs3DRenderable = pieceDescription.mIs3DRenderable;
-            textureDescription.mPixelDepth = DAT_009193f4;
+            textureDescription.mPixelDepth = DAT_00918ea8.mValues.mGameBitDepth;
             textureDescription.mVolatility = pieceDescription.mVolatility;
             textureDescription.mIsTransparencyEnabled = pieceDescription.mIsTransparencyEnabled;
             mTextureDescription = textureDescription;

@@ -5,6 +5,7 @@
 #include "../lle/SESMInstanceNode.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/TSLocks.h"
+#include "Class_0052aa81.h"
 #include "EEGraphicObject.h"
 #include "EEPlayer.h"
 #include "EERenderObject.h"
@@ -125,7 +126,7 @@ void FUN_0053c193(const GE3DPoint &location, GE3DPoint &result, float &depth)
     float distance;
 
     DAT_008d2768.GetCameraInverse().Apply(location, inCamera);
-    if (!DAT_00919461)
+    if (!DAT_00918ea8.mValues.mUnknown5b5)
         DAT_008d2768.NormalizePerspectiveCameraPoint(inCamera, onScreen, distance);
     else
         DAT_008d2768.NormalizeOrthographicCameraPoint(inCamera, onScreen, distance);

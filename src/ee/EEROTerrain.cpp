@@ -1,4 +1,5 @@
 #define GERECTANGLE_ASSIGN_IMPORTED
+#include "Class_0052aa81.h"
 #include "Class_005900bb.h"
 #include "EEROTerrain.h"
 
@@ -60,7 +61,7 @@ void EEROTerrain::FUN_00506fb9()
 
     FUN_0050130d();
     FUN_00509219();
-    if (DAT_00919453)
+    if (DAT_00918ea8.mValues.mDisplayClouds)
         FUN_00508a49();
     FUN_00503a7f();
     map->GetTerrainMesh().UpdateFogOfWar(EEWorld::DAT_00918300.GetOwnPlayer()->mUnknown465 || DAT_0091986c);
@@ -127,14 +128,14 @@ void EEROTerrain::FUN_00507029()
         DAT_00912c60->GetVertexArray(0)->SetOpacity(0.0f, i);
     for (i = 4; i < 8; i++)
         DAT_00912c60->GetVertexArray(0)->SetOpacity(1.0f, i);
-    description.mMipLevelsToDrop = DAT_00919414;
+    description.mMipLevelsToDrop = DAT_00918ea8.mValues.mMIPLevelsToDrop;
     description.mPixelDepth = 32;
     description.mHasAlpha = true;
     description.mCreateMIPMaps = true;
     description.mIs3DRenderable = false;
     description.mIsTransparencyEnabled = false;
     description.mVolatility = 1;
-    description.mPixelDepth = DAT_00919794->GetScreen(DAT_00919428)->Get32BitTextureSupport() ? 32 : 16;
+    description.mPixelDepth = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->Get32BitTextureSupport() ? 32 : 16;
     {
         UString name("textures\\fx_cloudtexture");
 
@@ -148,11 +149,11 @@ void EEROTerrain::FUN_00507029()
     sCloudTexture->SetStageMagFilterMode(kFilterLinear, kAllStages);
     sCloudTexture->SetStageMipMapBias(0.0f, kAllStages);
     sCloudTexture->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
-    if (DAT_00919459)
+    if (DAT_00918ea8.mValues.mTrilinearFilter)
         sCloudTexture->SetStageMipFilterMode(kFilterBest, kAllStages);
     else
         sCloudTexture->SetStageMipFilterMode(kFilterPoint, kAllStages);
-    DAT_00912c60->SetTexture(sCloudTexture, DAT_00919428);
+    DAT_00912c60->SetTexture(sCloudTexture, DAT_00918ea8.mValues.mScreenID);
 }
 
 void EEROTerrain::FUN_0050750a()
@@ -317,7 +318,7 @@ void EEROTerrain::FUN_0050750a()
     DAT_00912910[3][14] = GEColor(0.0f, 0.0f, 0.0f);
     DAT_00912910[3][15] = GEColor(0.0f, 0.0f, 0.0f);
     DAT_00912910[3][16] = GEColor(0.008f, 0.031f, 0.125f);
-    if (DAT_00919453)
+    if (DAT_00918ea8.mValues.mDisplayClouds)
         FUN_00507029();
     description.mPixelDepth = 16;
     description.mHasAlpha = false;
@@ -373,9 +374,9 @@ void EEROTerrain::FUN_00508390()
     U2DRectangle<S32> area;
     EEEffect::List::iterator list;
     std::deque<EEEffect *>::iterator effect;
-    float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(DAT_00919428);
+    float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(DAT_00918ea8.mValues.mScreenID);
     S32 lineCount = DAT_009128b0.size();
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 alphaTesting = DAT_00919794->GetAlphaTesting(screen);
 
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
@@ -386,7 +387,7 @@ void EEROTerrain::FUN_00508390()
     DAT_00919794->SetCulling(kCullNone);
     FUN_00504881();
     FUN_005047b2();
-    DAT_00919794->Draw(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), screen, DAT_00919461);
+    DAT_00919794->Draw(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), screen, DAT_00918ea8.mValues.mUnknown5b5);
 
     // the sky, at the far end of the z-buffer
     DAT_00919794->SetFog(0, screen);
@@ -399,8 +400,8 @@ void EEROTerrain::FUN_00508390()
     DAT_008d2768.SetRearClippingDistance(kSkyRearDistance);
     DAT_008d2768.SetDepthRange(1.0f, 1.0f);
     DAT_00919794->SetViewport(DAT_008d2768, screen);
-    DAT_00919794->DrawSky(DAT_00912c5c, screen, 1.0f, DAT_00919461);
-    if (DAT_00919453) {
+    DAT_00919794->DrawSky(DAT_00912c5c, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
+    if (DAT_00918ea8.mValues.mDisplayClouds) {
         DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
         FUN_00504915();
         DAT_00919794->DrawSky(DAT_00912c60, screen, 1.0f, false);
@@ -410,8 +411,8 @@ void EEROTerrain::FUN_00508390()
     DAT_00919794->SetViewport(DAT_008d2768, screen);
     DAT_00919794->SetCulling(kCullCounterclockwise);
 
-    DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, DAT_00919428);
-    DAT_00919794->SetZBuffer(0, DAT_00919428);
+    DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, DAT_00918ea8.mValues.mScreenID);
+    DAT_00919794->SetZBuffer(0, DAT_00918ea8.mValues.mScreenID);
     if (gUIManager->mUnknown130 != NULL) {
         Class_005900bb *&edited = gUIManager->mUnknown130->mBrush;
 
@@ -421,8 +422,8 @@ void EEROTerrain::FUN_00508390()
             area.SetTop(UMFloor(rectangle.GetTop()));
             area.SetRight(UMFloor(rectangle.GetRight()));
             area.SetBottom(UMFloor(rectangle.GetBottom()));
-            DAT_00919794->DrawTerrainHighlight(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), area, DAT_00919428,
-                                               DAT_00919461, DAT_00912c48, kHighlightOpacity);
+            DAT_00919794->DrawTerrainHighlight(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), area, DAT_00918ea8.mValues.mScreenID,
+                                               DAT_00918ea8.mValues.mUnknown5b5, DAT_00912c48, kHighlightOpacity);
         }
     }
     if (EEWorld::DAT_00918300.GetMap()->GetHighlights().size() > 0) {
@@ -432,7 +433,7 @@ void EEROTerrain::FUN_00508390()
 
             if (highlight.mOpacity != 0.0f)
                 DAT_00919794->DrawTerrainHighlight(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), highlight.mArea,
-                                                   DAT_00919428, DAT_00919461, highlight.mColor, highlight.mOpacity);
+                                                   DAT_00918ea8.mValues.mScreenID, DAT_00918ea8.mValues.mUnknown5b5, highlight.mColor, highlight.mOpacity);
             else
                 EEWorld::DAT_00918300.GetMap()->GetHighlights().erase(
                     EEWorld::DAT_00918300.GetMap()->GetHighlights().begin() + i);
@@ -447,10 +448,10 @@ void EEROTerrain::FUN_00508390()
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
     DAT_00919794->SetZCompare(kCompareLess, screen);
     if (mGridSize >= 1)
-        DAT_00919794->DrawTerrainGrid(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), screen, DAT_00919461);
+        DAT_00919794->DrawTerrainGrid(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), screen, DAT_00918ea8.mValues.mUnknown5b5);
     if (DAT_00912900.size() > 0)
         DAT_00919794->DrawGridLines(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), DAT_00912900, gAreaEffectTexture,
-                                    DAT_008d2b90, screen, DAT_00919461);
+                                    DAT_008d2b90, screen, DAT_00918ea8.mValues.mUnknown5b5);
     for (S32 line = 0; line < lineCount; line++)
         DAT_00919794->Draw3DLine(DAT_009128b0[line].mPoints, DAT_009128b0[line].mTexture, DAT_009128b0[line].mWidth, screen, false);
     DAT_00919794->SetZCompare(kCompareLessEqual, screen);
@@ -464,7 +465,7 @@ void EEROTerrain::FUN_00508390()
     DAT_008d2768.SetDepthRange(0.0f, 1.0f);
     DAT_00919794->SetViewport(DAT_008d2768, screen);
     DAT_00919794->SetAlphaTesting(alphaTesting, screen);
-    DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, DAT_00919428);
+    DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, DAT_00918ea8.mValues.mScreenID);
 }
 
 void EEROTerrain::FUN_0050dc3a()

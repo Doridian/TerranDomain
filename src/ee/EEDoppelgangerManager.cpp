@@ -3,6 +3,7 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "EEComplexUnit.h"
+#include "EEGameState.h"
 #include "EEMap.h"
 #include "EEMiniMap.h"
 #include "EEPlayer.h"
@@ -73,7 +74,7 @@ EEDoppelganger *EEDoppelgangerManager::FUN_0040dff9(U32 major, U32 minor, FSFile
         if (file->Read(isComplex) == keseOK) {
             result = FUN_0040e842(isComplex);
             result->Load(major, minor, file);
-            DAT_00917a38.push_back(result);
+            DAT_00917588.mUnknown4b0.push_back(result);
         }
     }
     return result;

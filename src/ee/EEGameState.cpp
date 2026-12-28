@@ -280,12 +280,12 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
         }
         if (options.mRevealMap)
             mUnknown501 = true;
-        EEGameOptions::DAT_0091881c.mLock->WriteLock();
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
         if (options.mGameType == kGameTypeEditor) {
-            EEGameOptions::DAT_0091881c.mGameType = kGameTypeScenario;
-            EEGameOptions::DAT_0091881c.SetMapType(UString("ScenDefault") + DAT_00919718);
+            EEWorld::DAT_00918300.mUnknown51c.mGameType = kGameTypeScenario;
+            EEWorld::DAT_00918300.mUnknown51c.SetMapType(UString("ScenDefault") + DAT_00919718);
         }
-        EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
     } else {
         S32 result;
 

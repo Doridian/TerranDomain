@@ -28,6 +28,7 @@ inline size_t _tcsclen(const char *text) { return _mbslen(TD_BYTES(text)); }
 inline size_t _tcsnbcnt(const char *text, size_t count) { return _mbsnbcnt(TD_BYTES(text), count); }
 inline size_t _tcsnccnt(const char *text, size_t bytes) { return _mbsnccnt(TD_BYTES(text), bytes); }
 inline unsigned int _tcsnextc(const char *text) { return _mbsnextc(TD_BYTES(text)); }
+inline char *_tcsdec(const char *text, const char *at) { return (char *)_mbsdec(TD_BYTES(text), TD_BYTES(at)); }
 inline char *_tcsinc(const char *text) { return (char *)_mbsinc(TD_BYTES(text)); }
 inline char *_tcsninc(const char *text, size_t count) { return (char *)_mbsninc(TD_BYTES(text), count); }
 inline char *_tcslwr(char *text) { return (char *)_mbslwr((unsigned char *)text); }

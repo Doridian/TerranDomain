@@ -21,6 +21,7 @@
 #include "EEUIManager.h"
 #include "EEUISCIFormManager.h"
 #include "EEUserInterface.h"
+#include "EEWorld.h"
 #include "EmpireEarth.h"
 
 // The forms, the introduction's controls and backgrounds, and the texts (our names)
@@ -335,24 +336,24 @@ S32 EEUIESIEStart::ProcessEvent(UIForm *, UIEntity *)
             gUserInterfaceThread->FUN_00661cb8(file);
             manager->mIsLoadedDirectly = false;
         } else if (!manager->mIsInGame) {
-            EEGameOptions::DAT_0091881c.mLock->WriteLock();
-            EEGameOptions::DAT_0091881c.FUN_00524ed6();
+            EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+            EEWorld::DAT_00918300.mUnknown51c.FUN_00524ed6();
             if (manager->mIsCampaign) {
                 EECampaignFormManager *campaign = EECampaignFormManager::FUN_00675bb3();
 
-                EEGameOptions::DAT_0091881c.mGameType = 4;
-                EEGameOptions::DAT_0091881c.mDifficultyLevel = campaign->mDifficultyLevel;
-                EEGameOptions::DAT_0091881c.mField_380 = campaign->mCampaignName;
-                EEGameOptions::DAT_0091881c.mField_3fc = campaign->mChecksum;
-                EEGameOptions::DAT_0091881c.mField_394 = campaign->mScenarioName;
-                EEGameOptions::DAT_0091881c.mField_3bc = campaign->mRequiredCivilization;
+                EEWorld::DAT_00918300.mUnknown51c.mGameType = 4;
+                EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel = campaign->mDifficultyLevel;
+                EEWorld::DAT_00918300.mUnknown51c.mField_380 = campaign->mCampaignName;
+                EEWorld::DAT_00918300.mUnknown51c.mField_3fc = campaign->mChecksum;
+                EEWorld::DAT_00918300.mUnknown51c.mField_394 = campaign->mScenarioName;
+                EEWorld::DAT_00918300.mUnknown51c.mField_3bc = campaign->mRequiredCivilization;
             } else {
-                EEGameOptions::DAT_0091881c.mGameType = 1;
-                DAT_00919384 = file.GetFile().GetIndexedSubstring(0, file.GetFile().GetLength() - 5);
+                EEWorld::DAT_00918300.mUnknown51c.mGameType = 1;
+                DAT_00918ea8.mValues.mLastScenarioFile = file.GetFile().GetIndexedSubstring(0, file.GetFile().GetLength() - 5);
             }
-            EEGameOptions::DAT_0091881c.SetMapType(file.GetFile());
-            EEGameOptions::DAT_0091881c.mField_408 = false;
-            EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+            EEWorld::DAT_00918300.mUnknown51c.SetMapType(file.GetFile());
+            EEWorld::DAT_00918300.mUnknown51c.mField_408 = false;
+            EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
             delete DAT_0091984c;
             DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
             ((EEServer *)DAT_0091984c)->StartThreads();

@@ -112,6 +112,7 @@ inline GE2DPoint TileToPoint(const U2DPoint<S32> &tile)
 }
 
 // the players that have loaded, of those EEMLoadMainScreenResponse waits for
+bool EEMessage::DAT_008cfa04;
 static unsigned char DAT_008cfa05;
 static UWideString DAT_008cf9f0;                // nothing uses it
 
@@ -2289,26 +2290,26 @@ EEMFullGameOptions::EEMFullGameOptions(const EEGameOptions &options) : EEMessage
 
 void EEMFullGameOptions::Execute()
 {
-    EEGameOptions::DAT_0091881c.mLock->WriteLock();
-    EEGameOptions::DAT_0091881c.mGameType = mGameType;
-    EEGameOptions::DAT_0091881c.mMapType = mMapType;
-    EEGameOptions::DAT_0091881c.mMapSize = mMapSize;
-    EEGameOptions::DAT_0091881c.mStartingResources = mStartingResources;
-    EEGameOptions::DAT_0091881c.mStartingEpoch = mStartingEpoch;
-    EEGameOptions::DAT_0091881c.mEndingEpoch = mEndingEpoch;
-    EEGameOptions::DAT_0091881c.mGameUnitLimit = mGameUnitLimit;
-    EEGameOptions::DAT_0091881c.mWondersForVictory = mWondersForVictory;
-    EEGameOptions::DAT_0091881c.mGameVariant = mGameVariant;
-    EEGameOptions::DAT_0091881c.mDifficultyLevel = mDifficultyLevel;
-    EEGameOptions::DAT_0091881c.mGameSpeed = mGameSpeed;
-    EEGameOptions::DAT_0091881c.mRecordGame = mRecordGame;
-    EEGameOptions::DAT_0091881c.mAllowCustomCivs = mAllowCustomCivs;
-    EEGameOptions::DAT_0091881c.mRevealMap = mRevealMap;
-    EEGameOptions::DAT_0091881c.mLockTeams = mLockTeams;
-    EEGameOptions::DAT_0091881c.mLockSpeed = mLockSpeed;
-    EEGameOptions::DAT_0091881c.mCheatCodes = mCheatCodes;
-    EEGameOptions::DAT_0091881c.mVictoryAllowed = mVictoryAllowed;
-    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+    EEWorld::DAT_00918300.mUnknown51c.mGameType = mGameType;
+    EEWorld::DAT_00918300.mUnknown51c.mMapType = mMapType;
+    EEWorld::DAT_00918300.mUnknown51c.mMapSize = mMapSize;
+    EEWorld::DAT_00918300.mUnknown51c.mStartingResources = mStartingResources;
+    EEWorld::DAT_00918300.mUnknown51c.mStartingEpoch = mStartingEpoch;
+    EEWorld::DAT_00918300.mUnknown51c.mEndingEpoch = mEndingEpoch;
+    EEWorld::DAT_00918300.mUnknown51c.mGameUnitLimit = mGameUnitLimit;
+    EEWorld::DAT_00918300.mUnknown51c.mWondersForVictory = mWondersForVictory;
+    EEWorld::DAT_00918300.mUnknown51c.mGameVariant = mGameVariant;
+    EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel = mDifficultyLevel;
+    EEWorld::DAT_00918300.mUnknown51c.mGameSpeed = mGameSpeed;
+    EEWorld::DAT_00918300.mUnknown51c.mRecordGame = mRecordGame;
+    EEWorld::DAT_00918300.mUnknown51c.mAllowCustomCivs = mAllowCustomCivs;
+    EEWorld::DAT_00918300.mUnknown51c.mRevealMap = mRevealMap;
+    EEWorld::DAT_00918300.mUnknown51c.mLockTeams = mLockTeams;
+    EEWorld::DAT_00918300.mUnknown51c.mLockSpeed = mLockSpeed;
+    EEWorld::DAT_00918300.mUnknown51c.mCheatCodes = mCheatCodes;
+    EEWorld::DAT_00918300.mUnknown51c.mVictoryAllowed = mVictoryAllowed;
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
     gUserInterfaceThread->FUN_00662004();
 }
 
@@ -2392,64 +2393,64 @@ bool EEMFullGameOptions::IsResponse(NEMessage *message)
 
 void EEMGameOptions::Execute()
 {
-    EEGameOptions::DAT_0091881c.mLock->WriteLock();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
     switch (mOption) {
     case kGameOptionGameType:
-        EEGameOptions::DAT_0091881c.mGameType = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mGameType = mValue;
         break;
     case kGameOptionMapSize:
-        EEGameOptions::DAT_0091881c.mMapSize = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mMapSize = mValue;
         break;
     case kGameOptionMapType:
-        EEGameOptions::DAT_0091881c.mMapType = mText;
+        EEWorld::DAT_00918300.mUnknown51c.mMapType = mText;
         break;
     case kGameOptionStartingResources:
-        EEGameOptions::DAT_0091881c.mStartingResources = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mStartingResources = mValue;
         break;
     case kGameOptionStartingEpoch:
-        EEGameOptions::DAT_0091881c.mStartingEpoch = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mStartingEpoch = mValue;
         break;
     case kGameOptionEndingEpoch:
-        EEGameOptions::DAT_0091881c.mEndingEpoch = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mEndingEpoch = mValue;
         break;
     case kGameOptionGameUnitLimit:
-        EEGameOptions::DAT_0091881c.mGameUnitLimit = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mGameUnitLimit = mValue;
         break;
     case kGameOptionWondersForVictory:
-        EEGameOptions::DAT_0091881c.mWondersForVictory = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mWondersForVictory = mValue;
         break;
     case kGameOptionGameVariant:
-        EEGameOptions::DAT_0091881c.mGameVariant = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mGameVariant = mValue;
         break;
     case kGameOptionDifficultyLevel:
-        EEGameOptions::DAT_0091881c.mDifficultyLevel = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel = mValue;
         break;
     case kGameOptionGameSpeed:
-        EEGameOptions::DAT_0091881c.mGameSpeed = mValue;
+        EEWorld::DAT_00918300.mUnknown51c.mGameSpeed = mValue;
         break;
     case kGameOptionRecordGame:
-        EEGameOptions::DAT_0091881c.mRecordGame = mValue > 0;
+        EEWorld::DAT_00918300.mUnknown51c.mRecordGame = mValue > 0;
         break;
     case kGameOptionAllowCustomCivs:
-        EEGameOptions::DAT_0091881c.mAllowCustomCivs = mValue > 0;
+        EEWorld::DAT_00918300.mUnknown51c.mAllowCustomCivs = mValue > 0;
         break;
     case kGameOptionRevealMap:
-        EEGameOptions::DAT_0091881c.mRevealMap = mValue > 0;
+        EEWorld::DAT_00918300.mUnknown51c.mRevealMap = mValue > 0;
         break;
     case kGameOptionLockTeams:
-        EEGameOptions::DAT_0091881c.mLockTeams = mValue > 0;
+        EEWorld::DAT_00918300.mUnknown51c.mLockTeams = mValue > 0;
         break;
     case kGameOptionLockSpeed:
-        EEGameOptions::DAT_0091881c.mLockSpeed = mValue > 0;
+        EEWorld::DAT_00918300.mUnknown51c.mLockSpeed = mValue > 0;
         break;
     case kGameOptionCheatCodes:
-        EEGameOptions::DAT_0091881c.mCheatCodes = mValue > 0;
+        EEWorld::DAT_00918300.mUnknown51c.mCheatCodes = mValue > 0;
         break;
     case kGameOptionVictoryAllowed:
-        EEGameOptions::DAT_0091881c.mVictoryAllowed = mValue > 0;
+        EEWorld::DAT_00918300.mUnknown51c.mVictoryAllowed = mValue > 0;
         break;
     }
-    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
     gUserInterfaceThread->FUN_00662004();
 }
 
@@ -4278,8 +4279,8 @@ void EEMPayTribute::Execute()
 void EEMPlayerInformation::Execute()
 {
     EEPlayerOptions options;
-    EEGameOptions::DAT_0091881c.mLock->WriteLock();
-    options = EEGameOptions::DAT_0091881c.mPlayers[mPlayer];
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+    options = EEWorld::DAT_00918300.mUnknown51c.mPlayers[mPlayer];
     switch (mOption) {
     case kPlayerOptionType:
         options.mType = mValue;
@@ -4300,8 +4301,8 @@ void EEMPlayerInformation::Execute()
         options.mIsReady = mValue > 0;
         break;
     }
-    EEGameOptions::DAT_0091881c.mPlayers[mPlayer] = options;
-    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    EEWorld::DAT_00918300.mUnknown51c.mPlayers[mPlayer] = options;
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
     gUserInterfaceThread->FUN_00661fe9(mPlayer, mOption);
 }
 
@@ -6420,9 +6421,9 @@ void EEMStartLoading::Execute()
 {
     FSFileSpec unusedFile;
     UString unusedName;
-    EEGameOptions::DAT_0091881c.mLock->ReadLock();
-    EEGameOptions::DAT_0091881c.FUN_00525521();
-    EEGameOptions::DAT_0091881c.mLock->ReadUnlock();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->ReadLock();
+    EEWorld::DAT_00918300.mUnknown51c.FUN_00525521();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->ReadUnlock();
     gPhysicsThread->mRandom.SetSeed(mSeed);
     gUserInterfaceThread->mSeed = mSeed;
     DAT_0091984c->SetNumHumanPlayers(mNumHumanPlayers);
@@ -6857,11 +6858,11 @@ bool EEMUnselectAllUnits::IsResponse(NEMessage *message)
 void EEMUpdatePingStat::Execute()
 {
     EEPlayerOptions options;
-    EEGameOptions::DAT_0091881c.mLock->WriteLock();
-    options = EEGameOptions::DAT_0091881c.mPlayers[mPlayer];
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+    options = EEWorld::DAT_00918300.mUnknown51c.mPlayers[mPlayer];
     options.mPing = mPing;
-    EEGameOptions::DAT_0091881c.mPlayers[mPlayer] = options;
-    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    EEWorld::DAT_00918300.mUnknown51c.mPlayers[mPlayer] = options;
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
     gUserInterfaceThread->FUN_00661fe9(mPlayer, kPlayerOptionPing);
 }
 

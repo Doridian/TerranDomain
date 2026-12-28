@@ -9,6 +9,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UIControlsTable.h"
 #include "../lle/UIForm.h"
+#include "Class_0052aa81.h"
 #include "EEButtonObject.h"
 #include "EEComplexUnit.h"
 #include "EEMessages.h"
@@ -143,7 +144,7 @@ S32 EEUICUnitIconBar::DrawPolygons()
 
         mPicture->SetTexture(mDrawnButtons[i]->GetTexture(), GetScreenIndex());
 
-        U32 textureScreen = DAT_00919428;
+        U32 textureScreen = DAT_00918ea8.mValues.mScreenID;
 
         mDrawnButtons[i]->FUN_004cff8b(mPicture, &picturePlace, textureScreen);
         mPicture->SetLocation(pictureLocation);

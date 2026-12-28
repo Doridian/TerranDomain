@@ -405,7 +405,7 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
                 upgrade->mAreaEffect = FUN_005b9e98(unitClass->GetAreaEffect(), upgrade->GetAreaEffect(), effect);
                 break;
             case kAttributeHitPoints: {
-                float share = EEGameVariant::Get(DAT_009187f8)->FUN_0040f834(upgrade->mUnitClass->GetIndex()) + 1.0f;
+                float share = EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->FUN_0040f834(upgrade->mUnitClass->GetIndex()) + 1.0f;
                 U32 old = upgrade->GetHitPoints();
                 S32 hitPoints = FUN_005b9ee6((S32)(share * unitClass->GetHitPoints()), old, effect);
 

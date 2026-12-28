@@ -10,6 +10,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -115,7 +116,7 @@ S32 EEE3DTracers::FUN_004f8512(List *lists)
         mDrawnProgress = mProgress;
         mTransformation.GetPosition(mDrawnLocation);
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -134,7 +135,7 @@ S32 EEE3DTracers::Slot18()
     GETransformation transformation(mTransformation);
     GEModel *model = mGraphic->mModel;
     GEMaterial *material = model->GetMaterial(0);
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     float size = mEffect->GetField_7c();
     bool isColored = mEffect->mField_dc;
     float left;
@@ -171,7 +172,7 @@ S32 EEE3DTracers::Slot18()
     }
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);
@@ -230,7 +231,7 @@ S32 EEE3DShells::Slot14()
     GETransformation transformation(mTransformation);
     GEModel *model = mGraphic->mModel;
     GEMaterial *material = model->GetMaterial(0);
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     float size = mEffect->GetField_7c();
 
     if (mEffect->mGraphic != NULL)
@@ -248,7 +249,7 @@ S32 EEE3DShells::Slot14()
     model->SetOpacity(mDrawnProgress >= 0.5f ? (1.0f - mDrawnProgress) * 2.0f : 1.0f);
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     model->SetOpacity(1.0f);

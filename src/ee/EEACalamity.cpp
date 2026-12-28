@@ -1,6 +1,7 @@
 #include "EEACalamity.h"
 
 #include "../lle/GETransformation.h"
+#include "../lle/NESynchronousCommunications.h"
 #include "EECalamityClass.h"
 #include "EEComplexUnit.h"
 #include "EEMessages.h"
@@ -84,4 +85,12 @@ S32 EEACalamity::FUN_00401c47(const GE2DPoint &mouse)
 void EEACalamity::FUN_004aef89(U32 unitID)
 {
     mUnitID = unitID;
+}
+
+void EEACalamity::FUN_0040164c()
+{
+    if (mMessage != NULL) {
+        DAT_0091984c->ProcessLocalUserInput(mMessage, kNESlotAll);
+        mMessage = NULL;
+    }
 }

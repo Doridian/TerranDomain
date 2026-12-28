@@ -76,7 +76,7 @@ public:
     Entry *mEntries;                            // 2a0
     U32 mSize;                                  // 2a4
     U32 mCount;                                 // 2a8
-    U32 mTransparency;                          // 2ac  DAT_00919448 of the frame
+    U32 mTransparency;                          // 2ac  DAT_00918ea8.mValues.mUnknown59c of the frame
     bool mIsOrthographic;                       // 2b0
 
     static EEUnitPicker DAT_009125d8;

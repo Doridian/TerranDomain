@@ -9,6 +9,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -78,7 +79,7 @@ S32 EEE3DTimeWarp::FUN_004f8512(List *lists)
         mDrawnLocation.SetY(mTransformation.GetY());
         mDrawnLocation.SetZ(mTransformation.GetZ());
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithTerrain][texture].push_back(this);
     }
@@ -119,7 +120,7 @@ S32 EEE3DTimeWarp::Slot10()
 {
     GETransformation transformation(mTransformation);
     GEColor ambient(1.0f, 1.0f, 1.0f);
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = mGraphic->mModel;
     float size = mEffect->GetField_7c();
     float left;
@@ -150,7 +151,7 @@ S32 EEE3DTimeWarp::Slot10()
     model->SetGraphicsScale(size);
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetAmbientColor(ambient, screen);

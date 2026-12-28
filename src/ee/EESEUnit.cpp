@@ -18,6 +18,7 @@
 #include "../lle/UIManager.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
+#include "Class_0052aa81.h"
 #include "Class_00594c3f.h"
 #include "EEComplexUnit.h"
 #include "EEGhostUnit.h"
@@ -92,6 +93,8 @@ struct UnitTypePicture {
     U32 mHelp;                          // the text's number
 };
 
+U32 EESEUnit::DAT_00919e68;
+
 static UnitTypePicture DAT_008add50[6] = {
     { 0, 0.0f, 146.0f, 37.0f, 146.0f, 8501 },
     { 1, 74.0f, 146.0f, 111.0f, 146.0f, 8505 },
@@ -105,7 +108,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
     : mIsPlacing(false)
 {
     GETextureDescription description;
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mMipLevelsToDrop = 0;
     description.mVolatility = 1;
     description.mFrameFormat = 0;
@@ -317,7 +320,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
     texture->SetStageMipMapBias(-1.0f, kAllStages);
     texture->SetStageTextureAddressingMode(2, kAllStages);
     mListBackground = new GEBitmap;
-    mListBackground->SetTexture(texture, DAT_00919428);
+    mListBackground->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
 
     mUnitUnderMouse = -1;
     mIsPlacingWall = false;

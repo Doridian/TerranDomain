@@ -14,6 +14,7 @@
 #include "../lle/URandom.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UWideString.h"
+#include "Class_0052aa81.h"
 #include "DbFileNames.h"
 #include "DbWeaponToHit.h"
 #include "EEAnimal.h"
@@ -3761,7 +3762,7 @@ void EEUnitClass::FUN_00625904(EEComplexUnit *unit)
         U32 tick = gPhysicsThread->mUnknownb4;
         // each third tick while it's in sight, else each 21st
         if (unit->GetUnitID() % 3 == tick % 3
-            && (unit->GetUnitID() % 21 == tick % 21 || unit->IsVisible(DAT_00919470, DAT_00919461))) {
+            && (unit->GetUnitID() % 21 == tick % 21 || unit->IsVisible(DAT_00919470, DAT_00918ea8.mValues.mUnknown5b5))) {
             U32 sample = gSoundManager->GetSampleID(node);
             EESoundObject *sound = unit->FUN_006178fb()->GetSound(unit->mAnimation);
             if (sound == NULL || sample != sound->GetSound()) {

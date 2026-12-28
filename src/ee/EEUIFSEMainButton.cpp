@@ -4,6 +4,7 @@
 #include "../lle/GERectangle.h"
 #include "../lle/GETexture.h"
 #include "../lle/UWideString.h"
+#include "Class_0052aa81.h"
 #include "EERenderObject.h"
 #include "EEUIFScenarioEditor.h"
 #include "EEUserInterface.h"
@@ -22,7 +23,7 @@ EEUIFSEMainButton::EEUIFSEMainButton(U32 id, unsigned char entityGroup, GETextur
 
     mUncheckedBitmap = new GEBitmap;
     mPage = page;
-    mUncheckedBitmap->SetTexture(texture, DAT_00919428);
+    mUncheckedBitmap->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
     leftTop.SetU(picture.GetX() / texture->GetWidth());
     leftTop.SetV(picture.GetY() / texture->GetHeight());
     rightBottom.SetU((32.0f + picture.GetX()) / texture->GetWidth());
@@ -35,7 +36,7 @@ EEUIFSEMainButton::EEUIFSEMainButton(U32 id, unsigned char entityGroup, GETextur
     mUncheckedBitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
     mUncheckedBitmap->SetScale(32.0f / texture->GetWidth(), theValue / texture->GetHeight());
     mPressedBitmap = new GEBitmap;
-    mPressedBitmap->SetTexture(texture, DAT_00919428);
+    mPressedBitmap->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
     leftTop.SetU(pressedPicture.GetX() / texture->GetWidth());
     leftTop.SetV(pressedPicture.GetY() / texture->GetHeight());
     rightBottom.SetU((pressedPicture.GetX() + 32.0f) / texture->GetWidth());

@@ -5,6 +5,7 @@
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/UFloat.h"
+#include "Class_0052aa81.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
 #include "EEPhysics.h"
@@ -41,7 +42,7 @@ S32 EEE2DExhaustTrail::FUN_004f8512(List *lists)
         for (U32 i = 0; i < count; i++)
             mPictures[i].mDrawnFrame = mPictures[i].mFrame;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithUnits][texture].push_back(this);
     }
@@ -72,7 +73,7 @@ S32 EEE2DExhaustTrail::Slot14()
     float scale = ((float)frame - firstFrame) / frameCount * size * 6.0f;
     scale += size;
     S32 result = keseOK;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 count = mPictures.size();
 
     if (mEffect->mGraphic != NULL)
@@ -95,7 +96,7 @@ S32 EEE2DExhaustTrail::Slot14()
         model->SetGraphicsPostModelTransform(transformation);
         model->SetGraphicsScale(scale);
         model->PrepareTransforms();
-        isOrthographic = DAT_00919461;
+        isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
     }
     return result;

@@ -49,6 +49,5 @@ public:
 ASSERT_SIZE(EEDoppelgangerManager, 0x74);
 
 extern EEDoppelgangerManager DAT_00913b60;
-extern std::vector<FSRestorable *> DAT_00917a38;        // what was loaded and has to find its pointers
 
 #endif

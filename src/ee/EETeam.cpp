@@ -63,3 +63,7 @@ U32 EETeam::FUN_0052be5d()
 {
     return mVictoryCondition->FUN_0052c5cf();
 }
+
+void EETeam::GetChecksum(ESChecksum &) const
+{
+}

@@ -10,6 +10,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -78,7 +79,7 @@ S32 EEE3DShield::FUN_004f8512(List *lists)
         mDrawnLocation.SetY(mTransformation.GetY());
         mDrawnLocation.SetZ(mTransformation.GetZ());
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithUnits][texture].push_back(this);
     }
@@ -105,15 +106,15 @@ S32 EEE3DShield::Slot30()
 
 S32 EEE3DShield::Slot14()
 {
+    SPEND(11, EEGraphicEffect::DAT_008d1d40.size());
     float row;
-    SPEND(10, EEGraphicEffect::DAT_008d1d40.size());
     std::vector<float> rows;
     GETransformation transformation;
     GETextureCoordinate coordinate;
     GEModel *model = mGraphic->mModel;
     float size = mEffect->GetField_7c();
     GERasterizer *rasterizer = DAT_00919794;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     if (mEffect->mGraphic != NULL)
         rasterizer->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
@@ -148,13 +149,13 @@ S32 EEE3DShield::Slot14()
     if (mDrawnAge >= 0.9f) {
         model->SetOpacity((1.0f - mDrawnAge) * 10.0f);
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
     } else {
         model->SetOpacity(mDrawnOpacity);
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
     }

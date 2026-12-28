@@ -14,13 +14,13 @@ class UString;
 class LLE_API GE2DPoint {
 public:
     GE2DPoint() { mX = 0.0f; mY = 0.0f; }
-#ifdef GE2DPOINT_XY_IMPORTED
+#if defined(GE2DPOINT_XY_IMPORTED) && !defined(PORT)
     GE2DPoint(float x, float y);                        // as below, for this one
 #else
     GE2DPoint(float x, float y) { mX = x; mY = y; }
 #endif
     GE2DPoint(S32 x, S32 y) { mX = (float)x; mY = (float)y; }
-#ifdef GE2DPOINT_COPY_IMPORTED
+#if defined(GE2DPOINT_COPY_IMPORTED) && !defined(PORT)
     // some of the game's files call lle's: they define this before they include it
     GE2DPoint(const GE2DPoint &other);
 #else

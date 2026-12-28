@@ -1,5 +1,6 @@
 // EEUIManager: makes the forms of the game, and the events that the interface's database names by a number
 #include "EEUIManager.h"
+#include "EEGameState.h"
 #include "EEUserInterface.h"
 #include "Class_0052aa81.h"
 #include "EECBUIListBox.h"
@@ -72,7 +73,7 @@ static UIEvent *FUN_0065bdb8(UIForm *form, U32 id);
 static UIEvent *FUN_0065c5ee(UIForm *, U32 id);
 
 EEUIManager::EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 screen, const UString &)
-    : UIManager(rasterizer, gSoundManager, numberOfSurfaces, DAT_00919434, gResource, screen)
+    : UIManager(rasterizer, gSoundManager, numberOfSurfaces, DAT_00918ea8.mValues.mTextureBitDepth, gResource, screen)
 {
     UIEvent *event;
 
@@ -98,7 +99,7 @@ EEUIManager::EEUIManager(GERasterizer *rasterizer, U32 numberOfSurfaces, U32 scr
     mUnknown13c = false;
     mUnknown130 = NULL;
     mUnknown13d = false;
-    SetMusicVolume(!DAT_0091945f ? 0.0f : DAT_009193b4);
+    SetMusicVolume(!DAT_00918ea8.mValues.mMusicEnabled ? 0.0f : DAT_00918ea8.mValues.mMusicVolume);
     mUnknown138 = 0;
     event = new EEUIESLEActivateForm;
     GetFormByID(3)->SetFormActivateEvent(event);
@@ -1079,17 +1080,17 @@ void EEUIManager::FUN_0065c75d()
     EEPlayerOptions own;
     EEPlayerOptions computer;
 
-    EEGameOptions::DAT_0091881c.mLock->WriteLock();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
     mUnknown13c = true;
-    DAT_00917998 = false;
+    DAT_00917588.mOptions.mField_408 = false;
     delete DAT_0091984c;
     DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
     ((EEServer *)DAT_0091984c)->StartThreads();
     ((EEServer *)DAT_0091984c)->mNumStartLoadingResponses = 0;
-    EEGameOptions::DAT_0091881c.mMapSize = 1;
-    EEGameOptions::DAT_0091881c.mGameType = 3;
-    EEGameOptions::DAT_0091881c.mStartingEpoch = 0;
-    EEGameOptions::DAT_0091881c.mGameVariant = 0;
+    EEWorld::DAT_00918300.mUnknown51c.mMapSize = 1;
+    EEWorld::DAT_00918300.mUnknown51c.mGameType = 3;
+    EEWorld::DAT_00918300.mUnknown51c.mStartingEpoch = 0;
+    EEWorld::DAT_00918300.mUnknown51c.mGameVariant = 0;
     gResource->GetString(kStringEditorPlayer, ownName);
     own.mColor = 0;
     own.mField_34 = true;
@@ -1098,14 +1099,14 @@ void EEUIManager::FUN_0065c75d()
     own.mIsReady = true;
     own.mType = kPlayerTypeHuman;
     own.mCivilization = DAT_00917bb0.GetField_10(kWorldEditorCivilization);
-    EEGameOptions::DAT_0091881c.mPlayers[0] = own;
+    EEWorld::DAT_00918300.mUnknown51c.mPlayers[0] = own;
     SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
     gResource->GetString(kStringEditorComputer, name);
     computer.mField_34 = false;
     computer.mName = name;
     computer.mType = kPlayerTypeComputer;
     computer.mIsReady = true;
-    EEPlayerOptions *player = &EEGameOptions::DAT_0091881c.mPlayers[1];
+    EEPlayerOptions *player = &EEWorld::DAT_00918300.mUnknown51c.mPlayers[1];
     for (U32 i = 1; i < kNumPlayerOptions; i++, player++) {
         computer.mPlayer = i;
         computer.mColor = i;
@@ -1115,7 +1116,7 @@ void EEUIManager::FUN_0065c75d()
     ((EEServer *)DAT_0091984c)->StopPing();
     ((EEServer *)DAT_0091984c)->mLoadingState = 1;
     DAT_0091984c->ProcessLocalUserInput(new EEMStartLoading(1, TMGetTime()), kNESlotAll);
-    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
 }
 
 S32 EEUIManager::UpdateKeyboard()
@@ -1176,4 +1177,8 @@ S32 EEUIECancel::ProcessEvent(UIForm *, UIEntity *)
 bool FUN_00651420()
 {
     return false;
+}
+
+void EEUIManager::FUN_005248d4()
+{
 }

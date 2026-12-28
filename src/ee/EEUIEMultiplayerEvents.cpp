@@ -55,7 +55,10 @@ const S32 kStringTypeKey = 0x7719;
 const S32 kStringTypeAccount = 0x7c79;
 const S32 kRootLocalMachine = 2;                // of the registry, for WON's library
 
-extern const char *DAT_008bad60;                // where the registry has the CD keys
+// where the registry has the CD keys: WON's library has it in the original, which isn't in our sources
+const char *DAT_008bad60 = "SOFTWARE\\Sierra\\CDKeys";
+
+UString DAT_008cf538("");
 
 static const char *DAT_008a0590 = "EmpireEarth";
 static bool DAT_008cf548;                       // the lobby is to be asked for a newer game, once there is a key

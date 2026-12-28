@@ -3,6 +3,7 @@
 
 #include "../lle/SESoundManager.h"
 #include "../lle/URandom.h"
+#include "Class_0052aa81.h"
 #include "DbFamily.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
@@ -291,7 +292,7 @@ void EEUCBasicPriest::FUN_00604e69(EEComplexUnit *unit)
 
 void EEUCBasicPriest::FUN_00606844(EEComplexUnit *unit)
 {
-    if (mField_25c != NULL && unit->mHitPoints != 0 && (U32)mField_25c->mField_e4 <= DAT_0091941c)
+    if (mField_25c != NULL && unit->mHitPoints != 0 && (U32)mField_25c->mField_e4 <= DAT_00918ea8.mValues.mEffectDetail)
         FUN_00624d47(unit);
 }
 

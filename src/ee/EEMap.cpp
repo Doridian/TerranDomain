@@ -8,6 +8,7 @@
 #include "../lle/GETextureSet.h"
 #include "../lle/GEViewport.h"
 #include "../lle/TMTimer.h"
+#include "Class_0052aa81.h"
 #include "EECliffTerrainTable.h"
 #include "EEComplexUnit.h"
 #include "EEMiniMap.h"
@@ -259,7 +260,7 @@ RTSTile *EEMap::FUN_00511f4d(const GE2DPoint &screen, S32 &x, S32 &y)
     GE3DLine line;
     GE3DPoint point;
     FUN_00512075(screen, line);
-    if (DAT_00919461) {
+    if (DAT_00918ea8.mValues.mUnknown5b5) {
         if (!line.SolveForZ(0.0f, at, point))
             point = line.GetStart();
         mTerrainMesh.GetClosestTile(point, x, y);
@@ -294,7 +295,7 @@ void EEMap::FUN_00512075(const GE2DPoint &screen, GE3DLine &line)
     rear.SetX(front.GetX());
     rear.SetY(front.GetY());
     rear.SetZ(1.0f);
-    if (!DAT_00919461) {
+    if (!DAT_00918ea8.mValues.mUnknown5b5) {
         DAT_00919470.DenormalizePerspectivePoint(front, DAT_00919470.GetFrontClippingDistance(), start);
         DAT_00919470.DenormalizePerspectivePoint(rear, DAT_00919470.GetRearClippingDistance(), end);
     } else {

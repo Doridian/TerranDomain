@@ -5,6 +5,7 @@
 #include "../lle/GERectangle.h"
 #include "../lle/GEViewport.h"
 #include "../lle/UFloat.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEMap.h"
 #include "EEMiniMap.h"
@@ -40,6 +41,7 @@ const float EECameraControl::DAT_0082c700 = -20.5f;
 const float EECameraControl::DAT_0082c704 = 35.0f;
 const float EECameraControl::DAT_0082c708 = -42.0f;
 const float EECameraControl::DAT_0082c70c = 58.0f;
+extern const float DAT_0082c730 = -10000.0f;
 
 float EECameraControl::DAT_0091328c = DAT_0082c6dc * 30.0f;
 float EECameraControl::DAT_00913288 = DAT_0082c6dc * -5.0f;
@@ -134,7 +136,7 @@ void EECameraControl::FUN_0051ce31()
 
     float farthest;
 
-    if (!DAT_00919461) {
+    if (!DAT_00918ea8.mValues.mUnknown5b5) {
         farthest = FUN_0051d04a(middle, DAT_0082c6ec, DAT_0082c6f8);
         float distance = FUN_0051d04a(top, DAT_0082c6ec, DAT_0082c6f8);
         if (distance > farthest)
@@ -159,7 +161,7 @@ void EECameraControl::FUN_0051ce31()
         if (DAT_0091986c)
             nearest = DAT_0082c6f4;
         DAT_00919470.SetFrontClippingDistance(nearest);
-        if (mMode == kCameraClose || DAT_0091986c || DAT_00919452)
+        if (mMode == kCameraClose || DAT_0091986c || DAT_00918ea8.mValues.mUnknown5a6)
             farthest = DAT_0082c70c;
         else
             farthest = DAT_0082c704;
@@ -495,7 +497,7 @@ void EECameraControl::FUN_0051ddd7(EEUnit *unit, GE3DPoint at, bool staysAtUnit,
         float part = zoom;
         if (part < 0.0f)
             part = 0.0f;
-        float farthest = mMode == kCameraClose || DAT_0091986c || DAT_00919452 ? DAT_0082c708 : DAT_0082c700;
+        float farthest = mMode == kCameraClose || DAT_0091986c || DAT_00918ea8.mValues.mUnknown5a6 ? DAT_0082c708 : DAT_0082c700;
         float nearest = mMode == kCameraClose || DAT_0091986c ? DAT_0082c6e8 : DAT_0082c6e4;
         part = (farthest - nearest) * part + nearest;
         waypoint.mOffset.SetY(part);
@@ -819,7 +821,7 @@ void EECameraControl::FUN_0051ec85(const GE3DPoint &where, bool isAtOnce, bool i
     FUN_0051ee45();
     U32 x = UMFloorUnsigned(place.GetX());
     U32 y = UMFloorUnsigned(place.GetY());
-    if (!DAT_00919461 && isOnGround) {
+    if (!DAT_00918ea8.mValues.mUnknown5b5 && isOnGround) {
         if (mesh.GetIsValidTile(x, y)) {
             place.SetZ(mesh.GetMeshZ(place.GetX(), place.GetY()) + least);
             if (place.GetZ() < 0.0f && !DAT_0091986c)
@@ -911,7 +913,7 @@ void EECameraControl::FUN_0051ee75(float seconds)
         mIsAtOnce = false;
     }
 
-    if (!DAT_00919461)
+    if (!DAT_00918ea8.mValues.mUnknown5b5)
         FUN_0051d2f2(mCamera, mProgress);
     else {
         point.SetX(0.0f);

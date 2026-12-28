@@ -8,6 +8,7 @@
 #include "../lle/GESurface.h"
 #include "../lle/GETexture.h"
 #include "../lle/GETextureManager.h"
+#include "Class_0052aa81.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
 #include "EmpireEarth.h"
@@ -107,7 +108,7 @@ S32 EEButtonObject::FUN_004cfe6b()
     GETextureDescription description;
     S32 result = keseOK;
 
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mMipLevelsToDrop = 0;
     description.mVolatility = 1;
     description.mFrameFormat = 0;
@@ -115,7 +116,7 @@ S32 EEButtonObject::FUN_004cfe6b()
     description.mIsTransparencyEnabled = false;
     description.mHasAlpha = true;
     description.mCreateMIPMaps = false;
-    if (DAT_00919794->GetPrimarySurface(DAT_00919428)->GetWidth() > 800)
+    if (DAT_00919794->GetPrimarySurface(DAT_00918ea8.mValues.mScreenID)->GetWidth() > 800)
         description.mMipLevelsToDrop = 0;
     else
         description.mMipLevelsToDrop = 1;
@@ -234,9 +235,9 @@ S32 EEButtonObject::FUN_004d036e()
     S32 result = keseOK;
 
     DAT_008cfa48.Enter();
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mCreateMIPMaps = false;
-    if (DAT_00919794->GetPrimarySurface(DAT_00919428)->GetWidth() > 800)
+    if (DAT_00919794->GetPrimarySurface(DAT_00918ea8.mValues.mScreenID)->GetWidth() > 800)
         description.mMipLevelsToDrop = 0;
     else
         description.mMipLevelsToDrop = 0;

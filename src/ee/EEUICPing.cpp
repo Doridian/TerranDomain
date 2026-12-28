@@ -2,6 +2,7 @@
 #include "EEUICPing.h"
 
 #include "../lle/GERasterizer.h"
+#include "Class_0052aa81.h"
 #include "EmpireEarth.h"
 
 // (our names)
@@ -37,7 +38,7 @@ S32 EEUICPing::DrawPolygons()
         if (i > mShown)
             break;
 
-        U32 screen = DAT_00919428;
+        U32 screen = DAT_00918ea8.mValues.mScreenID;
 
         result = GetRasterizer()->Draw(&mPieces[i], screen);
     }

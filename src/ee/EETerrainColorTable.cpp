@@ -8,6 +8,7 @@
 #include "../lle/GEScreen.h"
 #include "../lle/GESurface.h"
 #include "../lle/GETextureManager.h"
+#include "Class_0052aa81.h"
 #include "EmpireEarth.h"
 
 #define SOURCE "C:\\sssi development\\Empire Earth\\Database\\EETerrainColorTable.cpp"
@@ -38,7 +39,7 @@ S32 EETerrainColorTable::Create()
     description.mMipLevelCount = 0;
     description.mIs3DRenderable = false;
     description.mIsTransparencyEnabled = false;
-    theResult = DAT_00919794->GetScreen(DAT_00919428)->CreateSurface(description, &surface);
+    theResult = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->CreateSurface(description, &surface);
     ES_VERIFY_AT(SOURCE, 76, theResult == keseOK);
 
     name = UString("textures\\ColorPalette.tga");

@@ -4,11 +4,11 @@
 
 #include "EEAIContinentManager.h"
 #include "EEInfluenceTable.h"
+#include "EEWorld.h"
 #include "RTSTile.h"
 
 #include "../lle/UMath.h"
 
-extern EEInfluenceTable *DAT_00918e20;
 
 EEAIAStarHillGoal::EEAIAStarHillGoal()
     : mCount(0), mNumber(1), mContinent(0)
@@ -47,7 +47,7 @@ void EEAIAStarHillGoal::FUN_0041adf8()
     hill->mContinent = mContinent;
     hill->mType = kAreaHill;
     hill->FUN_00411242(mTiles);
-    hill->FUN_004112a0(DAT_00918e20);
+    hill->FUN_004112a0(EEWorld::DAT_00918300.mInfluence);
     mStorage->mBounds = hill->mHull.GetBounds();
     mCount = 0;
     mTiles.clear();

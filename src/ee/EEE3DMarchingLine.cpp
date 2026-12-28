@@ -8,6 +8,7 @@
 #include "../lle/GERasterizer.h"
 #include "../lle/GEVector.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
 #include "EEMap.h"
@@ -67,7 +68,7 @@ S32 EEE3DMarchingLine::FUN_004f8512(List *lists)
             mDrawnTo = mTo;
         EEWorld::DAT_00918300.mUnknown1c.GetPosition(mCamera);
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithTerrain][texture].push_back(this);
     }
@@ -184,7 +185,7 @@ S32 EEE3DMarchingLine::Slot10()
 {
     SPEND(1, EEGraphicEffect::DAT_008d1d40.size());
     GELine line;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GE2DPoint start;
     GE2DPoint end;
 

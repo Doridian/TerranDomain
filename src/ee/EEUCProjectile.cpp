@@ -4,6 +4,7 @@
 #include "../lle/GETransformation.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -253,9 +254,9 @@ S32 EEUCProjectile::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
 void EEUCProjectile::FUN_00606844(EEComplexUnit *unit)
 {
     if (unit->mHitPoints > 0) {
-        if (mField_258 != NULL && unit->mVelocity != 0.0f && (U32)mField_258->mField_e4 <= DAT_0091941c)
+        if (mField_258 != NULL && unit->mVelocity != 0.0f && (U32)mField_258->mField_e4 <= DAT_00918ea8.mValues.mEffectDetail)
             FUN_00624ced(unit);
-        if (mField_25c != NULL && (U32)mField_25c->mField_e4 <= DAT_0091941c)
+        if (mField_25c != NULL && (U32)mField_25c->mField_e4 <= DAT_00918ea8.mValues.mEffectDetail)
             FUN_00624d47(unit);
     }
 }

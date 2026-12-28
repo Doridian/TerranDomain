@@ -27,6 +27,8 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
+bool DAT_00941444;
+
 enum {
     kUnitDock = 36,
     kUnitGranary = 52,

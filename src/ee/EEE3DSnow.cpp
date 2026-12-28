@@ -11,6 +11,7 @@
 #include "../lle/GEVertexArray.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -90,7 +91,7 @@ S32 EEE3DSnow::FUN_004f8512(List *lists)
             mDrawnFlakes.push_back(flake);
         }
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -158,7 +159,7 @@ void EEE3DSnow::FUN_004f1aff()
         mModel->GetMaterial(0)->SetVertexStartingIndex(0);
         mModel->GetMaterial(0)->SetVertexRangeLength(4);
         mModel->GetMaterial(0)->SetOpacity(0.8f);
-        mModel->GetMaterial(0)->SetTexture(texture, DAT_00919428);
+        mModel->GetMaterial(0)->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
         mModel->ComputeModelNormals();
         mModel->ComputeBoundingVolumes();
     }
@@ -167,7 +168,7 @@ void EEE3DSnow::FUN_004f1aff()
 S32 EEE3DSnow::Slot18()
 {
     GETransformation transformation;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     S32 result = keseOK;
 
     if (mEffect->mGraphic != NULL)
@@ -193,7 +194,7 @@ S32 EEE3DSnow::Slot18()
         mModel->SetGraphicsPostModelTransform(transformation);
         mModel->PrepareTransforms();
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(mModel, screen, 1.0f, isOrthographic);
     }

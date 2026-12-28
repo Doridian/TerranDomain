@@ -15,6 +15,7 @@
 #include "../lle/TSScheduler.h"
 #include "../lle/UResourceFile.h"
 #include "../lle/UShutdown.h"
+#include "Class_0052aa81.h"
 #include "EEAIContinentManager.h"
 #include "EEWonNet.h"
 #include "EEAmbientSoundManager.h"
@@ -781,7 +782,7 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     mUnknownd8.FUN_0055e261();
     state->ReadLock();
     gUserInterfaceThread->FUN_006620a1(0.5f);
-    mOptions = EEGameOptions::DAT_00917590;
+    mOptions = DAT_00917588.mOptions;
     EEComplexUnit::DAT_008b0fa8 = false;
     gUserInterfaceThread->mSeed = state->mSeed;
     FUN_0053229a(state->mMap);
@@ -802,9 +803,9 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     gUserInterfaceThread->FUN_006620a1(17.0f / 30.0f);
     if (DAT_0091984c->GetNumHumanPlayers() > 1) {
         if (DAT_00919850 != NULL)
-            ownName = DAT_0091931c;
+            ownName = DAT_00918ea8.mValues.mSierraUserID;
         else
-            ownName = DAT_00919308;
+            ownName = DAT_00918ea8.mValues.mPlayerName;
         for (i = 0; i < state->FUN_005334fa(); i++) {
             if (state->mPlayers[i]->mName == ownName) {
                 ownPlayer = i;
@@ -902,7 +903,7 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     DAT_00917d00.FUN_004a332b();
     gUserInterfaceThread->FUN_006620a1(25.0f / 30.0f);
     if (mEnvironment != NULL)
-        mEnvironment->FUN_005244a9(DAT_00919465 && !DAT_0091984c->GetIsMultiplayerSession());
+        mEnvironment->FUN_005244a9(DAT_00918ea8.mValues.mUnknown5b9 && !DAT_0091984c->GetIsMultiplayerSession());
     if (mEnvironment != NULL)
         mEnvironment->FUN_005248d4();
     FUN_0053115b(state->mCalamities);
@@ -912,7 +913,7 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     state->ReadUnlock();
     gMusicManager->FUN_0052723c(1);
     gMusicManager->FUN_005272b5();
-    DAT_009174e0.FUN_0051ae6a(DAT_0091945d);
+    DAT_009174e0.FUN_0051ae6a(DAT_00918ea8.mValues.mAmbientSounds);
     DAT_009174e0.FUN_0051af3c();
     gGraphicsThread->FUN_004ffd92();
     gGraphicsThread->FUN_004ffd4f();
@@ -941,10 +942,10 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
             mOptions.mPlayers[i - 1] = options;
         }
     }
-    if (EEGameOptions::DAT_0091881c.mField_380.GetLength() > 0 && EEGameOptions::DAT_0091881c.mField_3fc > 0)
+    if (EEWorld::DAT_00918300.mUnknown51c.mField_380.GetLength() > 0 && EEWorld::DAT_00918300.mUnknown51c.mField_3fc > 0)
         campaigns.FUN_00675f8a(UWideString(DAT_009139a8), state->mOptions.mField_380, state->mOptions.mField_394,
                                state->mOptions.mField_3fc);
-    if (EEGameOptions::DAT_0091881c.FUN_00524e74(name))
+    if (EEWorld::DAT_00918300.mUnknown51c.FUN_00524e74(name))
         GetPlayer(mOwnPlayer)->mUnknown468.FUN_00521eb4(name);
     if (state->mOptions.mGameType == 0 || state->mOptions.mGameType == 3)
         FUN_005c2bfa();
@@ -975,7 +976,7 @@ void EEWorld::FUN_0052e7c8(EEGameState *state, bool isLocked)
     mField_b94 = 0;
     if (!isLocked)
         DAT_00918300.mLock->WriteUnlock();
-    EEGameOptions::DAT_0091881c.FUN_00525521();
+    EEWorld::DAT_00918300.mUnknown51c.FUN_00525521();
 }
 
 void EEWorld::FUN_0052f26a(RTSMap *map)
@@ -986,7 +987,7 @@ void EEWorld::FUN_0052f26a(RTSMap *map)
 void EEWorld::FUN_0052f29a(EEGameState *state)
 {
     delete DAT_009428a8;
-    DAT_009428a8 = new EEMiniMap(GERasterizer::GetActiveRasterizer()->GetScreen(DAT_00919428), NULL, state->mPlayers[state->mOwnPlayer]);
+    DAT_009428a8 = new EEMiniMap(GERasterizer::GetActiveRasterizer()->GetScreen(DAT_00918ea8.mValues.mScreenID), NULL, state->mPlayers[state->mOwnPlayer]);
     DAT_009428a8->FUN_00514536(GetMap());
     EEUIMiniMap::FUN_0065ec44(DAT_009428a8);
 }
@@ -1904,3 +1905,4 @@ void EEWorld::FUN_00531d18()
 }
 
 UString DAT_009139a8("default");
+U32 DAT_008cf760;

@@ -26,6 +26,7 @@
 #include "../lle/UShutdown.h"
 #include "CivilizationBuilder.h"
 #include "EEAmbientSoundManager.h"
+#include "EECheatCodes.h"
 #include "EEGameState.h"
 #include "Class_005343b0.h"
 #include "Class_0052aa81.h"
@@ -85,15 +86,79 @@ static const float kWaterRipple1 = 3.1415927f;  // (our names)
 static const float kWaterRipple2 = 0.025f;
 static const float kWaterRipple3 = 0.05f;
 
-extern HDC DAT_009139c0;                        // the loading window's picture, in a context,
-extern HBITMAP DAT_009139c4;                    // itself,
-extern BITMAP DAT_009139c8;                     // and what it's like
-extern volatile bool DAT_00919874;              // the window was drawn
-
 extern bool DAT_009432a4;                       // EEUIFMGStatusBox has its pictures
 
-// The game's variables, those that are made by a constructor in the original's order.
-// DAT_00919760 is before the first: its text is encrypted and stays in the player's copy.
+// The game's variables, in the original's order
+static volatile bool DAT_00919874;              // the loading window was drawn
+TMTimer *sTimer;
+bool DAT_0091986c;
+U32 DAT_00919868;
+HHOOK__ *DAT_00919864;
+HANDLE DAT_00919860;                            // the mutex that says that the game runs
+HINSTANCE__ *DAT_0091985c;
+EECheatCodes *gCheatCodes;
+EEArtificialIntelligence *gArtificialIntelligence;
+EEWonNet *DAT_00919850;
+NESynchronousCommunications *DAT_0091984c;
+SESoundManager *gSoundManager;
+SEConductor *DAT_00919844;
+GEFont *gFontTahoma72;
+GEFont *gFontTahoma48;
+GEFont *gFontTahoma36;
+GEFont *gFontTahoma24;
+GEFont *gFontTahoma20;
+GEFont *gFontTahoma18;
+GEFont *gFontTahoma16;
+GEFont *gFontTahoma14;
+GEFont *gFontTahoma12;
+GEFont *gFontTahoma10;
+GEFont *gFontTahoma9;
+GEFont *gFontTahoma8;
+GEFont *gFontCourier14;
+GEFont *gFontCourier12;
+GEFont *gFontCourier10;
+GEFont *gFontCourier8;
+GEFont *gFontTimesNewRoman14;
+GEFont *gFontTimesNewRoman12;
+GEFont *gFontTimesNewRoman10;
+GEFont *gFontTimesNewRoman9;
+GEFont *DAT_009197f0;
+GEFont *DAT_009197ec;
+GEFont *DAT_009197e8;
+GEFont *DAT_009197e4;
+GEFont *DAT_009197e0;
+GEFont *DAT_009197dc;
+GEFont *gFontArial72;
+GEFont *gFontArial48;
+GEFont *gFontArial36;
+GEFont *gFontArial24;
+GEFont *gFontArial20;
+GEFont *gFontArial18;
+GEFont *gFontArial16;
+GEFont *gFontArial14;
+GEFont *gFontArial12;
+GEFont *gFontArial10;
+GEFont *gFontArial9;
+GEFont *gFontArial8;
+EEMouse *gMouse;
+GEWindow *DAT_009197a4;
+EEUIManager *gUIManager;
+GETextureManager *gTextureManager;
+GEModelManager *gModelManager;
+GERasterizer *DAT_00919794;
+FSPath *DAT_00919790;
+FSPath *DAT_0091978c;
+EEMusicManager *gMusicManager;
+EEDataPreLoading *gDataPreLoadingThread;
+RTSMousePointer *gMousePointerThread;
+EEUserInterface *gUserInterfaceThread;
+EEGraphics *gGraphicsThread;
+EEPhysics *gPhysicsThread;
+UResourceFile *gResource;
+// Its text is encrypted in the original, and isn't here: a file's name
+#ifdef PORT
+UString DAT_00919760;
+#endif
 UWideString DAT_00919748;
 static UString DAT_00919738("Empire Earth.exe");            // used by none
 UString DAT_00919728(".ees");
@@ -142,6 +207,21 @@ static UString DAT_00913a18("CommLagLoss");
 static UString DAT_00913a08("CommRecPlay");
 static UString DAT_009139f8("SoundScavngr");
 static UString DAT_009139e8("CDAudio");
+
+U32 DAT_008aa06c = 1;
+U32 DAT_008aa070 = 1;
+U32 DAT_008aa074 = 1;
+U32 DAT_008aa078 = 1;
+U32 DAT_008aa07c = 1;
+U32 DAT_008aa080 = 1;
+U32 DAT_009139e0;                                           // the desktop's mode
+static BITMAP DAT_009139c8;                                 // what the loading window's picture is like,
+static HBITMAP DAT_009139c4;                                // itself,
+static HDC DAT_009139c0;                                    // and in a context
+
+// In the original this is in a file of its own (0051c818 to 0051c9e8), whose other texts are encrypted
+// and aren't here
+UWideString DAT_00913260("2002.09.12.v2.00");
 
 // makes the window that is shown while the game loads
 Class_005343b0::Class_005343b0(HINSTANCE__ *instance)

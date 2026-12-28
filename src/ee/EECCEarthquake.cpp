@@ -2,6 +2,7 @@
 #define GERECTANGLE_ASSIGN_IMPORTED
 #include "EECCEarthquake.h"
 
+#include "../lle/GEViewport.h"
 #include "../lle/GERectangle.h"
 #include "../lle/GEVector.h"
 #include "../lle/ErrorSystem.h"
@@ -189,7 +190,7 @@ void EECCEarthquake::FUN_004aa409(EECalamity *calamity)
     location.Copy(calamity->mTargetLocation);
     GE3DPoint middle;
 
-    DAT_00919560.Apply(location, inView);
+    DAT_00919470.GetCameraInverse().Apply(location, inView);
     inView.SetY(0.0f);
     float distance = inView.DistanceTo(middle);
     float volume = calamity->mBoolPlaceHolder1 ? mVolume : mFirstVolume;
@@ -270,7 +271,7 @@ S32 EECCEarthquake::Slot38(EECalamity *calamity, float milliseconds)
         calamity->mIntPlaceHolder1 = elapsed;
         if (elapsed > mInterval) {
             S32 steps = elapsed / mInterval;
-            S32 damage = (S32)(EEGameVariant::Get(DAT_009187f8)->GetField_e0() * mDamage * steps);
+            S32 damage = (S32)(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_e0() * mDamage * steps);
             calamity->mIntPlaceHolder1 -= mInterval * steps;
             location.Copy(calamity->mTargetLocation);
             if (FUN_00635f39(location, reach, units) > 0) {

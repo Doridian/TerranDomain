@@ -25,7 +25,6 @@
 
 #include <algorithm>
 
-extern EEInfluenceTable *DAT_00918e20;
 
 void FUN_00633338(S32 x, S32 y, S32 distance, std::vector<U2DPoint<S32> > &tiles);
 
@@ -44,7 +43,7 @@ struct FamilyCountSorter {
 // (our name) the region of a tile
 inline U2DPoint<S32> RegionOf(const U2DPoint<S32> &tile)
 {
-    return U2DPoint<S32>(tile.GetX() / DAT_00918e20->mTilesPerRegion, tile.GetY() / DAT_00918e20->mTilesPerRegion);
+    return U2DPoint<S32>(tile.GetX() / EEWorld::DAT_00918300.mInfluence->mTilesPerRegion, tile.GetY() / EEWorld::DAT_00918300.mInfluence->mTilesPerRegion);
 }
 
 // by its unit's region of the influence table
@@ -368,7 +367,7 @@ void EECPIntelligencePlayerFile::FUN_0047d258(std::vector<EECPILocation> &places
 S32 EECPIntelligencePlayerFile::FUN_0047d5c4(S32 x, S32 y, S32 distance)
 {
     std::vector<U2DPoint<S32> > regions;
-    EEInfluenceTable *table = DAT_00918e20;
+    EEInfluenceTable *table = EEWorld::DAT_00918300.mInfluence;
     U32 player = mPlayer->mPlayerNumber;
     S32 result = 0;
 

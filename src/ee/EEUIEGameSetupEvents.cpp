@@ -287,7 +287,7 @@ S32 EEUIELELoadSavedGame::ProcessEvent(UIForm *, UIEntity *)
     UString name;
 
     if (FUN_005cb5df("Saved Games\\", DAT_00919728, name, kGameTypeSavedGame) == keseOK)
-        DAT_00919374 = name;
+        DAT_00918ea8.mValues.mLastGameFile = name;
     return 0;
 }
 
@@ -309,7 +309,7 @@ S32 EEUIELEOpenLoadSavedGame::ProcessEvent(UIForm *form, UIEntity *)
     path->AddDirectory(directory, true);
     list->SetSearchPaths(path);
     list->CreateEntries(1);
-    last = DAT_00919374;
+    last = DAT_00918ea8.mValues.mLastGameFile;
     if (list->FindString(last, index) == true) {
         list->ChangeSelectionIndex(index, true, false);
         list->SetStartingDisplayLine(index);
@@ -334,7 +334,7 @@ S32 EEUIELELoadScenarioGame::ProcessEvent(UIForm *, UIEntity *)
     UString name;
 
     if (FUN_005cb5df("Scenarios\\", DAT_00919718, name, kGameTypeScenario) == keseOK)
-        DAT_00919384 = name;
+        DAT_00918ea8.mValues.mLastScenarioFile = name;
     return 0;
 }
 
@@ -357,7 +357,7 @@ S32 EEUIELEOpenLoadScenarioGame::ProcessEvent(UIForm *form, UIEntity *)
     path->AddDirectory(directory, true);
     list->SetSearchPaths(path);
     list->CreateEntries(1);
-    last = DAT_00919374;
+    last = DAT_00918ea8.mValues.mLastGameFile;
     if (list->FindString(last, index) == true) {
         list->ChangeSelectionIndex(index, true, false);
         list->SetStartingDisplayLine(index);
@@ -2460,8 +2460,8 @@ S32 EEUIELEGameDifficulty::ProcessEvent(UIForm *, UIEntity *entity)
     if (list->GetCurrentSelection(index) == keseOK) {
         EEWorld::DAT_00918300.GetGameOptions().mLock->WriteLock();
         if (index != EEWorld::DAT_00918300.GetGameOptions().mDifficultyLevel) {
-            DAT_009193f0 = index;
-            EEGameOptions::DAT_00918eac.mDifficultyLevel = index;
+            DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = index;
+            DAT_00918ea8.mValues.mDifficultyLevel = index;
             NEMessage *message = new EEMGameOptions(kGameOptionDifficultyLevel, index, UWideString(""));
 
             DAT_0091984c->ProcessGuaranteedLocalUserInput(message, kNESlotAll);

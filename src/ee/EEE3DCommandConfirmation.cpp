@@ -8,6 +8,7 @@
 #include "../lle/GETransformation.h"
 #include "../lle/UMath.h"
 #include "../lle/UString.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -77,7 +78,7 @@ S32 EEE3DCommandConfirmation::FUN_004f8512(List *lists)
         mDrawnFrame = mFrame;
         mDrawnConfirmation = mConfirmation;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithTerrain][texture].push_back(this);
     }
@@ -198,7 +199,7 @@ S32 EEE3DCommandConfirmation::Slot10()
 {
     U32 zCompare = 0;
     U32 duration = mEffect->mField_8c;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     S32 result = keseOK;
     GEModel *model = mModel;
     float share = UMCos(kPi / 2 - mDrawnAge / duration * kPi);
@@ -251,7 +252,7 @@ S32 EEE3DCommandConfirmation::Slot10()
             model->GetMaterial(0)->SetTexture(EEROUnits::DAT_00912d30, screen);
         }
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
         DAT_00919794->SetFog(fog, screen);

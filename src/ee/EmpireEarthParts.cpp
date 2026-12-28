@@ -128,8 +128,8 @@ static const float kWaterRipple1 = 3.1415927f;  // (our names)
 static const float kWaterRipple2 = 0.025f;
 static const float kWaterRipple3 = 0.05f;
 
-extern HANDLE DAT_00919860;                     // the mutex that says that the game runs
-extern U32 DAT_009139e0;                        // the desktop's mode
+extern HANDLE DAT_00919860;                     // EmpireEarth.cpp has it
+extern U32 DAT_009139e0;                        // and it, too
 
 static void FUN_00538b98(bool isNormal);
 static void FUN_00538bb4(bool isNormal);
@@ -421,7 +421,7 @@ static void FUN_005371bf()
 
     directory.SetDirectory(gStartupDirectory);
     EERandomMap::Initialize(directory);
-    EEGameOptions::DAT_0091881c.FUN_00524ed6();
+    EEWorld::DAT_00918300.mUnknown51c.FUN_00524ed6();
     EEWorld::DAT_00918300.mOptions.FUN_00524ed6();
     EEPhysicsModel::FUN_00547f3d();
     FUN_005f88cf();

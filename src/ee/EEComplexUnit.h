@@ -739,7 +739,7 @@ public:
     static const UString sAreaEffectsTickStringID;
     static UMemoryPool<EEComplexUnit> DAT_009413b0;
     static bool DAT_00941440;                               // shows the waypoints, for debugging
-    static bool DAT_008b0fa8;                               // units see
+    static bool DAT_008b0fa8;                               // units see: set as a game starts
     static const float DAT_00831478;          // -10000
     static const float DAT_0083147c;          // the same
     static const float DAT_00831480;          // 1

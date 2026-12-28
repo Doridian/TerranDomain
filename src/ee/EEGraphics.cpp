@@ -15,6 +15,7 @@
 #include "../lle/UIManager.h"
 #include "../lle/UMath.h"
 #include "../lle/UString.h"
+#include "Class_0052aa81.h"
 #include "EEMap.h"
 #include "EEMouse.h"
 #include "EERenderObject.h"
@@ -34,7 +35,7 @@ const float kViewBottom = 1085.0f;
 // whether the renderer can draw only what changed of the interface
 inline bool HasDirtyRectangles()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     return DAT_00919794->GetDirtyRectangleSupport(screen);
 }
@@ -57,7 +58,7 @@ EEGraphics::~EEGraphics()
 void EEGraphics::FUN_0050fdf0()
 {
     if (gUIManager != NULL && gUIManager->GetCurrentForm() != NULL
-        && (DAT_00919468 || !HasDirtyRectangles()))
+        && (DAT_00918ea8.mValues.mUnknown5bc || !HasDirtyRectangles()))
         gUIManager->RedrawAll();
     if (mLockMode != kLockWhileBuilding && mLockMode != kLockWhileDrawing) {
         EEWorld::DAT_00918300.mLock->WriteLock();
@@ -137,7 +138,7 @@ S32 EEGraphics::FUN_00510144()
         FUN_004ffd64();
         FUN_004ffd64();
         gMouse->FUN_00510c6e();
-        gMouse->FUN_00510abc(DAT_00919794->GetScreen(DAT_00919428));
+        gMouse->FUN_00510abc(DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID));
         gMouse->FUN_004ffe39();
         EEWorld::DAT_00918300.mLock->WriteUnlock();
         if (wasShown)
@@ -176,7 +177,7 @@ void EEGraphics::FUN_004ff00f(EEScreenshot *screenshot)
     TMTime time;
 
     TMGetTimeOfDay(time);
-    if (!DAT_00919467 && !screenshot->mIsOfPostGame)
+    if (!DAT_00918ea8.mValues.mTakeJPGScreenshots && !screenshot->mIsOfPostGame)
         sprintf(extension, ".%s", "bmp");
     else
         sprintf(extension, ".%s", "jpg");
@@ -191,7 +192,7 @@ void EEGraphics::FUN_004ff00f(EEScreenshot *screenshot)
         ++number;
     } while (file.Create() == kErrorAlreadyDone);
     FUN_004ff1c1(screenshot);
-    if (!DAT_00919467 && !screenshot->mIsOfPostGame)
+    if (!DAT_00918ea8.mValues.mTakeJPGScreenshots && !screenshot->mIsOfPostGame)
         screenshot->mSurface->Save(file, kImageFileBMP);
     else
         screenshot->mSurface->Save(file, kImageFileJPG);
@@ -224,8 +225,8 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
     GE3DPoint oldPlace;
     GERectangle oldView;
     float oldZoom = EEWorld::DAT_00918300.mCamera.mZoom;
-    U32 screen = DAT_00919428;
-    bool wasOrthographic = DAT_00919461;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
+    bool wasOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 row = 0;
     S32 column = 0;
     bool wasOver = DAT_009128c9;
@@ -246,8 +247,8 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
         oldView = DAT_00919470.GetViewRectangle();
         oldOrthographic = DAT_00919470.GetOrthographicRectangle();
         if (!DAT_0091986c) {
-            width = DAT_009193fc;
-            height = DAT_009193f8;
+            width = DAT_00918ea8.mValues.mGameWindowWidth;
+            height = DAT_00918ea8.mValues.mGameWindowHeight;
         } else {
             width = 800;
             height = 600;
@@ -257,7 +258,7 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
             from.SetBottom(kViewBottom * 0.5f);
             DAT_00919470.SetViewRectangle(from);
         }
-        DAT_00919461 = true;
+        DAT_00918ea8.mValues.mUnknown5b5 = true;
         DAT_00919794->SetProjectionMode(0, screen);
         EEWorld::DAT_00918300.mCamera.FUN_0051f2f3(1.0f);
         EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();
@@ -398,7 +399,7 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
         } while (row < rows);
         DAT_00919470.SetViewRectangle(oldView);
         DAT_00919470.SetOrthographicRectangle(oldOrthographic);
-        DAT_00919461 = wasOrthographic;
+        DAT_00918ea8.mValues.mUnknown5b5 = wasOrthographic;
         DAT_00919794->SetProjectionMode(1, screen);
         EEWorld::DAT_00918300.mCamera.FUN_0051f2f3(oldZoom);
         EEWorld::DAT_00918300.mCamera.FUN_0051ec85(oldPlace, false, true);

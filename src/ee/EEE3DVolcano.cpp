@@ -15,6 +15,7 @@
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
 #include "../lle/URandom.h"
+#include "Class_0052aa81.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
 #include "EEMap.h"
@@ -103,7 +104,7 @@ S32 EEE3DVolcano::FUN_004f8512(List *lists)
                 mIsDrawnGrown = true;
         }
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithTerrain][texture].push_back(this);
     }
@@ -169,7 +170,7 @@ S32 EEE3DVolcano::FUN_004f494b()
     description.mPixelDepth = 32;
     description.mIs3DRenderable = false;
     description.mIsTransparencyEnabled = false;
-    theResult = DAT_00919794->GetScreen(DAT_00919428)->CreateSurface(description, &surface);
+    theResult = DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->CreateSurface(description, &surface);
     ES_VERIFY_AT(SOURCE, 231, theResult == keseOK);
 
     name = UString("textures\\Volcano.tga");
@@ -424,7 +425,7 @@ S32 EEE3DVolcano::FUN_004f494b()
 
     mRadius = radius > mModel->GetBoundingRadius(0) ? radius : mModel->GetBoundingRadius(0);
     if (theResult == keseOK)
-        mModel->GetMaterial(0)->SetTexture(mGraphic->mTextures[0], DAT_00919428);
+        mModel->GetMaterial(0)->SetTexture(mGraphic->mTextures[0], DAT_00918ea8.mValues.mScreenID);
     return theResult;
 }
 
@@ -441,7 +442,7 @@ S32 EEE3DVolcano::Slot30()
 
 S32 EEE3DVolcano::Slot10()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     if (mEffect->mGraphic != NULL)
         DAT_00919794->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
@@ -454,7 +455,7 @@ S32 EEE3DVolcano::Slot10()
     DAT_00919794->SetShadingColorSource(kShadingColorVertex, screen);
     EERenderObject::FUN_005049d6();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(mModel, screen, 1.0f, isOrthographic);
 
     DAT_008d2768.SetDepthRange(0.0f, 0.0f);

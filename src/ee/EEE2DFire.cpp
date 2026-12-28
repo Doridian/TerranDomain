@@ -9,6 +9,7 @@
 #include "../lle/SESMInstanceNode.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -58,7 +59,7 @@ S32 EEE2DFire::FUN_004f8512(List *lists)
             mLastShown = URound(mPictures.size() * share) < (S32)mPictures.size() - 1 ? URound(mPictures.size() * share)
                                                                                        : (S32)mPictures.size() - 1;
 
-        texture = mEffect->GetTexture(DAT_00919428);
+        texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
         } else {
@@ -92,15 +93,14 @@ S32 EEE2DFire::Slot30()
 
 S32 EEE2DFire::Slot18()
 {
-    SPEND(4, mPictures.size());
-    mEffect->GetField_7c();
+    SPEND(4, EEGraphicEffect::DAT_008d1d40.size());
     GETransformation transformation;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
     float size = mEffect->GetField_7c();
     S32 result = keseOK;
     U32 count = mLastShown + 1;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     float left;
 
     if (mEffect->mGraphic != NULL)
@@ -131,7 +131,7 @@ S32 EEE2DFire::Slot18()
         model->SetGraphicsScale(size);
         model->PrepareTransforms();
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
     }

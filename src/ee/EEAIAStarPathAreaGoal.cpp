@@ -6,12 +6,12 @@
 #include "EEInfluenceTable.h"
 #include "EEUnit.h"
 #include "EEUnitClass.h"
+#include "EEWorld.h"
 #include "RTSTile.h"
 #include "UnitClassRows.h"
 
 #include <set>
 
-extern EEInfluenceTable *DAT_00918e20;
 
 EEAIAStarPathAreaGoal::EEAIAStarPathAreaGoal()
     : mTileAreas(NULL), mUnitID(-1), mPlayerNumber(0), mCount(0), mTreeCount1(0), mTreeCount2(0),
@@ -47,7 +47,7 @@ void EEAIAStarPathAreaGoal::FUN_0041b470()
         area->mType = kAreaPath;
         area->mKind = mAreaKind;
         area->FUN_00411242(mTiles);
-        area->FUN_004112a0(DAT_00918e20);
+        area->FUN_004112a0(EEWorld::DAT_00918300.mInfluence);
         mAreas.insert(std::make_pair(mNextArea, area));
         mNextArea++;
         if (mAreaKind == kPathAreaForest) {
@@ -56,7 +56,7 @@ void EEAIAStarPathAreaGoal::FUN_0041b470()
             forest->mContinent = mContinent;
             forest->mType = kAreaForest;
             forest->FUN_00411242(mTiles);
-            forest->FUN_004112a0(DAT_00918e20);
+            forest->FUN_004112a0(EEWorld::DAT_00918300.mInfluence);
             forest->mTreeCounts[0] = mTreeCount1;
             forest->mTreeCounts[2] = mTreeCount3;
             forest->mTreeCounts[1] = mTreeCount2;

@@ -165,8 +165,8 @@ S32 EETechTreeNode::FUN_005be8b4(S32 cost, U32 object, float factor)
         EEUnitClassUpgrade *upgrade = player->GetUpgrade(mData->mObject);
         if (mData->mKind == kTechWonder && mEpoch != 0)
             factor = ((mTree->mCurrentEpoch - mEpoch) * DAT_00917bb0.GetField_0(80) + 1.0f) * factor;
-        if (DAT_00917570.FUN_0040dd73(EEGameVariant::Get(DAT_009187f8)->GetField_dc()) != NULL
-            && DAT_00917570.FUN_0040dd73(EEGameVariant::Get(DAT_009187f8)->GetField_dc())->FUN_0052bfa4(GetMadeObject()))
+        if (DAT_00917570.FUN_0040dd73(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_dc()) != NULL
+            && DAT_00917570.FUN_0040dd73(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_dc())->FUN_0052bfa4(GetMadeObject()))
             factor *= EEWorld::DAT_00918300.FUN_005be772()->GetField_d8();
         if (upgrade != NULL) {
             float times = upgrade->mUnknown90;

@@ -12,6 +12,7 @@
 #include "EEClient.h"
 #include "EEEffect.h"
 #include "EEGameOptions.h"
+#include "EEGameState.h"
 #include "EEMessages.h"
 #include "EEServer.h"
 #include "EEUIEvents.h"
@@ -40,18 +41,18 @@ S32 FUN_00521f94(const UString &name)
     delete DAT_0091984c;
     S32 result = FUN_005408fc(name, "Saved Games\\", file);
     if (result == 0) {
-        EEGameOptions::DAT_0091881c.mLock->WriteLock();
-        EEGameOptions::DAT_0091881c.FUN_00524ed6();
-        EEGameOptions::DAT_0091881c.mGameType = 2;
-        EEGameOptions::DAT_0091881c.SetMapType(file->GetFile());
-        EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+        EEWorld::DAT_00918300.mUnknown51c.FUN_00524ed6();
+        EEWorld::DAT_00918300.mUnknown51c.mGameType = 2;
+        EEWorld::DAT_00918300.mUnknown51c.SetMapType(file->GetFile());
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
         delete file;
-        DAT_00917998 = false;
+        DAT_00917588.mOptions.mField_408 = false;
         delete DAT_0091984c;
         DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
         ((EEServer *)DAT_0091984c)->StartThreads();
         ((EEServer *)DAT_0091984c)->mNumStartLoadingResponses = 0;
-        DAT_00917968 = 2;
+        DAT_00917588.mOptions.mGameType = 2;
         ((EEServer *)DAT_0091984c)->StopPing();
         ((EEServer *)DAT_0091984c)->mLoadingState = 1;
         gUIManager->mUnknown13c = false;

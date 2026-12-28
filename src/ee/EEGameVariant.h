@@ -4,12 +4,12 @@
 
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
+#include "EEWorld.h"
 
 #include <vector>
 
 class FSFileSpec;
 
-extern U32 DAT_009187f8;                        // the one that's played
 
 class EEGameVariant {
 public:
@@ -32,7 +32,7 @@ public:
     S32 GetField_dc() const { return mField_dc; }
     float GetField_e0() const { return mField_e0; }
     S32 GetField_c8() const { return mField_c8; }
-    static float GetShare(U32 unitClass) { return Get(DAT_009187f8)->FUN_0040f834(unitClass); }    // (our name)
+    static float GetShare(U32 unitClass) { return Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->FUN_0040f834(unitClass); }    // (our name)
 
 private:
     enum { kSetCount = 10 };            // (our name)

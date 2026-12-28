@@ -6,6 +6,7 @@
 #include "../lle/SESMInstanceNode.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -44,7 +45,7 @@ S32 EEE2DFireTrail::FUN_004f8512(List *lists)
         mDrawnAge = mAge;
         mDrawnLocation = mLocation;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }

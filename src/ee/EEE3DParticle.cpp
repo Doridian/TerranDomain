@@ -12,6 +12,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEDoppelgangerManager.h"
 #include "EEEffectManager.h"
@@ -62,7 +63,7 @@ S32 EEE3DParticle::FUN_004f8512(List *lists)
     if (result == keseOK) {
         result = FUN_004eb498();
         if (result == keseOK) {
-            GETexture *texture = mEffect->GetTexture(DAT_00919428);
+            GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
             lists[kEffectsWithWater][texture].push_back(this);
         }
@@ -317,7 +318,7 @@ S32 EEE3DParticle::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
 
 S32 EEE3DParticle::Slot18()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEColor color(mEffect->GetField_bc(), mEffect->GetField_c0(), mEffect->GetField_c4());
     GEModel *model = mGraphic->mModel;
     GEMaterial *material = model->GetMaterial(0);
@@ -364,7 +365,7 @@ S32 EEE3DParticle::Slot18()
     model->SetGraphicsScale(size);
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     model->GetMaterial(0)->SetColor(GEColor(1.0f, 1.0f, 1.0f));

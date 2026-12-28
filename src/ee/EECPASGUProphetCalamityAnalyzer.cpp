@@ -219,7 +219,7 @@ void EECPASGUProphetCalamityAnalyzerBase::FUN_00409e5f(std::vector<EECPASTargetU
 
     found.clear();
     for (S32 i = targets.size() - 1; i >= 0; i--)
-        if (screen.FUN_00409c5b(targets[i]))
+        if (const_cast<EECPASGUPCTargetIsUnitSetScreenBase &>(screen).FUN_00409c5b(targets[i]))
             found.push_back(targets[i]);
 }
 
@@ -739,4 +739,32 @@ bool EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot18()
     if (count >= 2 || count >= mProphet->mGroup->FUN_00409870() || mProphet->FUN_00463b77())
         return true;
     return false;
+}
+
+// the same for each of these, which the linker folds
+float EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00407f7b(float value)
+{
+    float result = value;
+
+    if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
+        result = value * 0.05f;
+    return result;
+}
+
+float EECPASGUProphetCalamityAnalyzerFire::FUN_00407f7b(float value)
+{
+    float result = value;
+
+    if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
+        result = value * 0.05f;
+    return result;
+}
+
+float EECPASGUProphetCalamityAnalyzerFamine::FUN_00407f7b(float value)
+{
+    float result = value;
+
+    if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
+        result = value * 0.05f;
+    return result;
 }

@@ -11,6 +11,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEDoppelgangerManager.h"
 #include "EEEffectManager.h"
@@ -242,8 +243,8 @@ S32 EEE3DFarm::FUN_004e4f4a()
 
     GETexture *texture = mGraphic->mTextures[0];
 
-    mModel->GetMaterial(0)->SetTexture(texture, DAT_00919428);
-    mDrawnGround->GetMaterial(0)->SetTexture(texture, DAT_00919428);
+    mModel->GetMaterial(0)->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
+    mDrawnGround->GetMaterial(0)->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
     return keseOK;
 }
 
@@ -391,8 +392,8 @@ S32 EEE3DFarm::FUN_004e5ce1()
     GETexture *texture = mGraphic->mTextures[13];
 
     texture->SetStageTextureAddressingMode(2, (U32)-1);
-    corn->GetMaterial(0)->SetTexture(texture, DAT_00919428);
-    mDrawnCorn->GetMaterial(0)->SetTexture(texture, DAT_00919428);
+    corn->GetMaterial(0)->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
+    mDrawnCorn->GetMaterial(0)->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
     return keseOK;
 }
 
@@ -462,7 +463,7 @@ S32 EEE3DFarm::FUN_004f8512(List *lists)
         }
         mDrawnGround->ComputeBoundingVolumes();
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithShadows][texture].push_back(this);
     } else {
@@ -589,7 +590,7 @@ S32 EEE3DFarm::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
 S32 EEE3DFarm::Slot08()
 {
     SPEND(34, EEGraphicEffect::DAT_008d1d40.size());
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     S32 result = keseOK;
 
     if (DAT_0091986c && FUN_004e7180() && mUnit->mTileX != kOffTheMap && mUnit->mTileY != kOffTheMap) {
@@ -619,11 +620,11 @@ S32 EEE3DFarm::Slot08()
         else
             EERenderObject::FUN_00504d17();
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(mDrawnGround, screen, 1.0f, isOrthographic);
         if (mDrawnHasCorn) {
-            bool isOrthographic = DAT_00919461;
+            bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
             result = DAT_00919794->Draw(mDrawnCorn, screen, 1.0f, isOrthographic);
         }

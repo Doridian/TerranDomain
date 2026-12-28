@@ -8,6 +8,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -48,7 +49,7 @@ S32 EEE2DPulseWave::FUN_004f8512(List *lists)
         mDrawnAge = mAge;
         mDrawnWidth = mWidth;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -69,7 +70,7 @@ S32 EEE2DPulseWave::Slot30()
 S32 EEE2DPulseWave::Slot18()
 {
     GETransformation transformation = false;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
     float left;
@@ -117,7 +118,7 @@ S32 EEE2DPulseWave::Slot18()
     }
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);

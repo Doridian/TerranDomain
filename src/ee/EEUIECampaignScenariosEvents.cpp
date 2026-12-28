@@ -24,6 +24,7 @@
 #include "EEUIManager.h"
 #include "EEUISCIFormManager.h"
 #include "EEUserInterface.h"
+#include "EEWorld.h"
 #include "EmpireEarth.h"
 
 // The forms, the controls and the picture behind them, and the texts (our names)
@@ -262,7 +263,7 @@ static void FUN_005c1a82(std::vector<UWideString> &completed)
 static void FUN_005c1bcd()
 {
     ((UIComboBox *)gUIManager->GetFormByID(kFormCampaignScenarios)->GetControl(kDifficultyBox))
-        ->SetCurrentSelection(DAT_009193f0);
+        ->SetCurrentSelection(DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel);
 }
 
 S32 EEUIECSSESelectCampaign::ProcessEvent(UIForm *form, UIEntity *)
@@ -326,12 +327,12 @@ S32 EEUIECSSESelectDifficultyLevel::ProcessEvent(UIForm *, UIEntity *)
     U32 level = ((UIComboBox *)form->GetControl(kDifficultyBox))->GetSelection();
 
     manager->mDifficultyLevel = level;
-    DAT_009193f0 = level;
-    EEGameOptions::DAT_00918eac.mDifficultyLevel = level;
-    EEGameOptions::DAT_0091881c.mLock->WriteLock();
-    EEGameOptions::DAT_0091881c.mDifficultyLevel = level;
-    EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
-    DAT_00918ea8.FUN_0052bc48(EEGameOptions::DAT_0091881c);
+    DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = level;
+    DAT_00918ea8.mValues.mDifficultyLevel = level;
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+    EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel = level;
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
+    DAT_00918ea8.FUN_0052bc48(EEWorld::DAT_00918300.mUnknown51c);
     return 0;
 }
 

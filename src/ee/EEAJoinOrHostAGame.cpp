@@ -16,6 +16,7 @@
 #include "EEUIELEActivateMultiPlayerClient.h"
 #include "EEUIELEActivateMultiPlayerServer.h"
 #include "EEUIManager.h"
+#include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 
@@ -119,8 +120,8 @@ void EEAJoinOrHostAGame::FUN_0040164c()
                         DAT_00919850->FUN_004c86a0(0);
                     }
                 } else if (mKind != kHostFromLobby) {
-                    DAT_00919308 = mPlayerName;
-                    DAT_009192b8 = mGame;
+                    DAT_00918ea8.mValues.mPlayerName = mPlayerName;
+                    DAT_00918ea8.mValues.mHostGameName = mGame;
                 }
             } else {
                 gResource->GetString(10005, text);
@@ -129,11 +130,11 @@ void EEAJoinOrHostAGame::FUN_0040164c()
         }
 
         if (DAT_0091984c != NULL) {
-            EEGameOptions::DAT_0091881c.mLock->WriteLock();
-            EEGameOptions::DAT_0091881c = EEGameOptions::DAT_00918eac;
-            EEGameOptions::DAT_0091881c.mField_408 = true;
-            EEGameOptions::DAT_0091881c.mCheatCodes = false;
-            EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+            EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+            EEWorld::DAT_00918300.mUnknown51c = DAT_00918ea8.mValues;
+            EEWorld::DAT_00918300.mUnknown51c.mField_408 = true;
+            EEWorld::DAT_00918300.mUnknown51c.mCheatCodes = false;
+            EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
             switch (mKind) {
             case kJoinAddress:
             case kJoinAddressFromLobby:
@@ -151,7 +152,7 @@ void EEAJoinOrHostAGame::FUN_0040164c()
                     event = new EEUIELEActivateMultiPlayerClient;
                     gUIManager->GetFormByID(kFormLobby)->SetFormOpenEvent(event);
                     event->Dereference();
-                    (mKind == kJoinAddressFromLobby ? DAT_0091931c : DAT_00919308) = mPlayerName;
+                    (mKind == kJoinAddressFromLobby ? DAT_00918ea8.mValues.mSierraUserID : DAT_00918ea8.mValues.mPlayerName) = mPlayerName;
                 }
                 break;
             case kJoinDetected: {
@@ -168,7 +169,7 @@ void EEAJoinOrHostAGame::FUN_0040164c()
 
                             ((EEClient *)DAT_0091984c)->SendStartConnectMessage(message);
                             DAT_0091984c->ProcessLocalUserInput(message, kHostsSlot);
-                            DAT_00919308 = mPlayerName;
+                            DAT_00918ea8.mValues.mPlayerName = mPlayerName;
                             event = new EEUIELEActivateMultiPlayerClient;
                             gUIManager->GetFormByID(kFormLobby)->SetFormOpenEvent(event);
                             event->Dereference();

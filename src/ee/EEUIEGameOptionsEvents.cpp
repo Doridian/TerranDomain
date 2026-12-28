@@ -5,10 +5,14 @@
 #include "../lle/GEText.h"
 #include "../lle/NEMessages.h"
 #include "../lle/UIBlinkingButton.h"
+#include "../lle/UIBackground.h"
 #include "../lle/UIForm.h"
+#include "../lle/UIStatusBar.h"
+#include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
 #include "EEAUserPauseGame.h"
 #include "EEClient.h"
+#include "EEColorTable.h"
 #include "EEMessages.h"
 #include "EEPhysics.h"
 #include "EEServer.h"
@@ -291,3 +295,60 @@ S32 EEUIEMGOEOpenOptionsScreen::ProcessEvent(UIForm *form, UIEntity *)
     SPEND(2, EEWorld::DAT_00918300.mUnknown9c0.size());
     return 0;
 }
+
+#ifdef PORT
+// What the loading form shows: who plays, with a bar each for how far he is. The original's (005d12ac) isn't in our
+// sources, as it has two texts of the game in it, encrypted, for the first two controls: here they stay out
+
+enum {
+    kLoadingLine = 0,                   // controls
+    kLoadingLine2 = 1,
+    kLoadingNames = 4,
+    kLoadingBars = 20,
+    kLoadingBackground = 0x84
+};
+
+S32 EEUIESSEOpen::ProcessEvent(UIForm *form, UIEntity *)
+{
+    EEPlayerOptions player;
+    U32 count = 0;
+
+    EEWorld::DAT_00918300.mUnknown51c.mLock->ReadLock();
+    ((UITextLabel *)form->GetControl(kLoadingLine))->SetText(DAT_00919748);
+    ((UITextLabel *)form->GetControl(kLoadingLine2))->SetText(UWideString(""));
+    if (DAT_0091984c->GetNumHumanPlayers() > 1) {
+        for (U32 i = 0; i < kNumPlayerOptions; i++) {
+            player = EEWorld::DAT_00918300.mUnknown51c.mPlayers[i];
+            if (player.mField_34 == true)
+                gUserInterfaceThread->mPlayer = count;
+            if (player.mType == kPlayerTypeHuman || player.mType == kPlayerTypeObserver) {
+                // the bars are by the place among those shown, as the names are
+                UITextLabel *name = (UITextLabel *)form->GetControl(kLoadingNames + count);
+                UIStatusBar *bar = (UIStatusBar *)form->GetControl(kLoadingBars + count);
+
+                name->SetDisplayMode(kDisplayShown);
+                name->SetText(player.mName);
+                bar->SetDisplayMode(kDisplayShown);
+                bar->SetStatusBarOpacity(1.0f);
+                if (player.mType == kPlayerTypeObserver)
+                    bar->SetStatusBarColor(GEColor(1.0f, 1.0f, 1.0f));
+                else
+                    bar->SetStatusBarColor(EEColorTable::FUN_00526b85(player.mColor));
+                bar->SetCurrentRangeValue(0);
+                count++;
+            }
+        }
+
+        // it ends below the last name
+        UIBackground *background = form->GetBackgroundByID(kLoadingBackground);
+        GERectangle rectangle = background->GetRectangle();
+
+        rectangle.SetBottom(form->GetControl(kLoadingNames + count - 1)->GetRectangle().GetBottom() + 3.0f);
+        background->SetRectangle(rectangle);
+        background->SetVisibility(true);
+    } else
+        form->GetBackgroundByID(kLoadingBackground)->SetVisibility(false);
+    EEWorld::DAT_00918300.mUnknown51c.mLock->ReadUnlock();
+    return 0;
+}
+#endif

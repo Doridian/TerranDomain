@@ -10,6 +10,7 @@
 #include "../lle/UIFontTable.h"
 #include "../lle/UIForm.h"
 #include "../lle/UResourceFile.h"
+#include "Class_0052aa81.h"
 #include "EEButtonObject.h"
 #include "EEComplexUnit.h"
 #include "EEMessages.h"
@@ -239,8 +240,8 @@ void EEUICPortrait::FUN_006428d7(EEUnit *unit)
         mUnit->Reference();
         mButton = mUnit->GetUpgrade()->mButton;
         mButton->FUN_004cfdcd();
-        mPicture->SetTexture(mButton->GetTexture(), DAT_00919428);
-        mButton->FUN_004cff8b(mPicture, &mRectangle, DAT_00919428);
+        mPicture->SetTexture(mButton->GetTexture(), DAT_00918ea8.mValues.mScreenID);
+        mButton->FUN_004cff8b(mPicture, &mRectangle, DAT_00918ea8.mValues.mScreenID);
         mHasProduct = false;
         mHasImprovement = false;
         SetDirty(true);

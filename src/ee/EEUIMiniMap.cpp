@@ -13,6 +13,7 @@
 #include "../lle/NESynchronousCommunications.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UString.h"
+#include "Class_0052aa81.h"
 #include "EEAMiniMap.h"
 #include "EEMap.h"
 #include "EEMessages.h"
@@ -38,7 +39,7 @@ GEBitmap *EEUIMiniMap::DAT_009432e8;
 
 inline U32 ScreenIndex()                                // (our name)
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     return screen;
 }
 
@@ -121,9 +122,9 @@ S32 EEUIMiniMap::CopyData()
         mIsRed = !mIsRed;
         DAT_009432e8->SetColor(color);
         flare.SetX(flare.GetX() * xScale + mOrigin.GetX()
-            - DAT_009432e8->GetTexture(DAT_00919428)->GetHeight() * xScale * 0.375f);
+            - DAT_009432e8->GetTexture(DAT_00918ea8.mValues.mScreenID)->GetHeight() * xScale * 0.375f);
         flare.SetY(flare.GetY() * yScale + mOrigin.GetY()
-            - DAT_009432e8->GetTexture(DAT_00919428)->GetWidth() * yScale * 0.375f);
+            - DAT_009432e8->GetTexture(DAT_00918ea8.mValues.mScreenID)->GetWidth() * yScale * 0.375f);
         if (DAT_009432e8->GetLocation() == flare) {
             REDRAW_AROUND_FLARE;
         }
@@ -155,7 +156,7 @@ void EEUIMiniMap::FUN_0065e432()
     description.mFrameFormat = 0;
     description.mIs3DRenderable = false;
     description.mIsTransparencyEnabled = false;
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mVolatility = 1;
     description.mHasAlpha = true;
     description.mCreateMIPMaps = true;
@@ -170,7 +171,7 @@ void EEUIMiniMap::FUN_0065e432()
     texture->SetStageMipFilterMode(1, kAllStages);
     texture->SetStageMipMapBias(0.0f, kAllStages);
     texture->SetStageTextureAddressingMode(kAddressingWrap, kAllStages);
-    DAT_009432e8->SetTexture(texture, DAT_00919428);
+    DAT_009432e8->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
 }
 
 void EEUIMiniMap::FUN_0065e56c()
@@ -373,9 +374,9 @@ void EEUIMiniMap::FUN_0065ec44(EEMiniMap *miniMap)
         DAT_009432d0.SetBottom(corner.GetY());
         EEAMiniMap::DAT_008cf4a0 = miniMap->mTerrainToTile;
         if (DAT_009432e0 != NULL)
-            DAT_009432e0->SetTexture(miniMap->mTerrainTexture, DAT_00919428);
+            DAT_009432e0->SetTexture(miniMap->mTerrainTexture, DAT_00918ea8.mValues.mScreenID);
         if (DAT_009432e4 != NULL)
-            DAT_009432e4->SetTexture(miniMap->mWorldTexture, DAT_00919428);
+            DAT_009432e4->SetTexture(miniMap->mWorldTexture, DAT_00918ea8.mValues.mScreenID);
     }
 }
 

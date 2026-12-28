@@ -10,6 +10,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -172,7 +173,7 @@ S32 EEE3DEarthquake::FUN_004e4089()
     mModel->ComputeBoundingVolumes();
     mModel->SetGraphicsPostModelTransform(mTransformation);
     mModel->PrepareTransforms();
-    mModel->GetMaterial(0)->SetTexture(mGraphic->mTextures[0], DAT_00919428);
+    mModel->GetMaterial(0)->SetTexture(mGraphic->mTextures[0], DAT_00918ea8.mValues.mScreenID);
     return keseOK;
 }
 
@@ -242,7 +243,7 @@ S32 EEE3DEarthquake::FUN_004f8512(List *lists)
         mModel->ComputeModelNormals();
         mModel->ComputeBoundingVolumes();
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithShadows][texture].push_back(this);
     }
@@ -262,7 +263,7 @@ S32 EEE3DEarthquake::Slot30()
 
 S32 EEE3DEarthquake::Slot08()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     if (mEffect->mGraphic != NULL)
         DAT_00919794->SetAlphaTestingRefValue(mEffect->mGraphic->mField_2a0, screen);
@@ -273,7 +274,7 @@ S32 EEE3DEarthquake::Slot08()
     DAT_00919794->SetShadingColorSource(kShadingColorMaterial, screen);
     EERenderObject::FUN_005049d6();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
     return DAT_00919794->Draw(mModel, screen, 1.0f, isOrthographic);
 }

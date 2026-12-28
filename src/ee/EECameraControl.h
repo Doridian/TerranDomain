@@ -164,6 +164,4 @@ public:
 
 ASSERT_SIZE(EECameraControl, 0x100);
 
-extern GETransformation DAT_00919560;           // from the world to the view
-
 #endif

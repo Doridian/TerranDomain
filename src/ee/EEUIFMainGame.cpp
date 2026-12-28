@@ -12,6 +12,7 @@
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
 #include "CivilizationBuilder.h"
+#include "Class_0052aa81.h"
 #include "EEABuild.h"
 #include "EEACalamity.h"
 #include "EECalamityClass.h"
@@ -288,7 +289,7 @@ EEUIFMainGame::EEUIFMainGame(UIManager *manager, const UIDbDataForms &data) : UI
     mUnknown504 = new TMPoll(200, kTimeMilliseconds, false);
     mUnknown504->Start();
     mScroll = new EEAScroll;
-    mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (float)DAT_009193fc - 1.0f, (float)DAT_009193f8 - 1.0f));
+    mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (float)DAT_00918ea8.mValues.mGameWindowWidth - 1.0f, (float)DAT_00918ea8.mValues.mGameWindowHeight - 1.0f));
     mClick = new EEAMouseClick;
     mLasso = new EEALasso;
     mBuild = new EEABuild;
@@ -1131,7 +1132,7 @@ void EEUIFMainGame::Open()
     UWideString text;
 
     gSoundManager->SetLatency(100);
-    gSoundManager->SetMasterVolume(DAT_009193b0);
+    gSoundManager->SetMasterVolume(DAT_00918ea8.mValues.mSoundVolume);
     gMouse->SetPosition(GE2DPoint((float)(DAT_009197a4->GetWidth() / 2), (float)(DAT_009197a4->GetHeight() / 2)));
     UIForm::Open();
     text = "";
@@ -1495,7 +1496,7 @@ void EEUIFMainGame::FUN_0064fd4e()
 
 void EEUIFMainGame::FUN_0065029e()
 {
-    const GERectangle &view = DAT_00919794->GetViewport(DAT_00919428).GetViewRectangle();
+    const GERectangle &view = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID).GetViewRectangle();
     EEPlayer *player = EEWorld::DAT_00918300.GetOwnPlayer();
     EEComplexUnit *first = player->mPredictedSelection->FUN_004039d7();
     S32 pointer = kPointerUsual;

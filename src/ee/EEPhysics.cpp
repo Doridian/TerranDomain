@@ -46,9 +46,12 @@
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Physics Thread\\EEPhysics.cpp", line, #condition)
 
+S32 DAT_008abc80 = 2000;
+U32 DAT_008abc84 = 1;
+
 static UString DAT_00919b58("EEPhysics Data");    // the thread's data's name
 
-static U32 DAT_00919b68;            // how many messages of players were executed
+U32 DAT_00919b68;                   // how many messages of players were executed
 static U32 DAT_00919b6c;            // the last checksum
 static U32 DAT_00919b70;            // the losses last told
 static U32 DAT_00919b74;

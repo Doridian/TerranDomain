@@ -994,7 +994,7 @@ void EEComputerPlayer::FUN_00557147(U32 player, S32 damage, EEUnit *unit)
 // The settings, from the table's rows. A scenario can change them later.
 void EEComputerPlayer::FUN_00431697()
 {
-    mDifficulty = EEGameOptions::DAT_0091881c.mDifficultyLevel;
+    mDifficulty = EEWorld::DAT_00918300.mUnknown51c.mDifficultyLevel;
     mUnknownba0 = 0;
     mFavoriteLand = 20;
     mFavoriteNaval = 242;
@@ -3456,7 +3456,7 @@ void EEComputerPlayer::FUN_0043f91a(U32 time)
         FUN_0043deb4();
         if (mAreas.size() == 0)
             FUN_004307a7();
-        if (EEGameOptions::DAT_0091881c.mGameType == 0)
+        if (EEWorld::DAT_00918300.mUnknown51c.mGameType == 0)
             FUN_0043d3ab();
         S32 &extra = mExtraResources;
 

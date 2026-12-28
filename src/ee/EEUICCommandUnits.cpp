@@ -16,6 +16,7 @@
 #include "../lle/ISKeyboard.h"
 #include "../lle/UIForm.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEAMouseClick.h"
 #include "EEPlayer.h"
 #include "EERenderObject.h"
@@ -39,7 +40,7 @@ EEUICCommandUnits::EEUICCommandUnits(UIForm *form, U32 id, U32 index, EEAMouseCl
     SetAlwaysDirty(true);
     FUN_006413e6();
     FUN_006418b1();
-    mArrow->GetMaterial(0)->SetTexture(mArrowTexture, DAT_00919428);
+    mArrow->GetMaterial(0)->SetTexture(mArrowTexture, DAT_00918ea8.mValues.mScreenID);
 }
 
 EEUICCommandUnits::~EEUICCommandUnits()
@@ -106,8 +107,8 @@ S32 EEUICCommandUnits::DrawPolygons()
     GEColor white(1.0f, 1.0f, 1.0f);
     GEColor ambientColor = DAT_00919794->GetAmbientColor();
     GETransformation place;
-    GEViewport viewport = DAT_00919794->GetViewport(DAT_00919428);
-    U32 screen = DAT_00919428;
+    GEViewport viewport = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID);
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     float ambientIntensity = DAT_00919794->GetAmbientIntensity();
     U32 lighting = DAT_00919794->GetLighting(screen);
     U32 zBuffer = DAT_00919794->GetZBuffer(screen);
@@ -128,7 +129,7 @@ S32 EEUICCommandUnits::DrawPolygons()
         mArrow->SetGraphicsScale(EEWorld::DAT_00918300.mCamera.GetZoom() + 0.5f);
         mArrow->SetGraphicsPostModelTransform(place);
         mArrow->PrepareTransforms();
-        DAT_00919794->Draw(mArrow, screen, 1.0f, DAT_00919461);
+        DAT_00919794->Draw(mArrow, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
         DAT_008d2768.SetDepthRange(0.0f, 1.0f);
         DAT_00919794->SetViewport(viewport, screen);
         DAT_00919794->SetZBuffer(zBuffer, screen);
@@ -149,7 +150,7 @@ void EEUICCommandUnits::FUN_006418b1()
     description.mVolatility = 1;
     description.mMipLevelsToDrop = 0;
     description.mFrameFormat = 0;
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mIs3DRenderable = false;
     description.mIsTransparencyEnabled = false;
     description.mHasAlpha = true;
@@ -186,7 +187,7 @@ S32 EEUICCommandUnits::MouseMove(const GE2DPoint &location)
     rear.SetX(front.GetX());
     rear.SetY(front.GetY());
     rear.SetZ(1.0f);
-    if (!DAT_00919461) {
+    if (!DAT_00918ea8.mValues.mUnknown5b5) {
         DAT_008d2768.DenormalizePerspectivePoint(
             front, DAT_008d2768.GetFrontClippingDistance(), start);
         DAT_008d2768.DenormalizePerspectivePoint(

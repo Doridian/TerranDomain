@@ -7,6 +7,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -49,7 +50,7 @@ S32 EEE2DParticle::FUN_004f8512(List *lists)
     if (result == keseOK) {
         result = FUN_004dde48();
         if (result == keseOK) {
-            GETexture *texture = mEffect->GetTexture(DAT_00919428);
+            GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
             lists[kEffectsWithWater][texture].push_back(this);
         }

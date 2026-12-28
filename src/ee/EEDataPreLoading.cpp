@@ -154,7 +154,7 @@ static void FUN_004cede4(U32)
 
 void EEDataPreLoading::FUN_004ceb70(bool isLoaded, bool freesOld)
 {
-    EEGameOptions options(EEGameOptions::DAT_0091881c);
+    EEGameOptions options(EEWorld::DAT_00918300.mUnknown51c);
     UWideString error;
     S32 priority = mThread->GetPriority();
     bool isOwnMap;
@@ -164,8 +164,8 @@ void EEDataPreLoading::FUN_004ceb70(bool isLoaded, bool freesOld)
     gUserInterfaceThread->FUN_0066214c(0x7653);
     if (!isLoaded)
         FUN_00534d67();
-    if (EEGameOptions::DAT_0091881c.mGameType == kGameTypeCampaign || EEGameOptions::DAT_0091881c.mGameType == kGameTypeScenario
-        || EEGameOptions::DAT_0091881c.mGameType == kGameTypeSavedGame) {
+    if (EEWorld::DAT_00918300.mUnknown51c.mGameType == kGameTypeCampaign || EEWorld::DAT_00918300.mUnknown51c.mGameType == kGameTypeScenario
+        || EEWorld::DAT_00918300.mUnknown51c.mGameType == kGameTypeSavedGame) {
         isOwnMap = true;
         EEWorld::DAT_00918300.mUnknownb98 = true;
     } else {

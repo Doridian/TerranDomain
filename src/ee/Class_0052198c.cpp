@@ -6,6 +6,7 @@
 #include "EECivilizationManager.h"
 #include "EEGameOptions.h"
 #include "EEPlayer.h"
+#include "EEWorld.h"
 
 UString Class_0052198c::DAT_009132e8("EECivilization-NumPurchasedUpgrades");
 UString Class_0052198c::DAT_009132d0("EECivilization-PurchasedUpgrade");
@@ -39,7 +40,7 @@ bool Class_0052198c::FUN_005219f8(unsigned short bonus, U32 *cost, const std::ve
 
     if (cost != NULL)
         *cost = total;
-    if (total <= mPoints || !EEGameOptions::DAT_0091881c.mAllowCustomCivs)
+    if (total <= mPoints || !EEWorld::DAT_00918300.mUnknown51c.mAllowCustomCivs)
         canBuy = true;
     return canBuy;
 }

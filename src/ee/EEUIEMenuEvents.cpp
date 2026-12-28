@@ -11,6 +11,7 @@
 #include "Class_0052aa81.h"
 #include "EEAJoinOrHostAGame.h"
 #include "EEGameOptions.h"
+#include "EEGameState.h"
 #include "EEServer.h"
 #include "EEUIEvents.h"
 #include "EEUIManager.h"
@@ -66,7 +67,7 @@ S32 EEUIEMSEExitGame::ProcessEvent(UIForm *, UIEntity *)
 S32 EEUIEMSESinglePlayer::ProcessEvent(UIForm *form, UIEntity *)
 {
     ((EEUIManager *)form->GetManager())->mUnknown13c = false;
-    DAT_00917998 = false;
+    DAT_00917588.mOptions.mField_408 = false;
 
     UIEvent *event = new EEUIESPEOpen;
 
@@ -81,7 +82,7 @@ S32 EEUIEMSEMultiPlayer::ProcessEvent(UIForm *form, UIEntity *)
     EEUIManager *manager = (EEUIManager *)form->GetManager();
 
     manager->mUnknown13c = false;
-    DAT_00917998 = true;
+    DAT_00917588.mOptions.mField_408 = true;
     if (FUN_0067f2a5(false))
         FUN_0067dcef();
     else {
@@ -120,7 +121,7 @@ S32 EEUIEMSEOpen::ProcessEvent(UIForm *form, UIEntity *)
 S32 EEUIEEEESubMenuOpen::ProcessEvent(UIForm *form, UIEntity *)
 {
     ((EEUIManager *)form->GetManager())->mUnknown13c = false;
-    DAT_00917998 = false;
+    DAT_00917588.mOptions.mField_408 = false;
     form->GetManager()->Push(form->GetManager()->GetFormByID(kFormTools));
     return 0;
 }
@@ -128,7 +129,7 @@ S32 EEUIEEEESubMenuOpen::ProcessEvent(UIForm *form, UIEntity *)
 S32 EEUIEEEEEditor::ProcessEvent(UIForm *form, UIEntity *)
 {
     ((EEUIManager *)form->GetManager())->mUnknown13c = false;
-    DAT_00917998 = false;
+    DAT_00917588.mOptions.mField_408 = false;
     form->GetManager()->Push(form->GetManager()->GetFormByID(kFormCampaignEditor));
     return 0;
 }
@@ -192,8 +193,8 @@ S32 EEUIESPERandomMap::ProcessEvent(UIForm *form, UIEntity *)
     EEPlayerOptions nobody;
     UIManager *manager = form->GetManager();
 
-    EEGameOptions::DAT_0091881c.mLock->WriteLock();
-    EEGameOptions::DAT_0091881c = DAT_00918ea8.FUN_0049740f();
+    EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+    EEWorld::DAT_00918300.mUnknown51c = DAT_00918ea8.FUN_0049740f();
     name = ((UIEditBox *)form->GetControl(kSinglePlayerName))->GetText(0);
     if (name.GetLength() == 0)
         gResource->GetString(kStringDefaultName, name);
@@ -214,13 +215,13 @@ S32 EEUIESPERandomMap::ProcessEvent(UIForm *form, UIEntity *)
         computer.mIsReady = true;
         computer.mType = kPlayerTypeComputer;
         nobody.mPlayer = kPlayerTypeClosed;
-        EEGameOptions::DAT_0091881c.mField_408 = false;
-        EEGameOptions::DAT_0091881c.mPlayers[own.mPlayer] = own;
-        EEGameOptions::DAT_0091881c.mPlayers[computer.mPlayer] = computer;
-        EEPlayerOptions *player = &EEGameOptions::DAT_0091881c.mPlayers[2];
+        EEWorld::DAT_00918300.mUnknown51c.mField_408 = false;
+        EEWorld::DAT_00918300.mUnknown51c.mPlayers[own.mPlayer] = own;
+        EEWorld::DAT_00918300.mUnknown51c.mPlayers[computer.mPlayer] = computer;
+        EEPlayerOptions *player = &EEWorld::DAT_00918300.mUnknown51c.mPlayers[2];
         for (U32 i = 2; i < kNumPlayerOptions; i++, player++)
             *player = nobody;
-        EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
 
         UIEvent *event = new EEUIELEActivateSinglePlayer;
 
@@ -236,7 +237,7 @@ S32 EEUIESPERandomMap::ProcessEvent(UIForm *form, UIEntity *)
         SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
         gResource->GetString(kStringInvalidName, name);
         gUIManager->FUN_0065c6a9(name, 1, 0, NULL, true);
-        EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
+        EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
     }
     return 0;
 }

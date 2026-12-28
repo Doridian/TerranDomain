@@ -23,7 +23,6 @@ class GE3DLine;
 class GE3DPoint;
 class GETransformation;
 
-extern U32 DAT_0091941c;                        // how much detail of effects is shown: their mField_e4 is at most this
 
 class EEEffectManager : public FSRestorable {
 public:

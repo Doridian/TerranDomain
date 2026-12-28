@@ -6,6 +6,7 @@
 #include "../lle/SESMInstanceNode.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -53,7 +54,7 @@ S32 EEE2DImpact::FUN_004f8512(List *lists)
         mDrawnFrame = mFrame;
         mDrawnPoint = mPoint;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -83,7 +84,7 @@ S32 EEE2DImpact::Slot18()
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     float size = mEffect->GetField_7c();
     float left;
 
@@ -117,7 +118,7 @@ S32 EEE2DImpact::Slot18()
     model->SetGraphicsScale(size);
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);
@@ -272,11 +273,11 @@ S32 EEE2DImpactBlood::Slot18()
 {
     S32 result = keseOK;
 
-    if (DAT_0091945e) {
+    if (DAT_00918ea8.mValues.mShowBlood) {
         GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
         GEModel *model = mModel;
         GEMaterial *material = model->GetMaterial(0);
-        U32 screen = DAT_00919428;
+        U32 screen = DAT_00918ea8.mValues.mScreenID;
         float size = mEffect->GetField_7c();
 
         GERasterizer *rasterizer = DAT_00919794;
@@ -302,7 +303,7 @@ S32 EEE2DImpactBlood::Slot18()
         model->PrepareTransforms();
         model->GetMaterial(0)->SetColor(DAT_008d2150);
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
         model->GetMaterial(0)->SetColor(DAT_008d2140);

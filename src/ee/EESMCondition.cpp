@@ -2,6 +2,7 @@
 #include "EESMCondition.h"
 
 #include "../lle/FSFile.h"
+#include "Class_0052aa81.h"
 #include "EEComputerPlayer.h"
 #include "EEPhysics.h"
 #include "EEPlayer.h"
@@ -225,7 +226,7 @@ bool EESMCondition::FUN_005aa80b()
             goesOn = result;
         }
         if (mTestDifficulty && goesOn)
-            result = DAT_009193f0 == mDifficulty;
+            result = DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel == mDifficulty;
         break;
     case kConditionChat: {
         UWideString wanted(mChat);

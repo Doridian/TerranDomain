@@ -191,7 +191,7 @@ void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage)
 {
     S32 resource = unit->mResource;
     S32 carried = unit->mResourceAmount;
-    S32 amount = URound(EEGameVariant::Get(DAT_009187f8)->GetField_bc() * carried);
+    S32 amount = URound(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_bc() * carried);
 
     if ((resource == 5 || resource == 6 || resource == 4) && unit->mUnknown1f4 != NULL
         && storage->FUN_00489d06(unit->mUnknown1f4) <= DAT_00833ab4) {

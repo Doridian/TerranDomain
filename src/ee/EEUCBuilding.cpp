@@ -5,6 +5,7 @@
 #include "../lle/GETransformation.h"
 #include "../lle/GEVector.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEAirTrafficControl.h"
 #include "EECCVolcano.h"
 #include "EECalamityClass.h"
@@ -556,7 +557,7 @@ void EEUCBuilding::FUN_00623dff(EEPlayer *player)
 void EEUCBuilding::FUN_00606844(EEComplexUnit *unit)
 {
     if ((mIndex == kUnitDock || mIndex == kUnitNavalYard) && mField_25c != NULL && unit->mHitPoints != 0
-        && (U32)mField_25c->mField_e4 <= DAT_0091941c)
+        && (U32)mField_25c->mField_e4 <= DAT_00918ea8.mValues.mEffectDetail)
         FUN_00624d47(unit);
 }
 

@@ -11,6 +11,7 @@
 #include "../lle/GETexture.h"
 #include "../lle/GETextureManager.h"
 #include "../lle/GEWindow.h"
+#include "Class_0052aa81.h"
 #include "EEGraphicObject.h"
 #include "EEROUserInterface.h"
 #include "EEUIFScenarioEditor.h"
@@ -19,6 +20,8 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "MinMax.h"
+
+S32 DAT_00912d60;
 
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Graphics Thread\\EEROUnits.cpp"
 
@@ -92,7 +95,7 @@ void EEROUnits::FUN_005067d4()
 
 void EEROUnits::FUN_00509d0b()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
@@ -106,7 +109,7 @@ void EEROUnits::FUN_00509d0b()
             DAT_00912d44[0]->SetGraphicsPostModelTransform(unit->mTransform);
             DAT_00912d44[0]->SetGraphicsScale(unit->mUnknownec);
             DAT_00912d44[0]->PrepareTransforms();
-            DAT_00919794->Draw(DAT_00912d44[0], screen, 1.0f, DAT_00919461);
+            DAT_00919794->Draw(DAT_00912d44[0], screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
         }
     }
 }
@@ -115,7 +118,7 @@ void EEROUnits::FUN_00509e00()
 {
     GETransformation transformation;
     RenderLists::UnitMap::iterator entry;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetCulling(kCullNone);
@@ -150,14 +153,14 @@ void EEROUnits::FUN_00509e00()
             DAT_00912d40->SetGraphicsPostModelTransform(transformation);
             DAT_00912d40->SetGraphicsScale(unit->mUnknownec);
             DAT_00912d40->PrepareTransforms();
-            DAT_00919794->Draw(DAT_00912d40, screen, 1.0f, DAT_00919461);
+            DAT_00919794->Draw(DAT_00912d40, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
         }
     }
 }
 
 void EEROUnits::FUN_00509fdd(RenderUnit &unit, const GEColor &color, const GEColor &restColor, float share, S32 row)
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GERectangle rectangle;
     GERectangle otherRectangle;
     GE3DPoint point;
@@ -248,7 +251,7 @@ void EEROUnits::FUN_0050a4a1(RenderPlacedBuilding &building)
     GE3DPoint place;
     GE2DPoint corner;
     GERFogAttributes fogAttributes;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     S32 size = building.mSize;
     S32 tileX = building.mTileX;
     U32 lineCount = 0;
@@ -264,7 +267,7 @@ void EEROUnits::FUN_0050a4a1(RenderPlacedBuilding &building)
     memset(isEdgeAlongY, 0, sizeof(isEdgeAlongY));
     building.mOpacity = 1.0f;
     if (building.mScale != 0.0f) {
-        DAT_00919794->SetShadingColorSource(kShadingColorMaterial, DAT_00919428);
+        DAT_00919794->SetShadingColorSource(kShadingColorMaterial, DAT_00918ea8.mValues.mScreenID);
         FUN_00504ba4();
         if (building.mCanBeThere) {
             FUN_0050b4ac(building);
@@ -294,7 +297,7 @@ void EEROUnits::FUN_0050a4a1(RenderPlacedBuilding &building)
     if (building.mClass->Slot54()) {
         FUN_0050496b();
         FUN_0050486a();
-        DAT_00919794->SetShadingColorSource(kShadingColorVertex, DAT_00919428);
+        DAT_00919794->SetShadingColorSource(kShadingColorVertex, DAT_00918ea8.mValues.mScreenID);
         DAT_008d2768.SetDepthRange(0.0f, 0.0f);
         DAT_00919794->SetViewport(DAT_008d2768, screen);
         DAT_00919794->SetZBuffer(kZBufferTest, screen);
@@ -427,7 +430,7 @@ void EEROUnits::FUN_0050a4a1(RenderPlacedBuilding &building)
 void EEROUnits::FUN_0050ac6d()
 {
     RenderLists::UnitMap::iterator entry;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetCulling(kCullNone);
@@ -448,7 +451,7 @@ void EEROUnits::FUN_0050ac6d()
 
             DAT_00912d44[circle]->SetGraphicsScale(margin + unit->mUnknownec);
             DAT_00912d44[circle]->PrepareTransforms();
-            DAT_00919794->Draw(DAT_00912d44[circle], screen, 1.0f, DAT_00919461);
+            DAT_00919794->Draw(DAT_00912d44[circle], screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
         }
     }
     if (EEWorld::DAT_00918300.mUnknownb9c) {
@@ -463,7 +466,7 @@ void EEROUnits::FUN_0050ac6d()
                     DAT_00912d44[0]->SetGraphicsPostModelTransform(unit->mTransform);
                     DAT_00912d44[0]->SetGraphicsScale(radius);
                     DAT_00912d44[0]->PrepareTransforms();
-                    DAT_00919794->Draw(DAT_00912d44[0], screen, 1.0f, DAT_00919461);
+                    DAT_00919794->Draw(DAT_00912d44[0], screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
                 }
             }
         }
@@ -472,7 +475,7 @@ void EEROUnits::FUN_0050ac6d()
 
 void EEROUnits::FUN_0050ae59(GETransformation &transformation, RenderSimpleObject &object)
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = object.mGraphic->mModels[object.mAnimation];
     GETexture *texture = object.mGraphic->mTextures[object.mAnimation];
 
@@ -494,13 +497,13 @@ void EEROUnits::FUN_0050ae59(GETransformation &transformation, RenderSimpleObjec
         transformation.SetPosition(object.mPosition);
         model->SetGraphicsPostModelTransform(transformation);
         model->PrepareTransforms();
-        DAT_00919794->Draw(model, screen, object.mGraphic->mField_2b4, DAT_00919461);
+        DAT_00919794->Draw(model, screen, object.mGraphic->mField_2b4, DAT_00918ea8.mValues.mUnknown5b5);
     }
 }
 
 void EEROUnits::FUN_0050af9b(RenderSimpleObject &object)
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GERectangle rectangle;
     GERectangle otherRectangle;
     GE3DPoint point;
@@ -554,7 +557,7 @@ void EEROUnits::FUN_0050b235(RenderLists::SimpleMap &objects)
 {
     GETransformation transformation;
     RenderLists::SimpleMap::iterator entry;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     bool canModulateAlpha = DAT_00919794->GetCanModulateTextureAlpha(screen);
 
     FUN_00504a81();
@@ -580,7 +583,7 @@ void EEROUnits::FUN_0050b235(RenderLists::SimpleMap &objects)
 void EEROUnits::FUN_0050b348()
 {
     GETransformation transformation;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetCulling(kCullNone);
@@ -594,7 +597,7 @@ void EEROUnits::FUN_0050b348()
             DAT_00912d44[0]->SetGraphicsScale(object->mUnknown14);
             DAT_00912d44[0]->PrepareTransforms();
         }
-        DAT_00919794->Draw(DAT_00912d44[0], screen, 1.0f, DAT_00919461);
+        DAT_00919794->Draw(DAT_00912d44[0], screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
     }
 }
 
@@ -618,7 +621,7 @@ void EEROUnits::FUN_0050b4ac(RenderUnit &unit)
 {
     GETransformation turn;
     GETransformation place;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = unit.mGraphic->mModels[unit.mAnimation];
     GETexture *texture = unit.mGraphic->mTextures[unit.mAnimation];
     U32 turretCount = unit.mTurretAngles.size();
@@ -675,16 +678,16 @@ void EEROUnits::FUN_0050b4ac(RenderUnit &unit)
         model->SetGraphicsNextFrame(unit.mNextFrame);
         model->SetGraphicsScale(unit.mScale);
         model->SetGraphicsPostModelTransform(unit.mTransform);
-        model->SetFractionalFramePosition(DAT_0091944f ? unit.mFrameFraction : 0.0f);
+        model->SetFractionalFramePosition(DAT_00918ea8.mValues.mAnimationSmoothing ? unit.mFrameFraction : 0.0f);
         model->PrepareTransforms();
         if (unit.mIndex == kUnitWaypoint)
             model->GetMaterial(0)->SetColor(unit.mTint);
-        if (DAT_00919418 == 0)
-            DAT_00919794->Draw(model, screen, unit.mGraphic->mField_2b4, DAT_00919461);
-        else if (DAT_00919418 == 1)
-            DAT_00919794->Draw(model, screen, unit.mGraphic->mField_2b4 * 0.5f, DAT_00919461);
+        if (DAT_00918ea8.mValues.mModelDetail == 0)
+            DAT_00919794->Draw(model, screen, unit.mGraphic->mField_2b4, DAT_00918ea8.mValues.mUnknown5b5);
+        else if (DAT_00918ea8.mValues.mModelDetail == 1)
+            DAT_00919794->Draw(model, screen, unit.mGraphic->mField_2b4 * 0.5f, DAT_00918ea8.mValues.mUnknown5b5);
         else
-            DAT_00919794->Draw(model, screen, 1.0f, DAT_00919461);
+            DAT_00919794->Draw(model, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
         if (unit.mBuildingSite != NULL && unit.mBuildingSite->mField_6c && unit.mBuildingSite->mModel != NULL) {
             GEModel *site = unit.mBuildingSite->mModel;
 
@@ -696,14 +699,14 @@ void EEROUnits::FUN_0050b4ac(RenderUnit &unit)
             site->SetGraphicsPostModelTransform(place);
             site->SetGraphicsScale(unit.mScale);
             site->PrepareTransforms();
-            DAT_00919794->Draw(site, screen, unit.mGraphic->mField_2b4, DAT_00919461);
+            DAT_00919794->Draw(site, screen, unit.mGraphic->mField_2b4, DAT_00918ea8.mValues.mUnknown5b5);
         }
     }
 }
 
 void EEROUnits::FUN_0050b9a4(RenderLists::UnitMap &units)
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     RenderLists::UnitMap::iterator entry;
     GERFogAttributes fogAttributes;
     U32 fog = 0;
@@ -764,7 +767,7 @@ void EEROUnits::FUN_0050bc0b()
     U32 count;
     U32 i;
 
-    DAT_00919794->SetBlending(kBlendOne, kBlendZero, DAT_00919428);
+    DAT_00919794->SetBlending(kBlendOne, kBlendZero, DAT_00918ea8.mValues.mScreenID);
     DAT_00919794->SetCulling(kCullNone);
     FUN_0050496b();
     barWidth = width * kBarWidth;
@@ -789,9 +792,9 @@ void EEROUnits::FUN_00508390()
     RenderPlacedBuilding building;
     EEEffect::List::iterator list;
     std::deque<EEEffect *>::iterator effect;
-    float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(DAT_00919428);
+    float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(DAT_00918ea8.mValues.mScreenID);
     S32 buildingCount = DAT_008d2cb8.mPlacedBuildings.size();
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     FUN_005047b2();
     if (!EEWorld::DAT_00918300.mUnknownba0) {
@@ -800,7 +803,7 @@ void EEROUnits::FUN_00508390()
         DAT_00919794->SetViewport(DAT_008d2768, screen);
         DAT_00919794->SetZBuffer(kZBufferTest, screen);
         DAT_00919794->SetZCompare(kCompareLess, screen);
-        DAT_00919794->SetShadingColorSource(kShadingColorVertex, DAT_00919428);
+        DAT_00919794->SetShadingColorSource(kShadingColorVertex, DAT_00918ea8.mValues.mScreenID);
         FUN_0050b348();
         FUN_0050ac6d();
         FUN_00509e00();
@@ -809,7 +812,7 @@ void EEROUnits::FUN_00508390()
         DAT_00919794->SetZBuffer(kZBufferWrite | kZBufferTest, screen);
         DAT_00919794->SetZCompare(kCompareLessEqual, screen);
     }
-    DAT_00919794->SetShadingColorSource(kShadingColorMaterial, DAT_00919428);
+    DAT_00919794->SetShadingColorSource(kShadingColorMaterial, DAT_00918ea8.mValues.mScreenID);
     FUN_005047b2();
     FUN_0050b235(DAT_008d2cb8.mSimpleObjects);
     FUN_0050b9a4(DAT_008d2cb8.mUnits);
@@ -821,7 +824,7 @@ void EEROUnits::FUN_00508390()
         FUN_0050a4a1(building);
     }
     if (!EEWorld::DAT_00918300.mUnknownba0) {
-        DAT_00919794->SetShadingColorSource(kShadingColorVertex, DAT_00919428);
+        DAT_00919794->SetShadingColorSource(kShadingColorVertex, DAT_00918ea8.mValues.mScreenID);
         FUN_00509d0b();
         DAT_008d2768.SetDepthRange(0.0f, 0.0f);
         DAT_00919794->SetViewport(DAT_008d2768, screen);
@@ -841,7 +844,7 @@ void EEROUnits::FUN_00508390()
         EEEffect::FUN_004f9716();
         EEEffect::FUN_004f8c2b();
     }
-    DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, DAT_00919428);
+    DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, DAT_00918ea8.mValues.mScreenID);
 }
 
 void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
@@ -1017,7 +1020,7 @@ void EEROUnits::FUN_0050c1a2()
     DAT_00912cc8 = new GELine[kGridLineCount];
     for (i = 0; i < (S32)kGridLineCount; i++) {
         DAT_00912cc8[i].SetColor(DAT_00912cb8);
-        DAT_00912cc8[i].SetTexture(DAT_00912cc4, DAT_00919428);
+        DAT_00912cc8[i].SetTexture(DAT_00912cc4, DAT_00918ea8.mValues.mScreenID);
         DAT_00912cc8[i].SetTextureCoordinates(start, end);
     }
     name = "textures\\UnitSelection";
@@ -1130,13 +1133,13 @@ void EEROUnits::FUN_0050c1a2()
     DAT_00912d40->GetMaterial(0)->SetPolygonRangeLength(10, 0);
     DAT_00912d40->GetMaterial(0)->SetVertexStartingIndex(0);
     DAT_00912d40->GetMaterial(0)->SetVertexRangeLength(26);
-    DAT_00912d40->GetMaterial(0)->SetTexture(DAT_00912d54, DAT_00919428);
+    DAT_00912d40->GetMaterial(0)->SetTexture(DAT_00912d54, DAT_00918ea8.mValues.mScreenID);
     DAT_00912d40->ComputeModelNormals();
     DAT_00912d40->ComputeBoundingVolumes();
-    if (DAT_00919418 == 0)
+    if (DAT_00918ea8.mValues.mModelDetail == 0)
         sides = 6;
     else
-        sides = DAT_00919418 == 1 ? 8 : 10;
+        sides = DAT_00918ea8.mValues.mModelDetail == 1 ? 8 : 10;
 
     float angle = kTwoPi / sides;
 
@@ -1191,7 +1194,7 @@ void EEROUnits::FUN_0050c1a2()
         DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex1(j, vertex + 1);
         DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex2(j, 0);
         DAT_00912d44[i]->GetPolygonArray(0)->SetVertexIndex3(j, 1);
-        if (DAT_00919418 == 0) {
+        if (DAT_00918ea8.mValues.mModelDetail == 0) {
             DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 0);
             DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 1);
             DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 2);
@@ -1206,7 +1209,7 @@ void EEROUnits::FUN_0050c1a2()
             DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cd0, 11);
             for (j = 0; j < 12; j++)
                 DAT_00912d44[i]->GetVertexArray(0)->SetOpacity(1.0f, j);
-        } else if (DAT_00919418 == 1) {
+        } else if (DAT_00918ea8.mValues.mModelDetail == 1) {
             DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 0);
             DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912cf0, 1);
             DAT_00912d44[i]->GetVertexArray(0)->SetColor(DAT_00912ce0, 2);
@@ -1253,7 +1256,7 @@ void EEROUnits::FUN_0050c1a2()
         DAT_00912d44[i]->GetMaterial(0)->SetPolygonRangeLength(vertexCount, 0);
         DAT_00912d44[i]->GetMaterial(0)->SetVertexStartingIndex(0);
         DAT_00912d44[i]->GetMaterial(0)->SetVertexRangeLength(vertexCount);
-        DAT_00912d44[i]->GetMaterial(0)->SetTexture(DAT_00912d50, DAT_00919428);
+        DAT_00912d44[i]->GetMaterial(0)->SetTexture(DAT_00912d50, DAT_00918ea8.mValues.mScreenID);
         DAT_00912d44[i]->ComputeModelNormals();
         DAT_00912d44[i]->ComputeBoundingVolumes();
     }
@@ -1300,7 +1303,7 @@ void EEROUnits::FUN_0050dd81(const GE3DPoint &point, GE2DPoint &result)
     GE3DPoint normalized;
 
     DAT_008d2768.GetCameraInverse().Apply(point, seen);
-    if (!DAT_00919461)
+    if (!DAT_00918ea8.mValues.mUnknown5b5)
         DAT_008d2768.NormalizePerspectiveCameraPoint(seen, normalized, w);
     else
         DAT_008d2768.NormalizeOrthographicCameraPoint(seen, normalized, w);

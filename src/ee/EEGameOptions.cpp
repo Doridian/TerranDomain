@@ -4,6 +4,7 @@
 #include "../lle/FSFile.h"
 #include "../lle/TSLocks.h"
 #include "../lle/TSScheduler.h"
+#include "Class_0052aa81.h"
 #include "EEGameVariant.h"
 #include "EEStartingResources.h"
 #include "EEUIManager.h"
@@ -265,7 +266,7 @@ bool EEGameOptions::FUN_00524e74(UWideString &name) const
 
 void EEGameOptions::FUN_00524ed6()
 {
-    *this = DAT_00918eac;
+    *this = DAT_00918ea8.mValues;
     mGameType = 0;
     mStartingResources = EEStartingResources::FUN_0052577b() - 1;
     mGameVariant = 0;
@@ -290,8 +291,8 @@ void EEGameOptions::FUN_00524ed6()
     mField_407 = true;
     mField_409 = false;
     mDifficultyLevel = 0;
-    if (DAT_009193f0 < 3)
-        mDifficultyLevel = DAT_009193f0;
+    if (DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel < 3)
+        mDifficultyLevel = DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel;
     for (U32 i = 0; i < kNumPlayerOptions; i++)
         mPlayers[i] = DAT_00913390;
 }

@@ -622,7 +622,7 @@ S32 EEUIEPGSEOpen::ProcessEvent(UIForm *form, UIEntity *)
 
     if (background != NULL)
         form->RemoveBackground(background);
-    if (DAT_00919469 && (state == 1 || state == 2)) {
+    if (DAT_00918ea8.mValues.mTakeEndGameScreenshots && (state == 1 || state == 2)) {
         TMTime time;
 
         TMGetTimeOfDay(time);

@@ -3,11 +3,11 @@
 
 #include "EEInfluenceTable.h"
 #include "EEPhysics.h"
+#include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitsInArea.h"
 #include "../common/Spend.h"
 
-extern EEInfluenceTable *DAT_00918e20;
 
 // (our names)
 struct IsOnTiles {
@@ -61,7 +61,7 @@ void EEAIArea::FUN_00411242(const std::vector<U2DPoint<S32> > &tiles)
     mTiles.Create(tiles);
     mTiles.GetOnlyExtremeEdgePoints(corners);
     mHull.SetPoints(corners, false);
-    FUN_004112a0(DAT_00918e20);
+    FUN_004112a0(EEWorld::DAT_00918300.mInfluence);
 }
 
 void EEAIArea::FUN_004112a0(EEInfluenceTable *table)
@@ -160,7 +160,7 @@ void EEAIArea::FUN_0041166f()
     std::vector<U2DPoint<S32> > corners;
     mTiles.GetOnlyExtremeEdgePoints(corners);
     mHull.SetPoints(corners, false);
-    FUN_004112a0(DAT_00918e20);
+    FUN_004112a0(EEWorld::DAT_00918300.mInfluence);
 }
 
 bool EEAIArea::FUN_004116bc(const U2DPoint<S32> &tile)

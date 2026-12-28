@@ -6,3 +6,7 @@ EECPDiplomacyManager::EECPDiplomacyManager(EEComputerPlayer *player)
 }
 
 EECPDiplomacyManager::~EECPDiplomacyManager() {}
+
+void EECPDiplomacyManager::FUN_006048ab(U32)
+{
+}

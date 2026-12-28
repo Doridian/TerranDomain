@@ -4,6 +4,7 @@
 #include "../lle/GEModel.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicObject.h"
 #include "EEPlayer.h"
@@ -93,7 +94,7 @@ void EEUnitPicker::FUN_0050e5ba(const GERectangle &rectangle, EEPlayer *player, 
 
     mLock->Enter();
     if (mCount > 0) {
-        mViewport.GetFrustrumWorldPlanes(rectangle, planes, DAT_00919461);
+        mViewport.GetFrustrumWorldPlanes(rectangle, planes, DAT_00918ea8.mValues.mUnknown5b5);
         for (S32 entry = mCount - 1; entry >= 0; entry--) {
             EEComplexUnit *unit = mEntries[entry].mUnit->GetComplexUnit();
 
@@ -254,7 +255,7 @@ EEUnit *EEUnitPicker::FUN_0050ec37(const GE2DPoint &mouse, bool isGathering)
     EEUnit *unit = NULL;
     float perPixel = 1.0f / mViewport.GetHalfWidth();
     float tolerance = kDepthTolerance / (mViewport.GetRearClippingDistance() - mViewport.GetFrontClippingDistance());
-    float perWidth = 1.0f / (!DAT_0091986c ? DAT_009193fc : kEditorWidth);
+    float perWidth = 1.0f / (!DAT_0091986c ? DAT_00918ea8.mValues.mGameWindowWidth : kEditorWidth);
     U32 miss = mCount;
     U32 hit = mCount;
     U32 best = mCount;
@@ -380,7 +381,7 @@ void EEUnitPicker::FUN_0050f45a(const GERectangle &rectangle, U32 unitClass, std
     mLock->Enter();
     unitIDs.clear();
     if (mCount > 0) {
-        mViewport.GetFrustrumWorldPlanes(rectangle, planes, DAT_00919461);
+        mViewport.GetFrustrumWorldPlanes(rectangle, planes, DAT_00918ea8.mValues.mUnknown5b5);
         for (S32 i = mCount - 1; i >= 0; i--) {
             EEUnit *unit = mEntries[i].mUnit;
 
@@ -440,8 +441,8 @@ void EEUnitPicker::FUN_0050f663()
 {
     FUN_0050f5ef();
     mViewport = DAT_008d2768;
-    mIsOrthographic = DAT_00919461;
-    mTransparency = DAT_00919448;
+    mIsOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
+    mTransparency = DAT_00918ea8.mValues.mUnknown59c;
 }
 
 void EEUnitPicker::FUN_0050f691(EEComplexUnit *unit)

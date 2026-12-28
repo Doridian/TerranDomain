@@ -5,6 +5,7 @@
 #include "../lle/GEText.h"
 #include "../lle/UIForm.h"
 #include "../lle/UWideString.h"
+#include "Class_0052aa81.h"
 #include "EEPhysics.h"
 #include "EEROUnits.h"
 #include "EEUIFMainGame.h"
@@ -41,7 +42,7 @@ S32 EEE3DGoal::Slot0c()
     GERectangle view;
     GEText text = gFontTahoma10;
     UWideString time;
-    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
+    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID);
 
     if (mTime > 0) {
         U32 seconds;

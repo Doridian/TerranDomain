@@ -9,6 +9,7 @@
 #include "../lle/FSFile.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GEWindow.h"
+#include "Class_0052aa81.h"
 #include "DeleteAll.h"
 #include "EECameraControl.h"
 #include "EEGraphics.h"
@@ -1941,7 +1942,7 @@ void EEScenarioManager::FUN_005a4f23()
         return;
     }
 
-    float speed = DAT_009193a8;
+    float speed = DAT_00918ea8.mValues.mSideScrollSpeed;
     float step = (EEWorld::DAT_00918300.mCamera.GetZoom() + 0.5f) * speed;
     float x = place.GetX() - mUnknown208;
     float xSize = MAGNITUDE(x);

@@ -4,6 +4,7 @@
 #include "../lle/GETransformation.h"
 #include "../lle/GEViewport.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEMap.h"
@@ -25,7 +26,7 @@ S32 EEEffect3D::FUN_004f8512(List *lists)
         GE3DPoint normalized;
         S32 x = UMFloor(location.GetX());
         S32 y = UMFloor(location.GetY());
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
         float w;
         RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
 

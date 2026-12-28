@@ -16,6 +16,7 @@
 #include "Class_0052aa81.h"
 #include "EEASaveGame.h"
 #include "EEGameOptions.h"
+#include "EEGameState.h"
 #include "EEMessages.h"
 #include "EEPSaveGameHeader.h"
 #include "EEServer.h"
@@ -86,9 +87,9 @@ S32 EEUIESLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
             gUserInterfaceThread->FUN_00661cb8(*file);
             delete file;
             if (!EEWorld::DAT_00918300.mUnknownb97 && gUIManager->mUnknown13c == true)
-                DAT_00919384 = name;
+                DAT_00918ea8.mValues.mLastScenarioFile = name;
             else
-                DAT_00919374 = name;
+                DAT_00918ea8.mValues.mLastGameFile = name;
         }
     }
     return 0;
@@ -124,7 +125,7 @@ S32 EEUIESLESaveFile::ProcessEvent(UIForm *form, UIEntity *)
         name = ((UIEditBox *)form->GetControl(kFileName))->GetLine(0);
         if (name.GetLength() > 0) {
             if (gUIManager->mUnknown13c != true && EEWorld::DAT_00918300.mUnknownb97) {
-                DAT_00919374 = name;
+                DAT_00918ea8.mValues.mLastGameFile = name;
                 if (DAT_0091984c->IsServer() && DAT_0091984c->GetNumberOfCTsProcessedInPhysics() > 0) {
                     fileName = mDirectory + name + mExtension;
 
@@ -142,7 +143,7 @@ S32 EEUIESLESaveFile::ProcessEvent(UIForm *form, UIEntity *)
                 }
             } else {
                 fileName = name + mExtension;
-                DAT_00919384 = name;
+                DAT_00918ea8.mValues.mLastScenarioFile = name;
 
                 EEAction *action = new EEASaveGame(fileName, true, mDirectory);
 
@@ -194,7 +195,7 @@ S32 EEUIESLLoadScreen::ProcessEvent(UIForm *, UIEntity *)
         path->AddDirectory(directory, true);
         list->SetSearchPaths(path);
         list->CreateEntries(1);
-        last = gUIManager->mUnknown13c ? DAT_00919384 : DAT_00919374;
+        last = gUIManager->mUnknown13c ? DAT_00918ea8.mValues.mLastScenarioFile : DAT_00918ea8.mValues.mLastGameFile;
         if (list->FindString(last, index) == true) {
             list->ChangeSelectionIndex(index, true, false);
             list->SetStartingDisplayLine(index);
@@ -232,7 +233,7 @@ S32 EEUIESLSaveScreen::ProcessEvent(UIForm *, UIEntity *)
     path->AddDirectory(directory, true);
     list->SetSearchPaths(path);
     list->CreateEntries(1);
-    last = gUIManager->mUnknown13c ? DAT_00919384 : DAT_00919374;
+    last = gUIManager->mUnknown13c ? DAT_00918ea8.mValues.mLastScenarioFile : DAT_00918ea8.mValues.mLastGameFile;
     if (list->FindString(last, index) == true) {
         list->ChangeSelectionIndex(index, true, false);
         list->SetStartingDisplayLine(index);
@@ -274,7 +275,7 @@ S32 EEUIESCLLoadScreen::ProcessEvent(UIForm *, UIEntity *)
         path->AddDirectory(directory, true);
         list->SetSearchPaths(path);
         list->CreateEntries(1);
-        last = DAT_00919384;
+        last = DAT_00918ea8.mValues.mLastScenarioFile;
         if (list->FindString(last, index) == true) {
             list->ChangeSelectionIndex(index, true, false);
             list->SetStartingDisplayLine(index);
@@ -309,7 +310,7 @@ S32 EEUIESCLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
                 manager->mMedia = header.mMedia;
                 manager->FUN_005c22a0(file);
                 manager->mIsCampaign = false;
-                DAT_00919384 = file->GetFile().GetIndexedSubstring(0, file->GetFile().GetLength() - kExtensionLength);
+                DAT_00918ea8.mValues.mLastScenarioFile = file->GetFile().GetIndexedSubstring(0, file->GetFile().GetLength() - kExtensionLength);
                 gUserInterfaceThread->FUN_00661e5d(introduction);
             } else {
                 gResource->GetString(kStringBadFile, text);
@@ -369,7 +370,7 @@ S32 EEUIESPLLoadScreen::ProcessEvent(UIForm *, UIEntity *)
         path->AddDirectory(directory, true);
         list->SetSearchPaths(path);
         list->CreateEntries(1);
-        last = gUIManager->mUnknown13c ? DAT_00919384 : DAT_00919374;
+        last = gUIManager->mUnknown13c ? DAT_00918ea8.mValues.mLastScenarioFile : DAT_00918ea8.mValues.mLastGameFile;
         if (list->FindString(last, index) == true) {
             list->ChangeSelectionIndex(index, true, false);
             list->SetStartingDisplayLine(index);
@@ -394,20 +395,20 @@ S32 EEUIESPLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
         SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
         if (FUN_005408fc(fileName, mDirectory, file) == keseOK && file->Open(1) == keseOK) {
             if (FUN_0054139e(file, error)) {
-                EEGameOptions::DAT_0091881c.mLock->WriteLock();
-                EEGameOptions::DAT_0091881c.FUN_00524ed6();
-                EEGameOptions::DAT_0091881c.mGameType = 2;
-                EEGameOptions::DAT_0091881c.SetMapType(file->GetFile());
-                EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
-                DAT_00919374 = file->GetFile().GetIndexedSubstring(0, file->GetFile().GetLength() - kExtensionLength);
+                EEWorld::DAT_00918300.mUnknown51c.mLock->WriteLock();
+                EEWorld::DAT_00918300.mUnknown51c.FUN_00524ed6();
+                EEWorld::DAT_00918300.mUnknown51c.mGameType = 2;
+                EEWorld::DAT_00918300.mUnknown51c.SetMapType(file->GetFile());
+                EEWorld::DAT_00918300.mUnknown51c.mLock->WriteUnlock();
+                DAT_00918ea8.mValues.mLastGameFile = file->GetFile().GetIndexedSubstring(0, file->GetFile().GetLength() - kExtensionLength);
                 SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
                 delete file;
-                DAT_00917998 = false;
+                DAT_00917588.mOptions.mField_408 = false;
                 delete DAT_0091984c;
                 DAT_0091984c = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
                 ((EEServer *)DAT_0091984c)->StartThreads();
                 ((EEServer *)DAT_0091984c)->mNumStartLoadingResponses = 0;
-                DAT_00917968 = 2;
+                DAT_00917588.mOptions.mGameType = 2;
                 ((EEServer *)DAT_0091984c)->StopPing();
                 ((EEServer *)DAT_0091984c)->mLoadingState = 1;
                 DAT_0091984c->ProcessLocalUserInput(new EEMStartLoading(1, TMGetTime()), kNESlotAll);
@@ -437,5 +438,11 @@ S32 EEUIESPLEOpen::ProcessEvent(UIForm *, UIEntity *)
 
     gUserInterfaceThread->FUN_00661cf8(event, NULL);
     event->Dereference();
+    return 0;
+}
+
+S32 EEUIESLECancelSave::ProcessEvent(UIForm *, UIEntity *)
+{
+    gUserInterfaceThread->FUN_00661db4(NULL);
     return 0;
 }

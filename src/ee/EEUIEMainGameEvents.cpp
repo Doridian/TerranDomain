@@ -151,6 +151,12 @@ S32 EEUIEMGOEGameBriefing::ProcessEvent(UIForm *, UIEntity *)
     return 0;
 }
 
+S32 EEUIEMGDisplayScenarioIntro::ProcessEvent(UIForm *, UIEntity *)
+{
+    FUN_00662f64();
+    return 0;
+}
+
 S32 EEUIEMGEnterShiftMode::ProcessEvent(UIForm *, UIEntity *)
 {
     DAT_0091984c->ProcessLocalUserInput(new EEMEnterShiftMode(gPhysicsThread->mTime), kNESlotAll);
@@ -214,7 +220,7 @@ S32 EEUIEMGEnterScenarioEditor::ProcessEvent(UIForm *, UIEntity *)
         EEWorld::DAT_00918300.mUnknownb18->Leave();
         NEProtocol::GetProtocol(0, protocol);
         EEWorld::DAT_00918300.FUN_0053153e(kNoSlot, EEWorld::DAT_00918300.GetOwnPlayer()->GetUnknown464(), 1,
-                                           protocol->GetLocalAddress(DAT_00919420), 0);
+                                           protocol->GetLocalAddress(DAT_00918ea8.mValues.mNetworkAdapter), 0);
         gPhysicsThread->mThread->Post(kPhysicsStop, NULL, NULL, true);
         result = gUserInterfaceThread->FUN_00661c2e(gUIManager->GetUnknown13c());
         gUserInterfaceThread->FUN_00661c5e(true);
@@ -338,8 +344,8 @@ S32 EEUIEMGToggleShowHiddenUnits::ProcessEvent(UIForm *, UIEntity *)
 {
     UWideString text;
 
-    if (DAT_00919448 == kHiddenUnitsNever) {
-        DAT_00919448 = kHiddenUnitsShown;
+    if (DAT_00918ea8.mValues.mUnknown59c == kHiddenUnitsNever) {
+        DAT_00918ea8.mValues.mUnknown59c = kHiddenUnitsShown;
         gResource->GetString(kStringHiddenUnits, text);
         for (RTSUnit *unit = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; unit != NULL; unit = unit->mLink->mNext) {
             EEComplexUnit *complexUnit = ((EEUnit *)unit)->GetComplexUnit();
@@ -347,11 +353,11 @@ S32 EEUIEMGToggleShowHiddenUnits::ProcessEvent(UIForm *, UIEntity *)
             if (complexUnit != NULL && complexUnit->mUnknown346)
                 complexUnit->mUnknown44_4 = 1;
         }
-    } else if (DAT_00919448 == kHiddenUnitsShown) {
-        DAT_00919448 = kHiddenUnitsOther;
+    } else if (DAT_00918ea8.mValues.mUnknown59c == kHiddenUnitsShown) {
+        DAT_00918ea8.mValues.mUnknown59c = kHiddenUnitsOther;
         gResource->GetString(kStringHiddenUnits + 1, text);
     } else {
-        DAT_00919448 = kHiddenUnitsNever;
+        DAT_00918ea8.mValues.mUnknown59c = kHiddenUnitsNever;
         gResource->GetString(kStringHiddenUnits + 2, text);
     }
     gUserInterfaceThread->FUN_00661f79(text, 0);
@@ -381,7 +387,7 @@ S32 EEUIEMGTogglePerspective::ProcessEvent(UIForm *, UIEntity *)
         EEWorld::DAT_00918300.mCamera.FUN_0051ee01(0);
         gResource->GetString(kStringPerspective, text);
     }
-    DAT_009193c4 = EEWorld::DAT_00918300.mCamera.GetMode();
+    DAT_00918ea8.mValues.mZoomStyle = EEWorld::DAT_00918300.mCamera.GetMode();
     gUserInterfaceThread->FUN_00661f79(text, 0);
     return 0;
 }

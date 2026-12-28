@@ -10,6 +10,7 @@
 #include "../lle/UIStatusBar.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEPlayer.h"
 #include "EEUICPortrait.h"
@@ -130,7 +131,7 @@ static PictureSource DAT_009428b0[kPictureCount] = {
     PictureSource(47, GE2DPoint(0.0f, 0.0f), GE2DPoint(79.0f, 80.0f), 80, 80, true)
 };
 
-static bool DAT_009432a4;                       // the pictures are there
+bool DAT_009432a4;                              // the pictures are there
 
 // the next of the unit's attributes, whose number among them goes to place
 #define SHOW_ATTRIBUTE(count, place, picture, improvement) \
@@ -410,10 +411,10 @@ void EEUIFMGStatusBox::FUN_00655830()
     description.mCreateMIPMaps = true;
     for (i = 0; i < (S32)kPictureCount; i++)
         DAT_00942eb8[i].mBitmap = new GEBitmap;
-    description.mPixelDepth = DAT_00919434;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
     description.mCreateMIPMaps = false;
     description.mHasAlpha = true;
-    description.mMipLevelsToDrop = DAT_00919794->GetPrimarySurface(DAT_00919428)->GetWidth() <= 800 ? 1 : 0;
+    description.mMipLevelsToDrop = DAT_00919794->GetPrimarySurface(DAT_00918ea8.mValues.mScreenID)->GetWidth() <= 800 ? 1 : 0;
     improvements1 = gTextureManager->LoadTexture(UString("textures\\unit improvements_01"), description);
     SETUP_TEXTURE(improvements1);
     improvements2 = gTextureManager->LoadTexture(UString("textures\\unit improvements_02"), description);
@@ -474,7 +475,7 @@ void EEUIFMGStatusBox::FUN_00655830()
         leftBottom.SetV(rightBottom.GetV());
         rightTop = rightBottom;
         rightTop.SetV(leftTop.GetV());
-        bitmap->SetTexture(texture, DAT_00919428);
+        bitmap->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
         bitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
         bitmap->SetXYScale((float)DAT_009428b0[i].mWidth / width, (float)DAT_009428b0[i].mHeight / height);
     }
@@ -713,8 +714,8 @@ S32 EEUIFMGStatusBox::FUN_00656e5a()
     description.mIsTransparencyEnabled = false;
     description.mHasAlpha = true;
     description.mCreateMIPMaps = false;
-    description.mPixelDepth = DAT_00919434;
-    description.mMipLevelsToDrop = DAT_00919794->GetPrimarySurface(DAT_00919428)->GetWidth() <= 800 ? 1 : 0;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
+    description.mMipLevelsToDrop = DAT_00919794->GetPrimarySurface(DAT_00918ea8.mValues.mScreenID)->GetWidth() <= 800 ? 1 : 0;
     result = gTextureManager->ReloadTexture(UString("textures\\unit improvements_01"), description);
     if (result == 0) {
         result = gTextureManager->ReloadTexture(UString("textures\\unit improvements_02"), description);

@@ -3,6 +3,7 @@
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "DbRowReader.h"
+#include "EEGameState.h"
 
 EEWorldTable::EEWorldTable()
 {
@@ -24,7 +25,7 @@ S32 EEWorldTable::FUN_004d6c57(FSFileSpec &file)
         mRows[i] = row;
     }
     file.Close();
-    DAT_00917a64 = DAT_00917bb0.GetField_0(42);
+    DAT_00917588.mGameSpeed = DAT_00917bb0.GetField_0(42);
     return result;
 }
 

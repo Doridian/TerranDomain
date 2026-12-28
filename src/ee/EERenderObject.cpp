@@ -5,6 +5,7 @@
 #include "../lle/TMTimer.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEAmbientSoundManager.h"
 #include "EEAreaEffect.h"
 #include "EEComplexUnit.h"
@@ -104,6 +105,10 @@ float EERenderObject::DAT_009128e0;
 float EERenderObject::DAT_009128e4;
 bool EERenderObject::DAT_009128ec;
 bool EERenderObject::DAT_009128c8;
+bool DAT_009128c9;
+bool DAT_009128ca;
+bool DAT_009128cb;
+bool DAT_009128cc;
 GEBitmap *EERenderObject::DAT_009128c4;
 float EERenderObject::DAT_009128c0 = kOpaque - kCloakedOpacity;
 RenderUnit *EERenderObject::DAT_009128a4;
@@ -280,7 +285,7 @@ bool EERenderObject::FUN_005008b8(EEUnit *unit, RTSTile *tile, std::set<EEUnit *
                 if (isSeen) {
                     if (complexUnit != NULL) {
                         if (complexUnit->mClass->mClassType != kClassGate)
-                            isSeen = complexUnit->IsVisible(DAT_00919470, DAT_00919461);
+                            isSeen = complexUnit->IsVisible(DAT_00919470, DAT_00918ea8.mValues.mUnknown5b5);
                         if (isSeen && !DAT_0091986c) {
                             if (complexUnit->mClass->mIndex == kUnitPathPoint)
                                 isSeen = unit->mPlayer == player && FUN_00651420();
@@ -304,7 +309,7 @@ bool EERenderObject::FUN_005008b8(EEUnit *unit, RTSTile *tile, std::set<EEUnit *
                         model.SetModel(unit->FUN_006178fb()->GetModel(0));
                         model.SetFrame(0);
                         model.SetLocationAndScale(place, upgrade->mField_e8);
-                        isSeen = IsVisible(model, DAT_00919470, DAT_00919461);
+                        isSeen = IsVisible(model, DAT_00919470, DAT_00918ea8.mValues.mUnknown5b5);
                         if (isSeen)
                             isSeen = !unit->FUN_0046efcf() || unit->mPlayer == player;
                     }
@@ -329,7 +334,7 @@ bool EERenderObject::FUN_005008b8(EEUnit *unit, RTSTile *tile, std::set<EEUnit *
             model.SetModel(unit->FUN_006178fb()->GetModel(0));
             model.SetFrame(0);
             model.SetLocationAndScale(place, upgrade->mField_e8);
-            isSeen = IsVisible(model, DAT_00919470, DAT_00919461);
+            isSeen = IsVisible(model, DAT_00919470, DAT_00918ea8.mValues.mUnknown5b5);
         } else {
             isSeen = false;
         }
@@ -504,13 +509,13 @@ void EERenderObject::FUN_0050130d()
         view.SetTop(height * (1.0f - value) + kViewTop * value);
         view.SetBottom((1200.0f - height) * (1.0f - value) + kViewBottom * value);
         rectangle.SetLeft(0.0f);
-        rectangle.SetRight((float)DAT_009193fc);
+        rectangle.SetRight((float)DAT_00918ea8.mValues.mGameWindowWidth);
         rectangle.SetTop(0.0f);
-        rectangle.SetBottom(view.GetTop() * (DAT_009193f8 * (1.0f / 1200.0f)) + 1.0f);
-        DAT_00919794->Clear(black, rectangle, DAT_00919428);
-        rectangle.SetTop(view.GetBottom() * (DAT_009193f8 * (1.0f / 1200.0f)));
-        rectangle.SetBottom((float)DAT_009193f8);
-        DAT_00919794->Clear(black, rectangle, DAT_00919428);
+        rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)) + 1.0f);
+        DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
+        rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)));
+        rectangle.SetBottom((float)DAT_00918ea8.mValues.mGameWindowHeight);
+        DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         DAT_009128ec = false;
     }
     if (value != DAT_008a7f74) {
@@ -523,13 +528,13 @@ void EERenderObject::FUN_0050130d()
         view.SetBottom((1200.0f - height) * (1.0f - value) + kViewBottom * value);
         FUN_005351e8(view);
         rectangle.SetLeft(0.0f);
-        rectangle.SetRight((float)DAT_009193fc);
+        rectangle.SetRight((float)DAT_00918ea8.mValues.mGameWindowWidth);
         rectangle.SetTop(0.0f);
-        rectangle.SetBottom(view.GetTop() * (DAT_009193f8 * (1.0f / 1200.0f)) + 1.0f);
-        DAT_00919794->Clear(black, rectangle, DAT_00919428);
-        rectangle.SetTop(view.GetBottom() * (DAT_009193f8 * (1.0f / 1200.0f)));
-        rectangle.SetBottom((float)DAT_009193f8);
-        DAT_00919794->Clear(black, rectangle, DAT_00919428);
+        rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)) + 1.0f);
+        DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
+        rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)));
+        rectangle.SetBottom((float)DAT_00918ea8.mValues.mGameWindowHeight);
+        DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         if (value == 0.0f)
             DAT_009128ec = true;
         if (value == 1.0f) {
@@ -546,7 +551,7 @@ void EERenderObject::FUN_0050130d()
     const GETransformation &camera = EEWorld::DAT_00918300.mUnknown1c;
 
     DAT_00919470.SetCamera(camera);
-    DAT_00919794->SetViewport(DAT_00919470, DAT_00919428);
+    DAT_00919794->SetViewport(DAT_00919470, DAT_00918ea8.mValues.mScreenID);
     DAT_008d2768 = DAT_00919470;
     camera.Apply(forward, direction);
     DAT_00912540.mCameraYaw = UMArcTan2(-direction.GetX(), direction.GetY());
@@ -620,9 +625,9 @@ void EERenderObject::FUN_0050130d()
     }
     if (hasChanged && DAT_009128cb) {
         FUN_005049d6();
-        DAT_00919794->Light(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), DAT_00919428);
+        DAT_00919794->Light(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh(), DAT_00918ea8.mValues.mScreenID);
     }
-    DAT_00912540.mTransparency = DAT_00919448;
+    DAT_00912540.mTransparency = DAT_00918ea8.mValues.mUnknown59c;
     DAT_009128ca = true;
 }
 
@@ -779,7 +784,7 @@ void EERenderObject::FUN_00502224(EEDoppelganger *doppelganger, RenderSimpleObje
     model.SetModel(doppelganger->FUN_00406a92()->GetModel(animation));
     model.SetFrame(0);
     model.SetLocationAndScale(place, scale);
-    if (count < most && IsVisible(model, DAT_00919470, DAT_00919461)) {
+    if (count < most && IsVisible(model, DAT_00919470, DAT_00918ea8.mValues.mUnknown5b5)) {
         S32 hitPoints = ((EEPlayer *)doppelganger->FUN_005f3b59())
                             ->mUpgrades[doppelganger->mUnit->mClass->mIndex]->mHitPoints;
 
@@ -900,7 +905,7 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
                 object->mIsGate = true;
             }
         }
-        if (DAT_0091945f && complexUnit->mHitPoints != 0 && complexUnit->mUnknown1ec != NULL
+        if (DAT_00918ea8.mValues.mMusicEnabled && complexUnit->mHitPoints != 0 && complexUnit->mUnknown1ec != NULL
             && (complexUnit->mUnknown1ec->mKind == 2 || complexUnit->mUnknown1ec->mKind == 3
                 || complexUnit->mUnknown1ec->mKind == 11))
             frame.mFightingUnits += 1.0f;
@@ -1147,7 +1152,7 @@ void EERenderObject::FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *obje
     model.SetModel(doppelganger->FUN_00406a92()->GetModel(animation));
     model.SetFrame(0);
     model.SetLocationAndScale(place, scale);
-    if (count < most && IsVisible(model, DAT_00919470, DAT_00919461)) {
+    if (count < most && IsVisible(model, DAT_00919470, DAT_00918ea8.mValues.mUnknown5b5)) {
         object->mClass = doppelganger->mUnit->mClass;
         object->mType = doppelganger->mUnit->mClass->mClassType;
         object->mIndex = doppelganger->mUnit->mClass->GetIndex();
@@ -1209,19 +1214,19 @@ void EERenderObject::FUN_00503a7f()
 {
     SPEND(8, kNoItems.size());
     static U32 sLastTime = TMGetTime();
-    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
+    GEViewport &viewport = DAT_00919794->GetViewport(DAT_00918ea8.mValues.mScreenID);
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     U32 now = TMGetTime();
     U32 passed = now - sLastTime;
 
     if (!DAT_009128cb) {
         FUN_0050130d();
-        map->GetTerrainMesh().UpdateVisibleTerrain(EEWorld::DAT_00918300.mUnknown1c, viewport, 2, 1, 3, DAT_00919461);
+        map->GetTerrainMesh().UpdateVisibleTerrain(EEWorld::DAT_00918300.mUnknown1c, viewport, 2, 1, 3, DAT_00918ea8.mValues.mUnknown5b5);
         FUN_005049d6();
-        DAT_00919794->Light(map->GetTerrainMesh(), DAT_00919428);
+        DAT_00919794->Light(map->GetTerrainMesh(), DAT_00918ea8.mValues.mScreenID);
     }
     if (!DAT_009128cb || passed >= 100) {
-        DAT_00919794->TransformToCamera(map->GetTerrainMesh(), viewport, passed * 0.001f, DAT_009128cb, DAT_00919461);
+        DAT_00919794->TransformToCamera(map->GetTerrainMesh(), viewport, passed * 0.001f, DAT_009128cb, DAT_00918ea8.mValues.mUnknown5b5);
         sLastTime = now;
     }
     DAT_009128cb = true;
@@ -1382,7 +1387,7 @@ void EERenderObject::FUN_00503b83()
     EEUnitPicker::DAT_009125d8.End();
     FUN_00501c29();
     DAT_009128cc = true;
-    if (DAT_0091945f && now - DAT_009128f4 >= 250) {
+    if (DAT_00918ea8.mValues.mMusicEnabled && now - DAT_009128f4 >= 250) {
         U32 mood;
         float fighting;
 
@@ -1522,7 +1527,7 @@ bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
                 opacity = 0.0f;
         }
     }
-    if (unit->mClass->Slot54() && !EEWorld::DAT_00918300.mUnknownba0 && !DAT_00919461) {
+    if (unit->mClass->Slot54() && !EEWorld::DAT_00918300.mUnknownba0 && !DAT_00918ea8.mValues.mUnknown5b5) {
         GE3DPoint center;
         GE3DPoint seen;
         S32 frame;
@@ -1565,14 +1570,14 @@ bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
 
 void EERenderObject::FUN_005047b2()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEColor color(DAT_008d2a80.GetRed() * DAT_008a7f68, DAT_008d2a80.GetGreen() * DAT_008a7f68,
                   DAT_008d2a80.GetBlue() * DAT_008a7f68);
 
-    if (!DAT_00919461) {
+    if (!DAT_00918ea8.mValues.mUnknown5b5) {
         DAT_00919794->SetFog(1, screen);
         DAT_00919794->SetFogColor(color, screen);
-        DAT_00919794->SetFogRange(DAT_00919470.GetRearClippingDistance() - (kFogStartPerStep * DAT_009193c0 + kFogStart),
+        DAT_00919794->SetFogRange(DAT_00919470.GetRearClippingDistance() - (kFogStartPerStep * DAT_00918ea8.mValues.mZoomLock + kFogStart),
                                   DAT_00919470.GetRearClippingDistance(), screen);
         DAT_00919794->SetFogType(1, screen);
     } else {
@@ -1582,12 +1587,12 @@ void EERenderObject::FUN_005047b2()
 
 void EERenderObject::FUN_0050486a()
 {
-    DAT_00919794->SetFog(0, DAT_00919428);
+    DAT_00919794->SetFog(0, DAT_00918ea8.mValues.mScreenID);
 }
 
 void EERenderObject::FUN_00504881()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetAmbientIntensity(0.0f, screen);
     DAT_00919794->RemoveAllLights(screen);
@@ -1596,7 +1601,7 @@ void EERenderObject::FUN_00504881()
 
 void EERenderObject::FUN_005048bf()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetAmbientColor(DAT_00912540.mUnlitColor, screen);
     DAT_00919794->SetAmbientIntensity(DAT_008a7f68, screen);
@@ -1606,7 +1611,7 @@ void EERenderObject::FUN_005048bf()
 
 void EERenderObject::FUN_00504915()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetAmbientColor(DAT_00912540.mUnlitOtherColor, screen);
     DAT_00919794->SetAmbientIntensity(DAT_008a7f68, screen);
@@ -1616,7 +1621,7 @@ void EERenderObject::FUN_00504915()
 
 void EERenderObject::FUN_0050496b()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->SetAmbientColor(GEColor(1.0f, 1.0f, 1.0f), screen);
     DAT_00919794->SetAmbientIntensity(DAT_008a7f68, screen);
@@ -1626,7 +1631,7 @@ void EERenderObject::FUN_0050496b()
 
 void EERenderObject::FUN_005049d6()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->RemoveAllLights(screen);
     DAT_00919794->SetLighting(1, screen);
@@ -1640,12 +1645,12 @@ void EERenderObject::FUN_005049d6()
 
 void EERenderObject::FUN_00504a81()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEVector direction(DAT_008d2a70);
 
     DAT_00919794->RemoveAllLights(screen);
     DAT_00919794->SetLighting(1, screen);
-    if (DAT_00919462) {
+    if (DAT_00918ea8.mValues.mUnitLighting) {
         direction.SetZ(DAT_008d2a70.GetZ() * kHighSunFactor);
         direction.Normalize();
         DAT_00919794->SetAmbientColor(DAT_00912540.mAmbientColor, screen);
@@ -1662,11 +1667,11 @@ void EERenderObject::FUN_00504a81()
 
 void EERenderObject::FUN_00504ba4()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     DAT_00919794->RemoveAllLights(screen);
     DAT_00919794->SetLighting(1, screen);
-    if (DAT_00919462) {
+    if (DAT_00918ea8.mValues.mUnitLighting) {
         DAT_00919794->SetAmbientColor(DAT_00912540.mAmbientColor, screen);
         DAT_00919794->SetAmbientIntensity(DAT_00912540.mAmbientIntensity * DAT_008a7f68, screen);
         DAT_008d29f8.SetColor(DAT_00912540.mSunColor);
@@ -1681,9 +1686,9 @@ void EERenderObject::FUN_00504ba4()
 
 void EERenderObject::FUN_00504c8b()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
-    if (DAT_00919462) {
+    if (DAT_00918ea8.mValues.mUnitLighting) {
         DAT_00919794->SetAmbientIntensity(DAT_00912540.mAmbientIntensity * DAT_008a7f68, screen);
         DAT_008d29f8.SetIntensity(DAT_00912540.mSunIntensity * DAT_008a7f68);
         DAT_00919794->UpdateLight(DAT_008d29f0, DAT_008d29f8, screen);
@@ -1695,9 +1700,9 @@ void EERenderObject::FUN_00504c8b()
 
 void EERenderObject::FUN_00504d17()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
-    if (DAT_00919462) {
+    if (DAT_00918ea8.mValues.mUnitLighting) {
         DAT_00919794->SetAmbientIntensity(DAT_00912540.mAmbientIntensity * DAT_008a7f68 * 0.5f, screen);
         DAT_008d29f8.SetIntensity(DAT_00912540.mSunIntensity * DAT_008a7f68 * 0.5f);
         DAT_00919794->UpdateLight(DAT_008d29f0, DAT_008d29f8, screen);

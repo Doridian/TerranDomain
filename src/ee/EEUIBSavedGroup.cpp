@@ -8,6 +8,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UIControlsTable.h"
 #include "../lle/UIForm.h"
+#include "Class_0052aa81.h"
 #include "EEButtonObject.h"
 #include "EEComplexUnit.h"
 #include "EEMessages.h"
@@ -164,7 +165,7 @@ void EEUIBSavedGroup::FUN_0063fa2b(EEComplexUnit *unit)
     if (unit != NULL) {
         EEButtonObject *button = unit->GetUpgrade()->mButton;
 
-        button->FUN_004cff8b(mPicture, &mRectangle, DAT_00919428);
+        button->FUN_004cff8b(mPicture, &mRectangle, DAT_00918ea8.mValues.mScreenID);
         if (!mHasGroup) {
             mHasGroup = true;
             mLeft = button->GetLeft();

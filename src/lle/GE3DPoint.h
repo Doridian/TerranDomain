@@ -11,7 +11,7 @@ class GETransformation;
 class LLE_API GE3DPoint {
 public:
     GE3DPoint() { mX = 0.0f; mY = 0.0f; mZ = 0.0f; }
-#ifdef GE3DPOINT_XYZ_IMPORTED
+#if defined(GE3DPOINT_XYZ_IMPORTED) && !defined(PORT)
     GE3DPoint(float x, float y, float z);                // as below, for this one
 #else
     GE3DPoint(float x, float y, float z) { mX = x; mY = y; mZ = z; }
@@ -19,13 +19,13 @@ public:
     GE3DPoint(const GETransformation &transformation);      // its position
     ~GE3DPoint() {}
 
-#ifdef GE3DPOINT_ASSIGN_IMPORTED
+#if defined(GE3DPOINT_ASSIGN_IMPORTED) && !defined(PORT)
     // some of the game's files call lle's: they define this before they include it
     GE3DPoint &operator=(const GE3DPoint &other);
     GE3DPoint &operator+=(const GE3DPoint &other);
 #else
     GE3DPoint &operator=(const GE3DPoint &other) { mX = other.mX; mY = other.mY; mZ = other.mZ; return *this; }
-#ifdef GE3DPOINT_ADD_IMPORTED
+#if defined(GE3DPOINT_ADD_IMPORTED) && !defined(PORT)
     GE3DPoint &operator+=(const GE3DPoint &other);      // and some only this one
 #else
     GE3DPoint &operator+=(const GE3DPoint &other) { mX += other.mX; mY += other.mY; mZ += other.mZ; return *this; }
@@ -49,7 +49,7 @@ public:
     bool operator==(const GE2DPoint &other) const { return other.GetX() == mX && other.GetY() == mY; }
     bool operator==(const GE3DPoint &other) const { return mX == other.mX && mY == other.mY && mZ == other.mZ; }
     bool operator==(const GETransformation &transformation) const;
-#ifdef GE3DPOINT_COMPARE_IMPORTED
+#if defined(GE3DPOINT_COMPARE_IMPORTED) && !defined(PORT)
     bool operator!=(const GE3DPoint &other) const;      // (EEUnitClass.cpp)
 #else
     bool operator!=(const GE3DPoint &other) const { return mX != other.mX || mY != other.mY || mZ != other.mZ; }

@@ -6,6 +6,7 @@
 #include "../lle/GETexture.h"
 #include "../lle/GETextureManager.h"
 #include "../lle/GETextureSet.h"
+#include "Class_0052aa81.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
 #include "EEButtonObject.h"
@@ -158,8 +159,8 @@ GETexture *EETerrainTable::FUN_004d586f(UString &name)
 {
     GETextureDescription description;
 
-    description.mPixelDepth = DAT_00919434;
-    description.mMipLevelsToDrop = DAT_00919430;
+    description.mPixelDepth = DAT_00918ea8.mValues.mTextureBitDepth;
+    description.mMipLevelsToDrop = DAT_00918ea8.mValues.mTerrainMIPLevelsToDrop;
     description.mHasAlpha = mField_85;
     description.mVolatility = 1;
     description.mFrameFormat = 0;
@@ -175,7 +176,7 @@ GETexture *EETerrainTable::FUN_004d586f(UString &name)
     texture->SetStageMagFilterMode(kFilterLinear, kAllStages);
     texture->SetStageMipMapBias(-1.0f, kAllStages);
     texture->SetStageTextureAddressingMode(kAddressingClamp, kAllStages);
-    if (DAT_00919459)
+    if (DAT_00918ea8.mValues.mTrilinearFilter)
         texture->SetStageMipFilterMode(kFilterBest, kAllStages);
     else
         texture->SetStageMipFilterMode(kFilterLinear, kAllStages);

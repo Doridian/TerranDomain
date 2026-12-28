@@ -23,6 +23,7 @@ unsigned char *_mbscpy(unsigned char *to, const unsigned char *from);
 unsigned char *_mbschr(const unsigned char *text, unsigned int character);
 unsigned char *_mbsrchr(const unsigned char *text, unsigned int character);
 unsigned char *_mbsstr(const unsigned char *text, const unsigned char *wanted);
+unsigned char *_mbsdec(const unsigned char *text, const unsigned char *at);
 unsigned char *_mbsinc(const unsigned char *text);
 unsigned char *_mbsninc(const unsigned char *text, size_t characters);
 unsigned char *_mbslwr(unsigned char *text);

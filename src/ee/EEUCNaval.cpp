@@ -6,6 +6,7 @@
 #include "../lle/GETransformation.h"
 #include "../lle/UMath.h"
 #include "../lle/SESoundManager.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGoalQueueContainer.h"
@@ -175,7 +176,7 @@ void EEUCNaval::FUN_006067a4(EEComplexUnit *unit)
 
 void EEUCNaval::FUN_00606844(EEComplexUnit *unit)
 {
-    if (mField_25c != NULL && unit->mHitPoints != 0 && (U32)mField_25c->mField_e4 <= DAT_0091941c)
+    if (mField_25c != NULL && unit->mHitPoints != 0 && (U32)mField_25c->mField_e4 <= DAT_00918ea8.mValues.mEffectDetail)
         FUN_00624d47(unit);
 }
 

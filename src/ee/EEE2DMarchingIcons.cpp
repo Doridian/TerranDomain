@@ -9,6 +9,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -88,7 +89,7 @@ S32 EEE2DMarchingIcons::FUN_004f8512(List *lists)
             unit->mModel.GetLocation().GetPosition(mDrawnLocation);
             mDrawnPoints = mPoints;
 
-            GETexture *texture = mEffect->GetTexture(DAT_00919428);
+            GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
             lists[kEffectsWithWater][texture].push_back(this);
         } else {
@@ -206,7 +207,7 @@ S32 EEE2DMarchingIcons::Slot18()
     GETransformation transformation;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     S32 result = keseOK;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
     float size = mEffect->GetField_7c();
@@ -249,7 +250,7 @@ S32 EEE2DMarchingIcons::Slot18()
             model->SetGraphicsScale(size);
             model->PrepareTransforms();
 
-            bool isOrthographic = DAT_00919461;
+            bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
             result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
         }

@@ -51,7 +51,7 @@ public:
 
     // operator= inline (our name)
     void Copy(const GERectangle &other) { mTop = other.mTop; mLeft = other.mLeft; mBottom = other.mBottom; mRight = other.mRight; }
-#ifdef GERECTANGLE_ASSIGN_IMPORTED
+#if defined(GERECTANGLE_ASSIGN_IMPORTED) && !defined(PORT)
     // as GE3DPOINT_ASSIGN_IMPORTED (GE3DPoint.h)
     GERectangle &operator=(const GERectangle &other);
 #else

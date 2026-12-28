@@ -7,6 +7,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEGraphicObject.h"
@@ -139,7 +140,7 @@ S32 EEE2DLinearProjectile::FUN_004f8512(List *lists)
         mDrawnFrame = mFrame;
         mDrawnLocation = mLocation;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -163,7 +164,7 @@ S32 EEE2DLinearProjectile::Slot30()
 S32 EEE2DLinearProjectile::Slot18()
 {
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);
     float size = mEffect->GetField_7c();
@@ -198,7 +199,7 @@ S32 EEE2DLinearProjectile::Slot18()
     model->SetGraphicsScale(size);
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);

@@ -1,6 +1,7 @@
 #include "EEEffectManager.h"
 
 #include "../lle/FSFile.h"
+#include "Class_0052aa81.h"
 #include "EEE2DExhaustTrail.h"
 #include "EEE2DExplosion.h"
 #include "EEE2DFire.h"
@@ -95,7 +96,7 @@ S32 EEEffectManager::FUN_004fae07(EEUnit *unit, EEGraphicEffect *effect, U32 *id
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectExplosion:
             started = new EEE2DExplosion(unit, effect);
@@ -264,7 +265,7 @@ S32 EEEffectManager::FUN_004fb4df(EEComplexUnit *unit, EEUnit *target, EEGraphic
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectLinearProjectile:
             if (unit != NULL && unit->GetComplexUnit() != NULL && target != NULL && target->GetComplexUnit() != NULL)
@@ -318,7 +319,7 @@ S32 EEEffectManager::FUN_004fb6d4(EEUnit *unit, const GE3DPoint &target, EEGraph
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectPulseCannonBall:
             if (unit != NULL && unit->GetComplexUnit() != NULL)
@@ -366,7 +367,7 @@ S32 EEEffectManager::FUN_004fb842(const GE3DPoint &location, EEGraphicEffect *ef
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectSmokePlume:
             started = new EEE2DSmokePlume(location, effect, kEffectSmokePlume);
@@ -436,7 +437,7 @@ S32 EEEffectManager::FUN_004fbb11(const GETransformation &location, EEGraphicEff
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectWaterRipple:
             started = new EEE2DWaterRipple(location, effect);
@@ -460,7 +461,7 @@ S32 EEEffectManager::FUN_004fbb82(const GE3DLine &line, EEGraphicEffect *effect,
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectMultiEffect:
             started = new EEE3DMultiEffect(line, effect, kEffectMultiEffect);
@@ -497,7 +498,7 @@ S32 EEEffectManager::FUN_004fbc68(const GE3DPoint &from, const GE3DPoint &to, EE
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectMarchingLine:
             started = new EEE3DMarchingLine(from, to, effect);
@@ -524,7 +525,7 @@ S32 EEEffectManager::FUN_004fbd2a(const std::vector<U2DPoint<S32> > &tiles, EEGr
     S32 result = keseOK;
     EEEffect *started = NULL;
 
-    if (effect->GetField_e4() <= DAT_0091941c) {
+    if (effect->GetField_e4() <= DAT_00918ea8.mValues.mEffectDetail) {
         switch (effect->GetField_6c()) {
         case kEffectSnow:
             started = new EEE3DSnow(tiles, effect);
@@ -806,7 +807,7 @@ S32 EEEffectManager::RepairPointers(U32 major, U32 minor)
     effect = mEffects.begin();
     while (effect != mEffects.end() && result == keseOK) {
         result = (*effect).second->FUN_004f9733();
-        if (result == 7 || (U32)(*effect).second->mEffect->mField_e4 > DAT_0091941c) {
+        if (result == 7 || (U32)(*effect).second->mEffect->mField_e4 > DAT_00918ea8.mValues.mEffectDetail) {
             (*effect).second->FUN_004fcad3();
             FUN_004fc7ce((*effect).second);
             effect = mEffects.erase(effect);

@@ -4,6 +4,9 @@
 #include "../lle/FSFile.h"
 #include "../lle/FSMemoryFile.h"
 
+const U32 EEPSaveGameHeader::DAT_0082c90c = 0;
+const U32 EEPSaveGameHeader::DAT_0082c910 = 231;
+
 UString EEPSaveGameHeader::DAT_009199e8("EEPSaveGameHeader-MajorVersion");
 UString EEPSaveGameHeader::DAT_009199d0("EEPSaveGameHeader-MinorVersion");
 UString EEPSaveGameHeader::DAT_009199c0("EEPSaveGameHeader-NumChunks");

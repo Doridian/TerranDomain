@@ -10,6 +10,7 @@
 #include "../lle/GEVector.h"
 #include "../lle/GEVertexArray.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -151,7 +152,7 @@ S32 EEE3DTracerBeam::FUN_004f8512(List *lists)
         mDrawnOffset = mOffset;
         mDrawnWidth = mWidth;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -180,7 +181,7 @@ S32 EEE3DTracerBeam::Slot18()
     std::vector<float> places;
     GETransformation scaling;
     GETransformation transformation(mTransformation);
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GETextureCoordinate coordinate;
     GE3DPoint point;
     GEModel *model = mGraphic->mModel;
@@ -245,7 +246,7 @@ S32 EEE3DTracerBeam::Slot18()
     model->ComputeBoundingVolumes();
     model->PrepareTransforms();
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);

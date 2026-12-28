@@ -45,3 +45,17 @@ void EEPMBuilding::FUN_0054ddff(EEComplexUnit *unit)
         }
     }
 }
+
+// what these do for others doesn't happen to buildings
+void EEPMBuilding::FUN_00549a08(EEComplexUnit *)
+{
+}
+
+void EEPMBuilding::FUN_005498c4(EEComplexUnit *unit)
+{
+    EEPhysicsModel::FUN_005498c4(unit);
+}
+
+void EEPMBuilding::FUN_00549e61(EEComplexUnit *)
+{
+}

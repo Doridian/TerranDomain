@@ -25,6 +25,7 @@
 #include "EEMap.h"
 #include "EEMiniMap.h"
 #include "EEPPatrolGroup.h"
+#include "EEPSaveGameHeader.h"
 #include "EESavedGroup.h"
 #include "EESavedList.h"
 #include "EESelectedGroup.h"
@@ -55,10 +56,6 @@
 #define VERIFY(line, condition) \
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Player\\EEPlayer.cpp", line, #condition)
-
-// The version that is saved
-extern U32 DAT_0082c90c;
-extern U32 DAT_0082c910;
 
 static const float DAT_0082d128 = 10000.0f;
 static const float DAT_0082d12c = 0.4f;
@@ -3357,12 +3354,12 @@ void EEPlayer::FUN_0055a781(bool unknown1)
         if (technology != NULL && technology->mUnknown1f == true)
             objects.push_back(technology->GetMadeObject());
     }
-    mTechTree->FUN_005bc632(DAT_0082c90c, DAT_0082c910, file);
+    mTechTree->FUN_005bc632(EEPSaveGameHeader::DAT_0082c90c, EEPSaveGameHeader::DAT_0082c910, file);
     EEWorld::DAT_00918300.FUN_00530d4b();
     FUN_0055a736();
     FUN_0055a912();
     file.SetPosition(0, 0, false);
-    if (mTechTree->FUN_005bc1f2(DAT_0082c90c, DAT_0082c910, file) == keseOK) {
+    if (mTechTree->FUN_005bc1f2(EEPSaveGameHeader::DAT_0082c90c, EEPSaveGameHeader::DAT_0082c910, file) == keseOK) {
         mTechTree->FUN_005bc8f6(start, end);
         mTechTree->FUN_005bc173(true, !unknown1);
     }

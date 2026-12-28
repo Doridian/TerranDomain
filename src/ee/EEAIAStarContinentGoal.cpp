@@ -3,9 +3,9 @@
 #include "EEAIAStarContinentGoal.h"
 
 #include "EEInfluenceTable.h"
+#include "EEWorld.h"
 #include "RTSTile.h"
 
-extern EEInfluenceTable *DAT_00918e20;
 
 EEAIAStarContinentGoal::EEAIAStarContinentGoal()
     : mCount(0), mKind(0), mNumber(1)
@@ -44,7 +44,7 @@ void EEAIAStarContinentGoal::FUN_00419ae0()
     continent->mKind = mKind;
     continent->mType = kAreaContinent;
     continent->FUN_00411242(mTiles);
-    continent->FUN_004112a0(DAT_00918e20);
+    continent->FUN_004112a0(EEWorld::DAT_00918300.mInfluence);
     mStorage->mBounds = continent->mHull.GetBounds();
     mCount = 0;
     mTiles.clear();

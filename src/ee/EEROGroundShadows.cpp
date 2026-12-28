@@ -5,6 +5,7 @@
 #include "../lle/GEModelManager.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEGraphicObject.h"
 #include "EEUnitClass.h"
 #include "EmpireEarth.h"
@@ -75,19 +76,19 @@ void EEROGroundShadows::FUN_00508390()
 {
     EEEffect::List::iterator list;
     std::deque<EEEffect *>::iterator effect;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     FUN_0050496b();
     FUN_005047b2();
 
-    float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(DAT_00919428);
+    float alphaTestingRefValue = DAT_00919794->GetAlphaTestingRefValue(DAT_00918ea8.mValues.mScreenID);
 
-    DAT_00919794->SetAlphaTestingRefValue(0.0f, DAT_00919428);
+    DAT_00919794->SetAlphaTestingRefValue(0.0f, DAT_00918ea8.mValues.mScreenID);
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
     DAT_00919794->SetShadingColorSource(0, screen);
     DAT_00919794->SetCulling(kCullNone);
-    if (DAT_00919454) {
+    if (DAT_00918ea8.mValues.mDisplayShadows) {
         FUN_00506c21(DAT_008d2cb8.mSimpleShadows);
         FUN_00506d14(DAT_008d2cb8.mUnitShadows);
     }
@@ -98,7 +99,7 @@ void EEROGroundShadows::FUN_00508390()
         EEEffect::FUN_004f9716();
         EEEffect::FUN_004f8c2b();
     }
-    DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, DAT_00919428);
+    DAT_00919794->SetAlphaTestingRefValue(alphaTestingRefValue, DAT_00918ea8.mValues.mScreenID);
 }
 
 void EEROGroundShadows::FUN_0050dc3a()
@@ -109,7 +110,7 @@ void EEROGroundShadows::FUN_00506c21(RenderLists::SimpleMap &objects)
 {
     GETransformation transform;
     RenderLists::SimpleMap::iterator i;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     for (i = objects.begin(); i != objects.end(); ++i) {
         RenderSimpleObject *object = (*i).second;
@@ -123,7 +124,7 @@ void EEROGroundShadows::FUN_00506c21(RenderLists::SimpleMap &objects)
             DAT_009128fc->PrepareTransforms();
             DAT_009128fc->GetMaterial(0)->SetTexture((*i).first, screen);
             DAT_009128fc->SetOpacity(object->mOpacity);
-            DAT_00919794->Draw(DAT_009128fc, screen, 1.0f, DAT_00919461);
+            DAT_00919794->Draw(DAT_009128fc, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
         }
     }
 }
@@ -132,7 +133,7 @@ void EEROGroundShadows::FUN_00506d14(RenderLists::UnitMap &units)
 {
     GETransformation transform;
     RenderLists::UnitMap::iterator i;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     for (i = units.begin(); i != units.end(); ++i) {
         RenderUnit *unit = (*i).second;
@@ -162,7 +163,7 @@ void EEROGroundShadows::FUN_00506d14(RenderLists::UnitMap &units)
         model->SetOpacity(unit->mOpacity);
         model->GetMaterial(0)->SetTexture(unit->mGraphic->mOtherTexture, screen);
         model->PrepareTransforms();
-        DAT_00919794->Draw(model, screen, 1.0f, DAT_00919461);
+        DAT_00919794->Draw(model, screen, 1.0f, DAT_00918ea8.mValues.mUnknown5b5);
     }
 }
 

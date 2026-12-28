@@ -11,6 +11,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEDoppelgangerManager.h"
 #include "EEEffectManager.h"
@@ -80,7 +81,7 @@ S32 EEE3DLinearProjectile::FUN_004f8512(List *lists)
         for (S32 i = 0; i < mOrbitalCount; i++)
             mDrawnAngles[i] = mOrbitals[i]->GetAngle();
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithUnits][texture].push_back(this);
     }
@@ -107,7 +108,7 @@ S32 EEE3DLinearProjectile::Slot14()
     SPEND(16, EEGraphicEffect::DAT_008d1d40.size());
     GETransformation orbital;
     GETransformation transformation;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     GEModel *model = mGraphic->mModel;
     float size = mEffect->GetField_7c();
 
@@ -134,12 +135,12 @@ S32 EEE3DLinearProjectile::Slot14()
     if (mDrawnProgress >= 0.8f) {
         model->SetOpacity((1.0f - mDrawnProgress) * 5.0f);
 
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
         model->SetOpacity(1.0f);
     } else {
-        bool isOrthographic = DAT_00919461;
+        bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
 
         result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
     }

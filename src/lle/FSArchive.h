@@ -29,7 +29,7 @@ public:
 
     S32 ExtractAll(const FSFileSpec &directory);
     S32 FindFile(const UString &name, FSMemoryFile *&file);     // the caller deletes it
-#ifdef FSARCHIVE_FINDFILE_IMPORTED      // for a file of ee's that calls lle's
+#if defined(FSARCHIVE_FINDFILE_IMPORTED) && !defined(PORT)      // for a file of ee's that calls lle's
     S32 FindFile(const UWideString &name, FSMemoryFile *&file);
 #else
     S32 FindFile(const UWideString &name, FSMemoryFile *&file)

@@ -11,6 +11,7 @@
 #include "../lle/SESoundManager.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEEffectManager.h"
 #include "EEGraphicEffect.h"
@@ -68,7 +69,7 @@ S32 EEE3DIcon::FUN_004f8512(List *lists)
         mDrawnFrame = mFrame;
         mDrawnFraction = mFrameCount > 0 && mFrameTime != 0 ? mTime / mFrameTime : 0.0f;
 
-        GETexture *texture = mEffect->GetTexture(DAT_00919428);
+        GETexture *texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 
         lists[kEffectsWithWater][texture].push_back(this);
     }
@@ -165,7 +166,7 @@ S32 EEE3DIcon::Slot18()
     GEMaterial *material = model->GetMaterial(0);
     bool isSolid = effect->mField_dc;
     float opacity = effect->GetField_c8();
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     float left;
     U32 fog = DAT_00919794->GetFog(screen);
 
@@ -205,7 +206,7 @@ S32 EEE3DIcon::Slot18()
         mOrbitals[i]->GetModel()->SetGraphicsPreModelTransform(orbital);
     }
 
-    bool isOrthographic = DAT_00919461;
+    bool isOrthographic = DAT_00918ea8.mValues.mUnknown5b5;
     S32 result = DAT_00919794->Draw(model, screen, 1.0f, isOrthographic);
 
     DAT_00919794->SetFog(fog, screen);

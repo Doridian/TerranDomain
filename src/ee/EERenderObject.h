@@ -180,7 +180,7 @@ struct RenderLight {
     float mUnknown7c;                               // 7c how far the clouds went
     float mUnknown80;                               // 80 and how fast
     float mCameraYaw;                               // 84 what always faces the camera has it
-    U32 mTransparency;                              // 88 the option DAT_00919448
+    U32 mTransparency;                              // 88 the option DAT_00918ea8.mValues.mUnknown59c
     bool mUnknown8c;                                // 8c
     bool mHasTimeChanged;                           // 8d
 };

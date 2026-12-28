@@ -1,5 +1,6 @@
 #include "EEEffect.h"
 
+#include "../common/Spend.h"
 #include "../lle/UMath.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
@@ -8,6 +9,7 @@
 #include "../lle/GEPolygonArray.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GEVertexArray.h"
+#include "Class_0052aa81.h"
 #include "EEComplexUnit.h"
 #include "EEGraphicEffect.h"
 #include "EEMap.h"
@@ -393,7 +395,7 @@ float EEEffect::FUN_004f8dd9(const GE3DPoint &point, U32 fog)
     GERFogAttributes attributes;
     float left;
     if (fog == 1) {
-        DAT_00919794->GetFogAttributes(attributes, DAT_00919428);
+        DAT_00919794->GetFogAttributes(attributes, DAT_00918ea8.mValues.mScreenID);
 
         const GETransformation &camera = DAT_008d2768.GetCameraInverse();
         // the way in front of the camera
@@ -417,12 +419,13 @@ float EEEffect::FUN_004f8dd9(const GE3DPoint &point, U32 fog)
 void EEEffect::FUN_004f8e65(const GE3DPoint &location, const GEColor &color, float roll, float size, float opacity,
                             float brightness, float alphaReference)
 {
+    SPEND(1, EEGraphicEffect::DAT_008d1d40.size());
     GE3DPoint corner;
     GE3DPoint point;
     GEVector normal(0.0f, -1.0f, 0.0f);
     GEVector turned;
     GETransformation transformation(false);
-    float inFog = FUN_004f8dd9(location, DAT_00919794->GetFog(DAT_00919428));
+    float inFog = FUN_004f8dd9(location, DAT_00919794->GetFog(DAT_00918ea8.mValues.mScreenID));
     float left = inFog * opacity * brightness;
     float high = size * 0.5f;
     GEColor shade(color.GetRed() * left, color.GetGreen() * left, color.GetBlue() * left);
@@ -578,7 +581,7 @@ void EEEffect::FUN_004f931c(const GE3DPoint &location, const GEColor &color, flo
 
 void EEEffect::FUN_004f9569()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 culling = DAT_00919794->GetCulling();
 
     DAT_00919794->SetCulling(kCullNone);
@@ -592,7 +595,7 @@ void EEEffect::FUN_004f9569()
     DAT_00919794->SetBlending(kBlendOne, kBlendOne, screen);
     EERenderObject::FUN_0050496b();
     DAT_00919794->Draw(*DAT_008d2660, DAT_008d2628.mVertexCount / 2, *DAT_008d2628.mVertices, DAT_008d2628.mVertexCount,
-                       DAT_008d2628.mTexture, screen, DAT_00919461);
+                       DAT_008d2628.mTexture, screen, DAT_00918ea8.mValues.mUnknown5b5);
     DAT_00919794->SetFog(fog, screen);
     DAT_00919794->SetCulling(culling);
     DAT_008d2628.mVertexCount = 0;
@@ -601,7 +604,7 @@ void EEEffect::FUN_004f9569()
 
 void EEEffect::FUN_004f9658()
 {
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
     U32 culling = DAT_00919794->GetCulling();
 
     DAT_00919794->SetCulling(kCullNone);
@@ -611,7 +614,7 @@ void EEEffect::FUN_004f9658()
     DAT_00919794->SetBlending(kBlendSourceAlpha, kBlendInverseSourceAlpha, screen);
     EERenderObject::FUN_005048bf();
     DAT_00919794->Draw(*DAT_008d2660, DAT_008d2618.mVertexCount / 2, *DAT_008d2618.mVertices, DAT_008d2618.mVertexCount,
-                       DAT_008d2618.mTexture, screen, DAT_00919461);
+                       DAT_008d2618.mTexture, screen, DAT_00918ea8.mValues.mUnknown5b5);
     DAT_00919794->SetCulling(culling);
     DAT_008d2618.mVertexCount = 0;
     DAT_008d2618.mAlphaReference = 1.0f;
@@ -726,7 +729,7 @@ const U32 EEEffect::DAT_0082c15c = 0;
 void FUN_0050fb71(const GE3DPoint &point, U32 fog, float &left)
 {
     GERFogAttributes attributes;
-    U32 screen = DAT_00919428;
+    U32 screen = DAT_00918ea8.mValues.mScreenID;
 
     if (fog == 1) {
         DAT_00919794->GetFogAttributes(attributes, screen);

@@ -86,7 +86,7 @@ public:
     const std::vector<T> &GetDataArray() const { return mLines; }
     U32 GetDisplayLine() const;                     // the first that is shown
     bool GetHasSelection() const { return mHasSelection; }
-#ifdef UILISTBOX_COUNT_IMPORTED
+#if defined(UILISTBOX_COUNT_IMPORTED) && !defined(PORT)
     // as GE3DPOINT_ASSIGN_IMPORTED (GE3DPoint.h)
     U32 GetLineCount() const;
 #else
@@ -172,7 +172,7 @@ protected:
 #include "UIListBox.inl"
 #endif
 
-#ifndef PORT
+#ifndef PORT                                    // the port's is made in UIListBox.cpp
 #ifndef LLE_BUILD
 extern                                          // it's lle's: no bodies of it in ee
 #endif

@@ -4,6 +4,7 @@
 #include "../lle/UIForm.h"
 
 #include "EECampaignFormManager.h"
+#include "Class_0052aa81.h"
 #include "EEUIManager.h"
 #include "EmpireEarth.h"
 
@@ -11,7 +12,7 @@ const U32 kFormCampaignScenarios = 33;                      // (our name)
 
 EECampaignFormManager::EECampaignFormManager() : mIsLearning(false)
 {
-    mDifficultyLevel = DAT_009193f0;
+    mDifficultyLevel = DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel;
     mCampaignName = "";
     mScenarioName = "";
     mRequiredCivilization = "";
