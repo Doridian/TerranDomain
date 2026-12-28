@@ -79,3 +79,8 @@ S32 EEUICWonNetRoomsBox::DrawText()
     }
     return result;
 }
+
+#ifdef PORT
+// EEUIEWonNetEvents.cpp calls it; the original's linker took another list's
+template S32 UIListBox<EEUICWNRBLine>::GetCurrentSelection(U32 &index) const;
+#endif

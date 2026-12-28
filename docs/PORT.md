@@ -2,7 +2,8 @@
 
 Nothing of the port is written yet. This says what `src/` still needs before another compiler makes
 a program of it, what can be checked at each step, and what has to be decided. The numbers are from
-2026-12-27, x86-64 Linux, and all of them come from `tools/portcheck.py`.
+2026-12-27, x86-64 Linux, and all of them come from `tools/portcheck.py` and
+`tools/portlink.py`.
 
 ## The check
 
@@ -10,8 +11,8 @@ a program of it, what can be checked at each step, and what has to be decided. T
 make portcheck                 # every source read by clang: which pass, and what the errors are
 make portcheck NAME=EETown V=1 # one source, each error
 make portcheck WARNINGS=1      # what clang warns of, by kind
-make portcheck LINK=1          # the sources compiled, and what none of them has (build/port/missing.tsv)
 make portcheck SURVEY=1        # Windows' functions by area, and VC6's own things
+make portlink                  # whether they are a whole program: who has each name that a source uses (V=1: the port's)
 ```
 
 | | |
@@ -20,9 +21,10 @@ make portcheck SURVEY=1        # Windows' functions by area, and VC6's own thing
 | `port/include/` | what of Windows, DirectX and VC6's library `src/` names, declared by us: only what is used, and no bodies. The constants were compared with VC6's own headers |
 | `port/include/msvc.h` | read before every source: the standard library, and Microsoft's words for what others call something else |
 | `port/blocked.tsv` | the sources that don't pass, and what each needs. One that isn't there has to pass |
+| `port/unlinked.tsv` | what `src/` uses and doesn't have, and what the port has in its place. `make portlink` fails for a name that isn't in `src/`, the compiler's library or here, for one that two sources define, and for a row that nothing needs any more |
 
 It wants clang (`$TD_CLANG`, or `clang++` in the PATH; `nix shell nixpkgs#clang` has one) and nothing of the
-game. The first run takes a minute with two jobs, one with nothing changed under a second. The standard library is
+game. The first run takes a minute with two jobs, one with nothing changed under a second; `make portlink` likewise. CI runs both. The standard library is
 the system's, not `src/dinkum/`.
 
 `UNCHANGED` (`src/common/Types.h`) is `const` for the port and nothing for VC6. It stands before a parameter
@@ -120,16 +122,43 @@ All 768 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too),
 | `delete` for `new[]` | 9 places | works with the usual libraries; a sanitizer complains |
 | `this`, references compared with NULL | 3 | `-fno-delete-null-pointer-checks` |
 
-**What passes isn't all there.** The hook binds what `src/` only declares to the original's; a program of our own has
-nothing there. `make portcheck LINK=1` finds it:
+**Whether it is all there.** The hook binds what `src/` only declares to the original's; a program of our own has
+nothing there. `make portlink` compares what the 733 sources (the renderer aside) define and use, as a linker does:
 
 | | | |
 | --- | --- | --- |
-| functions without a body | 188 | 37 are `UIListBox<UWideString>`'s, which the port makes by one line (`template class`). 10 are the lobby's (`EEWonNet`). Of 100 with an address for a name, 49 have a body in `src/` under another class: the original's linker made one of functions with the same code, and the port needs each. The rest are to be looked at one by one: declared with other parameters than defined, inline in the original, or not written |
-| variables without a definition | 148 | the game's globals: 32 fonts, the threads and managers (`gPhysicsThread`), flags. Some have values in the original's data, which are read from there and not guessed |
-| vtables | 14 | classes of which no virtual function has a body outside the class |
+| names that one source uses of another | 5,772 | defined, and once each |
+| of the compiler's library | 114 | there |
+| Windows, Miles, DirectInput, libjpeg, PKWARE's DCL, VC6's library | 238 | `port/unlinked.tsv`, by part: what comes in their place |
+| WON's lobby | 41 | the same; "The lobby" below |
+| three plug-ins' `PIMGetName`, `PIMGetType`, `PIMIsValid`, `DllMain` | 4 names, defined by each | they are linked in, so each needs a name of its own |
 
-This list is the best measure of how far step 1 is.
+What `src/` has for the port alone (`#ifdef PORT`), as the original's linker had it from somewhere else or the original has
+what we don't write down:
+
+- `EEUIESSEOpen::ProcessEvent` (ee:005d12ac) and the file's name `DAT_00919760`: the original has them with
+  encrypted texts, which stay out. So the name is empty, and no file is left out of the checksum.
+- `UIListBox<UWideString>` as a whole and one function of the rooms' list: instances that VC6 folded with others'.
+
+A variable that has a value in the original's data has the same here. Many names of `EmpireEarth.h` were no variables, but fields
+of the settings (`DAT_00918ea8`), the state (`DAT_00917588`) and the world, and are used as those.
+
+**The lobby.** WON's part isn't decompiled (`config/ee/leftout.tsv`); how a game comes about without it is in
+[NETWORK.md](NETWORK.md), "Where a new lobby goes in". What the game calls, and so what a port has to fill or cut:
+
+| | who calls | what the game needs |
+| --- | --- | --- |
+| `DAT_00919850`, an `EEWonNet`, NULL without a lobby | everyone below asks for NULL first, but for the forms | a port without a lobby leaves it NULL |
+| `EEWonNet()`, `FUN_004c9e16`, `FUN_004c91a3`, `FUN_004c676d` | `EEUIEMultiplayerEvents.cpp` | begin, sign in, a lost password: the forms' |
+| `FUN_004c9df8`, `FUN_004cb163` | `EEServer.cpp`, `EEUIEGameSetupEvents.cpp` | **read and tell a game's data** (`Class_004c2fc1`), so that others see it change |
+| `FUN_004ca0f5`, `FUN_004c86a0` | `EEClient.cpp`, `EEAJoinOrHostAGame.cpp`, `EEABootClientFromCanceledGame.cpp`, `EEUIEGameSetupEvents.cpp`, `EEWorld.cpp`, `EEUIEPostGameSummaryEvents.cpp` | **the game is over or didn't come about**: quiet, and back to the room |
+| `mUnknown186` | `EEAJoinOrHostAGame.cpp` | **this machine is behind a firewall** |
+| `FUN_0067d702` | `EEServer.cpp` | **this machine's address as others see it** |
+| `FUN_0067f2a5`, `FUN_0067c6a0`, `FUN_0067dcef` | `EEClient.cpp`, `EEServer.cpp`, `EEUIEMenuEvents.cpp` | **whether the lobby on the screen has begun this game**, how joining went, and "Multiplayer" in the menu |
+| `FUN_0067e7c6`, `FUN_0067e7cc`, `FUN_0067e7d2`, `FUN_0067c58f`, `FUN_0067e811`, `FUN_0067e81d` (`LobbyWindow.h`), `FUN_004ca0ff`, `FUN_004ca114` | `EEUserInterface.cpp`, `RTSGraphics.cpp` | the lobby's own window: there is none, it doesn't show. Nothing |
+| `FUN_005248d4` | `EEClient.cpp`, `EEServer.cpp` | nothing |
+| `FUN_004ca0fa` and the rest of `EEWonNet`, `WONAPI::DirEntity`, `FUN_006a17e0` | `EEUIEWonNetEvents.cpp`, `EEUIEGameSetupEvents.cpp`, `EEAWonNet.cpp` | rooms, chat, accounts: the forms' of the older lobby, which go with it |
+| `WONAPI::CDKey` | `EEUIEMultiplayerEvents.cpp` | nothing: a port asks for no key |
 
 What has to be replaced, by calls:
 
@@ -155,7 +184,7 @@ Most of it is behind interfaces that the original has: one source calls the regi
 
 Each step ends with something that runs and is compared. No step needs the next one.
 
-1. **`src/` passes** and has everything it needs: `port/blocked.tsv` empty, and `make portcheck LINK=1` lists only what is
+1. **`src/` passes** and has everything it needs: `port/blocked.tsv` empty, and `make portlink` content, so only what is
    replaced. No new files, only `src/`. *Test: `make match` as ever.*
 2. **`lle` without a window**: `FS`, `U`, `UM`, `GE`'s mathematics and models, `TS`, `TM`, `ES`. A program on the command line reads
    the archives. *Test: every member of every `.ssa` the same as `tools/ssa.py`'s; every `.cem` and `.sst` read to the

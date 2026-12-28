@@ -9,6 +9,7 @@
 #include "../../src/lle/GETexture.h"
 #include "../../src/lle/GEWindow.h"
 #include "../../src/lle/UIManager.h"
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EEMessages.h"
 #include "../../src/ee/EEMiniMap.h"
 #include "../../src/ee/EEMouse.h"
@@ -107,7 +108,7 @@ static void StartSmallMap(Test &t)
     sSmall->mForm = sMainForm;
     DAT_009428a8 = sPictures;
     DAT_009197a4 = sWindow;
-    DAT_00919428 = 0;
+    DAT_00918ea8.mValues.mScreenID = 0;
     DAT_0091984c = (NESynchronousCommunications *)(EEServer *)sGame;
     gMouse = sPointer;
     gUIManager = sForms;

@@ -89,6 +89,8 @@ STEPS: list[tuple[str, float, Callable[[], float], str]] = [
      "the test program looks through all names, or loads more than it needs"),
     ("every source read by clang, nothing changed", 2, timed(*PY, "tools/portcheck.py"),
      "sources are read again that are the same (tools/portcheck.py, build/port/check)"),
+    ("every source linked for the port, nothing changed", 2, timed(*PY, "tools/portlink.py"),
+     "sources are compiled again that are the same (tools/portlink.py, build/port/obj)"),
     ("one recorded game", 25, timed(*PY, "tools/replay.py", "check", "--jobs", "1", "config/ee/replay/learning.tsv"),
      "the game waits as it starts (Wine's devices), or the original's hashes aren't kept"),
 ]

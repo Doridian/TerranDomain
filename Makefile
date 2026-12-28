@@ -172,11 +172,16 @@ replay: hook
 	$(PY) tools/replay.py check --bisect $(if $(JOBS),--jobs $(JOBS)) $(REC)
 
 # whether src/ is C++ for a native build, too: clang reads it for x86-64 Linux (docs/PORT.md; NAME="EETown" for
-# some sources, V=1 for each error, WARNINGS=1 for what clang warns of; SURVEY=1: what a port has to replace;
-# LINK=1: compiled, and what no source has)
+# some sources, V=1 for each error, WARNINGS=1 for what clang warns of; SURVEY=1: what a port has to replace)
 .PHONY: portcheck
 portcheck:
-	$(PY) tools/portcheck.py $(NAME) $(if $(V),-v) $(if $(WARNINGS),--warnings) $(if $(SURVEY),--survey) $(if $(LINK),--link)
+	$(PY) tools/portcheck.py $(NAME) $(if $(V),-v) $(if $(WARNINGS),--warnings) $(if $(SURVEY),--survey)
+
+# whether src/ is a whole program for a native build: every name that a source uses is in src/, in the compiler's
+# library, or in port/unlinked.tsv with what the port has in its place (V=1 lists those; AGAIN=1: everything compiled anew)
+.PHONY: portlink
+portlink:
+	$(PY) tools/portlink.py $(if $(V),-v) $(if $(AGAIN),--again)
 
 # the same with games made up from their numbers, with orders at random (N=1-20; TICKS=n, 20000 if not given)
 .PHONY: replay-random

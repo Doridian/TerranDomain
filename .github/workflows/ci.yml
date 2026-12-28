@@ -24,3 +24,13 @@ jobs:
         run: |
           UV_PROJECT_ENVIRONMENT=.env uv sync --locked
           make typecheck
+
+  port:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: src/ is C++ for clang, and a whole program but for port/unlinked.tsv
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang
+          make portcheck portlink PY=python3

@@ -82,7 +82,7 @@ DIFFTEST(EventAttribute, "FUN_005ba67e")
         U32 i, j;
 
         memset(&world, 0, sizeof(world));
-        DAT_009187f8 = 0;
+        EEWorld::DAT_00918300.mOptions.mGameVariant = 0;
         world.mUnknownb98 = t.OneIn(5);
         world.mPlayers[2] = sPlayer;
         sPlayer.Clear();

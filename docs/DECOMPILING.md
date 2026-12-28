@@ -379,8 +379,8 @@ function that calls such code:
 - if it reads a table, it reads the original's: fill that one, too, or keep
   the case away from it.
 
-The world (`EEWorld::DAT_00918300`) is ours by now, and so are the managers among
-`EmpireEarth.cpp`'s variables, but they stay the original's for both sides (`ONE_FOR_BOTH` in
+The world (`EEWorld::DAT_00918300`) is ours by now, and so are `EmpireEarth.cpp`'s
+variables, but they stay the original's for both sides (`ONE_FOR_BOTH` and `SHARED` in
 `tools/difftest.py`): the tests fill them, and so much else reads them.
 
 `lle` is the original DLL for both sides, shared.

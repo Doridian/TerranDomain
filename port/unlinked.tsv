@@ -1,0 +1,51 @@
+# What src/ uses and doesn't have, and what a program of the port has in its place (tools/portlink.py; docs/PORT.md,
+# "What has to be replaced"). What the compiler's own library has isn't here.
+# Columns: a name, one with * in it, or [part of Windows] as port/include/ has it in its headings, or
+# "twice NAME" for what several sources have	what the port has
+[errors]	nothing: the functions that report them go
+[threads and locks]	src/lle's TSThread, TSLocks and TSScheduler, over std::thread
+[time]	std::chrono, where it is called
+[files]	src/lle's FSFileSpec and FSFile, over std::filesystem
+[modules and resources]	the plug-ins are linked in; the language's texts are read from its DLL as a file
+[registry]	src/lle's URegistry, over a file
+[clipboard]	SDL3
+[input method]	SDL3
+[windows and messages]	SDL3
+[GDI]	a font library, in GEFont's place; the loading window's picture by SDL3
+[COM]	nothing: only DirectMusic and DirectInput ask for it
+[CD audio]	nothing: the music is files
+[network]	the new transport in src/tcp's place
+AIL_*	an audio library in Miles' place, behind SPIM.h's functions
+RegisterAILShutdown	the same
+DirectInputCreate	SDL3's input, in the place of src/lle's IS classes
+GUID_Sys*	the same
+c_dfDI*	the same
+GetAdaptersInfo	the new transport: which addresses this machine has
+jpeg_*	libjpeg-turbo
+explode	zlib's blast, for PKWARE's library
+implode	a compressor of the port's, or saved games written unpacked
+_mbs*	text by the code page of the installation's language (docs/PORT.md, "To decide")
+_ismbc*	the same
+_itoa	three lines over snprintf
+itoa	the same
+_getw	fread of four bytes
+_putw	fwrite of four bytes
+_controlfp	nothing: the port computes in doubles (docs/PORT.md, "Floating point is where they will differ first")
+std::gPointerToAssertFunction	nothing: a hook of Dinkumware's library
+EEWonNet::*	a lobby of the port's (docs/PORT.md, "The lobby")
+WONAPI::*	the same
+FUN_0067c58f	the same: LobbyWindow.h
+FUN_0067c6a0	the same: EEWonNet.h
+FUN_0067d702	the same: EEWonNet.h
+FUN_0067dcef	the same: the menu's "Multiplayer"
+FUN_0067e7c6	the same: LobbyWindow.h
+FUN_0067e7cc	the same: LobbyWindow.h
+FUN_0067e7d2	the same: LobbyWindow.h
+FUN_0067e811	the same: LobbyWindow.h
+FUN_0067e81d	the same: LobbyWindow.h
+FUN_0067f2a5	the same: EEWonNet.h
+FUN_006a17e0	the same: a wstring's characters as bytes
+twice DllMain	nothing: a plug-in's own, and the port links them in
+twice PIMGetName	each plug-in's own; the port asks them by another name, or makes what they make itself
+twice PIMGetType	the same
+twice PIMIsValid	the same

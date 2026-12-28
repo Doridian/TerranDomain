@@ -6,6 +6,7 @@
 
 #define private public
 #include "../../src/lle/TSLocks.h"
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EEDoppelganger.h"
 #include "../../src/ee/EEGhostUnit.h"
 #include "../../src/ee/EEGraphicObject.h"
@@ -181,7 +182,7 @@ static void MakeUnits(Test &t)
         tile->mFirstUnit = node;
     }
     DAT_0091986c = t.OneIn(4);
-    DAT_00919461 = t.OneIn(4);
+    DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(4);
 }
 
 static EEUnit *AnyUnit(Test &t) { return (EEComplexUnit *)sThings[t.Random(0, kThings - 1)]; }

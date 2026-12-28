@@ -965,7 +965,7 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
     Replace(t, "EEPlayer::FUN_0055c5bb", WasGone);
     Replace(t, "EEPlayer::FUN_00556dcf", PatrolOf);
     Replace(t, "EETechTree::FUN_004019a1", NodeOf);
-    Replace(0x0040dce7, OwnNode);
+    Replace(t, "EEUnit::FUN_0040dce7", OwnNode);
     Replace((U32)Original("EEUnitGoal::FUN_0060b3ee"), LoadedGoal);
     Replace((U32)Original("EEUGAttackUnit::FUN_0060b3ee"), LoadedGoal);
     Replace((U32)Original("EEUGBuildRepair::FUN_0060b3ee"), LoadedGoal);

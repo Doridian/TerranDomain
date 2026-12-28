@@ -11,9 +11,9 @@ it includes, the flags or clang have changed (build/port/check/).
       -v           each error
       --warnings   what clang warns of, by kind; with -v each one
       --again      everything anew
-  tools/portcheck.py --link        the sources that pass compiled, and what they need that none of them has: functions,
-                                   variables and vtables, in build/port/missing.tsv (the renderer's aside)
   tools/portcheck.py --survey      what src/ uses that a port has to replace: Windows by area, VC6's own things
+
+Whether a program can be made of them is tools/portlink.py's (make portlink).
 
 clang is $TD_CLANG or clang++ in the PATH (nix shell nixpkgs#clang has one). TD_JOBS: how many at a time.
 """
@@ -41,8 +41,6 @@ ROOT = modules.ROOT
 PORT = ROOT / "port"
 INCLUDE = PORT / "include"
 KEPT = ROOT / "build" / "port" / "check"
-OBJECTS = ROOT / "build" / "port" / "obj"
-MISSING = ROOT / "build" / "port" / "missing.tsv"
 TARGET = "--target=x86_64-unknown-linux-gnu"
 # git gives files new times: what is in them counts
 SAME = ["-fpch-validate-input-files-content"]
@@ -155,95 +153,10 @@ class Checker:
         return said
 
 
-# --- what no source has
-
-LIBRARY = re.compile(r"_?AIL_|RegisterAIL|DirectInputCreate|GetAdaptersInfo|_?Bink|jpeg_|(?:im|ex)plode$|mci|Reg[A-Z]|(?:GUID|IID|CLSID)_|c_dfDI")
-
-
-def made(checker: Checker, unit: Unit, at: Path) -> bool:
-    """The source as an object, unless it's there and newer than all it was made from; whether there is one."""
-    rule = at.with_suffix(".d")
-    if at.exists() and rule.exists() and not checker.again:
-        files = [ROOT / f for f in rule.read_text().replace("\\\n", " ").split()[1:]] + [PORT / "flags.txt"]
-        if all(f.exists() and f.stat().st_mtime < at.stat().st_mtime for f in files):
-            return True
-    at.unlink(missing_ok=True)
-    done = run([checker.clang, *checker.flags, *EXTRA.get(unit.module, []), "-O0", "-c", "-include-pch", str(checker.header),
-                "-MMD", "-MF", str(rule), "-o", str(at), unit.name])
-    return done.returncode == 0
-
-
-def names(at: Path) -> tuple[set[str], set[str]]:
-    """What an object defines for others, and what it needs."""
-    done = run(["nm", "--demangle", str(at)])
-    if done.returncode:
-        raise SystemExit(f"portcheck: nm: {done.stderr.strip()}")
-    has: set[str] = set()
-    needs: set[str] = set()
-    for line in done.stdout.splitlines():
-        letter, name = line[17:18], line[19:]
-        if letter == "U":
-            needs.add(name)
-        elif letter.isupper() or letter in "vw":
-            has.add(name)
-    return has, needs
-
-
 def sources() -> list[Unit]:
     """src/'s, and what of port/ the hook DLL compiles as well."""
     return [Unit(m.name, s) for m in modules.load().values() for s in m.sources] \
         + [Unit("port", s) for s in sorted(PORT.glob("*.cpp"))]
-
-
-def link(again: bool) -> int:
-    known = blocked()
-    units = [u for u in sources() if not u.module.startswith("dx7")]
-    left = [u for u in units if u.name in known]
-    units = [u for u in units if u.name not in known]
-    checker = Checker(False, again)
-    OBJECTS.mkdir(parents=True, exist_ok=True)
-    paths = [OBJECTS / f"{u.module}.{u.source.stem}.o" for u in units]
-    with ThreadPoolExecutor(int(os.environ.get("TD_JOBS") or os.cpu_count() or 1)) as pool:
-        good = list(pool.map(lambda pair: made(checker, *pair), zip(units, paths)))
-        found = list(pool.map(names, [p for p, g in zip(paths, good) if g]))
-    for unit, g in zip(units, good):
-        if not g:
-            print(f"portcheck: {unit.name} doesn't compile: make portcheck NAME={unit.source.stem} V=1")
-    has: set[str] = set()
-    needs: Counter[str] = Counter()
-    for h, n in found:
-        has |= h
-        needs.update(n)
-    # what the sources that don't pass will have, by its name in them
-    text = "\n".join(TEXT.sub(" ", u.source.read_text()) for u in left)
-    windows = areas()
-    kinds: dict[str, list[str]] = defaultdict(list)
-    for name in needs.keys() - has:
-        plain = re.sub(r"\(.*", "", re.sub(r"^(?:vtable for |typeinfo for |void (?=FUN_))|\[abi:\w+\]", "", name))
-        plain = re.sub(r"<.*>", "", plain)
-        short = "::".join(plain.split("::")[-2:])
-        if re.search(rf"\b{re.escape(short)}\b", text) and ("::" in plain or name.startswith(("vtable", "typeinfo"))) \
-                or re.search(rf"^\w[\w *&:<>,]* \*?&?{re.escape(plain)}\b", text, re.M):
-            kinds["in a source that doesn't pass yet"].append(name)
-        elif plain in windows:
-            kinds["Windows"].append(name)
-        elif LIBRARY.match(plain):
-            kinds["libraries and DirectX"].append(name)
-        elif name.startswith(("vtable for ", "typeinfo for ")) and "__cxxabi" not in name:
-            kinds["a class's vtable: its first virtual function has no body"].append(name)
-        elif "(" in name and ("::" in plain or plain.startswith("FUN_")) and not re.search(r"^__|\bstd::", plain):
-            kinds["our functions without a body"].append(name)
-        elif re.match(r"(?:DAT_|g[A-Z]|s[A-Z])\w*$|\w+::(?:DAT_|s[A-Z])\w*$", plain):
-            kinds["our variables without a definition"].append(name)
-        else:
-            kinds["the standard library's"].append(name)
-    rows = [f"{k}\t{n}\t{needs[n]}" for k, ns in sorted(kinds.items()) for n in sorted(ns)]
-    MISSING.write_text("\n".join(["# kind\tname\tsources that need it", *rows]) + "\n")
-    print(f"portcheck: {sum(good)} of {len(units) + len(left)} sources compiled; what none of them has "
-          f"({MISSING.relative_to(ROOT)}):")
-    for what, ns in sorted(kinds.items(), key=lambda k: -len(k[1])):
-        print(f"  {len(ns):5}  {what}")
-    return 0 if all(good) else 1
 
 
 def kind(text: str) -> str:
@@ -375,11 +288,8 @@ def main() -> int:
     ap.add_argument("-v", action="store_true", dest="verbose")
     ap.add_argument("--warnings", action="store_true")
     ap.add_argument("--again", action="store_true")
-    ap.add_argument("--link", action="store_true")
     ap.add_argument("--survey", action="store_true")
     args = ap.parse_args()
-    if args.link:
-        return link(args.again)
     return survey() if args.survey else check(args.names, args.verbose, args.warnings, args.again)
 
 

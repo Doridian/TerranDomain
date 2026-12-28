@@ -347,7 +347,7 @@ DIFFTEST(ClassNextFrame, "EEUnitClass::FUN_0062462b")
     Replace(t, "EEComplexUnit::FUN_005e7c72", NoteFrame);
     Replace(t, "EEComplexUnit::FUN_005efd6d", NoteAnimation);
     Replace(t, "EEGraphicObject::FUN_004d291f", TrailOf);
-    Replace(0x4446a5, RandomShare);
+    Replace(t, "RTSPhysics::FUN_004446a5", RandomShare);
     while (t.Case(50000)) {
         MakeWorld(t);
         EEComplexUnit *unit = sThings[0];

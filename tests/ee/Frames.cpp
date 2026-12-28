@@ -10,6 +10,7 @@
 #include "../../src/lle/GERasterizer.h"
 #include "../../src/lle/GESurface.h"
 #include "../../src/lle/TSLocks.h"
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EEEffect.h"
 #include "../../src/ee/EEGraphics.h"
 #include "../../src/ee/EEMouse.h"
@@ -277,7 +278,7 @@ static void SetUp(Test &t)
     sScreen->mScreen = (GEScreen *)77;
     sScreen->mRenderTarget = sSurfaces[4];
     DAT_00919794 = sRasterizer;
-    DAT_00919428 = 0;
+    DAT_00918ea8.mValues.mScreenID = 0;
 
     sSurfaceVirtuals[0x10 / 4] = (U32)NoteCopy;
     sSurfaceVirtuals[0x30 / 4] = (U32)SizeOf;
@@ -421,7 +422,7 @@ DIFFTEST(GroundSeen, "EERenderObject::FUN_00503a7f")
     while (t.Case(20000)) {
         sNow += t.Random(0, 150);
         DAT_009128cb = t.OneIn(2);
-        DAT_00919461 = t.OneIn(3);
+        DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(3);
         (((EERenderObject *)(void *)object)->*see)();
         t.Put(DAT_009128cb);
     }
@@ -442,8 +443,8 @@ DIFFTEST(PanelsDepth, "EEROUserInterface::FUN_005067d4")
                                                t.RandomFloat(100.0f, 900.0f), t.RandomFloat(100.0f, 900.0f));
         DAT_0091986c = t.OneIn(4);
         sMainGame->mUnknown5c0 = t.Random(0x10, 0x12);
-        DAT_009193f8 = t.Random(480, 1200);
-        DAT_009193fc = t.Random(640, 1600);
+        DAT_00918ea8.mValues.mGameWindowHeight = t.Random(480, 1200);
+        DAT_00918ea8.mValues.mGameWindowWidth = t.Random(640, 1600);
         *isPanelShown = t.OneIn(2);
         (object->*clear)();
     }

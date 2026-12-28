@@ -3,6 +3,7 @@
 
 #define private public
 #define protected public
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EECameraControl.h"
 #include "../../src/ee/EEGraphics.h"
 #include "../../src/ee/EEMouse.h"
@@ -312,16 +313,14 @@ DIFFTEST(NextLine, "EEScenarioManager::FUN_005a45ca")
 DIFFTEST(TestModeScrolls, "EEScenarioManager::FUN_005a4f23")
 {
     void (EEScenarioManager::*scroll)();
-    float *speed;
     t.Function(scroll);
-    t.Find("DAT_009193a8", speed);
     WatchAll(t);
     while (t.Case(5000)) {
         MakeRun(t);
         float reach = t.OneIn(2) ? 90.0f : 0.5f;
         float x = t.RandomFloat(0.0f, 100.0f);
         float y = t.RandomFloat(0.0f, 100.0f);
-        *speed = t.RandomFloat(0.1f, 5.0f);
+        DAT_00918ea8.mValues.mSideScrollSpeed = t.RandomFloat(0.1f, 5.0f);
         EEWorld::DAT_00918300.mUnknown5c.SetStart(GE3DPoint(x, y, 1.0f));
         sScenario->mUnknown208 = t.OneIn(3) ? x : x + t.RandomFloat(-reach, reach);
         sScenario->mUnknown20c = t.OneIn(3) ? y : y + t.RandomFloat(-reach, reach);

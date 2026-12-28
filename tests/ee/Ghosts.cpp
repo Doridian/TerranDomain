@@ -136,7 +136,7 @@ static void SetUpGhosts(Test &t)
     Replace(t, "FUN_006029ef", TurnPart);
     Replace(t, "FUN_00602b38", PartTiles);
     Replace(t, "FUN_006383e9", WallPiece);
-    Replace(t, "EEMap::FUN_00517c10", Steepness);
+    Replace(t, "RTSMap::FUN_00517c10", Steepness);
     Replace(t, "FUN_00636c0e", FarmPlace);
     Replace(t, "FUN_0066322b", MouseTile);
     Replace(t, "FUN_0066326e", MousePlace);

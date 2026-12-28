@@ -16,6 +16,7 @@
 #include "../../src/lle/GESurface.h"
 #include "../../src/lle/GETextureManager.h"
 #include "../../src/lle/GEVertexArray.h"
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EEE3DVolcano.h"
 #include "../../src/ee/EEGraphicEffect.h"
 #include "../../src/ee/EEGraphicObject.h"
@@ -104,7 +105,6 @@ DIFFTEST(VolcanoModel, "EEE3DVolcano::FUN_004f494b")
     GERasterizer **rasterizer;
     GETextureManager **textures;
     GEModelManager **models;
-    U32 *screen;
     union {
         GEPolygonArray *(VolcanoArrays::*mPolygons)(U32);
         GEVertexArray *(VolcanoArrays::*mVertices)(U32, U32);
@@ -116,7 +116,6 @@ DIFFTEST(VolcanoModel, "EEE3DVolcano::FUN_004f494b")
     t.Function(make);
     sRun = &t;
     t.Find("DAT_00919794", rasterizer);
-    t.Find("DAT_00919428", screen);
     t.Find("gTextureManager", textures);
     t.Find("gModelManager", models);
     MapSide side(t);
@@ -141,7 +140,7 @@ DIFFTEST(VolcanoModel, "EEE3DVolcano::FUN_004f494b")
     ((void **)&sRasterizer->mScreens)[2] = ((void **)&sRasterizer->mScreens)[3] = sScreens + 2;
     active = (GERasterizer **)LowLevel("?sActiveRasterizer@GERasterizer@@1PAV1@A");
     *active = *rasterizer = sRasterizer;
-    *screen = 1;
+    DAT_00918ea8.mValues.mScreenID = 1;
     *textures = sTextures;
     *models = new GEModelManager(NULL);
     Replace(LowLevel("?FindFile@FSPath@@QAEJABVUString@@AAPAVFSFileSpec@@@Z"), Finds);

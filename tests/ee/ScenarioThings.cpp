@@ -4,6 +4,7 @@
 
 #define private public
 #define protected public
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EEScenarioManager.h"
 #include "../../src/ee/EESMArea.h"
 #include "../../src/ee/EESMCondition.h"
@@ -416,9 +417,7 @@ DIFFTEST(ConditionIsMet, "EESMCondition::FUN_005aa80b")
     static Made<EETechTreeNode> sMadeNode;
     static U32 nodeVirtuals[20];
     static Made<TechData_005bd8cf> sData;
-    U32 *difficulty;
     t.Function(isMet);
-    t.Find("DAT_009193f0", difficulty);
     sTest = &t;
     nodeVirtuals[1] = (U32)CanBeResearched;
     Replace(t, "EEScenarioManager::FUN_005a23f6", (void *)PlayersOf);
@@ -464,7 +463,7 @@ DIFFTEST(ConditionIsMet, "EESMCondition::FUN_005aa80b")
         condition->mTrigger = t.Random(0, 1);
         sScenario->mElapsed = t.Random(0, 9) * 1000.0f;
         EEWorld::DAT_00918300.mTimeOfDay = t.RandomFloat(0.0f, 1.0f);
-        *difficulty = t.Random(0, 4);
+        DAT_00918ea8.mValues.mComputerPlayerDifficultyLevel = t.Random(0, 4);
         sWasResearched = false;
         t.Put((condition->*isMet)());
         t.Put(sMadeNode->mIsResearched);

@@ -373,7 +373,6 @@ static void WatchThread(Test &t)
     Watch(t, "EERenderObject::FUN_00504e21", "_:v");
     Watch(t, "EERenderObject::FUN_00504daf", "_:v");
     Watch(t, "EEDataPreLoading::FUN_004cee7a", "bb:v");
-    Watch(0x5248d4, "nothing", ":v");
     Watch(t, "EEUIFMainGame::FUN_0064df36", "b:v");
     Watch(t, "EEUIFMainGame::FUN_0064e6ea", "lppii:v");
     Replace(t, "FUN_005c2b74", PutLine);

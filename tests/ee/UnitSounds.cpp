@@ -4,6 +4,7 @@
 
 #include "SmallWorld.h"
 
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EERenderObject.h"
 #include "../../src/ee/UnitFunctions.h"
 #include "../../src/lle/GEViewport.h"
@@ -25,7 +26,7 @@ static void PutCamera(Test &t)
         viewports[i]->SetCamera(camera);
     }
     EEWorld::DAT_00918300.mUnknown1c = camera;
-    DAT_00919461 = t.OneIn(4);
+    DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(4);
 }
 
 DIFFTEST(PlaceOnView, "FUN_0053c193")

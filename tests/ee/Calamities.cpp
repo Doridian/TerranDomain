@@ -18,6 +18,7 @@
 #include "../../src/ee/EEGameVariant.h"
 #include "../../src/ee/EEGraphicEffect.h"
 #include "../../src/ee/EEUnitSet.h"
+#include "../../src/ee/EEWorld.h"
 #include "../../src/ee/EEWorldTable.h"
 #include "../../src/ee/EEPCalamityHelper.h"
 #include "../../src/ee/EEActiveGroup.h"
@@ -260,7 +261,7 @@ DIFFTEST(EarthquakeTick, "EECCEarthquake::Slot38")
         *(void ***)(EECCEarthquake *)sEarthquake = sClassVirtuals;
         table[1] = (U32)&variant;
         table[2] = (U32)(&variant + 1);
-        DAT_009187f8 = 0;
+        EEWorld::DAT_00918300.mOptions.mGameVariant = 0;
         sVariant->mField_e0 = t.RandomFloat(0.1f, 3.0f);
         sEarthquake->mDamage = t.Random(1, 30);
         sEarthquake->mInterval = t.Random(1, 800);

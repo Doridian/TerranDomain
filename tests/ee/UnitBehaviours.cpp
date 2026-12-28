@@ -455,7 +455,7 @@ static void EntersState(Test &t, const char *table, const char *model)
     Watch(t, "EEUCAirplane::FUN_005fdfb4", "u:v");
     Watch(t, "EEUCAirplane::FUN_005fe072", "u:v");
     Watch(t, "EEUCAirplane::FUN_005fe130", "u:v");
-    Watch(0x4446a5, "random", ":f");
+    Watch(t, "RTSPhysics::FUN_004446a5", ":f");
     Watch(t, "EEAirTrafficControl::FUN_00543b07", "uu:v");
     Watch(t, "EEAirTrafficControl::FUN_00543f92", "u:u");
     Watch(t, "EEAirTrafficControl::FUN_005428fb", "uui:r");
@@ -724,7 +724,7 @@ DIFFTEST(CitizenStorage, "EEUCBasicCitizen::FUN_005ff597")
     sTest = &t;
     sGoalVirtuals.Copy("EEUGGather::vftable", 40);
     Replace(t, "FUN_0062fb49", Granaries);
-    Watch(0x404aee, "stores", ":b");
+    Watch(t, "EEUnitClass::FUN_00404aee", ":b");
     Watch(t, "EEComplexUnit::FUN_005e911a", "pi:b");
     Watch(t, "EEComplexUnit::FUN_00489d06", "u:d");
     Watch(t, "EEComplexUnit::FUN_00406d5e", "u:d");

@@ -15,6 +15,7 @@
 #include "../../src/lle/GETexture.h"
 #include "../../src/lle/GEWindow.h"
 #include "../../src/lle/TSLocks.h"
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/Class_005900bb.h"
 #include "../../src/ee/EEEffect.h"
 #include "../../src/ee/EEGraphicObject.h"
@@ -212,7 +213,7 @@ static void SetUpRenderer(Test &t)
     screen = sScreen;
     Fill(sRasterizer->mScreens, &screen, 1);
     DAT_00919794 = sRasterizer;
-    DAT_00919428 = 0;
+    DAT_00918ea8.mValues.mScreenID = 0;
     EEWorld::DAT_00918300.mMap = sMap;
 }
 
@@ -281,8 +282,8 @@ DIFFTEST(Ground, "EEROTerrain::FUN_00508390")
         terrain->mGridSize = t.Random(0, 15);
         *sEdgeTexture = (GETexture *)t.Random(0, 9);
         *sWave = t.RandomFloat(0.0f, 9.0f);
-        DAT_00919461 = t.OneIn(2);
-        DAT_00919453 = t.OneIn(2);
+        DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(2);
+        DAT_00918ea8.mValues.mDisplayClouds = t.OneIn(2);
         sScreen->mAlphaTesting = t.Random(0, 1);
         sScreen->mAlphaTestingRefValue = t.RandomFloat(0.0f, 1.0f);
         sViewport->SetRearClippingDistance(t.RandomFloat(50.0f, 500.0f));
@@ -484,9 +485,9 @@ static void RandomGraphics(Test &t)
         for (S32 j = 0; j < kParts; j++)
             sMaterials[i][j]->mTextureIndex = t.Random(0, 3);
     }
-    DAT_00919461 = t.OneIn(2);
-    DAT_0091944f = t.OneIn(2);
-    DAT_00919418 = t.Random(0, 2);
+    DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(2);
+    DAT_00918ea8.mValues.mAnimationSmoothing = t.OneIn(2);
+    DAT_00918ea8.mValues.mModelDetail = t.Random(0, 2);
     sCanModulate = t.OneIn(2);
 }
 
@@ -630,7 +631,7 @@ DIFFTEST(OnScreen, "EEROUnits::FUN_0050dd81")
             sViewport->SetViewRectangle(GERectangle(top, left, top + t.RandomFloat(100.0f, 900.0f),
                                                                       left + t.RandomFloat(100.0f, 900.0f)));
         }
-        DAT_00919461 = t.OneIn(3);
+        DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(3);
 
         GE3DPoint point(t.RandomFloat(-99.0f, 99.0f), t.RandomFloat(-99.0f, 99.0f), t.RandomFloat(-9.0f, 9.0f));
 
@@ -867,7 +868,7 @@ static void RandomEntries(Test &t)
         if (sUnits[i]->mUnknown1cc != NULL)
             sUnits[i]->mUnknown1cc->mComplexUnit = sUnits[i]->mUnknown1cc;
     }
-    DAT_00919461 = t.OneIn(2);
+    DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(2);
 }
 
 DIFFTEST(InRectangle, "EEUnitPicker::FUN_0050e5ba")
@@ -936,7 +937,7 @@ DIFFTEST(UnderMouse, "EEUnitPicker::FUN_0050ec37")
         sPicker->mIsOrthographic = t.OneIn(3);
         sSelected = t.Random(0, 1);
         DAT_0091986c = t.OneIn(3);
-        DAT_009193fc = t.OneIn(2) ? 640 : 1024;
+        DAT_00918ea8.mValues.mGameWindowWidth = t.OneIn(2) ? 640 : 1024;
         unit = (sPicker->*pick)(GE2DPoint(t.RandomFloat(0.0f, 800.0f), t.RandomFloat(0.0f, 600.0f)), t.OneIn(2));
         t.Put(unit == NULL ? -1 : (S32)((Made<EEComplexUnit> *)unit - sUnits));
         for (i = 0; i < kEntries; i++) {

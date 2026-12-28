@@ -5,6 +5,7 @@
 #include "../../src/lle/GERasterizer.h"
 #define private public
 #include "../../src/lle/TSLocks.h"
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EECameraControl.h"
 #include "../../src/ee/EERenderObject.h"
 #include "../../src/ee/EEUIManager.h"
@@ -118,7 +119,7 @@ DIFFTEST(CameraFly, "EECameraControl::FUN_0051ddd7")
         camera->mUnknownd4 = t.OneIn(2) ? NULL : (EEComplexUnit *)sThings[(t.Random() % kThings)];
         camera->mIsOnItsWay = t.OneIn(16);
         DAT_0091986c = t.OneIn(4);
-        DAT_00919452 = t.OneIn(4);
+        DAT_00918ea8.mValues.mUnknown5a6 = t.OneIn(4);
         EEWorld::DAT_00918300.mUnknownba0 = t.OneIn(4);
         EEWorld::DAT_00918300.mUnknownc4 = t.RandomFloat(-3.0f, 3.0f);
         EEWorld::DAT_00918300.mGameSpeed = 1.0f;
@@ -275,10 +276,10 @@ DIFFTEST(FrameSetUp, "EERenderObject::FUN_0050130d")
         *barsPart = 1.0f / t.RandomFloat(100.0f, 2000.0f);
         *barsTime = t.RandomFloat(0.0f, 1000.0f);
         *clearsAgain = t.OneIn(2);
-        DAT_009193f8 = 768;
-        DAT_009193fc = 1024;
-        DAT_00919428 = 0;
-        DAT_00919448 = (t.Random() % 3);
+        DAT_00918ea8.mValues.mGameWindowHeight = 768;
+        DAT_00918ea8.mValues.mGameWindowWidth = 1024;
+        DAT_00918ea8.mValues.mScreenID = 0;
+        DAT_00918ea8.mValues.mUnknown59c = (t.Random() % 3);
         DAT_009128ca = t.OneIn(16);
         DAT_009128cb = t.OneIn(2);
         (((EERenderObject *)(void *)object)->*setUp)();

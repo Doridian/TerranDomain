@@ -56,13 +56,19 @@ DINKUM = "LIBRARY sxlrt233.dll\nEXPORTS\n ?gPointerToAssertFunction@std@@3P6AXPB
 RESULTS = {0: "agree", 1: "DIFFER", 2: "can't run", 4: "CRASH", 5: "too long"}
 TIMEOUT = 300
 # Ours defines them, but both sides use the original's: large objects that the tests fill, and
-# that the original's functions read as well: the world and the managers of EmpireEarth.cpp
+# that the original's functions read as well: the world and the managers of EmpireEarth.cpp. Then
+# the names without their types: what the program starts and points to, and single flags
 ONE_FOR_BOTH = {"ee": ["?DAT_00918300@EEWorld@@2V1@A"] + [f"?DAT_{name}@@A" for name in (
     "00913b60@@3VEEDoppelgangerManager", "00913bd8@@3VEECivilizationManager", "009174e0@@3VEEAmbientSoundManager",
     "00917548@@3VEEAEManager", "00917570@@3VEEUnitSetManager", "00917588@@3VEEGameState",
     "00917bb0@@3VEEWorldTable", "00917bc8@@3VEEAIContinentManager", "00917d00@@3VEEPathManager",
     "00917de0@@3VEEToHitTable", "00917de8@@3VEETechTree", "009182e8@@3VEEDatabase",
     "00918ea8@@3VClass_0052aa81", "00919470@@3VGEViewport")]}
+SHARED = {"ee": set(re.findall(r"^extern .*?(\w+);", (ROOT / "src" / "ee" / "EmpireEarth.h").read_text(), re.M)) | {
+    "DAT_009128c9", "DAT_009128ca", "DAT_009128cc", "DAT_00912d60", "DAT_008abc80", "DAT_008abc84",
+    "DAT_008cf538", "DAT_008cf760", "DAT_008cfa04", "DAT_00919e68", "DAT_00941444", "DAT_009428a8",
+    "DAT_00943304", "DAT_00943308", "DAT_0094330c", "DAT_00943310", "DAT_00943314", "DAT_00943318",
+    "?$USingleton@VEECalamityManager"}}
 
 
 class Function(NamedTuple):
@@ -108,7 +114,15 @@ def undefined(objects: list[Path]) -> set[str]:
     return used - defined
 
 
-def without(path: Path, names: list[str]) -> Path:
+def is_shared(name: str) -> bool:
+    """Whether both sides use the original's of this variable."""
+    if name in ONE_FOR_BOTH.get(MOD.name, []):
+        return True
+    m = re.match(r"\?(\w+)@(?:(\?\$\w+@V\w+|\w+)@)?.*@[23]", name)
+    return m is not None and bool({m[1], m[2]} & SHARED.get(MOD.name, set()))
+
+
+def without(path: Path) -> Path:
     """The object, or a copy that only declares these variables, if it defines one."""
     data = bytearray(path.read_bytes())
     table, count = struct.unpack_from("<II", data, 8)
@@ -119,7 +133,7 @@ def without(path: Path, names: list[str]) -> Path:
         at = table + 18 * i
         zero, offset = struct.unpack_from("<II", data, at)
         name = data[strings + offset:data.index(0, strings + offset)] if zero == 0 else data[at:at + 8].rstrip(b"\0")
-        if name.decode() in names and struct.unpack_from("<h", data, at + 12)[0] > 0:
+        if is_shared(name.decode()) and struct.unpack_from("<h", data, at + 12)[0] > 0:
             struct.pack_into("<Ih", data, at + 8, 0, 0)     # its value and section
             found = True
         i += 1 + data[at + 17]
@@ -185,7 +199,7 @@ def build() -> bool:
             if error is not None:
                 print(f"{error}\ndifftest: {cpp.relative_to(ROOT)} doesn't compile")
                 return False
-    objects = [without(p, ONE_FOR_BOTH.get(MOD.name, [])) for p in objects]
+    objects = [without(p) for p in objects]
     vc6 = str(ROOT / "tools" / "vc6.sh")
     names = undefined(objects)
     libraries = imports(names)

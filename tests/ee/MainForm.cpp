@@ -12,6 +12,7 @@
 #include "../../src/lle/InputSystem.h"
 #include "../../src/lle/TSLocks.h"
 #include "../../src/lle/UIManager.h"
+#include "../../src/ee/Class_0052aa81.h"
 #include "../../src/ee/EEABuild.h"
 #include "../../src/ee/EEACalamity.h"
 #include "../../src/ee/EEGhostUnit.h"
@@ -171,7 +172,7 @@ static void StartForm(Test &t)
     vector[1] = (U32)screens;
     vector[2] = vector[3] = (U32)(screens + 1);
     DAT_00919794 = sRasterizer;
-    DAT_00919428 = 0;
+    DAT_00918ea8.mValues.mScreenID = 0;
     gMouse = sMouse;
     EEWorld::DAT_00918300.mUnknownb18 = sLock;      // a real one, that only its functions look into
     InitializeCriticalSection(&sLock->mCriticalSection);
@@ -386,7 +387,7 @@ DIFFTEST(CommandDrag, "EEUICCommandUnits::MouseMove")
 
         sWindow->mWidth = (U32)width;
         view.SetViewRectangle(GERectangle(GE2DPoint(0.0f, 0.0f), GE2DPoint(width, height)));
-        DAT_00919461 = t.OneIn(3);
+        DAT_00918ea8.mValues.mUnknown5b5 = t.OneIn(3);
         sControl->mStart.SetXY(t.RandomFloat(0.0f, width), t.RandomFloat(0.0f, height));
         sControl->mPlace.SetXYZ(t.RandomFloat(-50.0f, 50.0f), t.RandomFloat(-50.0f, 50.0f), t.RandomFloat(-1.0f, 4.0f));
         sControl->mYaw = 0.0f;

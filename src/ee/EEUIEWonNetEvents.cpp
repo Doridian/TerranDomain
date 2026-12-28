@@ -475,6 +475,11 @@ S32 EEUIEWNARJoinRoom::ProcessEvent(UIForm *form, UIEntity *)
     return 0;
 }
 
+S32 EEUIEWNARBack::ProcessEvent(UIForm *form, UIEntity *)
+{
+    return form->GetManager()->Pop();
+}
+
 S32 EEUIEWNAROpenScreen::ProcessEvent(UIForm *form, UIEntity *)
 {
     UWideString text;
@@ -533,6 +538,11 @@ S32 EEUIEWNCUASubmit::ProcessEvent(UIForm *form, UIEntity *)
     return 0;
 }
 
+S32 EEUIEWNCUACancel::ProcessEvent(UIForm *form, UIEntity *)
+{
+    return form->GetManager()->Pop();
+}
+
 S32 EEUIEWNCUAOpenScreen::ProcessEvent(UIForm *form, UIEntity *)
 {
     UWideString text;
@@ -566,6 +576,11 @@ S32 EEUIEWNMUASubmit::ProcessEvent(UIForm *form, UIEntity *)
     return 0;
 }
 
+S32 EEUIEWNMUACancel::ProcessEvent(UIForm *form, UIEntity *)
+{
+    return form->GetManager()->Pop();
+}
+
 S32 EEUIEWNMUAOpenScreen::ProcessEvent(UIForm *form, UIEntity *)
 {
     UWideString text;
@@ -596,6 +611,11 @@ S32 EEUIEWNSSOk::ProcessEvent(UIForm *form, UIEntity *)
         }
     }
     return 0;
+}
+
+S32 EEUIEWNSSCancel::ProcessEvent(UIForm *form, UIEntity *)
+{
+    return form->GetManager()->Pop();
 }
 
 S32 EEUIEWNSSOpenScreen::ProcessEvent(UIForm *form, UIEntity *)
@@ -632,6 +652,12 @@ S32 EEUIEWNSSOpenScreen::ProcessEvent(UIForm *form, UIEntity *)
 }
 
 // --- a player's scores ---------------------------------------------------------------
+
+S32 EEUIEWNSCancel::ProcessEvent(UIForm *, UIEntity *)
+{
+    gUIManager->Pop();
+    return keseOK;
+}
 
 S32 EEUIEWNSOpen::ProcessEvent(UIForm *form, UIEntity *)
 {

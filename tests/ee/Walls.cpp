@@ -99,7 +99,7 @@ DIFFTEST(PiecesOfRow, "FUN_00636cdc")
     MakeWorld(t);
     GETerrainMesh &mesh = *new (&sMap->GetTerrainMesh()) GETerrainMesh;
     mesh.CreateFlatMesh(6, 6);
-    Replace(t, "EEMap::FUN_00517c10", (void *)HowSteep);
+    Replace(t, "RTSMap::FUN_00517c10", (void *)HowSteep);
     while (t.Case(40000)) {
         std::vector<U2DPoint<S32> > tiles;
         std::vector<S32> pieces;
@@ -210,7 +210,7 @@ DIFFTEST(WallBuilt, "FUN_00629ddb")
     Replace(t, "FUN_006357bf", (void *)TilesOfLine);
     Replace(t, "FUN_00631d51", (void *)WithOthers);
     Replace(t, "FUN_00636cdc", (void *)SomePieces);
-    Replace(t, "EEMap::FUN_00517c10", Watch("steep", "ii:r"));
+    Replace(t, "RTSMap::FUN_00517c10", Watch("steep", "ii:r"));
     Watch(t, "FUN_00638d2a", "_piiibb:b");
     Watch(t, "FUN_00638628", "_uii:v");
     Watch(t, "FUN_006364f6", "_tpi:u");
