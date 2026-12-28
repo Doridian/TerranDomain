@@ -205,7 +205,8 @@ def last_line(path: Path) -> str:
 
 
 def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off: str = "", calls: Path | None = None,
-         dump: str = "", draw: bool = False, live: int = 0, comma: bool = False, orders: Path | None = None) -> Run:
+         dump: str = "", draw: bool = False, live: int = 0, comma: bool = False, orders: Path | None = None,
+         more: dict[str, str] | None = None) -> Run:
     hashes.parent.mkdir(parents=True, exist_ok=True)
     hashes.unlink(missing_ok=True)
     if calls:
@@ -217,7 +218,7 @@ def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off:
         path.write_text(text + rec.triggers + "\n", encoding="cp1252")
     env = {"TD_REPLAY": winpath(path), "TD_REPLAY_HASH": winpath(hashes),
            "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(live),
-           "TD_REPLAY_DRAW": str(int(draw or live == 1)), "TD_REPLAY_COMMA": str(int(comma))}
+           "TD_REPLAY_DRAW": str(int(draw or live == 1)), "TD_REPLAY_COMMA": str(int(comma)), **(more or {})}
     if orders:
         env["TD_REPLAY_OUT"] = winpath(orders)
     if dump:

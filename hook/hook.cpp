@@ -4,7 +4,7 @@
 // when it's loaded (the executable, Low-Level Engine.dll) and for each one
 // loaded later, before any of its code runs.
 //
-// It reads four environment variables, which tools/run.py sets:
+// It reads some environment variables, which tools/run.py sets:
 //   TD_HOOKS_OFF    functions left the original's, to bisect: words separated
 //                   by commas or spaces, each a name, a module (lle), an address
 //                   (lle:10001000), a range of them (lle:10001000-10002000, its
@@ -13,6 +13,7 @@
 //   TD_HOOK_CALLS   a file: how often each of ours was called, every 2 seconds
 //   TD_HOOK_TRACE   a file: the probes on, and what they write
 //   TD_REPLAY       the probes on, for the replay harness (hook/ee/replay.cpp has its others)
+//   TD_HOOK_FILL    memory that isn't set, filled with a byte (hook/fill.cpp has its others)
 //   TD_HOOK_LOG     the log (default hook.log in the working directory): what
 //                   was done with each function
 // Nothing here uses a C runtime: our functions have the game's own.
@@ -92,6 +93,13 @@ static void write(HANDLE file, const char *text)
 static HANDLE create(const char *path)
 {
     return CreateFileA(path, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+}
+
+void hook_log(const char *what, const char *name)
+{
+    write(g_log, what);
+    write(g_log, name);
+    write(g_log, "\r\n");
 }
 
 static void *allocate(DWORD size, DWORD protection = PAGE_READWRITE)
@@ -327,6 +335,7 @@ static void attach(DWORD index, BYTE *base)
         }
     wsprintfA(line, "%s: %lu of %lu functions ours\r\n", m.name, on, m.hookCount);
     write(g_log, line);
+    fill_attach(base);
 
     if (!g_probes)
         return;
@@ -417,7 +426,7 @@ void hook_finish()
 
 // --- faults ---
 
-static void where(char *out, DWORD address)
+void hook_where(char *out, DWORD address)
 {
     for (DWORD m = 0; m < g_moduleCount; m++) {
         DWORD offset = address - (DWORD)g_bound[m].base;
@@ -442,13 +451,13 @@ static LONG WINAPI fault(EXCEPTION_POINTERS *e)
         return EXCEPTION_CONTINUE_SEARCH;
     char line[64];
     write(g_log, "fault: at");
-    where(line, e->ContextRecord->Eip);
+    hook_where(line, e->ContextRecord->Eip);
     write(g_log, line);
     wsprintfA(line, ", address %08lx; stack:", e->ExceptionRecord->ExceptionInformation[1]);
     write(g_log, line);
     const DWORD *sp = (const DWORD *)e->ContextRecord->Esp;
     for (int i = 0, n = 0; i < 400 && n < 24 && !IsBadReadPtr(sp + i, 4); i++) {
-        where(line, sp[i]);
+        hook_where(line, sp[i]);
         // code of a module we know, after a call (e8, or ff with a register or a slot)
         const BYTE *p = (const BYTE *)sp[i];
         if (!strchr(line, ':') || IsBadReadPtr(p - 6, 6) ||
@@ -507,6 +516,7 @@ static bool install()
     for (m = 0; m < g_moduleCount; m++)
         VirtualProtect(g_modules[m].shadow, g_modules[m].size, PAGE_NOACCESS, &old);
 
+    fill_install();
     void *cookie;
     RegisterNotify watch = (RegisterNotify)GetProcAddress(GetModuleHandleA("ntdll.dll"), "LdrRegisterDllNotification");
     if (!watch || watch(0, notify, NULL, &cookie) != 0)
