@@ -160,9 +160,14 @@ them have at most 30 characters.
   be translated, by names instead of the original's numbers.
 - With the player's files there, theirs are used, in their language; ours
   are for what is missing.
-- Not only pictures, models and sounds are to be made then, but also what the
-  game's tables say (units, costs, the tech tree, the forms' layout) and the
-  random maps' scripts.
+- The base stays the original's: no rebalancing on the way. The numbers (units,
+  costs, times, the tech tree) are taken as they are, in a format of ours; they may be
+  changed later, on purpose. When that begins, the rule that nothing converted from the
+  game goes in the repository gets this exception, in CLAUDE.md and `tools/guard.py`.
+- The random maps' scripts are written again by us, to do the same: the same seed
+  has to give the same map as with the original's, which `tools/rmap_test.py`
+  can compare tile by tile.
+- To be made new: pictures, models, sounds, music, and the forms' layout.
 
 ## Phase 7: The Art of Conquest
 
