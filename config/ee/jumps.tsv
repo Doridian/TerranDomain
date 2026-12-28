@@ -14,7 +14,6 @@
 004e5ce1	EEE3DFarm::FUN_004e5ce1	a product of three whole numbers, multiplied in another order
 004f04b0	EEE3DSnow::Slot18	the result of sqrt, which the walk loses in ours and so asks about twice under two names
 00502224	EERenderObject::FUN_00502224	the scale is stored before the hit points are asked for in the original, after it in ours; nothing reads it between
-0053529d	FUN_0053529d	GetScreen and GetPrimarySurface are inline in most places in the original, called in ours (equiv.tsv)
 00559515	EEPlayer::FUN_00559515	the walk loses the count of the second list, which std::find's argument lies beside; the calls are in the same order
 005a4aca	EEScenarioManager::Save	the number of start effects is counted in the register that has the result 0
 005ab8be	EESMEffect::FUN_005ab8be	two of vector's functions to insert a range: for pointers in the original, for iterators in ours
