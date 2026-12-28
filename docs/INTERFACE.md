@@ -85,6 +85,12 @@ What had to be taken out for two runs to be the same:
 
 If it says that a list differs, play it with `--chance` first.
 
+`campaigns` often ends with `crashed`, with ours as with the original's functions alone (2026-12-28: 11 of 20 runs, at the step
+that starts the learning scenario or, once, after the last). That's Wine's: its drawing thread (`wined3d_cs`) asks for another
+64 MB of the graphics' memory, which the processor's own OpenGL keeps in the game's 32 bits of address space, gets
+`GL_OUT_OF_MEMORY`, and writes to address 0. `check` fails then, also if both crashed at the same step: play the list again. The
+nine runs that got through were all the same.
+
 A function broken on purpose (`EEUIELEDecChangeColor::ProcessEvent`, which takes the player's color before his in the set-up
 of a game; status `fix` in `hooks.tsv`) was found at the step that clicks it, and named out of 2,325. It took a line more
 first: nothing said what color a control has behind it. What the screen shows beyond the forms' controls, the map with its
