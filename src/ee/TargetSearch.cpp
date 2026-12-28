@@ -3,6 +3,7 @@
 // worth the most points by the row of dbaiunittargeting for its kind.
 #include "TargetSearch.h"
 #include "UnitFunctions.h"
+#include "../common/Spend.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/UFloat.h"
 #include "../lle/UMath.h"
@@ -308,7 +309,7 @@ bool FUN_00630013(UNCHANGED EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goa
 
             if (!withWalls)
                 kind = owner->mTechTree->GetKindOf(units[i]->mClass->mTech);
-            units[i];
+            SPEND(1, units[i]);
             if (owner == player || !player->IsEnemy(owner) || units[i]->mUnknown33b)
                 continue;
             if (owner->mPlayerNumber == 0 && !FUN_0062d611(unit, units[i]))
@@ -322,10 +323,10 @@ bool FUN_00630013(UNCHANGED EEFOFindNewTargetScreenBase &screen, EEUnitGoal *goa
             {
                 GE3DPoint from(attack->GetTargetUnit()->mComplexUnit->mModel.GetLocation().GetPosition());
                 GE3DPoint before(attack->GetTargetUnit()->mComplexUnit->mModel.GetLocation().GetPosition());
-                units[i];
+                SPEND(1, units[i]);
                 GE3DPoint to(units[i]->mModel.GetLocation().GetPosition());
                 GE3DPoint after(units[i]->mModel.GetLocation().GetPosition());
-                units[i];
+                SPEND(1, units[i]);
                 GE3DPoint own(unit->mModel.GetLocation().GetPosition());
                 GE3DPoint here(unit->mModel.GetLocation().GetPosition());
             }

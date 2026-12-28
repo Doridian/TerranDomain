@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEComputerPlayer.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
 #include "CivilizationBuilder.h"
@@ -39,11 +40,6 @@
 
 const UString EEComputerPlayer::DAT_008cf598("EEComputerPlayer-Data");
 const UString EEComputerPlayer::DAT_008cf580("EEComputerPlayer-CPU Only Flag");
-
-// no code, but less is inlined after it, as if something had been here that is
-// compiled out (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 // The areas nearest to a place first (our names, these two)
 struct AreaSorter {
@@ -193,7 +189,7 @@ void EEComputerPlayer::FUN_0042f7a5()
 
     if (!mIgnoresHumansLevel) {
         for (U32 i = 0; i < EEWorld::DAT_00918300.FUN_0044131b() && !isLast; i++)
-            SPEND4(EEWorld::DAT_00918300.mTeams), isLast = EEWorld::DAT_00918300.mTeams[i].mVictoryCondition->FUN_0052c3a0()
+            SPEND(4, EEWorld::DAT_00918300.mTeams.size()), isLast = EEWorld::DAT_00918300.mTeams[i].mVictoryCondition->FUN_0052c3a0()
                 && !EEWorld::DAT_00918300.mTeams[i].FUN_004413d0(GetPlayerNumber());
         if (!isLast && !isDeathmatch) {
             for (U32 number = 1; number < EEWorld::DAT_00918300.mPlayerCount; number++) {
@@ -218,8 +214,7 @@ void EEComputerPlayer::FUN_0042f7a5()
 void EEComputerPlayer::FUN_0042f912(U32 time)
 {
     std::vector<S32> tasks;
-    SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks), SPEND4(tasks),
-        SPEND4(tasks), tasks.size();
+    SPEND(33, tasks.size());
     std::vector<S32> later;             // these in any order
     U32 untilAttack = 0;
     U32 untilAdvance = 0;
@@ -591,7 +586,7 @@ void EEComputerPlayer::FUN_004307a7()
 
         S32 nearest = distance * distance * 36;
 
-        SPEND4(mAreas), SPEND4(mAreas), mAreas.size();
+        SPEND(9, mAreas.size());
         for (i = 0, count = mAreas.size(); i < count; i++) {
             mAreas[i]->FUN_0048844c(middle);
             bool isNear = false;
@@ -698,7 +693,7 @@ U16 EEComputerPlayer::FUN_00430ed6(EEUnit *unit)
 
     FUN_00633338(unit->mTileX, unit->mTileY, 1, tiles);
     for (std::vector<U2DPoint<S32> >::iterator tile = tiles.begin(); tile != tiles.end(); ++tile) {
-        tiles.size(), tiles.size();
+        SPEND(2, tiles.size());
         area = DAT_00917bc8.FUN_005f84d8(*tile);
         if (area != 0)
             counts[area] = counts[area] + 1;
@@ -936,7 +931,7 @@ EECPResourceCenter *EEComputerPlayer::FUN_0043143d(EEUnit *unit)
     std::vector<EEUnit *> resources;
     std::vector<EEUnit *>::iterator at;
     EECPResourceCenter *result = NULL;
-    SPEND4(mAreas);
+    SPEND(4, mAreas.size());
     for (U32 i = 0, count = mAreas.size(); i < count; i++) {
         EECPResourceCenter *area = mAreas[i];
 
@@ -2881,7 +2876,7 @@ S32 EEComputerPlayer::FUN_0055fd9b(U32 major, U32 minor)
 {
     S32 result = EEPlayer::FUN_0055fd9b(major, minor);
 
-    SPEND16(mAreas), SPEND16(mAreas), SPEND16(mAreas), SPEND16(mAreas);
+    SPEND(64, mAreas.size());
 
     if (result == keseOK) {
         result = mCombatManager->FUN_00471980(major, minor);
@@ -3338,7 +3333,7 @@ void EEComputerPlayer::FUN_0055bf4a(EEUnitClass *unitClass, S32 improvement)
         EETechTreeNode *node = mTechTree->FUN_004019a1(technology);
 
         if (node != NULL) {
-            SPEND4(mUpgrades), SPEND4(mUpgrades), mUpgrades.size(), mUpgrades.size();
+            SPEND(10, mUpgrades.size());
 
             EEUCUpgradeTable *table = unitClass->mUpgrade;
             EEUnitClassUpgrade *upgrade = GetUpgrade(unitClass->GetIndex());
@@ -3418,7 +3413,7 @@ void EEComputerPlayer::FUN_0055c397(EEUnit *unit, bool flag)
 
 void EEComputerPlayer::FUN_0055c567(EEComplexUnit *unit)
 {
-    SPEND4(mAreas), SPEND4(mAreas), SPEND4(mAreas), mAreas.size();
+    SPEND(13, mAreas.size());
 
     U32 orders = unit->GetGoalQueue(0).mGoals.size();
 

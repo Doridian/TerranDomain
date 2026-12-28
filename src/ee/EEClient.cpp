@@ -3,6 +3,7 @@
 #include <mbstring.h>
 #include <windows.h>
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FileSystem.h"
 #include "../lle/FSFileSpec.h"
@@ -40,9 +41,6 @@
         DAT_00919850->FUN_004c86a0(0); \
     }
 
-#define FOUR_SIZES EEWorld::DAT_00918300.mTeams.size(), EEWorld::DAT_00918300.mTeams.size(), \
-    EEWorld::DAT_00918300.mTeams.size(), EEWorld::DAT_00918300.mTeams.size()
-#define SIXTEEN_SIZES FOUR_SIZES, FOUR_SIZES, FOUR_SIZES, FOUR_SIZES
 #define TEXT_OF(string) ((const unsigned char *)(const char *)(string))
 
 static UWideString DAT_008cf978;                // nothing uses it
@@ -210,7 +208,7 @@ void EEClient::DrawDebugInfo(unsigned char slot, U32, bool isOutOfSync, bool isE
         return;
     if (slot == kNESlotServer) {
         if (isOutOfSync) {
-            SIXTEEN_SIZES;          // no code, but the row below is read by a call after it (docs/DECOMPILING.md)
+            SPEND(16, EEWorld::DAT_00918300.mTeams.size());  // the row below is read by a call then
             gResource->GetString(0x7bdd, format);
             gResource->GetString(0x7c45, name);
             sprintf(text, format, (const char *)EEWorld::DAT_00918300.FUN_0052e6ef(kNESlotServer)->mName);
@@ -485,8 +483,7 @@ void EEClient::FUN_004b0cbe(NEMessage *message)
     EEPlayerOptions options;
     UWideString unused1;
     UWideString unused2;
-    // no code; VC6 inlines less the more there is in a function
-    SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES;
+    SPEND(80, EEWorld::DAT_00918300.mTeams.size());
     NEProtocol *protocol;
     S32 type = message->GetType();
 

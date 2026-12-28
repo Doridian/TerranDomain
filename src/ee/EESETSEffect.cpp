@@ -1,5 +1,6 @@
 #include "EESETSEffect.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEText.h"
 #include "../lle/UIComboBox.h"
 #include "../lle/UIEditBox.h"
@@ -157,7 +158,7 @@ void EESETSEffect::FUN_0056d919()
     effect->mUnknown28 = text;
     mKinds[mKind]->FUN_0057e83f(effect, mControls);
     effect->mKind = mKind;
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
 }
 
 void EESETSEffect::FUN_0056da2f(std::vector<UWideString> &names)
@@ -189,7 +190,7 @@ void EESETSEffect::FUN_0056da64()
             mKinds[0]->FUN_0057e942(mControls);
         mKinds[mKind]->FUN_0057e8a6(effect, mControls);
     }
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
 }
 
 void EESETSEffect::FUN_0056da41()

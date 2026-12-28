@@ -1,6 +1,7 @@
 // EEComplexUnit: "Units\EEComplexUnit.cpp". Loading and saving is in
 // EEComplexUnitSave.cpp.
 #include "EEComplexUnit.h"
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GE2DPoint.h"
@@ -101,12 +102,6 @@ const S32 kFamily17 = 17;                   // EEUnitClass::mFamily
 const S32 kFamily46 = 46;
 const S32 kHeroField224 = 27;               // EEUnitClass::mField_224 of the heroes
 const S32 kNoWaypoint = 7;                  // an error that has no name
-
-// no code, but less is inlined after it, as if something had been here that is
-// compiled out (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
-#define SPEND64(items) SPEND16(items), SPEND16(items), SPEND16(items), SPEND16(items)
 
 // whether what a technology makes is a hero: a player can have only a few
 #define IS_HERO(object)                                                                                      \
@@ -576,14 +571,14 @@ void EEComplexUnit::FUN_005e9641()
 
 void EEComplexUnit::FUN_005e9664(U32 queue)
 {
-    SPEND4(mGoalQueues);
+    SPEND(4, mGoalQueues.size());
     if (queue == 0) {
         for (U32 i = 0; i < GetGoalQueue(0).mGoals.size(); i++)
             GetGoalQueue(0).FUN_004fdff9(i)->FUN_0060cace(this);
     }
     GetGoalQueue(queue).FUN_005f5ac9();
     FUN_005f007a(NULL);
-    mGoalQueues.size(), mGoalQueues.size();
+    SPEND(2, mGoalQueues.size());
     if (mClass != NULL) {
         if (HasPlanes(mClass) && mClass->mField_344 != 0)
             GetPlayer()->mAirTrafficControls[mClass->mField_344 - 1]->FUN_00542bc2(this, queue);
@@ -628,7 +623,7 @@ static inline S32 Round(float value)
 void EEComplexUnit::FUN_006163f3(RTSUnit *other)
 {
     EEComplexUnit *from = dynamic_cast<EEComplexUnit *>(other);
-    SPEND16(mGoalQueues), SPEND16(mGoalQueues), SPEND16(mGoalQueues), SPEND4(mGoalQueues), SPEND4(mGoalQueues);
+    SPEND(56, mGoalQueues.size());
     mProjectileStart = from->mProjectileStart;
     FUN_005e7c72(from->mModel.GetFrame());
     FUN_005efd6d(from->mAnimation, -1, false);
@@ -1077,7 +1072,7 @@ void EEComplexUnit::FUN_00628bc6()
 void EEComplexUnit::FUN_005eb000()
 {
     std::vector<EEComplexUnit *> &units = mUnknown6c;
-    SPEND4(units), SPEND4(units), SPEND4(units), units.size();
+    SPEND(13, units.size());
     while (units.size() > 0) {
         EEComplexUnit *unit = units.back();
         unit->FUN_00616c31(false, false, false);
@@ -1162,13 +1157,13 @@ void EEComplexUnit::FUN_005eb368(FSFileSpec &file)
                 (const char *)units[i]->mClass->mName, units[i]->GetTileX(), units[i]->GetTileY(),
                 units[i]->GetUnitID(), (const char *)EEUnitAction::FUN_00619a3a(units[i]->mAction->mState),
                 units[i]->GetGrowthRate());
-        SPEND4(units), units.size();
-        units[i]->mClass;
+        SPEND(5, units.size());
+        SPEND(1, units[i]->mClass);
         EEUnitAction::FUN_00619a3a(units[i]->mAction->mState);
-        units[i]->GetUnitID();
-        units[i]->GetTileY();
-        units[i]->GetTileX();
-        units[i]->mClass;
+        SPEND(1, units[i]->GetUnitID());
+        SPEND(1, units[i]->GetTileY());
+        SPEND(1, units[i]->GetTileX());
+        SPEND(1, units[i]->mClass);
     }
 }
 
@@ -1664,7 +1659,7 @@ EETown *EEComplexUnit::FUN_005ecb95()
     U2DPoint<S32> nearest;
     EETown *best = NULL;
     S32 least = 0x7fffffff;
-    SPEND4(mUnknown6c), SPEND4(mUnknown6c), mUnknown6c.size(), mUnknown6c.size(), mUnknown6c.size();
+    SPEND(11, mUnknown6c.size());
     S32 count = GetPlayer()->FUN_0040dcce();
     for (S32 i = 0; i < count; i++) {
         EETown *town = GetPlayer()->mTowns[i];
@@ -2234,9 +2229,9 @@ void EEComplexUnit::FUN_005edf6b(const std::vector<GE3DPoint> &path)
                 points.push_back(path[i]);
             }
             for (i = points.size() - 1; i >= 0; i--) {
-                points[i].GetX();
-                points[i].GetY();
-                points[i].GetZ();
+                SPEND(1, points[i].GetX());
+                SPEND(1, points[i].GetY());
+                SPEND(1, points[i].GetZ());
                 EEUGLocation *next = new EEUGLocation(points[i], mCurrentGoal != NULL && mCurrentGoal->mUnknown1c,
                                                       location != NULL && location->mIsForcedMove, false, 0.0f, true, 0);
                 if (!isAttack) {
@@ -2300,7 +2295,7 @@ void EEComplexUnit::FUN_005ee3d2()
 void EEComplexUnit::FUN_005ee4e6(std::vector<GE3DPoint> &path, bool isExact)
 {
     S32 skipped = 1;
-    mGoalQueues.size();mGoalQueues.size();
+    SPEND(2, mGoalQueues.size());
     if (path.size() > skipped) {
         if (GetTileX() == UMFloor(path.back().GetX()) && GetTileY() == UMFloor(path.back().GetY()))
             skipped = 2;
@@ -2466,7 +2461,7 @@ void EEComplexUnit::FUN_005eec61()
 
 EEComplexUnit *EEComplexUnit::FUN_005eed30(U32 index, const GETransformation &location)
 {
-    SPEND16(mUnknown6c), SPEND4(mUnknown6c), SPEND4(mUnknown6c);
+    SPEND(24, mUnknown6c.size());
     EEComplexUnit *unit = mUnknown6c[index];
     if (unit->mHitPoints > 0) {
         mClass->Slot1c(this, unit);
@@ -3075,7 +3070,7 @@ void EEComplexUnit::FUN_005f0599(EEPPatrolGroup *group)
 
 void EEComplexUnit::FUN_005f05bd(EEUnitGoal *goal, bool isBefore, U32 queue)
 {
-    SPEND4(mGoalQueues), mGoalQueues.size();
+    SPEND(5, mGoalQueues.size());
     if (mGoalQueues.size() > queue) {
         if (mGoalQueues[queue].mGoals.size() > 0) {
             if (isBefore) {

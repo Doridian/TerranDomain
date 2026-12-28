@@ -1,5 +1,6 @@
 #include "EESEAPaintTerrain.h"
 
+#include "../common/Spend.h"
 #include "../lle/TMTimer.h"
 #include "../lle/URandom.h"
 #include "EEMap.h"
@@ -17,8 +18,7 @@ void EESEAPaintTerrain::FUN_00598b7a(S32 left, S32 right, S32 top, S32 bottom)
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     const EETerrainTable *terrain = EETerrainTable::FUN_004d5d21(mTerrain);
     if (terrain->mField_a4 > 0) {
-    // the original has something that is gone but counts for the compiler's inlining (docs/GAMECODE.md)
-    mBoxes.size(), mBoxes.size();
+    SPEND(2, mBoxes.size());
         random.SetSeed(TMGetTime());
         for (S32 y = top; y >= bottom; y--) {
             for (S32 x = left; x <= right; x++) {

@@ -9,10 +9,7 @@
 #include "EESoundObject.h"
 #include "EEUCTransport.h"
 #include "EEWorld.h"
-#include "../common/NoItems.h"
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+#include "../common/Spend.h"
 
 const UString EEUGUnloadTransport::sDataStringID("EEUGUnloadTransport-Data");
 
@@ -160,7 +157,7 @@ S32 EEUGUnloadTransport::FUN_0060b3ee(U32 major, U32 minor)
 
 void EEUGUnloadTransport::FUN_00628690(EEComplexUnit *unit)
 {
-    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), kNoItems.size(), kNoItems.size();
+    SPEND(18, kNoItems.size());
     if (mUnloadTile.GetX() != kOffTheMap && mUnloadTile.GetY() != kOffTheMap && mTransport == unit &&
         mTransport->FUN_0042e347() > 0) {
         S32 type;

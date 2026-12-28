@@ -24,6 +24,7 @@
 #include "UIStretchedTiledBackground.h"
 #include "UITBTiledBackground.h"
 #include "UserInterface.h"
+#include "../common/Spend.h"
 
 #include <mbstring.h>
 
@@ -199,10 +200,7 @@ UIManager::UIManager(GERasterizer *rasterizer, SESoundManager *soundManager, U32
 UIManager::~UIManager()
 {
     S32 i;
-    U32 count = mForms.size();              // for nothing, as what follows: it decides what else the compiler puts in line
-    mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(),
-    mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(),
-    mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size(), mForms.size();
+    SPEND(20, mForms.size());
     RemoveAndStopSoundInstance();
     TSScheduler::DestroyCriticalSection(mCriticalSection);
     TSScheduler::DestroyCriticalSection(mDrawCriticalSection);

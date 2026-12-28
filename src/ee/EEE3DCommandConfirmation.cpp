@@ -1,5 +1,6 @@
 #include "EEE3DCommandConfirmation.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
 #include "../lle/GERasterizer.h"
@@ -85,7 +86,7 @@ S32 EEE3DCommandConfirmation::FUN_004f8512(List *lists)
 
 S32 EEE3DCommandConfirmation::Slot30()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(26, EEGraphicEffect::DAT_008d1d40.size());
     UString unused;
     U2DPoint<S32> tile;
     U32 confirmation = mEffect->mField_90;

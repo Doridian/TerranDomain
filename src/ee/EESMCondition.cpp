@@ -13,9 +13,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
-// spend the inliner's budget (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 EESMCondition::EESMCondition()
 {
     {

@@ -1,5 +1,6 @@
 #include "EECPAttackGroup.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "EEAIChokePoint.h"
 #include "EEAIContinent.h"
@@ -34,9 +35,6 @@ const float kNearGroup = 324.0f;        // a unit joins a group that's within 18
 
 const S32 kFlyingTransports = 11;       // the first epoch with helicopters
 const U32 kMostGuards = 10;             // units in a part that guards a continent
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name)
 template <class It>
@@ -473,11 +471,9 @@ bool EECPAttackGroup::FUN_00454c08(EECPAttackSubGroup *group, EECPAttackSubGroup
 
 void EECPAttackGroup::FUN_00454c70(const EECPUnitSelectionGroup &units, std::vector<EECPAttackSubGroup *> &groups)
 {
-    SPEND4(groups);
-    SPEND4(groups);
-    SPEND4(groups);
+    SPEND(12, groups.size());
     typedef std::pair<std::vector<U32>, std::vector<U32> > Units;    // classes, and units there are
-    units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size(), units.mUnits.size();
+    SPEND(12, units.mUnits.size());
 
     std::map<S32, Units> kinds;
     std::map<S32, Units>::iterator at;
@@ -972,7 +968,7 @@ void EECPAttackGroup::FUN_00456077(const EECPCombatStrategy &strategy, const std
 
 void EECPAttackGroup::FUN_00456154()
 {
-    mSubGroups.size(), mSubGroups.size(), mSubGroups.size();
+    SPEND(3, mSubGroups.size());
     std::map<U16, S32> counts;
     std::map<U16, S32>::iterator at;
     U16 continent = 0;
@@ -1432,9 +1428,7 @@ void EECPAttackGroup::FUN_0045720d(EECPUnitSelectionGroup &units)
                 if (improvements.size() > j) {
                     U32 improvement = improvements[j];
 
-                    SPEND4(classes);
-                    SPEND4(classes);
-                    SPEND4(classes);
+                    SPEND(12, classes.size());
                     for (k = 0; k <= j; k++)
                         if (player->FUN_00555575(unitClass->GetIndex(), improvement, NULL)) {
                             player->FUN_0055bf4a(unitClass, improvement);

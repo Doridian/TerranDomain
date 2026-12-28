@@ -18,9 +18,6 @@
 // sets the costs to zero in place, not by a call
 #pragma intrinsic(memset)
 
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 // (our name) what helicopters look for
 struct IsHelicopterTarget {
     IsHelicopterTarget(EECPAttackSubGroup *group, EEPlayer *player, bool isAll, bool unknownd)

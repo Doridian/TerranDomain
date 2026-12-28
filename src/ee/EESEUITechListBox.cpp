@@ -1,5 +1,6 @@
 #include "EESEUITechListBox.h"
 
+#include "../common/Spend.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GERhombus.h"
 #include "../lle/UICheckBox.h"
@@ -17,11 +18,6 @@
 #include "EmpireEarth.h"
 
 #include <algorithm>
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 // The orders of the technologies' ids, by the names of what they make or by their own, by their
 // epochs first or not. These are our names
@@ -101,7 +97,7 @@ S32 EESEUITechListBox::CopyData()
     U32 selected;
     S32 result = UILBString::CopyData();
 
-    mTechnologies.size(), mTechnologies.size();
+    SPEND(2, mTechnologies.size());
     mUnknown14c.clear();
     if (result == 0) {
         U32 first;
@@ -230,7 +226,7 @@ void EESEUITechListBox::FUN_00587a5f()
         else
             std::sort(mTechnologies.begin(), mTechnologies.end(), TechNameLess());
     }
-    mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size(), mTechnologies.size();
+    SPEND(40, mTechnologies.size());
     DeleteAllEntries();
     if (showsEpochs) {
         for (S32 i = 0; i < count; i++) {

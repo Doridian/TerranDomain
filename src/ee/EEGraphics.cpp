@@ -198,10 +198,6 @@ void EEGraphics::FUN_004ff00f(EEScreenshot *screenshot)
     screenshot->mDone->Set();
 }
 
-// calls that only take from the inliner's budget, which the original had spent by there
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND20(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
-
 // A picture of the whole map, seen from above without perspective, put together from as
 // many views as it takes. Its height goes by the width that is asked for, and both are
 // less if a view would be larger than the screen

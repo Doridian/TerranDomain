@@ -2,6 +2,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EESMArea.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "EEAIContinentManager.h"
 #include "EEComplexUnit.h"
@@ -88,7 +89,7 @@ bool EESMArea::FUN_005a9ea0(const U2DPoint<S32> &tile)
         break;
     }
     }
-    towns.size();
+    SPEND(1, towns.size());
     return result;
 }
 

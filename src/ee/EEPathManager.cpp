@@ -1,5 +1,6 @@
 #include "EEPathManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/UFloat.h"
 #include "EEAIAStarBoundedPathGoal.h"
 #include "EEAIAStarGraphMachine.h"
@@ -18,11 +19,6 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-
-// The inliner's budget counts these, and they make no code: the original has less
-// inline than ours without them
-#define LESS_INLINING mSearches.size()
-#define LESS_INLINING_5 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 const S32 kStepsPerTick = 32;                       // of all searches of a kind together (our names)
 const S32 kMostBoundedSteps = 200;
@@ -466,8 +462,7 @@ bool EEPathManager::FUN_004a1681(EEComplexUnit *unit, const U2DPoint<S32> &from,
         FUN_004a26e3(unit, request, machine);
         FUN_004a33bb(machine);
     }
-    LESS_INLINING_5;
-    LESS_INLINING;
+    SPEND(6, mSearches.size());
     return false;
 }
 
@@ -669,7 +664,7 @@ void EEPathManager::FUN_004a2034(std::vector<GE3DPoint> &way, const std::deque<E
     std::vector<GE3DPoint> rest;
     bool isFound = false;
 
-    way.size(), way.size();
+    SPEND(2, way.size());
     rest.reserve(way.size() > waypoints.size() ? way.size() : waypoints.size());
     for (S32 i = waypoints.size() - 1; i >= 0 && !isFound; i--) {
         S32 y = UMFloor(waypoints[i].mLocation.GetY());

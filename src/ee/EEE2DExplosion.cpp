@@ -1,5 +1,6 @@
 #include "EEE2DExplosion.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -35,7 +36,7 @@ EEE2DExplosion::~EEE2DExplosion()
 
 S32 EEE2DExplosion::FUN_004f8512(List *lists)
 {
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
+    SPEND(12, mPictures.size());
     U32 count = mPictures.size();
     S32 result = EEEffect2D::FUN_004f8512(lists);
 
@@ -63,7 +64,7 @@ S32 EEE2DExplosion::Slot30()
 
 S32 EEE2DExplosion::Slot18()
 {
-    mPictures.size(), mPictures.size(), mPictures.size();
+    SPEND(3, mPictures.size());
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
     GEModel *model = mModel;
     GEMaterial *material = model->GetMaterial(0);

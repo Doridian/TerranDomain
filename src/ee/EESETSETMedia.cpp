@@ -1,6 +1,7 @@
 #include "EESETSEffectTypes.h"
 
 #include "EESETSEffectMacros.h"
+#include "../common/Spend.h"
 
 #include <stdlib.h>
 
@@ -228,7 +229,7 @@ void EESETSETMediaSendDialog::FUN_0057e83f(EESMEffect *effect, Class_00571b93 *c
     text = controls->mLine->GetLine(0);
     effect->mSound = text;
     effect->mUnknown114 = controls->mSliders[0]->GetCurrentRangeValue() - 1;
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
 }
 
 void EESETSETMediaSendDialog::FUN_0057e86d(Class_00571b93 *controls)

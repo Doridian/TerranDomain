@@ -1,5 +1,6 @@
 #include "EESEADeleteUnit.h"
 
+#include "../common/Spend.h"
 #include "../lle/GETransformation.h"
 #include "EEAirTrafficControl.h"
 #include "EEComplexUnit.h"
@@ -15,10 +16,6 @@
 
 #include <algorithm>
 #include <vector>
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 EESEADeleteUnit::EESEADeleteUnit(U32 player, bool isAll)
 {
@@ -76,7 +73,7 @@ void EESEADeleteUnit::FUN_0040164c()
     U32 count = editor->FUN_005604a1();
     EEUnit *unit;
 
-    SPEND4(units), SPEND4(units), SPEND4(units);
+    SPEND(12, units.size());
     mAreCarriedShown = false;
     if (mUnitID != kNoUnit) {
         unit = (EEUnit *)player->FUN_0055fafb(mUnitID);

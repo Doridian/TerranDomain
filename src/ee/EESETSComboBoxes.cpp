@@ -1,5 +1,6 @@
 #include "EESETSComboBoxes.h"
 
+#include "../common/Spend.h"
 #include "../lle/UIRadioButton.h"
 #include "../lle/UITextLabel.h"
 #include "../lle/UResourceFile.h"
@@ -51,7 +52,7 @@ void EESETSEScenarioComboBox::ChangeSelection()
         gUIManager->GetScenarioEditor()->FUN_005604ba()->mTabs[kTriggersTabAreas]->FUN_0056f1b0();
         break;
     }
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
 }
 
 // The buttons of the conditions' tab and the objects' are the wrong way round (docs/BUGS.md)

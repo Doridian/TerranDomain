@@ -1,5 +1,6 @@
 #include "EEE3DDisease.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
@@ -49,7 +50,7 @@ EEE3DDisease::~EEE3DDisease()
 
 S32 EEE3DDisease::FUN_004f8512(List *lists)
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(10, EEGraphicEffect::DAT_008d1d40.size());
     S32 result = EEEffect3D::FUN_004f8512(lists);
 
     if (result == keseOK) {
@@ -68,8 +69,8 @@ S32 EEE3DDisease::FUN_004f8512(List *lists)
 
 S32 EEE3DDisease::Slot30()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin();
-    EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin();
+    SPEND(4, EEGraphicEffect::DAT_008d1d40.size());
+    SPEND(5, EEGraphicEffect::DAT_008d1d40.begin());
     mGraphic = FUN_004f8ca7();
 
     S32 result = mGraphic->FUN_004d29bc();
@@ -91,7 +92,7 @@ S32 EEE3DDisease::Slot30()
 
 S32 EEE3DDisease::Slot14()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(16, EEGraphicEffect::DAT_008d1d40.size());
     GETransformation transformation;
     GETransformation orbital;
     U32 screen = DAT_00919428;

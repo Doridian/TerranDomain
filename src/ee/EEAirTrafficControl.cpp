@@ -6,6 +6,7 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "UnitAIWords.h"
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UString.h"
 
@@ -13,12 +14,8 @@
 
 typedef std::deque<EEAirTrafficRequest>::iterator Request;
 
-// How much is inline depends on how much a function calls (docs/GAMECODE.md).
-// These do nothing, as what they stand for did in a release. Where an iterator
-// is compared or moved in an unusual way, it's for the same reason.
-#define LESS_INLINING(v) (v).size()
-#define LESS_INLINING_4(v) (v).size(), (v).size(), (v).size(), (v).size()
-#define LESS_INLINING_5(v) LESS_INLINING_4(v), (v).size()
+// Where an iterator is compared or moved in an unusual way, or SPEND stands, it is for what the compiler
+// puts inline (docs/DECOMPILING.md).
 
 UString EEAirTrafficControl::DAT_00919b30("EEAirTrafficControl Data");
 
@@ -113,7 +110,7 @@ S32 EEAirTrafficControl::FUN_005429be(Airport &airport)
         if (isIn)
             places += (*at).mPlane->GetClass()->mField_1ac;
     }
-    LESS_INLINING_4(mAirports);
+    SPEND(4, mAirports.size());
     return places;
 }
 
@@ -170,7 +167,7 @@ bool EEAirTrafficControl::FUN_00542bc2(EEComplexUnit *unit, S32 queue)
                     if (airport->mAirport->mUnknown294 != -1
                         && (*at).mPlane == airport->mAirport->FUN_005ec40d(airport->mAirport->mUnknown294))
                         airport->mAirport->SetUnknown294(-1);
-                    (*at).mPlane->GetUnitID();
+                    SPEND(1, (*at).mPlane->GetUnitID());
                     at = airport->mTakeoffs.erase(at, at + 1);
                     isIt = false;
                     isAny = true;
@@ -196,7 +193,7 @@ void EEAirTrafficControl::FUN_00542d4e(Airport &airport, EEComplexUnit *plane)
             if (isGranted)
                 isGranted = false;
             at = airport->mLandings.erase(at);
-            (*at).mPlane->GetUnitID();
+            SPEND(1, (*at).mPlane->GetUnitID());
         } else {
             ++at;
         }
@@ -209,7 +206,7 @@ void EEAirTrafficControl::FUN_00542d4e(Airport &airport, EEComplexUnit *plane)
             if (isGranted)
                 isGranted = false;
             at = airport->mTakeoffs.erase(at, at + 1);
-            (*at).mPlane->GetUnitID();
+            SPEND(1, (*at).mPlane->GetUnitID());
         } else {
             ++at;
         }
@@ -225,7 +222,7 @@ void EEAirTrafficControl::FUN_00542eb1(Airport &airport)
         if ((*at).mPlane->mHitPoints <= 0) {
             (*at).mPlane->FUN_004fcad3();
             at = airport->mLandings.erase(at);
-            (*at).mPlane->GetUnitID();
+            SPEND(1, (*at).mPlane->GetUnitID());
         } else {
             ++at;
         }
@@ -235,7 +232,7 @@ void EEAirTrafficControl::FUN_00542eb1(Airport &airport)
         if ((*at).mPlane->mHitPoints <= 0) {
             (*at).mPlane->FUN_004fcad3();
             at = airport->mTakeoffs.erase(at, at + 1);
-            (*at).mPlane->GetUnitID();
+            SPEND(1, (*at).mPlane->GetUnitID());
         } else {
             ++at;
         }
@@ -280,8 +277,7 @@ void EEAirTrafficControl::FUN_005431ad(EEComplexUnit *unit, std::vector<EENearAi
     // what was written of them is gone
     for (U32 i = 0; i < airports.size(); i++)
         airports.begin()[i].mAirport, airports[i].mPlaces, airports[i].mDistance, airports.begin()[i].mAirport;
-    LESS_INLINING_5(airports);
-    LESS_INLINING_5(airports);
+    SPEND(10, airports.size());
 }
 
 U32 EEAirTrafficControl::FUN_005432d3()
@@ -458,7 +454,7 @@ void EEAirTrafficControl::FUN_00543884(Airport &airport)
         if ((*at).mPlane->GetZ() < (*at).mPlane->GetClass()->mField_1d4 * 0.35f
             && (*at).mPlane->mUnknown1d8 == NULL && (*at).mPlane->mHitPoints > 0) {
             (*at).mPlane->FUN_00616c31(true, false, false);
-            (*at).mPlane->GetUnitID();
+            SPEND(1, (*at).mPlane->GetUnitID());
         }
     }
     for (at = airport->mLandings.begin(); !(at == airport->mLandings.end()); ++at) {
@@ -473,10 +469,10 @@ void EEAirTrafficControl::FUN_00543884(Airport &airport)
                 (*at).mPlane->FUN_005f0755(other);
                 (*at).mPlane->FUN_005efcf0(kStateRequestLanding);
                 (*at).mPlane->GetClass()->FUN_0061ad41((*at).mPlane);
-                (*at).mPlane->GetUnitID();
+                SPEND(1, (*at).mPlane->GetUnitID());
             } else {
                 (*at).mPlane->FUN_00616c31(true, false, false);
-                (*at).mPlane->GetUnitID();
+                SPEND(1, (*at).mPlane->GetUnitID());
             }
         }
     }
@@ -589,7 +585,7 @@ S32 EEAirTrafficControl::FUN_00543cf3(U32 major, U32 minor, FSFile &file)
                 result = file.Write(mUnknown1c);
         }
     }
-    LESS_INLINING(mAirports);
+    SPEND(1, mAirports.size());
     return result;
 }
 

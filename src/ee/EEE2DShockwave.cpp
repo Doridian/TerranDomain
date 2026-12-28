@@ -1,5 +1,6 @@
 #include "EEE2DShockwave.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -61,7 +62,7 @@ S32 EEE2DShockwave::FUN_004f8512(List *lists)
 
 S32 EEE2DShockwave::Slot30()
 {
-    mPictures.begin(), mPictures.begin(), mPictures.begin();
+    SPEND(3, mPictures.begin());
     GE3DPoint location;
 
     if (mUnit != NULL) {

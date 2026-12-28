@@ -2,6 +2,7 @@
 #define U2DPOINT_INLINE
 #include "EESMObject.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
 #include "../lle/UResourceFile.h"
@@ -27,11 +28,6 @@
 #include <algorithm>
 
 const U32 kNameNoObject = 13001;        // a string of Language.dll (our name)
-
-// calls of size(), so that less is inline in the function (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define FOUR_TIMES(call) call, call, call, call
-#define SPEND16(call) FOUR_TIMES(call), FOUR_TIMES(call), FOUR_TIMES(call), FOUR_TIMES(call)
 
 // What an object's mType can mean, besides 0 for any (our names)
 enum {
@@ -391,7 +387,7 @@ bool EESMObject::FUN_005b5cae(bool evenIfDead)
         if (result && !mUnknown81)
             mUnknown80 = true;
     }
-    SPEND4(players);
+    SPEND(4, players.size());
     return result;
 }
 

@@ -15,12 +15,9 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "RTSTile.h"
+#include "../common/Spend.h"
 
 extern EEInfluenceTable *DAT_00918e20;          // EEWorld's
-
-// costs the compiler's inline budget, as something in the original does: no code
-#define TEN_SIZES(items) (items).size(), (items).size(), (items).size(), (items).size(), (items).size(), \
-    (items).size(), (items).size(), (items).size(), (items).size(), (items).size()
 
 // the kinds that are water, for ships
 #define IS_WATER(kind) (kind == 2 || (kind > 6 && kind <= 11))
@@ -54,7 +51,7 @@ S32 EEAIGPModifierEnemyAvoidance::FUN_00414b89(EEAIAStarGraphNode *from, EEAIPat
     S32 cost;
     EEInfluenceTable *influence = DAT_00918e20;
     U2DRectangle<S32> regions;
-    TEN_SIZES(to->mNeighbours), TEN_SIZES(to->mNeighbours), TEN_SIZES(to->mNeighbours);
+    SPEND(30, to->mNeighbours.size());
     U2DPoint<S32> region(to->mCenter.GetX() / influence->mTilesPerRegion, to->mCenter.GetY() / influence->mTilesPerRegion);
     if (from->mSubSector->mSector != to->mSector)
         cost = ARE_STRAIGHT(from->mSubSector->mSector, to->mSector) ? 10 : 14;
@@ -126,8 +123,7 @@ S32 EEAIGPGModifierLandAttackSubGroupRoutePlanner::FUN_00414b89(EEAIAStarGraphNo
     if (influence != 0.0f)
         cost += URound(mFactors.mInfluence * (influence * 1.85f));
     to->FUN_0042e988(fromSubSector->mID, between);
-    between.size(), between.size(), between.size(), between.size();
-    TEN_SIZES(between), between.size(), between.size();
+    SPEND(16, between.size());
     for (S32 i = between.size() - 1; i >= 0; i--) {
         if (between[i].first->mKind == 13 || between[i].second->mKind == 13) {
             more = 750;
@@ -243,7 +239,7 @@ S32 EEAIGPGModifierLandWallAvoider::FUN_00414b89(EEAIAStarGraphNode *from, EEAIP
     if (kind == 13)
         cost *= 2;
     to->FUN_0042e988(from->mSubSector->mID, between);
-    between.size(), between.size(), between.size(), between.size(), between.size(), between.size();
+    SPEND(6, between.size());
     for (S32 i = between.size() - 1; i >= 0; i--) {
         if ((between[i].first->mKind == 13
              && (between[i].second->mKind == 13 || !mGoal->mPassable.mIsPassable[between[i].second->mKind]))

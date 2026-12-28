@@ -1,5 +1,6 @@
 #include "EESETSObject.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEFont.h"
 #include "../lle/GEText.h"
 #include "../lle/ISEntity.h"
@@ -319,7 +320,7 @@ EESETSObject::EESETSObject(GEFont *font, UIForm *form, U32 &index)
     location.SetXY(508.0f, 520.0f);
     mSelectedPlayers = new EESETSUICBPlayer(kTriggersObjectSelectedPlayers, kComboBoxLabel, std::vector<UWideString>(), gFontArial10,
                                         location, 150, 400, form, index, 0, 2);
-    names.back(), names.back();
+    SPEND(2, names.back());
     ADD_LIST(mSelectedPlayers);
 
     FUN_00583475(true);
@@ -506,7 +507,7 @@ void EESETSObject::FUN_0056d8e7()
     U32 i;
     U32 playerCount = ((EEUIFScenarioEditor *)mInArea->GetForm())->GetPlayerScreen()->FUN_005660de();
 
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(8, SCENARIO->mObjects.size());
     SCREEN->FUN_0056cc80();
     SCREEN->FUN_0056d0fd();
     mVisiblePlayers->mPlayerCount = playerCount;
@@ -630,7 +631,7 @@ void EESETSObject::FUN_0056d919()
     object->mUnknown58 = mVisiblePlayers->FUN_00586d28();
     state = mState->GetListBox()->GetData(mState->GetSelection());
     object->mUnknown5c = (*EEUnitAction::DAT_00941868.find(state)).second;
-    units.size(), units.size(), units.size();
+    SPEND(3, units.size());
     object->mUnknown60 = mSelectedPlayers->FUN_00586d28();
 }
 
@@ -758,7 +759,7 @@ void EESETSObject::FUN_0056da64()
     mState->SetCurrentSelection(0);
 chosen:
     mSelectedPlayers->FUN_00586d87(object->mUnknown60);
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(10, SCENARIO->mObjects.size());
     FUN_0058281d();
 }
 
@@ -834,7 +835,7 @@ void EESETSObject::FUN_0058281d()
                 name = open + word + ">";
             }
             object->FUN_005b8f23(name);
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
             INLINE_SCREEN->mName->SetText(objectName);
         }
     }

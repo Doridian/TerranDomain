@@ -7,6 +7,7 @@
 #include "TSThread.h"
 #include "UFloat.h"
 #include "UMath.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <float.h>
@@ -102,7 +103,7 @@ SESoundManager::~SESoundManager()
     U32 i;
     std::map<U32, SESMInstanceNode *>::iterator paused;
 
-    mPausedInstances.size(), mPausedInstances.size();       // for nothing: it decides what else the compiler puts in line
+    SPEND(2, mPausedInstances.size());
     mScavengerThreadExitEvent->Set();
     mScavengerThreadFinishedEvent->Wait(INFINITE);
     TSScheduler::DestroyThread(mScavengerThread);
@@ -796,7 +797,7 @@ U32 SESoundManager::Load(const UString &name, U32 category, U32 maxInstances)
     std::vector<SESMInstanceNode *> *instances;
     UString filename(name);
     FSFileSpec *file;
-    mSamples.size(), mSamples.size();       // for nothing, as in the destructor
+    SPEND(2, mSamples.size());
     file = 0;
     U32 result = -1;
     SESMInstanceNode *node;
@@ -1461,7 +1462,7 @@ S32 SESoundManager::SetVolume2(SESMInstanceNode *instance, float volume)
 S32 SESoundManager::Stop(U32 instanceID, bool atEnd)
 {
     U32 index = 0;
-    mPausedInstances.size(), mPausedInstances.size(), mPausedInstances.size();      // for nothing, as in the destructor
+    SPEND(3, mPausedInstances.size());
     if (instanceID != -1) {
         mLock->Enter();
         SESMInstanceNode *node = GetPlayingInstance(instanceID, &index);

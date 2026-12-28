@@ -2,6 +2,7 @@
 
 #include "EEE3DTracerBeam.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEColor.h"
 #include "../lle/GEModel.h"
@@ -65,7 +66,7 @@ EEE3DTracerBeam::~EEE3DTracerBeam()
 
 void EEE3DTracerBeam::FUN_004f295f()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(6, EEGraphicEffect::DAT_008d1d40.size());
     GE3DPoint point;
     GE3DPoint end;
     GE3DPoint start;
@@ -172,7 +173,7 @@ S32 EEE3DTracerBeam::Slot30()
 
 S32 EEE3DTracerBeam::Slot18()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(8, EEGraphicEffect::DAT_008d1d40.size());
     std::vector<float> lengths;
     std::vector<float> widths;
     std::vector<float> columns;

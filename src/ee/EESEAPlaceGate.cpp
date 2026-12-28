@@ -2,6 +2,7 @@
 #define U2DPOINT_INLINE
 #include "EESEAPlaceGate.h"
 
+#include "../common/Spend.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/TSLocks.h"
 #include "EEGhostUnit.h"
@@ -14,10 +15,6 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 void EESEAPlaceGate::FUN_0040164c()
 {
@@ -38,7 +35,7 @@ bool EESEAPlaceGate::FUN_00598f3d(const U2DPoint<S32> &tile, U32 player, S32 tec
     bool canBeThere = true;
 
     EEWorld::DAT_00918300.mUnknownb18->Enter();
-    SPEND4(mGates), SPEND4(mGates), SPEND4(mGates), (mGates).size(), (mGates).size();
+    SPEND(14, mGates.size());
     U32 i = 0;
     while (canBeThere && i < EEWorld::DAT_00918300.FUN_004dd727()) {
         canBeThere = EEWorld::DAT_00918300.mUnknown9c0[i]->mCanBeThere;

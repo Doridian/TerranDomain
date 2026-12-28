@@ -5,10 +5,7 @@
 #include "EEUnit.h"
 #include "EEUnitClass.h"
 #include "EEWorld.h"
-
-// costs the compiler's inline budget, as something in the original does: no code
-#define TEN_SIZES(items) (items).size(), (items).size(), (items).size(), (items).size(), (items).size(), \
-    (items).size(), (items).size(), (items).size(), (items).size(), (items).size()
+#include "../common/Spend.h"
 
 EEInfluenceTable::EEInfluenceTable(RTSMap *map, U32 playerCount) : RTSRegionTable<std::pair<U32, S32> >(map, 9)
 {
@@ -42,7 +39,7 @@ void EEInfluenceTable::FUN_004a02dc()
 S32 EEInfluenceTable::FUN_004a0389(U32 player, const U2DRectangle<S32> &regions)
 {
     S32 sum = 0;
-    mRegions->mUnits.size(), mRegions->mUnits.size(), mRegions->mUnits.size(), mRegions->mUnits.size(), mRegions->mUnits.size(), mRegions->mUnits.size(), mRegions->mUnits.size(), mRegions->mUnits.size();
+    SPEND(8, mRegions->mUnits.size());
     for (S32 x = regions.GetTopLeft().GetX(); x <= regions.GetBottomRight().GetX(); x++)
         for (S32 y = regions.GetTop(); y <= regions.GetBottom(); y++)
             sum += FUN_0048082c(player, x, y);

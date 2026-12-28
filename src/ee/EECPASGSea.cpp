@@ -26,6 +26,7 @@
 #include "UnitFamilies.h"
 #include "UnitFunctions.h"
 #include "UnitsInArea.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <map>
@@ -33,9 +34,6 @@
 const U32 kNearPlace = 64;                      // squared
 const U32 kNotFar = 900;                        // squared, too
 const U32 kRowForSubmarines = 3;                // of dbfamily: a submarine that does harm by it attacks buildings
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) what ships look for
 struct IsSeaTarget {
@@ -118,7 +116,7 @@ bool EECPASGSea::FUN_0045bd56()
     EECPAGOrder order;
     bool isDone = EECPAttackSubGroup::FUN_0045bd56();
 
-    SPEND4(mUnits), SPEND4(mUnits);
+    SPEND(8, mUnits.size());
     if (isDone && mUnits.size() > 1) {
         FUN_0045b9bd(areas, true);
         if (areas.size() > 1) {

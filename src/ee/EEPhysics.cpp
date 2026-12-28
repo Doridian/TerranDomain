@@ -1,5 +1,6 @@
 #include "EEPhysics.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/ESCallerLog.h"
 #include "../lle/FSFile.h"
@@ -861,7 +862,7 @@ void EEPhysics::FUN_005478bb()
         }
     }
     mSaveGameLock->Leave();
-    mUnknowne8.size();
+    SPEND(1, mUnknowne8.size());
 }
 
 void EEPhysics::FUN_00547a03()

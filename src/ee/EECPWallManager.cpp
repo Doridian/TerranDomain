@@ -3,6 +3,7 @@
 
 #include "EECPWallManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/U2DRectangle.h"
 #include "../lle/UMath.h"
@@ -40,10 +41,6 @@
 
 // never used
 const UString EECPWallManager::DAT_008cf6c8("EECPWallManager-Data");
-
-// What was here before is gone (assertions, probably), but the compiler counted it when
-// it decided what to put in line.
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const U32 kAttempts = 9;
 
@@ -722,8 +719,7 @@ bool EECPWallManager::FUN_004992da()
                     result = false;
         }
     }
-    SPEND4(mWay);
-    SPEND4(mWay);
+    SPEND(8, mWay.size());
     return result;
 }
 

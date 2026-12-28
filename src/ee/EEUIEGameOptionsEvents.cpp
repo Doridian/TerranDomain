@@ -1,5 +1,6 @@
 // The events of the form with the options in a game (EEUIEMGOE*). The original has them in "UI Events\", but the file's
 // name isn't known.
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/GEText.h"
 #include "../lle/NEMessages.h"
@@ -20,10 +21,6 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 // The forms, their controls, and the texts (our names)
 const U32 kFormValues = 5;
@@ -272,7 +269,7 @@ S32 EEUIEMGOEOpenOptionsScreen::ProcessEvent(UIForm *form, UIEntity *)
         form->GetControl(kRestartButton)->SetTriggerEvent(kTriggerButtonUp, event);
         event->Dereference();
     }
-    LESS_INLINING_4;
+    SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
     if (gUIManager->mUnknown13c == true) {
         event = new EEUIEMGOEReturnToEditor;
         form->GetControl(kExitButton)->SetTriggerEvent(kTriggerButtonUp, event);
@@ -291,6 +288,6 @@ S32 EEUIEMGOEOpenOptionsScreen::ProcessEvent(UIForm *form, UIEntity *)
     }
     if (EEWorld::DAT_00918300.GetOwnPlayer()->mUnknown467 == true || EEWorld::DAT_00918300.mOptions.mField_409 == true)
         form->GetControl(kResignButton)->SetDisplayMode(kDisplayHidden);
-    LESS_INLINING; LESS_INLINING;
+    SPEND(2, EEWorld::DAT_00918300.mUnknown9c0.size());
     return 0;
 }

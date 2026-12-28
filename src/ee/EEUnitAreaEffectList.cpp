@@ -1,5 +1,6 @@
 #include "EEUnitAreaEffectList.h"
 
+#include "../common/Spend.h"
 #include "../lle/GE2DPoint.h"
 
 // All morale is one kind here (our names)
@@ -58,7 +59,7 @@ void EEUnitAreaEffectList::FUN_00664edb()
     for (std::vector<EEAreaEffect *>::iterator effect = mItems.begin(); effect != mItems.end(); ++effect)
         strongest.FUN_00664e0b(*effect);
     FUN_005f1820(strongest);
-    mItems.size();                      // no code, but less is inlined before it
+    SPEND(1, mItems.size());
 }
 
 void EEUnitAreaEffectList::FUN_00664f22()

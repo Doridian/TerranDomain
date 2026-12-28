@@ -1,5 +1,6 @@
 #include "EEUGGather.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UMath.h"
 #include "../lle/UWideString.h"
@@ -29,9 +30,6 @@
 #include "UnitFunctions.h"
 
 #include <algorithm>
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const UString EEUGGather::sDataStringID("EEUGGather-Data");
 
@@ -558,7 +556,7 @@ void EEUGGather::FUN_00610a3d(EEComplexUnit *unit)
     std::vector<EEComplexUnit *> units;
     std::vector<EEComplexUnit *> unused2;
 
-    SPEND4(units), units.size(), units.size();
+    SPEND(6, units.size());
     unit->SetPhysicsAction(0);
     if (mResourceTarget == NULL || mResourceTarget->mClass->mIndex != kFarm) {
         center.SetX(unit->mTileX);

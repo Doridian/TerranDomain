@@ -150,7 +150,6 @@ void FUN_00420946(EEMap *map)
 
 bool FUN_00420a98(RTSTile *tile, S32 x, S32 y, S32 *owner)
 {
-    // no code, but less is inlined after it (docs/DECOMPILING.md)
     bool result = tile == NULL;
     *owner = 0;
     if (!result) {

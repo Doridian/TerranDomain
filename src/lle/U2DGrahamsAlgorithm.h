@@ -4,6 +4,7 @@
 #define LLE_U2DGRAHAMSALGORITHM_H
 
 #include "U2DPoint.h"
+#include "../common/Spend.h"
 
 template <class T>
 class U2DGrahamsAlgorithm {
@@ -34,7 +35,7 @@ private:
         {
             T side = (T)other.mPoint.GetSide(mFirst, point.mPoint);
             // the inliner's budget: a call of its own in the original
-            mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX(), mFirst.GetX();
+            SPEND(8, mFirst.GetX());
             if (side > 0)
                 return true;
             if (side < 0)

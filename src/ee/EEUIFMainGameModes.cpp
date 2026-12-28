@@ -2,6 +2,7 @@
 // What the main form's modes do with the mouse and the keyboard (EEUIFMainGame.h)
 #include "EEUIFMainGame.h"
 
+#include "../common/Spend.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/ISEntity.h"
 #include "../lle/ISKeyboard.h"
@@ -36,9 +37,6 @@
 // a click with shift stays in the mode; the mode ends when shift is let go (our names)
 static bool DAT_009432a8;               // with the airports' orders
 static bool DAT_009432a9;               // with the rally point
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
 
 const U32 kSelectUnitsControl = 28;     // the main form's (our names)
 const U32 kCommandUnitsControl = 29;
@@ -254,12 +252,7 @@ S32 FUN_00658c60(const GE2DPoint &, EEUIFMainGame *form)
             }
         }
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(6, EEWorld::DAT_00918300.mUnknown9c0.size());
     return 0;
 }
 
@@ -406,9 +399,7 @@ S32 FUN_00659391(const GE2DPoint &mouse, EEUIFMainGame *form)
             form->mUnknown5de = false;
         }
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(3, EEWorld::DAT_00918300.mUnknown9c0.size());
     return 0;
 }
 
@@ -479,9 +470,7 @@ S32 FUN_006594e7(const GE2DPoint &mouse, EEUIFMainGame *form)
         } else
             gMouse->mPointer = kPointerUsual;
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(3, EEWorld::DAT_00918300.mUnknown9c0.size());
     return 0;
 }
 

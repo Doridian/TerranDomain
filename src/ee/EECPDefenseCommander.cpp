@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPDefenseCommander.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
 #include "../lle/URandom.h"
@@ -40,9 +41,6 @@
 #include "UnitFunctions.h"
 
 #include <algorithm>
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const U32 kMinute = 60000;              // ms (our names)
 const U32 kPause = 30000;               // between two updates at most
@@ -612,10 +610,7 @@ void EECPDefenseCommander::FUN_00474e85()
 
 void EECPDefenseCommander::FUN_00475120()
 {
-    SPEND4(mPlayer->mTowns);
-    SPEND4(mPlayer->mTowns);
-    SPEND4(mPlayer->mTowns);
-    SPEND4(mPlayer->mTowns);
+    SPEND(16, mPlayer->mTowns.size());
     EECPUGatherBuildingUnitsCount counter(mPlayer, true, false, true);
 
     if (mNextCitizens == 0)
@@ -952,10 +947,7 @@ float EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DP
 S32 EECPDefenseCommander::FUN_00475fe1()
 {
     std::vector<EECPAttackSubGroup *> groups;
-    SPEND4(groups);
-    SPEND4(groups);
-    SPEND4(groups);
-    SPEND4(groups);
+    SPEND(16, groups.size());
     EECPDefenseScreen screen(0, true, true);
     float share = mPlayer->mDefensiveUnitCap;
     S32 most = mPlayer->mCombatManager->FUN_0047051f();

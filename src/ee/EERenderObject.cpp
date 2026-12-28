@@ -28,7 +28,7 @@
 #include "EEUnitPicker.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "../common/NoItems.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <float.h>
@@ -626,11 +626,6 @@ void EERenderObject::FUN_0050130d()
     DAT_009128ca = true;
 }
 
-// calls that only take from the inliner's budget, which the original had spent by there
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND10(items) SPEND4(items), SPEND4(items), (items).size(), (items).size()
-#define SPEND50(items) SPEND10(items), SPEND10(items), SPEND10(items), SPEND10(items), SPEND10(items)
-
 void EERenderObject::FUN_00501c29()
 {
     RenderPlacedBuilding building;
@@ -639,8 +634,6 @@ void EERenderObject::FUN_00501c29()
     EEWorld::DAT_00918300.mUnknownb18->Enter();
     if (DAT_00941444) {
         std::vector<EEGhostUnit *> &ghosts = EEWorld::DAT_00918300.mUnknown9c0;
-
-        // for the inliner's budget, which the original had spent by here
 
         for (i = 0; i < ghosts.size(); i++) {
             EEGhostUnit *ghost = ghosts[i];
@@ -852,7 +845,8 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
     bool isFood;
     U32 i;
 
-    SPEND50(DAT_008d2a90), SPEND50(DAT_008d2a90), SPEND50(DAT_008d2a90), SPEND10(DAT_008d2a90), SPEND10(DAT_008d2a90);
+    SPEND(100, DAT_008d2a90.size());
+    SPEND(70, DAT_008d2a90.size());
     if (unit->mResource == 2 && unit->mResourceAmount > 0 && complexUnit != NULL
         && unit->mClass->mClassType != kClassLandCitizen && unit->mClass->mClassType != kClassNavalCitizen
         && unit->mPlayer->mPlayerNumber == 0)
@@ -1133,7 +1127,7 @@ void EERenderObject::FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *obje
     GETerrainMesh &mesh = map->GetTerrainMesh();
     float scale = doppelganger->FUN_00406aab();
 
-    SPEND10(DAT_008d2a90), SPEND10(DAT_008d2a90), SPEND10(DAT_008d2a90), SPEND10(DAT_008d2a90), SPEND4(DAT_008d2a90);
+    SPEND(44, DAT_008d2a90.size());
     if (doppelganger->Slot30() == true) {
         doppelganger->FUN_00406a9a(place);
     } else {
@@ -1213,7 +1207,7 @@ void EERenderObject::FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *obje
 
 void EERenderObject::FUN_00503a7f()
 {
-    SPEND4(kNoItems), SPEND4(kNoItems);
+    SPEND(8, kNoItems.size());
     static U32 sLastTime = TMGetTime();
     GEViewport &viewport = DAT_00919794->GetViewport(DAT_00919428);
     EEMap *map = EEWorld::DAT_00918300.GetMap();

@@ -1,5 +1,6 @@
 #include "EESEInstructions.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FSPath.h"
@@ -21,10 +22,6 @@
 #include "EmpireEarth.h"
 
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Scenario Editor\\EESEInstructions.cpp"
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
@@ -376,5 +373,5 @@ void EESEInstructions::FUN_0056643d()
     scenario->mMedia.mHints = text;
     mHistory->GetAllText(text);
     scenario->mMedia.mHistory = text;
-    SPEND4(scenario->mPreloads);
+    SPEND(4, scenario->mPreloads.size());
 }

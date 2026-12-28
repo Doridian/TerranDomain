@@ -1,5 +1,6 @@
 #include "EEGraphicObject.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GEModel.h"
@@ -548,7 +549,7 @@ S32 EEGraphicObject::FUN_004d29bc()
     U32 i;
     U32 shared;
 
-    mTurrets.size();                                // for the inliner: it leaves the constructors of the maps alone
+    SPEND(1, mTurrets.size());  // it leaves the constructors of the maps alone
     DAT_008d1d50.Enter();
     if (mReferenceCount == 0) {
         mReferenceCount = 1;

@@ -1,5 +1,6 @@
 #include "EEUICCommandUnits.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
 #include "../lle/GEModelManager.h"
@@ -23,9 +24,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
 
 const float kFarEnough = 0.02f;             // of the window's width, before the units are told where to look (our name)
 
@@ -139,8 +137,7 @@ S32 EEUICCommandUnits::DrawPolygons()
         DAT_00919794->SetAmbientIntensity(ambientIntensity, screen);
         DAT_00919794->SetLighting(lighting, screen);
     }
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(2, EEWorld::DAT_00918300.mUnknown9c0.size());
     return UIControl::DrawPolygons();
 }
 

@@ -3,13 +3,10 @@
 #include "DbCPBehavior.h"
 #include "EESETSEffectMacros.h"
 #include "EEUnitClass.h"
-#include "../common/NoItems.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <stdio.h>
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 EESETSETAI::EESETSETAI()
 {
@@ -519,7 +516,7 @@ void EESETSETSetAIAttribute::FUN_0057e83f(EESMEffect *effect, Class_00571b93 *co
     DbCPBehaviorRow row = DAT_008cfa80[mAttributes[line]];
 
     effect->mUnknowne8 = mAttributes.begin()[line];
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
     effect->mUnknown114 = controls->mLabels[6]->GetTextAsInt(0);
     effect->mUnknown118 = controls->mLabels[9]->GetTextAsInt(0);
     effect->mUnknown110 = (float)controls->mSliders[2]->GetCurrentRangeValue() / row.cDivisor;
@@ -604,7 +601,7 @@ void EESETSETSetAIAttribute::FUN_0057e8a6(EESMEffect *effect, Class_00571b93 *co
     event = new EESETSETSAAAttributeChange(this, controls);
     controls->mActions[1]->SetTriggerEvent(kTriggerSelectionChanged, event);
     event->Dereference();
-    SCENARIO->mObjects.size();
+    SPEND(1, SCENARIO->mObjects.size());
 }
 
 #define PUT_NUMBER(label, width)                                                                                      \
@@ -628,7 +625,7 @@ void EESETSETSetAIAttribute::FUN_0057e942(Class_00571b93 *controls)
     UIEvent *event;
     U32 i;
 
-    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
+    SPEND(16, kNoItems.size());
     location.SetXY(405.0f, 473.0f);
     rectangle = PLACE(location, 200.0f);
     gResource->GetString(0x7695, text);

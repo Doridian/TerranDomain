@@ -2,6 +2,7 @@
 #ifndef EE_EESHUFFLE_H
 #define EE_EESHUFFLE_H
 
+#include "../common/Spend.h"
 #include "../common/Types.h"
 
 #include <vector>
@@ -13,7 +14,7 @@ void FUN_0040cfc7(std::vector<T> &items, S32 seed)
     T old;
 
     if (items.size() > 1) {
-        items.size();
+        SPEND(1, items.size());
         S32 count = items.size();
         S32 last = count - 1;
         S32 at = seed % count;

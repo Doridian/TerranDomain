@@ -1,5 +1,6 @@
 #include "EEE2DMuzzleFlash.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -40,7 +41,8 @@ S32 EEE2DMuzzleFlash::FUN_004f8512(List *lists)
 
 S32 EEE2DMuzzleFlash::Slot30()
 {
-    mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin();
+    SPEND(2, mPictures.size());
+    SPEND(3, mPictures.begin());
     GETransformation transformation = mUnit->GetComplexUnit()->mModel.GetLocation();
     EEGraphicObject *graphic = mUnit->FUN_006178fb();
     EEComplexUnit *complexUnit = mUnit->GetComplexUnit();

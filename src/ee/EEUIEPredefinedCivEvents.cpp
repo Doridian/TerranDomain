@@ -1,5 +1,6 @@
 // The events of the form that a predefined civilization is chosen in (EEUIEPDCS*). The original has them in "UI
 // Events\", but the file's name isn't known.
+#include "../common/Spend.h"
 #include "../lle/ISKeyboard.h"
 #include "../lle/UIForm.h"
 #include "../lle/UIHotKey.h"
@@ -30,9 +31,6 @@ const S32 kStringNoneSelected = 0x7c66;
 // DirectInput's codes (our names)
 const U32 kKeyEnter = 0x1c;
 const U32 kKeyPadEnter = 0x9c;
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING words.size()
 
 S32 EEUIEPDCSFormOpen::ProcessEvent(UIForm *form, UIEntity *)
 {
@@ -123,7 +121,7 @@ static S32 FUN_005d57ee(UWideString &file)
             }
         }
     }
-    LESS_INLINING;
+    SPEND(1, words.size());
     return result;
 }
 

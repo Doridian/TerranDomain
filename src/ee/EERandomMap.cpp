@@ -1,6 +1,7 @@
 #include "EERandomMap.h"
 
 #include "../common/RandomMapTiles.h"
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FileSystem.h"
 #include "../lle/GE3DPoint.h"
@@ -27,9 +28,6 @@
 
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Random Map\\EERandomMap.cpp"
 #define DIRECTORY_SCRIPTS "Data\\Random Map Scripts\\"
-
-// calls that only take from the inliner's budget, which the original had spent by there
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const U32 kMaxTries = 10;               // (these are our names)
 const S32 kLargestSeed = 2000000;
@@ -152,7 +150,7 @@ S32 EERandomMap::FUN_0066b434()
 
 bool FUN_0066b631(RandomMap &map, EEMap *gameMap)
 {
-    map.areas.size();
+    SPEND(1, map.areas.size());
     bool isValid = true;
 
     for (U32 i = 0; i < map.areas.size() && isValid; i++) {
@@ -321,7 +319,7 @@ void EERandomMap::CreateRandomMap(U32 ownPlace, U32 generator, U32 seed, EEMap *
 {
     U32 start = TMGetTime();
 
-    mMap.areas.size(), mMap.areas.size();
+    SPEND(2, mMap.areas.size());
     FUN_0066f4a6(generator, map, seed);
     FUN_0066b434();
     if (ownPlace > 0) {
@@ -378,7 +376,7 @@ void EERandomMap::CreateValidMap()
 
 void EERandomMap::FUN_0066c8ea(EEUnitClass *unitClass, const GE2DPoint &from, const GE2DPoint &to, EEPlayer *player)
 {
-    mMap.areas.size(), mMap.areas.size(), mMap.areas.size();
+    SPEND(3, mMap.areas.size());
     std::vector<GE2DPoint> points;
     std::vector<U2DPoint<S32> > tiles;
     std::vector<S32> pieces;
@@ -771,7 +769,7 @@ void EERandomMap::FUN_0066e07e()
     U32 i;
     U32 j;
 
-    mMap.areas.size();
+    SPEND(1, mMap.areas.size());
     if ((U32)(mGameMap->mPlayableWidth * 2) > size)
         size = mGameMap->mPlayableWidth * 2;
     if (size < 64)
@@ -864,7 +862,7 @@ void EERandomMap::FUN_0066e482()
 
 void EERandomMap::FUN_0066e88b(const GE2DPoint &from, const GE2DPoint &to)
 {
-    mMap.areas.size(), mMap.areas.size();
+    SPEND(2, mMap.areas.size());
     std::vector<GE2DPoint> points;
     std::vector<U2DPoint<S32> > tiles;
     U32 i;
@@ -889,7 +887,7 @@ void EERandomMap::FUN_0066e88b(const GE2DPoint &from, const GE2DPoint &to)
 
 void EERandomMap::FUN_0066ea64(U32 x, U32 y, EETerrainTable *terrain)
 {
-    mMap.areas.size(), mMap.areas.size();
+    SPEND(2, mMap.areas.size());
     if (terrain->GetObjectCount() > 0 && !mMap.occupied[x][y]) {
         S32 chance = terrain->mField_a4;
         if (mMap.random.Generate() <= chance * 0.01f && !RandomMapIsNearEdge(mMap.valid, x, y, 1)) {
@@ -976,7 +974,7 @@ void EERandomMap::PaintTiles()
 
 void EERandomMap::FUN_0066f0d5()
 {
-    SPEND4(mMap.areas), mMap.areas.size();
+    SPEND(5, mMap.areas.size());
     TMGetTime();                                // for a measurement that isn't there any more
     for (std::vector<RandomMapResource>::iterator resource = mMap.resources.begin(); resource < mMap.resources.end();
          ++resource) {

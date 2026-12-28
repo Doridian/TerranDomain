@@ -1,5 +1,6 @@
 // The events of the form that chat is typed in (EEUIECE*, which the campaign editor's are called, too). The original
 // has them in "UI Events\", but the file's name isn't known.
+#include "../common/Spend.h"
 #include "../lle/ISKeyboard.h"
 #include "../lle/UIEditBox.h"
 #include "../lle/UIForm.h"
@@ -41,9 +42,6 @@ S32 EEUIECEChangeSendMessageType::ProcessEvent(UIForm *, UIEntity *)
     DAT_0091984c->ProcessLocalUserInput(new EEMSelectPlayerChatType(mChatType), kNESlotAll);
     return keseOK;
 }
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING text.GetLength()
 
 #define RADIO_BUTTON(index) ((UIRadioButton *)form->GetControl(index))
 
@@ -170,7 +168,7 @@ S32 EEUIECESendMessage::ProcessEvent(UIForm *form, UIEntity *)
         DAT_0091984c->ProcessLocalUserInput(new EEMInGameChat(text), kNESlotAll);
     }
     S32 result = gUserInterfaceThread->FUN_00661db4(gUIManager->mUnknown12c);
-    LESS_INLINING;
+    SPEND(1, text.GetLength());
     return result;
 }
 

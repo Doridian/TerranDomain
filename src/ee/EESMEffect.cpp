@@ -2,6 +2,7 @@
 #define U2DPOINT_INLINE
 #include "EESMEffect.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/SESoundManager.h"
@@ -103,10 +104,6 @@ enum {
     kOrderGarrison = 5,
     kOrderCalamities = 6
 };
-
-// calls of size(), so that less is inline in the function (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND20(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 // Sets a number of a player's, or adds to it (what is taken away is negative by then)
 #define CHANGE(value, how, change) \
@@ -620,7 +617,7 @@ void EESMEffect::FUN_005ac64e()
         if (gUIManager->mUnknown12c != NULL)
             gUIManager->mUnknown12c->mUnknown5df = true;
     }
-    SPEND4(players), SPEND4(players), SPEND4(players);
+    SPEND(12, players.size());
 }
 
 void EESMEffect::FUN_005ac7f5(S32 playerNumber, U32 what, U32 how, S32 amount)
@@ -954,7 +951,7 @@ void EESMEffect::FUN_005af0bb(bool stops)
             }
         }
     }
-    SPEND4(object->mUnits), object->mUnits.size();
+    SPEND(5, object->mUnits.size());
 }
 
 void EESMEffect::FUN_005af26f(bool isSeen)
@@ -2011,7 +2008,7 @@ void EESMEffect::FUN_005b0581()
             }
         }
     }
-    SPEND20(players), SPEND20(players), SPEND20(players), SPEND20(players), SPEND20(players);
+    SPEND(100, players.size());
 }
 
 void EESMEffect::FUN_005b152a()
@@ -2061,7 +2058,7 @@ void EESMEffect::FUN_005b152a()
                 player->mFavoriteNaval = mUnknown118;
         }
     }
-    SPEND20(players);
+    SPEND(20, players.size());
 }
 
 void EESMEffect::FUN_005b16ef()
@@ -2100,7 +2097,7 @@ void EESMEffect::FUN_005b16ef()
             }
         }
     }
-    SPEND4(players), SPEND4(players);
+    SPEND(8, players.size());
 }
 
 void EESMEffect::FUN_005b1826()
@@ -2194,11 +2191,7 @@ void EESMEffect::FUN_005b1b4c()
     EESMObject *object = EEWorld::DAT_00918300.mScenarioManager->FUN_00579460(mObject);
 
     U32 i;
-    players.size(), players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
-        players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
-        players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
-        players.size(), players.size(), players.size(), players.size(), players.size(), players.size(),
-        players.size(), players.size();
+    SPEND(27, players.size());
     if (object != NULL && mUnknown154 == -1 && mUnknown150 == 0) {
         if (mUnknown148 < kFirstClassProperty) {
             object->FUN_005b5cae(false);

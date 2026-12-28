@@ -10,6 +10,7 @@
 
 #include "StaticAssert.h"
 #include "Types.h"
+#include "../common/Spend.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/GERectangle.h"
@@ -93,7 +94,7 @@ struct RandomMapTeam {
     void Clear() { players.clear(); positions.clear(); }    // (these two are our names)
     void Add(S32 player)
     {
-        players.size();                         // (nothing, but the inliner counts it)
+        SPEND(1, players.size());
         players.push_back(player);
         positions.push_back(GE2DPoint(0.0f, 0.0f));
     }

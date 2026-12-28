@@ -1,5 +1,6 @@
 #include "EEUserInterface.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GEColor.h"
@@ -87,10 +88,6 @@
 #include <locale.h>
 #include <string.h>
 #include <vector>
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 #define VERIFY(line, condition)                                                                                       \
     if (!(condition))                                                                                                 \
@@ -607,7 +604,7 @@ S32 EEUserInterface::FUN_006603c4(const UString &)
             Sleep(1);
         }
     }
-    LESS_INLINING_4;
+    SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
     return keseOK;
 }
 

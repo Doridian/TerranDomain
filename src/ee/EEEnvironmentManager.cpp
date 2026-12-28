@@ -1,5 +1,6 @@
 // EEEnvironmentManager: the weather: its storms (EEEMStorm) and how fast the
 // clouds go. The class is in EEWorld.h.
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
@@ -171,7 +172,7 @@ void EEEnvironmentManager::FUN_00524509()
 // effect that nothing uses (docs/BUGS.md).
 void EEEnvironmentManager::FUN_00524554(float timeOfDay, U32 time)
 {
-    mStorms.size(), mStorms.size();
+    SPEND(2, mStorms.size());
     for (S32 i = mStorms.size() - 1; i >= 0; i--) {
         mStorms[i]->FUN_00523cf6(time);
         if (mStorms[i]->FUN_00523836()) {

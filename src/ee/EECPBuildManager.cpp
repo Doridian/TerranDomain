@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EECPBuildManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/UMath.h"
@@ -50,9 +51,6 @@ const S32 kArmedTime = 60000;           // (our name) the most of EEComplexUnit:
 
 // The kinds of area effect that these buildings have (our names)
 enum { kEffectHospital = 1, kEffectTemple = 3, kEffectUniversity = 4 };
-
-// no code, but less is inlined after it (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // These two were compiled without optimisation.
 #pragma optimize("", off)
@@ -440,7 +438,7 @@ void EECPBuildManager::FUN_00465c9f()
 {
     EEComplexUnit *builder = mCivilization->mUnits->FUN_0048f09f();
 
-    SPEND4(mCoast), SPEND4(mCoast), SPEND4(mCoast), SPEND4(mCoast), SPEND4(mCoast);
+    SPEND(20, mCoast.size());
     while (builder != NULL) {
         EEUGBuildRepair *goal = dynamic_cast<EEUGBuildRepair *>(builder->GetUnknown1ec());
 

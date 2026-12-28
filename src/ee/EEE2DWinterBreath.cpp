@@ -1,5 +1,6 @@
 #include "EEE2DWinterBreath.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -26,7 +27,7 @@ UString EEE2DWinterBreath::DAT_008d2320("EEE2DWinterBreath-Data");
 EEE2DWinterBreath::EEE2DWinterBreath(EEUnit *unit, EEGraphicEffect *effect)
     : EEEffect2D(NULL, effect, DAT_008d2668, kEffectWinterBreath, false)
 {
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
+    SPEND(9, mPictures.size());
     GE3DPoint location;
     GETransformation transformation = unit->GetComplexUnit()->mModel.GetLocation();
     EEComplexUnit *complexUnit = unit->GetComplexUnit();

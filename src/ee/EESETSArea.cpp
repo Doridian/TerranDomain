@@ -1,5 +1,6 @@
 #include "EESETSArea.h"
 
+#include "../common/Spend.h"
 #include "../lle/GE3DLine.h"
 #include "../lle/GEFont.h"
 #include "../lle/GEText.h"
@@ -171,7 +172,7 @@ void EESETSArea::FUN_0056d919()
         area->FUN_0056e0f1(mRectangle);
     if (mHasPoint)
         area->FUN_0056e126(U2DPoint<S32>(mPoint));
-    SCENARIO->mAreas.size(), SCENARIO->mAreas.size(), SCENARIO->mAreas.size(), SCENARIO->mAreas.size();
+    SPEND(4, SCENARIO->mAreas.size());
 }
 
 bool EESETSArea::FUN_0056d9f3(GE2DPoint &middle)
@@ -239,7 +240,7 @@ void EESETSArea::FUN_0056da64()
             }
         }
     }
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(32, SCENARIO->mObjects.size());
 }
 
 void EESETSArea::FUN_0056dbe0()

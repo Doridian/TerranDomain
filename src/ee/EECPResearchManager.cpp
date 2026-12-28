@@ -1,5 +1,6 @@
 #include "EECPResearchManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
@@ -27,8 +28,6 @@ const U32 kStateWaiting = 5000;                 // of a building's script: it ha
 const U32 kStateWaiting2 = 12008;
 
 U32 DAT_008cf670 = 0;                           // how many were chosen
-
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) what it costs and which it is: the cheapest first
 typedef std::pair<S32, S32> Priced;
@@ -274,7 +273,7 @@ void EECPResearchManager::FUN_004860d6(U32 count)
     S32 cost;
     bool isAgain = false;
 
-    technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size(), technologies.size();
+    SPEND(18, technologies.size());
     for (S32 epoch = mEpoch; epoch >= 0; epoch--)
         mTechTree->FUN_005bbaf5(epoch, &technologies);
     for (i = 0, all = technologies.size(); i < all; i++) {
@@ -383,7 +382,7 @@ bool EECPResearchManager::FUN_004865d3(S32 technology)
 
     if (node->FUN_005be746())
         for (U32 i = 0; i < node->FUN_00487268() && !result; i++) {
-            SPEND4(node->mData->mObjects), SPEND4(node->mData->mObjects), SPEND4(node->mData->mObjects), SPEND4(node->mData->mObjects);
+            SPEND(16, node->mData->mObjects.size());
 
             EETechTreeNode *maker = mTechTree->FUN_004019a1(EEUnitClass::GetTechOf(node->FUN_0042e31f(i)));
 

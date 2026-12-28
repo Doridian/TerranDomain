@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUIMiniMap.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEBitmap.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GETexture.h"
@@ -30,8 +31,6 @@
 GERectangle EEUIMiniMap::DAT_009432d0;                        // where the map is on its picture: what can be clicked
 static GEColor DAT_009432c0(1.0f, 0.0f, 0.0f);
 static GEColor DAT_009432b0(1.0f, 1.0f, 1.0f);
-
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
 
 GEBitmap *EEUIMiniMap::DAT_009432e0;
 GEBitmap *EEUIMiniMap::DAT_009432e4;
@@ -224,8 +223,7 @@ S32 EEUIMiniMap::DrawPolygons()
     viewport.SetViewRectangle(whole);
     GetRasterizer()->SetViewport(viewport, ScreenIndex());
     DAT_009428a8->mTerrainCriticalSection->Leave();
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(2, EEWorld::DAT_00918300.mUnknown9c0.size());
     return result;
 }
 

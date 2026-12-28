@@ -1,5 +1,6 @@
 #include "EEE2DLightning.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -102,7 +103,7 @@ S32 EEE2DLightning::Slot30()
 
 S32 EEE2DLightning::Slot18()
 {
-    mPictures.size(), mPictures.size();
+    SPEND(2, mPictures.size());
     GETransformation transformation = EEWorld::DAT_00918300.mUnknown1c;
     GEModel *model = mModel;
     U32 screen = DAT_00919428;

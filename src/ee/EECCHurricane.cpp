@@ -1,5 +1,6 @@
 #include "EECCHurricane.h"
 
+#include "../common/Spend.h"
 #include "../lle/UFloat.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/GE2DPoint.h"
@@ -163,10 +164,7 @@ S32 EECCHurricane::Slot38(EECalamity *calamity, float milliseconds)
     EEComplexUnit *hurricane = NULL;
     EEGraphicEffect *effect = NULL;
 
-    // no code, but less is inline after it (docs/DECOMPILING.md)
-    units.size(), units.size(), units.size(), units.size(), units.size(),
-    units.size(), units.size(), units.size(), units.size(), units.size(),
-    units.size(), units.size(), units.size(), units.size(), units.size();
+    SPEND(15, units.size());
     if (mBeginEffect == NULL || calamity->GetTimeAlive() >= (float)(U32)mBeginEffect->mField_8c) {
         if (!calamity->FUN_004a8058(hurricane)) {
             FUN_004aad83(calamity);

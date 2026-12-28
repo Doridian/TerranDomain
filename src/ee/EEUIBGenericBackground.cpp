@@ -4,15 +4,13 @@
 #include "EEUIBGenericBackground.h"
 #include "EmpireEarth.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEBitmap.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GERhombus.h"
 #include "../lle/GEWindow.h"
 #include "../lle/UIForm.h"
 #include "../lle/UIManager.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING mForm->GetManager()
 
 // where the frame's parts are in the texture
 static GERectangle DAT_00942578(57.0f, 0.0f, 64.0f, 64.0f);     // a line
@@ -143,9 +141,7 @@ void EEUIBGenericBackground::FUN_0063e90f(const GERectangle &rectangle)
         bitmap->SetLocation(GE2DPoint(part.GetLeft(), part.GetTop()));
         mForm->GetManager()->GetRasterizer()->Draw(bitmap, screen);
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(3, mForm->GetManager());
 }
 
 S32 EEUIBGenericBackground::DrawBackground(const GERectangle &rectangle)

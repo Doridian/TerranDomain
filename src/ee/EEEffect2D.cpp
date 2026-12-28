@@ -1,5 +1,6 @@
 #include "EEEffect2D.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GETransformation.h"
 #include "../lle/GEViewport.h"
@@ -105,14 +106,7 @@ S32 EEEffect2D::FUN_004f8512(List *lists)
 void EEEffect2D::FUN_004f9dfe(GE3DPoint &location, float &radius, float above)
 {
     GE3DPoint there;
-    mPictures.size();                               // for the inliner: it leaves vector's operator[] alone
-    mPictures.size();
-    mPictures.size();
-    mPictures.size();
-    mPictures.size();
-    mPictures.size();
-    mPictures.size();
-    mPictures.size();
+    SPEND(8, mPictures.size());  // it leaves vector's operator[] alone
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
     GE3DPoint middle = FUN_004f8464();
     float farthest = 0.0f;

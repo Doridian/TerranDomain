@@ -27,10 +27,7 @@
 #include "UITLScrolling.h"
 #include "UMath.h"
 #include "UResourceFile.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING mEvents.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
+#include "../common/Spend.h"
 
 std::vector<UIControlsTable *> UIControlsTable::sUIControlsArray;
 
@@ -187,8 +184,7 @@ GEBitmap *UIControlsTable::CreateBitmap(UIManager *manager, const GERectangle &r
     description.mFrameFormat = kFramesAsTextures;
     description.mHasAlpha = true;
     description.mCreateMIPMaps = true;
-    mEvents.size(), mEvents.size(), mEvents.size(), mEvents.size(), mEvents.size();
-    LESS_INLINING_4; LESS_INLINING;
+    SPEND(10, mEvents.size());
     GETextureManager *textures = manager->GetRasterizer()->GetTextureManager(manager->GetScreen());
     description.mHasAlpha = hasAlpha;
     description.mPixelDepth = manager->GetUITextureBitDepth();

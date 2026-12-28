@@ -1,5 +1,6 @@
 #include "EESEPlayerScreen.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEFont.h"
 #include "../lle/GEText.h"
 #include "../lle/UICheckBox.h"
@@ -19,9 +20,6 @@
 #include "EEUnitClass.h"
 #include "EmpireEarth.h"
 
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
 std::vector<S32> EESEPlayerScreen::DAT_00919e28;
@@ -481,7 +479,7 @@ void EESEPlayerScreen::FUN_0056575b(U32 &index, UIForm *form, GEFont *font)
     mTechnologiesPlayerLabel->SetAlignment(0);
     mTechnologiesPlayerLabel->SetBgOpacity(0.4f);
     label = mTechnologiesPlayerLabel->GetGEText();
-    SPEND4(DAT_00919e28), SPEND4(DAT_00919e28), SPEND4(DAT_00919e28), SPEND4(DAT_00919e28);
+    SPEND(16, DAT_00919e28.size());
     label->SetFgColor(TEXT_COLOR);
     label->SetIsTransparent(true);
     form->AddControl(mTechnologiesPlayerLabel, kPlayersTechnologiesGroup);
@@ -760,7 +758,7 @@ void EESEPlayerScreen::FUN_005665f7()
                 DAT_00919df0.push_back(ids[i]);
             }
         } else {
-            ids.size();
+            SPEND(1, ids.size());
             DAT_00919df0.push_back(ids[i]);
         }
     }

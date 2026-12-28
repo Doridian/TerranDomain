@@ -1,5 +1,6 @@
 // EEUnit: "Units\EEUnit.cpp".
 #include "EEUnit.h"
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/GE3DPoint.h"
@@ -103,11 +104,7 @@ void EEUnit::FUN_006163f3(RTSUnit *other)
 {
     EEUnit *unit = dynamic_cast<EEUnit *>(other);
     mResource = unit->mResource;
-    std::vector<EEUnitClassUpgrade *> &upgrades = GetPlayer()->mUpgrades;
-    // no code, but less is inlined after it: docs/DECOMPILING.md
-    upgrades.size(), upgrades.size(), upgrades.size();
-    upgrades.size(), upgrades.size(), upgrades.size();
-    upgrades.size(), upgrades.size(), upgrades.size();
+    SPEND(9, GetPlayer()->mUpgrades.size());
     EEUnitClassUpgrade *upgrade = unit->GetPlayer()->mUpgrades[unit->mClass->mIndex];
     mHitPoints = URound(GetPlayer()->mUpgrades[mClass->mIndex]->GetHitPoints()
                         * ((float)unit->mHitPoints / upgrade->GetHitPoints()));

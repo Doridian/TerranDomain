@@ -2,6 +2,7 @@
 #define GE3DPOINT_ASSIGN_IMPORTED    // the DLL's operator= of GE3DPoint
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEHerd.h"
+#include "../common/Spend.h"
 #include "../lle/UMath.h"
 #include "../lle/UString.h"
 #include "EEAIContinentManager.h"
@@ -28,11 +29,6 @@
 
 // never used
 const UString EEHerd::DAT_008cf750("EEHerd-SaveLoadData");
-
-// no code, but less is inlined before it (docs/DECOMPILING.md)
-#define LESS_INLINING_2 mTiles.Size(), mTiles.Size()
-#define LESS_INLINING_4 LESS_INLINING_2, LESS_INLINING_2
-#define LESS_INLINING_8 LESS_INLINING_4, LESS_INLINING_4
 
 const S32 kSmallRange = 4;                      // in tiles, both ways
 const S32 kMostYoung = 2;                       // of one animal
@@ -130,7 +126,7 @@ EEHerd::EEHerd(EEPlayer *player, S32 animal, U16 number)
     if (mHasYoung)
         mNextBirth = gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_7c(), mUnknowna4->GetField_80());
     mMostUnits = gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_70(), mUnknowna4->GetField_74());
-    mTiles.Size();
+    SPEND(1, mTiles.Size());
 }
 
 EEHerd::~EEHerd()
@@ -164,7 +160,7 @@ bool EEHerd::FUN_0049c882(EEComplexUnit *unit)
         if (unit->mUnknown344)
             mUnknownc4 = kHerdLeaves;
     }
-    LESS_INLINING_4;
+    SPEND(4, mTiles.Size());
     return result;
 }
 
@@ -317,7 +313,7 @@ bool EEHerd::FUN_0049cfbb(const U2DPoint<S32> &tile, U32 distance)
         }
     }
     circle->Dereference();
-    LESS_INLINING_4;
+    SPEND(4, mTiles.Size());
     return result;
 }
 
@@ -339,7 +335,7 @@ bool EEHerd::FUN_0049d216()
             result = FUN_0049cfbb(mTarget->GetTilePoint(), gPhysicsThread->FUN_005531c2(2, 5));
         }
     }
-    LESS_INLINING_4;
+    SPEND(4, mTiles.Size());
     return result;
 }
 
@@ -405,7 +401,7 @@ void EEHerd::FUN_0049d43e()
         mLeader = best;
         best->Reference();
     }
-    LESS_INLINING_8;
+    SPEND(8, mTiles.Size());
 }
 
 void EEHerd::FUN_00411242(const std::vector<U2DPoint<S32> > &tiles)
@@ -499,7 +495,7 @@ void EEHerd::FUN_0049d5f7(EEComplexUnit *unit, U32 time)
             }
         }
     }
-    LESS_INLINING_2;
+    SPEND(2, mTiles.Size());
 }
 
 EEComplexUnit *EEHerd::FUN_0049da90()
@@ -536,7 +532,7 @@ EEComplexUnit *EEHerd::FUN_0049da90()
     }
     if (count > kMostYoung)
         result = NULL;
-    LESS_INLINING_8;
+    SPEND(8, mTiles.Size());
     return result;
 }
 
@@ -662,7 +658,7 @@ bool EEHerd::FUN_0049e022()
         if (prey != NULL)
             FUN_0049f0c3(prey);
     }
-    LESS_INLINING_2;
+    SPEND(2, mTiles.Size());
     return mTarget != NULL;
 }
 
@@ -895,10 +891,7 @@ S32 EEHerd::FUN_0049e6df(U32 major, U32 minor)
     FUN_00411242(tiles);
     FUN_0049ddb9(young);
     mYoungCount = young.size();
-    LESS_INLINING_8;
-    LESS_INLINING_8;
-    LESS_INLINING_4;
-    LESS_INLINING_2;
+    SPEND(22, mTiles.Size());
     return keseOK;
 }
 
@@ -1083,7 +1076,7 @@ void EEHerd::FUN_0049f0c3(EEComplexUnit *prey)
     mTarget = prey;
     mTargetTile = prey->GetTilePoint();
     circle->Dereference();
-    LESS_INLINING_2;
+    SPEND(2, mTiles.Size());
 }
 
 U32 EEHerd::FUN_0049f333(U32 time)
@@ -1194,7 +1187,7 @@ U32 EEHerd::FUN_0049f5ef(U32 time)
             mNextHunt = gPhysicsThread->FUN_005531c2(mUnknowna4->GetField_dc(), mUnknowna4->GetField_e0()) + time;
         }
     }
-    LESS_INLINING_2;
+    SPEND(2, mTiles.Size());
     return kTick;
 }
 

@@ -1,6 +1,7 @@
 // EEMiniMap: the small map (docs/MAP.md, "The small map").
 #include "EEMiniMap.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEPixelFormat.h"
 #include "../lle/GESurface.h"
 #include "../lle/GETexture.h"
@@ -23,10 +24,6 @@
 #include "EmpireEarth.h"
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
-
-// As in EEWorld.cpp: the original had more to inline in it, and so inlined less
-#define LESS_INLINING_2 tile->mDoppelgangers.size(); tile->mDoppelgangers.size()
-#define LESS_INLINING LESS_INLINING_2; LESS_INLINING_2; LESS_INLINING_2; LESS_INLINING_2
 
 const S32 kNoMark = 68;                 // EEUnitClass::mField_334 of what the small map doesn't show
 
@@ -358,7 +355,7 @@ void EEMiniMap::FUN_00514b33(EETile *tile, S32 x, S32 y)
         if (unit->mHitPoints != 0 && unit->mTileX == x && unit->mTileY == y && !FUN_00631a70(unit, EEWorld::DAT_00918300.GetOwnPlayer()))
             FUN_00515d68(unit, kOffTheMap, kOffTheMap, unit->mTileX, unit->mTileY);
     }
-    LESS_INLINING;
+    SPEND(8, tile->mDoppelgangers.size());
 }
 
 void EEMiniMap::FUN_00514c21(S32 x, S32 y, GEColor &color)

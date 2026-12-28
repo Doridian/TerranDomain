@@ -1,5 +1,6 @@
 #include "EETechTree.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/UResourceFile.h"
@@ -152,8 +153,6 @@ S32 EETechTreeNode::Load(FSFileSpec &file, EETechTree *tree)
     return result;
 }
 
-#define LESS_INLINING mData->mObjects.size()
-
 S32 EETechTreeNode::FUN_005be8b4(S32 cost, U32 object, float factor)
 {
     EEPlayer *player = mTree->FUN_005bc148();
@@ -177,9 +176,7 @@ S32 EETechTreeNode::FUN_005be8b4(S32 cost, U32 object, float factor)
         amount = (S32)(amount * factor + 0.0001f);
     }
     return amount;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(3, mData->mObjects.size());
 }
 
 void EETechTreeNode::FUN_005be9f9(UWideString &text, S32 object, float factor)

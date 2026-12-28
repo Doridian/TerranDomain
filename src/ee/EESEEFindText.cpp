@@ -1,5 +1,6 @@
 #include "EESEEFindText.h"
 
+#include "../common/Spend.h"
 #include "../lle/UIEditBox.h"
 #include "../lle/UResourceFile.h"
 #include "EEWorld.h"
@@ -9,9 +10,6 @@
 #include <mbstring.h>
 #include <stdlib.h>
 #include <string.h>
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
 
 S32 EESEEFindText::ProcessEvent(UIForm *, UIEntity *entity)
 {
@@ -26,7 +24,7 @@ S32 EESEEFindText::ProcessEvent(UIForm *, UIEntity *entity)
         text = "";
         const unsigned char *at = (const unsigned char *)((UIEditBox *)entity)->GetText(0);
         at = _mbsninc(at, 3);
-        LESS_INLINING; LESS_INLINING; LESS_INLINING;
+        SPEND(3, EEWorld::DAT_00918300.mUnknown9c0.size());
         while (line < count) {
             if (_mbsnbcmp(at, (const unsigned char *)"", 1) != 0) {
                 if (_ismbcdigit((char)*at)) {

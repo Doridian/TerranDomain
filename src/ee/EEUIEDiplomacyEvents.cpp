@@ -1,5 +1,6 @@
 // The events of the form for diplomacy and tribute (EEUIEDS*). The original has them in "UI Events\", but the file's
 // name isn't known.
+#include "../common/Spend.h"
 #include "../lle/GETextureCoordinate.h"
 #include "../lle/ISEntity.h"
 #include "../lle/InputSystem.h"
@@ -263,10 +264,7 @@ S32 EEUIEDSOpen::ProcessEvent(UIForm *form, UIEntity *)
     okEvent->Dereference();
     clearEvent->Dereference();
     cancelEvent->Dereference();
-    // no code, but less is inlined before it (docs/DECOMPILING.md)
-    form->GetControl(0);
-    form->GetControl(0);
-    form->GetControl(0);
+    SPEND(3, form->GetControl(0));
     return 0;
 }
 #pragma optimize("", on)

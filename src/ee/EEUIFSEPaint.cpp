@@ -1,5 +1,6 @@
 #include "EEUIFSEPaint.h"
 
+#include "../common/Spend.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/GEWindow.h"
@@ -15,10 +16,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 EEUIFSEPaint::EEUIFSEPaint(EEAScroll *scroll, Class_005900bb *brush, U32 id, const GE2DPoint &location, U32 width,
                            U32 height, UIForm *form, U32 index)
@@ -66,7 +63,7 @@ S32 EEUIFSEPaint::MouseLButtonDown()
     S32 x;
     S32 y;
 
-    SPEND4(EEWorld::DAT_00918300.mUnknown9c0), SPEND4(EEWorld::DAT_00918300.mUnknown9c0);
+    SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
     CaptureMouse();
     FUN_0066326e(GetMouseLocation(), tile, point, false);
     float placeX = point.GetX();

@@ -1,5 +1,6 @@
 #include "EEE3DRain.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
@@ -74,7 +75,7 @@ EEE3DRain::~EEE3DRain()
 
 S32 EEE3DRain::FUN_004ed963()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(2, EEGraphicEffect::DAT_008d1d40.size());
     const U2DPoint<S32> &tile = mTiles[FUN_004f8c62(0, mTiles.size() - 1)];
     float offset = FUN_004f8c48(0.0f, 1.0f);
     float x = tile.GetX() + offset;

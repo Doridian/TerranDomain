@@ -1,5 +1,6 @@
 #include "EEE2DSmokeMuzzleBlast.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -26,7 +27,8 @@ UString EEE2DSmokeMuzzleBlast::DAT_008d22a8("EEE2DSmokeMuzzleBlast-Data");
 EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect)
     : EEEffect2D(NULL, effect, DAT_008d2668, kEffectSmokeMuzzleBlast, false)
 {
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin();
+    SPEND(6, mPictures.size());
+    SPEND(4, mPictures.begin());
     GE3DPoint start;
     GE3DPoint end;
     GE3DPoint point;

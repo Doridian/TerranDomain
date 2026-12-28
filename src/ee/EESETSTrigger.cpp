@@ -1,5 +1,6 @@
 #include "EESETSTrigger.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEFont.h"
 #include "../lle/GEText.h"
 #include "../lle/UIButton.h"
@@ -23,10 +24,6 @@
 
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 #define SCENARIO EEWorld::DAT_00918300.GetScenarioManager()
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md): the unused sizes below
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // The controls are made one after the other in the same way (our names)
 #define COLOR_TEXT(text)                                                                                              \
@@ -273,7 +270,7 @@ EESETSTrigger::EESETSTrigger(GEFont *font, UIForm *form, U32 &index)
     mConnectiveEvent = new EESEETriggerOperator;
     mFirstCondition = 0;
     mFirstEffect = 0;
-    SPEND4(SCENARIO->mObjects), SPEND4(SCENARIO->mObjects), SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(10, SCENARIO->mObjects.size());
 }
 
 EESETSTrigger::~EESETSTrigger()

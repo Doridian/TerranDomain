@@ -27,8 +27,6 @@
 
 #include <algorithm>
 
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 const U32 kPatience = 600000;           // (our name) how long a request waits before what's missing is trained
 const S32 kNowhere = -10000;            // (our name) the tile of a unit that's in another
 const S32 kUnloadTries = 21;            // (our name)

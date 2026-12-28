@@ -1,6 +1,7 @@
 // The events of the form with the game's settings (EEUIEGSE*), and those that move the camera with the mouse and the
 // keyboard, which follow them. The original has them in "UI Events\", but the files' names aren't known.
 #include "EEUIEGameSettingsEvents.h"
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GETextureManager.h"
@@ -38,10 +39,6 @@
 
 #include <algorithm>
 #include <stdlib.h>
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 // The form, its pages, their controls, and the texts (our names)
 const U32 kFormGameSettings = 5;
@@ -237,8 +234,7 @@ S32 EEUIEGSEInGameOk::ProcessEvent(UIForm *form, UIEntity *)
     else
         gUserInterfaceThread->FUN_00661bce(false);
     form->SetMusicFileName(DAT_009411b0);
-    LESS_INLINING_4;
-    LESS_INLINING;
+    SPEND(5, EEWorld::DAT_00918300.mUnknown9c0.size());
     return result;
 }
 

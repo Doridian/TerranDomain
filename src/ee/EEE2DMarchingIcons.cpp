@@ -1,6 +1,7 @@
 #define GE3DPOINT_ADD_IMPORTED
 #include "EEE2DMarchingIcons.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -199,7 +200,7 @@ S32 EEE2DMarchingIcons::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
 
 S32 EEE2DMarchingIcons::Slot18()
 {
-    mLocation.GetX(), mLocation.GetX();
+    SPEND(2, mLocation.GetX());
     GE3DPoint location;
     GE3DPoint ground;
     GETransformation transformation;

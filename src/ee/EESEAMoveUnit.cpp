@@ -1,5 +1,6 @@
 #include "EESEAMoveUnit.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEOrientation.h"
 #include "../lle/TSLocks.h"
 #include "EEComplexUnit.h"
@@ -18,10 +19,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 const S32 kOffMap = -10000;             // (our name)
 
 EESEAMoveUnit::EESEAMoveUnit() : mIsMoving(false)
@@ -33,7 +30,7 @@ void EESEAMoveUnit::FUN_0040164c()
     GEOrientation orientation;
     GETransformation unused;
     EEMovedUnit moved;
-    SPEND4(mUnits), mUnits.size();
+    SPEND(5, mUnits.size());
     float yaw = 0.0f;
     float z = 0.0f;
 

@@ -7,6 +7,7 @@
 #include <time.h>
 #include <vector>
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSChunk.h"
 #include "../lle/FSDebugFile.h"
@@ -109,7 +110,7 @@ static void FUN_0054020b(std::vector<FSPersistent *> &parts)
     effects->SetOwnsObject(false);
     parts.push_back(effects);
 
-    camera.GetX(); camera.GetX();               // less is inline then, as in the original (docs/GAMECODE.md)
+    SPEND(2, camera.GetX());
     EEPTPRestorable<EEEnvironmentManager> *environment =
         new EEPTPRestorable<EEEnvironmentManager>(EEWorld::DAT_00918300.mEnvironment, 12);
     environment->SetOwnsObject(false);

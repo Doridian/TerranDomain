@@ -25,6 +25,7 @@
 #include "UnitFamilies.h"
 #include "UnitFunctions.h"
 #include "UnitsInArea.h"
+#include "../common/Spend.h"
 
 const U32 kAirUpdateTime = 3000;
 const float kSafeFlight = 0.9f;                 // how much of its flight time a plane may use
@@ -40,9 +41,6 @@ enum {
 
 // sets the costs to zero in place, not by a call
 #pragma intrinsic(memset)
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) what a group in the air looks for
 struct IsAirTarget {
@@ -269,7 +267,7 @@ bool EECPASGAir::FUN_0045c8ba(const EECPILocation &place)
     EECPILocation there(place);
     bool isSo = false;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits);
+    SPEND(12, mUnits.size());
     if (!(mUnits.size() > 0) || !there.FUN_0047c537())
         isSo = true;
     else
@@ -340,7 +338,7 @@ void EECPASGAir::FUN_00442b2b()
 {
     bool isNew = mUnknown188 != NULL;
 
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
+    SPEND(9, mUnits.size());
     if (mUnknown188 != NULL)
         FUN_0045bd56();
     if (!mTask.mUnknown30)
@@ -356,7 +354,7 @@ void EECPASGAir::FUN_00442b2b()
 
 void EECPASGAir::FUN_0045cc81()
 {
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
+    SPEND(9, mUnits.size());
     for (S32 i = mUnits.size() - 1; i >= 0; i--)
         if (!mUnits[i]->FUN_004447a1()) {
             if (mUnits[i]->mUnit->mUnknown1d8 == NULL)

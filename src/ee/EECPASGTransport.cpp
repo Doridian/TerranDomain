@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPAttackSubGroup.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GETransformation.h"
 #include "../lle/UMath.h"
@@ -25,9 +26,6 @@
 const float kFullShare = 0.75f;
 const U32 kTransportUpdateTime = 2000;
 const U32 kSet36 = 36;                          // of unit classes: where ships are at home
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 EECPASGTransport::EECPASGTransport() : mUnknown4(NULL), mUnknown8(NULL), mUnknownc(kTransportNew)
 {
@@ -308,7 +306,7 @@ void EECPASGAirTransport::FUN_00442b2b()
         FUN_0045bd56();
         EECPASGAir::FUN_0045ad9b();
     }
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
+    SPEND(9, mUnits.size());
     if (!mTask.mUnknown30)
         for (S32 i = mUnits.size() - 1; i >= 0; i--) {
             EEComplexUnit *unit = mUnits[i]->mUnit;
@@ -322,7 +320,7 @@ void EECPASGAirTransport::FUN_00442b2b()
 
 void EECPASGAirTransport::FUN_0045cc81()
 {
-    SPEND4(mUnits), mUnits.size(), mUnits.size();
+    SPEND(6, mUnits.size());
     for (S32 i = mUnits.size() - 1; i >= 0; i--)
         if (!mUnits[i]->FUN_004447a1() && mUnits[i]->mUnit->mClass->mFlightTime != 0) {
             if (mUnits[i]->mUnit->mUnknown1d8 == NULL)

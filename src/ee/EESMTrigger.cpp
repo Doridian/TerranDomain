@@ -1,6 +1,7 @@
 // "Scenario Manager\EESMTrigger.cpp" by the order of .text; the name is the class's.
 #include "EESMTrigger.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "EEPhysics.h"
 #include "EEScenarioManager.h"
@@ -8,10 +9,6 @@
 #include "EESMPlaces.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-
-// spend the inliner's budget (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 // how one goes with the next: mConnective (our names)
 enum {
@@ -163,7 +160,7 @@ void EESMTrigger::FUN_005b93b0(float time)
         return;
     }
     mTrueSince = 0;
-    SPEND16(mEffects);
+    SPEND(16, mEffects.size());
 }
 
 bool EESMTConditionWrapper::FUN_005b95aa(bool &goesOn)

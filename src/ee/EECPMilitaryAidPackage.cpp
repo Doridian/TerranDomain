@@ -1,5 +1,6 @@
 #include "EECPMilitaryAidPackage.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "EECPAttackCommander.h"
 #include "EECPAttackSubGroup.h"
@@ -15,9 +16,6 @@
 
 #include <algorithm>
 #include <map>
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // ms from an update to the next (our names)
 const U32 kPauseAtEase = 35000;
@@ -49,10 +47,7 @@ EECPMilitaryAidPackage::EECPMilitaryAidPackage(EEComputerPlayer *player)
 void EECPMilitaryAidPackage::FUN_0048098a()
 {
     std::map<U2DPoint<S32>, EECPThreat> threats;
-    SPEND4(mGroups);
-    SPEND4(mGroups);
-    SPEND4(mGroups);
-    SPEND4(mGroups);
+    SPEND(16, mGroups.size());
     std::map<U2DPoint<S32>, EECPThreat>::iterator at;
     std::vector<EECPThreat> strongest;
     S32 open = 0;
@@ -117,10 +112,7 @@ void EECPMilitaryAidPackage::FUN_00480bcc()
     for (S32 i = mGroups.size() - 1; i >= 0; i--) {
         EECPAttackSubGroup *group = mComputer->GetCombatManager()->mAttackCommander->FUN_004512f3(mGroups[i]);
 
-        SPEND4(mGroups);
-        SPEND4(mGroups);
-        SPEND4(mGroups);
-        SPEND4(mGroups);
+        SPEND(16, mGroups.size());
         if (group != NULL && group->FUN_00409870() > 0) {
             if (group->mRole == 3)
                 group->mTask.mUnknown2c = 2;
@@ -270,9 +262,7 @@ void EECPMilitaryAidPackage::FUN_00480eff(const std::vector<EECPThreat> &threats
     U2DPoint<S32> tile;
     U32 next = 0;
 
-    SPEND4(threats);
-    SPEND4(threats);
-    SPEND4(threats);
+    SPEND(12, threats.size());
     if (town != NULL && !threats.empty()) {
         for (S32 i = mGroups.size() - 1; i >= 0; i--) {
             EECPAttackSubGroup *group = mComputer->GetCombatManager()->mAttackCommander->FUN_004512f3(mGroups[i]);

@@ -112,7 +112,7 @@
     std::vector<EECPASTargetUnit *> targets; \
     float result; \
 \
-    SPEND4(targets); \
+    SPEND(4, targets.size()); \
     target = NULL; \
     FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenBase(mProphet, this, isInSet)); \
     for (S32 i = targets.size() - 1; i >= 0; i--) { \

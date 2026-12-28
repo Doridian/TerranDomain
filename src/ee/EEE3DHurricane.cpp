@@ -1,5 +1,6 @@
 #include "EEE3DHurricane.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
@@ -54,7 +55,7 @@ EEE3DHurricane::~EEE3DHurricane()
 
 S32 EEE3DHurricane::FUN_004f8512(List *lists)
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(10, EEGraphicEffect::DAT_008d1d40.size());
     S32 result = EEEffect3D::FUN_004f8512(lists);
 
     if (result == keseOK) {
@@ -90,8 +91,8 @@ void EEE3DHurricane::FUN_004e7ed2(GE3DPoint &location)
 
 S32 EEE3DHurricane::Slot30()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin();
-    EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin();
+    SPEND(4, EEGraphicEffect::DAT_008d1d40.size());
+    SPEND(5, EEGraphicEffect::DAT_008d1d40.begin());
     mGraphic = FUN_004f8ca7();
 
     S32 result = mGraphic->FUN_004d29bc();

@@ -1,5 +1,6 @@
 #include "EEUIFSETerrain.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/GEBitmap.h"
 #include "../lle/GEFont.h"
@@ -33,10 +34,6 @@
 #include <mbstring.h>
 
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Scenario Editor\\EEUIFSETerrain.cpp"
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
 const float kPictureSize = 16.0f;               // of a line's ground (our name)
@@ -116,7 +113,7 @@ S32 EESEUITerrainTypeLB::DrawPolygons()
     U32 i;
     U32 screen;
 
-    SPEND4(mLines), mLines.size(), mLines.size();
+    SPEND(6, mLines.size());
     for (i = 0; i < mCopiedLines.size(); i++) {
         GETexture *texture = mCopiedLines[i].mTexture;
         if (texture != NULL) {
@@ -215,8 +212,7 @@ EESEAPaint *EEUIFSETerrainPaint::FUN_0059428d()
     U32 terrain;
     U32 colors;
 
-    SPEND4(mPage->GetTerrains()), SPEND4(mPage->GetTerrains()), mPage->GetTerrains().size(),
-        mPage->GetTerrains().size();
+    SPEND(10, mPage->GetTerrains().size());
     if (((UIRadioButton *)mForm->GetControlById(kTerrainPaint))->GetIsChecked()) {
         EESEUITerrainTypeLB *types = (EESEUITerrainTypeLB *)mForm->GetControlById(kTerrainTypes);
         EESEUITerrainColorLB *colorTypes = (EESEUITerrainColorLB *)mForm->GetControlById(kTerrainColorList);

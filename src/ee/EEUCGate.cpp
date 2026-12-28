@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUCGate.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEColor.h"
 #include "../lle/GETransformation.h"
 #include "../lle/U2DPoint.h"
@@ -113,7 +114,7 @@ void FUN_006022e3(const Class_00409914 &tile, U32 player, S32 technology, S32 di
     GETransformation place(true);
 
     middle.SetXY(tile.x, tile.y);
-    units.size(), units.size(), units.size(), units.size(), units.size(), units.size();     // for nothing: it decides what else the compiler puts in line
+    SPEND(6, units.size());
     FUN_00602b38(middle, direction, tiles);
     FUN_0063646b(tiles, units);
     for (i = 0; i < units.size(); i++)

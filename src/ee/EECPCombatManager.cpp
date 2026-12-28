@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPCombatManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
 #include "EEAIContinentManager.h"
@@ -55,9 +56,6 @@ const S32 kWaterTilesForCruisers = 250; // a map with less water needs none
 const S32 kWaterTilesForShips = 300;    // and ships have no use here
 const S32 kNearShore = 36;              // a flare on land that ships can reach is at most so far from it, squared
 const S32 kNearFlare = 300;             // and one that a group with an order still goes to
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 float FUN_004f8c48(float least, float most);    // a random number that isn't the game's
 
@@ -638,7 +636,7 @@ S32 EECPCombatManager::FUN_0047051f()
 
 void EECPCombatManager::FUN_0047056a(U32 area)
 {
-        SPEND4(mWonderTimes), SPEND4(mWonderTimes), mWonderTimes.size(), mWonderTimes.size();
+        SPEND(10, mWonderTimes.size());
     if (area != 0)
         for (S32 i = mAttackCommander->mGroups.size() - 1; i >= 0; i--) {
             EECPAttackGroup *group = mAttackCommander->GetGroup(i);
@@ -655,8 +653,7 @@ void EECPCombatManager::FUN_0047056a(U32 area)
 
 void EECPCombatManager::FUN_004705cb(U32 unit)
 {
-        SPEND4(mWonderTimes), SPEND4(mWonderTimes), SPEND4(mWonderTimes), SPEND4(mWonderTimes),
-        mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size();
+        SPEND(19, mWonderTimes.size());
     if (unit != -1)
         for (S32 i = mAttackCommander->mGroups.size() - 1; i >= 0; i--) {
             EECPAttackGroup *group = mAttackCommander->GetGroup(i);
@@ -1117,7 +1114,7 @@ bool EECPCombatManager::FUN_004716f9(U32 unit, bool withGroups)
 {
     EECPAGTask task;
     bool isFound = false;
-    SPEND4(mDefenseTasks);
+    SPEND(4, mDefenseTasks.size());
 
     if (unit != -1) {
         for (S32 i = mDefenseTasks.size() - 1; i >= 0 && !isFound; i--)
@@ -1136,7 +1133,7 @@ void EECPCombatManager::FUN_004717e1(EEUnit *unit) { mAttackCommander->FUN_00451
 
 void EECPCombatManager::FUN_004717f0()
 {
-    SPEND4(mDefenseTasks);
+    SPEND(4, mDefenseTasks.size());
     for (S32 i = mDefenseTasks.size() - 1; i >= 0; i--) {
         EEAIArea *area = mDefenseTasks[i].mLocation.mArea != 0
                              ? DAT_00917bc8.FUN_004111f6(mDefenseTasks[i].mLocation.mArea) : NULL;
@@ -1167,13 +1164,7 @@ bool EECPCombatManager::FUN_004718ba(U32 area, bool withGroups)
 
 S32 EECPCombatManager::FUN_00471980(U32 major, U32 minor)
 {
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
-    SPEND4(mDefenseTasks);
+    SPEND(28, mDefenseTasks.size());
     S32 result = mPersonnel->FUN_0048379f(major, minor);
     S32 i;
 
@@ -1386,10 +1377,9 @@ void EECPCombatManager::FUN_00472120(U32 time)
     std::vector<EEComplexUnit *> wonders;
     EETeam *team = NULL;
     S32 i;
-    mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size(), mWonderTimes.size();
+    SPEND(6, mWonderTimes.size());
 
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
+    SPEND(8, mWonderTimes.size());
     if (mUnknown61) {
         for (U32 number = 1; number < EEWorld::DAT_00918300.mPlayerCount; number++) {
             EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
@@ -1444,12 +1434,7 @@ void EECPCombatManager::FUN_00472427(EEComplexUnit *wonder)
     UWideString unused;
     std::vector<EECPAttackSubGroup *> groups;
     std::vector<EECPAttackSubGroup *> chosen;
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
-    SPEND4(mWonderTimes);
+    SPEND(24, mWonderTimes.size());
     EETeam &team = EEWorld::DAT_00918300.GetTeam(wonder->GetPlayer()->FUN_0055701a());
     S32 count = 0;
     S32 wonders = 0;

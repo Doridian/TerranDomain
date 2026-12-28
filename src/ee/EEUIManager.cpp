@@ -33,6 +33,7 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
+#include "../common/Spend.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GEWindow.h"
 #include "../lle/ISEntity.h"
@@ -47,10 +48,6 @@
 #include "../lle/UWideString.h"
 
 #include <windows.h>
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 const U32 kBackgroundGeneric = 101;             // the type of a background that is the game's own (our name)
 const U32 kWorldEditorCivilization = 48;        // the row with every player's in the scenario editor (these three: our names)
@@ -1102,7 +1099,7 @@ void EEUIManager::FUN_0065c75d()
     own.mType = kPlayerTypeHuman;
     own.mCivilization = DAT_00917bb0.GetField_10(kWorldEditorCivilization);
     EEGameOptions::DAT_0091881c.mPlayers[0] = own;
-    LESS_INLINING_4;
+    SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
     gResource->GetString(kStringEditorComputer, name);
     computer.mField_34 = false;
     computer.mName = name;

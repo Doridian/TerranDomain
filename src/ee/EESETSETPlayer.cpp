@@ -1,5 +1,6 @@
 #include "EESETSEffectTypes.h"
 
+#include "../common/Spend.h"
 #include "../lle/UIESliderChange.h"
 #include "EESETSEffectMacros.h"
 #include "EESETSTechNames.h"
@@ -588,7 +589,7 @@ void EESETSETPlayerTechnology::FUN_0057e942(Class_00571b93 *controls)
     controls->mLists[1]->SetLocation(location);
     SHOW(controls->mLists[1]);
     controls->mPlayers[0]->SetShown(0x98);
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
 }
 
 void EESETSETPlayerVictory::FUN_0057e8a6(EESMEffect *effect, Class_00571b93 *controls)

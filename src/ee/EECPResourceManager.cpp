@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EECPResourceManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/UMath.h"
@@ -52,9 +53,6 @@ const U32 kSetTownCenters = 0x23;
 const U32 kSetCapitols = 0x29;
 const U32 kSetDocks = 0x24;
 const U32 kCarriesCitizens = 290007;    // EEComplexUnit::mUnknown324
-
-// no code, but less is inlined after it (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) the smaller of two
 inline U32 Least(U32 a, U32 b) { return a < b ? a : b; }
@@ -659,10 +657,7 @@ void EECPResourceManager::FUN_0048b778()
     U32 i;
     U32 count;
 
-    SPEND4(mForests);
-    SPEND4(mForests);
-    SPEND4(mForests);
-    SPEND4(mForests);
+    SPEND(16, mForests.size());
     mForests.clear();
     for (i = 0; i < DAT_00917bc8.GetForestCount(); i++) {
         EEAIForest *area = DAT_00917bc8.GetForest(i);
@@ -885,12 +880,7 @@ void EECPResourceManager::FUN_0048bfd0(U32 count, std::vector<EEUnit *> &farms)
 
 EEUnit *EECPResourceManager::FUN_0048c060(S32 count, EEUnit *citizen)
 {
-    SPEND4(mForests);
-    SPEND4(mForests);
-    SPEND4(mForests);
-    SPEND4(mForests);
-    SPEND4(mForests);
-    SPEND4(mForests);
+    SPEND(24, mForests.size());
     U2DPoint<S32> tile;
     U2DPoint<S32> start;
     EEUnit *result = NULL;
@@ -1280,8 +1270,7 @@ bool EECPResourceManager::FUN_0048cc10(std::vector<EEComplexUnit *> &citizens, E
 
             EEUGGather *gather = new EEUGGather(resource, NULL, true);
 
-            SPEND4(passengers);
-            SPEND4(passengers);
+            SPEND(8, passengers.size());
             for (U32 i = 0, count = passengers.size(); i < count; i++) {
                 passengers[i]->FUN_005e9664(0);
                 passengers[i]->FUN_005f05bd(gather->FUN_0060a9cf(), false, 0);
@@ -1358,7 +1347,7 @@ void EECPResourceManager::FUN_0048d050(EETechTreeNode *technology, S32 count)
 bool EECPResourceManager::FUN_0048d0a2()
 {
     std::vector<EEUnit *> resources;
-    SPEND4(resources);
+    SPEND(4, resources.size());
     EEComputerPlayer *player = mCivilization->mPlayer;
     S32 gatherers = 0;
     S32 needed = 0;

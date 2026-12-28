@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE     // the inline constructor of U2DPoint
 #include "EEUGLoadContainer.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/UMath.h"
@@ -40,7 +41,7 @@ EEUGLoadContainer::EEUGLoadContainer(unsigned char kind, EEComplexUnit *containe
 {
     mContainer = container;
     mContainer->Reference();
-    units.size(), units.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
+    SPEND(2, units.size());
     std::vector<EEComplexUnit *>::iterator end;
     std::sort(units.begin(), units.end(), Before_00613d6c());
     end = std::unique(units.begin(), units.end());

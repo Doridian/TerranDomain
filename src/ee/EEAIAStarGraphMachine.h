@@ -6,10 +6,7 @@
 
 #include "EEAIAStarGraphMachineBase.h"
 #include "EEAIAStarGraphStorage.h"
-
-// no code, but less is inlined after it (docs/DECOMPILING.md)
-#define SPEND_4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND_16(items) SPEND_4(items), SPEND_4(items), SPEND_4(items), SPEND_4(items)
+#include "../common/Spend.h"
 
 template <class TStorage, class TGoal, class TNode>
 class EEAIAStarGraphMachine : public EEAIAStarGraphMachineBase, public TStorage {
@@ -162,7 +159,7 @@ template <class TStorage, class TGoal, class TNode>
 void EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a5fd0(EEAIAStarGraphNode *from, TNode *to)
 {
     U2DPoint<S32> place = to->mSector->mPlace;
-    SPEND_16(to->mNeighbours), SPEND_16(to->mNeighbours);
+    SPEND(32, to->mNeighbours.size());
     S32 id = to->mID;
     U32 cost = from->mCost + mGoal.FUN_004a65bc(from, to);
     EEAIAStarGraphNode *open = this->FUN_004a6575(id);
@@ -213,7 +210,5 @@ EEAIAStarGraphNode *EEAIAStarGraphMachine<TStorage, TGoal, TNode>::FUN_004a6380(
     return open;
 }
 
-#undef SPEND_16
-#undef SPEND_4
 
 #endif

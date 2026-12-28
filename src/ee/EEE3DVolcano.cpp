@@ -1,5 +1,6 @@
 #include "EEE3DVolcano.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/FSPath.h"
@@ -60,9 +61,9 @@ EEE3DVolcano::~EEE3DVolcano()
 
 S32 EEE3DVolcano::FUN_004f8512(List *lists)
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(2, EEGraphicEffect::DAT_008d1d40.size());
     static URandom random;
-    EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin();
+    SPEND(5, EEGraphicEffect::DAT_008d1d40.begin());
     GE3DPoint point;
     S32 result = EEEffect3D::FUN_004f8512(lists);
 

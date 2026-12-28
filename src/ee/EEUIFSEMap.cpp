@@ -1,5 +1,6 @@
 #include "EEUIFSEMap.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FileSystem.h"
 #include "../lle/FSFileSpec.h"
@@ -30,10 +31,6 @@
 
 #define EE_FILE "C:\\sssi development\\Empire Earth\\Scenario Editor\\EEUIFSEMap.cpp"
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND5(items) (items).size(), (items).size(), (items).size(), (items).size(), (items).size()
 
 const U32 kMapSizeCount = 25;
 
@@ -564,7 +561,7 @@ void EEUIFSEMap::FUN_00593a23()
 {
     URandomIntegers random;
 
-    SPEND5(mTerrains), SPEND5(mTerrains);
+    SPEND(10, mTerrains.size());
     if (mMap[0]->GetIsChecked()) {
         U32 width = atoi(mUnknown34->GetTextLabel()->GetText(0));
         U32 height = atoi(mUnknown38->GetTextLabel()->GetText(0));

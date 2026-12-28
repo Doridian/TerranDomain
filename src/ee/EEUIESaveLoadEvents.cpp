@@ -1,6 +1,7 @@
 // The events of the forms that save and load games and scenarios: in a game and in the scenario editor (EEUIESLE*,
 // EEUIESL*), from the menu for a single player (EEUIESPLE*, EEUIESPL*), and the list of scenarios (EEUIESCLE*,
 // EEUIESCL*). The original has them in "UI Events\", but the files' names aren't known.
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FSPath.h"
@@ -27,10 +28,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "SavedGames.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 // The forms, their controls, and the texts (our names)
 const U32 kFormSave = 3;
@@ -163,7 +160,7 @@ S32 EEUIESLESaveFile::ProcessEvent(UIForm *form, UIEntity *)
             gUIManager->FUN_0065c6a9(text, 1, 0, NULL, true);
         }
     }
-    LESS_INLINING_4; LESS_INLINING_4;
+    SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
     return 0;
 }
 
@@ -324,7 +321,7 @@ S32 EEUIESCLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
             gUIManager->FUN_0065c6a9(text, 1, 0, NULL, true);
         }
     }
-    LESS_INLINING_4; LESS_INLINING_4;
+    SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
     return 0;
 }
 
@@ -394,7 +391,7 @@ S32 EEUIESPLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
     if (list->GetCurrentSelection(index) == keseOK) {
         name = list->GetData(index);
         fileName = name + mExtension;
-        LESS_INLINING_4;
+        SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
         if (FUN_005408fc(fileName, mDirectory, file) == keseOK && file->Open(1) == keseOK) {
             if (FUN_0054139e(file, error)) {
                 EEGameOptions::DAT_0091881c.mLock->WriteLock();
@@ -403,7 +400,7 @@ S32 EEUIESPLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
                 EEGameOptions::DAT_0091881c.SetMapType(file->GetFile());
                 EEGameOptions::DAT_0091881c.mLock->WriteUnlock();
                 DAT_00919374 = file->GetFile().GetIndexedSubstring(0, file->GetFile().GetLength() - kExtensionLength);
-                LESS_INLINING_4;
+                SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
                 delete file;
                 DAT_00917998 = false;
                 delete DAT_0091984c;
@@ -414,7 +411,7 @@ S32 EEUIESPLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
                 ((EEServer *)DAT_0091984c)->StopPing();
                 ((EEServer *)DAT_0091984c)->mLoadingState = 1;
                 DAT_0091984c->ProcessLocalUserInput(new EEMStartLoading(1, TMGetTime()), kNESlotAll);
-                LESS_INLINING; LESS_INLINING;
+                SPEND(2, EEWorld::DAT_00918300.mUnknown9c0.size());
             } else
                 gUIManager->FUN_0065c6a9(error, 1, 0, NULL, true);
         }

@@ -46,14 +46,11 @@
 #include "RTSPhysics.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
-#include "../common/NoItems.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <stdio.h>
 #include <typeinfo>
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 #define VERIFY(line, condition) \
     if (!(condition)) \
@@ -191,7 +188,7 @@ EEPlayer::EEPlayer(const UWideString &name, U32 number)
 
 EEPlayer::EEPlayer()
 {
-    mUnknown834.size(), mUnknown834.size();         // for the inliner: the base of the last map is made by a call
+    SPEND(2, mUnknown834.size());  // the base of the last map is made by a call
     mUnknown9d8 = NULL;
     mUnknown9dc = NULL;
     FUN_00557182();
@@ -470,8 +467,7 @@ bool EEPlayer::FUN_00554bfd(EEComplexUnit *unit)
     S32 animal = unit->mClass->mAnimal;
     bool result = false;
 
-    SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), SPEND4(mHerds), mHerds.size(),
-        mHerds.size(), mHerds.size();
+    SPEND(27, mHerds.size());
     if (EEHerd::FUN_0049e237(unit)) {
         EEHerd *herd;
         S32 i;
@@ -691,7 +687,7 @@ bool EEPlayer::FUN_00555575(U32 unitClass, S32 improvement, UWideString *text)
     EEUnitClass *theClass = EEUnitClass::DAT_009418a0[unitClass];
     S32 technology = theClass != NULL ? theClass->mTech : kNoTechnology;
 
-    SPEND4(kNoItems), kNoItems.size();
+    SPEND(5, kNoItems.size());
     if (theClass != NULL && technology != kNoTechnology) {
         EEUCUpgradeTable *table = theClass->mUpgrade;
         EEUnitClassUpgrade *upgrade = mUpgrades[unitClass];
@@ -2209,8 +2205,7 @@ void EEPlayer::FUN_0055b8e1(EEPlayer *player, U32 isEnemy, RTSMap *map)
     EEPlayer *own = EEWorld::DAT_00918300.GetOwnPlayer();
     EEUnit *unit;
     U32 *was = &mIsEnemy[player->mPlayerNumber];
-    SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8),
-        SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8), SPEND4(mUnknown8e8);
+    SPEND(36, mUnknown8e8.size());
     U32 i;
 
     if (*was != isEnemy) {
@@ -2663,7 +2658,7 @@ void EEPlayer::FUN_0055cba4(EEPlayer *player)
 
 void EEPlayer::FUN_0055cc03()
 {
-    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
+    SPEND(12, kNoItems.size());
     mUnknownb24 = 0;
     mUnknownb28 = 0;
     for (EEUnit *other = (EEUnit *)mFirstUnit; other != NULL; other = (EEUnit *)other->mNext) {
@@ -3641,7 +3636,7 @@ void EEPlayer::FUN_0055c567(EEComplexUnit *unit)
 void EEPlayer::FUN_0055c631()
 {
     S32 i;
-    mUnknown894.size(), mUnknown894.size();
+    SPEND(2, mUnknown894.size());
     for (i = mUnknown894.size() - 1; i >= 0; i--)
         if (!mUnknown894[i]->mUnknown33b) {
             EETown *town = mUnknown894[i]->FUN_005ecb95();

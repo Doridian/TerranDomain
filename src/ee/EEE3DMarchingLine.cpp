@@ -1,5 +1,6 @@
 #include "EEE3DMarchingLine.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GE2DPoint.h"
 #include "../lle/GE3DLine.h"
@@ -97,7 +98,7 @@ S32 EEE3DMarchingLine::Slot30()
 
 void EEE3DMarchingLine::FUN_004e9d09(const GE3DPoint &from, const GE3DPoint &to)
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(4, EEGraphicEffect::DAT_008d1d40.size());
     std::vector<U2DPoint<S32> > regions;
     S32 fromY = UMFloor(from.GetY());
     S32 fromX = UMFloor(from.GetX());
@@ -181,7 +182,7 @@ void EEE3DMarchingLine::FUN_004ea048()
 
 S32 EEE3DMarchingLine::Slot10()
 {
-    EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(1, EEGraphicEffect::DAT_008d1d40.size());
     GELine line;
     U32 screen = DAT_00919428;
     GE2DPoint start;

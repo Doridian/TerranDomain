@@ -30,9 +30,6 @@ const S32 kFirstImprovement = 200000;       // what can be improved by classes: 
 inline EEUnit *FindUnit(U32 id) { return (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(id); }
 
 // hit points and the like are saved as the share of the most there can be
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
-
 inline float Share(S32 value, S32 most)
 {
     return value > 0 && most > 0 ? (float)value / most : 0.0f;

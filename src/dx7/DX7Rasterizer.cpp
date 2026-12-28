@@ -12,6 +12,7 @@
 #include "DX7Surface.h"
 #include "MonitorInfo.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/GELight.h"
 #include "../lle/GETextureManager.h"
@@ -831,7 +832,7 @@ S32 DX7Rasterizer::RemoveLight(U32 index, U32 screen)
 
 S32 DX7Rasterizer::Set2DMode(U32 screen)
 {
-    mDevices.size(), mDevices.size(), mDevices.size();
+    SPEND(3, mDevices.size());
     GETransformation transform;
     D3DMATRIX matrix;
     if (AT(mDevices, screen)->mIsIn3DMode || AT(mDevices, screen)->mHasViewportChanged) {
@@ -853,7 +854,7 @@ S32 DX7Rasterizer::Set2DMode(U32 screen)
 
 S32 DX7Rasterizer::Set3DMode(U32 screen)
 {
-    mDevices.size(), mDevices.size();
+    SPEND(2, mDevices.size());
     GETransformation swap;                          // Direct3D's y is up
     GETransformation view(false);
     D3DMATRIX matrix;

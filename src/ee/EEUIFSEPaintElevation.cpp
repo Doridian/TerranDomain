@@ -24,11 +24,6 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND20(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
-
 const U32 kKeySpace = 0x39;                     // DirectInput's DIK_SPACE
 
 // the ground's elevations, in steps (our names)

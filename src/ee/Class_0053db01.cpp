@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSChunk.h"
 #include "../lle/FSDebugFile.h"
@@ -26,9 +27,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "SavedGames.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING_3 mState->mPlayers.size(); mState->mPlayers.size(); mState->mPlayers.size()
 
 static bool DAT_009198c8;                       // it's a scenario that is loaded
 
@@ -292,7 +290,7 @@ S32 Class_0053db01::FUN_0053e2a3(EEPPlayerHelper *helper)
                     for (U32 j = 0; j < mState->FUN_005334fa(); j++)
                         mState->GetPlayer(j)->FUN_0055940d(player);
                     options = mState->mOptions.mPlayers[i - 1];
-                    LESS_INLINING_3;
+                    SPEND(3, mState->mPlayers.size());
                     options.mType = 4;
                     mState->mOptions.mPlayers[i - 1] = options;
                 } else

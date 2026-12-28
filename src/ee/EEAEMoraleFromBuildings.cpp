@@ -5,10 +5,7 @@
 #include "EEGameVariant.h"
 #include "EEWorld.h"
 #include "UnitsInArea.h"
-#include "../common/NoItems.h"
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
+#include "../common/Spend.h"
 
 const U32 kHouse = 37;                  // its class in dbobjects
 
@@ -82,7 +79,7 @@ bool HousesInSquare::FUN_0066457a(EEComplexUnit *unit) const
     S32 lastX = x + size - 1;
     S32 lastY = y + size - 1;
 
-    SPEND4(kNoItems);
+    SPEND(4, kNoItems.size());
     if (mArea.GetLeft() <= lastX && mArea.GetRight() >= x && mArea.GetTop() <= lastY && mArea.GetBottom() >= y)
         return true;
     return false;

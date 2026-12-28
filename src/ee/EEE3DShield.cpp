@@ -1,5 +1,6 @@
 #include "EEE3DShield.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
@@ -105,7 +106,7 @@ S32 EEE3DShield::Slot30()
 S32 EEE3DShield::Slot14()
 {
     float row;
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(10, EEGraphicEffect::DAT_008d1d40.size());
     std::vector<float> rows;
     GETransformation transformation;
     GETextureCoordinate coordinate;

@@ -28,10 +28,6 @@
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 #define SCENARIO EEWorld::DAT_00918300.GetScenarioManager()
 #define SCREEN gUIManager->GetScenarioEditor()->FUN_005604ba()
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md): the unused sizes at some ends
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 #define SHOW(control) control->SetDisplayMode(kDisplayShown)
 #define HIDE(control) control->SetDisplayMode(kDisplayHidden)
 // a place and what is as large from there

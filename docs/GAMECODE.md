@@ -1818,9 +1818,9 @@ Besides what DECOMPILING.md lists:
   branch; through a local of its own, once after them.
 - **The vtable stored before the fields are copied**: a copy constructor written out
   (`EEOrbital`).
-- **Less is inline in the original than in ours, all through a function**: `size();` of a vector
-  a few times *at its end*. The budget counts the whole function before anything is expanded
-  (`LESS_INLINING` in `EEWorld.cpp`; four functions match with it).
+- **Less is inline in the original than in ours, all through a function**: `SPEND(3, v.size());`
+  *at its end* (docs/DECOMPILING.md). The budget counts the whole function before anything is expanded
+  (`EEWorld.cpp`; four functions match with it).
 - **`cmp; je; cmp; je; add; jmp`**, a loop that isn't turned round, was one inside an inline
   function (`FindPlace` in `EEWorld.cpp`).
 - **`lea edi, [member]` after the member was loaded**: a reference, `T *&p = mMember; delete p; p = NULL;`.

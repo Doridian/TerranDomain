@@ -5,6 +5,7 @@
 #include "EEPhysics.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <map>
@@ -79,7 +80,7 @@ U2DPoint<S32> EEAIRectangleArea::FUN_004115b4()
     std::vector<U2DPoint<S32> > tiles;
     std::vector<U2DPoint<S32> > onMap;
     U2DPoint<S32> result = EEAIArea::FUN_004115b4();
-    tiles.size(), tiles.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
+    SPEND(2, tiles.size());
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     if (map != NULL && map->FUN_004039ac(result.GetX(), result.GetY()) == NULL) {
         mTiles.BuildPointList(tiles, 1);

@@ -2,6 +2,7 @@
 #define U2DPOINT_INLINE     // its constructor is inline here
 #include "EEScenarioManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/NESynchronousCommunications.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/UResourceFile.h"
@@ -33,10 +34,6 @@
 #include <mbstring.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-// spend the inliner's budget (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 #define MAGNITUDE(number) ((number) < 0.0f ? -(number) : (number))
 
@@ -225,13 +222,12 @@ void EEScenarioManager::FUN_0059f9a8()
 
 EEScenarioManager::~EEScenarioManager()
 {
-    SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads), SPEND4(mPreloads),
-        SPEND4(mPreloads), mPreloads.size();
+    SPEND(29, mPreloads.size());
     for (U32 i = 0; i < mPreloads.size(); ++i) {
         EEPlayer *thePlayer = EEWorld::DAT_00918300.GetPlayer(mPreloads[i].mPlayer);
         EEPlayer *player = thePlayer;
         player->GetUpgrade(mPreloads[i].mUnitClass)->FUN_00628285(player);
-        mPreloads[i];
+        SPEND(1, mPreloads[i]);
     }
     DeleteAll(mTriggers);
     DeleteAll(mConditions);
@@ -313,7 +309,7 @@ void EEScenarioManager::FUN_0059ff9d()
     std::vector<EESMCondition *> before(mConditions);
     std::map<U32, U32> places;
     U32 i;
-    mConditions.size(), mConditions.size(), mConditions.size();
+    SPEND(3, mConditions.size());
 
     FIND_OBJECTS_CONDITION(i);
     std::stable_sort(mConditions.begin() + 1, mConditions.end() - (mConditions.size() - i), EESMNameOrder());
@@ -327,7 +323,7 @@ void EEScenarioManager::FUN_005a00ed()
     S32 i;
     std::map<U32, U32> places;
 
-    mEffects.size(), mEffects.size();
+    SPEND(2, mEffects.size());
     mPending.clear();
     std::stable_sort(mEffects.begin() + 1, mEffects.end(), EESMNameOrder());
     FIND_PLACES(places, before, mEffects, 1);
@@ -349,7 +345,7 @@ void EEScenarioManager::FUN_005a0213()
     places.clear();
     FIND_PLACES(places, conditionsBefore, mConditions, 1);
     FUN_005a2b0d(places);
-    SPEND4(mConditions), mConditions.size();
+    SPEND(5, mConditions.size());
 }
 
 void EEScenarioManager::FUN_005a046b()
@@ -390,7 +386,7 @@ EESMCondition *EEScenarioManager::FUN_005a05c9()
     mConditions.insert(mConditions.begin() + i, condition);
     FIND_PLACES(places, before, mConditions, 0);
     FUN_005a2b0d(places);
-    SPEND4(mConditions);
+    SPEND(4, mConditions.size());
     return condition;
 }
 
@@ -626,7 +622,7 @@ EESMCondition *EEScenarioManager::FUN_005a1144(U32 condition)
     UWideString old;
     U32 place;
     U32 i;
-    SPEND4(mConditions), SPEND4(mConditions), mConditions.size();
+    SPEND(9, mConditions.size());
 
     FIND_OBJECTS_CONDITION(place);
     old = mConditions[condition]->mName;
@@ -726,7 +722,7 @@ void EEScenarioManager::FUN_005a18d0()
     for (U32 i = 0; i < mPending.size(); i++) {
         if (!mPending[i].mIsCinematic) {
             mPending[i].mDue += (U32)length + kAfterCinematic;
-            mPending[i];
+            SPEND(1, mPending[i]);
             FUN_00573183(mPending[i].mEffect);
         } else if (!mPending[i].mIsDone) {
             FUN_00573183(mPending[i].mEffect);
@@ -857,7 +853,7 @@ void EEScenarioManager::FUN_005a1ed2()
             }
             for (i = mPending.size() - 1; i >= 0; i--) {
                 if (mPending[i].mIsDone) {
-                    mEffects[mPending[i].mEffect];
+                    SPEND(1, mEffects[mPending[i].mEffect]);
                     FUN_005a0fbd(i);
                 }
             }
@@ -925,7 +921,7 @@ S32 EEScenarioManager::FUN_005a21c8(FSFileSpec &file)
                 result = 9;
         }
     }
-    SPEND4(mEffects);
+    SPEND(4, mEffects.size());
     return result;
 }
 
@@ -1053,7 +1049,7 @@ void EEScenarioManager::FUN_005a26ac()
             }
         }
     }
-    SPEND4(players), SPEND4(players), players.size(), players.size();
+    SPEND(10, players.size());
 }
 
 void EEScenarioManager::FUN_005a2964(U32 trigger, U32 other)

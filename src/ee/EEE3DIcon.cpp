@@ -1,6 +1,7 @@
 #define GE3DPOINT_ADD_IMPORTED
 #include "EEE3DIcon.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
@@ -55,7 +56,7 @@ EEE3DIcon::~EEE3DIcon()
 
 S32 EEE3DIcon::FUN_004f8512(List *lists)
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(12, EEGraphicEffect::DAT_008d1d40.size());
     S32 result = keseOK;
 
     if (!mEffect->mField_dd)

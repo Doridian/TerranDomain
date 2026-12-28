@@ -1,5 +1,6 @@
 // The events of the main menu (EEUIEMSE*), the menu of tools (EEUIEEEE*) and the one for a single player (EEUIESPE*).
 // The original has a file for each in "UI Events\\", but not their names.
+#include "../common/Spend.h"
 #include "../lle/NEMessages.h"
 #include "../lle/TSLocks.h"
 #include "../lle/UIEditBox.h"
@@ -18,10 +19,6 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 // The forms and their controls, and the texts (our names)
 const U32 kFormGameSettings = 5;
@@ -236,7 +233,7 @@ S32 EEUIESPERandomMap::ProcessEvent(UIForm *form, UIEntity *)
         DAT_0091984c->ProcessLocalUserInput(
             new NEMClientConnectionRequest(own.mName, DAT_00913260, DAT_00919868, false), kNESlotAll);
     } else {
-        LESS_INLINING_4; LESS_INLINING_4;
+        SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
         gResource->GetString(kStringInvalidName, name);
         gUIManager->FUN_0065c6a9(name, 1, 0, NULL, true);
         EEGameOptions::DAT_0091881c.mLock->WriteUnlock();

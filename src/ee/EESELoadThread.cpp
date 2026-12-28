@@ -1,5 +1,6 @@
 #include "EESELoadThread.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/TSLocks.h"
 #include "../lle/TSScheduler.h"
@@ -90,7 +91,7 @@ void EESELoadThread::FUN_00562afb(U32 index, bool isUnloading)
     EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(0);
     EETerrainTable *terrain = EETerrainTable::FUN_004d5d21(index);
 
-    terrain->mObjects.size(), terrain->mObjects.size();
+    SPEND(2, terrain->mObjects.size());
     if (terrain != NULL && EEWorld::DAT_00918300.GetMap() != NULL) {
         if (!isUnloading) {
             gResource->GetString(kStringLoadingTerrain, format);

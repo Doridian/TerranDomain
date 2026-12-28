@@ -1,5 +1,6 @@
 #include "EECPUnitSelector.h"
 
+#include "../common/Spend.h"
 #include "../lle/UFloat.h"
 #include "EEAIContinentManager.h"
 #include "EEAIFOUnitSelectionScreener.h"
@@ -28,10 +29,6 @@
 
 #include <algorithm>
 #include <set>
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 // windows.h's max and min (our names)
 #define MOST_OF(a, b) (((a) > (b)) ? (a) : (b))
@@ -213,12 +210,7 @@ void EECPUnitSelector::FUN_00492bae(EECPUnitSelectionGroup *group, EECPUnitRequi
     S32 land = strategy->mLandCount;
     S32 i;
 
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
+    SPEND(24, group->mUnits.size());
 
     for (i = group->mAvailableUnits.size() - 1; i >= 0; i--) {
         EEUnitClass *unitClass = group->mAvailableUnits[i]->mClass;
@@ -525,13 +517,9 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
                                 if (own->mField_224 == kinds[j].first) {
                                     // the more it counters, the more often it is in there
                                     candidates.insert(candidates.end(), kinds[j].second, own->GetIndex());
-                                    SPEND4(group->mUnits);
-                                    SPEND4(group->mUnits);
-                                    SPEND4(group->mUnits);
+                                    SPEND(12, group->mUnits.size());
                                     count++;
-                                    SPEND4(group->mUnits);
-                                    SPEND4(group->mUnits);
-                                    SPEND4(group->mUnits);
+                                    SPEND(12, group->mUnits.size());
                                     break;
                                 }
                     } else {
@@ -816,9 +804,7 @@ void EECPUnitSelector::FUN_00494b46(EECPUnitSelectionGroup *group)
         missing += airCount;
         strategy->mAirCount = 0;
     }
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
+    SPEND(12, group->mUnits.size());
     if (missing != 0) {
         if (!air.empty() && strategy->mAirShare > 0.0f)
             places.push_back(kPlacesAir);
@@ -851,9 +837,7 @@ void EECPUnitSelector::FUN_00494b46(EECPUnitSelectionGroup *group)
 void EECPUnitSelector::FUN_00494d39(EECPUnitSelectionGroup *group, std::vector<U32> &air, std::vector<U32> &naval,
                                     std::vector<U32> &land)
 {
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
+    SPEND(12, group->mUnits.size());
     Classes::iterator at;
 
     for (at = group->mBuildable.begin(); at != group->mBuildable.end(); ++at)
@@ -897,7 +881,7 @@ void EECPUnitSelector::FUN_00494ebf(Classes &classes)
 
 void EECPUnitSelector::FUN_00494f0d(EECPUnitSelectionGroup *group)
 {
-    SPEND16(group->mUnits);
+    SPEND(16, group->mUnits.size());
     FUN_00495adb(group);
     FUN_00495c89(group);
     FUN_00495569(group);
@@ -1044,18 +1028,7 @@ void EECPUnitSelector::FUN_00495569(EECPUnitSelectionGroup *group)
     S32 missing;
     bool isOpen;
 
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
-    SPEND4(group->mUnits);
+    SPEND(48, group->mUnits.size());
     if (citizens > 0)
         scoring.mCitizens = citizens;
     if (group->mTask.mUnknown30 && group->mTask.mTarget != NULL && !group->mTask.mTarget->mPlayer->mUnknown467
@@ -1204,7 +1177,7 @@ void EECPUnitSelector::FUN_00495b40(EEUnitClass *unitClass, std::map<U32, S32> &
                     weights.insert(std::make_pair((*kind).first, 3));
             }
         }
-        SPEND16(classes);
+        SPEND(16, classes.size());
         if (unitClass->mField_22c != 0) {
             kind = classes.find(unitClass->mField_22c);
             if (kind != classes.end()) {
@@ -1265,8 +1238,7 @@ void EECPUnitSelector::FUN_00495dbc(Classes &classes)
     EEUnitSet *keptSet = DAT_00917570.GetSet(kSetKept);
     Classes::iterator at;
     std::vector<U32> kept;
-    kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size();
-    kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size(), kept.size();
+    SPEND(24, kept.size());
 
     for (at = classes.begin(); at != classes.end(); ++at) {
         std::vector<U32> *kind = (*at).second;
@@ -1311,7 +1283,7 @@ U32 EECPUnitSelector::FUN_00496056(S32 classType, Classes &classes)
 {
     Classes::iterator at;
     std::vector<U32> found;
-    SPEND4(found);
+    SPEND(4, found.size());
     U32 result = 0;
 
     for (at = classes.begin(); at != classes.end(); ++at)

@@ -1,5 +1,6 @@
 #include "EEWorld.h"
 
+#include "../common/Spend.h"
 #include "../lle/ESChecksum.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FSMemoryFile.h"
@@ -62,14 +63,6 @@
 #include <stdio.h>
 
 void FUN_004db772(bool);                    // lets go of the model that orbitals share
-
-// The compiler inlines less in a function the more there is to inline in it. The
-// original had more in some of them than we know of, code that does nothing in a
-// release perhaps: this makes up for it, and does nothing either.
-#define LESS_INLINING mTeams.size()
-#define LESS_INLINING_5 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
-#define LESS_INLINING_7 LESS_INLINING_5; LESS_INLINING; LESS_INLINING
-#define LESS_INLINING_28 LESS_INLINING_7; LESS_INLINING_7; LESS_INLINING_7; LESS_INLINING_7
 
 const S32 kAlliedWonder = 4;                // the wonder that lets allies have more units
 const U32 kMaxPlayers = 17;
@@ -196,9 +189,7 @@ void EEWorld::FUN_0052d075(const std::vector<U32> &players)
         }
     }
     mTeams.push_back(team);
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(3, mTeams.size());
 }
 
 void EEWorld::FUN_0052d27f(U32 player, U32 other)
@@ -226,11 +217,7 @@ void EEWorld::FUN_0052d27f(U32 player, U32 other)
     }
     mTeams.push_back(team);
     FUN_005248d4();
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(5, mTeams.size());
 }
 
 // The kind of wonder, or the end (our name).
@@ -285,9 +272,7 @@ void EEWorld::FUN_0052d3fe()
         }
     next:;
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(3, mTeams.size());
 }
 
 void EEWorld::FUN_00530d4b()
@@ -332,9 +317,7 @@ void EEWorld::FUN_00530d4b()
         }
     next:;
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(3, mTeams.size());
 }
 
 void EEWorld::FUN_0052d5d7(U32 player, U32 other, U32 isEnemy)
@@ -519,8 +502,7 @@ void EEWorld::FUN_0052da13(U32 number, U32 major, U32 minor, RTSMap *map)
             ((EEPlayer *)unit->mPlayer)->FUN_00558c93(unit->mClass->mIndex);
     }
     player->FUN_0055fd9b(major, minor);
-    LESS_INLINING_5;
-    LESS_INLINING_5;
+    SPEND(10, mTeams.size());
 }
 
 void EEWorld::FUN_0052df23()
@@ -692,7 +674,7 @@ void EEWorld::FUN_0052e329(EEGameState *state)
             }
         }
     }
-    LESS_INLINING;
+    SPEND(1, mTeams.size());
 }
 
 void EEWorld::FUN_0052e577(const GETransformation &camera, bool always)
@@ -1078,9 +1060,7 @@ void EEWorld::FUN_0052f327(EEGameState *state)
         state->mUnknown490[i]->FUN_0055fd9b(state->mMajor, state->mMinor);
         delete state->mUnknown490[i];
     }
-    LESS_INLINING_5;
-    LESS_INLINING_5;
-    LESS_INLINING_5;
+    SPEND(15, mTeams.size());
 }
 
 void EEWorld::FUN_0052f727()
@@ -1121,8 +1101,7 @@ S32 EEWorld::FUN_0052f7f6()
 // What a computer player has gathered is made up: from what the best person has.
 void EEWorld::FUN_0052f853()
 {
-    LESS_INLINING_28;
-    LESS_INLINING_28;
+    SPEND(56, mTeams.size());
 
     std::multimap<S32, U32, std::greater<S32> >::iterator at;
     std::multimap<S32, U32, std::greater<S32> > scores;
@@ -1915,11 +1894,7 @@ U32 EEWorld::FUN_00531913()
             GetPlayer(i)->FUN_0055bcea(result);
         }
     }
-    LESS_INLINING_5;
-    LESS_INLINING_5;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(13, mTeams.size());
 end:
     return result;
 }

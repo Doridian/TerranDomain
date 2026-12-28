@@ -3,6 +3,7 @@
 #include <float.h>
 
 #include "Rounding.h"
+#include "../common/Spend.h"
 #include "../lle/GETransformation.h"
 
 static inline float Square(float value) { return value * value; }
@@ -165,7 +166,7 @@ void FUN_1000b0fc(URandom &random, const RandomMapRing &ring, PointList &points)
     turn.SetElement(3, 1, 0.0f);
     turn.SetElement(3, 2, 0.0f);
     turn.SetElement(3, 3, 1.0f);
-    points.begin(), points.begin(), points.begin();     // for nothing: the inliner leaves the second Generate alone
+    SPEND(3, points.begin());  // the inliner leaves the second Generate alone
     for (PointList::iterator i = points.begin(); i != points.end(); ++i) {
         float distance = random.Generate() * (ring.outer - ring.inner) + ring.inner;
         float angle = random.Generate() * 6.2831855f;

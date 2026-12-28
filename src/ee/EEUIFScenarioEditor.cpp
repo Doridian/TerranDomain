@@ -1,5 +1,6 @@
 #include "EEUIFScenarioEditor.h"
 
+#include "../common/Spend.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/GEScreen.h"
 #include "../lle/GETextureManager.h"
@@ -60,10 +61,6 @@
 #include "EEUIMiniMap.h"
 
 #include <algorithm>
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // Yellow (our name)
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
@@ -353,13 +350,13 @@ void EEUIFScenarioEditor::FUN_0058e400()
     description.mIsTransparencyEnabled = false;
     description.mHasAlpha = false;
     description.mCreateMIPMaps = true;
-    mSelection.size(), mSelection.size();
+    SPEND(2, mSelection.size());
     GERasterizer *rasterizer = GERasterizer::GetActiveRasterizer();
     GEScreen *screen = NULL;
 
     for (U32 i = 0; i < rasterizer->GetScreenCount(); i++) {
         if (rasterizer->GetIsScreenActivated(i)) {
-            mSelection.size();
+            SPEND(1, mSelection.size());
             screen = rasterizer->GetScreen(i);
             break;
         }
@@ -663,7 +660,7 @@ void EEUIFScenarioEditor::FUN_0058f753(EEUnit *unit)
     bool isFirst = false;
     std::vector<EEUnit *>::iterator found;
     found = std::find(mSelection.begin(), mSelection.end(), unit);
-    SPEND4(mSelection);
+    SPEND(4, mSelection.size());
     if (found != mSelection.end()) {
         EEUnit *selected = *found;
         selected->mUnknown29 = false;

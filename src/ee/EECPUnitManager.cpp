@@ -33,9 +33,6 @@
 // never used
 const UString EECPUnitManager::DAT_008cf6b0("EECPUnitManager-Data");
 
-// no code, but less is inlined after it (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 EECPUnitManager::EECPUnitManager(EECPCivilizationManager *civilization)
 {
     mCivilization = civilization;

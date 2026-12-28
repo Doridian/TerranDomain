@@ -3,6 +3,7 @@
 #include <mbstring.h>
 #include <windows.h>
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/GEColor.h"
@@ -39,12 +40,6 @@ static const U32 DAT_008a55f0[kNumPlayerOptions] = { 0, 1, 4, 9, 2, 15, 5, 6, 8,
 static U32 DAT_008a5630 = (U32)-1;              // the sample of the sound of a player who is out
 
 #pragma intrinsic(memset)
-
-// VC6 inlines less the more there is in a function already. The original had something more in these, which left
-// nothing behind; a size that nobody uses does the same.
-#define FOUR_SIZES EEWorld::DAT_00918300.mTeams.size(), EEWorld::DAT_00918300.mTeams.size(), \
-    EEWorld::DAT_00918300.mTeams.size(), EEWorld::DAT_00918300.mTeams.size()
-#define SIXTEEN_SIZES FOUR_SIZES, FOUR_SIZES, FOUR_SIZES, FOUR_SIZES
 
 EEServer::EEServer(UNCHANGED UWideString &name, U32 adapter, U32 currentCT, U32 currentPhysicsTick, bool publish, bool unused)
     : NESynchronousServer(kNumPlayerOptions, 350, 60, DAT_00918ea8.FUN_0049740f().mMaxPTsPerSecond,
@@ -96,8 +91,8 @@ void EEServer::FUN_004c26ff(unsigned char slot, EEPlayerOptions &options, const 
     U32 i;
     FSFileSpec *file;
 
-    SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES;
-    SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES;
+    SPEND(100, EEWorld::DAT_00918300.mTeams.size());
+    SPEND(60, EEWorld::DAT_00918300.mTeams.size());
     LockSendCommunicationsTick();
     EEWorld::DAT_00918300.GetGameOptions().mLock->WriteLock();
     StopPing();
@@ -339,7 +334,7 @@ void EEServer::BootPlayer(unsigned char slot, bool wasBooted, bool isExiting)
     NEMClientConnectionRequestResponse *response;
     U32 i;
 
-    SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES;
+    SPEND(48, EEWorld::DAT_00918300.mTeams.size());
     if (GetGameState() == kGameStarting || (GetGameState() == kGameWaiting && !IsLoading())
         || GetGameState() == kGameClosed) {
         if (slot == kNESlotServer) {
@@ -574,7 +569,7 @@ void EEServer::HandleMessage(NEMessage *message)
 {
     EEPlayerOptions player;
     U32 numInputs = 0;
-    SIXTEEN_SIZES; SIXTEEN_SIZES; SIXTEEN_SIZES;
+    SPEND(48, EEWorld::DAT_00918300.mTeams.size());
     U32 unusedTick;
     NEMessage *input;
     S32 type = message->GetType();

@@ -2,6 +2,7 @@
 
 #include "EEE2DFire.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -91,7 +92,7 @@ S32 EEE2DFire::Slot30()
 
 S32 EEE2DFire::Slot18()
 {
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
+    SPEND(4, mPictures.size());
     mEffect->GetField_7c();
     GETransformation transformation;
     GEModel *model = mModel;
@@ -171,7 +172,8 @@ S32 EEE2DFire::Slot4c()
 
 void EEE2DFire::FUN_004d9c6a(U32 index)
 {
-    mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin();
+    SPEND(2, mPictures.size());
+    SPEND(2, mPictures.begin());
     GE3DPoint point;
     GE3DPoint location = mLocation;
     EEComplexUnit *unit = mUnit->GetComplexUnit();

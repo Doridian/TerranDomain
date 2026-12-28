@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EEUGBuildRepair.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/SESoundManager.h"
 #include "../lle/UMath.h"
@@ -31,9 +32,6 @@
 #include "UnitFunctions.h"
 
 #include <algorithm>
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const UString EEUGBuildRepair::sDataStringID("EEUGBuildRepair-Data");
 
@@ -633,7 +631,7 @@ bool EEUGBuildRepair::FUN_0060ced6()
     std::vector<EEUnit *> parts;
     bool result = true;
 
-    SPEND4(tiles);
+    SPEND(4, tiles.size());
     if (mTargetType != kFarm) {
         if (mTargetUnit->mClass->mClassType == kClassGate) {
             EEComplexUnit *part = mTargetUnit->mComplexUnit;

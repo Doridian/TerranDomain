@@ -1,5 +1,6 @@
 #include "EESEUnitControls.h"
 
+#include "../common/Spend.h"
 #include "../lle/GETexture.h"
 #include "../lle/GETextureCoordinate.h"
 #include "../lle/GETransformation.h"
@@ -18,11 +19,6 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 EEUIFSELBUnitList::EEUIFSELBUnitList(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
                                      const GE2DPoint &location, U32 width, U32 height, UIForm *form, U32 index,
@@ -46,7 +42,7 @@ void EEUIFSELBUnitList::FUN_005899bc(U32 unitClass)
     U32 count = mClasses.size();
     U32 i;
 
-    SPEND4(mClasses);
+    SPEND(4, mClasses.size());
     for (i = 0; i < count; i++)
         if (mIsBefore(unitClass, mClasses[i]))
             break;
@@ -332,7 +328,7 @@ void EEUIFSEBRotation::FUN_0058a434()
 
     EEWorld::DAT_00918300.mUnknownb18->Enter();
     U32 count = EEWorld::DAT_00918300.FUN_004dd727();
-    SPEND16(EEWorld::DAT_00918300.mUnknown9c0);
+    SPEND(16, EEWorld::DAT_00918300.mUnknown9c0.size());
     for (U32 i = 0; i < count; i++) {
         EEGhostUnit *ghost = EEWorld::DAT_00918300.GetGhost(i);
         if (EEUnitClass::DAT_009418a0[ghost->GetClass()->mIndex]->GetAngularAcceleration() > 0.0f) {

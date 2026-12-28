@@ -1,5 +1,6 @@
 #include "EESETSCondition.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEFont.h"
 #include "../lle/GEText.h"
 #include "../lle/UICheckBox.h"
@@ -28,7 +29,6 @@
 // but counts (docs/GAMECODE.md): the unused sizes below
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 #define SCENARIO EEWorld::DAT_00918300.GetScenarioManager()
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 // a place and what is as large from there (our name)
 #define PLACE(at, width) GERectangle(at, GE2DPoint((at).GetX() + (width), (at).GetY() + 20.0f))
 
@@ -198,7 +198,7 @@ void EESETSCTGame::FUN_0056f6ba(EESMCondition *condition, Class_0056e14f *contro
         condition->mTimeFrom = condition->mTimeTo;
     condition->mTestHour = controls->mChecks[2]->GetIsChecked();
     condition->mHour = controls->mSlider->GetCurrentRangeValue();
-    SCENARIO->mObjects.size();
+    SPEND(1, SCENARIO->mObjects.size());
 }
 
 void EESETSCTGame::FUN_0056f6f5(Class_0056e14f *controls)
@@ -359,7 +359,7 @@ void EESETSCTGame::FUN_0056f729(Class_0056e14f *controls)
     controls->mLabels[3]->SetText(controls->mSlider->GetCurrentRangeValue());
     controls->mLabels[3]->SetAlignment(1);
     controls->mLabels[3]->SetDisplayMode(kDisplayShown);
-    SPEND4(SCENARIO->mObjects), SPEND4(SCENARIO->mObjects), SPEND4(SCENARIO->mObjects);
+    SPEND(12, SCENARIO->mObjects.size());
 }
 
 void EESETSCTPlayerResearch::FUN_0056f6ba(EESMCondition *condition, Class_0056e14f *controls)
@@ -451,7 +451,7 @@ void EESETSCTPlayerResource::FUN_0056f6ba(EESMCondition *condition, Class_0056e1
     condition->mOtherPlayers = controls->mPlayers[1]->FUN_00586d28();
     condition->mOtherQuantity = controls->mLists[2]->GetSelection();
     condition->mWithOtherPlayers = controls->mRadios[1]->GetIsChecked();
-    SCENARIO->mObjects.size();
+    SPEND(1, SCENARIO->mObjects.size());
 }
 
 void EESETSCTPlayerResource::FUN_0056f6f5(Class_0056e14f *controls)

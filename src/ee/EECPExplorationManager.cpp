@@ -19,8 +19,6 @@
 #include <algorithm>
 #include <map>
 
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 const U32 kScoutsPause = 30000;         // ms from an update to the next
 const U32 kExplores = 290001;           // EEComplexUnit::mUnknown324
 const S32 kTechScoutShips = 2023;       // our names: dbtechtree.id, what the scouts at sea wait for,

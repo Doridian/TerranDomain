@@ -2,6 +2,7 @@
 #define GE2DPOINT_COPY_IMPORTED
 #include "EEUIFMGStatusButton.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/GEBitmap.h"
 #include "../lle/GERasterizer.h"
@@ -38,10 +39,6 @@
 #include "EEWorldTable.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 const U32 kSoundPlacing = 0x207;                // (our names)
 const U32 kSoundCannot = 0x208;
@@ -384,7 +381,7 @@ bool EEUIFMGStatusButton::GetHelpString(UWideString &text) const
             }
         }
     }
-    LESS_INLINING_4; LESS_INLINING_4; LESS_INLINING_4; LESS_INLINING_4; LESS_INLINING_4;
+    SPEND(20, EEWorld::DAT_00918300.mUnknown9c0.size());
     return true;
 }
 
@@ -569,7 +566,7 @@ void EEUIFMGStatusButton::FUN_00658176()
         gUIManager->GetUnknown12c()->GetBackgroundByID(kFormationBackground)->SetVisibility(true);
         break;
     }
-    LESS_INLINING_4; LESS_INLINING_4;
+    SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
     PLAY(kSoundPlacing);
 }
 

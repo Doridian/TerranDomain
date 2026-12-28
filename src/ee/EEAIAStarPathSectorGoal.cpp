@@ -7,6 +7,7 @@
 #include "EEUnit.h"
 #include "EEUnitClass.h"
 #include "RTSTile.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 
@@ -82,10 +83,7 @@ bool EEAIAStarPathSectorGoal::FUN_0041d4a0(S32 x, S32 y, bool isEnd)
                         result = false;
                 }
             } else {
-                // no code, but less is inlined after it (docs/DECOMPILING.md)
-                mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(),
-                    mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(),
-                    mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size(), mTiles.size();
+                SPEND(20, mTiles.size());
                 mArea = mAreas->GetArea(x, y);
                 EEAIPathArea *area = DAT_00917bc8.GetArea(mArea);
                 mContinent = area->mContinent;

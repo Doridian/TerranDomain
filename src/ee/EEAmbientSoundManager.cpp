@@ -1,5 +1,6 @@
 #include "EEAmbientSoundManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/ESCallerLog.h"
 #include "../lle/FSFile.h"
 #include "../lle/TMTimer.h"
@@ -440,7 +441,7 @@ void EEAmbientSoundManager::FUN_0051af47(float time, S32 now)
                 mSounds[kAmbientDog].SetNextTime(mSounds[kAmbientDog].GetInterval() + now);
             }
         } else {
-            mSounds.size(), mSounds.size();     // for nothing, as in FUN_0051b597
+            SPEND(2, mSounds.size());
             mSounds[kAmbientDog].SetNextTime(FUN_0051a9bd(100, mSounds[kAmbientDog].GetInterval()) + now);
         }
     }
@@ -450,7 +451,7 @@ bool EEAmbientSoundManager::FUN_0051b597(float time, S32 now, bool isSilent, flo
 {
     bool isSinging = false;
 
-    mSounds.size(), mSounds.size();         // for nothing: it decides what else the compiler puts in line
+    SPEND(2, mSounds.size());
     if (!isSilent && (mPhase == kPhaseDay || mPhase == kPhaseMorning) && (trees >= 0.11f || mAnalyzer.mTrees >= 160)) {
         EEAmbientSound *forest;
         EEAmbientSound *second;

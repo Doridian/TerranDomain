@@ -23,10 +23,8 @@
 
 #include <map>
 
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 #include "CalamityAnalyzers.inl"
+#include "../common/Spend.h"
 
 #pragma optimize("", off)
 SPLASH_SORTER(EECPASGUProphet)
@@ -368,7 +366,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00409dac()
     std::vector<EECPASTargetUnit *> targets;
     EEComplexUnit *found = NULL;
 
-    SPEND4(targets), SPEND4(targets), SPEND4(targets), SPEND4(targets), SPEND4(targets), SPEND4(targets), targets.size();
+    SPEND(25, targets.size());
     if (mProphet->mGroup->mTargetStats.mWonders > 0) {
         FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenOnlyWonders(mProphet, this, true));
         if (targets.size() > 0) {
@@ -411,7 +409,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerFire::FUN_00409dac()
     std::vector<EECPASTargetUnit *> targets;
     EEComplexUnit *found = NULL;
 
-    SPEND4(targets), targets.size();
+    SPEND(5, targets.size());
     TAKE_SPLASH_TARGET(targets, found, EECPASGUProphet, (void)0);
     if (found == NULL) {
         targets.clear();
@@ -442,7 +440,7 @@ float EECPASGUProphetCalamityAnalyzerFire::FUN_0040ac9d(float value)
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
-    SPEND4(targets), SPEND4(targets), targets.size(), targets.size();
+    SPEND(10, targets.size());
     MOST_NEIGHBOURS(targets, most)
     if (most > 0)
         result = (most * 0.75f + 1.0f) * value;
@@ -456,12 +454,12 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerPlague::FUN_00409dac()
     std::vector<EECPASTargetUnit *> targets;
     EEComplexUnit *found = NULL;
 
-    SPEND4(targets), SPEND4(targets), targets.size();
-    TAKE_SPLASH_TARGET(targets, found, EECPASGUProphet, targets.back());
+    SPEND(9, targets.size());
+    TAKE_SPLASH_TARGET(targets, found, EECPASGUProphet, SPEND(1, targets.back()));
     if (found == NULL) {
         targets.clear();
         FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenRangedUnits(mProphet, this, true));
-        SORT_AND_TAKE(targets, found, EECPASGUProphet, targets.back());
+        SORT_AND_TAKE(targets, found, EECPASGUProphet, SPEND(1, targets.back()));
     }
     return found;
 }
@@ -514,10 +512,9 @@ float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186(float value)
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
     for (S32 i = targets.size() - 1; i >= 0; i--) {
-        targets[i];
+        SPEND(1, targets[i]);
         if (mSet->FUN_0052bfa4(targets[i]->mUnit->mClass->mIndex)) {
-            targets[i];
-            targets[i];
+            SPEND(2, targets[i]);
             if (targets[i]->mUnknownc > 0) {
                 S32 more = most > targets[i]->mUnknownc ? most : targets[i]->mUnknownc;
 
@@ -537,7 +534,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerFamine::FUN_00409dac()
     std::vector<EECPASTargetUnit *> targets;
     EEComplexUnit *found = NULL;
 
-    SPEND4(targets), targets.size();
+    SPEND(5, targets.size());
     TAKE_SPLASH_TARGET(targets, found, EECPASGUProphet, (void)0);
     if (found == NULL) {
         targets.clear();
@@ -581,7 +578,7 @@ float EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b668(float value)
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
-    SPEND4(targets), SPEND4(targets), targets.size(), targets.size();
+    SPEND(10, targets.size());
     MOST_NEIGHBOURS(targets, most)
     if (most > 0)
         result = (most * 0.25f + 1.0f) * value;
@@ -609,7 +606,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerHurricane::FUN_00409dac()
     std::vector<EECPASTargetUnit *> targets;
     EEComplexUnit *found = NULL;
 
-    SPEND4(targets), targets.size();
+    SPEND(5, targets.size());
     FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenBase(mProphet, this, true));
     if (targets.size() > 0) {
         TAKE_MIDDLE_TARGET(tiles, targets, found);

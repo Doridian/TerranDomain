@@ -1,5 +1,6 @@
 #include "EEE2DExhaustTrail.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -31,8 +32,7 @@ EEE2DExhaustTrail::~EEE2DExhaustTrail()
 
 S32 EEE2DExhaustTrail::FUN_004f8512(List *lists)
 {
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
+    SPEND(12, mPictures.size());
     U32 count = mPictures.size();
     S32 result = EEEffect2D::FUN_004f8512(lists);
 
@@ -151,7 +151,7 @@ S32 EEE2DExhaustTrail::Slot4c()
 
 void EEE2DExhaustTrail::FUN_004d8a07(U32 index)
 {
-    mPictures.size(), mPictures.size(), mPictures.size();
+    SPEND(3, mPictures.size());
     float time = mPictures[index].mTime;
     U32 frame = mPictures[index].mFrame;
     U32 frameTime = mPictures[index].mGraphic->mField_84[0];

@@ -18,12 +18,9 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-#include "../common/NoItems.h"
+#include "../common/Spend.h"
 
 #include <string.h>
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const float EEMap::DAT_0082c550 = 0.40824828f;
 
@@ -200,7 +197,7 @@ FSPersistent *EEMap::CreateDefault() const
 void EEMap::FUN_00511b5b(EEPlayer *player, float x, float y, float radius, bool isOnce)
 {
     std::vector<U2DPoint<S32> > points;
-    points.size();                                  // without a use, for less inlining
+    SPEND(1, points.size());
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
     if (EEComplexUnit::DAT_008b0fa8 == true) {
         bool isShown;
@@ -514,7 +511,7 @@ void EEMap::FUN_00512928(FILE *file)
 void EEMap::FUN_005129ce(EEPlayer *player, float x, float y, float radius, bool isOnce)
 {
     std::vector<U2DPoint<S32> > points;
-    points.size();                                  // without a use, for less inlining
+    SPEND(1, points.size());
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
     if (EEComplexUnit::DAT_008b0fa8 == true) {
         bool isShown;
@@ -776,7 +773,7 @@ void EEMap::FUN_0051371f()
     GETerrainMesh &mesh = mTerrainMesh;
     U32 water = 0;
     U32 id;
-    SPEND4(kNoItems), SPEND4(kNoItems);
+    SPEND(8, kNoItems.size());
     for (U32 i = 0; i < EETerrainTable::GetCount(); i++) {
         EETerrainTable *terrain = EETerrainTable::FUN_004d5d21(i);
         GETextureSet *textures = NULL;

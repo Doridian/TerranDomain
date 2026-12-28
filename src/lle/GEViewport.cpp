@@ -1,4 +1,5 @@
 #include "GEViewport.h"
+#include "../common/Spend.h"
 
 GEVector GEViewport::sLocalLookAtVector(0.0f, 1.0f, 0.0f);
 
@@ -221,7 +222,7 @@ void GEViewport::GetFrustrumWorldPlanes(const GERectangle &rectangle, std::vecto
 
     GetFrustrumWorldPoints(rectangle, points, orthographic);
     planes.resize(6);
-    points.size();      // no code, but the compiler inlines less after it: probably an assertion's remains
+    SPEND(1, points.size());  // probably an assertion's remains
     planes[0].Define(points[4], points[2], points[0]);
     planes[1].Define(points[1], points[3], points[5]);
     planes[2].Define(points[0], points[2], points[3]);

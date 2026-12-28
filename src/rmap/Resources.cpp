@@ -5,6 +5,7 @@
 #include "Points.h"
 #include "Rounding.h"
 #include "Tiles.h"
+#include "../common/Spend.h"
 
 static std::vector<S32> gNeutralOrder;  // indices of areas
 static U32 gNeutral;                    // the next in it, goes on past its end
@@ -496,7 +497,7 @@ void FUN_1001568e(RandomMap &map, PlacedPoints &placed)
     GE2DPoint position;
     GE2DPoint point;
     GE2DPoint best;
-    placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin();
+    SPEND(10, placed.begin());
     U32 count = map.areas.size();
 
     for (U32 area = 0; area < count; area++) {

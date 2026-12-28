@@ -21,16 +21,9 @@
 #include "RTSTile.h"
 #include "UnitClassRows.h"
 #include "UnitFunctions.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
-
-// no code, but less is inlined after it (docs/DECOMPILING.md). (Our name.)
-#define TEN_SIZES(list) \
-    list.size(), list.size(), list.size(), list.size(), list.size(), \
-    list.size(), list.size(), list.size(), list.size(), list.size()
-#define EIGHTY_SIZES(list) \
-    TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list), \
-    TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list), TEN_SIZES(list)
 
 S32 DAT_00917dc8;
 
@@ -341,7 +334,7 @@ U16 EEAIContinentManager::FUN_00425db0(unsigned char kind)
 {
     U16 result = 0;
     S32 largest = -1;
-    mContinents.size(), mContinents.size(), mContinents.size(), mContinents.size();         // no code, but less is inlined after it (docs/DECOMPILING.md)
+    SPEND(4, mContinents.size());
     for (S32 i = mContinents.size() - 1; i >= 0; i--)
         if (mContinents[i] != NULL) {
             if (largest != -1) {
@@ -1123,7 +1116,7 @@ void EEAIContinentManager::FUN_004240d3(EEMap *map)
             }
         }
     }
-    TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas);
+    SPEND(30, mAreas.size());
     U16 count = machine.GetGoal().mNextArea;
     mAreas.resize(count, NULL);
     mNextAreaID = count;
@@ -1698,7 +1691,7 @@ struct SameArea {
 
 void EEAIContinentManager::FUN_00426abd(const U2DPoint<S32> &tile)
 {
-    TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas), TEN_SIZES(mAreas);
+    SPEND(80, mAreas.size());
     std::vector<TileInArea> around;
     std::vector<TileInArea> joined;
     std::vector<EEAIPathArea *> unused;
@@ -2156,7 +2149,7 @@ shore:
 
 void EEAIContinentManager::FUN_004285c6(EEUnit *unit)
 {
-    EIGHTY_SIZES(mAreas);
+    SPEND(80, mAreas.size());
     U2DPoint<S32> place = unit->GetTilePoint();
     EEMap *map = (EEMap *)EEWorld::DAT_00918300.mMap;
     RTSTile *tile = map->FUN_004039ac(place.GetX(), place.GetY());

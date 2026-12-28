@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPAttackSubGroup.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "EEAIContinent.h"
 #include "EEAIContinentManager.h"
@@ -48,9 +49,6 @@ enum {
     kLandAtFarm = 0,                            // of the enemy
     kLandAnywhere = 4                           // of its continent, unless it is water
 };
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) the farthest tile first
 struct Farther_0044d9fa {
@@ -477,7 +475,7 @@ S32 EECPASGLand::Slot1F4(S32 &air, S32 &sea, S32 &onlyAir)
 {
     S32 count = 0;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits);
+    SPEND(20, mUnits.size());
     air = 0;
     sea = 0;
     onlyAir = 0;
@@ -505,7 +503,7 @@ bool EECPASGLand::FUN_0045bd56()
     EECPAGOrder order;
     bool isDone = EECPAttackSubGroup::FUN_0045bd56();
 
-    SPEND4(mUnits), SPEND4(mUnits);
+    SPEND(8, mUnits.size());
     if (isDone && mUnits.size() > 1) {
         FUN_0045b826(areas, true);
         if (areas.size() > 1) {
@@ -744,7 +742,7 @@ bool EECPASGLand::FUN_0045c8ba(const EECPILocation &place)
     bool isSo = false;
     bool isFlown = false;
 
-    SPEND4(mUnits), mUnits.size();
+    SPEND(5, mUnits.size());
     if (mUnits.size() > 0) {
         if (there.FUN_0047c537()) {
             U16 here = FUN_0045c5f0();
@@ -1423,7 +1421,7 @@ bool EECPASGLand::FUN_00449c96()
     U2DPoint<S32> at;
     bool isClear = true;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size();
+    SPEND(18, mUnits.size());
     if (mUnknown234.GetX() == 0 && mUnknown234.GetY() == 0) {
         if (mWay.size() == 0)
             return true;
@@ -1869,7 +1867,7 @@ bool EECPASGLand::FUN_0044b30d()
     bool isLooking = true;
     S32 i;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
+    SPEND(23, mUnits.size());
     if (transport != NULL) {
         bool isNew = EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(mMeeting.mTile) == NULL || !FUN_0044a9c5(mMeeting.mTile);
 
@@ -1961,7 +1959,7 @@ bool EECPASGLand::FUN_0044b87d()
     bool isNew = false;
     bool isHurt = false;
 
-    SPEND4(mUnits), mUnits.size();
+    SPEND(5, mUnits.size());
     if (transport != NULL) {
         if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(mMeeting.mTile) == NULL)
             isNew = true;

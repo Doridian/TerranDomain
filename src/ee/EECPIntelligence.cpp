@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPIntelligence.h"
 
+#include "../common/Spend.h"
 #include "../lle/UFloat.h"
 #include "DeleteAll.h"
 #include "EEAIFOBestRegionToAttack.h"
@@ -23,8 +24,6 @@
 #include "UnitFamilies.h"
 
 #include <algorithm>
-
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 extern EEInfluenceTable *DAT_00918e20;
 
@@ -194,8 +193,7 @@ void EECPIntelligencePlayerFile::FUN_0047cbcc(EEComputerPlayer *computer, bool i
 
             if (EEWorld::DAT_00918300.mTeams[j].FUN_004413d0(number)) {
                 EEVCWonder *wonders = EEWorld::DAT_00918300.mTeams[j].mVictoryCondition;
-                SPEND4(resources);
-                SPEND4(resources);
+                SPEND(8, resources.size());
 
                 if (wonders != NULL && wonders->FUN_0052c3f9(time) != NULL) {
                     // ee's mistake: this is what is left of the time, not what has gone by (docs/BUGS.md)
@@ -405,10 +403,7 @@ void EECPIntelligencePlayerFile::FUN_0047d6d9(EEUnit *unit)
     S32 family = unitClass->mField_224;
     U32 index = unitClass->mIndex;
     ClassCount count;
-    SPEND4(mClasses);
-    SPEND4(mClasses);
-    SPEND4(mClasses);
-    SPEND4(mClasses);
+    SPEND(16, mClasses.size());
 
     for (S32 i = mClasses.size() - 1; i >= 0; i--)
         if (mClasses[i].mUnitClass == index) {

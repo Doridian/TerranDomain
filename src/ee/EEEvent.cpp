@@ -1,5 +1,6 @@
 #include "EEEvent.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/UFloat.h"
 #include "DbRowReader.h"
@@ -17,13 +18,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
-
-// The compiler inlines less in a function the more there is to inline in it. The
-// original had more in some of them than we know of: this makes up for it, and
-// does nothing.
-#define LESS_INLINING_5(items) items.size(); items.size(); items.size(); items.size(); items.size()
-#define LESS_INLINING_15(items) LESS_INLINING_5(items); LESS_INLINING_5(items); LESS_INLINING_5(items)
-#define LESS_INLINING_25(items) LESS_INLINING_15(items); LESS_INLINING_5(items); LESS_INLINING_5(items)
 
 EEEvent EEEvent::DAT_0093b1b8[kEventCount];
 DbEffectRow DAT_00919e70[kEffectCount];
@@ -254,10 +248,7 @@ S32 FUN_005ba3d6(DbEffectRow *effect, U32 number, S32 technology, EEPlayer *who)
     EEPlayer *player = who != NULL ? who : EEWorld::DAT_00918300.GetPlayer(number);
     EEUnitClass *unitClass = EEUnitClass::FUN_005e7c16(effect->object);
 
-    LESS_INLINING_5(EEWorld::DAT_00918300.mTeams);
-    LESS_INLINING_5(EEWorld::DAT_00918300.mTeams);
-    EEWorld::DAT_00918300.mTeams.size();
-    EEWorld::DAT_00918300.mTeams.size();
+    SPEND(12, EEWorld::DAT_00918300.mTeams.size());
     if (unitClass != NULL && EETechTree::FUN_005bc011(player->GetTechTree(), technology, unitClass->GetIndex(), effect->type)) {
         EEUnitClassUpgrade *upgrade = player->GetUpgrade(unitClass->GetIndex());
 
@@ -322,7 +313,7 @@ S32 FUN_005ba59d(DbEffectRow *effect, U32 number, S32 technology)
 {
     S32 result = keseOK;
     std::vector<EEUnit *> units;
-    LESS_INLINING_15(units);
+    SPEND(15, units.size());
     EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(number);
     U32 from = effect->object;
     U32 to = effect->newObject;
@@ -351,11 +342,8 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
 {
     EEPlayer *player = who != NULL ? who : EEWorld::DAT_00918300.GetPlayer(number);
     std::vector<EEUnitClass *> classes;
-    LESS_INLINING_25(classes);
-    LESS_INLINING_25(classes);
-    LESS_INLINING_25(classes);
-    LESS_INLINING_25(classes);
-    LESS_INLINING_25(classes);
+    SPEND(100, classes.size());
+    SPEND(25, classes.size());
     EEUnitClass *unitClass = NULL;
     S32 result = keseOK;
 

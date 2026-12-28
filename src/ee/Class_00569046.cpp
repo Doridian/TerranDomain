@@ -1,6 +1,7 @@
 #define UILISTBOX_COUNT_IMPORTED
 #include "Class_00569046.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FSPath.h"
 #include "../lle/GEFont.h"
@@ -31,8 +32,6 @@
 
 #include <set>
 
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
 const U32 kEpochStrings = 0x75c1;               // the names of the epochs
@@ -421,7 +420,7 @@ void Class_00569046::FUN_0056a60b(U32 player)
     UWideString text;
     U32 i;
 
-    SPEND16(epochs), SPEND16(epochs), SPEND16(epochs), SPEND16(epochs), SPEND16(epochs), SPEND4(epochs), SPEND4(epochs), SPEND4(epochs);
+    SPEND(92, epochs.size());
     mCivilization->DeleteAllEntries();
     gResource->GetString(0x32c9, string);
     mCivilization->AppendLine(string);
@@ -457,7 +456,7 @@ void Class_00569046::FUN_0056a60b(U32 player)
             mEndEpoch->SetCurrentSelection(0);
         mName->SetText(shown->mName);
         if (shown->mUnknown7ac.GetLength() > 0) {
-            SPEND16(epochs);
+            SPEND(16, epochs.size());
             for (i = 0; i < DAT_00913bd8.FUN_0056b36e(); i++) {
                 DbPremadeCivRow row = DAT_00913bd8.mCivilizations[i];
 
@@ -508,7 +507,7 @@ void Class_00569046::FUN_0056ab3f(U32 player)
     EEPlayer *shown = EEWorld::DAT_00918300.GetPlayer(player);
     bool isChanged = false;
 
-    SPEND16(DAT_00913bd8.mCivilizations), SPEND4(DAT_00913bd8.mCivilizations), SPEND4(DAT_00913bd8.mCivilizations);
+    SPEND(24, DAT_00913bd8.mCivilizations.size());
 
     for (U32 i = 0; i < 5; i++)
         shown->mResources[i + 2] = mResources[i]->GetTextAsInt(0);
@@ -528,7 +527,7 @@ void Class_00569046::FUN_0056ab3f(U32 player)
     }
     shown->FUN_0055bbed(mSharesSight->GetIsChecked(), EEWorld::DAT_00918300.mMap);
 
-    SPEND16(DAT_00913bd8.mCivilizations), SPEND16(DAT_00913bd8.mCivilizations), SPEND16(DAT_00913bd8.mCivilizations);
+    SPEND(48, DAT_00913bd8.mCivilizations.size());
     U32 selection = mCivilization->GetSelection();
 
     gResource->GetString(0x7700, none);

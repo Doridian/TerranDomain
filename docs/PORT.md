@@ -116,7 +116,7 @@ All 768 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too),
 | A number in a pointer | about 370 casts: a saved game's references are numbers until all is loaded; threads' messages carry numbers | nothing: it works on 64 bits, gcc wants `-fpermissive` or a cast more |
 | Files read into structs | the interface's six tables (`UIDbForm` and the like), two pictures' headers, the ambient sounds' table. The game's other tables have a reader for the port (`DbRowReader.h`) | works on x86-64, ARM and WebAssembly as it is: fixed widths, no pointers. The rule of the repository asks for readers all the same |
 | Text | multibyte in the system's code page (`mbs`, `_tcs`: `UWideString`) | a decision, below |
-| Lines that are there for VC6 | 2,000 `size()` calls for nothing, 400 `SPEND`s, 57 `#pragma`s | nothing: no compiler makes anything of them |
+| Lines that are there for VC6 | 430 `SPEND`s, 57 `#pragma`s | nothing: `SPEND` is empty there (`src/common/Spend.h`), and no compiler makes anything of the others |
 | `delete` for `new[]` | 9 places | works with the usual libraries; a sanitizer complains |
 | `this`, references compared with NULL | 3 | `-fno-delete-null-pointer-checks` |
 

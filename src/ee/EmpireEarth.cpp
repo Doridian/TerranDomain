@@ -5,6 +5,7 @@
 
 #include "EmpireEarth.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSArchive.h"
 #include "../lle/FSFileSpec.h"
@@ -271,10 +272,7 @@ void FUN_005346e4(U32 playerNumber, bool alliesToo)
         }
         for (S32 j = enemies.size() - 1; j >= 0; j--)
             enemies[j]->mCombatManager->FUN_0046ffb7(player);
-        // Without code: they use up what the compiler has for inline functions, as
-        // something did in the original (the vector's operator[] above)
-        DAT_00918ea8.GetScreenID();
-        DAT_00918ea8.GetScreenID();
+        SPEND(2, DAT_00918ea8.GetScreenID());
         if (alliesToo) {
             for (S32 k = friends.size() - 1; k >= 0; k--)
                 friends[k]->mCombatManager->FUN_004700e9(player);

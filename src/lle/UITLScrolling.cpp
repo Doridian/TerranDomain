@@ -4,10 +4,7 @@
 #include "TMTimer.h"
 #include "UIForm.h"
 #include "UMath.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING mScrolledLines.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
+#include "../common/Spend.h"
 
 UITLScrolling::UITLScrolling(const UWideString &text, GEFont *font, U32 id, const GERectangle &rectangle,
                              UIForm *form, U32 index, U32 borderThickness)
@@ -99,7 +96,7 @@ S32 UITLScrolling::CopyData()
 
 S32 UITLScrolling::DrawText()
 {
-    LESS_INLINING_4; LESS_INLINING;
+    SPEND(5, mScrolledLines.size());
     mDrawCount--;
 
     U32 y = mCopiedPixelStartingOffset;

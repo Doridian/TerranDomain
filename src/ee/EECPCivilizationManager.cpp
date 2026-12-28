@@ -1,5 +1,6 @@
 #include "EECPCivilizationManager.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFile.h"
 #include "../lle/UFloat.h"
@@ -35,10 +36,6 @@ const UString EECPCivilizationManager::DAT_008cf638("EECPCivilizationManager-Dat
 // How much later the next epoch is for each that it is ahead of the people,
 // or sooner if it's behind them. It's never set, so 0 (docs/BUGS.md).
 static float DAT_008d0f40;
-
-// no code, but less is inlined after it, as if something had been here that is
-// compiled out (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) the units that are on the same continent as a tile
 struct IsOnContinentOf {
@@ -162,8 +159,7 @@ bool EECPCivilizationManager::FUN_0046c777(U32 unitClass, S32 change)
             mUnitCounts[kFarm] += change;
             mUnitCounts[kUniversity] += change;
             mUnitCounts[kTemple] += change;
-            SPEND4(technology->mData->mObjects);
-            SPEND4(technology->mData->mObjects);
+            SPEND(8, technology->mData->mObjects.size());
             mUnitCounts[kHospital] += change;
             mUnitCounts[kGuardTower] += change;
             isChanged = true;
@@ -1156,14 +1152,7 @@ void EECPCivilizationManager::FUN_0046e51e()
     EETechTree *tree = mPlayer->mTechTree;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
 
-    SPEND4(citizens);
-    SPEND4(citizens);
-    SPEND4(citizens);
-    SPEND4(citizens);
-    SPEND4(citizens);
-    SPEND4(citizens);
-    SPEND4(citizens);
-    SPEND4(citizens);
+    SPEND(32, citizens.size());
     mBuild->GetStart(start);
     if (start.GetX() != kOffTheMap && start.GetY() != kOffTheMap) {
         EEAIContinent *continent = DAT_00917bc8.FUN_0041c537(start.GetX(), start.GetY());

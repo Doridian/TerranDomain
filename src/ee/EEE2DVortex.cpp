@@ -1,5 +1,6 @@
 #include "EEE2DVortex.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GERasterizer.h"
@@ -73,7 +74,9 @@ S32 EEE2DVortex::Slot30()
 S32 EEE2DVortex::Slot14()
 {
     S32 i;
-    mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.begin(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size(), mPictures.size();
+    SPEND(5, mPictures.size());
+    SPEND(5, mPictures.begin());
+    SPEND(17, mPictures.size());
     std::vector<U32> unused;
     GETransformation transformation;
     GETransformation turn;

@@ -2,6 +2,7 @@
 // players' lines in the graphs, and leaving it.
 #include "EEUIPGSLineGraph.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSFileSpec.h"
 #include "../lle/FileSystem.h"
@@ -76,8 +77,6 @@ const S32 kStringEconomy = 0x7a08;
 const S32 kStringEpoch = 0x7a09;
 const S32 kStringSociety = 0x7a0a;
 const S32 kStringMiscellaneous = 0x7a0c;
-
-#define LESS_INLINING DAT_00941368.size()
 
 const U32 kBackgroundPicture = (U32)-2;
 const U32 kBackgroundVictory = 135;
@@ -652,8 +651,7 @@ S32 EEUIEPGSEOpen::ProcessEvent(UIForm *form, UIEntity *)
         tab = kSummaryTab;
     ((UIRadioButton *)form->GetControl(tab))->Check();
     EEUISCIFormManager::FUN_005d6904()->FUN_005d6899();
-    LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING;
-    LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING;
+    SPEND(10, DAT_00941368.size());
     return keseOK;
 }
 
@@ -856,7 +854,7 @@ static void FUN_005d3d70(UIForm *form)
     lines->SetLabelYAxis(false);
     lines->SetLabelXAxis(true);
     lines->FUN_0065eff0(23);
-    LESS_INLINING;
+    SPEND(1, DAT_00941368.size());
 }
 
 // One player's row of the table with the units and buildings
@@ -1023,7 +1021,7 @@ static void FUN_005d4b02(UIForm *form, const GEColor &color, U32 player)
             FUN_005d23e7(form, bar, graph, color, player, 7, text);
         }
     }
-    text.GetLength(); text.GetLength(); text.GetLength();       // (as above)
+    SPEND(3, text.GetLength());
 }
 
 // Of the summary

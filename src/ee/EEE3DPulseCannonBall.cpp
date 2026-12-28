@@ -1,5 +1,6 @@
 #include "EEE3DPulseCannonBall.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GEMaterial.h"
 #include "../lle/GEModel.h"
@@ -30,8 +31,8 @@ UString EEE3DPulseCannonBall::DAT_008d2508("EEE3DPulseCannonBall-Data");
 EEE3DPulseCannonBall::EEE3DPulseCannonBall(EEUnit *unit, const GE3DPoint &target, EEGraphicEffect *effect, U32 kind, S32)
     : EEEffect3D(unit, effect, kind, false)
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.begin(), EEGraphicEffect::DAT_008d1d40.begin();
+    SPEND(12, EEGraphicEffect::DAT_008d1d40.size());
+    SPEND(2, EEGraphicEffect::DAT_008d1d40.begin());
     GE3DPoint start;
     GETransformation transformation;
     GETransformation unitTransformation(unit->GetComplexUnit()->mModel.GetLocation());
@@ -120,7 +121,7 @@ S32 EEE3DPulseCannonBall::Slot30()
 
 S32 EEE3DPulseCannonBall::Slot18()
 {
-    EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size(), EEGraphicEffect::DAT_008d1d40.size();
+    SPEND(12, EEGraphicEffect::DAT_008d1d40.size());
     GETransformation transformation = mTransformation;
     GETransformation otherTransformation = transformation;
     U32 screen = DAT_00919428;

@@ -1,5 +1,6 @@
 #include "EEUIFMGMainGroup.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/UIBackground.h"
 #include "../lle/UIButton.h"
@@ -24,10 +25,6 @@
 #include "EEUserInterface.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
-#define LESS_INLINING_4 LESS_INLINING; LESS_INLINING; LESS_INLINING; LESS_INLINING
 
 // The form's controls (our names)
 const U32 kAttributeLabels = 32;                // nine
@@ -306,7 +303,7 @@ void EEUIFMGMainGroup::FUN_00651a19(EEUnit *unit)
             }
         }
     }
-    LESS_INLINING_4; LESS_INLINING_4;
+    SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
 }
 
 void EEUIFMGMainGroup::FUN_006522c6(EEUnit *unit)
@@ -343,7 +340,7 @@ void EEUIFMGMainGroup::FUN_006522c6(EEUnit *unit)
             }
         }
     }
-    LESS_INLINING_4; LESS_INLINING_4;
+    SPEND(8, EEWorld::DAT_00918300.mUnknown9c0.size());
 }
 
 void EEUIFMGMainGroup::FUN_0065241c(EEUnit *unit)
@@ -393,7 +390,7 @@ void EEUIFMGMainGroup::FUN_0065241c(EEUnit *unit)
                                 complexUnit->GetPlayer()->FUN_00642e3d(complexUnit->GetClass()->GetIndex()));
     }
     mUnknown8->FUN_00655e96(unit);
-    LESS_INLINING_4;
+    SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
 }
 
 bool EEUIFMGMainGroup::Slot14()

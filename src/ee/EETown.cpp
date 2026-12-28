@@ -1,5 +1,6 @@
 // EETown: a town of a player. Its file's name isn't known.
 #include "EETown.h"
+#include "../common/Spend.h"
 #include "../lle/UMath.h"
 #include "EEAIContinentManager.h"
 #include "EEComplexUnit.h"
@@ -13,11 +14,6 @@
 #include "EEWorld.h"
 #include "RTSTile.h"
 #include "UnitClassRows.h"
-
-// no code, but less is inlined before it (docs/DECOMPILING.md)
-#define LESS_INLINING_2 mTiles.Size(), mTiles.Size()
-#define LESS_INLINING_4 LESS_INLINING_2, LESS_INLINING_2
-#define LESS_INLINING_6 LESS_INLINING_4, LESS_INLINING_2
 
 const S32 kNearWater = 100;                     // squared, in tiles
 
@@ -89,7 +85,7 @@ bool EETown::FUN_004a6817(EEUnit *unit)
             mUnknown80++;
         mUnknown78 += worth;
     }
-    LESS_INLINING_4;
+    SPEND(4, mTiles.Size());
     return result;
 }
 bool EETown::FUN_004a69e3(const U2DPoint<S32> &tile)
@@ -124,7 +120,7 @@ bool EETown::FUN_004a69e3(const U2DPoint<S32> &tile)
         if (!EEWorld::DAT_00918300.mUnknownb98)
             FUN_004a6bca();
     }
-    LESS_INLINING_6;
+    SPEND(6, mTiles.Size());
     return true;
 }
 void EETown::FUN_004a6ace(EETown *other)
@@ -175,7 +171,7 @@ bool EETown::FUN_004a6bca()
                 mIsNearWater = its.DistanceToSquared(water) <= kNearWater;
         }
     }
-    continents.size(); continents.size();
+    SPEND(2, continents.size());
     return mIsNearWater;
 }
 
@@ -195,7 +191,7 @@ void EETown::FUN_004a6cb4()
                 }
             }
     }
-    LESS_INLINING_6;
+    SPEND(6, mTiles.Size());
 }
 U2DPoint<S32> EETown::FUN_004115b4()
 {
@@ -327,7 +323,7 @@ bool EETown::FUN_004a7111(const U2DPoint<S32> &tile)
             mHull.SetPoints(tiles, false);
             if (!EEWorld::DAT_00918300.mUnknownb98 && !EEWorld::DAT_00918300.mUnknownb99)
                 FUN_004a6bca();
-            mHull.GetPointCount();
+            SPEND(1, mHull.GetPointCount());
         } else {
             mHull.Clear();
         }
@@ -341,7 +337,7 @@ bool EETown::FUN_004a7111(const U2DPoint<S32> &tile)
             }
         }
     }
-    LESS_INLINING_2;
+    SPEND(2, mTiles.Size());
     return result;
 }
 bool EETown::FUN_004a7295(EEUnit *unit)

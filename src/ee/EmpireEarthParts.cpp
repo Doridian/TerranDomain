@@ -9,6 +9,7 @@
 
 #include "EmpireEarth.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSArchive.h"
 #include "../lle/FSFileSpec.h"
@@ -109,15 +110,6 @@
 #define VERIFY(line, condition) \
     if (!(condition)) \
         ESVerify("C:\\sssi development\\Empire Earth\\Empire Earth\\Empire Earth.cpp", line, #condition)
-
-// The inliner's budget counts these, and they make no code: the original has less
-// inline than ours without them
-#define LESS_INLINING_5 \
-    DAT_00918ea8.GetScreenID(); \
-    DAT_00918ea8.GetScreenID(); \
-    DAT_00918ea8.GetScreenID(); \
-    DAT_00918ea8.GetScreenID(); \
-    DAT_00918ea8.GetScreenID()
 
 // what the libraries and the drivers may have left the FPU in
 #define RESET_FPU() \
@@ -781,7 +773,7 @@ void FUN_00538867()
     }
     DAT_00919794->Clear(GEColor(0.0f, 0.0f, 0.0f), screen, DAT_00918ea8.mValues.mScreenID);
     DAT_00919794->ShowScene(DAT_00918ea8.mValues.mScreenID);
-    LESS_INLINING_5;
+    SPEND(5, DAT_00918ea8.GetScreenID());
     FUN_0053529d(1024, 768, false);
     gISMouse->Suspend();
     gISKeyboard->Suspend();
@@ -1021,8 +1013,7 @@ static bool FUN_005392e9()
     theResult = GEInitialize(directory, DAT_0091985c);
     VERIFY(3393, theResult == keseOK);
     FUN_0053bd15();
-    LESS_INLINING_5;
-    LESS_INLINING_5;
+    SPEND(10, DAT_00918ea8.GetScreenID());
     U32 i;
     UString &name = DAT_00918ea8.mValues.mRasterizerName;
     for (i = 0; i < GERasterizer::GetRasterizerCount(); i++) {
@@ -1036,8 +1027,7 @@ static bool FUN_005392e9()
         DAT_00919794 = GERasterizer::GetRasterizer(0);
         name = DAT_00919794->GetName();
     }
-    LESS_INLINING_5;
-    LESS_INLINING_5;
+    SPEND(10, DAT_00918ea8.GetScreenID());
     theResult = DAT_00919794->Activate();
     VERIFY(3426, theResult == keseOK);
     if (DAT_00918ea8.GetScreenID() >= DAT_00919794->GetScreenCount())
@@ -1051,8 +1041,7 @@ static bool FUN_005392e9()
         DAT_00918ea8.mValues.mTextureBitDepth = 16;
     else if (DAT_00918ea8.GetTextureBitDepth() == 32 && !DAT_00919794->GetScreen(DAT_00918ea8.mValues.mScreenID)->Get32BitTextureSupport())
         DAT_00918ea8.mValues.mTextureBitDepth = 16;
-    LESS_INLINING_5;
-    LESS_INLINING_5;
+    SPEND(10, DAT_00918ea8.GetScreenID());
     U32 mode = 0;
     GEScreen *screen = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID());
     for (; mode < screen->GetModeCount(); mode++) {
@@ -1092,8 +1081,7 @@ static bool FUN_005392e9()
     VERIFY(3547, theResult == keseOK);
     theResult = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->Capture(DAT_009197a4, DAT_00918ea8.GetIsFullScreen());
     VERIFY(3551, theResult == keseOK);
-    LESS_INLINING_5;
-    LESS_INLINING_5;
+    SPEND(10, DAT_00918ea8.GetScreenID());
     DAT_009139e0 = DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID())->GetCurrentModeIndex();
     return true;
 }

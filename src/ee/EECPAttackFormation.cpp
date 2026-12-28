@@ -26,10 +26,6 @@ const float kLeastSpeed = 1.0f;                 // of a rider
 const float kSmall = 0.6f;                      // units
 static const float kLeastSize = 0.5f;
 
-// Calls that leave no code, but take from what the compiler still inlines: so much of the original's isn't
-// inline (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 // What shoots farthest first, and of these what has fewer hit points

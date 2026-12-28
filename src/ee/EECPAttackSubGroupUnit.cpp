@@ -1,5 +1,6 @@
 #define U2DPOINT_INLINE
 #include "EECPAttackSubGroupUnit.h"
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "DbAIUnitTargeting.h"
 #include "DbFamily.h"
@@ -28,9 +29,6 @@
 #include "UnitFunctions.h"
 #include <map>
 #include <set>
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our names) from its mUpgrade, the square of how far a unit is thought to shoot by its row of the table
 const float kFarForPlane = 256.0f;
@@ -389,7 +387,8 @@ EECPASTargetUnit *EECPAttackSubGroupUnit::FUN_004620df(bool isAny, U2DPoint<S32>
 {
     typedef std::multimap<float, EECPASTargetUnit *, std::greater<float> > Best;
 
-    SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), mUnknown14.size(), mUnknown14.size(), mUnknown14.size();
+    SPEND(100, mUnknown14.size());
+    SPEND(3, mUnknown14.size());
     Best best;
     std::set<U16> tried;
     U2DPoint<S32> at;
@@ -579,7 +578,7 @@ bool EECPAttackSubGroupUnit::FUN_0046286f()
     U2DPoint<S32> from;
     EECPASTargetUnit *target = FUN_004620df(false, from);
 
-    SPEND4(mUnknown14), SPEND4(mUnknown14), SPEND4(mUnknown14), mUnknown14.size(), mUnknown14.size(), mUnknown14.size();
+    SPEND(15, mUnknown14.size());
     if (target != NULL && mUnit->mClass->FUN_00622017(kStateInitialAttackState) != NULL) {
         bool isNew = mTarget != target->mUnit;
 

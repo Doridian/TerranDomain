@@ -27,13 +27,10 @@
 #include "UnitFunctions.h"
 #include "EEWorld.h"
 #include "EEWorldTable.h"
-#include "../common/NoItems.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <float.h>
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 const U32 kUnitClass42 = 0x42;              // moves without a speed of its own
 const U32 kUnitClass5a = 0x5a;
@@ -532,7 +529,7 @@ void EEActiveGroup::FUN_005db641()
 
 void EEActiveGroup::FUN_005dce49()
 {
-    SPEND4(kNoItems);
+    SPEND(4, kNoItems.size());
     mUnknownb0 = DAT_00917bb0.GetField_0(49);
     mSpeed.mAverage = 0.0f;
     mSpeed.mHighest = 0.0f;

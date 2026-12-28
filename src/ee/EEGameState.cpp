@@ -1,4 +1,5 @@
 #include "EEGameState.h"
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSArchive.h"
 #include "../lle/FSFileSpec.h"
@@ -92,12 +93,6 @@ void EEGameState::FUN_005258aa()
     ESChecksum checksum(false);
     mChecksum = checksum;
 }
-
-// Without code: they lower what the compiler puts inline before them to what it is in
-// the original, which had some seventy more getters or the like somewhere below
-#define LESS_INLINE_4 mPlayers.size(), mPlayers.size(), mPlayers.size(), mPlayers.size()
-#define LESS_INLINE_16 LESS_INLINE_4, LESS_INLINE_4, LESS_INLINE_4, LESS_INLINE_4
-#define LESS_INLINE_64 LESS_INLINE_16, LESS_INLINE_16, LESS_INLINE_16, LESS_INLINE_16
 
 bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
 {
@@ -406,8 +401,7 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
             ESVerify("C:\\sssi development\\Empire Earth\\Empire Earth\\EEGameState.cpp", 727,
                      "::gResource->GetString(keeCouldntOpenFile, outErrorMessage) == keseOK");
     }
-    LESS_INLINE_64;
-    LESS_INLINE_4;
+    SPEND(68, mPlayers.size());
     delete file;
     return isMade;
 }

@@ -2,6 +2,7 @@
 #define U2DPOINT_INLINE
 #include "EESEUnit.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEBitmap.h"
 #include "../lle/GEFont.h"
 #include "../lle/GESurface.h"
@@ -46,11 +47,6 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "UnitFunctions.h"
-
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
 #define TEXT_COLOR GEColor(254.0f / 255.0f, 247.0f / 255.0f, 32.0f / 255.0f)
 
@@ -624,7 +620,7 @@ void EESEUnit::FUN_0058c1df()
     EEUIFScenarioEditor *editor = (EEUIFScenarioEditor *)mCargoList->GetForm();
     U32 selected;
 
-    SPEND4(editor->mSelection), SPEND4(editor->mSelection);
+    SPEND(8, editor->mSelection.size());
     if (mCargoList->GetCurrentSelection(selected) != 0)
         selected = 0;
     mCargoList->RemoveAll();

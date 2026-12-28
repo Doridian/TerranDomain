@@ -86,15 +86,12 @@
 #include "Passable.h"
 #include "RTSTile.h"
 #include "UnitFunctions.h"
-#include "../common/NoItems.h"
+#include "../common/Spend.h"
 
 #include <algorithm>
 #include <float.h>
 #include <stdlib.h>
 #include <string.h>
-
-// inline calls whose results nobody uses: each brings the limit nearer from which on the compiler calls
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 #define VERIFY_AT(line, condition) \
     if (!(condition)) \
@@ -795,7 +792,7 @@ void EEUnitClass::FUN_0061de61(EEComplexUnit *unit, EEUnit *target)
     EEComplexUnit *other = NULL;
     EEGraphicEffect *value = NULL;
 
-    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems);
+    SPEND(24, kNoItems.size());
     if (target != NULL)
         other = target->mComplexUnit;
     if (unit->mClass->mIndex == 367 && other != NULL && other->FUN_005ec289(3, value)) {
@@ -991,8 +988,7 @@ void EEUnitClass::FUN_0061e60c(EEUnit *, Passable_0061e60c &passable)
 {
     EEUnitSet *set = DAT_00917570.GetSet(98);
 
-    SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), SPEND4(kNoItems), kNoItems.size(),
-        kNoItems.size();
+    SPEND(22, kNoItems.size());
     memset(passable.mIsPassable, false, sizeof passable.mIsPassable);
     if (!(mTerrain & kUnitInAir)) {
         passable.mIsPassable[1] = mCanEnter[0];
@@ -2845,7 +2841,7 @@ void EEUnitClass::FUN_00623450(EEComplexUnit *unit)
     EEUnitGoal *goal;
     EEComplexUnit *attacker = unit->mUnknown1dc;
 
-    SPEND4(units), SPEND4(units), SPEND4(units), SPEND4(units), units.size(), units.size();
+    SPEND(18, units.size());
 
     if (FUN_00631b64(attacker, unit->GetPlayer(), true) || unit->mUpgrade->GetSpeed() == 0.0f)
         goal = new EEUGAttackUnit(unit, attacker, false);

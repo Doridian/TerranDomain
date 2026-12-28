@@ -19,6 +19,7 @@
 #include "EEWorld.h"
 #include "UnitAIWords.h"
 #include "UnitFunctions.h"
+#include "../common/Spend.h"
 
 #include <map>
 
@@ -34,9 +35,6 @@ static S32 FUN_0040d26d(std::vector<EECPASGUProphetCalamityAnalyzerBase *> &anal
     analyzers.clear();
     return count;
 }
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 
 EECPASGUProphet::EECPASGUProphet(EEComplexUnit *unit, EECPAttackSubGroup *group)
@@ -151,7 +149,7 @@ bool EECPASGUProphet::FUN_0046286f()
         for (S32 i = mAnalyzers.size() - 1; i >= 0; i--)
             if (mAnalyzers[i]->FUN_00409d66() && mAnalyzers[i]->Slot18()) {
                 mAnalyzers[i]->Slot14();
-                SPEND4(mAnalyzers), mAnalyzers.size();
+                SPEND(5, mAnalyzers.size());
                 if (mAnalyzers[i]->mValue > 0.0f)
                     best.insert(std::make_pair(mAnalyzers[i]->GetValue(), mAnalyzers[i]));
             }
@@ -344,7 +342,7 @@ bool EECPASGUProphet::Slot74()
     bool isArmed = mUnit->mUpgrade->mAttack != 0.0f;
     S32 i;
 
-    SPEND4(mAnalyzers), SPEND4(mAnalyzers), SPEND4(mAnalyzers), SPEND4(mAnalyzers), SPEND4(mAnalyzers), SPEND4(mAnalyzers), SPEND4(mAnalyzers), SPEND4(mAnalyzers), SPEND4(mAnalyzers), mAnalyzers.size(), mAnalyzers.size(), mAnalyzers.size();
+    SPEND(39, mAnalyzers.size());
     for (i = mAnalyzers.size() - 1; i >= 0; i--) {
         if (isSo != true)
             break;

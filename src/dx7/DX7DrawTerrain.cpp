@@ -6,6 +6,7 @@
 #include "DX7Inlining.h"
 #include "Direct3D7.h"
 
+#include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/GEVector.h"
@@ -692,10 +693,7 @@ S32 DX7Rasterizer::DrawTerrainMaterial(GEViewport *, std::vector<GETerrainMesh::
 
 S32 DX7Rasterizer::DrawWater(GETerrainMesh &mesh, U32 screen, bool orthographic)
 {
-    // for what the original has inline after it (docs/DECOMPILING.md)
-    mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(),
-        mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size(),
-        mDevices.size(), mDevices.size();
+    SPEND(14, mDevices.size());
     D3DMATRIX matrix;
     GETransformation transform;
     S32 result = keseOK;

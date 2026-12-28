@@ -4,6 +4,7 @@
 #ifndef EE_UNITSINAREA_H
 #define EE_UNITSINAREA_H
 
+#include "../common/Spend.h"
 #include "../common/Types.h"
 #include "../lle/U2DRectangle.h"
 #include "EEComplexUnit.h"
@@ -40,9 +41,7 @@ S32 FUN_00488b73(const U2DRectangle<S32> &area, std::vector<EEComplexUnit *> &un
     U2DRectangle<S32> regions = EEWorld::DAT_00918300.GetMap()->mUnitRegions->FUN_00411b87(area);
     RTSRegionTable<EEComplexUnit *> *table = EEWorld::DAT_00918300.GetMap()->mUnitRegions;
 
-    // no code, but less is inlined after it (docs/DECOMPILING.md)
-    units.size(), units.size(), units.size(), units.size();
-    units.size(), units.size(), units.size(), units.size();
+    SPEND(8, units.size());
 
     S32 lastX = regions.GetBottomRight().GetX();
     S32 lastY = regions.GetBottomRight().GetY();

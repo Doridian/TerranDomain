@@ -18,12 +18,6 @@
 #include "RTSTile.h"
 #include "UnitFunctions.h"
 
-// The compiler inlines so much in a function, and no more: the original has something that is gone
-// but counts (docs/GAMECODE.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-#define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
-#define SPEND96(items) SPEND16(items), SPEND16(items), SPEND16(items), SPEND16(items), SPEND16(items), SPEND16(items)
-
 const U32 kUnitUnknown359 = 359;        // is made off the map and moved there (these are our names)
 const U32 kUnitUnknown698 = 698;        // with kUnitUnknown52: of these none is placed if one can't be
 const U32 kUnitUnknown52 = 52;

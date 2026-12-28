@@ -1,5 +1,6 @@
 #include "EESETSCondition.h"
 
+#include "../common/Spend.h"
 #include "../lle/GEText.h"
 #include "../lle/UICheckBox.h"
 #include "../lle/UIComboBox.h"
@@ -158,7 +159,7 @@ void EESETSCondition::FUN_0056d919()
         condition->mKind = mKind;
     }
 
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(2, SCENARIO->mObjects.size());
 }
 
 void EESETSCondition::FUN_0056da2f(std::vector<UWideString> &names)
@@ -197,7 +198,7 @@ void EESETSCondition::FUN_0056da64()
             FUN_0056f1b0();
         }
     }
-    SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size(), SCENARIO->mObjects.size();
+    SPEND(4, SCENARIO->mObjects.size());
 }
 
 void EESETSCondition::FUN_0056dbe0()
@@ -256,7 +257,7 @@ void EESETSCondition::FUN_0056f1b0()
             gUIManager->GetScenarioEditor()->FUN_005604ba()->mName->SetText(name);
         }
     }
-    SCENARIO->mObjects.size();
+    SPEND(1, SCENARIO->mObjects.size());
 }
 
 void EESETSCondition::FUN_0056dc8d()

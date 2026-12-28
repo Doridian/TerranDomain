@@ -39,10 +39,6 @@ const UString EECPResourceCenter::DAT_008cf680("EECPResourceCenter-Data");
 
 const S32 kLeastRadius = 5;             // of tiles, around the middle of an area, that are looked at
 
-// no code, but less is inlined after it, as if something had been here that is
-// compiled out (docs/DECOMPILING.md)
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
-
 // The kinds of area effect that these buildings have (our names)
 enum { kEffectHospital = 1, kEffectTemple = 3, kEffectUniversity = 4, kEffectHouses = 5 };
 

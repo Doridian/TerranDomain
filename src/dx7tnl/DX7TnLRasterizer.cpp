@@ -2,6 +2,7 @@
 // has to be able to do.
 #include "DX7TnLRasterizer.h"
 
+#include "../common/Spend.h"
 #include "../dx7/DX7Inlining.h"
 #include "../dx7/DX7Screen.h"
 #include "../dx7/DX7Surface.h"
@@ -41,7 +42,7 @@ DX7TnLRasterizer::~DX7TnLRasterizer()
 S32 DX7TnLRasterizer::ActivateTheScreen(U32 screen, GESurface *, GESurface *secondary, GETextureManager *, GEWindow *)
 {
     S32 result;
-    mDevices.size(), mDevices.size(), mDevices.size(), mDevices.size();
+    SPEND(4, mDevices.size());
     DX7Surface *surface = dynamic_cast<DX7Surface *>(secondary);
     IDirect3D7 *direct3D = NULL;
     IDirect3DDevice7 *device = NULL;

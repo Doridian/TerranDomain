@@ -3,6 +3,7 @@
 #ifndef EE_EEAMBIENTSOUNDMANAGER_H
 #define EE_EEAMBIENTSOUNDMANAGER_H
 
+#include "../common/Spend.h"
 #include "../common/StaticAssert.h"
 #include "../common/Types.h"
 #include "../lle/SESMInstanceNode.h"
@@ -202,7 +203,9 @@ public:
                 phase = kPhaseMorning;
         }
         if (phase != mPhase) {
-            time, now, time, now, time, now, mPhase, mPhase, mPhase;    // for nothing but its length: the compiler doesn't put it in line
+            SPEND(3, time);  // the compiler does not put it in line, as it is longer
+            SPEND(3, now);
+            SPEND(3, mPhase);
             FUN_0051a6bf(time, now);
         }
     }

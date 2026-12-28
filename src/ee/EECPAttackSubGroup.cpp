@@ -1,6 +1,7 @@
 #define U2DPOINT_INLINE
 #include "EECPAttackSubGroup.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "DbFamily.h"
 #include "DeleteAll.h"
@@ -56,9 +57,6 @@ const float kAircraftMost = 1.0f;
 const float kFast = 13.0f;                      // a unit with that speed has come to a stop with more waypoints left
 const float kLeastPart = 0.01f;
 const float kHalfTile = 0.5f;
-
-// calls that take from what the compiler inlines in the rest of a function
-#define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 
 // (our name) a unit, or what it's in
 inline EEComplexUnit *GetOutermost(EEComplexUnit *unit) { return unit->mUnknown1d8 != NULL ? unit->mUnknown1d8 : unit; }
@@ -153,7 +151,7 @@ void EECPAttackSubGroup::FUN_0045973a(EEComplexUnit *unit)
     U2DPoint<S32> there;
     EECPAttackSubGroupUnit *made = NULL;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits);
+    SPEND(16, mUnits.size());
     for (S32 i = mUnits.size() - 1; i >= 0; i--)
         if (mUnits[i]->mUnit == unit) {
             FUN_0045d7bb();
@@ -451,7 +449,7 @@ void EECPAttackSubGroup::FUN_0045a2a7()
 
 float EECPAttackSubGroup::FUN_0045a2da()
 {
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size();
+    SPEND(14, mUnits.size());
     EEUnitSet *antiAir = DAT_00917570.FUN_0040dd73(kSetAntiAir);
     EEUnitSet *antiAirToo = DAT_00917570.FUN_0040dd73(kSetAntiAirToo);
     EEUnitSet *antiAirForAll = DAT_00917570.FUN_0040dd73(kSetAntiAirForAll);
@@ -595,7 +593,7 @@ void EECPAttackSubGroup::FUN_0045aa2f()
 {
     U32 i;
 
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
+    SPEND(9, mUnits.size());
     mUnknown1e1 = true;
     std::sort(mUnits.begin(), mUnits.end(), SubGroupUnitFirst());
     if (mUnits.size() > 0) {
@@ -739,7 +737,7 @@ void EECPAttackSubGroup::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<
 
 float EECPAttackSubGroup::FUN_0045b064()
 {
-    SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size(), mUnits.size();
+    SPEND(11, mUnits.size());
     EEUnitSet *antiAir = DAT_00917570.FUN_0040dd73(kSetAntiAir);
     float part = 1.0f;
     float count = 0.0f;
@@ -885,11 +883,7 @@ void EECPAttackSubGroup::FUN_0045b4fb()
     for (S32 j = units.size() - 1; j >= 0; j--) {
         if (mGroup->mContinent != 0 && !units[j]->mClass->FUN_00404b37()) {
             mPlayer->mCombatManager->mAttackCommander->FUN_00450e07(units[j]);
-            // it did something with each here that is nothing now
-            units[j];
-            units[j];
-            units[j];
-            units[j];
+            SPEND(4, units[j]);
         } else
             personnel->FUN_00483a4d(units[j]);
         units[j]->FUN_004fcad3();
@@ -1221,7 +1215,7 @@ U16 EECPAttackSubGroup::FUN_0045c5f0()
     std::map<U16, S32>::iterator at;
     U16 most = 0;
 
-    mUnits.size();
+    SPEND(1, mUnits.size());
     for (i = mUnits.size() - 1; i >= 0; i--) {
         U16 continent = DAT_00917bc8.FUN_004262b5(GetOutermost(mUnits[i]->mUnit));
 
@@ -1434,7 +1428,7 @@ bool EECPAttackSubGroup::FUN_0045ccc3()
     S32 split = kSplitNot;
     EECPAGOrder order;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
+    SPEND(13, mUnits.size());
     if (mSplitCount == 0 && mUnits.size() > 2 && mSplit != kSplitNever && mGroup->mContinent == 0) {
         units.reserve(mUnits.size());
         for (S32 i = mUnits.size() - 1; i >= 0; i--)
@@ -1620,7 +1614,7 @@ bool EECPAttackSubGroup::FUN_0045d45c()
 {
     bool isAny = false;
 
-    mUnits.size();
+    SPEND(1, mUnits.size());
     for (S32 i = mTargets.size() - 1; i >= 0; i--) {
         EECPASTargetUnit *target = GetTarget(i);
 
@@ -1923,7 +1917,7 @@ void EECPAttackSubGroup::FUN_0045e148()
     U32 count3 = 0;
     U32 count4 = 0;
 
-    mUnits.size(), mUnits.size();
+    SPEND(2, mUnits.size());
     mUnknown20.clear();
     for (S32 i = mUnits.size() - 1; i >= 0; i--) {
         passable.Clear();
@@ -2221,7 +2215,7 @@ void EECPAttackSubGroup::FUN_0045eba5()
 {
     EECPPersonnel *personnel = mGroup->mCommander->mPersonnel;
 
-    mUnits.size();
+    SPEND(1, mUnits.size());
     for (S32 i = mUnits.size() - 1; i >= 0; i--) {
         if (GetUnit(i)->mUnit != NULL) {
             FUN_0045a012(mUnits[i]);
@@ -2237,8 +2231,7 @@ void EECPAttackSubGroup::FUN_0045ec4e(U32 time)
 {
     EECPILocation place;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size(), mUnits.size();
+    SPEND(39, mUnits.size());
     mNextFollow = gPhysicsThread->FUN_005531c2(15000, 70000) + time;
     place = mTask.mLocation;
     if (mTask.mTarget != NULL) {
@@ -2421,7 +2414,7 @@ bool EECPAttackSubGroup::FUN_0045f234(U32 time)
     U2DRectangle<S32> area;
     U2DPoint<S32> here;
 
-    mUnits.size(), mUnits.size();
+    SPEND(2, mUnits.size());
     goesOn = EEWorld::DAT_00918300.GetInfluence()->FUN_004446ef(mTask.GetPlayerNumber(), mTask.mLocation.mTile) != 0;
     if (!goesOn) {
         EECPIntelligencePlayerFile *file = FUN_0044e55f();
@@ -2478,7 +2471,7 @@ bool EECPAttackSubGroup::FUN_0045f4f5(U32 time)
     U2DRectangle<S32> area;
     bool goesOn = true;
 
-    SPEND4(mUnits), SPEND4(mUnits), SPEND4(mUnits), mUnits.size();
+    SPEND(13, mUnits.size());
     if (mTask.mLocation.mArea != 0)
         goesOn = DAT_00917bc8.FUN_004111f6(mTask.mLocation.mArea) != NULL;
     if (goesOn && FUN_0045c821(mTask.mLocation) && mNextGuard < time)

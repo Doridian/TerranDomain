@@ -128,8 +128,8 @@ differs from VC6's library, as the code shows it:
   `begin()[i]` match written plainly. So change `vector` only with these copies as the witness, and match all modules.
   `deque` and `map` have no such copies; how `vector` does it is the best guess for them.
 - **A helper that the original calls and ours has inline** can often be made a call: calls of small inline functions
-  whose results nobody uses (`begin(), begin();`) make no code but spend the inliner's budget. How many is found by
-  trying; a comment beside them says what for.
+  whose results nobody uses make no code but spend the inliner's budget: `SPEND(9, units.size());`
+  (`src/common/Spend.h`), which is nothing at all for the port. How many is found by trying.
 - **What a class exports shows in its instances**: `lle`'s have `LLE_EXPORTS_NOTHING`, as VC6 makes another deleting
   destructor (`??_E`, for arrays too) of exported classes with virtual ones.
 - **These bodies tell container types apart** that look alike at the caller: `setg` in a multimap's insert is
@@ -588,9 +588,8 @@ Written like that, `DistanceTo` (`lle:10001bd4`, `10001d73`) and the length in
 `GETransformation::Normalize` (`lle:10046d43`) match. `GEVector::GetMagnitude`
 and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
 
-- **A call of `operator+` in `v[i]`** where ours is inline: the budget again. `v.size(), v.size(), ...;`
-  before the loop (a comma expression, about fifteen times in `EECCHurricane::Slot38`; ten did
-  nothing). `v.begin()[i]` calls `begin()` where `v[i]` calls `operator+`.
+- **A call of `operator+` in `v[i]`** where ours is inline: the budget again. `SPEND(15, v.size());`
+  before the loop (fifteen in `EECCHurricane::Slot38`; ten did nothing). `v.begin()[i]` calls `begin()` where `v[i]` calls `operator+`.
   Try it written plainly first, `v[i]`, `front()` and `empty()`: most that had these needed them because our `vector`
   was wrong. Only how many there are counts, not where in the function: put them at its top and try the numbers. 0 to
   60 were needed in `EERandomMap`. The more a function has inline, the more its shape depends on them, so first the number,
@@ -627,8 +626,8 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   Usually one or two of them are enough. So before calling a difference the compiler's whim, try them.
 - **Variables used again**: four pixels read into the variables of two (`dx7:1000e6c0`) was the difference between
   43 % and 99 %, and between a sum that is rounded to a float over the next calls and one that isn't.
-- **Unused calls** spend the inliner's budget (above) in functions without a container, too: `SPEND4(kNoItems)` of
-  `src/common/NoItems.h`. A call of an empty inline function doesn't count like that; a container's `size()` does.
+- **Unused calls** spend the inliner's budget (above) in functions without a container, too: `SPEND(4, kNoItems.size());`.
+  A call of an empty inline function doesn't count like that; a container's `size()` does.
 
 ### The geometry classes
 

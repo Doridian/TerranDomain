@@ -1,6 +1,7 @@
 // The main form: the pointer over the world, what starts its modes, and the bars of a cutscene
 #include "EEUIFMainGame.h"
 
+#include "../common/Spend.h"
 #include "../lle/FSFile.h"
 #include "../lle/GERasterizer.h"
 #include "../lle/SESoundManager.h"
@@ -70,9 +71,6 @@
 #include <mbstring.h>
 
 #define SOURCE "C:\\sssi development\\Empire Earth\\User Interface Thread\\EEUIFMainGame.cpp"
-
-// Less is inline in the original than in ours (docs/GAMECODE.md)
-#define LESS_INLINING EEWorld::DAT_00918300.mUnknown9c0.size()
 
 const U32 kSoundPlacing = 0x207;            // (our names)
 const U32 kSoundCannot = 0x208;
@@ -501,10 +499,7 @@ EEUIFMainGame::~EEUIFMainGame()
     mBuild->Dereference();
     mCalamity->Dereference();
     delete mUnknown4e8;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
 }
 
 void EEUIFMainGame::Activate()
@@ -761,30 +756,7 @@ S32 EEUIFMainGame::CopyData()
         FUN_005f4dda(gMouse->mPosition);
         break;
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(24, EEWorld::DAT_00918300.mUnknown9c0.size());
     return UIForm::CopyData();
 }
 
@@ -1195,21 +1167,7 @@ void EEUIFMainGame::Open()
     gUIManager->mUnknown12c->GetBackgroundByID(151)->SetVisibility(false);
     gUIManager->mUnknown12c->GetEntityGroup(8)->Disable();
     gUIManager->mUnknown12c->GetBackgroundByID(152)->SetVisibility(false);
-    // the original has less inline here
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(14, EEWorld::DAT_00918300.mUnknown9c0.size());
 }
 
 void EEUIFMainGame::FUN_0064f67d()
@@ -1532,30 +1490,7 @@ void EEUIFMainGame::FUN_0064fd4e()
         GetControl(253)->SetDisplayMode(kDisplayHidden);
     if (!mUnknown5de)
         FUN_0065029e();
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(24, EEWorld::DAT_00918300.mUnknown9c0.size());
 }
 
 void EEUIFMainGame::FUN_0065029e()
@@ -1594,10 +1529,7 @@ void EEUIFMainGame::FUN_0065029e()
             unit->FUN_004fcad3();
         }
     }
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
-    LESS_INLINING;
+    SPEND(4, EEWorld::DAT_00918300.mUnknown9c0.size());
     gMouse->mPointer = pointer;
 }
 
