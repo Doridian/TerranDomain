@@ -1,0 +1,7 @@
+# The functions that VC6 makes for variables with a constructor (_$E...), where ours are the original's byte
+# for byte (docs/DECOMPILING.md, "Variables with a constructor"). Written by make statics WRITE=1.
+# Columns: the first one's address (in the CRT's table)	the others'	the source in src/	the variables
+1000115e	10001168 10001180 1000118c	TCPProtocol	sDetectedGames
+10001196	100011a0 100011b8 100011c4	TCPProtocol	sGamesBeingFound
+100011ce	100011d8 100011e8 100011f4	TCPProtocol	sConfiguration
+100011ff	10001209 1000121a 10001226	TCPProtocol	sName

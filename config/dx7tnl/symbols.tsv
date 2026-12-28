@@ -17,6 +17,8 @@
 1000f5b9	func	__ftol	dx7:1000ee9e's, the same code
 1000f610	func	??_V@YAXPAX@Z	dx7:1000ef00's, the same code
 1000f630	func	??_U@YAPAXI@Z	dx7:1000ef20's, the same code
+10017000	data	__xc_a	where the constructors of variables begin: _CRT_INIT (1000f6da) gives it to _initterm
+10017150	data	__xc_z	where they end, the other argument
 10017310	data	sType	dx7:100162f0's, in the same place of the same code
 10017314	data	sRasterizer	dx7:100162f4's, in the same place of the same code
 100179a8	data	sGetMonitorInfo	dx7:10016968's, in the same place of the same code

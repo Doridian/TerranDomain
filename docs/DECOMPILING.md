@@ -725,6 +725,10 @@ those that are the same.
 - **A constant with a constructor is kept though nobody uses it**, so a file has
   those of its headers.
 
+In the plug-ins nearly all are such constants, or `UList`'s pools: `config/<module>/regions.tsv` has them
+as `init`. The variables that are the plug-ins' own (`statics.tsv`) are all the same as the original's: 8 in
+`rmap`, 4 in `tcp`, 2 in `mss`, 3 in each of the renderers.
+
 ### Leftovers
 
 What is in none of our sources and in no list of `config/` isn't always a

@@ -316,7 +316,7 @@ def main() -> int:
     original = Original(mod)
     if not original.table:
         raise SystemExit(f"statics: config/{mod.name}/symbols.tsv has no __xc_a and __xc_z")
-    sources = sorted((ROOT / "src" / mod.name).glob("*.cpp"))
+    sources = mod.sources
     found: list[Made] = []
     for s in sources:
         if s.stem.endswith("Instances"):

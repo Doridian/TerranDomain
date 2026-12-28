@@ -1,0 +1,6 @@
+# The functions that VC6 makes for variables with a constructor (_$E...), where ours are the original's byte
+# for byte (docs/DECOMPILING.md, "Variables with a constructor"). Written by make statics WRITE=1.
+# Columns: the first one's address (in the CRT's table)	the others'	the source in src/	the variables
+10001ca3	10001cad 10001cbe 10001cca	DX7Module	sName
+10001cd5	10001cdf 10001cef 10001cfb	DX7Module	sName, sDX7Rasterizer
+1000c153	1000c15d 1000c175 1000c181	DX7Screen	DX7Screen::sScreens

@@ -6,6 +6,8 @@
 100017e0	func	??_GSampleData@@UAEPAXI@Z	slot 0 of its vtable: the deleting destructor VC6 makes
 10002500	func	RegisterAILShutdown	our name: SPIMActivateMixer calls it before AIL_startup; it gives AIL_shutdown to atexit
 1000314c	data	kMilesMaximum	our name: 127, what volumes and pans are multiplied by
+10005000	data	__xc_a	where the constructors of variables begin: _CRT_INIT (100023a4) gives it to _initterm
+1000502c	data	__xc_z	where they end, the other argument
 10005040	data	sVolume	our name: SPIMSetVolume keeps the volume in it, 1 at first
 10005044	data	sType	our name: what PIMGetType returns: ' snd'
 100052a8	data	sChannels	our name: the vector the channels are in

@@ -16,6 +16,8 @@
 1000ee9e	func	__ftol	the conversion of a float to an integer that MSVCRT.LIB came to have: from st(0) to edx:eax, called for casts
 1000ef00	func	??_V@YAXPAX@Z	operator delete[]: calls operator delete
 1000ef20	func	??_U@YAPAXI@Z	operator new[]: calls operator new
+10016000	data	__xc_a	where the constructors of variables begin: _CRT_INIT (1000efca) gives it to _initterm
+10016130	data	__xc_z	where they end, the other argument
 100162f0	data	sType	our name: what PIMGetType returns: 'rast'
 100162f4	data	sRasterizer	our name: what RPIMGetRasterizer returns
 10016968	data	sGetMonitorInfo	our name: GetMonitorInfoA, or NULL

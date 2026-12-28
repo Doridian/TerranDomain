@@ -22,6 +22,8 @@
 100045ff	func	__ftol	the conversion of a float to an integer that MSVCRT.LIB came to have: from st(0) to edx:eax, called for casts
 10004840	func	??_V@YAXPAX@Z	operator delete[]: calls operator delete
 10004860	func	??_U@YAPAXI@Z	operator new[]: calls operator new
+10007000	data	__xc_a	where the constructors of variables begin: _CRT_INIT (100046de) gives it to _initterm
+10007034	data	__xc_z	where they end, the other argument
 10007040	data	sProtocolType	our name: what NPIMGetProtocolType returns: 1
 10007044	data	sType	our name: what PIMGetType returns: 'ntwk'
 10007368	data	gSearcherThreadExitEvent	the original's: the check after its creation names it
