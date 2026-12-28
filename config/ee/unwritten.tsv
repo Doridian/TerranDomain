@@ -196,7 +196,7 @@
 005bcc5a	library	std::tree::find: another type's is the same code
 005bcd50	library	std::tree::erase: another type's is the same code
 005bd159	library	std::tree::constructor: for the map of 005bcdc1; ours has it inline
-005d12ac	piece	EEUIESSEOpen::ProcessEvent: its texts are encrypted, so ours is only for the port (EEUIESSEOpen.cpp)
+005d12ac	piece	EEUIESSEOpen::ProcessEvent: its texts are encrypted, so ours is only for the port (EEUIEGameOptionsEvents.cpp)
 005d208a	compiler	the making and the end of the variable 00941358, a UString with an encrypted text that only 005d342a reads, for WON
 005d2094	compiler	the making and the end of the variable 00941358, a UString with an encrypted text that only 005d342a reads, for WON
 005d20a5	compiler	the making and the end of the variable 00941358, a UString with an encrypted text that only 005d342a reads, for WON
