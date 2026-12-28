@@ -108,6 +108,11 @@ video, then the 64-bit build. Fixes for the original's bugs and limits
   start: a renderer with a WebGL or WebGPU side, no thread that has to wait for
   the main one, files read by an interface that can load them as they're needed.
 
+**The order**, decided on 2026-12-28: Linux first, then Windows, then the browser, which
+nothing that is built before may rule out. First a port that plays exactly as the
+original, then the fixes ([BUGS.md](BUGS.md), its first twenty first), each with a
+switch for the tests only: a player has them all, and no list of them in the options.
+
 ## Phase 6: modern multiplayer
 
 WON's lobby is cut at an interface of ours, and the lockstep runs over a
@@ -123,6 +128,10 @@ trusts from the network without a check is checked.
   players should talk directly. A browser can't listen for others, so games go
   over a hub. Moon2510's (its docs/NETPLAY.md: a hub in Go that every
   program, the browser's too, talks to by WebTransport) is the model.
+- **The server only brings players together** (decided on 2026-12-28): a list of open games,
+  joining by a link, no accounts to begin with. The games themselves go directly between the players
+  where that works, and over a relay where it doesn't. It's to be one service with that of the
+  author's other ports, as long as it stays that simple.
 - **The same results everywhere.** In lockstep, Windows, Linux and the browser have to
   compute every tick alike. The original counts on the x87's precision and
   Microsoft's C library; the port needs its own fixed arithmetic for the
@@ -131,7 +140,8 @@ trusts from the network without a check is checked.
 ## A better computer player
 
 One that plays by the player's rules (no resources, sight or speed that a
-player wouldn't have) and is smarter instead. What the original
+player wouldn't have) and is smarter instead. It is the default; the original's, which
+cheats, stays as a choice in a game's settings (decided on 2026-12-28). What the original
 does, where it cheats and what ours needs is in docs/COMPUTERPLAYER.md.
 
 ## Polish: pathfinding and how it plays

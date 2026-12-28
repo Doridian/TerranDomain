@@ -245,9 +245,11 @@ tell only whether two machines, compilers or versions agree.
 
 The switches can go some day, when nobody compares with the original any more. Until then each costs one test of a bit.
 
-## To decide
+## Decided
 
-| | recommended | because |
+On 2026-12-28, all as recommended.
+
+| | decided | because |
 | --- | --- | --- |
 | How floats are computed | clang, SSE2, `-ffp-eval-method=double`, and `double` where VC6 kept a value in a register | The only one of the ways that's the same on x86-64, ARM and WebAssembly. gcc has no such flag there; it is a compiler for finding mistakes, not for the game, until the simulation's types say `double` themselves |
 | Which compiler makes the game | clang, on Windows too (`clang-cl` or MinGW's libraries) | follows from the row above |

@@ -24,7 +24,7 @@ GetAdaptersInfo	the new transport: which addresses this machine has
 jpeg_*	libjpeg-turbo
 explode	zlib's blast, for PKWARE's library
 implode	a compressor of the port's, or saved games written unpacked
-_mbs*	text by the code page of the installation's language (docs/PORT.md, "To decide")
+_mbs*	text by the code page of the installation's language (docs/PORT.md, "Decided")
 _ismbc*	the same
 _itoa	three lines over snprintf
 itoa	the same
