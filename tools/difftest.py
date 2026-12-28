@@ -42,6 +42,8 @@ import symbols  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 MOD = modules.current()
 BUILD = ROOT / "build" / "difftest" / MOD.name
+# its tests, and those of the module it shares its sources with
+TESTS = [ROOT / "tests" / d for d in MOD.folders]
 EXE = BUILD / "difftest.exe"
 TABLE = BUILD / "table.tsv"
 # the executable can only be at its own address, which is where ours would be: it gets a section
@@ -77,7 +79,7 @@ def imports(names: set[str]) -> list[Path]:
     import pefile
     setattr(pefile, "MAX_SYMBOL_NAME_LENGTH", 4096)
     out: list[Path] = []
-    if not IS_PROGRAM:
+    if MOD.name == "lle":
         (BUILD / "sxlrt233.def").write_text(DINKUM)
         out.append(BUILD / "sxlrt233.lib")
     else:
@@ -172,7 +174,7 @@ def build() -> bool:
     # ours first: the linker takes the first copy of an inline function
     jobs = [(cpp, match.object_path(MOD, cpp)) for cpp in MOD.sources]
     jobs += [(cpp, BUILD / f"{cpp.stem}.obj")
-             for d in (tests / "difftest", tests / MOD.name) for cpp in sorted(d.glob("*.cpp"))]
+             for d in (tests / "difftest", *TESTS) for cpp in sorted(d.glob("*.cpp"))]
 
     def one(job: tuple[Path, Path]) -> str | None:
         return match.compile_source(MOD, *job)
@@ -444,7 +446,7 @@ def main() -> int:
     args = ap.parse_args()
     if not MOD.path.exists():
         raise SystemExit("difftest: no original module: run make import")
-    if not (ROOT / "tests" / MOD.name).is_dir():
+    if not any(d.is_dir() for d in TESTS):
         raise SystemExit(f"difftest: {MOD.name} has no tests")
     if not (args.keep and EXE.exists()) and not build():
         return 1

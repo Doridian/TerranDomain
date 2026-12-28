@@ -19,6 +19,6 @@
 1000c34a	~DX7Screen	emulated	this compiler copies the iterators it passes to erase
 1000c6f1	CreateSurface	emulated	the blocks for the back buffer's kinds of memory at other places
 1000cb74	EnumVideoModeCallback	read	the loop's end is compared as a signed address in ours and an unsigned one in the original: the same below 2 GB. In the emulator the same, but its inputs notice only 1 of 23 changes
-1000e22f	Copy16BitWithFilter	read	the original converts each channel to a float as it is read and ours when all are read; the same sums; in the emulator the same but for weights beyond what a surface can give, where the sums overflow
-1000e6c0	Copy32BitWithFilter	read	as Copy16BitWithFilter
+1000e22f	Copy16BitWithFilter	tested	each channel's sums are taken in the same order, with the variables of the first two pixels used again for the others; the pushes of the arguments stand elsewhere between them
+1000e6c0	Copy32BitWithFilter	tested	as Copy16BitWithFilter
 1000eb50	DetachSurface	emulated	this compiler copies the iterators it passes to std::find and erase

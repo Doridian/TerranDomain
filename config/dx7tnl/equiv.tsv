@@ -19,6 +19,6 @@
 1000c351	~DX7Screen	read	dx7:1000c34a's: the same source and the same code
 1000c6f8	CreateSurface	read	dx7:1000c6f1's: the same source and the same code
 1000cb7b	EnumVideoModeCallback	read	dx7:1000cb74's: the same source and the same code
-1000e2b4	Copy16BitWithFilter	read	dx7:1000e22f's: the same source and the same code
-1000e745	Copy32BitWithFilter	read	dx7:1000e6c0's: the same source and the same code
+1000e2b4	Copy16BitWithFilter	tested	dx7:1000e22f's: the same source and the same code
+1000e745	Copy32BitWithFilter	tested	dx7:1000e6c0's: the same source and the same code
 1000ebd5	DetachSurface	read	dx7:1000eb50's: the same source and the same code
