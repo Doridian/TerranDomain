@@ -130,6 +130,17 @@ differs from VC6's library, as the code shows it:
 - **A helper that the original calls and ours has inline** can often be made a call: calls of small inline functions
   whose results nobody uses make no code but spend the inliner's budget: `SPEND(9, units.size());`
   (`src/common/Spend.h`), which is nothing at all for the port. How many is found by trying.
+- **What an inline function costs isn't what it leaves.** `GE2DPoint(float, float)` has to cost one dead expression more
+  than its two assignments, and the copy constructor copies field by field, not by `*this = other`: then all 3,838 bytes
+  of `EEUIFMGStatusBox`'s table (`ee:0065329b`) match, and five functions in three modules besides. A table's initialiser
+  is the best witness for such a thing, as it shows how many entries are inline before the rest are calls.
+- **`push_back`'s and `back()`'s `add eax, -N`** is `back() const`, `sub eax, N` the other one. So a `const` parameter or
+  getter decides code far from it. `if (a > b) return true; return false;` and `return a > b;` differ in a comparator,
+  as do an `operator()` in its class and one outside it, which stays a call in `find_if`.
+- **A point named as a local** (`GE2DPoint topLeft(r.GetTopLeft()); place.SetTopLeft(topLeft);`) or passed right on changes
+  the budget, and so what stays a call after it.
+- **A deleting destructor that stores its class's vtable first** has `virtual ~X() {}` written out; one that the compiler
+  adds has the base's only.
 - **What a class exports shows in its instances**: `lle`'s have `LLE_EXPORTS_NOTHING`, as VC6 makes another deleting
   destructor (`??_E`, for arrays too) of exported classes with virtual ones.
 - **These bodies tell container types apart** that look alike at the caller: `setg` in a multimap's insert is
@@ -209,12 +220,18 @@ original calls by likeness, a virtual function by any object's vtable. It fails 
 With `SRC=` it only fails for what matching functions of these files call: what is paired by likeness
 is surer with all of them, and only printed.
 
-First make it match, or compare it by name and put it into `equiv.tsv` with a test. What is left
-goes in `config/<module>/helpers.tsv`: the symbol (`*` for anything), the address (`-` if the
-original has it only inline, `*` for all of a template's instances) and what differs. **Read all of
-`V=1`'s listing before you add a row**: it's for good, whatever the helper does later. A sorter whose
-only difference was `jae` for `jbe` had passed as "registers", and sorted the wrong way round; a
-missing `fldz` was a member that nobody set to 0. In doubt make the operands' order the same first.
+First make it match. If that can't be done, it is a function like any other: its name goes in `symbols.tsv`, and
+a row with a proof in `equiv.tsv`. Only what the original has inline, or not at all, is left for
+`config/<module>/helpers.tsv`: the symbol (`*` for anything) and where it's inline. It has no column for an
+address, so that no row can hide a whole function: a sorter whose only difference was `jae` for `jbe` had passed as
+"registers" there, and sorted the wrong way round; a missing `fldz` was a member that nobody set to 0.
+
+A template's or an inline function's copies differ from object to object, by what is inline in them and whether they
+are optimised. The linker keeps one; if one of ours is that, the source is right, and the others aren't asked for.
+
+**A call of an address without a name proves nothing by itself**: ours may call an instance for another type, whose body
+only seems to be the same. So a `*Instances.cpp` asks for each instance that is called this way, and an
+`unwritten.tsv` row that says "another type's is the same code" fails `make match` if no function of ours is that code.
 
 "The same code as X, Y, which the linker folds" in `symbols.tsv` gives an address to X and Y.
 A plain name is for all overloads, and every one of them is compared there: if one fails, write
@@ -231,9 +248,6 @@ nothing had said so. `GUESSED=1` adds what is paired by likeness
 only; a few of these are wrong, and the next `make match` says which. A new file that uses a vector of pointers has its
 types added to the rows that are there.
 
-A member that comes out differently from file to file matches if one object has it right and
-`helpers.tsv` has a row for the others ("should match, in one object at least").
-
 **The plug-ins' containers.** Their compiler, 8799, makes an iterator right where it's passed, 8168 makes
 it elsewhere and copies it there, unless its class has a destructor of the user's. So an empty one in
 `vector_iterator`, and a copy constructor in `pair` for one that is returned, make the plug-ins' instances
@@ -245,7 +259,7 @@ match (`DINKUM_MADE_IN_PLACE`). `tcp` and `mss` have it everywhere (`tools/match
 | --- | --- | --- |
 | `VectorInstances.cpp`, `ObjectVectorInstances.cpp` | types that are plain numbers, and the others | `DINKUM_BODIES` |
 | `VectorAssigns.cpp` | `operator=` and the copy constructor | `DINKUM_ASSIGN` |
-| `TreeInstances.cpp`, `PoolInstances.cpp` | `map` and `set`; the chunk allocators | |
+| `TreeInstances.cpp`, `PoolInstances.cpp`, `DequeInstances.cpp` | `map` and `set`; the chunk allocators; `deque`'s assignment | |
 
 The originals have the same `push_back` several times for types of 4 bytes, not folded, so its
 address tells `S32` from `U32` and `float`. A copy of the element made just for the call says it too: the
@@ -762,8 +776,10 @@ as `init`. The variables that are the plug-ins' own (`statics.tsv`) are all the 
 What is in none of our sources and in no list of `config/` isn't always a
 function to write. `config/<module>/unwritten.tsv` has the others, with the reason:
 instances of the library's templates that only others of these call, functions that
-the compiler makes (a thunk for a second base, a deleting destructor), and pieces of a
-`switch` that Ghidra took for functions.
+the compiler makes (a thunk for a second base, the making of a variable that nothing reads), small
+ones that a header has inline and only ours has so everywhere, and pieces of a
+`switch` that Ghidra took for functions. In `ee` every function of the game's part is now in
+one of these lists: 0 are left.
 
 ## Keeping it fast
 

@@ -1842,7 +1842,7 @@ Besides what DECOMPILING.md lists:
   `[ecx+eax+28h]` (`EEAirTrafficControl::FUN_005fe9ae`). `At(v, i)` (`UnitFunctions.h`) is one more
   than that, and moves which of them stay calls.
 - **`mov eax, [x]; fld [y]`** where a point is set: `SetX(x); SetY(y);`, not `SetXY` or a constructor.
-- **A call of a point's copy constructor from lle** where ours calls `operator=`: the header's
+- **A call of a point's copy constructor from lle** where ours has it inline: the header's
   inline one isn't used (`GE2DPOINT_COPY_IMPORTED` in `EEUICSelectUnits.cpp`).
 - **`mov eax, [x+41ch]` stored twice, then `fld; fld; fmulp`**: a getter's result squared, through an
   inline function that returns it by value.

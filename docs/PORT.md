@@ -107,7 +107,7 @@ exists on x86 only, and WebAssembly has no such thing. It is good for finding ou
 
 ## What is in the way
 
-All 768 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too), and `port/blocked.tsv` is empty.
+All 769 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too), and `port/blocked.tsv` is empty.
 
 | | how much | what the port does |
 | --- | --- | --- |
@@ -123,11 +123,11 @@ All 768 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too),
 | `this`, references compared with NULL | 3 | `-fno-delete-null-pointer-checks` |
 
 **Whether it is all there.** The hook binds what `src/` only declares to the original's; a program of our own has
-nothing there. `make portlink` compares what the 733 sources (the renderer aside) define and use, as a linker does:
+nothing there. `make portlink` compares what the 734 sources (the renderer aside) define and use, as a linker does:
 
 | | | |
 | --- | --- | --- |
-| names that one source uses of another | 5,772 | defined, and once each |
+| names that one source uses of another | 5,770 | defined, and once each |
 | of the compiler's library | 114 | there |
 | Windows, Miles, DirectInput, libjpeg, PKWARE's DCL, VC6's library | 238 | `port/unlinked.tsv`, by part: what comes in their place |
 | WON's lobby | 41 | the same; "The lobby" below |
