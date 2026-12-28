@@ -193,4 +193,5 @@ picture is drawn at its size there, the units' at twice its size.
 asked: the tiles' own sum (what is seen, and the IDs of remembered units), and the
 corners' heights in thousandths. Then it goes on to the next. At the end of a
 row it goes wrong ([BUGS.md](BUGS.md)), so parts of the map are
-never compared. The heights are floats and part of the state.
+never compared. In a network game none of it is: the machines compare only the units, the seed and the clock
+([SIMULATION.md](SIMULATION.md)). The heights are floats and part of the state.

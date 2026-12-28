@@ -86,7 +86,8 @@ What isn't every tick is on another tick for each player, so that no tick has al
 Left out, as nothing in the simulation asks for it, or another thread or the clock sets it: names, colours, pictures, sounds, the
 events on the small map, the selection before the server has it, +0xae0 and +0xae4 (the wall clock, for a sound),
 +0xb45 and +0xb46 (the civilization's form was opened, by the interface's thread), how often a class's media
-are referenced. And what is never set, below. The groups' own classes (`EECPASGLand`, `EECPASGTransport`) have a few fields that
+are referenced, and +0xb48 (an earthquake has shaken the picture: only the machine's own player has it). A unit without a number
+(0xffffffff) is hashed without its player, who may have been deleted (ee:0052da13 in [BUGS.md](BUGS.md)). And what is never set, below. The groups' own classes (`EECPASGLand`, `EECPASGTransport`) have a few fields that
 aren't in it; what they decide shows in the group's state and its units.
 
 **It is checked in four ways** (2026-12-27).
@@ -213,12 +214,18 @@ at its end, whatever that was, and before it begins.
 
 `--end-host TICK` kills the first copy there. The others notice after 75 s of silence, find their new
 host, and have to go on alike. `--orders` has the host's player give the recording's orders after all, one to
-save the game for one. Loading isn't done with other people in the game, only from the lobby, which the tool doesn't do yet.
+save the game for one. `--random SEED:EVERY` has every copy give orders at random, as a `random` line does, but in any game.
+
+**Saved games and scenarios.** In place of a recording, `play` takes a file: an `.ees` or an `.scn`. The host picks it in the lobby, and the people get the
+places that it has for them. `--save TICK:FILE` saves a game with orders and all, and copies the file out, so that the next `play` can
+load it. The copies have the file beforehand, as WON's lobby had it; with `--send` only the host has it, and
+the server sends it by lle's transfer, which only the older lobby's forms used ([NETWORK.md](NETWORK.md)). What
+arrives has to be the same file, byte for byte.
 
 In the hook (`TD_REPLAY_HOST`, `TD_REPLAY_JOIN`) the copies go into the game as the lobby's buttons do, with
 the players set up beforehand, and the host starts once everybody is ready. Two things are ours, or a game would take
 as long as a real one: each communications tick has 8 ticks of 40 ms, whatever the server made
-of it, and the server sends the next one after 8 ms, not 350, unless somebody is behind. About 800
+of it, and the server sends the next one after 8 ms, not 350, unless somebody is behind or it waits for an answer from all. About 800
 ticks a second come out, for two copies and three computer players. People and computer players are eight at most.
 
 `--set N` keeps a game's files and instances apart from others', so that several can be played at once. `--fills A/B` fills the memory
@@ -233,6 +240,17 @@ most last the 20,000 ticks. Copies that differed had one of two reasons, both th
   With the fills this shows at once.
 - **The generator, the clock and nearly everything**: the host has thrown a copy out, whose answer was longer than the 512 bytes the
   server reads (lle:10054652), and it plays on alone. The tool says so. It takes some 45 orders between two ticks, which orders at random reach now and then.
+
+**From files**, on 2026-12-27: 26 made-up games, saved by two to four copies in a mixture and loaded from the lobby by another. Left alone, all go the
+same way for 10,000 ticks. With orders at random eleven do, too; the other fifteen are the same up to where one of the original's crashes ends them, in 14, or up
+to a difference in a field that was hashed by mistake (+0xb48, above). Where the crash was logged, in the last four, it's a known one (ee:00651a55). Seven of
+the saved games, up to 292 KB, and two scenarios were sent to one to three copies that lacked them, and arrived as they were. Four scenarios
+(`red`, `peloponnesian`, `specialized`, and `supply` with its cinematics left out) run to their end or for 10,000 ticks alike. What came of it is the original's, shown with it at both ends:
+
+- **A scenario with a cinematic** parts at its end, by each machine's clock (ee:005a1ed2).
+- **`trojan` with four people** differs from the first tick in what the players see (ee:0052da13, a deleted player's units). With two it doesn't.
+- **Saving changes the computer players** (ee:0055fdc0), so it has to be done on the same tick by all. In the harness, where ticks come every 8 ms, copies
+  now and then saved one tick apart, the original's too when the harness stalled one on purpose; `replay_save` (a probe in place of the tick's call of ee:005478bb) looks for the order together with the tick.
 
 Three differences from before, after ticks 377, 1457 and 3649, didn't come again, and their games weren't kept: 75 games with the same
 recordings, 24 with a race put back that the harness had then (a tick could arrive while the lengths were set), and 30 with the orders as they were made then.

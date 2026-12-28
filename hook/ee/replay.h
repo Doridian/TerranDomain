@@ -17,4 +17,12 @@ struct RandomOrder {                // an order's bytes, as they go over the wir
 // isLate: the orders come some ticks later, when units may be gone. How many it made.
 unsigned random_orders(unsigned seed, const bool *without, bool isLate, RandomOrder *out, unsigned room);
 
+// The settings of a network game that goes on from a file: a saved game (kind 2) or a scenario (1), for so many people,
+// P1 to PN, as the lobby has them once all is agreed on. False: there is no such file, or it
+// isn't for them.
+bool set_places(unsigned kind, const char *name, unsigned people);
+
+// From now on the older lobby's way: who joins gets an open place, and the host's file. people: the host's; else 0.
+void open_places(unsigned people);
+
 #endif

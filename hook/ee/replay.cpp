@@ -14,6 +14,7 @@
 //   TD_REPLAY_HOST   this many people play: host it, and start when all are there
 //   TD_REPLAY_ORDERS 1: and its player gives the recording's orders, too
 //   TD_REPLAY_JOIN   NUMBER ADDRESS: join the one there, as the player of this number, from 1
+//   TD_REPLAY_SEND   FILE: the host sends its saved game or scenario to who joins, and starts once FILE is there
 // The offsets are docs/SIMULATION.md's.
 
 #include <windows.h>
@@ -115,6 +116,7 @@ public:
 class __declspec(dllimport) NESynchronousServer {
 public:
     void SetSendInterval(U32 ms);
+    bool GetProcessingSendToAllAndWait() const;
     U32 SendToAllAndWait(NEMessage *message, U32 waitTime, U32 retries);
 };
 
@@ -126,6 +128,7 @@ public:
     void FUN_00547365();
     void replay_tick();
     void replay_take();
+    void replay_save();
     void replay_statistics();
 
     U32 mVtable;
@@ -137,7 +140,10 @@ public:
     U32 mUnknown30[7];
     void *mQueueLock;           // +0x4c, a TSCriticalSection
     float mInterval;
-    U32 mUnknown54[0xb];
+    U32 mUnknown54[7];
+    U32 mSaves;                 // +0x70: the messages that ask to save, a vector
+    U32 mSavesEnd;
+    U32 mUnknown78[2];
     U32 mGrantedTotal;          // +0x80
     U32 mUnknown84[4];
     float mGameTime;            // +0x94, ms
@@ -212,6 +218,7 @@ static U32 g_people;            // a game of several copies: hosted here, for th
 static U32 g_number;            // or joined, as this one
 static bool g_ordersToo;        // the host's player gives the recording's orders
 static char g_address[64];
+static char g_send[MAX_PATH];   // not empty: the host sends the game's file, and waits for this one to start
 static bool g_ended;            // and over, for this copy
 static U32 g_randomSeed, g_randomEvery;     // `random SEED EVERY`: orders at random after so many ticks
 static bool g_randomWithout[256];           // and the types that aren't among them
@@ -379,6 +386,8 @@ static void load()
         g_number = number(p, 10);
         lstrcpynA(g_address, p + 1, sizeof g_address);
     }
+    if (!GetEnvironmentVariableA("TD_REPLAY_SEND", g_send, sizeof g_send))
+        g_send[0] = 0;
     g_on = true;
 }
 
@@ -575,12 +584,14 @@ static void export_next(EEPhysics *physics)
 }
 
 // The host sends the next tick at once if the simulation keeps up, and not after 350 ms. While
-// somebody's answer is late, the server's own waiting stays.
+// somebody's answer is late, the server's own waiting stays. So it does while all save the game: it keeps
+// its last 50 messages, and takes one that is no longer there for answered.
 static void set_pace()
 {
     const U32 FAST = 8, SLOW = 1000, AHEAD = 6;     // ms, ms, communications ticks
     EEConnection *server = DAT_0091984c;
-    if (!together() || !server || !server->IsServer() || server->mTuningState > 1)
+    if (!together() || !server || !server->IsServer() || server->mTuningState > 1
+        || ((NESynchronousServer *)server)->GetProcessingSendToAllAndWait())
         return;
     server->mSlowCount = 0;
     U32 interval = g_ended || server->mSent - server->mExecuted > AHEAD ? SLOW : FAST;
@@ -606,6 +617,14 @@ static U32 random_messages(NEMessage **out, U32 room)
     return made;
 }
 
+// The game saves here if no ticks are left, but another may have arrived since replay_take looked. Two copies
+// that save on different ticks part company, as saving changes the computer players (docs/BUGS.md, ee:005478bb)
+void EEPhysics::replay_save()
+{
+    if (!together())
+        FUN_005478bb();
+}
+
 void EEPhysics::replay_take()
 {
     static NEMessage *due[1024];
@@ -622,7 +641,12 @@ void EEPhysics::replay_take()
         if (!mTicksLeft)
             export_next(this);
         FUN_005470b0();
+        // The server asks everybody to save after a tick that all have in their queues. What is asked for
+        // now is due if that queue is empty; what arrives from here on may be behind another tick
+        bool isDue = !mTicksLeft && mSavesEnd != mSaves;
         ((TSCriticalSection *)mQueueLock)->Leave();
+        if (isDue)
+            FUN_005478bb();
         return;
     }
     // An order to save waits for the server's pause between two communications
@@ -945,7 +969,10 @@ static UWideString player_name(U32 place)
 static DWORD WINAPI start_when_all_are_there(void *)
 {
     Settings *settings = (Settings *)DAT_0091881c;
-    for (U32 i = 0; i < g_people; Sleep(100))
+    // whom a file is sent to says that he's ready by the older lobby's form: tools/netgame.py knows when he has it
+    while (g_send[0] && GetFileAttributesA(g_send) == 0xffffffff)
+        Sleep(100);
+    for (U32 i = 0; i < g_people && !g_send[0]; Sleep(100))
         while (i < g_people && settings->mSlots[i].mReady)
             i++;
     Sleep(500);
@@ -963,6 +990,8 @@ static void play_together()
     action->FUN_00402b1e(g_people ? HOST : JOIN, player_name(g_people ? 0 : g_number),
                          UWideString(g_people ? "TerranDomain" : g_address));
     action->FUN_00402bb8();
+    if (g_send[0])
+        open_places(g_people);
     gUIManager->mUnknown13c = false;
     if (!g_people)
         return;
@@ -1021,9 +1050,16 @@ unsigned char replay_start(const char *command)
             return 1;
         }
     } else {
-        settings->FUN_00524ed6();
         p = field("file");
         word(name, sizeof name, p ? p : "");
+        if (together()) {
+            if (g_people && !set_places(kind, name, g_people))
+                finish("the file is missing or isn't for so many people");
+            play_together();
+            gUIManager->Push(gUIManager->GetFormByID(0xc));
+            return 1;
+        }
+        settings->FUN_00524ed6();
         *(UWideString *)(DAT_0091881c + 0x3a8) = UWideString(name);
         p = field("campaign");              // its archive's name: the game opens it (0052599b)
         if (p) {

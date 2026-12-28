@@ -3,7 +3,7 @@
 functions and without, compared tick for tick.
 
   netgame.py play REC [--copies WORDS] [--ticks N] [--hooks-off NAMES] [--calls FILE] [--dump FIRST-LAST]
-                  [--end-host TICK] [--orders] [--fills A/B] [--set N]
+                  [--end-host TICK] [--orders] [--fills A/B] [--set N] [--save TICK:FILE] [--send] [--random SEED:EVERY]
                     a recording's game (its settings and seed; its orders are left out), played by a
                     human for each copy, who does nothing, and the recording's computer players. The first
                     copy hosts it. Every copy hashes its state after every tick, as in a replay.
@@ -18,6 +18,11 @@ functions and without, compared tick for tick.
                     --dump: every field hashed after these ticks, in build/netgame/N.dump; of more than a hundred
                     the last ones only, and that's done by itself for a recording with orders at random
                     --fills: tools/memory.py's, a copy each in turn: what is read without having been set differs then for sure
+                    --save: every copy saves the game after this tick; the host's file is copied to FILE
+                    REC can also be such a FILE (.ees), or a scenario (.scn): everybody loads it, as a game that the
+                    lobby starts from it. Of a saved game as many people as it had
+                    --send: only the host has it, and sends it to the others as they join. It has to arrive as it was
+                    --random: every copy gives orders at random for its player, as a recording's `random` line has it
                     --set: one of several games at once, 1 to 9, in build/netgame-N. stop and clean take it, too
   netgame.py stop   every copy of ours and its network; clean: and their prefixes and copies
 
@@ -31,6 +36,7 @@ import contextlib
 import fcntl
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -39,6 +45,7 @@ from pathlib import Path
 from typing import TextIO
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coverage  # noqa: E402
 import replay  # noqa: E402
 
 # --set 2 to 9 has others: use_set()
@@ -161,12 +168,20 @@ class Lines:
 
 def play(rec: replay.Recording, copies: list[str], ticks: int, hooks_off: str = "", calls: Path | None = None,
          dump: str = "", end_host: int = 0,
-         orders: bool = False, fills: str = "") -> tuple[int, str]:
+         orders: bool = False, fills: str = "", file: Path | None = None, send: bool = False) -> tuple[int, str]:
     """The ticks that were the same in all, and what ended it: ticks, over; or what went wrong."""
     OUT.mkdir(parents=True, exist_ok=True)
     stop()
     instances = [f"{NAME}{i + 1}" for i in range(len(copies))]
     lines = [Lines(OUT / f"{i + 1}.hash") for i in range(len(copies))]
+    arrived = OUT / "arrived"
+    arrived.unlink(missing_ok=True)
+    for i, instance in enumerate(instances):
+        for name in ("netgame.ees", *([file.name] if file else [])):
+            place(instance, name).unlink(missing_ok=True)
+        if file and not (send and i):
+            place(instance, file.name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(file, place(instance, file.name))
     try:
         for i, (pid, instance) in enumerate(zip(connect(len(copies)), instances)):
             for name in (f"{i + 1}.hash", f"{i + 1}.dump", f"{i + 1}.dump.old", f"{i + 1}.orders"):
@@ -177,6 +192,8 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, hooks_off: str = 
                 env["TD_REPLAY_JOIN"] = f"{i} {address(0)}"
             else:
                 env |= {"TD_REPLAY_HOST": str(len(copies)), "TD_REPLAY_ORDERS": str(int(orders))}
+            if send:
+                env["TD_REPLAY_SEND"] = replay.winpath(arrived)
             if fills:
                 env["TD_HOOK_FILL"] = fills.split("/")[i % len(fills.split("/"))]
             if dump:
@@ -191,6 +208,10 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, hooks_off: str = 
             if not i:       # who asks before there is a host waits 10 s to ask again
                 wait_for_host(pid, replay.game_pid(instance))
         pids = [replay.game_pid(i) for i in instances]
+        if send and file:
+            if problem := wait_for_file(file, instances[1:], pids):
+                return 0, problem
+            arrived.touch()
         same, seen, first = 0, time.time(), 0       # first: of those that are compared
         while True:
             time.sleep(0.2)
@@ -217,6 +238,30 @@ def play(rec: replay.Recording, copies: list[str], ticks: int, hooks_off: str = 
                 return same, "hung"
     finally:
         stop()
+
+
+def place(instance: str, name: str) -> Path:
+    """Where a copy has the file of a saved game or scenario."""
+    folder = "Saved Games" if name.endswith(".ees") else "Scenarios"
+    return replay.ROOT / "build" / f"run-{instance}" / "Data" / folder / name
+
+
+def wait_for_file(file: Path, instances: list[str], pids: list[int]) -> str:
+    """Until all have it as it is; or what went wrong."""
+    data, until = file.read_bytes(), time.time() + START
+    while time.time() < until:
+        files = [place(i, file.name) for i in instances]
+        if all(p.exists() and p.stat().st_size >= len(data) for p in files):
+            time.sleep(1)           # and the last message
+            if wrong := [p for p in files if p.read_bytes() != data]:
+                return f"arrived wrong: {wrong[0]}"
+            print(f"{file.name}, {len(data)} bytes, arrived as it was in {len(files)} copies", flush=True)
+            return ""
+        for i, pid in enumerate(pids):
+            if not replay.alive(pid):
+                return f"copy {i + 1} crashed"
+        time.sleep(0.2)
+    return "the file didn't arrive"
 
 
 def wait_for_host(namespace: int, game: int) -> None:
@@ -281,9 +326,26 @@ def cmd_play(args: argparse.Namespace) -> None:
     copies = args.copies.replace(",", " ").split()
     if not 2 <= len(copies) <= 8 or set(copies) - {"ours", "original"}:
         raise replay.ReplayError("--copies: two to eight words, ours or original")
-    rec = replay.load(args.recording)
-    if rec.start != "random" or rec.triggers:
-        raise replay.ReplayError("only a random map without triggers can be played together")
+    file = args.recording if args.recording.suffix.lower() in (".ees", ".scn") else None
+    if args.send and not file:
+        raise replay.ReplayError("--send: a saved game or scenario")
+    lines = args.recording.read_text().splitlines() if not file else [
+        f"start\t{'saved' if file.suffix.lower() == '.ees' else 'scenario'}", f"file\t{file.name}", "computers\t0", "seed\t1", "ticks\t10000"]
+    name = args.recording.name
+    if args.random:
+        lines = [l for l in lines if l.split("\t")[0] != "random"]
+        lines.insert(0, "random\t" + args.random.replace(":", "\t"))
+    if args.save:
+        tick = int(args.save.partition(":")[0])
+        lines = [l for l in lines if l.split("\t")[0] != "order"]
+        lines.append(coverage.order(tick, "LoadOrSaveGame", 0, 1, 0, 0, 0, 0, "netgame.ees", force=1))
+        args.orders = True
+    if file or args.save or args.random:
+        name = f"{args.recording.stem}.tsv"
+        (OUT / name).write_text("\n".join(lines) + "\n")
+    rec = replay.load(OUT / name if file or args.save or args.random else args.recording)
+    if (rec.start != "random" and not file) or rec.triggers:
+        raise replay.ReplayError("only a random map without triggers, a saved game or a scenario can be played together")
     computers = next((int(l.split("\t")[1]) for l in rec.head if l.startswith("computers\t")), 1)
     if len(copies) + computers > 8:         # with nine the game hung as it started, or was over at once
         raise replay.ReplayError(f"{len(copies)} people and {computers} computer players: more than eight")
@@ -291,7 +353,13 @@ def cmd_play(args: argparse.Namespace) -> None:
     began = time.time()
     # with orders at random another game goes another way: every tick, of which the hook keeps the last
     dump = args.dump or (f"1-{ticks}" if rec.random else "")
-    same, end = play(rec, copies, ticks, args.hooks_off, args.calls, dump, args.end_host, args.orders, args.fills)
+    same, end = play(rec, copies, ticks, args.hooks_off, args.calls, dump, args.end_host, args.orders, args.fills, file, args.send)
+    if args.save:
+        saved = place(f"{NAME}1", "netgame.ees")
+        if saved.exists():
+            shutil.copyfile(saved, args.save.partition(":")[2])
+        else:
+            end += ", not saved"
     good = end in ("ticks", "over")
     print(f"{rec.path.stem}: {' '.join(copies)}: {same} ticks the same, {end} ({time.time() - began:.0f} s)", flush=True)
     for i in range(1, 0 if args.end_host else len(copies)):
@@ -300,7 +368,7 @@ def cmd_play(args: argparse.Namespace) -> None:
     if end.startswith("differs") and dump:
         differences(len(copies), same + 1)
     elif end.startswith("differs"):
-        again, what = play(rec, copies, same + 1, args.hooks_off, dump=f"{same + 1}-{same + 1}", fills=args.fills)
+        again, what = play(rec, copies, same + 1, args.hooks_off, dump=f"{same + 1}-{same + 1}", fills=args.fills, file=file, send=args.send)
         if (again, what) == (same, end):
             differences(len(copies), same + 1)
         else:
@@ -369,6 +437,9 @@ def main() -> None:
     s.add_argument("--end-host", type=int, default=0, metavar="TICK")
     s.add_argument("--orders", action="store_true")
     s.add_argument("--fills", default="", metavar="A/B")
+    s.add_argument("--save", default="", metavar="TICK:FILE")
+    s.add_argument("--send", action="store_true")
+    s.add_argument("--random", default="", metavar="SEED:EVERY")
     s.set_defaults(run=cmd_play)
     others = (sub.add_parser("stop"), sub.add_parser("clean"))
     for x, what in zip(others, (cmd_stop, cmd_clean)):

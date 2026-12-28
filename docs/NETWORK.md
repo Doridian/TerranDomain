@@ -493,6 +493,12 @@ that can't be sent is tried again 1000 times. The game hears the status: 0 start
 1 running (every 2 s), 2 done, 3 aborted, 4 failed. As 2 is sent for a failure too,
 the client can't tell a cut file from a whole one.
 
+**Who sends what.** This way is only for the older lobby, whose forms nothing opens any more. `EEServer`
+(ee:004c26ff) sends the scenario or saved game with it unless the options' `mField_408` says that WON's lobby has set the game up, and
+that lobby sent files by a class of its own, `WONAPI::EELobbyFileTransfer`, and let nobody start who lacked it (ee:00541004 compares what each has). So a port's
+lobby has to bring its own, or use this one. It works: the harness has it send files ([REPLAY.md](REPLAY.md), "Several
+copies"), and they arrive whole. But a piece goes every 500 ms, 2 KB a second, so 173 KB took 90 s.
+
 ## Recording
 
 `NERecordPlayback` writes u32 start time, then for each message u32 time, u32 size and the
