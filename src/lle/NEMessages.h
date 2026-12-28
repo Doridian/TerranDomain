@@ -175,6 +175,7 @@ public:
     NEMClientReconnectionRequest(U32 currentCT, U32 playerNumber)
         : NEMessage(kNEMClientReconnectionRequest), mCurrentCT(currentCT), mPlayerNumber(playerNumber) {}
     NEMClientReconnectionRequest(unsigned char *payload) { ImportMessage(payload); }
+    virtual ~NEMClientReconnectionRequest() {}
 
     virtual bool GetCountsTowardsPlayerInputThrottle() const { return false; }
     virtual void ExportMessage(unsigned char **payload, U32 &size);
@@ -728,6 +729,7 @@ public:
         : NEMessage(kNEMXferStatus), mXferID(xferID), mStatusID(statusID), mClientSlot(clientSlot),
           mPercentDone(percentDone) {}
     NEMXferStatus(unsigned char *payload) { ImportMessage(payload); }
+    virtual ~NEMXferStatus() {}
 
     virtual bool GetCountsTowardsPlayerInputThrottle() const { return false; }
     virtual void ExportMessage(unsigned char **payload, U32 &size);

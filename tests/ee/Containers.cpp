@@ -52,8 +52,6 @@ template class std::tree<U2DPoint<S32>, U2DPoint<S32>, std::less<U2DPoint<S32> >
 typedef std::pair<const unsigned char, unsigned char> SlotPair;
 typedef std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::allocator<SlotPair> > SlotTree;
 template class std::tree<unsigned char, SlotPair, std::less<unsigned char>, std::allocator<SlotPair> >;
-// VC6 doesn't instantiate a nested class's member that's defined outside
-void SlotTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 
 typedef std::pair<const U32, U32> CountPair;
 typedef std::tree<U32, CountPair, std::less<U32>, std::allocator<CountPair> > CountTree;
@@ -71,7 +69,6 @@ template class std::tree<U32, LocationPair, std::less<U32>, std::allocator<Locat
 typedef std::pair<const S32, Upgrades_005bca73> UpgradesPair;
 typedef std::tree<S32, UpgradesPair, std::less<S32>, std::allocator<UpgradesPair> > UpgradesTree;
 template class std::tree<S32, UpgradesPair, std::less<S32>, std::allocator<UpgradesPair> >;
-void UpgradesTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 typedef std::pair<const U2DPoint<S32>, U32> PlaceCountPair;
 typedef std::tree<U2DPoint<S32>, PlaceCountPair, std::less<U2DPoint<S32> >, std::allocator<PlaceCountPair> > PlaceCountTree;
 template class std::tree<U2DPoint<S32>, PlaceCountPair, std::less<U2DPoint<S32> >, std::allocator<PlaceCountPair> >;
@@ -92,7 +89,6 @@ template class std::tree<U16, ChangedTilesPair, std::less<U16>, std::allocator<C
 typedef std::pair<const S32, std::pair<S32, S32> > RowPair;
 typedef std::tree<S32, RowPair, std::less<S32>, std::allocator<RowPair> > RowTree;
 template class std::tree<S32, RowPair, std::less<S32>, std::allocator<RowPair> >;
-void RowTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 template class std::vector<EEAIPathSubSector *>;
 template class std::vector<EEAIChokePoint *>;
 template class std::vector<U2DGrahamsAlgorithm<S32>::IndexedPoint>;
@@ -145,6 +141,7 @@ std::pair<PointsTree::iterator, bool> PointsTree::InsertMulti(const PointsByDist
 }
 template class std::tree<float, PointsByDistance, std::less<float>, std::allocator<PointsByDistance> >;
 template class std::set<EEAIPathArea *>;
+// VC6 doesn't instantiate a nested class's member that's defined outside
 void UnitTree::iterator::Next() { mNode = std::TreeNext(mNode); }
 typedef std::pair<GETexture *const, RenderSimpleObject *> SimpleObjectPair;
 typedef std::tree<GETexture *, SimpleObjectPair, std::less<GETexture *>, std::allocator<SimpleObjectPair> > SimpleObjectTree;

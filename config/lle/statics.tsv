@@ -52,6 +52,7 @@
 10059eba	10059ec4 10059ece 10059eda	SESoundManager	SESoundManager::sSoundsPool
 1005ee5a	1005ee64 1005ee7c 1005ee88	TSScheduler	TSScheduler::sThreads
 10060cdd	10060ce7 10060d02 10060d0e	U2DSparseArray	UList<UListNode<U2DSparseArrayPointContainerNode> >::sPool
+10061175	1001b8c1 1006119d 1001b8e8 100611a9 1001b90f 100611b5 1001b936 100611c1 1001bab7 1001ba13 1001b9cc 1001b95d	U2DSparseArray	UList<U2DSparseArrayPointContainerNode>::sPool, UList<GELODVertex *>::sPool, UList<GELODPolygon *>::sPool, UList<GELODMetaVertex *>::sPool
 10063c34	10063c3e 10063c56 10063c62	UIBackgroundTable	UIBackgroundTable::sUIBackgroundArray
 10066e9c	10066ea6 10066ebf 10066ecb	UIControl	UIControl::sDarkBorder
 10066edc	10066ee6 10066eff 10066f0b	UIControl	UIControl::sLightBorder

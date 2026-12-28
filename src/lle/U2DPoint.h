@@ -3,6 +3,7 @@
 #ifndef LLE_U2DPOINT_H
 #define LLE_U2DPOINT_H
 
+#include "../common/Spend.h"
 #include "ErrorSystem.h"
 #include "FSFile.h"
 #include "GE2DPoint.h"
@@ -25,6 +26,7 @@ public:
     U2DPoint &operator=(const U2DPoint &other) { mX = other.mX; mY = other.mY; return *this; }
 
     bool operator==(const U2DPoint &other) const;
+    bool operator!=(const U2DPoint &other) const;
     bool IsAt(const U2DPoint &other) const { return other.mX == mX && other.mY == mY; }
     bool operator<(const U2DPoint &other) const;        // the lower one first, then the one to the right
 
@@ -93,6 +95,12 @@ template <class T>
 bool U2DPoint<T>::operator==(const U2DPoint &other) const
 {
     return mX == other.mX && mY == other.mY;
+}
+
+template <class T>
+bool U2DPoint<T>::operator!=(const U2DPoint &other) const
+{
+    return mX != other.mX || mY != other.mY;
 }
 
 template <class T>
@@ -229,12 +237,17 @@ U2DPoint<T> UComputeCenterPoint(const std::vector<U2DPoint<T> > &points, bool is
     U2DPoint<T> closest;
     U32 count = points.size();
     if (points.size() > 0) {
-        for (S32 i = count - 1; i >= 0; i--)
-            sum.SetXY(sum.GetX() + (float)points[i].GetX() / (float)(S32)count,
-                      sum.GetY() + (float)points[i].GetY() / (float)(S32)count);
+        for (S32 i = count - 1; i >= 0; i--) {
+            float x = (float)points[i].GetX() / (float)(S32)count;
+            sum.SetX(sum.GetX() + x);
+            float y = (float)points[i].GetY() / (float)(S32)count;
+            sum.SetY(sum.GetY() + y);
+        }
         result.SetXY((T)sum.GetX(), (T)sum.GetY());
         if (isOneOfThem && std::find(points.begin(), points.end(), result) == points.end()) {
             closest = points.back();
+            // for the inliner: it leaves back() alone in the original
+            SPEND(6, points.size());
             T best = result.DistanceToSquared(closest);
             for (S32 i = points.size() - 2; i >= 0; i--) {
                 T distance = result.DistanceToSquared(points[i]);

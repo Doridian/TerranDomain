@@ -77,7 +77,8 @@ GEFontBitmap::GEFontBitmap(GERasterizer *rasterizer, GEFont *font, U32 screen)
         mCharacters[index].mTexture = texture;
         mCharacters[index].mTexture->Reference();
         mBitmap->SetTexture(texture, screen);
-        place.SetTopLeft(mCharacters[index].mRectangle.GetTopLeft());
+        GE2DPoint topLeft(mCharacters[index].mRectangle.GetTopLeft());
+        place.SetTopLeft(topLeft);
         place.SetRight(mCharacters[index].mRectangle.GetRight() - 1.0f);
         place.SetBottom(mCharacters[index].mRectangle.GetBottom() - 1.0f);
         mBitmap->ComputeStretchedCoordsAndScale(place, place, mCharacters[index].mRectangle, screen);

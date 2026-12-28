@@ -28,12 +28,7 @@ public:
 
 template <class T> class SmartPtr {
 public:
-    SmartPtr(const SmartPtr &other)
-    {
-        mPointer = other.mPointer;
-        if (mPointer != NULL)
-            mPointer->Reference();
-    }
+    SmartPtr(const SmartPtr &other) : mPointer(Referenced(other.mPointer)) {}
     ~SmartPtr()
     {
         if (mPointer != NULL)
@@ -41,6 +36,14 @@ public:
     }
 
     T *operator->() const { return mPointer; }
+    static T *Referenced(T *object)             // (our name)
+    {
+        if (object != NULL) {
+            object->Reference();
+            return object;
+        }
+        return NULL;
+    }
 
     T *mPointer;                                // 0 (our name)
 };

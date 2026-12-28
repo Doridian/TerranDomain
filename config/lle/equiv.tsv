@@ -13,6 +13,7 @@
 10025a93	GE3DLine::IntersectsIn2D	tested	two loads before a product are swapped
 1002fc28	GELODMetaVertex::ComputeEdgeCollapseCost	tested	in the first of the two evaluations of a dot product, the factors of two products the other way round
 10034ea9	GEQuaternion::Normalize	tested	the push for sqrt's double comes later in the original, as in GEVector::GetMagnitude
+100438b0	std::Partition	emulated	inlining: the copy of the middle point calls the point's copy constructor in the original, and is inline in ours
 100468a9	GETransformation::Apply(const GETransformation &, GETransformation &)	tested	the order of a few loads and integer instructions; the same sums in the same order
 100470ec	GETransformation::SetOrientationRPY	tested	the two products of one sum are computed in the other order
 100471de	GETransformation::SetOrientationRYP	tested	the two products of one sum are computed in the other order
@@ -37,7 +38,6 @@
 1005f6da	U2DFractal::ComputeFractal	tested	the registers and how the loops' products are kept; the same sums in the same order
 1005fa25	U2DSparseArrayPointContainerListHeader::GetArrayElement	tested	the loop is turned round in ours; the same sums and comparisons
 1005fb44	U2DSparseArrayPointContainerListHeader::Insert	tested	the registers for this and the node before: the original spills this
-1005fd31	U2DSparseArrayPointContainer::ComputeCenterPoint	tested	the result is loaded whole before it is stored, ours a member at a time
 1005fe9c	U2DSparseArrayPointContainer::ExpandArrayForPoint	tested	ours keeps a zero in ecx, the original compares and stores the constant
 100601c4	U2DSparseArrayPointContainer::GetRandomPoint	tested	the registers for the result and the number of tries
 10061805	UEEncryptGUID	tested	the registers in the loop that packs four characters, and with them where the constant 2 is kept
@@ -50,7 +50,6 @@
 1008023c	UString::Load	tested	the register for the result: the original keeps it on the stack and a zero in ebx
 100802cc	UString::NestedTokenize	tested	the registers: brackets has ebx in the original, inBrackets in ours
 1008043e	UString::Tokenize	tested	[eax+edi] in the original, [edi+eax] in ours: base and index of mText[i] swapped
-10036844	GERhombus::ComputeRotation	tested	GE2DPoint's constructor is a call in the original's four inlined corners, inline in ours: the same points in the same order
 10045ad5	GETextureManager::RefreshAllTextures	emulated	the vector's last operator[]s are calls in the original, inline in ours, and a loop's first test isn't joined with the if before it: the same calls in the same order
 100449b3	GETexture::Load	emulated	one fstp and the load of a vtable come before five pushes instead of after them: nothing else differs
 10032169	GEModel::Verify	tested	the store of the loop's counter comes two instructions earlier: nothing else differs
@@ -98,7 +97,6 @@
 1007c1af	UITextLabel::CopyData	tested	the two registers of one address are swapped
 1007c4ec	UITextLabel::DrawTextA	tested	registers and stack places
 100769a4	UIManager::UIManager	read	registers and stack places; the original calls the deque of events' constructor, ours has it inline. Followed through all 21 pictures: each gets the same texture and coordinates. In the emulator the same but for the containers' empty allocators, a byte each that is copied from whatever is on the stack
-1007946c	UIRadioButton::UIRadioButton	emulated	the original calls GE2DPoint's constructor for the second corner, ours has it inline
 1001457f	UIListBox<UWideString>::CopyData	emulated	one store of a zero is an instruction earlier
 10014891	UIListBox<UWideString>::DrawPolygons	emulated	the original calls GE2DPoint's constructor for the last three corners, ours has it inline
 10014c4c	UIListBox<UWideString>::SetLocation	emulated	two points have changed places on the stack, and ours keeps the moved x and y in the FPU

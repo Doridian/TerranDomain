@@ -317,7 +317,7 @@ void EECPExplorationManager::FUN_0047b395(U32 time)
             if (request != NULL) {
                 if (!request->FUN_00444767()) {
                     if (request->mPart == 1.0f) {
-                        EEComplexUnit *unit = request->mUnits.back().mUnit;
+                        EEComplexUnit *unit = request->FUN_00444760();
 
                         // an old one goes back to the others
                         if (unit != NULL)

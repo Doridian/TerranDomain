@@ -160,6 +160,16 @@ def ends_unoptimised(cpp: Path) -> bool:
     return last == ["off"]
 
 
+def bare(name: str) -> str:
+    """Without its parameters, which are only said where an object has two of the name."""
+    depth = 0
+    for i, c in enumerate(name):
+        if c == "(" and depth == 0 and i and not name.startswith("operator", i - 8):
+            return name[:i]
+        depth += (c == "<") - (c == ">")
+    return name
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*")
@@ -171,12 +181,9 @@ def main() -> int:
     matched: set[int] = set()
     equivalent: set[int] = set()
     scalar: dict[int, str] = {}
-    others: list[tuple[int, str]] = []          # copies that don't match
     rows = audit.Table(audit.table(mod.config / "helpers.tsv"))
-    named: dict[int, list[str]] = {}
-    for s in symbols.load():
-        named.setdefault(s.address, []).extend([s.name, *fcompare.alike(s.evidence)])
-    dropped: list[tuple[int, str, bool]] = []
+    matching: set[tuple[int, str]] = set()      # with their names: a type's own instance, not one that is folded with it
+    dropped: list[tuple[int, str, str, bool]] = []      # copies that don't match
     unoptimised_kept: set[int] = set()
     copies = 0
     bad = 0
@@ -208,6 +215,7 @@ def main() -> int:
             status, addr = m.group(1), int(m.group(2), 16)
             if status == "match" and (addr not in known or SOMETIMES in known[addr].reason):
                 matched.add(addr)
+                matching.add((addr, bare(m.group(3))))
                 if unoptimised:
                     unoptimised_kept.add(addr)
                 copies += 1
@@ -216,10 +224,8 @@ def main() -> int:
                 print(f"{line}   (equivalent, {known[addr].sure}: equiv.tsv)")
             elif status.endswith("%") and m.group(3).endswith("`scalar deleting dtor'"):
                 scalar[addr] = line
-            elif status.endswith("%") and any(rows.find(n, addr) for n in named.get(addr, [])):
-                others.append((addr, line))
             elif status.endswith("%"):
-                dropped.append((addr, line, unoptimised))
+                dropped.append((addr, m.group(3), line, unoptimised))
             else:
                 bad += 1
                 print(f"{line}   <- " + ("matches: take it out of equiv.tsv" if status == "match" else "should match"))
@@ -230,24 +236,20 @@ def main() -> int:
         if addr not in matched:
             bad += 1
             print(f"{line}   <- should match")
-    # The library's templates are in every object that uses them, and what is inline in them depends
-    # on the object (another's budget): with a row in helpers.tsv it's enough that one of them matches.
-    for addr, line in others:
-        if addr not in matched:
-            bad += 1
-            print(f"{line}   <- should match, in one object at least")
-        elif args.verbose:
-            print(f"{line}   (matches in another object: helpers.tsv)")
-    # The linker takes one object's copy of a template: an unoptimised one, or one that isn't
-    for addr, line, unoptimised in dropped:
-        if addr not in (matched if unoptimised else unoptimised_kept):
+    # The library's templates are in every object that uses them, and what is inline in them depends on the
+    # object (another's budget). The linker takes one object's copy, and if one of ours is that, the source is right.
+    # So it is with an unoptimised copy and an optimised one, whatever the type.
+    for addr, name, line, unoptimised in dropped:
+        if (addr, bare(name)) not in matching and addr not in (matched if unoptimised else unoptimised_kept):
             bad += 1
             print(f"{line}   <- should match")
+        elif args.verbose:
+            print(f"{line}   (matches in another object)")
     wrong, helpers = audit.check(mod, good, JOBS, len(good) == len(everything), args.verbose, rows)
     bad += len(wrong)
     for text in wrong:
         line, *listing = text.split("\n")
-        print("\n".join([f"  helper          {line}   <- should match, or have a row in helpers.tsv", *listing]))
+        print("\n".join([f"  helper          {line}", *listing]))
     sure = ", ".join(f"{sum(known[a].sure == s for a in equivalent)} {s}" for s in SURE)
     print(f"match: {mod.name}: {len(matched)} functions match byte for byte ({copies} with every object's copies), "
           f"{len(equivalent)} equivalent ({sure}), {helpers}, {bad} wrong")

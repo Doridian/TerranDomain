@@ -131,7 +131,7 @@ struct IsClusterOf {
     IsClusterOf(EEUnit *unit) : mUnit(unit) {}
     bool operator()(const BuildingCluster &cluster) const
     {
-        return cluster.first.FUN_0040ddc6(U2DPoint<S32>(mUnit->GetTileX(), mUnit->GetTileY()));
+        return cluster.first.FUN_0040ddc6(mUnit->GetTilePoint());
     }
 
     EEUnit *mUnit;

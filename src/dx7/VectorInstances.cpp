@@ -41,5 +41,6 @@ void (Screens::*gPushScreen)(DX7Screen *const &) = &Screens::push_back;
 void (VideoModes::*gPushVideoMode)(const GEVideoMode &) = &VideoModes::push_back;
 void (Surfaces::*gPushSurface)(GESurface *const &) = &Surfaces::push_back;
 Screens::iterator (Screens::*gEraseScreen)(Screens::iterator) = &Screens::erase;
+Surfaces::iterator (Surfaces::*gEraseSurface)(Surfaces::iterator) = &Surfaces::erase;
 
 #endif

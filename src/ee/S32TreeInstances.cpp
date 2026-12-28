@@ -123,6 +123,14 @@ typedef S32 Key24;
 typedef std::pair<const Key24, EECPMilitaryAidPackage *> Value24;
 typedef std::tree<Key24, Value24, std::less<Key24>, std::allocator<Value24> > Tree24;
 
+typedef S32 Key25;
+typedef std::pair<const Key25, std::pair<S32, S32> > Value25;
+typedef std::tree<Key25, Value25, std::less<Key25>, std::allocator<Value25> > Tree25;
+
+typedef unsigned char Key26;
+typedef std::pair<const Key26, bool> Value26;
+typedef std::tree<Key26, Value26, std::less<Key26>, std::allocator<Value26> > Tree26;
+
 #include "../dinkum/TreeInstances.h"
 struct TreeInstances {
 #include "S32TreeInstances.inl"

@@ -71,8 +71,8 @@ public:
     void FUN_00482028();                    // the last unit isn't its any more
     bool FUN_0048206e(EEComplexUnit *unit);         // it has lost a unit
     bool FUN_00482344(EEComplexUnit *from, EEComplexUnit *to);      // a unit has become another
-    bool FUN_00444767() const;              // whether it has none any more
-    EEComplexUnit *FUN_00444760() const;    // the last
+    bool FUN_00444767() const { return mUnits.size() == 0; }    // whether it has none any more
+    EEComplexUnit *FUN_00444760() const { return mUnits.back().mUnit; }    // the last
     float FUN_00484d5a();                   // mPart anew
     U16 GetContinent() const { return mContinent; }                 // (our name)
     U32 FUN_00484d94() const { return mUnits.size(); }

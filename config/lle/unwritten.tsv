@@ -49,7 +49,6 @@
 10035d97	library	std::vector::end: the same code for more than 12 types, one name says too little
 10035ee4	library	std::vector::begin: the same code for more than 12 types, one name says too little
 10041dda	library	std::vector::constructor: what our function that calls it has there
-100438b0	library	std::Partition: what our function that calls it has there
 100446ce	library	std::tree_base::constructor: what our function that calls it has there
 1004a5dd	library	std::copy: the same code for more than 12 types, one name says too little
 1004a5fd	library	std::vector_iterator::operator+: the same code for more than 12 types, one name says too little

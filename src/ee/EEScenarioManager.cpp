@@ -91,12 +91,12 @@ S32 LoadAll(U32 major, U32 minor, FSFile *file, std::vector<T> &things)
 }
 
 template <class T>
-S32 SaveAll(U32 major, U32 minor, FSFile *file, std::vector<T> &things)
+S32 SaveAll(U32 major, U32 minor, FSFile *file, const std::vector<T> &things)
 {
     U32 count = things.size();
     S32 result = file->Write(count);
 
-    for (typename std::vector<T>::iterator at = things.begin(); at != things.end() && result == keseOK; ++at)
+    for (typename std::vector<T>::const_iterator at = things.begin(); at != things.end() && result == keseOK; ++at)
         result = (*at).Save(major, minor, file);
     return result;
 }
@@ -166,7 +166,7 @@ S32 EESMDialogMessage::Load(U32 major, U32 minor, FSFile *file)
     return result;
 }
 
-S32 EESMDialogMessage::Save(U32 major, U32 minor, FSFile *file)
+S32 EESMDialogMessage::Save(U32 major, U32 minor, FSFile *file) const
 {
     S32 result;
 

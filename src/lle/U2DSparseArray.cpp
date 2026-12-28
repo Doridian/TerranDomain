@@ -166,7 +166,10 @@ U2DPoint<S32> U2DSparseArrayPointContainer::ComputeCenterPoint(bool isContained)
 {
     std::vector<U2DPoint<S32> > points;
     BuildPointList(points, 1);
-    return UComputeCenterPoint(points, isContained);
+
+    U2DPoint<S32> center = U2DPoint<S32>(UComputeCenterPoint(points, isContained));
+
+    return center;
 }
 
 bool U2DSparseArrayPointContainer::Contains(const U2DPoint<S32> &point) const

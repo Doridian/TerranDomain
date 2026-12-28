@@ -4,6 +4,7 @@
 
 #include "LLEApi.h"
 #include "UMath.h"
+#include "../common/Spend.h"
 #include "../common/StaticAssert.h"
 
 #include <vector>
@@ -17,14 +18,19 @@ public:
 #if defined(GE2DPOINT_XY_IMPORTED) && !defined(PORT)
     GE2DPoint(float x, float y);                        // as below, for this one
 #else
-    GE2DPoint(float x, float y) { mX = x; mY = y; }
+    GE2DPoint(float x, float y)
+    {
+        SPEND(1, -x);                                   // for the inliner: it cost more than what it leaves
+        mX = x;
+        mY = y;
+    }
 #endif
     GE2DPoint(S32 x, S32 y) { mX = (float)x; mY = (float)y; }
 #if defined(GE2DPOINT_COPY_IMPORTED) && !defined(PORT)
     // some of the game's files call lle's: they define this before they include it
     GE2DPoint(const GE2DPoint &other);
 #else
-    GE2DPoint(const GE2DPoint &other) { *this = other; }
+    GE2DPoint(const GE2DPoint &other) { mX = other.mX; mY = other.mY; }
 #endif
     ~GE2DPoint() {}
 

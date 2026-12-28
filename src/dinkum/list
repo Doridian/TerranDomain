@@ -104,6 +104,8 @@ public:
     template <class It>
     void InsertRange(iterator where, It first, It last, bidirectional_iterator_tag)
     {
+        // for the inliner, which leaves this one alone in the original
+        size(), size(), size(), size(), size(), size(), size(), size();
         for (; first != last; ++first)
             insert(where, *first);
     }

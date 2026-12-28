@@ -686,7 +686,7 @@ bool EECPCivilizationManager::FUN_0046d485()
 
 S32 EECPCivilizationManager::FUN_0046d4a7(U32 major, U32 minor, FSFile &file)
 {
-    std::vector<std::pair<S32, S32> > unused;
+    std::vector<U2DPoint<S32> > unused;         // of a type with a destructor; nothing else shows
     U32 id;
     S32 result = mResources->FUN_0048c5b2(major, minor, file);
 

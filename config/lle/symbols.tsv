@@ -168,6 +168,7 @@
 100428f3	func	?RemoveMarked@?$U2DGrahamsAlgorithm@M@@AAEXXZ	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 100429de	func	?Scan@?$U2DGrahamsAlgorithm@M@@AAEXAAV?$vector@V?$U2DPoint@M@@V?$allocator@V?$U2DPoint@M@@@std@@@std@@@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 10043012	func	??M?$U2DPoint@M@@QBE_NABV0@@Z	our name for the member, by what it does for U2DPolygon<float> and U2DConvexHull<float>, the only ones who call it
+100438b0	func	?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@M@@PAUIndexedPoint@4@@Z	Sort calls it, as ee:00418abf
 10043e4a	func	??RIsBefore@?$U2DGrahamsAlgorithm@M@@QBE_NABUIndexedPoint@1@0@Z	our name for the member: called by the sort of U2DGrahamsAlgorithm<float>, whose class the RTTI names
 10043e98	func	?IsNearer@IsBefore@?$U2DGrahamsAlgorithm@M@@QBE_NABUIndexedPoint@2@0@Z	our name for the member: called by U2DGrahamsAlgorithm<float>, whose class the RTTI names
 1004770e	func	??0QuantizedVectorArray@GEVector@@QAE@XZ	our name: the static table behind GEVector::GetQuantizedVersion, and what takes it away
@@ -212,6 +213,7 @@
 1005e73f	func	ShutdownThreads	our name: what TSInitialize registers with URegisterShutdown
 1005e85f	func	?TMShutdown@@YAX_N@Z	code: TMInitialize registers it with URegisterShutdown; our name
 10060938	func	?InsertBefore@?$UList@VU2DSparseArrayPointContainerNode@@@@QAEXPAU?$UListNode@VU2DSparseArrayPointContainerNode@@@@ABVU2DSparseArrayPointContainerNode@@@Z	our name for the member: takes its node from the pool of UListNode<U2DSparseArrayPointContainerNode>, whose class the RTTI names
+100609ab	func	?UComputeCenterPoint@@YA?AV?$U2DPoint@J@@ABV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@_N@Z	the center of a list of points; what calls it matches
 10060d55	func	??0?$UMemoryPool@U?$UListNode@U?$UListNode@VU2DSparseArrayPointContainerNode@@@@@@@@QAE@XZ	its vtable, whose class the RTTI names
 1006140c	func	ReadSource	our name: the callback that Compress and Decompress give to implode and explode to read with
 10061461	func	WriteDestination	our name: the callback that Compress and Decompress give to implode and explode to write with

@@ -192,6 +192,7 @@ bool EECPASGAir::FUN_0045bd56()
     EECPIntelligencePlayerFile *file = mGroup->mCommander->GetFile(mGroup->mTask.mPlayer);
     float reach = (float)mReach;
 
+    SPEND(15, mUnits.size());
     while (!mUnknown188->FUN_00444767()) {
         EEComplexUnit *unit = mUnknown188->FUN_00444760();
 

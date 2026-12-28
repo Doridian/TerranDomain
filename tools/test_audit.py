@@ -114,13 +114,12 @@ def main() -> int:
         check("a template's member with another one's number", a.misplaced(), [(name, 0x401200, 0x401100)])
 
         table = Path(d) / "helpers.tsv"
-        table.write_text("# a comment\n?Get@*@@QAEHXZ\t-\twhy\n?Get@A@@QAEHXZ\t00401100\twhy\n?Put@*\t*\twhy\n")
+        table.write_text("# a comment\n?Get@*@@QAEHXZ\twhy\n?Get@A@@QAEHXZ\twhy\n?Put@*\twhy\n")
         rows = audit.Table(audit.table(table))
-        check("rows", [rows.find(n, at) is not None for n, at in (
-            ("?Get@B@@QAEHXZ", 0), ("?Get@B@@QAEHXZ", 0x401100), ("?Get@A@@QAEHXZ", 0x401100), ("?Put@B@@QAEHXZ", 0x401100))],
-            [True, False, True, True])
-        check("rows without use", list(rows.unused), [])
-        for wrong in ("?B@@YAHXZ\t-\twhy\n?A@@YAHXZ\t-\twhy\n", "?A@@YAHXZ\t-\t \n", "?A@@YAHXZ\t1000\twhy\n"):
+        check("rows", [rows.find(n) is not None for n in ("?Get@B@@QAEHXZ", "?Get@A@@QAEHXZ", "?Set@B@@QAEHXZ")], [True, True, False])
+        check("rows without use", [r.symbol for r in rows.unused], ["?Put@*"])
+        # the last two: a row with an address, which would hide a whole function
+        for wrong in ("?B@@YAHXZ\twhy\n?A@@YAHXZ\twhy\n", "?A@@YAHXZ\t \n", "?A@@YAHXZ\t-\twhy\n", "?A@@YAHXZ\t00401100\twhy\n"):
             table.write_text(wrong)
             try:
                 check(repr(wrong), audit.table(table), "an error")
@@ -146,6 +145,16 @@ def main() -> int:
     same = difflib.SequenceMatcher(None, [x for x, _ in side], [x for x, _ in side], autojunk=False)
     check("the same cases", fcompare.different_cases(side, side, at, at, ways[0], ways[0], same), [])
     check("other cases", fcompare.different_cases(side, side, at, at, ways[1], ways[0], same), [(1, 0, 0x12, 0xC), (1, 1, 0xC, 0x12)])
+    # what unwritten.tsv says is another type's code: a call may go elsewhere, the numbers may not
+    with tempfile.TemporaryDirectory() as d:
+        path, rows = Path(d) / "one.obj", Path(d) / "unwritten.tsv"
+        path.write_bytes(coff([("?Get@One@@QAEHXZ", ONE, "", False)]))
+        rows.write_text("# text\n00401100\tlibrary\tX: another type's is the same code\n00401300\tpiece\tof a switch\n")
+        check("rows that claim the same code", audit.claimed(rows), [0x401100])
+        before = audit.exe
+        setattr(audit, "exe", lambda: original)
+        check("the same code as ours", audit.unlike([0x401100, 0x401200], [path]), [0x401200])
+        setattr(audit, "exe", before)
     # a function that is only jumped to, counted as a part of the one that jumps, with another one in between
     for code, size in ((b"\x90\xeb\x0e", 3), (b"\x90\x90\x90", 0x20)):
         original.code.update({0x401600: code, 0x401603: b"\xc3", 0x401611: ONE})

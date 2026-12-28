@@ -84,6 +84,11 @@ typedef std::vector<Item18> Vector18;
 typedef DbPremadeCivRow Item19;
 typedef std::vector<Item19> Vector19;
 
+class GERasterizer;
+typedef std::vector<GERasterizer *> Rasterizers;
+
+GERasterizer *&(Rasterizers::*gRasterizerAt)(size_t) = &Rasterizers::operator[];       // EmpireEarthParts' isn't optimised
+
 #define INSERT(N) void (Vector##N::*gInsertPlain##N)(Vector##N::iterator, size_t, const Item##N &) = &Vector##N::insert;
 #define RESERVE(N) void (Vector##N::*gReserve##N)(size_t) = &Vector##N::reserve;
 INSERT(1)

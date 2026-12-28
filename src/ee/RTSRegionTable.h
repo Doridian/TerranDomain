@@ -22,9 +22,11 @@ public:
     T &FUN_00492969(S32 index);
     void FUN_00625c84(const T &unit)            // takes one out
     {
-        typename std::vector<T>::iterator found = std::find(mUnits.begin(), mUnits.end(), unit);
-        if (found != mUnits.end())
-            mUnits.erase(found);
+        for (typename std::vector<T>::iterator at = mUnits.begin(); at != mUnits.end(); ++at)
+            if (*at == unit) {
+                mUnits.erase(at);
+                break;
+            }
     }
 
     void FUN_004ea4f2(const T &unit) { mUnits.push_back(unit); }

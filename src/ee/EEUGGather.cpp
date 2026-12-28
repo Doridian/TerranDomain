@@ -309,8 +309,18 @@ Farther_0060f5ea::Farther_0060f5ea(EEComplexUnit *unit, const U2DPoint<S32> &til
 {
     mUnit = unit;
     EEAIPathSector *sector = DAT_00917bc8.FUN_00425fd4(tile);
-    mUnknown10 = sector != NULL ? sector->mNumber : 0;
-    mLocation.SetXY(unit->mModel.GetLocation().GetX(), unit->mModel.GetLocation().GetY());
+    U16 number;
+
+    if (sector != NULL)
+        number = sector->mNumber;
+    else
+        number = 0;
+    mUnknown10 = number;
+
+    float y = unit->mModel.GetLocation().GetY();
+
+    mLocation.SetX(unit->mModel.GetLocation().GetX());
+    mLocation.SetY(y);
 }
 
 void EEUGGather::FUN_0061029e(EEComplexUnit *unit)

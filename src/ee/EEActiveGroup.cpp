@@ -1359,12 +1359,12 @@ bool EEActiveGroup::FUN_005df23d(const GE3DPoint &location)
             isTaken = true;
             break;
         }
-        GE2DPoint at = i->second.Get2DPoint();
-        U2DPoint<S32> tile;
-        tile.SetXY((S32)at.GetX(), (S32)at.GetY());
-        GE2DPoint to = location.Get2DPoint();
-        U2DPoint<S32> toTile;
-        toTile.SetXY((S32)to.GetX(), (S32)to.GetY());
+        GE2DPoint at;
+        at.SetXY(i->second.GetX(), i->second.GetY());
+        U2DPoint<S32> tile(at);
+        GE2DPoint to;
+        to.SetXY(location.GetX(), location.GetY());
+        U2DPoint<S32> toTile(to);
         U2DPoint<S32> region = EEWorld::DAT_00918300.GetMap()->mUnitRegions->GetRegion(tile.GetX(), tile.GetY());
         U2DPoint<S32> toRegion;
         toRegion.SetXY(toTile.GetX() / EEWorld::DAT_00918300.GetMap()->mUnitRegions->mTilesPerRegion,

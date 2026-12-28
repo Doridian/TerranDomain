@@ -269,8 +269,7 @@ void EESETSETMiniMapFlare::FUN_0057e942(Class_00571b93 *controls)
     gResource->GetString(0x76af, text);
     PUT_RADIO(controls->mRadios[1]);
 
-    location.SetX(controls->mRadios[1]->GetRectangle().GetRight() + 10.0f);
-    location.SetY(473.0f);
+    location.SetXY(controls->mRadios[1]->GetRectangle().GetRight() + 10.0f, 473.0f);
     rectangle = PUT_SLOT(location, 175.0f, 18.0f);
     PUT_PLACE_LIST(controls->mLabels[3], controls->mReferences[1]);
     controls->mReferences[1]->SetTriggerEvent(kTriggerSelectionChanged, NULL);

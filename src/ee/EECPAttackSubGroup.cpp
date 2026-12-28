@@ -1035,6 +1035,7 @@ bool EECPAttackSubGroup::FUN_0045bd56()
     float reach = mReach;
     bool isDone;
 
+    SPEND(15, mUnits.size());
     while (!mUnknown188->FUN_00444767()) {
         EEComplexUnit *unit = mUnknown188->FUN_00444760();
 

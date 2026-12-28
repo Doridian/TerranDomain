@@ -56,16 +56,6 @@ EECPPersonnelRequest::~EECPPersonnelRequest()
     FUN_00481bc6();
 }
 
-EEComplexUnit *EECPPersonnelRequest::FUN_00444760() const
-{
-    return mUnits.back().mUnit;
-}
-
-bool EECPPersonnelRequest::FUN_00444767() const
-{
-    return mUnits.size() == 0;
-}
-
 bool EECPPersonnelRequest::FUN_0048166a(EEComplexUnit *unit)
 {
     U32 unitClass = unit->mClass->mIndex;

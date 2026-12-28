@@ -8,6 +8,7 @@
 #include <stdlib.h>
 
 #include "EmpireEarth.h"
+#include "EEMiniMap.h"
 
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
@@ -73,7 +74,6 @@
 #include "EEGameState.h"
 #include "EEGraphics.h"
 #include "EEMessage.h"
-#include "EEMiniMap.h"
 #include "EEMouse.h"
 #include "EEMusicManager.h"
 #include "EEMusicObject.h"
@@ -108,6 +108,13 @@
 #include "EEWorld.h"
 #include "EEWorldTable.h"
 #include "RTSMousePointer.h"
+
+#ifndef PORT
+// The original's file has the pools of these from its start on (EmpireEarth.cpp)
+extern template class UList<GELODVertex *>;
+extern template class UList<GELODPolygon *>;
+extern template class UList<GELODMetaVertex *>;
+#endif
 
 #define VERIFY(line, condition) \
     if (!(condition)) \

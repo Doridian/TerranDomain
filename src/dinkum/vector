@@ -85,6 +85,7 @@ public:
 
     T &operator*() const { return *(current - 1); }
     reverse_vector_iterator &operator++() { --current; return *this; }
+    reverse_vector_iterator &operator+=(ptrdiff_t count) { current -= count; return *this; }
     reverse_vector_iterator operator+(ptrdiff_t count) const { return reverse_vector_iterator(It(current.base() - count)); }
     bool operator==(const reverse_vector_iterator &other) const { return current == other.current; }
     bool operator!=(const reverse_vector_iterator &other) const { return !(*this == other); }
@@ -347,7 +348,8 @@ private:
             mFirst = items;
         } else if ((size_type)(end() - where) < count) {
             Copy(where, end(), where.base() + count);
-            It middle = first + (end() - where);
+            It middle = first;
+            middle += end() - where;
             Copy(middle, last, mLast);
             if (0) {
                 Destroy(where.base() + count, mLast + count);

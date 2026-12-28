@@ -2695,7 +2695,7 @@
 100366b3	-	match	
 100366e9	-	match	
 100366fe	GERhombus::GERhombus	match	
-10036844	GERhombus::ComputeRotation	equiv	
+10036844	GERhombus::ComputeRotation	match	
 10036a89	GESurface::LoadBMP	match	
 10036a8f	GESurface::SaveAsBMP	equiv	
 10036d3d	GESurface::GetJPGFileAttributes	match	
@@ -2892,6 +2892,7 @@
 10043811	-	match	
 10043817	-	match	
 1004385c	-	match	
+100438b0	-	equiv	
 100439d7	-	match	
 10043a2b	-	match	
 10043b07	-	match	
@@ -3671,7 +3672,7 @@
 1005fc19	U2DSparseArrayPointContainerListHeader::Remove	match	
 1005fc87	U2DSparseArrayPointContainer::BuildPointList	match	
 1005fcdf	U2DSparseArrayPointContainer::Clear	match	
-1005fd31	U2DSparseArrayPointContainer::ComputeCenterPoint	equiv	
+1005fd31	U2DSparseArrayPointContainer::ComputeCenterPoint	match	
 1005fd86	U2DSparseArrayPointContainer::Contains	match	
 1005fdca	U2DSparseArrayPointContainer::CountContainerNodes	match	
 1005fdff	U2DSparseArrayPointContainer::Create	match	
@@ -3694,6 +3695,7 @@
 1006064d	-	match	
 100608de	-	match	
 10060938	-	match	
+100609ab	-	match	
 10060b4e	-	match	
 10060bae	-	match	
 10060cbb	-	match	
@@ -4270,7 +4272,7 @@
 10079427	UIMovie::CopyData	match	
 1007944f	UIMovie::DrawPolygons	match	
 10079454	UIMovie::DrawTextA	match	
-1007946c	UIRadioButton::UIRadioButton	equiv	
+1007946c	UIRadioButton::UIRadioButton	match	
 10079670	UIRadioButton::Check	match	
 10079742	UIRadioButton::CopyData	match	
 1007979a	UIRadioButton::DrawPolygons	match	

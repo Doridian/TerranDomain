@@ -1,17 +1,14 @@
 # Functions of the game's part of .text that nobody has to write (docs/DECOMPILING.md, "Leftovers"), as they'd
 # come by themselves with what calls them, or aren't functions. Those of variables with a constructor are in statics.tsv.
 # Columns: address	whose	what. library: an instance of a template of the C++ library, or the CRT's;
-# compiler: made for a class; piece: part of another function. Sorted.
-004028dd	library	std::AdjustHeap: what our function that calls it has there
+# compiler: made for a class or a variable, or for a header's function that ours has inline; piece: part of another function. Sorted.
 00404ca6	library	std::tree::find: another type's is the same code
 0040caf5	library	std::tree::Tidy: another type's is the same code
 0040cb20	library	std::tree::erase: another type's is the same code
 0040cb91	library	std::vector::insert: what our function that calls it has there
 0040ce27	library	std::tree::EraseNodes: another type's is the same code
+0040f478	compiler	RTSTile::FUN_0040f478, for 0040e41e: ours calls it, by another way (equiv.tsv)
 0040fecc	library	std::vector::push_back: another type's is the same code
-00411719	library	std::tree::Tidy: another type's is the same code
-00411744	library	std::tree::erase: another type's is the same code
-004117b5	library	std::tree::EraseNodes: another type's is the same code
 00411b5b	library	std::vector::push_back: another type's is the same code
 00412e70	compiler	EEAIAStarBoundedPathGoal's second vtable (at 00825bf8): sets this and jumps to its deleting destructor
 00416a68	library	std::tree::Tidy: another type's is the same code
@@ -19,13 +16,7 @@
 00416c74	library	std::tree::erase: another type's is the same code
 00416ce5	library	std::vector::constructor: another type's is the same code
 0041713d	library	std::tree::EraseNodes: another type's is the same code
-00418abf	library	std::Partition: ours differs as helpers.tsv says
-0041c2ca	library	std::tree::Tidy: another type's is the same code
-0041c2f5	library	std::tree::erase: another type's is the same code
-0041c39b	library	std::tree::EraseNodes: another type's is the same code
 0041d490	compiler	EEAIAStarPathfindingGoal's second vtable (at 0082601c): sets this and jumps to its deleting destructor
-0041db2b	library	std::tree::find: another type's is the same code
-0041dda3	library	std::tree::LowerBound: the part that 0041db2b calls; another type's is the same code
 0041e290	library	std::vector::end: another type's is the same code
 0041e72b	library	std::vector::push_back: another type's is the same code
 004214a6	compiler	EEAIAStarMachine of EEAIAStarChokePointStorage's second vtable (at 00826164): sets this and jumps to its deleting destructor
@@ -55,8 +46,14 @@
 0045fa4d	library	std::tree::erase: another type's is the same code
 0045fb18	library	std::vector::Tidy: another type's is the same code
 0045fde8	library	std::tree::EraseNodes: another type's is the same code
+00461425	compiler	the making of the map at 008cf608, which nothing reads
+0046142f	compiler	the making of the map at 008cf608, which nothing reads
 0046145b	compiler	the destructor at the exit of the static map that 0046142f makes, which registers it
+00461476	compiler	the making of the map at 008cf5f8, which nothing reads
+00461480	compiler	the making of the map at 008cf5f8, which nothing reads
 004614ac	compiler	the destructor at the exit of the static map that 00461480 makes, which registers it
+004614c7	compiler	the making of the map at 008cf5e8, which nothing reads
+004614d1	compiler	the making of the map at 008cf5e8, which nothing reads
 004614fd	compiler	the destructor at the exit of the static map that 004614d1 makes, which registers it
 00464640	library	std::tree::erase: another type's is the same code
 00464b3e	library	std::tree::EraseNodes: another type's is the same code
@@ -66,13 +63,11 @@
 00472e7f	library	std::vector::push_back: another type's is the same code
 00472eab	library	std::tree::Tidy: another type's is the same code
 00473301	library	std::tree::erase: another type's is the same code
-004733a4	library	std::tree::LowerBound: the part that 00472d82 calls; another type's is the same code
 00473717	library	std::tree::EraseNodes: another type's is the same code
 00477df0	library	std::vector::push_back: another type's is the same code
 0047a6f5	library	std::map::constructor: for the two of 004761b8; another type's is the same code
 0047bc1a	library	std::vector::push_back: another type's is the same code
 0047bda4	compiler	EEAIFOUnitSelectionScreener's destructor, which only sets the vtable; ours has it inline everywhere (EEAIFOUnitSelectionScreener.h)
-0047bdab	library	std::vector::back: ours differs as helpers.tsv says
 00484231	library	std::tree::Tidy: another type's is the same code
 004842af	library	std::tree::erase: another type's is the same code
 00484498	library	std::tree::erase: another type's is the same code
@@ -84,7 +79,6 @@
 00491cc3	library	std::make_heap: for the sort of 0048f463; another type's is the same code
 00491d07	library	std::sort_heap: for the sort of 0048f463; another type's is the same code
 00491e6d	piece	the rest of CheapestClassSorter::operator() (00491e5a)
-004921cc	library	std::Partition: for the sort of 0048f463: what our function that calls it has there
 00492340	library	std::MakeHeap: for the sort of 0048f463; another type's is the same code
 0049239d	library	std::pop_heap: for the sort of 0048f463; another type's is the same code
 00492524	library	std::PopHeap: for the sort of 0048f463; another type's is the same code
@@ -98,17 +92,25 @@
 004a640e	compiler	EEAIAStarMachine of EEAIAStarStorage's second vtable (at 00827cac): sets this and jumps to its deleting destructor
 004a6416	compiler	EEAIAStarMachine of EEAIAStarBoundedStorage's second vtable (at 00827d54): sets this and jumps to its deleting destructor
 004a641e	compiler	EEAIAStarGraphMachine of EEAIAStarGraphStorage's second vtable (at 00827cf8): sets this and jumps to its deleting destructor
-004ce5e8	library	std::Construct: for a list of WONAPI::SmartPtr; 004cc216, its insert, and WON's code call it, nothing of the game's
+004cd19e	library	std::list::Grow: for 00519c8d; only declared in src/dinkum, as it does nothing but refuse too many
 004d0945	library	std::vector::resize: another type's is the same code
 004d4d10	library	std::vector::Buy: another type's is the same code
 004d8db3	library	std::deque::constructor: what our function that calls it has there
 004e7987	library	std::vector_iterator::operator+: another type's is the same code
-004f0f1a	library	std::vector::insert: what our function that calls it has there
-004f1352	library	std::fill: another type's is the same code
-004f136f	library	std::copy_backward: another type's is the same code
-004f139b	library	std::Construct: another type's is the same code
+004f1459	compiler	the making and the end of the map at 008d2558, which nothing reads
+004f1463	compiler	the making and the end of the map at 008d2558, which nothing reads
+004f148f	compiler	the making and the end of the map at 008d2558, which nothing reads
 004f1d21	library	std::tree::erase: another type's is the same code
 004f1dd6	library	std::tree::EraseNodes: another type's is the same code
+004fec18	compiler	the making of the variable 008d2724 (a byte), which nothing reads
+004fec1d	compiler	the making of the variable 008d2724 (a byte), which nothing reads
+004fec25	compiler	the making and the end of the variable 008d26c0 (three deques), which nothing reads
+004fec2f	compiler	the making and the end of the variable 008d26c0 (three deques), which nothing reads
+004fec39	compiler	the making and the end of the variable 008d26c0 (three deques), which nothing reads
+004fec45	compiler	the making and the end of the variable 008d26c0 (three deques), which nothing reads
+004fec4f	compiler	the making and the end of the variable 008d26c0 (three deques), which nothing reads
+004ffe5b	compiler	the making and the end of the variable 008d26c0 (three deques), which nothing reads
+00500000	compiler	the end of EERenderObject::DAT_00912890, which 004ffff7 registers
 00504fdc	library	std::tree::Tidy: another type's is the same code
 005050f7	library	std::tree::Tidy: another type's is the same code
 0050527b	library	std::vector::Tidy: another type's is the same code
@@ -116,12 +118,45 @@
 00505529	library	std::tree::erase: another type's is the same code
 00505b9b	library	std::tree::EraseNodes: another type's is the same code
 00505bcd	library	std::tree::EraseNodes: another type's is the same code
-005066c7	library	std::vector::Tidy: another type's is the same code
+00506545	library	std::vector::operator[]: of elements of 12 bytes, for 005010a9; ours has it inline
 00510596	library	std::vector::insert: another type's is the same code
 00513ab9	compiler	EEMap's second vtable, FSRestorable's at 181708: sets this and jumps to GetChecksum
 00513ada	compiler	EEMap's second vtable: sets this and jumps to the deleting destructor
+0051c818	compiler	the making and the end of the variable 00913248, a UString with an encrypted text that nothing reads
+0051c822	compiler	the making and the end of the variable 00913248, a UString with an encrypted text that nothing reads
+0051c833	compiler	the making and the end of the variable 00913248, a UString with an encrypted text that nothing reads
+0051c83f	compiler	the making and the end of the variable 00913248, a UString with an encrypted text that nothing reads
+0051c84a	compiler	the making and the end of the variable 00913238, a UString with an encrypted text that nothing reads
+0051c854	compiler	the making and the end of the variable 00913238, a UString with an encrypted text that nothing reads
+0051c865	compiler	the making and the end of the variable 00913238, a UString with an encrypted text that nothing reads
+0051c871	compiler	the making and the end of the variable 00913238, a UString with an encrypted text that nothing reads
+0051c87c	compiler	the making and the end of the variable 00913228, a UString with an encrypted text that nothing reads
+0051c886	compiler	the making and the end of the variable 00913228, a UString with an encrypted text that nothing reads
+0051c897	compiler	the making and the end of the variable 00913228, a UString with an encrypted text that nothing reads
+0051c8a3	compiler	the making and the end of the variable 00913228, a UString with an encrypted text that nothing reads
+0051c8ae	compiler	the making and the end of the variable 00913218, a UString with an encrypted text that nothing reads
+0051c8b8	compiler	the making and the end of the variable 00913218, a UString with an encrypted text that nothing reads
+0051c8c9	compiler	the making and the end of the variable 00913218, a UString with an encrypted text that nothing reads
+0051c8d5	compiler	the making and the end of the variable 00913218, a UString with an encrypted text that nothing reads
+0051c8e0	compiler	the making and the end of the variable 00913208, a UString with an encrypted text that nothing reads
+0051c8ea	compiler	the making and the end of the variable 00913208, a UString with an encrypted text that nothing reads
+0051c8fb	compiler	the making and the end of the variable 00913208, a UString with an encrypted text that nothing reads
+0051c907	compiler	the making and the end of the variable 00913208, a UString with an encrypted text that nothing reads
+0051c912	compiler	the making and the end of the variable 009131f8, a UString with an encrypted text that nothing reads
+0051c91c	compiler	the making and the end of the variable 009131f8, a UString with an encrypted text that nothing reads
+0051c92d	compiler	the making and the end of the variable 009131f8, a UString with an encrypted text that nothing reads
+0051c939	compiler	the making and the end of the variable 009131f8, a UString with an encrypted text that nothing reads
+0051c944	compiler	the making and the end of the variable 009131e8, a UString with an encrypted text that nothing reads
+0051c94e	compiler	the making and the end of the variable 009131e8, a UString with an encrypted text that nothing reads
+0051c95f	compiler	the making and the end of the variable 009131e8, a UString with an encrypted text that nothing reads
+0051c96b	compiler	the making and the end of the variable 009131e8, a UString with an encrypted text that nothing reads
+0051c976	compiler	the making and the end of the variable 009131d8, a UString with an encrypted text that nothing reads
+0051c980	compiler	the making and the end of the variable 009131d8, a UString with an encrypted text that nothing reads
+0051c991	compiler	the making and the end of the variable 009131d8, a UString with an encrypted text that nothing reads
+0051c99d	compiler	the making and the end of the variable 009131d8, a UString with an encrypted text that nothing reads
 00521049	library	std::tree::insert: what our function that calls it has there
 0052120d	library	std::tree::InsertAt: another type's is the same code
+005217a1	library	std::Construct: for 0052120d; ours has it inline
 00526aff	library	std::vector::clear: another type's is the same code
 00531e2b	library	std::tree::clear: another type's is the same code
 00531f3d	library	std::tree::Tidy: another type's is the same code
@@ -129,21 +164,22 @@
 00531f7c	library	std::tree::Tidy: another type's is the same code
 00532063	library	std::tree::find: another type's is the same code
 00532561	library	std::tree::erase: another type's is the same code
-005325f3	library	std::tree::erase: another type's is the same code
 00532c0a	library	std::tree::EraseNodes: another type's is the same code
-00533168	library	std::tree::iterator::Previous: what our function that calls it has there
-00533359	library	std::Construct: another type's is the same code
-00539f6d	library	std::vector::begin: what our function that calls it has there
-00539f94	library	std::vector::end: what our function that calls it has there
-00539fbb	library	std::vector::erase: what our function that calls it has there
+00533a9b	compiler	the making and the end of the variable DAT_00919760, a UString whose text the original has encrypted: ours is empty (EEWorld.cpp)
+00533aa5	compiler	the making and the end of the variable DAT_00919760, a UString whose text the original has encrypted: ours is empty (EEWorld.cpp)
+00533ab6	compiler	the making and the end of the variable DAT_00919760, a UString whose text the original has encrypted: ours is empty (EEWorld.cpp)
+00533ac2	compiler	the making and the end of the variable DAT_00919760, a UString whose text the original has encrypted: ours is empty (EEWorld.cpp)
+00533c49	compiler	the making and the end of the variable EEWorld::DAT_00918300, which ours has as a member of the class, so that its initialiser asks first
+00533c53	compiler	the making and the end of the variable EEWorld::DAT_00918300, which ours has as a member of the class, so that its initialiser asks first
+00533c5d	compiler	the making and the end of the variable EEWorld::DAT_00918300, which ours has as a member of the class, so that its initialiser asks first
+00533c69	compiler	the making and the end of the variable EEWorld::DAT_00918300, which ours has as a member of the class, so that its initialiser asks first
+0053a071	library	std::vector::Buy: without optimisation, for the vector at 00917570; another type's is the same code
 0053ba92	library	_ftol, the CRT's
+0053c409	library	std::vector::Tidy: at the exit for the vector at 00919880; another type's is the same code
 0053dab0	compiler	EEPChecksum's second vtable: sets this and jumps to the deleting destructor
-0053e53a	library	std::vector::operator=: what our function that calls it has there
 0053f7ed	library	std::vector::push_back: another type's is the same code
 0054179d	library	std::vector_iterator::constructor: another type's is the same code
-00544c58	library	std::deque::constructor: what our function that calls it has there
-00544ecc	library	std::deque::operator=: what our function that calls it has there
-00552ebb	library	std::find_if: another type's is the same code
+00547f25	compiler	EEEnvironmentManager::FUN_00547f25, for 00547b6b: ours has it inline
 0055ce84	library	std::tree::Tidy: another type's is the same code
 0055cfb7	library	std::tree::Tidy: another type's is the same code
 0055d2da	library	std::tree::erase: another type's is the same code
@@ -151,30 +187,34 @@
 0055d4ab	library	std::tree::EraseNodes: another type's is the same code
 0055d4dd	library	std::tree::EraseNodes: another type's is the same code
 0055d97e	library	std::tree::TurnRight: another type's is the same code
-00598e26	library	std::vector::Xlen: another type's is the same code
+0059dd79	library	std::vector::operator[]: of elements of 16 bytes, for 0059b350; ours has it inline
 005a5486	library	std::vector::erase: another type's is the same code
+005ab22e	piece	the rest of the function at 005ab0d2
 005b40ef	library	std::vector::push_back: another type's is the same code
+005b47a0	compiler	a getter of the field 30h in 80 vtables; another type's is the same code
 005b9d91	library	std::vector::begin: another type's is the same code
 005bcc5a	library	std::tree::find: another type's is the same code
 005bcd50	library	std::tree::erase: another type's is the same code
-005db21d	library	std::list::constructor: ours differs as helpers.tsv says
-005db296	library	std::list::insert: of a range, which ours has inline (helpers.tsv)
-005db2bc	library	std::list::AssignRange: ours differs as helpers.tsv says
+005bd159	library	std::tree::constructor: for the map of 005bcdc1; ours has it inline
+005d12ac	piece	EEUIESSEOpen::ProcessEvent: its texts are encrypted, so ours is only for the port (EEUIESSEOpen.cpp)
+005d208a	compiler	the making and the end of the variable 00941358, a UString with an encrypted text that only 005d342a reads, for WON
+005d2094	compiler	the making and the end of the variable 00941358, a UString with an encrypted text that only 005d342a reads, for WON
+005d20a5	compiler	the making and the end of the variable 00941358, a UString with an encrypted text that only 005d342a reads, for WON
+005d20b1	compiler	the making and the end of the variable 00941358, a UString with an encrypted text that only 005d342a reads, for WON
+005d20bc	piece	the writing of a game's results for WON's server, for 005d342a, which leaves it out
+005d215e	piece	the writing of a game's results for WON's server, for 005d342a, which leaves it out
+005d2162	piece	the writing of a game's results for WON's server, for 005d342a, which leaves it out
+005d2260	piece	the writing of a game's results for WON's server, for 005d342a, which leaves it out
 005e14ba	library	std::vector::destructor: what our function that calls it has there
 005f3651	library	std::deque::Tidy: another type's is the same code
-005f36a8	library	std::deque::erase: another type's is the same code
-005f377d	library	std::copy: another type's is the same code
-005f37c0	library	std::copy_backward: another type's is the same code
-005f3803	library	std::deque::Insert: another type's is the same code
-005f772a	library	std::tree::operator=: what our function that calls it has there
 005f778a	library	std::tree::Tidy: another type's is the same code
 005f77b5	library	std::tree::insert: another type's is the same code
 005f786f	library	std::vector::push_back: another type's is the same code
 005f79bc	library	std::tree::erase: another type's is the same code
 005f7a2d	library	std::tree::InsertAt: another type's is the same code
-005f7f2c	library	std::tree::erase: another type's is the same code
 005f81e2	library	std::tree::EraseNodes: another type's is the same code
 005f842e	library	std::Construct: another type's is the same code
+005f84d8	compiler	EEAIContinentManager's, a header's inline function: ours has it inline
 005faa6b	piece	a case of the switch in 005fa9f2 (EEUCAirAnimal::FUN_0061ad41)
 005faabe	piece	a case of the switch in 005fa9f2 (EEUCAirAnimal::FUN_0061ad41)
 005fab4c	piece	a case of the switch in 005fa9f2 (EEUCAirAnimal::FUN_0061ad41)
@@ -187,15 +227,20 @@
 00603a0b	library	std::unique: another type's is the same code
 00603bee	library	std::unique_copy: another type's is the same code
 00603eaa	library	std::UniqueCopyBy: another type's is the same code
+00611ba0	library	std::Sort: the end of std::sort for Farther_0060f5ea (it uses its caller's frame)
+006129b1	compiler	EEAIContinentManager's, a header's inline function: ours has it inline
 0061abec	library	std::vector::Tidy: another type's is the same code
-00670970	library	std::vector::insert: for the vector of RandomMapTeam: what our function that calls it has there
-00670c2a	compiler	RandomMapTeam's destructor, called for 00670970; ours has none of its own
-0067137b	library	std::vector::Fill: for 00670970, the insertion of a RandomMapTeam
-00671722	library	std::vector::Copy: for 00670970, the insertion of a RandomMapTeam
-0067174e	library	std::fill: for 00670970, the insertion of a RandomMapTeam
-00671785	library	std::copy_backward: for 00670970, the insertion of a RandomMapTeam
-006719b3	library	std::Construct: for 00670970, the insertion of a RandomMapTeam
-0067251a	compiler	RandomMapTeam's copy constructor, called for 00670970; ours (common/RandomMap.h) is inline
+006263cb	compiler	EEUCAirplane's constructor, for 0062188d: ours has it inline
+0062642d	compiler	EEUCBasicPriest's constructor, for those of its kinds: ours has it inline
+006264a3	compiler	EEUCBuilding's constructor, for 0062188d: ours has it inline
+00626540	compiler	EEUCLand's constructor, for 0062188d: ours has it inline
+00626630	compiler	EEUCSubmergedNaval's constructor, for 0062188d: ours has it inline
+0064c1e7	compiler	the making and the end of the variable 00942628, the 32 players' names in a table that nothing reads
+0064c1f1	compiler	the making and the end of the variable 00942628, the 32 players' names in a table that nothing reads
+0064c37a	compiler	the making and the end of the variable 00942628, the 32 players' names in a table that nothing reads
+0064c386	compiler	the making and the end of the variable 00942628, the 32 players' names in a table that nothing reads
+0065cdf9	compiler	EEUIEMGShowPreviousMessages's constructor: ours has it inline
+00661872	compiler	the destructors of two UStrings of 00660c45's structure: ours has it inline
 00683620	library	operator delete[], VC6's: calls operator delete
 00683640	library	operator new[], VC6's: calls operator new
 00683660	library	operator new(nothrow), VC6's: malloc and the new handler

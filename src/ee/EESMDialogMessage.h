@@ -14,7 +14,7 @@ public:
     EESMDialogMessage();
     EESMDialogMessage(const EESMDialogMessage &other);
     virtual S32 Load(U32 major, U32 minor, FSFile *file);
-    virtual S32 Save(U32 major, U32 minor, FSFile *file);
+    virtual S32 Save(U32 major, U32 minor, FSFile *file) const;
 
     void operator=(const EESMDialogMessage &other);
 

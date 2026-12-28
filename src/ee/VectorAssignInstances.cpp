@@ -4,7 +4,10 @@
 #ifndef PORT
 
 #define DINKUM_ASSIGN
+#include "../common/RandomMap.h"
 #include "../common/Types.h"
+#include "../lle/GE2DPoint.h"
+#include "../lle/UWideString.h"
 #include "../lle/ESChecksum.h"
 #include "../lle/GE3DPoint.h"
 #include "../lle/GEColor.h"
@@ -29,6 +32,7 @@ typedef std::vector<GEColor> Colors;
 ASSIGN(1, U16)
 ASSIGN(2, U32)
 ASSIGN(3, UnitAndPlayer)
+ASSIGN(17, bool)
 
 // objects
 ASSIGN(4, EECPUnitRequirement)
@@ -41,5 +45,8 @@ ASSIGN(10, Colors)
 ASSIGN(11, PointAndNumber)
 ASSIGN(12, Tile)
 ASSIGN(13, WallLine)
+ASSIGN(14, GE2DPoint)
+ASSIGN(15, RandomMapClump)
+ASSIGN(16, UWideString)
 
 #endif

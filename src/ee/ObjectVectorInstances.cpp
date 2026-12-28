@@ -173,6 +173,12 @@ typedef std::vector<Item42> Vector42;
 typedef U2DGrahamsAlgorithm<S32>::IndexedPoint Item43;
 typedef std::vector<Item43> Vector43;
 
+typedef EEE3DSnowFlake Item44;
+typedef std::vector<Item44> Vector44;
+
+typedef RandomMapTeam Item45;
+typedef std::vector<Item45> Vector45;
+
 #define INSERT(N) void (Vector##N::*gInsertObject##N)(Vector##N::iterator, size_t, const Item##N &) = &Vector##N::insert;
 #define RESERVE(N) void (Vector##N::*gReserve##N)(size_t) = &Vector##N::reserve;
 INSERT(1)
@@ -217,6 +223,8 @@ INSERT(40)
 INSERT(41)
 INSERT(42)
 INSERT(43)
+INSERT(44)
+INSERT(45)
 size_t (Vector2::*gSize2)() const = &Vector2::size;
 const Item22 &(Vector22::*gConstIndex22)(size_t) const = &Vector22::operator[];
 

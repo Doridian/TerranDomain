@@ -14,10 +14,11 @@ helper is compared with what is at the address that the original calls.
 4. What is left of ours that isn't inline has no address at all: nobody compares
    it, and the hook leaves the original's in. It needs a name in symbols.tsv.
 
-One that doesn't has a row in config/<module>/helpers.tsv: symbol (* stands for anything),
-address, and what differs. One that the original has only inline has - for the address, and
-so has one of 4 that it doesn't have at all; * is for all of a template's instances. An address name in a template's member is checked,
-too: the hook takes every instance of it for the function at that address.
+One that doesn't match gets a name in symbols.tsv and a row in equiv.tsv, with a test, as any
+other function. One that the original has only inline, or doesn't have at all, has a row in
+config/<module>/helpers.tsv: symbol (* stands for anything), and what is inline where. An address
+name in a template's member is checked, too: the hook takes every instance of it for the function
+at that address.
 """
 from __future__ import annotations
 
@@ -37,8 +38,7 @@ import fcompare
 import learn
 import modules
 
-NOWHERE = 0         # a row's address for a helper that the original has only inline
-ANYWHERE = -1       # and for a template whose instances differ all in the same way
+NOWHERE = 0         # the address of a helper that the original has only inline
 THUNK = 32          # the most bytes of a function that only hands its parameters on
 UNLIKE = 0.4        # how much of the only function it can be has to be like ours
 
@@ -69,7 +69,6 @@ class Facts(NamedTuple):
 
 class Row(NamedTuple):
     symbol: str
-    address: int
     reason: str
 
 
@@ -115,33 +114,28 @@ def load(path: Path) -> Facts:
 def table(path: Path) -> list[Row]:
     """helpers.tsv."""
     out: list[Row] = []
-    last = ("", -2)
     for n, line in enumerate(path.read_text().splitlines() if path.exists() else [], 1):
         if not line.strip() or line.startswith("#"):
             continue
         c = line.split("\t")
-        if len(c) != 3 or not c[2].strip() or not re.fullmatch(r"-|\*|[0-9a-f]{8}", c[1]):
-            raise SystemExit(f"{path.name}:{n}: want symbol, address (or - or *), reason")
-        at = NOWHERE if c[1] == "-" else ANYWHERE if c[1] == "*" else int(c[1], 16)
-        if (c[0], at) <= last:
-            raise SystemExit(f"{path.name}:{n}: not sorted by symbol and address, or twice")
-        last = (c[0], at)
-        out.append(Row(c[0], at, c[2]))
+        if len(c) != 2 or not c[1].strip():
+            raise SystemExit(f"{path.name}:{n}: want symbol, reason. A function that the original has goes in symbols.tsv and equiv.tsv")
+        if out and c[0] <= out[-1].symbol:
+            raise SystemExit(f"{path.name}:{n}: not sorted by symbol, or twice")
+        out.append(Row(*c))
     return out
 
 
 class Table:
-    """Which row a helper has, and which rows are used."""
+    """Which row a helper has that the original has only inline, and which rows are used."""
 
     def __init__(self, rows: list[Row]) -> None:
-        self.exact = {(r.symbol, r.address): r for r in rows if "*" not in r.symbol}
+        self.exact = {r.symbol: r for r in rows if "*" not in r.symbol}
         self.patterns = [(re.compile(".*".join(map(re.escape, r.symbol.split("*")))), r) for r in rows if "*" in r.symbol]
         self.unused = dict.fromkeys(rows)
 
-    def find(self, name: str, address: int) -> Row | None:
-        row = self.exact.get((name, address))
-        if row is None:
-            row = next((r for p, r in self.patterns if r.address in (address, ANYWHERE) and p.fullmatch(name)), None)
+    def find(self, name: str) -> Row | None:
+        row = self.exact.get(name) or next((r for p, r in self.patterns if p.fullmatch(name)), None)
         if row is not None:
             self.unused.pop(row, None)
         return row
@@ -225,6 +219,30 @@ def nearest(job: tuple[str, list[tuple[str, dict[int, float]]]]) -> list[tuple[s
     return out
 
 
+def claimed(path: Path) -> list[int]:
+    """unwritten.tsv's rows that say that another type's instance is the same code: that has to be one of ours."""
+    lines = path.read_text().splitlines() if path.exists() else []
+    return [int(c[0], 16) for c in (x.split("\t") for x in lines if x[:1] != "#") if "the same code" in c[2]]
+
+
+def unlike(addresses: Iterable[int], objs: Iterable[Path]) -> list[int]:
+    """Those of the original's functions that no function of ours in any object is like."""
+    left = {at: exe().read(at, exe().size(at) or 0).rstrip(b"\x90\xcc") for at in addresses}
+    lengths = {len(code) for code in left.values()}
+    for path in objs:
+        obj, functions = coff(str(path))
+        for fn in functions.values():
+            code = obj.sections[fn.sec - 1].data[fn.start:fn.end].rstrip(b"\x90\xcc")
+            if len(code) not in lengths:
+                continue
+            filled = {at - fn.start + i for at in obj.sections[fn.sec - 1].relocs if fn.start <= at < fn.end for i in range(4)}
+            for at in [a for a, theirs in left.items() if len(theirs) == len(code)
+                       and all(x == y or i in filled for i, (x, y) in enumerate(zip(code, theirs)))]:
+                if compare(obj, fn, at) == "match":
+                    del left[at]
+    return sorted(left)
+
+
 # --- all of a module's objects --------------------------------------------------------
 
 class Audit:
@@ -233,6 +251,7 @@ class Audit:
         self.jobs = jobs
         self.exe = exe()
         self.home: dict[str, str] = {}              # the object that has a function's body
+        self.homes: dict[str, dict[str, list[Ref]]] = defaultdict(dict)     # all that have it, with what it calls there
         self.refs: dict[str, list[Ref]] = {}
         self.placed: dict[str, int] = {}
         self.called: dict[str, dict[int, str]] = defaultdict(dict)      # by the matching ones: where, and by whom
@@ -248,6 +267,7 @@ class Audit:
             for f in found.functions:
                 if f.own:
                     self.own.add(f.name)
+                self.homes[f.name][str(path)] = f.refs
                 if f.name not in self.home or f.verdict == "match":
                     self.home[f.name], self.refs[f.name] = str(path), f.refs
                 if not f.address:
@@ -316,7 +336,15 @@ class Audit:
                         self.called[name].setdefault(at, who)
                         self.guessed.add((name, at))
                 self.spread(pool)
-        out = [Finding(n, at, v, self.called[n][at]) for (n, at), v in self.verdict.items() if v != "match"]
+        proven = {at: n for (n, at), v in self.verdict.items() if v == "match"} | {at: n for n, at in self.placed.items()}
+        out = []
+        for (name, at), verdict in self.verdict.items():
+            if verdict == "match" or any(self.leads(at, to) for n, to in self.verdict if n == name and to != at
+                                         and self.verdict[n, to] == "match"):
+                continue
+            # by likeness only, and another one of ours is that function: then the original has this one inline
+            other = (name, at) in self.guessed and proven.get(at, name) != name
+            out.append(Finding(name, NOWHERE if other else at, "inline" if other else verdict, self.called[name][at]))
         out += [Finding(n, NOWHERE, "inline", who) for n, who in nowhere.items() if n not in self.called]
         return sorted(out)
 
@@ -324,13 +352,25 @@ class Audit:
         """Every helper that was found somewhere, compared there, and what it calls."""
         while todo := [(n, at) for n, ats in self.called.items() if n in self.home for at in ats
                        if (n, at) not in self.verdict and self.placed.get(n) != at and not self.leads(at, self.placed.get(n))]:
-            for part in pool.map(verdicts, self.by_object(todo)):
+            found = {(n, at): v for part in pool.map(verdicts, self.by_object(todo)) for n, at, v in part}
+            # A template's or an inline function's copies differ from object to object, by what is inline in them and
+            # whether they're optimised. The linker keeps one, and if one of ours is that, the source is right.
+            again: dict[str, list[tuple[str, int]]] = defaultdict(list)
+            for (name, at), verdict in found.items():
+                for path in self.homes[name] if verdict != "match" else ():
+                    if path != self.home[name]:
+                        again[path].append((name, at))
+            for path, part in zip(again, pool.map(verdicts, again.items())):
                 for name, at, verdict in part:
-                    self.verdict[name, at] = verdict
-                    if verdict == "match":
-                        self.follow(name, at)
-                    else:
-                        self.loose.append((name, at))
+                    if verdict == "match" and found[name, at] != "match":
+                        found[name, at] = verdict
+                        self.home[name], self.refs[name] = path, self.homes[name][path]
+            for (name, at), verdict in found.items():
+                self.verdict[name, at] = verdict
+                if verdict == "match":
+                    self.follow(name, at)
+                else:
+                    self.loose.append((name, at))
 
     def leads(self, address: int, to: int | None) -> bool:
         """Whether there's only a call or a jump to another one, which ours calls itself."""
@@ -361,16 +401,17 @@ def check(mod: modules.Module, objs: list[Path], jobs: int, whole: bool, verbose
     wrong: list[str] = []
     listed = 0
     for f in audit.run():
-        if rows.find(f.name, f.address):
+        if f.address == NOWHERE and rows.find(f.name):
             listed += 1
         elif not whole and (f.address == NOWHERE or (f.name, f.address) in audit.guessed):
             # another object may have a function that matches and calls it, which is sure
             print(f"     -            {f.name}: called by {fcompare.plain(f.by)}, has no match there; make match without SRC is sure")
         elif f.address == NOWHERE:
-            wrong.append(f"{f.name}: called by {fcompare.plain(f.by)}, but nothing that the original calls there is like it")
+            wrong.append(f"{f.name}: called by {fcompare.plain(f.by)}, but nothing that the original calls there is like it. "
+                         "If it's inline there: a row in helpers.tsv")
         else:
             wrong.append(f"{f.name}: {f.verdict} of {f.address:08x}, which the original's {fcompare.plain(f.by)} calls   "
-                         f"({audit.home[f.name]})")
+                         f"({audit.home[f.name]})   <- should match, or have its name in symbols.tsv and a row in equiv.tsv")
             if verbose:
                 obj, functions = coff(audit.home[f.name])
                 wrong[-1] = "\n".join([wrong[-1], *fcompare.compare(obj, functions[f.name], audit.exe, f.address, True)[1][1:]])
@@ -378,8 +419,10 @@ def check(mod: modules.Module, objs: list[Path], jobs: int, whole: bool, verbose
               f"{number:08x}. Name it in symbols.tsv" for name, number, at in audit.misplaced()]
     if whole:
         wrong += [f"{name}: nothing says where the original has it. Name it in symbols.tsv" for name in audit.lost()
-                  if not rows.find(name, NOWHERE)]
+                  if not rows.find(name)]
+        wrong += [f"unwritten.tsv: {at:08x} is said to be the same code as another type's, and no function of ours is"
+                  for at in unlike(claimed(mod.config / "unwritten.tsv"), objs)]
         for row in rows.unused:
-            print(f"     -            helpers.tsv: {row.symbol} at {f'{row.address:08x}' if row.address > 0 else '*' if row.address else '-'} isn't needed now")
+            print(f"     -            helpers.tsv: {row.symbol} isn't needed now")
     same = sum(v == "match" for v in audit.verdict.values())
-    return wrong, f"{same} helpers match, {listed} differ as helpers.tsv says"
+    return wrong, f"{same} helpers match, {listed} are inline in the original (helpers.tsv)"

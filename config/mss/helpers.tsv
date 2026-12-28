@@ -1,5 +1,4 @@
-# Our functions without a name in the original that differ from the original's there, but not in
-# what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
-# for anything), address (- if the original has it only inline, or not at
-# all; * for all instances), what differs.
-# Read the whole listing before adding one: a row is for good. Sorted.
+# Our functions that the original has only inline, or not at all, so that nothing can be compared with them
+# (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands for anything), where it's
+# inline. What calls them is in equiv.tsv, and is tested with them. A function that the original does have goes in
+# symbols.tsv and equiv.tsv. Sorted.

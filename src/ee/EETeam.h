@@ -57,6 +57,7 @@ public:
     ~EETeam() { delete mVictoryCondition; }
     EETeam &operator=(const EETeam &other)
     {
+        FSRestorable::operator=(other);
         mPlayers = other.mPlayers;
         return *this;
     }

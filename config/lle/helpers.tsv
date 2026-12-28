@@ -1,7 +1,5 @@
-# Our functions without a name in the original that differ from the original's there, but not in
-# what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
-# for anything), address (- if the original has it only inline, or not at all), what differs.
-# Read the whole listing before adding one: a row is for good. Sorted.
-?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@M@@PAUIndexedPoint@4@@Z	100438b0	the copy of the middle point calls the base's copy constructor in the original, in ours it is inline; the same comparisons and moves
-?UComputeCenterPoint@@YA?AV?$U2DPoint@J@@ABV?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@_N@Z	100609ab	stack slots; both parts of a point are loaded before the sums in ours, one after the other in the original, which adds them up in the same order; back() is a call in the original, inline in ours
-?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@@std@@@std@@QBEIXZ	-	inline in the original
+# Our functions that the original has only inline, or not at all, so that nothing can be compared with them
+# (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands for anything), where it's
+# inline. What calls them is in equiv.tsv, and is tested with them. A function that the original does have goes in
+# symbols.tsv and equiv.tsv. Sorted.
+?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@@std@@@std@@QBEIXZ	inline in the original

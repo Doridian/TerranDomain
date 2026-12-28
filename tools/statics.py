@@ -13,7 +13,8 @@ functions, and no hook can replace them. They're the original's if the variable 
 
   - a class's static member has a flag that says whether it's destroyed already, a variable of the file hasn't;
   - a template's static member (UList<T>::sPool) is made in every object that uses the template, and
-    what makes it is one function for all that follow each other.
+    what makes it is one function for all that follow each other. The linker keeps one object's copy of the parts,
+    optimised or not, so a part may be as any object of ours has it.
 
 Each of ours is compared with the original's that make the same variable, byte for byte, the strings
 and names as in tools/fcompare.py. Which variable it is, is known by its address, or by what comes before
@@ -160,6 +161,12 @@ class Original:
         return x == y
 
     @functools.cache
+    def copies(self, name: str) -> list["Initialiser"]:
+        """The initialisers of ours that have this function of a template's variable, each object its own copy."""
+        return [i for p in sorted((ROOT / "build" / "obj" / modules.current().name).glob("*.obj")) if name.encode() in p.read_bytes()
+                for i in object_initialisers(p) if name in i.parts]
+
+    @functools.cache
     def others(self) -> list[fcompare.Coff]:
         """The objects that have the containers' members (src/dinkum: DINKUM_BODIES)."""
         return [fcompare.Coff(p) for p in sorted((ROOT / "build" / "obj" / modules.current().name).glob("*Instances.obj"))]
@@ -175,6 +182,17 @@ class Original:
         return None
 
 
+def pair(ours: Initialiser, name: str, original: Original, a: int) -> tuple[bytes, bytes, bytearray, bytearray]:
+    """The code of a function of ours and the original's at a, and both without what the linker fills in."""
+    f = ours.parts[name]
+    code = ours.obj.sections[f.sec - 1].data[f.start:f.end]
+    theirs = original.read(a, len(code))
+    x, y = bytearray(code), bytearray(theirs)
+    for o, _, _ in ours.relocations(f):
+        x[o:o + 4] = y[o:o + 4] = b"\0\0\0\0"
+    return code, theirs, x, y
+
+
 def compare(ours: Initialiser, original: Original, root: int) -> tuple[list[int], int]:
     """The original's functions, and how many names and constants say that it's the same variable. Raises Differs."""
     exe, sure = original.exe, 0
@@ -183,14 +201,13 @@ def compare(ours: Initialiser, original: Original, root: int) -> tuple[list[int]
     done: list[int] = []
     while todo:
         name = todo.pop(0)
-        f, a = ours.parts[name], at[name]
+        a = at[name]
         done.append(a)
-        code = ours.obj.sections[f.sec - 1].data[f.start:f.end]
-        theirs = original.read(a, len(code))
-        x, y = bytearray(code), bytearray(theirs)
-        relocs = ours.relocations(f)
-        for o, _, _ in relocs:
-            x[o:o + 4] = y[o:o + 4] = b"\0\0\0\0"
+        mine, code, theirs, x, y = ours, *pair(ours, name, original, a)
+        if x != y and name.startswith("?"):     # a template's: the linker keeps one object's copy, which may be another's
+            mine, code, theirs, x, y = next(((i, *p) for i in original.copies(name) if (p := pair(i, name, original, a))[2] == p[3]),
+                                            (mine, code, theirs, x, y))
+        relocs = mine.relocations(mine.parts[name])
         if x != y:
             size = exe.sizes.get(a, 0)
             if x[:1] == b"\xf6" and y[:1] == b"\xf6" and x[7:9] == y[7:9]:
@@ -211,7 +228,7 @@ def compare(ours: Initialiser, original: Original, root: int) -> tuple[list[int]
                 continue
             if FLAG.match(s.name):
                 continue
-            c = constant(ours.obj, s)
+            c = constant(mine.obj, s)
             if c is not None:
                 if original.read(value, len(c)) != c:
                     raise Differs(f"another constant at {value:08x}")
@@ -225,7 +242,7 @@ def compare(ours: Initialiser, original: Original, root: int) -> tuple[list[int]
             known = original.address(s.name) or exe.place(s.name)
             if known not in (None, value):
                 raise Differs(f"{fcompare.plain(s.name)} is {known:08x}, not {value:08x}")
-            if original.folded(ours.obj, s, value):
+            if known == value and exe.folded_into(s.name) or original.folded(mine.obj, s, value):   # (the first: symbols.tsv says so, make match proves it)
                 sure += 1
                 continue
             if any(not fcompare.unnamed(n) for n in names):
@@ -247,7 +264,8 @@ def made(source: str, ours: list[Initialiser], original: Original) -> list[Made]
     what lies between two of these."""
     index = {a: i for i, a in enumerate(original.table)}
     where: list[int | None] = []
-    for i in ours:
+    alike: dict[int, list[int]] = {}        # by number of ours: several of the original's that are the same, as each object makes a template's
+    for k, i in enumerate(ours):
         found = None
         by_address = [r for s in i.uses if (a := original.address(s.name)) is not None and not i.is_function(s) for r in original.of.get(a, [])]
         candidates = list(by_address)
@@ -263,7 +281,14 @@ def made(source: str, ours: list[Initialiser], original: Original) -> list[Made]
                 n = 2 if r in known else 1
             if n > best:
                 found, best = r, n
+                alike[k] = []
+            if n == best:
+                alike[k].append(r)
         where.append(found)
+    for k, rs in alike.items():
+        beside = [index[w] for j in (k - 1, k + 1) if 0 <= j < len(ours) and (w := where[j]) is not None]
+        if beside and len(rs) > 1:
+            where[k] = min(rs, key=lambda r: min(abs(index[r] - x) for x in beside))
     for k, i in enumerate(ours):
         if where[k] is not None:
             continue

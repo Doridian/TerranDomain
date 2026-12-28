@@ -236,7 +236,7 @@ void EEPPatrolGroup::FUN_00552c5f(EEPlayer *player, bool isAdding)
 class IsFlagAt {
 public:
     IsFlagAt(U2DPoint<S32> tile) : mTile(tile) {}
-    bool operator()(EEComplexUnit *flag) const { return flag->GetTileX() == mTile.GetX() && flag->GetTileY() == mTile.GetY(); }
+    bool operator()(EEComplexUnit *flag) const;
 
 private:
     U2DPoint<S32> mTile;
@@ -282,4 +282,11 @@ void EEPPatrolGroup::FUN_00552c98(std::vector<U2DPoint<S32> > tiles, U32 player)
     mPoints.clear();
     mPoints = points;
     mIsLoop = true;
+}
+
+bool IsFlagAt::operator()(EEComplexUnit *flag) const
+{
+    if (flag->GetTileX() == mTile.GetX() && flag->GetTileY() == mTile.GetY())
+        return true;
+    return false;
 }

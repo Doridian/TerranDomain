@@ -5,6 +5,10 @@
 
 #include "EmpireEarth.h"
 
+// The pools of these two's lists come first in the original, as in RTSWorld.cpp
+#include "../lle/U2DSparseArrayPointContainerListHeader.h"
+#include "../lle/GELOD.h"
+
 #include "../common/Spend.h"
 #include "../lle/ErrorSystem.h"
 #include "../lle/FSArchive.h"

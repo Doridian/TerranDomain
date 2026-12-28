@@ -6280,13 +6280,14 @@ bool EEMSetWaterLevel::IsResponse(NEMessage *message)
 // with optimization in the original.
 struct Farther_004be721 {
     Farther_004be721(const U2DPoint<S32> &tile) : mTile(tile) {}
-    bool operator()(EEComplexUnit *left, EEComplexUnit *right) const;
+    bool operator()(EEComplexUnit *left, EEComplexUnit *right) const { return IsBefore(left, right); }
+    bool IsBefore(EEComplexUnit *left, EEComplexUnit *right) const;     // (our name)
 
     U2DPoint<S32> mTile;
 };
 
 #pragma optimize("", off)
-bool Farther_004be721::operator()(EEComplexUnit *left, EEComplexUnit *right) const
+bool Farther_004be721::IsBefore(EEComplexUnit *left, EEComplexUnit *right) const
 {
     bool result = false;
 

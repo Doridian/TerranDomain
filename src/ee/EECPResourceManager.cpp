@@ -232,15 +232,17 @@ void EECPResourceManager::FUN_0048a382(std::vector<EEComplexUnit *> &citizens, E
     U32 transportClass = mCivilization->FUN_0046d0ef();
     bool isMissing = true;
 
+    SPEND(8, classes.size());
     if (transportClass != 0) {
         std::deque<EEComplexUnit *> *transports = units->FUN_0048f8af(transportClass);
         EECPPersonnelRequest *request;
 
         classes.push_back(transportClass);
-        request = combat->mPersonnel->FUN_00482f68(classes, others, 0);
+        request = combat->GetPersonnel()->FUN_00482f68(classes, others, 0);
         if (request->mPresent == 1) {
-            EEComplexUnit *transport = request->mUnits.back().mUnit;
+            EEComplexUnit *transport;
 
+            transport = request->FUN_00444760();
             transport->SetUnknown324(kCarriesCitizens);
             request->FUN_00482028();
             player->FUN_005553de(transport);
@@ -1244,7 +1246,7 @@ bool EECPResourceManager::FUN_0048cc10(std::vector<EEComplexUnit *> &citizens, E
                                        EEUnit *resource)
 {
     std::vector<EEComplexUnit *> passengers;
-    std::vector<EEReplacedUnit> unused;
+    std::vector<U2DPoint<S32> > unused;         // of a type with a destructor; nothing else shows
     U2DPoint<S32> to;
 
     to.SetXY(resource->GetTileX(), resource->GetTileY());

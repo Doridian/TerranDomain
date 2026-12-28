@@ -666,7 +666,7 @@ public:
     void FUN_005f0133(float growth);                                // mGrowthRate, and the sizes by it
     void FUN_004ac71b(const U2DPoint<float> &place)                 // mUnknowndc
     {
-        if (!(mUnknowndc == place))
+        if (mUnknowndc != place)
             mUnknowndc = place;
     }
     void FUN_005f01cf(bool value);                                  // mUnknown33b

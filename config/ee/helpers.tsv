@@ -1,75 +1,31 @@
-# Our functions without a name in the original that differ from the original's there, but not in
-# what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
-# for anything), address (- if the original has it only inline, or not at all), what differs.
-# Read the whole listing before adding one: a row is for good. Sorted.
-??0?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@QAE@ABV01@@Z	005db21d	the insertion of the other list's (005db296, a loop) is a call in the original, inline in ours
-??0?$tree_base@*@std@@IAE@*	-	inline in the original, or in its constructor of the tree
-??0?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@std@@QAE@ABV01@@Z	0053a052	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	-	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
-??0EECPUGatherUnitsOfTypeAndTownAndContinent@@QAE@XZ	-	inline in the original's EECPPersonnelRequest::FUN_0048199a, which calls the base's constructor
-??0EEMAttackGround@@QAE@MM@Z	-	inline in the original
-??0Farther_0060f5ea@@QAE@PAVEEComplexUnit@@ABV?$U2DPoint@J@@@Z	0061021b	the sector's number is loaded as 16 bits in the original, widened in ours; it is stored as 16 bits
-??1?$GEGridLine@J@@QAE@XZ	-	inline in the original, which calls the vector's Tidy
-??4?$vector@VEETeam@@V?$allocator@VEETeam@@@std@@@std@@QAEAAV01@ABV01@@Z	0053e53a	std::copy and the item's deleting destructor are inline in the original, calls in ours: the same steps
-??4RasterizerEntry@@QAEAAU0@ABU0@@Z	0053a520	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-??A?$vector@PAVEECPAttackSubGroupUnit@@V?$allocator@PAVEECPAttackSubGroupUnit@@@std@@@std@@QAEAAPAVEECPAttackSubGroupUnit@@I@Z	-	inline in the original's EECPASGLand::FUN_00447dec, which calls begin() there
-??A?$vector@PAVGERasterizer@@V?$allocator@PAVGERasterizer@@@std@@@std@@QAEAAPAVGERasterizer@@I@Z	00492969	this copy of ours is compiled without global optimisation, the original's kept another object's: the same statements
-??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	-	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
-??H?$reverse_vector_iterator@V?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@std@@V?$U2DPoint@J@@@std@@QBE?AV01@H@Z	-	inline in the original's vector<U2DPoint<long>>::InsertRange
-??H?$vector_iterator@PAVGERasterizer@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z	-	inline in the original, in the vector's operator[] (00492969)
-??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	-	inline in the original
-??RIsClusterOf@@QBE_NABU?$pair@V?$U2DRectangle@J@@K@std@@@Z	-	inline in the original's find_if (004694f3)
-?AdjustHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1e2a	the units are pushed from registers in the original, from memory in ours
-?AdjustHeap@std@@YAXViterator@?$deque@PAVUWideString@@V?$allocator@PAVUWideString@@@std@@@1@HHPAVUWideString@@UEENameLess@@@Z	004028dd	the order in which two iterators are made
-?AssignRange@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@*	005db2bc	the insertion of the other list's (005db296, a loop) is a call in the original, inline in ours
-?Buy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAE_NI@Z	0053aa4a	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Buy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAE_NI@Z	0053b0f5	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Destroy@std@@YAXPAURasterizerEntry@@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Destroy@std@@YAXPAUScreenEntry@@@Z	0053abdc	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?FUN_005f284f@?$UMemoryPoolChunk@VEEComplexUnit@@@@QBEXAAV?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@@Z	005f284f	the second loop's operator[] calls the iterator's operator+ in the original, is inline in ours
-?FUN_005f82b4@?$U2DRectangle@J@@QBE?AV?$U2DPoint@J@@ABV2@@Z	005f82b4	the corners' constructors, inline and called, and with them registers and stack slots; the same corners in the same order. The test of 005f70a3 runs it
-?FUN_00625c84@?$RTSRegion@PAVEEComplexUnit@@@@QAEXABQAVEEComplexUnit@@@Z	00625c84	find is inline in the original, called in ours
-?FUN_00625c84@?$RTSRegion@PAVEEEffect@@@@QAEXABQAVEEEffect@@@Z	00625c84	find is inline in the original, called in ours
-?Get@EECliffTerrainTable@@SAPAV1@K@Z	-	inline in the original
-?GetContinent@EEAIContinentManager@@QAEPAVEEAIContinent@@G@Z	-	inline in the original
-?GetSector@EEAIContinentManager@@QAEPAVEEAIPathSector@@G@Z	-	inline in the original
-?GetSet@EEUnitSetManager@@QAEPAVEEUnitSet@@K@Z	-	inline in the original
-?GetTriggerCount@EEScenarioManager@@QBEKXZ	004a670a	mTriggers.size() behind a name, so that the compiler calls size() in 0058ca8c as the original does; ours calls this one, which is the same
-?HasUse@EECPAttackSubGroup@@QBE_NJ@Z	-	std::find is inline in the original's EECPDefenseCommander::FUN_004769f7, called in ours
-?Insert@?$list@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@V?$allocator@V?$SmartPtr@VDirEntity@WONAPI@@@WONAPI@@@std@@@std@@*	-	not called by the original's there: 005db296 calls it (004cc216). In that the value's constructor (Construct, 004ce5e8) is a call, inline in ours, and two registers changed places
-?InsertRange@?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@AAEXV?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@2@V?$reverse_vector_iterator@V?$vector_iterator@V?$U2DPoint@J@@PAV1@AAV1@@std@@V?$U2DPoint@J@@@2@1Urandom_access_iterator_tag@2@@Z	0063ac7c	the iterator's + is inline in the original, called in ours
-?InsertUnguarded@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@PAVEEComplexUnit@@UUnitIDMore@@@Z	0063ca52	the unit before is loaded and stepped to at the end of the loop in ours, at its start in the original
-?IsWorthIt@IsLandTarget@@QBE_NPAVEEComplexUnit@@@Z	-	inline in the original's 00445c85
-?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UFarther_004be721@@PAPAVEEComplexUnit@@@Z	004c1ad2	the units are pushed from registers in the original, from memory in ours; the first turn of a loop is apart in ours
-?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UShortestQueueSorter@@PAPAVEEComplexUnit@@@Z	004921cc	registers: the lengths of two queues, and the first turn of two loops is apart in ours
-?Partition@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0UUnitIDMore@@PAPAVEEComplexUnit@@@Z	0063c954	registers, and the first turn of a loop is apart in ours; the same comparisons and swaps in the same order
-?Partition@std@@YA?AV?$vector_iterator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@PAU12@AAU12@@1@V21@0UIsBefore@?$U2DGrahamsAlgorithm@J@@PAUIndexedPoint@4@@Z	00418abf	the copy of the middle point calls the base's copy constructor in the original, in ours it is inline
-?Previous@iterator@?$tree@PAVEEUnit@@U?$pair@QAVEEUnit@@K@std@@U?$less@PAVEEUnit@@@3@V?$allocator@U?$pair@QAVEEUnit@@K@std@@@3@@std@@AAEXXZ	00533168	one jump goes by way of a second test of the same flags in the original, straight on in ours
-?PushHeap@std@@YAXV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@HHPAVEEComplexUnit@@UFarther_004be721@@@Z	004c1fa9	the units are pushed from registers in the original, from memory in ours
-?SaveAll@@YAJKKPAVFSFile@@AAV?$vector@VEESMDialogMessage@@V?$allocator@VEESMDialogMessage@@@std@@@std@@@Z	005a5d42	registers
-?Tidy@?$vector@PAVEEComplexUnit@@V?$allocator@PAVEEComplexUnit@@@std@@@std@@AAEXXZ	005e14ba	the original's destructor jumps to it
-?Tidy@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
-?Tidy@?$vector@UEEReplacedUnit@@V?$allocator@UEEReplacedUnit@@@std@@@std@@AAEXXZ	0045fb18	a copy of the vector's end that nobody reads
-?Tidy@?$vector@UScreenEntry@@V?$allocator@UScreenEntry@@@std@@@std@@AAEXXZ	0053aaa9	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?Tidy@?$vector@UVideoModeEntry@@V?$allocator@UVideoModeEntry@@@std@@@std@@AAEXXZ	0053b154	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	-	inline in the original
-?back@?$vector@UUnit@EECPPersonnelRequest@@V?$allocator@UUnit@EECPPersonnelRequest@@@std@@@std@@QAEAAUUnit@EECPPersonnelRequest@@XZ	0047bdab	add of -16 for sub of 16
-?begin@?$deque@*@std@@QBE?AViterator@12@XZ	-	inline in the original
-?begin@?$vector@PAVEEEffect@@V?$allocator@PAVEEEffect@@@std@@@std@@QAE?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@2@XZ	-	inline in the original, called in ours with find
-?begin@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	00539f6d	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?clear@?$deque@*@std@@QAEXXZ	-	inline in the original
-?copy@std@@YAPAURasterizerEntry@@V?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@1@0PAU2@@Z	-	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements (at 0053a400)
-?copy@std@@YAPAVEETeam@@V?$vector_iterator@VEETeam@@PBV1@ABV1@@1@0PAV2@@Z	-	inline in the original's operator= of the vector (0053e53a), called in ours
-?end@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@XZ	00539f94	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?erase@?$vector@URasterizerEntry@@V?$allocator@URasterizerEntry@@@std@@@std@@QAE?AV?$vector_iterator@URasterizerEntry@@PAU1@AAU1@@2@V32@0@Z	00539fbb	the original's is compiled without global optimisation, as all that follows WinMain in its file: the same statements
-?fill@std@@YAXViterator@?$deque@*	-	inline in the original's deque::insert (005df61b)
-?find@std@@YA?AV?$vector_iterator@PAVEEEffect@@PAPAV1@AAPAV1@@1@V21@0ABQAVEEEffect@@@Z	-	inline in the original's RTSRegion<EEEffect *>::FUN_00625c84
-?find_if@std@@YA?AV?$vector_iterator@PAVEEComplexUnit@@PAPAV1@AAPAV1@@1@V21@0VIsFlagAt@@@Z	00552ebb	the condition is a call in the original, inline in ours
-?find_if@std@@YA?AV?$vector_iterator@U?$pair@V?$U2DRectangle@J@@K@std@@PAU12@AAU12@@1@V21@0UIsClusterOf@@@Z	004694f3	the condition is inline in the original, called in ours
-?rbegin@?$vector@PAVEETown@@V?$allocator@PAVEETown@@@std@@@std@@QAE?AV?$reverse_vector_iterator@V?$vector_iterator@PAVEETown@@PAPAV1@AAPAV1@@std@@PAVEETown@@@2@XZ	-	inline in the original's EECPUnitSelector::FUN_00495033
-?size@?$vector@PAVRTSUnit@@V?$allocator@PAVRTSUnit@@@std@@@std@@QBEIXZ	00575324	the original calls a function of the vector's owner, which has size() inline
-?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@@std@@@std@@QBEIXZ	-	inline in the original
-EEE3DVolcano|_$E*	-	what ends a static variable whose destructor is empty: a return (004f6bd2), which only atexit gets
-EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	-	inline in the original
-EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	-	inline in the original
-Walls|?IsLevel@@YA_NABVGETerrainMesh@@JJJJ@Z	-	inline in the original
+# Our functions that the original has only inline, or not at all, so that nothing can be compared with them
+# (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands for anything), where it's
+# inline. What calls them is in equiv.tsv, and is tested with them. A function that the original does have goes in
+# symbols.tsv and equiv.tsv. Sorted.
+??0?$tree_base@*@std@@IAE@*	inline in the original, or in its constructor of the tree
+??0EECPUGatherCitizenUnits@@QAE@PAVEEComputerPlayer@@@Z	inline in the original's EECPDefenseCommander::FUN_0047562c, which calls the base's constructor; called in ours
+??0EECPUGatherUnitsOfTypeAndTownAndContinent@@QAE@XZ	inline in the original's EECPPersonnelRequest::FUN_0048199a, which calls the base's constructor
+??0EEMAttackGround@@QAE@MM@Z	inline in the original
+??1?$GEGridLine@J@@QAE@XZ	inline in the original, which calls the vector's Tidy
+??A?$vector@PAVEECPAttackSubGroupUnit@@V?$allocator@PAVEECPAttackSubGroupUnit@@@std@@@std@@QAEAAPAVEECPAttackSubGroupUnit@@I@Z	inline in the original's EECPASGLand::FUN_00447dec, which calls begin() there
+??A?$vector@V?$U2DPoint@J@@V?$allocator@V?$U2DPoint@J@@@std@@@std@@QBEABV?$U2DPoint@J@@I@Z	inline in the original's U2DPolygon<long>::GetClosestPoint, which calls begin() there
+??H?$vector_iterator@PAVGERasterizer@@PAPAV1@AAPAV1@@std@@QBE?AV01@H@Z	inline in the original, in the vector's operator[] (00492969)
+??Hiterator@?$deque@*@std@@QBE?AV012@H@Z	inline in the original
+?Get@EECliffTerrainTable@@SAPAV1@K@Z	inline in the original
+?GetContinent@EEAIContinentManager@@QAEPAVEEAIContinent@@G@Z	inline in the original
+?GetSector@EEAIContinentManager@@QAEPAVEEAIPathSector@@G@Z	inline in the original
+?GetSet@EEUnitSetManager@@QAEPAVEEUnitSet@@K@Z	inline in the original
+?GetTriggerCount@EEScenarioManager@@QBEKXZ	inline in the original's EEUIESaveScenarioTriggersOnly::ProcessEvent, which calls the vector's size() (004a670a)
+?HasUse@EECPAttackSubGroup@@QBE_NJ@Z	std::find is inline in the original's EECPDefenseCommander::FUN_004769f7, called in ours
+?IsWorthIt@IsLandTarget@@QBE_NPAVEEComplexUnit@@@Z	inline in the original's 00445c85
+?U2DToFloat@@YA?AV?$U2DPoint@M@@ABV?$U2DPoint@J@@@Z	inline in the original
+?begin@?$deque@*@std@@QBE?AViterator@12@XZ	inline in the original
+?clear@?$deque@*@std@@QAEXXZ	inline in the original
+?fill@std@@YAXViterator@?$deque@*	inline in the original's deque::insert (005df61b)
+?rbegin@?$vector@PAVEETown@@V?$allocator@PAVEETown@@@std@@@std@@QAE?AV?$reverse_vector_iterator@V?$vector_iterator@PAVEETown@@PAPAV1@AAPAV1@@std@@PAVEETown@@@2@XZ	inline in the original's EECPUnitSelector::FUN_00495033
+?size@?$vector@PAVRTSUnit@@V?$allocator@PAVRTSUnit@@@std@@@std@@QBEIXZ	inline in the original's RTSPlayer::GetWaitingCount, which 005ba67e calls (00575324); ours has that one inline there
+?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@@std@@@std@@QBEIXZ	inline in the original
+EEE3DVolcano|_$E*	what ends a static variable whose destructor is empty: a return (004f6bd2), which only atexit gets
+EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	inline in the original
+EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	inline in the original
+Walls|?IsLevel@@YA_NABVGETerrainMesh@@JJJJ@Z	inline in the original

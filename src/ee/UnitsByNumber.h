@@ -11,7 +11,12 @@
 
 // By their number, the last first (our name)
 struct UnitIDMore {
-    bool operator()(EEComplexUnit *a, EEComplexUnit *b) const { return a->mUnitID > b->mUnitID; }
+    bool operator()(EEComplexUnit *a, EEComplexUnit *b) const
+    {
+        if (a->mUnitID > b->mUnitID)
+            return true;
+        return false;
+    }
 };
 
 // FUN_00603883 once more; the names are of this instance

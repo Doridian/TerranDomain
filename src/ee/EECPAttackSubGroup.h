@@ -845,7 +845,7 @@ public:
 ASSERT_SIZE(EECPASGSeaTransport, 0x1f4);
 
 // the middle of some points; or the one of them that's nearest to it
-U2DPoint<S32> FUN_00409065(std::vector<U2DPoint<S32> > &points, bool isOne);
+U2DPoint<S32> FUN_00409065(const std::vector<U2DPoint<S32> > &points, bool isOne);
 
 S32 FUN_0045049e(EEUnit *from, EEUnit *to);         // the direction from one to another, 0 to 7
 

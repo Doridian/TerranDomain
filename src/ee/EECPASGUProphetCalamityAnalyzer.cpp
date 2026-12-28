@@ -54,13 +54,14 @@ bool NearestTargetSorter::operator()(EECPASTargetUnit *first, EECPASTargetUnit *
 
 // The middle of tiles; with isOne, the one of them that's nearest to it, the first
 // of several.
-U2DPoint<S32> FUN_00409065(std::vector<U2DPoint<S32> > &points, bool isOne)
+U2DPoint<S32> FUN_00409065(const std::vector<U2DPoint<S32> > &points, bool isOne)
 {
     GE2DPoint middle(0.0f, 0.0f);
     U2DPoint<S32> result(0, 0);
     U2DPoint<S32> nearest(0, 0);
     S32 count = points.size();
 
+    SPEND(3, points.size());    // for the inliner: it leaves back() alone
     if (points.size() > 0) {
         S32 i;
 
@@ -71,12 +72,7 @@ U2DPoint<S32> FUN_00409065(std::vector<U2DPoint<S32> > &points, bool isOne)
         result.SetX((S32)middle.GetX());
         result.SetY((S32)middle.GetY());
         if (isOne) {
-            std::vector<U2DPoint<S32> >::iterator last = points.end();
-            std::vector<U2DPoint<S32> >::iterator it = points.begin();
-
-            while (it != last && !(*it == result))
-                ++it;
-            if (it == last) {
+            if (std::find(points.begin(), points.end(), result) == points.end()) {
                 nearest = points.back();
 
                 S32 least = result.DistanceToSquared(nearest);

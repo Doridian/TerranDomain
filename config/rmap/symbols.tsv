@@ -23,6 +23,7 @@
 10007b74	func	EEClumps::FindNextCenter	our name: slot 7; sets the center after the current one
 10008084	func	EEClumps::AddTile	our name: slot 8; sets the grid's flag and counts the tile
 100081bd	func	EEClumps::AddClump	our name: slot 9; one more clump, for the tiles the current one lacks
+100082ae	func	?clear@?$vector@UTilePosition@@V?$allocator@UTilePosition@@@std@@@std@@QAEXXZ	10007643 calls it, and nothing else, so that no function was seen here
 10008344	func	?insert@?$vector@URandomMapHerdPlacement@@V?$allocator@URandomMapHerdPlacement@@@std@@@std@@QAEXV?$vector_iterator@URandomMapHerdPlacement@@PAU1@AAU1@@2@IABURandomMapHerdPlacement@@@Z	what the push_back (100104f2) in FUN_1000dfb6 comes to; elements of 8 bytes; the same code as ?insert@?$vector@UTilePosition@@V?$allocator@UTilePosition@@@std@@@std@@QAEXV?$vector_iterator@UTilePosition@@PAU1@AAU1@@2@IABUTilePosition@@@Z, which the linker folds (its push_back 10008243)
 1000879f	func	EEFlatClumps::EEFlatClumps	config/rmap/classes.tsv: stores the vtable, returns this
 100087f5	func	??_GEEFlatClumps@@UAEPAXI@Z	config/rmap/classes.tsv: slot 0, the scalar deleting destructor

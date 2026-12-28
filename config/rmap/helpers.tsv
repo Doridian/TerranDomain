@@ -1,14 +1,8 @@
-# Our functions without a name in the original that differ from the original's there, but not in
-# what they do (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands
-# for anything), address (- if the original has it only inline, or not at
-# all; * for all instances), what differs.
-# Read the whole listing before adding one: a row is for good. Sorted.
-??0?$vector_iterator@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
-?clear@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
-?erase@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
-?pop_back@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
-?push_back@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
-?resize@?$vector@*	*	8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
-HeightMap|?FilterTile@@YAXAAV?$vector@V?$vector@MV?$allocator@M@std@@@std@@V?$allocator@V?$vector@MV?$allocator@M@std@@@std@@@2@@std@@JJJJMM@Z	-	our name for a part of the functions that call it, inline in the original
-Script|?PlaceUnit@@YAXAAURandomMap@@ABV?$vector@MV?$allocator@M@std@@@std@@_N2@Z	-	our name for a part of the functions that call it, inline in the original
-Script|?PrintError@@YAXPBDABVUString@@@Z	-	our name for a part of the functions that call it, inline in the original
+# Our functions that the original has only inline, or not at all, so that nothing can be compared with them
+# (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands for anything), where it's
+# inline. What calls them is in equiv.tsv, and is tested with them. A function that the original does have goes in
+# symbols.tsv and equiv.tsv. Sorted.
+??0?$vector_iterator@*	inline in the original: 8799, the plug-ins' compiler, makes an iterator where it's passed, 8168 copies it there
+HeightMap|?FilterTile@@YAXAAV?$vector@V?$vector@MV?$allocator@M@std@@@std@@V?$allocator@V?$vector@MV?$allocator@M@std@@@std@@@2@@std@@JJJJMM@Z	our name for a part of the functions that call it, inline in the original
+Script|?PlaceUnit@@YAXAAURandomMap@@ABV?$vector@MV?$allocator@M@std@@@std@@_N2@Z	our name for a part of the functions that call it, inline in the original
+Script|?PrintError@@YAXPBDABVUString@@@Z	our name for a part of the functions that call it, inline in the original
