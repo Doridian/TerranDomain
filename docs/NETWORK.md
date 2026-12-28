@@ -297,7 +297,7 @@ of a tick; and the checksum with its answer. All else above is replaceable.
 ## The lobby
 
 `EEWonNet` (00919850, NULL without the lobby; ee:004c5358 to 004cb872) is the game's side of WON's. It's **read, not
-decompiled**, so this section is less sure than the rest. From 004cb873 to 004ce7c5 is what the compiler made
+decompiled**, and stays that way (`config/ee/leftout.tsv`), so this section is less sure than the rest. From 004cb873 to 004ce7c5 is what the compiler made
 of the library's templates (strings, trees, smart pointers) and of WON's; WON's own code is further
 on, from about 0067a684. In it are other parts of the game's side, `WONAPI::EELobby...`, a second lobby drawn by WON's toolkit, which `0067f2a5` asks for.
 

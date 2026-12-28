@@ -1,0 +1,9 @@
+# Developers' code that we leave out on purpose: the game's side of WON's lobby. WON's servers are gone, so nobody
+# can run it, and a lobby of ours takes its place (docs/NETWORK.md, "The lobby": what it is, and what the game needs of it).
+# Functions in these ranges that something else needs, or that are the same code as one of ours, are in hooks.tsv.
+# Columns: start	end	what. [start, end), sorted. A range ends before what isn't the lobby's.
+004c5358	004cbe22	EEWonNet, by its path; the last ones by who calls them
+004cbe22	004cd19e	instances of templates that only EEWonNet, WON's code and each other call
+004cd229	004ce5e8	the same
+004ce60f	004ce7c5	the same
+00676f1e	00683620	WONAPI\WONLobby\GameCode\EmpireEarth\, by its files' paths (objects.tsv): the lobby drawn by WON's toolkit
