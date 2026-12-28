@@ -252,16 +252,67 @@ What the port has to get right, too. Seen in the game, each now pinned or left o
 
 With these pinned, the original does the same as itself: 40,000 ticks of `skirmish`.
 Drawing and real time make no difference either, in the 4,736 ticks of `orders` that
-were played live. (`--draw` shows little: at full speed only a few frames are drawn.)
+were played live. (`--draw` shows a frame every 8 ticks.)
+
+## What never ran
+
+A function that matches needs no game to be right; an equivalent, a table of ours, and how the parts
+work together do. `tools/coverage.py` says what no game called, and makes games:
+
+```
+tools/coverage.py never                       # after `make replay`: the equivalents no recording called, by source file
+tools/coverage.py never --all --matches       # the calls of all games played here count; the matches' names too
+tools/coverage.py scenarios --bisect          # every scenario of the player's campaigns, ours and the original's
+tools/coverage.py skirmishes 24 --first 1     # random maps with random settings, one for each seed
+tools/coverage.py saves                       # saved by ours and the original's, loaded by both: four games, all the same
+tools/coverage.py drawn                       # with frames, the camera going round the units that do something
+```
+
+`scenarios` and `skirmishes` write recordings into `build/replay/` and compare as `check` does. A skirmish that
+reaches something new goes into `config/ee/replay/` as it is (`deathmatch`, `navies`); one that names the
+player's scenarios only repeats what `scenarios` has.
+
+December 2026, all without a difference:
+
+| what | games |
+| --- | --- |
+| the campaigns' 37 scenarios, nobody at the controls, 10,000 ticks | 37 of 37 the same |
+| the same with another seed, 40,000 ticks | 37 of 37 |
+| random skirmishes, seeds 1 to 54, 20,000 ticks | 54 of 54 |
+| saved games, one of each recording, 3,000 ticks on | 28 of 28, all four ways |
+| the recordings drawn, 9,000 ticks | 28 of 28 as the original |
+
+`animals`, `carry`, `cheats`, `powers` and `wonders` were written for what was missing: predators and prey, land
+transports, every cheat and landings on a moving carrier, every bonus of a civilization and queued
+improvements, all wonders. With `deathmatch` and `navies` they reach 18 equivalents
+that the 21 recordings before them didn't.
+
+**Drawing.** `drawn` (and `play --draw`) shows a frame every 8 ticks and moves the camera to another busy unit every two
+seconds, so what's drawn runs too: 16 equivalents that nothing else calls, most of them effects. What's in
+the pictures isn't compared. A scenario's film waits for frames, so `british` and `future` go another way
+drawn than undrawn, with the original's functions as with ours.
+
+What is left, 168 equivalents of `ee`, sorted by what their source file is for. The
+first four rows are out of a recording's reach. The last three may not be: nobody has shown that they can't be reached.
+
+| where | how many | why nothing calls them |
+| --- | --- | --- |
+| the interface | 54 | menus, forms, keys, clicks, help texts and the ghosts of buildings to be placed: a replay has no player at the mouse |
+| the scenario editor | 55 | needs the editor |
+| lobby and network | 18 | WON's forms, finding and joining a game, the server's part when a host goes, empty places that computer players take |
+| debugging | 9 | text for a file that nobody asks for, memory pools' statistics, and what tells of units left over after a game |
+| effects | 11 | drawn only, and not seen by the camera yet: `EEE3DPulseCannonBall`, `EEE3DVirus`, `EEE3DSnow`, `EEE2DVortex` and others |
+| computer players | 15 | rare choices: ships (0044eade, 0044f143, 0045082a), planes (004428dd, 004430b6), land (00446d69, 0044a450), parts of a group (0045b231, 0045c8ba, 0045ca47, 0045227d, 00456d09), paths (0041e48d), timers (0046e817, 0047562c) |
+| units | 6 | repair without the means for it (0060ca22), a moving carrier (00543472), and four not looked into: 00616a49, 006220e8, 00638fb3, 006391b8 |
 
 ## The state of it
 
-December 2026, Wine Staging 11.23: all 14 recordings, 324,000 ticks or three and a half hours of
-play, are the same with our 5,573 functions and without. 2,879 of them were called
-by at least one, 486 only by the four written by hand; the rest aren't tested by this. The
-`Execute`s of ours that none calls are for the lobby and the network: `Chat`, `CivUpgradesPurchased`,
-`CivUpgradesRequested`, `FullGameOptions`, `GameOptions`, `GameRestarting`, `GameSpeed`, `LagStatus`
-and `PlayerInformation`.
+December 2026, Wine Staging 11.23: all 28 recordings, 494,000 ticks or five and a half hours of
+play, are the same with our 18,798 functions and without. 10,073 of them were called
+by at least one; the rest aren't tested by this ("What never ran"). The
+`Execute`s of ours that none calls are for the lobby, the network and films: `Chat`,
+`CivUpgradesRequested`, `EndCinematic`, `FullGameOptions`, `GameOptions`, `GameRestarting`, `GameSpeed`,
+`LagStatus`, `MigrationSlotInfo`, `PlayerInformation`, `RecordFrames` and `ZoomInfo`.
 
 `GEVector::Normalize` made wrong on purpose by one part in a million: caught after tick 1,
 as the map itself comes out differently, and named out of 349 suspects in five rounds,

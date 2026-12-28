@@ -1,0 +1,61 @@
+# A random map with five computer players, late and rich: the settings that count as a death match (made by tools/coverage.py skirmishes)
+start	random
+option	Map Type	Large Islands
+option	Reveal Map	1
+option	Difficulty Level	2
+option	Game Variant	1
+option	Map Size	2
+option	Starting Epoch	13
+option	Starting Resources	4
+option	Wonders For Victory	0
+seed	5
+computers	5
+ticks	20000
+order	64	0	Set Diplomatic Stance	0099ff02000100000000000000
+order	800	0	Add Remove Resources	009bfffe00500c0000050000000300000001
+order	1144	0	Increment Epic	006cff0300
+order	1296	0	Increment Epic	006cff0400
+order	1672	0	Add Remove Resources	009bfffe006a4b0000010000000100000001
+order	1704	0	Set Diplomatic Stance	0099ff01000400000000000000
+order	1776	0	Add Remove Resources	009bfffe00714d0000040000000300000001
+order	2440	0	Add Remove Resources	009bfffe008b290000050000000100000001
+order	2720	0	Add Remove Resources	009bfffe009a140000020000000400000001
+order	2888	0	Add Remove Resources	009bfffe003f090000030000000200000001
+order	2912	0	Add Remove Resources	009bfffe00f60b0000050000000000000001
+order	3160	0	Increment Epic	006cff0200
+order	3232	0	Add Remove Resources	009bfffe0001330000020000000100000001
+order	3360	0	Add Remove Resources	009bfffe0034190000020000000000000001
+order	3552	0	Add Remove Resources	009bfffe0032360000010000000300000001
+order	4088	0	Add Remove Resources	009bfffe00a1030000010000000200000001
+order	4112	0	Add Remove Resources	009bfffe00323d0000040000000200000001
+order	4184	0	Increment Epic	006cff0100
+order	4200	0	Add Remove Resources	009bfffe00e1040000030000000300000001
+order	4320	0	Increment Epic	006cff0500
+order	4584	0	Add Remove Resources	009bfffe0042190000010000000400000001
+order	4896	0	Add Remove Resources	009bfffe00b6040000020000000200000001
+order	5144	0	Increment Epic	006cff0300
+order	5176	0	Add Remove Resources	009bfffe009a190000030000000000000001
+order	5648	0	Add Remove Resources	009bfffe008d430000040000000000000001
+order	5816	0	Add Remove Resources	009bfffe001d450000040000000100000001
+order	5864	0	Add Remove Resources	009bfffe00b3350000030000000400000001
+order	5920	0	Add Remove Resources	009bfffe000f370000020000000300000001
+order	6024	0	Add Remove Resources	009bfffe00d2270000040000000400000001
+order	6240	0	Add Remove Resources	009bfffe008d470000010000000000000001
+order	6520	0	Set Diplomatic Stance	0099ff02000500000002000000
+order	7064	0	Set Diplomatic Stance	0099ff02000300000000000000
+order	7160	0	Increment Epic	006cff0200
+order	7888	0	Add Remove Resources	009bfffe00703e0000030000000100000001
+order	7928	0	Add Remove Resources	009bfffe00a0160000050000000200000001
+order	8064	0	Set Diplomatic Stance	0099ff04000500000001000000
+order	9040	0	Set Diplomatic Stance	0099ff05000100000002000000
+order	9144	0	Increment Epic	006cff0300
+order	9296	0	Increment Epic	006cff0400
+order	9848	0	Add Remove Resources	009bfffe003e460000050000000400000001
+order	12184	0	Increment Epic	006cff0100
+order	12320	0	Increment Epic	006cff0500
+order	13296	0	Increment Epic	006cff0400
+order	15160	0	Increment Epic	006cff0200
+order	15376	0	Set Diplomatic Stance	0099ff01000500000000000000
+order	16320	0	Increment Epic	006cff0500
+order	17144	0	Increment Epic	006cff0300
+order	17296	0	Increment Epic	006cff0400

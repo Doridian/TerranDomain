@@ -1,0 +1,36 @@
+# Orders by hand (tools/orders.py): all six wonders, a fight beside them, and the victory that three of them are
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+option	Starting Epoch	13
+option	Wonders For Victory	3
+computers	2
+ticks	22000
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe003a0000000000c8410000304201
+order	8	0	Hack A New Unit	006bfffe003b000000000000420000304201
+order	8	0	Hack A New Unit	006bfffe00f500000000001c420000304201
+order	8	0	Hack A New Unit	006bfffe000a0100000000c84100004c4201
+order	8	0	Hack A New Unit	006bfffe00130100000000004200004c4201
+order	8	0	Hack A New Unit	006bfffe000e01000000001c4200004c4201
+order	8	0	Hack A New Unit	006bfffe00960000000000f0410000404201
+order	8	0	Hack A New Unit	006bfffe00960000000000f8410000404201
+order	8	0	Hack A New Unit	006bfffe0096000000000010420000404201
+order	8	0	Hack A New Unit	006bfffe00200000000000e04100003c4201
+order	8	0	Hack A New Unit	006bfffe00010000000000e84100003c4201
+order	8	0	Hack A New Unit	006bfffe00960000000000304200003c4202
+order	8	0	Hack A New Unit	006bfffe0096000000000030420000404202
+order	8	0	Hack A New Unit	006bfffe0096000000000030420000444202
+order	8	0	Hack A New Unit	006bfffe009d0000000000344200003c4202
+order	8	0	Hack A New Unit	006bfffe009d000000000034420000444202
+order	8	0	Hack A New Unit	006bfffe0020000000000030420000344202
+order	8	0	Hack A New Unit	006bfffe0001000000000038420000404202
+order	40	1	Select Unit	0048fffe0113000001
+order	40	1	Always Add Unit To Selected Group	0076fffe0214000001
+order	40	0	Attack Unit	004cfffe020600000200
+order	400	1	Select Unit	0048fffe0316000001
+order	400	0	Repair Unit	0057fffe030b00000100
+order	3000	0	Increment Epic	006cff0200

@@ -1,0 +1,77 @@
+# Orders by hand (tools/orders.py): every cheat, and planes that land on a carrier that moves
+start	random
+option	Map Type	Small Islands
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	12
+option	Wonders For Victory	0
+computers	2
+ticks	4000
+order	8	0	Hack A New Unit	006bfffe007e00000000003a420000064201
+order	8	0	Hack A New Unit	006bfffe007e00000000003a420000224201
+order	8	0	Hack A New Unit	006bfffe0050000000000030420000004201
+order	8	0	Hack A New Unit	006bfffe0055000000000030420000084201
+order	8	0	Hack A New Unit	006bfffe0050000000000030420000104201
+order	8	0	Hack A New Unit	006bfffe0030010000000030420000184201
+order	8	0	Hack A New Unit	006bfffe0077000000000020420000344201
+order	8	0	Hack A New Unit	006bfffe002000000000001a420000cc4101
+order	8	0	Hack A New Unit	006bfffe002000000000001e420000cc4101
+order	8	0	Hack A New Unit	006bfffe002b000000000020420000b44101
+order	8	0	Hack A New Unit	006bfffe002a010000000010420000d04101
+order	8	0	Hack A New Unit	006bfffe001f000000000024420000d04101
+order	8	0	Hack A New Unit	006bfffe0095020000000028420000404200
+order	8	0	Hack A New Unit	006bfffe00950200000000304200003c4200
+order	8	0	Hack A New Unit	006bfffe009502000000002c420000244200
+order	8	0	Hack A New Unit	006bfffe0095020000000020420000284200
+order	8	0	Hack A New Unit	006bfffe00770000000000424200004e4202
+order	8	0	Hack A New Unit	006bfffe00f6000000000022420000524202
+order	8	0	Hack A New Unit	006bfffe0050000000000034420000484202
+order	24	1	Select Unit	0048fffe0108000001
+order	24	1	Always Add Unit To Selected Group	0076fffe0209000001
+order	24	1	Always Add Unit To Selected Group	0076fffe030a000001
+order	24	0	Return To Base	0090fffe030600000100
+order	24	1	Select Unit	0048fffe0406000001
+order	24	0	Path To	004dfffe04000000000000124200002e4200000001
+order	24	1	Select Unit	0048fffe0511000001
+order	24	0	Attack Unit	004cfffe050f00000100
+order	40	0	Cheat Code	0085fffe050300000001000000
+order	48	0	Cheat Code	0085fffe050400000001000000
+order	56	0	Cheat Code	0085fffe050500000001000000
+order	64	0	Cheat Code	0085fffe050600000001000000
+order	72	0	Cheat Code	0085fffe050700000001000000
+order	80	0	Cheat Code	0085fffe050800000001000000
+order	88	0	Cheat Code	0085fffe050900000001000000
+order	96	0	Cheat Code	0085fffe051600000001000000
+order	104	0	Cheat Code	0085fffe051700000001000000
+order	112	0	Cheat Code	0085fffe051800000001000000
+order	120	0	Cheat Code	0085fffe051900000001000000
+order	128	0	Cheat Code	0085fffe051b00000001000000
+order	136	0	Cheat Code	0085fffe050d00000001000000
+order	144	0	Cheat Code	0085fffe051500000001000000
+order	152	0	Cheat Code	0085fffe050d00000001000000
+order	200	1	Select Unit	0048fffe0611000001
+order	200	0	Improve Unit	0077fffe061100000100000000
+order	200	0	Improve Unit	0077fffe061100000101000000
+order	200	0	Improve Unit	0077fffe061100000102000000
+order	208	0	Attack Ground	009ffffe06000022420000b441
+order	400	1	Select Unit	0048fffe0708000001
+order	400	0	Attack Unit	004cfffe070600000200
+order	900	0	Halt Selected Group	0058fffe07
+order	900	0	Return To Base	0090fffe070700000100
+order	1000	1	Select Unit	0048fffe0807000001
+order	1000	0	Path To	004dfffe080000000000000a420000224200000001
+order	1200	0	Cheat Code	0085fffe080e00000001000000
+order	1200	0	Cheat Code	0085fffe080f00000001000000
+order	1200	0	Cheat Code	0085fffe081000000001000000
+order	1200	0	Cheat Code	0085fffe081100000001000000
+order	1200	0	Cheat Code	0085fffe081200000001000000
+order	1208	0	Cheat Code	0085fffe081400000001000000
+order	1208	1	Select Unit	0048fffe090d000001
+order	1208	1	Always Add Unit To Selected Group	0076fffe0a0e000001
+order	1208	0	Repair Unit	0057fffe0a0f00000100
+order	2000	0	Cheat Code	0085fffe0a0c0000000e000000
+order	2008	0	Cheat Code	0085fffe0a0b00000001000000
+order	2400	0	Cheat Code	0085fffe0a0100000002000000
+order	3900	0	Cheat Code	0085fffe0a1a00000001000000

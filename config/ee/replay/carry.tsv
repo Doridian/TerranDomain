@@ -1,0 +1,55 @@
+# Orders by hand (tools/orders.py): lorries, a siege tower and a wooden horse that carry soldiers, and repairs without the means for them
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	600
+option	Starting Epoch	10
+option	Wonders For Victory	0
+computers	1
+ticks	3000
+order	8	0	Cheat Code	0085fffe000b00000001000000
+order	8	0	Hack A New Unit	006bfffe00d70000000000c0410000204201
+order	8	0	Hack A New Unit	006bfffe00670000000000f0410000204201
+order	8	0	Hack A New Unit	006bfffe00d1000000000010420000204201
+order	8	0	Hack A New Unit	006bfffe008d010000000020420000304201
+order	8	0	Hack A New Unit	006bfffe001f0000000000c0410000404201
+order	8	0	Hack A New Unit	006bfffe001f0000000000c8410000404201
+order	8	0	Hack A New Unit	006bfffe001f0000000000d0410000404201
+order	8	0	Hack A New Unit	006bfffe001f0000000000d8410000404201
+order	8	0	Hack A New Unit	006bfffe001f0000000000e0410000404201
+order	8	0	Hack A New Unit	006bfffe001f0000000000e8410000404201
+order	8	0	Hack A New Unit	006bfffe001f0000000000f0410000404201
+order	8	0	Hack A New Unit	006bfffe001f0000000000f8410000404201
+order	8	0	Hack A New Unit	006bfffe002b0000000000b0410000344201
+order	8	0	Hack A New Unit	006bfffe008f0000000000f0410000484201
+order	8	0	Hack A New Unit	006bfffe00200000000000b84100003c4201
+order	8	0	Hack A New Unit	006bfffe00200000000000c04100003c4201
+order	24	1	Select Unit	0048fffe010a000001
+order	24	1	Always Add Unit To Selected Group	0076fffe020b000001
+order	24	0	Load Transport	0067fffe0206000001ffffffff00
+order	32	1	Select Unit	0048fffe030c000001
+order	32	1	Always Add Unit To Selected Group	0076fffe040d000001
+order	32	0	Load Transport	0067fffe0407000001ffffffff00
+order	40	1	Select Unit	0048fffe050e000001
+order	40	1	Always Add Unit To Selected Group	0076fffe060f000001
+order	40	0	Load Transport	0067fffe0608000001ffffffff00
+order	48	1	Select Unit	0048fffe0710000001
+order	48	0	Load Transport	0067fffe0709000001ffffffff00
+order	56	1	Select Unit	0048fffe0815000001
+order	56	0	Attack Ground	009ffffe080000b44100003642
+order	600	0	Halt Selected Group	0058fffe08
+order	600	1	Select Unit	0048fffe0906000001
+order	600	1	Always Add Unit To Selected Group	0076fffe0a07000001
+order	600	1	Always Add Unit To Selected Group	0076fffe0b08000001
+order	600	0	Path To	004dfffe0b00000000000008420000104200000001
+order	700	0	Cheat Code	0085fffe0b1400000001000000
+order	700	1	Select Unit	0048fffe0c16000001
+order	700	1	Always Add Unit To Selected Group	0076fffe0d17000001
+order	700	0	Repair Unit	0057fffe0d1200000100
+order	1500	1	Select Unit	0048fffe0e06000001
+order	1500	1	Always Add Unit To Selected Group	0076fffe0f07000001
+order	1500	1	Always Add Unit To Selected Group	0076fffe1008000001
+order	1500	0	Unload Transport	0068fffe1000000000240000002a000000
+order	2900	0	Cheat Code	0085fffe100200000001000000
