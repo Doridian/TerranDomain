@@ -65,9 +65,8 @@ the RTS engine, the game.
 - [x] The plug-ins' own code: sound (`src/mss`), network (`src/tcp`) and the
       two Direct3D 7 renderers (`src/dx7`, and `src/dx7tnl` for the one class
       that `dx7tnl` adds to it).
-- [x] `lle`, its own code (docs/ENGINE.md); what is left there are its containers'
-      members, libraries and what the compiler makes.
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 93 % by size on 2026-12-27,
+- [x] `lle` (docs/ENGINE.md), its containers' members included.
+- [ ] `ee`, the game itself (docs/GAMECODE.md): 94 % by size on 2026-12-27,
       counting what the compiler makes for our variables (`config/ee/statics.tsv`), but not
       what nobody has to write (`config/ee/unwritten.tsv`).
       - Done, or nearly: the rule tables, units with their goals, states,

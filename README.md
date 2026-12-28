@@ -10,10 +10,10 @@ None of the game's code or data is in this repository, and none ever will
 be: the port reads the player's own install.
 
 Status: decompiling. Most of the developers' code is written again in
-C++ (89 % by size, 2026-12-27): 93 % of the game itself, 78 % of its
-engine. There is no native port yet, but the original game already plays
-with all of that in the place of its own functions, under Wine on Linux.
-docs/ROADMAP.md has the plan.
+C++ (95 % by size, 2026-12-27): 94 % of the game itself, and all of its
+engine and plug-ins. There is no native port yet, but the original game
+already plays with all of that in the place of its own functions, under Wine
+on Linux. docs/ROADMAP.md has the plan.
 
 ## Playing it
 
