@@ -132,7 +132,7 @@ ASSERT_SIZE(EESETSAComboBox, 0xe0);
 // The selected units: a click on a line posts its event each time
 class EESETSOUnitList : public UILBString {
 public:
-    EESETSOUnitList(U32 id, std::vector<UWideString> &lines, GEFont *font, bool autoSelect, const GE2DPoint &location,
+    EESETSOUnitList(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect, const GE2DPoint &location,
                     U32 width, U32 height, UIForm *form, U32 index, U32 borderThickness)
         : UILBString(id, lines, font, autoSelect, GERectangle(location, width, height), form, index, borderThickness) {}
 

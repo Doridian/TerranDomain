@@ -484,7 +484,9 @@ void EECPBuildManager::FUN_00465e4f()
             if (DAT_00917bc8.IsConnected(sea, land->GetNumber())) {
                 water->FUN_004218cb(land->GetNumber(), mCoast);
                 coast = mCoast;
-                for (std::vector<U2DPoint<S32> >::iterator i = coast.begin(); i != coast.end(); ++i) {
+                std::vector<U2DPoint<S32> >::iterator i = coast.begin();
+
+                for (; i != coast.end(); ++i) {
                     FUN_00633338((*i).GetX(), (*i).GetY(), 1, tiles);
                     mCoast.insert(mCoast.end(), tiles.begin(), tiles.end());
                 }
@@ -531,7 +533,9 @@ bool EECPBuildManager::FUN_004660b9(S32 x, S32 y)
         count = influence->FUN_004a0651(number, influence->FUN_00411b87(area), true);
         if (count > 0) {
             EEWorld::DAT_00918300.GetMap()->mUnitRegions->FUN_00469440(area, units, UnitIDLess());
-            for (std::vector<EEComplexUnit *>::iterator i = units.begin(); i != units.end();) {
+            std::vector<EEComplexUnit *>::iterator i = units.begin();
+
+            for (; i != units.end();) {
                 if ((*i)->mPlayer == mPlayer)
                     i = units.erase(i);
                 else
@@ -649,7 +653,9 @@ bool EECPBuildManager::FUN_004665a0(U2DPoint<S32> &place)
     bool result = false;
 
     FUN_006363cd(kSetCapitols, mPlayer->mPlayerNumber, units);
-    for (std::vector<EEUnit *>::iterator i = units.begin(); i != units.end() && !result; ++i) {
+    std::vector<EEUnit *>::iterator i = units.begin();
+
+    for (; i != units.end() && !result; ++i) {
         result = !FUN_00465185((*i)->GetTileX(), (*i)->GetTileY());
         if (result)
             result = FUN_0046643b(*i, place);
@@ -917,7 +923,9 @@ bool EECPBuildManager::FUN_00466ed4(U32 unitClass, S32 size, U2DPoint<S32> &plac
 
             FUN_006363cd(gate, number, gates);
             // only the first part of a gate
-            for (std::vector<EEUnit *>::iterator k = gates.begin(); k != gates.end();) {
+            std::vector<EEUnit *>::iterator k = gates.begin();
+
+            for (; k != gates.end();) {
                 EEComplexUnit *part = (*k)->mComplexUnit;
 
                 bool isFirst = part->mUnknown1cc == NULL && part->mUnknown1d0 != NULL;
@@ -931,7 +939,9 @@ bool EECPBuildManager::FUN_00466ed4(U32 unitClass, S32 size, U2DPoint<S32> &plac
             for (k = gates.begin(); k != gates.end() && !result; ++k) {
                 if (!FUN_00465508((*k)->GetTileX(), (*k)->GetTileY(), range)) {
                     FUN_006355cc((*k)->GetTileX(), (*k)->GetTileY(), 5, true, tiles);
-                    for (std::vector<U2DPoint<S32> >::iterator at = tiles.begin(); at != tiles.end();) {
+                    std::vector<U2DPoint<S32> >::iterator at = tiles.begin();
+
+                    for (; at != tiles.end();) {
                         if (FUN_00465468((*at).GetX(), (*at).GetY(), 2.0f) || FUN_004655a4((*at).GetX(), (*at).GetY(), 2.0f)
                             || FUN_00465508((*at).GetX(), (*at).GetY(), range))
                             at = tiles.erase(at);

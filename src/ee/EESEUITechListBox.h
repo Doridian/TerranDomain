@@ -16,7 +16,7 @@ enum {      // the two controls (our names)
 
 class EESEUITechListBox : public UILBString {
 public:
-    EESEUITechListBox(U32 id, std::vector<UWideString> &lines, GEFont *font, bool autoSelect, const GE2DPoint &location,
+    EESEUITechListBox(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect, const GE2DPoint &location,
                       U32 width, U32 height, UIForm *form, U32 index, U32 borderThickness);
     virtual ~EESEUITechListBox() {}
 

@@ -20,7 +20,7 @@ enum EELoadingState {
 class EEServer : public NESynchronousServer {
 public:
     // the second is lle's last, which it doesn't use
-    EEServer(UWideString &name, U32, U32 currentCT, U32 currentPhysicsTick, bool publish, bool);     // 004c2536
+    EEServer(UNCHANGED UWideString &name, U32, U32 currentCT, U32 currentPhysicsTick, bool publish, bool);     // 004c2536
     virtual ~EEServer();                                                                // 004c2691
 
     // somebody is out of the game (its name is the engine's)

@@ -94,7 +94,7 @@ public:
     NESynchronousServer(unsigned char inMaxPlayers, U32 sendInterval, unsigned char physicsTicksPerCT,
                         U32 maxPhysicsTicksPerSecond, U32 minPhysicsTicksPerSecond, float physicsTickRateTuning,
                         U32 maxSendInterval, U32 sendIntervalStepUp, U32 sendIntervalStepDown, U32 currentCT,
-                        U32 currentPhysicsTick, UWideString &name, bool publish, bool, U32);
+                        U32 currentPhysicsTick, UNCHANGED UWideString &name, bool publish, bool, U32);
     virtual ~NESynchronousServer();
 
     virtual U32 GetCurrentCommunicationsTick() const { return mCurrentCommunicationsTick; }

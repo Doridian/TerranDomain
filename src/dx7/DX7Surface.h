@@ -14,9 +14,9 @@ class DX7_API DX7Surface : public GESurface {
 
 public:
     virtual S32 AttachSurface(GESurface *surface);
-    virtual S32 Clear(GERectangle &rectangle, GEColor &color, float opacity);
-    virtual S32 Clear(GEColor &color, float opacity);
-    virtual S32 CopyTo(GESurface *to, GERectangle &from, GERectangle &where, bool isTransparent);
+    virtual S32 Clear(UNCHANGED GERectangle &rectangle, UNCHANGED GEColor &color, float opacity);
+    virtual S32 Clear(UNCHANGED GEColor &color, float opacity);
+    virtual S32 CopyTo(GESurface *to, UNCHANGED GERectangle &from, UNCHANGED GERectangle &where, bool isTransparent);
     virtual S32 CopyWithFilter(GESurface *to, GERectangle &from, GERectangle &where);
     virtual S32 DetachSurface(U32 index);
     virtual S32 Flip(bool waitForVSync);

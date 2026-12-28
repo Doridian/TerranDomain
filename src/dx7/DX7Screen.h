@@ -19,8 +19,8 @@ class DX7_API DX7Screen : public GEScreen {
 public:
     virtual S32 Capture(const GEWindow *window, bool isExclusive);
     virtual S32 CreateSurface(GESurfaceDescription &description, GESurface **surface);
-    virtual S32 CreateAWindow(const GE2DPoint &position, U32 width, U32 height, UString &className, UString &title,
-                              GEWindow *&window, U32 type, GEWindow *parent);
+    virtual S32 CreateAWindow(const GE2DPoint &position, U32 width, U32 height, UNCHANGED UString &className,
+                              UNCHANGED UString &title, GEWindow *&window, U32 type, GEWindow *parent);
     virtual bool Get32BitDeviceSupport() { return mSupports32BitDevice; }
     virtual bool Get32BitTextureSupport() { return mSupports32BitTexture; }
     virtual bool GetAttachedToDesktop() const { return mIsAttachedToDesktop; }

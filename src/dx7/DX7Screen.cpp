@@ -170,8 +170,8 @@ S32 DX7Screen::Capture(const GEWindow *window, bool isExclusive)
     return result;
 }
 
-S32 DX7Screen::CreateAWindow(const GE2DPoint &position, U32 width, U32 height, UString &className, UString &title,
-                             GEWindow *&window, U32 type, GEWindow *parent)
+S32 DX7Screen::CreateAWindow(const GE2DPoint &position, U32 width, U32 height, UNCHANGED UString &className,
+                             UNCHANGED UString &title, GEWindow *&window, U32 type, GEWindow *parent)
 {
     S32 result = keseOK;
     HWND parentWindow = NULL;

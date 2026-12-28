@@ -31,7 +31,7 @@ public:
     virtual void Slot1c() {}
 
     // its targets that are as the screen says
-    void FUN_00409e5f(std::vector<EECPASTargetUnit *> &found, EECPASGUPCTargetIsUnitSetScreenBase &screen);
+    void FUN_00409e5f(std::vector<EECPASTargetUnit *> &found, const EECPASGUPCTargetIsUnitSetScreenBase &screen);
     void FUN_004098ed(EEComplexUnit *target);                   // mTarget
     void ClearTarget();                                         // it has none (our name)
     EEUnitSet *GetSet() const { return mSet; }                              // (our name)
@@ -64,7 +64,7 @@ class EECPASGUPCTargetIsUnitSetScreenBase {
 public:
     EECPASGUPCTargetIsUnitSetScreenBase(EECPASGUProphet *prophet, EECPASGUProphetCalamityAnalyzerBase *analyzer, bool isInSet);
     virtual ~EECPASGUPCTargetIsUnitSetScreenBase() {}
-    virtual bool FUN_00409c5b(EECPASTargetUnit *target);
+    virtual bool FUN_00409c5b(EECPASTargetUnit *target) const;
 
     EECPASGUProphet *mProphet;                      // 4
     EECPASGUProphetCalamityAnalyzerBase *mAnalyzer; // 8
@@ -79,7 +79,7 @@ class name : public EECPASGUPCTargetIsUnitSetScreenBase { \
 public: \
     name(EECPASGUProphet *prophet, EECPASGUProphetCalamityAnalyzerBase *analyzer, bool isInSet) \
         : EECPASGUPCTargetIsUnitSetScreenBase(prophet, analyzer, isInSet) {} \
-    virtual bool FUN_00409c5b(EECPASTargetUnit *target); \
+    virtual bool FUN_00409c5b(EECPASTargetUnit *target) const; \
 }
 
 TARGET_SCREEN(EECPASGUPCTargetIsUnitSetScreenOnlySplashUnits);          // with others next to them

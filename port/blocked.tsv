@@ -1,22 +1,2 @@
 # Sources that a native compiler doesn't take yet (tools/portcheck.py). All of it is dialect: none
 # needs an #ifdef. Columns: file	what is in the way, and what to do
-src/dx7/DX7Rasterizer.cpp	its CreateAWindow, Clear and CopyTo take what GEScreen's and GESurface's take: UNCHANGED before UString, GEColor and GERectangle (DX7Screen.h, DX7Surface.h)
-src/dx7/DX7Screen.cpp	its CreateAWindow, Clear and CopyTo take what GEScreen's and GESurface's take: UNCHANGED before UString, GEColor and GERectangle (DX7Screen.h, DX7Surface.h)
-src/ee/CommandLine.cpp	a temporary for EEServer's constructor: UNCHANGED before its first parameter (EEServer.h, EEServer.cpp)
-src/ee/EEAServerMigration.cpp	a temporary for EEServer's constructor: UNCHANGED before its first parameter (EEServer.h, EEServer.cpp)
-src/ee/EECPASGLand.cpp	temporaries for FUN_0044dae0: UNCHANGED before Iterator, as in UnitFunctions.h
-src/ee/EECPASGUMechProphet.cpp	a temporary for EECPASGUPCTargetIsUnitSetScreenBase &: UNCHANGED before it, and the call through a const_cast
-src/ee/EECPASGUProphetCalamityAnalyzer.cpp	a temporary for EECPASGUPCTargetIsUnitSetScreenBase &: UNCHANGED before it, and the call through a const_cast
-src/ee/EECPBuildManager.cpp	loops' variables used after them: declare them before
-src/ee/EECPDefenseCommander.cpp	temporaries for FUN_004789ac: UNCHANGED before Iterator, as in UnitFunctions.h
-src/ee/EECPResearchManager.cpp	a pointer compared with 0 by >: != if VC6 makes the same of it
-src/ee/EECPResourceManager.cpp	a loop's variable used after it: declare it before
-src/ee/EEComputerPlayer.cpp	typename before T::iterator
-src/ee/EESEPlayerScreen.cpp	a temporary for EESEUITechListBox's constructor: UNCHANGED before the vector
-src/ee/EESETSObject.cpp	a temporary for EESETSOUnitList's constructor: UNCHANGED before the vector
-src/ee/EESEUnit.cpp	a temporary for EEUIFSELBUnitList's and EEUIFSELBCargoList's constructors: UNCHANGED before the vector
-src/ee/EEUIEMenuEvents.cpp	a temporary for EEServer's constructor: UNCHANGED before its first parameter (EEServer.h, EEServer.cpp)
-src/ee/EEUIESaveLoadEvents.cpp	a temporary for EEServer's constructor: UNCHANGED before its first parameter (EEServer.h, EEServer.cpp)
-src/ee/EEUIEScenarioIntroEvents.cpp	a temporary for EEServer's constructor: UNCHANGED before its first parameter (EEServer.h, EEServer.cpp)
-src/ee/EEUIManager.cpp	a temporary for EEServer's constructor: UNCHANGED before its first parameter (EEServer.h, EEServer.cpp)
-src/ee/EEUserInterface.cpp	a temporary for EEServer's constructor: UNCHANGED before its first parameter (EEServer.h, EEServer.cpp)

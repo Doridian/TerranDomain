@@ -107,7 +107,7 @@ EECPASGUPCTargetIsUnitSetScreenBase::EECPASGUPCTargetIsUnitSetScreenBase(EECPASG
 {
 }
 
-bool EECPASGUPCTargetIsUnitSetScreenBase::FUN_00409c5b(EECPASTargetUnit *target)
+bool EECPASGUPCTargetIsUnitSetScreenBase::FUN_00409c5b(EECPASTargetUnit *target) const
 {
     bool isSo = true;
 
@@ -120,7 +120,7 @@ bool EECPASGUPCTargetIsUnitSetScreenBase::FUN_00409c5b(EECPASTargetUnit *target)
     return isSo;
 }
 
-bool EECPASGUPCTargetIsUnitSetScreenOnlyBuildings::FUN_00409c5b(EECPASTargetUnit *target)
+bool EECPASGUPCTargetIsUnitSetScreenOnlyBuildings::FUN_00409c5b(EECPASTargetUnit *target) const
 {
     bool isSo = target->mUnit->mClass->Slot54();
 
@@ -129,7 +129,7 @@ bool EECPASGUPCTargetIsUnitSetScreenOnlyBuildings::FUN_00409c5b(EECPASTargetUnit
     return isSo;
 }
 
-bool EECPASGUPCTargetIsUnitSetScreenOnlyWonders::FUN_00409c5b(EECPASTargetUnit *target)
+bool EECPASGUPCTargetIsUnitSetScreenOnlyWonders::FUN_00409c5b(EECPASTargetUnit *target) const
 {
     EETechTreeNode *node = target->mUnit->FUN_0040dce7();
     bool isSo = node != NULL && node->mData->mKind == kTechWonder;
@@ -139,7 +139,7 @@ bool EECPASGUPCTargetIsUnitSetScreenOnlyWonders::FUN_00409c5b(EECPASTargetUnit *
     return isSo;
 }
 
-bool EECPASGUPCTargetIsUnitSetScreenRangedUnits::FUN_00409c5b(EECPASTargetUnit *target)
+bool EECPASGUPCTargetIsUnitSetScreenRangedUnits::FUN_00409c5b(EECPASTargetUnit *target) const
 {
     EEComplexUnit *unit = target->mUnit;
     bool isSo = false;
@@ -215,7 +215,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerBase::FUN_00409dac()
 }
 
 void EECPASGUProphetCalamityAnalyzerBase::FUN_00409e5f(std::vector<EECPASTargetUnit *> &found,
-                                                       EECPASGUPCTargetIsUnitSetScreenBase &screen)
+                                                       const EECPASGUPCTargetIsUnitSetScreenBase &screen)
 {
     const std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 

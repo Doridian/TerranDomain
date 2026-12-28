@@ -236,7 +236,8 @@ void EECPResearchManager::FUN_00485f57(S32 technology)
             S32 building = node->FUN_0042e31f(i);
             EECPUnitManager *units = mCivilization->mUnits;
 
-            canResearch = units->FUN_0048f8af(building) > 0;
+            // a pointer, compared like a number
+            canResearch = units->FUN_0048f8af(building) > (void *)NULL;
         }
         if (!canResearch)
             for (i = 0; i < node->FUN_00487268() && !canResearch; i++) {

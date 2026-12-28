@@ -65,7 +65,7 @@ struct Farther_0044d9fa {
 
 // ee:0044dae0: the template of 0042f21c for eight bytes, with a name of its own
 template <class Iterator>
-void FUN_0044dae0(Iterator &first, Iterator &last)
+void FUN_0044dae0(UNCHANGED Iterator &first, UNCHANGED Iterator &last)
 {
     ShuffleRandom random;
     std::random_shuffle(first, last, random);

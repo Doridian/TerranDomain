@@ -283,7 +283,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerInferno::FUN_00409dac()
 
 // EECPASGUPCTargetIsUnitSetScreen*
 
-bool EECPASGUPCTargetIsUnitSetScreenOnlySplashUnits::FUN_00409c5b(EECPASTargetUnit *target)
+bool EECPASGUPCTargetIsUnitSetScreenOnlySplashUnits::FUN_00409c5b(EECPASTargetUnit *target) const
 {
     bool isSo = false;
 
@@ -292,7 +292,7 @@ bool EECPASGUPCTargetIsUnitSetScreenOnlySplashUnits::FUN_00409c5b(EECPASTargetUn
     return isSo;
 }
 
-bool EECPASGUPCTargetIsUnitSetScreenRangedOrSpecialUnits::FUN_00409c5b(EECPASTargetUnit *target)
+bool EECPASGUPCTargetIsUnitSetScreenRangedOrSpecialUnits::FUN_00409c5b(EECPASTargetUnit *target) const
 {
     bool isSo = false;
 

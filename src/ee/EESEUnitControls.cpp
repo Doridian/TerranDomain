@@ -24,7 +24,7 @@
 #define SPEND4(items) (items).size(), (items).size(), (items).size(), (items).size()
 #define SPEND16(items) SPEND4(items), SPEND4(items), SPEND4(items), SPEND4(items)
 
-EEUIFSELBUnitList::EEUIFSELBUnitList(U32 id, std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
+EEUIFSELBUnitList::EEUIFSELBUnitList(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
                                      const GE2DPoint &location, U32 width, U32 height, UIForm *form, U32 index,
                                      U32 borderThickness)
     : UILBString(id, lines, font, autoSelect, GERectangle(location, width, height), form, index, borderThickness)
@@ -125,7 +125,7 @@ S32 EEUIFSELBUnitList::UpdateKeyboard()
     return result;
 }
 
-EEUIFSELBCargoList::EEUIFSELBCargoList(U32 id, std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
+EEUIFSELBCargoList::EEUIFSELBCargoList(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
                                        const GE2DPoint &location, U32 width, U32 height, UIForm *form, U32 index,
                                        U32 borderThickness)
     : UILBString(id, lines, font, autoSelect, GERectangle(location, width, height), form, index, borderThickness)

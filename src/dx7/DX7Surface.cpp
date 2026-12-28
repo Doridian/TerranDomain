@@ -41,7 +41,7 @@ S32 DX7Surface::AttachSurface(GESurface *surface)
     return result;
 }
 
-S32 DX7Surface::Clear(GEColor &color, float opacity)
+S32 DX7Surface::Clear(UNCHANGED GEColor &color, float opacity)
 {
     S32 result = keseOK;
     HRESULT error;
@@ -66,7 +66,7 @@ S32 DX7Surface::Clear(GEColor &color, float opacity)
     return result;
 }
 
-S32 DX7Surface::Clear(GERectangle &rectangle, GEColor &color, float opacity)
+S32 DX7Surface::Clear(UNCHANGED GERectangle &rectangle, UNCHANGED GEColor &color, float opacity)
 {
     S32 result = keseOK;
     HRESULT error;
@@ -96,7 +96,7 @@ S32 DX7Surface::Clear(GERectangle &rectangle, GEColor &color, float opacity)
     return result;
 }
 
-S32 DX7Surface::CopyTo(GESurface *to, GERectangle &from, GERectangle &where, bool isTransparent)
+S32 DX7Surface::CopyTo(GESurface *to, UNCHANGED GERectangle &from, UNCHANGED GERectangle &where, bool isTransparent)
 {
     S32 result = keseOK;
     HRESULT error;

@@ -49,7 +49,7 @@ NESynchronousServer::NESynchronousServer(unsigned char inMaxPlayers, U32 sendInt
                                          unsigned char physicsTicksPerCT, U32 maxPhysicsTicksPerSecond,
                                          U32 minPhysicsTicksPerSecond, float physicsTickRateTuning,
                                          U32 maxSendInterval, U32 sendIntervalStepUp, U32 sendIntervalStepDown,
-                                         U32 currentCT, U32 currentPhysicsTick, UWideString &name, bool publish,
+                                         U32 currentCT, U32 currentPhysicsTick, UNCHANGED UWideString &name, bool publish,
                                          bool unknown13, U32 unknown14)
     : NESynchronousCommunications(currentCT)
 {

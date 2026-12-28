@@ -143,7 +143,9 @@ inline bool HasRoom(EEUnit *unit, U32 most)
 
 EECPResourceManager::EECPResourceManager(EECPCivilizationManager *civilization) : mCivilization(civilization)
 {
-    for (U32 i = 0; i < kResourceCount; i++) {
+    U32 i;
+
+    for (i = 0; i < kResourceCount; i++) {
         mNeeded[i] = 0;
         mWanted[i] = 0;
     }

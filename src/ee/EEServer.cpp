@@ -46,7 +46,7 @@ static U32 DAT_008a5630 = (U32)-1;              // the sample of the sound of a 
     EEWorld::DAT_00918300.mTeams.size(), EEWorld::DAT_00918300.mTeams.size()
 #define SIXTEEN_SIZES FOUR_SIZES, FOUR_SIZES, FOUR_SIZES, FOUR_SIZES
 
-EEServer::EEServer(UWideString &name, U32 adapter, U32 currentCT, U32 currentPhysicsTick, bool publish, bool unused)
+EEServer::EEServer(UNCHANGED UWideString &name, U32 adapter, U32 currentCT, U32 currentPhysicsTick, bool publish, bool unused)
     : NESynchronousServer(kNumPlayerOptions, 350, 60, DAT_00918ea8.FUN_0049740f().mMaxPTsPerSecond,
                           DAT_00918ea8.FUN_0049740f().mMinPTsPerSecond,
                           (100.0f / DAT_00918ea8.FUN_0049740f().mPTRateTuningThreshold),

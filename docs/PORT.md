@@ -99,18 +99,17 @@ exists on x86 only, and WebAssembly has no such thing. It is good for finding ou
 - `map`, `set`, `vector`, `deque` and `list` go through their elements in an order that the standard fixes, so the
   compiler's own will do. `multimap::insert` puts a key that's already there behind the others, as the original's does.
 - **Nothing in the simulation goes by an address**, as far as the types show. No `std::sort` without a
-  comparison is of pointers (checked by the compiler, all but the sources that don't pass yet). Of the containers with a pointer as
+  comparison is of pointers (checked by the compiler). Of the containers with a pointer as
   the key, those in the simulation are only searched (`EEWorld::mUnknown9a4`), or gone through where the order makes no
   difference (ee:0041b8a6). The others are for drawing.
 
 ## What is in the way
 
-744 of 766 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too). The 20 files that don't
-are ones that others were working on, and all of it is dialect: `port/blocked.tsv` says what each needs, mostly one word.
+All 768 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too), and `port/blocked.tsv` is empty.
 
 | | how much | what the port does |
 | --- | --- | --- |
-| VC6's dialect | 66 errors left, of about 955 | the rest of `blocked.tsv` |
+| VC6's dialect | nothing left, of about 955 errors | |
 | Inline assembly | 14 places, all with a `PORT` side | rounding: `lrint` and its like |
 | A pointer kept in 32 bits | 16 of 22 calls of the message box (`FUN_0065c6e5`): what goes to the button's callback is a `U32`, and is a form, a file or an action | the argument gets a type as wide as a pointer |
 | | a timer's `DWORD user`, MCI's and the registry's handles | go with what replaces Windows |
@@ -122,7 +121,7 @@ are ones that others were working on, and all of it is dialect: `port/blocked.ts
 | `this`, references compared with NULL | 3 | `-fno-delete-null-pointer-checks` |
 
 **What passes isn't all there.** The hook binds what `src/` only declares to the original's; a program of our own has
-nothing there. `make portcheck LINK=1` finds it, less what `blocked.tsv`'s sources have:
+nothing there. `make portcheck LINK=1` finds it:
 
 | | | |
 | --- | --- | --- |

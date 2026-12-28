@@ -30,7 +30,7 @@ public:
         kSortByFamily = 2
     };
 
-    EEUIFSELBUnitList(U32 id, std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
+    EEUIFSELBUnitList(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
                       const GE2DPoint &location, U32 width, U32 height, UIForm *form, U32 index, U32 borderThickness);
     virtual ~EEUIFSELBUnitList() {}
 
@@ -67,7 +67,7 @@ bool FUN_00589c0f(U32 first, U32 second);       // by family
 // What the selected units have in them
 class EEUIFSELBCargoList : public UILBString {
 public:
-    EEUIFSELBCargoList(U32 id, std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
+    EEUIFSELBCargoList(U32 id, UNCHANGED std::vector<UWideString> &lines, GEFont *font, bool autoSelect,
                        const GE2DPoint &location, U32 width, U32 height, UIForm *form, U32 index,
                        U32 borderThickness);
     virtual ~EEUIFSELBCargoList() {}

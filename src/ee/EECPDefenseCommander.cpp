@@ -84,7 +84,7 @@ struct TownOnContinent {
 
 // ee:004789ac: shuffles towns
 template <class Iterator>
-void FUN_004789ac(Iterator &first, Iterator &last)
+void FUN_004789ac(UNCHANGED Iterator &first, UNCHANGED Iterator &last)
 {
     ShuffleRandom random;
     std::random_shuffle(first, last, random);
