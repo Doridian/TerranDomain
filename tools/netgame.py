@@ -40,7 +40,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import replay  # noqa: E402
 
 OUT = replay.ROOT / "build" / "netgame"
-NETWORK = OUT / "network.json"          # the pids that hold the namespaces
+NETWORK = OUT / "network.json"          # the processes that hold the namespaces: pid, identity()
 LOCK = OUT / "lock"
 NAME = replay.NAME.replace("replay-", "net-")
 START = 240         # seconds until the first tick
@@ -75,10 +75,12 @@ def connect(copies: int) -> list[int]:
         return ["nsenter", "-t", str(pid), "-U", "-n", "-u", "--preserve-credentials"]
 
     pids: list[int] = []
+    holders: list[tuple[int, str]] = []
 
     def held(pid: int) -> int:
         pids.append(pid)
-        NETWORK.write_text(json.dumps(pids))
+        holders.append((pid, identity(pid)))
+        NETWORK.write_text(json.dumps(holders))
         return pid
 
     middle = held(hold([], "--map-root-user", "--net", "--uts", "--keep-caps"))
@@ -98,17 +100,25 @@ def connect(copies: int) -> list[int]:
     return pids[1:]
 
 
+def identity(pid: int) -> str:
+    """The boot and the time a process started at: a pid alone can be somebody else's later."""
+    boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    # field 22, counted behind the name, which can have spaces and brackets
+    return f"{boot} {Path(f'/proc/{pid}/stat').read_text().rpartition(')')[2].split()[19]}"
+
+
 def disconnect() -> None:
     try:
-        pids = json.loads(NETWORK.read_text())
+        holders = json.loads(NETWORK.read_text())
     except (OSError, ValueError):
         return
-    for pid in pids:
-        try:
-            if Path(f"/proc/{pid}/comm").read_text().strip() == "sleep":
+    for holder in holders:
+        if not isinstance(holder, list):    # a file from before the identities: nothing says whose it is now
+            continue
+        pid, who = holder
+        with contextlib.suppress(OSError):
+            if identity(pid) == who:
                 os.kill(pid, signal.SIGTERM)
-        except OSError:
-            pass
     NETWORK.unlink()
 
 
