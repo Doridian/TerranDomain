@@ -35,10 +35,10 @@ void UGraphSeries::AddDataPoint(const U2DPoint<S32> &point)
 void UGraphSeries::ClearAllDataPoints()
 {
     mDataPoints.clear();
-    mMinX = LONG_MAX;
-    mMinY = LONG_MAX;
-    mMaxX = LONG_MIN;
-    mMaxY = LONG_MIN;
+    mMinX = INT_MAX;
+    mMinY = INT_MAX;
+    mMaxX = INT_MIN;
+    mMaxY = INT_MIN;
 }
 
 const U2DPoint<S32> &UGraphSeries::GetDataPoint(U32 index) const
@@ -53,10 +53,10 @@ void UGraphSeries::RemoveDataPoint(U32 index)
 
 void UGraphSeries::RecomputeMinMaxValues()
 {
-    mMinX = LONG_MAX;
-    mMinY = LONG_MAX;
-    mMaxX = LONG_MIN;
-    mMaxY = LONG_MIN;
+    mMinX = INT_MAX;
+    mMinY = INT_MAX;
+    mMaxX = INT_MIN;
+    mMaxY = INT_MIN;
     for (std::vector<U2DPoint<S32> >::iterator it = mDataPoints.begin(); it != mDataPoints.end(); ++it) {
         if (it->GetX() < mMinX)
             mMinX = it->GetX();
@@ -110,10 +110,10 @@ void UGraph::AddSeries(const UGraphSeries &series)
 void UGraph::ClearAllSeries()
 {
     mSeries.clear();
-    mMinX = LONG_MAX;
-    mMinY = LONG_MAX;
-    mMaxX = LONG_MIN;
-    mMaxY = LONG_MIN;
+    mMinX = INT_MAX;
+    mMinY = INT_MAX;
+    mMaxX = INT_MIN;
+    mMaxY = INT_MIN;
 }
 
 // What a series has at x. It finds the last point that isn't after x, then
@@ -241,10 +241,10 @@ void UGraph::SetIsSeriesEnabled(U32 index, bool isEnabled)
 
 void UGraph::RecomputeMinMaxValues()
 {
-    mMinX = LONG_MAX;
-    mMinY = LONG_MAX;
-    mMaxX = LONG_MIN;
-    mMaxY = LONG_MIN;
+    mMinX = INT_MAX;
+    mMinY = INT_MAX;
+    mMaxX = INT_MIN;
+    mMaxY = INT_MIN;
     for (std::vector<UGraphSeries>::iterator it = mSeries.begin(); it != mSeries.end(); ++it) {
         if (it->GetMinX() < mMinX)
             mMinX = it->GetMinX();

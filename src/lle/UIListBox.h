@@ -72,7 +72,7 @@ protected:
     virtual void ProcessUp();
 
 public:
-    typedef std::vector<T>::iterator Iterator;
+    typedef typename std::vector<T>::iterator Iterator;
 
     UIListBox(U32 id, UNCHANGED std::vector<T> &lines, U32 lineHeight, bool autoSelect, const GERectangle &rectangle,
               UIForm *form, U32 index, U32 borderThickness);

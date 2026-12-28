@@ -222,17 +222,17 @@ U32 EEPhysics::FUN_00545ebf(bool isDumping, U32 parts)
         }
         for (unit = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; unit != NULL; unit = unit->mLink->mNext)
             ((EEUnit *)unit)->FUN_005eb579(theFile, parts);
-        fprintf(theFile, "OUT OF SYNCH DUMP: ******* Dumped on PT %ld *******\n", mUnknownb4);
-        fprintf(theFile, "OUT OF SYNCH DUMP: ******* Current PT %ld *******\n", mUnknown80);
+        fprintf(theFile, "OUT OF SYNCH DUMP: ******* Dumped on PT %ld *******\n", (long)mUnknownb4);
+        fprintf(theFile, "OUT OF SYNCH DUMP: ******* Current PT %ld *******\n", (long)mUnknown80);
         fprintf(theFile, "OUT OF SYNCH DUMP: ******* Continent Manager Checksum: %ld *******\n",
-                DAT_00917bc8.mUnknown110);
-        fprintf(theFile, "OUT OF SYNCH DUMP: ******* Overall Checksum: %ld *******\n", 0);
+                (long)DAT_00917bc8.mUnknown110);
+        fprintf(theFile, "OUT OF SYNCH DUMP: ******* Overall Checksum: %ld *******\n", 0L);
         fprintf(theFile, "OUT OF SYNCH DUMP: ******* this->mRandomNumberGenerator.GetSeed(): %ld *******\n",
-                mRandom.GetSeed());
+                (long)mRandom.GetSeed());
         fprintf(theFile, "OUT OF SYNCH DUMP: ******* Number of user-input messages processed: %ld *******\n",
-                DAT_00919b68);
+                (long)DAT_00919b68);
         fprintf(theFile, "OUT OF SYNCH DUMP: ******* Number of Messages in Server Queue: %d *******\n",
-                gPhysicsThread->mServerMessageQueue.size());
+                (U32)gPhysicsThread->mServerMessageQueue.size());
         fprintf(theFile, "OUT OF SYNCH DUMP: ******* Number of CT Physics Ticks To Process: %d *******\n",
                 gPhysicsThread->mTicksLeft);
         fclose(theFile);

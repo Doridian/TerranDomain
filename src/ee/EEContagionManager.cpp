@@ -74,7 +74,7 @@ void EEContagionHelper::FUN_004aead2(FILE *file)
 {
     fprintf(file, "\n" OOS "Contangion Helper id is %d\n", mNumber);
     fprintf(file, OOS "Contangion Helper time since last spread: %6.6f\n", mTimeSinceLastSpread);
-    fprintf(file, OOS "Contangion Helper unit list size is %d\n", mUnits.size());
+    fprintf(file, OOS "Contangion Helper unit list size is %d\n", (U32)mUnits.size());
     for (U32 i = 0; i < mUnits.size(); i++)
         fprintf(file, OOS "Contangion Helper Unit ID for index %d is #%08x\n", i, GetUnit(i)->mUnitID);
     mCalamity->FUN_004a7dd3(file);
@@ -356,7 +356,7 @@ bool EEContagionManager::FUN_004af484(S32 number)
 void EEContagionManager::FUN_004af4dc(FILE *file)
 {
     fprintf(file, "\n" OOS "Contangion Manager Dump\n");
-    fprintf(file, "\n" OOS "Contangion Manager Help list size %d\n", mHelpers.size());
+    fprintf(file, "\n" OOS "Contangion Manager Help list size %d\n", (U32)mHelpers.size());
     for (U32 i = 0; i < mHelpers.size(); i++)
         GetHelper(i)->FUN_004aead2(file);
     fprintf(file, OOS "EEContagionManager-Unique Number is %d\n", mLastNumber);

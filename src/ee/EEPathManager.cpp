@@ -255,14 +255,14 @@ void EEPathManager::FUN_004a1015(EEComplexUnit *unit)
 void EEPathManager::FUN_004a1065(FILE *file)
 {
     fprintf(file, OOS " Pathfinding Information\n" OOS "----------------------------------\n");
-    fprintf(file, OOS " Path SubSectors: %d\n", DAT_00917bc8.GetSubSectors().size());
+    fprintf(file, OOS " Path SubSectors: %d\n", (U32)DAT_00917bc8.GetSubSectors().size());
     for (S32 i = DAT_00917bc8.GetSubSectors().size() - 1; i > 0; i--) {
         EEAIPathSubSector *subSector = DAT_00917bc8.GetSubSectors()[(U16)i];
         if (subSector != NULL)
             fprintf(file, OOS " PathSubSector[%d] with center point: %d,%d\n", subSector->mID, subSector->mCenter.GetX(),
                     subSector->mCenter.GetY());
     }
-    fprintf(file, OOS " Paths In progress: %d\n", mSearches.size());
+    fprintf(file, OOS " Paths In progress: %d\n", (U32)mSearches.size());
     U32 k;
     for (k = 0; k < mSearches.size(); k++) {
         TileMachine *machine = dynamic_cast<TileMachine *>(mSearches[k]);
@@ -278,7 +278,7 @@ void EEPathManager::FUN_004a1065(FILE *file)
             fprintf(file, OOS " !!! UNKNOWN PATHFINDER! Can't Dynamic cast it!\n");
         }
     }
-    fprintf(file, OOS " Graphs In progress: %d\n", mGraphSearches.size());
+    fprintf(file, OOS " Graphs In progress: %d\n", (U32)mGraphSearches.size());
     for (k = 0; k < mGraphSearches.size(); k++) {
         GraphMachine *machine = dynamic_cast<GraphMachine *>(mGraphSearches[k]);
         if (machine != NULL) {

@@ -101,7 +101,6 @@ const S32 kFamily17 = 17;                   // EEUnitClass::mFamily
 const S32 kFamily46 = 46;
 const S32 kHeroField224 = 27;               // EEUnitClass::mField_224 of the heroes
 const S32 kNoWaypoint = 7;                  // an error that has no name
-const U32 kPlaceholderModel = 14;
 
 // no code, but less is inlined after it, as if something had been here that is
 // compiled out (docs/DECOMPILING.md)
@@ -1199,7 +1198,7 @@ void EEComplexUnit::FUN_005eb579(FILE *file, S32)
     fprintf(file, OOS "**************    GOALS        *************\n");
     for (U32 i = 0; i < mComplexUnit->mGoalQueues.size(); i++) {
         goals = mComplexUnit->mGoalQueues[i].mGoals;
-        fprintf(file, OOS "************** GOAL Queue(%6d) Number Of Goals(%6d) *************\n", i, goals.size());
+        fprintf(file, OOS "************** GOAL Queue(%6d) Number Of Goals(%6d) *************\n", i, (U32)goals.size());
         for (U32 j = 0; j < goals.size(); j++) {
             fprintf(file, OOS "Goal Number(%6d) Has a type of:\t%6d\n", j, goals[j]->mKind);
             goals[j]->DumpOOSInformation(file);
@@ -1231,8 +1230,8 @@ void EEComplexUnit::FUN_005eb579(FILE *file, S32)
     fprintf(file, OOS "Yaw Velocity:       %6.6f\n", mComplexUnit->mAngularVelocity.GetYaw());
     fprintf(file, OOS "Pitch Velocity:     %6.6f\n", mComplexUnit->mAngularVelocity.GetPitch());
     fprintf(file, OOS "Roll Velocity:      %6.6f\n", mComplexUnit->mAngularVelocity.GetRoll());
-    fprintf(file, OOS "Blg Queue Count:    %6d\n", mComplexUnit->mBuildingQueue.size());
-    fprintf(file, OOS "Cit Build Que Size: %6d\n", mComplexUnit->mCitizenBuildQueue.size());
+    fprintf(file, OOS "Blg Queue Count:    %6d\n", (U32)mComplexUnit->mBuildingQueue.size());
+    fprintf(file, OOS "Cit Build Que Size: %6d\n", (U32)mComplexUnit->mCitizenBuildQueue.size());
     fprintf(file, OOS "Clearance granted:  %2d\n", mComplexUnit->mClearanceGranted == true);
     fprintf(file, OOS "Coll Resolut Cnt:   %6.6f\n", mComplexUnit->mCollisionResolutionCount);
     fprintf(file, OOS "Collision State:    %6d\n", mComplexUnit->mCollisionState);
@@ -1297,7 +1296,7 @@ void EEComplexUnit::FUN_005eb579(FILE *file, S32)
     fprintf(file, OOS "Trans (3,1):        %6.6f\n", mComplexUnit->mModel.GetLocation().GetElement(3, 1));
     fprintf(file, OOS "Trans (3,2):        %6.6f\n", mComplexUnit->mModel.GetLocation().GetElement(3, 2));
     fprintf(file, OOS "Trans (3,3):        %6.6f\n", mComplexUnit->mModel.GetLocation().GetElement(3, 3));
-    fprintf(file, OOS "Waypoint Size:%d\n", mComplexUnit->mWaypoints.size());
+    fprintf(file, OOS "Waypoint Size:%d\n", (U32)mComplexUnit->mWaypoints.size());
     for (U32 k = 0; k < mComplexUnit->mWaypoints.size(); k++) {
         fprintf(file, OOS "Waypoint[%d]: X:%f, Y:%f, Z:%f\n", k, mComplexUnit->mWaypoints[k].mLocation.GetX(),
                 mComplexUnit->mWaypoints[k].mLocation.GetY(), mComplexUnit->mWaypoints[k].mLocation.GetZ());
@@ -1993,7 +1992,7 @@ void EEComplexUnit::FUN_00616bf5(bool isPreloading)
         GetPlayer()->FUN_00558c93(mClass->mIndex);
     mUnknown345 = isPreloading;
     if (isPreloading == true) {
-        mModel.SetModel(FUN_0062c5c3(GetPlayer(), GetClass())->mModels[kPlaceholderModel]);
+        mModel.SetModel(FUN_0062c5c3(GetPlayer(), GetClass())->mModel);
     } else {
         EEGraphicObject *graphic = FUN_006178fb();
         mModel.SetModel(graphic->mModels[mAnimation]);
