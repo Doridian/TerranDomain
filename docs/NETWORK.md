@@ -223,8 +223,10 @@ game, 12 custom civilizations, 13 reveal the map, 14 lock teams, 15 lock speed,
 
 *Seen*, too, in games between two copies on one machine, whose packets we decoded, once with the original
 alone and once with our code in both (`make hook`): joining, loading, the ticks, orders and chat. With the original also a client
-that stood still for 12 s, with ours the client that takes over when the host is gone, and plays on. All
-else in this section is read.
+that stood still for 12 s, with ours the client that takes over when the host is gone, and plays on. `tools/netgame.py`
+([REPLAY.md](REPLAY.md)) plays such games by itself, with the state compared after every tick: up to four people,
+orders at random, a save while three play, and the host's end with one or two others left, who go on alike.
+All else in this section is read.
 
 `EEServer` (ee:004c20fa to 004c5357) and `EEClient` (004afd8f to 004b12a1). A
 tick of 0xff PTs is executed at once by `CommMain` (004c3f1a, 004b0cbe). All others go to

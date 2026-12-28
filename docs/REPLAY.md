@@ -177,7 +177,7 @@ ticks a second come out, for two copies and three computer players. People and c
 What came of both, in December 2026: some 200 made-up games on one machine and 160 between copies, of up to 20,000
 ticks, on every kind of map and from every epoch, and no mistake of ours found. Four games did differ. In one
 the original differs from itself (next paragraph). Three between copies, before a tick could no longer arrive while the lengths were set, weren't
-explained one by one: that race or the same mistake of the original's. None of the 90 since has differed. About half the games with all kinds
+explained one by one: that race or the same mistake of the original's. None of the 90 since has differed. Of ten more games on one machine the original differed from itself in two (r600, r606); whether by the same mistake wasn't looked at. About half the games with all kinds
 of orders end in one of the original's crashes. Without formations, saved groups and rally points (`--without 0x78,0x84,0x66`)
 most last the 20,000 ticks.
 
