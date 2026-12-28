@@ -1,0 +1,91 @@
+# The civilization builder: bonuses taken and given back, points, saving, loading, deleting, and the messages.
+form 12
+click 2
+form 9
+sweep 0 4
+click 1
+form 7
+sweep 0 6
+pick 7 1
+pick 7 1 double
+pick 7 3 double
+pick 7 8 double
+pick 7 9 double
+pick 7 10 double
+pick 7 11 double
+wheel -5
+pick 7 40 double
+pick 7 41 double
+pick 7 42 double
+pick 7 80 double
+pick 7 81 double
+pick 7 82 double
+pick 7 120 double
+pick 7 121 double
+pick 7 122 double
+pick 7 123 double
+pick 7 124 double
+pick 7 125 double
+pick 7 126 double
+pick 7 127 double
+pick 8 0
+pick 8 1
+pick 8 3 double
+pick 8 4 double
+sweep 15 40
+click 2             # load: nothing yet
+form 17
+sweep 0 10
+click 3
+click 4
+form 7
+click 15            # save
+form 16
+sweep 0 10
+click 5
+type Tester
+click 3
+form 7
+click 15            # again under the name that is there
+form 16
+pick 1 0
+click 3
+form -1
+click 2
+form 16
+click 3
+form -1
+click 1             # yes, but it can't be written: docs/INTERFACE.md
+form -1
+click 1
+form 16
+click 5
+key ctrl+a
+key delete
+type Second
+click 3
+form 7
+pick 7 2 double
+click 2             # load
+form 17
+sweep 0 1
+pick 1 1
+click 3
+form 7
+click 2
+form 17
+pick 1 0
+click 2
+form -1
+click 2
+form 17
+click 2
+form -1
+click 1             # nor deleted
+form -1
+click 1
+form 17
+click 4
+form 7
+click 16
+form 9

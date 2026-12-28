@@ -345,13 +345,17 @@ seconds, so what's drawn runs too: 16 equivalents that nothing else calls, most 
 the pictures isn't compared. A scenario's film waits for frames, so `british` and `future` go another way
 drawn than undrawn, with the original's functions as with ours.
 
-What is left, 168 equivalents of `ee`, sorted by what their source file is for. The
+**The interface.** `make interface` ([INTERFACE.md](INTERFACE.md)) plays the menus, the panels and the scenario editor, which no
+recording can: 2,667 functions that no recording calls, 108 equivalents among them. `never` counts those lists as well and
+names the 86 equivalents of `ee` that are left after both.
+
+What the recordings alone leave, 168 equivalents of `ee`, sorted by what their source file is for. The
 first four rows are out of a recording's reach. The last three may not be: nobody has shown that they can't be reached.
 
 | where | how many | why nothing calls them |
 | --- | --- | --- |
-| the interface | 54 | menus, forms, keys, clicks, help texts and the ghosts of buildings to be placed: a replay has no player at the mouse |
-| the scenario editor | 55 | needs the editor |
+| the interface | 54 | menus, forms, keys, clicks, help texts and the ghosts of buildings to be placed: a replay has no player at the mouse. Most run in `make interface` |
+| the scenario editor | 55 | needs the editor. Most run in `make interface` |
 | lobby and network | 18 | WON's forms, finding and joining a game, the server's part when a host goes, empty places that computer players take |
 | debugging | 9 | text for a file that nobody asks for, memory pools' statistics, and what tells of units left over after a game |
 | effects | 11 | drawn only, and not seen by the camera yet: `EEE3DPulseCannonBall`, `EEE3DVirus`, `EEE3DSnow`, `EEE2DVortex` and others |

@@ -1,0 +1,138 @@
+# The same for the Middle Ages and the wonders
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	6
+computers	1
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+
+# citizen
+unit 1 32
+sweep 30 205
+buttons 78 205
+key escape
+
+# capitol
+do HackANewUnit 41 40.0 10.0 1
+ticks 4
+unit 1 41
+sweep 30 205
+buttons 78 205
+key escape
+
+# barracks
+do HackANewUnit 34 50.0 10.0 1
+ticks 4
+unit 1 34
+sweep 30 205
+buttons 78 205
+key escape
+
+# siege factory
+do HackANewUnit 63 30.0 20.0 1
+ticks 4
+unit 1 63
+sweep 30 205
+buttons 78 205
+key escape
+
+# fortress
+do HackANewUnit 672 40.0 20.0 1
+ticks 4
+unit 1 672
+sweep 30 205
+buttons 78 205
+key escape
+
+# tower
+do HackANewUnit 463 50.0 20.0 1
+ticks 4
+unit 1 463
+sweep 30 205
+buttons 78 205
+key escape
+
+# wall
+do HackANewUnit 469 30.0 30.0 1
+ticks 4
+unit 1 469
+sweep 30 205
+buttons 78 205
+key escape
+
+# coliseum
+do HackANewUnit 58 40.0 30.0 1
+ticks 4
+unit 1 58
+sweep 30 205
+buttons 78 205
+key escape
+
+# lighthouse
+do HackANewUnit 59 50.0 30.0 1
+ticks 4
+unit 1 59
+sweep 30 205
+buttons 78 205
+key escape
+
+# temple of Zeus
+do HackANewUnit 245 30.0 40.0 1
+ticks 4
+unit 1 245
+sweep 30 205
+buttons 78 205
+key escape
+
+# gates
+do HackANewUnit 266 40.0 40.0 1
+ticks 4
+unit 1 266
+sweep 30 205
+buttons 78 205
+key escape
+
+# tower
+do HackANewUnit 275 50.0 40.0 1
+ticks 4
+unit 1 275
+sweep 30 205
+buttons 78 205
+key escape
+
+# library
+do HackANewUnit 658 30.0 50.0 1
+ticks 4
+unit 1 658
+sweep 30 205
+buttons 78 205
+key escape
+
+# knight
+do HackANewUnit 139 40.0 50.0 1
+ticks 4
+unit 1 139
+sweep 30 205
+buttons 78 205
+key escape
+
+# longbow
+do HackANewUnit 17 50.0 50.0 1
+ticks 4
+unit 1 17
+sweep 30 205
+buttons 78 205
+key escape
+
+# siege tower
+do HackANewUnit 103 30.0 60.0 1
+ticks 4
+unit 1 103
+sweep 30 205
+buttons 78 205
+key escape

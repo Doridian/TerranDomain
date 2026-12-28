@@ -1,0 +1,30 @@
+# The form for a network game without WON's lobby: each way to join, an account, this machine's address. Hosting isn't in it
+form 12
+click 1
+form 30
+click 2
+type me
+click 3
+wait 300
+click 10            # no game chosen
+click 4
+click 18
+type 1.2
+click 6             # asks for a key
+form -1
+click 4
+type none
+click 1
+form -1
+click 1
+form 30
+click 3
+click 5
+click 13
+type game
+click 16
+form -1
+click 1
+form 30
+click 11
+form 12

@@ -1,0 +1,69 @@
+# The page for the players: its five tabs
+form 12
+click 2
+form 9
+click 2
+form -1
+wait 500
+pick 14 2          # 50 by 50
+pick 15 2
+pick 19 0
+click 25
+wait 300
+click 902
+sweep 267 268
+pick 292 0
+sweep 276 345 24
+click 293
+pick 292 3
+at 224 12
+sweep 276 347 24
+at 373 12
+sweep 282 380
+at 524 12
+sweep 685 699 8
+pick 693 0
+click 694
+pick 693 5
+click 694
+pick 698 0
+click 695
+click 696
+click 697
+click 690
+click 694
+click 691
+click 694
+click 692
+click 694
+click 699
+at 674 12
+sweep 700 878 24
+click 745
+click 746
+click 747
+click 745
+at 75 12
+click 313
+key ctrl+a
+type 777
+key tab
+type 12
+loaded
+loaded
+click 907
+form 3
+click 5
+key ctrl+a
+type Players
+click 8
+wait 300
+click 909
+form 11 60
+ticks 40
+key f1
+form -1 60
+click 910
+form -1
+click 2
+form 9 30

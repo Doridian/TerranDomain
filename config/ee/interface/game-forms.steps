@@ -1,0 +1,74 @@
+# A game's own forms: diplomacy and tributes, chat and its log, options, saving, loading, settings, giving up, the statistics
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	12
+computers	2
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+sweep 0 26
+sweep 206 244
+click 0
+form 27
+sweep 0 26
+sweep 30
+click 24
+click 25
+click 25
+click 26
+click 27
+click 28
+click 29
+click 25 right
+click 185
+click 25
+click 26
+click 30
+click 184
+form 11
+ticks 16
+click 0
+form 27
+click 24
+click 186
+form 11
+click 2
+form 18
+sweep 0 20
+type hello all
+key return
+ticks 8
+key return
+form 18
+click 2
+type and you
+key return
+ticks 8
+key pageup
+wait 200
+form 29
+sweep 0 10
+click 2
+form 11
+click 5
+form 7
+sweep 0 16 3
+pick 7 3 double
+click 17
+wait 300
+form 11
+key f10
+form 28
+sweep 0 10
+click 2
+ticks 8
+key f3
+ticks 16
+key f10
+form 28
+click 0
+form 11

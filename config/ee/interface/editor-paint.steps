@@ -1,0 +1,119 @@
+# Ground, plants, heights, cliffs and paths with every brush, undone and done again
+form 12
+click 2
+form 9
+click 2
+form -1
+wait 500
+pick 14 2          # 50 by 50
+pick 15 2
+pick 19 0
+click 25
+wait 300
+click 899
+sweep 4 54 24
+click 47
+click 5
+pick 51 4
+loaded
+pick 52 0
+drag 240 80 280 300
+click 6
+pick 51 13
+loaded
+pick 52 5
+drag 350 80 390 300
+click 7
+pick 51 22
+loaded
+pick 52 10
+drag 460 80 500 300
+click 8
+pick 51 31
+loaded
+pick 52 15
+drag 570 80 610 300
+click 9
+pick 51 40
+loaded
+pick 52 20
+drag 680 80 720 300
+key ctrl+z
+key ctrl+z
+key ctrl+y
+click 48
+click 7
+drag 300 100 400 250
+click 47
+click 898
+sweep 4 45
+click 5
+click 39
+click 45 .5 .1
+click 45 .5 .1
+click 45 .5 .1
+at 250 200
+click 45 .5 .9
+at 250 330
+click 6
+click 39
+click 45 .5 .1
+click 45 .5 .1
+click 45 .5 .1
+at 360 200
+click 45 .5 .9
+at 360 330
+click 7
+click 39
+click 45 .5 .1
+click 45 .5 .1
+click 45 .5 .1
+at 470 200
+click 45 .5 .9
+at 470 330
+click 8
+click 39
+click 45 .5 .1
+click 45 .5 .1
+click 45 .5 .1
+at 580 200
+click 45 .5 .9
+at 580 330
+click 9
+click 39
+click 45 .5 .1
+click 45 .5 .1
+click 45 .5 .1
+at 690 200
+click 45 .5 .9
+at 690 330
+click 6
+drag 300 200 350 130 right
+click 40
+drag 300 120 480 120
+drag 250 300 450 330
+click 41
+drag 380 120 380 200
+key ctrl+z
+key ctrl+z
+look 10 10
+at 300 300
+look 40 40
+at 300 200
+loaded
+click 907
+form 3
+click 5
+key ctrl+a
+type Painted
+click 8
+wait 300
+click 909
+form 11 60
+ticks 100
+key f1
+form -1 60
+click 910
+form -1
+click 2
+form 9 30

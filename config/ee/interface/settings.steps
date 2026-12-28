@@ -1,0 +1,49 @@
+# The settings, from the main menu: each tab, each of its controls, the defaults, what is kept and what isn't.
+form 12
+click 3
+form 5
+sweep 0 200
+click 2
+sweep 5 200
+click 65
+click 3
+sweep 5 200
+# cancelled: nothing of it stays
+click 19
+form 12
+click 3
+form 5
+click 2
+click 3
+# other values, and kept
+click 1
+click 75 .1 .5
+click 77 .1 .5
+click 2
+click 28 .1 .5
+click 25 .3 .5
+click 3
+click 54 .1 .5
+click 53 .1 .5
+click 18
+form 12
+click 3
+# the defaults: no, then yes on each tab
+form 5
+click 60
+form -1
+click 2
+form 5
+click 60
+click 1
+form 5
+click 2
+click 60
+click 1
+form 5
+click 3
+click 60
+click 1
+form 5
+click 18
+form 12

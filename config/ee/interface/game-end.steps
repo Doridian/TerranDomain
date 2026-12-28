@@ -1,0 +1,48 @@
+# A game that is left, its statistics page by page, and the way back to the main menu
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	9
+computers	2
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+ticks 400
+key f10
+form 28
+click 10
+form -1
+click 2
+form 28
+click 10
+form -1
+click 1
+form 25 60
+sweep 17 34
+click 35
+sweep 17 18
+sweep 41 774 4
+click 36
+sweep 17 18
+sweep 41 774 4
+click 37
+sweep 17 18
+sweep 41 774 4
+click 38
+sweep 17 18
+sweep 41 774 4
+click 39
+sweep 17 18
+sweep 41 774 4
+click 40
+sweep 17 18
+sweep 41 774 4
+click 35
+click 42
+click 42
+click 42
+click 33
+form 12 60

@@ -1,0 +1,58 @@
+# The page for the story: texts, files, writing them out for a translator and reading them back
+form 12
+click 2
+form 9
+click 2
+form -1
+wait 500
+pick 14 2          # 50 by 50
+pick 15 2
+pick 19 0
+click 25
+wait 300
+click 903
+sweep 879 896 6
+click 886
+type What to do
+key return
+type more
+click 888
+type a hint
+click 889
+type before that
+click 894
+form -1
+click 1
+form -1
+loaded
+click 907
+form 3
+click 5
+key ctrl+a
+type Texts
+click 8
+wait 300
+click 896
+type Made
+click 894
+form -1
+click 1
+form -1
+click 893
+form -1
+click 1
+form -1
+click 1
+form -1
+loaded
+click 907
+form 3
+click 5
+key ctrl+a
+type Texts2
+click 8
+wait 300
+click 910
+form -1
+click 2
+form 9 30

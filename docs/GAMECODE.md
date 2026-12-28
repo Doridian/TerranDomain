@@ -1406,7 +1406,7 @@ places on the keyboard (DirectInput's codes); the letters here are an American k
 | F1 | back to the scenario editor |
 | F2 | the perspective |
 | F3 | pause |
-| F4, shift+F4, ctrl+F4 | saves quickly, loads that, the form for both |
+| F4, shift+F4, ctrl+F4 | saves quickly, loads that, loads the last automatic one |
 | F5 | buildings transparent, or not |
 | F10 | the options, when it's let go |
 | F11 | the clock or the frames per second |

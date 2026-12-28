@@ -1,0 +1,52 @@
+# The set-up of a skirmish: a player's name, every option, the computer players, teams, citizens and colours.
+form 12
+click 0
+form 6
+sweep 0 8
+click 8
+key home
+type Zed 1
+key delete
+hold shift
+key end
+release shift
+key ctrl+x
+key ctrl+v
+key ctrl+v
+key backspace
+key ctrl+a
+type Player
+key tab
+key shift+tab
+click 1
+form 26
+sweep 174 230
+# the other players
+pick 32 1
+pick 33 1
+pick 34 1
+pick 35 1
+pick 36 1
+pick 37 1
+pick 34 2
+pick 35 0
+sweep 62 77
+sweep 126 141
+# colours, there and back
+click 78
+click 78 right
+# a new number of wonders and units after another kind of game
+pick 205 0
+pick 205 1
+pick 183 9
+pick 185 9
+pick 183 0
+click 11
+form 6
+click 1
+form 26
+key escape
+click 11
+form 6
+click 6
+form 12

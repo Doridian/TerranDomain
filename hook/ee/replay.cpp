@@ -19,6 +19,7 @@
 
 #include <windows.h>
 #include "../hook.h"
+#include "drive.h"
 #include "replay.h"
 #include "../../port/StateHash.h"
 #include "../../src/lle/LLEApi.h"
@@ -403,6 +404,8 @@ static bool on()
     return g_on;
 }
 
+unsigned replay_ticks() { return g_ticks; }
+
 static void finish(const char *why)
 {
     char line[64];
@@ -586,15 +589,17 @@ static void export_next(EEPhysics *physics)
 // The host sends the next tick at once if the simulation keeps up, and not after 350 ms. While
 // somebody's answer is late, the server's own waiting stays. So it does while all save the game: it keeps
 // its last 50 messages, and takes one that is no longer there for answered.
-static void set_pace()
+static void set_pace(bool isStopping = false)
 {
-    const U32 FAST = 8, SLOW = 1000, AHEAD = 6;     // ms, ms, communications ticks
+    // The server's tuning takes 10 ms off now and then: of less, more than 49 days are left, and then a pause waits
+    // that long to be answered
+    const U32 FAST = drive_on() ? 12 : 8, SLOW = drive_on() ? 40 : 1000, AHEAD = 6;     // ms, ms, communications ticks
     EEConnection *server = DAT_0091984c;
-    if (!together() || !server || !server->IsServer() || server->mTuningState > 1
-        || ((NESynchronousServer *)server)->GetProcessingSendToAllAndWait())
+    if ((!together() && !drive_on()) || !server || !server->IsServer() || server->mTuningState > 1
+        || (together() && ((NESynchronousServer *)server)->GetProcessingSendToAllAndWait()))
         return;
     server->mSlowCount = 0;
-    U32 interval = g_ended || server->mSent - server->mExecuted > AHEAD ? SLOW : FAST;
+    U32 interval = isStopping ? 1000 : g_ended || server->mSent - server->mExecuted > AHEAD ? SLOW : FAST;
     if (server->mSendInterval != interval)
         ((NESynchronousServer *)server)->SetSendInterval(interval);
 }
@@ -680,6 +685,10 @@ void EEPhysics::replay_take()
         m->mForce = g_orders[g_next].force;
         due[count++] = m;
     }
+    for (unsigned char *given; drive_on() && count < 1024 && (given = drive_order()) != NULL;) {
+        due[count] = NEMessage::ConvertMemoryToMessage(given);
+        due[count++]->mForce = true;
+    }
     if (random_is_due()) {
         U32 made = random_messages(due + count, 1024 - count);
         while (made--)
@@ -692,6 +701,8 @@ void EEPhysics::replay_take()
             ticks = g_granted;
         g_granted = ticks == g_granted ? 0 : min(g_granted - ticks, 4 * TICKS_PER_CT);
     }
+    if (drive_on())
+        ticks = drive_ticks(ticks, g_ticks, DAT_0091984c->mSent, DAT_0091984c->mExecuted + taken);
     if (!ticks && !count && !taken) {
         lock->Leave();
         return;
@@ -708,8 +719,11 @@ void EEPhysics::replay_take()
             export_order(due[i]);
         queue(this, due[i]);
     }
+    if (!ticks)                 // it goes on to the next then, which has to be none of the server's
+        FUN_005470b0();
     lock->Leave();
-    FUN_005470b0();
+    if (ticks)
+        FUN_005470b0();
     DAT_0091984c->mExecuted = executed + taken;     // the server counts its own
 }
 
@@ -765,6 +779,8 @@ static void send_recorded();
 void EEPhysics::replay_tick()
 {
     if (!on() || !mRunning) {
+        if (drive_on())             // the end of a scenario's test does all ticks that have come: no more of them
+            set_pace(true);
         FUN_00546c63();
         return;
     }
@@ -786,7 +802,7 @@ void EEPhysics::replay_tick()
             g_ticks++;
             next_dump();
             hash_tick();
-            if (g_draw && !g_live && !together())
+            if (g_draw && !g_live && !together() && !drive_on())
                 look_around();
             if (g_end && g_ticks >= g_end)
                 finish("ticks");
@@ -798,7 +814,9 @@ void EEPhysics::replay_tick()
             say("");            // for who watches; and the next tick comes over the network
             Sleep(1);
         }
-        if (mOver && !g_ended)
+        if (drive_on() && mTickNumber == before)
+            Sleep(1);
+        if (mOver && !g_ended && !drive_on())
             finish("over");
         set_pace();
         if (g_ended)
@@ -839,6 +857,7 @@ void EEGraphics::replay_frame(int a, int b)
     if (on() && !g_draw && !g_live && g_ticks)
         return;
     FUN_0051015d(a, b);
+    drive_frame();
 }
 
 // --- the start ---

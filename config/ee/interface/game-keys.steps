@@ -1,0 +1,190 @@
+# Every hot key, saved groups, several units chosen together, formations, the small map, orders by the mouse
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	12
+computers	2
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+do HackANewUnit 155 40.0 20.0 1
+do HackANewUnit 155 41.0 20.0 1
+do HackANewUnit 155 42.0 20.0 1
+do HackANewUnit 31 40.0 22.0 1
+do HackANewUnit 31 41.0 22.0 1
+do HackANewUnit 407 42.0 22.0 1
+do HackANewUnit 6 44.0 20.0 1
+do HackANewUnit 8 46.0 20.0 1
+do HackANewUnit 9 46.0 22.0 1
+do HackANewUnit 66 50.0 30.0 1
+do HackANewUnit 34 30.0 30.0 1
+do HackANewUnit 41 50.0 50.0 1
+do HackANewUnit 1 38.0 20.0 1
+do HackANewUnit 1 39.0 20.0 1
+do HackANewUnit 65 30.0 50.0 1
+do HackANewUnit 155 44.0 26.0 2
+ticks 8
+key tab
+ticks 2
+key shift+tab
+ticks 2
+key comma
+ticks 2
+key shift+comma
+ticks 2
+key b
+ticks 2
+key a
+ticks 2
+key f
+ticks 2
+key d
+ticks 2
+key shift+b
+ticks 2
+key h
+ticks 2
+key ctrl+a
+ticks 2
+key ctrl+b
+ticks 2
+key ctrl+c
+ticks 2
+key ctrl+d
+ticks 2
+key ctrl+f
+ticks 2
+key ctrl+g
+ticks 2
+key ctrl+i
+ticks 2
+key ctrl+n
+ticks 2
+key ctrl+q
+ticks 2
+key ctrl+r
+ticks 2
+key ctrl+s
+ticks 2
+key ctrl+v
+ticks 2
+key ctrl+x
+ticks 2
+key ctrl+y
+ticks 2
+key space
+ticks 2
+key f2
+ticks 2
+key f2
+ticks 2
+key f3
+ticks 2
+key f3
+ticks 2
+key f5
+ticks 2
+key f5
+ticks 2
+key f11
+ticks 2
+key f11
+ticks 2
+key f11
+ticks 2
+key equals
+ticks 2
+key hyphen
+ticks 2
+key plus
+ticks 2
+key minus
+ticks 2
+key period
+ticks 2
+key period
+ticks 2
+key alt+f
+ticks 2
+key escape
+ticks 2
+key alt+s
+ticks 2
+key alt+d
+ticks 2
+key alt+g
+ticks 2
+key alt+a
+ticks 2
+key left
+ticks 2
+key right
+ticks 2
+key up
+ticks 2
+key down
+ticks 2
+key bracketleft
+ticks 2
+key bracketright
+ticks 2
+key ctrl+alt+z
+ticks 2
+key ctrl+shift+z
+ticks 2
+look 41 21
+at 512 350
+drag 250 150 800 600
+key ctrl+1
+sweep 30 244
+buttons 78 205
+drag 250 150 800 600
+click 212
+key ctrl+2
+key 1
+key 2
+key 1 double
+key shift+2
+key alt+1
+click 213 right
+click 222 .02 .5
+click 222 .06 .5 right
+key 1
+at 600 300 right
+ticks 20
+at 700 300 right
+ticks 20
+drag 400 300 500 200 right
+ticks 20
+hold shift
+at 300 300 right
+at 300 200 right
+release shift
+ticks 40
+click 26 .3 .3
+click 26 .6 .6 right
+ticks 20
+click 227
+at 500 300
+ticks 8
+click 227
+click 26 .5 .5
+look 41 21
+unit 1 1
+at 520 300 right
+ticks 20
+unit 1 155 0
+at 512 350 double
+unit 1 155 0
+key delete
+ticks 8
+wheel 3
+wheel -3
+move 1 300
+wait 300
+move 512 1
+wait 300
+move 512 400

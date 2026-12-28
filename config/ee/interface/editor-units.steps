@@ -1,0 +1,143 @@
+# The page for units: every list and order, units put down, turned, chosen, moved, deleted, walls and gates
+form 12
+click 2
+form 9
+click 2
+form -1
+wait 500
+pick 14 2          # 50 by 50
+pick 15 2
+pick 19 0
+click 25
+wait 300
+click 900
+sweep 1 71 30
+click 57
+pick 1 0
+click 59
+click 66
+pick 65 0
+loaded
+at 250 100
+at 250 100 right
+pick 65 3
+loaded
+at 250 220
+at 250 220 right
+pick 65 5
+loaded
+at 250 330
+at 250 330 right
+click 60
+click 66
+pick 65 0
+loaded
+at 350 100
+at 350 100 right
+pick 65 3
+loaded
+at 350 220
+at 350 220 right
+pick 65 5
+loaded
+at 350 330
+at 350 330 right
+click 61
+click 66
+pick 65 0
+loaded
+at 450 100
+at 450 100 right
+pick 65 3
+loaded
+at 450 220
+at 450 220 right
+pick 65 5
+loaded
+at 450 330
+at 450 330 right
+click 62
+click 66
+pick 65 0
+loaded
+at 550 100
+at 550 100 right
+pick 65 3
+loaded
+at 550 220
+at 550 220 right
+pick 65 5
+loaded
+at 550 330
+at 550 330 right
+click 63
+click 66
+pick 65 0
+loaded
+at 650 100
+at 650 100 right
+pick 65 3
+loaded
+at 650 220
+at 650 220 right
+pick 65 5
+loaded
+at 650 330
+at 650 330 right
+click 64
+click 66
+pick 65 0
+loaded
+at 750 100
+at 750 100 right
+pick 65 3
+loaded
+at 750 220
+at 750 220 right
+pick 65 5
+loaded
+at 750 330
+at 750 330 right
+pick 1 1
+click 59
+pick 65 8
+loaded
+at 240 380
+at 240 380 right
+click 71
+click 71 right
+click 56
+click 59
+sweep 59 68 6
+click 57
+at 250 100
+key comma
+key period
+drag 232 60 520 260
+key comma
+click 71
+at 250 220 double
+at 300 260
+at 250 330 right
+drag 232 40 400 200
+key delete
+drag 232 40 780 400
+key shift+delete
+key ctrl+z
+loaded
+click 907
+form 3
+click 5
+key ctrl+a
+type Units
+click 8
+wait 300
+click 909
+form 11 60
+ticks 200
+key f1
+form -1 60
+click 910
+form -1
+click 2
+form 9 30

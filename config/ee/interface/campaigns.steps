@@ -1,0 +1,72 @@
+# The campaigns' menus: each campaign and its scenarios, none of one's own, saved games when there are none,
+# the learning scenarios and scenarios by themselves.
+form 12
+click 0
+form 6
+click 2
+form 8
+sweep 0 9
+click 3
+form 33
+sweep 0 8
+click 8
+form 8
+click 4
+form 33
+sweep 2 6
+click 8
+form 8
+click 5
+form 33
+sweep 2 6
+click 8
+form 8
+click 6
+form 33
+sweep 2 6
+click 8
+form 8
+click 7             # none of one's own
+form -1
+click 1
+form 8
+click 8             # saved games
+form 13
+sweep 1 6
+click 3
+form -1
+click 2
+form 13
+click 2
+form 8
+click 9
+form 6
+click 3             # a scenario
+form 20
+sweep 0 5
+click 2
+form -1
+click 2
+form 20
+click 1
+form 6
+click 5             # the learning scenarios
+form 33
+sweep 0 8
+pick 2 0
+click 7
+form 19
+sweep 0 8
+click 1
+click 2
+click 3
+click 0
+click 5
+form 11 60
+ticks 100
+key f10
+form 28
+sweep 0 10
+click 0
+form 11
+ticks 40

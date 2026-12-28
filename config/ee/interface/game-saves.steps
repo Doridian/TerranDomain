@@ -1,0 +1,73 @@
+# A game saved quickly and from its options, and loaded again; and started anew
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	6
+computers	1
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+ticks 200
+key f4
+ticks 100
+key shift+f4
+wait 1000
+form 11 60
+ticks 100
+key ctrl+f4
+form -1
+click 1
+form 11
+key f10
+form 28
+click 7
+form 3
+sweep 5 9
+click 8
+form -1
+click 1
+form 3
+click 5
+type Kept
+click 8
+wait 500
+ticks 40
+key f10
+form 28
+click 7
+form 3
+pick 4 0
+click 7
+form -1
+click 2
+form 3
+click 9
+form 11
+ticks 100
+key f10
+form 28
+click 5
+wait 300
+pick 4 0
+click 1
+wait 1000
+form 11 60
+ticks 100
+key f10
+form 28
+click 9
+form 5
+sweep 0 65 3
+click 19
+form 11
+key f10
+form 28
+click 3
+form -1
+click 1
+wait 1000
+form 11 60
+ticks 100

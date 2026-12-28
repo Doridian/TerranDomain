@@ -171,6 +171,12 @@ speed:
 replay: hook
 	$(PY) tools/replay.py check --bisect $(if $(JOBS),--jobs $(JOBS)) $(REC)
 
+# the game's forms and the scenario editor by lists of steps, with our functions and with the original's: what the
+# forms show has to be the same after each step (docs/INTERFACE.md; STEPS="config/ee/interface/setup.steps", JOBS=4)
+.PHONY: interface
+interface: hook
+	$(PY) tools/drive.py check $(if $(JOBS),--jobs $(JOBS)) $(STEPS)
+
 # whether src/ is C++ for a native build, too: clang reads it for x86-64 Linux (docs/PORT.md; NAME="EETown" for
 # some sources, V=1 for each error, WARNINGS=1 for what clang warns of; SURVEY=1: what a port has to replace)
 .PHONY: portcheck
@@ -215,4 +221,5 @@ selftest: guard symbols-check objects-check hooks-check
 	python3 -I tools/tai.py selftest
 	python3 -I tools/replay.py check-files
 	python3 -I tools/orders.py check
+	python3 -I tools/drive.py check-files
 	python3 -I tools/test_names.py

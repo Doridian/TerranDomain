@@ -2,8 +2,9 @@
 """Which of our functions no game ran, and games for them (docs/REPLAY.md, "What never ran").
 
   coverage.py never [--all] [--matches] [--module MOD] [--file NAME...]
-                    our functions that no recording of config/ee/replay/ called, going by the
-                    build/replay/*.calls that `replay.py check` leaves: the equivalents by source file,
+                    our functions that no recording of config/ee/replay/ called, and none of the interface's
+                    lists of steps, going by the build/replay/*.calls and build/interface/*.calls that
+                    `replay.py check` and `drive.py check` leave: the equivalents by source file,
                     with how each was checked (equiv.tsv's `sure`); of the matches, only how many a file has.
                     --all: the calls of every game played here count, the scenarios' below too;
                     --matches: their names as well; --file: only these sources
@@ -54,6 +55,7 @@ CAMPAIGNS = modules.ROOT / "orig" / "ee" / "Data" / "Campaigns"
 SCENARIOS = replay.OUT / "scenarios"
 SKIRMISHES = replay.OUT / "skirmishes"
 SAVES = replay.OUT / "saves"
+INTERFACE = modules.ROOT / "build" / "interface"
 SHARED = "(headers, templates)"
 
 
@@ -68,6 +70,7 @@ def counts(everything: bool) -> dict[str, int]:
         for f in files:
             if not f.exists():
                 print(f"coverage: {f.stem} wasn't played here (tools/replay.py check)")
+    files += [INTERFACE / f"{p.stem}.calls" for p in sorted(replay.RECORDINGS.parent.glob("interface/*.steps"))]
     total: dict[str, int] = {}
     for f in files:
         for k, n in replay.called(f).items():

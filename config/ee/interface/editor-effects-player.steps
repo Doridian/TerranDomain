@@ -1,0 +1,170 @@
+# The triggers' page: every effect of the kind player, and triggers of them
+form 12
+click 2
+form 9
+click 2
+form -1
+wait 500
+pick 14 2          # 50 by 50
+pick 15 2
+pick 19 0
+click 25
+wait 300
+click 900
+click 57
+pick 1 0
+click 59
+pick 65 0
+loaded
+at 250 150
+at 250 150 right
+pick 65 20
+loaded
+at 330 200
+at 330 200 right
+pick 65 40
+loaded
+at 420 180
+at 420 180 right
+pick 1 1
+pick 65 3
+loaded
+at 520 250
+at 520 250 right
+pick 65 30
+loaded
+at 270 320
+at 270 320 right
+click 901
+click 109
+click 102
+click 103
+drag 150 100 350 250
+click 111
+key ctrl+a
+type Area one
+click 113
+type about it
+click 103
+pick 265 1
+at 300 200
+click 103
+pick 265 2
+at 350 220
+click 101
+click 103
+at 200 150
+drag 120 80 480 280
+click 111
+key ctrl+a
+type Object one
+click 103
+click 229
+sweep 228 263 4
+click 104
+click 105
+click 100
+click 103
+pick 226 1
+pick 191 0
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 1
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 2
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 3
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 4
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 5
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 6
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 7
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 8
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 9
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 10
+sweep 179 224 3
+click 103
+pick 226 1
+pick 191 11
+sweep 179 224 3
+click 103
+pick 226 2
+sweep 179 224 3
+click 103
+pick 226 3
+pick 191 0
+sweep 179 224 3
+click 103
+pick 226 3
+pick 191 1
+sweep 179 224 3
+click 103
+pick 226 3
+pick 191 2
+sweep 179 224 3
+click 103
+pick 226 3
+pick 191 3
+sweep 179 224 3
+click 98
+click 103
+sweep 114 150 6
+click 104
+click 107
+click 108
+click 111
+key ctrl+a
+type Trigger one
+loaded
+loaded
+click 907
+form 3
+click 5
+key ctrl+a
+type Effects
+click 8
+wait 300
+click 908
+form 4
+pick 4 0
+click 1
+form -1 60
+loaded
+click 901
+click 98
+pick 97 0
+pick 97 1
+click 909
+form 11 60
+ticks 300
+key f1
+form -1 60
+click 910
+form -1
+click 2
+form 9 30

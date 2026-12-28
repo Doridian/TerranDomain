@@ -13,9 +13,11 @@
 00546c85	FUN_005478bb	EEPhysics::replay_save	in the tick, after that: saves the game, if somebody has asked for it
 00546d56	FUN_004a396b	EEPathManager::probe_tick	the path finding of a tick (docs/PATHFINDING.md)
 00546e12	FUN_00545c8f	EEPhysics::probe_tick	the last call of the simulation tick 00546c63, made only when it simulated
+005d166f	FUN_0067f2a5	drive_lobby	in the main menu's Multiplayer: whether WON's lobby opens
 006224d0	FUN_004a1aff	EEPathManager::probe_request	a unit asks for a path to its goal
 006230e8	FUN_004a1e11	EEPathManager::probe_around	a unit's search around what is in its way
 00660461	FUN_0065ff57	MainLoop::replay_locale	in the main loop, after its setlocale
+006605bb	FUN_00661889	EEUserInterface::drive_turn	in the main loop: reads the keyboard and the mouse, and tells the forms
 008285d8	FUN_004bee57	EEMStartLoading::replay_execute	Execute: the message that brings the seed
 0082c274	FUN_0051015d	EEGraphics::replay_frame	slot 4: a frame
 0082cb7c	FUN_00546c63	EEPhysics::replay_tick	slot 8: the tick

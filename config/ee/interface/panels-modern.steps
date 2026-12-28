@@ -1,0 +1,162 @@
+# The same for our days on land and in the air
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	12
+computers	1
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+
+# citizen
+unit 1 32
+sweep 30 205
+buttons 78 205
+key escape
+
+# barracks
+do HackANewUnit 34 40.0 10.0 1
+ticks 4
+unit 1 34
+sweep 30 205
+buttons 78 205
+key escape
+
+# siege factory
+do HackANewUnit 63 50.0 10.0 1
+ticks 4
+unit 1 63
+sweep 30 205
+buttons 78 205
+key escape
+
+# airport
+do HackANewUnit 66 30.0 20.0 1
+ticks 4
+unit 1 66
+sweep 30 205
+buttons 78 205
+key escape
+
+# tank factory
+do HackANewUnit 68 40.0 20.0 1
+ticks 4
+unit 1 68
+sweep 30 205
+buttons 78 205
+key escape
+
+# capitol
+do HackANewUnit 41 50.0 20.0 1
+ticks 4
+unit 1 41
+sweep 30 205
+buttons 78 205
+key escape
+
+# anti-aircraft gun
+do HackANewUnit 145 30.0 30.0 1
+ticks 4
+unit 1 145
+sweep 30 205
+buttons 78 205
+key escape
+
+# tower
+do HackANewUnit 465 40.0 30.0 1
+ticks 4
+unit 1 465
+sweep 30 205
+buttons 78 205
+key escape
+
+# tank
+do HackANewUnit 155 50.0 30.0 1
+ticks 4
+unit 1 155
+sweep 30 205
+buttons 78 205
+key escape
+
+# anti-tank gun
+do HackANewUnit 18 30.0 40.0 1
+ticks 4
+unit 1 18
+sweep 30 205
+buttons 78 205
+key escape
+
+# helicopter
+do HackANewUnit 6 40.0 40.0 1
+ticks 4
+unit 1 6
+sweep 30 205
+buttons 78 205
+key escape
+
+# helicopter that carries
+do HackANewUnit 376 50.0 40.0 1
+ticks 4
+unit 1 376
+sweep 30 205
+buttons 78 205
+key escape
+
+# balloon
+do HackANewUnit 90 30.0 50.0 1
+ticks 4
+unit 1 90
+sweep 30 205
+buttons 78 205
+key escape
+
+# fighter
+do HackANewUnit 8 40.0 50.0 1
+ticks 4
+unit 1 8
+sweep 30 205
+buttons 78 205
+key escape
+
+# bomber
+do HackANewUnit 9 50.0 50.0 1
+ticks 4
+unit 1 9
+sweep 30 205
+buttons 78 205
+key escape
+
+# atomic bomber
+do HackANewUnit 217 30.0 60.0 1
+ticks 4
+unit 1 217
+sweep 30 205
+buttons 78 205
+key escape
+
+# engineer
+do HackANewUnit 27 40.0 60.0 1
+ticks 4
+unit 1 27
+sweep 30 205
+buttons 78 205
+key escape
+
+# medic
+do HackANewUnit 407 50.0 60.0 1
+ticks 4
+unit 1 407
+sweep 30 205
+buttons 78 205
+key escape
+
+# marine
+do HackANewUnit 31 30.0 70.0 1
+ticks 4
+unit 1 31
+sweep 30 205
+buttons 78 205
+key escape

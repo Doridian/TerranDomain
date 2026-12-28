@@ -1,0 +1,92 @@
+# The same for docks and ships
+start	random
+option	Map Type	Small Islands
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	12
+computers	1
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+
+# dock
+do HackANewUnit 36 46.0 20.0 1
+ticks 4
+unit 1 36
+sweep 30 205
+buttons 78 205
+key escape
+
+# navy yard
+do HackANewUnit 65 46.0 28.0 1
+ticks 4
+unit 1 65
+sweep 30 205
+buttons 78 205
+key escape
+
+# carrier
+do HackANewUnit 127 46.0 34.0 1
+ticks 4
+unit 1 127
+sweep 30 205
+buttons 78 205
+key escape
+
+# battleship
+do HackANewUnit 119 46.0 40.0 1
+ticks 4
+unit 1 119
+sweep 30 205
+buttons 78 205
+key escape
+
+# cruiser
+do HackANewUnit 163 46.0 46.0 1
+ticks 4
+unit 1 163
+sweep 30 205
+buttons 78 205
+key escape
+
+# transport
+do HackANewUnit 113 46.0 52.0 1
+ticks 4
+unit 1 113
+sweep 30 205
+buttons 78 205
+key escape
+
+# submarine
+do HackANewUnit 131 52.0 37.0 1
+ticks 4
+unit 1 131
+sweep 30 205
+buttons 78 205
+key escape
+
+# submarine with missiles
+do HackANewUnit 133 40.0 37.0 1
+ticks 4
+unit 1 133
+sweep 30 205
+buttons 78 205
+key escape
+
+# fishing boat
+do HackANewUnit 211 52.0 43.0 1
+ticks 4
+unit 1 211
+sweep 30 205
+buttons 78 205
+key escape
+
+# mine
+do HackANewUnit 386 40.0 43.0 1
+ticks 4
+unit 1 386
+sweep 30 205
+buttons 78 205
+key escape

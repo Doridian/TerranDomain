@@ -1,0 +1,130 @@
+# The same for the time to come
+start	random
+option	Map Type	Plains
+option	Map Size	0
+option	Starting Resources	2
+option	Reveal Map	1
+seed	601
+option	Starting Epoch	14
+computers	1
+form 11 60
+do CheatCode 11 1       # resources
+ticks 8
+
+# citizen
+unit 1 32
+sweep 30 205
+buttons 78 205
+key escape
+
+# cyber factory
+do HackANewUnit 69 40.0 10.0 1
+ticks 4
+unit 1 69
+sweep 30 205
+buttons 78 205
+key escape
+
+# cyber laboratory
+do HackANewUnit 586 50.0 10.0 1
+ticks 4
+unit 1 586
+sweep 30 205
+buttons 78 205
+key escape
+
+# missile tower
+do HackANewUnit 147 30.0 20.0 1
+ticks 4
+unit 1 147
+sweep 30 205
+buttons 78 205
+key escape
+
+# tower
+do HackANewUnit 466 40.0 20.0 1
+ticks 4
+unit 1 466
+sweep 30 205
+buttons 78 205
+key escape
+
+# time machine
+do HackANewUnit 270 50.0 20.0 1
+ticks 4
+unit 1 270
+sweep 30 205
+buttons 78 205
+key escape
+
+# Ares
+do HackANewUnit 33 30.0 30.0 1
+ticks 4
+unit 1 33
+sweep 30 205
+buttons 78 205
+key escape
+
+# Minotaur
+do HackANewUnit 161 40.0 30.0 1
+ticks 4
+unit 1 161
+sweep 30 205
+buttons 78 205
+key escape
+
+# Hyperion
+do HackANewUnit 269 50.0 30.0 1
+ticks 4
+unit 1 269
+sweep 30 205
+buttons 78 205
+key escape
+
+# Pandora
+do HackANewUnit 265 30.0 40.0 1
+ticks 4
+unit 1 265
+sweep 30 205
+buttons 78 205
+key escape
+
+# Tempest
+do HackANewUnit 267 40.0 40.0 1
+ticks 4
+unit 1 267
+sweep 30 205
+buttons 78 205
+key escape
+
+# Zeus
+do HackANewUnit 276 50.0 40.0 1
+ticks 4
+unit 1 276
+sweep 30 205
+buttons 78 205
+key escape
+
+# Hades
+do HackANewUnit 303 30.0 50.0 1
+ticks 4
+unit 1 303
+sweep 30 205
+buttons 78 205
+key escape
+
+# Apollo
+do HackANewUnit 230 40.0 50.0 1
+ticks 4
+unit 1 230
+sweep 30 205
+buttons 78 205
+key escape
+
+# cyber of water
+do HackANewUnit 168 50.0 50.0 1
+ticks 4
+unit 1 168
+sweep 30 205
+buttons 78 205
+key escape
