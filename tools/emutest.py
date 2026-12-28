@@ -83,6 +83,7 @@ SIZES |= {"U2DPoint<long>": 8, "U2DPoint<float>": 8, "U2DRectangle<long>": 16}
 CONTAINERS = {"vector": 16, "map": 16, "multimap": 16, "set": 16, "multiset": 16, "tree": 16, "list": 12, "deque": 20, "basic_string": 16}
 NATIVE = {
     "_ftol": "558bec83c4f49bd97dfe9b668b45fe80cc0c668945fcd96dfcdf7df4d96dfe8b45f48b55f8c9c3",
+    "__ftol": "558bec83c4f49bd97dfe9b668b45fe80cc0c668945fcd96dfcdf7df4d96dfe8b45f48b55f8c9c3",      # the plug-ins'
     "_EH_prolog": "6aff5064a100000000508b44240c64892500000000896c240c8d6c240c50c3",
     "_CIsqrt": "d9fac3", "sqrt": "dd442404d9fac3", "_CIcos": "d9ffc3", "_CIsin": "d9fec3", "cos": "dd442404d9ffc3",
     "sin": "dd442404d9fec3", "fabs": "dd442404d9e1c3", "_CIfabs": "d9e1c3",
@@ -775,12 +776,15 @@ class Pair:
 
     def __init__(self, world: World, address: int, deep: bool = False) -> None:
         self.w = world
-        self.deep = deep            # go into all of the engine's small functions, not only where one side does
         self.address = address
         world.notes = []
         self.entry, self.name = world.ours(address)
         world.ours_as_loaded = b""
         self.callee = Callee(self.name)
+        # whether to go into all of the engine's small functions, not only where one side does: a container's
+        # member copies its elements: a point by its constructor or its assignment, which are one function
+        # in the engine, and which copy is inline isn't the same in ours
+        self.deep = deep or self.callee.cls.startswith(("std::", "vector<"))
         self.low: set[str] = set()      # what to look at: whether that argument is a bool
         self.low_only = False
         self.pair_variables()
@@ -1140,6 +1144,8 @@ class Pair:
             n = width(to) if to is not None else 0
             if isinstance(to, demangle.Prim) and to.name == "char":
                 n = 1
+            if n and not const and isinstance(to, demangle.Tag) and to.key != "enum" and not element(to):
+                return "stack", self.bytes_at(v, n)     # an object that the callee may change: it reads it, too
             return "stack", self.bytes_at(v, n) if const and n else ()
         if OURS <= v < self.w.next or any(lo <= v < hi for lo, hi in ((MOD.base, MOD.end),)):
             d = bytes(self.w.uc.mem_read(v, 64))
@@ -1239,7 +1245,7 @@ class Pair:
             if c.has_this or c.func.cc == "__thiscall":
                 e.this = self.look(ecx, None)
                 if on_stack(ecx):
-                    if c.func.this_const and SIZES.get(c.cls):
+                    if c.special not in ("ctor", "dtor") and SIZES.get(c.cls):
                         e.this = "stack", self.bytes_at(ecx, SIZES[c.cls])
                     escapes.append((ecx, 0 if c.func.this_const else SIZES.get(c.cls, 0)))
             if hidden:
@@ -1280,7 +1286,9 @@ class Pair:
                 v = word()
                 # nobody knows what it does with a local, or how large that is. What is there may be left over from something
                 # else, so it's compared only to see whether a change of ours is noticed (compare())
-                e.args.append(("local", self.bytes_at(v, 1)) if on_stack(v) else self.look(v, None, soft=True))
+                # A virtual function's number may be a bool, of which a byte counts; Windows' and the CRT's take whole ones
+                e.args.append(("local", self.bytes_at(v, 128)) if on_stack(v) else
+                              self.look(v, None, soft=target is None or name.startswith("?")))
                 if on_stack(v):         # a number that the function reads by itself may be another after the call
                     escapes.append((v, self.locals.get((site.addr, v - ebp), 0) if self.number(("new", idx, v - ebp > 0)) & 1 else 0))
         e.writes = self.collect()
@@ -1568,7 +1576,7 @@ class Pair:
             for k, (p, q) in enumerate(zip(x.args, y.args)):
                 self.low_only = False
                 if p[0] == q[0] == "local":
-                    if strict and p != q:
+                    if strict and p[1] != q[1][:len(p[1])]:
                         return f"call {n}: {self.show(x)}: argument {k}: what is in the local"
                     continue
                 if not self.same(p, q):
@@ -1845,9 +1853,54 @@ INPUTS_HEADER = """\
 """.format(MOD.name)
 
 
-def prove(p: Pair, bits: int, kept: list[Input]) -> tuple[int, int, list[Input], list[str]]:
+def level(a: Result, b: Result) -> dict[tuple[int, int], int]:
+    """What is in a local that an unknown function is given: from here on compared only as far as both have the same in it.
+    What follows may be another local. Returns where that is soon, and how soon."""
+    apart: dict[tuple[int, int], int] = {}
+    for x, y in zip(a.events, b.events):
+        if x.key != y.key:
+            break
+        for k, (u, v) in enumerate(zip(x.args, y.args)):
+            if u[0] == v[0] == "local":
+                same = next((z for z, (g, h) in enumerate(zip(u[1], v[1])) if g != h), min(len(u[1]), len(v[1])))
+                x.args[k] = "local", u[1][:same]
+                if same < 16:
+                    apart[x.site, k] = same
+    return apart
+
+
+def vary(p: Pair, rng: random.Random, given: dict[tuple, int], trace: list[tuple], at: int, calls: int) -> dict[tuple, int]:
+    """Another input that gets to the instruction at `at`: other numbers for what is read around it,
+    so that they differ from each other and aren't beyond what fits."""
+    reads = [t for t in trace if t[0] == "r" and t[3] == 4]
+    near = [t for t in reads if abs(t[4] - at) < rng.choice((8, 0x30, 0x80))] or reads
+    out = dict(given)
+    if calls and rng.random() < 0.5:        # and small ones for what it calls
+        for n in rng.sample(range(calls), min(calls, rng.choice((1, 2, 4)))):
+            out["ret", n] = rng.randrange(1, 40)
+    if not near:
+        return out
+    memory = p.bodies[p.entry].memory
+    for _, key, v, _, eip in rng.sample(near, min(len(near), rng.choice((1, 2, 4, 8)))):
+        if HEAP <= v < HEAP + 0x20000000 and rng.random() < 0.95:
+            continue        # a pointer
+        if memory.get(eip, (0, False))[1] or 0x3a000000 < v < 0x4c000000:
+            n = f2i(rng.choice((rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(-10, 10), rng.uniform(0, 1000))))
+            if rng.random() < 0.3:
+                n = rng.randrange(1, 40)        # fild
+        else:
+            n = rng.choice((rng.randrange(12), rng.randrange(1, 40), rng.randrange(1, 1000), v + 1, v - 1, 0)) & M32
+        out[key] = n
+        if key[0] == "mem" and rng.random() < 0.5:      # and what is beside it
+            for d in (-4, 4):
+                out.setdefault((key[0], key[1] + d), f2i(rng.uniform(0, 1)) if rng.random() < 0.5 else rng.randrange(1, 40))
+    return out
+
+
+def prove(p: Pair, bits: int, kept: list[Input], tries: int = 0) -> tuple[int, int, list[Input], list[str]]:
     """Changes our code one instruction at a time and sees whether the inputs found notice:
-    how many do, of how many, the inputs that it takes, and the changes that live."""
+    how many do, of how many, the inputs that it takes, and the changes that live. With `tries`
+    it looks for an input for those, that many times for each."""
     w = p.w
     end = w.our_functions[p.entry][0]
     o = next((k, sec) for (k, sec), a in w.loaded.items() if a <= p.entry < a + len(w.coffs[k].sections[sec - 1].data))
@@ -1864,6 +1917,9 @@ def prove(p: Pair, bits: int, kept: list[Input]) -> tuple[int, int, list[Input],
     inputs += rng.sample(p.tried, min(len(p.tried), 150))
     originals = [p.run(0, s, g, bits) for s, g in inputs]
     ours = [p.run(1, s, g, bits) for s, g in inputs]
+    apart: dict[tuple[int, int], int] = {}
+    for a, b in zip(originals, ours):
+        apart |= level(a, b)
     keep = [n for n in range(len(inputs)) if p.compare(originals[n], ours[n], *inputs[n]) is None and originals[n].how == ours[n].how]
     caught = 0
     needed: list[int] = []
@@ -1882,6 +1938,7 @@ def prove(p: Pair, bits: int, kept: list[Input]) -> tuple[int, int, list[Input],
     body = p.bodies[p.entry]
     reached = [body.reached(b.edges) for b in ours]
     changes = difftest.mutants(code, p.entry, relocated)
+    differs: dict[str, str] = {}
     for at, new, what in changes:
         old = bytes(w.uc.mem_read(at, len(new)))
         w.uc.mem_write(at, new)
@@ -1903,9 +1960,39 @@ def prove(p: Pair, bits: int, kept: list[Input]) -> tuple[int, int, list[Input],
                 break
         w.uc.mem_write(at, old)
         w.uc.ctl_remove_cache(at, at + len(new))
+        bases = [n for n in keep if at in reached[n]] if lives and tries else []
+        for _ in range(tries if bases else 0):
+            n = rng.choice(bases[:40])
+            s, g = inputs[n]
+            g = vary(p, rng, g, ours[n].trace, at, len(ours[n].events))
+            a, b = p.run(0, s, g, bits), p.run(1, s, g, bits)
+            parts = level(a, b)
+            if (d := p.compare(a, b, s, g)) is not None or a.how != b.how:
+                if d is not None and p.difference(a, b) is not None:
+                    differs.setdefault(d[:60], f"DIFFER? {d[:300]} seed {s} {spelled(g)}")
+                continue
+            w.uc.mem_write(at, new)
+            w.uc.ctl_remove_cache(at, at + len(new))
+            c = p.run(1, s, g, bits)
+            noticed = p.compare(a, c, s, g) is not None or a.how != c.how
+            w.uc.mem_write(at, old)
+            w.uc.ctl_remove_cache(at, at + len(new))
+            if noticed:
+                lives = False
+                apart |= parts
+                needed.append(len(inputs))
+                keep.insert(0, len(inputs))
+                inputs.append((s, g))
+                originals.append(a)
+                ours.append(b)
+                reached.append(body.reached(b.edges))
+                break
         caught += not lives
         if lives:
             living.append(what)
+    living += [f"(the local that argument {k} of the call at {site:08x} points at is only compared for {same} bytes)"
+               for (site, k), same in sorted(apart.items())]
+    living += differs.values()
     return caught, len(changes), [inputs[n] for n in needed], living
 
 
@@ -1996,7 +2083,7 @@ def work(a: int, job: Job) -> Answer:
         if job.verbose and job.search:
             out.append("            not taken: " + " ".join(f"{j:08x}>{t:x}" for j, t in sorted(p.all_edges[0] - p.covered)[:60]))
         if (job.prove or job.keep) and not found:
-            caught, of, needed, lives = prove(p, 53, job.inputs.get(a, []))
+            caught, of, needed, lives = prove(p, 53, job.inputs.get(a, []), 60 if job.search and job.keep else 0)
             out.append(f"            {caught} of {of} changes caught, by {len(needed)} inputs")
             if job.verbose:
                 out += [f"                lives: {x}" for x in lives]

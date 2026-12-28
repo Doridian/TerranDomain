@@ -2,20 +2,28 @@
 """Compare src/rmap with the original Default.dll, map by map (Wine, VC6).
 
     tools/rmap_test.py [SEEDS [FIRST [24]]]    # default 50 from 1 on
+    tools/rmap_test.py --prove [-v] [-j N] [ADDRESS...]
 
-With 24, the FPU rounds to floats, as Direct3D 7 sets it by default. Builds
+With 24, the FPU rounds to floats, as Direct3D 7 sets it by default. --prove changes
+our machine code, one instruction at a time, in the equivalents (all, or these), and says how
+many of the changes some map notices (difftest.py has the same for its tests); -v: which none does. Builds
 src/rmap/ as a DLL and tests/rmap/compare.cpp in build/rmap-test/ and runs it
 next to links to the player's DLLs and map scripts from orig/ee/. The import
 library of Low-Level Engine.dll is made from its export table.
 """
 
+import argparse
 import os
 import re
 import subprocess
 import sys
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import difftest  # noqa: E402
+import fcompare  # noqa: E402
 import match  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +47,10 @@ def exports(dll: Path) -> list[str]:
     return [e.name.decode() for e in getattr(pe, "DIRECTORY_ENTRY_EXPORT").symbols if e.name]
 
 
+# Seeds for --prove, those that notice most first. Twenty-five more noticed nothing that these don't.
+PROOF = "2 11 14 15 1 4 23 10 22 24 3".split()
+
+
 def script_names(scripts: Path) -> str:
     """The names in the scripts that the game has to give them, for compare.cpp."""
     text = "\n".join(p.read_text("latin-1") for p in sorted(scripts.rglob("*.rmv")))
@@ -57,7 +69,7 @@ def script_names(scripts: Path) -> str:
     return "".join(f"U {n}\n" for n in sorted(units)) + "".join(f"T {n}\n" for n in sorted(textures - units))
 
 
-def main() -> int:
+def build() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name in DLLS:
         link = OUT / name
@@ -75,13 +87,82 @@ def main() -> int:
     # the containers' members are library_bodies.h's here, so not the files of instances
     sources = [f"..\\..\\src\\rmap\\{p.name}" for p in sorted((ROOT / "src" / "rmap").glob("*.cpp"))
                if not re.search(r"Instances|Assigns", p.stem)]
-    build = [f for f in flags if f != "/c"] + [r"/I..\..\src\dinkum", r"/FI..\..\tests\rmap\library_bodies.h"]
-    vc6(*build, "/LD", *sources, "engine.lib", "/Feours.dll")
-    vc6(*build, r"..\..\tests\rmap\compare.cpp", "engine.lib", "user32.lib", "/Fecompare.exe")
+    options = [f for f in flags if f != "/c"] + [r"/I..\..\src\dinkum", r"/FI..\..\tests\rmap\library_bodies.h"]
+    vc6(*options, "/LD", *sources, "engine.lib", "/Feours.dll", "/link", "/map:ours.map")
+    vc6(*options, r"..\..\tests\rmap\compare.cpp", "engine.lib", "user32.lib", "/Fecompare.exe")
+
+
+def compare(*args: str, timeout: float = 1800, quiet: bool = False) -> int:
     vc6_dir = Path(os.environ.get("VC6_DIR", Path.home() / ".local/share/terrandomain/vc6"))
     env = os.environ | {"WINEPREFIX": str(vc6_dir / "prefix"), "WINEDEBUG": "-all", "DISPLAY": "", "WAYLAND_DISPLAY": "",
                         "WINEDLLOVERRIDES": "mscoree,mshtml,winedevice.exe,explorer.exe="}
-    return subprocess.run(["wine", "compare.exe", *sys.argv[1:]], cwd=OUT, env=env, timeout=1800).returncode
+    out = subprocess.DEVNULL if quiet else None
+    try:
+        return subprocess.run(["wine", "compare.exe", *args], cwd=OUT, env=env, timeout=timeout, stdout=out, stderr=out).returncode
+    except subprocess.TimeoutExpired:
+        return 3
+
+
+def functions() -> Iterator[tuple[int, str, int, bytes, set[int]]]:
+    """Of each equivalent that ours.dll has: its address there, and its name, place in the file, code and relocations."""
+    import pefile
+    pe = pefile.PE(str(OUT / "ours.dll"), fast_load=True)
+    places = dict(re.findall(r"^ [0-9a-f]{4}:[0-9a-f]{8} +(\S+) +([0-9a-f]{8}) ", (OUT / "ours.map").read_text("latin-1"), re.M))
+    known = match.equivalents(ROOT / "config" / "rmap" / "equiv.tsv")
+    objects = [fcompare.Coff(p) for p in sorted(OUT.glob("*.obj")) if p.stem != "compare"]
+    for address, e in sorted(known.items()):
+        last = e.name.split("::")[-1]
+        for obj in objects:
+            f = next((f for f in obj.functions() if re.match(rf"\?{re.escape(last)}@", f.name) and f.name in places), None)
+            if f is not None:
+                section = obj.sections[f.sec - 1]
+                at = pe.get_offset_from_rva(int(places[f.name], 16) - pe.OPTIONAL_HEADER.ImageBase)
+                yield address, e.name, at, section.data[f.start:f.end], {o - f.start for o in section.relocs}
+                break
+        else:
+            print(f"rmap_test: {address:08x} {e.name}: the test has the library's own, not ours", flush=True)
+
+
+def prove(wanted: list[str], jobs: int, verbose: bool) -> int:
+    dll = (OUT / "ours.dll").read_bytes()
+
+    def lives(at: int, change: tuple[int, bytes, str]) -> bool:
+        address, new, _ = change
+        path = OUT / f"changed-{at + address:x}-{new.hex()}.dll"
+        path.write_bytes(dll[:at + address] + new + dll[at + address + len(new):])
+        try:        # the first that notices is enough
+            return all(compare("1", seed, "53", path.name, timeout=60, quiet=True) == 0 for seed in PROOF) \
+                and compare("1", "11", "24", path.name, timeout=60, quiet=True) == 0
+        finally:
+            path.unlink()
+
+    if not lives(0, (0, dll[:1], "")):
+        raise SystemExit("rmap_test: differs without a change")
+    weak = 0
+    for address, name, at, code, relocated in functions():
+        if wanted and f"{address:08x}" not in wanted:
+            continue
+        changes = difftest.mutants(code, 0, relocated)
+        with ThreadPoolExecutor(jobs) as pool:
+            alive = [c[2] for c, live in zip(changes, pool.map(lambda c: lives(at, c), changes)) if live]
+        caught = len(changes) - len(alive)
+        weak += caught < 0.8 * len(changes)
+        print(f"{caught:4} of {len(changes):3} caught  {address:08x}  {name}", flush=True)
+        for text in alive if verbose else ():
+            print(f"        lives: {text}")
+    print(f"rmap_test: {weak} notice less than 80 %")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("what", nargs="*")
+    ap.add_argument("--prove", action="store_true")
+    ap.add_argument("-j", "--jobs", type=int, default=4)
+    ap.add_argument("-v", "--verbose", action="store_true")
+    args = ap.parse_args()
+    build()
+    return prove(args.what, args.jobs, args.verbose) if args.prove else compare(*args.what)
 
 
 if __name__ == "__main__":
