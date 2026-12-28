@@ -148,6 +148,22 @@ and textures (resolution, wide screens, lighting, shadows, water, view
 distance), then new ones that replace them, as a pack that loads beside the
 player's own files. The original's look stays available.
 
+**Playing without the original's files** is where this leads, for skirmish and
+multiplayer; the campaigns always need them. Decided on 2026-12-27: the
+project gets texts of its own for the basics (buttons, menus, settings,
+messages, the names of units, buildings, technologies and epochs), as many as
+these games show. The original has 3,398 texts in `Language.dll`, and 2,800 of
+them have at most 30 characters.
+
+- They are written by us, not copied from the file: many labels come out the
+  same, as there is only one word for "Cancel". They are in a file that can
+  be translated, by names instead of the original's numbers.
+- With the player's files there, theirs are used, in their language; ours
+  are for what is missing.
+- Not only pictures, models and sounds are to be made then, but also what the
+  game's tables say (units, costs, the tech tree, the forms' layout) and the
+  random maps' scripts.
+
 ## Phase 7: The Art of Conquest
 
 The expansion is a later version of the same source: `#if`s where it
