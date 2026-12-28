@@ -172,10 +172,11 @@ replay: hook
 	$(PY) tools/replay.py check --bisect $(if $(JOBS),--jobs $(JOBS)) $(REC)
 
 # whether src/ is C++ for a native build, too: clang reads it for x86-64 Linux (docs/PORT.md; NAME="EETown" for
-# some sources, V=1 for each error, WARNINGS=1 for what clang warns of; SURVEY=1: what a port has to replace)
+# some sources, V=1 for each error, WARNINGS=1 for what clang warns of; SURVEY=1: what a port has to replace;
+# LINK=1: compiled, and what no source has)
 .PHONY: portcheck
 portcheck:
-	$(PY) tools/portcheck.py $(NAME) $(if $(V),-v) $(if $(WARNINGS),--warnings) $(if $(SURVEY),--survey)
+	$(PY) tools/portcheck.py $(NAME) $(if $(V),-v) $(if $(WARNINGS),--warnings) $(if $(SURVEY),--survey) $(if $(LINK),--link)
 
 # the tools' type annotations, checked by ty (pyproject.toml, [tool.ty])
 typecheck: audit-check

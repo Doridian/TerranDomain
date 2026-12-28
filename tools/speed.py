@@ -80,6 +80,8 @@ STEPS: list[tuple[str, float, Callable[[], float], str]] = [
      "symbol, or the linker gets objects and not a library"),
     ("one test of lle", 2, timed(*PY, "tools/difftest.py", "--keep", "UMArcCos", module="lle"),
      "the test program looks through all names, or loads more than it needs"),
+    ("every source read by clang, nothing changed", 2, timed(*PY, "tools/portcheck.py"),
+     "sources are read again that are the same (tools/portcheck.py, build/port/check)"),
     ("one recorded game", 25, timed(*PY, "tools/replay.py", "check", "--jobs", "1", "config/ee/replay/learning.tsv"),
      "the game waits as it starts (Wine's devices), or the original's hashes aren't kept"),
 ]

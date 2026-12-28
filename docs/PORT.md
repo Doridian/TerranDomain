@@ -1,0 +1,199 @@
+# The native port: what is in its way, and the order to build it in
+
+Nothing of the port is written yet. This says what `src/` still needs before another compiler makes
+a program of it, what can be checked at each step, and what has to be decided. The numbers are from
+2026-12-27, x86-64 Linux, and all of them come from `tools/portcheck.py`.
+
+## The check
+
+```
+make portcheck                 # every source read by clang: which pass, and what the errors are
+make portcheck NAME=EETown V=1 # one source, each error
+make portcheck WARNINGS=1      # what clang warns of, by kind
+make portcheck LINK=1          # the sources compiled, and what none of them has (build/port/missing.tsv)
+make portcheck SURVEY=1        # Windows' functions by area, and VC6's own things
+```
+
+| | |
+| --- | --- |
+| `port/flags.txt` | the compiler's flags, each with its reason |
+| `port/include/` | what of Windows, DirectX and VC6's library `src/` names, declared by us: only what is used, and no bodies. The constants were compared with VC6's own headers |
+| `port/include/msvc.h` | read before every source: the standard library, and Microsoft's words for what others call something else |
+| `port/blocked.tsv` | the sources that don't pass, and what each needs. One that isn't there has to pass |
+
+It wants clang (`$TD_CLANG`, or `clang++` in the PATH; `nix shell nixpkgs#clang` has one) and nothing of the
+game. The first run takes a minute with two jobs, one with nothing changed under a second. The standard library is
+the system's, not `src/dinkum/`.
+
+`UNCHANGED` (`src/common/Types.h`) is `const` for the port and nothing for VC6. It stands before a parameter
+that the function only reads, whose exported name has no `const`, and that callers pass a temporary to.
+
+## What the recordings can check
+
+This is what decides whether the port plays the same game. The 21 recordings (`config/ee/replay/`,
+[REPLAY.md](REPLAY.md)) are settings and orders of ours, as bytes. With them goes a line of hashes a tick from
+the original. A native build that starts the same game, takes the same orders on the same ticks and writes the same lines
+does what the original does, for as long as the recordings are. No other test says as much.
+
+What a native build can write of a line today, and what it can't:
+
+| column | in a native build |
+| --- | --- |
+| tick, seed, number of units | the same numbers, as they are |
+| clock | the seed, the tick's number and two floats' bits: the same |
+| order | the units' ids in the order of the tick: the same |
+| units | 93 values of each unit by their offsets. All but two are plain 32-bit integers and floats, a `bool`, or made of another object's number, and can be had by the fields' names. The two are how Dinkumware's `deque` keeps its waypoints (+0x84, +0x88: the size of its map, and where in it the first one is), which no other library has |
+| world | the game's own checksum (ee:00545ebf), which is our code already and adds up ids and heights, not memory: **the same** |
+| players | the ranges are read "loosely": containers and pointers among them, told apart by whether a number looks like an address. A 64-bit build can't give that |
+
+So before anything native runs, in this order:
+
+1. **The hash by names.** The code that hashes moves out of `hook/ee/replay.cpp` into a file that the hook and the port both
+   compile, and takes the fields of `src/`'s classes and not offsets. Units first, the same fields in the same order: with the
+   two words of the `deque` still in, the hashes that are kept must not change, which is the test for it. Then
+   those two go, and the players get a new list, written out: numbers, resources, population, technologies, for a computer player
+   its own state, with an object's number for a pointer and the length and elements for a list. The original's hashes are made
+   again once.
+2. **The reference stays the original under Wine.** Its hashes are kept by the machine that made them
+   (`~/.local/share/terrandomain/replay`), all 421,784 ticks of them. `tools/replay.py check` needs another kind of run beside
+   "ours in the hook" and "the original": the native program, with the same file of hashes as its result.
+3. **What the harness pins has to be pinned in the port's own code.** It isn't a wrapper there but the way the headless
+   program works: ticks of 40 ms and CTs of 8 of them, no `EEMReportStatistics`, the seed from the recording, no autosaves, the server's CTs
+   replaced by the recording's.
+4. **Memory that the original never sets is 0**: the point a unit guards (+0x118), which units do read, and the
+   player's fields that REPLAY.md lists. In the port the constructors set them.
+
+A difference is found the same way as now: the first tick that differs, both runs dumped there, the fields
+compared by name. What the bisection does with the hook (whose function is it?) has no native counterpart. In its place:
+
+- **The tests of the functions** (`tests/ee`, `tests/lle`, `make difftest`) run ours and the original's on
+  the same made-up inputs under Wine and compare what they `Put`. Written to a file, that is a test for a native build:
+  the same source, our function, the same bytes. It needs `Put`s without addresses, and a function's float compared as a
+  float, not as the double in the FPU's register. This finds a wrong function by its name, so
+  it comes **before** the recordings, not after them.
+- **The hook's own build as the reference.** Our functions in the original give the same hashes as the original's. So any
+  function can be made to print what goes in and out on one tick, there and natively.
+
+What the recordings can't check: the picture, the sound, the menus, the lobby and the network, and a mistake
+that never reaches the state (REPLAY.md has an example of one that was called 285,943 times). The
+random maps' generator is checked through the first tick: the map is in the world's hash after it.
+
+### Floating point is where they will differ first
+
+The original computes on the x87 at 53 bits and rounds to a float where VC6 stores one. It stores where it runs out of
+registers or has to, not where the C++ has an `=`. ([SIMULATION.md](SIMULATION.md), "Floating point".) Three things follow:
+
+- With plain SSE, `a * b + c * d` of floats is rounded after every step. That is wrong nearly everywhere.
+  clang's `-ffp-eval-method=double` computes in doubles and rounds at a cast, an assignment or a call: tried on
+  clang 23, it also compares unrounded and takes the root unrounded, as the x87 does.
+- What's left is where the C++ has a local `float` or a function's `float` that VC6 kept in a register, unrounded.
+  There the port's variable has to be a `double`, and only the matched code says where: a word for it as for
+  `UNCHANGED`, put in where a test differs. How many there are isn't known.
+- VC6 changes the order of sums: `GE3DLine::Intersects` (lle:1002568d) adds in another order than its C++ says. Where
+  a test differs in the last bit, look there second.
+
+gcc with `-mfpmath=387` and the FPU at 53 bits is the same arithmetic as the original's, but it chooses its own places to store,
+exists on x86 only, and WebAssembly has no such thing. It is good for finding out whether a difference is one of rounding.
+
+### Order is where they will differ second
+
+- **`std::sort` puts equal elements in an order of its own**, and there are 123 calls, most of them the computer player's. The port takes
+  the algorithms from `src/dinkum/algorithm` (sort, stable_sort, the heap's, random_shuffle), which match the
+  original's. `std::random_shuffle` doesn't exist any more from C++17 on, and the order in which it draws random numbers is part of the game.
+- `map`, `set`, `vector`, `deque` and `list` go through their elements in an order that the standard fixes, so the
+  compiler's own will do. `multimap::insert` puts a key that's already there behind the others, as the original's does.
+- **Nothing in the simulation goes by an address**, as far as the types show. No `std::sort` without a
+  comparison is of pointers (checked by the compiler, all but the sources that don't pass yet). Of the containers with a pointer as
+  the key, those in the simulation are only searched (`EEWorld::mUnknown9a4`), or gone through where the order makes no
+  difference (ee:0041b8a6). The others are for drawing.
+
+## What is in the way
+
+744 of 766 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too). The 20 files that don't
+are ones that others were working on, and all of it is dialect: `port/blocked.tsv` says what each needs, mostly one word.
+
+| | how much | what the port does |
+| --- | --- | --- |
+| VC6's dialect | 66 errors left, of about 955 | the rest of `blocked.tsv` |
+| Inline assembly | 14 places, all with a `PORT` side | rounding: `lrint` and its like |
+| A pointer kept in 32 bits | 16 of 22 calls of the message box (`FUN_0065c6e5`): what goes to the button's callback is a `U32`, and is a form, a file or an action | the argument gets a type as wide as a pointer |
+| | a timer's `DWORD user`, MCI's and the registry's handles | go with what replaces Windows |
+| A number in a pointer | about 370 casts: a saved game's references are numbers until all is loaded; threads' messages carry numbers | nothing: it works on 64 bits, gcc wants `-fpermissive` or a cast more |
+| Files read into structs | the interface's six tables (`UIDbForm` and the like), two pictures' headers, the ambient sounds' table. The game's other tables have a reader for the port (`DbRowReader.h`) | works on x86-64, ARM and WebAssembly as it is: fixed widths, no pointers. The rule of the repository asks for readers all the same |
+| Text | multibyte in the system's code page (`mbs`, `_tcs`: `UWideString`) | a decision, below |
+| Lines that are there for VC6 | 2,000 `size()` calls for nothing, 400 `SPEND`s, 57 `#pragma`s | nothing: no compiler makes anything of them |
+| `delete` for `new[]` | 9 places | works with the usual libraries; a sanitizer complains |
+| `this`, references compared with NULL | 3 | `-fno-delete-null-pointer-checks` |
+
+**What passes isn't all there.** The hook binds what `src/` only declares to the original's; a program of our own has
+nothing there. `make portcheck LINK=1` finds it, less what `blocked.tsv`'s sources have:
+
+| | | |
+| --- | --- | --- |
+| functions without a body | 188 | 37 are `UIListBox<UWideString>`'s, which the port makes by one line (`template class`). 10 are the lobby's (`EEWonNet`). Of 100 with an address for a name, 49 have a body in `src/` under another class: the original's linker made one of functions with the same code, and the port needs each. The rest are to be looked at one by one: declared with other parameters than defined, inline in the original, or not written |
+| variables without a definition | 148 | the game's globals: 32 fonts, the threads and managers (`gPhysicsThread`), flags. Some have values in the original's data, which are read from there and not guessed |
+| vtables | 14 | classes of which no virtual function has a body outside the class |
+
+This list is the best measure of how far step 1 is.
+
+What has to be replaced, by calls:
+
+| area | calls | in files | becomes |
+| --- | --- | --- | --- |
+| time (`Sleep`, `timeGetTime`) | 141 | 41 | `std::chrono`; a `Sleep` that waits for another thread becomes a condition variable ([GAMECODE.md](GAMECODE.md)) |
+| network (Winsock) | 133 | 1 | `src/tcp` as a whole, by the new transport; until then one that hands messages over in the same process |
+| errors (`GetLastError`) | 95 | 24 | the functions that report them go |
+| GDI (fonts, bitmaps) | 63 | 12 | a font library of the port |
+| windows and messages | 62 | 9 | SDL3 |
+| threads and locks | 55 | 18 | `TS` (`TSThread`, `TSLocks`, `TSScheduler`) on `std::thread` |
+| registry | 44 | 1 | `URegistry` over a file |
+| files | 42 | 10 | `FSFileSpec` over `std::filesystem`; names there don't care for case, and have `\` |
+| CD audio (MCI) | 31 | 2 | nothing: GOG's music is files |
+| input method, clipboard, modules, COM | 76 | 12 | SDL3; the plug-ins are linked in |
+| DirectInput, DirectMusic, DirectDraw, Direct3D 7 | | `src/lle/IS*`, `SEConductor`, `src/dx7` | SDL3, an audio library, a renderer of our own ([ENGINE.md](ENGINE.md), "What a port replaces") |
+| Miles, Bink | 34 functions | `src/mss`, `src/dx7` | an audio library behind `SPIM.h`'s 30 functions; a decoder for Bink |
+| libjpeg, PKWARE's DCL | 17 functions | `src/lle` | libjpeg-turbo; `blast` from zlib, and a compressor or saved games written unpacked |
+
+Most of it is behind interfaces that the original has: one source calls the registry, one the network.
+
+## The order to build it in
+
+Each step ends with something that runs and is compared. No step needs the next one.
+
+1. **`src/` passes** and has everything it needs: `port/blocked.tsv` empty, and `make portcheck LINK=1` lists only what is
+   replaced. No new files, only `src/`. *Test: `make match` as ever.*
+2. **`lle` without a window**: `FS`, `U`, `UM`, `GE`'s mathematics and models, `TS`, `TM`, `ES`. A program on the command line reads
+   the archives. *Test: every member of every `.ssa` the same as `tools/ssa.py`'s; every `.cem` and `.sst` read to the
+   end; the tests of `tests/lle` natively against what they print under Wine.*
+3. **The random maps** (`rmap`), as a program from settings and a seed to a map. Small (14 files), whole, full of
+   floats and random numbers: the first proof of the arithmetic. *Test: `tests/rmap`, and the maps against the original's
+   for some hundred seeds.*
+4. **The simulation without a picture**: `ee`, with a renderer that draws nothing. The game can't do without one: a
+   map registers textures, a unit asks its model for frames. `GERasterizer`, `GEScreen`, `GESurface` and `GEMovie` have
+   about a hundred functions to fill in; most return "fine", and a surface is memory. The sound likewise: 30
+   functions that say yes. The server and the client talk within the process, or aren't there. *Test: the recordings. First `orders-fire`, the
+   shortest (2,500 ticks); then `skirmish` for the computer player; then all. Then saved games: written natively and by the original on the same
+   tick, compared section by section.*
+5. **The picture**: SDL3's window and input, the renderer. *Test: pictures beside the original's (`tools/run.py`), and the
+   recordings again with drawing on: it must not change a hash.*
+6. **Sound, music, films, the menus**, the rest of the program's start and end. *Test: by hand, with
+   the lists of docs/GAMECODE.md.*
+7. **Windows, then the browser.** Windows is the same code with another compiler and is worth building from step 2 on. *Test:
+   the recordings on both, compared with each other.* The browser needs step 4 without threads that wait for each other.
+8. **The bugs** (docs/BUGS.md), after the tag that says "as the original".
+
+From step 2 on, clang and gcc both, with their sanitizers (`address`, `undefined`), in CI, where there's no game:
+what the original gets away with, such as reading behind an array, isn't the same there.
+
+## To decide
+
+| | recommended | because |
+| --- | --- | --- |
+| How floats are computed | clang, SSE2, `-ffp-eval-method=double`, and `double` where VC6 kept a value in a register | The only one of the ways that's the same on x86-64, ARM and WebAssembly. gcc has no such flag there; it is a compiler for finding mistakes, not for the game, until the simulation's types say `double` themselves |
+| Which compiler makes the game | clang, on Windows too (`clang-cl` or MinGW's libraries) | follows from the row above |
+| The library's containers | the compiler's, with our algorithms from `src/dinkum/algorithm` | `src/dinkum` as a whole defines what the compiler's own headers define too, and doesn't compile beside them; and nothing depends on it but the order in `sort` |
+| Where the recordings are run | on a machine with the game, before each merge, as now; the hashes stay there | the simulation reads the game's tables, models and maps, so CI can't run it, with hashes or without. CI has the tests of the functions, whose inputs are made up |
+| 32 or 64 bits first | 64 at once | 32 would give the player's column of the hash for nothing, but the types are ready, and it would have to be done twice |
+| Text | UTF-8 inside, the game's files read as the code page that the language of the installation has | `mbs` functions go by the system's locale, which is another on every machine. It touches the interface and names, not the simulation |
+| Threads | physics and drawing called in turn from one thread, first physics | ([GAMECODE.md](GAMECODE.md), "What a port has to do about it") the browser asks for it, and as far as the recordings show, nothing in the simulation depends on the threads |
+| `src/` or a copy | the same `src/` for VC6 and the port, with `#ifdef PORT` where they part | what matches stays what is ported. Files that go as a whole (`src/dx7`, `src/tcp`, `src/mss`, `IS*`, `SECD`, `SEConductor`) are left out of the build, not changed |
