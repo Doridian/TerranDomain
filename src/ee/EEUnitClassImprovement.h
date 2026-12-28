@@ -36,6 +36,8 @@ public:
     U32 GetTotal() const { return mTotal; }
 
 private:
+    friend class GameState;             // port/StateHash.cpp
+
     S32 mLevels[kUpgradeCount];         // 4  from 1
     S32 mTotal;                         // 44
 };

@@ -35,25 +35,21 @@ This is what decides whether the port plays the same game. The 21 recordings (`c
 the original. A native build that starts the same game, takes the same orders on the same ticks and writes the same lines
 does what the original does, for as long as the recordings are. No other test says as much.
 
-What a native build can write of a line today, and what it can't:
+What a native build can write of a line: all of it, since `port/StateHash.cpp` makes it (REPLAY.md, "What is in the hashes").
 
 | column | in a native build |
 | --- | --- |
 | tick, seed, number of units | the same numbers, as they are |
 | clock | the seed, the tick's number and two floats' bits: the same |
 | order | the units' ids in the order of the tick: the same |
-| units | 93 values of each unit by their offsets. All but two are plain 32-bit integers and floats, a `bool`, or made of another object's number, and can be had by the fields' names. The two are how Dinkumware's `deque` keeps its waypoints (+0x84, +0x88: the size of its map, and where in it the first one is), which no other library has |
+| units | fields by their names, as numbers and floats' bits, and another object's number for a pointer: the same |
 | world | the game's own checksum (ee:00545ebf), which is our code already and adds up ids and heights, not memory: **the same** |
-| players | the ranges are read "loosely": containers and pointers among them, told apart by whether a number looks like an address. A 64-bit build can't give that |
+| players | the same: lists as their length and elements |
 
 So before anything native runs, in this order:
 
-1. **The hash by names.** The code that hashes moves out of `hook/ee/replay.cpp` into a file that the hook and the port both
-   compile, and takes the fields of `src/`'s classes and not offsets. Units first, the same fields in the same order: with the
-   two words of the `deque` still in, the hashes that are kept must not change, which is the test for it. Then
-   those two go, and the players get a new list, written out: numbers, resources, population, technologies, for a computer player
-   its own state, with an object's number for a pointer and the length and elements for a list. The original's hashes are made
-   again once.
+1. **The hash by names.** Done: `port/StateHash.cpp`, which the hook compiles with VC6, and `make portcheck` reads with clang.
+   It hasn't run natively yet.
 2. **The reference stays the original under Wine.** Its hashes are kept by the machine that made them
    (`~/.local/share/terrandomain/replay`), all 421,784 ticks of them. `tools/replay.py check` needs another kind of run beside
    "ours in the hook" and "the original": the native program, with the same file of hashes as its result.

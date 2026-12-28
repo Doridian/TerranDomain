@@ -189,9 +189,15 @@ def names(at: Path) -> tuple[set[str], set[str]]:
     return has, needs
 
 
+def sources() -> list[Unit]:
+    """src/'s, and what of port/ the hook DLL compiles as well."""
+    return [Unit(m.name, s) for m in modules.load().values() for s in m.sources] \
+        + [Unit("port", s) for s in sorted(PORT.glob("*.cpp"))]
+
+
 def link(again: bool) -> int:
     known = blocked()
-    units = [Unit(m.name, s) for m in modules.load().values() if not m.name.startswith("dx7") for s in m.sources]
+    units = [u for u in sources() if not u.module.startswith("dx7")]
     left = [u for u in units if u.name in known]
     units = [u for u in units if u.name not in known]
     checker = Checker(False, again)
@@ -256,7 +262,7 @@ def blocked() -> dict[str, str]:
 
 
 def check(names: list[str], verbose: bool, warnings: bool, again: bool) -> int:
-    units = [Unit(m.name, s) for m in modules.load().values() for s in m.sources if not names or s.stem in names]
+    units = [u for u in sources() if not names or u.source.stem in names]
     if missing := set(names) - {u.source.stem for u in units}:
         raise SystemExit(f"portcheck: no source {', '.join(sorted(missing))}")
     checker = Checker(warnings, again)

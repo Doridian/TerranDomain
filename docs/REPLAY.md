@@ -54,13 +54,59 @@ A line of the hashes, one a tick:
 | clock | game time, tick number and the like |
 | units | the sum of a hash of each unit's fields |
 | order | the units' ids in the order the tick goes through them |
-| players | resources, population, technologies, and a computer player's own state |
+| players | what each player is, has and wants, and all a computer player goes by |
 | world | every 32 ticks: the game's own checksum (00545ebf) of the map, area effects, calamities, continents, air traffic and selections |
 | number of units | |
 
 The last line is `end`, the tick, `ticks` or `over`, and the ms since the first tick.
 When two runs differ, `check` plays both again up to that tick with a dump, and
 prints the fields that differ.
+
+## What is in the hashes
+
+`port/StateHash.cpp` makes them: one source for the hook (VC6, `hook/ee/statehash.cpp`) and for the port
+(`make portcheck` reads it with clang). It takes the fields of `src/`'s classes by name, never an offset or an
+address: a pointer counts as the number of what it leads to (a unit's id, a player's number, an attack group's
+number), a list as its length and its elements, a float as its bits. So every build of the same state gives
+the same numbers. The dump (`--dump`) is the same list with the names, and beside it the raw objects.
+
+| of | what | when |
+| --- | --- | --- |
+| a unit | owner, tile, id, kind, hit points; of one that has a tick 100 values more: waypoints, the matrix of its model, speeds, script and order, times | every tick |
+| a player | units to add and to delete, how many units by their ids, resources, population, relations, alliances, damage, wonders, epoch, selection | every tick |
+| | its units in their order, civilization, statistics (the highest, the last), units off the map, patrols, queued improvements, saved groups, airports; towns, herds and groups under way with all their numbers | every 16th |
+| | each technology's state; each unit class as the player has it: its improvements and 60 numbers | every 256th |
+| a computer player | its 230 own fields: the numbers it plays by, its times and flags; the units it will kill | every tick |
+| | which units it likes, resource areas, scouts, buildings and units to come, research, walls, who gathers what, requests for units, aid, what it knows of the others, attack groups down to the target of each unit | every 16th |
+| `gArtificialIntelligence` | whose turn it is, and when | every tick |
+
+What isn't every tick is on another tick for each player, so that no tick has all of it; after tick 1 and in a dump all of it is there (in one of more than a hundred ticks only what is due).
+
+Left out, as nothing in the simulation asks for it, or another thread or the clock sets it: names, colours, pictures, sounds, the
+events on the small map, the selection before the server has it, +0xae0 and +0xae4 (the wall clock, for a sound),
++0xb45 and +0xb46 (the civilization's form was opened, by the interface's thread), how often a class's media
+are referenced. And what is never set, below. The groups' own classes (`EECPASGLand`, `EECPASGTransport`) have a few fields that
+aren't in it; what they decide shows in the group's state and its units.
+
+**It is checked in four ways** (2026-12-27).
+
+- When the units, clock and world were moved to names, no column of the 421,784 ticks changed. Only then two words of the units'
+  waypoints went, which said how Dinkumware's `deque` keeps them; the waypoints themselves are in their place.
+- New memory filled with `0xbaadf00d` (Wine's `warn+heap`, `run.py start --debug`) gives the same hashes in all
+  recordings: nothing that was never set is in them. (A `bool` is hashed as its byte, so that one that was
+  never set isn't taken for true.)
+- 41 changes made on purpose to our functions, most of them a number that is one more, each played with the original beside it
+  and with the hash of before beside the new one. 26 the old one noticed, the new one 25 of them after the same tick and
+  one (a waypoint moved by a thousandth of a tile) seven ticks earlier: 13 in a computer player's own numbers, plans and
+  times, ten in what every player has, three in units. 13 more only the new one saw, or hundreds of ticks before their
+  consequences: when a computer player builds, does research, plans a wall, deals out its citizens or looks for
+  a place for a house; how many units it is to train, how strong it takes another for, how far a group looks for
+  targets, the order of its resource areas, that it has attacked; when a herd has young; the highest value of a
+  statistic; and that a building was hurt (+0xef8), which the old one did read. But four `bool`s with
+  the last one set look like an address, and counted as 1 whatever the others were. Two neither noticed, as nothing in the
+  recordings tried runs them: a player's slot after a network game has changed its host, and a time (+0xa40) that only runs for a
+  player with +0xb42 set.
+- A network game of two copies, ours and the original's, 10,000 ticks: the same on both machines.
 
 ## Recordings
 
@@ -196,13 +242,13 @@ What the port has to get right, too. Seen in the game, each now pinned or left o
 - **`EEMReportStatistics`**, sent by the wall clock (00547365).
 - **Which CT an order falls in.**
 - **Memory that's never set**: a player's two dwords at +0xaf0 and +0xaf4, a computer
-  player's word at +0xc8c, the first bytes of its lists at +0xb6c and +0xb7c, and the
-  three after its bool at +0xf04 (`greeks` differed by them after tick 1, now and then). No
-  effect on the game was seen, but whoever hashes or saves them gets rubbish.
+  player's word at +0xc8c (`greeks` differed by the rest of a word around a `bool`, too, now and then). No
+  effect on the game was seen, but whoever hashes or saves them gets rubbish. Whether it builds
+  houses (`EECPCivilizationManager::mBuildsHouses`) is set only when it first chooses its tasks; nothing
+  asks before.
 - **The point a unit guards**, at +0x118, which its constructor doesn't set. A new unit now and
   then has the point of one that's gone (`orders-air`, tick 2979: 13 of 600 plays, with the
   original's functions as with ours), and units do read it (BUGS.md): set it to 0.
-- **Addresses** in the players, which count as "something is there".
 
 With these pinned, the original does the same as itself: 40,000 ticks of `skirmish`.
 Drawing and real time make no difference either, in the 4,736 ticks of `orders` that

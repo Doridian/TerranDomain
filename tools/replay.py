@@ -326,7 +326,7 @@ def fields(rec: Recording, pool: Pool, tick: int, off: str = "") -> None:
             print(f"  {k}: only with {'ours' if k in a else 'the original'}")
             continue
         both = [(x, y.partition("=")[2]) for x, y in zip(a[k], b[k]) if x != y]
-        print(f"  {k}: " + ", ".join(f"+0x{x} not {y}" for x, y in both[:8]) + (" ..." if len(both) > 8 else ""))
+        print(f"  {k}: " + ", ".join(f"{x} not {y}" for x, y in both[:8]) + (" ..." if len(both) > 8 else ""))
     if len(differ) > 12:
         print(f"  and {len(differ) - 12} more")
 
@@ -381,7 +381,7 @@ class Kept:
         self.dir = data / "terrandomain" / "replay"
         self.common = hashlib.sha256(subprocess.run(["wine", "--version"], capture_output=True, check=True).stdout)
         files = [p for p in sorted((ROOT / "hook").rglob("*")) if p.is_file()]
-        files += [ROOT / "src" / "lle" / "LLEApi.h", ROOT / "config" / "ee" / "probes.tsv", RUN_PY, Path(__file__), ROOT / "game.sha1"]
+        files += [*sorted((ROOT / "port").glob("StateHash.*")), ROOT / "src" / "lle" / "LLEApi.h", ROOT / "config" / "ee" / "probes.tsv", RUN_PY, Path(__file__), ROOT / "game.sha1"]
         files += [m.path for _, m in sorted(modules.load().items()) if m.path.exists()]
         for p in files:
             self.add(self.common, p)

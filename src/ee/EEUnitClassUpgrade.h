@@ -104,6 +104,8 @@ public:
     void FUN_005b4775(UWideString name) { mName = name; }
 
 private:
+    friend class GameState;                                 // port/StateHash.cpp
+
     EEUnitClassImprovement mImprovement;                    // 4
 
 public:

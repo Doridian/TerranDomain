@@ -19,6 +19,7 @@
 #include <windows.h>
 #include "../hook.h"
 #include "replay.h"
+#include "../../port/StateHash.h"
 #include "../../src/lle/LLEApi.h"
 
 LLE_API U32 TMGetTime();
@@ -161,10 +162,8 @@ extern EEPhysics *gPhysicsThread;
 extern EEConnection *DAT_0091984c;
 extern unsigned char *DAT_00918318;     // the first unit
 extern unsigned char DAT_0091881c[];     // the game's settings
-extern MessageQueue DAT_00918ddc;       // the units, for the tick (the same container)
 extern U32 DAT_009183cc;                // the players
 extern unsigned char *DAT_00918374[16];
-extern U32 DAT_00919b68;                // messages executed
 
 class EEEnvironmentManager {        // the weather
 public:
@@ -191,6 +190,8 @@ public:
     virtual ~FSMemoryFile();
     U32 mUnknown04[0x100];                      // more than it needs
 };
+
+extern class RTSWorld DAT_00918300;             // the world
 
 class EEScenarioManager {
 public:
@@ -404,18 +405,9 @@ static void finish(const char *why)
         hook_finish();
 }
 
-// --- hashing ---
-
-struct Hash {           // FNV-1a over dwords
-    U32 v;
-    Hash() : v(0x811c9dc5) {}
-    void add(U32 x) { v = (v ^ x) * 0x01000193; v ^= v >> 15; }
-};
+// --- hashing (port/StateHash.cpp) ---
 
 static inline U32 at(const unsigned char *p, U32 offset) { return *(const U32 *)(p + offset); }
-
-// The id (+0x24) of the unit a pointer leads to: a pointer itself differs from run to run
-static U32 id_of(const unsigned char *unit) { return (U32)unit > 0xffff ? at(unit, 0x24) : (U32)unit; }
 
 static bool dumping() { return g_dump != INVALID_HANDLE_VALUE && g_ticks >= g_dumpFirst && g_ticks <= g_dumpLast; }
 
@@ -434,161 +426,37 @@ static void next_dump()
     g_dump = create(g_dumpName);
 }
 
-class Object : public Hash {    // an object's fields: hashed, and dumped if asked
-public:
-    Object(const char *kind, U32 id) : mDump(dumping())
-    {
-        if (mDump) {
-            mAt = wsprintfA(sLine, "%lu\t%s\t%lu", g_ticks, kind, id);
-        }
-    }
-    ~Object()
-    {
-        if (mDump) {
-            sLine[mAt++] = '\n';
-            put(g_dump, sLine, mAt);
-        }
-    }
-    void field(U32 offset, U32 value)
-    {
-        add(value);
-        if (mDump && mAt < sizeof sLine - 32)
-            mAt += wsprintfA(sLine + mAt, "\t%lx=%lx", offset, value);
-    }
-    void range(const unsigned char *p, U32 first, U32 last)
-    {
-        for (U32 o = first; o <= last; o += 4)
-            field(o, at(p, o));
-    }
-    // The same for what isn't mapped out: anything that may be a pointer counts as 1
-    void loose(const unsigned char *p, U32 first, U32 last)
-    {
-        for (U32 o = first; o <= last; o += 4) {
-            U32 v = at(p, o);
-            field(o, v >= 0x400000 && v < 0x38000000 || v >= 0x50000000 && v < 0x80000000 ? 1 : v);
-        }
-    }
+static void write_dump(const char *text, U32 size) { put(g_dump, text, size); }
 
-private:
-    bool mDump;
-    U32 mAt;
-    static char sLine[0x8000];
-};
-
-char Object::sLine[0x8000];
-
-// The whole object, for a dump: pointers and all, to look at.
-static void dump_raw(const char *kind, const unsigned char *p, U32 size)
+// An object's memory as it is, for a dump: pointers and all, to look at.
+static void dump_memory(const char *kind, U32 id, const unsigned char *p, U32 size)
 {
-    if (!dumping() || is_long())
-        return;
-    Object raw(kind, at(p, kind[0] == 'u' ? 0x24 : 0x45c));
-    raw.range(p, 0, size - 4);
-}
-
-static U32 hash_unit(const unsigned char *u)
-{
-    Object h("unit", at(u, 0x24));
-    const unsigned char *owner = (const unsigned char *)at(u, 0x18);
-    h.field(0x18, owner ? at(owner, 0x45c) : 0xff);
-    h.range(u, 0x1c, 0x24);
-    h.field(0x2c, at((const unsigned char *)at(u, 0x2c), 0x4b8));       // the kind of unit, dbobjects' index
-    h.field(0x28, at(u, 0x28) & 0xff);
-    h.field(0x3c, at(u, 0x3c));
-    if (at(u, 0x30) == (U32)u) {        // an EEComplexUnit
-        h.range(u, 0x84, 0x8c);
-        h.field(0xc8, at(u, 0xc8));
-        h.range(u, 0x10c, 0x114);       // the constructor leaves the point it guards, at 0x118, as it found it
-        h.range(u, 0x130, 0x16c);
-        h.range(u, 0x174, 0x18c);
-        h.range(u, 0x1a4, 0x1a8);
-        h.field(0x1c8, at(u, 0x1c8) != 0);
-        h.field(0x1e8, at(u, 0x1e8) ? at((const unsigned char *)at(u, 0x1e8), 0x24) : 0);     // the script's state
-        h.field(0x1f0, at(u, 0x1f0) != 0);
-        h.range(u, 0x210, 0x254);
-        h.range(u, 0x25c, 0x264);
-        h.range(u, 0x278, 0x290);
-        h.range(u, 0x29c, 0x2a0);
-        h.range(u, 0x2ac, 0x2b8);
-        h.range(u, 0x2d0, 0x2d8);
-        h.range(u, 0x2e4, 0x2ec);
-        h.range(u, 0x2fc, 0x324);
-    }
-    return h.v;
+    static char line[0x8000];           // enough for 0x1c00 bytes
+    U32 n = wsprintfA(line, "%lu\t%s\t%lu", g_ticks, kind, id);
+    for (U32 o = 0; o < size; o += 4)
+        n += wsprintfA(line + n, "\t%lx=%lx", o, at(p, o));
+    line[n++] = '\n';
+    write_dump(line, n);
 }
 
 extern unsigned char DAT_008264c0[];    // EEComputerPlayer's vtable
 
-static U32 hash_player(const unsigned char *p)
+static void hash_tick()
 {
-    Object h("player", at(p, 0x45c));
-    h.loose(p, 0x2c, 0x464);
-    h.loose(p, 0x9e4, 0x9ec);
-    h.loose(p, 0xa2c, 0xa70);
-    h.range(p, 0xaf8, 0xb18);           // resources from food on (the two before are never set), population
-    if (at(p, 0) == (U32)DAT_008264c0) {
-        h.loose(p, 0xb60, 0xb68);
-        h.loose(p, 0xb70, 0xb78);       // the lists' first bytes, at 0xb6c and 0xb7c, are never set
-        h.loose(p, 0xb80, 0xc88);       // nor is 0xc8c, which nothing seems to use
-        h.loose(p, 0xc90, 0xf00);
-        h.field(0xf04, at(p, 0xf04) & 0xff);        // a bool; the bytes after it are never set
-    }
-    return h.v;
-}
-
-class World {           // 00545ebf: the game's own checksum, with its parts by flag
-public:
-    int FUN_00545ebf(U32 dump, U32 flags);
-};
-
-class RTSWorld {
-public:
-    unsigned char *FUN_0053b889(U32 id);        // a unit, or NULL
-};
-
-extern RTSWorld DAT_00918300;
-
-static void hash_tick(EEPhysics *physics)
-{
-    static U32 world;           // the map and more: not every tick, it's slow
     char line[160];
-    Hash units, order, players, clock;
-    U32 sum = 0, count = 0, i;
-    const unsigned char *u;
-    clock.add(physics->mSeed);
-    clock.add(physics->mTickNumber);
-    clock.add(*(U32 *)&physics->mGameTime);
-    clock.add(*(U32 *)&physics->mGameTimePerTick);
-    for (u = DAT_00918318; u; u = *(const unsigned char **)at(u, 8)) {
-        sum += hash_unit(u);
-        if (at(u, 0x30) == (U32)u)
-            dump_raw("unit raw", u, 0x348);
-        count++;
+    StateLine state;
+    HashState(g_ticks, state, dumping() ? write_dump : NULL, !is_long());
+    if (dumping() && !is_long()) {
+        for (const unsigned char *u = DAT_00918318; u; u = *(const unsigned char **)at(u, 8))
+            if (at(u, 0x30) == (U32)u)
+                dump_memory("unit raw", at(u, 0x24), u, 0x348);
+        for (U32 i = 0; i < DAT_009183cc; i++)
+            if (DAT_00918374[i])
+                dump_memory("player raw", at(DAT_00918374[i], 0x45c), DAT_00918374[i],
+                            at(DAT_00918374[i], 0) == (U32)DAT_008264c0 ? 0xf08 : 0xb60);
     }
-    // what stands about without a tick of its own, trees and mines: nature's, for a dump only
-    for (i = 0; dumping() && i < 0x10000; i++) {
-        u = DAT_00918300.FUN_0053b889(i);
-        if (u && at(u, 0x30) != (U32)u)
-            hash_unit(u);
-    }
-    // the order the tick goes through them, last to first
-    for (i = 0; i < DAT_00918ddc.mCount; i++) {
-        QueueElement e;
-        e.at = DAT_00918ddc.mFirst + i;
-        e.queue = &DAT_00918ddc;
-        order.add(id_of((const unsigned char *)*e.FUN_005f1bc6()));
-    }
-    for (i = 0; i < DAT_009183cc; i++)
-        if (DAT_00918374[i]) {
-            players.add(hash_player(DAT_00918374[i]));
-            dump_raw("player raw", DAT_00918374[i],
-                     at(DAT_00918374[i], 0) == (U32)DAT_008264c0 ? 0xf08 : 0xb60);
-        }
-    // map, area effects, calamities, continents, selections, air traffic; less what's in the other columns
-    if (g_ticks % 32 == 1)
-        world = ((World *)physics)->FUN_00545ebf(0, 0x35f) - physics->mSeed - DAT_00919b68 - physics->mGrantedTotal;
-    int n = wsprintfA(line, "%lu\t%08lx\t%08lx\t%08lx\t%08lx\t%08lx\t%08lx\t%lu\n", g_ticks, physics->mSeed, clock.v, sum,
-                      order.v, players.v, world, count);
+    int n = wsprintfA(line, "%lu\t%08lx\t%08lx\t%08lx\t%08lx\t%08lx\t%08lx\t%lu\n", g_ticks, state.mRandom, state.mClock,
+                      state.mUnits, state.mOrder, state.mPlayers, state.mWorld, state.mUnitCount);
     if (g_used + n > sizeof g_buffer)
         say("");
     CopyMemory(g_buffer + g_used, line, n);
@@ -855,7 +723,7 @@ void EEPhysics::replay_tick()
         if (mTickNumber != before) {
             g_ticks++;
             next_dump();
-            hash_tick(this);
+            hash_tick();
             if (g_end && g_ticks >= g_end)
                 finish("ticks");
             if (together() && !g_ended && random_is_due())
@@ -888,15 +756,9 @@ void EEMStartLoading::replay_execute()
 {
     if (on() && g_haveSeed)
         mSeed = g_seed;
-    if (on() && g_dump != INVALID_HANDLE_VALUE) {
-        U32 first = g_dumpFirst;
-        g_dumpFirst = 0;
-        for (U32 i = 0; i < 0x410; i += 0x38) {
-            Object settings("settings", i / 0x38);
-            settings.range(DAT_0091881c, i, min(i + 0x34, 0x40c));
-        }
-        g_dumpFirst = first;
-    }
+    if (on() && g_dump != INVALID_HANDLE_VALUE)
+        for (U32 i = 0; i < 0x410; i += 0x38)
+            dump_memory("settings", i / 0x38, DAT_0091881c + i, min(0x38, 0x410 - i));
     FUN_004bee57();
 }
 

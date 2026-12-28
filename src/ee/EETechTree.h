@@ -195,6 +195,7 @@ public:
 
 private:
     friend class EETechTree;
+    friend class GameState;                         // port/StateHash.cpp
 
     std::vector<EETechTreeNode> mTechs;
     std::vector<S32> mUnknown30;                    // units and buildings whose media it references
@@ -315,6 +316,7 @@ public:
 private:
     friend class EETechTreeEpoch;
     friend class EETechTreeNode;
+    friend class GameState;
 
     EETechTreeEpoch mEpochs[kEpochCount];
     std::vector<S32> mUnknown4a0;                   // from a saved game: the researched

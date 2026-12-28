@@ -230,7 +230,7 @@ def differences(copies: int, tick: int) -> None:
             print(f"  {k}: not in copy {', '.join(missing)}")
             continue
         both = [v for v in zip(*(d[k] for d in dumps)) if len(set(v)) > 1]
-        print(f"  {k}: " + ", ".join("+0x" + v[0].partition("=")[0] + " " + "/".join(x.partition("=")[2] for x in v) for v in both[:8])
+        print(f"  {k}: " + ", ".join(v[0].partition("=")[0] + " " + "/".join(x.partition("=")[2] for x in v) for v in both[:8])
               + (" ..." if len(both) > 8 else ""))
     if len(keys) > 12:
         print(f"  and {len(keys) - 12} more")
