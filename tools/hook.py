@@ -555,7 +555,7 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
     for n, a in f["exports"].items():
         names.setdefault(a, set()).add(n)
     rows: dict[int, tuple[Row, str]] = {}
-    left: list[str] = []
+    unlike: list[tuple[int, str]] = []
     for fn in f["functions"]:
         a = fn["address"]
         if a in fixes:
@@ -565,7 +565,7 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
         elif a in known and fn["verdict"] not in ("reloc", "cases", "casts"):
             status, note = "equiv", ""
         else:
-            left.append(f"{a:08x} {fn['name']}: {fn['verdict']}, not a match")
+            unlike.append((a, f"{a:08x} {fn['name']}: {fn['verdict']}, not a match"))
             continue
         if a in rows:       # folded, and ours has more than one of its names: the first that matches
             if verbose and rows[a][1] != fn["symbol"]:
@@ -573,6 +573,8 @@ def choose(mod: Module, verbose: bool, objection: Callable[[str], str | None]) -
             if (rows[a][0].status, status) != ("equiv", "match"):
                 continue
         rows[a] = (Row(a, fn["name"], status, note), fn["symbol"])
+    # a template's member can match in one object and not in another (tools/match.py)
+    left = [text for a, text in unlike if a not in rows]
     for a, r in fixes.items():
         if a not in rows:
             raise HookError(f"{mod.name}/hooks.tsv: {a:08x} {r.name} is a fix, but src/{mod.name}/ doesn't define it")
