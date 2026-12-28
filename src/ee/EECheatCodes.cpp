@@ -17,6 +17,10 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 
+#include <stdlib.h>
+#include <string.h>
+#include <tchar.h>
+
 const S32 kSome = 1000;
 const S32 kMany = 100000;
 const U32 kNotSelected = 10;                    // added to the number of a player: all but what's selected
@@ -339,6 +343,73 @@ U32 EECheatCodes::FUN_005209b6(const UWideString &code)
             cheat = kCheatNone;
     }
     return cheat;
+}
+
+void EECheatCodes::FUN_00520a17(const UWideString &text, U32 &cheat, U32 &argument)
+{
+    std::vector<UWideString> words;
+    UWideString separator(" ");
+    UWideString code;
+    GE3DPoint place;
+    GE3DPoint point;
+    S32 x, y;
+
+    code = text;
+    if (code.Find("goto") == 0) {
+        code.Tokenize(separator, words);
+        if (words.size() == 3) {
+            point.SetX((float)atof(words[1]));
+            point.SetY((float)atof(words[2]));
+            if (EEWorld::DAT_00918300.GetMap() != NULL
+                && EEWorld::DAT_00918300.GetMap()->GetClosestTile(point, x, y) != NULL) {
+                EEWorld::DAT_00918300.mCamera.GetPlace(place);
+                place.SetX(x);
+                place.SetY(y);
+                EEWorld::DAT_00918300.mCamera.FUN_0051ec85(place, true, true);
+            }
+        }
+        cheat = kCheatNone;
+    } else if (code.Find("find") == 0) {
+        S32 id = -1;
+
+        // a unit's number, or its player's and the one that he gave it
+        code.Tokenize(separator, words);
+        if (words.size() >= 2) {
+            if (words.size() == 2)
+                id = atoi(words[1]);
+            else if (words.size() == 3) {
+                S32 player = atoi(words[1]);
+
+                id = atoi(words[2]);
+                id += player << 24;
+            }
+        }
+        if (id != -1) {
+            EEUnit *unit = EEWorld::DAT_00918300.GetUnit(id);
+
+            if (unit != NULL) {
+                EEWorld::DAT_00918300.mCamera.GetPlace(place);
+                place.SetX(unit->mTileX);
+                place.SetY(unit->mTileY);
+                EEWorld::DAT_00918300.mCamera.FUN_0051ec85(place, true, true);
+            }
+        }
+        cheat = kCheatNone;
+    } else {
+        // the last two characters are the number
+        if ((S32)code.GetLength() > 1) {
+            char *number = (char *)_tcsninc(code, code.GetLength() - 2);
+
+            argument = atoi(number);
+            if (argument != 0 || _tcscmp(number, UWideString(" 0")) == 0) {
+                if (argument > 9 && (const char *)code != number)
+                    number = (char *)_tcsdec(code, number);
+                strcpy(number, "");
+            }
+        }
+        code.ToLower();
+        cheat = FUN_005209b6(code);
+    }
 }
 
 void EECheatCodes::FUN_00520d0d(U32 player)

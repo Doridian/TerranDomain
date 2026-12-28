@@ -29,6 +29,7 @@
 #include "EECalamityManager.h"
 #include "EEContagionManager.h"
 #include "EEClient.h"
+#include "EEE2DLightGlow.h"
 #include "EEEffectManager.h"
 #include "EEColorTable.h"
 #include "EEComputerPlayer.h"
@@ -61,8 +62,6 @@
 #include <algorithm>
 #include <map>
 #include <stdio.h>
-
-void FUN_004db772(bool);                    // lets go of the model that orbitals share
 
 const S32 kAlliedWonder = 4;                // the wonder that lets allies have more units
 const U32 kMaxPlayers = 17;
@@ -435,9 +434,9 @@ void EEWorld::FUN_0052da13(U32 number, U32 major, U32 minor, RTSMap *map)
 
     FUN_0053b8ac();
     EEHumanPlayer *player = new EEHumanPlayer;
-    old->FUN_0055aaa8(major, minor, file);
+    old->EEPlayer::FUN_0055fdc0(major, minor, file);
     file.SetPosition(0, 0, false);
-    player->FUN_005575f3(major, minor, file);
+    player->EEPlayer::FUN_0055fc01(major, minor, file);
     EEUnit *next;
     for (EEUnit *gone = (EEUnit *)old->mFirstUnit; gone != NULL; gone = next) {
         next = (EEUnit *)gone->mNext;
@@ -1815,7 +1814,7 @@ void EEWorld::FUN_005316d1()
         EEGraphicEffect::FUN_00404c83(86)->FUN_004d164b();
         EESoundObject::FUN_00405a58(519)->FUN_004d4aee();
         EESoundObject::FUN_00405a58(520)->FUN_004d4aee();
-        FUN_004db772(true);
+        EEE2DLightGlow::FUN_004db772(true);
         mUnknownba1 = false;
     }
 }

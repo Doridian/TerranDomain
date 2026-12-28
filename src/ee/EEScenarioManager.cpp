@@ -100,6 +100,37 @@ S32 SaveAll(U32 major, U32 minor, FSFile *file, std::vector<T> &things)
     return result;
 }
 
+EESMDialogMessage::EESMDialogMessage()
+{
+    mCameraTime = -1;
+    mUnknown30 = 0;
+    mUnknown34 = 0;
+    mUnit = 0;
+    mIsCinematic = false;
+}
+
+EESMDialogMessage::EESMDialogMessage(const EESMDialogMessage &other)
+{
+    mText = other.mText;
+    mUnknown30 = other.mUnknown30;
+    mSound = other.mSound;
+    mUnknown34 = other.mUnknown34;
+    mUnit = other.mUnit;
+    mCameraTime = other.mCameraTime;
+    mIsCinematic = other.mIsCinematic;
+}
+
+void EESMDialogMessage::operator=(const EESMDialogMessage &other)
+{
+    mText = other.mText;
+    mUnknown30 = other.mUnknown30;
+    mSound = other.mSound;
+    mUnknown34 = other.mUnknown34;
+    mUnit = other.mUnit;
+    mCameraTime = other.mCameraTime;
+    mIsCinematic = other.mIsCinematic;
+}
+
 S32 EESMDialogMessage::Load(U32 major, U32 minor, FSFile *file)
 {
     S32 result;

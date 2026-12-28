@@ -291,3 +291,8 @@ void EESELoadThread::FUN_00563183(U32 number, U32 epochs)
     for (U32 i = 0; i < epochs; i++)
         player->mTechTree->FUN_004019a1(i)->FUN_005bf592(player);
 }
+
+void EESELoadThread::FUN_005104ad(U32 player, U32 epochs)
+{
+    mThread->Post(kLoadUnloadEpochs, (void *)player, (void *)epochs, true);
+}

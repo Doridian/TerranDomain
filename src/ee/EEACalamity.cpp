@@ -79,3 +79,9 @@ S32 EEACalamity::FUN_00401c47(const GE2DPoint &mouse)
     }
     return mReason;
 }
+
+// the same code as others, which the linker folds
+void EEACalamity::FUN_004aef89(U32 unitID)
+{
+    mUnitID = unitID;
+}

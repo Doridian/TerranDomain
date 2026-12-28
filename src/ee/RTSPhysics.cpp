@@ -276,3 +276,8 @@ void RTSPhysics::FUN_00553663(float interval)
     }
     FUN_005476c1();
 }
+
+float RTSPhysics::FUN_004446a5()
+{
+    return mRandom.Generate();
+}

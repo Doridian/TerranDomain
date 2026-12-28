@@ -1324,3 +1324,7 @@ void EECPUnitSelector::FUN_00496134(EECPUnitSelectionGroup *group)
         }
     }
 }
+
+// for EECPAttackGroup.cpp
+template void FUN_00440311(UNCHANGED std::vector<EEAIChokePoint *>::iterator &first,
+                           UNCHANGED std::vector<EEAIChokePoint *>::iterator &last);

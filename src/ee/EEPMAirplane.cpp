@@ -516,3 +516,21 @@ void EEPMAirplane::FUN_0054de35(EEComplexUnit *unit)
         FUN_0063854f(location, unit, x, y);     // where it was, not newLocation
     }
 }
+
+// the same code as EEPMSeaAnimal's, which the linker folds
+float EEPMAirplane::FUN_0055108f(EEComplexUnit *unit, float velocity)
+{
+    float part = velocity / unit->mUpgrade->GetMaxAngularVelocity();
+
+    if (velocity < 0.0f) {
+        part += 1.0f - 0.9f;
+        if (part > 0.0f)
+            part = 0.0f;
+    } else {
+        part -= 1.0f - 0.9f;
+        if (part < 0.0f)
+            part = 0.0f;
+    }
+    part /= 0.9f;
+    return part * unit->GetClass()->GetField_1cc();
+}

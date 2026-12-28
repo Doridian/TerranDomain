@@ -861,3 +861,9 @@ const GETransformation &EEGraphicObject::FUN_0062637f(U32 index) const
 {
     return mTurrets[index]->mTransformation;
 }
+
+// the same code as others, which the linker folds
+U32 EEGraphicObject::FUN_0040dd91() const
+{
+    return mTurrets.size();
+}

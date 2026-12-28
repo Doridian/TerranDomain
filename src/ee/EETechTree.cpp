@@ -631,3 +631,8 @@ EETechTree &EETechTree::operator=(const EETechTree &other)
     mUnknown4fc = false;
     return *this;
 }
+
+EETechTreeNode *EEUnit::FUN_0040dce7()
+{
+    return GetPlayer()->GetTechTree()->FUN_004019a1(mClass->GetTech());
+}

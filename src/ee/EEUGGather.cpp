@@ -1018,3 +1018,8 @@ void EEUGGather::FUN_00611946(EEComplexUnit *unit)
 Nearer_0060f67c::Nearer_0060f67c(const U2DPoint<S32> &tile) : mTile(tile)
 {
 }
+
+bool EEUGGather::FUN_004c209f(EEComplexUnit *unit)
+{
+    return unit->mClass->GetIsCitizen();
+}

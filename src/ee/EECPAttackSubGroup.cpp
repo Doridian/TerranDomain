@@ -2537,3 +2537,84 @@ void EECPAttackSubGroup::FUN_0044e7cb(EECPILocation &place)
     if (isSomewhere)
         place.mTile = tile;
 }
+
+// the same code as others, which the linker folds
+bool EECPAttackSubGroup::Slot9C()
+{
+    return false;
+}
+
+float EECPAttackSubGroup::SlotA8()
+{
+    return 0.0f;
+}
+
+float EECPAttackSubGroup::SlotAC()
+{
+    return 0.0f;
+}
+
+float EECPAttackSubGroup::SlotB0()
+{
+    return 0.0f;
+}
+
+float EECPAttackSubGroup::SlotB4()
+{
+    return 0.0f;
+}
+
+bool EECPAttackSubGroup::SlotBC()
+{
+    return false;
+}
+
+void EECPAttackSubGroup::Slot118(EEComplexUnit *)
+{
+}
+
+void EECPAttackSubGroup::Slot138(EEComplexUnit *)
+{
+}
+
+void EECPAttackSubGroup::Slot140()
+{
+}
+
+void EECPAttackSubGroup::Slot184()
+{
+}
+
+void EECPAttackSubGroup::Slot198()
+{
+}
+
+bool EECPAttackSubGroup::Slot1A0(U32)
+{
+    return false;
+}
+
+bool EECPAttackSubGroup::Slot1AC(U32)
+{
+    return false;
+}
+
+bool EECPAttackSubGroup::Slot1B4(U32)
+{
+    return false;
+}
+
+bool EECPAttackSubGroup::Slot1C8(U32)
+{
+    return true;
+}
+
+bool EECPAttackSubGroup::Slot1D0(U32)
+{
+    return false;
+}
+
+EEComplexUnit *EECPAttackSubGroup::FUN_00409883(U32 index)
+{
+    return index < mUnits.size() ? mUnits[index]->mUnit : NULL;
+}

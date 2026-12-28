@@ -731,3 +731,7 @@ void EEUIFMGStatusBox::FUN_00656f38(float base, float more, UWideString &text)
 
     sprintf(text, "%d+%d", number, added);
 }
+
+EEUIFMGStatusBox::~EEUIFMGStatusBox()
+{
+}

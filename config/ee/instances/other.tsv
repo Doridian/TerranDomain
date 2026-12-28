@@ -301,7 +301,7 @@
 005a9c00	func	?GetUnitClass@EEUnitClassUpgrade@@QBEPAVEEUnitClass@@XZ	the instance that 005a26ac calls
 005a9c04	func	??0EESMDialogMessage@@QAE@XZ	the instance that 005a5e98 calls
 005a9c35	func	??0EESMDialogMessage@@QAE@ABV0@@Z	the instance that 005a5786 calls
-005a9c96	func	??4EESMDialogMessage@@QAEAAV0@ABV0@@Z	the instance that 005a5d97 calls
+005a9c96	func	??4EESMDialogMessage@@QAEXABV0@@Z	the instance that 005a5d97 calls
 005bca73	func	??0Upgrades_005bca73@@QAE@XZ	the instance that 005bca1f calls
 005bcae9	func	??0Upgrades_005bca73@@QAE@ABU0@@Z	the instance that 005bca1f calls
 005bcbb5	func	??1Upgrades_005bca73@@QAE@XZ	the instance that 005bca1f calls

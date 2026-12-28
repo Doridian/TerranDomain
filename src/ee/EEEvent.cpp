@@ -627,3 +627,8 @@ void EEEvent::FUN_005b9fe0()
             delete first;
     }
 }
+
+S32 FUN_004f43a5(DbEffectRow *, U32, EEPlayer *)
+{
+    return 0;
+}

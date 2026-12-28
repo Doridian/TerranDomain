@@ -43,7 +43,6 @@ public:
     virtual void FUN_005ea210(S32 x, S32 y);                        // starts to see from there
     virtual bool FUN_0061648e();
     virtual void FUN_005eb579(FILE *file, S32);                     // all of it, for the out of sync dump
-    bool FUN_0046efcf();                        // whether it only marks a place: 223 or 260
     virtual bool FUN_006167c7(EEUnit *other);                      // whether other may stand where it stands
     virtual S32 FUN_00616808(U32 parts);                           // a checksum of parts of it
     // a tile within distance of it that is on land if isLand (false finds none: no continent is of kind 0)

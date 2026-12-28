@@ -157,7 +157,7 @@ S32 EEUIECESendMessage::ProcessEvent(UIForm *form, UIEntity *)
 {
     UWideString text(((UIEditBox *)form->GetControl(kTextEditBox))->GetLine(0));
     U32 cheat = kCheatNone;
-    S32 argument = 0;
+    U32 argument = 0;
 
     if (text.GetLength() > 0) {
         if (EEWorld::DAT_00918300.mUnknownb9a) {

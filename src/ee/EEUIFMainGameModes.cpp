@@ -637,3 +637,13 @@ S32 EEUIFMainGame::UpdateMouse()
     }
     return error;
 }
+
+S32 FUN_004f43a5(const GE2DPoint &, EEUIFMainGame *)
+{
+    return 0;
+}
+
+bool FUN_00651420(EEUIFMainGame *)
+{
+    return false;
+}

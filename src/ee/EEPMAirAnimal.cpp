@@ -114,3 +114,36 @@ S32 EEPMAirAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
         return EEPhysicsModel::FUN_00548645(unit, distance, angle);
     return kPhysicsFaster;
 }
+
+// the same code as EEPMSeaAnimal's, which the linker folds
+void EEPMAirAnimal::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, const GE3DPoint &to, float &left,
+                                 float &velocity, float &yaw, bool isSideways)
+{
+    GEVector ahead(0.0f, 1.0f, 0.0f);
+    GEVector direction;
+    float time = gPhysicsThread->GetUnknown8c();
+    float acceleration = unit->mUpgrade->GetAngularAcceleration();
+    float most = unit->mUpgrade->GetMaxAngularVelocity();
+    U32 order = unit->mCurrentPhysicsOrder;
+    float current = unit->mAngularVelocity.GetYaw();
+
+    if (order == 5) {
+        EEPhysicsModel::FUN_005484d9(unit, from, to, left, velocity, yaw, isSideways);
+    } else {
+        // round and round
+        unit->GetLocation().Apply(ahead, direction);
+        float currentYaw = UMArcTan2(-direction.GetX(), direction.GetY());
+        if (order == 0) {
+            current -= acceleration * time;
+            if (current < -most)
+                current = -most;
+        } else {
+            current += acceleration * time;
+            if (current > most)
+                current = most;
+        }
+        left = 0.0f;
+        velocity = current;
+        yaw = current * time + currentYaw;
+    }
+}

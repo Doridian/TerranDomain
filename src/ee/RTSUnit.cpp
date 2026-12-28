@@ -235,3 +235,12 @@ void RTSUnit::FUN_00628f9a()
     FUN_00628cdd();
     mIsValid = false;
 }
+
+// the same code as others, which the linker folds
+void RTSUnit::FUN_006163f3(RTSUnit *)
+{
+}
+
+void RTSUnit::FUN_006048ab(RTSUnit *)
+{
+}

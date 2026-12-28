@@ -240,3 +240,9 @@ S32 EEUGHealUnit::FUN_004c2099()
 {
     return kStateTurnToFaceHealee;
 }
+
+// the same code as others, which the linker folds
+EEComplexUnit *EEUGHealUnit::FUN_004a9a9e() const
+{
+    return mHealee;
+}

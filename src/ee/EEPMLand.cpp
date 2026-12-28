@@ -359,3 +359,18 @@ bool EEPMLand::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offset, GE3DPoi
         unit->mCollisionResolutionCount += gPhysicsThread->GetTickTime();
     return isFree;
 }
+
+void EEPMLand::FUN_005498c4(EEComplexUnit *unit)
+{
+    EEPhysicsModel::FUN_005498c4(unit);
+}
+
+void EEPMLand::FUN_00549a08(EEComplexUnit *unit)
+{
+    EEPhysicsModel::FUN_00549a08(unit);
+}
+
+void EEPMLand::FUN_00549e61(EEComplexUnit *unit)
+{
+    EEPhysicsModel::FUN_00549e61(unit);
+}

@@ -933,3 +933,12 @@ void EEUGBuildRepair::FUN_0060e284()
     mTargetCenter.SetX(mTargetLocation.GetX() + half);
     mTargetCenter.SetY(mTargetLocation.GetY() + half);
 }
+
+S32 Random_0042f2cc::operator()(S32 count)
+{
+    S32 last = count - 1;
+
+    if (last < 0)
+        last = 0;
+    return gPhysicsThread->FUN_005531c2(0, last);
+}

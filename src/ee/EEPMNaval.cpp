@@ -674,3 +674,13 @@ bool EEPMNaval::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offset, GE3DPo
             unit->GetCollisionResolutionCount() + gPhysicsThread->GetTickTime() * kBlockedTime;
     return isFree;
 }
+
+void EEPMNaval::FUN_005498c4(EEComplexUnit *unit)
+{
+    EEPhysicsModel::FUN_005498c4(unit);
+}
+
+void EEPMNaval::FUN_00549e61(EEComplexUnit *unit)
+{
+    EEPhysicsModel::FUN_00549e61(unit);
+}

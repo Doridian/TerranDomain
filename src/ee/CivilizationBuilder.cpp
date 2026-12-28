@@ -646,3 +646,8 @@ void FUN_0066908d(U32)
 
 UString DAT_00943488(".civ");
 UString DAT_00943478("Civilizations");
+
+S32 FUN_004f43a5(bool)
+{
+    return 0;
+}

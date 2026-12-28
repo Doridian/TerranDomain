@@ -36,9 +36,10 @@ const float kNearGroup = 324.0f;        // a unit joins a group that's within 18
 const S32 kFlyingTransports = 11;       // the first epoch with helicopters
 const U32 kMostGuards = 10;             // units in a part that guards a continent
 
-// (our name)
-template <class It>
-void FUN_00440311(const It &first, const It &last);     // puts them in any order
+// UnitFunctions.h's, which puts them in any order. Without its body, or the code of FUN_0045720d is another:
+// EECPUnitSelector.cpp makes the instance that no other source has
+template <class Iterator>
+void FUN_00440311(UNCHANGED Iterator &first, UNCHANGED Iterator &last);
 
 // (our name) towns by their continents, and the one that's worth most last
 struct TownWorthLess {
@@ -1436,4 +1437,9 @@ void EECPAttackGroup::FUN_0045720d(EECPUnitSelectionGroup &units)
                         }
                 }
         }
+}
+
+// the same code as others, which the linker folds
+void EECPAttackGroup::FUN_006048ab(std::vector<EECPILocation> &)
+{
 }

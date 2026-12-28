@@ -53,8 +53,8 @@ public:
     void FUN_005208fc(U32 player);
     U32 FUN_005209b6(const UWideString &code);                      // which one it is
     // what a text is, and the number behind it. Two commands more aren't cheats: they move the camera to a tile
-    // and to a unit. Not written: their words are in it
-    void FUN_00520a17(const UWideString &text, U32 &cheat, S32 &argument);
+    // and to a unit
+    void FUN_00520a17(const UWideString &text, U32 &cheat, U32 &argument);
     void FUN_00520d0d(U32 player);
     void FUN_00520d2e(U32 player);
     void FUN_00520da6(U32 player);

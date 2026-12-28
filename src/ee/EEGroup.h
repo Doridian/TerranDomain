@@ -71,7 +71,6 @@ public:
     EEComplexUnit *FUN_005f65b7(U32 flags) const;                     // the first with one of mUnknown4dc's flags
     S32 FUN_005f65eb(S32 classType) const;                            // how many of a class type
     EEGroupPathRequest *FUN_005f6627(EEComplexUnit *unit);      // the search that a unit waits for
-    void FUN_005f670a(const U2DPoint<S32> &from, const U2DPoint<S32> &to, EEGroupPart &part);
     void FUN_005f670a(const U2DPoint<S32> &from, const U2DPoint<S32> &to, const EEGroupPart &part); // asks for a way
     void FUN_005f6e52(S32 request);                             // the same as FUN_005f6409
     void FUN_005f6ec9(S32 index);                               // takes one out

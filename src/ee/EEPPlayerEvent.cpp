@@ -169,3 +169,9 @@ void EEPPlayerEvent::FUN_0055ec02(EEPlayer *player, float time)
     if (mKind == 1 && mTime <= 0.0f && mIsSeen)
         FUN_0055e904(player);
 }
+
+// the same code as others, which the linker folds
+S32 EEPPlayerEvent::FUN_00628e89(U32, U32)
+{
+    return keseOK;
+}

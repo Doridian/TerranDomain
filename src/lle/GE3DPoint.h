@@ -96,7 +96,9 @@ public:
     float GetY() const { return mY; }
     float GetZ() const { return mZ; }
     void SetX(float x) { mX = x; }
+    void SetX(S32 x) { mX = (float)x; }
     void SetY(float y) { mY = y; }
+    void SetY(S32 y) { mY = (float)y; }
     void SetZ(float z) { mZ = z; }
     void SetXY(float x, float y) { mX = x; mY = y; }
     void SetXYZ(float x, float y, float z) { mX = x; mY = y; mZ = z; }

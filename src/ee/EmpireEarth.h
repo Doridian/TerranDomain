@@ -231,10 +231,6 @@ void FUN_00535fcc();                            // ends a game: each thread is s
 void FUN_00534b1f();                            // registers what is saved with a game
 U32 FUN_00534814(FSFileSpec &directory, const UString &name, bool);    // files' checksum
 S32 FUN_004f43a5();                             // nothing: 0 (many functions of the original are folded into it)
-void FUN_004dda35(U32 itemsPerChunk, U32 maximumChunks);    // the sizes of two pools of the graphics thread
-void FUN_004eb0e0(U32 itemsPerChunk, U32 maximumChunks);
-void FUN_004ddd2a();                            // and frees them
-void FUN_004eb2fe();
 void FUN_005f88cf();                            // makes a table of distances
 void FUN_00535c70();                            // tells the managers where the files are
 

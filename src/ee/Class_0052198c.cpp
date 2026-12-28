@@ -260,3 +260,19 @@ void Class_0052198c::FUN_00521eb4(const UWideString &name)
     mName = name;
     mIsUnchosen = false;
 }
+
+// the same code as others, which the linker folds
+const std::vector<unsigned short> &Class_0052198c::FUN_00672f8e() const
+{
+    return mBonuses;
+}
+
+U32 Class_0052198c::FUN_004aab0a() const
+{
+    return mPoints;
+}
+
+U32 Class_0052198c::FUN_004a9a9e() const
+{
+    return mAllPoints;
+}

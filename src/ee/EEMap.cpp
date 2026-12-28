@@ -837,3 +837,8 @@ void EEMap::FUN_00513941(U32 x, U32 y, U32 terrain, bool hasOld)
     EETerrainTable::FUN_004d5d21(terrain)->FUN_004d579a(mTerrainMesh);
     mTerrainMesh.SetTextureSet(x, y, EETerrainTable::FUN_004d5d21(terrain)->mUnknown40);
 }
+
+RTSTile *EEMap::FUN_0040dd00(const U2DPoint<S32> &at)
+{
+    return GetTile(at.GetX(), at.GetY());
+}

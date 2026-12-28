@@ -3835,3 +3835,13 @@ void EEPlayer::FUN_0055cd84(U32 unitClass)
         delete text;
     }
 }
+
+// for the computer's players only
+void EEPlayer::FUN_0043f4ed(EEComplexUnit *)
+{
+}
+
+bool EEPlayer::FUN_0043fee3(EEComplexUnit *)
+{
+    return false;
+}

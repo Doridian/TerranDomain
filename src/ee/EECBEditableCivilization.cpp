@@ -218,3 +218,9 @@ void EECBEditableCivilization::FUN_00665500(const UWideString &name)
 {
     mName = name;
 }
+
+// the same code as others, which the linker folds
+U32 EECBEditableCivilization::FUN_004a7482()
+{
+    return mPoints;
+}

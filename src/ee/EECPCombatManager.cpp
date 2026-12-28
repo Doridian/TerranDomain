@@ -21,6 +21,7 @@
 #include "EEComputerPlayer.h"
 #include "EEInfluenceTable.h"
 #include "EEMap.h"
+#include "EEEffect.h"
 #include "EEPhysics.h"
 #include "EESoundObject.h"
 #include "EETeam.h"
@@ -57,7 +58,6 @@ const S32 kWaterTilesForShips = 300;    // and ships have no use here
 const S32 kNearShore = 36;              // a flare on land that ships can reach is at most so far from it, squared
 const S32 kNearFlare = 300;             // and one that a group with an order still goes to
 
-float FUN_004f8c48(float least, float most);    // a random number that isn't the game's
 
 // (our name) a share of a number, rounded up
 inline S32 ShareOf(float share, U32 count) { return URoundUpS32(share * count); }
@@ -502,7 +502,7 @@ void EECPCombatManager::FUN_0046ffb7(EEPlayer *player)
             EESoundObject *sound = EESoundObject::FUN_00405a58(kSoundAttack);
 
             if (sound != NULL)
-                sound->FUN_004d4a69(FUN_004f8c48(0.45f, 1.0f), FUN_004f8c48(0.1f, 1.0f), FUN_004f8c48(0.8f, 1.17f));
+                sound->FUN_004d4a69(EEEffect::FUN_004f8c48(0.45f, 1.0f), EEEffect::FUN_004f8c48(0.1f, 1.0f), EEEffect::FUN_004f8c48(0.8f, 1.17f));
             // its defence looks at everything again soon
             for (at = mDefenseCommander->mGroups.begin(); at != mDefenseCommander->mGroups.end(); ++at)
                 if ((*at).second != NULL)

@@ -179,7 +179,7 @@ void EEDataPreLoading::FUN_004ceb70(bool isLoaded, bool freesOld)
             gGraphicsThread->FUN_004ffd92();
             gGraphicsThread->FUN_004ffe0b();
             EEWorld::DAT_00918300.mLock->WriteLock();
-            EEWorld::DAT_00918300.FUN_0052d64b();
+            EEWorld::DAT_00918300.FUN_0053b7ab();
             gPhysicsThread->FUN_00545c3d();
             EEWorld::DAT_00918300.mLock->WriteUnlock();
         }

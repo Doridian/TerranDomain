@@ -190,7 +190,6 @@ public:
     EEEffectManager *GetEffects() const { return mEffects; }
     EEMap *GetMap() const { return (EEMap *)mMap; }
     EECameraControl &GetCamera() { return mCamera; }        // (our name)
-    void FUN_0052d64b();                                        // lets go of a game
     EEUnit *GetUnit(U32 id) { return (EEUnit *)FUN_0053b889(id); }
     bool GetLockTeams() const { return mUnknownb9f; }                                     // (our name)
     U32 GetPlayerCount() const { return mPlayerCount; }                      // (our name)

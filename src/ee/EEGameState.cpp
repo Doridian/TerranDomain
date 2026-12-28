@@ -35,6 +35,16 @@ const S32 kStringComputer = 0x7621;
 const S32 kStringLoading = 0x7654;
 const S32 kStringMakingMap = 0x7655;
 
+EEGameState::EEGameState() : mCamera(0.0f, 0.0f, 0.0f), mChecksum(true)
+{
+    FUN_005258aa();
+}
+
+EEGameState::~EEGameState()
+{
+    FUN_00525793();
+}
+
 void EEGameState::FUN_00525793()
 {
     delete mMap;

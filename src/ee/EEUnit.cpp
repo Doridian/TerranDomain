@@ -729,3 +729,29 @@ float EEUnit::FUN_00545a2a(EEUnit *other)
 
     return x * x + y * y;
 }
+
+// what only a complex unit does
+void EEUnit::FUN_005f3467()
+{
+}
+
+void EEUnit::FUN_005f34b5()
+{
+}
+
+void EEUnit::FUN_005ea210(S32, S32)
+{
+}
+
+void EEUnit::FUN_005eb579(FILE *, S32)
+{
+}
+
+bool EEUnit::FUN_005f3487()
+{
+    return false;
+}
+
+void EEUnit::FUN_005ef0e4(S32, S32)
+{
+}

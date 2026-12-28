@@ -223,3 +223,21 @@ bool EEAIAStarBoundedPathGoal::FUN_0041d4a0(U32 x, U32 y, bool isEnd)
         return FUN_00412f15(tile, x, y, isEnd);
     return false;
 }
+
+// the same code as EEAIAStarPathfindingGoal's, which the linker folds
+bool EEAIAStarBoundedPathGoal::FUN_0041d36a(RTSTile *tile, S32 x, S32 y, bool isEnd)
+{
+    bool result;
+    if (!mMap->IsOnEdge(x, y) && mUnit->mClass->mCanEnter[tile->mTerrainType]) {
+        result = true;
+        for (RTSTileUnit *at = tile->mFirstUnit; at != NULL; at = at->mNext) {
+            if (!((EEUnit *)at->mUnit)->FUN_006167c7(mUnit)) {
+                result = false;
+                break;
+            }
+        }
+    } else {
+        result = false;
+    }
+    return result;
+}

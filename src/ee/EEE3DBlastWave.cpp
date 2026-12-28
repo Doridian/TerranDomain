@@ -61,6 +61,29 @@ EEE3DBlastWave::~EEE3DBlastWave()
         mGraphic->FUN_004d343b();
 }
 
+void EEE3DBlastWave::FUN_004ef319()
+{
+    GE3DPoint location;
+    GETransformation unitTransformation(mUnit->GetComplexUnit()->mModel.GetLocation());
+    EEComplexUnit *unit = mUnit->GetComplexUnit();
+    float scale = unit->mModel.GetScale();
+    U32 frame = unit->mModel.GetFrame();
+    ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(unit->GetAnimation(), 18);
+
+    if (points != NULL && points->GetCount() != 0) {
+        points->FUN_004daa16(unitTransformation, scale);
+        points->GetConstPoint(0)->FUN_004d4ec4(frame, unitTransformation, location);
+
+        GETransformation transformation(false);
+
+        transformation = unitTransformation;
+        transformation.SetPosition(location);
+        SetTransformation(transformation);
+    } else {
+        SetTransformation(unitTransformation);
+    }
+}
+
 S32 EEE3DBlastWave::FUN_004f8512(List *lists)
 {
     S32 result = EEEffect3D::FUN_004f8512(lists);

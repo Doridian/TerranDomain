@@ -325,8 +325,6 @@ public:
     void AddAlly(EEPlayer *player) { mAllies.push_back(player); }   // (our name)
     bool GetSharesSight() const { return mUnknownb3f; }             // (our name)
     void FUN_0055bb7c(EEUnit *unknown9d8);                          // makes it mUnknown9dc
-    S32 FUN_0055aaa8(U32 major, U32 minor, FSFile &file);           // saves all but what is the computer's
-    S32 FUN_005575f3(U32 major, U32 minor, FSFile &file);           // and loads it
     U32 GetIsEnemy(U32 player) const { return mIsEnemy[player]; }   // (our name)
     U32 GetUnknowna30() const { return mUnknowna30; }               // our names
     S32 GetResource(U32 resource) const { return mResources[resource]; }

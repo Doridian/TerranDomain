@@ -468,3 +468,8 @@ void EEUGLoadContainer::FUN_00614060(EEComplexUnit *unit)
 {
     FUN_0061321d(unit);
 }
+
+S32 EEUGLoadContainer::FUN_006285bf()
+{
+    return 6;
+}

@@ -85,6 +85,7 @@
 #include "ModelPoints.h"
 #include "Passable.h"
 #include "RTSTile.h"
+#include "UnitClassRows.h"
 #include "UnitFunctions.h"
 #include "../common/Spend.h"
 
@@ -3847,4 +3848,114 @@ bool EEUnitClass::FUN_00605664()
 S32 EEUnitClass::FUN_00605692()
 {
     return mField_1ac;
+}
+
+// What only some kinds of units do
+void EEUnitClass::FUN_00608392(GE3DPoint &)
+{
+}
+
+void EEUnitClass::FUN_0060839e(GE3DPoint &, U32 *, U32 *)
+{
+}
+
+void EEUnitClass::FUN_006070b8(EEUnit *, std::vector<GE3DPoint> *, bool)
+{
+}
+
+bool EEUnitClass::Slot10()
+{
+    return false;
+}
+
+void EEUnitClass::Slot14(EEUnit *, EEUnit *)
+{
+}
+
+void EEUnitClass::FUN_00601e22(EEUnit *, EEUnit *)
+{
+}
+
+void EEUnitClass::Slot1c(EEUnit *, EEUnit *)
+{
+}
+
+void EEUnitClass::FUN_00601fc5(EEUnit *, EEUnit *)
+{
+}
+
+bool EEUnitClass::Slot48()
+{
+    return false;
+}
+
+bool EEUnitClass::Slot4c(EEUnit *)
+{
+    return false;
+}
+
+void EEUnitClass::Slot50(EEUnit *)
+{
+}
+
+bool EEUnitClass::Slot54()
+{
+    return false;
+}
+
+bool EEUnitClass::FUN_00602d37(EEUnit *)
+{
+    return false;
+}
+
+bool EEUnitClass::FUN_006264ed()
+{
+    return false;
+}
+
+bool EEUnitClass::FUN_0062646d()
+{
+    return true;
+}
+
+bool EEUnitClass::FUN_00626487(EEUnit *)
+{
+    return true;
+}
+
+S32 EEUnitClass::FUN_006264c1()
+{
+    return 0;
+}
+
+void EEUnitClass::FUN_006058a0(EEUnit *)
+{
+}
+
+bool EEUnitClass::FUN_00606109(EEComplexUnit *, const GE3DPoint &)
+{
+    return false;
+}
+
+void EEUnitClass::FUN_00604e69(EEComplexUnit *)
+{
+}
+
+void EEUnitClass::FUN_00606844(EEComplexUnit *)
+{
+}
+
+void EEUnitClass::FUN_006048ab(EEComplexUnit *)
+{
+}
+
+// 194 is a prototype of a robot, which can't be right
+bool EEUnitClass::FUN_00404aee()
+{
+    return mIndex == 194 || (Slot54() && mIndex != kFarm && mIndex != kDock && mIndex != kNavalYard && mField_198 > 0 && mField_198 < 7);
+}
+
+U2DPoint<S32> EEUnit::FUN_00409823() const
+{
+    return U2DPoint<S32>(mTileX, mTileY);
 }

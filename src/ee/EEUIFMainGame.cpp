@@ -1548,3 +1548,16 @@ void EEUIFMainGame::FUN_006504c2()
     if (control != NULL)
         dynamic_cast<EEUICUnitIconBar *>(control)->FUN_00644844();
 }
+
+// the same code as others, which the linker folds
+void Class_0064c3a1::FUN_005248d4()
+{
+}
+
+void Class_0064c3a1::FUN_006048ab(const GE2DPoint &)
+{
+}
+
+void EEUIFMainGame::FUN_005248d4()
+{
+}

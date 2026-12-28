@@ -689,3 +689,11 @@ float EEComplexUnit::FUN_00489d06(EEUnit *other)
     }
     return x * x + y * y;
 }
+
+float EEComplexUnit::FUN_00406d5e(EEComplexUnit *other)
+{
+    float y = mModel.GetLocation().GetY() - other->mModel.GetLocation().GetY();
+    float x = mModel.GetLocation().GetX() - other->mModel.GetLocation().GetX();
+
+    return x * x + y * y;
+}

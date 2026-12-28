@@ -939,3 +939,7 @@ bool EEPhysicsModel::FUN_00549ff3(EEComplexUnit *unit, const GEVector &offset, G
     }
     return isInside;
 }
+
+void FUN_0056278e(const char *, U32, GEOrientation)
+{
+}

@@ -1734,8 +1734,8 @@ order is, so that every machine does the same in the same tick. `FUN_00520339` d
 | 25 | all units are whole |
 | 27 | full tanks for the aircraft |
 
-10 and 19 are missing. `FUN_00520a17` isn't written: it knows two commands besides, which move the camera to a tile and to a unit, and
-their words are in its code.
+10 and 19 are missing. `FUN_00520a17` knows two commands besides, which aren't cheats and are in no list: `goto x y` moves the
+camera to a tile, `find` to a unit, by its id or by its player and the lower 24 bits of it.
 
 ## What has made it match
 

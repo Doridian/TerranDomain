@@ -4,6 +4,7 @@
 #include "../lle/FSFileSpec.h"
 #include "DbRowReader.h"
 #include "DbRows.h"
+#include "EEUnitSet.h"
 
 std::vector<EEGameVariant *> EEGameVariant::DAT_008cf528;
 
@@ -29,26 +30,26 @@ S32 EEGameVariant::Create(FSFileSpec &file)
             result = DbReadRow(file, row, read);
             if (row.index >= 0) {
                 EEGameVariant *variant = new EEGameVariant;
-                variant->mField_6c = row.field_6c;
-                variant->mField_74 = row.field_74;
-                variant->mField_7c = row.field_7c;
-                variant->mField_84 = row.field_84;
-                variant->mField_8c = row.field_8c;
-                variant->mField_94 = row.field_94;
-                variant->mField_9c = row.field_9c;
-                variant->mField_a4 = row.field_a4;
-                variant->mField_ac = row.field_ac;
-                variant->mField_b4 = row.field_b4;
-                variant->mField_70 = row.field_70;
-                variant->mField_78 = row.field_78;
-                variant->mField_80 = row.field_80;
-                variant->mField_88 = row.field_88;
-                variant->mField_90 = row.field_90;
-                variant->mField_98 = row.field_98;
-                variant->mField_a0 = row.field_a0;
-                variant->mField_a8 = row.field_a8;
-                variant->mField_b0 = row.field_b0;
-                variant->mField_b8 = row.field_b8;
+                variant->mShares[0] = row.field_6c;
+                variant->mShares[1] = row.field_74;
+                variant->mShares[2] = row.field_7c;
+                variant->mShares[3] = row.field_84;
+                variant->mShares[4] = row.field_8c;
+                variant->mShares[5] = row.field_94;
+                variant->mShares[6] = row.field_9c;
+                variant->mShares[7] = row.field_a4;
+                variant->mShares[8] = row.field_ac;
+                variant->mShares[9] = row.field_b4;
+                variant->mSets[0] = row.field_70;
+                variant->mSets[1] = row.field_78;
+                variant->mSets[2] = row.field_80;
+                variant->mSets[3] = row.field_88;
+                variant->mSets[4] = row.field_90;
+                variant->mSets[5] = row.field_98;
+                variant->mSets[6] = row.field_a0;
+                variant->mSets[7] = row.field_a8;
+                variant->mSets[8] = row.field_b0;
+                variant->mSets[9] = row.field_b8;
                 variant->mField_bc = row.field_bc;
                 variant->mField_c0 = row.field_c0;
                 variant->mField_c4 = row.field_c4;
@@ -76,4 +77,21 @@ void EEGameVariant::DeleteAll()
         DAT_008cf528[i] = NULL;
     }
     DAT_008cf528.clear();
+}
+
+float EEGameVariant::FUN_0040f834(S32 unitClass) const
+{
+    float share = 0.0f;
+
+    for (U32 i = 0; i < kSetCount; i++) {
+        if (mSets[i] > 0) {
+            EEUnitSet *set = DAT_00917570.FUN_0040dd73(mSets[i]);
+
+            if (set->FUN_0052bfa4(unitClass)) {
+                share = mShares[i];
+                break;
+            }
+        }
+    }
+    return share;
 }

@@ -681,7 +681,7 @@ void FUN_00535fcc()
         delete communications;
     }
     EEWorld::DAT_00918300.mLock->WriteLock();
-    EEWorld::DAT_00918300.FUN_0052d64b();
+    EEWorld::DAT_00918300.FUN_0053b7ab();
     DAT_00917588.FUN_00525793();
     gPhysicsThread->FUN_005476a8();
     EEWorld::DAT_00918300.mUnknownb97 = false;

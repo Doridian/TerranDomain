@@ -248,7 +248,7 @@ bool EEComplexUnit::FUN_005e8830(EEComplexUnit *unit)
         if (info != NULL)
             info->mUnknown14 = 7;
         unit->FUN_00616c31(false, false, false);
-        U32 statistic = FUN_0055dd66(unit);
+        U32 statistic = EEPlayerStatistics::FUN_0055dd66(unit);
         if (statistic != 0)
             GetPlayer()->mStatistics.FUN_0055db8e(statistic, 1);
         isIn = true;
@@ -1085,7 +1085,7 @@ void EEComplexUnit::FUN_005eb000()
                 else
                     unit->GetPlayer()->mStatistics.FUN_0055dbcf(4, 1);
             }
-            U32 statistic = FUN_0055dd66(unit);
+            U32 statistic = EEPlayerStatistics::FUN_0055dd66(unit);
             if (statistic != 0)
                 unit->GetPlayer()->mStatistics.FUN_0055db8e(statistic, 1);
         }
@@ -1916,7 +1916,7 @@ void EEComplexUnit::FUN_00616c31(bool isSeen, bool isLeaving, bool isQuiet)
                 else
                     GetPlayer()->mStatistics.FUN_0055dbcf(4, 1);
             }
-            U32 statistic = FUN_0055dd66(this);
+            U32 statistic = EEPlayerStatistics::FUN_0055dd66(this);
             if (statistic != 0)
                 GetPlayer()->mStatistics.FUN_0055db8e(statistic, 1);
         }
@@ -3579,4 +3579,13 @@ void EEComplexUnit::FUN_005f3542(SESMInstanceNode *node)
     mUnknown258 = node;
     if (node != NULL)
         node->Reference();
+}
+
+// the same code as others, which the linker folds
+void EEComplexUnit::FUN_005248d4()
+{
+}
+
+void EEComplexUnit::FUN_00628c45(UWideString &)
+{
 }

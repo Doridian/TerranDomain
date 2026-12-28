@@ -44,11 +44,11 @@ public:
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
     virtual S32 FUN_004db8e7();                     // moves the lights with the unit, and turns them on and off
+    static void FUN_004db772(bool);                 // lets go of the model
 
 private:
     void FUN_004dadad();                            // makes the model
     S32 FUN_004b8b21();                             // 9: nothing to draw
-    static void FUN_004db772(bool);                 // and lets go of it
 
     Light_004db743 *mLights;                        // 54
     EEGraphicObject *mGraphic;                      // 58 referenced

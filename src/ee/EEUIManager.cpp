@@ -1172,3 +1172,8 @@ S32 EEUIECancel::ProcessEvent(UIForm *, UIEntity *)
 {
     return gUserInterfaceThread->FUN_00661e5d(mForm);
 }
+
+bool FUN_00651420()
+{
+    return false;
+}

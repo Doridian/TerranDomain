@@ -16,7 +16,7 @@ public:
     virtual S32 Load(U32 major, U32 minor, FSFile *file);
     virtual S32 Save(U32 major, U32 minor, FSFile *file);
 
-    EESMDialogMessage &operator=(const EESMDialogMessage &other);
+    void operator=(const EESMDialogMessage &other);
 
     UWideString mText;                          // 4
     UWideString mSound;                         // 18

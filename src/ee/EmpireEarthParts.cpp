@@ -63,6 +63,8 @@
 #include "EEDataPreLoading.h"
 #include "EEDatabase.h"
 #include "EEDoppelgangerManager.h"
+#include "EEE2DParticle.h"
+#include "EEE3DParticle.h"
 #include "EEEffect.h"
 #include "EEEvent.h"
 #include "EEGameVariant.h"
@@ -588,8 +590,8 @@ static void FUN_00537f95()
     SESoundManager::InitializeSoundsPool(500, 100, 10);
     DAT_00913b60.FUN_0040ebdc(500, 100);
     DAT_00913b60.FUN_0040ebf1(100, 100);
-    FUN_004dda35(256, 20);
-    FUN_004eb0e0(256, 20);
+    EEE2DParticle::FUN_004dda35(256, 20);
+    EEE3DParticle::FUN_004eb0e0(256, 20);
 }
 
 // The network, and what has to be the same for all who play together: a checksum
@@ -841,7 +843,7 @@ static void FUN_00538cac(bool)
     gMouse->FUN_00510e04();
     delete gMouse;
     gMouse = NULL;
-    EEWorld::DAT_00918300.FUN_0052d64b();
+    EEWorld::DAT_00918300.FUN_0053b7ab();
     if (DAT_009428a8 != NULL) {
         delete DAT_009428a8;
         DAT_009428a8 = NULL;
@@ -922,8 +924,8 @@ static void FUN_00538d76(bool)
 
 static void FUN_005390f6(bool)
 {
-    FUN_004eb2fe();
-    FUN_004ddd2a();
+    EEE3DParticle::FUN_004eb2fe();
+    EEE2DParticle::FUN_004ddd2a();
     EEComplexUnit::FUN_005eb0d3();
     UList<EEMiniMap::MMPlayerUnit>::sPool.DumpStats(false);
     UList<EEMiniMap::MMMapUnit>::sPool.DumpStats(false);
@@ -1089,3 +1091,7 @@ static bool FUN_005392e9()
 // The last of the original's file, from WinMain on, isn't optimised, and what the compiler makes
 // from the templates comes at its end: it is as this is left (tools/match.py)
 #pragma optimize("g", off)
+S32 FUN_004f43a5()
+{
+    return 0;
+}

@@ -411,7 +411,7 @@ static S32 FUN_00540f79(FSFile &file)
         if (gUIManager->GetScenarioEditor() != NULL)
             gUIManager->GetScenarioEditor()->FUN_0058f623();
         gDataPreLoadingThread->FUN_004cef0f();
-        EEWorld::DAT_00918300.FUN_0052d64b();
+        EEWorld::DAT_00918300.FUN_0053b7ab();
         EEWorld::DAT_00918300.FUN_0052e7c8(&DAT_00917588, true);
         DAT_00917588.FUN_00526a78();
     }

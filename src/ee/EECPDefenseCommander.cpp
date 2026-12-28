@@ -1588,3 +1588,16 @@ float EECPDefenseCommander::FUN_0047a686(EETown *town, U32 &enemy)
 
     return FUN_004759ce(town, enemy, threats, false);
 }
+
+// the same code as others, which the linker folds
+void EECPDefenseCommander::FUN_005248d4()
+{
+}
+
+void EECPDefenseCommander::FUN_006048ab(std::vector<EEReplacedUnit> &)
+{
+}
+
+void EECPDefenseCommander::FUN_006048ab(EEComplexUnit *)
+{
+}

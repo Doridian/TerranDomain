@@ -84,7 +84,6 @@ void FUN_00486c58(UNCHANGED Iterator &first, UNCHANGED Iterator &last)
     std::random_shuffle(first, last, random);
 }
 
-U32 FUN_0055dd66(EEUnit *unit);                             // which statistic counts units of its kind, 0 for none
 void FUN_0062f971(U32 flags, std::vector<U32> &bits);   // adds each flag that's set
 bool EEUUGetIsUnitClassTargetable(EEUnitClass *unitClass);  // whether it is one that others go after when hit
 void FUN_0062cd12(EEComplexUnit *unit, EEUGAttackUnit *goal, EEComplexUnit *target);     // goes after another target
