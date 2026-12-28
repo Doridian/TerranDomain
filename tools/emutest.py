@@ -384,7 +384,9 @@ def width(t: demangle.Type) -> int:
         return {"bool": 1, "char": 1, "signed char": 1, "unsigned char": 1, "short": 2, "unsigned short": 2,
                 "double": 8, "long double": 8, "__int64": 8, "unsigned __int64": 8}.get(t.name, 4)
     if isinstance(t, demangle.Tag):
-        return 4 if t.key == "enum" else 16 if element(t) else SIZES.get(tag_name(t), 0)
+        if t.key == "enum" or t.name.last.text == "vector_iterator":
+            return 4
+        return 16 if element(t) else SIZES.get(tag_name(t), 0)
     return 4
 
 
@@ -399,6 +401,9 @@ class World:
         self.exe = fcompare.Exe()
         self.coffs = [fcompare.Coff(p) for p in objs]
         self.scopes = [hook.static_scope(p) for p in objs]
+        # what our sources declare of the functions of Windows: _SetBkMode@8
+        self.stdcall = {m[1]: int(m[2]) for o in self.coffs for s in o.symbols.values()
+                        if (m := re.fullmatch(r"(?:__imp_)?_(\w+)@(\d+)", s.name))}
         self.defined: dict[str, tuple[int, int, int]] = {}
         for k, o in enumerate(self.coffs):
             for i, s in o.symbols.items():
@@ -619,6 +624,8 @@ class World:
                "GetTickCount": 0, "GetCurrentThreadId": 0, "SetCursorPos": 8, "GetCursorPos": 4, "ShowCursor": 4}
 
     def declared_pops(self, n: str) -> int:
+        if n in self.stdcall:
+            return self.stdcall[n]
         if n in self.WINDOWS:
             return self.WINDOWS[n]
         c = Callee(n)
@@ -850,7 +857,8 @@ class Pair:
                    and (a[t] != b[t] and (w.exe.size(t) or 9999) < 0x200
                         or (w.exe.size(t) or 99) <= 0x40 and w.body(t).is_leaf()
                         or (w.exe.size(t) or 99) < 0x50 and re.search(r"@std@@|@V\?\$", w.name(t)) is not None)} - stepped
-            new |= {t for t in a.keys() | b.keys() if w.in_engine(t) and (a[t] != b[t] or self.deep) and (w.size(t) or 9999) < 0x100} - stepped
+            new |= {t for t in a.keys() | b.keys() if w.in_engine(t) and (w.size(t) or 9999) < 0x100
+                    and (a[t] != b[t] or self.deep or self.elsewhere(t, a, b))} - stepped
             if not new:
                 break
             stepped |= new
@@ -883,6 +891,20 @@ class Pair:
         # the edges there are: each conditional jump's two ways
         self.all_edges = [{(j.address, t) for a in side for j in self.bodies[a].jumps
                            for t in (j.address + j.size, j.operands[0].imm & M32)} for side in self.sides]
+
+    def elsewhere(self, target: int, a: Counter[int], b: Counter[int]) -> bool:
+        """Whether a getter that both call as often is inline in different places: other calls of the module's own,
+        of which there is one on each side, come before it on one side and after it on the other."""
+        getter = Callee(self.w.name(target)).func
+        if getter is None or not getter.this_const:
+            return False
+        places = []
+        for start in (self.address, self.entry):
+            calls = [s.target for _, s in sorted(self.w.body(start).sites.items()) if s.target is not None]
+            once = {t for t in calls if a[t] == b[t] == 1 and not self.w.in_engine(t)}
+            places.append((once, [[t for t in calls[:k] if t in once] for k, c in enumerate(calls) if c == target]))
+        both = places[0][0] & places[1][0]
+        return [[t for t in p if t in both] for p in places[0][1]] != [[t for t in p if t in both] for p in places[1][1]]
 
     def of_container(self, target: int) -> int:
         """A function without a name that a container's member calls: how large the container is that both are of, most
@@ -1224,7 +1246,7 @@ class Pair:
                 v = word()
                 e.args.append(self.look(v, None))
                 if on_stack(v):
-                    escapes.append((v, SIZES.get(tag_name(c.func.ret), 0) if c.func.ret else 0))
+                    escapes.append((v, width(c.func.ret) if c.func.ret else 0))
             for p in types:
                 k = width(p) if p is not None else 4
                 if isinstance(p, demangle.Tag) and k == 0:      # by value, of a size nobody knows

@@ -3,6 +3,7 @@
 // the tiles are only fields.
 #include "../difftest/Difftest.h"
 #include "Replace.h"
+#include "ScriptedFile.h"
 
 #include "../../src/lle/U2DPoint.h"
 #define private public
@@ -1061,5 +1062,119 @@ DIFFTEST(ComplexUnitAfterLoading, "EEComplexUnit::FUN_00628e89")
         if (unit->mUnknown204 != NULL && unit->mClass != NULL)
             t.Put(unit->mUnknown204, sGraphic->mTurrets.size() * 4);
         PutReferences();
+    }
+}
+
+// what loads a part of a unit, for the loader itself: each reads from the file, too
+static float sTurretAngles[0x100];
+
+static S32 __fastcall LoadUnitPart(EEUnit *, void *, U32 major, U32 minor, FSFile &file)
+{
+    sTest->Put(major);
+    sTest->Put(minor);
+    return ((ScriptedFile &)file).Part(100);
+}
+static S32 __fastcall LoadQueue(EEGoalQueueContainer *queue, void *, U32 major, U32 minor, FSFile &file)
+{
+    sTest->Put(major);
+    sTest->Put(minor);
+    queue->mUnknown20++;                // which of them it was
+    return ((ScriptedFile &)file).Part(101);
+}
+static void __fastcall MakeTurrets(EEComplexUnit *unit, void *, U32 count)
+{
+    sTest->Put(count);
+    unit->mUnknown204 = sTurretAngles;
+}
+static EEUnitAction *__fastcall ActionOf(EEUnitClass *, void *, U32 state)
+{
+    sTest->Put(state);
+    return state % 3 != 1 ? (EEUnitAction *)sAction : NULL;
+}
+static bool sIsScenario;
+static bool IsScenario() { return sIsScenario; }
+
+DIFFTEST(ComplexUnitLoads, "EEComplexUnit::FUN_00628d9e")
+{
+    // the oldest and the newest of each way to read it
+    static const U32 kVersions[] = { 0, 27, 28, 200, 201, 204, 205, 210, 211, 212, 213, 214, 215, 218, 219, 220, 222, 223,
+                                     224, 225, 226, 227, 228, 229, 230, 231, 232, 300 };
+    S32 (EEComplexUnit::*load)(U32, U32, FSFile &);
+    EEUnitClass **classes;
+    std::vector<std::pair<U32, U2DPoint<S32> > > &destinations = DAT_00917d00.mUnknownac;
+    S32 i;
+
+    t.Function(load);
+    t.Find("EEUnitClass::DAT_009418a0", classes);
+    sTest = &t;
+    Replace(t, "EEUnit::FUN_00628d9e", LoadUnitPart);
+    Replace(t, "EEGoalQueueContainer::FUN_005f5bad", LoadQueue);
+    Replace(t, "EEComplexUnit::FUN_005ea12d", MakeTurrets);
+    Replace(t, "EEUnitClass::FUN_00622017", ActionOf);
+    Replace(t, "EEComplexUnit::FUN_005efcf0", NoteState);
+    Replace(t, "FUN_0053db96", IsScenario);
+    for (i = 0; i < (S32)kUnitClassCount; i++)
+        classes[i] = (EEUnitClass *)(1000 + i);
+    while (t.Case(1500)) {
+        MakeWorld(t);
+        EEComplexUnit *unit = MakeUnit(t);
+        // most come to the end
+        U32 reads = t.OneIn(3) ? t.Random(0, 230) : 2000;
+        ScriptedFile file(t, reads, t.OneIn(3) ? t.Random(0, 230) : 0);
+
+        file.SetLastNone(40);
+        sIsScenario = t.OneIn(2);
+        sClass->mField_e8 = 2.5f;
+        if (t.OneIn(4))
+            unit->mClass = NULL;
+        unit->mUnitID = 9;
+        unit->mGoalQueues.resize(3, EEGoalQueueContainer(unit));
+        unit->mUnknowncc.resize(8, 0);
+        memset(sTurretAngles, 0, sizeof(sTurretAngles));
+        destinations.clear();
+        for (i = t.Random(0, 1); i > 0; i--) {              // it empties them first
+            unit->mBuildingQueue.push_back(7);
+            unit->mCitizenBuildQueue.push_back(NULL);
+            unit->mUnknown6c.push_back(NULL);
+            unit->mWaypoints.push_back(EEWaypoint());
+        }
+        t.Put((unit->*load)(t.OneIn(8), t.OneIn(4) ? t.Random(195, 235)
+                                                   : kVersions[t.Random(0, sizeof(kVersions) / sizeof(kVersions[0]) - 1)],
+                            file));
+        t.Put(file.GetCount());
+        t.Put((U32)unit->mBuildingQueue.size());
+        for (i = 0; i < (S32)unit->mBuildingQueue.size(); i++)
+            t.Put(unit->mBuildingQueue[i]);
+        t.Put((U32)unit->mCitizenBuildQueue.size());
+        for (i = 0; i < (S32)unit->mCitizenBuildQueue.size(); i++)
+            t.Put((U32)unit->mCitizenBuildQueue[i]);
+        t.Put((U32)unit->mUnknown6c.size());
+        for (i = 0; i < (S32)unit->mUnknown6c.size(); i++)
+            t.Put((U32)unit->mUnknown6c[i]);
+        t.Put((U32)unit->mWaypoints.size());
+        for (i = 0; i < (S32)unit->mWaypoints.size(); i++)
+            t.Put(&unit->mWaypoints[i], sizeof(EEWaypoint));
+        t.Put((U32)unit->mUnknownb4.size());
+        for (i = 0; i < (S32)unit->mUnknownb4.size(); i++)
+            t.Put((U32)unit->mUnknownb4[i]);
+        for (i = 0; i < 3; i++)
+            t.Put(unit->mGoalQueues[i].mUnknown20);
+        for (i = 0; i < 8; i++)
+            t.Put(unit->mUnknowncc[i]);
+        t.Put((U32)destinations.size());
+        for (i = 0; i < (S32)destinations.size(); i++)
+            t.Put(&destinations[i], sizeof(destinations[i]));
+        t.Put(sTurretAngles, sizeof(sTurretAngles));
+        t.Put(&unit->mUnknowndc, sizeof(unit->mUnknowndc));
+        t.Put(&unit->mProjectileStart, (char *)&unit->mModel - (char *)&unit->mProjectileStart);
+        t.Put(&unit->mModel.GetLocation(), sizeof(GETransformation));
+        t.Put(unit->mModel.GetFrame());
+        t.Put(unit->mModel.GetScale());
+        t.Put(&unit->mAngularVelocity, sizeof(unit->mAngularVelocity));
+        t.Put(&unit->mUnknown188, sizeof(unit->mUnknown188));
+        t.Put(&unit->mCollisionTile, sizeof(unit->mCollisionTile));
+        t.Put(&unit->mUnknown1ac, sizeof(unit->mUnknown1ac));
+        t.Put(&unit->mUnknown1c0, (char *)&unit->mUnknown204 - (char *)&unit->mUnknown1c0);
+        t.Put(&unit->mBehavior, (char *)(unit + 1) - (char *)&unit->mBehavior);
     }
 }

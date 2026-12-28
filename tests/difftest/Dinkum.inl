@@ -549,10 +549,16 @@ template <class T, class Allocator>
 deque<T, Allocator> &deque<T, Allocator>::operator=(const deque<T, Allocator> &other)
 {
     if (this != &other) {
-        while (!empty())
-            pop_back();
-        for (iterator at(other.mOffset, &other); at != iterator(other.mOffset + other.mSize, &other); ++at)
-            push_back(*at);
+        if (other.empty()) {
+            Tidy();
+        } else if (other.size() <= size()) {
+            iterator last = std::copy(other.begin(), other.end(), begin());
+            erase(last, end());
+        } else {
+            iterator middle = other.begin() + size();
+            std::copy(other.begin(), middle, begin());
+            Insert(end(), middle, other.end(), IteratorTag());
+        }
     }
     return *this;
 }
