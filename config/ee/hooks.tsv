@@ -89,6 +89,7 @@
 00403cf1	-	equiv	
 00404a8a	-	match	
 00404ac4	-	match	
+00404aee	-	match	
 00404b37	-	match	
 00404b58	EEMessage::EEMessage	match	
 00404b84	-	match	
@@ -161,6 +162,7 @@
 00406b25	EECPASGUAirBomber::FUN_0046286f	match	
 00406bf9	EECPASGUAirBomber::FUN_004637de	match	
 00406d52	EECPASGUAirBomber::FUN_00463d1f	match	
+00406d5e	-	match	
 00406d8f	-	match	
 00406da8	-	match	
 00406dcb	EECPASGUAircraftCarrier::`scalar deleting dtor'	match	
@@ -258,9 +260,11 @@
 00409720	-	match	
 00409790	-	match	
 004097df	-	match	
+00409823	-	match	
 00409835	-	match	
 0040986c	-	match	
 00409870	-	match	
+00409883	-	match	
 004098ac	-	match	
 004098d2	EECPASGUProphetCalamityAnalyzerBase::~EECPASGUProphetCalamityAnalyzerBase	match	
 004098ed	-	match	
@@ -375,6 +379,8 @@
 0040dc46	-	match	
 0040dc8a	-	match	
 0040dcce	-	match	
+0040dce7	-	match	
+0040dd00	-	match	
 0040dd2e	-	match	
 0040dd52	-	match	
 0040dd73	-	match	
@@ -438,6 +444,7 @@
 0040f5f5	-	match	
 0040f5fc	-	match	
 0040f7f4	-	match	
+0040f834	-	match	
 0040f881	-	match	
 0040f8ad	EESETSETSetFavoriteUnit::FUN_0057e83f	equiv	
 0040f90a	EESETSETSetFavoriteUnit::FUN_0057e86d	match	
@@ -3873,7 +3880,7 @@
 004a98a3	EECCAreaEffect::~EECCAreaEffect	match	
 004a98ed	EECCAreaEffect::Slot04	match	
 004a9a35	EECCAreaEffect::Slot08	match	
-004a9a9e	EECCAreaEffect::Slot0c	match	
+004a9a9e	-	match	
 004a9aa2	-	match	
 004a9bb2	EECCAreaEffect::Slot20	match	
 004a9c83	EECCAreaEffect::Slot28	match	
@@ -3906,7 +3913,7 @@
 004aa9e8	EECCFire::~EECCFire	match	
 004aaa25	EECCFire::Slot04	match	
 004aaac3	EECCFire::Slot08	match	
-004aab0a	EECCFire::Slot0c	match	
+004aab0a	-	match	
 004aab0e	EECCFire::Slot20	match	
 004aabc0	EECCFire::Slot24	match	
 004aabfb	EECCFire::Slot28	match	
@@ -5593,7 +5600,7 @@
 004f3f3a	EEE3DVirus::FUN_004f8512	match	
 004f400e	EEE3DVirus::Slot30	match	
 004f40e0	EEE3DVirus::Slot14	match	
-004f43a5	EEAEManager::Slot8	match	
+004f43a5	-	match	
 004f43a8	EEE3DVirus::FUN_004f8d38	match	
 004f449b	EEE3DVirus::FUN_004f97bc	match	
 004f44fd	EEE3DVirus::Slot4c	match	
@@ -6358,6 +6365,7 @@
 005205aa	-	match	
 005208fc	-	equiv	
 005209b6	-	match	
+00520a17	-	match	
 00520d0d	-	match	
 00520d2e	-	equiv	
 00520da6	-	match	
@@ -6778,6 +6786,9 @@
 0053b42e	EEArtificialIntelligence::`scalar deleting dtor'	match	
 0053b453	EEAIUnitTargetingTable::`scalar deleting dtor'	match	
 0053b470	EEComputerPlayerBehaviorTable::`scalar deleting dtor'	match	
+0053b48d	EEGameState::EEGameState	match	
+0053b52a	EEGameState::~EEGameState	match	
+0053b5a1	EEGameState::`scalar deleting dtor'	match	
 0053b5bd	UMemoryPool<UListNode<EEComplexUnit *> >::`scalar deleting dtor'	match	
 0053b637	RTSWorld::RTSWorld	match	
 0053b6d4	RTSWorld::`scalar deleting dtor'	match	
@@ -7138,11 +7149,12 @@
 0054bb4d	-	match	
 0054bc24	EEPMAirplane::FUN_0054de35	equiv	
 0054bf34	EEPMBuilding::FUN_0054ddff	match	
+0054c191	EEPMBuilding::FUN_005498c4	match	
 0054c19d	EEPMHelicopter::FUN_0054d7ae	match	
 0054c45c	-	match	
 0054c51d	EEPMHelicopter::FUN_0054da82	equiv	
 0054c861	EEPMHelicopter::FUN_00549a08	match	
-0054cabf	EEPMSubmergedNaval::FUN_00549e61	match	
+0054cabf	EEPMLand::FUN_00549e61	match	
 0054cacb	EEPMHelicopter::FUN_0054b4ea	match	
 0054caff	EEPMHelicopter::FUN_0055108f	match	
 0054cb74	EEPMHelicopter::FUN_00548645	match	
@@ -7157,6 +7169,7 @@
 0054d7ae	-	match	
 0054da82	-	match	
 0054ddff	-	match	
+0054de29	EEPMLand::FUN_00549a08	match	
 0054de35	-	match	
 0054e0f1	-	match	
 0054e275	EEPMLand::FUN_00549ff3	equiv	
@@ -7182,7 +7195,7 @@
 00550df6	EEPMSeaAnimal::FUN_00549a08	match	
 00550e02	EEPMSeaAnimal::FUN_00549e61	match	
 00550e0e	EEPMSeaAnimal::FUN_0054858e	match	
-00550f41	EEPMSeaAnimal::FUN_005484d9	match	
+00550f41	EEPMAirAnimal::FUN_005484d9	match	
 00551039	EEPMSeaAnimal::FUN_0054b4ea	match	
 0055108f	-	equiv	
 005510ef	EEPMSeaAnimal::FUN_0054f7c7	match	
@@ -8952,6 +8965,9 @@
 005a9a8e	-	match	
 005a9b68	-	match	
 005a9c00	-	match	
+005a9c04	-	match	
+005a9c35	-	match	
+005a9c96	-	match	
 005a9cdb	-	match	
 005a9d1b	-	match	
 005a9d66	-	match	
