@@ -2614,7 +2614,7 @@ bool EECPAttackSubGroup::Slot1D0(U32)
     return false;
 }
 
-EEComplexUnit *EECPAttackSubGroup::FUN_00409883(U32 index)
+EEComplexUnit *EECPAttackSubGroup::FUN_00409883(U32 index) const
 {
     return index < mUnits.size() ? mUnits[index]->mUnit : NULL;
 }

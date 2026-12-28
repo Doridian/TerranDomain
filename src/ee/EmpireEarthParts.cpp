@@ -1088,10 +1088,11 @@ static bool FUN_005392e9()
     return true;
 }
 
-// The last of the original's file, from WinMain on, isn't optimised, and what the compiler makes
-// from the templates comes at its end: it is as this is left (tools/match.py)
-#pragma optimize("g", off)
 S32 FUN_004f43a5()
 {
     return 0;
 }
+
+// The last of the original's file, from WinMain on, isn't optimised, and what the compiler makes
+// from the templates comes at its end: it is as this is left (tools/match.py)
+#pragma optimize("g", off)

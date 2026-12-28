@@ -438,7 +438,7 @@ public:
     // whether mUnknown20 has it (our name)
     bool HasUse(S32 use) const { return std::find(mUnknown20.begin(), mUnknown20.end(), use) != mUnknown20.end(); }
     U32 FUN_00409870() const { return mUnits.size(); }
-    EEComplexUnit *FUN_00409883(U32 index);                         // one of its units, NULL if there's none
+    EEComplexUnit *FUN_00409883(U32 index) const;                   // one of its units, NULL if there's none
     S32 FUN_0045bc8c(EEComplexUnit *unit, std::vector<EECPAttackSubGroup *> &groups);   // adds itself if it has it
     EECPAttackSubGroupUnit *FUN_0045c44b(EEComplexUnit *unit);      // what it has for a unit, or NULL
     void FUN_0045c702(std::vector<EEComplexUnit *> &units);         // adds its units that can leave it
