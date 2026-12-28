@@ -454,6 +454,16 @@ Most are an `if` or a loop that ends elsewhere, which in a listing is one jump's
 target. Any difference further up moves those offsets as well, so it's easy to take
 them for the same: follow each to where it lands.
 
+A function whose code has nothing to change (no constant, no condition) is proved by taking
+another argument or local each time. A getter of the engine's that both sides call as often, but
+have inline in other places, is stepped into as well. What a Windows function takes off the stack
+is known from our sources' declarations.
+
+Whether two of ee's functions match depends on how many declarations stand in front of them
+(`ee:005b1826`, `ee:0046e0b9`): of every 64 numbers, some 6 to 12 give the other code. All
+sources with equivalents were compiled with 0 to 63 more, and only these two change. To make
+inputs for such a row, put as many `extern int zz1;` in front as it takes, and take them out again.
+
 ### The same questions
 
 A test and the emulator only see the branches that their inputs reach. A
@@ -607,6 +617,18 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   (`src/ee/ModelPoints.cpp`).
 - **An unsettled 99 %** with one load moved across a `test`: an iterator declared first and
   assigned after (`EEContagionHelper::FUN_004aef93`).
+
+- **What random changes find.** Most equivalents that differ in registers, stack slots or the order
+  of two loads become matches by one of a few changes that mean nothing, tried by the thousand:
+  a copy (`S32 id = what->mTech;` by way of another local, `const float &tick = GetTickTime();`);
+  a getter for the member, or the member for the getter; a declaration a line up or down, or the
+  loop's variable declared at the top; `v.begin()[i]` for one of several `v[i]`; the sides of `*` or
+  `+` changed; `if (!(a && b))` with the branches changed round, or `continue;` in place of a block.
+  Usually one or two of them are enough. So before calling a difference the compiler's whim, try them.
+- **Variables used again**: four pixels read into the variables of two (`dx7:1000e6c0`) was the difference between
+  43 % and 99 %, and between a sum that is rounded to a float over the next calls and one that isn't.
+- **Unused calls** spend the inliner's budget (above) in functions without a container, too: `SPEND4(kNoItems)` of
+  `src/common/NoItems.h`. A call of an empty inline function doesn't count like that; a container's `size()` does.
 
 ### The geometry classes
 
