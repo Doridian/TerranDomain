@@ -115,6 +115,7 @@
 004a640e	compiler	EEAIAStarMachine of EEAIAStarStorage's second vtable (at 00827cac): sets this and jumps to its deleting destructor
 004a6416	compiler	EEAIAStarMachine of EEAIAStarBoundedStorage's second vtable (at 00827d54): sets this and jumps to its deleting destructor
 004a641e	compiler	EEAIAStarGraphMachine of EEAIAStarGraphStorage's second vtable (at 00827cf8): sets this and jumps to its deleting destructor
+004ce5e8	library	std::Construct: for a list of WONAPI::SmartPtr; 004cc216, its insert, and WON's code call it, nothing of the game's
 004d0945	library	std::vector::resize: another type's is the same code
 004d4d10	library	std::vector::Buy: another type's is the same code
 004d8db3	library	std::deque::constructor: what our function that calls it has there
@@ -271,3 +272,6 @@
 00671785	library	std::copy_backward: for 00670970, the insertion of a RandomMapTeam
 006719b3	library	std::Construct: for 00670970, the insertion of a RandomMapTeam
 0067251a	compiler	RandomMapTeam's copy constructor, called for 00670970; ours (common/RandomMap.h) is inline
+00683620	library	operator delete[], VC6's: calls operator delete
+00683640	library	operator new[], VC6's: calls operator new
+00683660	library	operator new(nothrow), VC6's: malloc and the new handler

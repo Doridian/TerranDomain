@@ -6,4 +6,7 @@
 004cbe22	004cd19e	instances of templates that only EEWonNet, WON's code and each other call
 004cd229	004ce5e8	the same
 004ce60f	004ce7c5	the same
+005d94c4	005db33d	the events of the older lobby's forms (vtables EEUIEWNAG..., EEUIEWNAR..., EEUIEWNCUA..., EEUIEWNMUA..., EEUIEWNSS..., EEUIEWNSOpen): each asks or tells EEWonNet; opened by EEUIEMSCreateAccount, 00660248 and each other
+00644c13	00649845	the controls of those forms: EEUICWonNetGamesBox, EEUICWonNetRoomsBox, EEUICWonNetStatBox, by their vtables, and their UIListBox and vector instances; EEUIManager makes them (0065c31c, 0065c38a, 0065c3f8) for its tables' controls of those kinds only
+00662e72	00662f26	EEWonNetAvailableGameFormManager, by its vtable: when the form of the lobby's games is filled anew; only the events above ask for it
 00676f1e	00683620	WONAPI\WONLobby\GameCode\EmpireEarth\, by its files' paths (objects.tsv): the lobby drawn by WON's toolkit
