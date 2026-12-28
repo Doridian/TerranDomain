@@ -159,11 +159,13 @@ public:
         U32 at = (char *)vertex - (char *)mMesh->mTerrainVertices;
         if (at < sizeof mMesh->mTerrainVertices) {
             mTest.Put(at / size);
+            mTest.Put(at % size);
             return;
         }
         at = (char *)vertex - (char *)mMesh->mWaterVertices;
         if (at < sizeof mMesh->mWaterVertices) {
             mTest.Put(100000 + at / size);
+            mTest.Put(at % size);
             return;
         }
         for (U32 i = 0; i < mMesh->mEdgeRenderVertices.size(); i++) {
@@ -275,6 +277,14 @@ DIFFTEST(TerrainDestroy, "GETerrainMesh::~GETerrainMesh")
         side.Create(9);
         side.AddTextureSets(t.Random(0, 3));
         side.AddColorSets(t.Random(0, 3));
+        S32 i;
+        for (i = t.Random(1, 4); i > 0; i--) {
+            void *vertex = operator new(sizeof(GETerrainMesh::GETMRenderVertex));
+            side.mMesh->mEdgeRenderVertices.push_back((GETerrainMesh::GETMRenderVertex *)vertex);
+        }
+        // the textures' counts are compared, too
+        for (i = t.Random(0, 9); i > 0; i--)
+            side.mMesh->mTerrainMaterialMap[t.OneIn(4) ? 0 : side.GetTexture(t.Random(0, kTextures - 1))] = i;
         t.Put(destroy != 0);
     }
 }
@@ -300,9 +310,24 @@ DIFFTEST(TerrainShorelines, "GETerrainMesh::ComputeShorelines")
     while (t.Case(500)) {
         side.Create(6);
         side.SetTiles(4);
-        for (U32 y = 0; y < side.mMesh->mTileRowCount; y++) {
+        // a border of dry tiles that aren't the map's, but are in memory: who
+        // goes one too far finds a shore there
+        U32 rows = side.mMesh->mTileRowCount;
+        U32 y;
+        U32 i;
+        if (rows > 1)
+            side.mMesh->mTileRowCount--;
+        for (y = 0; y < rows; y++) {
             GETerrainMesh::GETMTileRow &row = side.mMesh->mTileRows[y];
-            for (U32 i = 0; i < row.mLength; i++)
+            if (row.mLength > 1)
+                row.mTiles[--row.mLength].mWaterInfo = 0;
+            if (y >= side.mMesh->mTileRowCount)
+                for (i = 0; i < row.mLength; i++)
+                    row.mTiles[i].mWaterInfo = 0;
+        }
+        for (y = 0; y < side.mMesh->mTileRowCount; y++) {
+            GETerrainMesh::GETMTileRow &row = side.mMesh->mTileRows[y];
+            for (i = 0; i < row.mLength; i++)
                 (side.mMesh->*compute)(row.mStart + i, y);
         }
         side.PutGround();
@@ -406,6 +431,10 @@ DIFFTEST(TerrainTileIntersects, "GETerrainMesh::DoesLineIntersectTile")
                 start.SetX((float)(x + t.Random(0, 1)));
                 end.SetX(start.GetX());
             }
+            if (t.OneIn(6)) {                   // straight down, on a corner too
+                start = GE3DPoint(x + t.Random(0, 4) * 0.25f, y + t.Random(0, 4) * 0.25f, 16.0f);
+                end = GE3DPoint(start.GetX(), start.GetY(), -16.0f);
+            }
             float at = -7.0f;
             t.Put((side.mMesh->*intersects)(GE3DLine(start, end), x, y, at));
             t.Put(at);
@@ -494,6 +523,7 @@ DIFFTEST(TerrainLoad, "GETerrainMesh::Load")
     MeshSide side(t);
     FileSide files(t);
     side.AddTextureSets(3);
+    side.mMesh->mTextureSets.push_back(0);      // a place without one
     while (t.Case(100)) {
         S32 width = t.Random(1, 5);
         S32 height = t.Random(1, 5);
@@ -531,13 +561,29 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
         side.Create(6);
         side.SetHeights();
         side.SetTiles(2);
+        // All that is only copied: numbers that are all different, and others
+        // each time. The mesh's own come back below
+        U32 number = 1000000 * (t.GetCase() + 1);
+        U32 pointRows = side.mMesh->mPointRowCount;
+        U32 tileRows = side.mMesh->mTileRowCount;
+        U32 *field;
+        for (field = (U32 *)&side.mMesh->mWaterColor; field < (U32 *)&side.mMesh->mFractal; field++)
+            *(float *)field = (float)number++;
+        for (field = (U32 *)&side.mMesh->mInverseWaterDepth; field <= &side.mMesh->mFractalSeed; field++)
+            *field = number++;
+        for (bool *shown = side.mMesh->mTerrainPointVisibility[0]; shown < (bool *)(side.mMesh + 1); shown++)
+            *shown = t.OneIn(2);
+        side.mMesh->mEdgeRenderVertices.push_back(side.mMesh->mTerrainVertices[t.Random(0, 9)]);
         t.Put(&(other.mMesh->*copy)(*side.mMesh) == other.mMesh);
         t.Put(other.mMesh->mPointRows == side.mMesh->mPointRows);
         t.Put(other.mMesh->mTileRows == side.mMesh->mTileRows);
         t.Put(other.mMesh->mFractal == side.mMesh->mFractal);
         t.Put(other.mMesh->mPointRowCount);
-        t.Put(memcmp(&other.mMesh->mWaterColor, &side.mMesh->mWaterColor,
-                     sizeof(GETerrainMesh) - ((char *)&side.mMesh->mWaterColor - (char *)side.mMesh)));
+        // which aren't the same
+        U32 *copied = (U32 *)&other.mMesh->mWaterColor;
+        for (field = (U32 *)&side.mMesh->mWaterColor; field < (U32 *)(side.mMesh + 1); field++, copied++)
+            if (*copied != *field)
+                t.Put(field - (U32 *)side.mMesh);
         t.Put(other.mMesh->mTextureSets.size());
         t.Put(other.mMesh->mTextureSets[2] == side.mMesh->mTextureSets[2]);
         t.Put(other.mMesh->mColorSets.size());
@@ -545,11 +591,31 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
         t.Put(other.mMesh->mVisibleTileRows.size());
         t.Put(other.mMesh->mEdgeWorldPoints.size());
         t.Put(other.mMesh->mTerrainMaterialMap.size());
+        U32 i;
+        for (i = 0; i < other.mMesh->mColorSets.size(); i++)
+            t.Put(&other.mMesh->mColorSets[i][0], other.mMesh->mColorSets[i].size() * sizeof(U32));
+        for (i = 0; i < other.mMesh->mVisibleTileRows.size(); i++)
+            t.Put(&other.mMesh->mVisibleTileRows[i], sizeof(GETerrainMesh::TileRow));
+        for (i = 0; i < other.mMesh->mEdgeWorldPoints.size(); i++)
+            t.Put(&other.mMesh->mEdgeWorldPoints[i], sizeof(GE3DPoint));
+        t.Put(other.mMesh->mEdgeRenderVertices.size());
+        t.Put(other.mMesh->mEdgeRenderVertices.back() == side.mMesh->mEdgeRenderVertices.back());
+        t.Put(other.mMesh->mTerrainMaterials.size());
+        t.Put(other.mMesh->mWaterMaterials.size());
+        for (std::map<GETexture *, U32>::iterator each = other.mMesh->mTerrainMaterialMap.begin();
+             each != other.mMesh->mTerrainMaterialMap.end(); ++each) {
+            t.Put(side.GetTextureIndex(each->first));
+            t.Put(each->second);
+        }
+        side.mMesh->mPointRowCount = pointRows;
+        side.mMesh->mTileRowCount = tileRows;
         // both have the first one's arrays now: only one may delete them
         other.mMesh->mPointRows = 0;
         other.mMesh->mTileRows = 0;
         other.mMesh->mFractal = 0;
         other.mMesh->mTextureSets.clear();
+        other.mMesh->mEdgeRenderVertices.clear();       // the mesh's own array's
+        side.mMesh->mEdgeRenderVertices.clear();
     }
     side.mMesh->mTerrainMaterialMap.clear();    // it holds no reference to them
     other.mMesh->mTerrainMaterialMap.clear();
@@ -637,7 +703,7 @@ DIFFTEST(TerrainVisible, "GETerrainMesh::UpdateVisibleTerrain")
     (side.mMesh->*setWater)(5, 1, 100, 5.0f);
     while (t.Case(300)) {
         if (t.GetCase() % 5 == 0) {
-            side.Create(t.OneIn(3) ? 45 : 14);
+            side.Create(t.OneIn(3) ? 45 : t.OneIn(2) ? 14 : 5);     // of small ones all edges are seen
             side.SetHeights();
             side.SetTiles(5);
         }

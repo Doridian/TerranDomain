@@ -4,6 +4,7 @@
 # mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
 # it leaves where it was given a place on the stack
 1003981c	904303533	ret:0=0 ret:1=1 ret:2=0 ret:3=3 ret:4=0 ret:5=2 arg:0=3340d400 arg:1=393c2400 mem:3340d664=bf8147ae mem:3340d670=5 mem:393c2404=393ee400 arg:2=33b73000
+1003981c	904303533	ret:0=0 ret:1=1 ret:2=0 ret:3=3 ret:4=0 ret:5=98 arg:0=3340d400 arg:1=46433167 mem:3340d664=bf8147ae mem:3340d670=5 mem:393c2404=393ee400 arg:2=32af1000 mem:37a6a004=0 ret:7=1 mem:337e9004=0
 1003981c	904303533	ret:0=0 ret:1=1 ret:2=0 ret:3=3 ret:4=0 ret:5=98 arg:0=3340d400 arg:1=337e9000 mem:3340d664=bf8147ae mem:3340d670=5 mem:393c2404=393ee400 arg:2=335c6000 mem:37a6a004=0
 1003981c	161455493	ret:0=3e62b100 ret:1=7 ret:2=3 ret:3=0 ret:4=2 ret:5=38e89000 arg:0=3fcae400 arg:1=399d1400 arg:2=3efff100 mem:399d1404=5 mem:3efff104=2 mem:3fcae664=3 mem:3fcae670=2
 1003981c	1495235346	ret:0=0 ret:1=1 ret:2=0 ret:3=a53b56ad ret:4=3f000002 ret:5=37756100 arg:0=35b1a400 arg:1=3fe43000 arg:2=36092000 mem:35b1a664=c2d0ca57 mem:35b1a670=c2ccca57 mem:36092004=c2ceca57 mem:3fe43004=c2b8ca57

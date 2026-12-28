@@ -44,6 +44,8 @@ static bool sIsInitialized;
 bool gErrorSystemFiltersInitialized;
 static U32 sLogNumber;
 
+#define LINE_LENGTH 1024                    // of the filter file
+
 static bool IsShown(const char *text);
 static void ShutdownErrorSystem(bool);
 static void Abort(const char *text);
@@ -163,9 +165,9 @@ static bool IsShown(const char *text)
         file->SetFile(UString("Filter.txt"));
         sFilters.clear();
         if (file->FOpen("r") == keseOK) {
-            char line[1024];
+            char line[LINE_LENGTH + 1];
             FILE *stream = *file;
-            while (fgets(line, sizeof(line), stream) != 0) {
+            while (fgets(line, LINE_LENGTH, stream) != 0) {
                 U32 length = strlen(line);
                 if (length > 0) {
                     if (line[length - 1] == '\n')

@@ -118,13 +118,12 @@ template <class T>
 S32 UIListBox<T>::CopyData()
 {
     GERectangle rectangle;
-    S32 result;
+    S32 start;
     U32 i;
     U32 end;
-    U32 start;
     U32 copied = 0;
 
-    result = UIControl::CopyData();
+    S32 result = UIControl::CopyData();
     mCopiedHasFocus = false;
     mCopiedHasSelection = false;
     mCopiedTextRectangle.Copy(mTextRectangle);
@@ -152,7 +151,7 @@ S32 UIListBox<T>::CopyData()
     if (GetNumLines() > 0 && mHasSelection && mSelectedIndex >= start && mSelectedIndex < end) {
         mCopiedHasSelection = true;
         rectangle = mCopiedTextRectangle;
-        rectangle.SetTop(mCopiedTextRectangle.GetTop() + (mSelectedIndex - start) * mLineHeight);
+        rectangle.SetTop((mCopiedTextRectangle.GetTop()) + (mSelectedIndex - start) * mLineHeight);
         rectangle.SetBottom(rectangle.GetTop() + mLineHeight - 1.0f);
         mSelectedBackground->SetRectangle(rectangle);
         *mCopiedSelectedBackground = *mSelectedBackground;
@@ -281,6 +280,7 @@ void UIListBox<T>::ReplaceLine(const T &line, U32 index)
 template <class T>
 void UIListBox<T>::SetLocation(const GE2DPoint &location)
 {
+    GE2DPoint topRight;
     UIControl::SetLocation(location);
     mTextRectangle.SetLeft(mRectangle.GetLeft() + GetBorderThickness());
     mTextRectangle.SetTop(mRectangle.GetTop() + GetBorderThickness());
@@ -288,7 +288,7 @@ void UIListBox<T>::SetLocation(const GE2DPoint &location)
     mTextRectangle.SetRight(mRectangle.GetRight() - GetBorderThickness());
     if (mScrollBar != 0 && !mDeletesScrollBar) {
         mTextRectangle.SetRight(mRectangle.GetRight() - kListScrollBarWidth);
-        GE2DPoint topRight = mTextRectangle.GetTopRight();
+        topRight = mTextRectangle.GetTopRight();
         topRight.SetX(topRight.GetX() + 1.0f);
         mScrollBar->SetRectangle(
             GERectangle(topRight, GE2DPoint(mRectangle.GetRight(), mTextRectangle.GetBottom())));

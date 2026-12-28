@@ -14,11 +14,13 @@ S32 FUN_10002c87(RandomMap &map)
     U32 first = 0;
     U32 i;
 
-    if (map.generateShallows && (S32)map.maxShallowConnectionsPerPlayer > 0) {
+    if (!map.generateShallows)
+        return 0;
+    if ((S32)map.maxShallowConnectionsPerPlayer > 0) {
         // a tile of each area
         for (i = 0; i < count; i++)
-            if (map.areas[i].tiles.size() > 0) {
-                S32 tile = map.randomIntegers.Generate(0, map.areas[i].tiles.size() - 1);
+            if (map.areas.begin()[i].tiles.size() > 0) {
+                S32 tile = map.randomIntegers.Generate(0, map.areas.begin()[i].tiles.size() - 1);
                 left.push_back(map.areas[i].tiles[tile]);
             }
         // starts with one of the two that are the farthest from each other
@@ -32,7 +34,7 @@ S32 FUN_10002c87(RandomMap &map)
                 }
             }
         }
-        connected.push_back(left[first]);
+        connected.push_back(left.begin()[first]);
         left.erase(left.begin() + first);
         while (!left.empty())
             FUN_10002eca(left, connected, lines, map.maxShallowConnectionsPerPlayer);

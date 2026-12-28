@@ -9,6 +9,7 @@
 #include "TMTimer.h"
 #include "UIForm.h"
 #include "UIManager.h"
+#include "../common/Spend.h"
 
 #include <imm.h>
 #include <mbctype.h>
@@ -614,14 +615,12 @@ void UIEditBox::DeleteChar()
 {
     S32 index = mCaretIndex;
     U32 line = mCaretLine;
-    S32 lastIndex;
-    U32 lastLine;
 
     IncrementCaretPos(1);
-    lastIndex = mCaretIndex;
-    lastLine = mCaretLine;
-    mCaretLine = line;
+    S32 lastIndex = mCaretIndex;
+    U32 lastLine = mCaretLine;
     mCaretIndex = index;
+    mCaretLine = line;
     DeleteText(index, line, lastIndex, lastLine);
 }
 
@@ -629,6 +628,7 @@ void UIEditBox::DeleteLine(U32 line)
 {
     std::vector<UWideString>::iterator at = mLines.begin() + line;
 
+    SPEND(4, mLines.size());
     if (mCaretLine > line) {
         mCaretLine--;
     } else if (mCaretLine == line) {
@@ -914,9 +914,9 @@ void UIEditBox::GetSelectedText(UWideString &text) const
             firstIndex = mCaretIndex;
         } else {
             firstLine = mSelectionLine;
-            lastIndex = mCaretIndex;
             lastLine = mCaretLine;
             firstIndex = mSelectionIndex;
+            lastIndex = mCaretIndex;
         }
         GetText(firstLine, lastLine, firstIndex, lastIndex, text);
     }
@@ -1164,7 +1164,7 @@ void UIEditBox::ProcessEnterKey()
         if (mCaretLine == mLines.size() - 1)
             mLines.insert(mLines.begin() + (mCaretLine + 1), empty);
         if (mLines[mCaretLine].GetLength() > 0) {
-            text = mLines[mCaretLine];
+            text = mLines.begin()[mCaretLine];
             mLines[mCaretLine].InsertString("\n", mCaretIndex, true);
             rest = _tcsninc(text, mCaretIndex);
         } else {
@@ -1193,6 +1193,7 @@ bool UIEditBox::ProcessControlInput(bool acts)
     bool isPressed = false;
     ISEntity *key;
 
+    SPEND(4, mLines.size());
     if (CutKeyPressed()) {
         isPressed = true;
         if (acts)

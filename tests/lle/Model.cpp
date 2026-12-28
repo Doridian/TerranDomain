@@ -1,6 +1,7 @@
 // The models: GEModel, its tools' optimizers and levels of detail, and
 // GERhombus, with a renderer that only keeps vertices and triangles.
 #include "../difftest/Difftest.h"
+#include "../ee/Replace.h"
 
 #include "../../src/lle/FSFileSpec.h"
 
@@ -269,10 +270,32 @@ DIFFTEST(ModelCopy, "??0GEModel@@QAE@ABV0@@Z")
     ModelSide side(t);
     while (t.Case(500)) {
         GEModel *model = side.Make(t, t.Random(1, 3), 4);
-        for (S32 i = t.Random(0, 5); i > 0; i--)
+        S32 i;
+        for (i = t.Random(0, 5); i > 0; i--)
             model->mSharedFrames[t.Random(50, 60)] = t.Random(0, 9);
+        // a number of its own in each field that is only copied
+        float number = 1.0f;
+        for (float *field = (float *)&model->mPreModelTransform; field < (float *)&model->mName; field++)
+            *field = number += 1.0f;
+        for (i = 0; i < 5; i++)                 // to the next frame
+            ((U32 *)&model->mGraphicsScale)[i] = 100 + i;
+        for (i = 0; i < 10; i++)                // to the number of groups
+            ((U32 *)&model->mLegacyPolygons)[i] = 200 + i;
+        for (i = 0; i < kClipPlaneCount; i++)
+            model->mClipToPlane[i] = t.OneIn(2);
+        model->mManager = (GEModelManager *)300;
+        model->mSubModels = (GEModel **)301;
+        model->mParentModel = (GEModel *)302;
         GEModel *copied = (GEModel *)operator new(sizeof(GEModel));
         (copied->*copy)(*model);
+        for (i = 1; i < sizeof(GEModel) / 4; i++)
+            if (i < ((U32 *)&model->mName - (U32 *)model) || i >= ((U32 *)&model->mInternalTransforms - (U32 *)model))
+                t.Put(((U32 *)copied)[i] == ((U32 *)model)[i]);
+        for (i = 0; i < 10; i++)
+            ((U32 *)&model->mLegacyPolygons)[i] = 0;
+        model->mManager = 0;
+        model->mSubModels = 0;
+        model->mParentModel = copied->mParentModel = 0;
         t.Put(&model->mSharedFrames, 2);
         t.Put(&copied->mSharedFrames, 2);
         PutModel(t, copied);
@@ -315,8 +338,16 @@ DIFFTEST(ModelVerify, "GEModel::Verify")
     }
 }
 
+static U32 sNativeErrors;
+
+static U32 GetNativeError()
+{
+    return ++sNativeErrors;
+}
+
 DIFFTEST(ModelLoad, "GEModel::Load")
 {
+    Replace(t, "ESGetNativeError", GetNativeError);
     S32 (GEModel::*load)(FSFileSpec &, GEModel::FrameMap &, bool);
     S32 (GEModel::*save)(FSFileSpec &);
     t.Function(load);
@@ -356,7 +387,7 @@ DIFFTEST(ModelLoad, "GEModel::Load")
         }
         bool isOpen = !t.OneIn(10);
         if (isOpen)
-            t.Put(file.Open(1));
+            t.Put(file.Open(t.OneIn(8) ? 2 : 1));       // one that can't be read, too
         // from memory it reads from the file's place on, and starts at 0
         bool fromMemory = isOpen && start == 0 && t.OneIn(2);
         file.SetPosition(start, 0, false);
@@ -368,6 +399,7 @@ DIFFTEST(ModelLoad, "GEModel::Load")
         GEModel::FrameMap shared;
         S32 result = (loaded->*load)(file, shared, fromMemory);
         t.Put(result);
+        t.Put(sNativeErrors);
         t.Put(shared.size());
         S32 position = 0;
         file.GetPosition(position);
@@ -377,6 +409,7 @@ DIFFTEST(ModelLoad, "GEModel::Load")
         side.Delete(loaded);
         if (isOpen)
             file.Close();
+        sNativeErrors = 0;
     }
     t.EmptyDirectory();
 }
@@ -503,7 +536,7 @@ DIFFTEST(ModelTriOrder, "GEModel::ComputeInitialTriOrdering")
     GEModel *model = side.Construct();
     while (t.Case(3000)) {
         U32 triangles[40][3];
-        TriangleList list = { triangles, t.Random(1, 40) };
+        TriangleList list = { triangles, t.Random(0, 40) };
         S32 last = t.Random(2, 30);
         for (U32 i = 0; i < list.mCount; i++)
             for (int j = 0; j < 3; j++)

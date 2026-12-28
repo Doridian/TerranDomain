@@ -2,6 +2,7 @@
 // the manager's stack of forms. The forms and controls are only memory with
 // what the functions read; what they call is written down, with its arguments.
 #include "../difftest/Difftest.h"
+#include "../ee/Replace.h"
 
 #include "../../src/lle/FSFileSpec.h"
 #include "../../src/lle/GEText.h"
@@ -11,6 +12,7 @@
 #include "../../src/lle/GEFont.h"
 #include "../../src/lle/GERasterizer.h"
 #include "../../src/lle/GETexture.h"
+#include "../../src/lle/ISMouse.h"
 #include "../../src/lle/UIBFull.h"
 #include "../../src/lle/UIButton.h"
 #include "../../src/lle/UIForm.h"
@@ -290,6 +292,112 @@ struct World {
     Surface mSurface;
     AForm mForm;
 };
+
+// --- the manager's constructor
+
+static GETexture *sLoaded;
+
+// instead of UIManager::LoadTexture
+static void __fastcall LoadTexture(UIManager *manager, int, const UString &name, GETexture *&texture)
+{
+    sTest->Put((const char *)name);
+    sTest->Put(manager->mTextureBitDepth);
+    sTest->Put(manager->mScreen);
+    texture = sLoaded;
+}
+// instead of GEBitmap's constructor, whose vertices would be the renderer's
+static GEBitmap *__fastcall MakeBitmap(GEBitmap *bitmap)
+{
+    memset(bitmap, 0, sizeof(*bitmap));
+    bitmap->mVertexArray = new Vertices;
+    bitmap->mTextureCount = 2;
+    bitmap->mTextures = new GETexture *[2];
+    bitmap->mTextures[0] = 0;
+    bitmap->mTextures[1] = 0;
+    return bitmap;
+}
+struct Mouse {
+    S32 GetEntity(U32 index, ISEntity *&entity)
+    {
+        sTest->Put(index);
+        entity = (ISEntity *)(index + 1000);
+        return 0;
+    }
+
+    void **mSlots;
+};
+
+DIFFTEST(MakeManager, "??0UIManager@@QAE@PAVGERasterizer@@PAVSESoundManager@@KKPAVUResourceFile@@K@Z")
+{
+    void (UIManager::*construct)(GERasterizer *, SESoundManager *, U32, U32, UResourceFile *, U32);
+    ISMouse **mouse;
+    ISEntity **buttons[3];
+    void *slots[kSlotCount];
+    Mouse ours;
+    World world(t);
+    U32 i;
+
+    t.Function(construct);
+    t.Find("gISMouse", mouse);
+    t.Find("UIManager::sLMouseButton", buttons[0]);
+    t.Find("UIManager::sRMouseButton", buttons[1]);
+    t.Find("UIManager::sMouseWheel", buttons[2]);
+    Replace(t, "UIManager::LoadTexture", (void *)LoadTexture);
+    Replace(t, "??0GEBitmap@@QAE@XZ", (void *)MakeBitmap);
+    for (i = 0; i < kSlotCount; i++)
+        slots[i] = Slot(&Mouse::GetEntity);     // the only one that is called
+    ours.mSlots = slots;
+    *mouse = (ISMouse *)&ours;
+    sLoaded = world.mTexture;
+    world.mTexture->mFrameTexture = world.mTexture;
+    world.mTexture->mFrameUVSize = 1.0f;
+
+    while (t.Case(200)) {
+        Memory<UIManager> manager;
+
+        memset(manager.mBytes, 0xcd, sizeof(manager.mBytes));
+        world.SetTextureSize(t.Random(1, 512), t.Random(1, 512));
+        for (i = 0; i < 3; i++)
+            *buttons[i] = (ISEntity *)t.Random(0, 1);
+        (manager->*construct)(world.mRasterizer, (SESoundManager *)t.Random(), t.Random(), t.Random(),
+                              (UResourceFile *)t.Random(), t.Random(0, 1));
+        for (i = 0; i < 3; i++)
+            t.Put((U32)*buttons[i]);
+        t.Put(manager->mCriticalSection != 0 && manager->mDrawCriticalSection != 0
+              && manager->mCriticalSection != manager->mDrawCriticalSection);
+        t.Put((U32)(manager->mFormEventCallbacks.size() + manager->mControlEventCallbacks.size()
+                    + manager->mFormStack.size() + manager->mForms.size() + manager->mVisibleForms.size()
+                    + manager->mTriggeredEvents.size() + manager->mCopiedVisibleForms.size() + manager->mFonts.size()));
+        t.Put((U32)manager->mMusicFileName.GetLength());
+        t.Put(manager->mRasterizer == world.mRasterizer);
+        t.Put((U32)manager->mSoundManager);
+        t.Put(manager->mControlsTexture == sLoaded);
+        for (GEBitmap **bitmap = &manager->mAlphaSortUpBitmap; bitmap <= &manager->mRadioDownOn; bitmap++) {
+            const Vertices *vertices = (const Vertices *)(*bitmap)->mVertexArray;
+            t.Put((*bitmap)->mTextures[manager->mScreen] == sLoaded);
+            t.Put((*bitmap)->mXScale);
+            t.Put((*bitmap)->mYScale);
+            for (i = 0; i < 4; i++) {
+                t.Put(vertices->mCoordinates[i].GetU());
+                t.Put(vertices->mCoordinates[i].GetV());
+                t.Put(vertices->mOpacities[i]);
+            }
+        }
+        t.Put((U32)manager->mStringTable);
+        t.Put((U32)manager->mCandidateWindow);
+        t.Put(manager->mMusicSample);
+        t.Put((U32)manager->mMusicInstance);
+        t.Put(manager->mMusicVolume);
+        t.Put(manager->mNumberOfSurfaces);
+        t.Put(manager->mScreen);
+        t.Put(manager->mTextureBitDepth);
+        t.Put(manager->mShowCandidateWindow);
+        t.Put(manager->mDrawCandidateWindow);
+        t.Put(manager->mStopMusic);
+        t.Put(manager->mStartMusic);
+        t.Put(manager->mForceUpdate);
+    }
+}
 
 // --- layouts
 
@@ -728,7 +836,15 @@ DIFFTEST(VisibleForms, "UIManager::AddToVisibleForms")
     while (t.Case(20000)) {
         U32 count = t.Random(1, kFormCount);
         stack.Make(count);
-        t.Put((world.mManager->*add)(stack.mForms[t.Random(0, count - 1)]));
+        U32 which = t.Random(0, count - 1);
+        // the top one isn't always visible. Now and then none is: for the top
+        // one it looks at what is before the first, for others it goes too far
+        std::vector<UIForm *> &visible = world.mManager->mVisibleForms;
+        if (visible.size() > 1 && t.OneIn(3))
+            visible.pop_back();
+        else if (which == count - 1 && t.OneIn(4))
+            visible.clear();
+        t.Put((world.mManager->*add)(stack.mForms[which]));
         stack.PutAll();
     }
 }

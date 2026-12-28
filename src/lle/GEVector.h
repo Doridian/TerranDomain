@@ -50,9 +50,7 @@ public:
     }
     float DotProduct(const GEVector &other) const { return mX * other.mX + mY * other.mY + mZ * other.mZ; }
 
-    // an equivalent, not a match: one push for sqrt's argument is scheduled two
-    // instructions later
-    float GetMagnitude() const { return UMFastMath::Sqrt(mX * mX + mY * mY + mZ * mZ); }
+    float GetMagnitude() const { return UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ)); }
     float GetMagnitudeSquared() const { float square = mX * mX + mY * mY + mZ * mZ; return square; }
     void Normalize();
 

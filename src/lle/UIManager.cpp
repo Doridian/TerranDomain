@@ -694,6 +694,7 @@ S32 UIManager::PopTo(UIForm *form)
 S32 UIManager::Push(UIForm *form)
 {
     mCriticalSection->Enter();
+    SPEND(8, mFormStack.size());
     mDrawCriticalSection->Enter();
     for (U32 i = 0; i < mFormStack.size(); i++) {
         if (mFormStack[i] == form) {

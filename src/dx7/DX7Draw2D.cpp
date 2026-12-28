@@ -84,7 +84,7 @@ S32 DX7Rasterizer::Draw(GELine *lines, U32 count, U32 screen)
     HRESULT error;
     D3DVERTEX_STD_COLOR *vertices;
     GETextureCoordinate coordinate;
-    U32 vertexCount = count * 2;
+    const U32 &vertexCount = count * 2;
     mDrawingAccess->Enter();
     Set2DMode(screen);
     GETexture *texture = lines->GetTexture(screen);

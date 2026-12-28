@@ -175,7 +175,7 @@ S32 UITextLabel::CopyData()
             if (mFitRectToText)
                 left -= kFitMargin * 0.5f;
         }
-        mCopiedText->SetLocation(GE2DPoint(left, mTextRectangle.GetHeight() * 0.5f + mTextRectangle.GetTop()
+        mCopiedText->SetLocation(GE2DPoint(left, (mTextRectangle.GetHeight()) * 0.5f + mTextRectangle.GetTop()
                                                      - mCopiedText->GetTextExtent().GetHeight() * 0.5f));
     } else {
         if (mIsScrollBarHidden) {

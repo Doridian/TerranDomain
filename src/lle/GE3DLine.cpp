@@ -10,10 +10,10 @@ bool GE3DLine::Intersects(const GE3DPoint &center, float radius, float &at) cons
     float a = mDirection.GetMagnitudeSquared();
     float b = 2.0f * (mDirection.GetX() * offset.GetX() + mDirection.GetY() * offset.GetY()
                       + mDirection.GetZ() * offset.GetZ());
-    float c = center.GetX() * center.GetX() + center.GetY() * center.GetY() + center.GetZ() * center.GetZ()
-        + mStart.GetX() * mStart.GetX() + mStart.GetY() * mStart.GetY() + mStart.GetZ() * mStart.GetZ()
+    float c = UM_SQUARE(center.GetX()) + UM_SQUARE(center.GetY()) + UM_SQUARE(center.GetZ())
+        + UM_SQUARE(mStart.GetX()) + UM_SQUARE(mStart.GetY()) + UM_SQUARE(mStart.GetZ())
         - 2.0f * (center.GetX() * mStart.GetX() + center.GetY() * mStart.GetY() + center.GetZ() * mStart.GetZ())
-        - radius * radius;
+        - UM_SQUARE(radius);
     float discriminant = b * b - 4.0f * a * c;
 
     if (discriminant < 0.0f)
@@ -111,7 +111,8 @@ bool GE3DLine::IntersectsIn2D(const GE3DLine &other, float &at, float &otherAt) 
         float scale = 1.0f / cross;
         result = true;
         at = (other.mDirection.GetX() * offset.GetY() - other.mDirection.GetY() * offset.GetX()) * scale;
-        otherAt = (offset.GetY() * mDirection.GetX() - mDirection.GetY() * offset.GetX()) * scale;
+        // the brackets decide which of the two is loaded first
+        otherAt = (offset.GetY() * (mDirection.GetX()) - mDirection.GetY() * offset.GetX()) * scale;
     } else
         result = false;
     return result;

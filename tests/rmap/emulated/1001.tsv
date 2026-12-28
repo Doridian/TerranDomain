@@ -1,0 +1,5 @@
+# What tools/emutest.py runs the `emulated` functions of config/rmap/equiv.tsv on. It writes these
+# files itself (--search SECONDS --keep).
+# Columns: address	seed	what isn't as the seed has it
+# mem:ADDRESS a number in memory, arg:N an argument, ret:N what the Nth call returns, out:N:OFFSET what
+# it leaves where it was given a place on the stack

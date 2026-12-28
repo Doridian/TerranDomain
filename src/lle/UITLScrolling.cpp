@@ -99,8 +99,8 @@ S32 UITLScrolling::DrawText()
     SPEND(5, mScrolledLines.size());
     mDrawCount--;
 
-    U32 y = mCopiedPixelStartingOffset;
     S32 result = keseOK;
+    U32 y = mCopiedPixelStartingOffset;
     for (U32 i = 0; i < mScrolledLineCount; i++) {
         mScrolledText->SetText(mScrolledLines[i]);
         mScrolledText->SetLocation(GE2DPoint(mScrolledRectangle.GetLeft(),

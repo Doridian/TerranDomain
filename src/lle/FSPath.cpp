@@ -1,6 +1,7 @@
 #include "FSPath.h"
 
 #include "ErrorSystem.h"
+#include "../common/Spend.h"
 
 FSPath::FSPath()
 {
@@ -167,8 +168,9 @@ S32 FSPath::ListFiles(const UString &pattern, std::set<UString> &files)
     UString path((U32)MAX_PATH);
     UString name((U32)MAX_PATH);
     FSFileSpec found;
-    S32 result = keseOK;
+    U32 result = keseOK;
     U32 i;
+    SPEND(2, mArchives.size());
     files.clear();
     for (i = 0; i < mArchives.size(); i++)
         result = mArchives[i].ListFiles(pattern, files, false);

@@ -228,8 +228,14 @@ DIFFTEST(RangesInsert, "U2DSparseArrayPointContainerListHeader::Insert")
     while (t.Case(10000)) {
         S32 height = t.OneIn(5) ? 1000 : t.Random(1, 40);
         MakeRanges(t, ranges, height, 0);
+        bool isMixed = t.OneIn(4);
         for (S32 i = t.Random(1, 60); i > 0; i--) {
             Point point(5, t.OneIn(200) ? t.Random() : t.Random(-3, height));
+            // a list that isn't in order: each comparison counts there
+            for (Node *node = ranges->GetFirst(); isMixed && node != 0; node = node->mNext) {
+                if (t.OneIn(4))
+                    node->mData = U2DSparseArrayPointContainerNode(t.Random(0, height), t.Random(0, height));
+            }
             (ranges->*insert)(point);
             PutRanges(t, *ranges);
             PutPoint(t, point);

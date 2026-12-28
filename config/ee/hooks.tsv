@@ -679,7 +679,7 @@
 00417a32	-	match	
 00417aa4	-	match	
 00417ac6	-	match	
-00417bb1	-	equiv	
+00417bb1	-	match	
 00417d6c	-	match	
 00417d79	-	match	
 00417e83	-	match	
@@ -8765,7 +8765,7 @@
 0059d4ec	UIListBox<EESEUITTData>::~UIListBox<EESEUITTData>	match	
 0059d580	UIListBox<EESEUITTData>::AppendLine	match	
 0059d5a6	UIListBox<EESEUITTData>::AppendStringArray	match	
-0059d5fb	UIListBox<EESEUITTData>::CopyData	equiv	
+0059d5fb	UIListBox<EESEUITTData>::CopyData	match	
 0059d86d	UIListBox<EESEUITTData>::DeleteAllEntries	match	
 0059d89e	UIListBox<EESEUITTData>::DeleteLine	match	
 0059d92c	-	match	
@@ -11957,7 +11957,7 @@
 00646a6c	UIListBox<EEUICWNRBLine>::~UIListBox<EEUICWNRBLine>	match	
 00646b00	UIListBox<EEUICWNRBLine>::AppendLine	match	
 00646b26	UIListBox<EEUICWNRBLine>::AppendStringArray	match	
-00646b7b	UIListBox<EEUICWNRBLine>::CopyData	equiv	
+00646b7b	UIListBox<EEUICWNRBLine>::CopyData	match	
 00646dd1	UIListBox<EEUICWNRBLine>::DeleteAllEntries	match	
 00646e02	UIListBox<EEUICWNRBLine>::DeleteLine	match	
 00646e90	UIListBox<EEUICWNGBLine>::DrawPolygons	equiv	
@@ -11999,10 +11999,10 @@
 00648a9d	UIListBox<EEUICWNSBStat>::~UIListBox<EEUICWNSBStat>	match	
 00648b31	UIListBox<EEUICWNSBStat>::AppendLine	match	
 00648b57	UIListBox<EEUICWNSBStat>::AppendStringArray	match	
-00648bac	UIListBox<EEUICWNSBStat>::CopyData	equiv	
+00648bac	UIListBox<EEUICWNSBStat>::CopyData	match	
 00648e02	UIListBox<EEUICWNSBStat>::DeleteAllEntries	match	
 00648e33	UIListBox<EEUICWNSBStat>::DeleteLine	match	
-00648ec1	UIListBox<EEUICWNGBLine>::SetLocation	equiv	
+00648ec1	UIListBox<EEUICWNGBLine>::SetLocation	match	
 00648ff6	UIListBox<EEUICWNSBStat>::GetNumLines	match	
 00649012	UIListBox<EEUICWNGBLine>::MouseMove	equiv	
 006490e8	UIListBox<EEUICWNGBLine>::TabbedTo	match	

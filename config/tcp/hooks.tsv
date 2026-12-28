@@ -16,7 +16,7 @@
 10001621	-	match	
 1000169a	NPIMConnect	match	
 100017ab	NPIMConnectForXfer	match	
-10001872	-	equiv	
+10001872	-	match	
 10001a41	NPIMDeactivate	match	
 10001ac1	NPIMGetClientAddress	match	
 10001b09	NPIMGetConfiguration	match	

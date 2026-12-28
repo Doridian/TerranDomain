@@ -170,16 +170,15 @@ S32 UIGraph::DrawGridText()
 {
     GERectangle rectangle;
     UWideString text;
-    float step;
-    float valueStep;
-    float value;
     float shown;
-    S32 result = keseOK;
+    const S32 &ok = keseOK;
+    S32 result = ok;
+    S32 unused = ok;            // it moves a register further down (docs/DECOMPILING.md)
     U32 i;
 
-    step = mCopiedGraphRectangle.GetWidth() / Ceil(mGridDivisionsX / mCopiedZoomScale);
-    valueStep = (mShownMaxX - mShownMinX) / (mGridDivisionsX / mCopiedZoomScale);
-    value = 0.0f;
+    float step = mCopiedGraphRectangle.GetWidth() / Ceil(mGridDivisionsX / mCopiedZoomScale);
+    float valueStep = (mShownMaxX - mShownMinX) / (mGridDivisionsX / mCopiedZoomScale);
+    float value = 0.0f;
     for (i = 0; (float)i <= Ceil(mGridDivisionsX / mCopiedZoomScale); i++) {
         shown = mShownMinX + value > mShownMaxX ? mShownMaxX : mShownMinX + value;
         value += valueStep;

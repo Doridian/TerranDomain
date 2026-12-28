@@ -166,8 +166,8 @@ void TMPoll::Start()
 TMTimer::TMTimer(U32 interval, U32 units, bool isRepeating)
 {
     mInterval = interval / (units != kTimeMilliseconds ? 1000 : 1);
-    mIsRepeating = isRepeating;
     mUnits = 0;
+    mIsRepeating = isRepeating;
     mIsRunning = false;
     mCallback = 0;
     mArgument = 0;

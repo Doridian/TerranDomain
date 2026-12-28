@@ -2,7 +2,6 @@
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv
 10002d9f	Draw(GEBitmap *, U32)	emulated	the same loads and stores of the texture coordinates, an argument pushed before them instead of among them
-10002fc5	Draw(GELine *, U32, U32)	emulated	the index and the array's start of an address in the other order, as in Draw(GEPoint)
 1000316c	Draw(GEPoint *, U32, U32)	emulated	other registers, the same instructions
 100033c0	Draw(GEText *, GESurface *)	emulated	the order of two loads for a sum, other registers and stack slots
 100035ff	Draw(GEText *, const GERectangle &, GESurface *)	emulated	a local is cleared one push later, other registers
@@ -15,7 +14,7 @@
 10006d19	Light	tested	which of the vectors' operators and constructors are inlined, and other registers; the same operations on the same fields, counted
 10007204	TransformToCamera	tested	other registers and stack slots, two assignments of a point called instead of inlined; the same operations on the same fields, counted
 1000badd	ShowScene	emulated	the order of independent loads around two calls
-1000c195	DX7Screen::DX7Screen	emulated	a register instead of the constant 0
+1000c195	DX7Screen::DX7Screen	tested	a register instead of the constant 0
 1000c34a	~DX7Screen	emulated	this compiler copies the iterators it passes to erase
 1000c6f1	CreateSurface	emulated	the blocks for the back buffer's kinds of memory at other places
 1000cb74	EnumVideoModeCallback	emulated	the loop's end is compared as a signed address in ours and an unsigned one in the original: the same below 2 GB

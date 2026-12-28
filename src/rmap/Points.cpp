@@ -189,14 +189,15 @@ void FUN_1000b1f0(PointList &points, const RandomMapRing &ring, float step)
     U32 outerSquared = RoundUnsigned(Square(ring.outer));
 
     FUN_1000af40(points, first, second);
-    away.SetX(first->GetX() - second->GetX());
-    away.SetY(first->GetY() - second->GetY());
+    // the brackets that mean nothing decide in which order the coordinates are loaded
+    away.SetX(((first->GetX() - second->GetX())));
+    away.SetY((first->GetY()) - second->GetY());
     away.Normalize();
 
     float x = away.GetX() * step;
     float y = away.GetY() * step;
     moved.SetX(first->GetX() + x);
-    moved.SetY(first->GetY() + y);
+    moved.SetY((first->GetY()) + y);
     if (moved.DistanceToSquared(ring.center) > (float)outerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());

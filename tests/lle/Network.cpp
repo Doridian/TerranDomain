@@ -3,6 +3,8 @@
 // have.
 #include "../difftest/Difftest.h"
 
+#include <float.h>
+
 #define private public
 #define protected public
 #include "../../src/lle/ErrorSystem.h"
@@ -21,9 +23,12 @@ static S32 sResult;             // and the plug-in's
 
 // --- the plug-in
 
-static S32 Publish(const UString &, const UWideString &, U32 protocol, TSEvent *, TSEvent *, TSEvent *, NEServer *,
-                   bool first, bool second, U32 last)
+static S32 Publish(const UString &service, const UWideString &name, U32 protocol, TSEvent *input, TSEvent *xferInput,
+                   TSEvent *xferAccept, NEServer *, bool first, bool second, U32 last)
 {
+    sTest->Put((const char *)service);
+    sTest->Put(name.GetLength());
+    sTest->Put(input != xferInput && input != xferAccept && xferInput != xferAccept);
     sTest->Put(protocol);
     sTest->Put(first);
     sTest->Put(second);
@@ -141,6 +146,14 @@ static void PutSlots(Test &t, const Map &map)
     }
 }
 
+// which of its pointers are there; the first field is the empty allocator
+template<class T>
+static void PutQueue(Test &t, const T &queue)
+{
+    for (U32 field = 1; field < sizeof(queue) / 4; field++)
+        t.Put(((const U32 *)&queue)[field] == 0);
+}
+
 static void PutManager(Test &t, NEMessageManager *manager)
 {
     t.Put(manager->mTimings.size());
@@ -161,6 +174,7 @@ static void PutManager(Test &t, NEMessageManager *manager)
          xfer != manager->mXfers.end(); ++xfer) {
         t.Put((U32)xfer->first);
         t.Put(xfer->second->size());
+        PutQueue(t, *xfer->second);
     }
     for (U32 i = 0; i < NEMessageManager::kSentMessages; i++) {
         NESentMessage &sent = manager->mSentMessages[i];
@@ -185,7 +199,9 @@ static void PutServer(Test &t, NESynchronousServer *server)
         t.Put(&player->second, sizeof(NECDIPlayer));
     t.Put(&server->mDebugInfo.mUnused0, 13 * sizeof(U32));
     t.Put(server->mIncomingPlayerInputs.size());
+    PutQueue(t, server->mIncomingPlayerInputs);
     t.Put(server->mSendToAllAndWaitQueue.size());
+    PutQueue(t, server->mSendToAllAndWaitQueue);
     PutSlots(t, server->mSendToSlots);
     t.Put(server->mChecksums.size());
     for (std::map<U32, std::multimap<U32, unsigned char> >::iterator at = server->mChecksums.begin();
@@ -420,22 +436,45 @@ static NESynchronousServer *sServer;
 static S32 sWaits;
 static HANDLE sExit;
 
+// which are set, and they stay so
+static void PutEvents(Test &t)
+{
+    TSEvent *events[] = { sServer->mChangeSendIntervalEvent, sServer->mSendThreadExitEvent,
+                          sServer->mSendThreadForceCTEvent, sServer->mSendThreadStartedEvent,
+                          sServer->mSendThreadFinishedEvent };
+    for (U32 i = 0; i < sizeof(events) / sizeof(events[0]); i++) {
+        bool isSet = WaitForSingleObject(*events[i], 0) == WAIT_OBJECT_0;
+        t.Put(isSet);
+        if (isSet)
+            SetEvent(*events[i]);
+    }
+}
 static DWORD Wait(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds)
 {
     Test &t = *sTest;
     t.Put(count);
     t.Put((U32)all);
     t.Put(milliseconds);
+    t.Put((U32)_controlfp(0, 0) & (_MCW_PC | _MCW_RC));
+    if (t.OneIn(4))
+        _controlfp(_PC_24, _MCW_PC);
+    if (t.OneIn(4))
+        _controlfp(_RC_UP, _MCW_RC);
+    PutEvents(t);
     gSystem.mTime += milliseconds == INFINITE || t.OneIn(3) ? t.Random(0, 3000) : milliseconds;
     if (sWaits-- == 0) {
         sExit = handles[1];
+        SetEvent(handles[1]);
         return WAIT_OBJECT_0 + 1;
     }
     switch (t.Random(0, 6)) {
     case 0:
         sServer->mSendInterval = t.OneIn(4) ? INFINITE : t.OneIn(4) ? t.Random(1, 60) : t.Random(1, 1000);
+        SetEvent(handles[0]);
         return WAIT_OBJECT_0;
     case 1:
+        SetEvent(handles[2]);
+        sServer->mMessageManager->mIsWaitingForAll = true;
         return WAIT_OBJECT_0 + 2;
     case 2:
         return WAIT_FAILED;
@@ -447,6 +486,7 @@ DIFFTEST(ServerSend, "NESynchronousServer::Send")
 {
     U32 (*send)(void *);
     t.Function(send);
+    U32 control = _controlfp(0, 0);
     while (t.Case(500)) {
         sServer = MakeServer(t);
         AddPlayers(t, sServer);
@@ -461,6 +501,8 @@ DIFFTEST(ServerSend, "NESynchronousServer::Send")
         t.Put(send(sServer));
         gSystem.mWait = 0;
         t.Put(sExit == (HANDLE)*sServer->mSendThreadExitEvent);
+        _controlfp(control, _MCW_PC | _MCW_RC);
+        PutEvents(t);
         PutServer(t, sServer);
         PutManager(t, sServer->mMessageManager);
     }

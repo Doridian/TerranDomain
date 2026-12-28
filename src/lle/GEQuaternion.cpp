@@ -81,7 +81,7 @@ void GEQuaternion::ConvertTo(GETransformation &transformation) const
 
 void GEQuaternion::Normalize()
 {
-    float scale = 1.0f / UMFastMath::Sqrt(mX * mX + mY * mY + mZ * mZ + mW * mW);
+    float scale = 1.0f / UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ) + UM_SQUARE(mW));
     mW *= scale;
     mX *= scale;
     mY *= scale;

@@ -229,7 +229,8 @@ void FUN_1001439b()
 void FUN_10014634(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &herd)
 {
     GE2DPoint tile;
-    U32 distance = RoundUnsigned((float)sqrt(herd.count) * 0.5f) + 1;
+    float count = herd.count;
+    U32 distance = RoundUnsigned((float)sqrt(count) * 0.5f) + 1;
 
     if (gNeutralOrder.empty())
         FUN_10015a2c(map);
@@ -372,8 +373,8 @@ void FUN_10014e36(RandomMap &map, PlacedPoints &placed, S32 type, const GE2DPoin
     U32 x = FloorUnsigned(point.GetX() - 2.0f);
     U32 y = FloorUnsigned(point.GetY() - 2.0f);
 
-    resource.position = point;
     resource.type = type;
+    resource.position = point;
     if (type == kResourceTree)
         resource.kind = map.availableForests[map.randomIntegers.Generate(0, map.availableForests.size() - 1)];
 #ifdef PORT
@@ -385,8 +386,7 @@ void FUN_10014e36(RandomMap &map, PlacedPoints &placed, S32 type, const GE2DPoin
     if (type != kResourceFish) {
         nearest = placed[area][0];
         for (U32 i = 0; i < placed[area].size(); i++) {
-            float distance = point.DistanceToSquared(placed[area][i]);
-            if (distance <= point.DistanceToSquared(nearest))
+            if (point.DistanceToSquared(placed[area][i]) <= point.DistanceToSquared(nearest))
                 nearest = placed[area][i];
         }
         FUN_100137d2(map.occupied, point, nearest, 0.75f);

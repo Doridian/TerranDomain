@@ -271,7 +271,8 @@ bool EEClumps::FindNextCenter()
     for (U32 i = 0; i < mMap->maxLoopCount; i++) {
         isFound = false;
         direction = mDirection;
-        turn.SetOrientationYPR((mRandom->Generate() * 6.2831855f - 3.1415927f) * mChaos, 0.0f, 0.0f);
+        // as many brackets as a macro for a random angle would leave: with fewer, one lea comes earlier
+        turn.SetOrientationYPR((((mRandom->Generate() * 6.2831855f - 3.1415927f))) * mChaos, 0.0f, 0.0f);
         turn.Apply(direction, step);
         S32 x = URound(mCenters[mCurrent].GetX() + step.GetX());
         S32 y = URound(mCenters[mCurrent].GetY() + step.GetY());

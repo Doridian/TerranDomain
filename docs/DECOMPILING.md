@@ -275,10 +275,10 @@ matches today or not.
 An equivalent in `config/<module>/equiv.tsv` is `read` (someone compared the
 two) or `tested`: `make difftest MOD=lle` ran both with the same inputs and they
 agreed. `differs`: they agree with 53 bits, but with the graphics thread's 24 the
-last bits of a float don't; `make difftest` fails if it's any worse. `emulated`: see
-"In an emulator" below. Of `lle`'s
-that is one, `GE3DLine::Intersects` with a sphere (`1002568d`), and the others are
-tested. Reading alone had passed two that weren't equivalent (below).
+last bits of a float don't; `make difftest` fails if it's any worse. No function is that
+now: the last one, `GE3DLine::Intersects` with a sphere, only needed brackets ("Brackets" below).
+`emulated`: see "In an emulator" below. Reading alone had passed two that weren't
+equivalent (below).
 
 The program (`tests/difftest/`, built by VC6) loads the player's
 `Low-Level Engine.dll` (for `ee` see below) and has our objects linked in, the very ones `make match`
@@ -337,11 +337,13 @@ code, one instruction at a time (a branch turned round or off by one, a
 constant, an offset, a sum for a difference), and runs the function's test on
 each. `V=1` lists the changes that got through: look at them after writing a
 test, as each is a case it doesn't have, or a change that makes no difference.
-In December 2026 the 43 tests noticed 1056 of 1153 changes, and half or more in
-each function. Those that got through and were looked at are mostly the equal
-case of a minimum, or code that never runs. The weakest is
-`ESCallerLog::Report` (6 of 12): it returns nothing, so only its use of the heap
-is compared.
+Every equivalent's test has to notice at least 80 % of them. Those that got through and were
+looked at are the equal case of a minimum, a loop that always has something to do, code that
+never runs, or a value that nobody uses: where they are more than a fifth, `equiv.tsv` says
+what they are. A test that compares too little is what this finds most: a copy of an object
+whose fields all have the same number, or a list of which only the size is looked at.
+
+For the map generator `tools/rmap_test.py --prove` does the same, with whole maps.
 It refuses a test that fails without a change: that one would notice everything.
 
 What the tests found in functions that had been judged right:
@@ -415,6 +417,10 @@ into the stack it was given. Compared are:
 - the calls, in their order: which function (a virtual one by its slot), `this`, the
   arguments as the callee's type has them (a `bool` is a byte);
 - all that is written outside the stack, at each call and at the end;
+- what is in an object of ours on the stack when a function gets a pointer to it, if the
+  function's type says which class, and at the end in `this`. Of other locals that a function
+  gets a pointer to, only as much is compared as is the same on both sides, since what is behind
+  them may be another local. `--prove` says where that is little;
 - the result, the FPU's stack, and whether it crashes.
 
 A local that nobody has written is one: the function that was given its place fills it in,
@@ -434,7 +440,8 @@ them so: of eight computer players' functions that random inputs hardly got into
 most of the branches in seconds.
 Whatever differs is printed with its input, and either ours is wrong or the tool has
 the world wrong: look at both functions there. `tools/emutest.py ADDRESS --search 30
---keep` changes our code as `PROVE=1` does for a test, and keeps in
+--keep` changes our code as `PROVE=1` does for a test, looks for other numbers for each change that
+no input notices, and keeps in
 `tests/ee/emulated/` the inputs it takes to notice all that any input noticed. Those
 are what `make emutest` runs, and the function is `emulated` in `equiv.tsv`.
 
@@ -599,8 +606,15 @@ constant that chooses as the patch does, and `equiv.tsv` says so.
 `sqrt` is `UMFastMath::Sqrt(float)` (`lle:1000194e`), inlined: the sum of
 squares goes in as a float argument, and only then to the CRT's `double`.
 Written like that, `DistanceTo` (`lle:10001bd4`, `10001d73`) and the length in
-`GETransformation::Normalize` (`lle:10046d43`) match. `GEVector::GetMagnitude`
-and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
+`GETransformation::Normalize` (`lle:10046d43`) match.
+
+**Brackets** that mean nothing change what VC6 makes of floats: in which order the terms
+of a sum are loaded and added, and where a `push` goes. The original has a macro for squares with
+its argument in brackets, as one writes them (`UM_SQUARE` in `src/lle/UMath.h`; the name is ours):
+`GEVector::GetMagnitude`, `GEQuaternion::Normalize` and `GE3DLine::Intersects` match with it and
+not with `x * x`. So where only the order in a sum or one `fstp` differs, try brackets
+around a factor, a getter's call or the whole value (`GETexture::Load`, `GE3DLine::IntersectsIn2D`).
+Of a result, `const float &first = a * b;` does the same as a copy of it (`GETransformation`).
 
 - **A call of `operator+` in `v[i]`** where ours is inline: the budget again. `SPEND(15, v.size());`
   before the loop (fifteen in `EECCHurricane::Slot38`; ten did nothing). `v.begin()[i]` calls `begin()` where `v[i]` calls `operator+`.
@@ -610,6 +624,11 @@ and `GEQuaternion::Normalize` differ by one `push`, scheduled elsewhere.
   then the text.
 - **Loops whose index is in another place each**: a variable for each loop, with names of their own, not one for all
   (`FUN_0066b631`, `EERandomMap::FUN_0066f59d`). An `operator[]` whose result nobody uses was a reference that nobody used.
+  The other way round, one `U32 y;` at the top for all of them, where they share a place (`GESurface::LoadTGA`).
+- **`const U32 &n = count * 2;`** keeps a register that `U32 n` gives away (`dx7:10002fc5`), and a count converted to
+  float in a local of its own orders the `fild` (`rmap:10014634`).
+- **An object's place on the stack** depends on the block it is declared in: `GE2DPoint topRight;` at the function's top
+  and assigned in the `if` (`UIListBox::SetLocation`), or a local only where it gets its value (`GESurface::LoadJPG2`).
 - **`mRows[25].field` is inline where a getter for it is not**: with the same code twice in a
   function (`EEPlayer::FUN_0055bcea`), the getter's extra level is what goes out of line.
 - **An import that isn't kept in a register** where it's called twice: it is inline in its class, and the budget
@@ -726,8 +745,6 @@ What the engine's geometry relies on, for a port that has to compute the same
   unless it's asked not to), and what `ee` does about it.
 - **Order.** The compiler reorders sums, so the order is that of the machine
   code, not of our source: a port's compiler may choose another.
-  `GE3DLine::Intersects` with a sphere (`lle:1002568d`) is the one function
-  where ours adds in another order than the original, too.
 - **`sqrt`** takes the sum from the register as a `double` and gives a
   `float` (the CRT's `fsqrt`, which is rounded correctly).
 - **Sines** are `UMCos(1.5707964f - x)`, with `UMCos` a table of the engine's

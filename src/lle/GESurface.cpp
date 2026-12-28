@@ -244,6 +244,7 @@ S32 GESurface::LoadJPG(FSFileSpec &file)
 
 S32 GESurface::LoadJPG2(FSFileSpec &file)
 {
+    U32 i;
     U32 *pixel32 = NULL;
     U16 *pixel16 = NULL;
     U32 format = GetPixelFormat();
@@ -254,36 +255,32 @@ S32 GESurface::LoadJPG2(FSFileSpec &file)
     unsigned char green;
     unsigned char blue;
     unsigned char alpha;
-    S32 result;
 
     if (wasOpen) {
         if (file.GetPosition(position) == keseOK)
             file.Close();
     }
-    result = file.FOpen("rb");
+    S32 result = file.FOpen("rb");
     if (result == keseOK) {
         FILE *stream = file;
 
         if (stream != NULL) {
             jpeg_decompress_struct info;
             jpeg_error_mgr errors;
-            S32 alphaPosition;
 
             fseek(stream, position, SEEK_SET);
-            alphaPosition = _getw(stream);
+            S32 alphaPosition = _getw(stream);
             end = _getw(stream);
             info.err = jpeg_std_error(&errors);
             jpeg_create_decompress(&info);
             if (Lock() == keseOK) {
-                U32 rowSize;
-                JSAMPARRAY row;
                 U32 skipped;
 
                 jpeg_stdio_src(&info, stream);
                 jpeg_read_header(&info, TRUE);
                 jpeg_start_decompress(&info);
-                rowSize = info.output_width * info.output_components;
-                row = (*info.mem->alloc_sarray)((j_common_ptr)&info, JPOOL_IMAGE, rowSize, 1);
+                U32 rowSize = info.output_width * info.output_components;
+                JSAMPARRAY row = (*info.mem->alloc_sarray)((j_common_ptr)&info, JPOOL_IMAGE, rowSize, 1);
                 if (GetPixelDepth() == 32) {
                     skipped = (GetBytesPerRow() - GetWidth() * 4) / 4;
                     pixel32 = (U32 *)GetMemoryAddress();
@@ -294,7 +291,7 @@ S32 GESurface::LoadJPG2(FSFileSpec &file)
                 while (info.output_scanline < info.output_height) {
                     if (jpeg_read_scanlines(&info, row, 1) < 1)
                         break;
-                    for (U32 i = 0; i < rowSize; i += 3) {
+                    for (i = 0; i < rowSize; i += 3) {
                         red = row[0][i];
                         green = row[0][i + 1];
                         blue = row[0][i + 2];
@@ -331,7 +328,7 @@ S32 GESurface::LoadJPG2(FSFileSpec &file)
                 while (info.output_scanline < info.output_height) {
                     if (jpeg_read_scanlines(&info, row, 1) < 1)
                         break;
-                    for (U32 i = 0; i < rowSize; i += 3) {
+                    for (i = 0; i < rowSize; i += 3) {
                         alpha = row[0][i];
 
                         if (GetPixelDepth() == 32) {
@@ -644,6 +641,7 @@ S32 GESurface::GetTGAFileAttributes(FSFileSpec &file, U32 &width, U32 &height, U
 
 S32 GESurface::LoadTGA(FSFileSpec &file)
 {
+    U32 y;
     U32 format = GetPixelFormat();
     bool ignoresAlpha = GetSurfaceDescription().mIgnoresAlpha;
     bool wasOpen = file.GetIsOpen();
@@ -696,7 +694,7 @@ S32 GESurface::LoadTGA(FSFileSpec &file)
                             stride = (stride - GetWidth() * 4) / 4;
                             U32 *pixel = (U32 *)GetMemoryAddress();
                             if (pixelSize == 4) {
-                                for (U32 y = 0; y < header.mHeight; y++) {
+                                for (y = 0; y < header.mHeight; y++) {
                                     for (U32 x = 0; x < header.mWidth; x++) {
                                         blue = from[0];
                                         green = from[1];
@@ -718,7 +716,7 @@ S32 GESurface::LoadTGA(FSFileSpec &file)
                                         from -= rowSize * 2;
                                 }
                             } else {
-                                for (U32 y = 0; y < header.mHeight; y++) {
+                                for (y = 0; y < header.mHeight; y++) {
                                     for (U32 x = 0; x < header.mWidth; x++) {
                                         blue = from[0];
                                         green = from[1];
@@ -741,7 +739,7 @@ S32 GESurface::LoadTGA(FSFileSpec &file)
                             stride = (GetBytesPerRow() - GetWidth() * 2) / 2;
                             U16 *pixel = (U16 *)GetMemoryAddress();
                             if (pixelSize == 4) {
-                                for (U32 y = 0; y < header.mHeight; y++) {
+                                for (y = 0; y < header.mHeight; y++) {
                                     for (U32 x = 0; x < header.mWidth; x++) {
                                         blue = from[0];
                                         green = from[1];
@@ -763,7 +761,7 @@ S32 GESurface::LoadTGA(FSFileSpec &file)
                                         from -= rowSize * 2;
                                 }
                             } else {
-                                for (U32 y = 0; y < header.mHeight; y++) {
+                                for (y = 0; y < header.mHeight; y++) {
                                     for (U32 x = 0; x < header.mWidth; x++) {
                                         blue = from[0];
                                         green = from[1];

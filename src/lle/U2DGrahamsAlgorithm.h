@@ -123,6 +123,7 @@ template <class T>
 void U2DGrahamsAlgorithm<T>::Scan(std::vector<U2DPoint<T> > &hull)
 {
     std::vector<IndexedPoint> stack;
+    SPEND(1, mPoints.size());
     if (mPoints.size() >= 2) {
         stack.push_back(mPoints[0]);
         stack.push_back(mPoints[1]);

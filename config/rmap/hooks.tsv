@@ -15,7 +15,7 @@
 10002438	-	equiv	
 1000263c	-	equiv	
 10002bc6	-	match	
-10002c87	-	equiv	
+10002c87	-	match	
 10002eca	-	equiv	
 1000311a	-	match	
 10003130	-	equiv	
@@ -192,7 +192,7 @@
 10007ad5	-	match	
 10007b0d	-	match	
 10007b42	-	match	
-10007b74	-	equiv	
+10007b74	-	match	
 10007e4a	-	equiv	
 10008084	-	match	
 10008104	-	equiv	
@@ -266,7 +266,7 @@
 1000afa8	-	match	
 1000b045	-	match	
 1000b0fc	-	match	
-1000b1f0	-	equiv	
+1000b1f0	-	match	
 1000b419	-	equiv	
 1000b94e	-	match	
 1000ba58	-	match	
@@ -423,13 +423,13 @@
 10014307	-	match	
 1001439b	-	match	
 100143ad	-	equiv	
-10014634	-	equiv	
+10014634	-	match	
 100147a7	-	match	
 10014934	-	match	
 10014aad	-	match	
 10014b19	-	equiv	
 10014e1a	-	match	
-10014e36	-	equiv	
+10014e36	-	match	
 1001506d	-	equiv	
 100151f9	-	match	
 10015299	-	match	

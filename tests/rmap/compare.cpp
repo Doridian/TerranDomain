@@ -393,7 +393,9 @@ int main(int argc, char **argv)
     U32 seeds = argc > 1 ? atoi(argv[1]) : 50;
     U32 first = argc > 2 ? atoi(argv[2]) : 1;
     HMODULE original = LoadLibrary("Default.dll");
-    HMODULE ours = LoadLibrary("ours.dll");
+    // rmap_test.py --prove: a changed one, which the first difference is enough for
+    const char *name = argc > 4 ? argv[4] : "ours.dll";
+    HMODULE ours = LoadLibrary(name);
     U32 wrong = 0;
     U32 land = 0;
     U32 resources = 0;
@@ -404,14 +406,14 @@ int main(int argc, char **argv)
         _controlfp(_PC_24, _MCW_PC);    // as Direct3D sets it
     setvbuf(stdout, 0, _IONBF, 0);
     if (original == 0 || ours == 0) {
-        printf("%s doesn't load: %lu\n", original == 0 ? "Default.dll" : "ours.dll", GetLastError());
+        printf("%s doesn't load: %lu\n", original == 0 ? "Default.dll" : name, GetLastError());
         return 2;
     }
     ReadScript readOriginal = (ReadScript)GetProcAddress(original, "EERMPIMSetRandomMapValues");
     ReadScript readOurs = (ReadScript)GetProcAddress(ours, "EERMPIMSetRandomMapValues");
     std::vector<UString> scripts = GetScripts();
     // each seed: a made-up map, one of the game's scripts, our script
-    for (U32 map = 0; map < seeds * 3; map++) {
+    for (U32 map = 0; map < seeds * 3 && (argc <= 4 || wrong == 0); map++) {
         U32 seed = first + map / 3;
         bool isOurs = map % 3 == 2;
         bool isScript = map % 3 != 0;

@@ -114,7 +114,7 @@
 10002c05	DX7PolygonArray::SetVertexIndices	match	
 10002c39	DX7PolygonArray::SizeOf	match	
 10002d9f	DX7Rasterizer::Draw	equiv	
-10002fc5	DX7Rasterizer::Draw	equiv	
+10002fc5	DX7Rasterizer::Draw	match	
 1000316c	DX7Rasterizer::Draw	equiv	
 100032cd	DX7Rasterizer::Draw	match	
 100033c0	DX7Rasterizer::Draw	equiv	

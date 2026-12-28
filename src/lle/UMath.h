@@ -36,6 +36,10 @@ public:
 
 inline float UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
 
+// A macro in the original as well: the brackets around a getter's call decide the order in which a sum of such
+// squares is added (GE3DLine::Intersects with a sphere)
+#define UM_SQUARE(value) ((value) * (value))
+
 inline float UMAbs(float value) { return value < 0.0f ? -value : value; }
 inline S32 UMAbs(S32 value) { return value >= 0 ? value : -value; }
 

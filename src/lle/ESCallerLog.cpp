@@ -1,4 +1,5 @@
 #include "ESCallerLog.h"
+#include "../common/Spend.h"
 
 ESCallerLog::ESCallerLog(const UString &name, bool reportsByItself, U32 interval)
 {
@@ -36,6 +37,7 @@ void ESCallerLog::Report()
     std::map<U32, UString>::iterator line;
     float calls = 0.0f;
 
+    SPEND(3, mCallers.size());
     for (caller = mCallers.begin(); caller != mCallers.end(); ++caller) {
         byCalls[caller->second] = caller->first;
         calls += caller->second;

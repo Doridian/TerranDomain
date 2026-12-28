@@ -422,8 +422,9 @@ S32 UString::Save(FSFile &file) const
 
 bool UString::Tokenize(const UString &separators, std::vector<UString> &tokens) const
 {
+    const U32 &none = 0;
     U32 notFound = separators.mLength;
-    U32 first = 0;
+    U32 first = none;
     bool between = true;
     tokens.clear();
     char character[2];

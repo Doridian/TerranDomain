@@ -1182,9 +1182,9 @@ void GETerrainMesh::SetGlobalWaterState(U32 textureSet, U32 colorSet, U32 frameT
     GETMMaterial material;
     mGlobalWaterSetID = textureSet;
     mWaterColorSetID = colorSet;
-    mWaterFrameTime = frameTime;
     mInverseWaterDepth = 1.0f / depth;
-    GETextureSet *textures = mTextureSets[textureSet];
+    mWaterFrameTime = frameTime;
+    GETextureSet *textures = mTextureSets.begin()[textureSet];
     U32 width = textures->GetNumTexturesInWidth();
     U32 height = textures->GetNumTexturesInHeight();
     mWaterMaterials.clear();

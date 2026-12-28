@@ -255,7 +255,10 @@ S32 NESynchronousClient::ProcessUserInputMessage(NEMessage *message, unsigned ch
     } else {
         isThrottled = true;
     }
-    if (!isThrottled) {
+    if (isThrottled) {
+        message->GetMessageLabel();
+        message->Dereference();
+    } else {
         message->SetForSpecificSlot(slot);
         if ((!IsMigrating() || message->GetType() == kNEMClientReconnectionRequest)
             && (!mIsGamePaused || !mIsMultiplayerSession || message->GetCanSendWhilePaused() == true
@@ -276,9 +279,6 @@ S32 NESynchronousClient::ProcessUserInputMessage(NEMessage *message, unsigned ch
         } else {
             message->Dereference();
         }
-    } else {
-        message->GetMessageLabel();
-        message->Dereference();
     }
     return result;
 }

@@ -294,8 +294,8 @@ static U32 FindAddressIndex(U32 adapter)
     if (adapter == 0)
         return 0;
 
-    info = (IP_ADAPTER_INFO *)new char[ADAPTERS_SIZE];
     size = ADAPTERS_SIZE;
+    info = (IP_ADAPTER_INFO *)new char[ADAPTERS_SIZE];
     if (GetAdaptersInfo(info, &size) == 0) {
         for (number = 1; info != NULL && number < adapter; number++)
             info = info->Next;
@@ -335,16 +335,16 @@ static U32 FindAddressIndex(U32 adapter)
 static S32 FindGame(const UString &address, const UString &service, const UWideString &name, U32 protocol,
                     SOCKET &made, sockaddr_in &where)
 {
-    S32 result;
     sDetectedGamesLock->Enter();
-    result = kErrorNative;
     SOCKET handle = socket(AF_INET, protocol == kProtocolStream ? SOCK_STREAM : SOCK_DGRAM, 0);
+    S32 result = kErrorNative;
     if (handle != INVALID_SOCKET) {
         if (sDetectedGames.size() > 0) {
             S32 found = -1;
             for (U32 i = 0; i < sDetectedGames.size(); i++) {
-                if (address == sDetectedGames[i].mAddress && service == sDetectedGames[i].mService &&
-                    name == sDetectedGames[i].mName) {
+                if (address == (sDetectedGames.begin() + i)->mAddress &&
+                    service == (sDetectedGames.begin() + i)->mService &&
+                    name == (sDetectedGames.begin() + i)->mName) {
                     found = i;
                     break;
                 }
@@ -918,8 +918,8 @@ EXPORT S32 NPIMReceiveFrom(NEServer *server, U32 size, unsigned char *data, U32 
                             client = new sockaddr_in;
                             memcpy(client, &address, sizeof(address));
                             to->mClients.push_back(client);
-                            slot = to->mClients.size() - 1;
                             received = count;
+                            slot = to->mClients.size() - 1;
                             to->mXferConnections.push_back(NULL);
                             result = keseOK;
                         }

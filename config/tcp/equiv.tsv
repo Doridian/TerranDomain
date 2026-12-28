@@ -1,7 +1,6 @@
 # Functions of src/tcp/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv
-10001872	FindGame	emulated	the original has the elements' addresses inline, ours calls the iterator's operator+: without DINKUM_MADE_IN_PLACE, which the others of this file need, only one push stands elsewhere
 10001bee	FindAddressIndex	emulated	the adapter's pointer stays in memory in the original and is in a register here; the same calls and conditions
 10001e73	NPIMGetStatus	emulated	the original keeps the port it never uses, and its seed and size in registers before the table is made; ours drops the port and uses constants
 10002372	NPIMReceive	emulated	the block that sets the error for a closed connection is at another place

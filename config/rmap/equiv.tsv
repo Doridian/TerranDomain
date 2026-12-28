@@ -1,41 +1,39 @@
 # Functions of src/rmap/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read (judged by reading both), or tested (tools/rmap_test.py runs whole steps of the
-# original and of ours, and the maps agree; the function is run by it, not every branch)
-1000115e	FUN_1000115e	tested	which of the vector's functions are calls and which inline differs (8799's inliner); compared by tools/rmap_test.py
-1000149a	FUN_1000149a	tested	as in 1000115e
-10001b86	FUN_10001b86	tested	as in 1000115e
+# original and of ours, and the maps agree; the function is run by it, not every branch: --prove changes ours and
+# says how many of the changes the maps notice, 80 % or more unless the row has a number; the others need a map without any
+# area, land or player, are the freeing of memory, or change values that nobody uses), or emulated
+# (make emutest)
+1000115e	FUN_1000115e	tested	which of the vector's functions are calls and which inline differs (8799's inliner); compared by tools/rmap_test.py. The maps notice 61 of 78 changes
+1000149a	FUN_1000149a	tested	as in 1000115e. The maps notice 154 of 202 changes
+10001b86	FUN_10001b86	tested	as in 1000115e. The maps notice 100 of 134 changes
 10002173	FUN_10002173	tested	as in 1000115e
 10002438	FUN_10002438	tested	as in 1000115e
 1000263c	FUN_1000263c	tested	as in 1000115e
-10002c87	FUN_10002c87	tested	one operator[] is a call in ours, inline in the original
 10002eca	FUN_10002eca	tested	as in 1000115e
 10003130	FUN_10003130	tested	as in 1000115e
-100034e8	FUN_100034e8	tested	as in 1000115e
-10003ae0	FUN_10003ae0	tested	as in 1000115e
+100034e8	FUN_100034e8	tested	as in 1000115e. The maps notice 74 of 96 changes
+10003ae0	FUN_10003ae0	tested	as in 1000115e. The maps notice 64 of 83 changes
 100073a5	EEClumps::FUN_100073a5	tested	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers
-10007b74	EEClumps::FindNextCenter	tested	one lea is scheduled two instructions earlier
-10007e4a	EEClumps::FUN_10007e4a	tested	two pairs of independent loads and stores are in the other order
+10007e4a	EEClumps::FUN_10007e4a	emulated	two pairs of independent loads and stores are in the other order; tools/rmap_test.py runs it, too
 10008104	EEClumps::FUN_10008104	tested	x - 1 is computed for each use, the original keeps it in x's register
 10008bb2	EEIslandClumps::FUN_10008bb2	tested	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers
-1000a38a	FUN_1000a38a	tested	the original has the tile's filter written out four times, ours is one function called four times
-1000b1f0	FUN_1000b1f0	tested	the terms of two sums are loaded in the other order
-1000b419	FUN_1000b419	tested	the terms of sums are loaded in the other order, and the search through the fixed points ends with other jumps
-1000baed	FUN_1000baed	tested	errors are printed by a function of ours, in our words; with the printf written out only the words differ
+1000a38a	FUN_1000a38a	emulated	the original has the tile's filter written out four times, ours is one function called four times; tools/rmap_test.py runs it, too
+1000b419	FUN_1000b419	emulated	the terms of sums are loaded in the other order, and the search through the fixed points ends with other jumps; tools/rmap_test.py runs it, too
+1000baed	FUN_1000baed	emulated	errors are printed by a function of ours, in our words; with the printf written out only the words differ; tools/rmap_test.py runs it, too. The emulator notices 11 of 14 changes, the maps two of the other three (where the text is read from)
 1000bbce	FUN_1000bbce	tested	as in 1000115e, and the messages' printf is one that several places jump to in the original
-1000c268	FUN_1000c268	tested	as in 1000115e; the start units' and walls' sides are compared in other registers
+1000c268	FUN_1000c268	tested	as in 1000115e; the start units' and walls' sides are compared in other registers. The maps notice 105 of 135 changes
 1000dfb6	FUN_1000dfb6	tested	as in 1000115e; the units' placement, written out four times in the original, is one function here, and a string that the original makes and never uses isn't made
-1000fb67	FUN_1000fb67	tested	as in 1000bbce
+1000fb67	FUN_1000fb67	emulated	as in 1000bbce; tools/rmap_test.py runs it, too
 1000fece	FUN_1000fece	tested	errors are printed by a function of ours, in our words; with the printf written out only the words differ
 100137d2	FUN_100137d2	tested	which of the vector iterator's operator+ are calls and which inline differs (8799's inliner), and with it the stack and registers
-10013c13	FUN_10013c13	tested	as in 1000115e
+10013c13	FUN_10013c13	tested	as in 1000115e. The maps notice 39 of 57 changes: most of the others are where its window is cut off at the map's edge, and in the size of its list
 10013db2	FUN_10013db2	tested	as in 1000115e
 100140e6	FUN_100140e6	tested	as in 1000115e
 100143ad	FUN_100143ad	tested	as in 1000115e
-10014634	FUN_10014634	tested	the base and the index of two addresses are swapped (areas[area])
 10014b19	FUN_10014b19	tested	as in 1000115e
-10014e36	FUN_10014e36	tested	as in 1000115e
 1001506d	FUN_1001506d	tested	as in 1000115e
 1001533d	FUN_1001533d	tested	as in 1000115e
 1001568e	FUN_1001568e	tested	as in 1000115e
-10015a2c	FUN_10015a2c	tested	as in 1000115e
+10015a2c	FUN_10015a2c	tested	as in 1000115e. The maps notice 77 of 97 changes

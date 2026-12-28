@@ -86,7 +86,7 @@
 100019ad	GEVector::Add	match	
 100019d0	GEVector::CrossProduct	match	
 10001a09	GEVector::DotProduct	match	
-10001a24	GEVector::GetMagnitude	equiv	
+10001a24	GEVector::GetMagnitude	match	
 10001a4f	GEVector::GetMagnitudeSquared	match	
 10001a6e	GE2DPoint::GetX	match	
 10001a71	GEVector::Normalize	match	
@@ -1680,7 +1680,7 @@
 10014483	UIListBox<UWideString>::ChangeSelectionIndex	match	
 10014539	UIListBox<UWideString>::ChangeWidth	match	
 10014577	UIListBox<UWideString>::ClearSelection	match	
-1001457f	UIListBox<UWideString>::CopyData	equiv	
+1001457f	UIListBox<UWideString>::CopyData	match	
 100147d2	UIListBox<UWideString>::DeleteAllEntries	match	
 10014803	UIListBox<UWideString>::DeleteLine	match	
 10014891	UIListBox<UWideString>::DrawPolygons	equiv	
@@ -1698,7 +1698,7 @@
 10014bf9	UIListBox<UWideString>::ReplaceLine	match	
 10014c22	UIListBox<UWideString>::SetAutoSelect	match	
 10014c2f	UIListBox<UWideString>::SetFocusedRectColor	match	
-10014c4c	UIListBox<UWideString>::SetLocation	equiv	
+10014c4c	UIListBox<UWideString>::SetLocation	match	
 10014d7e	UIListBox<UWideString>::SetScrollBarBgOpacity	match	
 10014da6	UIListBox<UWideString>::SetScrollBarBgColor	match	
 10014dd9	UIListBox<UWideString>::Sort	match	
@@ -1981,7 +1981,7 @@
 1001c098	ESInitialize	match	
 1001c0e3	ESQuietVerify	match	
 1001c10c	ESRecordNativeError	match	
-1001c11a	-	equiv	
+1001c11a	-	match	
 1001c3c0	-	match	
 1001c43e	ESVerify	match	
 1001c483	-	match	
@@ -1990,7 +1990,7 @@
 1001c4e9	ESCallerLog::ESCallerLog	match	
 1001c53c	ESCallerLog::~ESCallerLog	match	
 1001c557	ESCallerLog::RecordCaller	match	
-1001c5c1	ESCallerLog::Report	equiv	
+1001c5c1	ESCallerLog::Report	match	
 1001c657	-	match	
 1001c690	-	match	
 1001c6d3	-	match	
@@ -2283,7 +2283,7 @@
 10023ea2	FSPath::GetDirectory	match	
 10023edb	FSPath::GetFileArchiveStatus	match	
 10023f82	FSPath::GetFileArchiveStatus	match	
-10023fba	FSPath::ListFiles	equiv	
+10023fba	FSPath::ListFiles	match	
 100241ae	FSPath::RemoveArchive	match	
 10024217	FSPath::RemoveDirectoryA	match	
 1002426e	-	match	
@@ -2343,9 +2343,9 @@
 100255f6	-	match	
 10025631	-	match	
 1002567b	-	match	
-1002568d	GE3DLine::Intersects	equiv	
+1002568d	GE3DLine::Intersects	match	
 10025815	GE3DLine::Intersects	match	
-10025a93	GE3DLine::IntersectsIn2D	equiv	
+10025a93	GE3DLine::IntersectsIn2D	match	
 10025b07	GE3DLine::Intersects	match	
 10025b76	GE3DLine::SolveForX	match	
 10025b9f	GE3DLine::SolveForX	match	
@@ -2638,7 +2638,7 @@
 10034bf1	GEPolygonArray::~GEPolygonArray	match	
 10034bf8	GEQuaternion::ConvertFrom	match	
 10034d96	GEQuaternion::ConvertTo	match	
-10034ea9	GEQuaternion::Normalize	equiv	
+10034ea9	GEQuaternion::Normalize	match	
 10034f05	GEQuaternion::Slerp	match	
 100350c6	GERasterizer::GERasterizer	match	
 1003520f	GERasterizer::~GERasterizer	match	
@@ -2701,11 +2701,11 @@
 10036d3d	GESurface::GetJPGFileAttributes	match	
 10036df6	GESurface::GetJPG2FileAttributes	match	
 10036e18	GESurface::LoadJPG	match	
-100370db	GESurface::LoadJPG2	equiv	
+100370db	GESurface::LoadJPG2	match	
 100375ad	GESurface::SaveAsJPG	match	
 100378d9	GESurface::SaveAsJPG2	equiv	
 10037edf	GESurface::GetTGAFileAttributes	match	
-10037f54	GESurface::LoadTGA	equiv	
+10037f54	GESurface::LoadTGA	match	
 10038395	GESurface::SaveAsTGA	match	
 1003862b	GESurface::GetImageFileAttributes	match	
 10038694	GESurface::Load	match	
@@ -2749,7 +2749,7 @@
 1003c3c2	GETerrainMesh::SetColorSet	match	
 1003c45a	GETerrainMesh::SetWaterColorSet	match	
 1003c4f0	GETerrainMesh::SetColorTable	match	
-1003c5a0	GETerrainMesh::SetGlobalWaterState	equiv	
+1003c5a0	GETerrainMesh::SetGlobalWaterState	match	
 1003c71d	GETerrainMesh::DoesLineIntersectTile	equiv	
 1003c9f2	GETerrainMesh::UpdateFogOfWar	match	
 1003cca1	GETerrainMesh::UpdateWaterAnimation	match	
@@ -2854,7 +2854,7 @@
 1004286d	-	match	
 10042881	-	match	
 100428f3	-	match	
-100429de	-	equiv	
+100429de	-	match	
 10042b99	-	match	
 10042ba6	-	match	
 10042cb0	-	match	
@@ -2933,7 +2933,7 @@
 10044903	GETexture::~GETexture	match	
 1004496b	GETexture::Dereference	match	
 1004499a	GETexture::GetAllocatedSize	match	
-100449b3	GETexture::Load	equiv	
+100449b3	GETexture::Load	match	
 10045110	GETexture::Lock	match	
 10045145	GETexture::Recreate	match	
 10045190	GETexture::Save	match	
@@ -2995,8 +2995,8 @@
 10046eb9	GETransformation::Save	match	
 10046efa	GETransformation::SetOrientationPRY	match	
 10046ff3	GETransformation::SetOrientationPYR	match	
-100470ec	GETransformation::SetOrientationRPY	equiv	
-100471de	GETransformation::SetOrientationRYP	equiv	
+100470ec	GETransformation::SetOrientationRPY	match	
+100471de	GETransformation::SetOrientationRYP	match	
 100472d3	GETransformation::SetOrientationYPR	match	
 100473c7	GETransformation::SetOrientationYRP	match	
 100474b9	GETransformation::SetScale	match	
@@ -3294,7 +3294,7 @@
 100526f0	NESynchronousClient::Main	match	
 100528df	NESynchronousClient::ProcessGuaranteedLocalUserInput	match	
 100528f1	NESynchronousClient::ProcessLocalUserInput	match	
-10052903	NESynchronousClient::ProcessUserInputMessage	equiv	
+10052903	NESynchronousClient::ProcessUserInputMessage	match	
 10052a16	NESynchronousClient::ProcessCommunicationsTickMessage	match	
 10052b68	NESynchronousClient::ProcessMessage	match	
 10052d3f	NESynchronousClient::Receive	match	
@@ -3603,7 +3603,7 @@
 1005e9a3	TMPoll::Poll	match	
 1005ea6f	TMPoll::Resume	match	
 1005eabb	TMPoll::Start	match	
-1005eaec	TMTimer::TMTimer	equiv	
+1005eaec	TMTimer::TMTimer	match	
 1005eb2d	TMTimer::~TMTimer	match	
 1005eb32	TMTimer::SetCallback	match	
 1005eb4e	TMTimer::SetEvent	match	
@@ -3972,15 +3972,15 @@
 1006b551	UIEditBox::CopyData	equiv	
 1006bbad	UIEditBox::Cut	match	
 1006bbc7	UIEditBox::DecrementCaretPos	match	
-1006bc35	UIEditBox::DeleteChar	equiv	
-1006bc88	UIEditBox::DeleteLine	equiv	
+1006bc35	UIEditBox::DeleteChar	match	
+1006bc88	UIEditBox::DeleteLine	match	
 1006bd72	UIEditBox::DeleteSelectedText	match	
 1006bdf0	UIEditBox::DeleteText	equiv	
 1006c15c	UIEditBox::DeleteText	match	
 1006c1fc	UIEditBox::DrawPolygons	match	
 1006c5ae	UIEditBox::DrawTextA	match	
 1006c7ee	UIEditBox::GetLocationFromIndex	match	
-1006c98a	UIEditBox::GetSelectedText	equiv	
+1006c98a	UIEditBox::GetSelectedText	match	
 1006c9fb	UIEditBox::GetSelectedTextRectangle	match	
 1006cb19	-	match	
 1006cb3f	UIEditBox::GetText	match	
@@ -3993,9 +3993,9 @@
 1006d157	UIEditBox::OpenIMECompositionString	match	
 1006d19d	UIEditBox::ProcessDownKey	match	
 1006d1e2	UIEditBox::ProcessEndKey	match	
-1006d246	UIEditBox::ProcessEnterKey	equiv	
+1006d246	UIEditBox::ProcessEnterKey	match	
 1006d3c4	UIEditBox::ProcessHomeKey	match	
-1006d3e7	UIEditBox::ProcessControlInput	equiv	
+1006d3e7	UIEditBox::ProcessControlInput	match	
 1006d5f8	UIEditBox::ProcessInput	match	
 1006d7d2	UIEditBox::ProcessShiftInput	match	
 1006da9d	UIEditBox::ProcessUpKey	match	
@@ -4172,7 +4172,7 @@
 10074120	UIGraph::CopyData	match	
 100745c6	UIGraph::DrawXAxisText	match	
 10074608	UIGraph::DrawYAxisText	match	
-1007464a	UIGraph::DrawGridText	equiv	
+1007464a	UIGraph::DrawGridText	match	
 100749b8	UIGraph::DrawTitleText	match	
 100749fa	UIGraph::DrawPolygons	equiv	
 10074c62	UIGraph::DrawTextA	match	
@@ -4247,7 +4247,7 @@
 1007875b	UIManager::OpenIMECompositionString	match	
 10078794	UIManager::Pop	match	
 1007887e	UIManager::PopTo	match	
-10078913	UIManager::Push	equiv	
+10078913	UIManager::Push	match	
 10078a07	UIManager::RedrawAll	match	
 10078a50	UIManager::RemoveClippedForms	match	
 10078c07	UIManager::ResetClippedForms	match	
@@ -4342,7 +4342,7 @@
 1007bd7f	UITextLabel::ChangeFont	match	
 1007bdb8	UITextLabel::CheckScrollBar	match	
 1007bfb0	UITextLabel::ComputeTextLabelRect	match	
-1007c1af	UITextLabel::CopyData	equiv	
+1007c1af	UITextLabel::CopyData	match	
 1007c41a	UITextLabel::DeleteArray	match	
 1007c46e	UITextLabel::DeleteLine	match	
 1007c4ce	UITextLabel::DrawPolygons	match	
@@ -4366,7 +4366,7 @@
 1007d0ff	UITLScrolling::UITLScrolling	match	
 1007d29d	UITLScrolling::~UITLScrolling	match	
 1007d2fe	UITLScrolling::CopyData	equiv	
-1007d5e3	UITLScrolling::DrawTextA	equiv	
+1007d5e3	UITLScrolling::DrawTextA	match	
 1007d688	UITLScrolling::PauseScrolling	match	
 1007d6c7	UITLScrolling::ResumeScrolling	match	
 1007d705	UITLScrolling::ScrollText	match	
@@ -4465,7 +4465,7 @@
 1008023c	UString::Load	equiv	
 100802cc	UString::NestedTokenize	equiv	
 100803ee	UString::Save	match	
-1008043e	UString::Tokenize	equiv	
+1008043e	UString::Tokenize	match	
 100804df	-	match	
 1008051a	-	match	
 10080585	-	match	
