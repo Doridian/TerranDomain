@@ -25,7 +25,7 @@ keeps the original's behaviour, and a fix is `#ifdef PORT` or a `fix` hook.
 | ee:00522a36 (the command line) | `-` and `/` start a new switch inside quotation marks, too: `loadgame` can't load a file with one in its name | code |
 | ee:0052823c and what reads the settings after it (`Class_0052aa81`) | Three settings go wrong: when `Last Scenario File` is missing, the last saved game's name is written as its default; when the two for MIP levels to drop (buttons, terrain) are missing, 0 or 1 is written in place of the number; `Victory Allowed` is read and never used | code |
 | ee:005b9fe0 (`EEEvent::Create`) | Ends without a result, and the start checks one. What is in the register happens to pass | code |
-| ee:00534814 | Frees with `delete` what it got from `new[]`. Harmless with Microsoft's library | code |
+| ee:00534814; `FSArchive::ReadIntoMemoryFile`, `GESurface`, `NERecordPlayback`, `NESynchronousServer`, `UITextLabel`, `UWideString` (lle) | Frees with `delete` what it got from `new[]`. Harmless with Microsoft's library, as the things in it have no destructor | code |
 | ee:0053bd15 | Activates each renderer in turn, asks each screen for its modes and makes a list of them, which nobody reads. It costs time at the start | code |
 | ee:004d4435's callers in `EEMusicManager` | Whether a piece of music could be loaded isn't checked: one that is missing plays as silence until the next | code |
 | ee:0052aa81 (writes the settings) | The settings in percent (mouse, scrolling, volumes) are multiplied by 0.01 as they are read and by 100 as they are written, and then cut, not rounded: for 80 of the numbers from 1 to 100 one less is written, once: 15 becomes 14 and stays there | seen, with the mouse's; the numbers: computed |
@@ -446,6 +446,10 @@ which multiplayer between the original and a port would have to keep.
 | ee:00520d2e (the cheat code that fills the tanks) | Sets a flag of an aircraft whose tank is empty (+0x335) only if it's set already, so it does nothing | code |
 | ee:0052bda2 (`EETeam::Load`) | Loses what went wrong with the list of players: only the result of the wonders' part is given | code |
 | ee:0063f05d (`EEUIBMapBackground::LoadBackground`) | Doesn't let go of the image when the file can't be read | code |
+| ee:004aee76 (`EEContagionHelper`, a loaded game's units) | Asks whether a unit is still there, and then references it all the same: one that isn't crashes the game | code |
+| ee:0046f289 (`EECPCombatManager`, a unit asks for help) | Asks whether the unit is there, and then makes the task with it all the same | code |
+| ee:004dd406 (`EEE2DMarchingIcons`) | Asks whether the player has a selection, and for two kinds of unit uses it all the same | code |
+| ee:005eb579 (a unit's lines in the out-of-sync dump) | Prints `mConversionPercent`, a float, with `%d`: the number is wrong, and on x86-64 it's what happens to be in a register | code |
 | ee:00641dfe (`EEUICPing`'s constructor) | Asks which piece of the bar it is, to color it, and gives all of them the same green | code |
 | ee:0064a2a3 (`EEUIEMGChangeGameSpeed`) | At the highest or lowest speed it still sends the message for a new one, with the old speed | code |
 | ee:00647c16 (`EEUICWonNetStatBox`'s constructor) | Gives its own list, not constructed yet, to `UIListBox`'s constructor. The lobby is gone with its servers | code |
