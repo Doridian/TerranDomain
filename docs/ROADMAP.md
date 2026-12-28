@@ -66,10 +66,10 @@ the RTS engine, the game.
       two Direct3D 7 renderers (`src/dx7`, and `src/dx7tnl` for the one class
       that `dx7tnl` adds to it).
 - [x] `lle` (docs/ENGINE.md), its containers' members included.
-- [ ] `ee`, the game itself (docs/GAMECODE.md): 99 % by size on 2026-12-27,
-      counting what the compiler makes for our variables (`config/ee/statics.tsv`), but not
-      what nobody has to write (`config/ee/unwritten.tsv`) nor what is left out.
-      - Done, or nearly: the rule tables, units with their goals, states,
+- [x] `ee`, the game itself (docs/GAMECODE.md), on 2026-12-27: every function is
+      written, or `config/ee/unwritten.tsv` says why nobody has to (what the
+      compiler or its library makes, what nothing reads).
+      - The rule tables, units with their goals, states,
         actions, orders and movement, players, the world, formations, ghosts,
         technologies, scenarios with their conditions and effects, the main
         form with the units' panel and the small map, the drawing of terrain
@@ -79,15 +79,14 @@ the RTS engine, the game.
         loading, the builders of civilizations and campaigns, what goes
         between the players (`EEClient`, `EEServer`, `EEMessage`;
         docs/NETWORK.md).
-      - Being written: small things in many files.
       - Left out on purpose: WON's lobby (`EEWonNet`, `WONAPI`;
         `config/ee/leftout.tsv`). Its servers are gone, so nobody can run it,
         and a lobby of ours takes its place (phase 6). What it did, and what the
         game needs of it, is in docs/NETWORK.md. How players join a game and
         play it is written.
 
-When all but that lobby is complete, the state gets a tag: the original's
-code, as it was, bugs included. Everything after it may change the game.
+The state is tagged `original`: the original's code, as it was, bugs included.
+Everything after it may change the game.
 
 ## Phase 4 and 5: the platform layer and the native port
 

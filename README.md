@@ -6,15 +6,20 @@ native game for Linux and Windows (x86-64 first), with working modern
 multiplayer in place of the WON servers, and the old bugs fixed.
 
 **You need your own copy of the game** (GOG: Empire Earth Gold Edition).
-None of the game's code or data is in this repository, and none ever will
-be: the port reads the player's own install.
+None of the game's files are in this repository: the port reads the player's own
+install.
 
-Status: decompiling, and nearly done. 99 % of the developers' code (by size,
-2026-12-27) is written again in C++: the game, its engine and its plug-ins.
-That doesn't count the online lobby, which is left out on purpose, as its
-servers are gone. There is no native port yet, but the original game already
-plays with our code in the place of its own functions, under Wine on Linux.
-docs/ROADMAP.md has the plan, and docs/PORT.md the way to the port.
+Status: the decompilation is complete (2026-12-27). All of the developers' code
+is written again in C++, the original's bugs included: the game, its engine and
+its plug-ins. 17,900 of the functions compile to the original's bytes. The other
+1,050 are tested against the original's with the same inputs, but for one that
+was only read. Whole games, campaigns and network games were played with both, and
+no difference was found that is a mistake of ours. The online lobby is left out
+on purpose, as its servers are gone.
+
+There is no native port yet, but the original game plays with our code in the
+place of its own functions, under Wine on Linux. docs/ROADMAP.md has the plan,
+and docs/PORT.md the way to the port.
 
 ## Playing it
 
@@ -37,7 +42,8 @@ tools/run.py play --size 1920x1080      # a larger window, for larger resolution
 
 Quit in the game's menu as usual. Settings and saved games stay in
 `build/run-play/` and a Wine prefix of its own; your installed game isn't
-touched. Multiplayer isn't tested. If something is wrong, see whether the
+touched. Multiplayer is only tested
+between copies on one machine (`make netgame`). If something is wrong, see whether the
 original does it too (docs/BUGS.md lists its bugs); `hook.log` and `wine.log`
 in `build/run-play/` say more about a crash.
 
