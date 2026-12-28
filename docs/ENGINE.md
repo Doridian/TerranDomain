@@ -356,6 +356,14 @@ the view at the distance where the map would be.
 | `DrawTerrainGrid` | the edges of all visible tiles in red |
 | `Draw3DLine` | a strip of points with a texture along it; each point has the length to the next one in textures, `position` is the first one's |
 
+Where the game uses them: `DrawTerrainGrid` in the scenario editor (T goes through its sizes, which all
+look the same); `DrawTerrainHighlight` for the editor's brush; `DrawGridLines` around the area in which a
+selected building works, the capitol's for one. Nothing ever gives `Draw3DLine` a line
+([GRAPHICS.md](GRAPHICS.md)). A movie (`DX7Movie`) is one of the three at the start, one that is asked for by
+`kInterfaceMovie`, or a control in a form (`UIControlsTable::CreateMovie`). In December 2026 the first three and the
+movies at the start ran with ours and with the original, in both renderers. The pictures are the same but for the
+water's animation, the lines' phase, where the camera stood, and which of a movie's images was caught.
+
 **States** go to the device as they are: alpha test (the reference value is a
 float 0..1, times 255), z compare, fog colour, start and end (linear, in the
 camera's depth; the density and type are stored and not used), shading,

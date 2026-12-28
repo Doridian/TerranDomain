@@ -19,10 +19,10 @@
 #define LINE_COLOR 0xffff0000               // red
 #define HIGHLIGHT_TILES (VERTEX_BUFFER_SIZE / 6)    // that fit the vertex buffer
 // the black ground that is drawn when the camera sees nothing of the map
-#define EMPTY_HALF_WIDTH 1000.0f
-#define EMPTY_NEAR 7.071067f
+static const float EMPTY_HALF_WIDTH = 1000.0f;
+static const float EMPTY_NEAR = 7.071067f;
 // ground deeper than this moves with the water above it
-#define RIPPLING_DEPTH -0.5f
+static const float RIPPLING_DEPTH = -0.5f;
 
 // GETMRenderVertex::mClipFlags: our names
 enum {
