@@ -16,7 +16,7 @@ order isn't what its kind usually is; the class of EEMessages.h without its EEM;
 its fields as config/ee/messages.tsv has them (docs/NETWORK.md names them), but the
 selection serial, which is counted here. A number with a point in it is a float.
 `serial=N` sets the serial that isn't the count's. A text is a word, with ~ for a space;
-where a list is, the rest of the line are its elements, its count first. Lines that don't
+where a list is, the rest of the line are its elements, its count first (a civilization's bonuses: and then its name). Lines that don't
 start with `do` are kept.
 """
 from __future__ import annotations
@@ -102,13 +102,19 @@ def shortest(f: float, data: bytes) -> str:
     return repr(f)
 
 
+def after(kind: Kind) -> int:
+    """How many fields come after the list: none, or a civilization's name."""
+    return len(kind.fields) - 1 - next(i for i, f in enumerate(kind.fields) if f.startswith("list"))
+
+
 def encode(kind: Kind, words: list[str], slot: int, serial: int) -> bytes:
     out = bytes([0, kind.type, 0xff, slot, serial])
     at = 0
     for field in kind.fields:
         if field.startswith("list"):
-            out += b"".join(number(w, int(field[4:])) for w in words[at:])
-            at = len(words)
+            end = len(words) - after(kind)
+            out += b"".join(number(w, int(field[4:])) for w in words[at:end])
+            at = end
             continue
         if at == len(words):
             raise OrderError(f"{kind.name} has {len(kind.fields)} fields: {' '.join(kind.fields)}")
@@ -133,8 +139,9 @@ def decode(kind: Kind, data: bytes) -> list[str]:
             at += n + 4
         elif field.startswith("list"):
             size = int(field[4:])
-            words += [text(data[i:i + size]) for i in range(at, len(data), size)]
-            at = len(data)
+            end = at + size * int(words[-1]) if after(kind) else len(data)
+            words += [text(data[i:i + size]) for i in range(at, end, size)]
+            at = end
         else:
             size = int(field.removeprefix("n"))
             words.append(text(data[at:at + size]))

@@ -211,10 +211,10 @@ def play(rec: Recording, instance: str, hashes: Path, ticks: int = 0, hooks_off:
     if calls:
         calls.unlink(missing_ok=True)
     path = rec.path
-    if rec.triggers:            # with the bytes of its triggers in place of the lines
+    text = "".join(l + "\n" for l in rec.path.read_text().splitlines() if l.split("\t")[0] not in triggers.KINDS)
+    if rec.triggers or not text.isascii():      # the bytes of its triggers in place of the lines, and names in the game's codepage
         path = hashes.with_suffix(".rec")
-        path.write_text("".join(l + "\n" for l in rec.path.read_text().splitlines() if l.split("\t")[0] not in triggers.KINDS)
-                        + rec.triggers + "\n")
+        path.write_text(text + rec.triggers + "\n", encoding="cp1252")
     env = {"TD_REPLAY": winpath(path), "TD_REPLAY_HASH": winpath(hashes),
            "TD_REPLAY_TICKS": str(ticks or rec.ticks), "TD_REPLAY_LIVE": str(live),
            "TD_REPLAY_DRAW": str(int(draw or live == 1)), "TD_REPLAY_COMMA": str(int(comma))}

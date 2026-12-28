@@ -9,7 +9,7 @@
 //   TD_REPLAY_TICKS  end the process after this many ticks
 //   TD_REPLAY_DUMP   FIRST-LAST:FILE, the fields hashed, a line an object, for these ticks; of more than a
 //                    hundred the last ones only
-//   TD_REPLAY_DRAW   1: draw frames while replaying (slower)
+//   TD_REPLAY_DRAW   1: a frame every 8 ticks, the camera going round the units (slower)
 // and tools/netgame.py, for a game of several copies (docs/REPLAY.md, "Several copies"):
 //   TD_REPLAY_HOST   this many people play: host it, and start when all are there
 //   TD_REPLAY_ORDERS 1: and its player gives the recording's orders, too
@@ -465,6 +465,43 @@ static void hash_tick()
         say("");
 }
 
+// --- where the camera looks, when a replay is drawn ---
+
+struct Point {          // GE3DPoint
+    float x, y, z;
+};
+
+class EECameraControl {
+public:
+    void FUN_0051ee1d();                    // ends what it was doing
+    void FUN_0051ec85(const Point &at, bool, bool);
+};
+
+// Goes round the units that aren't idle, another every two seconds, so that what they do is drawn.
+static void look_around()
+{
+    static U32 turn;
+    const U32 kIdle = 5000;
+    const unsigned char *u, *found = NULL;
+    U32 busy = 0, wanted;
+    if (g_ticks % 50)
+        return;
+    for (int pass = 0; pass < 2; pass++) {
+        wanted = busy ? turn++ % busy : 0;
+        busy = 0;
+        for (u = DAT_00918318; u; u = *(const unsigned char **)at(u, 8))
+            if (at(u, 0x30) == (U32)u && at(u, 0x18) && at((const unsigned char *)at(u, 0x18), 0x45c)
+                && at(u, 0x1e8) && at((const unsigned char *)at(u, 0x1e8), 0x24) != kIdle && busy++ == wanted)
+                found = u;
+    }
+    if (!found)
+        return;
+    Point where = { at(found, 0x1c) + 0.5f, at(found, 0x20) + 0.5f, 0.0f };
+    EECameraControl *camera = (EECameraControl *)((char *)&DAT_00918300 + 0x9d0);
+    camera->FUN_0051ee1d();
+    camera->FUN_0051ec85(where, true, true);
+}
+
 // --- the communications ticks ---
 
 static void export_order(NEMessage *m)
@@ -711,6 +748,7 @@ void EEPhysics::replay_tick()
     if (g_ended)
         return;
     U32 start = TMGetTime(), turns = 0;       // when taking the game's own orders, not too far ahead of them
+    U32 most = g_draw ? 8 : g_take ? 20 : 0;    // when drawing, a frame now and then
     if (!g_begun)
         g_begun = start;
     do {
@@ -724,6 +762,8 @@ void EEPhysics::replay_tick()
             g_ticks++;
             next_dump();
             hash_tick();
+            if (g_draw && !g_live && !together())
+                look_around();
             if (g_end && g_ticks >= g_end)
                 finish("ticks");
             if (together() && !g_ended && random_is_due())
@@ -739,7 +779,7 @@ void EEPhysics::replay_tick()
         set_pace();
         if (g_ended)
             return;
-    } while (!g_live && mRunning && TMGetTime() - start < 100 && !(g_take && ++turns >= 20));
+    } while (!g_live && mRunning && TMGetTime() - start < 100 && (!most || ++turns < most));
 }
 
 // --- the seed ---
