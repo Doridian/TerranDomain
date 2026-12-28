@@ -30,10 +30,13 @@ bool EETreeClumps::IsAvailable(S32 x, S32 y)
 {
     const BoolGrid &valid = *mValid;
     GE2DPoint tile(x, y);
-    const RandomMap &map = *mMap;
 
-    if (FUN_10002139(valid, x, y) && FUN_10009b9d(tile) && FUN_100140e6(map, kResourceTree, x, y))
-        return true;
+    if (FUN_10002139(valid, x, y) && FUN_10009b9d(tile)) {
+        const RandomMap &map = *mMap;
+
+        if (FUN_100140e6(map, kResourceTree, x, y))
+            return true;
+    }
     return false;
 }
 

@@ -155,11 +155,11 @@ struct RandomMapForest {
 };
 
 struct RandomMapHerd {
-    S32 minimumDistance;
-    S32 maximumDistance;
+    U32 minimumDistance;
+    U32 maximumDistance;
     S32 id;
     S32 animal;
-    S32 count;
+    U32 count;
 };
 
 struct RandomMapHerdPlacement {

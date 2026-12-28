@@ -64,12 +64,13 @@ bool FUN_10013628(const BoolGrid &valid, U32 x, U32 y, U32 distance)
 bool FUN_100136a3(const OwnerGrid &land, U32 x, U32 y)
 {
     S32 toX = x + 1;
+    S32 toY = y + 1;
     U32 size = land.size();
     bool isCoast = false;
 
     if (x < size && y < size && land[x][y] == 0)
         for (S32 i = x - 1; !isCoast && i < toX; i++)
-            for (S32 j = y - 1; !isCoast && j < (S32)(y + 1); j++)
+            for (S32 j = y - 1; !isCoast && j < toY; j++)
                 if ((U32)i < size && (U32)j < size)
                     isCoast = land[i][j] != 0;
     return isCoast;

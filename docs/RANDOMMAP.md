@@ -166,8 +166,8 @@ rounded to a `float`, but where the compiler put it inline, the unrounded
 quotient goes on into the next product. The original has both kinds:
 unrounded are the distance in `FUN_1000b0fc` (step 2), the ring resources, an
 animal's angle and x, and the order of the neutrals. With the processor at 24
-bits they are the same. `GenerateUnrounded` in `Rounding.h` is for the first;
-at the others our build is inline too, so a port has to use it there.
+bits they are the same. VC6 puts it inline at these in our build, too; a port
+has to write the unrounded one there.
 
 ## Seeds
 
@@ -205,6 +205,10 @@ one (with and without rivers, neutrals, teams and shallows), one of the game's
 own scripts, and `tests/rmap/keywords.txt`, which has every keyword and
 function. After each step it compares all the map has: fields, tiles, heights,
 areas, resources, units, and both generators.
+
+`tools/emutest.py --search` (DECOMPILING.md) has run all the functions that aren't byte for byte the
+original's against it, too, December 2026: it found that a herd's size and distances are unsigned, which no
+script of the game's shows.
 
 What the game does between the steps is made up in the test, so nothing here
 has been compared in the running game.

@@ -13,20 +13,26 @@ bool FUN_10013fbd(const RandomMap &map, U32 x, U32 y)
 {
     if (FUN_10002139(map.valid, x, y) && FUN_10002139(map.valid, x, y + 1) && FUN_10002139(map.valid, x + 1, y)
         && FUN_10002139(map.valid, x + 1, y + 1)) {
-        float least = map.heights[x][y];
-        float greatest = map.heights[x][y];
-        if (least > map.heights[x + 1][y])
-            least = map.heights[x + 1][y];
-        else if (greatest < map.heights[x + 1][y])
-            greatest = map.heights[x + 1][y];
-        if (least > map.heights[x][y + 1])
-            least = map.heights[x][y + 1];
-        else if (greatest < map.heights[x][y + 1])
-            greatest = map.heights[x][y + 1];
-        if (least > map.heights[x + 1][y + 1])
-            least = map.heights[x + 1][y + 1];
-        else if (greatest < map.heights[x + 1][y + 1])
-            greatest = map.heights[x + 1][y + 1];
+        const std::vector<float> &column = map.heights[x];
+        float next = column[y];
+        float least = next;
+        float greatest = next;
+
+        next = map.heights[x + 1][y];
+        if (next < least)
+            least = next;
+        else if (next > greatest)
+            greatest = next;
+        next = map.heights[x][y + 1];
+        if (next < least)
+            least = next;
+        else if (next > greatest)
+            greatest = next;
+        next = map.heights[x + 1][y + 1];
+        if (next < least)
+            least = next;
+        else if (next > greatest)
+            greatest = next;
         if (greatest - least > map.elevationUnit)
             return true;
     }
@@ -36,11 +42,11 @@ bool FUN_10013fbd(const RandomMap &map, U32 x, U32 y)
 U32 FUN_10014307(const RandomMap &map, U32 x, U32 y, U32 distance)
 {
     U32 size = map.valid.size();
-    U32 steep = 0;
     U32 fromX = x - distance;
     U32 toX = x + distance;
     U32 fromY = y - distance;
     U32 toY = y + distance;
+    U32 steep = 0;
 
     if (fromX >= size)
         fromX = 0;
@@ -121,6 +127,7 @@ void FUN_10013c13(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &her
     U32 toX = x + distance;
     U32 fromY = y - distance;
     U32 toY = y + distance;
+    U32 steep = 0;
 
     if (fromX >= size)
         fromX = 0;
@@ -220,6 +227,7 @@ void FUN_1001439b()
 
 void FUN_10014634(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &herd)
 {
+    GE2DPoint tile;
     U32 distance = RoundUnsigned((float)sqrt(herd.count) * 0.5f) + 1;
 
     if (gNeutralOrder.empty())
@@ -230,7 +238,8 @@ void FUN_10014634(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &her
     gNeutral++;
     S32 last = map.areas[area].tileCount - 1;
     for (U32 i = 0; i < map.maxLoopCount; i++) {
-        const GE2DPoint &tile = map.areas[area].tiles[map.randomIntegers.Generate(0, last)];
+        U32 index = map.randomIntegers.Generate(0, last);
+        tile = map.areas[area].tiles[index];
         U32 x = FloorUnsigned(tile.GetX());
         U32 y = FloorUnsigned(tile.GetY());
         if (FUN_100147a7(map, herd, distance, x, y)) {
@@ -265,14 +274,15 @@ bool FUN_100147a7(const RandomMap &map, const RandomMapHerd &herd, U32 distance,
 
 void FUN_10014934(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &herd, U32 area)
 {
-    GE2DPoint position = map.areas[area].position;
+    float centerX = map.areas[area].position.GetX();
+    float centerY = map.areas[area].position.GetY();
     U32 distance = RoundUnsigned((float)sqrt(herd.count) * 0.5f) + 1;
 
     for (U32 i = 0; i < map.maxLoopCount; i++) {
         float angle = map.random.Generate() * 6.2831855f - 3.1415927f;
         float away = map.random.Generate() * (herd.maximumDistance - herd.minimumDistance) + herd.minimumDistance;
-        float x = UMCos(angle) * away + position.GetX();
-        float y = UMCos(1.5707964f - angle) * away + position.GetY();
+        float x = UMCos(angle) * away + centerX;
+        float y = UMCos(1.5707964f - angle) * away + centerY;
         if (x >= 0.0f && y >= 0.0f) {
             U32 tileX = FloorUnsigned(x);
             U32 tileY = FloorUnsigned(y);
@@ -483,51 +493,59 @@ U32 FUN_10015666(const RandomMap &map, S32 type, U32 area)
 // player's position.
 void FUN_1001568e(RandomMap &map, PlacedPoints &placed)
 {
+    GE2DPoint position;
     GE2DPoint point;
     GE2DPoint best;
+    placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin(), placed.begin();
     U32 count = map.areas.size();
 
     for (U32 area = 0; area < count; area++) {
-        if (map.areas[area].isNeutral)
-            continue;
-        GE2DPoint position = map.areas[area].position;
-        float centerX = map.areas[area].position.GetX();
-        float centerY = map.areas[area].position.GetY();
-        for (U32 i = 0; i < map.ringResources.size(); i++) {
-            const RandomMapRingResource &ring = map.ringResources[i];
-            bool isPlaced = false;
-            bool hasBest = false;
-            float bestOff = 0.0f;
-            for (U32 j = 0; j < map.maxLoopCount && !isPlaced; j++) {
-                float angle = (float)(GenerateUnrounded(map.random) * 6.2831855f - 3.1415927f);
-                float away = (float)(GenerateUnrounded(map.random) * (ring.maximum - ring.minimum) + ring.minimum);
-                point.SetX(UMCos(angle) * away + centerX);
-                point.SetY(UMCos(1.5707964f - angle) * away + centerY);
-                S32 x = Floor(point.GetX());
-                S32 y = Floor(point.GetY());
-                if (!FUN_10002139(map.valid, x, y))
-                    continue;
-                if (!(ring.type == kResourceFish ? FUN_100151f9(map, x, y) : FUN_100140e6(map, ring.type, x, y)))
-                    continue;
-                float distance = point.DistanceToSquared(position);
-                if (FUN_1001506d(map, placed, ring.type, x, y, area)) {
-                    FUN_10014e1a(map, placed, ring.type, point, area);
-                    isPlaced = true;
-                } else {
-                    // a squared distance, and one that isn't
-                    float off = Abs(distance - (distance < ring.minimum ? ring.minimum : ring.maximum));
-                    if (!hasBest) {
-                        best = point;
-                        hasBest = true;
-                        bestOff = off;
-                    } else if (off < bestOff) {
-                        best = point;
-                        bestOff = off;
+        if (!map.areas[area].isNeutral) {
+            position = map.areas[area].position;
+            float centerX = map.areas[area].position.GetX();
+            float centerY = map.areas[area].position.GetY();
+            for (U32 i = 0; i < map.ringResources.size(); i++) {
+                const RandomMapRingResource &ring = map.ringResources[i];
+                bool isPlaced = false;
+                bool hasBest = false;
+                float bestOff = 0.0f;
+                for (U32 j = 0; j < map.maxLoopCount && !isPlaced; j++) {
+                    float angle = map.random.Generate() * 6.2831855f - 3.1415927f;
+                    float away = map.random.Generate() * (ring.maximum - ring.minimum) + ring.minimum;
+                    float pointX = UMCos(angle) * away + centerX;
+                    float pointY = UMCos(1.5707964f - angle) * away + centerY;
+                    point.SetX(pointX);
+                    point.SetY(pointY);
+                    S32 x = Floor(pointX);
+                    S32 y = Floor(pointY);
+                    if (FUN_10002139(map.valid, x, y)
+                        && ((map.ringResources[i].type != kResourceFish && FUN_100140e6(map, map.ringResources[i].type, x, y))
+                            || (map.ringResources[i].type == kResourceFish && FUN_100151f9(map, x, y)))) {
+                        float distance = point.DistanceToSquared(position);
+                        if (FUN_1001506d(map, placed, map.ringResources[i].type, x, y, area)) {
+                            FUN_10014e1a(map, placed, map.ringResources[i].type, point, area);
+                            isPlaced = true;
+                        } else {
+                            // a squared distance, and one that isn't
+                            float off = distance - (map.ringResources[i].minimum > distance ? (float)map.ringResources[i].minimum
+                                                                                            : (float)map.ringResources[i].maximum);
+                            off = Abs(off);
+                            if (hasBest) {
+                                if (off < bestOff) {
+                                    bestOff = off;
+                                    best = point;
+                                }
+                            } else {
+                                bestOff = off;
+                                best = point;
+                                hasBest = true;
+                            }
+                        }
                     }
                 }
+                if (hasBest && !isPlaced)
+                    FUN_10014e1a(map, placed, map.ringResources[i].type, best, area);
             }
-            if (hasBest && !isPlaced)
-                FUN_10014e1a(map, placed, ring.type, best, area);
         }
     }
 }

@@ -247,7 +247,7 @@ S32 FUN_10001b86(RandomMap &map)
                 total += trees->FUN_10007783();
                 added[i] += trees->FUN_10007783();
             } else {
-                ESDebugOut("CMUCreateTrees could not locate a center for\n");
+                ESDebugOut("CMUCreateTrees could not locate a center for");
                 ESDebugOut(" [CMU] the tree clumps in %d iterations for treeClump %d\n", loop, forest);
                 ESDebugOut("CMUCreateTrees center(%d,%d) point (%d,%d) innerR = %6.2f outerR = %6.2f\n",
                            URound(ring.center.GetX()), URound(ring.center.GetY()), x, y, ring.inner, ring.outer);
@@ -263,11 +263,7 @@ S32 FUN_10001b86(RandomMap &map)
 
 bool FUN_10002139(const BoolGrid &valid, U32 x, U32 y)
 {
-    U32 size = valid.size();
-
-    if (x < size && y < size && valid[x][y])
-        return true;
-    return false;
+    return x < valid.size() && y < valid.size() && valid[x][y];
 }
 
 EELandClumps *FUN_10006fd5(RandomMap &map, std::vector<S32> &radii, U32 area, U32 count, float chaos, U32 tiles)

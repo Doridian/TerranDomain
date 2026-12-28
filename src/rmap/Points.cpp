@@ -108,9 +108,10 @@ float FUN_1000af40(PointList &points, GE2DPoint *&first, GE2DPoint *&second)
 
 float FUN_1000afa8(PointList &points, PointList &fixed, GE2DPoint *&first, GE2DPoint *&second)
 {
+    PointList::iterator i = points.begin();
     float least = FLT_MAX;
 
-    for (PointList::iterator i = points.begin(); i != points.end(); ++i) {
+    for (; i != points.end(); ++i) {
         for (PointList::iterator j = i + 1; j != points.end(); ++j) {
             float distance = i->DistanceToSquared(*j);
             if (distance < least) {
@@ -131,13 +132,16 @@ float FUN_1000afa8(PointList &points, PointList &fixed, GE2DPoint *&first, GE2DP
     return least;
 }
 
+static const float kAngleStep = 0.0175f;
+
 void FUN_1000b045(URandom &random, const RandomMapRing &ring, GE2DPoint &point, float &angle)
 {
     GETransformation turn(false);
     GEVector offset;
     GEVector turned;
 
-    offset.SetY(random.Generate() * (ring.outer - ring.inner) + ring.inner);
+    float part = random.Generate();
+    offset.SetY(part * (ring.outer - ring.inner) + ring.inner);
     turn.SetOrientationYPR(angle, 0.0f, 0.0f);
     turn.SetPosition(0.0f, 0.0f, 0.0f);
     turn.SetElement(3, 0, 0.0f);
@@ -147,13 +151,7 @@ void FUN_1000b045(URandom &random, const RandomMapRing &ring, GE2DPoint &point, 
     turn.Apply(offset, turned);
     point.SetX(ring.center.GetX() + turned.GetX());
     point.SetY(ring.center.GetY() + turned.GetY());
-    angle += 0.0175f;
-}
-
-double GenerateUnrounded(URandom &random)
-{
-    random.Generate();
-    return (double)random.GetSeed() / 2147483648.0;
+    angle += kAngleStep;
 }
 
 void FUN_1000b0fc(URandom &random, const RandomMapRing &ring, PointList &points)
@@ -167,10 +165,12 @@ void FUN_1000b0fc(URandom &random, const RandomMapRing &ring, PointList &points)
     turn.SetElement(3, 1, 0.0f);
     turn.SetElement(3, 2, 0.0f);
     turn.SetElement(3, 3, 1.0f);
+    points.begin(), points.begin(), points.begin();     // for nothing: the inliner leaves the second Generate alone
     for (PointList::iterator i = points.begin(); i != points.end(); ++i) {
-        // the distance is drawn first, then the angle
-        offset.SetY((float)(GenerateUnrounded(random) * (ring.outer - ring.inner) + ring.inner));
-        turn.SetOrientationYPR(random.Generate() * 6.2831855f, 0.0f, 0.0f);
+        float distance = random.Generate() * (ring.outer - ring.inner) + ring.inner;
+        float angle = random.Generate() * 6.2831855f;
+        offset.SetY(distance);
+        turn.SetOrientationYPR(angle, 0.0f, 0.0f);
         turn.Apply(offset, turned);
         i->SetX(ring.center.GetX() + turned.GetX());
         i->SetY(ring.center.GetY() + turned.GetY());
@@ -192,8 +192,10 @@ void FUN_1000b1f0(PointList &points, const RandomMapRing &ring, float step)
     away.SetY(first->GetY() - second->GetY());
     away.Normalize();
 
-    moved.SetX(first->GetX() + away.GetX() * step);
-    moved.SetY(first->GetY() + away.GetY() * step);
+    float x = away.GetX() * step;
+    float y = away.GetY() * step;
+    moved.SetX(first->GetX() + x);
+    moved.SetY(first->GetY() + y);
     if (moved.DistanceToSquared(ring.center) > (float)outerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
@@ -248,8 +250,10 @@ void FUN_1000b419(PointList &points, PointList &fixed, const RandomMapRing &ring
     away.SetY(first->GetY() - second->GetY());
     away.Normalize();
 
-    moved.SetX(first->GetX() + away.GetX() * step);
-    moved.SetY(first->GetY() + away.GetY() * step);
+    float x = away.GetX() * step;
+    float y = away.GetY() * step;
+    moved.SetX(first->GetX() + x);
+    moved.SetY(first->GetY() + y);
     if (moved.DistanceToSquared(ring.center) > (float)outerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
@@ -267,7 +271,7 @@ void FUN_1000b419(PointList &points, PointList &fixed, const RandomMapRing &ring
     }
     *first = moved;
 
-    while (at != fixed.end() && !isFixed) {
+    while (!isFixed && at != fixed.end()) {
         isFixed = &*at == second;
         ++at;
     }

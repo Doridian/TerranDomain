@@ -44,7 +44,11 @@ bool EELandClumps::IsAvailable(S32 x, S32 y)
     bool isAvailable = FUN_10007a8d(x, y);
 
     if (isAvailable && mWaterBorder > 0)
-        isAvailable = !FUN_10013628(*mValid, x, y, URound(mMap->random.Generate(0.75f, 1.0f) * mWaterBorder));
+    {
+        S32 border = URound(mMap->random.Generate(0.75f, 1.0f) * mWaterBorder);
+        BoolGrid &valid = *mValid;
+        isAvailable = !FUN_10013628(valid, x, y, border);
+    }
     return isAvailable;
 }
 

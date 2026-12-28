@@ -34,5 +34,7 @@ bool EEFlatClumps::StartClump(const GE2DPoint &center)
 
 bool EEFlatClumps::IsAvailable(S32 x, S32 y)
 {
-    return FUN_10007a8d(x, y) && FUN_1001372f(mMap->land, x, y, mOwner, mIsNeutral);
+    OwnerGrid *land;
+
+    return FUN_10007a8d(x, y) && (land = &mMap->land, FUN_1001372f(*land, x, y, mOwner, mIsNeutral));
 }

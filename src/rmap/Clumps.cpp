@@ -323,8 +323,7 @@ bool EEClumps::FUN_10007e4a()
         offset.SetX(1.0f);
         offset.SetY(0.0f);
         offset.SetZ(0.0f);
-        float distance = (float)(U32)(*mRadii)[mCurrent] + 1.0f;
-        offset.Scale(distance, offset);
+        offset.Scale((float)(U32)(*mRadii)[mCurrent] + 1.0f, offset);
         turn.SetOrientationYPR(mRandom->Generate() * 6.2831855f - 3.1415927f, 0.0f, 0.0f);
         turn.Apply(offset, mDirection);
         center.SetX(Floor(mCenters[mCurrent].GetX() + mDirection.GetX()));

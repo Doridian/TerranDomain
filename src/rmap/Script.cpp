@@ -394,10 +394,12 @@ void FUN_1000c6d0()
 void FUN_1000d398(const UString &name, S32 id, S32 arguments)
 {
     std::pair<UString, RandomMapKeyword> entry;
+    RandomMapKeyword keyword;
 
+    keyword.id = id;
+    keyword.arguments = arguments;
     entry.first = name;
-    entry.second.id = id;
-    entry.second.arguments = arguments;
+    entry.second = keyword;
     gKeywords.insert(entry);
 }
 
@@ -521,13 +523,14 @@ void FUN_1000de77(RandomMap &map, const UString &name)
     file.GetVolume() + file.GetDirectory() + file.GetFile();    // left over, for nothing
     FILE *stream = fopen(file.GetVolume() + file.GetDirectory() + file.GetFile(), "r");
     if (stream != 0) {
-        for (;;) {
-            bool isAtEnd = fgets(buffer, sizeof buffer, stream) == 0;
-            if (isAtEnd)
-                break;
-            line = buffer;
-            FUN_1000dfb6(map, line);
-        }
+        bool isAtEnd;
+        do {
+            isAtEnd = fgets(buffer, sizeof buffer, stream) == 0;
+            if (!isAtEnd) {
+                line = buffer;
+                FUN_1000dfb6(map, line);
+            }
+        } while (!isAtEnd);
         fclose(stream);
     }
 }
