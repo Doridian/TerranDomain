@@ -248,7 +248,8 @@ U32 HashClock(EEPhysics &physics)
 U32 HashUnit(EEUnit &unit)
 {
     Fields h("unit", unit.GetUnitID());
-    EEPlayer *player = unit.GetPlayer();
+    // One without a number is out of the world, but still held by somebody; its player may be freed (docs/BUGS.md, ee:0052da13)
+    EEPlayer *player = unit.GetUnitID() == 0xffffffff ? NULL : unit.GetPlayer();
     h.Field("player", player ? player->mPlayerNumber : 0xff);
     FIELD(h, unit, mTileX);
     FIELD(h, unit, mTileY);
@@ -441,7 +442,6 @@ U32 GameState::HashPlayer(EEPlayer &p)
     FIELD(h, p, mUnknownb43);
     FIELD(h, p, mUnknownb44);
     FIELD(h, p, mUnknownb47);
-    FIELD(h, p, mUnknownb48);
     FIELD(h, p, mUnknownb49);
     return h.Get();
 }
