@@ -1074,7 +1074,9 @@ EXPORT S32 NPIMSendSingle(const UString &address, unsigned short port, const uns
             if (number != INADDR_NONE)
                 host = gethostbyaddr((char *)&number, sizeof(number), AF_INET);
         }
-        if (host != NULL) {
+        if (host == NULL)
+            result = kErrorFailed;
+        else {
             sockaddr_in where;
             sockaddr_in own;
             memset(&where, 0, sizeof(where));
@@ -1100,8 +1102,7 @@ EXPORT S32 NPIMSendSingle(const UString &address, unsigned short port, const uns
                 ESGetNativeError();
                 result = kErrorNative;
             }
-        } else
-            result = kErrorFailed;
+        }
         closesocket(handle);
     }
     return result;

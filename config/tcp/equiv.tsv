@@ -1,11 +1,11 @@
 # Functions of src/tcp/ that are equivalent to the original but not byte for byte.
 # Columns: address	name	sure	reason
 # sure: read, tested or differs, as in config/lle/equiv.tsv
-10001872	FindGame	emulated	one push and one xor of independent registers in the other order
+10001872	FindGame	emulated	the original has the elements' addresses inline, ours calls the iterator's operator+: without DINKUM_MADE_IN_PLACE, which the others of this file need, only one push stands elsewhere
 10001bee	FindAddressIndex	emulated	the adapter's pointer stays in memory in the original and is in a register here; the same calls and conditions
 10001e73	NPIMGetStatus	emulated	the original keeps the port it never uses, and its seed and size in registers before the table is made; ours drops the port and uses constants
 10002372	NPIMReceive	emulated	the block that sets the error for a closed connection is at another place
 100025bb	SetKey	emulated	other registers in the key schedule's loop; the same bytes swapped
 1000264c	NPIMReceiveFrom	emulated	the datagram's size stays in its register in the original and is spilled here; the search for the client has other registers
-10002bbe	NPIMSendSingle	read	the original doesn't store the 0 of a number that is always set before it is read; the blocks that set the errors have another order. In the emulator the same, but its inputs notice only 11 of 23 changes
-10002ec6	FindGames	read	this compiler copies the iterators it passes to std::copy, the plug-ins' (8799) makes them in place
+10002bbe	NPIMSendSingle	emulated	the original cleans up the stack after memcpy, ours together with memset's: one add esp, 0xc
+10002ec6	FindGames	emulated	this compiler copies the iterators it passes to std::copy, the plug-ins' (8799) makes them in place
