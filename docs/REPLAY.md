@@ -10,6 +10,7 @@ tools/replay.py play REC --ticks 500 --dump 498-500:build/replay/x.dump
 tools/replay.py bisect REC                   # only the search
 make replay-random N=1-20                    # games made up from their numbers, with orders at random
 make netgame COPIES="ours original"          # a network game of several copies on this machine
+tools/memory.py check                        # the original against itself, with memory that isn't set filled
 tools/replay.py stop                         # every game of ours; clean: their prefixes and copies too
 ```
 
@@ -220,17 +221,51 @@ as long as a real one: each communications tick has 8 ticks of 40 ms, whatever t
 of it, and the server sends the next one after 8 ms, not 350, unless somebody is behind. About 800
 ticks a second come out, for two copies and three computer players. People and computer players are eight at most.
 
-What came of both, in December 2026: some 200 made-up games on one machine and 160 between copies, of up to 20,000
-ticks, on every kind of map and from every epoch, and no mistake of ours found. Four games did differ. In one
-the original differs from itself (next paragraph). Three between copies, before a tick could no longer arrive while the lengths were set, weren't
-explained one by one: that race or the same mistake of the original's. None of the 90 since has differed. Of ten more games on one machine the original differed from itself in two (r600, r606); whether by the same mistake wasn't looked at. About half the games with all kinds
-of orders end in one of the original's crashes. Without formations, saved groups and rally points (`--without 0x78,0x84,0x66`)
-most last the 20,000 ticks.
+`--set N` keeps a game's files and instances apart from others', so that several can be played at once. `--fills A/B` fills the memory
+that isn't set, differently in each copy (below).
+
+What came of both, in December 2026: some 270 made-up games on one machine and 480 between copies, of up to 20,000
+ticks, two to four copies in all mixtures, on every kind of map and from every epoch, and no mistake of ours found. About a third of the games with
+orders at random end in one of the original's crashes ([BUGS.md](BUGS.md)). Without formations, saved groups and rally points (`--without 0x78,0x84,0x66`)
+most last the 20,000 ticks. Copies that differed had one of two reasons, both the original's:
+
+- **Only units, and the world's heights**: a building on the outermost diagonal of the map, whose ground depends on what is in the memory (ee:0061d80b).
+  With the fills this shows at once.
+- **The generator, the clock and nearly everything**: the host has thrown a copy out, whose answer was longer than the 512 bytes the
+  server reads (lle:10054652), and it plays on alone. The tool says so. It takes some 45 orders between two ticks, which orders at random reach now and then.
+
+Three differences from before, after ticks 377, 1457 and 3649, didn't come again, and their games weren't kept: 75 games with the same
+recordings, 24 with a race put back that the harness had then (a tick could arrive while the lengths were set), and 30 with the orders as they were made then.
+The one after 1457 was in units only, as with the first reason; the one after 3649 in the clock too, as the race would do it. That's
+likely, not shown.
 
 The original can differ from itself: ee:0061d80b, which levels the ground under a new building, reads behind the end of the map's
 rows ([BUGS.md](BUGS.md)), and what is there depends on the process, down to the length of a file name in its environment. So before
 `check` blames us, it starts the original just as ours was, with the same names. If that does what ours did, it says so and counts
 the recording as the same. A bisect of such a difference finds nothing, or thousands of functions.
+
+## Memory that isn't set
+
+A function that reads a variable nobody has set, a block that's freed, or what is behind the end of an array
+gets another value on another machine. Often the same comes out for months, and then two machines of a network game part ways.
+`tools/memory.py check` finds such mistakes, the original's as well as ours: it plays each recording twice with the same
+functions, and fills such memory with 0 in the one and with 0xcd in the other. The state has to be the same after every tick.
+`--random 1-20` takes made-up games, `--ours` our functions, `--fills` other bytes. `netgame.py play --fills` gives
+each copy of a network game its own.
+
+`hook/fill.cpp` does it, with `TD_HOOK_FILL` in the environment: every module's imports of `malloc`, `free`, `new` and `delete`
+lead to it. New blocks are filled, with 32 bytes more behind them; so are blocks before they are given back, and at each such call
+the 1 KB of the stack below. It doesn't see: variables of the stack in functions that are called deeper or without an allocation
+in between, reads far behind a block or in front of it, and static variables. And a value that changes nothing in the state of a game goes unnoticed;
+what the hashes leave out on purpose (below) is only seen by what it leads to.
+
+`tools/memory.py places REC --ticks N` finds whose memory it is: it fills only what half of the places
+in the code allocate, then half of that. The one that's left is an address (`lle:1003891d`, the terrain's rows of points); who reads it
+has to be looked for from there, with the fields that differ (`replay.py play --dump`, with `TD_HOOK_FILL` set).
+
+In December 2026, the original against itself: all 21 recordings, 421,344 ticks, and 70 of 72 made-up games are the same. The other
+two, r600 and r606, differ by ee:0061d80b alone ([BUGS.md](BUGS.md)), on the tick on which they had differed before: with its reads
+bounded they are the same as well.
 
 ## What differed between two runs
 

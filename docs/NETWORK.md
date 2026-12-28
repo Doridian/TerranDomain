@@ -56,7 +56,8 @@ Their "from" is what the sender wrote: the server overwrites only the outer one'
 Messages go as datagrams, one in each. The server's receive buffer has
 0x200 bytes, the client's 0x240. A CT is filled while its size, the next
 input's and 0x1c stay under 0x240. Nothing limits a client's response but
-the count.
+the count, and one of more than 0x200 bytes never arrives: the player is thrown out ([BUGS.md](BUGS.md), lle:10054652).
+A port has to stop at the server's size.
 
 ## The game's messages
 
