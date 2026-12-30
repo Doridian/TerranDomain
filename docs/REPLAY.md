@@ -181,6 +181,32 @@ times and the server's figures (`multiplayer`, a slot's in `world`), and the
 terrain's colours, which differ between two runs of the original too. The game's own
 autosaves are off: another thread orders them, on any tick.
 
+## Natively
+
+```
+make portplay                                # every recording by the native build, against the original's hashes
+make portplay REC=config/ee/replay/greeks.tsv SAVES=1 SANITIZE=1
+tools/nativeplay.py REC --ticks 500 --dump 498-500:build/replay/x.dump
+```
+
+`port/programs/play.cpp` is the whole game with a renderer, a sound system and a network that do nothing
+(`port/render/`, `port/silent/`). `port/Replay.cpp` does there what the harness does to the original: it starts the
+recorded game, gives the orders, calls the ticks one after another and writes the same line of hashes after each. The
+original's hashes are those that `tools/replay.py check` keeps; a recording that was never checked has none.
+
+December 2026: all 28 recordings are the same on every tick. All together take about a minute; a recording is
+played several times as fast as by the original under Wine, and starts in a fraction of a second.
+
+`tools/nativesaves.py` has each recording saved on one tick by both and compares the files field by field, as
+`tools/scn.py` reads them. Then both files are loaded natively and the original's by the original, and all go the same
+way for 1,000 ticks. 28 of 28 do. What may differ is listed in the tool with its reason: the clock, what only
+drawing or the interface sets, and two fields that the original never sets. One of them, whether an area of resources is the
+computer player's own, isn't in a saved game either, so the original goes on with whatever was in memory (`greeks`; BUGS.md).
+
+A difference is nearly always one of rounding ([PORT.md](PORT.md), "Floating point is where they will differ first"). Dump
+the tick on both sides, find the field, and have the function that sets it print what goes in, natively and in the hook
+(status `fix` in `hooks.tsv`).
+
 ## At random
 
 `tools/replay.py random 1-20` makes games up, each from its number: the kind of map, its size, the epochs,

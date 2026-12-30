@@ -35,6 +35,7 @@ that the function only reads, whose exported name has no `const`, and that calle
 ```
 make port                      # port/ and src/ by clang, into build/port/make/ (SANITIZE=1: build/port/sanitize/)
 make porttest                  # its programs against our tools, on the player's files (NAME="maps" for some)
+make portplay                  # the recorded games, against the original's hashes (docs/REPLAY.md, "Natively"; SAVES=1)
 .env/bin/python -I tools/nativetest.py    # the tests of lle's functions, against what the original did under Wine
 ```
 
@@ -43,8 +44,9 @@ cmake, clang and libjpeg-turbo come from `flake.nix` where they aren't installed
 | | |
 | --- | --- |
 | `port/platform/` | what of Windows the engine needs, over POSIX: files, threads, events, time. A program names the folder that is `C:`; names of files don't care for case. A file opened without `b` is text as in Windows: `\r\n` is read as `\n`, and Ctrl-Z ends it |
-| `port/render/` | a renderer that draws nothing |
-| `port/programs/` | a program for each step: `archives`, `media`, `maps` |
+| `port/render/`, `port/silent/` | a renderer that draws nothing, a sound system and a network that say yes |
+| `port/Replay.cpp`, `port/StateHash.cpp` | the recordings in place of the player and the clock, and the hashes of the state |
+| `port/programs/` | a program for each step: `archives`, `media`, `maps`, `play` |
 | `port/include/algorithms.h` | `std::sort` and the others whose order is the library's own, from `src/dinkum/algorithm` |
 | `tests/lle/native.tsv` | a hash of what the original did in each test, so that `nativetest.py` runs without the game. `make difftest MOD=lle RECORD=1` writes it, and beside it, in `build/`, the records that say where a test differs |
 
@@ -61,7 +63,7 @@ A test that is to run natively, too:
 
 ## What the recordings can check
 
-This is what decides whether the port plays the same game. The 21 recordings (`config/ee/replay/`,
+This is what decides whether the port plays the same game. The 28 recordings (`config/ee/replay/`,
 [REPLAY.md](REPLAY.md)) are settings and orders of ours, as bytes. With them goes a line of hashes a tick from
 the original. A native build that starts the same game, takes the same orders on the same ticks and writes the same lines
 does what the original does, for as long as the recordings are. No other test says as much.
@@ -77,13 +79,11 @@ What a native build can write of a line: all of it, since `port/StateHash.cpp` m
 | world | the game's own checksum (ee:00545ebf), which is our code already and adds up ids and heights, not memory: **the same** |
 | players | the same: lists as their length and elements |
 
-So before anything native runs, in this order:
+What that took:
 
-1. **The hash by names.** Done: `port/StateHash.cpp`, which the hook compiles with VC6, and `make portcheck` reads with clang.
-   It hasn't run natively yet.
+1. **The hash by names.** Done: `port/StateHash.cpp`, which the hook compiles with VC6, and the native build with clang.
 2. **The reference stays the original under Wine.** Its hashes are kept by the machine that made them
-   (`~/.local/share/terrandomain/replay`), all 421,784 ticks of them. `tools/replay.py check` needs another kind of run beside
-   "ours in the hook" and "the original": the native program, with the same file of hashes as its result.
+   (`~/.local/share/terrandomain/replay`), all 494,000 ticks of them. `tools/nativeplay.py` compares the native program's with them.
 3. **What the harness pins has to be pinned in the port's own code.** It isn't a wrapper there but the way the headless
    program works: ticks of 40 ms and CTs of 8 of them, no `EEMReportStatistics`, the seed from the recording, no autosaves, the server's CTs
    replaced by the recording's.
@@ -253,7 +253,7 @@ Each step ends with something that runs and is compared. No step needs the next 
 3. *(done)* **The random maps** (`rmap`), as a program from settings and a seed to a map. Small (14 files), whole, full of
    floats and random numbers: the first proof of the arithmetic. *Test: `tests/rmap`, and the maps against the original's
    for some hundred seeds.*
-4. *(the recordings: done; saved games: next)* **The simulation without a picture**: `ee`, with a renderer that draws nothing. The game can't do without one: a
+4. *(done)* **The simulation without a picture**: `ee`, with a renderer that draws nothing. The game can't do without one: a
    map registers textures, a unit asks its model for frames. `GERasterizer`, `GEScreen`, `GESurface` and `GEMovie` have
    about a hundred functions to fill in; most return "fine", and a surface is memory. The sound likewise: 30
    functions that say yes. The server and the client talk within the process, or aren't there. *Test: the recordings. First `orders-fire`, the

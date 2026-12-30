@@ -201,6 +201,13 @@ port:
 porttest: port
 	$(PY) tools/port.py test $(NAME) $(if $(SANITIZE),--sanitize)
 
+# the recorded games played by the native build, compared with the original's hashes that `make replay` keeps
+# (docs/REPLAY.md, "Natively"; REC=file, JOBS=n, SANITIZE=1); SAVES=1: saved games, too, written by both and compared
+.PHONY: portplay
+portplay: port
+	$(PY) tools/nativeplay.py $(if $(JOBS),--jobs $(JOBS)) $(if $(SANITIZE),--sanitize) $(REC)
+	$(if $(SAVES),$(PY) tools/nativesaves.py $(if $(JOBS),--jobs $(JOBS)) $(REC))
+
 # the same with games made up from their numbers, with orders at random (N=1-20; TICKS=n, 20000 if not given)
 .PHONY: replay-random
 replay-random: hook
