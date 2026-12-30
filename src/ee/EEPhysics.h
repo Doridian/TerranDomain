@@ -65,6 +65,10 @@ public:
     KEPT GetUnknown94() const { return mUnknown94; }
 
     void FUN_00545d2a(bool isWon);                  // the game is over
+#ifdef PORT
+    void PlayTick();                                // the tick, for who gives the orders (port/Replay.h)
+    void SaveOrLoad() { FUN_005478bb(); }
+#endif
 
 private:
     void FUN_00545b79();                            // saves the game by itself

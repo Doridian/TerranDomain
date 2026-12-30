@@ -1,0 +1,329 @@
+// Plays a recording, as hook/ee/replay.cpp does in the original: always eight ticks of 40 ms for a communications tick, or
+// as many as there are to the next order, nothing from the clock or the server's own ticks, and a hash after each tick.
+#include "Replay.h"
+#include "StateHash.h"
+
+#include "../src/ee/Class_0052aa81.h"
+#include "../src/ee/EEEMStorm.h"
+#include "../src/ee/EEGameState.h"
+#include "../src/ee/EEMessages.h"
+#include "../src/ee/EEPhysics.h"
+#include "../src/ee/EEScenarioManager.h"
+#include "../src/ee/EEServer.h"
+#include "../src/ee/EEUIManager.h"
+#include "../src/ee/EEWorld.h"
+#include "../src/ee/EmpireEarth.h"
+#include "../src/lle/FSMemoryFile.h"
+#include "../src/lle/NEMessages.h"
+#include "../src/lle/TMTimer.h"
+#include "../src/lle/TSLocks.h"
+#include "../src/lle/UIForm.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <string>
+#include <unistd.h>
+#include <vector>
+
+Replay *gReplay;
+
+enum { kTicksPerSecond = 25, kTicksPerCT = 8, kFormMainScreen = 12, kTriggersVersion = 231 };
+
+// as EEServer.cpp's
+static const U32 kColors[kNumPlayerOptions] = { 0, 1, 4, 9, 2, 15, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15 };
+
+typedef std::vector<std::string> Line;              // its columns
+typedef std::vector<unsigned char> Bytes;
+
+struct Order {
+    U32 mTick;
+    bool mForce;                                    // executed whatever is selected
+    Bytes mData;
+};
+
+struct Storm {
+    U32 mTick;
+    S32 mKind;
+};
+
+static FILE *sDump;
+
+static void WriteDump(const char *text, U32 size) { fwrite(text, 1, size, sDump); }
+
+static Bytes FromHex(const std::string &text)
+{
+    Bytes bytes;
+    for (size_t i = 0; i + 1 < text.size(); i += 2)
+        bytes.push_back((unsigned char)strtoul(text.substr(i, 2).c_str(), NULL, 16));
+    return bytes;
+}
+
+static U32 NumberOf(const std::string &text) { return (U32)strtoul(text.c_str(), NULL, 10); }
+
+class Recording : public Replay {
+public:
+    explicit Recording(const ReplayArguments &arguments)
+        : mArguments(arguments), mHashes(NULL), mSeed(0), mComputers(1), mTriggersTick(0), mNext(0), mTicks(0), mBegun(0),
+          mHasBegun(false), mGameType(kGameTypeRandomMap)
+    {
+    }
+
+    bool Open();
+    virtual void Start();
+    virtual void Tick(EEPhysics &physics);
+    virtual void Take(EEPhysics &physics);
+    virtual bool IsDrawn() const { return mTicks == 0; }
+
+private:
+    bool Read(const Line &line);
+    void MakeStorms();
+    void LoadTriggers();
+    void HashTick();
+    void Finish(const char *why);
+
+    ReplayArguments mArguments;
+    FILE *mHashes;
+    U32 mSeed;
+    U32 mComputers;
+    std::string mFile;
+    std::string mCampaign;
+    std::vector<Order> mOrders;                     // by their ticks
+    std::vector<Storm> mStorms;
+    U32 mTriggersTick;
+    Bytes mTriggers;
+    size_t mNext;                                   // of the orders
+    volatile U32 mTicks;                            // played
+    U32 mBegun;
+    bool mHasBegun;
+    U32 mGameType;
+};
+
+bool ReplayOpen(const ReplayArguments &arguments)
+{
+    Recording *recording = new Recording(arguments);
+    if (!recording->Open()) {
+        delete recording;
+        return false;
+    }
+    gReplay = recording;
+    return true;
+}
+
+bool Recording::Open()
+{
+    FILE *file = (fopen)(mArguments.mRecording, "rb");
+    if (file == NULL) {
+        fprintf(stderr, "play: can't read %s\n", mArguments.mRecording);
+        return false;
+    }
+    Line line(1);
+    bool isRead = true;
+    U32 number = 1;
+    for (int c; isRead && (c = getc(file)) != EOF;) {
+        if (c == '\t') {
+            line.push_back(std::string());
+        } else if (c == '\n') {
+            isRead = Read(line);
+            if (!isRead)
+                fprintf(stderr, "play: %s:%u: unknown line %s\n", mArguments.mRecording, number, line[0].c_str());
+            line.assign(1, std::string());
+            number++;
+        } else if (c != '\r') {
+            line.back() += (char)c;
+        }
+    }
+    fclose(file);
+    if (!isRead)
+        return false;
+    mHashes = (fopen)(mArguments.mHashes, "wb");
+    if (mHashes != NULL && mArguments.mDump != NULL)
+        sDump = (fopen)(mArguments.mDump, "wb");
+    if (mHashes == NULL || (mArguments.mDump != NULL && sDump == NULL)) {
+        fprintf(stderr, "play: can't write the hashes\n");
+        return false;
+    }
+    return true;
+}
+
+bool Recording::Read(const Line &line)
+{
+    const std::string &kind = line[0];
+    if ((line.size() == 1 && kind.empty()) || kind[0] == '#' || kind == "option" || kind == "ticks")
+        return true;                                // the options are in the settings already
+    if (line.size() < 2)
+        return false;
+    if (kind == "start") {
+        mGameType = line[1] == "random" ? kGameTypeRandomMap : line[1] == "campaign" ? kGameTypeCampaign
+            : line[1] == "scenario" ? kGameTypeScenario : kGameTypeSavedGame;
+    } else if (kind == "seed") {
+        mSeed = NumberOf(line[1]);
+    } else if (kind == "computers") {
+        mComputers = NumberOf(line[1]);
+    } else if (kind == "file") {
+        mFile = line[1];
+    } else if (kind == "campaign") {
+        mCampaign = line[1];
+    } else if (kind == "storm" && line.size() >= 3) {
+        Storm storm = { NumberOf(line[1]), (S32)NumberOf(line[2]) };
+        mStorms.push_back(storm);
+    } else if (kind == "triggers" && line.size() >= 3) {
+        mTriggersTick = NumberOf(line[1]);
+        mTriggers = FromHex(line[2]);
+    } else if (kind == "order" && line.size() >= 5) {
+        Order order = { NumberOf(line[1]), line[2] != "0", FromHex(line[4]) };
+        mOrders.push_back(order);
+    } else {
+        return false;
+    }
+    return true;
+}
+
+// The process ends here: a game's own end isn't what is looked at
+void Recording::Finish(const char *why)
+{
+    fprintf(mHashes, "end\t%u\t%s\t%u\n", mTicks, why, TMGetTime() - mBegun);
+    fclose(mHashes);
+    if (sDump != NULL)
+        fclose(sDump);
+    _exit(0);
+}
+
+void Recording::Start()
+{
+    EEGameOptions &options = EEWorld::DAT_00918300.mUnknown51c;
+    if (mGameType == kGameTypeRandomMap) {
+        options = DAT_00918ea8.mValues;
+        for (U32 i = 0; i < kNumPlayerOptions; i++) {
+            EEPlayerOptions &player = options.mPlayers[i];
+            player.mType = i == 0 ? kPlayerTypeHuman : i <= mComputers ? kPlayerTypeComputer : kPlayerTypeClosed;
+            player.mPlayer = i;
+            player.mColor = kColors[i];
+            player.mCivilization = 5;
+            player.mField_34 = i == 0;
+            player.mIsReady = false;
+            player.mField_36 = true;
+        }
+    } else {
+        options.FUN_00524ed6();
+        options.SetMapType(mFile.c_str());
+        if (!mCampaign.empty())
+            options.mField_380 = UWideString(mCampaign.c_str());
+        DAT_00917588.mOptions.mGameType = 2;
+    }
+    options.mGameType = mGameType;
+    options.mField_408 = false;
+    DAT_00917588.mOptions.mField_408 = false;
+    EEServer *server = new EEServer(UWideString("EEName"), DAT_00918ea8.GetNetworkAdapter(), 0, 0, true, true);
+    DAT_0091984c = server;
+    server->StartThreads();
+    server->mNumStartLoadingResponses = 0;
+    server->StopPing();
+    server->mLoadingState = 1;
+    gUIManager->mUnknown13c = false;
+    server->ProcessLocalUserInput(new EEMStartLoading(1, mSeed), kNESlotAll);
+    gUIManager->Push(gUIManager->GetFormByID(kFormMainScreen));
+}
+
+// The game itself never makes one any more (docs/BUGS.md)
+void Recording::MakeStorms()
+{
+    EEEnvironmentManager *weather = EEWorld::DAT_00918300.mEnvironment;
+    weather->FUN_005244a9(true);                    // off without the dialog of a game's settings, and after loading
+    for (size_t i = 0; i < mStorms.size(); i++)
+        if (mStorms[i].mTick == mTicks)
+            weather->mStorms.push_back(new EEEMStorm(mStorms[i].mKind, weather));
+}
+
+// A scenario's, for this game, as the editor loads them alone
+void Recording::LoadTriggers()
+{
+    unsigned char *data = new unsigned char[mTriggers.size()];
+    memcpy(data, &mTriggers[0], mTriggers.size());
+    FSMemoryFile file(data, mTriggers.size(), 1000, true);
+    mTriggers.clear();
+    if (EEWorld::DAT_00918300.mScenarioManager->Load(0, kTriggersVersion, &file) != keseOK)
+        Finish("triggers");
+}
+
+void Recording::HashTick()
+{
+    StateLine state;
+    bool isDumped = sDump != NULL && mTicks >= mArguments.mFirstDumped && mTicks <= mArguments.mLastDumped;
+    HashState(mTicks, state, isDumped ? WriteDump : NULL, mArguments.mLastDumped - mArguments.mFirstDumped <= 100);
+    fprintf(mHashes, "%u\t%08x\t%08x\t%08x\t%08x\t%08x\t%08x\t%u\n", mTicks, state.mRandom, state.mClock, state.mUnits,
+            state.mOrder, state.mPlayers, state.mWorld, state.mUnitCount);
+    if (mTicks % 64 == 0)
+        fflush(mHashes);
+}
+
+// As many as there is time for: the world's lock is left now and then, for the threads that wait for it
+void Recording::Tick(EEPhysics &physics)
+{
+    if (!physics.mIsRunning) {
+        physics.PlayTick();
+        return;
+    }
+    U32 start = TMGetTime();
+    if (!mHasBegun) {
+        mHasBegun = true;
+        mBegun = start;
+    }
+    do {
+        U32 before = physics.mUnknownb4;
+        if (!mStorms.empty())
+            MakeStorms();
+        if (!mTriggers.empty() && mTriggersTick == mTicks)
+            LoadTriggers();
+        physics.PlayTick();
+        if (physics.mUnknownb4 != before) {
+            mTicks++;
+            HashTick();
+            if (mArguments.mTicks != 0 && mTicks >= mArguments.mTicks)
+                Finish("ticks");
+        }
+        if (physics.mUnknowne6)
+            Finish("over");
+    } while (physics.mIsRunning && TMGetTime() - start < 100);
+}
+
+void Recording::Take(EEPhysics &physics)
+{
+    std::vector<NEMessage *> due;
+    U32 taken = 0;
+    // the game orders its autosaves by way of another thread, on any tick: none
+    DAT_00918ea8.mValues.mAutoSaveInMilliseconds = 0;
+    // an order to save waits for the server's pause between two communications ticks, and there is none here
+    physics.SaveOrLoad();
+    physics.mServerMessageQueueLock->Enter();
+    while (!physics.mServerMessageQueue.empty()) {
+        NEMessage *message = physics.mServerMessageQueue.front();
+        physics.mServerMessageQueue.pop_front();
+        if (message->GetType() < kEEMEdictProposal && message->GetType() != kNEMPhysicsTick) {
+            due.push_back(message);                 // the engine's own: pausing
+        } else {
+            if (message->GetType() == kNEMPhysicsTick)
+                taken++;
+            message->Dereference();
+        }
+    }
+    for (; mNext < mOrders.size() && mOrders[mNext].mTick <= mTicks; mNext++) {
+        NEMessage *message = NEMessage::ConvertMemoryToMessage(&mOrders[mNext].mData[0]);
+        if (message == NULL)
+            continue;
+        if (EEMessage *order = dynamic_cast<EEMessage *>(message))
+            order->mIsExecutedAlways = mOrders[mNext].mForce;
+        due.push_back(message);
+    }
+    unsigned char ticks = kTicksPerCT, ticksPerSecond = kTicksPerSecond;
+    if (mNext < mOrders.size() && mOrders[mNext].mTick - mTicks < ticks)
+        ticks = (unsigned char)(mOrders[mNext].mTick - mTicks);
+    U32 count = due.size();
+    U32 processed = DAT_0091984c->GetNumberOfCTsProcessedInPhysics();
+    physics.mServerMessageQueue.push_back(new NEMPhysicsTick(ticks, count, ticksPerSecond, false, false));
+    for (U32 i = 0; i < count; i++)
+        physics.mServerMessageQueue.push_back(due[i]);
+    physics.mServerMessageQueueLock->Leave();
+    physics.FUN_005470b0();
+    DAT_0091984c->SetNumberOfCTsProcessedInPhysics(processed + taken);      // the server counts its own
+}

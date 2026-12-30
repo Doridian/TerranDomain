@@ -21,6 +21,9 @@
 #include "EEWorld.h"
 #include "EmpireEarth.h"
 #include "SavedGames.h"
+#ifdef PORT
+#include "../../port/Replay.h"
+#endif
 
 #include <stdio.h>
 #include <string.h>
@@ -233,6 +236,12 @@ bool FUN_00522a36(const char *commandLine)
     bool goesOn = true;
     bool showsMenu = true;
 
+#ifdef PORT
+    if (gReplay != NULL) {
+        gReplay->Start();
+        return true;
+    }
+#endif
     if (line.Tokenize(DAT_00913328, switches)) {
         for (std::vector<UString>::iterator i = switches.begin(); i != switches.end(); i++) {
             text = *i;

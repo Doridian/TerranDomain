@@ -4,6 +4,8 @@
   tools/kept.py [--apply] SOURCE...               sources of the module $TD_MODULE
   tools/kept.py [--apply] --by SOURCE HEADER...    headers' inline functions, as that source has them
   tools/kept.py --show FUNCTION SOURCE             what the FPU computes in a function: in which order, and what's stored
+  tools/kept.py --used SOURCE...                   values that were stored, and so rounded, but are used on from the
+                                                   register as they were: the port has to have them in a KEPT, too
 
 VC6's own listing of a source that matches the original says so: a local variable with a place in memory has a name
 there, and is rounded when it's stored; one without never is. The port's has to be a double then: KEPT (Types.h).
@@ -127,6 +129,15 @@ def look(mod: modules.Module, cpp: Path, apply: bool, by: Path | None = None) ->
 X87 = {"add": "+", "sub": "-", "mul": "*", "div": "/"}
 
 
+class Value(str):
+    """A formula, and where its value was last stored: all copies in the registers are the same one."""
+
+    stored = ("", "")
+
+    def is_rounded_by_storing(self) -> bool:
+        return " " in self or "sqrt(" in self or "(..)" in self
+
+
 class Fpu:
     """Goes through a function's listing with formulas for the values. Of code that is reached from several places it
     knows the FPU's stack as the first of them left it."""
@@ -138,9 +149,20 @@ class Fpu:
         self.at: dict[str, list[str]] = {}
         self.line = "?"
         self.is_reached = True
+        self.is_silent = False
+        self.used: dict[tuple[str, str, str], None] = {}    # what was stored, in which line, and the line of the use
 
     def say(self, text: str) -> None:
-        print(f"  {self.line:>5}  {text}")
+        if not self.is_silent:
+            print(f"  {self.line:>5}  {text}")
+
+    def use(self, *values: str) -> None:
+        for value in values:
+            if isinstance(value, Value) and value.stored[0] and value.is_rounded_by_storing():
+                self.used[(*value.stored, self.line)] = None
+
+    def push(self, text: str) -> None:
+        self.stack.append(text if isinstance(text, Value) else Value(text))
 
     def pop(self) -> str:
         return self.stack.pop() if self.stack else "?"
@@ -168,9 +190,9 @@ class Fpu:
         parts = [part.strip() for part in operands.split(",")] if operands else []
         registers = [int(i) for i in re.findall(r"ST\((\d)\)", operands)]
         if code in ("fldz", "fld1"):
-            self.stack.append(code[3:].replace("z", "0"))
+            self.push(code[3:].replace("z", "0"))
         elif code in ("fld", "fild"):
-            self.stack.append(self.st(registers[0]) if registers else self.name(parts[0]))
+            self.push(self.st(registers[0]) if registers else self.name(parts[0]))
         elif code in ("fst", "fstp", "fist", "fistp"):
             if registers:
                 if registers[0] < len(self.stack):
@@ -178,6 +200,8 @@ class Fpu:
             else:
                 how = "" if "QWORD" in operands else "round " if code[1] == "i" else "float "
                 self.say(f"{self.name(parts[0])} = {how}{self.st(0)}")
+                if how == "float " and isinstance(self.st(0), Value):
+                    self.st(0).stored = (self.name(parts[0]), self.line)
                 if "esp" in parts[0] and "$" not in parts[0]:
                     self.pushed = self.st(0)
             if code[-1] == "p":
@@ -185,10 +209,12 @@ class Fpu:
         elif code in ("fcom", "fcomp", "fcompp", "fucompp", "ftst", "ficom", "ficomp"):
             other = "0" if code == "ftst" else self.name(parts[0]) if parts and not registers else self.st((registers or [1])[0])
             self.say(f"compare {self.st(0)}  with  {other}")
+            self.use(self.st(0), other)
             for _ in range(len(code) - len(code.rstrip("p"))):
                 self.pop()
         elif code in ("fchs", "fabs", "fsqrt"):
-            self.stack.append({"fchs": "-", "fabs": "abs", "fsqrt": "sqrt"}[code] + f"({self.pop()})")
+            self.use(self.st(0))
+            self.push({"fchs": "-", "fabs": "abs", "fsqrt": "sqrt"}[code] + f"({self.pop()})")
         elif code == "fxch" and len(self.stack) > (i := (registers or [1])[-1]):
             self.stack[-1], self.stack[-1 - i] = self.stack[-1 - i], self.stack[-1]
         elif match_ := re.fullmatch(r"fi?(add|sub|mul|div)(r?)(p?)", code):
@@ -198,17 +224,18 @@ class Fpu:
             second = self.st(registers[1]) if registers else self.name(parts[0])
             if is_reversed:
                 first, second = second, first
+            self.use(first, second)
             if into < len(self.stack):
-                self.stack[-1 - into] = f"({first} {sign} {second})"
+                self.stack[-1 - into] = Value(f"({first} {sign} {second})")
             if pops:
                 self.pop()
         elif code == "call":
             called = operands.replace("DWORD PTR ", "").replace("__imp_", "")
             short = re.match(r"\?*(\w+)", called)
             if called == "_sqrt":
-                self.stack.append(f"sqrt({self.pushed})")
+                self.push(f"sqrt({self.pushed})")
             elif re.search(r"@@(?:Y[AG]|[A-Z]{1,2}[BA]?[EAI])[MN]", called):
-                self.stack.append(f"{short[1] if short else called}(..)")
+                self.push(f"{short[1] if short else called}(..)")
             elif not called.startswith("?"):
                 self.say(f"call {called}")
         elif code == "mov" and re.fullmatch(r"e[a-d]x|e[sd]i", parts[0]):
@@ -221,23 +248,30 @@ class Fpu:
         elif code == "ret":
             if self.stack:
                 self.say(f"return {self.st(0)}")
+                self.use(self.st(0))
             self.is_reached = False
 
 
 def show(mod: modules.Module, cpp: Path, wanted: str) -> int:
-    lines = cpp.read_text().split("\n")
+    """Or, with nothing wanted, all functions' values that are used on."""
+    lines = cpp.read_text("latin-1").split("\n")
     shown = 0
     for name, body in re.findall(r"^(\S+) PROC NEAR.*?$(.*?)^\S+ ENDP", listing(mod, cpp), re.M | re.S):
-        if not re.search(rf"\b{re.escape(wanted)}\b|\?{re.escape(wanted)}@", name):
+        if wanted and not re.search(rf"\b{re.escape(wanted)}\b|\?{re.escape(wanted)}@", name):
             continue
         shown += 1
-        print(name)
         fpu = Fpu()
+        fpu.is_silent = not wanted
+        if wanted:
+            print(name)
         for text in body.split("\n"):
             if source := re.match(r"; (\d+) +: (.*)", text):
                 at = int(source[1])
                 fpu.line = source[1]
-                if at <= len(lines) and lines[at - 1].strip() and lines[at - 1].strip() == source[2].strip():
+                is_here = at <= len(lines) and lines[at - 1].strip() == source[2].strip()
+                if not is_here:
+                    fpu.line = source[2].strip()                # a header's or a template's
+                if wanted and is_here and source[2].strip():
                     print(f"{at:>5}: {source[2].strip()}")
             elif label := re.match(r"(\$\w+):", text):
                 if label[1] in fpu.at and not fpu.is_reached:
@@ -248,6 +282,10 @@ def show(mod: modules.Module, cpp: Path, wanted: str) -> int:
                 if code[1][0] == "j" and code[2]:
                     fpu.say(f"{code[1]} {code[2].strip()}")
                 fpu.step(code[1], (code[2] or "").strip())
+        if not wanted:
+            for what, stored, used in fpu.used:
+                text = lines[int(stored) - 1].strip() if stored.isdigit() else ""
+                print(f"{cpp.relative_to(ROOT)}:{stored}: {what}, used in {used}: {text}")
     return shown
 
 
@@ -257,8 +295,13 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--by", type=Path)
     ap.add_argument("--show", metavar="FUNCTION")
+    ap.add_argument("--used", action="store_true")
     args = ap.parse_args()
     mod = modules.current()
+    if args.used:
+        for p in args.sources:
+            show(mod, p.resolve(), "")
+        return 0
     if args.show:
         return 0 if sum([show(mod, p.resolve(), args.show) for p in args.sources]) else 1
     print(f"kept: {sum(look(mod, p.resolve(), args.apply, args.by and args.by.resolve()) for p in args.sources)} to be doubles in the port")

@@ -38,12 +38,20 @@ add_library(engine STATIC ${engine})
 target_link_libraries(engine PUBLIC platform JPEG::JPEG)
 
 file(GLOB rmap CONFIGURE_DEPENDS "${root}/src/rmap/*.cpp")
-add_library(rmap STATIC ${rmap})
+add_library(rmap STATIC ${rmap} RandomMaps.cpp)
 target_link_libraries(rmap PUBLIC engine)
 
 file(GLOB render CONFIGURE_DEPENDS render/*.cpp)
 add_library(render STATIC ${render})
 target_link_libraries(render PUBLIC engine)
+
+file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
+add_library(game STATIC ${game} Inlines.cpp Replay.cpp StateHash.cpp)
+target_link_libraries(game PUBLIC engine)
+
+file(GLOB silent CONFIGURE_DEPENDS silent/*.cpp)
+add_library(silent OBJECT ${silent})
+target_link_libraries(silent PUBLIC game)
 
 # one program for each source in programs/
 file(GLOB programs CONFIGURE_DEPENDS programs/*.cpp)
@@ -52,6 +60,7 @@ foreach(source IN LISTS programs)
     add_executable(${name} "${source}")
     target_link_libraries(${name} PRIVATE render rmap)
 endforeach()
+target_link_libraries(play PRIVATE silent)
 
 # the tests of a module's functions, against what the original does under Wine (tools/nativetest.py). What isn't there:
 # what only the program under Wine needs, our side's containers and what the original supplies

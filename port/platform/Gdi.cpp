@@ -125,3 +125,13 @@ BOOL GetTextExtentPoint32(HDC dc, LPCSTR text, int length, SIZE *size)
 BOOL GetTextExtentPoint32A(HDC dc, LPCSTR text, int length, SIZE *size) { return GetTextExtentPoint32(dc, text, length, size); }
 
 BOOL ExtTextOutA(HDC, int, int, UINT, const RECT *, LPCSTR, UINT, const int *) { return TRUE; }
+
+int GetDeviceCaps(HDC, int what) { return what == LOGPIXELSY ? 96 : 0; }
+
+// --- pictures of the program's own: it has none
+
+HBITMAP LoadBitmap(HINSTANCE, LPCSTR) { return NULL; }
+HDC CreateCompatibleDC(HDC) { return PlatformCreateDC(NULL, 0, 0, 0, 0); }
+BOOL BitBlt(HDC, int, int, int, int, HDC, int, int, DWORD) { return FALSE; }
+HGDIOBJ GetStockObject(int) { return NULL; }
+int GetObject(HGDIOBJ, int, void *) { return 0; }

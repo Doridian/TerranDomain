@@ -775,7 +775,7 @@ void EEUnitAction::FUN_00619b9d(const UString &script, EEUnitActionMap *&actions
                         where = kInOutcomes;
                     } else {
                         delimiters = ", ";
-                        next += 5 - token.GetLength();
+                        next += (S32)(5 - token.GetLength());
                         where = kInConditions;
                     }
                     break;

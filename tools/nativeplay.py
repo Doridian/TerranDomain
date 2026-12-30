@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""The recordings (docs/REPLAY.md) played by the native build, against the original's hashes.
+
+  nativeplay.py [REC...] [--ticks N] [--jobs N] [--sanitize] [--dump FIRST-LAST:FILE]
+        each recording (default: all of config/ee/replay/) by build/port's `play`. The original's hashes are those that
+        tools/replay.py check keeps in $XDG_DATA_HOME/terrandomain/replay; a recording without them is an error.
+        Says the first tick after which the states differ, and in which part. --dump: every field hashed, of these ticks
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import replay  # noqa: E402
+import triggers  # noqa: E402
+
+ROOT = replay.ROOT
+OUT = ROOT / "build" / "replay" / "native"
+KEY = "HKEY_CURRENT_USER\\Software\\SSSI\\Empire Earth"
+# as tools/run.py sets them for the original
+SETTINGS = {"Installed From Volume": "C:", "Installed From Directory": "\\", "Rasterizer Name": "Direct3D",
+            "Game Window Width": "1024", "Game Window Height": "768", "Game Bit Depth": "32", "Texture Bit Depth": "32",
+            "Wait for VSync": "0", "Side Scroll Speed": "0", "Music Enabled": "0"}
+
+
+def settings(rec: replay.Recording) -> str:
+    lines = []
+    for key, values in ((KEY, SETTINGS), (KEY + "\\Game Options", {**replay.OPTIONS, **rec.options})):
+        lines.append(key)
+        lines += [f"{key}\t{k}\t{'number' if v.isdigit() else 'text'}\t{v}" for k, v in values.items()]
+    return "\n".join(lines) + "\n"
+
+
+def play(rec: replay.Recording, ticks: int, sanitize: bool = False, dump: str = "") -> tuple[replay.Run, str]:
+    """The run, and what the program said."""
+    own = OUT / rec.path.stem
+    shutil.rmtree(own, ignore_errors=True)
+    own.mkdir(parents=True)
+    (own / "settings.txt").write_text(settings(rec))
+    # the bytes of the triggers in place of their lines
+    text = "".join(line + "\n" for line in rec.path.read_text().splitlines() if line.split("\t")[0] not in triggers.KINDS)
+    path, hashes = OUT / f"{rec.path.stem}.rec", OUT / f"{rec.path.stem}.hash"
+    path.write_text(text + rec.triggers + "\n", encoding="cp1252")
+    hashes.unlink(missing_ok=True)
+    program = ROOT / "build" / "port" / ("sanitize" if sanitize else "make") / "play"
+    command = [program, ROOT / "orig" / "ee", own, path, hashes, str(ticks or rec.ticks)]
+    if dump:
+        span, _, file = dump.partition(":")
+        command += [*span.split("-"), os.path.abspath(file)]
+    log = OUT / f"{rec.path.stem}.log"
+    with open(log, "w") as out:
+        try:
+            code = subprocess.run(command, stdout=out, stderr=out, timeout=3600 * (4 if sanitize else 1)).returncode
+        except subprocess.TimeoutExpired:
+            code = -1
+    said = log.read_text(errors="replace").strip()
+    last = replay.last_line(hashes).split("\t")
+    if last[0] == "end":
+        return replay.Run(hashes, last[2], int(last[1]), int(last[3]) / 1000), said
+    return replay.Run(hashes, f"ended with {code}", int(last[0]) if last[0].isdigit() else 0, 0), said
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("recordings", nargs="*", type=Path)
+    parser.add_argument("--ticks", type=int, default=0)
+    parser.add_argument("--jobs", type=int, default=int(os.environ.get("TD_JOBS", "3")))
+    parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--dump", default="")
+    args = parser.parse_args()
+    kept = replay.Kept()
+    recordings = replay.recordings(args.recordings)
+    failed = 0
+    with ThreadPoolExecutor(args.jobs) as pool:
+        runs = [(rec, pool.submit(play, rec, args.ticks, args.sanitize, args.dump)) for rec in recordings]
+        for rec, future in runs:
+            run, said = future.result()
+            name = rec.path.stem
+            original = kept.get(rec, 0)
+            if original is None:
+                print(f"{name}: the original's hashes aren't kept: tools/replay.py check {name}")
+                failed += 1
+                continue
+            difference = replay.compare(run, original, args.ticks) if run.ticks else None
+            if run.ticks and not difference and run.end in ("ticks", "over"):
+                print(f"{name}: the same for {run.ticks} ticks, {run.seconds:.0f} s")
+                continue
+            failed += 1
+            print(f"{name}: differs after tick {difference.tick}: {difference.what}" if difference
+                  else f"{name}: {run.end} after tick {run.ticks}")
+            if said:
+                print("  " + "\n  ".join(said.splitlines()[-12:]))
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except replay.ReplayError as e:
+        sys.exit(f"nativeplay: {e}")

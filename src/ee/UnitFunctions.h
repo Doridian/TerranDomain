@@ -310,7 +310,7 @@ void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &til
 // the tile so many tiles away: 0 to 7 are south-west, west, north-west, north, south, south-east, east, north-east
 void FUN_00632e7c(S32 x, S32 y, S32 *otherX, S32 *otherY, S32 direction, S32 distance);
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
-KEPT FUN_00637b76(float yaw, float least, float most);     // turned by a random part of a turn, in percent
+KEPT FUN_00637b76(PASSED yaw, PASSED least, float most);     // turned by a random part of a turn, in percent
 void FUN_005f8554(float x, float y, float radius, EEPlayer *player);    // the player sees a circle
 void FUN_005f896f(float x, float y, float radius, EEPlayer *player);    // and doesn't any more
 void FUN_005f8cc4(float x, float y, float newX, float newY, float radius, EEPlayer *player);    // sees another one

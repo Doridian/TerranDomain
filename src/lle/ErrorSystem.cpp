@@ -245,7 +245,15 @@ void ESVerify(const char *file, U32 line, const char *condition)
     }
 }
 
+#ifdef PORT
+static void Abort(const char *text)
+{
+    fprintf(stderr, "%s\n", text);
+    abort();
+}
+#else
 static void Abort(const char *)
 {
     abort();
 }
+#endif

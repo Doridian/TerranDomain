@@ -19,6 +19,9 @@
 #include "LobbyWindow.h"
 #include "RTSRenderObject.h"
 #include "../common/Spend.h"
+#ifdef PORT
+#include "../../port/Replay.h"
+#endif
 
 #define RTS_FILE "C:\\sssi development\\RTS Engine\\Graphics\\RTSGraphics.cpp"
 
@@ -211,6 +214,10 @@ void RTSGraphics::FUN_0051015d(bool drawsMouse, bool showsScene)
     S32 result;
     GE2DPoint origin;
 
+#ifdef PORT
+    if (gReplay != NULL && !gReplay->IsDrawn())
+        return;
+#endif
     SPEND(16, kNoItems.size());
     if (mMovie != NULL && ((mMovie->GetIsReady() && mMovie->GetIsPlaying()) || mMovie->GetJustStarted())) {
         mIsMovieShown = true;

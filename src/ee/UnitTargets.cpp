@@ -607,7 +607,7 @@ EEComplexUnit *FUN_0062fe01(EEUnit *unit)
     EEUGAttackUnit *attack;
     EEUnit *previous = (EEUnit *)unit->mLink->mPrevious;
     EEUnit *next = (EEUnit *)unit->mLink->mNext;
-    bool isFirst = dynamic_cast<RTSDummyUnit *>(previous) != NULL || previous == NULL;
+    bool isFirst = AsHead(previous) != NULL || previous == NULL;
     bool isLast = next == NULL;
 
     while (!isFirst || !isLast) {
@@ -630,7 +630,7 @@ EEComplexUnit *FUN_0062fe01(EEUnit *unit)
                 }
             }
             previous = (EEUnit *)previous->mLink->mPrevious;
-            isFirst = dynamic_cast<RTSDummyUnit *>(previous) != NULL || previous == NULL;
+            isFirst = AsHead(previous) != NULL || previous == NULL;
         }
         if (!isLast) {
             other = next->mComplexUnit;
@@ -685,7 +685,7 @@ bool FUN_0062f730(EEComplexUnit *unit)
 
         while (!isFirst || !isLast) {
             if (!isFirst) {
-                if (dynamic_cast<RTSDummyUnit *>(previous) != NULL || (KEPT)SQUARE(x - previous->mTileX) > wide) {
+                if (AsHead(previous) != NULL || (KEPT)SQUARE(x - previous->mTileX) > wide) {
                     isFirst = true;
                 } else {
                     EEPlayer *other = (EEPlayer *)previous->mPlayer;

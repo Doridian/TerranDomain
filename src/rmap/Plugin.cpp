@@ -10,14 +10,14 @@
 
 #define PLUGIN_API extern "C" __declspec(dllexport)
 
-static S32 gType = 'rmap';
+static U32 gType = 'rmap';
 static UString gName("Default");
 
 BOOL WINAPI DllMain(HINSTANCE, DWORD, LPVOID) { return TRUE; }
 
 PLUGIN_API UString &PIMGetName() { return gName; }
 
-PLUGIN_API S32 PIMGetType() { return gType; }
+PLUGIN_API U32 PIMGetType() { return gType; }
 
 PLUGIN_API bool PIMIsValid() { return true; }
 

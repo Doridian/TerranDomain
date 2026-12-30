@@ -28,6 +28,9 @@ public:
 
 template <class T> class SmartPtr {
 public:
+#ifdef PORT
+    SmartPtr() : mPointer(NULL) {}
+#endif
     SmartPtr(const SmartPtr &other) : mPointer(Referenced(other.mPointer)) {}
     ~SmartPtr()
     {

@@ -39,6 +39,9 @@
 #include "EEUnitClass.h"
 #include "EEWorld.h"
 #include "EmpireEarth.h"
+#ifdef PORT
+#include "../../port/Replay.h"
+#endif
 
 #include <stdlib.h>
 
@@ -491,10 +494,30 @@ void EEPhysics::FUN_00546c3b()
     }
 }
 
+#ifdef PORT
 void EEPhysics::FUN_00546c63()
 {
+    if (gReplay != NULL)
+        gReplay->Tick(*this);
+    else
+        PlayTick();
+}
+
+void EEPhysics::PlayTick()
+#else
+void EEPhysics::FUN_00546c63()
+#endif
+{
+#ifdef PORT
+    if (gReplay == NULL)
+#endif
     FUN_00547365();
     if (mTicksLeft == 0) {
+#ifdef PORT
+        if (gReplay != NULL)
+            gReplay->Take(*this);
+        else
+#endif
         FUN_005470b0();
         FUN_005478bb();
     }

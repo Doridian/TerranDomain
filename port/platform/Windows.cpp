@@ -2,6 +2,8 @@
 #include <map>
 #include <string>
 
+#include <imm.h>
+
 #include "Platform.h"
 
 struct Window {
@@ -99,3 +101,66 @@ BOOL SetWindowPos(HWND window, HWND, int x, int y, int width, int height, UINT f
     place = wanted;
     return TRUE;
 }
+
+BOOL CloseWindow(HWND window) { return window != NULL; }
+BOOL RedrawWindow(HWND window, const RECT *, void *, UINT) { return window != NULL; }
+HWND SetFocus(HWND window) { return window; }
+
+BOOL GetWindowPlacement(HWND window, WINDOWPLACEMENT *placement)
+{
+    if (window == NULL)
+        return FALSE;
+    placement->showCmd = 1;               // neither small nor maximized
+    placement->rcNormalPosition = ((Window *)window)->mPlace;
+    return TRUE;
+}
+
+// Nobody sends a window messages but the program itself, and none of what it sends by this has to be waited for
+BOOL PostMessage(HWND window, UINT message, WPARAM first, LPARAM second)
+{
+    if (window == NULL)
+        return FALSE;
+    ((Window *)window)->mProcedure(window, message, first, second);
+    return TRUE;
+}
+
+void PostQuitMessage(int) {}
+HHOOK SetWindowsHookEx(int, HOOKPROC, HINSTANCE, DWORD) { return NULL; }
+BOOL UnhookWindowsHookEx(HHOOK) { return FALSE; }
+LRESULT CallNextHookEx(HHOOK, int, WPARAM, LPARAM) { return 0; }
+
+// --- the pointer and the keys
+
+short GetKeyState(int) { return 0; }
+int ShowCursor(BOOL isShown) { return isShown ? 0 : -1; }
+HCURSOR SetCursor(HCURSOR) { return NULL; }
+HCURSOR LoadCursor(HINSTANCE, LPCSTR) { return NULL; }
+HICON LoadIcon(HINSTANCE, LPCSTR) { return NULL; }
+
+// --- the clipboard: nothing on it, and nothing gets there
+
+HGLOBAL GlobalAlloc(UINT, DWORD size)
+{
+    DWORD *memory = (DWORD *)calloc(1, size + 16);
+    *memory = size;
+    return (HGLOBAL)(memory + 4);
+}
+
+void *GlobalLock(HGLOBAL memory) { return memory; }
+BOOL GlobalUnlock(HGLOBAL) { return TRUE; }
+DWORD GlobalSize(HGLOBAL memory) { return ((DWORD *)memory)[-4]; }
+BOOL OpenClipboard(HWND) { return FALSE; }
+BOOL CloseClipboard() { return FALSE; }
+BOOL EmptyClipboard() { return FALSE; }
+BOOL IsClipboardFormatAvailable(UINT) { return FALSE; }
+HANDLE GetClipboardData(UINT) { return NULL; }
+HANDLE SetClipboardData(UINT, HANDLE) { return NULL; }
+
+// --- the input of characters by an editor of the system's: there is none
+
+HIMC ImmGetContext(HWND) { return NULL; }
+BOOL ImmReleaseContext(HWND, HIMC) { return FALSE; }
+BOOL ImmSetOpenStatus(HIMC, BOOL) { return FALSE; }
+BOOL ImmNotifyIME(HIMC, DWORD, DWORD, DWORD) { return FALSE; }
+LONG ImmGetCompositionString(HIMC, DWORD, void *, DWORD) { return 0; }
+DWORD ImmGetCandidateList(HIMC, DWORD, CANDIDATELIST *, DWORD) { return 0; }

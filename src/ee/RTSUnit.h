@@ -9,6 +9,10 @@
 #include "../lle/UReferenceCounter.h"
 #include "../lle/UString.h"
 
+#ifdef PORT
+#include <typeinfo>
+#endif
+
 class FSFile;
 class RTSMap;
 class RTSPlayer;
@@ -104,6 +108,17 @@ public:
 };
 
 ASSERT_SIZE(RTSUnit, 0x2c);
+
+// The head of the list of units on the map, if that is what a unit's neighbour is (our name). It's no RTSUnit: that VC6's
+// dynamic_cast finds it all the same is more than C++ promises
+#ifdef PORT
+inline RTSDummyUnit *AsHead(RTSUnit *unit)
+{
+    return unit != NULL && typeid(*unit) == typeid(RTSDummyUnit) ? (RTSDummyUnit *)(void *)unit : NULL;
+}
+#else
+#define AsHead(unit) dynamic_cast<RTSDummyUnit *>(unit)
+#endif
 
 // for UReferenceContainer
 inline void DropReference(RTSUnit *unit)

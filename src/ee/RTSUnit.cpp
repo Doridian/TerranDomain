@@ -108,7 +108,7 @@ void RTSUnit::FUN_00628d34(RTSUnit *previous)
     RTSDummyUnit *head;
 
     FUN_00628e29();
-    head = dynamic_cast<RTSDummyUnit *>(previous);
+    head = AsHead(previous);
     if (head != NULL) {
         mLink->mNext = head->mFirst;
         mLink->mPrevious = previous;
@@ -167,7 +167,7 @@ void RTSUnit::FUN_00628e29()
     if (mLink->mNext != NULL)
         mLink->mNext->mLink->mPrevious = mLink->mPrevious;
     if (mLink->mPrevious != NULL) {
-        head = dynamic_cast<RTSDummyUnit *>(mLink->mPrevious);
+        head = AsHead(mLink->mPrevious);
         if (head != NULL)
             head->mFirst = mLink->mNext;
         else

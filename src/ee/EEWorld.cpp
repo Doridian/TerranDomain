@@ -1588,7 +1588,7 @@ void EEWorld::FUN_005310b3(RTSUnit *moved)
     if (unit == NULL)
         return;
     RTSUnit *previous = unit->mLink->mPrevious;
-    RTSDummyUnit *head = dynamic_cast<RTSDummyUnit *>((EEUnit *)previous);
+    RTSDummyUnit *head = AsHead((EEUnit *)previous);
     RTSUnit *next = unit->mLink->mNext;
     if (head != NULL && next == NULL)
         return;
@@ -1602,7 +1602,7 @@ void EEWorld::FUN_005310b3(RTSUnit *moved)
         if (previous->GetTileX() > unit->GetTileX()) {
             next = previous;
             previous = previous->mLink->mPrevious;
-            head = dynamic_cast<RTSDummyUnit *>((EEUnit *)previous);
+            head = AsHead((EEUnit *)previous);
         } else {
             previous = next;
             next = next->mLink->mNext;
@@ -1733,7 +1733,7 @@ void EEWorld::FUN_005313d6()
 
                     after = (EEUnit *)after->mLink->mPrevious;
                     do {
-                        if (dynamic_cast<RTSDummyUnit *>(after) == NULL && x < after->mTileX)
+                        if (AsHead(after) == NULL && x < after->mTileX)
                             after = (EEUnit *)after->mLink->mPrevious;
                         else
                             isFound = true;

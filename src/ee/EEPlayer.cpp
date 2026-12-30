@@ -1578,7 +1578,7 @@ void EEPlayer::FUN_00557182()
     mUnknownae4 = 0;
     mUnknownb48 = false;
     for (i = 0; i < 10; i++)
-        mUnknownab8[0][i] = 0;
+        (&mUnknownab8[0][0])[i] = 0;
     for (i = 0; i <= 16; i++) {
         mUnknowna70[i] = 0;
         mUnknownb2c[i] = true;

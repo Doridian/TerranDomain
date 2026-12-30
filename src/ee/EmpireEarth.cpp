@@ -243,21 +243,25 @@ Class_005343b0::~Class_005343b0()
 // shows it, and waits until it was drawn
 void Class_005343b0::FUN_005343f8()
 {
+#ifndef PORT                                    // the picture is a resource of the original's executable
     if (DAT_00918ea8.mValues.mIsFullScreen == true) {
         DAT_00919874 = false;
         TSScheduler::CreateThread(mThread, FUN_005344fb, this, 0, false);
         while (!DAT_00919874)
             Sleep(1);
     }
+#endif
 }
 
 void Class_005343b0::FUN_00534433()
 {
+#ifndef PORT
     if (DAT_00918ea8.mValues.mIsFullScreen == true) {
         mIsEnding = true;
         mEndThreadEvent->Wait(INFINITE);
         TSScheduler::DestroyThread(mThread);
     }
+#endif
 }
 
 LRESULT CALLBACK FUN_0053445a(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
@@ -376,7 +380,9 @@ U32 FUN_00534814(FSFileSpec &directory, const UString &pattern, bool isQuick)
     unsigned char byte;
 
     if (directory.GetFirstFile(pattern, file) == keseOK) {
+#ifndef PORT                    // ours is empty (docs/PORT.md)
         UEDecryptUString(DAT_00919760, exception);
+#endif
         do {
             path = file.GetFile();
             if (!file.GetFile().EqualsIgnoreCase(exception)) {
