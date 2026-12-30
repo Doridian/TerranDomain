@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The native build and its tests (make port, make porttest; docs/PORT.md).
 
-  tools/port.py build [--sanitize] [TARGET...]   port/ and src/ by clang, into build/port/make/
-                                                 (--sanitize: build/port/sanitize/)
+  tools/port.py build [--sanitize | --threads] [TARGET...]   port/ and src/ by clang, into build/port/make/
+                                                 (--sanitize: build/port/sanitize/; --threads: build/port/threads/,
+                                                 with the sanitizer for data that two threads use)
   tools/port.py test [--sanitize] [NAME...]      what the programs in port/programs/ do with the player's
                                                  files against what our tools read; default all, at once
 
@@ -57,16 +58,16 @@ def environment() -> dict[str, str]:
     return dict(e.split("=", 1) for e in out.stdout.decode(errors="surrogateescape").split("\0") if "=" in e)
 
 
-def folder(sanitize: bool) -> Path:
-    return BUILD / ("sanitize" if sanitize else "make")
+def folder(sanitize: bool, threads: bool = False) -> Path:
+    return BUILD / ("threads" if threads else "sanitize" if sanitize else "make")
 
 
-def build(sanitize: bool, targets: list[str]) -> None:
+def build(sanitize: bool, targets: list[str], threads: bool = False) -> None:
     env = environment()
-    at = folder(sanitize)
+    at = folder(sanitize, threads)
     if not (at / "build.ninja").exists():
         done = subprocess.run(["cmake", "-S", str(ROOT / "port"), "-B", str(at), "-G", "Ninja", "-DCMAKE_CXX_COMPILER=clang++",
-                               "-DCMAKE_C_COMPILER=clang", f"-DTD_SANITIZE={'ON' if sanitize else 'OFF'}"], env=env,
+                               "-DCMAKE_C_COMPILER=clang", f"-DTD_SANITIZE={'thread' if threads else 'address,undefined' if sanitize else ''}"], env=env,
                               capture_output=True, text=True)
         if done.returncode:
             raise SystemExit(f"port: cmake:\n{done.stdout}{done.stderr}")
@@ -243,9 +244,10 @@ def main() -> int:
     ap.add_argument("what", choices=["build", "test"])
     ap.add_argument("names", nargs="*")
     ap.add_argument("--sanitize", action="store_true")
+    ap.add_argument("--threads", action="store_true")
     args = ap.parse_args()
     if args.what == "build":
-        build(args.sanitize, args.names)
+        build(args.sanitize, args.names, args.threads)
         return 0
     return test(args.sanitize, args.names)
 

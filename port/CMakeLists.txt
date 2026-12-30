@@ -8,14 +8,25 @@ endif()
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE RelWithDebInfo)
 endif()
-option(TD_SANITIZE "with clang's address and undefined behaviour sanitizers" OFF)
+set(TD_SANITIZE "" CACHE STRING "clang's sanitizers to build with: address,undefined or thread")
 
 # the language's version and what src/ asks of the compiler are in flags.txt, each with its reason
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS flags.txt)
 file(STRINGS flags.txt flags REGEX "^[^#]")
+# A bool of any byte but 0 is true, as for VC6: scenarios have some that were never set when they were saved.
+# Not in flags.txt, as only a recent clang knows it
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag(-fno-strict-bool=nonzero TD_HAS_NONZERO_BOOL)
+if(TD_HAS_NONZERO_BOOL)
+    list(APPEND flags -fno-strict-bool=nonzero)
+    # but the state's hash has a bool's byte as it is
+    set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/StateHash.cpp" PROPERTIES COMPILE_OPTIONS -fstrict-bool)
+else()
+    message(WARNING "this clang has no -fno-strict-bool=nonzero: flags that a scenario has unset may be read wrong")
+endif()
 if(TD_SANITIZE)
-    add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
-    add_link_options(-fsanitize=address,undefined)
+    add_compile_options(-fsanitize=${TD_SANITIZE} -fno-sanitize=bool -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=${TD_SANITIZE})
 endif()
 
 set(root "${CMAKE_CURRENT_SOURCE_DIR}/..")

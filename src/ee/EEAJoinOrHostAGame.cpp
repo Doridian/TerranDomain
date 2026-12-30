@@ -71,7 +71,7 @@ bool FUN_004031e8(const UWideString &name)
 }
 
 // After a message about a game that couldn't be hosted: looks for games again
-static void FUN_004031ab(U32)
+static void FUN_004031ab(UPTR)
 {
     if (DAT_0091984c != NULL) {
         delete DAT_0091984c;

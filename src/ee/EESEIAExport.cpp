@@ -56,7 +56,7 @@ void EESEIAExport::FUN_0040164c()
     gUIManager->FUN_0065c6a9(text, 1, 0, 0, true);
 }
 
-void FUN_005607b1(U32 argument)
+void FUN_005607b1(UPTR argument)
 {
     FSFileSpec *file = (FSFileSpec *)argument;
 
@@ -83,9 +83,9 @@ S32 EESEIEExport::ProcessEvent(UIForm *form, UIEntity *)
         if (result == keseOK) {
             file.Close();
             gResource->GetString(kStringOverwrite, text);
-            manager->FUN_0065c6e5(text, 1, (U32)new FSFileSpec(file), FUN_005607b1, NULL);
+            manager->FUN_0065c6e5(text, 1, (UPTR)new FSFileSpec(file), FUN_005607b1, NULL);
         } else
-            FUN_005607b1((U32)new FSFileSpec(file));
+            FUN_005607b1((UPTR)new FSFileSpec(file));
     } else {
         gResource->GetString(kStringNoFileName, text);
         manager->FUN_0065c6a9(text, 1, 0, 0, true);

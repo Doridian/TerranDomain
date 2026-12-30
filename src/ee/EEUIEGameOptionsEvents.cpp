@@ -57,7 +57,7 @@ S32 EEUIEMGOEReturnToGame::ProcessEvent(UIForm *, UIEntity *)
     return gUserInterfaceThread->FUN_00661db4(NULL);
 }
 
-static void FUN_005d05cc(U32)
+static void FUN_005d05cc(UPTR)
 {
     DAT_0091984c->ProcessLocalUserInput(new EEMResign, kNESlotAll);
     gUserInterfaceThread->FUN_00661db4(NULL);
@@ -73,7 +73,7 @@ S32 EEUIEMGOEResign::ProcessEvent(UIForm *form, UIEntity *)
     return 0;
 }
 
-static void FUN_005d0656(U32)
+static void FUN_005d0656(UPTR)
 {
     gUserInterfaceThread->FUN_00661e1e();
 }
@@ -88,7 +88,7 @@ S32 EEUIEMGOERestartGame::ProcessEvent(UIForm *form, UIEntity *)
     return 0;
 }
 
-static void FUN_005d06b5(U32)
+static void FUN_005d06b5(UPTR)
 {
     if (DAT_0091984c->IsServer() && DAT_0091984c->GetNumberOfCTsProcessedInPhysics() > 0
         && !DAT_0091984c->GetIsMultiplayerSession()) {
@@ -189,7 +189,7 @@ S32 EEUIEMGOEGameSettings::ProcessEvent(UIForm *form, UIEntity *)
     return gUserInterfaceThread->FUN_00661e5d(form->GetManager()->GetFormByID(kFormValues));
 }
 
-static void FUN_005d0b4f(U32)
+static void FUN_005d0b4f(UPTR)
 {
     UWideString text;
 

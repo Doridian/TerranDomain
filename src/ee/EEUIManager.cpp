@@ -1045,28 +1045,28 @@ void EEUIManager::FUN_0065c634(const UWideString &text, S32 alignment, void (*ca
     form->FUN_0064afd6(text, alignment, callback, isPassword);
 }
 
-void EEUIManager::FUN_0065c66d(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), UIForm *form)
+void EEUIManager::FUN_0065c66d(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), UIForm *form)
 {
     EEUIFError *error = new EEUIFError(this);
 
     error->FUN_0064b13b(text, alignment, argument, callback, form);
 }
 
-void EEUIManager::FUN_0065c6a9(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), bool isShown)
+void EEUIManager::FUN_0065c6a9(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), bool isShown)
 {
     EEUIFError *form = new EEUIFError(this);
 
     form->FUN_0064b244(text, alignment, argument, callback, isShown);
 }
 
-void EEUIManager::FUN_0065c6e5(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32))
+void EEUIManager::FUN_0065c6e5(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR))
 {
     EEUIFError *form = new EEUIFError(this);
 
     form->FUN_0064b350(text, alignment, argument, callback, other);
 }
 
-void EEUIManager::FUN_0065c721(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32))
+void EEUIManager::FUN_0065c721(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR))
 {
     EEUIFError *form = new EEUIFError(this);
 

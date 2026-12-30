@@ -208,7 +208,7 @@ void EEUIFError::FUN_0064afd6(const UWideString &text, S32 alignment, void (*cal
     gUserInterfaceThread->FUN_00661dcd(this);
 }
 
-void EEUIFError::FUN_0064b13b(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), UIForm *form)
+void EEUIFError::FUN_0064b13b(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), UIForm *form)
 {
     UWideString name;
     GEText *label;
@@ -232,7 +232,7 @@ void EEUIFError::FUN_0064b13b(const UWideString &text, S32 alignment, U32 argume
     gUserInterfaceThread->FUN_00661dcd(this);
 }
 
-void EEUIFError::FUN_0064b244(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), bool isShown)
+void EEUIFError::FUN_0064b244(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), bool isShown)
 {
     UWideString name;
     GEText *label;
@@ -259,7 +259,7 @@ void EEUIFError::FUN_0064b244(const UWideString &text, S32 alignment, U32 argume
     gUserInterfaceThread->FUN_00661dcd(this);
 }
 
-void EEUIFError::FUN_0064b350(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32))
+void EEUIFError::FUN_0064b350(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR))
 {
     UWideString name;
     GEText *label;
@@ -289,7 +289,7 @@ void EEUIFError::FUN_0064b350(const UWideString &text, S32 alignment, U32 argume
     gUserInterfaceThread->FUN_00661dcd(this);
 }
 
-void EEUIFError::FUN_0064b4b5(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32))
+void EEUIFError::FUN_0064b4b5(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR))
 {
     UWideString name;
     GEText *label;

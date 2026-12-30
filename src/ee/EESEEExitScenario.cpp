@@ -12,7 +12,7 @@
 const S32 kStringSaveScenario = 0x271e;         // (our name)
 
 // the message box's buttons
-void FUN_0059f520(U32)
+void FUN_0059f520(UPTR)
 {
     EESEAExitScenario *action = new EESEAExitScenario;
 
@@ -29,7 +29,7 @@ S32 EESEEExitScenario::ProcessEvent(UIForm *, UIEntity *)
     return 0;
 }
 
-void FUN_0059f5a0(U32)
+void FUN_0059f5a0(UPTR)
 {
     EESEASaveScenario *action = new EESEASaveScenario;
 

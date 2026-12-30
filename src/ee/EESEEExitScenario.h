@@ -15,7 +15,7 @@ public:
 ASSERT_SIZE(EESEEExitScenario, 0xc);
 
 // the answers of its message box
-void FUN_0059f520(U32);                         // no: leaves the editor
-void FUN_0059f5a0(U32);                         // yes: saves, and leaves it then
+void FUN_0059f520(UPTR);                         // no: leaves the editor
+void FUN_0059f5a0(UPTR);                         // yes: saves, and leaves it then
 
 #endif

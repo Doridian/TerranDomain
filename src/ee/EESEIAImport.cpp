@@ -59,7 +59,7 @@ void EESEIAImport::FUN_0040164c()
                             EESEIAImportFile *file = new EESEIAImportFile;
                             file->mFile = mFile;
                             file->mIsChecked = false;
-                            gUIManager->FUN_0065c6e5(line, 1, (U32)file, FUN_00560c6a, NULL);
+                            gUIManager->FUN_0065c6e5(line, 1, (UPTR)file, FUN_00560c6a, NULL);
                         }
                     } else {
                         gResource->GetString(kStringRead, text);
@@ -79,7 +79,7 @@ void EESEIAImport::FUN_0040164c()
     }
 }
 
-void FUN_00560c6a(U32 argument)
+void FUN_00560c6a(UPTR argument)
 {
     EESEIAImportFile *file = (EESEIAImportFile *)argument;
 
@@ -108,7 +108,7 @@ S32 EESEIEImport::ProcessEvent(UIForm *form, UIEntity *)
             import->mFile = file;
             import->mIsChecked = true;
             gResource->GetString(kStringReplaces, text);
-            manager->FUN_0065c6e5(text, 1, (U32)import, FUN_00560c6a, NULL);
+            manager->FUN_0065c6e5(text, 1, (UPTR)import, FUN_00560c6a, NULL);
             file.Close();
         } else {
             gResource->GetString(kStringNoFile, text);

@@ -73,6 +73,6 @@ public:
 ASSERT_SIZE(EEClient, 0xfc);
 
 void FUN_004c36ce(U32 &);               // this machine's player leaves the game. For a message box, with a cast
-typedef void (*MessageBoxCallback)(U32);    // what EEUIManager takes (our name)
+typedef void (*MessageBoxCallback)(UPTR);    // what EEUIManager takes (our name)
 
 #endif

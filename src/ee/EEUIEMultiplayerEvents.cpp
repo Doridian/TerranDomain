@@ -245,7 +245,7 @@ bool EEWonNet::FUN_00410707()
     return key.FUN_0068bd70(kRootLocalMachine, DAT_008bad60);
 }
 
-static void FUN_004108b1(U32);
+static void FUN_004108b1(UPTR);
 
 // The message's callback: a CD key was typed
 static void FUN_004107aa(const char *text)
@@ -267,7 +267,7 @@ static void FUN_004107aa(const char *text)
 }
 
 // The message's callback: it was no key, so back to a game in the local network
-static void FUN_004108b1(U32)
+static void FUN_004108b1(UPTR)
 {
     UIEvent *event = new EEUIEMSJoinGame;
 

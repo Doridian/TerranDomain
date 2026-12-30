@@ -31,7 +31,7 @@ public:
 
 ASSERT_SIZE(EESEIEExport, 0xc);
 
-void FUN_005607b1(U32 argument);                // posts the action for a FSFileSpec, which it deletes
+void FUN_005607b1(UPTR argument);                // posts the action for a FSFileSpec, which it deletes
 
 extern U32 DAT_008ac590;                        // the version of these files
 

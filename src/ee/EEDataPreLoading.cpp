@@ -147,7 +147,7 @@ void EEDataPreLoading::FUN_004ceb47(EEPlayer *player, EETechTreeNode *node, bool
     TMGetTime();
 }
 
-static void FUN_004cede4(U32)
+static void FUN_004cede4(UPTR)
 {
     gUserInterfaceThread->FUN_00661bfe(false);
 }

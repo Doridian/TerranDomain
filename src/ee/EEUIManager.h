@@ -34,10 +34,10 @@ public:
 
     // message boxes, with GEText's alignment; the callback gets the argument when its button is pressed
     void FUN_0065c634(const UWideString &text, S32 alignment, void (*callback)(const char *), bool isPassword);    // what is typed
-    void FUN_0065c66d(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), UIForm *form);
-    void FUN_0065c6a9(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), bool isShown);
-    void FUN_0065c6e5(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
-    void FUN_0065c721(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
+    void FUN_0065c66d(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), UIForm *form);
+    void FUN_0065c6a9(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), bool isShown);
+    void FUN_0065c6e5(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR));
+    void FUN_0065c721(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR));
 
     // the panel for the selected units shows their orders, or what they can build
     void FUN_00658758();

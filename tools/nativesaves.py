@@ -49,6 +49,17 @@ def differences(a: Any, b: Any, path: str = "") -> Iterator[tuple[str, Any, Any]
         yield path, a, b
 
 
+def without_unset(value: Any) -> Any:
+    """Without the places to go back to (mUnknown118) of units that have none, which mUnknown214 says: a new unit
+    has the one of the unit that had its memory before, and which that is depends on the threads."""
+    if isinstance(value, dict):
+        gone = value.get("field_214") == -10000.0
+        return {k: None if gone and k == "value_f" else without_unset(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [without_unset(v) for v in value]
+    return value
+
+
 def short(value: Any) -> str:
     text = f"{len(value)} of them" if isinstance(value, (list, tuple, dict)) else str(value)
     return text if len(text) < 60 else text[:57] + "..."
@@ -97,7 +108,7 @@ def check(rec: replay.Recording, args: argparse.Namespace, pool: replay.Pool, in
     shutil.copy(found, ours)
     dcl = ssa.Dcl()
     lines: list[str] = []
-    all_of = list(differences(scn.parse(theirs.read_bytes(), theirs.name, dcl, True), scn.parse(ours.read_bytes(), ours.name, dcl, True)))
+    all_of = list(differences(*(without_unset(scn.parse(f.read_bytes(), f.name, dcl, True)) for f in (theirs, ours))))
     those = [d for d in all_of if not MAY_DIFFER.search(d[0])]
     lines += [f"  {where}: original {short(a)}, native {short(b)}" for where, a, b in those[:args.lines]]
     runs = {}

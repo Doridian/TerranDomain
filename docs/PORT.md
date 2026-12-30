@@ -34,6 +34,7 @@ that the function only reads, whose exported name has no `const`, and that calle
 
 ```
 make port                      # port/ and src/ by clang, into build/port/make/ (SANITIZE=1: build/port/sanitize/)
+tools/port.py build --threads  # with the sanitizer for data that two threads use, into build/port/threads/
 make porttest                  # its programs against our tools, on the player's files (NAME="maps" for some)
 make portplay                  # the recorded games, against the original's hashes (docs/REPLAY.md, "Natively"; SAVES=1)
 .env/bin/python -I tools/nativetest.py    # the tests of lle's functions, against what the original did under Wine
@@ -174,9 +175,11 @@ All 769 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too),
 | --- | --- | --- |
 | VC6's dialect | nothing left, of about 955 errors | |
 | Inline assembly | 14 places, all with a `PORT` side | rounding: `lrint` and its like |
-| A pointer kept in 32 bits | 16 of 22 calls of the message box (`FUN_0065c6e5`): what goes to the button's callback is a `U32`, and is a form, a file or an action | the argument gets a type as wide as a pointer |
+| A pointer kept in 32 bits | 16 of 22 calls of the message box (`FUN_0065c6e5`): what goes to the button's callback is a `U32`, and is a form, a file or an action | done: the argument is a `UPTR` |
 | | a timer's `DWORD user`, MCI's and the registry's handles | go with what replaces Windows |
 | A number in a pointer | about 370 casts: a saved game's references are numbers until all is loaded; threads' messages carry numbers | nothing: it works on 64 bits, gcc wants `-fpermissive` or a cast more |
+| Differences of pointers | `UMemoryPool::Delete` cut one to 32 bits, and took an item of the heap for one of a chunk | compared in full (`PORT`) |
+| `bool`s that are neither 0 nor 1 | scenarios have some that were never set when they were saved; for VC6 all but 0 is true | `-fno-strict-bool=nonzero`, which a recent clang knows (`port/CMakeLists.txt`) |
 | Files read into structs | the interface's six tables (`UIDbForm` and the like), two pictures' headers, the ambient sounds' table. The game's other tables have a reader for the port (`DbRowReader.h`) | works on x86-64, ARM and WebAssembly as it is: fixed widths, no pointers. The rule of the repository asks for readers all the same |
 | Text | multibyte in the system's code page (`mbs`, `_tcs`: `UWideString`) | a decision, below |
 | Lines that are there for VC6 | 430 `SPEND`s, 57 `#pragma`s | nothing: `SPEND` is empty there (`src/common/Spend.h`), and no compiler makes anything of the others |

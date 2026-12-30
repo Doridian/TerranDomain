@@ -58,7 +58,7 @@ S32 EEUIESLEActivateForm::ProcessEvent(UIForm *, UIEntity *)
     return 0;
 }
 
-static void FUN_005d5f2c(U32 event)
+static void FUN_005d5f2c(UPTR event)
 {
     ((UIFileListBox *)((EEUIESLEDeleteFile *)event)->mList)->DeleteSelectedFile();
 }
@@ -68,7 +68,7 @@ S32 EEUIESLEDeleteFile::ProcessEvent(UIForm *, UIEntity *)
     UWideString text;
 
     gResource->GetString(kStringDelete, text);
-    gUIManager->FUN_0065c6e5(text, 1, (U32)this, FUN_005d5f2c, NULL);
+    gUIManager->FUN_0065c6e5(text, 1, (UPTR)this, FUN_005d5f2c, NULL);
     return 0;
 }
 
@@ -95,19 +95,19 @@ S32 EEUIESLELoadFile::ProcessEvent(UIForm *form, UIEntity *)
     return 0;
 }
 
-static void FUN_005d6083(U32 action)
+static void FUN_005d6083(UPTR action)
 {
     gUserInterfaceThread->FUN_0066192f((EEAction *)action);
     ((EEAction *)action)->Dereference();
     DAT_0094138c = true;
 }
 
-static void FUN_005d60a4(U32 object)
+static void FUN_005d60a4(UPTR object)
 {
     ((UReferenceCounter *)object)->Dereference();
 }
 
-static void FUN_005d60ae(U32 message)
+static void FUN_005d60ae(UPTR message)
 {
     ((NESynchronousServer *)DAT_0091984c)->SendToAllAndWait((NEMessage *)message, 15000, 12);
     DAT_0094138c = true;
@@ -137,9 +137,9 @@ S32 EEUIESLESaveFile::ProcessEvent(UIForm *form, UIEntity *)
                     if (file.Open(1) == keseOK) {
                         file.Close();
                         gResource->GetString(kStringOverwrite, text);
-                        gUIManager->FUN_0065c6e5(text, 1, (U32)message, FUN_005d60ae, FUN_005d60a4);
+                        gUIManager->FUN_0065c6e5(text, 1, (UPTR)message, FUN_005d60ae, FUN_005d60a4);
                     } else
-                        FUN_005d60ae((U32)message);
+                        FUN_005d60ae((UPTR)message);
                 }
             } else {
                 fileName = name + mExtension;
@@ -152,9 +152,9 @@ S32 EEUIESLESaveFile::ProcessEvent(UIForm *form, UIEntity *)
                 if (file.Open(1) == keseOK) {
                     file.Close();
                     gResource->GetString(kStringOverwrite, text);
-                    gUIManager->FUN_0065c6e5(text, 1, (U32)action, FUN_005d6083, FUN_005d60a4);
+                    gUIManager->FUN_0065c6e5(text, 1, (UPTR)action, FUN_005d6083, FUN_005d60a4);
                 } else
-                    FUN_005d6083((U32)action);
+                    FUN_005d6083((UPTR)action);
             }
         } else {
             gResource->GetString(kStringNoName, text);

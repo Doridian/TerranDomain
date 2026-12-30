@@ -19,6 +19,10 @@ UISlider::UISlider(U32 id, const GERectangle &rectangle, U32 style, UIForm *form
     mIsDragging = false;
     mCurrentRangeValue = 0;
     mDragOffset = 0;
+#ifdef PORT
+    mMinRange = 1;              // the original leaves both unset, and SetRange compares them
+    mMaxRange = 0;
+#endif
     mBorderType = kBorderSunken;
     if (mStyle == kSliderHorizontal) {
         thumbSize = rectangle.GetHeight();

@@ -29,7 +29,7 @@ const S32 kStringPleaseWait = 0x7c62;
 
 const U32 kExtensionLength = 4;                     // with its dot
 
-static void FUN_004cb7f7(U32)
+static void FUN_004cb7f7(UPTR)
 {
     gUserInterfaceThread->FUN_00661db4(NULL);
 }

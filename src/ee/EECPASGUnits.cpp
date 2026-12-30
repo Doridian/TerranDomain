@@ -154,6 +154,9 @@ bool EECPASGUAirFighter::FUN_0046441c()
 
 void EECPASGUAirFighter::FUN_004637de(U32 time)
 {
+#ifdef PORT
+    Reference();                // its group may let go of it below, and this goes on (docs/BUGS.md)
+#endif
     if (mUnit->mTileX == kOffTheMap && mState != 700)
         mState = 700;
     switch (mState) {
@@ -175,6 +178,9 @@ void EECPASGUAirFighter::FUN_004637de(U32 time)
         break;
     }
     mNextUpdate = time + 1000;
+#ifdef PORT
+    Dereference();
+#endif
 }
 
 EECPASGUHelicopter::EECPASGUHelicopter(EEComplexUnit *unit, EECPAttackSubGroup *group)

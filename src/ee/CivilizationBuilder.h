@@ -87,7 +87,7 @@ S32 FUN_00667e05();                             // loads the sounds
 S32 FUN_00667e4d();
 UString FUN_00667e74();                         // the directory, whole
 S32 FUN_00667ef7(const UString &name, bool isAnswered);         // saves: asks first if the file is there
-void FUN_00668089(U32 isDone);
+void FUN_00668089(UPTR isDone);
 S32 FUN_0066838a(const UString &name);          // loads a file for the builder
 S32 FUN_00668465(const UString &name, EEPlayer *player);        // or gives a player what is in it
 S32 FUN_006685be(const UString &name, const UString &directory, UWideString &nameInFile, std::vector<unsigned short> &bonuses);
@@ -103,9 +103,9 @@ S32 FUN_00668d7b(Class_0052198c *civilization, bool isForScenario);    // or for
 S32 FUN_00668ddc(unsigned short bonus);         // buys one, 0 for the selected,
 S32 FUN_00668e9e();                             // and gives the selected one back
 S32 FUN_00668f57(UIForm *form, UIEntity *entity);       // asks whether the selected file is to be deleted
-void FUN_00668faa(U32 form);                    // and does it
+void FUN_00668faa(UPTR form);                    // and does it
 S32 FUN_0066903a(UIForm *form);                 // asks whether he is content, with points left
-void FUN_0066908d(U32 form);                    // and accepts
+void FUN_0066908d(UPTR form);                    // and accepts
 
 // the rest are our names for variables of the original
 extern FSFileSpec DAT_009434d0;                 // the file it saves

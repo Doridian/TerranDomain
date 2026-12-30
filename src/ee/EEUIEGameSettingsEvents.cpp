@@ -110,7 +110,7 @@ static void FUN_005c7296(U32 rasterizer, U32 screen, std::vector<GEVideoMode> &m
 static U32 FUN_005c7338(UIForm *form);
 static void FUN_005c74f4(UIForm *form, U32 quality);
 static S32 FUN_005c76a2(UIForm *form, U32 &mode);
-static void FUN_005c7bca(U32 form);
+static void FUN_005c7bca(UPTR form);
 static void FUN_005c7c40(UIForm *form);
 static void FUN_005c7e4a(UIForm *form, Class_0052779d settings);
 static void FUN_005c7eed(UIForm *form, Class_0052779d settings);
@@ -340,7 +340,7 @@ S32 EEUIEGSERestoreDefault::ProcessEvent(UIForm *form, UIEntity *)
     UWideString text;
 
     gResource->GetString(kStringDefaults, text);
-    gUIManager->FUN_0065c6e5(text, 1, (U32)form, FUN_005c7bca, NULL);
+    gUIManager->FUN_0065c6e5(text, 1, (UPTR)form, FUN_005c7bca, NULL);
     return 0;
 }
 
@@ -731,7 +731,7 @@ static S32 FUN_005c76a2(UIForm *form, U32 &mode)
 }
 
 // yes, the settings are to be what they were at first
-static void FUN_005c7bca(U32 form)
+static void FUN_005c7bca(UPTR form)
 {
     Class_0052779d settings = Class_0052779d::DAT_009133e8;
 

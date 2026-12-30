@@ -163,12 +163,12 @@ S32 FUN_00667ef7(const UString &name, bool isAnswered)
             if (result == keseOK) {
                 bool isDone = false;
 
-                gUIManager->FUN_0065c6e5(text, 1, (U32)&isDone, FUN_00668089, NULL);
+                gUIManager->FUN_0065c6e5(text, 1, (UPTR)&isDone, FUN_00668089, NULL);
             }
         } else {
             bool isDone = !isAnswered;
 
-            FUN_00668089((U32)&isDone);
+            FUN_00668089((UPTR)&isDone);
             result = keseOK;
         }
     } else {
@@ -180,7 +180,7 @@ S32 FUN_00667ef7(const UString &name, bool isAnswered)
     return result;
 }
 
-void FUN_00668089(U32 isDone)
+void FUN_00668089(UPTR isDone)
 {
     std::vector<U32> players;
     UWideString name(DAT_00943518->FUN_0066543a());
@@ -594,11 +594,11 @@ S32 FUN_00668f57(UIForm *form, UIEntity *)
     S32 result = gResource->GetString(kStringDelete, text);
 
     if (result == keseOK)
-        gUIManager->FUN_0065c6e5(text, 1, (U32)form, FUN_00668faa, NULL);
+        gUIManager->FUN_0065c6e5(text, 1, (UPTR)form, FUN_00668faa, NULL);
     return result;
 }
 
-void FUN_00668faa(U32 form)
+void FUN_00668faa(UPTR form)
 {
     UWideString text;
     FSFileSpec file;
@@ -618,11 +618,11 @@ S32 FUN_0066903a(UIForm *form)
     S32 result = gResource->GetString(kStringPointsLeft, text);
 
     if (result == keseOK)
-        gUIManager->FUN_0065c6e5(text, 1, (U32)form, FUN_0066908d, NULL);
+        gUIManager->FUN_0065c6e5(text, 1, (UPTR)form, FUN_0066908d, NULL);
     return result;
 }
 
-void FUN_0066908d(U32)
+void FUN_0066908d(UPTR)
 {
     UWideString name;
     bool isAccepted = FUN_00667cf0() && FUN_00667d0b();

@@ -59,7 +59,7 @@ static void FUN_005c1a28(UWideString &suffix);
 static void FUN_005c1a82(std::vector<UWideString> &completed);
 static void FUN_005c1bcd();
 
-static void FUN_004cb7f7(U32)
+static void FUN_004cb7f7(UPTR)
 {
     gUserInterfaceThread->FUN_00661db4(NULL);
 }

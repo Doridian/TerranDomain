@@ -78,10 +78,10 @@ protected:
 public:
     // Shows it with a text, with GEText's alignment. A button calls its function with the argument
     void FUN_0064afd6(const UWideString &text, S32 alignment, void (*callback)(const char *), bool isPassword);     // what is typed
-    void FUN_0064b13b(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), UIForm *form);
-    void FUN_0064b244(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), bool isShown);
-    void FUN_0064b350(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
-    void FUN_0064b4b5(const UWideString &text, S32 alignment, U32 argument, void (*callback)(U32), void (*other)(U32));
+    void FUN_0064b13b(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), UIForm *form);
+    void FUN_0064b244(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), bool isShown);
+    void FUN_0064b350(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR));
+    void FUN_0064b4b5(const UWideString &text, S32 alignment, UPTR argument, void (*callback)(UPTR), void (*other)(UPTR));
 
 private:
     // where everything is, for each kind of box

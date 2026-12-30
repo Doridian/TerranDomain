@@ -207,8 +207,8 @@ static S32 FUN_005cb9af(EEPSaveGameHeader *header);
 static S32 FUN_005cc073(EEPSaveGameHeader *header);
 static bool FUN_005c9d54();
 static bool FUN_005cabb0(U32 color);
-static void FUN_005ca702(U32 player);
-static void FUN_005ca733(U32 player);
+static void FUN_005ca702(UPTR player);
+static void FUN_005ca733(UPTR player);
 static void FUN_005ce239();
 static void FUN_005ce2c4();
 static void FUN_005ce77d(UIForm *form);
@@ -733,7 +733,7 @@ S32 EEUIELEChangePlayerType::ProcessEvent(UIForm *, UIEntity *entity)
 
                 *removed = player;
                 gResource->GetString(kStringRemovePlayer, text);
-                gUIManager->FUN_0065c6e5(text, 1, (U32)removed, FUN_005ca733, FUN_005ca702);
+                gUIManager->FUN_0065c6e5(text, 1, (UPTR)removed, FUN_005ca733, FUN_005ca702);
             }
             if (!isRemoved) {
                 EEWorld::DAT_00918300.GetGameOptions().mPlayers[player.mPlayer] = player;
@@ -749,7 +749,7 @@ S32 EEUIELEChangePlayerType::ProcessEvent(UIForm *, UIEntity *entity)
 }
 
 // He isn't removed after all
-static void FUN_005ca702(U32 player)
+static void FUN_005ca702(UPTR player)
 {
     EEPlayerOptions *kept = (EEPlayerOptions *)player;
 
@@ -758,7 +758,7 @@ static void FUN_005ca702(U32 player)
     delete (void *)kept;                    // docs/BUGS.md: its strings stay
 }
 
-static void FUN_005ca733(U32 object)
+static void FUN_005ca733(UPTR object)
 {
     UWideString unused;
     UString unused2;

@@ -40,6 +40,6 @@ public:
 
 ASSERT_SIZE(EESEIEImport, 0xc);
 
-void FUN_00560c6a(U32 argument);                // posts the action for an EESEIAImportFile, which it deletes
+void FUN_00560c6a(UPTR argument);                // posts the action for an EESEIAImportFile, which it deletes
 
 #endif

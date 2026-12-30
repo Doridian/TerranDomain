@@ -60,22 +60,22 @@ ASSERT_SIZE(EEUIECECampaignSaveContinued, 0x10);
 
 static S32 FUN_005bfad2(UIForm *form);
 static bool FUN_005bfc5f(UIForm *form);
-static void FUN_005bfdbd(U32 form);
+static void FUN_005bfdbd(UPTR form);
 static void FUN_005bfdc8(UIForm *form);
-static void FUN_005bfe2a(U32 form);
+static void FUN_005bfe2a(UPTR form);
 static S32 FUN_005bfe35(UIForm *form);
-static void FUN_005c0037(U32 form);
+static void FUN_005c0037(UPTR form);
 static void FUN_005c0042(UIForm *form);
-static void FUN_005c00c3(U32 form);
-static void FUN_005c00ea(U32 form);
-static void FUN_005c016b(U32 form);
-static void FUN_005c0186(U32 form);
+static void FUN_005c00c3(UPTR form);
+static void FUN_005c00ea(UPTR form);
+static void FUN_005c016b(UPTR form);
+static void FUN_005c0186(UPTR form);
 static bool FUN_005c019f(UIForm *form, S32 places);
-static void FUN_005c0206(U32 form);
+static void FUN_005c0206(UPTR form);
 static S32 FUN_005c0211(UIForm *form);
 static bool FUN_005c02a1(UIForm *form, UWideString &file);
 static bool FUN_005c0312(UIForm *form, UWideString &error);
-static void FUN_005c0357(U32 form);
+static void FUN_005c0357(UPTR form);
 static bool FUN_005c03c3(UIForm *form, UWideString &scenario);
 static bool FUN_005c043a(UIForm *form, UWideString &scenario);
 static bool FUN_005c04a0(UIForm *form);
@@ -101,7 +101,7 @@ static void FUN_005c0e14(UIForm *form);
 static void FUN_005c0eb2(UIForm *form);
 static void FUN_005c0f59(UIForm *form);
 
-static void FUN_004cb7f7(U32)
+static void FUN_004cb7f7(UPTR)
 {
     gUserInterfaceThread->FUN_00661db4(NULL);
 }
@@ -226,7 +226,7 @@ S32 EEUIECECampaignSelected::ProcessEvent(UIForm *form, UIEntity *)
 
     if (FUN_005bfc5f(form) == true) {
         gResource->GetString(kStringSaveBeforeOther, text);
-        gUIManager->FUN_0065c6e5(text, 1, (U32)form, FUN_005bfdbd, FUN_005bfe2a);
+        gUIManager->FUN_0065c6e5(text, 1, (UPTR)form, FUN_005bfdbd, FUN_005bfe2a);
         result = 0;
     } else
         result = FUN_005bfe35(form);
@@ -247,7 +247,7 @@ static bool FUN_005bfc5f(UIForm *form)
     return false;
 }
 
-static void FUN_005bfdbd(U32 form)
+static void FUN_005bfdbd(UPTR form)
 {
     FUN_005bfdc8((UIForm *)form);
 }
@@ -265,7 +265,7 @@ static void FUN_005bfdc8(UIForm *form)
     }
 }
 
-static void FUN_005bfe2a(U32 form)
+static void FUN_005bfe2a(UPTR form)
 {
     FUN_005bfe35((UIForm *)form);
 }
@@ -309,7 +309,7 @@ S32 EEUIECECampaignDelete::ProcessEvent(UIForm *form, UIEntity *)
 
     if (FUN_005c02a1(form, file)) {
         gResource->GetString(kStringDelete, text);
-        gUIManager->FUN_0065c6e5(text, 1, (U32)form, FUN_005c0357, NULL);
+        gUIManager->FUN_0065c6e5(text, 1, (UPTR)form, FUN_005c0357, NULL);
     } else {
         gResource->GetString(kStringNoCampaignChosen, file);
         gUIManager->FUN_0065c6a9(file, 1, 0, NULL, true);
@@ -324,14 +324,14 @@ S32 EEUIECECampaignNew::ProcessEvent(UIForm *form, UIEntity *)
 
     if (FUN_005bfc5f(form) == true) {
         gResource->GetString(kStringSaveBeforeNew, text);
-        gUIManager->FUN_0065c6e5(text, 1, (U32)form, FUN_005c0037, FUN_005c0206);
+        gUIManager->FUN_0065c6e5(text, 1, (UPTR)form, FUN_005c0037, FUN_005c0206);
         result = 0;
     } else
         result = FUN_005c0211(form);
     return result;
 }
 
-static void FUN_005c0037(U32 form)
+static void FUN_005c0037(UPTR form)
 {
     FUN_005c0042((UIForm *)form);
 }
@@ -348,20 +348,20 @@ S32 EEUIECEMainScreen::ProcessEvent(UIForm *form, UIEntity *)
 
     if (FUN_005bfc5f(form) == true) {
         gResource->GetString(kStringSaveBeforeLeaving, text);
-        ((EEUIManager *)form->GetManager())->FUN_0065c6e5(text, 1, (U32)form, FUN_005c00ea, FUN_005c00c3);
+        ((EEUIManager *)form->GetManager())->FUN_0065c6e5(text, 1, (UPTR)form, FUN_005c00ea, FUN_005c00c3);
     } else
-        FUN_005c00c3((U32)form);
+        FUN_005c00c3((UPTR)form);
     return 0;
 }
 
-static void FUN_005c00c3(U32)
+static void FUN_005c00c3(UPTR)
 {
     UWideString unused;
 
     gUserInterfaceThread->FUN_00661db4(NULL);
 }
 
-static void FUN_005c00ea(U32 form)
+static void FUN_005c00ea(UPTR form)
 {
     if (FUN_005bfad2((UIForm *)form) == 0)
         FUN_005c00c3(form);
@@ -373,13 +373,13 @@ S32 EEUIECEScenarioEditorOpen::ProcessEvent(UIForm *form, UIEntity *)
 
     if (FUN_005bfc5f(form) == true) {
         gResource->GetString(kStringSaveBeforeLeaving, text);
-        ((EEUIManager *)form->GetManager())->FUN_0065c6e5(text, 1, (U32)form, FUN_005c0186, FUN_005c016b);
+        ((EEUIManager *)form->GetManager())->FUN_0065c6e5(text, 1, (UPTR)form, FUN_005c0186, FUN_005c016b);
     } else
-        FUN_005c016b((U32)form);
+        FUN_005c016b((UPTR)form);
     return 0;
 }
 
-static void FUN_005c016b(U32 form)
+static void FUN_005c016b(UPTR form)
 {
     EEUIManager *manager = (EEUIManager *)((UIForm *)form)->GetManager();
 
@@ -387,7 +387,7 @@ static void FUN_005c016b(U32 form)
     manager->FUN_0065c75d();
 }
 
-static void FUN_005c0186(U32 form)
+static void FUN_005c0186(UPTR form)
 {
     if (FUN_005bfad2((UIForm *)form) == 0)
         FUN_005c016b(form);
@@ -407,7 +407,7 @@ static bool FUN_005c019f(UIForm *form, S32 places)
     return result;
 }
 
-static void FUN_005c0206(U32 form)
+static void FUN_005c0206(UPTR form)
 {
     FUN_005c0211((UIForm *)form);
 }
@@ -454,7 +454,7 @@ static bool FUN_005c0312(UIForm *form, UWideString &error)
     return result;
 }
 
-static void FUN_005c0357(U32 argument)
+static void FUN_005c0357(UPTR argument)
 {
     UIForm *form = (UIForm *)argument;
     UWideString error;

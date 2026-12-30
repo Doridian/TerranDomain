@@ -24,7 +24,6 @@
 ?fill@std@@YAXViterator@?$deque@*	inline in the original's deque::insert (005df61b)
 ?rbegin@?$vector@PAVEETown@@V?$allocator@PAVEETown@@@std@@@std@@QAE?AV?$reverse_vector_iterator@V?$vector_iterator@PAVEETown@@PAPAV1@AAPAV1@@std@@PAVEETown@@@2@XZ	inline in the original's EECPUnitSelector::FUN_00495033
 ?size@?$vector@PAVRTSUnit@@V?$allocator@PAVRTSUnit@@@std@@@std@@QBEIXZ	inline in the original's RTSPlayer::GetWaitingCount, which 005ba67e calls (00575324); ours has that one inline there
-?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@J@@@std@@@std@@QBEIXZ	inline in the original
 EEE3DVolcano|_$E*	what ends a static variable whose destructor is empty: a return (004f6bd2), which only atexit gets
 EESMEffect|?GiveOrder@@YAXPAVEEComplexUnit@@PAVEEUnitGoal@@J@Z	inline in the original
 EESMEffect|?IsGone@@YA_NPAVEEComplexUnit@@@Z	inline in the original

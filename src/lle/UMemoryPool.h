@@ -201,7 +201,12 @@ void UMemoryPool<T>::Delete(T *item)
 {
     U32 i;
     for (i = 0; i < mChunkCount; i++) {
+#ifdef PORT
+        // as a U32 the difference would be cut off, and one from far away be taken for an item of this chunk
+        if ((size_t)item - (size_t)mItems[i] < mItemsPerChunk * sizeof(T)) {
+#else
         if ((U32)(item - mItems[i]) < mItemsPerChunk) {
+#endif
             mCurrent = mChunks[i];
             mCurrent->Delete(item);
             ++mDeletions;
