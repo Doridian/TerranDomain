@@ -102,6 +102,10 @@ def look(mod: modules.Module, cpp: Path, apply: bool, by: Path | None = None) ->
                 kept.update(where)
             elif places[name] < len(where):
                 print(f"{label}: declared {len(where)} times, {places[name]} have a place: look")
+            stores = len(re.findall(rf"\t(?:fstp?|mov|and)\tDWORD PTR _{name}\$\d*\[ebp\](?:, |$)", segment, re.M))
+            assigned = [i for i in range(start, stop + 1) if re.search(rf"(?<![\w.>]){name} (?:[-+*/]?=) ", lines[i].split("//")[0])]
+            if places[name] and stores < len(assigned) and any(re.search(rf"(?<![\w.>]){name} [-+*/]= |(?<![\w.>]){name} = .*(?<![\w.>]){name}\b", lines[i]) for i in assigned):
+                print(f"{label}: assigned {len(assigned)} times, stored {stores}: look")
             if name in both and places[name]:
                 print(f"{label}: stored and used on unrounded: look")
             seen.update(w for w in where if places[name])

@@ -205,10 +205,8 @@ void EEPMHelicopter::FUN_00549a08(EEComplexUnit *unit)
                 y = speed;
             }
         }
-        float newX = gPhysicsThread->GetUnknown8c() * signX * x;
-        newX += unit->GetX();
-        float newY = gPhysicsThread->GetUnknown8c() * signY * y;
-        newY += unit->GetY();
+        float newX = gPhysicsThread->GetUnknown8c() * signX * x + unit->GetX();
+        float newY = gPhysicsThread->GetUnknown8c() * signY * y + unit->GetY();
         S32 tileY = UMFloor(newY);
         S32 tileX = UMFloor(newX);
         U2DPoint<S32> tile;

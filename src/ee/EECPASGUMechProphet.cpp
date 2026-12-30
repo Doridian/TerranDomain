@@ -184,8 +184,7 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot14()
     value = gPhysicsThread->FUN_005531a8(0.65f, 1.0f);
     KEPT worth = Slot20(unit);
     if (unit != NULL) {
-        value = value * 0.35f;
-        value += worth * 0.35f;
+        value = value * 0.35f + worth * 0.35f;
         unit = NULL;
         worth = Slot24(unit);
         if (unit != NULL)
@@ -551,8 +550,7 @@ KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
     value = gPhysicsThread->FUN_005531a8(0.25f, 0.7f);
     KEPT worth = Slot20(unit);
     if (unit != NULL) {
-        value = value * 0.35f;
-        value += worth * 0.35f;
+        value = value * 0.35f + worth * 0.35f;
         unit = NULL;
         worth = Slot24(unit);
         if (unit != NULL)

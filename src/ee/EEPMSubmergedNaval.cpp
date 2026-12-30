@@ -124,10 +124,10 @@ void EEPMSubmergedNaval::FUN_0054da82(EEComplexUnit *unit)
 void EEPMSubmergedNaval::FUN_00549a08(EEComplexUnit *unit)
 {
     U2DPoint<S32> tile;
-    KEPT speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
+    float speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
     bool isFree = false;
 
-    speed = unit->FUN_0046123f() > (float)speed ? unit->FUN_0046123f() : (float)speed;
+    speed = unit->FUN_0046123f() > speed ? unit->FUN_0046123f() : speed;
     float scale = DAT_008abc84;
     KEPT x = unit->GetUnknown230() * scale;
     float y = unit->GetUnknown234() * scale;
@@ -159,10 +159,16 @@ void EEPMSubmergedNaval::FUN_00549a08(EEComplexUnit *unit)
                 y = speed;
             }
         }
+#ifdef PORT
+        // VC6 stores only the sums
+        newX = gPhysicsThread->GetUnknown8c() * signX * x + unit->GetX();
+        newY = gPhysicsThread->GetUnknown8c() * signY * y + unit->GetY();
+#else
         newX = gPhysicsThread->GetUnknown8c() * signX * x;
         newX += unit->GetX();
         newY = gPhysicsThread->GetUnknown8c() * signY * y;
         newY += unit->GetY();
+#endif
         tile.SetXY(UMFloor(newX), UMFloor(newY));
         isFree = FUN_0062c7c8(tile, unit);
         if (isFree && UMAbs(unit->GetTileX() - tile.GetX()) == 1 && UMAbs(unit->GetTileY() - tile.GetY()) == 1) {

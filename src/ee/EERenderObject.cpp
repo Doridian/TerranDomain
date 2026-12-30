@@ -593,16 +593,16 @@ void EERenderObject::FUN_0050130d()
         color.SetBlue(DAT_008d2b98.GetBlue() * ambientIntensity);
 
         // the order of the sums matters while the processor keeps 24 bits
-        float share = DAT_008d2aa0[0].GetX() * DAT_008d2a70.GetX() + DAT_008d2aa0[0].GetZ() * DAT_008d2a70.GetZ();
-        share += DAT_008d2aa0[0].GetY() * DAT_008d2a70.GetY();
+        float share = DAT_008d2aa0[0].GetX() * DAT_008d2a70.GetX() + DAT_008d2aa0[0].GetZ() * DAT_008d2a70.GetZ()
+                      + DAT_008d2aa0[0].GetY() * DAT_008d2a70.GetY();
 
         if (share > 0.0f) {
             color.SetRed(color.GetRed() + sun.GetRed() * DAT_00912540.mSunIntensity * share * 0.333333f);
             color.SetGreen(color.GetGreen() + sun.GetGreen() * DAT_00912540.mSunIntensity * share * 0.333333f);
             color.SetBlue(color.GetBlue() + sun.GetBlue() * DAT_00912540.mSunIntensity * share * 0.333333f);
         }
-        share = DAT_008d2aa0[1].GetX() * DAT_008d2a70.GetX() + DAT_008d2aa0[1].GetZ() * DAT_008d2a70.GetZ();
-        share += DAT_008d2aa0[1].GetY() * DAT_008d2a70.GetY();
+        share = DAT_008d2aa0[1].GetX() * DAT_008d2a70.GetX() + DAT_008d2aa0[1].GetZ() * DAT_008d2a70.GetZ()
+                      + DAT_008d2aa0[1].GetY() * DAT_008d2a70.GetY();
         if (share > 0.0f) {
             color.SetRed(color.GetRed() + sun.GetRed() * DAT_00912540.mSunIntensity * share * 0.333333f);
             color.SetGreen(color.GetGreen() + sun.GetGreen() * DAT_00912540.mSunIntensity * share * 0.333333f);
