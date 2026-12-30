@@ -134,6 +134,9 @@ and what is stored. Where a test differs in the last bits, that is the answer. B
   `--used` lists them.
 - Where VC6 makes one expression of several assignments (`x = a * b; x += c;`), only the last is stored. The report has
   "assigned N times, stored M" for those.
+- A value without a name is stored, too, where VC6 has to put it aside: in `f(a) < f(b)` the first one is a float while the
+  second is computed, so of two equal ones the first can be "less". `std::sort` then puts them in an order that depends on
+  it. `--aside` lists such places; the port's side is `(float)f(a) < f(b)`.
 - An expression of constants is rounded to a float: `(float)(1.0f / kPi)`. So is the reciprocal that VC6 multiplies by
   where the source divides by a constant: `x / 0.9f` is `x * (float)(1.0f / 0.9f)`.
 - A small class's fields can stay in registers, too, a point's for example. They become `KEPT` locals under `PORT`.
@@ -250,7 +253,7 @@ Each step ends with something that runs and is compared. No step needs the next 
 3. *(done)* **The random maps** (`rmap`), as a program from settings and a seed to a map. Small (14 files), whole, full of
    floats and random numbers: the first proof of the arithmetic. *Test: `tests/rmap`, and the maps against the original's
    for some hundred seeds.*
-4. **The simulation without a picture**: `ee`, with a renderer that draws nothing. The game can't do without one: a
+4. *(the recordings: done; saved games: next)* **The simulation without a picture**: `ee`, with a renderer that draws nothing. The game can't do without one: a
    map registers textures, a unit asks its model for frames. `GERasterizer`, `GEScreen`, `GESurface` and `GEMovie` have
    about a hundred functions to fill in; most return "fine", and a surface is memory. The sound likewise: 30
    functions that say yes. The server and the client talk within the process, or aren't there. *Test: the recordings. First `orders-fire`, the

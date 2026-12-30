@@ -6,6 +6,8 @@
   tools/kept.py --show FUNCTION SOURCE             what the FPU computes in a function: in which order, and what's stored
   tools/kept.py --used SOURCE...                   values that were stored, and so rounded, but are used on from the
                                                    register as they were: the port has to have them in a KEPT, too
+  tools/kept.py --aside SOURCE...                  values without a name that VC6 put in memory, as a float, while it
+                                                   called something or was out of registers: `(float)` in the port
 
 VC6's own listing of a source that matches the original says so: a local variable with a place in memory has a name
 there, and is rounded when it's stored; one without never is. The port's has to be a double then: KEPT (Types.h).
@@ -216,8 +218,9 @@ class Fpu:
             else:
                 how = "" if "QWORD" in operands else "round " if code[1] == "i" else "float "
                 self.say(f"{self.name(parts[0])} = {how}{self.st(0)}")
-                if how == "float " and isinstance(self.st(0), Value):
-                    self.st(0).stored = (self.name(parts[0]), self.line)
+                top = self.st(0)
+                if how == "float " and isinstance(top, Value):
+                    top.stored = (self.name(parts[0]), self.line)
                 if "esp" in parts[0] and "$" not in parts[0]:
                     self.pushed = self.st(0)
             if code[-1] == "p":
@@ -242,8 +245,9 @@ class Fpu:
                 first, second = second, first
             self.use(first, second)
             if into < len(self.stack):
-                self.stack[-1 - into] = Value(f"({first} {sign} {second})")
-                self.stack[-1 - into].made = self.line
+                made = Value(f"({first} {sign} {second})")
+                made.made = self.line
+                self.stack[-1 - into] = made
             if pops:
                 self.pop()
         elif code == "call":
@@ -316,6 +320,44 @@ def show(mod: modules.Module, cpp: Path, wanted: str) -> int:
     return shown
 
 
+ASIDE = re.compile(r"DWORD PTR (\$T\d+\[e[bs]p(?:[+-]\d+)?\]|-?\d+\+\[e[bs]p\]|tv\d+\[e[bs]p\])")
+
+
+def aside(mod: modules.Module, cpp: Path) -> None:
+    lines = cpp.read_text("latin-1").split("\n")
+    found: dict[tuple[str, str, str], bool] = {}
+    for body in re.findall(r"^\S+ PROC NEAR.*?$(.*?)^\S+ ENDP", listing(mod, cpp), re.M | re.S):
+        fpu, held, calls = Fpu(), {}, 0
+        fpu.is_silent = True
+        for text in body.split("\n"):
+            if source := re.match(r"; (\d+) +: (.*)", text):
+                at = int(source[1])
+                is_here = at <= len(lines) and lines[at - 1].strip() == source[2].strip()
+                fpu.line = f"{source[1] if is_here else 'header'}: {source[2].strip()}"
+            elif label := re.match(r"(\$\w+):", text):
+                if label[1] in fpu.at and not fpu.is_reached:
+                    fpu.stack = list(fpu.at[label[1]])
+                if fpu.is_reached:
+                    fpu.arrive(label[1])
+                fpu.is_reached = True
+            elif code := re.match(r"\t(\w+)(?:\t([^;]*))?", text):
+                name, operands = code[1], (code[2] or "").strip()
+                calls += name == "call"
+                if place := ASIDE.search(operands):
+                    if name in ("fst", "fstp"):
+                        held[place[1]] = (str(fpu.st(0)), fpu.line, calls)
+                    elif name == "mov" and operands.startswith("DWORD PTR"):
+                        held.pop(place[1], None)
+                    elif name[0] == "f" and name[1] != "i" and place[1] in held:
+                        value, stored, before = held[place[1]]
+                        if re.search(r"\.\.\)|[-+*/] |sqrt", value):
+                            found.setdefault((stored, value, fpu.line), calls > before)
+                fpu.step(name, operands)
+    for (stored, value, used), is_over_call in sorted(found.items(), key=lambda one: not one[1]):
+        print(f"{cpp.relative_to(ROOT)}:{stored}: {value} is put aside{' over a call' if is_over_call else ''}"
+              + ("" if used == stored else f", used in {used}"))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sources", nargs="+", type=Path)
@@ -323,8 +365,13 @@ def main() -> int:
     ap.add_argument("--by", type=Path)
     ap.add_argument("--show", metavar="FUNCTION")
     ap.add_argument("--used", action="store_true")
+    ap.add_argument("--aside", action="store_true")
     args = ap.parse_args()
     mod = modules.current()
+    if args.aside:
+        for p in args.sources:
+            aside(mod, p.resolve())
+        return 0
     if args.used:
         for p in args.sources:
             show(mod, p.resolve(), "")
