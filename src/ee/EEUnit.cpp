@@ -437,7 +437,7 @@ S32 EEUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
     S32 result = RTSUnit::FUN_00628e8e(major, minor, file);
     result = file.Write(mResource);
     if (result == keseOK) {
-        result = file.Write((KEPT)mHitPoints / mUpgrade->GetHitPoints());
+        result = file.Write(float((KEPT)mHitPoints / mUpgrade->GetHitPoints()));
         if (result == keseOK) {
             result = file.Write(mResourceAmount);
             if (result == keseOK)

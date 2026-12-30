@@ -142,7 +142,15 @@ public:
     void SetColorTable(std::vector<GEColor> &colors);
 
     // tiles
-    __forceinline void DereferenceTile(U32 x, U32 y) { GETMTileRow &row = mTileRows[y]; row.mTiles[x - row.mStart].mReferenceCount--; }
+    __forceinline void DereferenceTile(U32 x, U32 y)
+    {
+#ifdef PORT
+        if (!GetIsValidTile(x, y))              // what is off the map: the original counts beside its rows
+            return;
+#endif
+        GETMTileRow &row = mTileRows[y];
+        row.mTiles[x - row.mStart].mReferenceCount--;
+    }
     bool GetIsValidTile(U32 x, U32 y) const
     {
         return y < mTileRowCount && x - mTileRows[y].mStart < mTileRows[y].mLength;
@@ -160,6 +168,10 @@ public:
     unsigned char GetWaterInfo(U32 x, U32 y) const { const GETMTileRow &row = mTileRows[y]; return row.mTiles[x - row.mStart].mWaterInfo; }
     __forceinline void ReferenceTile(U32 x, U32 y)
     {
+#ifdef PORT
+        if (!GetIsValidTile(x, y))
+            return;
+#endif
         GETMTile &tile = mTileRows[y].mTiles[x - mTileRows[y].mStart];
         if (tile.mReferenceCount > 0)
             tile.mReferenceCount++;

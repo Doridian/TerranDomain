@@ -28,6 +28,11 @@
 
 const S32 kNoMark = 68;                 // EEUnitClass::mField_334 of what the small map doesn't show
 
+#ifdef PORT
+// The original writes in front of the picture and its lists for what is in front of the map's first row or column
+static bool IsInWorld(S32 x, S32 y) { return x >= 0 && y >= 0 && x < kMiniMapWorldSize && y < kMiniMapWorldSize; }
+#endif
+
 static const float sLowestCamera = 5.0f;
 static const float sLongestFront = 32.0f;
 
@@ -77,6 +82,10 @@ void EEMiniMap::FUN_00513eea(EEDoppelganger *doppelganger, S32 x, S32 y, bool is
         mTileToWorld.Apply(tile, pixel);
         S32 pixelX = URound(pixel.GetX());
         S32 pixelY = URound(pixel.GetY());
+#ifdef PORT
+        if (!IsInWorld(pixelX, pixelY))
+            return;
+#endif
         if (doppelganger->FUN_005f3b59()->mPlayerNumber == 0) {
             S32 row = unitClass->mField_334;
             color = GEPackColor(kPixelFormatA4R4G4B4, EEColorTable::FUN_005169f5(row), 1.0f);
@@ -145,6 +154,10 @@ void EEMiniMap::FUN_005141e9(S32 x, S32 y)
     mTileToWorld.Apply(tile, pixel);
     S32 pixelX = URound(pixel.GetX());
     S32 pixelY = URound(pixel.GetY());
+#ifdef PORT
+    if (!IsInWorld(pixelX, pixelY))
+        return;
+#endif
     mSeen[pixelX][pixelY]--;
     FUN_005154d9(pixelX, pixelY);
 }
@@ -156,6 +169,10 @@ void EEMiniMap::FUN_0051426e(S32 x, S32 y)
     mTileToWorld.Apply(tile, pixel);
     S32 pixelX = URound(pixel.GetX());
     S32 pixelY = URound(pixel.GetY());
+#ifdef PORT
+    if (!IsInWorld(pixelX, pixelY))
+        return;
+#endif
     if (mSeen[pixelX][pixelY] != 0)
         mSeen[pixelX][pixelY]++;
     else
@@ -176,6 +193,10 @@ void EEMiniMap::FUN_00514305(EEDoppelganger *doppelganger, S32 x, S32 y, bool is
         mTileToWorld.Apply(tile, pixel);
         S32 pixelX = URound(pixel.GetX());
         S32 pixelY = URound(pixel.GetY());
+#ifdef PORT
+        if (!IsInWorld(pixelX, pixelY))
+            return;
+#endif
         if (doppelganger->FUN_005f3b59()->mPlayerNumber == 0) {
             S32 row = unitClass->mField_334;
             color = GEPackColor(kPixelFormatA4R4G4B4, EEColorTable::FUN_005169f5(row), 1.0f);
@@ -770,6 +791,18 @@ void EEMiniMap::FUN_00515d68(EEUnit *unit, S32 x, S32 y, S32 newX, S32 newY)
         newPixelX = URound(pixel.GetX());
         newPixelY = URound(pixel.GetY());
     }
+#ifdef PORT
+    if (x != kOffTheMap && !IsInWorld(pixelX, pixelY)) {
+        x = kOffTheMap;
+        pixelX = pixelY = kOffTheMap;
+    }
+    if (newX != kOffTheMap && !IsInWorld(newPixelX, newPixelY)) {
+        newX = kOffTheMap;
+        newPixelX = newPixelY = kOffTheMap;
+    }
+    if (x == kOffTheMap && newX == kOffTheMap)
+        return;
+#endif
     if (newPixelX == pixelX && newPixelY == pixelY) {
         mark.mX = x;
         mark.mY = y;

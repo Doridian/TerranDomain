@@ -237,9 +237,9 @@ bool EECivilizationManager::FUN_006699f0(U32 category, U32 kind, float *amount, 
         U32 at = (kind - 1) * 2;
 
         if (amount != NULL)
-            *amount = row->bonuses[at];
+            *amount = row->bonuses[(S32)at];
         if (cost != NULL)
-            *cost = row->bonuses[at + 1];
+            *cost = row->bonuses[(S32)(at + 1)];
         isThere = true;
     }
     return isThere;
