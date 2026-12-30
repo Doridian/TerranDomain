@@ -361,7 +361,7 @@ void FUN_0062cd76(EEComplexUnit *unit, EEComplexUnit *target)
             EEComplexUnit *first = dynamic_cast<EEUCGate *>(target->GetClass())->FUN_006030ea(part->GetFirstPart());
             EEComplexUnit *last = dynamic_cast<EEUCGate *>(target->GetClass())->FUN_0060310e(first->GetFirstPart());
 
-            part = unit->FUN_00406d5e(last) < unit->FUN_00406d5e(first) ? last : first;
+            part = (float)unit->FUN_00406d5e(last) < unit->FUN_00406d5e(first) ? last : first;
         }
         U2DPoint<S32> tile(part->mTileX, part->mTileY);
         EEFOFindNewTargetNearOldTarget screen(part, 25.0f);

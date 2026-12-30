@@ -94,7 +94,7 @@ EEE3DTracers::EEE3DTracers(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect
     transformation.SetElement(3, 3, 1.0f);
     SetTransformation(transformation);
     mRadius = mEffect->GetField_7c();
-    mSpeed = (U32)mEffect->GetField_8c() * 0.00001f / mPath.GetDirection().GetMagnitude();
+    mSpeed = (float)((U32)mEffect->GetField_8c() * 0.00001f) / mPath.GetDirection().GetMagnitude();
     mColor = unit->GetPlayer()->mColor;
 }
 

@@ -693,7 +693,7 @@ void EEUCAirplane::FUN_005fcaa8(EEComplexUnit *unit, bool isNew)
             float x = point.GetX();
             float y = point.GetY();
             float lane = radius * kLanes;
-            float turn = radius * kLanes / UMTan(kTurn) + lane;
+            float turn = (float)(radius * kLanes) / UMTan(kTurn) + lane;
             KEPT dx = from.GetX() - (x - turn);
             KEPT dy = from.GetY() - y;
             if (dx * dx + dy * dy <= radius * kNear) {
@@ -884,8 +884,8 @@ void EEUCAirplane::FUN_005fd3d6(EEComplexUnit *unit)
     radius = (KEPT)UMCeil(radius);
     start = x + kRunway;
     lane = radius * kLanes;
-    float width = radius * kLanes / UMTan(kTurn) + lane;
-    KEPT along = from.GetX() - (start - width);
+    float width = (float)(radius * kLanes) / UMTan(kTurn) + lane;
+    KEPT along = from.GetX() - (float)(start - width);
     KEPT across = from.GetY() - y;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(start);
@@ -931,8 +931,8 @@ void EEUCAirplane::FUN_005fd69d(EEComplexUnit *unit)
     radius = (KEPT)UMCeil(radius);
     start = y + kRunway;
     lane = radius * kLanes;
-    float width = radius * kLanes / UMTan(kTurn) + lane;
-    KEPT along = from.GetY() - (start - width);
+    float width = (float)(radius * kLanes) / UMTan(kTurn) + lane;
+    KEPT along = from.GetY() - (float)(start - width);
     KEPT across = from.GetX() - x;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(x);
@@ -978,8 +978,8 @@ void EEUCAirplane::FUN_005fd966(EEComplexUnit *unit)
     radius = (KEPT)UMCeil(radius);
     start = y - kRunway;
     lane = radius * kLanes;
-    KEPT width = radius * kLanes / UMTan(kTurn) + lane;
-    KEPT along = from.GetY() - (start - width);
+    KEPT width = (float)(radius * kLanes) / UMTan(kTurn) + lane;
+    KEPT along = from.GetY() - (float)(start - width);
     KEPT across = from.GetX() - x;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(x);
@@ -1025,8 +1025,8 @@ void EEUCAirplane::FUN_005fdc2e(EEComplexUnit *unit)
     radius = (KEPT)UMCeil(radius);
     start = x - kRunway;
     lane = radius * kLanes;
-    KEPT width = radius * kLanes / UMTan(kTurn) + lane;
-    KEPT along = from.GetX() - (start - width);
+    KEPT width = (float)(radius * kLanes) / UMTan(kTurn) + lane;
+    KEPT along = from.GetX() - (float)(start - width);
     KEPT across = from.GetY() - y;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(start);

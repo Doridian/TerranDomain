@@ -233,7 +233,7 @@ void FUN_0062cf6a(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location)
         bool isNear = false;
 
         if (projectile != NULL && (projectile->mClassType == kClassProjectile || projectile->mClassType == kClassBomb)) {
-            if (SQUARE(unit->mUpgrade->mRange + unit->mClass->mInnerCollisionSphere) >= FUN_00633541(unit, target))
+            if ((float)SQUARE(unit->mUpgrade->mRange + unit->mClass->mInnerCollisionSphere) >= FUN_00633541(unit, target))
                 isNear = FUN_0063189c(unit, target);
         } else {
             isNear = FUN_00631444(unit, target);

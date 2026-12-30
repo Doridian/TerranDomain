@@ -1586,7 +1586,7 @@ KEPT EECPDefenseCommander::FUN_0047a686(EETown *town, U32 &enemy)
 {
     std::map<U2DPoint<S32>, EECPThreat> threats;
 
-    return FUN_004759ce(town, enemy, threats, false);
+    return (float)FUN_004759ce(town, enemy, threats, false);
 }
 
 // the same code as others, which the linker folds

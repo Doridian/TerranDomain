@@ -82,7 +82,7 @@ EEE3DPulseCannonBall::EEE3DPulseCannonBall(EEUnit *unit, const GE3DPoint &target
     transformation.SetOrientationYPR(yaw, pitch, 0.0f);
     SetTransformation(transformation);
     mRadius = mEffect->GetField_7c();
-    mSpeed = (U32)mEffect->GetField_8c() * 0.00001f / mPath.GetDirection().GetMagnitude();
+    mSpeed = (float)((U32)mEffect->GetField_8c() * 0.00001f) / mPath.GetDirection().GetMagnitude();
     mSize = 1.0f;
     mOtherSize = 0.1f;
 }

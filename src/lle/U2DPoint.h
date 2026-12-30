@@ -179,7 +179,7 @@ U2DPoint<T> U2DPoint<T>::FUN_005dffe3(const U2DPoint &start, const U2DPoint &end
             if (cosine >= 0.0f)
                 result = FUN_005e04d1(cosine, start, end);
             else
-                result = FUN_0041210d(start) < FUN_0041210d(end) ? start : end;
+                result = (float)FUN_0041210d(start) < FUN_0041210d(end) ? start : end;
         }
     }
     return result;

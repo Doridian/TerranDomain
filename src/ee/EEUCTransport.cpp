@@ -231,7 +231,7 @@ bool EEUCTransport::FUN_006092f3(EEComplexUnit *container, EEComplexUnit *unit, 
         unit->FUN_005f033a(from, false);
         if (IsUnloadedAnywhere())
             isCarrier = true;
-        way = FUN_00635924(unit, to, kWay, isCarrier)
+        way = (float)FUN_00635924(unit, to, kWay, isCarrier)
             * FUN_00635924(unit, to, kWay, IsUnloadedAnywhere());
         unit->FUN_005f033a(nowhere, false);
         result = way < distance;
@@ -249,7 +249,7 @@ bool EEUCTransport::FUN_006092f3(EEComplexUnit *container, EEComplexUnit *unit, 
         unit->FUN_005f033a(from, false);
         if (IsUnloadedAnywhere())
             isCarrier = true;
-        way = FUN_00635924(unit, to, kWay, isCarrier)
+        way = (float)FUN_00635924(unit, to, kWay, isCarrier)
             * FUN_00635924(unit, to, kWay, IsUnloadedAnywhere());
         unit->FUN_005f033a(nowhere, false);
         result = containersWay + way < distance;

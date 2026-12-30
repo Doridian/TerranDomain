@@ -244,7 +244,7 @@ EEComplexUnit *EEUCBasicCitizen::FUN_005ff597(EEComplexUnit *unit, bool withoutL
                     unit->SetResource((*i)->GetResource());
                 }
                 if ((*i)->mHitPoints > 0 && (*i)->GetComplexUnit()->mUnknown340
-                    && (nearest == NULL || unit->FUN_00489d06(*i) < unit->FUN_00489d06(*i))
+                    && (nearest == NULL || (float)unit->FUN_00489d06(*i) < unit->FUN_00489d06(*i))
                     && (*i)->GetComplexUnit()->FUN_00489d06(target) <= 20.0f) {
                     nearest = (*i)->GetComplexUnit();
                     isGranary = true;
@@ -258,7 +258,7 @@ EEComplexUnit *EEUCBasicCitizen::FUN_005ff597(EEComplexUnit *unit, bool withoutL
                 EEComplexUnit *building = other->GetComplexUnit();
                 if (building != NULL && building->mHitPoints > 0 && building->mClass->FUN_00404aee() && building != last
                     && building->FUN_005e911a(unit, unit->GetResource()) && building->mUnknown340
-                    && (nearest == NULL || unit->FUN_00489d06(other) < unit->FUN_00406d5e(nearest)))
+                    && (nearest == NULL || (float)unit->FUN_00489d06(other) < unit->FUN_00406d5e(nearest)))
                     nearest = building;
             }
         }
@@ -268,7 +268,7 @@ EEComplexUnit *EEUCBasicCitizen::FUN_005ff597(EEComplexUnit *unit, bool withoutL
             if (building != NULL && building->mHitPoints > 0
                 && (building->mClass->mIndex == 36 || building->mClass->mIndex == 65) && building != last
                 && building->FUN_005e911a(unit, unit->GetResource()) && building->mUnknown340
-                && (nearest == NULL || unit->FUN_00489d06(other) < unit->FUN_00406d5e(nearest)))
+                && (nearest == NULL || (float)unit->FUN_00489d06(other) < unit->FUN_00406d5e(nearest)))
                 nearest = building;
         }
     }

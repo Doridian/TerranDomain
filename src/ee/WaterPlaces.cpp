@@ -112,8 +112,8 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
             location.SetX(x * distance + middleX);
             location.SetY(y * distance + middleY);
 
-            S32 farX = URound((distance + half) * x + middleX);
-            S32 farY = URound((distance + half) * y + middleY);
+            S32 farX = URound((float)(distance + half) * x + middleX);
+            S32 farY = URound((float)(distance + half) * y + middleY);
             S32 tileY = UMFloor(location.GetY());
             S32 tileX = UMFloor(location.GetX());
             U16 there = DAT_00917bc8.FUN_00425f9f(U2DPoint<S32>(tileX, tileY), 1);

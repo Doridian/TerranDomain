@@ -170,10 +170,11 @@ bool FUN_0062e201(const GE3DPoint &from, EEUnit *unit, EEUnitClass *unitClass, S
     return !isSearching;
 }
 
-// by which way they are from a unit (our name)
+// by which way they are from a unit (our name). The first is put aside in memory: of two with the same yaw, one can be
+// "less" than the other, and even than itself
 struct YawFrom {
     YawFrom(EEComplexUnit *unit) : mUnit(unit) {}
-    bool operator()(EEComplexUnit *a, EEComplexUnit *b) const { return FUN_0062d5a4(mUnit, a) < FUN_0062d5a4(mUnit, b); }
+    bool operator()(EEComplexUnit *a, EEComplexUnit *b) const { return (float)FUN_0062d5a4(mUnit, a) < FUN_0062d5a4(mUnit, b); }
 
     EEComplexUnit *mUnit;
 };

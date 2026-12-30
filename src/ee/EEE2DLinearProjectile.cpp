@@ -157,7 +157,7 @@ S32 EEE2DLinearProjectile::Slot30()
     mTime = 0.0f;
     mDrawnFrame = 0;
     SetRadius(mEffect->GetField_7c());
-    mSpeed = (U32)mEffect->mField_8c * 0.00001f / mPath.GetDirection().GetMagnitude();
+    mSpeed = (float)((U32)mEffect->mField_8c * 0.00001f) / mPath.GetDirection().GetMagnitude();
     return result;
 }
 

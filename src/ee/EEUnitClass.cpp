@@ -2095,7 +2095,7 @@ void EEUnitClass::FUN_00621277(EEComplexUnit *unit, const GE3DPoint &from, const
     GEVector way;
     std::vector<GE3DPoint> points;
     // half of the circle it turns in is as long
-    float step = unit->FUN_0046123f() * 2.0f / unit->FUN_0054a4e7();
+    float step = (float)(unit->FUN_0046123f() * 2.0f) / unit->FUN_0054a4e7();
     float height = unit->mClass->mField_1d4;
 
     way.SetX(end.GetX() - start.GetX());
@@ -2620,7 +2620,7 @@ void EEUnitClass::FUN_006225e7(EEComplexUnit *unit)
         if (unit->mClass->mField_3b0 && unit->mVelocity > 0.0f && attack != NULL && attack->mKind == kGoalAttackUnit) {
             KEPT reach = unit->mClass->mInnerCollisionSphere * 2.0f + 5.0f;
             bool isFirst = false;
-            if (to.GetX() > 0.1f && reach * reach > from.DistanceToSquared(to)) {
+            if (to.GetX() > 0.1f && (float)(reach * reach) > from.DistanceToSquared(to)) {
                 isFirst = (U32)attack->mUnknown3c < 1;
                 unit->FUN_005e9770();
             }

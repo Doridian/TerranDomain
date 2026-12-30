@@ -63,7 +63,7 @@ EEComplexUnit *EEPPatrolGroup::FUN_005526e3(S32 x, S32 y)
         nearest = mPoints.front();
         for (std::vector<EEComplexUnit *>::iterator it = mPoints.begin() + 1; it != mPoints.end(); ++it) {
             EEComplexUnit *point = *it;
-            if (point->FUN_004446ae(x, y) < nearest->FUN_004446ae(x, y))
+            if ((float)point->FUN_004446ae(x, y) < nearest->FUN_004446ae(x, y))
                 nearest = point;
         }
     }

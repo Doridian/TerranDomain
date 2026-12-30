@@ -278,7 +278,7 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                                             S32 x = start.GetX();
                                             S32 y = start.GetY();
 
-                                            if (one->FUN_004446ae(x, y) < wonder->FUN_004446ae(x, y))
+                                            if ((float)one->FUN_004446ae(x, y) < wonder->FUN_004446ae(x, y))
                                                 wonder = one;
                                         }
                                     }

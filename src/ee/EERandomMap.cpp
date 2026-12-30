@@ -222,7 +222,7 @@ void EERandomMap::FUN_0066b921()
                 y = 0.0f;
                 for (; tries < mMap.maxLoopCount; tries++) {
                     float angle = mMap.random.Generate() * kUMTwoPi - 3.1415927f;
-                    float distance = mMap.random.Generate() * (start.y - start.x) + start.x;
+                    float distance = mMap.random.Generate() * (float)(start.y - start.x) + start.x;
                     x = UMCos(angle) * distance + areaX;
                     y = UMSin(angle) * distance + areaY;
                     S32 tileX = UMFloor(x);
