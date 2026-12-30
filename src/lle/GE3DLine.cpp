@@ -144,10 +144,17 @@ bool GE3DLine::Intersects(const GE3DPlane &plane, float &at) const
 {
     GEVector offset(plane.GetPoint().GetX() - mStart.GetX(), plane.GetPoint().GetY() - mStart.GetY(),
                     plane.GetPoint().GetZ() - mStart.GetZ());
-    float slope = plane.GetNormal().DotProduct(mDirection);
+    KEPT slope = plane.GetNormal().DotProduct(mDirection);
 
     if (slope != 0.0f) {
+#ifdef PORT
+        // the offset is in registers
+        at = (((KEPT)plane.GetPoint().GetZ() - mStart.GetZ()) * plane.GetNormal().GetZ()
+              + ((KEPT)plane.GetPoint().GetY() - mStart.GetY()) * plane.GetNormal().GetY()
+              + ((KEPT)plane.GetPoint().GetX() - mStart.GetX()) * plane.GetNormal().GetX()) / slope;
+#else
         at = offset.DotProduct(plane.GetNormal()) / slope;
+#endif
         return true;
     }
     return false;

@@ -9,6 +9,14 @@
 
 #include <stdio.h>
 
+#ifdef PORT
+#if __has_include(<jpeglib.h>)      // the build has it; tools/portcheck.py does without
+#include <jpeglib.h>
+#define HAS_JPEGLIB
+#endif
+#endif
+#ifndef HAS_JPEGLIB
+
 #define JPEG_LIB_VERSION 62
 #define JPOOL_IMAGE 1
 
@@ -276,5 +284,7 @@ void jpeg_destroy_decompress(j_decompress_ptr info);
 
 #define jpeg_create_compress(info) jpeg_CreateCompress((info), JPEG_LIB_VERSION, sizeof(jpeg_compress_struct))
 #define jpeg_create_decompress(info) jpeg_CreateDecompress((info), JPEG_LIB_VERSION, sizeof(jpeg_decompress_struct))
+
+#endif
 
 #endif

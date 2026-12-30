@@ -264,7 +264,10 @@ U32 UIManager::AddToVisibleForms(UIForm *form)
 {
     U32 index = 0;
     if (!(mVisibleForms.size() > 0) && mFormStack.back() == form) {
-        if (mVisibleForms.back() != form) {
+#ifndef PORT                    // there is none: it's what's in memory before the first one's place
+        if (mVisibleForms.back() != form)
+#endif
+        {
             index = mVisibleForms.size();
             mVisibleForms.push_back(form);
             form->Open();

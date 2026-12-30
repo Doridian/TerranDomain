@@ -42,6 +42,12 @@ static GE3DLine RandomLine(Test &t)
     return GE3DLine(start, direction);
 }
 
+template <class T>
+static bool IsInReach(const T &place)
+{
+    return UMAbs(place.GetX()) < 1e6f && UMAbs(place.GetY()) < 1e6f && UMAbs(place.GetZ()) < 1e6f;
+}
+
 DIFFTEST(LineSphere, "?Intersects@GE3DLine@@QBE_NABVGE3DPoint@@MAAM@Z")
 {
     bool (GE3DLine::*intersects)(const GE3DPoint &, float, float &) const;
@@ -51,8 +57,17 @@ DIFFTEST(LineSphere, "?Intersects@GE3DLine@@QBE_NABVGE3DPoint@@MAAM@Z")
         GE3DPoint center = RandomPoint(t);
         float radius = t.OneIn(3) ? Coordinate(t) : t.RandomFloat(0.0f, 1000.0f);
         float at = 1234.0f;
-        t.Put((line.*intersects)(center, radius, at));
-        t.Put(at);
+        bool result = (line.*intersects)(center, radius, at);
+        // what comes to infinity or no number: VC6 takes that for less than, equal to and not more than any
+        // other, and other compilers for none of it
+        if (IsInReach(line.GetStart()) && IsInReach(line.GetDirection()) && IsInReach(center)
+            && UMAbs(radius) < 1e6f) {
+            t.Put(result);
+            t.Put(at);
+        } else {
+            t.PutOwn(result);
+            t.PutOwn(&at, sizeof(at));
+        }
     }
 }
 

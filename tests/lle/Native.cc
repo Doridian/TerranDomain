@@ -60,7 +60,7 @@ template <class T>
 __attribute__((used)) static void Construct(void *place) { new (place) T; }
 
 template <class T>
-__attribute__((used)) static void Destroy(T *object) { object->T::~T(); }
+__attribute__((used, noinline, optnone)) static void Destroy(T *object) { object->T::~T(); }
 
 template <class T>
 __attribute__((used)) static void Copy(void *place, const T &other) { new (place) T(other); }

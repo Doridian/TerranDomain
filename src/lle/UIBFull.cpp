@@ -48,8 +48,14 @@ S32 UIBFull::DrawBackground(const GERectangle &rectangle)
 
     GERectangle whole = mForm->GetRectangle();
     float tileWidth = (whole.GetWidth() + 1.0f) / mTextureRectangle.GetWidth() * width;
+#ifdef PORT
+    KEPT exactTileHeight = (whole.GetHeight() + 1.0f) / mTextureRectangle.GetHeight() * height;
+    float tileHeight = exactTileHeight;
+#else
     float tileHeight = (whole.GetHeight() + 1.0f) / mTextureRectangle.GetHeight() * height;
-    U32 firstRow = UMFloor((clipped.GetTop() - whole.GetTop()) / tileHeight);
+#define exactTileHeight tileHeight
+#endif
+    U32 firstRow = UMFloor((clipped.GetTop() - whole.GetTop()) / exactTileHeight);
     U32 lastRow = UMFloor((clipped.GetBottom() - whole.GetTop()) / tileHeight);
     U32 firstColumn = UMFloor((clipped.GetLeft() - whole.GetLeft()) / tileWidth);
     U32 lastColumn = UMFloor((clipped.GetRight() - whole.GetLeft()) / tileWidth);
@@ -61,8 +67,16 @@ S32 UIBFull::DrawBackground(const GERectangle &rectangle)
     for (U32 row = firstRow; row <= lastRow; row++) {
         for (U32 column = firstColumn; column <= lastColumn; column++) {
             U32 index = mNumberColumns * row + column;
+#ifdef PORT
+            // the location is in registers, and so is the height less one
+            KEPT left = column * tileWidth + whole.GetLeft();
+            KEPT top = row * tileHeight + whole.GetTop();
+            float acrossTile = tileWidth - 1.0f;
+            tile = GERectangle(left, top, acrossTile + left, tileHeight - 1.0f + top);
+#else
             GE2DPoint location(column * tileWidth + whole.GetLeft(), row * tileHeight + whole.GetTop());
             tile = GERectangle(location, tileWidth, tileHeight);
+#endif
             if (tile.And(clipped, part)) {
                 mBitmaps[index]->ComputeStretchedCoordsAndScale(tile, part, textureRectangle, screen);
                 mBitmaps[index]->SetLocation(part.GetTopLeft());

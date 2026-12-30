@@ -709,7 +709,7 @@ bool NESynchronousServer::TuneForSlowCPU()
     unsigned short time = mMessageManager->GetSlowestPhysicsTickTime();
     if (time == 0)
         time = 1;
-    mPTsPerSecond = (unsigned char)(1000.0f / (time * mPTRateTuning));
+    mPTsPerSecond = (unsigned char)(S32)(1000.0f / (time * mPTRateTuning));
     if (mPTsPerSecond > mMaxPTsPerSecond) {
         mPTsPerSecond = (unsigned char)mMaxPTsPerSecond;
         if (mSlowCPUCount < 1)

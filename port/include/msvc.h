@@ -65,6 +65,14 @@ inline int td_fsetpos(FILE *file, const td_fpos_t *place) { return fseeko(file, 
 // Dinkumware's, called when its own checks fail; the engine sets it to 0
 namespace std { extern void (*gPointerToAssertFunction)(const char *, unsigned long, const char *); }
 
+// of a float these compute in double, as VC6's do: C++ has overloads that round
+#define acos(value) acos((double)(value))
+#define cos(value) cos((double)(value))
+#define log(value) log((double)(value))
+#define pow(value, exponent) pow((double)(value), (double)(exponent))
+#define sin(value) sin((double)(value))
+#define sqrt(value) sqrt((double)(value))
+
 // _controlfp's (float.h)
 #define _MCW_RC 0x00000300
 #define _RC_NEAR 0x00000000

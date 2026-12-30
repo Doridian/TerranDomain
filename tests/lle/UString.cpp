@@ -29,7 +29,7 @@ static UString RandomString(Test &t, S32 maximumLength, const char *characters =
         t.RandomText(string.mText + length + 1, rest - 1, characters);
         string.mText[length + rest] = '\0';
     }
-    return string;
+    return UString(string);                 // a copy, whether or not the compiler could do without
 }
 
 DIFFTEST(StringAssign, "??4UString@@QAEAAV0@ABV0@@Z")

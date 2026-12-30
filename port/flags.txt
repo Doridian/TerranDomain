@@ -11,6 +11,8 @@
 -fno-strict-aliasing
 -fwrapv
 -fno-delete-null-pointer-checks
+# messages are deleted as their header alone, which is less than was allocated
+-fno-sized-deallocation
 # a product and a sum are rounded each
 -ffp-contract=off
 # floats are computed as doubles and rounded where they are stored, as on the original's x87 at 53 bits

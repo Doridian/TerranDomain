@@ -1169,7 +1169,7 @@ void GETerrainMesh::SetColorSet(U32 x, U32 y, U32 colorSet)
 void GETerrainMesh::SetWaterColorSet(U32 x, U32 y)
 {
     GETMPointRow &row = mPointRows[y];
-    U32 index = (U32)((mColorSets[mWaterColorSetID].size() - 1)
+    U32 index = (U32)(S32)((mColorSets[mWaterColorSetID].size() - 1)
                       * (mInverseWaterDepth * row.mPoints[x - row.mStart].mZ));
     if (index >= mColorSets[mWaterColorSetID].size())
         index = mColorSets[mWaterColorSetID].size() - 1;

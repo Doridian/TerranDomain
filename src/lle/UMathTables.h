@@ -5,6 +5,8 @@
 #ifndef LLE_UMATHTABLES_H
 #define LLE_UMATHTABLES_H
 
+#include "../common/Types.h"
+
 #define PI 3.1415927f
 
 enum {

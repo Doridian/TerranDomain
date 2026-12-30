@@ -91,7 +91,9 @@ Everything after it may change the game.
 ## Phase 4 and 5: the platform layer and the native port
 
 What is in the way, in which order it's built and what each step is tested
-with is in docs/PORT.md.
+with is in docs/PORT.md. Done: the engine without a window (archives, models, textures and the
+tests of its functions) and the random maps, both the same as the original's. Next: the simulation
+without a picture.
 
 SDL3, one modern renderer in place of the two DirectDraw ones, sound, and
 video, then the 64-bit build. Fixes for the original's bugs and limits

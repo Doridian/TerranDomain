@@ -147,6 +147,9 @@ def write_table(program: Path) -> Path:
                 continue
         else:
             found = known.get(key(name), {})
+        # a constructor or destructor can be there twice, the second one for the classes on top of it
+        found = {m: at for m, at in found.items()
+                 if not any(m.replace(f"{kind}2E", f"{kind}1E") in found.keys() - {m} for kind in "CD")}
         if len(set(found.values())) == 1:
             lines.append(f"{name}\t{next(iter(found.values())) - main}\n")
     out = program.with_suffix(".tsv")

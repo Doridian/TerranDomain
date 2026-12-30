@@ -221,7 +221,7 @@ S32 __fastcall LoadSurface(OF_THIS(Surface *surface), FSFileSpec &file, unsigned
 void PutTexture(GETexture *texture)
 {
     sTest->Put(texture->GetReferenceCount());
-    sTest->Put(&texture->mStage.mColorMode, sizeof(GETStage) - sizeof(GETexture *));
+    sTest->Put(&texture->mStage.mColorMode, BYTES_TO(&texture->mStage, mColorMode, mMipMapBias));
     sTest->Put(texture->mFrameTopLeftCorner.GetU());
     sTest->Put(texture->mFrameTopLeftCorner.GetV());
     sTest->Put((U32)(UPTR)texture->mScreen);
@@ -237,7 +237,7 @@ void PutTexture(GETexture *texture)
     sTest->Put(texture->mNumMipLevelsToDrop);
     sTest->Put(texture->mIsPromoted);
     sTest->Put(texture->mHasChanged);
-    sTest->Put(texture->mCreateMIPMaps);
+    sTest->Put((U32)*(unsigned char *)&texture->mCreateMIPMaps);   // no constructor sets it
 }
 
 typedef void (GETexture::*TextureConstructor)(GETextureManager *);
@@ -253,6 +253,7 @@ DIFFTEST(LoadTexture, "GETexture::Load")
     char path[MAX_PATH];
     U32 newsBefore;
     U32 i;
+    bool isAfterFailure = true;                 // or it's the first
 
     Begin(t);
     t.Function(load);
@@ -286,7 +287,13 @@ DIFFTEST(LoadTexture, "GETexture::Load")
         bool isOutOfMemory = isInMemory && t.OneIn(8);
 
         // with those of the case before that are still there
-        if (t.OneIn(4) || t.GetCase() == 0) {
+        bool isNew = t.OneIn(4) || isAfterFailure;
+        isAfterFailure = isOutOfMemory;
+        if (isOutOfMemory && t.IsNotForPort())
+            continue;
+        if (isNew) {
+            sNextSurface = 0;
+            sSurfaceCount = 0;
             texture.Clear();
             (texture->*construct)(0);
         }
@@ -444,7 +451,7 @@ DIFFTEST(RefreshTextures, "GETextureManager::RefreshAllTextures")
 
         sHasFailures = false;
         (manager->*constructManager)(0);
-        manager->mTexturePath = (FSPath *)0x4321;
+        manager->mTexturePath = (FSPath *)0x4320;
         manager->mScreen = (GEScreen *)0x8765;
         for (i = 0; i < count; i++) {
             GETexture *texture = textures[i][0];

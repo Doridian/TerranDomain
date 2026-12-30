@@ -32,6 +32,7 @@ import json
 import os
 import struct
 import subprocess
+import threading
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
@@ -60,7 +61,7 @@ class Dcl:
         lib = ROOT / "build" / "ssa" / f"libdcl-{digest}.so"
         if not lib.exists():
             lib.parent.mkdir(parents=True, exist_ok=True)
-            tmp = lib.with_suffix(f".{os.getpid()}.tmp")
+            tmp = lib.with_suffix(f".{os.getpid()}-{threading.get_ident()}.tmp")
             cc = os.environ.get("CC", "cc")
             try:
                 subprocess.run([cc, "-std=c11", "-O2", "-fPIC", "-shared", "-o", str(tmp), str(src)], check=True)

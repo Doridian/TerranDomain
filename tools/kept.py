@@ -14,8 +14,8 @@ Reports, and with --apply writes into the source:
   a cast, which doesn't round what is in the register          (float)(a / b)       (KEPT)(a / b)
   a parameter that is changed and never stored                 float x              PASSED x
 
-(the headers' declarations are changed by hand), and only reports what needs a look: a name declared more than once in a function, of which some have a place; a
-variable that is stored and used on from the register (fst). An inline function's parameters are looked at by hand,
+(the headers' declarations are changed by hand), and only reports what needs a look: a name declared more than once in a
+function, of which some have a place; a variable that is stored and used on from the register (fst). An inline function's parameters are looked at by hand,
 in the listing (build/kept/): a $T with a number is the place of one.
 """
 from __future__ import annotations

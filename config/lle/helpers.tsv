@@ -2,4 +2,3 @@
 # (docs/DECOMPILING.md, "Helpers without a name"; tools/audit.py): symbol (* stands for anything), where it's
 # inline. What calls them is in equiv.tsv, and is tested with them. A function that the original does have goes in
 # symbols.tsv and equiv.tsv. Sorted.
-?size@?$vector@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@V?$allocator@UIndexedPoint@?$U2DGrahamsAlgorithm@M@@@std@@@std@@QBEIXZ	inline in the original

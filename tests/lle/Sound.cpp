@@ -112,7 +112,7 @@ void PutInstance(SESMInstanceNode *node)
     if (node == 0)
         return;
     sTest->Put(node->GetReferenceCount());
-    sTest->Put(&node->mCategory, (char *)&node->mSample - (char *)&node->mCategory);
+    sTest->Put(&node->mCategory, BYTES_TO(node, mCategory, mChannel));
     PutSound(node->mSample);
     sTest->Put(node->mVolume);
     sTest->Put(node->mPan);
@@ -158,6 +158,9 @@ KEPT RandomVolume()
     return sTest->RandomFloat(0.0f, 1.0f);
 }
 
+// the case's threads change how the processor computes, which is one more thing the port hasn't
+bool sChangesModes;
+
 DWORD Wait(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds)
 {
     sTest->Put((U32)count);
@@ -166,9 +169,9 @@ DWORD Wait(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds)
     sTest->Put((U32)milliseconds);
     PutManager();
     // others have changed it meanwhile, and what is heard
-    if (sTest->OneIn(3))
+    if (sChangesModes && sTest->OneIn(3))
         _controlfp(_PC_24, _MCW_PC);
-    if (sTest->OneIn(3))
+    if (sChangesModes && sTest->OneIn(3))
         _controlfp(_RC_DOWN, _MCW_RC);
     for (U32 i = 0; i < kSoundCount; i++)
         if (sTest->OneIn(6))
@@ -319,6 +322,9 @@ DIFFTEST(Scavenger, "SESoundManager::Scavenger")
     while (t.Case(200)) {
         U32 control = _controlfp(0, 0);
 
+        sChangesModes = t.OneIn(2);
+        if (sChangesModes && t.IsNotForPort())
+            continue;
         MakeManager();
         sManager->mLock = lock;
         sManager->mScavengerThreadExitEvent = events[0];

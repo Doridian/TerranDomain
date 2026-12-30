@@ -223,7 +223,7 @@ static void PutServer(Test &t, NESynchronousServer *server)
     // the pointers: only the constructor sets them, some not when it fails
     void **end = (void **)&server->mPTRateTuning;
     for (void **pointer = (void **)&server->mMessageManager; pointer != end; pointer++)
-        t.Put(*pointer == 0 ? 0 : *pointer == (void *)0xcdcdcdcd ? 1 : 2);
+        t.Put(*pointer == 0 ? 0 : (UPTR)*pointer == (UPTR)-1 / 0xff * 0xcd ? 1 : 2);
     t.Put(&server->mPTRateTuning, BYTES_TO(server, mPTRateTuning, mLaggingIsSerious));
 }
 
@@ -307,14 +307,18 @@ DIFFTEST(ServerCopy, "??0NESynchronousServer@@QAE@ABV0@@Z")
         for (i = 0; i < 13; i++)
             (&server->mDebugInfo.mUnused0)[i] = t.Random();
         // the pointers too: it copies them as they are
-        unsigned char *rest = (unsigned char *)&server->mMessageManager;
-        while (rest != (unsigned char *)(server + 1))
+        for (void **pointer = (void **)&server->mMessageManager; pointer != (void **)&server->mPTRateTuning; pointer++)
+            *pointer = (void *)(UPTR)t.Random();
+        unsigned char *rest = (unsigned char *)&server->mPTRateTuning;
+        for (i = BYTES_TO(server, mPTRateTuning, mLaggingIsSerious); i > 0; i--)
             *rest++ = (unsigned char)t.Random();
+        // between two fields: some compilers copy that, too
+        memset(&server->mGameState + 1, 0xcd, (unsigned char *)&server->mCurrentPhysicsTick - &server->mGameState - 1);
         NESynchronousServer *copied = (NESynchronousServer *)operator new(sizeof(NESynchronousServer));
         (copied->*copy)(*server);
         PutServer(t, copied);
         t.Put(memcmp(&copied->mMessageManager, &server->mMessageManager,
-                     sizeof(NESynchronousServer) - offsetof(NESynchronousServer, mMessageManager)));
+                     BYTES_TO(server, mMessageManager, mLaggingIsSerious)) == 0);
         t.Put(copied->mName == server->mName);
     }
 }

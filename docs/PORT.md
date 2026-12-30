@@ -30,6 +30,35 @@ the system's, not `src/dinkum/`.
 `UNCHANGED` (`src/common/Types.h`) is `const` for the port and nothing for VC6. It stands before a parameter
 that the function only reads, whose exported name has no `const`, and that callers pass a temporary to.
 
+## The native build
+
+```
+make port                      # port/ and src/ by clang, into build/port/make/ (SANITIZE=1: build/port/sanitize/)
+make porttest                  # its programs against our tools, on the player's files (NAME="maps" for some)
+.env/bin/python -I tools/nativetest.py    # the tests of lle's functions, against what the original did under Wine
+```
+
+cmake, clang and libjpeg-turbo come from `flake.nix` where they aren't installed.
+
+| | |
+| --- | --- |
+| `port/platform/` | what of Windows the engine needs, over POSIX: files, threads, events, time. A program names the folder that is `C:`; names of files don't care for case. A file opened without `b` is text as in Windows: `\r\n` is read as `\n`, and Ctrl-Z ends it |
+| `port/render/` | a renderer that draws nothing |
+| `port/programs/` | a program for each step: `archives`, `media`, `maps` |
+| `port/include/algorithms.h` | `std::sort` and the others whose order is the library's own, from `src/dinkum/algorithm` |
+| `tests/lle/native.tsv` | a hash of what the original did in each test, so that `nativetest.py` runs without the game. `make difftest MOD=lle RECORD=1` writes it, and beside it, in `build/`, the records that say where a test differs |
+
+The programs do as the original or our tools do with all of the game's archives, models and textures, with 300 random maps
+after each of the generator's steps, and in all 110 tests of the engine's functions. The same with clang's sanitizers.
+
+A test that is to run natively, too:
+
+- `Put`s nothing that depends on 32 bits or on VC6 (`PutOwn` is for that): `BYTES_TO` for a part of a struct, not `sizeof`,
+  which has the padding behind the last field; whether `memcmp` is 0, not what it returns.
+- Leaves out what can't be the same with `t.IsNotForPort()`: a `new` that fails, the FPU's modes changed by another thread.
+- Has no infinity or NaN compared: VC6 takes a NaN for less than, and for equal to, any number.
+- Draws its random numbers one in a statement. The order within one is the compiler's.
+
 ## What the recordings can check
 
 This is what decides whether the port plays the same game. The 21 recordings (`config/ee/replay/`,
@@ -85,10 +114,31 @@ registers or has to, not where the C++ has an `=`. ([SIMULATION.md](SIMULATION.m
   clang's `-ffp-eval-method=double` computes in doubles and rounds at a cast, an assignment or a call: tried on
   clang 23, it also compares unrounded and takes the root unrounded, as the x87 does.
 - What's left is where the C++ has a local `float` or a function's `float` that VC6 kept in a register, unrounded.
-  There the port's variable has to be a `double`, and only the matched code says where: a word for it as for
-  `UNCHANGED`, put in where a test differs. How many there are isn't known.
-- VC6 changes the order of sums: `GE3DLine::Intersects` (lle:1002568d) adds in another order than its C++ says. Where
-  a test differs in the last bit, look there second.
+  There the port's variable has to be a `double`, and only the matched code says where: the words below.
+- VC6 changes the order of sums of three and more: `GE3DLine::Intersects` (lle:1002568d) adds in another order than its C++
+  says. The source is written in that order where VC6 still compiles it to the same, else there is a `PORT` side.
+
+The words (`src/common/Types.h`), all `float` for VC6:
+
+| | in the port | for |
+| --- | --- | --- |
+| `KEPT` | `double` | a local without a place in memory; what a function returns, which is always in the register; a cast `(KEPT)`, as VC6's `(float)` doesn't round what is in the register |
+| `PASSED` | a type of its own, passed as a `float` | a parameter that the function changes in the register |
+| `KEPT_OF(T)` | `double` for a `float`, else `T` | the same in templates |
+
+`tools/kept.py` finds them in VC6's own listing of a source that matches: a variable with a place in memory has a name there.
+`--apply` writes them into the source. `--show FUNCTION SOURCE` prints what the FPU computes, line by line: the order,
+and what is stored. Where a test differs in the last bits, that is the answer. By hand, then:
+
+- A value that is stored and used on (`fst`) is unrounded for the uses right behind and rounded for the later ones.
+- A small class's fields can stay in registers, too, a point's for example. They become `KEPT` locals under `PORT`.
+- An inline function's argument arrives unrounded (`UMFastMath::Sqrt`).
+- `sqrt`, `pow` and the others compute in `double` for a `float`, too, as VC6's do; C++ has overloads that don't
+  (`port/include/msvc.h`).
+- A `float` that doesn't fit the integer it is converted to is undefined in C++. VC6 takes the low bits of a 64-bit integer:
+  `(unsigned char)(S32)x`, `(U32)(S32)x`. The sanitizers find them.
+
+`rmap` and `lle` have been gone through. `ee` hasn't.
 
 gcc with `-mfpmath=387` and the FPU at 53 bits is the same arithmetic as the original's, but it chooses its own places to store,
 exists on x86 only, and WebAssembly has no such thing. It is good for finding out whether a difference is one of rounding.
@@ -97,7 +147,7 @@ exists on x86 only, and WebAssembly has no such thing. It is good for finding ou
 
 - **`std::sort` puts equal elements in an order of its own**, and there are 123 calls, most of them the computer player's. The port takes
   the algorithms from `src/dinkum/algorithm` (sort, stable_sort, the heap's, random_shuffle), which match the
-  original's. `std::random_shuffle` doesn't exist any more from C++17 on, and the order in which it draws random numbers is part of the game.
+  original's (`port/include/algorithms.h`). `std::random_shuffle` doesn't exist any more from C++17 on, and the order in which it draws random numbers is part of the game.
 - `map`, `set`, `vector`, `deque` and `list` go through their elements in an order that the standard fixes, so the
   compiler's own will do. `multimap::insert` puts a key that's already there behind the others, as the original's does.
 - **Nothing in the simulation goes by an address**, as far as the types show. No `std::sort` without a
@@ -184,12 +234,12 @@ Most of it is behind interfaces that the original has: one source calls the regi
 
 Each step ends with something that runs and is compared. No step needs the next one.
 
-1. **`src/` passes** and has everything it needs: `port/blocked.tsv` empty, and `make portlink` content, so only what is
+1. *(done)* **`src/` passes** and has everything it needs: `port/blocked.tsv` empty, and `make portlink` content, so only what is
    replaced. No new files, only `src/`. *Test: `make match` as ever.*
-2. **`lle` without a window**: `FS`, `U`, `UM`, `GE`'s mathematics and models, `TS`, `TM`, `ES`. A program on the command line reads
+2. *(done)* **`lle` without a window**: `FS`, `U`, `UM`, `GE`'s mathematics and models, `TS`, `TM`, `ES`. A program on the command line reads
    the archives. *Test: every member of every `.ssa` the same as `tools/ssa.py`'s; every `.cem` and `.sst` read to the
    end; the tests of `tests/lle` natively against what they print under Wine.*
-3. **The random maps** (`rmap`), as a program from settings and a seed to a map. Small (14 files), whole, full of
+3. *(done)* **The random maps** (`rmap`), as a program from settings and a seed to a map. Small (14 files), whole, full of
    floats and random numbers: the first proof of the arithmetic. *Test: `tests/rmap`, and the maps against the original's
    for some hundred seeds.*
 4. **The simulation without a picture**: `ee`, with a renderer that draws nothing. The game can't do without one: a

@@ -66,4 +66,6 @@ target_link_libraries(difftest-lle PRIVATE -Wl,--whole-archive engine -Wl,--no-w
 set_source_files_properties("${root}/src/lle/ErrorSystem.cpp" "${root}/src/lle/UITLScrolling.cpp" PROPERTIES
                             SKIP_PRECOMPILE_HEADERS ON
                             COMPILE_OPTIONS "-fno-inline;-include;${CMAKE_CURRENT_SOURCE_DIR}/include/msvc.h")
+# a destructor that only calls its base's has a name of its own there, too
+set_source_files_properties("${root}/tests/lle/Native.cc" PROPERTIES COMPILE_OPTIONS "-Xclang;-mno-constructor-aliases")
 target_link_options(difftest-lle PRIVATE -no-pie -Wl,--unresolved-symbols=ignore-all)

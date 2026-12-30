@@ -464,7 +464,7 @@ DIFFTEST(StretchedCoordinates, "GEBitmap::ComputeStretchedCoordsAndScale")
         GERectangle part = RandomRectangle(800, 0);
         GERectangle texture = RandomRectangle(256, 0);
         (bitmap->*compute)(whole, part, texture, 1);
-        ((Rasterizer *)0)->DrawBitmap(bitmap, 1);
+        Rasterizer().DrawBitmap(bitmap, 1);
     }
 }
 

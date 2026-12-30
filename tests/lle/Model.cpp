@@ -320,7 +320,7 @@ DIFFTEST(ModelCopy, "??0GEModel@@QAE@ABV0@@Z")
             t.Put(frame->second);
         }
         t.Put(memcmp(&model->mInternalTransforms, &copied->mInternalTransforms,
-                     (char *)(&model->mLegacyGroupCount + 1) - (char *)&model->mInternalTransforms));
+                     (char *)(&model->mLegacyGroupCount + 1) - (char *)&model->mInternalTransforms) == 0);
         // the arrays are both's: only one is deleted
         side.Delete(model);
     }
@@ -679,7 +679,8 @@ DIFFTEST(RhombusRotation, "GERhombus::ComputeRotation")
         rhombus->mRectangle = GERectangle(left, top,
                                           right, bottom);
         rhombus->mRotation = t.OneIn(4) ? 0.0f : t.RandomFloat(-7.0f, 7.0f);
-        ((Vertices *)rhombus->mVertexArray)->mVertices[t.Random(0, 3)].mPoint.SetZ(t.RandomFloat(-1.0f, 1.0f));
+        float z = t.RandomFloat(-1.0f, 1.0f);               // first, as VC6 does it; others don't in one statement
+        ((Vertices *)rhombus->mVertexArray)->mVertices[t.Random(0, 3)].mPoint.SetZ(z);
         (rhombus->*rotate)();
         t.PutFloats(((Vertices *)rhombus->mVertexArray)->mVertices, 4 * sizeof(ArrayVertex));
         t.Put(rhombus->mRotation);

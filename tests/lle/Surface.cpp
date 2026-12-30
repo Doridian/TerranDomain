@@ -162,6 +162,7 @@ DIFFTEST(LoadJPG2, "GESurface::LoadJPG2")
     } save;
 
     t.Function(load);
+    memset(&save, 0, sizeof(save));                 // elsewhere it's more than the address
     save.mAddress = Original("GESurface::SaveAsJPG2");
     while (t.Case(200)) {
         char path[MAX_PATH];

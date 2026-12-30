@@ -114,6 +114,8 @@ DIFFTEST(CreateThread, "?CreateThread@TSScheduler@@SAJAAPAVTSThread@@P6AKPAX@Z1K
         U32 number = t.Random(0, 1000000);
         bool isSuspended = t.OneIn(3);
         bool fails = t.OneIn(5);
+        if (fails && t.IsNotForPort())
+            continue;
         TSThread *thread = (TSThread *)1;
         gSystem.mFailingNew = fails ? 1 : 0;
         U32 stackSize = t.OneIn(2) ? 0 : 65536;

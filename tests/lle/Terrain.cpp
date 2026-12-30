@@ -260,7 +260,7 @@ DIFFTEST(TerrainConstruct, "??0GETerrainMesh@@QAE@XZ")
         t.Put(mesh->mTextureSets.size() + mesh->mColorSets.size() + mesh->mEdgeRenderVertices.size()
               + mesh->mEdgeWorldPoints.size());
         // from the colours to the vertices, but the fractal and the rows
-        t.PutFloats(&mesh->mWaterColor, (char *)&mesh->mTerrainPolygons - (char *)&mesh->mWaterColor);
+        t.PutFloats(&mesh->mWaterColor, BYTES_TO(mesh, mWaterColor, mRightPlane));
         t.PutOwn(mesh->mTerrainPolygons, sizeof mesh->mTerrainPolygons);
         t.PutFloats(mesh->mTerrainVertices, sizeof mesh->mTerrainVertices);
         t.PutOwn(mesh->mWaterPolygons, sizeof mesh->mWaterPolygons);
@@ -601,12 +601,12 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
         t.Put(other.mMesh->mPointRows == side.mMesh->mPointRows);
         t.Put(other.mMesh->mTileRows == side.mMesh->mTileRows);
         t.Put(other.mMesh->mFractal == side.mMesh->mFractal);
-        t.Put(other.mMesh->mPointRowCount);
+        t.PutOwn(other.mMesh->mPointRowCount);
         // which aren't the same
         U32 *copied = (U32 *)&other.mMesh->mWaterColor;
         for (field = (U32 *)&side.mMesh->mWaterColor; field < (U32 *)(side.mMesh + 1); field++, copied++)
             if (*copied != *field)
-                t.Put(field - (U32 *)side.mMesh);
+                t.PutOwn(field - (U32 *)side.mMesh);
         t.Put(other.mMesh->mTextureSets.size());
         t.Put(other.mMesh->mTextureSets[2] == side.mMesh->mTextureSets[2]);
         t.Put(other.mMesh->mColorSets.size());
