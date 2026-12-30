@@ -184,13 +184,13 @@ All 769 sources pass (a source of `dx7` counts twice, as `dx7tnl` has them too),
 | `this`, references compared with NULL | 3 | `-fno-delete-null-pointer-checks` |
 
 **Whether it is all there.** The hook binds what `src/` only declares to the original's; a program of our own has
-nothing there. `make portlink` compares what the 734 sources (the renderer aside) define and use, as a linker does:
+nothing there. `make portlink` compares what the 752 sources (the renderer aside, `port/platform/` with them) define and use, as a linker does:
 
 | | | |
 | --- | --- | --- |
-| names that one source uses of another | 5,770 | defined, and once each |
-| of the compiler's library | 114 | there |
-| Windows, Miles, DirectInput, libjpeg, PKWARE's DCL, VC6's library | 238 | `port/unlinked.tsv`, by part: what comes in their place |
+| names that one source uses of another | 6,005 | defined, and once each |
+| of the compiler's library | 186 | there |
+| Windows, Miles, DirectInput, libjpeg | 75 | `port/unlinked.tsv`, by part: what comes in their place |
 | WON's lobby | 41 | the same; "The lobby" below |
 | three plug-ins' `PIMGetName`, `PIMGetType`, `PIMIsValid`, `DllMain` | 4 names, defined by each | they are linked in, so each needs a name of its own |
 

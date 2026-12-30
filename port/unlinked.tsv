@@ -2,10 +2,6 @@
 # "What has to be replaced"). What the compiler's own library has isn't here.
 # Columns: a name, one with * in it, or [part of Windows] as port/include/ has it in its headings, or
 # "twice NAME" for what several sources have	what the port has
-[clipboard]	SDL3
-[input method]	SDL3
-[windows and messages]	SDL3
-[GDI]	a font library, in GEFont's place; the loading window's picture by SDL3
 [COM]	nothing: only DirectMusic and DirectInput ask for it
 [CD audio]	nothing: the music is files
 [network]	the new transport in src/tcp's place
