@@ -8,11 +8,11 @@
 
 #include <math.h>
 
-LLE_API float UMArcCos(float cosine);
-LLE_API float UMArcTan(float tangent);
-LLE_API float UMArcTan2(float y, float x);
-LLE_API float UMCos(float angle);
-LLE_API float UMTan(float angle);
+LLE_API KEPT UMArcCos(float cosine);
+LLE_API KEPT UMArcTan(PASSED tangent);
+LLE_API KEPT UMArcTan2(float y, float x);
+LLE_API KEPT UMCos(PASSED angle);
+LLE_API KEPT UMTan(float angle);
 
 // a x^2 + b x + c = 0; false when a and b are 0. Doesn't look for roots of
 // negative numbers.
@@ -27,14 +27,14 @@ LLE_API void UMSetFloatingPointRoundingMode(U32 mode);
 class LLE_API UMFastMath {
 public:
     static void BuildSqrtTable();       // there was a table once
-    static float Sqrt(float value) { return (float)sqrt(value); }
+    static KEPT Sqrt(float value) { return (KEPT)sqrt(value); }
 };
 
 // not exported: inline in the original's header, by the code of its users
 #define kUMHalfPi 1.5707964f
 #define kUMTwoPi 6.2831855f
 
-inline float UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
+inline KEPT UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
 
 // A macro in the original as well: the brackets around a getter's call decide the order in which a sum of such
 // squares is added (GE3DLine::Intersects with a sphere)

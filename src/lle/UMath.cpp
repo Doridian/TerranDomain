@@ -10,21 +10,26 @@ static const float kThird = 1.0f / 3.0f;
 static const float kFifth = 1.0f / 5.0f;
 static const float kSeventh = 1.0f / 7.0f;
 
-float UMArcCos(float cosine)
+KEPT UMArcCos(float cosine)
 {
     if (cosine > 0.0f) {
         if (cosine < 0.9995f)
-            return sArcCosines[URound(cosine * (float)kArcCosines)];
+            return sArcCosines[URound(cosine * (KEPT)kArcCosines)];
         if (cosine < 1.0f) {
-            float tangent = (float)sqrt(1.0f - cosine * cosine) / cosine;
+            KEPT tangent = (KEPT)sqrt(1.0f - cosine * cosine) / cosine;
             float square = tangent * tangent;
             cosine = tangent;
             tangent *= square;
             cosine -= kThird * tangent;
             tangent *= square;
+#ifdef PORT
+            // stored for the last time above
+            return cosine + kFifth * tangent - kSeventh * (square * tangent);
+#else
             cosine += kFifth * tangent;
             cosine -= kSeventh * (square * tangent);
             return cosine;
+#endif
         }
         return 0.0f;
     }
@@ -37,13 +42,22 @@ float UMArcCos(float cosine)
 }
 
 // the first terms of the series, for tangents up to 1
-float UMArcTan(float tangent)
+KEPT UMArcTan(PASSED tangent)
 {
     if (tangent > 0.0f && tangent < 1.0f) {
+#ifdef PORT
+        // the square goes into the first product before it's stored, and only that product is stored
+        KEPT exact = tangent * tangent;
+        float square = exact;
+        float cube = exact * tangent;
+        tangent -= kThird * cube;
+        KEPT power = cube * square;
+#else
         float square = tangent * tangent;
         float power = square * tangent;
         tangent -= kThird * power;
         power *= square;
+#endif
         tangent += kFifth * power;
         tangent -= kSeventh * (square * power);
         return tangent;
@@ -67,10 +81,10 @@ float UMArcTan(float tangent)
     return PI / 4;              // 1
 }
 
-float UMArcTan2(float y, float x)
+KEPT UMArcTan2(float y, float x)
 {
     if (x != 0.0f) {
-        float cosine = x / (float)sqrt(x * x + y * y);
+        KEPT cosine = x / (KEPT)sqrt(x * x + y * y);
         if (y >= 0.0f)
             return UMArcCos(cosine);
         return -UMArcCos(cosine);
@@ -80,7 +94,7 @@ float UMArcTan2(float y, float x)
     return PI / 2;
 }
 
-float UMCos(float angle)
+KEPT UMCos(PASSED angle)
 {
     while (angle < -PI)
         angle += 2 * PI;
@@ -111,8 +125,8 @@ bool UMQuadraticEquation(float a, float b, float c, float &first, float &second)
     if (a != 0.0f) {
         double discriminant = b * b - 4.0f * a * c;
         a = 2.0f * a;
-        first = ((float)sqrt(discriminant) - b) / a;
-        second = (-b - (float)sqrt(discriminant)) / a;
+        first = ((KEPT)sqrt(discriminant) - b) / a;
+        second = (-b - (KEPT)sqrt(discriminant)) / a;
         return true;
     }
     if (b != 0.0f) {
@@ -132,7 +146,7 @@ void UMSetFloatingPointRoundingMode(U32 mode)
     _controlfp(mode, _MCW_RC);
 }
 
-float UMTan(float angle)
+KEPT UMTan(float angle)
 {
     float cosine = UMCos(angle);
     if (cosine != 0.0f)

@@ -13,6 +13,7 @@ library of Low-Level Engine.dll is made from its export table.
 """
 
 import argparse
+import hashlib
 import os
 import re
 import subprocess
@@ -69,7 +70,8 @@ def script_names(scripts: Path) -> str:
     return "".join(f"U {n}\n" for n in sorted(units)) + "".join(f"T {n}\n" for n in sorted(textures - units))
 
 
-def build() -> None:
+def prepare() -> list[str]:
+    """What both programs need beside them, and the compiler's options."""
     OUT.mkdir(parents=True, exist_ok=True)
     for name in DLLS:
         link = OUT / name
@@ -84,23 +86,58 @@ def build() -> None:
     (OUT / "engine.def").write_text(f'LIBRARY "{ENGINE}"\nEXPORTS\n' + "".join(f"    {n}\n" for n in names))
     vc6("lib", "/nologo", "/machine:ix86", "/def:engine.def", "/out:engine.lib")
     flags = [f for f in match.FLAGS if not f.startswith("/I")] + match.DEFINES.get("rmap", [])
+    return [f for f in flags if f != "/c"] + [r"/I..\..\src\dinkum", r"/FI..\..\tests\rmap\library_bodies.h"]
+
+
+def build() -> None:
+    options = prepare()
     # the containers' members are library_bodies.h's here, so not the files of instances
     sources = [f"..\\..\\src\\rmap\\{p.name}" for p in sorted((ROOT / "src" / "rmap").glob("*.cpp"))
                if not re.search(r"Instances|Assigns", p.stem)]
-    options = [f for f in flags if f != "/c"] + [r"/I..\..\src\dinkum", r"/FI..\..\tests\rmap\library_bodies.h"]
     vc6(*options, "/LD", *sources, "engine.lib", "/Feours.dll", "/link", "/map:ours.map")
     vc6(*options, r"..\..\tests\rmap\compare.cpp", "engine.lib", "user32.lib", "/Fecompare.exe")
 
 
-def compare(*args: str, timeout: float = 1800, quiet: bool = False) -> int:
+def wine() -> dict[str, str]:
     vc6_dir = Path(os.environ.get("VC6_DIR", Path.home() / ".local/share/terrandomain/vc6"))
-    env = os.environ | {"WINEPREFIX": str(vc6_dir / "prefix"), "WINEDEBUG": "-all", "DISPLAY": "", "WAYLAND_DISPLAY": "",
-                        "WINEDLLOVERRIDES": "mscoree,mshtml,winedevice.exe,explorer.exe="}
+    return os.environ | {"WINEPREFIX": str(vc6_dir / "prefix"), "WINEDEBUG": "-all", "DISPLAY": "", "WAYLAND_DISPLAY": "",
+                         "WINEDLLOVERRIDES": "mscoree,mshtml,winedevice.exe,explorer.exe="}
+
+
+def compare(*args: str, timeout: float = 1800, quiet: bool = False) -> int:
     out = subprocess.DEVNULL if quiet else None
     try:
-        return subprocess.run(["wine", "compare.exe", *args], cwd=OUT, env=env, timeout=timeout, stdout=out, stderr=out).returncode
+        return subprocess.run(["wine", "compare.exe", *args], cwd=OUT, env=wine(), timeout=timeout, stdout=out, stderr=out).returncode
     except subprocess.TimeoutExpired:
         return 3
+
+
+def original_maps(seeds: list[int], jobs: int = 4) -> dict[int, list[str]]:
+    """What the original's generator makes of the tests' maps, a list of lines for each seed (tests/rmap/Print.h).
+    Kept in build/rmap-test/maps-*/, until anything that it comes from changes."""
+    options = prepare()
+    tests = ROOT / "tests" / "rmap"
+    parts = [tests / "print.cpp", tests / "Print.h", tests / "Maps.h", tests / "library_bodies.h", OUT / "names.txt",
+             OUT / "keywords.rmv", ROOT / "src" / "common" / "RandomMap.h", OUT / "Default.dll",
+             *sorted((OUT / "scripts").glob("*.rmv"))]
+    kept = OUT / f"maps-{hashlib.sha256(b''.join(p.read_bytes() for p in parts)).hexdigest()[:16]}"
+    missing = [s for s in seeds if not (kept / str(s)).exists()]
+    if missing:
+        kept.mkdir(exist_ok=True)
+        vc6(*options, r"..\..\tests\rmap\print.cpp", "engine.lib", "user32.lib", "/Feprint.exe")
+
+        def one(seed: int) -> None:
+            done = subprocess.run(["nice", "-n", "10", "wine", "print.exe", "1", str(seed)], cwd=OUT, env=wine(), timeout=300,
+                                  capture_output=True)
+            if done.returncode:
+                raise SystemExit(f"rmap_test: print.exe with seed {seed} ended with {done.returncode}: {done.stdout[-300:]!r}")
+            part = kept / f"{seed}.part"
+            part.write_bytes(done.stdout.replace(b"\r\n", b"\n"))
+            part.rename(kept / str(seed))
+
+        with ThreadPoolExecutor(jobs) as pool:
+            list(pool.map(one, missing))
+    return {s: (kept / str(s)).read_text("latin-1").splitlines() for s in seeds}
 
 
 def functions() -> Iterator[tuple[int, str, int, bytes, set[int]]]:

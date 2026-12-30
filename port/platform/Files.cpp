@@ -206,6 +206,86 @@ static BOOL FailNotThere(const Place &place)
     return Fail(IsParentThere(place) ? kErrorFileNotFound : kErrorPathNotFound);
 }
 
+// A file opened as text: its lines end in CR LF, and what reads and writes it
+// sees LF alone. A control-Z ends it. The places are those in the text, where
+// Windows has the file's, which come out larger.
+class TextFile {
+public:
+    TextFile(FILE *file, bool appends) : mFile(file), mPlace(0), mAppends(appends) {}
+
+    void Load()
+    {
+        int next;
+        while ((next = getc(mFile)) != EOF && next != 0x1a) {
+            if (next == '\n' && !mText.empty() && mText.back() == '\r')
+                mText.back() = '\n';
+            else
+                mText += (char)next;
+        }
+    }
+
+    static ssize_t Read(void *cookie, char *data, size_t size)
+    {
+        TextFile *self = (TextFile *)cookie;
+        size = min(size, self->mText.size() - self->mPlace);
+        memcpy(data, self->mText.data() + self->mPlace, size);
+        self->mPlace += size;
+        return size;
+    }
+
+    static ssize_t Write(void *cookie, const char *data, size_t size)
+    {
+        TextFile *self = (TextFile *)cookie;
+        if (self->mAppends)
+            self->mPlace = self->mText.size();
+        if (self->mPlace == self->mText.size()) {
+            self->mText.append(data, size);
+            self->Put(data, size);
+        } else {
+            self->mText.replace(self->mPlace, size, data, size);
+            rewind(self->mFile);
+            self->Put(self->mText.data(), self->mText.size());
+            if (ftruncate(fileno(self->mFile), ftello(self->mFile)) != 0)
+                return 0;
+        }
+        self->mPlace += size;
+        return fflush(self->mFile) == 0 ? size : 0;
+    }
+
+    static int Seek(void *cookie, off64_t *place, int from)
+    {
+        TextFile *self = (TextFile *)cookie;
+        off64_t to = *place + (from == SEEK_CUR ? self->mPlace : from == SEEK_END ? self->mText.size() : 0);
+        if (to < 0 || to > (off64_t)self->mText.size())
+            return -1;
+        *place = self->mPlace = to;
+        return 0;
+    }
+
+    static int Close(void *cookie)
+    {
+        TextFile *self = (TextFile *)cookie;
+        int result = fclose(self->mFile);
+        delete self;
+        return result;
+    }
+
+private:
+    void Put(const char *data, size_t size)
+    {
+        for (size_t i = 0; i < size; i++) {
+            if (data[i] == '\n')
+                putc('\r', mFile);
+            putc(data[i], mFile);
+        }
+    }
+
+    FILE *mFile;
+    std::string mText;
+    size_t mPlace;
+    bool mAppends;
+};
+
 // the C library's fopen, for src/'s calls of it (msvc.h)
 FILE *td_fopen(const char *path, const char *mode)
 {
@@ -220,9 +300,17 @@ FILE *td_fopen(const char *path, const char *mode)
         return NULL;
     }
     FILE *file = (fopen)(found.string().c_str(), mode);
-    if (file == NULL)
+    if (file == NULL) {
         Fail(ErrorOf(errno));
-    return file;
+        return NULL;
+    }
+    if (strchr(mode, 'b') != NULL)
+        return file;
+    TextFile *text = new TextFile(file, mode[0] == 'a');
+    if (mode[0] == 'r' || (mode[0] == 'a' && strchr(mode, '+') != NULL))
+        text->Load();
+    cookie_io_functions_t calls = { TextFile::Read, TextFile::Write, TextFile::Seek, TextFile::Close };
+    return fopencookie(text, mode, calls);
 }
 
 // --- a file that's open

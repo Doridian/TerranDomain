@@ -26,40 +26,40 @@ public:
     }
     void Apply(const GE3DPoint &point, GE3DPoint &result) const
     {
-        result.SetX(point.GetX() * mElements[0][0] + point.GetY() * mElements[0][1]
-                    + point.GetZ() * mElements[0][2] + mElements[0][3]);
-        result.SetY(point.GetX() * mElements[1][0] + point.GetY() * mElements[1][1]
-                    + point.GetZ() * mElements[1][2] + mElements[1][3]);
-        result.SetZ(point.GetX() * mElements[2][0] + point.GetY() * mElements[2][1]
-                    + point.GetZ() * mElements[2][2] + mElements[2][3]);
+        result.SetX(point.GetZ() * mElements[0][2] + point.GetY() * mElements[0][1]
+                    + point.GetX() * mElements[0][0] + mElements[0][3]);
+        result.SetY(point.GetX() * mElements[1][0] + point.GetZ() * mElements[1][2]
+                    + point.GetY() * mElements[1][1] + mElements[1][3]);
+        result.SetZ(point.GetX() * mElements[2][0] + point.GetZ() * mElements[2][2]
+                    + point.GetY() * mElements[2][1] + mElements[2][3]);
     }
     void Apply(const GEVector &vector, GEVector &result) const
     {
-        result.SetX(vector.GetX() * mElements[0][0] + vector.GetY() * mElements[0][1]
-                    + vector.GetZ() * mElements[0][2]);
-        result.SetY(vector.GetX() * mElements[1][0] + vector.GetY() * mElements[1][1]
-                    + vector.GetZ() * mElements[1][2]);
-        result.SetZ(vector.GetX() * mElements[2][0] + vector.GetY() * mElements[2][1]
-                    + vector.GetZ() * mElements[2][2]);
+        result.SetX(vector.GetZ() * mElements[0][2] + vector.GetY() * mElements[0][1]
+                    + vector.GetX() * mElements[0][0]);
+        result.SetY(vector.GetX() * mElements[1][0] + vector.GetZ() * mElements[1][2]
+                    + vector.GetY() * mElements[1][1]);
+        result.SetZ(vector.GetX() * mElements[2][0] + vector.GetZ() * mElements[2][2]
+                    + vector.GetY() * mElements[2][1]);
     }
     // other first, then this one
     void Apply(const GETransformation &other, GETransformation &result) const;
     void Apply(const GE3DLine &line, GE3DLine &result) const;
     void Apply(const GE3DPlane &plane, GE3DPlane &result) const;
 
-    float DistanceTo(const GE3DPoint &point) const
+    KEPT DistanceTo(const GE3DPoint &point) const
     {
-        return (float)sqrt((point.GetX() - GetX()) * (point.GetX() - GetX())
+        return (KEPT)sqrt((point.GetX() - GetX()) * (point.GetX() - GetX())
                            + (point.GetY() - GetY()) * (point.GetY() - GetY())
                            + (point.GetZ() - GetZ()) * (point.GetZ() - GetZ()));
     }
-    float DistanceTo(const GETransformation &other) const { return UMFastMath::Sqrt(DistanceSquaredTo(other)); }
-    float DistanceSquaredTo(const GE3DPoint &point) const
+    KEPT DistanceTo(const GETransformation &other) const { return UMFastMath::Sqrt(DistanceSquaredTo(other)); }
+    KEPT DistanceSquaredTo(const GE3DPoint &point) const
     {
         return (point.GetX() - GetX()) * (point.GetX() - GetX()) + (point.GetY() - GetY()) * (point.GetY() - GetY())
             + (point.GetZ() - GetZ()) * (point.GetZ() - GetZ());
     }
-    float DistanceSquaredTo(const GETransformation &other) const
+    KEPT DistanceSquaredTo(const GETransformation &other) const
     {
         return (GetX() - other.GetX()) * (GetX() - other.GetX()) + (GetY() - other.GetY()) * (GetY() - other.GetY())
             + (GetZ() - other.GetZ()) * (GetZ() - other.GetZ());
@@ -91,9 +91,9 @@ public:
         mElements[2][3] = z + mElements[2][3];
     }
 
-    float GetYaw() const { return UMArcTan2(mElements[1][0], mElements[0][0]); }
-    float GetPitch() const { return UMArcCos(-mElements[2][1]) - kUMHalfPi; }
-    float GetRoll() const { return UMArcTan2(mElements[2][0], mElements[0][0]); }
+    KEPT GetYaw() const { return UMArcTan2(mElements[1][0], mElements[0][0]); }
+    KEPT GetPitch() const { return UMArcCos(-mElements[2][1]) - kUMHalfPi; }
+    KEPT GetRoll() const { return UMArcTan2(mElements[2][0], mElements[0][0]); }
     void ConvertToOrientation(GEOrientation &orientation) const;
 
     // about its own axes, and about the space's

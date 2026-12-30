@@ -21,7 +21,7 @@ public:
     float GetValue(U32 x, U32 y) { return mValues[x][y]; }
 
 protected:
-    virtual float GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32 x, U32 y);
+    virtual KEPT GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32 x, U32 y);
 
 private:
     float **mValues;

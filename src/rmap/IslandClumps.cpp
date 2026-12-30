@@ -23,12 +23,12 @@ bool EEIslandClumps::FUN_10008bb2(U32 x, U32 y)
 
 
 
-    tile.SetX((float)x);
-    tile.SetY((float)y);
+    tile.SetX((KEPT)x);
+    tile.SetY((KEPT)y);
     U32 least = 1;
     if (mRiverWidth > 1)
         least = mRiverWidth * 3 / 4;
-    float width = (float)mMap->randomIntegers.Generate(least, mRiverWidth);
+    float width = (KEPT)mMap->randomIntegers.Generate(least, mRiverWidth);
     bool isTooNear = false;
     if (!mMap->teamGrowth) {
         U32 count = mMap->areas.size();

@@ -21,7 +21,13 @@ static thread_local DWORD tLastError;
 DWORD GetLastError() { return tLastError; }
 void PlatformSetLastError(DWORD error) { tLastError = error; }
 
-void OutputDebugString(LPCSTR text) { fputs(text, stderr); }
+// only a debugger sees it in Windows; here who sets TD_DEBUG does
+void OutputDebugString(LPCSTR text)
+{
+    static const bool sIsWanted = getenv("TD_DEBUG") != NULL;
+    if (sIsWanted)
+        fputs(text, stderr);
+}
 
 static BOOL Fail()
 {

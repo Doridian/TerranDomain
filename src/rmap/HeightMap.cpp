@@ -9,11 +9,11 @@
 
 // Every random draw of the fractal is from its own generator, but the one for
 // deeper water, which is from the map's.
-float HMUFractal::GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32 x, U32 y)
+KEPT HMUFractal::GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32 x, U32 y)
 {
     float coast = mMap->landElevationThreshold - mMap->elevationUnit * 0.5f;
     float water = mMap->landElevationThreshold - mMap->elevationUnit;
-    float height;
+    KEPT height;
     bool isLand = mMap->land[x][y] != 0;
     bool isFlat = mMap->flat[x][y];
     bool isCoast = FUN_100136a3(mMap->land, x, y);
@@ -55,7 +55,7 @@ S32 FUN_1000a301(RandomMap &map)
 // water, water level: then the neighbours above it get that, too.
 static void FilterTile(FloatGrid &heights, S32 x, S32 y, S32 step, S32 size, float unit, float water)
 {
-    float height = heights[x][y];
+    KEPT height = heights[x][y];
     S32 above = 0;
     S32 below = 0;
     bool isAbove[3] = { false, false, false };
@@ -90,9 +90,9 @@ S32 FUN_1000a38a(RandomMap &map)
 {
     FloatGrid &heights = map.heights;
     S32 size = map.size;
-    float range = (float)map.maxIntElevation - (float)map.minIntElevation;
+    KEPT range = (KEPT)map.maxIntElevation - (KEPT)map.minIntElevation;
     float unit = 1.0f / range;
-    float water = -((float)map.minIntElevation / range);
+    float water = -((KEPT)map.minIntElevation / range);
     U32 started = TMGetTime();
     S32 from;
     S32 i;
@@ -109,6 +109,6 @@ S32 FUN_1000a38a(RandomMap &map)
             FilterTile(heights, i, j, -1, size, unit, water);
             FilterTile(heights, j, i, 1, size, unit, water);
         }
-    ESDebugOut("CMUFilterHeightMap: time:     %6.2f s\n", (float)(TMGetTime() - started) * 0.001f);
+    ESDebugOut("CMUFilterHeightMap: time:     %6.2f s\n", (KEPT)(TMGetTime() - started) * 0.001f);
     return 0;
 }

@@ -107,10 +107,10 @@ bool GETransformation::operator==(const GE3DPoint &point) const
 void GETransformation::Apply(const GETransformation &other, GETransformation &result) const
 {
     // result may be either of the two
-    float a00 = mElements[0][0];
-    float a01 = mElements[0][1];
-    float a02 = mElements[0][2];
-    float a03 = mElements[0][3];
+    KEPT a00 = mElements[0][0];
+    KEPT a01 = mElements[0][1];
+    KEPT a02 = mElements[0][2];
+    KEPT a03 = mElements[0][3];
     float a10 = mElements[1][0];
     float a11 = mElements[1][1];
     float a12 = mElements[1][2];
@@ -346,7 +346,7 @@ void GETransformation::SetOrientationPRY(float yaw, float pitch, float roll)
     float sinPitch = UMSin(pitch);
     float minusSinPitch = -sinPitch;
     float cosRoll = UMCos(roll);
-    float sinRoll = UMSin(roll);
+    KEPT sinRoll = UMSin(roll);
     float first = sinRoll * minusSinPitch;
     float second = sinRoll * cosPitch;
 
@@ -369,9 +369,9 @@ void GETransformation::SetOrientationPYR(float yaw, float pitch, float roll)
     float sinPitch = UMSin(pitch);
     float minusSinPitch = -sinPitch;
     float cosRoll = UMCos(roll);
-    float sinRoll = UMSin(roll);
+    KEPT sinRoll = UMSin(roll);
     float minusSinRoll = -sinRoll;
-    float first = cosPitch * sinYaw;
+    KEPT first = cosPitch * sinYaw;
     float second = sinPitch * sinYaw;
 
     mElements[0][0] = cosRoll * cosYaw;
@@ -393,9 +393,9 @@ void GETransformation::SetOrientationRPY(float yaw, float pitch, float roll)
     float cosPitch = UMCos(pitch);
     float sinPitch = UMSin(pitch);
     float cosRoll = UMCos(roll);
-    float sinRoll = UMSin(roll);
+    KEPT sinRoll = UMSin(roll);
     const float &minusSinRoll = -sinRoll;
-    float first = minusSinRoll * sinPitch;
+    KEPT first = minusSinRoll * sinPitch;
     float second = cosRoll * sinPitch;
 
     mElements[0][0] = first * sinYaw + cosRoll * cosYaw;
@@ -418,8 +418,8 @@ void GETransformation::SetOrientationRYP(float yaw, float pitch, float roll)
     float sinPitch = UMSin(pitch);
     float minusSinPitch = -sinPitch;
     float cosRoll = UMCos(roll);
-    float sinRoll = UMSin(roll);
-    float minusSinRoll = -sinRoll;
+    KEPT sinRoll = UMSin(roll);
+    KEPT minusSinRoll = -sinRoll;
     const float &first = cosRoll * minusSinYaw;
     float second = sinRoll * minusSinYaw;
 
@@ -443,9 +443,9 @@ void GETransformation::SetOrientationYPR(float yaw, float pitch, float roll)
     float sinPitch = UMSin(pitch);
     float minusSinPitch = -sinPitch;
     float cosRoll = UMCos(roll);
-    float sinRoll = UMSin(roll);
-    float minusSinRoll = -sinRoll;
-    float first = minusSinPitch * minusSinYaw;
+    KEPT sinRoll = UMSin(roll);
+    KEPT minusSinRoll = -sinRoll;
+    KEPT first = minusSinPitch * minusSinYaw;
     float second = minusSinPitch * cosYaw;
 
     mElements[0][0] = first * sinRoll + cosRoll * cosYaw;
@@ -468,10 +468,10 @@ void GETransformation::SetOrientationYRP(float yaw, float pitch, float roll)
     float sinPitch = UMSin(pitch);
     float minusSinPitch = -sinPitch;
     float cosRoll = UMCos(roll);
-    float sinRoll = UMSin(roll);
-    float minusSinRoll = -sinRoll;
+    KEPT sinRoll = UMSin(roll);
+    KEPT minusSinRoll = -sinRoll;
     float first = minusSinRoll * cosYaw;
-    float second = minusSinRoll * sinYaw;
+    KEPT second = minusSinRoll * sinYaw;
 
     mElements[0][0] = cosRoll * cosYaw;
     mElements[0][1] = first * sinPitch + cosPitch * minusSinYaw;

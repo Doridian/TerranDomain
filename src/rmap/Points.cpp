@@ -8,9 +8,9 @@
 
 static inline float Square(float value) { return value * value; }
 
-float FUN_1000ad52(PointList &points, const RandomMapRing &ring, float step, float distance, U32 maxLoops)
+KEPT FUN_1000ad52(PointList &points, const RandomMapRing &ring, float step, float distance, U32 maxLoops)
 {
-    float least = 0.0f;
+    KEPT least = 0.0f;
 
     for (U32 i = 0; least <= distance && i < maxLoops; i++) {
         GE2DPoint *first;
@@ -21,10 +21,10 @@ float FUN_1000ad52(PointList &points, const RandomMapRing &ring, float step, flo
     return least;
 }
 
-float FUN_1000ad9b(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float distance,
+KEPT FUN_1000ad9b(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float distance,
                    U32 maxLoops)
 {
-    float least = 0.0f;
+    KEPT least = 0.0f;
 
     for (U32 i = 0; least <= distance && i < maxLoops; i++) {
         GE2DPoint *first;
@@ -35,12 +35,12 @@ float FUN_1000ad9b(PointList &points, PointList &fixed, const RandomMapRing &rin
     return least;
 }
 
-float FUN_1000adea(PointList &points, const GE2DPoint &point, GE2DPoint *&nearest)
+KEPT FUN_1000adea(PointList &points, const GE2DPoint &point, GE2DPoint *&nearest)
 {
     float least = FLT_MAX;
 
     for (PointList::iterator i = points.begin(); i != points.end(); ++i) {
-        float distance = point.DistanceToSquared(*i);
+        KEPT distance = point.DistanceToSquared(*i);
         if (distance < least) {
             nearest = &*i;
             least = distance;
@@ -49,15 +49,15 @@ float FUN_1000adea(PointList &points, const GE2DPoint &point, GE2DPoint *&neares
     return least;
 }
 
-float FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, float samples, float threshold,
+KEPT FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, float samples, float threshold,
                    U32 maxLoops)
 {
-    float mean = 0.0f;
+    KEPT mean = 0.0f;
 
     for (U32 i = 0; i < maxLoops; i++) {
         float last = mean;
         float sum = 0.0f;
-        for (U32 j = 0; (float)j < samples; j++) {
+        for (U32 j = 0; (KEPT)j < samples; j++) {
             GE2DPoint *first;
             GE2DPoint *second;
             FUN_1000b1f0(points, ring, step);
@@ -70,15 +70,15 @@ float FUN_1000ae2c(PointList &points, const RandomMapRing &ring, float step, flo
     return mean;
 }
 
-float FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float samples,
+KEPT FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &ring, float step, float samples,
                    float threshold, U32 maxLoops)
 {
-    float mean = 0.0f;
+    KEPT mean = 0.0f;
 
     for (U32 i = 0; i < maxLoops; i++) {
         float last = mean;
         float sum = 0.0f;
-        for (U32 j = 0; (float)j < samples; j++) {
+        for (U32 j = 0; (KEPT)j < samples; j++) {
             GE2DPoint *first;
             GE2DPoint *second;
             FUN_1000b419(points, fixed, ring, step);
@@ -91,13 +91,13 @@ float FUN_1000aeb3(PointList &points, PointList &fixed, const RandomMapRing &rin
     return mean;
 }
 
-float FUN_1000af40(PointList &points, GE2DPoint *&first, GE2DPoint *&second)
+KEPT FUN_1000af40(PointList &points, GE2DPoint *&first, GE2DPoint *&second)
 {
     float least = FLT_MAX;
 
     for (PointList::iterator i = points.begin(); i != points.end(); ++i)
         for (PointList::iterator j = i + 1; j != points.end(); ++j) {
-            float distance = i->DistanceToSquared(*j);
+            KEPT distance = i->DistanceToSquared(*j);
             if (distance < least) {
                 first = &*i;
                 second = &*j;
@@ -107,14 +107,14 @@ float FUN_1000af40(PointList &points, GE2DPoint *&first, GE2DPoint *&second)
     return least;
 }
 
-float FUN_1000afa8(PointList &points, PointList &fixed, GE2DPoint *&first, GE2DPoint *&second)
+KEPT FUN_1000afa8(PointList &points, PointList &fixed, GE2DPoint *&first, GE2DPoint *&second)
 {
     PointList::iterator i = points.begin();
     float least = FLT_MAX;
 
     for (; i != points.end(); ++i) {
         for (PointList::iterator j = i + 1; j != points.end(); ++j) {
-            float distance = i->DistanceToSquared(*j);
+            KEPT distance = i->DistanceToSquared(*j);
             if (distance < least) {
                 first = &*i;
                 second = &*j;
@@ -122,7 +122,7 @@ float FUN_1000afa8(PointList &points, PointList &fixed, GE2DPoint *&first, GE2DP
             }
         }
         for (PointList::iterator k = fixed.begin(); k != fixed.end(); ++k) {
-            float distance = i->DistanceToSquared(*k);
+            KEPT distance = i->DistanceToSquared(*k);
             if (distance < least) {
                 first = &*i;
                 second = &*k;
@@ -141,7 +141,7 @@ void FUN_1000b045(URandom &random, const RandomMapRing &ring, GE2DPoint &point, 
     GEVector offset;
     GEVector turned;
 
-    float part = random.Generate();
+    KEPT part = random.Generate();
     offset.SetY(part * (ring.outer - ring.inner) + ring.inner);
     turn.SetOrientationYPR(angle, 0.0f, 0.0f);
     turn.SetPosition(0.0f, 0.0f, 0.0f);
@@ -169,7 +169,7 @@ void FUN_1000b0fc(URandom &random, const RandomMapRing &ring, PointList &points)
     SPEND(3, points.begin());  // the inliner leaves the second Generate alone
     for (PointList::iterator i = points.begin(); i != points.end(); ++i) {
         float distance = random.Generate() * (ring.outer - ring.inner) + ring.inner;
-        float angle = random.Generate() * 6.2831855f;
+        KEPT angle = random.Generate() * 6.2831855f;
         offset.SetY(distance);
         turn.SetOrientationYPR(angle, 0.0f, 0.0f);
         turn.Apply(offset, turned);
@@ -194,18 +194,18 @@ void FUN_1000b1f0(PointList &points, const RandomMapRing &ring, float step)
     away.SetY((first->GetY()) - second->GetY());
     away.Normalize();
 
-    float x = away.GetX() * step;
-    float y = away.GetY() * step;
+    KEPT x = away.GetX() * step;
+    KEPT y = away.GetY() * step;
     moved.SetX(first->GetX() + x);
     moved.SetY((first->GetY()) + y);
-    if (moved.DistanceToSquared(ring.center) > (float)outerSquared) {
+    if (moved.DistanceToSquared(ring.center) > (KEPT)outerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();
         radius.Scale(ring.outer, radius);
         moved.SetX(ring.center.GetX() + radius.GetX());
         moved.SetY(ring.center.GetY() + radius.GetY());
-    } else if (moved.DistanceToSquared(ring.center) < (float)innerSquared) {
+    } else if (moved.DistanceToSquared(ring.center) < (KEPT)innerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();
@@ -217,14 +217,14 @@ void FUN_1000b1f0(PointList &points, const RandomMapRing &ring, float step)
 
     moved.SetX(second->GetX() - away.GetX() * step);
     moved.SetY(second->GetY() - away.GetY() * step);
-    if (moved.DistanceToSquared(ring.center) > (float)outerSquared) {
+    if (moved.DistanceToSquared(ring.center) > (KEPT)outerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();
         radius.Scale(ring.outer, radius);
         moved.SetX(ring.center.GetX() + radius.GetX());
         moved.SetY(ring.center.GetY() + radius.GetY());
-    } else if (moved.DistanceToSquared(ring.center) < (float)innerSquared) {
+    } else if (moved.DistanceToSquared(ring.center) < (KEPT)innerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();
@@ -252,18 +252,18 @@ void FUN_1000b419(PointList &points, PointList &fixed, const RandomMapRing &ring
     away.SetY(first->GetY() - second->GetY());
     away.Normalize();
 
-    float x = away.GetX() * step;
-    float y = away.GetY() * step;
+    KEPT x = away.GetX() * step;
+    KEPT y = away.GetY() * step;
     moved.SetX(first->GetX() + x);
     moved.SetY(first->GetY() + y);
-    if (moved.DistanceToSquared(ring.center) > (float)outerSquared) {
+    if (moved.DistanceToSquared(ring.center) > (KEPT)outerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();
         radius.Scale(ring.outer, radius);
         moved.SetX(ring.center.GetX() + radius.GetX());
         moved.SetY(ring.center.GetY() + radius.GetY());
-    } else if (moved.DistanceToSquared(ring.center) < (float)innerSquared) {
+    } else if (moved.DistanceToSquared(ring.center) < (KEPT)innerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();
@@ -281,14 +281,14 @@ void FUN_1000b419(PointList &points, PointList &fixed, const RandomMapRing &ring
         return;
     moved.SetX(second->GetX() - away.GetX() * step);
     moved.SetY(second->GetY() - away.GetY() * step);
-    if (moved.DistanceToSquared(ring.center) > (float)outerSquared) {
+    if (moved.DistanceToSquared(ring.center) > (KEPT)outerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();
         radius.Scale(ring.outer, radius);
         moved.SetX(ring.center.GetX() + radius.GetX());
         moved.SetY(ring.center.GetY() + radius.GetY());
-    } else if (moved.DistanceToSquared(ring.center) < (float)innerSquared) {
+    } else if (moved.DistanceToSquared(ring.center) < (KEPT)innerSquared) {
         radius.SetX(moved.GetX() - ring.center.GetX());
         radius.SetY(moved.GetY() - ring.center.GetY());
         radius.Normalize();

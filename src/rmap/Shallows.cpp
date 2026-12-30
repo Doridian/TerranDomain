@@ -27,7 +27,7 @@ S32 FUN_10002c87(RandomMap &map)
         U32 leftCount = left.size();
         for (i = 0; i < leftCount - 1; i++) {
             for (U32 j = i + 1; j < leftCount; j++) {
-                float distance = left[i].DistanceToSquared(left[j]);
+                KEPT distance = left[i].DistanceToSquared(left[j]);
                 if (distance > greatest) {
                     greatest = distance;
                     first = i;
@@ -54,7 +54,7 @@ void FUN_10002eca(PointList &left, PointList &connected, ShallowsLines &lines, U
     U32 i;
 
     for (i = 0; i < size; i++) {
-        float distance = left[0].DistanceToSquared(connected[i]);
+        KEPT distance = left[0].DistanceToSquared(connected[i]);
         if (distance < least || i == 0) {
             least = distance;
             nearest = i;

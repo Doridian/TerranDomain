@@ -12,7 +12,7 @@ public:
     virtual ~HMUFractal() {}
 
 protected:
-    virtual float GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32 x, U32 y);
+    virtual KEPT GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32 x, U32 y);
 
 private:
     RandomMap *mMap;

@@ -27,8 +27,8 @@ public:
     }
 
     // [0, 1), or 1 when the division rounds up. Divided in double, then rounded
-    float Generate() { return (float)((double)NextInSeries() / (double)mModulus); }
-    float Generate(float low, float high) { return Generate() * (high - low) + low; }
+    KEPT Generate() { return (KEPT)((double)NextInSeries() / (double)mModulus); }
+    KEPT Generate(float low, float high) { return Generate() * (high - low) + low; }
     U32 GetSeed() { return mSeed; }
     void SetSeed(U32 seed) { mSeed = seed; }
 

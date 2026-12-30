@@ -33,9 +33,9 @@ void U2DFractal::ComputeFractal(float initialValue, float roughness, U32 seed)
     random.SetSeed(seed);
     mValues[0][0] = initialValue;
     U32 step = mSquareDimension;
-    float dimension = (float)step;
+    float dimension = (KEPT)step;
     while (step > 1) {
-        float scale = (float)step / dimension;
+        float scale = (KEPT)step / dimension;
         U32 y;
         // the middle of each square
         for (y = 0; y < mSquareDimension; y += step) {
@@ -43,7 +43,7 @@ void U2DFractal::ComputeFractal(float initialValue, float roughness, U32 seed)
                 U32 half = step / 2;
                 U32 nextX = (x + step) % mSquareDimension;
                 U32 nextY = (y + step) % mSquareDimension;
-                float average = (mValues[x][y] + mValues[nextX][y] + mValues[x][nextY] + mValues[nextX][nextY]) * 0.25f;
+                KEPT average = (mValues[x][y] + mValues[nextX][y] + mValues[x][nextY] + mValues[nextX][nextY]) * 0.25f;
                 mValues[x + half][y + half] =
                     GenerateFractalValue(random, roughness, scale, average, x + half, y + half);
             }
@@ -69,8 +69,8 @@ void U2DFractal::ComputeFractal(float initialValue, float roughness, U32 seed)
     }
 }
 
-float U2DFractal::GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32, U32)
+KEPT U2DFractal::GenerateFractalValue(URandom &random, float roughness, float scale, float average, U32, U32)
 {
-    float value = (roughness - random.Generate() * (2.0f * roughness)) * scale + average;
+    KEPT value = (roughness - random.Generate() * (2.0f * roughness)) * scale + average;
     return (value > 0.0f ? value : 0.0f) < 1.0f ? (value > 0.0f ? value : 0.0f) : 1.0f;
 }

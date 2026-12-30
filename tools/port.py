@@ -22,10 +22,12 @@ import tempfile
 import zlib
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from itertools import zip_longest
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cem  # noqa: E402
+import rmap_test  # noqa: E402
 import ssa  # noqa: E402
 import sst  # noqa: E402
 
@@ -193,6 +195,25 @@ def test_textures(sanitize: bool) -> str:
     assert seen == files.keys(), f"not the same files: {sorted(seen ^ files.keys())[:5]}"
     assert not wrong, f"{len(wrong)} of {len(files)} textures differ: {wrong[:5]}"
     return f"{images} images of {len(files)} textures are the same"
+
+
+def test_maps(sanitize: bool) -> str:
+    """Random maps, by src/rmap and by the original's machine code (Wine): the same after every step. TD_SEEDS: how
+    many seeds (20), each with three maps."""
+    seeds = list(range(1, int(os.environ.get("TD_SEEDS", "20")) + 1))
+    with ThreadPoolExecutor(4) as pool:
+        theirs = rmap_test.original_maps(seeds)
+        ours = dict(zip(seeds, pool.map(lambda s: run(sanitize, "maps", str(rmap_test.OUT), "1", str(s)), seeds)))
+    wrong, steps = [], 0
+    for seed in seeds:
+        steps += len(theirs[seed])
+        for a, b in zip_longest(ours[seed], theirs[seed], fillvalue=""):
+            if a != b:
+                parts = [x.split(":")[0] for x, y in zip_longest(a.split(), b.split(), fillvalue="") if x != y]
+                wrong.append(f"{' '.join((b or a).split()[:3])}: {', '.join(parts)}")
+                break
+    assert not wrong, f"{len(wrong)} of {len(seeds)} seeds differ, first at " + "; ".join(wrong[:12])
+    return f"{len(seeds) * 3} random maps are the same after each of {steps} steps"
 
 
 TESTS: dict[str, Callable[[bool], str]] = {name[5:]: f for name, f in list(globals().items()) if name.startswith("test_")}
