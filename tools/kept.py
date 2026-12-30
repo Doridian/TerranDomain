@@ -232,7 +232,10 @@ class Fpu:
         elif code == "call":
             called = operands.replace("DWORD PTR ", "").replace("__imp_", "")
             short = re.match(r"\?*(\w+)", called)
-            if called == "_sqrt":
+            if called == "__ftol":              # a cast to an integer takes it as it is in the register
+                self.use(self.st(0))
+                self.say(f"integer {self.pop()}")
+            elif called == "_sqrt":
                 self.push(f"sqrt({self.pushed})")
             elif re.search(r"@@(?:Y[AG]|[A-Z]{1,2}[BA]?[EAI])[MN]", called):
                 self.push(f"{short[1] if short else called}(..)")
@@ -285,6 +288,11 @@ def show(mod: modules.Module, cpp: Path, wanted: str) -> int:
         if not wanted:
             for what, stored, used in fpu.used:
                 text = lines[int(stored) - 1].strip() if stored.isdigit() else ""
+                # done already: `KEPT a = ...; place = a;`, and a is what is used
+                if alone := re.fullmatch(r"(?:float )?[^=]* = (\w+);", text):
+                    above = "\n".join(lines[max(0, int(stored) - 60):int(stored)])
+                    if re.search(rf"\b(?:KEPT|PASSED) (?:\w+(?: = [^;]*)?, )*{alone[1]}\b", above):
+                        continue
                 print(f"{cpp.relative_to(ROOT)}:{stored}: {what}, used in {used}: {text}")
     return shown
 

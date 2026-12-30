@@ -525,8 +525,9 @@ void EEPhysics::FUN_00546c63()
         || EEWorld::DAT_00918300.mCamera.mUnknownd0 == NULL)
         EEWorld::DAT_00918300.mCamera.FUN_0051ee75(mInterval);
     if (mTicksLeft > 0) {
-        mUnknown94 += mTickTime;
-        mTime = (U32)mUnknown94;
+        KEPT time = mUnknown94 + mTickTime;
+        mUnknown94 = time;
+        mTime = (U32)time;
         mUnknownb0 = URound(mRandom.Generate());
         mUnknownac = mUnknowna8;
         mUnknowna8 = TMGetTime();
@@ -799,9 +800,11 @@ S32 EEPhysics::FUN_005476a8()
 
 void EEPhysics::FUN_005476c1()
 {
-    mUnknown88 = mTicksPerSecond / EEWorld::DAT_00918300.GetGameSpeed();
-    mUnknown8c = 1.0f / mUnknown88;
-    mTickTime = mUnknown8c * 1000.0f;
+    KEPT ticks = mTicksPerSecond / EEWorld::DAT_00918300.GetGameSpeed();
+    mUnknown88 = ticks;
+    KEPT seconds = 1.0f / ticks;
+    mUnknown8c = seconds;
+    mTickTime = seconds * 1000.0f;
     mTickMilliseconds = URound(mTickTime);
 }
 
@@ -819,8 +822,9 @@ void EEPhysics::FUN_00547736()
 
 void EEPhysics::FUN_00547742()
 {
-    mUnknown9c += mTickTime;
-    if (mUnknown9c >= 2000.0f) {
+    KEPT time = mUnknown9c + mTickTime;
+    mUnknown9c = time;
+    if (time >= 2000.0f) {
         DAT_00917548.FUN_00663dbd(2000.0f);
         mUnknown9c -= 2000.0f;
     }
@@ -893,9 +897,10 @@ void EEPhysics::FUN_005478bb()
 
 void EEPhysics::FUN_00547a03()
 {
-    mUnknowna0 += mTickTime;
-    if (mUnknowna0 >= 4000.0f) {
-        mUnknowna0 -= 4000.0f;
+    KEPT time = mUnknowna0 + mTickTime;
+    mUnknowna0 = time;
+    if (time >= 4000.0f) {
+        mUnknowna0 = time - 4000.0f;
         if (EEWorld::DAT_00918300.GetOwnPlayer()->mUnknownb49) {
             ISKeyboard *keyboard = gISKeyboard;
             ISEntity *key;
