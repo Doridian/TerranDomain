@@ -22,6 +22,7 @@ import triggers  # noqa: E402
 
 ROOT = replay.ROOT
 OUT = ROOT / "build" / "replay" / "native"
+SAVED = "data/Saved Games"            # as the game spells it
 KEY = "HKEY_CURRENT_USER\\Software\\SSSI\\Empire Earth"
 # as tools/run.py sets them for the original
 SETTINGS = {"Installed From Volume": "C:", "Installed From Directory": "\\", "Rasterizer Name": "Direct3D",
@@ -37,12 +38,15 @@ def settings(rec: replay.Recording) -> str:
     return "\n".join(lines) + "\n"
 
 
-def play(rec: replay.Recording, ticks: int, sanitize: bool = False, dump: str = "") -> tuple[replay.Run, str]:
-    """The run, and what the program said."""
+def play(rec: replay.Recording, ticks: int = 0, sanitize: bool = False, dump: str = "", saved: Path | None = None) -> tuple[replay.Run, str]:
+    """The run, and what the program said. saved: the saved game that the recording starts with."""
     own = OUT / rec.path.stem
     shutil.rmtree(own, ignore_errors=True)
     own.mkdir(parents=True)
     (own / "settings.txt").write_text(settings(rec))
+    if saved:
+        (own / SAVED).mkdir(parents=True)
+        shutil.copy(saved, own / SAVED / saved.name)
     # the bytes of the triggers in place of their lines
     text = "".join(line + "\n" for line in rec.path.read_text().splitlines() if line.split("\t")[0] not in triggers.KINDS)
     path, hashes = OUT / f"{rec.path.stem}.rec", OUT / f"{rec.path.stem}.hash"

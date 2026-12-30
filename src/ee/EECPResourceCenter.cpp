@@ -115,6 +115,9 @@ EECPResourceCenter::EECPResourceCenter(EEComputerPlayer *player, EEUnit *resourc
     : mDropOff(NULL)
 {
     mPlayer = player;
+#ifdef PORT
+    mIsOwn = false;                         // the original leaves it as it was (docs/BUGS.md)
+#endif
     if (resource != NULL)
         FUN_004873f0(resource);
 }

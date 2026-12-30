@@ -218,27 +218,32 @@ def cmd_skirmishes(args: argparse.Namespace) -> None:
 BOTH = {"ours": "", "original": "*"}        # who plays, and what is off for it
 
 
+def saving(rec: replay.Recording, at: int, file: str) -> str:
+    """The recording up to a tick, on which the game is saved."""
+    # an order comes before a tick, and the game saves before the next: a few more, so that it's written
+    before = [l for l in rec.path.read_text().splitlines()
+              if l.split("\t")[0] != "ticks" and not (l.startswith("order\t") and int(l.split("\t")[1]) >= at)]
+    # what doesn't have the serial of the player's last selection is dropped
+    serial = next((o.data[4] for o in reversed(rec.orders) if o.tick < at and o.data[3] == orders.OWN), 0)
+    save = order(at, "LoadOrSaveGame", 0, 1, 0, 0, 0, 0, file, force=1, serial=serial)
+    return "\n".join([*before, f"ticks\t{at + 16}", save]) + "\n"
+
+
 def cmd_saves(args: argparse.Namespace) -> None:
     SAVES.mkdir(parents=True, exist_ok=True)
     pool, bad = replay.Pool(args.jobs), 0
     instances = list(pool.free)
     recordings = replay.recordings(args.recordings)
     for rec in recordings:
-        # an order comes before a tick, and the game saves before the next: a few more, so that it's written
         at = args.at or rec.ticks // 16 * 8
         name = rec.path.stem
-        before = [l for l in rec.path.read_text().splitlines()
-                  if l.split("\t")[0] != "ticks" and not (l.startswith("order\t") and int(l.split("\t")[1]) >= at)]
-        # what doesn't have the serial of the player's last selection is dropped
-        serial = next((o.data[4] for o in reversed(rec.orders) if o.tick < at and o.data[3] == orders.OWN), 0)
-        saving, saved = {}, {}
+        saves, saved = {}, {}
         for who, off in BOTH.items():
             file = f"{name}_{who}"
             path = SAVES / f"{file}.tsv"
-            save = order(at, "LoadOrSaveGame", 0, 1, 0, 0, 0, 0, file, force=1, serial=serial)
-            path.write_text("\n".join([*before, f"ticks\t{at + 16}", save]) + "\n")
-            saving[who] = pool.submit(replay.load(path), path.with_suffix(".hash"), hooks_off=off)
-        ends = {who: run.result() for who, run in saving.items()}
+            path.write_text(saving(rec, at, file))
+            saves[who] = pool.submit(replay.load(path), path.with_suffix(".hash"), hooks_off=off)
+        ends = {who: run.result() for who, run in saves.items()}
         if d := replay.compare(ends["ours"], ends["original"]):
             print(f"{name}: differs after tick {d.tick}, before it's loaded: {d.what}")
             bad += 1

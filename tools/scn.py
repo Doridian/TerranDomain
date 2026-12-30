@@ -909,8 +909,9 @@ SECTIONS: dict[int, tuple[str, str, Callable[[Coder, Record], None]]] = {
 CHUNK = struct.Struct("<4I")        # 0, the version, the tag, the stored size: FSChunk, lle:1002103c
 
 
-def parse(data: bytes, what: str, dcl: ssa.Dcl) -> Record:
-    """The whole file as a record, or FormatError if any byte of it isn't accounted for."""
+def parse(data: bytes, what: str, dcl: ssa.Dcl, or_bytes: bool = False) -> Record:
+    """The whole file as a record, or FormatError if any byte of it isn't accounted for. or_bytes: a section with
+    something that no file of the game has is its bytes, four by four."""
     if len(data) < 4 or int.from_bytes(data[:4], "little") != len(data) - 4:
         raise FormatError(f"{what}: doesn't start with its size less 4")
     c = Coder(data[4:], f"{what}: header", 0)
@@ -935,9 +936,15 @@ def parse(data: bytes, what: str, dcl: ssa.Dcl) -> Record:
         except ssa.FormatError as e:
             raise FormatError(str(e)) from None
         out[name] = {}
-        describe(c, out[name])
-        if c.pos != len(c.data or b""):
-            raise c.fail(f"{len(c.data or b'') - c.pos} bytes left over")
+        unpacked = c.data or b""
+        try:
+            describe(c, out[name])
+            if c.pos != len(unpacked):
+                raise c.fail(f"{len(unpacked) - c.pos} bytes left over")
+        except FormatError:
+            if not or_bytes:
+                raise
+            out[name] = {"bytes": [unpacked[i:i + 4].hex() for i in range(0, len(unpacked), 4)]}
         pos += size
     if pos != len(data):
         raise FormatError(f"{what}: {len(data) - pos} bytes after the last section")
