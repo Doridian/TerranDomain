@@ -247,7 +247,7 @@ S32 EEPMSeaAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
     if (left <= (float)stop)
         result = kPhysicsSlower;
     if (slowing < 1.0f) {
-        KEPT slope = EEWorld::DAT_00918300.GetMap()->FUN_0051216a(unit->GetLocation()) * (6.0f / kPi);
+        KEPT slope = EEWorld::DAT_00918300.GetMap()->FUN_0051216a(unit->GetLocation()) * (float)(6.0f / kPi);
         if (slope < 0.0f)
             slope = 0.0f;
         else if (slope > 1.0f)

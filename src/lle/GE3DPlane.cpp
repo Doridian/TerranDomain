@@ -23,7 +23,7 @@ bool GE3DPlane::Intersects(const GE3DPlane &other, GE3DLine &line) const
     float at;
 
     normal.CrossProduct(other.mNormal, direction);
-    if (direction.GetMagnitudeSquared() > 0.00001f * 0.00001f) {
+    if (direction.GetMagnitudeSquared() > (float)(0.00001f * 0.00001f)) {
         normal.CrossProduct(direction, toOther);
         inPlane.SetStart(point);
         inPlane.SetDirection(toOther);

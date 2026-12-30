@@ -287,7 +287,7 @@ UWideString EEPhysics::FUN_005462e4()
     U32 seconds;
 
     if (time >= 3600000.0f)
-        hours = UMFloorUnsigned(time * (1.0f / 3600000.0f));
+        hours = UMFloorUnsigned(time * (float)(1.0f / 3600000.0f));
     else
         hours = 0;
     if (time >= 60000.0f)
@@ -937,7 +937,7 @@ void EEPhysics::FUN_00547b6b()
     GEVector wind(0.0f, 0.0f, 0.0f);
 
     if (mUnknowne0) {
-        KEPT passed = mUnknown8c * (1.0f / 600.0f) + mUnknown90;
+        KEPT passed = mUnknown8c * (float)(1.0f / 600.0f) + mUnknown90;
         if (passed >= 0.0f) {
             KEPT time = EEWorld::DAT_00918300.GetTimeOfDay() + passed;
             if (time >= 1.0f)

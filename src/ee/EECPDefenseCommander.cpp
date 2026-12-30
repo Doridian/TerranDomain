@@ -896,7 +896,7 @@ KEPT EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPo
                     KEPT distance = nearest.FUN_0041210d(army->mHull.GetCenter());
 
                     if (distance < kNear) {
-                        KEPT part = distance * (1.0f / kNear);
+                        KEPT part = distance * (float)(1.0f / kNear);
                         S32 less = part * army->mPower;
 
                         danger -= less;

@@ -96,8 +96,8 @@ S32 UIBackgroundTable::Create(FSFileSpec &file)
                 background->mAttribute2 = data.mAttribute2;
                 background->mAttribute3 = data.mAttribute3;
                 background->mOpacity = data.mOpacity;
-                background->mColor = GEColor(data.mRed * (1.0f / 255.0f), data.mGreen * (1.0f / 255.0f),
-                                             data.mBlue * (1.0f / 255.0f));
+                background->mColor = GEColor(data.mRed * (float)(1.0f / 255.0f), data.mGreen * (float)(1.0f / 255.0f),
+                                             data.mBlue * (float)(1.0f / 255.0f));
                 if (data.mDrawPriority <= 1)
                     background->mDrawPriority = 1;
                 else

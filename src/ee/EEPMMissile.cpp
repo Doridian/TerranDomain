@@ -102,7 +102,7 @@ void EEPMMissile::FUN_0054e790(EEComplexUnit *unit)
         cosine = 1.0f;
     else if (cosine < -1.0f)
         cosine = -1.0f;
-    KEPT part = UMArcCos(cosine) * (1.0f / kPi);
+    KEPT part = UMArcCos(cosine) * (float)(1.0f / kPi);
     part = 1.0f - part * part;
     if (part < kSlowest)
         part = kSlowest;

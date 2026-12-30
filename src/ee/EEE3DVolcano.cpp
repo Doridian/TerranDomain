@@ -191,10 +191,10 @@ S32 EEE3DVolcano::FUN_004f494b()
         for (S32 y = 0; y < kPicturePixels; y++) {
             U32 pixel = pixels[y * pixelsPerRow + x];
 
-            colors[y * size + x] = GEColor(GEUnpackRed(kPixelFormatA8R8G8B8, pixel) * (1.0f / 255.0f),
-                                           GEUnpackGreen(kPixelFormatA8R8G8B8, pixel) * (1.0f / 255.0f),
-                                           GEUnpackBlue(kPixelFormatA8R8G8B8, pixel) * (1.0f / 255.0f));
-            mHeights[y * size + x] = GEUnpackAlpha(kPixelFormatA8R8G8B8, pixel) * height * (1.0f / 255.0f);
+            colors[y * size + x] = GEColor(GEUnpackRed(kPixelFormatA8R8G8B8, pixel) * (float)(1.0f / 255.0f),
+                                           GEUnpackGreen(kPixelFormatA8R8G8B8, pixel) * (float)(1.0f / 255.0f),
+                                           GEUnpackBlue(kPixelFormatA8R8G8B8, pixel) * (float)(1.0f / 255.0f));
+            mHeights[y * size + x] = GEUnpackAlpha(kPixelFormatA8R8G8B8, pixel) * height * (float)(1.0f / 255.0f);
         }
     }
     surface->Unlock();

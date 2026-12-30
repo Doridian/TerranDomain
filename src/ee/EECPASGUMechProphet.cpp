@@ -101,7 +101,7 @@ KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot24(EEComplexUnit *target)
                 else if (aim->mUnknown80)
                     value += 0.2f;
             }
-            value += AT_MOST_ONE(target->mUpgrade->mAttack * (1.0f / 300.0f)) * 0.3f;
+            value += AT_MOST_ONE(target->mUpgrade->mAttack * (float)(1.0f / 300.0f)) * 0.3f;
         }
     }
     return value;
@@ -257,7 +257,7 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot30(EEComplexUnit *unit)
         ADD_FOR_DISTANCE(value, distance, reach)
         if (IsMadeAgainst(mTarget->mClass, unitClass->GetIndex()))
             value += 0.3f;
-        value += AT_MOST_ONE(unit->mUpgrade->mAttack * (1.0f / 300.0f)) * 0.35f;
+        value += AT_MOST_ONE(unit->mUpgrade->mAttack * (float)(1.0f / 300.0f)) * 0.35f;
     }
     return value;
 }

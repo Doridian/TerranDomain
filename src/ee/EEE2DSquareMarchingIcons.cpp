@@ -33,7 +33,7 @@ void EEE2DSquareMarchingIcons::FUN_004e05da(PASSED angle, std::vector<GE3DPoint>
         sign = -1;
     while (sign * angle > kTwoPi)
         angle -= sign * kTwoPi;
-    share = (KEPT)fabs(angle) * (1.0f / kTwoPi);
+    share = (KEPT)fabs(angle) * (float)(1.0f / kTwoPi);
     if (share <= 0.875f && share > 0.125f) {
         if (share <= 0.375f) {
             point.SetY(radius);

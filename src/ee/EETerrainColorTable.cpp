@@ -63,9 +63,9 @@ S32 EETerrainColorTable::Create()
             EETerrainColorTable *color = new EETerrainColorTable;
             U32 pixel = pixels[i / kPicturePixels * pixelsPerRow + i % kPicturePixels];
 
-            color->mColor.SetRed(GEUnpackRed(kPixelFormatA8R8G8B8, pixel) * (1.0f / 255.0f));
-            color->mColor.SetGreen(GEUnpackGreen(kPixelFormatA8R8G8B8, pixel) * (1.0f / 255.0f));
-            color->mColor.SetBlue(GEUnpackBlue(kPixelFormatA8R8G8B8, pixel) * (1.0f / 255.0f));
+            color->mColor.SetRed(GEUnpackRed(kPixelFormatA8R8G8B8, pixel) * (float)(1.0f / 255.0f));
+            color->mColor.SetGreen(GEUnpackGreen(kPixelFormatA8R8G8B8, pixel) * (float)(1.0f / 255.0f));
+            color->mColor.SetBlue(GEUnpackBlue(kPixelFormatA8R8G8B8, pixel) * (float)(1.0f / 255.0f));
             DAT_008d1fa8[i] = color;
         }
     }

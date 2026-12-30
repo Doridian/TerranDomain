@@ -335,7 +335,7 @@ KEPT EEMap::FUN_0051216a(const GETransformation &location)
     location.Apply(offset, turned);
     behind += turned;
     FUN_004c0201(behind, groundBehind);
-    return UMArcCos((groundAhead.GetZ() - groundBehind.GetZ()) * (-1.0f / 1.3f)) - 1.5707964f;
+    return UMArcCos((groundAhead.GetZ() - groundBehind.GetZ()) * (float)(-1.0f / 1.3f)) - 1.5707964f;
 }
 
 KEPT EEMap::FUN_00512257(const GETransformation &location)
@@ -353,7 +353,7 @@ KEPT EEMap::FUN_00512257(const GETransformation &location)
     location.Apply(offset, turned);
     left += turned;
     FUN_004c0201(left, groundLeft);
-    return UMArcCos((groundRight.GetZ() - groundLeft.GetZ()) * (-1.0f / 1.3f)) - 1.5707964f;
+    return UMArcCos((groundRight.GetZ() - groundLeft.GetZ()) * (float)(-1.0f / 1.3f)) - 1.5707964f;
 }
 
 RTSTile *EEMap::FUN_00512344(const GE2DPoint &screen, U32 &x, U32 &y, bool waterToo)

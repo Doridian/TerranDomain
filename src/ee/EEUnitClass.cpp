@@ -2101,7 +2101,7 @@ void EEUnitClass::FUN_00621277(EEComplexUnit *unit, const GE3DPoint &from, const
     way.SetX(end.GetX() - start.GetX());
     way.SetY(end.GetY() - start.GetY());
     way.SetZ(0.0f);
-    if (way.GetMagnitudeSquared() > kNear * kNear) {
+    if (way.GetMagnitudeSquared() > (float)(kNear * kNear)) {
         from.InterpolateTo(to, step, points);
         U32 count = points.size();
         for (U32 i = 1; i < count; i++)

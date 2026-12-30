@@ -26,8 +26,8 @@
 #include "EmpireEarth.h"
 
 // The pictures have a pixel for each on a screen of 800 to 600 (our names)
-#define kPerScreenWidth (1.0f / 800.0f)
-#define kPerScreenHeight (1.0f / 600.0f)
+#define kPerScreenWidth (float)(1.0f / 800.0f)
+#define kPerScreenHeight (float)(1.0f / 600.0f)
 
 GERectangle EEUIMiniMap::DAT_009432d0;                        // where the map is on its picture: what can be clicked
 static GEColor DAT_009432c0(1.0f, 0.0f, 0.0f);
@@ -65,7 +65,7 @@ EEUIMiniMap::~EEUIMiniMap()
 
 // Has the whole form drawn when the flare is over the edge of the control, as only that is drawn anew otherwise
 #define REDRAW_AROUND_FLARE \
-    size = DAT_009432e8->GetWidth() * (4.0f / 3.0f); \
+    size = DAT_009432e8->GetWidth() * (float)(4.0f / 3.0f); \
     rectangle = mRectangle; \
     rectangle.SetLeft(rectangle.GetLeft() + size); \
     rectangle.SetRight(rectangle.GetRight() - size); \

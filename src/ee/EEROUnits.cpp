@@ -41,7 +41,7 @@ const U32 kGridLineCount = 64;                      // that are drawn at once
 #define kPi 3.1415927f
 #define kTwoPi 6.2831855f
 #define kBarWidth (1.0f / 1024.0f)                  // the bars' sizes, by the window's
-#define kBarHeight (1.0f / 768.0f)
+#define kBarHeight (float)(1.0f / 768.0f)
 
 UString DAT_00912d20("player color");
 GEColor DAT_00912d10(0.537f, 0.678f, 1.0f);

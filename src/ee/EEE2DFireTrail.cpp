@@ -117,7 +117,7 @@ S32 EEE2DFireTrail::Slot4c()
     if (age <= 1.0f) {
         location.SetX(wind.GetX() + location.GetX());
         location.SetY(location.GetY() + wind.GetY());
-        location.SetZ(location.GetZ() + tick * (0.2f * 0.001f) + wind.GetZ());
+        location.SetZ(location.GetZ() + tick * (float)(0.2f * 0.001f) + wind.GetZ());
         FUN_004d8e4f(location);
         SetRadius(((mEffect->GetField_7c() - mEffect->GetField_78()) * mAge + mEffect->GetField_78()) * 0.5f);
     } else {

@@ -219,9 +219,9 @@ public:
 private:
     void CalculateColor(GEColor &color, U32 red, U32 green, U32 blue) const
     {
-        color.SetRed((float)red * (1.0f / 255.0f));
-        color.SetGreen((float)green * (1.0f / 255.0f));
-        color.SetBlue((float)blue * (1.0f / 255.0f));
+        color.SetRed((float)red * (float)(1.0f / 255.0f));
+        color.SetGreen((float)green * (float)(1.0f / 255.0f));
+        color.SetBlue((float)blue * (float)(1.0f / 255.0f));
     }
     UIControl *CreateBitmap(UIManager *manager, const GERectangle &rectangle);
     UIControl *CreateButton(UIManager *manager, const GERectangle &rectangle);

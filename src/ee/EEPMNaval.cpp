@@ -283,7 +283,7 @@ void EEPMNaval::FUN_0054ddff(EEComplexUnit *unit)
     }
     location.SetOrientationYPR(yaw, pitch, roll);
     unit->mAngularVelocity = angularVelocity;
-    KEPT part = UMAbs((float)pitch) * (1.0f / kPi);
+    KEPT part = UMAbs((float)pitch) * (float)(1.0f / kPi);
     position.SetZ(position.GetZ() - part * unitClass->GetSpeed() * time);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     unit->FUN_005f043b(location, true);

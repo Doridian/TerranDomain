@@ -299,12 +299,12 @@ bool GEPhysicalModel::Intersects(const GETransformation &location, const GEModel
         intersects = other->GetBoundingBox(otherFrame).Intersects(box);
         if (intersects && detail > kDetailBoxes) {
             // coarse levels, but none of less than 50 triangles
-            U32 lod = URound((1.0f - kQuality) * model->GetLODCount());
+            U32 lod = URound((float)(1.0f - kQuality) * model->GetLODCount());
             if (lod == model->GetLODCount())
                 lod = model->GetLODCount() - 1;
             while (lod > 0 && model->GetPolygonCount(lod) < 50)
                 lod--;
-            U32 otherLOD = URound((1.0f - kQuality) * other->GetLODCount());
+            U32 otherLOD = URound((float)(1.0f - kQuality) * other->GetLODCount());
             if (otherLOD == other->GetLODCount())
                 otherLOD = other->GetLODCount() - 1;
             while (otherLOD > 0 && other->GetPolygonCount(otherLOD) < 50)

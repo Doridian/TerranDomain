@@ -695,7 +695,7 @@ KEPT EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot24(EEComplexUnit *target
                 else if (aim->mUnknown80)
                     value += 0.23f;
             }
-            value += AT_MOST_ONE(target->mUpgrade->mAttack * (1.0f / 310.0f)) * 0.32f;
+            value += AT_MOST_ONE(target->mUpgrade->mAttack * (float)(1.0f / 310.0f)) * 0.32f;
         }
     }
     return value;

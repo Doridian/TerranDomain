@@ -511,9 +511,9 @@ void EERenderObject::FUN_0050130d()
         rectangle.SetLeft(0.0f);
         rectangle.SetRight((KEPT)DAT_00918ea8.mValues.mGameWindowWidth);
         rectangle.SetTop(0.0f);
-        rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)) + 1.0f);
+        rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (float)(1.0f / 1200.0f)) + 1.0f);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
-        rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)));
+        rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (float)(1.0f / 1200.0f)));
         rectangle.SetBottom((KEPT)DAT_00918ea8.mValues.mGameWindowHeight);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         DAT_009128ec = false;
@@ -530,9 +530,9 @@ void EERenderObject::FUN_0050130d()
         rectangle.SetLeft(0.0f);
         rectangle.SetRight((KEPT)DAT_00918ea8.mValues.mGameWindowWidth);
         rectangle.SetTop(0.0f);
-        rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)) + 1.0f);
+        rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (float)(1.0f / 1200.0f)) + 1.0f);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
-        rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)));
+        rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (float)(1.0f / 1200.0f)));
         rectangle.SetBottom((KEPT)DAT_00918ea8.mValues.mGameWindowHeight);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         if (value == 0.0f)

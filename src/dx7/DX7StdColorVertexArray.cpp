@@ -44,7 +44,7 @@ void DX7StdColorVertexArray::GetNormal(GEVector &normal, U32 index) const
 
 float DX7StdColorVertexArray::GetOpacity(U32 index) const
 {
-    return (mVertices[index].color >> 24) * (1.0f / 255.0f);
+    return (mVertices[index].color >> 24) * (float)(1.0f / 255.0f);
 }
 
 void DX7StdColorVertexArray::GetPoint(GE3DPoint &point, U32 index) const

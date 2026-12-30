@@ -84,7 +84,7 @@ KEPT SECD::GetVolume()
     case kSECDAuxVolume: {
         DWORD value;
         if (auxGetVolume(mVolume.mAuxDevice, &value) == 0)
-            volume = (KEPT)(value & 0xffff) * (1.0f / 65535.0f);
+            volume = (KEPT)(value & 0xffff) * (float)(1.0f / 65535.0f);
         else
             volume = 0.0f;
         break;

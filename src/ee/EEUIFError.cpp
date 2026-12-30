@@ -120,7 +120,7 @@ EEUIFError::EEUIFError(UIManager *manager) : UIForm(7, 1, manager, (U32)-1, true
     description.mCreateMIPMaps = true;
 
     font = UIFontTable::CreateClosestFont(kErrorFont, URound(window.GetHeight() *
-                                                             (gFontTahoma16->GetHeight() * (1.0f / kDesignedHeight))));
+                                                             (gFontTahoma16->GetHeight() * (float)(1.0f / kDesignedHeight))));
 
     mError = new UITextLabel(UWideString(""), font, 0, GERectangle(GE2DPoint(0.0f, 0.0f), 280.0f, 135.0f), this,
                              kLabelMultiLine, 0, 0);
@@ -334,7 +334,7 @@ void EEUIFError::Open()
 {
     UIForm::Open();
     mFrame->SetFrameScale(DAT_009197a4->GetWidth() * (1.0f / kDesignedWidth),
-                          DAT_009197a4->GetHeight() * (1.0f / kDesignedHeight));
+                          DAT_009197a4->GetHeight() * (float)(1.0f / kDesignedHeight));
     switch (mKind) {
     case kErrorOK:
         FUN_0064bda9();
@@ -388,7 +388,7 @@ void EEUIFError::FUN_0064b796()                       // a button to cancel
     layout.CalculateRectangle(window, place, true);
     mCancel->SetRectangle(place);
     font = UIFontTable::CreateClosestFont(kErrorFont, URound(window.GetHeight() *
-                                                             (gFontTahoma16->GetHeight() * (1.0f / kDesignedHeight))));
+                                                             (gFontTahoma16->GetHeight() * (float)(1.0f / kDesignedHeight))));
     mCancel->GetGEText()->SetFont(font);
     font->Dereference();
 
@@ -414,7 +414,7 @@ void EEUIFError::FUN_0064b8d4()                       // a line to type in
     layout.CalculateRectangle(window, place, true);
     mOk->SetRectangle(place);
     font = UIFontTable::CreateClosestFont(kErrorFont, URound(window.GetHeight() *
-                                                             (gFontTahoma16->GetHeight() * (1.0f / kDesignedHeight))));
+                                                             (gFontTahoma16->GetHeight() * (float)(1.0f / kDesignedHeight))));
     mOk->GetGEText()->SetFont(font);
     font->Dereference();
 
@@ -447,7 +447,7 @@ void EEUIFError::FUN_0064ba58()                       // yes and no
     layout.CalculateRectangle(window, place, true);
     mOk->SetRectangle(place);
     font = UIFontTable::CreateClosestFont(kErrorFont, URound(window.GetHeight() *
-                                                             (gFontTahoma16->GetHeight() * (1.0f / kDesignedHeight))));
+                                                             (gFontTahoma16->GetHeight() * (float)(1.0f / kDesignedHeight))));
     mOk->GetGEText()->SetFont(font);
 
     layout.SetLeft(kLayoutProportional, 514.0f / kDesignedWidth);
@@ -479,7 +479,7 @@ void EEUIFError::FUN_0064bbdd()                       // yes, no and cancel
     layout.CalculateRectangle(window, place, true);
     mOk->SetRectangle(place);
     font = UIFontTable::CreateClosestFont(kErrorFont, URound(window.GetHeight() *
-                                                             (gFontTahoma16->GetHeight() * (1.0f / kDesignedHeight))));
+                                                             (gFontTahoma16->GetHeight() * (float)(1.0f / kDesignedHeight))));
     mOk->GetGEText()->SetFont(font);
 
     layout.SetLeft(kLayoutProportional, 451.0f / kDesignedWidth);
@@ -519,7 +519,7 @@ void EEUIFError::FUN_0064bda9()                       // OK
     layout.CalculateRectangle(window, place, true);
     mOk->SetRectangle(place);
     font = UIFontTable::CreateClosestFont(kErrorFont, URound(window.GetHeight() *
-                                                             (gFontTahoma16->GetHeight() * (1.0f / kDesignedHeight))));
+                                                             (gFontTahoma16->GetHeight() * (float)(1.0f / kDesignedHeight))));
     mOk->GetGEText()->SetFont(font);
     font->Dereference();
 
