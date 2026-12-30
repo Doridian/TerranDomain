@@ -477,6 +477,9 @@ without an effect.
 
 | where | what a player notices | what goes wrong | sure | a fix | sim |
 | --- | --- | --- | --- | --- | --- |
+| ee:00514305 and the others that draw a mark in the small map (`EEMiniMap`) | Nothing known | For a unit at the map's edge the mark's points can be in front of the first row or column. They are written all the same: into the end of the row before, or before the picture's and the lists' memory | seen natively, with clang's sanitizer | leave out what is off the picture, as the port does | no |
+| ee:005ea210 (`EEComplexUnit`, starts to see), 005ef0e4 (stops), with lle's `GETerrainMesh::ReferenceTile` and `DereferenceTile` | Nothing known | A building at the map's edge counts tiles beyond it as seen: in the next row's, or outside the array. What is counted up is counted down again | seen natively, with clang's sanitizer | leave out what is off the map, as the port does | no |
+| `EECPResourceCenter`'s constructor | Nothing known | Doesn't set `mIsOwn`. Mostly the one who makes it does so right after | seen in the memory of a recording | set it | no |
 | ee:004d4647 | Nothing | `dbrandommap` is loaded wrongly: the header's value 10 is taken for the number of rows. The table seems unused ([FORMATS.md](FORMATS.md)) | code | read the rows' number, or leave the table out | no |
 | ee:00540aca | Nothing known | Reads a counter of the network's object without looking whether there is one | code | ask first | no |
 | ee:0053ead5 (`EEPMultiplayerHelper::Save`) | Nothing | Has a branch for version 0.12, which the line before has sent away | code | leave the branch out | no |

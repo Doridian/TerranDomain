@@ -131,14 +131,22 @@ The words (`src/common/Types.h`), all `float` for VC6:
 and what is stored. Where a test differs in the last bits, that is the answer. By hand, then:
 
 - A value that is stored and used on (`fst`) is unrounded for the uses right behind and rounded for the later ones.
+  `--used` lists them.
+- Where VC6 makes one expression of several assignments (`x = a * b; x += c;`), only the last is stored. The report has
+  "assigned N times, stored M" for those.
+- An expression of constants is rounded to a float: `(float)(1.0f / kPi)`. So is the reciprocal that VC6 multiplies by
+  where the source divides by a constant: `x / 0.9f` is `x * (float)(1.0f / 0.9f)`.
 - A small class's fields can stay in registers, too, a point's for example. They become `KEPT` locals under `PORT`.
-- An inline function's argument arrives unrounded (`UMFastMath::Sqrt`).
+- An inline function's argument arrives unrounded (`UMFastMath::Sqrt`, `UMSin`). Templates in headers are only seen in a
+  source that uses them (`--by`, `--show`).
 - `sqrt`, `pow` and the others compute in `double` for a `float`, too, as VC6's do; C++ has overloads that don't
   (`port/include/msvc.h`).
 - A `float` that doesn't fit the integer it is converted to is undefined in C++. VC6 takes the low bits of a 64-bit integer:
   `(unsigned char)(S32)x`, `(U32)(S32)x`. The sanitizers find them.
+- `fistp`, where the source rounds with assembler, gives 0x80000000 for what doesn't fit and for NaN: `URoundAsFPU`
+  (`src/lle/UFloat.h`).
 
-`rmap` and `lle` have been gone through. `ee` hasn't.
+All of `src/` has been gone through. What was overlooked shows as a recording that differs.
 
 gcc with `-mfpmath=387` and the FPU at 53 bits is the same arithmetic as the original's, but it chooses its own places to store,
 exists on x86 only, and WebAssembly has no such thing. It is good for finding out whether a difference is one of rounding.
