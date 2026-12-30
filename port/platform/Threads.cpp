@@ -7,6 +7,7 @@
 #include <system_error>
 #include <thread>
 
+#include "Input.h"
 #include "Platform.h"
 
 #include <process.h>
@@ -249,6 +250,8 @@ BOOL PostThreadMessage(DWORD id, UINT message, WPARAM first, LPARAM second)
 BOOL PeekMessage(MSG *message, HWND, UINT, UINT, UINT how)
 {
     Thread *thread = Current();
+    if (gPlatformPump != NULL)
+        gPlatformPump();
     std::lock_guard<std::mutex> lock(TheLock());
     if (thread->mMessages.empty())
         return FALSE;
@@ -345,7 +348,9 @@ void LeaveCriticalSection(CRITICAL_SECTION *section) { MutexOf(section).unlock()
 LONG InterlockedIncrement(LONG *value) { return __atomic_add_fetch(value, 1, __ATOMIC_SEQ_CST); }
 LONG InterlockedDecrement(LONG *value) { return __atomic_sub_fetch(value, 1, __ATOMIC_SEQ_CST); }
 
-// Only a window's messages would need these.
+void PostQuitMessage(int code) { PostThreadMessage(GetCurrentThreadId(), WM_QUIT, code, 0); }
+
+// The window's messages don't come this way: PlatformSendToWindow calls its procedure.
 BOOL TranslateMessage(const MSG *) { return FALSE; }
 LRESULT DispatchMessage(const MSG *) { return 0; }
 

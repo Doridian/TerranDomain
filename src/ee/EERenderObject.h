@@ -15,6 +15,7 @@
 #include "../lle/UWideString.h"
 #include "EEEffect.h"
 #include "RTSRenderObject.h"
+#include "../lle/GETextureOrder.h"
 
 #include <map>
 #include <set>
@@ -133,8 +134,8 @@ ASSERT_SIZE(RenderPlacedBuilding, 0x420);
 
 // What is drawn in a frame. The maps are by texture, for few changes of it
 struct RenderLists {
-    typedef std::multimap<GETexture *, RenderUnit *> UnitMap;
-    typedef std::multimap<GETexture *, RenderSimpleObject *> SimpleMap;
+    typedef std::multimap<GETexture *, RenderUnit * BY_TEXTURE> UnitMap;
+    typedef std::multimap<GETexture *, RenderSimpleObject * BY_TEXTURE> SimpleMap;
 
     RenderLists();
     ~RenderLists() {}

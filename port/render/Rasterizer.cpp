@@ -35,10 +35,15 @@ private:
     bool mIsLooping;
 };
 
-RenderRasterizer::RenderRasterizer(const UString &name) : GERasterizer(name)
+RenderDevice *gRenderDevice;
+
+RenderRasterizer::RenderRasterizer(const UString &name) : GERasterizer(name), mState()
 {
-    for (U32 i = 0; i < kMaxLights; i++)
-        mIsLightUsed[i] = false;
+    mState.mDepths[1] = 1.0f;
+    mState.mMaterial[0] = mState.mMaterial[1] = mState.mMaterial[2] = mState.mMaterial[3] = 1.0f;
+    mIsIn3DMode = false;
+    mHasViewportChanged = true;
+    mWaterPhase = 0.0f;
 }
 
 RenderRasterizer::~RenderRasterizer() {}
@@ -186,9 +191,9 @@ S32 RenderRasterizer::ActivateScreen(U32 screen, GETextureManager *manager, GEWi
 
 S32 RenderRasterizer::AddLight(GELight &light, U32 screen, U32 &index)
 {
-    for (index = 0; index < kMaxLights; index++) {
-        if (!mIsLightUsed[index]) {
-            mIsLightUsed[index] = true;
+    for (index = 0; index < kRenderLights; index++) {
+        if (!mState.mLights[index].mIsOn) {
+            mState.mLights[index].mIsOn = true;
             return UpdateLight(index, light, screen);
         }
     }
@@ -197,30 +202,53 @@ S32 RenderRasterizer::AddLight(GELight &light, U32 screen, U32 &index)
 
 S32 RenderRasterizer::RemoveLight(U32 index, U32)
 {
-    if (index >= kMaxLights || !mIsLightUsed[index])
+    if (index >= kRenderLights || !mState.mLights[index].mIsOn)
         return kErrorFailed;
-    mIsLightUsed[index] = false;
+    mState.mLights[index].mIsOn = false;
     return keseOK;
 }
 
 S32 RenderRasterizer::RemoveAllLights(U32 screen)
 {
-    for (U32 i = 0; i < kMaxLights; i++)
+    for (U32 i = 0; i < kRenderLights; i++)
         RemoveLight(i, screen);
     return keseOK;
 }
 
 S32 RenderRasterizer::UpdateLight(U32 index, GELight &light, U32)
 {
-    if (index >= kMaxLights || !mIsLightUsed[index])
+    if (index >= kRenderLights || !mState.mLights[index].mIsOn)
         return kErrorFailed;
-    mLights[index] = light;
+    RenderLight &wanted = mState.mLights[index];
+    wanted.mIsDirectional = light.GetStyle() != 0;
+    wanted.mPosition[0] = light.GetLocation().GetX();
+    wanted.mPosition[1] = light.GetLocation().GetY();
+    wanted.mPosition[2] = light.GetLocation().GetZ();
+    wanted.mToLight[0] = light.GetDirection().GetX();
+    wanted.mToLight[1] = light.GetDirection().GetY();
+    wanted.mToLight[2] = light.GetDirection().GetZ();
+    wanted.mColor[0] = light.GetComputedColor().GetRed();
+    wanted.mColor[1] = light.GetComputedColor().GetGreen();
+    wanted.mColor[2] = light.GetComputedColor().GetBlue();
+    wanted.mAttenuation[0] = light.GetAttenuation0();
+    wanted.mAttenuation[1] = light.GetAttenuation1();
+    wanted.mAttenuation[2] = light.GetAttenuation2();
+    wanted.mRange = light.GetRange();
     return keseOK;
 }
 
 S32 RenderRasterizer::BeginScene(GESurface *surface, U32 screen)
 {
     SetRenderTarget(surface, screen);
+    if (gRenderDevice != NULL)
+        gRenderDevice->Enter();
+    return keseOK;
+}
+
+S32 RenderRasterizer::EndScene(U32)
+{
+    if (gRenderDevice != NULL)
+        gRenderDevice->Leave();
     return keseOK;
 }
 
@@ -265,12 +293,15 @@ void RenderRasterizer::SetRenderTarget(GESurface *surface, U32 screen)
     if (state->mRenderTarget != NULL)
         state->mRenderTarget->Dereference();
     state->mRenderTarget = surface;
+    mState.mTarget = (RenderSurface *)surface;
+    mState.mViewport[2] = surface->GetWidth();
+    mState.mViewport[3] = surface->GetHeight();
 }
 
 void RenderRasterizer::SetTexture(GETexture *texture, U32 screen)
 {
     Screen *state = mScreens[screen];
-    if (texture == state->mTexture)
+    if (texture == state->mTexture && (texture == NULL || gRenderDevice == NULL || !texture->HasChanged()))
         return;
     if (texture != NULL)
         texture->Reference();
@@ -279,6 +310,22 @@ void RenderRasterizer::SetTexture(GETexture *texture, U32 screen)
     state->mTexture = texture;
     state->mIsTextured = texture != NULL;
     state->mTextureChangeCount++;
+    if (gRenderDevice == NULL)
+        return;
+    mState.mTexture = NULL;
+    if (texture == NULL)
+        return;
+    texture->Promote();
+    const GETStage *stage = texture->GetStage();
+    mState.mTexture = (RenderSurface *)stage->mTexture->GetFrameSurface();
+    mState.mColorMode = stage->mColorMode;
+    mState.mAlphaMode = stage->mAlphaMode;
+    mState.mAddressing = stage->mTextureAddressingMode;
+    mState.mMinFilter = stage->mMinFilterMode;
+    mState.mMagFilter = stage->mMagFilterMode;
+    mState.mMipFilter = stage->mMipFilterMode;
+    mState.mMipBias = stage->mMipMapBias;
+    texture->ValidateChanges();
 }
 
 // The frames are counted: the game asks how many there are in a second.
@@ -293,7 +340,18 @@ S32 RenderRasterizer::ShowScene(U32 screen)
         state->mTextureChangesPerFrame = state->mTextureChangeCount * (1.0f / kFrames);
         state->mTime = now;
         state->mFrameCount = 0;
+        state->mScenePolysPerFrame = state->mScenePolyCount * (1.0f / kFrames);
+        state->mScenePolyCount = 0;
         state->mTextureChangeCount = 0;
+    }
+    if (gRenderDevice != NULL) {
+        gRenderDevice->Enter();
+        // what was drawn is on the first surface then, where the pointer's thread draws on; in a window it's copied there
+        RenderSurface *primary = (RenderSurface *)state->mPrimarySurface;
+        if (primary->Flip(state->mWaitForVSync) != keseOK)
+            primary = (RenderSurface *)state->mSecondarySurface;
+        gRenderDevice->Show(primary, state->mWaitForVSync);
+        gRenderDevice->Leave();
     }
     return keseOK;
 }

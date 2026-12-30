@@ -141,6 +141,11 @@ private:
     bool mCreateMIPMaps;
 
     static GERasterizer *sRasterizer;
+
+#ifdef PORT
+    U32 mNumber;                                // in the order in which they were made
+    friend bool GEIsTextureBefore(const GETexture *first, const GETexture *second);
+#endif
 };
 
 ASSERT_SIZE(GETexture, 0x6c);

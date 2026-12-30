@@ -1,0 +1,633 @@
+// first, as the game has macros that these headers trip over: min and max
+#include <GLES3/gl3.h>
+#include <SDL3/SDL.h>
+
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <map>
+#include <mutex>
+#include <stddef.h>
+#include <stdio.h>
+#include <vector>
+
+#include "OpenGL.h"
+
+#include "../platform/PixelFormats.h"
+#include "../render/Device.h"
+#include "../render/Surface.h"
+
+#include "../../src/lle/GEPixelFormat.h"
+#include "../../src/lle/GERasterizer.h"
+#include "../../src/lle/GETexture.h"
+
+// OpenGL's functions, which the driver is asked for: a program that is linked with them starts on fewer systems.
+#define FUNCTIONS(F) \
+    F(ActiveTexture) F(AttachShader) F(BindBuffer) F(BindFramebuffer) F(BindRenderbuffer) F(BindTexture) \
+    F(BindVertexArray) F(BlendFunc) F(BlitFramebuffer) F(BufferData) F(BufferSubData) F(CheckFramebufferStatus) \
+    F(Clear) F(ClearColor) F(ClearDepthf) F(ColorMask) F(CompileShader) F(CreateProgram) F(CreateShader) F(CullFace) \
+    F(DeleteFramebuffers) F(DeleteRenderbuffers) F(DeleteTextures) F(DepthFunc) F(DepthMask) F(DepthRangef) F(Disable) \
+    F(DrawArrays) F(DrawElements) F(Enable) F(EnableVertexAttribArray) F(FramebufferRenderbuffer) \
+    F(FramebufferTexture2D) F(FrontFace) F(GenBuffers) F(GenFramebuffers) F(GenRenderbuffers) F(GenTextures) \
+    F(GenVertexArrays) F(GetProgramInfoLog) F(GetProgramiv) F(GetShaderInfoLog) F(GetShaderiv) F(GetString) \
+    F(GetUniformLocation) F(LinkProgram) F(PixelStorei) F(ReadPixels) F(RenderbufferStorage) F(Scissor) \
+    F(ShaderSource) F(TexImage2D) F(TexParameteri) F(Uniform1f) F(Uniform1i) F(Uniform2f) F(Uniform3fv) F(Uniform4fv) \
+    F(Uniform4iv) F(UniformMatrix4fv) F(UseProgram) F(VertexAttribPointer) F(Viewport)
+
+struct Functions {
+#define DECLARE(name) decltype(&gl##name) name;
+    FUNCTIONS(DECLARE)
+#undef DECLARE
+};
+
+static Functions gl;
+
+// Direct3D's pixels have their middle at whole numbers, OpenGL's between them; rows go down in Direct3D, and so they do
+// here in the picture's memory, so y is turned over.
+static const char kVertexShader[] = R"(#version 300 es
+precision highp float;
+layout(location = 0) in vec3 aPoint;
+layout(location = 1) in vec3 aNormal;
+layout(location = 2) in vec4 aColor;                    // blue, green, red, alpha
+layout(location = 3) in vec2 aCoordinate;
+uniform mat4 uWorld, uView, uProjection;
+uniform vec2 uPixel;                                    // 1 / the view's size
+uniform bool uIsLit, uIsMaterialUsed;
+uniform vec3 uAmbient;
+uniform vec4 uMaterial;
+uniform vec4 uLights[8];                                // the place or the way to it, and 1 for a place; 2 for none
+uniform vec3 uLightColors[8];
+uniform vec4 uAttenuations[8];                          // and the range
+uniform vec2 uFog;                                      // where it ends, and 1 / its length
+out vec4 vColor;
+out vec2 vCoordinate;
+out float vClear;                                       // of fog
+
+void main()
+{
+    vec4 world = uWorld * vec4(aPoint, 1.0);
+    vec4 view = uView * world;
+    vec4 place = uProjection * view;
+    gl_Position = vec4(place.x + uPixel.x * place.w, -place.y + uPixel.y * place.w, 2.0 * place.z - place.w, place.w);
+    gl_PointSize = 1.0;
+    vCoordinate = aCoordinate;
+    vClear = clamp((uFog.x - view.z) * uFog.y, 0.0, 1.0);
+    vColor = aColor.bgra;
+    if (uIsLit) {
+        vec4 material = uIsMaterialUsed ? uMaterial : vColor;
+        mat3 turn = mat3(cross(uWorld[1].xyz, uWorld[2].xyz), cross(uWorld[2].xyz, uWorld[0].xyz),
+                         cross(uWorld[0].xyz, uWorld[1].xyz));
+        vec3 normal = turn * aNormal;
+        if (dot(normal, normal) > 0.0)
+            normal = normalize(normal) * sign(dot(uWorld[0].xyz, turn[0]));
+        vec3 light = uAmbient;
+        for (int i = 0; i < 8; i++) {
+            vec3 way = uLights[i].xyz;
+            float amount = 1.0;
+            if (uLights[i].w > 1.5)
+                continue;
+            if (uLights[i].w > 0.5) {
+                way -= world.xyz;
+                float far = length(way);
+                if (far > uAttenuations[i].w)
+                    continue;
+                amount = 1.0 / dot(uAttenuations[i].xyz, vec3(1.0, far, far * far));
+                way /= max(far, 1e-6);
+            } else
+                way = normalize(way);
+            light += uLightColors[i] * (amount * max(dot(normal, way), 0.0));
+        }
+        vColor = clamp(vec4(material.rgb * light, material.a), 0.0, 1.0);
+    }
+}
+)";
+
+static const char kFragmentShader[] = R"(#version 300 es
+precision highp float;
+uniform sampler2D uTexture;
+uniform ivec4 uStage;                                   // textured, color mode, alpha mode, keyed
+uniform ivec4 uAlphaTest;                               // the comparison, the number
+uniform float uBias;
+uniform vec3 uFogColor;
+uniform bool uHasFog;
+in vec4 vColor;
+in vec2 vCoordinate;
+in float vClear;
+out vec4 oColor;
+
+void main()
+{
+    vec4 color = vColor;
+    if (uStage.x != 0) {
+        vec4 texel = texture(uTexture, vCoordinate, uBias);
+        if (uStage.w != 0 && texel.a < 0.5)
+            discard;
+        color.rgb = uStage.y == 0 ? vColor.rgb : uStage.y == 1 ? texel.rgb : vColor.rgb * texel.rgb;
+        color.a = uStage.w != 0 || uStage.z == 0 ? vColor.a : uStage.z == 1 ? texel.a : vColor.a * texel.a;
+    }
+    int alpha = int(color.a * 255.0 + 0.5);
+    int wanted = uAlphaTest.y;
+    if (uAlphaTest.x == 0 || uAlphaTest.x == 1 && alpha >= wanted || uAlphaTest.x == 2 && alpha > wanted
+        || uAlphaTest.x == 3 && alpha != wanted || uAlphaTest.x == 4 && alpha == wanted
+        || uAlphaTest.x == 5 && alpha < wanted || uAlphaTest.x == 6 && alpha <= wanted)
+        discard;
+    if (uHasFog)
+        color.rgb = mix(uFogColor, color.rgb, vClear);
+    oColor = color;
+}
+)";
+
+static std::atomic<U32> gShownWidth(1024), gShownHeight(768), gShown(0);
+
+unsigned int OpenGLGetShown() { return gShown; }
+
+// A picture that somebody waits for.
+static std::mutex gWantedAccess;
+static std::condition_variable gWantedDone;
+static const char *gWanted;
+static U32 gShownSince;
+
+class OpenGLDevice : public RenderDevice {
+public:
+    OpenGLDevice(SDL_Window *window, SDL_GLContext context) : mWindow(window), mContext(context), mDepth(0) {}
+
+    bool Start();
+
+    virtual void Enter();
+    virtual void Leave();
+    virtual void Draw(const RenderState &state, U32 kind, const RenderVertex *vertices, U32 vertexCount,
+                      const U16 *indices, U32 indexCount);
+    virtual void Clear(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom, const float *color);
+    virtual void ClearDepth(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom, float depth);
+    virtual void Read(RenderSurface *surface);
+    virtual void Exchange(RenderSurface *first, RenderSurface *second);
+    virtual void Show(RenderSurface *surface, bool waitsForVSync);
+    virtual void Forget(RenderSurface *surface);
+
+private:
+    // What the device has for a surface. Its texture is made again when the surface's memory has changed.
+    struct Picture {
+        GLuint mTexture = 0;
+        GLuint mFramebuffer = 0;
+        GLuint mDepth = 0;
+        U32 mChanges = 0;
+        bool mIsKeyed = false;
+    };
+
+    void Upload(RenderSurface *surface, Picture &picture, bool isKeyed);
+    void UseTarget(RenderSurface *target);
+    void UseScissor(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom);
+    void SetStates(const RenderState &state);
+    void SaveWanted(RenderSurface *surface);
+    GLuint Compile(GLenum kind, const char *source);
+    GLint At(const char *name) { return gl.GetUniformLocation(mProgram, name); }
+
+    SDL_Window *mWindow;
+    SDL_GLContext mContext;
+    std::recursive_mutex mAccess;       // whoever has it has the context
+    U32 mDepth;
+    std::map<RenderSurface *, Picture> mPictures;
+    std::mutex mForgottenAccess;
+    std::vector<RenderSurface *> mForgotten;
+    std::vector<unsigned char> mPixels;
+    GLuint mProgram;
+    GLuint mArray;
+    GLuint mBuffers[2];
+    U32 mUsed[2];                       // of the buffers, in bytes
+    struct {
+        GLint mWorld, mView, mProjection, mPixel, mIsLit, mIsMaterialUsed, mAmbient, mMaterial, mLights, mLightColors,
+            mAttenuations, mFog, mStage, mAlphaTest, mBias, mFogColor, mHasFog;
+    } mAt;
+};
+
+static const U32 kBufferSizes[2] = { 4 << 20, 1 << 20 };
+
+void OpenGLDevice::Enter()
+{
+    mAccess.lock();
+    if (mDepth++ == 0)
+        SDL_GL_MakeCurrent(mWindow, mContext);
+    std::vector<RenderSurface *> forgotten;
+    {
+        std::lock_guard<std::mutex> lock(mForgottenAccess);
+        forgotten.swap(mForgotten);
+    }
+    // each time, as another surface may be made where one was
+    for (RenderSurface *surface : forgotten) {
+        std::map<RenderSurface *, Picture>::iterator found = mPictures.find(surface);
+        if (found == mPictures.end())
+            continue;
+        gl.DeleteTextures(1, &found->second.mTexture);
+        gl.DeleteFramebuffers(1, &found->second.mFramebuffer);
+        gl.DeleteRenderbuffers(1, &found->second.mDepth);
+        mPictures.erase(found);
+    }
+}
+
+void OpenGLDevice::Leave()
+{
+    if (--mDepth == 0)
+        SDL_GL_MakeCurrent(mWindow, NULL);
+    mAccess.unlock();
+}
+
+GLuint OpenGLDevice::Compile(GLenum kind, const char *source)
+{
+    GLuint shader = gl.CreateShader(kind);
+    GLint isFine;
+    gl.ShaderSource(shader, 1, &source, NULL);
+    gl.CompileShader(shader);
+    gl.GetShaderiv(shader, GL_COMPILE_STATUS, &isFine);
+    if (!isFine) {
+        char text[2000];
+        gl.GetShaderInfoLog(shader, sizeof(text), NULL, text);
+        fprintf(stderr, "OpenGL: a shader isn't compiled: %s\n", text);
+        return 0;
+    }
+    gl.AttachShader(mProgram, shader);
+    return shader;
+}
+
+bool OpenGLDevice::Start()
+{
+    GLint isFine;
+    mProgram = gl.CreateProgram();
+    if (Compile(GL_VERTEX_SHADER, kVertexShader) == 0 || Compile(GL_FRAGMENT_SHADER, kFragmentShader) == 0)
+        return false;
+    gl.LinkProgram(mProgram);
+    gl.GetProgramiv(mProgram, GL_LINK_STATUS, &isFine);
+    if (!isFine) {
+        char text[2000];
+        gl.GetProgramInfoLog(mProgram, sizeof(text), NULL, text);
+        fprintf(stderr, "OpenGL: the shaders aren't linked: %s\n", text);
+        return false;
+    }
+    gl.UseProgram(mProgram);
+    mAt = { At("uWorld"), At("uView"), At("uProjection"), At("uPixel"), At("uIsLit"), At("uIsMaterialUsed"),
+            At("uAmbient"), At("uMaterial"), At("uLights"), At("uLightColors"), At("uAttenuations"), At("uFog"),
+            At("uStage"), At("uAlphaTest"), At("uBias"), At("uFogColor"), At("uHasFog") };
+    gl.GenVertexArrays(1, &mArray);
+    gl.BindVertexArray(mArray);
+    gl.GenBuffers(2, mBuffers);
+    gl.BindBuffer(GL_ARRAY_BUFFER, mBuffers[0]);
+    gl.BindBuffer(GL_ELEMENT_ARRAY_BUFFER, mBuffers[1]);
+    mUsed[0] = kBufferSizes[0];
+    mUsed[1] = kBufferSizes[1];
+    for (U32 i = 0; i < 4; i++)
+        gl.EnableVertexAttribArray(i);
+    gl.PixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    gl.PixelStorei(GL_PACK_ALIGNMENT, 1);
+    gl.FrontFace(GL_CCW);                       // clockwise as one sees it, as y is turned over
+    return true;
+}
+
+// Every format as 32 bits; a transparent texel has no alpha, and any other all of it.
+void OpenGLDevice::Upload(RenderSurface *surface, Picture &picture, bool isKeyed)
+{
+    U32 level = 0;
+    if (picture.mTexture == 0)
+        gl.GenTextures(1, &picture.mTexture);
+    gl.BindTexture(GL_TEXTURE_2D, picture.mTexture);
+    for (RenderSurface *each = surface; each != NULL; level++) {
+        U32 width = each->GetWidth();
+        U32 height = each->GetHeight();
+        U32 format = each->GetPixelFormat();
+        const Channel *channels = kChannels[format < 8 ? format : 0];
+        U32 key, mask;
+        surface->GetKey(format, key, mask);
+        const unsigned char *pixels = NULL;
+        if (each->HasMemory()) {
+            mPixels.resize((size_t)width * height * 4);
+            unsigned char *to = mPixels.data();
+            if (format <= kPixelFormatX8R8G8B8 && !isKeyed) {
+                U32 opaque = format == kPixelFormatX8R8G8B8 ? 0xff000000 : 0;
+                for (U32 y = 0; y < height; y++) {
+                    const U32 *from = (const U32 *)(each->GetMemoryAddress() + (size_t)y * each->GetBytesPerRow());
+                    for (U32 x = 0; x < width; x++, to += 4) {
+                        U32 pixel = from[x] | opaque;
+                        pixel = (pixel & 0xff00ff00) | (pixel >> 16 & 0xff) | (pixel & 0xff) << 16;
+                        memcpy(to, &pixel, 4);
+                    }
+                }
+            } else for (U32 y = 0; y < height; y++) {
+                for (U32 x = 0; x < width; x++, to += 4) {
+                    U32 pixel = each->GetPixel(x, y);
+                    for (U32 i = 0; i < 4; i++)
+                        to[i] = ExpandChannel(pixel, channels[i]);
+                    if (isKeyed)
+                        to[3] = (pixel & mask) == key ? 0 : 255;
+                }
+            }
+            pixels = mPixels.data();
+        }
+        gl.TexImage2D(GL_TEXTURE_2D, level, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+        each = surface->GetType() == kSurfaceMipMappedTexture && each->GetAttachedSurfaceCount() > 0
+            ? (RenderSurface *)each->GetAttachedSurface(0) : NULL;
+    }
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, level - 1);
+    picture.mChanges = surface->GetChanges();
+    picture.mIsKeyed = isKeyed;
+}
+
+void OpenGLDevice::UseTarget(RenderSurface *target)
+{
+    Picture &picture = mPictures[target];
+    if (picture.mTexture == 0 || picture.mChanges != target->GetChanges())
+        Upload(target, picture, false);
+    if (picture.mFramebuffer == 0) {
+        gl.GenFramebuffers(1, &picture.mFramebuffer);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, picture.mFramebuffer);
+        gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, picture.mTexture, 0);
+        gl.GenRenderbuffers(1, &picture.mDepth);
+        gl.BindRenderbuffer(GL_RENDERBUFFER, picture.mDepth);
+        gl.RenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, target->GetWidth(), target->GetHeight());
+        gl.FramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, picture.mDepth);
+        if (gl.CheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+            fprintf(stderr, "OpenGL: can't draw on a surface of %u x %u\n", target->GetWidth(), target->GetHeight());
+    } else
+        gl.BindFramebuffer(GL_FRAMEBUFFER, picture.mFramebuffer);
+}
+
+void OpenGLDevice::UseScissor(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom)
+{
+    left = max(left, 0);
+    top = max(top, 0);
+    right = min(right, (S32)target->GetWidth());
+    bottom = min(bottom, (S32)target->GetHeight());
+    gl.Enable(GL_SCISSOR_TEST);
+    gl.Scissor(left, top, max(right - left, 0), max(bottom - top, 0));
+}
+
+void OpenGLDevice::Clear(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom, const float *color)
+{
+    UseTarget(target);
+    UseScissor(target, left, top, right, bottom);
+    gl.ColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    gl.ClearColor(color[0], color[1], color[2], 1.0f);
+    gl.Clear(GL_COLOR_BUFFER_BIT);
+    gl.Disable(GL_SCISSOR_TEST);
+    target->SetDrawn();
+}
+
+void OpenGLDevice::ClearDepth(RenderSurface *target, S32 left, S32 top, S32 right, S32 bottom, float depth)
+{
+    UseTarget(target);
+    UseScissor(target, left, top, right, bottom);
+    gl.DepthMask(GL_TRUE);
+    gl.ClearDepthf(depth);
+    gl.Clear(GL_DEPTH_BUFFER_BIT);
+    gl.Disable(GL_SCISSOR_TEST);
+}
+
+static void Switch(GLenum what, bool isOn)
+{
+    if (isOn)
+        gl.Enable(what);
+    else
+        gl.Disable(what);
+}
+
+void OpenGLDevice::SetStates(const RenderState &state)
+{
+    static const GLenum kCompares[8] = { GL_NEVER, GL_LESS, GL_LEQUAL, GL_EQUAL, GL_NOTEQUAL, GL_GEQUAL, GL_GREATER, GL_ALWAYS };
+    static const GLenum kFactors[11] = { GL_ZERO, GL_ONE, GL_SRC_COLOR, GL_ONE_MINUS_SRC_COLOR, GL_SRC_ALPHA,
+                                         GL_ONE_MINUS_SRC_ALPHA, GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA, GL_DST_COLOR,
+                                         GL_ONE_MINUS_DST_COLOR, GL_SRC_ALPHA_SATURATE };
+    U32 source = state.mBlendingSource;
+    U32 destination = state.mBlendingDestination;
+    if (source == kBlendBothSourceAlpha || source == kBlendBothInverseSourceAlpha) {
+        destination = source == kBlendBothSourceAlpha ? kBlendInverseSourceAlpha : kBlendSourceAlpha;
+        source = source == kBlendBothSourceAlpha ? kBlendSourceAlpha : kBlendInverseSourceAlpha;
+    }
+    gl.ColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_FALSE);      // the pictures drawn on have no alpha
+    Switch(GL_BLEND, source != kBlendOne || destination != kBlendZero);
+    gl.BlendFunc(kFactors[min(source, 10u)], kFactors[min(destination, 10u)]);
+    Switch(GL_DEPTH_TEST, state.mZBuffer != 0);
+    gl.DepthMask((state.mZBuffer & kZBufferWrite) != 0);
+    gl.DepthFunc(kCompares[state.mZCompare & 7]);
+    Switch(GL_CULL_FACE, state.mCulling == kCullClockwise || state.mCulling == kCullCounterclockwise);
+    gl.CullFace(state.mCulling == kCullClockwise ? GL_FRONT : GL_BACK);
+    gl.Viewport(state.mViewport[0], state.mViewport[1], state.mViewport[2], state.mViewport[3]);
+    gl.DepthRangef(state.mDepths[0], state.mDepths[1]);
+    gl.UniformMatrix4fv(mAt.mWorld, 1, GL_FALSE, state.mWorld.mElements);
+    gl.UniformMatrix4fv(mAt.mView, 1, GL_FALSE, state.mView.mElements);
+    gl.UniformMatrix4fv(mAt.mProjection, 1, GL_FALSE, state.mProjection.mElements);
+    gl.Uniform2f(mAt.mPixel, 1.0f / state.mViewport[2], 1.0f / state.mViewport[3]);
+    gl.Uniform1i(mAt.mIsLit, state.mIsLit);
+    if (state.mIsLit) {
+        float lights[kRenderLights][4], colors[kRenderLights][3], attenuations[kRenderLights][4];
+        for (U32 i = 0; i < kRenderLights; i++) {
+            const RenderLight &light = state.mLights[i];
+            for (U32 j = 0; j < 3; j++) {
+                lights[i][j] = light.mIsDirectional ? light.mToLight[j] : light.mPosition[j];
+                colors[i][j] = light.mColor[j];
+                attenuations[i][j] = light.mAttenuation[j];
+            }
+            lights[i][3] = !light.mIsOn ? 2.0f : light.mIsDirectional ? 0.0f : 1.0f;
+            attenuations[i][3] = light.mRange;
+        }
+        gl.Uniform1i(mAt.mIsMaterialUsed, state.mIsMaterialUsed);
+        gl.Uniform3fv(mAt.mAmbient, 1, state.mAmbient);
+        gl.Uniform4fv(mAt.mMaterial, 1, state.mMaterial);
+        gl.Uniform4fv(mAt.mLights, kRenderLights, lights[0]);
+        gl.Uniform3fv(mAt.mLightColors, kRenderLights, colors[0]);
+        gl.Uniform4fv(mAt.mAttenuations, kRenderLights, attenuations[0]);
+    }
+    gl.Uniform1i(mAt.mHasFog, state.mHasFog);
+    gl.Uniform2f(mAt.mFog, state.mFogEnd, state.mFogEnd != state.mFogStart ? 1.0f / (state.mFogEnd - state.mFogStart) : 0.0f);
+    gl.Uniform3fv(mAt.mFogColor, 1, state.mFogColor);
+    GLint alphaTest[4] = { state.mIsAlphaTested ? (GLint)min(state.mAlphaCompare, 7u) : 7,
+                           (GLint)(state.mAlphaReference * 255.0f), 0, 0 };
+    gl.Uniform4iv(mAt.mAlphaTest, 1, alphaTest);
+}
+
+void OpenGLDevice::Draw(const RenderState &state, U32 kind, const RenderVertex *vertices, U32 vertexCount,
+                        const U16 *indices, U32 indexCount)
+{
+    static const GLenum kKinds[3] = { GL_TRIANGLES, GL_LINES, GL_POINTS };
+    static const GLenum kAddressings[3] = { GL_CLAMP_TO_EDGE, GL_MIRRORED_REPEAT, GL_REPEAT };
+    bool isKeyed = state.mTexture != NULL && state.mIsKeyed && state.mTexture->GetIsTransparencyEnabled();
+    GLint stage[4] = { state.mTexture != NULL, (GLint)state.mColorMode, (GLint)state.mAlphaMode, isKeyed };
+    UseTarget(state.mTarget);
+    state.mTarget->SetDrawn();
+    if (state.mTexture != NULL) {
+        Picture &picture = mPictures[state.mTexture];
+        if (picture.mTexture == 0 || picture.mChanges != state.mTexture->GetChanges() || picture.mIsKeyed != isKeyed)
+            Upload(state.mTexture, picture, isKeyed);
+        else
+            gl.BindTexture(GL_TEXTURE_2D, picture.mTexture);
+        bool isPoint = state.mMinFilter == kFilterPoint;
+        GLenum smaller = state.mMipFilter == kFilterPoint ? (isPoint ? GL_NEAREST : GL_LINEAR)
+            : state.mMipFilter == kFilterLinear ? (isPoint ? GL_NEAREST_MIPMAP_NEAREST : GL_LINEAR_MIPMAP_NEAREST)
+            : (isPoint ? GL_NEAREST_MIPMAP_LINEAR : GL_LINEAR_MIPMAP_LINEAR);
+        GLenum addressing = kAddressings[min(state.mAddressing, 2u)];
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, smaller);
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, state.mMagFilter == kFilterPoint ? GL_NEAREST : GL_LINEAR);
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, addressing);
+        gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, addressing);
+        gl.Uniform1f(mAt.mBias, state.mMipBias);
+    }
+    gl.Uniform4iv(mAt.mStage, 1, stage);
+    SetStates(state);
+    // the buffers are filled one call after the other, and given up when they're full
+    U32 sizes[2] = { vertexCount * (U32)sizeof(RenderVertex), (indexCount * (U32)sizeof(U16) + 3) & ~3u };
+    const void *from[2] = { vertices, indices };
+    static const GLenum kTargets[2] = { GL_ARRAY_BUFFER, GL_ELEMENT_ARRAY_BUFFER };
+    for (U32 i = 0; i < (indices != NULL ? 2u : 1u); i++) {
+        if (mUsed[i] + sizes[i] > kBufferSizes[i]) {
+            gl.BufferData(kTargets[i], max(kBufferSizes[i], sizes[i]), NULL, GL_STREAM_DRAW);
+            mUsed[i] = 0;
+        }
+        gl.BufferSubData(kTargets[i], mUsed[i], i == 0 ? sizes[0] : indexCount * sizeof(U16), from[i]);
+    }
+    // where the vertices are: OpenGL ES 3.0 has no base to add to the indices
+    size_t at = mUsed[0];
+    gl.VertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(RenderVertex), (void *)(at + offsetof(RenderVertex, mX)));
+    gl.VertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(RenderVertex), (void *)(at + offsetof(RenderVertex, mNormalX)));
+    gl.VertexAttribPointer(2, 4, GL_UNSIGNED_BYTE, GL_TRUE, sizeof(RenderVertex), (void *)(at + offsetof(RenderVertex, mColor)));
+    gl.VertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(RenderVertex), (void *)(at + offsetof(RenderVertex, mU)));
+    if (indices != NULL) {
+        gl.DrawElements(kKinds[kind], indexCount, GL_UNSIGNED_SHORT, (void *)(size_t)mUsed[1]);
+        mUsed[1] += sizes[1];
+    } else
+        gl.DrawArrays(kKinds[kind], 0, vertexCount);
+    mUsed[0] += sizes[0];
+}
+
+void OpenGLDevice::Read(RenderSurface *surface)
+{
+    UseTarget(surface);
+    mPixels.resize((size_t)surface->GetWidth() * surface->GetHeight() * 4);
+    gl.ReadPixels(0, 0, surface->GetWidth(), surface->GetHeight(), GL_RGBA, GL_UNSIGNED_BYTE, mPixels.data());
+    surface->Store(mPixels.data());
+}
+
+void OpenGLDevice::SaveWanted(RenderSurface *surface)
+{
+    std::lock_guard<std::mutex> lock(gWantedAccess);
+    if (gWanted == NULL || ++gShownSince < 2)           // the first one may have begun before
+        return;
+    U32 width = surface->GetWidth();
+    U32 height = surface->GetHeight();
+    mPixels.resize((size_t)width * height * 4);
+    gl.ReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, mPixels.data());
+    // through SDL: fopen() is the game's here, which knows its own directories only
+    SDL_IOStream *file = SDL_IOFromFile(gWanted, "wb");
+    if (file != NULL) {
+        std::vector<unsigned char> rows;
+        for (size_t i = 0; i < (size_t)width * height; i++)
+            rows.insert(rows.end(), &mPixels[i * 4], &mPixels[i * 4 + 3]);
+        SDL_IOprintf(file, "P6 %u %u 255\n", width, height);
+        SDL_WriteIO(file, rows.data(), rows.size());
+        SDL_CloseIO(file);
+    } else
+        fprintf(stderr, "OpenGL: %s\n", SDL_GetError());
+    gWanted = NULL;
+    gWantedDone.notify_all();
+}
+
+bool OpenGLSavePicture(const char *file)
+{
+    std::unique_lock<std::mutex> lock(gWantedAccess);
+    gWanted = file;
+    gShownSince = 0;
+    bool isDone = gWantedDone.wait_for(lock, std::chrono::seconds(20), []() { return gWanted == NULL; });
+    gWanted = NULL;
+    return isDone;
+}
+
+void OpenGLDevice::Show(RenderSurface *surface, bool waitsForVSync)
+{
+    int width, height;
+    UseTarget(surface);
+    SaveWanted(surface);
+    gShownWidth = surface->GetWidth();
+    gShownHeight = surface->GetHeight();
+    SDL_GetWindowSizeInPixels(mWindow, &width, &height);
+    PicturePlace place = OpenGLGetPlace(mWindow);
+    GLint left = (GLint)place.mLeft;
+    GLint top = (GLint)place.mTop;
+    GLint right = (GLint)(place.mLeft + place.mWidth);
+    GLint bottom = (GLint)(place.mTop + place.mHeight);
+    gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+    gl.ColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    gl.ClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    gl.Clear(GL_COLOR_BUFFER_BIT);
+    gl.BlitFramebuffer(0, 0, surface->GetWidth(), surface->GetHeight(), left, height - top, right, height - bottom,
+                       GL_COLOR_BUFFER_BIT, place.mWidth == surface->GetWidth() ? GL_NEAREST : GL_LINEAR);
+    SDL_GL_SetSwapInterval(waitsForVSync ? 1 : 0);
+    SDL_GL_SwapWindow(mWindow);
+    gShown++;
+}
+
+void OpenGLDevice::Exchange(RenderSurface *first, RenderSurface *second)
+{
+    Enter();
+    Picture *pictures[2] = { &mPictures[first], &mPictures[second] };
+    std::swap(pictures[0]->mTexture, pictures[1]->mTexture);
+    std::swap(pictures[0]->mChanges, pictures[1]->mChanges);
+    std::swap(pictures[0]->mIsKeyed, pictures[1]->mIsKeyed);
+    for (Picture *picture : pictures) {
+        if (picture->mFramebuffer != 0) {
+            gl.BindFramebuffer(GL_FRAMEBUFFER, picture->mFramebuffer);
+            gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, picture->mTexture, 0);
+        }
+    }
+    Leave();
+}
+
+PicturePlace OpenGLGetPlace(SDL_Window *window)
+{
+    int width, height;
+    PicturePlace place;
+    SDL_GetWindowSizeInPixels(window, &width, &height);
+    place.mOwnWidth = (float)gShownWidth;
+    place.mOwnHeight = (float)gShownHeight;
+    float scale = min(width / place.mOwnWidth, height / place.mOwnHeight);
+    place.mWidth = SDL_floorf(place.mOwnWidth * scale + 0.5f);
+    place.mHeight = SDL_floorf(place.mOwnHeight * scale + 0.5f);
+    place.mLeft = SDL_floorf((width - place.mWidth) * 0.5f);
+    place.mTop = SDL_floorf((height - place.mHeight) * 0.5f);
+    return place;
+}
+
+void OpenGLDevice::Forget(RenderSurface *surface)
+{
+    std::lock_guard<std::mutex> lock(mForgottenAccess);
+    mForgotten.push_back(surface);
+}
+
+void OpenGLPrepare()
+{
+    SDL_SetHint(SDL_HINT_OPENGL_ES_DRIVER, "1");
+    SDL_SetHint(SDL_HINT_VIDEO_FORCE_EGL, "1");
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+    SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+}
+
+bool OpenGLStart(SDL_Window *window)
+{
+    SDL_GLContext context = SDL_GL_CreateContext(window);
+    if (context == NULL) {
+        fprintf(stderr, "OpenGL: no OpenGL ES 3.0: %s\n", SDL_GetError());
+        return false;
+    }
+#define LOAD(name) \
+    gl.name = (decltype(gl.name))SDL_GL_GetProcAddress("gl" #name); \
+    if (gl.name == NULL) { \
+        fprintf(stderr, "OpenGL: the driver has no gl" #name "\n"); \
+        return false; \
+    }
+    FUNCTIONS(LOAD)
+#undef LOAD
+    OpenGLDevice *device = new OpenGLDevice(window, context);
+    device->Enter();
+    fprintf(stderr, "OpenGL: %s\n", (const char *)gl.GetString(GL_RENDERER));
+    bool isFine = device->Start();
+    device->Leave();
+    if (isFine)
+        gRenderDevice = device;
+    return isFine;
+}

@@ -73,7 +73,7 @@ public:
     virtual void Start();
     virtual void Tick(EEPhysics &physics);
     virtual void Take(EEPhysics &physics);
-    virtual bool IsDrawn() const { return mTicks == 0; }
+    virtual bool IsDrawn() const { return mTicks == 0 || mArguments.mAfterTick != NULL; }
 
 private:
     bool Read(const Line &line);
@@ -257,6 +257,32 @@ void Recording::HashTick()
         fflush(mHashes);
 }
 
+// As the hook DLL does when it draws: round the units that aren't idle, another every 50 ticks, so that two pictures
+// after the same tick show the same.
+static void LookAround()
+{
+    static U32 turn;
+    const U32 kIdle = 5000;
+    EEUnit *found = NULL;
+    U32 busy = 0;
+    for (U32 pass = 0; pass < 2; pass++) {
+        U32 wanted = busy != 0 ? turn++ % busy : 0;
+        busy = 0;
+        for (RTSUnit *each = EEWorld::DAT_00918300.RTSWorld::mUnits.mFirst; each != NULL; each = each->mLink->mNext) {
+            EEUnit *unit = (EEUnit *)each;
+            if (unit->GetComplexUnit() != NULL && unit->mPlayer != NULL && unit->mPlayer->mPlayerNumber != 0
+                && unit->GetComplexUnit()->mAction != NULL && unit->GetComplexUnit()->mAction->mState != kIdle
+                && busy++ == wanted)
+                found = unit;
+        }
+    }
+    if (found == NULL)
+        return;
+    EECameraControl &camera = EEWorld::DAT_00918300.GetCamera();
+    camera.FUN_0051ee1d();
+    camera.FUN_0051ec85(GE3DPoint(found->GetTileX() + 0.5f, found->GetTileY() + 0.5f, 0.0f), true, true);
+}
+
 // As many as there is time for: the world's lock is left now and then, for the threads that wait for it
 void Recording::Tick(EEPhysics &physics)
 {
@@ -265,6 +291,7 @@ void Recording::Tick(EEPhysics &physics)
         return;
     }
     U32 start = TMGetTime();
+    U32 turns = 0;
     if (!mHasBegun) {
         mHasBegun = true;
         mBegun = start;
@@ -279,12 +306,21 @@ void Recording::Tick(EEPhysics &physics)
         if (physics.mUnknownb4 != before) {
             mTicks++;
             HashTick();
+            if (mArguments.mAfterTick != NULL) {
+                if (mTicks % 50 == 0)
+                    LookAround();
+                // the thread that draws copies the world first
+                EEWorld::DAT_00918300.mLock->WriteUnlock();
+                mArguments.mAfterTick(mTicks);
+                EEWorld::DAT_00918300.mLock->WriteLock();
+            }
             if (mArguments.mTicks != 0 && mTicks >= mArguments.mTicks)
                 Finish("ticks");
         }
         if (physics.mUnknowne6)
             Finish("over");
-    } while (physics.mIsRunning && TMGetTime() - start < 100);
+        // when it's drawn, a frame every 8 ticks
+    } while (physics.mIsRunning && (mArguments.mAfterTick != NULL ? ++turns < 8 : TMGetTime() - start < 100));
 }
 
 void Recording::Take(EEPhysics &physics)

@@ -4,6 +4,7 @@
 
 #include <imm.h>
 
+#include "Input.h"
 #include "Platform.h"
 
 struct Window {
@@ -17,6 +18,8 @@ static std::map<std::string, WNDCLASSEX> &Classes()
     static std::map<std::string, WNDCLASSEX> &sClasses = *new std::map<std::string, WNDCLASSEX>;
     return sClasses;
 }
+
+static Window *gMain;                      // the last one made: the game's
 
 static Window *Desktop()
 {
@@ -54,6 +57,7 @@ HWND CreateWindowEx(DWORD, LPCSTR kind, LPCSTR, DWORD, int x, int y, int width, 
     window->mParent = parent;
     RECT place = { x, y, x + width, y + height };
     window->mPlace = place;
+    gMain = window;
     info.lpfnWndProc((HWND)window, WM_CREATE, 0, 0);
     return (HWND)window;
 }
@@ -63,8 +67,16 @@ BOOL DestroyWindow(HWND window)
     if (window == NULL || window == (HWND)Desktop())
         return FALSE;
     ((Window *)window)->mProcedure(window, WM_DESTROY, 0, 0);
+    if (gMain == (Window *)window)
+        gMain = NULL;
     delete (Window *)window;
     return TRUE;
+}
+
+void PlatformSendToWindow(UINT message, WPARAM first, LPARAM second)
+{
+    if (gMain != NULL)
+        gMain->mProcedure((HWND)gMain, message, first, second);
 }
 
 LRESULT DefWindowProc(HWND, UINT, WPARAM, LPARAM) { return 0; }
@@ -124,7 +136,6 @@ BOOL PostMessage(HWND window, UINT message, WPARAM first, LPARAM second)
     return TRUE;
 }
 
-void PostQuitMessage(int) {}
 HHOOK SetWindowsHookEx(int, HOOKPROC, HINSTANCE, DWORD) { return NULL; }
 BOOL UnhookWindowsHookEx(HHOOK) { return FALSE; }
 LRESULT CallNextHookEx(HHOOK, int, WPARAM, LPARAM) { return 0; }

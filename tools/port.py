@@ -41,10 +41,10 @@ def environment() -> dict[str, str]:
     """This one, if it has what the build needs, else flake.nix's."""
     env = dict(os.environ)
     if shutil.which("cmake") and shutil.which("pkg-config") and shutil.which("clang++") \
-            and subprocess.run(["pkg-config", "--exists", "libjpeg"]).returncode == 0:
+            and subprocess.run(["pkg-config", "--exists", "libjpeg", "freetype2", *(["sdl3"] if shutil.which("nix") else [])]).returncode == 0:
         return env
     if not shutil.which("nix"):
-        raise SystemExit("port: needs cmake, clang and libjpeg-turbo with its headers (or Nix, for flake.nix)")
+        raise SystemExit("port: needs cmake, clang, and libjpeg-turbo and FreeType with their headers (or Nix, for flake.nix)")
     wanted = hashlib.sha256((ROOT / "flake.nix").read_bytes() + (ROOT / "flake.lock").read_bytes()).hexdigest()[:16]
     kept = BUILD / f"environment-{wanted}.sh"
     if not kept.exists():

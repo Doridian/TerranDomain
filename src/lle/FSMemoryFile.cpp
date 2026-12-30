@@ -55,6 +55,9 @@ S32 FSMemoryFile::Close()
         result = kErrorNotOpen;
     if (mStream != NULL) {
         fclose(mStream);
+#ifdef PORT
+        mStream = NULL;         // the next Close closes it again, which only VC6's library takes
+#endif
         if (mTemporaryFileName.GetLength() > 0)
             DeleteFile(mTemporaryFileName);
     }

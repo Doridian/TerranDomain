@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The recordings (docs/REPLAY.md) played by the native build, against the original's hashes.
 
-  nativeplay.py [REC...] [--ticks N] [--jobs N] [--sanitize] [--dump FIRST-LAST:FILE]
+  nativeplay.py [REC...] [--ticks N] [--jobs N] [--sanitize] [--draw] [--dump FIRST-LAST:FILE]
         each recording (default: all of config/ee/replay/) by build/port's `play`. The original's hashes are those that
         tools/replay.py check keeps in $XDG_DATA_HOME/terrandomain/replay; a recording without them is an error.
-        Says the first tick after which the states differ, and in which part. --dump: every field hashed, of these ticks
+        Says the first tick after which the states differ, and in which part. --dump: every field hashed, of these ticks.
+        --draw: with every eighth tick drawn, in a window that isn't shown, the camera going round the units
 """
 from __future__ import annotations
 
@@ -30,33 +31,41 @@ SETTINGS = {"Installed From Volume": "C:", "Installed From Directory": "\\", "Ra
             "Wait for VSync": "0", "Side Scroll Speed": "0", "Music Enabled": "0"}
 
 
-def settings(rec: replay.Recording) -> str:
+def settings(rec: replay.Recording, more: dict[str, str]) -> str:
     lines = []
-    for key, values in ((KEY, SETTINGS), (KEY + "\\Game Options", {**replay.OPTIONS, **rec.options})):
+    for key, values in ((KEY, {**SETTINGS, **more}), (KEY + "\\Game Options", {**replay.OPTIONS, **rec.options})):
         lines.append(key)
         lines += [f"{key}\t{k}\t{'number' if v.isdigit() else 'text'}\t{v}" for k, v in values.items()]
     return "\n".join(lines) + "\n"
 
 
-def play(rec: replay.Recording, ticks: int = 0, sanitize: bool = False, dump: str = "", saved: Path | None = None) -> tuple[replay.Run, str]:
-    """The run, and what the program said. saved: the saved game that the recording starts with."""
-    own = OUT / rec.path.stem
+def write_recording(rec: replay.Recording, own: Path, path: Path, more: dict[str, str] | None = None) -> None:
+    """A new directory for the game's own files, with its settings, and the recording as the program reads it."""
     shutil.rmtree(own, ignore_errors=True)
     own.mkdir(parents=True)
-    (own / "settings.txt").write_text(settings(rec))
+    (own / "settings.txt").write_text(settings(rec, more or {}))
+    # the bytes of the triggers in place of their lines
+    text = "".join(line + "\n" for line in rec.path.read_text().splitlines() if line.split("\t")[0] not in triggers.KINDS)
+    path.write_text(text + rec.triggers + "\n", encoding="cp1252")
+
+
+def play(rec: replay.Recording, ticks: int = 0, sanitize: bool = False, dump: str = "", saved: Path | None = None,
+         draw: bool = False) -> tuple[replay.Run, str]:
+    """The run, and what the program said. saved: the saved game that the recording starts with."""
+    own = OUT / rec.path.stem
+    path, hashes = OUT / f"{rec.path.stem}.rec", OUT / f"{rec.path.stem}.hash"
+    write_recording(rec, own, path)
     if saved:
         (own / SAVED).mkdir(parents=True)
         shutil.copy(saved, own / SAVED / saved.name)
-    # the bytes of the triggers in place of their lines
-    text = "".join(line + "\n" for line in rec.path.read_text().splitlines() if line.split("\t")[0] not in triggers.KINDS)
-    path, hashes = OUT / f"{rec.path.stem}.rec", OUT / f"{rec.path.stem}.hash"
-    path.write_text(text + rec.triggers + "\n", encoding="cp1252")
     hashes.unlink(missing_ok=True)
     program = ROOT / "build" / "port" / ("sanitize" if sanitize else "make") / "play"
     command = [program, ROOT / "orig" / "ee", own, path, hashes, str(ticks or rec.ticks)]
     if dump:
         span, _, file = dump.partition(":")
         command += [*span.split("-"), os.path.abspath(file)]
+    elif draw:
+        command += [own, str(10**9)]        # no pictures of it
     log = OUT / f"{rec.path.stem}.log"
     with open(log, "w") as out:
         try:
@@ -76,13 +85,14 @@ def main() -> None:
     parser.add_argument("--ticks", type=int, default=0)
     parser.add_argument("--jobs", type=int, default=int(os.environ.get("TD_JOBS", "3")))
     parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--draw", action="store_true")
     parser.add_argument("--dump", default="")
     args = parser.parse_args()
     kept = replay.Kept()
     recordings = replay.recordings(args.recordings)
     failed = 0
     with ThreadPoolExecutor(args.jobs) as pool:
-        runs = [(rec, pool.submit(play, rec, args.ticks, args.sanitize, args.dump)) for rec in recordings]
+        runs = [(rec, pool.submit(play, rec, args.ticks, args.sanitize, args.dump, draw=args.draw)) for rec in recordings]
         for rec, future in runs:
             run, said = future.result()
             name = rec.path.stem

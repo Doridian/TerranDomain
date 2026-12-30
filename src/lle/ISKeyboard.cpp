@@ -105,8 +105,12 @@ void ISKeyboard::Refresh()
     mLastKeysDown = mKeysDown;
     memcpy(mLastStatusData, mCurrentStatusData, mEntityCount);
     if (mShouldUpdate) {
+#ifndef PORT
         // ours too, though they aren't ISKeys
         for (U32 i = 0; i < mEntityCount; i++) {
+#else
+        for (U32 i = 0; i < kControlKey; i++) {
+#endif
             if (mEntities[i] != NULL && ((ISKey *)mEntities[i])->mJustDoublePressed) {
                 ((ISKey *)mEntities[i])->mJustDoublePressed = false;
                 ((ISKey *)mEntities[i])->mPressTime = 0;

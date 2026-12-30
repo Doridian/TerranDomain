@@ -2,6 +2,7 @@
 #ifndef TD_RENDER_SURFACE_H
 #define TD_RENDER_SURFACE_H
 
+#include "../../src/lle/GEPixelFormat.h"
 #include "../../src/lle/GESurface.h"
 
 #include <vector>
@@ -43,12 +44,34 @@ public:
     virtual S32 Unlock();
 
     U32 GetChanges() const { return mChanges; }
+    static bool HasAlpha(U32 format)
+    {
+        return format == kPixelFormatA8R8G8B8 || (format >= kPixelFormatA4R4G4B4 && format <= kPixelFormatR5G5B5A1);
+    }
+    // The transparent colour, and the bits of a pixel that count: in a format without alpha, the rest can be anything.
+    void GetKey(U32 format, U32 &key, U32 &mask) const
+    {
+        mask = GEPackColor(format, 255, 255, 255, HasAlpha(format) ? 255 : 0);
+        key = GEPackColor(format, mTransparencyColor, 1.0f) & mask;
+    }
+    bool HasMemory() const { return !mPixels.empty(); }
+    // The device has drawn on it: its memory is out of date until somebody asks for it.
+    void SetDrawn() { mIsDrawn = true; }
+    bool IsDrawn() const { return mIsDrawn; }
+    // Triangles in pixels of this surface, by the device: with the texture's alpha, or, with isCopy, all but its
+    // transparent color
+    void DrawFlat(const struct RenderVertex *vertices, U32 count, RenderSurface *texture, bool isCopy);
+    void SetWritten() { mIsWritten = true; }    // by text, while it's text locked
+    void WriteCoverage(U32 left, U32 top, U32 width, U32 height, const unsigned char *coverage);    // white, as alpha
+    // From the device: red, green, blue and one more byte, the top row first.
+    void Store(const unsigned char *pixels);
     U32 GetPixel(U32 x, U32 y) const;           // as it's in memory
 
 protected:
     virtual ~RenderSurface();
 
 private:
+    void Fetch();               // before anything looks at the memory
     void SetPixel(U32 x, U32 y, U32 pixel);
     void Fill(S32 left, S32 top, S32 right, S32 bottom, U32 pixel);
 
@@ -61,6 +84,8 @@ private:
     U32 mBytesPerPixel;
     U32 mBytesPerRow;
     U32 mChanges;
+    bool mIsDrawn;
+    bool mIsWritten;
 };
 
 #endif

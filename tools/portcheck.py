@@ -46,6 +46,7 @@ TARGET = "--target=x86_64-unknown-linux-gnu"
 SAME = ["-fpch-validate-input-files-content"]
 WARNINGS = ["-Wall", "-Wextra"]
 EXTRA = {"dx7tnl": ["-DDX7_TNL"]}       # as tools/match.py has it
+WITH_LIBRARY = {"Fonts.cpp"}
 DIAGNOSTIC = re.compile(r"^(.+?):(\d+):\d+: (?:fatal )?(error|warning): (.*?)(?: \[(-W[^\]]*)\])?$")
 
 # what the errors are, by clang's words; the first that fits
@@ -135,10 +136,13 @@ class Checker:
             old = json.loads(kept.read_text())
             if all(digest(str(ROOT / f)) == d for f, d in old["files"].items()):
                 return [Said(*s) for s in old["said"]]
-        with tempfile.NamedTemporaryFile(suffix=".d") as rule:
+        with tempfile.TemporaryDirectory() as folder:
+            rule = Path(folder) / "rule.d"
             done = run([self.clang, *self.flags, *EXTRA.get(unit.module, []), "-fsyntax-only", "-include-pch", str(self.header),
-                        "-ferror-limit=0", "-fno-caret-diagnostics", "-MMD", "-MF", rule.name, unit.name])
-            files = Path(rule.name).read_text().replace("\\\n", " ").split()[1:]
+                        "-ferror-limit=0", "-fno-caret-diagnostics", "-MMD", "-MF", str(rule), unit.name])
+            # clang takes the file away if a header isn't there
+            rules = rule.read_text() if rule.exists() else ""
+            files = rules.replace("\\\n", " ").split()[1:]
         said: list[Said] = []
         for line in done.stderr.splitlines():
             if m := DIAGNOSTIC.match(line):
@@ -154,9 +158,10 @@ class Checker:
 
 
 def sources() -> list[Unit]:
-    """src/'s, and port/'s but for the programs."""
+    """src/'s, and port/'s but for the programs and what needs a library's headers (FreeType, SDL): make port has those."""
     return [Unit(m.name, s) for m in modules.load().values() for s in m.sources] \
-        + [Unit("port", s) for s in sorted([*PORT.glob("*.cpp"), *PORT.glob("platform/*.cpp"), *PORT.glob("render/*.cpp")])]
+        + [Unit("port", s) for s in sorted([*PORT.glob("*.cpp"), *PORT.glob("platform/*.cpp"), *PORT.glob("render/*.cpp")])
+           if s.name not in WITH_LIBRARY]
 
 
 def kind(text: str) -> str:

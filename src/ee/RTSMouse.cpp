@@ -13,6 +13,10 @@
 
 #include <algorithm>
 
+#ifdef PORT
+#include "../../port/platform/Input.h"
+#endif
+
 #define RTS_FILE "C:\\sssi development\\RTS Engine\\Graphics\\RTSMouse.cpp"
 
 static const char *DAT_008a8478[kMousePointerCount] = {
@@ -272,6 +276,16 @@ void RTSMouse::FUN_00510e5d()
     gISMouse->GetEntity(0, horizontal);
     gISMouse->GetEntity(1, vertical);
     gISMouse->GetEntity(2, wheel);
+#ifdef PORT
+    float place[2];
+    InputHoldPointer(mUnknowna4);
+    if (InputGetPointer(place[0], place[1])) {
+        if (!mUnknowna4) {
+            mPosition = GE2DPoint(place[0], place[1]);
+            FUN_00510dad();
+        }
+    } else
+#endif
     if (!mUnknowna4) {
         S32 x = horizontal->GetNormalizedValue();
         S32 y = vertical->GetNormalizedValue();

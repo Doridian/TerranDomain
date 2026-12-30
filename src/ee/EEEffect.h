@@ -15,6 +15,7 @@
 #include "../lle/UReferenceCounter.h"
 #include "../lle/UString.h"
 #include "../lle/GE3DPoint.h"
+#include "../lle/GETextureOrder.h"
 
 #include <deque>
 #include <map>
@@ -39,7 +40,7 @@ const U32 kPicturesTogether = 512;                  // that are drawn at once
 class EEEffect : public UReferenceCounter {
 public:
     // those of one texture are drawn together (our name)
-    typedef std::map<GETexture *, std::deque<EEEffect *> > List;
+    typedef std::map<GETexture *, std::deque<EEEffect *> BY_TEXTURE> List;
 
     // flat pictures of one texture that wait to be drawn (our name)
     struct Pictures {

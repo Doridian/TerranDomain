@@ -25,6 +25,7 @@ struct ReplayArguments {
     U32 mFirstDumped;                               // all fields after these ticks, too
     U32 mLastDumped;
     const char *mDump;                              // or NULL
+    void (*mAfterTick)(U32 tick);                   // or NULL; with it, all is drawn
 };
 
 // false, with the reason on stderr, if the recording can't be read

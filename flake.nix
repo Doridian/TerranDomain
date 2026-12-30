@@ -15,7 +15,7 @@
     {
       devShells.x86_64-linux.default = (pkgs.mkShell.override { stdenv = llvm.stdenv; }) {
         packages = [ pkgs.cmake pkgs.ninja pkgs.pkg-config ];
-        buildInputs = [ pkgs.libjpeg_turbo ];
+        buildInputs = [ pkgs.freetype pkgs.libGL pkgs.libjpeg_turbo pkgs.sdl3 ];
         # The flags are port/flags.txt's, with none of Nix's own
         hardeningDisable = [ "all" ];
       };

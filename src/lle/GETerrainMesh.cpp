@@ -80,7 +80,7 @@ GETerrainMesh::GETMRenderVertex::GETMRenderVertex()
 
 GETerrainMesh::~GETerrainMesh()
 {
-    std::map<GETexture *, U32>::iterator at;
+    std::map<GETexture *, U32 BY_TEXTURE>::iterator at;
     U32 i;
     for (i = 0; i < mTextureSets.size(); i++)
         delete mTextureSets[i];
@@ -1311,8 +1311,14 @@ void GETerrainMesh::UpdateFogOfWar(bool isAllVisible)
     U32 line;
     if (!isAllVisible) {
         for (y = mVisibleBottom, line = 0; y < top; y++, line++) {
+#ifndef PORT
             const GETMTile *below = mTileRows[y - 1].mTiles - mTileRows[y - 1].mStart;
             const GETMTile *row = mTileRows[y].mTiles - mTileRows[y].mStart;
+#else
+            // the map's edges have a row less, which isn't looked at below either
+            const GETMTile *below = y > 0 && y <= mTileRowCount ? mTileRows[y - 1].mTiles - mTileRows[y - 1].mStart : NULL;
+            const GETMTile *row = y < mTileRowCount ? mTileRows[y].mTiles - mTileRows[y].mStart : NULL;
+#endif
             for (x = mVisibleLeft, column = 0; x < right; x++, column++) {
                 if (mTerrainPointVisibility[column][line]) {
                     KEPT visibility;
@@ -1466,7 +1472,7 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
     GETextureSet *leftTextures = 0;
     GETextureSet *belowLeftTextures = 0;
     GETextureSet *belowTextures = 0;
-    std::map<GETexture *, U32>::iterator found;
+    std::map<GETexture *, U32 BY_TEXTURE>::iterator found;
     U32 firstEdgeVertex = 0;
     bool isFrontVisible = false;
     bool isBackVisible = false;
@@ -1539,7 +1545,7 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                 if (GetIsValidTile(x - 1, y) && mTileRows[y].mTiles[x - 1 - mTileRows[y].mStart].mTextureSetID != textureSetID) {
                     leftTextures = mTextureSets[mTileRows[y].mTiles[x - 1 - mTileRows[y].mStart].mTextureSetID];
                     leftTexture = leftTextures->GetTexture(x, y);
-                    if (leftTexture < baseTexture) {
+                    if (GEIsTextureBefore(leftTexture, baseTexture)) {
                         baseTexture = leftTexture;
                         baseTextures = leftTextures;
                     }
@@ -1551,7 +1557,7 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                 if (GetIsValidTile(x - 1, y - 1) && mTileRows[y - 1].mTiles[x - 1 - mTileRows[y - 1].mStart].mTextureSetID != textureSetID) {
                     belowLeftTextures = mTextureSets[mTileRows[y - 1].mTiles[x - 1 - mTileRows[y - 1].mStart].mTextureSetID];
                     belowLeftTexture = belowLeftTextures->GetTexture(x, y);
-                    if (belowLeftTexture < baseTexture) {
+                    if (GEIsTextureBefore(belowLeftTexture, baseTexture)) {
                         baseTexture = belowLeftTexture;
                         baseTextures = belowLeftTextures;
                     }
@@ -1563,7 +1569,7 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                 if (GetIsValidTile(x, y - 1) && mTileRows[y - 1].mTiles[x - mTileRows[y - 1].mStart].mTextureSetID != textureSetID) {
                     belowTextures = mTextureSets[mTileRows[y - 1].mTiles[x - mTileRows[y - 1].mStart].mTextureSetID];
                     belowTexture = belowTextures->GetTexture(x, y);
-                    if (belowTexture < baseTexture) {
+                    if (GEIsTextureBefore(belowTexture, baseTexture)) {
                         baseTexture = belowTexture;
                         baseTextures = belowTextures;
                     }

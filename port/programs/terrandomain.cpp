@@ -1,0 +1,99 @@
+// TerranDomain: Empire Earth, to play.
+//   terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [--script FILE [--hidden]] [SWITCH...]
+// --game: Empire Earth's directory, as the GOG installer has it (else $TD_GAME, or where the program is started);
+// --own: for settings and saved games (else terrandomain/ in $XDG_DATA_HOME); the game's own files are only read.
+// --script: lines of port/picture/Window.h instead of a person, --hidden: without a window. SWITCHes are the game's.
+#ifdef TD_HAS_PICTURE
+#include <filesystem>
+#include <fstream>
+#include <string>
+
+#include "../picture/Window.h"
+#include "../platform/Platform.h"
+#include "../platform/Registry.h"
+#include "../silent/Plugins.h"
+
+void RenderRegister();
+void RandomMapsRegister();
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int);
+
+// The game's own defaults are 800x600 in 16 bits.
+static void WriteFirstSettings(const std::string &path)
+{
+    static const char *kNumbers[][2] = { { "Game Window Width", "1024" }, { "Game Window Height", "768" },
+                                         { "Game Bit Depth", "32" }, { "Texture Bit Depth", "32" },
+                                         { "Music Enabled", "0" } };      // as nothing plays it yet
+    const char *key = "HKEY_CURRENT_USER\\Software\\SSSI\\Empire Earth";
+    std::ifstream there(path);
+    if (there.good())
+        return;
+    std::ofstream file(path);
+    file << key << "\n";
+    for (const auto &number : kNumbers)
+        file << key << "\t" << number[0] << "\tnumber\t" << number[1] << "\n";
+}
+
+static std::string Variable(const char *name, const std::string &otherwise)
+{
+    const char *value = getenv(name);
+    return value != NULL && value[0] != 0 ? value : otherwise;
+}
+
+int main(int count, char **arguments)
+{
+    std::error_code error;
+    std::string game = Variable("TD_GAME", std::filesystem::current_path(error).string());
+    std::string own = Variable("XDG_DATA_HOME", Variable("HOME", ".") + "/.local/share") + "/terrandomain/game";
+    std::string switches;
+    const char *script = NULL;
+    WindowOptions options = { 1024, 768, false, true };
+    for (int i = 1; i < count; i++) {
+        std::string argument = arguments[i];
+        bool hasMore = i + 1 < count;
+        if (argument == "--game" && hasMore)
+            game = arguments[++i];
+        else if (argument == "--own" && hasMore)
+            own = arguments[++i];
+        else if (argument == "--script" && hasMore)
+            script = arguments[++i];
+        else if (argument == "--size" && hasMore)
+            sscanf(arguments[++i], "%dx%d", &options.mWidth, &options.mHeight);
+        else if (argument == "--fullscreen")
+            options.mIsFullScreen = true;
+        else if (argument == "--hidden")
+            options.mIsShown = false;
+        else if (argument.compare(0, 2, "--") == 0) {
+            fprintf(stderr, "terrandomain [--game DIR] [--own DIR] [--fullscreen] [--size WxH] [SWITCH...]\n");
+            return 2;
+        } else
+            switches += (switches.empty() ? "" : " ") + argument;
+    }
+    std::filesystem::create_directories(own, error);
+    PlatformMount('C', own, true);
+    PlatformMount('C', game, false);
+    if (PlatformFindFile("C:\\Language.dll").empty()) {
+        fprintf(stderr, "terrandomain: %s isn't Empire Earth's directory: give it with --game\n", game.c_str());
+        return 2;
+    }
+    WriteFirstSettings(own + "/settings.txt");
+    PlatformOpenRegistry(own + "/settings.txt");
+    if (!WindowOpen(options) || (script != NULL && !WindowPlayScript(script)))
+        return 1;
+    RenderRegister();
+    RandomMapsRegister();
+    SilentRegisterSound();
+    SilentRegisterNetwork();
+    switches.push_back(0);
+    WinMain(NULL, NULL, &switches[0], 0);
+    fflush(stdout);
+    _Exit(0);               // some of the game's threads don't end
+}
+#else
+#include <stdio.h>
+
+int main()
+{
+    fprintf(stderr, "terrandomain: built without SDL3\n");
+    return 2;
+}
+#endif

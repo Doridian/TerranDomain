@@ -39,10 +39,11 @@ target_precompile_headers(dialect INTERFACE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_C
 
 find_package(Threads REQUIRED)
 find_package(JPEG REQUIRED)
+find_package(Freetype REQUIRED)
 
 file(GLOB platform CONFIGURE_DEPENDS platform/*.cpp)
 add_library(platform STATIC ${platform} "${root}/tools/dcl.c")
-target_link_libraries(platform PUBLIC dialect Threads::Threads)
+target_link_libraries(platform PUBLIC dialect Threads::Threads PRIVATE Freetype::Freetype)
 
 file(GLOB engine CONFIGURE_DEPENDS "${root}/src/lle/*.cpp")
 add_library(engine STATIC ${engine})
@@ -55,6 +56,16 @@ target_link_libraries(rmap PUBLIC engine)
 file(GLOB render CONFIGURE_DEPENDS render/*.cpp)
 add_library(render STATIC ${render})
 target_link_libraries(render PUBLIC engine)
+
+# the device that draws, where there is SDL3
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(SDL3 IMPORTED_TARGET sdl3)
+if(SDL3_FOUND)
+    file(GLOB picture CONFIGURE_DEPENDS picture/*.cpp)
+    add_library(picture STATIC ${picture})
+    target_link_libraries(picture PUBLIC render PkgConfig::SDL3)
+    target_compile_definitions(picture PUBLIC TD_HAS_PICTURE)
+endif()
 
 file(GLOB game CONFIGURE_DEPENDS "${root}/src/ee/*.cpp")
 add_library(game STATIC ${game} Inlines.cpp Replay.cpp StateHash.cpp)
@@ -72,6 +83,11 @@ foreach(source IN LISTS programs)
     target_link_libraries(${name} PRIVATE render rmap)
 endforeach()
 target_link_libraries(play PRIVATE silent)
+target_link_libraries(terrandomain PRIVATE silent)
+if(SDL3_FOUND)
+    target_link_libraries(play PRIVATE picture)
+    target_link_libraries(terrandomain PRIVATE picture)
+endif()
 
 # the tests of a module's functions, against what the original does under Wine (tools/nativetest.py). What isn't there:
 # what only the program under Wine needs, our side's containers and what the original supplies

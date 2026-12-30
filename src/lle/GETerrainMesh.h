@@ -12,6 +12,7 @@
 #include "GEColor.h"
 #include "GETextureCoordinate.h"
 #include "U2DPoint.h"
+#include "GETextureOrder.h"
 
 #include <map>
 #include <vector>
@@ -219,7 +220,7 @@ public:
     U32 GetNumVisibleUnitTiles() const { return mVisibleTileCount; }
     U32 GetTerrainMaterialCount() const { return mTerrainMaterials.size(); }
     std::vector<GETMMaterial> &GetTerrainMaterialList() { return mTerrainMaterials; }
-    std::map<GETexture *, U32> &GetTerrainMaterialMap() { return mTerrainMaterialMap; }
+    std::map<GETexture *, U32 BY_TEXTURE> &GetTerrainMaterialMap() { return mTerrainMaterialMap; }
     bool (&GetTerrainPointVisibilityArray())[kVisiblePoints][kVisiblePoints] { return mTerrainPointVisibility; }
     GETMRenderVertex (&GetTerrainRenderVertexArray())[kVisiblePoints][kVisiblePoints] { return mTerrainVertices; }
     void GetTerrainVisibleBottomLeftIndices(U32 &x, U32 &y) const { x = mVisibleLeft; y = mVisibleBottom; }
@@ -272,7 +273,7 @@ private:
                                     bool orthographic);
     bool DoesLineIntersectTile(const GE3DLine &line, U32 x, U32 y, float &at) const;
 
-    std::map<GETexture *, U32> mTerrainMaterialMap;     // a texture's place in the next
+    std::map<GETexture *, U32 BY_TEXTURE> mTerrainMaterialMap;     // a texture's place in the next
     std::vector<GETMMaterial> mTerrainMaterials;        // the first one has no texture: beyond the edges
     std::vector<TileRow> mVisibleTileRows;
     std::vector<GETMMaterial> mWaterMaterials;          // the images of the water's texture set

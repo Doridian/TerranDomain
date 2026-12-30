@@ -20,8 +20,24 @@ struct SSTHeader {
 
 GERasterizer *GETexture::sRasterizer;
 
+#ifdef PORT
+#include <atomic>
+
+static std::atomic<U32> sTexturesMade(0);
+
+bool GEIsTextureBefore(const GETexture *first, const GETexture *second)
+{
+    if (first == NULL || second == NULL || first->mNumber == second->mNumber)
+        return std::less<const GETexture *>()(first, second);       // the tests' (tests/lle/) have no number
+    return first->mNumber < second->mNumber;
+}
+#endif
+
 GETexture::GETexture(GETextureManager *manager)
 {
+#ifdef PORT
+    mNumber = sTexturesMade++;
+#endif
     sRasterizer = GERasterizer::GetActiveRasterizer();
     mManager = manager;
     mScreen = 0;
@@ -52,6 +68,9 @@ GETexture::GETexture(GETextureManager *manager)
 
 GETexture::GETexture(GESurface *surface, GETextureManager *manager)
 {
+#ifdef PORT
+    mNumber = sTexturesMade++;
+#endif
     sRasterizer = GERasterizer::GetActiveRasterizer();
     mManager = manager;
     mSurface = surface;
