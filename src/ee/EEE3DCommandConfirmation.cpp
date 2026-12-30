@@ -283,14 +283,15 @@ S32 EEE3DCommandConfirmation::Slot4c()
     U32 lastFrame = mGraphic->mLastFrames[0];
     U32 start = mGraphic->mFirstFrames[0];
 
-    mAge += gPhysicsThread->mInterval * 1000.0f;
+    KEPT age = gPhysicsThread->mInterval * 1000.0f + mAge;
+    mAge = age;
 
     float time = mTime;
 
     time += gPhysicsThread->GetTickTime();
     U32 duration = mEffect->mField_8c;
 
-    if (!(mAge > duration)) {
+    if (!(age > duration)) {
         result = keseOK;
         if (mConfirmation != kConfirmationMove && mUnit != NULL) {
             mUnit->FUN_00616b0c(location);
@@ -324,7 +325,7 @@ S32 EEE3DCommandConfirmation::Slot4c()
             U32 frames = URound(time / frameTime);
 
             frame = frames + firstFrame;
-            time -= frames * frameTime;
+            time = time - frames * frameTime;
             if (frame > lastFrame) {
                 if (!mEffect->mField_dc) {
                     result = kEffectIsOver;

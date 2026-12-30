@@ -149,7 +149,7 @@ public:
     BoundedMachine *mBoundedMachine;                            // bc
     U32 mNextCount;                                             // c0  when the destinations are counted
     U32 mNextCheck;                                             // c4  and the units stopped
-    S32 mUnknownc8;                                             // c8  5
+    S32 mUnknownc8;                                             // c8  how long a way is that is found without the sectors, by the map's size; 5 at first
     U32 mUnknowncc;                                             // cc
     S32 mNextRequest;                                           // d0  the id of the next one
     U32 mChangeTime;                                            // d4  when the graph changes

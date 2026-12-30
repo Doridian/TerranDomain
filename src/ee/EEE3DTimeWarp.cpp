@@ -177,8 +177,9 @@ S32 EEE3DTimeWarp::Slot4c()
     bool goesUp = mEffect->mField_dc;
     S32 result = keseOK;
 
-    mTime += tick * 1000.0f;
-    if (mTime <= mEffect->GetField_8c()) {
+    KEPT time = tick * 1000.0f + mTime;
+    mTime = time;
+    if (time <= mEffect->GetField_8c()) {
         GE3DPoint location(transformation.GetX(), transformation.GetY(), transformation.GetZ());
 
         if (goesUp)

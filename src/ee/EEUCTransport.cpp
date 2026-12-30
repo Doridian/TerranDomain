@@ -190,9 +190,9 @@ bool EEUCTransport::FUN_006090ed(EEComplexUnit *container, EEComplexUnit *unit)
         else
             place = goal->mLoadableUnitRendezvousTile;
         if (place.GetX() != kOffTheMap) {
-            float way = unit->FUN_0060a845(place);
+            KEPT way = unit->FUN_0060a845(place);
             if (way < distance) {
-                if (container->FUN_0060a845(place) + way < distance) {
+                if (container->FUN_0060a845(place) + (float)way < distance) {
                     if (FUN_00635924(unit, place, kWay, false) != 10000.0f)
                         result = true;
                     else if (container->FUN_00406d5e(unit) < distance) {

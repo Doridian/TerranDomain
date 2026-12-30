@@ -515,7 +515,7 @@ void EEROTerrain::FUN_00508a49()
     GE3DPoint first;
     GE3DPoint second;
     EEMap *map = EEWorld::DAT_00918300.GetMap();
-    float offset = DAT_00912540.mUnknown7c;
+    KEPT offset = DAT_00912540.mUnknown7c;
     float distance;
 
     if (DAT_00912c60 == NULL)

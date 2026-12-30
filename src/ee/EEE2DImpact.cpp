@@ -212,15 +212,16 @@ S32 EEE2DImpact::Slot4c()
         KEPT seconds = gPhysicsThread->mUnknown8c;
             U32 duration = mEffect->mField_8c;
 
-            mAge += seconds * 1000.0f / duration;
-        if (mAge > 1.0f) {
+            KEPT age = seconds * 1000.0f / duration + mAge;
+            mAge = age;
+        if (age > 1.0f) {
             result = kEffectIsOver;
             goto done;
         }
     }
     if (time >= frameTime) {
         newFrame = URound(time / frameTime);
-        time -= newFrame * frameTime;
+        time = time - newFrame * frameTime;
         newFrame += frame;
         if (newFrame > lastFrame) {
             if (!mEffect->mField_dc) {

@@ -182,8 +182,9 @@ S32 EEE2DShockwave::Slot4c()
 
     KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
 
-    mAge += tick / mEffect->GetField_8c();
-    if (mAge > 1.0f)
+    KEPT age = tick / mEffect->GetField_8c() + mAge;
+    mAge = age;
+    if (age > 1.0f)
         result = kEffectIsOver;
     return result;
 }

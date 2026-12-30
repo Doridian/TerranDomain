@@ -40,9 +40,9 @@ void EEPMProjectile::FUN_0054d7ae(EEComplexUnit *unit)
     float velocity = GetUpgrade(unit, unit->mUnknown1c0->GetIndex())->mUnknownc0;
     if (velocity <= 0.001f)
         velocity = unit->GetPlayer()->GetUpgrade(unit->GetClass()->GetIndex())->mUnknownc0;
-    float forwardVelocity = velocity * forward;
+    KEPT forwardVelocity = velocity * forward;
     ahead.SetY(forwardVelocity * time);
-    float upVelocity = velocity * up;
+    KEPT upVelocity = velocity * up;
     ahead.SetZ(upVelocity * time - time * time * gravity * 0.5f);
     location.SetOrientationYPR(yaw, 0.0f, 0.0f);
     location.SetPosition(0.0f, 0.0f, 0.0f);
@@ -55,7 +55,7 @@ void EEPMProjectile::FUN_0054d7ae(EEComplexUnit *unit)
     location.SetPosition(newPosition.GetX(), newPosition.GetY(), newPosition.GetZ());
     // it points to where it flies
     ahead.SetY(forwardVelocity);
-    ahead.SetZ(upVelocity - time * gravity);
+    ahead.SetZ((float)upVelocity - time * gravity);
     ahead.Normalize();
     pitch = UMArcCos(-ahead.GetZ()) - kUMHalfPi;
     location.SetOrientationYPR(yaw, pitch, 0.0f);
@@ -95,7 +95,7 @@ void EEPMProjectile::FUN_0054ddff(EEComplexUnit *unit)
             location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
             direction.SetZ(direction.GetZ() - time * gravity * 0.2f);
             direction.Normalize();
-            const float &theNewPitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+            const KEPT &theNewPitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
             KEPT newPitch = theNewPitch;
             KEPT turn = newPitch - pitch;
             newPitch = pitch + turn;

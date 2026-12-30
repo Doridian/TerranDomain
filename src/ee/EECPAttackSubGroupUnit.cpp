@@ -156,7 +156,7 @@ KEPT EECPAttackSubGroupUnit::FUN_004617c3(EECPASTargetUnit *target)
 {
     KEPT share = (KEPT)target->mUnit->mHitPoints / target->mUnit->mUpgrade->mHitPoints;
 
-    float hurt = 1.0f - (AT_MOST_ONE(share));
+    KEPT hurt = 1.0f - (AT_MOST_ONE(share));
 
     return hurt;
 }
@@ -281,7 +281,7 @@ KEPT EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
         // its group is to destroy a wonder
         if (mGroup->mTask.mUnknown30 && mGroup->mTask.mTarget != NULL && mGroup->mTask.mTarget->FUN_0040dce7() != NULL
             && mGroup->mTask.mTarget->FUN_0040dce7()->mData->mKind == kTechWonder) {
-            float wonder = value;
+            KEPT wonder = value;
 
             if (enemy->FUN_0040dce7() != NULL && enemy->FUN_0040dce7()->mData->mKind == kTechWonder) {
                 wonder = wonder * 3.0f;

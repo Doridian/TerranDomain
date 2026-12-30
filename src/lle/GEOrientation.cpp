@@ -6,6 +6,30 @@
 #define kPi 3.1415927f
 #define kTwoPi 6.2831855f
 
+#ifdef PORT
+// each step is compared unrounded, and the next starts from the stored one
+static void NormalizeAngle(float &angle)
+{
+    KEPT turned = angle;
+
+    while (turned > kPi) {
+        turned = angle - kTwoPi;
+        angle = turned;
+    }
+    turned = angle;
+    while (turned < -kPi) {
+        turned = angle + kTwoPi;
+        angle = turned;
+    }
+}
+
+void GEOrientation::Normalize()
+{
+    NormalizeAngle(mYaw);
+    NormalizeAngle(mPitch);
+    NormalizeAngle(mRoll);
+}
+#else
 void GEOrientation::Normalize()
 {
     while (mYaw > kPi)
@@ -21,6 +45,7 @@ void GEOrientation::Normalize()
     while (mRoll < -kPi)
         mRoll += kTwoPi;
 }
+#endif
 
 S32 GEOrientation::Load(FSFile &file)
 {

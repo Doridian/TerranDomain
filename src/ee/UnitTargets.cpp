@@ -71,12 +71,13 @@ void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location)
             GEVector way(next.GetX() - at.GetX(), next.GetY() - at.GetY(), next.GetZ() - at.GetZ());
             // (the original adds the heights where it means to multiply them: docs/BUGS.md)
             GEVector back(from.GetX() - at.GetX(), from.GetY() - at.GetY(), from.GetZ() - at.GetZ());
-            KEPT square = back.GetX() * back.GetX() + back.GetY() * back.GetY();
+            KEPT backX = from.GetX() - at.GetX();
+            KEPT square = backX * backX + back.GetY() * back.GetY();
             square += back.GetZ() + back.GetZ();
             float length = UMFastMath::Sqrt(square);
             KEPT product = way.GetX() * back.GetX() + way.GetY() * back.GetY();
             product += way.GetZ() + back.GetZ();
-            cosine = product / (length * UMFastMath::Sqrt(SQUARE(way.GetX()) + SQUARE(way.GetY()) + SQUARE(way.GetZ())));
+            cosine = (float)product / (length * UMFastMath::Sqrt(SQUARE(way.GetX()) + SQUARE(way.GetY()) + SQUARE(way.GetZ())));
         }
         KEPT square = speed != otherSpeed ? speed * speed - otherSpeed * otherSpeed : 0.0f;
         bool isFound = UMQuadraticEquation(square, 2.0f * (cosine * otherSpeed * distance), -(distance * distance), first,
@@ -103,25 +104,25 @@ void FUN_0062c963(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location)
     location.SetZ(other->mModel.GetLocation().GetZ());
 }
 
-inline KEPT GetFall(float speed, float gravity, float square) { return -(gravity * square / (2.0f * (speed * speed))); }
+inline KEPT GetFall(float speed, float gravity, KEPT square) { return -(gravity * square / (2.0f * (speed * speed))); }
 
 // The angle at which a projectile that is so fast gets there: the higher one
 // of the two for some
 bool FUN_0062cbb3(EEComplexUnit *unit, EEUnitClassUpgrade *upgrade, const GE3DPoint &from, const GE3DPoint &to, float &angle)
 {
     EEUnitClass *unitClass = unit->mClass;
-    float distance = UMFastMath::Sqrt(SQUARE(from.GetX() - to.GetX()) + SQUARE(from.GetY() - to.GetY()));
-    float fall = GetFall(upgrade->GetUnknownc0(), upgrade->mUnitClass->mField_dc->GetAcceleration(), (distance * distance));
+    KEPT distance = UMFastMath::Sqrt(SQUARE(from.GetX() - to.GetX()) + SQUARE(from.GetY() - to.GetY()));
+    KEPT fall = GetFall(upgrade->GetUnknownc0(), upgrade->mUnitClass->mField_dc->GetAcceleration(), (distance * distance));
     float theFall = fall;
     KEPT result;
     bool isInReach;
-    KEPT under = (distance * distance) - 4.0f * (theFall - (to.GetZ() - from.GetZ())) * theFall;
+    KEPT under = (distance * distance) - 4.0f * (fall - (to.GetZ() - from.GetZ())) * fall;
 
     if (under >= 0.0f) {
         float root = sqrt(under);
-        float low(UMArcTan((root - distance) / (theFall * 2.0f)));
+        float low(UMArcTan((root - (float)distance) / (theFall * 2.0f)));
         KEPT high;
-        high = UMArcTan((-distance - root) / (2.0f * theFall));
+        high = UMArcTan((-(float)distance - root) / (2.0f * theFall));
         if (low > high) {
             float swap = low;
             low = high;
@@ -758,7 +759,7 @@ EEUnit *FUN_0062ebee(EEComplexUnit *unit, S32 x, S32 y, float factor)
     U2DRectangle<S32> area;
     EEUnit *result = NULL;
     KEPT theRange = unit->mUpgrade->mRange;
-    float range = theRange * factor;
+    KEPT range = theRange * factor;
     float sight = unit->mUpgrade->mLineOfSight;
     EEInfluenceTable *influence = EEWorld::DAT_00918300.GetInfluence();
     U32 player = unit->mPlayer->mPlayerNumber;

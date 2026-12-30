@@ -131,13 +131,15 @@ S32 EEE2DExhaustTrail::Slot4c()
     U32 over = 0;
 
     if (mTurnsLeft) {
-        mAngle += gPhysicsThread->mUnknown8c * kTwoPi;
-        if (mAngle > kPi)
-            mAngle -= kTwoPi;
+        KEPT angle = gPhysicsThread->mUnknown8c * kTwoPi + mAngle;
+        mAngle = angle;
+        if (angle > kPi)
+            mAngle = angle - kTwoPi;
     } else {
-        mAngle -= gPhysicsThread->mUnknown8c * kTwoPi;
-        if (mAngle < -kPi)
-            mAngle += kTwoPi;
+        KEPT angle = mAngle - gPhysicsThread->mUnknown8c * kTwoPi;
+        mAngle = angle;
+        if (angle < -kPi)
+            mAngle = angle + kTwoPi;
     }
     for (U32 i = 0; i < count; i++) {
         if (!mPictures[i].mIsOver)
@@ -153,7 +155,7 @@ S32 EEE2DExhaustTrail::Slot4c()
 void EEE2DExhaustTrail::FUN_004d8a07(U32 index)
 {
     SPEND(3, mPictures.size());
-    float time = mPictures[index].mTime;
+    KEPT time = mPictures[index].mTime;
     U32 frame = mPictures[index].mFrame;
     U32 frameTime = mPictures[index].mGraphic->mField_84[0];
     U32 lastFrame = mPictures[index].mGraphic->mLastFrames[0];
@@ -163,7 +165,7 @@ void EEE2DExhaustTrail::FUN_004d8a07(U32 index)
     time += gPhysicsThread->GetTickTime();
     if (time >= frameTime) {
         newFrame = URound(time / frameTime);
-        time -= newFrame * frameTime;
+        time = (float)time - newFrame * frameTime;
         newFrame += frame;
 
         bool isOver = newFrame > lastFrame;

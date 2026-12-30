@@ -201,7 +201,7 @@ S32 EEE3DHurricane::Slot4c()
     S32 result = keseOK;
     GE3DPoint location;
     GE3DPoint otherLocation;
-    float time = mTime;
+    KEPT time = mTime;
     float tickTime = gPhysicsThread->GetTickTime();
     U32 frameTime = mGraphic->mField_84[13];
     U32 frameCount = mGraphic->mFrameCounts[13];
@@ -222,8 +222,9 @@ S32 EEE3DHurricane::Slot4c()
             mScale = 0.1f > scale ? 0.1f : scale;
         }
     } else {
-        mAge += tickTime / (U32)mEffect->mField_8c;
-        if (mAge < (U32)mEffect->mField_8c * 0.3f)
+        KEPT age = tickTime / (U32)mEffect->mField_8c + mAge;
+        mAge = age;
+        if (age < (U32)mEffect->mField_8c * 0.3f)
             mScale = 1.0f < tickTime * 0.0005f + mScale ? 1.0f : tickTime * 0.0005f + mScale;
         else
             mScale = 1.0f;
@@ -233,8 +234,9 @@ S32 EEE3DHurricane::Slot4c()
         mTransformation = transformation;
         FUN_004f9927(transformation);
         time += tickTime;
-        mUntilOther -= tickTime;
-        if (mUntilOther <= 0.0f && mEffect->mField_9c.mEffect != NULL) {
+        KEPT untilOther = mUntilOther - tickTime;
+        mUntilOther = untilOther;
+        if (untilOther <= 0.0f && mEffect->mField_9c.mEffect != NULL) {
             FUN_004e7ed2(otherLocation);
             result = EEWorld::DAT_00918300.GetEffects()->FUN_004fb842(otherLocation, mEffect->GetField_9c(), 0);
 
@@ -242,11 +244,12 @@ S32 EEE3DHurricane::Slot4c()
             S32 range = mEffect->mField_94;
 
             mUntilOther = (0.5f - FUN_004f8c9c()) * range + least;
+            time = (float)time;
         }
         if (time >= frameTime) {
             U32 frames = URound(time / frameTime);
 
-            time -= frames * frameTime;
+            time = (float)time - frames * frameTime;
             newFrame = (frames + frame) % frameCount;
         }
         mTime = time;

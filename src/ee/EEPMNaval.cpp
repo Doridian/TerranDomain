@@ -53,7 +53,7 @@ void EEPMNaval::FUN_0054d7ae(EEComplexUnit *unit)
     GEVector offset;
     GEOrientation angularVelocity;
     float time = gPhysicsThread->GetUnknown8c();
-    float distance;
+    KEPT distance;
     float left;
     float yawVelocity;
     float yaw;
@@ -161,7 +161,7 @@ void EEPMNaval::FUN_00549a08(EEComplexUnit *unit)
     speed = unit->FUN_0046123f() > speed ? unit->FUN_0046123f() : speed;
     KEPT scale = DAT_008abc84;
     float x = unit->GetUnknown230() * scale;
-    float y = unit->GetUnknown234() * scale;
+    KEPT y = unit->GetUnknown234() * scale;
     float signX;
     float signY;
     if (x > 0.0f)
@@ -188,10 +188,11 @@ void EEPMNaval::FUN_00549a08(EEComplexUnit *unit)
                 y = speed;
             }
         }
-        float newX = gPhysicsThread->GetUnknown8c() * signX * x;
-        newX += unit->GetX();
-        float newY = gPhysicsThread->GetUnknown8c() * signY * y;
-        newY += unit->GetY();
+        y = (float)y;
+        KEPT newX = gPhysicsThread->GetUnknown8c() * signX * x;
+        newX = (float)(newX + unit->GetX());
+        KEPT newY = gPhysicsThread->GetUnknown8c() * signY * y;
+        newY = (float)(newY + unit->GetY());
         tile.SetXY(UMFloor(newX), UMFloor(newY));
         bool isFree = FUN_0062c7c8(tile, unit);
         if (isFree && UMAbs(unit->GetTileX() - tile.GetX()) == 1 && UMAbs(unit->GetTileY() - tile.GetY()) == 1) {
@@ -262,7 +263,7 @@ void EEPMNaval::FUN_0054ddff(EEComplexUnit *unit)
 
     location.Apply(ahead, direction);
     float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-    float pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+    KEPT pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
     if (yaw >= -0.7853982f && yaw <= 2.3561945f && angularVelocity.GetPitch() >= 0.0f) {
         if (pitch < 1.2566371f) {
             FUN_005480a2(unit, pitch, 1.2566371f, velocity, newPitch);
@@ -282,7 +283,7 @@ void EEPMNaval::FUN_0054ddff(EEComplexUnit *unit)
     }
     location.SetOrientationYPR(yaw, pitch, roll);
     unit->mAngularVelocity = angularVelocity;
-    KEPT part = UMAbs(pitch) * (1.0f / kPi);
+    KEPT part = UMAbs((float)pitch) * (1.0f / kPi);
     position.SetZ(position.GetZ() - part * unitClass->GetSpeed() * time);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     unit->FUN_005f043b(location, true);
@@ -293,7 +294,7 @@ void EEPMNaval::FUN_005480a2(EEComplexUnit *unit, float pitch, float newPitch, f
     float time = gPhysicsThread->GetUnknown8c();
     float acceleration = unit->GetClass()->GetAngularAcceleration();
     float most = unit->GetClass()->GetSpeed();      // not its angular velocity
-    float current = unit->mAngularVelocity.GetPitch();
+    KEPT current = unit->mAngularVelocity.GetPitch();
 
     newPitch -= pitch;
     switch (FUN_0054f7c7(unit, current, newPitch)) {
@@ -335,9 +336,9 @@ S32 EEPMNaval::FUN_0054f7c7(EEComplexUnit *unit, float velocity, float angle)
         angle = -angle;
     if (velocity < 0.0f)
         velocity = -velocity;
-    float ticks = gPhysicsThread->GetUnknown88() * velocity / unit->GetClass()->GetAngularAcceleration();
+    KEPT ticks = gPhysicsThread->GetUnknown88() * velocity / unit->GetClass()->GetAngularAcceleration();
     float time = gPhysicsThread->GetUnknown8c();
-    float stop = (ticks * (ticks + 1.0f) * 0.5f) * (time * time) * unit->GetClass()->GetAngularAcceleration();
+    KEPT stop = (ticks * (ticks + 1.0f) * 0.5f) * (time * time) * unit->GetClass()->GetAngularAcceleration();
     if (angle <= stop)
         return kPhysicsSlower;
     return kPhysicsFaster;
@@ -370,7 +371,7 @@ bool EEPMNaval::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
     other->GetLocation().Apply(ahead, otherDirection);
     direction.Normalize();
     otherDirection.Normalize();
-    float angle = UMAbs(UMArcCos(otherDirection.DotProduct(direction)));
+    KEPT angle = UMAbs(UMArcCos(otherDirection.DotProduct(direction)));
     while (angle > kPi)
         angle -= kPi;
     if (angle > kUMHalfPi)
@@ -397,7 +398,7 @@ bool EEPMNaval::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
     across.SetDirection(otherDirection);
     if (line.IntersectsIn2D(across, acrossAt, distance) && UMAbs(distance) * otherSize <= 0.75f
         && (acrossAt > 0.0f || unit->GetVelocity() == 0.0f)
-        && angle <= kSameWay) {
+        && (float)angle <= kSameWay) {
         isBehind = true;
         if (acrossAt > 0.0f)
             at = 0.5f;
@@ -474,7 +475,7 @@ bool EEPMNaval::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
                 float push = strength + 0.5f;
                 float pushX = line.GetDirection().GetX();
                 pushX = (push - at) * unit->FUN_0046123f() * pushX * side;
-                float pushY = line.GetDirection().GetY();
+                KEPT pushY = line.GetDirection().GetY();
                 pushY = (push - at) * unit->FUN_0046123f() * pushY * side;
                 unit->SetUnknown230(unit->GetUnknown230() + pushX);
                 unit->SetUnknown234(unit->GetUnknown234() + pushY);

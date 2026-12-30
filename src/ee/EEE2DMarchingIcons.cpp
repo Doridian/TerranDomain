@@ -340,11 +340,12 @@ void EEE2DMarchingIcons::FUN_004dd4d0()
     KEPT turn = tick * 0.001f;
 
     turn *= mSpeed;
-    mAngle += turn;
-    if (mAngle > kTwoPi)
-        mAngle -= kTwoPi;
-    else if (mAngle < -kTwoPi)
-        mAngle += kTwoPi;
+    KEPT angle = turn + mAngle;
+    mAngle = angle;
+    if (angle > kTwoPi)
+        mAngle = angle - kTwoPi;
+    else if (angle < -kTwoPi)
+        mAngle = angle + kTwoPi;
 
     const GEPhysicalModel &model = unit->mModel;
 

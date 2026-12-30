@@ -133,6 +133,7 @@ class Value(str):
     """A formula, and where its value was last stored: all copies in the registers are the same one."""
 
     stored = ("", "")
+    made = ""
 
     def is_rounded_by_storing(self) -> bool:
         return " " in self or "sqrt(" in self or "(..)" in self
@@ -160,6 +161,15 @@ class Fpu:
         for value in values:
             if isinstance(value, Value) and value.stored[0] and value.is_rounded_by_storing():
                 self.used[(*value.stored, self.line)] = None
+
+    def arrive(self, label: str) -> None:
+        """At a place that several ways lead to: a variable that is in memory on the one, and on the other was never stored."""
+        first = self.at.setdefault(label, list(self.stack))
+        for one, other in zip(reversed(first), reversed(self.stack)):
+            for value, name in ((one, other), (other, one)):
+                if isinstance(value, Value) and value.is_rounded_by_storing() and re.fullmatch(r"[A-Za-z]\w*|\[ebp-\d+\]", name) \
+                        and not re.match(r"e[a-ds][xip]$", name):
+                    self.used[(name, value.made, f"another way to {self.line}")] = None
 
     def push(self, text: str) -> None:
         self.stack.append(text if isinstance(text, Value) else Value(text))
@@ -227,6 +237,7 @@ class Fpu:
             self.use(first, second)
             if into < len(self.stack):
                 self.stack[-1 - into] = Value(f"({first} {sign} {second})")
+                self.stack[-1 - into].made = self.line
             if pops:
                 self.pop()
         elif code == "call":
@@ -246,7 +257,7 @@ class Fpu:
         elif code == "mov" and "DWORD PTR" in parts[0] and "$" in parts[0]:
             self.say(f"{self.name(parts[0])} = {self.registers.get(parts[1], parts[1])}")
         elif code[0] == "j" and operands:
-            self.at.setdefault(parts[0].replace("SHORT ", ""), list(self.stack))
+            self.arrive(parts[0].replace("SHORT ", ""))
             self.is_reached = code != "jmp"
         elif code == "ret":
             if self.stack:
@@ -279,6 +290,8 @@ def show(mod: modules.Module, cpp: Path, wanted: str) -> int:
             elif label := re.match(r"(\$\w+):", text):
                 if label[1] in fpu.at and not fpu.is_reached:
                     fpu.stack = list(fpu.at[label[1]])
+                if fpu.is_reached:
+                    fpu.arrive(label[1])
                 fpu.is_reached = True
                 fpu.say(f"{label[1]}:")
             elif code := re.match(r"\t(\w+)(?:\t([^;]*))?", text):

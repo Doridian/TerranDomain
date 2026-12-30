@@ -296,14 +296,15 @@ void EEActiveGroup::FUN_005db641()
         if (!bounds.FUN_0040ddc6(to) && size * size < distance) {
             // far away: the units keep the order in which they stand across the way there
             std::vector<float> distances;
-            float x = slotX - unitX;
-            float y = unitY - slotY;
+            KEPT x = (float)(slotX - unitX);
+            KEPT y = unitY - slotY;
             KEPT across0 = UMAbs(x);
             KEPT along0 = UMAbs(y);
             x /= along0 + across0;
             across0 = UMAbs(x);
             along0 = UMAbs(y);
-            y /= across0 + along0;
+            y = (float)(y / (across0 + along0));
+            x = (float)x;
             float least = FLT_MAX;
             float most = FLT_MIN;
             float alongX = y * 0.1f;
@@ -371,7 +372,7 @@ void EEActiveGroup::FUN_005db641()
                 S32 best = -1;
                 places[i].second->FUN_00616b0c(unitLocation);
                 for (index = free.size() - 1; index >= 0; index--) {
-                    float distance = unitLocation.DistanceToSquared(slots[free[index]].mLocation);
+                    KEPT distance = unitLocation.DistanceToSquared(slots[free[index]].mLocation);
                     if (distance < least || best == -1) {
                         least = distance;
                         best = index;

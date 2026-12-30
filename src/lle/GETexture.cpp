@@ -328,9 +328,9 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
                 from.SetTop(0.0f);
                 from.SetRight((KEPT)current->GetWidth());
                 from.SetBottom((KEPT)current->GetHeight());
-                float position = ((KEPT)i / (KEPT)mFramesPerRow);
+                KEPT position = ((KEPT)i / (KEPT)mFramesPerRow);
                 U32 row = (U32)position;
-                to.SetLeft((KEPT)current->GetWidth() * (position - (KEPT)row) * (KEPT)mFramesPerRow);
+                to.SetLeft((KEPT)current->GetWidth() * ((float)position - (KEPT)row) * (KEPT)mFramesPerRow);
                 to.SetTop((KEPT)(current->GetHeight() * row));
                 to.SetRight((to.GetLeft() + (KEPT)current->GetWidth()));
                 to.SetBottom((KEPT)current->GetHeight() + to.GetTop());

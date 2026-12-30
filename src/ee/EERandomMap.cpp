@@ -1083,7 +1083,7 @@ void EERandomMap::FUN_0066f59d()
     for (U32 x = 0; x < size; x++) {
         for (U32 y = 0; y < size; y++) {
             if (mesh.GetIsValidPoint(x, y)) {
-                float z = mMap.heights[x][y] * range + lowestLevel;
+                KEPT z = mMap.heights[x][y] * range + lowestLevel;
                 if (z > (KEPT)mMap.maxIntElevation)
                     z = (KEPT)mMap.maxIntElevation;
                 else if (z < (KEPT)mMap.minIntElevation)

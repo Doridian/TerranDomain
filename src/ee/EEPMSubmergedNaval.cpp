@@ -44,7 +44,7 @@ void EEPMSubmergedNaval::FUN_0054d7ae(EEComplexUnit *unit)
     GEVector offset;
     GEOrientation angularVelocity;
     float time = gPhysicsThread->GetUnknown8c();
-    float distance;
+    KEPT distance;
     float left;
     float yawVelocity;
     float yaw;
@@ -209,7 +209,7 @@ void EEPMSubmergedNaval::FUN_0054ddff(EEComplexUnit *unit)
 
     location.Apply(ahead, direction);
     float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-    float pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+    KEPT pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
     if (yaw >= -0.7853982f && yaw <= 2.3561945f && pitch < kMostPitch) {
         FUN_005480a2(unit, pitch, kMostPitch, velocity, newPitch);
         angularVelocity.SetPitch(velocity);
@@ -225,7 +225,7 @@ void EEPMSubmergedNaval::FUN_0054ddff(EEComplexUnit *unit)
         roll = UMAbs(pitch) * 5.0f;
     location.SetOrientationYPR(yaw, pitch, roll);
     unit->mAngularVelocity = angularVelocity;
-    KEPT part = UMAbs(pitch) * (1.0f / kPi);
+    KEPT part = UMAbs((float)pitch) * (1.0f / kPi);
     position.SetZ(position.GetZ() - part * unitClass->GetSpeed() * time);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     unit->FUN_005f043b(location, true);

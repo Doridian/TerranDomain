@@ -318,8 +318,9 @@ S32 EEE3DMarchingLine::Slot4c()
     S32 result = keseOK;
     U32 duration = mEffect->mField_8c;
 
-    mAge += gPhysicsThread->GetTickTime();
-    if (mAge >= duration && duration != 0)
+    KEPT age = gPhysicsThread->GetTickTime() + mAge;
+    mAge = age;
+    if (age >= duration && duration != 0)
         result = kEffectIsOver;
     return result;
 }

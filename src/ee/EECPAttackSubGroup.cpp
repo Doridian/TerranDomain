@@ -453,7 +453,7 @@ KEPT EECPAttackSubGroup::FUN_0045a2da()
     EEUnitSet *antiAir = DAT_00917570.FUN_0040dd73(kSetAntiAir);
     EEUnitSet *antiAirToo = DAT_00917570.FUN_0040dd73(kSetAntiAirToo);
     EEUnitSet *antiAirForAll = DAT_00917570.FUN_0040dd73(kSetAntiAirForAll);
-    float part = 1.0f;
+    KEPT part = 1.0f;
     float count = 0.0f;
 
     if (mUnits.size() > 0) {
@@ -479,6 +479,10 @@ KEPT EECPAttackSubGroup::FUN_0045a2da()
                     part = kLeastPart;
             } else if (gPhysicsThread->GetRandomPart() >= kAircraftRandomPart)
                 part = gPhysicsThread->FUN_005531a8(kAircraftLeast, kAircraftMost);
+#ifdef PORT
+            else
+                part = (float)part;
+#endif
         }
     }
     return part;
@@ -626,7 +630,7 @@ bool EECPAttackSubGroup::FUN_0044e57e() const
 KEPT EECPAttackSubGroup::FUN_0045abc1(EECPAttackSubGroup *other)
 {
     S32 count = 0;
-    float part = 0.0f;
+    KEPT part = 0.0f;
 
     for (S32 i = mUnits.size() - 1; i >= 0; i--)
         if (mUnits[i]->FUN_00463b77())
@@ -739,7 +743,7 @@ KEPT EECPAttackSubGroup::FUN_0045b064()
 {
     SPEND(11, mUnits.size());
     EEUnitSet *antiAir = DAT_00917570.FUN_0040dd73(kSetAntiAir);
-    float part = 1.0f;
+    KEPT part = 1.0f;
     float count = 0.0f;
 
     if (mUnits.size() > 0) {
@@ -757,6 +761,8 @@ KEPT EECPAttackSubGroup::FUN_0045b064()
                     part = kLeastPart;
             } else if (gPhysicsThread->GetRandomPart() >= kTowersRandomPart)
                 part = gPhysicsThread->FUN_005531a8(kTowersLeast, kTowersMost);
+            else
+                part = (float)part;
         }
     }
     return part;

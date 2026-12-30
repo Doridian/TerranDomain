@@ -176,7 +176,7 @@ S32 EEE2DLightning::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 S32 EEE2DLightning::Slot4c()
 {
     S32 result = keseOK;
-    float time = mTime;
+    KEPT time = mTime;
     GE3DPoint location = mLocation;
     U32 frameTime = mGraphic->mField_84[0];
     U32 lastFrame = mGraphic->mLastFrames[0];
@@ -192,7 +192,7 @@ S32 EEE2DLightning::Slot4c()
     time += gPhysicsThread->GetTickTime();
     if (time >= frameTime) {
         newFrame = URound(time / frameTime);
-        time -= newFrame * frameTime;
+        time = (float)time - newFrame * frameTime;
         newFrame += frame;
         if (newFrame > lastFrame)
             result = kEffectIsOver;

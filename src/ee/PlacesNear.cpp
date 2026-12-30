@@ -236,12 +236,18 @@ bool FUN_00630466(EEComplexUnit *unit, GE2DPoint &location)
                 KEPT wide = apart.GetMagnitudeSquared();
                 KEPT away = (KEPT)((sight + 1) * (sight + 1));
                 if (wide < away) {
-                    float distance = (KEPT)sqrt(away - wide);
+                    KEPT distance = (KEPT)sqrt(away - wide);
 
                     out.SetX(out.GetX() * distance);
+#ifdef PORT
+                    // VC6 doesn't store this one
+                    location.SetY(middle.GetY() + out.GetY() * distance);
+                    location.SetX(middle.GetX() + out.GetX());
+#else
                     out.SetY(out.GetY() * distance);
                     location.SetX(middle.GetX() + out.GetX());
                     location.SetY(middle.GetY() + out.GetY());
+#endif
                 } else {
                     location.SetX(middle.GetX());
                     location.SetY(middle.GetY());

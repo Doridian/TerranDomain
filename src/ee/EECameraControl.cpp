@@ -106,7 +106,7 @@ void EECameraControl::FUN_0051cc45(GETransformation &camera)
     GE3DPoint point(camera.GetX(), camera.GetY(), camera.GetZ());
     U32 x = UMFloorUnsigned(point.GetX());
     U32 y = UMFloorUnsigned(point.GetY());
-    float z = point.GetZ();
+    KEPT z = point.GetZ();
 
     if (mesh.GetIsValidTile(x, y)) {
         float ground = mesh.GetMeshZ(point.GetX(), point.GetY()) + least;
@@ -697,7 +697,7 @@ void EECameraControl::FUN_0051e79c(const EECameraWaypoint &waypoint)
 {
     EECameraWaypoint to;
     float speed = 0.0f;
-    float usual = DAT_0082c6cc;
+    KEPT usual = DAT_0082c6cc;
     bool isAtUnit = mUnknownd0 != NULL && mUnknownd0->GetComplexUnit() != NULL && !EEWorld::DAT_00918300.mUnknownba0;
 
     FUN_0051d1f4(waypoint, to);

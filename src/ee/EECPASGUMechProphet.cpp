@@ -45,11 +45,11 @@ inline bool IsMadeAgainst(EEUnitClass *unitClass, U32 index) { return unitClass-
 // the square of the distance in tiles, reach isn't (docs/BUGS.md)
 #define ADD_FOR_DISTANCE(value, distance, reach) \
     if (distance >= reach && reach != 0.0f) { \
-        float share = 1.0f - reach / distance; \
+        KEPT share = 1.0f - reach / distance; \
 \
         share = share < 1.0f ? share : 1.0f; \
         share = share > 0.1f ? share : 0.1f; \
-        value += share * 0.35f; \
+        value = (float)(value + share * 0.35f); \
     }
 
 typedef std::multimap<float, EEComplexUnit *, std::greater<float> > BestUnits;      // (our name)
@@ -78,22 +78,22 @@ KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot14()
 
 KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot24(EEComplexUnit *target)
 {
-    float value = 0.0f;
+    KEPT value = 0.0f;
 
     if (target != NULL) {
         if (CAN_CAST_ON(target)) {
             EEUnitClass *unitClass = target->mClass;
             EECPAttackSubGroupUnit *aim;
 
-            value = AT_MOST(target->mUnknown332, 25) * 0.04f;
+            value = (float)(AT_MOST(target->mUnknown332, 25) * 0.04f);
             if (unitClass->mField_224 == kFamily3)
-                value += 0.18f;
+                value = (float)(value + 0.18f);
             if (unitClass->mClassType == kClassNavalBuilding)
-                value += 0.1f;
+                value = (float)(value + 0.1f);
             if (unitClass->mUnknown61f)
-                value += 0.2f;
+                value = (float)(value + 0.2f);
             if (mProphet->mGroup->mStats.mUnknown34 == unitClass->mField_224)
-                value += 0.3f;
+                value = (float)(value + 0.3f);
             aim = mProphet->mGroup->FUN_0045cf87(target);
             if (aim != NULL) {
                 if (aim == mProphet)
@@ -241,7 +241,7 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot2c(EEComplexUnit *target)
 
 KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot30(EEComplexUnit *unit)
 {
-    float value = 0.0f;
+    KEPT value = 0.0f;
 
     if (unit != NULL && mTarget != NULL && unit != mProphet->mUnit) {
         EEUnitClass *unitClass = unit->mClass;
@@ -249,7 +249,7 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot30(EEComplexUnit *unit)
         if (unitClass->mField_224 != kFamily3)
             value += 0.2f;
         if (unitClass->mField_3b0)
-            value += 0.15f;
+            value = (float)(value + 0.15f);
 
         KEPT distance = unit->FUN_00406d5e(mTarget);
         KEPT reach = unit->mUpgrade->mRange * 2.0f;
@@ -339,7 +339,7 @@ KEPT EECPASGUProphetCalamityAnalyzerNanoVirus::Slot14()
 
 KEPT EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407f7b(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
         result = value * 0.05f;
@@ -348,7 +348,7 @@ KEPT EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407f7b(float value)
 
 KEPT EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407faa(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -382,7 +382,7 @@ KEPT EECPASGUProphetCalamityAnalyzerInferno::Slot14()
 
 KEPT EECPASGUProphetCalamityAnalyzerInferno::FUN_00407f7b(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
         result = value * 0.05f;
@@ -391,7 +391,7 @@ KEPT EECPASGUProphetCalamityAnalyzerInferno::FUN_00407f7b(float value)
 
 KEPT EECPASGUProphetCalamityAnalyzerInferno::FUN_00407faa(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -419,7 +419,7 @@ KEPT EECPASGUProphetCalamityAnalyzerInferno::FUN_00408105(float value)
 KEPT EECPASGUProphetCalamityAnalyzerAntiMatterStorm::FUN_00408176(float value)
 {
     std::vector<EECPASTargetUnit *> targets;
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mGroup->mTargetStats.mInAir > 0) {
         FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenBase(mProphet, this, true));
@@ -576,11 +576,11 @@ KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
 
 KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot28(EEComplexUnit *target)
 {
-    float value = 0.0f;
+    KEPT value = 0.0f;
 
     if (target != NULL) {
         if (CAN_CAST_ON(target)) {
-            value = AT_MOST(target->mUnknown332, 15) * 0.05f;
+            value = (float)(AT_MOST(target->mUnknown332, 15) * 0.05f);
             if (target->mCurrentGoal != NULL) {
                 EEUGAttackUnit *goal = dynamic_cast<EEUGAttackUnit *>(target->GetUnknown1ec());
 

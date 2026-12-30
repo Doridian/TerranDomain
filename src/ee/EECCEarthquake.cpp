@@ -173,8 +173,9 @@ void EECCEarthquake::Slot20(const DbCalamityRow &row)
     mShakeInterval = 1.0f / row.field_c0;
     mInterval = row.field_c4;
     mCrackCount = row.field_c8;
-    mSeconds = (U32)mEffect->mField_8c * 0.001f;
-    mSpeed = mReach / mSeconds;
+    KEPT seconds = (U32)mEffect->mField_8c * 0.001f;
+    mSeconds = seconds;
+    mSpeed = mReach / seconds;
     mSoundObject = EESoundObject::FUN_00405a58(row.field_d4);
 }
 
@@ -222,7 +223,7 @@ void EECCEarthquake::FUN_004aa4e7(EECalamity *calamity)
 void EECCEarthquake::FUN_004aa52e(EECalamity *calamity, float seconds)
 {
     GE3DPoint point;
-    float time = calamity->GetFloatPlaceHolder1() + seconds;
+    KEPT time = calamity->GetFloatPlaceHolder1() + seconds;
 
     if (time > mShakeInterval) {
         time -= mShakeInterval;
@@ -232,8 +233,8 @@ void EECCEarthquake::FUN_004aa52e(EECalamity *calamity, float seconds)
             // once for each tick of the player's
             if (!player->mUnknownb48) {
                 player->mUnknownb48 = true;
-                float distance = mShake * seconds;
-                distance *= calamity->GetEpicenterFactor();
+                KEPT distance = mShake * seconds;
+                distance = (float)(distance * calamity->GetEpicenterFactor());
                 EEWorld::DAT_00918300.mCamera.FUN_0051d56a(EEWorld::DAT_00918300.mCamera.GetProgress(), point);
                 KEPT x = UMCos(angle) * distance;
                 float y = point.GetY();

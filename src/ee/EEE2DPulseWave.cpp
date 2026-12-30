@@ -168,16 +168,18 @@ S32 EEE2DPulseWave::Slot4c()
     if (mUnit->mHitPoints > 0) {
         U32 duration = mEffect->GetField_8c();
 
-        mAge += gPhysicsThread->GetTickTime() / duration;
-        if (mAge <= 1.0f) {
+        KEPT age = gPhysicsThread->GetTickTime() / duration + mAge;
+        mAge = age;
+        if (age <= 1.0f) {
             GE3DPoint location(mUnit->GetComplexUnit()->mModel.GetLocation());
 
             FUN_004d8e4f(location);
             if (mIsShrinking) {
                 KEPT width = mWidth - mEffect->GetField_ac();
 
-                mWidth = mEffect->GetField_b0() > width ? mEffect->GetField_b0() : width;
-                mIsShrinking = mWidth != mEffect->GetField_b0();
+                KEPT newWidth = mEffect->GetField_b0() > width ? mEffect->GetField_b0() : width;
+                mWidth = newWidth;
+                mIsShrinking = newWidth != mEffect->GetField_b0();
             } else if (mHitPoints > mUnit->mHitPoints) {
                 mWidth = mEffect->GetField_b4();
                 mIsShrinking = true;

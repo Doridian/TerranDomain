@@ -219,7 +219,7 @@ S32 EEE3DVirus::Slot4c()
 {
     S32 result = keseOK;
     GE3DPoint location;
-    float time = mTime;
+    KEPT time = mTime;
     U32 frameTime = mGraphic->mField_84[13];
     U32 frameCount = mGraphic->mFrameCounts[13];
     U32 frame = mFrame;
@@ -231,11 +231,13 @@ S32 EEE3DVirus::Slot4c()
     else
         isAtStart = false;
     if (mUnit->mHitPoints > 0) {
-        mAge += gPhysicsThread->GetTickTime() / mEffect->GetField_8c();
-        if (mAge <= 1.0f) {
-            mOffset += gPhysicsThread->GetTickTime() * mEffect->GetField_ac();
-            if (mOffset > 1.0f)
-                mOffset -= 1.0f;
+        float age = gPhysicsThread->GetTickTime() / mEffect->GetField_8c() + mAge;
+        mAge = age;
+        if (age <= 1.0f) {
+            KEPT offset = gPhysicsThread->GetTickTime() * mEffect->GetField_ac() + mOffset;
+            mOffset = offset;
+            if (offset > 1.0f)
+                mOffset = offset - 1.0f;
             if (mOffset < 0.0f)
                 mOffset += 1.0f;
             FUN_004ef319();
@@ -243,7 +245,7 @@ S32 EEE3DVirus::Slot4c()
             if (time >= frameTime) {
                 U32 frames = URound(time / frameTime);
 
-                time -= frames * frameTime;
+                time = (float)time - frames * frameTime;
                 newFrame = (frames + frame) % frameCount;
             }
             mTime = time;

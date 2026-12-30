@@ -289,7 +289,7 @@ bool EEHerd::FUN_0049cfbb(const U2DPoint<S32> &tile, U32 distance)
     middle.SetX(tile.GetX() + 0.5f);
     middle.SetY(tile.GetY() + 0.5f);
     if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(tile) != NULL) {
-        float height = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
+        KEPT height = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
 
         if (height < 0.0f)
             middle.SetZ(height * 0.5f);
@@ -638,11 +638,11 @@ bool EEHerd::FUN_0049e022()
         mTarget->FUN_004fcad3();
     mTarget = NULL;
     for (i = herds.size() - 1; i >= 0; i--) {
-        float distance = herds[i]->FUN_0041135b(this);
+        KEPT distance = herds[i]->FUN_0041135b(this);
 
         if (least == 0.0f || distance <= least) {
             closest = herds[i];
-            least = distance;
+            least = (float)distance;
         }
     }
     if (closest != NULL) {
@@ -1056,12 +1056,12 @@ void EEHerd::FUN_0049f0c3(EEComplexUnit *prey)
 
         for (S32 i = units.size() - 1; i >= 0; i--) {
             units[i]->FUN_00616b0c(place);
-            float distance = slots.back().mLocation.DistanceToSquared(place);
+            KEPT distance = slots.back().mLocation.DistanceToSquared(place);
 
             if (least == -1.0f || distance < least) {
                 closest = units[i];
                 index = i;
-                least = distance;
+                least = (float)distance;
             }
         }
         units.erase(units.begin() + index);

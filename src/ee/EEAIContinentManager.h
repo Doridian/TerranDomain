@@ -254,6 +254,5 @@ public:
 };
 
 extern EEAIContinentManager DAT_00917bc8;
-extern S32 DAT_00917dc8;                        // how long a way is that is found without the sectors, by the map's size
 
 #endif

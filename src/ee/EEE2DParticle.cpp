@@ -184,21 +184,22 @@ S32 EEE2DParticle::FUN_004dde48()
 {
     S32 result = keseOK;
     KEPT now = gPhysicsThread->GetUnknown94();
-    float tick = now - mLastTime;
+    KEPT tick = now - mLastTime;
 
     if ((tick < -0.0001f || tick > 0.0001f) && !gPhysicsThread->mUnknowne6) {
         mLastTime = now;
-        mTime += tick;
+        KEPT time = (float)tick + mTime;
+        mTime = time;
 
         U32 duration = mEffect->GetField_8c();
 
-        if (mTime <= duration) {
+        if (time <= duration) {
             GEVector force(0.0f, 0.0f, -mEffect->GetField_c8());
             GEVector wind = EEWorld::DAT_00918300.mWind;
             GE3DPoint location = mLocation;
             GEVector slow;
             GEVector normal;
-            KEPT theSeconds = tick * 0.001f;
+            KEPT theSeconds = (float)tick * 0.001f;
             KEPT &seconds = theSeconds;
 
             mVelocity.Scale(-mEffect->GetField_d4(), slow);
@@ -206,13 +207,22 @@ S32 EEE2DParticle::FUN_004dde48()
             force += slow;
             mVelocity.SetX(force.GetX() * seconds + mVelocity.GetX());
             mVelocity.SetY(force.GetY() * seconds + mVelocity.GetY());
+#ifdef PORT
+            KEPT velocityZ = force.GetZ() * seconds + mVelocity.GetZ();
+            mVelocity.SetZ(velocityZ);
+#else
             mVelocity.SetZ(force.GetZ() * seconds + mVelocity.GetZ());
+#endif
 
             KEPT moveX = mVelocity.GetX() * seconds;
             KEPT driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
             KEPT moveY = mVelocity.GetY() * seconds;
             KEPT driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
+#ifdef PORT
+            KEPT moveZ = velocityZ * seconds;
+#else
             KEPT moveZ = mVelocity.GetZ() * seconds;
+#endif
             KEPT driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
             KEPT rise = mEffect->GetField_b8() * seconds;
 

@@ -399,11 +399,11 @@ S32 EEE3DFarm::FUN_004e5ce1()
 
 void EEE3DFarm::FUN_004e68aa(float size, float width)
 {
-    float angle;
+    KEPT angle;
 
     DAT_008d2430 = true;
     width = 1.0f / size * width;
-    for (angle = 0.0f; angle < kTwoPi; angle += kPi / 32.0f) {
+    for (angle = 0.0f; angle < kTwoPi; angle = (float)angle + kPi / 32.0f) {
         std::pair<float, float> point;
 
         point.first = UMCos(angle) * width;
@@ -706,7 +706,7 @@ S32 EEE3DFarm::Slot4c()
         if (mHasCorn) {
             GEModel *corn = mModel->GetSubModel(0);
 
-            float time = mTime + gPhysicsThread->GetTickTime() / mEffect->GetField_b0();
+            KEPT time = mTime + gPhysicsThread->GetTickTime() / mEffect->GetField_b0();
 
             mTime = time;
             if (time > 1.0f) {

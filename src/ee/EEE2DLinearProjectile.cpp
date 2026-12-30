@@ -264,15 +264,16 @@ S32 EEE2DLinearProjectile::Slot4c()
     float &theTime = mTime;
     KEPT time = theTime;
 
-    mProgress += gPhysicsThread->GetTickTime() * mSpeed;
-    if (mProgress <= 1.0f) {
+    KEPT progress = gPhysicsThread->GetTickTime() * mSpeed + mProgress;
+    mProgress = progress;
+    if (progress <= 1.0f) {
         U32 newFrame = frame;
 
-        float newTime = gPhysicsThread->GetTickTime() + time;
+        KEPT newTime = gPhysicsThread->GetTickTime() + time;
 
         if (newTime >= frameTime) {
             newFrame = URound(newTime / frameTime);
-            newTime -= newFrame * frameTime;
+            newTime = (float)newTime - newFrame * frameTime;
             newFrame = (newFrame + frame) % frameCount;
         }
         mFrame = newFrame;

@@ -93,19 +93,19 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
     KEPT wide = half > 1.0f ? half : 1.0f;
     float distance = half * 0.5f + (half > 1.5f ? half : 1.5f) + 0.5f;
     float step = wide / distance * 0.5f;                // half of it
-    float angle;
+    KEPT angle;
 
     if (isToward)
-        angle = UMArcTan2(from.GetY() - building->mModel.GetLocation().GetY(),
+        angle = (float)UMArcTan2(from.GetY() - building->mModel.GetLocation().GetY(),
                           from.GetX() - building->mModel.GetLocation().GetX());
     else
-        angle = building->mUnknown224 + step;
+        angle = (float)(building->mUnknown224 + step);
 
     float end = angle + kUMTwoPi;
     U16 water = building->FUN_005ecb38();
 
     for (; round < kRounds; round++) {
-        for (; angle < end; angle += step + step) {
+        for (; angle < end; angle = (float)angle + (step + step)) {
             float x = UMCos(angle);
             float y = UMSin(angle);
 
@@ -127,7 +127,7 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
 
             units.clear();
             onTile.clear();
-            FUN_00636125(center, distance + 2.5f, angle - step, angle + step,
+            FUN_00636125(center, distance + 2.5f, (float)angle - step, (float)angle + step,
                          URound(unitClass->mOuterCollisionSphere * 3.0f), units);
             FUN_00636417(UMFloor(location.GetX()), UMFloor(location.GetY()), onTile);
             for (other = onTile.begin(); other != onTile.end(); ++other)
@@ -182,11 +182,13 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
         }
         if (isFree)
             break;
-        angle = kDegree + angle - kUMTwoPi;
+        angle = (float)(kDegree + (float)angle - kUMTwoPi);
     }
 
+    angle = (float)angle;
     while (angle > kUMTwoPi)
-        angle -= kUMTwoPi;
+        angle = (float)angle - kUMTwoPi;
+    angle = (float)angle;
     if (isFree)
         location.SetOrientationYPR(angle - kUMHalfPi, 0.0f, 0.0f);
 

@@ -70,16 +70,17 @@ void GEBitmap::ComputeRotation()
     mVertexArray->GetPoint(point2, 2);
     mVertexArray->GetPoint(point3, 3);
     leftTop.SetXY(mLocation.GetX(), mLocation.GetY());
-    leftTop.SetX(leftTop.GetX() - 0.5f);
+    KEPT left = leftTop.GetX() - 0.5f;
+    leftTop.SetX(left);
     leftTop.SetY(leftTop.GetY() - 0.5f);
-    rightTop.SetX(mXScale * mWidth + leftTop.GetX());
+    rightTop.SetX(mXScale * mWidth + left);
     rightTop.SetY(leftTop.GetY());
     leftBottom.SetX(leftTop.GetX());
     leftBottom.SetY(mYScale * mHeight + leftTop.GetY());
     rightBottom.SetX(rightTop.GetX());
     rightBottom.SetY(leftBottom.GetY());
     if (mRotation != 0.0f) {
-        center.SetX((rightTop.GetX() + leftTop.GetX()) * 0.5f);
+        center.SetX((rightTop.GetX() + left) * 0.5f);
         center.SetY((leftBottom.GetY() + leftTop.GetY()) * 0.5f);
         leftTop.RotatePoint(mRotation, center);
         rightTop.RotatePoint(mRotation, center);

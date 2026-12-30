@@ -85,7 +85,8 @@ S32 EEE3DSmokeGenerator::Slot4c()
     KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
 
     mTime += tick;
-    mSinceLast += tick;
+    KEPT sinceLast = tick + mSinceLast;
+    mSinceLast = sinceLast;
     if (mUnit != NULL) {
         const GEPhysicalModel &model = mUnit->GetComplexUnit()->mModel;
 
@@ -101,7 +102,7 @@ S32 EEE3DSmokeGenerator::Slot4c()
         if (mTime > mEffect->GetField_8c())
             result = kEffectIsOver;
     }
-    if (mSinceLast >= mEffect->GetField_84()) {
+    if (sinceLast >= mEffect->GetField_84()) {
         location.SetX(location.GetX() + (0.5f - FUN_004f8c9c()) * mEffect->GetField_ac());
         location.SetY(location.GetY() + (0.5f - FUN_004f8c9c()) * mEffect->GetField_ac());
         location.SetZ(location.GetZ() + (0.5f - FUN_004f8c9c()) * mEffect->GetField_ac());

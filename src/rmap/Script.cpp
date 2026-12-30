@@ -212,15 +212,18 @@ S32 FUN_1000c268(RandomMap &map, const UString &name)
     KEPT least = (KEPT)map.minIntElevation;
     map.elevationUnit = unit;
     map.flatElevation = (map.flatElevation - least) * unit;
-    map.landElevationThreshold = (map.landElevationThreshold - least) * unit;
+    KEPT land = (map.landElevationThreshold - least) * unit;
+    map.landElevationThreshold = land;
     map.initialElevation = (map.initialElevation - least) * unit;
     map.shallowsElevation = (map.shallowsElevation - least) * unit - 0.00001f;
-    map.maxResourceElevation = (map.maxResourceElevation - least) * unit;
-    if (map.maxResourceElevation < map.landElevationThreshold)
-        map.maxResourceElevation = map.landElevationThreshold;
-    map.maxTreeElevation = (map.maxTreeElevation - least) * unit;
-    if (map.maxTreeElevation < map.landElevationThreshold)
-        map.maxTreeElevation = map.landElevationThreshold;
+    KEPT resources = (map.maxResourceElevation - least) * unit;
+    map.maxResourceElevation = resources;
+    if (resources < land)
+        map.maxResourceElevation = land;
+    KEPT trees = (map.maxTreeElevation - least) * unit;
+    map.maxTreeElevation = trees;
+    if (trees < (float)land)
+        map.maxTreeElevation = land;
 
     if (map.numInnerNeutrals == 0)
         map.innerNeutralPercentLand = 0.0f;

@@ -43,9 +43,18 @@ void EEWheel::FUN_00628935(EEComplexUnit *unit)
             KEPT turning = UMAbs(unit->mAngularVelocity.GetYaw()) * upgrade->GetPerMaxAngularVelocity();
             KEPT amount = moving > turning ? moving : turning;
             if (amount >= 0.1f) {
+#ifdef PORT
+                KEPT angle = mAngle - gPhysicsThread->GetUnknown8c() * upgrade->GetSpeed() * amount / radius;
+                mAngle = angle;
+                while (angle < -3.1415927f) {
+                    angle = mAngle + 3.1415927f;
+                    mAngle = angle;
+                }
+#else
                 mAngle -= gPhysicsThread->GetUnknown8c() * upgrade->GetSpeed() * amount / radius;
                 while (mAngle < -3.1415927f)
                     mAngle += 3.1415927f;
+#endif
             }
         }
     }

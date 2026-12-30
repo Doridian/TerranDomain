@@ -25,7 +25,6 @@
 
 #include <algorithm>
 
-S32 DAT_00917dc8;
 
 // the searches that find the areas (our names)
 typedef EEAIAStarMachine<EEAIAStarHillStorage, EEAIAStarHillGoal, EEMap> HillMachine;
@@ -1165,24 +1164,24 @@ void EEAIContinentManager::FUN_0042434f(EEMap *map, EEAIAStarPathAreaStorage *ar
     FUN_004231c8();
     if (map->mPlayableHeight <= 42) {
         size = 7;
-        DAT_00917dc8 = 8;
+        DAT_00917d00.mUnknownc8 = 8;
     } else if (map->mPlayableHeight <= 58) {
         size = 10;
-        DAT_00917dc8 = 10;
+        DAT_00917d00.mUnknownc8 = 10;
     } else if (map->mPlayableHeight <= 75) {
         size = 12;
-        DAT_00917dc8 = 12;
+        DAT_00917d00.mUnknownc8 = 12;
     } else if (map->mPlayableHeight <= 105) {
         size = 15;
-        DAT_00917dc8 = 14;
+        DAT_00917d00.mUnknownc8 = 14;
     } else if (map->mPlayableHeight <= 160) {
         size = 19;
-        DAT_00917dc8 = 16;
+        DAT_00917d00.mUnknownc8 = 16;
     } else if (map->mPlayableHeight <= 220) {
         size = 21;
-        DAT_00917dc8 = 18;
+        DAT_00917d00.mUnknownc8 = 18;
     } else
-        DAT_00917dc8 = 14;
+        DAT_00917d00.mUnknownc8 = 14;
     machine.SetSize(map->GetSize(), map->GetSize());
     mSectorRegions.FUN_0042e485(map, size);
     mSectors.resize(mSectorRegions.mCountY * mSectorRegions.mCountX + 1, NULL);

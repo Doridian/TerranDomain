@@ -364,19 +364,22 @@ S32 EEE3DTracerBeam::Slot4c()
     S32 result = keseOK;
 
     FUN_004f295f();
-    mOffset += mEffect->GetField_ac() * gPhysicsThread->GetTickTime() / mLength;
-    if (mOffset > 1.0f)
+    float offset = mEffect->GetField_ac() * gPhysicsThread->GetTickTime() / mLength + mOffset;
+    mOffset = offset;
+    if (offset > 1.0f)
         mOffset -= 1.0f;
     if (mOffset < 0.0f)
         mOffset += 1.0f;
-    mWidth += mEffect->GetField_b0() * gPhysicsThread->GetTickTime();
-    if (mWidth > mEffect->GetField_b8())
+    KEPT width = mEffect->GetField_b0() * gPhysicsThread->GetTickTime() + mWidth;
+    mWidth = width;
+    if (width > mEffect->GetField_b8())
         mWidth = mEffect->GetField_b4();
     if (mAges) {
         U32 duration = mEffect->mField_8c;
 
-        mAge += gPhysicsThread->GetTickTime() / duration;
-        if (mAge > 1.0f)
+        KEPT age = gPhysicsThread->GetTickTime() / duration + mAge;
+        mAge = age;
+        if (age > 1.0f)
             result = kEffectIsOver;
     }
     return result;

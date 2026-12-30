@@ -171,7 +171,7 @@ S32 EEE3DDisease::Slot4c()
 {
     S32 result = keseOK;
     GE3DPoint location;
-    float time = mTime;
+    KEPT time = mTime;
     U32 frameTime = mGraphic->mField_84[13];
     U32 frameCount = mGraphic->mFrameCounts[13];
     U32 frame = mFrame;
@@ -183,8 +183,9 @@ S32 EEE3DDisease::Slot4c()
     else
         isAtStart = false;
     if (mUnit->mHitPoints > 0) {
-        mAge += gPhysicsThread->GetTickTime() / mEffect->GetField_8c();
-        if (mAge <= 1.0f) {
+        KEPT age = gPhysicsThread->GetTickTime() / mEffect->GetField_8c() + mAge;
+        mAge = age;
+        if (age <= 1.0f) {
             const GETransformation &transformation = mUnit->GetComplexUnit()->mModel.GetLocation();
 
             mTransformation = transformation;
@@ -193,7 +194,7 @@ S32 EEE3DDisease::Slot4c()
             if (time >= frameTime) {
                 U32 frames = URound(time / frameTime);
 
-                time -= frames * frameTime;
+                time = (float)time - frames * frameTime;
                 newFrame = (frames + frame) % frameCount;
             }
             mTime = time;

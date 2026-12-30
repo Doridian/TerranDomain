@@ -267,7 +267,7 @@ bool EECPASGLand::FUN_00447184()
 
 KEPT EECPASGLand::FUN_0045abc1(EECPAttackSubGroup *other)
 {
-    float share = 0.0f;
+    KEPT share = 0.0f;
 
     if (mState == kGroupState2006 && mTransport != NULL) {
         EECPAttackSubGroup *transport = dynamic_cast<EECPAttackSubGroup *>(mTransport);
@@ -364,14 +364,15 @@ void EECPASGLand::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &t
         if (mPlayer->mTechTree->GetCurrentEpoch() > 0 && shipped != 0 && (mRole == kRoleAttack || mRole == kRoleNone)
             && gPhysicsThread->GetRandomPart() > kChanceOfNoTransport
             && (!isBoth || gPhysicsThread->GetRandomPart() > kChanceOfWallsAndWater) && weight != 0.0f) {
-            weight /= mUnits.size();
-            costs[1] = 0.0f > 1.0f - weight ? 0.0f : 1.0f - weight;
+            KEPT each = weight / mUnits.size();
+            weight = each;
+            costs[1] = 0.0f > 1.0f - each ? 0.0f : 1.0f - each;
         }
         // weight may have been divided already
         if (mPlayer->mTechTree->GetCurrentEpoch() >= (S32)kFlyingTransports && flown != 0
             && gPhysicsThread->GetRandomPart() > kChanceOfNoTransport && weight != 0.0f) {
-            weight /= mUnits.size();
-            costs[5] = 0.0f > 1.0f - weight ? 0.0f : 1.0f - weight;
+            KEPT each = weight / mUnits.size();
+            costs[5] = 0.0f > 1.0f - each ? 0.0f : 1.0f - each;
         }
     }
     if (costs[1] != 1.0f) {

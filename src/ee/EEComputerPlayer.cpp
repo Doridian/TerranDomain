@@ -794,7 +794,7 @@ KEPT EEComputerPlayer::FUN_004310c8()
 
 KEPT EEComputerPlayer::FUN_004310f9()
 {
-    float factor = 1.0f;
+    KEPT factor = 1.0f;
 
     if (FUN_00431141())
         factor = mUnknownbec;

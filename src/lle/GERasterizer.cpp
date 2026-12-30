@@ -73,7 +73,7 @@ KEPT GERasterizer::GetPixelSize(GEModel *model, GEViewport *viewport, GETransfor
 {
     GE3DPoint cameraPoint;
     GE3DPoint point;
-    float radius;
+    KEPT radius;
     float left;
     KEPT width;
     float x;
@@ -87,13 +87,13 @@ KEPT GERasterizer::GetPixelSize(GEModel *model, GEViewport *viewport, GETransfor
     if (!orthographic) {
         viewport->NormalizePerspectiveCameraPoint(cameraPoint, point, w);
         left = w != 0.0f ? point.GetX() / w : 0.0f;
-        cameraPoint.SetX(x + radius);
+        cameraPoint.SetX(x + (float)radius);
         viewport->NormalizePerspectiveCameraPoint(cameraPoint, point, w);
         width = w != 0.0f ? point.GetX() / w - left : 0.0f;
     } else {
         viewport->NormalizeOrthographicCameraPoint(cameraPoint, point, w);
         left = point.GetX();
-        cameraPoint.SetX(x + radius);
+        cameraPoint.SetX(x + (float)radius);
         viewport->NormalizeOrthographicCameraPoint(cameraPoint, point, w);
         width = point.GetX() - left;
     }
@@ -109,7 +109,7 @@ KEPT GERasterizer::GetPixelSize(const GEPhysicalModel &physicalModel, GEViewport
     GEModel *model = physicalModel.GetModel();
     GE3DPoint point;
     GETransformation transform(false);
-    float radius;
+    KEPT radius;
     float left;
     KEPT width;
     float x;
@@ -130,13 +130,13 @@ KEPT GERasterizer::GetPixelSize(const GEPhysicalModel &physicalModel, GEViewport
     if (!orthographic) {
         viewport.NormalizePerspectiveCameraPoint(cameraPoint, point, w);
         left = w != 0.0f ? point.GetX() / w : 0.0f;
-        cameraPoint.SetX(x + radius);
+        cameraPoint.SetX(x + (float)radius);
         viewport.NormalizePerspectiveCameraPoint(cameraPoint, point, w);
         width = w != 0.0f ? point.GetX() / w - left : 0.0f;
     } else {
         viewport.NormalizeOrthographicCameraPoint(cameraPoint, point, w);
         left = point.GetX();
-        cameraPoint.SetX(x + radius);
+        cameraPoint.SetX(x + (float)radius);
         viewport.NormalizeOrthographicCameraPoint(cameraPoint, point, w);
         width = point.GetX() - left;
     }
@@ -235,7 +235,7 @@ void GERasterizer::IsPerspectiveModelVisible(GEModel *model, float scale, GEView
     GEVector rightNormal = viewport->GetRightPlane().GetNormal();
     GEVector topNormal = viewport->GetTopPlane().GetNormal();
     GEVector bottomNormal = viewport->GetBottomPlane().GetNormal();
-    float radius;
+    KEPT radius;
 
     isVisible = false;
     isClipped = false;
@@ -264,10 +264,10 @@ void GERasterizer::IsPerspectiveModelVisible(GEModel *model, float scale, GEView
         if (!viewport->GetBottomPlane().IsPointOnOrAbovePlane(point))
             return;
         isVisible = true;
-        isCut = cameraPoint.GetY() - radius < viewport->GetFrontClippingDistance();
+        isCut = cameraPoint.GetY() - (float)radius < viewport->GetFrontClippingDistance();
         model->SetClipToPlane(kClipFront, isCut);
         cutCount = isCut;
-        isCut = cameraPoint.GetY() + radius > viewport->GetRearClippingDistance();
+        isCut = cameraPoint.GetY() + (float)radius > viewport->GetRearClippingDistance();
         model->SetClipToPlane(kClipRear, isCut);
         cutCount += isCut;
         cameraPoint.Subtract(leftNormal, point);

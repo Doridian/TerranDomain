@@ -269,7 +269,7 @@ void EEMiniMap::FUN_00514536(EEMap *map)
     GETransformation &toTerrain = mTileToTerrain;
     toTerrain = identity;
     toTerrain.Rotate(-0.78539819f, 0.0f, 0.0f);
-    float diagonal = longer * 1.4142135f;
+    KEPT diagonal = longer * 1.4142135f;
     float toScale = 127.0f / diagonal;
     float scaleY = -toScale;
     toTerrain.Scale(1.0f, scaleY, 1.0f);
@@ -316,7 +316,7 @@ void EEMiniMap::FUN_00514536(EEMap *map)
     GETransformation &toWorld = mTileToWorld;
     toWorld = identity;
     toWorld.Rotate(-0.78539819f, 0.0f, 0.0f);
-    float worldScale = (size - 1.0f) / diagonal;
+    float worldScale = (size - 1.0f) / (float)diagonal;
     float worldScaleY = -worldScale;
     toWorld.Scale(1.0f, worldScaleY, 1.0f);
     point = GE2DPoint(0, map->mPlayableHeight);

@@ -160,7 +160,7 @@ S32 EEUCBuilding::FUN_00600e64(S32 x, S32 y)
         direction.SetY(half - fromY);
         direction.SetZ(0.0f);
         direction.Normalize();
-        float angle = UMArcTan2(-direction.GetX(), direction.GetY());
+        KEPT angle = UMArcTan2(-direction.GetX(), direction.GetY());
         if (angle <= kPiQuarter && angle >= -kPiQuarter)
             result = 0;
         else if (angle <= -kPiQuarter && angle >= -kPiThreeQuarters)

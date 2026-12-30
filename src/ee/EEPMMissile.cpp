@@ -79,15 +79,15 @@ void EEPMMissile::FUN_0054e790(EEComplexUnit *unit)
     to.ConvertFrom(direction);
     // the part of the way that it may turn now
     KEPT turn = UMAbs(to.GetX() - from.GetX());
-    float other = UMAbs(to.GetY() - from.GetY());
+    KEPT other = UMAbs(to.GetY() - from.GetY());
     if (other > turn)
-        turn = other;
+        turn = (float)other;
     other = UMAbs(to.GetZ() - from.GetZ());
     if (other > turn)
-        turn = other;
+        turn = (float)other;
     other = UMAbs(to.GetW() - from.GetW());
     if (other > turn)
-        turn = other;
+        turn = (float)other;
     if (turn > mostTurn)
         turn = mostTurn / turn;
     else

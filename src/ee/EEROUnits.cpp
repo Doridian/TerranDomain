@@ -281,7 +281,7 @@ void EEROUnits::FUN_0050a4a1(RenderPlacedBuilding &building)
             building.mTransform.Apply(building.mGraphic->mModels[building.mAnimation]->GetCenterPoint(), center);
             DAT_008d2768.GetCameraInverse().Apply(center, seen);
 
-            float fogStart = seen.GetY() - kFogDepth * kPlacedTintShare;
+            KEPT fogStart = seen.GetY() - kFogDepth * kPlacedTintShare;
             float fogEnd = fogStart + kFogDepth;
 
             DAT_00919794->SetFog(1, screen);
@@ -728,7 +728,7 @@ void EEROUnits::FUN_0050b9a4(RenderLists::UnitMap &units)
             unit->mTransform.Apply(unit->mGraphic->mModels[unit->mAnimation]->GetCenterPoint(), center);
             DAT_008d2768.GetCameraInverse().Apply(center, seen);
 
-            float start = seen.GetY() - kFogDepth * unit->mTintShare;
+            KEPT start = seen.GetY() - kFogDepth * unit->mTintShare;
             float end = start + kFogDepth;
 
             DAT_00919794->SetFog(1, screen);
@@ -1310,12 +1310,13 @@ void EEROUnits::FUN_0050dd81(const GE3DPoint &point, GE2DPoint &result)
     if (w < 0.0f)
         w = -w;
     S32 value = 0;
+    KEPT inverse;
     if (w != 0.0f)
-        w = 1.0f / w;
+        inverse = 1.0f / w;
     else
-        w = 1.0f;
-    result.SetX((DAT_008d2768.GetHalfWidth() * normalized.GetX()) * w
+        inverse = 1.0f;
+    result.SetX((DAT_008d2768.GetHalfWidth() * normalized.GetX()) * inverse
                 + (DAT_008d2768.GetXCenter() - DAT_008d2768.GetViewRectangle().GetLeft()));
     result.SetY((DAT_008d2768.GetYCenter() - DAT_008d2768.GetViewRectangle().GetTop())
-                - normalized.GetY() * DAT_008d2768.GetHalfWidth() * w);
+                - normalized.GetY() * DAT_008d2768.GetHalfWidth() * inverse);
 }

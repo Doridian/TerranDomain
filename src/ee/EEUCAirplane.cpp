@@ -60,7 +60,7 @@ bool EEUCAirplane::FUN_005fa38d(EEComplexUnit *unit)
         location.Apply(GE3DPoint(0.0f, 3.0f, 0.0f), to);
         FUN_0061d72c(unit, to.GetX(), to.GetY(), unit->GetTile()->GetHeight(), true);
         location.Apply(GE3DPoint(0.0f, 7.0f, 0.0f), to);
-        float height = GetField_1d4() * 0.75f;
+        KEPT height = GetField_1d4() * 0.75f;
         if (unit->GetTile()->GetHeight() > height)
             height += unit->GetTile()->GetHeight();
         FUN_0061d72c(unit, to.GetX(), to.GetY(), height, true);
@@ -642,13 +642,13 @@ bool EEUCAirplane::FUN_005fc749(EEComplexUnit *unit)
         if (way.GetZ() > 0.0f)
             way.SetZ(0.0f);
         float half = gravity * 0.5f;
-        float fall = -(way.GetZ() * speed);
+        KEPT fall = -(way.GetZ() * speed);
         KEPT square = fall * fall - (targetAt.GetZ() - start.GetZ()) * half * 4.0f;
         if (square >= 0.0f) {
             float root = (KEPT)sqrt(square);
             half += half;
-            KEPT first = (root - fall) / half;
-            float second = (-fall - root) / half;
+            KEPT first = (root - (float)fall) / half;
+            float second = (-(float)fall - root) / half;
             float time = first > second ? first : second;
             float yaw = UMArcTan2(-way.GetX(), way.GetY());
             forward.SetY(UMCos(UMArcCos(-way.GetZ()) - kUMHalfPi) * time * speed);
@@ -802,7 +802,7 @@ U32 EEUCAirplane::FUN_005fd12f(EEComplexUnit *unit)
     bool isLeft;
     bool isRight;
     bool isBehind;
-    float radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
+    KEPT radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
     float square = radius * radius;
 
     if ((S32)unit->mWaypoints.size() > 0)

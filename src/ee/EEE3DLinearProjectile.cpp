@@ -191,8 +191,9 @@ S32 EEE3DLinearProjectile::Slot4c()
 
     for (S32 i = 0; i < mOrbitalCount; i++)
         mOrbitals[i]->FUN_005f8fcc();
-    mProgress += gPhysicsThread->GetTickTime() * mSpeed;
-    if (mProgress <= 1.0f) {
+    KEPT progress = gPhysicsThread->GetTickTime() * mSpeed + mProgress;
+    mProgress = progress;
+    if (progress <= 1.0f) {
         mPath.GetPointAt(mProgress, location);
         transformation.SetPosition(location);
         SetTransformation(transformation);

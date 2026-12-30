@@ -244,9 +244,10 @@ S32 EEE2DWinterBreath::Slot4c()
     KEPT tick = gPhysicsThread->GetTickTime();
     KEPT speed = tick * mSpeed * 0.001f;
 
-    mTime += tick;
-    if (mTime <= mDuration) {
-        KEPT left = 1.0f - mTime / mSlowDown;
+    KEPT time = tick + mTime;
+    mTime = time;
+    if (time <= mDuration) {
+        KEPT left = 1.0f - time / mSlowDown;
 
         if (left < 0.0f)
             left = 0.0f;

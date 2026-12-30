@@ -220,7 +220,7 @@ void EECCTimeWarp::FUN_004acc75(EECalamity *calamity)
             S32 x = UMFloor(location.GetX());
             bool isOnMap = EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(x, y);
             if (unit->mClass->mTerrain & 1) {
-                float z = isOnMap ? EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(location.GetX(), location.GetY()) : 0.0f;
+                KEPT z = isOnMap ? EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(location.GetX(), location.GetY()) : 0.0f;
                 KEPT above = calamity->mFloatPlaceHolder1;
                 location.SetZ(above + z);
             } else if (unit->mClass->mTerrain & 4) {

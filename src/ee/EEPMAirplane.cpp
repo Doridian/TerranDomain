@@ -47,7 +47,7 @@ void EEPMAirplane::FUN_0054d7ae(EEComplexUnit *unit)
     S32 state = unit->GetState();
     float time = gPhysicsThread->GetUnknown8c();
     GEOrientation angularVelocity;
-    float distance;
+    KEPT distance;
     float left;
     float yawVelocity;
     float yaw;
@@ -199,7 +199,7 @@ void EEPMAirplane::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, cons
     float acceleration = unit->mUpgrade->GetAngularAcceleration();
     float most = unit->mUpgrade->GetMaxAngularVelocity();
     U32 order = unit->mCurrentPhysicsOrder;
-    float current = unit->mAngularVelocity.GetYaw();
+    KEPT current = unit->mAngularVelocity.GetYaw();
 
     if (order == 5) {
         EEPhysicsModel::FUN_005484d9(unit, from, to, left, velocity, yaw, isSideways);
@@ -207,7 +207,7 @@ void EEPMAirplane::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, cons
         if (most > kMostAngularVelocity && unit->GetState() != kStateFaceEnemyUnit)
             most = kMostAngularVelocity;
         unit->GetLocation().Apply(ahead, direction);
-        float currentYaw = UMArcTan2(-direction.GetX(), direction.GetY());
+        KEPT currentYaw = UMArcTan2(-direction.GetX(), direction.GetY());
         if (order == 0) {
             current -= acceleration * time;
             if (current < -most)
@@ -297,7 +297,7 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
     float angularAcceleration = unit->mUpgrade->GetAngularAcceleration();
     float acceleration = unit->FUN_0054a4ca();
     float velocity = unit->GetVelocity();
-    float rollVelocity = unit->mAngularVelocity.GetRoll();
+    KEPT rollVelocity = unit->mAngularVelocity.GetRoll();
     float pitchVelocity = unit->mAngularVelocity.GetPitch();
     float yawVelocity = unit->mAngularVelocity.GetYaw();
     bool isFlying = position.GetZ() > 0.0f;
@@ -319,7 +319,7 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
     RTSTile *tile = oldTile;
     location.Apply(ahead, offset);
     float yaw = UMArcTan2(-offset.GetX(), offset.GetY());
-    float pitch = UMArcCos(-offset.GetZ()) - kUMHalfPi;
+    KEPT pitch = UMArcCos(-offset.GetZ()) - kUMHalfPi;
     float roll = unit->GetUnknown220();
     if (isFlying) {
         pitchVelocity -= angularAcceleration * time;
@@ -453,7 +453,7 @@ void EEPMAirplane::FUN_0054de35(EEComplexUnit *unit)
     GEVector ahead(0.0f, 1.0f, 0.0f);
     GEVector offset;
     float time = gPhysicsThread->GetUnknown8c();
-    float yawVelocity = unit->mAngularVelocity.GetYaw();
+    KEPT yawVelocity = unit->mAngularVelocity.GetYaw();
     float velocity;
     S32 x;
     S32 y;
@@ -475,7 +475,7 @@ void EEPMAirplane::FUN_0054de35(EEComplexUnit *unit)
         }
     }
     location.Apply(ahead, offset);
-    float yaw = UMArcTan2(-offset.GetX(), offset.GetY());
+    KEPT yaw = UMArcTan2(-offset.GetX(), offset.GetY());
     if (yawVelocity < 0.0f) {
         yawVelocity += unit->mUpgrade->GetAngularAcceleration() * time;
         if (yawVelocity > 0.0f)

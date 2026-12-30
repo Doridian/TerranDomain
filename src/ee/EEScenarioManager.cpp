@@ -865,9 +865,18 @@ void EEScenarioManager::FUN_005a1ed2()
     if (EEWorld::DAT_00918300.mUnknownba0)
         step /= speed;
     mElapsed += step;
+#ifdef PORT
+    KEPT sinceTest = mSinceTest + step;
+    mSinceTest = sinceTest;
+#else
     mSinceTest += step;
+#endif
     if (isPlaying) {
+#ifdef PORT
+        if (mUnknown235 && sinceTest >= DAT_008306e0)
+#else
         if (mUnknown235 && mSinceTest >= DAT_008306e0)
+#endif
             FUN_005a4f23();
         if (mSinceTest >= DAT_008306dc) {
             count = mTriggers.size();
@@ -1944,18 +1953,18 @@ void EEScenarioManager::FUN_005a4f23()
 
     KEPT speed = DAT_00918ea8.mValues.mSideScrollSpeed;
     KEPT step = (EEWorld::DAT_00918300.mCamera.GetZoom() + 0.5f) * speed;
-    float x = place.GetX() - mUnknown208;
+    KEPT x = place.GetX() - mUnknown208;
     KEPT xSize = MAGNITUDE(x);
-    float y = place.GetY() - mUnknown20c;
+    KEPT y = place.GetY() - mUnknown20c;
     KEPT ySize = MAGNITUDE(y);
     float stepX = xSize * step / (ySize + xSize);
     KEPT stepY = ySize * step / (ySize + xSize);
-    if (stepX > MAGNITUDE(x))
-        stepX = MAGNITUDE(x);
+    if (stepX > MAGNITUDE((float)x))
+        stepX = MAGNITUDE((float)x);
     if (place.GetX() > mUnknown208)
         stepX = -stepX;
-    if (stepY > MAGNITUDE(y))
-        stepY = MAGNITUDE(y);
+    if (stepY > MAGNITUDE((float)y))
+        stepY = MAGNITUDE((float)y);
     if (place.GetY() > mUnknown20c)
         stepY = -stepY;
     place.SetX(place.GetX() + stepX);

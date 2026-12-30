@@ -128,8 +128,9 @@ S32 EEE3DWaterSplash::Slot4c()
 {
     S32 result = keseOK;
 
-    mAge += gPhysicsThread->GetUnknown8c() * 1000.0f / mEffect->GetField_8c();
-    if (mAge > 1.0f)
+    KEPT age = gPhysicsThread->GetUnknown8c() * 1000.0f / mEffect->GetField_8c() + mAge;
+    mAge = age;
+    if (age > 1.0f)
         result = kEffectIsOver;
     return result;
 }

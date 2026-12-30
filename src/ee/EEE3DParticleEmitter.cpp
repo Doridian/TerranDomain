@@ -208,7 +208,7 @@ S32 EEE3DParticleEmitter::Slot4c()
     GETransformation turned(false);
     GEVector up(0.0f, 0.0f, 1.0f);
     GEVector direction;
-    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
+    KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
     float seconds = tick * 0.001f;
 
     mTime += tick;
@@ -287,7 +287,7 @@ S32 EEE3DParticleEmitter::Slot4c()
             if (mSound != NULL)
                 mSound->Dereference();
         }
-        mUntilNext -= tick;
+        mUntilNext -= (float)tick;
         if (mUntilNext <= 0.0f) {
             U32 count = mEffect->mField_98;
 

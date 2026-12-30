@@ -116,7 +116,7 @@ bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, EEUnit **between, S32 *x,
             U32 animation = target->mComplexUnit->mAnimation;
             const GE3DPoint &top = target->FUN_006178fb()->mModels[animation]->GetBoundingBox(frame).GetTopRightBack();
             KEPT tall = top.GetZ();
-            float height = target->mUpgrade->GetField_e8() * tall;
+            KEPT height = target->mUpgrade->GetField_e8() * tall;
             EEComplexUnit *other = target->mComplexUnit;
             if (!other->mUnknown340)
                 height *= (KEPT)other->mHitPoints / (KEPT)other->mUpgrade->mHitPoints;

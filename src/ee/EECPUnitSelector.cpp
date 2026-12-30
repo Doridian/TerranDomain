@@ -913,7 +913,7 @@ void EECPUnitSelector::FUN_00494f0d(EECPUnitSelectionGroup *group)
 void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
 {
     float rest = 1.0f;
-    float share = 0.0f;
+    KEPT share = 0.0f;
     float enemyShare = 0.0f;
 
     // nobody asks for shares, so it always chooses them itself
@@ -928,13 +928,13 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
                 U16 there = (*enemyTowns.rbegin())->GetArea();
 
                 if (there != (*player->mTowns.rbegin())->GetArea())
-                    share = gPhysicsThread->FUN_005531a8(0.1f, 0.3f);
+                    share = (float)gPhysicsThread->FUN_005531a8(0.1f, 0.3f);
                 if (enemyTowns.size() <= player->mTowns.size()) {
                     U32 enemySize = (*enemyTowns.rbegin())->mUnknown78;
                     U32 ownSize = (*player->mTowns.rbegin())->mUnknown78;
 
                     if ((KEPT)enemySize > (KEPT)ownSize * 1.5f)
-                        share += gPhysicsThread->FUN_005531a8(0.2f, 0.4f);
+                        share = (float)(share + gPhysicsThread->FUN_005531a8(0.2f, 0.4f));
                 }
                 (*enemyTowns.rbegin())->FUN_0041135b((*player->mTowns.rbegin()));
             }
@@ -943,26 +943,26 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
             S32 guns = group->mOwnFile->FUN_0047d0e6(kFamily13);
 
             if (enemyGuns > guns)
-                share += gPhysicsThread->FUN_005531a8(0.05f, 0.2f);
+                share = (float)(share + gPhysicsThread->FUN_005531a8(0.05f, 0.2f));
             if (share <= 0.0f)
-                share = gPhysicsThread->FUN_005531a8(0.2f, 0.35f);
-            share = gPhysicsThread->FUN_005531a8(0.9f, 1.35f) * share;
-            if (share <= 1.0f) {
-                if (share < 0.001f)
-                    share = 0.0f;
+                share = (float)gPhysicsThread->FUN_005531a8(0.2f, 0.35f);
+            KEPT airShare = gPhysicsThread->FUN_005531a8(0.9f, 1.35f) * share;
+            if (airShare <= 1.0f) {
+                if (airShare < 0.001f)
+                    airShare = 0.0f;
             } else {
-                share = 0.95f;
+                airShare = 0.95f;
             }
             if (group->mEnemyFile->GetPower() != 0) {
                 KEPT enemyAir = group->mEnemyFile->GetAirPart();
 
-                if (enemyAir > 0.0f && share > 0.0f) {
-                    share = mPlayer->GetNavalUnitWeight() * (enemyAir - share) + share;
-                    share = LEAST_OF(share, 1.0f);
-                    share = MOST_OF(0.0f, share);
+                if (enemyAir > 0.0f && airShare > 0.0f) {
+                    airShare = mPlayer->GetNavalUnitWeight() * (enemyAir - airShare) + airShare;
+                    airShare = LEAST_OF(airShare, 1.0f);
+                    airShare = MOST_OF(0.0f, airShare);
                 }
             }
-            group->mStrategy->mAirShare = share;
+            group->mStrategy->mAirShare = airShare;
             rest = 1.0f - group->mStrategy->GetAirShare();
         }
         share = 0.0f;
@@ -984,19 +984,19 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
                     ratio = group->mOwnFile->mShipCount + 2.0f;
                 }
 
-                float water = 1.0f - (KEPT)landTiles / tiles;
+                KEPT water = 1.0f - (KEPT)landTiles / tiles;
 
                 if (water > 0.01f) {
-                    share = gPhysicsThread->FUN_005531a8(0.85f, 1.15f) * water;
+                    share = gPhysicsThread->FUN_005531a8(0.85f, 1.15f) * (float)water;
                     if (share > 1.0f)
-                        share = water;
+                        share = (float)water;
                     if (share > 0.01f) {
                         if (ratio > 1.0f)
                             share = share / ratio;
                         else if (ratio > 0.01f)
                             share *= 1.0f - ratio;
                         else
-                            share = gPhysicsThread->GetRandomPart() * share;
+                            share = gPhysicsThread->GetRandomPart() * (float)share;
                     }
                 }
                 if (enemyShare > 0.0f && share > 0.0f) {
@@ -1009,10 +1009,10 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
         if (share > rest)
             share = rest;
         group->mStrategy->mNavalShare = share;
-        rest -= share;
-        if (rest < 0.0001f)
-            rest = 0.0f;
-        group->mStrategy->mLandShare = rest;
+        KEPT left = rest - share;
+        if (left < 0.0001f)
+            left = 0.0f;
+        group->mStrategy->mLandShare = left;
     }
     group->mStrategy->FUN_00473ce2(group->mOwnFile, group->mEnemyFile);
 }

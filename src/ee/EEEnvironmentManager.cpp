@@ -202,11 +202,12 @@ void EEEnvironmentManager::FUN_00524684(float timeOfDay, U32 time)
                 mCloudSpeed = mWantedCloudSpeed;
         }
     } else {
-        mCloudSpeed = gPhysicsThread->FUN_005531a8(kSlowestClouds, kFastestClouds);
-        if (mCloudSpeed != mWantedCloudSpeed) {
-            float step = mWantedCloudSpeed - mCloudSpeed;
+        KEPT speed = gPhysicsThread->FUN_005531a8(kSlowestClouds, kFastestClouds);
+        mCloudSpeed = speed;
+        if (speed != mWantedCloudSpeed) {
+            KEPT step = mWantedCloudSpeed - speed;
 
-            step = (step >= 0.0f ? step : -step) * (1.0 / 15.0);
+            step = (float)((step >= 0.0f ? step : -step) * (1.0 / 15.0));
             mCloudStep = (step > 1e-8f ? step : 1e-8f) < kLargestCloudStep ? (step > 1e-8f ? step : 1e-8f)
                                                                            : kLargestCloudStep;
         }

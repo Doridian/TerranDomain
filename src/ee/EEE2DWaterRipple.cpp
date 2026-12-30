@@ -134,8 +134,9 @@ S32 EEE2DWaterRipple::Slot4c()
 
     KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
 
-    mAge += tick / mEffect->GetField_8c();
-    if (mAge <= 1.0f) {
+    KEPT age = tick / mEffect->GetField_8c() + mAge;
+    mAge = age;
+    if (age <= 1.0f) {
         mTransformation.SetZ(0.0f);
 
         S32 y = UMFloor(mTransformation.GetY());

@@ -34,7 +34,7 @@ void EEPMAirAnimal::FUN_0054d7ae(EEComplexUnit *unit)
     GEVector offset;
     float time = gPhysicsThread->GetUnknown8c();
     GEOrientation angularVelocity;
-    float distance;
+    KEPT distance;
     float left;
     float yawVelocity;
     float yaw;
@@ -125,14 +125,14 @@ void EEPMAirAnimal::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, con
     float acceleration = unit->mUpgrade->GetAngularAcceleration();
     float most = unit->mUpgrade->GetMaxAngularVelocity();
     U32 order = unit->mCurrentPhysicsOrder;
-    float current = unit->mAngularVelocity.GetYaw();
+    KEPT current = unit->mAngularVelocity.GetYaw();
 
     if (order == 5) {
         EEPhysicsModel::FUN_005484d9(unit, from, to, left, velocity, yaw, isSideways);
     } else {
         // round and round
         unit->GetLocation().Apply(ahead, direction);
-        float currentYaw = UMArcTan2(-direction.GetX(), direction.GetY());
+        KEPT currentYaw = UMArcTan2(-direction.GetX(), direction.GetY());
         if (order == 0) {
             current -= acceleration * time;
             if (current < -most)

@@ -162,19 +162,19 @@ bool GEPhysicalModel::Intersects(const GETransformation &location, const GEModel
             location.Apply(model->GetInternalTransform(frame), transform);
 
         KEPT x = 1.0f / (xScale * xScale);
-        float y = 1.0f / (yScale * yScale);
-        float z = 1.0f / (zScale * zScale);
+        KEPT y = 1.0f / (yScale * yScale);
+        KEPT z = 1.0f / (zScale * zScale);
         inverse.SetElement(0, 0, transform.GetElement(0, 0) * x);
         inverse.SetElement(0, 1, transform.GetElement(1, 0) * y);
         inverse.SetElement(0, 2, transform.GetElement(2, 0) * z);
         inverse.SetElement(0, 3, 0.0f);
         inverse.SetElement(1, 0, transform.GetElement(0, 1) * x);
         inverse.SetElement(1, 1, transform.GetElement(1, 1) * y);
-        inverse.SetElement(1, 2, transform.GetElement(2, 1) * z);
+        inverse.SetElement(1, 2, transform.GetElement(2, 1) * (float)z);
         inverse.SetElement(1, 3, 0.0f);
         inverse.SetElement(2, 0, transform.GetElement(0, 2) * x);
-        inverse.SetElement(2, 1, transform.GetElement(1, 2) * y);
-        inverse.SetElement(2, 2, transform.GetElement(2, 2) * z);
+        inverse.SetElement(2, 1, transform.GetElement(1, 2) * (float)y);
+        inverse.SetElement(2, 2, transform.GetElement(2, 2) * (float)z);
         inverse.SetElement(2, 3, 0.0f);
         inverse.SetElement(3, 0, 0.0f);
         inverse.SetElement(3, 1, 0.0f);

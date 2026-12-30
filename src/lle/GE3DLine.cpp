@@ -197,8 +197,9 @@ bool GE3DLine::SolveForY(float y, float &at, GE3DPoint &point) const
 {
     KEPT slope = mDirection.GetY();
     if (slope != 0.0f) {
-        at = (y - mStart.GetY()) / slope;
-        point.SetX(mStart.GetX() + mDirection.GetX() * at);
+        KEPT exact = (y - mStart.GetY()) / slope;
+        at = exact;
+        point.SetX(mStart.GetX() + mDirection.GetX() * exact);
         point.SetY(y);
         point.SetZ(mStart.GetZ() + mDirection.GetZ() * at);
         return true;
@@ -220,8 +221,9 @@ bool GE3DLine::SolveForZ(float z, float &at, GE3DPoint &point) const
 {
     KEPT slope = mDirection.GetZ();
     if (slope != 0.0f) {
-        at = (z - mStart.GetZ()) / slope;
-        point.SetX(mStart.GetX() + mDirection.GetX() * at);
+        KEPT exact = (z - mStart.GetZ()) / slope;
+        at = exact;
+        point.SetX(mStart.GetX() + mDirection.GetX() * exact);
         point.SetY(mStart.GetY() + mDirection.GetY() * at);
         point.SetZ(z);
         return true;

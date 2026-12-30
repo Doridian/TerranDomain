@@ -241,7 +241,7 @@ KEPT EECPASGUProphetCalamityAnalyzerVolcano::FUN_00409ec0(float value, bool isTo
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
     U2DPoint<S32> at;
     EEAIChokePoint *chokePoint = DAT_00917bc8.FUN_0040dd52(mProphet->mUnit);
-    float result = value;
+    KEPT result = value;
 
     isFound = false;
     if (chokePoint != NULL) {
@@ -303,7 +303,7 @@ KEPT EECPASGUProphetCalamityAnalyzerVolcano::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     bool isFound = false;
-    float value = 1.0f;
+    KEPT value = 1.0f;
     KEPT random = gPhysicsThread->FUN_005531a8(0.45f, 0.95f);
 
     value = value * random;
@@ -312,12 +312,12 @@ KEPT EECPASGUProphetCalamityAnalyzerVolcano::Slot14()
     if (value != 0.0f && !isFound && FUN_00409dac() == NULL)
         value = 0.0f;
     mValue = value;
-    return value;
+    return (float)value;
 }
 
 KEPT EECPASGUProphetCalamityAnalyzerVolcano::FUN_0040a3a0(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
         result = value * 0.25f;
@@ -329,7 +329,7 @@ KEPT EECPASGUProphetCalamityAnalyzerVolcano::FUN_0040a3a0(float value)
 KEPT EECPASGUProphetCalamityAnalyzerEarthquake::FUN_0040a3cf(float value)
 {
     std::vector<EECPASTargetUnit *> targets;
-    float result = value;
+    KEPT result = value;
 
     FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenOnlyBuildings(mProphet, this, true));
     if (targets.size() > 0) {
@@ -391,7 +391,7 @@ KEPT EECPASGUProphetCalamityAnalyzerEarthquake::Slot14()
     value = FUN_0040a3cf(value);
     if (mProphet->mGroup->mTargetStats.mWonders > 0)
         value = value * 1.45f;
-    float result = value;
+    KEPT result = value;
     if (FUN_00409dac() == NULL)
         result = 0.0f;
     mValue = result;
@@ -432,7 +432,7 @@ KEPT EECPASGUProphetCalamityAnalyzerFire::Slot14()
 
 KEPT EECPASGUProphetCalamityAnalyzerFire::FUN_0040ac9d(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -477,7 +477,7 @@ KEPT EECPASGUProphetCalamityAnalyzerPlague::Slot14()
 
 KEPT EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b0c0(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
         result = value * 0.02f;
@@ -503,7 +503,7 @@ KEPT EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b115(float value)
 
 KEPT EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -570,7 +570,7 @@ KEPT EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b5f7(float value)
 
 KEPT EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b668(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 most = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -586,7 +586,7 @@ KEPT EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b668(float value)
 KEPT EECPASGUProphetCalamityAnalyzerHurricane::FUN_0040b710(float value)
 {
     std::vector<EECPASTargetUnit *> targets;
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mGroup->mTargetStats.mOnWater > 0) {
         FUN_00409e5f(targets, EECPASGUPCTargetIsUnitSetScreenBase(mProphet, this, true));
@@ -672,22 +672,22 @@ KEPT EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot14()
 
 KEPT EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot24(EEComplexUnit *target)
 {
-    float value = 0.0f;
+    KEPT value = 0.0f;
 
     if (target != NULL) {
         if (mClass->FUN_004a8952(mProphet->GetUnit(), GE3DPoint(target->GetTileX() + 0.5f, target->GetTileY() + 0.5f, 0.0f), target->GetTileX(), target->GetTileY(), true, target) == 0) {
             EEUnitClass *unitClass = target->mClass;
             EECPAttackSubGroupUnit *aim;
 
-            value = AT_MOST(target->mUnknown332, 27) * 0.06f;
+            value = (float)(AT_MOST(target->mUnknown332, 27) * 0.06f);
             if (unitClass->mField_224 == kFamily3)
-                value += 0.18f;
+                value = (float)(value + 0.18f);
             if (unitClass->mClassType == kClassNavalBuilding)
-                value += 0.1f;
+                value = (float)(value + 0.1f);
             if (unitClass->mUnknown61f)
-                value += 0.23f;
+                value = (float)(value + 0.23f);
             if (mProphet->mGroup->mStats.mUnknown34 == unitClass->mField_224)
-                value += 0.33f;
+                value = (float)(value + 0.33f);
             aim = mProphet->mGroup->FUN_0045cf87(target);
             if (aim != NULL) {
                 if (aim == mProphet)
@@ -740,7 +740,7 @@ bool EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot18()
 // the same for each of these, which the linker folds
 KEPT EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00407f7b(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
         result = value * 0.05f;
@@ -749,7 +749,7 @@ KEPT EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00407f7b(float value)
 
 KEPT EECPASGUProphetCalamityAnalyzerFire::FUN_00407f7b(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
         result = value * 0.05f;
@@ -758,7 +758,7 @@ KEPT EECPASGUProphetCalamityAnalyzerFire::FUN_00407f7b(float value)
 
 KEPT EECPASGUProphetCalamityAnalyzerFamine::FUN_00407f7b(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mProphet->mUnit->GetPlayer()->FUN_00556a8c(mProphet->mUnit) != NULL)
         result = value * 0.05f;

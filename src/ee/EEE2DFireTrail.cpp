@@ -112,8 +112,9 @@ S32 EEE2DFireTrail::Slot4c()
     S32 result = keseOK;
     U32 duration = mEffect->mField_8c;
 
-    mAge += tick / duration;
-    if (mAge <= 1.0f) {
+    KEPT age = tick / duration + mAge;
+    mAge = age;
+    if (age <= 1.0f) {
         location.SetX(wind.GetX() + location.GetX());
         location.SetY(location.GetY() + wind.GetY());
         location.SetZ(location.GetZ() + tick * (0.2f * 0.001f) + wind.GetZ());

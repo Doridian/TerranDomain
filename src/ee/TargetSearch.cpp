@@ -102,7 +102,7 @@ bool Class_0062ea64::FUN_006399ca(EEComplexUnit *other)
     if (unitClass->mField_194 > 1)
         mLarge.push_back(other);
 
-    float distance = mUnit->mTileX == mTile.GetX() && mUnit->mTileY == mTile.GetY()
+    KEPT distance = mUnit->mTileX == mTile.GetX() && mUnit->mTileY == mTile.GetY()
                          ? FUN_00633541(mUnit, other, DAT_0082c730, DAT_0082c730)
                          : FUN_00633541(mUnit, other, mPlace.GetX(), mPlace.GetY());
     if (distance > mFurthest)
@@ -120,9 +120,9 @@ bool Class_0062ea64::FUN_006399ca(EEComplexUnit *other)
         return false;
 
     float damage = DAT_00917de0.FUN_004d5f2c(mAmmoType, unitClass, mUnit->GetPlayer()->GetPlayerNumber(), player->GetPlayerNumber());
-    if (mCanStay && mRow == kTargetingShort && distance >= mReachSquared)
+    if (mCanStay && mRow == kTargetingShort && (float)distance >= mReachSquared)
         return false;
-    if (distance < mMinRangeSquared || damage <= 0.0f)
+    if ((float)distance < mMinRangeSquared || damage <= 0.0f)
         return false;
     if (!mUnit->mClass->mShootsHigh && !mUnit->mUpgrade->mField_219 && FUN_00637f5a(mUnit, other, &between, &x, &y))
         return false;

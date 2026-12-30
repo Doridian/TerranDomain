@@ -153,9 +153,10 @@ S32 EEE2DVortex::Slot4c()
     U32 duration = mEffect->mField_8c;
 
     mAge += gPhysicsThread->GetTickTime() / duration;
-    mBlink += gPhysicsThread->GetTickTime() * mEffect->GetField_ac();
-    if (mBlink > 1.0f)
-        mBlink -= 1.0f;
+    KEPT blink = gPhysicsThread->GetTickTime() * mEffect->GetField_ac() + mBlink;
+    mBlink = blink;
+    if (blink > 1.0f)
+        mBlink = blink - 1.0f;
     if (mAge <= 1.0f) {
         if (mUnit != NULL && mUnit->GetComplexUnit() != NULL) {
             GE3DPoint location(mUnit->GetComplexUnit()->mModel.GetLocation());

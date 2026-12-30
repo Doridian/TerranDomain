@@ -289,10 +289,11 @@ void EEContagionHelper::FUN_004af208(float milliseconds)
 {
     U32 interval = mFunctor->Slot18();
 
-    mTimeSinceLastSpread += milliseconds;
-    bool isDue = interval == 0 || mTimeSinceLastSpread > interval;
+    KEPT time = mTimeSinceLastSpread + milliseconds;
+    mTimeSinceLastSpread = time;
+    bool isDue = interval == 0 || time > interval;
     if (isDue) {
-        mTimeSinceLastSpread = mTimeSinceLastSpread - interval;
+        mTimeSinceLastSpread = time - interval;
         if (!mFunctor->Slot1c())
             FUN_004aef93(mTimeSinceSpread);
         else

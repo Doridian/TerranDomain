@@ -42,7 +42,7 @@ void EEPMHelicopter::FUN_0054d7ae(EEComplexUnit *unit)
     GEVector offset;
     float time = gPhysicsThread->GetUnknown8c();
     float altitude = unit->GetCruiseAltitude();
-    float distance;
+    KEPT distance;
     float newPitch;
     GEOrientation angularVelocity;
     float left;
@@ -57,7 +57,7 @@ void EEPMHelicopter::FUN_0054d7ae(EEComplexUnit *unit)
         waypoint.SetZ(altitude);
         distance = position.DistanceTo(waypoint);
         if (distance >= 0.05f) {
-            newPitch = UMArcCos(-((waypoint.GetZ() - position.GetZ()) / distance)) - kUMHalfPi;
+            newPitch = UMArcCos(-((waypoint.GetZ() - position.GetZ()) / (float)distance)) - kUMHalfPi;
         } else {
             distance = 0.0f;
             position = waypoint;
@@ -309,7 +309,7 @@ void EEPMHelicopter::FUN_0054ddff(EEComplexUnit *unit)
     GEVector offset;
     float time = gPhysicsThread->GetUnknown8c();
     float most = unit->mUpgrade->GetMaxAngularVelocity();
-    float angularAcceleration = unit->mUpgrade->GetAngularAcceleration();
+    KEPT angularAcceleration = unit->mUpgrade->GetAngularAcceleration();
     float acceleration = unit->FUN_0054a4ca();
     float velocity = unit->GetVelocity();
     float yawVelocity = unit->mAngularVelocity.GetYaw();

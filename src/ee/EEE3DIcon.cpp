@@ -232,14 +232,15 @@ S32 EEE3DIcon::FUN_004f97bc(U32 minor, U32 major, FSFile *file)
 S32 EEE3DIcon::Slot4c()
 {
     S32 result = keseOK;
-    float time = mTime;
+    KEPT time = mTime;
     U32 frame = mFrame;
     EEGraphicEffect *effect = mEffect;
     KEPT speed = effect->GetField_c4();
     U32 duration = effect->mField_8c;
 
-    mAge += gPhysicsThread->GetTickTime();
-    if (mAge >= duration && duration != 0)
+    KEPT age = gPhysicsThread->GetTickTime() + mAge;
+    mAge = age;
+    if (age >= duration && duration != 0)
         result = kEffectIsOver;
     if (mIsShrinking) {
         if (effect->mField_7c > mSize)
@@ -260,7 +261,7 @@ S32 EEE3DIcon::Slot4c()
     if (time >= mFrameTime) {
         U32 frames = URound(time / mFrameTime);
 
-        time -= frames * mFrameTime;
+        time = (float)time - frames * mFrameTime;
         frame = (frames + mFrame) % mFrameCount;
     }
     mTime = time;

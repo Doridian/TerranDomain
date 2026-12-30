@@ -139,7 +139,7 @@ U2DPoint<T> U2DRectangle<T>::FUN_005f82b4(const U2DPoint<T> &point) const
     U2DPoint<T> corner = GetTopLeft();
     U2DPoint<T> closest = corner;
     float least = point.FUN_0041210d(corner);
-    float distance;
+    KEPT distance;
 
     corner = GetBottomLeft();
     distance = point.FUN_0041210d(corner);
@@ -182,7 +182,7 @@ U2DPoint<T> U2DRectangle<T>::FUN_005dfdd8(const U2DPoint<T> &point, U2DPoint<T> 
 {
     U2DPoint<T> corner = GetTopLeft();
     U2DPoint<T> closest = corner;
-    float distance = point.FUN_0041210d(corner);
+    KEPT distance = point.FUN_0041210d(corner);
     float least = distance;
 
     left = GetBottomLeft();

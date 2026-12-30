@@ -250,7 +250,7 @@ S32 EEE3DSnow::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
             mTransformation.GetPosition(location);
             result = location.Save(*file);
             if (result == keseOK) {
-                result = file->Write(GetRadius());
+                result = file->Write(float(GetRadius()));
                 if (result == keseOK)
                     result = file->Write((U32)mFlakes.size());
             }
@@ -264,8 +264,9 @@ S32 EEE3DSnow::Slot4c()
     S32 result = keseOK;
 
     FUN_004f082e();
-    mAge += gPhysicsThread->GetTickTime();
-    if (mAge >= mDuration && mFlakes.size() == 0 && !mStays)
+    KEPT age = gPhysicsThread->GetTickTime() + mAge;
+    mAge = age;
+    if (age >= mDuration && mFlakes.size() == 0 && !mStays)
         result = kEffectIsOver;
     mIsLoaded = false;
     return result;

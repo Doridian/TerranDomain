@@ -36,8 +36,14 @@ EEE3DEarthquake::EEE3DEarthquake(const GE3DPoint &from, const GE3DPoint &to, EEG
     mGraphic = NULL;
     mOpen = 0.0f;
 
+#ifdef PORT
+    KEPT length = direction.GetMagnitude();
+    mLength = length;
+    mSpeed = length / (U32)mEffect->GetField_8c();
+#else
     mLength = direction.GetMagnitude();
     mSpeed = mLength / (U32)mEffect->GetField_8c();
+#endif
     mRowCount = (U32)URoundUp(mLength);
     mCloses = false;
     mOpens = true;
@@ -342,18 +348,21 @@ S32 EEE3DEarthquake::Slot4c()
     S32 result = keseOK;
 
     if (mOpens) {
-        mOpen += gPhysicsThread->GetTickTime() * mSpeed;
-        if (mOpen > mLength) {
+        KEPT open = gPhysicsThread->GetTickTime() * mSpeed + mOpen;
+        mOpen = open;
+        if (open > mLength) {
             mOpens = false;
             mTimeLeft = 15000.0f;
         }
     } else if (mCloses) {
-        mOpen -= gPhysicsThread->GetTickTime() * mSpeed;
-        if (mOpen < 0.0f)
+        KEPT open = mOpen - gPhysicsThread->GetTickTime() * mSpeed;
+        mOpen = open;
+        if (open < 0.0f)
             result = kEffectIsOver;
     } else {
-        mTimeLeft -= gPhysicsThread->GetTickTime();
-        if (mTimeLeft < 0.0f)
+        KEPT left = mTimeLeft - gPhysicsThread->GetTickTime();
+        mTimeLeft = left;
+        if (left < 0.0f)
             mCloses = true;
     }
     return result;

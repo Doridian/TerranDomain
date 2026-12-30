@@ -276,7 +276,7 @@ S32 EEE3DRain::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
                 mTransformation.GetPosition(location);
                 result = location.Save(*file);
                 if (result == keseOK) {
-                    result = file->Write(GetRadius());
+                    result = file->Write(float(GetRadius()));
                     if (result == keseOK)
                         result = file->Write((U32)mDrops.size());
                 }
@@ -292,8 +292,9 @@ S32 EEE3DRain::Slot4c()
 
     FUN_004ee541();
     FUN_004ee24b();
-    mAge += gPhysicsThread->GetTickTime();
-    if (mAge >= mDuration && !mStays)
+    KEPT age = gPhysicsThread->GetTickTime() + mAge;
+    mAge = age;
+    if (age >= mDuration && !mStays)
         result = kEffectIsOver;
     mIsLoaded = false;
     return result;

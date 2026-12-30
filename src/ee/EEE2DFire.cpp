@@ -54,10 +54,11 @@ S32 EEE2DFire::FUN_004f8512(List *lists)
         KEPT left = (KEPT)unit->mHitPoints / unit->mUpgrade->mHitPoints;
 
         if (left <= most && unit->mHitPoints > 0) {
-            float share = 1.0f - left / most;
+            KEPT share = 1.0f - left / most;
 
-            mLastShown = URound(mPictures.size() * share) < (S32)mPictures.size() - 1 ? URound(mPictures.size() * share)
-                                                                                       : (S32)mPictures.size() - 1;
+            mLastShown = URound(mPictures.size() * share) < (S32)mPictures.size() - 1
+                             ? URound(mPictures.size() * (float)share)
+                             : (S32)mPictures.size() - 1;
 
         texture = mEffect->GetTexture(DAT_00918ea8.mValues.mScreenID);
 

@@ -86,7 +86,7 @@ bool EECPAttackGroup::FUN_00453cf1(EEComplexUnit *from, EEComplexUnit *unit)
         if (mSubGroups[i]->mKind == kind) {
             mSubGroups[i]->FUN_0045a524(tile, true, false);
 
-            float distance = unit->FUN_004446ae(tile.GetX(), tile.GetY());
+            KEPT distance = unit->FUN_004446ae(tile.GetX(), tile.GetY());
 
             if (distance < kNearGroup)
                 reached.insert(std::pair<const float, EECPAttackSubGroup *>(distance, mSubGroups[i]));

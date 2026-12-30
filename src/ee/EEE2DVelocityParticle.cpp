@@ -55,9 +55,10 @@ S32 EEE2DVelocityParticle::Slot4c()
     KEPT theDuration = (U32)mEffect->mField_8c;
     KEPT duration = theDuration;
 
-    mAge += tick / duration;
-    if (mAge <= 1.0f) {
-        KEPT left = 1.0f - mAge * duration / mEffect->mField_90;
+    KEPT age = tick / duration + mAge;
+    mAge = age;
+    if (age <= 1.0f) {
+        KEPT left = 1.0f - age * duration / mEffect->mField_90;
 
         if (left < 0.0f)
             left = 0.0f;

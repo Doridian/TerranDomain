@@ -121,7 +121,7 @@ void EECPASGAirTransport::FUN_0045a1b0()
 
 KEPT EECPASGAirTransport::FUN_0045abc1(EECPAttackSubGroup *other)
 {
-    float share = 0.0f;
+    KEPT share = 0.0f;
     S32 count = 0;
     S32 passengers = 0;
     S32 all = 0;
@@ -496,7 +496,7 @@ void EECPASGSeaTransport::FUN_0045a1b0()
 
 KEPT EECPASGSeaTransport::FUN_0045abc1(EECPAttackSubGroup *other)
 {
-    float share = 0.0f;
+    KEPT share = 0.0f;
     S32 count = 0;
     S32 passengers = 0;
     S32 all = 0;

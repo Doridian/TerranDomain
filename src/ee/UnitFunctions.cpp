@@ -113,7 +113,7 @@ KEPT FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other)
     if (angle > PI)
         angle = 2.0f * PI - angle;
     if (angle > PI / 2.0f) {
-        float other = PI;
+        KEPT other = PI;
         other -= angle;
         angle = other;
     }
@@ -214,7 +214,7 @@ void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, floa
     GE3DPoint onScreen(0.0f, 0.0f, 0.0f);
     float limit = DAT_00919470.GetYClippingPlane();
     float loud = 1.0f;
-    float loudAbove = 1.0f;
+    KEPT loudAbove = 1.0f;
     float side = 0.0f;
     float depth;
     S32 tileY = UMFloor(location.GetY());

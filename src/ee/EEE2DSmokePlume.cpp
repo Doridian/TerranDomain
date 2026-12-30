@@ -130,9 +130,16 @@ S32 EEE2DSmokePlume::Slot4c()
     KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
     KEPT push = tick * 0.25f;
 
+#ifdef PORT
+    KEPT age = tick / (U32)mEffect->mField_8c + mAge;
+    mAge = age;
+    if (age <= 1.0f) {
+        mPoint.SetX(mPoint.GetX() + wind.GetX() * age * push);
+#else
     mAge += tick / (U32)mEffect->mField_8c;
     if (mAge <= 1.0f) {
         mPoint.SetX(mPoint.GetX() + wind.GetX() * mAge * push);
+#endif
         mPoint.SetY(mPoint.GetY() + wind.GetY() * mAge * push);
         mPoint.SetZ(mPoint.GetZ() + (wind.GetZ() * mAge * push + (1.0f - mAge) * mEffect->GetField_b4() * tick));
     } else {

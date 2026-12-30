@@ -151,7 +151,7 @@ S32 EEE2DPlasmaPulse::Slot4c()
 {
     S32 result = keseOK;
     GE3DPoint location;
-    float time = mTime;
+    KEPT time = mTime;
     U32 frameTime = mGraphic->mField_84[0];
     U32 frameCount = mGraphic->mFrameCounts[0];
     U32 frame = mFrame;
@@ -175,7 +175,7 @@ S32 EEE2DPlasmaPulse::Slot4c()
         time += gPhysicsThread->GetTickTime();
         if (time >= frameTime) {
             newFrame = URound(time / frameTime);
-            time -= newFrame * frameTime;
+            time = (float)time - newFrame * frameTime;
             newFrame = (newFrame + frame) % frameCount;
         }
         mFrame = newFrame;

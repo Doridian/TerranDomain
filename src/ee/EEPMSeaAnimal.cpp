@@ -38,7 +38,7 @@ void EEPMSeaAnimal::FUN_0054d7ae(EEComplexUnit *unit)
     GEVector offset;
     const GEOrientation &way = unit->GetUnknown188();
     float time = gPhysicsThread->GetUnknown8c();
-    float distance;
+    KEPT distance;
     float left;
     float yawVelocity;
     float yaw;
@@ -90,7 +90,7 @@ void EEPMSeaAnimal::FUN_0054d7ae(EEComplexUnit *unit)
 
 KEPT EEPMSeaAnimal::FUN_0054858e(EEComplexUnit *unit, float distance, float angle)
 {
-    float velocity = unit->GetVelocity();
+    KEPT velocity = unit->GetVelocity();
     float most = unit->FUN_0046123f();
     float acceleration = unit->FUN_0054a4ca();
     float time = gPhysicsThread->GetUnknown8c();
@@ -136,14 +136,14 @@ void EEPMSeaAnimal::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, con
     float acceleration = unit->mUpgrade->GetAngularAcceleration();
     float most = unit->mUpgrade->GetMaxAngularVelocity();
     U32 order = unit->mCurrentPhysicsOrder;
-    float current = unit->mAngularVelocity.GetYaw();
+    KEPT current = unit->mAngularVelocity.GetYaw();
 
     if (order == 5) {
         EEPhysicsModel::FUN_005484d9(unit, from, to, left, velocity, yaw, isSideways);
     } else {
         // round and round
         unit->GetLocation().Apply(ahead, direction);
-        float currentYaw = UMArcTan2(-direction.GetX(), direction.GetY());
+        KEPT currentYaw = UMArcTan2(-direction.GetX(), direction.GetY());
         if (order == 0) {
             current -= acceleration * time;
             if (current < -most)
@@ -220,7 +220,7 @@ S32 EEPMSeaAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
         }
     }
     float steps = unit->FUN_0054a521() * gPhysicsThread->GetUnknown88() * velocity;
-    float stop = (time * time) * ((steps + 1.0f) * steps * 0.5f) * acceleration;
+    KEPT stop = (time * time) * ((steps + 1.0f) * steps * 0.5f) * acceleration;
     if (stop < 0.0001f)
         stop = 0.0f;
     if (distance > 0.5f)
@@ -244,7 +244,7 @@ S32 EEPMSeaAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
         unit->FUN_005ec655(left);
     else
         left = distance;
-    if (left <= stop)
+    if (left <= (float)stop)
         result = kPhysicsSlower;
     if (slowing < 1.0f) {
         KEPT slope = EEWorld::DAT_00918300.GetMap()->FUN_0051216a(unit->GetLocation()) * (6.0f / kPi);

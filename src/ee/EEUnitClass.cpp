@@ -976,7 +976,7 @@ KEPT EEUnitClass::FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target)
         || targetType == kClassLandMilitaryHero || targetType == kClassLandTransport || targetType == kClassFortress
         || targetType == kClassMiningBuilding || targetType == kClassGate;
     if (isOnLand && isTargetOnLand && target != NULL) {
-        float height = isDirect ? unit->mModel.GetLocation().GetZ() : unit->mCruiseAltitude;
+        KEPT height = isDirect ? unit->mModel.GetLocation().GetZ() : unit->mCruiseAltitude;
         height -= target->mModel.GetLocation().GetZ();
         if (height >= DAT_00917bb0.GetField_0(53) * kHeightUnit)
             return unit->GetPlayer()->GetUnknowna3c() + DAT_00917bb0.GetField_0(55);
@@ -1714,7 +1714,7 @@ void EEUnitClass::FUN_0062028b(EEComplexUnit *unit, EEUnit *target, const GE3DPo
         way.SetY(location.GetY() - transformation.GetY());
         way.SetZ(0.0f);
         way.Normalize();
-        float yaw = UMArcTan2(-way.GetX(), way.GetY());
+        KEPT yaw = (float)UMArcTan2(-way.GetX(), way.GetY());
         transformation.Apply(ahead, facing);
         yaw -= UMArcTan2(-facing.GetX(), facing.GetY());
         if (yaw < -kPi)
@@ -3228,7 +3228,7 @@ void EEUnitClass::FUN_0062428c(EEComplexUnit *unit)
         way.SetZ(0.0f);
         way.Normalize();
         float wanted = UMArcTan2(-way.GetX(), way.GetY());
-        float angle = unit->mUnknown204[i];
+        KEPT angle = unit->mUnknown204[i];
         Turret_004d3cca *turret = At(graphic->mTurrets, i);        // not used
         turn.SetOrientationYPR(angle, 0.0f, 0.0f);
         turn.Apply(ahead, turned);
@@ -3236,7 +3236,7 @@ void EEUnitClass::FUN_0062428c(EEComplexUnit *unit)
         transformation.Apply(mounted, facing);
         facing.SetZ(0.0f);
         facing.Normalize();
-        float difference = wanted - UMArcTan2(-facing.GetX(), facing.GetY());
+        KEPT difference = wanted - UMArcTan2(-facing.GetX(), facing.GetY());
         if (difference < -kPi)
             difference += kTwoPi;
         else if (difference > kPi)

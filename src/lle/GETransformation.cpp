@@ -370,7 +370,7 @@ void GETransformation::SetOrientationPYR(float yaw, float pitch, float roll)
     float minusSinPitch = -sinPitch;
     float cosRoll = UMCos(roll);
     KEPT sinRoll = UMSin(roll);
-    float minusSinRoll = -sinRoll;
+    KEPT minusSinRoll = -sinRoll;
     KEPT first = cosPitch * sinYaw;
     float second = sinPitch * sinYaw;
 
@@ -382,7 +382,7 @@ void GETransformation::SetOrientationPYR(float yaw, float pitch, float roll)
     mElements[1][2] = first * minusSinRoll + cosRoll * minusSinPitch;
     mElements[2][0] = second * cosRoll + sinRoll * cosPitch;
     mElements[2][1] = sinPitch * cosYaw;
-    mElements[2][2] = second * minusSinRoll + cosRoll * cosPitch;
+    mElements[2][2] = second * (float)minusSinRoll + cosRoll * cosPitch;
 }
 
 void GETransformation::SetOrientationRPY(float yaw, float pitch, float roll)

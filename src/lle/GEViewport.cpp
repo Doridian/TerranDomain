@@ -37,7 +37,8 @@ GEViewport::GEViewport(const GERectangle &rectangle, const GERectangle &orthogra
     mFrontClippingDistance = frontClippingDistance;
     mRearClippingDistance = rearClippingDistance;
     mFieldOfView = fieldOfView;
-    mFieldOfViewMultiplier = UMTan(fieldOfView * 0.5f);
+    KEPT multiplier = UMTan(fieldOfView * 0.5f);
+    mFieldOfViewMultiplier = multiplier;
     mHalfWidth = (rectangle.GetRight() - rectangle.GetLeft()) * 0.5f;
     mHalfHeight = (rectangle.GetBottom() - rectangle.GetTop()) * 0.5f;
     mXCenter = (rectangle.GetLeft() + rectangle.GetRight()) * 0.5f;
@@ -47,7 +48,7 @@ GEViewport::GEViewport(const GERectangle &rectangle, const GERectangle &orthogra
         mAspectRatio = (rectangle.GetRight() - rectangle.GetLeft()) / (rectangle.GetBottom() - rectangle.GetTop());
     else
         mAspectRatio = 1.0f;
-    mAspectRatioMultiplier = mAspectRatio / mFieldOfViewMultiplier;
+    mAspectRatioMultiplier = mAspectRatio / multiplier;
     mNearestDepth = 0.0f;
     mFarthestDepth = 1.0f;
     ComputeOrthographicMatrix();
@@ -144,13 +145,15 @@ void GEViewport::ComputePerspectiveMatrix()
     if (mRearClippingDistance == 0.0f)
         return;
 
-    mPerspectiveScale = 1.0f / UMTan(mFieldOfView * 0.5f);
-    float depth = mRearClippingDistance - mFrontClippingDistance;
-    mPerspectiveDepthScale = mRearClippingDistance / depth;
-    mPerspectiveDepthOffset = -(mPerspectiveDepthScale * mFrontClippingDistance);
+    KEPT perspectiveScale = 1.0f / UMTan(mFieldOfView * 0.5f);
+    mPerspectiveScale = perspectiveScale;
+    KEPT depth = mRearClippingDistance - mFrontClippingDistance;
+    KEPT depthScale = mRearClippingDistance / depth;
+    mPerspectiveDepthScale = depthScale;
+    mPerspectiveDepthOffset = -(depthScale * mFrontClippingDistance);
 
-    KEPT width = 1.0f / mPerspectiveScale;
-    float relativeDepth = depth / mRearClippingDistance;
+    KEPT width = 1.0f / perspectiveScale;
+    KEPT relativeDepth = (float)depth / mRearClippingDistance;
     mPerspectiveDenormalization.SetElement(0, 0, mCamera.GetElement(0, 0) * width);
     mPerspectiveDenormalization.SetElement(0, 1, mCamera.GetElement(0, 2) * width);
     mPerspectiveDenormalization.SetElement(0, 2, mCamera.GetElement(0, 1) * relativeDepth);
@@ -237,7 +240,7 @@ void GEViewport::GetFrustrumWorldPoints(const GERectangle &rectangle, std::vecto
     GE3DPoint world;
     GE3DPoint point;
     GERectangle area(rectangle);
-    float scale = 1.0f / mHalfWidth;
+    KEPT scale = 1.0f / mHalfWidth;
 
     if (area.GetRight() - area.GetLeft() <= 2.0f)
         area.SetRight(area.GetLeft() + 2.0f);
@@ -252,24 +255,24 @@ void GEViewport::GetFrustrumWorldPoints(const GERectangle &rectangle, std::vecto
         point.SetZ(1.0f);
         DenormalizePerspectivePoint(point, mRearClippingDistance, world);
         points.push_back(world);
-        point.SetX((area.GetRight() - mXCenter) * scale);
-        point.SetY(-(area.GetTop() - mYCenter) * scale);
+        point.SetX((area.GetRight() - mXCenter) * (float)scale);
+        point.SetY(-(area.GetTop() - mYCenter) * (float)scale);
         point.SetZ(0.0f);
         DenormalizePerspectivePoint(point, mFrontClippingDistance, world);
         points.push_back(world);
         point.SetZ(1.0f);
         DenormalizePerspectivePoint(point, mRearClippingDistance, world);
         points.push_back(world);
-        point.SetX((area.GetLeft() - mXCenter) * scale);
-        point.SetY(-(area.GetBottom() - mYCenter) * scale);
+        point.SetX((area.GetLeft() - mXCenter) * (float)scale);
+        point.SetY(-(area.GetBottom() - mYCenter) * (float)scale);
         point.SetZ(0.0f);
         DenormalizePerspectivePoint(point, mFrontClippingDistance, world);
         points.push_back(world);
         point.SetZ(1.0f);
         DenormalizePerspectivePoint(point, mRearClippingDistance, world);
         points.push_back(world);
-        point.SetX((area.GetRight() - mXCenter) * scale);
-        point.SetY(-(area.GetBottom() - mYCenter) * scale);
+        point.SetX((area.GetRight() - mXCenter) * (float)scale);
+        point.SetY(-(area.GetBottom() - mYCenter) * (float)scale);
         point.SetZ(0.0f);
         DenormalizePerspectivePoint(point, mFrontClippingDistance, world);
         points.push_back(world);
@@ -282,16 +285,16 @@ void GEViewport::GetFrustrumWorldPoints(const GERectangle &rectangle, std::vecto
         point.SetZ(1.0f);
         DenormalizeOrthographicPoint(point, world);
         points.push_back(world);
-        point.SetX((area.GetRight() - mXCenter) * scale);
-        point.SetY(-(area.GetTop() - mYCenter) * scale);
+        point.SetX((area.GetRight() - mXCenter) * (float)scale);
+        point.SetY(-(area.GetTop() - mYCenter) * (float)scale);
         point.SetZ(0.0f);
         DenormalizeOrthographicPoint(point, world);
         points.push_back(world);
         point.SetZ(1.0f);
         DenormalizeOrthographicPoint(point, world);
         points.push_back(world);
-        point.SetX((area.GetLeft() - mXCenter) * scale);
-        point.SetY(-(area.GetBottom() - mYCenter) * scale);
+        point.SetX((area.GetLeft() - mXCenter) * (float)scale);
+        point.SetY(-(area.GetBottom() - mYCenter) * (float)scale);
         point.SetZ(0.0f);
         DenormalizeOrthographicPoint(point, world);
         points.push_back(world);
@@ -313,8 +316,9 @@ void GEViewport::SetFieldOfView(float fieldOfView)
 {
     if (fieldOfView != mFieldOfView) {
         mFieldOfView = fieldOfView;
-        mFieldOfViewMultiplier = UMTan(fieldOfView * 0.5f);
-        mAspectRatioMultiplier = mAspectRatio / mFieldOfViewMultiplier;
+        KEPT multiplier = UMTan(fieldOfView * 0.5f);
+        mFieldOfViewMultiplier = multiplier;
+        mAspectRatioMultiplier = mAspectRatio / multiplier;
         ComputePerspectiveMatrix();
         ComputePlanes();
     }

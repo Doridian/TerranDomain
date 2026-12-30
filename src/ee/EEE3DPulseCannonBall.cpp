@@ -215,8 +215,9 @@ S32 EEE3DPulseCannonBall::Slot4c()
     GE3DPoint location;
     S32 result = keseOK;
 
-    mProgress += gPhysicsThread->GetTickTime() * mSpeed;
-    if (mProgress <= 1.0f) {
+    KEPT progress = gPhysicsThread->GetTickTime() * mSpeed + mProgress;
+    mProgress = progress;
+    if (progress <= 1.0f) {
         mPath.GetPointAt(mProgress, location);
         transformation.SetPosition(location);
         SetTransformation(transformation);
@@ -240,17 +241,17 @@ S32 EEE3DPulseCannonBall::Slot4c()
             mSize = 1.25f;
             mOtherSize = 0.1f;
         }
-    } else if (mProgress < 1.5f) {
-        if (mProgress > 1.4f) {
+    } else if (progress < 1.5f) {
+        if (progress > 1.4f) {
             mSize = 32.0f;
             mOtherSize = 0.1f;
-        } else if (mProgress > 1.3f) {
+        } else if (progress > 1.3f) {
             mSize = 16.0f;
             mOtherSize = 0.5f;
-        } else if (mProgress > 1.2f) {
+        } else if (progress > 1.2f) {
             mSize = 8.0f;
             mOtherSize = 1.0f;
-        } else if (mProgress > 1.1f) {
+        } else if (progress > 1.1f) {
             mSize = 4.0f;
             mOtherSize = 1.5f;
         } else {

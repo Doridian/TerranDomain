@@ -38,7 +38,7 @@ void EEPMLand::FUN_0054d7ae(EEComplexUnit *unit)
     float time = gPhysicsThread->GetUnknown8c();
     float pitch = 0.0f;
     float roll = 0.0f;
-    float distance;
+    KEPT distance;
     float left;
     float yawVelocity;
     float yaw;

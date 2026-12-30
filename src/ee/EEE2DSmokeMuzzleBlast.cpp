@@ -209,11 +209,12 @@ S32 EEE2DSmokeMuzzleBlast::Slot4c()
     GE3DPoint location;
     KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
     KEPT speed = mEffect->GetField_ac() * gPhysicsThread->GetUnknown8c();
-    mTime += tick;
+    KEPT time = tick + mTime;
+    mTime = time;
     U32 duration = mEffect->mField_8c;
 
-    if (mTime <= duration) {
-        KEPT left = 1.0f - mTime / mEffect->GetField_b0();
+    if (time <= duration) {
+        KEPT left = 1.0f - time / mEffect->GetField_b0();
 
         if (left < 0.0f)
             left = 0.0f;

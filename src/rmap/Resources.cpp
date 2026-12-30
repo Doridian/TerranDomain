@@ -586,10 +586,10 @@ void FUN_10015a2c(RandomMap &map)
         if (isOuterNext) {
             next = outer.size();
             for (i = 0; i < outer.size(); i++) {
-                float distance
+                KEPT distance
                     = map.areas[gNeutralOrder.back()].position.DistanceToSquared(map.areas[outer[i]].position);
                 if (distance > farthest) {
-                    farthest = distance - map.random.Generate() * distance * 0.5f;
+                    farthest = (float)distance - map.random.Generate() * (float)distance * 0.5f;
                     next = i;
                 }
             }
@@ -601,10 +601,10 @@ void FUN_10015a2c(RandomMap &map)
         } else {
             next = inner.size();
             for (i = 0; i < inner.size(); i++) {
-                float distance
+                KEPT distance
                     = map.areas[gNeutralOrder.back()].position.DistanceToSquared(map.areas[inner[i]].position);
                 if (distance > farthest) {
-                    farthest = distance - map.random.Generate() * distance * 0.5f;
+                    farthest = (float)distance - map.random.Generate() * (float)distance * 0.5f;
                     next = i;
                 }
             }

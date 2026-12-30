@@ -574,7 +574,7 @@ void EERenderObject::FUN_0050130d()
         if (next > kTimesOfDay - 1)
             next = kTimesOfDay - 1;
 
-        float rest = 1.0f - fraction;
+        KEPT rest = 1.0f - fraction;
         GEColor sun(DAT_008d2ba8[next].GetRed() * fraction + DAT_008d2ba8[index].GetRed() * rest,
                     DAT_008d2ba8[next].GetGreen() * fraction + DAT_008d2ba8[index].GetGreen() * rest,
                     DAT_008d2ba8[next].GetBlue() * fraction + DAT_008d2ba8[index].GetBlue() * rest);
@@ -583,13 +583,14 @@ void EERenderObject::FUN_0050130d()
         DAT_00912540.mTerrainAmbientColor = DAT_008d2b98;
         DAT_00912540.mSunColor = sun;
         DAT_00912540.mAmbientColor = DAT_008d2b98;
-        DAT_00912540.mTerrainSunIntensity = fraction * DAT_008d2b4c[next] + rest * DAT_008d2b4c[index];
+        DAT_00912540.mTerrainSunIntensity = fraction * DAT_008d2b4c[next] + (float)rest * DAT_008d2b4c[index];
         DAT_00912540.mSunIntensity = DAT_00912540.mTerrainSunIntensity;
-        DAT_00912540.mTerrainAmbientIntensity = fraction * DAT_008d2b08[next] + rest * DAT_008d2b08[index];
-        DAT_00912540.mAmbientIntensity = fraction * DAT_008d2ac4[next] + rest * DAT_008d2ac4[index];
-        color.SetRed(DAT_008d2b98.GetRed() * DAT_00912540.mAmbientIntensity);
-        color.SetGreen(DAT_008d2b98.GetGreen() * DAT_00912540.mAmbientIntensity);
-        color.SetBlue(DAT_008d2b98.GetBlue() * DAT_00912540.mAmbientIntensity);
+        DAT_00912540.mTerrainAmbientIntensity = fraction * DAT_008d2b08[next] + (float)rest * DAT_008d2b08[index];
+        KEPT ambientIntensity = fraction * DAT_008d2ac4[next] + (float)rest * DAT_008d2ac4[index];
+        DAT_00912540.mAmbientIntensity = ambientIntensity;
+        color.SetRed(DAT_008d2b98.GetRed() * ambientIntensity);
+        color.SetGreen(DAT_008d2b98.GetGreen() * ambientIntensity);
+        color.SetBlue(DAT_008d2b98.GetBlue() * ambientIntensity);
 
         // the order of the sums matters while the processor keeps 24 bits
         float share = DAT_008d2aa0[0].GetX() * DAT_008d2a70.GetX() + DAT_008d2aa0[0].GetZ() * DAT_008d2a70.GetZ();
@@ -1533,7 +1534,7 @@ bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
         S32 frame;
         float scale;
         GEModel *model;
-        float part = 1.0f / (DAT_00919470.GetRearClippingDistance() - DAT_00919470.GetFrontClippingDistance());
+        KEPT part = 1.0f / (DAT_00919470.GetRearClippingDistance() - DAT_00919470.GetFrontClippingDistance());
         float top = part * kTopPart;
 
         if (complexUnit != NULL) {
@@ -1553,8 +1554,8 @@ bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
         }
         DAT_00919470.GetCameraInverse().Apply(center, seen);
 
-        float distance = (seen.GetY() - model->GetBoundingRadius(frame) * scale
-                          - DAT_00919470.GetFrontClippingDistance()) * part;
+        KEPT distance = (seen.GetY() - model->GetBoundingRadius(frame) * scale
+                          - DAT_00919470.GetFrontClippingDistance()) * (float)part;
 
         if (distance < top) {
             distance /= top;

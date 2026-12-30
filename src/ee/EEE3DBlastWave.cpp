@@ -203,8 +203,9 @@ S32 EEE3DBlastWave::Slot4c()
     if (mUnit != NULL)
         FUN_004ef319();
     if (mAges) {
-        mAge += gPhysicsThread->GetTickTime() / mEffect->GetField_8c();
-        if (mAge > 1.0f)
+        KEPT age = gPhysicsThread->GetTickTime() / mEffect->GetField_8c() + mAge;
+        mAge = age;
+        if (age > 1.0f)
             result = kEffectIsOver;
     }
     return result;
