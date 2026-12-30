@@ -316,15 +316,17 @@ void U2DPolygon<T>::ComputeCenter()
 #endif
     for (S32 i = count - 1; i >= 0; i--) {
 #ifdef PORT
-        // x stays in the register until the last, y doesn't
+        // x stays in the register to the end, y doesn't
         x += mPoints[i].GetX() / (KEPT)count;
-        center.SetX(x);
 #else
         center.SetX(center.GetX() + mPoints[i].GetX() / (KEPT)count);
 #endif
         center.SetY(center.GetY() + mPoints[i].GetY() / (KEPT)count);
     }
     U2DSetFromFloat(mCenter, center);
+#ifdef PORT
+    mCenter.SetX((T)x);                     // and is cut off there, where T is whole
+#endif
 }
 
 template <class T>
