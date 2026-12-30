@@ -12,12 +12,16 @@
 
 typedef std::chrono::steady_clock Clock;
 
-static const Clock::time_point gStart = Clock::now();
+static Clock::time_point Start()
+{
+    static const Clock::time_point start = Clock::now();
+    return start;
+}
 
 DWORD timeGetTime()
 {
     // never near 0, as src/ has 0 for "not yet"
-    return (DWORD)(std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - gStart).count() + 100000);
+    return (DWORD)(std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - Start()).count() + 100000);
 }
 
 BOOL QueryPerformanceFrequency(LARGE_INTEGER *frequency)
@@ -28,7 +32,7 @@ BOOL QueryPerformanceFrequency(LARGE_INTEGER *frequency)
 
 BOOL QueryPerformanceCounter(LARGE_INTEGER *counter)
 {
-    counter->QuadPart = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - gStart).count();
+    counter->QuadPart = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - Start()).count();
     return TRUE;
 }
 
@@ -71,33 +75,34 @@ struct Timer {
 };
 
 // never destroyed, as the thread runs until the program ends
-static std::mutex &gLock = *new std::mutex;
-static std::condition_variable &gChanged = *new std::condition_variable;
-static std::map<UINT, Timer> &gTimers = *new std::map<UINT, Timer>;
+// functions: the constructors of the engine's globals come here before ours have run
+static std::mutex &TheLock() { static std::mutex &made = *new std::mutex; return made; }
+static std::condition_variable &Changed() { static std::condition_variable &made = *new std::condition_variable; return made; }
+static std::map<UINT, Timer> &Timers() { static std::map<UINT, Timer> &made = *new std::map<UINT, Timer>; return made; }
 static UINT gLastID;
 static bool gIsRunning;
 
 static void RunTimers()
 {
-    std::unique_lock<std::mutex> lock(gLock);
+    std::unique_lock<std::mutex> lock(TheLock());
     for (;;) {
-        std::map<UINT, Timer>::iterator first = gTimers.end();
-        for (std::map<UINT, Timer>::iterator at = gTimers.begin(); at != gTimers.end(); ++at) {
-            if (first == gTimers.end() || at->second.mNext < first->second.mNext)
+        std::map<UINT, Timer>::iterator first = Timers().end();
+        for (std::map<UINT, Timer>::iterator at = Timers().begin(); at != Timers().end(); ++at) {
+            if (first == Timers().end() || at->second.mNext < first->second.mNext)
                 first = at;
         }
-        if (first == gTimers.end()) {
-            gChanged.wait(lock);
+        if (first == Timers().end()) {
+            Changed().wait(lock);
         } else if (Clock::now() < first->second.mNext) {
             Clock::time_point next = first->second.mNext;
-            gChanged.wait_until(lock, next);
+            Changed().wait_until(lock, next);
         } else {
             UINT id = first->first;
             Timer timer = first->second;
             if (timer.mPeriod != 0)
                 first->second.mNext += std::chrono::milliseconds(timer.mPeriod);
             else
-                gTimers.erase(first);
+                Timers().erase(first);
             lock.unlock();
             if (timer.mIsEvent)
                 SetEvent((HANDLE)timer.mCallback);
@@ -110,7 +115,7 @@ static void RunTimers()
 
 MMRESULT timeSetEvent(UINT milliseconds, UINT, LPTIMECALLBACK callback, uintptr_t what, UINT how)
 {
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     Timer timer;
     timer.mNext = Clock::now() + std::chrono::milliseconds(milliseconds);
     timer.mPeriod = how & TIME_PERIODIC ? (milliseconds != 0 ? milliseconds : 1) : 0;
@@ -122,13 +127,13 @@ MMRESULT timeSetEvent(UINT milliseconds, UINT, LPTIMECALLBACK callback, uintptr_
         gIsRunning = true;
     }
     UINT id = ++gLastID;
-    gTimers[id] = timer;
-    gChanged.notify_all();
+    Timers()[id] = timer;
+    Changed().notify_all();
     return id;
 }
 
 MMRESULT timeKillEvent(UINT id)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    return gTimers.erase(id) != 0 ? TIMERR_NOERROR : 97;
+    std::lock_guard<std::mutex> lock(TheLock());
+    return Timers().erase(id) != 0 ? TIMERR_NOERROR : 97;
 }

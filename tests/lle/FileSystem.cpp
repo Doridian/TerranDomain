@@ -24,19 +24,19 @@ static void PutFile(Test &t, const FSFileSpec &file)
     t.Put((FILE *)file == 0);
 }
 
-static void PutArchive(Test &t, const FSArchive &archive)
+static void PutArchive(Test &t, FSArchive &archive)
 {
     PutFile(t, archive.mArchiveFile);
-    t.Put((U32)archive.mMapping);
-    t.Put((U32)archive.mView);
-    t.Put(&archive.mFAT, 2);    // its empty objects: bytes that nothing sets, but copied
+    t.Put((U32)(UPTR)archive.mMapping);
+    t.Put((U32)(UPTR)archive.mView);
+    t.PutOwn(&archive.mFAT, 2);    // its empty objects: bytes that nothing sets, but copied
     t.Put(archive.mFAT.size());
     FSArchive::FAT::iterator file;
     for (file = archive.mFAT.begin(); file != archive.mFAT.end(); ++file) {
         t.Put((const char *)file->first);
         t.Put(&file->second, sizeof(file->second));
     }
-    t.Put(&archive.mTags, 2);
+    t.PutOwn(&archive.mTags, 2);
     t.Put(archive.mTags.size());
     FSArchive::Tags::iterator tag;
     for (tag = archive.mTags.begin(); tag != archive.mTags.end(); ++tag) {
@@ -88,14 +88,14 @@ DIFFTEST(ArchiveCopy, "??0FSArchive@@QAE@ABV0@@Z")
     }
 }
 
-static void PutList(Test &t, const FSPersistentList &list)
+static void PutList(Test &t, FSPersistentList &list)
 {
-    t.Put(&list.mPersistents, 2);       // see PutArchive
+    t.PutOwn(&list.mPersistents, 2);       // see PutArchive
     t.Put(list.mPersistents.size());
     FSPersistentList::PersistentMap::iterator item;
     for (item = list.mPersistents.begin(); item != list.mPersistents.end(); ++item) {
         t.Put(item->first);
-        t.Put((U32)item->second);
+        t.Put((U32)(UPTR)item->second);
     }
 }
 
@@ -111,8 +111,10 @@ DIFFTEST(PersistentListCopy, "??0FSPersistentList@@QAE@ABV0@@Z")
         FSPersistentList *list = (FSPersistentList *)operator new(sizeof(FSPersistentList));
         FSPersistentList *copied = (FSPersistentList *)operator new(sizeof(FSPersistentList));
         (list->*construct)();
-        for (S32 i = t.Random(0, 30); i > 0; i--)
-            list->mPersistents[t.OneIn(5) ? t.Random() : t.Random(-10, 10)] = (FSPersistent *)t.Random();
+        for (S32 i = t.Random(0, 30); i > 0; i--) {
+            S32 id = t.OneIn(5) ? t.Random() : t.Random(-10, 10);
+            list->mPersistents[id] = (FSPersistent *)t.Random();
+        }
         (copied->*copy)(*list);
         PutList(t, *list);
         PutList(t, *copied);
@@ -146,7 +148,9 @@ DIFFTEST(Decompress, "FSMemoryFile::Decompress")
         for (i = 0; i < length; i++)
             data[i] = (char)(t.Random(0, letters - 1) + (letters < 256 ? 'a' : 0));
         FSMemoryFile *file = (FSMemoryFile *)operator new(sizeof(FSMemoryFile));
-        (file->*construct)(t.Random(1, 1000), t.OneIn(2), 1);
+        U32 room = t.Random(1, 1000);
+        bool doubles = t.OneIn(2);
+        (file->*construct)(room, doubles, 1);
         U32 size = 0;
         U32 written;
         file->Write(data, length, written);
@@ -157,8 +161,10 @@ DIFFTEST(Decompress, "FSMemoryFile::Decompress")
             // another size than it has, or something wrong in it
             if (t.OneIn(2))
                 *(U32 *)(file->mData + 4) = t.Random(0, length + 50);
-            else
-                file->mData[t.Random(t.OneIn(5) ? 0 : 12, used - 1)] ^= 1 << t.Random(0, 7);
+            else {
+                S32 wrong = t.Random(t.OneIn(5) ? 0 : 12, used - 1);
+                file->mData[wrong] ^= 1 << t.Random(0, 7);
+            }
             if (*(U32 *)(file->mData + 4) > 10000)
                 *(U32 *)(file->mData + 4) = length;
         }

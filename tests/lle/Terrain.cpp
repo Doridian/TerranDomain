@@ -53,7 +53,8 @@ public:
 
     void Create(S32 largest)
     {
-        (mMesh->*mCreateFlatMesh)(mTest.Random(1, largest), mTest.Random(1, largest));
+        S32 width = mTest.Random(1, largest);
+        (mMesh->*mCreateFlatMesh)(width, mTest.Random(1, largest));
     }
     // heights, whole numbers and equal ones often among them
     void SetHeights()
@@ -123,10 +124,11 @@ public:
 
     // --- what has to be the same
 
-    void PutPlane(const GE3DPlane &plane) { mTest.Put(&plane, sizeof plane); }
+    void PutPlane(const GE3DPlane &plane) { mTest.PutFloats(&plane, sizeof plane); }
     void PutGround()
     {
-        mTest.Put(&mMesh->mInverseWaterDepth, (char *)&mMesh->mVisibleWidth - (char *)&mMesh->mInverseWaterDepth);
+        mTest.PutFloats(&mMesh->mInverseWaterDepth, 4 * sizeof(float));     // to the greatest z
+        mTest.Put(&mMesh->mPlayableWidth, (char *)&mMesh->mVisibleWidth - (char *)&mMesh->mPlayableWidth);
         mTest.Put(mMesh->mPointRowCount);
         mTest.Put(mMesh->mTileRowCount);
         mTest.Put(mMesh->mFractalSeed);
@@ -143,7 +145,7 @@ public:
             for (i = 0; i < row.mLength; i++) {
                 mTest.Put(row.mPoints[i].mZ);
                 mTest.Put((U32)row.mPoints[i].mColorIndex);
-                mTest.Put(row.mPoints[i].mNormal, sizeof(GEVector));
+                mTest.PutFloats(row.mPoints[i].mNormal, sizeof(GEVector));
             }
         }
         for (y = 0; y < mMesh->mTileRowCount; y++) {
@@ -187,11 +189,13 @@ public:
             mTest.Put(material.mPolygons.size());
             for (U32 j = 0; j < material.mPolygons.size(); j++) {
                 GETerrainMesh::GETMPolygon *polygon = material.mPolygons[j];
-                mTest.Put((char *)polygon - (char *)mMesh);
+                S32 ofTerrain = polygon - mMesh->mTerrainPolygons;
+                bool isWater = ofTerrain < 0 || ofTerrain >= kTerrainPolygons;
+                mTest.Put(isWater ? 100000 + (S32)(polygon - mMesh->mWaterPolygons) : ofTerrain);
                 for (int k = 0; k < 3; k++)
                     PutVertex(polygon->mVertices[k]);
-                mTest.Put(polygon->mOpacity, sizeof polygon->mOpacity);
-                mTest.Put(polygon->mCoordinates, sizeof polygon->mCoordinates);
+                mTest.PutFloats(polygon->mOpacity, sizeof polygon->mOpacity);
+                mTest.PutFloats(polygon->mCoordinates, sizeof polygon->mCoordinates);
             }
         }
     }
@@ -210,10 +214,10 @@ public:
             mTest.Put(&mMesh->mVisibleTileRows[i], sizeof(GETerrainMesh::TileRow));
         mTest.Put(mMesh->mEdgeRenderVertices.size());
         for (i = 0; i < mMesh->mEdgeRenderVertices.size(); i++)
-            mTest.Put(mMesh->mEdgeRenderVertices[i], sizeof(GETerrainMesh::GETMRenderVertex));
+            mTest.PutFloats(mMesh->mEdgeRenderVertices[i], sizeof(GETerrainMesh::GETMRenderVertex));
         mTest.Put(mMesh->mEdgeWorldPoints.size());
         for (i = 0; i < mMesh->mEdgeWorldPoints.size(); i++)
-            mTest.Put(&mMesh->mEdgeWorldPoints[i], sizeof(GE3DPoint));
+            mTest.PutFloats(&mMesh->mEdgeWorldPoints[i], sizeof(GE3DPoint));
         mTest.Put(&mMesh->mVisibleWidth, 4 * sizeof(U32));
         mTest.Put(mMesh->mVisiblePolyCount);
         mTest.Put(mMesh->mVisibleTileCount);
@@ -256,13 +260,18 @@ DIFFTEST(TerrainConstruct, "??0GETerrainMesh@@QAE@XZ")
         t.Put(mesh->mTextureSets.size() + mesh->mColorSets.size() + mesh->mEdgeRenderVertices.size()
               + mesh->mEdgeWorldPoints.size());
         // from the colours to the vertices, but the fractal and the rows
-        t.Put(&mesh->mWaterColor, (char *)&mesh->mFractal - (char *)&mesh->mWaterColor);
+        t.PutFloats(&mesh->mWaterColor, (char *)&mesh->mTerrainPolygons - (char *)&mesh->mWaterColor);
+        t.PutOwn(mesh->mTerrainPolygons, sizeof mesh->mTerrainPolygons);
+        t.PutFloats(mesh->mTerrainVertices, sizeof mesh->mTerrainVertices);
+        t.PutOwn(mesh->mWaterPolygons, sizeof mesh->mWaterPolygons);
+        t.PutFloats(mesh->mWaterVertices, sizeof mesh->mWaterVertices);
         t.Put(mesh->mFractal->mSquareDimension);
         t.Put(mesh->mPointRows == 0);
         t.Put(mesh->mTileRows == 0);
-        t.Put(&mesh->mInverseWaterDepth, (char *)&mesh->mFractalSeed - (char *)&mesh->mInverseWaterDepth);
+        t.PutFloats(&mesh->mInverseWaterDepth, 4 * sizeof(float));
+        t.Put(&mesh->mPlayableWidth, (char *)&mesh->mFractalSeed - (char *)&mesh->mPlayableWidth);
         for (U32 x = 0; x < mesh->mFractal->mSquareDimension; x++)
-            t.Put(mesh->mFractal->mValues[x], mesh->mFractal->mSquareDimension * sizeof(float));
+            t.PutFloats(mesh->mFractal->mValues[x], mesh->mFractal->mSquareDimension * sizeof(float));
         (mesh->*destroy)();
         operator delete(mesh);
     }
@@ -296,7 +305,8 @@ DIFFTEST(TerrainCreate, "GETerrainMesh::CreateFlatMesh")
     MeshSide side(t);
     while (t.Case(400)) {
         S32 largest = t.OneIn(10) ? 60 : 9;
-        (side.mMesh->*create)(t.Random(1, largest), t.Random(1, largest));
+        S32 width = t.Random(1, largest);
+        (side.mMesh->*create)(width, t.Random(1, largest));
         side.PutGround();
         side.SetHeights();                      // for the next one to throw away
     }
@@ -336,7 +346,7 @@ DIFFTEST(TerrainShorelines, "GETerrainMesh::ComputeShorelines")
 
 DIFFTEST(TerrainMeshZ, "GETerrainMesh::GetMeshZ")
 {
-    double (GETerrainMesh::*getMeshZ)(float, float) const;
+    FloatResult (GETerrainMesh::*getMeshZ)(float, float) const;
     t.Function(getMeshZ);
     MeshSide side(t);
     while (t.Case(200)) {
@@ -346,7 +356,7 @@ DIFFTEST(TerrainMeshZ, "GETerrainMesh::GetMeshZ")
             U32 y = t.Random(0, side.mMesh->mTileRowCount - 1);
             GETerrainMesh::GETMTileRow &row = side.mMesh->mTileRows[y];
             float x = Place(t, row.mStart, row.mLength);
-            t.Put((side.mMesh->*getMeshZ)(x, Place(t, y, 1)));
+            t.PutFloat((side.mMesh->*getMeshZ)(x, Place(t, y, 1)));
         }
     }
 }
@@ -366,7 +376,7 @@ DIFFTEST(TerrainMeshNormal, "GETerrainMesh::GetMeshNormal")
             GEVector normal;
             float x = Place(t, row.mStart, row.mLength);
             (side.mMesh->*getMeshNormal)(x, Place(t, y, 1), normal);
-            t.Put(&normal, sizeof normal);
+            t.PutFloats(&normal, sizeof normal);
         }
     }
 }
@@ -375,8 +385,12 @@ DIFFTEST(TerrainMeshNormal, "GETerrainMesh::GetMeshNormal")
 static GE3DLine RandomLine(Test &t, GETerrainMesh *mesh)
 {
     float size = (float)mesh->mPointRowCount;
-    GE3DPoint start(t.RandomFloat(-0.2f, 1.2f) * size, t.RandomFloat(-0.2f, 1.2f) * size, t.RandomFloat(-3.0f, 30.0f));
-    GE3DPoint end(t.RandomFloat(0.0f, 1.0f) * size, t.RandomFloat(0.0f, 1.0f) * size, t.RandomFloat(-15.0f, 5.0f));
+    float x = t.RandomFloat(-0.2f, 1.2f) * size;
+    float y = t.RandomFloat(-0.2f, 1.2f) * size;
+    GE3DPoint start(x, y, t.RandomFloat(-3.0f, 30.0f));
+    float endX = t.RandomFloat(0.0f, 1.0f) * size;
+    float endY = t.RandomFloat(0.0f, 1.0f) * size;
+    GE3DPoint end(endX, endY, t.RandomFloat(-15.0f, 5.0f));
     if (t.OneIn(6))                             // along an axis, or straight down
         end.SetX(start.GetX());
     if (t.OneIn(6))
@@ -425,14 +439,19 @@ DIFFTEST(TerrainTileIntersects, "GETerrainMesh::DoesLineIntersectTile")
             else if (t.OneIn(20))
                 y = side.mMesh->mTileRowCount + t.Random(0, 1);
             // through the tile, or by it
-            GE3DPoint start(x + t.RandomFloat(-9.0f, 9.0f), y + t.RandomFloat(-9.0f, 9.0f), t.RandomFloat(5.0f, 30.0f));
-            GE3DPoint end(x + t.RandomFloat(-0.3f, 1.3f), y + t.RandomFloat(-0.3f, 1.3f), t.RandomFloat(-15.0f, 1.0f));
+            float startX = x + t.RandomFloat(-9.0f, 9.0f);
+            float startY = y + t.RandomFloat(-9.0f, 9.0f);
+            GE3DPoint start(startX, startY, t.RandomFloat(5.0f, 30.0f));
+            float endX = x + t.RandomFloat(-0.3f, 1.3f);
+            float endY = y + t.RandomFloat(-0.3f, 1.3f);
+            GE3DPoint end(endX, endY, t.RandomFloat(-15.0f, 1.0f));
             if (t.OneIn(6)) {                   // straight through a corner or an edge
                 start.SetX((float)(x + t.Random(0, 1)));
                 end.SetX(start.GetX());
             }
             if (t.OneIn(6)) {                   // straight down, on a corner too
-                start = GE3DPoint(x + t.Random(0, 4) * 0.25f, y + t.Random(0, 4) * 0.25f, 16.0f);
+                float cornerX = x + t.Random(0, 4) * 0.25f;
+                start = GE3DPoint(cornerX, y + t.Random(0, 4) * 0.25f, 16.0f);
                 end = GE3DPoint(start.GetX(), start.GetY(), -16.0f);
             }
             float at = -7.0f;
@@ -452,7 +471,10 @@ DIFFTEST(TerrainWaterState, "GETerrainMesh::SetGlobalWaterState")
     while (t.Case(100)) {
         side.Create(6);
         side.SetHeights();
-        (side.mMesh->*set)(t.Random(0, 4), t.Random(0, 4), t.Random(1, 500), t.RandomFloat(0.5f, 20.0f));
+        U32 textureSet = t.Random(0, 4);
+        U32 colorSet = t.Random(0, 4);
+        U32 frameTime = t.Random(1, 500);
+        (side.mMesh->*set)(textureSet, colorSet, frameTime, t.RandomFloat(0.5f, 20.0f));
         side.PutMaterials(side.mMesh->mWaterMaterials);
         side.PutGround();
         t.Put(side.mMesh->mGlobalWaterSetID);
@@ -557,7 +579,8 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
         side.AddColorSets(t.GetCase() + 1);
         side.mMesh->mVisibleTileRows.push_back(std::make_pair(1L, std::make_pair(2L, 3L)));
         side.mMesh->mEdgeWorldPoints.push_back(GE3DPoint(1.0f, 2.0f, 3.0f));
-        side.mMesh->mTerrainMaterialMap[side.GetTexture(t.Random(0, kTextures - 1))] = t.Random(0, 9);
+        GETexture *texture = side.GetTexture(t.Random(0, kTextures - 1));
+        side.mMesh->mTerrainMaterialMap[texture] = t.Random(0, 9);
         side.Create(6);
         side.SetHeights();
         side.SetTiles(2);
@@ -571,7 +594,7 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
             *(float *)field = (float)number++;
         for (field = (U32 *)&side.mMesh->mInverseWaterDepth; field <= &side.mMesh->mFractalSeed; field++)
             *field = number++;
-        for (bool *shown = side.mMesh->mTerrainPointVisibility[0]; shown < (bool *)(side.mMesh + 1); shown++)
+        for (bool *shown = &side.mMesh->mTerrainPointVisibility[0][0]; shown < (bool *)(side.mMesh + 1); shown++)
             *shown = t.OneIn(2);
         side.mMesh->mEdgeRenderVertices.push_back(side.mMesh->mTerrainVertices[t.Random(0, 9)]);
         t.Put(&(other.mMesh->*copy)(*side.mMesh) == other.mMesh);
@@ -597,7 +620,7 @@ DIFFTEST(TerrainCopy, "??4GETerrainMesh@@QAEAAV0@ABV0@@Z")
         for (i = 0; i < other.mMesh->mVisibleTileRows.size(); i++)
             t.Put(&other.mMesh->mVisibleTileRows[i], sizeof(GETerrainMesh::TileRow));
         for (i = 0; i < other.mMesh->mEdgeWorldPoints.size(); i++)
-            t.Put(&other.mMesh->mEdgeWorldPoints[i], sizeof(GE3DPoint));
+            t.PutFloats(&other.mMesh->mEdgeWorldPoints[i], sizeof(GE3DPoint));
         t.Put(other.mMesh->mEdgeRenderVertices.size());
         t.Put(other.mMesh->mEdgeRenderVertices.back() == side.mMesh->mEdgeRenderVertices.back());
         t.Put(other.mMesh->mTerrainMaterials.size());
@@ -638,7 +661,8 @@ DIFFTEST(TerrainTileRows, "GETerrainMesh::GetTileRowsInVolume")
         bool isWhole = t.OneIn(5);
         U32 i;
         for (S32 count = t.OneIn(10) ? t.Random(1, 30) : 8; count > 0; count--) {
-            GE3DPoint point(x + t.RandomFloat(-reach, reach) * size, y + t.RandomFloat(-reach, reach) * size, 0.0f);
+            float pointX = x + t.RandomFloat(-reach, reach) * size;
+            GE3DPoint point(pointX, y + t.RandomFloat(-reach, reach) * size, 0.0f);
             if (isWhole) {
                 point.SetX((float)floor(point.GetX()));
                 point.SetY((float)floor(point.GetY()));
@@ -681,9 +705,12 @@ static GEViewport *RandomViewport(Test &t, float size)
     camera.SetElement(1, 3, t.RandomFloat(-0.2f, 1.2f) * size);
     camera.SetElement(2, 3, t.RandomFloat(5.0f, 25.0f));
     GERectangle view(0.0f, 0.0f, 639.0f, 479.0f);
-    GERectangle orthographic(-t.RandomFloat(5.0f, 15.0f), -8.0f, t.RandomFloat(5.0f, 15.0f), 8.0f);
+    float left = t.RandomFloat(5.0f, 15.0f);
+    GERectangle orthographic(-left, -8.0f, t.RandomFloat(5.0f, 15.0f), 8.0f);
     GEViewport *viewport = (GEViewport *)operator new(sizeof(GEViewport));
-    (viewport->*construct)(view, orthographic, camera, t.RandomFloat(0.5f, 5.0f), t.RandomFloat(20.0f, 60.0f),
+    float nearest = t.RandomFloat(0.5f, 5.0f);
+    float farthest = t.RandomFloat(20.0f, 60.0f);
+    (viewport->*construct)(view, orthographic, camera, nearest, farthest,
                            t.RandomFloat(0.5f, 1.5f));
     return viewport;
 }
@@ -722,7 +749,9 @@ DIFFTEST(TextureSetConstruct, "??0GETextureSet@@QAE@KKK@Z")
     t.Find("GETextureSet::~GETextureSet", destroy);
     while (t.Case(300)) {
         GETextureSet *set = (GETextureSet *)operator new(sizeof(GETextureSet));
-        (set->*construct)(t.Random(0, 9), t.Random(0, 9), t.Random(1, 9));
+        U32 width = t.Random(0, 9);
+        U32 height = t.Random(0, 9);
+        (set->*construct)(width, height, t.Random(1, 9));
         t.Put(set->mNumTexturesInWidth);
         t.Put(set->mNumTexturesInHeight);
         t.Put(set->mTextureTileCoverage);
@@ -744,9 +773,12 @@ typedef U2DPoint<float> Point;
 
 static Point RandomPoint(Test &t, float reach)
 {
-    Point point(t.RandomFloat(-reach, reach), t.RandomFloat(-reach, reach));
-    if (t.OneIn(3))
-        point.SetXY((float)t.Random(-3, 3), (float)t.Random(-3, 3));
+    float x = t.RandomFloat(-reach, reach);
+    Point point(x, t.RandomFloat(-reach, reach));
+    if (t.OneIn(3)) {
+        x = (float)t.Random(-3, 3);
+        point.SetXY(x, (float)t.Random(-3, 3));
+    }
     return point;
 }
 
@@ -772,9 +804,9 @@ public:
     {
         mTest.Put(hull->mPoints.size());
         for (U32 i = 0; i < hull->mPoints.size(); i++)
-            mTest.Put(&hull->mPoints[i], sizeof(Point));
-        mTest.Put(&hull->mBounds, sizeof hull->mBounds);
-        mTest.Put(&hull->mCenter, sizeof hull->mCenter);
+            mTest.PutFloats(&hull->mPoints[i], sizeof(Point));
+        mTest.PutFloats(&hull->mBounds, sizeof hull->mBounds);
+        mTest.PutFloats(&hull->mCenter, sizeof hull->mCenter);
         mTest.Put(hull->mArea);
     }
 
@@ -794,7 +826,8 @@ DIFFTEST(HullSetPoints, "U2DConvexHull<float>::SetPoints")
         bool isValid = t.OneIn(4);              // with the same point twice it reads and writes before the scan's stack
         for (S32 count = t.OneIn(10) ? t.Random(17, 40) : t.Random(0, 9); count > 0; count--) {
             if (isValid) {
-                points.push_back(Point(t.RandomFloat(-10.0f, 10.0f), t.RandomFloat(-10.0f, 10.0f)));
+                float x = t.RandomFloat(-10.0f, 10.0f);
+                points.push_back(Point(x, t.RandomFloat(-10.0f, 10.0f)));
             } else {
                 points.push_back(RandomPoint(t, 10.0f));
                 if (t.OneIn(6))
@@ -843,7 +876,7 @@ DIFFTEST(GrahamsScan, "U2DGrahamsAlgorithm<float>::Scan")
         (algorithm.*scan)(hull);
         t.Put(hull.size());
         for (U32 j = 0; j < hull.size(); j++)
-            t.Put(&hull[j], sizeof(Point));
+            t.PutFloats(&hull[j], sizeof(Point));
     }
 }
 
@@ -909,7 +942,7 @@ DIFFTEST(PolygonClosestPoint, "U2DPolygon<float>::GetClosestPoint")
         Hull *hull = side.Make(0, 7);
         for (int i = 0; i < 5; i++) {
             Point closest = (hull->*getClosest)(RandomPoint(t, 12.0f));
-            t.Put(&closest, sizeof closest);
+            t.PutFloats(&closest, sizeof closest);
         }
         delete hull;
     }
@@ -926,8 +959,8 @@ DIFFTEST(PolygonClosestPoints, "U2DPolygon<float>::GetClosestPoints")
         Point point(5.0f, 5.0f);
         Point othersPoint(5.0f, 5.0f);
         (hull->*getClosest)(*other, point, othersPoint);
-        t.Put(&point, sizeof point);
-        t.Put(&othersPoint, sizeof othersPoint);
+        t.PutFloats(&point, sizeof point);
+        t.PutFloats(&othersPoint, sizeof othersPoint);
         delete hull;
         delete other;
     }

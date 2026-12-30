@@ -67,6 +67,8 @@ namespace std { extern void (*gPointerToAssertFunction)(const char *, unsigned l
 // _controlfp's (float.h)
 #define _MCW_RC 0x00000300
 #define _RC_NEAR 0x00000000
+#define _RC_DOWN 0x00000100
+#define _RC_UP 0x00000200
 #define _RC_CHOP 0x00000300
 #define _MCW_PC 0x00030000
 #define _PC_24 0x00020000

@@ -41,21 +41,11 @@ static GERectangle RandomRectangle(S32 size, S32 smallest = 1)
 {
     S32 left = sTest->Random(0, size);
     S32 top = sTest->Random(0, size);
-    return GERectangle(left, top, left + sTest->Random(smallest, size), top + sTest->Random(smallest, size));
+    S32 right = left + sTest->Random(smallest, size);
+    return GERectangle(left, top, right, top + sTest->Random(smallest, size));
 }
 
 // --- what the functions call, in its place in the virtual tables
-
-template <class F>
-static void *Slot(F function)
-{
-    union {
-        F mFunction;
-        void *mAddress;
-    } both;
-    both.mFunction = function;
-    return both.mAddress;
-}
 
 enum { kSlotCount = 80 };
 
@@ -166,6 +156,7 @@ struct ButtonFields : public UIButton {
     using UIButton::mRectangle;
 };
 struct RasterizerFields : public GERasterizer {
+    using GERasterizer::Screen;
     using GERasterizer::mScreens;
 };
 struct GridFields : public UIBFull {
@@ -194,17 +185,17 @@ static void *sControlSlots[kSlotCount];
 
 static void SetSlots()
 {
-    sRasterizerSlots[15] = Slot(&Rasterizer::DrawText);
-    sRasterizerSlots[21] = Slot(&Rasterizer::DrawBitmap);
-    sSurfaceSlots[12] = Slot(&Surface::GetHeight);
-    sSurfaceSlots[25] = Slot(&Surface::GetWidth);
-    sFormSlots[1] = Slot(&Form::Activate);
-    sFormSlots[5] = Slot(&Form::Deactivate);
-    sFormSlots[14] = Slot(&Form::Close);
-    sFormSlots[18] = Slot(&Form::Open);
-    sControlSlots[5] = Slot(&Control::CopyData);
-    sControlSlots[7] = Slot(&Control::DrawText);
-    sControlSlots[25] = Slot(&Control::SetDirty);
+    sRasterizerSlots[15] = MemberAddress(&Rasterizer::DrawText);
+    sRasterizerSlots[21] = MemberAddress(&Rasterizer::DrawBitmap);
+    sSurfaceSlots[12] = MemberAddress(&Surface::GetHeight);
+    sSurfaceSlots[25] = MemberAddress(&Surface::GetWidth);
+    sFormSlots[1] = MemberAddress(&Form::Activate);
+    sFormSlots[5] = MemberAddress(&Form::Deactivate);
+    sFormSlots[14] = MemberAddress(&Form::Close);
+    sFormSlots[18] = MemberAddress(&Form::Open);
+    sControlSlots[5] = MemberAddress(&Control::CopyData);
+    sControlSlots[7] = MemberAddress(&Control::DrawText);
+    sControlSlots[25] = MemberAddress(&Control::SetDirty);
 }
 
 // --- the objects
@@ -215,7 +206,7 @@ struct Memory {                                 // zeros
     T *operator->() { return (T *)mBytes; }
     operator T *() { return (T *)mBytes; }
 
-    U32 mBytes[(sizeof(T) + 3) / 4];
+    void *mBytes[(sizeof(T) + sizeof(void *) - 1) / sizeof(void *)];
 };
 
 struct AForm : public Memory<UIForm> {
@@ -249,7 +240,7 @@ struct World {
         sTest = &t;
         SetSlots();
         *(void ***)(RasterizerFields *)mRasterizer = sRasterizerSlots;
-        new ((void *)&mRasterizer->mScreens) std::vector<GERasterizer::Screen *>;
+        new ((void *)&mRasterizer->mScreens) std::vector<RasterizerFields::Screen *>;
         mRasterizer->mScreens.push_back(mScreen);
         mRasterizer->mScreens.push_back(mScreen);
         mScreen->mSecondarySurface = (GESurface *)0x1234;
@@ -283,7 +274,7 @@ struct World {
     }
 
     Memory<RasterizerFields> mRasterizer;
-    Memory<GERasterizer::Screen> mScreen;
+    Memory<RasterizerFields::Screen> mScreen;
     Memory<GEWindow> mWindow;
     Memory<UIManager> mManager;
     Memory<UIIMECandidate> mCandidateWindow;
@@ -298,7 +289,7 @@ struct World {
 static GETexture *sLoaded;
 
 // instead of UIManager::LoadTexture
-static void __fastcall LoadTexture(UIManager *manager, int, const UString &name, GETexture *&texture)
+static void __fastcall LoadTexture(OF_THIS(UIManager *manager), const UString &name, GETexture *&texture)
 {
     sTest->Put((const char *)name);
     sTest->Put(manager->mTextureBitDepth);
@@ -345,7 +336,7 @@ DIFFTEST(MakeManager, "??0UIManager@@QAE@PAVGERasterizer@@PAVSESoundManager@@KKP
     Replace(t, "UIManager::LoadTexture", (void *)LoadTexture);
     Replace(t, "??0GEBitmap@@QAE@XZ", (void *)MakeBitmap);
     for (i = 0; i < kSlotCount; i++)
-        slots[i] = Slot(&Mouse::GetEntity);     // the only one that is called
+        slots[i] = MemberAddress(&Mouse::GetEntity);     // the only one that is called
     ours.mSlots = slots;
     *mouse = (ISMouse *)&ours;
     sLoaded = world.mTexture;
@@ -356,11 +347,16 @@ DIFFTEST(MakeManager, "??0UIManager@@QAE@PAVGERasterizer@@PAVSESoundManager@@KKP
         Memory<UIManager> manager;
 
         memset(manager.mBytes, 0xcd, sizeof(manager.mBytes));
-        world.SetTextureSize(t.Random(1, 512), t.Random(1, 512));
+        U32 width = t.Random(1, 512);
+        world.SetTextureSize(width, t.Random(1, 512));
         for (i = 0; i < 3; i++)
             *buttons[i] = (ISEntity *)t.Random(0, 1);
-        (manager->*construct)(world.mRasterizer, (SESoundManager *)t.Random(), t.Random(), t.Random(),
-                              (UResourceFile *)t.Random(), t.Random(0, 1));
+        SESoundManager *sound = (SESoundManager *)t.Random();
+        U32 first = t.Random();
+        U32 second = t.Random();
+        UResourceFile *strings = (UResourceFile *)t.Random();
+        (manager->*construct)(world.mRasterizer, sound, first, second,
+                              strings, t.Random(0, 1));
         for (i = 0; i < 3; i++)
             t.Put((U32)*buttons[i]);
         t.Put(manager->mCriticalSection != 0 && manager->mDrawCriticalSection != 0
@@ -403,7 +399,7 @@ DIFFTEST(MakeManager, "??0UIManager@@QAE@PAVGERasterizer@@PAVSESoundManager@@KKP
 
 DIFFTEST(HorizontalPoint, "UILayoutUtility::GetHorizontalPoint")
 {
-    double (UILayoutUtility::*getPoint)(const GERectangle &, U32, float) const;
+    FloatResult (UILayoutUtility::*getPoint)(const GERectangle &, U32, float) const;
     sTest = &t;
     t.Function(getPoint);
     while (t.Case(100000)) {
@@ -412,13 +408,13 @@ DIFFTEST(HorizontalPoint, "UILayoutUtility::GetHorizontalPoint")
         layout.mLeftType = t.Random(0, 4);
         GERectangle container = RandomRectangle(2000);
         U32 type = t.Random(0, 7);
-        t.Put((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (float)t.Random(-999, 999)));
+        t.PutFloat((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (float)t.Random(-999, 999)));
     }
 }
 
 DIFFTEST(VerticalPoint, "UILayoutUtility::GetVerticalPoint")
 {
-    double (UILayoutUtility::*getPoint)(const GERectangle &, U32, float) const;
+    FloatResult (UILayoutUtility::*getPoint)(const GERectangle &, U32, float) const;
     sTest = &t;
     t.Function(getPoint);
     while (t.Case(100000)) {
@@ -427,7 +423,7 @@ DIFFTEST(VerticalPoint, "UILayoutUtility::GetVerticalPoint")
         layout.mTopType = t.Random(0, 4);
         GERectangle container = RandomRectangle(2000);
         U32 type = t.Random(0, 7);
-        t.Put((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (float)t.Random(-999, 999)));
+        t.PutFloat((layout.*getPoint)(container, type, t.OneIn(2) ? t.RandomFloat(-2.0f, 2.0f) : (float)t.Random(-999, 999)));
     }
 }
 
@@ -437,7 +433,10 @@ DIFFTEST(ToolTipShadow, "UIForm::GetToolTipShadowRectangle")
     World world(t);
     t.Function(getShadow);
     while (t.Case(100000)) {
-        GERectangle rectangle(t.RandomFloat(), t.RandomFloat(), t.RandomFloat(-3000.0f, 3000.0f), t.RandomFloat());
+        float left = t.RandomFloat();
+        float top = t.RandomFloat();
+        float right = t.RandomFloat(-3000.0f, 3000.0f);
+        GERectangle rectangle(left, top, right, t.RandomFloat());
         GERectangle shadow;
         (world.mForm->*getShadow)(rectangle, shadow);
         Put(shadow);
@@ -454,7 +453,8 @@ DIFFTEST(StretchedCoordinates, "GEBitmap::ComputeStretchedCoordsAndScale")
     Memory<GEBitmap> bitmap;
     t.Function(compute);
     while (t.Case(100000)) {
-        world.SetTextureSize(1 << t.Random(0, 9), t.Random(1, 512));
+        U32 width = 1 << t.Random(0, 9);
+        world.SetTextureSize(width, t.Random(1, 512));
         world.MakeBitmap(bitmap, vertices);
         GERectangle whole = RandomRectangle(800, 0);
         GERectangle part = RandomRectangle(800, 0);
@@ -472,7 +472,8 @@ DIFFTEST(TiledBackground, "?DrawBackground@UIForm@@QAEJPAVGEBitmap@@ABVGERectang
     Memory<GEBitmap> bitmap;
     t.Function(draw);
     while (t.Case(10000)) {
-        world.SetTextureSize(1 << t.Random(3, 9), 1 << t.Random(3, 9));
+        U32 width = 1 << t.Random(3, 9);
+        world.SetTextureSize(width, 1 << t.Random(3, 9));
         world.MakeBitmap(bitmap, vertices);
         GERectangle whole = RandomRectangle(600);
         GERectangle rectangle = RandomRectangle(600, 0);
@@ -505,7 +506,8 @@ DIFFTEST(GridBackground, "UIBFull::DrawBackground")
     Memory<GridFields> background;
     t.Function(draw);
     while (t.Case(10000)) {
-        world.SetTextureSize(1 << t.Random(5, 9), 1 << t.Random(5, 9));
+        U32 width = 1 << t.Random(5, 9);
+        world.SetTextureSize(width, 1 << t.Random(5, 9));
         grid.Make(world);
         world.mForm->mRectangle = RandomRectangle(1000);
         background->mForm = world.mForm;
@@ -525,7 +527,8 @@ DIFFTEST(FullBackground, "UIFullBackground::DrawBackground")
     Memory<UIFullBackground> background;
     t.Function(draw);
     while (t.Case(10000)) {
-        world.SetTextureSize(1 << t.Random(5, 9), 1 << t.Random(5, 9));
+        U32 width = 1 << t.Random(5, 9);
+        world.SetTextureSize(width, 1 << t.Random(5, 9));
         grid.Make(world);
         world.mWindow->mWidth = t.Random(1, 4) * 400;
         world.mWindow->mHeight = t.Random(1, 4) * 300;
@@ -710,7 +713,8 @@ DIFFTEST(ButtonCopy, "UIButton::CopyData")
         button->mState = t.Random(0, 3);
         button->mBorderThickness = t.Random(0, 5);
         button->mIsAlwaysDirty = t.OneIn(3);
-        button->mBitmapDrawOffset = GE2DPoint(t.Random(-9, 9), t.Random(-9, 9));
+        S32 offsetX = t.Random(-9, 9);
+        button->mBitmapDrawOffset = GE2DPoint(offsetX, t.Random(-9, 9));
         button->mRectangle = RandomRectangle(300);
         button->mTextRectangle = RandomRectangle(300);
         t.Put((button->*copy)());
@@ -822,7 +826,8 @@ DIFFTEST(ManagerDirtyRectangle, "UIManager::AddDirtyRectangle")
     t.Function(add);
     while (t.Case(20000)) {
         stack.Make(t.Random(0, kFormCount - 1));
-        (world.mManager->*add)(RandomRectangle(4), stack.mForms[t.Random(0, kFormCount - 1)]);
+        GERectangle dirty = RandomRectangle(4);
+        (world.mManager->*add)(dirty, stack.mForms[t.Random(0, kFormCount - 1)]);
         stack.PutAll();
     }
 }

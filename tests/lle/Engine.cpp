@@ -12,7 +12,9 @@
 
 static __int64 RandomBig(Test &t)
 {
-    return (__int64)t.Random() << (t.OneIn(2) ? 0 : 20) | t.Random();
+    __int64 high = t.Random();
+    high <<= t.OneIn(2) ? 0 : 20;
+    return high | t.Random();
 }
 
 DIFFTEST(OSType, "UGetOSType")
@@ -63,7 +65,10 @@ DIFFTEST(PollConstruct, "??0TMPoll@@QAE@KK_N@Z")
         gSystem.mCounter = RandomBig(t);
         gSystem.mTime = t.Random();
         TMPoll *timer = (TMPoll *)operator new(sizeof(TMPoll));
-        (timer->*construct)(t.OneIn(2) ? t.Random(1, 100) : t.Random() | 1, t.Random(0, 2), t.OneIn(2));
+        U32 interval = t.OneIn(2) ? t.Random(1, 100) : t.Random() | 1;
+        U32 units = t.Random(0, 2);
+        bool isRunning = t.OneIn(2);
+        (timer->*construct)(interval, units, isRunning);
         t.Put(timer, sizeof(*timer));
         t.Put(frequency, sizeof(*frequency));
         gSystem.mTime += t.Random(0, 10000);
@@ -79,8 +84,15 @@ DIFFTEST(TimerConstruct, "??0TMTimer@@QAE@KK_N@Z")
     t.Function(construct);
     while (t.Case(5000)) {
         TMTimer *timer = (TMTimer *)operator new(sizeof(TMTimer));
-        (timer->*construct)(t.OneIn(2) ? t.Random(0, 5000) : t.Random(), t.Random(0, 2), t.OneIn(2));
-        t.Put(timer, sizeof(*timer));       // and what it doesn't set
+        U32 interval = t.OneIn(2) ? t.Random(0, 5000) : t.Random();
+        U32 units = t.Random(0, 2);
+        bool isRepeating = t.OneIn(2);
+        (timer->*construct)(interval, units, isRepeating);
+        t.Put(timer->mCallback == 0);
+        t.Put(timer->mArgument == 0);
+        t.Put(timer->mEvent == 0);
+        t.Put(&timer->mType, (char *)&timer->mIsRunning + 1 - (char *)&timer->mType);
+        t.PutOwn(timer, sizeof(*timer));    // and what it doesn't set
         operator delete(timer);
     }
 }
@@ -104,7 +116,8 @@ DIFFTEST(CreateThread, "?CreateThread@TSScheduler@@SAJAAPAVTSThread@@P6AKPAX@Z1K
         bool fails = t.OneIn(5);
         TSThread *thread = (TSThread *)1;
         gSystem.mFailingNew = fails ? 1 : 0;
-        t.Put(create(thread, Answer, &number, t.OneIn(2) ? 0 : 65536, isSuspended));
+        U32 stackSize = t.OneIn(2) ? 0 : 65536;
+        t.Put(create(thread, Answer, &number, stackSize, isSuspended));
         t.Put(thread == 0);
         t.Put(threads->size());
         if (thread == 0)
@@ -150,7 +163,9 @@ DIFFTEST(Reference, "?Reference@UReferenceCounter@@QAEXKPBD@Z")
             else
                 (counter->*dereference)(bucket, owner);
         }
-        t.Put(sCounters, sizeof(sCounters));
+        for (S32 which = 0; which < 8; which++)
+            t.Put(((Counter *)sCounters[which])->mReferenceCount);
+        t.PutOwn(sCounters, sizeof(sCounters));
         t.Put(buckets->size());
         Counter::BucketMap::iterator objects;
         Counter::ObjectMap::iterator references;
@@ -159,7 +174,7 @@ DIFFTEST(Reference, "?Reference@UReferenceCounter@@QAEXKPBD@Z")
             t.Put(objects->first);
             t.Put(objects->second->size());
             for (references = objects->second->begin(); references != objects->second->end(); ++references) {
-                t.Put((char *)references->first - sCounters[0]);
+                t.Put(((char *)references->first - sCounters[0]) / (S32)sizeof(Counter));
                 t.Put(references->second->size());
                 for (one = references->second->begin(); one != references->second->end(); ++one) {
                     t.Put(one->first);
@@ -170,9 +185,9 @@ DIFFTEST(Reference, "?Reference@UReferenceCounter@@QAEXKPBD@Z")
     }
 }
 
-static void PutLog(Test &t, const ESCallerLog &log)
+static void PutLog(Test &t, ESCallerLog &log)
 {
-    t.Put(&log.mCallers, 2);    // its empty objects: bytes that nothing sets, but copied
+    t.PutOwn(&log.mCallers, 2);    // its empty objects: bytes that nothing sets, but copied
     t.Put(log.mCallers.size());
     std::map<UString, U32>::iterator caller;
     for (caller = log.mCallers.begin(); caller != log.mCallers.end(); ++caller) {
@@ -193,7 +208,9 @@ static ESCallerLog *MakeLog(Test &t)
     t.Find("??0ESCallerLog@@QAE@ABVUString@@_NK@Z", construct);
     t.Find("ESCallerLog::RecordCaller", record);
     ESCallerLog *log = (ESCallerLog *)operator new(sizeof(ESCallerLog));
-    (log->*construct)(UString("a log"), t.OneIn(3), t.Random(0, 5));
+    bool reportsByItself = t.OneIn(3);
+    U32 interval = t.Random(0, 5);
+    (log->*construct)(UString("a log"), reportsByItself, interval);
     for (S32 i = t.OneIn(8) ? 0 : t.Random(1, 60); i > 0; i--) {
         char name[8];
         t.RandomText(name, 3, "abc");
@@ -263,8 +280,10 @@ DIFFTEST(IsShown, "IsShown")
         if (!t.OneIn(20)) {
             sprintf(path, "%sFilter.txt", t.EmptyDirectory());
             FILE *file = fopen(path, "wb");
-            for (i = t.Random(0, 6); i > 0; i--)
-                fprintf(file, i == 1 && t.OneIn(2) ? "%s" : t.OneIn(5) ? "%s\r\n" : "%s\n", kLines[t.Random(0, 9)]);
+            for (i = t.Random(0, 6); i > 0; i--) {
+                const char *line = kLines[t.Random(0, 9)];
+                fprintf(file, i == 1 && t.OneIn(2) ? "%s" : t.OneIn(5) ? "%s\r\n" : "%s\n", line);
+            }
             fclose(file);
         }
         *isInitialized = false;

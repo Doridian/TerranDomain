@@ -48,3 +48,13 @@ foreach(source IN LISTS programs)
     add_executable(${name} "${source}")
     target_link_libraries(${name} PRIVATE render)
 endforeach()
+
+# the tests of a module's functions, against what the original does under Wine (tools/nativetest.py). What isn't there:
+# what only the program under Wine needs, our side's containers and what the original supplies
+file(GLOB tests CONFIGURE_DEPENDS "${root}/tests/lle/*.cpp")
+list(FILTER tests EXCLUDE REGEX "/(Containers|Module|Private)\\.cpp$")
+add_executable(difftest-lle "${root}/tests/difftest/Native.cc" "${root}/tests/difftest/Shared.cpp" ${tests})
+# all of the engine, as the tests only have its functions' names. What it uses of Windows and the platform layer
+# hasn't yet is left open: a test that calls such a function crashes
+target_link_libraries(difftest-lle PRIVATE -Wl,--whole-archive engine -Wl,--no-whole-archive engine)
+target_link_options(difftest-lle PRIVATE -no-pie -Wl,--unresolved-symbols=ignore-all)

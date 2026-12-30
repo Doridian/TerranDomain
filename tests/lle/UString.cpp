@@ -135,7 +135,8 @@ DIFFTEST(EncryptString, "UEEncryptUString")
     while (t.Case(5000)) {
         // UWideString's functions stop at half a character of two bytes, on
         // both sides
-        UString string = RandomString(t, t.OneIn(20) ? 1000 : 60, t.OneIn(4) ? 0 : "abc XYZ019~\x01");
+        S32 most = t.OneIn(20) ? 1000 : 60;
+        UString string = RandomString(t, most, t.OneIn(4) ? 0 : "abc XYZ019~\x01");
         UString encrypted = RandomString(t, 30);
         encrypt(string, encrypted);
         PutString(t, string);
@@ -156,7 +157,8 @@ DIFFTEST(EncryptGUID, "UEEncryptGUID")
         bool isLong = t.OneIn(2000);
         UString string = RandomString(t, isLong ? 100000 : 60, t.OneIn(4) ? 0 : "0123456789ABCDEF-{}");
         UString encrypted((U32)(isLong ? 300000 : t.Random(1, 300)));
-        encrypt(t.OneIn(5) ? t.Random(0, 3) : t.Random(), string, t.Random(0, 3), encrypted);
+        U32 key = t.OneIn(5) ? t.Random(0, 3) : t.Random();
+        encrypt(key, string, t.Random(0, 3), encrypted);
         PutString(t, string);
         PutString(t, encrypted);
     }

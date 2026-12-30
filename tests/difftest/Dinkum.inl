@@ -4,6 +4,7 @@
 // They grow as the original's do, so that the blocks from the heap agree too.
 #ifndef DIFFTEST_DINKUM_INL
 #define DIFFTEST_DINKUM_INL
+#ifndef PORT            // whose containers are the compiler's
 
 // the class is instantiated already, where it's a member of an exported one
 #pragma warning(disable: 4660)
@@ -567,4 +568,5 @@ deque<T, Allocator> &deque<T, Allocator>::operator=(const deque<T, Allocator> &o
 
 }
 
+#endif
 #endif

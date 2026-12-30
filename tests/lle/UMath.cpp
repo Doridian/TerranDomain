@@ -23,12 +23,12 @@ static float SomeFloat(Test &t)
 
 static void TestFunction(Test &t, U32 cases)
 {
-    double (*function)(float);
+    FloatResult (*function)(float);
     t.Function(function);
     while (t.Case(cases)) {
         float value = SomeFloat(t);
         t.Put(value);
-        t.Put(function(value));
+        t.PutFloat(function(value));
     }
 }
 
@@ -53,37 +53,44 @@ DIFFTEST(Quadratic, "UMQuadraticEquation")
 
 DIFFTEST(Magnitude, "GEVector::GetMagnitude")
 {
-    double (GEVector::*getMagnitude)() const;
+    FloatResult (GEVector::*getMagnitude)() const;
     t.Function(getMagnitude);
     while (t.Case(50000)) {
-        GEVector vector(SomeFloat(t), SomeFloat(t), SomeFloat(t));
-        t.Put((vector.*getMagnitude)());
-        t.Put(&vector, sizeof(vector));
+        float x = SomeFloat(t);
+        float y = SomeFloat(t);
+        float z = SomeFloat(t);
+        GEVector vector(x, y, z);
+        t.PutFloat((vector.*getMagnitude)());
+        t.PutFloats(&vector, sizeof(vector));
     }
 }
 
 DIFFTEST(Distance, "GE2DPoint::DistanceTo")
 {
-    double (GE2DPoint::*distanceTo)(const GE2DPoint &) const;
+    FloatResult (GE2DPoint::*distanceTo)(const GE2DPoint &) const;
     t.Function(distanceTo);
     while (t.Case(50000)) {
-        GE2DPoint point(SomeFloat(t), SomeFloat(t));
-        GE2DPoint other(SomeFloat(t), SomeFloat(t));
+        float x = SomeFloat(t);
+        float y = SomeFloat(t);
+        GE2DPoint point(x, y);
+        float otherX = SomeFloat(t);
+        float otherY = SomeFloat(t);
+        GE2DPoint other(otherX, otherY);
         if (t.OneIn(10))
             other = point;
-        t.Put((point.*distanceTo)(other));
-        t.Put(&point, sizeof(point));
-        t.Put(&other, sizeof(other));
+        t.PutFloat((point.*distanceTo)(other));
+        t.PutFloats(&point, sizeof(point));
+        t.PutFloats(&other, sizeof(other));
     }
 }
 
 // one that matches byte for byte: the tester itself has to say so
 DIFFTEST(Cos, "UMCos")
 {
-    double (*function)(float);
+    FloatResult (*function)(float);
     t.Function(function);
     while (t.Case(50000)) {
         float value = t.OneIn(2) ? t.RandomFloat(-50.0f, 50.0f) : t.RandomFloat(-3.2f, 3.2f);
-        t.Put(function(value));
+        t.PutFloat(function(value));
     }
 }

@@ -8,6 +8,7 @@
                                 function's count, and with -v those that live
   -j N                          that many at a time (4)
   --keep                        the program as it's built already
+  --record                      what the tests Put into tests/lle/native.tsv, for the native build
 
 The program (tests/difftest/, docs/DECOMPILING.md) loads the player's module
 from orig/ and has ours linked in, the same objects that match.py compares. The
@@ -37,6 +38,7 @@ import fcompare  # noqa: E402
 import hook  # noqa: E402
 import match  # noqa: E402
 import modules  # noqa: E402
+import nativetest  # noqa: E402
 import symbols  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -283,7 +285,7 @@ def windows(path: Path) -> str:
 SHM = Path("/dev/shm")
 
 
-def run(*args: str) -> tuple[int, str]:
+def run(*args: str, record: Path | None = None) -> tuple[int, str]:
     data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
     vc6 = Path(os.environ.get("VC6_DIR") or data / "terrandomain" / "vc6")
     env = {**os.environ, "WINEPREFIX": str(vc6 / "prefix"), "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml,winedevice.exe,explorer.exe=",
@@ -291,6 +293,8 @@ def run(*args: str) -> tuple[int, str]:
     # a test's files in memory, if there's a place: on a busy disk one test waited 20 s for them
     with tempfile.TemporaryDirectory(prefix="difftest-", dir=SHM if os.access(SHM, os.W_OK) else None) as d:
         env["TD_TEMP"] = windows(Path(d))
+        if record is not None:
+            env["TD_RECORD"] = windows(record)
         try:
             r = subprocess.run(["nice", "-n", "10", "wine", str(EXE), windows(MOD.path), windows(TABLE), *args], env=env,
                                cwd=BUILD, capture_output=True, text=True, errors="replace", timeout=TIMEOUT)
@@ -456,6 +460,7 @@ def main() -> int:
     ap.add_argument("names", nargs="*")
     ap.add_argument("--prove", action="store_true")
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--record", action="store_true")
     ap.add_argument("-j", "--jobs", type=int, default=4)
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
@@ -488,7 +493,13 @@ def main() -> int:
     agreeing = 0            # more than passed when two share an address
     differing: set[int] = set()
     with ThreadPoolExecutor(args.jobs) as pool:
-        running = [[pool.submit(run, mode, name) for mode in MODES] for name in tests]
+        is_native = MOD.name == nativetest.MODULE       # its tests run in the native build, too
+        if is_native:
+            nativetest.RECORDS.mkdir(parents=True, exist_ok=True)
+            for name in tests:
+                nativetest.record_path(name).unlink(missing_ok=True)
+        running = [[pool.submit(run, mode, name, record=nativetest.record_path(name) if is_native else None)
+                    for mode in MODES] for name in tests]
         for name, parts in zip(tests, running):
             code, text = joined(p.result() for p in parts)
             f = find(table, name)
@@ -504,6 +515,8 @@ def main() -> int:
             else:
                 passed.add(f.original)
                 agreeing += 1
+    if is_native:
+        ok &= nativetest.check_list(tests, not args.names, args.record)
     if not args.names:
         if MOD.name == "lle":
             ok &= port_tables()

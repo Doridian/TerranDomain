@@ -5,6 +5,27 @@
 
 #include "../difftest/Difftest.h"
 
+#ifdef PORT
+
+#include <sys/mman.h>
+#include <unistd.h>
+
+// Where the compiler has put a copy of the function into its caller, that one
+// stays: such a test is only for Wine. x86-64 only.
+static void WriteJump(void *from, void *to)
+{
+    static const unsigned char kJump[6] = { 0xff, 0x25, 0, 0, 0, 0 };       // jmp to the address behind it
+    unsigned char code[14];
+    memcpy(code, kJump, 6);
+    memcpy(code + 6, &to, 8);
+    size_t page = sysconf(_SC_PAGESIZE);
+    char *start = (char *)((UPTR)from & ~(UPTR)(page - 1));
+    mprotect(start, (char *)from + sizeof(code) - start, PROT_READ | PROT_WRITE | PROT_EXEC);
+    memcpy(from, code, sizeof(code));
+}
+
+#else
+
 static void WriteJump(void *from, void *to)
 {
     DWORD old;
@@ -20,12 +41,12 @@ static void Replace(U32 address, void *by)
     WriteJump((void *)address, by);
 }
 
+#endif
+
 // One that's written, on this side
 static void Replace(Test &t, const char *name, void *by)
 {
-    void (*function)();
-    t.Find(name, function);
-    WriteJump((void *)function, by);
+    WriteJump(t.Address(name), by);
 }
 
 #endif

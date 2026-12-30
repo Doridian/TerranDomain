@@ -19,9 +19,10 @@ struct Before {
 typedef std::map<std::string, Value, Before> Values;
 typedef std::map<std::string, Values, Before> Keys;
 
-static std::mutex &gLock = *new std::mutex;
-static Keys &gKeys = *new Keys;
-static std::string &gFile = *new std::string;
+// functions: the constructors of the engine's globals come here before ours have run
+static std::mutex &TheLock() { static std::mutex &made = *new std::mutex; return made; }
+static Keys &AllKeys() { static Keys &made = *new Keys; return made; }
+static std::string &TheFile() { static std::string &made = *new std::string; return made; }
 
 enum { kNotFound = 2, kInvalidHandle = 6, kMoreData = 234 };
 
@@ -66,9 +67,9 @@ static DWORD NumberOf(const std::string &data)
 
 void PlatformOpenRegistry(const std::string &path)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    gFile = path;
-    gKeys.clear();
+    std::lock_guard<std::mutex> lock(TheLock());
+    TheFile() = path;
+    AllKeys().clear();
     FILE *file = (fopen)(path.c_str(), "rb");
     if (file == NULL)
         return;
@@ -93,9 +94,9 @@ void PlatformOpenRegistry(const std::string &path)
                 DWORD number = (DWORD)strtoul(parts[3].c_str(), NULL, 10);
                 value.mData.assign((const char *)&number, sizeof(number));
             }
-            gKeys[Unescape(parts[0])][Unescape(parts[1])] = value;
+            AllKeys()[Unescape(parts[0])][Unescape(parts[1])] = value;
         } else if (parts.size() == 1 && !line.empty()) {
-            gKeys[Unescape(line)];
+            AllKeys()[Unescape(line)];
         }
         line.clear();
     }
@@ -105,13 +106,13 @@ void PlatformOpenRegistry(const std::string &path)
 // written beside the old one, which it then replaces
 static void Save()
 {
-    if (gFile.empty())
+    if (TheFile().empty())
         return;
-    std::string part = gFile + ".new";
+    std::string part = TheFile() + ".new";
     FILE *file = (fopen)(part.c_str(), "wb");
     if (file == NULL)
         return;
-    for (Keys::iterator key = gKeys.begin(); key != gKeys.end(); ++key) {
+    for (Keys::iterator key = AllKeys().begin(); key != AllKeys().end(); ++key) {
         fprintf(file, "%s\n", Escape(key->first).c_str());
         for (Values::iterator at = key->second.begin(); at != key->second.end(); ++at) {
             fprintf(file, "%s\t%s\t", Escape(key->first).c_str(), Escape(at->first).c_str());
@@ -123,7 +124,7 @@ static void Save()
     }
     bool isWritten = ferror(file) == 0;
     if (fclose(file) == 0 && isWritten)
-        rename(part.c_str(), gFile.c_str());
+        rename(part.c_str(), TheFile().c_str());
 }
 
 struct HKEY__ { std::string mPath; };
@@ -149,11 +150,11 @@ static LONG Tell(LONG error)
 
 LONG RegOpenKeyEx(HKEY key, LPCSTR name, DWORD, DWORD, HKEY *opened)
 {
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     std::string path = PathOf(key, name);
     // the roots are there, and a key that only has others in it
     bool isThere = path.find('\\') == std::string::npos;
-    for (Keys::iterator at = gKeys.begin(); !isThere && at != gKeys.end(); ++at)
+    for (Keys::iterator at = AllKeys().begin(); !isThere && at != AllKeys().end(); ++at)
         isThere = strncasecmp(at->first.c_str(), path.c_str(), path.size()) == 0
             && (at->first.size() == path.size() || at->first[path.size()] == '\\');
     if (!isThere)
@@ -165,11 +166,11 @@ LONG RegOpenKeyEx(HKEY key, LPCSTR name, DWORD, DWORD, HKEY *opened)
 
 LONG RegCreateKeyEx(HKEY key, LPCSTR name, DWORD, LPSTR, DWORD, DWORD, void *, HKEY *made, DWORD *how)
 {
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     std::string path = PathOf(key, name);
-    bool isNew = gKeys.count(path) == 0;
+    bool isNew = AllKeys().count(path) == 0;
     if (isNew) {
-        gKeys[path];
+        AllKeys()[path];
         Save();
     }
     if (how != NULL)
@@ -187,9 +188,9 @@ LONG RegCloseKey(HKEY key)
 
 LONG RegQueryValueEx(HKEY key, LPCSTR name, DWORD *, DWORD *type, BYTE *data, DWORD *size)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    Keys::iterator found = gKeys.find(PathOf(key, NULL));
-    if (found == gKeys.end() || found->second.count(name) == 0)
+    std::lock_guard<std::mutex> lock(TheLock());
+    Keys::iterator found = AllKeys().find(PathOf(key, NULL));
+    if (found == AllKeys().end() || found->second.count(name) == 0)
         return Tell(kNotFound);
     const Value &value = found->second[name];
     DWORD room = *size;
@@ -208,19 +209,19 @@ LONG RegQueryValueEx(HKEY key, LPCSTR name, DWORD *, DWORD *type, BYTE *data, DW
 
 LONG RegSetValueEx(HKEY key, LPCSTR name, DWORD, DWORD type, const BYTE *data, DWORD size)
 {
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     Value value;
     value.mType = type;
     value.mData.assign((const char *)data, size);
-    gKeys[PathOf(key, NULL)][name] = value;
+    AllKeys()[PathOf(key, NULL)][name] = value;
     Save();
     return ERROR_SUCCESS;
 }
 
 LONG RegDeleteKey(HKEY key, LPCSTR name)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    if (gKeys.erase(PathOf(key, name)) == 0)
+    std::lock_guard<std::mutex> lock(TheLock());
+    if (AllKeys().erase(PathOf(key, name)) == 0)
         return Tell(kNotFound);
     Save();
     return ERROR_SUCCESS;
@@ -228,9 +229,9 @@ LONG RegDeleteKey(HKEY key, LPCSTR name)
 
 LONG RegDeleteValue(HKEY key, LPCSTR name)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    Keys::iterator found = gKeys.find(PathOf(key, NULL));
-    if (found == gKeys.end() || found->second.erase(name) == 0)
+    std::lock_guard<std::mutex> lock(TheLock());
+    Keys::iterator found = AllKeys().find(PathOf(key, NULL));
+    if (found == AllKeys().end() || found->second.erase(name) == 0)
         return Tell(kNotFound);
     Save();
     return ERROR_SUCCESS;

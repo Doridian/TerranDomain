@@ -137,10 +137,10 @@ static const char kClientFunctions[] = {
 // --- what they leave behind
 
 template <class Map>
-static void PutSlots(Test &t, const Map &map)
+static void PutSlots(Test &t, Map &map)
 {
     t.Put(map.size());
-    for (Map::iterator at = map.begin(); at != map.end(); ++at) {
+    for (typename Map::iterator at = map.begin(); at != map.end(); ++at) {
         t.Put((U32)at->first);
         t.Put((U32)at->second);
     }
@@ -241,9 +241,20 @@ static NESynchronousServer *MakeServer(Test &t, bool isAnyResult = false)
     U32 interval = t.Random(1, 1000);
     unsigned char ticks = (unsigned char)t.Random(1, 20);
     U32 currentCT = t.Random(0, 100);
-    (server->*construct)((unsigned char)t.Random(1, 200), interval, ticks, t.Random(1, 100), t.Random(1, 100),
-                         t.RandomFloat(0.5f, 2.0f), t.Random(100, 2000), t.Random(1, 200), t.Random(1, 200), currentCT,
-                         t.Random(), name, t.OneIn(2), t.OneIn(2), t.Random());
+    U32 numbers[8];
+    numbers[0] = t.Random(1, 200);
+    numbers[1] = t.Random(1, 100);
+    numbers[2] = t.Random(1, 100);
+    numbers[3] = t.Random(100, 2000);
+    numbers[4] = t.Random(1, 200);
+    numbers[5] = t.Random(1, 200);
+    numbers[6] = t.Random();
+    numbers[7] = t.Random();
+    float factor = t.RandomFloat(0.5f, 2.0f);
+    bool first = t.OneIn(2);
+    bool second = t.OneIn(2);
+    (server->*construct)((unsigned char)numbers[0], interval, ticks, numbers[1], numbers[2], factor, numbers[3],
+                         numbers[4], numbers[5], currentCT, numbers[6], name, first, second, numbers[7]);
     SetFunctions(server, kServerFunctions, sizeof(kServerFunctions));
     sResult = keseOK;
     return server;
@@ -265,15 +276,19 @@ DIFFTEST(ServerCopy, "??0NESynchronousServer@@QAE@ABV0@@Z")
     while (t.Case(200)) {
         NESynchronousServer *server = MakeServer(t);
         S32 i;
-        for (i = t.Random(0, 5); i > 0; i--)
-            server->mSendToSlots[(unsigned char)t.Random(0, 9)] = (unsigned char)t.Random(0, 9);
+        for (i = t.Random(0, 5); i > 0; i--) {
+            unsigned char from = (unsigned char)t.Random(0, 9);
+            server->mSendToSlots[from] = (unsigned char)t.Random(0, 9);
+        }
         for (i = t.Random(0, 5); i > 0; i--) {
             NECDIPlayer &player = server->mDebugInfo.mPlayers[(unsigned char)t.Random(0, 9)];
             memset(&player, t.Random(), sizeof(player));
         }
         for (i = t.Random(0, 9); i > 0; i--) {
-            server->mChecksums[t.Random(0, 3)].insert(std::pair<const U32, unsigned char>(
-                t.Random(0, 3), (unsigned char)t.Random(0, 9)));
+            U32 tick = t.Random(0, 3);
+            U32 checksum = t.Random(0, 3);
+            unsigned char slot = (unsigned char)t.Random(0, 9);
+            server->mChecksums[tick].insert(std::pair<const U32, unsigned char>(checksum, slot));
         }
         for (i = t.Random(0, 5); i > 0; i--)
             server->mLaggers.push_back((unsigned char)t.Random(0, 9));
@@ -420,7 +435,9 @@ DIFFTEST(ServerSendCommunicationsTick, "NESynchronousServer::SendCommunicationsT
             sAnswer = t.OneIn(4);
             for (i = t.Random(0, 5); i > 0; i--)
                 server->mIncomingPlayerInputs.push_back(new Input(t, (unsigned char)(0x41 + i)));
-            (server->*send)(t.OneIn(2), t.OneIn(2));
+            bool first = t.OneIn(2);
+            bool second = t.OneIn(2);
+            (server->*send)(first, second);
             PutServer(t, server);
             PutManager(t, server->mMessageManager);
             gSystem.mTime += t.Random(0, 4000);
@@ -455,7 +472,7 @@ static DWORD Wait(DWORD count, const HANDLE *handles, BOOL all, DWORD millisecon
     t.Put(count);
     t.Put((U32)all);
     t.Put(milliseconds);
-    t.Put((U32)_controlfp(0, 0) & (_MCW_PC | _MCW_RC));
+    t.PutOwn((U32)_controlfp(0, 0) & (_MCW_PC | _MCW_RC));
     if (t.OneIn(4))
         _controlfp(_PC_24, _MCW_PC);
     if (t.OneIn(4))
@@ -533,7 +550,9 @@ DIFFTEST(ClientProcessUserInputMessage, "NESynchronousClient::ProcessUserInputMe
             sResult = t.OneIn(5) ? kErrorFailed : keseOK;
             Input *input = new Input(t, kTypes[t.Random(0, 5)]);
             input->Reference();
-            t.Put((client->*process)(input, (unsigned char)t.Random(0, 9), t.OneIn(2)));
+            unsigned char slot = (unsigned char)t.Random(0, 9);
+            bool isOwn = t.OneIn(2);
+            t.Put((client->*process)(input, slot, isOwn));
             t.Put(input->GetReferenceCount());
             t.Put((U32)input->GetForSpecificSlot());
             t.Put((U32)input->GetOriginatingSlot());

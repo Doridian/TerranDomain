@@ -29,9 +29,9 @@ public:
     virtual ~Picture() {}
 
     virtual S32 AttachSurface(GESurface *) { return 0; }
-    virtual S32 Clear(GEColor &, float) { return 0; }
-    virtual S32 Clear(GERectangle &, GEColor &, float) { return 0; }
-    virtual S32 CopyTo(GESurface *, GERectangle &, GERectangle &, bool) { return 0; }
+    virtual S32 Clear(UNCHANGED GEColor &, float) { return 0; }
+    virtual S32 Clear(UNCHANGED GERectangle &, UNCHANGED GEColor &, float) { return 0; }
+    virtual S32 CopyTo(GESurface *, UNCHANGED GERectangle &, UNCHANGED GERectangle &, bool) { return 0; }
     virtual S32 CopyWithFilter(GESurface *, GERectangle &, GERectangle &) { return 0; }
     virtual S32 DetachSurface(U32) { return 0; }
     virtual S32 Flip(bool) { return 0; }
@@ -111,7 +111,10 @@ static void RunSave(Test &t, bool mayLockFail)
     t.Function(save);
     while (t.Case(200)) {
         char path[MAX_PATH];
-        Picture picture(t, t.OneIn(2) ? 32 : 16, t.Random(1, kLargest), t.Random(1, kLargest));
+        U32 depth = t.OneIn(2) ? 32 : 16;
+        U32 width = t.Random(1, kLargest);
+        U32 height = t.Random(1, kLargest);
+        Picture picture(t, depth, width, height);
         S32 before = t.Random(0, 3);
         U32 written;
 

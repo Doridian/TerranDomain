@@ -22,7 +22,7 @@ DIFFTEST(Fractal, "U2DFractal::ComputeFractal")
             float roughness = t.OneIn(8) ? t.RandomFloat() : t.RandomFloat(0.0f, t.OneIn(3) ? 5.0f : 1.0f);
             (fractal->*compute)(initial, roughness, t.OneIn(8) ? t.Random(0, 1) : t.Random());
             for (U32 x = 0; x < dimension; x++)
-                t.Put(fractal->mValues[x], dimension * sizeof(float));
+                t.PutFloats(fractal->mValues[x], dimension * sizeof(float));
             t.Put(fractal->mSquareDimension);
         }
         (fractal->*destroy)();

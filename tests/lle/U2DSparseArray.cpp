@@ -70,7 +70,11 @@ public:
         operator delete(mArray);
     }
 
-    Point RandomPoint() { return Point(mLeft + t.Random(0, mWidth), mTop + t.Random(0, mHeight)); }
+    Point RandomPoint()
+    {
+        S32 x = mLeft + t.Random(0, mWidth);
+        return Point(x, mTop + t.Random(0, mHeight));
+    }
     void Fill(S32 count)
     {
         for (; count > 0; count--) {
@@ -138,10 +142,13 @@ DIFFTEST(ArrayClosest, "U2DSparseArrayPointContainer::GetClosestPoint")
             continue;
         for (S32 i = 0; i < 10; i++) {
             Point point = array.RandomPoint();
-            if (t.OneIn(3))
-                point.SetXY(t.Random(-100, 400), t.Random(-100, 200));
-            else if (t.OneIn(10))
-                point.SetXY(t.Random(), t.Random());
+            if (t.OneIn(3)) {
+                point.SetX(t.Random(-100, 400));
+                point.SetY(t.Random(-100, 200));
+            } else if (t.OneIn(10)) {
+                point.SetX(t.Random());
+                point.SetY(t.Random());
+            }
             PutPoint(t, ((*array).*getClosest)(point));
             PutPoint(t, point);
         }
@@ -233,8 +240,10 @@ DIFFTEST(RangesInsert, "U2DSparseArrayPointContainerListHeader::Insert")
             Point point(5, t.OneIn(200) ? t.Random() : t.Random(-3, height));
             // a list that isn't in order: each comparison counts there
             for (Node *node = ranges->GetFirst(); isMixed && node != 0; node = node->mNext) {
-                if (t.OneIn(4))
-                    node->mData = U2DSparseArrayPointContainerNode(t.Random(0, height), t.Random(0, height));
+                if (t.OneIn(4)) {
+                    S32 start = t.Random(0, height);
+                    node->mData = U2DSparseArrayPointContainerNode(start, t.Random(0, height));
+                }
             }
             (ranges->*insert)(point);
             PutRanges(t, *ranges);
@@ -251,10 +260,12 @@ DIFFTEST(RangesElement, "U2DSparseArrayPointContainerListHeader::GetArrayElement
     char memory[sizeof(Ranges)];
     Ranges *ranges = (Ranges *)memory;
     while (t.Case(5000)) {
-        MakeRanges(t, ranges, t.OneIn(5) ? 1000 : t.Random(1, 40), t.Random(0, 40));
+        S32 height = t.OneIn(5) ? 1000 : t.Random(1, 40);
+        MakeRanges(t, ranges, height, t.Random(0, 40));
         for (S32 i = -2; i < ranges->GetSize() + 2; i++)
             PutPoint(t, (ranges->*getElement)(t.Random(), i));
-        PutPoint(t, (ranges->*getElement)(t.Random(), t.Random()));
+        S32 x = t.Random();
+        PutPoint(t, (ranges->*getElement)(x, t.Random()));
         PutRanges(t, *ranges);
         DestroyRanges(t, ranges);
     }

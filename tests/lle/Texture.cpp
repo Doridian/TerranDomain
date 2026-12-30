@@ -26,7 +26,7 @@ struct Memory {                                 // zeros
     T *operator->() { return (T *)mBytes; }
     operator T *() { return (T *)mBytes; }
 
-    U32 mBytes[(sizeof(T) + 3) / 4];
+    void *mBytes[(sizeof(T) + sizeof(void *) - 1) / sizeof(void *)];
 };
 
 Test *sTest;
@@ -190,19 +190,14 @@ void *sRendererSlots[100];
 void Begin(Test &t)
 {
     static Renderer renderer = { sRendererSlots };
-    union {
-        S32 (Renderer::*mFunction)(GETexture *);
-        void *mAddress;
-    } both;
     GERasterizer **active;
     GERasterizer **ofTextures;
 
     sTest = &t;
     sNextSurface = 0;
     sSurfaceCount = 0;
-    both.mFunction = &Renderer::NoteTexture;
     for (U32 i = 0; i < sizeof(sRendererSlots) / sizeof(sRendererSlots[0]); i++)
-        sRendererSlots[i] = both.mAddress;
+        sRendererSlots[i] = MemberAddress(&Renderer::NoteTexture);
     t.Find("GERasterizer::sActiveRasterizer", active);
     t.Find("GETexture::sRasterizer", ofTextures);
     *active = (GERasterizer *)&renderer;
@@ -210,7 +205,7 @@ void Begin(Test &t)
 }
 
 // instead of GESurface::Load: an image has as many bytes as its first one says
-S32 __fastcall LoadSurface(Surface *surface, int, FSFileSpec &file, unsigned char kind)
+S32 __fastcall LoadSurface(OF_THIS(Surface *surface), FSFileSpec &file, unsigned char kind)
 {
     unsigned char bytes[4];
     U32 read = 0;
@@ -229,7 +224,7 @@ void PutTexture(GETexture *texture)
     sTest->Put(&texture->mStage.mColorMode, sizeof(GETStage) - sizeof(GETexture *));
     sTest->Put(texture->mFrameTopLeftCorner.GetU());
     sTest->Put(texture->mFrameTopLeftCorner.GetV());
-    sTest->Put((U32)texture->mScreen);
+    sTest->Put((U32)(UPTR)texture->mScreen);
     sTest->Put(texture->mSurface == 0 ? -1 : (S32)((Surface *)texture->mSurface)->mNumber);
     sTest->Put(texture->mFrameTexture == texture);
     sTest->Put(texture->mFrames != 0);
@@ -332,7 +327,9 @@ DIFFTEST(LoadTexture, "GETexture::Load")
         sHasFailures = format == kFramesOnOneSurface && t.OneIn(2);
         if (isOutOfMemory)
             gSystem.mFailingNew = newsBefore + t.Random(1, 4);
-        t.Put((texture->*load)(*file, description, &screen, t.OneIn(2), t.OneIn(2) ? 0 : t.Random(-1, 5), format));
+        bool createMIPMaps = t.OneIn(2);
+        S32 levelsToDrop = t.OneIn(2) ? 0 : t.Random(-1, 5);
+        t.Put((texture->*load)(*file, description, &screen, createMIPMaps, levelsToDrop, format));
         gSystem.mFailingNew = 0;
         Put(description);
         PutTexture(texture);
@@ -369,10 +366,10 @@ public:
 };
 
 // instead of FSPath::FindFile
-S32 __fastcall FindFile(FSPath *path, int, const UString &name, FSFileSpec *&file)
+S32 __fastcall FindFile(OF_THIS(FSPath *path), const UString &name, FSFileSpec *&file)
 {
     sTest->Put("FindFile");
-    sTest->Put((U32)path);
+    sTest->Put((U32)(UPTR)path);
     sTest->Put((const char *)name);
     if (sTest->OneIn(5))
         return 10;
@@ -391,7 +388,7 @@ void ChangeStage(GETexture *texture)
     texture->mHasChanged = false;
 }
 // instead of GETexture::Load
-S32 __fastcall LoadAgain(GETexture *texture, int, FSFileSpec &, GESurfaceDescription &description, GEScreen *screen,
+S32 __fastcall LoadAgain(OF_THIS(GETexture *texture), FSFileSpec &, GESurfaceDescription &description, GEScreen *screen,
                          bool createMIPMaps, S32 mipLevelsToDrop, U32 frameFormat)
 {
     sTest->Put("GETexture::Load");
@@ -402,7 +399,7 @@ S32 __fastcall LoadAgain(GETexture *texture, int, FSFileSpec &, GESurfaceDescrip
     sTest->Put(description.mIs3DRenderable);
     sTest->Put(description.mIsTransparencyEnabled);
     sTest->Put(description.mIgnoresAlpha);
-    sTest->Put((U32)screen);
+    sTest->Put((U32)(UPTR)screen);
     sTest->Put(createMIPMaps);
     sTest->Put(mipLevelsToDrop);
     sTest->Put(frameFormat);
@@ -415,11 +412,11 @@ S32 __fastcall LoadAgain(GETexture *texture, int, FSFileSpec &, GESurfaceDescrip
     return sTest->OneIn(5) ? 11 : 0;
 }
 // instead of GETexture::Recreate
-S32 __fastcall Recreate(GETexture *texture, int, GEScreen *screen)
+S32 __fastcall Recreate(OF_THIS(GETexture *texture), GEScreen *screen)
 {
     sTest->Put("GETexture::Recreate");
     sTest->Put(((Surface *)texture->mSurface)->mNumber);
-    sTest->Put((U32)screen);
+    sTest->Put((U32)(UPTR)screen);
     return sTest->Random(0, 3);
 }
 

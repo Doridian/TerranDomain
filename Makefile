@@ -111,7 +111,7 @@ statics:
 # our functions run against the original's with the same inputs (tests/, docs/DECOMPILING.md); PROVE=1 changes
 # our code to see that the tests notice (NAME="UMArcCos" for some functions, V=1 to list what lives)
 difftest:
-	$(PY) tools/difftest.py $(NAME) $(if $(PROVE),--prove) $(if $(V),-v)
+	$(PY) tools/difftest.py $(NAME) $(if $(PROVE),--prove) $(if $(V),-v) $(if $(RECORD),--record)
 
 # our equivalents run against the original's in an emulator, on memory that is made up (docs/DECOMPILING.md):
 # the inputs in tests/<module>/emulated/, or SEARCH=30 seconds for new ones; PROVE, NAME (addresses), V as above

@@ -13,8 +13,9 @@
 
 // One lock and one signal for all handles: a wait for several is then nothing special. They and what the
 // threads have are never destroyed, as threads may still run when the program ends.
-static std::mutex &gLock = *new std::mutex;
-static std::condition_variable &gChanged = *new std::condition_variable;
+// functions: the constructors of the engine's globals come here before ours have run
+static std::mutex &TheLock() { static std::mutex &made = *new std::mutex; return made; }
+static std::condition_variable &Changed() { static std::condition_variable &made = *new std::condition_variable; return made; }
 
 static thread_local DWORD tLastError;
 
@@ -50,7 +51,7 @@ struct Thread {
     std::deque<MSG> mMessages;
 };
 
-static std::vector<Thread *> &gThreads = *new std::vector<Thread *>;    // those that run
+static std::vector<Thread *> &Threads() { static std::vector<Thread *> &made = *new std::vector<Thread *>; return made; }    // those that run
 static DWORD gLastID;
 static thread_local Thread *tThread;
 
@@ -65,7 +66,7 @@ public:
     ThreadHandle(Thread *thread) : mThread(thread) { mThread->mReferences++; }
     virtual ~ThreadHandle()
     {
-        std::lock_guard<std::mutex> lock(gLock);
+        std::lock_guard<std::mutex> lock(TheLock());
         Release(mThread);
     }
     virtual bool Take() { return mThread->mCode != STILL_ACTIVE; }
@@ -78,14 +79,14 @@ static ThreadHandle *ThreadOf(HANDLE handle) { return dynamic_cast<ThreadHandle 
 static void Register(Thread *thread)
 {
     thread->mID = ++gLastID;
-    gThreads.push_back(thread);
+    Threads().push_back(thread);
 }
 
 // this thread's; one that the layer didn't start, as the first, gets one now
 static Thread *Current()
 {
     if (tThread == NULL) {
-        std::lock_guard<std::mutex> lock(gLock);
+        std::lock_guard<std::mutex> lock(TheLock());
         tThread = new Thread;
         Register(tThread);
     }
@@ -103,7 +104,7 @@ BOOL DuplicateHandle(HANDLE, HANDLE what, HANDLE, HANDLE *made, DWORD, BOOL, DWO
     if (what != GetCurrentThread())
         return Fail();          // nobody asks for another
     Thread *thread = Current();
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     *made = (PlatformHandle *)new ThreadHandle(thread);
     return TRUE;
 }
@@ -111,18 +112,18 @@ BOOL DuplicateHandle(HANDLE, HANDLE what, HANDLE, HANDLE *made, DWORD, BOOL, DWO
 static void RunThread(Thread *thread, DWORD (*run)(void *), void *what)
 {
     {
-        std::unique_lock<std::mutex> lock(gLock);
+        std::unique_lock<std::mutex> lock(TheLock());
         while (thread->mIsSuspended)
-            gChanged.wait(lock);
+            Changed().wait(lock);
     }
     tThread = thread;
     DWORD code = run(what);
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     if (thread->mCode == STILL_ACTIVE)
         thread->mCode = code;
-    gThreads.erase(std::find(gThreads.begin(), gThreads.end(), thread));
+    Threads().erase(std::find(Threads().begin(), Threads().end(), thread));
     Release(thread);
-    gChanged.notify_all();
+    Changed().notify_all();
 }
 
 HANDLE CreateThread(void *, DWORD, DWORD (*run)(void *), void *what, DWORD flags, DWORD *id)
@@ -131,7 +132,7 @@ HANDLE CreateThread(void *, DWORD, DWORD (*run)(void *), void *what, DWORD flags
     thread->mIsSuspended = (flags & CREATE_SUSPENDED) != 0;
     ThreadHandle *handle;
     {
-        std::lock_guard<std::mutex> lock(gLock);
+        std::lock_guard<std::mutex> lock(TheLock());
         Register(thread);
         handle = new ThreadHandle(thread);
         if (id != NULL)
@@ -141,8 +142,8 @@ HANDLE CreateThread(void *, DWORD, DWORD (*run)(void *), void *what, DWORD flags
         std::thread(RunThread, thread, run, what).detach();
     } catch (const std::system_error &) {
         {
-            std::lock_guard<std::mutex> lock(gLock);
-            gThreads.erase(std::find(gThreads.begin(), gThreads.end(), thread));
+            std::lock_guard<std::mutex> lock(TheLock());
+            Threads().erase(std::find(Threads().begin(), Threads().end(), thread));
             Release(thread);
         }
         delete handle;
@@ -162,7 +163,7 @@ uintptr_t _beginthreadex(void *, unsigned int stack, unsigned int (*run)(void *)
 void ExitThread(DWORD code)
 {
     Thread *thread = Current();
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     thread->mCode = code;
 }
 
@@ -183,10 +184,10 @@ DWORD ResumeThread(HANDLE handle)
         Fail();
         return (DWORD)-1;
     }
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     DWORD before = thread->mThread->mIsSuspended;
     thread->mThread->mIsSuspended = false;
-    gChanged.notify_all();
+    Changed().notify_all();
     return before;
 }
 
@@ -195,7 +196,7 @@ BOOL GetExitCodeThread(HANDLE handle, DWORD *code)
     ThreadHandle *thread = ThreadOf(handle);
     if (thread == NULL)
         return Fail();
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     *code = thread->mThread->mCode;
     return TRUE;
 }
@@ -223,15 +224,15 @@ BOOL SetThreadPriority(HANDLE handle, int priority)
 
 BOOL PostThreadMessage(DWORD id, UINT message, WPARAM first, LPARAM second)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    for (size_t i = 0; i < gThreads.size(); i++) {
-        if (gThreads[i]->mID == id) {
+    std::lock_guard<std::mutex> lock(TheLock());
+    for (size_t i = 0; i < Threads().size(); i++) {
+        if (Threads()[i]->mID == id) {
             MSG sent;
             memset(&sent, 0, sizeof(sent));
             sent.message = message;
             sent.wParam = first;
             sent.lParam = second;
-            gThreads[i]->mMessages.push_back(sent);
+            Threads()[i]->mMessages.push_back(sent);
             return TRUE;
         }
     }
@@ -242,7 +243,7 @@ BOOL PostThreadMessage(DWORD id, UINT message, WPARAM first, LPARAM second)
 BOOL PeekMessage(MSG *message, HWND, UINT, UINT, UINT how)
 {
     Thread *thread = Current();
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     if (thread->mMessages.empty())
         return FALSE;
     *message = thread->mMessages.front();
@@ -279,11 +280,11 @@ static BOOL ChangeEvent(HANDLE handle, bool isSet)
     if (event == NULL)
         return Fail();
     {
-        std::lock_guard<std::mutex> lock(gLock);
+        std::lock_guard<std::mutex> lock(TheLock());
         event->mIsSet = isSet;
     }
     if (isSet)
-        gChanged.notify_all();
+        Changed().notify_all();
     return TRUE;
 }
 
@@ -302,18 +303,18 @@ DWORD WaitForMultipleObjects(DWORD count, const HANDLE *handles, BOOL all, DWORD
     std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
     if (milliseconds != INFINITE)
         end += std::chrono::milliseconds(milliseconds);
-    std::unique_lock<std::mutex> lock(gLock);
+    std::unique_lock<std::mutex> lock(TheLock());
     for (;;) {
         for (DWORD i = 0; i < count; i++) {
             if (((PlatformHandle *)handles[i])->Take())
                 return WAIT_OBJECT_0 + i;
         }
         if (milliseconds == INFINITE)
-            gChanged.wait(lock);
+            Changed().wait(lock);
         else if (std::chrono::steady_clock::now() >= end)
             return WAIT_TIMEOUT;
         else
-            gChanged.wait_until(lock, end);
+            Changed().wait_until(lock, end);
     }
 }
 

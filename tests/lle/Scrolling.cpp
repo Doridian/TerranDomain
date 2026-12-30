@@ -20,18 +20,19 @@ struct Memory {                                 // zeros
     T *operator->() { return (T *)mBytes; }
     operator T *() { return (T *)mBytes; }
 
-    U32 mBytes[(sizeof(T) + 3) / 4];
+    void *mBytes[(sizeof(T) + sizeof(void *) - 1) / sizeof(void *)];
 };
 
 GERectangle RandomRectangle(Test &t)
 {
     float left = (float)t.Random(0, 1000);
     float top = (float)t.Random(0, 1000);
-    return GERectangle(left, top, left + t.Random(1, 1000), top + t.Random(1, 1000));
+    float right = left + t.Random(1, 1000);
+    return GERectangle(left, top, right, top + t.Random(1, 1000));
 }
 
 // instead of the other ScrollText
-void __fastcall ScrollText(UITLScrolling *, int, float linesPerSecond, S32 startDelay, S32 endDelay,
+void __fastcall ScrollText(OF_THIS(UITLScrolling *), float linesPerSecond, S32 startDelay, S32 endDelay,
                                   S32 startOffset, S32 endOffset)
 {
     sTest->Put(linesPerSecond);
@@ -66,7 +67,9 @@ DIFFTEST(ScrollTextInTime, "?ScrollText@UITLScrolling@@QAEXKK@Z")
             label->mTextRectangle.SetBottom(label->mTextRectangle.GetBottom() + t.RandomFloat(-1.0f, 1.0f));
             label->mRectangle.SetBottom(label->mRectangle.GetBottom() + t.RandomFloat(-1.0f, 1.0f));
         }
-        (label->*scroll)(t.Random(0, 30000) * t.Random(1, 4), t.Random());
+        U32 time = t.Random(0, 30000);
+        U32 factor = t.Random(1, 4);
+        (label->*scroll)(time * factor, t.Random());
     }
 }
 

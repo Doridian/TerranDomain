@@ -26,7 +26,7 @@ struct Memory {                                 // zeros
     T *operator->() { return (T *)mBytes; }
     operator T *() { return (T *)mBytes; }
 
-    U32 mBytes[(sizeof(T) + 3) / 4];
+    void *mBytes[(sizeof(T) + sizeof(void *) - 1) / sizeof(void *)];
 };
 
 Test *sTest;
@@ -45,7 +45,7 @@ S32 IsChannelBusyPlaying(U32 channel)
 {
     sTest->Put("IsChannelBusyPlaying");
     sTest->Put(channel);
-    sTest->Put((U32)_controlfp(0, 0) & (_MCW_PC | _MCW_RC));
+    sTest->PutOwn((U32)_controlfp(0, 0) & (_MCW_PC | _MCW_RC));
     if (channel == 99)                          // the one that is played once
         return kSEChannelBusy;
     return sTest->OneIn(3) ? kSEChannelFree : sTest->Random(kSEChannelFree - 2, kSEChannelFree - 1);

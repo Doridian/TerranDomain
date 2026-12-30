@@ -20,6 +20,7 @@
 // 1 if they differ, 2 if it can't run, 4 if one crashed and 5 if it takes too
 // long.
 #include "Difftest.h"
+#include "Record.h"
 
 #include <float.h>
 #include <new.h>
@@ -166,6 +167,20 @@ static DWORD __stdcall Wait(DWORD count, const HANDLE *handles, BOOL all, DWORD 
     return WaitForMultipleObjectsEx(count, handles, all, milliseconds, FALSE);
 }
 
+static BOOL __stdcall MeasureFont(HDC, TEXTMETRIC *metrics)
+{
+    memset(metrics, 0, sizeof(*metrics));
+    metrics->tmHeight = kFontHeight;
+    return TRUE;
+}
+
+static BOOL __stdcall Measure(HDC, const char *text, int length, SIZE *size)
+{
+    size->cx = MeasureText(text, length);
+    size->cy = kFontHeight;
+    return TRUE;
+}
+
 static struct Hook {
     const char *mName;
     void *mFunction;
@@ -176,6 +191,8 @@ static struct Hook {
     { "timeBeginPeriod", (void *)BeginPeriod },
     { "timeEndPeriod", (void *)EndPeriod },
     { "WaitForMultipleObjects", (void *)Wait },
+    { "GetTextMetricsA", (void *)MeasureFont },
+    { "GetTextExtentPoint32A", (void *)Measure },
     { "GetVersion", (void *)GetSystemVersion },
     { "QueryPerformanceCounter", (void *)GetCounter },
     { "QueryPerformanceFrequency", (void *)GetFrequency },
@@ -375,68 +392,6 @@ void *Test::Address(const char *name) const
 
 // --- the tests
 
-U32 Test::Random()
-{
-    // xorshift: nothing of the generators under test
-    mSeed ^= mSeed << 13;
-    mSeed ^= mSeed >> 17;
-    mSeed ^= mSeed << 5;
-    return mSeed;
-}
-
-S32 Test::Random(S32 low, S32 high)
-{
-    U32 count = (U32)(high - low) + 1;
-    return count == 0 ? (S32)Random() : low + (S32)(Random() % count);
-}
-
-float Test::RandomFloat()
-{
-    static const U32 kSpecial[] = {
-        0x00000000, 0x80000000, 0x3f800000, 0xbf800000, 0x3f7fffff, 0x3f800001, 0xbf7fffff, 0xbf800001,
-        0x00000001, 0x80000001, 0x007fffff, 0x00800000, 0x7f7fffff, 0xff7fffff, 0x7f800000, 0xff800000,
-        0x7fc00000, 0xffc00000, 0x40490fdb, 0xc0490fdb, 0x3fc90fdb, 0xbfc90fdb, 0x3f000000, 0xbf000000,
-    };
-    U32 bits = OneIn(4) ? kSpecial[Random(0, sizeof(kSpecial) / sizeof(*kSpecial) - 1)] : Random();
-    if ((bits & 0x7f800000) == 0x7f800000 && (bits & 0x7fffff) != 0)
-        bits |= 0x400000;       // a signalling NaN changes when it's passed on
-    float value;
-    memcpy(&value, &bits, sizeof(value));
-    return value;
-}
-
-float Test::RandomFloat(float low, float high)
-{
-    return (float)(low + (double)Random() / 4294967295.0 * ((double)high - low));
-}
-
-void Test::RandomText(char *text, S32 maximumLength, const char *characters)
-{
-    S32 length = Random(0, maximumLength);
-    S32 count = characters != 0 ? strlen(characters) : 0;
-    for (S32 i = 0; i < length; i++)
-        text[i] = count > 0 ? characters[Random(0, count - 1)] : (char)Random(1, 255);
-    text[length] = '\0';
-}
-
-void Test::Put(const void *data, U32 size)
-{
-    if (mSize + size > mRoom) {
-        mRoom = (mSize + size) * 2;
-        mData = (char *)realloc(mData, mRoom);
-    }
-    memcpy(mData + mSize, data, size);
-    mSize += size;
-}
-
-void Test::Put(const char *text)
-{
-    if (text == 0)
-        Put((S32)-1);
-    else
-        Put(text, strlen(text) + 1);
-}
-
 struct FPU {
     U32 mControl;
     U32 mStatus;
@@ -454,24 +409,22 @@ bool Test::Case(U32 count)
     __asm fnstenv fpu
     __asm fldcw word ptr fpu.mControl
     if (mCase > 0) {
-        Put((fpu.mControl & 0xffff) << 16 | (fpu.mTags & 0xffff));
-        Put(sLiveBlocks);
-        Put(sLiveBytes);
-        Put(sNews);
-        Put(sNewBytes);
-        Put(sOverruns);
+        PutOwn((fpu.mControl & 0xffff) << 16 | (fpu.mTags & 0xffff));
+        PutOwn(sLiveBlocks);
+        PutOwn(sLiveBytes);
+        PutOwn(sNews);
+        PutOwn(sNewBytes);
+        PutOwn(sOverruns);
     }
     __asm fninit
     _controlfp(sPrecision, _MCW_PC);
-    if (mCase >= count || mCase >= kMaximumCases)
-        return false;
-    mCases[mCase++] = mSize;
-    mSeed = mCase * 0x9e3779b9;
-    if (mSeed == 0)
-        mSeed = 1;
-    Random();
-    Random();
-    return true;
+    return NextCase(count < kMaximumCases ? count : kMaximumCases);
+}
+
+bool Test::IsNotForPort()
+{
+    LeaveOut();
+    return false;
 }
 
 static void EmptyIt(const char *directory)
@@ -519,18 +472,12 @@ public:
         return t.Address(name);
     }
     static bool Compare(const Test &original, const Test &ours, const char *precision);
+    static void WriteRecord(const Test &t, const char *path);
 };
 
 void Runner::Run(Test &t, const TestEntry &entry, bool isOriginal)
 {
-    t.mName = entry.mName;
-    t.mIsOriginal = isOriginal;
-    t.mCase = 0;
-    t.mSeed = 1;
-    t.mSize = 0;
-    t.mRoom = 1 << 20;
-    t.mData = (char *)malloc(t.mRoom);
-    t.mCases = (U32 *)malloc(kMaximumCases * sizeof(U32));
+    t.Start(entry.mName, isOriginal, kMaximumCases);
     sWhat = "the original's static initialisers";
     if (sIsProgram)
         StartVariables();
@@ -569,6 +516,22 @@ bool Runner::Compare(const Test &original, const Test &ours, const char *precisi
         printf("\n");
     }
     return false;
+}
+
+// What the native build's functions are compared with
+void Runner::WriteRecord(const Test &t, const char *path)
+{
+    RecordHeader header;
+    HashRecord(t.mRecord, t.mRecordSize, header.mHash);
+    header.mCases = t.mCase;
+    header.mSize = t.mRecordSize;
+    FILE *file = fopen(path, "wb");
+    if (file == 0)
+        Fail("can't write", path);
+    fwrite(&header, sizeof(header), 1, file);
+    fwrite(t.mRecordCases, sizeof(U32), t.mCase, file);
+    fwrite(t.mRecord, 1, t.mRecordSize, file);
+    fclose(file);
 }
 
 static LONG __stdcall ReportCrash(EXCEPTION_POINTERS *what)
@@ -694,6 +657,9 @@ int main(int argc, char **argv)
         if (!Runner::Compare(original, ours, kPrecisions[i].mName))
             result = kDiffer;
         cases += original.GetCase();
+        char record[MAX_PATH];
+        if (kPrecisions[i].mFlag == _PC_53 && GetEnvironmentVariable("TD_RECORD", record, sizeof(record)) != 0)
+            Runner::WriteRecord(original, record);
     }
     printf("%lu cases\n", cases);
     fflush(stdout);

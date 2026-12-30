@@ -21,18 +21,37 @@ static float Coordinate(Test &t)
     return t.RandomFloat(-500.0f, 500.0f);
 }
 
-static GE3DPoint RandomPoint(Test &t) { return GE3DPoint(Coordinate(t), Coordinate(t), Coordinate(t)); }
-static GEVector RandomVector(Test &t) { return GEVector(Coordinate(t), Coordinate(t), Coordinate(t)); }
+static GE3DPoint RandomPoint(Test &t)
+{
+    float x = Coordinate(t);
+    float y = Coordinate(t);
+    float z = Coordinate(t);
+    return GE3DPoint(x, y, z);
+}
+static GEVector RandomVector(Test &t)
+{
+    float x = Coordinate(t);
+    float y = Coordinate(t);
+    float z = Coordinate(t);
+    return GEVector(x, y, z);
+}
+static GE3DLine RandomLine(Test &t)
+{
+    GE3DPoint start = RandomPoint(t);
+    GEVector direction = RandomVector(t);
+    return GE3DLine(start, direction);
+}
 
 DIFFTEST(LineSphere, "?Intersects@GE3DLine@@QBE_NABVGE3DPoint@@MAAM@Z")
 {
     bool (GE3DLine::*intersects)(const GE3DPoint &, float, float &) const;
     t.Function(intersects);
     while (t.Case(100000)) {
-        GE3DLine line(RandomPoint(t), RandomVector(t));
+        GE3DLine line = RandomLine(t);
         GE3DPoint center = RandomPoint(t);
+        float radius = t.OneIn(3) ? Coordinate(t) : t.RandomFloat(0.0f, 1000.0f);
         float at = 1234.0f;
-        t.Put((line.*intersects)(center, t.OneIn(3) ? Coordinate(t) : t.RandomFloat(0.0f, 1000.0f), at));
+        t.Put((line.*intersects)(center, radius, at));
         t.Put(at);
     }
 }
@@ -42,8 +61,10 @@ DIFFTEST(LineLine2D, "GE3DLine::IntersectsIn2D")
     bool (GE3DLine::*intersects)(const GE3DLine &, float &, float &) const;
     t.Function(intersects);
     while (t.Case(100000)) {
-        GE3DLine line(RandomPoint(t), RandomVector(t));
-        GE3DLine other(RandomPoint(t), t.OneIn(10) ? line.GetDirection() : RandomVector(t));
+        GE3DLine line = RandomLine(t);
+        GE3DLine other = RandomLine(t);
+        if (t.OneIn(10))
+            other.SetDirection(line.GetDirection());
         float at = 1234.0f;
         float otherAt = 1235.0f;
         t.Put((line.*intersects)(other, at, otherAt));
@@ -63,7 +84,7 @@ DIFFTEST(QuaternionNormalize, "GEQuaternion::Normalize")
         quaternion.mZ = Coordinate(t);
         quaternion.mW = Coordinate(t);
         (quaternion.*normalize)();
-        t.Put(&quaternion, sizeof(quaternion));
+        t.PutFloats(&quaternion, sizeof(quaternion));
     }
 }
 
@@ -89,9 +110,9 @@ DIFFTEST(TransformationApply, "?Apply@GETransformation@@QBEXABV1@AAV1@@Z")
         // the result may be either of the two
         S32 which = t.Random(0, 4);
         (first.*apply)(which == 0 ? first : second, which == 1 ? first : which == 2 ? second : result);
-        t.Put(&first, sizeof(first));
-        t.Put(&second, sizeof(second));
-        t.Put(&result, sizeof(result));
+        t.PutFloats(&first, sizeof(first));
+        t.PutFloats(&second, sizeof(second));
+        t.PutFloats(&result, sizeof(result));
     }
 }
 
@@ -107,7 +128,7 @@ static void TestOrientation(Test &t)
         for (int i = 0; i < 3; i++)
             angles[i] = t.OneIn(8) ? 0.0f : t.OneIn(8) ? t.Random(-4, 4) * 1.5707964f : t.RandomFloat(-20.0f, 20.0f);
         (transformation.*set)(angles[0], angles[1], angles[2]);
-        t.Put(&transformation, sizeof(transformation));
+        t.PutFloats(&transformation, sizeof(transformation));
     }
 }
 
@@ -118,7 +139,7 @@ DIFFTEST(CollapseCost, "GELODMetaVertex::ComputeEdgeCollapseCost")
 {
     typedef UList<GELODVertex *> Vertices;
     typedef UList<GELODMetaVertex *> MetaVertices;
-    double (GELODMetaVertex::*computeCost)(GELODMetaVertex *);
+    FloatResult (GELODMetaVertex::*computeCost)(GELODMetaVertex *);
     void (GELODVertex::*constructVertex)(GE3DPoint &, U32);
     void (GELODPolygon::*constructPolygon)(GELODVertex *, GELODVertex *, GELODVertex *);
     void (Vertices::*insert)(GELODVertex *const &);
@@ -140,7 +161,9 @@ DIFFTEST(CollapseCost, "GELODMetaVertex::ComputeEdgeCollapseCost")
         S32 y;
         for (x = 0; x < kSide; x++) {
             for (y = 0; y < kSide; y++) {
-                GE3DPoint position((float)x, y * t.RandomFloat(0.9f, 1.1f), t.RandomFloat(-height, height));
+                float side = y * t.RandomFloat(0.9f, 1.1f);
+                float z = t.RandomFloat(-height, height);
+                GE3DPoint position((float)x, side, z);
                 for (S32 copy = 0; copy < 2; copy++) {
                     GELODVertex *vertex = (GELODVertex *)operator new(sizeof(GELODVertex));
                     (vertex->*constructVertex)(position, x * kSide + y);
@@ -171,7 +194,7 @@ DIFFTEST(CollapseCost, "GELODMetaVertex::ComputeEdgeCollapseCost")
         UListNode<GELODMetaVertex *> *to;
         for (from = metaVertices.GetFirst(); from != 0; from = from->mNext) {
             for (to = metaVertices.GetFirst(); to != 0; to = to->mNext)
-                t.Put((from->mData->*computeCost)(to->mData));
+                t.PutFloat((from->mData->*computeCost)(to->mData));
         }
     }
 }

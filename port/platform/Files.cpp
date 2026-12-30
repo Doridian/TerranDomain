@@ -29,8 +29,9 @@ struct Place {
 };
 
 // never destroyed: threads may still run when the program ends
-static std::mutex &gLock = *new std::mutex;
-static std::map<char, std::vector<Layer> > &gDrives = *new std::map<char, std::vector<Layer> >;
+// functions: the constructors of the engine's globals come here before ours have run
+static std::mutex &TheLock() { static std::mutex &made = *new std::mutex; return made; }
+static std::map<char, std::vector<Layer> > &Drives() { static std::map<char, std::vector<Layer> > &made = *new std::map<char, std::vector<Layer> >; return made; }
 
 static char Upper(char c) { return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c; }
 
@@ -47,22 +48,22 @@ static bool IsNameBefore(const std::string &a, const std::string &b)
 
 void PlatformMount(char drive, const std::string &directory, bool isWritable)
 {
-    std::lock_guard<std::mutex> lock(gLock);
+    std::lock_guard<std::mutex> lock(TheLock());
     Layer layer = { fs::absolute(directory), isWritable };
-    gDrives[Upper(drive)].push_back(layer);
+    Drives()[Upper(drive)].push_back(layer);
 }
 
 void PlatformUnmountAll()
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    gDrives.clear();
+    std::lock_guard<std::mutex> lock(TheLock());
+    Drives().clear();
 }
 
 static std::vector<Layer> LayersOf(char drive)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    std::map<char, std::vector<Layer> >::iterator found = gDrives.find(drive);
-    return found != gDrives.end() ? found->second : std::vector<Layer>();
+    std::lock_guard<std::mutex> lock(TheLock());
+    std::map<char, std::vector<Layer> >::iterator found = Drives().find(drive);
+    return found != Drives().end() ? found->second : std::vector<Layer>();
 }
 
 static Place Parse(const char *path)
@@ -622,7 +623,7 @@ public:
     size_t mSize;
 };
 
-static std::map<const void *, size_t> &gViews = *new std::map<const void *, size_t>;
+static std::map<const void *, size_t> &Views() { static std::map<const void *, size_t> &made = *new std::map<const void *, size_t>; return made; }
 
 HANDLE CreateFileMapping(HANDLE handle, void *, DWORD, DWORD, DWORD, LPCSTR)
 {
@@ -643,18 +644,18 @@ void *MapViewOfFile(HANDLE handle, DWORD, DWORD, DWORD, DWORD)
         Fail(kErrorInvalidParameter);
         return NULL;
     }
-    std::lock_guard<std::mutex> lock(gLock);
-    gViews[view] = mapping->mSize;
+    std::lock_guard<std::mutex> lock(TheLock());
+    Views()[view] = mapping->mSize;
     return view;
 }
 
 BOOL UnmapViewOfFile(const void *view)
 {
-    std::lock_guard<std::mutex> lock(gLock);
-    std::map<const void *, size_t>::iterator found = gViews.find(view);
-    if (found == gViews.end())
+    std::lock_guard<std::mutex> lock(TheLock());
+    std::map<const void *, size_t>::iterator found = Views().find(view);
+    if (found == Views().end())
         return Fail(kErrorInvalidParameter);
     munmap((void *)view, found->second);
-    gViews.erase(found);
+    Views().erase(found);
     return TRUE;
 }

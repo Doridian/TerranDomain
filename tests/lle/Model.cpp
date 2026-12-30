@@ -23,25 +23,18 @@ struct Arrays {
     GEVertexArray *CreateVertexArray(U32 type, U32 size) { return new Vertices(type, size); }
 };
 
-enum { kCreatePolygonArraySlot = 10, kCreateVertexArraySlot = 11, kSlotCount = 80 };
+enum { kSlotCount = 80 };
 
 static void UseRenderer(Test &t)
 {
     static void *slots[kSlotCount];
-    static U32 object[sizeof(GERasterizer) / 4];
+    static void *object[sizeof(GERasterizer) / sizeof(void *)];
     GERasterizer **active;
-    union {
-        GEPolygonArray *(Arrays::*mPolygons)(U32);
-        GEVertexArray *(Arrays::*mVertices)(U32, U32);
-        void *mAddress;
-    } function;
 
-    function.mPolygons = &Arrays::CreatePolygonArray;
-    slots[kCreatePolygonArraySlot] = function.mAddress;
-    function.mVertices = &Arrays::CreateVertexArray;
-    slots[kCreateVertexArraySlot] = function.mAddress;
-    object[0] = (U32)slots;
-    object[sizeof(GERasterizer) / 4 - 1] = 1;           // mScreenID
+    slots[SLOT(10, &GERasterizer::CreatePolygonArray)] = MemberAddress(&Arrays::CreatePolygonArray);
+    slots[SLOT(11, &GERasterizer::CreateVertexArray)] = MemberAddress(&Arrays::CreateVertexArray);
+    object[0] = slots;
+    ((GERasterizer *)object)->SetScreenID(1);
     t.Find("GERasterizer::sActiveRasterizer", active);
     *active = (GERasterizer *)object;
 }
@@ -113,7 +106,9 @@ struct ModelSide {
             GEMaterial *material = model->mMaterials[i];
             material->SetName(UString(t.OneIn(3) ? "player color" : "other"));
             material->SetOpacity(t.RandomFloat(0.0f, 1.0f));
-            material->SetColor(GEColor(t.RandomFloat(0.0f, 1.0f), t.RandomFloat(0.0f, 1.0f), 0.5f));
+            float red = t.RandomFloat(0.0f, 1.0f);
+            float green = t.RandomFloat(0.0f, 1.0f);
+            material->SetColor(GEColor(red, green, 0.5f));
             material->SetTextureIndex(t.Random(0, 3));
             material->SetVertexStartingIndex(vertexStart);
             material->SetVertexRangeLength(width * height);
@@ -123,14 +118,21 @@ struct ModelSide {
                     GEVertexArray *vertices = model->mVertexArrays[frame];
                     U32 at = vertexStart + order[j];
                     // now and then two in the same place
-                    GE3DPoint point((float)(j % width) + t.RandomFloat(-bumps, bumps),
-                                    (float)(j / width) + t.RandomFloat(-bumps, bumps),
-                                    t.RandomFloat(-bumps, bumps));
+                    float x = (float)(j % width) + t.RandomFloat(-bumps, bumps);
+                    float y = (float)(j / width) + t.RandomFloat(-bumps, bumps);
+                    float z = t.RandomFloat(-bumps, bumps);
+                    GE3DPoint point(x,
+                                    y,
+                                    z);
                     if (j > 0 && t.OneIn(20))
                         vertices->GetPoint(point, vertexStart + order[j - 1]);
+                    float normalX = t.RandomFloat(-1.0f, 1.0f);
+                    float normalY = t.RandomFloat(-1.0f, 1.0f);
+                    float u = t.RandomFloat(0.0f, 1.0f);
+                    float v = t.RandomFloat(0.0f, 1.0f);
                     vertices->SetVertex(GEColor(0.25f, 0.5f, 1.0f), point,
-                                        GEVector(t.RandomFloat(-1.0f, 1.0f), t.RandomFloat(-1.0f, 1.0f), 0.5f),
-                                        GETextureCoordinate(t.RandomFloat(0.0f, 1.0f), t.RandomFloat(0.0f, 1.0f)),
+                                        GEVector(normalX, normalY, 0.5f),
+                                        GETextureCoordinate(u, v),
                                         1.0f, at);
                 }
             }
@@ -155,8 +157,10 @@ struct ModelSide {
             for (int row = 0; row < 4; row++)
                 for (int column = 0; column < 4; column++)
                     transform.mElements[row][column] = row == column ? 1.0f : 0.0f;
-            for (i = 0; i < tagPointCount; i++)
-                model->mTagPoints[frame][i] = GE3DPoint(t.RandomFloat(-9.0f, 9.0f), 1.0f, t.RandomFloat(-9.0f, 9.0f));
+            for (i = 0; i < tagPointCount; i++) {
+                float x = t.RandomFloat(-9.0f, 9.0f);
+                model->mTagPoints[frame][i] = GE3DPoint(x, 1.0f, t.RandomFloat(-9.0f, 9.0f));
+            }
         }
         for (i = 0; i < tagPointCount; i++) {
             char name[8];
@@ -172,14 +176,14 @@ static void PutModel(Test &t, GEModel *model)
     U32 i;
     U32 j;
     t.Put((const char *)model->mName);
-    t.Put(&model->mCenterPoint, sizeof(GE3DPoint));
+    t.PutFloats(&model->mCenterPoint, sizeof(GE3DPoint));
     t.Put(&model->mGraphicsScale, 5 * sizeof(U32));     // to the next frame
     t.Put(&model->mSubModelCount, 7 * sizeof(U32));     // the counts
     t.Put(model->mSharedFrames.size());
     t.Put(model->mParentModel == 0);
     for (i = 0; i < model->mFrameCount; i++) {
-        t.Put(&model->mInternalTransforms[i], sizeof(GETransformation));
-        t.Put(&model->mBoundingBoxes[i], sizeof(GEBoundingBox));
+        t.PutFloats(&model->mInternalTransforms[i], sizeof(GETransformation));
+        t.PutFloats(&model->mBoundingBoxes[i], sizeof(GEBoundingBox));
         t.Put(model->mBoundingRadii[i]);
         // which frames share
         for (j = 0; j <= i; j++) {
@@ -188,9 +192,9 @@ static void PutModel(Test &t, GEModel *model)
         }
         Vertices *vertices = (Vertices *)model->mVertexArrays[i];
         t.Put(vertices->mType);
-        t.Put(vertices->mVertices, vertices->mSize * sizeof(Vertex));
+        t.PutFloats(vertices->mVertices, vertices->mSize * sizeof(Vertex));
         if (model->mTagPointCount > 0)
-            t.Put(model->mTagPoints[i], model->mTagPointCount * sizeof(GE3DPoint));
+            t.PutFloats(model->mTagPoints[i], model->mTagPointCount * sizeof(GE3DPoint));
     }
     t.Put(model->mGraphicsBoundingBox - model->mBoundingBoxes);
     t.Put(model->mGraphicsTagPoints == model->mTagPoints[0]);
@@ -205,7 +209,7 @@ static void PutModel(Test &t, GEModel *model)
     for (i = 0; i < model->mMaterialCount; i++) {
         GEMaterial *material = model->mMaterials[i];
         t.Put((const char *)material->mName);
-        t.Put(&material->mColor, sizeof(GEColor));
+        t.PutFloats(&material->mColor, sizeof(GEColor));
         t.Put(material->mOpacity);
         t.Put(material->mTextureCount);
         t.Put(material->mTextureIndex);
@@ -244,6 +248,8 @@ DIFFTEST(ModelAllocate, "GEModel::AllocateInternalData")
         // take two each, and there are two arrays that aren't. The last are the
         // materials' array and the first material
         bool fails = shared.empty() && t.OneIn(2);
+        if (fails && t.IsNotForPort())
+            continue;
         U32 which = t.Random(1, model->mTagPointCount > 0 ? 7 + frameCount : 7);
         if (fails)
             gSystem.mFailingNew = 1 + 2 * frameCount + 1 + 2 + which;
@@ -271,16 +277,19 @@ DIFFTEST(ModelCopy, "??0GEModel@@QAE@ABV0@@Z")
     while (t.Case(500)) {
         GEModel *model = side.Make(t, t.Random(1, 3), 4);
         S32 i;
-        for (i = t.Random(0, 5); i > 0; i--)
-            model->mSharedFrames[t.Random(50, 60)] = t.Random(0, 9);
+        for (i = t.Random(0, 5); i > 0; i--) {
+            U32 shared = t.Random(50, 60);
+            model->mSharedFrames[shared] = t.Random(0, 9);
+        }
         // a number of its own in each field that is only copied
         float number = 1.0f;
         for (float *field = (float *)&model->mPreModelTransform; field < (float *)&model->mName; field++)
             *field = number += 1.0f;
         for (i = 0; i < 5; i++)                 // to the next frame
             ((U32 *)&model->mGraphicsScale)[i] = 100 + i;
-        for (i = 0; i < 10; i++)                // to the number of groups
-            ((U32 *)&model->mLegacyPolygons)[i] = 200 + i;
+        U32 *legacy;
+        for (legacy = (U32 *)&model->mLegacyPolygons; legacy <= &model->mLegacyGroupCount; legacy++)
+            *legacy = 200 + (legacy - (U32 *)&model->mLegacyPolygons);
         for (i = 0; i < kClipPlaneCount; i++)
             model->mClipToPlane[i] = t.OneIn(2);
         model->mManager = (GEModelManager *)300;
@@ -288,16 +297,22 @@ DIFFTEST(ModelCopy, "??0GEModel@@QAE@ABV0@@Z")
         model->mParentModel = (GEModel *)302;
         GEModel *copied = (GEModel *)operator new(sizeof(GEModel));
         (copied->*copy)(*model);
-        for (i = 1; i < sizeof(GEModel) / 4; i++)
-            if (i < ((U32 *)&model->mName - (U32 *)model) || i >= ((U32 *)&model->mInternalTransforms - (U32 *)model))
-                t.Put(((U32 *)copied)[i] == ((U32 *)model)[i]);
-        for (i = 0; i < 10; i++)
-            ((U32 *)&model->mLegacyPolygons)[i] = 0;
+        U32 differing = 0;                      // but the first field, the table of virtual functions
+        for (i = sizeof(void *) / 4; i < sizeof(GEModel) / 4; i++) {
+            if (i < ((U32 *)&model->mName - (U32 *)model) || i >= ((U32 *)&model->mInternalTransforms - (U32 *)model)) {
+                bool isSame = ((U32 *)copied)[i] == ((U32 *)model)[i];
+                t.PutOwn(isSame);
+                differing += !isSame;
+            }
+        }
+        t.Put(differing);
+        for (legacy = (U32 *)&model->mLegacyPolygons; legacy <= &model->mLegacyGroupCount; legacy++)
+            *legacy = 0;
         model->mManager = 0;
         model->mSubModels = 0;
         model->mParentModel = copied->mParentModel = 0;
-        t.Put(&model->mSharedFrames, 2);
-        t.Put(&copied->mSharedFrames, 2);
+        t.PutOwn(&model->mSharedFrames, 2);
+        t.PutOwn(&copied->mSharedFrames, 2);
         PutModel(t, copied);
         GEModel::FrameMap::iterator frame;
         for (frame = copied->mSharedFrames.begin(); frame != copied->mSharedFrames.end(); ++frame) {
@@ -347,7 +362,7 @@ static U32 GetNativeError()
 
 DIFFTEST(ModelLoad, "GEModel::Load")
 {
-    Replace(t, "ESGetNativeError", GetNativeError);
+    Replace(t, "ESGetNativeError", (void *)GetNativeError);
     S32 (GEModel::*load)(FSFileSpec &, GEModel::FrameMap &, bool);
     S32 (GEModel::*save)(FSFileSpec &);
     t.Function(load);
@@ -379,7 +394,7 @@ DIFFTEST(ModelLoad, "GEModel::Load")
         // Now and then a file that isn't a model's or has another version. None
         // that's too short: Load goes on with what its variables happen to hold
         if (t.OneIn(4)) {
-            HANDLE handle = CreateFileA(path, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, 0, 0);
+            HANDLE handle = CreateFile(path, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, 0, 0);
             DWORD count;
             SetFilePointer(handle, start + t.Random(0, 7), 0, FILE_BEGIN);
             WriteFile(handle, "\x05", 1, &count, 0);
@@ -469,8 +484,8 @@ DIFFTEST(ModelConvert, "GEModel::ConvertLegacyModel")
         S32 variety = t.Random(0, 3);
         for (i = 0; i < polygonCount; i++) {
             for (j = 0; j < 3; j++) {
-                model->mLegacyPolygons[i].mTextureCoordinates[j] =
-                    GETextureCoordinate((float)t.Random(0, variety), (float)t.Random(0, 1));
+                float u = (float)t.Random(0, variety);
+                model->mLegacyPolygons[i].mTextureCoordinates[j] = GETextureCoordinate(u, (float)t.Random(0, 1));
                 model->mLegacyPolygons[i].mVertices[j] = t.Random(0, vertexCount - 1);
             }
         }
@@ -588,12 +603,12 @@ DIFFTEST(ModelManagerCopy, "??0GEModelManager@@QAE@ABV0@@Z")
         }
         manager->mMemoryFootprint = t.Random();
         (copied->*copy)(*manager);
-        t.Put(&copied->mModels, 2);
+        t.PutOwn(&copied->mModels, 2);
         t.Put(copied->mModels.size());
         GEModelManager::ModelMap::iterator model;
         for (model = copied->mModels.begin(); model != copied->mModels.end(); ++model) {
             t.Put((const char *)model->first);
-            t.Put((U32)model->second);
+            t.Put((U32)(UPTR)model->second);
         }
         t.Put(copied->mModelPath == 0);
         t.Put(copied->mCriticalSection == manager->mCriticalSection);
@@ -625,16 +640,16 @@ DIFFTEST(TextureManagerCopy, "??0GETextureManager@@QAE@ABV0@@Z")
         manager->mMemoryFootprint = t.Random();
         manager->mScreen = (GEScreen *)t.Random();
         (copied->*copy)(*manager);
-        t.Put(&copied->mTextures, 2);
+        t.PutOwn(&copied->mTextures, 2);
         t.Put(copied->mTextures.size());
         GETextureManager::TextureMap::iterator texture;
         for (texture = copied->mTextures.begin(); texture != copied->mTextures.end(); ++texture) {
             t.Put((const char *)texture->first);
-            t.Put((U32)texture->second);
+            t.Put((U32)(UPTR)texture->second);
         }
         t.Put(copied->mTexturePath == 0);
         t.Put(copied->mCriticalSection == manager->mCriticalSection);
-        t.Put((U32)copied->mScreen);
+        t.Put((U32)(UPTR)copied->mScreen);
         t.Put(copied->mMemoryFootprint);
         manager->mTextures.clear();
         (manager->*destroy)();
@@ -657,12 +672,16 @@ DIFFTEST(RhombusRotation, "GERhombus::ComputeRotation")
     GERhombus *rhombus = (GERhombus *)operator new(sizeof(GERhombus));
     (rhombus->*construct)();
     while (t.Case(50000)) {
-        rhombus->mRectangle = GERectangle(t.RandomFloat(-900.0f, 900.0f), t.RandomFloat(-900.0f, 900.0f),
-                                          t.RandomFloat(-900.0f, 900.0f), t.RandomFloat(-900.0f, 900.0f));
+        float left = t.RandomFloat(-900.0f, 900.0f);
+        float top = t.RandomFloat(-900.0f, 900.0f);
+        float right = t.RandomFloat(-900.0f, 900.0f);
+        float bottom = t.RandomFloat(-900.0f, 900.0f);
+        rhombus->mRectangle = GERectangle(left, top,
+                                          right, bottom);
         rhombus->mRotation = t.OneIn(4) ? 0.0f : t.RandomFloat(-7.0f, 7.0f);
         ((Vertices *)rhombus->mVertexArray)->mVertices[t.Random(0, 3)].mPoint.SetZ(t.RandomFloat(-1.0f, 1.0f));
         (rhombus->*rotate)();
-        t.Put(((Vertices *)rhombus->mVertexArray)->mVertices, 4 * sizeof(Vertex));
+        t.PutFloats(((Vertices *)rhombus->mVertexArray)->mVertices, 4 * sizeof(Vertex));
         t.Put(rhombus->mRotation);
     }
     (rhombus->*destroy)();
