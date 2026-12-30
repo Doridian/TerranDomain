@@ -27,4 +27,14 @@ typedef unsigned short U16;
 #define UNCHANGED
 #endif
 
+// A float that VC6 had in a register of the FPU, where it isn't rounded: a local variable, what a function
+// returns, a parameter of an inline function. The port computes in doubles and rounds where a float is
+// stored, so there it's a double. A parameter also needs it where there is an overload for a S32, as the
+// port's sums and products of floats are doubles (docs/PORT.md, "Floating point").
+#ifdef PORT
+typedef double KEPT;
+#else
+#define KEPT float
+#endif
+
 #endif

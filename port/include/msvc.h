@@ -73,4 +73,8 @@ namespace std { extern void (*gPointerToAssertFunction)(const char *, unsigned l
 #define _PC_53 0x00010000
 #define _PC_64 0x00000000
 
+// flags.txt's -ffp-eval-method=double once more: clang (23) forgets that one when it reads a precompiled header,
+// and computes in floats. Last, as it's for all that follows
+#pragma clang fp eval_method(double)
+
 #endif

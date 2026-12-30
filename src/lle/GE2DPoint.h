@@ -18,7 +18,7 @@ public:
 #if defined(GE2DPOINT_XY_IMPORTED) && !defined(PORT)
     GE2DPoint(float x, float y);                        // as below, for this one
 #else
-    GE2DPoint(float x, float y)
+    GE2DPoint(KEPT x, KEPT y)
     {
         SPEND(1, -x);                                   // for the inliner: it cost more than what it leaves
         mX = x;
@@ -41,9 +41,9 @@ public:
     bool operator!=(const GE2DPoint &other) const { return mX != other.mX || mY != other.mY; }
 
     void Clear() { mX = 0.0f; mY = 0.0f; }
-    void SetX(float x) { mX = x; }
+    void SetX(KEPT x) { mX = x; }
     void SetX(S32 x) { mX = (float)x; }
-    void SetY(float y) { mY = y; }
+    void SetY(KEPT y) { mY = y; }
     void SetY(S32 y) { mY = (float)y; }
     void SetXY(float x, float y) { mX = x; mY = y; }
     void SetToMiddle(S32 x, S32 y) { mX = x + 0.5f; mY = y + 0.5f; }    // of a tile (our name)

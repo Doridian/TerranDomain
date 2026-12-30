@@ -40,7 +40,7 @@ inline float UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
 // squares is added (GE3DLine::Intersects with a sphere)
 #define UM_SQUARE(value) ((value) * (value))
 
-inline float UMAbs(float value) { return value < 0.0f ? -value : value; }
+inline KEPT UMAbs(KEPT value) { return value < 0.0f ? -value : value; }
 inline S32 UMAbs(S32 value) { return value >= 0 ? value : -value; }
 
 // The nearest integer, a half to the greater one. Written out, not with URound:

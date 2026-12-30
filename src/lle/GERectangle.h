@@ -32,7 +32,7 @@ public:
         mRight = (float)right;
         mBottom = (float)bottom;
     }
-    GERectangle(float left, float top, float right, float bottom)
+    GERectangle(KEPT left, KEPT top, KEPT right, KEPT bottom)
     {
         mLeft = left;
         mTop = top;
@@ -120,13 +120,13 @@ public:
         center.SetX((mRight - mLeft) * 0.5f + mLeft);
         center.SetY((mBottom - mTop) * 0.5f + mTop);
     }
-    void SetLeft(float left) { mLeft = left; }
+    void SetLeft(KEPT left) { mLeft = left; }
     void SetLeft(S32 left) { mLeft = (float)left; }
-    void SetTop(float top) { mTop = top; }
+    void SetTop(KEPT top) { mTop = top; }
     void SetTop(S32 top) { mTop = (float)top; }
-    void SetRight(float right) { mRight = right; }
+    void SetRight(KEPT right) { mRight = right; }
     void SetRight(S32 right) { mRight = (float)right; }
-    void SetBottom(float bottom) { mBottom = bottom; }
+    void SetBottom(KEPT bottom) { mBottom = bottom; }
     void SetBottom(S32 bottom) { mBottom = (float)bottom; }
     void SetTopLeft(const GE2DPoint &point) { mTop = point.GetY(); mLeft = point.GetX(); }
     void SetBottomRight(const GE2DPoint &point) { mBottom = point.GetY(); mRight = point.GetX(); }
