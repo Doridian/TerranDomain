@@ -37,10 +37,14 @@ file(GLOB engine CONFIGURE_DEPENDS "${root}/src/lle/*.cpp")
 add_library(engine STATIC ${engine})
 target_link_libraries(engine PUBLIC platform JPEG::JPEG)
 
+file(GLOB render CONFIGURE_DEPENDS render/*.cpp)
+add_library(render STATIC ${render})
+target_link_libraries(render PUBLIC engine)
+
 # one program for each source in programs/
 file(GLOB programs CONFIGURE_DEPENDS programs/*.cpp)
 foreach(source IN LISTS programs)
     get_filename_component(name "${source}" NAME_WE)
     add_executable(${name} "${source}")
-    target_link_libraries(${name} PRIVATE engine)
+    target_link_libraries(${name} PRIVATE render)
 endforeach()

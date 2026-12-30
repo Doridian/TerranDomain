@@ -156,7 +156,7 @@ class Checker:
 def sources() -> list[Unit]:
     """src/'s, and port/'s but for the programs."""
     return [Unit(m.name, s) for m in modules.load().values() for s in m.sources] \
-        + [Unit("port", s) for s in sorted([*PORT.glob("*.cpp"), *PORT.glob("platform/*.cpp")])]
+        + [Unit("port", s) for s in sorted([*PORT.glob("*.cpp"), *PORT.glob("platform/*.cpp"), *PORT.glob("render/*.cpp")])]
 
 
 def kind(text: str) -> str:

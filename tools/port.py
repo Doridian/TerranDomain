@@ -15,15 +15,19 @@ import argparse
 import hashlib
 import os
 import shutil
+import struct
 import subprocess
 import sys
+import tempfile
 import zlib
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cem  # noqa: E402
 import ssa  # noqa: E402
+import sst  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build" / "port"
@@ -72,9 +76,9 @@ def build(sanitize: bool, targets: list[str]) -> None:
 
 
 def run(sanitize: bool, program: str, *arguments: str, timeout: int = 300) -> list[str]:
-    """What a program says, by lines; it has to end well."""
+    """What a program says, by lines; it has to end well. Leaks aren't looked for: the original has its own."""
     done = subprocess.run([str(folder(sanitize) / program), *arguments], cwd=ROOT, capture_output=True, timeout=timeout,
-                          env={**os.environ, "UBSAN_OPTIONS": "print_stacktrace=1"})
+                          env={**os.environ, "ASAN_OPTIONS": "detect_leaks=0", "UBSAN_OPTIONS": "print_stacktrace=1"})
     said = done.stderr.decode("latin-1")
     if done.returncode or said.strip():
         raise AssertionError(f"{program} ended with {done.returncode}: {said[-3000:]}")
@@ -107,6 +111,88 @@ def test_archives(sanitize: bool) -> str:
         wrong = [n for n in members.keys() | ours[archive].keys() if members.get(n) != ours[archive].get(n)]
         assert not wrong, f"{archive}: {len(wrong)} of {len(members)} members differ: {sorted(wrong)[:5]}"
     return f"{sum(map(len, theirs.values()))} members of {len(theirs)} archives are the same"
+
+
+def _game_members(suffix: str) -> dict[str, bytes]:
+    """The game's files of a kind, by archive and name as the programs write them."""
+    out = {}
+    for label, data in sst.members(suffix):
+        game, _, rest = label.partition("/")
+        if game == GAME.name:
+            archive, _, name = rest.partition(":")
+            out[f"c:\\{archive}\t{name}".replace("/", "\\").lower()] = data
+    return out
+
+
+def _corners(m: cem.Model, frame: int) -> list[list[tuple[float, ...]]]:
+    """Each material's triangles in one frame as vertices: whatever order those are kept in."""
+    at = m.frames[frame].vertices
+    size = cem.VERTEX.size
+    return [[cem.VERTEX.unpack_from(at, (mat.first_vertex + i) * size) for t in cem.material_triangles(m, mat, 0) for i in t]
+            for mat in m.materials]
+
+
+def _same_model(ours: cem.AnyModel, theirs: cem.AnyModel) -> bool:
+    """A model of version 1.3, converted by the engine and by tools/cem.py, which orders the vertices its own way."""
+    a, b = ours.convert(), theirs.convert()
+    if (a.name, a.centre, a.tags, len(a.materials), len(a.frames), len(a.children)) != \
+            (b.name, b.centre, b.tags, len(b.materials), len(b.frames), len(b.children)):
+        return False
+    for i, (f, g) in enumerate(zip(a.frames, b.frames)):
+        if (f.radius, f.tags, f.transform, f.box) != (g.radius, g.tags, g.transform, g.box):
+            return False
+        for p, q in zip(_corners(a, i), _corners(b, i)):
+            if len(p) != len(q) or any(abs(x - y) > 1e-6 for v, w in zip(p, q) for x, y in zip(v, w)):
+                return False
+    return all(_same_model(x, y) for x, y in zip(a.children, b.children))
+
+
+def test_models(sanitize: bool) -> str:
+    """Every .cem, read by GEModel and written again: the file's bytes, or for the old version the same model."""
+    files = _game_members(".cem")
+    with tempfile.TemporaryDirectory(dir=BUILD) as at:
+        output = Path(at) / "models"
+        lines = run(sanitize, "media", "models", str(GAME), str(output))
+        blob = output.read_bytes()
+    seen, position, old, wrong = set(), 0, 0, []
+    for line in lines:
+        what, _, size = line.rpartition("\t")
+        ours = blob[position:position + int(size)]
+        position += int(size)
+        seen.add(what.lower())
+        data = files[what.lower()]
+        theirs = cem.parse(data, what)
+        if struct.unpack_from("<HH", data, 4) == cem.CURRENT:
+            good = ours == data[:len(data) - len(theirs.rest)]
+        else:
+            old += 1
+            good = _same_model(cem.parse(ours, what).model, theirs.model)
+        if not good:
+            wrong.append(what)
+    assert seen == files.keys(), f"not the same files: {sorted(seen ^ files.keys())[:5]}"
+    assert not wrong, f"{len(wrong)} of {len(files)} models differ: {wrong[:5]}"
+    return f"{len(files) - old} models are written back byte for byte, {old} of the old version are converted the same"
+
+
+def test_textures(sanitize: bool) -> str:
+    """Every .sst: the pixels that the renderer gets are those that tools/sst.py reads."""
+    files = _game_members(".sst")
+    seen, images, wrong = set(), 0, []
+    for line in run(sanitize, "media", "textures", str(GAME)):
+        archive, name, *ours = line.split("\t")
+        what = f"{archive}\t{name}".lower()
+        seen.add(what)
+        theirs = []
+        for image in sst.parse(files[what], name).images:
+            pixels = bytearray(image[0].rgba())
+            pixels[0::4], pixels[2::4] = pixels[2::4], pixels[0::4]
+            theirs.append(f"{image[0].width} {image[0].height} {zlib.crc32(pixels):08x}")
+        images += len(theirs)
+        if ours != theirs:
+            wrong.append(name)
+    assert seen == files.keys(), f"not the same files: {sorted(seen ^ files.keys())[:5]}"
+    assert not wrong, f"{len(wrong)} of {len(files)} textures differ: {wrong[:5]}"
+    return f"{images} images of {len(files)} textures are the same"
 
 
 TESTS: dict[str, Callable[[bool], str]] = {name[5:]: f for name, f in list(globals().items()) if name.startswith("test_")}

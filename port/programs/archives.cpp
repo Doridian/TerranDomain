@@ -1,48 +1,11 @@
-// Reads archives with the engine's own FSArchive and says what is in them (tools/port_check.py compares it
+// Reads archives with the engine's own FSArchive and says what is in them (tools/port.py compares it
 // with what tools/ssa.py reads):
 //
 //   archives GAME [ARCHIVE...]     GAME is the directory of an install, an archive a path in it as the game
 //                                  writes it (Data\data.ssa); without any, every one that is there
 //
 // A line for each member, between tabs: the archive, the name, the size, the CRC-32.
-#include "../platform/Platform.h"
-
-#include "../../src/lle/ErrorSystem.h"
-// for its directory: ListFiles never comes back, as in the original (docs/BUGS.md)
-#define private public
-#include "../../src/lle/FSArchive.h"
-#undef private
-#include "../../src/lle/FileSystem.h"
-
-static U32 Checksum(const unsigned char *data, U32 size)
-{
-    static U32 sTable[256];
-    if (sTable[1] == 0) {
-        for (U32 i = 0; i < 256; i++) {
-            U32 value = i;
-            for (int bit = 0; bit < 8; bit++)
-                value = value & 1 ? value >> 1 ^ 0xedb88320 : value >> 1;
-            sTable[i] = value;
-        }
-    }
-    U32 sum = 0xffffffff;
-    for (U32 i = 0; i < size; i++)
-        sum = sTable[(sum ^ data[i]) & 0xff] ^ sum >> 8;
-    return ~sum;
-}
-
-static void FindArchives(FSFileSpec directory, std::vector<UString> &archives)
-{
-    FSFileSpec file;
-    for (S32 result = directory.GetFirstFile(file); result == keseOK; result = directory.GetNextFile(file)) {
-        UString name = file.GetFile();
-        name.ToLower();
-        if (file.IsDirectory())
-            FindArchives(file, archives);
-        else if (name.GetLength() > 4 && strcmp((const char *)name + name.GetLength() - 4, ".ssa") == 0)
-            archives.push_back(file.GetVolume() + file.GetDirectory() + file.GetFile());
-    }
-}
+#include "Archives.h"
 
 static bool Read(const UString &path)
 {

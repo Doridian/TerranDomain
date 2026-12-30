@@ -254,7 +254,7 @@ S32 GEVector::LoadQuantizedIndex(FSFile &file, GEVector *&vector)
         result = file.Read(index);
         if (result == keseOK) {
             if (index < kGridSize * kSideCount * kGridSize)
-                vector = &sQuantizedVectorArray.mVectors[0][index];
+                vector = (GEVector *)sQuantizedVectorArray.mVectors + index;
             else
                 vector = &sZeroVector;
         }
