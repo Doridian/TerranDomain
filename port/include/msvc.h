@@ -40,7 +40,6 @@
 #define _strdup strdup
 #define _finite isfinite
 #define _isnan isnan
-extern "C" {
 int _snprintf(char *text, size_t size, const char *format, ...);    // -1 and no end where it doesn't fit
 int _vsnprintf(char *text, size_t size, const char *format, va_list arguments);
 char *_itoa(int value, char *text, int base);
@@ -50,7 +49,10 @@ char *_strupr(char *text);
 int _getw(FILE *file);
 int _putw(int value, FILE *file);
 unsigned int _controlfp(unsigned int value, unsigned int mask);
-}
+// by the engine's paths (port/platform/Files.cpp)
+FILE *td_fopen(const char *path, const char *mode);
+#define fopen(path, mode) td_fopen(path, mode)
+
 // a place in a file is a number
 typedef long long td_fpos_t;
 inline int td_fgetpos(FILE *file, td_fpos_t *place) { return (*place = ftello(file)) < 0; }

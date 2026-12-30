@@ -1,7 +1,7 @@
 /* The compression of the game's archives (docs/FORMATS.md, "Compression"):
  * PKWARE Data Compression Library streams, binary mode, read and written.
  *
- * Our own implementation, built by tools/ssa.py. The format has many valid
+ * Our own implementation, built by tools/ssa.py and into the port (port/platform/Compression.cpp). The format has many valid
  * encodings of the same data; dcl_implode makes the choices the library in
  * Low-Level Engine.dll makes (lle:10082a30), so that what it writes is the
  * archives' own bytes: which earlier copy it takes, when it prefers a
@@ -100,21 +100,27 @@ static unsigned take(BitReader *r, int n)
     return v;
 }
 
-/* Decompress in[0..in_size) to exactly out_size bytes. Returns the bytes of
- * the input used, or 0 when the stream is wrong. */
-size_t dcl_explode(const uint8_t *in, size_t in_size, uint8_t *out, size_t out_size)
+/* Decompress in[0..in_size) to at most out_max bytes; *out_size is how many there
+ * were. Returns the bytes of the input used, or 0 when the stream is wrong or
+ * doesn't fit: *out_size is then more than out_max if that was why. */
+size_t dcl_explode_up_to(const uint8_t *in, size_t in_size, uint8_t *out, size_t out_max, size_t *out_size)
 {
     Codes codes;
     BitReader r = {in, in_size, 2, 0, 0, 0};
     size_t n = 0;
+    *out_size = 0;
     if (in_size < 4 || in[0] != 0 || in[1] < 4 || in[1] > 6)
         return 0;
     init_codes(&codes);
     for (;;) {
         if (!take(&r, 1)) {
             unsigned c = take(&r, 8);
-            if (r.bad || n >= out_size)
+            if (r.bad)
                 return 0;
+            if (n >= out_max) {
+                *out_size = n + 1;
+                return 0;
+            }
             out[n++] = (uint8_t)c;
             continue;
         }
@@ -123,17 +129,31 @@ size_t dcl_explode(const uint8_t *in, size_t in_size, uint8_t *out, size_t out_s
         unsigned length = LENGTH_BASE[s] + take(&r, LENGTH_EXTRA[s]);
         if (r.bad)
             return 0;
-        if (length == END_CODE)
-            return n == out_size ? r.pos - (size_t)(r.count / 8) : 0;
+        if (length == END_CODE) {
+            *out_size = n;
+            return r.pos - (size_t)(r.count / 8);
+        }
         int low = length == 2 ? 2 : in[1];
         s = codes.distance_symbol[peek8(&r)];
         take(&r, codes.distance_bits[s]);
         size_t distance = ((size_t)s << low) + take(&r, low) + 1;
-        if (r.bad || distance > n || length > out_size - n)
+        if (r.bad || distance > n)
             return 0;
+        if (length > out_max - n) {
+            *out_size = n + length;
+            return 0;
+        }
         for (; length; length--, n++)
             out[n] = out[n - distance];
     }
+}
+
+/* The same for data whose size is known: 0 if it's another. */
+size_t dcl_explode(const uint8_t *in, size_t in_size, uint8_t *out, size_t out_size)
+{
+    size_t found;
+    size_t used = dcl_explode_up_to(in, in_size, out, out_size, &found);
+    return found == out_size ? used : 0;
 }
 
 /* --- writing --- */

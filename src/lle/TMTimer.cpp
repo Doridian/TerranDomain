@@ -241,13 +241,13 @@ S32 TMTimer::Start()
 {
     S32 result;
     LPTIMECALLBACK callback;
-    DWORD user = 0;
+    UPTR user = 0;
     U32 flags;
     if (!mIsRunning) {
         mStart = timeGetTime();
         if (mType == 0) {
             callback = TimerCallback;
-            user = (DWORD)this;
+            user = (UPTR)this;
             flags = TIME_ONESHOT | TIME_CALLBACK_FUNCTION;
         } else {
             callback = (LPTIMECALLBACK)(void *)*mEvent;
@@ -296,7 +296,7 @@ S32 TMTimer::Stop(U32 &milliseconds, U32 &remainder)
     return result;
 }
 
-void __stdcall TMTimer::TimerCallback(unsigned int, unsigned int, unsigned long timer, unsigned long, unsigned long)
+void __stdcall TMTimer::TimerCallback(unsigned int, unsigned int, UPTR timer, UPTR, UPTR)
 {
     TMTimer *self = (TMTimer *)timer;
     if (self->mIsRepeating)

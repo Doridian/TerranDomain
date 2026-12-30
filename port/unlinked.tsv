@@ -2,12 +2,6 @@
 # "What has to be replaced"). What the compiler's own library has isn't here.
 # Columns: a name, one with * in it, or [part of Windows] as port/include/ has it in its headings, or
 # "twice NAME" for what several sources have	what the port has
-[errors]	nothing: the functions that report them go
-[threads and locks]	src/lle's TSThread, TSLocks and TSScheduler, over std::thread
-[time]	std::chrono, where it is called
-[files]	src/lle's FSFileSpec and FSFile, over std::filesystem
-[modules and resources]	the plug-ins are linked in; the language's texts are read from its DLL as a file
-[registry]	src/lle's URegistry, over a file
 [clipboard]	SDL3
 [input method]	SDL3
 [windows and messages]	SDL3
@@ -22,16 +16,6 @@ GUID_Sys*	the same
 c_dfDI*	the same
 GetAdaptersInfo	the new transport: which addresses this machine has
 jpeg_*	libjpeg-turbo
-explode	zlib's blast, for PKWARE's library
-implode	a compressor of the port's, or saved games written unpacked
-_mbs*	text by the code page of the installation's language (docs/PORT.md, "Decided")
-_ismbc*	the same
-_itoa	three lines over snprintf
-itoa	the same
-_getw	fread of four bytes
-_putw	fwrite of four bytes
-_controlfp	nothing: the port computes in doubles (docs/PORT.md, "Floating point is where they will differ first")
-std::gPointerToAssertFunction	nothing: a hook of Dinkumware's library
 EEWonNet::*	a lobby of the port's (docs/PORT.md, "The lobby")
 WONAPI::*	the same
 FUN_0067c58f	the same: LobbyWindow.h

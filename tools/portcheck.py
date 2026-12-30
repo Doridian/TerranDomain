@@ -154,9 +154,9 @@ class Checker:
 
 
 def sources() -> list[Unit]:
-    """src/'s, and what of port/ the hook DLL compiles as well."""
+    """src/'s, and port/'s but for the programs."""
     return [Unit(m.name, s) for m in modules.load().values() for s in m.sources] \
-        + [Unit("port", s) for s in sorted(PORT.glob("*.cpp"))]
+        + [Unit("port", s) for s in sorted([*PORT.glob("*.cpp"), *PORT.glob("platform/*.cpp")])]
 
 
 def kind(text: str) -> str:

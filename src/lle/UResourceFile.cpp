@@ -7,13 +7,19 @@ LLE_API unsigned short UGetOSLanguage();
 
 // The first language of the first string table. The API's callbacks return a
 // BOOL: these are declared to return a bool, and leave the rest of the register.
-static bool __cdecl GetFirstLanguage(HMODULE, LPCSTR, LPCSTR, WORD language, LONG parameter)
+#ifdef PORT
+typedef BOOL CallbackResult;
+#else
+typedef bool CallbackResult;
+#endif
+
+static CallbackResult __cdecl GetFirstLanguage(HMODULE, LPCSTR, LPCSTR, WORD language, SPTR parameter)
 {
     *(unsigned short *)parameter = language;
     return false;
 }
 
-static bool __cdecl GetFirstTable(HMODULE module, LPCSTR type, LPSTR name, LONG parameter)
+static CallbackResult __cdecl GetFirstTable(HMODULE module, LPCSTR type, LPSTR name, SPTR parameter)
 {
     if (!EnumResourceLanguages(module, RT_STRING, name, (ENUMRESLANGPROC)GetFirstLanguage, parameter)) {
         *(unsigned short *)parameter = UGetOSLanguage();
@@ -33,7 +39,7 @@ UResourceFile::UResourceFile(const FSFileSpec &file)
         // the arguments of a message that isn't there
         (const char *)(file.GetVolume() + file.GetDirectory() + file.GetFile()), GetLastError();
     }
-    if (!EnumResourceNames(mModule, RT_STRING, (ENUMRESNAMEPROC)GetFirstTable, (LONG)&mLanguage)) {
+    if (!EnumResourceNames(mModule, RT_STRING, (ENUMRESNAMEPROC)GetFirstTable, (SPTR)&mLanguage)) {
         mLanguage = UGetOSLanguage();
         ESRecordNativeError(GetLastError());
     }

@@ -71,8 +71,8 @@ public:
     S32 Stop(U32 &milliseconds, U32 &remainder);
 
 private:
-    static void __stdcall TimerCallback(unsigned int id, unsigned int message, unsigned long timer,
-                                        unsigned long first, unsigned long second);
+    static void __stdcall TimerCallback(unsigned int id, unsigned int message, UPTR timer,
+                                        UPTR first, UPTR second);
 
     void (*mCallback)(void *);
     void *mArgument;

@@ -5,11 +5,17 @@
 #define COMMON_TYPES_H
 
 #ifdef PORT
+#include <stdint.h>
+
 typedef unsigned int U32;
 typedef int S32;
+typedef uintptr_t UPTR;         // a number that holds a pointer
+typedef intptr_t SPTR;
 #else
 typedef unsigned long U32;
 typedef long S32;
+typedef unsigned long UPTR;
+typedef long SPTR;
 #endif
 typedef unsigned short U16;
 

@@ -5,7 +5,6 @@
 
 #include <stddef.h>
 
-extern "C" {
 int _ismbcdigit(unsigned int character);
 int _ismbcspace(unsigned int character);
 int _ismbblead(unsigned int byte);
@@ -31,6 +30,5 @@ unsigned char *_mbsupr(unsigned char *text);
 unsigned char *_mbsnbcat(unsigned char *to, const unsigned char *from, size_t bytes);
 unsigned char *_mbsncpy(unsigned char *to, const unsigned char *from, size_t characters);
 unsigned char *_mbsnbcpy(unsigned char *to, const unsigned char *from, size_t bytes);
-}
 
 #endif

@@ -13,3 +13,5 @@
 -fno-delete-null-pointer-checks
 # a product and a sum are rounded each
 -ffp-contract=off
+# floats are computed as doubles and rounded where they are stored, as on the original's x87 at 53 bits
+-ffp-eval-method=double

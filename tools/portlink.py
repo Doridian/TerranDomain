@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Whether src/ is a whole program for a native build (make portlink, docs/PORT.md): every function, variable and
-vtable that a source uses is defined by one source, or by the compiler's own library, or port/unlinked.tsv says
-what the port will have in its place. Nothing of the game is needed, nor VC6.
+vtable that a source uses is defined by one source of src/ or port/platform/, or by the compiler's own library, or
+port/unlinked.tsv says what the port will have in its place. Nothing of the game is needed, nor VC6.
 
 Every source is compiled by clang for x86-64 Linux as tools/portcheck.py reads it; what the objects
 define and use is compared, which is what a linker does. The renderers (src/dx7) are left out: the port has its own.
@@ -35,6 +35,7 @@ MISSING = ROOT / "build" / "port" / "missing.tsv"
 LIST = PORT / "unlinked.tsv"
 LIBRARIES = ["libstdc++.so", "libc.so.6", "libm.so.6", "libgcc_s.so.1"]
 LINKER = {"__dso_handle", "_GLOBAL_OFFSET_TABLE_"}      # what the linker or the program's start has
+OURS = {"dcl_explode_up_to", "dcl_implode"}             # tools/dcl.c's, which is C and in the build, too
 
 
 class Names(NamedTuple):
@@ -85,7 +86,7 @@ def made(checker: Checker, unit: Unit) -> Names | None:
 
 def library(clang: str) -> set[str]:
     """What the compiler's own library has: its C++ library, C's, the mathematics."""
-    out = set(LINKER)
+    out = LINKER | OURS
     for name in LIBRARIES:
         path = run([clang, f"-print-file-name={name}"]).stdout.strip()
         done = run(["nm", "-D", "--defined-only", "-P", path])

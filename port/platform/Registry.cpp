@@ -1,0 +1,237 @@
+// Windows' registry as a text file: a line for each value, "KEY\tNAME\tnumber\t5" or "...\ttext\t...".
+// Without a file (PlatformOpenRegistry) it's in memory only.
+// first: they aren't meant for windows.h's min and max
+#include <map>
+#include <mutex>
+#include <vector>
+
+#include "Platform.h"
+#include "Registry.h"
+
+struct Value {
+    DWORD mType;
+    std::string mData;          // a number's as its four bytes
+};
+
+struct Before {
+    bool operator()(const std::string &a, const std::string &b) const { return strcasecmp(a.c_str(), b.c_str()) < 0; }
+};
+typedef std::map<std::string, Value, Before> Values;
+typedef std::map<std::string, Values, Before> Keys;
+
+static std::mutex &gLock = *new std::mutex;
+static Keys &gKeys = *new Keys;
+static std::string &gFile = *new std::string;
+
+enum { kNotFound = 2, kInvalidHandle = 6, kMoreData = 234 };
+
+static std::string Escape(const std::string &text)
+{
+    std::string out;
+    for (size_t i = 0; i < text.size(); i++) {
+        switch (text[i]) {
+        case '%': case '\t': case '\n': case '\r': case 0: {
+            char code[4];
+            snprintf(code, sizeof(code), "%%%02x", (unsigned char)text[i]);
+            out += code;
+            break;
+        }
+        default:
+            out += text[i];
+        }
+    }
+    return out;
+}
+
+static std::string Unescape(const std::string &text)
+{
+    std::string out;
+    for (size_t i = 0; i < text.size(); i++) {
+        if (text[i] == '%' && i + 2 < text.size()) {
+            out += (char)strtol(text.substr(i + 1, 2).c_str(), NULL, 16);
+            i += 2;
+        } else {
+            out += text[i];
+        }
+    }
+    return out;
+}
+
+static DWORD NumberOf(const std::string &data)
+{
+    DWORD number = 0;
+    memcpy(&number, data.data(), min(data.size(), sizeof(number)));
+    return number;
+}
+
+void PlatformOpenRegistry(const std::string &path)
+{
+    std::lock_guard<std::mutex> lock(gLock);
+    gFile = path;
+    gKeys.clear();
+    FILE *file = (fopen)(path.c_str(), "rb");
+    if (file == NULL)
+        return;
+    std::string line;
+    for (int c; (c = getc(file)) != EOF;) {
+        if (c != '\n') {
+            line += (char)c;
+            continue;
+        }
+        std::vector<std::string> parts(1);
+        for (size_t i = 0; i < line.size(); i++) {
+            if (line[i] == '\t')
+                parts.push_back(std::string());
+            else
+                parts.back() += line[i];
+        }
+        if (parts.size() == 4) {
+            Value value;
+            value.mType = parts[2] == "number" ? REG_DWORD : REG_SZ;
+            value.mData = Unescape(parts[3]);
+            if (value.mType == REG_DWORD) {
+                DWORD number = (DWORD)strtoul(parts[3].c_str(), NULL, 10);
+                value.mData.assign((const char *)&number, sizeof(number));
+            }
+            gKeys[Unescape(parts[0])][Unescape(parts[1])] = value;
+        } else if (parts.size() == 1 && !line.empty()) {
+            gKeys[Unescape(line)];
+        }
+        line.clear();
+    }
+    fclose(file);
+}
+
+// written beside the old one, which it then replaces
+static void Save()
+{
+    if (gFile.empty())
+        return;
+    std::string part = gFile + ".new";
+    FILE *file = (fopen)(part.c_str(), "wb");
+    if (file == NULL)
+        return;
+    for (Keys::iterator key = gKeys.begin(); key != gKeys.end(); ++key) {
+        fprintf(file, "%s\n", Escape(key->first).c_str());
+        for (Values::iterator at = key->second.begin(); at != key->second.end(); ++at) {
+            fprintf(file, "%s\t%s\t", Escape(key->first).c_str(), Escape(at->first).c_str());
+            if (at->second.mType == REG_DWORD)
+                fprintf(file, "number\t%u\n", NumberOf(at->second.mData));
+            else
+                fprintf(file, "text\t%s\n", Escape(at->second.mData).c_str());
+        }
+    }
+    bool isWritten = ferror(file) == 0;
+    if (fclose(file) == 0 && isWritten)
+        rename(part.c_str(), gFile.c_str());
+}
+
+struct HKEY__ { std::string mPath; };
+
+static std::string PathOf(HKEY key, LPCSTR name)
+{
+    std::string path = key == HKEY_LOCAL_MACHINE ? "HKEY_LOCAL_MACHINE" : key == HKEY_CURRENT_USER ? "HKEY_CURRENT_USER"
+        : key == HKEY_CLASSES_ROOT ? "HKEY_CLASSES_ROOT" : key == HKEY_USERS ? "HKEY_USERS"
+        : key == HKEY_CURRENT_CONFIG ? "HKEY_CURRENT_CONFIG" : key == HKEY_DYN_DATA ? "HKEY_DYN_DATA" : key->mPath;
+    if (name != NULL && name[0] != 0)
+        path = path + "\\" + name;
+    while (path[path.size() - 1] == '\\')
+        path.erase(path.size() - 1);
+    return path;
+}
+
+static LONG Tell(LONG error)
+{
+    if (error != ERROR_SUCCESS)
+        PlatformSetLastError((DWORD)error);
+    return error;
+}
+
+LONG RegOpenKeyEx(HKEY key, LPCSTR name, DWORD, DWORD, HKEY *opened)
+{
+    std::lock_guard<std::mutex> lock(gLock);
+    std::string path = PathOf(key, name);
+    // the roots are there, and a key that only has others in it
+    bool isThere = path.find('\\') == std::string::npos;
+    for (Keys::iterator at = gKeys.begin(); !isThere && at != gKeys.end(); ++at)
+        isThere = strncasecmp(at->first.c_str(), path.c_str(), path.size()) == 0
+            && (at->first.size() == path.size() || at->first[path.size()] == '\\');
+    if (!isThere)
+        return Tell(kNotFound);
+    *opened = new HKEY__;
+    (*opened)->mPath = path;
+    return ERROR_SUCCESS;
+}
+
+LONG RegCreateKeyEx(HKEY key, LPCSTR name, DWORD, LPSTR, DWORD, DWORD, void *, HKEY *made, DWORD *how)
+{
+    std::lock_guard<std::mutex> lock(gLock);
+    std::string path = PathOf(key, name);
+    bool isNew = gKeys.count(path) == 0;
+    if (isNew) {
+        gKeys[path];
+        Save();
+    }
+    if (how != NULL)
+        *how = isNew ? 1 : 2;
+    *made = new HKEY__;
+    (*made)->mPath = path;
+    return ERROR_SUCCESS;
+}
+
+LONG RegCloseKey(HKEY key)
+{
+    delete key;
+    return ERROR_SUCCESS;
+}
+
+LONG RegQueryValueEx(HKEY key, LPCSTR name, DWORD *, DWORD *type, BYTE *data, DWORD *size)
+{
+    std::lock_guard<std::mutex> lock(gLock);
+    Keys::iterator found = gKeys.find(PathOf(key, NULL));
+    if (found == gKeys.end() || found->second.count(name) == 0)
+        return Tell(kNotFound);
+    const Value &value = found->second[name];
+    DWORD room = *size;
+    *size = (DWORD)value.mData.size();
+    if (type != NULL)
+        *type = value.mType;
+    if (data == NULL)
+        return ERROR_SUCCESS;
+    if (room < value.mData.size())
+        return Tell(kMoreData);
+    memcpy(data, value.mData.data(), value.mData.size());
+    if (value.mType == REG_SZ && room > value.mData.size())
+        data[value.mData.size()] = 0;       // a text kept without its end gets one
+    return ERROR_SUCCESS;
+}
+
+LONG RegSetValueEx(HKEY key, LPCSTR name, DWORD, DWORD type, const BYTE *data, DWORD size)
+{
+    std::lock_guard<std::mutex> lock(gLock);
+    Value value;
+    value.mType = type;
+    value.mData.assign((const char *)data, size);
+    gKeys[PathOf(key, NULL)][name] = value;
+    Save();
+    return ERROR_SUCCESS;
+}
+
+LONG RegDeleteKey(HKEY key, LPCSTR name)
+{
+    std::lock_guard<std::mutex> lock(gLock);
+    if (gKeys.erase(PathOf(key, name)) == 0)
+        return Tell(kNotFound);
+    Save();
+    return ERROR_SUCCESS;
+}
+
+LONG RegDeleteValue(HKEY key, LPCSTR name)
+{
+    std::lock_guard<std::mutex> lock(gLock);
+    Keys::iterator found = gKeys.find(PathOf(key, NULL));
+    if (found == gKeys.end() || found->second.erase(name) == 0)
+        return Tell(kNotFound);
+    Save();
+    return ERROR_SUCCESS;
+}

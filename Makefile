@@ -189,6 +189,16 @@ portcheck:
 portlink:
 	$(PY) tools/portlink.py $(if $(V),-v) $(if $(AGAIN),--again)
 
+# the native build: src/ by clang over port/platform/, into build/port/make/ (SANITIZE=1: with clang's sanitizers)
+.PHONY: port
+port:
+	$(PY) tools/port.py build $(if $(SANITIZE),--sanitize)
+
+# its programs against our tools, on the player's files (NAME="archives" for some; SANITIZE=1)
+.PHONY: porttest
+porttest: port
+	$(PY) tools/port.py test $(NAME) $(if $(SANITIZE),--sanitize)
+
 # the same with games made up from their numbers, with orders at random (N=1-20; TICKS=n, 20000 if not given)
 .PHONY: replay-random
 replay-random: hook

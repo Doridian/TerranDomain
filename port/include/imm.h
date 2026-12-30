@@ -27,7 +27,6 @@ typedef HIMC__ *HIMC;
 #define IMN_GUIDELINE 0x000d
 struct CANDIDATELIST { DWORD dwSize, dwStyle, dwCount, dwSelection, dwPageStart, dwPageSize, dwOffset[1]; };
 
-extern "C" {
 //: input method
 HIMC ImmGetContext(HWND);
 BOOL ImmReleaseContext(HWND, HIMC);
@@ -35,6 +34,5 @@ BOOL ImmSetOpenStatus(HIMC, BOOL);
 BOOL ImmNotifyIME(HIMC, DWORD action, DWORD index, DWORD value);
 LONG ImmGetCompositionString(HIMC, DWORD what, void *text, DWORD size);
 DWORD ImmGetCandidateList(HIMC, DWORD index, CANDIDATELIST *, DWORD size);
-}
 
 #endif

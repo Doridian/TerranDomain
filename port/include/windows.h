@@ -92,7 +92,7 @@ struct OVERLAPPED;
 #define SUCCEEDED(result) ((HRESULT)(result) >= 0)
 #define FAILED(result) ((HRESULT)(result) < 0)
 
-extern "C" {
+// C++ names, not the system's: a program for Windows has both
 
 //: errors
 DWORD GetLastError();
@@ -215,12 +215,13 @@ WORD GetUserDefaultLangID();
 DWORD GetVersion();
 
 //: registry
-#define HKEY_CLASSES_ROOT ((HKEY)(uintptr_t)0x80000000u)
-#define HKEY_CURRENT_USER ((HKEY)(uintptr_t)0x80000001u)
-#define HKEY_LOCAL_MACHINE ((HKEY)(uintptr_t)0x80000002u)
-#define HKEY_USERS ((HKEY)(uintptr_t)0x80000003u)
-#define HKEY_CURRENT_CONFIG ((HKEY)(uintptr_t)0x80000005u)
-#define HKEY_DYN_DATA ((HKEY)(uintptr_t)0x80000006u)
+// as wide as a pointer by their sign, as src/'s numbers of them become
+#define HKEY_CLASSES_ROOT ((HKEY)(intptr_t)(int)0x80000000)
+#define HKEY_CURRENT_USER ((HKEY)(intptr_t)(int)0x80000001)
+#define HKEY_LOCAL_MACHINE ((HKEY)(intptr_t)(int)0x80000002)
+#define HKEY_USERS ((HKEY)(intptr_t)(int)0x80000003)
+#define HKEY_CURRENT_CONFIG ((HKEY)(intptr_t)(int)0x80000005)
+#define HKEY_DYN_DATA ((HKEY)(intptr_t)(int)0x80000006)
 #define KEY_ALL_ACCESS 0x000f003f
 #define REG_NONE 0
 #define REG_SZ 1
@@ -410,7 +411,6 @@ BOOL ExtTextOutA(HDC, int x, int y, UINT how, const RECT *, LPCSTR text, UINT le
 #define CLSCTX_INPROC 3
 HRESULT CoInitialize(void *);
 void CoUninitialize();
-}
 
 struct IUnknown {
     virtual HRESULT QueryInterface(REFIID wanted, void **made) = 0;

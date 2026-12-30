@@ -12,7 +12,6 @@ struct HMIXEROBJ__;
 typedef HMIXEROBJ__ *HMIXEROBJ;
 #define MAKEFOURCC(a, b, c, d) ((DWORD)(BYTE)(a) | (DWORD)(BYTE)(b) << 8 | (DWORD)(BYTE)(c) << 16 | (DWORD)(BYTE)(d) << 24)
 
-extern "C" {
 //: time
 #define TIMERR_NOERROR 0
 #define TIME_ONESHOT 0x0000
@@ -114,6 +113,5 @@ MMRESULT mixerGetLineInfo(HMIXEROBJ, MIXERLINE *, DWORD how);
 MMRESULT mixerGetLineControls(HMIXEROBJ, MIXERLINECONTROLS *, DWORD how);
 MMRESULT mixerGetControlDetails(HMIXEROBJ, MIXERCONTROLDETAILS *, DWORD how);
 MMRESULT mixerSetControlDetails(HMIXEROBJ, MIXERCONTROLDETAILS *, DWORD how);
-}
 
 #endif
