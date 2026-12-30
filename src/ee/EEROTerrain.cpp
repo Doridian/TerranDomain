@@ -560,13 +560,13 @@ void EEROTerrain::FUN_00508a49()
     DAT_00912c60->GetVertexArray(0)->GetPoint(first, 4);
     DAT_00912c60->GetVertexArray(0)->GetPoint(second, 6);
 
-    float vEdge = (1.0f - first.DistanceTo(second) / height) * 0.5f;
+    KEPT vEdge = (1.0f - first.DistanceTo(second) / height) * 0.5f;
     KEPT scale = 1.0f / kCloudSize;
 
     width = scale * width;
     height = scale * height;
     uEdge = uEdge * width;
-    vEdge = vEdge * height;
+    vEdge = (float)(vEdge * height);
     if (offset >= 1.0f) {
         offset = offset - UMFloor(offset);
         DAT_00912540.mUnknown7c = offset;

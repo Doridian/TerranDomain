@@ -237,14 +237,15 @@ KEPT EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
 
         KEPT suits = FUN_00461768(target);
 
-        value = suits * 12.0f + value;
-        value = suits * 9.0f + value;
+        KEPT sum = suits * 12.0f + value;
+
+        sum = suits * 9.0f + sum;
 
         KEPT level = enemy->mUnknown332 * kPerLevel;
 
         if (level >= 1.0f)
             level = 1.0f;
-        value = level + value;
+        value = level + sum;
         if (enemy->mUpgrade->GetAreaEffect() > 1.0f)
             value += 5.0f;
         if (upgrade->GetAreaEffect() > 1.0f)

@@ -47,7 +47,7 @@ S32 EEUICWonNetStatBox::DrawText()
         place.SetTop(mCopiedTextRectangle.GetTop() + mTextHeight * i);
         place.SetBottom(place.GetTop() + mTextHeight - 1.0f);
         for (column = 0; column < 12; column++) {
-            float part;
+            KEPT part;
             float whole;
             U32 seconds;
 
@@ -104,7 +104,7 @@ S32 EEUICWonNetStatBox::DrawText()
             case 8:
                 place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 641.0f));
                 place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
-                part = (KEPT)mCopiedLines[i].mUnknown24;
+                part = (float)mCopiedLines[i].mUnknown24;
                 part = part / mCopiedLines[i].mUnknown1c * 100.0f;
                 sprintf(string, "%ld", (U32)CLAMP(part, 0.0f, 100.0f));
                 mText->SetText(string);
@@ -112,7 +112,7 @@ S32 EEUICWonNetStatBox::DrawText()
             case 9:
                 place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 711.0f));
                 place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
-                part = (KEPT)mCopiedLines[i].mUnknown28;
+                part = (float)mCopiedLines[i].mUnknown28;
                 part = part / mCopiedLines[i].mUnknown1c * 100.0f;
                 sprintf(string, "%ld", (U32)CLAMP(part, 0.0f, 100.0f));
                 mText->SetText(string);

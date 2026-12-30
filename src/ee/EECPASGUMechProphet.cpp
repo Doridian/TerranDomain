@@ -60,10 +60,10 @@ KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     EEComplexUnit *target = NULL;
-    float value;
+    KEPT value;                                 // compared before it's rounded
 
     mFoundNone = false;
-    value = gPhysicsThread->FUN_005531a8(0.45f, 1.0f);
+    value = (float)gPhysicsThread->FUN_005531a8(0.45f, 1.0f);
     KEPT worth = Slot20(target);
     if (target != NULL)
         value = value * 0.35f + worth;
@@ -73,7 +73,7 @@ KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot14()
         FIND_NONE();
     }
     mValue = value;
-    return value;
+    return (float)value;
 }
 
 KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot24(EEComplexUnit *target)
@@ -178,13 +178,14 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     EEComplexUnit *unit = NULL;
-    float value;
+    KEPT value;                                 // compared before it's rounded
 
     mFoundNone = false;
-    value = gPhysicsThread->FUN_005531a8(0.65f, 1.0f);
+    value = (float)gPhysicsThread->FUN_005531a8(0.65f, 1.0f);
     KEPT worth = Slot20(unit);
     if (unit != NULL) {
-        value = value * 0.35f + worth * 0.35f;
+        value = value * 0.35f;
+        value = (float)(value + worth * 0.35f);
         unit = NULL;
         worth = Slot24(unit);
         if (unit != NULL)
@@ -203,7 +204,7 @@ KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot14()
         ClearOwn();
     }
     mValue = value;
-    return value;
+    return (float)value;
 }
 
 KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot2c(EEComplexUnit *target)
@@ -544,13 +545,14 @@ KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     EEComplexUnit *unit = NULL;
-    float value;
+    KEPT value;                                 // compared before it's rounded
 
     mFoundNone = false;
-    value = gPhysicsThread->FUN_005531a8(0.25f, 0.7f);
+    value = (float)gPhysicsThread->FUN_005531a8(0.25f, 0.7f);
     KEPT worth = Slot20(unit);
     if (unit != NULL) {
-        value = value * 0.35f + worth * 0.35f;
+        value = value * 0.35f;
+        value = (float)(value + worth * 0.35f);
         unit = NULL;
         worth = Slot24(unit);
         if (unit != NULL)
@@ -569,7 +571,7 @@ KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
         ClearOwn();
     }
     mValue = value;
-    return value;
+    return (float)value;
 }
 
 KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot28(EEComplexUnit *target)

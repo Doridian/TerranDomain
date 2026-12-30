@@ -181,7 +181,7 @@ bool EECPResourceCenter::FUN_004874f6(U32 unitClass, U2DPoint<S32> &tile)
     if (unitClass == mPlayer->mCivilization->FUN_0046d2b1() && mDropOff != NULL) {
         // a guard tower: near gold or iron, on the side of the drop-off, away from the others
         float range = mPlayer->GetUpgrade(unitClass)->GetRange();
-        float apart = mPlayer->mUnknownc70 * range;
+        KEPT apart = mPlayer->mUnknownc70 * range;
 
         apart *= apart;
         U16 continent = DAT_00917bc8.FUN_00425f9f(mDropOff->GetTilePoint(), 2);

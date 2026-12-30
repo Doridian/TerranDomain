@@ -159,7 +159,7 @@ void EESEACreateBlankMap::FUN_005957f7()
                     column = column < columns - 1 ? column : columns - 1;
                     U32 row = URound(at.GetY()) > 0 ? URound(at.GetY()) : 0;
                     row = row < rows - 1 ? row : rows - 1;
-                    float z = elevations[row * columns + column];
+                    KEPT z = elevations[row * columns + column];
                     if (z < 0.0f) {
                         z = z * depthScale;
                         if (z < (KEPT)-depth)
