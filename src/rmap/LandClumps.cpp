@@ -73,7 +73,7 @@ void EELandClumps::AddTile(S32 x, S32 y, bool)
 
 void RandomMapClump::FUN_100092e6(const GE2DPoint &point)
 {
-    float distance = point.DistanceToSquared(center);
+    KEPT distance = point.DistanceToSquared(center);
 
     if (distance > radius * radius)
         radius = UMFastMath::Sqrt(distance);

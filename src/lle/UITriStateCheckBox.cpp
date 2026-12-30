@@ -39,7 +39,7 @@ UITriStateCheckBox::UITriStateCheckBox(U32 id, const UWideString &text, GEFont *
 
     KEPT height = rectangle.GetHeight();
     if (height > kBoxSize)
-        SetBitmapDrawOffset(GE2DPoint(0.0f, (height - (float)borderThickness * 2.0f) * 0.5f - kBoxSize / 2));
+        SetBitmapDrawOffset(GE2DPoint(0.0f, (height - (KEPT)borderThickness * 2.0f) * 0.5f - kBoxSize / 2));
     SetText(text, font);
 }
 

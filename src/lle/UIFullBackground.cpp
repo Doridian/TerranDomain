@@ -42,12 +42,12 @@ S32 UIFullBackground::DrawBackground(const GERectangle &rectangle)
     GEScreen *theScreen = mForm->GetManager()->GetRasterizer()->GetScreen(screen);
     U32 width = mBitmaps[0]->GetTexture(screen)->GetSurface()->GetWidth();
     U32 height = mBitmaps[0]->GetTexture(screen)->GetSurface()->GetHeight();
-    textureRectangle = GERectangle(0.0f, 0.0f, (float)width, (float)height);
+    textureRectangle = GERectangle(0.0f, 0.0f, (KEPT)width, (KEPT)height);
 
-    float tileWidth = (float)mForm->GetManager()->GetRasterizer()->GetWindow(screen)->GetWidth()
-        / (float)mDesignedWidth * width;
-    float tileHeight = (float)mForm->GetManager()->GetRasterizer()->GetWindow(screen)->GetHeight()
-        / (float)mDesignedHeight * height;
+    float tileWidth = (KEPT)mForm->GetManager()->GetRasterizer()->GetWindow(screen)->GetWidth()
+        / (KEPT)mDesignedWidth * width;
+    float tileHeight = (KEPT)mForm->GetManager()->GetRasterizer()->GetWindow(screen)->GetHeight()
+        / (KEPT)mDesignedHeight * height;
     U32 firstRow = UMFloor(rectangle.GetTop() / tileHeight);
     U32 lastRow = UMFloor(rectangle.GetBottom() / tileHeight);
     U32 firstColumn = UMFloor(rectangle.GetLeft() / tileWidth);

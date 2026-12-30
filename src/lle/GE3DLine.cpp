@@ -19,7 +19,7 @@ bool GE3DLine::Intersects(const GE3DPoint &center, float radius, float &at) cons
     if (discriminant < 0.0f)
         return false;
     if (discriminant > 0.0f) {
-        KEPT root = (float)sqrt(discriminant);
+        KEPT root = (KEPT)sqrt(discriminant);
         KEPT scale = 1.0f / (2.0f * a);
         float first = (root - b) * scale;
         KEPT second = (-b - root) * scale;

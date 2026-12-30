@@ -21,9 +21,10 @@ static float SomeFloat(Test &t)
     return t.RandomFloat(-5000.0f, 5000.0f);
 }
 
-static void TestFunction(Test &t, U32 cases)
+template<class Passed>
+static void TestFunction(Test &t, U32 cases, Passed)
 {
-    FloatResult (*function)(float);
+    FloatResult (*function)(Passed);
     t.Function(function);
     while (t.Case(cases)) {
         float value = SomeFloat(t);
@@ -32,8 +33,8 @@ static void TestFunction(Test &t, U32 cases)
     }
 }
 
-DIFFTEST(ArcCos, "UMArcCos") { TestFunction(t, 100000); }
-DIFFTEST(ArcTan, "UMArcTan") { TestFunction(t, 100000); }
+DIFFTEST(ArcCos, "UMArcCos") { TestFunction(t, 100000, 0.0f); }
+DIFFTEST(ArcTan, "UMArcTan") { TestFunction(t, 100000, PASSED(0.0f)); }
 
 DIFFTEST(Quadratic, "UMQuadraticEquation")
 {
@@ -87,7 +88,7 @@ DIFFTEST(Distance, "GE2DPoint::DistanceTo")
 // one that matches byte for byte: the tester itself has to say so
 DIFFTEST(Cos, "UMCos")
 {
-    FloatResult (*function)(float);
+    FloatResult (*function)(PASSED);
     t.Function(function);
     while (t.Case(50000)) {
         float value = t.OneIn(2) ? t.RandomFloat(-50.0f, 50.0f) : t.RandomFloat(-3.2f, 3.2f);

@@ -42,9 +42,9 @@ S32 UIBFull::DrawBackground(const GERectangle &rectangle)
     clipped.And(rectangle);
     U32 screen = mForm->GetManager()->GetScreen();
     GEWindow *window = mForm->GetManager()->GetRasterizer()->GetWindow(screen);
-    float width = (float)mBitmaps[0]->GetTexture(screen)->GetSurface()->GetWidth();
-    KEPT height = (float)mBitmaps[0]->GetTexture(screen)->GetSurface()->GetHeight();
-    textureRectangle = GERectangle(0.0f, 0.0f, (float)width, (float)height);
+    float width = (KEPT)mBitmaps[0]->GetTexture(screen)->GetSurface()->GetWidth();
+    KEPT height = (KEPT)mBitmaps[0]->GetTexture(screen)->GetSurface()->GetHeight();
+    textureRectangle = GERectangle(0.0f, 0.0f, (KEPT)width, (KEPT)height);
 
     GERectangle whole = mForm->GetRectangle();
     float tileWidth = (whole.GetWidth() + 1.0f) / mTextureRectangle.GetWidth() * width;

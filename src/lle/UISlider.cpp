@@ -104,9 +104,9 @@ U32 UISlider::GetRangeFromLoc(const GE2DPoint &location) const
     S32 point = GetCurrentPoint(location);
     float value;
     if (point == mLastPoint)
-        value = (float)mMaxRange;
+        value = (KEPT)mMaxRange;
     else if (point == mFirstPoint)
-        value = (float)mMinRange;
+        value = (KEPT)mMinRange;
     else
         value = (point - mFirstPoint) * mRangePerPoint + mMinRange;
     return UMFloor(value);
@@ -200,8 +200,8 @@ void UISlider::SetLocation(const GE2DPoint &location)
     S32 points = mLastPoint - mFirstPoint;
     S32 range = mRange;
     if (range != 0) {
-        mPointsPerRange = (float)points / (float)range;
-        mRangePerPoint = (float)range / (float)points;
+        mPointsPerRange = (KEPT)points / (KEPT)range;
+        mRangePerPoint = (KEPT)range / (KEPT)points;
     } else {
         mPointsPerRange = 0.0f;
         mRangePerPoint = 0.0f;
@@ -225,8 +225,8 @@ void UISlider::SetRange(U32 min, U32 max)
         S32 range = max - min;
         mRange = range;
         if (range != 0) {
-            mPointsPerRange = (float)points / (float)range;
-            mRangePerPoint = (float)range / (float)points;
+            mPointsPerRange = (KEPT)points / (KEPT)range;
+            mRangePerPoint = (KEPT)range / (KEPT)points;
         } else {
             mPointsPerRange = 0.0f;
             mRangePerPoint = 0.0f;

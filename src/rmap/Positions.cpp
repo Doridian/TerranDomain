@@ -199,8 +199,9 @@ void FUN_100034e8(std::vector<RandomMapTeam> &teams, const RandomMapRing &ring, 
                 middle = members[0].angle;
                 members[0].angle = 0.0f;
             } else {
-                float moved = FUN_10003aad(members[i].angle - middle) / (i + 1);
-                middle = FUN_10003aad(moved + middle);
+                KEPT exact = FUN_10003aad(members[i].angle - middle) / (i + 1);
+                float moved = exact;
+                middle = FUN_10003aad(exact + middle);
                 members[i].angle = FUN_10003aad(members[i].angle - middle);
                 for (j = 0; j < i; j++)
                     members[j].angle = FUN_10003aad(members[j].angle - moved);
@@ -243,7 +244,7 @@ void FUN_100034e8(std::vector<RandomMapTeam> &teams, const RandomMapRing &ring, 
     }
 }
 
-float FUN_10003aad(float angle)
+KEPT FUN_10003aad(PASSED angle)
 {
     while (angle > 3.1415927f)
         angle -= 6.2831855f;
@@ -255,7 +256,7 @@ float FUN_10003aad(float angle)
 void FUN_10003ae0(RandomMap &map)
 {
     GEVector direction;
-    GE2DPoint center((float)map.height * 0.5f, (float)map.width * 0.5f);
+    GE2DPoint center((KEPT)map.height * 0.5f, (KEPT)map.width * 0.5f);
     S32 border = map.minimumStartPositionToMapEdge + map.waterBorder;
     // the greater side of what the players start with
     S32 start;
@@ -271,7 +272,7 @@ void FUN_10003ae0(RandomMap &map)
         direction.SetX(position.GetX() - center.GetX());
         direction.SetY(position.GetY() - center.GetY());
         direction.Normalize();
-        float push = map.areas[i].isOuter ? (float)map.outerPushFromMapCenter : (float)map.innerPushFromMapCenter;
+        float push = map.areas[i].isOuter ? (KEPT)map.outerPushFromMapCenter : (KEPT)map.innerPushFromMapCenter;
         S32 toEdge = map.areas[i].isNeutral ? border : start + border;
         bool isSearching = true;
         for (U32 j = 0; j < map.maxLoopCount && isSearching; j++) {
@@ -279,7 +280,7 @@ void FUN_10003ae0(RandomMap &map)
             U32 y = RoundUnsigned(direction.GetY() * push + position.GetY());
             if (x < map.size && y < map.size && map.valid[x][y] && !FUN_10013628(map.valid, x, y, toEdge)) {
                 isSearching = false;
-                map.areas[i].position = GE2DPoint((float)x, (float)y);
+                map.areas[i].position = GE2DPoint((KEPT)x, (KEPT)y);
             } else {
                 isSearching = true;
                 push -= 1.0f;

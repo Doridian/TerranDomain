@@ -22,7 +22,7 @@ S32 FUN_1000115e(RandomMap &map)
     float ofOuter = map.outerNeutralPercentLand;
     float ofPlayers = 1.0f - map.outerNeutralPercentLand - map.innerNeutralPercentLand;
     float ofInner = map.innerNeutralPercentLand;
-    float land = (float)RoundUnsigned((float)map.validTiles * map.percentLand);
+    float land = (KEPT)RoundUnsigned((KEPT)map.validTiles * map.percentLand);
     U32 playerTiles = RoundUnsigned(land * ofPlayers * map.playerPercentFlat
                                     / (areas - map.numOuterNeutrals - map.numInnerNeutrals));
     U32 innerTiles = RoundUnsigned(land * ofInner * map.innerNeutralPercentFlat / map.numInnerNeutrals);
@@ -51,7 +51,7 @@ S32 FUN_1000115e(RandomMap &map)
             tiles = outerTiles;
         }
         U32 tilesPerClump = tiles / count;
-        S32 radius = URound((float)sqrt((double)tilesPerClump));
+        S32 radius = URound((KEPT)sqrt((double)tilesPerClump));
         for (U32 j = 0; j < count; j++)
             radii[i].push_back(radius);
         EEFlatClumps *flat = new EEFlatClumps(map, radii[i], count, chaos, tiles, tilesPerClump, map.areas[i].number,
@@ -62,7 +62,7 @@ S32 FUN_1000115e(RandomMap &map)
         added[i] = flat->FUN_10007783();
         delete flat;
     }
-    ESDebugOut("CMUCreateFlatMap: time:     %6.2f s\n", (float)(TMGetTime() - started) * 0.001f);
+    ESDebugOut("CMUCreateFlatMap: time:     %6.2f s\n", (KEPT)(TMGetTime() - started) * 0.001f);
     for (U32 k = 0; k < added.size(); k++)
         ESDebugOut("CMUCreateFlatMap: P%d flat tiles:   %d\n", k, added[k]);
     added.clear();
@@ -88,7 +88,7 @@ S32 FUN_1000149a(RandomMap &map, LandClumpsFactory create, bool withPlayers, boo
     float ofOuter = map.outerNeutralPercentLand;
     float ofPlayers = 1.0f - map.outerNeutralPercentLand - map.innerNeutralPercentLand;
     float ofInner = map.innerNeutralPercentLand;
-    float land = (float)RoundUnsigned((map.landfillPercentage + map.percentLand) * map.validTiles);
+    float land = (KEPT)RoundUnsigned((map.landfillPercentage + map.percentLand) * map.validTiles);
     U32 playerTiles = RoundUnsigned(land * ofPlayers / players);
     U32 innerTiles = RoundUnsigned(land * ofInner / map.numInnerNeutrals);
     U32 outerTiles = RoundUnsigned(land * ofOuter / map.numOuterNeutrals);
@@ -114,7 +114,7 @@ S32 FUN_1000149a(RandomMap &map, LandClumpsFactory create, bool withPlayers, boo
             count = map.outerNeutralLandClumps;
             tiles = outerTiles;
         }
-        S32 radius = URound((float)sqrt((double)(tiles / count)));
+        S32 radius = URound((KEPT)sqrt((double)(tiles / count)));
         for (U32 j = 0; j < count; j++)
             radii[i].push_back(radius);
         clumps[i] = create(map, radii[i], i, count, chaos, tiles);
@@ -148,7 +148,7 @@ S32 FUN_1000149a(RandomMap &map, LandClumpsFactory create, bool withPlayers, boo
                     if (distance > map.areas[i].radius)
                         map.areas[i].radius = distance;
                 }
-                map.areas[i].radius = (float)sqrt(map.areas[i].radius);
+                map.areas[i].radius = (KEPT)sqrt(map.areas[i].radius);
             }
         }
 
@@ -183,7 +183,7 @@ S32 FUN_10001b86(RandomMap &map)
     float ofOuter = map.outerNeutralPercentLand;
     float ofPlayers = 1.0f - map.outerNeutralPercentLand - map.innerNeutralPercentLand;
     float ofInner = map.innerNeutralPercentLand;
-    float land = (float)RoundUnsigned((float)map.validTiles * map.percentLand);
+    float land = (KEPT)RoundUnsigned((KEPT)map.validTiles * map.percentLand);
     U32 playerTiles = RoundUnsigned(land * ofPlayers * map.playerTreePercentage
                                     / (areas - map.numOuterNeutrals - map.numInnerNeutrals));
     U32 innerTiles = RoundUnsigned(land * ofInner * map.innerNeutralTreePercentage / map.numInnerNeutrals);
@@ -203,7 +203,7 @@ S32 FUN_10001b86(RandomMap &map)
         if (tilesPerClump == 0)
             tilesPerClump = 1;
         U32 tiles = tilesPerClump * count;
-        S32 radius = URound((float)sqrt((double)tilesPerClump));
+        S32 radius = URound((KEPT)sqrt((double)tilesPerClump));
 
         // the forests are around the land's clumps, in steps through them
         U32 centers = map.areas[i].clumps.size();
@@ -236,8 +236,8 @@ S32 FUN_10001b86(RandomMap &map)
                 y = RoundUnsigned(point.GetY());
                 if (FUN_10002139(map.valid, x, y) && FUN_100140e6(map, kResourceTree, x, y)) {
                     isFound = true;
-                    position.SetX((float)x);
-                    position.SetY((float)y);
+                    position.SetX((KEPT)x);
+                    position.SetY((KEPT)y);
                 }
             }
             if (isFound) {
@@ -255,7 +255,7 @@ S32 FUN_10001b86(RandomMap &map)
             delete trees;
         }
     }
-    ESDebugOut("CMUCreateTrees: %d trees in time:     %6.2f s\n", total, (float)(TMGetTime() - started) * 0.001f);
+    ESDebugOut("CMUCreateTrees: %d trees in time:     %6.2f s\n", total, (KEPT)(TMGetTime() - started) * 0.001f);
     for (U32 k = 0; k < added.size(); k++)
         ESDebugOut("CMUCreateTrees: P%d trees:   %d\n", k, added[k]);
     return 0;

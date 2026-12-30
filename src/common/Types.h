@@ -31,20 +31,27 @@ typedef unsigned short U16;
 // returns, a parameter of an inline function. The port computes in doubles and rounds where a float is
 // stored, so there it's a double. A parameter also needs it where there is an overload for a S32, as the
 // port's sums and products of floats are doubles (docs/PORT.md, "Floating point").
+// A cast to float doesn't round either as long as the value stays in the register: there it's (KEPT), too.
+//
+// PASSED: a float parameter that a function changes in the register. It arrives rounded, and isn't after that.
+// tools/kept.py finds both in VC6's listing.
 #ifdef PORT
 typedef double KEPT;
+
+class PASSED {
+public:
+    PASSED(double value) { mValue = (float)value; }
+    PASSED &operator=(double value) { mValue = value; return *this; }
+
+    operator double() const { return mValue; }
+    operator double &() { return mValue; }
+
+private:
+    double mValue;
+};
 #else
 #define KEPT float
-#endif
-
-// A parameter that the function changes, and VC6 had the changed one in a register. It arrives as a float, so
-// the port goes on with a copy:    KEPT Cos(float GIVEN(angle)) { TAKE(angle); while (angle < -PI) ...
-#ifdef PORT
-#define GIVEN(name) name##Given
-#define TAKE(name) double name = name##Given
-#else
-#define GIVEN(name) name
-#define TAKE(name)
+#define PASSED float
 #endif
 
 #endif

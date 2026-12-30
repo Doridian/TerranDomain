@@ -33,9 +33,9 @@ void U2DFractal::ComputeFractal(float initialValue, float roughness, U32 seed)
     random.SetSeed(seed);
     mValues[0][0] = initialValue;
     U32 step = mSquareDimension;
-    float dimension = (float)step;
+    float dimension = (KEPT)step;
     while (step > 1) {
-        float scale = (float)step / dimension;
+        float scale = (KEPT)step / dimension;
         U32 y;
         // the middle of each square
         for (y = 0; y < mSquareDimension; y += step) {

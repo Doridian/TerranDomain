@@ -58,7 +58,7 @@ S32 UIScalableButton::DrawPolygons()
         // the right one
         texture.SetLeft(mCopiedMiddle.GetRight() + 1.0f);
         texture.SetTop(mCopiedMiddle.GetTop());
-        texture.SetRight((float)mCopiedBitmap->GetTexture(GetScreenIndex())->GetWidth());
+        texture.SetRight((KEPT)mCopiedBitmap->GetTexture(GetScreenIndex())->GetWidth());
         texture.SetBottom(mCopiedMiddle.GetBottom());
         place.SetLeft(mCopiedDrawRectangle.GetRight() - texture.GetWidth() + 1.0f);
         place.SetRight(mCopiedDrawRectangle.GetRight());

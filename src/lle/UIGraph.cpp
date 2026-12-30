@@ -10,7 +10,7 @@ static const float kGreatestZoom = 4.0f;
 static const float kMargin = 5.0f;
 static const float kLineOpacity = 0.25f;
 
-static inline float Ceil(float value) { return (float)UMCeil(value); }
+static inline float Ceil(float value) { return (KEPT)UMCeil(value); }
 
 UIGraph::UIGraph(U32 id, const GERectangle &rectangle, UIForm *form, U32 index, U32 borderThickness)
     : UIControl(kControlGraph, id, rectangle, form, index, borderThickness), mTimer(2000, kTimeMilliseconds, false)
@@ -92,10 +92,10 @@ S32 UIGraph::CopyData()
         mTitleRectangle.SetRight(0.0f);
     }
     if (mLabelsGrid && mGridText != 0) {
-        FormatXValues((float)mShownMaxX, text);
+        FormatXValues((KEPT)mShownMaxX, text);
         mGridText->SetText(text);
         gridHeight = mGridText->GetTextExtent().GetHeight();
-        FormatYValues((float)mShownMaxY, text);
+        FormatYValues((KEPT)mShownMaxY, text);
         mGridText->SetText(text);
         gridWidth = mGridText->GetTextExtent().GetWidth() + kMargin * 2;
     }
@@ -179,7 +179,7 @@ S32 UIGraph::DrawGridText()
     float step = mCopiedGraphRectangle.GetWidth() / Ceil(mGridDivisionsX / mCopiedZoomScale);
     float valueStep = (mShownMaxX - mShownMinX) / (mGridDivisionsX / mCopiedZoomScale);
     float value = 0.0f;
-    for (i = 0; (float)i <= Ceil(mGridDivisionsX / mCopiedZoomScale); i++) {
+    for (i = 0; (KEPT)i <= Ceil(mGridDivisionsX / mCopiedZoomScale); i++) {
         shown = mShownMinX + value > mShownMaxX ? mShownMaxX : mShownMinX + value;
         value += valueStep;
         FormatYValues(shown, text);
@@ -193,7 +193,7 @@ S32 UIGraph::DrawGridText()
     step = mCopiedGraphRectangle.GetHeight() / Ceil(mGridDivisionsY / mCopiedZoomScale);
     valueStep = (mShownMaxY - mShownMinY) / (mGridDivisionsY / mCopiedZoomScale);
     value = 0.0f;
-    for (i = 0; (float)i < Ceil(mGridDivisionsY / mCopiedZoomScale); i++) {
+    for (i = 0; (KEPT)i < Ceil(mGridDivisionsY / mCopiedZoomScale); i++) {
         shown = mShownMaxY - value;
         if (shown > mShownMaxY)
             shown = mShownMaxY;
@@ -231,14 +231,14 @@ S32 UIGraph::DrawPolygons()
         line.SetColor(mGridColor);
         line.SetOpacity(mCopiedLineOpacity);
         step = mCopiedGraphRectangle.GetWidth() / Ceil(mGridDivisionsX / mCopiedZoomScale);
-        for (x = 0; (float)x <= Ceil(mGridDivisionsX / mCopiedZoomScale); x++) {
+        for (x = 0; (KEPT)x <= Ceil(mGridDivisionsX / mCopiedZoomScale); x++) {
             line.SetStartPoint(GE2DPoint(mCopiedGraphRectangle.GetLeft() + x * step, mCopiedGraphRectangle.GetTop()));
             line.SetEndPoint(GE2DPoint(mCopiedGraphRectangle.GetLeft() + x * step, mCopiedGraphRectangle.GetBottom()));
             screen = GetScreenIndex();
             result = GetRasterizer()->Draw(&line, 1, screen);
         }
         step = mCopiedGraphRectangle.GetHeight() / Ceil(mGridDivisionsY / mCopiedZoomScale);
-        for (y = 0; (float)y <= Ceil(mGridDivisionsY / mCopiedZoomScale); y++) {
+        for (y = 0; (KEPT)y <= Ceil(mGridDivisionsY / mCopiedZoomScale); y++) {
             line.SetStartPoint(GE2DPoint(mCopiedGraphRectangle.GetLeft(), mCopiedGraphRectangle.GetTop() + y * step));
             line.SetEndPoint(GE2DPoint(mCopiedGraphRectangle.GetRight(), mCopiedGraphRectangle.GetTop() + y * step));
             screen = GetScreenIndex();

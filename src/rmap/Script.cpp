@@ -182,7 +182,7 @@ void FUN_1000c15f(RandomMap &map, const UString &text, std::vector<float> &value
     text.NestedTokenize(separators, brackets, tokens);
     FUN_1000ba58(tokens, words);
     for (U32 i = 0; i < words.size(); i++) {
-        value = (float)(S32)0xbaadf00d;
+        value = (KEPT)(S32)0xbaadf00d;
         if (words[i].Find("(") == words[i].GetLength())
             FUN_1000baed(words[i], kFloats, &value, sizeof value);
         else
@@ -208,8 +208,8 @@ S32 FUN_1000c268(RandomMap &map, const UString &name)
     FUN_1000de77(map, name);
 
     // the elevations from units to 0 to 1
-    float unit = 1.0f / (map.maxIntElevation - map.minIntElevation);
-    float least = (float)map.minIntElevation;
+    KEPT unit = 1.0f / (map.maxIntElevation - map.minIntElevation);
+    KEPT least = (KEPT)map.minIntElevation;
     map.elevationUnit = unit;
     map.flatElevation = (map.flatElevation - least) * unit;
     map.landElevationThreshold = (map.landElevationThreshold - least) * unit;
@@ -234,14 +234,14 @@ S32 FUN_1000c268(RandomMap &map, const UString &name)
         const RandomMapUnit &start = map.startUnits[i];
         if (start.isInRing || start.isAbsolute)
             continue;
-        float fromX = start.x;
+        KEPT fromX = start.x;
         float fromY = start.y;
         float toX = fromX;
         float toY = fromY;
         U32 size = map.units[start.unit].size;
         if (size > 1) {
-            toX = (float)size + fromX;
-            toY = (float)size + fromY;
+            toX = (KEPT)size + fromX;
+            toY = (KEPT)size + fromY;
         }
         if (fromX < minX)
             minX = fromX;
@@ -254,10 +254,10 @@ S32 FUN_1000c268(RandomMap &map, const UString &name)
     }
     for (i = 0; i < map.walls.size(); i++) {
         const RandomMapWall &wall = map.walls[i];
-        float fromX = (float)(wall.fromX < wall.toX ? wall.fromX : wall.toX);
-        float toX = (float)(wall.fromX < wall.toX ? wall.toX : wall.fromX);
-        float fromY = (float)(wall.fromY < wall.toY ? wall.fromY : wall.toY);
-        float toY = (float)(wall.fromY < wall.toY ? wall.toY : wall.fromY);
+        KEPT fromX = (KEPT)(wall.fromX < wall.toX ? wall.fromX : wall.toX);
+        float toX = (KEPT)(wall.fromX < wall.toX ? wall.toX : wall.fromX);
+        float fromY = (KEPT)(wall.fromY < wall.toY ? wall.fromY : wall.toY);
+        float toY = (KEPT)(wall.fromY < wall.toY ? wall.toY : wall.fromY);
         if (fromX < minX)
             minX = fromX;
         else if (toX > maxX)
@@ -723,25 +723,25 @@ void FUN_1000dfb6(RandomMap &map, const UString &line)
         map.maxIterationsClumpGrowth = first;
         break;
     case kKeywordInitialElevation:
-        map.initialElevation = (float)first;
+        map.initialElevation = (KEPT)first;
         break;
     case kKeywordFlatElevation:
-        map.flatElevation = (float)first;
+        map.flatElevation = (KEPT)first;
         break;
     case kKeywordLandElevationThreshold:
-        map.landElevationThreshold = (float)first;
+        map.landElevationThreshold = (KEPT)first;
         break;
     case kKeywordPlaceWorldUnitInRing:
         PlaceUnit(map, floats, true, true);
         // the original's mistake: goes on, and first is 0
     case kKeywordShallowsElevation:
-        map.shallowsElevation = (float)first;
+        map.shallowsElevation = (KEPT)first;
         break;
     case kKeywordMaxResourceElevation:
-        map.maxResourceElevation = (float)first;
+        map.maxResourceElevation = (KEPT)first;
         break;
     case kKeywordMaxTreeElevation:
-        map.maxTreeElevation = (float)first;
+        map.maxTreeElevation = (KEPT)first;
         break;
     case kKeywordElevationScale:
         map.elevationScale = number;

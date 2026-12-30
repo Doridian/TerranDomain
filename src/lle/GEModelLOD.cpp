@@ -73,7 +73,7 @@ void GEModel::ComputeLODReduction(U32 lodCount)
         }
 
         for (lod = 1; lod < lodCount; lod++) {
-            U32 target = (U32)((float)(mLODCount - lod) / (float)mLODCount * (float)mPolygonCount);
+            U32 target = (U32)((KEPT)(mLODCount - lod) / (KEPT)mLODCount * (KEPT)mPolygonCount);
             if (target == 0)
                 target = 1;
             count = 0;

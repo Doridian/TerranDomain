@@ -364,7 +364,7 @@ bool NEMessageManager::ProcessXfers()
                                 delete file;
                             } else if (TMGetTime() - file->mLastStatusTime > kXferStatusPeriod) {
                                 file->mLastStatusTime = TMGetTime();
-                                percentDone = (unsigned char)((float)file->mSent / (float)file->mLength * 100.0f);
+                                percentDone = (unsigned char)((KEPT)file->mSent / (KEPT)file->mLength * 100.0f);
                                 if (percentDone > 100)
                                     percentDone = 100;
                                 id = kXferRunning;

@@ -187,7 +187,7 @@ void UIIMECandidate::SetCandidateList(const UIIMECandidateList &candidates, floa
     if (width > window->GetWidth())
         width = window->GetWidth();
     if (left + width > window->GetWidth())
-        left = (float)window->GetWidth() - width;
+        left = (KEPT)window->GetWidth() - width;
     mManager->AddDirtyRectangle(mRectangle, mManager->GetCurrentForm());
     mManager->GetCurrentForm()->RedrawIntersectControls(mRectangle);
     mRectangle.SetLeft(left);

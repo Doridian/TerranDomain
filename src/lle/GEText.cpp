@@ -23,14 +23,14 @@ void GEText::ComputeTextExtent()
                 mTextExtent.SetLeft(0.0f);
                 mTextExtent.SetRight(mTextExtent.GetRight() + size.cx);
                 mTextExtent.SetTop(0.0f);
-                mTextExtent.SetBottom((float)size.cy);
+                mTextExtent.SetBottom((KEPT)size.cy);
                 text = _tcsninc(text, 256);
             }
             if (GetTextExtentPoint32(context, text, strlen(text), &size)) {
                 mTextExtent.SetLeft(0.0f);
                 mTextExtent.SetRight(mTextExtent.GetRight() + size.cx);
                 mTextExtent.SetTop(0.0f);
-                mTextExtent.SetBottom((float)size.cy);
+                mTextExtent.SetBottom((KEPT)size.cy);
             } else
                 GetLastError();
             SelectObject(context, previous);

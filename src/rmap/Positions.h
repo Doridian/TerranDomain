@@ -19,7 +19,7 @@ void FUN_1000263c(RandomMap &map, std::vector<RandomMapTeam> &teams, PointList &
 // Moves the members of a team together, to no more than the angle from one to
 // the next.
 void FUN_100034e8(std::vector<RandomMapTeam> &teams, const RandomMapRing &ring, float maxAngle);
-float FUN_10003aad(float angle);                        // from -pi to pi
+KEPT FUN_10003aad(PASSED angle);                        // from -pi to pi
 // Moves the new areas' positions from or to the map's center, to tiles.
 void FUN_10003ae0(RandomMap &map);
 

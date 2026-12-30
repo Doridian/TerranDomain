@@ -824,7 +824,7 @@ void UIControlsTable::SetupFont(UIManager *manager, const GERectangle &rectangle
                 GEWindow *window = manager->GetRasterizer()->GetWindow(manager->GetScreen());
                 GEFont *font = UIFontTable::GetFont(mFontTableIndex);
                 form = manager->GetFormByID(mFormID);
-                height = UMFloor((float)font->GetHeight() * window->GetHeight() / form->GetDesignedHeight());
+                height = UMFloor((KEPT)font->GetHeight() * window->GetHeight() / form->GetDesignedHeight());
                 font->Dereference();
             } else {
                 height = UMFloor(rectangle.GetHeight() - mBorderThickness * 2);

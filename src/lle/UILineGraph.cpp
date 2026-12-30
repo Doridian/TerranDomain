@@ -51,8 +51,8 @@ S32 UILineGraph::DrawSeries(const UGraphSeries &series)
         U32 endX = series.GetDataPoint(i).GetX();
         U32 endY = series.GetDataPoint(i).GetY();
 
-        start = GE2DPoint((float)startX, (float)startY);
-        end = GE2DPoint((float)endX, (float)endY);
+        start = GE2DPoint((KEPT)startX, (KEPT)startY);
+        end = GE2DPoint((KEPT)endX, (KEPT)endY);
         if (startX != endX || startX > (U32)series.GetMinX()) {
             // clipping was meant to be here
             if (!shown.Contains(start) && shown.Contains(end)) {

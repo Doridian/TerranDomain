@@ -222,7 +222,7 @@ void GEModel::ComputeBoundingVolumes()
     float x = 0.0f;
     float y = 0.0f;
     float z = 0.0f;
-    float scale = 1.0f / ((float)mFrameCount * 2.0f);
+    float scale = 1.0f / ((KEPT)mFrameCount * 2.0f);
     U32 i;
 
     ComputeBoundingBoxes();

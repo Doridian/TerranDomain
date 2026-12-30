@@ -108,7 +108,7 @@ GEVector *GEVector::GetQuantizedVersion() const
     bool quantized;
     bool intersected;
     GE3DLine ray;
-    float sideSteps = (float)(kGridSize - 1);
+    float sideSteps = (KEPT)(kGridSize - 1);
     bool includeXNegHalf = true;
     bool includeYNegHalf = true;
     bool includeXPosHalf = true;

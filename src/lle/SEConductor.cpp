@@ -684,7 +684,7 @@ S32 SEConductor::SetVolume(float volume)
     if (mState == kSEConductorOn) {
         LONG level;             // in hundredths of a decibel
         if (volume > 0.01f) {
-            volume = (float)log(volume) * 1000.0f;
+            volume = (KEPT)log(volume) * 1000.0f;
             level = URound(volume);
         } else
             level = -20000;

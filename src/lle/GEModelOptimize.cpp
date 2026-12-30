@@ -163,7 +163,7 @@ KEPT GEModel::ComputeMemoryLocalityEfficiency(U32 material)
         sum += Absolute(mPolygonArrays[0]->GetVertexIndex1(i) - mPolygonArrays[0]->GetVertexIndex2(i));
         sum += Absolute(mPolygonArrays[0]->GetVertexIndex2(i) - mPolygonArrays[0]->GetVertexIndex3(i));
     }
-    KEPT efficiency = (float)(mMaterials[material]->GetPolygonRangeLength(0) * 3) / (float)sum;
+    KEPT efficiency = (KEPT)(mMaterials[material]->GetPolygonRangeLength(0) * 3) / (KEPT)sum;
     return efficiency;
 }
 
@@ -197,9 +197,9 @@ void GEModel::ComputeVertexCacheEfficiency(U32 material, float &missesPerVertex,
         genome.mTriangles[i].mVertices[2] = mPolygonArrays[0]->GetVertexIndex3(start + i);
     }
     U32 misses = ComputeVertexCacheMisses(genome);
-    missesPerVertex = (float)mMaterials[material]->GetVertexRangeLength() / (float)misses;
+    missesPerVertex = (KEPT)mMaterials[material]->GetVertexRangeLength() / (KEPT)misses;
     if (savings > 0)
-        efficiency = (float)(worst - misses) / (float)savings;
+        efficiency = (KEPT)(worst - misses) / (KEPT)savings;
     else
         efficiency = 0.0f;
     delete[] genome.mTriangles;
@@ -288,9 +288,9 @@ void GEModel::OptimizeMemoryCoherency(S32 generations)
     for (U32 material = 0; material < mMaterialCount; material++) {
         S32 generation = generations;
         U32 count = mMaterials[material]->GetVertexRangeLength();
-        U32 kept = URound((float)count * 0.1f);
-        U32 all = URound((float)count);
-        float last = (float)(count - 1);
+        U32 kept = URound((KEPT)count * 0.1f);
+        U32 all = URound((KEPT)count);
+        float last = (KEPT)(count - 1);
         VertexListGenome *genomes = new VertexListGenome[count];
         VertexListGenome *others = new VertexListGenome[count];
         U32 i;
@@ -320,7 +320,7 @@ void GEModel::OptimizeMemoryCoherency(S32 generations)
         for (i = 0; i < count; i++)
             memcpy(others[i].mOrder, genomes[best].mOrder, count * sizeof(U32));
         for (i = 2; i < count; i++) {
-            float rank = (float)i;
+            float rank = (KEPT)i;
             U32 changes = URound(rank * 0.01f);
             U32 distance = URound(rank * 0.5f);
             MutateVertexGenes(genomes[i], integers, distance + 1, changes + 1);
@@ -411,9 +411,9 @@ void GEModel::OptimizeVertexCaching(S32 generations)
                 S32 generation = generations;
                 U32 count = mMaterials[material]->GetPolygonRangeLength(lod);
                 U32 size = count * sizeof(Triangle);
-                U32 kept = URound((float)count * 0.1f);
-                U32 all = URound((float)count);
-                float last = (float)(count - 1);
+                U32 kept = URound((KEPT)count * 0.1f);
+                U32 all = URound((KEPT)count);
+                float last = (KEPT)(count - 1);
                 TriListGenome *genomes = new TriListGenome[count];
                 TriListGenome *others = new TriListGenome[count];
                 U32 i;
@@ -447,7 +447,7 @@ void GEModel::OptimizeVertexCaching(S32 generations)
                 for (i = 0; i < count; i++)
                     memcpy(others[i].mTriangles, genomes[best].mTriangles, size);
                 for (i = 2; i < count; i++) {
-                    float rank = (float)i;
+                    float rank = (KEPT)i;
                     U32 changes = URound(rank * 0.025f);
                     U32 distance = URound(rank * 2.0f);
                     MutateTriGenes(genomes[i], integers, distance + 1, changes + 1);

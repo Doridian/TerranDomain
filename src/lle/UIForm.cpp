@@ -465,8 +465,8 @@ S32 UIForm::DrawBackground(GEBitmap *bitmap, const GERectangle &rectangle, const
     GETextureCoordinate rightBottom;
     GETextureCoordinate rightTop;
     GETextureCoordinate leftBottom;
-    float width = (float)bitmap->GetTexture(mManager->GetScreen())->GetSurface()->GetWidth();
-    float height = (float)bitmap->GetTexture(mManager->GetScreen())->GetSurface()->GetHeight();
+    float width = (KEPT)bitmap->GetTexture(mManager->GetScreen())->GetSurface()->GetWidth();
+    float height = (KEPT)bitmap->GetTexture(mManager->GetScreen())->GetSurface()->GetHeight();
     GERectangle part;
 
     part = rectangle;
@@ -776,8 +776,8 @@ void UIForm::Open()
 
     screen.SetLeft(0.0f);
     screen.SetTop(0.0f);
-    screen.SetRight((float)window->GetWidth() - 1.0f);
-    screen.SetBottom((float)window->GetHeight() - 1.0f);
+    screen.SetRight((KEPT)window->GetWidth() - 1.0f);
+    screen.SetBottom((KEPT)window->GetHeight() - 1.0f);
     mLayout.CalculateRectangle(screen, mRectangle, false);
     for (i = 0; i < mBackgrounds.size(); i++)
         mBackgrounds[i]->Open();
@@ -1402,15 +1402,15 @@ void UIForm::SetHelpTextPopupLocation()
     float height;
 
     if (mMouseLocation.GetX() + width > mRectangle.GetRight())
-        location.SetX((float)UMFloor(location.GetX())
-                      - ((float)UMFloor(mMouseLocation.GetX()) + width - mRectangle.GetRight() + 1.0f));
+        location.SetX((KEPT)UMFloor(location.GetX())
+                      - ((KEPT)UMFloor(mMouseLocation.GetX()) + width - mRectangle.GetRight() + 1.0f));
     height = rectangle.GetHeight();
     if (height + 32.0f > mRectangle.GetBottom() - mMouseLocation.GetY())
-        location.SetY((float)UMFloor(location.GetY()) - height);
+        location.SetY((KEPT)UMFloor(location.GetY()) - height);
     else
-        location.SetY((float)UMFloor(location.GetY()) + 32.0f);
-    location.SetX((float)UMRoundToNearest(location.GetX()));
-    location.SetY((float)UMRoundToNearest(location.GetY()));
+        location.SetY((KEPT)UMFloor(location.GetY()) + 32.0f);
+    location.SetX((KEPT)UMRoundToNearest(location.GetX()));
+    location.SetY((KEPT)UMRoundToNearest(location.GetY()));
     mHelpTextLabel->SetLocation(location);
 }
 

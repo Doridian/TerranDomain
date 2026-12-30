@@ -16,7 +16,7 @@ bool FUN_10013fbd(const RandomMap &map, U32 x, U32 y)
         && FUN_10002139(map.valid, x + 1, y + 1)) {
         const std::vector<float> &column = map.heights[x];
         float next = column[y];
-        float least = next;
+        KEPT least = next;
         float greatest = next;
 
         next = map.heights[x + 1][y];
@@ -141,7 +141,7 @@ void FUN_10013c13(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &her
     for (U32 i = fromX; i <= toX; i++)
         for (U32 j = fromY; j <= toY; j++)
             if (map.valid[i][j] && !map.occupied[i][j] && !FUN_10013fbd(map, i, j))
-                tiles.push_back(GE2DPoint((float)i + 0.5f, (float)j + 0.5f));
+                tiles.push_back(GE2DPoint((KEPT)i + 0.5f, (KEPT)j + 0.5f));
     U32 count = herd.count;
     if (tiles.size() < count)
         count = tiles.size();
@@ -229,8 +229,8 @@ void FUN_1001439b()
 void FUN_10014634(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &herd)
 {
     GE2DPoint tile;
-    float count = herd.count;
-    U32 distance = RoundUnsigned((float)sqrt(count) * 0.5f) + 1;
+    KEPT count = herd.count;
+    U32 distance = RoundUnsigned((KEPT)sqrt(count) * 0.5f) + 1;
 
     if (gNeutralOrder.empty())
         FUN_10015a2c(map);
@@ -278,7 +278,7 @@ void FUN_10014934(RandomMap &map, PlacedPoints &placed, const RandomMapHerd &her
 {
     float centerX = map.areas[area].position.GetX();
     float centerY = map.areas[area].position.GetY();
-    U32 distance = RoundUnsigned((float)sqrt(herd.count) * 0.5f) + 1;
+    U32 distance = RoundUnsigned((KEPT)sqrt(herd.count) * 0.5f) + 1;
 
     for (U32 i = 0; i < map.maxLoopCount; i++) {
         float angle = map.random.Generate() * 6.2831855f - 3.1415927f;
@@ -345,7 +345,7 @@ void FUN_10014b19(RandomMap &map, PlacedPoints &placed, S32 type, U32 area)
                 isPlaced = true;
             } else {
                 const RandomMapDistances &limit = map.resourcePlacementLimit[type];
-                float off = Abs(distance - (distance < (float)limit.minimum ? (float)limit.minimum : (float)limit.maximum));
+                KEPT off = Abs(distance - (distance < (KEPT)limit.minimum ? (KEPT)limit.minimum : (KEPT)limit.maximum));
                 if (!hasBest) {
                     best = point;
                     hasBest = true;
@@ -396,9 +396,9 @@ void FUN_10014e36(RandomMap &map, PlacedPoints &placed, S32 type, const GE2DPoin
 
 bool FUN_1001506d(const RandomMap &map, const PlacedPoints &placed, S32 type, U32 x, U32 y, U32 area)
 {
-    GE2DPoint tile((float)x, (float)y);
-    float minimum = (float)map.resourcePlacementLimit[type].minimum;
-    float maximum = (float)map.resourcePlacementLimit[type].maximum;
+    GE2DPoint tile((KEPT)x, (KEPT)y);
+    float minimum = (KEPT)map.resourcePlacementLimit[type].minimum;
+    float maximum = (KEPT)map.resourcePlacementLimit[type].maximum;
     float separation = map.resourceSeperation * map.resourceSeperation;
     bool isPossible = true;
 
@@ -407,7 +407,7 @@ bool FUN_1001506d(const RandomMap &map, const PlacedPoints &placed, S32 type, U3
             if (j == 0) {
                 isPossible = tile != placed[i][0];
                 if (isPossible && i == area && !map.areas[i].isNeutral) {
-                    float distance = tile.DistanceToSquared(placed[i][0]);
+                    KEPT distance = tile.DistanceToSquared(placed[i][0]);
                     isPossible = distance >= minimum && distance <= maximum;
                 }
             } else {
@@ -528,8 +528,8 @@ void FUN_1001568e(RandomMap &map, PlacedPoints &placed)
                             isPlaced = true;
                         } else {
                             // a squared distance, and one that isn't
-                            float off = distance - (map.ringResources[i].minimum > distance ? (float)map.ringResources[i].minimum
-                                                                                            : (float)map.ringResources[i].maximum);
+                            float off = distance - (map.ringResources[i].minimum > distance ? (KEPT)map.ringResources[i].minimum
+                                                                                            : (KEPT)map.ringResources[i].maximum);
                             off = Abs(off);
                             if (hasBest) {
                                 if (off < bestOff) {

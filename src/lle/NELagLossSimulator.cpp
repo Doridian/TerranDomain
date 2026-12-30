@@ -158,8 +158,8 @@ S32 NELagLossSimulator::Process(NEMessage *message)
             if (mLagMinimum == mLagMaximum)
                 due = TMGetTime() + mLagMaximum;
             else {
-                float minimum = (float)mLagMinimum;
-                float maximum = (float)mLagMaximum;
+                float minimum = (KEPT)mLagMinimum;
+                float maximum = (KEPT)mLagMaximum;
                 float lag = mRandom.Generate(minimum, maximum);
                 due = TMGetTime() + (U32)lag;
             }

@@ -37,6 +37,10 @@ file(GLOB engine CONFIGURE_DEPENDS "${root}/src/lle/*.cpp")
 add_library(engine STATIC ${engine})
 target_link_libraries(engine PUBLIC platform JPEG::JPEG)
 
+file(GLOB rmap CONFIGURE_DEPENDS "${root}/src/rmap/*.cpp")
+add_library(rmap STATIC ${rmap})
+target_link_libraries(rmap PUBLIC engine)
+
 file(GLOB render CONFIGURE_DEPENDS render/*.cpp)
 add_library(render STATIC ${render})
 target_link_libraries(render PUBLIC engine)
@@ -46,7 +50,7 @@ file(GLOB programs CONFIGURE_DEPENDS programs/*.cpp)
 foreach(source IN LISTS programs)
     get_filename_component(name "${source}" NAME_WE)
     add_executable(${name} "${source}")
-    target_link_libraries(${name} PRIVATE render)
+    target_link_libraries(${name} PRIVATE render rmap)
 endforeach()
 
 # the tests of a module's functions, against what the original does under Wine (tools/nativetest.py). What isn't there:
@@ -57,7 +61,9 @@ add_executable(difftest-lle "${root}/tests/difftest/Native.cc" "${root}/tests/di
 # all of the engine, as the tests only have its functions' names. What it uses of Windows and the platform layer
 # hasn't yet is left open: a test that calls such a function crashes
 target_link_libraries(difftest-lle PRIVATE -Wl,--whole-archive engine -Wl,--no-whole-archive engine)
-# where a test needs a function to be one of its own: it replaces it, or calls a static one
+# where a test needs a function to be one of its own: it replaces it, or calls a static one. The precompiled header is
+# only for the options that it was made with
 set_source_files_properties("${root}/src/lle/ErrorSystem.cpp" "${root}/src/lle/UITLScrolling.cpp" PROPERTIES
-                            COMPILE_OPTIONS -fno-inline)
+                            SKIP_PRECOMPILE_HEADERS ON
+                            COMPILE_OPTIONS "-fno-inline;-include;${CMAKE_CURRENT_SOURCE_DIR}/include/msvc.h")
 target_link_options(difftest-lle PRIVATE -no-pie -Wl,--unresolved-symbols=ignore-all)

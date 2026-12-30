@@ -48,7 +48,12 @@ public:
         result.mY = mZ * other.mX - mX * other.mZ;
         result.mZ = mX * other.mY - mY * other.mX;
     }
+#ifdef PORT
+    // in the order that VC6 adds them in
+    KEPT DotProduct(const GEVector &other) const { return mZ * other.mZ + mY * other.mY + mX * other.mX; }
+#else
     KEPT DotProduct(const GEVector &other) const { return mX * other.mX + mY * other.mY + mZ * other.mZ; }
+#endif
 
     KEPT GetMagnitude() const { return UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ)); }
     KEPT GetMagnitudeSquared() const { float square = mX * mX + mY * mY + mZ * mZ; return square; }
@@ -89,9 +94,9 @@ ASSERT_SIZE(GEVector, 12);
 
 inline void GEVector::Normalize()
 {
-    float magnitude = GetMagnitude();
+    KEPT magnitude = GetMagnitude();
     if (magnitude < -0.0001f || magnitude > 0.0001f) {
-        float scale = 1.0f / magnitude;
+        KEPT scale = 1.0f / magnitude;
         mX *= scale;
         mY *= scale;
         mZ *= scale;

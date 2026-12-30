@@ -245,10 +245,10 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
                         GESurface *current = surface;
                         for (level = 1; level < (S32)full.mMipLevelCount; level++) {
                             GESurface *next = current->GetAttachedSurface(0);
-                            from.SetRight((float)current->GetWidth());
-                            from.SetBottom((float)current->GetHeight());
-                            to.SetRight((float)next->GetWidth());
-                            to.SetBottom((float)next->GetHeight());
+                            from.SetRight((KEPT)current->GetWidth());
+                            from.SetBottom((KEPT)current->GetHeight());
+                            to.SetRight((KEPT)next->GetWidth());
+                            to.SetBottom((KEPT)next->GetHeight());
                             current->CopyWithFilter(next, from, to);
                             current = next;
                         }
@@ -261,8 +261,8 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
                             for (j = 0; j < mipLevelsToDrop; j++)
                                 current = current->GetAttachedSurface(0);
                             for (j = 0; j < (S32)mMipLevelCount;) {
-                                from.SetRight((float)current->GetWidth());
-                                from.SetBottom((float)current->GetHeight());
+                                from.SetRight((KEPT)current->GetWidth());
+                                from.SetBottom((KEPT)current->GetHeight());
                                 current->CopyTo(target, from, from, false);
                                 j++;
                                 if (j < (S32)mMipLevelCount) {
@@ -293,7 +293,7 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
         mFrameTexture = this;
         mFrameFormat = kFramesOnOneSurface;
         mFrameCount = header.mFrameCount;
-        mFrameUVSize = 1.0f / (float)mFramesPerRow;
+        mFrameUVSize = 1.0f / (KEPT)mFramesPerRow;
         mFrameTopLeftCorner.SetU(0.0f);
         mFrameTopLeftCorner.SetV(0.0f);
         description.mWidth = header.mWidth;
@@ -326,14 +326,14 @@ S32 GETexture::Load(FSFileSpec &file, GESurfaceDescription &description, GEScree
                     goto done;
                 from.SetLeft(0.0f);
                 from.SetTop(0.0f);
-                from.SetRight((float)current->GetWidth());
-                from.SetBottom((float)current->GetHeight());
-                float position = ((float)i / (float)mFramesPerRow);
+                from.SetRight((KEPT)current->GetWidth());
+                from.SetBottom((KEPT)current->GetHeight());
+                float position = ((KEPT)i / (KEPT)mFramesPerRow);
                 U32 row = (U32)position;
-                to.SetLeft((float)current->GetWidth() * (position - (float)row) * (float)mFramesPerRow);
-                to.SetTop((float)(current->GetHeight() * row));
-                to.SetRight((to.GetLeft() + (float)current->GetWidth()));
-                to.SetBottom((float)current->GetHeight() + to.GetTop());
+                to.SetLeft((KEPT)current->GetWidth() * (position - (KEPT)row) * (KEPT)mFramesPerRow);
+                to.SetTop((KEPT)(current->GetHeight() * row));
+                to.SetRight((to.GetLeft() + (KEPT)current->GetWidth()));
+                to.SetBottom((KEPT)current->GetHeight() + to.GetTop());
                 result = current->CopyTo(target, from, to, false);
                 if (result != keseOK)
                     goto done;
@@ -515,10 +515,10 @@ void GETexture::SetFrame(U32 frame)
     if (mFrameFormat == kFramesAsTextures)
         mFrameTexture = mFrames[frame];
     else {
-        KEPT position = (float)frame / (float)mFramesPerRow;
-        float row = (float)(U32)position;
+        KEPT position = (KEPT)frame / (KEPT)mFramesPerRow;
+        float row = (KEPT)(U32)position;
         mFrameTopLeftCorner.SetU(position - row);
-        mFrameTopLeftCorner.SetV(row / (float)mFramesPerRow);
+        mFrameTopLeftCorner.SetV(row / (KEPT)mFramesPerRow);
     }
     mHasChanged = true;
 }

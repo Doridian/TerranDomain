@@ -33,7 +33,7 @@ PLUGIN_API S32 EERMPIMCreateTrees(RandomMap &map) { return FUN_10001b86(map); }
 
 PLUGIN_API S32 EERMPIMFilterHeightMap(RandomMap &map) { return FUN_1000a38a(map); }
 
-PLUGIN_API S32 EERMPIMGenerateNeutralPositions(RandomMap &map) { return FUN_10002173(map, (float)(U32)map.riverWidth); }
+PLUGIN_API S32 EERMPIMGenerateNeutralPositions(RandomMap &map) { return FUN_10002173(map, (KEPT)(U32)map.riverWidth); }
 
 PLUGIN_API S32 EERMPIMGeneratePlayerPositions(RandomMap &map) { return FUN_10002438(map); }
 

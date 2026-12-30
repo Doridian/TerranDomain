@@ -14,7 +14,7 @@ KEPT UMArcCos(float cosine)
 {
     if (cosine > 0.0f) {
         if (cosine < 0.9995f)
-            return sArcCosines[URound(cosine * (float)kArcCosines)];
+            return sArcCosines[URound(cosine * (KEPT)kArcCosines)];
         if (cosine < 1.0f) {
             KEPT tangent = (KEPT)sqrt(1.0f - cosine * cosine) / cosine;
             float square = tangent * tangent;
@@ -22,7 +22,14 @@ KEPT UMArcCos(float cosine)
             tangent *= square;
             cosine -= kThird * tangent;
             tangent *= square;
+#ifdef PORT
+            // stored for the last time above
             return cosine + kFifth * tangent - kSeventh * (square * tangent);
+#else
+            cosine += kFifth * tangent;
+            cosine -= kSeventh * (square * tangent);
+            return cosine;
+#endif
         }
         return 0.0f;
     }
@@ -35,13 +42,25 @@ KEPT UMArcCos(float cosine)
 }
 
 // the first terms of the series, for tangents up to 1
-KEPT UMArcTan(float tangent)
+KEPT UMArcTan(PASSED tangent)
 {
     if (tangent > 0.0f && tangent < 1.0f) {
-        float square = tangent * tangent;
-        float cube = tangent * tangent * tangent;
+#ifdef PORT
+        // the square goes into the first product before it's stored, and only that product is stored
+        KEPT exact = tangent * tangent;
+        float square = exact;
+        KEPT cube = exact * tangent;
+        tangent -= kThird * cube;
         KEPT power = cube * square;
-        return tangent - kThird * cube + kFifth * power - kSeventh * (square * power);
+#else
+        float square = tangent * tangent;
+        float power = square * tangent;
+        tangent -= kThird * power;
+        power *= square;
+#endif
+        tangent += kFifth * power;
+        tangent -= kSeventh * (square * power);
+        return tangent;
     }
     if (tangent > 1.0f) {
         float inverse = 1.0f / tangent;
@@ -65,7 +84,7 @@ KEPT UMArcTan(float tangent)
 KEPT UMArcTan2(float y, float x)
 {
     if (x != 0.0f) {
-        float cosine = x / (KEPT)sqrt(x * x + y * y);
+        KEPT cosine = x / (KEPT)sqrt(x * x + y * y);
         if (y >= 0.0f)
             return UMArcCos(cosine);
         return -UMArcCos(cosine);
@@ -75,9 +94,8 @@ KEPT UMArcTan2(float y, float x)
     return PI / 2;
 }
 
-KEPT UMCos(float GIVEN(angle))
+KEPT UMCos(PASSED angle)
 {
-    TAKE(angle);
     while (angle < -PI)
         angle += 2 * PI;
     while (angle > PI)

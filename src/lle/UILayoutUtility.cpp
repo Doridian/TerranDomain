@@ -86,14 +86,14 @@ void UILayoutUtility::OffsetBottom(S32 offset, U32 size)
     case kLayoutFromLeft:
     case kLayoutAfterCenter:
     case kLayoutFromOpposite:
-        mBottom += (float)offset;
+        mBottom += (KEPT)offset;
         break;
     case kLayoutBeforeCenter:
     case kLayoutFromRight:
-        mBottom -= (float)offset;
+        mBottom -= (KEPT)offset;
         break;
     case kLayoutProportional:
-        mBottom += (float)offset / (float)(size - 1);
+        mBottom += (KEPT)offset / (KEPT)(size - 1);
         break;
     }
 }
@@ -104,14 +104,14 @@ void UILayoutUtility::OffsetLeft(S32 offset, U32 size)
     case kLayoutFromLeft:
     case kLayoutAfterCenter:
     case kLayoutFromOpposite:
-        mLeft += (float)offset;
+        mLeft += (KEPT)offset;
         break;
     case kLayoutBeforeCenter:
     case kLayoutFromRight:
-        mLeft -= (float)offset;
+        mLeft -= (KEPT)offset;
         break;
     case kLayoutProportional:
-        mLeft += (float)offset / (float)(size - 1);
+        mLeft += (KEPT)offset / (KEPT)(size - 1);
         break;
     }
 }
@@ -122,14 +122,14 @@ void UILayoutUtility::OffsetTop(S32 offset, U32 size)
     case kLayoutFromLeft:
     case kLayoutAfterCenter:
     case kLayoutFromOpposite:
-        mTop += (float)offset;
+        mTop += (KEPT)offset;
         break;
     case kLayoutBeforeCenter:
     case kLayoutFromRight:
-        mTop -= (float)offset;
+        mTop -= (KEPT)offset;
         break;
     case kLayoutProportional:
-        mTop += (float)offset / (float)(size - 1);
+        mTop += (KEPT)offset / (KEPT)(size - 1);
         break;
     }
 }
@@ -142,14 +142,14 @@ void UILayoutUtility::OffsetRight(S32 offset, U32 size)
     case kLayoutFromLeft:
     case kLayoutAfterCenter:
     case kLayoutFromOpposite:
-        mRight += (float)offset;
+        mRight += (KEPT)offset;
         break;
     case kLayoutBeforeCenter:
     case kLayoutFromRight:
-        mRight -= (float)offset;
+        mRight -= (KEPT)offset;
         break;
     case kLayoutProportional:
-        mRight += (float)offset / (float)(size - 1);
+        mRight += (KEPT)offset / (KEPT)(size - 1);
         break;
     }
 }

@@ -104,7 +104,7 @@ void UIStatusBar::SetCurrentRangeValue(S32 value)
     if (mMaxRange == mMinRange)
         part = 0.0f;
     else
-        part = ((float)value - (float)mMinRange) / ((float)mMaxRange - (float)mMinRange);
+        part = ((KEPT)value - (KEPT)mMinRange) / ((KEPT)mMaxRange - (KEPT)mMinRange);
     width = GetWidth() * part;
     width = part > 0.0f && width < 1.0f ? 1.0f : width;
     rectangle = mBar.GetRectangle();

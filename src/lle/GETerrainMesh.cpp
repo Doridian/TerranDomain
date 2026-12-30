@@ -245,7 +245,7 @@ void GETerrainMesh::CreateFlatMesh(S32 width, S32 height)
 
 void GETerrainMesh::CreateNewEdgeVertex(S32 x, S32 y, float z)
 {
-    GE3DPoint point((float)x, (float)y, z);
+    GE3DPoint point((KEPT)x, (KEPT)y, z);
     mEdgeWorldPoints.push_back(point);
     GETMRenderVertex *vertex = new GETMRenderVertex;
     vertex->mColor.SetRed(0.0f);
@@ -297,11 +297,11 @@ static bool IsBackEdgeInView(const GEViewport &viewport, const GETerrainMesh &me
     GE3DPoint end;
     if (!mesh.GetIsValidPoint(x, y))
         return false;
-    start.SetX((float)x);
-    start.SetY((float)y);
+    start.SetX((KEPT)x);
+    start.SetY((KEPT)y);
     start.SetZ(0.0f);
-    end.SetX((float)(x + distance));
-    end.SetY((float)(y - distance));
+    end.SetX((KEPT)(x + distance));
+    end.SetY((KEPT)(y - distance));
     end.SetZ(0.0f);
     viewport.GetCameraInverse().Apply(start, cameraStart);
     viewport.GetCameraInverse().Apply(end, cameraEnd);
@@ -709,11 +709,11 @@ static bool IsFrontEdgeInView(const GEViewport &viewport, const GETerrainMesh &m
     GE3DPoint end;
     if (!mesh.GetIsValidPoint(x, y))
         return false;
-    start.SetX((float)x);
-    start.SetY((float)y);
+    start.SetX((KEPT)x);
+    start.SetY((KEPT)y);
     start.SetZ(0.0f);
-    end.SetX((float)(x - distance));
-    end.SetY((float)(y + distance));
+    end.SetX((KEPT)(x - distance));
+    end.SetY((KEPT)(y + distance));
     end.SetZ(0.0f);
     viewport.GetCameraInverse().Apply(start, cameraStart);
     viewport.GetCameraInverse().Apply(end, cameraEnd);
@@ -780,11 +780,11 @@ static bool IsLeftEdgeInView(const GEViewport &viewport, const GETerrainMesh &me
     GE3DPoint end;
     if (!mesh.GetIsValidPoint(x, y))
         return false;
-    start.SetX((float)x);
-    start.SetY((float)y);
+    start.SetX((KEPT)x);
+    start.SetY((KEPT)y);
     start.SetZ(0.0f);
-    end.SetX((float)(x - distance));
-    end.SetY((float)(y - distance));
+    end.SetX((KEPT)(x - distance));
+    end.SetY((KEPT)(y - distance));
     end.SetZ(0.0f);
     viewport.GetCameraInverse().Apply(start, cameraStart);
     viewport.GetCameraInverse().Apply(end, cameraEnd);
@@ -851,11 +851,11 @@ static bool IsRightEdgeInView(const GEViewport &viewport, const GETerrainMesh &m
     GE3DPoint end;
     if (!mesh.GetIsValidPoint(x, y))
         return false;
-    start.SetX((float)x);
-    start.SetY((float)y);
+    start.SetX((KEPT)x);
+    start.SetY((KEPT)y);
     start.SetZ(0.0f);
-    end.SetX((float)(x + distance));
-    end.SetY((float)(y + distance));
+    end.SetX((KEPT)(x + distance));
+    end.SetY((KEPT)(y + distance));
     end.SetZ(0.0f);
     viewport.GetCameraInverse().Apply(start, cameraStart);
     viewport.GetCameraInverse().Apply(end, cameraEnd);
@@ -1029,7 +1029,7 @@ void GETerrainMesh::InitializePlanes()
     GE3DPoint point;
     GEVector normal;
     point.SetX(mTileRows[mTileRowCount - 1].mStart + 1.0f);
-    point.SetY((float)mTileRowCount);
+    point.SetY((KEPT)mTileRowCount);
     normal.SetX(1.0f);
     normal.SetY(-1.0f);
     normal.Normalize();
@@ -1047,7 +1047,7 @@ void GETerrainMesh::InitializePlanes()
     normal.Normalize();
     mLeftPlane.Define(point, normal);
     point.SetX(mTileRows[mTileRowCount - 1].mStart + 1.0f);
-    point.SetY((float)mTileRowCount);
+    point.SetY((KEPT)mTileRowCount);
     normal.SetX(-1.0f);
     normal.SetY(-1.0f);
     normal.Normalize();
@@ -1097,7 +1097,7 @@ bool GETerrainMesh::Intersects(const GE3DLine &line, float &at) const
         S32 doneY = UMAbs(y - startY);
         if (doneX > width || doneY > height)
             break;
-        edge.SetStart(GE3DPoint(x + edgeOffset, (float)y, 0.0f));
+        edge.SetStart(GE3DPoint(x + edgeOffset, (KEPT)y, 0.0f));
         if (line.IntersectsIn2D(edge, lineAt, edgeAt) && edgeAt >= -1e-5f && edgeAt <= 1.0001f)
             x += stepX;
         else
@@ -1151,7 +1151,7 @@ void GETerrainMesh::SetColorSet(U32 x, U32 y, U32 colorSet)
 {
     GETMPointRow &row = mPointRows[y];
     U32 count = mColorSets[colorSet].size();
-    float value = mFractal->GetValue(x & 63, y & 63) * ((float)count - 1.0f);
+    float value = mFractal->GetValue(x & 63, y & 63) * ((KEPT)count - 1.0f);
     S32 index = URound(value);
     row.mPoints[x - row.mStart].mColorIndex = (unsigned char)mColorSets[colorSet][index];
 }
@@ -1219,8 +1219,8 @@ bool GETerrainMesh::DoesLineIntersectTile(const GE3DLine &line, U32 x, U32 y, fl
     GE3DPoint corner;
     GE3DPoint point;
     const GETMPointRow *rows = &mPointRows[y];
-    float left = (float)x;
-    float bottom = (float)y;
+    float left = (KEPT)x;
+    float bottom = (KEPT)y;
     bool result = false;
     if (GetIsValidTile(x, y)) {
         corner.SetX(left);

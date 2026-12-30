@@ -9,9 +9,9 @@
 #include <math.h>
 
 LLE_API KEPT UMArcCos(float cosine);
-LLE_API KEPT UMArcTan(float tangent);
+LLE_API KEPT UMArcTan(PASSED tangent);
 LLE_API KEPT UMArcTan2(float y, float x);
-LLE_API KEPT UMCos(float angle);
+LLE_API KEPT UMCos(PASSED angle);
 LLE_API KEPT UMTan(float angle);
 
 // a x^2 + b x + c = 0; false when a and b are 0. Doesn't look for roots of

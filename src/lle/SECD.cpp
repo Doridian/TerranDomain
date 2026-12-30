@@ -77,14 +77,14 @@ KEPT SECD::GetVolume()
         break;
     case kSECDMixerVolume:
         if (mixerGetControlDetails(mVolume.mMixer, &mVolume.mDetails, MIXER_GETCONTROLDETAILSF_VALUE) == 0)
-            volume = (float)(mVolume.mValue.dwValue - mVolume.mMinimum) / (float)(mVolume.mMaximum - mVolume.mMinimum);
+            volume = (KEPT)(mVolume.mValue.dwValue - mVolume.mMinimum) / (KEPT)(mVolume.mMaximum - mVolume.mMinimum);
         else
             volume = 0.0f;
         break;
     case kSECDAuxVolume: {
         DWORD value;
         if (auxGetVolume(mVolume.mAuxDevice, &value) == 0)
-            volume = (float)(value & 0xffff) * (1.0f / 65535.0f);
+            volume = (KEPT)(value & 0xffff) * (1.0f / 65535.0f);
         else
             volume = 0.0f;
         break;
@@ -231,7 +231,7 @@ S32 SECD::SetVolume(float volume)
         break;
     case kSECDMixerVolume:
         if (volume >= 0.0f && volume <= 1.0f) {
-            mVolume.mValue.dwValue = (U32)((float)(mVolume.mMaximum - mVolume.mMinimum) * volume) + mVolume.mMinimum;
+            mVolume.mValue.dwValue = (U32)((KEPT)(mVolume.mMaximum - mVolume.mMinimum) * volume) + mVolume.mMinimum;
             error = mixerSetControlDetails(mVolume.mMixer, &mVolume.mDetails, MIXER_SETCONTROLDETAILSF_VALUE);
             if (error != 0) {
                 ESRecordNativeError(error);

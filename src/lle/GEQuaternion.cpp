@@ -7,7 +7,7 @@ void GEQuaternion::ConvertFrom(const GETransformation &transformation)
     KEPT root;
 
     if (trace > 0.0f) {
-        root = (float)sqrt(trace + 1.0f);
+        root = (KEPT)sqrt(trace + 1.0f);
         mW = root * 0.5f;
         root = 0.5f / root;
         mX = (transformation.GetElement(1, 2) - transformation.GetElement(2, 1)) * root;
@@ -23,7 +23,7 @@ void GEQuaternion::ConvertFrom(const GETransformation &transformation)
             i = 2;
         S32 j = next[i];
         S32 k = next[j];
-        root = (float)sqrt((transformation.GetElement(i, i)
+        root = (KEPT)sqrt((transformation.GetElement(i, i)
                             - (transformation.GetElement(j, j) + transformation.GetElement(k, k))) + 1.0f);
         elements[i] = root * 0.5f;
         if (root != 0.0f)
@@ -113,16 +113,16 @@ void GEQuaternion::Slerp(const GEQuaternion &to, float at, GEQuaternion &result)
         end[3] = to.mW;
     }
     if ((1.0 - cosine) > kNearlySame) {
-        angle = UMArcCos((float)cosine);
-        sine = UMSin((float)angle);
-        scale = UMSin((float)((1.0 - at) * angle)) / sine;
-        endScale = UMSin((float)(at * angle)) / sine;
+        angle = UMArcCos((KEPT)cosine);
+        sine = UMSin((KEPT)angle);
+        scale = UMSin((KEPT)((1.0 - at) * angle)) / sine;
+        endScale = UMSin((KEPT)(at * angle)) / sine;
     } else {
         scale = 1.0 - at;
         endScale = at;
     }
-    result.mX = (float)(scale * mX + endScale * end[0]);
-    result.mY = (float)(scale * mY + endScale * end[1]);
-    result.mZ = (float)(scale * mZ + endScale * end[2]);
-    result.mW = (float)(scale * mW + endScale * end[3]);
+    result.mX = (KEPT)(scale * mX + endScale * end[0]);
+    result.mY = (KEPT)(scale * mY + endScale * end[1]);
+    result.mZ = (KEPT)(scale * mZ + endScale * end[2]);
+    result.mW = (KEPT)(scale * mW + endScale * end[3]);
 }
