@@ -32,5 +32,9 @@ jobs:
       - name: src/ is C++ for clang, and a whole program but for port/unlinked.tsv
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang
+          sudo apt-get install -y -qq clang cmake ninja-build pkg-config libjpeg-turbo8-dev
           make portcheck portlink PY=python3
+      - name: the native build, and the engine's functions against what the original's did
+        run: |
+          make port PY=python3
+          python3 -I tools/nativetest.py
