@@ -95,55 +95,55 @@ void EEUnitClassImprovement::FUN_006267ee(EEUnitClassUpgrade *upgrade, EEUnitCla
     }
 }
 
-float EEUnitClassImprovement::FUN_00626834(EEUnitClass *unitClass, U32 kind)
+KEPT EEUnitClassImprovement::FUN_00626834(EEUnitClass *unitClass, U32 kind)
 {
-    float value;
+    KEPT value;
 
     switch (kind) {
     case kUpgradeAreaEffect:
         value = unitClass->mAreaEffect;
         break;
     case kUpgradeAttack:
-        value = (float)unitClass->mAttack;
+        value = (KEPT)unitClass->mAttack;
         break;
     case kUpgradeArrow:
-        value = (float)unitClass->mArmor[kArmorArrow];
+        value = (KEPT)unitClass->mArmor[kArmorArrow];
         break;
     case kUpgradeGun:
-        value = (float)unitClass->mArmor[kArmorGun];
+        value = (KEPT)unitClass->mArmor[kArmorGun];
         break;
     case kUpgradeLaser:
-        value = (float)unitClass->mArmor[kArmorLaser];
+        value = (KEPT)unitClass->mArmor[kArmorLaser];
         break;
     case kUpgradeMissile:
-        value = (float)unitClass->mArmor[kArmorMissile];
+        value = (KEPT)unitClass->mArmor[kArmorMissile];
         break;
     case kUpgradePierce:
-        value = (float)unitClass->mArmor[kArmorPierce];
+        value = (KEPT)unitClass->mArmor[kArmorPierce];
         break;
     case kUpgradeShock:
-        value = (float)unitClass->mArmor[kArmorShock];
+        value = (KEPT)unitClass->mArmor[kArmorShock];
         break;
     case kUpgradeFlightTime:
-        value = (float)(unitClass->mFlightTime > 0 ? unitClass->mFlightTime : unitClass->mPower);
+        value = (KEPT)(unitClass->mFlightTime > 0 ? unitClass->mFlightTime : unitClass->mPower);
         break;
     case kUpgradeHitPoints:
-        value = (float)unitClass->mHitPoints;
+        value = (KEPT)unitClass->mHitPoints;
         break;
     case kUpgradeLeadership:
-        value = (float)unitClass->mLeadership;
+        value = (KEPT)unitClass->mLeadership;
         break;
     case kUpgradeRange:
         value = unitClass->mRange;
         break;
     case kUpgradeRepair:
-        value = (float)unitClass->mRepairRate;
+        value = (KEPT)unitClass->mRepairRate;
         break;
     case kUpgradeSpeed:
         value = unitClass->mSpeed;
         break;
     case kUpgradeTransport:
-        value = (float)unitClass->mCarryAmount;
+        value = (KEPT)unitClass->mCarryAmount;
         break;
     default:
         value = 0.0f;
@@ -308,7 +308,7 @@ U32 EEUnitClassImprovement::FUN_00626f9a(U32 kind)
     return weight;
 }
 
-float EEUnitClassImprovement::FUN_00626fb0(EEUnitClass *unitClass, U32 kind)
+KEPT EEUnitClassImprovement::FUN_00626fb0(EEUnitClass *unitClass, U32 kind)
 {
     float step = 0.0f;
 
@@ -332,10 +332,10 @@ S32 EEUnitClassImprovement::FUN_00626ff3(EEUnitClass *unitClass, U32 kind, S32 v
     return value;
 }
 
-float EEUnitClassImprovement::FUN_00627030(EEUnitClass *unitClass, U32 kind, float value, float least, S32 count,
+KEPT EEUnitClassImprovement::FUN_00627030(EEUnitClass *unitClass, U32 kind, float value, float least, S32 count,
                                            bool less)
 {
-    float step = FUN_00626fb0(unitClass, kind);
+    KEPT step = FUN_00626fb0(unitClass, kind);
 
     if (step < least)
         step = least;

@@ -25,8 +25,8 @@ public:
     virtual void FUN_00549e61(EEComplexUnit *unit) { EEPhysicsModel::FUN_00549e61(unit); }
     virtual void FUN_0054de35(EEComplexUnit *unit);
     virtual void FUN_0054e0f1(EEComplexUnit *unit);
-    virtual float FUN_0054b4ea(EEComplexUnit *unit, float pitch);
-    virtual float FUN_0055108f(EEComplexUnit *unit, float velocity);
+    virtual KEPT FUN_0054b4ea(EEComplexUnit *unit, float pitch);
+    virtual KEPT FUN_0055108f(EEComplexUnit *unit, float velocity);
 };
 
 #endif

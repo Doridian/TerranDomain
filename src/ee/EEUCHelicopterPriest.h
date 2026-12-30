@@ -8,7 +8,7 @@
 class EEUCHelicopterPriest : public EEUCBasicPriest {
 public:
     EEUCHelicopterPriest(DbObjectRow &row) : EEUCBasicPriest(row, EEPhysicsModel::Get(kPhysicsModelHelicopter)) {}
-    virtual float FUN_00605655(EEComplexUnit *unit, GE3DPoint &point);
+    virtual KEPT FUN_00605655(EEComplexUnit *unit, GE3DPoint &point);
     virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
     virtual bool FUN_006264ed();
     virtual S32 FUN_00605692();

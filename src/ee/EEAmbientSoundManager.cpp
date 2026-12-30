@@ -59,7 +59,7 @@ void EEAmbientSound::FUN_0051a316(DbAmbientSoundRow *row)
 
 void EEAmbientSound::FUN_0051a378()
 {
-    float volume = mVolume != 0.0f ? mRise * mVolume : mStart;
+    KEPT volume = mVolume != 0.0f ? mRise * mVolume : mStart;
 
     if (volume > mTarget)
         volume = mTarget;
@@ -68,7 +68,7 @@ void EEAmbientSound::FUN_0051a378()
 
 void EEAmbientSound::FUN_0051a3a8()
 {
-    float volume = mFall * mVolume;
+    KEPT volume = mFall * mVolume;
 
     if (volume < mTarget)
         volume = mTarget;
@@ -275,7 +275,7 @@ void EEAmbientSoundManager::FUN_0051a96d(float time, S32 now)
     mSounds[kAmbientNight].FUN_0051c72b(mSounds[kAmbientNight].GetMaximum());
 }
 
-float EEAmbientSoundManager::FUN_0051a9a3(float low, float high)
+KEPT EEAmbientSoundManager::FUN_0051a9a3(float low, float high)
 {
     return mRandom.URandom::Generate(low, high);
 }
@@ -298,7 +298,7 @@ void EEAmbientSoundManager::FUN_0051a9f0()
 
 void EEAmbientSoundManager::FUN_0051a9fe(float time, S32 now)
 {
-    float part = time;
+    KEPT part = time;
 
     time = mSounds[kAmbientNight].GetMaximum() * part;
     if (0.0f > time)
@@ -395,7 +395,7 @@ void EEAmbientSoundManager::FUN_0051af3c()
 void EEAmbientSoundManager::FUN_0051af47(float time, S32 now)
 {
     U32 tiles = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetNumVisibleTiles();
-    float trees = tiles != 0 ? (float)mAnalyzer.mTrees / tiles : 0.0f;      // what part of the ground they cover
+    float trees = tiles != 0 ? (KEPT)mAnalyzer.mTrees / tiles : 0.0f;      // what part of the ground they cover
     float random;
     float volume;
     float pan;
@@ -502,7 +502,7 @@ void EEAmbientSoundManager::FUN_0051b856(float time, S32 now)
 {
     float water = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetVisibileWaterTilePercentage();
     U32 tiles = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetNumVisibleTiles();
-    float trees = tiles != 0 ? (float)mAnalyzer.mTrees / tiles : 0.0f;      // what part of the ground they cover
+    float trees = tiles != 0 ? (KEPT)mAnalyzer.mTrees / tiles : 0.0f;      // what part of the ground they cover
     float random;
     bool isOcean;
 

@@ -231,9 +231,9 @@ EECPASGUPriest::~EECPASGUPriest()
 }
 
 // what is hurt least
-float EECPASGUPriest::FUN_004617c3(EECPASTargetUnit *target)
+KEPT EECPASGUPriest::FUN_004617c3(EECPASTargetUnit *target)
 {
-    float share = (float)target->mUnit->mHitPoints / target->mUnit->mUpgrade->mHitPoints;
+    KEPT share = (KEPT)target->mUnit->mHitPoints / target->mUnit->mUpgrade->mHitPoints;
 
     return 1.0f < share ? 1.0f : share;
 }
@@ -337,7 +337,7 @@ bool EECPASGUTransport::FUN_00463b77()
 {
     bool isSo = false;
 
-    if ((float)(mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints) < 0.85f) {
+    if ((KEPT)(mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints) < 0.85f) {
         isSo = mUnit->mUnknown1dc != NULL;
         if (!isSo)
             for (S32 i = mGroup->mTargets.size() - 1; i >= 0 && !isSo; i--) {

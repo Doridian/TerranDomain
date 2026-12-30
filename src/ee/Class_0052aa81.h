@@ -124,8 +124,8 @@ public:
     void FUN_0052bc48(const EEGameOptions &options);        // keeps those of a random map, for the next time
 
     const Class_0052779d &FUN_0049740f() const { return mValues; }
-    float GetGrabScrollSpeed() const { return mValues.mGrabScrollSpeed; }
-    float GetSideScrollSpeed() const { return mValues.mSideScrollSpeed; }
+    KEPT GetGrabScrollSpeed() const { return mValues.mGrabScrollSpeed; }
+    KEPT GetSideScrollSpeed() const { return mValues.mSideScrollSpeed; }
     U32 GetNetworkAdapter() const { return mValues.mNetworkAdapter; }
     // (the getters' names are ours)
     U32 GetGameBitDepth() const { return mValues.mGameBitDepth; }
@@ -133,10 +133,10 @@ public:
     U32 GetGameWindowWidth() const { return mValues.mGameWindowWidth; }
     U32 GetGameWindowHeight() const { return mValues.mGameWindowHeight; }
     bool GetIsFullScreen() const { return mValues.mIsFullScreen; }
-    float GetMusicVolume() const { return mValues.mMusicVolume; }
+    KEPT GetMusicVolume() const { return mValues.mMusicVolume; }
     U32 GetScreenID() const { return mValues.mScreenID; }
     U32 GetBackBufferCount() const { return mValues.mUnknown524; }              // (our name)
-    float GetMaxNumberOfSounds() const { return mValues.mMaxNumberOfSounds; }
+    KEPT GetMaxNumberOfSounds() const { return mValues.mMaxNumberOfSounds; }
     const UWideString &GetPlayerName() const { return mValues.mPlayerName; }
     const UWideString &GetHostGameName() const { return mValues.mHostGameName; }
     const UWideString &GetSierraUserID() const { return mValues.mSierraUserID; }

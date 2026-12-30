@@ -35,7 +35,7 @@ void EEUCHelicopterTransport::FUN_00608e30(std::vector<EEUnit *> *units, EEUnit 
 }
 
 // How high it flies on its way to a place: over all that's between
-float EEUCHelicopterTransport::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
+KEPT EEUCHelicopterTransport::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
 {
     std::vector<U2DPoint<S32> > tiles;
     float height = point.GetZ();
@@ -52,7 +52,7 @@ float EEUCHelicopterTransport::FUN_00605655(EEComplexUnit *unit, GE3DPoint &poin
         U32 y = i->GetY();
         if (map->GetTile(x, y) != NULL) {
             GETerrainMesh &mesh = map->GetTerrainMesh();
-            float ground;
+            KEPT ground;
             ground = mesh.GetZ(x, y) + lowest;
             if (ground > height)
                 height = ground;

@@ -204,7 +204,7 @@ bool FUN_00630466(EEComplexUnit *unit, GE2DPoint &location)
             float gap = FUN_0062d5a4(unit, enemies[1]) - from;
             for (U32 i = 1; i < enemies.size() - 1; i++) {
                 float at = FUN_0062d5a4(unit, enemies[i]);
-                float next = FUN_0062d5a4(unit, enemies[i + 1]) - at;
+                KEPT next = FUN_0062d5a4(unit, enemies[i + 1]) - at;
                 if (next > gap) {
                     gap = next;
                     widest = i;
@@ -233,10 +233,10 @@ bool FUN_00630466(EEComplexUnit *unit, GE2DPoint &location)
                 between.Define(start, apart);
                 between.GetPointAt(0.5f, middle);
 
-                float wide = apart.GetMagnitudeSquared();
-                float away = (float)((sight + 1) * (sight + 1));
+                KEPT wide = apart.GetMagnitudeSquared();
+                KEPT away = (KEPT)((sight + 1) * (sight + 1));
                 if (wide < away) {
-                    float distance = (float)sqrt(away - wide);
+                    float distance = (KEPT)sqrt(away - wide);
 
                     out.SetX(out.GetX() * distance);
                     out.SetY(out.GetY() * distance);
@@ -254,7 +254,7 @@ bool FUN_00630466(EEComplexUnit *unit, GE2DPoint &location)
             S32 direction = FUN_00637ab9(FUN_0045049e(unit, enemies[0]), 4, true);
             float distance = unit->mUpgrade->mLineOfSight > 0.0f ? unit->mUpgrade->mLineOfSight * 0.5f : 1.0f;
 
-            FUN_00632f73(GE2DPoint((float)unit->mTileX, (float)unit->mTileY), location, direction, URound(distance));
+            FUN_00632f73(GE2DPoint((KEPT)unit->mTileX, (KEPT)unit->mTileY), location, direction, URound(distance));
             isOnMap = EEWorld::DAT_00918300.GetMap()->GetTile(UMFloor(location.GetX()), UMFloor(location.GetY())) != NULL;
         }
     }

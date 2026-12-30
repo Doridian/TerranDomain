@@ -259,7 +259,7 @@ void EEUIFScenarioEditor::Close()
     mFullBackground->UnloadBackground();
     gGraphicsThread->FUN_005103c5();
     gGraphicsThread->FUN_00510479(DAT_00943304);
-    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
     DAT_009128c9 = false;
     UIForm::Close();
 }
@@ -434,7 +434,7 @@ void EEUIFScenarioEditor::FUN_0058e79a(U32 &index)
     part.SetLeft(192.0f);
     part.SetBottom(148.0f);
     part.SetRight(224.0f);
-    float left = mPageButtons[kPageCount - 1]->GetRectangle().GetRight() + 12.0f;
+    KEPT left = mPageButtons[kPageCount - 1]->GetRectangle().GetRight() + 12.0f;
     place.SetTop(567.0f);
     place.SetBottom(567.0f + 32.0f - 1.0f);
     place.SetLeft(left);
@@ -520,19 +520,19 @@ void EEUIFScenarioEditor::FUN_0058eca2(U32 &index)
 
         normal->SetTexture(mButtonTexture, screen);
         pressed->SetTexture(mButtonTexture, screen);
-        place.SetLeft((float)DAT_008ae0a0[i].mX);
-        place.SetRight((float)(DAT_008ae0a0[i].mX + 31));
-        place.SetTop((float)DAT_008ae0a0[i].mY);
-        place.SetBottom((float)(DAT_008ae0a0[i].mY + 31));
-        part.SetLeft((float)DAT_008ae0a0[i].mTextureX);
-        part.SetRight((float)(DAT_008ae0a0[i].mTextureX + 32));
-        part.SetTop((float)DAT_008ae0a0[i].mTextureY);
-        part.SetBottom((float)(DAT_008ae0a0[i].mTextureY + 32));
+        place.SetLeft((KEPT)DAT_008ae0a0[i].mX);
+        place.SetRight((KEPT)(DAT_008ae0a0[i].mX + 31));
+        place.SetTop((KEPT)DAT_008ae0a0[i].mY);
+        place.SetBottom((KEPT)(DAT_008ae0a0[i].mY + 31));
+        part.SetLeft((KEPT)DAT_008ae0a0[i].mTextureX);
+        part.SetRight((KEPT)(DAT_008ae0a0[i].mTextureX + 32));
+        part.SetTop((KEPT)DAT_008ae0a0[i].mTextureY);
+        part.SetBottom((KEPT)(DAT_008ae0a0[i].mTextureY + 32));
         normal->ComputeStretchedCoordsAndScale(place, place, part, screen);
-        part.SetLeft((float)DAT_008ae0a0[i].mPressedTextureX);
-        part.SetRight((float)(DAT_008ae0a0[i].mPressedTextureX + 32));
-        part.SetTop((float)DAT_008ae0a0[i].mPressedTextureY);
-        part.SetBottom((float)(DAT_008ae0a0[i].mPressedTextureY + 32));
+        part.SetLeft((KEPT)DAT_008ae0a0[i].mPressedTextureX);
+        part.SetRight((KEPT)(DAT_008ae0a0[i].mPressedTextureX + 32));
+        part.SetTop((KEPT)DAT_008ae0a0[i].mPressedTextureY);
+        part.SetBottom((KEPT)(DAT_008ae0a0[i].mPressedTextureY + 32));
         pressed->ComputeStretchedCoordsAndScale(place, place, part, screen);
         button = new UIButton(DAT_008ae0a0[i].mID, normal, NULL, pressed,
                               GERectangle(GE2DPoint(place.GetLeft(), place.GetTop()), 32.0f, 32.0f), this, index, 0);
@@ -610,7 +610,7 @@ void EEUIFScenarioEditor::Open()
     gMusicManager->FUN_0052721c();
     DAT_009174e0.FUN_0051aef8();
     DAT_009174e0.FUN_0051a9f0();
-    mScroll->mRectangle = GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth() - 1.0f, (float)DAT_009197a4->GetHeight() - 1.0f);
+    mScroll->mRectangle = GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth() - 1.0f, (KEPT)DAT_009197a4->GetHeight() - 1.0f);
     DAT_0091986c = true;
     DAT_009128c9 = true;
     mWorldRectangle = DAT_00919470.GetViewRectangle();

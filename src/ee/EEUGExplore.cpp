@@ -70,7 +70,7 @@ void EEUGExplore::FUN_0060aaa1(UWideString &text)
 
 void EEUGExplore::FUN_0060f318(GE3DPoint &point)
 {
-    float half = 0.5f;
+    KEPT half = 0.5f;
     point.SetX(mTileLocation.GetX() + half);
     point.SetY(mTileLocation.GetY() + half);
 }
@@ -123,8 +123,8 @@ bool EEUGExplore::FUN_0060eda9(EEComplexUnit *unit)
         U32 furthest;
         if ((unit->mActiveGroup == NULL || unit->mActiveGroup->FUN_0055d82a() < 5)
             && (area = DAT_00917bc8.FUN_00492948(unit)) != NULL) {
-            furthest = URound((float)sqrt((float)(area->mHull.GetBounds().GetWidth() * area->mHull.GetBounds().GetWidth())
-                                          + (float)(area->mHull.GetBounds().GetHeight() * area->mHull.GetBounds().GetHeight())));
+            furthest = URound((KEPT)sqrt((KEPT)(area->mHull.GetBounds().GetWidth() * area->mHull.GetBounds().GetWidth())
+                                          + (KEPT)(area->mHull.GetBounds().GetHeight() * area->mHull.GetBounds().GetHeight())));
         } else {
             furthest = 30;
         }
@@ -141,7 +141,7 @@ bool EEUGExplore::FUN_0060eda9(EEComplexUnit *unit)
                 if (tile != NULL && !map->FUN_00492878(mTileLocation)
                     && (!mNoUnexploredAreas ? !tile->FUN_00404a8a(player) : !tile->FUN_0044e46e(player))
                     && !(unit->mClass->mTerrain & kUnitInAir)) {
-                    float half = 0.5f;
+                    KEPT half = 0.5f;
                     GE3DPoint middle;
                     middle.SetX(mTileLocation.GetX() + half);
                     middle.SetY(mTileLocation.GetY() + half);
@@ -207,7 +207,7 @@ bool EEUGExplore::FUN_0060eda9(EEComplexUnit *unit)
         if (target != NULL)
             unit->GetPlayer()->FUN_0055609b(target);
         if (unit->mActiveGroup != NULL) {
-            float half = 0.5f;
+            KEPT half = 0.5f;
             GE3DPoint middle;
             middle.SetX(mTileLocation.GetX() + half);
             middle.SetY(mTileLocation.GetY() + half);

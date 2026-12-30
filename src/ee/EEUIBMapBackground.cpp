@@ -107,7 +107,7 @@ S32 EEUIBMapBackground::LoadBackground()
             textureDescription.mVolatility = pieceDescription.mVolatility;
             textureDescription.mIsTransparencyEnabled = pieceDescription.mIsTransparencyEnabled;
             mTextureDescription = textureDescription;
-            mTextureRectangle = GERectangle(0.0f, 0.0f, (float)(width - 1), (float)(height - 1));
+            mTextureRectangle = GERectangle(0.0f, 0.0f, (KEPT)(width - 1), (KEPT)(height - 1));
             for (U32 column = 0; column < columns; column++) {
                 for (U32 row = 0; row < rows; row++) {
                     U32 left = column * kPieceSize;
@@ -123,8 +123,8 @@ S32 EEUIBMapBackground::LoadBackground()
                         bottom = height;
                     result = screen->CreateSurface(pieceDescription, &piece);
                     if (result == keseOK) {
-                        from = GERectangle((float)left, (float)top, (float)right, (float)bottom);
-                        where = GERectangle(0.0f, 0.0f, (float)(right - left), (float)(bottom - top));
+                        from = GERectangle((KEPT)left, (KEPT)top, (KEPT)right, (KEPT)bottom);
+                        where = GERectangle(0.0f, 0.0f, (KEPT)(right - left), (KEPT)(bottom - top));
                         result = image->CopyTo(piece, from, where, false);
                         if (result == keseOK) {
                             GETexture *texture = screen->GetTextureManager()->MakeTexture(piece);

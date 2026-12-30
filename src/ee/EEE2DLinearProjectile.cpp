@@ -262,7 +262,7 @@ S32 EEE2DLinearProjectile::Slot4c()
     U32 frameTime = mGraphic->mField_84[0];
     U32 frameCount = mGraphic->mFrameCounts[0];
     float &theTime = mTime;
-    float time = theTime;
+    KEPT time = theTime;
 
     mProgress += gPhysicsThread->GetTickTime() * mSpeed;
     if (mProgress <= 1.0f) {

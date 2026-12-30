@@ -34,7 +34,7 @@ EEE2DWinterBreath::EEE2DWinterBreath(EEUnit *unit, EEGraphicEffect *effect)
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
     GEVector direction;
     ModelPoints_00570597 *points = unit->FUN_006178fb()->FUN_004d291f(complexUnit->GetAnimation(), kEffectWinterBreath);
-    float scale = unit->GetComplexUnit()->mModel.GetScale();
+    KEPT scale = unit->GetComplexUnit()->mModel.GetScale();
     U32 frame = complexUnit->mModel.GetFrame();
 
     mDuration = effect->mField_8c;
@@ -115,14 +115,14 @@ S32 EEE2DWinterBreath::Slot18()
     U32 duration = mDuration;
     float share = mDrawnTime / duration;
     U32 every = mEffect->mField_84;
-    float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
+    KEPT size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
     float secondSize = size * 0.95f;
     float thirdSize = size * 0.85f;
     float opacity = 1.0f - ((1.0f - mBrightness) + share * mBrightness);
     float second = mDrawnTime - every;
     float third = mDrawnTime - every * 2;
     float behind = -mEffect->GetField_80();
-    float alphaReference = mEffect->GetAlphaReference();
+    KEPT alphaReference = mEffect->GetAlphaReference();
 
     FUN_004f931c(location, color, mRoll, size, opacity, 1.0f, alphaReference);
     if (second >= 0.0f) {
@@ -241,17 +241,17 @@ S32 EEE2DWinterBreath::Slot4c()
     S32 result = keseOK;
     GEVector wind = EEWorld::DAT_00918300.mWind;
     GE3DPoint location;
-    float tick = gPhysicsThread->GetTickTime();
-    float speed = tick * mSpeed * 0.001f;
+    KEPT tick = gPhysicsThread->GetTickTime();
+    KEPT speed = tick * mSpeed * 0.001f;
 
     mTime += tick;
     if (mTime <= mDuration) {
-        float left = 1.0f - mTime / mSlowDown;
+        KEPT left = 1.0f - mTime / mSlowDown;
 
         if (left < 0.0f)
             left = 0.0f;
 
-        float step = left * left * speed;
+        KEPT step = left * left * speed;
 
         location.SetX(mLocation.GetX() + (wind.GetX() * tick * 0.04f + mDirection.GetX() * step));
         location.SetY(mLocation.GetY() + (wind.GetY() * tick * 0.04f + mDirection.GetY() * step));

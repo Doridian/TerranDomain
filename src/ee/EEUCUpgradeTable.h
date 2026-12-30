@@ -38,8 +38,8 @@ public:
     static S32 Create(FSFileSpec &file);
     static void DeleteAll();
 
-    float GetCost(S32 kind) const { return mUpgrades[kind].mCost; }
-    float GetStep(S32 kind) const { return kind != kUpgradeRepair ? mUpgrades[kind].mStep : 0.0f; }
+    KEPT GetCost(S32 kind) const { return mUpgrades[kind].mCost; }
+    KEPT GetStep(S32 kind) const { return kind != kUpgradeRepair ? mUpgrades[kind].mStep : 0.0f; }
 
     struct Upgrade {
         float mCost;                    // times the cost of the unit's technology

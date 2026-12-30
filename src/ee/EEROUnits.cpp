@@ -303,7 +303,7 @@ void EEROUnits::FUN_0050a4a1(RenderPlacedBuilding &building)
         DAT_00919794->SetZBuffer(kZBufferTest, screen);
         DAT_00919794->SetZCompare(kCompareLess, screen);
 
-        float half;
+        KEPT half;
 
         if (size % 2 == 0)
             half = size * 0.5f;
@@ -447,7 +447,7 @@ void EEROUnits::FUN_0050ac6d()
                     break;
             }
             DAT_00912d44[circle]->SetGraphicsPostModelTransform(unit->mTransform);
-            float margin = kCircleMargin * unit->mUnknownec;
+            KEPT margin = kCircleMargin * unit->mUnknownec;
 
             DAT_00912d44[circle]->SetGraphicsScale(margin + unit->mUnknownec);
             DAT_00912d44[circle]->PrepareTransforms();
@@ -665,7 +665,7 @@ void EEROUnits::FUN_0050b4ac(RenderUnit &unit)
         }
         if (unit.mIsGate) {
             GEModel *gate = model->GetSubModel(0);
-            float opening;
+            KEPT opening;
 
             place = gate->GetGraphicsPostModelTransform();
             opening = -1.0f;
@@ -762,7 +762,7 @@ void EEROUnits::FUN_0050bc0b()
 {
     U32 width = DAT_009197a4->GetWidth();
     U32 height = DAT_009197a4->GetHeight();
-    float barWidth;
+    KEPT barWidth;
     float scale;
     U32 count;
     U32 i;
@@ -859,7 +859,7 @@ void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
     U32 width = DAT_009197a4->GetWidth();
     U32 height = DAT_009197a4->GetHeight();
     float right = width;
-    float side = width * kInterfaceSide;
+    KEPT side = width * kInterfaceSide;
     float bottom = height * kInterfaceTop;
 
     view = DAT_008d2768.GetViewRectangle();
@@ -889,7 +889,7 @@ void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
                 FUN_0050dd81(place, corner);
                 text.SetLocation(corner);
                 if (!DAT_0091986c) {
-                    float height = text.GetTextExtent().GetHeight();
+                    KEPT height = text.GetTextExtent().GetHeight();
 
                     if (corner.GetY() + height < bottom) {
                         gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);
@@ -915,7 +915,7 @@ void EEROUnits::FUN_0050bd9d(RenderUnit *units, U32 count)
                 text.SetLocation(corner);
                 text.SetFgColor(units[i].mPlayerColor);
                 if (!DAT_0091986c) {
-                    float height = text.GetTextExtent().GetHeight();
+                    KEPT height = text.GetTextExtent().GetHeight();
 
                     if (corner.GetY() + height < bottom) {
                         gUIManager->mUnknown12c->DrawClippedText(view, &text, NULL);

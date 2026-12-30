@@ -32,8 +32,8 @@ static const float kLeastSize = 0.5f;
 struct ByRangeAndHitPoints {
     bool operator()(EECPAttackSubGroupUnit *left, EECPAttackSubGroupUnit *right) const
     {
-        float leftRange = left->mUnit->mUpgrade->GetRange();
-        float rightRange = right->mUnit->mUpgrade->GetRange();
+        KEPT leftRange = left->mUnit->mUpgrade->GetRange();
+        KEPT rightRange = right->mUnit->mUpgrade->GetRange();
         bool isFirst = false;
 
         if (leftRange > rightRange)
@@ -72,7 +72,7 @@ void EECPAttackFormation::FUN_00451db0(EECPAttackFormationUnitAnalysis &analysis
         bool isProtected = unitClass->mClassType == kClassLandPriest || unitClass->mClassType == kClassNavalPriest ||
                            unitClass->mClassType == kClassHelicopterPriest || unitClass->mField_224 == kFamilyHero ||
                            unit->mUnknown80 &&
-                               (float)(unit->mUnit->mHitPoints / unit->mUnit->mUpgrade->mHitPoints) < kLeastHitPoints;
+                               (KEPT)(unit->mUnit->mHitPoints / unit->mUnit->mUpgrade->mHitPoints) < kLeastHitPoints;
 
         if (isProtected)
             analysis.mProtected.insert(std::make_pair(unitClass->GetIndex(), unit));
@@ -290,7 +290,7 @@ EECPAttackFormationNode *EECPAttackFormation::FUN_0045257a(UnitsByClass &units, 
                     left.pop_back();
                 }
 
-                float around = node->mUnits.size() * size * 0.15915494f;        // by 2 * pi
+                KEPT around = node->mUnits.size() * size * 0.15915494f;        // by 2 * pi
 
                 radius = MAX(radius + size, around);
                 if (isHalf)
@@ -412,8 +412,8 @@ void EECPAttackFormation::FUN_00452c88(const EECPILocation &place, float facing)
     for (U32 i = 0; i < mNodes.size(); i++) {
         GE3DPoint to;
 
-        to.SetX((float)place.mTile.GetX() + 0.5f);
-        to.SetY((float)place.mTile.GetY() + 0.5f);
+        to.SetX((KEPT)place.mTile.GetX() + 0.5f);
+        to.SetY((KEPT)place.mTile.GetY() + 0.5f);
         to.SetZ(0.0f);
         mNodes[i]->mLocation.Copy(to);
         FUN_00474e82(mNodes[i], facing);
@@ -482,7 +482,7 @@ void EECPAttackFormationNode::FUN_0045379a(EECPAttackFormation *formation)
             formation->mGroup->mGroup->mCommander->mUpdated += slots.size();
             for (U32 slot = 0; slot < slots.size(); slot++) {
                 if (isAtSea)
-                    slots[slot].mUnit->mUnknown2dc = (S32)((float)slot / slots.size() * 4.0f);
+                    slots[slot].mUnit->mUnknown2dc = (S32)((KEPT)slot / slots.size() * 4.0f);
 
                 EEUGLocation *goal = new EEUGLocation(slots[slot].mLocation, true, !formation->GetUnknown18(), true,
                                                       slots[slot].mFacing, false, 0);

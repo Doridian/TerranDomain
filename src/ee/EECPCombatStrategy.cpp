@@ -48,7 +48,7 @@ void EECPCombatStrategy::FUN_00473ce2(EECPIntelligencePlayerFile *own, EECPIntel
     S32 left = mSize;
     S32 wanted;
     S32 missing;
-    float part;
+    KEPT part;
 
     // the original's bug: a share is meant to become less the more of these it
     // has, but the two are divided as whole numbers, and it's always 1

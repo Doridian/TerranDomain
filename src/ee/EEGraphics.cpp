@@ -314,9 +314,9 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
         float rowHeight;
         float columnWidth;
 
-        from.SetBottom(rowHeight = (float)partHeight);
+        from.SetBottom(rowHeight = (KEPT)partHeight);
         from.SetTop(0.0f);
-        from.SetRight(columnWidth = (float)partWidth);
+        from.SetRight(columnWidth = (KEPT)partWidth);
         from.SetLeft(0.0f);
         DAT_00919470.SetViewRectangle(from);
         to.SetTop(0.0f);
@@ -332,8 +332,8 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
         EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();
         EEWorld::DAT_00918300.mCamera.FUN_0051ee75(0.0f);
         camera = EEWorld::DAT_00918300.mUnknown1c;
-        down.SetX((float)(viewWidth * 0.5));
-        down.SetZ((float)(DAT_00919470.GetYClippingPlane() * viewHeight * -0.5));
+        down.SetX((KEPT)(viewWidth * 0.5));
+        down.SetZ((KEPT)(DAT_00919470.GetYClippingPlane() * viewHeight * -0.5));
         camera.Apply(down, place);
         ray = EEWorld::DAT_00918300.mUnknown5c;
         ray.SetStart(place);
@@ -342,10 +342,10 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
         EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();
         EEWorld::DAT_00918300.mCamera.FUN_0051ee75(0.0f);
 
-        S32 columns = (S32)(float)UMCeil(description.mWidth / columnWidth);
-        S32 rows = (S32)(float)UMCeil(description.mHeight / rowHeight);
+        S32 columns = (S32)(KEPT)UMCeil(description.mWidth / columnWidth);
+        S32 rows = (S32)(KEPT)UMCeil(description.mHeight / rowHeight);
 
-        right.SetX((float)viewWidth);
+        right.SetX((KEPT)viewWidth);
         do {
             do {
                 DAT_009128ca = false;
@@ -353,13 +353,13 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
                 DAT_009128cc = false;
                 FUN_0051015d(false, false);
                 if (to.GetBottom() > description.mHeight)
-                    to.SetBottom((float)description.mHeight);
+                    to.SetBottom((KEPT)description.mHeight);
                 if (to.GetRight() > description.mWidth)
-                    to.SetRight((float)description.mWidth);
+                    to.SetRight((KEPT)description.mWidth);
                 DAT_00919794->GetRenderTarget(screen)->CopyTo(screenshot->mSurface, from, to, false);
                 column++;
-                to.SetLeft((float)(column * partWidth));
-                to.SetRight((float)((column + 1) * partWidth));
+                to.SetLeft((KEPT)(column * partWidth));
+                to.SetRight((KEPT)((column + 1) * partWidth));
                 camera = EEWorld::DAT_00918300.mUnknown1c;
                 camera.Apply(right, place);
                 ray = EEWorld::DAT_00918300.mUnknown5c;
@@ -369,25 +369,25 @@ void EEGraphics::FUN_004ff1c1(EEScreenshot *screenshot)
                 EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();
                 EEWorld::DAT_00918300.mCamera.FUN_0051ee75(0.0f);
                 if (column + 1 == columns && lastColumn > 0.001f)
-                    from.SetRight((float)(lastColumn * partWidth));
+                    from.SetRight((KEPT)(lastColumn * partWidth));
             } while (column < columns);
             row++;
-            to.SetTop((float)(row * partHeight));
+            to.SetTop((KEPT)(row * partHeight));
             column = 0;
-            to.SetBottom((float)((row + 1) * partHeight));
+            to.SetBottom((KEPT)((row + 1) * partHeight));
             to.SetRight(columnWidth);
             to.SetLeft(0.0f);
             from.SetRight(columnWidth);
             from.SetLeft(0.0f);
             if (row + 1 == rows && lastRow > 0.001f)
-                from.SetBottom((float)(lastRow * partHeight));
+                from.SetBottom((KEPT)(lastRow * partHeight));
             ray = EEWorld::DAT_00918300.mUnknown5c;
             ray.SetStart(corner.GetStart());
             ray.SolveForZ(0.0f, at, place);
             EEWorld::DAT_00918300.mCamera.FUN_0051ec85(place, false, true);
             EEWorld::DAT_00918300.mCamera.FUN_0051ee1d();
             EEWorld::DAT_00918300.mCamera.FUN_0051ee75(0.0f);
-            down.SetZ((float)(DAT_00919470.GetYClippingPlane() * (row + 0.5) * viewHeight * -1.0));
+            down.SetZ((KEPT)(DAT_00919470.GetYClippingPlane() * (row + 0.5) * viewHeight * -1.0));
             camera = EEWorld::DAT_00918300.mUnknown1c;
             camera.Apply(down, place);
             ray = EEWorld::DAT_00918300.mUnknown5c;

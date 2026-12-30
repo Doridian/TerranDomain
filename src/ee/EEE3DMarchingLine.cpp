@@ -329,11 +329,11 @@ const float EEE3DMarchingLine::DAT_0082b9cc = 1.0f;
 template <>
 void U2DPoint<S32>::FUN_004ea51e(const U2DPoint<S32> &to, float width, std::vector<U2DPoint<S32> > &tiles) const
 {
-    GE3DPoint start((float)mX, (float)mY, 0.0f);
+    GE3DPoint start((KEPT)mX, (KEPT)mY, 0.0f);
     U2DPoint<S32> tile;
     S32 lastX = 0;
     S32 lastY = 0;
-    GE3DPoint end((float)to.mX, (float)to.mY, 0.0f);
+    GE3DPoint end((KEPT)to.mX, (KEPT)to.mY, 0.0f);
     GE3DPoint point;
     GE3DLine line;
     GEVector direction(0.0f, 0.0f, 0.0f);
@@ -342,8 +342,8 @@ void U2DPoint<S32>::FUN_004ea51e(const U2DPoint<S32> &to, float width, std::vect
 
     tiles.clear();
     if (!to.IsAt(*this)) {
-        direction.SetX((float)to.mX - (float)mX);
-        direction.SetY((float)to.mY - (float)mY);
+        direction.SetX((KEPT)to.mX - (KEPT)mX);
+        direction.SetY((KEPT)to.mY - (KEPT)mY);
         direction.Normalize();
         direction.SetX(direction.GetX() * width);
         direction.SetY(direction.GetY() * width);

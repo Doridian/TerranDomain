@@ -37,7 +37,7 @@ public:
     virtual bool FUN_00406a96() { return false; }                       // the unit's FUN_005f3487
     virtual bool Slot30() { return false; }                             // whether it's an EEComplexDoppelganger
     virtual void FUN_00406a9a(GETransformation &location) {}            // where it is
-    virtual float FUN_00406aab();                                       // the scale of its model
+    virtual KEPT FUN_00406aab();                                       // the scale of its model
     virtual S32 FUN_00406aaf();                                         // its hit points, or what's left of a resource; -1
     virtual RTSTile *FUN_00406a72() { return mTile; }
     virtual S32 FUN_005a9c00();                                         // its tile: -10000 for a simple one

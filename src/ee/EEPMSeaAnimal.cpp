@@ -88,7 +88,7 @@ void EEPMSeaAnimal::FUN_0054d7ae(EEComplexUnit *unit)
                                                          EEGraphicEffect::FUN_00404c83(kEffectSplash), NULL);
 }
 
-float EEPMSeaAnimal::FUN_0054858e(EEComplexUnit *unit, float distance, float angle)
+KEPT EEPMSeaAnimal::FUN_0054858e(EEComplexUnit *unit, float distance, float angle)
 {
     float velocity = unit->GetVelocity();
     float most = unit->FUN_0046123f();
@@ -98,7 +98,7 @@ float EEPMSeaAnimal::FUN_0054858e(EEComplexUnit *unit, float distance, float ang
 
     if (waypoints > 1 && unit->mWaypoints.front().mLocation.GetZ() > 0.0f && unit->GetLocation().GetZ() < 0.3f) {
         // it gathers speed for a jump
-        float factor = (unit->mWaypoints.front().mLocation.GetZ() - unit->GetLocation().GetZ()) * 1.15f;
+        KEPT factor = (unit->mWaypoints.front().mLocation.GetZ() - unit->GetLocation().GetZ()) * 1.15f;
         if (factor <= 1.0f)
             factor = 1.0f;
         factor += factor;
@@ -160,10 +160,10 @@ void EEPMSeaAnimal::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, con
 }
 
 // What's shown of its pitch: on its way down, its head is still up
-float EEPMSeaAnimal::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
+KEPT EEPMSeaAnimal::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
 {
     if (pitch < 0.0f && (unit->GetState() == kStateDescend || unit->GetState() == kStateContinueToDescend)) {
-        float up = -pitch;
+        KEPT up = -pitch;
         if (up > kMostPitch)
             up = kMostPitch;
         return up;
@@ -172,9 +172,9 @@ float EEPMSeaAnimal::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
 }
 
 // It leans into a turn
-float EEPMSeaAnimal::FUN_0055108f(EEComplexUnit *unit, float velocity)
+KEPT EEPMSeaAnimal::FUN_0055108f(EEComplexUnit *unit, float velocity)
 {
-    float part = velocity / unit->mUpgrade->GetMaxAngularVelocity();
+    KEPT part = velocity / unit->mUpgrade->GetMaxAngularVelocity();
 
     if (velocity < 0.0f) {
         part += 1.0f - 0.9f;
@@ -203,7 +203,7 @@ S32 EEPMSeaAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
     if (unit->GetWaypointCount() > 1) {
         if (unit->mWaypoints.front().mLocation.GetZ() > 0.0f) {
             // it gathers speed for a jump
-            float factor = (unit->mWaypoints.front().mLocation.GetZ() - unit->GetLocation().GetZ()) * 1.15f;
+            KEPT factor = (unit->mWaypoints.front().mLocation.GetZ() - unit->GetLocation().GetZ()) * 1.15f;
             if (factor <= 1.0f)
                 factor = 1.0f;
             factor += factor;
@@ -211,7 +211,7 @@ S32 EEPMSeaAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
             acceleration = factor * acceleration;
         } else if (unit->GetLocation().GetZ() > kLeastHeight) {
             // and falls
-            float factor = (unit->GetLocation().GetZ() - 1.15f) * 1.05f;
+            KEPT factor = (unit->GetLocation().GetZ() - 1.15f) * 1.05f;
             if (factor <= 1.0f)
                 factor = 1.0f;
             factor += factor;
@@ -225,7 +225,7 @@ S32 EEPMSeaAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
         stop = 0.0f;
     if (distance > 0.5f)
         ahead = 0.5f;
-    float turn = unit->mAngularVelocity.GetYaw() * (ahead * 0.5f) * time;
+    KEPT turn = unit->mAngularVelocity.GetYaw() * (ahead * 0.5f) * time;
     if (turn < 0.0f)
         turn = -turn;
     if (angle < -0.7853982f || angle > 0.7853982f) {
@@ -247,7 +247,7 @@ S32 EEPMSeaAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle
     if (left <= stop)
         result = kPhysicsSlower;
     if (slowing < 1.0f) {
-        float slope = EEWorld::DAT_00918300.GetMap()->FUN_0051216a(unit->GetLocation()) * (6.0f / kPi);
+        KEPT slope = EEWorld::DAT_00918300.GetMap()->FUN_0051216a(unit->GetLocation()) * (6.0f / kPi);
         if (slope < 0.0f)
             slope = 0.0f;
         else if (slope > 1.0f)

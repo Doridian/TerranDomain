@@ -92,8 +92,8 @@ bool EEUCBasicCitizen::FUN_005fed5a(EEUnit *unit, U32 unitClass, GE2DPoint &plac
                 if (from == DAT_00917bc8.FUN_00425f9f(*i, 2)
                     && FUN_0062e8d7(unit, unitClass, i->GetX(), i->GetY(), built->mField_194, built->mField_194, false)) {
                     isFound = true;
-                    place.SetX((float)i->GetX());
-                    place.SetY((float)i->GetY());
+                    place.SetX((KEPT)i->GetX());
+                    place.SetY((KEPT)i->GetY());
                 }
             }
         }
@@ -347,8 +347,8 @@ void EEUCBasicCitizen::FUN_005ff7ef(EEComplexUnit *unit, S32 x, S32 y, S32 width
         location.SetY(nearest->GetY() + 0.5f);
         location.SetZ(EEWorld::DAT_00918300.GetMap()->GetTile(nearest->GetX(), nearest->GetY())->mHeight);
     } else {
-        location.SetX((float)x);
-        location.SetY((float)y);
+        location.SetX((KEPT)x);
+        location.SetY((KEPT)y);
         location.SetZ(EEWorld::DAT_00918300.GetMap()->GetTile(x, y)->mHeight);
     }
 }

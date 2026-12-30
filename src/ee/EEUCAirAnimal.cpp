@@ -43,7 +43,7 @@ void EEUCAirAnimal::FUN_00608392(GE3DPoint &point)
 
 // How high it flies on its way to a place: over all that's between, or where
 // it turns
-float EEUCAirAnimal::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
+KEPT EEUCAirAnimal::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
 {
     GE3DPoint from(0.0f, 0.0f, 0.0f);
     GEVector side(0.0f, 0.0f, 0.0f);
@@ -82,7 +82,7 @@ float EEUCAirAnimal::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
         U32 y = i->GetY();
         if (map->GetTile(x, y) != NULL) {
             GETerrainMesh &mesh = map->GetTerrainMesh();
-            float ground;
+            KEPT ground;
             ground = mesh.GetZ(x, y) + above;
             if (ground > height)
                 height = ground;
@@ -138,7 +138,7 @@ void EEUCAirAnimal::FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volu
             way.Normalize();
         float along = toEars.DotProduct(way);
         float speed = forward.GetY() * kSoundSlowness;
-        *pitch = (float)sqrt(1.0f - forward.GetY() * forward.GetY() * kSoundSlownessSquared)
+        *pitch = (KEPT)sqrt(1.0f - forward.GetY() * forward.GetY() * kSoundSlownessSquared)
             / (1.0f - (speed + along) / (1.0f - speed * along) * speed);
     }
 }

@@ -448,7 +448,7 @@ void EEHerd::FUN_0049d5f7(EEComplexUnit *unit, U32 time)
             }
         if (DAT_00917bc8.IsOnMap(tile.GetX(), tile.GetY())
             && DAT_00917bc8.FUN_00412f4c(tile.GetX(), tile.GetY()) == continent) {
-            float offset = gPhysicsThread->FUN_005531a8(0.01f, 0.99f);
+            KEPT offset = gPhysicsThread->FUN_005531a8(0.01f, 0.99f);
             place.SetX(tile.GetX() + offset);
             offset = gPhysicsThread->FUN_005531a8(0.01f, 0.99f);
             place.SetY(tile.GetY() + offset);
@@ -614,7 +614,7 @@ void EEHerd::FUN_0049dee8(EEComplexUnit *unit, bool all)
 
 void EEHerd::FUN_0049df8a(EEComplexUnit *unit)
 {
-    float growth = unit->GetGrowthRate() + mUnknowna4->GetField_c4();
+    KEPT growth = unit->GetGrowthRate() + mUnknowna4->GetField_c4();
 
     unit->FUN_005f0133(1.0f >= growth ? growth : 1.0f);
     unit->SetUnknown314(gPhysicsThread->mTime + mUnknowna4->mField_c8);

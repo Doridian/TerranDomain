@@ -28,16 +28,16 @@
 #include <float.h>
 
 // Of a coordinate, the side of its tile's that is further away; asked twice (our name)
-#define FAR_SIDE(at, tile) ((tile) + 0.5f < (at) ? (float)((tile) + 1) : (float)(tile))
+#define FAR_SIDE(at, tile) ((tile) + 0.5f < (at) ? (KEPT)((tile) + 1) : (KEPT)(tile))
 #define SQUARE(value) ((value) * (value))
 
 
 // Which way from one unit's tile to another's
-float FUN_0062d5a4(EEUnit *from, EEUnit *to)
+KEPT FUN_0062d5a4(EEUnit *from, EEUnit *to)
 {
-    float y = (float)to->GetTileY() - (float)from->GetTileY();
-    float x = -((float)to->GetTileX() - (float)from->GetTileX());
-    float yaw = UMArcTan2(x, y);
+    KEPT y = (KEPT)to->GetTileY() - (KEPT)from->GetTileY();
+    KEPT x = -((KEPT)to->GetTileX() - (KEPT)from->GetTileX());
+    KEPT yaw = UMArcTan2(x, y);
 
     if (yaw > PI)
         yaw -= PI;
@@ -46,10 +46,10 @@ float FUN_0062d5a4(EEUnit *from, EEUnit *to)
     return yaw;
 }
 
-float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to)
+KEPT FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to)
 {
-    float y = to.GetY() - from.GetY();
-    float x = -(to.GetX() - from.GetX());
+    KEPT y = to.GetY() - from.GetY();
+    KEPT x = -(to.GetX() - from.GetX());
 
     return UMArcTan2(x, y);
 }
@@ -181,7 +181,7 @@ void FUN_00630c57(bool isPastWalls, S32 x, S32 y, S32 width, S32 height, std::ve
         tiles.push_back(U2DPoint<S32>(x + width, y + height));
 }
 
-float FUN_00630fa2(EEUnit *unit, const GE3DPoint &place, S32 *nearestX, S32 *nearestY)
+KEPT FUN_00630fa2(EEUnit *unit, const GE3DPoint &place, S32 *nearestX, S32 *nearestY)
 {
     GE3DPoint middle;
     float least = FLT_MAX;
@@ -197,7 +197,7 @@ float FUN_00630fa2(EEUnit *unit, const GE3DPoint &place, S32 *nearestX, S32 *nea
                 middle.SetX(x + 0.5f);
                 middle.SetY(y + 0.5f);
                 middle.SetZ(EEWorld::DAT_00918300.GetMap()->GetMeshZ(middle.GetX(), middle.GetY()));
-                float distance = middle.DistanceToSquared(place);
+                KEPT distance = middle.DistanceToSquared(place);
                 if (distance < least) {
                     least = distance;
                     *nearestX = x;
@@ -211,7 +211,7 @@ float FUN_00630fa2(EEUnit *unit, const GE3DPoint &place, S32 *nearestX, S32 *nea
     return least;
 }
 
-float FUN_006310b7(EEUnit *unit, S32 x, S32 y, S32 *nearestX, S32 *nearestY)
+KEPT FUN_006310b7(EEUnit *unit, S32 x, S32 y, S32 *nearestX, S32 *nearestY)
 {
     return FUN_00630fa2(unit, GE3DPoint(x + 0.5f, y + 0.5f, 0.0f), nearestX, nearestY);
 }
@@ -250,7 +250,7 @@ EEComplexUnit *FUN_006311a8(EEUnit *unit, EEComplexUnit *part)
     while (part->GetNextPart() != NULL) {
         part = part->GetNextPart();
         if (!part->mClass->FUN_00602d37(part)) {
-            float distance = unit->mComplexUnit->FUN_00406d5e(part);
+            KEPT distance = unit->mComplexUnit->FUN_00406d5e(part);
             if (!hasOne || least > distance) {
                 least = distance;
                 nearest = part;
@@ -579,7 +579,7 @@ S32 FUN_0063665f(const std::vector<U2DPoint<S32> > &tiles, U32 set, std::vector<
 }
 
 // (Past a whole turn the original turns it the other way: docs/BUGS.md.)
-float FUN_00637b76(float yaw, float least, float most)
+KEPT FUN_00637b76(PASSED yaw, PASSED least, float most)
 {
     if (least != most)
         least = gPhysicsThread->FUN_005531a8(least, most);
@@ -618,10 +618,10 @@ bool FUN_00637c09(S32 x, S32 y, float height, EEUnit **other, bool isRough)
                     } else {
                         top.SetZ(1.2f);
                     }
-                    float tall = found->mUpgrade->GetField_e8() * top.GetZ();
+                    KEPT tall = found->mUpgrade->GetField_e8() * top.GetZ();
                     EEComplexUnit *unit = found->mComplexUnit;
                     if (!unit->mUnknown340)
-                        tall *= (float)unit->mHitPoints / (float)unit->mUpgrade->mHitPoints;
+                        tall *= (KEPT)unit->mHitPoints / (KEPT)unit->mUpgrade->mHitPoints;
                     ground += tall;
                 } else {
                     ground += 1.0f;

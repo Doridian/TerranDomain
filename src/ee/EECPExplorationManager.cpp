@@ -66,7 +66,7 @@ void EECPExplorationManager::FUN_0047ac74(S32 where)
                         switch (where) {
                         case kInAir:
                             if ((unitClass->mTerrain & kUnitInAir) != 0) {
-                                float theSpeed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
+                                KEPT theSpeed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
 
                                 if (theSpeed > speed) {
                                     speed = theSpeed;
@@ -76,7 +76,7 @@ void EECPExplorationManager::FUN_0047ac74(S32 where)
                             break;
                         case kAtSea:
                             if ((unitClass->mTerrain & kUnitOnWater) != 0) {
-                                float theSpeed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
+                                KEPT theSpeed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
 
                                 if (theSpeed > speed) {
                                     speed = theSpeed;
@@ -87,7 +87,7 @@ void EECPExplorationManager::FUN_0047ac74(S32 where)
                             break;
                         case kOnLand:
                             if ((unitClass->mTerrain & (kUnitInAir | kUnitOnWater)) == 0) {
-                                float theSpeed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
+                                KEPT theSpeed = mPlayer->mUpgrades[unitClass->mIndex]->mSpeed;
 
                                 if (theSpeed > speed) {
                                     speed = theSpeed;

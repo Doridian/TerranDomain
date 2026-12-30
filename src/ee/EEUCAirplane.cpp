@@ -101,7 +101,7 @@ void EEUCAirplane::FUN_005fb29a(EEComplexUnit *unit)
 
 // How high it flies on its way to a place: over all that's between, or where
 // it turns
-float EEUCAirplane::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
+KEPT EEUCAirplane::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
 {
     GE3DPoint from(0.0f, 0.0f, 0.0f);
     GEVector side(0.0f, 0.0f, 0.0f);
@@ -140,7 +140,7 @@ float EEUCAirplane::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
         U32 y = i->GetY();
         if (map->GetTile(x, y) != NULL) {
             GETerrainMesh &mesh = map->GetTerrainMesh();
-            float ground;
+            KEPT ground;
             ground = mesh.GetZ(x, y) + above;
             if (ground > height)
                 height = ground;
@@ -195,7 +195,7 @@ void EEUCAirplane::FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volum
             way.Normalize();
         float along = toEars.DotProduct(way);
         float speed = forward.GetY() * kSoundSlowness;
-        *pitch = (float)sqrt(1.0f - forward.GetY() * forward.GetY() * kSoundSlownessSquared)
+        *pitch = (KEPT)sqrt(1.0f - forward.GetY() * forward.GetY() * kSoundSlownessSquared)
             / (1.0f - (speed + along) / (1.0f - speed * along) * speed);
     }
 }
@@ -643,11 +643,11 @@ bool EEUCAirplane::FUN_005fc749(EEComplexUnit *unit)
             way.SetZ(0.0f);
         float half = gravity * 0.5f;
         float fall = -(way.GetZ() * speed);
-        float square = fall * fall - (targetAt.GetZ() - start.GetZ()) * half * 4.0f;
+        KEPT square = fall * fall - (targetAt.GetZ() - start.GetZ()) * half * 4.0f;
         if (square >= 0.0f) {
-            float root = (float)sqrt(square);
+            float root = (KEPT)sqrt(square);
             half += half;
-            float first = (root - fall) / half;
+            KEPT first = (root - fall) / half;
             float second = (-fall - root) / half;
             float time = first > second ? first : second;
             float yaw = UMArcTan2(-way.GetX(), way.GetY());
@@ -689,13 +689,13 @@ void EEUCAirplane::FUN_005fcaa8(EEComplexUnit *unit, bool isNew)
             deck = carrier->mModel.GetLocation();
             deck.SetPosition(point);
             float radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
-            radius = (float)UMCeil(radius);
+            radius = (KEPT)UMCeil(radius);
             float x = point.GetX();
             float y = point.GetY();
             float lane = radius * kLanes;
             float turn = radius * kLanes / UMTan(kTurn) + lane;
-            float dx = from.GetX() - (x - turn);
-            float dy = from.GetY() - y;
+            KEPT dx = from.GetX() - (x - turn);
+            KEPT dy = from.GetY() - y;
             if (dx * dx + dy * dy <= radius * kNear) {
                 place.SetX(x);
                 place.SetY(y);
@@ -769,7 +769,7 @@ void EEUCAirplane::FUN_005fcec6(EEComplexUnit *unit)
         if (point.GetZ() >= GetField_1d4())
             unit->mModel.SetScale(unit->GetUpgrade()->GetField_e8());
         else
-            unit->mModel.SetScale(unit->GetUpgrade()->GetField_e8() * ((float)(point.GetZ() / GetField_1d4() * 0.5f) + 0.5f));
+            unit->mModel.SetScale(unit->GetUpgrade()->GetField_e8() * ((KEPT)(point.GetZ() / GetField_1d4() * 0.5f) + 0.5f));
         UMCeil(unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity());
         FUN_005fb29a(unit);
     } else {
@@ -881,12 +881,12 @@ void EEUCAirplane::FUN_005fd3d6(EEComplexUnit *unit)
 
     unit->FUN_005e9770();
     radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
-    radius = (float)UMCeil(radius);
+    radius = (KEPT)UMCeil(radius);
     start = x + kRunway;
     lane = radius * kLanes;
     float width = radius * kLanes / UMTan(kTurn) + lane;
-    float along = from.GetX() - (start - width);
-    float across = from.GetY() - y;
+    KEPT along = from.GetX() - (start - width);
+    KEPT across = from.GetY() - y;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(start);
         place.SetY(y);
@@ -928,12 +928,12 @@ void EEUCAirplane::FUN_005fd69d(EEComplexUnit *unit)
 
     unit->FUN_005e9770();
     radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
-    radius = (float)UMCeil(radius);
+    radius = (KEPT)UMCeil(radius);
     start = y + kRunway;
     lane = radius * kLanes;
     float width = radius * kLanes / UMTan(kTurn) + lane;
-    float along = from.GetY() - (start - width);
-    float across = from.GetX() - x;
+    KEPT along = from.GetY() - (start - width);
+    KEPT across = from.GetX() - x;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(x);
         place.SetY(start);
@@ -975,12 +975,12 @@ void EEUCAirplane::FUN_005fd966(EEComplexUnit *unit)
 
     unit->FUN_005e9770();
     radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
-    radius = (float)UMCeil(radius);
+    radius = (KEPT)UMCeil(radius);
     start = y - kRunway;
     lane = radius * kLanes;
-    float width = radius * kLanes / UMTan(kTurn) + lane;
-    float along = from.GetY() - (start - width);
-    float across = from.GetX() - x;
+    KEPT width = radius * kLanes / UMTan(kTurn) + lane;
+    KEPT along = from.GetY() - (start - width);
+    KEPT across = from.GetX() - x;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(x);
         place.SetY(start);
@@ -1022,12 +1022,12 @@ void EEUCAirplane::FUN_005fdc2e(EEComplexUnit *unit)
 
     unit->FUN_005e9770();
     radius = unit->mUpgrade->GetSpeed() / unit->mUpgrade->GetMaxAngularVelocity();
-    radius = (float)UMCeil(radius);
+    radius = (KEPT)UMCeil(radius);
     start = x - kRunway;
     lane = radius * kLanes;
-    float width = radius * kLanes / UMTan(kTurn) + lane;
-    float along = from.GetX() - (start - width);
-    float across = from.GetY() - y;
+    KEPT width = radius * kLanes / UMTan(kTurn) + lane;
+    KEPT along = from.GetX() - (start - width);
+    KEPT across = from.GetY() - y;
     if (along * along + across * across <= radius * kNear) {
         place.SetX(start);
         place.SetY(y);

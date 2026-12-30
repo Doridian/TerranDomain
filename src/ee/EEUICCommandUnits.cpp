@@ -50,7 +50,7 @@ EEUICCommandUnits::~EEUICCommandUnits()
     mArrowTexture->Dereference();
 }
 
-float EEUICCommandUnits::FUN_0064138b(const GE3DPoint &from, const GE3DPoint &to)
+KEPT EEUICCommandUnits::FUN_0064138b(const GE3DPoint &from, const GE3DPoint &to)
 {
     return UMArcTan2(-(to.GetX() - from.GetX()), to.GetY() - from.GetY());
 }
@@ -179,7 +179,7 @@ S32 EEUICCommandUnits::MouseMove(const GE2DPoint &location)
     float way;
     float farEnough = DAT_009197a4->GetWidth() * kFarEnough;
     float distance = location.DistanceToSquared(mStart);
-    float scale = 1.0f / DAT_008d2768.GetHalfWidth();
+    KEPT scale = 1.0f / DAT_008d2768.GetHalfWidth();
 
     front.SetX((location.GetX() - DAT_008d2768.GetXCenter()) * scale);
     front.SetY(-((location.GetY() - DAT_008d2768.GetYCenter()) * scale));

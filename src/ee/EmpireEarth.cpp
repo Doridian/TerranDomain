@@ -499,10 +499,10 @@ void FUN_005351e8(const GERectangle &rectangle)
     GERectangle view;
 
     if (!DAT_0091986c) {
-        float width = (float)DAT_00918ea8.mValues.mGameWindowWidth;
+        KEPT width = (KEPT)DAT_00918ea8.mValues.mGameWindowWidth;
         view.SetLeft(rectangle.GetLeft() * kPerWidth * width);
         view.SetRight(rectangle.GetRight() * kPerWidth * width);
-        float height = (float)DAT_00918ea8.mValues.mGameWindowHeight;
+        KEPT height = (KEPT)DAT_00918ea8.mValues.mGameWindowHeight;
         view.SetTop(rectangle.GetTop() * kPerHeight * height);
         view.SetBottom(rectangle.GetBottom() * kPerHeight * height);
         view.RoundToNearest();
@@ -591,7 +591,7 @@ void FUN_0053529d(U32 width, U32 height, bool hasZBuffer)
     DAT_00919794->GetSecondarySurface(screen)->Clear(
         GERectangle(origin, GE2DPoint(origin.GetX() + DAT_009197a4->GetWidth(), origin.GetY() + DAT_009197a4->GetHeight())),
         GEColor(0.0f, 0.0f, 0.0f), 1.0f);
-    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
     gMouse->FUN_00510abc(DAT_00919794->GetScreen(screen));
     theResult = gTextureManager->RefreshAllTextures();
     VERIFY(3094, theResult == keseOK);

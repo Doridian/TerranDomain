@@ -219,8 +219,8 @@ void FUN_0062e73b(std::vector<EEComplexUnit *> &walls, std::vector<U2DPoint<S32>
         }
         for (S32 j = tiles.size() - 1; j >= 0; j--) {
             // unsigned, so only those to the right and above are near
-            float dx = (float)(tiles[j].GetX() - wallX);
-            float dy = (float)(tiles[j].GetY() - wallY);
+            KEPT dx = (KEPT)(tiles[j].GetX() - wallX);
+            float dy = (KEPT)(tiles[j].GetY() - wallY);
 
             if (UMAbs(dx) <= 1.0f && UMAbs(dy) <= 1.0f)
                 count++;
@@ -268,7 +268,7 @@ const float kLevel = 0.4f;                              // heights nearer than t
 // Whether two tiles' corners are as high as each other's
 static inline bool IsLevel(const GETerrainMesh &mesh, S32 x, S32 y, S32 x2, S32 y2)
 {
-    float difference = mesh.GetZ(x, y) - mesh.GetZ(x2, y2);
+    KEPT difference = mesh.GetZ(x, y) - mesh.GetZ(x2, y2);
 
     if (difference < 0.0f)
         difference = -difference;
@@ -374,7 +374,7 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
                 if (direction != kRowDiagonalUp) {
                     direction = kRowDiagonalUp;
                 } else {
-                    float difference = lastHeight - height;
+                    KEPT difference = lastHeight - height;
                     if (difference < 0.0f)
                         difference = -difference;
                     if (lastSteepness == 2)
@@ -385,7 +385,7 @@ void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, 
             } else if (direction != kRowDiagonalDown) {
                 direction = kRowDiagonalDown;
             } else {
-                float difference = lastHeight - height;
+                KEPT difference = lastHeight - height;
                 if (difference < 0.0f)
                     difference = -difference;
                 if (lastSteepness == 2)

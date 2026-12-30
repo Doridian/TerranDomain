@@ -42,7 +42,7 @@ void EEAEMoraleFromBuildings::Slot44(S32 height)
     if (mIsToCount) {
         S32 count;
         float partX = location.GetX() - tile.GetX();
-        float partY = location.GetY() - tile.GetY();
+        KEPT partY = location.GetY() - tile.GetY();
 
         // the middle of an even number of tiles is between two
         if (partX > 0.25f && partX < 0.75f && partY > 0.25f && partY < 0.75f) {
@@ -56,7 +56,7 @@ void EEAEMoraleFromBuildings::Slot44(S32 height)
             count = FUN_00488b73(area, houses, HousesInSquare(area, EEWorld::DAT_00918300.GetPlayer(mPlayer)), true);
         } else {
             EEPlayer *player = EEWorld::DAT_00918300.GetPlayer(mPlayer);
-            float radius = FUN_0066497b();
+            KEPT radius = FUN_0066497b();
             radius *= radius;
             count = FUN_00488b73(area, houses, HousesInCircle(tile, player, radius), true);
         }

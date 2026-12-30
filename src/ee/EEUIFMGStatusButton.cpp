@@ -130,7 +130,7 @@ EEUIFMGStatusButton::EEUIFMGStatusButton(UIManager *manager, const GERectangle &
         mDither = new GEBitmap;
         mDither->SetTexture(texture, manager->GetScreen());
         mDither->ComputeStretchedCoordsAndScale(rectangle, rectangle,
-                                                GERectangle(0.0f, 0.0f, (float)texture->GetWidth(), (float)texture->GetHeight()),
+                                                GERectangle(0.0f, 0.0f, (KEPT)texture->GetWidth(), (KEPT)texture->GetHeight()),
                                                 manager->GetScreen());
     }
 }

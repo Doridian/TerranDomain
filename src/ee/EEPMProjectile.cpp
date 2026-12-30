@@ -83,7 +83,7 @@ void EEPMProjectile::FUN_0054ddff(EEComplexUnit *unit)
             location.Apply(ahead, direction);
             float pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
             float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-            float forward = velocity / UMCos(pitch);
+            KEPT forward = velocity / UMCos(pitch);
             ahead.SetX(0.0f);
             ahead.SetY(forward * 0.1f);
             ahead.SetZ(0.0f);
@@ -96,8 +96,8 @@ void EEPMProjectile::FUN_0054ddff(EEComplexUnit *unit)
             direction.SetZ(direction.GetZ() - time * gravity * 0.2f);
             direction.Normalize();
             const float &theNewPitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
-            float newPitch = theNewPitch;
-            float turn = newPitch - pitch;
+            KEPT newPitch = theNewPitch;
+            KEPT turn = newPitch - pitch;
             newPitch = pitch + turn;
             location.SetOrientationYPR(yaw, newPitch, 0.0f);
             FUN_0063854f(location, unit, x, y);

@@ -52,7 +52,7 @@ public:
     EECPAttackSubGroupUnit(EECPAttackSubGroup *group);
     virtual ~EECPAttackSubGroupUnit();
     virtual void FUN_00461827();                                    // attacks what it attacks already
-    virtual float FUN_00461854(EECPASTargetUnit *target);           // how good a target is, 0 for none
+    virtual KEPT FUN_00461854(EECPASTargetUnit *target);           // how good a target is, 0 for none
     virtual EEComplexUnit *FUN_00461ec5(bool isAny);                // the best in reach of a calamity of its
     // the best target, and where to attack it from
     virtual EECPASTargetUnit *FUN_004620df(bool isAny, U2DPoint<S32> &from);
@@ -77,10 +77,10 @@ public:
     virtual bool FUN_0046428a(S32 condition, U32 time);             // whether one of its states' conditions is so
     virtual bool FUN_0046438b(float distance);                      // whether the one it follows is farther away
     virtual bool FUN_0046441c();                                    // whether its target is still one, and it goes for it
-    virtual float FUN_00461ebc(EECPASTargetUnit *target);           // 1
-    virtual float FUN_00461768(EECPASTargetUnit *target);
-    virtual float FUN_004617c3(EECPASTargetUnit *target);           // how hurt it is
-    virtual float FUN_004617ec(EECPASTargetUnit *target);           // what it's worth
+    virtual KEPT FUN_00461ebc(EECPASTargetUnit *target);           // 1
+    virtual KEPT FUN_00461768(EECPASTargetUnit *target);
+    virtual KEPT FUN_004617c3(EECPASTargetUnit *target);           // how hurt it is
+    virtual KEPT FUN_004617ec(EECPASTargetUnit *target);           // what it's worth
     virtual void FUN_004637de(U32 time);                            // its update
     virtual bool FUN_00463beb();                                    // whether an enemy's calamity can reach it
     virtual bool Slot74() { return false; }
@@ -89,8 +89,8 @@ public:
     EEComplexUnit *GetUnit() const { return mUnit; }        // (our name)
     EECPAttackSubGroup *GetGroup() const { return mGroup; }         // (our name)
     EEComplexUnit *FUN_0040986c() const;                    // the same, not inline
-    float GetUnknown64() const { return mUnknown64; }
-    float FUN_00464f8a(EECPASTargetUnit *target);   // how likely it is to hit it
+    KEPT GetUnknown64() const { return mUnknown64; }
+    KEPT FUN_00464f8a(EECPASTargetUnit *target);   // how likely it is to hit it
     void FUN_00464072();                            // lets go of its group
     // whether it can't be sent anywhere
     bool FUN_004447a1() const;
@@ -206,7 +206,7 @@ public:
     virtual EECPASTargetUnit *FUN_004620df(bool isAny, U2DPoint<S32> &from);
     virtual bool FUN_0046286f();
     virtual bool FUN_00463b0d(EECPASTargetUnit *target);
-    virtual float FUN_004617c3(EECPASTargetUnit *target);
+    virtual KEPT FUN_004617c3(EECPASTargetUnit *target);
 };
 
 class EECPASGUMechPriest : public EECPASGUPriest {

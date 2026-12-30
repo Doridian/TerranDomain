@@ -227,16 +227,16 @@ bool EECPBuildManager::FUN_00465185(S32 x, S32 y)
 {
     std::vector<EEUnit *> guns;
     S32 unitClass = mPlayer->mCivilization->FUN_0046d1dd();
-    float squared = mPlayer->GetUpgrade(unitClass)->GetRange() * mPlayer->GetUpgrade(unitClass)->GetRange();
+    KEPT squared = mPlayer->GetUpgrade(unitClass)->GetRange() * mPlayer->GetUpgrade(unitClass)->GetRange();
 
     FUN_006363cd(unitClass, mPlayer->mPlayerNumber, guns);
-    float distance = squared;
+    KEPT distance = squared;
     std::vector<EEUnit *>::iterator found = std::find_if(guns.begin(), guns.end(), IsWithinDistance(x, y, distance));
 
     return found != guns.end();
 }
 
-bool EECPBuildManager::FUN_0046528a(S32 x, S32 y, float distance)
+bool EECPBuildManager::FUN_0046528a(S32 x, S32 y, PASSED distance)
 {
     std::vector<EEUnit *> settlements;
     std::vector<EEUnit *> townCenters;
@@ -256,7 +256,7 @@ bool EECPBuildManager::FUN_0046528a(S32 x, S32 y, float distance)
     return found != buildings.end();
 }
 
-bool EECPBuildManager::FUN_00465468(S32 x, S32 y, float distance)
+bool EECPBuildManager::FUN_00465468(S32 x, S32 y, PASSED distance)
 {
     std::vector<EEUnit *> gates;
     U32 number = mPlayer->mPlayerNumber;
@@ -454,7 +454,7 @@ void EECPBuildManager::FUN_00465c9f()
         }
         if (mStart.GetX() != kOffTheMap && mStart.GetY() != kOffTheMap) {
             builder->FUN_005e9664(0);
-            builder->FUN_005f05bd(new EEUGLocation((float)mStart.GetX(), (float)mStart.GetY(), 0.0f, false, true, false, 0.0f, false, 0),
+            builder->FUN_005f05bd(new EEUGLocation((KEPT)mStart.GetX(), (KEPT)mStart.GetY(), 0.0f, false, true, false, 0.0f, false, 0),
                                   false, 0);
             builder->FUN_005efcf0(kStatePrepareToMove);
         } else {

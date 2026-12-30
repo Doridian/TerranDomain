@@ -42,7 +42,7 @@ EEE3DRain::EEE3DRain(const std::vector<U2DPoint<S32> > &tiles, EEGraphicEffect *
     mSound = NULL;
     mThunder = NULL;
     mMadeCount = 0;
-    float until = FUN_004f8c48(0.0f, 0.25f) * 9000.0f;
+    KEPT until = FUN_004f8c48(0.0f, 0.25f) * 9000.0f;
 
     mUntilThunder = until;
 }
@@ -78,7 +78,7 @@ S32 EEE3DRain::FUN_004ed963()
 {
     SPEND(2, EEGraphicEffect::DAT_008d1d40.size());
     const U2DPoint<S32> &tile = mTiles[FUN_004f8c62(0, mTiles.size() - 1)];
-    float offset = FUN_004f8c48(0.0f, 1.0f);
+    KEPT offset = FUN_004f8c48(0.0f, 1.0f);
     float x = tile.GetX() + offset;
 
     offset = FUN_004f8c48(0.0f, 1.0f);
@@ -86,7 +86,7 @@ S32 EEE3DRain::FUN_004ed963()
     GE3DPoint location(x, tile.GetY() + offset, mHeight);
 
     RTSTile *mapTile = EEWorld::DAT_00918300.GetMap()->GetTile(tile.GetX(), tile.GetY());
-    float ground = mapTile->GetIsFlat() ? 0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
+    KEPT ground = mapTile->GetIsFlat() ? 0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
     bool isOnWater = mapTile != NULL && mapTile->GetIsFlat();
 
     mDrops.push_back(Drop(location, ground, offset * kUMTwoPi, isOnWater));
@@ -209,7 +209,7 @@ S32 EEE3DRain::Slot18()
         transformation.SetX((*i).mLocation.GetX());
         transformation.SetY((*i).mLocation.GetY());
         transformation.SetZ((*i).mLocation.GetZ());
-        float yaw = EEWorld::DAT_00918300.mUnknownc4;
+        KEPT yaw = EEWorld::DAT_00918300.mUnknownc4;
 
         transformation.SetOrientationYPR(yaw, 0.0f, 0.0f);
         mModel->SetGraphicsPostModelTransform(transformation);
@@ -304,8 +304,8 @@ S32 EEE3DRain::FUN_004ee24b()
     float seconds = gPhysicsThread->GetTickTime() * 0.001f;
     S32 result = keseOK;
     S32 later = 0;
-    float beginning = DAT_0082bc14;
-    float age = mAge;
+    KEPT beginning = DAT_0082bc14;
+    KEPT age = mAge;
 
     if (age < beginning)
         beginning = mAge;
@@ -333,10 +333,10 @@ S32 EEE3DRain::FUN_004ee24b()
             mMadeCount++;
     }
     for (std::vector<Drop>::iterator drop = mDrops.begin(); drop != mDrops.end();) {
-        float z = (*drop).mLocation.GetZ() + seconds * mSpeed;
+        KEPT z = (*drop).mLocation.GetZ() + seconds * mSpeed;
 
         (*drop).mLocation.SetZ(z);
-        float ground = (*drop).mGround;
+        KEPT ground = (*drop).mGround;
 
         if (z < ground) {
             if (FUN_004f8c62(0, 15) == 0 && (*drop).mIsOnWater) {
@@ -392,7 +392,7 @@ S32 EEE3DRain::FUN_004ee541()
             if (mThunder != NULL)
                 mThunder->Dereference();
         }
-        mUntilThunder = (float)(UMFloor(FUN_004f8c48(0.0f, 1.0f) * 9000.0f) + 5000);
+        mUntilThunder = (KEPT)(UMFloor(FUN_004f8c48(0.0f, 1.0f) * 9000.0f) + 5000);
     }
     FUN_004ee494(mSound, 0.5f);
     FUN_004ee494(mThunder, 1.0f);
@@ -413,18 +413,18 @@ S32 EEE3DRain::Slot30()
         sumY += (*i).GetY();
     }
 
-    float x = (float)sumX / mTiles.size();
-    float y = (float)sumY / mTiles.size();
-    float z = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(UMFloor(x), UMFloor(y));
+    float x = (KEPT)sumX / mTiles.size();
+    float y = (KEPT)sumY / mTiles.size();
+    KEPT z = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(UMFloor(x), UMFloor(y));
 
     transformation.SetPosition(x, y, z);
     SetTransformation(transformation);
     for (i = mTiles.begin(); i != mTiles.end(); ++i) {
-        float distance = (float)fabs((*i).GetX() - x);
+        KEPT distance = (KEPT)fabs((*i).GetX() - x);
 
         if (distance > radius)
             radius = distance;
-        distance = (float)fabs((*i).GetY() - y);
+        distance = (KEPT)fabs((*i).GetY() - y);
         if (distance > radius)
             radius = distance;
     }

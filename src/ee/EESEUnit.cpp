@@ -134,7 +134,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
 
     gResource->GetString(0x503c, text);
     location.SetXY(260.0f, 445.0f);
-    mCargoLabel = new UITextLabel(text, font, kUnitCargoLabel, GERectangle(location, 225.0f, (float)font->GetHeight()), form,
+    mCargoLabel = new UITextLabel(text, font, kUnitCargoLabel, GERectangle(location, 225.0f, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mCargoLabel->SetAlignment(0);
     mCargoLabel->SetBgOpacity(0.4f);
@@ -146,7 +146,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
 
     gResource->GetString(0x5049, text);
     location.SetXY(0.0f, 30.0f);
-    mWorldButton = new UIRadioButton(kUnitWorld, text, font, GERectangle(location, 140.0f, (float)font->GetHeight()), form, index, 0,
+    mWorldButton = new UIRadioButton(kUnitWorld, text, font, GERectangle(location, 140.0f, (KEPT)font->GetHeight()), form, index, 0,
         false, false, false);
     mWorldButton->SetBgOpacity(0.4f);
     label = mWorldButton->GetTextLabel()->GetGEText();
@@ -158,7 +158,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
 
     gResource->GetString(0x5026, text);
     location.SetY(mWorldButton->GetRectangle().GetBottom() + 2.0f);
-    mPlayerButton = new UIRadioButton(kUnitPlayer, text, font, GERectangle(location, 140.0f, (float)font->GetHeight()), form, index, 0,
+    mPlayerButton = new UIRadioButton(kUnitPlayer, text, font, GERectangle(location, 140.0f, (KEPT)font->GetHeight()), form, index, 0,
         false, true, false);
     mPlayerButton->SetBgOpacity(0.4f);
     label = mPlayerButton->GetTextLabel()->GetGEText();
@@ -170,7 +170,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
 
     gResource->GetString(0x503d, text);
     location.SetXY(145.0f, 30.0f);
-    mSortLabel = new UITextLabel(text, font, kUnitSortLabel, GERectangle(location, 67.0f, (float)font->GetHeight()), form,
+    mSortLabel = new UITextLabel(text, font, kUnitSortLabel, GERectangle(location, 67.0f, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mSortLabel->SetBgOpacity(0.4f);
     mSortLabel->SetAlignment(0);
@@ -186,7 +186,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
     float xScale = TYPE_WIDTH / size;
     float yScale = TYPE_HEIGHT / size;
     for (i = 0; i < 6; i++) {
-        location.SetX((float)(i * 35));
+        location.SetX((KEPT)(i * 35));
         S32 type = DAT_008add50[i].mType;
         GEBitmap *normal = new GEBitmap;
         GEBitmap *pressed = new GEBitmap;
@@ -232,7 +232,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
     gResource->GetString(0x5038, text);
     location.SetX(145.0f);
     location.SetY(mSortLabel->GetRectangle().GetBottom() + 2.0f);
-    mSortButtons[0] = new UIRadioButton(kUnitSortFirst, text, font, GERectangle(location, 67.0f, (float)font->GetHeight()), form, index, 0,
+    mSortButtons[0] = new UIRadioButton(kUnitSortFirst, text, font, GERectangle(location, 67.0f, (KEPT)font->GetHeight()), form, index, 0,
         false, true, false);
     mSortButtons[0]->GetTextLabel()->SetBgOpacity(0.4f);
     label = mSortButtons[0]->GetTextLabel()->GetGEText();
@@ -245,7 +245,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
     gResource->GetString(0x5039, text);
     location.SetX(145.0f);
     location.SetY(mSortButtons[0]->GetRectangle().GetBottom() + 2.0f);
-    mSortButtons[1] = new UIRadioButton(kUnitSortFirst + 1, text, font, GERectangle(location, 67.0f, (float)font->GetHeight()), form, index, 0,
+    mSortButtons[1] = new UIRadioButton(kUnitSortFirst + 1, text, font, GERectangle(location, 67.0f, (KEPT)font->GetHeight()), form, index, 0,
         false, false, false);
     mSortButtons[1]->GetTextLabel()->SetBgOpacity(0.4f);
     label = mSortButtons[1]->GetTextLabel()->GetGEText();
@@ -258,7 +258,7 @@ EESEUnit::EESEUnit(U32 &index, UIForm *form, GEFont *font, UIComboBox *players)
     gResource->GetString(0x503a, text);
     location.SetX(145.0f);
     location.SetY(mSortButtons[1]->GetRectangle().GetBottom() + 2.0f);
-    mSortButtons[2] = new UIRadioButton(kUnitSortFirst + 2, text, font, GERectangle(location, 67.0f, (float)font->GetHeight()), form, index, 0,
+    mSortButtons[2] = new UIRadioButton(kUnitSortFirst + 2, text, font, GERectangle(location, 67.0f, (KEPT)font->GetHeight()), form, index, 0,
         false, false, false);
     mSortButtons[2]->GetTextLabel()->SetBgOpacity(0.4f);
     label = mSortButtons[2]->GetTextLabel()->GetGEText();
@@ -530,7 +530,7 @@ U32 EESEUnit::FUN_0058becb() const
     return owner;
 }
 
-float EESEUnit::FUN_0058bef0()
+KEPT EESEUnit::FUN_0058bef0()
 {
     return mRotation->FUN_0058a3a7();
 }

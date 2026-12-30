@@ -104,7 +104,7 @@ bool EECCHurricane::Slot04(EECalamity *calamity)
 
     calamity->mHeight = mUnitEffect->GetField_7c();
     if (mBeginEffect != NULL && calamity->mOriginatingUnit != NULL) {
-        float height = calamity->mHeight;
+        KEPT height = calamity->mHeight;
         location = calamity->mTargetLocation;
         location.SetZ(height + location.GetZ());
         EEWorld::DAT_00918300.GetEffects()->FUN_004fb6d4(calamity->mOriginatingUnit, location, mBeginEffect, NULL, 0);
@@ -118,7 +118,7 @@ bool EECCHurricane::FUN_004aad83(EECalamity *calamity)
     bool result = false;
     GE3DPoint location;
     location.Copy(calamity->mTargetLocation);
-    float half = EEUnitClass::FUN_005e7c16(mUnitClass)->mField_194 * 0.5f;
+    KEPT half = EEUnitClass::FUN_005e7c16(mUnitClass)->mField_194 * 0.5f;
 
     location.SetX(location.GetX() - half);
     location.SetY(location.GetY() - half);
@@ -165,7 +165,7 @@ S32 EECCHurricane::Slot38(EECalamity *calamity, float milliseconds)
     EEGraphicEffect *effect = NULL;
 
     SPEND(15, units.size());
-    if (mBeginEffect == NULL || calamity->GetTimeAlive() >= (float)(U32)mBeginEffect->mField_8c) {
+    if (mBeginEffect == NULL || calamity->GetTimeAlive() >= (KEPT)(U32)mBeginEffect->mField_8c) {
         if (!calamity->FUN_004a8058(hurricane)) {
             FUN_004aad83(calamity);
             Slot2c(calamity);
@@ -181,8 +181,8 @@ S32 EECCHurricane::Slot38(EECalamity *calamity, float milliseconds)
         calamity->mTargetLocation.Copy(location);
         float time = calamity->mIntPlaceHolder1 + milliseconds;
         calamity->mIntPlaceHolder1 = URound(time);
-        if (time >= (float)mInterval) {
-            S32 steps = URound(time / (float)mInterval);
+        if (time >= (KEPT)mInterval) {
+            S32 steps = URound(time / (KEPT)mInterval);
             if (FUN_00635f39(location, mReach, units) > 0) {
                 S32 damage = mDamage * steps;
                 for (S32 i = units.size() - 1; i >= 0; i--) {
@@ -193,7 +193,7 @@ S32 EECCHurricane::Slot38(EECalamity *calamity, float milliseconds)
                         || unit->mHitPoints <= 0)
                         continue;
                     float distance = FUN_006309d0(unit, source);
-                    float reach = FUN_00632d7b(unit, source) + mReach;
+                    KEPT reach = FUN_00632d7b(unit, source) + mReach;
                     if (reach * reach > distance) {
                         if (mHitEffect->mField_6c == 8)
                             EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(unit, mHitEffect, NULL, 0, 0, 0);
@@ -209,7 +209,7 @@ S32 EECCHurricane::Slot38(EECalamity *calamity, float milliseconds)
                     }
                 }
             }
-            float rest = time - (float)mInterval * (U32)steps;
+            float rest = time - (KEPT)mInterval * (U32)steps;
             calamity->mIntPlaceHolder1 = URound(rest);
         }
     }
@@ -226,7 +226,7 @@ bool EECCHurricane::Slot4c(EEComplexUnit *unit, S32 x, S32 y)
     else {
         result = EEWorld::DAT_00918300.GetMap()->FUN_0051871b(x, y, mEdgeDistance);
         if (result) {
-            float radius = 1.5f * EEUnitClass::FUN_005e7c16(mUnitClass)->GetInnerCollisionSphere();
+            KEPT radius = 1.5f * EEUnitClass::FUN_005e7c16(mUnitClass)->GetInnerCollisionSphere();
             GE3DPoint location(x + 0.5f, y + 0.5f, 0.0f);
             FUN_00635f39(location, radius, units);
             // none where there is another

@@ -711,7 +711,7 @@ U32 EEWorld::FUN_0052e5f7(EEUnit *resource)
 
 void EEWorld::FUN_0052e64e(const GE2DPoint &screen, GE3DPoint &direction)
 {
-    float scale = 1.0f / DAT_00919470.GetHalfWidth();
+    KEPT scale = 1.0f / DAT_00919470.GetHalfWidth();
     float half = DAT_00919470.GetOrthographicRectangle().GetWidth() * 0.5f;
     GE2DPoint point((screen.GetX() - DAT_00919470.GetXCenter()) * scale, (screen.GetY() - DAT_00919470.GetYCenter()) * scale);
 

@@ -110,7 +110,7 @@ S32 EEUICUnitIconBar::DrawPolygons()
     GERhombus rhombus;
     GELine line;
     S32 result = UIControl::DrawPolygons();
-    float theMargin = mCopiedDrawRectangle.GetHeight() * kMargin;
+    KEPT theMargin = mCopiedDrawRectangle.GetHeight() * kMargin;
     float margin = theMargin;
     float step = mDrawnPlace.GetWidth() * mDrawnStep;
 
@@ -359,14 +359,14 @@ void EEUICUnitIconBar::FUN_00644844()
 
                 mButtons.push_back(cargo->GetUpgrade()->GetButton());
 
-                float hitPoints = (float)cargo->GetHitPoints() / cargo->GetUpgrade()->mHitPoints;
+                KEPT hitPoints = (KEPT)cargo->GetHitPoints() / cargo->GetUpgrade()->mHitPoints;
 
                 mHitPoints.push_back(EE_MAX(EE_MIN(hitPoints, 1.0f), 0.0f));
                 mIsCargo = true;
             }
         } else {
             mButtons.push_back(unit->GetUpgrade()->GetButton());
-            mHitPoints.push_back((float)unit->GetHitPoints() / (float)unit->GetUpgrade()->mHitPoints);
+            mHitPoints.push_back((KEPT)unit->GetHitPoints() / (KEPT)unit->GetUpgrade()->mHitPoints);
         }
     }
     SetDirty(true);

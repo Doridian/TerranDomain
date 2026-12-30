@@ -46,10 +46,10 @@ public:
     virtual void FUN_00547446() = 0;
     virtual void FUN_00547736() = 0;                                // unlocks the world
 
-    float FUN_005531a8(float least, float most);    // a random number
-    float FUN_004446a5();                           // a random number from 0 to 1
-    float GetRandomPart() { return mRandom.Generate(); }    // 004446a5, inline (our name)
-    float GetRandom(float most) { return (mRandom.Generate() * 2.0f - 1.0f) * most; }    // from -most (our name)
+    KEPT FUN_005531a8(float least, float most);    // a random number
+    KEPT FUN_004446a5();                           // a random number from 0 to 1
+    KEPT GetRandomPart() { return mRandom.Generate(); }    // 004446a5, inline (our name)
+    KEPT GetRandom(float most) { return (mRandom.Generate() * 2.0f - 1.0f) * most; }    // from -most (our name)
     S32 FUN_005531c2(S32 first, S32 last);          // a random number, both included
     template <class T>
     S32 FUN_004605b6(const std::vector<T> &items)   // a random place in some

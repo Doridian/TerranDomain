@@ -9,7 +9,7 @@ public:
     EEUCAirplane(DbObjectRow &row, EEPhysicsModel *model) : EEUnitClass(1, row, model) {}
     virtual ~EEUCAirplane() {}
     virtual bool Slot10();
-    virtual float FUN_00605655(EEComplexUnit *unit, GE3DPoint &point);
+    virtual KEPT FUN_00605655(EEComplexUnit *unit, GE3DPoint &point);
     virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
     virtual void FUN_0061ad41(EEComplexUnit *unit);
     virtual void FUN_0062113b(EEComplexUnit *unit);

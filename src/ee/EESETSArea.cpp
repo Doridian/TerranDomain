@@ -324,9 +324,9 @@ void EESETSArea::FUN_0056dccf(const GE2DPoint &mouse)
                 mPaint->FUN_005980f4(x, y);
             } else if (UIManager::GetLMouseButton()->JustUnpressed()) {
                 form = (EEUIFScenarioEditor *)mCenter->GetForm();
-                gMouse->SetBounds(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
-                form->mScroll->SetRectangle(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth() - 1.0f,
-                                                        (float)DAT_009197a4->GetHeight() - 1.0f));
+                gMouse->SetBounds(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
+                form->mScroll->SetRectangle(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth() - 1.0f,
+                                                        (KEPT)DAT_009197a4->GetHeight() - 1.0f));
                 mHasRectangle = true;
                 mRectangle = mPaint->mArea;
                 mPaint->Dereference();

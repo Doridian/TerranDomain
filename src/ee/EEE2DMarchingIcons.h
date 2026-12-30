@@ -37,11 +37,11 @@ public:
     virtual void FUN_004dd4d0();                                    // a tick
 
     S32 FUN_004dcfe0() const;                                       // how many pictures
-    float FUN_004dd008() const;                                     // how far above the ground
+    KEPT FUN_004dd008() const;                                     // how far above the ground
 
 protected:
     void FUN_005248d4();                            // does nothing
-    float GetSpeed() const { return mSpeed; }       // (our name)
+    KEPT GetSpeed() const { return mSpeed; }       // (our name)
 
     std::vector<GE3DPoint> mPoints;                 // 54 from the unit
     std::vector<GE3DPoint> mDrawnPoints;            // 64 as the last tick left them, for the graphics thread
@@ -85,7 +85,7 @@ public:
     virtual void Slot54(float angle, std::vector<GE3DPoint> &points);
 
 private:
-    void FUN_004e05da(float angle, std::vector<GE3DPoint> &points);     // adds one
+    void FUN_004e05da(PASSED angle, std::vector<GE3DPoint> &points);     // adds one
 };
 
 ASSERT_SIZE(EEE2DSquareMarchingIcons, 0xa0);

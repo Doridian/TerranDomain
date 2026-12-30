@@ -53,7 +53,7 @@ EEE3DLinearProjectile::EEE3DLinearProjectile(const GE3DPoint &start, const GE3DP
     transformation.SetPosition(start);
     SetTransformation(transformation);
     mRadius = mEffect->GetField_7c();
-    float variation = (FUN_004f8c9c() - 0.5f) * speed * 0.25f;
+    KEPT variation = (FUN_004f8c9c() - 0.5f) * speed * 0.25f;
 
     mSpeed = 1000.0f / (speed + variation) * 0.001f;
 }

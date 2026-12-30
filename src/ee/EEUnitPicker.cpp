@@ -166,7 +166,7 @@ bool EEUnitPicker::FUN_0050e813(const GEPhysicalModel &model, const std::vector<
                 GEVector offset;
 
                 planes[i].GetPoint().ComputeVectorTo(center, offset);
-                float distance = offset.DotProduct(planes[i].GetNormal());
+                KEPT distance = offset.DotProduct(planes[i].GetNormal());
 
                 distance = UMAbs(distance);
                 if (distance <= radius)

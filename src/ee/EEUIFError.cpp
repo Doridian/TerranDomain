@@ -104,7 +104,7 @@ void EEUIFEBCancel::ButtonUp()
 
 EEUIFError::EEUIFError(UIManager *manager) : UIForm(7, 1, manager, (U32)-1, true)
 {
-    GERectangle window(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle window(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
     UILayoutUtility layout;
     GETextureDescription description;
     GEFont *font;
@@ -377,7 +377,7 @@ void EEUIFError::Close()
 void EEUIFError::FUN_0064b796()                       // a button to cancel
 {
     UILayoutUtility layout;
-    GERectangle window(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle window(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
     GERectangle place;
     GEFont *font;
 
@@ -403,7 +403,7 @@ void EEUIFError::FUN_0064b796()                       // a button to cancel
 void EEUIFError::FUN_0064b8d4()                       // a line to type in
 {
     UILayoutUtility layout;
-    GERectangle window(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle window(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
     GERectangle place;
     GEFont *font;
 
@@ -436,7 +436,7 @@ void EEUIFError::FUN_0064b8d4()                       // a line to type in
 void EEUIFError::FUN_0064ba58()                       // yes and no
 {
     UILayoutUtility layout;
-    GERectangle window(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle window(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
     GERectangle place;
     GEFont *font;
 
@@ -468,7 +468,7 @@ void EEUIFError::FUN_0064ba58()                       // yes and no
 void EEUIFError::FUN_0064bbdd()                       // yes, no and cancel
 {
     UILayoutUtility layout;
-    GERectangle window(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle window(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
     GERectangle place;
     GEFont *font;
 
@@ -506,11 +506,11 @@ void EEUIFError::FUN_0064bbdd()                       // yes, no and cancel
 void EEUIFError::FUN_0064bda9()                       // OK
 {
     UILayoutUtility layout;
-    GERectangle window(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle window(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
     GERectangle place;
     GEFont *font;
     U32 lines;
-    float margin;
+    KEPT margin;
 
     layout.SetLeft(kLayoutProportional, 451.0f / kDesignedWidth);
     layout.SetRight(kLayoutProportional, 573.0f / kDesignedWidth);
@@ -532,7 +532,7 @@ void EEUIFError::FUN_0064bda9()                       // OK
     // the text in the middle, if it's short
     lines = UMFloor(place.GetHeight() / gFontTahoma12->GetHeight()) - 2;
     if (lines > mError->GetLineCount())
-        margin = (float)gFontTahoma12->GetHeight() * (float)(lines - mError->GetLineCount()) * 0.5f;
+        margin = (KEPT)gFontTahoma12->GetHeight() * (KEPT)(lines - mError->GetLineCount()) * 0.5f;
     else
         margin = 0.0f;
     place.SetTop(place.GetTop() + margin);

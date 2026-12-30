@@ -23,7 +23,7 @@ public:
     virtual S32 Slot38(EECalamity *calamity, float milliseconds);
     virtual bool Slot4c(EEComplexUnit *unit, S32 x, S32 y);
 
-    float FUN_004ad80e(const GE3DPoint &location);              // the highest point near a place
+    KEPT FUN_004ad80e(const GE3DPoint &location);              // the highest point near a place
     bool FUN_004ad9c5(EECalamity *calamity);                    // makes the building
     void FUN_004adb20(const GE3DPoint &location, GE3DPoint &place);     // a place around another at random
 

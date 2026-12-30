@@ -165,8 +165,8 @@ void EEUIFSEElevation::FUN_0058c4f1(const GE2DPoint &mouse)
     if (DAT_00919470.GetViewRectangle().Contains(mouse)) {
         FUN_0066322b(mouse, tile, x, y, false);
         editor->mBrush->mIsShown = true;
-        float placeX = x;
-        float placeY = y;
+        KEPT placeX = x;
+        KEPT placeY = y;
         editor->mBrush->FUN_0059051e(placeX, placeY, false);
     } else
         editor->GetBrush()->mIsShown = false;

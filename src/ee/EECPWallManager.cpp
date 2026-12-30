@@ -98,7 +98,7 @@ struct TownLineSorter {
         secondMiddle = span[otherCount / 2];
         distanceB = mTown->GetTilePoint().DistanceToSquared(secondMiddle);
         difference = distanceB - distanceA;
-        if ((float)(difference < 0 ? -difference : difference) < mAlike)
+        if ((KEPT)(difference < 0 ? -difference : difference) < mAlike)
             result = itsCount < otherCount;
         else
             result = distanceA < distanceB;
@@ -250,8 +250,8 @@ void EECPWallManager::FUN_00497b0a(EEComplexUnit *town)
 
 void EECPWallManager::FUN_00497c3f(const U2DPoint<S32> &from, const U2DPoint<S32> &to, U32 unitClass, bool isAwaited)
 {
-    GE2DPoint start((float)from.GetX(), (float)from.GetY());
-    GE2DPoint end((float)to.GetX(), (float)to.GetY());
+    GE2DPoint start((KEPT)from.GetX(), (KEPT)from.GetY());
+    GE2DPoint end((KEPT)to.GetX(), (KEPT)to.GetY());
     S32 technology = EEUnitClass::GetTechOf(unitClass);
     U32 builders = UMCeilUnsigned(start.DistanceTo(end) * 0.1f);
 
@@ -291,7 +291,7 @@ bool EECPWallManager::FUN_00497dc7(const U2DPoint<S32> &from, const U2DPoint<S32
 {
     std::vector<U2DPoint<S32> > tiles;
     U2DPoint<S32> middle;
-    float distance = mPlayer->mDropOffDistance * 0.75f;
+    KEPT distance = mPlayer->mDropOffDistance * 0.75f;
     S32 least = URound(distance * distance);
     bool result = true;
 
@@ -378,8 +378,8 @@ void EECPWallManager::FUN_00498017(EEComplexUnit *building)
                 std::sort(sorted.begin(), sorted.end(), TileSorter(middle));
                 if (FUN_00498431(sorted, direction, index)) {
                     mGate = *(sorted.begin() + index);
-                    point.SetX((float)sorted[index].GetX());
-                    point.SetY((float)sorted[index].GetY());
+                    point.SetX((KEPT)sorted[index].GetX());
+                    point.SetY((KEPT)sorted[index].GetY());
                     EEMBuildGate *message = new EEMBuildGate(point, technology, direction, mPlayer->GetPlayerNumber());
                     message->Execute();
                     message->Dereference();
@@ -736,7 +736,7 @@ bool EECPWallManager::FUN_004993da(std::vector<WallLine> &lines, U2DPoint<S32> &
         if (technology != NULL) {
             S32 length = DAT_008cf6d8[mAttempt].mLength;
 
-            std::sort(lines.begin(), lines.end(), TownLineSorter(mTown, (float)(length * length)));
+            std::sort(lines.begin(), lines.end(), TownLineSorter(mTown, (KEPT)(length * length)));
             for (U32 i = 0, count = lines.size(); i < count && !result; i++) {
                 FUN_0063580c(lines[i].mFrom, lines[i].mTo, tiles);
                 if (mPlayer->FUN_00557115(technology, 32, tiles.size())) {

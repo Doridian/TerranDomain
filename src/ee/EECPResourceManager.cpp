@@ -966,7 +966,7 @@ EEUnit *EECPResourceManager::FUN_0048c204(U32 resource, EEUnit *citizen, bool is
 
                                     if (town != NULL) {
                                         nearest = town->FUN_004113e2(found->GetTilePoint());
-                                        isSafe = (float)nearest.DistanceToSquared(found->GetTilePoint()) > 100.0f;
+                                        isSafe = (KEPT)nearest.DistanceToSquared(found->GetTilePoint()) > 100.0f;
                                     }
                                 }
                             }
@@ -1376,7 +1376,7 @@ bool EECPResourceManager::FUN_0048d0a2()
             S32 itsNeed = mNeeded[i];
 
             if (itsNeed >= 0) {
-                float share = (float)itsNeed / needed * gatherers;
+                float share = (KEPT)itsNeed / needed * gatherers;
                 U32 wanted = URound(share);
 
                 if (i != kFood && i != kWood) {

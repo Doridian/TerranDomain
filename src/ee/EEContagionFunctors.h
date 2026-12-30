@@ -15,8 +15,8 @@ public:
     virtual ~EEFireFunctor();
     virtual bool FUN_004a75f6(S32 classType, U32 unitClass);
     virtual S32 Slot0c() { return mUnitSet; }
-    virtual float FUN_004a7428() { return mReach; }
-    virtual float Slot14() { return mProbability; }
+    virtual KEPT FUN_004a7428() { return mReach; }
+    virtual KEPT Slot14() { return mProbability; }
     virtual U32 Slot18() { return mInterval; }
     virtual void Slot24(float milliseconds, EECalamity *calamity);
     virtual void Slot28(EEComplexUnit *unit, EECalamity *calamity);
@@ -65,8 +65,8 @@ public:
     virtual bool FUN_004b129c() { return false; }
     virtual bool FUN_004a75f6(S32 classType, U32 unitClass);
     virtual S32 Slot0c() { return mUnitSet; }
-    virtual float FUN_004a7428() { return mReach; }
-    virtual float Slot14() { return mProbability; }
+    virtual KEPT FUN_004a7428() { return mReach; }
+    virtual KEPT Slot14() { return mProbability; }
     virtual U32 Slot18() { return 1000; }
     virtual void Slot24(float milliseconds, EECalamity *calamity);
     virtual void Slot28(EEComplexUnit *unit, EECalamity *calamity);

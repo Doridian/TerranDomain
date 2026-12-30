@@ -121,7 +121,7 @@ protected:
     virtual void ButtonUp();
 
 public:
-    float FUN_0058a3a7() const;                 // the angle
+    KEPT FUN_0058a3a7() const;                 // the angle
 
 private:
     void FUN_0058a406();                        // the pictures for the direction

@@ -68,7 +68,7 @@ public:
     void FUN_0047cbcc(EEComputerPlayer *computer, bool isNow, bool withArmies);
     U32 FUN_0047d060();                             // deletes the armies
     void FUN_0047d06b();                            // empties it
-    float FUN_0047d0d9(float value);                // 2.5 times that
+    KEPT FUN_0047d0d9(float value);                // 2.5 times that
     S32 FUN_0047d0e6(S32 family) const;                   // how many units of a mField_224
     void FUN_0047d11c(std::vector<EEComplexUnit *> &units, U16 continent);  // what can be on water, on a continent; 0: all
     // its places to attack: buildings, or units if it has none, one for each region of the influence
@@ -84,8 +84,8 @@ public:
 
     // (our names) how strong it is, and which share of that flies or is at sea
     U32 GetPower() const { return mAirPower + mLandPower + mNavalPower; }
-    float GetAirPart() const { return (float)mAirPower / (mLandPower + mNavalPower + mAirPower); }
-    float GetNavalPart() const { return (float)mNavalPower / (mAirPower + mLandPower + mNavalPower); }
+    KEPT GetAirPart() const { return (float)mAirPower / (mLandPower + mNavalPower + mAirPower); }
+    KEPT GetNavalPart() const { return (float)mNavalPower / (mAirPower + mLandPower + mNavalPower); }
 
     std::vector<EECPIArmy *> mArmies;               // 4
     std::vector<ClassCount> mClasses;               // 14   the most numerous first

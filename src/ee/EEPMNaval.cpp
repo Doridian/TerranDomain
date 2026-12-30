@@ -92,12 +92,12 @@ void EEPMNaval::FUN_0054c45c(EEComplexUnit *unit)
 
     location.Apply(ahead, direction);
     float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-    float swing = gPhysicsThread->GetTickTime() * kSwingSpeed + unit->GetUnknown220();
+    KEPT swing = gPhysicsThread->GetTickTime() * kSwingSpeed + unit->GetUnknown220();
     while (swing > kPi)
         swing -= kUMTwoPi;
     unit->SetUnknown220(swing);
     float height = (UMSin(swing) + 1.0f) * 0.5f;
-    float pitch = (height - 0.5f) * unit->GetClass()->GetField_2c8();
+    KEPT pitch = (height - 0.5f) * unit->GetClass()->GetField_2c8();
     location.SetOrientationYPR(yaw, pitch, 0.0f);
     location.SetPosition(location.GetX(), location.GetY(), -(unit->GetClass()->GetField_358() * height));
     unit->FUN_005f043b(location, true);
@@ -159,7 +159,7 @@ void EEPMNaval::FUN_00549a08(EEComplexUnit *unit)
     bool isStanding = false;
 
     speed = unit->FUN_0046123f() > speed ? unit->FUN_0046123f() : speed;
-    float scale = DAT_008abc84;
+    KEPT scale = DAT_008abc84;
     float x = unit->GetUnknown230() * scale;
     float y = unit->GetUnknown234() * scale;
     float signX;
@@ -282,7 +282,7 @@ void EEPMNaval::FUN_0054ddff(EEComplexUnit *unit)
     }
     location.SetOrientationYPR(yaw, pitch, roll);
     unit->mAngularVelocity = angularVelocity;
-    float part = UMAbs(pitch) * (1.0f / kPi);
+    KEPT part = UMAbs(pitch) * (1.0f / kPi);
     position.SetZ(position.GetZ() - part * unitClass->GetSpeed() * time);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     unit->FUN_005f043b(location, true);
@@ -391,7 +391,7 @@ bool EEPMNaval::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
 
     // the other's side: is it right in front, going the same way or the opposite one?
     across = otherLine;
-    float x = -otherDirection.GetX();
+    KEPT x = -otherDirection.GetX();
     otherDirection.SetX(otherDirection.GetY());
     otherDirection.SetY(x);
     across.SetDirection(otherDirection);

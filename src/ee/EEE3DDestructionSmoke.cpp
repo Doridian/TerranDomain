@@ -44,9 +44,9 @@ S32 EEE3DDestructionSmoke::Slot30()
     S32 result = keseOK;
     U32 count = URound(reach / mEffect->GetField_ac() * mEffect->GetField_90());
     GE3DPoint location(mTransformation.GetX(), mTransformation.GetY(), mTransformation.GetZ());
-    float x = location.GetX();
-    float y = location.GetY();
-    float z = location.GetZ();
+    KEPT x = location.GetX();
+    KEPT y = location.GetY();
+    KEPT z = location.GetZ();
 
     for (; count > 0; count--) {
         float distance = FUN_004f8c9c();

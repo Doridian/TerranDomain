@@ -140,7 +140,7 @@ void EECPASGHelicopter::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S
     memset(costs, 0, kWayCosts * sizeof(float));
 }
 
-float EECPASGHelicopter::SlotAC()
+KEPT EECPASGHelicopter::SlotAC()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardHighGroundShare * 1.15f : 0.0f;    // more than those on land
 }

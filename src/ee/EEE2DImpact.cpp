@@ -209,7 +209,7 @@ S32 EEE2DImpact::Slot4c()
             result = kEffectIsOver;
             goto done;
         }
-        float seconds = gPhysicsThread->mUnknown8c;
+        KEPT seconds = gPhysicsThread->mUnknown8c;
             U32 duration = mEffect->mField_8c;
 
             mAge += seconds * 1000.0f / duration;

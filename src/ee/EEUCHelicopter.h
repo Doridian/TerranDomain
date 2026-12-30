@@ -10,7 +10,7 @@ public:
     EEUCHelicopter(DbObjectRow &row) : EEUnitClass(1, row, EEPhysicsModel::Get(kPhysicsModelHelicopter)) {}
     virtual ~EEUCHelicopter() {}
     virtual bool Slot10();
-    virtual float FUN_00605655(EEComplexUnit *unit, GE3DPoint &point);
+    virtual KEPT FUN_00605655(EEComplexUnit *unit, GE3DPoint &point);
     virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
     virtual bool FUN_006264ed();
     virtual void FUN_0061ad41(EEComplexUnit *unit);

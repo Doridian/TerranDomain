@@ -724,9 +724,9 @@ S32 EEComputerPlayer::FUN_004a0229(S32 cost)
     return result;
 }
 
-float EEComputerPlayer::FUN_00430feb()
+KEPT EEComputerPlayer::FUN_00430feb()
 {
-    float factor = 1.0f;
+    KEPT factor = 1.0f;
 
     if (mDifficulty == kDifficultyEasy)
         factor = mInitialAttackFactorEasy * 0.01f;
@@ -735,9 +735,9 @@ float EEComputerPlayer::FUN_00430feb()
     return factor;
 }
 
-float EEComputerPlayer::FUN_00431015()
+KEPT EEComputerPlayer::FUN_00431015()
 {
-    float factor = 1.0f;
+    KEPT factor = 1.0f;
 
     if (mDifficulty == kDifficultyEasy)
         factor = mAttackFrequencyFactorEasy * 0.01f;
@@ -746,7 +746,7 @@ float EEComputerPlayer::FUN_00431015()
     return factor;
 }
 
-float EEComputerPlayer::FUN_0043103f()
+KEPT EEComputerPlayer::FUN_0043103f()
 {
     if (mDifficulty == kDifficultyEasy)
         return mAttackGroupFactorEasy * 0.01f;
@@ -756,7 +756,7 @@ float EEComputerPlayer::FUN_0043103f()
         return mAttackGroupFactorMedium * 0.01f;
 }
 
-float EEComputerPlayer::FUN_0043106b()
+KEPT EEComputerPlayer::FUN_0043106b()
 {
     if (mDifficulty == kDifficultyEasy)
         return mUnitCostEasy * 0.01f;
@@ -766,7 +766,7 @@ float EEComputerPlayer::FUN_0043106b()
         return mUnitCostMedium * 0.01f;
 }
 
-float EEComputerPlayer::FUN_00431097()
+KEPT EEComputerPlayer::FUN_00431097()
 {
     float factor = 1.0f;
 
@@ -779,7 +779,7 @@ float EEComputerPlayer::FUN_00431097()
     return factor;
 }
 
-float EEComputerPlayer::FUN_004310c8()
+KEPT EEComputerPlayer::FUN_004310c8()
 {
     float factor = 1.0f;
 
@@ -792,7 +792,7 @@ float EEComputerPlayer::FUN_004310c8()
     return factor;
 }
 
-float EEComputerPlayer::FUN_004310f9()
+KEPT EEComputerPlayer::FUN_004310f9()
 {
     float factor = 1.0f;
 
@@ -819,7 +819,7 @@ bool EEComputerPlayer::FUN_00431156()
     return EEWorld::DAT_00918300.mOptions.mStartingResources == 5;
 }
 
-float EEComputerPlayer::FUN_00431163()
+KEPT EEComputerPlayer::FUN_00431163()
 {
     if (mDifficulty == kDifficultyEasy)
         return mPopulationFactorEasy * 0.01f;
@@ -829,9 +829,9 @@ float EEComputerPlayer::FUN_00431163()
         return mPopulationFactorMedium * 0.01f;
 }
 
-float EEComputerPlayer::FUN_0043118f()
+KEPT EEComputerPlayer::FUN_0043118f()
 {
-    float factor = 1.0f;
+    KEPT factor = 1.0f;
 
     if (mDifficulty == kDifficultyEasy)
         factor = mResearchFactorEasy * 0.01f;
@@ -1214,7 +1214,7 @@ void EEComputerPlayer::FUN_00431697()
     mUnknownd1c = 1;
     mUnknownd10 = 1;
     mUnknownd14 = 1;
-    mDropOffDistance = URound((float)sqrt(mDropOffDistance));
+    mDropOffDistance = URound((KEPT)sqrt(mDropOffDistance));
     mBuildsAndRepairs = true;
     mPaysOnePercent = true;
     mDefends = true;
@@ -2901,7 +2901,7 @@ S32 EEComputerPlayer::FUN_0055fd9b(U32 major, U32 minor)
     mAttackDelayMax = mAttackDelayMin > mAttackDelayMax ? mAttackDelayMin : mAttackDelayMax;
     // older ones have the square of it
     if (result == keseOK && mDropOffDistance > 25)
-        mDropOffDistance = URound((float)sqrt(mDropOffDistance));
+        mDropOffDistance = URound((KEPT)sqrt(mDropOffDistance));
     mUnknownf04 = true;
     if (EEUnitClass::DAT_009418a0[mFavoriteAir] == NULL) {
         FUN_00430367();
@@ -2966,7 +2966,7 @@ void EEComputerPlayer::FUN_0055a569(S32 technology)
 
 void EEComputerPlayer::FUN_0043dcf4(U32 time)
 {
-    float seconds = mUnknownc5c;
+    KEPT seconds = mUnknownc5c;
 
     mUnknownedc = URound(seconds * 1000.0f + time);
     mUnknownef6 = true;
@@ -2988,7 +2988,7 @@ void EEComputerPlayer::FUN_0043dd2f(U32 time)
         mUnknowned8 = minutes * 60000 + time;
     } else {
         minutes = GetRandom(mAttackFrequencyMin, mAttackFrequencyMax);
-        float factor = mUnknownbc4;
+        KEPT factor = mUnknownbc4;
 
         minutes += URound(epochs * factor);
         if (FUN_00431141())

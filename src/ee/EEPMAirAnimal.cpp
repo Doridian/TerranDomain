@@ -53,7 +53,7 @@ void EEPMAirAnimal::FUN_0054d7ae(EEComplexUnit *unit)
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
         } else {
-            float part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
+            KEPT part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
             model.SetScale((part + 0.5f) * unit->mUpgrade->GetField_e8());
         }
     }
@@ -97,7 +97,7 @@ void EEPMAirAnimal::FUN_0054d7ae(EEComplexUnit *unit)
 
 S32 EEPMAirAnimal::FUN_00548645(EEComplexUnit *unit, float distance, float angle)
 {
-    float carrierVelocity;
+    KEPT carrierVelocity;
     if (unit->mUnknown1d4 != NULL)
         carrierVelocity = unit->mUnknown1d4->GetVelocity();
     else

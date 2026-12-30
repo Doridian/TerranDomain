@@ -294,7 +294,7 @@ void EEUnitClassUpgrade::FUN_00627fed(EEGraphicObject *graphic)
 
 void EEUnitClassUpgrade::FUN_00628051(float speed)
 {
-    float factor = speed / mUnitClass->GetSpeed();
+    KEPT factor = speed / mUnitClass->GetSpeed();
 
     mSpeed = speed;
     mAcceleration = mUnitClass->GetAcceleration() * factor;
@@ -323,7 +323,7 @@ void EEUnitClassUpgrade::FUN_006280e9(EEButtonObject *button)
 
 void EEUnitClassUpgrade::FUN_0062814d(float range)
 {
-    float cosine = UMCos(0.7853982f);           // 45 degrees
+    KEPT cosine = UMCos(0.7853982f);           // 45 degrees
 
     mRange = range;
     EEUnitClass *projectile = mUnitClass->mField_dc;
@@ -331,7 +331,7 @@ void EEUnitClassUpgrade::FUN_0062814d(float range)
         if (projectile->mClassType == kClassBomb)
             mUnknownc0 = projectile->GetSpeed();
         else
-            mUnknownc0 = (float)sqrt(projectile->GetAcceleration() * range / (2.0f * (cosine * cosine)));
+            mUnknownc0 = (KEPT)sqrt(projectile->GetAcceleration() * range / (2.0f * (cosine * cosine)));
     } else
         mUnknownc0 = 0.0f;
 }

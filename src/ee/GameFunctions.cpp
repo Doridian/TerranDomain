@@ -131,7 +131,7 @@ void FUN_0053c193(const GE3DPoint &location, GE3DPoint &result, float &depth)
     else
         DAT_008d2768.NormalizeOrthographicCameraPoint(inCamera, onScreen, distance);
 
-    float scale = distance == 0.0f ? 1.0f : 1.0f / distance;
+    KEPT scale = distance == 0.0f ? 1.0f : 1.0f / distance;
 
     result.SetX(onScreen.GetX() * scale);
     result.SetY(onScreen.GetY() * scale);

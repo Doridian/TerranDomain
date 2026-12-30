@@ -26,7 +26,7 @@ class EEAIFOBestRegionToAttack {
 public:
     EEAIFOBestRegionToAttack(EECPAttackSubGroup *group, const U2DPoint<S32> &from);     // ee:0042dc67
     virtual ~EEAIFOBestRegionToAttack() {}
-    virtual float FUN_0042dd02(const EECPILocation &place) = 0;     // the more the better
+    virtual KEPT FUN_0042dd02(const EECPILocation &place) = 0;     // the more the better
 
     U2DPoint<S32> mFrom;                // 4
     EECPAttackSubGroup *mGroup;         // c
@@ -35,7 +35,7 @@ public:
 class EEAIFOBestInfluenceRegionToAttack : public EEAIFOBestRegionToAttack {
 public:
     EEAIFOBestInfluenceRegionToAttack(EECPAttackSubGroup *group, const U2DPoint<S32> &from);    // ee:0042dc90
-    virtual float FUN_0042dd02(const EECPILocation &place);
+    virtual KEPT FUN_0042dd02(const EECPILocation &place);
 };
 
 ASSERT_SIZE(EEAIFOBestInfluenceRegionToAttack, 0x10);
@@ -43,7 +43,7 @@ ASSERT_SIZE(EEAIFOBestInfluenceRegionToAttack, 0x10);
 class EEAIFOBestInfluenceRegionToAirStrike : public EEAIFOBestRegionToAttack {
 public:
     EEAIFOBestInfluenceRegionToAirStrike(EECPAttackSubGroup *group, const U2DPoint<S32> &from, float chance);   // ee:0042dcac
-    virtual float FUN_0042dd02(const EECPILocation &place);
+    virtual KEPT FUN_0042dd02(const EECPILocation &place);
 
     U32 mUnknown10[2];                  // 10   never set
     float mChance;                      // 18   (our name)

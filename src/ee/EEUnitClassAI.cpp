@@ -286,7 +286,7 @@ void EEUnitClass::FUN_0061ad41(EEComplexUnit *unit)
         FUN_00620207(unit);
         break;
     case kStateLookForHealee: {
-        float sight = unit->mUpgrade->mLineOfSight;
+        KEPT sight = unit->mUpgrade->mLineOfSight;
         EEUnitGoal *goal = unit->mCurrentGoal;
         healee = NULL;
         if (FUN_00620a68(unit, sight, healee)) {
@@ -506,7 +506,7 @@ S32 EEUnitClass::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
                     time = URound(time * DAT_00832064);
                 else if (unit->mClass->GetIsCitizen() && unit->mVelocity > 0.0f && goal != NULL && goal->mKind == kGoalBuildRepair)
                     time = URound(time * DAT_00832068);
-                if (unit->mCollisionResolutionCount > (float)time) {
+                if (unit->mCollisionResolutionCount > (KEPT)time) {
                     unit->mCollisionResolutionCount = 0.0f;
                     is = true;
                 }

@@ -47,18 +47,18 @@ public:
     EEUnit *GetUnknownd0() const { return mUnknownd0; }
     EEUnit *GetUnknownd4() const { return mUnknownd4; }
     bool GetUnknownfd() const { return mUnknownfd; }
-    float GetProgress() const { return mProgress; }
-    float GetZoom() const { return mZoom; }     // (our name)
+    KEPT GetProgress() const { return mProgress; }
+    KEPT GetZoom() const { return mZoom; }     // (our name)
     U32 GetMode() const { return mMode; }
-    float GetUnknownec() const { return mUnknownec; }
-    float GetUnknownf0() const { return mUnknownf0; }
+    KEPT GetUnknownec() const { return mUnknownec; }
+    KEPT GetUnknownf0() const { return mUnknownf0; }
 
     void FUN_0051cc0a();                        // stops it, and clears the way
     S32 FUN_0051cc26(const EECameraWaypoint &waypoint);     // one more, 5 while it's on its way
     void FUN_0051cc45(GETransformation &camera);            // keeps it above the ground
     void FUN_0051ce31();                        // how near and far is seen
     // how far along the line through a point of the screen something at a height is, up to a limit
-    static float FUN_0051d04a(const GE2DPoint &screen, float z, float farthest);
+    static KEPT FUN_0051d04a(const GE2DPoint &screen, float z, float farthest);
     void FUN_0051d1f4(const EECameraWaypoint &from, EECameraWaypoint &to);
     void FUN_0051d29c();                        // to the next waypoint
     void FUN_0051d2f2(GETransformation &camera, float progress);    // where it is after a part of the way
@@ -74,7 +74,7 @@ public:
     void FUN_0051d704(const GE3DLine &way, GE3DPoint &place);       // or where it leaves the map
     void FUN_0051d890(EEUnit *unit, GE3DPoint &place);              // a unit's middle
     void FUN_0051d95f(EEUnit *unit, GETransformation &orientation); // as a unit looks
-    static float FUN_0051da2d(float zoom, U32 mode);                // the pitch
+    static KEPT FUN_0051da2d(float zoom, U32 mode);                // the pitch
     void FUN_0051db3b();                        // starts on the way
     void FUN_0051db63(const GE3DPoint &angles); // turns around the place, by yaw and pitch
     void FUN_0051dcbe(const GE3DPoint &angles); // turns itself, the same way round

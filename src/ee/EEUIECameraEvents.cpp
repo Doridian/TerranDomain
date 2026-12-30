@@ -38,7 +38,7 @@ S32 EEUIERevolveCamera::ProcessEvent(UIForm *, UIEntity *)
     gISMouse->GetEntity(1, y);
 
     float yaw = -x->GetValue() * kRadiansPerCount;
-    float pitch = -y->GetValue() * kRadiansPerCount;
+    KEPT pitch = -y->GetValue() * kRadiansPerCount;
 
     if (CanTurn())
         EEWorld::DAT_00918300.mCamera.FUN_0051db63(GE3DPoint(yaw, pitch, 0.0f));
@@ -55,7 +55,7 @@ S32 EEUIERotateCamera::ProcessEvent(UIForm *, UIEntity *)
     gISMouse->GetEntity(1, y);
 
     float yaw = x->GetValue() * kRadiansPerCount;
-    float pitch = y->GetValue() * kRadiansPerCount;
+    KEPT pitch = y->GetValue() * kRadiansPerCount;
 
     if (EEWorld::DAT_00918300.mCamera.mZoom == 0.0f) {
         yaw = -yaw;

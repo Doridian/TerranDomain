@@ -18,7 +18,7 @@ void EEUCLandTransport::FUN_00608e30(std::vector<EEUnit *> *units, EEUnit *conta
 
     // they meet where both get to at the same time
     from.FUN_004ea51e(to, 1.0f, tiles);
-    float speed = container->GetClass()->GetSpeed();
+    KEPT speed = container->GetClass()->GetSpeed();
     float share = tiles.size() * speed / (nearest->GetClass()->GetSpeed() + speed);
     U32 index = UMFloorUnsigned(share);
     *containerAt = tiles[index];

@@ -76,7 +76,7 @@ bool EEUCNavalBuilding::FUN_00606b3a(EEComplexUnit *unit)
 
     unit->FUN_00616b0c(location);
     shown->GetLocation().Apply(model->GetInternalTransform(shown->GetFrame()), place);
-    float scale = shown->GetScale();
+    KEPT scale = shown->GetScale();
     place.Scale(scale, scale, scale);
     place.SetPosition(location);
     box = model->GetBoundingBox(unit->mModel.GetFrame());

@@ -128,8 +128,8 @@ S32 EEButtonObject::FUN_004cfe6b()
         mTexture->SetStageMagFilterMode(kFilterPoint, kAllStages);
         mTexture->SetStageMipFilterMode(kFilterPoint, kAllStages);
         mTexture->SetStageMipMapBias(0.0f, kAllStages);
-        mLeft = (float)(mField_d4 * 41) / (float)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
-        mTop = (float)(mField_d0 * 41) / (float)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
+        mLeft = (KEPT)(mField_d4 * 41) / (KEPT)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
+        mTop = (KEPT)(mField_d0 * 41) / (KEPT)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
     } else {
         result = kErrorNotFound;
     }
@@ -142,8 +142,8 @@ void EEButtonObject::FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle
     GETextureCoordinate rightTop;
     GETextureCoordinate leftBottom;
     GETextureCoordinate rightBottom;
-    float width = (float)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
-    float height = (float)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
+    float width = (KEPT)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
+    KEPT height = (KEPT)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
     float right;
     float bottom;
 
@@ -153,10 +153,10 @@ void EEButtonObject::FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle
             right = 40.0f / width;
             bottom = 40.0f / height;
         } else {
-            right = (float)(mTexture->GetWidth() - 1) / (float)mTexture->GetWidth();
-            bottom = (float)(mTexture->GetHeight() - 1) / (float)mTexture->GetHeight();
+            right = (KEPT)(mTexture->GetWidth() - 1) / (KEPT)mTexture->GetWidth();
+            bottom = (KEPT)(mTexture->GetHeight() - 1) / (KEPT)mTexture->GetHeight();
         }
-        float half = 1.0f / (float)mTexture->GetWidth();
+        KEPT half = 1.0f / (KEPT)mTexture->GetWidth();
 
         leftTop.SetU(half + mLeft);
         leftTop.SetV(half + mTop);
@@ -167,8 +167,8 @@ void EEButtonObject::FUN_004cff8b(GEBitmap *bitmap, const GERectangle *rectangle
         leftBottom.SetU(leftTop.GetU());
         leftBottom.SetV(rightBottom.GetV());
         bitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
-        bitmap->SetXYScale((rectangle->GetWidth() + 1.0f) / (float)mTexture->GetWidth(),
-                           (rectangle->GetHeight() + 1.0f) / (float)mTexture->GetHeight());
+        bitmap->SetXYScale((rectangle->GetWidth() + 1.0f) / (KEPT)mTexture->GetWidth(),
+                           (rectangle->GetHeight() + 1.0f) / (KEPT)mTexture->GetHeight());
     }
 }
 
@@ -178,18 +178,18 @@ void EEButtonObject::FUN_004d016b(GEBitmap *bitmap, const GERectangle *rectangle
     GETextureCoordinate rightTop;
     GETextureCoordinate leftBottom;
     GETextureCoordinate rightBottom;
-    float width = (float)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
-    float height = (float)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
+    float width = (KEPT)(mTexture->GetWidth() << mTexture->GetNumMipLevelsToDrop());
+    KEPT height = (KEPT)(mTexture->GetHeight() << mTexture->GetNumMipLevelsToDrop());
     float right;
-    float bottom;
+    KEPT bottom;
 
     bitmap->SetTexture(mTexture, screen);
     if (width >= 256.0f) {
         right = 40.0f / width;
         bottom = 40.0f / height;
     } else {
-        right = (float)(mTexture->GetWidth() - 1) / (float)mTexture->GetWidth();
-        bottom = (float)(mTexture->GetHeight() - 1) / (float)mTexture->GetHeight();
+        right = (KEPT)(mTexture->GetWidth() - 1) / (KEPT)mTexture->GetWidth();
+        bottom = (KEPT)(mTexture->GetHeight() - 1) / (KEPT)mTexture->GetHeight();
     }
     leftTop.SetU(mLeft);
     leftTop.SetV(mTop);
@@ -200,8 +200,8 @@ void EEButtonObject::FUN_004d016b(GEBitmap *bitmap, const GERectangle *rectangle
     leftBottom.SetU(leftTop.GetU());
     leftBottom.SetV(rightBottom.GetV());
     bitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
-    bitmap->SetXYScale((rectangle->GetWidth() + 1.0f) / (float)mTexture->GetWidth(),
-                       (rectangle->GetHeight() + 1.0f) / (float)mTexture->GetHeight());
+    bitmap->SetXYScale((rectangle->GetWidth() + 1.0f) / (KEPT)mTexture->GetWidth(),
+                       (rectangle->GetHeight() + 1.0f) / (KEPT)mTexture->GetHeight());
 }
 
 S32 EEButtonObject::FUN_004d031c()

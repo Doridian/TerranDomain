@@ -129,7 +129,7 @@ void EEE3DTracerBeam::FUN_004f295f()
     direction.Normalize();
 
     float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-    float pitch = UMArcCos(-direction.GetZ()) - kPi / 2.0f;
+    KEPT pitch = UMArcCos(-direction.GetZ()) - kPi / 2.0f;
 
     GETransformation transformation(false);
 

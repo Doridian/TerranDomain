@@ -269,8 +269,8 @@ void EEPPatrolGroup::FUN_00552c98(std::vector<U2DPoint<S32> > tiles, U32 player)
         if (it == mPoints.end())
 {
                 GE2DPoint point;
-                point.SetX((float)tile.GetX());
-                point.SetY((float)tile.GetY());
+                point.SetX((KEPT)tile.GetX());
+                point.SetY((KEPT)tile.GetY());
                 FUN_00552616(point, player);
             }
     }

@@ -83,7 +83,7 @@ bool FUN_0062a829(EEUnit *, EEComplexUnit *unit)
     return true;
 }
 
-float FUN_006309d0(EEComplexUnit *unit, EEComplexUnit *other)
+KEPT FUN_006309d0(EEComplexUnit *unit, EEComplexUnit *other)
 {
     GE3DPoint place = unit->GetLocation().GetPosition();
     GE3DPoint othersPlace = other->GetLocation().GetPosition();
@@ -97,7 +97,7 @@ void FUN_00630de5(bool isPastWalls, S32 x, S32 y, S32 size, std::vector<U2DPoint
 }
 
 // Its radius to the front and back, and down to a tenth of that at its sides
-float FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other)
+KEPT FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other)
 {
     GEVector north(0.0f, 1.0f, 0.0f);
     GEVector front(0.0f, 0.0f, 0.0f);
@@ -108,8 +108,8 @@ float FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other)
 
     unit->GetLocation().Apply(north, front);
     float yaw = UMArcTan2(-front.GetX(), front.GetY());
-    float way = UMArcTan2(otherX - x, -(otherY - y));
-    float angle = UMAbs(yaw - way);
+    KEPT way = UMArcTan2(otherX - x, -(otherY - y));
+    KEPT angle = UMAbs(yaw - way);
     if (angle > PI)
         angle = 2.0f * PI - angle;
     if (angle > PI / 2.0f) {
@@ -117,10 +117,10 @@ float FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other)
         other -= angle;
         angle = other;
     }
-    float share = 1.0f - angle * (2.0f / PI);
+    KEPT share = 1.0f - angle * (2.0f / PI);
     if (share <= kLeastReach)
         share = kLeastReach;
-    float reach = unit->mClass->mInnerCollisionSphere;
+    KEPT reach = unit->mClass->mInnerCollisionSphere;
     reach *= share;
     return reach;
 }
@@ -165,10 +165,10 @@ S32 FUN_0063617e(const GERectangle &area, std::vector<EEComplexUnit *> &units)
     return FUN_00635861(tiles, units);
 }
 
-float FUN_0062d563(const U2DPoint<S32> &from, const U2DPoint<S32> &to)
+KEPT FUN_0062d563(const U2DPoint<S32> &from, const U2DPoint<S32> &to)
 {
-    float y = (float)to.GetY() - (float)from.GetY();
-    float x = -((float)to.GetX() - (float)from.GetX());
+    KEPT y = (KEPT)to.GetY() - (KEPT)from.GetY();
+    KEPT x = -((KEPT)to.GetX() - (KEPT)from.GetX());
 
     return UMArcTan2(x, y);
 }
@@ -180,8 +180,8 @@ void FUN_0062c8a6(std::vector<EEComplexUnit *> &units, GERectangle &bounds, S32 
     if (units.size() > 0) {
         EEComplexUnit *first = units[0];
 
-        tile.SetX((float)first->mTileX);
-        tile.SetY((float)first->mTileY);
+        tile.SetX((KEPT)first->mTileX);
+        tile.SetY((KEPT)first->mTileY);
         bounds.SetLeft(tile.GetX());
         bounds.SetRight(tile.GetX());
         bounds.SetBottom(tile.GetY());
@@ -200,8 +200,8 @@ void FUN_0062c8a6(std::vector<EEComplexUnit *> &units, GERectangle &bounds, S32 
                 break;
             }
             if (isOne) {
-                tile.SetX((float)unit->mTileX);
-                tile.SetY((float)unit->mTileY);
+                tile.SetX((KEPT)unit->mTileX);
+                tile.SetY((KEPT)unit->mTileY);
                 bounds.Extend(tile);
             }
         }
@@ -224,7 +224,7 @@ void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, floa
     if (tile != NULL && tile->FUN_0044e46e(EEWorld::DAT_00918300.GetOwnPlayer())) {
         FUN_0053c193(location, onScreen, depth);
 
-        float x = depth < 0.0f ? -onScreen.GetX() : onScreen.GetX();
+        KEPT x = depth < 0.0f ? -onScreen.GetX() : onScreen.GetX();
 
         if (x < -kMiddle)
             side = -((-x - kMiddle) * kPanSlope);
@@ -234,8 +234,8 @@ void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, floa
         camera.SetY(EEWorld::DAT_00918300.mUnknown1c.GetY());
         camera.SetZ(EEWorld::DAT_00918300.mUnknown1c.GetZ());
         if (camera.DistanceToSquared(location) > 25.0f) {
-            float screenX = onScreen.GetX();
-            float y = onScreen.GetY();
+            KEPT screenX = onScreen.GetX();
+            KEPT y = onScreen.GetY();
             if (screenX < -1.0f)
                 loud = 1.0f - (-screenX - 1.0f) * kOutsideSlope;
             else if (screenX > 1.0f)
@@ -248,7 +248,7 @@ void FUN_0062ecd1(float volume, const GE3DPoint &location, float *loudness, floa
                 loud = loudAbove;
         }
         if (depth < 0.0f) {
-            float behind = -depth;
+            KEPT behind = -depth;
 
             loudAbove = behind > kHeardBehind ? 0.0f : 1.0f - behind * kBehindSlope;
         } else if (depth >= 27.0f) {

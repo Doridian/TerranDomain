@@ -16,7 +16,7 @@ public:
     virtual ~EEWheel();
 
     GEModel *GetModel() const { return mModel; }    // (our name)
-    float GetAngle() const { return mAngle; }
+    KEPT GetAngle() const { return mAngle; }
     void SetAngle(float angle) { mAngle = angle; }
     static bool FUN_0062890f(GEModel *model);       // whether a part of a model is a wheel, by its name
     void FUN_00628935(EEComplexUnit *unit);         // turns it as far as the unit has gone

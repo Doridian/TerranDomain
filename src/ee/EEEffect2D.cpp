@@ -111,7 +111,7 @@ void EEEffect2D::FUN_004f9dfe(GE3DPoint &location, float &radius, float above)
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
     GE3DPoint middle = FUN_004f8464();
     float farthest = 0.0f;
-    float size = 1.0f;
+    KEPT size = 1.0f;
     EEUnitClassUpgrade *upgrade = mUnit->GetUpgrade();
 
     if (mUnit != NULL) {
@@ -129,7 +129,7 @@ void EEEffect2D::FUN_004f9dfe(GE3DPoint &location, float &radius, float above)
         }
         if (points != NULL && points->GetCount() != 0) {
             GETransformation transformation(false);
-            float scale;
+            KEPT scale;
             U32 frame;
 
             if (unit != NULL) {
@@ -152,12 +152,12 @@ void EEEffect2D::FUN_004f9dfe(GE3DPoint &location, float &radius, float above)
                 points->GetPoint(i)->FUN_004d4ec4(frame, transformation, there);
                 mPictures.push_back(Picture_004fa864(there, graphic, i));
 
-                float distance = middle.DistanceToSquared(there);
+                KEPT distance = middle.DistanceToSquared(there);
 
                 if (distance > farthest)
                     farthest = distance;
             }
-            size = (float)sqrt(farthest) + mEffect->GetField_7c();
+            size = (KEPT)sqrt(farthest) + mEffect->GetField_7c();
         } else {
             EEGraphicObject *graphic = FUN_004f8ca7();
 

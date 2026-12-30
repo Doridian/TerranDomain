@@ -64,7 +64,7 @@ void EESEACreateBlankMap::FUN_0040164c()
     EEWorld &world = EEWorld::DAT_00918300;
     DAT_00917bc8.FUN_00427d42(world.GetMap());
     world.FUN_0052f26a(map);
-    float middle = map->GetSize() * 0.5f;
+    KEPT middle = map->GetSize() * 0.5f;
     EEWorld::DAT_00918300.mCamera.FUN_0051ec85(GE3DPoint(middle, middle, 0.0f), true, true);
     DAT_009428a8->FUN_00514536(EEWorld::DAT_00918300.GetMap());
     EEUIMiniMap::FUN_0065ec44(DAT_009428a8);
@@ -141,11 +141,11 @@ void EESEACreateBlankMap::FUN_005957f7()
         U32 y;
         U32 size;
 
-        heightScale = (float)greatestHeight == 0.0f ? 0.0f : UMAbs(height / (float)greatestHeight);
-        depthScale = (float)greatestDepth == 0.0f ? 0.0f : UMAbs(depth / (float)greatestDepth);
+        heightScale = (KEPT)greatestHeight == 0.0f ? 0.0f : UMAbs(height / (KEPT)greatestHeight);
+        depthScale = (KEPT)greatestDepth == 0.0f ? 0.0f : UMAbs(depth / (KEPT)greatestDepth);
         toElevations.Rotate(-0.7853982f, 0.0f, 0.0f);
         toElevations.Scale(1.0f, -((rows - 1.0f) / (mHeight * SQRT_2)), 1.0f);
-        from.SetXY(0.0f, (float)mHeight);
+        from.SetXY(0.0f, (KEPT)mHeight);
         toElevations.Apply(from, corner);
         toElevations.Translate(-corner.GetX(), -corner.GetY(), 0.0f);
         toElevations.Scale((columns - 1.0f) / (mWidth * SQRT_2), 1.0f, 1.0f);
@@ -153,7 +153,7 @@ void EESEACreateBlankMap::FUN_005957f7()
         for (x = 0; x < size; x++) {
             for (y = 0; y < size; y++) {
                 if (theMap->GetTerrainMesh().GetIsValidPoint(x, y)) {
-                    from.SetXY((float)x, (float)y);
+                    from.SetXY((KEPT)x, (KEPT)y);
                     toElevations.Apply(from, at);
                     U32 column = URound(at.GetX()) > 0 ? URound(at.GetX()) : 0;
                     column = column < columns - 1 ? column : columns - 1;
@@ -162,12 +162,12 @@ void EESEACreateBlankMap::FUN_005957f7()
                     float z = elevations[row * columns + column];
                     if (z < 0.0f) {
                         z = z * depthScale;
-                        if (z < (float)-depth)
-                            z = (float)-depth;
+                        if (z < (KEPT)-depth)
+                            z = (KEPT)-depth;
                     } else {
                         z = z * heightScale;
-                        if (z > (float)height)
-                            z = (float)height;
+                        if (z > (KEPT)height)
+                            z = (KEPT)height;
                     }
                     if (z < 0.0f && z > -0.1f)
                         z = 0.0f;
@@ -180,7 +180,7 @@ void EESEACreateBlankMap::FUN_005957f7()
                 if (theMap->GetTerrainMesh().GetIsValidPoint(x, y)) {
                     theMap->GetTerrainMesh().ComputeVertexNormal(x, y);
                     if (theMap->GetTerrainMesh().GetIsValidTile(x, y)) {
-                        float lowest = theMap->GetTerrainMesh().GetZ(x, y) < theMap->GetTerrainMesh().GetZ(x + 1, y) ? theMap->GetTerrainMesh().GetZ(x, y) : theMap->GetTerrainMesh().GetZ(x + 1, y);
+                        KEPT lowest = theMap->GetTerrainMesh().GetZ(x, y) < theMap->GetTerrainMesh().GetZ(x + 1, y) ? theMap->GetTerrainMesh().GetZ(x, y) : theMap->GetTerrainMesh().GetZ(x + 1, y);
                         lowest = lowest < theMap->GetTerrainMesh().GetZ(x, y + 1) ? lowest : theMap->GetTerrainMesh().GetZ(x, y + 1);
                         lowest = lowest < theMap->GetTerrainMesh().GetZ(x + 1, y + 1) ? lowest : theMap->GetTerrainMesh().GetZ(x + 1, y + 1);
                         theMap->GetTerrainMesh().SetIsWater(x, y, lowest < 0.0f);
@@ -201,7 +201,7 @@ void EESEACreateBlankMap::FUN_005957f7()
                 if (z < 0.0f) {
                     if (theMap->GetTerrainMesh().GetIsValidTile(x, y))
                         theMap->FUN_00512d13(x, y, kTerrainShallows);
-                    float highest = 0.0f;
+                    KEPT highest = 0.0f;
 #define CONSIDER(x, y) \
     if (theMap->GetTerrainMesh().GetIsValidPoint(x, y) && highest <= theMap->GetTerrainMesh().GetZ(x, y)) \
         highest = theMap->GetTerrainMesh().GetZ(x, y)

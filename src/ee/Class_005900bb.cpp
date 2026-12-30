@@ -69,10 +69,10 @@ Class_005900bb::~Class_005900bb()
     delete mLabel;
 }
 
-void Class_005900bb::FUN_0059051e(float x, float y, bool isBetween)
+void Class_005900bb::FUN_0059051e(PASSED x, PASSED y, bool isBetween)
 {
     if (!isBetween) {
-        float size = mSize;
+        KEPT size = mSize;
         mArea.SetLeft((S32)(x - size));
         mArea.SetTop((S32)(y - size));
         mArea.SetRight((S32)(size + x));
@@ -81,7 +81,7 @@ void Class_005900bb::FUN_0059051e(float x, float y, bool isBetween)
     } else {
         x += 0.5f;
         y += 0.5f;
-        float size = mSize;
+        KEPT size = mSize;
         mArea.SetLeft((S32)(x - size - 1.0f));
         mArea.SetTop((S32)(y - size - 1.0f));
         mArea.SetRight((S32)(size + x));

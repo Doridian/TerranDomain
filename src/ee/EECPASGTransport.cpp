@@ -119,7 +119,7 @@ void EECPASGAirTransport::FUN_0045a1b0()
     EECPAttackSubGroup::FUN_0045a1b0();
 }
 
-float EECPASGAirTransport::FUN_0045abc1(EECPAttackSubGroup *other)
+KEPT EECPASGAirTransport::FUN_0045abc1(EECPAttackSubGroup *other)
 {
     float share = 0.0f;
     S32 count = 0;
@@ -135,7 +135,7 @@ float EECPASGAirTransport::FUN_0045abc1(EECPAttackSubGroup *other)
             }
         }
         if (count > 0) {
-            share = (float)count / mUnits.size();
+            share = (KEPT)count / mUnits.size();
             if (passengers > 0 && kFullShare > share)
                 share = kFullShare;
         }
@@ -244,8 +244,8 @@ void EECPASGAirTransport::FUN_00445a0f(EECPILocation &place)
         area.FUN_0041da0d(7, true);
         for (i = others.size() - 1; i >= 0; i--) {
             EEComplexUnit *unit = others[i];
-            EEUGLocation *goal = new EEUGLocation((float)gPhysicsThread->FUN_005531c2(area.GetLeft(), area.GetRight()),
-                                                  (float)gPhysicsThread->FUN_005531c2(area.GetTop(), area.GetBottom()), 0.0f, true,
+            EEUGLocation *goal = new EEUGLocation((KEPT)gPhysicsThread->FUN_005531c2(area.GetLeft(), area.GetRight()),
+                                                  (KEPT)gPhysicsThread->FUN_005531c2(area.GetTop(), area.GetBottom()), 0.0f, true,
                                                   true, false, 0.0f, false, 0);
 
             if (!FUN_0045cbea(unit, goal, false, kStatePrepareToMove))
@@ -494,7 +494,7 @@ void EECPASGSeaTransport::FUN_0045a1b0()
     EECPAttackSubGroup::FUN_0045a1b0();
 }
 
-float EECPASGSeaTransport::FUN_0045abc1(EECPAttackSubGroup *other)
+KEPT EECPASGSeaTransport::FUN_0045abc1(EECPAttackSubGroup *other)
 {
     float share = 0.0f;
     S32 count = 0;
@@ -510,7 +510,7 @@ float EECPASGSeaTransport::FUN_0045abc1(EECPAttackSubGroup *other)
             }
         }
         if (count > 0) {
-            share = (float)count / mUnits.size();
+            share = (KEPT)count / mUnits.size();
             if (passengers > 0 && kFullShare > share)
                 share = kFullShare;
         }
@@ -619,8 +619,8 @@ void EECPASGSeaTransport::FUN_00445a0f(EECPILocation &place)
         area.FUN_0041da0d(7, true);
         for (i = others.size() - 1; i >= 0; i--) {
             EEComplexUnit *unit = others[i];
-            EEUGLocation *goal = new EEUGLocation((float)gPhysicsThread->FUN_005531c2(area.GetLeft(), area.GetRight()),
-                                                  (float)gPhysicsThread->FUN_005531c2(area.GetTop(), area.GetBottom()), 0.0f, true,
+            EEUGLocation *goal = new EEUGLocation((KEPT)gPhysicsThread->FUN_005531c2(area.GetLeft(), area.GetRight()),
+                                                  (KEPT)gPhysicsThread->FUN_005531c2(area.GetTop(), area.GetBottom()), 0.0f, true,
                                                   true, false, 0.0f, false, 0);
 
             if (!FUN_0045cbea(unit, goal, false, kStatePrepareToMove))
@@ -825,16 +825,16 @@ void EECPASGSeaTransport::FUN_0045d347()
         mUnknowncc = mTask.mLocation;
     if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(mUnknowncc.mTile) == NULL)
         mUnknowncc.mTile = mUnknowne4.mTile;
-    point.SetX((float)mUnknowncc.mTile.GetX());
-    point.SetY((float)mUnknowncc.mTile.GetY());
+    point.SetX((KEPT)mUnknowncc.mTile.GetX());
+    point.SetY((KEPT)mUnknowncc.mTile.GetY());
     if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(mUnknowncc.mTile.GetX(), mUnknowncc.mTile.GetY()) == NULL) {
         S32 x;
         S32 y;
 
         EEWorld::DAT_00918300.GetMap()->FUN_005185ca(point, x, y);
         if (EEWorld::DAT_00918300.GetMap()->GetTile(x, y) != NULL) {
-            point.SetX((float)x);
-            point.SetY((float)y);
+            point.SetX((KEPT)x);
+            point.SetY((KEPT)y);
         }
     }
     place.mTile.SetX((S32)point.GetX());
@@ -850,8 +850,8 @@ void EECPASGSeaTransport::FUN_0045d55b(EECPAttackSubGroupUnit *unit, const EECPI
     if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) == NULL)
         there.FUN_0047c879();
     if (unit != NULL && EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) != NULL) {
-        point.SetX((float)there.mTile.GetX());
-        point.SetY((float)there.mTile.GetY());
+        point.SetX((KEPT)there.mTile.GetX());
+        point.SetY((KEPT)there.mTile.GetY());
 
         EEUGLocation *goal = new EEUGLocation(point, true, isForced, false, 0.0f, false, 0);
 

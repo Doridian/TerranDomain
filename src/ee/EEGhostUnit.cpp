@@ -73,10 +73,10 @@ void EEGhostUnit::FUN_005f3e48()
     GE3DPoint location(mLocation);
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     U32 unitClass = mClass->GetIndex();
-    float half = FUN_005f4c8b();
+    KEPT half = FUN_005f4c8b();
     S32 shores = 0;
     bool canBeThere = true;
-    float x = mTileX;
+    KEPT x = mTileX;
     S32 left = x - half;
     float y = mTileY;
     S32 bottom = y - half;
@@ -113,8 +113,8 @@ void EEGhostUnit::FUN_005f3e48()
 void EEGhostUnit::FUN_005f4064()
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
-    float half = FUN_005f4c8b();
-    float x = mTileX;
+    KEPT half = FUN_005f4c8b();
+    KEPT x = mTileX;
     S32 left = x - half;
     float y = mTileY;
     S32 bottom = y - half;
@@ -334,7 +334,7 @@ void FUN_005f4a1c(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &models, 
         else
             ghost->FUN_005f4189();
         GE2DPoint middle(x + 0.5f, y + 0.5f);
-        float z;
+        KEPT z;
         if (tile == NULL
             || (z = EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(middle.GetX(), middle.GetY())) < 0.0f)
             z = 0.0f;
@@ -354,7 +354,7 @@ void EEGhostUnit::GetChecksum(ESChecksum &checksum) const
     checksum.AddChecksum(text, 1);
 }
 
-float EEGhostUnit::FUN_005f4c8b() const
+KEPT EEGhostUnit::FUN_005f4c8b() const
 {
     S32 size = mClass->mField_194;
     float result;
@@ -447,7 +447,7 @@ void FUN_005f4dda(const GE2DPoint &mouse)
                     break;
                 }
             } else if (ghost->mClass->GetIndex() == kUnitAirportRunway) {
-                float distance = ghost->mClass->mField_194 * i;
+                KEPT distance = ghost->mClass->mField_194 * i;
                 switch (direction) {
                 case 0:
                     ghost->mTileY = y + (S32)distance;
@@ -562,7 +562,7 @@ void FUN_005f5224(const GE2DPoint &mouse, S32 &direction)
 
             {
                 GE2DPoint at;
-                float z;
+                KEPT z;
                 S32 left;
                 S32 bottom;
 
@@ -598,7 +598,7 @@ void FUN_005f5224(const GE2DPoint &mouse, S32 &direction)
             }
             {
                 GE2DPoint at;
-                float z;
+                KEPT z;
                 S32 left;
                 S32 bottom;
 
@@ -635,7 +635,7 @@ void FUN_005f5224(const GE2DPoint &mouse, S32 &direction)
             }
             {
                 GE2DPoint at;
-                float z;
+                KEPT z;
                 S32 left;
                 S32 bottom;
 
@@ -680,7 +680,7 @@ EEGraphicObject *EEGhostUnit::FUN_00506208() const
     return mPlayer->mUpgrades[mClass->GetIndex()]->mGraphic;
 }
 
-float EEGhostUnit::FUN_00506227() const
+KEPT EEGhostUnit::FUN_00506227() const
 {
     return mPlayer->mUpgrades[mClass->GetIndex()]->mField_e8;
 }

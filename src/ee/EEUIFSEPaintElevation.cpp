@@ -33,7 +33,7 @@ const U32 kKeySpace = 0x39;                     // DirectInput's DIK_SPACE
 #define MOUNTAIN_LEVELS_PER_HEIGHT 1.2247449159622192f
 
 // (our name)
-static inline float GetHeightAt(U32 x, U32 y)
+static inline KEPT GetHeightAt(U32 x, U32 y)
 {
     return EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y)->GetHeight();
 }
@@ -80,7 +80,7 @@ EESEAPaint *EEUIFSEPaintElevation::FUN_0059428d()
             level = slider->GetMaxRange() - slider->GetCurrentRangeValue() - kElevationLowest;
         } else {
             UISlider *slider = (UISlider *)form->GetControlById(kElevationMountainSlider);
-            level = (S32)((float)(slider->GetMaxRange() - slider->GetCurrentRangeValue()) - 6.0f);
+            level = (S32)((KEPT)(slider->GetMaxRange() - slider->GetCurrentRangeValue()) - 6.0f);
         }
     }
     EESEAPaint *action = new EESEAPaintElevation(level);
@@ -112,15 +112,15 @@ S32 EEUIFSEPaintElevation::MouseMove(const GE2DPoint &location)
         line.GetPointAt(height, point);
         height = mDrawnLevel * LEVEL_HEIGHT + point.GetZ() - mPlane.GetPoint().GetZ();
         if (((UIRadioButton *)gUIManager->GetScenarioEditor()->GetControlById(kElevationLevels))->GetIsChecked() == true) {
-            level = (S32)(float)UMFloor(height * LEVELS_PER_HEIGHT + 0.00001f);
+            level = (S32)(KEPT)UMFloor(height * LEVELS_PER_HEIGHT + 0.00001f);
             levels = level;
-            old = (S32)(float)UMFloor(EEWorld::DAT_00918300.GetMap()->GetTile(mDrawnTileX, mDrawnTileY)->GetHeight()
+            old = (S32)(KEPT)UMFloor(EEWorld::DAT_00918300.GetMap()->GetTile(mDrawnTileX, mDrawnTileY)->GetHeight()
                 * HALF_LEVELS_PER_HEIGHT + 0.00001f);
         } else if (((UIRadioButton *)gUIManager->GetScenarioEditor()->GetControlById(kElevationMountains))->GetIsChecked()
             == true) {
-            level = (S32)(float)UMFloor(height * MOUNTAIN_LEVELS_PER_HEIGHT + 0.00001f);
+            level = (S32)(KEPT)UMFloor(height * MOUNTAIN_LEVELS_PER_HEIGHT + 0.00001f);
             levels = level * 4;
-            old = (S32)(float)UMFloor(EEWorld::DAT_00918300.GetMap()->GetTile(mDrawnTileX, mDrawnTileY)->GetHeight()
+            old = (S32)(KEPT)UMFloor(EEWorld::DAT_00918300.GetMap()->GetTile(mDrawnTileX, mDrawnTileY)->GetHeight()
                 * HALF_LEVELS_PER_HEIGHT + 0.00001f);
         } else {
             old = 0;
@@ -163,7 +163,7 @@ S32 EEUIFSEPaintElevation::MouseRButtonDown()
 
 S32 EEUIFSEPaintElevation::MouseRButtonUp()
 {
-    GERectangle screen(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle screen(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
 
     if (GetHasMouseCapture() && !GetLeftMouseButtonDown()) {
         ReleaseCapturedMouse();

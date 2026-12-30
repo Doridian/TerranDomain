@@ -241,7 +241,7 @@ S32 FUN_00639d7d(const GE2DPoint &place, const U2DPoint<S32> &tile, const U2DRec
 
                         if (tileX >= area.GetLeft() && tileX <= area.GetRight() && tileY >= area.GetTop()
                             && tileY <= area.GetBottom() && search.FUN_00639993(unit)) {
-                            float distance = place.DistanceToSquared(unit->mModel.GetLocation().GetPosition().Get2DPoint());
+                            KEPT distance = place.DistanceToSquared(unit->mModel.GetLocation().GetPosition().Get2DPoint());
                             close.insert(std::pair<const float, EEComplexUnit *>(distance, unit));
                         }
                     }

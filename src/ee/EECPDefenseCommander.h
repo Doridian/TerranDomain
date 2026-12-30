@@ -138,7 +138,7 @@ public:
     // adds the units that can leave its groups
     void FUN_00475938(const EECPUSGatherUnitsFromDefendingGroups &screener, std::vector<EEComplexUnit *> &units);
     // how threatened a town is, from 0 to 1, and by whom most
-    float FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPoint<S32>, EECPThreat> &threats, bool withThreats);
+    KEPT FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPoint<S32>, EECPThreat> &threats, bool withThreats);
     S32 FUN_00475fe1();                             // how many soldiers it lacks
     // a player's town that's threatened most and has nobody yet; its number, 0 for none
     S32 FUN_004761b8(EEPlayer *player, EECPMilitaryAidPackage &package, U16 area);
@@ -156,7 +156,7 @@ public:
     void FUN_006048ab(std::vector<EEReplacedUnit> &units);
     void FUN_006048ab(EEComplexUnit *wonder);
 
-    float FUN_0047a686(EETown *town, U32 &enemy);   // the same without the places
+    KEPT FUN_0047a686(EETown *town, U32 &enemy);   // the same without the places
     EECPMilitaryAidPackage *FUN_0047a65c(S32 number)        // a town's, or NULL
     {
         std::map<S32, EECPMilitaryAidPackage *>::iterator at = mGroups.find(number);

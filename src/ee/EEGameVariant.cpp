@@ -79,7 +79,7 @@ void EEGameVariant::DeleteAll()
     DAT_008cf528.clear();
 }
 
-float EEGameVariant::FUN_0040f834(S32 unitClass) const
+KEPT EEGameVariant::FUN_0040f834(S32 unitClass) const
 {
     float share = 0.0f;
 

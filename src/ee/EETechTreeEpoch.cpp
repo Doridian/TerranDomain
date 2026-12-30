@@ -133,10 +133,10 @@ S32 EETechTreeEpoch::FUN_005be8b4(S32 cost, U32 object, float factor)
     if (epochs > 1)
         result = EETechTreeNode::FUN_005be8b4(cost, object, EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_c0() * factor);
     else if (epochs > 0)
-        result = EETechTreeNode::FUN_005be8b4(cost, object, (float)(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_c0() * factor)
+        result = EETechTreeNode::FUN_005be8b4(cost, object, (KEPT)(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_c0() * factor)
                                                               * EEWorld::DAT_00918300.FUN_005be772()->GetField_d4());
     else
-        result = EETechTreeNode::FUN_005be8b4(cost, object, (float)(EEWorld::DAT_00918300.FUN_005be772()->GetField_c0() * factor)
+        result = EETechTreeNode::FUN_005be8b4(cost, object, (KEPT)(EEWorld::DAT_00918300.FUN_005be772()->GetField_c0() * factor)
                                                               * EEWorld::DAT_00918300.FUN_005be772()->GetField_d0());
     return result;
 }

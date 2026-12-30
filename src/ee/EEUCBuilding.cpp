@@ -149,8 +149,8 @@ S32 EEUCBuilding::FUN_00600e64(S32 x, S32 y)
 {
     S32 result = 2;
     GEVector direction(0.0f, 0.0f, 0.0f);
-    float fromX = (float)x;
-    float fromY = (float)y;
+    KEPT fromX = (KEPT)x;
+    float fromY = (KEPT)y;
     S32 size = EEWorld::DAT_00918300.GetMap()->mSize;
     S32 middle = size / 2;
     float half = size * 0.5f;
@@ -224,28 +224,28 @@ void EEUCBuilding::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles
         S32 y = first->mTileY;
         switch (FUN_00600e64(x, y)) {
         case 0:
-            left = (float)x;
-            right = (float)(x + size);
-            top = (float)y;
-            bottom = (float)(y + size * 4);
+            left = (KEPT)x;
+            right = (KEPT)(x + size);
+            top = (KEPT)y;
+            bottom = (KEPT)(y + size * 4);
             break;
         case 1:
-            left = (float)x;
-            right = (float)(x + size);
-            top = (float)(y - size * 3);
-            bottom = (float)(y + size);
+            left = (KEPT)x;
+            right = (KEPT)(x + size);
+            top = (KEPT)(y - size * 3);
+            bottom = (KEPT)(y + size);
             break;
         case 2:
-            left = (float)x;
-            right = (float)(x + size * 4);
-            top = (float)y;
-            bottom = (float)(y + size);
+            left = (KEPT)x;
+            right = (KEPT)(x + size * 4);
+            top = (KEPT)y;
+            bottom = (KEPT)(y + size);
             break;
         case 3:
-            left = (float)(x - size * 3);
-            right = (float)(x + size);
-            top = (float)y;
-            bottom = (float)(y + size);
+            left = (KEPT)(x - size * 3);
+            right = (KEPT)(x + size);
+            top = (KEPT)y;
+            bottom = (KEPT)(y + size);
             break;
         }
         FUN_00630c57(isPastWalls, UMFloor(left), UMFloor(top), UMFloor(right - left), -UMFloor(top - bottom), *tiles, add);
@@ -357,7 +357,7 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
 
     if (id == -1)
         return;
-    float half = mField_194 * 0.5f;
+    KEPT half = mField_194 * 0.5f;
     location.SetX(unit->mTileX + half);
     location.SetY(unit->mTileY + half);
     location.SetZ(unit->mTile->mHeight);
@@ -407,7 +407,7 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
                 if (attack->FUN_004c209f(plane) && attack->mTargetUnit != NULL && attack->mTargetUnit->mHitPoints > 0)
                     copy = attack->FUN_0060a9cf();
                 else
-                    copy = new EEUGLocation(GE2DPoint((float)attack->mTargetUnit->GetTileX(), (float)attack->mTargetUnit->GetTileY()),
+                    copy = new EEUGLocation(GE2DPoint((KEPT)attack->mTargetUnit->GetTileX(), (KEPT)attack->mTargetUnit->GetTileY()),
                                             false, true, false, 0.0f, false, 0);
             } else if ((*i)->FUN_004c209f(plane) == true)
                 copy = (*i)->FUN_0060a9cf();
@@ -451,7 +451,7 @@ void EEUCBuilding::FUN_0060147b(EEComplexUnit *unit)
                     if (attack->FUN_004c209f(plane) && attack->mTargetUnit != NULL && attack->mTargetUnit->mHitPoints > 0)
                         goal = attack->FUN_0060a9cf();
                     else
-                        goal = new EEUGLocation(GE2DPoint((float)attack->mTargetUnit->GetTileX(), (float)attack->mTargetUnit->GetTileY()),
+                        goal = new EEUGLocation(GE2DPoint((KEPT)attack->mTargetUnit->GetTileX(), (KEPT)attack->mTargetUnit->GetTileY()),
                                                 false, true, false, 0.0f, false, 0);
                 } else if (goal->FUN_004c209f(plane) == true)
                     goal = (*i)->FUN_0060a9cf();

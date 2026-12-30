@@ -213,7 +213,7 @@ bool EESMCondition::FUN_005aa80b()
         break;
     case kConditionTime:
         if (mTestTime) {
-            float seconds = EEWorld::DAT_00918300.mScenarioManager->mElapsed * 0.001f;
+            KEPT seconds = EEWorld::DAT_00918300.mScenarioManager->mElapsed * 0.001f;
             if (mTimeFrom <= seconds && mTimeTo >= seconds)
                 result = true;
             else

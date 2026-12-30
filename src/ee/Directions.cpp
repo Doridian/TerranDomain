@@ -7,10 +7,10 @@
 
 S32 FUN_0062f451(S32 x, S32 y, S32 otherX, S32 otherY)
 {
-    const float kHalf = 0.3926991f;         // half of one direction's angle
-    float down = otherY - y;
-    float left = x - otherX;
-    float angle = UMArcTan2(left, down);
+    const KEPT kHalf = 0.3926991f;         // half of one direction's angle
+    KEPT down = otherY - y;
+    KEPT left = x - otherX;
+    KEPT angle = UMArcTan2(left, down);
     S32 result = 4;
     if (angle > kHalf) {
         result = (S32)((angle - kHalf) * 1.2732395f);

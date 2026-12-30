@@ -24,7 +24,7 @@ void EEAIPathSectorRegionInformation::FUN_0042e476()
 
 void EEAIPathSectorRegionInformation::FUN_0042e485(RTSMap *map, S32 size)
 {
-    S32 count = UMCeil((float)map->GetSize() / size);
+    S32 count = UMCeil((KEPT)map->GetSize() / size);
     mCountX = count;
     mCountY = count;
     mSize = size;

@@ -69,7 +69,7 @@ void EEPPlayerEventList::FUN_0055edd2(const U2DPoint<S32> &where, const U2DPoint
             i++;
     }
 
-    float time = EEPPlayerEvent::FUN_0055e9c5(kind);
+    KEPT time = EEPPlayerEvent::FUN_0055e9c5(kind);
     EEPPlayerEvent *event = FUN_0055ed51(where, from, kind, player, time, value);
 
     if (isKnown) {
@@ -230,9 +230,9 @@ void EEPPlayerEventList::FUN_0055f14c(EEPlayer *player, EEPPlayerEvent *event)
 void EEPPlayerEventList::FUN_0055f255(EEPPlayerEvent *event)
 {
     U2DPoint<S32> where = event->mWhere;
-    float time = 10000.0f;
+    KEPT time = 10000.0f;
 
-    DAT_009428a8->ShowEvent((float)where.GetX(), (float)where.GetY());
+    DAT_009428a8->ShowEvent((KEPT)where.GetX(), (KEPT)where.GetY());
     if (event->mKind == 3)
         time = 20000.0f;
     mUnknown18 = time;

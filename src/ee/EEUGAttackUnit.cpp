@@ -140,7 +140,7 @@ void EEUGAttackUnit::FUN_0060aaa1(UWideString &text)
         S32 most = mTargetUnit->mUpgrade->mHitPoints;
         sprintf(line, "Target Unit: %s at (%d,%d)\nTarget Health: %d/%d (%.2f%%)\n",
                 (const char *)mTargetUnit->mClass->mName, mTargetUnit->mTileX, mTargetUnit->mTileY, hitPoints, most,
-                (float)hitPoints / most);
+                (KEPT)hitPoints / most);
         text += line;
     }
 }

@@ -360,7 +360,7 @@ void EEComplexUnit::FUN_005e8bac(const GE3DPoint &location, bool evenOffTheMap)
             shown->FUN_00616f30(mUnitID);
         }
         if (count > 0) {
-            float distance = (float)sqrt((location.GetX() - mWaypoints[last].mLocation.GetX())
+            float distance = (KEPT)sqrt((location.GetX() - mWaypoints[last].mLocation.GetX())
                                       * (location.GetX() - mWaypoints[last].mLocation.GetX())
                                   + (location.GetY() - mWaypoints[last].mLocation.GetY())
                                       * (location.GetY() - mWaypoints[last].mLocation.GetY())
@@ -370,7 +370,7 @@ void EEComplexUnit::FUN_005e8bac(const GE3DPoint &location, bool evenOffTheMap)
             waypoint.mUnknownc = waypoint.mUnknown10 + distance;
         } else {
             waypoint.mUnknown10 = 0.0f;
-            waypoint.mUnknownc = (float)sqrt((location.GetX() - mModel.GetLocation().GetX())
+            waypoint.mUnknownc = (KEPT)sqrt((location.GetX() - mModel.GetLocation().GetX())
                                           * (location.GetX() - mModel.GetLocation().GetX())
                                       + (location.GetY() - mModel.GetLocation().GetY())
                                           * (location.GetY() - mModel.GetLocation().GetY())
@@ -673,14 +673,14 @@ void EEComplexUnit::FUN_006163f3(RTSUnit *other)
     if (mUnknown258 != NULL)
         gSoundManager->Stop(mUnknown258, false);
     FUN_005f3542(from->mUnknown258);
-    float share = from->mUnknown29c / (float)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mHitPoints;
+    float share = from->mUnknown29c / (KEPT)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mHitPoints;
     mUnknown29c = Round(GetPlayer()->GetUpgrade(mClass->GetIndex())->mHitPoints * share);
-    share = from->mPower / (float)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mPower;
+    share = from->mPower / (KEPT)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mPower;
     mPower = Round(GetPlayer()->GetUpgrade(mClass->GetIndex())->mPower * share);
     mUnknown2cc = from->mUnknown2cc;
-    share = from->mFlightTime / (float)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mFlightTime;
+    share = from->mFlightTime / (KEPT)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mFlightTime;
     mFlightTime = Round(GetPlayer()->GetUpgrade(mClass->GetIndex())->mFlightTime * share);
-    share = from->mReloadTime / (float)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mReloadTime;
+    share = from->mReloadTime / (KEPT)from->GetPlayer()->GetUpgrade(from->mClass->GetIndex())->mReloadTime;
     mReloadTime = Round(GetPlayer()->GetUpgrade(mClass->GetIndex())->mReloadTime * share);
     mAmmunition = from->mAmmunition;
     mUnknown2e8 = 0;
@@ -820,8 +820,8 @@ void EEComplexUnit::FUN_005ea210(S32 x, S32 y)
     EEPlayer *player = GetPlayer();
     GETerrainMesh *mesh = &EEWorld::DAT_00918300.GetMap()->mTerrainMesh;
     if (mUpgrade->mLineOfSight > 0.0f && player != NULL && player->mUnknown466 && x != kOffTheMap && DAT_008b0fa8) {
-        float middleX = (float)x;
-        float middleY = (float)y;
+        float middleX = (KEPT)x;
+        float middleY = (KEPT)y;
         FUN_005ec443(middleX, middleY);
         if (!mClass->Slot54() || !FUN_005f3487()) {
             if (mHitPoints > 0 && mUnknown340) {
@@ -1316,7 +1316,7 @@ void EEComplexUnit::FUN_005ec018()
     if (effects.FUN_0040dd91() > 0 && mUnknown340) {
         for (std::vector<EEAreaEffect *>::iterator effect = mUnknowne4.mItems.begin();
              effect != mUnknowne4.mItems.end(); ++effect) {
-            float reach = (*effect)->FUN_0066497b();
+            KEPT reach = (*effect)->FUN_0066497b();
             if (reach > most)
                 most = reach;
         }
@@ -1354,7 +1354,7 @@ bool EEComplexUnit::FUN_005ec141(const GE3DPoint &from, GE3DPoint &location, S32
     yaw = FUN_00637b76(yaw, leastAngle, mostAngle);
     for (S32 i = tries - 1; i >= 0 && !is; i--) {
         float distance = gPhysicsThread->FUN_005531a8(leastDistance, mostDistance);
-        float x = UMCos(yaw) * distance;
+        KEPT x = UMCos(yaw) * distance;
         float y = at.GetY();
         place.SetX(x + at.GetX());
         place.SetY(UMSin(yaw) * distance + y);
@@ -1584,7 +1584,7 @@ void EEComplexUnit::FUN_00616b0c(GE3DPoint &location)
     mModel.GetLocation().GetPosition(location);
 }
 
-float EEComplexUnit::FUN_005ec90c(bool isByFrame)
+KEPT EEComplexUnit::FUN_005ec90c(bool isByFrame)
 {
     GE3DPoint top;
     if (isByFrame) {
@@ -1595,9 +1595,9 @@ float EEComplexUnit::FUN_005ec90c(bool isByFrame)
         U32 animation = mAnimation;
         mModel.GetLocation().Apply(FUN_006178fb()->mModels[animation]->GetBoundingBox(0).GetTopRightBack(), top);
     }
-    float height = mUpgrade->GetField_e8() * top.GetZ();
+    KEPT height = mUpgrade->GetField_e8() * top.GetZ();
     if (!mUnknown340)
-        height *= (float)mHitPoints / mUpgrade->mHitPoints;
+        height *= (KEPT)mHitPoints / mUpgrade->mHitPoints;
     return height;
 }
 
@@ -1880,7 +1880,7 @@ void EEComplexUnit::FUN_005ed24b(EEUnitClass *unitClass, const GETransformation 
     FUN_00616f9d(x, y, false);
     FUN_005ea17a(false);
     if (mClass->mField_194 > 1) {
-        float offset = unitClass->mField_194 * 0.5f - 0.5f;
+        KEPT offset = unitClass->mField_194 * 0.5f - 0.5f;
         at.SetX(at.GetX() + offset);
         at.SetY(at.GetY() + offset);
     }
@@ -2562,8 +2562,8 @@ void EEComplexUnit::FUN_005ef0e4(S32 x, S32 y)
     EEPlayer *player = GetPlayer();
     GETerrainMesh *mesh = &EEWorld::DAT_00918300.GetMap()->mTerrainMesh;
     if (mUpgrade->mLineOfSight > 0.0f && player != NULL && x != kOffTheMap && player->mUnknown466 && DAT_008b0fa8) {
-        float middleX = (float)x;
-        float middleY = (float)y;
+        float middleX = (KEPT)x;
+        float middleY = (KEPT)y;
         FUN_005ec443(middleX, middleY);
         if (!mClass->Slot54() || !FUN_005f3487()) {
             if (mHitPoints > 0 && mUnknown340) {
@@ -2703,7 +2703,7 @@ void EEComplexUnit::FUN_005ef8a8()
                 player->FUN_0055bb7c(NULL);
         }
         part->FUN_00616b0c(part->mUnknown124);
-        const float x = DAT_0082c730;
+        const KEPT x = DAT_0082c730;
         part->FUN_005f033a(GE3DPoint(x, x, part->mModel.GetLocation().GetZ()), true);
         EEWorld::DAT_00918300.FUN_00530913(part);
     }
@@ -2936,7 +2936,7 @@ void EEComplexUnit::FUN_005f007a(EEUnit *unit)
 void EEComplexUnit::FUN_005f010d(GEModel *model)
 {
     mModel.SetModel(model);
-    mModel.SetScale((float)mClass->mField_194);
+    mModel.SetScale((KEPT)mClass->mField_194);
 }
 
 void EEComplexUnit::FUN_005f0133(float growth)
@@ -2995,7 +2995,7 @@ void EEComplexUnit::FUN_005f0252(float x, float y, bool isInWorld)
     if (tile != mTile && mWaypoints.size() != 0 && (mClass->mTerrain & kUnitInAir)) {
         GE3DPoint location;
         FUN_005ec69d(location);
-        float altitude = mClass->FUN_00605655(this, location);
+        KEPT altitude = mClass->FUN_00605655(this, location);
         if (altitude != mCruiseAltitude)
             mCruiseAltitude = altitude;
     }
@@ -3016,7 +3016,7 @@ void EEComplexUnit::FUN_005f033a(const GE3DPoint &location, bool isInWorld)
     if (tile != mTile && mWaypoints.size() != 0 && (mClass->mTerrain & kUnitInAir)) {
         GE3DPoint next;
         FUN_005ec69d(next);
-        float altitude = mClass->FUN_00605655(this, next);
+        KEPT altitude = mClass->FUN_00605655(this, next);
         if (altitude != mCruiseAltitude)
             mCruiseAltitude = altitude;
     }
@@ -3037,7 +3037,7 @@ void EEComplexUnit::FUN_005f043b(const GETransformation &transformation, bool is
     if (tile != mTile && mWaypoints.size() != 0 && (mClass->mTerrain & kUnitInAir)) {
         GE3DPoint location;
         FUN_005ec69d(location);
-        float altitude = mClass->FUN_00605655(this, location);
+        KEPT altitude = mClass->FUN_00605655(this, location);
         if (altitude != mCruiseAltitude)
             mCruiseAltitude = altitude;
     }
@@ -3190,9 +3190,9 @@ void EEComplexUnit::FUN_005f09bb(EEComplexUnit *unit, EEComplexUnit *other)
 void EEComplexUnit::FUN_005f0a7b(GE3DPoint location)
 {
     GETransformation transformation(mModel.GetLocation());
-    float dy = location.GetY() - transformation.GetY();
-    float dx = location.GetX() - transformation.GetX();
-    float yaw = UMArcTan2(-dx, dy);
+    KEPT dy = location.GetY() - transformation.GetY();
+    KEPT dx = location.GetX() - transformation.GetX();
+    KEPT yaw = UMArcTan2(-dx, dy);
     transformation.SetOrientationYPR(GEOrientation(yaw, 0.0f, 0.0f));
     FUN_005f043b(transformation, true);
 }
@@ -3204,11 +3204,11 @@ void EEComplexUnit::FUN_005f0ade(S32 x, S32 y, S32 size)
     S32 middleX = UMFloor(x + half);
     S32 middleY = UMFloor(y + half);
     EEMap *map = EEWorld::DAT_00918300.GetMap();
-    float atX = map->GetMiddle(middleX);
-    float atY = map->GetMiddle(middleY);
-    float dy = atY - transformation.GetY();
-    float dx = atX - transformation.GetX();
-    float yaw = UMArcTan2(-dx, dy);
+    KEPT atX = map->GetMiddle(middleX);
+    KEPT atY = map->GetMiddle(middleY);
+    KEPT dy = atY - transformation.GetY();
+    KEPT dx = atX - transformation.GetX();
+    KEPT yaw = UMArcTan2(-dx, dy);
     transformation.SetOrientationYPR(GEOrientation(yaw, 0.0f, 0.0f));
     FUN_005f043b(transformation, true);
 }
@@ -3222,7 +3222,7 @@ void EEComplexUnit::FUN_005f0b9c(EEUnit *unit)
     } else {
         if (unit->mComplexUnit != NULL && unit->FUN_006178fb()->mModel != NULL) {
             offset = unit->FUN_006178fb()->mLastAttackPoint;
-            float scale = unit->mComplexUnit->mModel.GetScale();
+            KEPT scale = unit->mComplexUnit->mModel.GetScale();
             offset.SetX(offset.GetX() * scale);
             offset.SetY(offset.GetY() * scale);
             unit->mComplexUnit->mModel.GetLocation().Apply(offset, location);
@@ -3305,7 +3305,7 @@ bool EEComplexUnit::FUN_005f0e42(S32 x, S32 y)
                && (mClass->mField_dc->mClassType == kClassProjectile
                    || mClass->mField_dc->mClassType == kClassBomb)) {
         RTSTile *tile = EEWorld::DAT_00918300.GetMap()->GetTile(x, y);
-        GE3DPoint to((float)x, (float)y, tile->GetHeight());
+        GE3DPoint to((KEPT)x, (KEPT)y, tile->GetHeight());
         FUN_00630a9e(this, start);
         FUN_00616b0c(from);
         is = FUN_0062cbb3(this, GetUpgrade(), from, to, angle);
@@ -3421,10 +3421,10 @@ EEComplexUnit *EEComplexUnit::FUN_005f1214()
                 if (ground != NULL) {
                     float x = ground->mLocation.GetX();
                     float y = ground->mLocation.GetY();
-                    float dx = mModel.GetLocation().GetX() - x;
-                    float hereY = mModel.GetLocation().GetY();
-                    float dy = hereY - y;
-                    float area = mUnknown1dc->mUpgrade->mAreaEffect;
+                    KEPT dx = mModel.GetLocation().GetX() - x;
+                    KEPT hereY = mModel.GetLocation().GetY();
+                    KEPT dy = hereY - y;
+                    KEPT area = mUnknown1dc->mUpgrade->mAreaEffect;
                     if (dx * dx + dy * dy <= area * area)
                         break;
                 }
@@ -3440,7 +3440,7 @@ EEComplexUnit *EEComplexUnit::FUN_005f1214()
 void EEComplexUnit::FUN_005f133d(U32 height)
 {
     GE2DPoint location(mModel.GetLocation().GetX(), mModel.GetLocation().GetY());
-    mUnknowne4.FUN_00664f3d(location, (float)height);
+    mUnknowne4.FUN_00664f3d(location, (KEPT)height);
 }
 
 void EEComplexUnit::FUN_006178f0(S32 x, S32 y, S32 newX, S32 newY)
@@ -3451,7 +3451,7 @@ void EEComplexUnit::FUN_006178f0(S32 x, S32 y, S32 newX, S32 newY)
         if (x != kOffTheMap) {
             if (newX != kOffTheMap) {
                 if (mHitPoints > 0) {
-                    float half = unitClass->mField_194 <= 1 ? 0.5f : unitClass->mField_194 * 0.5f;
+                    KEPT half = unitClass->mField_194 <= 1 ? 0.5f : unitClass->mField_194 * 0.5f;
                     FUN_005f8cc4(x + half, y + half, newX + half, newY + half,
                                  GetUpgrade()->GetLineOfSight(), GetPlayer());
                     return;
@@ -3469,7 +3469,7 @@ void EEComplexUnit::FUN_005f1463(EEGraphicObject *from, EEGraphicObject *to)
 {
     U32 animation = mAnimation;
     U32 count = to->mFrameCounts[animation];
-    float part = (float)(mModel.GetFrame() - from->mFirstFrames[animation]) / (U32)from->mFrameCounts[animation];
+    KEPT part = (KEPT)(mModel.GetFrame() - from->mFirstFrames[animation]) / (U32)from->mFrameCounts[animation];
     if (part < 0.0f)
         part = 0.0f;
     else if (part > 1.0f)

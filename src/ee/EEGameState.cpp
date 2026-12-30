@@ -242,7 +242,7 @@ bool EEGameState::FUN_0052599b(const EEGameOptions &options, UWideString &error)
         S32 height;
         options.FUN_00524e1f(width, height);
         mMap = new EEMap(width, height, mPlayers.size(), EETerrainTable::DAT_008d1fd0);
-        float middle = (U32)(width + height) * 0.5f;
+        KEPT middle = (U32)(width + height) * 0.5f;
         middle += 0.5f;
         mCamera.SetX(middle);
         mCamera.SetY(middle);

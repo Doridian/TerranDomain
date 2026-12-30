@@ -447,7 +447,7 @@ void EECPAttackSubGroup::FUN_0045a2a7()
     }
 }
 
-float EECPAttackSubGroup::FUN_0045a2da()
+KEPT EECPAttackSubGroup::FUN_0045a2da()
 {
     SPEND(14, mUnits.size());
     EEUnitSet *antiAir = DAT_00917570.FUN_0040dd73(kSetAntiAir);
@@ -465,7 +465,7 @@ float EECPAttackSubGroup::FUN_0045a2da()
                     || antiAir->FUN_0052bfa4(unit->mClass->mIndex))
                     count += 1.0f;
                 if (antiAirForAll->FUN_0052bfa4(unit->mClass->mIndex)) {
-                    count = (float)mUnits.size();
+                    count = (KEPT)mUnits.size();
                     break;
                 }
             } else
@@ -599,7 +599,7 @@ void EECPAttackSubGroup::FUN_0045aa2f()
     if (mUnits.size() > 0) {
         mUnknown1e1 = false;
 
-        U32 count = (U32)(float)URoundUpS32(mUnits.size() * 0.25f);
+        U32 count = (U32)(KEPT)URoundUpS32(mUnits.size() * 0.25f);
 
         if (count < mUnits.size())
             for (i = 0; i < count; i++)
@@ -623,7 +623,7 @@ bool EECPAttackSubGroup::FUN_0044e57e() const
     return mSearch == NULL || !mSearch->mIsDone;
 }
 
-float EECPAttackSubGroup::FUN_0045abc1(EECPAttackSubGroup *other)
+KEPT EECPAttackSubGroup::FUN_0045abc1(EECPAttackSubGroup *other)
 {
     S32 count = 0;
     float part = 0.0f;
@@ -632,7 +632,7 @@ float EECPAttackSubGroup::FUN_0045abc1(EECPAttackSubGroup *other)
         if (mUnits[i]->FUN_00463b77())
             count++;
     if (count > 0)
-        part = (float)count / mUnits.size();
+        part = (KEPT)count / mUnits.size();
     return part;
 }
 
@@ -679,8 +679,8 @@ bool EECPAttackSubGroup::FUN_0045ad9b()
 
     if (mUnits.size() > 0) {
         FUN_0045a524(tile, true, false);
-        place.SetX((float)tile.GetX());
-        place.SetY((float)tile.GetY());
+        place.SetX((KEPT)tile.GetX());
+        place.SetY((KEPT)tile.GetY());
         if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac((S32)place.GetX(), (S32)place.GetY()) == NULL
             || (place.GetX() == 0.0f && place.GetY() == 0.0f)) {
             if (mUnits.front()->mUnit->mUnknown1d8 == NULL) {
@@ -710,16 +710,16 @@ bool EECPAttackSubGroup::FUN_0045ad9b()
     return isDone;
 }
 
-float EECPAttackSubGroup::FUN_0045af8c()
+KEPT EECPAttackSubGroup::FUN_0045af8c()
 {
-    float part = gPhysicsThread->GetRandomPart();
+    KEPT part = gPhysicsThread->GetRandomPart();
 
     if (part <= 0.42f)
-        part = (float)gPhysicsThread->FUN_005531c2(8, 11);
+        part = (KEPT)gPhysicsThread->FUN_005531c2(8, 11);
     else if (part >= 0.75f)
-        part = (float)gPhysicsThread->FUN_005531c2(1, 3);
+        part = (KEPT)gPhysicsThread->FUN_005531c2(1, 3);
     else
-        part = (float)gPhysicsThread->FUN_005531c2(1, 10);
+        part = (KEPT)gPhysicsThread->FUN_005531c2(1, 10);
     SetCaution(part * 0.1f);
     if (GetCaution() < 0.0f)
         mCaution = 0.01f;
@@ -735,7 +735,7 @@ void EECPAttackSubGroup::FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<
     costs[kWayCostCaution] = GetCaution();
 }
 
-float EECPAttackSubGroup::FUN_0045b064()
+KEPT EECPAttackSubGroup::FUN_0045b064()
 {
     SPEND(11, mUnits.size());
     EEUnitSet *antiAir = DAT_00917570.FUN_0040dd73(kSetAntiAir);
@@ -890,7 +890,7 @@ void EECPAttackSubGroup::FUN_0045b4fb()
     }
 }
 
-float EECPAttackSubGroup::FUN_0045b752(EECPAttackSubGroup *other)
+KEPT EECPAttackSubGroup::FUN_0045b752(EECPAttackSubGroup *other)
 {
     float distance = 0.0f;
     U2DPoint<S32> there;
@@ -905,7 +905,7 @@ float EECPAttackSubGroup::FUN_0045b752(EECPAttackSubGroup *other)
     return distance;
 }
 
-float EECPAttackSubGroup::FUN_0045b7bc(EECPAttackSubGroup *other)
+KEPT EECPAttackSubGroup::FUN_0045b7bc(EECPAttackSubGroup *other)
 {
     float distance = 0.0f;
     U2DPoint<S32> there;
@@ -1041,7 +1041,7 @@ bool EECPAttackSubGroup::FUN_0045bd56()
 
         mUnknown188->FUN_00482028();
         if (unit != NULL) {
-            float sight = file->FUN_0047d0d9(unit->mUpgrade->mLineOfSight);
+            KEPT sight = file->FUN_0047d0d9(unit->mUpgrade->mLineOfSight);
 
             if (sight > reach)
                 reach = sight;
@@ -1324,7 +1324,7 @@ S32 EECPAttackSubGroup::FUN_0045c92f()
     return sum;
 }
 
-float EECPAttackSubGroup::FUN_0045c967()
+KEPT EECPAttackSubGroup::FUN_0045c967()
 {
     U2DPoint<S32> here;
     float part = 0.0f;
@@ -1335,7 +1335,7 @@ float EECPAttackSubGroup::FUN_0045c967()
     S32 left = here.DistanceToSquared(mTask.mLocation.mTile);
 
     if (whole > 0)
-        part = (float)left / whole;
+        part = (KEPT)left / whole;
     return part;
 }
 
@@ -1598,13 +1598,13 @@ void EECPAttackSubGroup::FUN_0045d347()
     S32 x = mUnknowncc.mTile.GetX();
     S32 y = mUnknowncc.mTile.GetY();
 
-    point.SetX((float)x);
-    point.SetY((float)y);
+    point.SetX((KEPT)x);
+    point.SetY((KEPT)y);
     if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y) == NULL) {
         EEWorld::DAT_00918300.GetMap()->GetClosestTile(point, nearX, nearY);
         if (EEWorld::DAT_00918300.GetMap()->GetTile(nearX, nearY) != NULL) {
-            point.SetX((float)nearX);
-            point.SetY((float)nearY);
+            point.SetX((KEPT)nearX);
+            point.SetY((KEPT)nearY);
         }
     }
     place.mTile.SetXY((S32)point.GetX(), (S32)point.GetY());
@@ -1649,8 +1649,8 @@ void EECPAttackSubGroup::FUN_0045d55b(EECPAttackSubGroupUnit *unit, const EECPIL
     if (!there.FUN_0044e547() && !there.IsOnMap())
         there.FUN_0047c879();
     if (unit != NULL && there.IsOnMap()) {
-        point.SetX((float)there.mTile.GetX());
-        point.SetY((float)there.mTile.GetY());
+        point.SetX((KEPT)there.mTile.GetX());
+        point.SetY((KEPT)there.mTile.GetY());
 
         EEUGLocation *goal = new EEUGLocation(point, true, isForced, false, 0.0f, false, 0);
 
@@ -2545,22 +2545,22 @@ bool EECPAttackSubGroup::Slot9C()
     return false;
 }
 
-float EECPAttackSubGroup::SlotA8()
+KEPT EECPAttackSubGroup::SlotA8()
 {
     return 0.0f;
 }
 
-float EECPAttackSubGroup::SlotAC()
+KEPT EECPAttackSubGroup::SlotAC()
 {
     return 0.0f;
 }
 
-float EECPAttackSubGroup::SlotB0()
+KEPT EECPAttackSubGroup::SlotB0()
 {
     return 0.0f;
 }
 
-float EECPAttackSubGroup::SlotB4()
+KEPT EECPAttackSubGroup::SlotB4()
 {
     return 0.0f;
 }

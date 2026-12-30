@@ -360,7 +360,7 @@ bool EECPASGUProphet::Slot74()
             S32 family = unitClass->mFamily;
 
             if (CAN_BE_HURT(unitClass, family, ammoType)) {
-                float distance = mUnit->FUN_00406d5e(enemy);
+                KEPT distance = mUnit->FUN_00406d5e(enemy);
 
                 if (distance <= 36.0f || distance <= enemy->mUpgrade->mRange + enemy->mUpgrade->mRange) {
                     EEUnitClass *enemyClass = enemy->mClass;
@@ -375,7 +375,7 @@ bool EECPASGUProphet::Slot74()
             }
         }
         if (isSo && isArmed) {
-            float share = (float)mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints;
+            KEPT share = (KEPT)mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints;
 
             if (share > 0.4f && share > 1.0f - mUnknown60)
                 isSo = false;

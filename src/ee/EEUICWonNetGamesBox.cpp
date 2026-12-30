@@ -19,7 +19,7 @@ const S32 kStringMark1e = 0x8022;
 EEUICWonNetGamesBox::EEUICWonNetGamesBox(U32 id, GEFont *font, const GE2DPoint &location, U32 width, U32 height,
                                          UIForm *form, U32 index, U32 borderThickness)
     : UIListBox<EEUICWNGBLine>(id, std::vector<EEUICWNGBLine>(), font->GetHeight(), false,
-                               GERectangle(location, (float)width, (float)height), form, index, borderThickness)
+                               GERectangle(location, (KEPT)width, (KEPT)height), form, index, borderThickness)
 {
     UWideString string;
 

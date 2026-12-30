@@ -153,7 +153,7 @@ S32 EECCAreaEffect::Slot38(EECalamity *calamity, float milliseconds)
         result = EECalamityClass::FUN_004a8815(calamity, milliseconds, -1);
     if (mSoundObject != NULL)
         FUN_004a8874(calamity, mSoundObject, -1.0f, 15.0f, true);
-    if (calamity->GetTimeAlive() >= (float)mWait && !calamity->mBoolPlaceHolder1) {
+    if (calamity->GetTimeAlive() >= (KEPT)mWait && !calamity->mBoolPlaceHolder1) {
         S32 number = EEWorld::DAT_00918300.FUN_0052e5ed()->FUN_004af420(mFunctor, calamity, NULL);
         EEWorld::DAT_00918300.FUN_0052e5ed()->FUN_004af5a8(number);
         calamity->mIntPlaceHolder1 = number;
@@ -195,7 +195,7 @@ void EECCAreaEffect::FUN_004a9db7(EECalamity *calamity)
     FUN_004a9aa2(calamity, tiles);
     center.SetX(location.GetX());
     center.SetY(location.GetY());
-    FUN_00636262(center, (float)mRadius, units);
+    FUN_00636262(center, (KEPT)mRadius, units);
     EEContagionHelper *helper = EEWorld::DAT_00918300.FUN_0052e5ed()->FUN_004af5a8(calamity->GetIntPlaceHolder1());
     for (S32 i = units.size() - 1; i >= 0; i--) {
         EEComplexUnit *unit = units[i];

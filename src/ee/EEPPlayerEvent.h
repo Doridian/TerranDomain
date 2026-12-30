@@ -18,7 +18,7 @@ public:
     virtual S32 FUN_00628e89(U32 major, U32 minor);                     // after loading everything
     virtual S32 FUN_0055eb4f(U32 major, U32 minor, FSFile &file);       // saves it
 
-    static float FUN_0055e9c5(S32 kind);                    // how long one of a kind lasts, in ms
+    static KEPT FUN_0055e9c5(S32 kind);                    // how long one of a kind lasts, in ms
 
     void FUN_0055e8e1();
     void FUN_0055e904(EEPlayer *player);                    // the player doesn't see where it's from any more

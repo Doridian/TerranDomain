@@ -28,7 +28,7 @@ public:
         FUN_004f9927(transformation);
     }
 
-    float GetRadius() const { return mRadius; }                         // (our names)
+    KEPT GetRadius() const { return mRadius; }                         // (our names)
     void SetRadius(float radius) { mRadius = radius; }
 
 protected:

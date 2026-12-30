@@ -126,7 +126,7 @@ S32 EEE3DBlastWave::Slot18()
         rasterizer->SetAlphaTestingRefValue(0.0f, screen);
 
     U32 fog = DAT_00919794->GetFog(screen);
-    float power = 1.0f - mDrawnAge;
+    KEPT power = 1.0f - mDrawnAge;
 
     power *= power;
     if (mEffect->mField_dc) {
@@ -134,7 +134,7 @@ S32 EEE3DBlastWave::Slot18()
         if (0.1f > size)
             size = 0.1f;
     } else {
-        float share = 1.0f - power * power;
+        KEPT share = 1.0f - power * power;
 
         if (0.1f > share)
             share = 0.1f;
@@ -154,7 +154,7 @@ S32 EEE3DBlastWave::Slot18()
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsScale(size);
     if (GetDrawnAge() >= 0.5f) {
-        float faded = (1.0f - mDrawnAge) * left * 2.0f;
+        KEPT faded = (1.0f - mDrawnAge) * left * 2.0f;
 
         DAT_00919794->SetAmbientColor(GEColor(faded, faded, faded), screen);
     } else {

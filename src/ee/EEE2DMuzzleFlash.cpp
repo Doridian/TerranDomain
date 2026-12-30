@@ -48,7 +48,7 @@ S32 EEE2DMuzzleFlash::Slot30()
     EEComplexUnit *complexUnit = mUnit->GetComplexUnit();
     U32 animation = complexUnit->mAnimation;
     ModelPoints_00570597 *points = mUnit->FUN_006178fb()->mWeaponMounts[animation];
-    float scale = complexUnit->mModel.GetScale();
+    KEPT scale = complexUnit->mModel.GetScale();
     U32 frame = complexUnit->mModel.GetFrame();
     U32 weapon = complexUnit->mUnknown2e8;
 

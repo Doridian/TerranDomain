@@ -22,7 +22,7 @@ void EEPMBuilding::FUN_0054ddff(EEComplexUnit *unit)
     if (unit->GetClass()->mIndex != 66) {
         location.Apply(ahead, direction);
         float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-        float pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+        KEPT pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
         pitch += time * 0.07f;
         location.SetOrientationYPR(yaw, pitch, 0.0f);
     }
@@ -30,10 +30,10 @@ void EEPMBuilding::FUN_0054ddff(EEComplexUnit *unit)
     position.SetY(position.GetY() + (0.5f - gPhysicsThread->FUN_004446a5()) * 0.01f);
     position.SetZ(position.GetZ() - time * 0.13f);
     // no further than its tile
-    float x = (float)UMFloor(position.GetX());
-    if ((float)UMFloor(unit->GetX()) == x) {
-        float y = (float)UMFloor(position.GetY());
-        if ((float)UMFloor(unit->GetY()) == y)
+    float x = (KEPT)UMFloor(position.GetX());
+    if ((KEPT)UMFloor(unit->GetX()) == x) {
+        float y = (KEPT)UMFloor(position.GetY());
+        if ((KEPT)UMFloor(unit->GetY()) == y)
             location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     }
     unit->mModel.SetLocation(location);

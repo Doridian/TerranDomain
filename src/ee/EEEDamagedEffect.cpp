@@ -105,7 +105,7 @@ S32 EEEDamagedEffect::Slot4c()
 
         U32 places = points != NULL ? points->GetCount() : 1;
         S32 hitPoints = unit->mHitPoints;
-        float left = (float)hitPoints / unit->mUpgrade->mHitPoints;
+        KEPT left = (KEPT)hitPoints / unit->mUpgrade->mHitPoints;
         U32 count;
 
         if (left > mEffect->GetField_b0() || hitPoints <= 0)

@@ -51,8 +51,8 @@ void EEAMiniMap::FUN_00403542()
         outside.SetZ(0.0f);
         EEWorld::DAT_00918300.GetMap()->GetClosestTile(outside, x, y);
     }
-    float wayX = -(point.GetX() - center.GetX());
-    float wayY = point.GetY() - center.GetY();
+    KEPT wayX = -(point.GetX() - center.GetX());
+    KEPT wayY = point.GetY() - center.GetY();
     float yaw = UMArcTan2(wayX, wayY);
     U32 count = selection->FUN_0055d82a();
     if (selection->FUN_005f65eb(2) == count && selection->mUnknown38 == 0x10) {
@@ -80,8 +80,8 @@ void EEAMiniMap::FUN_0040373e()
     if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(UMFloor(point.GetX()), UMFloor(point.GetY())) == NULL) {
         outside = GE3DPoint(point.GetX(), point.GetY(), 0.0f);
         EEWorld::DAT_00918300.GetMap()->GetClosestTile(outside, x, y);
-        point.SetX((float)x);
-        point.SetY((float)y);
+        point.SetX((KEPT)x);
+        point.SetY((KEPT)y);
     }
     location.SetX(point.GetX() + 0.5f);
     location.SetY(point.GetY() + 0.5f);

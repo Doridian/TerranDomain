@@ -112,13 +112,13 @@ void FUN_006368f4(EEUnit *building);                                        // o
 void FUN_00636b26(EEUnit *building);
 void FUN_006377b0(EEUnit *building);                                        // and off them
 void FUN_0063797d(EEUnit *building);                        // off its tiles
-float FUN_0062a199(EEUnit *unit, const GE3DPoint &location);    // the highest ground around it
+KEPT FUN_0062a199(EEUnit *unit, const GE3DPoint &location);    // the highest ground around it
 // which pieces of a wall go on the tiles of a row
 void FUN_00636cdc(std::vector<U2DPoint<S32> > &tiles, std::vector<S32> &pieces, EEMap *map);
 // how one is shown: its animation, and the location is turned
 S32 FUN_0063842b(GETransformation &location, S32 piece, S32 steepness);
 void FUN_00638628(EEComplexUnit *wall, S32 piece, S32 steepness);   // makes a wall that piece
-float FUN_0062d563(const U2DPoint<S32> &from, const U2DPoint<S32> &to);     // the way from one tile to another, as a yaw
+KEPT FUN_0062d563(const U2DPoint<S32> &from, const U2DPoint<S32> &to);     // the way from one tile to another, as a yaw
 // what holds some units: which 1 those that can't enter tiles of type 1, 2 those that can, else all; the first one always
 void FUN_0062c8a6(std::vector<EEComplexUnit *> &units, GERectangle &bounds, S32 which);
 // one of a vector (our name)
@@ -154,11 +154,11 @@ void FUN_00603883(std::vector<T> &all, Less less, Equal equal)
 
 bool FUN_0051f96f(EEUnit *unit);                            // and whether the player here does
 // the square of how far a tile is from a unit, and the tile of the unit that is nearest
-float FUN_00630fa2(EEUnit *unit, const GE3DPoint &place, S32 *nearestX, S32 *nearestY);
+KEPT FUN_00630fa2(EEUnit *unit, const GE3DPoint &place, S32 *nearestX, S32 *nearestY);
 bool FUN_006310f1(S32 x, S32 y, S32 otherX, S32 otherY);    // whether there's a wall on both tiles
-float FUN_0062d5a4(EEUnit *from, EEUnit *to);               // which way from one's tile to the other's
+KEPT FUN_0062d5a4(EEUnit *from, EEUnit *to);               // which way from one's tile to the other's
 S32 FUN_00635ac6(S32 *size);                                // how many farms go around a granary, and its size
-float FUN_006310b7(EEUnit *unit, S32 x, S32 y, S32 *nearestX, S32 *nearestY);
+KEPT FUN_006310b7(EEUnit *unit, S32 x, S32 y, S32 *nearestX, S32 *nearestY);
 bool FUN_00631b64(EEUnit *unit, EEPlayer *player, bool);    // whether the player sees it
 bool FUN_00631ab5(EEUnit *unit, EEPlayer *player);          // whether he has explored one of its tiles
 bool FUN_006631f5(EEComplexUnit *&unit);                    // the first that the player here has selected: false without one
@@ -229,7 +229,7 @@ void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, c
 // adds the tiles in a square around one, with or without its last row and column
 void FUN_006355cc(S32 x, S32 y, S32 distance, bool isWhole, std::vector<U2DPoint<S32> > &tiles);
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
-float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
+KEPT FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool);    // how long the way is, 10000 without
 S32 FUN_00635861(const std::vector<U2DPoint<S32> > &tiles, std::vector<EEComplexUnit *> &units);   // those on some tiles
 // the same of a sector of a circle, as its count + 1 lines meet them
 S32 FUN_00636125(const GE3DPoint &center, float radius, float from, float to, S32 count,
@@ -239,8 +239,8 @@ void FUN_00635463(const GE3DPoint &center, float radius, float from, float to, S
 S32 FUN_0063617e(const GERectangle &area, std::vector<EEComplexUnit *> &units);          // the same of an area
 S32 FUN_00635f39(const GE3DPoint &center, float radius, std::vector<EEComplexUnit *> &units);      // in place of those it has
 bool FUN_0062a829(EEUnit *, EEComplexUnit *unit);               // whether it's one that can walk away
-float FUN_006309d0(EEComplexUnit *unit, EEComplexUnit *other);            // the distance between them, squared
-float FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other);            // how far a unit reaches in the direction of another
+KEPT FUN_006309d0(EEComplexUnit *unit, EEComplexUnit *other);            // the distance between them, squared
+KEPT FUN_00632d7b(EEComplexUnit *unit, EEComplexUnit *other);            // how far a unit reaches in the direction of another
 S32 FUN_00636262(GE2DPoint center, float radius, std::vector<EEComplexUnit *> &units);    // the complex units there
 S32 FUN_0063665f(const std::vector<U2DPoint<S32> > &tiles, U32 set, std::vector<EEUnit *> &units);     // of a set, there
 S32 FUN_006363cd(U32 set, U32 player, std::vector<EEUnit *> &units);      // adds a player's units that are in a set, how many
@@ -263,9 +263,9 @@ bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, EEUnit **between, S32 *x,
 
 // ee:0062d460, the same: the angle between north and the way from the second
 // place to the first, 0 to pi
-float FUN_0062d460(const GE3DPoint &to, const GE3DPoint &from);
+KEPT FUN_0062d460(const GE3DPoint &to, const GE3DPoint &from);
 // ee:0062d528, in another file: the way from one place to another, as a yaw
-float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
+KEPT FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 
 S32 FUN_0062f451(S32 x, S32 y, S32 otherX, S32 otherY);     // the direction from one tile to another, 0 to 7
 void FUN_00632f42(const U2DPoint<S32> &tile, U2DPoint<S32> &other, S32 direction, S32 distance);     // the tile that far in a direction
@@ -305,12 +305,12 @@ bool FUN_0062c7c8(const U2DPoint<S32> &tile, EEComplexUnit *unit);  // whether t
 // a free place for a unit at the sides of a square: whether there is one
 bool FUN_0062e201(const GE3DPoint &from, EEUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, S32 size, S32 distance,
                   bool, bool, bool isNearest, bool overWater, GETransformation &location, EEUnit *other);
-float FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
+KEPT FUN_0062d528(const GE3DPoint &from, const GE3DPoint &to);
 void FUN_00631425(bool, S32 x, S32 y, S32 size, std::vector<U2DPoint<S32> > &tiles);    // those at its corners
 // the tile so many tiles away: 0 to 7 are south-west, west, north-west, north, south, south-east, east, north-east
 void FUN_00632e7c(S32 x, S32 y, S32 *otherX, S32 *otherY, S32 direction, S32 distance);
 void FUN_00635629(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles);
-float FUN_00637b76(float yaw, float least, float most);     // turned by a random part of a turn, in percent
+KEPT FUN_00637b76(float yaw, float least, float most);     // turned by a random part of a turn, in percent
 void FUN_005f8554(float x, float y, float radius, EEPlayer *player);    // the player sees a circle
 void FUN_005f896f(float x, float y, float radius, EEPlayer *player);    // and doesn't any more
 void FUN_005f8cc4(float x, float y, float newX, float newY, float radius, EEPlayer *player);    // sees another one
@@ -324,7 +324,7 @@ bool FUN_00631444(EEComplexUnit *unit, EEUnit *target);     // whether it's in r
 bool FUN_0063189c(EEComplexUnit *unit, EEUnit *target);     // of one whose projectile flies in an arc,
 bool FUN_00631935(EEComplexUnit *unit, EEUnit *target, float distance);     // and of a mField_3b0
 // the square of how far a target is, from the unit or from another place
-float FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, float y = DAT_0082c730);
+KEPT FUN_00633541(EEComplexUnit *unit, EEUnit *target, float x = DAT_0082c730, float y = DAT_0082c730);
 void FUN_0063854f(const GETransformation &location, EEComplexUnit *unit, S32 &x, S32 &y);   // puts it there
 EEUnit *FUN_0062e99d(EEComplexUnit *unit, const U2DRectangle<S32> &area, S32 x, S32 y, float factor);     // the same in an area
 void FUN_0063133a(EEComplexUnit *unit, std::vector<EEComplexUnit *> &units);    // the enemies it sees

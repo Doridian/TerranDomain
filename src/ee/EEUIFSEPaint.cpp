@@ -92,7 +92,7 @@ S32 EEUIFSEPaint::MouseLButtonDown()
 
 S32 EEUIFSEPaint::MouseLButtonUp()
 {
-    GERectangle screen(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight());
+    GERectangle screen(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight());
 
     ReleaseCapturedMouse();
     if (mAction != NULL) {
@@ -130,7 +130,7 @@ S32 EEUIFSEPaint::MouseMove(const GE2DPoint &location)
         if (tile != NULL && (x != mTileX || y != mTileY)) {
             from.SetX((S32)mTileX);
             from.SetY((S32)mTileY);
-            GE2DPoint to((float)x, (float)y);
+            GE2DPoint to((KEPT)x, (KEPT)y);
             from.InterpolateTo(to, 1.0f, points);
             for (U32 i = 1; i < points.size(); i++) {
                 x = (S32)points[i].GetX();

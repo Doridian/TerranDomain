@@ -519,7 +519,7 @@ void EESETSETSetAIAttribute::FUN_0057e83f(EESMEffect *effect, Class_00571b93 *co
     SPEND(2, SCENARIO->mObjects.size());
     effect->mUnknown114 = controls->mLabels[6]->GetTextAsInt(0);
     effect->mUnknown118 = controls->mLabels[9]->GetTextAsInt(0);
-    effect->mUnknown110 = (float)controls->mSliders[2]->GetCurrentRangeValue() / row.cDivisor;
+    effect->mUnknown110 = (KEPT)controls->mSliders[2]->GetCurrentRangeValue() / row.cDivisor;
 }
 
 void EESETSETSetAIAttribute::FUN_0057e86d(Class_00571b93 *controls)
@@ -692,8 +692,8 @@ void EESETSETSetAIAttribute::FUN_0057d409(U32 line, Class_00571b93 *controls)
 {
     UWideString text;
     DbCPBehaviorRow row = DAT_008cfa80[mAttributes[line]];
-    float divisor;
-    float modifier;
+    KEPT divisor;
+    KEPT modifier;
 
     if (row.aMin != row.aMax) {
         sprintf(text, "%d:%d", row.aMin, row.aMax);
@@ -742,10 +742,10 @@ void EESETSETSetAIAttribute::FUN_0057d409(U32 line, Class_00571b93 *controls)
             row.cDivisor = 1;
         controls->mSliders[2]->SetRange(row.cMin, row.cMax);
         controls->mSliders[2]->SetCurrentRangeValue(row.cMin);
-        divisor = (float)row.cDivisor;
+        divisor = (KEPT)row.cDivisor;
         modifier = 1.0f / divisor;
         ((UIESliderChange *)controls->mSliders[2]->GetTriggerEvent(kTriggerRangeChanged))->SetModifier(modifier);
-        sprintf(text, "%g", controls->mSliders[2]->GetCurrentRangeValue() / (float)row.cDivisor);
+        sprintf(text, "%g", controls->mSliders[2]->GetCurrentRangeValue() / (KEPT)row.cDivisor);
         controls->mLabels[12]->SetText(text);
         SHOW(controls->mLabels[10]);
         SHOW(controls->mLabels[12]);

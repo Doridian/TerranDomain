@@ -51,7 +51,7 @@ S32 EEE2DFire::FUN_004f8512(List *lists)
         for (U32 i = 0; i < count; i++)
             mPictures[i].mDrawnFrame = mPictures[i].mFrame;
 
-        float left = (float)unit->mHitPoints / unit->mUpgrade->mHitPoints;
+        KEPT left = (KEPT)unit->mHitPoints / unit->mUpgrade->mHitPoints;
 
         if (left <= most && unit->mHitPoints > 0) {
             float share = 1.0f - left / most;
@@ -110,7 +110,7 @@ S32 EEE2DFire::Slot18()
 
     U32 fog = DAT_00919794->GetFog(screen);
 
-    float yaw = EEWorld::DAT_00918300.mUnknownc4;
+    KEPT yaw = EEWorld::DAT_00918300.mUnknownc4;
 
     transformation.SetOrientationYPR(yaw, 0.0f, 0.0f);
     DAT_00919794->SetZBuffer(kZBufferTest, screen);
@@ -161,7 +161,7 @@ S32 EEE2DFire::Slot4c()
 
     if (mLocation != location)
         FUN_004d8e4f(location);
-    if ((float)unit->mHitPoints / unit->mUpgrade->mHitPoints <= most && unit->mHitPoints > 0) {
+    if ((KEPT)unit->mHitPoints / unit->mUpgrade->mHitPoints <= most && unit->mHitPoints > 0) {
         for (U32 i = 0; i < count; i++)
             FUN_004d9c6a(i);
     } else {

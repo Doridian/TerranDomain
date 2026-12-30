@@ -69,7 +69,7 @@ bool EECPPersonnelRequest::FUN_0048166a(EEComplexUnit *unit)
             mUnits[i].mIsCertain = true;
             mPresent++;
             result = true;
-            mPart = (float)mPresent / mUnits.size();
+            mPart = (KEPT)mPresent / mUnits.size();
             unit->SetUnknown324(kWordRequested);
             goto taken;
         }
@@ -80,7 +80,7 @@ bool EECPPersonnelRequest::FUN_0048166a(EEComplexUnit *unit)
             mUnits[i].mIsCertain = true;
             mPresent++;
             result = true;
-            mPart = (float)mPresent / mUnits.size();
+            mPart = (KEPT)mPresent / mUnits.size();
             unit->SetUnknown324(kWordRequested);
             goto taken;
         }
@@ -227,7 +227,7 @@ void EECPPersonnelRequest::FUN_00481caa(U32 number, std::vector<U32> &classes, s
         mUnits.push_back(unit);
     }
     if (mUnits.size() > 0)
-        mPart = (float)mPresent / mUnits.size();
+        mPart = (KEPT)mPresent / mUnits.size();
 }
 
 S32 EECPPersonnelRequest::FUN_00481d95(U32 major, U32 minor, FSFile &file)
@@ -334,7 +334,7 @@ bool EECPPersonnelRequest::FUN_0048206e(EEComplexUnit *unit)
                 (*i).mUnit = NULL;
                 mPresent--;
                 mUnits.erase(i);
-                mPart = mUnits.size() > 0 ? (float)mPresent / mUnits.size() : 1.0f;
+                mPart = mUnits.size() > 0 ? (KEPT)mPresent / mUnits.size() : 1.0f;
                 result = true;
                 break;
             }
@@ -367,7 +367,7 @@ S32 EECPPersonnelRequest::FUN_004820f0(U32 major, U32 minor)
             i = mUnits.erase(i);
         }
     }
-    mPart = mUnits.size() > 0 ? (float)mPresent / mUnits.size() : 1.0f;
+    mPart = mUnits.size() > 0 ? (KEPT)mPresent / mUnits.size() : 1.0f;
     FUN_00481c6b();
     if (major == 0 && minor < 222)
         mUntil = mTime + kPatience;
@@ -433,9 +433,9 @@ bool EECPPersonnelRequest::FUN_00482344(EEComplexUnit *from, EEComplexUnit *to)
     return result;
 }
 
-float EECPPersonnelRequest::FUN_00484d5a()
+KEPT EECPPersonnelRequest::FUN_00484d5a()
 {
-    mPart = mUnits.size() > 0 ? (float)mPresent / mUnits.size() : 0.0f;
+    mPart = mUnits.size() > 0 ? (KEPT)mPresent / mUnits.size() : 0.0f;
     return mPart;
 }
 

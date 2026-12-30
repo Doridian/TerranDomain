@@ -264,7 +264,7 @@ void EEActiveGroup::FUN_005db641()
         slotX += slots[i].mLocation.GetX();
         slotY += slots[i].mLocation.GetY();
     }
-    float slotTotal = (float)slotCount;
+    float slotTotal = (KEPT)slotCount;
     slotX /= slotTotal;
     slotY /= slotTotal;
 
@@ -283,14 +283,14 @@ void EEActiveGroup::FUN_005db641()
     }
     float speed = mSpeed.mAverage;
     unit = NULL;
-    unitX /= (float)FUN_0055d82a();
-    unitY /= (float)FUN_0055d82a();
+    unitX /= (KEPT)FUN_0055d82a();
+    unitY /= (KEPT)FUN_0055d82a();
 
     if (!mUnknownb6 || radius >= 1.0f || speed <= 0.5f) {
         to.SetXY(destination.GetX(), destination.GetY());
         nearest = bounds.FUN_005dfafc(to);
         float distance = nearest.DistanceToSquared(to);
-        float width = bounds.GetWidth();
+        KEPT width = bounds.GetWidth();
         float height = bounds.GetHeight();
         float size = width > height ? width : height;
         if (!bounds.FUN_0040ddc6(to) && size * size < distance) {
@@ -298,8 +298,8 @@ void EEActiveGroup::FUN_005db641()
             std::vector<float> distances;
             float x = slotX - unitX;
             float y = unitY - slotY;
-            float across0 = UMAbs(x);
-            float along0 = UMAbs(y);
+            KEPT across0 = UMAbs(x);
+            KEPT along0 = UMAbs(y);
             x /= along0 + across0;
             across0 = UMAbs(x);
             along0 = UMAbs(y);
@@ -391,7 +391,7 @@ void EEActiveGroup::FUN_005db641()
         if (unit == NULL)
             continue;
         unit->SetUnknown298(i);
-        unit->SetUnknown2dc((S32)((float)i / slotTotal * 4.0f));
+        unit->SetUnknown2dc((S32)((KEPT)i / slotTotal * 4.0f));
         if (unit->GetCurrentGoal() == NULL)
             idleCount++;
 
@@ -663,37 +663,37 @@ bool EEActiveGroup::FUN_005dd2d8(EEComplexUnit *unit, EEActiveGroupKind kind)
     return isOfKind;
 }
 
-float EEActiveGroup::FUN_005dd355(EEComplexUnit *unit)
+KEPT EEActiveGroup::FUN_005dd355(EEComplexUnit *unit)
 {
     return mUnknownb6 ? mSpeed.mAverage : unit->mUpgrade->mSpeed;
 }
 
-float EEActiveGroup::FUN_005dd373(EEComplexUnit *unit)
+KEPT EEActiveGroup::FUN_005dd373(EEComplexUnit *unit)
 {
     return mUnknownb6 ? mAcceleration.mAverage : unit->mUpgrade->mAcceleration;
 }
 
-float EEActiveGroup::FUN_005dd391(EEComplexUnit *unit)
+KEPT EEActiveGroup::FUN_005dd391(EEComplexUnit *unit)
 {
     return mUnknownb6 ? mMaxAngularVelocity.mAverage : unit->mUpgrade->mMaxAngularVelocity;
 }
 
-float EEActiveGroup::FUN_005dd3b2(EEComplexUnit *unit)
+KEPT EEActiveGroup::FUN_005dd3b2(EEComplexUnit *unit)
 {
     return mUnknownb6 ? mAngularAcceleration.mAverage : unit->mUpgrade->mAngularAcceleration;
 }
 
-float EEActiveGroup::FUN_005dd3d3(EEComplexUnit *unit)
+KEPT EEActiveGroup::FUN_005dd3d3(EEComplexUnit *unit)
 {
     return mUnknownb6 ? mPerSpeed : unit->mUpgrade->mPerSpeed;
 }
 
-float EEActiveGroup::FUN_005dd3f4(EEComplexUnit *unit)
+KEPT EEActiveGroup::FUN_005dd3f4(EEComplexUnit *unit)
 {
     return mUnknownb6 ? mPerAcceleration : unit->mUpgrade->mPerAcceleration;
 }
 
-float EEActiveGroup::FUN_005dd415(EEComplexUnit *unit)
+KEPT EEActiveGroup::FUN_005dd415(EEComplexUnit *unit)
 {
     return mUnknownb6 ? mPerAngularAcceleration : unit->mUpgrade->mPerAngularAcceleration;
 }
@@ -744,7 +744,7 @@ void EEActiveGroup::FUN_005dd463()
                         x = storage->GetTileX();
                         y = storage->GetTileY();
                     }
-                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((float)x, (float)y), true, true, false, 0.0f, false, 0),
+                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((KEPT)x, (KEPT)y), true, true, false, 0.0f, false, 0),
                                        false, 0);
                     unit->EnterState(kStatePrepareToMove);
                 }
@@ -772,10 +772,10 @@ void EEActiveGroup::FUN_005dd463()
                         }
                     }
                 } else if (GetUnknownb5() && unit->GetCurrentGoal() != NULL) {
-                    unit->FUN_004412d4(new EEUGLocation(GE2DPoint((float)resource->GetTileX(), (float)resource->GetTileY()), true,
+                    unit->FUN_004412d4(new EEUGLocation(GE2DPoint((KEPT)resource->GetTileX(), (KEPT)resource->GetTileY()), true,
                                                         true, false, 0.0f, false, 0), 0);
                 } else {
-                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((float)resource->GetTileX(), (float)resource->GetTileY()), true,
+                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((KEPT)resource->GetTileX(), (KEPT)resource->GetTileY()), true,
                                                         true, false, 0.0f, false, 0), false, 0);
                     unit->EnterState(kStatePrepareToMove);
                 }
@@ -1098,10 +1098,10 @@ void EEActiveGroup::FUN_005de545(EEComplexUnit *target, S32 x, S32 y)
         others->FUN_005dee09();
         if (others->FUN_0055d82a() > 0) {
             others->FUN_005f707b(mFormation);
-            float toX = (float)x;
+            float toX = (KEPT)x;
             GEVector way;
             way.SetX(toX + 0.5f - others->FUN_004039d7()->GetX());
-            float toY = (float)y;
+            float toY = (KEPT)y;
             way.SetY(toY + 0.5f - others->FUN_004039d7()->GetY());
             float yaw = UMArcTan2(-way.GetX(), way.GetY());
             others->FUN_005dd436(new EEUGLocation(GE2DPoint(toX, toY), true, true, true, yaw, false, 0),
@@ -1211,14 +1211,14 @@ void EEActiveGroup::FUN_005deb70(S32 x, S32 y)
         } else {
             FUN_005f6e9e(unit);
             if (unit->mHitPoints > 0 && unit->mUpgrade->mSpeed > 0.0f) {
-                to.SetXY((float)x, (float)y);
+                to.SetXY((KEPT)x, (KEPT)y);
                 RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
                 if (tile != NULL && unit->mTileX != -10000) {
                     for (RTSTileUnit *other = tile->mFirstUnit; other != NULL; other = other->mNext) {
                         if (((EEUnit *)other->mUnit)->mClass->mField_194 > 1 && !((EEUnit *)other->mUnit)->FUN_006167c7(unit)) {
                             unit->FUN_0061680d((EEUnit *)other->mUnit, &toX, &toY);
                             if (EEWorld::DAT_00918300.GetMap()->GetTile(toX, toY) != NULL) {
-                                to.SetXY((float)toX, (float)toY);
+                                to.SetXY((KEPT)toX, (KEPT)toY);
                                 break;
                             }
                         }
@@ -1276,14 +1276,14 @@ void EEActiveGroup::FUN_005dee6a(S32 x, S32 y)
         } else {
             FUN_005f6e9e(unit);
             if (unit->mHitPoints > 0 && unit->mUpgrade->mSpeed > 0.0f) {
-                to.SetXY((float)x, (float)y);
+                to.SetXY((KEPT)x, (KEPT)y);
                 RTSTile *tile = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y);
                 if (tile != NULL && unit->mTileX != -10000) {
                     for (RTSTileUnit *other = tile->mFirstUnit; other != NULL; other = other->mNext) {
                         if (((EEUnit *)other->mUnit)->mClass->mField_194 > 1 && !((EEUnit *)other->mUnit)->FUN_006167c7(unit)) {
                             unit->FUN_0061680d((EEUnit *)other->mUnit, &toX, &toY);
                             if (EEWorld::DAT_00918300.GetMap()->GetTile(toX, toY) != NULL) {
-                                to.SetXY((float)toX, (float)toY);
+                                to.SetXY((KEPT)toX, (KEPT)toY);
                                 break;
                             }
                         }
@@ -1342,7 +1342,7 @@ bool EEActiveGroup::FUN_005df185(const GE3DPoint &location)
         if (unit != NULL) {
             EEUnitClass *unitClass = ((EEComplexUnit *)unit)->mClass;
             if (location.DistanceToSquared(i->second)
-                < (float)(((EEComplexUnit *)unit)->FUN_005e7c22()->GetInnerCollisionSphere() * 0.5f) * (float)(unitClass->GetInnerCollisionSphere() * 0.5f))
+                < (KEPT)(((EEComplexUnit *)unit)->FUN_005e7c22()->GetInnerCollisionSphere() * 0.5f) * (KEPT)(unitClass->GetInnerCollisionSphere() * 0.5f))
                 isTaken = true;
         }
     }

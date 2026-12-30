@@ -213,7 +213,7 @@ S32 EEE3DShield::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 S32 EEE3DShield::Slot4c()
 {
     S32 result = keseOK;
-    float tick = gPhysicsThread->GetTickTime();
+    KEPT tick = gPhysicsThread->GetTickTime();
 
     if (mUnit->mHitPoints > 0) {
         mAge += tick / mEffect->GetField_8c();

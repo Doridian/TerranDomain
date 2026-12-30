@@ -28,7 +28,7 @@ void EEUCSeaAnimal::FUN_006070b8(EEUnit *unit, std::vector<GE3DPoint> *path, boo
 {
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
     float height = ((EEComplexUnit *)unit)->mModel.GetLocation().GetZ();
-    float way;
+    KEPT way;
     float target;
     bool isSurfacing = true;
 
@@ -46,7 +46,7 @@ void EEUCSeaAnimal::FUN_006070b8(EEUnit *unit, std::vector<GE3DPoint> *path, boo
             isSurfacing = false;
         way = UMAbs(height - target);
         if (mIndex == kUnitDolphin) {
-            float step = gPhysicsThread->FUN_005531a8(0.2f, 1.2f);
+            KEPT step = gPhysicsThread->FUN_005531a8(0.2f, 1.2f);
             if (height < target)
                 height = height + step;
             else
@@ -55,7 +55,7 @@ void EEUCSeaAnimal::FUN_006070b8(EEUnit *unit, std::vector<GE3DPoint> *path, boo
             if (kJumping < height)
                 height = kJumping;
         } else {
-            float step = gPhysicsThread->FUN_005531a8(0.2f, 0.48f);
+            KEPT step = gPhysicsThread->FUN_005531a8(0.2f, 0.48f);
             if (height < target)
                 height = height + step;
             else

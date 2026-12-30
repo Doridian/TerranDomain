@@ -97,7 +97,7 @@ static S32 FUN_006587bc(const GE2DPoint &mouse, EEUIFMainGame *form, S32 command
                     if (unitClass->FUN_00605664())
                         factor = DAT_008d200c[family][ammoType];
 
-                    float damage = factor;
+                    KEPT damage = factor;
                     if (damage > 0.0f)
                         gMouse->mPointer = kPointerAttack;
                 }
@@ -159,7 +159,7 @@ S32 FUN_00658a2c(const GE2DPoint &mouse, EEUIFMainGame *form)
     return FUN_006587bc(mouse, form, kModeAirport15, 12);
 }
 
-static inline float GetMinRange(EEUnitClass *unitClass)
+static inline KEPT GetMinRange(EEUnitClass *unitClass)
 {
     return unitClass->GetMinRange();
 }

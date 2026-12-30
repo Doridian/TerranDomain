@@ -291,7 +291,7 @@ void EEUICPortrait::FUN_0064297d()
 
                 rectangle.SetTopLeft(mRectangle.GetTopLeft());
                 rectangle.SetBottom(mRectangle.GetHeight() * 0.5f + rectangle.GetTop() + 1.0f);
-                rectangle.SetRight((float)(time - unit->mUnknown27c) / (float)time * mRectangle.GetWidth() + rectangle.GetLeft());
+                rectangle.SetRight((KEPT)(time - unit->mUnknown27c) / (KEPT)time * mRectangle.GetWidth() + rectangle.GetLeft());
                 mProductBar->SetRectangle(rectangle);
 
                 S32 whole = unit->GetUpgrade()->GetLevel(improvement) == 1
@@ -303,8 +303,8 @@ void EEUICPortrait::FUN_0064297d()
                 float left = rectangle.GetLeft();
 
                 rectangle.SetRight(mRectangle.GetWidth()
-                                       * (((float)whole - unit->GetPlayer()->FUN_00642e87(unit->GetClass()->GetIndex()))
-                                          / (float)whole)
+                                       * (((KEPT)whole - unit->GetPlayer()->FUN_00642e87(unit->GetClass()->GetIndex()))
+                                          / (KEPT)whole)
                                    + left + 1.0f);
                 rectangle.SetTop(mRectangle.GetHeight() * 0.5f + mRectangle.GetTop());
                 rectangle.SetBottom(mRectangle.GetBottom() + 1.0f);
@@ -319,8 +319,8 @@ void EEUICPortrait::FUN_0064297d()
                 float left = rectangle.GetLeft();
 
                 rectangle.SetRight(mRectangle.GetWidth()
-                                       * (((float)whole - unit->GetPlayer()->FUN_00642e87(unit->GetClass()->GetIndex()))
-                                          / (float)whole)
+                                       * (((KEPT)whole - unit->GetPlayer()->FUN_00642e87(unit->GetClass()->GetIndex()))
+                                          / (KEPT)whole)
                                    + left + 1.0f);
                 rectangle.SetTop(mRectangle.GetTop());
                 rectangle.SetBottom(mRectangle.GetBottom() + 1.0f);
@@ -341,7 +341,7 @@ void EEUICPortrait::FUN_0064297d()
 
                     rectangle.SetTopLeft(GE2DPoint(mRectangle.GetLeft(), mRectangle.GetTop()));
                     rectangle.SetBottom(mRectangle.GetHeight() + rectangle.GetTop());
-                    rectangle.SetRight((float)(time - unit->mUnknown27c) / (float)time * mRectangle.GetWidth()
+                    rectangle.SetRight((KEPT)(time - unit->mUnknown27c) / (KEPT)time * mRectangle.GetWidth()
                                        + rectangle.GetLeft());
                     mProductBar->SetRectangle(rectangle);
                 }

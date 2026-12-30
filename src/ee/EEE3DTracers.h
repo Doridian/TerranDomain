@@ -31,7 +31,7 @@ public:
     virtual S32 Slot4c();
 
     const GEColor &GetColor() const { return mColor; }             // (our name)
-    float GetDrawnProgress() const { return mDrawnProgress; }       // (our name)
+    KEPT GetDrawnProgress() const { return mDrawnProgress; }       // (our name)
 
 protected:
     GE3DLine mPath;                                 // 74 the direction is as long as the way

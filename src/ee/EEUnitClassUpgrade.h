@@ -34,7 +34,7 @@ public:
     EEUnitClassUpgrade(EEUnitClass *unitClass);
     virtual ~EEUnitClassUpgrade();
 
-    float GetUnknown90() const { return mUnknown90; }       // (our name)
+    KEPT GetUnknown90() const { return mUnknown90; }       // (our name)
     S32 GetField350() const { return mField_350; }          // (our name)
 
     virtual void FUN_00627855(EEUnitClassUpgrade *from);
@@ -69,31 +69,31 @@ public:
     S32 GetLevel(S32 improvement) { return mImprovement.FUN_00626954(improvement); }    // (our name)
     U32 GetImprovementCount() const { return mImprovement.GetTotal(); }                 // (our name)
     EEButtonObject *GetButton() const { return mButton; }                               // (our name)
-    float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
-    float GetAreaEffect() const { return mAreaEffect; }
-    float GetField_e8() const { return mField_e8; }
-    float GetUnknownc0() const { return mUnknownc0; }
-    float GetUnknownf8() const { return mUnknownf8; }
-    float GetConversionPercent() const { return mConversionPercent; }
-    float GetField_240() const { return mField_240; }
+    KEPT GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
+    KEPT GetAreaEffect() const { return mAreaEffect; }
+    KEPT GetField_e8() const { return mField_e8; }
+    KEPT GetUnknownc0() const { return mUnknownc0; }
+    KEPT GetUnknownf8() const { return mUnknownf8; }
+    KEPT GetConversionPercent() const { return mConversionPercent; }
+    KEPT GetField_240() const { return mField_240; }
     S32 GetField_38c() const { return mField_38c; }
-    float GetUnknown84() const { return mUnknown84; }
+    KEPT GetUnknown84() const { return mUnknown84; }
     U32 GetField_2f0(U32 index) const { return index < 4 ? mField_2f0[index] : 0; }
-    float GetAttack() const { return mAttack; }
-    float GetLeadership() const { return mLeadership; }
-    float GetRange() const { return mRange; }
-    float GetUnknown94() const { return mUnknown94; }
-    float GetLineOfSight() const { return mLineOfSight; }
-    float GetSpeed() const { return mSpeed; }
-    float GetPerSpeed() const { return mPerSpeed; }
-    float GetPerMaxAngularVelocity() const { return mPerMaxAngularVelocity; }
-    float GetAcceleration() const { return mAcceleration; }
-    float GetPerAcceleration() const { return mPerAcceleration; }
-    float GetUnknownbc() const { return mUnknownbc; }
-    float GetPerAngularAcceleration() const { return mPerAngularAcceleration; }
-    float GetAngularAcceleration() const { return mAngularAcceleration; }
-    float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
-    float GetArmor(S32 kind) const { return mArmor[kind]; }
+    KEPT GetAttack() const { return mAttack; }
+    KEPT GetLeadership() const { return mLeadership; }
+    KEPT GetRange() const { return mRange; }
+    KEPT GetUnknown94() const { return mUnknown94; }
+    KEPT GetLineOfSight() const { return mLineOfSight; }
+    KEPT GetSpeed() const { return mSpeed; }
+    KEPT GetPerSpeed() const { return mPerSpeed; }
+    KEPT GetPerMaxAngularVelocity() const { return mPerMaxAngularVelocity; }
+    KEPT GetAcceleration() const { return mAcceleration; }
+    KEPT GetPerAcceleration() const { return mPerAcceleration; }
+    KEPT GetUnknownbc() const { return mUnknownbc; }
+    KEPT GetPerAngularAcceleration() const { return mPerAngularAcceleration; }
+    KEPT GetAngularAcceleration() const { return mAngularAcceleration; }
+    KEPT GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
+    KEPT GetArmor(S32 kind) const { return mArmor[kind]; }
     S32 GetFlightTime() const { return mFlightTime; }
     S32 GetPower() const { return mPower; }
     S32 GetReloadTime() const { return mReloadTime; }       // (our name)

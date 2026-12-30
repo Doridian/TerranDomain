@@ -409,7 +409,7 @@ U32 EECPMilitaryAidPackage::FUN_004813ae(EETown *town)
 
     mNeed = need;
 
-    float least = mComputer->mUnknownc48;
+    KEPT least = mComputer->mUnknownc48;
 
     if (need <= least) {
         FUN_00480c4d(kAidAtEase);
@@ -426,11 +426,11 @@ U32 EECPMilitaryAidPackage::FUN_0048143e(EETown *town)
     U32 enemy = 0;
     U32 pause = kPauseUnknown3;
 
-    float need = commander->FUN_0047a686(town, enemy);
+    KEPT need = commander->FUN_0047a686(town, enemy);
 
     mNeed = need;
 
-    float least = mComputer->mUnknownc48;
+    KEPT least = mComputer->mUnknownc48;
 
     if (need <= least) {
         FUN_00480c4d(kAidAtEase);
@@ -447,11 +447,11 @@ U32 EECPMilitaryAidPackage::FUN_0048149d(EETown *town)
     U32 enemy = 0;
     U32 pause = kPauseAtEase;
 
-    float need = commander->FUN_0047a686(town, enemy);
+    KEPT need = commander->FUN_0047a686(town, enemy);
 
     mNeed = need;
 
-    float least = mComputer->mUnknownc48;
+    KEPT least = mComputer->mUnknownc48;
 
     if (need > least) {
         FUN_00480c4d(kAidDefends);
@@ -466,11 +466,11 @@ U32 EECPMilitaryAidPackage::FUN_004814f3(EETown *town)
     U32 enemy = 0;
     U32 pause = kPauseUnknown2;
 
-    float need = commander->FUN_0047a686(town, enemy);
+    KEPT need = commander->FUN_0047a686(town, enemy);
 
     mNeed = need;
 
-    float least = mComputer->mUnknownc48;
+    KEPT least = mComputer->mUnknownc48;
 
     if (need <= least) {
         FUN_00480c4d(kAidAtEase);

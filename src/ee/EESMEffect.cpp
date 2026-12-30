@@ -2493,7 +2493,7 @@ void EESMEffect::FUN_005b1f5b()
                                 for (j = 0; j < others.size(); j++)
                                     group->FUN_005db455(others[j], true);
                                 group->FUN_005dee09();
-                                group->FUN_005dd436(new EEUGLocation(GE2DPoint((float)meeting.GetX(), (float)meeting.GetY()),
+                                group->FUN_005dd436(new EEUGLocation(GE2DPoint((KEPT)meeting.GetX(), (KEPT)meeting.GetY()),
                                                                      true, true, false, 0.0f, false, 0),
                                                     false);
                                 group->mUnknown6c = kStatePrepareToMove;
@@ -2540,7 +2540,7 @@ void EESMEffect::FUN_005b1f5b()
 
             if (isDone || target->GetTile() == NULL)
                 continue;
-            GE2DPoint place((float)target->GetTileX(), (float)target->GetTileY());
+            GE2DPoint place((KEPT)target->GetTileX(), (KEPT)target->GetTileY());
             group->FUN_005dee09();
             EEComplexUnit *first = group->FUN_004039d7();
             if (first == NULL)
@@ -2548,7 +2548,7 @@ void EESMEffect::FUN_005b1f5b()
             switch (mUnknown160) {
             case kOrderPatrol: {
                 EEUGPatrol *goal = new EEUGPatrol(true);
-                GE2DPoint start((float)first->GetTileX(), (float)first->GetTileY());
+                GE2DPoint start((KEPT)first->GetTileX(), (KEPT)first->GetTileY());
                 goal->GetPatrolGroup()->FUN_00552616(start, number);
                 goal->GetPatrolGroup()->FUN_00552616(place, number);
                 first->GetPlayer()->FUN_005545c9(goal->GetPatrolGroup());
@@ -2626,8 +2626,8 @@ void EESMEffect::FUN_005b32cb()
         if (!isOffTheMap && !area->FUN_005aa1bf()) {
             area->FUN_005aa1e1(tiles);
             S32 tile = gPhysicsThread->FUN_005531c2(0, tiles.size() - 1);
-            inside.SetX((float)tiles[tile].GetX());
-            inside.SetY((float)tiles[tile].GetY());
+            inside.SetX((KEPT)tiles[tile].GetX());
+            inside.SetY((KEPT)tiles[tile].GetY());
             place = inside;
         }
 
@@ -2649,7 +2649,7 @@ void EESMEffect::FUN_005b32cb()
                     // it leaves the map, and comes back where it was if nothing else is said
                     if (unit->GetClass()->Slot54()) {
                         for (EEComplexUnit *part = unit; part != NULL; part = part->mUnknown1d0)
-                            part->FUN_004ac71b(U2DPoint<float>((float)part->GetTileX(), (float)part->GetTileY()));
+                            part->FUN_004ac71b(U2DPoint<float>((KEPT)part->GetTileX(), (KEPT)part->GetTileY()));
                     } else {
                         location = unit->mModel.GetLocation();
                         unit->FUN_004ac71b(U2DPoint<float>(location.GetX(), location.GetY()));
@@ -2789,7 +2789,7 @@ void EESMEffect::FUN_005b32cb()
             case kOrderPatrol: {
                 EEUGPatrol *goal = new EEUGPatrol(true);
                 if (first != NULL && first->GetTileX() != kNoTile && first->GetTileY() != kNoTile) {
-                    GE2DPoint start((float)first->GetTileX(), (float)first->GetTileY());
+                    GE2DPoint start((KEPT)first->GetTileX(), (KEPT)first->GetTileY());
                     goal->GetPatrolGroup()->FUN_00552616(start, number);
                     goal->GetPatrolGroup()->FUN_00552616(place, number);
                     first->GetPlayer()->FUN_005545c9(goal->GetPatrolGroup());

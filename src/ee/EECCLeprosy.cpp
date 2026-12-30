@@ -111,7 +111,7 @@ S32 EECCLeprosy::Slot38(EECalamity *calamity, float milliseconds)
 {
     S32 result = EECalamityClass::FUN_004a8815(calamity, milliseconds, calamity->mIntPlaceHolder1);
 
-    if (calamity->GetTimeAlive() >= (float)mWait && !calamity->mBoolPlaceHolder1) {
+    if (calamity->GetTimeAlive() >= (KEPT)mWait && !calamity->mBoolPlaceHolder1) {
         FUN_004ab91b(calamity);
         calamity->mBoolPlaceHolder1 = true;
     }
@@ -163,7 +163,7 @@ void EECCLeprosy::FUN_004ab91b(EECalamity *calamity)
     FUN_004ab5df(calamity, tiles);
     center.SetX(location.GetX());
     center.SetY(location.GetY());
-    FUN_00636262(center, (float)mRadius, units);
+    FUN_00636262(center, (KEPT)mRadius, units);
     EEContagionHelper *helper = EEWorld::DAT_00918300.FUN_0052e5ed()->FUN_004af5a8(calamity->GetIntPlaceHolder1());
     for (S32 i = units.size() - 1; i >= 0; i--) {
         EEComplexUnit *unit = units[i];

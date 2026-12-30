@@ -436,7 +436,7 @@ static void FUN_005371bf()
     VERIFY(1351, gMouse != NULL);
     theResult = gMouse->FUN_00510abc(DAT_00919794->GetScreen(DAT_00918ea8.GetScreenID()));
     VERIFY(1355, theResult == keseOK);
-    gMouse->SetBounds(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+    gMouse->SetBounds(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
     gMouse->SetPosition(GE2DPoint(512.0f, 384.0f));
     gMouse->mUnknown88 = DAT_00918ea8.mValues.mMouseSensitivity;
     gMouse->mPointer = 0;

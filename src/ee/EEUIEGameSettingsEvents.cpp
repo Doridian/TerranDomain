@@ -711,7 +711,7 @@ static S32 FUN_005c76a2(UIForm *form, U32 &mode)
         DAT_00918ea8.mValues.mReverbEnabled = false;
     DAT_00918ea8.mValues.mMusicVolume = DAT_00919844->GetVolume();
 
-    float speed = sensitivity->GetCurrentRangeValue() * 0.01f;
+    KEPT speed = sensitivity->GetCurrentRangeValue() * 0.01f;
 
     if (speed < DAT_00830adc)
         speed = DAT_00830adc;
@@ -1098,7 +1098,7 @@ S32 EEUIEGrabScroll::ProcessEvent(UIForm *form, UIEntity *)
 S32 EEUIEKeyboardScroll::ProcessEvent(UIForm *, UIEntity *)
 {
     float x = 0.0f;
-    float y = 0.0f;
+    KEPT y = 0.0f;
 
     switch (mDirection) {
     case 0:
@@ -1121,8 +1121,8 @@ S32 EEUIEKeyboardScroll::ProcessEvent(UIForm *, UIEntity *)
 S32 EEUIEHotKeyZoom::ProcessEvent(UIForm *, UIEntity *)
 {
     float zoom = EEWorld::DAT_00918300.GetCamera().GetZoom();
-    float angle = zoom * kUMHalfPi;
-    float step = CLAMP(UMCos(kUMHalfPi - angle), 0.0f, 1.0f);
+    KEPT angle = zoom * kUMHalfPi;
+    KEPT step = CLAMP(UMCos(kUMHalfPi - angle), 0.0f, 1.0f);
 
     if (DAT_00918ea8.mValues.mUnknown5a1) {
         if (!EEWorld::DAT_00918300.mUnknownba0 && EEWorld::DAT_00918300.GetCamera().mMode == 3) {

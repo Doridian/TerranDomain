@@ -77,13 +77,13 @@ public:
     bool GetUnknownb5() const { return mUnknownb5; }
 
     // what they all go by, or the unit's own
-    float FUN_005dd355(EEComplexUnit *unit);                            // speed
-    float FUN_005dd373(EEComplexUnit *unit);                            // acceleration
-    float FUN_005dd391(EEComplexUnit *unit);                            // angular velocity
-    float FUN_005dd3b2(EEComplexUnit *unit);                            // angular acceleration
-    float FUN_005dd3d3(EEComplexUnit *unit);                            // 1 / speed
-    float FUN_005dd3f4(EEComplexUnit *unit);                            // 1 / acceleration
-    float FUN_005dd415(EEComplexUnit *unit);                            // 1 / angular acceleration
+    KEPT FUN_005dd355(EEComplexUnit *unit);                            // speed
+    KEPT FUN_005dd373(EEComplexUnit *unit);                            // acceleration
+    KEPT FUN_005dd391(EEComplexUnit *unit);                            // angular velocity
+    KEPT FUN_005dd3b2(EEComplexUnit *unit);                            // angular acceleration
+    KEPT FUN_005dd3d3(EEComplexUnit *unit);                            // 1 / speed
+    KEPT FUN_005dd3f4(EEComplexUnit *unit);                            // 1 / acceleration
+    KEPT FUN_005dd415(EEComplexUnit *unit);                            // 1 / angular acceleration
 
     // each takes out the units that can't do something
     void FUN_005de44a();                                                // and the citizens
@@ -149,49 +149,49 @@ inline void EEComplexUnit::ClearActiveGroup()
     mActiveGroup = NULL;
 }
 
-inline float EEComplexUnit::FUN_0046123f()
+inline KEPT EEComplexUnit::FUN_0046123f()
 {
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd355(this);
     return mUpgrade->GetSpeed();
 }
 
-inline float EEComplexUnit::FUN_0054a4ca()
+inline KEPT EEComplexUnit::FUN_0054a4ca()
 {
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd373(this);
     return mUpgrade->GetAcceleration();
 }
 
-inline float EEComplexUnit::FUN_0054a4e7()
+inline KEPT EEComplexUnit::FUN_0054a4e7()
 {
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd391(this);
     return mUpgrade->GetMaxAngularVelocity();
 }
 
-inline float EEComplexUnit::FUN_0054a504()
+inline KEPT EEComplexUnit::FUN_0054a504()
 {
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd3b2(this);
     return mUpgrade->GetAngularAcceleration();
 }
 
-inline float EEComplexUnit::FUN_0054a521()
+inline KEPT EEComplexUnit::FUN_0054a521()
 {
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd3f4(this);
     return mUpgrade->GetPerAcceleration();
 }
 
-inline float EEComplexUnit::FUN_0054a53e()
+inline KEPT EEComplexUnit::FUN_0054a53e()
 {
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd415(this);
     return mUpgrade->GetPerAngularAcceleration();
 }
 
-inline float EEComplexUnit::FUN_00626391()
+inline KEPT EEComplexUnit::FUN_00626391()
 {
     if (mActiveGroup != NULL)
         return mActiveGroup->FUN_005dd3d3(this);

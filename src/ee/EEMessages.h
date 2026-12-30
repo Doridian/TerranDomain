@@ -1318,7 +1318,7 @@ public:
     virtual void Execute() {}
     virtual char *GetMessageLabel() const;
 
-    float GetPing() const { return mPing; }
+    KEPT GetPing() const { return mPing; }
 
     UWideString mName;
     U32 mType;

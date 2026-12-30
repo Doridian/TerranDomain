@@ -17,7 +17,7 @@ public:
     void FUN_00609869(EEUnit *container, const U2DPoint<S32> &unitsAt, const U2DPoint<S32> &containerAt,
                       const U2DPoint<S32> &toward, bool onWater, U2DPoint<S32> &place);
     // the same, and how far that is for the units; kOffTheMap without
-    float FUN_00609c7b(EEUnit *container, const U2DPoint<S32> &unitsAt, const U2DPoint<S32> &containerAt,
+    KEPT FUN_00609c7b(EEUnit *container, const U2DPoint<S32> &unitsAt, const U2DPoint<S32> &containerAt,
                        const U2DPoint<S32> &toward, bool onWater, U2DPoint<S32> &place);
     // whether what's in it gets out at any place (our name)
     bool IsUnloadedAnywhere() const { return mIndex == kUnitSiegeTower || mIndex == kUnitHeavySiegeTower; }

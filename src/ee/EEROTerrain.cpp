@@ -520,8 +520,8 @@ void EEROTerrain::FUN_00508a49()
 
     if (DAT_00912c60 == NULL)
         FUN_00507029();
-    float across = (float)map->mSize;
-    float playable = (float)map->mPlayableWidth;
+    float across = (KEPT)map->mSize;
+    float playable = (KEPT)map->mPlayableWidth;
     GE2DPoint leftCorner(0.0f, across - playable - 1.0f);
     GE2DPoint topCorner(playable + 1.0f, across);
     GE2DPoint bottomCorner(across - playable - 1.0f, 0.0f);
@@ -561,7 +561,7 @@ void EEROTerrain::FUN_00508a49()
     DAT_00912c60->GetVertexArray(0)->GetPoint(second, 6);
 
     float vEdge = (1.0f - first.DistanceTo(second) / height) * 0.5f;
-    float scale = 1.0f / kCloudSize;
+    KEPT scale = 1.0f / kCloudSize;
 
     width = scale * width;
     height = scale * height;
@@ -642,7 +642,7 @@ void EEROTerrain::FUN_00509219()
     if (next > kTimesOfDay - 1)
         next = kTimesOfDay - 1;
 
-    float rest = 1.0f - fraction;
+    KEPT rest = 1.0f - fraction;
 
     top.SetRed(DAT_00912910[3][index].GetRed() * rest + DAT_00912910[3][next].GetRed() * fraction);
     top.SetGreen(DAT_00912910[3][index].GetGreen() * rest + DAT_00912910[3][next].GetGreen() * fraction);
@@ -677,8 +677,8 @@ void EEROTerrain::FUN_00509219()
     DAT_00912c5c->GetVertexArray(0)->SetColor(horizon, 1);
     DAT_00912c5c->GetVertexArray(0)->SetColor(horizon, 2);
     DAT_00912c5c->GetVertexArray(0)->SetColor(horizon, 3);
-    float across = (float)map->mSize;
-    float playable = (float)map->mPlayableWidth;
+    float across = (KEPT)map->mSize;
+    float playable = (KEPT)map->mPlayableWidth;
     GE2DPoint leftCorner(0.0f, across - playable - 1.0f);
     GE2DPoint topCorner(playable + 1.0f, across);
     GE2DPoint bottomCorner(across - playable - 1.0f, 0.0f);

@@ -45,7 +45,7 @@ S32 EEUCNavalPriest::FUN_0061b677(EEComplexUnit *unit, U32 trigger)
         // when all of it is under water
         unit->FUN_00616b0c(location);
         shown->GetLocation().Apply(model->GetInternalTransform(shown->GetFrame()), place);
-        float scale = shown->GetScale();
+        KEPT scale = shown->GetScale();
         place.Scale(scale, scale, scale);
         place.SetPosition(location);
         box = model->GetBoundingBox(unit->mModel.GetFrame());

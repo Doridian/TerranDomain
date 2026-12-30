@@ -41,7 +41,7 @@ const U32 kSet98 = 98;
 const GEColor DAT_009416e0(0.0f, 1.0f, 0.0f);
 const GEColor DAT_009416d0(1.0f, 1.0f, 1.0f);
 
-float EEMap::FUN_006040f1(U32 x, U32 y)
+KEPT EEMap::FUN_006040f1(U32 x, U32 y)
 {
     if (GetTile(x, y) == NULL)
         return -1.0f;
@@ -49,7 +49,7 @@ float EEMap::FUN_006040f1(U32 x, U32 y)
     return MAX(mesh.GetZ(x, y), MAX(mesh.GetZ(x + 1, y), MAX(mesh.GetZ(x, y + 1), mesh.GetZ(x + 1, y + 1))));
 }
 
-float EEMap::FUN_0060427f(U32 x, U32 y)
+KEPT EEMap::FUN_0060427f(U32 x, U32 y)
 {
     if (GetTile(x, y) == NULL)
         return -1.0f;
@@ -122,7 +122,7 @@ void FUN_006022e3(const Class_00409914 &tile, U32 player, S32 technology, S32 di
             walls.push_back(units[i]);
     S32 part = 0;
     for (std::vector<EEUnit *>::iterator wall = walls.begin(); 4 >= part && wall != walls.end(); part++, ++wall) {
-        health = MIN(health, (float)(*wall)->mHitPoints / (*wall)->mUpgrade->mHitPoints);
+        health = MIN(health, (KEPT)(*wall)->mHitPoints / (*wall)->mUpgrade->mHitPoints);
         EEComplexUnit *made =
             (EEComplexUnit *)FUN_0062f192((EEComplexUnit *)*wall, owner->GetPlayerNumber(), unitClass);
         place = made->mModel.GetLocation();
@@ -601,7 +601,7 @@ bool FUN_006036c7(const std::vector<U2DPoint<S32> > &tiles)
     for (std::vector<U2DPoint<S32> >::const_iterator i = tiles.begin(); canBuild && i != tiles.end(); ++i) {
         S32 why = map->FUN_00517c10(i->GetX(), i->GetY());
         if (map->FUN_0040dd00(*i) != NULL) {
-            float z = map->FUN_0060427f(i->GetX(), i->GetY());
+            KEPT z = map->FUN_0060427f(i->GetX(), i->GetY());
             if (lowest >= z)
                 lowest = z;
             z = map->FUN_006040f1(i->GetX(), i->GetY());
@@ -632,7 +632,7 @@ void EEUCGate::FUN_00604e69(EEComplexUnit *unit)
             if (kClosed > opening)
                 opening = kClosed;
         }
-        float all = (float)opening;
+        float all = (KEPT)opening;
         unit->SetUnknown228(all);
         FUN_006030ea(unit)->SetUnknown228(all);
         FUN_0060310e(unit)->SetUnknown228(all);

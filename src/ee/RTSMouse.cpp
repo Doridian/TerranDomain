@@ -282,7 +282,7 @@ void RTSMouse::FUN_00510e5d()
                     DAT_008a84a0 = UMAbs(x);
                     ESDebugOut("!MinXValue now %d\n", DAT_008a84a0);
                 }
-                float by = x;
+                KEPT by = x;
                 moved.SetX(by * (speedX + 0.0625f) * 4.0f / DAT_008a84a0);
             }
             if (y != 0) {
@@ -290,7 +290,7 @@ void RTSMouse::FUN_00510e5d()
                     DAT_008a84a4 = UMAbs(y);
                     ESDebugOut("!MinYValue now %d\n", DAT_008a84a4);
                 }
-                float by = y;
+                KEPT by = y;
                 moved.SetY(by * (speedY + 0.0625f) * 4.0f / DAT_008a84a4);
             }
             mPosition += moved;

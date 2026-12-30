@@ -903,7 +903,7 @@ UIControl *EEUIManager::CreateUserDefinedControl(UIControlsTable &table)
     GERectangle screen;
     UIForm *form = GetFormByID(table.GetFormID());
     GEWindow *window = GetRasterizer()->GetWindow(GetScreen());
-    float excess = form->GetUseExclusiveCoords() ? 0.0f : 1.0f;     // the last pixel is in it, or isn't
+    KEPT excess = form->GetUseExclusiveCoords() ? 0.0f : 1.0f;     // the last pixel is in it, or isn't
     UIControl *control;
 
     screen.SetLeft(0.0f);

@@ -57,7 +57,7 @@ void EEOrbital::FUN_005f8e8a(GEModel *model)
 
 void EEOrbital::FUN_005f8fcc()
 {
-    float angle = gPhysicsThread->GetUnknown8c() * mSpeed + mAngle;
+    KEPT angle = gPhysicsThread->GetUnknown8c() * mSpeed + mAngle;
 
     while (angle < -kPi)
         angle += 2.0f * kPi;

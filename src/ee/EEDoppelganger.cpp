@@ -138,7 +138,7 @@ EEGraphicObject *EEDoppelganger::FUN_00406a92()
     return ((EEPlayer *)FUN_005f3b59())->GetUpgrade(mUnit->GetClass()->GetIndex())->mGraphic;
 }
 
-float EEDoppelganger::FUN_00406aab()
+KEPT EEDoppelganger::FUN_00406aab()
 {
     return mUnit->GetClass()->mField_e8;
 }

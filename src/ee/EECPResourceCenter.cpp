@@ -435,7 +435,7 @@ S32 EECPResourceCenter::FUN_00488279(U32 unitClass)
     return least;
 }
 
-float EECPResourceCenter::FUN_004882ec()
+KEPT EECPResourceCenter::FUN_004882ec()
 {
     std::vector<EEComplexUnit *> houses;
     U2DRectangle<S32> area;
@@ -467,7 +467,7 @@ float EECPResourceCenter::FUN_004882ec()
                 if (most == 0)
                     share = 1.0f;
                 else
-                    share = (float)(houses.size() + count) / most;
+                    share = (KEPT)(houses.size() + count) / most;
                 break;
             }
         }
@@ -675,10 +675,10 @@ bool NearestTileSorter::operator()(const U2DPoint<S32> &a, const U2DPoint<S32> &
 }
 #pragma optimize("", on)
 
-float EEComplexUnit::FUN_00489d06(EEUnit *other)
+KEPT EEComplexUnit::FUN_00489d06(EEUnit *other)
 {
-    float y;
-    float x;
+    KEPT y;
+    KEPT x;
 
     if (other->mComplexUnit != NULL) {
         y = mModel.GetLocation().GetY() - other->mComplexUnit->mModel.GetLocation().GetY();
@@ -690,10 +690,10 @@ float EEComplexUnit::FUN_00489d06(EEUnit *other)
     return x * x + y * y;
 }
 
-float EEComplexUnit::FUN_00406d5e(EEComplexUnit *other)
+KEPT EEComplexUnit::FUN_00406d5e(EEComplexUnit *other)
 {
-    float y = mModel.GetLocation().GetY() - other->mModel.GetLocation().GetY();
-    float x = mModel.GetLocation().GetX() - other->mModel.GetLocation().GetX();
+    KEPT y = mModel.GetLocation().GetY() - other->mModel.GetLocation().GetY();
+    KEPT x = mModel.GetLocation().GetX() - other->mModel.GetLocation().GetX();
 
     return x * x + y * y;
 }

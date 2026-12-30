@@ -30,7 +30,7 @@ public:
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
     virtual void FUN_004e8c34(const GE3DPoint &location);      // moves it, if it isn't at a unit
-    float GetSize() const { return mSize; }         // (our name)
+    KEPT GetSize() const { return mSize; }         // (our name)
     U32 GetFrameTime() const { return mFrameTime; } // (our name)
     U32 GetFrame() const { return mFrame; }         // (our name)
 

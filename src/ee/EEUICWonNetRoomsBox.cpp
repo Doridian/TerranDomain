@@ -10,7 +10,7 @@
 EEUICWonNetRoomsBox::EEUICWonNetRoomsBox(U32 id, GEFont *font, const GE2DPoint &location, U32 width, U32 height,
                                          UIForm *form, U32 index, U32 borderThickness)
     : UIListBox<EEUICWNRBLine>(id, std::vector<EEUICWNRBLine>(), font->GetHeight(), false,
-                               GERectangle(location, (float)width, (float)height), form, index, borderThickness)
+                               GERectangle(location, (KEPT)width, (KEPT)height), form, index, borderThickness)
 {
     mCopiedText = new GEText(font);
     mText = new GEText(font);
@@ -56,19 +56,19 @@ S32 EEUICWonNetRoomsBox::DrawText()
                 mCopiedText->SetText(mCopiedLines[i].mUnknown0);
                 break;
             case 1:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 200.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 445.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 200.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 445.0f));
                 mCopiedText->SetText(mCopiedLines[i].mUnknown14);
                 break;
             case 2:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 645.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 185.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 645.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 185.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown2c);
                 mCopiedText->SetText(string);
                 break;
             case 3:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 830.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 100.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 830.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 100.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown28);
                 mCopiedText->SetText(string);
                 break;

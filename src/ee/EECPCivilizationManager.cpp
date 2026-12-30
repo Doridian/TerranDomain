@@ -793,7 +793,7 @@ void EECPCivilizationManager::FUN_0046d77d()
 
         if (unitClass->Slot54() && unit->mLink != NULL
             && (unit->GetComplexUnit()->GetUnknown340() || unit->GetComplexUnit()->mUnknown274 == 0)
-            && (float)unit->mHitPoints / unit->GetUpgrade()->mHitPoints < 0.8f
+            && (KEPT)unit->mHitPoints / unit->GetUpgrade()->mHitPoints < 0.8f
             && unit->GetComplexUnit()->mUnknown1cc == NULL && unitClass->mIndex != kVolcano
             && unitClass->mIndex != kFarm && (!unitClass->mIsInSet9 || unit->mHitPoints > 1)) {
             EEComplexUnit *building = unit->GetComplexUnit();

@@ -592,7 +592,7 @@ void EEServer::HandleMessage(NEMessage *message)
                 break;
         if (place < kNumPlayerOptions) {
             U32 time = (TMGetTime() - ((NEMPlayerConnectionCheckResponse *)message)->GetPingTimeStart()) / 2;
-            float ping;
+            KEPT ping;
 
             if (time > 750)
                 ping = 0;

@@ -192,8 +192,8 @@ void EEUIBuildWall::FUN_0063fe56(const GE2DPoint &mouse)
                 FUN_0063fb2d();
                 break;
             }
-        } else if (!(there.GetX() == (float)UMFloor(mStart.GetX()) && there.GetY() == (float)UMFloor(mStart.GetY()))
-                   && !(there.GetX() == (float)UMFloor(mEnd.GetX()) && there.GetY() == (float)UMFloor(mEnd.GetY()))) {
+        } else if (!(there.GetX() == (KEPT)UMFloor(mStart.GetX()) && there.GetY() == (KEPT)UMFloor(mStart.GetY()))
+                   && !(there.GetX() == (KEPT)UMFloor(mEnd.GetX()) && there.GetY() == (KEPT)UMFloor(mEnd.GetY()))) {
             if (mState == kAwaitsStart) {
                 tiles.clear();
                 tiles.push_back(there);

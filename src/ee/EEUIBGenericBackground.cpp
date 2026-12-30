@@ -265,6 +265,6 @@ void EEUIBGenericBackground::FUN_0063edda(GEBitmap *bitmap, const GERectangle &t
 void EEUIBGenericBackground::Open()
 {
     UIBackground::Open();
-    mFrameWidthScale = (float)DAT_009197a4->GetWidth() / mForm->GetDesignedWidth();
-    mFrameHeightScale = (float)DAT_009197a4->GetHeight() / mForm->GetDesignedHeight();
+    mFrameWidthScale = (KEPT)DAT_009197a4->GetWidth() / mForm->GetDesignedWidth();
+    mFrameHeightScale = (KEPT)DAT_009197a4->GetHeight() / mForm->GetDesignedHeight();
 }

@@ -145,7 +145,7 @@ void EEROGroundShadows::FUN_00506d14(RenderLists::UnitMap &units)
 
         if (model == NULL)
             model = DAT_009128fc;
-        float cosine = unit->mTransform.GetElement(0, 0);
+        KEPT cosine = unit->mTransform.GetElement(0, 0);
         float sine = unit->mTransform.GetElement(1, 0);
 
         transform.SetOrientationYPR(UMArcTan2(sine, cosine), 0.0f, 0.0f);
@@ -154,11 +154,11 @@ void EEROGroundShadows::FUN_00506d14(RenderLists::UnitMap &units)
         transform.SetZ(unit->mGroundHeight + kShadowHeight);
         model->SetGraphicsPostModelTransform(transform);
 
-        float share = 1.0f - (unit->mTransform.GetZ() - unit->mGroundHeight) * kShadowShrinking;
+        KEPT share = 1.0f - (unit->mTransform.GetZ() - unit->mGroundHeight) * kShadowShrinking;
 
         if (1.0f < share)
             share = 1.0f;
-        float size = EEUnitClass::FUN_005e7c16(unit->mIndex)->mField_e8;
+        KEPT size = EEUnitClass::FUN_005e7c16(unit->mIndex)->mField_e8;
         model->SetGraphicsScale(unit->mScale / size * unit->mUnknownf0 * share);
         model->SetOpacity(unit->mOpacity);
         model->GetMaterial(0)->SetTexture(unit->mGraphic->mOtherTexture, screen);

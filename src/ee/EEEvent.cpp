@@ -34,9 +34,9 @@ EEEvent::~EEEvent()
         delete[] mEffects;
 }
 
-float FUN_005b9e98(float base, float amount, DbEffectRow *effect)
+KEPT FUN_005b9e98(float base, float amount, DbEffectRow *effect)
 {
-    float result = 0.0f;
+    KEPT result = 0.0f;
 
     if (effect->add != 0.0f)
         result = amount + effect->add;
@@ -405,7 +405,7 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
                 upgrade->mAreaEffect = FUN_005b9e98(unitClass->GetAreaEffect(), upgrade->GetAreaEffect(), effect);
                 break;
             case kAttributeHitPoints: {
-                float share = EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->FUN_0040f834(upgrade->mUnitClass->GetIndex()) + 1.0f;
+                KEPT share = EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->FUN_0040f834(upgrade->mUnitClass->GetIndex()) + 1.0f;
                 U32 old = upgrade->GetHitPoints();
                 S32 hitPoints = FUN_005b9ee6((S32)(share * unitClass->GetHitPoints()), old, effect);
 
@@ -414,7 +414,7 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
                     for (EEUnit *unit = (EEUnit *)player->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext) {
                         if (unit->mClass->mIndex == unitClass->GetIndex() && unit->mHitPoints > 0
                             && (unit->mComplexUnit == NULL || unit->mComplexUnit->mUnknown340 == true)) {
-                            float now = URoundUp((float)unit->mHitPoints / old * upgrade->mHitPoints);
+                            KEPT now = URoundUp((KEPT)unit->mHitPoints / old * upgrade->mHitPoints);
 
                             if (unit->mHitPoints > 0)
                                 unit->FUN_00616f30((S32)now);
@@ -424,7 +424,7 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
                         EEUnit *unit = (EEUnit *)player->FUN_0055fad7(j);
 
                         if (unit->mClass->mIndex == unitClass->GetIndex() && unit->mHitPoints > 0) {
-                            S32 now = (S32)URoundUp((float)unit->mHitPoints / old * upgrade->mHitPoints);
+                            S32 now = (S32)URoundUp((KEPT)unit->mHitPoints / old * upgrade->mHitPoints);
 
                             if (unit->mHitPoints > 0 && (unit->mComplexUnit == NULL || unit->mComplexUnit->mUnknown340 == true))
                                 unit->FUN_00616f30(now);
@@ -443,7 +443,7 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
                 if (old > 0 && !EEWorld::DAT_00918300.mUnknownb98) {
                     for (EEUnit *unit = (EEUnit *)player->mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext) {
                         if (unit->mClass->mIndex == unitClass->GetIndex() && unit->mHitPoints > 0 && unit->mComplexUnit != NULL) {
-                            S32 now = (S32)URoundUp((float)unit->mComplexUnit->mFlightTime / old * upgrade->mFlightTime);
+                            S32 now = (S32)URoundUp((KEPT)unit->mComplexUnit->mFlightTime / old * upgrade->mFlightTime);
 
                             if (unit->mComplexUnit->mFlightTime > 0)
                                 unit->mComplexUnit->SetFlightTime(now);
@@ -453,7 +453,7 @@ S32 FUN_005ba67e(DbEffectRow *effect, U32 number, EEPlayer *who)
                         EEUnit *unit = (EEUnit *)player->FUN_0055fad7(j);
 
                         if (unit->mClass->mIndex == unitClass->GetIndex() && unit->mHitPoints > 0 && unit->mComplexUnit != NULL) {
-                            S32 now = (S32)URoundUp((float)unit->mComplexUnit->mFlightTime / old * upgrade->mFlightTime);
+                            S32 now = (S32)URoundUp((KEPT)unit->mComplexUnit->mFlightTime / old * upgrade->mFlightTime);
 
                             if (unit->mComplexUnit->mFlightTime > 0)
                                 unit->mComplexUnit->SetFlightTime(now);

@@ -61,8 +61,8 @@ bool EESMArea::FUN_005a9ea0(const U2DPoint<S32> &tile)
 
     switch (mUnknown5c) {
     case 0:
-        point.SetX((float)tile.GetX());
-        point.SetY((float)tile.GetY());
+        point.SetX((KEPT)tile.GetX());
+        point.SetY((KEPT)tile.GetY());
         result = mRectangle.Contains(point);
         break;
     case 1:
@@ -148,7 +148,7 @@ bool EESMArea::FUN_005aa1aa() const
 
 bool EESMArea::FUN_005aa1bf() const
 {
-    if ((float)mPoint.GetX() < 0.0f || (float)mPoint.GetY() < 0.0f)
+    if ((KEPT)mPoint.GetX() < 0.0f || (KEPT)mPoint.GetY() < 0.0f)
         return true;
     return false;
 }
@@ -162,8 +162,8 @@ void EESMArea::FUN_005aa1e1(std::vector<U2DPoint<S32> > &tiles)
         mUnknown60 = gPhysicsThread->mUnknown80;
         switch (mUnknown5c) {
         case 0: {
-            for (S32 x = (S32)mRectangle.GetLeft(); (float)x <= mRectangle.GetRight(); x++) {
-                for (S32 y = (S32)mRectangle.GetTop(); (float)y <= mRectangle.GetBottom(); y++) {
+            for (S32 x = (S32)mRectangle.GetLeft(); (KEPT)x <= mRectangle.GetRight(); x++) {
+                for (S32 y = (S32)mRectangle.GetTop(); (KEPT)y <= mRectangle.GetBottom(); y++) {
                     if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac(x, y) != NULL)
                         mUnknown44.push_back(U2DPoint<S32>(x, y));
                 }
@@ -208,11 +208,11 @@ S32 EESMArea::Load(U32 major, U32 minor, FSFile *file)
     if (result == keseOK)
         result = mUnknown18.Load(*file);
     if (result == keseOK) {
-        x = (float)mPoint.GetX();
+        x = (KEPT)mPoint.GetX();
         result = file->Read(x);
     }
     if (result == keseOK) {
-        y = (float)mPoint.GetY();
+        y = (KEPT)mPoint.GetY();
         result = file->Read(y);
     }
     if (result == keseOK) {
@@ -252,11 +252,11 @@ S32 EESMArea::Save(U32 major, U32 minor, FSFile *file)
     if (result == keseOK)
         result = mUnknown18.Save(*file);
     if (result == keseOK) {
-        x = (float)mPoint.GetX();
+        x = (KEPT)mPoint.GetX();
         result = file->Write(x);
     }
     if (result == keseOK) {
-        y = (float)mPoint.GetY();
+        y = (KEPT)mPoint.GetY();
         result = file->Write(y);
     }
     if (result == keseOK) {

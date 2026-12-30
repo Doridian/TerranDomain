@@ -16,7 +16,7 @@
 const S32 kScoreBase = 10000;
 
 // (our name) without its sign
-inline float Size(float value) { return value < 0.0f ? -value : value; }
+inline KEPT Size(float value) { return value < 0.0f ? -value : value; }
 
 S32 EEAIFOUnitsToKillScoringBase::FUN_0042cd06(EEComplexUnit *unit)
 {
@@ -31,7 +31,7 @@ S32 EEAIFOUnitsToKillScoringBase::FUN_0042cd06(EEComplexUnit *unit)
     S32 hitPoints = unit->mUpgrade->mHitPoints;
 
     if (hitPoints > 0) {
-        float health = (float)unit->mHitPoints / hitPoints;
+        KEPT health = (KEPT)unit->mHitPoints / hitPoints;
 
         if (health < 0.5f)
             score += Size(health < 0.2f ? score * 0.7f : score * 0.35f);
@@ -133,7 +133,7 @@ S32 FUN_0042d017(EEComputerPlayer *player, float *share, S32 *count)
 
     player->mCivilization->mUnits->FUN_0048f18f(gather);
     if (population > 0) {
-        now = (float)gather.GetTotal() / population;
+        now = (KEPT)gather.GetTotal() / population;
 
         S32 most = URoundUpS32(population * wanted);
 

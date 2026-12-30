@@ -1487,7 +1487,7 @@ void EEUserInterface::FUN_00662088(U32 number)
     mThread->Post(kInterfaceSavedGroup, (void *)number, NULL, true);
 }
 
-void EEUserInterface::FUN_006620a1(float share)
+void EEUserInterface::FUN_006620a1(PASSED share)
 {
     if (share < 0.0f)
         share = 0.0f;
@@ -1582,8 +1582,8 @@ LRESULT CALLBACK FUN_006622dd(HWND window, UINT message, WPARAM first, LPARAM se
                 if (gISMouse != NULL)
                     gISMouse->Resume();
                 if (DAT_009197a4 != NULL && gMouse != NULL) {
-                    gMouse->mPosition = GE2DPoint((float)(DAT_009197a4->GetWidth() / 2),
-                                                  (float)(DAT_009197a4->GetHeight() / 2));
+                    gMouse->mPosition = GE2DPoint((KEPT)(DAT_009197a4->GetWidth() / 2),
+                                                  (KEPT)(DAT_009197a4->GetHeight() / 2));
                     gMouse->FUN_00510dad();
                 }
                 if (gMousePointerThread != NULL)
@@ -1673,8 +1673,8 @@ LRESULT CALLBACK FUN_006622dd(HWND window, UINT message, WPARAM first, LPARAM se
             if (gISMouse != NULL)
                 gISMouse->Suspend();
             if (DAT_009197a4 != NULL && gMouse != NULL) {
-                gMouse->mPosition = GE2DPoint((float)(DAT_009197a4->GetWidth() / 2),
-                                              (float)(DAT_009197a4->GetHeight() / 2));
+                gMouse->mPosition = GE2DPoint((KEPT)(DAT_009197a4->GetWidth() / 2),
+                                              (KEPT)(DAT_009197a4->GetHeight() / 2));
                 gMouse->FUN_00510dad();
             }
             if (gMousePointerThread != NULL) {
@@ -1688,8 +1688,8 @@ LRESULT CALLBACK FUN_006622dd(HWND window, UINT message, WPARAM first, LPARAM se
             if (gISMouse != NULL)
                 gISMouse->Resume();
             if (DAT_009197a4 != NULL && gMouse != NULL) {
-                gMouse->mPosition = GE2DPoint((float)(DAT_009197a4->GetWidth() / 2),
-                                              (float)(DAT_009197a4->GetHeight() / 2));
+                gMouse->mPosition = GE2DPoint((KEPT)(DAT_009197a4->GetWidth() / 2),
+                                              (KEPT)(DAT_009197a4->GetHeight() / 2));
                 gMouse->FUN_00510dad();
             }
             if (gMousePointerThread != NULL)

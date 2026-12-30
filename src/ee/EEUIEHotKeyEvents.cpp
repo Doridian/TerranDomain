@@ -246,7 +246,7 @@ S32 EEUIESelectClosestAircraft::ProcessEvent(UIForm *, UIEntity *)
                 location.SetY(unit->mComplexUnit->mUnknown1d8->GetY());
             }
 
-            float distance = location.DistanceToSquared(point);
+            KEPT distance = location.DistanceToSquared(point);
 
             if (closest == NULL || distance < closestDistance) {
                 closestDistance = distance;

@@ -86,8 +86,8 @@ public:
     void FUN_0061624b(S32 amount);                                  // gives it a resource
     // whether it can gather from another unit
     bool FUN_00616255(EEUnit *from, U32 x, U32 y, bool isKnown, bool evenIfEmpty);
-    float FUN_00545a2a(EEUnit *other);                              // the square of how far they are apart
-    float FUN_0061680d(EEUnit *other, S32 *x, S32 *y);              // the same, and the tile of other that's nearest
+    KEPT FUN_00545a2a(EEUnit *other);                              // the square of how far they are apart
+    KEPT FUN_0061680d(EEUnit *other, S32 *x, S32 *y);              // the same, and the tile of other that's nearest
     void FUN_00616b33(EEUnitClass *unitClass, S32 x, S32 y, EEPlayer *player);  // starts a simple unit
     void FUN_00616b8a(EEUnitClass *unitClass, EEPlayer *player);    // starts a complex unit
     void FUN_00616bdd();

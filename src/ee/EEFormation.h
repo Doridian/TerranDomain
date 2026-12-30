@@ -62,7 +62,7 @@ public:
         mFacing = facing;
         mOrientation.SetOrientationYPR(facing, 0.0f, 0.0f);
     }
-    float GetFacing() const { return mFacing; }
+    KEPT GetFacing() const { return mFacing; }
 
     GETransformation mOrientation;      // 8   where its front is
     GE3DPoint mLocation;                // 48  its middle, or the middle of its first row

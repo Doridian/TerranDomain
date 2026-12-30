@@ -298,7 +298,7 @@ void EEEffect::FUN_004f8c2b()
     }
 }
 
-float EEEffect::FUN_004f8c48(float low, float high)
+KEPT EEEffect::FUN_004f8c48(float low, float high)
 {
     return DAT_008d2638.URandom::Generate(low, high);
 }
@@ -308,7 +308,7 @@ S32 EEEffect::FUN_004f8c62(S32 low, S32 high)
     return DAT_008d2638.Generate(low, high);
 }
 
-float EEEffect::FUN_004f8c9c()
+KEPT EEEffect::FUN_004f8c9c()
 {
     return DAT_008d2638.URandom::Generate();
 }
@@ -390,10 +390,10 @@ void EEEffect::FUN_004f8dc6(bool used)
         mEffect->FUN_004d15a2(used);
 }
 
-float EEEffect::FUN_004f8dd9(const GE3DPoint &point, U32 fog)
+KEPT EEEffect::FUN_004f8dd9(const GE3DPoint &point, U32 fog)
 {
     GERFogAttributes attributes;
-    float left;
+    KEPT left;
     if (fog == 1) {
         DAT_00919794->GetFogAttributes(attributes, DAT_00918ea8.mValues.mScreenID);
 
@@ -425,8 +425,8 @@ void EEEffect::FUN_004f8e65(const GE3DPoint &location, const GEColor &color, flo
     GEVector normal(0.0f, -1.0f, 0.0f);
     GEVector turned;
     GETransformation transformation(false);
-    float inFog = FUN_004f8dd9(location, DAT_00919794->GetFog(DAT_00918ea8.mValues.mScreenID));
-    float left = inFog * opacity * brightness;
+    KEPT inFog = FUN_004f8dd9(location, DAT_00919794->GetFog(DAT_00918ea8.mValues.mScreenID));
+    KEPT left = inFog * opacity * brightness;
     float high = size * 0.5f;
     GEColor shade(color.GetRed() * left, color.GetGreen() * left, color.GetBlue() * left);
     U32 vertex = DAT_008d2628.mVertexCount;
@@ -438,8 +438,8 @@ void EEEffect::FUN_004f8e65(const GE3DPoint &location, const GEColor &color, flo
     if (alphaReference < DAT_008d2628.mAlphaReference)
         DAT_008d2628.mAlphaReference = alphaReference;
 
-    float yaw = EEWorld::DAT_00918300.mUnknownc4;
-    float pitch = EEWorld::DAT_00918300.mUnknownc8;
+    KEPT yaw = EEWorld::DAT_00918300.mUnknownc4;
+    KEPT pitch = EEWorld::DAT_00918300.mUnknownc8;
 
     transformation.SetOrientationYPR(yaw, pitch, roll);
     transformation.SetPosition(location);
@@ -544,8 +544,8 @@ void EEEffect::FUN_004f931c(const GE3DPoint &location, const GEColor &color, flo
     if (alphaReference < DAT_008d2618.mAlphaReference)
         DAT_008d2618.mAlphaReference = alphaReference;
 
-    float yaw = EEWorld::DAT_00918300.mUnknownc4;
-    float pitch = EEWorld::DAT_00918300.mUnknownc8;
+    KEPT yaw = EEWorld::DAT_00918300.mUnknownc4;
+    KEPT pitch = EEWorld::DAT_00918300.mUnknownc8;
 
     transformation.SetOrientationYPR(yaw, pitch, roll);
     transformation.SetPosition(location);

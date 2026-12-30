@@ -25,7 +25,7 @@ public:
         return index < DAT_008d1f78.size() ? DAT_008d1f78[index] : NULL;
     }
 
-    float GetField_7c() const { return mField_7c; }
+    KEPT GetField_7c() const { return mField_7c; }
     U32 GetSound() const { return mSound; }
     void FUN_004aef7f(float volume);                // sets mField_7c
     S32 FUN_004d49a6();                             // references it: the first loads it

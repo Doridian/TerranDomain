@@ -13,8 +13,8 @@ public:
     virtual void FUN_0054ddff(EEComplexUnit *unit) { EEPMAirplane::FUN_0054ddff(unit); }
     virtual void FUN_005498c4(EEComplexUnit *unit) { EEPMAirplane::FUN_005498c4(unit); }
     virtual void FUN_0054de35(EEComplexUnit *unit) { EEPMAirplane::FUN_0054de35(unit); }
-    virtual float FUN_0054b4ea(EEComplexUnit *unit, float pitch) { return EEPMAirplane::FUN_0054b4ea(unit, pitch); }
-    virtual float FUN_0055108f(EEComplexUnit *unit, float velocity) { return EEPMAirplane::FUN_0055108f(unit, velocity); }
+    virtual KEPT FUN_0054b4ea(EEComplexUnit *unit, float pitch) { return EEPMAirplane::FUN_0054b4ea(unit, pitch); }
+    virtual KEPT FUN_0055108f(EEComplexUnit *unit, float velocity) { return EEPMAirplane::FUN_0055108f(unit, velocity); }
 };
 
 #endif

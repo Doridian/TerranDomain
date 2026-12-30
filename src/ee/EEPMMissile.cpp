@@ -69,7 +69,7 @@ void EEPMMissile::FUN_0054e790(EEComplexUnit *unit)
     way.SetZ(target.GetZ() - unit->GetLocation().GetZ());
     way.Normalize();
     float yaw = UMArcTan2(-way.GetX(), way.GetY());
-    float pitch = UMArcCos(-way.GetZ()) - kUMHalfPi;
+    KEPT pitch = UMArcCos(-way.GetZ()) - kUMHalfPi;
     direction.SetOrientationYPR(yaw, pitch, 0.0f);
     direction.SetPosition(0.0f, 0.0f, 0.0f);
     direction.SetElement(3, 0, 0.0f);
@@ -78,7 +78,7 @@ void EEPMMissile::FUN_0054e790(EEComplexUnit *unit)
     direction.SetElement(3, 3, 1.0f);
     to.ConvertFrom(direction);
     // the part of the way that it may turn now
-    float turn = UMAbs(to.GetX() - from.GetX());
+    KEPT turn = UMAbs(to.GetX() - from.GetX());
     float other = UMAbs(to.GetY() - from.GetY());
     if (other > turn)
         turn = other;
@@ -97,16 +97,16 @@ void EEPMMissile::FUN_0054e790(EEComplexUnit *unit)
     newLocation.SetPosition(unit->GetX(), unit->GetY(), unit->GetLocation().GetZ());
     // the slower the more it has to turn
     newLocation.Apply(ahead, offset);
-    float cosine = offset.DotProduct(way);
+    KEPT cosine = offset.DotProduct(way);
     if (cosine > 1.0f)
         cosine = 1.0f;
     else if (cosine < -1.0f)
         cosine = -1.0f;
-    float part = UMArcCos(cosine) * (1.0f / kPi);
+    KEPT part = UMArcCos(cosine) * (1.0f / kPi);
     part = 1.0f - part * part;
     if (part < kSlowest)
         part = kSlowest;
-    float newSpeed = part * speed;
+    KEPT newSpeed = part * speed;
     if (velocity < newSpeed) {
         velocity += upgrade->GetAcceleration() * time;
         if (velocity > newSpeed)

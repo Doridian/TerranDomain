@@ -51,7 +51,7 @@ void FUN_006291a0(EEUnit *unit, std::vector<GE3DPoint> *path, bool isSmoothed)
 
             if (i > kFirstPoints && leftOut <= kMostLeftOut
                 && (ship->mCurrentGoal == NULL || ship->mCurrentGoal->mKind != kGoalAttackUnit
-                    || !((float)count - ship->mUpgrade->mRange > (float)i))) {
+                    || !((KEPT)count - ship->mUpgrade->mRange > (KEPT)i))) {
                 S32 y = UMFloor((path->begin() + i)->GetY());
                 S32 x = UMFloor((path->begin() + i)->GetX());
                 RTSRegion<EEComplexUnit *> *units;

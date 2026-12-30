@@ -121,10 +121,10 @@ public:
     EEUnitBehavior *GetBehavior() const { return mBehavior; }       // (our name)
     static EEUnitBehavior *FUN_005e7c01(S32 index) { return EEUnitBehavior::DAT_008d2040[index]; }
 
-    float GetX() const { return mModel.GetLocation().GetX(); }
+    KEPT GetX() const { return mModel.GetLocation().GetX(); }
     U32 GetAnimation() const { return mAnimation; }
-    float GetY() const { return mModel.GetLocation().GetY(); }
-    float GetZ() const { return mModel.GetLocation().GetZ(); }
+    KEPT GetY() const { return mModel.GetLocation().GetY(); }
+    KEPT GetZ() const { return mModel.GetLocation().GetZ(); }
     EEPPatrolGroup *GetPatrolGroup() const { return mUnknown1c4; }
     bool GetUnknown340() const { return mUnknown340; }
     bool GetUnknown338() const { return mUnknown338; }
@@ -179,7 +179,7 @@ public:
     }
     EEComplexUnit *GetUnknown1d4() const { return mUnknown1d4; }
     EEComplexUnit *GetUnknown1d8() const { return mUnknown1d8; }
-    float GetVelocity() const { return mVelocity; }
+    KEPT GetVelocity() const { return mVelocity; }
     bool GetUnknown335() const { return mUnknown335; }
     bool GetUnknown341() const { return mUnknown341; }
     bool IsIdle() const { return mAction != NULL && mAction->mState == kStateIdle; }    // (our name)
@@ -222,7 +222,7 @@ public:
         if (mUnknown29c != hitPoints)
             mUnknown29c = hitPoints;
     }
-    float GetTurretAngle(U32 index) const { return mUnknown204[index]; }    // (our name)
+    KEPT GetTurretAngle(U32 index) const { return mUnknown204[index]; }    // (our name)
     void SetTurretAngle(U32 index, float angle)                     // (our name)
     {
         if (mUnknown204[index] != angle)
@@ -338,7 +338,7 @@ public:
         if (mUnknown314 != time)
             mUnknown314 = time;
     }
-    float GetGrowthRate() const { return mGrowthRate; }
+    KEPT GetGrowthRate() const { return mGrowthRate; }
     void LetGoOfUnknown1dc()
     {
         if (mUnknown1dc != NULL)
@@ -385,9 +385,9 @@ public:
         if (mUnknown118 != place)
             mUnknown118 = place;
     }
-    float FUN_0060a86b(const GE3DPoint &location);  // the square of how far it is from it
+    KEPT FUN_0060a86b(const GE3DPoint &location);  // the square of how far it is from it
     bool GetIsWithin(EEComplexUnit *other, float range) { return FUN_00406d5e(other) < range; }     // (our name)
-    float GetCruiseAltitude() const { return mCruiseAltitude; }
+    KEPT GetCruiseAltitude() const { return mCruiseAltitude; }
     void SetPhysicsOrder(U32 order)                                 // (our name)
     {
         if (mCurrentPhysicsOrder != order)
@@ -398,8 +398,8 @@ public:
         if (mCurrentPhysicsAction != action)
             mCurrentPhysicsAction = action;
     }
-    float FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
-    float FUN_005ffec0(const GE2DPoint &point)                      // the square of how far it is from it
+    KEPT FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
+    KEPT FUN_005ffec0(const GE2DPoint &point)                      // the square of how far it is from it
     {
         float y = GetY() - point.GetY();
         float x = GetX() - point.GetX();
@@ -407,35 +407,35 @@ public:
     }
     void FUN_0054a55b(float velocity);                              // its velocity, and mUnknown21c
     // its numbers, or its group's while that goes by one speed; inline in EEActiveGroup.h
-    float FUN_0046123f();                                           // speed
-    float FUN_00626391();                                           // 1 / speed
-    float FUN_0054a4ca();                                           // acceleration
-    float FUN_0054a4e7();                                           // angular velocity
-    float FUN_0054a504();                                           // angular acceleration
-    float FUN_0054a521();                                           // 1 / acceleration
-    float FUN_0054a53e();                                           // 1 / angular acceleration
+    KEPT FUN_0046123f();                                           // speed
+    KEPT FUN_00626391();                                           // 1 / speed
+    KEPT FUN_0054a4ca();                                           // acceleration
+    KEPT FUN_0054a4e7();                                           // angular velocity
+    KEPT FUN_0054a504();                                           // angular acceleration
+    KEPT FUN_0054a521();                                           // 1 / acceleration
+    KEPT FUN_0054a53e();                                           // 1 / angular acceleration
     void SetAngularVelocity(const GEOrientation &angularVelocity) { mAngularVelocity = angularVelocity; }    // (our name)
     const GEOrientation &GetUnknown188() const { return mUnknown188; }
     void SetUnknown188(const GEOrientation &unknown188) { mUnknown188 = unknown188; }
     void SetUnknown118(const GE3DPoint &location) { mUnknown118 = location; }
-    float GetYawVelocity() const { return mAngularVelocity.GetYaw(); }                  // (our name)
-    float GetCollisionResolutionCount() const { return mCollisionResolutionCount; }     // (our name)
-    float GetUnknown220() const { return mUnknown220; }
+    KEPT GetYawVelocity() const { return mAngularVelocity.GetYaw(); }                  // (our name)
+    KEPT GetCollisionResolutionCount() const { return mCollisionResolutionCount; }     // (our name)
+    KEPT GetUnknown220() const { return mUnknown220; }
     void SetUnknown220(float unknown220)
     {
         if (mUnknown220 != unknown220)
             mUnknown220 = unknown220;
     }
-    float GetUnknown24c() const { return mUnknown24c; }
+    KEPT GetUnknown24c() const { return mUnknown24c; }
     unsigned char GetCurrentGoalKind() const { return mCurrentGoal != NULL ? mCurrentGoal->mKind : 0; }     // (our name)
     void SetVelocity(float velocity)                                // (our name)
     {
         if (mVelocity != velocity)
             mVelocity = velocity;
     }
-    float GetUnknown228() const { return mUnknown228; }
-    float GetUnknown230() const { return mUnknown230; }
-    float GetUnknown234() const { return mUnknown234; }
+    KEPT GetUnknown228() const { return mUnknown228; }
+    KEPT GetUnknown230() const { return mUnknown230; }
+    KEPT GetUnknown234() const { return mUnknown234; }
     void SetUnknown230(float x)
     {
         if (mUnknown230 != x)
@@ -473,8 +473,8 @@ public:
     }
     const GETransformation &GetLocation() const { return mModel.GetLocation(); }
     S32 GetWaypointCount() const { return mWaypoints.size(); }      // (our name)
-    float FUN_0060a845(const U2DPoint<S32> &tile);                  // the square of how far a tile's corner is
-    float FUN_00489d06(EEUnit *other);                              // the square of how far away it is
+    KEPT FUN_0060a845(const U2DPoint<S32> &tile);                  // the square of how far a tile's corner is
+    KEPT FUN_00489d06(EEUnit *other);                              // the square of how far away it is
     S32 FUN_005e8715(EEComplexUnit *unit, bool);                    // takes the unit in: 7 if it can't
     bool FUN_005e8830(EEComplexUnit *unit);                         // spends the unit on its garrison
     void FUN_005e15a6(EEActiveGroup *group);                        // mActiveGroup; inline in EEActiveGroup.h
@@ -598,7 +598,7 @@ public:
     S32 FUN_005ec49b(GE3DPoint &location, float &distance);         // the next waypoint, and the way: 7 without
     S32 FUN_005ec655(float &distance);
     S32 FUN_005ec69d(GE3DPoint &location);
-    float FUN_005ec90c(bool isByFrame);                             // how high its model is
+    KEPT FUN_005ec90c(bool isByFrame);                             // how high its model is
     bool FUN_005ec9bb(EEUnit *unit, bool evenIfMoved);              // whether it didn't get to it lately
     bool FUN_005ecab9();                                            // whether it gathers
     bool FUN_005ecad0(EEUnit *other);                               // whether there's a way to it
@@ -655,7 +655,7 @@ public:
     void FUN_005ef9ff();                                            // makes the next one of its queue
     EEUnitGoal *FUN_005efc7c();                                     // finds mCurrentGoal
     void FUN_005f0c73();                                            // stops
-    float FUN_004446ae(S32 x, S32 y);                               // the distance to a tile's corner, squared
+    KEPT FUN_004446ae(S32 x, S32 y);                               // the distance to a tile's corner, squared
     void FUN_005efc8e();                                            // finds mUnknown1ec
     void FUN_005efcf0(S32 state);                                   // puts it in a state of its script
     void FUN_005eff65(bool, bool, bool);                            // it's built

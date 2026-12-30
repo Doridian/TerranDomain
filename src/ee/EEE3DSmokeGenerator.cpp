@@ -82,7 +82,7 @@ S32 EEE3DSmokeGenerator::Slot4c()
 {
     GE3DPoint location;
     S32 result = keseOK;
-    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
+    KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
 
     mTime += tick;
     mSinceLast += tick;

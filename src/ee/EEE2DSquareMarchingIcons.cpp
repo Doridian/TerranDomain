@@ -11,21 +11,21 @@ EEE2DSquareMarchingIcons::EEE2DSquareMarchingIcons() : EEE2DMarchingIcons(kEffec
 
 EEE2DSquareMarchingIcons::EEE2DSquareMarchingIcons(EEUnit *unit, EEGraphicEffect *effect) : EEE2DMarchingIcons(unit, effect, kEffectSquareMarchingIcons)
 {
-    float size = effect->GetField_ac();
+    KEPT size = effect->GetField_ac();
 
-    SetRadius((float)sqrt(size * size + size * size));
+    SetRadius((KEPT)sqrt(size * size + size * size));
 }
 
 EEE2DSquareMarchingIcons::~EEE2DSquareMarchingIcons()
 {
 }
 
-void EEE2DSquareMarchingIcons::FUN_004e05da(float angle, std::vector<GE3DPoint> &points)
+void EEE2DSquareMarchingIcons::FUN_004e05da(PASSED angle, std::vector<GE3DPoint> &points)
 {
     GE3DPoint point;
     float radius = mEffect->GetField_ac();
     S32 sign;
-    float share;
+    KEPT share;
 
     if (angle >= 0.0f)
         sign = 1;
@@ -33,7 +33,7 @@ void EEE2DSquareMarchingIcons::FUN_004e05da(float angle, std::vector<GE3DPoint> 
         sign = -1;
     while (sign * angle > kTwoPi)
         angle -= sign * kTwoPi;
-    share = (float)fabs(angle) * (1.0f / kTwoPi);
+    share = (KEPT)fabs(angle) * (1.0f / kTwoPi);
     if (share <= 0.875f && share > 0.125f) {
         if (share <= 0.375f) {
             point.SetY(radius);

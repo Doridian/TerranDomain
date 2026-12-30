@@ -57,7 +57,7 @@ void EEPPlayerEvent::FUN_0055e904(EEPlayer *player)
         mIsSeen = false;
 }
 
-float EEPPlayerEvent::FUN_0055e9c5(S32 kind)
+KEPT EEPPlayerEvent::FUN_0055e9c5(S32 kind)
 {
     switch (kind) {
     case 1:
@@ -159,7 +159,7 @@ S32 EEPPlayerEvent::FUN_0055eb4f(U32 major, U32 minor, FSFile &file)
 void EEPPlayerEvent::FUN_0055ec02(EEPlayer *player, float time)
 {
     if (mKind == 1) {
-        float limit = FUN_0055e9c5(1) - 5000.0f;
+        KEPT limit = FUN_0055e9c5(1) - 5000.0f;
 
         if (mTime > limit && mTime - time < limit)
             FUN_0055e904(player);

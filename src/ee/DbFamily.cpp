@@ -151,7 +151,7 @@ void FUN_004d6699()
 
 static const float kNoShare = 0.0f;
 
-float EEToHitTable::FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32 otherPlayer)
+KEPT EEToHitTable::FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32 otherPlayer)
 {
     S32 targetFamily = target->mFamily;
     float share = 0.0f;

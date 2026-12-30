@@ -81,7 +81,7 @@ S32 EEE2DLightning::Slot30()
         transformation = unit->GetComplexUnit()->mModel.GetLocation();
         point = unit->FUN_006178fb()->mAttackPoint;
 
-        float scale = unit->mUpgrade->mField_e8;
+        KEPT scale = unit->mUpgrade->mField_e8;
 
         transformation.SetElement(0, 0, transformation.GetElement(0, 0) * scale);
         transformation.SetElement(0, 1, transformation.GetElement(0, 1) * scale);

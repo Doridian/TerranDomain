@@ -294,7 +294,7 @@ EEAIBPGModifierEnemyIsAttackableByUnit::EEAIBPGModifierEnemyIsAttackableByUnit(E
     mUnit->Reference();
     mEnemy = enemy;
     mEnemy->Reference();
-    float range = unit->mUpgrade->mRange;
+    KEPT range = unit->mUpgrade->mRange;
     mRange = range * range;
 }
 

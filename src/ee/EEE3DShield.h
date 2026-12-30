@@ -24,8 +24,8 @@ public:
     virtual S32 FUN_004f8d38(U32 major, U32 minor, FSFile *file);
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
-    float GetDrawnAge() const { return mDrawnAge; }                 // (our name)
-    float GetOpacity() const { return mOpacity; }                   // (our name)
+    KEPT GetDrawnAge() const { return mDrawnAge; }                 // (our name)
+    KEPT GetOpacity() const { return mOpacity; }                   // (our name)
 
 private:
     void FUN_004ef319();                            // goes where its unit is

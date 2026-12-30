@@ -286,7 +286,7 @@ void EEMap::FUN_00512075(const GE2DPoint &screen, GE3DLine &line)
 {
     GE3DPoint start;
     GE3DPoint end;
-    float scale = 1.0f / DAT_00919470.GetHalfWidth();
+    KEPT scale = 1.0f / DAT_00919470.GetHalfWidth();
     GE3DPoint front;
     GE3DPoint rear;
     front.SetX((screen.GetX() - DAT_00919470.GetXCenter()) * scale);
@@ -320,7 +320,7 @@ RTSTile *EEMap::FUN_004039ac(U32 x, U32 y)
     return GetTile(x, y);
 }
 
-float EEMap::FUN_0051216a(const GETransformation &location)
+KEPT EEMap::FUN_0051216a(const GETransformation &location)
 {
     GE3DPoint ahead(location.GetX(), location.GetY(), location.GetZ());
     GE3DPoint behind(ahead);
@@ -338,7 +338,7 @@ float EEMap::FUN_0051216a(const GETransformation &location)
     return UMArcCos((groundAhead.GetZ() - groundBehind.GetZ()) * (-1.0f / 1.3f)) - 1.5707964f;
 }
 
-float EEMap::FUN_00512257(const GETransformation &location)
+KEPT EEMap::FUN_00512257(const GETransformation &location)
 {
     GE3DPoint right(location.GetX(), location.GetY(), location.GetZ());
     GE3DPoint left(right);
@@ -626,7 +626,7 @@ void EEMap::FUN_00512fb0(U32 left, U32 right, U32 bottom, U32 top)
         for (y = bottom; y < top; y++) {
             RTSTile *tile = FUN_004039ac(x, y);
             if (tile != NULL) {
-                float highest = mTerrainMesh.GetZ(x, y);
+                KEPT highest = mTerrainMesh.GetZ(x, y);
                 float lowest = highest;
                 float z = mTerrainMesh.GetZ(x, y + 1);
                 if (z < lowest)
@@ -654,8 +654,8 @@ void EEMap::FUN_00512fb0(U32 left, U32 right, U32 bottom, U32 top)
                                 normal += *mTerrainMesh.GetVertexNormal(nearX + 1, nearY + 1);
                                 normal.Scale(0.25f, normal);
                                 S32 terrain;
-                                float front = toFront.DotProduct(normal);
-                                float side = toRight.DotProduct(normal);
+                                KEPT front = toFront.DotProduct(normal);
+                                KEPT side = toRight.DotProduct(normal);
                                 if (1.0f - front < 0.075f)
                                     terrain = cliff->GetFirst();
                                 else if (1.0f - side < 0.075f)
@@ -739,7 +739,7 @@ void EEMap::FUN_0051357b(U32 left, U32 right, U32 bottom, U32 top)
         for (U32 y = bottom; y < top; y++) {
             RTSTile *tile = FUN_004039ac(x, y);
             if (tile != NULL) {
-                float highest = mTerrainMesh.GetZ(x, y);
+                KEPT highest = mTerrainMesh.GetZ(x, y);
                 float lowest = highest;
                 float z = mTerrainMesh.GetZ(x, y + 1);
                 if (z < lowest)

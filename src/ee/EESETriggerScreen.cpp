@@ -156,7 +156,7 @@ EESETriggerScreen::EESETriggerScreen(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x7663, text);
     location.SetXY(329.0f, 290.0f);
-    mNameLabel = new UITextLabel(text, font, kTriggersNameLabel, GERectangle(location, 250.0f, (float)font->GetHeight()),
+    mNameLabel = new UITextLabel(text, font, kTriggersNameLabel, GERectangle(location, 250.0f, (KEPT)font->GetHeight()),
                                  form, 0, index, 0);
     mNameLabel->SetBgOpacity(0.4f);
     label = mNameLabel->GetGEText();
@@ -166,7 +166,7 @@ EESETriggerScreen::EESETriggerScreen(U32 &index, UIForm *form, GEFont *font)
     index++;
 
     location.SetXY(329.0f, 312.0f);
-    mName = new UIEditBox(kTriggersName, gFontArial10, 28, false, GERectangle(location, 250.0f, (float)gFontArial10->GetHeight() + 6.0f),
+    mName = new UIEditBox(kTriggersName, gFontArial10, 28, false, GERectangle(location, 250.0f, (KEPT)gFontArial10->GetHeight() + 6.0f),
                           form, index, 2, false, false);
     mName->SetBgOpacity(0.4f);
     label = mName->GetGEText();
@@ -180,7 +180,7 @@ EESETriggerScreen::EESETriggerScreen(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x76a8, text);
     location.SetXY(589.0f, 290.0f);
-    mDescriptionLabel = new UITextLabel(text, font, kTriggersDescriptionLabel, GERectangle(location, 220.0f, (float)font->GetHeight()),
+    mDescriptionLabel = new UITextLabel(text, font, kTriggersDescriptionLabel, GERectangle(location, 220.0f, (KEPT)font->GetHeight()),
                                         form, 0, index, 0);
     mDescriptionLabel->SetBgOpacity(0.4f);
     label = mDescriptionLabel->GetGEText();

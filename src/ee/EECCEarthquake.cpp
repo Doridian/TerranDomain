@@ -194,7 +194,7 @@ void EECCEarthquake::FUN_004aa409(EECalamity *calamity)
     inView.SetY(0.0f);
     float distance = inView.DistanceTo(middle);
     float volume = calamity->mBoolPlaceHolder1 ? mVolume : mFirstVolume;
-    float least = calamity->mBoolPlaceHolder1 ? mUnknown5c : mUnknown58;
+    KEPT least = calamity->mBoolPlaceHolder1 ? mUnknown5c : mUnknown58;
     volume = 1.0f / (distance * mFalloff + 1.0f) * volume;
     calamity->mEpicenterFactor = volume > least ? volume : least;
 }
@@ -211,7 +211,7 @@ void EECCEarthquake::Slot34(EEPlayer *player)
 
 void EECCEarthquake::FUN_004aa4e7(EECalamity *calamity)
 {
-    float volume = calamity->mBoolPlaceHolder1 ? mVolume : mFirstVolume;
+    KEPT volume = calamity->mBoolPlaceHolder1 ? mVolume : mFirstVolume;
     if (0.0f > volume)
         volume = 0.0f;
     if (1.0f < volume)
@@ -235,7 +235,7 @@ void EECCEarthquake::FUN_004aa52e(EECalamity *calamity, float seconds)
                 float distance = mShake * seconds;
                 distance *= calamity->GetEpicenterFactor();
                 EEWorld::DAT_00918300.mCamera.FUN_0051d56a(EEWorld::DAT_00918300.mCamera.GetProgress(), point);
-                float x = UMCos(angle) * distance;
+                KEPT x = UMCos(angle) * distance;
                 float y = point.GetY();
                 point.SetX(x + point.GetX());
                 point.SetY(UMSin(angle) * distance + y);
@@ -258,9 +258,9 @@ S32 EECCEarthquake::Slot38(EECalamity *calamity, float milliseconds)
     S32 result = 0;
     float timeAlive = calamity->GetTimeAlive() + milliseconds;
     float seconds = milliseconds * 0.001f;
-    float before = calamity->GetTimeAlive() * 0.001f;
+    KEPT before = calamity->GetTimeAlive() * 0.001f;
     float now = before + seconds;
-    float grown = (before - calamity->GetFloatPlaceHolder2()) * mSpeed;
+    KEPT grown = (before - calamity->GetFloatPlaceHolder2()) * mSpeed;
     float reach = EE_MAX(0.0f, EE_MIN(grown, mReach));
     if (now >= delay && !calamity->mBoolPlaceHolder1) {
         FUN_004aa0af(calamity);

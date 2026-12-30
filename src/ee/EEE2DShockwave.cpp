@@ -111,7 +111,7 @@ S32 EEE2DShockwave::Slot18()
 
     U32 fog = DAT_00919794->GetFog(screen);
 
-    float power = 1.0f - mDrawnAge;
+    KEPT power = 1.0f - mDrawnAge;
 
     power *= power;
 
@@ -125,7 +125,7 @@ S32 EEE2DShockwave::Slot18()
 
     material->SetTexture(texture, screen);
 
-    float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
+    KEPT size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
 
     transformation.SetOrientationYPR(EEWorld::DAT_00918300.GetUnknownc4(), 0.0f, 0.0f);
     const GE3DPoint &point = mLocation;
@@ -143,7 +143,7 @@ S32 EEE2DShockwave::Slot18()
     if (GetDrawnAge() < 0.5f) {
         DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
     } else {
-        float faded = (1.0f - mDrawnAge) * left * 2.0f;
+        KEPT faded = (1.0f - mDrawnAge) * left * 2.0f;
 
         DAT_00919794->SetAmbientColor(GEColor(faded, faded, faded), screen);
     }
@@ -180,7 +180,7 @@ S32 EEE2DShockwave::Slot4c()
 {
     S32 result = keseOK;
 
-    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
+    KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
 
     mAge += tick / mEffect->GetField_8c();
     if (mAge > 1.0f)

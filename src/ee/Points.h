@@ -9,7 +9,7 @@ class Class_00409914 {      // a point
 public:
     S32 FUN_00409914(const Class_00409914 &other) const;    // the distance, squared
     bool FUN_00409931(const Class_00409914 &other) const;   // operator==
-    float FUN_0041210d(const Class_00409914 &other) const;  // the distance, squared, as a float
+    KEPT FUN_0041210d(const Class_00409914 &other) const;  // the distance, squared, as a float
     bool FUN_00417aa4(const Class_00409914 &other) const;   // an order: by y, then x backwards
 
     S32 x;

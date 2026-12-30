@@ -151,8 +151,8 @@ void EECPASGAir::FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *targe
 
             unit->mUnknown81 = false;
             if (unit->mUnit->mClass->mField_224 == 12 || unit->mUnit->mClass->mField_224 == 23) {
-                at.SetX((float)enemy->mTileX);
-                at.SetY((float)enemy->mTileY);
+                at.SetX((KEPT)enemy->mTileX);
+                at.SetY((KEPT)enemy->mTileY);
                 goal = new EEUGLocation(at, true, false, false, 0.0f, false, 0);
             } else
                 goal = new EEUGAttackUnit(unit->mUnit, enemy, true);
@@ -190,7 +190,7 @@ void EECPASGAir::FUN_0045b4fb()
 bool EECPASGAir::FUN_0045bd56()
 {
     EECPIntelligencePlayerFile *file = mGroup->mCommander->GetFile(mGroup->mTask.mPlayer);
-    float reach = (float)mReach;
+    float reach = (KEPT)mReach;
 
     SPEND(15, mUnits.size());
     while (!mUnknown188->FUN_00444767()) {
@@ -198,7 +198,7 @@ bool EECPASGAir::FUN_0045bd56()
 
         mUnknown188->FUN_00482028();
         if (unit != NULL) {
-            float sight = file->FUN_0047d0d9(unit->mUpgrade->mLineOfSight);
+            KEPT sight = file->FUN_0047d0d9(unit->mUpgrade->mLineOfSight);
 
             if (sight > reach)
                 reach = sight;
@@ -286,7 +286,7 @@ bool EECPASGAir::FUN_0045c8ba(const EECPILocation &place)
 
             if (time > 0 && upgrade->mSpeed > 0.0f) {
                 const float &speed = upgrade->mSpeed;
-                float reach = (float)(time / 1000) * speed * kSafeFlight * ((float)(time / 1000) * speed * kSafeFlight);
+                float reach = (KEPT)(time / 1000) * speed * kSafeFlight * ((KEPT)(time / 1000) * speed * kSafeFlight);
 
                 if (home->FUN_004446ae(there.mTile.GetX(), there.mTile.GetY()) <= reach) {
                     isSo = true;
@@ -313,7 +313,7 @@ S32 EECPASGAir::FUN_004429fa(const EECPILocation &place)
 
             if (time > 0 && upgrade->mSpeed > 0.0f) {
                 const float &speed = upgrade->mSpeed;
-                float reach = (float)time * kSecond * speed * kSafeFlight * ((float)time * kSecond * speed * kSafeFlight);
+                float reach = (KEPT)time * kSecond * speed * kSafeFlight * ((KEPT)time * kSecond * speed * kSafeFlight);
 
                 if (home->FUN_004446ae(place.mTile.GetX(), place.mTile.GetY()) >= reach)
                     count--;
@@ -528,8 +528,8 @@ void EECPASGAir::FUN_0045d53b(const EECPILocation &place)
     if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) == NULL
         && EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) == NULL)
         there.FUN_0047c879();
-    point.SetX((float)there.mTile.GetX());
-    point.SetY((float)there.mTile.GetY());
+    point.SetX((KEPT)there.mTile.GetX());
+    point.SetY((KEPT)there.mTile.GetY());
     if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) != NULL)
         for (S32 i = mUnits.size() - 1; i >= 0; i--)
             if (!mUnits[i]->FUN_004447a1()) {
@@ -564,8 +564,8 @@ void EECPASGAir::FUN_0045d55b(EECPAttackSubGroupUnit *unit, const EECPILocation 
     if (EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) == NULL)
         there.FUN_0047c879();
     if (unit != NULL && EEWorld::DAT_00918300.GetMap()->FUN_0040dd00(there.mTile) != NULL) {
-        point.SetX((float)there.mTile.GetX() + 0.5f);
-        point.SetY((float)there.mTile.GetY() + 0.5f);
+        point.SetX((KEPT)there.mTile.GetX() + 0.5f);
+        point.SetY((KEPT)there.mTile.GetY() + 0.5f);
 
         bool isOnMap = EEWorld::DAT_00918300.GetMap()->FUN_004039ac(unit->mUnit->mTileX, unit->mUnit->mTileY) != NULL;
         bool isPlane = unit->mUnit->mClass->mClassType == kClassAirplane;
@@ -731,25 +731,25 @@ bool EECPASGAir::FUN_0045f4f5(U32 time)
     return goesOn;
 }
 
-float EECPASGAir::SlotA8()
+KEPT EECPASGAir::SlotA8()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardChokepointAirShare : 0.0f;
 }
 
-float EECPASGAir::SlotB0()
+KEPT EECPASGAir::SlotB0()
 {
     return 1.0f;
 }
 
-float EECPASGAir::SlotB4()
+KEPT EECPASGAir::SlotB4()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardTownShare : 0.0f;
 }
 
-float EEComplexUnit::FUN_004446ae(S32 x, S32 y)
+KEPT EEComplexUnit::FUN_004446ae(S32 x, S32 y)
 {
-    float distanceX = mModel.GetLocation().GetX() - x;
-    float distanceY = mModel.GetLocation().GetY() - y;
+    KEPT distanceX = mModel.GetLocation().GetX() - x;
+    KEPT distanceY = mModel.GetLocation().GetY() - y;
     return distanceX * distanceX + distanceY * distanceY;
 }
 

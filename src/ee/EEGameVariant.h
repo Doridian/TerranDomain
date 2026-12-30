@@ -20,19 +20,19 @@ public:
     static void DeleteAll();
     static U32 FUN_00525763() { return DAT_008cf528.size(); }
     static EEGameVariant *Get(U32 index) { return DAT_008cf528[index]; }
-    float FUN_0040f834(S32 unitClass) const;    // what a class's hit points are more by, 0 without
-    float GetField_c0() const { return mField_c0; }
-    float GetField_bc() const { return mField_bc; }
-    float GetField_c4() const { return mField_c4; }
-    float GetField_d0() const { return mField_d0; }
-    float GetField_d4() const { return mField_d4; }
-    float GetField_d8() const { return mField_d8; }
+    KEPT FUN_0040f834(S32 unitClass) const;    // what a class's hit points are more by, 0 without
+    KEPT GetField_c0() const { return mField_c0; }
+    KEPT GetField_bc() const { return mField_bc; }
+    KEPT GetField_c4() const { return mField_c4; }
+    KEPT GetField_d0() const { return mField_d0; }
+    KEPT GetField_d4() const { return mField_d4; }
+    KEPT GetField_d8() const { return mField_d8; }
     S32 GetField_cc() const { return mField_cc; }
     bool GetField_10c() const { return mField_10c; }
     S32 GetField_dc() const { return mField_dc; }
-    float GetField_e0() const { return mField_e0; }
+    KEPT GetField_e0() const { return mField_e0; }
     S32 GetField_c8() const { return mField_c8; }
-    static float GetShare(U32 unitClass) { return Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->FUN_0040f834(unitClass); }    // (our name)
+    static KEPT GetShare(U32 unitClass) { return Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->FUN_0040f834(unitClass); }    // (our name)
 
 private:
     enum { kSetCount = 10 };            // (our name)

@@ -12,7 +12,7 @@
 EEUICWonNetStatBox::EEUICWonNetStatBox(U32 id, GEFont *font, const GE2DPoint &location, U32 width, U32 height,
                                        UIForm *form, U32 index, U32 borderThickness)
     : UIListBox<EEUICWNSBStat>(id, mUnknown138, font->GetHeight(), false,
-                               GERectangle(location, (float)width, (float)height), form, index, borderThickness)
+                               GERectangle(location, (KEPT)width, (KEPT)height), form, index, borderThickness)
 {
     mTextHeight = font->GetHeight();
     mText = new GEText(font);
@@ -58,74 +58,74 @@ S32 EEUICWonNetStatBox::DrawText()
                 mText->SetText(mCopiedLines[i].mName);
                 break;
             case 1:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 151.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 151.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown14);
                 mText->SetText(string);
                 break;
             case 2:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 221.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 221.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown18);
                 mText->SetText(string);
                 break;
             case 3:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 291.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 291.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown1c);
                 mText->SetText(string);
                 break;
             case 4:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 361.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 361.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown20);
                 mText->SetText(string);
                 break;
             case 5:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 431.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 431.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown24);
                 mText->SetText(string);
                 break;
             case 6:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 501.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 501.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown28);
                 mText->SetText(string);
                 break;
             case 7:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 571.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
-                whole = (float)mCopiedLines[i].mUnknown1c;
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 571.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
+                whole = (KEPT)mCopiedLines[i].mUnknown1c;
                 part = mCopiedLines[i].mUnknown20 / whole * 100.0f;
                 sprintf(string, "%ld", (U32)CLAMP(part, 0.0f, 100.0f));
                 mText->SetText(string);
                 break;
             case 8:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 641.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
-                part = (float)mCopiedLines[i].mUnknown24;
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 641.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
+                part = (KEPT)mCopiedLines[i].mUnknown24;
                 part = part / mCopiedLines[i].mUnknown1c * 100.0f;
                 sprintf(string, "%ld", (U32)CLAMP(part, 0.0f, 100.0f));
                 mText->SetText(string);
                 break;
             case 9:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 711.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
-                part = (float)mCopiedLines[i].mUnknown28;
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 711.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
+                part = (KEPT)mCopiedLines[i].mUnknown28;
                 part = part / mCopiedLines[i].mUnknown1c * 100.0f;
                 sprintf(string, "%ld", (U32)CLAMP(part, 0.0f, 100.0f));
                 mText->SetText(string);
                 break;
             case 10:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 781.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 781.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 sprintf(string, "%ld", mCopiedLines[i].mUnknown2c);
                 mText->SetText(string);
                 break;
             case 11:
-                place.SetLeft((float)(S32)(mCopiedTextRectangle.GetLeft() + 851.0f));
-                place.SetRight((float)(S32)(place.GetLeft() + 69.0f));
+                place.SetLeft((KEPT)(S32)(mCopiedTextRectangle.GetLeft() + 851.0f));
+                place.SetRight((KEPT)(S32)(place.GetLeft() + 69.0f));
                 seconds = mCopiedLines[i].mUnknown30 / mCopiedLines[i].mUnknown1c;
                 if (seconds >= 3600)
                     sprintf(string, "%02ldh:%02ldm", seconds / 3600, (seconds - seconds / 3600 * 3600) / 60);

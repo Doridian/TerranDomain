@@ -115,7 +115,7 @@ inline DbEffectRow *GetEffect(U32 index)        // NULL without (our name)
 
 // The amount after an effect: it adds, multiplies the base or sets, whichever
 // of them isn't 0, in this order.
-float FUN_005b9e98(float base, float amount, DbEffectRow *effect);
+KEPT FUN_005b9e98(float base, float amount, DbEffectRow *effect);
 S32 FUN_005b9ee6(S32 base, S32 amount, DbEffectRow *effect);
 
 #endif

@@ -183,7 +183,7 @@ void EEE2DParticle::FUN_004dddfa()
 S32 EEE2DParticle::FUN_004dde48()
 {
     S32 result = keseOK;
-    float now = gPhysicsThread->GetUnknown94();
+    KEPT now = gPhysicsThread->GetUnknown94();
     float tick = now - mLastTime;
 
     if ((tick < -0.0001f || tick > 0.0001f) && !gPhysicsThread->mUnknowne6) {
@@ -198,8 +198,8 @@ S32 EEE2DParticle::FUN_004dde48()
             GE3DPoint location = mLocation;
             GEVector slow;
             GEVector normal;
-            float theSeconds = tick * 0.001f;
-            float &seconds = theSeconds;
+            KEPT theSeconds = tick * 0.001f;
+            KEPT &seconds = theSeconds;
 
             mVelocity.Scale(-mEffect->GetField_d4(), slow);
 
@@ -208,13 +208,13 @@ S32 EEE2DParticle::FUN_004dde48()
             mVelocity.SetY(force.GetY() * seconds + mVelocity.GetY());
             mVelocity.SetZ(force.GetZ() * seconds + mVelocity.GetZ());
 
-            float moveX = mVelocity.GetX() * seconds;
-            float driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
-            float moveY = mVelocity.GetY() * seconds;
-            float driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
-            float moveZ = mVelocity.GetZ() * seconds;
-            float driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
-            float rise = mEffect->GetField_b8() * seconds;
+            KEPT moveX = mVelocity.GetX() * seconds;
+            KEPT driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
+            KEPT moveY = mVelocity.GetY() * seconds;
+            KEPT driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
+            KEPT moveZ = mVelocity.GetZ() * seconds;
+            KEPT driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
+            KEPT rise = mEffect->GetField_b8() * seconds;
 
             location.SetX(driftX + moveX + location.GetX());
             location.SetY(driftY + moveY + location.GetY());
@@ -310,13 +310,13 @@ S32 EEE2DParticle::FUN_004f8d38(U32 major, U32 minor, FSFile *file)
 S32 EEE2DParticle::Slot18()
 {
     if (!mEffect->mField_dc) {
-        float alphaReference = mEffect->GetAlphaReference();
+        KEPT alphaReference = mEffect->GetAlphaReference();
 
         FUN_004f931c(mDrawnLocation, GEColor(mEffect->GetField_bc(), mEffect->GetField_c0(), mEffect->GetField_c4()), mRoll,
                      mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mAge,
                      (1.0f - mAge) * mEffect->GetField_ac(), mBrightness, alphaReference);
     } else {
-        float alphaReference = mEffect->GetAlphaReference();
+        KEPT alphaReference = mEffect->GetAlphaReference();
 
         FUN_004f8e65(mDrawnLocation, GEColor(mEffect->GetField_bc(), mEffect->GetField_c0(), mEffect->GetField_c4()), mRoll,
                      mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mAge,

@@ -97,7 +97,7 @@ public:
     void FUN_0058bdeb(bool isShown);            // the list of the units in one, with its button
     void FUN_0058be4b(EEUnit *unit);            // shows it, NULL for none
     U32 FUN_0058becb() const;                   // 0 for the world's units, 1 for the player's, 2 for neither
-    float FUN_0058bef0();                       // which way a new unit is turned
+    KEPT FUN_0058bef0();                       // which way a new unit is turned
     U32 FUN_0058befb() const;                   // which of the three kinds of order the list has
     void FUN_0058c025(const GE2DPoint &mouse);  // what is chosen in the list is to be placed
     void FUN_0058c1df();                        // the units in the selected ones

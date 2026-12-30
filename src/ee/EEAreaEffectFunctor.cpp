@@ -80,7 +80,7 @@ void EEAreaEffectFunctor::Slot28(EEComplexUnit *unit, EECalamity *calamity)
 
 void EEAreaEffectFunctor::Slot24(float milliseconds, EECalamity *calamity)
 {
-    calamity->mDiscreteUpdateTime = (float)mInterval;
+    calamity->mDiscreteUpdateTime = (KEPT)mInterval;
     calamity->mTimeElapsedSinceLastUpdate += milliseconds;
     mSteps = calamity->FUN_004a8017();
 }

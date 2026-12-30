@@ -53,13 +53,13 @@ enum {
 
 // Whether a tile is outside of a rectangle: never, the four tests should be joined by "or" (docs/BUGS.md)
 #define IS_OUTSIDE(rectangle, x, y)                                                 \
-    ((float)(x) < (rectangle).GetLeft() && (float)(x) > (rectangle).GetRight()      \
-     && (float)(y) < (rectangle).GetTop() && (float)(y) > (rectangle).GetBottom())
+    ((KEPT)(x) < (rectangle).GetLeft() && (KEPT)(x) > (rectangle).GetRight()      \
+     && (KEPT)(y) < (rectangle).GetTop() && (KEPT)(y) > (rectangle).GetBottom())
 
 // FUN_005b80ff's: a number of a class's upgrade, and by how much it changes
 #define GET_CHANGE(field)                                                                     \
     if (isInPercent)                                                                          \
-        amount = URound((float)upgrade->mUnitClass->field * (S32)number * 0.01f);             \
+        amount = URound((KEPT)upgrade->mUnitClass->field * (S32)number * 0.01f);             \
     change.mUnknown14c = amount;                                                              \
     if (!isAdded)                                                                             \
     amount = -amount
@@ -74,7 +74,7 @@ enum {
 
 #define CHANGE_NUMBER(field)                                                                  \
     if (isInPercent)                                                                          \
-        amount = URound((float)(field) * (S32)number * 0.01f);                                \
+        amount = URound((KEPT)(field) * (S32)number * 0.01f);                                \
     change.mUnknown14c = amount;                                                              \
     value = amount;                                                                           \
     if (!isAdded)                                                                             \
@@ -165,10 +165,10 @@ bool EESMObject::FUN_005b599a(EEUnit *unit, U32 distance, bool isOther)
                 S32 otherX, otherY;
                 unit->FUN_0061680d(other, &otherX, &otherY);
                 other->FUN_0061680d(unit, &x, &y);
-                float square = (otherX - x) * (otherX - x) + (otherY - y) * (otherY - y);
+                KEPT square = (otherX - x) * (otherX - x) + (otherY - y) * (otherY - y);
                 switch (distance) {
                 case 0: {
-                    float range = isOther ? unit->mUpgrade->GetLineOfSight() : other->mUpgrade->GetLineOfSight();
+                    KEPT range = isOther ? unit->mUpgrade->GetLineOfSight() : other->mUpgrade->GetLineOfSight();
                     result = square <= range * range;
                     break;
                 }
@@ -207,10 +207,10 @@ bool EESMObject::FUN_005b5af3(S32 x, S32 y, U32 distance, bool findsAnew)
     for (S32 i = 0; i < count && !result; i++) {
         EEUnit *unit = EEWorld::DAT_00918300.GetUnit(mUnits[i]);
         if (unit != NULL) {
-            float square = FUN_006310b7(unit, x, y, &otherX, &otherY);
+            KEPT square = FUN_006310b7(unit, x, y, &otherX, &otherY);
             switch (distance) {
             case 0: {
-                float range = unit->mUpgrade->GetLineOfSight();
+                KEPT range = unit->mUpgrade->GetLineOfSight();
                 result = square <= range * range;
                 break;
             }
@@ -467,7 +467,7 @@ bool EESMObject::FUN_005b65a5(U32 unitClass, GE2DPoint &place, bool triesOutside
             S32 y = along + (height - across);
             isPossible = true;
             if (mInArea == 2 && area != NULL) {
-                GE2DPoint point((float)x, (float)y);
+                GE2DPoint point((KEPT)x, (KEPT)y);
                 if (area->FUN_005a9ea0(U2DPoint<S32>((S32)point.GetX(), (S32)point.GetY())))
                     isPossible = false;
             }
@@ -532,12 +532,12 @@ bool EESMObject::FUN_005b65a5(U32 unitClass, GE2DPoint &place, bool triesOutside
                     switch (mDistance) {
                     case 0:
                         if (unit->mUpgrade->GetLineOfSight() > 0.0f)
-                            FUN_00635288(GE3DPoint((float)unit->mTileX, (float)unit->mTileY, 0.0f),
+                            FUN_00635288(GE3DPoint((KEPT)unit->mTileX, (KEPT)unit->mTileY, 0.0f),
                                          unit->mUpgrade->GetLineOfSight(), unitTiles);
                         break;
                     case 1:
                         if (unit->mUpgrade->GetRange() > 0.0f)
-                            FUN_00635288(GE3DPoint((float)unit->mTileX, (float)unit->mTileY, 0.0f),
+                            FUN_00635288(GE3DPoint((KEPT)unit->mTileX, (KEPT)unit->mTileY, 0.0f),
                                          unit->mUpgrade->GetRange(), unitTiles);
                         break;
                     case 2:
@@ -588,15 +588,15 @@ bool EESMObject::FUN_005b65a5(U32 unitClass, GE2DPoint &place, bool triesOutside
             if (FUN_0062e940(NULL, unitClass, x, y, size, size, false)) {
                 if (size == 1) {
                     isFound = true;
-                    place.SetX((float)x);
-                    place.SetY((float)y);
+                    place.SetX((KEPT)x);
+                    place.SetY((KEPT)y);
                 } else {
                     // its other corner has to be allowed, too
                     for (i = 0; i < tiles.size(); i++) {
                         if (tiles[i].GetX() == x + size - 1 && tiles[i].GetY() == y + size - 1) {
                             isFound = true;
-                            place.SetX((float)x);
-                            place.SetY((float)y);
+                            place.SetX((KEPT)x);
+                            place.SetY((KEPT)y);
                             break;
                         }
                     }
@@ -1390,7 +1390,7 @@ void FUN_005b80ff(U32 property, bool isInPercent, EEPlayer *player, EEUnitClassU
     S32 kind = 0;
     float speed = number;
     bool isAdded = how == 0;
-    float value;
+    KEPT value;
 
     change.mKind = kEffectObject;
     change.mObjectAction = kChangesProperty;
@@ -1451,7 +1451,7 @@ void FUN_005b80ff(U32 property, bool isInPercent, EEPlayer *player, EEUnitClassU
             break;
         case 29:
             if (isInPercent)
-                amount = URound((float)upgrade->mUnitClass->mFlightTime * (S32)number * 0.01f);
+                amount = URound((KEPT)upgrade->mUnitClass->mFlightTime * (S32)number * 0.01f);
             change.mUnknown14c = amount;
             if (!isInPercent)
                 amount = amount / 0.001f + 0.5f;
@@ -1598,7 +1598,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
     case 0:
         if (unit != NULL && unit->mHitPoints > 0) {
             if (isInPercent)
-                value = URound((float)upgrade->mHitPoints * value * 0.01f);
+                value = URound((KEPT)upgrade->mHitPoints * value * 0.01f);
             if (how == 0)
                 value += unit->mHitPoints;
             else if (how == 1)
@@ -1624,7 +1624,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
     case 6: {
         U32 resource;
         if (isInPercent)
-            value = URound((float)upgrade->mCarryAmount * value * 0.01f);
+            value = URound((KEPT)upgrade->mCarryAmount * value * 0.01f);
         if (how == 0)
             value += unit->mResourceAmount;
         else if (how == 1)
@@ -1667,7 +1667,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
         if (complexUnit != NULL) {
             S32 time;
             if (isInPercent)
-                time = URound((float)upgrade->mFlightTime * value * 0.01f);
+                time = URound((KEPT)upgrade->mFlightTime * value * 0.01f);
             else
                 time = value / 0.001f + 0.5f;
             if (how == 0)
@@ -1682,7 +1682,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
     case 9:
         if (complexUnit != NULL && complexUnit->GetClass()->mField_338 > 0) {
             if (isInPercent)
-                value = URound((float)unitClass->mField_338 * value * 0.01f);
+                value = URound((KEPT)unitClass->mField_338 * value * 0.01f);
             if (how == 0)
                 value += complexUnit->mUnknown284;
             else if (how == 1)
@@ -1703,7 +1703,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
     case 10:
         if (complexUnit != NULL) {
             if (isInPercent)
-                value = URound((float)unitClass->GetAmmunition() * value * 0.01f);
+                value = URound((KEPT)unitClass->GetAmmunition() * value * 0.01f);
             if (how == 0)
                 value += complexUnit->mAmmunition;
             else if (how == 1)
@@ -1720,7 +1720,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
     case 12:
         if (complexUnit != NULL) {
             if (isInPercent)
-                value = URound((float)upgrade->mReloadTime * value * 0.01f);
+                value = URound((KEPT)upgrade->mReloadTime * value * 0.01f);
             if (how == 0)
                 value += complexUnit->mReloadTime;
             else if (how == 1)
@@ -1732,7 +1732,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
         break;
     case 13:
         if (complexUnit != NULL) {
-            float scale;
+            KEPT scale;
             if (isInPercent)
                 scale = unitClass->GetField_e8() * value * 0.01f;
             else
@@ -1749,7 +1749,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
     case 15:
         if (complexUnit != NULL) {
             if (isInPercent)
-                value = URound((float)unitClass->mField_1a8 * value * 0.01f);
+                value = URound((KEPT)unitClass->mField_1a8 * value * 0.01f);
             if (how == 0)
                 value += complexUnit->mRottingAwayTime;
             else if (how == 1)
@@ -1762,7 +1762,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
     case 14:
         if (complexUnit != NULL) {
             if (isInPercent)
-                value = URound((float)upgrade->mPower * value * 0.01f);
+                value = URound((KEPT)upgrade->mPower * value * 0.01f);
             if (how == 0)
                 value += complexUnit->mPower;
             else if (how == 1)

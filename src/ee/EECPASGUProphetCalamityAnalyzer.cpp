@@ -66,8 +66,8 @@ U2DPoint<S32> FUN_00409065(const std::vector<U2DPoint<S32> > &points, bool isOne
         S32 i;
 
         for (i = count - 1; i >= 0; i--) {
-            middle.SetX(points[i].GetX() / (float)count + middle.GetX());
-            middle.SetY(points[i].GetY() / (float)count + middle.GetY());
+            middle.SetX(points[i].GetX() / (KEPT)count + middle.GetX());
+            middle.SetY(points[i].GetY() / (KEPT)count + middle.GetY());
         }
         result.SetX((S32)middle.GetX());
         result.SetY((S32)middle.GetY());
@@ -163,12 +163,12 @@ EECPASGUProphetCalamityAnalyzerBase::EECPASGUProphetCalamityAnalyzerBase(EECPASG
     mFoundNone = false;
 }
 
-float EECPASGUProphetCalamityAnalyzerBase::FUN_00409d13(float value)
+KEPT EECPASGUProphetCalamityAnalyzerBase::FUN_00409d13(float value)
 {
-    float result = value;
+    KEPT result = value;
 
     if (mPower != 0) {
-        float share = (float)mProphet->mUnit->mPower / mPower;
+        KEPT share = (KEPT)mProphet->mUnit->mPower / mPower;
 
         if (0.25f > share)
             share = 0.25f;
@@ -235,7 +235,7 @@ void EECPASGUProphetCalamityAnalyzerBase::FUN_004098ed(EEComplexUnit *target)
 // The place is meant to be in the choke point, in the middle of the enemies, but
 // isFound is never set: its caller has one of the buildings chosen after all
 // (docs/BUGS.md).
-float EECPASGUProphetCalamityAnalyzerVolcano::FUN_00409ec0(float value, bool isToFind, bool &isFound)
+KEPT EECPASGUProphetCalamityAnalyzerVolcano::FUN_00409ec0(float value, bool isToFind, bool &isFound)
 {
     std::vector<U2DPoint<S32> > tiles;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
@@ -299,12 +299,12 @@ bool EECPASGUProphetCalamityAnalyzerVolcano::Slot18()
     return isSo;
 }
 
-float EECPASGUProphetCalamityAnalyzerVolcano::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerVolcano::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     bool isFound = false;
     float value = 1.0f;
-    float random = gPhysicsThread->FUN_005531a8(0.45f, 0.95f);
+    KEPT random = gPhysicsThread->FUN_005531a8(0.45f, 0.95f);
 
     value = value * random;
     value = FUN_0040a3a0(value * (mProphet->mUnknown64 + 0.65f));
@@ -315,7 +315,7 @@ float EECPASGUProphetCalamityAnalyzerVolcano::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerVolcano::FUN_0040a3a0(float value)
+KEPT EECPASGUProphetCalamityAnalyzerVolcano::FUN_0040a3a0(float value)
 {
     float result = value;
 
@@ -326,7 +326,7 @@ float EECPASGUProphetCalamityAnalyzerVolcano::FUN_0040a3a0(float value)
 
 // EECPASGUProphetCalamityAnalyzerEarthquake
 
-float EECPASGUProphetCalamityAnalyzerEarthquake::FUN_0040a3cf(float value)
+KEPT EECPASGUProphetCalamityAnalyzerEarthquake::FUN_0040a3cf(float value)
 {
     std::vector<EECPASTargetUnit *> targets;
     float result = value;
@@ -380,11 +380,11 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00409dac()
     return found;
 }
 
-float EECPASGUProphetCalamityAnalyzerEarthquake::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerEarthquake::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
-    float value = 1.0f;
-    float random = gPhysicsThread->FUN_005531a8(0.35f, 0.7f);
+    KEPT value = 1.0f;
+    KEPT random = gPhysicsThread->FUN_005531a8(0.35f, 0.7f);
 
     value = value * random;
     value = FUN_00407f7b(value);
@@ -415,11 +415,11 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerFire::FUN_00409dac()
     return found;
 }
 
-float EECPASGUProphetCalamityAnalyzerFire::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerFire::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     float value = 1.0f;
-    float random = gPhysicsThread->FUN_005531a8(0.75f, 0.95f);
+    KEPT random = gPhysicsThread->FUN_005531a8(0.75f, 0.95f);
 
     value = value * random;
     value = FUN_00407f7b(value);
@@ -430,7 +430,7 @@ float EECPASGUProphetCalamityAnalyzerFire::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerFire::FUN_0040ac9d(float value)
+KEPT EECPASGUProphetCalamityAnalyzerFire::FUN_0040ac9d(float value)
 {
     float result = value;
     S32 most = 0;
@@ -460,7 +460,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerPlague::FUN_00409dac()
     return found;
 }
 
-float EECPASGUProphetCalamityAnalyzerPlague::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerPlague::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     float value = 1.0f;
@@ -475,7 +475,7 @@ float EECPASGUProphetCalamityAnalyzerPlague::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b0c0(float value)
+KEPT EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b0c0(float value)
 {
     float result = value;
 
@@ -484,14 +484,14 @@ float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b0c0(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b0ef(float value)
+KEPT EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b0ef(float value)
 {
     return gPhysicsThread->FUN_005531a8(0.45f, 0.9f) * value;
 }
 
-float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b115(float value)
+KEPT EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b115(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 citizens = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -501,7 +501,7 @@ float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b115(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186(float value)
+KEPT EECPASGUProphetCalamityAnalyzerPlague::FUN_0040b186(float value)
 {
     float result = value;
     S32 most = 0;
@@ -540,11 +540,11 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerFamine::FUN_00409dac()
     return found;
 }
 
-float EECPASGUProphetCalamityAnalyzerFamine::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerFamine::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     float value = 1.0f;
-    float random = gPhysicsThread->FUN_005531a8(0.45f, 0.9f);
+    KEPT random = gPhysicsThread->FUN_005531a8(0.45f, 0.9f);
 
     value = value * random;
     value = FUN_00407f7b(value);
@@ -556,9 +556,9 @@ float EECPASGUProphetCalamityAnalyzerFamine::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b5f7(float value)
+KEPT EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b5f7(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 citizens = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -568,7 +568,7 @@ float EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b5f7(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b668(float value)
+KEPT EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b668(float value)
 {
     float result = value;
     S32 most = 0;
@@ -583,7 +583,7 @@ float EECPASGUProphetCalamityAnalyzerFamine::FUN_0040b668(float value)
 
 // EECPASGUProphetCalamityAnalyzerHurricane
 
-float EECPASGUProphetCalamityAnalyzerHurricane::FUN_0040b710(float value)
+KEPT EECPASGUProphetCalamityAnalyzerHurricane::FUN_0040b710(float value)
 {
     std::vector<EECPASTargetUnit *> targets;
     float result = value;
@@ -610,11 +610,11 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerHurricane::FUN_00409dac()
     return found;
 }
 
-float EECPASGUProphetCalamityAnalyzerHurricane::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerHurricane::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     float value = 1.0f;
-    float random = gPhysicsThread->FUN_005531a8(0.6f, 1.0f);
+    KEPT random = gPhysicsThread->FUN_005531a8(0.6f, 1.0f);
 
     value = value * random;
     value = FUN_0040b813(value);
@@ -625,9 +625,9 @@ float EECPASGUProphetCalamityAnalyzerHurricane::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerHurricane::FUN_0040b813(float value)
+KEPT EECPASGUProphetCalamityAnalyzerHurricane::FUN_0040b813(float value)
 {
-    float result = value;
+    KEPT result = value;
     EECPAttackSubGroup *group = mProphet->mGroup;
 
     if (group->mTargetStats.mOnWater > 0 && group->mTargets.size() > 0)
@@ -637,7 +637,7 @@ float EECPASGUProphetCalamityAnalyzerHurricane::FUN_0040b813(float value)
 
 // EECPASGUProphetCalamityAnalyzerNegativeMorale
 
-float EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot20(EEComplexUnit *&target)
+KEPT EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot20(EEComplexUnit *&target)
 {
     BEST_TARGET(target, true, Slot24);
 }
@@ -650,7 +650,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerNegativeMorale::FUN_00409dac()
     return target;
 }
 
-float EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     EEComplexUnit *target = NULL;
@@ -658,7 +658,7 @@ float EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot14()
 
     mFoundNone = false;
     value = gPhysicsThread->FUN_005531a8(0.45f, 1.0f);
-    float worth = Slot20(target);
+    KEPT worth = Slot20(target);
     if (target != NULL)
         value = value * 0.45f + worth;
     else
@@ -670,7 +670,7 @@ float EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot24(EEComplexUnit *target)
+KEPT EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot24(EEComplexUnit *target)
 {
     float value = 0.0f;
 
@@ -738,7 +738,7 @@ bool EECPASGUProphetCalamityAnalyzerNegativeMorale::Slot18()
 }
 
 // the same for each of these, which the linker folds
-float EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00407f7b(float value)
+KEPT EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00407f7b(float value)
 {
     float result = value;
 
@@ -747,7 +747,7 @@ float EECPASGUProphetCalamityAnalyzerEarthquake::FUN_00407f7b(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerFire::FUN_00407f7b(float value)
+KEPT EECPASGUProphetCalamityAnalyzerFire::FUN_00407f7b(float value)
 {
     float result = value;
 
@@ -756,7 +756,7 @@ float EECPASGUProphetCalamityAnalyzerFire::FUN_00407f7b(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerFamine::FUN_00407f7b(float value)
+KEPT EECPASGUProphetCalamityAnalyzerFamine::FUN_00407f7b(float value)
 {
     float result = value;
 

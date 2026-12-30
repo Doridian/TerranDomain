@@ -60,8 +60,8 @@ public:
     RTSTile *FUN_004039ac(const U2DPoint<S32> &tile) { return FUN_004039ac(tile.GetX(), tile.GetY()); }   // our name for the inline one
     RTSTile *FUN_004039ac(U32 x, U32 y);                // the same as GetTile, but never inline
     RTSTile *FUN_0040dd00(const U2DPoint<S32> &at);
-    float FUN_006040f1(U32 x, U32 y);                   // a tile's highest corner
-    float FUN_0060427f(U32 x, U32 y);                   // and its lowest
+    KEPT FUN_006040f1(U32 x, U32 y);                   // a tile's highest corner
+    KEPT FUN_0060427f(U32 x, U32 y);                   // and its lowest
     RTSTile *GetClosestTile(const GE3DPoint &point, S32 &x, S32 &y) { return FUN_005185ca(point, x, y); }
     S32 FUN_00513ae5() const                            // how many tiles it has, those in the rhombus
     {
@@ -78,12 +78,12 @@ public:
 
     // the point on the ground below or above another
     void FUN_004c0201(const GE3DPoint &point, GE3DPoint &ground);
-    float FUN_0051216a(const GETransformation &location);           // how the ground slopes there, ahead
-    float FUN_00512257(const GETransformation &location);           // and to the side
+    KEPT FUN_0051216a(const GETransformation &location);           // how the ground slopes there, ahead
+    KEPT FUN_00512257(const GETransformation &location);           // and to the side
 
     // a player sees what water is in the radius, once or as long as a unit is there
     void FUN_005129ce(EEPlayer *player, float x, float y, float radius, bool isOnce);
-    float GetMiddle(S32 tile) const { return tile + 0.5f; }          // (our name)
+    KEPT GetMiddle(S32 tile) const { return tile + 0.5f; }          // (our name)
     void FUN_00511b5b(EEPlayer *player, float x, float y, float radius, bool isOnce);  // the counterpart
     void FUN_00511694(U32 playerCount);                 // for so many
 

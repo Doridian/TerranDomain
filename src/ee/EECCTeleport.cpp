@@ -120,7 +120,7 @@ S32 EECCTeleport::Slot38(EECalamity *calamity, float milliseconds)
     if (mEndSound != NULL)
         FUN_004a8874(calamity, mEndSound, -1.0f, 15.0f, false);
     if (source->mHitPoints > 0) {
-        if (calamity->GetTimeAlive() >= (float)mWait && !calamity->mBoolPlaceHolder1) {
+        if (calamity->GetTimeAlive() >= (KEPT)mWait && !calamity->mBoolPlaceHolder1) {
             FUN_004ac57d(calamity);
             calamity->mBoolPlaceHolder1 = true;
         }

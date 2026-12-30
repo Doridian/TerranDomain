@@ -109,12 +109,12 @@ void EEAIAStarPathfindingGoal::FUN_0041ce5f(std::vector<GE3DPoint> &way)
     S32 x = 0;
     S32 y = 0;
     if (mStorage->FUN_0041f9f2(x, y)) {
-        way.push_back(GE3DPoint((float)x + mOffset.GetX(), (float)y + mOffset.GetY(), 0.0f));
+        way.push_back(GE3DPoint((KEPT)x + mOffset.GetX(), (KEPT)y + mOffset.GetY(), 0.0f));
         bool isMore;
         do {
             isMore = mStorage->FUN_0041fa8b(x, y);
             if (isMore == true)
-                way.push_back(GE3DPoint((float)x + mOffset.GetX(), (float)y + mOffset.GetY(), 0.0f));
+                way.push_back(GE3DPoint((KEPT)x + mOffset.GetX(), (KEPT)y + mOffset.GetY(), 0.0f));
         } while (isMore);
     }
 }

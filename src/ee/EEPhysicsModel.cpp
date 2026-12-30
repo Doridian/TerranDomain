@@ -128,7 +128,7 @@ void EEPhysicsModel::FUN_005481a6(EEComplexUnit *unit, const GE3DPoint &from, co
     unit->GetLocation().Apply(ahead, direction);
     float current = UMArcCos(-direction.GetZ()) - kUMHalfPi;
     if (distance > 0.0f) {
-        float wanted = UMArcCos(-(to.GetZ() - from.GetZ()) / distance) - kUMHalfPi;
+        KEPT wanted = UMArcCos(-(to.GetZ() - from.GetZ()) / distance) - kUMHalfPi;
         FUN_005480a2(unit, current, wanted, velocity, pitch);
     } else {
         velocity = 0.0f;
@@ -230,7 +230,7 @@ void EEPhysicsModel::FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, co
     FUN_00548266(unit, current, wanted, left, velocity, yaw, isSideways);
 }
 
-float EEPhysicsModel::FUN_0054858e(EEComplexUnit *unit, float distance, float angle)
+KEPT EEPhysicsModel::FUN_0054858e(EEComplexUnit *unit, float distance, float angle)
 {
     float velocity = unit->mVelocity;
     float most = unit->FUN_0046123f();
@@ -264,7 +264,7 @@ S32 EEPhysicsModel::FUN_00548645(EEComplexUnit *unit, float distance, float angl
 {
     float time = gPhysicsThread->mUnknown8c;
     float acceleration = unit->FUN_0054a4ca();
-    float most = unit->FUN_0046123f();
+    KEPT most = unit->FUN_0046123f();
     float velocity = unit->mVelocity;
     float ahead = distance;
     float slowing = unit->mClass->mField_354;
@@ -277,7 +277,7 @@ S32 EEPhysicsModel::FUN_00548645(EEComplexUnit *unit, float distance, float angl
         stop = 0.0f;
     if (distance > 0.5f)
         ahead = 0.5f;
-    float turn = unit->mAngularVelocity.GetYaw() * (ahead * 0.5f) * time;
+    KEPT turn = unit->mAngularVelocity.GetYaw() * (ahead * 0.5f) * time;
     if (turn < 0.0f)
         turn = -turn;
     if (angle < -0.7853982f || angle > 0.7853982f) {
@@ -304,7 +304,7 @@ S32 EEPhysicsModel::FUN_00548645(EEComplexUnit *unit, float distance, float angl
             slope = 0.0f;
         else if (slope > 1.0f)
             slope = 1.0f;
-        float most = (1.0f - slope * slowing) * unit->FUN_0046123f();
+        KEPT most = (1.0f - slope * slowing) * unit->FUN_0046123f();
         if (unit->GetVelocity() > most)
             result = kPhysicsSlower;
     }
@@ -318,8 +318,8 @@ S32 EEPhysicsModel::FUN_0054f7c7(EEComplexUnit *unit, float velocity, float angl
     if (velocity < 0.0f)
         velocity = -velocity;
     velocity = velocity * gPhysicsThread->GetUnknown88() * unit->FUN_0054a53e();
-    float slowing = unit->FUN_0054a504() * (gPhysicsThread->GetUnknown8c() * gPhysicsThread->GetUnknown8c());
-    float ticks = (velocity + 1.0f) * velocity * 0.5f;
+    KEPT slowing = unit->FUN_0054a504() * (gPhysicsThread->GetUnknown8c() * gPhysicsThread->GetUnknown8c());
+    KEPT ticks = (velocity + 1.0f) * velocity * 0.5f;
     if (slowing * ticks >= angle)
         return kPhysicsSlower;
     return kPhysicsFaster;
@@ -332,8 +332,8 @@ S32 EEPhysicsModel::Slot2c(EEComplexUnit *unit, float velocity, float angle)
     if (velocity < 0.0f)
         velocity = -velocity;
     velocity = velocity * gPhysicsThread->GetUnknown88() * unit->FUN_0054a53e();
-    float slowing = unit->FUN_0054a504() * (gPhysicsThread->GetUnknown8c() * gPhysicsThread->GetUnknown8c());
-    float ticks = (velocity + 1.0f) * velocity * 0.5f;
+    KEPT slowing = unit->FUN_0054a504() * (gPhysicsThread->GetUnknown8c() * gPhysicsThread->GetUnknown8c());
+    KEPT ticks = (velocity + 1.0f) * velocity * 0.5f;
     if (slowing * ticks >= angle)
         return kPhysicsSlower;
     return kPhysicsFaster;
@@ -433,7 +433,7 @@ bool EEPhysicsModel::FUN_00548a3c(EEComplexUnit *unit, EEComplexUnit *other)
 
     // the other's side: is it right in front, going the same way or the opposite one?
     across = otherLine;
-    float x = -otherDirection.GetX();
+    KEPT x = -otherDirection.GetX();
     otherDirection.SetX(otherDirection.GetY());
     otherDirection.SetY(x);
     across.SetDirection(otherDirection);
@@ -537,11 +537,11 @@ bool EEPhysicsModel::FUN_00549179(EEComplexUnit *unit, EEComplexUnit *other)
     GE3DPoint location;
     float size = unit->mUnknown244;
     float otherSize = other->mUnknown244;
-    float dx = unit->GetX() - other->GetX();
+    KEPT dx = unit->GetX() - other->GetX();
     float dy = unit->GetY() - other->GetY();
-    float reach = (otherSize + size) * 0.5f;
+    KEPT reach = (otherSize + size) * 0.5f;
     reach *= reach;
-    float xSquared = dx * dx;
+    KEPT xSquared = dx * dx;
     float ySquared = dy * dy;
 
     if (ySquared + xSquared <= reach) {
@@ -612,7 +612,7 @@ bool EEPhysicsModel::FUN_00549179(EEComplexUnit *unit, EEComplexUnit *other)
                     }
                 }
             }
-            float x = pushX;
+            KEPT x = pushX;
             float y = pushY;
             EEUnitGoal *goal = unit->GetCurrentGoal();
             if (goal != NULL && goal->mKind == kGoalAttackUnit && other == ((EEUGAttackUnit *)goal)->mTargetUnit) {
@@ -703,7 +703,7 @@ void EEPhysicsModel::FUN_00549a08(EEComplexUnit *unit)
     bool isStanding = false;
 
     speed = unit->FUN_0046123f() > speed ? unit->FUN_0046123f() : speed;
-    float scale = DAT_008abc84;
+    KEPT scale = DAT_008abc84;
     float x = unit->GetUnknown230() * scale;
     float y = unit->GetUnknown234() * scale;
     float signX;

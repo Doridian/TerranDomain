@@ -66,7 +66,7 @@ RTSPhysics::~RTSPhysics()
     TSScheduler::DestroyCriticalSection(mServerMessageQueueLock);
 }
 
-float RTSPhysics::FUN_005531a8(float least, float most)
+KEPT RTSPhysics::FUN_005531a8(float least, float most)
 {
     return mRandom.Generate(least, most);
 }
@@ -277,7 +277,7 @@ void RTSPhysics::FUN_00553663(float interval)
     FUN_005476c1();
 }
 
-float RTSPhysics::FUN_004446a5()
+KEPT RTSPhysics::FUN_004446a5()
 {
     return mRandom.Generate();
 }

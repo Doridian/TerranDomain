@@ -59,7 +59,7 @@ void FUN_0062d22b(EEUnit *unit, EESoundObject *, float *volume, float *, float *
 
         float cosine = toCamera.GetX() * way.GetX() + toCamera.GetY() * way.GetY() + toCamera.GetZ() * way.GetZ();
         float speed = velocity * kDopplerFactor;
-        *pitch = (float)sqrt(1.0f - velocity * velocity * 0.0025f)
+        *pitch = (KEPT)sqrt(1.0f - velocity * velocity * 0.0025f)
             / (1.0f - (speed + cosine) / (1.0f - speed * cosine) * speed);
     }
 }

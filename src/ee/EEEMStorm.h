@@ -57,8 +57,8 @@ public:
     bool FUN_00523836() const;                      // whether it's over
     void FUN_005239fc();                            // searches its way
     void FUN_00523ac5();                            // has found it
-    void FUN_00523c50(float strength);              // mStrength
-    void FUN_00523c6b(float strength);              // mWantedStrength, 0 to 2
+    void FUN_00523c50(PASSED strength);              // mStrength
+    void FUN_00523c6b(PASSED strength);              // mWantedStrength, 0 to 2
     void FUN_00523c99();                            // lets go of its search and its effect
     void FUN_00523cf6(U32 time);                    // a tick
     bool GetIsRain() const { return mKind == kStormRain || mKind == kStormHurricane; }      // (our names)

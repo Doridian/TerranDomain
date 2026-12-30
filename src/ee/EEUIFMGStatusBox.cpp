@@ -171,7 +171,7 @@ bool DAT_009432a4;                              // the pictures are there
 #define NUDGE(value, base) ((value) < (base) ? -0.0001f : 0.0001f)
 
 // what there is of an improvement, but nothing for less than nothing (our name)
-#define ROUNDED(value) ((float)(value) >= 0.0f ? (S32)((float)(value) + 0.5f) : 0)
+#define ROUNDED(value) ((KEPT)(value) >= 0.0f ? (S32)((KEPT)(value) + 0.5f) : 0)
 
 EEUIFMGStatusBox::EEUIFMGStatusBox(UIForm *form)
 {
@@ -465,8 +465,8 @@ void EEUIFMGStatusBox::FUN_00655830()
             }
         } else
             texture = improvements1;
-        width = (float)texture->GetWidth();
-        height = (float)texture->GetHeight();
+        width = (KEPT)texture->GetWidth();
+        height = (KEPT)texture->GetHeight();
         leftTop.SetU(DAT_009428b0[i].mTopLeft.GetX() / width);
         leftTop.SetV(DAT_009428b0[i].mTopLeft.GetY() / height);
         rightBottom.SetU(DAT_009428b0[i].mBottomRight.GetX() / width);
@@ -477,7 +477,7 @@ void EEUIFMGStatusBox::FUN_00655830()
         rightTop.SetV(leftTop.GetV());
         bitmap->SetTexture(texture, DAT_00918ea8.mValues.mScreenID);
         bitmap->SetTextureCoordinates(leftTop, rightTop, leftBottom, rightBottom);
-        bitmap->SetXYScale((float)DAT_009428b0[i].mWidth / width, (float)DAT_009428b0[i].mHeight / height);
+        bitmap->SetXYScale((KEPT)DAT_009428b0[i].mWidth / width, (KEPT)DAT_009428b0[i].mHeight / height);
     }
     DAT_009432a4 = true;
 }
@@ -509,7 +509,7 @@ void EEUIFMGStatusBox::FUN_00655c2f(EEUnit *unit)
     EEUnitClass *unitClass = unit->mClass;
     EEUnitClassUpgrade *upgrade = unit->mUpgrade;
     S32 index;
-    float gain;
+    KEPT gain;
 
     SHOW_ARMOR(kStatusShock, kArmorShock)
     SHOW_ARMOR(kStatusPierce, kArmorPierce)
@@ -527,7 +527,7 @@ void EEUIFMGStatusBox::FUN_00655e96(EEUnit *unit)
     EEUnitClassUpgrade *upgrade = unit->mUpgrade;
     EEComplexUnit *complexUnit;
     S32 index;
-    float gain;
+    KEPT gain;
 
     if (upgrade->GetName() == "")
         gResource->GetString(unitClass->mNameString, text);

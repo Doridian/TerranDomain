@@ -76,7 +76,7 @@ Class_00594c3f::Class_00594c3f(U32 &id, U32 &index, UIForm *form)
         location.SetY(i < kFirstColumnSize ? i * 20.0f + 466.0f : (i - kFirstColumnSize) * 20.0f + 486.0f);
         rectangle.SetTop(location.GetY());
         rectangle.SetLeft(location.GetX());
-        width = (float)(i < kFirstColumnSize ? 57 : 48);
+        width = (KEPT)(i < kFirstColumnSize ? 57 : 48);
         rectangle.SetRight(location.GetX() + width + 19.0f);
         rectangle.SetBottom(rectangle.GetTop() + 17.0f);
         mAttributes[i] = new EEUIFMGAttribute(gFontTahoma10, form, rectangle, index, id, GEColor(0.0f, 0.0f, 0.0f), true, 0);

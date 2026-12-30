@@ -38,7 +38,7 @@ public:
 
     static const UString sDataStringID;
 
-    float GetYaw() const { return mYaw; }
+    KEPT GetYaw() const { return mYaw; }
     bool GetIsForcedMove() const { return mIsForcedMove; }
     bool GetShouldFace() const { return mShouldFace; }
     void SetGroupPathState(unsigned char state) { mGroupPathState = state; }

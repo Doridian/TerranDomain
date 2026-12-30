@@ -265,7 +265,7 @@ bool EECPASGLand::FUN_00447184()
     return isOther;
 }
 
-float EECPASGLand::FUN_0045abc1(EECPAttackSubGroup *other)
+KEPT EECPASGLand::FUN_0045abc1(EECPAttackSubGroup *other)
 {
     float share = 0.0f;
 
@@ -583,9 +583,9 @@ bool EECPASGLand::FUN_00447dec(std::vector<EEComplexUnit *> &units)
     return isAny;
 }
 
-float EECPASGLand::FUN_00447fdd()
+KEPT EECPASGLand::FUN_00447fdd()
 {
-    float distance = 0.0f;
+    KEPT distance = 0.0f;
 
     if (mTransport != NULL)
         distance = FUN_0045b752(dynamic_cast<EECPAttackSubGroup *>(mTransport));
@@ -664,7 +664,7 @@ bool IsLandTarget::FUN_00445c85(EEComplexUnit *unit) const
             EECPAttackSubGroup *transport = dynamic_cast<EECPAttackSubGroup *>(mGroup->mTransport);
 
             if (transport->FUN_00459aad() && mGroup->FUN_0045b7bc(transport) < 100.0f)
-                isSo = !((float)unit->mHitPoints / unit->mUpgrade->mHitPoints > 0.15f);
+                isSo = !((KEPT)unit->mHitPoints / unit->mUpgrade->mHitPoints > 0.15f);
         }
     }
     if (mGroup->mTask.mUnknown2c == 3 && isSo && mGroup->mTask.mTarget != NULL) {
@@ -1790,7 +1790,7 @@ bool EECPASGLand::FUN_0044ac8e(std::vector<EEComplexUnit *> &transports)
     }
     for (at = left.begin(); at != left.end(); ++at) {
         EEComplexUnit *unit = *at;
-        EEUnitGoal *goal = new EEUGLocation(GE2DPoint((float)meeting.GetX(), (float)meeting.GetY()), true, true, false, 0.0f, false, 0);
+        EEUnitGoal *goal = new EEUGLocation(GE2DPoint((KEPT)meeting.GetX(), (KEPT)meeting.GetY()), true, true, false, 0.0f, false, 0);
 
         if (!FUN_0045cbea(unit, goal, false, kGroupState8000))
             delete goal;
@@ -2315,7 +2315,7 @@ bool EECPASGLand::FUN_0044c5c9()
             came++;
     }
     if (came != 0 && mUnits.size() > 4) {
-        if ((float)came / mUnits.size() >= kCameShare)
+        if ((KEPT)came / mUnits.size() >= kCameShare)
             isSo = true;
         else
             isSo = false;
@@ -2434,22 +2434,22 @@ bool EECPASGLand::FUN_0044c9b2()
     return isSo;
 }
 
-float EECPASGLand::SlotA8()
+KEPT EECPASGLand::SlotA8()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardChokepointShare : 0.0f;
 }
 
-float EECPASGLand::SlotAC()
+KEPT EECPASGLand::SlotAC()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardHighGroundShare : 0.0f;
 }
 
-float EECPASGLand::SlotB0()
+KEPT EECPASGLand::SlotB0()
 {
     return mUnknown190 != NULL ? mUnknown190->mGuardContinentShare : 0.0f;
 }
 
-float EECPASGLand::SlotB4()
+KEPT EECPASGLand::SlotB4()
 {
     return mUnknown190 != NULL ? mUnknown190->mUnknownc28 : 0.0f;
 }

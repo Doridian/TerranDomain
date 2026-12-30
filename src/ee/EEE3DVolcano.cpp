@@ -31,7 +31,7 @@
 #define SOURCE "C:\\sssi development\\Empire Earth\\Graphics Thread\\EEE3DVolcano.cpp"
 
 const S32 kPicturePixels = 19;                      // Volcano.tga is so wide and high: three for each of six tiles, and one (our names)
-static inline float Clamp(float value) { return value >= 1.0f ? 1.0f : value <= 0.0f ? 0.0f : value; }      // (our name)
+static inline KEPT Clamp(float value) { return value >= 1.0f ? 1.0f : value <= 0.0f ? 0.0f : value; }      // (our name)
 
 const S32 kStepsPerTile = 3;                        // a tile of the ground is nine squares of the model
 
@@ -271,8 +271,8 @@ S32 EEE3DVolcano::FUN_004f494b()
 
             S32 j = 0;
             for (; j <= kStepsPerTile; j++) {
-                float down = j * (1.0f / kStepsPerTile);
-                float up = 1.0f - down;
+                KEPT down = j * (1.0f / kStepsPerTile);
+                KEPT up = 1.0f - down;
                 GEColor left(bottomLeft.GetRed() * down + topLeft.GetRed() * up,
                              bottomLeft.GetGreen() * down + topLeft.GetGreen() * up,
                              bottomLeft.GetBlue() * down + topLeft.GetBlue() * up);
@@ -298,7 +298,7 @@ S32 EEE3DVolcano::FUN_004f494b()
             for (j = 0; j < kStepsPerTile; j++) {
                 for (S32 i = 0; i < kStepsPerTile; i++) {
                     float across = i * (1.0f / kStepsPerTile);
-                    float down = j * (1.0f / kStepsPerTile);
+                    KEPT down = j * (1.0f / kStepsPerTile);
 
                     bottomLeftPoint.SetX(across + tileX);
                     bottomLeftPoint.SetY(tileY + 1.0f - (j + 1) * (1.0f / kStepsPerTile));
@@ -398,8 +398,8 @@ S32 EEE3DVolcano::FUN_004f494b()
 
     for (x = 0; x < size; x++) {
         for (S32 y = 0; y < size; y++) {
-            at.SetX((float)y);
-            at.SetY((float)x);
+            at.SetX((KEPT)y);
+            at.SetY((KEPT)x);
 
             float ground = middle.DistanceToSquared(at) * nearness;
 
@@ -421,7 +421,7 @@ S32 EEE3DVolcano::FUN_004f494b()
     point.SetY(mModel->GetCenterPoint().GetY());
     point.SetZ(height + highest);
 
-    float radius = mModel->GetCenterPoint().DistanceTo(point);
+    KEPT radius = mModel->GetCenterPoint().DistanceTo(point);
 
     mRadius = radius > mModel->GetBoundingRadius(0) ? radius : mModel->GetBoundingRadius(0);
     if (theResult == keseOK)
@@ -541,7 +541,7 @@ S32 EEE3DVolcano::Slot4c()
         mTimeLeft -= time;
         if (mTimeLeft < (S32)mEffect->GetField_84()) {
             mIsDrawnGrown = false;
-            mGrown = (float)mTimeLeft / mEffect->GetField_84();
+            mGrown = (KEPT)mTimeLeft / mEffect->GetField_84();
         }
         if (mTimeLeft < 0)
             result = kEffectIsOver;

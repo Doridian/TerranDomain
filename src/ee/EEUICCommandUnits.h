@@ -39,7 +39,7 @@ public:
     virtual S32 UpdateKeyboard() { return 0; }
     virtual void FUN_00641c7f(const GE2DPoint &mouse);  // the right button was pressed there
 
-    float FUN_0064138b(const GE3DPoint &from, const GE3DPoint &to);     // the yaw from one to the other
+    KEPT FUN_0064138b(const GE3DPoint &from, const GE3DPoint &to);     // the yaw from one to the other
     void FUN_006413e6();                                // makes the arrow's model
     void FUN_006418b1();                                // and its texture
 

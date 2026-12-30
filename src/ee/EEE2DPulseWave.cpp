@@ -92,7 +92,7 @@ S32 EEE2DPulseWave::Slot18()
 
     material->SetTexture(texture, screen);
 
-    float count = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnWidth;
+    KEPT count = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnWidth;
     float size = count;
 
     transformation.SetOrientationYPR(EEWorld::DAT_00918300.GetUnknownc4(), 0.0f, 0.0f);
@@ -112,7 +112,7 @@ S32 EEE2DPulseWave::Slot18()
     if (mDrawnAge < 0.9f) {
         DAT_00919794->SetAmbientColor(GEColor(left, left, left), screen);
     } else {
-        float faded = (1.0f - mDrawnAge) * left;
+        KEPT faded = (1.0f - mDrawnAge) * left;
 
         DAT_00919794->SetAmbientColor(GEColor(faded + faded, faded + faded, faded + faded), screen);
     }
@@ -174,7 +174,7 @@ S32 EEE2DPulseWave::Slot4c()
 
             FUN_004d8e4f(location);
             if (mIsShrinking) {
-                float width = mWidth - mEffect->GetField_ac();
+                KEPT width = mWidth - mEffect->GetField_ac();
 
                 mWidth = mEffect->GetField_b0() > width ? mEffect->GetField_b0() : width;
                 mIsShrinking = mWidth != mEffect->GetField_b0();
@@ -182,7 +182,7 @@ S32 EEE2DPulseWave::Slot4c()
                 mWidth = mEffect->GetField_b4();
                 mIsShrinking = true;
             } else {
-                float width = mWidth + mEffect->GetField_ac();
+                KEPT width = mWidth + mEffect->GetField_ac();
 
                 mWidth = mEffect->GetField_b4() < width ? mEffect->GetField_b4() : width;
             }

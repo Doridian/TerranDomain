@@ -358,7 +358,7 @@ void EEPhysics::FUN_0054650e()
     mUnknown6c.clear();
     mSaveGameLock->Leave();
     DAT_00919b68 = 0;
-    float interval = mInterval;
+    KEPT interval = mInterval;
     FUN_00553663(interval);
 }
 
@@ -890,7 +890,7 @@ U32 EEPhysics::FUN_00547aad()
     U32 playerCount = EEWorld::DAT_00918300.mPlayerCount;
     U32 i;
 
-    DAT_008abc84 = UMCeilUnsigned((float)count / most);
+    DAT_008abc84 = UMCeilUnsigned((KEPT)count / most);
     if (DAT_008abc84 == 0)
         DAT_008abc84 = 1;
     for (i = 0; i < playerCount; i++) {
@@ -909,9 +909,9 @@ void EEPhysics::FUN_00547b6b()
     GEVector wind(0.0f, 0.0f, 0.0f);
 
     if (mUnknowne0) {
-        float passed = mUnknown8c * (1.0f / 600.0f) + mUnknown90;
+        KEPT passed = mUnknown8c * (1.0f / 600.0f) + mUnknown90;
         if (passed >= 0.0f) {
-            float time = EEWorld::DAT_00918300.GetTimeOfDay() + passed;
+            KEPT time = EEWorld::DAT_00918300.GetTimeOfDay() + passed;
             if (time >= 1.0f)
                 time = 0.0f;
             EEWorld::DAT_00918300.FUN_00531292(time);

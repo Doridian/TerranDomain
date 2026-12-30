@@ -64,12 +64,12 @@ S32 EEUICSelectUnits::CopyData()
         mDrawnRectangle.SetRight(UMFloor(mEnd.GetX()));
         mDrawnRectangle.And(DAT_00919470.GetViewRectangle());
         if (mDrawnRectangle.GetLeft() > mDrawnRectangle.GetRight()) {
-            float left = mDrawnRectangle.GetLeft();
+            KEPT left = mDrawnRectangle.GetLeft();
             mDrawnRectangle.SetLeft(mDrawnRectangle.GetRight());
             mDrawnRectangle.SetRight(left);
         }
         if (mDrawnRectangle.GetTop() > mDrawnRectangle.GetBottom()) {
-            float top = mDrawnRectangle.GetTop();
+            KEPT top = mDrawnRectangle.GetTop();
             mDrawnRectangle.SetTop(mDrawnRectangle.GetBottom());
             mDrawnRectangle.SetBottom(top);
         }
@@ -114,7 +114,7 @@ S32 EEUICSelectUnits::MouseLButtonDoublePressed()
 
     if (unit != NULL && unit->mHitPoints > 0 && unit->GetPlayer() == EEWorld::DAT_00918300.GetOwnPlayer()) {
         mLasso->FUN_0040337d(DAT_008d2768.GetViewRectangle(), flags, unit->mClass->mIndex, unit->mUnitID);
-        gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+        gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
         SetDisplayMode(kDisplayHidden);
         ReleaseCapturedMouse();
         mIsRectangle = false;
@@ -142,19 +142,19 @@ S32 EEUICSelectUnits::MouseLButtonUp()
         rectangle.SetBottom(corner->GetY());
         rectangle.SetRight(corner->GetX());
         if (rectangle.GetLeft() > rectangle.GetRight()) {
-            float left = rectangle.GetLeft();
+            KEPT left = rectangle.GetLeft();
             rectangle.SetLeft(rectangle.GetRight());
             rectangle.SetRight(left);
         }
         if (rectangle.GetTop() > rectangle.GetBottom()) {
-            float top = rectangle.GetTop();
+            KEPT top = rectangle.GetTop();
             rectangle.SetTop(rectangle.GetBottom());
             rectangle.SetBottom(top);
         }
         mLasso->FUN_0040337d(rectangle, flags, 0x2ff, 0);
     } else if (DAT_00919470.GetViewRectangle().Contains(GetMouseLocation()))
         mClick->FUN_00403c1e(flags);
-    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
     SetDisplayMode(kDisplayHidden);
     ReleaseCapturedMouse();
     mIsRectangle = false;

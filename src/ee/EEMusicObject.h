@@ -30,10 +30,10 @@ public:
 
     // (the getters' names are ours)
     S32 GetScore() const { return mScore; }
-    float GetInGain() const { return mField_a0; }
-    float GetHighFrequencyRatio() const { return mField_a4; }
-    float GetMix() const { return mField_a8; }
-    float GetTime() const { return mField_ac; }
+    KEPT GetInGain() const { return mField_a0; }
+    KEPT GetHighFrequencyRatio() const { return mField_a4; }
+    KEPT GetMix() const { return mField_a8; }
+    KEPT GetTime() const { return mField_ac; }
 
 private:
     static S32 FUN_004d3e81(DbMusicRow &row);       // a row from Data\Music\New Music.txt instead of the table

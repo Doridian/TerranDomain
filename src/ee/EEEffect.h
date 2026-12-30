@@ -117,7 +117,7 @@ public:
     static void FUN_004f9716();                     // draws what was collected
     static void FUN_004f9569();                     // the one kind,
     static void FUN_004f9658();                     // and the other
-    static float FUN_004f8dd9(const GE3DPoint &point, U32 fog);        // how much of it is left in the fog
+    static KEPT FUN_004f8dd9(const GE3DPoint &point, U32 fog);        // how much of it is left in the fog
 
     // a picture that faces the camera, added to what is behind it
     static void FUN_004f8e65(const GE3DPoint &location, const GEColor &color, float roll, float size, float opacity,
@@ -129,9 +129,9 @@ public:
     static void FUN_004f931c(const GE3DPoint &location, const GEColor &color, float roll, float size, float opacity,
                              float brightness, float alphaReference);
 
-    static float FUN_004f8c48(float low, float high);           // random numbers: not the world's, as each player
+    static KEPT FUN_004f8c48(float low, float high);           // random numbers: not the world's, as each player
     static S32 FUN_004f8c62(S32 low, S32 high);                 // sees others
-    static float FUN_004f8c9c();                                // 0 to 1
+    static KEPT FUN_004f8c9c();                                // 0 to 1
 
     union {
         EEUnit *mUnit;                              // 8  what it's at, referenced; NULL without

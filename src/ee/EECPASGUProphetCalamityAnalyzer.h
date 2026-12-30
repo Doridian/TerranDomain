@@ -22,11 +22,11 @@ class EECPASGUProphetCalamityAnalyzerBase {
 public:
     EECPASGUProphetCalamityAnalyzerBase(EECPASGUProphet *prophet, S32 technology);
     virtual ~EECPASGUProphetCalamityAnalyzerBase() { ClearTarget(); }
-    virtual float FUN_00409d13(float value);                    // times the power it has, by what this takes: 0.25 to 2
+    virtual KEPT FUN_00409d13(float value);                    // times the power it has, by what this takes: 0.25 to 2
     virtual bool FUN_00409d66();                                // whether the prophet has the power for it
     virtual void FUN_00409d7d();                                // forgets what it found
     virtual EEComplexUnit *FUN_00409dac();                      // whom to cast it on, and mTile, or NULL
-    virtual float Slot14() = 0;                                 // looks for a target: how good it is, mValue
+    virtual KEPT Slot14() = 0;                                 // looks for a target: how good it is, mValue
     virtual bool Slot18() { return true; }                      // whether it's worth looking
     virtual void Slot1c() {}
 
@@ -35,7 +35,7 @@ public:
     void FUN_004098ed(EEComplexUnit *target);                   // mTarget
     void ClearTarget();                                         // it has none (our name)
     EEUnitSet *GetSet() const { return mSet; }                              // (our name)
-    float GetValue() const { return mValue; }                               // (our name)
+    KEPT GetValue() const { return mValue; }                               // (our name)
     S32 GetTechnology() const { return mTechnology; }                       // (our name)
     EEComplexUnit *GetTarget() const { return mTarget; }                    // (our name)
     bool IsInSet(S32 unitClass) const { return mSet->FUN_0052bfa4(unitClass); }     // (our name)
@@ -94,70 +94,70 @@ class name : public EECPASGUProphetCalamityAnalyzerBase { \
 public: \
     name(EECPASGUProphet *prophet, S32 technology) : EECPASGUProphetCalamityAnalyzerBase(prophet, technology) {} \
     virtual EEComplexUnit *FUN_00409dac(); \
-    virtual float Slot14(); \
+    virtual KEPT Slot14(); \
     virtual bool Slot18(); \
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerVolcano)
-    float FUN_0040a3a0(float value);                // less in a town of its own player's
+    KEPT FUN_0040a3a0(float value);                // less in a town of its own player's
     // more in a choke point, with mTile in it; 0 if it can't be cast there
-    float FUN_00409ec0(float value, bool isToFind, bool &isFound);
+    KEPT FUN_00409ec0(float value, bool isToFind, bool &isFound);
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerEarthquake)
-    float FUN_00407f7b(float value);
-    float FUN_0040a3cf(float value);                // more in the enemy's largest town
+    KEPT FUN_00407f7b(float value);
+    KEPT FUN_0040a3cf(float value);                // more in the enemy's largest town
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerFire)
-    float FUN_00407f7b(float value);
-    float FUN_0040ac9d(float value);                // more for units that stand together
+    KEPT FUN_00407f7b(float value);
+    KEPT FUN_0040ac9d(float value);                // more for units that stand together
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerPlague)
-    float FUN_0040b0ef(float value);
-    float FUN_0040b0c0(float value);
-    float FUN_0040b115(float value);                // more for each citizen
-    float FUN_0040b186(float value);
+    KEPT FUN_0040b0ef(float value);
+    KEPT FUN_0040b0c0(float value);
+    KEPT FUN_0040b115(float value);                // more for each citizen
+    KEPT FUN_0040b186(float value);
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerFamine)
-    float FUN_00407f7b(float value);
-    float FUN_0040b5f7(float value);
-    float FUN_0040b668(float value);
+    KEPT FUN_00407f7b(float value);
+    KEPT FUN_0040b5f7(float value);
+    KEPT FUN_0040b668(float value);
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerHurricane)
-    float FUN_0040b710(float value);                // more for each level of the ships
-    float FUN_0040b813(float value);                // times how many there are
+    KEPT FUN_0040b710(float value);                // more for each level of the ships
+    KEPT FUN_0040b813(float value);                // times how many there are
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerInferno)
-    float FUN_00407f7b(float value);
-    float FUN_00408105(float value);
-    float FUN_00407faa(float value);
+    KEPT FUN_00407f7b(float value);
+    KEPT FUN_00408105(float value);
+    KEPT FUN_00407faa(float value);
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerAntiMatterStorm)
-    float FUN_00408550(float value);                // more for each aircraft
-    float FUN_00408176(float value);
+    KEPT FUN_00408550(float value);                // more for each aircraft
+    KEPT FUN_00408176(float value);
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerNanoVirus)
-    float FUN_00407f7b(float value);
-    float FUN_00407faa(float value);
+    KEPT FUN_00407f7b(float value);
+    KEPT FUN_00407faa(float value);
 };
 
 // These are for one unit, the best by a value of its own.
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerNegativeMorale)
     virtual ~EECPASGUProphetCalamityAnalyzerNegativeMorale() {}
-    virtual float Slot20(EEComplexUnit *&target);   // the best and its value
-    virtual float Slot24(EEComplexUnit *target);    // how good one is
+    virtual KEPT Slot20(EEComplexUnit *&target);   // the best and its value
+    virtual KEPT Slot24(EEComplexUnit *target);    // how good one is
 };
 
 CALAMITY_ANALYZER(EECPASGUProphetCalamityAnalyzerTimeWarp)
     virtual ~EECPASGUProphetCalamityAnalyzerTimeWarp() {}
-    virtual float Slot20(EEComplexUnit *&target);
-    virtual float Slot24(EEComplexUnit *target);
+    virtual KEPT Slot20(EEComplexUnit *&target);
+    virtual KEPT Slot24(EEComplexUnit *target);
 };
 
 // (our name) those two for one of its own units, chosen by which enemy it's for
@@ -169,16 +169,16 @@ public: \
     virtual ~name() { ClearOwn(); } \
     virtual void FUN_00409d7d(); \
     virtual EEComplexUnit *FUN_00409dac(); \
-    virtual float Slot14(); \
-    virtual float Slot20(EEComplexUnit *&target);   /* the best enemy */ \
-    virtual float Slot24(EEComplexUnit *&target);   /* the best of its own */ \
+    virtual KEPT Slot14(); \
+    virtual KEPT Slot20(EEComplexUnit *&target);   /* the best enemy */ \
+    virtual KEPT Slot24(EEComplexUnit *&target);   /* the best of its own */ \
 \
     void FUN_00408794(EEComplexUnit *unit);         /* mOwn */ \
     void ClearOwn();                                /* (our name) */ \
 
 CALAMITY_ANALYZER_FOR_OWN(EECPASGUProphetCalamityAnalyzerShieldBattery)
-    virtual float Slot28(EEComplexUnit *target);
-    virtual float Slot2c(EECPAttackSubGroupUnit *unit);
+    virtual KEPT Slot28(EEComplexUnit *target);
+    virtual KEPT Slot2c(EECPAttackSubGroupUnit *unit);
     bool FUN_004087bb(EECPAttackSubGroupUnit *unit);    // whether it can be protected
 
     EEComplexUnit *mOwn;                            // 3c   (our name)
@@ -189,8 +189,8 @@ ASSERT_SIZE(EECPASGUProphetCalamityAnalyzerShieldBattery, 0x40);
 CALAMITY_ANALYZER_FOR_OWN(EECPASGUProphetCalamityAnalyzerTeleport)
     virtual bool Slot18();
     virtual bool Slot28(EEComplexUnit *unit);       // whether there's room for it where the enemy is
-    virtual float Slot2c(EEComplexUnit *target);
-    virtual float Slot30(EEComplexUnit *unit);
+    virtual KEPT Slot2c(EEComplexUnit *target);
+    virtual KEPT Slot30(EEComplexUnit *unit);
     bool FUN_0040772a(EECPAttackSubGroupUnit *unit);    // whether it can be sent there
 
     EEComplexUnit *mOwn;                            // 3c   (our name)

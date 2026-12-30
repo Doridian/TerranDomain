@@ -8,13 +8,13 @@ EEFWedge::EEFWedge(EEFormationKind kind, float spacing, float angle, U32 perWedg
     : EEFormation(kind)
 {
     float x;
-    float y;
+    KEPT y;
 
     mSpacing = spacing;
     mPerWedge = perWedge;
     mDepth = perWedge * spacing * 0.5f;
     if (angle != 0.0f) {
-        float depth = spacing / UMTan(angle * 0.5f);
+        KEPT depth = spacing / UMTan(angle * 0.5f);
         if (depth < mDepth)
             mDepth = depth;
     }

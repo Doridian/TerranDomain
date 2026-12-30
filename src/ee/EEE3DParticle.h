@@ -36,7 +36,7 @@ public:
     static EEE3DParticle *FUN_004eb20d(const GE3DLine &path, EEGraphicEffect *effect);
     static EEE3DParticle *FUN_004eb2d2();           // one to be loaded
 
-    float GetBrightness() const { return mBrightness; }             // (our name)
+    KEPT GetBrightness() const { return mBrightness; }             // (our name)
 
 private:
     void FUN_004eb422();                            // clears it

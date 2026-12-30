@@ -174,7 +174,7 @@ void EECameraControl::FUN_0051ce31()
     }
 }
 
-float EECameraControl::FUN_0051d04a(const GE2DPoint &screen, float z, float farthest)
+KEPT EECameraControl::FUN_0051d04a(const GE2DPoint &screen, float z, float farthest)
 {
     GE3DPoint camera;
     GE3DPoint point;
@@ -197,7 +197,7 @@ float EECameraControl::FUN_0051d04a(const GE2DPoint &screen, float z, float fart
     line.Intersects(plane, at);
     line.GetPointAt(at, point);
     line.SetStart(point);
-    float angle = UMArcCos(-direction.GetZ()) - kHalfPi;
+    KEPT angle = UMArcCos(-direction.GetZ()) - kHalfPi;
     if (angle < 0.0f) {
         angle = -angle;
         isUpwards = false;
@@ -251,7 +251,7 @@ void EECameraControl::FUN_0051d2f2(GETransformation &camera, float progress)
     FUN_0051d4ca(progress, turn);
     float z = turn.GetElement(2, 1);
     float yaw = UMArcTan2(turn.GetElement(1, 0), turn.GetElement(0, 0));
-    camera.Rotate(yaw, (float)(UMArcCos(-z) - kHalfPi), 0.0f);
+    camera.Rotate(yaw, (KEPT)(UMArcCos(-z) - kHalfPi), 0.0f);
     camera.SetX(camera.GetX() + place.GetX());
     camera.SetY(camera.GetY() + place.GetY());
     camera.SetZ(camera.GetZ() + place.GetZ());
@@ -355,7 +355,7 @@ void EECameraControl::FUN_0051d890(EEUnit *unit, GE3DPoint &place)
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
 
     if (complexUnit != NULL) {
-        float scale = complexUnit->mModel.GetScale();
+        KEPT scale = complexUnit->mModel.GetScale();
         middle = complexUnit->mModel.GetModel()->GetCenterPoint();
         middle.SetX(middle.GetX() * scale);
         middle.SetY(middle.GetY() * scale);
@@ -388,23 +388,23 @@ void EECameraControl::FUN_0051d95f(EEUnit *unit, GETransformation &orientation)
         mOrientation.ConvertTo(orientation);
 }
 
-float EECameraControl::FUN_0051da2d(float zoom, U32 mode)
+KEPT EECameraControl::FUN_0051da2d(float zoom, U32 mode)
 {
     GEVector ahead(0.0f, 1.0f, 0.0f);
     GEVector direction;
-    float pitch = 0.0f;
+    KEPT pitch = 0.0f;
 
     if (mode == kCameraUsual) {
-        float at = 1.0f - (float)pow(1.0f - zoom, 1.0);
+        KEPT at = 1.0f - (KEPT)pow(1.0f - zoom, 1.0);
         pitch = (DAT_00913284 - DAT_00913288) * at + DAT_00913288;
     } else if (mode == kCamera1) {
-        float at = 1.0f - (float)pow(1.0f - zoom, 0.3);
+        KEPT at = 1.0f - (KEPT)pow(1.0f - zoom, 0.3);
         pitch = (DAT_00913284 - DAT_00913288) * at + DAT_00913288;
     } else if (mode == kCameraKeepsOrientation) {
         EEWorld::DAT_00918300.mUnknown1c.Apply(ahead, direction);
         pitch = UMArcCos(-direction.GetZ()) - kHalfPi;
     } else if (mode == kCameraClose) {
-        float at = 1.0f - (float)pow(1.0f - UMAbs(zoom), 0.5);
+        KEPT at = 1.0f - (KEPT)pow(1.0f - UMAbs(zoom), 0.5);
         pitch = (DAT_0091327c - DAT_00913280) * at + DAT_00913280;
         if (zoom < 0.0f)
             pitch = -pitch;
@@ -494,11 +494,11 @@ void EECameraControl::FUN_0051ddd7(EEUnit *unit, GE3DPoint at, bool staysAtUnit,
     to.SetX(-10000.0f);
     mOrientation.ConvertTo(waypoint.mOrientation);
     if (zoom >= -1.0f) {
-        float part = zoom;
+        KEPT part = zoom;
         if (part < 0.0f)
             part = 0.0f;
-        float farthest = mMode == kCameraClose || DAT_0091986c || DAT_00918ea8.mValues.mUnknown5a6 ? DAT_0082c708 : DAT_0082c700;
-        float nearest = mMode == kCameraClose || DAT_0091986c ? DAT_0082c6e8 : DAT_0082c6e4;
+        KEPT farthest = mMode == kCameraClose || DAT_0091986c || DAT_00918ea8.mValues.mUnknown5a6 ? DAT_0082c708 : DAT_0082c700;
+        KEPT nearest = mMode == kCameraClose || DAT_0091986c ? DAT_0082c6e8 : DAT_0082c6e4;
         part = (farthest - nearest) * part + nearest;
         waypoint.mOffset.SetY(part);
     }
@@ -520,7 +520,7 @@ void EECameraControl::FUN_0051ddd7(EEUnit *unit, GE3DPoint at, bool staysAtUnit,
             }
             FUN_0051d890(from, waypoint.mPlace);
             if (mMode == kCameraClose || DAT_0091986c)
-                waypoint.mPlace.SetZ((float)(waypoint.mOffset.GetY() * -0.1f) + waypoint.mPlace.GetZ());
+                waypoint.mPlace.SetZ((KEPT)(waypoint.mOffset.GetY() * -0.1f) + waypoint.mPlace.GetZ());
         }
     } else if (at.GetX() != -10000.0f) {
         if (mUnknownd0 != NULL)
@@ -560,16 +560,16 @@ void EECameraControl::FUN_0051ddd7(EEUnit *unit, GE3DPoint at, bool staysAtUnit,
         else if (at.GetX() != -10000.0f && target.GetX() != -10000.0f) {
             if (mMode != kCameraKeepsOrientation && zoom >= -1.0f) {
                 if (mMode == kCameraClose || DAT_0091986c)
-                    waypoint.mPlace.SetZ((float)(waypoint.mOffset.GetY() * -0.1f) + waypoint.mPlace.GetZ());
+                    waypoint.mPlace.SetZ((KEPT)(waypoint.mOffset.GetY() * -0.1f) + waypoint.mPlace.GetZ());
                 mZoom = zoom;
-                float down = FUN_0051da2d(zoom, mMode);
+                KEPT down = FUN_0051da2d(zoom, mMode);
                 waypoint.mOrientation.SetOrientationYPR(DAT_0082c6e0, down, 0.0f);
                 isLooking = true;
             }
         } else
             isLooking = true;
     } else if (mMode != kCameraKeepsOrientation && zoom >= -1.0f) {
-        float down = FUN_0051da2d(zoom, mMode);
+        KEPT down = FUN_0051da2d(zoom, mMode);
         if (mUnknownec == 0.0f)
             waypoint.mOrientation.SetOrientationYPR(DAT_0082c6e0, down, 0.0f);
         else
@@ -589,7 +589,7 @@ void EECameraControl::FUN_0051ddd7(EEUnit *unit, GE3DPoint at, bool staysAtUnit,
         waypoint.mPlace.ComputeVectorTo(to, direction);
         direction.Normalize();
         waypoint.mOrientation.SetOrientationYPR(UMArcTan2(-direction.GetX(), direction.GetY()),
-                                                (float)(UMArcCos(-direction.GetZ()) - kHalfPi), 0.0f);
+                                                (KEPT)(UMArcCos(-direction.GetZ()) - kHalfPi), 0.0f);
         FUN_0051e79c(waypoint);
     }
 }
@@ -601,7 +601,7 @@ void EECameraControl::FUN_0051e2e6(float x, float y)
     GE3DPoint place;
     GE3DPoint offset;
     GE3DLine line;
-    float scale = mZoom + 0.5f;
+    KEPT scale = mZoom + 0.5f;
     GEVector way(scale * x, scale * y, 0.0f);
     GEVector direction;
     EECameraWaypoint waypoint;
@@ -709,7 +709,7 @@ void EECameraControl::FUN_0051e79c(const EECameraWaypoint &waypoint)
     mWait = to.mWait;
     mIsAtOnce = to.mIsAtOnce;
 
-    float distance = mStartOffset.DistanceTo(mOffset);
+    KEPT distance = mStartOffset.DistanceTo(mOffset);
     if (distance > 0.001f)
         speed = DAT_0082c6c8 * to.mSpeed / distance;
     else
@@ -927,12 +927,12 @@ void EECameraControl::FUN_0051ee75(float seconds)
         FUN_0051d56a(mProgress, point);
         mCamera.Translate(point.GetX(), point.GetY(), point.GetZ());
         FUN_0051d46c(mProgress, point);
-        float scale = (-point.GetY() - -DAT_0082c6bc) / (-DAT_0082c6c0 - -DAT_0082c6bc);
+        KEPT scale = (-point.GetY() - -DAT_0082c6bc) / (-DAT_0082c6c0 - -DAT_0082c6bc);
         if (scale < 0.5f)
             scale = 1.0f - (0.5f - scale);
         else
             scale += scale;
-        float half = DAT_0082c6ac * scale * 0.00841793790f;
+        KEPT half = DAT_0082c6ac * scale * 0.00841793790f;
         rectangle.SetLeft(-half);
         rectangle.SetTop(-half);
         rectangle.SetRight(half);

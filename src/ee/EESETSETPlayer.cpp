@@ -344,7 +344,7 @@ void EESETSETPlayerCivPoint::FUN_0057e942(Class_00571b93 *controls)
     gResource->GetString(0x767f, text);
     location.SetXY(405.0f, 473.0f);
     PUT_LABEL(controls->mLabels[3], 75.0f);
-    location.SetY((float)(controls->mLabels[3]->GetRectangle().GetBottom() + 5.0));
+    location.SetY((KEPT)(controls->mLabels[3]->GetRectangle().GetBottom() + 5.0));
     controls->mNumbers[0]->SetText(1);
     controls->mNumbers[0]->SetLocation(location);
     SHOW(controls->mNumbers[0]);

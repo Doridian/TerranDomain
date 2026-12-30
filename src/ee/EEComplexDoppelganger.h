@@ -25,7 +25,7 @@ public:
     virtual bool FUN_00406a96();
     virtual bool Slot30() { return true; }
     virtual void FUN_00406a9a(GETransformation &location);
-    virtual float FUN_00406aab();
+    virtual KEPT FUN_00406aab();
     virtual S32 FUN_00406aaf();
     virtual S32 FUN_005a9c00();
     virtual S32 FUN_00406ab8();

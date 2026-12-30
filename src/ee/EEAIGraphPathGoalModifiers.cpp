@@ -118,7 +118,7 @@ S32 EEAIGPGModifierLandAttackSubGroupRoutePlanner::FUN_00414b89(EEAIAStarGraphNo
         else
             cost += 800;
     }
-    float influence = FUN_0041404d(from, to, false);
+    KEPT influence = FUN_0041404d(from, to, false);
     if (influence != 0.0f)
         cost += URound(mFactors.mInfluence * (influence * 1.85f));
     to->FUN_0042e988(fromSubSector->mID, between);

@@ -25,9 +25,9 @@ public:
     virtual S32 FUN_004f97bc(U32 major, U32 minor, FSFile *file);
     virtual S32 Slot4c();
 
-    float GetAge() const { return mAge; }                           // (our name)
+    KEPT GetAge() const { return mAge; }                           // (our name)
 
-    float GetBrightness() const { return mBrightness; }             // (our name)
+    KEPT GetBrightness() const { return mBrightness; }             // (our name)
 
 protected:
     float mAge;                                     // 54 0 to 1, the share of its time

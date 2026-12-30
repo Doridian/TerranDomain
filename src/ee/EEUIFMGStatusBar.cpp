@@ -26,7 +26,7 @@ EEUIFMGStatusBar::EEUIFMGStatusBar(U32 id, U32 index, const UILayoutUtility &, U
     GERectangle place;
     GEFont *font;
     GEText *text;
-    float height;
+    KEPT height;
     float left;
     float pictureLeft;
     float inset;

@@ -72,7 +72,7 @@ S32 EEE2DFireTrail::Slot30()
 
 S32 EEE2DFireTrail::Slot18()
 {
-    float alphaReference = mEffect->GetAlphaReference();
+    KEPT alphaReference = mEffect->GetAlphaReference();
 
     FUN_004f8e65(mDrawnLocation, GEColor(1.0f, 1.0f, 1.0f), mRoll,
                  mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge, 1.0f - mDrawnAge,

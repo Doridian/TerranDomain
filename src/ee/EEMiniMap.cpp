@@ -215,7 +215,7 @@ void EEMiniMap::FUN_00514305(EEDoppelganger *doppelganger, S32 x, S32 y, bool is
     }
 }
 
-static inline float GetMargin(float size, float used)
+static inline KEPT GetMargin(float size, float used)
 {
     float margin = size - used - 1.0f;
     return margin >= 4.0f ? margin * 0.5f : 0.0f;
@@ -231,17 +231,17 @@ void EEMiniMap::FUN_00514536(EEMap *map)
     GE2DPoint corner;
     GE2DPoint margin;
     float longer;
-    float shorter;
+    KEPT shorter;
     float size;
-    float rest;
+    KEPT rest;
     S32 height = map->mPlayableHeight;
     S32 width = map->mPlayableWidth;
     if (height > width) {
-        longer = (float)height;
-        shorter = (float)width;
+        longer = (KEPT)height;
+        shorter = (KEPT)width;
     } else {
-        longer = (float)width;
-        shorter = (float)height;
+        longer = (KEPT)width;
+        shorter = (KEPT)height;
     }
     size = shorter < 64.0f ? shorter : 64.0f;
 
@@ -367,7 +367,7 @@ void EEMiniMap::FUN_00514c21(S32 x, S32 y, GEColor &color)
     GE2DPoint point;
     float count = 0.0f;
     volatile float light;               // the original keeps it in memory, ours would in the FPU: another rounding
-    float part;
+    KEPT part;
     GEColor texture;
     GEColor own;
     color.SetRed(0.0f);
@@ -387,8 +387,8 @@ void EEMiniMap::FUN_00514c21(S32 x, S32 y, GEColor &color)
     for (S32 j = firstJ; j < lastJ; j++) {
         for (S32 i = firstI; i < lastI; i++) {
             if (mesh.GetIsValidPoint(i, j)) {
-                point.SetX((float)i);
-                point.SetY((float)j);
+                point.SetX((KEPT)i);
+                point.SetY((KEPT)j);
                 mTileToTerrain.Apply(point, pixel);
                 if (area.Contains(pixel)) {
                     own = mesh.GetVertexColor(i, j);
@@ -423,8 +423,8 @@ void EEMiniMap::FUN_00514c21(S32 x, S32 y, GEColor &color)
         }
     }
     if (count == 0.0f) {
-        pixel.SetX((float)x);
-        pixel.SetY((float)y);
+        pixel.SetX((KEPT)x);
+        pixel.SetY((KEPT)y);
         mTerrainToTile.Apply(pixel, point);
         S32 i = URound(point.GetX());
         S32 j = URound(point.GetY());
@@ -583,7 +583,7 @@ void EEMiniMap::FUN_00515611()
     GEVector ahead(0.0f, 1.0f, 0.0f);
     GEVector direction(0.0f, 0.0f, 0.0f);
     float length;
-    float distance;
+    KEPT distance;
 
     camera.Apply(ahead, direction);
     camera.SetOrientationYPR(UMArcTan2(-direction.GetX(), direction.GetY()), -0.52359879f, 0.0f);
@@ -630,7 +630,7 @@ void FUN_00515921(const GEViewport &viewport, const GE2DPoint &screen, float z, 
     GE3DPoint point;
     GE3DLine line;
     float at;
-    float scale = 1.0f / viewport.GetHalfWidth();
+    KEPT scale = 1.0f / viewport.GetHalfWidth();
     front.SetX((screen.GetX() - viewport.GetXCenter()) * scale);
     front.SetY(-((screen.GetY() - viewport.GetYCenter()) * scale));
     front.SetZ(0.0f);

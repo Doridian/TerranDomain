@@ -109,9 +109,9 @@ class EEUnitClass : public UReferenceCounter {
 public:
     EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physicsModel);
     virtual ~EEUnitClass();
-    float GetField_3a0() const { return mField_3a0; }
-    float GetField_39c() const { return mField_39c; }
-    float GetField_3a8() const { return mField_3a8; }
+    KEPT GetField_3a0() const { return mField_3a0; }
+    KEPT GetField_39c() const { return mField_39c; }
+    KEPT GetField_3a8() const { return mField_3a8; }
     virtual void FUN_00608392(GE3DPoint &point);
     virtual void FUN_0060839e(GE3DPoint &point, U32 *x, U32 *y);    // the tile below a point, seen from the camera
     virtual void FUN_006070b8(EEUnit *unit, std::vector<GE3DPoint> *path, bool); // smooths a path
@@ -120,7 +120,7 @@ public:
     virtual void FUN_00601e22(EEUnit *container, EEUnit *unit);
     virtual void Slot1c(EEUnit *container, EEUnit *unit);
     virtual void FUN_00601fc5(EEUnit *gate, EEUnit *unit);
-    virtual float FUN_00605655(EEComplexUnit *unit, GE3DPoint &point); // the height it should have there
+    virtual KEPT FUN_00605655(EEComplexUnit *unit, GE3DPoint &point); // the height it should have there
     virtual void FUN_0061e60c(EEUnit *unit, Passable_0061e60c &passable); // what kinds of tiles it can be on
     virtual void FUN_0061e737(EEUnit *unit, EESoundObject *sound, float *volume, float *pan, float *pitch);
     virtual EEUnit *FUN_0061ed60(S32 x, S32 y, U32 player, bool isPreloading, EEUnit *after); // makes a unit
@@ -183,7 +183,7 @@ public:
     bool FUN_0061fcaf(EEComplexUnit *unit, const GE3DPoint &target, bool);
     bool FUN_0061ac11(EEComplexUnit *unit, EEUnitGoal *goal);       // looks for a new target: whether it has one
     static bool FUN_0061c251(EEComplexUnit *unit);                  // whether one of its orders is to go, whatever comes
-    bool FUN_00620a68(EEComplexUnit *unit, float distance, EEComplexUnit *&found);  // finds one near it to heal
+    bool FUN_00620a68(EEComplexUnit *unit, PASSED distance, EEComplexUnit *&found);  // finds one near it to heal
     void FUN_006220e8(EEComplexUnit *unit);
     EEUnitAction *FUN_00622017(U32 state);                          // NULL without
     void FUN_00622501();                                            // one of its units is gone
@@ -195,7 +195,7 @@ public:
     void FUN_0061dae6(EEComplexUnit *unit, float radius, float attack, S32 ammoType, S32 weapon, EEUnit *target);
     void FUN_0061de61(EEComplexUnit *unit, EEUnit *target);         // hurts the target, and what's around it
     bool FUN_0061e3e7(EEUnitClass *unitClass);                      // whether it can be loaded into one
-    float FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target);        // the damage's factor for how high they are
+    KEPT FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target);        // the damage's factor for how high they are
     void FUN_0061efd9(EEUnit *granary, EEPlayer *player);           // makes the farms around it
     void FUN_0061f0de(EEComplexUnit *unit, EEPlayer *player, bool isPreloading);    // makes an airport's other parts
     // level the ground for an airport, one for each direction
@@ -244,37 +244,37 @@ public:
     {
         return mClassType == kClassSubmergedNaval || mClassType == kClassSeaAnimal;
     }
-    float GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
+    KEPT GetInnerCollisionSphere() const { return mInnerCollisionSphere; }
     U32 GetWeapon() const { return mField_bc; }     // named by a check in EEUGAttackUnit.cpp
-    float GetField_e8() const { return mField_e8; }
+    KEPT GetField_e8() const { return mField_e8; }
     bool GetField_1c8() const { return mField_1c8; }
     bool GetField_1c9() const { return mField_1c9; }
-    float GetField_1cc() const { return mField_1cc; }
-    float GetField_1d4() const { return mField_1d4; }
-    float GetField_2c8() const { return mField_2c8; }
-    float GetField_358() const { return mField_358; }
-    float GetField_b0() const { return mField_b0; }
-    float GetField_1f4() const { return mField_1f4; }
-    float GetField_1fc() const { return mField_1fc; }
-    float GetRange() const { return mRange; }
-    float GetAreaEffect() const { return mAreaEffect; }
-    float GetLineOfSight() const { return mLineOfSight; }
-    float GetAcceleration() const { return mAcceleration; }
-    float GetSpeed() const { return mSpeed; }
+    KEPT GetField_1cc() const { return mField_1cc; }
+    KEPT GetField_1d4() const { return mField_1d4; }
+    KEPT GetField_2c8() const { return mField_2c8; }
+    KEPT GetField_358() const { return mField_358; }
+    KEPT GetField_b0() const { return mField_b0; }
+    KEPT GetField_1f4() const { return mField_1f4; }
+    KEPT GetField_1fc() const { return mField_1fc; }
+    KEPT GetRange() const { return mRange; }
+    KEPT GetAreaEffect() const { return mAreaEffect; }
+    KEPT GetLineOfSight() const { return mLineOfSight; }
+    KEPT GetAcceleration() const { return mAcceleration; }
+    KEPT GetSpeed() const { return mSpeed; }
     S32 GetAttack() const { return mAttack; }                       // from here our names
     S32 GetReloadTime() const { return mReloadTime; }
-    float GetField_360() const { return mField_360; }
+    KEPT GetField_360() const { return mField_360; }
     S32 GetHitPoints() const { return mHitPoints; }
     S32 GetFlightTime() const { return mFlightTime; }
     U32 GetAmmunition() const { return mAmmunition; }          // (our name)
     S32 GetLeadership() const { return mLeadership; }
     S32 GetField_38c() const { return mField_38c; }
     S32 GetArmor(U32 kind) const { return mArmor[kind]; }
-    float GetAngularAcceleration() const { return mAngularAcceleration; }
-    float GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
-    float GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
-    float GetField_240() const { return mField_240; }
-    float GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
+    KEPT GetAngularAcceleration() const { return mAngularAcceleration; }
+    KEPT GetMaxAngularVelocity() const { return mMaxAngularVelocity; }
+    KEPT GetTurretMaxAngularVelocity() const { return mTurretMaxAngularVelocity; }
+    KEPT GetField_240() const { return mField_240; }
+    KEPT GetOuterCollisionSphere() const { return mOuterCollisionSphere; }
     S32 GetClassType() const { return mClassType; }
     S32 GetFamily() const { return mFamily; }
     S32 GetAmmoType() const { return mAmmoType; }                   // (our name)
@@ -296,10 +296,10 @@ public:
         return mClassType == kClassLandPriest || mClassType == kClassNavalPriest || mClassType == kClassHelicopterPriest;
     }
     EEUnitBehavior *GetBehavior() const { return mBehavior; }
-    float GetConversionPercent() const { return mConversionPercent; }
-    float GetUnknown444() const { return mUnknown444; }
-    float GetUnknown44c() const { return mUnknown44c; }
-    float GetUnknown428() const { return mUnknown428; }
+    KEPT GetConversionPercent() const { return mConversionPercent; }
+    KEPT GetUnknown444() const { return mUnknown444; }
+    KEPT GetUnknown44c() const { return mUnknown44c; }
+    KEPT GetUnknown428() const { return mUnknown428; }
     S32 GetField_2f0(S32 index) const { return index < 4 ? mField_2f0[index] : 0; }
 
     bool IsGranary() const { return mIndex == 698 || mIndex == 52; }    // (our name)

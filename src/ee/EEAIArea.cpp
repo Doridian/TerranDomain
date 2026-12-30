@@ -73,7 +73,7 @@ void EEAIArea::FUN_004112a0(EEInfluenceTable *table)
     }
 }
 
-float EEAIArea::FUN_0041135b(EEAIArea *other)
+KEPT EEAIArea::FUN_0041135b(EEAIArea *other)
 {
     U2DPoint<S32> point;
     U2DPoint<S32> othersPoint;

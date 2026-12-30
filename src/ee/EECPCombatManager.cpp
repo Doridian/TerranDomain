@@ -376,7 +376,7 @@ void EECPCombatManager::FUN_0046f4ff(U32 time)
                 // ee's mistake: these are numbers up to 100, and what is drawn is one up to 1
                 S32 forClaim = mPlayer->mAttackEnemyChance;
                 S32 forRevenge = mPlayer->mAttackEnemyChance + mPlayer->mAttackClaimResourceChance;
-                float drawn = gPhysicsThread->mRandom.Generate();
+                KEPT drawn = gPhysicsThread->mRandom.Generate();
 
                 if (claim != NULL && nearest != NULL && revenge != NULL) {
                     if (drawn > forClaim) {
@@ -616,8 +616,8 @@ S32 EECPCombatManager::FUN_0047049e()
     S32 count = units->FUN_0048f84e(true, true);
 
     if (limit > 0) {
-        float all = (float)limit;
-        float used = count / all;
+        KEPT all = (KEPT)limit;
+        KEPT used = count / all;
 
         room = URoundUpS32(((!mUnknown61 ? 1.0f - mPlayer->GetCitizenShare() : 0.95f) - used) * all);
     }

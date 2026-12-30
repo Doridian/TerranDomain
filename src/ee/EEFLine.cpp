@@ -6,7 +6,7 @@
 EEFLine::EEFLine(EEFormationKind kind, float spacing, float stagger, S32 perRow, S32 rowsTogether)
     : EEFormation(kind)
 {
-    float offset;
+    KEPT offset;
     S32 left;
     S32 right;
     S32 i;
@@ -67,7 +67,7 @@ void EEFLine::FUN_004d7235(std::vector<EEComplexUnit *> &units, std::vector<EEFo
         EEComplexUnit *unit = units[i];
         S32 column = i % mPerRow;
         offset.SetX(row % 2 == 1 ? mOffsets[column] * size : mOffsets[column] * size + mStagger);
-        float back = depth * mSpacing;
+        KEPT back = depth * mSpacing;
         offset.SetY(-(back * size));
         offset.SetZ(0.0f);
         mOrientation.Apply(offset, turned);

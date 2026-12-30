@@ -29,7 +29,7 @@ EECalamityClass::~EECalamityClass()
 void EECalamityClass::FUN_004a87b0(const DbCalamityRow &row)
 {
     mClassEnum = row.classType;
-    mDuration = (float)row.field_8c;
+    mDuration = (KEPT)row.field_8c;
     mField_e0 = row.field_e0;
     mPower = row.field_dc;
     mRange = URound(row.field_78);
@@ -55,7 +55,7 @@ S32 EECalamityClass::FUN_004a8815(EECalamity *calamity, float milliseconds, S32 
     return result;
 }
 
-static inline float Clamp(float value, float low, float high)
+static inline KEPT Clamp(float value, float low, float high)
 {
     if (high < value)
         return high;
@@ -138,7 +138,7 @@ EECalamity *EEUnitCalamityClass::FUN_004afca6(EEUnit *target, EEComplexUnit *ori
 {
     EECalamity *calamity = new EECalamity(this, originatingUnit);
     calamity->FUN_004a8577((EEComplexUnit *)target);
-    calamity->mTargetLocation = GE3DPoint((float)target->mTileX, (float)target->GetTileY(), 0.0f);
+    calamity->mTargetLocation = GE3DPoint((KEPT)target->mTileX, (KEPT)target->GetTileY(), 0.0f);
     Slot24(calamity);
     return calamity;
 }

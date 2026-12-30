@@ -79,8 +79,8 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
     std::vector<U2DPoint<S32> > own;                    // the building's
     GE3DPoint center(0.0f, 0.0f, 0.0f);
     EEComplexUnit *building = at->mComplexUnit;
-    float middleX = (float)building->mTileX;
-    float middleY = (float)building->mTileY;
+    float middleX = (KEPT)building->mTileX;
+    float middleY = (KEPT)building->mTileY;
     std::vector<EEUnit *>::iterator other;
     S32 round = 0;
     bool isFree = false;
@@ -90,7 +90,7 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
     center.SetXYZ(middleX, middleY, 0.0f);
 
     float half = unitClass->mOuterCollisionSphere * 0.5f;
-    float wide = half > 1.0f ? half : 1.0f;
+    KEPT wide = half > 1.0f ? half : 1.0f;
     float distance = half * 0.5f + (half > 1.5f ? half : 1.5f) + 0.5f;
     float step = wide / distance * 0.5f;                // half of it
     float angle;
@@ -149,7 +149,7 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
             location.Apply(right, side);
             side.Normalize();
 
-            float length = unitClass->mInnerCollisionSphere + 1.0f;
+            KEPT length = unitClass->mInnerCollisionSphere + 1.0f;
             side.SetX(side.GetX() * length);
             side.SetY(side.GetY() * length);
             side.SetZ(side.GetZ() * length);
@@ -191,7 +191,7 @@ bool FUN_0062d91e(const GE3DPoint &from, EEUnitClass *unitClass, EEUnit *at, boo
         location.SetOrientationYPR(angle - kUMHalfPi, 0.0f, 0.0f);
 
     // the next one comes out beside it
-    float next = (isFree ? step : kDegree + step) + angle;
+    KEPT next = (isFree ? step : kDegree + step) + angle;
     if (next != building->mUnknown224)
         building->mUnknown224 = next;
     return isFree;

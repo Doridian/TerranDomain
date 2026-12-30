@@ -236,8 +236,8 @@ bool EEAIBPGModifierStormShaper::FUN_00414b7d(RTSTile *tile, S32 x, S32 y, bool 
 
 void EEEMStorm::FUN_005237d1()
 {
-    float step = mStrength != 0.0f ? mStep * mStrength : 0.15f;
-    float strength = step + mStrength;
+    KEPT step = mStrength != 0.0f ? mStep * mStrength : 0.15f;
+    KEPT strength = step + mStrength;
 
     if (strength > mWantedStrength)
         strength = mWantedStrength;
@@ -246,7 +246,7 @@ void EEEMStorm::FUN_005237d1()
 
 void EEEMStorm::FUN_00523807()
 {
-    float strength = mStrength - mStep * mStrength;
+    KEPT strength = mStrength - mStep * mStrength;
 
     if (strength < mWantedStrength)
         strength = mWantedStrength;
@@ -393,7 +393,7 @@ S32 EEEMStorm::Slot0c(U32 major, U32 minor, FSFile *file)
     return keseOK;
 }
 
-void EEEMStorm::FUN_00523c50(float strength)
+void EEEMStorm::FUN_00523c50(PASSED strength)
 {
     mStrength = strength;
     strength = mStrength;
@@ -401,7 +401,7 @@ void EEEMStorm::FUN_00523c50(float strength)
         mEffect->SetAmount(strength);
 }
 
-void EEEMStorm::FUN_00523c6b(float strength)
+void EEEMStorm::FUN_00523c6b(PASSED strength)
 {
     if (!(strength > 2.0f)) {
         if (strength < 0.0f)
@@ -420,7 +420,7 @@ void EEEMStorm::FUN_00523c99()
     }
     if (mEffect != NULL) {
         mEffect->mStays = false;
-        mEffect->mAge = (float)mEffect->mDuration;
+        mEffect->mAge = (KEPT)mEffect->mDuration;
         mEffect->FUN_004fcad3();
         mEffect = NULL;
     }
@@ -430,14 +430,14 @@ void EEEMStorm::FUN_00523c99()
 // went with the time of day.
 void EEEMStorm::FUN_00523cf6(U32 time)
 {
-    float hour = 10.0f;
+    KEPT hour = 10.0f;
     float strength = 0.4f;
 
     if (hour > kNoon) {
         if (hour < kDay) {
-            double part = (float)(hour / kDay);
+            double part = (KEPT)(hour / kDay);
 
-            strength = (float)((!GetIsHeavy() ? 1.0f : 2.0f) * part);
+            strength = (KEPT)((!GetIsHeavy() ? 1.0f : 2.0f) * part);
         } else
             strength = mKind != kStormBlizzard && mKind != kStormHurricane ? 1.0f : 2.0f;
     }
@@ -482,7 +482,7 @@ void EEEMStorm::FUN_00523cf6(U32 time)
         break;
     case kStormEnded:
         strength = 0.0f;
-        mEffect->mAge = (float)mEffect->mDuration;
+        mEffect->mAge = (KEPT)mEffect->mDuration;
         break;
     case kStormArrived:
         if (mNextTime <= time)

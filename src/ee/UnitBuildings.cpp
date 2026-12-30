@@ -74,7 +74,7 @@ void FUN_00629859(EEActiveGroup *group, std::vector<EEUnit *> &parts)
     S32 next;
 
     if (unitCount > 1)
-        distance = UMCeil((float)(partCount - 2) / (unitCount - 1));
+        distance = UMCeil((KEPT)(partCount - 2) / (unitCount - 1));
     builders.resize(partCount);
     where.resize(unitCount);
     partCounts.resize(unitCount);

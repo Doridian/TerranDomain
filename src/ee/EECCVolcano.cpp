@@ -67,10 +67,10 @@ static void FUN_004ad368(EEUnitClass *unitClass, S32 x, S32 y)
     S32 left = x - half;
     S32 top = y - half;
     S32 rest = half - (size % 2 == 0);
-    area.SetBottom((float)(y + rest));
-    area.SetTop((float)top);
-    area.SetLeft((float)left);
-    area.SetRight((float)(x + rest));
+    area.SetBottom((KEPT)(y + rest));
+    area.SetTop((KEPT)top);
+    area.SetLeft((KEPT)left);
+    area.SetRight((KEPT)(x + rest));
     FUN_0063617e(area, units);
     U32 count = units.size();
     for (U32 i = 0; i < count; i++) {
@@ -134,7 +134,7 @@ bool EECCVolcano::Slot04(EECalamity *calamity)
     return true;
 }
 
-float EECCVolcano::FUN_004ad80e(const GE3DPoint &location)
+KEPT EECCVolcano::FUN_004ad80e(const GE3DPoint &location)
 {
     EEMap *map = EEWorld::DAT_00918300.GetMap();
     float highest = -3.4028234663852886e38f;
@@ -165,7 +165,7 @@ bool EECCVolcano::FUN_004ad9c5(EECalamity *calamity)
 
     location = calamity->mTargetLocation;
     EEUnitClass *unitClass = EEUnitClass::FUN_005e7c16(mUnitClass);
-    float half = unitClass->mField_194 * 0.5f;
+    KEPT half = unitClass->mField_194 * 0.5f;
     GE3DPoint at(location.GetX() - half, location.GetY() - half, calamity->mHeight - 0.9f);
     place.SetPosition(at);
     EEUnit *unit = FUN_004a9492(calamity, mUnitClass, place, calamity->mPlayerNumber);
@@ -204,8 +204,8 @@ void EECCVolcano::FUN_004adb20(const GE3DPoint &location, GE3DPoint &place)
         float angle = gPhysicsThread->mRandom.Generate() * 6.2831855f - 3.1415927f;
         float part = gPhysicsThread->mRandom.Generate();
         float x = UMCos(angle);
-        float y = UMSin(angle);
-        float distance = part * mFarthest + (1.0f - part) * mNearest;
+        KEPT y = UMSin(angle);
+        KEPT distance = part * mFarthest + (1.0f - part) * mNearest;
         place.SetX(x * distance);
         place.SetY(y * distance);
         place += location;
@@ -226,13 +226,13 @@ void EECCVolcano::Slot20(const DbCalamityRow &row)
     mUnitEffect->Reference();
     mUnitEffect2->Reference();
     mSoundObject = EESoundObject::FUN_00405a58(row.field_d4);
-    mDuration = (float)(U32)(mBeginEffect->mField_8c + mBeginEffect->mField_84);
+    mDuration = (KEPT)(U32)(mBeginEffect->mField_8c + mBeginEffect->mField_84);
     mUnknown48 = row.field_c8;
     mUnitClass = row.field_b0;
     mUnknown3c = row.field_b8;
     mUnknown40 = row.field_bc;
-    mNearest = (float)row.field_c0;
-    mFarthest = (float)row.field_c4;
+    mNearest = (KEPT)row.field_c0;
+    mFarthest = (KEPT)row.field_c4;
 }
 
 void EECCVolcano::Slot28(EEPlayer *player, bool used)
@@ -285,7 +285,7 @@ S32 EECCVolcano::Slot38(EECalamity *calamity, float milliseconds)
     FUN_00474e82(calamity, milliseconds);
     FUN_004a8874(calamity, mSoundObject, -1.0f, 4.0f, true);
     calamity->mTimeAlive = timeAlive;
-    if ((float)(U32)mBeginEffect->mField_84 < timeAlive && !calamity->FUN_004a8058(unit)) {
+    if ((KEPT)(U32)mBeginEffect->mField_84 < timeAlive && !calamity->FUN_004a8058(unit)) {
         FUN_004ad9c5(calamity);
         calamity->FUN_004a8058(unit);
         EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(unit, mUnitEffect2, NULL, 0, 0, 0);

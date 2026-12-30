@@ -358,8 +358,8 @@ void EECheatCodes::FUN_00520a17(const UWideString &text, U32 &cheat, U32 &argume
     if (code.Find("goto") == 0) {
         code.Tokenize(separator, words);
         if (words.size() == 3) {
-            point.SetX((float)atof(words[1]));
-            point.SetY((float)atof(words[2]));
+            point.SetX((KEPT)atof(words[1]));
+            point.SetY((KEPT)atof(words[2]));
             if (EEWorld::DAT_00918300.GetMap() != NULL
                 && EEWorld::DAT_00918300.GetMap()->GetClosestTile(point, x, y) != NULL) {
                 EEWorld::DAT_00918300.mCamera.GetPlace(place);

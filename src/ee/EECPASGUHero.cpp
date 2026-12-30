@@ -52,7 +52,7 @@ bool EECPASGUHero::Slot74()
 {
     bool isSo;
 
-    if ((float)mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints >= 0.25f)
+    if ((KEPT)mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints >= 0.25f)
         isSo = false;
     else {
         isSo = false;
@@ -65,7 +65,7 @@ bool EECPASGUHero::Slot74()
             S32 family = unitClass->mFamily;
 
             if (unitClass->FUN_00605664() && DAT_008d200c[family][ammoType] != 0.0f) {
-                float distance = mUnit->FUN_00406d5e(enemy);
+                KEPT distance = mUnit->FUN_00406d5e(enemy);
 
                 if (distance <= 49.0f || distance <= enemy->mUpgrade->mRange + enemy->mUpgrade->mRange)
                     isSo = true;

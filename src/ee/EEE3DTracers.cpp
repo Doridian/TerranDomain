@@ -82,7 +82,7 @@ EEE3DTracers::EEE3DTracers(EEUnit *unit, EEUnit *target, EEGraphicEffect *effect
     direction.Normalize();
 
     float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-    float pitch = UMArcCos(-direction.GetZ()) - kPi / 2.0f;
+    KEPT pitch = UMArcCos(-direction.GetZ()) - kPi / 2.0f;
 
     GETransformation transformation(false);
 
@@ -164,7 +164,7 @@ S32 EEE3DTracers::Slot18()
     model->SetGraphicsPostModelTransform(transformation);
     model->SetGraphicsScale(size);
     if (mDrawnProgress >= 0.5f) {
-        float faded = (1.0f - mDrawnProgress) * left * 2.0f;
+        KEPT faded = (1.0f - mDrawnProgress) * left * 2.0f;
 
         DAT_00919794->SetAmbientColor(GEColor(faded, faded, faded), screen);
     } else {

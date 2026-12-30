@@ -362,7 +362,7 @@ bool EECPDefenseCommander::FUN_004746ad(EEPlayer *player, S32 number, bool isNew
             package = new EECPMilitaryAidPackage(mPlayer);
             package->mTown = number;
             package->mTile = town->mHull.GetCenter();
-            float need = FUN_0047a686(town, enemy);
+            KEPT need = FUN_0047a686(town, enemy);
 
             package->mNeed = need;
             package->mPlayer = player;
@@ -530,8 +530,8 @@ void EECPDefenseCommander::FUN_00474cc8(U32 time)
     std::vector<EETown *> towns;
 
     if (FUN_00475fe1() > 0) {
-        float chance = gPhysicsThread->FUN_004446a5();
-        float share = mPlayer->mTownGuardShare;
+        KEPT chance = gPhysicsThread->FUN_004446a5();
+        KEPT share = mPlayer->mTownGuardShare;
 
         if (chance < share) {
             S32 number = FUN_004761b8(mPlayer, package, 0);
@@ -788,7 +788,7 @@ void EECPDefenseCommander::FUN_00475938(const EECPUSGatherUnitsFromDefendingGrou
 }
 
 // The enemies near enough count, and the player's own soldiers against them.
-float EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPoint<S32>, EECPThreat> &threats,
+KEPT EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DPoint<S32>, EECPThreat> &threats,
                                          bool withThreats)
 {
     std::vector<std::pair<EEPlayer *, U32> > enemies;
@@ -842,7 +842,7 @@ float EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DP
                     if (!town->mHull.FUN_0040dda4(army->mHull.GetCenter())) {
                         nearest = town->mHull.GetClosestPoint(army->mHull.GetCenter());
 
-                        float distance = nearest.FUN_0041210d(army->mHull.GetCenter());
+                        KEPT distance = nearest.FUN_0041210d(army->mHull.GetCenter());
 
                         if (distance < range) {
                             U32 power = army->mPower;
@@ -893,10 +893,10 @@ float EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DP
                 if (!town->mHull.FUN_0040dda4(army->mHull.GetCenter())) {
                     nearest = town->mHull.GetClosestPoint(army->mHull.GetCenter());
 
-                    float distance = nearest.FUN_0041210d(army->mHull.GetCenter());
+                    KEPT distance = nearest.FUN_0041210d(army->mHull.GetCenter());
 
                     if (distance < kNear) {
-                        float part = distance * (1.0f / kNear);
+                        KEPT part = distance * (1.0f / kNear);
                         S32 less = part * army->mPower;
 
                         danger -= less;
@@ -926,7 +926,7 @@ float EECPDefenseCommander::FUN_004759ce(EETown *town, U32 &enemy, std::map<U2DP
             U32 power = own->GetPower();
 
             if (power > 0) {
-                result = (float)danger / power;
+                result = (KEPT)danger / power;
                 if (result >= 1.0f)
                     result = 1.0f;
             } else {
@@ -968,7 +968,7 @@ S32 EECPDefenseCommander::FUN_00475fe1()
         }
     }
     if (most > 0) {
-        float part = (float)count / (float)most;
+        KEPT part = (KEPT)count / (KEPT)most;
 
         if (part < share)
             count = (share - part) * most;
@@ -1582,7 +1582,7 @@ bool EECPMilitaryAidPackage::FUN_0047a606() const
     return mComputer->mUnknownc48 >= mNeed || mGroups.empty();
 }
 
-float EECPDefenseCommander::FUN_0047a686(EETown *town, U32 &enemy)
+KEPT EECPDefenseCommander::FUN_0047a686(EETown *town, U32 &enemy)
 {
     std::map<U2DPoint<S32>, EECPThreat> threats;
 

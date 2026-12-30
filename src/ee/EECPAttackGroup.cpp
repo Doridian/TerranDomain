@@ -1165,7 +1165,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                 if (unitClass != 0 && EEUnitClass::DAT_009418a0[unitClass] != NULL) {
                     perUnit = EEUnitClass::DAT_009418a0[unitClass]->mField_1b0;
                     if (perUnit > 0) {
-                        S32 count = (S32)URoundUp((float)onlyAir / perUnit);
+                        S32 count = (S32)URoundUp((KEPT)onlyAir / perUnit);
 
                         strategy.mSize = count;
                         strategy.mLeft = count;
@@ -1187,7 +1187,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                                     room += chosen->mField_1b0;
                             }
                             // one more if there isn't room for all
-                            if (room > 0 && onlyAir > 0 && room < onlyAir && (float)room / onlyAir < 1.0f)
+                            if (room > 0 && onlyAir > 0 && room < onlyAir && (KEPT)room / onlyAir < 1.0f)
                                 units.mClasses.push_back(units.mClasses.front());
                             for (i = units.mUnits.size() - 1; i >= 0; i--) {
                                 EEUnit *unit = EEWorld::DAT_00918300.GetUnit(units.mUnits[i]);
@@ -1216,7 +1216,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                 if (perUnit > 0) {
                     strategy.FUN_00473ca7();
 
-                    S32 count = (S32)URoundUp((float)sea / perUnit);
+                    S32 count = (S32)URoundUp((KEPT)sea / perUnit);
 
                     strategy.mSize = count;
                     strategy.mLeft = count;
@@ -1239,7 +1239,7 @@ EECPASGTransport *EECPAttackGroup::FUN_0045656e(EECPAttackSubGroup *group)
                             if (chosen != NULL)
                                 room += chosen->mField_1b0;
                         }
-                        if (room > 0 && sea > 0 && room < sea && (float)room / sea < 1.0f)
+                        if (room > 0 && sea > 0 && room < sea && (KEPT)room / sea < 1.0f)
                             units.mClasses.push_back(units.mClasses.front());
                         // the water between where it goes aboard and where ashore
                         if ((land->mEmbark.GetX() != 0 || land->mEmbark.GetY() != 0)

@@ -76,7 +76,7 @@ EEE3DPulseCannonBall::EEE3DPulseCannonBall(EEUnit *unit, const GE3DPoint &target
     direction.Normalize();
 
     float yaw = UMArcTan2(-direction.GetX(), direction.GetY());
-    float pitch = UMArcCos(-direction.GetZ()) - kPi / 2.0f;
+    KEPT pitch = UMArcCos(-direction.GetZ()) - kPi / 2.0f;
 
     transformation.SetPosition(start);
     transformation.SetOrientationYPR(yaw, pitch, 0.0f);

@@ -98,7 +98,7 @@ S32 EEE3DNuclearExplosion::Slot18()
     float opacity = 1.0f - GetDrawnAge() * GetDrawnAge();
     float flashSize = mEffect->GetField_7c();
     float moved = opacity * mDrawnStep;
-    float age = 1.0f - mDrawnAge;
+    KEPT age = 1.0f - mDrawnAge;
     float grown = (1.0f - age * age) * size * 0.5f;
     float left;
 
@@ -119,7 +119,7 @@ S32 EEE3DNuclearExplosion::Slot18()
     location.SetY(mTransformation.GetY());
     location.SetZ(mTransformation.GetZ());
 
-    float scale = (size - grown) / size;
+    KEPT scale = (size - grown) / size;
 
     transformation.Scale(scale, scale, 1.0f);
     transformation.SetPosition(location.GetX() + transformation.GetX(), location.GetY() + transformation.GetY(), location.GetZ() + transformation.GetZ());
@@ -206,7 +206,7 @@ S32 EEE3DNuclearExplosion::FUN_004f97bc(U32 major, U32 minor, FSFile *file)
 S32 EEE3DNuclearExplosion::Slot4c()
 {
     S32 result = keseOK;
-    float milliseconds = gPhysicsThread->GetUnknown8c() * 1000.0f;
+    KEPT milliseconds = gPhysicsThread->GetUnknown8c() * 1000.0f;
 
     mFlashAge += milliseconds / (U32)mEffect->GetField_8c();
     mAge += milliseconds / mEffect->GetField_ac();

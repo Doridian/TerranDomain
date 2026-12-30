@@ -114,19 +114,19 @@ S32 EEE3DParticleEmitter::FUN_004ec4f0(float seconds, GE3DPoint &location)
     mVelocity.SetY(force.GetY() * seconds + mVelocity.GetY());
     mVelocity.SetZ(force.GetZ() * seconds + mVelocity.GetZ());
 
-    float moveX = mVelocity.GetX() * seconds;
-    float driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
+    KEPT moveX = mVelocity.GetX() * seconds;
+    KEPT driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
 
     location.SetX(driftX + moveX + mTransformation.GetX());
 
-    float moveY = mVelocity.GetY() * seconds;
-    float driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
+    KEPT moveY = mVelocity.GetY() * seconds;
+    KEPT driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
 
     location.SetY(driftY + moveY + mTransformation.GetY());
 
-    float moveZ = mVelocity.GetZ() * seconds;
-    float driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
-    float rise = mEffect->GetField_b8() * seconds;
+    KEPT moveZ = mVelocity.GetZ() * seconds;
+    KEPT driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
+    KEPT rise = mEffect->GetField_b8() * seconds;
 
     location.SetZ(driftZ + rise + moveZ + mTransformation.GetZ());
     if (mEffect->mField_dd) {
@@ -223,7 +223,7 @@ S32 EEE3DParticleEmitter::Slot4c()
                 ModelPoints_00570597 *points = graphic->FUN_004d291f(unit->GetAnimation(), mEffect->GetField_70());
 
                 if (mEffect->mField_70 != 21 && points != NULL) {
-                    float scale = unit->mModel.GetScale();
+                    KEPT scale = unit->mModel.GetScale();
                     U32 frame = unit->mModel.GetFrame();
 
                     points->FUN_004daa16(transformation, scale);

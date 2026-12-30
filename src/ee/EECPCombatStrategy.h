@@ -31,9 +31,9 @@ public:
     void FUN_00497401();                            // one of its units was found
     std::vector<EECPUnitRequirement> &FUN_0049740f() { return mRequirements; }
 
-    float GetAirShare() const { return mAirShare; }     // (our names)
-    float GetNavalShare() const { return mNavalShare; }
-    float GetLandShare() const { return mLandShare; }
+    KEPT GetAirShare() const { return mAirShare; }     // (our names)
+    KEPT GetNavalShare() const { return mNavalShare; }
+    KEPT GetLandShare() const { return mLandShare; }
 
     std::vector<EECPUnitRequirement> mRequirements; // 4
     float mAirShare;                                // 14

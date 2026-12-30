@@ -156,7 +156,7 @@ S32 EEE3DFarm::FUN_004e4f4a()
             float height1 = mesh.GetZ(x, y) - ground + 0.001f;
             float height2 = mesh.GetZ(x, y + 1) - ground + 0.001f;
             float height3 = mesh.GetZ(x + 1, y + 1) - ground + 0.001f;
-            float height4 = mesh.GetZ(x + 1, y) - ground + 0.001f;
+            KEPT height4 = mesh.GetZ(x + 1, y) - ground + 0.001f;
 
             normal1 = *mesh.GetVertexNormal(x, y);
             normal2 = *mesh.GetVertexNormal(x, y + 1);
@@ -300,14 +300,14 @@ S32 EEE3DFarm::FUN_004e5ce1()
                 float height1 = mesh.GetZ(x, y) - ground + 0.001f;
                 float height2 = mesh.GetZ(x, y + 1) - ground + 0.001f;
                 float height3 = mesh.GetZ(x + 1, y + 1) - ground + 0.001f;
-                float height4 = mesh.GetZ(x + 1, y) - ground + 0.001f;
+                KEPT height4 = mesh.GetZ(x + 1, y) - ground + 0.001f;
     
                 highest = highest > height1 ? highest : height1;
                 highest = highest > height2 ? highest : height2;
                 highest = highest > height3 ? highest : height3;
                 highest = highest > height4 ? highest : height4;
                 float bottom1 = mesh.GetMeshZ(x, line) - ground + 0.001f;
-                float bottom4 = mesh.GetMeshZ(x + 1, line) - ground + 0.001f;
+                KEPT bottom4 = mesh.GetMeshZ(x + 1, line) - ground + 0.001f;
                 point1.SetX(((x - left) + offsetX) * scale);
                 point1.SetY((line + offsetY - top) * scale);
                 point1.SetZ(bottom1 * scale);
@@ -415,13 +415,13 @@ void EEE3DFarm::FUN_004e68aa(float size, float width)
 void EEE3DFarm::FUN_004e6926()
 {
     EEUnit *unit = mUnit;
-    float left = unit->mTileX;
-    float top = unit->mTileY;
-    float size = unit->mClass->mField_194;
+    KEPT left = unit->mTileX;
+    KEPT top = unit->mTileY;
+    KEPT size = unit->mClass->mField_194;
 
     mArea = GERectangle(left, top, left + size - 1.0f, top + size - 1.0f);
-    mCenter.SetX((float)((unit->mClass->mField_194 + 1) / 2) + unit->mTileX);
-    mCenter.SetY((float)((unit->mClass->mField_194 + 1) / 2) + unit->mTileY);
+    mCenter.SetX((KEPT)((unit->mClass->mField_194 + 1) / 2) + unit->mTileX);
+    mCenter.SetY((KEPT)((unit->mClass->mField_194 + 1) / 2) + unit->mTileY);
     mPointCount = unit->mClass->mField_194 + 1;
 }
 

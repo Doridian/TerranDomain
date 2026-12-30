@@ -399,7 +399,7 @@ S32 EEUIEMGChangeGameSpeed::ProcessEvent(UIForm *, UIEntity *)
 
     if (!EEWorld::DAT_00918300.mOptions.mLockSpeed) {
         if (mIsFaster) {
-            if ((float)(EEWorld::DAT_00918300.GetGameSpeed() + DAT_00917bb0.GetField_0(kGameSpeedStep))
+            if ((KEPT)(EEWorld::DAT_00918300.GetGameSpeed() + DAT_00917bb0.GetField_0(kGameSpeedStep))
                 <= DAT_00917bb0.GetField_4(kGameSpeedLimits))
                 change = DAT_00917bb0.GetField_0(kGameSpeedStep);
         } else {

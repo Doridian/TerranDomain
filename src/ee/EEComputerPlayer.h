@@ -114,17 +114,17 @@ public:
     void FUN_00430b98();                            // one more of them is its own
     S32 FUN_00430d40(EEAIFOUnitsToKillScoringBase *scoring, bool isNow);    // kills the units it can do without: how many
     U16 FUN_00430ed6(EEUnit *unit);                 // the path area that most tiles around a unit are in
-    float FUN_00430feb();                           // these, by the difficulty: of the delay of the first attack
-    float FUN_00431015();                           // of the time between attacks
-    float FUN_0043103f();                           // of the size of an attack group
-    float FUN_0043106b();                           // of what it pays
-    float FUN_00431097();                           // of the time between attacks in a deathmatch
-    float FUN_004310c8();                           // of the delay of the first one in it
-    float FUN_004310f9();                           // of the time to the next epoch
+    KEPT FUN_00430feb();                           // these, by the difficulty: of the delay of the first attack
+    KEPT FUN_00431015();                           // of the time between attacks
+    KEPT FUN_0043103f();                           // of the size of an attack group
+    KEPT FUN_0043106b();                           // of what it pays
+    KEPT FUN_00431097();                           // of the time between attacks in a deathmatch
+    KEPT FUN_004310c8();                           // of the delay of the first one in it
+    KEPT FUN_004310f9();                           // of the time to the next epoch
     bool FUN_00431141();                            // whether it is a deathmatch
     bool FUN_00431156();                            // whether it plays a game where all its tasks are always on
-    float FUN_00431163();                           // of the population limit
-    float FUN_0043118f();                           // of the time between technologies
+    KEPT FUN_00431163();                           // of the population limit
+    KEPT FUN_0043118f();                           // of the time between technologies
     U32 FUN_004311f0();                             // minutes to another island
     bool FUN_0043121e(U32 time);                    // whether it's to attack
     bool FUN_0043123a();                            // whether it's time to go to another island
@@ -143,9 +143,9 @@ public:
     void FUN_0043de7c(U32 time);                    // when it has another resource area next
     void FUN_0043deb4();                            // when it goes to another island
     void FUN_0043f3e7(bool plays);
-    float GetCitizenShare() const { return mCitizenShare; }         // (our name)
-    float GetNavalUnitWeight() const { return mNavalUnitWeight; }       // (our names)
-    float GetAirUnitWeight() const { return mAirUnitWeight; }
+    KEPT GetCitizenShare() const { return mCitizenShare; }         // (our name)
+    KEPT GetNavalUnitWeight() const { return mNavalUnitWeight; }       // (our names)
+    KEPT GetAirUnitWeight() const { return mAirUnitWeight; }
     void FUN_0043f42e(float citizenShare);
     void FUN_0043f442(float factor);                // these three at its difficulty
     void FUN_0043f47b(float factor);

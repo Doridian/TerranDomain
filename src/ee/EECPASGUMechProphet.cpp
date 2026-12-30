@@ -56,7 +56,7 @@ typedef std::multimap<float, EEComplexUnit *, std::greater<float> > BestUnits;  
 
 // EECPASGUProphetCalamityAnalyzerTimeWarp
 
-float EECPASGUProphetCalamityAnalyzerTimeWarp::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     EEComplexUnit *target = NULL;
@@ -64,7 +64,7 @@ float EECPASGUProphetCalamityAnalyzerTimeWarp::Slot14()
 
     mFoundNone = false;
     value = gPhysicsThread->FUN_005531a8(0.45f, 1.0f);
-    float worth = Slot20(target);
+    KEPT worth = Slot20(target);
     if (target != NULL)
         value = value * 0.35f + worth;
     else
@@ -76,7 +76,7 @@ float EECPASGUProphetCalamityAnalyzerTimeWarp::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerTimeWarp::Slot24(EEComplexUnit *target)
+KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot24(EEComplexUnit *target)
 {
     float value = 0.0f;
 
@@ -109,12 +109,12 @@ float EECPASGUProphetCalamityAnalyzerTimeWarp::Slot24(EEComplexUnit *target)
 
 // EECPASGUProphetCalamityAnalyzerTeleport: one of its own to an enemy
 
-float EECPASGUProphetCalamityAnalyzerTeleport::Slot20(EEComplexUnit *&target)
+KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot20(EEComplexUnit *&target)
 {
     BEST_TARGET(target, false, Slot2c);
 }
 
-float EECPASGUProphetCalamityAnalyzerTeleport::Slot24(EEComplexUnit *&own)
+KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot24(EEComplexUnit *&own)
 {
     BestUnits best;
     float result = 0.0f;
@@ -126,7 +126,7 @@ float EECPASGUProphetCalamityAnalyzerTeleport::Slot24(EEComplexUnit *&own)
             EEComplexUnit *unit = mProphet->mGroup->FUN_00409883(i);
 
             if (FUN_0040772a(mProphet->mGroup->FUN_004098ac(i))) {
-                float value = Slot30(unit);
+                KEPT value = Slot30(unit);
 
                 if (value != 0.0f)
                     best.insert(BestUnits::value_type(value, unit));
@@ -163,8 +163,8 @@ bool EECPASGUProphetCalamityAnalyzerTeleport::FUN_0040772a(EECPAttackSubGroupUni
         S32 family = enemyClass->mFamily;
 
         if (CAN_BE_HURT(enemyClass, family, ammoType)) {
-            float distance = unit->GetUnit()->FUN_00406d5e(GetTarget());
-            float range = unit->GetUnit()->mUpgrade->mRange;
+            KEPT distance = unit->GetUnit()->FUN_00406d5e(GetTarget());
+            KEPT range = unit->GetUnit()->mUpgrade->mRange;
 
             if (distance >= range * range && unit->mUnknown60 >= 0.5f && !unitClass->mUnknown61f
                 && unitClass->mField_224 != kFamilyHero && unitClass->mAttack != 0)
@@ -174,7 +174,7 @@ bool EECPASGUProphetCalamityAnalyzerTeleport::FUN_0040772a(EECPAttackSubGroupUni
     return isSo;
 }
 
-float EECPASGUProphetCalamityAnalyzerTeleport::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     EEComplexUnit *unit = NULL;
@@ -182,7 +182,7 @@ float EECPASGUProphetCalamityAnalyzerTeleport::Slot14()
 
     mFoundNone = false;
     value = gPhysicsThread->FUN_005531a8(0.65f, 1.0f);
-    float worth = Slot20(unit);
+    KEPT worth = Slot20(unit);
     if (unit != NULL) {
         value = value * 0.35f;
         value += worth * 0.35f;
@@ -207,7 +207,7 @@ float EECPASGUProphetCalamityAnalyzerTeleport::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerTeleport::Slot2c(EEComplexUnit *target)
+KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot2c(EEComplexUnit *target)
 {
     float value = 0.0f;
 
@@ -225,12 +225,12 @@ float EECPASGUProphetCalamityAnalyzerTeleport::Slot2c(EEComplexUnit *target)
             if (target->mUpgrade->mAreaEffect > 1.0f)
                 value += 0.18f;
 
-            float distance = mProphet->mUnit->FUN_00406d5e(target);
-            float reach = mProphet->mUnit->mUpgrade->mRange * 2.0f;
+            KEPT distance = mProphet->mUnit->FUN_00406d5e(target);
+            KEPT reach = mProphet->mUnit->mUpgrade->mRange * 2.0f;
 
             ADD_FOR_DISTANCE(value, distance, reach)
 
-            float range = target->mUpgrade->mRange;
+            KEPT range = target->mUpgrade->mRange;
 
             if (distance <= range * range)
                 value += 0.15f;
@@ -239,7 +239,7 @@ float EECPASGUProphetCalamityAnalyzerTeleport::Slot2c(EEComplexUnit *target)
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerTeleport::Slot30(EEComplexUnit *unit)
+KEPT EECPASGUProphetCalamityAnalyzerTeleport::Slot30(EEComplexUnit *unit)
 {
     float value = 0.0f;
 
@@ -251,8 +251,8 @@ float EECPASGUProphetCalamityAnalyzerTeleport::Slot30(EEComplexUnit *unit)
         if (unitClass->mField_3b0)
             value += 0.15f;
 
-        float distance = unit->FUN_00406d5e(mTarget);
-        float reach = unit->mUpgrade->mRange * 2.0f;
+        KEPT distance = unit->FUN_00406d5e(mTarget);
+        KEPT reach = unit->mUpgrade->mRange * 2.0f;
 
         ADD_FOR_DISTANCE(value, distance, reach)
         if (IsMadeAgainst(mTarget->mClass, unitClass->GetIndex()))
@@ -317,13 +317,13 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00409dac()
     return found;
 }
 
-float EECPASGUProphetCalamityAnalyzerNanoVirus::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerNanoVirus::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     float value = 1.0f;
 
     mFoundNone = false;
-    float random = gPhysicsThread->FUN_005531a8(0.35f, 1.0f);
+    KEPT random = gPhysicsThread->FUN_005531a8(0.35f, 1.0f);
 
     value = value * random * 0.35f;
     value = FUN_00407f7b(value);
@@ -337,7 +337,7 @@ float EECPASGUProphetCalamityAnalyzerNanoVirus::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407f7b(float value)
+KEPT EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407f7b(float value)
 {
     float result = value;
 
@@ -346,7 +346,7 @@ float EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407f7b(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407faa(float value)
+KEPT EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407faa(float value)
 {
     float result = value;
     S32 most = 0;
@@ -359,13 +359,13 @@ float EECPASGUProphetCalamityAnalyzerNanoVirus::FUN_00407faa(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerInferno::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerInferno::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     float value = 1.0f;
 
     mFoundNone = false;
-    float random = gPhysicsThread->FUN_005531a8(0.35f, 0.9f);
+    KEPT random = gPhysicsThread->FUN_005531a8(0.35f, 0.9f);
 
     value = value * random * 0.35f;
     value = FUN_00407f7b(value);
@@ -380,7 +380,7 @@ float EECPASGUProphetCalamityAnalyzerInferno::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerInferno::FUN_00407f7b(float value)
+KEPT EECPASGUProphetCalamityAnalyzerInferno::FUN_00407f7b(float value)
 {
     float result = value;
 
@@ -389,7 +389,7 @@ float EECPASGUProphetCalamityAnalyzerInferno::FUN_00407f7b(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerInferno::FUN_00407faa(float value)
+KEPT EECPASGUProphetCalamityAnalyzerInferno::FUN_00407faa(float value)
 {
     float result = value;
     S32 most = 0;
@@ -402,9 +402,9 @@ float EECPASGUProphetCalamityAnalyzerInferno::FUN_00407faa(float value)
     return result;
 }
 
-float EECPASGUProphetCalamityAnalyzerInferno::FUN_00408105(float value)
+KEPT EECPASGUProphetCalamityAnalyzerInferno::FUN_00408105(float value)
 {
-    float result = value;
+    KEPT result = value;
     S32 citizens = 0;
     std::vector<EECPASTargetUnit *> &targets = mProphet->mGroup->mTargets;
 
@@ -416,7 +416,7 @@ float EECPASGUProphetCalamityAnalyzerInferno::FUN_00408105(float value)
 
 // EECPASGUProphetCalamityAnalyzerAntiMatterStorm
 
-float EECPASGUProphetCalamityAnalyzerAntiMatterStorm::FUN_00408176(float value)
+KEPT EECPASGUProphetCalamityAnalyzerAntiMatterStorm::FUN_00408176(float value)
 {
     std::vector<EECPASTargetUnit *> targets;
     float result = value;
@@ -443,13 +443,13 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerAntiMatterStorm::FUN_00409dac()
     return found;
 }
 
-float EECPASGUProphetCalamityAnalyzerAntiMatterStorm::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerAntiMatterStorm::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     float value = 1.0f;
 
     mFoundNone = false;
-    float random = gPhysicsThread->FUN_005531a8(0.25f, 0.7f);
+    KEPT random = gPhysicsThread->FUN_005531a8(0.25f, 0.7f);
 
     value = value * random * 0.35f;
     value = FUN_00408550(value);
@@ -463,9 +463,9 @@ float EECPASGUProphetCalamityAnalyzerAntiMatterStorm::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerAntiMatterStorm::FUN_00408550(float value)
+KEPT EECPASGUProphetCalamityAnalyzerAntiMatterStorm::FUN_00408550(float value)
 {
-    float result = value;
+    KEPT result = value;
     EECPAttackSubGroup *group = mProphet->mGroup;
 
     if (group->mTargetStats.mInAir > 0) {
@@ -481,12 +481,12 @@ float EECPASGUProphetCalamityAnalyzerAntiMatterStorm::FUN_00408550(float value)
 // EECPASGUProphetCalamityAnalyzerShieldBattery: for one of its own that an
 // enemy attacks
 
-float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot20(EEComplexUnit *&target)
+KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot20(EEComplexUnit *&target)
 {
     BEST_TARGET(target, false, Slot28);
 }
 
-float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot24(EEComplexUnit *&own)
+KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot24(EEComplexUnit *&own)
 {
     BestUnits best;
     float result = 0.0f;
@@ -498,7 +498,7 @@ float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot24(EEComplexUnit *&own)
             EECPAttackSubGroupUnit *unit = mProphet->mGroup->FUN_004098ac(i);
 
             if (FUN_004087bb(unit)) {
-                float value = Slot2c(unit);
+                KEPT value = Slot2c(unit);
 
                 if (value != 0.0f)
                     best.insert(BestUnits::value_type(value, unit->GetUnit()));
@@ -541,7 +541,7 @@ bool EECPASGUProphetCalamityAnalyzerShieldBattery::FUN_004087bb(EECPAttackSubGro
     return isSo;
 }
 
-float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
+KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
 {
     std::vector<EECPASTargetUnit *> targets(mProphet->mGroup->mTargets);
     EEComplexUnit *unit = NULL;
@@ -549,7 +549,7 @@ float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
 
     mFoundNone = false;
     value = gPhysicsThread->FUN_005531a8(0.25f, 0.7f);
-    float worth = Slot20(unit);
+    KEPT worth = Slot20(unit);
     if (unit != NULL) {
         value = value * 0.35f;
         value += worth * 0.35f;
@@ -574,7 +574,7 @@ float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot14()
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot28(EEComplexUnit *target)
+KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot28(EEComplexUnit *target)
 {
     float value = 0.0f;
 
@@ -603,7 +603,7 @@ float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot28(EEComplexUnit *target
     return value;
 }
 
-float EECPASGUProphetCalamityAnalyzerShieldBattery::Slot2c(EECPAttackSubGroupUnit *unit)
+KEPT EECPASGUProphetCalamityAnalyzerShieldBattery::Slot2c(EECPAttackSubGroupUnit *unit)
 {
     float value = 0.0f;
 
@@ -684,7 +684,7 @@ EEComplexUnit *EECPASGUProphetCalamityAnalyzerTimeWarp::FUN_00409dac()
     return target;
 }
 
-float EECPASGUProphetCalamityAnalyzerTimeWarp::Slot20(EEComplexUnit *&target)
+KEPT EECPASGUProphetCalamityAnalyzerTimeWarp::Slot20(EEComplexUnit *&target)
 {
     BEST_TARGET(target, true, Slot24);
 }

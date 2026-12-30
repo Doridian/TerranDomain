@@ -36,7 +36,7 @@ EEE3DTimeWarp::EEE3DTimeWarp(EEUnit *unit, EEGraphicEffect *effect, U32 kind) : 
     unit->FUN_00616b0c(location);
     transformation.SetPosition(location);
 
-    float height = mEffect->GetField_7c() * mEffect->mGraphic->mModels[0]->GetBoundingBox(0).GetHeight();
+    KEPT height = mEffect->GetField_7c() * mEffect->mGraphic->mModels[0]->GetBoundingBox(0).GetHeight();
 
     if (goesUp) {
         transformation.SetZ(location.GetZ() - 0.2f);
@@ -48,7 +48,7 @@ EEE3DTimeWarp::EEE3DTimeWarp(EEUnit *unit, EEGraphicEffect *effect, U32 kind) : 
     SetTransformation(transformation);
     mRadius = mEffect->GetField_7c();
 
-    float speed = goesUp ? -mEffect->GetField_ac() : mEffect->GetField_ac();
+    KEPT speed = goesUp ? -mEffect->GetField_ac() : mEffect->GetField_ac();
     GEVector direction(0.0f, 0.0f, speed);
 
     line.SetStart(location);

@@ -300,26 +300,26 @@ public:
     virtual void FUN_0045a1b0();                                    // it's given up
     virtual void FUN_0045a2a7();                                    // gives up its search for a way
     virtual void FUN_0045a238();                                    // forgets its targets
-    virtual float FUN_0045a2da();                                   // how much the anti-aircraft matters to it
+    virtual KEPT FUN_0045a2da();                                   // how much the anti-aircraft matters to it
     // where it is
     virtual bool FUN_0045a524(U2DPoint<S32> &tile, bool withLocked, bool isNow);
     // how many of its units are hurt and attacked: 1 for all
-    virtual float FUN_0045abc1(EECPAttackSubGroup *other);
+    virtual KEPT FUN_0045abc1(EECPAttackSubGroup *other);
     virtual void FUN_0044e7cb(EECPILocation &place);                // where it is, to plan from
     virtual void FUN_0045ac36();                                    // whether one of it hits an area: mUnknown1e0
     virtual void FUN_0045ad2f();                                    // where all of its units can go: mPassable
     // what a way costs it
     virtual void FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &to, float *costs);
-    virtual float FUN_0045b064();                                   // the same as 0045a2da for towers
+    virtual KEPT FUN_0045b064();                                   // the same as 0045a2da for towers
     // gives some to another
     virtual bool FUN_0045b231(EECPAttackSubGroup *other, std::vector<EEComplexUnit *> &units);
     virtual S32 FUN_0045b1f7();                                     // how many of its units can be sent
     virtual S32 FUN_0045b1c9();                                     // how many targets it has
     virtual void FUN_0045b4fb();                                    // its units are free
     // how far another one is
-    virtual float FUN_0045b752(EECPAttackSubGroup *other);
+    virtual KEPT FUN_0045b752(EECPAttackSubGroup *other);
     // the same squared
-    virtual float FUN_0045b7bc(EECPAttackSubGroup *other);
+    virtual KEPT FUN_0045b7bc(EECPAttackSubGroup *other);
     // its units by the continents they're on
     virtual S32 FUN_0045b826(SubGroupUnitsByArea &units, bool onlyOutside);
     // by path areas
@@ -340,10 +340,10 @@ public:
     // the middle of some units
     virtual void FUN_0045c4fe(U2DPoint<S32> &tile, std::vector<EECPAttackSubGroupUnit *> &units);
     virtual S32 FUN_0045c92f();                                     // the sum of its units' mField_1ac
-    virtual float SlotA8();                                         // how likely it gets a choke point to guard
-    virtual float SlotAC();
-    virtual float SlotB0();                                         // how likely it guards on any continent
-    virtual float SlotB4();                                         // how likely it is given to a town
+    virtual KEPT SlotA8();                                         // how likely it gets a choke point to guard
+    virtual KEPT SlotAC();
+    virtual KEPT SlotB0();                                         // how likely it guards on any continent
+    virtual KEPT SlotB4();                                         // how likely it is given to a town
     virtual U16 FUN_0045c5f0();                                     // the continent that most of it is on
     virtual bool SlotBC();
     // whether all of its units have come to a stop
@@ -356,7 +356,7 @@ public:
     // whether one is of the quarter that is nearest to breaking
     virtual bool FUN_0045c8c8(EEComplexUnit *unit);
     virtual U2DPoint<S32> FUN_0045c904();                           // where it is now
-    virtual float FUN_0045c967();                                   // 1
+    virtual KEPT FUN_0045c967();                                   // 1
     virtual bool FUN_0045c9ce();                                    // whether its task isn't at an end
     // a part of its units by speed
     virtual void FUN_0045ca47(std::vector<EECPAttackSubGroupUnit *> &units, bool areFastest, float part);
@@ -393,7 +393,7 @@ public:
     virtual void FUN_00459c62(U32 time);                            // goes to its task's place unless it's there
     virtual void Slot140();
     virtual bool FUN_0045ad9b();                                    // gathers where it is
-    virtual float FUN_0045af8c();                                   // chooses how careful it is
+    virtual KEPT FUN_0045af8c();                                   // chooses how careful it is
     // its units are others: puts them in order and counts them
     virtual void FUN_0045aa2f();
     virtual void FUN_0045bcea(EECPILocation &place);                // goes to a place in its formation
@@ -459,7 +459,7 @@ public:
     EECPAttackSubGroupUnit *&GetUnit(U32 index) { return mUnits[index]; }
     EECPASTargetUnit *&GetTarget(U32 index) { return mTargets[index]; }
     EECPASTargetUnit *&GetLesserTarget(U32 index) { return mLesserTargets[index]; }
-    float GetCaution() const { return mCaution; }
+    KEPT GetCaution() const { return mCaution; }
     void SetCaution(float caution) { mCaution = caution; }
 
     std::map<U32, EEUnit *> mUnknown8;              // 8    nothing uses these two
@@ -553,15 +553,15 @@ public:
     virtual void FUN_00459b93(const EECPAGTask &task);
     virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
     virtual void FUN_0045a1b0();
-    virtual float FUN_0045abc1(EECPAttackSubGroup *other);
+    virtual KEPT FUN_0045abc1(EECPAttackSubGroup *other);
     virtual void FUN_0045ad2f();
     virtual void FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &to, float *costs);
     virtual bool FUN_0045b231(EECPAttackSubGroup *other, std::vector<EEComplexUnit *> &units);
     virtual void FUN_0045bfc9(std::vector<EEComplexUnit *> &units);
-    virtual float SlotA8();
-    virtual float SlotAC();
-    virtual float SlotB0();
-    virtual float SlotB4();
+    virtual KEPT SlotA8();
+    virtual KEPT SlotAC();
+    virtual KEPT SlotB0();
+    virtual KEPT SlotB4();
     virtual bool FUN_0045c8ba(const EECPILocation &place);
     virtual void FUN_0045e6d1(U32 state, U32 time);
     virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);
@@ -585,7 +585,7 @@ public:
     virtual S32 FUN_00447a2a();                                     // how many are aboard
     virtual S32 FUN_00447a72();                                     // how many the transport can't take
     virtual S32 Slot1F4(S32 &air, S32 &sea, S32 &onlyAir);          // the room it needs in transports; how many units
-    virtual float FUN_00447fdd();                                   // how far its transport is
+    virtual KEPT FUN_00447fdd();                                   // how far its transport is
     virtual bool FUN_00448667();                                    // whether some that fit in stand idle beside it
     virtual void FUN_00448b46(std::vector<EEComplexUnit *> &units); // adds those that are in nothing
     virtual void FUN_00448b9a(std::vector<EEComplexUnit *> &units); // those that the transport can't take
@@ -641,8 +641,8 @@ public:
     virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
     virtual void FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &to, float *costs);
     virtual void FUN_0045bfc9(std::vector<EEComplexUnit *> &units);
-    virtual float SlotAC();
-    virtual float SlotB0() { return 1.0f; }
+    virtual KEPT SlotAC();
+    virtual KEPT SlotB0() { return 1.0f; }
     virtual bool FUN_0045c8ba(const EECPILocation &place) { return true; }
     virtual bool FUN_0045bd56();
     virtual void Slot158(const U2DRectangle<S32> &area, bool isAll);
@@ -662,9 +662,9 @@ public:
     virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
     virtual void FUN_0045b045(const U2DPoint<S32> &from, const U2DPoint<S32> &to, float *costs);
     virtual void FUN_0045b4fb();
-    virtual float SlotA8();
-    virtual float SlotB0();
-    virtual float SlotB4();
+    virtual KEPT SlotA8();
+    virtual KEPT SlotB0();
+    virtual KEPT SlotB4();
     virtual bool FUN_0045c8ba(const EECPILocation &place);
     // it may be in its airport, too
     virtual bool FUN_0045cbea(EEComplexUnit *unit, EEUnitGoal *goal, bool isBefore, U32 state);
@@ -786,7 +786,7 @@ public:
     virtual void FUN_00459b93(const EECPAGTask &task);
     virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
     virtual void FUN_0045a1b0();
-    virtual float FUN_0045abc1(EECPAttackSubGroup *other);
+    virtual KEPT FUN_0045abc1(EECPAttackSubGroup *other);
     virtual U2DPoint<S32> FUN_0045b1dc(bool isAnyAlly);
     virtual void FUN_0045e6d1(U32 state, U32 time);
     virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);
@@ -816,7 +816,7 @@ public:
     virtual void FUN_00459b93(const EECPAGTask &task);
     virtual void FUN_00459ca3(EECPAttackSubGroupUnit *unit, EEComplexUnit *target, const U2DPoint<S32> &from);
     virtual void FUN_0045a1b0();
-    virtual float FUN_0045abc1(EECPAttackSubGroup *other);
+    virtual KEPT FUN_0045abc1(EECPAttackSubGroup *other);
     virtual U2DPoint<S32> FUN_0045b1dc(bool isAnyAlly);
     virtual void FUN_0045e6d1(U32 state, U32 time);
     virtual S32 FUN_0045cfea(U32 major, U32 minor, FSFile &file);

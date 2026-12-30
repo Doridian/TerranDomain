@@ -144,7 +144,7 @@ bool EECPUnitManager::FUN_0048eb80(U32 unitClass, U32 count, S32 town, U16 conti
 S32 EECPUnitManager::FUN_0048eddb()
 {
     S32 most = mPlayer->FUN_00556ebc(0);
-    float share = mPlayer->mCitizenShare;
+    KEPT share = mPlayer->mCitizenShare;
 
     return URound(share * most);
 }

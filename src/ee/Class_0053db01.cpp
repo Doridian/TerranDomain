@@ -61,7 +61,7 @@ S32 Class_0053db01::FUN_0053db9c(const std::vector<S32> &chunks, FSFile *file)
     S32 result = keseOK;
 
     for (U32 i = 0; i < chunks.size() && result == keseOK; i++) {
-        gUserInterfaceThread->FUN_006620a1((float)i / chunks.size() * 0.4f + 0.1f);
+        gUserInterfaceThread->FUN_006620a1((KEPT)i / chunks.size() * 0.4f + 0.1f);
         result = FUN_0053e25d(file, persistent);
         if (result == keseOK) {
             switch (persistent->GetTagID()) {
@@ -313,7 +313,7 @@ void EEGameState::FUN_00474e82(U32 major, U32 minor)
 void EEGameState::FUN_0053e4a4()
 {
     if (mMap != NULL) {
-        float middle = (mMap->mPlayableHeight + mMap->mPlayableWidth) * 0.5f;
+        KEPT middle = (mMap->mPlayableHeight + mMap->mPlayableWidth) * 0.5f;
         mCamera.SetXYZ(middle + 0.5f, middle + 0.5f, 0.0f);
     }
 }

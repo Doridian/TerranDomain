@@ -24,7 +24,7 @@ void EEAScroll::FUN_0040164c()
 {
     float way = (DAT_00918ea8.GetSideScrollSpeed() + 0.5f) * (EEWorld::DAT_00918300.GetCamera().GetZoom() + 0.5f) * mCount * 0.25f;
     float x = 0.0f;
-    float y = 0.0f;
+    KEPT y = 0.0f;
 
     if (mIsLeft)
         x = -way;

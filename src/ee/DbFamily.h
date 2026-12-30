@@ -26,7 +26,7 @@ public:
     virtual ~EEToHitTable() {}
 
     // how much of its damage a family does to a unit class, between two players
-    float FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32 otherPlayer);
+    KEPT FUN_004d5f2c(S32 family, EEUnitClass *target, U32 player, U32 otherPlayer);
 };
 
 extern EEToHitTable DAT_00917de0;

@@ -131,7 +131,7 @@ public:
 
     EETechTree *GetTechTree() const { return mTechTree; }
     void AddToStatistic(U32 statistic, U32 amount) { mStatistics.FUN_0055dbcf(statistic, amount); }     // (our name)
-    float GetUnknowna38() const { return mUnknowna38; }             // our names
+    KEPT GetUnknowna38() const { return mUnknowna38; }             // our names
     void SetUnknowna38(float value) { mUnknowna38 = value; }
     U32 GetUnknownae8() const { return mUnknownae8; }
 
@@ -148,8 +148,8 @@ public:
     {
         mEvents.FUN_0055eda6(where, kind, player, value, isNew);
     }
-    float GetUnknowna34() const { return mUnknowna34; }
-    float GetUnknowna3c() const { return mUnknowna3c; }
+    KEPT GetUnknowna34() const { return mUnknowna34; }
+    KEPT GetUnknowna3c() const { return mUnknowna3c; }
     EEAirTrafficControl *GetAirTrafficControl(S32 kind) const { return mAirTrafficControls[kind - 1]; }
     void AddActiveGroup(EEActiveGroup *group) { mActiveGroups.push_back(group); }
 
@@ -286,7 +286,7 @@ public:
     {
         return mQueuedImprovements.find(unitClass) != mQueuedImprovements.end() ? mQueuedImprovements.find(unitClass)->second.mUnknown4.front() : 16;
     }
-    float FUN_00642e87(U32 unitClass)                               // the time it has left, 0 without one
+    KEPT FUN_00642e87(U32 unitClass)                               // the time it has left, 0 without one
     {
         return mQueuedImprovements.find(unitClass) != mQueuedImprovements.end() ? mQueuedImprovements.find(unitClass)->second.mUnknown0 : 0.0f;
     }

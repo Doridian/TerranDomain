@@ -940,7 +940,7 @@ static void FUN_005d47bb(UIForm *form, const GEColor &color, U32 player)
     UGraphSeries series;
     UWideString text;
     UIManager *manager = form->GetManager();
-    float scale = (float)manager->GetRasterizer()->GetWindow(manager->GetScreen())->GetWidth() / form->GetDesignedWidth();
+    float scale = (KEPT)manager->GetRasterizer()->GetWindow(manager->GetScreen())->GetWidth() / form->GetDesignedWidth();
     float left = scale * 250.0f;
     EEUIPGSLineGraph *lines = (EEUIPGSLineGraph *)form->GetControl(kGraph);
 
@@ -949,7 +949,7 @@ static void FUN_005d47bb(UIForm *form, const GEColor &color, U32 player)
     EEPGSFormManager *statistics = (EEPGSFormManager *)form->GetFormManager();
     U32 firstEpoch = statistics->mFirstEpoch;
     U32 epochCount = statistics->mLastEpoch - firstEpoch + 1;
-    float right = scale * 945.0f;
+    KEPT right = scale * 945.0f;
     float width = (right - left) / epochCount;
 
     for (U32 i = 0; i < epochCount; i++) {
@@ -994,7 +994,7 @@ static void FUN_005d4b02(UIForm *form, const GEColor &color, U32 player)
     UWideString text;
     Class_00532ba5 result = EEWorld::DAT_00918300.mUnknownd8.GetPlayer(player);
     S32 tileCount = EEWorld::DAT_00918300.mUnknownd8.mUnknown30;
-    float seen = (float)result.mStatistics.FUN_0055dcd3(kStatisticTilesSeen) / tileCount * 100.0f;
+    float seen = (KEPT)result.mStatistics.FUN_0055dcd3(kStatisticTilesSeen) / tileCount * 100.0f;
     EEUIPGSLineGraph *lines = (EEUIPGSLineGraph *)form->GetControl(kGraph);
     EEPGSFormManager *manager = (EEPGSFormManager *)form->GetFormManager();
 

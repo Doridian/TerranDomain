@@ -79,7 +79,7 @@ S32 EEUCTransport::FUN_00608d6b(std::vector<EEUnit *> *units, U2DPoint<S32> towa
         *place = tile;
         for (U32 i = 1; i < count; i++) {
             tile = (*units)[i]->GetTilePoint();
-            float distance = toward.FUN_0041210d(tile);
+            KEPT distance = toward.FUN_0041210d(tile);
             if (distance < nearest) {
                 nearest = distance;
                 *place = tile;
@@ -282,7 +282,7 @@ void EEUCTransport::FUN_00609523(EEUnit *container, const U2DPoint<S32> &at, con
                 S32 x;
                 S32 y;
                 if (!FUN_00637d65(at.GetX(), at.GetY(), (*i).GetX(), (*i).GetY(), &between, &x, &y)) {
-                    float distance = (*i).FUN_0041210d(toward);
+                    KEPT distance = (*i).FUN_0041210d(toward);
                     if (distance <= nearest || nearest == 0.0f) {
                         nearest = distance;
                         place = *i;
@@ -324,7 +324,7 @@ void FUN_0060979a(EEUnit *container, const U2DPoint<S32> &tile, const U2DPoint<S
         && (!onWater || container->mClass->mClassType == kClassNavalTransport
                             && (at->mTerrainType == kTerrainWater || at->mTerrainType == kTerrain10))
         && !FUN_00629759(container->GetPlayer(), container->GetClass()->GetIndex(), at, false, units)) {
-        float distance = tile.FUN_0041210d(toward);
+        KEPT distance = tile.FUN_0041210d(toward);
         if (distance <= nearest || nearest == 0.0f) {
             place = tile;
             nearest = distance;
@@ -403,7 +403,7 @@ void EEUCTransport::FUN_00609869(EEUnit *container, const U2DPoint<S32> &unitsAt
         place = containerAt;
 }
 
-float EEUCTransport::FUN_00609c7b(EEUnit *container, const U2DPoint<S32> &unitsAt, const U2DPoint<S32> &containerAt,
+KEPT EEUCTransport::FUN_00609c7b(EEUnit *container, const U2DPoint<S32> &unitsAt, const U2DPoint<S32> &containerAt,
                                   const U2DPoint<S32> &toward, bool onWater, U2DPoint<S32> &place)
 {
     std::vector<U2DPoint<S32> > tiles;
@@ -562,17 +562,17 @@ void EEUCTransport::FUN_00606844(EEComplexUnit *unit)
         FUN_00624d47(unit);
 }
 
-float EEComplexUnit::FUN_0060a845(const U2DPoint<S32> &tile)
+KEPT EEComplexUnit::FUN_0060a845(const U2DPoint<S32> &tile)
 {
-    float y = mModel.GetLocation().GetY() - tile.GetY();
-    float x = mModel.GetLocation().GetX() - tile.GetX();
+    KEPT y = mModel.GetLocation().GetY() - tile.GetY();
+    KEPT x = mModel.GetLocation().GetX() - tile.GetX();
     return x * x + y * y;
 }
 
-float EEComplexUnit::FUN_0060a86b(const GE3DPoint &location)
+KEPT EEComplexUnit::FUN_0060a86b(const GE3DPoint &location)
 {
-    float z = mModel.GetLocation().GetZ() - location.GetZ();
-    float y = mModel.GetLocation().GetY() - location.GetY();
+    KEPT z = mModel.GetLocation().GetZ() - location.GetZ();
+    KEPT y = mModel.GetLocation().GetY() - location.GetY();
     float x = mModel.GetLocation().GetX() - location.GetX();
     return x * x + y * y + z * z;
 }

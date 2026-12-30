@@ -115,8 +115,8 @@ bool EEE2DMarchingIcons::FUN_004dcef6(const GE3DPoint &offset)
         if (FUN_004dcfe7(player)) {
             GE3DPoint at;
 
-            float x = unit->mModel.GetLocation().GetX() + half;
-            float y = unit->mModel.GetLocation().GetY() + half;
+            KEPT x = unit->mModel.GetLocation().GetX() + half;
+            KEPT y = unit->mModel.GetLocation().GetY() + half;
 
             at.SetX(x + offset.GetX());
             at.SetY(y + offset.GetY());
@@ -162,7 +162,7 @@ bool EEE2DMarchingIcons::FUN_004dcfe7(U32 &player)
     return result;
 }
 
-float EEE2DMarchingIcons::FUN_004dd008() const
+KEPT EEE2DMarchingIcons::FUN_004dd008() const
 {
     return 0.05f;
 }
@@ -337,7 +337,7 @@ void EEE2DMarchingIcons::FUN_004dd4d0()
 
     mPoints.clear();
     Slot54(mAngle, mPoints);
-    float turn = tick * 0.001f;
+    KEPT turn = tick * 0.001f;
 
     turn *= mSpeed;
     mAngle += turn;

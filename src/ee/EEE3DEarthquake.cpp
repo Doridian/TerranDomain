@@ -191,7 +191,7 @@ S32 EEE3DEarthquake::FUN_004f8512(List *lists)
 
         for (U32 i = 0; i < mRowCount; i++) {
         U32 row = (i + 1) * 5;
-            float y;
+            KEPT y;
             float v;
 
             if (mOpen < distance) {

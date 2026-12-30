@@ -102,11 +102,11 @@ public:
         gSoundManager->Play(mSoundObject->mSound, volume, pan, pitch, false, NULL);
     }
     SESMInstanceNode *GetInstance() const { return mInstance; }
-    float GetChance() const { return mChance; }
+    KEPT GetChance() const { return mChance; }
     bool GetIsChanging() const { return mVolume != mTarget; }
-    float GetTarget() const { return mTarget; }
-    float GetMaximum() const { return mMaximum; }
-    float GetStart() const { return mStart; }
+    KEPT GetTarget() const { return mTarget; }
+    KEPT GetMaximum() const { return mMaximum; }
+    KEPT GetStart() const { return mStart; }
     S32 GetInterval() const { return mInterval; }
     S32 GetNextTime() const { return mNextTime; }
     void SetNextTime(S32 time) { mNextTime = time; }
@@ -176,7 +176,7 @@ public:
     void FUN_0051a96d(float time, S32 now);     // the night
     void FUN_0051a9fe(float time, S32 now);     // the morning
     void FUN_0051ac04(float time, S32 now);     // the evening
-    float FUN_0051a9a3(float low, float high);
+    KEPT FUN_0051a9a3(float low, float high);
     S32 FUN_0051a9bd(S32 low, S32 high);        // both included
     void FUN_0051a9f0();                        // it stops
     void FUN_0051adc1();                        // plays what fits what was counted
@@ -187,7 +187,7 @@ public:
     void FUN_0051af47(float time, S32 now);     // wind, owl, wolf, dog
     bool FUN_0051b597(float time, S32 now, bool isSilent, float trees);     // the birds of a forest: whether one sings
     void FUN_0051b856(float time, S32 now);     // what is in sight
-    float FUN_0051c7bd() { return mRandom.URandom::Generate(); }
+    KEPT FUN_0051c7bd() { return mRandom.URandom::Generate(); }
     // whether another time of day has begun
     void FUN_0051c7c6(float time, S32 now)
     {

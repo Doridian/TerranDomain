@@ -39,7 +39,7 @@ EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, EEUnit *target, EEGra
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
     U32 animation = complexUnit->mAnimation;
     ModelPoints_00570597 *points = unit->FUN_006178fb()->mWeaponMounts[animation];
-    float scale = complexUnit->mModel.GetScale();
+    KEPT scale = complexUnit->mModel.GetScale();
     float targetScale = target->GetComplexUnit()->mModel.GetScale();
     U32 frame = complexUnit->mModel.GetFrame();
     U32 weapon = complexUnit->mUnknown2e8;
@@ -81,7 +81,7 @@ EEE2DSmokeMuzzleBlast::EEE2DSmokeMuzzleBlast(EEUnit *unit, const GE3DPoint &targ
     EEComplexUnit *complexUnit = unit->GetComplexUnit();
     U32 animation = complexUnit->mAnimation;
     ModelPoints_00570597 *points = unit->FUN_006178fb()->mWeaponMounts[animation];
-    float scale = complexUnit->mModel.GetScale();
+    KEPT scale = complexUnit->mModel.GetScale();
     U32 frame = complexUnit->mModel.GetFrame();
     U32 weapon = complexUnit->mUnknown2e8;
 
@@ -146,15 +146,15 @@ S32 EEE2DSmokeMuzzleBlast::Slot18()
     U32 duration = mEffect->mField_8c;
     U32 every = mEffect->GetField_84();
     float share = mDrawnTime / duration;
-    float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
+    KEPT size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * share;
     float secondSize = size * 0.7f;
     float thirdSize = size * 0.55f;
-    float delay = every;
+    KEPT delay = every;
     float second = mDrawnTime - delay;
     float third = mDrawnTime - (delay + delay);
     float opacity = 1.0f - ((1.0f - mEffect->GetField_b4()) + share * mEffect->GetField_b4());
     float behind = -mEffect->GetField_80();
-    float alphaReference = mEffect->GetAlphaReference();
+    KEPT alphaReference = mEffect->GetAlphaReference();
 
     FUN_004f931c(location, color, mRoll, size, opacity, 1.0f, alphaReference);
     if (second >= 0.0f) {
@@ -207,18 +207,18 @@ S32 EEE2DSmokeMuzzleBlast::Slot4c()
     S32 result = keseOK;
     GEVector wind = EEWorld::DAT_00918300.mWind;
     GE3DPoint location;
-    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
-    float speed = mEffect->GetField_ac() * gPhysicsThread->GetUnknown8c();
+    KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
+    KEPT speed = mEffect->GetField_ac() * gPhysicsThread->GetUnknown8c();
     mTime += tick;
     U32 duration = mEffect->mField_8c;
 
     if (mTime <= duration) {
-        float left = 1.0f - mTime / mEffect->GetField_b0();
+        KEPT left = 1.0f - mTime / mEffect->GetField_b0();
 
         if (left < 0.0f)
             left = 0.0f;
 
-        float step = left * left * speed;
+        KEPT step = left * left * speed;
 
         location.SetX(mLocation.GetX() + (wind.GetX() * tick * 0.1f + mDirection.GetX() * step));
         location.SetY(mLocation.GetY() + (wind.GetY() * tick * 0.1f + mDirection.GetY() * step));

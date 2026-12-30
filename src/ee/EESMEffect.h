@@ -64,7 +64,7 @@ public:
     void FUN_005b32cb();
     void FUN_005b1826();
     void FUN_005b1b4c();
-    float GetUnknown110() const { return mUnknown110; }             // (our name)
+    KEPT GetUnknown110() const { return mUnknown110; }             // (our name)
     const UWideString &FUN_005b4fac() const { return mUnknown8c; }
 
     UWideString mName;                          // 14

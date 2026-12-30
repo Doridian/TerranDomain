@@ -295,7 +295,7 @@ bool EERenderObject::FUN_005008b8(EEUnit *unit, RTSTile *tile, std::set<EEUnit *
                                 isSeen = false;
                         }
                     } else {
-                        float half = unit->mClass->mField_194 * 0.5f;
+                        KEPT half = unit->mClass->mField_194 * 0.5f;
 
                         point.SetX(unit->mTileX + half);
                         point.SetY(unit->mTileY + half);
@@ -320,7 +320,7 @@ bool EERenderObject::FUN_005008b8(EEUnit *unit, RTSTile *tile, std::set<EEUnit *
         } else if (unit->mClass->mUnknown619 && DAT_008d2cb8.mSimpleCount < kMaxRenderSimpleObjects) {
             S32 id = unit->mUnitID;
             S32 size = unit->mClass->mField_194;
-            float half = size * 0.5f;
+            KEPT half = size * 0.5f;
 
             point.SetX((id % 3 - 1) * size * 0.125f + unit->mTileX + half);
             point.SetY((id / 3 % 3 - 1) * size * 0.125f + unit->mTileY + half);
@@ -469,7 +469,7 @@ void EERenderObject::FUN_0050130d()
 
     U32 now = TMGetTime();
     float value = now - sLastTime;
-    float light;
+    KEPT light;
 
     sLastTime = now;
     DAT_008d2b90 += value * kWaveSpeed * 0.001f;
@@ -477,7 +477,7 @@ void EERenderObject::FUN_0050130d()
         DAT_008d2b90 -= 1.0f;
     DAT_00912540.mUnknown80 = EEWorld::DAT_00918300.mEnvironment->mCloudSpeed;
 
-    float turns = value * 0.00005f;     // VC6 would make one factor of the two
+    KEPT turns = value * 0.00005f;     // VC6 would make one factor of the two
 
     DAT_00912540.mUnknown78 += turns * 6.2831855f;
     DAT_00912540.mUnknown7c += value * DAT_00912540.mUnknown80;
@@ -504,17 +504,17 @@ void EERenderObject::FUN_0050130d()
     else if (value < 0.0f)
         value = 0.0f;
     if (DAT_009128ec == true || value == 0.0f) {
-        float height = (1200.0f - (kViewRight - kViewLeft) * kInverseFilmAspectRatio) * 0.5f;
+        KEPT height = (1200.0f - (kViewRight - kViewLeft) * kInverseFilmAspectRatio) * 0.5f;
 
         view.SetTop(height * (1.0f - value) + kViewTop * value);
         view.SetBottom((1200.0f - height) * (1.0f - value) + kViewBottom * value);
         rectangle.SetLeft(0.0f);
-        rectangle.SetRight((float)DAT_00918ea8.mValues.mGameWindowWidth);
+        rectangle.SetRight((KEPT)DAT_00918ea8.mValues.mGameWindowWidth);
         rectangle.SetTop(0.0f);
         rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)) + 1.0f);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)));
-        rectangle.SetBottom((float)DAT_00918ea8.mValues.mGameWindowHeight);
+        rectangle.SetBottom((KEPT)DAT_00918ea8.mValues.mGameWindowHeight);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         DAT_009128ec = false;
     }
@@ -522,18 +522,18 @@ void EERenderObject::FUN_0050130d()
         view.SetLeft(kViewLeft);
         view.SetRight(kViewRight);
 
-        float height = (1200.0f - (kViewRight - kViewLeft) * kInverseFilmAspectRatio) * 0.5f;
+        KEPT height = (1200.0f - (kViewRight - kViewLeft) * kInverseFilmAspectRatio) * 0.5f;
 
         view.SetTop(height * (1.0f - value) + kViewTop * value);
         view.SetBottom((1200.0f - height) * (1.0f - value) + kViewBottom * value);
         FUN_005351e8(view);
         rectangle.SetLeft(0.0f);
-        rectangle.SetRight((float)DAT_00918ea8.mValues.mGameWindowWidth);
+        rectangle.SetRight((KEPT)DAT_00918ea8.mValues.mGameWindowWidth);
         rectangle.SetTop(0.0f);
         rectangle.SetBottom(view.GetTop() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)) + 1.0f);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         rectangle.SetTop(view.GetBottom() * (DAT_00918ea8.mValues.mGameWindowHeight * (1.0f / 1200.0f)));
-        rectangle.SetBottom((float)DAT_00918ea8.mValues.mGameWindowHeight);
+        rectangle.SetBottom((KEPT)DAT_00918ea8.mValues.mGameWindowHeight);
         DAT_00919794->Clear(black, rectangle, DAT_00918ea8.mValues.mScreenID);
         if (value == 0.0f)
             DAT_009128ec = true;
@@ -695,7 +695,7 @@ void EERenderObject::FUN_00501dff(EEUnit *unit, RenderSimpleObject *object, Rend
     place.SetElement(3, 3, 1.0f);
     if (frame.mCountsSounds)
         DAT_009174e0.CountSimpleUnit(unit);
-    object->mHealth = (float)unit->mHitPoints / upgrade->mHitPoints;
+    object->mHealth = (KEPT)unit->mHitPoints / upgrade->mHitPoints;
     object->mUnknown38 = false;
     object->mGraphic = unit->FUN_006178fb();
     object->mGraphic->FUN_004d29bc();
@@ -732,7 +732,7 @@ void EERenderObject::FUN_00501dff(EEUnit *unit, RenderSimpleObject *object, Rend
         object->mFrame++;
 
         S32 angle = (DAT_009128e8 + unit->GetUnitID() * 8) % 360 - 180;
-        float fraction = (UMSin(angle * kRadiansPerDegree) + 1.0f) * 0.5f;
+        KEPT fraction = (UMSin(angle * kRadiansPerDegree) + 1.0f) * 0.5f;
 
         if (fraction < 0.0f)
             fraction = 0.0f;
@@ -789,7 +789,7 @@ void EERenderObject::FUN_00502224(EEDoppelganger *doppelganger, RenderSimpleObje
                             ->mUpgrades[doppelganger->mUnit->mClass->mIndex]->mHitPoints;
 
         object->mScale = scale;
-        object->mHealth = (float)doppelganger->FUN_00406aaf() / hitPoints;
+        object->mHealth = (KEPT)doppelganger->FUN_00406aaf() / hitPoints;
         object->mUnknown38 = true;
         object->mOpacity = 1.0f;
         object->mScale = ((S32)(doppelganger->mUnit->mUnitID % 11) * kScalePart + 1.0f) * scale;
@@ -812,7 +812,7 @@ void EERenderObject::FUN_00502224(EEDoppelganger *doppelganger, RenderSimpleObje
             object->mFrame++;
 
             S32 angle = (DAT_009128e8 + doppelganger->mUnit->mUnitID * 8) % 360 - 180;
-            float fraction = (UMSin(angle * kRadiansPerDegree) + 1.0f) * 0.5f;
+            KEPT fraction = (UMSin(angle * kRadiansPerDegree) + 1.0f) * 0.5f;
 
             if (fraction < 0.0f)
                 fraction = 0.0f;
@@ -960,16 +960,16 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
                         || complexUnit->GetPlayer()->GetIsEnemy(player->mPlayerNumber) == 0)) {
                     object->mHealth.resize(complexUnit->FUN_0042e347() + 1);
                     for (i = 0; i < complexUnit->FUN_0042e347(); i++) {
-                        object->mHealth.begin()[i + 1] = (float)complexUnit->GetPassenger(i)->GetHitPoints()
+                        object->mHealth.begin()[i + 1] = (KEPT)complexUnit->GetPassenger(i)->GetHitPoints()
                             / complexUnit->GetPassenger(i)->GetUpgrade()->GetHitPoints();
                     }
                 }
 
-                object->mHealth.begin()[0] = (float)unit->GetHitPoints() / unit->GetUpgrade()->GetHitPoints();
+                object->mHealth.begin()[0] = (KEPT)unit->GetHitPoints() / unit->GetUpgrade()->GetHitPoints();
                 if (unit->mClass->mField_38c == 0)
                     object->mPower = -1.0f;
                 else
-                    object->mPower = (float)complexUnit->mPower / upgrade->mPower;
+                    object->mPower = (KEPT)complexUnit->mPower / upgrade->mPower;
                 DAT_008d2cb8.mSelectedUnits.push_back(object);
             }
         } else if (frame.mUnitUnderMouse == unit) {
@@ -979,16 +979,16 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
                     || complexUnit->GetPlayer()->GetIsEnemy(player->mPlayerNumber) == 0)) {
                 object->mHealth.resize(complexUnit->FUN_0042e347() + 1);
                 for (i = 0; i < complexUnit->FUN_0042e347(); i++) {
-                    object->mHealth.begin()[i + 1] = (float)complexUnit->mUnknown6c[i]->GetHitPoints()
+                    object->mHealth.begin()[i + 1] = (KEPT)complexUnit->mUnknown6c[i]->GetHitPoints()
                         / complexUnit->mUnknown6c[i]->GetUpgrade()->GetHitPoints();
                 }
             }
 
-            object->mHealth.begin()[0] = (float)unit->GetHitPoints() / unit->GetUpgrade()->GetHitPoints();
+            object->mHealth.begin()[0] = (KEPT)unit->GetHitPoints() / unit->GetUpgrade()->GetHitPoints();
             if (unit->mClass->mField_38c == 0)
                 object->mPower = -1.0f;
             else
-                object->mPower = (float)complexUnit->mPower / upgrade->mPower;
+                object->mPower = (KEPT)complexUnit->mPower / upgrade->mPower;
             DAT_008d2cb8.mUnitUnderMouse = object;
             if (unit->mPlayer != EEWorld::DAT_00918300.GetPlayer(0)
                 && unit->mPlayer != EEWorld::DAT_00918300.GetOwnPlayer()) {
@@ -1016,7 +1016,7 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
         if (complexUnit->mClass->mField_1a0) {
             object->mTransform.Apply(forward, direction);
 
-            float pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+            KEPT pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
 
             object->mTransform.SetOrientationYPR(frame.mCameraYaw, pitch, 0.0f);
         }
@@ -1048,7 +1048,7 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
             float z = object->mTransform.GetZ();
 
             object->mTransform.SetZ(0.0f);
-            object->mTransform.Scale(1.0f, 1.0f, (float)unit->mHitPoints / unit->mUpgrade->mHitPoints);
+            object->mTransform.Scale(1.0f, 1.0f, (KEPT)unit->mHitPoints / unit->mUpgrade->mHitPoints);
             object->mTransform.SetZ(z);
         }
     } else {
@@ -1072,7 +1072,7 @@ void EERenderObject::FUN_00502622(EEUnit *unit, RenderUnit *object, RenderLists:
                     point = waypoint->mLocation;
                     if (mesh.GetIsValidTile(UMFloor(point.GetX()), UMFloor(point.GetY())))
                         point.SetZ(mesh.GetMeshZ(point.GetX(), point.GetY()));
-                    float step = 0.2f;
+                    KEPT step = 0.2f;
 
                     switch ((complexUnit->mUnitID & 0xffffff) % 3) {
                     case 0:
@@ -1195,7 +1195,7 @@ void EERenderObject::FUN_005035ad(EEDoppelganger *doppelganger, RenderUnit *obje
                                 ->GetUpgrade(doppelganger->mUnit->mClass->GetIndex())
                                 ->mHitPoints;
 
-            object->mTransform.Scale(1.0f, 1.0f, (float)doppelganger->FUN_00406aaf() / hitPoints);
+            object->mTransform.Scale(1.0f, 1.0f, (KEPT)doppelganger->FUN_00406aaf() / hitPoints);
         }
         object->mFrame = doppelganger->FUN_00406a8e();
         object->mNextFrame = doppelganger->FUN_00406a8e();
@@ -1389,7 +1389,7 @@ void EERenderObject::FUN_00503b83()
     DAT_009128cc = true;
     if (DAT_00918ea8.mValues.mMusicEnabled && now - DAT_009128f4 >= 250) {
         U32 mood;
-        float fighting;
+        KEPT fighting;
 
         DAT_009128f4 = now;
         fighting = units != 0.0f ? frame.mFightingUnits / units : 0.0f;
@@ -1500,7 +1500,7 @@ bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
     } else if (complexUnit != NULL) {
         if (complexUnit->GetState() != kStateUnitRotting) {
             if (complexUnit->mUnknown339 && !DAT_0091986c) {
-                float value = complexUnit->mUnknown218;
+                KEPT value = complexUnit->mUnknown218;
 
                 opacity = value;
                 if (value < 1.0f)
@@ -1522,7 +1522,7 @@ bool EERenderObject::FUN_005044d7(EEUnit *unit, float &opacity)
             S32 time = unit->mClass->mField_1a8;
 
             if (time != 0)
-                opacity = (float)unit->mComplexUnit->mRottingAwayTime / time;
+                opacity = (KEPT)unit->mComplexUnit->mRottingAwayTime / time;
             else
                 opacity = 0.0f;
         }

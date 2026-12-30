@@ -81,7 +81,7 @@ void EERandomMap::FUN_0066b369()
         for (U32 y = 0; y < size; y++) {
             if (mGameMap->GetTile(x, y) != NULL && RandomMapIsOnMap(mMap.valid, x, y)
                 && RandomMapIsWater(mMap.land, x, y)) {
-                point.SetXY((float)x, (float)y);
+                point.SetXY((KEPT)x, (KEPT)y);
                 mMap.water.push_back(point);
             }
         }
@@ -170,7 +170,7 @@ bool FUN_0066b631(RandomMap &map, EEMap *gameMap)
         if (!map.areas[k].isNeutral)
             for (U32 j = k + 1; j < map.areas.size() && isValid; j++)
                 if (!map.areas[j].isNeutral) {
-                    float distance = map.areas[k].position.DistanceToSquared(map.areas[j].position);
+                    KEPT distance = map.areas[k].position.DistanceToSquared(map.areas[j].position);
                     isValid = distance >= kLeastDistance * kLeastDistance;
                 }
     return isValid;
@@ -441,8 +441,8 @@ S32 EERandomMap::FUN_0066cc8c()
 
 void EERandomMap::FUN_0066cca2()
 {
-    float range = (float)(mMap.maxIntElevation - mMap.minIntElevation);
-    float lowest = (float)mMap.minIntElevation;
+    float range = (KEPT)(mMap.maxIntElevation - mMap.minIntElevation);
+    float lowest = (KEPT)mMap.minIntElevation;
     float slope = mGameMap->GetMaximumSlope();
     float seaLevel = -(lowest / range);
 
@@ -803,7 +803,7 @@ void EERandomMap::FUN_0066e07e()
             mMap.valid[i][j] = false;
         }
 
-    float greatest = UMAbs(mMap.start.GetLeft());
+    KEPT greatest = UMAbs(mMap.start.GetLeft());
     float side = UMAbs(mMap.start.GetRight());
     if (side > greatest)
         greatest = side;
@@ -813,8 +813,8 @@ void EERandomMap::FUN_0066e07e()
     side = UMAbs(mMap.start.GetTop());
     if (side > greatest)
         greatest = side;
-    float mapSize = (float)mGameMap->GetSize();
-    float radius = (mapSize - greatest) * 0.35355338f;
+    float mapSize = (KEPT)mGameMap->GetSize();
+    KEPT radius = (mapSize - greatest) * 0.35355338f;
     mMap.playerRing.center = GE2DPoint(mapSize * 0.5f, mapSize * 0.5f);
     mMap.playerRing.inner = radius * mMap.playerInnerRadius;
     mMap.playerRing.outer = radius * mMap.playerOuterRadius;
@@ -852,8 +852,8 @@ void EERandomMap::FUN_0066e482()
             FUN_0066e88b(first, second);
         }
     }
-    for (x = 0.0f; x < (float)mMap.size; x += 1.0f)
-        for (y = 0.0f; y < (float)mMap.size; y += 1.0f) {
+    for (x = 0.0f; x < (KEPT)mMap.size; x += 1.0f)
+        for (y = 0.0f; y < (KEPT)mMap.size; y += 1.0f) {
             RTSTile *tile = mGameMap->GetTile(UMFloor(x), UMFloor(y));
             if (tile != NULL && tile->mTerrainType == kTerrainCliff)
                 mMap.occupied[UMFloor(x)][UMFloor(y)] = true;
@@ -1056,7 +1056,7 @@ S32 EERandomMap::FUN_0066f4a6(U32 generator, EEMap *map, U32 seed)
 void EERandomMap::FUN_0066f521(U32 x, U32 y, float &sum, S32 &count, float &least, float &greatest)
 {
     if (x < mMap.size && y < mMap.size && mMap.valid[x][y]) {
-        float height = mMap.heights[x][y];
+        KEPT height = mMap.heights[x][y];
         sum += height;
         count++;
         if (count == 1) {
@@ -1074,8 +1074,8 @@ void EERandomMap::FUN_0066f521(U32 x, U32 y, float &sum, S32 &count, float &leas
 void EERandomMap::FUN_0066f59d()
 {
     GETerrainMesh &mesh = mGameMap->GetTerrainMesh();
-    float range = (float)(mMap.maxIntElevation - mMap.minIntElevation);
-    float lowestLevel = (float)mMap.minIntElevation;
+    float range = (KEPT)(mMap.maxIntElevation - mMap.minIntElevation);
+    float lowestLevel = (KEPT)mMap.minIntElevation;
     float slope = mGameMap->GetMaximumSlope();
     U32 size = mMap.width + 1;
 
@@ -1084,10 +1084,10 @@ void EERandomMap::FUN_0066f59d()
         for (U32 y = 0; y < size; y++) {
             if (mesh.GetIsValidPoint(x, y)) {
                 float z = mMap.heights[x][y] * range + lowestLevel;
-                if (z > (float)mMap.maxIntElevation)
-                    z = (float)mMap.maxIntElevation;
-                else if (z < (float)mMap.minIntElevation)
-                    z = (float)mMap.minIntElevation;
+                if (z > (KEPT)mMap.maxIntElevation)
+                    z = (KEPT)mMap.maxIntElevation;
+                else if (z < (KEPT)mMap.minIntElevation)
+                    z = (KEPT)mMap.minIntElevation;
                 if (z > -0.25f && z < 0.0f)
                     z = 0.0f;
                 z = z * slope;
@@ -1102,7 +1102,7 @@ void EERandomMap::FUN_0066f59d()
             if (mesh.GetIsValidPoint(i, j)) {
                 mesh.ComputeVertexNormal(i, j);
                 if (mesh.GetIsValidTile(i, j)) {
-                    float lowest = mesh.GetZ(i, j) < mesh.GetZ(i + 1, j) ? mesh.GetZ(i, j) : mesh.GetZ(i + 1, j);
+                    KEPT lowest = mesh.GetZ(i, j) < mesh.GetZ(i + 1, j) ? mesh.GetZ(i, j) : mesh.GetZ(i + 1, j);
                     lowest = lowest < mesh.GetZ(i, j + 1) ? lowest : mesh.GetZ(i, j + 1);
                     lowest = lowest < mesh.GetZ(i + 1, j + 1) ? lowest : mesh.GetZ(i + 1, j + 1);
                     mesh.SetIsWater(i, j, lowest < 0.0f);

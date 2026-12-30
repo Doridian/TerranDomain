@@ -46,7 +46,7 @@ void FUN_0063305a(EEUnit *unit, std::vector<U2DPoint<S32> > &tiles, float more)
         complexUnit->mModel.GetLocation().Apply(ahead, along);
         along.Normalize();
 
-        float length = unit->mClass->GetInnerCollisionSphere() + more;
+        KEPT length = unit->mClass->GetInnerCollisionSphere() + more;
         along.SetX(length * along.GetX());
         along.SetY(length * along.GetY());
         along.SetZ(length * along.GetZ());
@@ -183,7 +183,7 @@ void FUN_0063892e(EEUnit *building, EEUnitClass *unitClass, RTSPlayer *player, c
 
 // The search stays in a rectangle around both ends, by half of its longer side
 // larger. What comes out is not the way's length but how far the ends are apart.
-float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool isPastWalls)
+KEPT FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, bool isPastWalls)
 {
     U2DPoint<S32> &goal = const_cast<U2DPoint<S32> &>(tile);    // it's set to -1, -1 without a way
     std::vector<U2DPoint<S32> > way;
@@ -206,7 +206,7 @@ float FUN_00635924(EEComplexUnit *unit, const U2DPoint<S32> &tile, S32 most, boo
     DAT_00917d00.FUN_004a189c(unit, map, from, to, bounds, way, 11, (U32)most > 50 ? 50 : most, modifier, NULL);
     if (way.size() > 0 && way[0] == to) {
         goal = way[0];
-        result = (float)goal.FUN_00489d4c(from);
+        result = (KEPT)goal.FUN_00489d4c(from);
     } else {
         goal.SetX(-1);
         goal.SetY(-1);
@@ -279,7 +279,7 @@ bool FUN_0062a522(EEComplexUnit *unit, EEComplexUnit *target, U2DPoint<S32> &fro
 
 // The highest ground under a unit and around it by a tile. Where the mesh ends,
 // what was found so far is forgotten.
-float FUN_0062a199(EEUnit *unit, const GE3DPoint &location)
+KEPT FUN_0062a199(EEUnit *unit, const GE3DPoint &location)
 {
     std::vector<U2DPoint<S32> > tiles;
     GETerrainMesh &mesh = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh();
@@ -321,7 +321,7 @@ static const float kSink = -0.005f;
 
 void FUN_0062a476(EEUnit *unit, GE3DPoint &location)
 {
-    float ground = FUN_0062a199(unit, location);
+    KEPT ground = FUN_0062a199(unit, location);
     float depth = unit->mClass->GetField_1d4();
 
     if (ground >= location.GetZ())
@@ -332,9 +332,9 @@ void FUN_0062a476(EEUnit *unit, GE3DPoint &location)
 
 void FUN_0062a4b8(EEComplexUnit *unit, GE3DPoint &location)
 {
-    float ground = FUN_0062a199(unit, location);
+    KEPT ground = FUN_0062a199(unit, location);
     float deepest = -unit->mClass->GetField_1d4();
-    float z;
+    KEPT z;
 
     if (ground >= location.GetZ()) {
         z = location.GetZ() + kRise;

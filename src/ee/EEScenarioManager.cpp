@@ -804,7 +804,7 @@ void EEScenarioManager::FUN_005a1c33()
     gUIManager->mUnknown12c->FUN_0064fc01(0);
     gUIManager->mUnknown12c->mUnknown5de = false;
     gMouse->mPointer = 0;
-    gMouse->mPosition = GE2DPoint((float)(DAT_009197a4->GetWidth() / 2), (float)(DAT_009197a4->GetHeight() / 2));
+    gMouse->mPosition = GE2DPoint((KEPT)(DAT_009197a4->GetWidth() / 2), (KEPT)(DAT_009197a4->GetHeight() / 2));
     gMouse->FUN_00510dad();
     gGraphicsThread->FUN_004ffda7(0);
     gSoundManager->StopAllOneShotSounds();
@@ -1922,7 +1922,7 @@ void EEScenarioManager::FUN_005a45ca()
             GE3DPoint none(-10000.0f, 0.0f, 0.0f);
             EEWorld::DAT_00918300.mCamera.FUN_0051ee01(kCameraUsual);
             float yaw = mDialog[i].mCameraTime == 0 ? 3.1415927f : 0.0f;
-            EEWorld::DAT_00918300.mCamera.FUN_0051ddd7(unit, none, true, (float)mDialog[i].mCameraTime,
+            EEWorld::DAT_00918300.mCamera.FUN_0051ddd7(unit, none, true, (KEPT)mDialog[i].mCameraTime,
                                                        mDialog[i].mCameraTime == 0 ? unit : NULL, none, false,
                                                        0.1f, yaw, 0.0f);
         }
@@ -1942,14 +1942,14 @@ void EEScenarioManager::FUN_005a4f23()
         return;
     }
 
-    float speed = DAT_00918ea8.mValues.mSideScrollSpeed;
-    float step = (EEWorld::DAT_00918300.mCamera.GetZoom() + 0.5f) * speed;
+    KEPT speed = DAT_00918ea8.mValues.mSideScrollSpeed;
+    KEPT step = (EEWorld::DAT_00918300.mCamera.GetZoom() + 0.5f) * speed;
     float x = place.GetX() - mUnknown208;
-    float xSize = MAGNITUDE(x);
+    KEPT xSize = MAGNITUDE(x);
     float y = place.GetY() - mUnknown20c;
-    float ySize = MAGNITUDE(y);
+    KEPT ySize = MAGNITUDE(y);
     float stepX = xSize * step / (ySize + xSize);
-    float stepY = ySize * step / (ySize + xSize);
+    KEPT stepY = ySize * step / (ySize + xSize);
     if (stepX > MAGNITUDE(x))
         stepX = MAGNITUDE(x);
     if (place.GetX() > mUnknown208)

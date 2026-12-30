@@ -130,7 +130,7 @@ void RTSWorld::FUN_0053b945(const GETransformation &camera)
     camera.Apply(forward, direction);
     mUnknown5c.Define(position, direction);
     mUnknownc4 = UMArcTan2(-direction.GetX(), direction.GetY());
-    float pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
+    KEPT pitch = UMArcCos(-direction.GetZ()) - kUMHalfPi;
     mUnknownc8 = pitch;
     Slot24(camera);
 }

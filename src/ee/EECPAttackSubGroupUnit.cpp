@@ -140,7 +140,7 @@ EECPAttackSubGroupUnit::~EECPAttackSubGroupUnit()
 
 // how suited it is to the target: 0 for one that is made against it, 1 for one
 // that it is made against
-float EECPAttackSubGroupUnit::FUN_00461768(EECPASTargetUnit *target)
+KEPT EECPAttackSubGroupUnit::FUN_00461768(EECPASTargetUnit *target)
 {
     float suits = 0.5f;
 
@@ -152,25 +152,25 @@ float EECPAttackSubGroupUnit::FUN_00461768(EECPASTargetUnit *target)
     return suits;
 }
 
-float EECPAttackSubGroupUnit::FUN_004617c3(EECPASTargetUnit *target)
+KEPT EECPAttackSubGroupUnit::FUN_004617c3(EECPASTargetUnit *target)
 {
-    float share = (float)target->mUnit->mHitPoints / target->mUnit->mUpgrade->mHitPoints;
+    KEPT share = (KEPT)target->mUnit->mHitPoints / target->mUnit->mUpgrade->mHitPoints;
 
     float hurt = 1.0f - (AT_MOST_ONE(share));
 
     return hurt;
 }
 
-float EECPAttackSubGroupUnit::FUN_004617ec(EECPASTargetUnit *target)
+KEPT EECPAttackSubGroupUnit::FUN_004617ec(EECPASTargetUnit *target)
 {
-    float worth = 0.0f;
+    KEPT worth = 0.0f;
     S32 own = mUnit->mClass->mField_370;
 
     if (own > 0) {
         S32 its = target->mUnit->mClass->mField_370;
 
         if (its > 0)
-            worth = (float)its / own;
+            worth = (KEPT)its / own;
     }
     return worth;
 }
@@ -186,29 +186,29 @@ void EECPAttackSubGroupUnit::FUN_00461827()
 }
 
 // What it thinks of a target: 0 for one that it can't hit.
-float EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
+KEPT EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
 {
     float value = 0.0f;
     EEComplexUnit *enemy = target->mUnit;
-    float chance = FUN_00464f8a(target);
+    KEPT chance = FUN_00464f8a(target);
 
     if (chance > 0.0f) {
         EEUnitClassUpgrade *upgrade = mUnit->mUpgrade;
 
         value = chance * 9.0f;
 
-        float points = (float)FUN_00463173(target);
-        float most;
+        KEPT points = (KEPT)FUN_00463173(target);
+        KEPT most;
         float reach;
 
         if (mUnit->mClass->mField_3b0) {
-            most = (float)DAT_008cfa28[0]->mField_9c;
+            most = (KEPT)DAT_008cfa28[0]->mField_9c;
             reach = kFarForPlane;
         } else if (upgrade->GetRange() <= upgrade->GetLineOfSight() + 0.5f) {
-            most = (float)DAT_008cfa28[1]->mField_9c;
+            most = (KEPT)DAT_008cfa28[1]->mField_9c;
             reach = kFarForSighted;
         } else {
-            most = (float)DAT_008cfa28[2]->mField_9c;
+            most = (KEPT)DAT_008cfa28[2]->mField_9c;
             reach = kFarForBlind;
         }
 
@@ -217,30 +217,30 @@ float EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
             points = 20.0f;
         value += points;
 
-        float distance = mUnit->FUN_00406d5e(target->mUnit) / reach;
+        KEPT distance = mUnit->FUN_00406d5e(target->mUnit) / reach;
 
         if (distance >= 1.0f)
             distance = 1.0f;
         value += (1.0f - distance) * 20.0f;
 
-        float worth = FUN_004617ec(target) * 0.5f;
+        KEPT worth = FUN_004617ec(target) * 0.5f;
 
         if (1.0f < worth)
             worth = 1.0f;
         value += worth * kWorthWeight;
         value += FUN_004617c3(target) * kWorthWeight;
         if (mUnit->mUpgrade->GetAttack() != 0.0f && target->mUnit->mUpgrade->GetAttack() != 0.0f) {
-            float ratio = target->mUnit->mUpgrade->GetAttack() / mUnit->mUpgrade->GetAttack();
+            KEPT ratio = target->mUnit->mUpgrade->GetAttack() / mUnit->mUpgrade->GetAttack();
 
             value += (ratio > 1.5f ? 1.5f : ratio < 0.01f ? 0.01f : ratio) * 9.0f;
         }
 
-        float suits = FUN_00461768(target);
+        KEPT suits = FUN_00461768(target);
 
         value = suits * 12.0f + value;
         value = suits * 9.0f + value;
 
-        float level = enemy->mUnknown332 * kPerLevel;
+        KEPT level = enemy->mUnknown332 * kPerLevel;
 
         if (level >= 1.0f)
             level = 1.0f;
@@ -301,7 +301,7 @@ float EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
                 S32 targets = mGroup->mTargets.size();
                 double average = (double)mGroup->FUN_00409870() / targets;
 
-                float attackers = (float)enemy->mUnknown318;
+                float attackers = (KEPT)enemy->mUnknown318;
 
                 crowd = attackers;
                 if (average < attackers)
@@ -312,16 +312,16 @@ float EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
             double less = crowd * 0.068f;
 
             if (less != 0.0f && (mUnit->mClass->mField_224 == 10 || mUnit->mClass->mField_224 == 20)) {
-                float rounded = (float)less;
+                float rounded = (KEPT)less;
 
                 less = IS_IN_RANGE(mUnit, enemy, upgrade) ? rounded * 0.5f : rounded;
             }
             if (less >= 0.98f)
                 less = 0.98f;
             if (value > 0.0f)
-                value = (float)((1.0f - less) * value);
+                value = (KEPT)((1.0f - less) * value);
             else
-                value = (float)((less + 1.0f) * value);
+                value = (KEPT)((less + 1.0f) * value);
             if (value == 0.0f)
                 value = 1.0f;
         }
@@ -330,7 +330,7 @@ float EECPAttackSubGroupUnit::FUN_00461854(EECPASTargetUnit *target)
     return value;
 }
 
-float EECPAttackSubGroupUnit::FUN_00461ebc(EECPASTargetUnit *target)
+KEPT EECPAttackSubGroupUnit::FUN_00461ebc(EECPASTargetUnit *target)
 {
     return 1.0f;
 }
@@ -357,7 +357,7 @@ EEComplexUnit *EECPAttackSubGroupUnit::FUN_00461ec5(bool isAny)
                 }
 
                 float value = mGroup->mTargets[i]->mUnknownc * 10.0f;
-                float distance = mUnit->FUN_00406d5e(enemy);
+                KEPT distance = mUnit->FUN_00406d5e(enemy);
 
                 if (distance <= 25.0f)
                     value += 40.0f;
@@ -487,7 +487,7 @@ EECPASTargetUnit *EECPAttackSubGroupUnit::FUN_004620df(bool isAny, U2DPoint<S32>
                         isDone = false;
                         mUnit->FUN_005e8651(enemy);
                     } else {
-                        float distance = mUnit->FUN_00406d5e(enemy);
+                        KEPT distance = mUnit->FUN_00406d5e(enemy);
                         float twice = range + range;
 
                         if (distance < twice
@@ -708,7 +708,7 @@ void EECPAttackSubGroupUnit::FUN_00462981()
         std::vector<EECPASTargetUnit *> &targets = mGroup->mTargets;
 
         for (S32 i = targets.size() - 1; i >= 0; i--) {
-            float way = mUnit->FUN_00406d5e(targets[i]->mUnit);
+            KEPT way = mUnit->FUN_00406d5e(targets[i]->mUnit);
 
             if (best == 0.0f || way < best) {
                 best = way;
@@ -761,7 +761,7 @@ S32 EECPAttackSubGroupUnit::FUN_00463173(EECPASTargetUnit *target)
 
     S32 alongX = mUnit->mTileX - x;
     S32 alongY = mUnit->mTileY - y;
-    float distance = (float)(alongX * alongX + alongY * alongY);
+    float distance = (KEPT)(alongX * alongX + alongY * alongY);
 
     if (!(distance > 0.0f))
         distance = 1.0f;
@@ -822,7 +822,7 @@ void EECPAttackSubGroupUnit::FUN_00463340()
                 mUnknown60 = gPhysicsThread->FUN_005531a8(0.25f, 0.75f);
             }
             if (mUnit->mUnknown332 > 10) {
-                float most = mUnknown6c + 0.1f;
+                KEPT most = mUnknown6c + 0.1f;
 
                 mUnknown6c = AT_MOST_ONE(most);
             }
@@ -834,16 +834,16 @@ void EECPAttackSubGroupUnit::FUN_00463340()
         mUnknown6c = gPhysicsThread->FUN_005531a8(0.0f, 1.0f);
     }
     if (mUnit->mUnknown332 > 10) {
-        float more = mUnit->mUnknown332 * kLevelShare * 0.1f;
+        KEPT more = mUnit->mUnknown332 * kLevelShare * 0.1f;
 
         if (more > 0.0f) {
-            float most = more + mUnknown6c;
+            KEPT most = more + mUnknown6c;
 
             mUnknown6c = AT_MOST_ONE(most);
         }
         more = mUnit->mUnknown332 * kLevelShare * 0.1f;
         if (more > 0.0f) {
-            float most = more + mUnknown60;
+            KEPT most = more + mUnknown60;
 
             mUnknown60 = AT_MOST_ONE(most);
         }
@@ -1017,7 +1017,7 @@ bool EECPAttackSubGroupUnit::FUN_00463b77()
 {
     bool isSo = false;
 
-    if ((float)mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints < 0.25f) {
+    if ((KEPT)mUnit->mHitPoints / mUnit->mUpgrade->mHitPoints < 0.25f) {
         isSo = mUnit->mUnknown1dc != NULL;
         if (!isSo)
             for (S32 i = mGroup->mTargets.size() - 1; i >= 0 && !isSo; i--) {
@@ -1321,7 +1321,7 @@ void EECPAttackSubGroupUnit::FUN_00464417()
     FUN_00462981();
 }
 
-float EECPAttackSubGroupUnit::FUN_00464f8a(EECPASTargetUnit *target)
+KEPT EECPAttackSubGroupUnit::FUN_00464f8a(EECPASTargetUnit *target)
 {
     return DAT_00917de0.FUN_004d5f2c(mUnit->GetClass()->GetAmmoType(), target->mUnit->GetClass(),
                                     mUnit->GetPlayer()->GetPlayerNumber(),

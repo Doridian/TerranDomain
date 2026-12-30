@@ -78,7 +78,7 @@ public:
     bool GetIsSeenBy(U32 number) const { return (mSeenBy[number / 2] >> (number % 2 * 16) & 0xff) != 0; }
     U32 FUN_0040f478(U32 number) const { return mSeenBy[number / 2] >> (number % 2 * 16) & 0xff; }
     void AddSeenBy(U32 number, S32 count) { mSeenBy[number / 2] += count << number % 2 * 16; }      // (our name)
-    float GetHeight() const { return mHeight; }
+    KEPT GetHeight() const { return mHeight; }
     // whether it is of one of the two kinds of water (our name)
     bool GetIsFlat() const { return mTerrainType == kTerrainDeepWater || mTerrainType == kTerrainShallowWater; }
 

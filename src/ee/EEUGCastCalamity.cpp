@@ -307,14 +307,14 @@ bool EEUGCastCalamity::FUN_0062871e(EEComplexUnit *unit, U32 trigger)
             }
         }
         if (mTargetUnit != NULL) {
-            if (unit->FUN_00489d06(mTargetUnit) <= (float)(range * range))
+            if (unit->FUN_00489d06(mTargetUnit) <= (KEPT)(range * range))
                 result = true;
             else
                 result = false;
         } else {
             unit->FUN_00616b0c(from);
             FUN_0060e605(location);
-            if (from.DistanceToSquared(location) <= (float)(range * range))
+            if (from.DistanceToSquared(location) <= (KEPT)(range * range))
                 result = true;
             else
                 result = false;

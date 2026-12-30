@@ -221,7 +221,7 @@ void EECCTimeWarp::FUN_004acc75(EECalamity *calamity)
             bool isOnMap = EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(x, y);
             if (unit->mClass->mTerrain & 1) {
                 float z = isOnMap ? EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(location.GetX(), location.GetY()) : 0.0f;
-                float above = calamity->mFloatPlaceHolder1;
+                KEPT above = calamity->mFloatPlaceHolder1;
                 location.SetZ(above + z);
             } else if (unit->mClass->mTerrain & 4) {
                 if (isOnMap) {
@@ -238,7 +238,7 @@ void EECCTimeWarp::FUN_004acc75(EECalamity *calamity)
             z = at.GetZ();
             at.SetZ(unit->FUN_005ec90c(true) + z + 0.2f);
             FUN_004acb8a(at, calamity, false);
-            float yaw = calamity->mFloatPlaceHolder2;
+            KEPT yaw = calamity->mFloatPlaceHolder2;
             location.SetOrientationYPR(yaw, 0.0f, 0.0f);
             unit->FUN_005f043b(location, true);
         } else
@@ -264,7 +264,7 @@ void EECCTimeWarp::FUN_004ace89(EECalamity *calamity)
                           : 0.0f;
             calamity->mFloatPlaceHolder1 = location.GetZ() - z;
             unit->GetLocation().ConvertToOrientation(orientation);
-            float yaw = orientation.GetYaw();
+            KEPT yaw = orientation.GetYaw();
             calamity->mFloatPlaceHolder2 = yaw;
             calamity->mTargetLocation = location;
             unit->FUN_005ef8a8();
@@ -292,7 +292,7 @@ S32 EECCTimeWarp::Slot38(EECalamity *calamity, float milliseconds)
         FUN_004a8874(calamity, mSoundObject, -1.0f, 15.0f, false);
     }
     if (unit->mHitPoints > 0) {
-        float leaveTime = (float)mLeaveTime;
+        KEPT leaveTime = (KEPT)mLeaveTime;
         if (calamity->GetTimeAlive() - milliseconds < leaveTime && calamity->GetTimeAlive() >= leaveTime) {
             unit->FUN_00616b0c(location);
             float z = location.GetZ();
@@ -300,7 +300,7 @@ S32 EECCTimeWarp::Slot38(EECalamity *calamity, float milliseconds)
             unit->SetUnknown33d(true);
             FUN_004acb8a(location, calamity, true);
         }
-        if (calamity->GetTimeAlive() >= (float)mWait && !calamity->mBoolPlaceHolder1) {
+        if (calamity->GetTimeAlive() >= (KEPT)mWait && !calamity->mBoolPlaceHolder1) {
             unit->FUN_00616b0c(location);
             float z = location.GetZ();
             location.SetZ(z + unit->FUN_005ec90c(true) * 0.5f);
@@ -324,7 +324,7 @@ S32 EECCTimeWarp::Slot38(EECalamity *calamity, float milliseconds)
                     unit->FUN_004ad296(DAT_008cf8d8);
                 else
                     unit->FUN_004ad296(DAT_008cf8e8);
-                float wait = (float)mWait;
+                KEPT wait = (KEPT)mWait;
                 if (calamity->GetTimeAlive() > wait * 0.5f)
                     calamity->mFloatPlaceHolder1 = wait * 0.025f;
                 else if (calamity->GetTimeAlive() > 0.0f)

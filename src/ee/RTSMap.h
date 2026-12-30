@@ -72,7 +72,7 @@ public:
 
     GETerrainMesh &GetTerrainMesh() { return mTerrainMesh; }
     std::vector<RTSHighlight> &GetHighlights() { return mHighlights; }      // (our name)
-    float GetMeshZ(float x, float y) { return GetTerrainMesh().GetMeshZ(x, y); }        // (our name)
+    KEPT GetMeshZ(float x, float y) { return GetTerrainMesh().GetMeshZ(x, y); }        // (our name)
     bool IsOnEdge(S32 x, S32 y) const
     {
         return x + y == mLeftEdge || y - x == mPlayableHeight || x + y == mRightEdge || x - y == mPlayableHeight;
@@ -82,7 +82,7 @@ public:
         return GetTile(tile.GetX(), tile.GetY());
     }
     U32 GetPlayerCount() const { return mPlayerCount; }
-    float GetMaximumSlope() const { return mMaximumSlope; }         // (our name)
+    KEPT GetMaximumSlope() const { return mMaximumSlope; }         // (our name)
     S32 GetSize() const { return mSize; }               // (our name)
     const U32 &GetWidth() const { return *(const U32 *)&mSize; }          // (our name)
     const U32 &GetHeight() const { return *(const U32 *)&mSize; }         // (our name)

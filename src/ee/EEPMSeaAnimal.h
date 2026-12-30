@@ -11,7 +11,7 @@ public:
     virtual void FUN_0054da82(EEComplexUnit *unit) { EEPMSubmergedNaval::FUN_0054da82(unit); }
     virtual void FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, const GE3DPoint &to, float &left,
                               float &velocity, float &yaw, bool isSideways);
-    virtual float FUN_0054858e(EEComplexUnit *unit, float distance, float angle);
+    virtual KEPT FUN_0054858e(EEComplexUnit *unit, float distance, float angle);
     virtual S32 FUN_00548645(EEComplexUnit *unit, float distance, float angle);
     virtual S32 FUN_0054f7c7(EEComplexUnit *unit, float velocity, float angle)
     {
@@ -31,8 +31,8 @@ public:
     {
         return EEPMSubmergedNaval::FUN_00549ff3(unit, offset, location, yaw);
     }
-    virtual float FUN_0054b4ea(EEComplexUnit *unit, float pitch);
-    virtual float FUN_0055108f(EEComplexUnit *unit, float velocity);
+    virtual KEPT FUN_0054b4ea(EEComplexUnit *unit, float pitch);
+    virtual KEPT FUN_0055108f(EEComplexUnit *unit, float velocity);
 };
 
 #endif

@@ -37,7 +37,7 @@ const UString EEUGGather::sDataStringID("EEUGGather-Data");
 const U32 kGranary = 43;
 const U32 kFarm = 42;
 
-inline float GetDistanceSquared(float x, float y, float toX, float toY)
+inline KEPT GetDistanceSquared(float x, float y, float toX, float toY)
 {
     return (y - toY) * (y - toY) + (x - toX) * (x - toX);
 }
@@ -317,7 +317,7 @@ Farther_0060f5ea::Farther_0060f5ea(EEComplexUnit *unit, const U2DPoint<S32> &til
         number = 0;
     mUnknown10 = number;
 
-    float y = unit->mModel.GetLocation().GetY();
+    KEPT y = unit->mModel.GetLocation().GetY();
 
     mLocation.SetX(unit->mModel.GetLocation().GetX());
     mLocation.SetY(y);
@@ -600,7 +600,7 @@ void EEUGGather::FUN_00610bb6(EEComplexUnit *unit)
     unit->SetPhysicsAction(0);
     if (mResourceTarget->mClass->mFamily != 17 && mResourceTarget->mClass->mFamily != 18) {
         if (FUN_0060fe7e(unit)) {
-            float half = mResourceTarget->mClass->mField_194 * 0.5f;
+            KEPT half = mResourceTarget->mClass->mField_194 * 0.5f;
             float x = mResourceTarget->mTileX + half;
             float y = mResourceTarget->mTileY + half;
             unit->FUN_005f007a(NULL);
@@ -816,8 +816,8 @@ void EEUGGather::FUN_0061135d(EEComplexUnit *storage)
 
 bool EEUGGather::FUN_0061137e(EEComplexUnit *unit)
 {
-    float distance = mStorageTarget->mComplexUnit->FUN_00406d5e(unit);
-    float radius = mStorageTarget->mClass->mInnerCollisionSphere;
+    KEPT distance = mStorageTarget->mComplexUnit->FUN_00406d5e(unit);
+    KEPT radius = mStorageTarget->mClass->mInnerCollisionSphere;
     if (distance <= radius * radius * 1.4142135f)
         return true;
     return false;
@@ -831,8 +831,8 @@ bool EEUGGather::FUN_006113bd(const GE3DPoint &location, EEComplexUnit *unit)
     if (mStorageTarget != NULL) {
         point.SetX(location.GetX());
         point.SetY(location.GetY());
-        float distance = mStorageTarget->mComplexUnit->FUN_005ffec0(point);
-        float radius = mStorageTarget->mClass->mInnerCollisionSphere * 1.4142135f;
+        KEPT distance = mStorageTarget->mComplexUnit->FUN_005ffec0(point);
+        KEPT radius = mStorageTarget->mClass->mInnerCollisionSphere * 1.4142135f;
         if (distance <= radius * radius)
             result = true;
         else

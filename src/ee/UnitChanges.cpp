@@ -109,7 +109,7 @@ void FUN_0062f0e8(EEPlayer *player, EEUnitClass *from, S32 technology)
 EEUnit *FUN_0062f192(EEComplexUnit *unit, U32 player, EEUnitClass *unitClass)
 {
     EEComplexUnit *other = FUN_0062f2e5(unit, player, unitClass)->mComplexUnit;
-    const float &share = (float)unit->mHitPoints / unit->mUpgrade->mHitPoints;
+    const float &share = (KEPT)unit->mHitPoints / unit->mUpgrade->mHitPoints;
 
     other->FUN_00616f30(AT_LEAST_ONE(URound(other->mUpgrade->mHitPoints * share)));
     EEComplexUnit *old = unit->mComplexUnit;
@@ -216,7 +216,7 @@ void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage)
         S32 count = storage->mUnknown284;
         U32 first = GARRISON(count, granary->mField_338);
         U32 second = LESSER((U32)(count - first), (U32)(other->mField_338 - first));
-        float more = other->GetField_360() * second + granary->GetField_360() * first;
+        KEPT more = other->GetField_360() * second + granary->GetField_360() * first;
         if (more > 0.0f) {
             U32 effect;
             amount = URound((more + 1.0f) * amount);
@@ -262,7 +262,7 @@ void FUN_00638b72(EEComplexUnit *to, EEComplexUnit *from, bool isOthers)
     EEPlayer *player = to->GetPlayer();
     GETransformation nowhere;
 
-    float outside = DAT_0082c730;
+    KEPT outside = DAT_0082c730;
     nowhere.SetPosition(outside, outside, 0.0f);
     if (from != NULL && from->FUN_0042e347() > 0) {
         U32 count;
@@ -309,7 +309,7 @@ bool FUN_00630e07(EEComplexUnit *unit, EEUnit *target)
     S32 index = target->mClass->mIndex;
     U32 set = unit->mUpgrade->mField_350;
 
-    if (set > 0 && ((EEComplexUnit *)target)->FUN_005edc82() && (float)hitPoints / most <= unit->mClass->GetField_3a0()
+    if (set > 0 && ((EEComplexUnit *)target)->FUN_005edc82() && (KEPT)hitPoints / most <= unit->mClass->GetField_3a0()
         && target != unit && !((EEPlayer *)target->mPlayer)->IsEnemy(unit->GetPlayer())
         && DAT_00917570.FUN_004a7618(index, set))
         return true;
@@ -320,9 +320,9 @@ bool FUN_00630e07(EEComplexUnit *unit, EEUnit *target)
 EEComplexUnit *FUN_00638670(EEUnit *unit, U32 number, bool isCounted)
 {
     EEPlayer *player = (EEPlayer *)EEWorld::DAT_00918300.mPlayers[number];
-    float hitPoints = (float)unit->mHitPoints;
+    float hitPoints = (KEPT)unit->mHitPoints;
     EEUnitClass *oldClass = unit->mClass;
-    float most = (float)unit->mUpgrade->mHitPoints;
+    float most = (KEPT)unit->mUpgrade->mHitPoints;
     float health = hitPoints / most;
     EEComplexUnit *old = NULL;
 

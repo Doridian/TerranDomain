@@ -105,17 +105,17 @@ const float kMostLineOfSight = 32.0f;
 const float kChangeTime = 750.0f;                   // ms
 const float kMostShown = 1.0f;
 const float kLeastShown = 0.6f;
-const float DAT_009424ac = 1.0f / kChangeTime;
-const float DAT_009424a8 = kMostShown - kLeastShown;
+const KEPT DAT_009424ac = 1.0f / kChangeTime;
+const KEPT DAT_009424a8 = kMostShown - kLeastShown;
 #define RADIANS_PER_DEGREE 0.017453292f
 const S32 kNoAnimal = 1000;
 #define kPi 3.1415927f
 #define kTwoPi 6.2831855f
 #define kAimed 0.043633234f                         // 2.5 degrees: near enough to shoot
 const float kHeightUnit = 0.40824828f;              // the heights in db\\dbworld.dat are in these
-const float DAT_009424a4 = kHeightUnit * 0.5f;
-const float DAT_009424a0 = kHeightUnit * 4.0f;
-const float kAboveGround = 0.01f;                   // a building stands so much higher
+const KEPT DAT_009424a4 = kHeightUnit * 0.5f;
+const KEPT DAT_009424a0 = kHeightUnit * 4.0f;
+const KEPT kAboveGround = 0.01f;                   // a building stands so much higher
 
 // By their names in the language the game is in.
 struct UnitClassLess {
@@ -659,7 +659,7 @@ void EEUnitClass::FUN_0061d72c(EEComplexUnit *unit, float x, float y, float heig
     }
     location.SetX(x);
     location.SetY(y);
-    float ground = tile->GetHeight();
+    KEPT ground = tile->GetHeight();
     if (ground >= 0.0f)
         location.SetZ(ground + height);
     else
@@ -678,7 +678,7 @@ void EEUnitClass::FUN_0061d80b(GETerrainMesh &terrain, U32 x, U32 y, float &z)
         return;
 
     if (IsGranary()) {
-        float sum = 0.0f;
+        KEPT sum = 0.0f;
         U32 count = 0;
 
         for (i = x; i <= x + mField_194; i++) {
@@ -691,7 +691,7 @@ void EEUnitClass::FUN_0061d80b(GETerrainMesh &terrain, U32 x, U32 y, float &z)
     } else if (Slot54() && mField_194 > 1 && mIndex != 42 && mIndex != 366) {
         for (i = x; i <= x + mField_194; i++) {
             for (j = y; j <= y + mField_194; j++) {
-                float height = terrain.GetZ(i, j);
+                KEPT height = terrain.GetZ(i, j);
                 if (height < lowest && height >= 0.0f)
                     lowest = height;
             }
@@ -813,7 +813,7 @@ void EEUnitClass::FUN_0061de61(EEComplexUnit *unit, EEUnit *target)
         return;
 
     S32 hitPoints = target->mHitPoints;
-    float share;
+    KEPT share;
     if (attack > 0.0f)
         share = GetDamageFactor(unitClass->mField_bc, unitClass->mAmmoType, target->GetClass(),
                                 unit->GetPlayer()->GetPlayerNumber(), target->GetPlayer()->GetPlayerNumber());
@@ -957,7 +957,7 @@ bool EEUnitClass::FUN_0061e45d(U32 flag)
     return result;
 }
 
-float EEUnitClass::FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target)
+KEPT EEUnitClass::FUN_0061e500(EEComplexUnit *unit, EEComplexUnit *target)
 {
     S32 classType = mClassType;
     S32 targetType = target->mClass->mClassType;
@@ -1445,7 +1445,7 @@ void EEUnitClass::FUN_0061f68f()
         if (projectile->mModel.Intersects(&unit->mModel, way, hasWay, detail, 1.0f, 1.0f, 1.0f))              \
             hit = unit;                                                                                       \
     } else {                                                                                                  \
-        float height = (float)unit->mHitPoints / unit->mUpgrade->GetHitPoints();                              \
+        float height = (KEPT)unit->mHitPoints / unit->mUpgrade->GetHitPoints();                              \
         if (height != 0.0f) {                                                                                 \
             if (height < 0.1f)                                                                                \
                 height = 0.1f;                                                                                \
@@ -1477,7 +1477,7 @@ EEComplexUnit *EEUnitClass::FUN_0061f6a4(EEComplexUnit *projectile)
     if (goal != NULL && goal->mTargetUnit != NULL) {
         EEComplexUnit *target = goal->mTargetUnit->mComplexUnit;
         if (target != NULL && target->mModel.GetModel() != NULL) {
-            float distance = projectile->mModel.GetLocation().DistanceSquaredTo(target->mModel.GetLocation());
+            KEPT distance = projectile->mModel.GetLocation().DistanceSquaredTo(target->mModel.GetLocation());
             if (distance <= (projectile->mUpgrade->GetField_e8() + target->mUpgrade->GetField_e8())
                     * (projectile->mUpgrade->GetField_e8() + target->mUpgrade->GetField_e8())) {
                 detail = target->mUpgrade->mField_e8 >= 1.5f ? 2 : 1;
@@ -1549,7 +1549,7 @@ bool EEUnitClass::FUN_0061fc51(EEComplexUnit *unit, EEUnit *target, bool isAnywh
 }
 
 // a cosine, which rounding can take out of its range (our name)
-inline float ToCosine(float cosine)
+inline KEPT ToCosine(float cosine)
 {
     if (cosine > 1.0f)
         return 1.0f;
@@ -1582,7 +1582,7 @@ bool EEUnitClass::FUN_0061fcaf(EEComplexUnit *unit, const GE3DPoint &target, boo
     transformation.Apply(turned, facing);
     facing.SetZ(0.0f);
     facing.Normalize();
-    float angle = UMAbs(UMArcCos(ToCosine(facing.DotProduct(way))));
+    KEPT angle = UMAbs(UMArcCos(ToCosine(facing.DotProduct(way))));
     if (!mField_b8) {
         if (isAnywhere) {
             if (angle <= mField_b4 * 0.5f)
@@ -1632,7 +1632,7 @@ bool EEUnitClass::FUN_0061fee0(EEComplexUnit *unit, const GE3DPoint &target, boo
         unit->mModel.GetLocation().Apply(mounted, facing);
         facing.SetZ(0.0f);
         facing.Normalize();
-        float angle = UMAbs(UMArcCos(ToCosine(facing.DotProduct(way))));
+        KEPT angle = UMAbs(UMArcCos(ToCosine(facing.DotProduct(way))));
         if (isAnywhere)
             result = angle <= mField_b4 * 0.5f;
         else
@@ -1830,13 +1830,13 @@ void EEUnitClass::FUN_00620a1c(EEUnit *unit, std::vector<U2DPoint<S32> > *tiles,
     FUN_00630de5(isPastWalls, unit->mTileX, unit->mTileY, mField_194, *tiles, isAdding);
 }
 
-bool EEUnitClass::FUN_00620a68(EEComplexUnit *unit, float distance, EEComplexUnit *&found)
+bool EEUnitClass::FUN_00620a68(EEComplexUnit *unit, PASSED distance, EEComplexUnit *&found)
 {
     std::vector<EEComplexUnit *> units;
     bool result = false;
     GE3DPoint location;
 
-    distance = distance == 0.0f ? unit->mUpgrade->mLineOfSight : distance;
+    distance = distance == 0.0f ? unit->mUpgrade->mLineOfSight : (KEPT)distance;
     unit->FUN_00616b0c(location);
     found = NULL;
     if ((U32)FUN_00635f39(location, distance, units) > 0) {
@@ -2438,7 +2438,7 @@ void EEUnitClass::FUN_00622050(EEComplexUnit *unit)
 
     if (unit->mHitPoints > 0) {
         for (U32 i = 0; i < count; i++) {
-            float angle = unit->mUnknown204[i];
+            KEPT angle = unit->mUnknown204[i];
             if (angle > 0.0f) {
                 angle -= step;
                 if (angle < 0.0f)
@@ -2470,8 +2470,8 @@ void EEUnitClass::FUN_006220e8(EEComplexUnit *unit)
         S32 y;
 
         unit->mModel.GetLocation().GetPosition(location);
-        float wayX = to.GetX() - location.GetX();
-        float wayY = to.GetY() - location.GetY();
+        KEPT wayX = to.GetX() - location.GetX();
+        KEPT wayY = to.GetY() - location.GetY();
         float yaw = UMArcTan2(-wayX, wayY);
         transformation.SetPosition(to);
         transformation.SetOrientationYPR(yaw, 0.0f, 0.0f);
@@ -2618,7 +2618,7 @@ void EEUnitClass::FUN_006225e7(EEComplexUnit *unit)
         goal->FUN_0060aaf0(to);
         tile.SetXY(UMFloor(to.GetX()), UMFloor(to.GetY()));
         if (unit->mClass->mField_3b0 && unit->mVelocity > 0.0f && attack != NULL && attack->mKind == kGoalAttackUnit) {
-            float reach = unit->mClass->mInnerCollisionSphere * 2.0f + 5.0f;
+            KEPT reach = unit->mClass->mInnerCollisionSphere * 2.0f + 5.0f;
             bool isFirst = false;
             if (to.GetX() > 0.1f && reach * reach > from.DistanceToSquared(to)) {
                 isFirst = (U32)attack->mUnknown3c < 1;
@@ -3332,7 +3332,7 @@ S32 EEUnitClass::FUN_0062462b(EEComplexUnit *unit)
             frameTime = graphic->mField_84[animation];
         else {
             // the faster it moves, the faster the animation
-            float speed = unit->mVelocity / mSpeed;
+            KEPT speed = unit->mVelocity / mSpeed;
             if (speed < 0.5f)
                 speed = 0.5f;
             float turn = unit->mAngularVelocity.GetYaw();
@@ -3402,7 +3402,7 @@ S32 EEUnitClass::FUN_0062462b(EEComplexUnit *unit)
             }
         }
         if (frameTime != 0)
-            share = (float)left / (float)frameTime;
+            share = (KEPT)left / (KEPT)frameTime;
 
         // the frame it goes over into
         U32 next;
@@ -3478,7 +3478,7 @@ void EEUnitClass::FUN_00624d47(EEComplexUnit *unit)
         S32 time = unit->mUnknown2b4;
         float velocity = unit->mVelocity;
         // the faster, the more often
-        float share = unit->FUN_00626391() * velocity;
+        KEPT share = unit->FUN_00626391() * velocity;
         U32 span = mField_25c->mField_88 - mField_25c->mField_84;
         if (time < (U32)mField_25c->mField_88 - span * share)
             unit->SetUnknown2b4(time + gPhysicsThread->mTickMilliseconds);
@@ -3735,7 +3735,7 @@ void EEUnitClass::FUN_00625842(EEComplexUnit *unit)
 {
     if (unit->mUnknown339) {
         FUN_006240d8(unit);
-        float shown = unit->mUnknown218;
+        KEPT shown = unit->mUnknown218;
         if (!unit->IsHidden()) {
             if (shown < kMostShown)
                 shown += gPhysicsThread->GetTickTime() * DAT_009424a8 * DAT_009424ac;
@@ -3836,7 +3836,7 @@ void EEUnitClass::FUN_00625b47(EEComplexUnit *unit)
 
 const float kNear = 0.01f;
 
-float EEUnitClass::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
+KEPT EEUnitClass::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
 {
     return point.GetZ();
 }

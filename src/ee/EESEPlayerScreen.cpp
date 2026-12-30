@@ -143,7 +143,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x762c, text);
     location.SetXY(145.0f, 25.0f);
-    mResourcesLabel = new UITextLabel(text, font, kPlayersResourcesLabel, GERectangle(location, 290, (float)font->GetHeight()), form,
+    mResourcesLabel = new UITextLabel(text, font, kPlayersResourcesLabel, GERectangle(location, 290, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mResourcesLabel->SetAlignment(1);
     mResourcesLabel->SetBgOpacity(0.4f);
@@ -155,7 +155,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5020, text);
     location.SetXY(5.0f, 25.0f);
-    mCountLabel = new UITextLabel(text, font, kPlayersCountLabel, GERectangle(location, 125, (float)font->GetHeight()), form,
+    mCountLabel = new UITextLabel(text, font, kPlayersCountLabel, GERectangle(location, 125, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mCountLabel->SetAlignment(1);
     mCountLabel->SetBgOpacity(0.4f);
@@ -169,7 +169,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
         gResource->GetString(0x75a4 + i, text);
         location.SetXY(i * 55.0f + 145.0f, 50.0f);
         mResourceLabels[i] = new UITextLabel(text, font, kPlayersResourceLabelFirst + i,
-            GERectangle(location, 55, (float)font->GetHeight()), form, kLabelSingleLine, index, 0);
+            GERectangle(location, 55, (KEPT)font->GetHeight()), form, kLabelSingleLine, index, 0);
         mResourceLabels[i]->SetAlignment(1);
         mResourceLabels[i]->SetBgOpacity(0.4f);
         label = mResourceLabels[i]->GetGEText();
@@ -181,7 +181,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5023, text);
     location.SetXY(440.0f, 50.0f);
-    mStartEpochLabel = new UITextLabel(text, font, kPlayersStartEpochLabel, GERectangle(location, 175, (float)font->GetHeight()), form,
+    mStartEpochLabel = new UITextLabel(text, font, kPlayersStartEpochLabel, GERectangle(location, 175, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mStartEpochLabel->SetAlignment(1);
     mStartEpochLabel->SetBgOpacity(0.4f);
@@ -193,7 +193,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5044, text);
     location.SetXY(620.0f, 50.0f);
-    mEndEpochLabel = new UITextLabel(text, font, kPlayersEndEpochLabel, GERectangle(location, 175, (float)font->GetHeight()), form,
+    mEndEpochLabel = new UITextLabel(text, font, kPlayersEndEpochLabel, GERectangle(location, 175, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mEndEpochLabel->SetAlignment(1);
     mEndEpochLabel->SetBgOpacity(0.4f);
@@ -205,7 +205,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x76f7, text);
     location.SetXY(505.0f, 25.0f);
-    mComputerOnlyLabels[0] = new UITextLabel(text, font, kPlayersComputerOnlyLabel, GERectangle(location, 48, (float)font->GetHeight()), form,
+    mComputerOnlyLabels[0] = new UITextLabel(text, font, kPlayersComputerOnlyLabel, GERectangle(location, 48, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerOnlyLabels[0]->SetAlignment(1);
     mComputerOnlyLabels[0]->SetBgOpacity(0.4f);
@@ -217,7 +217,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x76f8, text);
     location.SetXY(505.0f, 50.0f);
-    mComputerOnlyLabels[1] = new UITextLabel(text, font, kPlayersComputerOnlyLabel2, GERectangle(location, 48, (float)font->GetHeight()), form,
+    mComputerOnlyLabels[1] = new UITextLabel(text, font, kPlayersComputerOnlyLabel2, GERectangle(location, 48, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerOnlyLabels[1]->SetAlignment(1);
     mComputerOnlyLabels[1]->SetBgOpacity(0.4f);
@@ -229,7 +229,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x76f9, text);
     location.SetXY(560.0f, 25.0f);
-    mSharingLabels[0] = new UITextLabel(text, font, kPlayersSharingLabel, GERectangle(location, 48, (float)font->GetHeight()), form,
+    mSharingLabels[0] = new UITextLabel(text, font, kPlayersSharingLabel, GERectangle(location, 48, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mSharingLabels[0]->SetAlignment(1);
     mSharingLabels[0]->SetBgOpacity(0.4f);
@@ -241,7 +241,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x76fa, text);
     location.SetXY(560.0f, 50.0f);
-    mSharingLabels[1] = new UITextLabel(text, font, kPlayersSharingLabel2, GERectangle(location, 48, (float)font->GetHeight()), form,
+    mSharingLabels[1] = new UITextLabel(text, font, kPlayersSharingLabel2, GERectangle(location, 48, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mSharingLabels[1]->SetAlignment(1);
     mSharingLabels[1]->SetBgOpacity(0.4f);
@@ -253,7 +253,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x502c, text);
     location.SetXY(325.0f, 50.0f);
-    mCivilizationLabel = new UITextLabel(text, font, kPlayersCivilizationLabel, GERectangle(location, 175, (float)font->GetHeight()), form,
+    mCivilizationLabel = new UITextLabel(text, font, kPlayersCivilizationLabel, GERectangle(location, 175, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mCivilizationLabel->SetAlignment(1);
     mCivilizationLabel->SetBgOpacity(0.4f);
@@ -265,7 +265,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x502b, text);
     location.SetXY(145.0f, 50.0f);
-    mPlayerLabel = new UITextLabel(text, font, kPlayersPlayerLabel, GERectangle(location, 175, (float)font->GetHeight()), form,
+    mPlayerLabel = new UITextLabel(text, font, kPlayersPlayerLabel, GERectangle(location, 175, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mPlayerLabel->SetAlignment(1);
     mPlayerLabel->SetBgOpacity(0.4f);
@@ -277,7 +277,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x504c, text);
     location.SetXY(158.0f, 50.0f);
-    mComputerLabels[0] = new UITextLabel(text, font, kPlayersComputerLabelFirst, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[0] = new UITextLabel(text, font, kPlayersComputerLabelFirst, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[0]->SetAlignment(1);
     mComputerLabels[0]->SetBgOpacity(0.4f);
@@ -289,7 +289,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x504d, text);
     location.SetXY(208.0f, 25.0f);
-    mComputerLabels[1] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 1, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[1] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 1, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[1]->SetAlignment(1);
     mComputerLabels[1]->SetBgOpacity(0.4f);
@@ -301,7 +301,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x504e, text);
     location.SetXY(258.0f, 50.0f);
-    mComputerLabels[2] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 2, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[2] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 2, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[2]->SetAlignment(1);
     mComputerLabels[2]->SetBgOpacity(0.4f);
@@ -313,7 +313,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x504f, text);
     location.SetXY(308.0f, 25.0f);
-    mComputerLabels[3] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 3, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[3] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 3, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[3]->SetAlignment(1);
     mComputerLabels[3]->SetBgOpacity(0.4f);
@@ -325,7 +325,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5050, text);
     location.SetXY(358.0f, 50.0f);
-    mComputerLabels[4] = new UITextLabel(text, gFontArial10, kPlayersComputerLabelFirst + 4, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[4] = new UITextLabel(text, gFontArial10, kPlayersComputerLabelFirst + 4, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[4]->SetAlignment(1);
     mComputerLabels[4]->SetBgOpacity(0.4f);
@@ -337,7 +337,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5051, text);
     location.SetXY(408.0f, 25.0f);
-    mComputerLabels[5] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 5, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[5] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 5, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[5]->SetAlignment(1);
     mComputerLabels[5]->SetBgOpacity(0.4f);
@@ -349,7 +349,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5052, text);
     location.SetXY(458.0f, 50.0f);
-    mComputerLabels[6] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 6, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[6] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 6, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[6]->SetAlignment(1);
     mComputerLabels[6]->SetBgOpacity(0.4f);
@@ -361,7 +361,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5053, text);
     location.SetXY(508.0f, 25.0f);
-    mComputerLabels[7] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 7, GERectangle(location, 75, (float)font->GetHeight()), form,
+    mComputerLabels[7] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 7, GERectangle(location, 75, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[7]->SetAlignment(1);
     mComputerLabels[7]->SetBgOpacity(0.4f);
@@ -373,7 +373,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5054, text);
     location.SetXY(570.0f, 50.0f);
-    mComputerLabels[8] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 8, GERectangle(location, 175, (float)font->GetHeight()), form,
+    mComputerLabels[8] = new UITextLabel(text, font, kPlayersComputerLabelFirst + 8, GERectangle(location, 175, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mComputerLabels[8]->SetAlignment(1);
     mComputerLabels[8]->SetBgOpacity(0.4f);
@@ -385,7 +385,7 @@ void EESEPlayerScreen::FUN_00563eb8(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5025, text);
     location.SetXY(5.0f, 74.0f);
-    mAllPlayersLabel = new UITextLabel(text, font, kPlayersWorldLabel, GERectangle(location, 100, (float)font->GetHeight()), form,
+    mAllPlayersLabel = new UITextLabel(text, font, kPlayersWorldLabel, GERectangle(location, 100, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mAllPlayersLabel->SetAlignment(1);
     mAllPlayersLabel->SetBgOpacity(0.4f);
@@ -474,7 +474,7 @@ void EESEPlayerScreen::FUN_0056575b(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x502b, text);
     location.SetXY(5.0f, 50.0f);
-    mTechnologiesPlayerLabel = new UITextLabel(text, font, kPlayersPlayerToEditLabel, GERectangle(location, 140, (float)font->GetHeight()), form,
+    mTechnologiesPlayerLabel = new UITextLabel(text, font, kPlayersPlayerToEditLabel, GERectangle(location, 140, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mTechnologiesPlayerLabel->SetAlignment(0);
     mTechnologiesPlayerLabel->SetBgOpacity(0.4f);
@@ -487,7 +487,7 @@ void EESEPlayerScreen::FUN_0056575b(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5032, text);
     location.SetXY(5.0f, 200.0f);
-    mUnitTypesLabel = new UITextLabel(text, font, kPlayersUnitTypesLabel, GERectangle(location, 140, (float)font->GetHeight()), form,
+    mUnitTypesLabel = new UITextLabel(text, font, kPlayersUnitTypesLabel, GERectangle(location, 140, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mUnitTypesLabel->SetAlignment(0);
     mUnitTypesLabel->SetBgOpacity(0.4f);
@@ -499,7 +499,7 @@ void EESEPlayerScreen::FUN_0056575b(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5030, text);
     location.SetXY(245.0f, 50.0f);
-    mAvailableLabel = new UITextLabel(text, font, kPlayersAvailableLabel, GERectangle(location, 250, (float)font->GetHeight()), form,
+    mAvailableLabel = new UITextLabel(text, font, kPlayersAvailableLabel, GERectangle(location, 250, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mAvailableLabel->SetAlignment(1);
     mAvailableLabel->SetBgOpacity(0.4f);
@@ -511,7 +511,7 @@ void EESEPlayerScreen::FUN_0056575b(U32 &index, UIForm *form, GEFont *font)
 
     gResource->GetString(0x5031, text);
     location.SetXY(545.0f, 50.0f);
-    mUnavailableLabel = new UITextLabel(text, font, kPlayersUnavailableLabel, GERectangle(location, 250, (float)font->GetHeight()), form,
+    mUnavailableLabel = new UITextLabel(text, font, kPlayersUnavailableLabel, GERectangle(location, 250, (KEPT)font->GetHeight()), form,
         kLabelSingleLine, index, 0);
     mUnavailableLabel->SetAlignment(1);
     mUnavailableLabel->SetBgOpacity(0.4f);

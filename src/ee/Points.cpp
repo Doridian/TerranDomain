@@ -12,11 +12,11 @@ bool Class_00409914::FUN_00409931(const Class_00409914 &other) const
     return x == other.x && y == other.y;
 }
 
-float Class_00409914::FUN_0041210d(const Class_00409914 &other) const
+KEPT Class_00409914::FUN_0041210d(const Class_00409914 &other) const
 {
     S32 dy = y - other.y;
     S32 dx = x - other.x;
-    return (float)(dx * dx) + (float)(dy * dy);
+    return (KEPT)(dx * dx) + (KEPT)(dy * dy);
 }
 
 bool Class_00409914::FUN_00417aa4(const Class_00409914 &other) const

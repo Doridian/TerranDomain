@@ -114,7 +114,7 @@ inline bool HasRoom(EEPlayer *player, S32 limit) { return player->FUN_00555e93(t
 inline S32 ShareOf(float share, S32 count) { return (S32)URoundUp(share * count); }
 
 // (our name) a random number between two percentages
-inline float RandomPercent(S32 least, S32 most)
+inline KEPT RandomPercent(S32 least, S32 most)
 {
     return gPhysicsThread->FUN_005531a8(least * 0.01f, most * 0.01f);
 }
@@ -933,7 +933,7 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
                     U32 enemySize = (*enemyTowns.rbegin())->mUnknown78;
                     U32 ownSize = (*player->mTowns.rbegin())->mUnknown78;
 
-                    if ((float)enemySize > (float)ownSize * 1.5f)
+                    if ((KEPT)enemySize > (KEPT)ownSize * 1.5f)
                         share += gPhysicsThread->FUN_005531a8(0.2f, 0.4f);
                 }
                 (*enemyTowns.rbegin())->FUN_0041135b((*player->mTowns.rbegin()));
@@ -954,7 +954,7 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
                 share = 0.95f;
             }
             if (group->mEnemyFile->GetPower() != 0) {
-                float enemyAir = group->mEnemyFile->GetAirPart();
+                KEPT enemyAir = group->mEnemyFile->GetAirPart();
 
                 if (enemyAir > 0.0f && share > 0.0f) {
                     share = mPlayer->GetNavalUnitWeight() * (enemyAir - share) + share;
@@ -977,14 +977,14 @@ void EECPUnitSelector::FUN_00495033(EECPUnitSelectionGroup *group)
                     enemyShare = group->mEnemyFile->GetNavalPart();
                 if (group->mEnemyFile->mNavalPower > 0) {
                     if (group->mOwnFile->mNavalPower != 0)
-                        ratio = (float)group->mOwnFile->mNavalPower / group->mEnemyFile->mNavalPower;
+                        ratio = (KEPT)group->mOwnFile->mNavalPower / group->mEnemyFile->mNavalPower;
                     else
                         ratio = 1.0f - enemyShare;
                 } else {
                     ratio = group->mOwnFile->mShipCount + 2.0f;
                 }
 
-                float water = 1.0f - (float)landTiles / tiles;
+                float water = 1.0f - (KEPT)landTiles / tiles;
 
                 if (water > 0.01f) {
                     share = gPhysicsThread->FUN_005531a8(0.85f, 1.15f) * water;
@@ -1048,7 +1048,7 @@ void EECPUnitSelector::FUN_00495569(EECPUnitSelectionGroup *group)
 
     S32 killed = mPlayer->FUN_00430d40(&scoring, false);
     S32 room = mPlayer->mCombatManager->FUN_0047049e() + killed;
-    float factor;
+    KEPT factor;
 
     if (group->mStrategy->mKind == kStrategyDefense || group->mStrategy->mKind == kStrategyDeathmatchDefense)
         factor = RandomPercent(mPlayer->mDefenseGroupSizeMin, mPlayer->mDefenseGroupSizeMax);
@@ -1069,7 +1069,7 @@ void EECPUnitSelector::FUN_00495569(EECPUnitSelectionGroup *group)
             && (group->mStrategy->mKind == kStrategyAttack || group->mStrategy->mKind == kStrategyDeathmatchAttack)
             && gPhysicsThread->GetTime() <= mPlayer->mUnknowneec)
         {
-            float more = mPlayer->mUnknownbe0;
+            KEPT more = mPlayer->mUnknownbe0;
 
             size = (S32)URoundUp(more * size);
         }

@@ -238,7 +238,7 @@ bool EEAEManager::FUN_00663bc8(S32 kind, float x, float y, U32 player, bool isAg
 
 bool EEAEManager::FUN_00663c7b(S32 kind, S32 x, S32 y, U32 player, bool isAgainst)
 {
-    return FUN_00663bc8(kind, (float)x, (float)y, player, isAgainst, NULL);
+    return FUN_00663bc8(kind, (KEPT)x, (KEPT)y, player, isAgainst, NULL);
 }
 
 bool EEAEManager::FUN_00663ca0(S32 kind, S32 x, S32 y, U32 player)
@@ -314,7 +314,7 @@ void EEAEManager::FUN_00663e1c(float milliseconds)
     FUN_00630913(&functor);
 }
 
-float EEAreaEffect::FUN_0066409a() const
+KEPT EEAreaEffect::FUN_0066409a() const
 {
     return mUnit != NULL ? mUnit->GetUpgrade()->GetUnknown84() : 1.0f;
 }

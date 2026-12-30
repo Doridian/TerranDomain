@@ -46,7 +46,7 @@ S32 EEE3DDamageSmoke::Slot4c()
     ModelPoints_00570597 *points = mUnit->FUN_006178fb()->FUN_004d291f(unit->GetAnimation(), 0);
     float scale = unit->mModel.GetScale();
     U32 frame = unit->mModel.GetFrame();
-    float health = (float)mUnit->GetHitPoints() / mUnit->GetUpgrade()->GetHitPoints();
+    KEPT health = (KEPT)mUnit->GetHitPoints() / mUnit->GetUpgrade()->GetHitPoints();
 
     mSinceLast += gPhysicsThread->GetTickTime();
     if (unit->GetState() == kStateDead || health >= mEffect->GetField_b0()) {

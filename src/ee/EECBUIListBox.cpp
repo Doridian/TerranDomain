@@ -239,7 +239,7 @@ S32 EECBUIListBox::DrawText()
     for (U32 i = 0; i < mListDrawCount && result == keseOK; i++) {
         line = GetCopyLineArray()[i];
 
-        float top = mCopiedTextRectangle.GetTop() + i * lineHeight;
+        KEPT top = mCopiedTextRectangle.GetTop() + i * lineHeight;
 
         rectangle.SetTop(top);
         rectangle.SetBottom(top + lineHeight);

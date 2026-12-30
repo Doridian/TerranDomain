@@ -176,7 +176,7 @@ S32 EESEUITerrainTypeLB::DrawText()
     rectangle.SetRight(rectangle.GetRight() + 1.0f);
     rectangle.SetLeft(rectangle.GetLeft() + kPictureSize);
     for (; i < mListDrawCount; i++) {
-        float top = mCopiedTextRectangle.GetTop() + (S32)(lineHeight * i);
+        KEPT top = mCopiedTextRectangle.GetTop() + (S32)(lineHeight * i);
         rectangle.SetTop(top);
         rectangle.SetBottom(top + lineHeight);
         mCopiedText->SetLocation(rectangle.GetTopLeft());

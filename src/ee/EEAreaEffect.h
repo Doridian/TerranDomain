@@ -46,7 +46,7 @@ public:
     virtual void FUN_00664d93(bool used);                   // references its media
     virtual void FUN_00664dc6();                            // lets go of them
 
-    float GetReach() const { return mRadius; }
+    KEPT GetReach() const { return mRadius; }
     S32 GetField_88() const { return mField_88; }
 
     bool FUN_00664a89(S32 player, S32 other);               // whether it is for the other player's units
@@ -102,7 +102,7 @@ public:
     virtual void FUN_006648ef(FILE *file);                  // all of it, for the out of sync dump
     virtual S32 FUN_0066494e();                             // its share of a checksum
     virtual U32 FUN_006635e6() { return 0; }                // how strong it is, to keep the stronger of two
-    virtual float FUN_0066497b();                           // how far it reaches
+    virtual KEPT FUN_0066497b();                           // how far it reaches
     virtual bool Slot20() { return false; }                 // whether it stops enemies (00664af7)
     virtual void FUN_0066498f(EEComplexUnit *unit);         // mUnit
     virtual void FUN_006649a0(bool used);                   // references its template's media
@@ -117,7 +117,7 @@ public:
     virtual void Slot48(EEComplexUnit *unit, float milliseconds) {}     // and for who is in it
 
     // how much larger than its template says it is
-    float FUN_0066409a() const;
+    KEPT FUN_0066409a() const;
 
     GE2DPoint mLocation;                // 8
     EEAreaEffectTemplate *mTemplate;    // 10

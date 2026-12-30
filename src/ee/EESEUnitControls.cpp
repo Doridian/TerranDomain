@@ -283,7 +283,7 @@ S32 EEUIFSEBRotation::MouseRButtonDown()
     return UIButton::MouseLButtonDown();
 }
 
-float EEUIFSEBRotation::FUN_0058a3a7() const
+KEPT EEUIFSEBRotation::FUN_0058a3a7() const
 {
     float angle = 0.0f;
 

@@ -196,7 +196,7 @@ void EECPIntelligencePlayerFile::FUN_0047cbcc(EEComputerPlayer *computer, bool i
 
                 if (wonders != NULL && wonders->FUN_0052c3f9(time) != NULL) {
                     // ee's mistake: this is what is left of the time, not what has gone by (docs/BUGS.md)
-                    S32 percent = (S32)((float)time / DAT_00917bb0.GetField_10(kWonderSeconds) * 100.0f);
+                    S32 percent = (S32)((KEPT)time / DAT_00917bb0.GetField_10(kWonderSeconds) * 100.0f);
 
                     if (percent > mUnknown80)
                         mUnknown80 = percent;
@@ -211,8 +211,8 @@ void EECPIntelligencePlayerFile::FUN_0047cbcc(EEComputerPlayer *computer, bool i
         resources.erase(end, resources.end());
         for (i = resources.size() - 1; i >= 0; i--)
             mGatherers[resources.begin()[i]->mResource]++;
-        float soldier = computer->mUnknownc64;
-        float citizen = computer->mUnknownc60;
+        KEPT soldier = computer->mUnknownc64;
+        KEPT citizen = computer->mUnknownc60;
 
         mStrength = (mLandCount + mAircraftCount + mShipCount) * soldier + mCitizenCount * citizen;
         mNextUpdate = gPhysicsThread->mTime + kFilePause;
@@ -246,7 +246,7 @@ void EECPIntelligencePlayerFile::FUN_0047d06b()
         mGatherers[i] = 0;
 }
 
-float EECPIntelligencePlayerFile::FUN_0047d0d9(float value) { return value * 2.5f; }
+KEPT EECPIntelligencePlayerFile::FUN_0047d0d9(float value) { return value * 2.5f; }
 
 S32 EECPIntelligencePlayerFile::FUN_0047d0e6(S32 family) const
 {

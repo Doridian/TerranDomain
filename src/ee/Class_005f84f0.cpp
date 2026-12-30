@@ -72,7 +72,7 @@ void FUN_005f86f4(float x, float y, float newX, float newY, float radius, EEPlay
 
     radius = radius > kMostSight ? kMostSight : radius;
     S32 last = URound(radius);
-    float distance = (float)last * (float)last;
+    float distance = (KEPT)last * (KEPT)last;
 
     for (S32 i = last - 1; i <= last; i++) {
         if (i >= 0) {
@@ -88,8 +88,8 @@ void FUN_005f86f4(float x, float y, float newX, float newY, float radius, EEPlay
                 RTSTile *tile = map->GetTile(tileX, tileY);
 
                 if (tile != NULL) {
-                    float dx = pointX - x;
-                    float dy = pointY - y;
+                    KEPT dx = pointX - x;
+                    KEPT dy = pointY - y;
 
                     if (dx * dx + dy * dy > distance) {
                         player->FUN_00559153(tile, tileX, tileY);
@@ -108,7 +108,7 @@ void FUN_005f88cf()
 {
     for (S32 x = -32; x <= 32; x++) {
         for (S32 y = -32; y <= 32; y++) {
-            float distance = sqrt((float)(x * x + y * y));
+            float distance = sqrt((KEPT)(x * x + y * y));
             S32 circle = UMFloor(distance);
 
             if (distance != circle)
@@ -116,8 +116,8 @@ void FUN_005f88cf()
             if (circle <= 32) {
                 Offset_005f84f0 point;
 
-                point.mX = (float)x;
-                point.mY = (float)y;
+                point.mX = (KEPT)x;
+                point.mY = (KEPT)y;
                 Class_005f84f0::DAT_00941490[circle].push_back(point);
             }
         }
@@ -164,7 +164,7 @@ void FUN_005f8afc(float x, float y, float newX, float newY, float radius, EEPlay
 
     radius = radius > kMostSight ? kMostSight : radius;
     S32 last = URound(radius);
-    float distance = (float)last * (float)last;
+    float distance = (KEPT)last * (KEPT)last;
 
     for (S32 i = last - 1; i <= last; i++) {
         if (i >= 0) {
@@ -180,8 +180,8 @@ void FUN_005f8afc(float x, float y, float newX, float newY, float radius, EEPlay
                 RTSTile *tile = map->GetTile(tileX, tileY);
 
                 if (tile != NULL) {
-                    float dx = pointX - newX;
-                    float dy = pointY - newY;
+                    KEPT dx = pointX - newX;
+                    KEPT dy = pointY - newY;
 
                     if (dx * dx + dy * dy > distance) {
                         player->FUN_00555ef7(tile);
@@ -199,7 +199,7 @@ void FUN_005f8afc(float x, float y, float newX, float newY, float radius, EEPlay
 void FUN_005f8cc4(float x, float y, float newX, float newY, float radius, EEPlayer *player)
 {
     float dx = x - newX;
-    float dy = y - newY;
+    KEPT dy = y - newY;
 
     if (dx >= -1.0f && dx <= 1.0f && dy >= -1.0f && dy <= 1.0f) {
         FUN_005f86f4(x, y, newX, newY, radius, player);

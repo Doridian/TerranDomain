@@ -150,7 +150,7 @@ public:
     void FUN_00662058(U32 slot, U32 percent);                   // kInterfaceXferProgress
     void FUN_00662073();                                        // kInterfaceUnknown438
     void FUN_00662088(U32 number);                              // a saved group changed
-    void FUN_006620a1(float share);                             // so much of it is loaded
+    void FUN_006620a1(PASSED share);                             // so much of it is loaded
     void FUN_0066214c(S32 string);                              // kInterfaceLoadText
     void FUN_00662165();                                        // show the selected units anew
 

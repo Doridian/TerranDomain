@@ -248,7 +248,7 @@ void RTSMap::FUN_00517f1d(S32 x, S32 y)
         for (S32 tileX = x - 1; tileX <= x; tileX++) {
             if (mTerrainMesh.GetIsValidTile(tileX, tileY)) {
                 RTSTile *tile = GetTile(tileX, tileY);
-                float height = LOWER(mTerrainMesh.GetZ(tileX, tileY), mTerrainMesh.GetZ(tileX + 1, tileY));
+                KEPT height = LOWER(mTerrainMesh.GetZ(tileX, tileY), mTerrainMesh.GetZ(tileX + 1, tileY));
                 height = LOWER(height, mTerrainMesh.GetZ(tileX, tileY + 1));
                 height = LOWER(height, mTerrainMesh.GetZ(tileX + 1, tileY + 1));
                 tile->mHeight = height;
@@ -271,9 +271,9 @@ S32 RTSMap::FUN_00518090(U32 x, U32 y, U32 fromX, U32 fromY, float slope)
         if (slope != 0.0f) {
             S32 dx = x - fromX;
             S32 dy = y - fromY;
-            slope = (float)sqrt((float)(dy * dy) + (float)(dx * dx)) * slope;
-            float z = mTerrainMesh.GetZ(x, y);
-            float from = mTerrainMesh.GetZ(fromX, fromY);
+            slope = (KEPT)sqrt((KEPT)(dy * dy) + (KEPT)(dx * dx)) * slope;
+            KEPT z = mTerrainMesh.GetZ(x, y);
+            KEPT from = mTerrainMesh.GetZ(fromX, fromY);
             if (z < from) {
                 float limit = from - slope;
                 if (z < limit) {
@@ -377,7 +377,7 @@ RTSTile *RTSMap::FUN_005185ca(const GE3DPoint &point, S32 &x, S32 &y)
 bool RTSMap::FUN_00518610(U32 x, U32 y)
 {
     if (GetTile(x, y) != NULL) {
-        float lowest = mTerrainMesh.GetZ(x, y);
+        KEPT lowest = mTerrainMesh.GetZ(x, y);
         float highest = lowest;
         float z = mTerrainMesh.GetZ(x + 1, y);
         if (z < lowest)
@@ -402,7 +402,7 @@ bool RTSMap::FUN_00518610(U32 x, U32 y)
 
 bool RTSMap::FUN_0051871b(U32 x, U32 y, U32 distance)
 {
-    U32 across = UMFloorUnsigned((float)sqrt((double)(distance * distance) + (double)(distance * distance)) + 0.5f);
+    U32 across = UMFloorUnsigned((KEPT)sqrt((double)(distance * distance) + (double)(distance * distance)) + 0.5f);
     bool result = false;
     if (GetTile(x - across, y) != NULL && GetTile(x + across, y) != NULL
         && GetTile(x, y - across) != NULL && GetTile(x, y + across) != NULL)

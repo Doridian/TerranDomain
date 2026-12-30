@@ -28,7 +28,7 @@ EEE2DSmokePlume::EEE2DSmokePlume(const GE3DPoint &location, EEGraphicEffect *eff
     : EEEffect2D(NULL, effect, DAT_008d2668, kind, false)
 {
     float lowest = mEffect->GetField_ac() - mEffect->GetField_b0();
-    float highest = mEffect->GetField_ac() + mEffect->GetField_b0();
+    KEPT highest = mEffect->GetField_ac() + mEffect->GetField_b0();
 
     mPoint = location;
     mAge = 0.0f;
@@ -79,7 +79,7 @@ S32 EEE2DSmokePlume::Slot30()
 
 S32 EEE2DSmokePlume::Slot18()
 {
-    float alphaReference = mEffect->GetAlphaReference();
+    KEPT alphaReference = mEffect->GetAlphaReference();
 
     FUN_004f931c(mDrawnPoint, GEColor(1.0f, 1.0f, 1.0f), mRoll,
                  mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge,
@@ -127,8 +127,8 @@ S32 EEE2DSmokePlume::Slot4c()
 {
     S32 result = keseOK;
     GEVector wind = EEWorld::DAT_00918300.mWind;
-    float tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
-    float push = tick * 0.25f;
+    KEPT tick = gPhysicsThread->GetUnknown8c() * 1000.0f;
+    KEPT push = tick * 0.25f;
 
     mAge += tick / (U32)mEffect->mField_8c;
     if (mAge <= 1.0f) {

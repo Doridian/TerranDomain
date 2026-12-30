@@ -57,7 +57,7 @@ public:
     virtual void FUN_005480a2(EEComplexUnit *unit, float pitch, float newPitch, float &velocity, float &result);
     virtual void FUN_005484d9(EEComplexUnit *unit, const GE3DPoint &from, const GE3DPoint &to, float &left,
                               float &velocity, float &yaw, bool isSideways);
-    virtual float FUN_0054858e(EEComplexUnit *unit, float distance, float angle);
+    virtual KEPT FUN_0054858e(EEComplexUnit *unit, float distance, float angle);
     virtual S32 FUN_00548645(EEComplexUnit *unit, float distance, float angle);
     virtual S32 FUN_0054f7c7(EEComplexUnit *unit, float velocity, float angle);
     virtual S32 Slot2c(EEComplexUnit *unit, float velocity, float angle);

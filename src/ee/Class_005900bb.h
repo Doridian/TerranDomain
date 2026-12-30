@@ -22,7 +22,7 @@ public:
     ~Class_005900bb();
 
     // moves it to there, in tiles. Between four of them it covers an even number each way
-    void FUN_0059051e(float x, float y, bool isBetween);
+    void FUN_0059051e(PASSED x, PASSED y, bool isBetween);
 
     void SetIsShown(bool isShown) { mIsShown = isShown; }      // (our name)
 

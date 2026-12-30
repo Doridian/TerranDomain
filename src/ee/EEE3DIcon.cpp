@@ -235,7 +235,7 @@ S32 EEE3DIcon::Slot4c()
     float time = mTime;
     U32 frame = mFrame;
     EEGraphicEffect *effect = mEffect;
-    float speed = effect->GetField_c4();
+    KEPT speed = effect->GetField_c4();
     U32 duration = effect->mField_8c;
 
     mAge += gPhysicsThread->GetTickTime();

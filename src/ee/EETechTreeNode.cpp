@@ -110,7 +110,7 @@ S32 EETechTreeNode::Load(FSFileSpec &file, EETechTree *tree)
     mData->mField_f4 = row.field_f4;
     for (i = 0; i < mData->mObjects.size(); i++) {
         S32 *costs = new S32[kCostCount];
-        float factor;
+        KEPT factor;
         switch (i) {
         case 1:
             factor = row.field_e4;
@@ -169,7 +169,7 @@ S32 EETechTreeNode::FUN_005be8b4(S32 cost, U32 object, float factor)
             && DAT_00917570.FUN_0040dd73(EEGameVariant::Get(EEWorld::DAT_00918300.mOptions.mGameVariant)->GetField_dc())->FUN_0052bfa4(GetMadeObject()))
             factor *= EEWorld::DAT_00918300.FUN_005be772()->GetField_d8();
         if (upgrade != NULL) {
-            float times = upgrade->mUnknown90;
+            KEPT times = upgrade->mUnknown90;
             amount = (S32)(times * amount * factor + 0.0001f);
         }
     } else {

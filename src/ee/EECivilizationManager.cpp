@@ -328,7 +328,7 @@ void EECivilizationManager::FUN_00669b64(EEUnitClassUpgrade *upgrade, U32 kind, 
         S32 attack = upgrade->mUnitClass->mAttack;
 
         if (attack != 0) {
-            float more = attack * amount;
+            KEPT more = attack * amount;
 
             if (more < 1.0f)
                 more = 1.0f;
@@ -351,7 +351,7 @@ void EECivilizationManager::FUN_00669b64(EEUnitClassUpgrade *upgrade, U32 kind, 
         FUN_0066a00d(upgrade, 5, amount);
         break;
     case kBonusRange: {
-        float more = upgrade->mUnitClass->GetRange() * amount;
+        KEPT more = upgrade->mUnitClass->GetRange() * amount;
 
         if (more < 1.0f)
             more = 1.0f;
@@ -416,7 +416,7 @@ void EECivilizationManager::FUN_00669b64(EEUnitClassUpgrade *upgrade, U32 kind, 
         break;
     }
     case kBonusUnknown84: {
-        float more = upgrade->mUnitClass->GetUnknown428() * amount;
+        KEPT more = upgrade->mUnitClass->GetUnknown428() * amount;
 
         if (more < 1.0f)
             more = 1.0f;
@@ -458,7 +458,7 @@ bool EECBProcessUpgrade::operator()(U32 unitClass)
 {
     if (EEUnitClass::DAT_009418a0[unitClass] != NULL) {
         EEUnitClassUpgrade *upgrade = mPlayer->GetUpgrade(unitClass);
-        float amount;
+        KEPT amount;
 
         if (mKind == kBonusHitPoints)
             amount = (EEWorld::DAT_00918300.FUN_005be772()->FUN_0040f834(unitClass) + 1.0f) * mAmount;

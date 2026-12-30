@@ -67,7 +67,7 @@ void EEUGHealUnit::FUN_0060aaa1(UWideString &text)
         S32 full = mHealee->mUpgrade->mHitPoints;
         // the class's name goes for the unit's, and what should be the first number for a share
         sprintf(line, "Target Unit: %s at (%d,%d)\nTarget Health: %d/%d (%.2f%%)\n", (const char *)mHealee->mClass->mName,
-                mHealee->mTileX, mHealee->mTileY, hitPoints, full, (float)hitPoints / full);
+                mHealee->mTileX, mHealee->mTileY, hitPoints, full, (KEPT)hitPoints / full);
         text += line;
     }
 }
@@ -81,7 +81,7 @@ bool EEUGHealUnit::FUN_00612c2f(EEComplexUnit *unit, EEComplexUnit *healee)
 {
     GE3DPoint healeeAt(0.0f, 0.0f, 0.0f);
     GE3DPoint at(0.0f, 0.0f, 0.0f);
-    float range = unit->mClass->GetField_39c() * unit->mClass->GetField_39c();
+    KEPT range = unit->mClass->GetField_39c() * unit->mClass->GetField_39c();
 
     unit->FUN_00616b0c(at);
     healee->FUN_00616b0c(healeeAt);

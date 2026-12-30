@@ -67,10 +67,10 @@ S32 EEAreaEffect::FUN_0066494e()
     return sum;
 }
 
-float EEAreaEffect::FUN_0066497b()
+KEPT EEAreaEffect::FUN_0066497b()
 {
-    float scale = FUN_0066409a();
-    float reach;
+    KEPT scale = FUN_0066409a();
+    KEPT reach;
     reach = mTemplate->GetReach();
     reach *= scale;
     return reach;
@@ -178,7 +178,7 @@ bool EEAreaEffectTemplate::FUN_00664be9(const GE2DPoint &point, const GE2DPoint 
 
     if (mShape == 1) {
         float x = fabs(point.GetX() - at.GetX());
-        float y = fabs(point.GetY() - at.GetY());
+        KEPT y = fabs(point.GetY() - at.GetY());
         if (x <= reach && y <= reach)
             result = true;
     } else if (mShape == 2) {

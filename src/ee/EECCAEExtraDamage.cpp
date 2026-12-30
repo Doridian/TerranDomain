@@ -100,7 +100,7 @@ S32 EECCAEExtraDamage::Slot38(EECalamity *calamity, float milliseconds)
 
     if (mSoundObject != NULL)
         FUN_004a8874(calamity, mSoundObject, -1.0f, 15.0f, true);
-    if (calamity->GetTimeAlive() >= (float)mWait && !calamity->mBoolPlaceHolder1) {
+    if (calamity->GetTimeAlive() >= (KEPT)mWait && !calamity->mBoolPlaceHolder1) {
         calamity->mBoolPlaceHolder1 = true;
         if (mPlaceEffect != NULL) {
             U32 effect;
@@ -111,7 +111,7 @@ S32 EECCAEExtraDamage::Slot38(EECalamity *calamity, float milliseconds)
             calamity->mEffectHandle = effect;
         }
     }
-    if (calamity->GetTimeAlive() >= (float)mCatchTime && !calamity->mBoolPlaceHolder2) {
+    if (calamity->GetTimeAlive() >= (KEPT)mCatchTime && !calamity->mBoolPlaceHolder2) {
         calamity->mBoolPlaceHolder2 = true;
         FUN_004a9db7(calamity);
     }

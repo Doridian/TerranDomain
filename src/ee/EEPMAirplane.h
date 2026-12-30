@@ -22,8 +22,8 @@ public:
     virtual void FUN_0054de35(EEComplexUnit *unit);
     virtual void FUN_0054e0f1(EEComplexUnit *unit) {}
     // what's shown of its pitch, and how far it leans into a turn
-    virtual float FUN_0054b4ea(EEComplexUnit *unit, float pitch);
-    virtual float FUN_0055108f(EEComplexUnit *unit, float velocity);
+    virtual KEPT FUN_0054b4ea(EEComplexUnit *unit, float pitch);
+    virtual KEPT FUN_0055108f(EEComplexUnit *unit, float velocity);
 
 protected:
     bool FUN_0054ba1e(EEComplexUnit *unit);         // whether it has to follow its carrier

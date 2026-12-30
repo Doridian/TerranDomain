@@ -35,8 +35,8 @@ bool EESGUnitSorter::FUN_005f91bc(EEComplexUnit *const &left, EEComplexUnit *con
     EEUnitClass *rightClass = right->mClass;
     EEUnitClassUpgrade *leftUpgrade = left->mUpgrade;
     EEUnitClassUpgrade *rightUpgrade = right->mUpgrade;
-    float leftShare = (float)left->mHitPoints / leftUpgrade->mHitPoints;
-    float rightShare = (float)right->mHitPoints / rightUpgrade->mHitPoints;
+    KEPT leftShare = (KEPT)left->mHitPoints / leftUpgrade->mHitPoints;
+    KEPT rightShare = (KEPT)right->mHitPoints / rightUpgrade->mHitPoints;
     bool isLeftHurt = leftShare <= kHurt;
     bool isRightHurt = rightShare <= kHurt;
 

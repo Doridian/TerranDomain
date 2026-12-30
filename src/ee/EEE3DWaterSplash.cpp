@@ -90,12 +90,12 @@ S32 EEE3DWaterSplash::Slot18()
     EERenderObject::FUN_00504ba4();
     model->GetMaterial(0)->SetTexture(mGraphic->mTextures[0], screen);
 
-    float left = 1.0f - mDrawnAge;
+    KEPT left = 1.0f - mDrawnAge;
 
     mDrawnAge = 1.0f - left * left;
     transformation.Scale(1.0f, 1.0f, height);
 
-    float size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge;
+    KEPT size = mEffect->GetField_78() + (mEffect->GetField_7c() - mEffect->GetField_78()) * mDrawnAge;
 
     if (size != 0.0f)
         model->SetGraphicsScale(size);

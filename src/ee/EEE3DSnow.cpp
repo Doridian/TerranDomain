@@ -60,7 +60,7 @@ S32 EEE3DSnow::FUN_004efdce()
 {
     GE3DPoint location;
     const U2DPoint<S32> &tile = mTiles[FUN_004f8c62(0, mTiles.size() - 1)];
-    float offset = FUN_004f8c48(0.0f, 1.0f);
+    KEPT offset = FUN_004f8c48(0.0f, 1.0f);
     float x = tile.GetX() + offset;
 
     offset = FUN_004f8c48(0.0f, 1.0f);
@@ -71,9 +71,9 @@ S32 EEE3DSnow::FUN_004efdce()
     location.SetZ(mHeight);
 
     RTSTile *mapTile = EEWorld::DAT_00918300.GetMap()->GetTile(tile.GetX(), tile.GetY());
-    float ground = mapTile->GetIsFlat() ? 0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
+    KEPT ground = mapTile->GetIsFlat() ? 0.0f : EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(tile.GetX(), tile.GetY());
 
-    float turn = offset * kUMTwoPi;
+    KEPT turn = offset * kUMTwoPi;
 
     mFlakes.push_back(EEE3DSnowFlake(location, ground, turn));
     return keseOK;
@@ -184,7 +184,7 @@ S32 EEE3DSnow::Slot18()
         transformation.SetX((*i).mLocation.GetX());
         transformation.SetY((*i).mLocation.GetY());
         transformation.SetZ((*i).mLocation.GetZ());
-        float yaw = EEWorld::DAT_00918300.mUnknownc4;
+        KEPT yaw = EEWorld::DAT_00918300.mUnknownc4;
 
         transformation.SetOrientationYPR(yaw, 0.0f, (*i).mTurn);
 
@@ -277,8 +277,8 @@ S32 EEE3DSnow::FUN_004f082e()
     S32 result = keseOK;
     S32 later = 0;
     U32 count = 0;
-    float beginning = DAT_0082bd68;
-    float age = mAge;
+    KEPT beginning = DAT_0082bd68;
+    KEPT age = mAge;
 
     if (age < beginning)
         beginning = mAge;
@@ -306,7 +306,7 @@ S32 EEE3DSnow::FUN_004f082e()
         (*flake).mLocation.SetZ((*flake).mLocation.GetZ() + seconds * mSpeed);
         (*flake).mTurn += 0.043633234f;
         (*flake).FUN_004f0a46();
-        float ground = (*flake).mGround;
+        KEPT ground = (*flake).mGround;
 
         if ((*flake).mLocation.GetZ() < ground) {
             flake = mFlakes.erase(flake);
@@ -331,18 +331,18 @@ S32 EEE3DSnow::Slot30()
         sumY += (*i).GetY();
     }
 
-    float x = (float)sumX / mTiles.size();
-    float y = (float)sumY / mTiles.size();
-    float z = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(UMFloor(x), UMFloor(y));
+    float x = (KEPT)sumX / mTiles.size();
+    float y = (KEPT)sumY / mTiles.size();
+    KEPT z = EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(UMFloor(x), UMFloor(y));
 
     transformation.SetPosition(x, y, z);
     SetTransformation(transformation);
     for (i = mTiles.begin(); i != mTiles.end(); ++i) {
-        float distance = (float)fabs((*i).GetX() - x);
+        KEPT distance = (KEPT)fabs((*i).GetX() - x);
 
         if (distance > radius)
             radius = distance;
-        distance = (float)fabs((*i).GetY() - y);
+        distance = (KEPT)fabs((*i).GetY() - y);
         if (distance > radius)
             radius = distance;
     }

@@ -39,7 +39,7 @@ bool EEFireFunctor::FUN_004a75f6(S32 classType, U32 unitClass)
 
 void EEFireFunctor::Slot24(float milliseconds, EECalamity *calamity)
 {
-    calamity->mDiscreteUpdateTime = (float)mInterval;
+    calamity->mDiscreteUpdateTime = (KEPT)mInterval;
     calamity->mTimeElapsedSinceLastUpdate += milliseconds;
     mSteps = calamity->FUN_004a8017();
 }
@@ -63,7 +63,7 @@ void EEFireFunctor::Slot28(EEComplexUnit *unit, EECalamity *calamity)
 {
     EEComplexUnit *source = calamity->mOriginatingUnit;
     EEComplexUnit *complexUnit = unit->mComplexUnit;
-    float part = mFirstDamage * 0.01f;
+    KEPT part = mFirstDamage * 0.01f;
     S32 damage = URound(part * unit->mUpgrade->mHitPoints);
 
     if (complexUnit != NULL)
@@ -106,7 +106,7 @@ void EELeprosyFunctor::Slot28(EEComplexUnit *unit, EECalamity *calamity)
 
 void EELeprosyFunctor::Slot24(float milliseconds, EECalamity *calamity)
 {
-    calamity->mDiscreteUpdateTime = (float)mInterval;
+    calamity->mDiscreteUpdateTime = (KEPT)mInterval;
     calamity->mTimeElapsedSinceLastUpdate += milliseconds;
     mSteps = calamity->FUN_004a8017();
 }
@@ -150,7 +150,7 @@ bool EEPlagueFunctor::FUN_004a75f6(S32 classType, U32 unitClass)
 
 void EEPlagueFunctor::Slot24(float milliseconds, EECalamity *calamity)
 {
-    calamity->mDiscreteUpdateTime = (float)mInterval;
+    calamity->mDiscreteUpdateTime = (KEPT)mInterval;
     calamity->mTimeElapsedSinceLastUpdate += milliseconds;
     mSteps = calamity->FUN_004a8017();
 }

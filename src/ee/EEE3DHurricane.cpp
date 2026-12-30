@@ -217,7 +217,7 @@ S32 EEE3DHurricane::Slot4c()
         if (!(mScale > 0.1f)) {
             result = kEffectIsOver;
         } else {
-            float scale = mScale - tickTime * 0.0005f;
+            KEPT scale = mScale - tickTime * 0.0005f;
 
             mScale = 0.1f > scale ? 0.1f : scale;
         }

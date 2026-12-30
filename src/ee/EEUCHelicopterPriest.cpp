@@ -20,7 +20,7 @@
 const float kHighest = 12.0f;
 
 // How high it flies on its way to a place: over all that's between
-float EEUCHelicopterPriest::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
+KEPT EEUCHelicopterPriest::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
 {
     std::vector<U2DPoint<S32> > tiles;
     float height = point.GetZ();
@@ -37,7 +37,7 @@ float EEUCHelicopterPriest::FUN_00605655(EEComplexUnit *unit, GE3DPoint &point)
         U32 y = i->GetY();
         if (map->GetTile(x, y) != NULL) {
             GETerrainMesh &mesh = map->GetTerrainMesh();
-            float ground;
+            KEPT ground;
             ground = mesh.GetZ(x, y) + lowest;
             if (ground > height)
                 height = ground;

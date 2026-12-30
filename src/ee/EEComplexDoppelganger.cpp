@@ -72,7 +72,7 @@ void EEComplexDoppelganger::FUN_005f3b60(EEUnit *unit, EEPlayer *player, RTSTile
         mUnknown6c = false;
         mLocation.MakeIdentity();
         mLocation.MakeIdentity();
-        float half = unit->GetClass()->mField_194 * 0.5f;
+        KEPT half = unit->GetClass()->mField_194 * 0.5f;
         middle.SetX(unit->mTileX + half);
         middle.SetY(unit->mTileY + half);
         middle.SetZ(EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(middle.GetX(), middle.GetY()));
@@ -244,7 +244,7 @@ void EEComplexDoppelganger::FUN_00406a9a(GETransformation &location)
     location = mLocation;
 }
 
-float EEComplexDoppelganger::FUN_00406aab()
+KEPT EEComplexDoppelganger::FUN_00406aab()
 {
     return mScale;
 }

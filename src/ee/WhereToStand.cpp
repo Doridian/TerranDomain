@@ -320,8 +320,8 @@ bool FUN_0063234d(EEComplexUnit *unit, EEUnit *target, GE3DPoint &location)
                 result = false;
             } else if (that->mHitPoints > 0 && (that->mClass->mField_37c || that->mClass->mField_208)) {
                 that->FUN_00616b0c(other);
-                float apart = places[i].DistanceToSquared(other.Get2DPoint());
-                float sizes = (that->mClass->mInnerCollisionSphere + size) * 0.5f;
+                KEPT apart = places[i].DistanceToSquared(other.Get2DPoint());
+                KEPT sizes = (that->mClass->mInnerCollisionSphere + size) * 0.5f;
 
                 result = SQUARE(sizes) <= kApart * size + apart;
             }
@@ -482,8 +482,8 @@ bool FUN_0062bfca(EEComplexUnit *unit, EEUnitClass *unitClass, S32 x, S32 y, S32
                 float that = other->mClass->mInnerCollisionSphere;
                 if (other->mClass->mUnknown619)
                     that = 1.0f;
-                float apart = location->Get2DPoint().DistanceToSquared(middle.Get2DPoint());
-                float sizes = (that + own) * 0.5f;
+                KEPT apart = location->Get2DPoint().DistanceToSquared(middle.Get2DPoint());
+                KEPT sizes = (that + own) * 0.5f;
 
                 result = SQUARE(sizes) <= kApart * own + apart;
             } else {

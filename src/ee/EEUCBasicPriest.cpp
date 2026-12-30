@@ -298,7 +298,7 @@ void EEUCBasicPriest::FUN_00606844(EEComplexUnit *unit)
 
 void EEComplexUnit::FUN_00600822()
 {
-    float left = mUnknown22c;
+    KEPT left = mUnknown22c;
 
     if (left > 0.0f) {
         left -= gPhysicsThread->mTickTime * 0.001f;

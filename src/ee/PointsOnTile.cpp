@@ -15,7 +15,7 @@
 void FUN_0062a886(float diameter, S32 size, S32 x, S32 y, bool isMiddle, float &firstX, float &firstY, float &stepX,
                   float &stepY, S32 &count)
 {
-    float half = diameter * 0.5f;
+    KEPT half = diameter * 0.5f;
 
     switch (x) {
     case -3:

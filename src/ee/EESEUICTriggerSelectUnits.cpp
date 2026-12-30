@@ -31,7 +31,7 @@ S32 EESEUICTriggerSelectUnits::MouseLButtonDoublePressed()
                                  unit->mUnitID);
         unit->FUN_004fcad3();
     }
-    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
     SetDisplayMode(kDisplayHidden);
     ReleaseCapturedMouse();
     mIsRectangle = false;
@@ -54,12 +54,12 @@ S32 EESEUICTriggerSelectUnits::MouseLButtonUp()
         rectangle.SetBottom(corner->GetY());
         rectangle.SetRight(corner->GetX());
         if (rectangle.GetLeft() > rectangle.GetRight()) {
-            float left = rectangle.GetLeft();
+            KEPT left = rectangle.GetLeft();
             rectangle.SetLeft(rectangle.GetRight());
             rectangle.SetRight(left);
         }
         if (rectangle.GetTop() > rectangle.GetBottom()) {
-            float top = rectangle.GetTop();
+            KEPT top = rectangle.GetTop();
             rectangle.SetTop(rectangle.GetBottom());
             rectangle.SetBottom(top);
         }
@@ -73,7 +73,7 @@ S32 EESEUICTriggerSelectUnits::MouseLButtonUp()
         else
             mClick->FUN_00403c1e(EEAMouseClick::kAdds);
     }
-    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
     SetDisplayMode(kDisplayHidden);
     ReleaseCapturedMouse();
     mIsRectangle = false;

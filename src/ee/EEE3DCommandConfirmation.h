@@ -42,7 +42,7 @@ public:
     static const float DAT_00827588;                // how much larger it is than its unit
 
 private:
-    float GetUnitSize() const { return mUnit->mClass->GetField_1f4() * DAT_00827588; }     // (our name)
+    KEPT GetUnitSize() const { return mUnit->mClass->GetField_1f4() * DAT_00827588; }     // (our name)
     // what the unit is to do, by queue (our name)
     EEGoalQueueContainer &GetQueue() { return mUnit->mComplexUnit->mGoalQueues[mQueue]; }
 

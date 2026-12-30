@@ -42,7 +42,7 @@ public:
 
     U32 GetUniqueID() const { return mID; }                         // (our name)
     void FUN_004112a0(EEInfluenceTable *table);                     // the regions of the map it's in
-    float FUN_0041135b(EEAIArea *other);                            // the square of the distance of the two hulls
+    KEPT FUN_0041135b(EEAIArea *other);                            // the square of the distance of the two hulls
     void FUN_004115eb(std::vector<U2DPoint<S32> > &tiles);          // the tiles its hull's edge goes through
     // whether a tile is in it
     bool FUN_0040dd2e(const U2DPoint<S32> &tile);

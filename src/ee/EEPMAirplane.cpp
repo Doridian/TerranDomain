@@ -66,7 +66,7 @@ void EEPMAirplane::FUN_0054d7ae(EEComplexUnit *unit)
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
         } else if (position.GetZ() >= 0.0f) {
-            float part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
+            KEPT part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
             model.SetScale((part + 0.5f) * unit->mUpgrade->GetField_e8());
         } else {
             model.SetScale(unit->mUpgrade->GetField_e8() * 0.5f);
@@ -146,7 +146,7 @@ void EEPMAirplane::FUN_0054da82(EEComplexUnit *unit)
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
         } else if (position.GetZ() >= 0.0f) {
-            float part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
+            KEPT part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
             model.SetScale((part + 0.5f) * unit->mUpgrade->GetField_e8());
         } else {
             model.SetScale(unit->mUpgrade->GetField_e8() * 0.5f);
@@ -250,7 +250,7 @@ void EEPMAirplane::FUN_0054b25a(EEComplexUnit *unit)
 
 S32 EEPMAirplane::FUN_00548645(EEComplexUnit *unit, float distance, float angle)
 {
-    float carrierVelocity;
+    KEPT carrierVelocity;
     if (unit->mUnknown1d4 != NULL)
         carrierVelocity = unit->mUnknown1d4->GetVelocity();
     else
@@ -270,10 +270,10 @@ S32 EEPMAirplane::FUN_00548645(EEComplexUnit *unit, float distance, float angle)
     return kPhysicsFaster;
 }
 
-float EEPMAirplane::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
+KEPT EEPMAirplane::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
 {
     if (pitch < 0.0f && (unit->GetState() == kStateDescend || unit->GetState() == kStateContinueToDescend)) {
-        float up = -pitch;
+        KEPT up = -pitch;
         if (up > kMostPitch)
             up = kMostPitch;
         return up;
@@ -309,7 +309,7 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
         } else if (position.GetZ() >= 0.0f) {
-            float part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
+            KEPT part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
             model.SetScale((part + 0.5f) * unit->mUpgrade->GetField_e8());
         } else {
             model.SetScale(unit->mUpgrade->GetField_e8() * 0.5f);
@@ -328,7 +328,7 @@ void EEPMAirplane::FUN_0054ddff(EEComplexUnit *unit)
         pitch += pitchVelocity * time;
         if (pitch < kSteepest)
             pitch = -1.2566371f;
-        float rollAcceleration = angularAcceleration * 4.0f;
+        KEPT rollAcceleration = angularAcceleration * 4.0f;
         most *= 4.0f;
         if (yawVelocity < 0.0f) {
             rollVelocity -= rollAcceleration * time;
@@ -468,7 +468,7 @@ void EEPMAirplane::FUN_0054de35(EEComplexUnit *unit)
         if (position.GetZ() >= unitClass->GetField_1d4()) {
             model.SetScale(unit->mUpgrade->GetField_e8());
         } else if (position.GetZ() >= 0.0f) {
-            float part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
+            KEPT part = position.GetZ() / unitClass->GetField_1d4() * 0.5f;
             model.SetScale((part + 0.5f) * unit->mUpgrade->GetField_e8());
         } else {
             model.SetScale(unit->mUpgrade->GetField_e8() * 0.5f);
@@ -518,9 +518,9 @@ void EEPMAirplane::FUN_0054de35(EEComplexUnit *unit)
 }
 
 // the same code as EEPMSeaAnimal's, which the linker folds
-float EEPMAirplane::FUN_0055108f(EEComplexUnit *unit, float velocity)
+KEPT EEPMAirplane::FUN_0055108f(EEComplexUnit *unit, float velocity)
 {
-    float part = velocity / unit->mUpgrade->GetMaxAngularVelocity();
+    KEPT part = velocity / unit->mUpgrade->GetMaxAngularVelocity();
 
     if (velocity < 0.0f) {
         part += 1.0f - 0.9f;

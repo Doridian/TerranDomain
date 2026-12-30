@@ -89,7 +89,7 @@ S32 EEUIMiniMap::CopyData()
     float yScale = DAT_009197a4->GetHeight() * kPerScreenHeight;
     bool showsEvent = DAT_009428a8->mUnknown12185;
     bool wasShown;
-    float size;
+    KEPT size;
 
     DAT_009428a8->FUN_0051416f();
     topLeft.SetX(mOrigin.GetX() + DAT_009428a8->mTopLeft.GetX() * xScale - left);
@@ -351,7 +351,7 @@ void EEUIMiniMap::FUN_0065ec44(EEMiniMap *miniMap)
 
     if (miniMap != NULL) {
         GETransformation toTerrain(false);
-        float size = map->mPlayableHeight > map->mPlayableWidth ? (float)map->mPlayableWidth : (float)map->mPlayableHeight;
+        KEPT size = map->mPlayableHeight > map->mPlayableWidth ? (KEPT)map->mPlayableWidth : (KEPT)map->mPlayableHeight;
 
         if (size < kMiniMapWorldSize)
             size /= kMiniMapWorldSize;

@@ -21,8 +21,8 @@ public:
     static EEAnimal *FUN_004a00a2(S32 index) { return DAT_008cfa38[index]; }     // by its own index
     static EEAnimal *FUN_004cfad2(S32 object);      // by the unit class's index in dbobjects
 
-    float GetField_c0() const { return mField_c0; }
-    float GetField_c4() const { return mField_c4; }             // these are our names
+    KEPT GetField_c0() const { return mField_c0; }
+    KEPT GetField_c4() const { return mField_c4; }             // these are our names
     bool GetField_b9() const { return mField_b9; }
     S32 GetField_70() const { return mField_70; }
     S32 GetField_74() const { return mField_74; }

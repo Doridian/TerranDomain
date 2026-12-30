@@ -118,7 +118,7 @@ S32 EECCMorale::Slot38(EECalamity *calamity, float milliseconds)
 {
     S32 result = EECalamityClass::FUN_004a8815(calamity, milliseconds, -1);
 
-    if (calamity->GetTimeAlive() >= (float)mWait) {
+    if (calamity->GetTimeAlive() >= (KEPT)mWait) {
         if (mSoundObject != NULL)
             FUN_004a8874(calamity, mSoundObject, -1.0f, 15.0f, true);
         if (!calamity->mBoolPlaceHolder1) {

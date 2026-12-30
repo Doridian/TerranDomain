@@ -28,8 +28,8 @@ public:
         return result;
     }
     virtual S32 Slot0c() { return 0; }                          // the set of units that do
-    virtual float FUN_004a7428() { return 0.0f; }               // how far it spreads
-    virtual float Slot14() { return 0.0f; }                     // the probability of it, in a second
+    virtual KEPT FUN_004a7428() { return 0.0f; }               // how far it spreads
+    virtual KEPT Slot14() { return 0.0f; }                     // the probability of it, in a second
     virtual U32 Slot18() { return 0; }                          // milliseconds from one time to the next
     virtual bool Slot1c() { return false; }                     // whether it finds its units itself (Slot20)
     virtual void Slot20(std::vector<EEComplexUnit *> &units) {}

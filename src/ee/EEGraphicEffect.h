@@ -44,21 +44,21 @@ public:
 
     void FUN_004d16d8();                            // notes it if its graphic isn't there
 
-    float GetField_b0() const { return mField_b0; }
-    float GetField_7c() const { return mField_7c; }
-    float GetField_78() const { return mField_78; }
-    float GetField_80() const { return mField_80; }
-    float GetField_ac() const { return mField_ac; }
-    float GetField_b4() const { return mField_b4; }
-    float GetField_b8() const { return mField_b8; }
-    float GetField_bc() const { return mField_bc; }
-    float GetField_c0() const { return mField_c0; }
-    float GetField_c4() const { return mField_c4; }
-    float GetField_c8() const { return mField_c8; }
-    float GetField_cc() const { return mField_cc; }
-    float GetField_d0() const { return mField_d0; }
-    float GetField_d4() const { return mField_d4; }
-    float GetField_d8() const { return mField_d8; }
+    KEPT GetField_b0() const { return mField_b0; }
+    KEPT GetField_7c() const { return mField_7c; }
+    KEPT GetField_78() const { return mField_78; }
+    KEPT GetField_80() const { return mField_80; }
+    KEPT GetField_ac() const { return mField_ac; }
+    KEPT GetField_b4() const { return mField_b4; }
+    KEPT GetField_b8() const { return mField_b8; }
+    KEPT GetField_bc() const { return mField_bc; }
+    KEPT GetField_c0() const { return mField_c0; }
+    KEPT GetField_c4() const { return mField_c4; }
+    KEPT GetField_c8() const { return mField_c8; }
+    KEPT GetField_cc() const { return mField_cc; }
+    KEPT GetField_d0() const { return mField_d0; }
+    KEPT GetField_d4() const { return mField_d4; }
+    KEPT GetField_d8() const { return mField_d8; }
     EEGraphicEffect *GetField_9c() const { return mField_9c.mEffect; }
     EEGraphicEffect *GetField_a0() const { return mField_a0.mEffect; }
     U32 GetField_84() const { return mField_84; }
@@ -72,7 +72,7 @@ public:
     U32 GetField_70() const { return mField_70; }
     // of its graphic, if it has one of its own (our names)
     GETexture *GetTexture(U32 screen) const { return mGraphic != NULL ? mGraphic->mTextures[screen] : NULL; }
-    float GetAlphaReference() const { return mGraphic != NULL ? mGraphic->mField_2a0 : 0.0f; }
+    KEPT GetAlphaReference() const { return mGraphic != NULL ? mGraphic->mField_2a0 : 0.0f; }
 
     EEGraphicObject *mGraphic;                      // NULL for one of the set
     Other mField_9c;

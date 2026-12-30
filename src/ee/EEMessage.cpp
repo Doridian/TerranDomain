@@ -106,8 +106,8 @@ extern S32 DAT_00912d60;    // what the units' labels show, for tests: 9 is the 
 
 inline GE2DPoint TileToPoint(const U2DPoint<S32> &tile)
 {
-    float x = (float)tile.GetX();
-    float y = (float)tile.GetY();
+    float x = (KEPT)tile.GetX();
+    float y = (KEPT)tile.GetY();
     return GE2DPoint(x, y);
 }
 
@@ -1842,7 +1842,7 @@ void EEMDisband::Execute()
                 S32 hitPoints = unit->mHitPoints;
                 S32 most = unit->mUpgrade->GetHitPoints();
                 player->FUN_005546f5(player->GetTechTree()->FUN_004019a1(unit->mClass->GetTech()), unit->mClass->GetIndex(),
-                                     (float)hitPoints / most * 0.75f);
+                                     (KEPT)hitPoints / most * 0.75f);
                 EEGraphicEffect *effect = EEGraphicEffect::FUN_00404c83(188);
                 EEWorld::DAT_00918300.mEffects->FUN_004fae07(unit, effect, 0, 1, 0, 0);
                 unit->FUN_00616c31(false, false, false);
@@ -4067,8 +4067,8 @@ void EEMPatrol::Execute()
     if (start != NULL && first != NULL) {
         if (first->mClass->mIndex == kUnitClassdf) {
             EEPPatrolGroup *patrol = first->mUnknown1c4;
-            point.SetX((float)start->mTileX);
-            point.SetY((float)start->mTileY);
+            point.SetX((KEPT)start->mTileX);
+            point.SetY((KEPT)start->mTileY);
             patrol->FUN_00552616(point, player->mPlayerNumber);
         } else {
             EEPPatrolGroup *patrol = start->mUnknown1c4;
@@ -6365,7 +6365,7 @@ void EEMSmartFarmers::Execute()
                     unit->FUN_005f05bd(new EEUGGather(NULL, granary, true), false, 0);
                     unit->EnterState(kStateMoveToStorage);
                 } else {
-                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((float)granary->GetTileX(), (float)granary->GetTileY()), true, true, false,
+                    unit->FUN_005f05bd(new EEUGLocation(GE2DPoint((KEPT)granary->GetTileX(), (KEPT)granary->GetTileY()), true, true, false,
                                                         0.0f, false, 0), false, 0);
                     unit->EnterState(kStatePrepareToMove);
                 }
@@ -6575,7 +6575,7 @@ void EEMStopActiveGroup::Execute()
                     unit->FUN_005eae25(0);
                     U32 state = unit->GetState();
                     if (state == 1006) {
-                        unit->FUN_005f05bd(new EEUGLocation((float)unit->GetTileX(), (float)unit->GetTileY(), 0.0f, false, true, false, 0.0f, false, 0), false, 0);
+                        unit->FUN_005f05bd(new EEUGLocation((KEPT)unit->GetTileX(), (KEPT)unit->GetTileY(), 0.0f, false, true, false, 0.0f, false, 0), false, 0);
                         unit->FUN_005efcf0(8000);
                     } else {
                     switch (state) {
@@ -6602,7 +6602,7 @@ void EEMStopActiveGroup::Execute()
                     case 1022:
                         break;
                     default:
-                        unit->FUN_005f05bd(new EEUGLocation((float)unit->GetTileX(), (float)unit->GetTileY(), 0.0f, false, true, false, 0.0f, false, 0), false, 0);
+                        unit->FUN_005f05bd(new EEUGLocation((KEPT)unit->GetTileX(), (KEPT)unit->GetTileY(), 0.0f, false, true, false, 0.0f, false, 0), false, 0);
                         unit->FUN_005efcf0(8000);
                         break;
                     }
@@ -6768,7 +6768,7 @@ void EEMUnloadTransport::Execute()
                             player->AddEvent(to, 2, player, 31803, false);
                         }
                         group->FUN_004c00c2();
-                        group->FUN_005dd436(new EEUGLocation((float)GetX(), (float)GetY(), 0.0f, false, true, false, 0.0f, false, 0), false);
+                        group->FUN_005dd436(new EEUGLocation((KEPT)GetX(), (KEPT)GetY(), 0.0f, false, true, false, 0.0f, false, 0), false);
                         group->mUnknown6c = kStatePrepareToMove;
                         group->FUN_005dd463();
                         FUN_004b12a2(group, NULL, player->mPlayerNumber, kEffectMove, 0);

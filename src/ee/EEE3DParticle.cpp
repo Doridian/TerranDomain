@@ -175,7 +175,7 @@ void EEE3DParticle::FUN_004eb422()
 S32 EEE3DParticle::FUN_004eb498()
 {
     S32 result = keseOK;
-    float now = gPhysicsThread->GetUnknown94();
+    KEPT now = gPhysicsThread->GetUnknown94();
     float tick = now - mLastTime;
 
     if (tick < -0.0001f || tick > 0.0001f) {
@@ -191,7 +191,7 @@ S32 EEE3DParticle::FUN_004eb498()
             GE3DPoint location;
 
             mTransformation.GetPosition(location);
-            float seconds = tick * 0.001f;
+            KEPT seconds = tick * 0.001f;
             float friction = -mEffect->GetField_d4();
             GEVector slow;
 
@@ -202,13 +202,13 @@ S32 EEE3DParticle::FUN_004eb498()
             mVelocity.SetY(force.GetY() * seconds + mVelocity.GetY());
             mVelocity.SetZ(force.GetZ() * seconds + mVelocity.GetZ());
 
-            float moveX = mVelocity.GetX() * seconds;
-            float driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
-            float moveY = mVelocity.GetY() * seconds;
-            float driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
-            float moveZ = mVelocity.GetZ() * seconds;
-            float driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
-            float rise = mEffect->GetField_b8() * seconds;
+            KEPT moveX = mVelocity.GetX() * seconds;
+            KEPT driftX = mEffect->GetField_cc() * wind.GetX() * seconds;
+            KEPT moveY = mVelocity.GetY() * seconds;
+            KEPT driftY = mEffect->GetField_cc() * wind.GetY() * seconds;
+            KEPT moveZ = mVelocity.GetZ() * seconds;
+            KEPT driftZ = mEffect->GetField_cc() * wind.GetZ() * seconds;
+            KEPT rise = mEffect->GetField_b8() * seconds;
 
             location.SetX(driftX + moveX + location.GetX());
             location.SetY(driftY + moveY + location.GetY());
@@ -346,7 +346,7 @@ S32 EEE3DParticle::Slot18()
         EERenderObject::FUN_0050496b();
         model->SetOpacity(mEffect->GetField_ac());
 
-        float brightness = (1.0f - mAge) * mBrightness * left;
+        KEPT brightness = (1.0f - mAge) * mBrightness * left;
 
         DAT_00919794->SetAmbientColor(GEColor(brightness, brightness, brightness), screen);
     }

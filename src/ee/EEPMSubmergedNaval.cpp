@@ -129,7 +129,7 @@ void EEPMSubmergedNaval::FUN_00549a08(EEComplexUnit *unit)
 
     speed = unit->FUN_0046123f() > speed ? unit->FUN_0046123f() : speed;
     float scale = DAT_008abc84;
-    float x = unit->GetUnknown230() * scale;
+    KEPT x = unit->GetUnknown230() * scale;
     float y = unit->GetUnknown234() * scale;
     float signX;
     float signY;
@@ -203,7 +203,7 @@ void EEPMSubmergedNaval::FUN_0054ddff(EEComplexUnit *unit)
     GEVector ahead(0.0f, 1.0f, 0.0f);
     GEVector direction;
     float time = gPhysicsThread->GetUnknown8c();
-    float roll;
+    KEPT roll;
     float velocity;
     float newPitch;
 
@@ -225,7 +225,7 @@ void EEPMSubmergedNaval::FUN_0054ddff(EEComplexUnit *unit)
         roll = UMAbs(pitch) * 5.0f;
     location.SetOrientationYPR(yaw, pitch, roll);
     unit->mAngularVelocity = angularVelocity;
-    float part = UMAbs(pitch) * (1.0f / kPi);
+    KEPT part = UMAbs(pitch) * (1.0f / kPi);
     position.SetZ(position.GetZ() - part * unitClass->GetSpeed() * time);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     unit->FUN_005f043b(location, true);

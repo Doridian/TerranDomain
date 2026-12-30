@@ -139,8 +139,8 @@ bool Class_0041d812::FUN_0041d920(EEComplexUnit *unit)
     std::vector<U2DPoint<S32> > tiles;
 
     // a smaller one that isn't in the way for long makes room by itself
-    float size = unit->mClass->mInnerCollisionSphere;
-    float ownSize = mUnit->mClass->mInnerCollisionSphere;
+    KEPT size = unit->mClass->mInnerCollisionSphere;
+    KEPT ownSize = mUnit->mClass->mInnerCollisionSphere;
     if (size >= ownSize
         || unit->mUnknown320 > gPhysicsThread->mTime) {
         FUN_0063305a(unit, tiles, !mUnknown31 ? 1.0f : 2.0f);

@@ -93,12 +93,12 @@ void EEPMHelicopter::FUN_0054c45c(EEComplexUnit *unit)
 {
     GETransformation location(unit->GetLocation());
     GE3DPoint position(location.GetX(), location.GetY(), location.GetZ());
-    float angle = gPhysicsThread->GetTickTime() * kBobbing + unit->GetUnknown220();
+    KEPT angle = gPhysicsThread->GetTickTime() * kBobbing + unit->GetUnknown220();
 
     while (angle > kPi)
         angle -= kUMTwoPi;
     unit->SetUnknown220(angle);
-    float up = (UMSin(angle) + 1.0f) * 0.5f;
+    KEPT up = (UMSin(angle) + 1.0f) * 0.5f;
     position.SetZ(position.GetZ() - unit->GetClass()->GetField_358() * up);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     unit->FUN_005f043b(location, true);
@@ -177,7 +177,7 @@ void EEPMHelicopter::FUN_00549a08(EEComplexUnit *unit)
 
     speed = unit->GetVelocity() > speed ? unit->GetVelocity() : speed;
     float scale = DAT_008abc84;
-    float x = unit->GetUnknown230() * scale;
+    KEPT x = unit->GetUnknown230() * scale;
     float y = unit->GetUnknown234() * scale;
     float signX;
     float signY;
@@ -229,9 +229,9 @@ void EEPMHelicopter::FUN_00549a08(EEComplexUnit *unit)
 }
 
 // how it leans forward: the more, the faster it is
-float EEPMHelicopter::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
+KEPT EEPMHelicopter::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
 {
-    float part = unit->GetVelocity() / unit->FUN_0046123f();
+    KEPT part = unit->GetVelocity() / unit->FUN_0046123f();
 
     if (unit->GetClass()->GetField_1c8())
         part *= pitch;
@@ -240,9 +240,9 @@ float EEPMHelicopter::FUN_0054b4ea(EEComplexUnit *unit, float pitch)
     return part;
 }
 
-float EEPMHelicopter::FUN_0055108f(EEComplexUnit *unit, float velocity)
+KEPT EEPMHelicopter::FUN_0055108f(EEComplexUnit *unit, float velocity)
 {
-    float part;
+    KEPT part;
 
     if (unit->GetClass()->GetField_1c9()) {
         if (velocity < 0.0f) {
@@ -267,14 +267,14 @@ S32 EEPMHelicopter::FUN_00548645(EEComplexUnit *unit, float distance, float angl
     float acceleration = unit->FUN_0054a4ca();
     float time = gPhysicsThread->GetUnknown8c();
     float velocity = unit->GetVelocity();
-    float steps = unit->FUN_0054a521() * gPhysicsThread->GetUnknown88() * velocity;
+    KEPT steps = unit->FUN_0054a521() * gPhysicsThread->GetUnknown88() * velocity;
     S32 result;
     float left;
 
     float stop = (time * time) * ((steps + 1.0f) * steps * 0.5f) * acceleration;
     if (stop < 0.0001f)
         stop = 0.0f;
-    float turn = unit->mAngularVelocity.GetYaw() * (distance * 0.5f) * time;
+    KEPT turn = unit->mAngularVelocity.GetYaw() * (distance * 0.5f) * time;
     if (turn < 0.0f)
         turn = -turn;
     if (angle < -0.7853982f || angle > 0.7853982f) {
@@ -404,9 +404,9 @@ void EEPMHelicopter::FUN_0054d136(EEComplexUnit *unit)
 {
     GETransformation location(unit->GetLocation());
     GE3DPoint position(location.GetX(), location.GetY(), location.GetZ());
-    float angle = unit->GetUnknown220();
+    KEPT angle = unit->GetUnknown220();
 
-    float up = (UMSin(angle) + 1.0f) * 0.5f;
+    KEPT up = (UMSin(angle) + 1.0f) * 0.5f;
     position.SetZ(position.GetZ() + unit->GetClass()->GetField_358() * up);
     location.SetPosition(position.GetX(), position.GetY(), position.GetZ());
     unit->FUN_005f043b(location, true);
@@ -535,7 +535,7 @@ void EEPMHelicopter::FUN_0054e0f1(EEComplexUnit *unit)
             angularVelocity.SetPitch(pitchVelocity);
             unit->SetAngularVelocity(angularVelocity);
             float shownPitch = FUN_0054b4ea(unit, pitch);
-            float shownRoll = FUN_0055108f(unit, yawVelocity);
+            KEPT shownRoll = FUN_0055108f(unit, yawVelocity);
             unit->SetUnknown188(GEOrientation(yaw, pitch, 0.0f));
             location.SetOrientationYPR(yaw, shownPitch, shownRoll);
             unit->FUN_005f043b(location, true);

@@ -115,11 +115,11 @@ bool FUN_00637f5a(EEComplexUnit *unit, EEUnit *target, EEUnit **between, S32 *x,
             U32 frame = target->mComplexUnit->mModel.GetFrame();
             U32 animation = target->mComplexUnit->mAnimation;
             const GE3DPoint &top = target->FUN_006178fb()->mModels[animation]->GetBoundingBox(frame).GetTopRightBack();
-            float tall = top.GetZ();
+            KEPT tall = top.GetZ();
             float height = target->mUpgrade->GetField_e8() * tall;
             EEComplexUnit *other = target->mComplexUnit;
             if (!other->mUnknown340)
-                height *= (float)other->mHitPoints / (float)other->mUpgrade->mHitPoints;
+                height *= (KEPT)other->mHitPoints / (KEPT)other->mUpgrade->mHitPoints;
             height += other->mModel.GetLocation().GetZ();
             step = tiles.size() > 0 ? (height - start) / (tiles.size() + 1) : 0.0f;
         }

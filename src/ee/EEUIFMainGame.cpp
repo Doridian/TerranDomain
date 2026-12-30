@@ -176,8 +176,8 @@ Class_0064c3a1::Class_0064c3a1(EEUIFMainGame *form)
 
 void Class_0064c3a1::FUN_0064c561(const GE2DPoint &point)
 {
-    float x = point.GetX();
-    float y = point.GetY();
+    KEPT x = point.GetX();
+    KEPT y = point.GetY();
 
     if (EEWorld::DAT_00918300.GetMap()->FUN_004039ac((S32)x, (S32)y) != NULL) {
         ISEntity *shift;
@@ -289,7 +289,7 @@ EEUIFMainGame::EEUIFMainGame(UIManager *manager, const UIDbDataForms &data) : UI
     mUnknown504 = new TMPoll(200, kTimeMilliseconds, false);
     mUnknown504->Start();
     mScroll = new EEAScroll;
-    mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (float)DAT_00918ea8.mValues.mGameWindowWidth - 1.0f, (float)DAT_00918ea8.mValues.mGameWindowHeight - 1.0f));
+    mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (KEPT)DAT_00918ea8.mValues.mGameWindowWidth - 1.0f, (KEPT)DAT_00918ea8.mValues.mGameWindowHeight - 1.0f));
     mClick = new EEAMouseClick;
     mLasso = new EEALasso;
     mBuild = new EEABuild;
@@ -508,8 +508,8 @@ void EEUIFMainGame::Activate()
     UWideString unused;
 
     gMouse->mUnknowna4 = false;
-    mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth() - 1.0f,
-                                         (float)DAT_009197a4->GetHeight() - 1.0f));
+    mScroll->mRectangle.Copy(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth() - 1.0f,
+                                         (KEPT)DAT_009197a4->GetHeight() - 1.0f));
     UIForm::Activate();
     if (!EEWorld::DAT_00918300.mUnknownba2 && DAT_0091984c->GetIsGamePaused() == true && DAT_0091984c->IsServer() == true) {
         dynamic_cast<EEServer *>(DAT_0091984c)->UnpauseGame();
@@ -601,8 +601,8 @@ void EEUIFMainGame::FUN_0064df36(bool isShown)
         }
         if (GetManager()->GetCurrentForm() == this) {
             SetAllControlsDirty();
-            GetManager()->AddDirtyRectangle(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(),
-                                                        (float)DAT_009197a4->GetHeight()), this);
+            GetManager()->AddDirtyRectangle(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(),
+                                                        (KEPT)DAT_009197a4->GetHeight()), this);
         }
     } else {
         if (old != NULL)
@@ -636,7 +636,7 @@ void EEUIFMainGame::Deactivate()
     gMouse->mUnknowna4 = false;
     gMouse->mIsInShiftMode = false;
     gMouse->mPointer = kPointerUsual;
-    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()));
+    gMouse->FUN_0053a0ce(GERectangle(0.0f, 0.0f, (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()));
     mUnknown5de = true;
     FUN_0064fc01(kModeUsual);
     UIForm::Deactivate();
@@ -858,7 +858,7 @@ void EEUIFMainGame::FUN_0064e9ad(U32 group)
     mGroups[mUnknown5cc]->Slot0c();
     FUN_0064fc01(kModeUsual);
     GetManager()->AddDirtyRectangle(GERectangle(0.0f, DAT_00919470.GetViewRectangle().GetBottom(),
-                                                (float)DAT_009197a4->GetWidth(), (float)DAT_009197a4->GetHeight()), this);
+                                                (KEPT)DAT_009197a4->GetWidth(), (KEPT)DAT_009197a4->GetHeight()), this);
     SetAllControlsDirty();
 }
 
@@ -961,7 +961,7 @@ S32 EEUIFMainGame::FUN_0064ec5f(EEUnit *unit, U32 flags, U32 selected, bool isHi
 }
 
 // The pointer for an enemy: whether one of the selected units can do damage to it, and is far enough away
-static inline float GetMinRange(EEUnitClass *c) { return c->GetMinRange(); }
+static inline KEPT GetMinRange(EEUnitClass *c) { return c->GetMinRange(); }
 static S32 FUN_0064ee0f(EEUnit *unit, U32 flags, bool isHidden)
 {
     S32 pointer = kPointerUsual;
@@ -1133,7 +1133,7 @@ void EEUIFMainGame::Open()
 
     gSoundManager->SetLatency(100);
     gSoundManager->SetMasterVolume(DAT_00918ea8.mValues.mSoundVolume);
-    gMouse->SetPosition(GE2DPoint((float)(DAT_009197a4->GetWidth() / 2), (float)(DAT_009197a4->GetHeight() / 2)));
+    gMouse->SetPosition(GE2DPoint((KEPT)(DAT_009197a4->GetWidth() / 2), (KEPT)(DAT_009197a4->GetHeight() / 2)));
     UIForm::Open();
     text = "";
     for (S32 line = 0; line < 36; line++)

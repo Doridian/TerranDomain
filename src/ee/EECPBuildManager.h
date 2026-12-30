@@ -30,8 +30,8 @@ public:
 
     bool FUN_00465185(S32 x, S32 y);                // whether an antiaircraft gun of its reaches a tile
     // whether a settlement, a town centre or a capitol is nearer to a tile than a distance
-    bool FUN_0046528a(S32 x, S32 y, float distance);
-    bool FUN_00465468(S32 x, S32 y, float distance);                // the same of a gate
+    bool FUN_0046528a(S32 x, S32 y, PASSED distance);
+    bool FUN_00465468(S32 x, S32 y, PASSED distance);                // the same of a gate
     // these two with the distance squared: of a guard tower, of a wall
     bool FUN_00465508(S32 x, S32 y, float distance);
     bool FUN_004655a4(S32 x, S32 y, float distance);

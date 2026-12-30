@@ -107,7 +107,7 @@ void EEUnit::FUN_006163f3(RTSUnit *other)
     SPEND(9, GetPlayer()->mUpgrades.size());
     EEUnitClassUpgrade *upgrade = unit->GetPlayer()->mUpgrades[unit->mClass->mIndex];
     mHitPoints = URound(GetPlayer()->mUpgrades[mClass->mIndex]->GetHitPoints()
-                        * ((float)unit->mHitPoints / upgrade->GetHitPoints()));
+                        * ((KEPT)unit->mHitPoints / upgrade->GetHitPoints()));
     mResourceAmount = unit->mResourceAmount;
     FUN_006048ab(other);
 }
@@ -209,9 +209,9 @@ S32 EEUnit::FUN_00616808(U32)
     return 0;
 }
 
-float EEUnit::FUN_0061680d(EEUnit *other, S32 *x, S32 *y)
+KEPT EEUnit::FUN_0061680d(EEUnit *other, S32 *x, S32 *y)
 {
-    float best = FUN_00545a2a(other);
+    KEPT best = FUN_00545a2a(other);
     S32 size = other->mClass->mField_194;
     S32 otherX = other->mTileX;
     S32 otherY = other->mTileY;
@@ -267,7 +267,7 @@ void EEUnit::FUN_00628c45(UWideString &text)
     }
     S32 hitPoints = mHitPoints;
     S32 most = mUpgrade->GetHitPoints();
-    sprintf(line, "Health: %d / %d (%.2f%%)\n", hitPoints, most, (float)hitPoints / most);
+    sprintf(line, "Health: %d / %d (%.2f%%)\n", hitPoints, most, (KEPT)hitPoints / most);
     text += line;
 }
 
@@ -437,7 +437,7 @@ S32 EEUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
     S32 result = RTSUnit::FUN_00628e8e(major, minor, file);
     result = file.Write(mResource);
     if (result == keseOK) {
-        result = file.Write((float)mHitPoints / mUpgrade->GetHitPoints());
+        result = file.Write((KEPT)mHitPoints / mUpgrade->GetHitPoints());
         if (result == keseOK) {
             result = file.Write(mResourceAmount);
             if (result == keseOK)
@@ -584,7 +584,7 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
                 }
             }
         }
-        float tenth = mUpgrade->GetHitPoints() * 0.1f;
+        KEPT tenth = mUpgrade->GetHitPoints() * 0.1f;
         if (hitPoints > tenth && hitPoints - effective <= tenth)
             mClass->FUN_006058a0(this);
         hitPoints -= effective;
@@ -625,7 +625,7 @@ void EEUnit::FUN_006172bc(EEUnit *attacker, S32 damage, U32 player, S32 kind)
         if (hitPoints > 0) {
             EEGraphicEffect *effect = mClass->mField_250;
             if (effect != NULL && (mLink == NULL || mComplexUnit->mUnknown340)) {
-                float per = 1.0f / mUpgrade->GetHitPoints();
+                KEPT per = 1.0f / mUpgrade->GetHitPoints();
                 if (mHitPoints * per >= effect->GetField_b0() && hitPoints * per < effect->GetField_b0()) {
                     if (mClass->mClassType != 25) {
                         EEWorld::DAT_00918300.GetEffects()->FUN_004fae07(this, effect, 0, 0, 0, 0);
@@ -722,7 +722,7 @@ void EEComplexUnit::FUN_00617917(EEComplexUnit *unit)
     }
 }
 
-float EEUnit::FUN_00545a2a(EEUnit *other)
+KEPT EEUnit::FUN_00545a2a(EEUnit *other)
 {
     S32 y = mTileY - other->mTileY;
     S32 x = mTileX - other->mTileX;

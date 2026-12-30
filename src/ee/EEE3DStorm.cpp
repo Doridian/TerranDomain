@@ -79,15 +79,15 @@ void EEE3DStorm::FUN_004f1623(const U2DPoint<S32> &to, U2DRectangle<S32> &area)
         S32 x = sumX / mTiles.size();
 
         mCenter.SetXY(x, y);
-        transformation.SetX((float)mCenter.GetX());
-        transformation.SetY((float)mCenter.GetY());
+        transformation.SetX((KEPT)mCenter.GetX());
+        transformation.SetY((KEPT)mCenter.GetY());
         transformation.SetZ(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(mCenter.GetX(), mCenter.GetY()));
         SetTransformation(transformation);
 
         S32 width = area.GetWidth() / 2;
         S32 height = area.GetHeight() / 2;
 
-        mRadius = (float)(width > height ? width : height);
+        mRadius = (KEPT)(width > height ? width : height);
     }
 }
 
@@ -113,8 +113,8 @@ const U2DPoint<S32> &EEE3DStorm::FUN_004f18d1()
         S32 x = sumX / mTiles.size();
 
         mCenter.SetXY(x, y);
-        transformation.SetX((float)mCenter.GetX());
-        transformation.SetY((float)mCenter.GetY());
+        transformation.SetX((KEPT)mCenter.GetX());
+        transformation.SetY((KEPT)mCenter.GetY());
         transformation.SetZ(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetZ(mCenter.GetX(), mCenter.GetY()));
         SetTransformation(transformation);
     }

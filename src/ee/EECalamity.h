@@ -45,10 +45,10 @@ public:
     void SetTargetLocation(const GE3DPoint &location) { mTargetLocation = location; }
     void SetFloatPlaceHolder1(float value) { mFloatPlaceHolder1 = value; }
     void SetFloatPlaceHolder2(float value) { mFloatPlaceHolder2 = value; }
-    float GetFloatPlaceHolder2() const { return mFloatPlaceHolder2; }
-    float GetEpicenterFactor() const { return mEpicenterFactor; }
-    float GetFloatPlaceHolder1() const { return mFloatPlaceHolder1; }
-    float GetTimeAlive() const { return mTimeAlive; }
+    KEPT GetFloatPlaceHolder2() const { return mFloatPlaceHolder2; }
+    KEPT GetEpicenterFactor() const { return mEpicenterFactor; }
+    KEPT GetFloatPlaceHolder1() const { return mFloatPlaceHolder1; }
+    KEPT GetTimeAlive() const { return mTimeAlive; }
 
     // how many of its class's steps are due; what is left of the time stays
     U32 FUN_004a8017();

@@ -50,14 +50,14 @@ S32 EEE2DVelocityParticle::Slot4c()
 {
     S32 result = keseOK;
     GEVector wind = EEWorld::DAT_00918300.mWind;
-    float tick = gPhysicsThread->GetTickTime();
-    float push = tick * 0.125f;
-    float theDuration = (U32)mEffect->mField_8c;
-    float duration = theDuration;
+    KEPT tick = gPhysicsThread->GetTickTime();
+    KEPT push = tick * 0.125f;
+    KEPT theDuration = (U32)mEffect->mField_8c;
+    KEPT duration = theDuration;
 
     mAge += tick / duration;
     if (mAge <= 1.0f) {
-        float left = 1.0f - mAge * duration / mEffect->mField_90;
+        KEPT left = 1.0f - mAge * duration / mEffect->mField_90;
 
         if (left < 0.0f)
             left = 0.0f;

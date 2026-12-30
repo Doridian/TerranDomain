@@ -707,7 +707,7 @@ bool EEPlayer::FUN_00555575(U32 unitClass, S32 improvement, UWideString *text)
                 S32 highest = table->mField_d8;
 
                 if (FUN_00556b41(unitClass, improvement) <= highest) {
-                    float cost = FUN_00556b41(unitClass, improvement) * table->GetCost(improvement);
+                    KEPT cost = FUN_00556b41(unitClass, improvement) * table->GetCost(improvement);
 
                     result = FUN_00555a06(technology, cost, text);
                     isFull = false;
@@ -1209,7 +1209,7 @@ bool EEPlayer::FUN_00556854(EEUnit *unit, EEUnit *by, U32 hitPoints)
     S32 technology = unit->mClass->mTech;
     EETechTreeNode *node = mTechTree->FUN_004019a1(technology);
 
-    return FUN_00556faa(node, by->mClass->GetIndex(), (float)hitPoints / most,
+    return FUN_00556faa(node, by->mClass->GetIndex(), (KEPT)hitPoints / most,
                         true);
 }
 
@@ -2105,9 +2105,9 @@ bool EEPlayer::FUN_0055a5cc(U32 unitClass)
                 if (mUnknownb41)
                     mQueuedImprovements[unitClass].mUnknown0 = 1.0f;
                 else if (mUpgrades[unitClass]->GetLevel(improvement) == 1)
-                    mQueuedImprovements[unitClass].mUnknown0 = (float)DAT_00917bb0.GetField_10(improvement + 57);
+                    mQueuedImprovements[unitClass].mUnknown0 = (KEPT)DAT_00917bb0.GetField_10(improvement + 57);
                 else
-                    mQueuedImprovements[unitClass].mUnknown0 = (float)DAT_00917bb0.GetField_14(improvement + 57);
+                    mQueuedImprovements[unitClass].mUnknown0 = (KEPT)DAT_00917bb0.GetField_14(improvement + 57);
                 if (this == EEWorld::DAT_00918300.GetOwnPlayer())
                     gUserInterfaceThread->FUN_00661fd4();
             }
@@ -2442,7 +2442,7 @@ void EEPlayer::FUN_0055c0e0(U32 unitClass, U32 improvement, bool isLess)
                         for (unit = (EEUnit *)mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
                             if (unit->mClass->GetIndex() == unitClass) {
                                 EEComplexUnit *complexUnit = unit->mComplexUnit;
-                                S32 value = (S32)((float)complexUnit->mFlightTime / (U32)was * upgrade->mFlightTime);
+                                S32 value = (S32)((KEPT)complexUnit->mFlightTime / (U32)was * upgrade->mFlightTime);
 
                                 if (complexUnit->mFlightTime != value)
                                     complexUnit->mFlightTime = value;
@@ -2451,7 +2451,7 @@ void EEPlayer::FUN_0055c0e0(U32 unitClass, U32 improvement, bool isLess)
                         for (unit = (EEUnit *)mFirstUnit; unit != NULL; unit = (EEUnit *)unit->mNext)
                             if (unit->mClass->GetIndex() == unitClass) {
                                 EEComplexUnit *complexUnit = unit->mComplexUnit;
-                                S32 value = (S32)((float)complexUnit->mPower / (U32)was * upgrade->mPower);
+                                S32 value = (S32)((KEPT)complexUnit->mPower / (U32)was * upgrade->mPower);
 
                                 if (complexUnit->mPower != value)
                                     complexUnit->mPower = value;
@@ -2466,7 +2466,7 @@ void EEPlayer::FUN_0055c0e0(U32 unitClass, U32 improvement, bool isLess)
 
                             if (hitPoints > 0 && (unit->mComplexUnit == NULL || unit->mComplexUnit->mUnknown340 == true))
                                 unit->FUN_00616f30(
-                                    (S32)URoundUp((float)hitPoints / (U32)was * upgrade->mHitPoints));
+                                    (S32)URoundUp((KEPT)hitPoints / (U32)was * upgrade->mHitPoints));
                         }
                 break;
             case 11:
@@ -2617,7 +2617,7 @@ void EEPlayer::FUN_0055c802()
         }
     }
     if (mUnknownb42 == true) {
-        float left = mUnknowna40 - milliseconds;
+        KEPT left = mUnknowna40 - milliseconds;
 
         if (left <= 0.0f) {
             S32 least = DAT_00917bb0.GetField_10(37);
@@ -3386,14 +3386,14 @@ void EEPlayer::FUN_0055a912()
 
                         if (hitPoints != upgrade->mHitPoints
                             && (complexUnit == NULL || complexUnit->mUnknown340 == true)) {
-                            S32 now = (S32)URoundUp((float)unit->mHitPoints / hitPoints * upgrade->mHitPoints);
+                            S32 now = (S32)URoundUp((KEPT)unit->mHitPoints / hitPoints * upgrade->mHitPoints);
 
                             if (now > 0)
                                 unit->FUN_00616f30(now);
                         }
                         if (complexUnit != NULL) {
                             if (flightTime != upgrade->mFlightTime) {
-                                S32 now = (S32)URoundUp((float)complexUnit->mFlightTime / flightTime * upgrade->mFlightTime);
+                                S32 now = (S32)URoundUp((KEPT)complexUnit->mFlightTime / flightTime * upgrade->mFlightTime);
 
                                 if (now > 0 && complexUnit->mFlightTime != now)
                                     complexUnit->mFlightTime = now;
@@ -3720,10 +3720,10 @@ void EEPlayer::FUN_0055b4ad(EEUnit *building)
     if (DAT_00917570.FUN_004a7618(index, 76))
         return;
     S32 right = left + size - 1;
-    area.SetBottom((float)(top + size - 1));
-    area.SetTop((float)top);
-    area.SetLeft((float)left);
-    area.SetRight((float)right);
+    area.SetBottom((KEPT)(top + size - 1));
+    area.SetTop((KEPT)top);
+    area.SetLeft((KEPT)left);
+    area.SetRight((KEPT)right);
     FUN_0063617e(area, units);
     U32 count = units.size();
     for (U32 i = 0; i < count; i++) {

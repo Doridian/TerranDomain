@@ -17,7 +17,7 @@ S32 FUN_004d6b8b(FSFileSpec &file);             // reads the table
 extern float DAT_008d2050[kWeaponKindCount][kWeaponKindCount];      // from 0 to 1
 
 // how much of an attack a unit is hurt by, before its armour (our name)
-inline float GetDamageFactor(S32 weapon, S32 ammoType, EEUnitClass *unitClass, U32 player, U32 otherPlayer)
+inline KEPT GetDamageFactor(S32 weapon, S32 ammoType, EEUnitClass *unitClass, U32 player, U32 otherPlayer)
 {
     float toHit = DAT_008d2050[unitClass->mField_bc][weapon];
     return DAT_00917de0.FUN_004d5f2c(ammoType, unitClass, player, otherPlayer) * toHit;

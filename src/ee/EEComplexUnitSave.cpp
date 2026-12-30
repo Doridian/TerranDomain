@@ -30,9 +30,9 @@ const S32 kFirstImprovement = 200000;       // what can be improved by classes: 
 inline EEUnit *FindUnit(U32 id) { return (EEUnit *)EEWorld::DAT_00918300.FUN_0053b889(id); }
 
 // hit points and the like are saved as the share of the most there can be
-inline float Share(S32 value, S32 most)
+inline KEPT Share(S32 value, S32 most)
 {
-    return value > 0 && most > 0 ? (float)value / most : 0.0f;
+    return value > 0 && most > 0 ? (KEPT)value / most : 0.0f;
 }
 
 S32 EEComplexUnit::FUN_00628d9e(U32 major, U32 minor, FSFile &file)
@@ -2308,7 +2308,7 @@ S32 EEComplexUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
             result = file.Write(mUnknown224);
         if (result == keseOK) {
             share = mUnknown29c > 0 && mUpgrade->GetHitPoints() > 0
-                ? (float)mUnknown29c / mUpgrade->GetHitPoints() : 0.0f;
+                ? (KEPT)mUnknown29c / mUpgrade->GetHitPoints() : 0.0f;
             result = file.Write(share);
         }
         if (result == keseOK)
@@ -2319,7 +2319,7 @@ S32 EEComplexUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
             result = file.Write(mUnknown27c);
         if (result == keseOK) {
             share = mFlightTime > 0 && mUpgrade->GetFlightTime() > 0
-                ? (float)mFlightTime / mUpgrade->GetFlightTime() : 0.0f;
+                ? (KEPT)mFlightTime / mUpgrade->GetFlightTime() : 0.0f;
             result = file.Write(share);
         }
         if (result == keseOK)
@@ -2402,7 +2402,7 @@ S32 EEComplexUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
             result = file.Write(id);
         }
         if (result == keseOK) {
-            share = mUnknown284 > 0 && mClass->mField_338 > 0 ? (float)mUnknown284 / mClass->mField_338 : 0.0f;
+            share = mUnknown284 > 0 && mClass->mField_338 > 0 ? (KEPT)mUnknown284 / mClass->mField_338 : 0.0f;
             result = file.Write(share);
         }
         if (result == keseOK)
@@ -2482,7 +2482,7 @@ S32 EEComplexUnit::FUN_00628e8e(U32 major, U32 minor, FSFile &file)
             result = file.Write(mUnknown2c8);
         if (result == keseOK) {
             S32 power = mUpgrade->GetPower();
-            share = power > 0 ? (float)mPower / power : 0.0f;
+            share = power > 0 ? (KEPT)mPower / power : 0.0f;
             result = file.Write(share);
         }
         if (result == keseOK)

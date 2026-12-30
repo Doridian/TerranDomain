@@ -100,7 +100,7 @@ EEUGBuildRepair::EEUGBuildRepair(EEPlayer *player, EEUnit *target, bool unknown1
     if (target->mComplexUnit != NULL) {
         target->mComplexUnit->FUN_00616b0c(location);
     } else {
-        float half = 0.5f;
+        KEPT half = 0.5f;
         location.SetX(target->mTileX + half);
         location.SetY(target->mTileY + half);
     }
@@ -222,8 +222,8 @@ S32 EEUGBuildRepair::FUN_0060bf56(EEComplexUnit *unit, bool isAsking)
         } else {
             float count = workers;
             float factor = mTargetUnit->mUpgrade->mUnknown94;
-            float all = hitPoints;
-            float time = mTargetTechTreeNode->FUN_005be76b() * factor;
+            KEPT all = hitPoints;
+            KEPT time = mTargetTechTreeNode->FUN_005be76b() * factor;
             float rate = all / (time * (3.0f / (count + 2.0f)));
             amount = min(UMCeil(unit->mUpgrade->mWorkRate * rate / count), hitPoints);
         }
@@ -532,7 +532,7 @@ void EEUGBuildRepair::FUN_0060cb04(EEComplexUnit *unit)
     S32 all = mTargetUnit->mUpgrade->mHitPoints;
     S32 hitPoints = mTargetUnit->mHitPoints;
     if (!unit->GetPlayer()->mUnknownb41)
-        time = URound((float)(all - hitPoints) / all * mTargetTechTreeNode->FUN_005be76b());
+        time = URound((KEPT)(all - hitPoints) / all * mTargetTechTreeNode->FUN_005be76b());
     else
         time = 1;
     unit->SetUnknown27c(time);
@@ -876,14 +876,14 @@ void EEUGBuildRepair::FUN_0060d7a5(EEComplexUnit *unit)
                     target->FUN_00616f30(hitPoints);
                 }
                 if (mIsRepair)
-                    target->GetPlayer()->FUN_0055be2c(mTargetTechTreeNode, 32, (float)amount / all);
+                    target->GetPlayer()->FUN_0055be2c(mTargetTechTreeNode, 32, (KEPT)amount / all);
                 S32 most = target->mUpgrade->mHitPoints;
                 S32 now = target->mHitPoints;
                 S32 time;
                 if (!unit->GetPlayer()->mUnknownb41)
 {
                     float factor = target->mUpgrade->mUnknown94;
-                    time = URound(mTargetTechTreeNode->FUN_005be76b() * factor * ((float)(most - now) / most));
+                    time = URound(mTargetTechTreeNode->FUN_005be76b() * factor * ((KEPT)(most - now) / most));
                 } else
                     time = 1;
                 unit->SetUnknown27c(time);

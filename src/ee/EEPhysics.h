@@ -59,10 +59,10 @@ public:
     void FUN_0054770c(EEComplexUnit *unit, EEComplexUnit *other);   // other takes a unit's place after the tick
 
     U32 GetTime() const { return mTime; }
-    float GetTickTime() const { return mTickTime; }     // (our name)
-    float GetUnknown88() const { return mUnknown88; }
-    float GetUnknown8c() const { return mUnknown8c; }
-    float GetUnknown94() const { return mUnknown94; }
+    KEPT GetTickTime() const { return mTickTime; }     // (our name)
+    KEPT GetUnknown88() const { return mUnknown88; }
+    KEPT GetUnknown8c() const { return mUnknown8c; }
+    KEPT GetUnknown94() const { return mUnknown94; }
 
     void FUN_00545d2a(bool isWon);                  // the game is over
 

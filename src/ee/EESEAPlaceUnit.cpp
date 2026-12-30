@@ -40,7 +40,7 @@ void EESEAPlaceUnit::FUN_0040164c()
         if (unitClass->mIndex != kUnitUnknown359) {
             if (placed.mCarrier != NULL)
             {
-                float nowhere = DAT_0082c730;
+                KEPT nowhere = DAT_0082c730;
                 placed.mLocation.SetX(nowhere), placed.mLocation.SetY(nowhere);
             }
             unit = unitClass->FUN_0061eb9d(placed.mLocation, placed.mPlayer, false, NULL);
@@ -92,7 +92,7 @@ bool EESEAPlaceUnit::FUN_0059972a(U32 player)
                 const GETransformation &location = ghost->mLocation;
                 placed.mLocation = location;
                 GE2DPoint at;
-                float z;
+                KEPT z;
                 if (unitClass->mField_194 <= 1 && !unitClass->Slot54()) {
                     at.SetX(location.GetX());
                     at.SetY(location.GetY());

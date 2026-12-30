@@ -42,5 +42,5 @@ EEAIFOBestInfluenceRegionToAirStrike::EEAIFOBestInfluenceRegionToAirStrike(EECPA
     }
 }
 
-float EEAIFOBestInfluenceRegionToAttack::FUN_0042dd02(const EECPILocation &place) { return 0.0f; }
-float EEAIFOBestInfluenceRegionToAirStrike::FUN_0042dd02(const EECPILocation &place) { return 0.0f; }
+KEPT EEAIFOBestInfluenceRegionToAttack::FUN_0042dd02(const EECPILocation &place) { return 0.0f; }
+KEPT EEAIFOBestInfluenceRegionToAirStrike::FUN_0042dd02(const EECPILocation &place) { return 0.0f; }

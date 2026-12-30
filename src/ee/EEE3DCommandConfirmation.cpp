@@ -304,7 +304,7 @@ S32 EEE3DCommandConfirmation::Slot4c()
             } else if (mUnit->mHitPoints <= 0 && mUnit->mComplexUnit != NULL && mUnit->FUN_006178fb()->mModel != NULL) {
                 point = mUnit->FUN_006178fb()->mLastAttackPoint;
 
-                float scale = mUnit->mComplexUnit->mModel.GetScale();
+                KEPT scale = mUnit->mComplexUnit->mModel.GetScale();
 
                 point.SetX(point.GetX() * scale);
                 point.SetY(point.GetY() * scale);

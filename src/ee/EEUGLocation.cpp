@@ -105,7 +105,7 @@ bool EEUGLocation::FUN_00614f52(EEComplexUnit *unit)
     GEVector facing;
     unit->mModel.GetLocation().Apply(ahead, facing);
     float yaw = UMArcTan2(-facing.GetX(), facing.GetY());
-    float turn = yaw - GetYaw();
+    KEPT turn = yaw - GetYaw();
     if (turn < -3.1415927f)
         turn += 6.2831855f;
     else if (turn > 3.1415927f)
