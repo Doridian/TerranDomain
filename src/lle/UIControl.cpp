@@ -355,10 +355,10 @@ void UIControl::SetLocation(const GE2DPoint &location)
     UIEntityGroup *group = mForm->GetEntityGroupById(mID);
     if (control != 0 && control == this && control->mDisplayMode == kDisplayShown && group->GetIsEnabled())
         mForm->GetManager()->AddDirtyRectangle(mRectangle, mForm);
-    float left = mRectangle.GetLeft() + x;
-    float top = mRectangle.GetTop() + y;
-    float right = mRectangle.GetRight() + x;
-    float bottom = mRectangle.GetBottom() + y;
+    KEPT left = mRectangle.GetLeft() + x;
+    KEPT top = mRectangle.GetTop() + y;
+    KEPT right = mRectangle.GetRight() + x;
+    KEPT bottom = mRectangle.GetBottom() + y;
     mRectangle = GERectangle(left, top, right, bottom);
     mBackground.SetRectangle(GERectangle(GE2DPoint(mRectangle.GetLeft() - 0.5f, mRectangle.GetTop() - 0.5f),
                                          GE2DPoint(mRectangle.GetRight() + 0.5f, mRectangle.GetBottom() + 0.5f)));

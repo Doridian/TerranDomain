@@ -17,7 +17,7 @@ enum {
 #include <stdio.h>
 #include <stdlib.h>
 
-inline float RoundToSixDecimals(float value)
+inline KEPT RoundToSixDecimals(float value)
 {
     char text[32];
     snprintf(text, sizeof(text), "%.6f", value);

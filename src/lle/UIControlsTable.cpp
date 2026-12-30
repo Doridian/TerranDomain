@@ -295,8 +295,8 @@ UIControl *UIControlsTable::CreateComboBox(UIManager *manager, const GERectangle
     UIForm *form = manager->GetFormByID(mFormID);
     UIComboBox *comboBox;
     U32 maxListHeight;
-    float height;
-    float textBoxHeight;
+    KEPT height;
+    KEPT textBoxHeight;
 
     SetupStringArray(manager, strings);
     textBox.SetTopLeft(rectangle.GetTopLeft());
@@ -365,7 +365,7 @@ UIControl *UIControlsTable::CreateControl(UIManager *manager)
     GEWindow *window = manager->GetRasterizer()->GetWindow(manager->GetScreen());
     UIForm *form = manager->GetFormByID(mFormID);
     UIControl *control = 0;
-    float last = form->GetUseExclusiveCoords() ? 0.0f : 1.0f;
+    KEPT last = form->GetUseExclusiveCoords() ? 0.0f : 1.0f;
 
     screen.SetLeft(0.0f);
     screen.SetTop(0.0f);
@@ -776,7 +776,7 @@ void UIControlsTable::RelayoutControl(UIControl *control, UIManager *manager)
     GERectangle rectangle;
     UIForm *form = manager->GetFormByID(mFormID);
     GEWindow *window = manager->GetRasterizer()->GetWindow(manager->GetScreen());
-    float last = form->GetUseExclusiveCoords() ? 0.0f : 1.0f;
+    KEPT last = form->GetUseExclusiveCoords() ? 0.0f : 1.0f;
 
     if (control != 0) {
         screen.SetLeft(0.0f);

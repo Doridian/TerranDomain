@@ -128,7 +128,7 @@ static BOOL GetFrequency(LARGE_INTEGER *frequency)
     return TRUE;
 }
 
-// the fonts: the platform layer has none yet, so these have bodies here as long as it doesn't
+// the fonts, as the original's side has them (Difftest.cpp)
 static BOOL MeasureFont(HDC, TEXTMETRIC *metrics)
 {
     memset(metrics, 0, sizeof(*metrics));
@@ -143,24 +143,19 @@ static BOOL Measure(HDC, const char *text, int length, SIZE *size)
     return TRUE;
 }
 
-#define NOT_THERE_YET __attribute__((weak, noinline))
-NOT_THERE_YET HDC GetDC(HWND) { return (HDC)1; }
-NOT_THERE_YET int ReleaseDC(HWND, HDC) { return 1; }
-NOT_THERE_YET HGDIOBJ SelectObject(HDC, HGDIOBJ) { return (HGDIOBJ)1; }
-NOT_THERE_YET BOOL DeleteObject(HGDIOBJ) { return TRUE; }
-NOT_THERE_YET HFONT CreateFont(int, int, int, int, int, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, LPCSTR)
+// not there yet
+extern "C" __attribute__((weak)) HRESULT CoCreateInstance(REFCLSID, IUnknown *, DWORD, REFIID, void **) { return -1; }
+
+static DWORD Wait(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds)
 {
-    return (HFONT)1;
+    if (gSystem.mWait != 0)
+        return gSystem.mWait(count, handles, all, milliseconds);
+    return PlatformWait(count, handles, milliseconds);
 }
-NOT_THERE_YET BOOL GetTextMetrics(HDC context, TEXTMETRIC *metrics) { return MeasureFont(context, metrics); }
-NOT_THERE_YET BOOL GetTextExtentPoint32(HDC context, LPCSTR text, int length, SIZE *size)
-{
-    return Measure(context, text, length, size);
-}
-extern "C" NOT_THERE_YET HRESULT CoCreateInstance(REFCLSID, IUnknown *, DWORD, REFIID, void **) { return -1; }
 
 static void SetSystem()
 {
+    WriteJump((void *)WaitForMultipleObjects, (void *)Wait);
     WriteJump((void *)GetTextMetrics, (void *)MeasureFont);
     WriteJump((void *)GetTextExtentPoint32, (void *)Measure);
     WriteJump((void *)timeGetTime, (void *)GetTime);
@@ -171,11 +166,6 @@ static void SetSystem()
     WriteJump((void *)QueryPerformanceFrequency, (void *)GetFrequency);
 }
 
-// WaitForMultipleObjects while a test has one of its own
-void SetWait(DWORD (*wait)(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds))
-{
-    WriteJump((void *)WaitForMultipleObjects, (void *)wait);
-}
 
 // --- the table
 

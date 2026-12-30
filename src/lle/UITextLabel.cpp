@@ -161,7 +161,7 @@ S32 UITextLabel::CopyData()
         else
             mCopiedText->SetText("");
 
-        float left;
+        KEPT left;
         if (mAlignment == kTextLeft) {
             if (mFitRectToText)
                 left = mTextRectangle.GetLeft() + kFitMargin * 0.5f;
@@ -243,7 +243,7 @@ S32 UITextLabel::DrawText()
         for (S32 i = 0; i <= mCopiedLastLine; i++) {
             mCopiedText->SetText(mCopiedLines[i]);
 
-            float left;
+            KEPT left;
             if (mAlignment == kTextLeft) {
                 left = mCopiedTextRectangle.GetLeft();
                 if (mFitRectToText)

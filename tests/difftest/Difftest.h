@@ -35,12 +35,9 @@
 #include "../../src/common/Types.h"
 
 // What a function that returns a float is declared with. VC6's leaves it in the
-// FPU's register, unrounded, and there the two sides have to agree in that.
-#ifdef PORT
-typedef float FloatResult;
-#else
+// FPU's register, unrounded, and there the two sides have to agree in that; the
+// port's returns KEPT.
 typedef double FloatResult;
-#endif
 
 // The first parameter of a function of ours that stands in for a member
 // function: VC6's gets `this` in ecx, as __fastcall does, and that has edx, too.
@@ -58,6 +55,10 @@ void *MemberAddress(F function)
     memcpy(&address, &function, sizeof(address));
     return address;
 }
+
+// The bytes of a class's fields from one to another, which has to be the last one or be followed by nothing
+// that pads it: natively pointers are larger and the class ends elsewhere
+#define BYTES_TO(object, first, last) ((U32)((char *)(&(object)->last + 1) - (char *)&(object)->first))
 
 // A virtual function's place in a table that a test makes: VC6's, and natively
 // what the function's own pointer has.

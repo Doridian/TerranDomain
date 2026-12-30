@@ -244,7 +244,7 @@ void GEModel::ComputeBoundingVolumes()
         float greatest = 0.0f;
         for (U32 j = 0; j < mVertexCount; j++) {
             mVertexArrays[i]->GetPoint(point, j);
-            float distance = mCenterPoint.DistanceToSquared(point);
+            KEPT distance = mCenterPoint.DistanceToSquared(point);
             if (distance > greatest)
                 greatest = distance;
         }
@@ -391,7 +391,7 @@ void GEModel::RemoveModelScale(U32 frame, const GETransformation &parent, float 
         scale.Apply(mCenterPoint, moved);
         mCenterPoint = moved;
     }
-    float greatest = xTotal;
+    KEPT greatest = xTotal;
     if (yTotal > greatest)
         greatest = yTotal;
     if (zTotal > greatest)

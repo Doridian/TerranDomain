@@ -50,17 +50,17 @@ public:
     float GetX() const { return mX; }
     float GetY() const { return mY; }
 
-    float DistanceTo(const GE2DPoint &other) const
+    KEPT DistanceTo(const GE2DPoint &other) const
     {
         return UMFastMath::Sqrt((mX - other.mX) * (mX - other.mX) + (mY - other.mY) * (mY - other.mY));
     }
-    float DistanceToSquared(const GE2DPoint &other) const
+    KEPT DistanceToSquared(const GE2DPoint &other) const
     {
         return (mX - other.mX) * (mX - other.mX) + (mY - other.mY) * (mY - other.mY);
     }
     // twice the signed area of the triangle: which side of the line from this
     // point to end the point is on
-    float GetDirection(const GE2DPoint &point, const GE2DPoint &end) const
+    KEPT GetDirection(const GE2DPoint &point, const GE2DPoint &end) const
     {
         return (point.mX - end.GetX()) * (end.GetY() - mY) - (end.GetX() - mX) * (point.mY - end.GetY());
     }

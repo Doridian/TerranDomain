@@ -21,7 +21,7 @@ public:
         mVertexArray->GetColor(leftBottom, 2);
         mVertexArray->GetColor(rightBottom, 3);
     }
-    float GetHeight() const { return mYScale * mHeight; }
+    KEPT GetHeight() const { return mYScale * mHeight; }
     const GE2DPoint &GetLocation() const { return mLocation; }
     void GetLocationPerVertex(GE2DPoint &leftTop, GE2DPoint &rightTop, GE2DPoint &leftBottom,
                               GE2DPoint &rightBottom) const
@@ -57,7 +57,7 @@ public:
         mVertexArray->GetTextureCoordinate(rightBottom, 3);
     }
     GEVertexArray *GetVertexArray() { return mVertexArray; }
-    float GetWidth() const { return mXScale * mWidth; }
+    KEPT GetWidth() const { return mXScale * mWidth; }
     float GetXScale() const { return mXScale; }
     float GetYScale() const { return mYScale; }
     void GetZPerVertex(float &leftTop, float &rightTop, float &leftBottom, float &rightBottom) const

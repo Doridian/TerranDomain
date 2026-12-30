@@ -144,7 +144,7 @@ typedef UReferenceCounter Counter;
 
 DIFFTEST(Reference, "?Reference@UReferenceCounter@@QAEXKPBD@Z")
 {
-    static const char *const kOwners[] = { "one", "two", "three", "four", "five" };
+    static const char kOwners[5][8] = { "one", "two", "three", "four", "five" };    // sorted by address
     static char sCounters[8][sizeof(Counter)];      // at the same addresses for both, as they're keys
     void (Counter::*reference)(U32, const char *);
     void (Counter::*dereference)(U32, const char *);

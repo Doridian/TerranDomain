@@ -5,7 +5,8 @@
 
 #include "../../src/lle/GERasterizer.h"
 
-struct Vertex {
+// not only Vertex: src/ has one, whose constructor the linker would take for this one's, too
+struct ArrayVertex {
     GEColor mColor;
     GE3DPoint mPoint;
     GEVector mNormal;
@@ -15,7 +16,7 @@ struct Vertex {
 
 class Vertices : public GEVertexArray {
 public:
-    Vertices(U32 type, U32 size) : mType(type), mSize(size) { mVertices = new Vertex[size]; }
+    Vertices(U32 type, U32 size) : mType(type), mSize(size) { mVertices = new ArrayVertex[size]; }
     virtual ~Vertices() { delete[] mVertices; }
 
     virtual void CopyFrom(const GEVertexArray &other)
@@ -50,9 +51,9 @@ public:
         SetTextureCoordinate(coordinate, index);
         SetOpacity(opacity, index);
     }
-    virtual U32 SizeOf() const { return sizeof(*this) + mSize * sizeof(Vertex); }
+    virtual U32 SizeOf() const { return sizeof(*this) + mSize * sizeof(ArrayVertex); }
 
-    Vertex &At(U32 index) const
+    ArrayVertex &At(U32 index) const
     {
         if (index >= mSize)
             *(volatile int *)0x12345678 = 0;    // a test that fails
@@ -61,7 +62,7 @@ public:
 
     U32 mType;
     U32 mSize;
-    Vertex *mVertices;
+    ArrayVertex *mVertices;
 };
 
 class Polygons : public GEPolygonArray {

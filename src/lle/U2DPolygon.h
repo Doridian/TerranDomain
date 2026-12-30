@@ -15,7 +15,7 @@ class U2DPolygon {
 public:
     U2DPolygon() {}
     virtual ~U2DPolygon() {}
-    virtual float ComputeArea() = 0;
+    virtual KEPT ComputeArea() = 0;
     // isValid: counterclockwise and each only once
     virtual void SetPoints(const std::vector<U2DPoint<T> > &points, bool isValid) = 0;
     virtual void VirtualAt12();                 // goes through the points and does nothing

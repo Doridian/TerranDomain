@@ -124,7 +124,7 @@ void GETerrainMesh::ComputeVertexNormal(U32 x, U32 y)
     GEVector normal;
     GETMPointRow &row = mPointRows[y];
     GETMPointRow &above = mPointRows[y + 1];
-    float z = row.mPoints[x - row.mStart].mZ;
+    KEPT z = row.mPoints[x - row.mStart].mZ;
     // the height on one side less the one on the other: along the two diagonals
     // and the two axes
     float falling;
@@ -163,7 +163,7 @@ void GETerrainMesh::ComputeVertexNormal(U32 x, U32 y)
     }
     index = x - row.mStart;
     float left = index - 1 < row.mLength ? row.mPoints[index - 1].mZ : z;
-    float horizontal;
+    KEPT horizontal;
     if (index + 1 < row.mLength)
         horizontal = left - row.mPoints[index + 1].mZ;
     else
@@ -916,7 +916,7 @@ void GETerrainMesh::GetMeshNormal(float x, float y, GEVector &normal) const
 {
     U32 left = UMFloorUnsigned(x);
     U32 bottom = UMFloorUnsigned(y);
-    float across = x - left;
+    KEPT across = x - left;
     float up = y - bottom;
     const GETMPointRow *rows = &mPointRows[bottom];
     const GEVector *bottomLeft = rows[0].mPoints[left - rows[0].mStart].mNormal;
@@ -936,25 +936,25 @@ void GETerrainMesh::GetMeshNormal(float x, float y, GEVector &normal) const
 
 // Each tile is two triangles, divided from the bottom left to the top right.
 // The simulation stands on this.
-float GETerrainMesh::GetMeshZ(float x, float y) const
+KEPT GETerrainMesh::GetMeshZ(float x, float y) const
 {
     U32 left = UMFloorUnsigned(x);
     U32 bottom = UMFloorUnsigned(y);
-    float across = x - left;
-    float up = y - bottom;
+    KEPT across = x - left;
+    KEPT up = y - bottom;
     float rest = 1.0f - across;
     const GETMPointRow *rows = &mPointRows[bottom];
     float bottomLeft = rows[0].mPoints[left - rows[0].mStart].mZ;
-    float bottomRight = rows[0].mPoints[left - rows[0].mStart + 1].mZ;
+    KEPT bottomRight = rows[0].mPoints[left - rows[0].mStart + 1].mZ;
     float topRight = rows[1].mPoints[left - rows[1].mStart + 1].mZ;
     bottomLeft *= rest;
     topRight *= across;
     float diagonal = bottomLeft + topRight;         // on it, above x
     if (up >= across) {
-        float at = (up - across) / rest;
+        KEPT at = (up - across) / rest;
         return (rows[1].mPoints[left - rows[1].mStart].mZ * rest + topRight) * at + (1.0f - at) * diagonal;
     }
-    float at = up / across;
+    KEPT at = up / across;
     bottomRight = bottomRight * across + bottomLeft;
     return bottomRight * (1.0f - at) + at * diagonal;
 }
@@ -1243,12 +1243,12 @@ bool GETerrainMesh::DoesLineIntersectTile(const GE3DLine &line, U32 x, U32 y, fl
                 line.GetPointAt(at, point);
                 GEVector inside(point.GetX() - corner.GetX(), point.GetY() - corner.GetY(), 0.0f);
                 GEVector across(last.GetX() - middle.GetX(), last.GetY() - middle.GetY(), 0.0f);
-                float determinant = across.GetY() * inside.GetX() - inside.GetY() * across.GetX();
+                KEPT determinant = across.GetY() * inside.GetX() - inside.GetY() * across.GetX();
                 if (determinant != 0.0f) {
                     float scale = 1.0f / determinant;
                     GEVector beside(corner.GetX() - middle.GetX(), corner.GetY() - middle.GetY(), 0.0f);
-                    float along = (beside.GetY() * inside.GetX() - inside.GetY() * beside.GetX()) * scale;
-                    float beyond = (beside.GetY() * across.GetX() - across.GetY() * beside.GetX()) * scale;
+                    KEPT along = (beside.GetY() * inside.GetX() - inside.GetY() * beside.GetX()) * scale;
+                    KEPT beyond = (beside.GetY() * across.GetX() - across.GetY() * beside.GetX()) * scale;
                     if (beyond >= 0.99999f && along >= -1e-5f && along <= 1.0001f) {
                         result = true;
                         break;
@@ -1277,7 +1277,7 @@ void GETerrainMesh::UpdateFogOfWar(bool isAllVisible)
 {
     U32 right = mVisibleLeft + mVisibleWidth + 2;
     U32 top = mVisibleBottom + mVisibleHeight + 2;
-    float waterPoints = 0.0f;
+    KEPT waterPoints = 0.0f;
     if (mVisibleTileRows.size() == 0)
         return;
     U32 x;
@@ -1290,7 +1290,7 @@ void GETerrainMesh::UpdateFogOfWar(bool isAllVisible)
             const GETMTile *row = mTileRows[y].mTiles - mTileRows[y].mStart;
             for (x = mVisibleLeft, column = 0; x < right; x++, column++) {
                 if (mTerrainPointVisibility[column][line]) {
-                    float visibility;
+                    KEPT visibility;
                     if (GetIsValidTile(x - 1, y)) {
                         S32 count = row[x - 1].mReferenceCount;
                         if (count > 1)
@@ -1694,7 +1694,7 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                     }
                 }
 
-                float leftOpacity;
+                KEPT leftOpacity;
                 float belowLeftOpacity;
                 float belowOpacity;
                 if (texture != baseTexture) {
@@ -2059,7 +2059,7 @@ void GETerrainMesh::UpdateVisibleTerrain(const GETransformation &, GEViewport &v
                     mWaterPointVisibility[column + 1][line + 1] = true;
                     unsigned char waterInfo = GetWaterInfo(x, y);
                     float bottomLeftOpacity = waterInfo & kShoreBottomLeft ? 0.0f : 0.5f;
-                    float topLeftOpacity = waterInfo & kShoreTopLeft ? 0.0f : 0.5f;
+                    KEPT topLeftOpacity = waterInfo & kShoreTopLeft ? 0.0f : 0.5f;
                     float topRightOpacity = waterInfo & kShoreTopRight ? 0.0f : 0.5f;
                     float bottomRightOpacity = waterInfo & kShoreBottomRight ? 0.0f : 0.5f;
                     U32 image = mWaterPattern[x % kWaterPatternSize][y % kWaterPatternSize];

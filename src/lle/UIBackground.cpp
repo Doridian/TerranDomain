@@ -28,7 +28,7 @@ void UIBackground::Open()
 {
     GERectangle screen;
     GEWindow *window = mForm->GetManager()->GetRasterizer()->GetWindow(mForm->GetManager()->GetScreen());
-    float offset = mForm->GetUseExclusiveCoords() ? 0.0f : 1.0f;
+    KEPT offset = mForm->GetUseExclusiveCoords() ? 0.0f : 1.0f;
 
     screen.SetLeft(0.0f);
     screen.SetTop(0.0f);

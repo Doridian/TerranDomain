@@ -149,7 +149,7 @@ U32 GEModel::ComputeMemoryCoherency(const VertexListGenome &genome, U32 material
 }
 
 // 1 when each vertex is next to the one before
-float GEModel::ComputeMemoryLocalityEfficiency(U32 material)
+KEPT GEModel::ComputeMemoryLocalityEfficiency(U32 material)
 {
     U32 start = mMaterials[material]->GetPolygonStartingIndex(0);
     U32 end = start + mMaterials[material]->GetPolygonRangeLength(0);
@@ -163,7 +163,7 @@ float GEModel::ComputeMemoryLocalityEfficiency(U32 material)
         sum += Absolute(mPolygonArrays[0]->GetVertexIndex1(i) - mPolygonArrays[0]->GetVertexIndex2(i));
         sum += Absolute(mPolygonArrays[0]->GetVertexIndex2(i) - mPolygonArrays[0]->GetVertexIndex3(i));
     }
-    float efficiency = (float)(mMaterials[material]->GetPolygonRangeLength(0) * 3) / (float)sum;
+    KEPT efficiency = (float)(mMaterials[material]->GetPolygonRangeLength(0) * 3) / (float)sum;
     return efficiency;
 }
 
@@ -346,7 +346,7 @@ void GEModel::OptimizeMemoryCoherency(S32 generations)
             for (i = kept; i < kept * 2; i++)
                 MutateVertexGenes(next[i], integers, count - 1, all);
             for (i = kept * 2; i < count; i++) {
-                float chance = random.Generate();
+                KEPT chance = random.Generate();
                 float rank = chance * chance * last;
                 U32 parent = URound(rank);
                 U32 changes = URound(rank * 0.01f);
@@ -473,7 +473,7 @@ void GEModel::OptimizeVertexCaching(S32 generations)
                     for (i = kept; i < kept * 2; i++)
                         MutateTriGenes(next[i], integers, count - 1, all);
                     for (i = kept * 2; i < count; i++) {
-                        float chance = random.Generate();
+                        KEPT chance = random.Generate();
                         float rank = chance * chance * last;
                         U32 parent = URound(rank);
                         U32 changes = URound(rank * 0.025f);

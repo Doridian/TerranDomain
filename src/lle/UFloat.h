@@ -55,7 +55,7 @@ inline S32 URoundDownS32(float value)
 #endif
 }
 
-inline float URoundUp(float value)
+inline KEPT URoundUp(float value)
 {
 #ifdef PORT
     return ceilf(value);

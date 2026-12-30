@@ -3,8 +3,8 @@
 void GEQuaternion::ConvertFrom(const GETransformation &transformation)
 {
     S32 next[3] = {1, 2, 0};
-    float trace = transformation.GetElement(0, 0) + transformation.GetElement(1, 1) + transformation.GetElement(2, 2);
-    float root;
+    KEPT trace = transformation.GetElement(0, 0) + transformation.GetElement(1, 1) + transformation.GetElement(2, 2);
+    KEPT root;
 
     if (trace > 0.0f) {
         root = (float)sqrt(trace + 1.0f);
@@ -49,7 +49,7 @@ void GEQuaternion::ConvertTo(GETransformation &transformation) const
 
     float x2 = 2.0f * unit.mX;
     float y2 = 2.0f * unit.mY;
-    float z2 = 2.0f * unit.mZ;
+    KEPT z2 = 2.0f * unit.mZ;
     float xx = unit.mX * x2;
     float xy = unit.mX * y2;
     float xz = unit.mX * z2;
@@ -58,7 +58,7 @@ void GEQuaternion::ConvertTo(GETransformation &transformation) const
     float zz = unit.mZ * z2;
     float wx = unit.mW * x2;
     float wy = unit.mW * y2;
-    float wz = unit.mW * z2;
+    KEPT wz = unit.mW * z2;
 
     transformation.SetElement(0, 0, 1.0f - (yy + zz));
     transformation.SetElement(0, 1, xy - wz);
@@ -81,7 +81,7 @@ void GEQuaternion::ConvertTo(GETransformation &transformation) const
 
 void GEQuaternion::Normalize()
 {
-    float scale = 1.0f / UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ) + UM_SQUARE(mW));
+    KEPT scale = 1.0f / UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ) + UM_SQUARE(mW));
     mW *= scale;
     mX *= scale;
     mY *= scale;

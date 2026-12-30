@@ -37,4 +37,14 @@ typedef double KEPT;
 #define KEPT float
 #endif
 
+// A parameter that the function changes, and VC6 had the changed one in a register. It arrives as a float, so
+// the port goes on with a copy:    KEPT Cos(float GIVEN(angle)) { TAKE(angle); while (angle < -PI) ...
+#ifdef PORT
+#define GIVEN(name) name##Given
+#define TAKE(name) double name = name##Given
+#else
+#define GIVEN(name) name
+#define TAKE(name)
+#endif
+
 #endif

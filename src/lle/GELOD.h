@@ -17,7 +17,7 @@ public:
     GELODPolygon(GELODVertex *first, GELODVertex *second, GELODVertex *third);
     ~GELODPolygon() {}
 
-    float ComputeArea();
+    KEPT ComputeArea();
     void ComputeNormal();
     GEVector &GetNormal() { return mNormal; }
     GELODVertex *GetVertex(U32 corner) { return mVertices[corner]; }
@@ -69,7 +69,7 @@ public:
 
     void AddVertex(GELODVertex *vertex);
     void AddAdjacentMetaVertex(GELODMetaVertex *vertex);
-    float ComputeEdgeCollapseCost(GELODMetaVertex *other);
+    KEPT ComputeEdgeCollapseCost(GELODMetaVertex *other);
     bool GetIsOnBorder();
     UListNode<GELODVertex *> *GetVertexListHead() { return mVertices.GetFirst(); }
     UListNode<GELODMetaVertex *> *GetAdjacentVertexListHead() { return mAdjacentVertices.GetFirst(); }

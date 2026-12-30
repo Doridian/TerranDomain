@@ -40,15 +40,15 @@ public:
     void SetX(const T &x) { mX = x; }
     void SetY(const T &y) { mY = y; }
     T DistanceToSquared(const U2DPoint &other) const;
-    float FUN_0041210d(const U2DPoint &other) const;    // the same as a float: not cut off, whatever T is
-    float FUN_004120d7(const U2DPoint &other) const;    // the distance
+    KEPT FUN_0041210d(const U2DPoint &other) const;    // the same as a float: not cut off, whatever T is
+    KEPT FUN_004120d7(const U2DPoint &other) const;    // the distance
     // 1 when this point is to the left of the way from start to end, -1 to
     // the right, 0 on it
     S32 GetSide(const U2DPoint &start, const U2DPoint &end) const;
 
     // ee's own
     T FUN_00489d4c(const U2DPoint &other) const;        // the distance, whole
-    float FUN_005df3d5(const U2DPoint &other) const;    // the way to the other, as a yaw
+    KEPT FUN_005df3d5(const U2DPoint &other) const;    // the way to the other, as a yaw
     U2DPoint FUN_005dffe3(const U2DPoint &start, const U2DPoint &end) const;    // where the line between them is nearest
     // the same with the cosine of the angle at start known
     U2DPoint FUN_005e04d1(float cosine, const U2DPoint &start, const U2DPoint &end) const;
@@ -116,13 +116,13 @@ T U2DPoint<T>::DistanceToSquared(const U2DPoint &other) const
 }
 
 template <class T>
-float U2DPoint<T>::FUN_0041210d(const U2DPoint &other) const
+KEPT U2DPoint<T>::FUN_0041210d(const U2DPoint &other) const
 {
     return (float)((mX - other.GetX()) * (mX - other.GetX())) + (float)((mY - other.GetY()) * (mY - other.GetY()));
 }
 
 template <class T>
-float U2DPoint<T>::FUN_005df3d5(const U2DPoint &other) const
+KEPT U2DPoint<T>::FUN_005df3d5(const U2DPoint &other) const
 {
     float y = (float)other.mY - (float)mY;
     float x = -((float)other.mX - (float)mX);
@@ -186,7 +186,7 @@ U2DPoint<T> U2DPoint<T>::FUN_005dffe3(const U2DPoint &start, const U2DPoint &end
 }
 
 template <class T>
-float U2DPoint<T>::FUN_004120d7(const U2DPoint &other) const
+KEPT U2DPoint<T>::FUN_004120d7(const U2DPoint &other) const
 {
     float squared = (float)((mX - other.GetX()) * (mX - other.GetX())) + (float)((mY - other.GetY()) * (mY - other.GetY()));
     return (float)sqrt(squared);

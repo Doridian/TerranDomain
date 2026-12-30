@@ -15,7 +15,7 @@ public:
 
     U2DConvexHull() {}
 
-    virtual float ComputeArea();
+    virtual KEPT ComputeArea();
     virtual void SetPoints(const std::vector<U2DPoint<T> > &points, bool isValid);
     virtual S32 Load(FSFile &file);
     virtual S32 Save(FSFile &file) const;
@@ -31,7 +31,7 @@ private:
 };
 
 template <class T>
-float U2DConvexHull<T>::ComputeArea()
+KEPT U2DConvexHull<T>::ComputeArea()
 {
     mArea = 0;
     if (this->mPoints.size() >= 3) {

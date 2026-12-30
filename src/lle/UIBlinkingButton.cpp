@@ -57,7 +57,7 @@ S32 UIBlinkingButton::CopyData()
     if (mTimer.Poll())
         mIsFadingOut = mIsFadingOut != 1;
 
-    float left = (float)mTimer.GetTimeLeft() / mBlinkTime;
+    KEPT left = (float)mTimer.GetTimeLeft() / mBlinkTime;
     if (mIsBlinking && mState != kButtonPressed) {
         float opacity;
         if (mIsFadingOut == 1)

@@ -102,7 +102,7 @@ public:
 
     void ComputeBoundingVolumes();
     void ComputeLODReduction(U32 lodCount);
-    float ComputeMemoryLocalityEfficiency(U32 material);
+    KEPT ComputeMemoryLocalityEfficiency(U32 material);
     void ComputeModelNormals();
     void ComputeOptimalDataOrdering(S32 generations, S32 repeats);
     void ComputeVertexCacheEfficiency(U32 material, float &missesPerVertex, float &efficiency);

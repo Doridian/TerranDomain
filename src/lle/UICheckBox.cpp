@@ -26,7 +26,7 @@ UICheckBox::UICheckBox(U32 id, const UWideString &text, GEFont *font, const GERe
     mHasText = false;
     mScalesBitmap = scalesBitmap;
     if (!mScalesBitmap) {
-        float height = rectangle.GetHeight();
+        KEPT height = rectangle.GetHeight();
         if (height > kBoxSize)
             SetBitmapDrawOffset(GE2DPoint(0.0f, (height - (float)borderThickness * 2.0f) * 0.5f - kBoxSize / 2));
     }

@@ -28,9 +28,9 @@ void UILayoutUtility::CalculateRectangle(const GERectangle &container, GERectang
     }
 }
 
-float UILayoutUtility::GetHorizontalPoint(const GERectangle &container, U32 type, float offset) const
+KEPT UILayoutUtility::GetHorizontalPoint(const GERectangle &container, U32 type, float offset) const
 {
-    float point = 0.0f;
+    KEPT point = 0.0f;
     switch (type) {
     case kLayoutFromLeft:
         point = container.GetLeft() + offset;
@@ -54,9 +54,9 @@ float UILayoutUtility::GetHorizontalPoint(const GERectangle &container, U32 type
     return point;
 }
 
-float UILayoutUtility::GetVerticalPoint(const GERectangle &container, U32 type, float offset) const
+KEPT UILayoutUtility::GetVerticalPoint(const GERectangle &container, U32 type, float offset) const
 {
-    float point = 0.0f;
+    KEPT point = 0.0f;
     switch (type) {
     case kLayoutFromLeft:
         point = container.GetTop() + offset;

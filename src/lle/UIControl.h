@@ -172,7 +172,7 @@ public:
 
     bool GetAlwaysDirty() { return mIsAlwaysDirty; }
     void GetBgColor(GEColor &color) const { mBackground.GetColorPerVertex(color, color, color, color); }
-    float GetBgOpacity() const
+    KEPT GetBgOpacity() const
     {
         float opacity;
         mBackground.GetOpacityPerVertex(opacity, opacity, opacity, opacity);

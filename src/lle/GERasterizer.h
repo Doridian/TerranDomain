@@ -243,9 +243,9 @@ public:
     S32 Draw(GELine *line, U32 screen) { return Draw(line, 1, screen); }
     S32 Draw(GEPoint *point, U32 screen) { return Draw(point, 1, screen); }
     // how wide the sphere around a model is on the screen
-    float GetPixelSize(GEModel *model, GEViewport *viewport, GETransformation &transform, float scale,
+    KEPT GetPixelSize(GEModel *model, GEViewport *viewport, GETransformation &transform, float scale,
                        bool orthographic);
-    float GetPixelSize(const GEPhysicalModel &model, GEViewport &viewport, bool orthographic);
+    KEPT GetPixelSize(const GEPhysicalModel &model, GEViewport &viewport, bool orthographic);
 
     static GERasterizer *GetActiveRasterizer() { return sActiveRasterizer; }
     static GERasterizer *GetRasterizer(U32 index) { return sRasterizers[index]; }

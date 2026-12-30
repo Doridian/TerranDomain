@@ -50,7 +50,7 @@ UIRadioButton::UIRadioButton(U32 id, const UWideString &text, GEFont *font, cons
             pressed->Dereference();
     }
     if (!mScalesBitmap) {
-        float height = rectangle.GetHeight();
+        KEPT height = rectangle.GetHeight();
         if (height > kBoxSize)
             SetBitmapDrawOffset(GE2DPoint(0.0f, (height - (float)(borderThickness * 2)) * 0.5f - kBoxSize / 2));
     }

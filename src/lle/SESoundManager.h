@@ -39,20 +39,20 @@ public:
     bool GetIsMuted() { return mIsMuted; }
     bool GetIsPlaying(U32 instanceID);
     bool GetIsPlaying(SESMInstanceNode *instance);
-    float GetMasterVolume() const { return mMixer->GetVolume(); }
+    KEPT GetMasterVolume() const { return mMixer->GetVolume(); }
     U32 GetMaxChannels() const { return mMixer->GetMaximumChannelCount(); }
-    float GetPan(U32 instanceID);
-    float GetPan(SESMInstanceNode *instance);
+    KEPT GetPan(U32 instanceID);
+    KEPT GetPan(SESMInstanceNode *instance);
     FSPath *GetPath() const { return mPath; }
-    float GetPitch(U32 instanceID);
-    float GetPitch(SESMInstanceNode *instance);
+    KEPT GetPitch(U32 instanceID);
+    KEPT GetPitch(SESMInstanceNode *instance);
     U32 GetSampleID(U32 instanceID);
     U32 GetSampleID(SESMInstanceNode *instance);
     U32 GetSampleRate(U32 instanceID);
     SESMInstanceNode *GetAndReferenceSoundInstance(U32 instanceID);
     S32 GetTimeLeftInMilli(U32 instanceID);
     S32 GetTotalPlayTimeInMilli(U32 sampleID);
-    float GetVolume(U32 instanceID);
+    KEPT GetVolume(U32 instanceID);
 
     // The same file once is the same sample, and has to be unloaded as often
     U32 Load(const UString &name, U32 category, U32 maxInstances);
@@ -90,8 +90,8 @@ protected:
     static void DestroySoundInstance(SESMInstanceNode *instance);
     static SESMInstanceNode *GetNewSoundInstance();
     U32 GetCategoryPriority(U32 category);
-    float GetVolume2(U32 instanceID);
-    float GetVolume2(SESMInstanceNode *instance);
+    KEPT GetVolume2(U32 instanceID);
+    KEPT GetVolume2(SESMInstanceNode *instance);
 
     static TSCriticalSection *sSoundNodePoolLock;
 

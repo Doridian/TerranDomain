@@ -48,10 +48,10 @@ public:
         result.mY = mZ * other.mX - mX * other.mZ;
         result.mZ = mX * other.mY - mY * other.mX;
     }
-    float DotProduct(const GEVector &other) const { return mX * other.mX + mY * other.mY + mZ * other.mZ; }
+    KEPT DotProduct(const GEVector &other) const { return mX * other.mX + mY * other.mY + mZ * other.mZ; }
 
-    float GetMagnitude() const { return UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ)); }
-    float GetMagnitudeSquared() const { float square = mX * mX + mY * mY + mZ * mZ; return square; }
+    KEPT GetMagnitude() const { return UMFastMath::Sqrt(UM_SQUARE(mX) + UM_SQUARE(mY) + UM_SQUARE(mZ)); }
+    KEPT GetMagnitudeSquared() const { float square = mX * mX + mY * mY + mZ * mZ; return square; }
     void Normalize();
 
     float GetX() const { return mX; }

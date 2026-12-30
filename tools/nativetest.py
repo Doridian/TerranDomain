@@ -86,6 +86,7 @@ def key(name: str) -> str:
             depth += {"<": 1, ">": -1}.get(name[end], 0)
             end += 1
         name = name[:at] + name[end:]
+    name = name.replace("DrawTextA", "DrawText")        # windows.h has a macro there
     name = re.sub(r"\bconst\b|\b__\w+(?=[ *])|\(void\)$", lambda m: "()" if m[0] == "(void)" else "", name)
     return re.sub(r"\s", "", name)
 

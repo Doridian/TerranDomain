@@ -35,7 +35,7 @@ GEFontBitmap::GEFontBitmap(GERasterizer *rasterizer, GEFont *font, U32 screen)
     U32 destination;
     HGDIOBJ oldFont;
     TEXTMETRIC metrics;
-    float textHeight;
+    KEPT textHeight;
 
     rasterizer->GetBlending(source, destination, screen);
     rasterizer->SetBlending(4, 5, screen);

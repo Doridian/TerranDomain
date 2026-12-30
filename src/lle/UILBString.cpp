@@ -16,7 +16,7 @@ S32 UILBString::DrawText()
     rectangle = mCopiedTextRectangle;
     rectangle.SetRight(rectangle.GetRight() + 1.0f);
     for (; i < mListDrawCount; i++) {
-        float top = i * lineHeight + mCopiedTextRectangle.GetTop();
+        KEPT top = i * lineHeight + mCopiedTextRectangle.GetTop();
         rectangle.SetTop(top);
         rectangle.SetBottom(top + lineHeight);
         mCopiedText->SetLocation(rectangle.GetTopLeft());

@@ -295,7 +295,7 @@ U32 SESoundManager::DumpLowerPrioritySample(U32 sampleID, bool isLooping)
                         lower.mSecondsLeft = FLT_MAX;
                     }
                 } else {
-                    float seconds = GetTimeLeftInMilli(node) * 0.001f;
+                    KEPT seconds = GetTimeLeftInMilli(node) * 0.001f;
                     if (seconds < lower.mSecondsLeft) {
                         lower.mIsLooping = false;
                         lower.mSecondsLeft = seconds;
@@ -310,7 +310,7 @@ U32 SESoundManager::DumpLowerPrioritySample(U32 sampleID, bool isLooping)
                         same.mSecondsLeft = FLT_MAX;
                     }
                 } else {
-                    float seconds = GetTimeLeftInMilli(node) * 0.001f;
+                    KEPT seconds = GetTimeLeftInMilli(node) * 0.001f;
                     if (seconds < same.mSecondsLeft) {
                         same.mIsLooping = false;
                         same.mSecondsLeft = seconds;
@@ -516,7 +516,7 @@ U32 SESoundManager::GetNumberOfInstances(U32 sampleID)
     return result;
 }
 
-float SESoundManager::GetPan(U32 instanceID)
+KEPT SESoundManager::GetPan(U32 instanceID)
 {
     U32 index;
     float result;
@@ -535,7 +535,7 @@ float SESoundManager::GetPan(U32 instanceID)
     return result;
 }
 
-float SESoundManager::GetPan(SESMInstanceNode *instance)
+KEPT SESoundManager::GetPan(SESMInstanceNode *instance)
 {
     float result = 0.0f;
     if (instance != 0) {
@@ -549,7 +549,7 @@ float SESoundManager::GetPan(SESMInstanceNode *instance)
     return result;
 }
 
-float SESoundManager::GetPitch(U32 instanceID)
+KEPT SESoundManager::GetPitch(U32 instanceID)
 {
     U32 index;
     float result;
@@ -568,7 +568,7 @@ float SESoundManager::GetPitch(U32 instanceID)
     return result;
 }
 
-float SESoundManager::GetPitch(SESMInstanceNode *instance)
+KEPT SESoundManager::GetPitch(SESMInstanceNode *instance)
 {
     float result = 0.0f;
     if (instance != 0) {
@@ -741,7 +741,7 @@ S32 SESoundManager::GetTotalPlayTimeInMilli(SESMInstanceNode *instance)
     return total;
 }
 
-float SESoundManager::GetVolume(U32 instanceID)
+KEPT SESoundManager::GetVolume(U32 instanceID)
 {
     mLock->Enter();
     float result = GetVolume2(instanceID);
@@ -749,13 +749,13 @@ float SESoundManager::GetVolume(U32 instanceID)
     return result;
 }
 
-float SESoundManager::GetVolume2(U32 instanceID)
+KEPT SESoundManager::GetVolume2(U32 instanceID)
 {
     U32 index;
     SESMInstanceNode *node = GetPlayingInstance(instanceID, &index);
     if (node == 0)
         node = GetPausedInstance(instanceID, 0);
-    float result;
+    KEPT result;
     if (node != 0) {
         if (node->mSample != 0)
             result = node->mSample->GetVolume();
@@ -766,9 +766,9 @@ float SESoundManager::GetVolume2(U32 instanceID)
     return result;
 }
 
-float SESoundManager::GetVolume2(SESMInstanceNode *instance)
+KEPT SESoundManager::GetVolume2(SESMInstanceNode *instance)
 {
-    float result = 1.0f;
+    KEPT result = 1.0f;
     if (instance != 0) {
         if (instance->mSample != 0)
             result = instance->mSample->GetVolume();
@@ -1129,7 +1129,7 @@ U32 SESoundManager::Scavenger(void *inThisObject)
                         if (freeCount == 0)
                             break;
                         SESMInstanceNode *node = self->mPausedInstances[j];
-                        float volume;
+                        KEPT volume;
                         if (node->mSample != 0)
                             volume = node->mSample->GetVolume();
                         else

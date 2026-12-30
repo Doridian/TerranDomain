@@ -67,9 +67,9 @@ U32 SECD::GetTrackCount()
     return count;
 }
 
-float SECD::GetVolume()
+KEPT SECD::GetVolume()
 {
-    float volume = 0.0f;
+    KEPT volume = 0.0f;
 
     switch (mVolume.mType) {
     case kSECDNoVolume:

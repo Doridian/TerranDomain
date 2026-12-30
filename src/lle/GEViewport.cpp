@@ -99,14 +99,14 @@ void GEViewport::ComputeOrthographicMatrix()
     if (mRearClippingDistance == 0.0f)
         return;
 
-    float depthScale = 1.0f / (mRearClippingDistance - mFrontClippingDistance);
+    KEPT depthScale = 1.0f / (mRearClippingDistance - mFrontClippingDistance);
     mOrthographicScale = mOrthographicRectangle.GetRight() != mOrthographicRectangle.GetLeft()
         ? 2.0f / (mOrthographicRectangle.GetRight() - mOrthographicRectangle.GetLeft()) : 2.0f;
-    float scale = depthScale;
+    KEPT scale = depthScale;
     mOrthographicDepthScale = scale;
     mOrthographicDepthOffset = -(depthScale * mFrontClippingDistance);
 
-    float halfWidth = (mOrthographicRectangle.GetRight() - mOrthographicRectangle.GetLeft()) * 0.5f;
+    KEPT halfWidth = (mOrthographicRectangle.GetRight() - mOrthographicRectangle.GetLeft()) * 0.5f;
     float height = mRearClippingDistance - mFrontClippingDistance;
     mOrthographicDenormalization.SetElement(0, 0, mCamera.GetElement(0, 0) * halfWidth);
     mOrthographicDenormalization.SetElement(0, 1, mCamera.GetElement(0, 2) * halfWidth);
@@ -149,7 +149,7 @@ void GEViewport::ComputePerspectiveMatrix()
     mPerspectiveDepthScale = mRearClippingDistance / depth;
     mPerspectiveDepthOffset = -(mPerspectiveDepthScale * mFrontClippingDistance);
 
-    float width = 1.0f / mPerspectiveScale;
+    KEPT width = 1.0f / mPerspectiveScale;
     float relativeDepth = depth / mRearClippingDistance;
     mPerspectiveDenormalization.SetElement(0, 0, mCamera.GetElement(0, 0) * width);
     mPerspectiveDenormalization.SetElement(0, 1, mCamera.GetElement(0, 2) * width);

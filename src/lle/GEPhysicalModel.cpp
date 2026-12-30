@@ -161,7 +161,7 @@ bool GEPhysicalModel::Intersects(const GETransformation &location, const GEModel
         } else
             location.Apply(model->GetInternalTransform(frame), transform);
 
-        float x = 1.0f / (xScale * xScale);
+        KEPT x = 1.0f / (xScale * xScale);
         float y = 1.0f / (yScale * yScale);
         float z = 1.0f / (zScale * zScale);
         inverse.SetElement(0, 0, transform.GetElement(0, 0) * x);
@@ -188,7 +188,7 @@ bool GEPhysicalModel::Intersects(const GETransformation &location, const GEModel
         inverse.SetY(inversePosition.GetY());
         inverse.SetZ(inversePosition.GetZ());
 
-        float greatest = xScale > yScale ? xScale : yScale;
+        KEPT greatest = xScale > yScale ? xScale : yScale;
         if (greatest <= zScale)
             greatest = zScale;
         intersects = Intersects(mLocation, mModel, transform, inverse, greatest, model, frame, detail);
@@ -197,7 +197,7 @@ bool GEPhysicalModel::Intersects(const GETransformation &location, const GEModel
                                     zScale);
     }
     if (!intersects && withLine && model->GetParentModel() == 0) {
-        float least = xScale;
+        KEPT least = xScale;
         if (yScale < least)
             least = yScale;
         if (zScale < least)
@@ -385,7 +385,7 @@ bool GEPhysicalModel::Intersects(const GEViewport &viewport, bool orthographic) 
     if (!orthographic) {
         transform.Apply(mModel->GetCenterPoint(), point);
         view.GetCameraInverse().Apply(point, cameraPoint);
-        float radius = mModel->GetBoundingRadius(mFrame) * mScale;
+        KEPT radius = mModel->GetBoundingRadius(mFrame) * mScale;
         left.Scale(radius, left);
         right.Scale(radius, right);
         top.Scale(radius, top);

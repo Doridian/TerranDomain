@@ -47,19 +47,19 @@ public:
     void Apply(const GE3DLine &line, GE3DLine &result) const;
     void Apply(const GE3DPlane &plane, GE3DPlane &result) const;
 
-    float DistanceTo(const GE3DPoint &point) const
+    KEPT DistanceTo(const GE3DPoint &point) const
     {
         return (float)sqrt((point.GetX() - GetX()) * (point.GetX() - GetX())
                            + (point.GetY() - GetY()) * (point.GetY() - GetY())
                            + (point.GetZ() - GetZ()) * (point.GetZ() - GetZ()));
     }
-    float DistanceTo(const GETransformation &other) const { return UMFastMath::Sqrt(DistanceSquaredTo(other)); }
-    float DistanceSquaredTo(const GE3DPoint &point) const
+    KEPT DistanceTo(const GETransformation &other) const { return UMFastMath::Sqrt(DistanceSquaredTo(other)); }
+    KEPT DistanceSquaredTo(const GE3DPoint &point) const
     {
         return (point.GetX() - GetX()) * (point.GetX() - GetX()) + (point.GetY() - GetY()) * (point.GetY() - GetY())
             + (point.GetZ() - GetZ()) * (point.GetZ() - GetZ());
     }
-    float DistanceSquaredTo(const GETransformation &other) const
+    KEPT DistanceSquaredTo(const GETransformation &other) const
     {
         return (GetX() - other.GetX()) * (GetX() - other.GetX()) + (GetY() - other.GetY()) * (GetY() - other.GetY())
             + (GetZ() - other.GetZ()) * (GetZ() - other.GetZ());
@@ -91,9 +91,9 @@ public:
         mElements[2][3] = z + mElements[2][3];
     }
 
-    float GetYaw() const { return UMArcTan2(mElements[1][0], mElements[0][0]); }
-    float GetPitch() const { return UMArcCos(-mElements[2][1]) - kUMHalfPi; }
-    float GetRoll() const { return UMArcTan2(mElements[2][0], mElements[0][0]); }
+    KEPT GetYaw() const { return UMArcTan2(mElements[1][0], mElements[0][0]); }
+    KEPT GetPitch() const { return UMArcCos(-mElements[2][1]) - kUMHalfPi; }
+    KEPT GetRoll() const { return UMArcTan2(mElements[2][0], mElements[0][0]); }
     void ConvertToOrientation(GEOrientation &orientation) const;
 
     // about its own axes, and about the space's

@@ -18,7 +18,7 @@ public:
     static S32 UseMixer(SEMixer *mixer);        // 0 for none
 
     SEConductor &GetConductor() { return mConductor; }
-    float GetCPUUsage() { return mGetCPUUsage(); }
+    KEPT GetCPUUsage() { return mGetCPUUsage(); }
     IDirectSound *GetDirectSoundInterface() { return mGetDirectSoundInterface(); }
     const UString &GetName() { return mModule->GetName(); }
     bool IsValid() { return mModule->IsValid(); }
@@ -49,7 +49,7 @@ private:
         return mGetSamplePlayBackTime(sample, total, left);
     }
     U32 GetSampleOffset(SESample *sample) { return mGetSampleOffset(sample); }
-    float GetVolume() const { return mGetVolume(); }
+    KEPT GetVolume() const { return mGetVolume(); }
     void InitializeMixer(GEWindow *window) { mInitializeMixer(window); }
     S32 IsChannelBusyPlaying(U32 channel) { return mIsChannelBusyPlaying(channel); }
     S32 LoadWaveData(FSFileSpec *file, SESample *sample) { return mLoadWaveData(file, sample); }

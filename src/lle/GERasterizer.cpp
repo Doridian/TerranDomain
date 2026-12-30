@@ -68,14 +68,14 @@ S32 GERasterizer::Deactivate()
     return keseOK;
 }
 
-float GERasterizer::GetPixelSize(GEModel *model, GEViewport *viewport, GETransformation &transform, float scale,
+KEPT GERasterizer::GetPixelSize(GEModel *model, GEViewport *viewport, GETransformation &transform, float scale,
                                  bool orthographic)
 {
     GE3DPoint cameraPoint;
     GE3DPoint point;
     float radius;
     float left;
-    float width;
+    KEPT width;
     float x;
     float w;
 
@@ -101,7 +101,7 @@ float GERasterizer::GetPixelSize(GEModel *model, GEViewport *viewport, GETransfo
     return width >= 0.0f ? viewport->GetHalfWidth() * width : viewport->GetHalfWidth() * 2.0f;
 }
 
-float GERasterizer::GetPixelSize(const GEPhysicalModel &physicalModel, GEViewport &viewport, bool orthographic)
+KEPT GERasterizer::GetPixelSize(const GEPhysicalModel &physicalModel, GEViewport &viewport, bool orthographic)
 {
     GE3DPoint cameraPoint;
     float scale = physicalModel.GetScale();
@@ -111,7 +111,7 @@ float GERasterizer::GetPixelSize(const GEPhysicalModel &physicalModel, GEViewpor
     GETransformation transform(false);
     float radius;
     float left;
-    float width;
+    KEPT width;
     float x;
     float w;
 
@@ -152,11 +152,11 @@ void GERasterizer::IsOrthographicModelVisible(GEModel *model, GEViewport *viewpo
     GERectangle rectangle;
     GEBoundingBox box;
     GETransformation cameraTransform(false);
-    float scale;
+    KEPT scale;
     float top;
     float bottom;
-    float left;
-    float right;
+    KEPT left;
+    KEPT right;
 
     front = viewport->GetFrontClippingDistance();
     rear = viewport->GetRearClippingDistance();

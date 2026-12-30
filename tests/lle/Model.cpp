@@ -192,11 +192,11 @@ static void PutModel(Test &t, GEModel *model)
         }
         Vertices *vertices = (Vertices *)model->mVertexArrays[i];
         t.Put(vertices->mType);
-        t.PutFloats(vertices->mVertices, vertices->mSize * sizeof(Vertex));
+        t.PutFloats(vertices->mVertices, vertices->mSize * sizeof(ArrayVertex));
         if (model->mTagPointCount > 0)
             t.PutFloats(model->mTagPoints[i], model->mTagPointCount * sizeof(GE3DPoint));
     }
-    t.Put(model->mGraphicsBoundingBox - model->mBoundingBoxes);
+    t.Put(model->mGraphicsBoundingBox == model->mBoundingBoxes);
     t.Put(model->mGraphicsTagPoints == model->mTagPoints[0]);
     for (i = 0; i < model->mLODCount; i++) {
         Polygons *polygons = (Polygons *)model->mPolygonArrays[i];
@@ -681,7 +681,7 @@ DIFFTEST(RhombusRotation, "GERhombus::ComputeRotation")
         rhombus->mRotation = t.OneIn(4) ? 0.0f : t.RandomFloat(-7.0f, 7.0f);
         ((Vertices *)rhombus->mVertexArray)->mVertices[t.Random(0, 3)].mPoint.SetZ(t.RandomFloat(-1.0f, 1.0f));
         (rhombus->*rotate)();
-        t.PutFloats(((Vertices *)rhombus->mVertexArray)->mVertices, 4 * sizeof(Vertex));
+        t.PutFloats(((Vertices *)rhombus->mVertexArray)->mVertices, 4 * sizeof(ArrayVertex));
         t.Put(rhombus->mRotation);
     }
     (rhombus->*destroy)();

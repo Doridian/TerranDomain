@@ -294,12 +294,8 @@ BOOL ResetEvent(HANDLE handle) { return ChangeEvent(handle, false); }
 // The game's one mutex only says to a second copy that there is a first; nobody waits for it.
 HANDLE CreateMutex(void *, BOOL, LPCSTR) { return new PlatformHandle; }
 
-DWORD WaitForMultipleObjects(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds)
+DWORD PlatformWait(DWORD count, const HANDLE *handles, DWORD milliseconds)
 {
-    if (all && count > 1) {     // nobody does
-        Fail();
-        return WAIT_FAILED;
-    }
     std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
     if (milliseconds != INFINITE)
         end += std::chrono::milliseconds(milliseconds);
@@ -318,10 +314,16 @@ DWORD WaitForMultipleObjects(DWORD count, const HANDLE *handles, BOOL all, DWORD
     }
 }
 
-DWORD WaitForSingleObject(HANDLE handle, DWORD milliseconds)
+DWORD WaitForMultipleObjects(DWORD count, const HANDLE *handles, BOOL all, DWORD milliseconds)
 {
-    return WaitForMultipleObjects(1, &handle, FALSE, milliseconds);
+    if (all && count > 1) {     // nobody does
+        Fail();
+        return WAIT_FAILED;
+    }
+    return PlatformWait(count, handles, milliseconds);
 }
+
+DWORD WaitForSingleObject(HANDLE handle, DWORD milliseconds) { return PlatformWait(1, &handle, milliseconds); }
 
 // --- locks within the process
 

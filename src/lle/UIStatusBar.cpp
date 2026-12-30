@@ -95,7 +95,7 @@ void UIStatusBar::SetCurrentRangeValue(S32 value)
 {
     GERectangle rectangle;
     float part;
-    float width;
+    KEPT width;
 
     if (value < mMinRange)
         value = mMinRange;

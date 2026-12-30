@@ -128,7 +128,7 @@ public:
     const GEColor &GetVertexColor(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return mColorTable[row.mPoints[x - row.mStart].mColorIndex]; }
     GEVector *GetVertexNormal(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return row.mPoints[x - row.mStart].mNormal; }
     const GEColor &GetWaterColor(U32, U32) const { return mWaterColor; }
-    float GetZ(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return row.mPoints[x - row.mStart].mZ; }
+    KEPT GetZ(U32 x, U32 y) const { const GETMPointRow &row = mPointRows[y]; return row.mPoints[x - row.mStart].mZ; }
     void SetZ(U32 x, U32 y, float z)
     {
         mPointRows[y].mPoints[x - mPointRows[y].mStart].mZ = z;
@@ -184,7 +184,7 @@ public:
 
     // anywhere on the ground
     void GetMeshNormal(float x, float y, GEVector &normal) const;
-    float GetMeshZ(float x, float y) const;
+    KEPT GetMeshZ(float x, float y) const;
     void GetClosestTile(const GE3DLine &line, S32 &x, S32 &y) const;
     void GetClosestTile(const GE3DPoint &point, S32 &x, S32 &y) const;
     bool Intersects(const GE3DLine &line, float &at) const;

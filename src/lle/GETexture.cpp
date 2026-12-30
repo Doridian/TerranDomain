@@ -515,7 +515,7 @@ void GETexture::SetFrame(U32 frame)
     if (mFrameFormat == kFramesAsTextures)
         mFrameTexture = mFrames[frame];
     else {
-        float position = (float)frame / (float)mFramesPerRow;
+        KEPT position = (float)frame / (float)mFramesPerRow;
         float row = (float)(U32)position;
         mFrameTopLeftCorner.SetU(position - row);
         mFrameTopLeftCorner.SetV(row / (float)mFramesPerRow);

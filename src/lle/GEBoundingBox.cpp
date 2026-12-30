@@ -6,7 +6,7 @@
 void GEBoundingBox::ComputeDimensions()
 {
     if (mBottomLeftFront.GetX() > mTopRightBack.GetX()) {
-        float x = mBottomLeftFront.GetX();
+        KEPT x = mBottomLeftFront.GetX();
         mBottomLeftFront.SetX(mTopRightBack.GetX());
         mTopRightBack.SetX(x);
     }

@@ -74,12 +74,12 @@ public:
         result.SetY(other.mY - mY);
         result.SetZ(other.mZ - mZ);
     }
-    float DistanceTo(const GE3DPoint &other) const
+    KEPT DistanceTo(const GE3DPoint &other) const
     {
         return UMFastMath::Sqrt((mX - other.mX) * (mX - other.mX) + (mY - other.mY) * (mY - other.mY)
                                 + (mZ - other.mZ) * (mZ - other.mZ));
     }
-    float DistanceToSquared(const GE3DPoint &other) const
+    KEPT DistanceToSquared(const GE3DPoint &other) const
     {
         return (mX - other.mX) * (mX - other.mX) + (mY - other.mY) * (mY - other.mY)
             + (mZ - other.mZ) * (mZ - other.mZ);

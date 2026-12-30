@@ -66,12 +66,12 @@ public:
     void *GetData() { return mFrameTexture->mData; }
     U32 GetFrame() const { return mFrame; }
     U32 GetFrameCount() const { return mFrameCount; }
-    float GetFrameHeight() const { return mFrameTexture->mSurface->GetHeight() * mFrameUVSize; }
+    KEPT GetFrameHeight() const { return mFrameTexture->mSurface->GetHeight() * mFrameUVSize; }
     GESurface *GetFrameSurface() const { return mFrameTexture->mSurface; }
     GETexture *GetFrameTexture(U32 frame) const { return mFrameFormat == kFramesAsTextures ? mFrames[frame] : mFrames[0]; }
     const GETextureCoordinate &GetFrameTopLeftCorner() const { return mFrameTopLeftCorner; }
     float GetFrameUVSize() const { return mFrameUVSize; }
-    float GetFrameWidth() const { return mFrameTexture->mSurface->GetWidth() * mFrameUVSize; }
+    KEPT GetFrameWidth() const { return mFrameTexture->mSurface->GetWidth() * mFrameUVSize; }
     U32 GetHeight() const { return mSurface->GetHeight(); }
     bool GetIsCompressed() const { return mFrameTexture->mIsCompressed; }
     bool GetIsPromoted() const { return mFrameTexture->mIsPromoted; }

@@ -112,8 +112,8 @@ void GEBitmap::ComputeStretchedCoordsAndScale(const GERectangle &whole, const GE
     GETexture *texture = mTextures[screen];
     float fullWidth = (float)(texture->GetWidth() << texture->GetNumMipLevelsToDrop());
     float fullHeight = (float)(texture->GetHeight() << texture->GetNumMipLevelsToDrop());
-    float width = (float)texture->GetWidth();
-    float height = (float)texture->GetHeight();
+    KEPT width = (float)texture->GetWidth();
+    KEPT height = (float)texture->GetHeight();
 
     leftTop.SetU(((part.GetLeft() - whole.GetLeft()) / (whole.GetWidth() + 1.0f) * textureRectangle.GetWidth()
                   + textureRectangle.GetLeft()) / fullWidth);

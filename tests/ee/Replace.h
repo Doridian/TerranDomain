@@ -14,10 +14,10 @@
 // stays: such a test is only for Wine. x86-64 only.
 static void WriteJump(void *from, void *to)
 {
-    static const unsigned char kJump[6] = { 0xff, 0x25, 0, 0, 0, 0 };       // jmp to the address behind it
-    unsigned char code[14];
-    memcpy(code, kJump, 6);
-    memcpy(code + 6, &to, 8);
+    char code[5];               // functions can be 8 bytes apart; the program isn't larger than a jump
+    S32 distance = (S32)((char *)to - ((char *)from + 5));
+    code[0] = (char)0xe9;
+    memcpy(code + 1, &distance, 4);
     size_t page = sysconf(_SC_PAGESIZE);
     char *start = (char *)((UPTR)from & ~(UPTR)(page - 1));
     mprotect(start, (char *)from + sizeof(code) - start, PROT_READ | PROT_WRITE | PROT_EXEC);

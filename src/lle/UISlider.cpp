@@ -43,7 +43,7 @@ void UISlider::ButtonUp()
     if (mIsDragging) {
         mIsDragging = false;
     } else if (mRectangle.Contains(GetMouseLocation())) {
-        float mouse;
+        KEPT mouse;
         if (mStyle == kSliderVertical) {
             mouse = GetMouseLocation().GetY();
             if (mouse < mThumbRectangle.GetTop())

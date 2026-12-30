@@ -35,7 +35,7 @@ static void PutArray(Test &t, const Array &array)
     t.Put(array.mFirst);
     t.Put(array.mSize);
     t.Put(array.mBuckets.size());
-    t.Put(array.mBuckets.capacity());
+    t.PutOwn(array.mBuckets.capacity());
     for (U32 i = 0; i < array.mBuckets.size(); i++) {
         if (array.mBuckets[i] != 0)
             PutRanges(t, *array.mBuckets[i]);

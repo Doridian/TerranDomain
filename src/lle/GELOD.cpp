@@ -22,7 +22,7 @@ GELODPolygon::GELODPolygon(GELODVertex *first, GELODVertex *second, GELODVertex 
     mVertices[2]->AddAdjacentPolygon(this);
 }
 
-float GELODPolygon::ComputeArea()
+KEPT GELODPolygon::ComputeArea()
 {
     GEVector first;
     GEVector second;
@@ -227,7 +227,7 @@ void GELODMetaVertex::ComputeAllCollapseCosts(UList<GELODMetaVertex *> &metaVert
         node->mData->mMinEdgeToCollapseCost = FLT_MAX;
         UListNode<GELODMetaVertex *> *adjacent = node->mData->GetAdjacentVertexListHead();
         for (; adjacent != 0; adjacent = adjacent->mNext) {
-            float cost = node->mData->ComputeEdgeCollapseCost(adjacent->mData);
+            KEPT cost = node->mData->ComputeEdgeCollapseCost(adjacent->mData);
             if (cost < node->mData->mMinEdgeToCollapseCost) {
                 node->mData->mMinEdgeToCollapseCost = cost;
                 node->mData->mMinEdgeToCollapse = adjacent->mData;
@@ -240,7 +240,7 @@ void GELODMetaVertex::ComputeAllCollapseCosts(UList<GELODMetaVertex *> &metaVert
 
 // The length of the edge, times how much its triangles bend: 0 when they lie in
 // one plane, 1 on a border.
-float GELODMetaVertex::ComputeEdgeCollapseCost(GELODMetaVertex *other)
+KEPT GELODMetaVertex::ComputeEdgeCollapseCost(GELODMetaVertex *other)
 {
     GEVector sum;
     UList<GELODPolygon *> polygons;
@@ -262,7 +262,7 @@ float GELODMetaVertex::ComputeEdgeCollapseCost(GELODMetaVertex *other)
     }
 
     for (polygon = polygons.GetFirst(); polygon != 0; polygon = polygon->mNext) {
-        float least = 1.0f;
+        KEPT least = 1.0f;
         for (side = shared.GetFirst(); side != 0; side = side->mNext)
             least = GE_MIN(least, (1.0f - polygon->mData->GetNormal().DotProduct(side->mData->GetNormal())) * 0.5f);
         if (curvature <= least)

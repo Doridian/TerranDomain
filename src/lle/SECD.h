@@ -43,7 +43,7 @@ public:
 
     bool GetHasVolumeControl() { return mVolume.mType != kSECDNoVolume; }
     U32 GetTrackCount();        // 0 while it's busy, too
-    float GetVolume();          // 0 to 1
+    KEPT GetVolume();          // 0 to 1
     bool IsBusy() const { return mIsBusy; }
     S32 Pause();
     S32 Play();                 // up to what the last seek set

@@ -49,8 +49,8 @@ public:
     void SetRight(U32 type, float offset) { mRight = offset; mRightType = type; }
 
 private:
-    float GetHorizontalPoint(const GERectangle &container, U32 type, float offset) const;
-    float GetVerticalPoint(const GERectangle &container, U32 type, float offset) const;
+    KEPT GetHorizontalPoint(const GERectangle &container, U32 type, float offset) const;
+    KEPT GetVerticalPoint(const GERectangle &container, U32 type, float offset) const;
 
     float mLeft;
     float mRight;

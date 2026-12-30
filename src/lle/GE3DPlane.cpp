@@ -64,7 +64,7 @@ bool GE3DPlane::IsPointOnPlane(const GE3DPoint &point) const
 {
     GEVector offset(point.GetX() - mPoint.GetX(), point.GetY() - mPoint.GetY(), point.GetZ() - mPoint.GetZ());
     offset.Normalize();
-    float cosine = mNormal.DotProduct(offset);
+    KEPT cosine = mNormal.DotProduct(offset);
     return cosine > -0.000001f && cosine < 0.000001f;
 }
 

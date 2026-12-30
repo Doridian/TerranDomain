@@ -19,10 +19,10 @@ bool GE3DLine::Intersects(const GE3DPoint &center, float radius, float &at) cons
     if (discriminant < 0.0f)
         return false;
     if (discriminant > 0.0f) {
-        float root = (float)sqrt(discriminant);
-        float scale = 1.0f / (2.0f * a);
+        KEPT root = (float)sqrt(discriminant);
+        KEPT scale = 1.0f / (2.0f * a);
         float first = (root - b) * scale;
-        float second = (-b - root) * scale;
+        KEPT second = (-b - root) * scale;
         if (UMAbs(first) < UMAbs(second))
             at = first;
         else
@@ -45,10 +45,10 @@ bool GE3DLine::Intersects(const GE3DLine &other, float &at, float &otherAt) cons
     float crossXZ = mDirection.GetX() * other.mDirection.GetZ() - other.mDirection.GetX() * mDirection.GetZ();
     float crossYZ = mDirection.GetY() * other.mDirection.GetZ() - other.mDirection.GetY() * mDirection.GetZ();
 
-    float scale;
+    KEPT scale;
     float first;
-    float second;
-    float distance;
+    KEPT second;
+    KEPT distance;
 
     // in the first plane that shows them crossing; then the third coordinate has to agree
     if ((crossXY >= -kNearZero && crossXY <= kNearZero)
@@ -104,7 +104,7 @@ bool GE3DLine::Intersects(const GE3DLine &other, float &at, float &otherAt) cons
 bool GE3DLine::IntersectsIn2D(const GE3DLine &other, float &at, float &otherAt) const
 {
     GE2DPoint offset(mStart.GetX() - other.mStart.GetX(), mStart.GetY() - other.mStart.GetY());
-    float cross = mDirection.GetX() * other.mDirection.GetY() - mDirection.GetY() * other.mDirection.GetX();
+    KEPT cross = mDirection.GetX() * other.mDirection.GetY() - mDirection.GetY() * other.mDirection.GetX();
     bool result;
 
     if (cross != 0.0f) {
@@ -133,7 +133,7 @@ bool GE3DLine::Intersects(const GE3DPlane &plane, float &at) const
 
 bool GE3DLine::SolveForX(float x, float &at) const
 {
-    float slope = mDirection.GetX();
+    KEPT slope = mDirection.GetX();
     if (slope != 0.0f) {
         at = (x - mStart.GetX()) / slope;
         return true;
@@ -143,7 +143,7 @@ bool GE3DLine::SolveForX(float x, float &at) const
 
 bool GE3DLine::SolveForX(float x, float &at, GE3DPoint &point) const
 {
-    float slope = mDirection.GetX();
+    KEPT slope = mDirection.GetX();
     if (slope != 0.0f) {
         at = (x - mStart.GetX()) / slope;
         point.SetX(x);
@@ -156,7 +156,7 @@ bool GE3DLine::SolveForX(float x, float &at, GE3DPoint &point) const
 
 bool GE3DLine::SolveForY(float y, float &at) const
 {
-    float slope = mDirection.GetY();
+    KEPT slope = mDirection.GetY();
     if (slope != 0.0f) {
         at = (y - mStart.GetY()) / slope;
         return true;
@@ -166,7 +166,7 @@ bool GE3DLine::SolveForY(float y, float &at) const
 
 bool GE3DLine::SolveForY(float y, float &at, GE3DPoint &point) const
 {
-    float slope = mDirection.GetY();
+    KEPT slope = mDirection.GetY();
     if (slope != 0.0f) {
         at = (y - mStart.GetY()) / slope;
         point.SetX(mStart.GetX() + mDirection.GetX() * at);
@@ -179,7 +179,7 @@ bool GE3DLine::SolveForY(float y, float &at, GE3DPoint &point) const
 
 bool GE3DLine::SolveForZ(float z, float &at) const
 {
-    float slope = mDirection.GetZ();
+    KEPT slope = mDirection.GetZ();
     if (slope != 0.0f) {
         at = (z - mStart.GetZ()) / slope;
         return true;
@@ -189,7 +189,7 @@ bool GE3DLine::SolveForZ(float z, float &at) const
 
 bool GE3DLine::SolveForZ(float z, float &at, GE3DPoint &point) const
 {
-    float slope = mDirection.GetZ();
+    KEPT slope = mDirection.GetZ();
     if (slope != 0.0f) {
         at = (z - mStart.GetZ()) / slope;
         point.SetX(mStart.GetX() + mDirection.GetX() * at);

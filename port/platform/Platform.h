@@ -31,4 +31,7 @@ public:
     virtual bool Take() { return true; }
 };
 
+// WaitForMultipleObjects for any of them
+DWORD PlatformWait(DWORD count, const HANDLE *handles, DWORD milliseconds);
+
 #endif

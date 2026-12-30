@@ -109,8 +109,8 @@ public:
     float GetTop() const { return mTop; }
     float GetRight() const { return mRight; }
     float GetBottom() const { return mBottom; }
-    float GetWidth() const { return mRight - mLeft; }
-    float GetHeight() const { return mBottom - mTop; }
+    KEPT GetWidth() const { return mRight - mLeft; }
+    KEPT GetHeight() const { return mBottom - mTop; }
     GE2DPoint GetTopLeft() const { GE2DPoint point(mLeft, mTop); return point; }
     GE2DPoint GetTopRight() const { GE2DPoint point(mRight, mTop); return point; }
     GE2DPoint GetBottomLeft() const { GE2DPoint point(mLeft, mBottom); return point; }

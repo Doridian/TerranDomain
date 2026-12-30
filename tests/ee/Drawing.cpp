@@ -319,14 +319,14 @@ DIFFTEST(Clouds, "EEROTerrain::FUN_00508a49")
     SetUpRenderer(t);
     MakeSky(model, vertices, polygons);
     *sClouds = model;
-    memset(vertices.mVertices, 0, 8 * sizeof(Vertex));
+    memset(vertices.mVertices, 0, 8 * sizeof(ArrayVertex));
     while (t.Case(20000)) {
         sMap->mSize = t.Random(20, 400);
         sMap->mPlayableWidth = t.Random(10, sMap->mSize);
         sLight->mUnknown7c = t.OneIn(20) ? 1.0f : t.RandomFloat(0.0f, 3.0f);
         (*move)();
         t.Put(sLight->mUnknown7c);
-        t.Put(vertices.mVertices, 8 * sizeof(Vertex));
+        t.Put(vertices.mVertices, 8 * sizeof(ArrayVertex));
         t.Put(polygons.mVertices, 30 * sizeof(U32));
     }
 }
@@ -342,7 +342,7 @@ DIFFTEST(Sky, "EEROTerrain::FUN_00509219")
     SetUpRenderer(t);
     MakeSky(model, vertices, polygons);
     *sSky = model;
-    memset(vertices.mVertices, 0, 20 * sizeof(Vertex));
+    memset(vertices.mVertices, 0, 20 * sizeof(ArrayVertex));
     while (t.Case(20000)) {
         if (t.GetCase() % 100 == 0) {
             for (S32 i = 0; i < kSkyRingCount * kTimesOfDay; i++)
@@ -354,7 +354,7 @@ DIFFTEST(Sky, "EEROTerrain::FUN_00509219")
         sLight->mTimeOfDay = t.OneIn(20) ? (float)t.Random(0, 1) : t.RandomFloat(0.0f, 1.0f);
         (*color)();
         t.Put(sHorizon, sizeof(GEColor));
-        t.Put(vertices.mVertices, 20 * sizeof(Vertex));
+        t.Put(vertices.mVertices, 20 * sizeof(ArrayVertex));
     }
 }
 

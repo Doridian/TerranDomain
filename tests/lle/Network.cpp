@@ -117,9 +117,15 @@ static void SetFunctions(void *object, const char *functions, U32 count)
     Game game;
     void **games = *(void ***)&game;
     void **own = *(void ***)object;
-    void **table = (void **)malloc(count * sizeof(void *));
-    for (U32 i = 0; i < count; i++)
-        table[i] = functions[i] == kOwn ? own[i] : games[functions[i]];
+    void **table = (void **)malloc((count + 1) * sizeof(void *));
+    for (U32 i = 0; i < count; i++) {
+#ifdef PORT
+        U32 place = i == 0 ? 0 : i + 1;         // there are two destructors, the first ones
+#else
+        U32 place = i;
+#endif
+        table[place] = functions[i] == kOwn ? own[place] : games[functions[i]];
+    }
     *(void ***)object = table;
 }
 
@@ -151,7 +157,7 @@ template<class T>
 static void PutQueue(Test &t, const T &queue)
 {
     for (U32 field = 1; field < sizeof(queue) / 4; field++)
-        t.Put(((const U32 *)&queue)[field] == 0);
+        t.PutOwn(((const U32 *)&queue)[field] == 0);
 }
 
 static void PutManager(Test &t, NEMessageManager *manager)
@@ -184,15 +190,13 @@ static void PutManager(Test &t, NEMessageManager *manager)
         t.Put((U32)sent.mUnanswered);
     }
     t.Put(manager->mCurrentMessage - manager->mSentMessages);
-    t.Put(&manager->mNextXferID, offsetof(NEMessageManager, mIsWaitingForAll) + 1
-                                     - offsetof(NEMessageManager, mNextXferID));
+    t.Put(&manager->mNextXferID, BYTES_TO(manager, mNextXferID, mIsWaitingForAll));
 }
 
 static void PutServer(Test &t, NESynchronousServer *server)
 {
     t.Put(server->mLastTickReceived);
-    t.Put(&server->mPlayerNumber, offsetof(NESynchronousServer, mDebugInfo)
-                                      - offsetof(NESynchronousServer, mPlayerNumber));
+    t.Put(&server->mPlayerNumber, BYTES_TO(server, mPlayerNumber, mIsMultiplayerSession));
     t.Put(server->mDebugInfo.mPlayers.size());
     for (std::map<unsigned char, NECDIPlayer>::iterator player = server->mDebugInfo.mPlayers.begin();
          player != server->mDebugInfo.mPlayers.end(); ++player)
@@ -220,7 +224,7 @@ static void PutServer(Test &t, NESynchronousServer *server)
     void **end = (void **)&server->mPTRateTuning;
     for (void **pointer = (void **)&server->mMessageManager; pointer != end; pointer++)
         t.Put(*pointer == 0 ? 0 : *pointer == (void *)0xcdcdcdcd ? 1 : 2);
-    t.Put(&server->mPTRateTuning, sizeof(NESynchronousServer) - offsetof(NESynchronousServer, mPTRateTuning));
+    t.Put(&server->mPTRateTuning, BYTES_TO(server, mPTRateTuning, mLaggingIsSerious));
 }
 
 // --- servers

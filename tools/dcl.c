@@ -137,14 +137,14 @@ size_t dcl_explode_up_to(const uint8_t *in, size_t in_size, uint8_t *out, size_t
         s = codes.distance_symbol[peek8(&r)];
         take(&r, codes.distance_bits[s]);
         size_t distance = ((size_t)s << low) + take(&r, low) + 1;
-        if (r.bad || distance > n)
+        if (r.bad)
             return 0;
         if (length > out_max - n) {
             *out_size = n + length;
             return 0;
         }
         for (; length; length--, n++)
-            out[n] = out[n - distance];
+            out[n] = distance > n ? 0 : out[n - distance];      /* PKWARE's window starts as zeros */
     }
 }
 

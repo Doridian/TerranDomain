@@ -8,6 +8,9 @@
 #include "../../src/lle/GEText.h"
 
 #define private public
+#ifdef PORT
+#define protected public                        // for SLOT
+#endif
 #include "../../src/lle/GEBitmap.h"
 #include "../../src/lle/GEFont.h"
 #include "../../src/lle/GERasterizer.h"
@@ -185,17 +188,18 @@ static void *sControlSlots[kSlotCount];
 
 static void SetSlots()
 {
-    sRasterizerSlots[15] = MemberAddress(&Rasterizer::DrawText);
-    sRasterizerSlots[21] = MemberAddress(&Rasterizer::DrawBitmap);
-    sSurfaceSlots[12] = MemberAddress(&Surface::GetHeight);
-    sSurfaceSlots[25] = MemberAddress(&Surface::GetWidth);
-    sFormSlots[1] = MemberAddress(&Form::Activate);
-    sFormSlots[5] = MemberAddress(&Form::Deactivate);
-    sFormSlots[14] = MemberAddress(&Form::Close);
-    sFormSlots[18] = MemberAddress(&Form::Open);
-    sControlSlots[5] = MemberAddress(&Control::CopyData);
-    sControlSlots[7] = MemberAddress(&Control::DrawText);
-    sControlSlots[25] = MemberAddress(&Control::SetDirty);
+    sRasterizerSlots[SLOT(15, (S32 (GERasterizer::*)(GEText *, const GERectangle &, GESurface *))&GERasterizer::Draw)]
+        = MemberAddress(&Rasterizer::DrawText);
+    sRasterizerSlots[SLOT(21, (S32 (GERasterizer::*)(GEBitmap *, U32))&GERasterizer::Draw)] = MemberAddress(&Rasterizer::DrawBitmap);
+    sSurfaceSlots[SLOT(12, &GESurface::GetHeight)] = MemberAddress(&Surface::GetHeight);
+    sSurfaceSlots[SLOT(25, &GESurface::GetWidth)] = MemberAddress(&Surface::GetWidth);
+    sFormSlots[SLOT(1, &UIForm::Activate)] = MemberAddress(&Form::Activate);
+    sFormSlots[SLOT(5, &UIForm::Deactivate)] = MemberAddress(&Form::Deactivate);
+    sFormSlots[SLOT(14, &UIForm::Close)] = MemberAddress(&Form::Close);
+    sFormSlots[SLOT(18, &UIForm::Open)] = MemberAddress(&Form::Open);
+    sControlSlots[SLOT(5, &UIControl::CopyData)] = MemberAddress(&Control::CopyData);
+    sControlSlots[SLOT(7, &UIControl::DrawText)] = MemberAddress(&Control::DrawText);
+    sControlSlots[SLOT(25, &UIControl::SetDirty)] = MemberAddress(&Control::SetDirty);
 }
 
 // --- the objects
