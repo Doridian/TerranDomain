@@ -92,8 +92,9 @@ Everything after it may change the game.
 
 What is in the way, in which order it's built and what each step is tested
 with is in docs/PORT.md. Done, and the same as the original's: the engine without a window (archives, models, textures and the
-tests of its functions), the random maps, and the simulation without a picture (all recorded games on every tick, and
-saved games field by field). Next: the picture.
+tests of its functions), the random maps, and the simulation (all recorded games on every tick, and saved games field by
+field). The window, the renderer, the keyboard and the mouse are there, and the game can be played (docs/RUNNING.md, "The
+port"), without sound. Next: sound, music and films.
 
 SDL3, one modern renderer in place of the two DirectDraw ones, sound, and
 video, then the 64-bit build. Fixes for the original's bugs and limits

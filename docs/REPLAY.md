@@ -190,7 +190,9 @@ tools/nativeplay.py REC --ticks 500 --dump 498-500:build/replay/x.dump
 ```
 
 `port/programs/play.cpp` is the whole game with a renderer, a sound system and a network that do nothing
-(`port/render/`, `port/silent/`). `port/Replay.cpp` does there what the harness does to the original: it starts the
+(`port/render/`, `port/silent/`). With `--draw`, `nativeplay.py` has every eighth tick drawn, in a window that isn't
+shown, with the camera going round the units. The hashes are the same, but for `british` and `future` in the clock, because
+of their films, as when the original draws. `port/Replay.cpp` does there what the harness does to the original: it starts the
 recorded game, gives the orders, calls the ticks one after another and writes the same line of hashes after each. The
 original's hashes are those that `tools/replay.py check` keeps; a recording that was never checked has none.
 

@@ -12,3 +12,6 @@ when it comes in.
 
 | Component | Where it is | Terms |
 | --- | --- | --- |
+| SDL 3 | not here: the port is linked with the system's or `flake.nix`'s | zlib license |
+| FreeType | the same | FreeType License (or GPL 2) |
+| libjpeg-turbo | the same | IJG and BSD 3-clause licenses |

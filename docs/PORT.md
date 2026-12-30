@@ -40,14 +40,16 @@ make portplay                  # the recorded games, against the original's hash
 .env/bin/python -I tools/nativetest.py    # the tests of lle's functions, against what the original did under Wine
 ```
 
-cmake, clang and libjpeg-turbo come from `flake.nix` where they aren't installed.
+cmake, clang, libjpeg-turbo, FreeType and SDL3 come from `flake.nix` where they aren't installed.
 
 | | |
 | --- | --- |
 | `port/platform/` | what of Windows the engine needs, over POSIX: files, threads, events, time. A program names the folder that is `C:`; names of files don't care for case. A file opened without `b` is text as in Windows: `\r\n` is read as `\n`, and Ctrl-Z ends it |
-| `port/render/`, `port/silent/` | a renderer that draws nothing, a sound system and a network that say yes |
+| `port/render/` | the renderer in the place of `src/dx7`: turns models, ground, text and pictures into triangles for a `RenderDevice` (`Device.h`), with one kind of vertex and Direct3D 7's states as they were set. Without a device it draws nothing, as for the recordings |
+| `port/picture/` | the device, OpenGL ES 3.0, and the window, keyboard and mouse, both with SDL3. Only built where there is SDL3 |
+| `port/silent/` | a sound system and a network that say yes |
 | `port/Replay.cpp`, `port/StateHash.cpp` | the recordings in place of the player and the clock, and the hashes of the state |
-| `port/programs/` | a program for each step: `archives`, `media`, `maps`, `play` |
+| `port/programs/` | a program for each step: `archives`, `media`, `maps`, `play`, and the game itself, `terrandomain` ([RUNNING.md](RUNNING.md), "The port") |
 | `port/include/algorithms.h` | `std::sort` and the others whose order is the library's own, from `src/dinkum/algorithm` |
 | `tests/lle/native.tsv` | a hash of what the original did in each test, so that `nativetest.py` runs without the game. `make difftest MOD=lle RECORD=1` writes it, and beside it, in `build/`, the records that say where a test differs |
 
@@ -244,6 +246,38 @@ What has to be replaced, by calls:
 
 Most of it is behind interfaces that the original has: one source calls the registry, one the network.
 
+## The picture
+
+```
+make pictures                    # some ticks of the recordings, ours beside the original's, into build/pictures/
+make pictures REC=skirmish:248 OURS=1
+tools/nativeplay.py --draw       # the recordings with drawing on: the hashes have to stay the same
+```
+
+The same tick is drawn by both with the same view and compared. Between 0.03% and 1.5% of the pixels differ (December
+2026): the water, the effects and the pointer, which go by the clock and differ between two runs of the original, too, and
+the text.
+
+- **Textures are ordered by when they were made** (`src/lle/GETextureOrder.h`). The original sorts them by their address,
+  and draws the ground's layers in that order: another heap gives another beach.
+- **The unused bits of a pixel** (`X8R8G8B8`) aren't part of the transparent color, and a channel of 4 bits is spread over
+  all of 8, so that 15 is 255.
+- **Surfaces stay on the device.** One that was drawn on is read back only when the game locks it. Copies between surfaces
+  and text on them are drawn; letters come from a texture of those used so far (`port/render/Text.cpp`).
+- **`ShowScene` flips**, as in the original's full screen: the pointer's thread saves what is behind the pointer from the
+  first surface, which has to have the picture that is shown.
+- **Pixels are at whole numbers** in Direct3D 7 and at halves in OpenGL, so flat pictures are moved by half a pixel.
+- **Fonts**: the original writes with Windows' Arial, Tahoma, Times New Roman and Courier New. The port takes them if the
+  system or the folder in `TD_FONTS` has them, else Liberation's, which are as wide, and DejaVu Sans Condensed for Tahoma,
+  which is only nearly so.
+- **The mouse** is free: the pointer is where the system has it. It's held only while the game scrolls by dragging.
+- **The window** can have any size; the picture keeps its shape and is scaled. That it gets more to see, menus included, is
+  for later (ROADMAP.md).
+- **The threads** are still the original's: the pointer, the drawing and the physics take turns by its locks.
+
+An unsigned index that goes below 0 wraps to the same place in 32 bits and to 4 GB further in 64: `GETerrainMesh::UpdateFogOfWar`
+did at the map's edge. `SANITIZE=1` with `--draw` finds such.
+
 ## The order to build it in
 
 Each step ends with something that runs and is compared. No step needs the next one.
@@ -262,7 +296,7 @@ Each step ends with something that runs and is compared. No step needs the next 
    functions that say yes. The server and the client talk within the process, or aren't there. *Test: the recordings. First `orders-fire`, the
    shortest (2,500 ticks); then `skirmish` for the computer player; then all. Then saved games: written natively and by the original on the same
    tick, compared section by section.*
-5. **The picture**: SDL3's window and input, the renderer. *Test: pictures beside the original's (`tools/run.py`), and the
+5. *(done)* **The picture**: SDL3's window and input, the renderer. *Test: pictures beside the original's (`tools/run.py`), and the
    recordings again with drawing on: it must not change a hash.*
 6. **Sound, music, films, the menus**, the rest of the program's start and end. *Test: by hand, with
    the lists of docs/GAMECODE.md.*

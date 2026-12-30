@@ -424,6 +424,7 @@ the net, can be trusted.
 | ee:004bd2c4 (the reader of packed units) | Nothing with the game's own messages | Stops only when it's exactly at the size given, so a list that ends within a group is read on, past the message | code | stop at or after the end | no |
 | ee:004c6b0c (`EEWonNet`, a game in the lobby) | A game's password is no secret. The lobby is gone | A game's password is part of its data, which everyone in the lobby gets. The host itself doesn't ask for it, so who connects to the address is in | code | a new lobby's own | no |
 | lle:10037f54 (`GESurface::LoadTGA`), 10036e18, 100370db (`LoadJPG`, `LoadJPG2`) | A made-up picture can write past the screen's memory | A picture is written to the surface by the file's size, not the surface's: one that is larger goes past its end. For the port to check | code | cut at the surface's size | no |
+| lle (`FSMemoryFile::Close`) | Nothing with VC6's library; a crash with another | Closes the temporary file that `FOpen` made, and keeps the pointer to it, so the next `Close` closes it again: twice for each picture of a campaign that comes out of an archive | the port's sanitized build | forget it (done in the port) | no |
 | tcp:10002ec6 (`FindGames`), 1000264c | Nothing with the game's own names | Copy the game's service and name into 65 and 69 bytes without a check: a long name writes past the datagram on the stack | code | check the length | no |
 
 ## Scenarios and their editor

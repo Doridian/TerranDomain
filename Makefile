@@ -208,6 +208,17 @@ portplay: port
 	$(PY) tools/nativeplay.py $(if $(JOBS),--jobs $(JOBS)) $(if $(SANITIZE),--sanitize) $(REC)
 	$(if $(SAVES),$(PY) tools/nativesaves.py $(if $(JOBS),--jobs $(JOBS)) $(REC))
 
+# the native game, in a window (docs/RUNNING.md, "The port"; ARGS="--fullscreen")
+.PHONY: terrandomain
+terrandomain: port
+	build/port/make/terrandomain --game orig/ee $(ARGS)
+
+# the native build's picture beside the original's, into build/pictures/ (docs/PORT.md, "The picture";
+# REC=skirmish:248, JOBS=n, OURS=1: the original's is kept from before)
+.PHONY: pictures
+pictures: port
+	$(PY) tools/pictures.py $(REC) $(if $(JOBS),--jobs $(JOBS)) $(if $(OURS),--ours)
+
 # the same with games made up from their numbers, with orders at random (N=1-20; TICKS=n, 20000 if not given)
 .PHONY: replay-random
 replay-random: hook

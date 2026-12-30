@@ -74,6 +74,22 @@ a selection's rectangle, the cursor may only be in the view, so it's slower and
 stays behind; `run.py` finds it again before the next move. Edge scrolling is set to its slowest, so that this hardly moves the
 map; the arrow keys and the minimap still work.
 
+## The port
+
+```
+make terrandomain                          # build it and start it with orig/ee
+build/port/make/terrandomain --game DIR    # by hand; without --game, the current folder or $TD_GAME
+```
+
+| | |
+| --- | --- |
+| `--own DIR` | where saved games, settings and logs go; default `~/.local/share/terrandomain/game`. Nothing is written into the game's folder |
+| `--size WxH`, `--fullscreen` | the window's size; the picture is scaled to it. The game's resolution is in its settings, and the menus' is always 1024x768, as in the original |
+| `--script FILE`, `--hidden` | clicks, keys and pictures from a file, for tests (`port/picture/Window.h` has the lines); with a window that isn't shown |
+| other switches | the original's, below |
+
+`settings.txt` in the own folder has what the original keeps in the registry. No sound, music or films yet.
+
 ## The registry
 
 The game needs no value to be there. Its options object reads each one at
