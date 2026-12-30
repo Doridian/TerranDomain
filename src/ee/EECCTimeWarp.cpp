@@ -259,7 +259,7 @@ void EECCTimeWarp::FUN_004ace89(EECalamity *calamity)
             unit->FUN_00616b0c(location);
             S32 y = UMFloor(location.GetY());
             S32 x = UMFloor(location.GetX());
-            float z = EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(x, y)
+            KEPT z = EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(x, y)
                           ? EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(location.GetX(), location.GetY())
                           : 0.0f;
             calamity->mFloatPlaceHolder1 = location.GetZ() - z;

@@ -34,7 +34,7 @@ public:
 #define kUMHalfPi 1.5707964f
 #define kUMTwoPi 6.2831855f
 
-inline KEPT UMSin(float angle) { return UMCos(kUMHalfPi - angle); }
+inline KEPT UMSin(KEPT angle) { return UMCos(kUMHalfPi - angle); }
 
 // A macro in the original as well: the brackets around a getter's call decide the order in which a sum of such
 // squares is added (GE3DLine::Intersects with a sphere)
@@ -51,7 +51,7 @@ inline S32 UMRoundToNearest(float value)
     float moved = value + 0.5f;
     S32 result;
 #ifdef PORT
-    result = lrintf(moved);
+    result = URoundAsFPU(moved);
 #else
     __asm {
         fld moved
@@ -69,7 +69,7 @@ inline S32 UMFloor(float value)
 {
     S32 result;
 #ifdef PORT
-    result = lrintf(value);
+    result = URoundAsFPU(value);
 #else
     __asm {
         fld value
@@ -86,7 +86,7 @@ inline S32 UMCeil(float value)
 {
     S32 result;
 #ifdef PORT
-    result = lrintf(value);
+    result = URoundAsFPU(value);
 #else
     __asm {
         fld value
@@ -102,7 +102,7 @@ inline U32 UMCeilUnsigned(float value)
 {
     U32 result;
 #ifdef PORT
-    result = lrintf(value);
+    result = URoundAsFPU(value);
 #else
     __asm {
         fld value
@@ -118,7 +118,7 @@ inline U32 UMFloorUnsigned(float value)
 {
     U32 result;
 #ifdef PORT
-    result = lrintf(value);
+    result = URoundAsFPU(value);
 #else
     __asm {
         fld value

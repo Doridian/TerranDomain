@@ -60,7 +60,7 @@ void EESEAMoveUnit::FUN_0040164c()
                     moved.mCarrier->FUN_004fcad3();
                 } else {
                     moved.mLocation.ConvertToOrientation(orientation);
-                    float pitch = !moved.mUnit->GetClass()->FUN_006264ed() && moved.mUnit->GetClass()->mField_1c8
+                    KEPT pitch = !moved.mUnit->GetClass()->FUN_006264ed() && moved.mUnit->GetClass()->mField_1c8
                         ? EEWorld::DAT_00918300.GetMap()->FUN_0051216a(moved.mLocation) : 0.0f;
                     moved.mLocation.SetOrientationYPR(orientation.GetYaw(), pitch, 0.0f);
                     unit->FUN_00616f9d(moved.mTileX, moved.mTileY, true);

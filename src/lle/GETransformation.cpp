@@ -271,7 +271,7 @@ void GETransformation::MakeLookAtTransform(GE3DPoint &eye, GE3DPoint &target)
 void GETransformation::Normalize()
 {
     for (U32 column = 0; column < 3; column++) {
-        float scale = 1.0f / UMFastMath::Sqrt(mElements[0][column] * mElements[0][column]
+        KEPT scale = 1.0f / UMFastMath::Sqrt(mElements[0][column] * mElements[0][column]
                                               + mElements[1][column] * mElements[1][column]
                                               + mElements[2][column] * mElements[2][column]);
         mElements[0][column] *= scale;

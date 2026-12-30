@@ -1069,7 +1069,7 @@ S32 EEUIEGrabScroll::ProcessEvent(UIForm *form, UIEntity *)
         if (mUnknown10) {
             float right = (DAT_00918ea8.GetGrabScrollSpeed() + 0.5f)
                           * ((EEWorld::DAT_00918300.GetCamera().GetZoom() + 0.5f) * x->GetValue()) * 0.07f;
-            float down = -((DAT_00918ea8.GetGrabScrollSpeed() + 0.5f)
+            KEPT down = -((DAT_00918ea8.GetGrabScrollSpeed() + 0.5f)
                            * (EEWorld::DAT_00918300.GetCamera().GetZoom() + 0.5f) * y->GetValue() * 0.07f);
 
             if (right != 0.0f || down != 0.0f)

@@ -50,8 +50,8 @@ void DX7Rasterizer::CopyStdVertices(GEModel *model, GEMaterial *material, D3DVER
 
 void DX7Rasterizer::CopyAndSmoothStdColorVertices(GEModel *model, GEMaterial *material, D3DVERTEX_STD_COLOR *vertices)
 {
-    float toNext = model->GetFractionalFramePosition();
-    float toCurrent = 1.0f - toNext;
+    KEPT toNext = model->GetFractionalFramePosition();
+    KEPT toCurrent = 1.0f - toNext;
     DX7StdColorVertexArray *array = (DX7StdColorVertexArray *)model->GetVertexArray(model->GetGraphicsCurrentFrame());
     DX7StdColorVertexArray *nextArray = (DX7StdColorVertexArray *)model->GetVertexArray(model->GetGraphicsNextFrame());
     D3DVERTEX_STD_COLOR *from = array->mVertices + material->GetVertexStartingIndex();
@@ -75,8 +75,8 @@ void DX7Rasterizer::CopyAndSmoothStdColorVertices(GEModel *model, GEMaterial *ma
 
 void DX7Rasterizer::CopyAndSmoothStdVertices(GEModel *model, GEMaterial *material, D3DVERTEX_STD_COLOR *vertices)
 {
-    float toNext = model->GetFractionalFramePosition();
-    float toCurrent = 1.0f - toNext;
+    KEPT toNext = model->GetFractionalFramePosition();
+    KEPT toCurrent = 1.0f - toNext;
     DX7StandardVertexArray *array = (DX7StandardVertexArray *)model->GetVertexArray(model->GetGraphicsCurrentFrame());
     DX7StandardVertexArray *nextArray = (DX7StandardVertexArray *)model->GetVertexArray(model->GetGraphicsNextFrame());
     D3DVERTEX *from = array->mVertices + material->GetVertexStartingIndex();
@@ -292,7 +292,7 @@ S32 DX7Rasterizer::DrawModelHierarchy(GEModel *model, U32 screen, float lodScale
         // a model below another is always drawn in its finest level
         if (!isSubModel) {
             float width = viewport->GetViewRectangle().GetWidth();
-            float detail = GetPixelSize(model, viewport, transform, scale, orthographic) * (LOD_SCREEN_WIDTH / width) /
+            KEPT detail = GetPixelSize(model, viewport, transform, scale, orthographic) * (LOD_SCREEN_WIDTH / width) /
                 lodScale;
             if (1.0f < detail)
                 detail = 1.0f;

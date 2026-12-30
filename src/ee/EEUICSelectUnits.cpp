@@ -169,7 +169,7 @@ S32 EEUICSelectUnits::MouseMove(const GE2DPoint &location)
         mEnd = location;
     else {
         // one pixel less at the bottom, but not at the right
-        float y = location.GetY() < view.GetTop() ? view.GetTop()
+        KEPT y = location.GetY() < view.GetTop() ? view.GetTop()
             : location.GetY() > view.GetBottom() - 1.0f ? view.GetBottom() - 1.0f : location.GetY();
 
         mEnd.SetX(location.GetX() < view.GetLeft() ? view.GetLeft()

@@ -107,7 +107,7 @@ void EEPMAirplane::FUN_0054d7ae(EEComplexUnit *unit)
         // not into the ground
         U32 tileY = UMFloorUnsigned(position.GetY());
         U32 tileX = UMFloorUnsigned(position.GetX());
-        float ground = EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(tileX, tileY)
+        KEPT ground = EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetIsValidTile(tileX, tileY)
                            ? EEWorld::DAT_00918300.GetMap()->mTerrainMesh.GetMeshZ(position.GetX(), position.GetY())
                            : 0.0f;
         if (position.GetZ() < ground)

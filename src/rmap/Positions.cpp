@@ -21,7 +21,7 @@ S32 FUN_10002173(RandomMap &map, float)
         points.resize(map.numOuterNeutrals);
         FUN_1000b0fc(map.random, map.playerRing, points);
         if (points.size() > 1) {
-            float distance = FUN_1000aeb3(points, fixed, map.playerRing, kPushStep, map.convergentSampleSize,
+            KEPT distance = FUN_1000aeb3(points, fixed, map.playerRing, kPushStep, map.convergentSampleSize,
                                           map.convergentThreshold, map.maxLoopCount);
             FUN_1000ad9b(points, fixed, map.playerRing, kPushStep, distance, map.maxLoopCount);
         }
@@ -42,7 +42,7 @@ S32 FUN_10002173(RandomMap &map, float)
         points.resize(map.numInnerNeutrals);
         FUN_1000b0fc(map.random, map.neutralRing, points);
         if (points.size() > 1) {
-            float distance = FUN_1000ae2c(points, map.neutralRing, kPushStep, map.convergentSampleSize,
+            KEPT distance = FUN_1000ae2c(points, map.neutralRing, kPushStep, map.convergentSampleSize,
                                           map.convergentThreshold, map.maxLoopCount);
             FUN_1000ad52(points, map.neutralRing, kPushStep, distance, map.maxLoopCount);
         }
@@ -85,7 +85,7 @@ S32 FUN_10002438(RandomMap &map)
     }
     points.resize(players);
     FUN_1000b0fc(map.random, map.playerRing, points);
-    float distance = FUN_1000ae2c(points, map.playerRing, kPushStep, map.convergentSampleSize, map.convergentThreshold,
+    KEPT distance = FUN_1000ae2c(points, map.playerRing, kPushStep, map.convergentSampleSize, map.convergentThreshold,
                                   map.maxLoopCount);
     FUN_1000ad52(points, map.playerRing, kPushStep, distance, map.maxLoopCount);
     FUN_1000263c(map, teams, points);

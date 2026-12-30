@@ -114,7 +114,7 @@ S32 DX7Rasterizer::Draw(GETerrainMesh &mesh, U32 screen, bool orthographic)
         middle.Add(offset, points[2]);
         right.Scale(EMPTY_HALF_WIDTH, offset);
         middle.Add(offset, points[3]);
-        float distance = viewport->GetRearClippingDistance();
+        KEPT distance = viewport->GetRearClippingDistance();
         forward.Scale((float)sqrt(distance * distance + distance * distance), offset);
         eye.Add(offset, middle);
         right.Scale(-EMPTY_HALF_WIDTH, offset);

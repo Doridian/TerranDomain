@@ -8,7 +8,10 @@
 #ifdef PORT
 #include <math.h>
 
-inline S32 URound(float value) { return (S32)lrintf(value); }
+// 0x80000000 for what doesn't fit and what isn't a number, as fistp has it (our name)
+inline S32 URoundAsFPU(double value) { return value >= -2147483648.5 && value < 2147483647.5 ? (S32)lrint(value) : (S32)0x80000000; }
+
+inline S32 URound(float value) { return URoundAsFPU(value); }
 #else
 inline S32 URound(float value)
 {

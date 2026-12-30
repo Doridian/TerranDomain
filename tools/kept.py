@@ -35,7 +35,7 @@ import match  # noqa: E402
 import modules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DECLARED = re.compile(r"^(\s*(?:for \()?(?:const )?)float (\w+(?: = [^;]*)?(?:, \w+(?: = [^;,]*)?)*;)")
+DECLARED = re.compile(r"^(\s*(?:for \()?(?:const )?)float (\w+(?: = [^;]*)?(?:, \w+(?: = [^;,]*)?)*;|\w+ = [^;]*$)")
 RETURNS = re.compile(r"^((?:static |inline |virtual |    )*)float ((?:\w+::)?\w+\([^;]*)$")
 
 
@@ -92,7 +92,9 @@ def look(mod: modules.Module, cpp: Path, apply: bool, by: Path | None = None) ->
         found: dict[str, list[int]] = {}
         for i in range(start, stop + 1):
             if declared := DECLARED.match(lines[i]):
-                for name in re.findall(r"(?:^|, )(\w+)", re.sub(r"\([^()]*\)", "", declared.group(2))):
+                # one that goes on in the next lines declares nothing else
+                text = declared.group(2) if declared.group(2).endswith(";") else declared.group(2).split(" =")[0]
+                for name in re.findall(r"(?:^|, )(\w+)", re.sub(r"\([^()]*\)", "", text)):
                     found.setdefault(name, []).append(i)
         for name, where in found.items():
             label = f"{cpp.relative_to(ROOT)}:{where[0] + 1}: {name}"

@@ -483,7 +483,7 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
                 }
             }
             if (candidates.size() > 0) {
-                float share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
+                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
                                                                              : mPlayer->mCounterShare;
 
                 for (i = (S32)URoundUp(strategy->mAirCount * share) - 1; i >= 0; i--) {
@@ -528,7 +528,7 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
                 }
             }
             if (candidates.size() > 0) {
-                float share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
+                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
                                                                              : mPlayer->mCounterShare;
 
                 for (i = (S32)URoundUp(strategy->mNavalCount * share) - 1; i >= 0; i--) {
@@ -582,7 +582,7 @@ void EECPUnitSelector::FUN_0049352a(EECPUnitSelectionGroup *group, EECPUnitRequi
                 }
             }
             if (candidates.size() > 0) {
-                float share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
+                KEPT share = EEWorld::DAT_00918300.GetMap()->GetIsIslands() ? mPlayer->mCounterShareIslands
                                                                              : mPlayer->mCounterShare;
 
                 for (i = (S32)URoundUp(strategy->mLandCount * share) - 1; i >= 0; i--) {

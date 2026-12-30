@@ -20,7 +20,7 @@ bool GE3DLine::Intersects(const GE3DPoint &center, float radius, float &at) cons
 #else
     float b = 2.0f * (mDirection.GetX() * offset.GetX() + mDirection.GetY() * offset.GetY()
                       + mDirection.GetZ() * offset.GetZ());
-    float c = UM_SQUARE(center.GetX()) + UM_SQUARE(center.GetY()) + UM_SQUARE(center.GetZ())
+    KEPT c = UM_SQUARE(center.GetX()) + UM_SQUARE(center.GetY()) + UM_SQUARE(center.GetZ())
         + UM_SQUARE(mStart.GetX()) + UM_SQUARE(mStart.GetY()) + UM_SQUARE(mStart.GetZ())
         - 2.0f * (center.GetX() * mStart.GetX() + center.GetY() * mStart.GetY() + center.GetZ() * mStart.GetZ())
         - UM_SQUARE(radius);

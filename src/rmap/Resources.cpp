@@ -528,7 +528,7 @@ void FUN_1001568e(RandomMap &map, PlacedPoints &placed)
                             isPlaced = true;
                         } else {
                             // a squared distance, and one that isn't
-                            float off = distance - (map.ringResources[i].minimum > distance ? (KEPT)map.ringResources[i].minimum
+                            KEPT off = distance - (map.ringResources[i].minimum > distance ? (KEPT)map.ringResources[i].minimum
                                                                                             : (KEPT)map.ringResources[i].maximum);
                             off = Abs(off);
                             if (hasBest) {

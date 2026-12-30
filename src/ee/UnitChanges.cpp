@@ -201,7 +201,7 @@ void FUN_0062f4d3(EEComplexUnit *unit, EEComplexUnit *storage)
         U32 first = GARRISON(count, settlement->mField_338);
         U32 second = LESSER((U32)(count - first), (U32)(town->mField_338 - first));
         U32 third = count - second - first;
-        float more = third * EEUnitClass::DAT_009418a0[kCapitol]->GetField_360() + town->GetField_360() * second
+        KEPT more = third * EEUnitClass::DAT_009418a0[kCapitol]->GetField_360() + town->GetField_360() * second
             + settlement->GetField_360() * first;
         if (more > 0.0f) {
             U32 effect;

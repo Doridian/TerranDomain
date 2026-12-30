@@ -243,7 +243,7 @@ S32 EEE2DParticle::FUN_004dde48()
                         if (normal.DotProduct(mVelocity) < 0.0f) {
                             location.SetZ(ground);
 
-                            float bounce = normal.DotProduct(mVelocity) * (-1.0f - mEffect->GetField_d0())
+                            KEPT bounce = normal.DotProduct(mVelocity) * (-1.0f - mEffect->GetField_d0())
                                            / normal.DotProduct(normal);
 
                             mVelocity.SetX(normal.GetX() * bounce + mVelocity.GetX());

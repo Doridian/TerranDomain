@@ -610,7 +610,7 @@ static inline S32 Round(float value)
 {
     S32 result;
 #ifdef PORT
-    result = lrintf(value);
+    result = URoundAsFPU(value);
 #else
     __asm {
         fld value

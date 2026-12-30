@@ -55,7 +55,7 @@ void U2DFractal::ComputeFractal(float initialValue, float roughness, U32 seed)
                 U32 nextX = (x + step) % mSquareDimension;
                 U32 previousX = (x - half) % mSquareDimension;
                 U32 nextY = (y + step) % mSquareDimension;
-                float average = (mValues[previousX][y + half] + mValues[x][nextY] + mValues[x + half][y + half]
+                KEPT average = (mValues[previousX][y + half] + mValues[x][nextY] + mValues[x + half][y + half]
                                  + mValues[x][y]) * 0.25f;
                 mValues[x][y + half] = GenerateFractalValue(random, roughness, scale, average, x, y + half);
 

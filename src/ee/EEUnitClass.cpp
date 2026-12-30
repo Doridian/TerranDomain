@@ -762,7 +762,7 @@ void EEUnitClass::FUN_0061dae6(EEComplexUnit *unit, float radius, float attack, 
                         EEWorld::DAT_00918300.mEffects->FUN_004fae07(other, value, 0, 0, 0, 0);
                     continue;
                 }
-                float share = GetDamageFactor(weapon, ammoType, other->GetClass(), unit->GetPlayer()->GetPlayerNumber(),
+                KEPT share = GetDamageFactor(weapon, ammoType, other->GetClass(), unit->GetPlayer()->GetPlayerNumber(),
                                               other->GetPlayer()->GetPlayerNumber());
                 if (share > 0.0f) {
                     float damage = share * attack - other->mUpgrade->GetArmor(weapon);

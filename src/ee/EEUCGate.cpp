@@ -135,7 +135,7 @@ void FUN_006022e3(const Class_00409914 &tile, U32 player, S32 technology, S32 di
     parts[4]->GetComplexUnit()->FUN_00616b0c(end);
     parts[0]->GetComplexUnit()->FUN_00616b0c(start);
     // on the ground of the lower end
-    float z = MIN(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetMeshZ(end.GetX(), end.GetY()),
+    KEPT z = MIN(EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetMeshZ(end.GetX(), end.GetY()),
                   EEWorld::DAT_00918300.GetMap()->GetTerrainMesh().GetMeshZ(start.GetX(), start.GetY()));
     end.SetZ(z);
     start.SetZ(z);

@@ -6,8 +6,8 @@
 #include "../common/Types.h"
 
 #ifdef PORT
-#include <math.h>
-#define ROUND_INTO(result, value) (result) = lrintf(value)
+#include "../lle/UFloat.h"
+#define ROUND_INTO(result, value) (result) = URoundAsFPU(value)
 #else
 #define ROUND_INTO(result, value) __asm fld value __asm fistp result
 #endif
