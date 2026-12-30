@@ -124,10 +124,10 @@ void EEPMSubmergedNaval::FUN_0054da82(EEComplexUnit *unit)
 void EEPMSubmergedNaval::FUN_00549a08(EEComplexUnit *unit)
 {
     U2DPoint<S32> tile;
-    float speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
+    KEPT speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
     bool isFree = false;
 
-    speed = unit->FUN_0046123f() > speed ? unit->FUN_0046123f() : speed;
+    speed = unit->FUN_0046123f() > (float)speed ? unit->FUN_0046123f() : (float)speed;
     float scale = DAT_008abc84;
     KEPT x = unit->GetUnknown230() * scale;
     float y = unit->GetUnknown234() * scale;

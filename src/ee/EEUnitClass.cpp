@@ -300,7 +300,7 @@ EEUnitClass::EEUnitClass(S32 isComplex, DbObjectRow &row, EEPhysicsModel *physic
     mConvertPriest = false;
     mName.Copy(row.name, 0, strlen(row.name), 0, true);
     mField_240 = row.field_240;
-    mConversionPercent = row.conversionPercent / 100.0f;
+    mConversionPercent = row.conversionPercent * (float)(1.0f / 100.0f);
     mField_320 = row.field_320;
     mField_354 = row.field_354;
     mField_358 = row.field_358;

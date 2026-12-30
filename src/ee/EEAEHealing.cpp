@@ -29,7 +29,7 @@ void EEAEHealing::Slot48(EEComplexUnit *unit, float milliseconds)
 {
     S32 before = unit->mHitPoints;
     if (before > 0 && !EEWorld::DAT_00918300.mUnknownba0) {
-        S32 more = URound(mTemplate->mField_8c * (milliseconds / 1000.0f));
+        S32 more = URound(mTemplate->mField_8c * (milliseconds * (float)(1.0f / 1000.0f)));
         more = EE_MAX(more, 1);
         before += more;
         more = unit->GetUpgrade()->GetHitPoints();

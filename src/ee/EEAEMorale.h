@@ -18,7 +18,7 @@ public:
         if (kind == kAreaValueDamage) {
             S32 strength = FUN_006640b3();
             strength = EE_MAX(0, EE_MIN(10, strength));
-            *value = before - URound(before * (strength / 10.0f));
+            *value = before - URound(before * (strength * (float)(1.0f / 10.0f)));
             result = true;
         }
         return result;

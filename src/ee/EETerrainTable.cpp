@@ -88,7 +88,7 @@ S32 EETerrainTable::Create(FSFileSpec &file)
             table->mField_85 = row.field_85;
             table->mField_88 = row.field_88;
             table->mField_ac = row.field_ac;
-            table->mColor = GEColor(row.color[0] / 255.0f, row.color[1] / 255.0f, row.color[2] / 255.0f);
+            table->mColor = GEColor(row.color[0] * (float)(1.0f / 255.0f), row.color[1] * (float)(1.0f / 255.0f), row.color[2] * (float)(1.0f / 255.0f));
             table->mField_cb = row.field_cb;
             if (DAT_008d1fd0 == -1 && table->mName.GetLength() > 0 && table->mIndex != -1)
                 DAT_008d1fd0 = table->mIndex;

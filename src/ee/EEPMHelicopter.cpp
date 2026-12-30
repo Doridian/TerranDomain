@@ -173,9 +173,9 @@ void EEPMHelicopter::FUN_0054da82(EEComplexUnit *unit)
 // Moves it by what pushes it
 void EEPMHelicopter::FUN_00549a08(EEComplexUnit *unit)
 {
-    float speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
+    KEPT speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
 
-    speed = unit->GetVelocity() > speed ? unit->GetVelocity() : speed;
+    speed = unit->GetVelocity() > (float)speed ? unit->GetVelocity() : (float)speed;
     float scale = DAT_008abc84;
     KEPT x = unit->GetUnknown230() * scale;
     float y = unit->GetUnknown234() * scale;
@@ -254,7 +254,11 @@ KEPT EEPMHelicopter::FUN_0055108f(EEComplexUnit *unit, float velocity)
             if (part < 0.0f)
                 part = 0.0f;
         }
-        part /= 0.9f;
+#ifdef PORT
+        part *= (float)(1.0f / 0.9f);
+#else
+        part /= 0.9f;                       // VC6 makes it the same
+#endif
         part *= unit->GetClass()->GetField_1cc();
     } else {
         part = 0.0f;

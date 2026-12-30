@@ -33,6 +33,7 @@ typedef unsigned short U16;
 // port's sums and products of floats are doubles (docs/PORT.md, "Floating point").
 // A cast to float doesn't round either as long as the value stays in the register: there it's (KEPT), too.
 // Constants are different: VC6 works out an expression of them itself, and rounds it to a float: (float)(1.0f / kPi).
+// It also divides by a constant by multiplying with that: x / 0.9f is written x * (float)(1.0f / 0.9f).
 //
 // PASSED: a float parameter that a function changes in the register. It arrives rounded, and isn't after that.
 // KEPT_OF(T): in a template, T, and KEPT where that is float.

@@ -401,8 +401,8 @@ public:
     KEPT FUN_00406d5e(EEComplexUnit *other);                       // the same as FUN_00489d06, exactly
     KEPT FUN_005ffec0(const GE2DPoint &point)                      // the square of how far it is from it
     {
-        float y = GetY() - point.GetY();
-        float x = GetX() - point.GetX();
+        KEPT y = GetY() - point.GetY();
+        KEPT x = GetX() - point.GetX();
         return x * x + y * y;
     }
     void FUN_0054a55b(float velocity);                              // its velocity, and mUnknown21c

@@ -52,7 +52,7 @@ EEE2DMarchingIcons::EEE2DMarchingIcons(EEUnit *unit, EEGraphicEffect *effect, U3
     mGraphic = NULL;
     mCount = effect->GetField_90();
     mAngle = 0.0f;
-    mSpeed = kPi * (effect->mField_94 / 180.0f);
+    mSpeed = kPi * (effect->mField_94 * (float)(1.0f / 180.0f));
     mAreaEffectKind = effect->mField_98;
     mIsShown = false;
     mUnknown98 = 0;

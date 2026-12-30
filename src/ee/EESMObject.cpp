@@ -1454,7 +1454,7 @@ void FUN_005b80ff(U32 property, bool isInPercent, EEPlayer *player, EEUnitClassU
                 amount = URound((KEPT)upgrade->mUnitClass->mFlightTime * (S32)number * 0.01f);
             change.mUnknown14c = amount;
             if (!isInPercent)
-                amount = amount / 0.001f + 0.5f;
+                amount = amount * (float)(1.0f / 0.001f) + 0.5f;
             if (!isAdded)
                 amount = -amount;
             ADD_WHOLE(mFlightTime);
@@ -1669,7 +1669,7 @@ void FUN_005b8823(U32 property, bool isInPercent, EEUnit *unit, S32 from, U32 to
             if (isInPercent)
                 time = URound((KEPT)upgrade->mFlightTime * value * 0.01f);
             else
-                time = value / 0.001f + 0.5f;
+                time = value * (float)(1.0f / 0.001f) + 0.5f;
             if (how == 0)
                 time += complexUnit->mFlightTime;
             else if (how == 1)

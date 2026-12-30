@@ -234,9 +234,9 @@ S32 EEE2DLightGlow::Slot30()
             } else {
                 mLights[i].mDelay = 0;
             }
-            mLights[i].mColor.SetRed(red / 255.0f);
-            mLights[i].mColor.SetGreen(green / 255.0f);
-            mLights[i].mColor.SetBlue(blue / 255.0f);
+            mLights[i].mColor.SetRed(red * (float)(1.0f / 255.0f));
+            mLights[i].mColor.SetGreen(green * (float)(1.0f / 255.0f));
+            mLights[i].mColor.SetBlue(blue * (float)(1.0f / 255.0f));
         }
     } else {
         mLightCount = 1;

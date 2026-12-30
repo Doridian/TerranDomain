@@ -704,10 +704,10 @@ void EEPhysicsModel::FUN_005498c4(EEComplexUnit *unit)
 void EEPhysicsModel::FUN_00549a08(EEComplexUnit *unit)
 {
     U2DPoint<S32> tile;
-    float speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
+    KEPT speed = kLeastPushSpeed / gPhysicsThread->GetUnknown8c();
     bool isStanding = false;
 
-    speed = unit->FUN_0046123f() > speed ? unit->FUN_0046123f() : speed;
+    speed = unit->FUN_0046123f() > (float)speed ? unit->FUN_0046123f() : (float)speed;
     KEPT scale = DAT_008abc84;
     float x = unit->GetUnknown230() * scale;
     KEPT y = unit->GetUnknown234() * scale;

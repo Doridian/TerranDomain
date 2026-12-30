@@ -531,6 +531,6 @@ KEPT EEPMAirplane::FUN_0055108f(EEComplexUnit *unit, float velocity)
         if (part < 0.0f)
             part = 0.0f;
     }
-    part /= 0.9f;
+    part *= (float)(1.0f / 0.9f);
     return part * unit->GetClass()->GetField_1cc();
 }

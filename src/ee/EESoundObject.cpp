@@ -49,7 +49,7 @@ S32 EESoundObject::Create(FSFileSpec &file)
             sound->mField_70 = row.field_70;
             sound->mField_74 = row.field_74;
             sound->mField_78 = row.field_78;
-            sound->mField_7c = row.field_7c / 100.0f;
+            sound->mField_7c = row.field_7c * (float)(1.0f / 100.0f);
             DAT_008d1f78[i] = sound;
         }
     }

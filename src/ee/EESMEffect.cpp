@@ -81,8 +81,12 @@ struct EESMPlayersClass {
 };
 
 inline void SetNumber(float &field, float number) { field = number; }
-inline void SetPercent(float &field, S32 number) { field = number / 100.0f; }
+#ifdef PORT
+inline void SetPercent(float &field, KEPT number) { field = number * (float)(1.0f / 100.0f); }
+#else
+inline void SetPercent(float &field, S32 number) { field = number / 100.0f; }       // VC6 makes it the same
 inline void SetPercent(float &field, float number) { field = number / 100.0f; }
+#endif
 const U32 kFirstClassProperty = 20;             // of these on, properties are a class's, not a unit's
 #define LESS_OF(a, b) ((a) < (b) ? (a) : (b))
 #define GREATER_OF(a, b) ((a) > (b) ? (a) : (b))
@@ -1297,7 +1301,7 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
     case kEffectWorld:
         switch (mWorldAction) {
         case 0:
-            EEWorld::DAT_00918300.FUN_00531292((mUnknown134 + 18) % 24 / 24.0f);
+            EEWorld::DAT_00918300.FUN_00531292((mUnknown134 + 18) % 24 * (float)(1.0f / 24.0f));
             break;
         case 1:
             if (mUnknown138 > 0)
@@ -1433,7 +1437,7 @@ void EESMEffect::FUN_005ad29b(bool isCinematic)
         }
         case 4:
             manager->FUN_005a1cda();
-            EEWorld::DAT_00918300.SetGameSpeed(mUnknown134 / 10.0f + 0.1f);
+            EEWorld::DAT_00918300.SetGameSpeed(mUnknown134 * (float)(1.0f / 10.0f) + 0.1f);
             break;
         case 5:
             if (!manager->mUnknown237 && manager->FUN_005b47a8() == 0)
